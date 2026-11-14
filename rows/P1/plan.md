@@ -1,4 +1,4 @@
-# P1 plan: EP learner compositions (rev 2)
+# P1 plan: EP learner compositions (rev 2.1)
 
 Row P1 of cleverly-tmle `docs/roadmap.md` ("P1. EP learner", lines 1823-1854 at `709e2207`).
 Parts (a) to (c) shipped under the archived plan (`git -C <plans> show 329f5d8:P1-plan.md`, rev
@@ -19,6 +19,26 @@ the cross-fitted route keeps the X53 (c) refusal; the bootstrap is labelled by t
 support-row rule; the exceptional-law under-coverage of the EP rule is missing theory unless a
 read source licenses an interval.
 
+## Rev 2.1
+
+Plan review 2 (`rows/P1/plan-review-2.md`, 0 blockers, 1 major, 3 minors). Every finding is
+adopted; none is rejected.
+
+| finding | disposition | sections changed | supersedes in rev 2 |
+| --- | --- | --- | --- |
+| 1 (major) an unstratified log-ratio group dominates the refusal | adopted, option (d): under `strata=` on the log ratio the marginal names come from the shipped unstratified log-ratio fluctuation, run as its own target group on the same initial nuisances. Theory of the joint influence curve in 2.2; witness ST2b (marginal group equals the unstratified fit bit for bit) and mutation control ST2c (marginal plug-in read after the stratified fluctuation). `strata_crr_4k` returns to 9 rows; sizing rerun | 1.1, 1.2, 1.3, 2.2, 3.1, 3.3, 3.6, 4.2, 5.1, 5.3, 6 | rev 2's option (b), R7-strata-crr-marginal and every reference to it, the old ST2b, `strata_crr_4k` with 6 rows, the 42-row count |
+| 2 (minor) the refusal's pre-fit trigger cannot occur | moot: the refusal is deleted | 1.3, 4.2 | the R7-strata-crr-marginal bullet and its ST2b trigger |
+| 3 (minor) the refusal's text is for contributors | moot: the refusal is deleted | 1.3 | as above |
+| 4 (minor) the 6,000 budget assumes pilot ratios of 1 | adopted: 5.1 and 5.3 state R from 6,000 to 12,400 for pilot means within ±0.02 of 1, about 395 to 660 CPU-h for `projection-compositions` (the review rounds the top to 700), with the rebudget rule | 5.1, 5.3 | the single 395 CPU-h figure |
+
+**Difference scale, checked.** The shipped stratified fluctuation already solves the marginal score
+there, because the numerators `c_a` do not read the coefficients, so the marginal direction is the
+weighted sum of the blocks (`tmle.py:5554-5560`; 2.2). Rev 2.1 keeps that construction on the
+difference scale. A separate unstratified group would also be valid, with the same influence
+curve, but it would add a fluctuation that changes nothing first order. It would also depart from
+how every shipped stratified point target reads its marginal names, from one stratified
+fluctuation. ST2 pins the solved marginal score at a wrong `Qbar`.
+
 ## Rev 2
 
 Plan review 1 (`rows/P1/plan-review.md`, 1 blocker, 5 majors, 8 minors, 3 nits). Every finding
@@ -26,7 +46,7 @@ is adopted; none is rejected. Rev 1 is in git history (`785b102`).
 
 | finding | disposition | sections changed | supersedes in rev 1 |
 | --- | --- | --- | --- |
-| 1 (blocker) marginal log-CRR score unsolved under `strata=` | adopted, option (b): under `strata=` the log ratio reports the stratum coefficients only and refuses the marginal names (new R7-strata-crr-marginal). Reason on merit in 2.2. Witness at a wrong `Qbar` with oracle `g` and the mutation control in ST2b; ST1 at a wrong `Qbar` | 1.2, 1.3, 2.2, 3.3, 3.6, 4.2, 5.1, 6 | 2.2 "the stratified fluctuation solves the marginal score too" and the log-ratio sentence of the identity paragraph; 1.2 "reports the marginal coefficients"; ST2; `strata_crr_4k` with 9 rows |
+| 1 (blocker) marginal log-CRR score unsolved under `strata=` | adopted; **the choice of option (b) is superseded by rev 2.1 (option (d))**. Rev 2 text: option (b): under `strata=` the log ratio reports the stratum coefficients only and refuses the marginal names (new R7-strata-crr-marginal). Reason on merit in 2.2. Witness at a wrong `Qbar` with oracle `g` and the mutation control in ST2b; ST1 at a wrong `Qbar` | 1.2, 1.3, 2.2, 3.3, 3.6, 4.2, 5.1, 6 | 2.2 "the stratified fluctuation solves the marginal score too" and the log-ratio sentence of the identity paragraph; 1.2 "reports the marginal coefficients"; ST2; `strata_crr_4k` with 9 rows |
 | 2 (major) complete-case control cannot reach 0.6 SD | adopted: `mtreat` law now has `V = (W1)`, `Linear(["W1"])`, and `logit P(Delta_A = 1 given A, W) = 1 + 2.0 W3 - 0.5 A`; displacements recomputed; escalation is a search over `c` in {1.6, 2.0, 2.5} with an upper limit and a stop rule | 5.1 | 5.1 `mtreat` bullet and the `complete_case` and `no_treatment_observation` rows |
 | 3 (major) calibration budget unsupported at the planned pilots | adopted: arms and the label-correlation function declared; Wald and bootstrap rows in separate arms; pilots 3,200 per arm; R computed (4,400 to 6,000) and the budget rebuilt at 6,000 (about 395 CPU-h, local queue) | 5.0, 5.1, 5.3, 7 | 5.1 "Predicted R" paragraph, the pilot sizes, the budget table, 5.3 totals |
 | 4 (major) `strata` outcome learner misspecified | adopted: the `strata` groups fit the spline GLM with the raw columns `S` and `S W1` added, per arm; the design test checks its population limit | 5.1 | 5.1 "Learners" for the `strata` groups |
@@ -79,7 +99,7 @@ and makes no claim.
 
 | PR | content | readiness | merges when |
 | --- | --- | --- | --- |
-| **PR 1** | the projection with (i) a missing treatment, in sample; (ii) `strata=` (difference scale: marginal and stratum coefficients; log ratio: stratum coefficients only); (iii) `repeats` above 1; (iv) the full-refit bootstrap; (v) the EP rule's interval with a declared `sieve=` or `learner=` read `supported` once measured. Studies `projection-compositions` and `learned-rule-ep-declared` | natural extension (i)-(iii); shipped rule (iv); measurement of a shipped interval (v) | both studies pass |
+| **PR 1** | the projection with (i) a missing treatment, in sample; (ii) `strata=` with marginal and stratum coefficients on both scales (on the log ratio the marginal names come from their own unstratified target group); (iii) `repeats` above 1; (iv) the full-refit bootstrap; (v) the EP rule's interval with a declared `sieve=` or `learner=` read `supported` once measured. Studies `projection-compositions` and `learned-rule-ep-declared` | natural extension (i)-(iii); shipped rule (iv); measurement of a shipped interval (v) | both studies pass |
 | PR 2 | the projection of the controlled direct effect (an intermediate); a declared final learner on the log-ratio scale; the evidence study `projection-evidence` (simultaneous band, pooled outcome regression, score-assessment configurations outside the measured table) | natural extension; no new theory | its study passes |
 | PR 3 | the projection by `method="drtmle"` (intervals only in H1, H2 or with a known mechanism) and by per-arm `CTMLE` (points); truncation curve, refutations and the omitted-variable bound of a projection fit | natural extension (DR-TMLE: linear-remainder form); source audit (omitted-variable bound) | its study passes |
 | PR 4 | the `hte3` comparator runs (local queue, never blocking); refusal recoding; the repeated-row reporting owner moves from P1 to F42; P1 leaves the roadmap | comparator; no new theory | green CI |
@@ -91,9 +111,10 @@ PR 2 to PR 4 are outlined in 1.4; each gets its own plan revision before impleme
 Each composition reuses a shipped construction and lifts a refusal. A missing treatment runs the
 projection's clever covariate through the composite mechanism, as the arm MSM already does in
 sample. `strata=` runs a stratified fluctuation, one block of basis columns per stratum, each
-block read at its own stratum's coefficients. On the difference scale it reports the marginal and
-the stratum coefficients; on the log ratio it reports the stratum coefficients and refuses the
-marginal names, whose score the blocks do not span (2.2). `repeats` above 1 reports the
+block read at its own stratum's coefficients, and reports the marginal and the stratum
+coefficients. On the difference scale the stratified fluctuation also solves the marginal score.
+On the log ratio it does not, so the marginal names come from the shipped unstratified log-ratio
+fluctuation, run as a second target group on the same nuisances (2.2). `repeats` above 1 reports the
 coordinatewise median of the coefficients with the median rule per name, and gives the projection
 what the longitudinal engine already gives its estimates: `covariance(names)` by the matrix rule,
 the heterogeneity test on the median vector and that matrix, and the curve and band computed per
@@ -131,16 +152,6 @@ message (Definition of done). New or changed texts:
   curve is a function of the modifiers, and a baseline stratum is one more modifier: the curve
   given V within stratum s is the curve given (V, S)." Alternative: "Declare the stratum column
   as a modifier, with an Indicators basis of it in the sieve."
-- **R7-strata-crr-marginal, the marginal log-ratio coefficients of a stratified fit** (new,
-  `API_REDIRECTION`, no roadmap; finding 1). Raised before any learner when `estimands=` names a
-  marginal `log_crr_projection[term]` on a fit with `strata=`, and by
-  `heterogeneity_test(stratum=None)` and `effect_curve(stratum=None)` on such a fit. Text: "With
-  strata= the log-ratio fluctuation solves one score block per stratum, each read at its own
-  stratum's coefficients, and the marginal log-ratio coefficients need a score at the marginal
-  coefficients that those blocks do not span; they are not reported." Alternative: "Fit the same
-  ConditionalContrast without strata= for the marginal coefficients; the stratum coefficients are
-  reported here." A stratified log-ratio fit with no `estimands=` reports the stratum names only
-  and raises nothing.
 - **R7-strata-rank, a basis singular inside a stratum** (new `DataError`, mirrors
   `_strata.py:347-391`): "inside baseline stratum {label}: {the shipped rank message}". A modifier
   equal to the stratum column, or an `Indicators` term constant in a stratum, raises it. It is
@@ -231,9 +242,9 @@ treatment is refused (`KNOWN_TREATMENT_DELTA_REFUSAL`, `composite.py:544-545`).
 each stratum, `beta_s = M_s^{-1} E[phi(V) tau(W) given S = s]`, `M_s = E[phi phi' given S = s]`
 invertible (difference), or the root of
 `U_s(beta) = E[phi{(Qbar_t + Qbar_r) expit(phi' beta) - Qbar_t} given S = s]` (log ratio).
-`beta_s` is the projection of `E[tau(W) given V, S = s]` onto `span(phi)`. On the difference scale
-the fit also reports the marginal `beta_0`, which satisfies `beta_0 = M^{-1} sum_s p_s M_s beta_s`
-with `p_s = P(S = s)`. On the log ratio it reports the stratum coefficients only (below).
+`beta_s` is the projection of `E[tau(W) given V, S = s]` onto `span(phi)`. The fit also reports
+the marginal `beta_0` on both scales; on the difference scale it satisfies
+`beta_0 = M^{-1} sum_s p_s M_s beta_s` with `p_s = P(S = s)`.
 
 **Identification.** The point-treatment conditions; within a stratum they are the same
 conditions on the law given `S = s`.
@@ -257,26 +268,40 @@ plug-in from the stratified fluctuation carries the first-order term
 `J^{-1} P_0[sum_a c_a(V; beta) /g_a (Qbar_0 - Qbar*_n)(a, W)]`, which vanishes only at a correct
 `Qbar` (review finding 1).
 
-**Chosen on the log ratio: refuse the marginal names under `strata=` (option (b)).** The
-alternative (a) stacks a marginal block `sum_a c_a(V; beta) C_a/g_a` beside the stratum blocks and
-alternates `beta` and every `beta_s` with the fluctuation. On statistical merit (b) is better:
+**Chosen on the log ratio: a second, unstratified target group (option (d), review 2 finding
+1).** Under `strata=` on the log ratio the fit runs two target groups on the same initial
+nuisances: the stratified group above, which reports the stratum names, and the shipped
+unstratified log-ratio group, which runs `_solve_projection` exactly as an unstratified fit does
+and reports the marginal names. The engine already gives each target group its own fluctuation
+from shared nuisances (`tmle.py:5112-5176`, `fluctuations[group] = fluctuation` at `:5176`).
 
-- (a) adds no estimand. Its marginal coefficients target the same `beta_0` with the same
-  efficient influence curve as the unstratified log-ratio fit, which ships with registered
-  evidence (`T50`). The unstratified fit is that estimator, with no extra fluctuation columns.
-- (a)'s design is degenerate exactly where the question is asked. When `beta_s = beta` for every
-  `s` (no effect modification by `S`), the marginal columns equal the sum of the weighted stratum
-  blocks, so the fluctuation design is singular; near that law it is ill-conditioned, and the
-  fluctuation coefficient inflates the finite-sample variance of every coefficient it moves. A
-  user who stratifies to test whether `S` modifies the effect is near that law under the null.
-- (a) alternates `K + 1` coefficient vectors jointly, a fixed point with no shipped helper and no
-  measured convergence; (b) alternates `K` independent blocks, each the shipped one-vector
-  alternation on its stratum's rows.
+- *Each group's expansion.* The marginal group is the registered `T50` estimator on these
+  nuisances, so `beta_n - beta_0 = P_n IC_beta + Rem` with the shipped remainder. Each stratum
+  block gives `beta_s,n - beta_s = P_n IC_s + Rem_s`. Neither fluctuation moves the initial
+  nuisances the other starts from, so each remainder is the single-group product remainder.
+- *Joint influence curve.* Stacking the two groups gives the vector
+  `(IC_beta, IC_s1, ..., IC_sK)`, each centred and with finite variance, so the stacked estimator
+  is asymptotically normal with covariance `P_0[IC IC']` (a fixed-dimension stack of
+  asymptotically linear estimators). The plug-in `P_n[IC_n IC_n']` over the two groups' curves
+  estimates it. `covariance(names)` over marginal and stratum names, a contrast of a stratum
+  coefficient against the marginal coefficient, `heterogeneity_test(stratum=None)` and
+  `effect_curve(stratum=None)` all read this stack, as they read one group's curves today.
+- *Why not (a) or (b).* Option (a) stacks a marginal block beside the stratum blocks in one
+  fluctuation. When `beta_s = beta` for every `s` the marginal column equals
+  `sum_s P_n(S=s) block_s`, so the design is singular at the null of no effect modification by
+  `S`, and ill-conditioned near it, which is where a user who stratifies to test that question
+  is. Option (b), refusing the marginal names (rev 2), gives the same marginal estimator only
+  through a second fit and loses the joint stratum-versus-marginal inference. Option (d) keeps
+  the registered estimator, has no degenerate design, reuses the shipped one-vector alternation,
+  and gives the joint inference from one fit. Its cost is one more fluctuation solve per fit.
 
-What (b) gives up, stated in the docs: a contrast between a stratum coefficient and the marginal
-coefficient in one fit. A contrast between strata (`beta_1 - beta_0`), the usual question of
-effect modification by `S`, is available from the stacked stratum curves. On the difference scale
-the marginal names stay, because the identity above holds there.
+**Difference scale: kept as shipped.** There the stratified fluctuation already solves the
+marginal score (above), so the marginal names keep `IC_beta` from the one stratified fluctuation,
+and the joint curve is the stack of that fluctuation's curves. A separate unstratified group would
+be valid with the same influence curve, but it adds nothing first order. It would also break with
+every shipped stratified point target, which reads its marginal names from the stratified
+fluctuation. The two scales therefore differ in construction for a reason in the theory (whether
+`c_a` reads the coefficients), and the docs say so.
 
 The identity used by ST1: on both scales `beta_s` equals the block-`s` coefficients of the
 unstratified projection on the interacted basis `{1{S = s} phi(V)}_s`. The Gram of that basis is
@@ -415,11 +440,9 @@ licenses an interval there (1.4 (g4)).
   `effect_modification_data_refusal` (`:123-145`) keeps the continuous/vector and intermediate
   branches only (`EffectModificationSet.evaluate`, `:428-430`, refuses through it, so narrowing it
   is enough there). Add `effect_modification_ep_refusal(data) -> Refusal | None` with R7-ep-mt and
-  R7-ep-strata, and `STRATIFIED_RATIO_MARGINAL_REFUSAL` with R7-strata-crr-marginal.
+  R7-ep-strata.
 - `src/cleverly/estimators/tmle.py:4035-4067` (`_refuse_effect_modification_settings`): delete
-  the `repeats` and `n_bootstrap` raises (`:4064-4067`). Add the R7-strata-crr-marginal raise
-  when the contrast is the log ratio, `strata=` is declared and `estimands=` names a marginal
-  projection name.
+  the `repeats` and `n_bootstrap` raises (`:4064-4067`).
 - `src/cleverly/estimators/tmle.py:2782-2790`: unchanged call; its refusal no longer covers
   strata or a missing treatment, which now meet `missing_treatment_refusal` (`:2064-2075`) and
   `check_stratified_targets` (`:2788`).
@@ -430,7 +453,7 @@ licenses an interval there (1.4 (g4)).
 - `composite.py:681`: `missing_treatment_design_refusal` admits
   `axis in ("arm", "regime", "msm", "effect_modification")`.
 - `src/cleverly/study.py:4304-4327` (`_refuse_conditional_contrast`): unchanged call to the
-  narrowed data refusal, plus the R7-strata-crr-marginal check when `estimands=` is given.
+  narrowed data refusal.
   `study.py:5909-5952` (`_effect_modification_methods`): the `ep` record becomes unavailable with
   `effect_modification_ep_refusal(data)` when it is not `None`.
 - `src/cleverly/estimators/ep.py:1118-1145` (`EPEstimator.check`): raise
@@ -483,17 +506,26 @@ licenses an interval there (1.4 (g4)).
   that stratum's rows, until every block's score is solved. The block bookkeeping reuses the
   `StratumBlocks` helper (`targeting.py:1333-1400`), the helper of the reduction and mechanism
   alternations, which already holds per-stratum column blocks.
+- **Marginal log-ratio group** (review 2 finding 1). In the group loop (`tmle.py:5112-5176`), a
+  stratified log-ratio fit runs two groups on the same `nuisance`: the stratified projection
+  group above, and a marginal group that takes the existing `needs_projection` branch
+  (`_solve_projection`, `:5137-5145`) unchanged, on all rows, with its own
+  `fluctuations[group]` (`:5176`). `_groups(requested)` adds the marginal group only when
+  `data.has_strata` and the contrast is the log ratio; the difference scale keeps one stratified
+  group. The comment at `:5141-5142` is rewritten to say this.
 - **Estimates.** `tmle.py:6395-6470` (`_stratum_estimates`): for the projection group, call
   `effect_modification_coefficients` on each stratum's rows (`subset`) with the stratum's slice of
   the fluctuation; it normalises by the stratum mass (`influence.py:3374-3388`,
   `effect_modification.py:567-575`). Embed each curve with `embed_stratum_curve`
   (`_strata.py:61-70`, scale `n/n_s`). Names: `stratum_alias(parameter_name(target, arm=term),
   label)` (`targets/base.py:145`). The retarget (`tmle.py:5195-5222`) reads the marginal
-  estimates from the unstratified submodel; on the difference scale that stays (2.2), and on the
-  log ratio the marginal names are not produced under `strata=`.
+  estimates from the unstratified submodel; on the difference scale that stays (2.2). On the log
+  ratio the marginal names are read from the marginal group's own submodel and fluctuation, and
+  the stratum names from the stratified group's; both groups' influence curves enter the
+  estimates, so `covariance()` spans them (2.2, joint influence curve).
 - `src/cleverly/estimators/base.py:1484-1523` (`heterogeneity_test`) and `:1525-1620`
-  (`effect_curve`): add `stratum: Any = None`; with a label they read that stratum's names; with
-  `None` on a stratified log-ratio fit they raise R7-strata-crr-marginal. `_projection_names`
+  (`effect_curve`): add `stratum: Any = None`; with a label they read that stratum's names, and
+  with `None` the marginal names on both scales. `_projection_names`
   (`base.py:1425`) gains the same argument.
 - `src/cleverly/_support.py:780-781`: the key already adds the `strata` qualifier.
 
@@ -546,14 +578,14 @@ measured cells from `projection-compositions` and its limits sentence:
 | `T49.in_sample`, `T50.in_sample` | `splitting=("in_sample",)`, `kinds` Wald and `bootstrap` | `insample_2k`, `insample_crr_2k` |
 | `T49.missing_treatment`, `T50.missing_treatment` | `splitting=("in_sample",)`, `missing=("treatment",)` | `mtreat_4k`, `mtreat_dr_4k`; `mtreat_crr_4k` |
 | `T49.missing_both` | `splitting=("in_sample",)`, `missing=("outcome", "treatment")` | `mtreat_both_4k` |
-| `T49.strata` (marginal and stratum names), `T50.strata` (stratum names only; its limit states R7-strata-crr-marginal) | `qualifiers=("strata",)` | `strata_4k`; `strata_crr_4k` |
+| `T49.strata`, `T50.strata` (marginal and stratum names; the T50 limit says the marginal names come from their own unstratified group) | `qualifiers=("strata",)` | `strata_4k`; `strata_crr_4k` |
 | `T49.repeated`, `T50.repeated` | `splitting=("stacked", "repeated")` | `rep3_obs_4k`, `rep3_sl_2k`, `rep3_null_2k`, `rep3_power_4k`; `rep3_crr_4k` |
 
 A repeated row read under the split-adjustment reading of 5.0 is not added (its configuration
 stays experimental until a passing cell). The T49/T50 common limit at `_support_rows.py:3305-3308`
 ("strata=, an intermediate variable, missing treatment values, repeats and the bootstrap refuse")
-is rewritten to name only what still refuses (an intermediate, a cross-fitted missing treatment,
-the marginal log-ratio names under `strata=`).
+is rewritten to name only what still refuses (an intermediate, a cross-fitted missing
+treatment).
 
 `T51` and `T51.optimal` (`_support_rows.py:1410-1500`) cite `["learned-rule-ep",
 "learned-rule-ep-declared"]`. T51's `ep_limits[0]` ("A declared sieve or final learner reads
@@ -597,7 +629,8 @@ variant where the law of `V` differs by stratum.
 | --- | --- | --- |
 | ST1 | at a declared wrong `Qbar` and oracle `g`, both scales: the stratified fit's stratum coefficients and curves equal the unstratified fit on `Tensor(Indicators(S), basis)` with the same nuisances, to `1e-10`, and both equal the stratum functionals (double robustness). Mutation: the log-ratio blocks read at the marginal `beta` instead of `beta_s` miss the interacted fit by a limit computed at import (asserted at least `1e-3`) | the per-stratum `beta_s` in the log-ratio covariate; vanishes at a correct `Qbar` and on a law with a common effect |
 | ST2 | difference scale: at a declared wrong `Qbar` and oracle `g`, the marginal coefficients under strata equal the marginal functional, and at oracle nuisances their curve equals the Gateaux derivative | the marginal score is solved on the difference scale; vanishes at a correct `Qbar` |
-| ST2b | log ratio, the blocker (finding 1): a stratified log-ratio fit with no `estimands=` reports stratum names only; `estimands=` with a marginal name, `heterogeneity_test(stratum=None)` and `effect_curve(stratum=None)` raise R7-strata-crr-marginal with its text, the first before any learner. Deliberate-mutation control: on the ST1 law at the wrong `Qbar` and oracle `g`, a test-local reading of the marginal plug-in after the stratified fluctuation (rev 1's construction, the marginal block dropped) misses the marginal functional by a limit computed at import (asserted at least `1e-2`), while the same reading after the unstratified fluctuation is exact | that the refusal guards a nonzero first-order term; vanishes at a correct `Qbar` and on a law with a common effect |
+| ST2b | log ratio, witness of the marginal group (review 2 finding 1): on the ST1 law at a declared wrong `Qbar` and oracle `g`, the stratified fit's marginal `log_crr_projection[term]` estimates and influence curves equal those of an unstratified fit on the same supplied nuisances bit for bit (same group code path and inputs; `1e-12` if the solver's row order differs), and equal the marginal functional (double robustness). `covariance()` over one marginal and one stratum name equals the empirical covariance of the two groups' stored curves; `heterogeneity_test(stratum=None)` and `effect_curve(stratum=None)` equal the unstratified fit's | that the marginal names come from the unstratified group; the joint curve |
+| ST2c | deliberate-mutation control for ST2b: on the same law, the marginal plug-in read after the stratified fluctuation (rev 1's construction, the unstratified group skipped) misses the marginal functional by a limit computed at import (asserted at least `1e-2`), so ST2b fails if the engine reads the marginal names from the stratified group | the unsolved marginal score; vanishes at a correct `Qbar` and on a law with a common effect |
 | ST3 | nonzero witness: on the ST1 law each stratum's truth differs from the marginal truth by at least 0.05 (asserted at import), and each stratum estimate is exact at the wrong `Qbar` and oracle `g` | blocks collapsing to the marginal; vanishes on a law with a common effect |
 | ST4 | on the variant law, `max abs (M_s - M)` is at least 0.1 (asserted at import). Mutation: the full-sample `M` in place of `M_s` misses the stratum truth by the computed limit. Mutation: the curve embedding without `n/n_s` fails the stratum curve's Gateaux derivative and its variance (the point is unchanged, since scaling a block does not change the fluctuation span) | stratum Gram; stratum curve scaling |
 | ST5 | `heterogeneity_test(stratum=s)` equals the exact noncentrality on a two-stratum law with clusters summed within cluster | the stratum test |
@@ -777,7 +810,7 @@ bootstrap study does.
 | control `complete_case` | `mtreat_4k` fits | the projection on the rows with a recorded treatment, correct learners | must fail `bias` on the intercept (computed 0.825 SD; `W1` 0.013 SD is not a control row) | > 0.9999 at R = 1,000 (0.6 SD floor) |
 | control `no_treatment_observation` | `mtreat_dr_4k` fits | `pi_A` replaced by 1 in `g_c,a` | must fail `bias` on the intercept (computed −2.54 SD; `W1` at −0.51 SD is too near the 0.5 SD row rule to be declared) | > 0.9999 |
 | `strata_4k` | strata, difference, 4,000 | stacked, `strata=("S",)` | `interval_calibration` of the 3 marginal and 6 stratum coefficients (arm `__strata`, 9 rows) | family rule |
-| `strata_crr_4k` | strata, log ratio, 4,000 | same | `interval_calibration` of the 6 stratum coefficients (arm `__strata_crr`, 6 rows); the marginal names are refused (2.2) | family rule |
+| `strata_crr_4k` | strata, log ratio, 4,000 | same; marginal names from the unstratified group (2.2) | `interval_calibration` of the 3 marginal and 6 stratum coefficients (arm `__strata_crr`, 9 rows) | family rule |
 | control `marginal_as_stratum` | `strata_4k` fits | the marginal coefficients read against the stratum-1 truth | must fail `bias` on the intercept and `W1` (computed +2.80 and −1.35 stratum-1 SDs; `W3` is 0.00 and not a control row) | > 0.9999 |
 | `rep3_obs_4k` | observational, difference, 4,000 | stacked, `repeats=3` | `interval_calibration` (arm `__rep3`, 3) | family rule |
 | `rep3_crr_4k` | observational, log ratio, 4,000 | same | same (arm `__rep3_crr`, 3) | family rule |
@@ -786,8 +819,8 @@ bootstrap study does.
 | `rep3_null_2k` | hetero_trial `s = 0`, 2,000, R = 2,400 | `repeats=3` | `type_i_error` of `heterogeneity_test()` | 1.000 (size 0.05 against ceiling 0.10) |
 | `rep3_power_4k` | hetero_trial `s = 0.10`, 4,000, R = 1,000 | `repeats=3` | `power` | single-draw noncentrality 14.27 gives power 0.933; at a 10% variance inflation 0.907; pass 1.000 at R = 1,000 for either |
 
-**Arms and why.** Twelve arms, 42 gated calibration rows: four in-sample arms of 3 (Wald and
-bootstrap on each scale), three `mtreat` arms of 2, `__strata` of 9, `__strata_crr` of 6, and
+**Arms and why.** Twelve arms, 45 gated calibration rows: four in-sample arms of 3 (Wald and
+bootstrap on each scale), three `mtreat` arms of 2, `__strata` of 9, `__strata_crr` of 9, and
 three `rep3` arms of 3. An arm holds rows of one interval kind on one law and scale, so the pooled
 reading compares like with like. The Wald and bootstrap rows of one coefficient sit in separate
 arms although their pilot noise is strongly correlated (they share the point estimates, hence the
@@ -798,20 +831,25 @@ treatment is conservative for the family probability.
 
 **Computed R** (`calibration_family_pass_probability`, every true ratio 1, `tau = 0`, a common
 within-arm label correlation `rho` as a stand-in for the quadrature correlations; scratch
-computation for this plan):
+computation for rev 2.1 with arm sizes 3, 3, 3, 3, 2, 2, 2, 9, 9, 3, 3, 3):
 
 | pilots per arm | `rho` 0.3 | 0.5 | 0.8 |
 | --- | --- | --- | --- |
-| 2,400 | 5,200 | 5,600 | 7,200 |
+| 2,400 | 4,800 | 5,600 | 7,200 |
 | 3,200 | 4,400 | 4,800 | 6,000 |
 | 4,800 | 4,400 | 4,400 | 4,800 |
 
 **Declared pilots: 3,200 draws per arm**, including `insample_2k`, `insample_crr_2k` (bootstrap
 included) and `rep3_sl_2k`. From 3,200 to 4,800 the computed R falls by at most 1,200 while the
 `rep3_sl_2k` pilot alone rises by 49 CPU-h, so 3,200 is the smaller total at every `rho` above.
-**Budgeted R: 6,000** (covers `rho` up to 0.8 at `tau = 0`). The design test computes R from the
-pilots' ratios, their `heterogeneity_bound` and the quadrature correlations; if it exceeds 6,000,
-the run is rebudgeted at the computed R (5.0). At independent rows the product would be
+**Budgeted R: 6,000** (covers `rho` up to 0.8 when every pilot ratio is 1, `tau = 0`). **Range:**
+the pilot ratios set R as much as `rho` does. With 3,200-draw pilots at `rho = 0.5`, every arm at
+a pilot ratio of 0.98 gives R = 10,400 and every arm at 1.02 gives 12,400 (rev 2.1 computation,
+matching review 2 command C). The shipped siblings' calibrated ratios sit within ±0.02 of 1 (for
+example 0.985 and 1.008 in T51), so the plausible R runs from 6,000 to about 12,400. The design
+test computes R from the pilots' ratios, their `heterogeneity_bound` and the quadrature
+correlations; if it exceeds 6,000, the run is rebudgeted at the computed R and waits for queue
+time at that size (5.0). R is never lowered to fit the queue. At independent rows the product would be
 `0.999^48 = 0.964` at R = 3,600 under rev 1's 48 rows (finding 15); that reading ignored the
 pilot noise and is superseded by the table above.
 
@@ -822,9 +860,9 @@ term), seen through a wrong outcome regression, which is the only place it is fi
 `marginal_as_stratum`: that the stratum cells can see a stratum-specific effect.
 `se_over_root_r`: the plausible defect of reading three draws as independent replicates. The
 median rule's displacement term itself is invisible to any study cell at GLM learners and rests
-on RP2 and RP3; every `rep3_*` row publishes the `se_without_displacement` ratio. The log-ratio
-marginal score under `strata=` has no study cell: the names are refused, and ST2b shows the term
-the refusal guards.
+on RP2 and RP3; every `rep3_*` row publishes the `se_without_displacement` ratio. The marginal
+rows of `strata_crr_4k` measure the unstratified group inside a stratified fit in repeated
+sampling; ST2c shows the term that reading them from the stratified fluctuation would leave.
 
 **Comparator.** None run; no maintained package fits a projection TMLE of the CATE on a declared
 basis, with strata, repeats, a missing treatment or a bootstrap. The record states the absence.
@@ -840,14 +878,16 @@ a fifth of stacked; the smoke replaces these):
 | `insample_crr_2k` | about 20 s | 24 | 33 |
 | `boot_stacked_2k` (R = 1,000) | about 44 s | 12 | 12 |
 | `mtreat_*` (three groups) and `mtreat_dr_4k` (R = 1,000) | about 0.7 s | 2.7 | 3.7 |
-| `strata_*` | about 0.65 s | 1.6 | 2.2 |
+| `strata_*` (the log ratio solves two fluctuations, about 0.7 s) | about 0.65 to 0.7 s | 1.6 | 2.3 |
 | `rep3_obs_4k`, `rep3_crr_4k` | about 1.4 s | 3.4 | 4.6 |
 | `rep3_sl_2k` | about 111 s | 136 | 185 |
 | `rep3_null_2k`, `rep3_power_4k` | 0.6 to 1 s | 0.7 | 0.7 |
 | pilots, 3,200 per arm (`rep3_sl_2k` 99, in sample 28, GLM groups 6) | | 133 | 133 |
 | total | | **about 330 CPU-h** | **about 395 CPU-h** |
 
-Local 16-core queue: 21 to 25 h wall. The `rep3_sl_2k` group dominates; it runs as the second
+At R = 12,400, the top of the range, the same rows give about 660 CPU-h (`rep3_sl_2k` 382,
+in sample 110, the GLM groups 22, pilots and fixed parts 146); review 2 rounds this to 700. Local
+16-core queue: 21 to 25 h wall at the budgeted R, about 41 h at the top of the range. The `rep3_sl_2k` group dominates; it runs as the second
 declared run if the smoke measures its cost above 1.5 times the estimate.
 
 ### 5.2 `learned-rule-ep-declared` (gated)
@@ -928,16 +968,19 @@ binary `Y`).
 
 | study | CPU-hours | where | blocks |
 | --- | --- | --- | --- |
-| `projection-compositions` | 330 to 395 (budgeted 395) | local queue (one or two runs) | PR 1 |
+| `projection-compositions` | 330 to 395 at pilot ratios of 1 (budgeted 395); up to about 660 at pilot ratios within ±0.02 of 1 | local queue (one or two runs) | PR 1 |
 | `learned-rule-ep-declared` | 164 to 187 (budgeted 187) | local queue, after Fix-3 PR 2 | PR 1 |
-| total | **about 495 to 580** | 31 to 37 h wall on 16 cores | |
+| total | **about 495 to 580 budgeted; up to about 850 at the top of the range** | 31 to 37 h wall on 16 cores; up to about 53 h | |
+
+Both budgets follow the rebudget rule of 5.0: the design test's computed R replaces the budgeted R
+when it is larger, and the queue item is sized to it.
 
 ## 6. Docs (PR 1)
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/conditional-effects.md` | new sections "Missing treatments", "Baseline strata", "Repeated splits" and "Bootstrap" after "Weights, clusters and missing outcomes" (`:449`): estimand, conditions, curve, remainder verdict, what each consumer reads on a repeated fit (a table as `inference.md:192-197`, with `se_without_displacement`); the strata section states the marginal relation `beta = M^{-1} sum_s p_s M_s beta_s`, why the log ratio reports stratum coefficients only (2.2) and what that gives up; refusal table rows (`:490-524`) replaced; status table (`:526-545`) gains the new rows; evidence paragraphs for both studies |
-| `docs/user-guide/conditional-effects.md` | short reader-facing paragraphs: rows with an unrecorded treatment (in-sample fit), per-stratum effects (on the ratio scale, fit without `strata=` for the overall coefficients), repeating the split, and the bootstrap; plain words, linking the technical page for refusals and status |
+| `docs/technical-reference/conditional-effects.md` | new sections "Missing treatments", "Baseline strata", "Repeated splits" and "Bootstrap" after "Weights, clusters and missing outcomes" (`:449`): estimand, conditions, curve, remainder verdict, what each consumer reads on a repeated fit (a table as `inference.md:192-197`, with `se_without_displacement`); the strata section states the marginal relation `beta = M^{-1} sum_s p_s M_s beta_s` and why the log ratio reads its marginal names from a second, unstratified fluctuation while the difference scale reads them from the stratified one (2.2); refusal table rows (`:490-524`) replaced; status table (`:526-545`) gains the new rows; evidence paragraphs for both studies |
+| `docs/user-guide/conditional-effects.md` | short reader-facing paragraphs: rows with an unrecorded treatment (in-sample fit), per-stratum effects beside the overall ones, repeating the split, and the bootstrap; plain words, linking the technical page for refusals and status |
 | `docs/technical-reference/method-evidence/conditional-projection.md:217` | the sentence "`strata=`, ..., missing treatment values, repeated out-of-fold fits and the bootstrap refuse before fitting" names only what still refuses and links `projection-compositions` |
 | `docs/technical-reference/method-evidence/learned-rule-ep.md:222-223`, `:356` | a declared sieve or final learner no longer reads experimental on the EP rule; link `learned-rule-ep-declared` (the EP curve's own experimental labels stay) |
 | `docs/technical-reference/point-treatment-tmle.md` (EP rule learner subsection, `:1620-1680`) | declared sieve and learner read supported; the limit table of 2.5; `rule_disagreement` on EP fits; the exceptional-law paragraph names F27 and X11 (f2b) as 1.4 (g4) states |
@@ -945,7 +988,7 @@ binary `Y`).
 | `docs/technical-reference/inference.md:655-697` | the repeated point-fit refusal of `covariance()` now names the projection exception; the bootstrap paragraph lists `T49.in_sample` and `T50.in_sample` and the F2 reason |
 | `docs/architecture-invariants.md:290` | the status table's `median_covariance` entry covers point projection fits under repeats as well as longitudinal repeats |
 | `docs/technical-reference/dr-tmle/theorem.md:334-337` | "A regime mean and an arm-indexed msm= coefficient" adds the projection coefficients |
-| `docs/technical-reference/scope-and-refusals.md`, `evidence.md` | refusal and instrument rows, including R7-strata-crr-marginal |
+| `docs/technical-reference/scope-and-refusals.md`, `evidence.md` | refusal and instrument rows |
 | `docs/technical-reference/method-evidence/projection-compositions.md`, `learned-rule-ep-declared.md` | new evidence pages (generated tables), with the declared readings |
 | `docs/technical-reference/method-evidence/validation-grid.md`, `index.md` | grid rows |
 | `docs/references.md:241-251` (CCDDHNR) | add the projection to where the matrix rule is applied |
