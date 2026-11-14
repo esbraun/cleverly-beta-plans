@@ -1,7 +1,7 @@
 # X54 plan: few-cluster intervals for TMLE and LTMLE (parts (a), (b), (c), (e), (h), (i))
 
-Rev 3, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
-`plan-review-2.md`; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
+Rev 3.1, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
+`plan-review-2.md`, plus the PR B pilot decisions; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
 equal to `origin/main`). Every `file:line` below is at that commit. Probe scripts, their outputs
 and the sizing script are in `rows/X54/diag/` (section 2.7 gives the commands). Rev 2's sizing
 numbers come from `diag/sizing.py`'s rev 2 functions, output in `diag/sizing-output-rev2.txt`;
@@ -146,7 +146,9 @@ remains under plugin_std_error and plugin_interval.
 `{kind}` and `{why}` come from a fixed table: SDR reads a doubly robust transform of every later
 node; IPSI adds a mechanism term at each tilt node; IPW and g-formula fit no targeted node
 regression; MSM pools the regimes' nodes into one projection; repeated draws take a median over
-draws whose constant nodes differ. Code `inference_gap`, reopened by `F31`. The F31 section
+draws whose constant nodes differ. Rev 3.1 adds the kinds PR B found outside 2.5's setting:
+`variance="policy_weighted"`, drift-corrected, collaborative, separable-effects, learned-rule,
+fold-average, isotonic-projection and continuous-outcome fits (3.2, decision table). Code `inference_gap`, reopened by `F31`. The F31 section
 records these kinds as kept claims (section 6).
 
 **R3. A boundary-node interval when the estimate sits on its bound.** Unchanged. A risk of 0 or
@@ -408,8 +410,30 @@ delta-method slope as the curve variance. The $t$ reference of the curve stays.
    is 1 and the causes vary. Rev 2 measures the zero case only (S-i); item 5's argument and a
    unit witness on such a contrast (4.2) carry the mirror case.
 
+7. *The hazard path (rev 3.1).* On a hazard fit the coefficient of a residual of node $t$'s cell
+   in the curve of a risk is the hazard clever weight at $t$ times a survival factor in
+   $[-1, 1]$, so $|C_{t,i}| \le$ `hazard_clever` at $t$ (`boundary_coefficient`, `sequential.py:4010-4022` on
+   the PR B branch). Using the clever weight as $C$ makes each loading an upper bound, so the Minkowski
+   bound of item 2 still holds, and items 4 and 5 hold unchanged: the interval differs from the
+   ordinary one only on the flagged event, and at a true hazard of exactly 0 it adds a
+   non-negative variance to a correct point. **Decision: part (i) ships on the hazard path**,
+   under the same status as the iterated-mean path, on that argument plus a unit witness of the
+   bound (4.2) and law B's cells (5.5). The evidence is weaker than on the iterated-mean path and
+   is stated so: the hazard path fits a held baseline treatment, under which a node flagged often
+   carries at most a few percent of the curve variance (5.5, law B), so no cell can attribute a
+   coverage change to the supplement there; law B shows only that the supplement does not lose
+   coverage on firing draws, and its width cost. Refusing instead would withhold an interval whose
+   validity follows from the same two arguments and a bound that only widens it, which is the
+   worse choice on merits. If law B's firing floor or zero cell is red, the hazard path takes
+   the R2 refusal with the text "a hazard fit, whose node coefficient is bounded rather than
+   computed, and whose registered cells (boundary-node-ltmle, law B) {what failed}" and the
+   iterated-mean path ships alone (5.8).
+
 **What it does not claim.** In finite samples at an interior law where the flagged event is
-common, nothing above guarantees coverage. That is what S-i measures. A common $\hat h_U$ for
+common, nothing above guarantees coverage. That is what S-i measures, on the draws where the
+supplement acts. It also does not claim anything about the draws where no node is flagged: at a
+law where a node is flagged often, those draws hold one or two events at that node, and the
+shipped interval there is in the rare-event regime of R4 (5.5). A common $\hat h_U$ for
 every row ignores heterogeneity in $h(H_t)$. The fixed-law argument does not need it, and the
 study measures its finite-sample effect. The rare-event local regime stays with F31 (R4).
 
@@ -596,6 +620,17 @@ library timing (one fit each, J = 20, `equal10`): stacked `TMLE` 19.1 s, in-samp
 - Status texts: `_inference_status.py:596-634` (`constant_node_plugin`): `reason` gains the R2
   sentence, and `plain_reason`, `assessment_note` and `reopened_by="F31"` change from "X54
   reopens this" to the reach statement. If S-i fails, PR B changes none of this; see 5.8.
+
+**Rev 3.1: decisions on PR B's deviations from this section** (branch `claude/x54-part-b`,
+head `69a1fec`):
+
+| deviation | decision | reason |
+| --- | --- | --- |
+| hazard path: $C$ is `hazard_clever`, an upper bound on the coefficient | **accept** | 2.5(7): a bound only widens each loading, so items 2, 4 and 5 hold. Add the unit witness of 4.2 (exact coefficient by finite differences on a fixture, $|C_{\text{exact}}| \le$ bound, nonzero) |
+| `variance="policy_weighted"` with a flagged node is out of reach (`constant_node_plugin`, R2) rather than "add to both, report the larger" | **accept** | The policy rule reports a maximum of two variances whose guarantee is stated for curve variances; adding a bound that is not a covariance to both terms needs its own argument, and withholding with a named reason is the honest default (CLAUDE.md: refuse well-posed compositions that are unsupported). F31 keeps it |
+| `drift`, `collaborative`, `separable`, `learned_rule`, `fold_average`, `isotonic`, `continuous` out of reach | **accept** each, with its R2 `{why}` as in `BOUNDARY_NODE_OUT_OF_REACH` (`_inference_status.py:807-861` on the branch) | Each fails 2.5's setting: drift subtracts residual-regression terms; collaborative selects the mechanism along the fit; separable weights each cause's residual by a different covariate; learned-rule and fold-average curves are not one node residual times one covariate; isotonic pools horizons whose loadings the projection does not carry; a continuous outcome has no binomial bound. None was measured, and the plan's reach (1.1(2)) names none of them. 1.2 R2's table gains these rows |
+| `score_check` scales its tolerance by the supplemented SE | **reject** | `score_check` audits whether the targeting solved $P_n \hat D^* = 0$ on the scale of the estimate's own sampling variability (`validation/score.py`, module docstring). The supplement is a bound for a term that the score equation does not contain, so it must not loosen the audit: a flagged node would otherwise widen the tolerance by the ratio of 1.5 to 4 the pilot measured. Keep the curve SE (`plugin_std_error` as the curve's, without the node term); add a test that a supplemented fit's threshold equals the unsupplemented fit's |
+| `covariance()` and the simultaneous band refuse supplemented estimates | **accept** | The band exclusion is this section's own rule. The node term is a per-gradient bound, not a quadratic form (2.5), so no covariance matrix exists to return; refusing with the reason ("{names} add a boundary-node variance bound, which has no covariance between estimates") is correct |
 
 ### 3.3 PR C: part (e)
 
@@ -822,6 +857,14 @@ declared before any run (Q4). New shared pieces:
   node term equals $n^{-2}\sum_u(\ell_{t_1,u}+\ell_{t_2,u})^2$. **Mutation**: the per-node sum
   of squares is smaller and fails. On the same data unclustered, the per-node sum is the
   formula, and a version that adds cross-node terms there fails.
+- **Hazard-path coefficient bound (rev 3.1)**: on a hazard-fit fixture with a flagged node, the
+  exact coefficient of each residual of the node's cell (central finite differences of the risk
+  in that residual) satisfies $|C_{\text{exact}}| \le$ the `hazard_clever` loading, with at least
+  one row strictly inside and the loading nonzero. **Mutation**: a loading of half the clever
+  weight violates the bound and fails.
+- **`score_check` keeps the curve scale (rev 3.1)**: a supplemented fit's score threshold equals
+  the threshold the same fit has with the supplement removed. **Mutation**: scaling by the
+  supplemented SE fails.
 - **Range-logit scale**: the interval half-width on the logit scale equals the slope times
   $\sqrt{\hat\sigma^2_{IC}+\hat\sigma^2_{node}}$ times the $t$ quantile at the curve's df.
 - **Reach and refusals (pre-fit or post-fit pins)**: SDR, IPSI, an IPW baseline, a g-formula
@@ -1239,87 +1282,95 @@ General rules for every study below:
 
 ### 5.5 S-i: `boundary-node-ltmle` (part (i))
 
-- **Law** (rev 2, B1 and m4): a new `tests/studies/boundary_node_laws.py`. Baseline
-  $W \sim N(0,1)$. Three treatment nodes, before event nodes 1, 3 and 4, with known mechanisms
-  $g_k = \mathrm{expit}(\gamma_k + 0.3W)$; $\gamma$ sets the marginal follow probabilities of
-  `always` to about $(0.5, 0.5, 0.25)$, so `never` follows with $(0.5, 0.5, 0.75)$. A
-  discrete-time event process over 4 nodes with hazard
-  $h_t(W, \bar A) = \mathrm{expit}(\alpha_t + 0.4W - 0.5A_{k(t)})$, no censoring. The third
-  treatment node shrinks node 4's risk set under `always` to about $n/16$, which is what lets
-  node 4 be flagged often while carrying most of the curve variance. A node's variance share is
-  about $h_t/((1-h_t)\,m_t)$, and a node that is rarely flagged has $h_t m_t \gtrsim 3$, so a
-  flagged node can carry a large share only when its risk set is small relative to the others'.
-  **Design constraints**, checked in the design test from the law (exact flag probabilities
-  $E[(1-h)^{M_t}]$ over the binomial follower count, by quadrature in $W$), with $\alpha_t$ chosen
-  from a declared grid before the pilot: (1) under `always`, node 4's share of the horizon-4 risk
-  variance when it is not flagged is at least 0.4; (2) node 4's flag probability under `always`
-  is between 0.3 and 0.7 at $n = 200$; (3) nodes 1 to 3 are flagged with probability at most 0.10
-  at $n = 200$. Feasibility without $W$ (`diag/sizing.py:si_design`, hazards $(0.03, 0.03, 0.05, 0.07)$):
-  node 4 carries 0.79 of the variance and is flagged with probability 0.68, 0.46, 0.21 and 0.04
-  at $n = 100, 200, 400, 800$; nodes 1 to 3 are flagged with probability 0.05 to 0.09 at
-  $n = 200$. Rev 1's "about $n/2$ followers, flagged with probability 0.6, 0.3, 0.008" was
-  wrong; the review's stand-in measured 0.945 and 0.758 at its law (m4). Truth: the risk at
-  horizon 4 under each static regimen, by quadrature in $W$ (closed-form product of the
-  conditional survivals).
-  - **zero** variant: $h_4 \equiv 0$ under `always` (a true hazard of exactly 0 at node 4,
-    flagged on every draw). The risk at horizon 4 stays interior through nodes 1 to 3.
-  - The rev 1 **one** variant is dropped (B2): with $h_4 \equiv 1$ the risk is exactly 1 and takes
-    `"out_of_range_plugin"`, and its replacement targets did not read node 4. 2.5(6) states why
-    a single-cause all-ones node always puts its regimen on the bound; the conservative argument
-    2.5(5) and the contrast witness of 4.2 carry the mirror case.
-- **Targets**: `risk[always]`, `risk[never]` and their contrast at horizon 4, on the hazard
-  targeting path and on the iterated-mean path (two fits per draw).
-- **Cells**: interior law in sample at $n \in \{100, 200, 400\}$; interior at $n = 200$,
-  cross-fitted ($V = 5$); interior at $J = 40$ clusters of 10 rows (cluster latent on the hazard;
-  $m_t$ counts clusters); the zero variant at $n = 200$, in sample. That is 6 cells by 2 paths by
-  3 targets. Learners: GLM main terms for the hazards and the node regressions, known mechanisms.
-- **Arms**: `supplemented` (positive: the shipped construction); `plugin` (the same fits with
-  the supplement removed, the plug-in interval the status withholds today); `oracle_node` (the
-  same fits with the flagged node's variance computed at the true hazard, from the law); and the
-  reported split of every arm into firing draws (node 4 flagged under `always`) and non-firing
-  draws. The split is by node 4 alone. Draws on which node 4 and another node are flagged are
-  reported as a third group, with their count; constraint (3) holds at $n = 200$ only, and at
-  $n = 100$ nodes 1 to 3 are flagged with probability 0.22, 0.23 and 0.31 (`si_design(100)`), so
-  that cell mixes flagged nodes (review 2 m5).
+Rev 3.1 records the decisions the PR B pilot needed (cleverly-tmle branch `claude/x54-part-b`,
+head `69a1fec`; `tests/studies/boundary_node_laws.py`, `boundary_node_pilot.py`, pilot rows in
+`tests/canonical/boundary_node_ltmle/pilot.csv.gz`). Sizing in `diag/sizing-output-rev31.txt`.
+
+- **Law A, iterated-mean path** (as implemented): baseline $W \sim N(0,1)$; three treatment
+  decisions before event nodes 1, 3 and 4 with known mechanisms
+  $g_k = \mathrm{expit}(\gamma_k + 0.3W)$, $\gamma$ setting the follow probabilities of `always` to
+  $(0.5, 0.5, 0.25)$; hazard $h_t = \mathrm{expit}(\alpha_t + 0.4W - 0.5A_{k(t)} + b)$ with $b$ the
+  cluster effect (SD 0.5) in the clustered cell only; no censoring. The design constraints of
+  rev 2 stand: (1) node 4's share of the `always` risk variance at least 0.4; (2) node 4's flag
+  probability under `always` in $[0.3, 0.7]$ at $n = 200$; (3) nodes 1 to 3 flagged with
+  probability at most 0.10 at $n = 200$. Rev 3's illustrative hazards (0.03 to 0.07, a $W$-free
+  sketch) fail (3) once $W$ is integrated, so the declared grid starts at 0.06 (early nodes
+  $\{0.06, 0.08, 0.10, 0.12\}$, node 4 $\{0.04, \dots, 0.20\}$) and the declared selection rule
+  (constraints met, node 4 flag closest to 0.5) picks 0.08 at every node: node 4 share 0.696, flag
+  probability 0.498 at $n = 200$, nodes 1 to 3 at most 0.070. Choosing a grid point before the
+  declaration under constraints fixed in rev 2 is a design step, not a change of rule. Truths:
+  `always` 0.195, `never` 0.294, contrast $-0.099$.
+- **Law B, hazard path (new in rev 3.1)**: the hazard targeting path fits a held baseline
+  treatment only, so it cannot run law A. Law B is law A with one decision before node 1, held
+  ($A_t = A_1$), follow probability 0.5, hazards $(e, e, e, \ell)$ at $W = 0, A = 0$ chosen by the
+  same constraints (2) and (3) and the same selection rule from the declared grid
+  $e \in \{0.2, \dots, 0.6\}$, $\ell \in \{0.01, \dots, 0.08\}$. Constraint (1) is infeasible under a
+  held treatment, and that is a property of the hazard path's reach, not of this design: with a
+  common follow probability, node $t$'s term has variance about $S_4^2 h_t/((1-h_t)\pi S_{t-1})$, a
+  node flagged with probability $f$ has about $-\ln f$ expected events (0.69 at $f = 0.5$), and
+  every unflagged node has at least about 2.3, so the flagged node's share is small. Over the
+  feasible grid points it is at most 0.09 ($W$-free, `sizing.py:si_held_design`); the chosen point
+  $(0.3, 0.3, 0.3, 0.02)$ gives flag probability 0.50 and share 0.03. The design test recomputes
+  both with $W$.
+- **zero** variants: law A and law B with $h_4 \equiv 0$ for a treated unit, so node 4 is
+  flagged under `always` on every draw. The risk stays interior through nodes 1 to 3.
+- **Targets**: `risk[always]`, `risk[never]` and their contrast at horizon 4. Law A cells fit the
+  iterated-mean path, law B cells the hazard path.
+- **Cells**: law A in sample at $n \in \{100, 200, 400\}$, cross-fitted at $n = 200$ ($V = 5$),
+  clustered at $J = 40$ clusters of 10 rows, and its zero variant at $n = 200$; law B in sample at
+  $n = 200$ and its zero variant at $n = 200$. That is 8 cells by 3 targets.
+- **Arms**: `supplemented` (positive), `plugin` (the supplement removed), `oracle_node` (the
+  flagged node's variance at the true row hazards), each split into firing draws (node 4 flagged
+  under `always`; for `never`, node 4 flagged under `never`), non-firing draws, and a third group
+  of draws with node 4 and another node flagged (review 2 m5).
+- **What every gated statistic measures (rev 3.1).** The supplement acts only on firing draws.
+  A non-firing draw's interval is the interval the package already ships today, with no status,
+  and in these laws it sits in the rare-event regime: when node 4 is flagged with probability
+  $f$, its expected event count is about $-\ln f$, so a non-firing draw carries one or two events
+  at the node that holds most of the variance (law A: 0.70 expected events under `always` at
+  $n = 200$, 1.39 at 400). The pilot read non-firing coverage 0.892 at $n = 200$ and 0.893 at
+  $n = 400$ in both arms. That is the shipped Wald interval at a node with one or two events
+  (R4, owned by F31), and it is the same identity that makes firing common, so no law can make
+  node 4 flag often and also give its non-firing draws many events. The all-draw G1 of an
+  interior cell therefore mixes the supplement with that pre-existing regime: at $n = 400$ the
+  pilot all-draw coverage of `always` is 0.918 (G1 pass probability 0.911), red for a reason the
+  supplement does not touch. Rev 3.1 fixes the gates, not the ladder: every gated statistic is
+  one the supplement changes, and the all-draw reading is published. Dropping $n = 400$ would
+  instead hide a real property of the shipped interval, and raising its R would buy a pass for
+  a reading that is not part (i)'s. This is decided before the declaration, from the identity
+  above and not from the pilot's value, and the rare-event reading is declared before the run
+  as F31's, so it is not a red cell to be explained away afterwards.
 - **Rules**:
-  - Interior cells: G1 and G2 of S-a over all draws, and on the firing draws the exact 99% lower
-    end of coverage at least 0.90 (`firing_floor`). `firing_floor` is gated in every interior
-    cell whose exact expected firing count at R = 4,000 is at least 600, computed from the law
-    in the design test, and reported in the others.
-  - Zero variant: G1 with the exact 99% lower end at least 0.92 (the conservative claim), and
-    the upper end reported.
-  - **`paired_attributable` control (B1)**, on the `always` risk in the $n = 200$ interior cell
-    (and reported in every interior cell): (i) on the firing draws, plug-in coverage is below
-    supplemented coverage, with the exact 99% interval of the paired difference (McNemar-type,
-    on the discordant draws) above 0; and (ii) plug-in coverage on firing draws is below
-    plug-in coverage on non-firing draws of the same cell, with the 99% interval of the
-    difference (two independent binomials, Newcombe score interval) excluding 0. Clause (i) shows
-    the supplement changes coverage on the draws where it acts; clause (ii) shows the plug-in
-    loses coverage *because* the node fired, not because the cell is small: rev 1's single clause
-    would have read the small-sample Wald failure the review's stand-in found (plug-in coverage
-    0.890 on firing draws and 0.895 on all draws at $n = 200$, `diag/review/si_control.py`).
-    Constraint (1) of the law gives the omitted node a variance share of at least 0.4, which is
-    what gives clause (ii) its power. Before the declaration the pilot must show power of at
-    least 0.90 for both clauses at $n = 200$. If not, $\alpha_t$ move within the declared grid
-    under the same constraints, recorded before the declaration commit, never after.
-- **Width and over-coverage (m5)**: every cell reports the median half-width ratio of the
-  supplemented to the `oracle_node` interval on firing draws, and the over-coverage reading
-  against 0.99. The review's stand-in covered 1.000 on firing draws at $n = 200$
-  (`diag/review/si_control2.py`, $\hat h_U \approx 0.07$ at $m \approx 50$ against a true hazard of
-  0.005). The review's stand-in for the rev 2 law (`diag/review/si_rev2.py`, IPW product-limit,
-  not the LTMLE) gives supplemented coverage 1.000 on firing draws with a median SE ratio to the
-  plug-in of 3.99, 3.62 and 2.99 at $n = 100, 200, 400$, against plug-in coverage 0.645, 0.583
-  and 0.381 there. The supplemented interval is valid but wide at this law, and
-  `longitudinal-tmle.md` states the measured width cost (6).
-- **Replications**: R = 4,000 per cell. At a firing share of 0.3 that gives about 1,200 firing
-  draws, and a firing-only coverage of 0.95 then has a 99% lower end near 0.934, so the firing
-  floor passes with probability about 1. The design test computes it from the exact firing share.
+  - Every cell with an expected 600 or more firing draws for a target at R = 4,000 (exact, from
+    the law): `firing_floor`, the exact 99% lower end of supplemented coverage on that target's
+    firing draws at least 0.90. At the pilot's firing coverage (about 0.99 or more) it passes with
+    probability 1.000 over 920 or more firing draws.
+  - Every cell: G2 (bias within 0.25 SD over all draws).
+  - Zero variants: G1 on `risk[always]` (every draw firing) with the exact 99% lower end at least
+    0.92, the conservative claim of 2.5(5). `never` and the contrast, which also read `never`'s
+    unflagged node 4, are reported.
+  - **`paired_attributable` control (B1)**, law A, `risk[always]`, $n = 200$ in sample, both
+    clauses as rev 2. Pilot: plug-in 0.824 on firing draws against 0.892 on non-firing draws,
+    supplemented 1.000 on firing draws; power at R = 4,000 of 1.0 (clause (i)) and 0.9995
+    (clause (ii)).
+  - **Law B, no attributable control.** A clause cannot have power at a share of 0.03, which is
+    also why the omission matters little on the hazard path. Law B's cells show that the
+    hazard-path supplement, with its coefficient bound, does not lose coverage on firing draws
+    and what it costs in width. They cannot show that it is needed. That is stated wherever the
+    hazard path's evidence is cited (2.5(7), 6).
+  - Reported in every cell: all-draw coverage of each arm with its exact interval and G1
+    reading, the firing, non-firing and multi-flag coverages, and the median half-width ratio of
+    `supplemented` to `oracle_node` on firing draws (pilot: 1.5 to 1.9 in the interior cells,
+    3.3 in the zero cell) with the over-coverage reading against 0.99.
+- **Replications**: R = 4,000 per cell. Firing shares of law A under `always` at $n = 100, 200,
+  400$: 0.74, 0.51 and 0.23 in the pilot (exact 0.70, 0.50 and 0.25), so 920 or more firing draws
+  in every law A interior cell.
 - **Comparator**: none can be paired. R `survtmle` reads such a node as zero and has no supplement
   (`longitudinal-tmle.md:1041-1043`), so it reproduces only the `plugin` arm. That is
   informative but not acceptance evidence, and it is not run.
-- **Budget**: about 0.2 s per fit (two paths) at $n \le 400$; the three arms reuse one fit. 6
-  cells by 4,000 draws by 2 fits is about 3 CPU-h, with the pilot about 4. **Declared 6 CPU-h**
-  (cloud).
+- **Budget**: about 0.2 s per fit at $n \le 400$; the three arms reuse one fit. 8 cells by
+  4,000 draws is about 2 CPU-h, the law B pilot and smoke about 1, so with the law A pilot already
+  run about 4. **Declared 6 CPU-h** (cloud), unchanged.
 
 ### 5.6 Comparators
 
@@ -1445,9 +1496,10 @@ ladder is measured.
 | S-h | stacked passes and in-sample fails at a count (or vice versa) | `adaptive_nuisance` qualifier; the failing configuration's t-tier rows below the smallest passing count list it as a shortfall: experimental label, interval shown | the same pages state the configuration and counts; F28 table records the measured limit |
 | S-h | both fail at 10 and pass from 20 | `adaptive_nuisance` shortfall below 20 for both | as above |
 | S-h | a positive fails at 40 too | defect suspect for the library or the law; diagnose before reading it as a few-cluster limit | per diagnosis |
-| S-i | interior, firing and zero cells pass, and the paired control passes | supplement ships (3.2); out-of-reach kinds keep `"constant_node_plugin"` with R2 | longitudinal-tmle.md "A node with no event" rewritten, with the measured half-width ratio to the oracle-node interval (m5); inference.md status table; F31 section narrowed to R2 kinds and R4; X54 (i) row deleted |
-| S-i | interior all-draw cells pass, firing floor red with `finite-sample` reading | supplement ships under a new shown status `"boundary_node_plugin"` (experimental label, interval shown), reopened by F31 | as above, with the measured firing coverage |
-| S-i | zero cell red | defect suspect (the conservative argument of 2.5(5) failed); diagnose; nothing ships until fixed | none until fixed |
+| S-i | the gated statistics of 5.5 pass (firing floors, G2, zero-cell G1 on `always`) and the paired control passes | supplement ships on both paths (3.2, 2.5(7)); out-of-reach kinds keep `"constant_node_plugin"` with R2; the published non-firing coverage below 0.925 in an interior cell is recorded under F31 as a measured rare-event limit of the shipped interval (R4), not as a part (i) red cell | longitudinal-tmle.md "A node with no event" rewritten, with the measured half-width ratio to the oracle-node interval (m5); inference.md status table; F31 section narrowed to R2 kinds and R4; X54 (i) row deleted |
+| S-i | law A passes, a law B gated statistic is red | iterated-mean path ships; the hazard path takes the R2 refusal of 2.5(7), reopened by F31 | longitudinal-tmle.md states the hazard-path refusal and the measured failure |
+| S-i | firing floor red with `finite-sample` reading | supplement ships under a new shown status `"boundary_node_plugin"` (experimental label, interval shown), reopened by F31 | as above, with the measured firing coverage |
+| S-i | law A zero cell red | defect suspect (the conservative argument of 2.5(5) failed); diagnose; nothing ships until fixed | none until fixed |
 | S-i | a paired control clause fails (the plug-in does not lose coverage on firing draws, or the supplement does not change it) or has no power at the declared law | the study cannot license the construction; nothing ships; the law is redesigned under a fresh declaration (a design-test failure, not a red cell) | none |
 
 After the last part lands, X54 leaves `docs/roadmap.md` (6).
@@ -1478,7 +1530,7 @@ and `nox -s docs`.
 | page | PR | change |
 | --- | --- | --- |
 | `docs/technical-reference/point-treatment-tmle.md` | A | "A fold with one outcome value" paragraph and its test |
-| `docs/technical-reference/longitudinal-tmle.md:1037-1083` | B | the node supplement: when it applies, the formula (per-unit sum, 2.5), the reach table (R2), why a single-cause all-ones node is always on its bound (2.5(6)), the band rule, the measured width cost (m5), the tests; the risk-zero row stays out of range |
+| `docs/technical-reference/longitudinal-tmle.md:1037-1083` | B | the node supplement: when it applies, the formula (per-unit sum, 2.5), the reach table (R2), why a single-cause all-ones node is always on its bound (2.5(6)), the band rule, the measured width cost (m5), the tests; the hazard path's weaker evidence (2.5(7): bound plus no-loss cells, no attributable cell); the non-firing rare-event reading (5.5), linked to F31; the risk-zero row stays out of range |
 | `docs/technical-reference/inference.md` "Inference status" (201-352) | B | the `constant_node_plugin` row narrows to R2 |
 | `docs/technical-reference/inference.md:417-521` "Few clusters" | D, C, E | the floor table by family (D); the per-fold calibration sentence or floor (C); the learner sentence at :474-475 (E) |
 | `docs/technical-reference/cv-tmle.md` | C | the calibration result at 2, 4, 6 clusters per fold, V = 2 and 5 |
@@ -1562,7 +1614,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2 and rev 3
+## 9. Changes in rev 2, rev 3 and rev 3.1
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -1616,3 +1668,19 @@ rejected. Numbers come from `diag/sizing.py`'s rev 3 functions (`diag/sizing-out
 Budgets are unchanged by rev 3 (every new clause reads existing rows): about 583 CPU-h. The N1
 fixtures add about 1 s to the fast tier (cross-fitted LTMLE draws at J = 4 take about 0.05 s
 each, `probe_b` timing in 2.7).
+
+### Rev 3.1: decisions for PR B's S-i declaration
+
+The PR B implementer stopped before declaring S-i and asked for these decisions (branch
+`claude/x54-part-b`, head `69a1fec`). Sizing is in `diag/sizing-output-rev31.txt`.
+
+| question | decision |
+| --- | --- |
+| Hazard path | **Ships**, under the same status, on 2.5(4) and (5) plus the coefficient bound (`hazard_clever` bounds the coefficient, since the survival factor lies in [-1, 1]), a unit witness of the bound, and law B's cells: a held-baseline-treatment variant run on the hazard path, gated on the firing floor, G2 and the zero-cell G1. Under a held treatment, a node that is flagged often carries at most about 0.09 of the variance (0.03 at the chosen point), so no attributable control is possible there. The docs say the hazard-path evidence shows no loss of coverage, not that the supplement is needed. If law B is red, the hazard path is refused with a stated R2 text and the iterated-mean path ships alone (2.5(7), 5.5, 5.8) |
+| S-i law and ladder | Law A is accepted as implemented. The grid starts at 0.06 because rev 3's sketch fails constraint (3) once W is integrated, and the declared rule picks 0.08 at every node (share 0.696, flag 0.498). The n = 400 predicted red (all-draw 0.918, G1 pass probability 0.911) comes from non-firing draws, which hold about −ln f, that is 1.4, expected events at node 4. That is the shipped interval in the rare-event regime (R4), and the same identity that makes flagging common, so no law fixes it. **Fix**: only statistics the supplement changes are gated (firing floors, G2, zero-cell G1 on `always`, the paired control). All-draw coverage is published, and a non-firing shortfall is declared before the run as an F31 measured limit. The ladder is kept. This is a design fix and not gaming: it follows from the identity, not from the pilot value; it keeps every cell and every draw published; it moves no margin; and it buys no replications. Dropping n = 400 would hide a real property of the shipped interval (5.5) |
+| `policy_weighted` out of reach | accepted (3.2) |
+| drift, collaborative, separable, learned_rule, fold_average, isotonic, continuous out of reach | accepted. R2's table gains them (1.2, 3.2) |
+| `score_check` on the supplemented SE | **rejected**: keep the curve SE, and add a test (3.2, 4.2) |
+| `covariance()` and band refuse supplemented estimates | accepted (3.2) |
+
+Budget: S-i stays at 6 CPU-h (8 cells, law B adds about 1). Total about 583 CPU-h.

@@ -292,3 +292,50 @@ def rev3_two_level():
         cell = paired_noninferiority(d, 0.04, 2000, margin=-0.03)
         pooled = paired_noninferiority(d, 0.04, 2000 * 36, margin=-0.01)
         print(f"  true diff {d}, discordant 0.04: cell {cell:.4f} family36 {family_pass([cell]*36):.3f}; pooled {pooled:.4f}")
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.1 additions (PR B pilot decisions).  Run: python -c "import sizing; sizing.rev31()"
+# ---------------------------------------------------------------------------------------------
+
+
+def si_held_design(haz, n, follow=0.5):
+    """Held baseline treatment (the hazard path's reach), no W: node flag probabilities under one
+    regimen and node 4's share of the efficient variance of the horizon-4 risk.
+
+    Node t's term variance is S_4^2 h_t / ((1 - h_t) pi S_{t-1}) (boundary_node_laws.node_variances
+    with pi constant over nodes); flagged = risk set non-empty and one value.
+    """
+    s, flags, before = 1.0, [], []
+    for h in haz:
+        p = follow * s
+        q1, q0 = p * h, p * (1 - h)
+        flags.append((1 - q1) ** n + (1 - q0) ** n - 2 * (1 - p) ** n)
+        before.append(s)
+        s *= 1 - h
+    terms = np.array([s**2 * h / ((1 - h) * follow * b) for h, b in zip(haz, before)])
+    return np.array(flags), float(terms[-1] / terms.sum()), 1 - s
+
+
+def rev31():
+    print("Identity: a node flagged (all zero) with probability f has about -ln f expected events")
+    print("  ", {f: round(-np.log(f), 2) for f in (0.7, 0.5, 0.3, 0.25)})
+    print("Held baseline treatment: grid early in (0.2..0.6), last in (0.01..0.08), n=200, follow 0.5")
+    feasible = []
+    for e in (0.2, 0.3, 0.4, 0.5, 0.6):
+        for last in (0.01, 0.02, 0.03, 0.05, 0.08):
+            flags, share, risk = si_held_design((e, e, e, last), 200)
+            if flags[:3].max() <= 0.10 and 0.3 <= flags[3] <= 0.7:
+                feasible.append((e, last, round(flags[3], 3), round(share, 3), round(risk, 3)))
+    for row in feasible:
+        print("   early, last, node-4 flag, node-4 share, risk:", row)
+    print("  largest node-4 share over feasible points:", max(r[3] for r in feasible))
+    chosen = min(feasible, key=lambda r: abs(r[2] - 0.5))
+    print("  chosen (flag closest to 0.5):", chosen)
+    for n in (100, 200, 400):
+        flags, share, _ = si_held_design((chosen[0],) * 3 + (chosen[1],), n)
+        print(f"   n={n}: flags {np.round(flags, 3)}")
+    print("Pilot-rate sizing (PR B pilot, 400 draws/cell), R=4000:")
+    print("  G1 at all-draw 0.918:", round(g1_pass(0.918, 4000), 3), " at 0.947:", round(g1_pass(0.947, 4000), 3))
+    print("  firing floor (lower end >= 0.90) at firing coverage 0.99 over 920 / 2000 firing draws:",
+          round(shown_lower_pass(0.99, 920, floor=0.90), 4), round(shown_lower_pass(0.99, 2000, floor=0.90), 4))
