@@ -1,0 +1,10 @@
+{"law": "C", "n": 2000, "draw": 0, "dm_best_step": 0.02214, "dm_step_arg": "(104, 0.0)", "dm_best_v2": 0.00906, "dm_v2_arg": "(104, 3.0)", "rev2": 0.0764}
+{"law": "C", "n": 2000, "draw": 1, "dm_best_step": 0.0225, "dm_step_arg": "(104, 0.01)", "dm_best_v2": 0.01024, "dm_v2_arg": "(104, 3.0)", "rev2": 0.06626}
+{"law": "C", "n": 2000, "draw": 2, "dm_best_step": 0.03795, "dm_step_arg": "(104, 0.1)", "dm_best_v2": 0.00828, "dm_v2_arg": "(104, 1.0)", "rev2": 0.06597}
+{"law": "C", "n": 2000, "draw": 3, "dm_best_step": 0.01978, "dm_step_arg": "(104, 0.0)", "dm_best_v2": 0.0093, "dm_v2_arg": "(104, 1.0)", "rev2": 0.0738}
+{"law": "C", "n": 2000, "draw": 4, "dm_best_step": 0.03987, "dm_step_arg": "(104, 0.0)", "dm_best_v2": 0.0093, "dm_v2_arg": "(104, 1.0)", "rev2": 0.08367}
+{"law": "C", "n": 2000, "draw": 5, "dm_best_step": 0.03821, "dm_step_arg": "(104, 0.0)", "dm_best_v2": 0.01398, "dm_v2_arg": "(104, 3.0)", "rev2": 0.07245}
+{"law": "C", "n": 2000, "draw": 6, "dm_best_step": 0.03689, "dm_step_arg": "(104, 0.0)", "dm_best_v2": 0.0096, "dm_v2_arg": "(104, 1.0)", "rev2": 0.10142}
+{"law": "C", "n": 2000, "draw": 7, "dm_best_step": 0.0332, "dm_step_arg": "(104, 0.01)", "dm_best_v2": 0.01358, "dm_v2_arg": "(104, 3.0)", "rev2": 0.09515}
+{"law": "C", "n": 2000, "draw": 8, "dm_best_step": 0.09058, "dm_step_arg": "(104, 0.1)", "dm_best_v2": 0.08375, "dm_v2_arg": "(26, 0.1)", "rev2": 0.09019}
+{"law": "C", "n": 2000, "draw": 9, "dm_best_step": 0.03018, "dm_step_arg": "(104, 0.01)", "dm_best_v2": 0.01231, "dm_v2_arg": "(104, 3.0)", "rev2": 0.0507}
