@@ -1,6 +1,6 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.6 (part (b2) after plan review 4 and the row thread's decisions of 2026-11-14, and the new PR (a-report); rev 3.5: part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) and (a-report) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.3a, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
+Rev 3.7 ((b2) study law after the implementation review: the policy at nodes 2 and 3 reads the earlier treatment more strongly, two untargeted positive arms, one declared shortfall, a smoke gate read by code, X70 kept on the roadmap until registration); rev 3.6 (part (b2) after plan review 4 and the row thread's decisions of 2026-11-14, and the new PR (a-report); rev 3.5: part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) and (a-report) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.3a, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 820-866 at da494a02); the hazard refusals in
 `docs/technical-reference/scope-and-refusals.md` lines 609-639 at da494a02.
@@ -1976,8 +1976,10 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
   `test_the_backward_truth_is_the_forward_sum`).
 - *Regimens and estimates.* Always, never, the rule (treat when $W_1 = 1$ at node 1 and when
   $L_k = +1$ after) and the known policy $q_1(1 \mid W_1) = 0.3 + 0.4\,[W_1 = 1]$ at node 1 and
-  $q_k(1 \mid L_k, A_{k-1}) = 0.2 + 0.4\,[L_k = +1] + 0.2\,A_{k-1}$ after (rev 3.6: it reads the
-  earlier treatment). 21 estimates: each regimen's risk at each horizon (12) and each of always, the
+  $q_k(1 \mid L_k, A_{k-1}) = 0.05 + 0.3\,[L_k = +1] + 0.6\,A_{k-1}$ after (rev 3.6: it reads the
+  earlier treatment; rev 3.7: from $0.2 + 0.4\,[L_k = +1] + 0.2\,A_{k-1}$, so the policy's prefix
+  and held slot reach 1 SE, implementation review b2, task 3). The static arms and the rule are
+  unchanged; the policy truth at $t = 3$ is -0.3370 and its bound 0.597. 21 estimates: each regimen's risk at each horizon (12) and each of always, the
   rule and the policy against never at each horizon (9).
 - *Fit labels.* `multinode` (in sample, the primary scenario) and `crossfit` (five folds, calibration
   only, as (b1)'s `crossfit`). One cause; the two-cause variant is a unit test (4.4; decided
@@ -2001,10 +2003,15 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
     `mechanism_correct`, `continuation_wrong` and `both_wrong` (the control, which must show bias above
     the declared margin at its computed power); on `multinode_rule` under `both_correct` and
     `outcome_correct`; and on `multinode_policy` under `both_correct`, `outcome_correct`,
-    `mechanism_correct` and `continuation_wrong`. Eleven arms on the five configurations' fits. The
-    rule and policy `outcome_correct` arms (rev 3.6) are where a defect in the slot values shows: under
-    a correct mechanism the walk repairs it, and on the static contrast the held slot, the current
-    level and the level plan coincide for every follower.
+    `mechanism_correct` and `continuation_wrong`; and (rev 3.7) the untargeted backward plug-in of
+    `multinode_rule` and `multinode_policy` on the `outcome_correct` draws, positive arms whose exact
+    limit is the truth. Thirteen arms on the five configurations' fits. At a static or rule node the
+    walk fits the slot hazard to the followers' events, so it repairs a slot defect under any
+    mechanism, and on the static contrast the held slot, the current level and the level plan
+    coincide for every follower. The rule's slot defects therefore show only on its untargeted arm
+    (rev 3.7 corrects rev 3.6, which said a correct mechanism was what repaired them). A defect of a
+    policy slot changes the mixture the target averages, so it shows on the targeted and the
+    untargeted policy arms.
   - `targeting_necessity` on the `mechanism_correct` draws: the untargeted backward plug-in (through
     `untargeted()`, `hazard_backward.py:136`) must miss by its computed plug-in bias, and the targeted
     fit must not.
@@ -2058,15 +2065,30 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
     no run);
   - what the law cannot show (declared factors, the Markov window, competing causes, the held slot)
     is carried by the 4.4 mutations.
+  - *Declared at rev 3.7,* in efficiency SEs at n = 2,000, discrimination probability at 1,200
+    replicates and spreads 1 and 1.5: level plan -4.19 (untargeted rule; the targeted policy 0.86,
+    the targeted rule 0.11); held slot 1.95 (untargeted policy; untargeted rule 1.49, targeted
+    policy 1.33, targeted rule -0.19); policy prefix 1.14; observed slot 3.50 on the policy contrast
+    and 4.36 on the policy risk; each component's largest witness discriminated with probability
+    1.00, the targeted rule's two at 0. The held slot and the prefix sit at their 1 SE fallback.
+    The one declared shortfall is the covariate term, the untargeted `continuation_wrong` contrast
+    at 0.80 SE against its floor of 1, discriminated with probability 1.00 at spreads up to 1.5 and
+    backed by its 4.4 mutation. The current-level slot's observed-$A_k$ witness is not computed
+    for static arms, whose mixture is their level; the contrast's -31.3 SE from zero stands in.
 - *Gates read by code.* `EXACT = 1e-8`: the exact-sample fit of each in-sample fit label (`multinode`;
   a five-fold fit predicts each support point out of fold and is not exact) returns every truth, every
   support point once, weighted by its mass (as (b1)'s
-  `test_the_exact_sample_fit_returns_every_truth`). `SMOKE_REPLICATES = 2` per fit label and
-  configuration, on the pilot stream; the smoke gate (`SMOKE_GATE`, a function of the runner that the
-  smoke command calls) requires every smoke fit to converge with every node score at most `tol`, no
-  held fit and no failure, and writes `smoke.json` with each cell's wall time and node-walk step
-  counts. The design test fails when a measured per-fit time exceeds twice the cost table's, so the
-  cost is re-declared before the runner brief.
+  `test_the_exact_sample_fit_returns_every_truth`). `SMOKE_REPLICATES = 2` per smoke cell, on
+  the pilot stream; the smoke gate (`SMOKE_GATE`, run by
+  `python -m tests.studies.canonical_hazard_time_varying_multinode`) requires every smoke fit to
+  converge with every node score at most `tol`, no held fit and no failure, and writes `smoke.json`
+  with each cell's wall time and node-walk step counts. Rev 3.7: the smoke cells are the five
+  configurations at n = 2,000, `crossfit`, the n = 1,000 and 8,000 rungs, the untargeted
+  `mechanism_correct` and `outcome_correct` fits and the iterated-mean fits without and with
+  isotonic; the per-fit cost table is 1.3 s per configuration but `mechanism_correct` 2.5 s and
+  `both_wrong` 1.5 s, 1.8 s for `crossfit`, 1.0 and 4.5 s for the rungs, 0.4 s untargeted and
+  0.5 s iterated-mean, with `COST_FACTOR = 2`. `smoke.json` is committed with the study code, and
+  the design test fails unless it cleared and every measured time is at most twice its entry.
 - *Held cells and convergence.* As (b1): `refuse_held_cells` makes a held fit a recorded lost
   replicate on every path; the design test bounds the expected held fits of the study and its pilot
   inside each cell's allowance (`TestTheHeldCells`); `failure_bound` 0.01; `STALLED_SCORE` 1e-6 and
@@ -2117,7 +2139,7 @@ cross-fitted).
 | study | cells | core-hours |
 | --- | --- | --- |
 | (b1) | calibration 4,000 on (i) (3.2 s), its two-cause variant (5 s) and (iv) (4.5 s); DR 4 × 1,200 (2.5 s) and the ladder 800 at each of three n (13 s per triple) on (i) | about 20; about 30 with a 1.5× margin for the code not timed (pseudo-distributions, stacked designs, the held-cell variant) |
-| (b2), rev 3.6 | run: primary 2,400 (1.3 s), calibration 4,000 on `multinode` and `crossfit` (1.3 s and 1.8 s), DR 5 configurations × 1,200 (1.3 s; the rule and policy arms share the fits, rev 3.6 adds none), untargeted 1,200 (0.4 s), ladder 800 (6.5 s per triple), `iterated_mean_difference` 800 (1.0 s): about 29,800 fit-seconds. Pilot: calibration 8,000 on both labels, wrong learners 4 × 800, fits-differ 200, the IC gap: about 30,000 fit-seconds | about 21 for the run and 21 for the pilot, from (b1)'s measured ratio of 2.5 core-seconds per fit-second; about 42 in all, 60 with a 1.5× margin; unchanged by rev 3.6's law, since one more hazard column and the added arms cost no fits |
+| (b2), rev 3.6 | run: primary 2,400 (1.3 s), calibration 4,000 on `multinode` and `crossfit` (1.3 s and 1.8 s), DR 5 configurations × 1,200 (1.3 s; the rule and policy arms share the fits, rev 3.6 adds none), untargeted 1,200 (0.4 s), ladder 800 (6.5 s per triple), `iterated_mean_difference` 800 (1.0 s): about 29,800 fit-seconds. Pilot: calibration 8,000 on both labels, wrong learners 4 × 800, fits-differ 200, the IC gap: about 30,000 fit-seconds | about 21 for the run and 21 for the pilot, from (b1)'s measured ratio of 2.5 core-seconds per fit-second; about 42 in all, 60 with a 1.5× margin; unchanged by rev 3.6's law, since one more hazard column and the added arms cost no fits. Rev 3.7 adds about 1,600 fit-seconds (1,200 untargeted `outcome_correct` fits at 0.14 s, and `mechanism_correct` at 2.5 s), under one core-hour |
 
 Both figures are placeholders until each smoke times one replicate of every cell. The smoke also
 records the node-walk step counts, the one input assumed here.
@@ -2172,8 +2194,9 @@ Per PR, in the same PR:
 - `docs/technical-reference/evidence.md` and `docs/technical-reference/index.md`: the new study
   rows.
 - `docs/references.md`: Stitelman et al. (2012) and Rytgaard et al. (2022) locators once read.
-- `docs/roadmap.md`: each PR edits the X70 table to drop its part; PR (b2) removes X70 and adds it to
-  the delivered page. The tier table row (line 85) and the tier sentence (line 71) are updated.
+- `docs/roadmap.md`: each PR edits the X70 table to drop its part; PR (b2) keeps X70 with "(b2)
+  shipped, its study declared", and the registration commit of (b2)'s study removes X70 and adds it
+  to the delivered page in the words of the passed run (rev 3.7). The tier table row (line 85) and the tier sentence (line 71) are updated.
 - Refusal messages that name X70 (`HAZARD_ROADMAP`, `hazard.py:181` at da494a02) leave with the
   refusal each PR delivers; H2 is the last, in PR (b2). The new refusals are `api_redirection` and carry none.
 - `docs/architecture-invariants.md:765-771` ("requires a held baseline decision ... (H1 to H3, H7 and
