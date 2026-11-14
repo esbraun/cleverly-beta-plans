@@ -58,6 +58,17 @@ Python phases that gate a merge run before R comparator phases. An R comparator 
 `pending (not blocking)` until it runs. A finished item leaves the queue table in the PR that
 registers its result and joins `archive/tracker-history.md`.
 
+Docker hygiene on the local machine. Study drivers run their containers with `--rm`; a brief
+that calls `docker run` itself does the same, and a reference image is tagged
+`cleverly-<reference>:<pinned version>` so its tag says which study needs it. After each queue
+job, and at least weekly, run `python -m tests.canonical.docker_hygiene` (cleverly-tmle PR #681) from a checkout of
+cleverly-tmle `main`, read the plan, then rerun it with `--apply`. It removes stopped containers
+of `cleverly-*` or deleted images, dangling images, `cleverly-*` tags no file under `tests/`
+names, and build cache unused for a week. It never removes volumes (`cleverly-cache` holds the R
+runs' checkpoints), running containers, images a study names, or other projects' images; those
+are left for Eric. Docker Desktop does not shrink its disk file by itself, so freed space shows
+in `docker system df` before it shows on the host disk.
+
 ## Red cells
 
 - Diagnose every red cell first. If it shows a genuine problem (an algorithm defect, an
