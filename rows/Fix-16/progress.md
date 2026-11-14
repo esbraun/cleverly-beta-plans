@@ -57,3 +57,50 @@ One dated entry per step, newest last.
   - Still open: test_summary_contract (3,206 cases) and test_capability_row_sweep not run here;
     `available_methods` on a design cannot know weights are non-constant, so DRTMLE(guard) and
     AdaptiveIPTW show available and refuse at fit under `"sample"`; stage B items unchanged.
+- 2026-11-14: stage B (longitudinal, sweep and plots, docs) implemented, cleverly-tmle `a081220`
+  on `claude/project-thread-jl10mo`, pushed.
+  - What: `mechanism_law` on `LongitudinalData.from_frame` / `from_long_panel` /
+    `from_time_to_event` / `with_known_mechanisms`, `panel.from_long_panel`, `LTMLE.fit` (SDR, IPSI)
+    and the `LongitudinalTreatment`, `TimeToEvent`, `LongPanel` designs (`_check_prepared` compares
+    it). `KNOWN_NODE_WEIGHTED_LAW_REFUSAL` with the per-node 0/1 exemption (1e-12) and the
+    constant-weight exemption. Per-node predicates `divided_*_at` / `tilted_*_at` at every
+    longitudinal site (sequential, `_known_factors`, `_resolve_tilts`, gformula, fingerprint,
+    Markov placebo, simulated confounding, `_setup.py`, product bound, fold-support preflight).
+    `"sample"` nodes: tilt classifier on the at-risk rows with v = w / declared chance, mean one
+    per training fold, composed normalize(g0 r); retention r at each plan's history, r0 at the row
+    (12.6). Unweighted-learner refusal; LTMLE odds tilt on a sample node refused (12.3).
+  - Tests: new `tests/unit/test_known_mechanism_weights_longitudinal.py` (23: W1, W1b, W10, W12);
+    repeats witness design `known_sample`; sweep kinds `tmle_known_sample_weights`,
+    `ltmle_known_sample_weights` (named in mutations M3 and M8); plot matrix families;
+    `test_sample_plots`, `test_sample_operations` in the point file. Source mutations (copied with
+    sha256, restored, re-hashed): dropped g0 (5 fail), v -> w (6), fit_rows ignored (1),
+    retention at observed design (1), g-formula composition dropped (1). Every-row training is a
+    monkeypatch control.
+  - Validation: ruff format/check clean; mypy clean (240 files); 1817 passed in the verify set
+    (new files, long-horizon, known node, SDR/IPSI/gformula, node bounds, placebo, simulated
+    confounding longitudinal, weighted longitudinal, time-to-event, panel, docs API, provenance,
+    serialization); 1673 passed earlier in the broad longitudinal batch; repeats + mixed-node 185;
+    sweep/plot targeted 178; prose 0 undecided; `nox -s docs` succeeded.
+  - Decisions:
+    1. **Plan 12.6 estimate-level mutation cannot fail.** Predicting r at the observed design
+       instead of the plan design changed no estimate (difference exactly 0) for LTMLE, SDR
+       (static, early, stochastic at either node) and IPSI (x1, x2, x12): no shipped estimator
+       reads a tilted factor where the plan history differs from the observed one. The plan
+       convention is implemented; the witness is mechanism-level
+       (`test_w10_the_tilted_retention_is_read_at_each_plan_s_history`).
+    2. On the SMART law g1 = 1/2, so a dropped g0 is invisible at node 1; the g-formula witness
+       sits at node 2, where the tilted factor equals g2 but the classifier alone is 1/2.
+    3. The degenerate exemption is per node for the route too: a 0/1 node is divided by under
+       "sample". Tilted retention nodes leave pooled censoring and are fitted per node; a tilted
+       retention of 1 for a unit that left is refused. `TiltedNodeModel` keeps SequentialIPW
+       from reading a tilt as a GLM factor. Markov placebo law: "target", or "sample" when a
+       retention is tilted (the placebo treatment is independent of history and w, the
+       retention is not). `PanelLayout` has no law field (the container carries it).
+    4. Data-summary header: "known mechanism" when a treatment node is divided, or for a
+       censoring-only declaration when a retention is divided.
+    5. No changelog file exists (release notes are drafted at release from the template), so no
+       entry was added; the commit message carries the change.
+  - Still open: Kish ESS of v is recorded on the point route only (12.11), not per longitudinal
+    node; evidence.md row waits for the study; full test_capability_row_sweep (all kinds x
+    mutations, > 25 min) and test_summary_contract not run here; variable_importance takes no
+    declaration, so the reading never reaches it.
