@@ -34,7 +34,7 @@ disagree with the list below, the list and the code win. Each change, with what 
 | `se_ratio_without_displacement_ci_lower`/`_upper` published on positive rows; the `rep3_*` above-band reading reads that interval inside 0.93 to 1.07 (S5) | projection-compositions | the reading without an interval |
 | EP cells renamed `nonexc__S`, `misspec__S`, `optimal__S`, `nonexc__L`, `misspec__L`, `optimal__L`; controls `nonexc_S__shrunken_se_control` and `nonexc_L__validation_rule_control` (B2) | learned-rule-ep-declared | `S_shrunk`, `L_fold_leak` and the old cell names |
 | `optimal__L` diagnostic: 2,400 replicates, publishes coverage, SE ratio with its interval and `regret_mean`, no verdict; gated arms `__S` 3 and `__L` 2 (S4) | learned-rule-ep-declared | `optimal__L` gated on the value of `d0`; `__L` 3 |
-| `L` budget R = 7,200; `S` stays 4,800; the pilot rule may raise either (S3) | learned-rule-ep-declared | `L` at 4,800 |
+| `L` budget R = 7,200 (S3) and `S` budget R = 7,200 (design review 2 S-b); the pilot rule sizes each arm at family pass sqrt(0.95) = 0.975, so the two arms together reach 0.95 (design review 2 S-a), and may raise either | learned-rule-ep-declared | `L` and `S` at 4,800; per-arm 0.95 |
 | primaries 2,000 replicates per cell: each passes its 0.90 floor at coverage 0.930 with probability at least 0.98, all four at least 0.90 (S6) | learned-rule-ep-declared | 1,000 primary replicates |
 | every `S` row carries a paired fit with the rule fixed at the `S` limit rule, same folds (`limit_estimate`, `limit_std_error`, `limit_truth`; reading `limit_se_ratio`) (B3) | learned-rule-ep-declared | the reading with no paired fit |
 | harness: the truth integrates the fit's own fold rules, recorded as the fit learns them; every 25th replicate and every pilot replicate refits each fold's rule and compares row and grid exactly (`harness_verified`); `oracle_se_ratio` and `regret` published (B4) | learned-rule-ep-declared | the refit of every fold's rule on every replicate |
@@ -44,7 +44,7 @@ disagree with the list below, the list and the code win. Each change, with what 
 
 New budgets, single-thread CPU-hours from measured seconds on this container (smokes on the
 smoke streams; N1): `projection-compositions` 58 for the run at R = 6,000 plus 25 for the pilot;
-`learned-rule-ep-declared` 206 for the run (S 4,800, L 7,200, `optimal__L` 2,400, control 500,
+`learned-rule-ep-declared` 211 for the run (S 7,200, L 7,200, `optimal__L` 2,400, control 500,
 primaries 2,000) plus 49 for the pilot. Measured seconds per replicate: projection insample 8.9,
 insample_crr 12.3, boot_stacked 35.8, mtreat 0.42 to 0.86, strata 0.65 and 0.73, rep3 0.70 to
 1.90; EP `S` 2.8 with its paired fit, `optimal__S` 2.3, `L` 38.5, `optimal__L` 34.0, control

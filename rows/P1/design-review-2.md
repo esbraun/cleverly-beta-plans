@@ -41,7 +41,7 @@ declared ones within 10% (`insample_2k` 7.6, `insample_crr_2k` 12.0, `boot_stack
 `mtreat_*` 0.42 to 0.80, `strata_*` 0.69 and 0.77, `rep3_*` 0.70 to 2.08), well inside the 1.5x
 gate.
 
-**`learned-rule-ep-declared`**: still running at hand-off (started 10:05, expected to finish about 10:11). Its log is `r2/ep_smoke.log` and its output `r2/ep_smoke/`. The same cells, timed through the same `_replicate` path, ran clean (`r2/time_ep3.log`), and the implementer's committed smoke timings (`learned_rule_ep_declared_smoke.csv`) cover every cell. **Read that log before queuing.**
+**`learned-rule-ep-declared`** (3 draws per cell, smoke stream): ran end to end. It wrote all 8 summary rows, with the reading columns `regret_mean`, `limit_se_ratio` and `oracle_se_ratio`, and the injected failure was recorded and accounted (three failure files). `optimal__L` came out diagnostic. Seconds per fit, each an average over the cell's fits including one verified fit: `S` 2.1 to 2.9, `L` 32.6 to 35.1, control 0.81. All are inside the 1.5x gate.
 
 ## Seed streams
 
@@ -152,3 +152,11 @@ budget".
 **N4.** The provenance note for 2dd2249 rests on equal bin edges with and without unit weights
 in the installed scikit-learn (1.9.1). Say so in the note, since versions float. On another
 version the change is still statistically neutral but may not be bit-identical.
+
+## Resolution (implementer, 2026-11-14)
+
+| finding | resolution |
+| --- | --- |
+| S-a EP pilot arms sized separately at 0.95 | fixed, d2684149: `ARM_FAMILY_PASS = 0.95 ** (1/2)` passed to each arm's `calibration_replicates`; test spies the calls and asserts the product reaches 0.95 (fails at 0.9025 with the argument removed) |
+| S-b budget `S` at 7,200 | fixed, d2684149: `BUDGETED_R = {"S": 7_200, "L": 7_200}`; test asserts each arm passes a cell at ratio 0.97 with probability at least 0.99 (fails at 0.928 with `S` at 4,800). Run 211 CPU-h (was 206) |
+| N1 32-bit seed collisions | no change, as the review advises: a 64-bit seed would move every registered study's seeds |

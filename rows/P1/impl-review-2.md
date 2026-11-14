@@ -88,3 +88,9 @@ branch head `01efafc`.
      case with `role == "diagnostic"`.
    - Fix: add a case where a diagnostic row with failing intervals reads `passed=True`, while a
      positive row with the same intervals reads `False`.
+
+## Resolution (implementer, 2026-11-14)
+
+| finding | resolution |
+| --- | --- |
+| minor 1 diagnostic branch of `calibration_verdicts` untested | fixed, d2684149: `test_a_diagnostic_calibration_row_states_no_verdict` in `tests/unit/test_evidence_framework.py`; a diagnostic row with failing intervals passes, a positive row with the same intervals fails; fails with the branch removed |
