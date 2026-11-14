@@ -105,7 +105,7 @@ A finished item leaves this table in the PR that registers its result.
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
 | 54 | band-finite-sample wave 2 / share L | `band-wave2/run-commit` (91a56e7b) | `band-finite-sample-wave2-runner-brief.md` on plans branch `claude/project-thread-obrtl5` | in the brief | `band-finite-sample-wave2-declaration.md` | running on the local thread |
-| 59 | P1 / projection-compositions pilot | `claude/project-thread-p7j75p` (d2684149) | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -m tests.studies.projection_compositions_pilot --raw <new empty dir outside repo> --jobs 16`. No checkpoints: after a stop, rerun in full. On success commit and push `tests/studies/projection_compositions_pilot.csv` and `tests/studies/projection_compositions_pilot_correlations.csv` to the branch, record the printed R in this cell, and tell the P1 thread (it sets `BUDGETED_R` and queues the declared run). On failure stop, record the error and log path here, edit nothing by hand | 25 (single-thread container measure) | sizing rule in `rows/P1/plan.md` Rev 2.2 and section 5; design review: `rows/P1/design-review.md`, `design-review-2.md` | queued |
+| 59 | P1 / projection-compositions pilot, then declared run | `claude/project-thread-p7j75p` (d2684149) | moved to a cloud runner thread (`rows/P1/runner-brief-pilot.md`): it fits in under 24 h on 4 cores and the local queue is busy with the Fix-3 audit | 25 + 58 | `rows/P1/plan.md` Rev 2.2 and section 5; design review: `rows/P1/design-review.md`, `design-review-2.md` | cloud runner |
 
 ## IDs
 
