@@ -63,3 +63,10 @@ Rollback / follow-up owner, trigger and next checkpoint: revert the cleverly-tml
   this thread reruns P100 once on main. Trigger for follow-up: any later NumPy release that
   breaks the byte-model witness (factor or under-prediction) recalibrates the constants.
 ```
+
+## Post-merge check on main (2026-11-14 21:5x)
+
+cleverly-tmle #682 merged (476c8d8d, 6e64777a). One P100 run on main e973c0a7
+(`evidence/2026-11-14/main-rerun/`): exit 0, CSV byte-identical to the candidate's
+acceptance runs (`raw/acc100k-0_cand.csv`), whole-process peak 370 MiB, curve stage 21.5 s.
+No follow-up needed.
