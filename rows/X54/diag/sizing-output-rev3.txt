@@ -1,0 +1,26 @@
+N2: paired non-inferiority of (B) or (C) to (A), R=2000, margin -0.02 and -0.025
+  margin=-0.02 discordant=0.01: cell 1.0000; family of 36 1.000; of 44 1.000
+  margin=-0.02 discordant=0.02: cell 0.9999; family of 36 0.997; of 44 0.996
+  margin=-0.02 discordant=0.04: cell 0.9710; family of 36 0.347; of 44 0.274
+  margin=-0.02 discordant=0.06: cell 0.8590; family of 36 0.004; of 44 0.001
+  margin=-0.02 diff=-0.005 discordant=0.04: cell 0.7821; family of 36 0.000
+  margin=-0.025 discordant=0.01: cell 1.0000; family of 36 1.000; of 44 1.000
+  margin=-0.025 discordant=0.02: cell 1.0000; family of 36 1.000; of 44 1.000
+  margin=-0.025 discordant=0.04: cell 0.9987; family of 36 0.955; of 44 0.945
+  margin=-0.025 discordant=0.06: cell 0.9766; family of 36 0.427; of 44 0.353
+  margin=-0.025 diff=-0.005 discordant=0.04: cell 0.9711; family of 36 0.348
+N2 contrast: absolute G1 at R=2000, all-draw 0.93, family of 36: 0.595
+N3: S-h shown-only coverage 99% lower end >= 0.92, R=4000 shown fits
+   {0.93: 0.4175, 0.935: 0.8548, 0.94: 0.9915, 0.945: 0.9999, 0.95: 1.0}
+m4: predictive vs plug-in G1 per cell, pilot 400 draws, R=4000
+  pilot 370/400 (0.925): plug-in 0.9988, predictive R=4000 0.7978, R=6000 0.8386; predictive family of 38 at R=4000 0.000, R=6000 0.001
+  pilot 372/400 (0.930): plug-in 1.0000, predictive R=4000 0.8806, R=6000 0.9094; predictive family of 38 at R=4000 0.008, R=6000 0.027
+  pilot 376/400 (0.940): plug-in 1.0000, predictive R=4000 0.9773, R=6000 0.9853; predictive family of 38 at R=4000 0.418, R=6000 0.569
+N2 two-level rule, R=2000 per cell
+  discordant=0.02: cell(-0.03) 1.0000, family of 36 1.000, of 44 1.000; pooled(-0.01, 36 cells) 1.0000
+  discordant=0.04: cell(-0.03) 1.0000, family of 36 0.999, of 44 0.999; pooled(-0.01, 36 cells) 1.0000
+  discordant=0.06: cell(-0.03) 0.9981, family of 36 0.935, of 44 0.921; pooled(-0.01, 36 cells) 1.0000
+  discordant=0.08: cell(-0.03) 0.9849, family of 36 0.578, of 44 0.512; pooled(-0.01, 36 cells) 1.0000
+  true diff -0.005, discordant 0.04: cell 0.9987 family36 0.955; pooled 1.0000
+  true diff -0.01, discordant 0.04: cell 0.9714 family36 0.352; pooled 0.0050
+  true diff -0.02, discordant 0.04: cell 0.3713 family36 0.000; pooled 0.0000
