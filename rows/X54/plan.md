@@ -1,7 +1,7 @@
 # X54 plan: few-cluster intervals for TMLE and LTMLE (parts (a), (b), (c), (e), (h), (i))
 
-Rev 3.2, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
-`plan-review-2.md`, plus the PR B and PR C pilot decisions; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
+Rev 3.3, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
+`plan-review-2.md`, plus the PR B and PR C pilot decisions and the S-i redesign after its declared run; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
 equal to `origin/main`). Every `file:line` below is at that commit. Probe scripts, their outputs
 and the sizing script are in `rows/X54/diag/` (section 2.7 gives the commands). Rev 2's sizing
 numbers come from `diag/sizing.py`'s rev 2 functions, output in `diag/sizing-output-rev2.txt`;
@@ -1417,10 +1417,39 @@ head `69a1fec`; `tests/studies/boundary_node_laws.py`, `boundary_node_pilot.py`,
   - Zero variants: G1 on `risk[always]` (every draw firing) with the exact 99% lower end at least
     0.92, the conservative claim of 2.5(5). `never` and the contrast, which also read `never`'s
     unflagged node 4, are reported.
-  - **`paired_attributable` control (B1)**, law A, `risk[always]`, $n = 200$ in sample, both
-    clauses as rev 2. Pilot: plug-in 0.824 on firing draws against 0.892 on non-firing draws,
-    supplemented 1.000 on firing draws; power at R = 4,000 of 1.0 (clause (i)) and 0.9995
-    (clause (ii)).
+  - **`paired_attributable` control (B1; clause (ii) redesigned in rev 3.3)**, law A,
+    `risk[always]`, $n = 200$ in sample, on the firing draws only:
+    - clause (i), unchanged: plug-in coverage below supplemented coverage, the exact 99%
+      McNemar interval of the paired difference above 0 (the declared run: 304 gained, 0 lost,
+      lower end +0.150);
+    - **clause (ii'), new**: the omitted node's own contribution. On the same firing draws,
+      `oracle_node` (the curve variance plus the flagged node's variance at the true row
+      hazards, same centre) minus `plugin` coverage, with the exact 99% lower end at least
+      $\delta = 0.05$. The `oracle_node` interval contains the plug-in interval on every draw, so
+      the discordant draws are one-sided ($c = 0$ by construction) and the difference is $b/N$,
+      read by its Clopper-Pearson lower end. The clause asks whether the node's **true** variance,
+      not the supplement's bound, changes coverage materially where the node is flagged; it does
+      not use the non-firing draws at all. $\delta = 0.05$ is the gap between nominal coverage and
+      the study's coverage floor (0.95 against 0.90): a node whose true variance moves coverage
+      by less than that on its own draws is not one the study can be said to see.
+    Rev 2's clause (ii) compared plug-in coverage on firing draws with the non-firing draws of
+    the same cell. Those draws are not a well-covered reference: they hold one or two events at
+    node 4 and under-cover for the rare-event reason of R4 (0.861 in the declared run, 0.900 in
+    the pilot), so the clause measured the difference between two shortfalls, and it went red
+    (Newcombe -0.0456 to +0.0122) although the supplement gained 304 draws and lost none
+    (`rows/X54/postrun-b.md`). Clause (ii') measures the comparison clause (ii) was meant to
+    approximate. **This redesign is informed by the declared run** (artifacts `cbbd634c`), and it
+    is not gaming for three reasons: the run showed that the old clause compared the wrong
+    groups, which is a design error the guide routes to a fresh declaration; no margin or
+    threshold of a gated statistic moves, and every other gate stays as declared; and $\delta$
+    is set from the floor's meaning, not from the run's value (the run's lower end of 0.134
+    would pass any $\delta$ up to 0.13). The run's rows are used only as a second pilot for the
+    power of the new clause.
+    Power at about 1,950 firing draws (`diag/sizing-output-rev33.txt`): from the pilot
+    ($b = 170$ of 1,002, lower end 0.140) and from the run ($b = 303$ of 1,958, lower end 0.134),
+    both plug-in and predictive (beta posterior) power are 1.000. The clause can fail: on law B
+    the same statistic reads $b = 13$ of 2,056 (lower end 0.003), which is why law B carries no
+    attributable control. Across the run's law A cells the gain is 0.10 to 0.32 for `always`.
   - **Law B, no attributable control.** A clause cannot have power at a share of 0.03, which is
     also why the omission matters little on the hazard path. Law B's cells show that the
     hazard-path supplement, with its coefficient bound, does not lose coverage on firing draws
@@ -1430,6 +1459,21 @@ head `69a1fec`; `tests/studies/boundary_node_laws.py`, `boundary_node_pilot.py`,
     reading, the firing, non-firing and multi-flag coverages, and the median half-width ratio of
     `supplemented` to `oracle_node` on firing draws (pilot: 1.5 to 1.9 in the interior cells,
     3.3 in the zero cell) with the over-coverage reading against 0.99.
+- **Withheld rows (rev 3.3, harness fix).** When the plug-in arm's estimate is exactly 0 or 1 its
+  curve variance is 0 and the package withholds it (`out_of_range_plugin`). The declared run
+  wrote that row with `std_error = 0`, `invalid_rows` rejected it, and 8 `interior_n100` keys
+  were lost in all nine cells, including their valid `never` rows (`postrun-b.md` section 4;
+  `withheld_draws` read 0 everywhere). `draw_arms` writes a withheld arm's row with `withheld = 1`,
+  `covered = 0`, `rejected = 0` and `std_error` NaN, and the row check accepts NaN on a withheld
+  row and nothing else; a design test feeds one such row and asserts it reads as a withheld miss,
+  with the mutation "SE 0 on a withheld row" failing it. The other arms and targets of the draw
+  are kept.
+- **Fresh seed stream (rev 3.3).** The redeclared run uses new `SEED` and `RESAMPLING_SEED`
+  values that no other stream uses, and new `stream_seed` labels for the property and primary
+  streams, so its draws are disjoint from the pilot's and from the declared run's. Rerunning
+  the old stream would read the new clause on draws that informed its design. Every cell, R,
+  gate, margin and owner other than clause (ii') and the withheld-row fix is unchanged, and the
+  primary's declared `X54-supplement-width` reading stays.
 - **Replications**: R = 4,000 per cell. Firing shares of law A under `always` at $n = 100, 200,
   400$: 0.74, 0.51 and 0.23 in the pilot (exact 0.70, 0.50 and 0.25), so 920 or more firing draws
   in every law A interior cell.
@@ -1569,7 +1613,7 @@ ladder is measured.
 | S-i | law A passes, a law B gated statistic is red | iterated-mean path ships; the hazard path takes the R2 refusal of 2.5(7), reopened by F31 | longitudinal-tmle.md states the hazard-path refusal and the measured failure |
 | S-i | firing floor red with `finite-sample` reading | supplement ships under a new shown status `"boundary_node_plugin"` (experimental label, interval shown), reopened by F31 | as above, with the measured firing coverage |
 | S-i | law A zero cell red | defect suspect (the conservative argument of 2.5(5) failed); diagnose; nothing ships until fixed | none until fixed |
-| S-i | a paired control clause fails (the plug-in does not lose coverage on firing draws, or the supplement does not change it) or has no power at the declared law | the study cannot license the construction; nothing ships; the law is redesigned under a fresh declaration (a design-test failure, not a red cell) | none |
+| S-i | a paired control clause fails (the supplement does not change firing-draw coverage, clause (i), or the true node variance changes it by less than 0.05, clause (ii')) or has no power at the declared law | the study cannot license the construction; nothing ships; the law is redesigned under a fresh declaration (a design-test failure, not a red cell) | none |
 
 After the last part lands, X54 leaves `docs/roadmap.md` (6).
 
@@ -1683,7 +1727,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2, rev 3, rev 3.1 and rev 3.2
+## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2 and rev 3.3
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -1773,3 +1817,18 @@ From the PR C pilot (worktree `/home/user/x54-c`, uncommitted). The probe and si
 | Lost fits (2.1%) | Outcome-class gaps in a training complement go through PR A's constant-target rule in PR C. Arm gaps stay refusals and count as lost in G1 (3.3) |
 
 Budget: S-e 12 → 20 CPU-h, total about 591.
+
+### Rev 3.3: S-i redesign after the declared run
+
+The S-i run (declaration `91cb39ae`, artifacts `cbbd634c`, reading `postrun-b.md`) followed the
+declared route for a failed paired clause: nothing ships, and the study is redesigned under a
+fresh declaration. The sizing is in `diag/sizing-output-rev33.txt`.
+
+| item | change |
+| --- | --- |
+| clause (ii) | Replaced by clause (ii'): on the firing draws, `oracle_node` minus `plugin` coverage (paired; c = 0 by construction), exact 99% lower end at least 0.05. The new clause measures the true omitted node's effect where it is flagged, not the quiet draws' own rare-event shortfall. Power is 1.000 from both the pilot and the run. Law B's 0.003 shows the clause can fail. The redesign is informed by the run, and why that is not gaming is stated in 5.5 |
+| withheld rows | A withheld arm's row is written with SE NaN, read as a withheld miss, and kept. Previously its SE was 0, the key was rejected and the draw lost. A design test with a mutation is added (5.5) |
+| seed stream | Fresh `SEED`, `RESAMPLING_SEED` and stream labels for the rerun (5.5) |
+| everything else | Unchanged: cells, R, firing floors, G2, zero cells, failure bound, clause (i), the primary and its declared owner, and the F31 rare-event reading |
+
+Budget: S-i rerun about 3 CPU-h within its declared 6. Total about 591 CPU-h.

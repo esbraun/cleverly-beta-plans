@@ -378,3 +378,85 @@ def rev32(pilot_path):
 def pd_read(path):
     import pandas as pd
     return pd.read_csv(path)
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.3 additions (S-i clause (ii) redesign).  Run:
+#   python -c "import sizing; sizing.rev33('<property-replicates.parquet>', '<pilot.csv.gz>')"
+# ---------------------------------------------------------------------------------------------
+
+
+def mcnemar_lower(b, c, conf=CONF):
+    """Exact 99% lower end of the paired difference (b - c)/N on the discordant draws, as
+    a Clopper-Pearson interval for b/(b+c) mapped to (2p - 1)(b + c)/N; N is passed by the caller."""
+    if b + c == 0:
+        return 0.0
+    lo = stats.beta.ppf((1 - conf) / 2, b, c + 1) if b > 0 else 0.0
+    return 2 * lo - 1  # times (b + c)/N by the caller
+
+
+def clause_ii_power(b_rate, c_rate, n_firing, R_sims=4000, seed=7, pilot=None):
+    """P(McNemar 99% lower end of oracle_node minus plug-in coverage on firing draws > 0).
+
+    With ``pilot=(b, c, N)`` the rates are drawn from a Dirichlet posterior (predictive)."""
+    rng = np.random.default_rng(seed)
+    ok = 0
+    for _ in range(R_sims):
+        if pilot is None:
+            pb, pc = b_rate, c_rate
+        else:
+            b0, c0, n0 = pilot
+            pb, pc, _ = rng.dirichlet([b0 + 0.5, c0 + 0.5, n0 - b0 - c0 + 0.5])
+        b, c, _ = rng.multinomial(n_firing, [pb, pc, 1 - pb - pc])
+        ok += mcnemar_lower(b, c) * (b + c) / n_firing > 0
+    return ok / R_sims
+
+
+def rev33(run_path, pilot_path):
+    import pandas as pd
+    run = pd.read_parquet(run_path)
+    pil = pd.read_csv(pilot_path, low_memory=False)
+    print("Clause (ii'): oracle_node vs plug-in on firing draws (b = oracle covers, plug-in misses)")
+    rows = {}
+    for cell in sorted({c.rsplit("__", 2)[0] for c in run.cell.unique()}):
+        for target in ("always", "never", "contrast"):
+            o = run[run.cell == f"{cell}__{target}__oracle_node"].set_index("replicate")
+            p = run[run.cell == f"{cell}__{target}__plugin"].set_index("replicate")
+            if o.empty or p.empty:
+                continue
+            j = o.join(p, lsuffix="_o", rsuffix="_p", how="inner")
+            f = j[j.firing_o == 1]
+            if len(f) == 0:
+                continue
+            b = int(((f.covered_o == 1) & (f.covered_p == 0)).sum())
+            c = int(((f.covered_o == 0) & (f.covered_p == 1)).sum())
+            lo = mcnemar_lower(b, c) * (b + c) / len(f)
+            rows[(cell, target)] = (b, c, len(f))
+            print(f"  run {cell:16s} {target:8s} firing {len(f):5d} plug-in {f.covered_p.mean():.3f}"
+                  f" oracle {f.covered_o.mean():.3f}  b={b} c={c}  99% lower end {lo:+.4f}")
+    pc = pil[(pil.cell == "interior_n200") & (pil.target.astype(str).str.contains("always"))]
+    pc = pc[pc.firing == 1]
+    pb_ = int(((pc.oracle_node_covered == 1) & (pc.plugin_covered == 0)).sum())
+    pcc = int(((pc.oracle_node_covered == 0) & (pc.plugin_covered == 1)).sum())
+    print(f"  pilot interior_n200 always: firing {len(pc)} plug-in {pc.plugin_covered.mean():.3f}"
+          f" oracle {pc.oracle_node_covered.mean():.3f} b={pb_} c={pcc}")
+    b, c, n = rows[("interior_n200", "always")]
+    for label, src in (("pilot", (pb_, pcc, len(pc))), ("run", (b, c, n))):
+        nf = 1950  # expected firing draws at R = 4,000 (flag probability 0.50, minus losses)
+        plug = clause_ii_power(src[0] / src[2], src[1] / src[2], nf, R_sims=2000)
+        pred = clause_ii_power(0, 0, nf, R_sims=2000, pilot=src)
+        print(f"  power at {nf} firing draws from the {label} rates: plug-in {plug:.4f}, predictive {pred:.4f}")
+
+
+def rev33_margin(delta=0.05, n_firing=1950, seed=11):
+    """Clause (ii') with a margin: the exact 99% lower end of b/N (c = 0 by construction: the
+    oracle arm adds a non-negative variance at the same centre) at least ``delta``."""
+    rng = np.random.default_rng(seed)
+    print(f"Clause (ii') margin {delta}: P(CP 99% lower end of b/N >= {delta}) at {n_firing} firing draws")
+    for label, (b0, n0) in {"pilot": (170, 1002), "run": (303, 1958), "law B run (held_n200)": (13, 2056),
+                             "law A n400 run": (297, 1007), "clustered run": (308, 958)}.items():
+        p = rng.beta(b0 + 0.5, n0 - b0 + 0.5, 2000)
+        bs = rng.binomial(n_firing, p)
+        lo = np.where(bs > 0, stats.beta.ppf(TAIL, bs, n_firing - bs + 1), 0.0)
+        print(f"  {label:22s} rate {b0/n0:.3f}: predictive pass {np.mean(lo >= delta):.4f};"
+              f" observed lower end {stats.beta.ppf(TAIL, b0, n0 - b0 + 1):.4f}")
