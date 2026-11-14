@@ -139,3 +139,55 @@ The step 4 `<verify>` line in `step-prompts.md` runs to about 150 columns. Rewra
 
 The PR keeps `UNSWEPT` in the test module, where the plan places it in
 `_capability_sweep_support.py`. Keep the PR's placement and update the plan.
+
+## Round 2
+
+Reviewed: cleverly-tmle PR #648 head `cb9bb875`, and plans PR #620 (`6576611`), which carries
+plan rev 2 and the template wording.
+
+Verdict: **merge after fixes**. No blocker or major finding is left. Five minor findings and one
+nit remain, and none of them needs another review.
+
+### What was run
+
+| check | command | result |
+| --- | --- | --- |
+| coverage test | `PYTHONPATH=.:src pytest -q tests/unit/test_sweep_coverage.py --durations=3`, in a worktree at `cb9bb875` | `10 passed in 5.58s` (`5.35s` is the main test) |
+| lint and format | `ruff check` and `ruff format --check` on the test and `docs/development` | `All checks passed!`, `22 files already formatted` |
+| prose | `pytest -q tests/unit/test_documentation_prose.py` | `25 passed` |
+| mypy | `mypy tests/unit/test_sweep_coverage.py` | 4 errors, all in support modules the test imports (`_simulated_confounding_support.py:338` and `_known_mechanism_support.py`). `mypy tests/unit/test_capability_row_sweep.py` reports the same 4 at `origin/main`, so the PR did not add them |
+| result-class universe | `rc.py` | 13 public `...Result` classes, 5 of them pinned as assessment outputs. No public class outside the `...Result` names carries `assessment_family`, `estimates` or `fitted_method` |
+
+### The round 1 majors
+
+| round 1 finding | status |
+| --- | --- |
+| 1: the docs describe a plot matrix that does not exist | resolved. `contributing.md` and `testing-strategy.md` no longer name it, and plan rev 2 item 5 moves it to a follow-up PR after Fix-13 |
+| 2: the roadmap-id wording contradicts `test_refusal_codes` | resolved in `contributing.md` and in step-prompts section 1 item 6 and section 2 check 7 |
+| 3: the fifth axis is not built and nothing records why | resolved as an explicit deferral (plan rev 2 item 5) |
+| 4: the universes miss result classes and option axes | resolved. There is a `result:` axis (`ContinuousSurvivalResult` owned by X101, five classes by Fix-15) and per-value axes for `outcome`, `missing`, `treatment`, `weighting`, `splitting` and `dependence` (10 gaps seeded to Fix-15) |
+
+The round 1 minors on controls and undeclared methods are adopted. A live control rebuilds the
+coverage from `KINDS` without the IPTW kinds. A fitted method that no capability row declares now
+fails (`test_a_method_no_row_declares_fails`). Each owner must match
+`(X|F|P|R)\d+|Fix-\d+`. The template numbering stays consistent.
+
+### Remaining findings
+
+1. **Minor: `result_classes()` finds classes by name only.** A new fit result class whose name
+   does not end in `Result` (an `...Fit` or `...Curve`) escapes the axis. Nothing escapes today
+   (`rc.py`), so this is a convention risk. Fix: add one docstring sentence stating the rule, or
+   also count any public class that declares `assessment_family` or `fitted_method`.
+2. **Minor: section 5 check 7 does not list the added exemptions.** Plan rev 2 item 3 says "the
+   template's review checks list every added element", but section 5 check 7 in step-prompts is
+   unchanged. Fix: add "List each `UNSWEPT` key added in
+   `git diff origin/main -- tests/unit/test_sweep_coverage.py`, and confirm that its owner's
+   `TRACKER.md` row names the gap."
+3. **Minor: the templates name a plot-matrix file that does not exist yet.** Step-prompts section 1
+   item 6, the step 4 verify line and section 5 check 7 all name
+   `tests/unit/test_plotting_result_matrix.py`. Fix: add "(once Fix-13 has merged)".
+4. **Minor: the deferred plot axis has no trigger outside the plan.** Fix: note in Fix-14's
+   progress or TRACKER row that the row stays open until the plot-axis PR merges.
+5. **Minor (carried from round 1): `process.md` still says "template section 6".** That number
+   is ambiguous next to step-prompts' "## 6. Review remediation".
+6. **Nit (carried from round 1): the step 4 verify line is still unwrapped.**
