@@ -120,10 +120,12 @@ a source records as open, is refused explicitly, with the refusal text in the pl
    CPU-hour budget.
 6. Plots and assessment: for each new estimator, engine, target or option, every public plot
    (cleverly.plotting) and every refutation, validation and sensitivity operation, each marked
-   supported (with the test that draws or runs it), refused (with the refusal text and roadmap
-   id), or unchanged because the option changes nothing the operation reads (say why). Name the
-   kinds it adds to KINDS in tests/unit/_capability_sweep_support.py and its entry in the plot
-   result matrix (tests/unit/test_plotting_result_matrix.py), or the owned exemption and why.
+   supported (with the test that draws or runs it), refused (with the reason code and text, and
+   the roadmap id when the code is IMPLEMENTATION_GAP or INFERENCE_GAP), or unchanged because
+   the option changes nothing the operation reads (say why). Name the kinds it adds to KINDS in
+   tests/unit/_capability_sweep_support.py and its entry in the plot result matrix
+   (tests/unit/test_plotting_result_matrix.py), or the owned exemption and why. List every
+   result class, fitted method, engine, target family, estimand and support-key value it adds.
 7. Docs: every page that changes, and the roadmap edit (a delivered row leaves docs/roadmap.md).
 8. Order of work and dependencies on other rows.
 9. Open questions, each with your recommended answer.
@@ -170,8 +172,10 @@ claim unsupported. Do not edit repository files. Write the review to
    are computed, not copied from a sibling; the red-cell reading is declared before the run.
 7. Plots and assessment: every new estimator, engine, target or option has an answer for each
    plot and each refutation, validation and sensitivity operation. A supported answer names a
-   test; a refusal has its text and a roadmap id; "unchanged" says why. No answer is left
-   implicit, and the new sweep kinds and plot matrix entries are named.
+   test; a refusal has its code and text, and a gap code names its roadmap id; "unchanged"
+   says why. No answer is left implicit, and the new sweep kinds and plot matrix entries are
+   named. Check the plan's list of added result classes, methods, engines, families, estimands
+   and support-key values against the code it changes.
 8. Docs: the page list is complete. Grep docs/ and tests/ for references to the row.
 9. Open questions: answer each.
 {ROW_CHECKS}

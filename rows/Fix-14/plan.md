@@ -1,5 +1,26 @@
 # Fix-14 plan: assessment and plot coverage of every estimator
 
+## Rev 2 (2026-11-14), after `plan-review.md` and `implementation-review.md`
+
+Plan review findings 1 to 5, adopted:
+
+1. Result classes are an axis (`result:<class>`): every public `...Result` class that is not a
+   protocol and not in the pinned `ASSESSMENT_OUTPUTS` set. `ContinuousSurvivalResult` is owned
+   by X101, the other unswept classes by Fix-15.
+2. Per-value option axes are added for the support key's `outcome`, `missing`, `treatment`,
+   `weighting`, `splitting` and `dependence`. `qualifiers` is left out because it records study
+   cell details. Ten gaps are seeded to Fix-15.
+3. Owners must match the row-id pattern, and reasons are per category. Fix rows have no roadmap
+   heading, so no heading check is done. The template's review checks list every added element.
+4. The refusal wording follows `test_refusal_codes`: a roadmap id only on a gap code.
+5. The plot axis is deferred to a follow-up PR after Fix-13 merges. Its key is agreed with
+   Fix-13 then. contributing.md names the plot matrix only in that PR.
+
+Implementation review majors 1 to 4 are resolved by the same changes. The minors are adopted:
+a live control rebuilds coverage without the adaptive-IPTW kinds, and a method that no
+capability row declares fails.
+
+
 Rev 1.1, 2026-11-14 (scope: Eric 05:34Z, "focus on the process changes"; the coordinator's
 division 05:34Z). This row ships the process and the coverage test only. It does not add sweep
 kinds or plot fixtures: today's gaps are seeded as pinned `UNSWEPT` exemptions owned by the
