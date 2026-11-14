@@ -55,18 +55,18 @@ order rows within a tier only.
 | 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 9 | 3 | X77 censored price policies | |
 | 10 | 3 | X35 efficient known-score ATT and ATC | |
-| 12 | 3 | X71 repeated outcomes for the sequential baselines | |
-| 13 | 3 | X73 pooled g-formula | |
 | 14 | 3 | X11 remaining parts | |
 | 15 | 3 | X81, X80, X75 | |
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
 | 19 | 5 | X7 two-phase sampling | |
-| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X72, X74, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
+| 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
+| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
 
-Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved; the numbers stay so
-older references still resolve.
+Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved, and ranks 12 and 13
+(X71, X73) were removed with the other non-TMLE items (Eric, 2026-11-14); the numbers stay so older
+references still resolve.
 
 ## In flight
 
@@ -86,9 +86,10 @@ older references still resolve.
 | 55 | Fix-9 MTP density-ratio tail weighting: the binned density route of the shift ratio (`HazardMTP` and the iterated-mean MTP path) mis-weights an unbounded dose's upper tail | claimed; defect found by X70 (`rows/X70/design-review-c.md` finding 1 on plans branch `claude/project-thread-tkiwcw`) | cloud thread "Fix MTP density-ratio tail weighting" | plan |
 | 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan rev 5 (`rows/X6/plan.md`; four reviews). PR C (curve, contrast, ratio, restricted means targeted through `restricted_horizons=`, E-value) implemented and reviewed on cleverly-tmle `claude/project-thread-jceyf4` @ bd03c0eb; study `continuous-survival-functionals` declared and design-reviewed, pilot runner started. Part (a) default (S or IC) is Eric's call on a decision card | cloud thread "Add continuous-time survival and competing risks" | PR C pilot, set replicates, full run; then PR A on Eric's answer |
 | 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | plan rev 3 final (`rows/X54/plan.md`; reviews `plan-review.md`, `plan-review-2.md` incl. review 3: implement; sources `sources.md`). PRs: A (two few-cluster defects: DR-TMLE one-class leave-two-out, study GLM separation), B (i) boundary-node variance, C (e) fold-variance calibration, E (h) default library at 10/20/40 clusters, D (a)+(b)+(c) per-family floors and cluster jackknife; about 583 CPU-h | cloud thread "Add few-cluster intervals for TMLE" | PR A implementation |
-| 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | claimed; sources `rows/P1/sources.md` (first-hand read of arXiv:2402.01972v2, 2026-11-05, restored from archive 329f5d8) | cloud thread "Extend EP learner compositions" | plan |
+| 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | plan rev 2.1 final (`rows/P1/plan.md`; reviews `plan-review.md`, `-2`, `-3`, implement). PR 1: projection with a missing treatment (in sample), `strata=`, `repeats`, the full-refit bootstrap; EP rule interval with a declared sieve or learner. Studies `projection-compositions` and `learned-rule-ep-declared` (local queue, 580 to 850 CPU-h; the EP study after Fix-3 PR 2). PR 2 to PR 4 outlined. F42 reserved for EP learner theory | cloud thread "Extend EP learner compositions" | PR 1 implementation |
 | 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
+| 64 | X77 Censored data for continuous price policies | plan rev 2 (`rows/X77/plan.md`, review `plan-review.md`: amend then implement, all findings adopted); sources `rows/X77/sources.md` | cloud thread "Add censoring to price-policy fits" | exact-law witnesses, law P-C, tail size, pilots |
 
 ## Study queue
 
@@ -101,7 +102,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **64**. Take the next one and bump
+Next free: **X100**, **F42**, **Fix-13**, queue **59**, row order **65**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -126,4 +127,8 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 04:2x: P1 compositions opened (Eric's OK 04:14Z, via the coordinator) and claimed by cloud thread "Extend EP learner compositions" (p7j75p); first PR scoped to the natural-extension compositions.
 - 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
 - 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
-- 2026-11-14 07:xx: X54 plan rev 3 final after three review rounds (study design included); implementation of PR A starts.
+- 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
+- 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
+- 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
+- 2026-11-14 06:xx: P1 plan rev 2.1 final after three reviews; F42 reserved (cloud p7j75p): "EP learner theory", the theory-blocked EP claims (EP curve interval, CV sieve size, greedy final learner) and the repeated-row reporting owner, moved there in P1 PR 4.
+- 2026-11-14 05:2x: X54 plan rev 3 final after three review rounds (study design included); implementation of PR A starts.
