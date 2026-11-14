@@ -458,6 +458,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X35 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 10 | 3 | X35 efficient known-score ATT and ATC | |
+
+- 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
+
 ### Fix-14 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
