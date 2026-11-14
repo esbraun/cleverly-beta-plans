@@ -1,4 +1,4 @@
-# P1 plan: EP learner compositions (rev 1)
+# P1 plan: EP learner compositions (rev 2)
 
 Row P1 of cleverly-tmle `docs/roadmap.md` ("P1. EP learner", lines 1823-1854 at `709e2207`).
 Parts (a) to (c) shipped under the archived plan (`git -C <plans> show 329f5d8:P1-plan.md`, rev
@@ -19,28 +19,59 @@ the cross-fitted route keeps the X53 (c) refusal; the bootstrap is labelled by t
 support-row rule; the exceptional-law under-coverage of the EP rule is missing theory unless a
 read source licenses an interval.
 
+## Rev 2
+
+Plan review 1 (`rows/P1/plan-review.md`, 1 blocker, 5 majors, 8 minors, 3 nits). Every finding
+is adopted; none is rejected. Rev 1 is in git history (`785b102`).
+
+| finding | disposition | sections changed | supersedes in rev 1 |
+| --- | --- | --- | --- |
+| 1 (blocker) marginal log-CRR score unsolved under `strata=` | adopted, option (b): under `strata=` the log ratio reports the stratum coefficients only and refuses the marginal names (new R7-strata-crr-marginal). Reason on merit in 2.2. Witness at a wrong `Qbar` with oracle `g` and the mutation control in ST2b; ST1 at a wrong `Qbar` | 1.2, 1.3, 2.2, 3.3, 3.6, 4.2, 5.1, 6 | 2.2 "the stratified fluctuation solves the marginal score too" and the log-ratio sentence of the identity paragraph; 1.2 "reports the marginal coefficients"; ST2; `strata_crr_4k` with 9 rows |
+| 2 (major) complete-case control cannot reach 0.6 SD | adopted: `mtreat` law now has `V = (W1)`, `Linear(["W1"])`, and `logit P(Delta_A = 1 given A, W) = 1 + 2.0 W3 - 0.5 A`; displacements recomputed; escalation is a search over `c` in {1.6, 2.0, 2.5} with an upper limit and a stop rule | 5.1 | 5.1 `mtreat` bullet and the `complete_case` and `no_treatment_observation` rows |
+| 3 (major) calibration budget unsupported at the planned pilots | adopted: arms and the label-correlation function declared; Wald and bootstrap rows in separate arms; pilots 3,200 per arm; R computed (4,400 to 6,000) and the budget rebuilt at 6,000 (about 395 CPU-h, local queue) | 5.0, 5.1, 5.3, 7 | 5.1 "Predicted R" paragraph, the pilot sizes, the budget table, 5.3 totals |
+| 4 (major) `strata` outcome learner misspecified | adopted: the `strata` groups fit the spline GLM with the raw columns `S` and `S W1` added, per arm; the design test checks its population limit | 5.1 | 5.1 "Learners" for the `strata` groups |
+| 5 (major) stratum-singular resamples not refused | adopted: the per-stratum rank rule runs in `_fit_nuisances`, so every replicate and every repeat meets it; test BT6 | 3.3, 4.4 | 3.3 first bullet (preflight-only check) |
+| 6 (major) ST4 mutations cannot fail; ST1 needs a wrong `Qbar` | adopted: ST4 on a law with `V` given `S` varying; normaliser mutation read on the curve; ST1 at a wrong `Qbar`, oracle `g`, both scales; mutation "marginal `beta` in the stratum blocks" | 4.2 | ST1, ST4 |
+| 7 (minor) EP declared sizing needs two arms | adopted: arms `__S` and `__L` declared with the label correlation; R computed at 4,000 to 4,800 | 5.2, 5.3 | 5.2 "Sizing" and the budget |
+| 8 (minor) pages and generated texts missed | adopted | 3.1, 3.6, 4.6, 6 | 6 page table (extended, not replaced) |
+| 9 (minor) repeated-row red-cell reading | adopted: publish `se_without_displacement`; owner P1 until PR 4, which moves it to F42 | 5.0, 5.1, 6 | 5.0 "repeated rows above the band" bullet; `displacement_share` |
+| 10 (minor) `mtreat_dr_4k` pass copied from MT2 | adopted: the design test computes the bias and the control displacement from the GLM limits of the factors; control rows named | 5.1 | `mtreat_dr_4k` and `no_treatment_observation` rows |
+| 11 (minor) `marginal_as_stratum` cannot load on `W3` | adopted: control rows are the intercept and `W1` | 5.1 | `marginal_as_stratum` row |
+| 12 (minor) F2 reason in a shared helper | adopted: `attach_bootstrap` gains `experimental_reason=`, passed only by the point-treatment TMLE; tested on both result kinds | 3.5, 4.4 | 3.5 second bullet |
+| 13 (minor) composite group costs too low | adopted: budget from the sibling's 0.54 to 0.69 s | 5.1 | budget rows `mtreat_*`, `strata_*` |
+| 14 (minor) rank-check wording and `_blocked` | adopted | 3.3 | 3.3 first and second bullets |
+| 15 (nit) `0.999^48` | adopted (0.964), and the paragraph is rebuilt by finding 3 | 5.1 | 5.1 count paragraph |
+| 16 (nit) MT5 bit for bit | adopted: `1e-12` on a law with no binding bound | 4.1 | MT5 |
+| 17 (nit) reserve F42 now | adopted: the coordinator is asked to reserve F42 when this plan is accepted (this thread does not edit `TRACKER.md`) | 8.6 | 8.6 "reserved by the coordinator in PR 4" |
+
+Also from the review's answers: 8.3 links roadmap X55 (a); 8.5's limit sentence names the
+measured learner and states that C3 is the user's condition; the Fix-3 ordering is settled in 7
+(only `learned-rule-ep-declared` waits for Fix-3 PR 2). Code anchors the review corrected are
+fixed in place (3.3, 3.5).
+
 ## 0. Sources read
 
 | source | locator | what it gives this plan |
 | --- | --- | --- |
 | EPL (`rows/P1/sources.md` sections 1-8, first-hand read 2026-11-05) | Sec 2.2, Examples 1 and 2 | the CATE and log-CRR risks and their minimizers over `L2(P_V)`; the projection estimands of the shipped plan 2.1 |
 | EPL | Sec 4, Example 1 | at a fixed linear class the debiasing regression is a TMLE of the best linear projection; the base of the projection that every PR 1 composition extends |
-| EPL | Sec 5.1 (C1-C4, Thm 2), Sec 5.2 (Thms 3-5), Sec 7.1 | the theorems need a deterministic sieve and ERM over a convex class; no theorem for a CV-chosen size (Algorithm 4) or a greedy final learner; no interval for the curve. Basis of the verdicts in 1.4 and 2.6 |
+| EPL | Sec 5.1 (C1-C4, Thm 2), Sec 5.2 (Thms 3-5), Sec 7.1 | the theorems need a deterministic sieve and ERM over a convex class; no theorem for a CV-chosen size (Algorithm 4) or a greedy final learner; no interval for the curve. Basis of the verdicts in 1.4 and 2.5 |
 | EPL | Sec 3.2 | the log-CRR final stage is a weighted logistic regression with fractional targets; basis of the later-part verdict on a declared log-ratio final learner |
 | CCDDHNR, as `docs/references.md:241-251` records the first-hand read | Definition 3.3 and eq. (3.14), p. C30 | the coordinatewise median point; the matrix rule `C_r = Sigma_r + d_r d_r'`, candidate of median operator norm. The record does not state the content of eq. (3.13); this plan does not cite it |
 | shipped repeat argument, `docs/technical-reference/longitudinal-tmle.md:2075-2093` | "Why the median keeps each draw's expansion" | the package's licence for the median rule at a fixed `R`: each draw is the single-draw estimator, so the median's remainder is at most the largest draw's. CCDDHNR Corollary 3.3 is the DML analogue, not the licence |
 | JCI, as `docs/references.md` records the first-hand read (PMC4517487) | Section 6 Theorem 5; Section 7 Theorem 6 (as the shipped plan and `point-treatment-tmle.md:1400-1460` cite them) | the CV-TMLE interval of the learned-rule value under C1-C6, C3 a limiting rule; the EP curve only sets each fold's rule |
 | Benkeser, Carone, van der Laan and Gilbert (2017), as `docs/technical-reference/dr-tmle/theorem.md:262-340` records it | Section 3.2, Theorem 1; the composite contract | the indicator reduction to `O'_a = (W, C_a, C_a Y)`; the four identification conditions; "a regime mean and an arm-indexed msm= coefficient read only the outcome regression and the law of W, so the composite identifies them" |
 | shipped missing-treatment gate, `src/cleverly/estimators/composite.py:481-630` | `missing_treatment_refusal`, cross-fit branch `:557-576` | the in-sample-only rule (`roadmap X53` for TMLE) that the projection inherits |
-| shipped baseline strata, `src/cleverly/estimators/_strata.py:1-10`, `:347-391` | module text; `check_stratified_msm_design` | a stratum parameter is the marginal parameter of the law given `S = s`, one score block `I(S=s) H_s / P_n(S=s)` per stratum; the rank rule inside each stratum |
-| shipped bootstrap contract, `docs/technical-reference/inference.md:677-697`; `method-evidence/full-refit-bootstrap-and-derived-contrasts.md:73-79` | "A support row lists the bootstrap kind ..." | the percentile interval publishes under its inferential names; `supported` only where a registered cell measured that configuration; the cross-fitted cells read SE ratios 1.17 to 1.33 (fail, conservative) |
-| roadmap F2, F27, X53, X11 (f2b) | `docs/roadmap.md:2203-2219`, `:2585-2610`, `:1229-1243`, X11 table | the owners of the claims this row cannot make |
-| `guide/studies.md` "Sizing"; `tests/studies/repeated_sizing.py:281-350`, `:725-760` | the calibration rule and the arm-pooled predictive rule (`calibration_replicates`) | every R in section 5 |
+| shipped baseline strata, `src/cleverly/estimators/_strata.py:1-10`, `:347-391`; `src/cleverly/estimators/tmle.py:5137-5145`, `:5195-5222`, `:5543-5600` | module text; `check_stratified_msm_design`; the log-ratio branch; the retarget; `_stratified_submodel` | a stratum parameter is the marginal parameter of the law given `S = s`, one score block `I(S=s) H_s / P_n(S=s)` per stratum; the rank rule inside each stratum; the log-ratio branch has no stratified form today, and the marginal estimates are read from the unstratified submodel |
+| shipped bootstrap contract, `docs/technical-reference/inference.md:677-697`; `method-evidence/full-refit-bootstrap-and-derived-contrasts.md:73-79`; `src/cleverly/inference/bootstrap.py:861-890` | "A support row lists the bootstrap kind ..."; the replicate loop | the percentile interval publishes under its inferential names; `supported` only where a registered cell measured that configuration; the cross-fitted cells read SE ratios 1.17 to 1.33 (fail, conservative); a replicate that raises is dropped and counted |
+| roadmap F2, F27, X53, X11 (f2b), X55 (a) | `docs/roadmap.md:2203-2219`, `:2585-2610`, `:1229-1243`, X11 table, `:1263-1270` | the owners of the claims this row cannot make |
+| `guide/studies.md` "Sizing"; `tests/studies/repeated_sizing.py:399-470`, `:675-760` | the calibration rule, the label correlations, `PilotGroup`, `heterogeneity_bound`, the arm-pooled predictive rule (`calibration_groups`, `calibration_family_pass_probability`, `calibration_replicates`) | every R in section 5 |
 
 Not read, so not cited: Tang and Westling (2024), arXiv:2404.03064v2 (`docs/references.md:2772`
-does not record a first-hand read); Luedtke and van der Laan (2016), *Annals of Statistics*, beyond
-what roadmap F27 quotes; any source on the bootstrap of a cross-fitted estimator. Where this plan
-would lean on them it says so and makes no claim.
+does not record a first-hand read; roadmap X55 (a) names it as a base and is linked, not cited, in
+8.3); Luedtke and van der Laan (2016), *Annals of Statistics*, beyond what roadmap F27 quotes; any
+source on the bootstrap of a cross-fitted estimator. Where this plan would lean on them it says so
+and makes no claim.
 
 ## 1. Scope
 
@@ -48,25 +79,27 @@ would lean on them it says so and makes no claim.
 
 | PR | content | readiness | merges when |
 | --- | --- | --- | --- |
-| **PR 1** | the projection with (i) a missing treatment, in sample; (ii) `strata=`; (iii) `repeats` above 1; (iv) the full-refit bootstrap; (v) the EP rule's interval with a declared `sieve=` or `learner=` read `supported` once measured. Studies `projection-compositions` and `learned-rule-ep-declared` | natural extension (i)-(iii); shipped rule (iv); measurement of a shipped interval (v) | both studies pass |
+| **PR 1** | the projection with (i) a missing treatment, in sample; (ii) `strata=` (difference scale: marginal and stratum coefficients; log ratio: stratum coefficients only); (iii) `repeats` above 1; (iv) the full-refit bootstrap; (v) the EP rule's interval with a declared `sieve=` or `learner=` read `supported` once measured. Studies `projection-compositions` and `learned-rule-ep-declared` | natural extension (i)-(iii); shipped rule (iv); measurement of a shipped interval (v) | both studies pass |
 | PR 2 | the projection of the controlled direct effect (an intermediate); a declared final learner on the log-ratio scale; the evidence study `projection-evidence` (simultaneous band, pooled outcome regression, score-assessment configurations outside the measured table) | natural extension; no new theory | its study passes |
 | PR 3 | the projection by `method="drtmle"` (intervals only in H1, H2 or with a known mechanism) and by per-arm `CTMLE` (points); truncation curve, refutations and the omitted-variable bound of a projection fit | natural extension (DR-TMLE: linear-remainder form); source audit (omitted-variable bound) | its study passes |
-| PR 4 | the `hte3` comparator runs (local queue, never blocking); refusal recoding; P1 leaves the roadmap | comparator; no new theory | green CI |
+| PR 4 | the `hte3` comparator runs (local queue, never blocking); refusal recoding; the repeated-row reporting owner moves from P1 to F42; P1 leaves the roadmap | comparator; no new theory | green CI |
 
 PR 2 to PR 4 are outlined in 1.4; each gets its own plan revision before implementation.
 
 ### 1.2 PR 1 in one paragraph
 
-Each composition reuses a shipped construction unchanged and lifts a refusal. A missing treatment
-runs the projection's clever covariate through the composite mechanism, as the arm MSM already
-does in sample. `strata=` runs the shipped stratified fluctuation, one block of basis columns per
-stratum, and reports the marginal coefficients and each stratum's coefficients. `repeats` above 1
-reports the coordinatewise median of the coefficients with the median rule per name, and gives the
-projection what the longitudinal engine already gives its estimates: `covariance(names)` by the
-matrix rule, the heterogeneity test on the median vector and that matrix, and the curve and band
-computed per draw. The bootstrap runs the shipped full-refit percentile bootstrap, labelled by the
-shipped rule. The EP rule fit with a declared sieve or final learner is the shipped CV-TMLE
-interval; a registered study measures it, and `ep_rule_condition` stops labelling it.
+Each composition reuses a shipped construction and lifts a refusal. A missing treatment runs the
+projection's clever covariate through the composite mechanism, as the arm MSM already does in
+sample. `strata=` runs a stratified fluctuation, one block of basis columns per stratum, each
+block read at its own stratum's coefficients. On the difference scale it reports the marginal and
+the stratum coefficients; on the log ratio it reports the stratum coefficients and refuses the
+marginal names, whose score the blocks do not span (2.2). `repeats` above 1 reports the
+coordinatewise median of the coefficients with the median rule per name, and gives the projection
+what the longitudinal engine already gives its estimates: `covariance(names)` by the matrix rule,
+the heterogeneity test on the median vector and that matrix, and the curve and band computed per
+draw. The bootstrap runs the shipped full-refit percentile bootstrap, labelled by the shipped
+rule. The EP rule fit with a declared sieve or final learner is the shipped CV-TMLE interval; a
+registered study measures it, and `ep_rule_condition` stops labelling it.
 
 ### 1.3 Refused after PR 1, with text
 
@@ -98,9 +131,20 @@ message (Definition of done). New or changed texts:
   curve is a function of the modifiers, and a baseline stratum is one more modifier: the curve
   given V within stratum s is the curve given (V, S)." Alternative: "Declare the stratum column
   as a modifier, with an Indicators basis of it in the sieve."
+- **R7-strata-crr-marginal, the marginal log-ratio coefficients of a stratified fit** (new,
+  `API_REDIRECTION`, no roadmap; finding 1). Raised before any learner when `estimands=` names a
+  marginal `log_crr_projection[term]` on a fit with `strata=`, and by
+  `heterogeneity_test(stratum=None)` and `effect_curve(stratum=None)` on such a fit. Text: "With
+  strata= the log-ratio fluctuation solves one score block per stratum, each read at its own
+  stratum's coefficients, and the marginal log-ratio coefficients need a score at the marginal
+  coefficients that those blocks do not span; they are not reported." Alternative: "Fit the same
+  ConditionalContrast without strata= for the marginal coefficients; the stratum coefficients are
+  reported here." A stratified log-ratio fit with no `estimands=` reports the stratum names only
+  and raises nothing.
 - **R7-strata-rank, a basis singular inside a stratum** (new `DataError`, mirrors
   `_strata.py:347-391`): "inside baseline stratum {label}: {the shipped rank message}". A modifier
-  equal to the stratum column, or an `Indicators` term constant in a stratum, raises it.
+  equal to the stratum column, or an `Indicators` term constant in a stratum, raises it. It is
+  raised in `_fit_nuisances` (3.3), so a bootstrap replicate or a repeat that meets it raises too.
 - **R7-rep-clusters**: none new. The point engine's repeat path already composes with clusters;
   the support key reads `repeated` and `clustered`, and no cell measures both, so it reads
   experimental.
@@ -109,6 +153,10 @@ message (Definition of done). New or changed texts:
 - **R12-ep-optimal-declared** is withdrawn: `OptimalRuleValue` with a declared sieve or learner
   is measured by PR 1 (5.2), so `ep_rule_condition` (`interventions/learned.py:2610-2650`) is
   deleted, not narrowed.
+
+`EPMethod` already refuses `repeats` above 1 and a non-default `Inference`
+(`methods.py:1452-1475`), so lifting the TMLE refusals needs no new EP refusal for repeats or the
+bootstrap.
 
 Out of scope for P1 entirely: losses other than CATE and log-CRR (roadmap text: "Other losses and
 contrasts need their own derivations"); lasso screening and the R-learner targeting style of
@@ -126,7 +174,7 @@ contrasts need their own derivations"); lasso screening and the R-learner target
 | (f) scalar aggregates of an EP curve | **refused permanently, redirected** | an average of the EP curve over a set `G` estimates `E[tau(W) given V in G]` only when its averaging function lies in every candidate span of the debiasing at a declared size, and then it is the projection on a basis that contains `1{V in G}`, which ships. With a CV-chosen size or a declared learner the average is a data-adaptive plug-in with no derivation (`docs/roadmap.md:283`, "inference after a data-adaptive selection step"). PR 4 recodes R8 to `API_REDIRECTION`, no roadmap: "An average of the EP curve over a subgroup is the subgroup's average effect, which TMLE estimates directly." Alternative: "Declare PointTreatment(..., strata=['V']) and fit ATE(), or fit the projection with a basis that holds the subgroup indicator." |
 | (g1) `hte3` comparator runs of `ep-cate`, `ep-crr`, `ep-assessment` | **comparator, never blocks**, PR 4 | `hte3` at `eac64673` with tlverse dependencies; R package downloads are blocked in the cloud, so the local queue runs them. The `pending_reference=` records stay until then |
 | (g2) experimental labels: projection band, pooled outcome regression, external-score configurations | **evidence only**, PR 2 | no theory gap: the band is the shipped multiplier band over a fixed finite set; a pooled outcome regression has the same product remainder; the score-assessment configurations (weights, clusters, missing outcomes, a pair of a multi-arm treatment, an in-sample ATE fit) are shipped constructions. A registered cell each lifts the label |
-| (g3) experimental labels: CV sieve size, declared final learner, on the EP curve | **stay experimental: missing theory** | EPL proves Thms 4-5 for a deterministic `k(n)` and ERM over a convex class; Algorithm 4 has no theorem (Sec 5.1 "it can be shown") and greedy learners are outside the theorems (Sec 7.1). A study measures, but cannot lift a theory gap (`guide/science.md`, "Theory and comparators"). PR 4 moves them, with the EP curve interval (R1), to a future-investigations row (open question 8.6) |
+| (g3) experimental labels: CV sieve size, declared final learner, on the EP curve | **stay experimental: missing theory** | EPL proves Thms 4-5 for a deterministic `k(n)` and ERM over a convex class; Algorithm 4 has no theorem (Sec 5.1 "it can be shown") and greedy learners are outside the theorems (Sec 7.1). A study measures, but cannot lift a theory gap (`guide/science.md`, "Theory and comparators"). PR 4 moves them, with the EP curve interval (R1), to F42 (open question 8.6) |
 | (g4) the EP rule's under-coverage at the exceptional law (0.901, SE ratio 0.833, n = 2,000) | **missing fundamental theory; owned by F27, candidate X11 (f2b)** | the failure is that of C3 (no limiting rule), not of the EP curve. JCI Theorem 6 and Hubbard et al. (2016) Theorem 1 both need a limit curve (roadmap F27). F27 names Luedtke and van der Laan (2016) Sections 4.2 and 5, the online estimator of the optimal value, which X11 (f2b) holds; it targets the optimal value, not the fold-average learned value, so even X11 (f2b) would not license this interval. What P1 does in PR 1: F27's first row gains the EP rule's reading; the EP rule subsection states that `rule_disagreement` (`interventions/learned.py:989-1013`) is reported on EP rule fits and is descriptive (no threshold separates exceptional laws: 0.052 against 0.284 on the witness draws, `point-treatment-tmle.md:2125-2129`). No threshold moves, no warning is added |
 
 ## 2. Theory (PR 1)
@@ -134,7 +182,8 @@ contrasts need their own derivations"); lasso screening and the R-learner target
 Notation as `docs/technical-reference/conditional-effects.md:22-105`: arms `t, r`,
 `s(A) = 1{A=t} - 1{A=r}`, `tau(W) = Qbar(t, W) - Qbar(r, W)`, known basis `phi(V)` of dimension `p`,
 `M = E[phi phi']`, `c_a(V)` the clever-covariate numerator (`c_t = phi`, `c_r = -phi` on the
-difference scale; `c_t = phi{expit(eta) - 1}`, `c_r = phi expit(eta)` on the log ratio).
+difference scale; `c_t = phi{expit(eta) - 1}`, `c_r = phi expit(eta)` on the log ratio, with
+`eta = phi(V)' beta`, so the log-ratio numerators read the coefficients).
 
 ### 2.1 A missing treatment (in sample)
 
@@ -148,7 +197,8 @@ of `Delta` given `(A, Delta_A = 1, W)`; `g_c,a(W) > 0` for both compared arms an
 Then `E[Y(a) given W] = Qbar(a, W)`, so `E[Y^t - Y^r given V] = E[tau(W) given V]` for `V` within
 `W`. The projection reads only `Qbar` and the law of `W`, never `P(A = a given W)`, which is not
 identified when `Delta_A` depends on `A`. This is the reading the theorem page already makes for
-an arm-indexed MSM coefficient.
+an arm-indexed MSM coefficient. Modifiers must be adjustment columns
+(`effect_modification.py:425-437`), so `V` lies within the complete `W`.
 
 **Influence curve.** Indicator reduction (`O'_a = (W, C_a, C_a Y)`, `C_a = Delta_A Delta 1{A=a}`,
 `g_c,a = pi_A g(a given Delta_A = 1, W) pi(a, W)`), then the shipped projection curve with
@@ -177,27 +227,63 @@ treatment is refused (`KNOWN_TREATMENT_DELTA_REFUSAL`, `composite.py:544-545`).
 
 ### 2.2 Baseline strata
 
-**Estimand.** For a fixed finite partition `S` of the adjustment columns with `P(S = s) > 0`:
-the marginal coefficients `beta_0` (unchanged) and, for each stratum,
-`beta_s = M_s^{-1} E[phi(V) tau(W) given S = s]`, `M_s = E[phi phi' given S = s]` invertible
-(difference), or the root of `U_s(beta) = E[phi{(Qbar_t + Qbar_r) expit(phi' beta) - Qbar_t} given S = s]`
-(log ratio). `beta_s` is the projection of `E[tau(W) given V, S = s]` onto `span(phi)`.
+**Estimand.** For a fixed finite partition `S` of the adjustment columns with `P(S = s) > 0`, for
+each stratum, `beta_s = M_s^{-1} E[phi(V) tau(W) given S = s]`, `M_s = E[phi phi' given S = s]`
+invertible (difference), or the root of
+`U_s(beta) = E[phi{(Qbar_t + Qbar_r) expit(phi' beta) - Qbar_t} given S = s]` (log ratio).
+`beta_s` is the projection of `E[tau(W) given V, S = s]` onto `span(phi)`. On the difference scale
+the fit also reports the marginal `beta_0`, which satisfies `beta_0 = M^{-1} sum_s p_s M_s beta_s`
+with `p_s = P(S = s)`. On the log ratio it reports the stratum coefficients only (below).
 
 **Identification.** The point-treatment conditions; within a stratum they are the same
 conditions on the law given `S = s`.
 
-**Influence curve.** Finite partition: the marginal projection applied to the law given `S = s`
-gives `IC_s = 1{S = s}/P(S = s) * IC_beta computed on that law`, stacked over strata (the
-`_strata.py:1-8` construction, which the shipped MSM with strata already uses). The marginal
-coefficients keep `IC_beta`; the stratified fluctuation solves the marginal score too, because
-`sum_s P_n(S=s) [1{S=s} H_s / P_n(S=s)] = H` (the blocks' weighted sum; `tmle.py:5554-5560` states
-it). **Natural extension.**
+**Influence curve of a stratum coefficient.** Finite partition: the marginal projection applied
+to the law given `S = s` gives `IC_s = 1{S = s}/P(S = s) * IC_beta computed on that law`, stacked
+over strata (the `_strata.py:1-8` construction, which the shipped MSM with strata already uses).
+The stratum score is solved by block `s` of the fluctuation,
+`1{S = s} sum_a c_a(V; beta_s) C_a/g_a(W) / P_n(S = s)`, which on the log ratio must be read at
+the stratum's own `beta_s`: the block alternates with its own projection, as the unstratified
+log-ratio covariate alternates with `beta`. **Natural extension.**
 
-A useful identity, tested exactly in 4.2: on the difference scale `beta_s` equals the block-`s`
-coefficients of the unstratified projection on the interacted basis `{1{S = s} phi(V)}_s`. The
-clever-covariate columns of the two fits span the same space, so the fluctuations agree, and the
-block-diagonal Gram gives the same plug-ins. The log ratio agrees the same way because its
-estimating equation is blockwise.
+**The marginal coefficients.** On the difference scale `c_a` does not depend on the
+coefficients, so `H_s = H` on stratum `s`, and the blocks' weighted sum
+`sum_s P_n(S=s) [1{S=s} H_s / P_n(S=s)] = H` is the marginal direction (`tmle.py:5554-5560`
+states it). The stratified fluctuation then solves the marginal score, and the marginal
+coefficients keep `IC_beta`. On the log ratio `H_s` is read at `beta_s` and the marginal score at
+`beta`. Where the effect differs by stratum, `expit(phi' beta_s) != expit(phi' beta)` on a set of
+positive mass, the marginal direction lies outside the span of the blocks, and the marginal
+plug-in from the stratified fluctuation carries the first-order term
+`J^{-1} P_0[sum_a c_a(V; beta) /g_a (Qbar_0 - Qbar*_n)(a, W)]`, which vanishes only at a correct
+`Qbar` (review finding 1).
+
+**Chosen on the log ratio: refuse the marginal names under `strata=` (option (b)).** The
+alternative (a) stacks a marginal block `sum_a c_a(V; beta) C_a/g_a` beside the stratum blocks and
+alternates `beta` and every `beta_s` with the fluctuation. On statistical merit (b) is better:
+
+- (a) adds no estimand. Its marginal coefficients target the same `beta_0` with the same
+  efficient influence curve as the unstratified log-ratio fit, which ships with registered
+  evidence (`T50`). The unstratified fit is that estimator, with no extra fluctuation columns.
+- (a)'s design is degenerate exactly where the question is asked. When `beta_s = beta` for every
+  `s` (no effect modification by `S`), the marginal columns equal the sum of the weighted stratum
+  blocks, so the fluctuation design is singular; near that law it is ill-conditioned, and the
+  fluctuation coefficient inflates the finite-sample variance of every coefficient it moves. A
+  user who stratifies to test whether `S` modifies the effect is near that law under the null.
+- (a) alternates `K + 1` coefficient vectors jointly, a fixed point with no shipped helper and no
+  measured convergence; (b) alternates `K` independent blocks, each the shipped one-vector
+  alternation on its stratum's rows.
+
+What (b) gives up, stated in the docs: a contrast between a stratum coefficient and the marginal
+coefficient in one fit. A contrast between strata (`beta_1 - beta_0`), the usual question of
+effect modification by `S`, is available from the stacked stratum curves. On the difference scale
+the marginal names stay, because the identity above holds there.
+
+The identity used by ST1: on both scales `beta_s` equals the block-`s` coefficients of the
+unstratified projection on the interacted basis `{1{S = s} phi(V)}_s`. The Gram of that basis is
+block diagonal and the log-CRR risk is separable over strata, so the plug-ins agree, and the
+clever-covariate columns span the same space when each block is read at `beta_s`. Away from the
+truth of `Qbar` the agreement needs the per-stratum `beta_s` in the log-ratio covariate, which is
+why ST1 runs at a wrong `Qbar`.
 
 **Remainder.** The product of 2.1 without the composite, within each stratum, weighted by
 `1{S = s}/P(S = s)`. **Not the linear-remainder form.** The interval needs the product rate,
@@ -213,6 +299,8 @@ fluctuation) at its own split and seed. Reported coefficient `j`: the median rul
 `median_estimates` (`inference/influence.py:2188-2290`), `tilde beta_j = median_r beta_{j,r}`,
 `tilde sigma_j^2 = median_r{sigma_{j,r}^2 + (beta_{j,r} - tilde beta_j)^2}`. This is what
 `_combine_repeats` (`tmle.py:2697-2734`) already computes for every non-learned-rule target.
+Projection targets have scale `"level"` (`targets/builtin.py:1185-1210`), so the median is taken
+on the coefficient itself on both scales.
 
 **Joint quantities.** As the longitudinal engine does (`longitudinal-tmle.md:2052-2073`):
 
@@ -223,6 +311,7 @@ fluctuation) at its own split and seed. Reported coefficient `j`: the median rul
 | `effect_curve()`, `predict(interval=True)` at a point `v` | the median rule applied to the per-draw values `phi(v)' beta_r` with variances `phi(v)' Sigma_r phi(v)` |
 | simultaneous band | `median_bands` (`inference/multiplier.py:1164`): each draw's multiplier critical value from its own curves, the median of them around the per-point estimates; label experimental (the band is experimental on one draw too) |
 | `influence_curves` | the central draw's, marginal diagnostics only (shipped) |
+| `se_without_displacement` (new, published per coefficient on a repeated fit) | `median_r sigma_{j,r}`, the median rule with `d_r = 0`; read by the study's red-cell rule (5.0) and printed beside the SE |
 
 **Asymptotics.** Each draw satisfies `beta_r - beta_0 = P_n IC_beta + Rem_r` with
 `Rem_r = o_P(n^{-1/2})` under the single-draw conditions. For a fixed `R` each coordinate's median
@@ -253,10 +342,10 @@ term. Both are first-order equivalent to the median at a fixed `R`: every draw s
 
 The learned-rule exception exists because each split defines its own target there, so the median
 estimates no parameter; the projection has one target. **Chosen: the median**, for robustness to
-an outlying draw and the split-adjusted variance. The selection dependence of the matrix rule is
-the known cost: the coefficient table, the test's matrix and a curve point's variance can come
-from different draws. Each is valid; the docs say which number each consumer reads, as
-`inference.md:184-197` does for longitudinal fits.
+an outlying draw and the split-adjusted variance (the review agreed). The selection dependence of
+the matrix rule is the known cost: the coefficient table, the test's matrix and a curve point's
+variance can come from different draws. Each is valid; the docs say which number each consumer
+reads, as `inference.md:184-197` does for longitudinal fits.
 
 **Remainder.** At most the largest per-draw remainder, a plain product. **Not the
 linear-remainder form.** Status: each name takes the precedent status of its draws
@@ -264,11 +353,15 @@ linear-remainder form.** Status: each name takes the precedent status of its dra
 
 ### 2.4 The full-refit bootstrap
 
-**Construction.** `n_bootstrap=B` refits the whole projection estimator on each resample
-(`run_bootstrap`, `tmle.py:2569-2584`; `attach_bootstrap`, `inference/results.py:1310-1386`)
-and attaches the percentile interval to each coefficient. The heterogeneity test, the curve and
-the band keep reading the influence curve, as they do today; the bootstrap adds per-coefficient
-intervals and nothing else. `estimate.bootstrap.std_error` is the SD of the draws.
+**Construction.** `n_bootstrap=B` refits the projection estimator on each resample
+(`run_bootstrap`, `tmle.py:2569-2584`; per replicate `_bootstrap_point_estimates`,
+`tmle.py:6635-6680`, which calls `_nuisances` and `_retarget_detailed` and skips the preflight;
+`attach_bootstrap`, `inference/results.py:1308-1386`) and attaches the percentile interval to each
+coefficient. A replicate that raises is dropped and counted (`bootstrap.py:861-890`), so every
+refusal that must apply per replicate sits in `_fit_nuisances` or later (3.3). The heterogeneity
+test, the curve and the band keep reading the influence curve, as they do today; the bootstrap
+adds per-coefficient intervals and nothing else. `estimate.bootstrap.std_error` is the SD of the
+draws.
 
 **What licenses it.** No read source covers this bootstrap (section 0). The shipped rule
 (`inference.md:677-690`): a support row lists the `bootstrap` kind when a registered cell
@@ -279,14 +372,14 @@ parametric nuisances (`T01.binary`, `T31`). The projection follows that rule exa
 | configuration | label |
 | --- | --- |
 | in sample (`cross_fit=False`), measured key (5.1 `insample_2k`, `insample_crr_2k`) | `supported` for the `bootstrap` kind |
-| stacked cross-fitting | experimental with the F2 reason: "The bootstrap redraws the cross-fitting split, and a resample can put copies of one row in a training fold and its validation fold. No read source gives the bootstrap law of a cross-fitted estimator (roadmap F2); the registered full-refit bootstrap study measured the cross-fitted ATE's percentile interval with SE ratios of 1.17 to 1.33." |
+| stacked cross-fitting | experimental with the F2 reason: "The bootstrap redraws the cross-fitting split, and a resample can put copies of one row in a training fold and its validation fold. No read source gives the bootstrap law of a cross-fitted estimator (roadmap F2); the registered full-refit bootstrap study measured the cross-fitted ATE's percentile interval with SE ratios of 1.17 to 1.33." Passed by the point-treatment estimator only (3.5) |
 | any other key | experimental, by the shipped rule |
 
 The statistical argument behind the in-sample row, stated and not cited: with parametric
 nuisances the projection solves a finite stack of smooth estimating equations (the GLM scores,
 the fluctuation score and the projection equation), and the nonparametric bootstrap of such a
-Z-estimator is the classical case. This plan relies on the shipped rule, not on that sentence,
-and section 8.3 asks whether to record it.
+Z-estimator is the classical case. This plan relies on the shipped rule, not on that sentence
+(8.3).
 
 **Linear-remainder check.** The bootstrap adds no term; the fit is the projection of 2.1-2.3.
 Not applicable.
@@ -319,12 +412,15 @@ licenses an interval there (1.4 (g4)).
 
 - `src/cleverly/effect_modification.py:64-101`: delete the keys `"missing treatments"`,
   `"strata="`, `"repeats above 1"`, `"the full-refit bootstrap"` and their alternatives.
-  `effect_modification_data_refusal` (`:124-145`) keeps the continuous/vector and intermediate
-  branches only. Add `effect_modification_ep_refusal(data) -> Refusal | None` with R7-ep-mt and
-  R7-ep-strata.
+  `effect_modification_data_refusal` (`:123-145`) keeps the continuous/vector and intermediate
+  branches only (`EffectModificationSet.evaluate`, `:428-430`, refuses through it, so narrowing it
+  is enough there). Add `effect_modification_ep_refusal(data) -> Refusal | None` with R7-ep-mt and
+  R7-ep-strata, and `STRATIFIED_RATIO_MARGINAL_REFUSAL` with R7-strata-crr-marginal.
 - `src/cleverly/estimators/tmle.py:4035-4067` (`_refuse_effect_modification_settings`): delete
-  the `repeats` and `n_bootstrap` raises (`:4064-4067`).
-- `src/cleverly/estimators/tmle.py:2782-2788`: unchanged call; its refusal no longer covers
+  the `repeats` and `n_bootstrap` raises (`:4064-4067`). Add the R7-strata-crr-marginal raise
+  when the contrast is the log ratio, `strata=` is declared and `estimands=` names a marginal
+  projection name.
+- `src/cleverly/estimators/tmle.py:2782-2790`: unchanged call; its refusal no longer covers
   strata or a missing treatment, which now meet `missing_treatment_refusal` (`:2064-2075`) and
   `check_stratified_targets` (`:2788`).
 - `src/cleverly/estimators/composite.py:443-450`: extend `_SUPPORTED_COMPOSITIONS` (text in 1.3).
@@ -334,11 +430,14 @@ licenses an interval there (1.4 (g4)).
 - `composite.py:681`: `missing_treatment_design_refusal` admits
   `axis in ("arm", "regime", "msm", "effect_modification")`.
 - `src/cleverly/study.py:4304-4327` (`_refuse_conditional_contrast`): unchanged call to the
-  narrowed data refusal. `study.py:5909-5952` (`_effect_modification_methods`): the `ep` record
-  becomes unavailable with `effect_modification_ep_refusal(data)` when it is not `None`.
+  narrowed data refusal, plus the R7-strata-crr-marginal check when `estimands=` is given.
+  `study.py:5909-5952` (`_effect_modification_methods`): the `ep` record becomes unavailable with
+  `effect_modification_ep_refusal(data)` when it is not `None`.
 - `src/cleverly/estimators/ep.py:1118-1145` (`EPEstimator.check`): raise
   `effect_modification_ep_refusal(data)` first, so the engine route refuses before the nuisance
   TMLE (whose cross-fit branch would otherwise give the wrong remedy "Pass cross_fit=False").
+- `tests/unit/test_conditional_contrast.py:154` and `:163` parametrize the four lifted refusals;
+  their cases are removed and replaced by the positive tests of section 4 (finding 8).
 
 ### 3.2 Missing treatment
 
@@ -350,7 +449,8 @@ licenses an interval there (1.4 (g4)).
   covariate is `coefficients_at(beta)` over the composite `Propensity` (`targeting.py:500-535`),
   and `effect_modification_coefficients` (`inference/influence.py:3298`) reads the composite
   view's `observed = Delta_A Delta`.
-- Log ratio: the alternation (`solve_with_projection`) runs unchanged on the composite view.
+- Log ratio: the alternation (`solve_with_projection`) runs unchanged on the composite view; it
+  reads `build_submodel`, which reads the replaced `nuisance` (`targeting.py:520-531`, `:862`).
 - The fit records `extra["missing_data"] = "composite"`; every post-fit reader of a projection
   (`effect_curve`, `heterogeneity_test`, diagnostics, `assess_score` on that fit) reads through
   `targeting_inputs` (`composite.py:386-417`) where it reads data or nuisances. Audit each reader
@@ -361,23 +461,40 @@ licenses an interval there (1.4 (g4)).
 
 ### 3.3 Strata
 
-- `src/cleverly/estimators/_strata.py:394-430`: `check_stratified_targets(data, *, incremental,
-  msm, effect_modification=None)`; add `check_stratified_projection_design(spec, data)` beside
-  `check_stratified_msm_design` (`:347-391`), evaluating `EffectModificationSet.evaluate` and its
-  `subset(rows)` per stratum through the shipped `check_projection_rank`. Call sites
-  `tmle.py:2788` and `CausalStudy.identify` (`study.py:4703-4705`).
-- `tmle.py:5543-5600` (`_stratified_submodel`): the effect-modification group builds its blocks
-  from `coefficients_at(beta_s)` restricted to stratum `s`, with `beta_s` the stratum's current
-  coefficients on the log ratio, so each block alternates with its own projection. Mirror how the
-  MSM group is blocked (`targeting.py:1333-1400`, `_blocked`).
-- `tmle.py:6395-6470` (`_stratum_estimates`): for the projection group, call
-  `effect_modification_coefficients` on each stratum's rows (`subset`) with the stratum's slice
-  of the fluctuation, and embed each curve with `embed_stratum_curve` (`_strata.py:61-70`) scaled
-  by `1/P_n(S = s)`. Names: `stratum_alias(parameter_name(target, arm=term), label)`
-  (`targets/base.py:145`), the scheme every stratified point target uses.
+- **Rank rule, per stratum, in every fit** (findings 5, 14). `EffectModificationSet.subset`
+  (`effect_modification.py:484-500`) only slices, and `project` solves with `np.linalg.solve`
+  (`:573`), so the check forms each stratum's Gram itself. Add
+  `check_stratified_projection_rank(design, strata, terms)` in `_strata.py` beside
+  `check_stratified_msm_design` (`:347-391`): for each stratum `s`, `gram_s =
+  design[rows_s]' W_s design[rows_s] / sum(W_s)` with the fit's weights, then the shipped
+  `check_projection_rank(gram_s, terms, axis=...)` (`msm.py:188-210`), its `DataError` message
+  prefixed "inside baseline stratum {label}: " (R7-strata-rank). Call it in `_fit_nuisances`
+  right after `EffectModificationSet.evaluate` (`tmle.py:4433-4438`), so the preflight, every
+  repeat and every bootstrap replicate (`_bootstrap_point_estimates` calls `_nuisances`) meet it,
+  and a singular replicate raises and is dropped and counted. `CausalStudy.identify`
+  (`study.py:4703-4705`) calls the same function on the full data before any learner.
+  `check_stratified_targets` (`_strata.py:394-430`) gains `effect_modification=None` and admits
+  the projection on both scales.
+- **Stratified fluctuation.** `tmle.py:5543-5600` (`_stratified_submodel`): the
+  effect-modification group builds one block per stratum, `1{S = s} sum_a c_a(V; beta_s) C_a/g_a
+  / P_n(S = s)`, from `coefficients_at(beta_s)` restricted to stratum `s`. The log-ratio branch
+  (`tmle.py:5137-5145`, whose comment at `:5141-5142` says such a contrast refuses `strata=`)
+  gains a stratified form: each block alternates with its own projection `beta_s`, computed from
+  that stratum's rows, until every block's score is solved. The block bookkeeping reuses the
+  `StratumBlocks` helper (`targeting.py:1333-1400`), the helper of the reduction and mechanism
+  alternations, which already holds per-stratum column blocks.
+- **Estimates.** `tmle.py:6395-6470` (`_stratum_estimates`): for the projection group, call
+  `effect_modification_coefficients` on each stratum's rows (`subset`) with the stratum's slice of
+  the fluctuation; it normalises by the stratum mass (`influence.py:3374-3388`,
+  `effect_modification.py:567-575`). Embed each curve with `embed_stratum_curve`
+  (`_strata.py:61-70`, scale `n/n_s`). Names: `stratum_alias(parameter_name(target, arm=term),
+  label)` (`targets/base.py:145`). The retarget (`tmle.py:5195-5222`) reads the marginal
+  estimates from the unstratified submodel; on the difference scale that stays (2.2), and on the
+  log ratio the marginal names are not produced under `strata=`.
 - `src/cleverly/estimators/base.py:1484-1523` (`heterogeneity_test`) and `:1525-1620`
-  (`effect_curve`): add `stratum: Any = None`; with a label they read that stratum's names.
-  `_projection_names` (`base.py:1425`) gains the same argument.
+  (`effect_curve`): add `stratum: Any = None`; with a label they read that stratum's names; with
+  `None` on a stratified log-ratio fit they raise R7-strata-crr-marginal. `_projection_names`
+  (`base.py:1425`) gains the same argument.
 - `src/cleverly/_support.py:780-781`: the key already adds the `strata` qualifier.
 
 ### 3.4 Repeats
@@ -387,11 +504,14 @@ licenses an interval there (1.4 (g4)).
   its `(p, p)` covariance (`estimate_covariance` with the cluster codes) and its `(n, p)`
   influence matrix, filled at `tmle.py:2417-2426` for an effect-modification fit only (memory
   `R n p` floats: 8 MB at `R = 10`, `n = 10,000`, `p = 10`). With strata it holds one block per
-  stratum.
+  stratum. Written generically, so the MSM can use it later (8.2).
 - `src/cleverly/estimators/base.py:648-657` (`_median_draws`): unchanged. In `covariance`
-  (`:857-870`) admit a repeated fit when every requested name is a projection name of this fit
+  (`:863-873`) admit a repeated fit when every requested name is a projection name of this fit
   and return `median_covariance` over per-draw estimate mappings rebuilt from `DrawProjection`
   (`inference/results.py:574`). Other names on a repeated point fit keep the shipped refusal.
+- `se_without_displacement`: `_combine_repeats` (`tmle.py:2697-2734`) records `median_r
+  sigma_{j,r}` for each projection name in the estimate's `extra`, and the summary table prints
+  it on repeated projection fits.
 - `base.py:1505-1511` and `:1566-1572`: replace `refuse_after_repeats` in `heterogeneity_test`
   and `effect_curve` with the repeated forms of 2.3.
   `src/cleverly/effect_curves.py:271-438` (`ProjectionCurve`): add `draws:
@@ -404,13 +524,17 @@ licenses an interval there (1.4 (g4)).
 
 ### 3.5 Bootstrap
 
-- `tmle.py:6635-...` (`_bootstrap_point_estimates`): confirm it returns the projection names
-  (it refits through `_fit_single`); no change expected beyond lifting the refusal.
-- `src/cleverly/_support.py` (`support_for(..., kind="bootstrap")`): no change. The F2 reason of
-  2.4 is the `status_reason` of a bootstrap summary on a stacked projection fit: add it where
-  `attach_bootstrap` stamps the support (`inference/results.py:1370-1380`) for keys whose
-  splitting is not `in_sample`, as a generic sentence that serves every cross-fitted point
-  fit (today they read the generic experimental reason).
+- `tmle.py:6635-6680` (`_bootstrap_point_estimates`): it calls `_nuisances` and
+  `_retarget_detailed` and returns a vector of projection names per replicate (`:6676-6680`); no
+  change beyond lifting the refusal. The stratum rank rule reaches it through `_fit_nuisances`
+  (3.3).
+- **F2 reason, point-treatment only** (finding 12). `attach_bootstrap`
+  (`inference/results.py:1308-1386`) serves `TMLEResult` and `LongitudinalResult`. It gains a
+  keyword `experimental_reason: str | None = None`; when given and the summary's support reads
+  experimental, the summary's `status_reason` is that sentence. The point-treatment TMLE passes the
+  F2 sentence of 2.4 when its key's splitting is not `in_sample`; longitudinal callers pass
+  nothing and keep the generic reason. `_support.py` (`support_for(..., kind="bootstrap")`) is
+  unchanged.
 
 ### 3.6 Support rows
 
@@ -422,13 +546,21 @@ measured cells from `projection-compositions` and its limits sentence:
 | `T49.in_sample`, `T50.in_sample` | `splitting=("in_sample",)`, `kinds` Wald and `bootstrap` | `insample_2k`, `insample_crr_2k` |
 | `T49.missing_treatment`, `T50.missing_treatment` | `splitting=("in_sample",)`, `missing=("treatment",)` | `mtreat_4k`, `mtreat_dr_4k`; `mtreat_crr_4k` |
 | `T49.missing_both` | `splitting=("in_sample",)`, `missing=("outcome", "treatment")` | `mtreat_both_4k` |
-| `T49.strata`, `T50.strata` | `qualifiers=("strata",)` | `strata_4k`; `strata_crr_4k` |
+| `T49.strata` (marginal and stratum names), `T50.strata` (stratum names only; its limit states R7-strata-crr-marginal) | `qualifiers=("strata",)` | `strata_4k`; `strata_crr_4k` |
 | `T49.repeated`, `T50.repeated` | `splitting=("stacked", "repeated")` | `rep3_obs_4k`, `rep3_sl_2k`, `rep3_null_2k`, `rep3_power_4k`; `rep3_crr_4k` |
 
+A repeated row read under the split-adjustment reading of 5.0 is not added (its configuration
+stays experimental until a passing cell). The T49/T50 common limit at `_support_rows.py:3305-3308`
+("strata=, an intermediate variable, missing treatment values, repeats and the bootstrap refuse")
+is rewritten to name only what still refuses (an intermediate, a cross-fitted missing treatment,
+the marginal log-ratio names under `strata=`).
+
 `T51` and `T51.optimal` (`_support_rows.py:1410-1500`) cite `["learned-rule-ep",
-"learned-rule-ep-declared"]` and their limits gain the declared readings. Delete `ep_rule_condition`
-and its call (`tmle.py:2806`), the export (`interventions/learned.py:92`), and its tests
-(`tests/unit/test_learned_rule_ep.py:575-600`), replacing them by the tests of 4.5.
+"learned-rule-ep-declared"]`. T51's `ep_limits[0]` ("A declared sieve or final learner reads
+experimental") is replaced by the 8.5 sentence. Delete `ep_rule_condition` and its call
+(`tmle.py:2804-2806`), the export (`interventions/learned.py:92`), and its tests
+(`tests/unit/test_learned_rule_ep.py:560-600`, the parametrized test starting at `:560`),
+replacing them by the tests of 4.5.
 
 ### 3.7 What does not change
 
@@ -452,18 +584,22 @@ rule). Exact laws use `tests/discrete_law.py`, `tests/discrete_law_mar.py` and
 | MT2 | nonzero witness of the treatment-observation factor: on a law where `pi_A` depends on a modifier, at a declared wrong outcome regression and oracle factors, the point stays exact, while the fit with `pi_A` replaced by 1 misses by its computed limit (asserted at least `1e-2` at import) | `pi_A` in `g_c,a`; vanishes at a correct `Qbar` |
 | MT3 | mutation: the plug-in and `M` averaged over recorded rows only misses the functional by its computed limit when `pi_A` depends on `W` | the law of `W` on every row; vanishes when `pi_A` is constant |
 | MT4 | mutation: the view masked by `Delta` alone (a stale treatment code on an unrecorded row reaches an indicator) fails an identity | the composite mask |
-| MT5 | reduction: with the treatment-observation factor supplied as 1, the composite projection equals the shipped missing-outcome projection bit for bit | the bridge to the shipped route |
+| MT5 | reduction: with the treatment-observation factor supplied as 1, the composite projection equals the shipped missing-outcome projection to `1e-12`, on a law where no bound on the factors or their product binds (the composite clips the product, `dr-tmle/theorem.md:336-340`) | the bridge to the shipped route |
 | MT6 | log ratio: the reference block dropped from `c_r`, and `expit` dropped, each fail double robustness on the composite law (the shipped mutations at `test_effect_modification_exact.py:410-470`, rerun on the composite view) | the log-ratio numerators |
 | MT7 | pre-fit refusals with their texts and no learner fitted: cross-fitted (X53), declared mechanism, `randomized=True`, an intermediate (until PR 2), `method="ep"` (R7-ep-mt), `assess_score` on a composite fit | refusals |
 
 ### 4.2 Strata
 
+Laws: a two-stratum discrete law with stratum-specific effects (ST1 to ST3, ST5), and for ST4 a
+variant where the law of `V` differs by stratum.
+
 | id | check | guards |
 | --- | --- | --- |
-| ST1 | exact equality: the stratified fit's stratum coefficients and curves equal the unstratified fit on `Tensor(Indicators(S), basis)` with the same nuisances, to `1e-10`, both scales | the block construction |
-| ST2 | the marginal coefficients under strata equal the unstratified estimator's functional at oracle nuisances, and their curve equals the Gateaux derivative | the marginal score is solved |
-| ST3 | nonzero witness: on a law whose effect differs by stratum, each stratum's truth differs from the marginal truth by at least 0.05 (asserted at import), and each stratum estimate is exact at oracle nuisances | blocks collapsing to the marginal; vanishes on a law with a common effect |
-| ST4 | mutation: the block normaliser `1/P_n(S = s)` dropped, or the full-sample `M` in place of `M_s`, misses the stratum truth by the computed limit | stratum scaling |
+| ST1 | at a declared wrong `Qbar` and oracle `g`, both scales: the stratified fit's stratum coefficients and curves equal the unstratified fit on `Tensor(Indicators(S), basis)` with the same nuisances, to `1e-10`, and both equal the stratum functionals (double robustness). Mutation: the log-ratio blocks read at the marginal `beta` instead of `beta_s` miss the interacted fit by a limit computed at import (asserted at least `1e-3`) | the per-stratum `beta_s` in the log-ratio covariate; vanishes at a correct `Qbar` and on a law with a common effect |
+| ST2 | difference scale: at a declared wrong `Qbar` and oracle `g`, the marginal coefficients under strata equal the marginal functional, and at oracle nuisances their curve equals the Gateaux derivative | the marginal score is solved on the difference scale; vanishes at a correct `Qbar` |
+| ST2b | log ratio, the blocker (finding 1): a stratified log-ratio fit with no `estimands=` reports stratum names only; `estimands=` with a marginal name, `heterogeneity_test(stratum=None)` and `effect_curve(stratum=None)` raise R7-strata-crr-marginal with its text, the first before any learner. Deliberate-mutation control: on the ST1 law at the wrong `Qbar` and oracle `g`, a test-local reading of the marginal plug-in after the stratified fluctuation (rev 1's construction, the marginal block dropped) misses the marginal functional by a limit computed at import (asserted at least `1e-2`), while the same reading after the unstratified fluctuation is exact | that the refusal guards a nonzero first-order term; vanishes at a correct `Qbar` and on a law with a common effect |
+| ST3 | nonzero witness: on the ST1 law each stratum's truth differs from the marginal truth by at least 0.05 (asserted at import), and each stratum estimate is exact at the wrong `Qbar` and oracle `g` | blocks collapsing to the marginal; vanishes on a law with a common effect |
+| ST4 | on the variant law, `max abs (M_s - M)` is at least 0.1 (asserted at import). Mutation: the full-sample `M` in place of `M_s` misses the stratum truth by the computed limit. Mutation: the curve embedding without `n/n_s` fails the stratum curve's Gateaux derivative and its variance (the point is unchanged, since scaling a block does not change the fluctuation span) | stratum Gram; stratum curve scaling |
 | ST5 | `heterogeneity_test(stratum=s)` equals the exact noncentrality on a two-stratum law with clusters summed within cluster | the stratum test |
 | ST6 | R7-strata-rank before any learner; R7-ep-strata | refusals |
 
@@ -473,7 +609,7 @@ rule). Exact laws use `tests/discrete_law.py`, `tests/discrete_law_mar.py` and
 | --- | --- | --- |
 | RP1 | `repeats=1` through the new path equals today's fit bit for bit | the bridge |
 | RP2 | on three draws from supplied split plans that give distinct coefficients, `covariance(names)` equals a test-local matrix rule from the stored draws; a one-name call equals the reported variance exactly | the matrix rule |
-| RP3 | nonzero witness of the displacement: the same draws give `d_r` nonzero, and the matrix rule without `d_r d_r'` differs from the reported one by at least `1e-8` relative | displacement; vanishes when draws agree |
+| RP3 | nonzero witness of the displacement: the same draws give `d_r` nonzero, and the matrix rule without `d_r d_r'` differs from the reported one by at least `1e-8` relative; `se_without_displacement` equals `median_r sigma_{j,r}` and is below the reported SE | displacement; vanishes when draws agree |
 | RP4 | `heterogeneity_test()` equals `tilde beta' tilde Sigma^{-1} tilde beta` over the tested names; mutation: reading the central draw's covariance misses it on the RP2 draws | the test |
 | RP5 | `effect_curve().predict(v, interval=True)` equals the median rule on `phi(v)' beta_r`; witness that `phi(v)' tilde beta` differs on a constructed set of three draws (asserted at import) | per-draw evaluation |
 | RP6 | the band equals `median_bands` over the per-draw curves; it reads experimental | the band |
@@ -490,6 +626,8 @@ rule). Exact laws use `tests/discrete_law.py`, `tests/discrete_law_mar.py` and
 | BT3 | labels: an in-sample fit on the measured key reads `supported` for the `bootstrap` kind; a stacked fit reads experimental with the F2 reason; mutation: a stacked fit that read `supported` fails the test | the support rule |
 | BT4 | `heterogeneity_test` and `effect_curve` on a bootstrapped fit equal those of the same fit without the bootstrap | scope of the bootstrap |
 | BT5 | a cluster bootstrap resamples whole clusters for the projection names | the unit |
+| BT6 | a stratified fit with supplied resample indices, one of which leaves a stratum's basis singular (an `Indicators` level absent from the stratum): that replicate raises `DataError` with the R7-strata-rank text, is dropped, and the failed count is one; the other replicates are kept. Mutation: the check moved back to the preflight lets the replicate through and the test fails | per-replicate rank rule |
+| BT7 | the F2 reason reaches a stacked point-treatment projection's bootstrap summary; a cross-fitted `LongitudinalResult` bootstrap summary keeps the generic experimental reason | the reason's scope |
 
 ### 4.5 EP rule with a declared sieve or learner
 
@@ -503,7 +641,9 @@ rule). Exact laws use `tests/discrete_law.py`, `tests/discrete_law_mar.py` and
 ### 4.6 Contract and docs tests
 
 Registry and evidence gates (`tests/unit/test_registry.py`), the refusal-code test
-(`tests/unit/test_refusal_codes.py`), the support-row tables, the docstring examples, and
+(`tests/unit/test_refusal_codes.py`), the support-row tables (including the rewritten T49/T50
+common limit and T51 `ep_limits[0]`), the lifted cases of
+`tests/unit/test_conditional_contrast.py:154` and `:163`, the docstring examples, and
 `python -m tests.prose` with the ledger refreshed.
 
 ## 5. Studies (PR 1)
@@ -522,9 +662,14 @@ standardized bias inside `±0.25`; type-I needs the 99.5% upper end at most 0.10
 
 **Calibration sizing.** The arm-pooled predictive rule (`guide/studies.md` "Sizing";
 `repeated_sizing.calibration_replicates`): the smallest multiple of 400 with family-wise pass
-probability at least 0.95 over every gated calibration row of the study, from pilots large enough
-that each arm's predictive SD of the SE ratio is well inside the band. Per-row pass probability
-of the rule (`repeated_sizing.calibration_pass`, run for this plan at `709e2207`):
+probability at least 0.95 over every gated calibration row, computed in the design test from the
+pilots before any calibration run. Cells are named `label__arm`
+(`repeated_sizing.calibration_arms`). Within an arm the pilot noise of two ratios has the squared
+correlation of their labels (`calibration_groups`); the study's label-correlation function
+returns the correlation of the labels' influence curves, computed by quadrature on the arm's law
+(`influence_correlations`). The between-cell spread `tau` is `heterogeneity_bound` of the pilots.
+Per-row pass probability of the rule (`repeated_sizing.calibration_pass`, run for this plan at
+`709e2207`, reproduced by the review):
 
 | R | ratio 1.00 | 0.99 | 0.98 | 0.97 | 1.02 | 1.03 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -535,62 +680,85 @@ of the rule (`repeated_sizing.calibration_pass`, run for this plan at `709e2207`
 | 4,800 | 1.000 | 1.000 | 0.992 | 0.928 | 0.987 | 0.890 |
 | 7,200 | 1.000 | 1.000 | 1.000 | 0.991 | 1.000 | 0.981 |
 
-Every per-cell pass probability is at least 0.90 by construction of the family rule. Controls:
-a shrunken interval (factor 0.70) falls below the band with probability above 0.999 at R = 500
-(`calibration_control_probability`); a bias control whose displacement is 0.5 SD fails the
-bias bound with probability 0.9987 at R = 500 and above 0.9999 at R = 1,000
+If a pilot arm's plug-in pass probability is below 0.90, its pilot is extended before the
+declaration (`guide/studies.md`). The computed R is never lowered to fit a queue; if it exceeds
+the budgeted R, the budget is rebuilt at the computed R and the run waits for it.
+
+Controls: a shrunken interval (factor 0.70) falls below the band with probability above 0.999 at
+R = 500 (`calibration_control_probability`); a bias control whose displacement is 0.5 SD fails
+the bias bound with probability 0.9987 at R = 500 and above 0.9999 at R = 1,000
 (`bias_discriminated_probability`); a positive bias row at standardized bias 0.10 passes with
 probability 0.985 at R = 1,000.
 
 **Red-cell reading** (declared before each run, `guide/studies.md` "Red cells"): a red
 calibration row is a finite-sample red only when its 99% SE-ratio interval contains 1, its
 coverage is consistent with 0.95, and the diagnosis finds no defect; it then goes to `reporting`
-with owner P1. Two readings are declared in addition, each with its evidence column:
+with owner P1 until PR 4, which moves the owner to F42 (8.6). Two readings are declared in
+addition, each with its evidence column:
 
-- *repeated rows above the band*: a `rep3_*` row red above the band whose published share of
-  displacement in the reported variance (the column `displacement_share`, the median over draws
-  of `d_r^2 / (sigma_r^2 + d_r^2)`) is at least the excess of its SE ratio over 1 reads as the
-  median rule's split adjustment, a conservative variance and not a defect; published red under
-  `reporting`, owner P1, and its support row is not added;
-- *bootstrap rows*: a `boot_*` row whose mean failed-replicate share exceeds 1% reports
-  `bootstrap_conditional` and claims no coverage (the shipped bootstrap study's rule).
+- *repeated rows above the band* (finding 9): every `rep3_*` row publishes, beside the SE ratio,
+  the SE ratio computed from `se_without_displacement` (2.3), the median rule with `d_r = 0`. A
+  row red above the band reads as the median rule's split adjustment, a conservative variance and
+  not a defect, only when the ratio from `se_without_displacement` lies in `[0.93, 1.07]` by the
+  same 99% interval rule. It is then published red under `reporting`, owner as above, and its
+  support row is not added. A row whose `se_without_displacement` ratio is also outside the band
+  is a defect suspect;
+- *bootstrap rows*: a `boot_*` or bootstrap-arm row whose mean failed-replicate share exceeds 1%
+  reports `bootstrap_conditional` and claims no coverage (the shipped bootstrap study's rule).
 
 Every other red row is a defect suspect: diagnose with paired arms on fresh seeds, fix, rerun the
 affected cell under a fresh declaration. No margin, replication count, law or cell moves to pass.
 
-**Runner and queue.** Python only. The calibration budgets below favour the local 16-core
-queue; each study is one queue item (`guide/studies.md` "The local Study queue"), thread
-variables at 1, `--jobs` from `nproc --all`. The smoke runs on the cloud on two replicates per
-group and measures per-fit cost; if any group's cost exceeds 1.5 times its estimate, that group
-runs as a second declared run of its own.
+**Runner and queue.** Python only. Both studies run on the local 16-core queue (budgets in 5.1
+and 5.2): one queue item each (`guide/studies.md` "The local Study queue"), thread variables at 1,
+`--jobs` from `nproc --all`. The cloud container's 4 cores would take about 100 h wall for
+`projection-compositions` alone. The smoke runs on the cloud on two replicates per group and
+measures per-fit cost; if any group's cost exceeds 1.5 times its estimate, that group runs as a
+second declared run of its own.
 
 ### 5.1 `projection-compositions` (gated)
 
 **Laws.** All reuse `tests/studies/conditional_projection.py:105-200` (`W1, W2, W3 ~ U(-1, 1)`,
 `logit mu(a, W) = -0.3 + 0.6 W1 - 0.4 W2 + a(0.3 + 0.5 W1 + 0.4 sin(pi W3))`, `logit pi = 0.4 W1
-- 0.5 W2 + 0.3 W3`, `V = (W1, W3)`, `Linear(V)`, three coefficients). New pieces:
+- 0.5 W2 + 0.3 W3`, `V = (W1, W3)`, `Linear(V)`, three coefficients). Every law draws binary `Y`
+(`conditional_projection.py:220-245`). New pieces:
 
-- `mtreat`: the observational law with a recorded-treatment indicator
-  `logit P(Delta_A = 1 given A, W) = 1.0 + 1.2 W3 - 0.5 A` (MAR given `(A, W)`, depends on
-  `A`). The design test computes `pi_A(W) = P(Delta_A = 1 given W)` and
-  `g(a given Delta_A = 1, W)` by quadrature over `A`, and asserts the complete-case control's
-  displacement (below) is at least 0.6 SD of the worst-loaded coefficient at `n = 4,000`. If
-  it is not, the `W3` coefficient 1.2 rises in steps of 0.2 before the declaration, and the
-  declared value is recorded.
+- `mtreat` (finding 2): the observational law with `V = (W1)`, `Linear(["W1"])` (two
+  coefficients), and a recorded-treatment indicator
+  `logit P(Delta_A = 1 given A, W) = 1.0 + c W3 - 0.5 A` with `c = 2.0` (MAR given `(A, W)`,
+  depends on `A`). `W3` is now outside `span(phi)` and carries effect heterogeneity
+  (`0.4 sin(pi W3)` in the blip), so reweighting by `pi_A(W)` moves the projection. Computed for
+  this plan (n = 2,000,000 Monte Carlo, fixed seed; SDs at n = 4,000 of 0.0213 and 0.0361 for the
+  intercept and `W1`): the complete-case displacement is 0.825 and 0.013 SD; with the declared
+  wrong `Qbar` and `pi_A` replaced by 1 it is −2.54 and −0.51 SD; the smallest `g_c,a` is 0.043.
+  The design test recomputes all three by quadrature at the factor learners' population limits.
+  **Escalation, a search over the law before declaration:** if the design test's complete-case
+  displacement of the intercept is below 0.6 SD at `c = 2.0`, `c` moves to 2.5 (computed 0.944
+  SD; 1.6 gives 0.694), and the declared value is recorded. `c = 2.5` is the upper limit: past it
+  the smallest `g_c,a` falls further and positivity, not the composition, drives the cells. If
+  the floor is not reached at 2.5, the law goes back to plan review; no cell is declared.
 - `mtreat_both`: `mtreat` with the shipped missing-outcome mechanism `observation`
   (`conditional_projection.py:143-149`), `Pi(a, W)` in `[0.60, 0.93]`.
 - `mtreat_dr`: `mtreat` with the declared wrong outcome regression `declared_error("missing",
   ...)` (`:177-192`), which loads on `W3`, the direction `pi_A` moves in.
 - `strata`: the observational law plus `S ~ Bern(0.4)` independent of `W`, an adjustment column,
-  with the blip `0.3 + 0.5 W1 + 0.4 sin(pi W3) + 0.5 S - 0.4 S W1`; `strata=("S",)`. The design
-  test asserts the stratum-1 truth differs from the marginal truth by at least 0.6 SD of the
-  stratum-1 coefficient's spread on every coefficient the control publishes.
+  with the blip `0.3 + 0.5 W1 + 0.4 sin(pi W3) + 0.5 S - 0.4 S W1`; `strata=("S",)`. Stratum-1
+  minus marginal truth is +2.80 (intercept), −1.35 (`W1`) and 0.00 (`W3`) stratum-1 SDs at
+  n = 4,000 (review command 8); the design test recomputes it.
 - `hetero_trial`: `conditional_projection.py:167-170` (`mu(a, W) = 0.4 + 0.1 W2 + a(0.2 + s
   W1)`, known `P(A = 1) = 0.5`), `s = 0` and `0.10`, `Linear(W1, W3)`, test df 2.
 
-**Learners.** As the shipped study: the spline GLM per arm (`spline_glm`, `:660-664`), logistic
-GLMs for `g`, `pi_A` and `Pi`; `rep3_sl_2k` uses the ensemble (`ensemble`, `:665-689`) for `mu`
-and `g`, five outer folds. In-sample groups pass `cross_fit=False`. Repeated groups pass
+**Learners.** As the shipped study: the spline GLM per arm (`spline_glm`,
+`conditional_projection.py:658-664`), main-terms logistic GLMs for `g`, `pi_A`,
+`g(a given Delta_A = 1, W)` and `Pi`. On `mtreat` the factor GLMs are misspecified (a mixture over
+`A`): the largest relative error of `g_c,a` at their limits is 3.7% (computed as above), which is
+why the design test reads the limits and not MT2. The `strata` groups (finding 4) fit, per arm,
+the spline GLM with the raw columns `S` and `S W1` appended to the spline features of `W1, W2,
+W3` before the main-terms logistic regression, so the arm-1 regression can hold `0.5 S - 0.4 S
+W1`. The design test asserts that this learner's population limit is within the shipped spline
+GLM's own approximation error of `Qbar_0` (the same tolerance the shipped study's consistent
+learners meet on the observational law). `rep3_sl_2k` uses the ensemble (`ensemble`, `:665-689`)
+for `mu` and `g`, five outer folds. In-sample groups pass `cross_fit=False`. Repeated groups pass
 `repeats=3`, five folds. Bootstrap groups pass `n_bootstrap=200` (`n_jobs=1`), as the shipped
 bootstrap study does.
 
@@ -598,33 +766,54 @@ bootstrap study does.
 
 | cell | law, scale, n | fit | family and claim | designed pass |
 | --- | --- | --- | --- | --- |
-| `insample_2k` | observational, difference, 2,000 | in sample, Wald and bootstrap | `interval_calibration` of each coefficient's Wald interval and of its percentile bootstrap interval (6 rows) | family rule |
-| `insample_crr_2k` | observational, log ratio, 2,000 | same | same (6 rows) | family rule |
+| `insample_2k` | observational, difference, 2,000 | in sample, Wald and bootstrap | `interval_calibration` of each coefficient's Wald interval (arm `__wald_diff`, 3 rows) and percentile bootstrap interval (arm `__boot_diff`, 3 rows) | family rule |
+| `insample_crr_2k` | observational, log ratio, 2,000 | same | same, arms `__wald_crr` and `__boot_crr` (3 + 3 rows) | family rule |
 | control `boot_shrunk` | `insample_2k` fits | percentile interval shrunk ×0.70 about its median | must fall below the SE-ratio band | > 0.999 at R = 500 |
 | `boot_stacked_2k` (reporting) | observational, difference, 2,000 | stacked, bootstrap | coverage and SE ratio published, no verdict; the evidence the F2 reason cites | none |
-| `mtreat_4k` | mtreat, difference, 4,000 | in sample, composite | `interval_calibration` (3 rows); primary test (1,000 replications, the framework's bias, coverage-floor and SE-sanity legs) | family rule; primary as the shipped study |
-| `mtreat_both_4k` | mtreat_both, difference, 4,000 | in sample, composite with both factors | `interval_calibration` (3) | family rule |
-| `mtreat_crr_4k` | mtreat, log ratio, 4,000 | in sample, composite | `interval_calibration` (3) | family rule |
-| `mtreat_dr_4k` | mtreat_dr, difference, 4,000, R = 1,000 | in sample, composite, declared wrong `Qbar` | `bias` (3 rows): the targeted point stays within ±0.25 SD | at most 0.10 SD bias by MT2's construction: ≥ 0.985 |
-| control `complete_case` | `mtreat_4k` fits | the projection on the rows with a recorded treatment, correct learners | must fail `bias` on the coefficients whose computed displacement exceeds 0.5 SD | > 0.998 at R = 1,000 by the 0.6 SD design floor |
-| control `no_treatment_observation` | `mtreat_dr_4k` fits | `pi_A` replaced by 1 in `g_c,a` | must fail `bias` (rows whose computed displacement exceeds 0.5 SD; the design test asserts at least one) | > 0.998 |
-| `strata_4k` | strata, difference, 4,000 | stacked, `strata=("S",)` | `interval_calibration` of the 3 marginal and 6 stratum coefficients (9 rows) | family rule |
-| `strata_crr_4k` | strata, log ratio, 4,000 | same | same (9 rows) | family rule |
-| control `marginal_as_stratum` | `strata_4k` fits | the marginal coefficients read against the stratum-1 truth | must fail `bias` | > 0.998 by the 0.6 SD design floor |
-| `rep3_obs_4k` | observational, difference, 4,000 | stacked, `repeats=3` | `interval_calibration` (3) | family rule |
-| `rep3_crr_4k` | observational, log ratio, 4,000 | same | same (3) | family rule |
-| `rep3_sl_2k` | observational, difference, 2,000 | ensemble, 5 folds, `repeats=3` | same (3); the cell where split displacement is material | family rule |
+| `mtreat_4k` | mtreat, difference, 4,000 | in sample, composite | `interval_calibration` (arm `__mtreat`, 2 rows); primary test (1,000 replications, the framework's bias, coverage-floor and SE-sanity legs) | family rule; primary as the shipped study |
+| `mtreat_both_4k` | mtreat_both, difference, 4,000 | in sample, composite with both factors | `interval_calibration` (arm `__mtreat_both`, 2) | family rule |
+| `mtreat_crr_4k` | mtreat, log ratio, 4,000 | in sample, composite | `interval_calibration` (arm `__mtreat_crr`, 2) | family rule |
+| `mtreat_dr_4k` | mtreat_dr, difference, 4,000, R = 1,000 | in sample, composite, declared wrong `Qbar`, GLM factors | `bias` (2 rows): the targeted point stays within ±0.25 SD | computed bias at the GLM limits −0.035 and −0.001 SD (design test recomputes): ≥ 0.985 |
+| control `complete_case` | `mtreat_4k` fits | the projection on the rows with a recorded treatment, correct learners | must fail `bias` on the intercept (computed 0.825 SD; `W1` 0.013 SD is not a control row) | > 0.9999 at R = 1,000 (0.6 SD floor) |
+| control `no_treatment_observation` | `mtreat_dr_4k` fits | `pi_A` replaced by 1 in `g_c,a` | must fail `bias` on the intercept (computed −2.54 SD; `W1` at −0.51 SD is too near the 0.5 SD row rule to be declared) | > 0.9999 |
+| `strata_4k` | strata, difference, 4,000 | stacked, `strata=("S",)` | `interval_calibration` of the 3 marginal and 6 stratum coefficients (arm `__strata`, 9 rows) | family rule |
+| `strata_crr_4k` | strata, log ratio, 4,000 | same | `interval_calibration` of the 6 stratum coefficients (arm `__strata_crr`, 6 rows); the marginal names are refused (2.2) | family rule |
+| control `marginal_as_stratum` | `strata_4k` fits | the marginal coefficients read against the stratum-1 truth | must fail `bias` on the intercept and `W1` (computed +2.80 and −1.35 stratum-1 SDs; `W3` is 0.00 and not a control row) | > 0.9999 |
+| `rep3_obs_4k` | observational, difference, 4,000 | stacked, `repeats=3` | `interval_calibration` (arm `__rep3`, 3) | family rule |
+| `rep3_crr_4k` | observational, log ratio, 4,000 | same | same (arm `__rep3_crr`, 3) | family rule |
+| `rep3_sl_2k` | observational, difference, 2,000 | ensemble, 5 folds, `repeats=3` | same (arm `__rep3_sl`, 3); the cell where split displacement is material | family rule |
 | control `se_over_root_r` | `rep3_obs_4k` fits | the reported SE divided by `sqrt(3)` (the error of treating draws as independent) | must fall below the band (SE ratio 0.577) | > 0.999 |
 | `rep3_null_2k` | hetero_trial `s = 0`, 2,000, R = 2,400 | `repeats=3` | `type_i_error` of `heterogeneity_test()` | 1.000 (size 0.05 against ceiling 0.10) |
-| `rep3_power_4k` | hetero_trial `s = 0.10`, 4,000, R = 1,000 | `repeats=3` | `power` | single-draw noncentrality 14.27 gives power 0.933; at a 10% variance inflation (12.97) 0.908; pass 1.000 at R = 1,000 for either |
+| `rep3_power_4k` | hetero_trial `s = 0.10`, 4,000, R = 1,000 | `repeats=3` | `power` | single-draw noncentrality 14.27 gives power 0.933; at a 10% variance inflation 0.907; pass 1.000 at R = 1,000 for either |
 
-Gated calibration rows: 6 + 6 + 3 + 3 + 3 + 9 + 9 + 3 + 3 + 3 = 48. At SE ratio 1 the family
-rule needs R = 3,600 if the rows were independent (`0.999^48 = 0.953`); rows within a group are
-correlated, and the pilots' uncertainty pushes the other way. **Predicted R: 3,600 to 4,800;
-the design test decides from the pilots.** Pilots: 2,400 draws of each GLM group; 800 draws of
-`insample_2k`, `insample_crr_2k` (bootstrap included) and of `rep3_sl_2k` (predictive SD of its
-SE ratio about 0.025, about a third of the band's half-width). If a pilot arm's plug-in pass
-probability is below 0.90, its pilot is extended before the declaration (`guide/studies.md`).
+**Arms and why.** Twelve arms, 42 gated calibration rows: four in-sample arms of 3 (Wald and
+bootstrap on each scale), three `mtreat` arms of 2, `__strata` of 9, `__strata_crr` of 6, and
+three `rep3` arms of 3. An arm holds rows of one interval kind on one law and scale, so the pooled
+reading compares like with like. The Wald and bootstrap rows of one coefficient sit in separate
+arms although their pilot noise is strongly correlated (they share the point estimates, hence the
+empirical SD, finding 3): the two intervals are different instruments whose true SE ratios need
+not agree, so pooling them would hide one behind the other. The family rule treats arms as
+independent; positively correlated arms pass together more often than independent ones, so this
+treatment is conservative for the family probability.
+
+**Computed R** (`calibration_family_pass_probability`, every true ratio 1, `tau = 0`, a common
+within-arm label correlation `rho` as a stand-in for the quadrature correlations; scratch
+computation for this plan):
+
+| pilots per arm | `rho` 0.3 | 0.5 | 0.8 |
+| --- | --- | --- | --- |
+| 2,400 | 5,200 | 5,600 | 7,200 |
+| 3,200 | 4,400 | 4,800 | 6,000 |
+| 4,800 | 4,400 | 4,400 | 4,800 |
+
+**Declared pilots: 3,200 draws per arm**, including `insample_2k`, `insample_crr_2k` (bootstrap
+included) and `rep3_sl_2k`. From 3,200 to 4,800 the computed R falls by at most 1,200 while the
+`rep3_sl_2k` pilot alone rises by 49 CPU-h, so 3,200 is the smaller total at every `rho` above.
+**Budgeted R: 6,000** (covers `rho` up to 0.8 at `tau = 0`). The design test computes R from the
+pilots' ratios, their `heterogeneity_bound` and the quadrature correlations; if it exceeds 6,000,
+the run is rebudgeted at the computed R (5.0). At independent rows the product would be
+`0.999^48 = 0.964` at R = 3,600 under rev 1's 48 rows (finding 15); that reading ignored the
+pilot noise and is superseded by the table above.
 
 **What each control targets.** `boot_shrunk`: that the bootstrap instrument can fail
 calibration. `complete_case`: that the composite route's use of every row's `W` matters on this
@@ -633,29 +822,32 @@ term), seen through a wrong outcome regression, which is the only place it is fi
 `marginal_as_stratum`: that the stratum cells can see a stratum-specific effect.
 `se_over_root_r`: the plausible defect of reading three draws as independent replicates. The
 median rule's displacement term itself is invisible to any study cell at GLM learners and rests
-on RP2 and RP3; `rep3_sl_2k` publishes `displacement_share`.
+on RP2 and RP3; every `rep3_*` row publishes the `se_without_displacement` ratio. The log-ratio
+marginal score under `strata=` has no study cell: the names are refused, and ST2b shows the term
+the refusal guards.
 
 **Comparator.** None run; no maintained package fits a projection TMLE of the CATE on a declared
 basis, with strata, repeats, a missing treatment or a bootstrap. The record states the absence.
 
-**Budget** (single-thread seconds per fit from `conditional_projection.py:465-500`: stacked
-spline fit 0.21 to 0.31 s, ensemble fit about 37 s; in sample assumed a fifth of stacked; the
-smoke replaces these):
+**Budget** (single-thread seconds per replicate: stacked spline fit 0.21 to 0.31 s and ensemble
+fit about 37 s from `conditional_projection.py:465-500`; the composite and stratified groups at
+the measured missing-outcome sibling's 0.54 to 0.69 s, `:493-494` (finding 13); in sample assumed
+a fifth of stacked; the smoke replaces these):
 
-| group | per replicate | at R = 3,600 | at R = 4,800 |
+| group | per replicate | at R = 4,400 | at R = 6,000 |
 | --- | --- | --- | --- |
-| `insample_2k` (201 fits) | about 12 s | 12 CPU-h | 16 |
-| `insample_crr_2k` | about 20 s | 20 | 27 |
+| `insample_2k` (201 fits) | about 12 s | 15 CPU-h | 20 |
+| `insample_crr_2k` | about 20 s | 24 | 33 |
 | `boot_stacked_2k` (R = 1,000) | about 44 s | 12 | 12 |
-| `mtreat_*` (three groups) and `mtreat_dr_4k` | 0.15 to 0.3 s | 1 | 1.3 |
-| `strata_*` | 0.35 to 0.6 s | 1 | 1.3 |
-| `rep3_obs_4k`, `rep3_crr_4k` | 1 to 1.8 s | 2.8 | 3.7 |
-| `rep3_sl_2k` | about 111 s | 111 | 148 |
+| `mtreat_*` (three groups) and `mtreat_dr_4k` (R = 1,000) | about 0.7 s | 2.7 | 3.7 |
+| `strata_*` | about 0.65 s | 1.6 | 2.2 |
+| `rep3_obs_4k`, `rep3_crr_4k` | about 1.4 s | 3.4 | 4.6 |
+| `rep3_sl_2k` | about 111 s | 136 | 185 |
 | `rep3_null_2k`, `rep3_power_4k` | 0.6 to 1 s | 0.7 | 0.7 |
-| pilots | | 33 | 33 |
-| total | | **about 195 CPU-h** | **about 245 CPU-h** |
+| pilots, 3,200 per arm (`rep3_sl_2k` 99, in sample 28, GLM groups 6) | | 133 | 133 |
+| total | | **about 330 CPU-h** | **about 395 CPU-h** |
 
-Local 16-core queue: 12 to 16 h wall. The `rep3_sl_2k` group dominates; it runs as the second
+Local 16-core queue: 21 to 25 h wall. The `rep3_sl_2k` group dominates; it runs as the second
 declared run if the smoke measures its cost above 1.5 times the estimate.
 
 ### 5.2 `learned-rule-ep-declared` (gated)
@@ -683,10 +875,10 @@ Truth per replicate by the shipped rule L4 (`fit_fold_rule` refits; `truth_varie
 
 | cell | curve, law | n | family |
 | --- | --- | --- | --- |
-| `S_nonexc_16k`, `S_misspec_16k`, `S_optimal_16k` | S at the three laws | 16,000 | `interval_calibration` |
-| `L_nonexc_16k`, `L_misspec_16k`, `L_optimal_16k` | L at the three laws | 16,000 | `interval_calibration` |
+| `nonexc__S`, `misspec__S`, `optimal__S` | S at the three laws | 16,000 | `interval_calibration`, arm `__S` |
+| `nonexc__L`, `misspec__L`, `optimal__L` | L at the three laws | 16,000 | `interval_calibration`, arm `__L` |
 | `S_nonexc_2k`, `S_misspec_2k`, `L_nonexc_2k`, `L_misspec_2k` | primary, 1,000 replications each | 2,000 | framework defaults on the error: bias ±0.25 SD, coverage floor 0.90, SE sanity 0.80 to 1.20 |
-| control `S_shrunk` | `S_nonexc_16k` fits, SE × 0.70 | 16,000 | must fall below the band |
+| control `S_shrunk` | `nonexc__S` fits, SE × 0.70 | 16,000 | must fall below the band |
 | control `L_fold_leak` | `L` with each fold's curve fitted on its own validation rows (the shipped `validation_row_rule` control), non_exceptional, R = 500 | 2,000 | must fail the coverage floor (the shipped control read coverage 0.008) |
 
 `n = 16,000` is the calibration size of `learned-rule-ep`, chosen there after a 4,000-row pilot
@@ -694,14 +886,22 @@ read 6.5% excess error variance from rule learning (shipped plan rev 2.6); it is
 before any pilot, so the two studies compare. Paired limit-rule fits run for the `S` cells only
 (publishing `limit_estimate`, `limit_std_error`, `limit_truth`); `L` has no limit to pair.
 
-**Sizing.** Pilots of 1,400 draws per calibration cell at 16,000 on their own streams (the shipped
-size pilot's count: predictive SD of the SE ratio about 0.019, a quarter of the half-band), then
-the arm-pooled rule over the six cells. At SE ratio 1 the family of six needs R = 3,200
-(`0.997^6 = 0.98`); the shipped study's pilots read 0.997 to 1.018 at 16,000, so **predicted R:
-3,600 to 4,800.** The declared reading of shipped plan rev 2.7 carries over: a cell red above the
-band whose paired limit-rule fit reads an SE ratio above 1 by about the same amount reads as the
-fixed-rule CV-TMLE's conservative variance (reporting, owner P1, no row change for that law), and
-for `L` cells, which have no pair, a red row is a defect suspect.
+**Arms and sizing** (finding 7). Two arms, one per declared curve, three cells each. The three
+laws of one curve share an arm because the pooled reading asks one question per curve: does the
+shipped CV-TMLE variance, with this curve setting the fold rules, match the spread? The interval,
+its influence curve and the learners are the same across the three laws; only the law moves. The
+label correlation is 0: each cell draws its own replicates from its own law on its own stream, so
+the cells are independent; the between-law spread enters through `heterogeneity_bound` of the
+pilots. Computed for this plan (`calibration_family_pass_probability`, true ratios 1, `tau = 0`):
+R = 4,000 with 1,400-draw pilots per cell (the shipped size pilot's count, predictive SD of the SE
+ratio about 0.019), 3,600 with 2,400-draw pilots; the review also reads 4,000 at the registered
+T51/T51.optimal ratios (0.999, 1.008, 0.985). As a stress case with label correlation 0.5 (if the
+cells shared draws), 4,800 and 4,000. **Declared pilots 1,400 per cell; budgeted R 4,800.** The
+design test computes R from the pilots and rebudgets above 4,800 (5.0). The declared reading of
+shipped plan rev 2.7 carries over: a cell red above the band whose paired limit-rule fit reads an
+SE ratio above 1 by about the same amount reads as the fixed-rule CV-TMLE's conservative variance
+(reporting, owner P1 until PR 4 and then F42, no row change for that law), and for `L` cells,
+which have no pair, a red row is a defect suspect.
 
 **Comparator.** None: no maintained package fits a CV-TMLE of the value of an EP rule (as the
 shipped study records).
@@ -711,36 +911,41 @@ step and the paired fit, `learned-rule-ep` 90 CPU-h over 21,600 replicates; `S` 
 size step, about 5 s with its pair; `L` adds the boosting fits inside the size step, about 30 s,
 to be replaced by the smoke):
 
-| part | at R = 4,800 |
-| --- | --- |
-| `S` calibration, 3 × 4,800 × 5 s | 20 CPU-h |
-| `L` calibration, 3 × 4,800 × 30 s | 120 |
-| pilots, 3 × 1,400 × 5 s + 3 × 1,400 × 30 s | 41 |
-| primaries and controls | 6 |
-| total | **about 187 CPU-h** (about 165 at R = 3,600) |
+| part | at R = 4,000 | at R = 4,800 |
+| --- | --- | --- |
+| `S` calibration, 3 × R × 5 s | 17 CPU-h | 20 |
+| `L` calibration, 3 × R × 30 s | 100 | 120 |
+| pilots, 3 × 1,400 × 5 s + 3 × 1,400 × 30 s | 41 | 41 |
+| primaries and controls | 6 | 6 |
+| total | **about 164 CPU-h** | **about 187 CPU-h** |
 
-Local 16-core queue: about 12 h wall. **Run after Fix-3 PR 2 merges** (section 7): the Fix-3
-default flip moves the Wald scale of bounded binary means, which the learned-rule value is.
+Local 16-core queue: about 10 to 12 h wall. **Run after Fix-3 PR 2 merges** (section 7): the
+Fix-3 default flip moves the Wald scale of bounded binary means, which the learned-rule value is
+(`ey_learned_rule` has `bounded="mean"`, `targets/builtin.py:1057-1058`, and the RM30 laws draw
+binary `Y`).
 
 ### 5.3 Totals
 
 | study | CPU-hours | where | blocks |
 | --- | --- | --- | --- |
-| `projection-compositions` | 195 to 245 | local queue (one or two runs) | PR 1 |
-| `learned-rule-ep-declared` | 165 to 187 | local queue | PR 1 |
-| total | **about 360 to 430** | | |
+| `projection-compositions` | 330 to 395 (budgeted 395) | local queue (one or two runs) | PR 1 |
+| `learned-rule-ep-declared` | 164 to 187 (budgeted 187) | local queue, after Fix-3 PR 2 | PR 1 |
+| total | **about 495 to 580** | 31 to 37 h wall on 16 cores | |
 
 ## 6. Docs (PR 1)
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/conditional-effects.md` | new sections "Missing treatments", "Baseline strata", "Repeated splits" and "Bootstrap" after "Weights, clusters and missing outcomes" (`:449`): estimand, conditions, curve, remainder verdict, what each consumer reads on a repeated fit (a table as `inference.md:192-197`); refusal table rows (`:490-524`) replaced; status table (`:526-545`) gains the new rows; evidence paragraphs for both studies |
-| `docs/user-guide/conditional-effects.md` | short reader-facing paragraphs: rows with an unrecorded treatment (in-sample fit), per-stratum effects, repeating the split, and the bootstrap; plain words, linking the technical page for refusals and status |
+| `docs/technical-reference/conditional-effects.md` | new sections "Missing treatments", "Baseline strata", "Repeated splits" and "Bootstrap" after "Weights, clusters and missing outcomes" (`:449`): estimand, conditions, curve, remainder verdict, what each consumer reads on a repeated fit (a table as `inference.md:192-197`, with `se_without_displacement`); the strata section states the marginal relation `beta = M^{-1} sum_s p_s M_s beta_s`, why the log ratio reports stratum coefficients only (2.2) and what that gives up; refusal table rows (`:490-524`) replaced; status table (`:526-545`) gains the new rows; evidence paragraphs for both studies |
+| `docs/user-guide/conditional-effects.md` | short reader-facing paragraphs: rows with an unrecorded treatment (in-sample fit), per-stratum effects (on the ratio scale, fit without `strata=` for the overall coefficients), repeating the split, and the bootstrap; plain words, linking the technical page for refusals and status |
+| `docs/technical-reference/method-evidence/conditional-projection.md:217` | the sentence "`strata=`, ..., missing treatment values, repeated out-of-fold fits and the bootstrap refuse before fitting" names only what still refuses and links `projection-compositions` |
+| `docs/technical-reference/method-evidence/learned-rule-ep.md:222-223`, `:356` | a declared sieve or final learner no longer reads experimental on the EP rule; link `learned-rule-ep-declared` (the EP curve's own experimental labels stay) |
 | `docs/technical-reference/point-treatment-tmle.md` (EP rule learner subsection, `:1620-1680`) | declared sieve and learner read supported; the limit table of 2.5; `rule_disagreement` on EP fits; the exceptional-law paragraph names F27 and X11 (f2b) as 1.4 (g4) states |
 | `docs/technical-reference/cv-tmle.md:185-217` | the repeat rule: a projection fit gets `covariance()`, the test, the curve and the band by the longitudinal rules; the "no mean option" sentence keeps its learned-rule exception |
 | `docs/technical-reference/inference.md:655-697` | the repeated point-fit refusal of `covariance()` now names the projection exception; the bootstrap paragraph lists `T49.in_sample` and `T50.in_sample` and the F2 reason |
+| `docs/architecture-invariants.md:290` | the status table's `median_covariance` entry covers point projection fits under repeats as well as longitudinal repeats |
 | `docs/technical-reference/dr-tmle/theorem.md:334-337` | "A regime mean and an arm-indexed msm= coefficient" adds the projection coefficients |
-| `docs/technical-reference/scope-and-refusals.md`, `evidence.md` | refusal and instrument rows |
+| `docs/technical-reference/scope-and-refusals.md`, `evidence.md` | refusal and instrument rows, including R7-strata-crr-marginal |
 | `docs/technical-reference/method-evidence/projection-compositions.md`, `learned-rule-ep-declared.md` | new evidence pages (generated tables), with the declared readings |
 | `docs/technical-reference/method-evidence/validation-grid.md`, `index.md` | grid rows |
 | `docs/references.md:241-251` (CCDDHNR) | add the projection to where the matrix rule is applied |
@@ -749,68 +954,77 @@ default flip moves the Wald scale of bounded binary means, which the learned-rul
 | `docs/roadmap.md` F2 (`:2205-2211`) | correct the stale sentence "A cross-fitted point-treatment fit prints its bootstrap as a diagnostic": the code publishes it under its names, labelled experimental (`tmle.py:1186-1200`, `inference.md:684-688`) |
 | `tests/prose-report.md` | refreshed ledger with `accepted:` reasons |
 
+Generated texts changed in code (3.6): the T49/T50 common limit (`_support_rows.py:3305-3308`),
+T51 `ep_limits[0]`, and the new rows' limits.
+
 **When P1 leaves `docs/roadmap.md`.** In PR 4, once PR 2 and PR 3 have merged: the P1 section and
 its table row are deleted, R7-ct, R8, the non-TMLE method refusals and the EP curve sensitivity
-rows are recoded as 1.4 says, and the theory-blocked claims (EP curve interval R1, CV sieve size,
-greedy final learner) move to a future-investigations row (8.6). Until then each remaining
-refusal keeps naming P1.
+rows are recoded as 1.4 says, the theory-blocked claims (EP curve interval R1, CV sieve size,
+greedy final learner) move to F42 (8.6), and the `reporting` owner of any red row of the two PR 1
+studies moves from P1 to F42. Until then each remaining refusal keeps naming P1.
 
 ## 7. Order of work and dependencies
 
-1. Plan review (this file), then the study design review of 5.1 and 5.2 (`guide/studies.md` step 2).
+1. Plan review 2 (this revision), then the study design review of 5.1 and 5.2 (`guide/studies.md`
+   step 2).
 2. Code 3.1 to 3.6 and the fast tests of section 4; `nox -s docs`; the fast suite.
-3. Pilots on the cloud for the cheap GLM groups; the expensive pilots (`rep3_sl_2k`, bootstrap
-   groups, `learned-rule-ep-declared`) as a local queue item. Declaration commits.
-4. Smoke on the cloud (two replicates per group). Local queue items for both declared runs.
+3. Pilots: the GLM groups on the cloud; the expensive pilots (`insample_2k`, `insample_crr_2k`,
+   `rep3_sl_2k`, `learned-rule-ep-declared`) as a local queue item. Design tests compute R.
+   Declaration commits.
+4. Smoke on the cloud (two replicates per group). Local queue items for both declared runs;
+   `learned-rule-ep-declared` after Fix-3 PR 2 merges.
 5. Read, register, docs, merge PR 1.
 
 Dependencies:
 
 | row | relation |
 | --- | --- |
-| Fix-3 (in flight, PR 1 implementation) | its PR 2 flips the default Wald scale of bounded binary means and differences library-wide (decision E1) and regenerates affected studies. `learned-rule-ep-declared` reads a binary learned-rule value, so it runs after Fix-3 PR 2 merges. The projection coefficients are neither means nor differences of means; confirm against Fix-3's audit list (its plan 3.x) before declaring `projection-compositions`, and if they are in scope, run that study after Fix-3 PR 2 too |
+| Fix-3 (in flight, PR 1 implementation) | its PR 2 flips the default Wald scale of bounded binary means and differences library-wide (decision E1). `learned-rule-ep-declared` reads a binary learned-rule value, so it runs after Fix-3 PR 2 merges. Settled for the projection: Fix-3 rule (b) keeps working-model coefficients on a binary outcome at today's reference, and its site list leaves the heterogeneity test and `ProjectionCurve` unchanged (`rows/Fix-3/plan.md:61`, `:537-538`), so `projection-compositions` does not wait |
 | X53 (c) | owns the cross-fitted missing-treatment projection; no dependency for PR 1. When X53 (c) ships, the projection's cross-fitted route follows with its own cell |
 | X11 (f2b), F27 | own the exceptional-law claim; P1 only edits their text |
 | F2 | owns the cross-fitted bootstrap; P1 cites it in a label |
 | X98 | owns score-assessment compositions; `assess_score` with a missing treatment is refused there |
+| F42 (to reserve when this plan is accepted) | receives the theory-blocked EP claims and the reporting owner in PR 4 |
 | fixes first (`TRACKER.md` priority) | the local queue runs fix studies first; P1's items wait their turn |
 
 ## 8. Open questions
 
-8.1 **Median or mean for repeated projection fits?** Recommended: the median (2.3). It resists an
-outlying draw on a sparse basis term, carries the split adjustment, and reuses shipped and
-registered machinery. The mean's only gain is exact agreement among derived quantities, which is
-cosmetic at the asymptotic level.
+8.1 **Median or mean for repeated projection fits?** Settled by review 1: the median (2.3). It
+resists an outlying draw on a sparse basis term, carries the split adjustment, and reuses shipped
+and registered machinery. The red-cell reading uses `se_without_displacement` (5.0).
 
-8.2 **Should a repeated point fit's `covariance()` open for the arm MSM too?** The same rule would
-serve its coefficients. Recommended: not in this row; P1's scope is the conditional contrast, and
-the MSM keeps its refusal (`msm.py:1684-1694`). The code path (`DrawProjection`) is written
-generically so a later change is small.
+8.2 **Should a repeated point fit's `covariance()` open for the arm MSM too?** Settled: not in this
+row; P1's scope is the conditional contrast, and the MSM keeps its refusal (`msm.py:1684-1694`).
+`DrawProjection` is written generically so a later change is small.
 
-8.3 **Record the Z-estimator argument for the in-sample bootstrap?** The shipped rule labels the
-bootstrap supported on measurement, and no source is read for it. Recommended: state the argument
+8.3 **Record the Z-estimator argument for the in-sample bootstrap?** Settled: state the argument
 in the conditional-effects page as the package's own reasoning (marked so), add no citation, and
-ask the local research thread to read Tang and Westling (2024) Theorem 3.4 first-hand so that
-`docs/references.md:2772` can record it; nothing in PR 1 waits on that.
+link roadmap X55 (a) (`docs/roadmap.md:1263-1270`), which already names Tang and Westling (2024)
+Theorem 3.4 as the base of the in-sample finite-dimensional case, so the page does not imply a
+read source. Asking the local research thread to read that theorem first-hand stays optional;
+nothing in PR 1 waits on it.
 
-8.4 **Measure `L` with the default CV sieve or a fixed one?** Recommended: the default CV sieve
-(5.2). It puts the declared learner inside the size step, the more complex path, and is the common
-use; a fixed sieve with a learner then reads supported by the same row, as the key holds neither.
+8.4 **Measure `L` with the default CV sieve or a fixed one?** Settled: the default CV sieve (5.2).
+It puts the declared learner inside the size step, the more complex path; a fixed sieve with a
+learner then reads supported by the same row, as the key holds neither.
 
-8.5 **Support any declared final learner once `L` passes, or only the measured class?**
-Recommended: any, matching the blip-learner rows, with the limit sentence that C3 is the user's
-condition on the learner and that the measured learner is a shallow boosting regressor. A narrower
-key would need a learner-class axis that no other learned-rule row has.
+8.5 **Support any declared final learner once `L` passes, or only the measured class?** Settled:
+any, matching the blip-learner rows, whose keys hold no learner (`_support_rows.py:836-860`,
+`:1425-1432`). T51's limit sentence: "A declared sieve or final learner is measured with a
+fixed-size B-spline sieve and with a shallow gradient-boosting final learner (max_depth=2). The
+interval needs the fold rules to converge to a fixed rule (C3), which is a condition on the
+user's learner that the package cannot check; a more variable learner may need a larger n."
 
-8.6 **Where do the theory-blocked EP claims go when P1 leaves?** The EP curve interval (R1), the
-CV sieve size and a greedy final learner on the curve. Recommended: one future-investigations row
-(next free ID F42, reserved by the coordinator in PR 4), "EP learner theory", with EPL Sec 5.1
-and 7.1 as the missing arguments; the refusals then name it.
+8.6 **Where do the theory-blocked EP claims go when P1 leaves?** Settled: one future-investigations
+row, F42 "EP learner theory" (the next free ID at `TRACKER.md:104`), with EPL Sec 5.1 and 7.1 as
+the missing arguments; it holds the EP curve interval (R1), the CV sieve size, a greedy final
+learner on the curve, and the reporting owner of the PR 1 studies' red rows. The coordinator is
+asked to reserve F42 when this plan is accepted, not in PR 4 (finding 17).
 
-8.7 **Is `rep3_sl_2k` worth its cost (about 110 to 150 CPU-h)?** Recommended: yes. The GLM cells
-cannot see the split displacement, so without it no cell measures the median rule where it
-matters, and study cost never justifies the weaker design.
+8.7 **Is `rep3_sl_2k` worth its cost (about 235 to 285 CPU-h with its 3,200-draw pilot)?**
+Settled: yes. The GLM cells cannot see the split displacement, so without it no cell measures the
+median rule where it matters, and study cost never justifies the weaker design.
 
-8.8 **Should `boot_stacked_2k` run at all, given it cannot change a label?** Recommended: yes, as
-a reporting cell (12 CPU-h); the experimental label then cites a measured projection reading
+8.8 **Should `boot_stacked_2k` run at all, given it cannot change a label?** Settled: yes, as a
+reporting cell (12 CPU-h); the experimental label then cites a measured projection reading
 rather than the ATE's.
