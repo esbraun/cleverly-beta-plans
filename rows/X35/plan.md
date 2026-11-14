@@ -1,7 +1,22 @@
 # X35 plan: efficient known-score ATT and ATC
 
-Rev 2.1, 2026-11-14. Code cited at cleverly-tmle `709e2207` (main after #645). Row thread: cloud
+Rev 2.2, 2026-11-14. Code cited at cleverly-tmle `709e2207` (main after #645). Row thread: cloud
 "Add efficient ATT with known propensity". Roadmap: `docs/roadmap.md:741` (X35).
+
+## Rev 2.2
+
+Records the study declaration's deviations from section 5 (`study-declaration.md`, "Deviations
+from the plan"), adopted after the study design review. The rev 2.1 text below is kept as the
+plan was reviewed; where it differs, the declaration governs.
+
+| item | rev 2.1 | rev 2.2 |
+| --- | --- | --- |
+| paired gate | `paired_sd_ratio_below_one`; zero-gain control must read upper bound >= 1 | `paired_sd_ratio_below_boundary` at 0.98: at 1 the S0 control reads an O(1/n) term and passes or fails by chance (KS/AM correlation 0.9999); positives need a gain of at least 2% (exact 9.9% and 9.2%) |
+| zero-gain controls | one | two (ATT and ATC) |
+| sizes | about 2,800 for four calibration cells, 1,000 accuracy and root-n | six calibration cells at 4,800, accuracy 1,400, root-n 1,600, under the study-wide allocation of `repeated_sizing.py` |
+| designed red chance (R2-7) | 0.031 | 0.025 |
+| budget | 3-4 CPU-hours | about 0.2 CPU-hours (10 to 20 ms per fit) |
+| claim scope | not stated | efficiency and calibration on Law S only; Law B cells license bias and coverage |
 
 ## Rev 2.1
 
