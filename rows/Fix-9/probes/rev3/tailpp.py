@@ -54,5 +54,11 @@ for law in "GTCS":
         fam_pred *= pp
 out["family_pred"] = round(fam_pred, 3)
 out["family_plugin_2k"] = round(fam_plug, 3)
+# review 3.1, finding 10: the count ceiling, the 0.95 predictive quantile of the number of 2,000
+# draws above 1.0 out of 20, from the Jeffreys posterior of each law's probe count
+for law in "GTCSBU":
+    r = out[f"boost2k_{law}_>1.0"]
+    d = stats.betabinom(20, r["k"] + 0.5, r["M"] - r["k"] + 0.5)
+    out[f"ceiling_{law}_of20"] = int(d.ppf(0.95))
 out["binom_at_p0.10_2of20"] = round(float(stats.binom.cdf(2, 20, 0.10)), 3)
 print(json.dumps(out, indent=1))

@@ -109,5 +109,11 @@
  },
  "family_pred": 0.004,
  "family_plugin_2k": 0.446,
+ "ceiling_G_of20": 3,
+ "ceiling_T_of20": 6,
+ "ceiling_C_of20": 2,
+ "ceiling_S_of20": 2,
+ "ceiling_B_of20": 8,
+ "ceiling_U_of20": 4,
  "binom_at_p0.10_2of20": 0.677
 }

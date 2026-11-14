@@ -16,7 +16,7 @@ declared support, the observed min and max of the dose (whole sample here; the p
 fold's training rows).  The columns are appended to every one-column dose block of the stack, as
 the atom indicators are.  Metric: ||r_n - r0||_n / SD(D0), the IC gap SD(IC - EIF)/SD(D0), and the
 share of the squared ratio error and the bias in named regions."""
-import json, sys, time, warnings
+import json, os, sys, time, warnings
 import numpy as np
 sys.path.insert(0, "/tmp/claude-0/fix9-plan")
 import laws, lawsb
@@ -41,6 +41,11 @@ def _knee(h):
     return _upper_b(h) - 1.0
 
 
+TNEG = ModifiedPolicy("tneg", pieces=(
+    Piece(-np.inf, laws.LO + 1.0),
+    Piece(laws.LO + 1.0, np.inf, lambda a, h: np.asarray(a, float) - 1.0,
+          lambda b, h: np.asarray(b, float) + 1.0, lambda b, h: np.ones_like(np.asarray(b, float)))),
+    policy_kind="known")
 P2 = ModifiedPolicy("p2", pieces=(
     Piece(-np.inf, _knee, lambda a, h: np.asarray(a, float) + 1.0,
           lambda b, h: np.asarray(b, float) - 1.0, lambda b, h: np.ones_like(np.asarray(b, float))),
@@ -49,7 +54,7 @@ P2 = ModifiedPolicy("p2", pieces=(
 
 def policy():
     return {"Gcap": Shift(1.0, cap=CAP_G), "Gneg": Shift(-1.0, cap=None), "Bp2": P2,
-            "T": Shift(1.0, cap=laws.HI)}[law]
+            "T": Shift(1.0, cap=laws.HI), "Tneg": TNEG}[law]
 
 
 def assign(a, w1, w2):
@@ -59,6 +64,8 @@ def assign(a, w1, w2):
         return a - 1
     if law == "T":
         return laws.shifted("T", a)
+    if law == "Tneg":
+        return np.where(a >= laws.LO + 1.0, a - 1.0, a)
     return lawsb.assign("B", a, w1, w2)
 
 
@@ -68,6 +75,9 @@ def r0(a, w1, w2):
     if law == "T":
         return laws.r0("T", a, w1, w2)
     c = laws.c_of(w1, w2)
+    if law == "Tneg":
+        g = lambda v: laws.pdf("T", v, c)
+        return g(a + 1) / g(a) * (a + 1 <= laws.HI) + (a < laws.LO + 1.0)
     g = lambda v: laws.pdf("G", v, c)
     if law == "Gneg":
         return g(a + 1) / g(a)
@@ -79,7 +89,7 @@ def q0(a, w1, w2):
 
 
 def draw(nn, seed):
-    return lawsb.draw("B", nn, seed) if law == "Bp2" else laws.draw("T" if law == "T" else "G", nn, seed)
+    return lawsb.draw("B", nn, seed) if law == "Bp2" else laws.draw("T" if law in ("T", "Tneg") else "G", nn, seed)
 
 
 def truth():
@@ -87,10 +97,14 @@ def truth():
         return TRB["B"]
     if law == "T":
         return TR2["T"]
+    if law == "Tneg" and os.path.exists("/tmp/claude-0/fix9-plan/truth_tneg.json"):
+        return tuple(json.load(open("/tmp/claude-0/fix9-plan/truth_tneg.json")))
     f = draw(4_000_000, 99)
     w1, w2, a, y = (f[k].to_numpy(float) for k in ("W1", "W2", "A", "Y"))
     psi = float(q0(assign(a, w1, w2), w1, w2).mean())
     eif = r0(a, w1, w2) * (y - q0(a, w1, w2)) + q0(assign(a, w1, w2), w1, w2) - psi
+    if law == "Tneg":
+        json.dump([psi, float(eif.std())], open("/tmp/claude-0/fix9-plan/truth_tneg.json", "w"))
     return psi, float(eif.std())
 
 
@@ -102,6 +116,12 @@ _orig = DR._with_atoms
 def step_cols(x):
     lm, L, U = CTX["lm"], CTX["L"], CTX["U"]
     cols = []
+    if variant == "logitrev3":
+        # rev 3's dose-only steps: the region below the smallest assigned dose, and the held
+        # region typed as a function of the dose (the cap; for p2 the pooled knee)
+        cols = [x < CTX["amin"] + 1.0]
+        cols.append(x > (CAP_G - 1.0 if law == "Gcap" else CTX["kpool"]))
+        return [c.astype(float)[:, None] for c in cols]
     if variant != "logitdrop_image":
         for piece in lm.smooth:
             with np.errstate(all="ignore"):
@@ -125,7 +145,7 @@ def _patched(block, atoms):
     return np.column_stack([block, *step_cols(block[:, 0])])
 
 
-if variant in ("steps", "logitsteps") or variant.startswith("logitdrop"):
+if variant in ("steps", "logitsteps", "logitrev3") or variant.startswith("logitdrop"):
     DR._with_atoms = _patched
 
 
@@ -137,7 +157,7 @@ def learner():
 
 
 import law as L1
-SEED = {"Gcap": 7, "Gneg": 8, "Bp2": 9, "T": 1}[law]
+SEED = {"Gcap": 7, "Gneg": 8, "Bp2": 9, "T": 1, "Tneg": 2}[law]
 import os
 DONE = set()
 if os.environ.get("CLF4_OUT") and os.path.exists(os.environ["CLF4_OUT"]):
@@ -154,15 +174,17 @@ for d in range(lo, hi):
     pol = policy()
     fs = lazy_frame(lambda: frame[["W1", "W2"]])
     CTX["n"] = n
+    CTX["amin"] = float(a.min())
+    CTX["kpool"] = float(np.median(lawsb.upper("B", w1, w2) - 1.0)) if law == "Bp2" else None
     CTX["lm"] = policy_branches(pol)[0][1].lowered(fs, n)
     if law == "Bp2":
         CTX["L"], CTX["U"] = np.zeros(n), lawsb.upper("B", w1, w2)
-    elif law == "T":
+    elif law in ("T", "Tneg"):
         CTX["L"], CTX["U"] = laws.LO, laws.HI
     else:
         CTX["L"], CTX["U"] = float(a.min()), float(a.max())
     kw = {"treatment_support": Support(0.0, _upper_b)} if law == "Bp2" else (
-        {"treatment_support": Support(laws.LO, laws.HI)} if law == "T" else {})
+        {"treatment_support": Support(laws.LO, laws.HI)} if law in ("T", "Tneg") else {})
     t0 = time.time()
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -185,6 +207,8 @@ for d in range(lo, hi):
         regions = {"jump_up": (a > CAP_G - 1) & (a <= CAP_G), "above_cap": a > CAP_G}
     elif law == "Gneg":
         regions = {"top_empty": a > a.max() - 1}
+    elif law == "Tneg":
+        regions = {"top_empty": a > laws.HI - 1, "held": a < laws.LO + 1}
     elif law == "T":
         regions = {"top": a > laws.HI - 1, "bottom": a < laws.LO + 1}
     else:

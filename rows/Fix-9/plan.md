@@ -1,13 +1,14 @@
 # Fix-9 plan: MTP density-ratio tail weighting
 
-Rev 3.1, 2026-11-14. Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
+Rev 3.2, 2026-11-14. Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
 Code read at cleverly-tmle `0ffb28e5` (origin/main); every `file:line` below is at that commit
 unless it names another ref. X70's hazard-MTP code was read with `git show` at
 `origin/claude/x70-part-c` (rev 1 at `92036ad`; the cited lines still match at `953fe59`).
 Sources: the first-hand reading in `rows/Fix-9/sources.md`. Rev 1 is commit `41dbe74` and its review
 is [plan-review.md](plan-review.md). Rev 2 is commit `f2091fa` and its review is
 [plan-review-2.md](plan-review-2.md). Rev 3 is commit `5754bba` and its review is
-[plan-review-3.md](plan-review-3.md). Review 3's origin/main diff (`1b3148dd`) touches no cited line.
+[plan-review-3.md](plan-review-3.md). Rev 3.1 is commit `1712b1d` and its review is
+[plan-review-31.md](plan-review-31.md). Review 3's origin/main diff (`1b3148dd`) touches no cited line.
 
 Probes. Rev 1's probes are in `rows/Fix-9/probes/`, rev 2's in `probes/rev2/`, and the reviews'
 scripts in `probes/review1/`, `probes/review2/` and `probes/review3/`. Rev 3's and rev 3.1's are in
@@ -15,7 +16,10 @@ scripts in `probes/review1/`, `probes/review2/` and `probes/review3/`. Rev 3's a
 booster misfit signature on G, T and B), `tailpp.py` (tail-reading pass probabilities),
 `gate_pred.py` (predictive `ic_gap` pass probabilities), `clusters.py` (isolated dose clusters), and
 reruns of `w3gl.py` (the pass cap), `lrn.py` and `lrnb.py` (refits on T, G and B and boosting at
-20,000 on T, C and S). Rev 3.1's runs import cleverly from an extracted `0ffb28e5` source tree. The
+20,000 on T, C and S). Rev 3.2 adds `clf5.jsonl` (`clf4.py` extended with law Tneg and rev 3's
+dose-only steps as a mutation), `clusters2.py` (the cluster warning's eager control), `ltime.py`
+(one longitudinal default-route fit per engine) and the count ceilings in `tailpp.py`. Rev 3.1's
+and rev 3.2's runs import cleverly from an extracted `0ffb28e5` source tree. The
 rev 3 list:
 
 - `rread.py`: the rev 3 reading, vectorised over rows (row-wise segments, floor, declared support,
@@ -41,6 +45,34 @@ Each probe sits next to its `.jsonl` output. They import cleverly from the `0ffb
 run from `/tmp/claude-0/fix9-plan/`, so their `sys.path` lines need editing to rerun. Rev 3 probe
 compute: about 25 CPU-hours on at most 3 processes, single-threaded BLAS, some of it rerun after
 two container restarts.
+
+## Rev 3.2: findings of review 3.1 and their disposition
+
+Every finding of [plan-review-31.md](plan-review-31.md) is adopted, and none is rejected. PR 1 is
+being remediated against `impl-review.md`, and no finding needed a change to its sections (3.1 to
+3.5). One rev 3.1 error that the review did not name is corrected too: 3.7 had vector `to_atom`
+pieces resolving to the density route, but the density route refuses them before the last dose,
+and the classifier fits them anywhere. A later coordinator message adds C8, the truncation curves and
+the band-rank placebo.
+
+| id | finding (short) | disposition | sections changed |
+| --- | --- | --- | --- |
+| 1 (blocker) | gated classifier DR cells claim a calibration the theory does not give; 8,000 is no better than 2,000 | adopted (remediation a). 2.2 and 2.7 state that with a learned ratio and a wrong `Q` the remainder is linear in the ratio error, so the route claims DR consistency, not DR interval calibration. The classifier DR cells become reported cells at 2,000 (G and T, 400 draws, with the both-wrong contrast on G). The 8,000 arms and the "larger remainder at 2,000" reasoning are removed. Eight gated arms remain at R = 3,200 (family 0.980). Study budget 494.3 CPU-h (618 with margin), down from 1,060.5 (1,326) | 2.2, 2.7, 3.7, 5.1, 5.2, 7 |
+| 2 (major) | the resolved default misses estimators whose checks refuse anything but `"density"` | adopted. 3.7 lists every public signature that takes `None` (TMLE, `ModelSpec`, LTMLE, SDR, `_Baseline`, `SurvivalCTMLE`, `SurvivalDRTMLE`), every check that reads `"density"` with when it runs (`methods.py:1157` reads `== "classifier"`; the survival subclasses and the longitudinal IPW accept `None`), and the rule per estimator. W13 has one row per estimator class plus the study route, with the always-classifier mutation | 3.7, 4.1 |
+| 3 (major) | a longitudinal node's empirical bound reads filler-dose rows | adopted. The bound is the minimum and maximum over `train ∩ fit_mask`; `steps` receives the fold's fitted training rows; the cluster warning reads a node's at-risk doses. W11b(iii) adds a censored two-node case whose mutation fails | 3.6, 3.7, 4.1 |
+| 4 (major) | the longitudinal default has no evidence or steps witness; 5.3 names no moved cell | adopted. W11d checks the per-node columns. 5.1 adds reported `LTMLE` and `SDR` default-route cells (400 draws each, 67.0 CPU-h; one fit measured at 125.6 and 240.2 s before the steps). 5.3's audit of the regenerated studies finds that no cell moves route: each sets `ratio=`, passes `density_bins` or uses a `bin_design` learner (file and line per study). Each design test asserts the recorded route, so a missed cell fails before PR 3 queues it. Gating the longitudinal cells is put to Eric (8, item 6) | 3.7, 4.1, 5.1, 5.2, 5.3, 8 |
+| 5 (major) | the cluster warning's false-alarm clause has no control; W13 and W14 missing from 4.1 | adopted. The eager control (rev 2's absolute gap test, `min_rows = 1`) warned on G in 21 of 40 draws (`clusters2.json`), so it passes the G and T clause with probability 4e-9. W13 and W14 are rows of 4.1 with mutations | 4.1, 5.1 |
+| 6 | budgets use step-free times | adopted. The classifier cells are re-costed with the step times (G 90.3 s, S 79.4 s, T 107 s); the 8,000 arms are gone | 5.1 |
+| 7 | W11c's mutation does not raise | adopted. The mutation is "the received design differs from the `steps=None` design"; 3.6 says a missed width-reading learner misreads silently, which is why the grep stays. The optional step-count attribute is declined: a learner the grep misses would not read it | 3.6, 4.1 |
+| 8 | degenerate step columns | adopted. `fit_on` drops a column that is constant on the fold's stacked training rows or equal there to an atom indicator; W11e covers a covering `Piecewise` and an atom identity piece | 3.6, 4.1 |
+| 9 | nothing pins "training rows only"; the per-row mutation is weak | adopted. W11b(ii) checks the fold bounds (mutation: whole sample). W11a gains rev 3's dose-only steps as a mutation: Gcap 3.4 times, Bp2 1.87 times (`clf5.jsonl`) | 4.1 |
+| 10 | the misfit signature has no control and no count ceiling | adopted. The design test runs the marks on breaches from a broken reading (wrong-sample occupancy out of fold), and at least one mark must fail. Ceilings out of 20 draws, from Table 5b's posterior: G 3, T 6, C 2, S 2, B 8, U 4 (`tailpp.py`); exceeding one reopens that law's grid choice | 5.1 |
+| 11 | `density_bins` or a hazard learner ignored under `ratio=None` | adopted. Either one makes `None` resolve to `"density"`, with the reason recorded; an explicit `"classifier"` with either is refused. W13 has both rows | 3.7, 4.1, 6 |
+| 12 | calibration sizing names the wrong rule | adopted. 5.1 cites the fallback of `guide/studies.md` (each arm at target, family product at least 0.95, pilot extension below 0.90 plug-in) and the design test implements it, with one 400-draw extension per classifier arm budgeted | 5.1 |
+| nit 1 | Gneg is not a decreasing map | adopted. Gneg is renamed a downward shift; Tneg (law T, doses at or above -1 moved down by 1, the rest held, declared support) is added to W11a: top-region bias 0.000 with the steps, 0.209 without, 0.222 with the support term dropped | 3.6, 4.1 |
+| nit 2 | X77's identity check covers classifier cells only | adopted. Every cell gets the one-draw identity check after PR 1, PR 4 and PR 5, plus the route assertion | 5.3 |
+| nit 3 | the docs should say a 1 or 2 row far cluster is missed | adopted, in 3.7's docs item | 3.7 |
+| C8 | truncation curves and the band-rank placebo must use the corrected route and the resolved default | checked at `0ffb28e5`. The point and longitudinal truncation curves retarget or replay the fit's cached ratio arrays, so they inherit PR 1's reader and the resolved route with no change. The band-rank placebo refits through `estimator.refit`, which re-learns the density through PR 1's reader. PR 5 makes `refute` refit on the route recorded on the result (W13 row). The only registered study fed is `refuter_calibration_band`, which does not move | 3.7, 4.1, 5.3 |
 
 ## Rev 3.1: findings of review 3 and their disposition
 
@@ -406,7 +438,7 @@ cap; Bp2,
 law B with `mtp-boundaries`' p2 (a shift below the per-row knee `u(h) - 1`, identity above), its
 support declared; Gneg, law G with `Shift(-1)`. Median ratio error at 2,000, IC gap in brackets:
 default stack over 10 draws (`clf4.jsonl`, `clf4b.jsonl`, `clf4c.jsonl`), and `LogisticRegression`
-over seeds 0-4 (W11).
+over seeds 0-4 (W11a).
 
 | law | default stack | default stack + steps | ratio | logistic | logistic + steps | ratio |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -640,6 +672,19 @@ hazard learner regresses bin-stop indicators on `(W, bin)`, the outcome regressi
 and the policy is a declared function. The grid and the occupancy mask depend on the marginal of
 `A` only. The remainder is the product above (`guide/linear-remainder-audit.md` rows 72 and 75).
 Interval status stays `influence_curve`.
+
+The product is second order only while both factors shrink. With a fixed wrong outcome regression
+`Q̄`, the remainder `E0[(r^ - r0)(Q0 - Q̄)]` is linear in the ratio error (review 3.1, finding 1).
+In SE units it is `sqrt(n) E0[(r^ - r0)(Q0 - Q̄)] / sigma`, which vanishes only if the learned
+ratio's error in this functional is `o(n^-1/2)`. No nonparametric classifier or hazard learner gives
+that. So with a learned ratio and a wrong `Q`, the TMLE stays consistent, but its Wald interval
+need not be calibrated: a learned ratio claims double-robust *consistency*, not double-robust
+interval calibration. The density route's gated DR cells (5.1) use the oracle density, whose
+remainder is exactly zero; that is a different claim from a learned ratio's, at any n. Review 3.1's
+probe (`probes/review31/drclf.py`; wrong `Q`, classifier route with the steps, cross-fitted)
+measures it. On T, the remainder grows with n in SE units: with the logistic learner it is -0.27,
+-0.42 and -0.74 SE at 2,000, 8,000 and 32,000, and with the default stack -0.39 and -0.42 SE at
+2,000 and 8,000. On G, where the logistic classifier is correctly specified, it stays near zero.
 
 ### 2.3 Why the shipped representation fails on an unbounded dose
 
@@ -923,7 +968,9 @@ rule with probability only 0.82 on G and 0.75 on C (`probes/rev2/icboot2.py`).
 
 Unchanged: point, continuous, longitudinal (`LTMLE`, `SDR`) and vector MTPs, the continuous MSM and
 dose-response readers ship `influence_curve` intervals on the density route. Support rows keep their
-kind, and verdicts are recomputed from the regenerated studies.
+kind, and verdicts are recomputed from the regenerated studies. The classifier route's intervals
+stay `influence_curve` with a consistent outcome regression. With a wrong `Q` the route claims
+consistency only (2.2), which its docs and the reported DR cells of 5.1 say.
 
 ## 3. Code
 
@@ -1118,7 +1165,12 @@ the atom.
 
 - **Bounds.** `[L_i, U_i]` is the declared support on the row (`Support.bounds`, the same call the
   branch bounds make). Without a declared support it is the observed minimum and maximum of the dose
-  over the fold's training rows. On an unbounded dose that bound is an empirical step, not a
+  over the rows the classifier trains on in that fold, `train ∩ fit_mask`. At a longitudinal node
+  those are the fold's training rows that are at risk (`fit_mask=fit_at`, `density_ratio.py:149`;
+  `sequential.py:2300-2312`). The node's dose array writes a filler 0 for rows not at risk
+  (`np.nan_to_num(data.node_codes(time), nan=0.0)`, `sequential.py:2155`). A bound over every
+  training row would therefore read `L = 0` on law P's doses in `[4, 10]` under censoring, put the
+  bottom step outside the data and drop the true bottom jump (review 3.1, finding 3). On an unbounded dose that bound is an empirical step, not a
   population jump (review 3, finding 1e), and the docs say so. On law G with `Shift(1)` it touches
   about 12 rows near the minimum at 20,000 and changes the error by 3% (0.0252 against 0.026).
 - **Shapes covered.**
@@ -1129,8 +1181,17 @@ the atom.
   - `Piecewise`: its lowered map lists the identity pieces and the uncovered set (1880-1905).
   - `ModifiedPolicy`: `_PieceBranch.lowered` (1969-2000) evaluates each piece's bounds on the row,
     so a knee at `u(h) - 1` is a per-row step (finding 1a). `held()` is not used.
-  - Decreasing maps (`delta < 0`, `Scale(c < 1)`, a DOWN piece): the support term of `s_k` puts the
-    empty region at the top, `x > U_i + delta`, where it is (finding 1c).
+  - Maps that move doses down (`delta < 0`, `Scale(c < 1)`, a DOWN piece): the support term of
+    `s_k` puts the empty region at the top, `x > U_i + delta`, where it is (finding 1c). On law T
+    with a shift of -1 held below `-1` (Tneg, W11a) the steps remove the top region's bias
+    (0.209 without steps, 0.000 with them, 0.222 with the support term dropped; `clf5.jsonl`).
+  - Degenerate columns (review 3.1, finding 8): `Piecewise.lowered` always appends its `uncovered`
+    identity piece (`policy.py:1903`), which is identically zero when the pieces cover the line; an
+    identity piece `[a0, a0]` on a declared atom duplicates that atom's indicator; an empirical bound
+    can make a column constant (Gneg; Bp2's lower image end). For each fold, a column that is
+    constant on the fold's stacked training rows, or equal there to an atom indicator, is dropped,
+    and the fold's prediction uses the same retained columns. The retained columns keep the lowered
+    map's order. W11e checks it.
   - Tuned caps: with `by_fold=` each fold's branch lowers its own map, and the fold's classifier
     trains and predicts with its own columns (finding 1d; `evaluate_by_classifier` 4409-4421,
     `sequential.py` 2355-2365).
@@ -1144,11 +1205,15 @@ the atom.
 **Code.**
 
 - `learners/density_ratio.py`: `classifier_ratio` takes
-  `steps: Callable[[FloatArray, IntArray, int], FloatArray] | None = None`. `steps(dose, rows,
-  fold)` returns the `(rows.size, S)` columns at the doses `dose` of the rows `rows`, for outer fold
-  `fold` (0 for a single fold). `fit_on` and `ratio_at` append them beside the dose and the atom
+  `steps: Callable[[FloatArray, IntArray, int, IntArray], FloatArray] | None = None`.
+  `steps(dose, rows, fold, train)` returns the `(rows.size, S)` columns at the doses `dose` of the
+  rows `rows`, for outer fold `fold` (0 for a single fold). `train` is the fold's fitted training
+  rows, `keep = rows[mask[rows]]` (`density_ratio.py:149`), from which the callable takes the
+  empirical bounds. `fit_on` and `ratio_at` append them beside the dose and the atom
   indicators in every block: the observed block, every assigned block and every `evaluate_at`
-  request. A vector design with `steps` is a `DataError`, as with `atoms=`.
+  request. `fit_on` drops a step column that is constant on the fold's stacked training rows or
+  equal there to an atom indicator, and `ratio_at` reads the retained columns. A vector design with
+  `steps` is a `DataError`, as with `atoms=`.
 - **Column position and an opt-out.** The stacked design becomes `[A, atom indicators, steps, H]`:
   the dose, one indicator per declared atom in `atoms=` order, then the step columns, one per smooth
   piece and then one per identity piece in the lowered map's order, then the history. The
@@ -1165,8 +1230,13 @@ the atom.
   - `OracleLogOdds` in `policy_point_mtp_properties.py` (140-147) and `longitudinal_mtp_common.py`
     (683-697) reads the width; `vector_mtp_common.py` (1204) is on a vector dose, outside PR 4.
 
-  PR 4 sets the attribute on these learners. They therefore neither break nor double-count steps
-  they already build. X77's `mtp-pricing-censored` imports `QuadraticLogistic` from
+  PR 4 sets the attribute on these learners, so they receive the pre-PR-4 design and add no step
+  twice. Without it, a learner would not always fail loudly (review 3.1, finding 7): `price_up` and
+  `price_down` are two-piece `ModifiedPolicy` branches, so PR 4 would append two columns, the width
+  `x[:, 1:]` would stay even, and `_history_node` would return `t + 1` and read a wrong column
+  silently (at `t = 1`, `W1` as `L_2`). W11c compares the received design with the `steps=None`
+  design byte for byte, which catches that. The grep below is the guard for a learner outside W11c's
+  list. No step-count attribute is added, because a learner the grep misses would not read it either. X77's `mtp-pricing-censored` imports `QuadraticLogistic` from
   `mtp_pricing_common`, so it inherits the attribute; if it defines a learner of its own that reads
   the width, that learner sets the attribute too. Switching `QuadraticLogistic` to the package's
   columns was rejected. Its `piece_indicators` are the design that mtp-pricing's learner screen
@@ -1175,8 +1245,8 @@ the atom.
   for a read of the design by width or position, and the review checks the list.
 - `interventions/policy.py`: a private `_policy_steps(branches_by_fold, frame, n, bounds, observed,
   folds)` builds that callable. For fold `f` it lowers fold `f`'s branch (`by_fold[f]` where given),
-  takes `[L, U]` from `declared_support_bounds(data)` (5767-5787) or from the fold's training rows,
-  and evaluates `s_k` and `t_j`. The lowered map's tests take one value per row of the whole frame,
+  takes `[L, U]` from `declared_support_bounds(data)` (5767-5787) or from the observed doses of
+  `train`, and evaluates `s_k` and `t_j`. The lowered map's tests take one value per row of the whole frame,
   so the callable scatters `dose` into a length-`n` array at `rows`, evaluates, and reads `rows`
   back. `evaluate_by_classifier` (4303-4468) passes it for each branch column (4430).
 - `longitudinal/sequential.py` 2300 and 2365: the same, per node, on the node's history frame and
@@ -1185,7 +1255,7 @@ the atom.
   per-component indicators, and no probe measured a stall there. That is a stated limit, recorded in
   the docs.
 
-Witness W11 (4.1, now on four laws with a mutation per column kind) and the reported classifier
+Witnesses W11a to W11e (4.1: five laws, a mutation per column kind, the bound and fold contracts, the longitudinal steps and degenerate columns) and the reported classifier
 cells of 5.1 cover it. The classifier-route cells PR 4 moves are listed in 5.3.
 
 ### 3.7 The default flips to the classifier route (PR 5)
@@ -1199,24 +1269,77 @@ mechanism and `to_atom` pieces on vector doses. Review 3's section "What a defau
 `"classifier"` would add" is the source; the items below are its delta with the plan's own numbers.
 
 - **A resolved default, not a plain `"classifier"`.** The classifier route is refused where no
-  policy ratio is estimated (`methods.py:1117-1120`, 1157-1158) and beside a declared mechanism
-  (`estimators/tmle.py:2261-2262`). So the default becomes `ratio=None`, resolved per fit:
-  - `"classifier"` for a point fit with policies on a continuous or vector dose, and for a
-    longitudinal fit with a continuous or vector node;
-  - `"density"` where the classifier route is refused or does not apply: dose-response, the
-    continuous MSM, a declared mechanism, a vector dose whose policy has a `to_atom` piece, and
-    every method whose `_ratio_refusal` is set.
+  policy ratio is estimated (`methods.py:1117-1120`, 1157-1158), beside a declared mechanism
+  (`estimators/tmle.py:2261-2262`) and by several estimators' own checks. So the default becomes
+  `ratio=None`, resolved once per fit by one private function, `resolve_ratio`, before any check
+  reads the value. The resolved route is recorded on the result and printed by its summary. An
+  explicit `ratio="density"` or `ratio="classifier"` keeps its meaning and its refusals.
+  - **Public signatures that take `None`** (review 3.1, finding 2): `TMLE.__init__`
+    (`estimators/tmle.py:1303`, and the check at 1536), `ModelSpec.ratio` (`methods.py:512`, check
+    at 532), `LTMLE.__init__` (`longitudinal/estimator.py:7057`, check at 4506), `SDR.__init__`
+    (7328), `_Baseline.__init__` (7846, for `SequentialGComputation`, `SequentialIPW` and
+    `ParametricGFormula`), `SurvivalCTMLE.__init__` (`longitudinal/collaborative.py:1524`) and
+    `SurvivalDRTMLE.__init__` (`longitudinal/drift.py:1587`). The internal signatures
+    (`_nuisance.py:2128`, `longitudinal/estimator.py:4400`, `sdr.py:444`, `sequential.py` 1077 and
+    1299, `_support_rows.py:3397`) keep `str`. They receive the resolved route and assert that it is
+    `"density"` or `"classifier"`.
+  - **Checks that read `"density"`, and when they run.** Four of them see the requested value and
+    change. `methods.py:1157` reads `== "classifier"`, so a method whose `_ratio_refusal` is set
+    (`CollaborativeTMLEMethod` 1623, `DRTMLEMethod` 1798, `AdaptiveIPTWMethod` 1944, `IPSIMethod`
+    2712) refuses only an explicit classifier. `collaborative.py:1687` and `drift.py:1672` accept
+    `None` and refuse only `"classifier"` (with `density_bins` as now). The longitudinal IPW check
+    (`longitudinal/estimator.py:8269`) refuses a value other than `None` or `"density"`.
+    `study.py:6230` (`_unused_ratio_refusal`) already reads `!= "classifier"` and needs no change.
+    The others run after resolution and read the resolved value: `tmle.py` 598 and 2261,
+    `_nuisance.py` 2296, 2310 and 2438, `sequential.py` 1116, 1242, 1424, 2161, 2178 and 2337,
+    `sdr.py:596`, and `policy.py` 3003, 5029 and 5099.
+  - **`None` resolves to `"classifier"`** for a point `TMLE` with policies on a continuous or vector
+    dose, and for `LTMLE`, `SDR`, the sequential and iterated-mean fits, `survival_model="hazard"`
+    and `SequentialGComputation` (its diagnostic mechanism) with a continuous or vector node.
+  - **`None` resolves to `"density"`** everywhere else, and in these cases even with such a dose:
+    the dose-response readers, the continuous MSM, a declared mechanism, `SurvivalCTMLE`,
+    `SurvivalDRTMLE`, `SequentialIPW`, `ParametricGFormula`, every method whose `_ratio_refusal`
+    is set, a fit that sets `density_bins`, and a treatment learner that declares `bin_design`. The
+    last two cases follow review 3.1, finding 11: the library refuses settings that would change
+    nothing, so `density_bins` must not be silently unused, and a hazard learner with
+    `bin_design = "index"` must not be handed the classifier's design. The result records which
+    rule chose the route. An explicit `ratio="classifier"` with `density_bins` or a `bin_design`
+    learner is refused with that reason. Rev 3.1 listed vector `to_atom` pieces as resolving to
+    density. That was wrong: the classifier route fits such a piece at any dose, and the density
+    route refuses it before the last dose (`scope-and-refusals.md` 860). They follow the
+    vector-dose rule.
 
-  The resolved route is recorded on the result and printed by its summary. This changes the
-  `Literal` at `methods.py:512` to include `None`, the check at 532, `estimators/tmle.py` 1303 and
-  1536, `longitudinal/estimator.py` 4506, and the `ratio` docstrings (`methods.py:454-459`,
-  `estimators/tmle.py`, `longitudinal/estimator.py` 6983, 7250, 7998, `longitudinal/sdr.py:470`,
-  `longitudinal/sequential.py` 1104 and 1177). The refusal texts that name a route say which route
-  the default resolved to. An explicit `ratio="density"` or `ratio="classifier"` keeps its meaning.
+  The `ratio` docstrings change with them (`methods.py:454-459`, `estimators/tmle.py`,
+  `longitudinal/estimator.py` 6983, 7250, 7998, `longitudinal/sdr.py:470`,
+  `longitudinal/sequential.py` 1104 and 1177, and the two survival subclasses). Any refusal text that
+  names a route says which route the default resolved to.
+- **Truncation curves and the band-rank placebo** (coordinator, from a refutation review). Both
+  were read at `0ffb28e5` for how they get their ratio:
+  - the point `truncation_curve` (`sensitivity/positivity.py:1397`) calls `estimator.retarget`
+    on the fit's cached nuisances (`estimators/tmle.py:4915`), and retarget reads the cached policy
+    ratios `nuisance.policies` (5026). `longitudinal_truncation_curve`
+    (`longitudinal/estimator.py:9213`) replays each draw on its stored mechanism
+    (`_refit_bound`, `draw.mechanism`). Neither re-reads a binned density or names a route. Each
+    reads the ratio array the fit computed, through PR 1's reader on the density route or through
+    the resolved route under PR 5. No change is needed;
+  - the band-rank placebo (`validation/_band_placebo.py`, drawn by `refute`,
+    `validation/refute.py:1206-1222`) refits through `estimator.refit` (`refute.py:5164`;
+    `estimators/tmle.py:1818`, `longitudinal/estimator.py:6028`), which re-learns every nuisance
+    with the estimator's own settings. So a placebo refit reads its density through PR 1's reader,
+    on the placebo doses, with no cached histogram. Under PR 5 a stored `ratio=None` would be
+    resolved again on the placebo data. The inputs of the rule (estimator class, dose kind,
+    `density_bins`, learner) do not change under a placebo, so the route would match. PR 5 still
+    makes it explicit: `refute` refits a copy whose `ratio` is the route recorded on the result it
+    refutes, so a placebo is always read on the route of the fit it tests. W13 has the row.
+
+  The only registered study they feed is `refuter_calibration_band` (the band-rank placebo rule).
+  Its cells set `ratio="classifier"` with a learner that opts out of PR 4's steps, so it does not
+  move (5.3). No registered study reads a truncation curve on a continuous dose.
 - **A public cluster warning.** PR 1's gap rule (2.5) becomes a public helper,
   `isolated_dose_clusters(values, min_rows=3)`. It returns the clusters of doses that lie
-  beyond a gap bin of the rev 3 grid and hold at least `min_rows` observations. A fit whose resolved
-  route is the classifier warns when the helper finds one, naming the cluster's range and size and
+  beyond a gap bin of the rev 3 grid and hold at least `min_rows` observations. At a longitudinal
+  node it reads the at-risk doses of the node, never the filler 0 of `sequential.py:2155` (review
+  3.1, finding 3). A fit whose resolved route is the classifier warns when the helper finds one, naming the cluster's range and size and
   suggesting `ratio="density"`. The minimum size comes from the clusters the rev 3 grid finds over
   20 draws per law and size (`clusters.py`):
 
@@ -1232,27 +1355,31 @@ mechanism and `to_atom` pieces on vector doses. Review 3's section "What a defau
   is better than boosting (0.12 against 0.19). The default is therefore 3, not `TAIL_ROWS`, and the
   docs state the measured rates.
 - **PR 4 is a prerequisite**, with the steps of 3.6. Without it the default route keeps the
-  stall on capped shifts, caps inside the support, `ModifiedPolicy` knees and decreasing maps
+  stall on capped shifts, caps inside the support, `ModifiedPolicy` knees and maps that move doses down
   (Table 3c). PR 5 also needs PR 1, whose gap rule the warning reuses.
-- **Tests.** About 78 of the 111 test files that build policies set no `ratio=` (review 3) and would
-  switch route, including the exact-law fixtures (`discrete_law_*`) that need the density route.
+- **Tests.** About 78 of the 111 test files that build policies set no `ratio=` (review 3). Those
+  that pass `density_bins` or a `bin_design` learner resolve to the density route by themselves; the
+  rest would switch route, including the exact-law fixtures (`discrete_law_*`) that need the density route.
   Each such test pins `ratio="density"`, or moves to the classifier on purpose where it tests the
   default. These shared-test edits are pre-approved (3.5), and the implementation review confirms
   that each pin is needed and that none weakens a validation test. New witnesses:
-  - W13, the resolution table: the classifier where it applies; the density route for
-    dose-response, the MSM and a declared mechanism; the resolved route on the result;
-  - W14, the cluster warning: it fires on law C at 20,000 for seeds 0-4, stays silent on G and T at
-    2,000 and 20,000 for seeds 0-4, and its count on S at 2,000 over seeds 0-19 is at most 2.
-- **Studies.** The default route needs gated evidence, not reported cells. `mtp-density-tails`
-  gains gated classifier calibration cells on G, T and S at 2,000 and classifier DR cells on G and T
-  at 8,000, a gated warning cell on C, and the controls and budget of 5.1. Every regenerated cell
-  that uses the default moves route (5.3); cells whose design is the density route (oracle hazards,
-  exact-law fixtures, the density comparisons) pin `ratio="density"` instead.
+  - W13, the resolution table (4.1);
+  - W14, the cluster warning and its eager control (4.1).
+- **Studies.** The point default route gets gated calibration evidence: `mtp-density-tails` gains
+  gated classifier calibration cells on G, T and S at 2,000 and a gated warning cell with two
+  controls. Its classifier DR cells are reported at 2,000, because a learned ratio with a wrong `Q`
+  claims consistency, not calibration (2.2). The longitudinal default route gets reported cells and
+  witness W11d. The controls and budget are in 5.1. No registered cell that 5.3 regenerates moves
+  route: each one sets `ratio=`, passes `density_bins`, or uses a `bin_design` learner (5.3's audit).
+  Each regenerated study's design test asserts the route recorded on its results, so a cell the audit
+  missed fails there rather than moving silently.
 - **Docs.** `estimands.md` 461-476 and 610, the `ratio` docstrings, and the point and longitudinal
   technical references gain the default and the resolution table; `interventions.ipynb` gains the
   default path and is rerun; the validation grid and the method-evidence pages of every moved study
-  are updated, with a release-notes entry (6). The `density_bins` docstrings say the setting applies
-  only where the density route runs.
+  are updated, with a release-notes entry (6). The `density_bins` docstrings say that setting it
+  makes the default resolve to the density route. The warning's docs line says that a far cluster of
+  1 or 2 rows is not detected: on law C at 2,000 it missed 5 of 20 draws, where the classifier's
+  error is 0.73 (review 3.1, nit 3).
 
 ## 4. Tests
 
@@ -1288,8 +1415,14 @@ the shipped grid and histogram as a study-local reference reading. It shares no 
 | W9d | `ic_gap` on law U, oracle hazard with the declared support, seeds 0-4 at 2,000 and 0-1 at 20,000: the 2,000 median at most 0.04 and each 20,000 gap at most 0.03 | 0.019; 0.0064 and 0.0080 (`ictmb_n.jsonl`) | declared support ignored (0.085; 0.053 and 0.144) |
 | W9e | A mixed dose with a declared covariate-dependent support (review 3, finding 3): law B with an atom at 0 (the shape of `mtp-boundaries`' `sample_b_atom`), exact masses for the continuous part through `fit_mixed_density`; the continuous part's smallest `g^/g0` over the rows' own doses is at least 0.85 and it reads zero above each row's `u` | contract on the `fit_mixed_density` path; the continuous part is the W9b case | support not passed to the continuous part's fit (the W9b mutation, min 0.17) |
 | W10 | Occupancy travels with the edges: an SDR fit with `fit_rows=` on a grid with an isolated one-row bin that the fold's own rows do not reach; the fold density and the out-of-fold density read identical values at the fold's held-out rows | identity | occupancy computed from the fit rows |
-| W11 | The classifier's policy steps (3.6), on four laws at n = 2,000 with an explicit `LogisticRegression` learner, seeds 0-4: T (`Shift(1, cap=4.5)`, support `[-2, 4.5]`); Gcap (law G, `Shift(1, cap=3.30)`, the 0.9 quantile, a cap inside the support); Bp2 (law B, `ModifiedPolicy` p2 with the per-row knee `u(h) - 1`, declared support); Gneg (law G, `Shift(-1)`, a decreasing map). With the steps the median ratio error is at most 0.75 times the median without them on T, Gcap and Bp2, and within 10% of it on Gneg. Each mutation raises the median by at least 1.3 times on its named law | with steps against without: T 0.0425 against 0.0795 (0.53), Gcap 0.080 against 0.316 (0.25), Bp2 0.039 against 0.079 (0.49), Gneg 0.0261 against 0.0260 (1.00) (`clf4.jsonl`, `logit` and `logitsteps`; 0.1 s per fit) | image indicators removed: Gcap 3.4 times (T 1.5); identity indicators removed: T 1.8, Gcap 1.8, Bp2 2.0 times; support bound dropped from the image indicators: T 1.5 times (`logitdrop_*`). W11b, a contract: with `by_fold=`, fold `f`'s classifier trains and predicts with the columns of fold `f`'s own cap. W11c, the column contract: a generic learner receives `[A, atoms, steps, H]` with the step columns equal to `_policy_steps`' output; a learner with `policy_steps = "omit"` receives a design byte-identical to `steps=None`, checked on law P at `tau = 3` with `mtp_pricing_common.QuadraticLogistic` and `OracleRatio` and on the refuter band's `QuadraticLogistic`. Mutation: with the attribute ignored, `QuadraticLogistic` raises on the width, so the check fails |
+| W11a | The classifier's policy steps (3.6), at n = 2,000 with an explicit `LogisticRegression` learner, seeds 0-4, on five laws: T (`Shift(1, cap=4.5)`, support `[-2, 4.5]`); Gcap (law G, `Shift(1, cap=3.30)`, the 0.9 quantile, a cap inside the support); Bp2 (law B, `ModifiedPolicy` p2 with the per-row knee `u(h) - 1`, declared support); Gneg (law G, `Shift(-1)`, a downward shift on an unbounded dose); Tneg (law T, a `ModifiedPolicy` that moves doses at or above -1 down by 1 and holds the rest, declared support; review 3.1, nit 1). With the steps the median ratio error is at most 0.75 times the median without them on T, Gcap and Bp2, and within 10% of it on Gneg. On Tneg the median bias over rows above `4.5 - 1` (the empty top region) is at most 0.05 with the steps. Each mutation raises the median by at least 1.3 times on its named law, or on Tneg the top-region bias to at least 0.15 | with steps against without: T 0.0425 against 0.0795 (0.53), Gcap 0.080 against 0.316 (0.25), Bp2 0.039 against 0.079 (0.49), Gneg 0.0261 against 0.0260 (1.00) (`clf4.jsonl`); Tneg top-region bias 0.000 with steps, 0.209 without (`clf5.jsonl`; 0.1 to 0.2 s per fit) | image indicators removed: Gcap 3.4 times (T 1.5); identity indicators removed: T 1.8, Gcap 1.8, Bp2 2.0 times; support bound dropped: T 1.5 times, and Tneg top-region bias 0.222 (`logitdrop_*`); rev 3's dose-only steps (bottom `1{x < min A + 1}` and the held region typed on the dose, with a pooled knee on Bp2; review 3.1, finding 9): Gcap 3.4 times (0.270), Bp2 1.87 times (0.0726) (`clf5.jsonl`, `logitrev3`) |
+| W11b | Contracts on the bounds and folds (review 3.1, findings 3 and 9). (i) With `by_fold=`, fold `f`'s classifier trains and predicts with the columns of fold `f`'s own cap. (ii) Without a declared support, fold `f`'s bounds equal the minimum and maximum of the observed dose over fold `f`'s fitted training rows. (iii) On a two-node continuous law with a censoring draw after node 1 and no declared support (a fixture built on longitudinal-mtp's continuous law), a node's bounds come from the at-risk training rows and never read the filler 0 | contract | (ii) bounds over the whole sample; (iii) bounds over every training row: each changes the columns and fails |
+| W11c | The column contract: a generic learner receives `[A, atoms, steps, H]`, with the retained step columns equal to `_policy_steps`' output; a learner with `policy_steps = "omit"` receives a design byte-identical to `steps=None`, checked on law P at `tau = 3` with `mtp_pricing_common.QuadraticLogistic` and `OracleRatio` and on the refuter band's `QuadraticLogistic` | contract | the attribute ignored: the received design differs from the `steps=None` design. `QuadraticLogistic` would not raise, because the two added columns keep the width even (review 3.1, finding 7) |
+| W11d | The longitudinal steps (review 3.1, finding 4): on longitudinal-mtp's continuous law at `tau = 2` with its capped `up` plans, and on law P at `tau = 2` with `price_up` (knee pieces), a generic `LogisticRegression` classifier, seeds 0-4. At each node the columns passed to the learner equal the lowered map's indicators on that node's history frame and fold plans, and the steps' and no-steps' median node-ratio errors are recorded in the PR 4 handoff | contract; the error comparison is reported, not gated, because no longitudinal probe has measured it | image indicators removed at node 2: the columns differ and the contract fails |
+| W11e | Degenerate columns (review 3.1, finding 8): a `Piecewise` whose pieces cover the line (its `uncovered` column is zero) and a `ModifiedPolicy` with an identity piece `[0, 0]` on a declared atom at 0. The zero column and the duplicate of the atom indicator are dropped, and the fit equals the fit without them | contract | columns kept: the design differs from the expected one |
 | W12 | Speed (review 3, finding 6): law G at n = 20,000, oracle hazard. The knots of each density instance are computed once in the point fit (the instance counter reads 1 after both branch calls); the point fit takes at most 30 s on the runner; a saved result's pickle holds no memo | probe fit 2.0 to 4.9 s (median 3.3, three processes sharing the machine), 57 s without the memo; shipped 0.17 s (`ictm_r3n.jsonl`) | memo removed (fails the count, and the wall bound at 57 s) |
+| W13 | The resolution table (3.7; review 3.1, finding 2): one row per estimator class with `ratio=None`, each on a continuous dose or node and on a discrete one: point `TMLE` with policies (classifier); `TMLE` with a declared mechanism (density); point CTMLE, DR-TMLE, adaptive IPTW and IPSI through `CausalStudy` (density, no refusal); `LTMLE`, `SDR`, the sequential and iterated-mean fits and `survival_model="hazard"` (classifier); `SurvivalCTMLE` and `SurvivalDRTMLE` (density, no refusal); `SequentialGComputation` (classifier), `SequentialIPW` and `ParametricGFormula` (density); dose-response and the continuous MSM (density); a fit with `density_bins=30`, and one with a `bin_design = "index"` learner (density, with that reason recorded); the study route through `ModelSpec(ratio=None)` for each method; a band-rank placebo `refute` of a `ratio=None` fit on a declared-band dose, whose refits run on the route recorded on the original result. The resolved route and its reason are on the result | contract | resolution that always returns `"classifier"`: refused on the survival subclasses, on `SequentialIPW` and beside a declared mechanism, and the `density_bins` and `bin_design` rows differ |
+| W14 | The cluster warning (3.7; review 3.1, finding 5): it fires on law C at 20,000 for seeds 0-4; it stays silent on G and T at 2,000 and 20,000 for seeds 0-4; its count on S at 2,000 over seeds 0-19 is at most 2; at a longitudinal node it reads only the at-risk doses | the rev 3 grid with `min_rows = 3`: C 20 of 20 draws at 20,000; G and T 0 of 80; S 1 of 40 (`clusters.json`, `clusters2.json`) | the gap rule disabled: silent on C. The eager helper (rev 2's absolute gap test, `min_rows = 1`): fires on G in 7 of 20 draws at 2,000 and 14 of 20 at 20,000, so it fails the silent clause on G |
 
 W1 and W9d cost about 30 s per run with the probe's reading and memo (seven 20,000-row fits at 2 to 5 s).
 
@@ -1336,16 +1469,21 @@ seed stream.
 | `interval_calibration` | G, T, C gated; S, B, U reported | 2,000 | 3,200 | SE-ratio 99% bootstrap interval inside [0.93, 1.07]; coverage in [0.92, 0.98] | shrunken SE x 0.70, R = 1,000: fails both clauses |
 | `double_robustness` | G, T gated | 8,000 | 3,200 | as calibration, wrong Q (OLS on `[1, A, W1, W2]`), oracle density | (a) both wrong (density ignoring W1), R = 1,000: TMLE-limit bias 2.18 SE on G and 1.85 on T, coverage 0.41 and 0.54, must fail coverage. (b) wrong Q with the pre-fix reading (one-step, study-local), R = 1,000: remainder -2.1 SE on G, must fail coverage. On T the pre-fix remainder is -0.015 SE, so (b) runs on G only |
 | `interval_calibration`, classifier route | G, T, S gated | 2,000 | 3,200 | as calibration, on the default route PR 5 resolves (the classifier, default stack, cross-fitted, with the steps of 3.6) and the correct Q | shrunken SE x 0.70, R = 1,000, on G: fails both clauses |
-| `double_robustness`, classifier route | G, T gated | 8,000 | 3,200 | as calibration, wrong Q (OLS on `[1, A, W1, W2]`), the classifier route as above | both wrong (Q as above, classifier without W1), R = 1,000, on G: it has the TMLE limit of control (a) above, bias 2.18 SE and coverage 0.41, and must fail coverage |
-| `cluster_warning` | C at 20,000; G and T at 2,000 and 20,000 | as `ic_gap` | the `ic_gap` draws | `isolated_dose_clusters(A, min_rows=3)` (3.7) finds a cluster in at least 26 of the 30 C draws, and in at most 6 of the 220 G and T draws | the helper with its gap rule disabled (every bin read as occupied): must fail the C clause |
+| `cluster_warning` | C at 20,000; G and T at 2,000 and 20,000 | as `ic_gap` | the `ic_gap` draws | `isolated_dose_clusters(A, min_rows=3)` (3.7) finds a cluster in at least 26 of the 30 C draws, and in at most 6 of the 220 G and T draws | (i) the helper with its gap rule disabled (every bin read as occupied): must fail the C clause. (ii) An eager helper, rev 2's absolute gap test with `min_rows = 1`: must fail the G and T clause |
 | reported | | | | declared readings below | |
 
 DR is not gated on C. With exact masses and the wrong Q, rev 3's remainder is 0.34, 0.70 and 0.48 SE at 2,000,
 8,000 and 32,000 (`drproxy5.jsonl`). The far component sits where OLS misses `Q0` by tens of units,
 so any ratio error there is amplified. It is reported.
 
-The classifier route is the default from PR 5 on (3.7), so its calibration and DR are gated, not
-reported (Eric's decision of 2026-11-14; review 3's flip section). Calibration is not gated on C:
+The classifier route is the default from PR 5 on (3.7), so its calibration is gated, not reported
+(Eric's decision of 2026-11-14; review 3's flip section). Its DR cells are reported (below): with a
+learned ratio and a wrong `Q`, the remainder is linear in the ratio error, so the route claims
+consistency and not interval calibration (2.2; review 3.1, finding 1). Rev 3.1 gated them at 8,000
+on the reasoning that T's slow error fall would favour the larger n. That had the scaling backwards:
+a slowly falling ratio error times `sqrt(n)` gives a remainder that is level or growing in SE units.
+It also matched them to density DR cells that use the oracle density, which no learned route can
+match at any n. Calibration is not gated on C:
 the classifier cannot place the far component (Table 3: ratio error 0.73 at 2,000 against boosting's 0.27), and that law is where the warning of 3.7
 tells the user to pin `ratio="density"`. The `cluster_warning` cell gates that warning instead. It
 reads only the doses of the `ic_gap` draws, so it adds no fits. Its rates come from `clusters.py`
@@ -1370,7 +1508,14 @@ Reported cells, each with its declared reading:
   `A` is at least 2 below the exact one, or that of the bin of `A - delta` at least 2 above it. A
   breach with all three is reported as a learner limitation, with the docs line of 6 on the default
   booster. A breach without them is a defect suspect, diagnosed before any rerun. In the probe all
-  5 draws above 1.0 carry the signature.
+  5 draws above 1.0 carry the signature. Two guards come with the routing (review 3.1, finding 10).
+  First, a ceiling: if the number of 2,000 draws above 1.0 exceeds the 0.95 predictive quantile of
+  Table 5b's posterior for that law, the grid choice is reopened for that law, whatever the signature
+  says. The probe's ceilings, out of 20 draws, are G 3, T 6, C 2, S 2, B 8 and U 4 (`tailpp.py`), and
+  the design test recomputes them from the pilot. Second, a control: the design test runs the three
+  marks once on breaches made by a deliberately broken reading, occupancy taken from the wrong sample
+  on the out-of-fold path. At least one mark must fail on those breaches, or the signature is not
+  declared.
 - **Default stacked density** (`treatment_learner=None`) at 2,000, 5 draws per law on G, T, C and
   S, rev 3 reading and histogram on the same fits. The tail reading of boosting at 2,000 applies,
   and a breach is routed the same way. 20,000 is not run: one fit at 2,000 costs 820 to 2,520 s.
@@ -1389,25 +1534,48 @@ Reported cells, each with its declared reading:
   probe measured 0.66 and 1.09); on Gcap and Bp2 the steps cut the 2,000 median by at least a
   quarter (probe: 0.45 and 0.66 times); on G, C and S at 2,000 the steps change the median
   by at most 10%. At 20,000 the steps run on T and G only, which is what the budget below counts.
+- **The classifier route's DR cells** (review 3.1, finding 1): G and T at 2,000, 400 draws each, the
+  default stack with the steps, cross-fitted, and the wrong `Q` (OLS on `[1, A, W1, W2]`). Reported
+  readings: the bias in SE units, the remainder proxy `sqrt(n) E_n[(r_n - r0)(Q0 - Q_ols)] / SD(D0)`
+  and coverage. Declared reading: on G the mean remainder lies within 0.2 SE of zero; on T it is
+  negative, about 0.3 to 0.5 SE (probe: -0.10 SE on G over 4 draws, -0.39 on T over 6), with coverage
+  near 0.93. A T coverage below 0.90 is reported with its remainder; it is not a red cell and not
+  rerun. The both-wrong contrast (Q as above, classifier without W1, 400 draws on G) has a TMLE-limit
+  bias of about 1.09 SE at 2,000 and coverage near 0.81, and shows what a ratio that misses a
+  confounder does.
+- **The longitudinal default route** (review 3.1, finding 4): `LTMLE` and `SDR` on longitudinal-mtp's
+  continuous law (`tau = 2`, its capped `up` plans against the natural course), n = 2,000, 400 draws
+  each, cross-fitted at 5 folds, the study's primary outcome learners, and the classifier route with
+  the default stack and the per-node steps. Reported readings: the SE ratio with its 99% bootstrap
+  interval, coverage, and the bias in SE units against `TRUTH["mtp_continuous"]`. Declared reading:
+  coverage in [0.90, 0.98] and the SE ratio within [0.85, 1.15]. A cell outside either is a defect
+  suspect, diagnosed with paired fits with and without the steps and with the oracle log-odds
+  learner before any rerun. These cells and W11d are the longitudinal default's evidence. They are
+  reported, not gated (8, item 6).
 
-**Pass probabilities, computed in the design test.** There are ten gated calibration-type arms:
-density calibration on G, T and C, density DR on G and T, classifier calibration on G, T and S,
-and classifier DR on G and T. At target an arm passes with probability
-`2 Phi(0.07 sqrt(2R) - 2.576) - 1`: 0.9922 at rev 3's R = 2,800, where ten arms pass together with
-probability 0.925. The arm-pooled rule (`guide/studies.md`) takes the smallest multiple of 400 that
-reaches 0.95. That is R = 3,200, where an arm passes with 0.9975 and the ten with 0.975. Every arm
-runs at 3,200, so the five density arms also move from 2,800. The design test uses the pilot's
-kurtosis and raises R in multiples of 400 if the family falls below 0.95. Coverage at R = 3,200 has
-SD 0.0039.
+**Pass probabilities, computed in the design test.** There are eight gated calibration-type arms:
+density calibration on G, T and C, density DR on G and T, and classifier calibration on G, T and S.
+The pilots hold 400 draws per arm, which leaves the predictive SD of an arm's SE ratio near
+`1/sqrt(800) = 0.035`, half the 0.07 band. So the arm-pooled predictive rule cannot size the
+family, and the plan uses the fallback of `guide/studies.md` (Sizing; review 3.1, finding 12). Each
+arm is sized at target, where it passes with probability `2 Phi(0.07 sqrt(2R) - 2.576) - 1`, and
+the family product must be at least 0.95. At R = 2,800 an arm passes with 0.9922 and the eight with
+0.940. At R = 3,200 an arm passes with 0.9975 and the eight with 0.980. Every arm runs at 3,200. The
+design test implements the fallback: it extends the pilot of any arm whose plug-in pass probability,
+at the pilot's SE ratio and coverage, is below 0.90, by 400 draws at a time, and diagnoses a
+confirmed departure before the declaration. The classifier arms are the likely ones to need an
+extension, since their IC gap is 0.055 on T. Coverage at R = 3,200 has SD 0.0039.
 
 The `cluster_warning` clauses are binomial in the draws. At the probe's rates (Jeffreys posterior,
 as Table 5b), at least 26 of 30 C draws warn with probability 0.977, and at most 6 of 220 G and T
 draws warn with 0.961. The disabled-gap control finds no cluster, so it fails the C clause with
-probability 1.
+probability 1. The eager control warned on 21 of the 80 probe draws of G and T
+(`clusters2.json`), so it passes the G and T clause with probability 4e-9; the design test checks
+this from the pilot's doses.
 
 The controls fail with high probability. The shrunken-SE control fails with probability 1 to
-machine precision. The DR controls read coverage of 0.41 and 0.54 (biases 2.18 and 1.85 SE), and
-about 0.44 for the pre-fix remainder. Against 0.92 at R = 1,000 (coverage SD 0.016) the power is
+machine precision. The density DR controls read coverage of 0.41 and 0.54 (biases 2.18 and 1.85
+SE), and about 0.44 for the pre-fix remainder. Against 0.92 at R = 1,000 (coverage SD 0.016) the power is
 above 0.999. The design test computes each from the exact law, with the TMLE-limit bias.
 
 For `ic_gap`, the pilot (80 and 30 draws per law on the `diagnostic` stream) fixes the pass
@@ -1476,20 +1644,23 @@ blocks the declaration.
   25 s and 1,200 s;
 - logistic learners: under 1 s at 2,000 and 30 to 80 s at 20,000;
 - default stacked density: 822 to 2,521 s at 2,000 (one fit per law, `sl2k.jsonl`);
-- classifier: 65 to 70 s at 2,000 with the default stack and 90 to 110 s with the steps; at 8,000
-  242 s on G with the default stack and 429 s on T with the steps (one fit each, `clf8k.jsonl`); at
-  20,000 591 to 646 s with the default stack (4 fits) and 1,098 to 1,114 s with the steps (5 fits,
-  contended). The gated classifier cells are budgeted at 70 s (G, S) and 100 s (T) at 2,000, and at
-  242 s (G) and 429 s (T) at 8,000.
+- classifier: 65 to 70 s at 2,000 with the default stack; with the steps, means of 90.3 s on G,
+  79.4 s on S and 107 s on T (`clf_other2k.jsonl`, `clf_T2k.jsonl`); at 20,000 591 to 646 s with
+  the default stack (4 fits) and 1,098 to 1,114 s with the steps (5 fits, contended). The gated and
+  DR classifier cells run with the steps and are budgeted at those means (review 3.1, finding 6);
+- longitudinal default route: one cross-fitted fit at 2,000 without the steps took 125.6 s for
+  `LTMLE` and 240.2 s for `SDR` (`ltime.py`, `ltime.txt`). Scaled by the steps' factor on T at 2,000 (1.65), they
+  are budgeted at 207 s and 396 s.
 
 | part | CPU-h |
 | --- | --- |
 | primaries, 6 laws x 1,000 | 1.7 |
 | calibration, 6 laws x 3,200, and 3 controls x 1,000 | 6.2 |
 | double robustness, 2 laws x 3,200 at 8,000, and 3 controls x 1,000 | 7.8 |
-| classifier calibration, 3,200 x (70 + 70 + 100) s, and the shrunken-SE control on G, 1,000 x 70 s | 232.8 |
-| classifier double robustness at 8,000: 3,200 x (242 + 429) s, and the both-wrong control, 1,000 x 242 s | 663.6 |
-| classifier pilots, 400 x (70 + 70 + 100) s and 400 x (242 + 429) s | 101.3 |
+| classifier calibration, 3,200 x (90.3 + 79.4 + 107) s, and the shrunken-SE control on G, 1,000 x 90.3 s | 271.0 |
+| classifier calibration pilots, 400 x (90.3 + 79.4 + 107) s, and one 400-draw extension per arm in reserve | 61.5 |
+| reported classifier DR at 2,000: 400 x (90.3 + 107) s, and the both-wrong contrast, 400 x 90.3 s | 32.0 |
+| reported longitudinal default route: 400 x (207 + 396) s | 67.0 |
 | `cluster_warning`, reads the `ic_gap` doses | 0 |
 | `ic_gap`, oracle, 6 laws x (80 + 30), and its controls | 0.8 |
 | reported boosting cells (2,000: 6 laws x 20 x (25 + 15) s; 20,000: 4 laws x 10 x (1,200 + 310) s) | 18.1 |
@@ -1498,8 +1669,8 @@ blocks the declaration.
 | reported classifier cells (2,000: 4 laws x 20 x (68 + 100) s, and Gcap and Bp2, 2 x 20 x (80 + 105) s; 20,000: 4 laws x 10 x 610 s, and the steps on T and G, 2 x 10 x 1,100 s) | 18.7 |
 | reported learned cells on B and U | 0.3 |
 | calibration pilots, 3 arms x 400 x 1 s and 2 arms x 400 x 3 s | 1.0 |
-| total | 1,060.5 |
-| with a 25% margin | **1,326** |
+| total | 494.3 |
+| with a 25% margin | **618** |
 
 Against rev 2's 73.6 with margin: the stacked density falls from a guessed 20 to a measured 7.2, and
 laws B and U, the classifier's step cells and the boosting cells on the new laws add about 14. Rev
@@ -1507,19 +1678,19 @@ laws B and U, the classifier's step cells and the boosting cells on the new laws
 nit 2), from rev 3's 59.2 (74.0 with margin). The misfit signature reads cached fits and costs
 seconds.
 
-The default flip (3.7) adds the gated classifier cells, 997.7 CPU-h with their controls and pilots, and the move
-of every arm to R = 3,200 adds 1.3. The classifier DR cells at 8,000 dominate, at 664 CPU-h: one
-classifier fit there costs 242 to 429 s against 3 s for the oracle density. At 2,000 they would
-cost about 150 CPU-h. The plan keeps 8,000 because the density DR cells run there, so the two
-routes are read at the same size, and because T's classifier error falls slowly with n (Table 3b),
-which a 2,000 cell would read at a larger remainder. The 8,000 times come from one fit per law and
-are re-timed on the pilot before the declaration; the design test rebudgets from the pilot's
-times.
+The default flip (3.7) adds 431.5 CPU-h: the gated classifier calibration with its control,
+pilots and reserve, the reported classifier DR cells at 2,000 and the reported longitudinal cells.
+The move of every arm to R = 3,200 adds 1.3. Rev 3.1's 1,060.5 (1,326 with margin) falls to 494.3
+(618 with margin), because the DR arms at 8,000 (663.6) and their pilots are gone (review 3.1,
+finding 1). The 8,000 classifier probe times (G 242 s without steps, T 429 s with them;
+`clf8k.jsonl`) are no longer used. The design test rebudgets from the pilot's times.
 
 ### 5.2 Validation grid and evidence
 
-New validation-grid rows cover the point-MTP density route on laws G, T, C, B and U. A new evidence
-page, `docs/technical-reference/method-evidence/mtp-density-tails.md`, gives the laws, cells,
+New validation-grid rows cover the point-MTP density route on laws G, T, C, B and U, and the point
+classifier route as the default (calibration on G, T and S, and the cluster warning). The classifier
+DR cells and the longitudinal default-route cells are reported rows, and the grid says so: the
+longitudinal default has no gated row of its own (8, item 6). A new evidence page, `docs/technical-reference/method-evidence/mtp-density-tails.md`, gives the laws, cells,
 controls and verdicts, the theorem coverage of 2.1, the conditional rate statement of 2.6, and the
 reported learned-hazard and classifier cells with their declared readings.
 
@@ -1560,26 +1731,37 @@ The budgets below are the studies' own pre-fix figures. The measured cost factor
   fits cost 90 to 110 s with the steps against 65 to 70 s without at 2,000 (`clf_T2k.jsonl`,
   `clf_other2k.jsonl`), and 70 to 124 s with the steps against 69 to 89 s without on Gcap and Bp2 (`clf4.jsonl`, `clf4b.jsonl`).
 
-**The default flip (PR 5).** PR 5 changes the route of every fit that sets no `ratio=` and
-evaluates policies on a continuous or vector dose. One rule decides each moved cell: it keeps the
-density route only where its design is that route, and then pins `ratio="density"`; every other
-cell moves to the classifier on purpose and its row says so. The pinned cells move only through PR
-1: oracle-hazard and exact-law cells, the density rows of each study (`G10.*`, `T33.density`,
-`G40`, `G61.density`, the Fix-5 law-B density cells), `support_cases.py`'s T21 and T22 cases
-(`density_bins=5`), and `ovb_limit_coverage`'s O5 shift on four declared dose atoms
-(`ovb_limit_coverage.py:297-302`). That last study does not move under PR 1, but under PR 5 its
-unpinned fit would resolve to the classifier, so it gains the pin. Fits on a declared mechanism
-(`canonical_point_survival_policies.py:251`, `KnownPointMechanism`) resolve to the density route
-without a pin. A pin leaves the study's results unchanged and is declared in
-`tests/canonical/provenance-revisions.md`; the implementation review lists every pinned and every
-moved cell.
+**The default flip (PR 5): which cells move route** (review 3.1, finding 4). PR 5 changes the route
+of a fit that sets no `ratio=`, passes no `density_bins`, uses no `bin_design` learner, and
+evaluates policies on a continuous or vector dose (3.7). An audit of the regenerated studies at
+`0ffb28e5` finds no registered cell in that position:
 
-The flip moves cost both ways. On the default library the classifier stack costs 65 to 110 s at
-2,000, against 822 to 2,521 s for the stacked density (5.1), so a cell on the default library gets
-about 7 to 39 times cheaper. A cell that passes its own learner keeps it, now fitted as the
-classifier on the stacked rows (`_nuisance.py`: the classifier is `treatment_learner`). That cost is
-not measured, and at 20,000 the default stack costs 591 to 1,114 s. No figure in the table below
-therefore changes by a known factor. The flip's new gated cells are counted in 5.1, not here.
+- `longitudinal-mtp`, `policy-point-mtp`, `mtp-boundaries`, `mtp-tuning` and `vector-mtp`: each
+  study's fit helper defaults to `ratio="density"` and passes it (`canonical_longitudinal_mtp.py:391`,
+  `canonical_policy_point_mtp.py:418`, `canonical_mtp_boundaries.py:307`,
+  `canonical_mtp_tuning.py:237`, `canonical_vector_mtp.py:572, 607`). Their classifier cells set
+  `ratio="classifier"` (`longitudinal_mtp_properties.py:234`, `policy_point_mtp_properties.py:518`,
+  `mtp_boundaries_properties.py:313`, `mtp_tuning_properties.py:136`, `canonical_vector_mtp.py:658`);
+- `mtp-pricing` defaults to `ratio="classifier"` (`canonical_mtp_pricing.py:274`), and
+  `refuter_calibration_band` and `hazard-mtp` set the route per cell (#646
+  `canonical_hazard_mtp.py:98-100`);
+- `shift-policies` (`canonical_shift_policies.py:221`, `shift_policy_properties.py:109`), the MTP
+  scenarios of `longitudinal-sdr` (`canonical_longitudinal_sdr.py:460`, and the `mtp_fit` of
+  `longitudinal_sdr_properties.py`), `support_cases.py`'s T21 and T22, and `ovb_limit_coverage`'s
+  O5 (`ovb_limit_coverage.py:301`) pass `density_bins`, so they resolve to the density route;
+- dose-response, the continuous MSM and fits on a declared mechanism
+  (`canonical_point_survival_policies.py:251`) resolve to the density route by rule;
+- Fix-5's `mtp-policy-variance` and X77's `mtp-pricing-censored` are not on `0ffb28e5`; their plans
+  name each cell's route.
+
+So no regenerated cell changes estimator route, none needs a re-sizing pilot or a design review for
+a new route, and no pin is needed for the studies' results. The guard against an audit miss is
+mechanical: the resolved route and its reason are recorded on every result (3.7), and PR 5 adds to
+each regenerated study's design test an assertion that each cell's recorded route is the route its
+row names. A cell that would move fails that assertion before PR 3 queues the study; it then gets
+`ratio=` pinned, or a pilot and a design-review line for the classifier route, decided in PR 5's
+review. The longitudinal default route therefore draws no evidence from the regenerations. Its
+evidence is new: 5.1's reported `LTMLE` and `SDR` cells and W11d.
 
 Each study is re-timed under PR 1, PR 4 for its classifier cells and PR 5 for its moved route
 before it is queued, and the queue entry carries the re-measured figure. That re-timing is the
@@ -1599,8 +1781,8 @@ budget.
 | `longitudinal-sdr` | continuous SDR scenarios | 5 | rev 1 timing |
 | `shift-policies` | `T21`, RM18 comparator row | 4 | rev 1 timing |
 | `stratified-incremental-msm` | continuous MSM dose cells | 1.5 | rev 1 timing |
-| `refuter_calibration_band` | does not move. Its cells fit `ratio="classifier"` with its own `QuadraticLogistic`, which already adds the policy's knees on the declared band (`refuter_calibration_band.py:483-534, 560, 573`) and sets `policy_steps = "omit"` in PR 4 (3.6). W11c checks the design is unchanged; if a later choice gives it the package's columns, it is re-timed then | 0 | |
-| `mtp-pricing-censored` (X77, declaring now; law P with a censoring draw after each price node, cross-fitted LTMLE and SDR, `tau = 3`, n = 2,000) | its classifier cells use the screened `QuadraticLogistic`, which opts out of the steps, beside a logistic censoring learner, and they set `ratio="classifier"`, so neither PR 1 nor PR 4 nor PR 5 moves them. One draw per classifier cell is refitted after PR 4 and must match the registered estimates to 1e-12; only a mismatch queues the study, at its own figure | at most 10, only on a mismatch | X77's declared 5 to 10 CPU-h |
+| `refuter_calibration_band` | does not move. It is the one registered study the band-rank placebo feeds (3.7). Its cells fit `ratio="classifier"` with its own `QuadraticLogistic`, which already adds the policy's knees on the declared band (`refuter_calibration_band.py:483-534, 560, 573`) and sets `policy_steps = "omit"` in PR 4 (3.6). W11c checks the design is unchanged; if a later choice gives it the package's columns, it is re-timed then | 0 | |
+| `mtp-pricing-censored` (X77, declaring now; law P with a censoring draw after each price node, cross-fitted LTMLE and SDR, `tau = 3`, n = 2,000) | as the coordinator describes it, its classifier cells use the screened `QuadraticLogistic`, which opts out of the steps, beside a logistic censoring learner, and set `ratio="classifier"`, so neither PR 1 nor PR 4 nor PR 5 moves them. X77's study is not on a branch Fix-9 can read, so that is not confirmed, and a density-route or default-route cell would move (review 3.1, nit 2). One draw of **every** cell is therefore refitted after PR 1, PR 4 and PR 5 and must match the registered estimates to 1e-12, and the design-test route assertion of 5.3 applies; only a mismatch queues the study, at its own figure | at most 10, only on a mismatch | X77's declared 5 to 10 CPU-h |
 | RM18 comparator density diagnostic | committed rows (`test_rm18_comparator_density_diagnostic.py`) | 4 | its README |
 | `hazard-mtp` (X70 part (c), cleverly-tmle #646; support rows `G61`) | through PR 1, the density cells: `G61.density` on the truncated dose (`gaussian_density`, gated) and the reported `untruncated_density` rows (800 replicates). Through PR 4, the classifier cells (`gaussian_classifier`, `gaussian_crossfit`) on a one-column dose. The hazard path reads both routes' ratios from `sequential.py`'s `RegimenFit`. The declared run regenerates the whole study (`regenerate.py` takes only `--jobs` and `--fresh`) | at most 42.9 | #646 `run.log`: 9,655 s wall on 16 cores |
 
@@ -1688,8 +1870,11 @@ because the JASA main text was not read (review 2, finding 10).
   columns of PR 4, their position `[A, atoms, steps, H]`, the `policy_steps = "omit"` attribute for
   a learner that reads the design by position or builds its own breaks, and that vector treatments
   do not get them.
-- The new `mtp-density-tails` evidence page reads the gated classifier cells as the default route's
-  evidence, and the validation grid gains their rows.
+- The new `mtp-density-tails` evidence page reads the gated classifier calibration cells as the
+  point default's evidence and the reported `LTMLE` and `SDR` cells as the longitudinal default's,
+  and the validation grid gains their rows. `point-treatment-tmle.md` and `longitudinal-tmle.md`
+  say that, with a wrong outcome model, a learned ratio on either route claims consistency and not
+  calibrated intervals (2.2), and cite the reported classifier DR cells.
 - Method-evidence pages after each regeneration: `point-modified-treatment-policies`,
   `longitudinal-modified-treatment-policies`, `continuous-modified-treatment-policies`,
   `vector-modified-treatment-policies`, `mtp-boundaries`, `mtp-pricing`, `mtp-tuning`,
@@ -1713,13 +1898,15 @@ because the JASA main text was not read (review 2, finding 10).
 3. **PR 5, the default flip** (3.7, W13, W14). It depends on PR 4, because the default route must
    carry the per-row steps before it becomes the default, and on PR 1, because the cluster warning
    reuses PR 1's gap rule as the public `isolated_dose_clusters`. It carries the resolved default
-   `ratio=None`, the warning, the `ratio="density"` pins in the tests that need the density route
-   (pre-approved, 3.5), and the default's docs and release note. The flip is its own PR, not part of
+   `ratio=None` across every public signature and check of 3.7, the warning, the `ratio="density"`
+   pins in the tests that need the density route (pre-approved, 3.5), the route assertion in each
+   regenerated study's design test (5.3), and the default's docs and release note. The flip is its own PR, not part of
    PR 4, for two reasons. PR 4 is a route change that every explicit `ratio="classifier"` user gets
    whatever the default, and it can land before PR 1. PR 5 changes about 78 test files and the public
    default, and needs PR 1's gap helper.
 4. **PR 2, the new study** `mtp-density-tails` (5.1), declared once, after PR 5: its gated
-   classifier cells are the default route's evidence and its C warning cell reads PR 5's warning.
+   classifier calibration cells are the point default's evidence, its reported `LTMLE` and `SDR`
+   cells the longitudinal default's, and its warning cell reads PR 5's warning.
    Its density cells can be piloted after PR 1 and its classifier pilots after PR 4.
 5. **Fix-5** runs `mtp-policy-variance` now on the shipped code. There is no order dependency. Its
    law-B density-route cells join Fix-9's regeneration list (5.3); its learned-classifier cells use
@@ -1807,3 +1994,17 @@ No step waits on a separate approval. Eric has pre-approved the shared-test and 
 4. **`oracle_bins` studies.** Keep `bin_edges(a, oracle_bins(n))`. The core keeps its `K` bins and
    `n/K` rows each (2.5), and the refinement adds outer pieces only where the floor allows.
 5. **Order with Fix-5.** Settled: no dependency (7.5).
+6. **Evidence for the longitudinal default, for Eric** (review 3.1, finding 4). The point default
+   gets gated calibration cells (5.1). The longitudinal default (`LTMLE`, `SDR`, the sequential and
+   hazard fits with a continuous node) gets reported `LTMLE` and `SDR` cells at 400 draws and the
+   column witness W11d, and no regenerated cell moves to it (5.3). Gating those two cells at
+   R = 3,200 would cost about 184 CPU-h for `LTMLE` and 352 for `SDR` (one unstepped fit each,
+   scaled by the steps' factor), plus pilots. The plan recommends reported now. The classifier
+   route at a longitudinal node is already gated with a learned classifier: mtp-pricing's pooled
+   arms `crossfit_ltmle_learned_classifier_tau3` and `crossfit_sdr_learned_classifier_tau3`, with
+   pilot SE ratios 0.984 and 1.003 (`mtp_pricing_properties.py:155-157`). The default differs from
+   those cells in its learner (the default stack with the steps against the screened
+   `QuadraticLogistic`). If a reported cell reads outside its declared reading, it is a defect
+   suspect (5.1), and a gated cell follows in the same row. Eric should also know that, with a wrong
+   outcome model, a learned ratio on either route claims consistency and not calibrated intervals
+   (2.2). The docs say so.
