@@ -2,4 +2,4 @@
 
 One dated entry per step, newest last.
 
-- 2026-11-14: row opened to hold the first reading (`sources.md`); no thread has claimed the row.
+- 2026-11-14: row opened and claimed (cloud thread hutgbn); Hahn (1998) reading requested.
