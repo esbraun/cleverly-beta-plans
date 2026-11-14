@@ -272,3 +272,108 @@ docstring (0.018) and the page say 0.018.
    pilot or reporting label.
 2. Then run the pilots one label at a time, and fix findings 5 to 8 and the nits before the
    declaration commit.
+
+## Re-review (8b05c2e)
+
+Reviewed 2026-11-13 against `x70-part-a` 8b05c2e and the implementer notes. On the branch's
+sources the design test passes: 33 passed, 22 skipped because no pilot label is committed, in
+21 s. I re-ran the held-cell smoke (`held3.py` in the scratchpad). On draws of 120 to 150 rows of
+`four` and `base`, every calibration key raised `HeldCellError`, which `recordable()` accepts,
+before any row was built. This holds with `simultaneous=True`, so the joint-band `AssertionError`
+is gone.
+
+**Verdict: run pilots.** Every finding is fixed or answered. The three items below are small:
+R1 should be fixed before the pilot readings are used to set counts, and R2 and R3 can go into
+the declaration commit.
+
+| finding | status |
+| --- | --- |
+| 1 held cells | Fixed. `refuse_held_cells` runs inside `fit_recorded` on every path (primary, property, pilot). It checks every reported estimate for status `influence_curve` and raises `HeldCellError(DataError)`. The pilot writes `held=1`, and `_kept` drops held draws and bounds them at floor(0.01 R). `five` is now `four` (held per fit < 1e-8 at n = 2,000). The ladder's low rung is 1,600 (9.8e-4 per fit). `TestTheHeldCells` sums the expected held fits over every fit set, primary scenario and pilot label at its own n: 6.65 in total, all on `base`, with a union of allowance tails of 0.003. The five-to-four change departs from the plan's "five-node variant" and needs a plan rev note |
+| 2 one-step | Fixed. A reported `one_step_walk` family on `onestep` ({always, never, policy}, 200 draws, paired with the per-horizon fit of the same draw). The slowness explanation is corrected (the policy, not the rule), the Limitations row is rewritten, and the notes raise a fix-row candidate. When the study is registered, the grid and support rows must scope the gated regimen claim to `targeting="iterative"` |
+| 3 weak DR cells | Fixed. The low-gap cells are relabelled consistency checks in the code, the page and the red-cell readings. A gated `four_contrast__node_hazard` witness (+2.20 SE) is sized by rev 2.7's rule from `wrong_learner_node` |
+| 4 joint band | Fixed in structure: the calibration pilots fit with `simultaneous=True` and record `joint_band` and `joint_pointwise`, and readings for `simultaneous_coverage` and `power` are added. The pilot test is weak (R1) |
+| 5 fits-differ | Fixed: saturated cell-mean regressions, and the claim now reads "asymptotically efficient", with sparse cells named |
+| 6 limitations | Fixed: rows for one cause, one fold, no weights or clusters, more than two levels, and the single node-only witness |
+| 7 convergence | Fixed: pilot rows carry `converged`, `n_iter` and `seconds`, the `both_wrong_base` smoke is added, and `test_the_wrong_learner_fits_converge` gates every wrong-learner label at 1% |
+| 8 default bound | Fixed: `smallest_cumulative` column and `test_the_default_bound_reading` |
+| 9, 10 | Fixed. Necessity reads the `base` `mechanism_correct` fits, at their count, which is at least the contrast's need. Power reads the calibration fits. The bound comment is corrected |
+
+### (i) Can dropping held draws bias calibration?
+
+Not materially, and the drop is bounded and reported.
+
+- **Bias bound.** Let A be the event that a draw holds a cell, so P(A) ≈ 1.5e-4 per `base` fit at
+  n = 2,000 and < 1e-8 on `four`. For any statistic Z, |E[Z | not A] − E[Z]| =
+  P(A) |E[Z | A] − E[Z]| / (1 − P(A)). By Cauchy–Schwarz this is at most
+  sqrt(P(A)/(1 − P(A))) · sd(Z), about 0.012 SD on `base`. The margin is 0.25 SD. For a 0/1
+  statistic such as `covered`, the shift is at most P(A), about 1.5e-4, against a coverage band
+  of [0.92, 0.98].
+- **The accounting covers what remains.** The harness's failure accounting judges each realised
+  loss at the worst case of each clause (support fills for coverage, range fills for the bias
+  and the SE ratio). A conditional bias of this size could not turn a cell green.
+- **Bounded.** Every cell is capped at floor(0.01 R) losses. The design test sets each fit set's
+  expected count against that cap.
+- **Reported.** Each loss is written to `failures.csv` or `property-failures.csv` with its
+  `HeldCellError` message, and stamped in `failed_replicates`. The red-cell readings name the
+  route and require the held count beside any cell past its bound.
+
+Nit: `PROPERTY_WITNESS` is the shared sample witness. A held-cell witness, such as the smallest
+at-risk or event count over the prefix cells of the draw, would make each loss's
+informativeness explicit. Optional.
+
+### (ii) The 20-draw `both_wrong_base` smoke with an allowance of 0
+
+The risk is real but small. With 20 draws at 1.5e-4 per fit, P(a held draw) is 0.003. If one
+occurs, `_kept` fails the assert, and `test_the_wrong_learner_fits_converge` stops the
+declaration on a draw that says nothing about convergence. A held cell depends on the draw, not
+on the configuration being smoked.
+
+**R2 (nit, recommended).** In `_kept`, give labels under 100 draws an allowance of
+max(1, floor(0.01 R)). A simpler option drops held draws on a smoke label without an assert and
+prints their count. Keep the strict allowance on the labels that size cells. The union bound in
+`TestTheHeldCells` then falls to about 1e-4, and nothing a sizing rule reads changes.
+
+### (iii) Is the pilot ready for a runner?
+
+Yes.
+
+- **Labels (11).** Run with `python -m tests.studies.hazard_multinode_pilot --jobs N --labels
+  <label>`, one label per run, and commit `tests/canonical/hazard_multinode/pilot.csv.gz` after
+  each.
+  - `calibration_base`, `calibration_four`, `calibration_msm`: 8,000 draws each, about 9.8 core-h
+    together.
+  - `wrong_learner_base`, `wrong_learner_four`, `wrong_learner_msm` and `wrong_learner_node`: 800
+    draws each.
+  - `both_wrong_base`: 20 draws.
+  - `fits_differ_base`, `fits_differ_four` and `fits_differ_mechanism_correct`: 200 draws each.
+
+  The total is about 11.8 core-h. A label rerun replaces its own rows. A capped smoke (`--draws`)
+  must write to `--output`. The runner commits only the CSV and records each label's wall time.
+- **What the row thread sets afterwards** (not the runner), each from the design test reading
+  that stops skipping:
+  - `CALIBRATION_REPLICATES`, from `replicates_from_pilot` at the kept draws.
+  - `PRIMARY_REPLICATES`, from `primary_replicates`.
+  - `MECHANISM_REPLICATES` for `base`, `four` and `msm`, and `NODE_REPLICATES`, by rev 2.7's rule.
+    The necessity count follows `base`. A need above 4,000 stops the declaration.
+- **Page values the row thread fills in:** the joint-band and pointwise coverage, the
+  default-bound shares, the fits-differ ratios and decreasing share, and each label's
+  convergence, `n_iter` and seconds. After that, the declaration commit, in which the design
+  test skips nothing, and then the run.
+- **R3 (nit).** `test_the_calibration_replicates_at_a_calibrated_pilot` skips as soon as any one
+  calibration label is committed. Until all three are committed, nothing checks the calibration
+  count. That is harmless while counts are set only after all three, but say so in the runner
+  brief.
+
+### R1: the joint-band pilot test does not size the gated cell (should-fix before setting counts)
+
+`test_the_joint_band_pilot_meets_the_band` only asks that the pilot's 99% interval overlap
+[0.92, 0.98]. Suppose the pilot reads joint coverage 0.915 over 8,000 draws. Its interval
+[0.907, 0.923] overlaps the band, so the test passes. The declared cell at 4,000 replicates
+would then fail with probability above 0.9, and the red-cell reading calls that a defect
+suspect. The exact-law moments make this a plausible reading, because always@3 has Kish 22.6.
+
+Use the calibration rule's own shape instead. At the pilot's p̂ minus one SE (and plus one SE for
+the upper edge), compute the probability that the 99% Clopper–Pearson interval at
+`CALIBRATION_REPLICATES` lies inside [0.92, 0.98], and require at least 0.90. Fix this rule
+before the pilot is read, and state it in the runner brief. If the rule fails, the declaration
+stops for a diagnosis; the band is not widened.
