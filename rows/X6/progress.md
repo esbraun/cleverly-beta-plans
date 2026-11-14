@@ -43,3 +43,10 @@ One dated entry per step, newest last.
   per rule. N4: PR A stores the PV covariance and applies S to contrast/ratio/rmtl/rmst. V6 sharded by
   memory; about 175 CPU-h with margin.
 - 2026-11-14: PR C implemented and reviewed (impl-review-c.md: fixed, re-reviewed); study continuous-survival-functionals declared at cleverly-tmle bd03c0eb after design review (design-review-c.md: D1 pilot sizing, D2, D5 fixed). Pilot brief pilot-runner-brief-c.md. Plan rev 4 (N5) in progress.
+- 2026-11-14 00:30: plan rev 4 written (planner thread) after review 3 (N5). The 1,637 B1 fits,
+  regenerated with per-draw IC and PV (`exploratory/r4_draws.py`, `r4_read.out`), show that S beats a
+  width-matched IC by at most 0.010 of coverage at any first-quartile target (treated cause 2: S
+  0.927, IC x 1.081 0.917, IC 0.898). PV beats its control by 0.020, but its level is biased low and
+  it loses S >= IC. A skewness shift gains nothing. Decision: the default stays the IC; part (a1)
+  ships the diagnosis and the floors; the correction stays open as X6 (a2), with (d)'s BCa reading
+  as its next evidence.
