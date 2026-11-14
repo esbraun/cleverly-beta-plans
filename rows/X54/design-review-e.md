@@ -221,3 +221,237 @@ users still learn which configurations are safe. Weigh this after B1.
 | coverage floor has no perturbation binding | m1 |
 | the two must-fail controls give the same estimate | M1 |
 | `dependence:t` removed from the sweep exemptions | no finding |
+
+## Confirmation (post-pilot, 58084fdc)
+
+Verdict: **fix then run.** The four design changes stand on the pilot, but the red readings they
+rest on are not coded, the shared reading is worded as non-inferiority rather than sharing, the
+change-3 wording is not implemented, and the predicted red set misses three rows. Every fix is
+code or declaration text. No new pilot draws, no new seed and no change to any count follow.
+
+Severity counts: 5 blocking, 6 minor.
+
+Checks run: `tests/unit/test_few_cluster_adaptive_design.py` at 58084fdc, 47 passed. Independent
+scratch recomputation from `pilot.csv.gz` (a beta-binomial pmf written from `gammaln`/`betaln`
+rather than `scipy.stats.betabinom`, a 200,000-draw Monte Carlo of the Jeffreys predictive, and a
+400,000-draw simulation of the primary's SE-ratio and bias legs).
+
+### Verified, no finding
+
+- **Pilot.** 25,600 rows, 64 cells of 400, no lost fit, no withheld interval. Thresholds against
+  dd8ed2c7: `VARIANCE_RATIO_FLOOR` 0.93², `SHOWN_COVERAGE_FLOOR` 0.92, `NONINFERIORITY_MARGIN`
+  -0.02, `MUST_FAIL_CEILING` 0.90 and `Margins()` are unchanged. The only threshold the commit
+  touches is `FAILURE_BOUND`, and it moves from 0.05 to 0.01, which is stricter. No floor or
+  threshold was lowered.
+- **Failure bound.** `STUDY.failure_bound == {"cleverly": 0.01}` and `properties.FAILURE_BOUND
+  == 0.01`. That is the bound of 172 registered studies. The design test asserts both. With 0 of
+  15,200 fits lost, the chance of more than 40 losses in a 4,000-draw cell is negligible.
+- **Beta-binomial predictive.** `_predictive` is the exact Jeffreys predictive
+  BetaBinom(R, h + 0.5, n - h + 0.5). `lower_end_pass` sums it over the k whose exact 99% CP lower
+  end clears the floor, and `upper_end_fails` sums it over the k whose upper end is under the
+  ceiling. My independent pmf agrees, and so does the Monte Carlo (G1 of the primary at 1,200:
+  exact 0.9595, MC 0.9591).
+- **Primary 1,200.** It is a one-row family with three legs: coverage lower end at least 0.90,
+  bias within 0.25 SD, and SE ratio inside (0.80, 1.20). I recomputed it from
+  `tmle_stacked__equal10__j20` (coverage 0.9475, SE ratio 0.990, bias +0.009 SD). Family-wise
+  pass is 0.9335 at 1,000 (G1 0.940), 0.9556 at 1,200 (G1 0.960, SE 0.999, bias 0.997) and 0.975
+  at 1,600. So 1,200 is the smallest multiple of 400, at least 1,000, that reaches 0.95, as
+  `primary_replicates` says. G1 binds, and the SE and bias legs are near 1.
+- **Predicted reds follow from the pilot.** Predictive pass with the declared product: 0.171,
+  0.123 and 0.239 for the three named rows, and 0.756 or more for every other positive. Plug-in:
+  0.022, 0.005 and 0.313, and every other positive at or above 0.90. Both rules name the same
+  three rows. With the dependence-correct joint (m1), the three read 0.234, 0.177 and 0.269, so
+  the set does not change.
+- **Paired readings.** Discordant draws against the stacked GLM arm are 3 to 11 of 400. The exact
+  99% intervals for the paired difference are: L1 j10 (-0.018, +0.021), L2 j10 (-0.021, +0.013),
+  L2 j40 (-0.011, +0.026). Each holds 0. At 4,000 draws the half-width is about 0.007, as the
+  note states.
+- **Budget.** At pilot CPU times the property cells take 269.3 CPU-h (stacked 185.8, in sample
+  39.0, L3 40.2, rest 4.4) and the primary 8.9, so 278.2 in total. The note's 279 is that figure
+  plus the bootstraps.
+- **Gates read by code.** G1, G2, the variance-ratio, shown-coverage and L1 non-inferiority
+  clauses, both IID clauses, must-fail and `caveat_removed` are read in `adaptive_verdicts` and
+  `PROPERTY_RULES`, with fill candidates. The 4,800 raise, the primary count, the predicted reds,
+  control power and `INTERIM_DRAWS is None` are asserted in the design test. The exception is
+  the red reading itself (B2).
+
+### Rulings on the four changes
+
+1. **Budget 279 against 270 CPU-h: confirmed.** The recomputation gives 278.2. The 3% overrun is
+   all in the stacked cells, and those are the study's purpose. The pilot ran on a shared 4-core
+   machine, so the queue's smoke re-measures. See m2 for the runner cap.
+2. **M3 endpoint, "shared, no shortfall" at 40: confirmed in principle, conditional on B1, B2
+   and B5.** On merit, the library route (`T10.unweighted`, `below=None`) would make every
+   adaptive clustered stacked fit experimental at every count of 40 or more. A red on one law at
+   one count, which the parametric arm on the same draws also shows, does not warrant that, and
+   L1 at 40 reads 0.948. The pilot also points to the draw set or the law: L2 j20 reads 0.958 and
+   all three arms on L2 j40 read 0.917 to 0.930. This is also why the asymmetry with change 3 is
+   acceptable. The j10 shortfall is scoped to 10 to 19 clusters, which matches what was
+   measured, while the j40 route has no upper scope. Record that reason in `regenerate.py`. As
+   coded and worded today, the rule fails in the ways B1, B2 and B5 describe.
+3. **j10 shortfall worded as a deficit shared with the parametric baseline: confirmed, not
+   implemented (B3).** Keeping the shortfall under either reading follows plan 5.8 row 1. The
+   default library has no passing measurement at 10 to 19 clusters whatever the cause. The
+   wording must not say the learners fail when the paired GLM arm covers the same. The comparator
+   must be named exactly: a GLM fit with an estimated propensity on the same draws, not the
+   committed exact-propensity baseline, which reads 0.935 at 4,000 draws and would pass the 0.92
+   floor.
+4. **No 800-draw extension of L2 j40: confirmed.** The guide's extension rule exists to confirm
+   a departure and diagnose it before declaring. Here every outcome of the extension maps to a
+   route already declared. The library-versus-GLM question is already resolved to within ±0.02
+   at 400 draws (11 discordant draws). A confirmed absolute deficit shared with the GLM arm would
+   be read by the declared shared route, and the 4,000-draw run supplies the 3,000 disjoint draws
+   the guide asks for before an under-coverage is narrated. The j10 cells (plug-in 0.022 and
+   0.005) are under the same rule for the same reason, and the declaration does not say so (m3).
+
+### Blocking findings
+
+**B1. The shared reading tests non-inferiority, not sharing.**
+`tests/canonical/few_cluster_adaptive_learners/regenerate.py:137-151`,
+`tests/studies/few_cluster_adaptive_learners.py:557-562`, `docs/roadmap.md:555`.
+
+"Shared" is declared whenever the paired difference's exact 99% lower end is above -0.02. With
+about 110 discordant draws at 4,000, that holds for any point difference above about -0.013.
+Take a stacked row at shown coverage 0.928 (lower end about 0.917, red) whose GLM arm reads 0.938
+(lower end about 0.928, passes). The paired difference is -0.010, the lower end about -0.017, and
+the row reads "deficit shared with the parametric baseline" while the baseline passes the clause.
+The rule also reads coverage alone. A row red only on the variance-ratio clause (L2 j40 has
+predictive pass 0.58 on it) would read "shared" with no look at the GLM arm's variance ratio.
+
+Fix: the shared reading requires both of the following, and every other no-defect red reads
+`default-library limit`:
+- the paired lower end is above -0.02;
+- for each clause the default row fails, the GLM arm on the same draws also fails that clause
+  under the same interval rule (shown-coverage lower end below 0.92, variance-ratio lower end
+  below 0.865, G1 lower end below 0.90).
+
+State the rule in `regenerate.py`, the `SHARED_READING` comment and the roadmap acceptance text.
+
+**B2. The red reading is declared but not coded.** `few_cluster_adaptive_learners.py:561-562`,
+`few_cluster_adaptive_properties.py:785-806`.
+
+`SHARED_READING` and `LIBRARY_READING` are referenced nowhere (grep finds only their
+definitions), and `caveat_outcomes` returns clause booleans but no reading. The reading changes
+the route at 40 clusters (no shortfall against `T10.unweighted` at every count), so as it stands
+it would be chosen by eye after the run. That breaks `guide/studies.md` ("Declared ... gates must
+be read by code"), and the brief asks for readings that are coded before the run.
+
+Fix: add `red_reading(summary, cell) -> str | None` to the properties module. It returns `None`
+for a passing row and otherwise one of the two readings by B1's rule. Read it at the worst fill,
+as the NI clause's `lost_counts` does (m4). Add it to `caveat_outcomes`. Unit-test it on
+synthetic summaries with these witnesses:
+- shared: both arms below the floor, NI lower end above -0.02;
+- library: NI lower end at or below -0.02;
+- B1's counterexample, which reads library;
+- a variance-ratio-only red where the GLM arm passes, which reads library;
+- a mutation that drops the clause-matched conjunct and fails the counterexample.
+
+**B3. The change-3 wording is not in the code, and the shortfall sentence goes false.**
+`src/cleverly/_support_rows.py:2545-2557`.
+
+The sentence for a `below=20` entry reads "Row T11.stacked is measured with parametric nuisance
+learners only below 40 clusters: the registered few-cluster evidence with the default learner
+library fails at 10 clusters ...". Under the expected reading this says the learners fail, which
+change 3 rejects. Once L1 or L2 passes at 20, "measured with parametric nuisance learners only
+below 40" is also false, because this study measures the default library at 20 to 39. Nothing
+records the reading on `AdaptiveNuisanceShortfall`.
+
+Fix:
+- Add a declared field, for example `shared: bool`. When it is true, the sentence reads: "the
+  default learner library covers below the floor at {counts} clusters for {splitting}, as does a
+  GLM fit with an estimated propensity on the same draws; it passes from {below} clusters
+  (few-cluster-adaptive-learners)."
+- Replace the fixed "below 40" with `self.below`.
+- Pin both sentences in `tests/unit/test_adaptive_nuisance_support.py`.
+- Have the evidence page state the committed exact-propensity GLM's 0.935 beside the paired arm.
+
+**B4. The predicted red set misses three rows and is keyed for the wrong ledger.**
+`few_cluster_adaptive_learners.py:547-556`, `few_cluster_adaptive_properties.py:404-410` and
+`:609-616`, `tests/studies/evidence/red_cells.py:229` and `:1196-1209`, `docs/roadmap.md:555`.
+
+The brief asks whether each predicted red has the owner `X54-adaptive-learners` in
+`red_cells.py`. None does. That is correct before the run: `findings` reports "has an owner but
+is not red" for any claimed key of an unregistered study, so the `CLAIMS` entry can only land at
+registration. Two defects remain:
+- The ledger reports a non-diagnostic row red when `property_passed` fails, and
+  `PROPERTY_GROUPS` puts each positive in one group with its `iid_t_control`. A red positive
+  therefore also turns `tmle_stacked__{equal10,nonlinear10}__j10__iid_t_control` and
+  `tmle_stacked__nonlinear10__j40__iid_t_control` red ("the family's joint clause"). That makes
+  six predicted red rows, and the owner text names only the positive rows.
+- `PREDICTED_RED_OWNERS` is keyed by bare cell. The ledger key is
+  `RedKey("few-cluster-adaptive-learners", "property", "adaptive_learners/<cell>")`.
+
+Fix:
+- Key `PREDICTED_RED_OWNERS` by that `RedKey`, and include the three IID rows.
+- Extend the roadmap row to "the positive rows and the IID controls they take by the joint
+  clause".
+- Add a design-test assertion that is skipped until registration. Once
+  `study.STUDY.slug in registered()`, it checks that `red_cells.OWNERS[key] == RED_OWNER` for
+  every red row of the study. That is the forward link the `CLAIMS` entry cannot be yet.
+
+**B5. A shared red that fails G1 or G2 contradicts the parametric row, and no route is declared
+for it.** `regenerate.py:131-132` and `:134-151`, `docs/roadmap.md:555`.
+
+At 10 clusters G1 passes with predictive probability only 0.76 (L1) and 0.70 (L2). If G1 fails
+and the GLM arm on the same draws fails it too, the evidence says the clustered few-cluster
+interval with estimated nuisances misses the 0.90 floor for any learner. The declared route
+(`regenerate.py:131-132`, "the same shortfall") labels only adaptive fits experimental and leaves
+the GLM fit `supported` on `T11.stacked`. That is a misattribution the study itself would show.
+The same holds at 40 for `T10.unweighted`.
+
+The G2 route also contradicts itself. `regenerate.py:131-132` gives a G2 red at 10 or 20 clusters
+the shortfall. The roadmap acceptance text says "A red bias leg is a defect suspect, diagnosed
+before any reading."
+
+Fix: declare that a shared red failing G1 or G2 is a finding against the parametric row
+(`T11.stacked` below 40, `T10.unweighted` at 40). It is a defect suspect for that row, under a
+named owner, with the evidence page stating both arms. The adaptive shortfall still applies
+below 20. Make the G2 text agree in both places. Code it inside B2's `red_reading`, for example
+as a third value `shared, parametric row fails G1/G2`.
+
+### Minor findings
+
+**m1. The predictive product counts the coverage event twice.**
+`tests/studies/few_cluster_adaptive_pilot.py:315,337`.
+
+With nothing withheld, `p_g1` and `p_shown` read the same hit count. A shown lower end of at least
+0.92 implies an all-draw lower end of at least 0.90, so the joint probability is `p_shown`, not
+`p_g1 * p_shown`. The declared figures understate pass: 0.171, 0.123 and 0.239 against 0.234,
+0.177 and 0.269, and 0.756 against 0.760. The red set does not change. Fix: compute the joint
+probability on one predictive hit law (the `withheld` share is 0), or label `PREDICTED_PASS` a
+lower bound.
+
+**m2. The runner rule's anchor moved and it has no cap.** `regenerate.py:74-76`.
+
+The 1.5-times rule is now anchored to the pilot's per-fit times, which are 1.35 to 1.48 times the
+plan's figures. A queue that runs 1.49 times slower than the pilot would still pass the smoke at
+about 415 CPU-h. Fix: also return to the row thread when the smoke's projected total exceeds 1.5
+times the declared 270, that is 405 CPU-h.
+
+**m3. The extension deviation covers only L2 j40.** `regenerate.py` (the "What the pilot reads"
+and "Sizing" paragraphs).
+
+The guide's rule to extend any arm with plug-in pass below 0.90 also covers the j10 rows (0.022 and
+0.005). Fix: state the deviation for all three rows with change 4's reason: every outcome of the
+extension maps to a declared route, and the paired difference is already resolved.
+
+**m4. The reading's fill is unstated.** Fix: the B2 reading uses `lost_counts` (a lost default
+fit is a miss, a lost GLM fit a cover), as `_ni_candidates` does.
+
+**m5. On L2 the GLM arm is not a correct parametric baseline.** `regenerate.py:114-118`,
+`tests/studies/clustered_nonlinear_law.py:1-15`.
+
+On L2 the main-terms GLM is misspecified for both nuisances (the law's docstring). `regenerate.py`
+says the arms "differ only in the learner library", which is shown for L1 only. Fix: state that
+on L2 "shared with the parametric baseline" means shared with a misspecified main-terms GLM. In
+the pilot the cluster latent dominates the variance there (SD 0.078 against 0.079, bias at most
+0.08 SD), so the comparison still isolates the library's effect on the interval. Say so on the
+evidence page.
+
+**m6. The defect-suspect diagnosis at 40 cannot see a shared-code defect.** `regenerate.py:134-137`.
+
+The diagnosis reads the default row against the paired GLM arm, but both arms run the same
+stacked targeting and clustered-variance code. A defect in that code would read as "shared". Fix:
+name one comparison the shared code cannot hide in. Read the GLM stacked arm at L2 j40 against L1
+at 40 and against `T10.unweighted`'s committed evidence, and read the `wang_inflated` diagnostic
+on the same draws.
