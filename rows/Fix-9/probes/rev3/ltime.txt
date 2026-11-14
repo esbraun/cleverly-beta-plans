@@ -1,0 +1,3 @@
+LTMLE 125.6 s
+SDR 240.2 s
+(n = 2,000, seed 4242, 5 folds, default stack, no steps, two processes sharing the machine)

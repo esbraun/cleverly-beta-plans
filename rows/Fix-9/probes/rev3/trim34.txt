@@ -1,0 +1,22 @@
+classifier None up 0.582717 ate_up 0.094384 scale 0.53533
+classifier 0.999 up 0.582717 ate_up 0.094384 scale 0.53533
+classifier 0.99 up 0.582717 ate_up 0.094384 scale 0.53533
+classifier 0.95 up 0.582717 ate_up 0.094384 scale 0.53533
+classifier 0.9 up 0.582717 ate_up 0.094384 scale 0.53533
+density None up 0.571842 ate_up 0.083509 scale 0.474986
+density 0.999 up 0.571842 ate_up 0.083509 scale 0.474986
+density 0.99 up 0.571842 ate_up 0.083509 scale 0.474986
+density 0.95 up 0.571842 ate_up 0.083509 scale 0.474986
+density 0.9 up 0.571842 ate_up 0.083509 scale 0.474986
+classifier g-axis refusal: None
+   bound       estimand       psi   std_err  ci_lower  ci_upper
+0  0.001  ey_policy[+1]  0.771702  0.078229  0.618376  0.925027
+1  0.050  ey_policy[+1]  0.771702  0.078229  0.618376  0.925027
+2  0.200  ey_policy[+1]  0.767095  0.077821  0.614568  0.919622
+3  0.400  ey_policy[+1]  0.757950  0.077144  0.606751  0.909150
+density g-axis refusal: None
+   bound       estimand       psi   std_err  ci_lower  ci_upper
+0  0.001  ey_policy[+1]  0.768061  0.080911  0.609478  0.926643
+1  0.050  ey_policy[+1]  0.768061  0.080911  0.609478  0.926643
+2  0.200  ey_policy[+1]  0.761765  0.079149  0.606636  0.916894
+3  0.400  ey_policy[+1]  0.753112  0.077388  0.601434  0.904790

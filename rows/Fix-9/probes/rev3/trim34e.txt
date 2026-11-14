@@ -1,0 +1,8 @@
+LTMLE classifier None ate_up 0.094384 share None implied max 1.0 bounded max 1.0 status influence_curve
+LTMLE classifier 0.9 ate_up 0.094384 share 0.1 implied max 2.472 bounded max 1.0 status trimmed_ratio_plugin
+LTMLE density None ate_up 0.083509 share None implied max 1.0 bounded max 1.0 status influence_curve
+LTMLE density 0.9 ate_up 0.083509 share 0.102 implied max 4.391 bounded max 1.0 status trimmed_ratio_plugin
+SDR classifier None ate_up 0.103158 share None implied max 1.0 bounded max 1.0 status influence_curve
+SDR classifier 0.9 ate_up 0.103158 share 0.1 implied max 2.427 bounded max 1.0 status trimmed_ratio_plugin
+SDR density None ate_up 0.099522 share None implied max 1.0 bounded max 1.0 status influence_curve
+SDR density 0.9 ate_up 0.099522 share 0.102 implied max 3.526 bounded max 1.0 status trimmed_ratio_plugin
