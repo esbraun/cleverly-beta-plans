@@ -458,6 +458,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X103 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 72 | X103 Covariate balance over time (plots and diagnostics) | plan rev 2 (`rows/X103/plan.md`, review `plan-review.md`: amend then implement, all findings adopted). One PR, no studies (descriptive report, storage-only engine field) | cloud thread "Add covariate balance over time" | implementation on cleverly-tmle `claude/project-thread-oa3wlu` |
+
+- 2026-11-14 16:3x: X103 claimed by cloud thread "Add covariate balance over time" (oa3wlu); planning from `rows/X103/sources.md`.
+
 ### X100 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
