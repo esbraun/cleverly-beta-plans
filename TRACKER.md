@@ -10,6 +10,15 @@ never change.
 
 ## Priority
 
+### Scaling work first after 0.2.6 (Eric, 2026-11-14)
+
+Once 0.2.6 is on PyPI, X106 (row 73), the scaling and efficiency work from the
+[2026-11-14 assessment](external-review/scaling-assessment-2026-11-14.md) under its
+[review procedure](external-review/scaling-assessment-2026-11-14/review-procedure.md), is the top
+priority. Work already in flight on 2026-11-14 carries on: the open rows below that have a thread
+and the queued study runs. No other row, fix or feature, starts ahead of X106. When X106 splits into
+independent parts, each part takes a thread before any new row does.
+
 ### Fixes first (Eric, 2026-11-11)
 
 After the work in flight finishes, the fix rows take threads and study compute before any feature
@@ -89,6 +98,7 @@ references still resolve.
 | 69 | X101 Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | plan rev 2 (`rows/X101/plan.md`, review `plan-review.md`) | cloud thread "Review refutation and sensitivity coverage" | PR 1 implementation |
 | 71 | X104 Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | claimed; found by Fix-15 PR 2 (the remaining `UNSWEPT` exemptions now owned here) | cloud thread "Review refutation and sensitivity coverage" | plan, after X101 |
 | 72 | X103 Covariate balance over time (plots and diagnostics) | plan rev 2 (`rows/X103/plan.md`, review `plan-review.md`: amend then implement, all findings adopted). One PR, no studies (descriptive report, storage-only engine field) | cloud thread "Add covariate balance over time" | implementation on cleverly-tmle `claude/project-thread-oa3wlu` |
+| 73 | X106 Scaling and efficiency work from the 2026-11-14 assessment: carry out the recommendations of `external-review/scaling-assessment-2026-11-14.md` (plans #645) under its review procedure (#646) | claimed; top priority after 0.2.6 ships (see Priority) | cloud thread "Implement plans PR 646 next" | plan (`rows/X106/plan.md`): split into components, one comparison plan each, design review |
 
 ## Study queue
 
@@ -103,7 +113,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X106**, **F43**, **Fix-17**, queue **61**, row order **73**. Take the next one and bump
+Next free: **X107**, **F43**, **Fix-17**, queue **61**, row order **74**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -142,3 +152,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 15:1x: X11 (j3), (k2), (f3) done: #654 and #665 merged (main fe2f8a59); study learned-rule-optimal-compositions passed and registered as rows T57. Row 63 stays open, unclaimed, as the home of rows/X11/ for the remaining parts.
 - 2026-11-14 16:3x: X103 claimed by cloud thread "Add covariate balance over time" (oa3wlu); planning from `rows/X103/sources.md`.
 - 2026-11-14 16:xx: P1 projection-compositions pilot done (cloud runner, cf8219fc): computed R 20,400; diagnosis found no defect (finite-sample, shared composite construction); declared at R 20,400 (07943c57) and queued locally (queue 60, about 170 CPU-h).
+- 2026-11-14 19:1x: X106 opened and claimed by cloud thread "Implement plans PR 646 next" (s366xu): Eric 18:58Z made the plans #646 scaling work the top priority after the 0.2.6 release, ahead of every row not already in flight.
