@@ -1,9 +1,51 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.5 (part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
+Rev 3.6 (part (b2) after plan review 4 and the row thread's decisions of 2026-11-14, and the new PR (a-report); rev 3.5: part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) and (a-report) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.3a, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 820-866 at da494a02); the hazard refusals in
 `docs/technical-reference/scope-and-refusals.md` lines 609-639 at da494a02.
+
+## Rev 3.6 note (plan review 4 and the row thread's decisions)
+
+Recorded 2026-11-14. Plan review 4 (`plan-review-4.md`) found the (b2) estimator right: a prototype
+of the rev 3.5 combination reproduced the empirical g-formula to 5.5e-12 with saturated learners and
+to 1.5e-10 with wrong hazard and continuation under a correct mechanism, for static, rule and policy
+regimens whose hazard and policy read $A_{k-1}$. It returned one must-fix, four should-fixes and
+eight nits. The row thread decided the rev 3.5 open questions the same day. This revision applies
+both:
+
+- **H27 keeps refusing MTPs and odds tilts on (b2) designs** (decision 1; finding 1). Lifting it stays
+  the follow-up of open question 7. The rev 3.5 recommendation to lift tilts is withdrawn.
+- **H27 fires for a tilt only when every tilt node of the regimen has a declared treatment factor**
+  (finding 2). `refuse_hazard_design` runs at `estimator.py:5666`, before `_resolve_tilts` (:5723), so a
+  tilt of an estimated mechanism would otherwise meet H27, whose text names a declared mechanism and
+  recommends `iterated_mean`, which refuses the same regimen (`LTMLE_TILT_REFUSAL`, :5127-5128). Such
+  a regimen is left to `_resolve_tilts`. H27's alternative is true for every regimen it now meets
+  (1.2), and a test pins both paths (4.4).
+- **Declared treatment and retention factors fit on (b2) designs** (decision 2; open question 13
+  closed). The witness test stays.
+- **The part (a) nuisance-report defect is fixed by its own small PR, (a-report), which lands before
+  (b2)** (decision 3; finding 5). Section 3.3a specifies it; open question 14 is removed.
+- **No two-cause study cell** (decision 4; open question 15 closed). The unit tests cover two causes.
+- **Law (M) reads the treatment prefix** (finding 3). Its hazard reads $A_{k-1}$ and its policy at
+  $k \ge 2$ reads $A_{k-1}$, the correct hazard learner keeps $A_{k-1}$ and $A_k$, and the study adds
+  `both_correct` and `outcome_correct` arms on the rule and the policy, where a defect in the slot
+  values shows. They share the contrast's fits. The current-level slot and the policy's prefix join the
+  witness list with their exact-law gaps under `outcome_correct`.
+- **Unequal level counts across nodes** get a law-as-data witness with a three-level node 2 (finding 4).
+- **Size re-estimated** from (b1)'s shipped sizes (finding 5): about 450 module lines, 1,500 to 2,000
+  lines of unit tests and law code, and 2,500 to 3,500 lines of study code. One PR.
+- **Cost and sizing re-checked** after the law change. Six calibration arms still give 4,000
+  (`smallest_replicates(1.0, 8000, 6)`: cell 0.992, family 0.955, review 4). The new arms add no fits,
+  and an extra hazard column costs nothing measurable, so the cost stays about 42 core-hours, 60 with
+  the margin. It grows only if the pilot rule sizes the `outcome_correct` configuration above 1,200.
+- **Nits:** the exactness gate covers in-sample fit labels only (6); the held reduction names
+  `CellMeans` for every learner (7); the held-slot mutation names the whole held branch at a policy
+  node and its bar is computed (8); the seed test scans `tests/` (9); the 2.5.7 parenthetical on rules
+  (10); the section 5 witness wording, the continuation's policy blocks, section 6's X70 grep and
+  H27's "categorical nodes" (11); the cite of the defect, `:1590-1591` (12); one reason for no
+  comparator on the (b2) page (13).
+- The "For Eric" list is empty.
 
 ## Rev 3.5 note (part (b2) against `main` da494a02)
 
@@ -48,22 +90,23 @@ Changes from rev 3.4's (b2):
    iterated-mean cumulative), so H26's reason is false on (b2) designs. Rev 3.4 already said that H27
    replaces H26 there. Read against the code, that means declared factors fit on (b2) designs, and
    4.4 adds their witness. This follows from a recorded decision, but it opens a fit the old H26 text
-   did not foresee, so it is open question 13.
+   did not foresee, so it is open question 13 (closed 2026-11-14: they fit).
 5. **Tilts.** On a multi-node design a tilt at node $k$ needs a declared treatment factor at $k$
    (`_resolve_tilts`, `estimator.py:5095`). Kept: H27 refuses a tilt and an MTP at any node (the
    rev 3.2 decision). With item 4 a tilt is a known policy at the observed history, so lifting it
-   costs two tests; open question 7 now recommends doing that in (b2).
+   costs two tests; rev 3.5 recommended doing that in (b2), and the row thread decided against it
+   (rev 3.6).
 6. **`markov_order=`.** (b1)'s Fix-12 added `window_arm_start` (`data.py:3201`), which on a
    multi-node design starts every window at $\max(1, \text{window\_start} - 1)$, so each window keeps
    $A_k$ and the arm before its first covariate. H23 narrows as planned, and 4.4 adds a witness and a
    mutation for the arm window.
-7. **A defect in (a), fixed in (b2).** `nuisance_models()` on a multi-node hazard fit scores the node
+7. **A defect in (a), fixed by PR (a-report) before (b2)** (rev 3.6). `nuisance_models()` on a multi-node hazard fit scores the node
    hazards at the wrong slot: `_hazard_nuisances` (`validation/longitudinal.py:1567`) reads
-   `initial.hazards[..., A_1 code, :]` (:1589-1590) unless `initial.observed` is set, and on (a)'s
+   `initial.hazards[..., A_1 code, :]` (:1590-1591) unless `initial.observed` is set, and on (a)'s
    fits the slot axis holds the path plans. On the capability-sweep multi-node fit the reported
    node-1 log loss is 0.4837 against 0.4624 at the observed path (measured at da494a02). No estimate
-   reads it. (b2) sets `InitialHazards.observed` on every multi-node fit, and 4.4 tests the report
-   (open question 14).
+   reads it. PR (a-report) sets `InitialHazards.observed` on every multi-node fit and tests the
+   report (3.3a).
 8. **Coverage obligations** (Eric, 2026-11-14). Every new fit kind needs every plot, refute,
    validate and sensitivity operation to run or to refuse with its stated reason, with entries in the
    capability sweep's `KINDS` and the plot matrix before merge. (b2) adds one kind and one family
@@ -74,7 +117,7 @@ Changes from rev 3.4's (b2):
    witness for each component that could vanish. Cost about 40 core-hours, 60 with a 1.5× margin
    (rev 3.4: 27, or 45).
 10. **Size.** About 250 module lines, 650 lines of unit tests and law code, and about 2,000 lines of
-    study code (rev 3.4: 100, 100 and 400, with the study not counted).
+    study code (rev 3.4: 100, 100 and 400, with the study not counted). Rev 3.6 re-estimates it.
 
 Decisions kept: H27 for MTPs and tilts at any node; H28 to H31 unchanged; `targeting="one_step"`
 only; continuations pooled over the later nodes (open question 9); no comparator run; (b2) not
@@ -371,9 +414,10 @@ a fixed-dimension stack, the delta method), so no part needs a new limit theorem
 
 ### 1.1 What ships
 
-The row ships as five cleverly-tmle PRs in the order (d), (c), (a), (b1), (b2) (section 7; (b1) may
-precede (a)). Each PR carries its registered study and closes or narrows the refusal it delivers. The
-row closes after PR (b2).
+The row ships as six cleverly-tmle PRs: (d), (c), (b1) and (a), merged by 2026-11-14, then
+(a-report), a small fix to the nuisance report of (a)'s fits (3.3a), and (b2) (section 7). Each PR
+but (a-report) carries its registered study and closes or narrows the refusal it delivers. The row
+closes after PR (b2).
 
 **(d) `msm=` with `survival_model="hazard"`, `targeting="one_step"`.** Every design the hazard
 engine fits (after PR (a), multi-node designs too). Every link of `cleverly.msm.Link`; cells are
@@ -414,6 +458,9 @@ and `iterate=`.
   weights, clusters, `g_bounds`, `node_bounds=`, `markov_order=`, cross-fitting and `iterate=` carry
   over as in (b1). A multi-node design whose only block is $L_1$ runs part (a)'s path engine, with
   (a)'s refusals (H17, H21 to H23, H26). (b2) removes H2 and closes X70.
+- **(a-report) The nuisance report of a multi-node hazard fit** (rev 3.6). `nuisance_models()` and the
+  calibration plot of (a)'s fits read each node hazard at the observed path, not at a slot picked by
+  the $A_1$ code. No estimate moves; no study.
 
 ### 1.2 What is refused, with the text
 
@@ -445,7 +492,7 @@ the PR that delivers each.
 | H25 (new, (c)) | `truncation_curve()` (and every hazard replay) on a fit with a modified treatment policy walk | `CapabilityError`, `api_redirection` | "the truncation replay re-targets the retained initial hazards of one shared walk, and regimen {label!r} was targeted by its own weighted walk, whose slot hazards and loss weights the replay does not rebuild." Alternative: "Refit with each g_bounds= value, or replay a fit without a modified treatment policy." |
 | H26 (new, (a); as built at da494a02) | on a multi-node hazard fit, `treatment_probabilities=` declaring a factor after node 1, or `censoring_probabilities=` declaring a factor at any node (`hazard_declared_mechanism_refusal`, `hazard.py:4300`; a tilt after node 1 needs such a factor, so it meets H26 first). Not applied on a multi-node design with covariates after baseline ((b2)), whose backward pass reads every factor at the observed history | `CapabilityError`, `api_redirection` | the message of `hazard.py:4325-4337` ("... weights the hazards of every treatment path a regimen follows by the mechanism along that path's own treatment history, which a declared value does not give ..."). Rev 3.4's text (an odds tilt at a later node) was replaced in (a)'s implementation review |
 | H23 (new, (a)) | `markov_order=` on a multi-node hazard fit | `CapabilityError`, `api_redirection` | "markov_order= restricts each node's hazard to the last nodes of the history, and survival_model='hazard' on a design with a treatment at several nodes builds its paths and their hazards on the whole treatment history. Its influence curve under that restriction is not derived here." Alternative: "Use survival_model='iterated_mean' with markov_order=, or drop markov_order=." |
-| H27 (new, (b2)) | on a hazard fit with covariates after baseline and a treatment at several nodes, a regimen with a modified treatment policy or an odds tilt at any node | `CapabilityError`, `api_redirection` | "regimen {label!r} holds {kind} at node {k}. survival_model='hazard' on a design with a treatment at several nodes and covariates measured after baseline is not built for this regimen yet. It fits static arms, known rules and known policies at each node." Alternative: "Use survival_model='iterated_mean', which fits this regimen." `{kind}` is "a modified treatment policy" or "an odds tilt of the declared treatment mechanism". The check reads the declared regimen (`Regimen.is_mtp` and `Regimen.is_tilt`, `regimen.py:347`, :380), because `_resolve_tilts` (`estimator.py:5095`) later turns a tilt into a known policy; `refuse_hazard_design` is called with the declared regimens (`estimator.py:5666`). The message claims no mechanism: the backward pass removes the H15 and H26 obstacles (2.5.9), and lifting H27 is a follow-up (open question 7). On a multi-node design with covariates after baseline H27 replaces H21 and H15, whose messages describe the path enumeration of (a), and neither H23 nor H26 is checked. Check order there, as built from da494a02: H3, then H28, H29, H30 (the settings, `hazard.py:4489-4496`), then H22, then H27 per regimen and node (MTP before tilt at each node) |
+| H27 (new, (b2)) | on a hazard fit with covariates after baseline and a treatment at several nodes, a regimen with a modified treatment policy at any node, or with an odds tilt at any node when every tilt node of that regimen has a declared treatment factor (`data.known_mechanisms.treatment_at(k)` set). A regimen with a tilt node whose factor is not declared is not checked: `_resolve_tilts` refuses it on every LTMLE route with the shipped `LTMLE_TILT_REFUSAL` (`estimator.py:5127-5128`), so H27 never recommends a route that refuses the same regimen | `CapabilityError`, `api_redirection` | "regimen {label!r} holds {kind} at node {k}. survival_model='hazard' on a design with a treatment at several nodes and covariates measured after baseline is not built for this regimen yet. It fits static arms, known rules and known policies at categorical nodes." Alternative: "Use survival_model='iterated_mean', which fits this regimen." It does: the iterated-mean LTMLE fits a modified treatment policy at every node (H15's alternative) and reads a tilt of a declared mechanism as a known policy (`_resolve_tilts`). `{kind}` is "a modified treatment policy" or "an odds tilt of the declared treatment mechanism", now true by the trigger. The check reads the declared regimen (`Regimen.is_mtp` and `Regimen.is_tilt`, `regimen.py:347`, :380), because `_resolve_tilts` (`estimator.py:5095`) later turns a tilt into a known policy; `refuse_hazard_design` is called with the declared regimens (`estimator.py:5666`). The message claims no mechanism: the backward pass removes the H15 and H26 obstacles (2.5.9), and lifting H27 is a follow-up (open question 7). On a multi-node design with covariates after baseline H27 replaces H21 and H15, whose messages describe the path enumeration of (a), and neither H23 nor H26 is checked. Check order there, as built from da494a02: H3, then H28, H29, H30 (the settings, `hazard.py:4489-4496`), then H22, then H27 per regimen and node (MTP before tilt at each node) |
 | H28 (new, (b1)) | `targeting="iterative"` with `survival_model="hazard"` on a design with covariates after baseline | `MethodConfigurationError`, `api_redirection` | "survival_model='hazard' with covariates measured after baseline ({names}) needs targeting='one_step'. The fit targets each node's hazards and the regression of its future once, after the later nodes are final, over every horizon and cause together. The per-horizon algorithm restarts from the initial fits at each horizon, and each restart would refit every regression of the future, whose outcome is built from the targeted later hazards." Alternative: "Set targeting='one_step', or use survival_model='iterated_mean'." |
 | H29 (new, (b1)) | `msm=` with `survival_model="hazard"` on a design with covariates after baseline | `CapabilityError`, `api_redirection` | "msm= with survival_model='hazard' on a design with covariates measured after baseline is not built. Each regimen is targeted by its own backward pass, and a coefficient score sums cells of every regimen, so it needs one joint walk per node over every regimen's panel, which this fit does not run." Alternative: "Fit msm= with survival_model='iterated_mean'." |
 | H30 (new, (b1)) | a declared `stopping=` rule with `survival_model="hazard"` on a design with covariates after baseline | `MethodConfigurationError`, `api_redirection` | "stopping={rule!r} with survival_model='hazard' on a design with covariates measured after baseline is not built. The rule sets each target's threshold from the spread of its whole influence curve, which this fit has only after its backward pass, and each node walk stops on its own relative score. No split of the threshold over the node walks is implemented." Alternative: "Use stopping='relative' (the default)." |
@@ -473,8 +520,10 @@ now fit. H5's `msm=` with hazard leg leaves in (d).
 - Continuous time: X91 part G and X6.
 - The isotonic projection with `msm=` (H5): the hazard walk is the monotone route.
 - On a multi-node design with covariates after baseline, a modified treatment policy or an odds tilt
-  at any node (H27). It is not built on this route yet, and no theory refuses it: the backward pass
-  removes the H15 and H26 obstacles (2.5.9). Building it is a follow-up (open question 7).
+  of a declared mechanism at any node (H27). It is not built on this route yet, and no theory refuses
+  it: the backward pass removes the H15 and H26 obstacles (2.5.9). Building it is a follow-up (open
+  question 7, confirmed 2026-11-14). A tilt of an estimated mechanism is refused on every LTMLE route
+  (`LTMLE_TILT_REFUSAL`); only `IPSI` fits it.
 
 ## 2. Theory
 
@@ -1019,8 +1068,11 @@ follows per regimen as in 2.4.5.
 
 *On a multi-node design ((b2), rev 3.5, against da494a02).* The slots of node $k$ for unit $i$ are
 the regimen's values of $A_k$ at the observed $H^i_k$, which includes the observed $\bar A^i_{k-1}$:
-- a static arm or a rule: one slot, the code `plan.values[i, k-1]` (a rule reads
-  $[W, L_1, \ldots, L_k]$ only, `regimen.py:22-27`, so its value does not depend on the prefix);
+- a static arm or a rule: one slot, the code `plan.values[i, k-1]`. `Plan.values` is evaluated at
+  the observed history, so the slot is right whatever the node reads: a rule reads
+  $[W, L_1, \ldots, L_k]$ (`regimen.py:22-27`), and a known policy that is one-hot on every reachable
+  row is resolved as a rule node (`sequential.py:2894`) and may read the observed earlier treatments
+  through its policy frame;
 - a known policy at node $k$ (`plan.is_policy_node(k)`): every level of node $k$, with
   $q = $ `plan.policy_at(k)` evaluated at the observed history (the policy frame carries the observed
   earlier treatments), and the observed slot the unit's observed $A_k$ code (code 0 where it is
@@ -1269,6 +1321,61 @@ one pinned `SurvivalDRTMLE` value.
 - Support rows: `G` rows for static, rule and policy regimens on a three-node design, in sample and
   cross-fitted.
 
+### 3.3a PR (a-report): the nuisance report of a multi-node hazard fit
+
+Rev 3.6 (decision 3 of 2026-11-14; plan review 4, check 3 and finding 5). A small PR of this row,
+from `main` da494a02, landing before (b2). It needs no study. `guide/science.md` ("Defects found
+along the way") puts the fix in this row.
+
+- **Defect.** `_hazard_nuisances` (`validation/longitudinal.py:1567`) reads
+  `initial.hazards[i, :, A_1 code, :]` when `initial.observed` is `None` (:1590-1591). On (a)'s fits
+  `observed` is always `None` (`fit_hazards` sets it only beside MTP slots, `hazard.py:1316`), and the
+  slot axis holds the path plans of `path_slots(...).plans` (`estimator.py:6279`), so the $A_1$ code
+  picks a path, often the other arm's. On `fit_hazard_multinode()` of the capability sweep the node-1
+  hazard row reports log loss 0.48372; at the observed path it is 0.46242 (reproduced in review 4). At
+  node 2, 161 of the 398 rows at risk have an observed path that no slot holds, so no slot index can
+  fix the read: the hazard must be predicted at the observed treatment.
+- **Fix in `hazard.py`.** `_slot_predictions` (:1388) adds the fit design under `_OBSERVED_SLOT`
+  (:1385) when `slots` is nonempty or `is_multinode(data)` (:1798). `fit_hazards` (:1241) allocates
+  `observed` `(n, T, J)` in both cases and, when there are no MTP slots, fills it from
+  `predictions[_OBSERVED_SLOT]` with its own taken-so-far accumulator, in the cause order, exactly as
+  :1366-1373 builds the slot hazards (a node with no event of a cause gives zero, as there). The MTP
+  case keeps :1374-1376. Cross-fitted fits get the out-of-fold prediction at the observed treatment,
+  the same semantics as an MTP fit's slot 0. The pooled route (`_fit_pooled_hazards`, :1413) is
+  untouched: a multi-node design is refused there (H18).
+- **`validation/longitudinal.py:1585-1591`**: no logic change, since the reader already prefers
+  `observed`. The comment at :1586-1587 (a continuous or mixed node 1) is rewritten to name both cases,
+  and the $A_1$-code fallback is documented as the held design's.
+- **Nothing else moves.** At da494a02 `InitialHazards.observed` is read only by
+  `hazard_backward.py:363` and :1163 (MTP slots on held designs) and the report; (a)'s walk, plug-in,
+  curves and truncation replay read `PathSlots` and `hazards`. So no estimate, interval, curve or
+  replay changes. A saved result carries one more `(n, T, J)` array (no compatibility code, per
+  `CLAUDE.md`).
+- **Tests** (`tests/unit/test_hazard_multinode.py`):
+  - on `fit_hazard_multinode()`, each node hazard's log loss and calibration bins in
+    `nuisance_models()` equal a hand computation from the fitted learner's prediction at the fit
+    design, sequential in cause, within `1e-12`. At da494a02 this fails (node 1: 0.48372 against
+    0.46242);
+  - the same on a five-fold cross-fitted multi-node fit, against the out-of-fold predictions;
+  - `initial.observed` equals, on every row that follows a regimen path through node $k$, that path's
+    slot hazards at node $k$ within `1e-12` (the control that the observed design is the path design
+    where they coincide);
+  - every estimate and influence curve of both fits is bit-equal to the same fit with the
+    `_OBSERVED_SLOT` prediction monkeypatched away, the unit-level no-movement check.
+- **Plots and calibration.** `calibration()` draws from this report (`plotting/_diagnostics.py:234`),
+  so the `hazard_multinode` calibration plot changes values. Its plot-matrix outcome stays "draws"
+  (`test_plotting_result_matrix.py:522-533`), so `EXPECTED` is unchanged; the test above pins the
+  values.
+- **Registered studies and artifacts.** None reads a hazard fit's nuisance report: at da494a02 a grep
+  of `tests/studies/` and `tests/canonical/` for `nuisance_models` finds only the DRTMLE studies. No
+  artifact regenerates and no provenance revision is needed; the no-movement gate (3.0) over the
+  registered hazard studies confirms it.
+- **Docs.** If `longitudinal-tmle.md`, "A treatment at several nodes on the hazard path" (line 1503),
+  describes the nuisance report, it says that each hazard is scored at the observed treatment path;
+  otherwise no doc changes. A doc change runs the prose procedure.
+- **Size.** About 25 module lines and 120 lines of tests. Review: the implementation review of the
+  project instructions; no design review, since there is no study.
+
 ### 3.4 PR (b): (b1) and (b2)
 
 PR (b) ships as two PRs. **(b1)** carries everything below that a held design needs: the module, the
@@ -1279,7 +1386,7 @@ weighted `HazardInputs`) and needs nothing from (a). **(b2)** starts from `main`
 merged. It adds the multi-node slots from a current-level prediction mode of `fit_hazards` (not from
 part (a)'s path slots, which cannot run with covariates after baseline; rev 3.5 note), the multi-node
 routing (H2 removed), H27 with the order H22, H27, H23 narrowed, H26 not applied on these designs,
-the nuisance-report fix for (a)'s fits, the $L_1$-alone multi-node test, a capability-sweep kind and a
+the $L_1$-alone multi-node test, a capability-sweep kind and a
 plot-matrix family, G63's multi-node rows and study `hazard-time-varying-multinode`. Its file-by-file
 changes are in "(b2) at `main` da494a02" at the end of this section; the bullets below describe (b1)
 as built. It does not wait on (b1)'s fits-differ reading.
@@ -1363,7 +1470,8 @@ as built. It does not wait on (b1)'s fits-differ reading.
 
 Every line number cites da494a02. Nothing here changes a held design, a design without covariates
 after baseline, or the iterated-mean path, so the no-movement gate (3.0) must find every registered
-hazard study unmoved, `hazard-multinode` included (the nuisance-report fix changes no estimate).
+hazard study unmoved, `hazard-multinode` included. It starts after PR (a-report) (3.3a) has merged,
+so `observed` is already filled on (a)'s fits.
 
 - **`hazard.py`**
   - `fit_hazards` (:1241) gains `current_levels: bool = False`. When it is set, `levels` is empty and
@@ -1376,15 +1484,16 @@ hazard study unmoved, `hazard-multinode` included (the nuisance-report fix chang
     `(n, T, J)` is filled at every node. The fit design and the fit rows are unchanged
     (:1319-1358), so the learners fitted are the ones a (b1) fit fits; only the prediction points
     move. Keys are internal labels starting with a NUL character, as `level_label` (:1179) does.
-  - Part (a)'s path engine also fills `observed` (the fit design under `_OBSERVED_SLOT`) on every
-    multi-node fit. Nothing in (a)'s walk reads it (rev 3.5 note, item 7).
   - `refuse_hazard_design` (:4397): the `blocks` list and the H2 block (:4471-4488) and
     `HAZARD_ROADMAP` (:181) are removed. H28 to H30 (:4489-4496) stay where they are. The call at
     :4503-4504 becomes: with `later` nonempty, a new `refuse_multinode_time_varying(data, regimens)`;
     otherwise `refuse_multinode_design(data, regimens)` (:4339) as now. The new function checks H22
     (the loop of :4362-4368, factored into a helper both call) and then H27 per regimen over nodes
     $1..T$, `is_mtp(time)` before `is_tilt(time)` on the declared regimen (`regimen.py:347`, :380; a
-    regimen object without the method holds neither, as :4387-4388 already read `is_mtp`). The
+    regimen object without the method holds neither, as :4387-4388 already read `is_mtp`). A regimen
+    with any tilt node whose treatment factor is not declared (`data.known_mechanisms` is `None`, or
+    its `treatment_at(k)` is `None`, the test `_resolve_tilts` applies at `estimator.py:5126-5127`) is
+    skipped whole, so `_resolve_tilts` (:5723) refuses it with `LTMLE_TILT_REFUSAL`. The
     docstring of `refuse_multinode_design` says that H23 and H26 apply to the path engine only; the
     H23 constant (:4214) keeps its message, which names paths. The docstring of
     `refuse_hazard_design` (:4407-4446) drops "on a held design" from its H28 to H30 sentence.
@@ -1413,9 +1522,8 @@ hazard study unmoved, `hazard-multinode` included (the nuisance-report fix chang
     (:5995) routes the fit to `target_time_varying` (:6076-6085) unchanged.
   - `_hazard_replay_check` (:10017) already returns H31 for any fit with covariates after baseline,
     before H25, so `truncation_curve()` refuses with H31; no change.
-- **`validation/longitudinal.py:1585-1590`**: reads `initial.observed` whenever it is set (now every
-  multi-node fit, as well as a continuous MTP fit) and falls back to the $A_1$ code on a held design
-  only; the comment says which.
+- **`validation/longitudinal.py`**: nothing beyond PR (a-report); the current-level mode fills
+  `observed`, so the report of a (b2) fit reads the observed treatment too.
 - **`_support_rows.py`**: `G63.multinode.in_sample` and `G63.multinode.cross_fitted`, appended to
   `_hazard_time_varying_rows` (:6145) after the held rows: not held, `later_covariates=True`, treatment
   `("2",) * 3`, regimens `("static", "stochastic")` (a rule has a static key, as `G62` reads it,
@@ -1439,11 +1547,17 @@ hazard study unmoved, `hazard-multinode` included (the nuisance-report fix chang
 - **`test_sweep_coverage.py`**: no new result class, method, engine or key-axis value, so no
   `UNSWEPT` entry. If the test reports one, that is a finding to fix, not an exemption to add.
 - **`tests/unit/test_hazard_refusals.py:78`** (H2's `roadmap == "X70"` assertion) becomes a fit test.
-- **Size**: about 250 module lines (`hazard.py` 90, `hazard_backward.py` 90, `estimator.py` 10,
-  validation 10, support rows 50), about 650 lines of unit tests and law code (law (M) and its
-  variants in `tests/discrete_law_hazard_time_varying.py`, 4.4's tests, the sweep and plot entries),
-  and about 2,000 lines of study code (runner, properties, pilot, law, design test, on (b1)'s files).
-  The docs of section 6 come on top.
+- **Size** (rev 3.6, from (b1)'s shipped sizes). (b1) was estimated at 800 module lines and 800 lines
+  of tests and law code; it shipped `hazard_backward.py` at 1,475 lines, `test_hazard_time_varying.py`
+  at 1,514, the law module at 353 and about 4,200 lines of study code, ratios of about 1.8 and 2.3.
+  The rev 3.5 count for (b2) (about 250 module lines: `hazard.py` 90, `hazard_backward.py` 90,
+  `estimator.py` 10, support rows 50, the sweep and plot entries) becomes about 450. Tests and law code
+  become 1,500 to 2,000 lines: law (M) with its two-cause and Gaussian AR(1) variants (nested
+  quadrature), at least eight variant laws (held reduction, hazard without $A_{k-1}$, a held cell at
+  node 3, a three-level node 2, the order-0 window, node-2 copy, one-hot policy, no dropout) and about
+  twenty-five tests. Study code becomes 2,500 to 3,500 lines (runner, properties, pilot, law, design
+  test, built on (b1)'s files). That is the size of (a) and of (b1), each one PR, so the method stays
+  one PR. The docs of section 6 come on top.
 
 ### 3.5 Support-row ids and shared files
 
@@ -1568,9 +1682,11 @@ held binary $A$, $T = 4$, $W = (W_1, W_2)$ finite, binary $L_k$ ($k \ge 2$) from
 dropout from $(A, W, L_k)$, hazard from $(k, A, W, L_k)$, one cause and a two-cause variant (the
 structure of `make_point_survival`, `survival_point.py:14-16`); (M) binary $A_k$ at three nodes from
 $(W, L_k, A_{k-1})$ (node 1 from $W$), binary $L_k \in \{-1, +1\}$ at $k \ge 2$ from
-$(W, A_{k-1}, L_{k-1})$, dropout from $(W, A_k, L_k)$, hazard from $(k, W, A_k, L_k)$, with regimens
-always, never, the rule "treat when $L_k = +1$" (node 1: when $W_1 = 1$) and a known policy
-$q(1 \mid \cdot) = 0.3 + 0.4\,[\cdot = +1]$ on $L_k$ (node 1: on $W_1$), and a two-cause variant. (b1) adds the law module with (H) and the tests on (H); (b2) adds (M)
+$(W, A_{k-1}, L_{k-1})$, dropout from $(W, A_k, L_k)$, hazard from $(k, W, A_{k-1}, A_k, L_k)$ (rev 3.6:
+the treatment prefix enters, plan review 4, finding 3), with regimens always, never, the rule "treat
+when $L_k = +1$" (node 1: when $W_1 = 1$) and a known policy
+$q_k(1 \mid L_k, A_{k-1}) = 0.2 + 0.4\,[L_k = +1] + 0.2\,A_{k-1}$ at $k \ge 2$ (node 1:
+$0.3 + 0.4\,[W_1 = 1]$), and a two-cause variant. (b1) adds the law module with (H) and the tests on (H); (b2) adds (M)
 and repeats on it every test marked "both". Witnesses use `abs=1e-8` at `tol=1e-10`, as 4.1.
 
 **The detection case.** On law-as-data with a correct mechanism, a score error is visible only if the
@@ -1688,13 +1804,15 @@ vanishes.
   refusals of `Separable`, `SurvivalCTMLE` and `SurvivalDRTMLE` still fire with the hazard route open,
   with $L_1$ alone included; H2 fires on a multi-node design with any block, and its held-design test
   turns into a fit test. (b2): H27 (an MTP and an odds tilt, each at node 1 and at node 2 of (M), the tilt
-  with a declared treatment factor at every node, the learners raising if fitted); the order H28
+  with a declared treatment factor at every node, the learners raising if fitted); a tilt of an
+  estimated mechanism at node 2, alone and in a regimen that also holds an MTP at node 3, meets
+  `LTMLE_TILT_REFUSAL` and not H27 (type and message pinned); the order H28
   before H22 (an iterative fit with a continuous node 2) and H22 before H27 (a continuous node 2 with
   an MTP at node 1); H23 narrowed (`markov_order=` still refused on a multi-node design without
   covariates after baseline); H26 still raised on (a)'s designs and not on (M); H2's remaining test
   (`test_hazard_refusals.py:78`) turns into a fit test.
 
-**(b2) additions at da494a02.** Rev 3.5 adds these to the "both" tests on (M). Each "both" test
+**(b2) additions at da494a02.** Rev 3.5 and rev 3.6 add these to the "both" tests on (M). Each "both" test
 reuses the detection cases (b1) implemented (rev 3.3: a hazard that reads $L_k$ but is misspecified,
 a continuation without $L_k$ and the correct mechanism; the $\kappa$ tail at `horizons=[t_max]`). The
 law-as-data witnesses also run the two-cause variant of (M), since the study has one cause. A defect
@@ -1705,42 +1823,59 @@ and continuation learners with a mechanism that omits $L_k$.
 
 - **Held reduction.** Data of (M)'s shape in which every unit's treatment after node 1 copies
   $A_1$, fitted as a multi-node design and as the held design of the same data under always and
-  never, with cell-mean mechanism learners (so every later treatment factor is exactly one): every
-  estimate and curve agrees within `1e-10`. This is the control of the next mutation.
-- **Mutation: held slot at $k \ge 2$.** The multi-node branch reads the held branch's slot (the
-  observed $A_1$ code) at $k \ge 2$. Under the rule and the policy, where a follower's $A_k$ differs
-  from $A_1$, on saturated hazard and continuation with the mechanism omitting $L_k$, the estimate
-  misses the truth by more than `1e-3`. Control: the held reduction above, where the mutation agrees
-  within `1e-8`.
+  never, with `CellMeans` for the hazard, the continuation and the mechanism (so every later
+  treatment factor is exactly one, and the repeated treatment columns of the multi-node hazard design
+  cannot change a prediction): every estimate and curve agrees within `1e-10`. This is the control of the next mutation.
+- **Mutation: held slot at $k \ge 2$.** At $k \ge 2$ the whole held branch runs in place of the
+  multi-node one: for a static arm or a rule its one slot is the observed $A_1$ code, and at a policy
+  node it gives one slot with $q = 1$ at the observed $A_1$ code, not every level. Under the rule and
+  the policy, where a follower's $A_k$ differs from $A_1$, on saturated hazard and continuation with
+  the mechanism omitting $L_k$, the estimate misses the truth. The test computes the mutated miss on
+  (M) once and asserts it above the named floor `MISSED = 1e-3` (in review 4's prototype, whose hazard
+  read $A_{k-1}$ weakly, the rule missed by 9.8e-4 at $t = 3$, so the (M) coefficients are checked
+  against the floor when the test is written, as (b1)'s detection cases were sized). Control: the held
+  reduction above, where the mutation agrees within `1e-8`.
 - **Current-level predictions.** `initial.hazards[:, k - 1, a]` equals the learner's prediction at a
   hand-built design (the observed $\bar A_{k-1}$, $A_k = a$) within `1e-12`, and `initial.observed`
   equals the prediction at the fit design. Mutation: predictions at the level plan (every node set to
-  $a$, the shipped `history_design(time, treatment=plan.values)`), on a variant whose hazard reads
-  $A_{k-1}$, under the rule, with correct hazard and continuation and the mechanism omitting $L_k$:
-  misses by more than `1e-3`. Control: the same mutation on (M), whose hazard does not read $A_{k-1}$
-  and whose learner drops it, agrees within `1e-8`.
+  $a$, the shipped `history_design(time, treatment=plan.values)`), on (M), whose hazard reads
+  $A_{k-1}$, under the rule and the policy, with correct hazard and continuation and the mechanism omitting $L_k$:
+  misses by more than `1e-3`. Control: the same mutation on a variant of (M) whose hazard does not
+  read $A_{k-1}$, with a learner that drops it, agrees within `1e-8`.
+- **Mutation: policy at a counterfactual prefix.** At $k \ge 2$ the policy is evaluated with the
+  earlier treatments set to the regimen's level path (the natural slip when porting from (a)'s
+  `counterfactual_policy_density`), not at the observed history. On (M), whose policy reads
+  $A_{k-1}$, with correct hazard and continuation and the mechanism omitting $L_k$: misses by more
+  than `1e-3`. Control: a variant whose policy reads $L_k$ alone agrees within `1e-8`.
 - **Weight agreement** at every node for static, rule and policy (listed above) also covers the
   mechanism fitted without `levels`.
+- **Unequal level counts.** A law-as-data variant of (M) with a three-level node 2 (nodes 1 and 3
+  binary) and a known policy over its three levels: every estimate equals the truth from the law
+  module, under the detection-case learners. The panel at node 2 has `n_keys == 3` and a held cell on
+  the third level (a law where the event cannot occur at node 2 under level 2) is marked held.
+  Mutation: `n_keys` from node 1 (the held branch's `len(data.treatment_levels[0])`,
+  `hazard_backward.py:355`); `soft_held_cells` matches keys against `arange(n_cells)` (:457-459), so the
+  third level's held cell is dropped and the panel assertion fails.
 - **Held cell keyed by $A_k$.** A variant in which the event cannot occur at node 3 when $A_3 = 1$:
   the node-3 cell of level 1 is held at zero on the panel, the walks converge and every estimate equals
   the truth. Mutation: keys taken from the observed $A_1$ code; the panel assertion that the cell is
   held fails.
-- **Markov window.** On a variant whose nuisances read the order-0 window (hazard in
-  $(k, W, A_{k-1}, A_k, L_k)$, treatment in $(W, A_{k-1}, L_k)$), `markov_order=0` with saturated
+- **Markov window.** (M)'s nuisances read the order-0 window (hazard in $(k, W, A_{k-1}, A_k, L_k)$,
+  treatment in $(W, A_{k-1}, L_k)$, policy in $(L_k, A_{k-1})$). `markov_order=0` with saturated
   windowed hazard and continuation learners and a mechanism omitting $L_k$ returns the truth within
   `1e-8`, and with the correct mechanism and the detection-case learners too. Mutation: the windows
   start their arms at `window_start` (dropping $A_{k-1}$), on the first configuration: misses by more
-  than `1e-3`. Control: (M), whose hazard does not read $A_{k-1}$, agrees within `1e-8`.
+  than `1e-3`. Control: the variant whose hazard does not read $A_{k-1}$ (and whose policy reads $L_k$
+  alone) agrees within `1e-8`.
 - **Declared factors** (H26 not applied, rev 3.5 note, item 4). (M) with
   `treatment_probabilities=` the true $g_k$ at every node and `censoring_probabilities=` the true
   retention, detection-case learners: the truth within `1e-8`. Mutation: the declared node-2 treatment
   factor read as one in the cumulative: misses by more than `1e-3`. Control: a variant whose node-2
   treatment copies $A_1$ under static arms, where that factor is one on every follower; agrees within
   `1e-8`.
-- **Nuisance report.** On the capability-sweep multi-node fit of (a) and on a (b2) fit,
-  `nuisance_models()` reports each node's hazard log loss equal to a hand computation at the observed
-  history within `1e-12`. Mutation: the da494a02 read (the $A_1$ code as the slot) misses by more than
-  `1e-3` on (a)'s sweep fit (0.4837 against 0.4624, measured).
+- **Nuisance report, (b2) case.** PR (a-report)'s test (3.3a) gains a (b2) fit: `nuisance_models()`
+  reports each node's hazard log loss equal to a hand computation at the observed history within
+  `1e-12`, read from the current-level mode's `observed`.
 - **Coverage.** The sweep kind and the plot family of 3.4 ("(b2) at `main` da494a02"); the existing
   sweep and plot tests run them.
 
@@ -1788,7 +1923,7 @@ fixes them. Nothing is copied from a sibling. CPU budgets are rough (to be timed
 | `hazard-mtp` (c) | (i) the `dose` scenario of `point_survival_common` (dose on 0..5) with "one level up"; (ii) a finite-$W$ Gaussian-dose law, additive shift, both ratio routes; (iii) cross-fitted (ii); (iv) a binary arm × dose vector under a `JointPolicy` shifting the dose | the survival difference at the last node and the curve | calibration 4,000 per law at n = 2,000; DR 1,200; ladder 800 | about 35 core-hours |
 | `hazard-multinode` (a) | the base law of 4.3 at three nodes, and a five-node variant for the enumerated policy | always vs never, the rule, the policy and "stay", at each horizon; an MSM cell over the static paths with a cumulative-dose term and a modifier | calibration 4,000 at n = 2,000; DR 1,200; ladder 800 | about 30 core-hours |
 | `hazard-time-varying` (b1) | (i) held binary $A$ with binary Markov $L_k$ and dropout informative in $L_k$, $T = 5$, one cause, and a two-cause variant at $T = 4$; (iv) a three-arm (i) with a "one level up" MTP at node 1 | always vs never at the last node and the curve; on (iv) the MTP | calibration 4,000 per law at n = 2,000; DR 1,200 per configuration and ladder 800 at 1,000/2,000/8,000 on the one-cause (i) | about 30 core-hours (derived below) |
-| `hazard-time-varying-multinode` (b2; rev 3.5) | law (M) of 4.4 at three nodes, one cause: fit labels `multinode` (in sample) and `crossfit` (five folds) | always, the rule and the policy against never at the last node; always's risk; the band over 21 estimates | primary 2,400 at n = 2,000; calibration 4,000 over six arms; DR 1,200 per arm; ladder 800 at 1,000/2,000/8,000 (provisional, each from its pilot rule) | about 40 core-hours, 60 with a 1.5× margin (derived below) |
+| `hazard-time-varying-multinode` (b2; rev 3.6) | law (M) of 4.4 at three nodes, one cause, hazard and policy reading $A_{k-1}$: fit labels `multinode` (in sample) and `crossfit` (five folds) | always, the rule and the policy against never at the last node; always's risk; the band over 21 estimates | primary 2,400 at n = 2,000; calibration 4,000 over six arms; DR 1,200 per configuration (eleven arms); ladder 800 at 1,000/2,000/8,000 (provisional, each from its pilot rule) | about 42 core-hours, 60 with a 1.5× margin (derived below) |
 
 **`hazard-time-varying` (b1) and `hazard-time-varying-multinode` (b2).** Two studies, not one study
 with gated cells: each PR declares, runs, registers and gates its own study, so (b1) merges on its own
@@ -1832,23 +1967,30 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
   $A_k$, logistic in $(W_1, W_2)$ at node 1 and in $(W_1, A_{k-1}, L_k)$ after; $L_k \in \{-1, +1\}$ at
   $k = 2, 3$, logistic in $(W_1, A_{k-1}, L_{k-1})$ (the `Covariate` form of the (b1) law module);
   retention logistic in $(W_1, W_2, A_k, L_k)$; one cause, its hazard logistic in
-  $(k, W_1, W_2, A_k, L_k)$. The design test fixes the coefficients before the pilots so that every
+  $(k, W_1, W_2, A_{k-1}, A_k, L_k)$ (rev 3.6: the prefix term lets a slot defect show, plan review 4,
+  finding 3). The design test fixes the coefficients before the pilots so that every
   $g_k$ lies in $[0.15, 0.85]$, `g_bounds` never binds on the exact sample, each regimen keeps
   follower mass at least 0.05 at node 3, and each witness below meets its floor. Truths and efficiency
   bounds are exact sums over the support, by a backward recursion in the law module and an
   independent forward sum in the design test (`abs=1e-14`, as (b1)'s
   `test_the_backward_truth_is_the_forward_sum`).
 - *Regimens and estimates.* Always, never, the rule (treat when $W_1 = 1$ at node 1 and when
-  $L_k = +1$ after) and the known policy $q_k(1 \mid \cdot) = 0.3 + 0.4\,[\cdot = +1]$ on $W_1$ at node 1
-  and on $L_k$ after. 21 estimates: each regimen's risk at each horizon (12) and each of always, the
+  $L_k = +1$ after) and the known policy $q_1(1 \mid W_1) = 0.3 + 0.4\,[W_1 = 1]$ at node 1 and
+  $q_k(1 \mid L_k, A_{k-1}) = 0.2 + 0.4\,[L_k = +1] + 0.2\,A_{k-1}$ after (rev 3.6: it reads the
+  earlier treatment). 21 estimates: each regimen's risk at each horizon (12) and each of always, the
   rule and the policy against never at each horizon (9).
 - *Fit labels.* `multinode` (in sample, the primary scenario) and `crossfit` (five folds, calibration
-  only, as (b1)'s `crossfit`). One cause; the two-cause variant is a unit test (4.4; open question 15).
-- *Learners.* Correct: the hazard logistic in $(W_1, W_2, L_k, A_k)$ at each node (a learner that
-  drops the earlier $L$ and $A$ columns of the node design, extending (b1)'s `LastL`); the
-  continuation the weighted cell mean over $(W_1, W_2, L_k)$, the arm block where `outcome_design` has
-  one, and the later-node indicators, which is the true conditional future on this Markov law under
-  regimens reading the current $L_k$; treatment and retention logistic in their parents. Wrong: the
+  only, as (b1)'s `crossfit`). One cause; the two-cause variant is a unit test (4.4; decided
+  2026-11-14).
+- *Learners.* Correct: the hazard logistic in $(W_1, W_2, L_k, A_{k-1}, A_k)$ at each node (a
+  learner that drops the earlier $L$ columns and every arm before $A_{k-1}$, extending (b1)'s `LastL`;
+  still not saturated); the continuation the weighted cell mean over every column `outcome_design`
+  holds at node $k$ ($W_1, W_2, L_k$, and at a policy node the arm blocks of the current and every
+  earlier policy node, `sequential.py:2842-2845`) and the later-node indicators. Given
+  $(W, L_k, A_k)$ the future on this Markov law does not depend on the earlier arms, and $A_k$ is fixed
+  or a function of $L_k$ under a static arm or the rule, so the cell mean is the true conditional
+  future whether or not it keeps the earlier blocks; it keeps them, as the design gives them.
+  Treatment and retention logistic in their parents. Wrong: the
   same without $L_k$ (`NoL`). `targeting="one_step"`, `tol=1e-10`.
 - *Gated cells.*
   - `interval_calibration` on six arms: `multinode_contrast` (always against never at $t = 3$),
@@ -1857,8 +1999,12 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
     controls, which must fail.
   - `double_robustness` on `multinode_contrast` under `both_correct`, `outcome_correct`,
     `mechanism_correct`, `continuation_wrong` and `both_wrong` (the control, which must show bias above
-    the declared margin at its computed power), and on `multinode_policy` under `mechanism_correct`
-    and `continuation_wrong`.
+    the declared margin at its computed power); on `multinode_rule` under `both_correct` and
+    `outcome_correct`; and on `multinode_policy` under `both_correct`, `outcome_correct`,
+    `mechanism_correct` and `continuation_wrong`. Eleven arms on the five configurations' fits. The
+    rule and policy `outcome_correct` arms (rev 3.6) are where a defect in the slot values shows: under
+    a correct mechanism the walk repairs it, and on the static contrast the held slot, the current
+    level and the level plan coincide for every follower.
   - `targeting_necessity` on the `mechanism_correct` draws: the untargeted backward plug-in (through
     `untargeted()`, `hazard_backward.py:136`) must miss by its computed plug-in bias, and the targeted
     fit must not.
@@ -1878,16 +2024,25 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
   smallest multiple of 400, read from 8,000-draw pilots per fit label (`CALIBRATION_PILOT_DRAWS`). At
   an SE ratio of one six arms give 4,000, the provisional count, and the design test replaces it from
   the committed pilot. DR arms whose exact limit is the truth get 1,200 each. Each wrong-learner arm is
-  sized by the rev 2.7 rule from an 800-draw pilot, at least 1,200. The band reaches pass probability
+  sized by the rev 2.7 rule from an 800-draw pilot, at least 1,200; arms on one configuration share its
+  fits, so a configuration runs the largest count among its arms. The band reaches pass probability
   0.95 under (b1)'s joint-band pilot rule (`test_the_joint_band_pilot_meets_the_band`). Ladder rungs
   get 800 each, the first rising to 1,600 if the held-count test needs it (a rule fixed before the
   pilots). Every gated primary cell has at least 1,000 draws; the ladder and reporting cells are
   secondary.
 - *Witnesses and controls,* one for each component that could vanish at the truth:
-  - the current-level slot (the hazard read at $A_k = a$, not at the observed $A_k$): the exact
-    always-against-never contrast at $t = 3$ is at least 5 efficiency SEs from zero, and the design test
-    computes the exact limit of a fit whose slot reads the observed $A_k$ (it returns the natural
-    course for every regimen) and requires it at least 3 SEs from each regimen's truth;
+  - the current-level slot (the hazard read at $A_k = a$ given the observed prefix): the exact
+    always-against-never contrast at $t = 3$ is at least 5 efficiency SEs from zero; the design test
+    computes the exact limit of a fit whose slot reads the observed $A_k$ and requires it at least 3 SEs
+    from each regimen's truth; and, under `outcome_correct`, the exact limits of the rule and the policy
+    fitted with level-plan slots (every node set to $a$) and with the held slot at $k \ge 2$ must sit at
+    least 3 SEs from the truth at the arm's size, the $A_{k-1}$ coefficient of the hazard being tuned for
+    it before the pilots (rev 3.6). If no coefficient inside the positivity and hazard limits above
+    reaches 3 SEs, the design test records the largest gap reached, which must be at least 1 SE, and the
+    declaration states it before any run;
+  - the policy's prefix (the policy evaluated at the observed earlier treatment): under
+    `outcome_correct`, the exact limit of the policy evaluated at the regimen's level path is at least
+    3 SEs from the truth, with the same fallback;
   - the policy mixture at nodes 2 and 3: the exact policy risk differs from the limit with the
     observed slot at those nodes by at least 3 SEs;
   - the covariate term of the panel: `continuation_wrong` (hazard and mechanism correct) has an
@@ -1903,8 +2058,9 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
     no run);
   - what the law cannot show (declared factors, the Markov window, competing causes, the held slot)
     is carried by the 4.4 mutations.
-- *Gates read by code.* `EXACT = 1e-8`: the exact-sample fit of each fit label (every support point
-  once, weighted by its mass) returns every truth (as (b1)'s
+- *Gates read by code.* `EXACT = 1e-8`: the exact-sample fit of each in-sample fit label (`multinode`;
+  a five-fold fit predicts each support point out of fold and is not exact) returns every truth, every
+  support point once, weighted by its mass (as (b1)'s
   `test_the_exact_sample_fit_returns_every_truth`). `SMOKE_REPLICATES = 2` per fit label and
   configuration, on the pilot stream; the smoke gate (`SMOKE_GATE`, a function of the runner that the
   smoke command calls) requires every smoke fit to converge with every node score at most `tol`, no
@@ -1919,16 +2075,22 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
   and `docs/` finds only 20261901 and 2026190101 in that range); pilots on
   `stream_seed(STUDY, "pilot", label, r)`. The seed test asserts both differ from every registered
   record, from `hazard-time-varying` and `hazard-multinode`, and from every module-level `PILOT_SEED`
-  under `tests/studies/` (at da494a02: 20261112 to 20261116, 20261131, 20263599, 20263931 and
-  9158000058; `canonical_hazard_multinode.SEED` 20261115 is also two pilots' `PILOT_SEED`), and that no
+  found by scanning `tests/` (at da494a02: 20261112 to 20261116, 20261131 and 20263599 under
+  `tests/studies/`, 20263931 in `tests/long_horizon_design.py:81` and 9158000058 in
+  `tests/unit/test_ctmle_oat_per_arm_parametric_crossfit_study_design.py:53`;
+  `canonical_hazard_multinode.SEED` 20261115 is also two pilots' `PILOT_SEED`), and that no
   replicate, property or pilot seed meets another record's first 50, as (b1)'s
   `test_the_seeds_are_distinct`.
 - *Red cells.* As (b1)'s `regenerate.py`: a red calibration row is a finite-sample red only when the
   99% interval of its SE ratio contains 1, its coverage is consistent with 0.95 and the diagnosis finds
   no defect; a red DR positive arm or targeting-necessity pair is read against its exact limit; a red
   power cell is a defect suspect; any other red row blocks the PR.
-- *Limitations stated on the page.* One cause; a binary Markov $L$; no weights, clusters or node
-  bounds; declared factors and `markov_order=` covered by unit tests only.
+- *Limitations stated on the page.* One cause (two causes on unit tests; decided 2026-11-14); a
+  binary Markov $L$; binary treatment at every node (unequal level counts on a unit test); no weights,
+  clusters or node bounds; declared factors and `markov_order=` covered by unit tests only.
+- *Comparator.* None run. The page gives one reason: R `ltmle` and `lmtp` reach this estimand by the
+  iterated-mean algorithm only, which `canonical-ltmle-survival` already ties to the in-package fit, so
+  they would add transitive evidence only.
 - *Rows licensed.* `G63.multinode.in_sample` by `multinode_contrast`, `multinode_risk`,
   `multinode_policy` and the band; `G63.multinode.cross_fitted` by `crossfit_contrast` and
   `crossfit_policy`.
@@ -1955,7 +2117,7 @@ cross-fitted).
 | study | cells | core-hours |
 | --- | --- | --- |
 | (b1) | calibration 4,000 on (i) (3.2 s), its two-cause variant (5 s) and (iv) (4.5 s); DR 4 × 1,200 (2.5 s) and the ladder 800 at each of three n (13 s per triple) on (i) | about 20; about 30 with a 1.5× margin for the code not timed (pseudo-distributions, stacked designs, the held-cell variant) |
-| (b2), rev 3.5 | run: primary 2,400 (1.3 s), calibration 4,000 on `multinode` and `crossfit` (1.3 s and 1.8 s), DR 5 × 1,200 (1.3 s; the policy arms share the fits), untargeted 1,200 (0.4 s), ladder 800 (6.5 s per triple), `iterated_mean_difference` 800 (1.0 s): about 29,800 fit-seconds. Pilot: calibration 8,000 on both labels, wrong learners 4 × 800, fits-differ 200, the IC gap: about 30,000 fit-seconds | about 21 for the run and 21 for the pilot, from (b1)'s measured ratio of 2.5 core-seconds per fit-second; about 40 in all, 60 with a 1.5× margin |
+| (b2), rev 3.6 | run: primary 2,400 (1.3 s), calibration 4,000 on `multinode` and `crossfit` (1.3 s and 1.8 s), DR 5 configurations × 1,200 (1.3 s; the rule and policy arms share the fits, rev 3.6 adds none), untargeted 1,200 (0.4 s), ladder 800 (6.5 s per triple), `iterated_mean_difference` 800 (1.0 s): about 29,800 fit-seconds. Pilot: calibration 8,000 on both labels, wrong learners 4 × 800, fits-differ 200, the IC gap: about 30,000 fit-seconds | about 21 for the run and 21 for the pilot, from (b1)'s measured ratio of 2.5 core-seconds per fit-second; about 42 in all, 60 with a 1.5× margin; unchanged by rev 3.6's law, since one more hazard column and the added arms cost no fits |
 
 Both figures are placeholders until each smoke times one replicate of every cell. The smoke also
 records the node-walk step counts, the one input assumed here.
@@ -1990,7 +2152,8 @@ of its SE ratio contains 1, its coverage is consistent with 0.95 and the diagnos
 No comparator. R `ltmle` fits iterated means, `survtmle` a baseline treatment only, `lmtp` iterated
 means; none fits these hazard targets, so the evidence is labelled Python property evidence with no
 comparator, which never blocks (`guide/science.md`, Theory and comparators). For (b), see the
-paragraph above: R `ltmle` and `lmtp` compute its estimand by the iterated-mean algorithm.
+paragraph above: R `ltmle` and `lmtp` compute its estimand by the iterated-mean algorithm, and that is
+the one reason the (b1) and (b2) pages give.
 
 Runs: cloud runner threads (each study is under 24 hours on 4 cores), unless the local queue is idle
 and faster. Fix-row studies keep priority.
@@ -2053,7 +2216,8 @@ Per PR, in the same PR:
     (b2) pending, `method-evidence/hazard-time-varying.md:425` and `hazard-multinode.md:417`, point to
     the new page (their provenance sentences naming plan X70 stay).
   - `HAZARD_ROADMAP` (`hazard.py:181`) and `tests/unit/test_hazard_refusals.py:78` go with H2 (3.4);
-    a grep for "X70" in `src/` then finds nothing, and in `docs/` only provenance and the delivered page.
+    no refusal names X70 any more (comments and support rows in `src/` still name its parts, which is
+    history, and `docs/` keeps provenance and the delivered page).
   - The capability sweep and plot matrix entries of 3.4 land in the same PR, before merge.
 - Prose procedure: `python -m tests.prose`, judge, `--update`, `accepted:` reasons;
   `nox -s docs` before each handoff.
@@ -2068,8 +2232,11 @@ Per PR, in the same PR:
 4. PR (b1), held designs with covariates after baseline. It needs (c), for `slot_design` and the
    weighted `HazardInputs` form, and nothing from (a), so it may run before or after (a). It narrows
    H2 to designs with a treatment at several nodes. Study `hazard-time-varying`.
-5. PR (b2), designs with a treatment at several nodes and covariates after baseline. It starts from
-   `main` da494a02, where (b1) and (a) have merged. It builds on (b1)'s backward pass and on (a)'s
+5. PR (a-report) (rev 3.6, 3.3a): `nuisance_models()` and the calibration plot of a multi-node
+   hazard fit read each hazard at the observed treatment. From `main` da494a02; no study; it lands
+   before (b2).
+6. PR (b2), designs with a treatment at several nodes and covariates after baseline. It starts from
+   `main` after PR (a-report), with (b1) and (a) merged at da494a02. It builds on (b1)'s backward pass and on (a)'s
    `is_multinode`, node-kind check (H22) and multi-node routing in `estimator.py`, two sites of which
    it bypasses; it uses none of (a)'s path slots, and it adds the current-level prediction mode of
    `fit_hazards` itself (rev 3.5 note). It removes H2 and closes X70. Study
@@ -2095,7 +2262,8 @@ Rev 3.1 adds these, for the person and the plan review. Rev 3.2 closes 6, 9 and 
 
 6. *Build (b)?* **Closed 2026-11-13: option A**, chosen by Eric. Built as (b1) and (b2) (section 7).
 7. *A modified treatment policy or an odds tilt on a multi-node design with covariates after baseline
-   (H27).* A follow-up, not in (b2) (rev 3.5 asks again for tilts; see the list below). Plan review 3 (finding 3) gives the argument: on the backward pass
+   (H27).* A follow-up, not in (b2); confirmed by the row thread on 2026-11-14 for MTPs and tilts
+   alike. Plan review 3 (finding 3) gives the argument: on the backward pass
    a tilt at a categorical node adds no slot and its density is evaluated at the observed $H_k$, so the
    H26 obstacle is gone; an MTP's shift on a categorical node lands on an existing level, and the H15
    obstacle is gone too (2.5.9). Each EIF would be the shipped iterated-mean one regrouped. Lifting H27
@@ -2121,28 +2289,16 @@ Rev 3.1 adds these, for the person and the plan review. Rev 3.2 closes 6, 9 and 
     panels, with (d)'s per-unit coefficients, could solve an MSM coefficient score. Neither is needed
     for an acceptance item.
 
-Rev 3.5 adds these:
+Rev 3.5 added 13 to 15; rev 3.6 records the row thread's answers of 2026-11-14:
 
-13. *Declared factors on (b2) designs.* At da494a02 H26 refuses a declared treatment factor after
-    node 1 and a declared retention factor at any node, because (a)'s path walk needs the mechanism
-    along counterfactual paths. The backward pass reads both at the observed history, so they are
-    exact on (b2) designs. The plan applies H26 to (a)'s designs only and adds a witness (4.4).
-14. *The nuisance-report defect of (a)* (rev 3.5 note, item 7). The plan fixes it in (b2), since (b2)
-    touches the same arrays. It changes a report, not an estimate.
-15. *A competing-cause cell in the (b2) study.* The plan keeps two causes on unit tests (law-as-data
-    witnesses on the two-cause (M)), since the cause recursion is (b1)'s and `hazard-time-varying`
-    gates it. A two-cause fit label would add about 15 core-hours.
+13. *Declared factors on (b2) designs.* **Closed: they fit.** At da494a02 H26 refuses a declared
+    treatment factor after node 1 and a declared retention factor at any node, because (a)'s path walk
+    needs the mechanism along counterfactual paths. The backward pass reads both at the observed
+    history, so they are exact on (b2) designs. H26 applies to (a)'s designs only, with a witness (4.4).
+14. *Removed* (rev 3.6): the nuisance-report defect of (a) is fixed in this row by PR (a-report)
+    (3.3a), as `guide/science.md` requires.
+15. *A competing-cause cell in the (b2) study.* **Closed: no.** Two causes stay on unit tests
+    (law-as-data witnesses on the two-cause (M)); the cause recursion is (b1)'s, and
+    `hazard-time-varying` gates it.
 
-**For Eric (rev 3.5).** Each needs an answer before the (b2) implementation starts, except where
-noted; the plan proceeds on the recommendation.
-
-- *Lift H27 for odds tilts in (b2)?* Recommend yes. With H26 off on these designs a tilt is a known
-  policy at the observed history, read by the shipped `_resolve_tilts`. The cost is a law-as-data
-  witness and a weight-agreement case. MTPs keep H27 (they need shifted-level slots and the ratio).
-- *Let declared treatment and retention factors fit on (b2) designs (question 13)?* Recommend yes;
-  the plan is written that way.
-- *Fix (a)'s nuisance report inside the (b2) PR (question 14)?* Recommend yes, with its test; the
-  alternative is a separate Fix row.
-- *Two causes in the (b2) study (question 15)?* Recommend no: unit tests only.
-- *The fits-differ reading (question 11)* stays reported with no floor. This needs no answer before
-  (b2).
+**For Eric (rev 3.6).** None open.
