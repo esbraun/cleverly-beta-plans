@@ -48,7 +48,10 @@ Acceptance limits: gain (estimate wall time, baseline over candidate, lower 95% 
 
 ## Results
 
-Acceptance pairs, 7 per cell (`results/accept-summary.jsonl`; 300k and 1m from the runner).
+Acceptance pairs, 7 per cell. 10k and 100k ran in the part thread (`results/accept-summary.jsonl`);
+300k and 1m ran in the runner thread "Run adaptive TMLE timing comparison" on a separate 4-core
+cloud machine (`results/accept-A-large-summary.jsonl`, plans branch `claude/x106-e-runner` at
+`4b4b7ec8`). Every record shows its arm's head, sentinel, worktree and threads at 1.
 
 | cell | n | fit s, baseline | fit s, candidate | ratio | 95% bounds | fit-stage MiB, base / cand | whole-process MiB, base / cand | verdict |
 | --- | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
@@ -57,11 +60,12 @@ Acceptance pairs, 7 per cell (`results/accept-summary.jsonl`; 300k and 1m from t
 | P | 100k | 29.75 | 5.70 | 5.23 | 4.86 to 5.62 | 600 / 487 | 864 / 750 | pass |
 | D | 100k | 79.43 | 16.72 | 4.75 | 4.51 to 5.01 | 608 / 508 | 873 / 774 | pass (wall limit) |
 | W | 100k | 149.84 | 32.82 | 4.57 | 4.45 to 4.69 | 981 / 793 | 1,257 / 1,069 | pass |
-| A | 300k | pending (runner) | | | | | | |
-| A | 1m | pending (runner) | | | | | | |
+| A | 300k | 256.9 | 53.7 | 4.78 | 4.55 to 5.02 | 1,286 / 1,055 | 1,592 / 1,360 | pass |
+| A | 1m | 985.0 | 195.0 | 5.06 | 4.77 to 5.37 | 4,211 / 3,434 | 4,646 / 3,869 | pass |
 
 The fit-stage memory ratio (candidate over baseline) is 0.79 to 0.84 in every cell, below the
-1.05 limit; the upper bounds are in the summary file. Pilot verdicts (`results/pilot-summary.jsonl`)
+1.05 limit (0.82 at 300k and 1m); the upper bounds are in the summary files. At 1m the
+whole-process peak falls from 4.5 GiB to 3.8 GiB. Pilot verdicts (`results/pilot-summary.jsonl`)
 do not count: the pilots ran without `--gain`, so their `cell_verdict` reads fail for the gain
 cells by construction (implementation review finding 8).
 
@@ -73,7 +77,7 @@ remainder is nuisance fitting, the dictionary, `_RLoss` construction and per-pen
 ## Semantics
 
 - Output hashes (estimate, SE, influence curve, every selection's columns, risks, coefficients
-  and penalty, passes, convergence, epsilons) equal between arms in all 35 acceptance pairs and
+  and penalty, passes, convergence, epsilons) equal between arms in all 49 acceptance pairs and
   all 25 pilot pairs.
 - Frozen-baseline check (`results/frozen-reference-check.log`): the test file of `2c0de296`,
   which held a verbatim copy of the baseline code, passes against the candidate (30 tests), and
@@ -99,8 +103,8 @@ native code.
 
 ## Verdict per component
 
-- **E1: READY** for A 10k, A 100k, P, D and W (implementation review: READY). A 300k and 1m:
-  pending the runner.
+- **E1: READY.** Every cell passes its declared limits: A at 10k, 100k, 300k and 1m, P, D and
+  W (implementation review: READY). The claim covers these configurations only.
 - **E2: not pursued** (gate not met).
 
 ## Rollback and follow-up
