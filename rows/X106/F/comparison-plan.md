@@ -1,6 +1,8 @@
 # X106 part F comparison plan: plot display limits and shared preparation
 
-Rev 1, 2026-11-14 (cloud thread "Limit plot display and share nuisance report"). It fills, per
+Rev 2, 2026-11-14 (cloud thread "Limit plot display and share nuisance report"). Rev 2 adopts
+every finding of the [design review](design-review.md) (B1, B2, M1 to M3, X1, X2, m1 to m7, N1 to
+N3); the finding ids are cited where each change lands. It fills, per
 component, every field of the [review procedure](../../../external-review/scaling-assessment-2026-11-14/review-procedure.md)'s
 "Review the plan before implementation", under the shared method of [plan.md](../plan.md)
 section 2, for part F (plan.md 3.6, and the F rows of 3.13). Plan review of `plan.md` approved no
@@ -42,6 +44,13 @@ component; this file is what the design review judges.
   incremental `construction` RSS ratio at most 1.05 with a 20 MiB floor, sized as plan.md 2.2
   says. For D components the candidate is called with the new option at its default (`None`)
   and, separately, with the option set.
+- **Deterministic exports (X1).** The harness sets `rcParams["svg.hashsalt"] = "x106f"` and saves
+  SVG with `metadata={"Date": None}` and PDF with `metadata={"CreationDate": None}`, and records
+  these settings in each stage record; without them Matplotlib writes a date into both formats and
+  random ids into SVG, so bytes differ between saves of one figure.
+- **Memory at the acceptance cells (m6).** For E components the incremental `construction` RSS
+  ratio (candidate over baseline) is at most 1.05 with a 20 MiB floor at every acceptance cell, not
+  only at 10k, judged on the same pairs as the timing.
 - **Display claims (D components).** The primary benefit is deterministic: drawn vertex or
   segment count and exported SVG and PDF bytes. Each such cell is run twice per arm and must give
   identical counts and bytes (a determinism check, not a pairing); no timing threshold is
@@ -59,6 +68,9 @@ component; this file is what the design review judges.
 - **Library and native code.** No new dependency and no native code. Every component uses NumPy
   and Matplotlib routines already in use (`np.sort`, `np.searchsorted`, `np.histogram`,
   `LineCollection` through `vlines`/`hlines`).
+- **Draft code and the arms.** The E components were drafted in the main checkout while the
+  design review ran (the review noted it). Acceptance runs never use that checkout: the candidate
+  arm is a worktree at a pushed commit of the branch, per the isolation rule above.
 - **Owner.** This thread implements; an Opus medium subagent reviews the design
   (`design-review.md`) and the implementation (`impl-review.md`). Rollback: revert the
   component's commit; each new option is additive and defaults to today's drawing.
@@ -90,7 +102,7 @@ assessment did not name. The forest summary is not a cost at these sizes.
 | id | public entry | mode | claim |
 | --- | --- | --- | --- |
 | F1a | `influence(..., max_points=None)` | D | bounded drawn vertices and export bytes, exact diagnostics |
-| F1b | rasterized influence line | D | measured alternative to F1a; decision rule fixed below |
+| F1b | rasterized influence line | D | measured and reported only (M2) |
 | F1c | `influence` reads the Kish count off its own unit values | E, bitwise | construction time at 1m |
 | F2 | `curve(..., max_rug_points=None)` | D | explicit, row-order-free rug limit |
 | F3 | `zipper(..., max_intervals=None)` | D | bounded segments and export bytes, exact coverage |
@@ -105,19 +117,23 @@ assessment did not name. The forest summary is not a cost at these sizes.
 
 - **Entry and configurations.** `influence(source, *, max_points=None, ...)` on every source it
   accepts today (a `ParameterEstimate`, any fitted result with estimates, clustered or not).
-- **Bottleneck.** `_diagnostics.py:1777-1784` draws `count + 1` vertices: 1,000,001 at 1m
+- **Bottleneck.** `_diagnostics.py:1789-1796` draws `count + 1` vertices (N1): 1,000,001 at 1m
   (assessment `influence-1000000.log`). Matplotlib's path simplification shrinks the exported SVG
   (53 KiB) but the artist keeps every vertex, and simplification is a renderer setting the
   package does not control.
 - **Change.** The exact `fraction` and `share` arrays (full sort, cumulative sums, top point and
   every note) are computed as today. Only the line's vertices are reduced when
   `max_points < count + 1`. Because both coordinates rise from 0 to 1, the L1 arc length from the
-  origin is `s = fraction + share`, strictly increasing from 0 to 2. Kept indices are
-  `searchsorted(s, linspace(0, 2, max_points - 3), side="left")`, joined with `{0, top, count}`
-  and de-duplicated, so at most `max_points` vertices are drawn and the endpoints and the top-1%
-  point are exact vertices. Between two kept vertices `i < j` every dropped vertex `k` has
-  `s_k - s_i < 2 / (max_points - 4)`, so it lies within that L1 distance of the drawn chord; the
-  test below states the bound as a vertical gap in axis units.
+  origin is `s = fraction + share`, strictly increasing from 0 to about 2. Kept indices are
+  `minimum(searchsorted(s, linspace(0, 2, max_points - 3), side="left"), count)`, joined with
+  `{0, top, count}` and de-duplicated, so at most `max_points` vertices are drawn and the
+  endpoints and the top-1% point are exact vertices. The clip is required (B1): `share[-1]` is a
+  sequential cumulative sum over a pairwise total, so `s[-1]` can fall just below 2 and the last
+  target would index past the end (the review hit this on 6 of 20 Student-t curves). Between two
+  kept vertices `i < j` every dropped vertex `k` has `s_k - s_i < 2 / (max_points - 4)`. The curve
+  is concave (squares sorted largest first), so it lies above every chord and the vertical gap at
+  `k` is at most `share_k - share_i <= s_k - s_i` (N2); the test states the bound as a vertical gap
+  in axis units.
 - **Validation.** `max_points` must be an `int` (not `bool`) of at least 16, else `ValueError`
   naming the argument. `None` draws every vertex, as today.
 - **Notes.** When vertices are dropped, one note: "Line drawn through {kept} of {count + 1}
@@ -131,13 +147,16 @@ assessment did not name. The forest summary is not a cost at these sizes.
   PDF bytes of the 1m figure reported for both arms and for F1b.
 - **Nonregression.** Default call: drawn arrays equal to baseline (witness W-F1-default);
   10k small-data limits of section 0.
-- **Witnesses.** (W-F1-gap) on 5 fixtures (n in {50, 1,000, 100,000}, a curve with one unit
+- **Witnesses.** All F1a witnesses use `max_points = 16` unless stated, so every fixture is
+  reduced (M1). (W-F1-gap) on 6 fixtures (n in {50, 1,000, 100,000}, a curve whose `s[-1] < 2`
+  (B1), a curve with one unit
   carrying 90% of the sum of squares, a clustered curve), the largest vertical gap between the
   drawn polyline and the exact one, evaluated at every exact vertex with `np.interp`, is at most
   `2 / (max_points - 4)`; (W-F1-exact) the first and last drawn vertices and the top point are
   bitwise the exact ones, and the annotation, subtitle and Kish note equal the unlimited call's;
   (W-F1-mut) a mutation control: a selector that omits `top` from the joined set must fail
-  W-F1-exact on the 90% fixture; (W-F1-default) `max_points=None` and `max_points >= count + 1`
+  W-F1-exact on the 90% fixture at `max_points = 16`, and the test first asserts that the
+  unjoined grid does not contain `top` there, so the control cannot pass vacuously (M1); (W-F1-default) `max_points=None` and `max_points >= count + 1`
   draw arrays bitwise equal to the baseline's `fraction, share`.
 
 ### F1b: rasterized influence line (D, measured alternative)
@@ -146,11 +165,10 @@ assessment did not name. The forest summary is not a cost at these sizes.
   8). Cells: 1m and clustered 1m, `max_points=None`, line `rasterized=True` versus not, and F1a at
   2,000. Metrics: SVG and PDF bytes, `save_svg` and `save_pdf` times (paired, 5 pairs, reported),
   in-memory vertices.
-- **Decision rule, fixed now.** F1a ships, because rasterizing keeps every vertex in memory and in
-  Agg drawing, which F1a's bound is about. Rasterizing is adopted in addition, as the line's
-  setting when `max_points` reduces nothing, only if it cuts the 1m PDF or SVG bytes by at least
-  half against the unrasterized line and the zoomed raster is no worse than the F1a polyline
-  bound at the default 100 dpi export. Otherwise it is reported and not adopted.
+- **Report only (M2).** F1a ships. Rasterizing is measured and reported in `acceptance.md`
+  and is not adopted in F: adopting it for the default call would change default exports, against
+  the D rule that `None` draws what it draws today, and an opt-in would add a second display
+  option for a benefit F1a already gives. A later request can add it behind its own option.
 
 ### F1c: Kish count from the plot's own unit values (E, bitwise)
 
@@ -182,17 +200,23 @@ assessment did not name. The forest summary is not a cost at these sizes.
 - **Change.** `None` keeps today's stride and draw exactly. An integer `m >= 0` selects, when the
   panel has more than `m` values, the `m` evenly spaced order statistics
   (`np.sort(values)[round(linspace(0, size - 1, m))]`), so the drawn rug does not depend on row
-  order and represents the panel's distribution to 1/m in rank. `m = 0` draws no rug. A bool or
+  order and represents the panel's distribution to 1/(m - 1) in rank (N3). `m = 0` draws no rug
+  and `m = 1` draws the panel's minimum. A bool or
   negative value raises `ValueError`.
 - **Deviation from plan.md 3.6.** The plan names `random_state=`. A seeded random sample is
   reproducible only with the seed and still varies between seeds; evenly spaced order statistics
   are deterministic, row-order invariant and spread exactly over the ranks, so no seed is needed
   and `random_state` is not added. The design review is asked to confirm this.
-- **Notes.** When ticks are thinned, one note per figure: "Rug: {m} of {size} rows' {modifier}
-  values per panel, evenly spaced in rank." The default stride also gains a note, "Rug: every
-  {k}th of {size} rows' {modifier} values, in row order", because the current silent cap is
-  exactly what the procedure says a limit must disclose; this changes the default figure's notes
-  only, not its artists. It is listed in the PR description.
+- **Notes.** When ticks are thinned, one note per figure: "Rug: at most {m} of each panel's
+  rows' {modifier} values, evenly spaced in rank ({largest} rows in the largest panel)." With
+  `m = 0`: "No rug is drawn." With `m = 1`: "Rug: each panel's smallest {modifier} value only."
+  The default stride also gains a note, only when some panel holds more than 20,000 values (stride
+  above 1): "Rug: at most 20,000 ticks per panel; a panel with more rows draws every k-th row in
+  row order ({largest} rows in the largest panel)." One figure-level note holds the largest panel's
+  count because `by=` panels differ in size (m1). This is the current silent cap disclosed, which
+  the procedure asks of a limit; it changes the default figure's notes only, not its artists, and
+  is declared here as the one permitted change to default output (m1). `test_plotting_curves.py`
+  and the whole `test_documentation_runtime.py` are run for notes that tests pin.
 - **Cells.** The assessment's conditional TMLE fixture (`curve_effect`, simultaneous bands on) at
   100k and 300k, and its fixed-sieve EP fixture at 1m (the TMLE 1m fit timed out in the
   assessment; the rug does not depend on the engine). `max_rug_points` in {default, 2,000, 0}.
@@ -209,10 +233,12 @@ assessment did not name. The forest summary is not a cost at these sizes.
 - **Entry.** `zipper(study, *, max_intervals=None, ...)` on every `StudyResult`.
 - **Bottleneck.** One segment per replication per panel (`_zipper.py:212-224`); exact vector
   exports grow with B, and lines merge long before B reaches 10,000 on a 2.6 in panel.
-- **Change.** `None` draws every interval, as today. An integer `m >= 2` draws, per panel with more
+- **Change.** `None` draws every interval, as today. An `int` (not `bool`) `m >= 2` draws, per
+  panel with more
   than `m` replications, the intervals at the `m` evenly spaced ranks of the sorted centres,
   including the first and last, at their original heights, so the axis still spans every
-  replication. Line width uses the drawn count. Subtitle coverage, the below and above counts in
+  replication. Line width uses the drawn count. Any other value raises `ValueError` naming the
+  argument (m2). Subtitle coverage, the below and above counts in
   the notes, and `n_failed` keep using every replication.
 - **Notes.** "Drawn: {m} of {B} intervals per panel, evenly spaced by sorted centre (both ends
   kept); {estimand}: {misses drawn} of the drawn intervals miss, {misses} of {B} in the study."
@@ -238,8 +264,11 @@ assessment did not name. The forest summary is not a cost at these sizes.
   calls (`validation.nuisance.nuisance_diagnostics`, `assessment._longitudinal_nuisances`,
   `survival.diagnostics.nuisance_report`), `calibration(result)` then `learners(result)` (and
   `result.diagnostics.nuisance_models()` after them) build the report once per result, on the
-  point, longitudinal and continuous-survival matrix fixtures; a control that clears
-  `assessment_cache` between the calls must count two.
+  point, longitudinal and continuous-survival matrix fixtures (where one of the two plots
+  refuses, as calibration does on continuous survival and learners on `ltmle_repeats`, the count
+  is still one, since both reach the report before refusing). The control that clears
+  `assessment_cache` and repeats the calls must count two; it runs on the point fixture, where
+  both plots draw (m3).
 
 ### F4b: calibration-only preparation (not pursued in F)
 
@@ -250,9 +279,10 @@ assessment did not name. The forest summary is not a cost at these sizes.
   which read the full report) would compute them twice, and the report object would need lazy
   fields that every reader of `nuisance_models()` sees. After A3a the remaining non-plot share is
   expected below a quarter of the cold call.
-- **Recorded measurement.** After part A merges, cold `calibration(result)` at 1m is re-measured
-  on main (one run, reported in `acceptance.md`) with the share spent on fields the plot does not
-  read. If that share is at least 0.5 s and at least a third of the call, F opens a follow-up
+- **Recorded measurement.** After part A merges, on main at 1m (point fixture), the share is the
+  median of 3 unprofiled timings of `nuisance_diagnostics(result)` minus the median of 3 timings
+  of building only what the plot reads (`_calibration_table` and `_recalibration` per probability
+  model, called directly), as a fraction of the first (m4); reported in `acceptance.md`. If that share is at least 0.5 s and at least a third of the call, F opens a follow-up
   component with its own comparison plan before F closes; otherwise F4b is closed with that
   measurement.
 
@@ -275,9 +305,13 @@ assessment did not name. The forest summary is not a cost at these sizes.
   fitted point result can have (the fit refuses an empty arm). The matrix test pins every family's
   overlap outcome, and a directed test runs `overlap` on every family whose `positivity_report`
   succeeds or refuses and requires the same outcome.
-- **Cells.** Point fixture at 100k, 300k, 1m; a three-arm fixture at 1m (multi-arm route).
+- **Cells.** Point fixture at 100k, 300k, 1m; a three-arm fixture at 1m (multi-arm route),
+  reported only, not gated (m5).
   **Threshold** 1.5 on `construction` at 100k and 1m.
-- **Witnesses.** (W-F4c-bars) bar heights, edges and the y-limits of every panel bitwise equal to
+- **Witnesses.** (W-F4c-sweep) on every matrix family and every capability-sweep kind (114), the
+  figure (bars, y-limits, annotations, notes) or refusal (type, message, reason) and the warnings
+  recorded with `catch_warnings(record=True)` equal those drawn when the full report is built for
+  the refusals (m5); (W-F4c-bars) bar heights, edges and the y-limits of every panel bitwise equal to
   the baseline's on binary, three-arm and weighted fixtures, read through a baseline copy of the
   two histogram passes kept in the test; (W-F4c-refuse) every refusal `positivity_report` raises
   (augmented trial, continuous survival, natural course, continuous treatment) is raised by
@@ -294,18 +328,26 @@ assessment did not name. The forest summary is not a cost at these sizes.
   quarter of the median `forest` construction, F4d is implemented with its own section added to
   this plan and reviewed before code. Otherwise F4d is closed with the stage-0 records.
 
+- **Stage 0 result (2026-11-14, `evidence/2026-11-14/stage0_forest.jsonl`).** Median `summary()`
+  and `forest` construction: point 1m 0.037 s and 0.049 s; one-level `TMLEResultSet` 1m 0.082 s
+  and 0.105 s; longitudinal no-band 1m 0.049 s and 0.068 s; conditional fit 100k 0.004 s and
+  0.013 s. No cell reaches 0.1 s, so F4d is closed with no change.
+
 ### F4e: balance ranks covariates once (E, bitwise)
 
 - **Bottleneck.** `_shown_covariates` (`_weights.py:591-624`) calls `largest()` per covariate
-  and attribute, each scanning every row: O(P^2 A). `ranked` sorting and `covariates.index` in the
-  final sort key add O(P^2) again.
+  and attribute, each scanning every row: O(P^2 A). `covariates.index` in the final sort key and `len(set(kept))` on each loop
+  iteration add O(P^2) and O(P |kept|) (m7); `ranked` sorting and
+  the final sort key are otherwise unchanged.
 - **Change.** One pass over `summary.rows` builds, per covariate, the largest finite absolute
   `smd_unweighted` and `smd_weighted` (0.0 when none is finite) in first-appearance order, and a
   position map replaces `covariates.index`. The kept set, `max` tie rule (first maximum in
   covariate order), the `sorted` stability, and the final order are unchanged.
 - **Cells.** Prepared `CovariateBalance` from point fits at n = 4,000 with P in {200; 1,000;
   5,000} independent normal covariates and L2-penalized logistic learners (fixture recorded with
-  its seed); the public call is `balance(prepared)`. **Threshold** 1.5 on `construction` at
+  its seed); the public call is `balance(prepared)`. P = 5,000 is extrapolated from P = 1,000, so
+  stage 0 records the baseline `balance(prepared)` at P = 5,000 (3 runs, one profile) before the
+  pilot (m7). **Threshold** 1.5 on `construction` at
   P = 5,000; P = 200 is the small-data control (limits of section 0).
 - **Witnesses.** (W-F4e) `(order, hidden)` equal to a baseline copy of the old function kept in
   the test, on fixtures with ties in before and after values, NaN and infinite SMDs, categorical
@@ -316,42 +358,62 @@ assessment did not name. The forest summary is not a cost at these sizes.
 ### F4f: balance pagination (D)
 
 - **Entry.** `balance(source, *, max_covariates=30, page=None, ...)`, on every source `balance`
-  draws (point results and prepared `CovariateBalance`, summary and panels views), and on the
-  over-time route that X103 added, which has the same soft cap
-  (`_balance_time.py:220`, `(above + rest)[: max(max_covariates, len(above))]`) and pages the
-  same way over its own ranking.
+  draws: point results and prepared `CovariateBalance` (summary and panels views), and the
+  over-time route that X103 added, which has the same soft cap (`_balance_time.py:220`,
+  `(above + rest)[: max(max_covariates, len(above))]`) applied per panel.
 - **Why.** Today `max_covariates` is a soft cap: every covariate flagged after weighting is drawn,
   so a fit with 800 flagged covariates draws 800 rows, and a covariate that is not flagged and
   not in the top 30 cannot be drawn at all.
-- **Change.** `None` keeps today's selection exactly. An integer `page >= 1` ranks every
-  covariate (flagged first, largest after-weighting difference first, then the rest by the
-  larger of the two differences, ties in covariate order) and draws ranks
+- **Change, point route.** `None` keeps today's selection exactly. An `int` (not `bool`)
+  `page >= 1` ranks every covariate (flagged first, largest after-weighting difference first,
+  then the rest by the larger of the two differences, ties in covariate order) and draws ranks
   `(page - 1) * max_covariates + 1` to `page * max_covariates`, a hard count, sorted for drawing
-  as today. A page past the last raises `ValueError` naming the number of pages.
-- **Notes.** "Page {page} of {pages}: covariates ranked {first} to {last} of {P}, flagged
-  covariates first ({flagged} flagged in all)." Subtitle, threshold line and every count are
-  computed from all covariates, as today.
+  as today. Pages = `ceil(P / max_covariates)`; a page past the last, or any other value, raises
+  `ValueError` naming the argument and the number of pages (m2).
+- **Change, over-time route (M3).** Each panel (exposure node and contrast) keeps its own ranking,
+  `above + rest` as that route builds it today, and page k draws ranks
+  `(k - 1) * max_covariates + 1` to `k * max_covariates` of each panel. Pages = the largest
+  panel's page count. A panel with fewer ranks than the page starts at draws no rows and is
+  labelled "No covariates on this page"; the figure note names those panels. A page past the
+  largest panel's last raises `ValueError` naming the number of pages.
+- **Notes (B2).** With `page` set, the page note replaces the soft-cap note ("{hidden} covariates
+  are not drawn. Every covariate above the threshold after weighting is drawn, then ...",
+  `_weights.py:915-918`; over time `_balance_time.py:341-344`), which would be false on a page
+  that leaves out flagged covariates. Point route: "Page {page} of {pages}: covariates ranked
+  {first} to {last} of {P}, flagged covariates first ({flagged} flagged in all)." Over time:
+  "Page {page} of {pages}: each panel's covariates ranked {first} to {last}, flagged covariates
+  first; {panels} have none on this page." Subtitle, threshold line and every count are computed
+  from all covariates, as today. The F4f display contract compares every other note.
 - **Coordination.** X103 merged (#678); its thread is told before F touches `_weights.py` and
   `_balance_time.py`.
-- **Witnesses.** (W-F4f-cover) concatenating every page's covariates gives every covariate once;
-  (W-F4f-flag) every flagged covariate is on a page before any unflagged one; (W-F4f-default)
-  `page=None` draws exactly the baseline rows; display contract of section 0.
+- **Witnesses.** (W-F4f-cover) concatenating every page's covariates gives every covariate once,
+  on the point route and per panel over time; (W-F4f-flag) every flagged covariate is on a page
+  before any unflagged one; (W-F4f-note) with `page` set the soft-cap sentence is absent and the
+  page note present, and every other note equals the unpaged call's; (W-F4f-default) `page=None`
+  draws exactly the baseline rows; (W-F4f-empty) an over-time panel past its end draws no rows and
+  is named in the note.
 
 ## 3. Option table (plan.md M11)
 
 | option | plot and families where it applies | elsewhere | pinned by | docs |
 | --- | --- | --- | --- | --- |
-| `max_points` | `influence`, every source it draws | none: only `influence` gains it | matrix limited call; `test_plotting_x106_display.py` | `influence` docstring; "Large data" section of `docs/api/plotting.md` |
+| `max_points` | `influence`, every source it draws | none: only `influence` gains it | matrix limited call; `test_plotting_x106.py` | `influence` docstring; "Large data" section of `docs/api/plotting.md` |
 | `max_rug_points` | `curve`, conditional-effect view | other `curve` routes: accepted, no rug to limit (docstring says so) | matrix limited call on every family `curve` draws | `curve` docstring; same section |
-| `max_intervals` | `zipper`, every `StudyResult` | none | `OTHER_INPUTS` limited call; new module | `zipper` docstring; same section |
+| `max_intervals` | `zipper`, every `StudyResult` | none | new module (zipper takes no fitted result, so it has no matrix row) | `zipper` docstring; same section |
 | `page` | `balance`, point results, prepared balance, both views, over time | none | matrix limited call; new module | `balance` docstring; same section |
 
 The matrix test (`tests/unit/test_plotting_result_matrix.py`) gains a `LIMITED` table (plot to
-its limit keyword and a small value) and one parametrized test: on every family, the limited call
-gives the same `outcome()` as the plain call, so a limit can neither make a plot draw where it
-refused nor refuse where it drew. No family is added. The new module
-`tests/unit/test_plotting_x106_display.py` holds the witnesses above. The PR merges main right
-before merging, as matrix-touching PRs must.
+its limit keyword and a small value) and one parametrized test over every family (X2):
+
+- where the plain call refuses, the limited call refuses with the same `outcome()`;
+- where the option applies and reduces (the plain figure holds more than the limit), the drawn
+  count is at most the limit and the display-limit note is present;
+- where the option applies and does not reduce, or the table says no effect (the `curve` routes
+  with no rug), the drawn arrays and every note equal the plain call's.
+
+So an option that is silently ignored fails, and so does one that changes a figure it should not.
+No family is added. The new module `tests/unit/test_plotting_x106.py` holds the witnesses above,
+including zipper's. The PR merges main right before merging, as matrix-touching PRs must.
 
 ## 4. Docs
 
