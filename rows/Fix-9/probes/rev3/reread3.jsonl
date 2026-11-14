@@ -1,0 +1,383 @@
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 0, "grid": "v3", "B": 40, "step": 0.43388, "second": 0.27214, "nearest": 0.2671}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 0, "grid": "v4", "B": 40, "step": 0.43388, "second": 0.27214, "nearest": 0.2671}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 10, "grid": "v3", "B": 39, "step": 2.07933, "second": 0.83481, "nearest": 0.63635}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 10, "grid": "v4", "B": 39, "step": 2.07933, "second": 0.83481, "nearest": 0.63635}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 11, "grid": "v3", "B": 39, "step": 0.44457, "second": 0.31686, "nearest": 0.315}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 11, "grid": "v4", "B": 39, "step": 0.44457, "second": 0.31686, "nearest": 0.315}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 12, "grid": "v3", "B": 42, "step": 0.36354, "second": 0.2881, "nearest": 0.28345}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 12, "grid": "v4", "B": 40, "step": 0.37702, "second": 0.34996, "nearest": 0.34202}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 13, "grid": "v3", "B": 41, "step": 0.49883, "second": 0.33779, "nearest": 0.27948}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 13, "grid": "v4", "B": 41, "step": 0.49883, "second": 0.33779, "nearest": 0.27948}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 14, "grid": "v3", "B": 43, "step": 0.69467, "second": 0.33215, "nearest": 0.3273}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 14, "grid": "v4", "B": 41, "step": 0.66329, "second": 0.30384, "nearest": 0.30682}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 15, "grid": "v3", "B": 45, "step": 0.36528, "second": 0.26167, "nearest": 0.26777}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 15, "grid": "v4", "B": 39, "step": 0.57575, "second": 0.26682, "nearest": 0.27316}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 16, "grid": "v3", "B": 44, "step": 0.41232, "second": 0.24152, "nearest": 0.25433}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 16, "grid": "v4", "B": 42, "step": 0.48848, "second": 0.24018, "nearest": 0.25521}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 17, "grid": "v3", "B": 40, "step": 1.84101, "second": 0.85606, "nearest": 0.81927}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 17, "grid": "v4", "B": 40, "step": 1.84101, "second": 0.85606, "nearest": 0.81927}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 18, "grid": "v3", "B": 43, "step": 0.33105, "second": 0.25519, "nearest": 0.25363}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 18, "grid": "v4", "B": 39, "step": 0.36271, "second": 0.26966, "nearest": 0.26495}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 19, "grid": "v3", "B": 43, "step": 0.38822, "second": 0.26973, "nearest": 0.22585}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 19, "grid": "v4", "B": 39, "step": 0.37999, "second": 0.25544, "nearest": 0.22243}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 1, "grid": "v3", "B": 46, "step": 0.36068, "second": 0.27715, "nearest": 0.2601}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 1, "grid": "v4", "B": 40, "step": 0.38689, "second": 0.28807, "nearest": 0.26716}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 2, "grid": "v3", "B": 43, "step": 0.66534, "second": 0.28992, "nearest": 0.25633}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 2, "grid": "v4", "B": 41, "step": 0.53823, "second": 0.26005, "nearest": 0.2371}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 3, "grid": "v3", "B": 42, "step": 0.47848, "second": 0.26928, "nearest": 0.30406}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "step": 0.45033, "second": 0.26612, "nearest": 0.29791}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 4, "grid": "v3", "B": 48, "step": 0.4015, "second": 0.28339, "nearest": 0.28167}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 4, "grid": "v4", "B": 42, "step": 0.38552, "second": 0.23644, "nearest": 0.23783}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 5, "grid": "v3", "B": 44, "step": 0.62377, "second": 0.33357, "nearest": 0.24055}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 5, "grid": "v4", "B": 41, "step": 0.63517, "second": 0.46202, "nearest": 0.37974}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 6, "grid": "v3", "B": 44, "step": 0.30364, "second": 0.25176, "nearest": 0.24141}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 6, "grid": "v4", "B": 40, "step": 0.30513, "second": 0.2601, "nearest": 0.24591}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 7, "grid": "v3", "B": 39, "step": 0.37097, "second": 0.21875, "nearest": 0.20806}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 7, "grid": "v4", "B": 39, "step": 0.37097, "second": 0.21875, "nearest": 0.20806}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 8, "grid": "v3", "B": 38, "step": 0.4254, "second": 0.28741, "nearest": 0.2847}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "step": 0.4254, "second": 0.28741, "nearest": 0.2847}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 9, "grid": "v3", "B": 43, "step": 0.38432, "second": 0.20779, "nearest": 0.21676}
+{"learner": "hgb", "law": "C", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "step": 0.39392, "second": 0.21848, "nearest": 0.22709}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 0, "grid": "equal", "B": 26, "step": 1.01464, "second": 0.29253, "nearest": 0.30363}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 0, "grid": "v3", "B": 39, "step": 14.62532, "second": 3.78964, "nearest": 2.2761}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "step": 0.94633, "second": 0.73533, "nearest": 0.47182}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 10, "grid": "equal", "B": 26, "step": 1.20199, "second": 1.05639, "nearest": 0.75361}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 10, "grid": "v3", "B": 40, "step": 1.26391, "second": 0.76651, "nearest": 0.71572}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 10, "grid": "v4", "B": 40, "step": 1.26391, "second": 0.76651, "nearest": 0.71572}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 11, "grid": "equal", "B": 26, "step": 1.04517, "second": 0.32297, "nearest": 1.28945}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 11, "grid": "v3", "B": 40, "step": 2.69619, "second": 0.52217, "nearest": 1.0061}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 11, "grid": "v4", "B": 40, "step": 2.69619, "second": 0.52217, "nearest": 1.0061}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 12, "grid": "equal", "B": 26, "step": 0.88686, "second": 0.5435, "nearest": 0.54462}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 12, "grid": "v3", "B": 37, "step": 0.63829, "second": 0.55984, "nearest": 0.56363}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 12, "grid": "v4", "B": 37, "step": 0.63829, "second": 0.55984, "nearest": 0.56363}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 13, "grid": "equal", "B": 26, "step": 1.29125, "second": 0.37956, "nearest": 0.39183}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 13, "grid": "v3", "B": 42, "step": 0.92483, "second": 0.31047, "nearest": 0.31819}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 13, "grid": "v4", "B": 42, "step": 0.92483, "second": 0.31047, "nearest": 0.31819}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 14, "grid": "equal", "B": 26, "step": 0.76583, "second": 0.3161, "nearest": 0.33101}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 14, "grid": "v3", "B": 37, "step": 0.72562, "second": 0.31312, "nearest": 0.31129}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 14, "grid": "v4", "B": 37, "step": 0.72562, "second": 0.31312, "nearest": 0.31129}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 15, "grid": "equal", "B": 26, "step": 0.91411, "second": 0.4599, "nearest": 0.41234}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 15, "grid": "v4", "B": 39, "step": 0.753, "second": 0.40367, "nearest": 0.48321}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 16, "grid": "equal", "B": 26, "step": 1.2806, "second": 0.39736, "nearest": 0.41321}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 16, "grid": "v3", "B": 38, "step": 0.41485, "second": 0.26274, "nearest": 0.2797}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 16, "grid": "v4", "B": 38, "step": 0.41485, "second": 0.26274, "nearest": 0.2797}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 17, "grid": "v4", "B": 36, "nearest": 0.43475}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 18, "grid": "v4", "B": 36, "nearest": 0.28463}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 19, "grid": "v4", "B": 37, "nearest": 0.29914}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.22721}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 20, "grid": "v4", "B": 38, "nearest": 0.5481}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 21, "grid": "v4", "B": 39, "nearest": 0.3498}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 22, "grid": "v4", "B": 39, "nearest": 1.18625}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 23, "grid": "v4", "B": 37, "nearest": 0.41613}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 24, "grid": "v4", "B": 37, "nearest": 0.43999}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 25, "grid": "v4", "B": 36, "nearest": 0.3614}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 26, "grid": "v4", "B": 38, "nearest": 0.50018}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 27, "grid": "v4", "B": 38, "nearest": 0.50706}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 28, "grid": "v4", "B": 35, "nearest": 0.35526}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 29, "grid": "v4", "B": 39, "nearest": 0.93158}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 2, "grid": "v4", "B": 40, "nearest": 0.48496}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 30, "grid": "v4", "B": 38, "nearest": 0.54033}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 31, "grid": "v4", "B": 37, "nearest": 0.39557}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 32, "grid": "v4", "B": 38, "nearest": 0.46216}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 33, "grid": "v4", "B": 41, "nearest": 0.36299}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 34, "grid": "v4", "B": 38, "nearest": 0.51919}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 35, "grid": "v4", "B": 38, "nearest": 0.30181}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 36, "grid": "v4", "B": 36, "nearest": 0.24646}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 37, "grid": "v4", "B": 37, "nearest": 0.34219}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 38, "grid": "v4", "B": 39, "nearest": 0.34163}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 39, "grid": "v4", "B": 37, "nearest": 0.43396}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 3, "grid": "v4", "B": 39, "nearest": 0.30031}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 40, "grid": "v4", "B": 39, "nearest": 0.37803}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 41, "grid": "v4", "B": 39, "nearest": 0.28685}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 42, "grid": "v4", "B": 41, "nearest": 0.84301}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 43, "grid": "v4", "B": 38, "nearest": 0.29179}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 44, "grid": "v4", "B": 39, "nearest": 0.36261}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 45, "grid": "v4", "B": 40, "nearest": 0.62257}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 46, "grid": "v4", "B": 39, "nearest": 0.29836}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 47, "grid": "v4", "B": 38, "nearest": 0.33668}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 48, "grid": "v4", "B": 38, "nearest": 0.35001}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 49, "grid": "v4", "B": 38, "nearest": 0.40016}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 4, "grid": "v4", "B": 40, "nearest": 0.47851}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 50, "grid": "v4", "B": 39, "nearest": 0.97939}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 51, "grid": "v4", "B": 36, "nearest": 0.30837}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 52, "grid": "v4", "B": 38, "nearest": 0.50252}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 53, "grid": "v4", "B": 38, "nearest": 0.47398}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 54, "grid": "v4", "B": 38, "nearest": 0.35542}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 55, "grid": "v4", "B": 36, "nearest": 0.43574}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 56, "grid": "v4", "B": 39, "nearest": 0.44321}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 57, "grid": "v4", "B": 38, "nearest": 0.27626}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 58, "grid": "v4", "B": 39, "nearest": 0.65353}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 59, "grid": "v4", "B": 38, "nearest": 0.39996}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 5, "grid": "v4", "B": 40, "nearest": 0.29513}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 6, "grid": "v4", "B": 39, "nearest": 0.294}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 7, "grid": "v4", "B": 38, "nearest": 0.39058}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.61842}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.41037}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 0, "grid": "v4", "B": 37, "nearest": 0.21778}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 10, "grid": "v4", "B": 40, "nearest": 0.201}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 11, "grid": "v4", "B": 42, "nearest": 0.1893}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 12, "grid": "v4", "B": 37, "nearest": 0.18631}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 13, "grid": "v4", "B": 40, "nearest": 0.19968}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 14, "grid": "v4", "B": 37, "nearest": 0.18003}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 15, "grid": "v4", "B": 38, "nearest": 0.19389}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 16, "grid": "v4", "B": 39, "nearest": 0.17258}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 17, "grid": "v4", "B": 43, "nearest": 0.18905}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 18, "grid": "v4", "B": 38, "nearest": 0.16761}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 19, "grid": "v4", "B": 38, "nearest": 0.20842}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.17896}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 20, "grid": "v4", "B": 37, "nearest": 0.18375}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 21, "grid": "v4", "B": 39, "nearest": 0.19419}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 22, "grid": "v4", "B": 38, "nearest": 0.1831}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 23, "grid": "v4", "B": 38, "nearest": 0.22294}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 24, "grid": "v4", "B": 40, "nearest": 0.17825}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 25, "grid": "v4", "B": 40, "nearest": 0.20102}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 26, "grid": "v4", "B": 41, "nearest": 0.18098}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 27, "grid": "v4", "B": 38, "nearest": 0.27554}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 28, "grid": "v4", "B": 41, "nearest": 0.18535}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 29, "grid": "v4", "B": 38, "nearest": 0.16373}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.1801}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "nearest": 0.17319}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 4, "grid": "v4", "B": 38, "nearest": 0.18447}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 5, "grid": "v4", "B": 39, "nearest": 0.21127}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.19119}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.1983}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 8, "grid": "v4", "B": 40, "nearest": 0.19373}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.20803}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.29354}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 10, "grid": "v4", "B": 42, "nearest": 1.93981}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 11, "grid": "v4", "B": 37, "nearest": 0.92129}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 12, "grid": "v4", "B": 39, "nearest": 0.42518}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 13, "grid": "v4", "B": 38, "nearest": 0.34099}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 14, "grid": "v4", "B": 39, "nearest": 0.57594}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 15, "grid": "v4", "B": 40, "nearest": 1.11819}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 16, "grid": "v4", "B": 39, "nearest": 0.61154}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 17, "grid": "v4", "B": 38, "nearest": 0.3992}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 18, "grid": "v4", "B": 39, "nearest": 0.77567}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 19, "grid": "v4", "B": 39, "nearest": 0.58338}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.50184}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.76383}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 3, "grid": "v4", "B": 37, "nearest": 0.4151}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 4, "grid": "v4", "B": 39, "nearest": 0.31972}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 5, "grid": "v4", "B": 37, "nearest": 0.29409}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.26163}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.30441}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.83771}
+{"learner": "hgb", "law": "T", "n": 2000, "draw": 9, "grid": "v4", "B": 38, "nearest": 0.42599}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 0, "grid": "v4", "B": 40, "nearest": 0.10874}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 1, "grid": "v4", "B": 40, "nearest": 0.12316}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 2, "grid": "v4", "B": 41, "nearest": 0.0916}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "nearest": 0.14684}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 4, "grid": "v4", "B": 42, "nearest": 0.14222}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 5, "grid": "v4", "B": 41, "nearest": 0.17114}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 6, "grid": "v4", "B": 40, "nearest": 0.15507}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 7, "grid": "v4", "B": 39, "nearest": 0.22282}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.14312}
+{"learner": "pooled", "law": "C", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.1051}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.3072}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.15897}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 2, "grid": "v4", "B": 40, "nearest": 0.16761}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 3, "grid": "v4", "B": 39, "nearest": 0.16691}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 4, "grid": "v4", "B": 40, "nearest": 0.2472}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 5, "grid": "v4", "B": 40, "nearest": 0.19146}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 6, "grid": "v4", "B": 39, "nearest": 0.15911}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 7, "grid": "v4", "B": 38, "nearest": 0.2243}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.16235}
+{"learner": "pooled", "law": "G", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.18389}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 0, "grid": "v4", "B": 37, "nearest": 0.12347}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.08312}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.08995}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "nearest": 0.0896}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 4, "grid": "v4", "B": 38, "nearest": 0.10174}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 5, "grid": "v4", "B": 39, "nearest": 0.13124}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.12531}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.09448}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 8, "grid": "v4", "B": 40, "nearest": 0.10777}
+{"learner": "pooled", "law": "S", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.12053}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.2156}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.18655}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.15847}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 3, "grid": "v4", "B": 37, "nearest": 0.13621}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 4, "grid": "v4", "B": 39, "nearest": 0.17528}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 5, "grid": "v4", "B": 37, "nearest": 0.15784}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.16653}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.2642}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.55255}
+{"learner": "pooled", "law": "T", "n": 2000, "draw": 9, "grid": "v4", "B": 38, "nearest": 0.13036}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 0, "grid": "v4", "B": 40, "nearest": 0.11874}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 1, "grid": "v4", "B": 40, "nearest": 0.17261}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 2, "grid": "v4", "B": 41, "nearest": 0.15126}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "nearest": 0.16522}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 4, "grid": "v4", "B": 42, "nearest": 0.18986}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 5, "grid": "v4", "B": 41, "nearest": 0.19432}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 6, "grid": "v4", "B": 40, "nearest": 0.19193}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 7, "grid": "v4", "B": 39, "nearest": 0.13975}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.18652}
+{"learner": "perbin", "law": "C", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.14555}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.21096}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.21732}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 2, "grid": "v4", "B": 40, "nearest": 0.21657}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 3, "grid": "v4", "B": 39, "nearest": 0.16284}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 4, "grid": "v4", "B": 40, "nearest": 0.20359}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 5, "grid": "v4", "B": 40, "nearest": 0.18141}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 6, "grid": "v4", "B": 39, "nearest": 0.14932}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 7, "grid": "v4", "B": 38, "nearest": 0.20313}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.63181}
+{"learner": "perbin", "law": "G", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.16037}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 0, "grid": "v4", "B": 37, "nearest": 0.14606}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.12064}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.12487}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 3, "grid": "v4", "B": 40, "nearest": 0.13537}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 4, "grid": "v4", "B": 38, "nearest": 0.13107}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 5, "grid": "v4", "B": 39, "nearest": 0.16386}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.15149}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.13763}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 8, "grid": "v4", "B": 40, "nearest": 0.11618}
+{"learner": "perbin", "law": "S", "n": 2000, "draw": 9, "grid": "v4", "B": 39, "nearest": 0.14319}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.1351}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 1, "grid": "v4", "B": 39, "nearest": 0.17522}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 2, "grid": "v4", "B": 39, "nearest": 0.1563}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 3, "grid": "v4", "B": 37, "nearest": 0.12087}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 4, "grid": "v4", "B": 39, "nearest": 0.13322}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 5, "grid": "v4", "B": 37, "nearest": 0.15733}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 6, "grid": "v4", "B": 38, "nearest": 0.14487}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 7, "grid": "v4", "B": 37, "nearest": 0.17388}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 8, "grid": "v4", "B": 38, "nearest": 0.26448}
+{"learner": "perbin", "law": "T", "n": 2000, "draw": 9, "grid": "v4", "B": 38, "nearest": 0.14481}
+{"learner": "sl", "law": "C", "n": 2000, "draw": 0, "grid": "v4", "B": 40, "nearest": 0.11791}
+{"learner": "sl", "law": "G", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.25204}
+{"learner": "sl", "law": "S", "n": 2000, "draw": 0, "grid": "v4", "B": 37, "nearest": 0.14237}
+{"learner": "sl", "law": "T", "n": 2000, "draw": 0, "grid": "v4", "B": 38, "nearest": 0.20558}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 17, "grid": "v3", "B": 36, "nearest": 0.43475}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 18, "grid": "v3", "B": 36, "nearest": 0.28463}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 19, "grid": "v3", "B": 37, "nearest": 0.29914}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 1, "grid": "v3", "B": 39, "nearest": 0.22721}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 20, "grid": "v3", "B": 38, "nearest": 0.5481}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 21, "grid": "v3", "B": 41, "nearest": 0.33198}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 22, "grid": "v3", "B": 39, "nearest": 1.18625}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 23, "grid": "v3", "B": 39, "nearest": 0.449}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 24, "grid": "v3", "B": 37, "nearest": 0.43999}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 25, "grid": "v3", "B": 36, "nearest": 0.3614}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 26, "grid": "v3", "B": 38, "nearest": 0.50018}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 27, "grid": "v3", "B": 40, "nearest": 0.3651}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 28, "grid": "v3", "B": 35, "nearest": 0.35526}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 29, "grid": "v3", "B": 41, "nearest": 1.03933}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 2, "grid": "v3", "B": 40, "nearest": 0.48496}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 30, "grid": "v3", "B": 38, "nearest": 0.54033}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 31, "grid": "v3", "B": 39, "nearest": 0.35666}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 32, "grid": "v3", "B": 38, "nearest": 0.46216}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 33, "grid": "v3", "B": 43, "nearest": 0.35278}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 34, "grid": "v3", "B": 38, "nearest": 0.51919}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 35, "grid": "v3", "B": 40, "nearest": 0.29251}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 36, "grid": "v3", "B": 36, "nearest": 0.24646}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 37, "grid": "v3", "B": 37, "nearest": 0.34219}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 38, "grid": "v3", "B": 39, "nearest": 0.34163}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 39, "grid": "v3", "B": 37, "nearest": 0.43396}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 3, "grid": "v3", "B": 39, "nearest": 0.30031}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 40, "grid": "v3", "B": 39, "nearest": 0.37803}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 41, "grid": "v3", "B": 39, "nearest": 0.28685}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 42, "grid": "v3", "B": 41, "nearest": 0.84301}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 43, "grid": "v3", "B": 38, "nearest": 0.29179}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 44, "grid": "v3", "B": 39, "nearest": 0.36261}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 45, "grid": "v3", "B": 40, "nearest": 0.62257}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 46, "grid": "v3", "B": 39, "nearest": 0.29836}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 47, "grid": "v3", "B": 38, "nearest": 0.33668}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 48, "grid": "v3", "B": 38, "nearest": 0.35001}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 49, "grid": "v3", "B": 40, "nearest": 0.51901}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 4, "grid": "v3", "B": 40, "nearest": 0.47851}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 50, "grid": "v3", "B": 39, "nearest": 0.97939}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 51, "grid": "v3", "B": 36, "nearest": 0.30837}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 52, "grid": "v3", "B": 38, "nearest": 0.50252}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 53, "grid": "v3", "B": 38, "nearest": 0.47398}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 54, "grid": "v3", "B": 38, "nearest": 0.35542}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 55, "grid": "v3", "B": 38, "nearest": 0.56323}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 56, "grid": "v3", "B": 41, "nearest": 7.69015}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 57, "grid": "v3", "B": 40, "nearest": 0.30547}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 58, "grid": "v3", "B": 39, "nearest": 0.65353}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 59, "grid": "v3", "B": 38, "nearest": 0.39996}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 5, "grid": "v3", "B": 40, "nearest": 0.29513}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 6, "grid": "v3", "B": 39, "nearest": 0.294}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 7, "grid": "v3", "B": 40, "nearest": 0.36735}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 8, "grid": "v3", "B": 40, "nearest": 0.61354}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 9, "grid": "v3", "B": 41, "nearest": 0.37931}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 17, "grid": "equal", "B": 26, "nearest": 0.32726}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 18, "grid": "equal", "B": 26, "nearest": 0.42278}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 19, "grid": "equal", "B": 26, "nearest": 0.36913}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 1, "grid": "equal", "B": 26, "nearest": 0.35763}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 20, "grid": "equal", "B": 26, "nearest": 0.39459}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 21, "grid": "equal", "B": 26, "nearest": 0.84007}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 22, "grid": "equal", "B": 26, "nearest": 0.42489}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 23, "grid": "equal", "B": 26, "nearest": 0.38117}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 24, "grid": "equal", "B": 26, "nearest": 0.63556}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 25, "grid": "equal", "B": 26, "nearest": 0.34108}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 26, "grid": "equal", "B": 26, "nearest": 0.37791}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 27, "grid": "equal", "B": 26, "nearest": 0.63142}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 28, "grid": "equal", "B": 26, "nearest": 0.46726}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 29, "grid": "equal", "B": 26, "nearest": 0.48305}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 2, "grid": "equal", "B": 26, "nearest": 0.44056}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 30, "grid": "equal", "B": 26, "nearest": 0.44441}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 31, "grid": "equal", "B": 26, "nearest": 0.36826}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 32, "grid": "equal", "B": 26, "nearest": 0.34095}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 33, "grid": "equal", "B": 26, "nearest": 0.59804}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 34, "grid": "equal", "B": 26, "nearest": 0.39839}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 35, "grid": "equal", "B": 26, "nearest": 0.41577}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 36, "grid": "equal", "B": 26, "nearest": 0.29209}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 37, "grid": "equal", "B": 26, "nearest": 0.38939}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 38, "grid": "equal", "B": 26, "nearest": 0.52776}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 39, "grid": "equal", "B": 26, "nearest": 0.56109}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 3, "grid": "equal", "B": 26, "nearest": 0.29982}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 40, "grid": "equal", "B": 26, "nearest": 0.30818}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 41, "grid": "equal", "B": 26, "nearest": 0.40124}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 42, "grid": "equal", "B": 26, "nearest": 0.34523}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 43, "grid": "equal", "B": 26, "nearest": 0.34661}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 44, "grid": "equal", "B": 26, "nearest": 0.40545}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 45, "grid": "equal", "B": 26, "nearest": 0.86016}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 46, "grid": "equal", "B": 26, "nearest": 0.2996}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 47, "grid": "equal", "B": 26, "nearest": 0.39235}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 48, "grid": "equal", "B": 26, "nearest": 0.36533}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 49, "grid": "equal", "B": 26, "nearest": 0.57439}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 4, "grid": "equal", "B": 26, "nearest": 0.42928}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 50, "grid": "equal", "B": 26, "nearest": 0.5634}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 51, "grid": "equal", "B": 26, "nearest": 0.30775}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 52, "grid": "equal", "B": 26, "nearest": 0.28562}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 53, "grid": "equal", "B": 26, "nearest": 0.32703}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 54, "grid": "equal", "B": 26, "nearest": 0.29787}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 55, "grid": "equal", "B": 26, "nearest": 0.5489}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 56, "grid": "equal", "B": 26, "nearest": 0.30881}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 57, "grid": "equal", "B": 26, "nearest": 0.278}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 58, "grid": "equal", "B": 26, "nearest": 1.09245}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 59, "grid": "equal", "B": 26, "nearest": 0.42147}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 5, "grid": "equal", "B": 26, "nearest": 0.41509}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 6, "grid": "equal", "B": 26, "nearest": 0.35872}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 7, "grid": "equal", "B": 26, "nearest": 0.68548}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 8, "grid": "equal", "B": 26, "nearest": 0.47025}
+{"learner": "hgb", "law": "G", "n": 2000, "draw": 9, "grid": "equal", "B": 26, "nearest": 0.31723}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 0, "grid": "v3", "B": 39, "nearest": 0.21395}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 10, "grid": "v3", "B": 46, "nearest": 0.20031}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 11, "grid": "v3", "B": 46, "nearest": 0.20937}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 12, "grid": "v3", "B": 39, "nearest": 0.18582}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 13, "grid": "v3", "B": 44, "nearest": 0.18925}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 14, "grid": "v3", "B": 41, "nearest": 0.24552}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 15, "grid": "v3", "B": 40, "nearest": 0.17484}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 16, "grid": "v3", "B": 43, "nearest": 0.16434}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 17, "grid": "v3", "B": 47, "nearest": 0.18826}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 18, "grid": "v3", "B": 38, "nearest": 0.16761}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 19, "grid": "v3", "B": 41, "nearest": 0.20566}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 1, "grid": "v3", "B": 41, "nearest": 0.17715}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 20, "grid": "v3", "B": 47, "nearest": 0.17182}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 21, "grid": "v3", "B": 41, "nearest": 0.24543}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 22, "grid": "v3", "B": 45, "nearest": 0.17487}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 23, "grid": "v3", "B": 44, "nearest": 0.19821}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 24, "grid": "v3", "B": 42, "nearest": 0.19443}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 25, "grid": "v3", "B": 42, "nearest": 0.22429}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 26, "grid": "v3", "B": 47, "nearest": 0.18421}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 27, "grid": "v3", "B": 42, "nearest": 0.2329}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 28, "grid": "v3", "B": 45, "nearest": 0.175}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 29, "grid": "v3", "B": 44, "nearest": 0.16523}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 2, "grid": "v3", "B": 42, "nearest": 0.17882}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 3, "grid": "v3", "B": 46, "nearest": 0.17121}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 4, "grid": "v3", "B": 42, "nearest": 0.17816}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 5, "grid": "v3", "B": 45, "nearest": 0.21017}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 6, "grid": "v3", "B": 42, "nearest": 0.197}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 7, "grid": "v3", "B": 45, "nearest": 0.20507}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 8, "grid": "v3", "B": 46, "nearest": 0.17316}
+{"learner": "hgb", "law": "S", "n": 2000, "draw": 9, "grid": "v3", "B": 44, "nearest": 0.21569}

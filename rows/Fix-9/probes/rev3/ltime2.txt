@@ -1,0 +1,4 @@
+LTMLE 4242 110.6 s
+LTMLE 4243 109.7 s
+SDR 4242 223.6 s
+(n = 2,000, four plans, 5 folds, default stack with two step columns per dose block, two processes sharing the machine)
