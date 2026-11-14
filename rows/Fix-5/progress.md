@@ -349,3 +349,15 @@ outside the row (TRACKER rule).
   include limits, and `tests/unit/tutorial_semantics/sequential_pricing.py` pins that reason.
 - Design-conflict control for the advice: covered by the percentile-bootstrap control (a setting
   conflict) and by the shared conflict helpers the refusals use.
+
+## 2026-11-14: merged and closed
+
+- cleverly-tmle #645 merged at 709e2207 after CI went green on b4cc2c7c. CI fixes before the merge:
+  the 17 clauses of `mtp-policy-variance` were bound in `clause-bindings.csv` (the witness search
+  bound all 17), the new `variance` keyword was given its repeat witness (the refusal test), and
+  `wald_policy` was added to the checked-kind list. Two mutation anchors from main's stopping-rule
+  composition were moved onto the `_half_width_interval` layout. The natural regime's exact
+  variance tie was made to accept either label (3.11 rounds it differently).
+- Row closed with `close-row --force`: the remaining "still named by" hits are bare-filename
+  matches (`plan.md`, `sources.md`, ...) in other rows, not references to this row's files. X6's
+  one real reference now points at the archive.
