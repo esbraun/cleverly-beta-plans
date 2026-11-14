@@ -89,6 +89,7 @@ older references still resolve.
 | 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | claimed; sources `rows/P1/sources.md` (first-hand read of arXiv:2402.01972v2, 2026-11-05, restored from archive 329f5d8) | cloud thread "Extend EP learner compositions" | plan |
 | 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
+| 64 | X77 Censored price policies | reserved for its reading only: `rows/X77/sources.md` (Díaz et al. locators); no thread has claimed the row | none yet | claim, then plan |
 
 ## Study queue
 
@@ -101,7 +102,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **64**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **65**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
