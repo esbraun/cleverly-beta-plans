@@ -478,6 +478,15 @@ new fixes. Switching Mammen multipliers to Gaussian, reducing inferential draws,
 or changing nuisance learners are explicit analysis choices, with corresponding evidence
 requirements, rather than exact engineering replacements.
 
+## Reviewing proposed optimizations
+
+Use the [scaling and optimization review procedure](scaling-assessment-2026-11-14/review-procedure.md)
+before implementing these recommendations. It requires independent design review, matched
+baseline/candidate measurements, semantic witnesses, practical improvement and nonregression
+limits, and a verdict for each component. An assessed bottleneck is not yet an accepted
+optimization. The procedure includes sample/display controls, library-first decisions,
+an evidence-packet template and rollback/follow-up requirements under the existing project process.
+
 ## Reproducibility and limits
 
 The [environment record](scaling-assessment-2026-11-14/environment.json) pins Python,
