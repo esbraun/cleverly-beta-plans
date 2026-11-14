@@ -42,8 +42,7 @@ cloud container (4 cores) with no other load, apart from the targeted pytest run
   a plot, so no study is affected or rerun.
 - Library or native decision: none. NumPy only, and no new dependency.
 - Rollback and follow-up: see "Reverting a component". F4b closed on its measurement, and F1b
-  is reported and not adopted. Open until done: merge #689, then rerun the 100k public calls once
-  on main (plan section 5). Owner: the X106 part F thread. Trigger: #689 merging.
+  is reported and not adopted. #689 merged (main 911d6b78) and the post-merge check passed.
 
 ## Verdicts
 
@@ -212,8 +211,13 @@ question alone, and F1b changes no verdict.
   recomputes from the records under the current rules (acceptance review, check 1).
   `probe.py`'s file time is later than batch 3 because a `git stash` round trip on the plans
   checkout rewrote it. Its content is unchanged since R1.
-- The 100k public-call rerun on main after merge (plan section 5) is recorded below once #689 is
-  on main.
+- Post-merge check (plan section 5), on main b2cc2573 with #686 and #689: one public call
+  each, `evidence/2026-11-14/post-merge-main.jsonl`. Every SVG matches the base byte for byte:
+  overlap 100k `acbc4d6e`, influence 100k `9d03ba52`, clustered influence 1m `ab05fb42`, balance
+  P = 5,000 `6495732d`, curve 100k `12ec0d32`, zipper 1k `c3d3c8b6`. Construction times match the
+  acceptance candidates: influence 100k 0.019 s (candidate median 0.021, base 0.032), balance
+  P = 5,000 0.41 s (0.34, base 1.46), and overlap 100k 0.092 s, one cold call (0.059, base
+  0.109). The incremental peaks also match: influence 100k 6.2 MiB, clustered 1m 37.9 MiB.
 
 ## Reverting a component (m8)
 
