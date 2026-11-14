@@ -1,1 +1,1 @@
-{"dirichlet_passes": 779, "dirichlet_capped_mass_dev": 8.881784197001252e-16, "passes": 22, "segment_mass_dev": 2.220446049250313e-16, "end_bin_ratio_agreement": 8.677059071260373e-12, "gl16_rel": 3.9745984281580604e-14}
+{"dirichlet_passes": 779, "dirichlet_capped_mass_dev": 8.881784197001252e-16, "dirichlet_capped_passes": 200, "dirichlet_capped_gl200_rel": 4.0389913635863195e-13, "passes": 22, "segment_mass_dev": 2.220446049250313e-16, "end_bin_ratio_agreement": 8.677059071260373e-12, "gl16_rel": 3.9745984281580604e-14}

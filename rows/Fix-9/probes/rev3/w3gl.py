@@ -44,5 +44,18 @@ pd = rng.dirichlet(np.ones(16), size=6)
 Kd = rread.knots(pd, ed, np.ones(16, bool), iters=5000)
 Kc = rread.knots(pd, ed, np.ones(16, bool))
 dir_seg = max(abs(rread.bin_masses(Kc)[i].sum() - 1) for i in range(6))
-print(json.dumps({"dirichlet_passes": int(Kd["passes"]), "dirichlet_capped_mass_dev": dir_seg,
+# at the cap: the evaluated reading, integrated by 16-node Gauss-Legendre per half-bin, against the
+# closed-form bin masses of the same capped knots (density_at against mass_between at the cap).
+# These levels are steep (|s w| large on the wide bins), so a 200-node rule is used; 16 nodes err by 3e-3.
+x16, w16 = np.polynomial.legendre.leggauss(200)
+bmc = rread.bin_masses(Kc); glc = 0.0
+for i in range(6):
+    for b in range(16):
+        q = 0.0
+        for a0, a1 in ((ed[b], Kc["m"][i, b]), (Kc["m"][i, b], ed[b + 1])):
+            xs = 0.5 * (a1 - a0) * x16 + 0.5 * (a0 + a1)
+            Kx = {k: (np.repeat(v[[i]], xs.size, 0) if isinstance(v, np.ndarray) and v.ndim == 2 else v) for k, v in Kc.items()}
+            q += 0.5 * (a1 - a0) * np.sum(w16 * rread.evaluate(Kx, ed, xs))
+        glc = max(glc, abs(q / bmc[i, b] - 1))
+print(json.dumps({"dirichlet_passes": int(Kd["passes"]), "dirichlet_capped_mass_dev": dir_seg, "dirichlet_capped_passes": int(Kc["passes"]), "dirichlet_capped_gl200_rel": glc,
                   "passes": int(K["passes"]), "segment_mass_dev": seg, "end_bin_ratio_agreement": endm, "gl16_rel": gl}))
