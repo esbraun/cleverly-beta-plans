@@ -61,6 +61,7 @@ order rows within a tier only.
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
 | 19 | 5 | X7 two-phase sampling | |
+| 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
 | 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
 
 Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved, and ranks 12 and 13
@@ -96,7 +97,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **60**. Take the next one and bump
+Next free: **X100**, **F42**, **Fix-13**, queue **59**, row order **60**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -118,3 +119,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-13 20:5x: X70 part (d) merged (cleverly-tmle #638, main cad94194). Parts (c), (a), (b1) on their own branches; (b) split into (b1)/(b2) after plan review 3 (Eric chose to build (b)).
 - 2026-11-14 01:xx: X6 plan rev 5 after four reviews (sources plans #600); PR C implemented, reviewed and its study declared at cleverly-tmle bd03c0eb; pilot runner requested.
 - 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
+- 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
