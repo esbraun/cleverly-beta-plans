@@ -13,16 +13,42 @@ only seeds the studies already declared, with no held-out law, so a rerun after 
 The driver is `tests/studies/evidence/asymmetric_refit.py`; the screen that reads its output is
 `tests/studies/evidence/asymmetric_audit.py`.
 
+## RESUME (2026-11-14): the scope stage is done; continue at step 2 on the new commit
+
+The first run (WSL, 16 jobs, at `a4a8a15c`) finished step 1 and stopped on 37 replay
+mismatches in 12 studies. Fix-3 diagnosed them (no capture bug: stale rows on main, drift
+between machines, and one row PR 3 moves by design). The screen now judges each mismatch
+instead of the brief stopping on it. **Do not redo step 1, and do not delete anything**: keep
+`~/cleverly-tmle/tests/canonical/asymmetric-refit/` (the untracked scope outputs) and the cache
+`~/fix3-refit-cache`. No study needs its scope rerun. Move the run branch to the new commit,
+which changes the screen and the driver's exit status and no fitting code:
+
+```bash
+cd ~/cleverly-tmle
+git status -s                             # only ?? tests/canonical/asymmetric-refit/ may show
+git fetch origin claude/fix3-pr3
+git checkout fix3-refit-audit
+git merge --ff-only 3c7d64741900befb7950ccd15dfae598bda8318d
+git push origin fix3-refit-audit          # a fast-forward; never force
+git rev-parse HEAD @{u}                   # both 3c7d64741900befb7950ccd15dfae598bda8318d
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export JOBS=$(nproc --all) CACHE=$HOME/fix3-refit-cache
+```
+
+Then run the step 1 check below once more (with the revised conditions: replay mismatches are
+not a stop), and go on to step 2, step 3, the commit and the report. If `git merge --ff-only`
+refuses, or `git status -s` shows anything other than the outputs: STOP and report.
+
 ## Commit
 
-Run every command at commit `a4a8a15c5b8523682a8983102af0637f5cd841a0` of branch `claude/fix3-pr3`.
+Run every command at commit `3c7d64741900befb7950ccd15dfae598bda8318d` of branch `claude/fix3-pr3` (the first run used `a4a8a15c5b8523682a8983102af0637f5cd841a0`; see RESUME).
 
 ## Machine
 
 The local Study queue machine: a Windows host with 16 cores and 34 GB, running the repository in
 its Linux Docker VM (24 GB). Run every command in the VM's shell, from the clone the queue uses.
 **Run guard:** the queue refuses a run unless `HEAD` equals its pushed upstream. So run from a
-branch pushed at `a4a8a15c5b8523682a8983102af0637f5cd841a0` (setup below), not from a detached HEAD, and commit the results only
+branch pushed at `3c7d64741900befb7950ccd15dfae598bda8318d` (setup below), not from a detached HEAD, and commit the results only
 after the run (the outputs are untracked files until then).
 
 Memory: each worker holds one study's fits, and the driver process loads one study's committed
@@ -41,10 +67,10 @@ studies are skipped and the per-key checkpoints in `$CACHE` resume the unfinishe
 ```bash
 cd <the queue's cleverly-tmle clone>
 git fetch origin claude/fix3-pr3
-git checkout -B fix3-refit-audit a4a8a15c5b8523682a8983102af0637f5cd841a0
+git checkout -B fix3-refit-audit 3c7d64741900befb7950ccd15dfae598bda8318d
 git push -u origin fix3-refit-audit       # the run guard needs HEAD == its pushed upstream
 git status -s                             # must be empty
-git rev-parse HEAD @{u}                   # both a4a8a15c5b8523682a8983102af0637f5cd841a0
+git rev-parse HEAD @{u}                   # both 3c7d64741900befb7950ccd15dfae598bda8318d
 uv venv --python 3.13 && uv pip install -e ".[dev,docs]"   # skip if .venv exists and imports work
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export JOBS=$(nproc --all)                # 16 on this machine; 8 after memory pressure
@@ -93,10 +119,12 @@ for slug in targets:
     if not path.exists():
         bad.append(f"{slug}: no output"); continue
     s = json.loads(path.read_text())["scope"]
-    if s["replay_mismatch"] or s["failed_keys"] or not s["rows"]:
+    if s["failed_keys"] or not s["rows"]:
         bad.append(f"{slug}: {s}")
     if not s["primary_captured"]:
         print(f"note {slug}: primary loop not captured")
+    if s["replay_mismatch"]:
+        print(f"replay {slug}: {s['replay_mismatch']} mismatched rows (judged by the screen)")
 print("\n".join(bad) or "scope ok")
 EOF
 grep -c CRASH /tmp/fix3-refit-scope-*.log
@@ -105,13 +133,12 @@ grep -c CRASH /tmp/fix3-refit-scope-*.log
 **Stop-and-report conditions after step 1** (do not run step 2; report to the Fix-3 thread):
 
 - any `CRASH` line in a scope log (report the study and the last 40 lines of its traceback);
-- any study with `replay_mismatch > 0` (report the study, the count, and the first 5 rows of its
-  `scope.csv` whose `replay` column is `mismatch`);
 - any study with `failed_keys > 0` (report the study and the first 40 lines of
   `scope-errors.txt`);
 - any study with no output, or with `rows` 0.
 
-A `primary loop not captured` note is not a stop: report the list.
+A `primary loop not captured` note is not a stop: report the list. A replay mismatch is not a
+stop either (revised 2026-11-14): report the `replay` lines; the screen judges them in step 3.
 
 ## Step 2: the projection, then the R_a refits (b)
 
@@ -139,7 +166,9 @@ wall at 16 jobs. Poll as in step 1. If the run passes 100 CPU-hours (wall hours 
 (`kill $(cat /tmp/fix3-refit.pid)`) and report.
 
 Stop-and-report conditions are those of step 1, read from the `refits` entry of each
-`capture.json` and from `/tmp/fix3-refit-refits-*.log`.
+`capture.json` and from `/tmp/fix3-refit-refits-*.log`: a `CRASH`, `failed_keys > 0`, or a study
+with no `refits.csv`. Replay mismatches are not a stop. The driver now exits 1 only on a crash
+or a failed key.
 
 ## Step 3: the screen and the test
 
@@ -156,6 +185,24 @@ import pandas as pd
 s = pd.read_csv("tests/canonical/asymmetric-audit-screen.csv", keep_default_na=False)
 print(s["disposition"].value_counts().to_string())
 print(s.loc[s["disposition"].isin(["refits", "moved"]), ["study", "disposition", "scope", "remaining_groups", "bound_flips", "reason"]].to_string())
+EOF
+```
+
+Then list the replay judgments (a study whose `scope` reads `mismatch:<k>` has records the
+replay rule did not accept, and reads `refits`):
+
+```bash
+.venv/bin/python - <<'EOF'
+import warnings; warnings.simplefilter("ignore")
+from tests.studies.evidence import asymmetric_audit as m, asymmetric_refit as r, interval_audit
+s = m.read_screen()
+print(s.loc[s["replay_shifts"] > 0, ["study", "disposition", "replay_shifts"]].to_string())
+for slug in s.loc[s["scope"].str.startswith("mismatch:"), "study"]:
+    groups = {g.key: g for g in m._load(interval_audit.record_for(slug)).groups}
+    for name in (r.SCOPE_FILE, r.REFITS_FILE):
+        records = r.read_records(slug, name)
+        if records is not None:
+            print(slug, name, m.replay_shifts(records, groups)[1][:10])
 EOF
 ```
 
@@ -200,7 +247,8 @@ To the Fix-3 thread via the coordinator:
 - the scale counts over all `scope.csv` rows (`mover`, `skew_t`, `range_logit`, `identity`,
   `log`, `own`, `failed`, any `+` combination), from
   `pandas.concat(...)["scale"].value_counts()`;
-- the disposition counts and the `refits`/`moved` table printed in step 3, verbatim;
+- the disposition counts and the `refits`/`moved` table printed in step 3, verbatim, and the
+  replay judgments printed after it (the `replay_shifts` table and any unresolved records);
 - the last 15 lines of the test log.
 
 Do not interpret the results.
