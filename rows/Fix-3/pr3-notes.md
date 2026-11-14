@@ -208,7 +208,7 @@ declared run at `cd4ac53c` on `claude/fix3-pr3`.
 ## 2026-11-14: registration, default flips and the screen (PR 3 steps 2 to 4)
 
 Branch `claude/fix3-pr3`, merged with `origin/main` at `210fb8a6` (contains the step_bound fix
-`cd81d206`). Commits after the PR 2 merge `86df2e5b`:
+`cd81d206`) and again at the v0.2.5 release `1b3148dd` (merge `04d0fe8f`). Commits after the PR 2 merge `86df2e5b`:
 
 | commit | change |
 | --- | --- |
@@ -245,9 +245,25 @@ C-TMLE selector nulls, survival risks), which the skew-widened t never touches; 
 ones include mtp-pricing's revenue regimen means.
 
 **Fix-6 interaction.** `stratified-drtmle-foldwise` (main, #643) ran at `9ace1a3c`, before PR 2,
-so its committed rows read the identity interval of a bounded mean. Under the logit interval its
+so its committed rows read the identity interval of a bounded mean; under the logit interval its
 accepted red row `stratified_both_correct/ey[1][V=2]` covers 0.9193 (99% lower end 0.9075, floor
-0.90): the coverage verdict would pass (the SE ratio 0.882 is inside its 0.8 to 1.2 margin, so
-the row would pass). Declared in `interval_audit.SCREEN_REASONS`; the red-cell exception says
-X8-drtmle-small-stratum holds the row "until Fix-3 re-reads it", so this is that re-read. Open
-decision: an interval-audit file (exact) or a rerun.
+0.90). I first declared the flip in `SCREEN_REASONS` (`ae768775`); main's release (`adc37bc7`)
+then audited the study with an `interval-audit.parquet`, so the merge `04d0fe8f` takes main's
+`audited` row and drops my reason.
+
+**Shared tests (`e179a9e6`, `8ccef270`).** The full unit run after the merge found 40 failures,
+all tests that pinned a PR 2 identity or normal interval. They now read the shipped interval
+(golden continuous copy re-read as the skew-widened t of its golden estimate and SE; OAT replay
+against MOVER on committed rows; zipper refits one replicate). Two code changes came with them:
+`wald_test(null=nan)` returned p = 0 on an asymmetric estimate and now returns nan, and
+`to_frame()`/`to_dict()` carry `effective_df` so the summary's df column reads back from the
+frame. The summary width test now allows a table past 78 characters only when its unbreakable
+cells pass it: the in-sample SNMM fixture (all experimental, long coefficient names, df column)
+needs 82 at least. The asymmetric-wald page now quotes all its declared margins (19 were missing;
+`test_every_declared_threshold_is_published_in_the_study_s_own_table`).
+
+**Band evidence (`b04e7d83`).** `simultaneous.standardized_deviation` read `wald_test` on a MOVER
+or skew-t estimate, which refuses on a withheld outcome-adaptive C-TMLE arm; it now reads the
+plug-in body, as every other scale reads `plugin_std_error`. The `ParameterEstimate` example
+reads `'skew_t'`. Unit tier at `e179a9e6`: 38053 passed, 4 failed (these 3, fixed, and the
+venv's stale 0.2.4 metadata). test_method_evidence: 9312 passed, 1 failed (fixed in `8ccef270`).

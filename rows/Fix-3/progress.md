@@ -275,6 +275,8 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
   `asymmetric-wald`, MOVER and the skew-widened t as defaults, F3-difference-near-bound and
   F3-skewed-continuous closed, docs, 19 tutorials, nine clause bindings, the asymmetric screen.
 - Screen: no MOVER flip, no moved study, nothing regenerated; 123 studies await plan 9.8 refits
-  (no driver yet). stratified-drtmle-foldwise's red row would pass under PR 2's logit interval
-  (declared; X8-drtmle-small-stratum decides audit or rerun).
-- Body: `rows/Fix-3/pr3-body.md`. Release freeze on main: not to be merged until lifted.
+  (no driver yet). Merged with main's v0.2.5 (`1b3148dd`), which audits the Fix-6 studies for
+  the logit interval.
+- Shared tests fixed (`e179a9e6`, `8ccef270`, `b04e7d83`): unit tier and test_method_evidence
+  ran; their failures are fixed and rerun. Head `b04e7d83`, pushed; PR not opened.
+- Body: `rows/Fix-3/pr3-body.md`. The release freeze is over.
