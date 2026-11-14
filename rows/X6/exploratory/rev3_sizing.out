@@ -1,0 +1,40 @@
+pooled coverage, IC: {'treated c1': np.float64(0.955), 'treated c2': np.float64(0.898), 'control c1': np.float64(0.929), 'control c2': np.float64(0.948), 'rd c1': np.float64(0.931), 'rd c2': np.float64(0.922)}
+pooled coverage, S : {'treated c1': np.float64(0.966), 'treated c2': np.float64(0.927), 'control c1': np.float64(0.947), 'control c2': np.float64(0.953), 'rd c1': np.float64(0.94), 'rd c2': np.float64(0.941)}
+predicted S SE ratio: {'treated c1': np.float64(1.031), 'treated c2': np.float64(1.001), 'control c1': np.float64(0.993), 'control c2': np.float64(1.037), 'rd c1': np.float64(0.999), 'rd c2': np.float64(1.018)}
+
+(1) rev 2's paired rule on six cells: P(every row IC passes, S passes) and P(some row IC fails, S passes)
+    law-to-law SD L: 0 for a base-law cell; the six cells take L
+    L 0.000 R   4000: condition (1) 0.003, (2) 1.000, both >= 0.003
+    L 0.000 R  14400: condition (1) 0.461, (2) 1.000, both >= 0.461
+    L 0.000 R  30000: condition (1) 0.769, (2) 1.000, both >= 0.769
+    L 0.000 R  50000: condition (1) 0.827, (2) 1.000, both >= 0.827
+    L 0.015 R   4000: condition (1) 0.001, (2) 1.000, both >= 0.001
+    L 0.015 R  14400: condition (1) 0.058, (2) 1.000, both >= 0.058
+    L 0.015 R  30000: condition (1) 0.163, (2) 1.000, both >= 0.163
+    L 0.015 R  50000: condition (1) 0.206, (2) 1.000, both >= 0.206
+    L 0.025 R   4000: condition (1) 0.002, (2) 1.000, both >= 0.002
+    L 0.025 R  14400: condition (1) 0.016, (2) 1.000, both >= 0.016
+    L 0.025 R  30000: condition (1) 0.033, (2) 1.000, both >= 0.033
+    L 0.025 R  50000: condition (1) 0.055, (2) 1.000, both >= 0.055
+
+(2) rev 3's harm clause: P(no first-quartile row of six cells has S demonstrably above the band)
+    L 0.000 R 3600: pass 0.9928; given every true S row inside the band 0.9997 (share of truths inside 0.935)
+    L 0.015 R 3600: pass 0.9320; given every true S row inside the band 0.9981 (share of truths inside 0.496)
+    L 0.025 R 3600: pass 0.7449; given every true S row inside the band 0.9975 (share of truths inside 0.133)
+
+(3) benefit clause at treated cause 2 alone, one base cell: paired 99% interval of the coverage-error gain above 0
+    R 3600: gain 0.029, SE 0.0028, P(interval above 0) 1.0000
+
+(4) mutation powers of the harm clause (one base cell, R = 3,600)
+    PV x 1.3: S ratios [1.175 1.141 1.132 1.183 1.14  1.161], P(harm clause fires) 1.0000
+    PV x 2.0: S ratios [1.458 1.415 1.404 1.467 1.413 1.44 ], P(harm clause fires) 1.0000
+
+(5) support readings sized at target (guide: ratio 1, coverage 0.95; family of 36 rows >= 0.95, cell >= 0.90)
+    R = 3600: row 0.99923, cell (6 rows) 0.9954, family (36 rows) 0.9726
+
+(6) at R = 3600: predictive pass probability of each first-quartile row, base cell
+    IC: {'treated c1': np.float64(0.993), 'treated c2': np.float64(0.0), 'control c1': np.float64(0.234), 'control c2': np.float64(0.981), 'rd c1': np.float64(0.422), 'rd c2': np.float64(0.031)}
+    S : {'treated c1': np.float64(0.619), 'treated c2': np.float64(0.309), 'control c1': np.float64(0.949), 'control c2': np.float64(0.533), 'rd c1': np.float64(0.926), 'rd c2': np.float64(0.841)}
+
+(7) regenerated continuous-time-survival under S, calibration cell both_rd (RD cause 1 at 1.12), R = 7,586
+    predicted S ratio 1.008, coverage 0.945: pass 0.999

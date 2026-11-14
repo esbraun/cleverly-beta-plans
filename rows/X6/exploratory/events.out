@@ -1,0 +1,3 @@
+base quartiles [0.46 1.13 2.32] events/1k by q1: {'arm1 cause1': np.float64(71.1), 'arm1 cause2': np.float64(15.4), 'arm0 cause1': np.float64(40.4), 'arm0 cause2': np.float64(56.9)}
+V1 c2=-2.6 quartiles [0.52 1.3  2.69] events/1k by q1: {'arm1 cause1': np.float64(79.9), 'arm1 cause2': np.float64(9.5), 'arm0 cause1': np.float64(46.0), 'arm0 cause2': np.float64(36.9)}
+V2 omega=(2,-1,1.5) quartiles [0.46 1.13 2.33] events/1k by q1: {'arm1 cause1': np.float64(80.5), 'arm1 cause2': np.float64(15.6), 'arm0 cause1': np.float64(30.0), 'arm0 cause2': np.float64(57.1)}
