@@ -339,3 +339,42 @@ def rev31():
     print("  G1 at all-draw 0.918:", round(g1_pass(0.918, 4000), 3), " at 0.947:", round(g1_pass(0.947, 4000), 3))
     print("  firing floor (lower end >= 0.90) at firing coverage 0.99 over 920 / 2000 firing draws:",
           round(shown_lower_pass(0.99, 920, floor=0.90), 4), round(shown_lower_pass(0.99, 2000, floor=0.90), 4))
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.2 additions (PR C pilot, S-e).  Run: python -c "import sizing; sizing.rev32('<pilot>')"
+# ---------------------------------------------------------------------------------------------
+
+
+def rev32(pilot_path):
+    """Plug-in pass probabilities of the rev 3.2 S-e gates from the PR C pilot, per configuration
+    (estimated, known propensity), and the family product above each candidate training floor."""
+    import re
+    d = pd_read(pilot_path)
+    z = stats.norm.ppf(1 - TAIL)
+    for R in (4000, 8000):
+        print(f"R={R}")
+        for arm, tag in (("t_reference", "estimated"), ("known_propensity", "known")):
+            cells = []
+            for cell, g in d.groupby("cell", sort=False):
+                v, j = map(int, re.search(r"v(\d+)_j(\d+)", cell).groups())
+                shown = g[g[f"{arm}_withheld"].isna() & g.lost.isna()]
+                cov = shown[f"{arm}_covered"].mean()
+                alld = shown[f"{arm}_covered"].sum() / len(g)
+                se2 = shown[f"{arm}_std_error"].to_numpy() ** 2
+                psi = shown[f"{arm}_psi"].to_numpy()
+                ratio = se2.mean() / psi.var(ddof=1)
+                se_log = np.sqrt(se2.var(ddof=1) / se2.mean() ** 2 / R + (2 + stats.kurtosis(psi)) / (R - 1))
+                vr = float(stats.norm.cdf((np.log(ratio) - np.log(0.93**2)) / se_log - z))
+                band = band_pass(min(cov, 0.9999), int(R * len(shown) / len(g)), high=1.0)
+                p = band * g1_pass(alld, R) * vr
+                cells.append((j - j // v, cell, round(cov, 3), round(p, 3)))
+            print(f"  {tag}:", [(c[1].replace('cluster_covariate', 'cov'), c[2], c[3]) for c in cells])
+            for floor in (2, 4, 6, 8, 16):
+                prod = np.prod([c[3] for c in cells if c[0] >= floor])
+                print(f"    training floor {floor}: family product of cells at or above {prod:.3f}")
+
+
+def pd_read(path):
+    import pandas as pd
+    return pd.read_csv(path)
