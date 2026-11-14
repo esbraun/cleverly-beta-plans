@@ -406,6 +406,26 @@ Report: the commit SHA; wall time and CPU-hours of 5a and of each batch; 5b's pr
 the check table above; the disposition counts and the `refits`/`moved` table, verbatim; the last
 15 lines of the test log. Do not interpret the results.
 
+## Step 6: mtp-policy-variance's four policy groups (added 2026-11-14; after step 5 is committed)
+
+A driver gap left four `*_policy` groups of `mtp-policy-variance` without refit rows (fixed in
+`c8a25eaa`). Projected 0.3 CPU-hours with the cache (80 new keys; the other 340 come back from
+`$CACHE`). Run it after step 5d is pushed, or during a pause between batches if the machine is
+idle, on the newest `claude/fix3-pr3` commit that contains `c8a25eaa`:
+
+```bash
+cd ~/cleverly-tmle
+git fetch origin claude/fix3-pr3
+git checkout --detach origin/claude/fix3-pr3
+git merge-base --is-ancestor c8a25eaa HEAD && echo ok   # must print ok
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits mtp-policy-variance --force --jobs $JOBS --cache $CACHE > /tmp/fix3-refit-mpv.log 2>&1; echo "exit $?"
+```
+
+Do not regenerate the screen. Commit only
+`tests/canonical/asymmetric-refit/mtp-policy-variance/{refits.csv,capture.json}` on a branch
+`fix3-refit-audit-3` from that HEAD, push it, and report its `refits` capture entry. Stop
+conditions as in step 2; `unselected_groups` in capture.json must be empty.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
