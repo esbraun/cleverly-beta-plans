@@ -55,18 +55,18 @@ order rows within a tier only.
 | 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 9 | 3 | X77 censored price policies | |
 | 10 | 3 | X35 efficient known-score ATT and ATC | |
-| 12 | 3 | X71 repeated outcomes for the sequential baselines | |
-| 13 | 3 | X73 pooled g-formula | |
 | 14 | 3 | X11 remaining parts | |
 | 15 | 3 | X81, X80, X75 | |
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
 | 19 | 5 | X7 two-phase sampling | |
-| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X72, X74, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
+| 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
+| 20 | 6 | on demand: X10, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X95 | start when a user or a higher row needs one |
 
-Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved; the numbers stay so
-older references still resolve.
+Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved, and ranks 12 and 13
+(X71, X73) were removed with the other non-TMLE items (Eric, 2026-11-14); the numbers stay so older
+references still resolve.
 
 ## In flight
 
@@ -102,7 +102,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **65**. Take the next one and bump
+Next free: **X100**, **F42**, **Fix-13**, queue **59**, row order **65**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -128,3 +128,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
 - 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
 - 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
+- 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
+- 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
