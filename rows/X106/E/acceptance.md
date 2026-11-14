@@ -109,6 +109,7 @@ native code.
 
 ## Rollback and follow-up
 
-One revert of the E1 commits restores the baseline; no option or fallback exists. After merge,
-one 100k run of cell A on main confirms the effect (procedure, "After merge"). Unmeasured:
+One revert of the E1 commits restores the baseline; no option or fallback exists. Merged as
+cleverly-tmle #691 (main `b2cc2573`). After merge, one 100k run of cell A on main gave the same
+output hash as every acceptance run and a fit of 10.4 s (`results/postmerge-A-100k.jsonl`). Unmeasured:
 fold-count and `controls_only` timing, and `n` beyond 1m.
