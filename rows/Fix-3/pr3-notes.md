@@ -204,3 +204,50 @@ No estimator was fitted on D1, D2, C1, C2 or C3.
 **Runner.** `rows/Fix-3/runner-brief-asymmetric-wald.md`: step 1 the driver smoke and the
 post-fit smoke, both run with `python -u -m` (a script path cannot import `tests`), step 2 the
 declared run at `cd4ac53c` on `claude/fix3-pr3`.
+
+## 2026-11-14: registration, default flips and the screen (PR 3 steps 2 to 4)
+
+Branch `claude/fix3-pr3`, merged with `origin/main` at `210fb8a6` (contains the step_bound fix
+`cd81d206`). Commits after the PR 2 merge `86df2e5b`:
+
+| commit | change |
+| --- | --- |
+| `24d8537c` | MOVER and the skew-widened t as the default intervals: `components`/`with_components`, `interval_scale` `"mover"`/`"skew_t"`, inverted `wald_test`, `reference_quantiles` in `delta.py`, components in point TMLE, LTMLE contrasts, MSM and effect curves, the replay copies the fitted support onto components, the 8.6 df column |
+| `d91a8c51` | registration of `asymmetric-wald` (registry, descriptions, document, evidence page, grid row, toctree, support exemption, design test); F3-difference-near-bound and F3-skewed-continuous close, their small-sample-wald cells move to F3-normal-reference; roadmap and F41 |
+| `26d6a178` | inference.md, references (Agresti and Caffo, Tang, DiCiccio and Efron, Kauermann and Carroll), workflow.md, results-assessment.md, validation-methods.md |
+| `175d99b2` | 19 tutorials re-executed, prose and callbacks; `1.3` an unprinted decimal of separable-effects |
+| `94f24f76` | the nine clause bindings; new composed kind `affine+affine+se/<f>` for the owner cells' light-side tail clause |
+| `1533d6fe`, `6a579c77` | test typing; survey-nonresponse E-value callback (slow tier) |
+| `cde7e00a`, `ae768775`, `2097de83` | `asymmetric_audit.py` and its tests (pushed as WIP before the screen finished), main's three new studies in the interval-audit screen, the asymmetric screen CSV |
+
+**Deviations from the plan.**
+- p-value: the plan words it "the smallest alpha" at which the null leaves the interval; the code
+  takes the largest alpha whose interval still holds the null (the same number for a monotone
+  family). MOVER is non-monotone in the level at r about 0.87 or more; inference.md states it.
+- `survival/result.py` risk differences get no components and keep the identity interval.
+- scope-and-refusals and evidence.md have no interval-type column, so they did not change.
+
+**Binding the owner tail clause, above.** No kind of the grammar binds it: a uniform shift
+toward the light side (I added negative shifts in a probe only), alone or with a wider SE, fails
+a coverage leg first. `affine+affine+se/0.95` binds it on `lognormal06_ey1` (affine scale 0.873,
+shift -0.597 spread, applied twice, then a 5% narrower SE). Added to `_composed()` with a
+comment; the CI test of the witness passes.
+
+**Screen result** (`tests/canonical/asymmetric-audit-screen.csv`, 149 studies). MOVER: 717 paired
+groups, 577 move coverage by at most 0.0195, 65 out of scope, **no verdict flips, no moved
+study**. 381 unpaired differences in 55 studies. Widening: 24 neutral, 123 `refits` (smallest
+moving factor 10 at 1.02, 7 at 1.05, 21 at 1.10, 85 at 1.25), 2 current. Nothing is regenerated.
+The `refits` rows need plan 9.8's `R_a` refits (20 per estimand: smallest df and 99% quantile of
+`|a| K`, then `B`). No refit driver exists: each study needs its draw-and-fit called for 20
+replicates with the curves kept. That is design work, not a runner brief, so no runner brief was
+written. Most flagged groups at 1.02 to 1.05 are binary-outcome rows (stratified binary means,
+C-TMLE selector nulls, survival risks), which the skew-widened t never touches; the continuous
+ones include mtp-pricing's revenue regimen means.
+
+**Fix-6 interaction.** `stratified-drtmle-foldwise` (main, #643) ran at `9ace1a3c`, before PR 2,
+so its committed rows read the identity interval of a bounded mean. Under the logit interval its
+accepted red row `stratified_both_correct/ey[1][V=2]` covers 0.9193 (99% lower end 0.9075, floor
+0.90): the coverage verdict would pass (the SE ratio 0.882 is inside its 0.8 to 1.2 margin, so
+the row would pass). Declared in `interval_audit.SCREEN_REASONS`; the red-cell exception says
+X8-drtmle-small-stratum holds the row "until Fix-3 re-reads it", so this is that re-read. Open
+decision: an interval-audit file (exact) or a rerun.

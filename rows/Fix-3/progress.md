@@ -268,3 +268,13 @@ Commit `7048261`, pushed (review `impl-review-registration.md`).
 - Doc-test batch run in chunks (method_evidence split in five via `@file`).
 
 - 2026-11-13 17:49Z: Eric chose "Keep normal, decline the fallback" on 8.12: logit working-model coefficients keep the normal reference; the pre-declared capped-t fallback is declined. Their small-stratum SE shortfall stays with owner X8-logit-small-stratum.
+
+## 2026-11-14: PR 3 built and pushed (not opened)
+
+- Branch `claude/fix3-pr3` at the head reported to the coordinator: registration of
+  `asymmetric-wald`, MOVER and the skew-widened t as defaults, F3-difference-near-bound and
+  F3-skewed-continuous closed, docs, 19 tutorials, nine clause bindings, the asymmetric screen.
+- Screen: no MOVER flip, no moved study, nothing regenerated; 123 studies await plan 9.8 refits
+  (no driver yet). stratified-drtmle-foldwise's red row would pass under PR 2's logit interval
+  (declared; X8-drtmle-small-stratum decides audit or rerun).
+- Body: `rows/Fix-3/pr3-body.md`. Release freeze on main: not to be merged until lifted.
