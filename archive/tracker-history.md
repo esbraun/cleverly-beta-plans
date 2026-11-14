@@ -458,6 +458,24 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-5 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | implemented and reviewed on cleverly-tmle `claude/project-thread-rjlmr8`; study `mtp-policy-variance` declared at a1c62db0 after design review; A/B replay of the default path equal on 131 of 132 studies (the other nondeterministic on main, routed) | cloud thread "Fix heavy inverse-weight intervals" | queue item 58, then register and PR |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 58 | Fix-5 / `mtp-policy-variance` (PRIORITY: fix study) | `claude/project-thread-rjlmr8` @ `a1c62db0` | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python tests/canonical/mtp_policy_variance/regenerate.py --output "$HOME/study-runs/mtp-policy-variance-<UTC stamp>" --jobs 16`, after the smoke of `rows/Fix-5/runner-brief.md` | 57 CPU-h measured, 72 with margin; about 4.5 h wall at 16 jobs; stop at 9 h | module docstring of `tests/studies/canonical_mtp_policy_variance.py` (red-cell reading) | `queued`; runs before row 55 (fix studies first) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 5 | Fix-5 heavy inverse weights | `X40-sdr-heavy-ratios`, `mtp-pricing-calibration` (support rows `G39.ltmle.tau5`, `G39.sdr.tau5` read experimental) | the owner's acceptance | none. The X4 finite-sample fix (#617) found a study-design cause, not an SDR correction |
+
+- 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
+- 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
+- 2026-11-13 17:2x: Fix-5 study `mtp-policy-variance` declared at cleverly-tmle a1c62db0 (design review rows/Fix-5/design-review.md, fixes applied); queue item 58 filed ahead of row 55 (fix first); about 72 CPU-h with margin.
+
 ### Fix-6 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
