@@ -1,7 +1,7 @@
 # X54 plan: few-cluster intervals for TMLE and LTMLE (parts (a), (b), (c), (e), (h), (i))
 
-Rev 3.4, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
-`plan-review-2.md`, plus the PR B and PR C pilot decisions, the S-i redesign after its declared run and the S-e design review `design-review-c.md`; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
+Rev 3.5, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
+`plan-review-2.md`, plus the PR B and PR C pilot decisions, the S-i redesign after its declared run and the S-e design review `design-review-c.md` with its confirmation; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
 equal to `origin/main`). Every `file:line` below is at that commit. Probe scripts, their outputs
 and the sizing script are in `rows/X54/diag/` (section 2.7 gives the commands). Rev 2's sizing
 numbers come from `diag/sizing.py`'s rev 2 functions, output in `diag/sizing-output-rev2.txt`;
@@ -1257,7 +1257,13 @@ Rev 3.2 rewrites this section after the PR C pilot (2.4, items 1 to 4; sizing in
 - **Red-cell owner (rev 3.4)**: `X54-training-floor`, a row of the roadmap's Red-cell owners
   table. It holds the coverage band and G1 of a positive cell below its configuration's floor.
   A red variance-ratio lower end, a red at or above the floor, or a control that does not do its
-  job is not held. The predicted reds (both (2,4) cells in each configuration, known `equal10`
+  job is not held. Rev 3.5 gives it two readings (`owners[name] = (RED_OWNER, reading)` in
+  `declared_route`): `training-floor limit` below the configuration's `PREDICTED_FLOOR`, and
+  `finite-sample (plug-in sizing)` at or above it or on the non-monotone signature (a red count
+  above a passing count of the same configuration; the training-complement mechanism is monotone
+  in the count). The second reading's text cites the predictive figures and does not name the
+  training complement. A red at 24 is held only under the `no floor (finite-sample)` outcome
+  (5.8). The predicted reds (both (2,4) cells in each configuration, known `equal10`
   (2,8)) are mapped to it in code (`PREDICTED_RED_OWNERS`), and the design test asserts the id is
   in `owner_ids()`. F28 is not an owner id, so section 5's F28 assignment does not apply to S-e.
 - **Known mechanism (rev 3.4)**: the known configuration declares the law's propensity through
@@ -1628,7 +1634,8 @@ ladder is measured.
 | S-e | `calibrated`: every cell of a configuration passes ($T^*_c = 2$) | no training floor for $c$; the fold-evaluated family's cluster floor comes from S-a | cv-tmle.md and inference.md: "the centred fold variance is calibrated from 2 training clusters at 2 to 6 clusters per validation fold (V = 2 and 5), equal sizes, {c} propensity"; X54 (e) row deleted when both configurations have shipped |
 | S-e | `training floor`: configuration $c$ passes from $T^*_c > 2$ training clusters | `MINIMUM_FOLD_TRAINING_CLUSTERS[c] = T^*_c` (3.3): a fold-evaluated estimate whose smallest training complement has fewer positive-mass clusters takes `"few_cluster_plugin"`; validation folds keep only the preflight's 2. Each red positive cell below $T^*_c$ with a passing variance-ratio lower end is held by `X54-training-floor` | inference.md and cv-tmle.md state the training floor per mechanism and why the limit is the training complement (2.4); the owner closes when the floors ship |
 | S-e | the upper side of the variance ratio, the trimmed ratio or the largest SE shows outlier variance estimates (reported) | none; this is a reported limit, not a red cell (2.4 item 4) | cv-tmle.md states it: "with an estimated propensity on {T} training clusters, a few fits report very wide intervals (largest SE {x} SD)", with the trimmed ratio |
-| S-e | `defect suspect`: no training count from which every cell of a configuration passes, or a red variance-ratio lower end below the floor (no owner holds it) | diagnose (the within-fold weight renormalisation in `_estimates_for`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
+| S-e | `no floor (finite-sample)` (rev 3.5): a red at 24 training clusters, so no count from which every cell of $c$ passes, every red's variance-ratio lower end passing, and a no-defect diagnosis recorded for $c$ in `NO_DEFECT_DIAGNOSES` (empty at the declaration; the only way to this outcome) | no `MINIMUM_FOLD_TRAINING_CLUSTERS[c]`; $c$'s estimates keep only the cluster-count floor (S-a, `CLUSTER_INTERVAL_FLOORS`; 10 until S-a ships); `X54-training-floor` holds the red at 24 under `finite-sample (plug-in sizing)` | the method-evidence page and F28 record "no certified training count for {c}" with each red cell's reading |
+| S-e | `defect suspect`: no training count from which every cell of a configuration passes without that recorded diagnosis, or a red variance-ratio lower end (no owner holds it) | diagnose (the within-fold weight renormalisation in `_estimates_for`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
 | S-h | every positive cell passes all five clauses of the caveat rule (G1 and G2, variance-ratio lower end, shown-coverage lower end, L1 non-inferiority, controls) | none | the T_REFERENCE_NOTE sentence (`_inference_status.py:123-126`) and the "parametric only" sentences (inference.md:474-475, longitudinal-tmle.md:2187-2188, the four method-evidence pages, natural-extension-verdicts.md:38, hard-stop-review.md:127) say "measured with the default learner library at 10, 20 and 40 clusters (few-cluster-adaptive-learners)" and keep Remark 3 as the source's caution; X54 (h) row deleted |
 | S-h | G1 and G2 pass but the variance-ratio, shown-coverage or non-inferiority clause fails at a count, or a must-fail control has no power there | `adaptive_nuisance` shortfall for that configuration at that count and below; the floor reading is unchanged | the pages state "measured: coverage lower end at least 0.90, but the SE is underestimated (or the study cannot see the failure) at {counts}" and keep Remark 3; F28 records the limit |
 | S-h | stacked passes and in-sample fails at a count (or vice versa) | `adaptive_nuisance` qualifier; the failing configuration's t-tier rows below the smallest passing count list it as a shortfall: experimental label, interval shown | the same pages state the configuration and counts; F28 table records the measured limit |
@@ -1752,7 +1759,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3 and rev 3.4
+## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3, rev 3.4 and rev 3.5
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -1877,3 +1884,14 @@ it. No finding is rejected.
 | m5: stale figures | budget measured at 1.5 to 2 CPU-h with the 20 CPU-h ceiling kept; 0.847 at 4,000 (5.3, 5.9) |
 
 Budget: S-e measured 1.5 to 2 CPU-h within its 20 ceiling. Total unchanged, about 591 CPU-h.
+
+### Rev 3.5: the S-e confirmation review
+
+The confirmation section of `design-review-c.md` finds every rev 3.4 fix in place except c-M1.
+Rev 3.5 and PR C answer it as the review writes it; no further review is needed.
+
+| finding | fix |
+| --- | --- |
+| c-M1: a chance red at or above the predicted floor has no declared reading, and the owner's text publishes the training-complement mechanism at 8 or 16 | `X54-training-floor` gains the reading `finite-sample (plug-in sizing)`, whose roadmap text cites the predictive figures 0.718 and 0.646 and does not name the mechanism; `declared_route` returns `(RED_OWNER, reading)` per owned cell and lists the non-monotone signature in `Route.non_monotone`; the fifth outcome `no floor (finite-sample)` (5.8) is reached only through a recorded entry in `NO_DEFECT_DIAGNOSES`. Design tests: a chance red at 8 or 16 raises the floor under the finite-sample reading; a red at the predicted floor and a non-monotone red below it read finite-sample; a red at 24 is a defect suspect without the flag and `no floor` with it. Mutations: the other configuration's flag, a red variance-ratio lower end at 24, and a flag on a configuration with a floor each leave the outcome unchanged; dropping the signature from the reading fails a test |
+
+Budget: unchanged.
