@@ -305,3 +305,133 @@ design call.
 **Approve with fixes.** The pilot may run at `af25277d` once open items 2 and 3 are made in the
 brief. Item 1 should be decided before the pilot reports, but it does not block starting the pilot.
 The declared run waits for the pilot-derived count, which the code and the design test enforce.
+
+## Re-review 2 (2026-11-14, after the pilot; `x6-part-a` at `9512940b`)
+
+Scope: `git diff 789258e6..9512940b`, limited to the study files, the regeneration script, the
+design test and the two framework files `tests/studies/evidence/failures.py` and `registry.py`;
+the extension brief `rows/X6/pilot-runner-brief-a2.md` (untracked); and Eric's split (V1, V4 and
+V7 gated at 6,000; V2 and V3 reported, feeding the floors; X6 (a2) owns both).
+
+Tests run, targeted only: the design test, `test_point_only_scenarios.py` and
+`test_adaptive_tmle_trial_design.py` (71 passed, 1 skipped). I also read the committed pilot
+directly, and refit pilot draws 0 to 2 of V1, V4 and V2 at `9512940b`.
+
+### (1) The split is implemented as decided
+
+**Yes.**
+
+- `primary_count` loops over `GATED_CELLS` only. The design test asserts the count of 6,000, and
+  that adding either reported cell back pushes the count past the cap (V2 finds no count; V3 asks
+  for 10,800).
+- `StudyRecord.reported_scenarios = REPORTED_CELLS`, so the truth rows of V2 and V3 carry no
+  verdict (`legs = []`).
+- `floors()` still reads every record cell. V2's rows enter `r_prim`, V3 alone decides
+  `measured_n`, and both cells stay in the harm and benefit clauses.
+- `extension_cells` and the pilot's failure-share refusal read gated cells only.
+- `at_target_count` still counts all 30 first-quartile rows, which is conservative, and the page
+  says 30.
+- The red-cell readings at `regenerate.py:63-96` are updated. The page and the roadmap name
+  (a2) as owner.
+
+Predicted consequence, from the pilot at 6,000. V2's control cause 1 at 1.12 (coverage 0.894,
+rung 0.286) and its cause-1 difference at 1.12 (0.907, rung 0.239) should read red under the
+primary rule, so `r_prim` should land near 0.23. Gated rows that pass but sit above that rung
+will then read experimental: V7 treated cause 2 at 1.12 (0.243) and V1 treated cause 2 at 1.29
+(0.315). That follows from the decision and is honest, but the X6 thread should expect it.
+
+### (2) The failure-bound exemption for reported cells
+
+**It is sound for gated cells and tested.**
+
+- `failures._rows` overrides the gate only when `over and scenario in record.reported_scenarios`.
+  The bound leg keeps `leg_passed = False` and is published, and the reason is `BOUND_REPORTED`.
+- Every other scenario takes the unchanged `_gate`.
+- `test_point_only_scenarios.py::test_a_reported_cell_publishes_its_failure_bound_and_gates_nothing`
+  covers the four corners on this record: V3 losing 72 (red leg, gate passes), V3 losing 10, V1
+  losing 72 (gate fails, `bound exceeded`) and V1 losing 10. It also checks that `failures.red()`
+  is empty if and only if the gate passed.
+
+Two caveats:
+
+- **(minor) It is a framework rule, not an opt-in.** It also loosens the two other registered
+  records that declare reported scenarios: `adaptive_tmle_trial` (`b1y`) and
+  `canonical_mtp_policy_variance`. Their declarations relied on the old docstring, "the failure
+  bound still gates them". Neither has committed failure files, so no committed verdict moves.
+  Tell their owners, or make the rule an explicit field (for example
+  `bound_reported_scenarios`).
+- **(major, see 4a) The exemption un-gates the bound, but the reported cell's rows still drive a
+  floor.** It stays safe only if no reading built on a cell over its bound can loosen the
+  library.
+
+### (3) The extension brief
+
+**Mechanical and correct.** One minor addition is below.
+
+- Commit, setup and the precheck of 1,000 draws match the code.
+- `--cells c --draws 2000 --resume` continues from draw 1,000 on the same streams, filtered by
+  `quadratic`.
+- The readings use the right calls: `confirmed_departures(rows, 6000)`, and
+  `plug_in_checks(first=True)`, which reproduces the trigger.
+- It commits only the csv.gz, and it does not write the diagnosis.
+- The cells are right. At 6,000 the first 1,000 draws flag V1 (treated cause 1 at 0.52, SE ratio
+  1.034, plug-in 0.88) and V4 (four rows: the cause-1 difference at 0.46 has SE ratio 0.919 and
+  plug-in 2e-5, so a confirmed departure and its diagnosis are near certain for V4).
+- The count cannot change, because `primary_count` reads only draws below 1,000. The expected
+  test failures are named correctly.
+
+*Library code for draws 1,001 to 2,000 does not matter.* Between `e6d5a70d` and `9512940b`,
+`src/cleverly/survival`, `inference` and `_summary` differ by about 1,270 lines: PR C's
+functionals, diagnostics, `policy.py` and the storage fields. I refit pilot draws 0, 1 and 2 of
+V1, V4 and V2 at `9512940b`. Estimate, switched SE, IC SE, PV SE, `variance_rel_sd` and the
+initial estimate equal the committed rows exactly (maximum absolute difference 0.0 over 9 fits,
+18 targets each). The fit on these laws is unchanged, so the two halves of each extended pilot
+come from the same estimator.
+
+*Minor addition.* Name the failure-share refusal ("`<cell>` lost ... of its pilot fits") as a
+possible extra failure of `test_a_declared_run_waits_for_the_pilot`, and make it a
+stop-and-report. V1 reads 8 of 1,000 now, and on 2,000 draws it can pass 0.01 (4b).
+
+### (4) To fix before the declared run
+
+**4a (major). V3 can lower `MEASURED_N` from a cell whose bound is exempt, and the documents say
+it cannot.**
+
+- *Code.* `readings.floor_values` sets `measured_n = 500` when every V3 primary row passes. The
+  pilot's V3 rows all pass (worst coverage 0.933), so `MEASURED_N` will probably fall to 500.
+- *Documents.* The docs page (`continuous-survival-variance.md:69-70`), `regenerate.py:94-96` and
+  the roadmap's (a2) entry say that the configurations of the reported cells "stay experimental
+  until (a2) moves them". For V3 that is false.
+- *Selection.* The readings are complete-case, and V3 lost 1.2% of its pilot fits when the initial
+  hazard fit's survival reached zero before the last horizon. Those are not random draws, and the
+  exemption lets the loss be any size.
+- *Fix.* Choose one of two. Either `measured_n` falls to 500 only when V3's failure share is
+  within the bound and its rows pass with the lost replicates counted as misses. Or V3 does not
+  feed `MEASURED_N` until (a2), and the decision text is updated. In either case, make the three
+  documents say what the code labels.
+
+  V2 has the same wording problem. No heavy-weight fit is detected as such. A heavy-weight
+  estimate reads experimental only where its `variance_rel_sd` exceeds `r_prim`. Replace
+  "configuration stays experimental" with that statement.
+
+**4b (major). V1's gated failure bound is at real risk.**
+
+- V1 lost 8 of 1,000 pilot fits to `DataError`. At 6,000 the allowance is 60. The chance of
+  exceeding it is 0.039 at a true rate of 0.008, 0.19 at 0.009 and 0.47 at 0.010.
+- The 95% exact upper bound on V1's rate is 0.014. The pilot's point-share check (≤ 0.01) does
+  not price that.
+- A red bound fails the gated record after about 50 CPU-h, and the remedy would then come after a
+  verdict.
+- *Fix.* On V1's 2,000 extended draws, refuse when the predicted probability of exceeding 60 at
+  6,000 is above about 0.10. Decide now what follows if it is: Eric's call, or a diagnosis of the
+  survival-reaches-zero `DataError` as a defect, which the guide's red-cell rule makes it. The
+  same mechanism is behind V3's losses.
+
+**4c (expected, not a defect).** V4's first-quartile cause-1 difference (SE ratio 0.919 over
+1,000 draws) will almost surely be a confirmed departure. Its `pilot-diagnosis.md` is design work
+for the X6 thread before the declaration. In-sample S running low at the first quartile is the
+reading to explain.
+
+**Verdict.** **Approve with fixes.** The extension brief can run now at `9512940b`, preferably
+with the minor addition in (3). The declared run waits on 4a, 4b and the V4 diagnosis (4c). The
+framework note in (2) is minor.
