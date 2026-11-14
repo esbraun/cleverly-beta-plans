@@ -1211,7 +1211,7 @@ General rules for every study below:
   - *Budget (m8).* Declared **60 CPU-h**, down from 250. The 250 assumed 0.15 s per jackknife
     refit; measured on 3 serial draws of every cell, a refit costs 0.005 to 0.02 s and the
     property phase at R = 4,000 is 33.6 CPU-h (jackknife arms 10.9, DR-TMLE about 20), about 45
-    at R = 6,000. After B1 a two-draw smoke of every key, timed per key, projects 33.3 CPU-h. The
+    at R = 6,000. After B1 two-draw smokes of every key, timed per key, project 33 to 35 CPU-h. The
     pilot (about 4.5 CPU-h) re-measures it from 400 draws, and a projection above 75 CPU-h
     (1.25 times 60) goes back to the row thread.
 
@@ -1768,7 +1768,7 @@ After the last part lands, X54 leaves `docs/roadmap.md` (6).
 | S-i `boundary-node-ltmle` | 6 → 6 | cloud | PR B code, review |
 | S-e `few-cluster-fold-variance` | 7 → 12 → 20 (rev 3.2: R = 8,000, two configurations; rev 3.4: measured 1.5 to 2, ceiling 20) | cloud or local | PR A merged |
 | S-b `few-cluster-floor-cross-fitted-ltmle` (with part (c) arms) | 22 → 22 (package-GLM arm added, jackknife only from 10, M2, M4; rev 3.6: smoke projects 13.1, pilot re-measures) | local | PR A and PR B merged, design review D, pilot |
-| S-a `few-cluster-floor-tmle` (with part (c) arms) | 145 → 250 → 60 (second mechanism configuration and its jackknife, B4; package-GLM LTMLE arm, M2; rev 3.6: measured jackknife refits at 0.005 to 0.02 s, smoke projects 33.3, pilot re-measures, m8) | local | PR A and PR B merged, design review D, pilot |
+| S-a `few-cluster-floor-tmle` (with part (c) arms) | 145 → 250 → 60 (second mechanism configuration and its jackknife, B4; package-GLM LTMLE arm, M2; rev 3.6: measured jackknife refits at 0.005 to 0.02 s, smokes project 33 to 35, pilot re-measures, m8) | local | PR A and PR B merged, design review D, pilot |
 | regeneration of `clustered-few-cluster-tmle` and `few-cluster-cross-fitted-ltmle`, only if a default reference changes | 13 → 13 | local, last | S-a and S-b read |
 | S-h `few-cluster-adaptive-learners` | 200 → 270 (R = 4,000, stacked control, primary, B3, m10) | local | PR A merged |
 | pilots and smokes (beyond those counted) | 10 → 10 | cloud | before each declaration |
@@ -2031,7 +2031,7 @@ it. No finding is rejected; three answers depart from the review's letter and sa
 | m5: the lost half of the 4.4 accounting test | two lost main fits on S-b's `equal40` J10 at budget 40, read as misses by `property_accounting`, with the S7 fill on the candidate pair |
 | m6: (C) on separated study-GLM draws | (C)'s shown-only coverage split by `package_glm_raised` for both LTMLE families (5.7) |
 | m7: family names | `PACKAGE_FAMILIES`, tested against `FLOOR_FAMILY_NAMES` |
-| m8: budget provenance | S-a declared 60 CPU-h from measured refit costs, re-measured by the smoke (33.3) and the pilot against 75 (5.1, 5.9) |
+| m8: budget provenance | S-a declared 60 CPU-h from measured refit costs, re-measured by the smokes (33 to 35) and the pilot against 75 (5.1, 5.9) |
 | m9: pooling the two mechanisms | clause (ii) runs per configuration and takes the conjunction, matching "the worse of the two" (5.7) |
 
 Budget: S-a 250 → 60, S-b 22 unchanged. Total about 591 → about 401 CPU-h.
