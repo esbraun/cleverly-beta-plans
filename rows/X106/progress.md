@@ -8,3 +8,6 @@ One dated entry per step, newest last.
 - 2026-11-14 20:xx: part F comparison plan rev 2 after design review (amend then implement; every finding adopted); F4d closed at stage 0.
 - 2026-11-14 20:4x: part E comparison plan rev 2.1 (`rows/X106/E/`); design review: E1 READY after two rounds (all findings adopted), E2 gate READY. E1 implemented on cleverly-tmle `claude/project-thread-r8p41x` (bitwise; study spot replay bitwise). Next: pilots and acceptance runs.
 - 2026-11-14: C1 comparison plan rev 2.1 and design review (rev 1 REVISE, rev 2 READY) in rows/X106/C1/.
+- 2026-11-14: part I (fit-budget preview, now `planned_fits`): comparison plan rev 5 in
+  `rows/X106/I/`, after three Opus-medium design reviews (REVISE, REVISE, REVISE then READY at rev
+  5); implementation starts on cleverly-tmle `claude/project-thread-ld3koj`, PR after release #673.
