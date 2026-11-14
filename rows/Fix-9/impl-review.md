@@ -292,3 +292,59 @@ then rerun the targeted tests and W7 and W10.
 | `test_policy_point_exact`, `test_shift_submodel`, `test_influence_gateaux_shift*`, `test_remainder_shift_cde`, `test_intervention_load_diagnostics`, `test_oracle_shift` | flanked edges or occupancy, and the moves-nobody warning text | yes | yes (no expected value or tolerance changed) |
 | RM18 `run.py` stub | `crossing_fraction` to `flat_fraction` returning 0 | yes | yes |
 | `test_dose_response_design` | **not edited, and needs it** | yes (finding 1) | the one-line fix keeps it |
+
+## Re-review (remediation at `64cc79ee`)
+
+Reviewed: `64cc79ee`, exactly, in a detached worktree pinned at that sha (removed afterwards).
+That is the 7 original commits rebased onto `origin/main` `709e2207`, then `078f16e9..64cc79ee`,
+one commit per finding. Later commits on the branch (PR 4 and PR 5) are out of scope.
+
+**Verdict: merge-ready after studies.** Every finding is fixed and has a witness that fails under
+its mutation. The one remaining failure is the expected RM18 regeneration.
+
+**Rebase.** `git range-diff 1b3148dd..ca098c98 709e2207..af09b576` reports all 7 commits as
+patch-identical (`=`). In `sequential.py`, the PR-1 hunks match the original ones, and Fix-5's
+hunks (`1b3148dd..709e2207`) appear unchanged in `ca098c98..af09b576`. Nothing from Fix-5 was
+lost.
+
+**Targeted tests** at `64cc79ee`: the same 58 files, `-n 3`, single-threaded BLAS: **2,313
+passed, 1 failed** (16 min). The failure is `test_rm18_comparator_density_diagnostic::test_one_refit_reproduces_its_committed_rows`,
+where Cb's refit rows differ by 6.21e-4, the same value as before. Ruff, mypy (density) and the
+prose tests (33) are clean. A randomised sweep of every reader (`probes/integrate2.py`) now finds
+no non-degenerate row that fails to integrate to one; before the fix it found 2. Speed at
+n = 20,000 with three test workers running alongside: point fit 1.65 to 1.95 s, knots 1.07 to
+1.34 s.
+
+| finding | fix | witness and mutation (run at `64cc79ee`) |
+| --- | --- | --- |
+| 1 blocker, dose-response record | the fixture reads `_equal_mass_edges` (32 bins), with a comment | `test_dose_response_design` passes; the record reproduces (main_terms 0.405, positive 0.017, control 3.03) |
+| 2 major, overflow | half-bin integrals in log space, taken from the larger end, combined by log-sum-exp per segment; a non-finite segment raises instead of being zeroed; `integrated()` is now `mass_between(e_0, e_B)` | `test_w3a_a_steep_segment_keeps_its_mass` (the constructed row) fails only under r1, which restores the old integral and the zeroing; r4 (no rescale) fails it and W3a, W3g |
+| 3 major, floor without support | W9ab gains `min >= 0.01, error <= 1` without a support, and an in-suite floor-0 control | m4 (floor 0) now fails `test_w9ab_ignoring_the_declared_support_fails[U, B]` as well as W3a, W3b, W3d and W8 |
+| 4 major, vector support | W9f spies on the joint route's bounds at the observed design and at the flag-on design, then reads exact masses on them; it has an in-suite control | m14 (`support_on` returns None) fails W9f |
+| 5 minor, `flat_fraction` rows | it requires full arrays (otherwise `ValueError`); the vector caller passes every row and the share counts only the moved rows | r5 (the subset caller restored, the size check removed) fails the new W8 case |
+| 6 minor, occupancy | W10 gains a mixed-dose `edge_rows` case and a vector `fit_rows` case | m17 fails the mixed W10; m15 fails the vector W10 and W9f |
+| 7 minor, estimator centre breaks | a quadrature spy in a `DoseResponseTMLE` fit asserts that the breaks contain the edges and the centres | m16 fails it |
+| 8 minor, docs | both "conservative" claims removed (point and longitudinal pages); the replacement text is accurate (with a correct outcome regression the ratio error does not bias at first order, and the Wald variance reads the fitted ratio) | prose clean. The classifier guidance is left to PR 5 under rev 3.1, which is acceptable |
+| 9 minor, rev 3.1 names | `DensityDiagnostics.density_reading_passes` and `density_reading_capped_rows`; W3g gains a fit-level count and the 200-node numerical clause at 4e-13 | r3 (`capped = 0`) fails all three W3g tests |
+| 10 minor, rebase | rebased onto `709e2207` | see Rebase above |
+
+Earlier mutations, re-run against the new witnesses: m2, m3, m5 to m12, m14 to m17 are all killed
+(m2 by W3a and W3g; m3 by W3c, W3a, W3g, W9ab[U] and the dose-response rule).
+
+**New shared-test edits.**
+
+| test | edit | needed? | power kept? |
+| --- | --- | --- | --- |
+| `test_point_vector_treatment` `_same` (nit 1) | singular mask limited to `where == "result.fluctuations"` | yes | strengthened: every other member is compared at 1e-9 again |
+| `test_mtp_declared_support` t_a5 (nit 2) | `!=` becomes `abs(moved) > 1e-4` | yes | strengthened: the measured move of 7.7e-4 leaves a margin of 7.7, and the threshold sits far above rounding |
+| `test_mtp_pricing_design` `_node_one_hazard` (nit 4) | index clip `bins - 1` becomes `edges.size - 2` | yes (robust to `B > K`) | yes; no change today (`B = 64`) |
+
+**Bin-edge source fix (nit 3).** `_read` maps a value on the left edge of a bin whose effective
+width is 0 back to the bin that edge closes. That is exactly the case of a value equal to a row's
+upper bound on an edge. Other cases are unchanged: a value outside the support still reads zero
+through bin `index - 1`, and with no support no bin has zero width. `test_w9c_a_bound_on_a_bin_edge_reads_the_bin_it_closes`
+checks the left limit to 1e-12 and zero one ulp above it, and r2 (fix disabled) fails it.
+`mass_between` is unaffected, because a single point has no mass.
+
+**Before merge:** regenerate the RM18 diagnostic's committed rows under a declared run (about
+4 CPU-h), then update the registered-excess pin and the roadmap's `(0.064762, 0.043925)`.
