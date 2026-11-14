@@ -1,0 +1,77 @@
+== point_tmle_rep TMLEResult
+  forest       OK
+  curve        TypeError: curve() draws a longitudinal fit, a point-treatment fit of per-level means, of a working model or of a family of policies, or a conditional effect cur
+  influence    OK
+  overlap      OK
+  weights      AttributeError: 'RepeatFit' object has no attribute 'fits'
+  balance      OK
+  learners     ValueError: no nuisance model here was fitted by a Super Learner, so there are no candidate risks or weights to draw; pass a SuperLearner as a learner, or a Super
+  calibration  OK
+  repeats      OK
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== ltmle_rep LongitudinalResult
+  forest       OK
+  curve        OK
+  influence    OK
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a LongitudinalResult has one treatment probability per time point, which t
+  weights      OK
+  balance      AttributeError: 'LongitudinalResult' object has no attribute 'nuisance'
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got LongitudinalNuisa
+  calibration  ValueError: calibration() draws the point-treatment nuisance reports; this result reports its nuisance models another way
+  repeats      AttributeError: 'LongitudinalRepeat' object has no attribute 'psi'
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== tte_ltmle LongitudinalResult
+  forest       OK
+  curve        OK
+  influence    OK
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a LongitudinalResult has one treatment probability per time point, which t
+  weights      OK
+  balance      AttributeError: 'LongitudinalResult' object has no attribute 'nuisance'
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got LongitudinalNuisa
+  calibration  ValueError: calibration() draws the point-treatment nuisance reports; this result reports its nuisance models another way
+  repeats      ValueError: this fit has one cross-fitting repeat, so there is no spread to show; fit with repeats=3 or more
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== tte_ctmle LongitudinalResult
+  forest       OK
+  curve        OK
+  influence    ValueError: risk_regimen[arm1 @ t=2]: this estimate's interval is withheld, so its influence curve does not carry a reported uncertainty. The collaborative search
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a LongitudinalResult has one treatment probability per time point, which t
+  weights      OK
+  balance      AttributeError: 'LongitudinalResult' object has no attribute 'nuisance'
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got LongitudinalNuisa
+  calibration  ValueError: calibration() draws the point-treatment nuisance reports; this result reports its nuisance models another way
+  repeats      ValueError: this fit has one cross-fitting repeat, so there is no spread to show; fit with repeats=3 or more
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== tte_drtmle LongitudinalResult
+  forest       OK
+  curve        OK
+  influence    OK
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a LongitudinalResult has one treatment probability per time point, which t
+  weights      OK
+  balance      AttributeError: 'LongitudinalResult' object has no attribute 'nuisance'
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got LongitudinalNuisa
+  calibration  ValueError: calibration() draws the point-treatment nuisance reports; this result reports its nuisance models another way
+  repeats      ValueError: this fit has one cross-fitting repeat, so there is no spread to show; fit with repeats=3 or more
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== cont_surv ContinuousSurvivalResult
+  forest       OK
+  curve        TypeError: curve() draws a longitudinal fit, a point-treatment fit of per-level means, of a working model or of a family of policies, or a conditional effect cur
+  influence    AttributeError: 'ContinuousSurvivalResult' object has no attribute 'data'
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a ContinuousSurvivalResult has one treatment probability per time point, w
+  weights      AttributeError: 'ContinuousSurvivalResult' object has no attribute 'repeats'
+  balance      AttributeError: 'ContinuousSurvivalResult' object has no attribute 'nuisance'
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got ContinuousSurviva
+  calibration  CapabilityError: no probability model with a calibration table to draw: a conditional-mean (continuous outcome) model has no probability to calibrate
+  repeats      AttributeError: 'ContinuousSurvivalResult' object has no attribute 'repeats'
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
+== adaptive AdaptiveTMLEResult
+  forest       OK
+  curve        TypeError: curve() draws a longitudinal fit, a point-treatment fit of per-level means, of a working model or of a family of policies, or a conditional effect cur
+  influence    OK
+  overlap      CapabilityError: overlap() draws a point-treatment fit's predicted probability of treatment; a AdaptiveTMLEResult has one treatment probability per time point, which t
+  weights      AttributeError: 'AdaptiveTMLEResult' object has no attribute 'repeats'
+  balance      CapabilityError: covariate_balance: this report reads a point-treatment fit's nuisance and targeting state, which an adaptive working-model fit does not hold. Read res
+  learners     TypeError: learners() takes SuperLearnerDiagnostics, a CTMLESelection, a NuisanceModelReport, a fit's nuisance_models() or a fitted result; got AdaptiveTMLENuisa
+  calibration  ValueError: calibration() draws the point-treatment nuisance reports; this result reports its nuisance models another way
+  repeats      AttributeError: 'AdaptiveTMLEResult' object has no attribute 'repeats'
+  bootstrap    ValueError: this fit holds no bootstrap replicates; fit with n_bootstrap > 0
