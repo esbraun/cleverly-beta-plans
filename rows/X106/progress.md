@@ -11,3 +11,4 @@ One dated entry per step, newest last.
 - 2026-11-14: part I (fit-budget preview, now `planned_fits`): comparison plan rev 5 in
   `rows/X106/I/`, after three Opus-medium design reviews (REVISE, REVISE, REVISE then READY at rev
   5); implementation starts on cleverly-tmle `claude/project-thread-ld3koj`, PR after release #673.
+- 2026-11-14: C1 implemented (cleverly-tmle claude/project-thread-acmynv e2640ec8; implementation review merge-after-fixes, all fixed); acceptance packet READY (rows/X106/C1/acceptance.md). PR waits for release #673.
