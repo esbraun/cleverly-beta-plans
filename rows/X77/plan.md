@@ -16,11 +16,13 @@ in both repos.
 | same | Section 6, p. 29-30 | the applied example censors at hospital discharge and adjusts with SDR |
 | R `lmtp` 1.5.4 (CRAN tarball, read first-hand) | `R/density_ratios.R`, `estimate_density_ratios` and `stack_data` | `lmtp` estimates the joint ratio of `(A_t, C_t)` in one classifier: the stacked shifted half sets `C_t = 1`, training rows are observed at `t - 1` and at risk, and the ratio is `pred * obs_t * at_risk * followed / (1 - pmin(pred, 0.999))` |
 
-The JASA 118(542) locators of the two Section 3 and Section 5.4 passages are requested from the
-local research thread (`rows/X77/sources.md`, via the coordinator). guide/science.md maps
-published Section 5 to arXiv Section 4 for this paper, so arXiv locators are not reused as
-published ones; the plan cites arXiv v4 until the mapping lands. Nothing here depends on text
-that appears only in the published version.
+The local research thread (`rows/X77/sources.md`, plans #611) confirmed these passages and found
+no open JASA text: the published main text (pp. 846-857) is closed, only arXiv v4 and the figshare
+supplement are open, and the supplement's numbering matches arXiv. So the plan cites arXiv v4
+locators, labelled as such. Neither the main text nor the supplement says how the censoring
+component enters the classifier, TMLE or SDR steps (supplement simulations have no censoring);
+the factorization in section 2 is the chain rule, not a quoted step. p. 26 cautions that the ratio
+is variable near positivity violations; law P-C keeps per-node retention at least 0.59.
 
 ## 1. Scope
 
