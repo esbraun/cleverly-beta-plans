@@ -16,9 +16,9 @@ estimator or a declared threshold.
 
 | finding | diagnosis | change |
 | --- | --- | --- |
-| Calibration: mean SE over the estimates' SD reads 0.980, 0.987, **0.964**, 0.984 on `multinode` contrast, rule, policy and risk, and 0.997 and 0.970 on `crossfit` contrast and policy (8,000 draws each). `multinode_policy` lies outside the screen (half-width 0.0318 about 1), and the pooled mean of the other five, 0.983, is 0.0165 from 1, above `OFF_MEAN` 0.015: a defect suspect under the pooled rule | Heavy-tailed influence curves, not a biased variance estimator. Law (M)'s exact kurtosis $\kappa = E\phi^4/(E\phi^2)^2$ is 195, 142, 599 and 242 on contrast, rule, policy and risk ((b1)'s arms: 7 to 17; part (a)'s: 4 to 27). $E\hat\sigma/\sigma \approx 1 - (\kappa - 1)/(8n)$ predicts 0.988, 0.991, 0.963 and 0.985 at n = 2,000; the policy arms read 0.964 and 0.970. The root-mean-square SE over the SD reads 0.985 to 1.011 on every arm, and the estimates are near-normal (kurtosis 3.0 to 3.3) | The screen and the off-mean test are centred on each arm's predicted ratio, with $\kappa$ exact from the law (`predicted_se_ratio`, `EIF_KURTOSIS`); every arm lies within 0.009 of its prediction and the mean departure is 0.001. `CALIBRATION_REPLICATES` comes from the per-arm rule at the pilot's own ratios (`mtp_study_tools.per_arm_replicates`): 15,600 (smallest cell 0.961, family-wise 0.951), not the pooled rule toward one |
+| Calibration: mean SE over the estimates' SD reads 0.980, 0.987, **0.964**, 0.984 on `multinode` contrast, rule, policy and risk, and 0.997 and 0.970 on `crossfit` contrast and policy (8,000 draws each). `multinode_policy` lies outside the screen (half-width 0.0318 about 1), and the pooled mean of the other five, 0.983, is 0.0165 from 1, above `OFF_MEAN` 0.015: a defect suspect under the pooled rule | Heavy-tailed influence curves, not a biased variance estimator. Law (M)'s exact kurtosis $\kappa = E\phi^4/(E\phi^2)^2$ is 195, 142, 599 and 242 on contrast, rule, policy and risk ((b1)'s arms: 7 to 17; part (a)'s: 4 to 27). The first-order $E\hat\sigma/\sigma \approx 1 - (\kappa - 1)/(8n)$ gives 0.988, 0.991, 0.963 and 0.985 at n = 2,000, but it overstates the deficit at $\kappa \approx 600$; the addendum below gives the exact values and the decomposition. The root-mean-square SE over the SD reads 0.985 to 1.011 on every arm, and the estimates are near-normal (kurtosis 3.0 to 3.3) | The screen and the off-mean test are centred on each arm's expected ratio (superseded by the addendum: an exact simulation, not the first-order formula). `CALIBRATION_REPLICATES` comes from the per-arm rule at the pilot's own ratios (`mtp_study_tools.per_arm_replicates`): 15,600 (smallest cell 0.961, family-wise 0.951), not the pooled rule toward one |
 | One fit's influence-curve SD over the bound at n = 40,000 reads 0.9405 on `multinode_risk` and 0.9319 on `crossfit_policy`, outside (b1)'s 0.05 | One fit's $\hat\sigma/\sigma$ has SD about $\sqrt{(\kappa - 1)/(4n)}$: 0.039 and 0.061 there, so the readings sit 1.5 and 1.1 SDs low; every other arm reads within 0.94 SD. At 0.05 all eight arms pass together with probability about 0.13 | Each arm's tolerance is three of those SDs, from the exact $\kappa$ (`large_fit_tolerance`): 0.18 for the policy arms, 0.09 to 0.12 for the rest. (b1)'s 0.05 was never declared for (b2) |
-| The untargeted `outcome_correct` rule and policy contrasts read bias/SD 0.267 and 0.254 at n = 2,000; with one SE, 0.302 and 0.289, above the 0.25 margin, so no count passes them | A finite-sample bias that vanishes with n. On 1,600 fresh draws per n the rule contrast reads +0.205, +0.150, +0.023 efficiency SEs at n = 500, 2,000, 8,000 (+0.009 at 32,000, 400 draws), and never's risk at t = 3 reads -0.296, -0.270, -0.041. The true hazard in place of the fitted one leaves it (never's risk -0.273), so the continuation carries it: the study's `CellMeans` reads the pooled mean for a history cell it has not seen, and never's and the policy's fits predict at cells their followers rarely reach (W1 = 1 untreated). Forcing that fallback to 0 and then 1 moves never's estimate in 19 of 20 draws at n = 2,000 and in 6 of 20 at 8,000, and the always and rule risks in none. The targeted fits repair it | The two untargeted arms run on `outcome_correct` draws of their own at n = 8,000 (`UNTARGETED_N`), sized by the rev 2.7 rule from a new pilot label, `untargeted_outcome_correct_n8000` (800 draws at n = 8,000; about 0.4 core-seconds a draw). `CellMeans` is unchanged, since (b1)'s registered study uses it. The targeted arms, the necessity control and the declared shortfall stay at n = 2,000. The untargeted witnesses double in SEs at n = 8,000 (level plan -8.37, held slot 3.90 and 2.99, the policy's prefix 2.29, the level plan on the policy 1.03), so every component's floor and discrimination claim still holds, with one fewer witness under 1 SE. The evidence page reports the n = 2,000 reading and its cause |
+| The untargeted `outcome_correct` rule and policy contrasts read bias/SD 0.267 and 0.254 at n = 2,000; with one SE, 0.302 and 0.289, above the 0.25 margin, so no count passes them | A finite-sample bias that vanishes with n. On 1,600 fresh draws per n the rule contrast reads +0.205, +0.150, +0.023 efficiency SEs at n = 500, 2,000, 8,000 (+0.009 at 32,000, 400 draws), and never's risk at t = 3 reads -0.296, -0.270, -0.041. The true hazard in place of the fitted one leaves it (never's risk -0.273), so the continuation carries it: the study's `CellMeans` reads the pooled mean for a history cell it has not seen, and never's and the policy's fits predict at cells their followers rarely reach (W1 = 1 untreated). Forcing that fallback to 0 and then 1 moves never's estimate in 19 of 20 draws at n = 2,000 and in 6 of 20 at 8,000, and the always and rule risks in none. Targeting reduces it, to about 0.1 SD on the `outcome_correct` pilot (rule 0.116, policy 0.098, contrast 0.070, each ±0.035), which is why `outcome_correct` needs 2,800 | The two untargeted arms run on `outcome_correct` draws of their own at n = 8,000 (`UNTARGETED_N`), sized by the rev 2.7 rule from a new pilot label, `untargeted_outcome_correct_n8000` (800 draws at n = 8,000; about 0.4 core-seconds a draw). `CellMeans` is unchanged, since (b1)'s registered study uses it. The targeted arms, the necessity control and the declared shortfall stay at n = 2,000. The untargeted witnesses double in SEs at n = 8,000 (level plan -8.37, held slot 3.90 and 2.99, the policy's prefix 2.29, the level plan on the policy 1.03), so every component's floor and discrimination claim still holds, with one fewer witness under 1 SE. The evidence page reports the n = 2,000 reading and its cause |
 
 None of the changes lowers a declared threshold. The calibration verdict keeps its SE-ratio and
 coverage bands and its 0.90 per-cell and 0.95 family-wise targets; the per-arm count is larger
@@ -35,6 +35,50 @@ untargeted arms stay at a provisional 1,200 until their label is committed (runn
 `pilot-runner-brief-b2-large.md`). With the calibration count, the run's cost rises to about 17
 core-hours from the pilot's timings (calibration 1.15 and 1.53 core-seconds a draw), about 1.1 hours
 on 16 cores.
+
+## Rev 3.8 addendum (review of rev 3.8: M1, D1, S1)
+
+Recorded 2026-11-14 after the review of rev 3.8 (`review-rev-3.8.md`), before the declared run and
+before the `untargeted_outcome_correct_n8000` label was read.
+
+**M1: the screen's centre.** The first-order formula overstates the heavy-tail deficit on the
+policy arms. An exact simulation of law (M) (`expected_se_ratio`: 40,000 multinomial samples of
+n = 2,000 from the support, the exact efficient influence function, no fit, seed
+`EXPECTED_RATIO_SEED = stream_seed(STUDY, "expected_se_ratio")`, Monte Carlo SE about 0.0014) gives
+$E\hat\sigma/\sigma$ = 0.990, 0.994, **0.978** and 0.987 on contrast, rule, policy and risk,
+against the first-order 0.988, 0.991, 0.963 and 0.985. The screen statistic is mean SE over the
+estimates' SD, whose expectation is $E\hat\sigma/\sigma \times (\sigma/\sqrt n)/SD(\hat\psi)$.
+The second factor is the estimator's second-order variance excess, which the law alone does not
+give; the pilot reads $SD(\hat\psi)$ at 1.003 to 1.026 bounds (1.012 on `multinode_policy`), and
+the root-mean-square SE over the bound is 0.997 there, so $E\hat\sigma^2 = \sigma^2$ holds. Of the
+policy arm's 0.036 deficit, about 0.022 is the heavy-tail term and 0.012 the SD excess. The screen
+is centred on $E\hat\sigma/\sigma$ and counts the excess as departure; dividing by the pilot's own
+SD would centre the screen on the reading it tests. Departures from the exact centre: -0.0105,
+-0.0068, -0.0141, -0.0028, +0.0063 and -0.0082 (half-width 0.0318), mean -0.0060 (`OFF_MEAN`
+0.015). Every arm passes, and the per-arm count, read at the observed ratios, stays 15,600. The
+first-order formula stays in the code as a cross-check, labelled as first order.
+
+**D1: a red calibration row, declared before the run.** A red calibration row is a finite-sample
+red only when the 99% interval of its SE ratio contains that arm's expected ratio from the exact
+simulation (`finite_sample_red`), not 1; its coverage must be consistent with 0.95 and the
+diagnosis must find no defect, as the plans guide states. Any other red row is a defect suspect.
+At 15,600 replicates the policy arms' interval (half-width about 0.016 about 0.97) excludes 1 by
+design, so the guide's "contains 1" would send every red policy row to the defect route although
+rev 3.8 shows a low ratio there is expected. The reading is in `regenerate.py`, and a design test
+pins it. It is fixed now, before any declared draw.
+
+**S1: a check that needs no approximation.** The rule, stated before the reading: each
+calibration arm's root-mean-square SE over the estimates' SD lies within the screen's half-width of
+1, $2.576\,\sigma_P + 0.01 = 0.0318$, where $\sigma_P = 0.0085$ is the model's SE of an 8,000-draw
+ratio. A bootstrap of the committed pilot gives this ratio's Monte Carlo SE as 0.0078 to 0.0083 on
+the six arms, under $\sigma_P$; the 0.01 allows the second-order SD excess. The reading: 0.990,
+0.993, 0.985, 0.998, 1.008 and 0.994, largest departure 0.015. It passes.
+
+**Smaller changes.** The smoke cell of the untargeted `outcome_correct` fit runs at n = 8,000, a
+design test ties every smoke cell to a declared fit set and size, and the smoke was re-run (0.38
+and 0.47 s at 8,000 against a 0.8 s limit). The held slot's floor is the primary 3 SEs (met at
+3.90). The band-rule edge check reads 0.925. The permanently skipped provisional calibration test
+is deleted. Section 5's calibration and witness figures are superseded by rev 3.8 and this addendum.
 
 ## Rev 3.6 note (plan review 4 and the row thread's decisions)
 
@@ -2056,7 +2100,8 @@ iterated-mean TMLE and only report; no non-TMLE method enters (`guide/decisions.
   (b1)).
 - *Sizes.* Every record has one n: the primary at n = 2,000, and each ladder rung is its own record.
   Primary replicates come from the shared rule (`repeated_sizing.primary_replicates`) on the
-  `multinode` calibration pilot, provisionally 2,400. Calibration replicates come from the arm-pooled
+  `multinode` calibration pilot, provisionally 2,400 (rev 3.8 and its addendum supersede the calibration
+  rule and the witness figures below). Calibration replicates come from the arm-pooled
   predictive rule (`mtp_study_tools.replicates_from_pilot` and `smallest_replicates`): each arm's
   pass probability at least 0.90, the six arms' family-wise pass probability at least 0.95, the
   smallest multiple of 400, read from 8,000-draw pilots per fit label (`CALIBRATION_PILOT_DRAWS`). At
