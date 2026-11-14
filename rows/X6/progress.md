@@ -81,3 +81,10 @@ One dated entry per step, newest last.
 - Extension (0a1e753f): V1 11/2,000 failures (predictive 0.025, passes), four confirmed departures at 6,000 (V1 treated cause 2 @0.52; V4 cause-1 difference, control cause 1, treated cause 2 @0.46), all first-quartile rows.
 - bc630ef4/8abe30d4: the clever covariate's quotient as Σ W S(u−) dΛ / S (no cancellation); SURVIVAL_FLOOR refusal removed, narrower DataError below 1e-250. Implementation review 2 approved with fixes (impl-review-a.md); minors fixed in 47a19d04. Review finding 2: both merged studies' recorded failures are this refusal, so both regenerate in PR A (plan 5.2 already regenerates continuous-time-survival; continuous-survival-functionals added).
 - Pilot rerun at 47a19d04 (brief a3): all cells from scratch, V1/V4 2,000, others 1,000. Then pilot-diagnosis.md for the departures, then the declaration.
+
+## 2026-11-14 19:45Z: V3 gated, pilot diagnosed, design re-review 3
+
+- Pilot rerun at 47a19d04 (aa2c4167): no fit lost. Adding V3 kept the count at 6,000, so Eric gated V3 (19:10Z, decision card). eff7744a/e9418d94: V2 the only reported cell; MEASURED_N falls to 500 if every V3 primary row passes; (a2) owns the heavy-weight cell only.
+- V3 extension to 2,000 (f30799f2): 5 kept refusals (3 combined-jump DataError, 2 no treated cause-2 event by 0.46), predicted bound exceedance 0.00014.
+- pilot-diagnosis.md (95566eb8, fixed in 2221f6b3): six first-quartile departures, none a defect; at 6,000 the five under-width rows will read red with intervals excluding 1, routed now: not gates, share floor stays 0.40, (a2). Design re-review 3: approve with fixes, all applied; plan 5.2 amended (both continuous-time studies regenerate on either path).
+- Next: declared run at 2221f6b3 (about 40 CPU-h, 60 with margin, cloud).

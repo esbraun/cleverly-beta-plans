@@ -435,3 +435,71 @@ reading to explain.
 **Verdict.** **Approve with fixes.** The extension brief can run now at `9512940b`, preferably
 with the minor addition in (3). The declared run waits on 4a, 4b and the V4 diagnosis (4c). The
 framework note in (2) is minor.
+
+## Re-review 3 (V3 gated, rerun pilot, diagnosis)
+
+Scope: `9512940b..95566eb8` (study, readings, pilot, regenerate.py, design test,
+`pilot-diagnosis.md`), against Eric's 2026-11-14 19:10Z decision. Ran the design test,
+`test_point_only_scenarios.py` and `test_study_provenance.py` (199 passed, 1 skipped);
+`regenerate.pilot_refusals()` returns `[]` at head. Recomputed every diagnosis number from the
+committed pilot and refit all five V3 refusals.
+
+### (1) Gating implements the decision, nothing else moves: yes
+
+`REPORTED_CELLS = {v2}` (`continuous_survival_variance.py:149`); `MARGINS`, `FAILURE_BOUND`,
+`PRIMARY_REPLICATES = 6,000`, the cap, the ship rule and `r_prim`/share-floor logic are unchanged.
+`primary_count` on the 48 gated rows reads 6,000 (asserted). `at_target_count` still covers all 30
+first-quartile rows. `reported_bounds_gate=False` now exempts V2 only, and the test pins that the
+same 40/2,000 loss is refused in V3 and not in V2.
+
+### (2) MEASURED_N: sound
+
+Because V3 is gated, any red V3 primary row or a V3 failure share above 0.01 fails the record, so
+`measured_n = 500` is in effect "the record passes"; the `1,000` branch is reachable only on a failed
+record (witness test at `test_..._design.py:178`). Below the bound the V3 readings are complete-case
+over at most 60 lost fits, all explicit refusals (a user gets no interval), so the reading
+describes the returned intervals. *Minor:* "a lost V3 replicate counts against it"
+(`regenerate.py:74-76`, readings docstring) overstates: losses up to 60 do not count; say that.
+
+### (3) Diagnosis
+
+Numbers: all six rows reproduce (bias/SD, S and IC ratios, median `variance_rel_sd`; S>IC 0.62
+not 0.61 for the V4 difference); V3 lost 5/2,000 (3 DataError jump, 2 CapabilityError no treated
+cause-2 event by 0.46, all five refit to the same messages); exceedance 0.00014. Neither refusal is
+the removed floor: the jump check is pre-existing (X91 G) and reads only the grid up to the last
+target time (`engine.py:590, 650`); the CapabilityError is a well-posed refusal.
+
+*Major (wording and evidence, before the declaration commit).* At 6,000 every under-width row
+(ratios 0.933 to 0.960) will read red with its 99% SE-ratio interval excluding 1, which
+`guide/studies.md` classes a defect suspect, not a finite-sample red. The file must say so and give
+the route: no gate; share floor stays 0.40 (already certain from V2's early rows at 0.83 to 0.89);
+the shortfall goes to (a2). Support the V4 in-sample attribution with the paired evidence the
+pilot already holds: the same rows read 1.013/1.018 (S) and 0.986/0.998 (IC) in V7 and 0.985/0.978
+in V3, both cross-fitted. Also V4 control cause 1 and the difference are not "sparse"
+(rel SD 0.17 to 0.22; IC short only in four V4 rows, not "every"); fix that sentence.
+*Minor:* say whether the three jump refusals arise in the factual or counterfactual arm, since the
+old defect was counterfactual extrapolation.
+
+### (4) Budget: correct
+
+Medians 5.80/5.97/2.45/2.34/5.75 (V3 2.50 over 2,000) give 22.3 s, 39 CPU-h, V3 about 4, V2 10.4.
+*Minor:* `regenerate.py:85` speaks of V3's extension in the future tense; it is done.
+
+### (5) Design-test relaxation: fair
+
+`<= FAILURE_BOUND` replaces a pin of the old pilot's state and duplicates the next line; the real
+check is `failure_refusals`.
+
+### (6) Other
+
+- *Major (merge, not the run).* The functionals regeneration from impl Review 2 is still not in
+  the repo: `regenerate.py:10-12` names only `continuous-time-survival`, and plan 5.2 still says
+  "if S does not ship, neither study regenerates", which bc630ef4 made false (both studies' failures
+  are the removed refusal). State both regenerations unconditionally.
+- *Minor.* `regenerate.py:32-34` still says a failure-bound cell is "diagnosed in
+  pilot-diagnosis.md"; the refusal now says a diagnosis does not lift it.
+- Module list complete (`_required` minus `modules` is empty). Screen and clause-binding rows are
+  not due until the study is registered with results.
+
+**Verdict: approve with fixes.** Fix the diagnosis (major 3) in the declaration commit; then the
+declared run can start. The regeneration plan (major 6) must be settled before merge.
