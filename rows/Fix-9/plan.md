@@ -16,22 +16,24 @@ scripts in `probes/review1/` and `probes/review2/`. Rev 3's are in `probes/rev3/
   `grids4.py`: the rev 3 grid (rev 2's grid with the relative gap test). `pkgmass.py` passes exact
   masses through the package's hazard clip.
 - `lawsb.py`, `truthb.json`: laws B and U with a covariate-dependent support. `laws.py`,
-  `truth2.json`, `law.py`, `grids3.py`, `recon.py`, `mm.py`, `repr.py` are rev 2's modules, which
-  the rev 3 probes import unchanged.
+  `truth2.json`, `law.py`, `grids3.py`, `recon.py`, `mm.py`, `repr.py`, `patch2.py` and `patch3.py`
+  are rev 2's modules, which the rev 3 probes import unchanged.
 - Covariate-dependent support: `bnd_r3.py` (exact masses), `ictmb.py` (oracle-hazard TMLE),
   `lrnb.py` (learned hazards).
 - Four laws on the rev 3 design: `rep7.py` (grid choice), `rep9.py` (end rule, Table 1),
   `rep8.py` (`oracle_bins`), `ictm.py` with `patch4.py` (oracle-hazard TMLE, mode `r3`),
   `icgate4.py` (pass probabilities), `witness4.py`, `drproxy4.py`, `outlier4.py` (run with the
   rev 3 reading; outputs `witness5`, `drproxy5`, `outlier5`), `gridcheck4.py`, `w3r3.py`,
-  `w3gl.py`, `t_w3b.py`, `t_g4.py`, `diag128.py`, `endrule.py`, `passes.py`.
+  `w3gl.py`, `t_w3b2.py`, `t_g4.py`, `diag128.py`, `endrule.py`, `passes.py`.
 - Learned hazards and the booster diagnosis: `lrn.py` (now with the `v4` grid and `r3` reading),
-  `reread3.py` (re-reads cached fits under both end rules) and `hgbdiag.py`.
+  `reread3.py` (re-reads cached fits under the rev 3 reading; `REREAD_KEYS` picks the end rules)
+  and `hgbdiag.py`.
 - The classifier stall: `clf.py`.
 
 Each probe sits next to its `.jsonl` output. They import cleverly from the `0ffb28e5` tree and were
 run from `/tmp/claude-0/fix9-plan/`, so their `sys.path` lines need editing to rerun. Rev 3 probe
-compute: about ⟦CPUH⟧ CPU-hours on at most 3 processes, single-threaded BLAS.
+compute: about 25 CPU-hours on at most 3 processes, single-threaded BLAS, some of it rerun after
+two container restarts.
 
 ## Rev 3: findings of review 2 and their disposition
 
@@ -42,9 +44,9 @@ edits (C4). Rev 2's disposition of the first review stands, and review 2 confirm
 
 | id | finding (short) | disposition | sections changed |
 | --- | --- | --- | --- |
-| 1 (blocker) | the reading collapses where a row's density stops inside the grid | adopted. Segments are now per row: a bin with `p_b <= 1e-10` (100 times the hazard clip) or outside the row's declared support breaks that row's segment. A declared `Support(l(h), u(h))` enters the reading: bins outside it are dropped and the row rescaled, and the bin that straddles an edge is read over its supported part. A learned near-zero cliff without a declared support has no rule: a `kappa` cut was measured and never fired; the docs ask for the support. Laws B (the `mtp-boundaries` shape) and U (continuous upper end) join the plan, with witness W9, both mutation controls, a gated `ic_gap` cell on U and learned-hazard cells on both. Exact masses through the package's clip, rev 3 grid: on U at 2,000 the smallest `g^/g0` is 0.92 (rev 2's reading: `6.8e-10`) and the ratio error 0.0067 (rev 2: `2.0e5`, up to `2.2e7`); at 20,000 0.96 and 0.0014; on B 0.92 and 0.0032 at 2,000, 0.995 and 0.0013 at 20,000. The largest `r_n/r0` is 1.2 to 2.1, against up to `2.6e9`. With the oracle hazard the IC gap is 0.019 then 0.0069 on U and 0.018 then 0.0059 on B (Table 5) | 1.2, 1.3, 2.4, 2.6, 3.1-3.4, 4.1, 5.1, 6 |
+| 1 (blocker) | the reading collapses where a row's density stops inside the grid | adopted. Segments are now per row: a bin with `p_b <= 1e-10` (100 times the hazard clip) or outside the row's declared support breaks that row's segment. A declared `Support(l(h), u(h))` enters the reading: bins outside it are dropped and the row rescaled, and the bin that straddles an edge is read over its supported part. A learned near-zero cliff without a declared support has no rule: a `kappa` cut was measured and never fired; the docs ask for the support. Laws B (the `mtp-boundaries` shape) and U (continuous upper end) join the plan, with witness W9, both mutation controls, gated `ic_gap` cells on both, and learned-hazard cells on both. Exact masses through the package's clip, rev 3 grid: on U at 2,000 the smallest `g^/g0` is 0.92 (rev 2's reading: `6.8e-10`) and the ratio error 0.0067 (rev 2: `2.0e5`, up to `2.2e7`); at 20,000 0.96 and 0.0014; on B 0.92 and 0.0032 at 2,000, 0.995 and 0.0013 at 20,000. The largest `r_n/r0` is 1.2 to 2.1, against up to `2.6e9`. With the oracle hazard the IC gap is 0.019 then 0.0069 on U and 0.018 then 0.0059 on B (Table 5) | 1.2-1.5, 2.1, 2.4, 2.6, 3.1-3.4, 4.1, 5.1, 6 |
 | 2 | occupancy computed from the wrong sample when the edges come from elsewhere | adopted. `occupied=` travels with `edges=`; the two edge-passing callers compute it from the edge sample; W10 checks that an SDR `fit_rows` density and the out-of-fold density agree at the held-out rows on a grid with an isolated one-row bin | 2.4, 3.1, 3.4, 4.1 |
-| 3 | the booster's worst draws on the refined grid have no reading or diagnosis | adopted. Diagnosed on the cached fits: rev 2's gap rule isolated the sample maximum in a one-row bin beyond a gap, and the booster underestimated that bin by `e^5` to `e^6.4`; the correction does not amplify it. The fix is a relative gap test in the grid (2.5), which removes the bad draws. The declared tail reading for PR 2: at 2,000 at most 10% of draws above a ratio error of 1.0 and none above 3.0; at 20,000 at most 10% above 0.5. Rev 3 meets it on 60 draws of G (Table 2b) | 1.2, 2.5, 5.1, 6 |
+| 3 | the booster's worst draws on the refined grid have no reading or diagnosis | adopted. Diagnosed on the cached fits: rev 2's gap rule isolated the sample maximum in a one-row bin beyond a gap, and the booster underestimated that bin by `e^5` to `e^6.4`; the correction does not amplify it. The fix is a relative gap test in the grid (2.5). On the same 60 draws of G it cuts the draws above 1.0 from 5 to 2 and above 3.0 from 1 to 0 (maximum 7.7 to 1.19, both read by rev 3; rev 2's design had a maximum of 9.1). The draws left are booster misfit in sparse covariate-by-bin cells, which the equal-mass grid shows too (2 above 1.0, maximum 1.29), so they get a declared reading, not a design change. The declared tail reading for PR 2: at 2,000 at most 10% of draws above a ratio error of 1.0 and none above 3.0; at 20,000 at most 10% above 0.5. Rev 3 meets it on 60 draws of G (2 above 1.0, none above 3.0), on C and S, and on T at the limit (2 of 20 above 1.0; Table 2b) | 1.2, 2.5, 5.1, 6 |
 | 4 | OQ1's numbers favour the density route | adopted. OQ1's columns now hold density routes chosen without the truth: boosting read by rev 3, and the default stacked density (measured at 2,000, one draw per law, 820 to 2,520 s per fit). The truth-selected column is labelled as such. The convergence claim is restated as measured with the oracle hazard and reported with learned hazards | 1.2, 8 |
 | 5 | the classifier's capped-shift stall belongs in this row | adopted. Diagnosed on T: the default stack has no feature at the cap or below the smallest assigned dose, so it keeps a bias in both regions. Two policy-step indicators beside the dose remove it (T at 2,000: 0.081 to 0.046; IC gap 0.085 to 0.055) at no cost on G, C and S. PR 4 ships it with witness W11 and reported study cells | 1.2, 3.6, 4.1, 5.1, 5.3, 7 |
 | 6 | W4b is vacuous at 2,000 | adopted. W4b runs at n = 20,000 only, where the rev 3 grid gives 6 to 7, 7 to 7 and 6 to 6 and the range-based mutation 5 to 2, 5 to 3, 4 to 2 | 4.1 |
@@ -53,8 +55,8 @@ edits (C4). Rev 2's disposition of the first review stands, and review 2 confirm
 | 9 | the dose-response quadrature loses its exactness on the polygon | adopted. The bin centres join the edges as quadrature breaks, so each piece is exponential-linear | 3.4, 4.2 |
 | 10 | Díaz et al. numbering; one missing docs page | adopted. Every Fix-9 docs line cites Díaz et al. by "arXiv v4 (2006.01366v4)" and its locators, never the published numbering, because the JASA main text was not read. `natural-extension-verdicts.md` row (p) joins section 6 | 0, 6 |
 | nit 1 | `flat_fraction` wording | adopted: "where the ratio carries no information from the density" | 1.3, 4.1 |
-| nit 2 | small corrections | adopted. `icmax.jsonl` is recomputed at the T bound of 0.04 on the rev 3 gaps (⟦icmaxT⟧); the fall per decade is 0.43; 2.4 says the end bins use the second secant | 2.4, 2.6, 5.1 |
-| C3 | Eric decided OQ1 (2026-11-13 21:58, `progress.md`) | recorded in 8: the default stays `ratio="density"`, the docs say when the classifier is better, and Fix-9 diagnoses and fixes the capped-shift stall (PR 4). Section 8 states that the corrected comparison would not have changed the recommendation | 1.5, 8 |
+| nit 2 | small corrections | adopted. Rev 2's `icmax.jsonl` figure is replaced: the T 20,000 bound of 0.04 is recomputed on the rev 3 gaps (pass probability 0.982, `icgate4.jsonl`); rev 2's fall per decade is corrected to 0.43 (rev 3's own is 0.36, 2.6); 2.4 names the end rule exactly, which rev 3 then changes to the end bin's own secant (P1) | 2.4, 2.6, 5.1 |
+| C3 | Eric decided OQ1 (2026-11-13 21:58, `progress.md`) | recorded in 8: the default stays `ratio="density"`, the docs say when the classifier is better, and Fix-9 diagnoses and fixes the capped-shift stall (PR 4). Section 8 says plainly that the corrected numbers, with the stall shown fixable, would have turned rev 2's recommendation into option A (switch where the classifier applies). Eric's decision stands and the plan implements it | 1.5, 8 |
 | C4 | shared-test and allow-list edits are pre-approved | adopted. No step waits on a separate approval; the implementation review confirms each edit is needed and does not weaken a validation test | 3.5, 7 |
 | P1 (planner) | the end bins' slope | found while diagnosing a learned fit. The second-secant end rule that rev 2's reference used lets a noisy end bin drain its mass into its segment. Rev 3 takes the end bin's own secant, so an end bin keeps its mass. Pooled logistic on G at 2,000, draw 0: 0.98 to 0.31. Exact masses and oracle-hazard gaps improve or stay level on every law (Tables 1, 4), and exactness for exponentials holds (W3b) | 2.4, 1.2, 4.1 |
 
@@ -64,7 +66,7 @@ edits (C4). Rev 2's disposition of the first review stands, and review 2 confirm
 
 | source | read version and locator | what this plan uses it for |
 | --- | --- | --- |
-| Díaz, Williams, Hoffman & Schenck (2023), *JASA* 118(542):846-857, doi:10.1080/01621459.2021.1955691 | arXiv v4 (2006.01366v4) and the JASA supplement. Eq. (3) and the capped-shift display (Section 4, p. 14); EIF, Theorem 2 (p. 15); remainder, Lemma 1, eq. (5)-(6) (p. 16); Theorem 3 (Section 5.2, p. 22); Lemma 2 (pp. 22-23); classifier ratio, Section 5.4 (pp. 27-28). The JASA main text was not obtained, so the published numbering is unverified. Every Fix-9 docs line therefore cites "arXiv v4 (2006.01366v4)" with these locators, never the published numbering, which `natural-extension-verdicts.md` row (p) and `guide/science.md` warn differs (review 2, finding 10) | the capped-shift ratio and the product remainder (2.1); Theorem 3's rate and **bounded-ratio** hypothesis (`P{r < c} = P{r^ < c} = 1`), which covers law T and the capped shift only; the classifier route's construction. The paper gives no rate for any ratio estimator and nothing on bins or tails |
+| Díaz, Williams, Hoffman & Schenck (2023), *JASA* 118(542):846-857, doi:10.1080/01621459.2021.1955691 | arXiv v4 (2006.01366v4) and the JASA supplement. Eq. (3) and the capped-shift display (Section 4, p. 14); EIF, Theorem 2 (p. 15); remainder, Lemma 1, eq. (5)-(6) (p. 16); Theorem 3 (Section 5.2, p. 22); Lemma 2 (pp. 22-23); classifier ratio, Section 5.4 (pp. 27-28). The JASA main text was not obtained, so the published numbering is unverified. Every Fix-9 docs line therefore cites "arXiv v4 (2006.01366v4)" with these locators, never the published numbering, which `natural-extension-verdicts.md` row (p) and `guide/science.md` warn differs (review 2, finding 10) | the capped-shift ratio and the product remainder (2.1); Theorem 3's rate and **bounded-ratio** hypothesis (`P{r < c} = P{r^ < c} = 1`), which covers laws T, B and U and capped shifts on a bounded dose; the classifier route's construction. The paper gives no rate for any ratio estimator and nothing on bins or tails |
 | Haneuse & Rotnitzky (2013), *Stat Med* 32(30):5260-5277, doi:10.1002/sim.5907 | published layout, Sections 2-3; C3 (p. 5266), identity (7) (p. 5266), C4 (p. 5269) | identification (unchanged). C4 is a bounded-ratio condition, like Theorem 3. The self-normalised weights note in the docs (6) |
 | Díaz Muñoz & van der Laan (2011), *Int J Biostat* 7(1), Art. 38, doi:10.2202/1557-4679.1356 | published version. Section 2 (estimator, eq. (3), p. 4; pooled hazard, p. 5); Section 2.2-2.3 (Denby-Mallows bin positions, cross-validated selection, pp. 5-6, eq. (6)); Section 4 (p. 13) | the pooled-hazard histogram the package ships; the remark that equal-mass bins oversmooth the tails; the cross-validated bin family weighed in 1.2. No consistency or rate result |
 | Kooperberg & Stone (1991), *CSDA* 12(3):327-347, doi:10.1016/0167-9473(91)90115-I | published version. Section 2 (log-spline model, linear tails, pp. 329-330), Section 4 (transformation, pp. 331-333), Section 5 (knots, pp. 334-337) | prior art for a log density that is linear beyond the extreme knots, which the polygon's end half-bins do. No rate |
@@ -103,7 +105,7 @@ policy `Shift(+1)`. `psi0 = 0.7621`, efficiency SD 2.1803 (Monte Carlo, 4,000,00
 
 On main, with an oracle hazard (each row's exact bin probabilities, so only the representation is
 left) and the correct outcome regression, the IC gap `SD(IC - D0)/SD(D0)` has median 0.35 at
-n = 2,000 (10 draws, 0.23 to 0.70) and 0.48 at 20,000 (5 draws, 0.42 to 0.61) (`ictm.jsonl`,
+n = 2,000 (10 draws, 0.23 to 0.70) and 0.48 at 20,000 (5 draws, 0.42 to 0.61) (`probes/rev2/ictm.jsonl`,
 shipped mode). The top equal-mass bin `[q(1 - 1/K), max]` is 2.3 wide at 2,000 and 3.0 at 20,000
 against a shift of 1, so it widens with n. The histogram reads `r = 1` wherever `a` and `a - 1`
 share it: the sample maximum read 1.0 against a true 2.9 to 8.2, and that bin carries 95 to 99% of
@@ -111,7 +113,7 @@ the squared ratio error. With exact bin masses the error `||r_n - r0||_n / SD(D0
 0.39, 0.43, 0.45, 0.46 at n = 2,000, 8,000, 20,000, 128,000 (Table 1). With a wrong outcome
 regression (OLS on `[1, A, W1, W2]`) the remainder `sqrt(n) E_n[(r_n - r0)(Q0 - Q_n)] / SD(D0)`,
 with exact masses, is -1.0, -2.1 and -5.8 SE at n = 2,000, 8,000 and 32,000 (means of 8, 8 and 4
-draws, `drproxy2_v4.jsonl`). The density route is therefore not doubly robust on an unbounded dose.
+draws, `probes/rev2/drproxy2_v4.jsonl`). The density route is therefore not doubly robust on an unbounded dose.
 On law C the remainder is 14.7, 18.9 and 30.9 SE.
 
 ### 1.2 The design comparison
@@ -146,13 +148,13 @@ The candidates, all on the same fitted bin masses:
 
 Rev 3 measures with exact masses passed through the package's hazard clip (`pkgmass.py`), so a
 row's bins outside its support carry the `1e-12` the package gives them, not an exact zero. On
-laws G, T, C and S that changes nothing: rev 2's grid and reading on clipped masses reproduce rev
-2's Table 1 row (a) in every cell (`rep7.jsonl`, column `v3` with the rev 2 end rule).
+laws G, T, C and S the floor never fires, and rev 2's grid read by the rev 3 reading with rev 2's
+end rule reproduces rev 2's Table 1 row (a2) in every cell (`rep7.jsonl`, column `v3`).
 
 **Table 1. Exact bin masses (no learner, no targeting).** Median over draws of
 `||r_n - r0||_n / SD(D0)`: 10 draws at 2,000 and 20,000, 3 at 128,000. The rev 2 rows are rev 2's
-(`probes/rev2/rep4_*.jsonl`, `rep5_*.jsonl`); the rev 3 rows are on the same draws with clipped
-masses (`rep7.jsonl`, `rep7b.jsonl`, `rep9b.jsonl`).
+(`probes/rev2/rep4_*.jsonl`, `probes/rev2/rep5_*.jsonl`); the rev 3 rows are on the same draws with clipped
+masses (`rep9b.jsonl`, which holds both end rules on the rev 3 grid).
 
 | candidate | G 2k | G 20k | G 128k | T 2k | T 20k | C 2k | C 20k | C 128k | S 2k | S 20k | S 128k |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -167,18 +169,18 @@ masses (`rep7.jsonl`, `rep7b.jsonl`, `rep9b.jsonl`).
 | (a2) with width factor 2 | 0.045 | 0.018 | 0.0102 | 0.012 | 0.0019 | 0.041 | 0.019 | 0.0089 | 0.012 | 0.0054 | 0.0023 |
 | (a2) with floor 40 | 0.082 | 0.023 | 0.0117 | 0.014 | 0.0019 | 0.068 | 0.023 | 0.0098 | 0.019 | 0.0064 | 0.0020 |
 | Díaz-van der Laan histogram, best of 56 (oracle selector) | 0.058 | 0.037 | | 0.019 | 0.005 | 0.035 | 0.021 | | 0.027 | 0.015 | |
-| rev 3 grid, rev 2's second-secant end bins | 0.0444 | 0.0179 | 0.0072 | 0.0124 | 0.0019 | 0.0372 | 0.0186 | 0.0086 | 0.0115 | 0.0035 | 0.0012 |
-⟦T1ROW⟧
+| rev 3 grid, rev 2's second-secant end bins | 0.0444 | 0.0179 | 0.0072 | 0.0124 | 0.0019 | 0.0372 | 0.0180 | 0.0086 | 0.0115 | 0.0039 | 0.0012 |
+| **(a) rev 3** | **0.0382** | **0.0159** | **0.0061** | **0.0125** | **0.0019** | **0.0301** | **0.0152** | **0.0076** | **0.0114** | **0.0036** | **0.0010** |
 
 The Díaz-van der Laan row picks, per draw and *using the truth*, the best of 7 bin counts (5, 9,
 13, K/2, K, 2K, 4K) times 8 positions (`c` from 0, equal width, to infinity, equal mass). It
 therefore bounds what any cross-validated selection over that library can reach. It picked the
 largest count, 4K, in every draw, and still falls only by a factor of 1.6 per decade on G, against
-⟦T1fallG⟧ for (a) (`dm_*.jsonl`). With exact masses more bins always help, so the selector runs to the
+2.8 for (a) (`probes/rev2/dm_*.jsonl`). With exact masses more bins always help, so the selector runs to the
 edge of the library. A histogram also keeps the defect inside each bin, whatever the bin positions.
 
 **Table 2. Learned hazards on rev 2's design.** Rev 2's table stands as rev 2 measured it (median
-over draws, maximum in brackets; `probes/rev2/lrn.jsonl`, `dread*.jsonl`); the rev 3 design is
+over draws, maximum in brackets; `probes/rev2/lrn.jsonl`, `probes/rev2/dread*.jsonl`); the rev 3 design is
 Table 2a. The learners:
 
 - boosting: the default library's `HistGradientBoostingClassifier` settings, cross-fitted;
@@ -223,15 +225,48 @@ brackets, at 2,000. Each fit is cached and read three ways (`reread3.py` on the 
 second-secant end bins, and **(a) rev 3**. The default stacked density has one draw per law, so its
 cells are indicative only.
 
-⟦T2A⟧
+| learner (draws) | law | rev 2 (a2), Table 2 | rev 3 grid, histogram | rev 3 grid, second-secant end bins | **(a) rev 3** |
+| --- | --- | --- | --- | --- | --- |
+| boosting (60) | G | 0.39 [3.8] (10 draws) | 0.69 [2.7] | 0.41 [1.19] | **0.40 [1.19]** |
+| boosting (20) | T | 0.36 [0.57] (10 draws) | 0.49 [5.4] | 0.44 [1.84] | **0.46 [1.94]** |
+| boosting (20) | C | 0.28 [0.33] (10 draws) | 0.44 [2.1] | 0.27 [0.86] | **0.27 [0.82]** |
+| boosting (30) | S | 0.19 [0.22] (10 draws) | 0.31 [0.71] | 0.19 [0.34] | **0.19 [0.28]** |
+| pooled logistic (10) | G | 0.18 [0.26] | 0.33 [1.0] | 0.18 [0.98] | **0.18 [0.31]** |
+| pooled logistic (10) | T | 0.17 [0.45] | 0.18 [0.85] | 0.17 [0.45] | **0.17 [0.55]** |
+| pooled logistic (10) | C | 0.14 [0.19] | 0.23 [0.62] | 0.13 [0.27] | **0.14 [0.22]** |
+| pooled logistic (10) | S | 0.11 [0.14] | 0.23 [0.61] | 0.11 [0.13] | **0.11 [0.13]** |
+| per-bin logistic (10) | G | 0.20 [0.63] | 0.28 [0.82] | 0.20 [0.64] | **0.20 [0.63]** |
+| per-bin logistic (10) | T | 0.15 [0.25] | 0.17 [0.28] | 0.15 [0.25] | **0.15 [0.26]** |
+| per-bin logistic (10) | C | 0.18 [0.24] | 0.26 [0.68] | 0.19 [0.39] | **0.17 [0.19]** |
+| per-bin logistic (10) | S | 0.14 [0.16] | 0.26 [0.61] | 0.13 [0.17] | **0.14 [0.16]** |
+| default stacked density (1) | G | not measured | 0.73 | 0.60 | **0.25** |
+| default stacked density (1) | T | not measured | 0.21 | 0.21 | **0.21** |
+| default stacked density (1) | C | not measured | 0.25 | 0.12 | **0.12** |
+| default stacked density (1) | S | not measured | 0.20 | 0.14 | **0.14** |
 
-⟦T2ATEXT⟧
+The rev 3 design matches rev 2's medians with every learner and cuts the worst draws: on the same
+60 boosting draws of G, from 9.1 (rev 2's design, Table 2b) to 1.19, and the pooled logistic's bad
+draw from 0.98 (second-secant end bins) to 0.31.
+The draws beyond rev 2's first 10 add bad draws of their own on T (two above 1.0 in draws 10 to 19),
+which rev 2's reading on the same fits shares (0.44 [1.84]). With learned hazards the learner's error
+dominates: every cell is 5 to 40 times the exact-mass error of Table 1. The stacked density took 822
+to 2,521 s per fit (`sl2k.jsonl`); its G draw reads 0.25, against 0.60 with second-secant end bins.
 
 **Table 2b. The booster's tail on law G at 2,000** (60 draws, the same draws on every grid;
 `hgb2k.jsonl`, `reread3.py`, `hgbdiag.py`). Share of draws whose ratio error exceeds 0.5, 1.0 and
 3.0, and the median and maximum.
 
-⟦T2B⟧
+| grid, reading | share > 0.5 | share > 1.0 | share > 3.0 | median | maximum |
+| --- | --- | --- | --- | --- | --- |
+| equal-mass grid, histogram (shipped) | 58/59 | 21/59 | 1/59 | 0.89 | 3.2 |
+| equal-mass grid, rev 3 reading | 15/60 | 2/60 | 0 | 0.40 | 1.29 |
+| rev 2 grid, rev 2 reading | 23/59 | 5/59 | 3/59 | 0.41 | 9.1 |
+| rev 2 grid, rev 3 reading | 19/59 | 5/59 | 1/59 | 0.38 | 7.7 |
+| rev 3 grid, histogram | 51/60 | 9/60 | 0 | 0.69 | 2.7 |
+| rev 3 grid, second-secant end bins | 24/60 | 2/60 | 0 | 0.41 | 1.19 |
+| **rev 3 grid, rev 3 reading** | **16/60** | **2/60** | **0** | **0.40** | **1.19** |
+
+The other laws on the rev 3 design (Table 2a): T 10/20, 2/20 and 0; C 2/20, 0 and 0; S 0/30.
 
 **The booster's bad draws, diagnosed** (review 2, finding 3; `hgbdiag.py` on the cached fits).
 
@@ -244,25 +279,36 @@ cells are indicative only.
 - *The correction does not cause it.* On those draws the uncorrected polygon reads 4.29 and 9.48
   against 3.79 and 6.30 corrected, and the histogram on the same fit is worse still (57.7).
 - *Fix: the relative gap test (2.5).* It stops isolating ordinary order-statistic spacing, so the
-  maximum shares a bin of at least 20 rows. Draw 0 falls from 3.79 to ⟦hgbD0⟧ on the rev 3 grid.
+  maximum shares a bin of at least 20 rows. Draw 0 falls from 3.79 to 0.47 on the rev 3 grid.
 - *The residual tail is booster misfit in sparse covariate-by-bin cells, on every grid.* The
-  worst rev 3 draw (⟦hgbWorst⟧) sits in a 27-row outer bin whose fitted log probability is off by
-  about 6 at a few high-`W1` rows. The equal-mass grid has the same kind of draw (draws 10 and 35,
-  in 77-row bins). No floor or grid change separates these from ordinary fits, so the study
-  declares a tail reading for them (5.1) rather than a design change.
+  worst rev 3 draw on G (draw 22, 1.19) sits in a 27-row outer bin where the booster's fitted log
+  probability is about -6 at a few high-`W1` rows. The equal-mass grid has the same kind of draw
+  (draws 10 and 35, in 77-row bins). On T the two draws above 1.0 are the same kind: five rows near
+  the cap carry 88 to 97% of the squared error, with `r_n` of 15 to 188 against a true 3 to 5. No
+  floor or grid change separates these from ordinary fits, so the study declares a tail reading for
+  them (5.1) rather than a design change. T meets it at the limit in the probe (2 of 20 above 1.0).
 
 At 20,000 rev 2 had one bad early draw (draw 1: 0.34 with the draft reading, 0.59 with the plain
 polygon (b); the rev 2 reading (a2) read 0.34). The rev 3 design reads ⟦hgb20k⟧ over ⟦hgb20kN⟧
 draws on G (`hgb20k.jsonl`).
 
 **Table 3. The classifier route** (default stacked library, `ratio="classifier"`, cross-fitted):
-`||r_n - r0|| / SD(D0)` and the TMLE IC gap. Medians over 10 draws at 2,000 and ⟦T3n20⟧ at 20,000,
+`||r_n - r0|| / SD(D0)` and the TMLE IC gap. Medians over 10 draws at 2,000 and 2 at 20,000,
 with ranges. Beside it are density routes chosen **without** the truth: boosting read by rev 3
 (Table 2a) and the default stacked density read by rev 3 (one draw). Rev 2's column "best density
 route" picked the best of three learners per law using the truth; it is kept, labelled so, for the
 record only (review 2, finding 4).
 
-⟦T3⟧
+| law | n | classifier ratio error | classifier IC gap | boosting, rev 3 | stacked density, rev 3 (1 draw) | best of three, chosen with the truth (rev 2, for the record) | s per fit (classifier) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| G | 2,000 | 0.026 (0.014-0.041) | 0.041 (0.029-0.069) | 0.40 | 0.25 | 0.18 (pooled logistic) | 68 |
+| T | 2,000 | 0.081 (0.069-0.103) | 0.084 (0.078-0.107) | 0.46 | 0.21 | 0.15 (per-bin logistic) | 68 |
+| C | 2,000 | 0.73 (0.46-1.95) | 0.57 (0.22-1.27) | 0.27 | 0.12 | 0.14 (pooled logistic) | 66 |
+| S | 2,000 | 0.12 (0.10-0.17) | 0.12 (0.10-0.22) | 0.19 | 0.14 | 0.11 (pooled logistic) | 69 |
+| G | 20,000 | 0.009 (0.008-0.010) | 0.012 (0.010-0.014) | ⟦hgb20k⟧ | not run | 0.14 (boosting, rev 2) | 610 |
+| T | 20,000 | 0.090 (0.085-0.094) | 0.094 (0.090-0.097) | 0.093 (rev 2, 2 draws) | not run | | 605 |
+| C | 20,000 | 0.16 (0.14-0.18) | 0.16 (0.15-0.16) | 0.11 (rev 2, 2 draws) | not run | | 614 |
+| S | 20,000 | 0.059 (0.058-0.060) | 0.061 (0.060-0.062) | 0.073 (rev 2, 2 draws) | not run | | 609 |
 
 **Table 3b. The classifier's capped-shift stall, diagnosed** (review 2, finding 5; `clf.py`). Law T
 at 2,000, 10 draws per variant (same draws), and at 20,000. "Steps" are the two policy-derived
@@ -270,7 +316,19 @@ indicators of 3.6 beside the dose: `1{a > u - delta}` (the cap holds) and `1{a <
 (below the smallest assigned dose). The region columns split the squared ratio error: "top" is
 `a > u - delta`, where `r0` jumps by 1, and "bottom" is `a < l + delta`, where `r0 = 0`.
 
-⟦T3B⟧
+| variant (T, 10 draws at 2,000) | ratio error | IC gap | top: share of squared error | top: bias | bottom: bias | 20,000: ratio error |
+| --- | --- | --- | --- | --- | --- | --- |
+| default stack | 0.081 | 0.085 | 0.41 | -0.32 | +0.17 | ⟦T20def⟧ |
+| default stack + cap indicator only | 0.074 | 0.076 | 0.42 | +0.06 | +0.17 | |
+| default stack + `1{a > u - delta}`, `1{a < l + delta}` | 0.046 | 0.055 | 0.81 | +0.005 | +0.0003 | |
+| **default stack + the shipped steps** (`1{a > u - delta}`, `1{a < min(A) + delta}`) | **0.046** | **0.055** | 0.81 | +0.008 | +0.0002 | ⟦T20ind⟧ |
+| tree members only | 0.25 | 0.25 | 0.42 | +0.35 | +0.03 | |
+| tree members + steps | 0.26 | 0.27 | 0.47 | +0.47 | +0.004 | |
+| `LogisticRegression` | 0.080 | 0.084 | 0.47 | -0.40 | +0.21 | |
+| `LogisticRegression` + steps | 0.045 | 0.054 | 0.87 | -0.013 | 0.0 | |
+
+The top region's share rises with the steps because the total error falls and what is left sits
+there.
 
 The stall is a design gap, as review 2 suspected. With the default stack the top region carries 30
 to 58% of the squared error with a negative bias (about -0.32: the smooth log-odds cannot jump by 1
@@ -283,7 +341,7 @@ ships it (3.6).
 **Table 4. TMLE level with an oracle hazard** (exact bin probabilities fitted through the package,
 correct outcome regression, no cross-fitting). The IC gap `SD(IC - D0)/SD(D0)`: median over 40 draws
 at 2,000 and 20 at 20,000, with the fall (the ratio of the two medians). Shipped: 10 and 5 draws.
-Sources: `ictm.jsonl`, `ictm40.jsonl`, `ictm_poly.jsonl` (rev 2), `ictm_r3.jsonl` and
+Sources: `probes/rev2/ictm.jsonl`, `ictm40.jsonl`, `ictm_poly.jsonl` (rev 2), `ictm_r3.jsonl` and
 `ictm_r3n.jsonl` (rev 3).
 
 | design | G 2k | G 20k | G fall | T 2k | T 20k | T fall | C 2k | C 20k | C fall | S 2k | S 20k | S fall |
@@ -337,6 +395,43 @@ With learned hazards the learner's error dominates, as on the other laws (Table 
 declared support helps by 7 to 21% on the median. No learned bin falls to the clip, so the rev 2 reading
 on the same fits is within 0.04 of the support-ignored column (0.41, 0.26, 0.23 and 0.22). Every
 cell improves on the shipped route.
+
+**Choice.** On merits the density route ships (a). Five findings drive this.
+
+- **The reading must interpolate.** With learned bins, every polygon beats the mass-preserving
+  reading on every law and learner (Table 2: boosting on G at 2,000, 0.31 to 0.39 against 0.55 for
+  the rev 2 draft). A mass-preserving reading reproduces each bin's noisy level; the polygon's log
+  density between two centres averages two levels' errors (2.4).
+- **The polygon must be corrected and segmented.** Without the correction its oracle-hazard gap
+  falls only by a factor of 0.46 per decade on G and C, close to X70's 0.5 rule (Table 4). Without
+  segments the plain polygon interpolates across gaps (pooled logistic on G at 2,000: worst draw 3.2
+  against 0.26). The correction costs 1 to 25% with noisy learned bins (Table 2); the plan accepts
+  that, because the gated property is convergence and the correction keeps it.
+- **Segments must be per row, and a declared support must enter the reading** (review 2, finding
+  1). Rev 2's whole-sample segments collapse where a row's support ends inside the grid (Table 5:
+  `g^/g0` down to `3e-10`, ratio error up to `2e7`). Per-row segments and the declared-support
+  reading bring laws U and B to the accuracy of the other laws.
+- **End bins take their own secant** (2.4). It is better with exact masses on G and C (Table 1:
+  G 0.038 against 0.044 at 2,000), better or level with the oracle hazard (Table 4). On learned fits
+  its medians are within 0.03 of the second-secant rule's, either way (Tables 2a and 5), and it
+  removes the pooled logistic's bad draw (0.98 to 0.31). It costs a slower fixed point (median 34 to 52
+  passes against 16 to 18 with exact masses, at most 107 on learned fits; `passes.py`), which the
+  speed gate W12 absorbs.
+- **The grid is needed for convergence, and the relative gap test for learned fits.** With exact
+  masses the reading without the grid stalls (G 0.082, 0.064, 0.054 at 2,000, 20,000, 128,000). The
+  relative gap test removes the booster's catastrophic draws (Table 2b: maximum 9.1 to 1.19 on G)
+  and is level or better with exact masses except on C at 20,000 and above (2.5). With misspecified
+  logistic hazards the refined grid can raise the error at 20,000 (Table 2), and those learners are
+  inconsistent whatever the grid, so the docs point their users to a flexible hazard learner.
+
+Width factor 2 and floor 40 trade exact-mass accuracy for learned-hazard variance (Table 1 rows
+(a2) width 2 and floor 40; Table 2). The plan keeps width 1 and floor 20 (OQ3).
+
+Finding 1 of review 1 (one extreme dose) is re-measured on the rev 3 design: law G with row 0 moved
+25 above its centre, exact masses, the error taken over the other rows (`outlier5.jsonl`, 3 seeds).
+The extreme dose leaves (a) unchanged: 0.047, 0.053, 0.062 against 0.045, 0.058, 0.065 clean at
+2,000, and 0.0068, 0.0185, 0.0172 against 0.0111, 0.0194, 0.0173 at 20,000. Rev 1 rose to 0.44 to
+0.53 and 0.25 to 0.26, and the shipped route to 3.9 to 4.9.
 
 ### 1.3 What ships
 
@@ -501,7 +596,7 @@ only at bins empty in the whole sample. A row whose support ends inside the grid
 `p_b` at the clip, about `1e-12`, beside bins of ordinary mass. The central secant across that drop
 is huge, `phi(s w)` is then about `|s w|/2`, the neighbouring knot is pulled down by tens to hundreds
 of log units, and the segment rescale moves the row's mass elsewhere. On law U (1.2, Table 5) with
-exact masses the rev 2 reading reads `g^/g0` as low as `3e-10` and its ratio error is `1e5` to
+exact masses the rev 2 reading reads `g^/g0` as low as `3e-10` and its ratio error is `2e2` to
 `2e7` efficiency SDs. The row-wise floor removes that collapse. The declared support removes the
 second failure, a bin that straddles `u_i` and so holds a sliver of the row's mass: without the
 support, its level is far below the density on the supported part, and the polygon dips across the
@@ -512,20 +607,19 @@ nearest inner secant", but its reference took the second secant (review 2, nit 2
 followed the reference. The second secant is not the slope the interpolation uses in the end bin.
 When a learned fit's last two or three levels are noisy, the correction `phi(s w)` then pulls the
 end knot down by an amount the end bin's own levels do not support, and the end bin's mass drains
-into the rest of its segment. Two measurements found it. With the pooled logistic on law G at
+into the rest of its segment. With the pooled logistic on law G at
 2,000, draw 0, the top segment ends in a 20-row bin 2.4 wide beside a 22-row bin 0.47 wide whose
 fitted mass is 65% too high; the second-secant reading's ratio error was 0.98, and the nearest-secant
-reading's is 0.31 (`endrule.py`). On random Dirichlet probabilities (W3a's input) one end bin kept
-`3e-9` of its 0.19 under the second secant. The nearest secant is also better with exact masses
+reading's is 0.31 (`endrule.py`). The nearest secant is also better with exact masses
 (Table 1) and with the oracle hazard (Table 4), and it keeps exactness for exponentials (W3b). Every
 rev 3 number below uses it unless a row says otherwise.
 
 **What a learned near-zero bin does without a declared support.** A learner that is not told the
 support gives the bins past `u_i` a small mass, not a clipped zero, and the straddling bin keeps
 its sliver. Neither step 2 nor step 1 applies, and the reading can dip near `u_i` as it does with
-exact masses and no support (Table 5: floor only, ratio error 0.05 to 0.16 at 2,000 and no fall to
-20,000). A rule that cuts a segment where adjacent levels differ by more than `kappa = log 1000`
-was measured and changed nothing (`bnd_r3.jsonl`, the `kappa7` column, identical to floor only in
+exact masses and no support (Table 5, floor only: on U a ratio error of 0.07 to 0.36 at 2,000 and
+0.06 to 0.22 at 20,000). A rule that cuts a segment where adjacent levels differ by more than `kappa = log 1000`
+was measured and changed nothing (`bnd_r3.jsonl` and `bnd_r4.jsonl`, the `kappa7` column, identical to floor only in
 every draw), because the sliver drops are smaller than that. A smaller `kappa` would cut ordinary
 Gaussian tails, whose adjacent levels differ by up to about `log TAIL_ROWS = 3` at the outer edge
 of the grid. The plan therefore ships no cliff rule. The docs tell a user whose dose support depends
@@ -539,7 +633,7 @@ report what happens when they do not.
   segment is not preserved; it moves by the interpolation (W3a).
 - *Exact for exponential pieces on any widths.* For `g ∝ exp(s a)` on a segment, `c_b = log g(m_b)`
   at the fixed point, the interpolant is exactly linear, and the rescale factor is 1 (W3b:
-  2e-14 relative on the review's unequal widths in 11 passes; the uncorrected polygon errs by 0.24).
+  2e-15 relative on the review's unequal widths in 24 passes; without the knot correction it errs by 0.22, `t_w3b2.py`).
   It holds on the effective intervals too, so a straddling bin read over its supported part is
   exact for an exponential that stops at `u_i` (W9c).
 - *Flanked bins are exact.* A support bin flanked by inactive bins reads `p_b / w_b` exactly, which
@@ -552,9 +646,13 @@ report what happens when they do not.
   intervals that touch. The central average and the end rules are 1-Lipschitz in the sup norm. The
   map is therefore a contraction with factor `2 max_b |phi'(s_b w_b)| < 1` on any bounded set of
   levels, and the levels are bounded because active bins have `p_b > 1e-10`. The factor approaches
-  1 only when `|s_b w_b|` is large. Measured: W3b converges in 11 passes, the steep case (`|s w|` up
-  to 21) in 21; on law U at 20,000 every row converges within 16 passes (`t_speed.py`). This
-  argument is the plan's own; no source read covers it.
+  1 only when `|s_b w_b|` is large. Measured: W3b converges in 24 passes and the steep case (`|s w|` up to 21) in
+  117; learned fits on G and stacked fits need a median of 28 to 38 passes per block of rows, at
+  most 107, and exact masses on G, C and S 31 to 52 (`passes.py`). The end rule of step 4 roughly
+  doubles the passes against the second secant, because an end knot now feeds back on itself.
+  On raw Dirichlet probabilities over widths differing 50-fold it needed 779 passes, past the cap
+  of 200; the capped iterate still kept every segment's mass to 9e-16 (`w3gl.py`). This argument is
+  the plan's own; no source read covers it.
 - *Local accuracy.* On a segment where `log g` is `C²` and the effective widths are at most `h`,
   the knot error is `O(h² sup |(log g)''|)` (the correction removes the first-order term), and so is
   the interpolation error between knots. With a declared support this holds up to the support's
@@ -683,13 +781,13 @@ derivative where `r0` has mass and the outer bins' relative error is bounded. Th
 representation contributes `O(n^(-1/4))`. Law C satisfies the moment condition. `Scale(1.25)` on a
 Gaussian does not (`E r0^4 = inf`) and stays a reported stress case.
 
-**Measured.** With exact masses on G, the error of rev 3 is ⟦G5⟧ at n = 2,000, 8,000,
-20,000, 32,000 and 128,000 (`rep9b.jsonl`). The least-squares exponent is ⟦GEXP⟧ (⟦GEND⟧ end to end), a fall
-of ⟦GFALL⟧ per decade (rev 2: exponent 0.37, fall 0.43 per decade; review 2, nit 2). The derived
-segment-end term predicts this order. Over 2,000 to 128,000, `n^(-1/2)` falls by a factor of 8 while
-`exp(delta z_n/sigma)` grows by 1.88 (`z_n` from 3.90 to 4.85), an exponent of 0.35. In this range
-the `o(1)` is therefore worth about 0.15 in the exponent, and the plan does not claim `n^(-1/2)` at
-practical sizes. At the TMLE level with the oracle hazard (Table 4), the gap falls by 0.35 per decade
+**Measured.** With exact masses on G, the error of rev 3 is 0.038, 0.023, 0.016, 0.013 and 0.0061 at n = 2,000, 8,000,
+20,000, 32,000 and 128,000 (`rep9b.jsonl`). The least-squares exponent is 0.44 (0.44 end to end), a fall
+of 0.36 per decade (rev 2: exponent 0.37, fall 0.43 per decade; review 2, nit 2). The derived
+rate is an upper bound, and the measurement sits inside it. Over 2,000 to 128,000, `n^(-1/2)` falls
+by a factor of 8 while `exp(delta z_n/sigma)` grows by 1.88 (`z_n` from 3.90 to 4.85), so the
+defended rate has an exponent of 0.35 in this range, below the measured 0.44. The plan does not
+claim `n^(-1/2)` at practical sizes. At the TMLE level with the oracle hazard (Table 4), the gap falls by 0.35 per decade
 on G, 0.33 on T, 0.45 on C and 0.36 on S, and with the declared support by 0.37 on U and 0.32 on B
 (Table 5).
 
@@ -711,8 +809,10 @@ about 0.45 per decade on G between 2,000 and 20,000. That is too close to X70's 
 measured oracle-hazard falls are 0.32 to 0.45, the IC gap also carrying the outcome residual. The
 study therefore gates the fall at **0.6**, which leaves a margin of 1.33 over the defended rate. On
 C the measured fall (0.45) is closest to the rule; at 80 and 30 draws its fall clause still passes
-with probability ⟦CFALLP⟧, and at a 0.5 rule it would pass with ⟦CFALL05⟧ (5.1). The pre-fix controls fail
-it (G 1.39, C 1.02, U 1.09). The uncorrected polygon falls by 0.46 on G and C, and would pass a 0.5
+with probability 1.0, and at a 0.5 rule it would pass with 0.962 (5.1). The shipped reading fails
+the fall clause on G, C and U (1.39, 1.02, 1.09). On T and B it passes the fall clause (0.45 and
+0.48) and fails the 2,000 bound instead (`icgate4.jsonl`), so the bound, not the fall, is what
+catches it there. The uncorrected polygon falls by 0.46 on G and C, and would pass a 0.5
 rule with probability only 0.82 on G and 0.75 on C (`probes/rev2/icboot2.py`).
 
 ### 2.7 Where intervals ship
@@ -904,16 +1004,16 @@ the shipped grid and histogram as a study-local reference reading. It shares no 
 
 | id | witness | measured (rev 3) | mutation that must fail |
 | --- | --- | --- | --- |
-| W1 | IC gap falls with n. Oracle hazard, correct Q, seeds 0-4 at 2,000 and at 20,000 per law (the `ictm.py` seeds). G: the 2,000 median is at most 0.10, each 20,000 gap is at most 0.05, and the 20,000 median is at most 0.6 times the 2,000 median. C: the two bounds only (its fall at five seeds is 0.64, too close to 0.6 for a fixed-seed test; the study gates it at 80 and 30 draws). T: the 2,000 median is at most 0.05 and each 20,000 gap at most 0.02 | G 0.043; at most 0.018; ratio 0.33. C 0.027; at most 0.022 (fall 0.63). T 0.034; at most 0.0095 (`ictm_r3n.jsonl`) | equal-mass grid restored; histogram restored. Each fails at least one clause, and the design of the test records which. The shipped reading gives G 0.36, then 0.42 and 0.61, and C 2.6 |
+| W1 | IC gap falls with n. Oracle hazard, correct Q, seeds 0-4 at 2,000 and at 20,000 per law (the `ictm.py` seeds). G: the 2,000 median is at most 0.10, each 20,000 gap is at most 0.05, and the 20,000 median is at most 0.6 times the 2,000 median. C: the two bounds only (its fall at five seeds is 0.63, too close to 0.6 for a fixed-seed test; the study gates it at 80 and 30 draws). T: the 2,000 median is at most 0.05 and each 20,000 gap at most 0.02 | G 0.043; at most 0.018; ratio 0.33. C 0.027; at most 0.022 (fall 0.63). T 0.034; at most 0.0095 (`ictm_r3n.jsonl`) | equal-mass grid restored; histogram restored. Each fails at least one clause, and the design of the test records which. The shipped reading gives G 0.36, then 0.42 and 0.61, and C 2.6 |
 | W2 | Tail weight at the maximum. Exact masses into a `ConditionalDensity`, five seeds. G at 20,000: the median over seeds of `r_n/r0` at the largest dose is at least 0.4, and `r_n != 1` there. G at 2,000: the median of `r_n/r0` over the top 1% is in [0.8, 1.25] for every seed. C and S: the top-1% clause on the main component | G at 20,000: median 0.645 (0.62 to 0.72), `r_n` 5.1 to 9.1. Top 1% at 2,000: G 0.86 to 1.03, C 0.88 to 1.04, S 0.95 to 1.02 (`witness5.jsonl`) | equal-mass grid; histogram on the rev 3 grid; shipped (`r_n = 1`) |
-| W3a | Segment masses: `mass_between` over each segment equals its `sum p_b` to 1e-12, and each end bin's reading mass equals its `p_b` times the segment scale to 1e-9; a 16-node Gauss-Legendre rule per piece (breaks at edges and centres) matches `mass_between` on every bin to 1e-9 relative. Input: smooth random log levels (a random walk with steps of at most 1 per bin) with an empty bin, a floored bin and a one-bin segment | segment masses 2e-16 (`w3r3.py`); quadrature ⟦W3aGL⟧ (`w3gl.py`). On raw Dirichlet probabilities the fixed point needs up to 611 passes, so W3a does not use them | no rescale; second-secant end bins (end-bin mass fails) |
-| W3b | Exponential exactness on unequal widths (edges `0, .3, .5, 1.2, 1.4, 2.5, 2.7, 4`, slope -1.3), every point of every bin, to 1e-12 relative; and the same edges at slope -16 (`|s w|` up to 21) with the floor set to 0, to 1e-11 within the pass cap. At slope -16 with the shipped floor, the bins with mass below `1e-10` read `p_b / w_b` | ⟦W3bN⟧ (`t_w3b.py`) | uncorrected knots (0.24); a 4-pass cap (9.6e-5) |
+| W3a | Segment masses: `mass_between` over each segment equals its `sum p_b` to 1e-12, and the two end bins of a multi-bin segment keep the same multiple of their `p_b` (the segment's rescale factor) to 1e-9; a 16-node Gauss-Legendre rule per piece (breaks at edges and centres) matches `mass_between` on every bin to 1e-9 relative. Input: smooth random log levels (a random walk with steps of at most 1 per bin) with an empty bin, a floored bin and a one-bin segment | segment masses 2e-16; end-bin ratios agree to 9e-12; quadrature 4e-14, 22 passes (`w3gl.py`). On raw Dirichlet probabilities over widths differing 50-fold the fixed point needed 779 passes, so W3a does not use them | no rescale; second-secant end bins (end-bin ratios differ by a factor of 21, `RREAD_END=second`) |
+| W3b | Exponential exactness on unequal widths (edges `0, .3, .5, 1.2, 1.4, 2.5, 2.7, 4`, slope -1.3), every point of every bin, to 1e-12 relative; and the same edges at slope -16 (`|s w|` up to 21) with the floor set to 0, to 1e-11 within the pass cap. At slope -16 with the shipped floor, the bins with mass below `1e-10` read `p_b / w_b` | slope -1.3: 2e-15 in 24 passes; steep case with floor 0: 4e-14 in 117 passes (rev 2's end rule: 14 and 27 passes; `t_w3b2.py`) | uncorrected knots (0.22 at slope -1.3); a 4-pass cap (5.6e-4) |
 | W3c | No new extremum: inside a segment, `log g^` between two centres lies between the two knots | exact | per-bin unlimited secant slopes with bin-mass preservation |
 | W3d | Segments: a support bin flanked by empty bins reads `p_b / w_b` everywhere in the bin; an isolated outer bin likewise; a bin with `p_b = 1e-12` beside ordinary bins breaks only its own row | exact | empty bins treated as ordinary bins; the floor removed |
 | W3e | One representation: `_lookup` equals `density_at`, and `_lookup_mean * length = mass_between` | exact | a histogram `_lookup` |
 | W3f | `MixedDensity.mass_between` equals the closed form on a partial bin inside a multi-bin segment | exact | linear share |
 | W4a | Grid on G at (n, K) = (200, 20), (2,000, 26), (2,000, 320), (20,000, 55): every core edge present; every non-gap split bin holds at least `min(20, m)` rows of its stretch; `B` within the bounds of 2.5 | G: n = 200, `B` = 20; 2,000, `B` = 38, min 20 rows; `K` = 320, `B` = 320; 20,000, `B` = 92, min 24 rows (`gridcheck4.jsonl`) | dropping the floor; letting the floor remove a core edge (fails at `K` = 320) |
-| W4b | Robust cap, at n = 20,000 only (review 2, finding 6): adding one dose at `c + 25` changes the count of bins starting between the 99th percentile and the clean maximum by at most one | 6 to 7, 7 to 7, 6 to 6 (`outlier4.jsonl`, 3 seeds) | range-based `h`: 5 to 2, 5 to 3, 4 to 2 |
+| W4b | Robust cap, at n = 20,000 only (review 2, finding 6): adding one dose at `c + 25` changes the count of bins starting between the 99th percentile and the clean maximum by at most one | 6 to 7, 7 to 7, 6 to 6 (`outlier5.jsonl`, 3 seeds) | range-based `h`: 5 to 2, 5 to 3, 4 to 2 |
 | W4c | Gap bins: on law C at 20,000 no non-gap bin spans the empty stretch between the main tail and the far component; on law G at 20,000, seeds 0-4 of `t_g4.py`, no bin holds fewer than 5 rows | C: one gap bin in every draw; G: smallest bin 20 rows in seeds 0-4 | gap rule removed (the probe's bin [6.7, 20.0]); the relative test removed (rev 2's rule leaves 9 bins of 1 to 4 rows in seeds 0-4) |
 | W4d | Explicit `edges=` used verbatim; whole-sample edges identical across folds | contract | |
 | W4e | The preflight and its advice read the refined `B` | | preflight on `n_bins` |
@@ -923,7 +1023,7 @@ the shipped grid and histogram as a study-local reference reading. It shares no 
 | W8 | `flat_fraction`: 1 on a grid where a sub-bin shift lands in flat bins; 0 on law G's exact masses with the rev 3 reading | exact | `crossing_fraction` semantics |
 | W9a | Covariate-dependent support, exact masses through the package's hazard clip, five seeds of law U at 2,000 with the declared support: the smallest `g^/g0` over the rows' own doses is at least 0.85, the median absolute log error at most 0.002, and the ratio error at most 0.02 | min 0.92 to 0.95, median log error 0.00066 to 0.00085, ratio error 0.0053 to 0.012 (`bnd_r4.jsonl`) | no row-wise break (rev 2's reading: min `6.8e-10`, ratio error up to `2.2e7`); declared support ignored (min 0.039, ratio error 0.068 to 0.36) |
 | W9b | The same on law B at 2,000 (five seeds) and at `oracle_bins` (`K` = 320, three seeds) | min 0.92 and 0.96; ratio error at most 0.011 and 0.0033 | no row-wise break (min `1.3e-8` at the default count); declared support ignored (min 0.17) |
-| W9c | A straddling bin read over its supported part: an exponential law that stops at `u` inside a bin is read exactly to 1e-12 on its support and as zero beyond it | ⟦W9c⟧ (`w3r3.py`) | the bin read over its full width (0.47) |
+| W9c | A straddling bin read over its supported part: an exponential law that stops at `u` inside a bin is read exactly to 1e-12 on its support and as zero beyond it | 2e-14 on the support, 0 beyond (`w3r3.py`) | the bin read over its full width (0.52) |
 | W9d | `ic_gap` on law U, oracle hazard with the declared support, seeds 0-4 at 2,000 and 0-1 at 20,000: the 2,000 median at most 0.04 and each 20,000 gap at most 0.03 | 0.019; 0.0064 and 0.0080 (`ictmb_n.jsonl`) | declared support ignored (0.085; 0.053 and 0.144) |
 | W10 | Occupancy travels with the edges: an SDR fit with `fit_rows=` on a grid with an isolated one-row bin that the fold's own rows do not reach; the fold density and the out-of-fold density read identical values at the fold's held-out rows | identity | occupancy computed from the fit rows |
 | W11 | The classifier's policy steps (3.6): law T at n = 2,000, the classifier route with an explicit `LogisticRegression` learner, seeds 0-4: the median ratio error with the steps is at most 0.75 times the median without them | 0.044 against 0.078, a ratio of 0.56 (`clf_T2k.jsonl`, `logit` and `logitind`; 0.1 s per fit) | steps removed (ratio 1) |
@@ -970,7 +1070,7 @@ seed stream.
 | family | laws (gated) | n | R per law | rule | control, own seeds, and the clause it must fail |
 | --- | --- | --- | --- | --- | --- |
 | primary | G, T, C, S, B, U | 2,000 | 1,000 | reported | none |
-| `ic_gap` | G, T, C, B, U gated; S reported | 2,000 and 20,000 | 80 and 30 | median at 20,000 at most 0.6 x median at 2,000; median at 2,000 at most 0.10 (G, C), 0.05 (T), 0.04 (B, U); each 20,000 gap at most 0.10 (G, C), 0.04 (T), 0.03 (B, U) | (i) pre-fix reading (equal-mass grid, histogram, same masses and `Q*`, study-local). G: must fail the fall clause and the 2,000 bound. T: must fail the 2,000 bound only (its shipped fall is 0.45). C, B and U: must fail the 2,000 bound and the 20,000 clause. (ii) On B and U, the declared support ignored by the reading (floor only): must fail the 20,000 clause. (iii) On B and U, no row-wise break (rev 2's reading): must fail every clause |
+| `ic_gap` | G, T, C, B, U gated; S reported | 2,000 and 20,000 | 80 and 30 | median at 20,000 at most 0.6 x median at 2,000; median at 2,000 at most 0.10 (G, C), 0.05 (T), 0.04 (B, U); each 20,000 gap at most 0.10 (G, C), 0.04 (T), 0.03 (B, U) | (i) pre-fix reading (equal-mass grid, histogram, same masses and `Q*`, study-local). G: must fail the fall clause and the 2,000 bound. T: must fail the 2,000 bound only (its shipped fall is 0.45). C, B and U: must fail the 2,000 bound and the 20,000 clause. (ii) On B and U, the declared support ignored by the reading (floor only): must fail the 20,000 clause. (iii) On B and U, no row-wise break (rev 2's reading): must fail the 2,000 bound (probe medians `1.2e4` on U and 17 on B) |
 | `interval_calibration` | G, T, C gated; S, B, U reported | 2,000 | 2,800 | SE-ratio 99% bootstrap interval inside [0.93, 1.07]; coverage in [0.92, 0.98] | shrunken SE x 0.70, R = 1,000: fails both clauses |
 | `double_robustness` | G, T gated | 8,000 | 2,800 | as calibration, wrong Q (OLS on `[1, A, W1, W2]`), oracle density | (a) both wrong (density ignoring W1), R = 1,000: TMLE-limit bias 2.18 SE on G and 1.85 on T, coverage 0.41 and 0.54, must fail coverage. (b) wrong Q with the pre-fix reading (one-step, study-local), R = 1,000: remainder -2.1 SE on G, must fail coverage. On T the pre-fix remainder is -0.015 SE, so (b) runs on G only |
 | reported | | | | declared readings below | |
@@ -1001,7 +1101,8 @@ Reported cells, each with its declared reading:
 - **The classifier route** on G, T, C and S at 2,000 (20 draws) and 20,000 (10 draws), the default
   stack with and without the policy steps of 3.6 (PR 4). Declared readings: on T with the steps the
   median ratio error falls by at least a third from 2,000 to 20,000, and without them it does not
-  (the stall of Table 3b); on G, C and S the steps change the median by at most 10%.
+  (the stall of Table 3b); on G, C and S at 2,000 the steps change the median by at most 10%. At
+  20,000 the steps run on T and G only, which is what the budget below counts.
 
 **Pass probabilities, computed in the design test.** There are five gated calibration-type arms:
 calibration on G, T and C, and DR on G and T. At target an arm passes with probability
@@ -1019,11 +1120,17 @@ probability of each clause, and the design test requires at least 0.90 per gated
 probe (`icgate4.py` on `ictm_r3n.jsonl` and `ictmb_n.jsonl`), the planned counts give, for the fall,
 the 2,000 bound and the 20,000 clause:
 
-⟦ICGATE⟧
+- G: 1.0, 1.0 and 0.998;
+- T: 1.0, 1.0 and 0.982;
+- C: 1.0, 1.0 and 1.0;
+- B: 1.0, 1.0 and 0.999;
+- U: 1.0, 1.0 and 1.0 (0.9999).
+
+At a fall rule of 0.5 the fall clause would pass with 0.999 on G and 0.962 on C.
 
 The 20,000 clause uses a lognormal fitted to the probe's gaps, because a bootstrap cannot exceed the
-sample maximum. Each control fails its named clause with probability ⟦ICCTRL⟧. The counts stay at
-80 and 30 for the 20,000 bound and because the fits are cheap.
+sample maximum. Each control fails its named clause with probability 1 to four decimals. On B the support-ignored control passes the fall clause with probability 0.75 and the 2,000 bound with 0.0001, and never passes the 20,000 clause, which is why that is its named clause. The rev 2 reading's 2,000 medians are `1.2e4` (U) and 17 (B); that control is not run at 20,000.
+The counts stay at 80 and 30 for the 20,000 bound and because the fits are cheap.
 
 **Red-cell reading, declared before the run.** A red `ic_gap` row on G, T, C, B or U is a defect
 suspect: diagnose it with paired fits and the exact-mass harness before any rerun. A red
@@ -1036,7 +1143,34 @@ blocks the declaration.
 (`ictm_r3n.jsonl`, `ictmb_n.jsonl`, `hgb2k.jsonl`, `hgb20k.jsonl`, `sl2k.jsonl`, `clf_*.jsonl`
 `sec` fields):
 
-⟦BUDGET⟧
+- oracle hazard: 0.1 to 0.15 s at 2,000 and 1.0 to 8.6 s at 20,000 (law medians 1.2 to 4.9, three
+  processes sharing the machine); budgeted at 1 s at 2,000, 3 s at 8,000 and 5 s at 20,000 with the
+  IC computations;
+- boosting: 16 to 31 s at 2,000 on the rev 3 grid (law means, contended), and 858 s for one fit at
+  20,000 on G, against 690 to 1,600 s on rev 2's grid and 310 s on the equal-mass grid; budgeted at
+  25 s and 1,200 s;
+- logistic learners: under 1 s at 2,000 and 30 to 80 s at 20,000;
+- default stacked density: 822 to 2,521 s at 2,000 (one fit per law, `sl2k.jsonl`);
+- classifier: 65 to 70 s at 2,000 with the default stack and 90 to 110 s with the steps; at 20,000
+  about 610 s (rev 2) and 1,114 s with the steps (one fit, contended).
+
+| part | CPU-h |
+| --- | --- |
+| primaries, 6 laws x 1,000 | 1.7 |
+| calibration, 6 laws x 2,800, and 3 controls x 1,000 | 5.5 |
+| double robustness, 2 laws x 2,800 at 8,000, and 3 controls x 1,000 | 7.2 |
+| `ic_gap`, oracle, 6 laws x (80 + 30), and its controls | 0.8 |
+| reported boosting cells (2,000: 6 laws x 20 x (25 + 15) s; 20,000: 4 laws x 10 x (1,200 + 310) s) | 18.1 |
+| reported logistic cells | 1.0 |
+| reported stacked density cells (5 draws x (972 + 822 + 2,521 + 882) s) | 7.2 |
+| reported classifier cells (2,000: 4 laws x 20 x (68 + 100) s; 20,000: 4 laws x 10 x 610 s, and the steps on T and G, 2 x 10 x 1,100 s) | 16.6 |
+| reported learned cells on B and U | 0.3 |
+| calibration pilots, 5 arms x 400 | 0.8 |
+| total | 59.2 |
+| with a 25% margin | **74.0** |
+
+Against rev 2's 73.6 with margin: the stacked density falls from a guessed 20 to a measured 7.2, and
+laws B and U, the classifier's step cells and the boosting cells on the new laws add about 14.
 
 ### 5.2 Validation grid and evidence
 
@@ -1120,7 +1254,7 @@ because the JASA main text was not read (review 2, finding 10).
   - **declare a dose support that depends on covariates** with `Support(lower, upper)`. Without it
     the reading cannot tell a row's support edge from a thin tail, and Table 5 measures the cost;
   - when `ratio="classifier"` is the better choice (Eric's OQ1 decision, 8): an uncapped shift on
-    a smooth dose without isolated values, where it was 7 to 15 times more accurate in the probe. It
+    a smooth dose without isolated values, where it was 10 to 15 times more accurate in the probe. It
     is the worse choice on contaminated doses (law C), and on capped or held policies before PR 4.
 - `docs/examples/interventions.ipynb` (bin and crossing-warning cells) and
   `docs/examples/dose-response.ipynb:364` ("cut into 12 bins"); rerun the slow refit cells.
@@ -1178,9 +1312,29 @@ No step waits on a separate approval. Eric has pre-approved the shared-test and 
    the default-library booster read by rev 3, and the default stacked density (one draw per law,
    so indicative only). Ratio error in efficiency SDs at 2,000:
 
-   ⟦OQ1TABLE⟧
+   | law | classifier, default stack | classifier with the steps (PR 4) | boosting, rev 3 | stacked density, rev 3 (1 draw) | best of three, chosen with the truth (rev 2's column, for the record) |
+   | --- | --- | --- | --- | --- | --- |
+   | G (Gaussian shift) | 0.026 | 0.025 | 0.40 | 0.25 | 0.18 |
+   | T (bounded, capped) | 0.081 | 0.046 | 0.46 | 0.21 | 0.15 |
+   | S (t5) | 0.12 | 0.12 | 0.19 | 0.14 | 0.11 |
+   | C (contaminated) | 0.73 | 0.71 | 0.27 | 0.12 | 0.14 |
 
-   ⟦OQ1TEXT⟧
+   At 20,000 the classifier reads 0.009 on G against ⟦hgb20k⟧ for boosting on the rev 3 grid; on T it
+   reads 0.090 with the default stack and ⟦T20ind⟧ with the steps.
+
+   **Would the corrected numbers have changed rev 2's recommendation? Yes.** Rev 2 recommended
+   keeping `"density"` because the classifier stalls on capped shifts and loses under
+   contamination, and it said that a fixable stall would make option A (switch to `"classifier"`
+   where it applies, with a warning when the gap rule finds an isolated cluster of doses) the
+   better default. Both parts have moved. Chosen without the truth, the density route is 10 to 15
+   times less accurate than the classifier on G and 3 to 6 times on T, not 7 times and 2 times. And
+   the stall is a fixable design gap (Table 3b): with the steps the classifier wins G and T, is level
+   on S, and loses only on C, by a factor of 2.6 to 6. By rev 2's own rule the recommendation would
+   now be option A. This is reported for Eric's information. His decision stands, and this plan
+   implements it: the density route is corrected, PR 4 fixes the classifier, and the docs say when
+   the classifier is the better choice (6). The study's reported classifier and stacked-density
+   cells (5.1) firm up these numbers, which rest on 10 to 60 draws per cell (one for the stacked
+   density).
 2. **Fixed-dose readers share the reading.** Recommend yes (the review agrees), with the quadrature
    change of 3.4.
 3. **`TAIL_ROWS` and width factor.** Recommend floor 20 and width 1. Floor 40 loses with exact
