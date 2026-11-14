@@ -1,0 +1,231 @@
+# X6 part (a): design review of `continuous-survival-variance`
+
+Reviewer: study design review, 2026-11-14. Code at `x6-part-a` head `d5bd2ccb` (declaration
+`8a840ff7` to `d5bd2ccb`, estimator change `99c20c7f..HEAD` in `src/cleverly/survival/` and
+`src/cleverly/inference/`). Spec: plan rev 5, section 5.1 ("if S") and the ship rule. The rules
+are `guide/studies.md` ("Sizing", "Red cells", "Design rules") and
+`docs/development/method-benchmarking.md`. Nothing has run. I ran only the design test (15 passed,
+1 skipped: the committed-readings test, as expected before a run). I also ran a 2-replicate smoke of
+every cell at n = 400 through `_replicate`, `long_rows`, `candidate_readings`, `ship_rule` and
+`floors`, writing nothing in the repository. The sizing numbers below come from
+`tests/studies/repeated_sizing.py` at this head. The probes are in the session scratchpad
+(`smoke.py`, `size.py`).
+
+**Verdict: changes required.** One blocker (F1, sizing) and six majors (F2 to F7) change the
+declaration before the pilot is briefed. The minors can land with them.
+
+## What checks out
+
+- **Cells and laws match plan 5.1.** V1 (cause-2 intercept -2.6, times its event-time quartiles),
+  V2 ($\omega = (2, -1, 1.5)$; the risks are unchanged and the control's efficient SD rises),
+  V3 (n = 500), V4 (`cross_fit=False`) and V7 ($0.3\,(X_3^2 - 1)$ in the cause-1 log hazard). The
+  default Cox library is `treatment`, `main` and `interaction`, all linear in $X_3$
+  (`cox.py:505-513`), so V7 lies outside every member. `X4 = 1{X3 < 1}` can absorb part of the
+  curvature, which is why the pilot witness exists. The truths are quadratures of the closed-form
+  CIF, the base law reproduces the registered truths to 1e-10 (design test), and the efficient SD
+  reuses the registered closed form with each law's rates and propensity.
+- **S is what the code computes.** In the smoke, over 180 target-fits, S ≥ IC everywhere,
+  S = max(IC, PV) where `variance_rel_sd` > 0.125 and S = IC elsewhere.
+- **The candidates and the N5 control.** `candidate_errors` (`readings.py:128-149`) builds IC, S,
+  max, PV, PV-switched, oracle and no-square PV. For each PV candidate it also builds the
+  width-matched `ic_k_<c>` = IC × $k_{\mathrm{row}}$, with $k_{\mathrm{row}}$ the candidate's mean SE
+  over the IC's in that cell and row, and the paired 99% bootstrap interval of
+  cov(candidate) − cov(IC × k). This is the plan's comparison of S with an IC of the same width.
+  Each candidate's interval is the shipped one (range-logit levels, identity differences), and
+  `test_the_shipped_interval_is_the_estimates` checks it against `make_estimate`.
+- **The ship rule is coded as declared.** Harm: across all 90 rows (gated and first-quartile), S's
+  SE-ratio interval wholly above 1.07, or its coverage interval wholly above 0.98, while the IC's is
+  not. Benefit: one first-quartile row whose paired 99% bootstrap interval of
+  $|\mathrm{cov}_{IC} - 0.95| - |\mathrm{cov}_S - 0.95|$ lies above 0. The floors follow plan 5.1
+  rules 1 to 3, and the floor is a monotone cap (with a mutation test). The floors read S's rows if
+  S ships and the IC's otherwise. The readings are code, written by `extra_artifacts`, and the
+  committed-readings test recomputes the ship rule and floors from `candidate-readings.csv`.
+- **Calibration at target.** At R = 3,600, SE ratio 1 and coverage 0.95, a row passes with
+  0.99923. The 30 first-quartile rows pass together with 0.977, above the guide's 0.95. The
+  shrunk-SE control (0.85) lies below the band with probability > 0.9999999.
+- **Seeds.** `SEED` 2026611461 and `RESAMPLING_SEED` 2026611462 appear nowhere else under `tests/`
+  (design test). Primary draws use `replicate_seed`, the pilot uses `stream_seed(STUDY, "pilot",
+  cell, r)` (shown disjoint from the primary for the first 500 draws of each cell), and the readings'
+  bootstraps use a `SeedSequence` over (resampling seed, cell, target). The paired candidates share
+  fits and bootstrap indices on purpose, because plan 5.1 asks for every candidate and control on the
+  same fits.
+- **Smoke-run escape.** `refuse_undeclared` skips the pilot check only when `--replicates` is
+  given, and `declared_run.run` then refuses the declared count and an output inside the repository.
+  A declared run therefore always passes through `pilot_refusals`.
+- **Deferred registration edits** (registry import, `EXEMPT_STUDIES`): acceptable, for the same
+  reasons as the sibling review. A registered record without artifacts fails the fast tier.
+
+## Findings
+
+**F1 (blocker). The declared 3,600 primaries are below the shared primary rule, and the
+mechanism that is meant to raise R ("up to the cap of 7,200") is not coded.**
+`continuous_survival_variance.py:68-73`, `:36-42`; `test_..._design.py:27-30`; regenerate
+docstring `:257-258`.
+
+- *Scenario.* Plan section 5's preface sizes every study "from the shared rule on a pilot
+  (`repeated_sizing.py`)". `primary_replicates(MARGINS, covered, 500, implementations=1)` for 60
+  primary rows gives **6,000** at pilot coverage 0.95 or 0.94. Clause (a) binds: at the 0.2 margin,
+  a row whose true bias is the design bias of 0.15 SD passes the bias gate with 0.664 at 3,600,
+  0.903 at 6,000 and 0.952 at 7,200. The sibling study was sized by the same rule after review c's
+  D1 (it now declares 14,800). Here a real but small bias in, say, a V7 cause-1 row would turn a
+  primary row red one time in three. That caps $r^*_{\mathrm{prim}}$ and sends the row to
+  diagnosis.
+- The docstring, the docs page (`continuous-survival-variance.md:60`) and the regenerate script all
+  say the pilot "can raise a cell's count up to 7,200". But the record holds one `replicates`, the
+  design test pins it to 3,600, and no code computes a count from the pilot. The guide's at-target
+  branch also never raises R from a plug-in reading: it extends the pilot to diagnose.
+- *Fix.* Set `PRIMARY_REPLICATES` to max(3,600, `primary_replicates(...)` on the committed pilot,
+  with `bias_groups` from the pilot's per-row biases), rounded to 400 and capped at 7,200. Assert it
+  in the design test from the committed pilot, and make `pilot_refusals` refuse a declaration that
+  differs. Drop the "plug-in raises R" wording, or code that rule if it is intended. Restate the
+  budget: at 6,000 the primary is about 47 CPU-h, about 50 with the pilot and about 75 with the 1.5
+  margin, still under the plan's 90.
+
+**F2 (major). The pilot-extension check accepts any extension and never forces the diagnosis.**
+`regenerate.py:311-314`; `pilot.py:175-199`.
+
+- *Scenario.* `pilot_refusals` is satisfied once an extension cell holds more than 500 draws, so
+  501 draws pass. The plug-in check is never re-read after the extension, so a confirmed departure
+  goes undiagnosed. This is likely here. S's predicted first-quartile over-width rows near 1.035 pass
+  with 0.615 at 3,600, and a 500-draw pilot reads the SE ratio only to about ±0.03 (SD
+  $1/\sqrt{2 \cdot 499}$), so it can neither confirm nor clear the departure.
+- *Fix.* Declare the extension size (for example to 2,000 draws per flagged cell, enough to tell
+  1.035 from 1.0). Re-read `plug_in_checks` on the extended pilot. When a row is still below 0.90,
+  refuse until a committed diagnosis note names it (a path checked by `pilot_refusals`), as the guide
+  asks ("diagnose a confirmed departure before the declaration").
+
+**F3 (major). The V7 halving rule and the witness can read a stale pilot, and "V7 reported" has no
+mechanism.** `pilot.py:155-172`; `regenerate.py:306-310`; `law.py:37`.
+
+- *Scenario.* The pilot rows do not record the coefficient they were drawn at. If halving fires,
+  `QUADRATIC` becomes 0.15, and `v7_halving` re-read on the 0.3 rows still says "halve", so the
+  check passes. But `v7_witness` and V7's plug-in check are then read on draws from the 0.3 law,
+  with 0.3 truths. V7 could be gated at 0.15 on a witness measured at 0.3, which overstates its
+  non-null bias.
+- *Scenario.* A failed witness asks to "re-declare V7 as reported", but nothing declares what that
+  means. `CELLS` and `ESTIMANDS` gate V7 in the performance tests, and the harm clause and floors
+  read V7's rows.
+- *Fix.* Write `quadratic` (or the law's truth hash) into every pilot row. Evaluate halving only on
+  rows at 0.3, and require V7 pilot rows at the declared coefficient for the witness and the plug-in
+  check. Declare now what reported V7 means: dropped from the gated scenarios, and whether it still
+  feeds the harm clause and the floors. The plan's "V7 included" says it feeds the floors only while
+  it is gated.
+
+**F4 (major). The declared red-cell reading is looser than `guide/studies.md`.**
+`regenerate.py:269-273`.
+
+- *Scenario.* "A red primary row ... moves the record to `reporting` with owner row X6, and the run
+  is repeated under the new commit with the same seeds." Under the guide, a red row is finite-sample
+  only when its SE ratio's 99% interval contains 1, its coverage is consistent with 0.95 and the
+  diagnosis finds no defect. Any other red row is a defect suspect: it is fixed and rerun under a
+  fresh declaration, and it never ends as an owner row. As written, a defect would end as an owner
+  row. Repeating the run on the same seeds without a change only re-stamps it. This is the same gap
+  as review c's D2.
+- *Fix.* State the three conditions. A finite-sample red caps $r^*_{\mathrm{prim}}$ and gets an
+  owner row. Any other red is a defect suspect that is fixed and then rerun under a fresh
+  declaration recording the change. Name what the merge gate is when the floor absorbs a red row: is
+  the record still `gated`?
+
+**F5 (major). Nothing declares or code-ties what happens when S fails the ship rule.**
+`continuous_survival_variance.py:119-135`, `:298`; `readings.py:364`;
+`src/cleverly/survival/result.py:87`; `engine.py:346`.
+
+- *Scenario.* The primary rows and `performance-tests.csv` gate the reported (`std_error` = S)
+  interval under the subject `cleverly-continuous-survival-switched`. If the ship rule fails, the
+  floors read the IC, but the gated rows still describe S, which would not ship. The library
+  default `variance="switched"` and `MEASURED_DEFAULTS["variance"]` are already set, and no test
+  ties them to `ship-rule.csv`.
+- *Fix.* Declare now how the fallback is published. The point estimates are identical, so one
+  option is a declared second implementation `..._ic` whose rows are the same fits at
+  `ic_std_error`, and which gates when S does not ship. Add a design test (live once the artifacts
+  are committed) asserting that the engine default and `MEASURED_DEFAULTS["variance"]` equal
+  `"switched"` if and only if `readings.ships(ship-rule.csv)`.
+
+**F6 (major). The instrument controls are not cells, and their "void the run" verdict is read by
+no code.** `readings.py:280-336`; `regenerate.py:279-280`;
+`continuous_survival_variance_properties.py` (no family); docs page `:79`.
+
+- *Scenario.* `s_pv130`, `s_never` and `s_shrunk` write `instrument_ok` to `ship-rule.csv`, but no
+  test or driver step fails when it is False. The record declares no property family and no
+  `DERIVED_CELLS`, so the controls have no named cell in the validation grid. Sharing the fits and
+  the bootstrap indices is correct here (the plan asks for paired controls), but the guide's "own
+  cells" and "gates read by code" rules are not met.
+- *Fix.* Have `extra_artifacts` (or the committed-readings test) fail when any `instrument_ok` is
+  False. Give each control a named row or cell the fast tier reads. Also compute the plan's
+  "IC fails the calibration rule at the sparsest first-quartile rows" reading in code, as a row of
+  `ship-rule.csv`, instead of leaving it as text (`regenerate.py:281-282`).
+
+**F7 (major). The pilot does not check the failure bound.** `pilot.py:79-80`;
+`regenerate.py:299-315`; `continuous_survival_variance.py:76`.
+
+- *Scenario.* V3 (n = 500, about 8 sparse-cell events, 10 folds) and V1 (rare cause) are new
+  regimes. The registered B1 runs lost 3 of 1,040 fits to `DataError`. If a cell loses more than 1%,
+  the declared run fails its bound after about 50 CPU-h, and any re-declaration then follows a
+  verdict.
+- *Fix.* In `pilot_refusals`, refuse when a cell's pilot failure share (its exact upper bound, or
+  plainly its point share) exceeds `FAILURE_BOUND`, and diagnose that cell before the declaration.
+
+**F8 (minor). The shrunk-SE deviation is acceptable but mis-described.**
+Docs page `:79`; `readings.py:27-28`, `:318-335`.
+
+- *Scenario.* Under the primary rule a 0.85 SE gives Wald coverage 0.904. The coverage floor
+  catches that with only 0.96 per row, so "every gated row red" holds with about 0.09. The deviation
+  is therefore right, and plan section 5's preface states the control's power under the calibration
+  band. But the page says the control "must fail every gated row" without naming the rule. That
+  suggests the merge gate catches a 15% SE shortfall. It catches one only with a per-row power of
+  about 0.96.
+- *Fix.* Say "fails the calibration rule at every gated row". Report the primary-rule reading of
+  `s_shrunk` too, so the gate's sensitivity is on record.
+
+**F9 (minor). The paired interval of the plain coverage difference is missing.**
+`readings.py:226-242`.
+
+- *Scenario.* Plan 5.1 asks for "the paired 99% intervals of both differences": candidate − IC and
+  candidate − IC × k. Only the second, and the benefit's distance-to-0.95 form, get intervals.
+  `coverage_gain` is a point value.
+- *Fix.* Add a bootstrapped `gain_{c}` statistic.
+- *Nit.* $k_{\mathrm{row}}$ is held fixed inside the bootstrap, so `matched_low/high` slightly
+  understate their width. Either note it, or recompute k per draw (cheap).
+
+**F10 (minor). The design test pins too little of what the run decides.**
+`test_..._design.py:99-119`.
+
+- *Fix.* Assert the family product over the 30 first-quartile rows (0.977 ≥ 0.95). When
+  `floors.csv` is committed, assert all of `floor_values`, not only `r_prim`: the share floor
+  against `MEASURED_EVENT_SHARE[0]`, `r_cal` against `MEASURED_REL_SD_EARLY` and `measured_n`
+  against `MEASURED_N`. Recompute the point columns of `candidate-readings.csv` (coverage,
+  `se_ratio`, `k_row`) from `variance-rows.csv.gz` without the bootstrap, so the committed chain
+  from rows to readings is checked.
+
+**F11 (minor). The halving rule's false-fire rate is unstated.** `pilot.py:155-159`.
+
+- *Scenario.* The point coverage of six correlated cause-1 rows over 500 draws falls below 0.93
+  with up to about 0.09 at a true 0.95, and with roughly 0.13 per row at a true 0.94. Halving errs
+  toward a milder V7, which in turn makes the witness more likely to fail.
+- *Assessment.* The deviation (point coverage) is acceptable, as a reading of the plan's
+  "predicted below 0.93". Record these rates beside the rule.
+
+**F12 (minor). The budget rests on one fit per cell.** `regenerate.py:261-267`.
+
+- *Scenario.* The 47 CPU-h comes from a single replicate-0 timing per cell (V1 8.5 s, against the
+  registered average of 9 s at n = 1,000), and it predates F1 and F2.
+- *Fix.* Restate the budget in the runner brief from the pilot's 500 `seconds` per cell, with R
+  from F1 and the extension draws from F2.
+
+**F13 (nit).** `ship_rule`'s `s_pv115` expectation reads "fires clause 1 with 0.908 in one base
+cell" (`readings.py:287`). That figure is the plan's base-law cell, and none of these cells is that
+cell. Write "reported; the plan's 0.908 is for the base cell".
+
+## The implementer's deviations
+
+| deviation | verdict |
+| --- | --- |
+| registry import and `EXEMPT_STUDIES` wait for artifacts | accept |
+| V1 median 1.29 not 1.30 | accept: computed by `event_time_quartiles` on 2,000,000 draws and checked within 0.02 |
+| shrunk-SE control under the calibration rule | accept, with F8's wording and the reported primary reading |
+| V7 witness = the larger of the two arms' biases | accept: one misspecified arm is enough for a witness |
+| halving reads pilot point coverage | accept, with F3 (stale pilot) and F11 |
+| added `variance-rows.csv.gz` | accept: the readings need every target of every fit. Expect tens of MB, similar to other committed studies. F10 checks it |
+| 5 cells at 3,600 (cap 7,200), pilot 500 | **reject the 3,600** (F1); the cells and the pilot size are right |
+| seeds 2026611461/2 | accept |
+| budget about 47 CPU-h with margin | restate after F1, F2 and F12 (about 75 at 6,000) |
