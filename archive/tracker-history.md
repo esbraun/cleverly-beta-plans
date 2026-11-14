@@ -458,6 +458,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X77 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 64 | X77 Censored data for continuous-treatment modified policies | plan rev 3 (`rows/X77/plan.md`); design review `rows/X77/design-review.md` (queue after fixes; all fixed); declared at cleverly-tmle f860021c | cloud thread "Add censoring to continuous-treatment policy fits" | declared run on a cloud runner (`rows/X77/runner-brief.md`), then read and register |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 9 | 3 | X77 censoring for continuous-treatment policies | |
+
+- 2026-11-14 07:0x: X77 declared at cleverly-tmle f860021c (n = 2,400, calibration R = 10,800); runner brief filed; row renamed to continuous-treatment policies (Eric 05:17Z).
+- 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
+
 ### X35 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
