@@ -37,8 +37,11 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM
   --replicates 2 --jobs 2 --output /tmp/x6-functionals-smoke
 ```
 
-It must exit 0 (it skips the property study). Then `rm -rf /tmp/x6-functionals-smoke` and
-check `git status -s` is still empty.
+Two replicates cannot pass a gated verdict, so the smoke ends with `RuntimeError: independent
+performance gates failed` and exit 1; that is the expected end. Any other error or traceback is a
+stop-and-report. Check that `/tmp/x6-functionals-smoke` holds `replicates.parquet`,
+`summary.csv` and `manifest.json`, then `rm -rf /tmp/x6-functionals-smoke` and check
+`git status -s` is still empty.
 
 ## Run
 
