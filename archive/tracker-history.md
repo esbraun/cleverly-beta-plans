@@ -458,6 +458,25 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-14 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 67 | Fix-14 Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | templates merged (plans #618, #620); coverage test cleverly-tmle #648; plan rev 2 (`rows/Fix-14/plan.md`, reviews). Stays open until the plot-matrix axis follow-up merges after Fix-13 | cloud thread "Make plots and refuters a new-estimator check" | merge #648; then the plot axis PR after Fix-13 |
+
+- 2026-11-14 05:4x: Fix-14 opened and claimed by cloud thread "Make plots and refuters a new-estimator check" (1i60xq), Eric 05:22Z via the coordinator: plot and assessment support as a standing check for new estimators. Plot coverage uses the Fix-13 result matrix.
+- 2026-11-14 07:3x: Fix-14 done: coverage test cleverly-tmle #648, docs #651; templates plans #618, #620, #621. Plot coverage comes from Fix-13's matrix (#649), which plots every sweep kind.
+
+### Fix-13 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 65 | Fix-13 Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | first PR cleverly-tmle #649 is on main (80895cf8); follow-up #650 (g-computation refusals) in CI; plot result matrix `tests/unit/test_plotting_result_matrix.py` on main | cloud thread "Review plots for new estimators" | merge #650, then `close-row Fix-13` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 2 | Fix-13 plot crashes and misleading refusals | plots that raise AttributeError or refuse with a false reason on shipped result types (survival, adaptive, cross-fitted longitudinal). No wrong number is drawn | each plot draws the fit or refuses it with a true reason, with a test per result type | none |
+
 ### Fix-5 (closed 2026-11-14)
 
 | order | row | status | owner | next step |

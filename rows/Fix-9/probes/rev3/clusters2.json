@@ -1,0 +1,1 @@
+{"G_2000": {"declared": 0, "eager": 7}, "G_20000": {"declared": 0, "eager": 14}, "T_2000": {"declared": 0, "eager": 0}, "T_20000": {"declared": 0, "eager": 0}, "C_2000": {"declared": 15, "eager": 20}, "C_20000": {"declared": 20, "eager": 20}, "S_2000": {"declared": 1, "eager": 20}, "S_20000": {"declared": 0, "eager": 20}}

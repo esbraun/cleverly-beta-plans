@@ -22,7 +22,7 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 2. **Plan.** `rows/<ID>/plan.md`, using the template in [step-prompts.md](step-prompts.md)
    section 1. Sources read first-hand, code cited as `file:line` at a commit. Every new
    estimator, engine, target or option answers for each plot and each refutation, validation
-   and sensitivity operation (template section 6). `test_sweep_coverage.py` and the plot
+   and sensitivity operation (section 6 of the planning prompt, step-prompts.md section 1). `test_sweep_coverage.py` and the plot
    result matrix in cleverly-tmle enforce the coverage half of that answer.
 3. **Plan review and remediation**, until the review says implement.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and

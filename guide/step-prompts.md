@@ -120,10 +120,13 @@ a source records as open, is refused explicitly, with the refusal text in the pl
    CPU-hour budget.
 6. Plots and assessment: for each new estimator, engine, target or option, every public plot
    (cleverly.plotting) and every refutation, validation and sensitivity operation, each marked
-   supported (with the test that draws or runs it), refused (with the refusal text and roadmap
-   id), or unchanged because the option changes nothing the operation reads (say why). Name the
-   kinds it adds to KINDS in tests/unit/_capability_sweep_support.py and its entry in the plot
-   result matrix (tests/unit/test_plotting_result_matrix.py), or the owned exemption and why.
+   supported (with the test that draws or runs it), refused (with the reason code and text, and
+   the roadmap id when the code is IMPLEMENTATION_GAP or INFERENCE_GAP), or unchanged because
+   the option changes nothing the operation reads (say why). Name the kinds it adds to KINDS in
+   tests/unit/_capability_sweep_support.py and its entry in the plot result matrix
+   (tests/unit/test_plotting_result_matrix.py, once Fix-13 merges), or the owned exemption and
+   why. List every
+   result class, fitted method, engine, target family, estimand and support-key value it adds.
 7. Docs: every page that changes, and the roadmap edit (a delivered row leaves docs/roadmap.md).
 8. Order of work and dependencies on other rows.
 9. Open questions, each with your recommended answer.
@@ -170,8 +173,10 @@ claim unsupported. Do not edit repository files. Write the review to
    are computed, not copied from a sibling; the red-cell reading is declared before the run.
 7. Plots and assessment: every new estimator, engine, target or option has an answer for each
    plot and each refutation, validation and sensitivity operation. A supported answer names a
-   test; a refusal has its text and a roadmap id; "unchanged" says why. No answer is left
-   implicit, and the new sweep kinds and plot matrix entries are named.
+   test; a refusal has its code and text, and a gap code names its roadmap id; "unchanged"
+   says why. No answer is left implicit, and the new sweep kinds and plot matrix entries are
+   named. Check the plan's list of added result classes, methods, engines, families, estimands
+   and support-key values against the code it changes.
 8. Docs: the page list is complete. Grep docs/ and tests/ for references to the row.
 9. Open questions: answer each.
 {ROW_CHECKS}
@@ -252,7 +257,8 @@ End each commit message with these trailers: {TRAILERS}
 
 <verify>
 Run each of these and record the command and its result: ruff format and ruff check over the tree;
-mypy; the tests you added or changed; tests/unit/test_sweep_coverage.py and the plot result matrix; the fast suite (pytest -q -n auto --dist loadgroup, in the
+mypy; the tests you added or changed;
+tests/unit/test_sweep_coverage.py and the plot result matrix; the fast suite (pytest -q -n auto --dist loadgroup, in the
 background); when docs changed, python -m tests.prose (judge each finding in tests/prose-report.md)
 and nox -s docs. Fix root causes. Do not silence a check.
 </verify>
@@ -295,8 +301,8 @@ Write the review to {OUTPUT_FILE}.
    docs/architecture-invariants.md, Python 3.11 to 3.13 differences, rtol pins for Linux floats.
 6. Pattern: for each defect, search sibling modules for the same pattern and list every instance.
 7. Plots and assessment: the kinds and plot matrix entries the plan names exist, and
-   tests/unit/test_sweep_coverage.py and the plot matrix pass with no new exemption, or each
-   new exemption names a reason and an owning row. Each refusal the plan names is what the
+   tests/unit/test_sweep_coverage.py and the plot matrix pass with no new exemption. List each
+   exemption the diff adds; each names a reason and an owning row that exists in TRACKER.md. Each refusal the plan names is what the
    capability row or the plot raises, with the same text.
 {ROW_CHECKS}
 </checks>

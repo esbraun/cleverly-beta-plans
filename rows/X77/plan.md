@@ -292,6 +292,29 @@ classifier route and does not wait.
    (`n_folds=10`), the complete-data in-sample rows rest on the oracle primary, and an in-sample
    learned-classifier censored cell would add a key few users reach. They stay experimental.
 
+## 9. Plots and assessment
+
+Added at rev 3 (template section 6, plans #618).  The new fit kind is a modified treatment policy
+on a continuous treatment with a censoring factor, under `LTMLE` and under `SDR`.
+
+| operation | LTMLE | SDR | evidence |
+| --- | --- | --- | --- |
+| `nuisance_models`, `support` | supported | supported | capability sweep kinds `ltmle_mtp_censored`, `sdr_mtp_censored` (`tests/unit/_capability_sweep_support.py`) |
+| `score_equations` | supported | not applicable: SDR fits no fluctuation | same kinds |
+| `refute`, `truncation_curve` | supported | supported | same kinds |
+| `corrections` | not applicable: longitudinal targeting uses no point-treatment correction | same | same kinds |
+| omitted-variable rows (`omitted_confounding`, `robustness_value`, `elements`, `contour`, `evalue`, `benchmark`) | refused: no longitudinal sensitivity derivation (F16) | same | same kinds |
+| `missingness`, `tipping_gamma` | refused: no longitudinal missingness-tilt adapter (F16) | same | same kinds |
+| `simulated_confounding`, `marginal_bounds` | refused with the shipped reasons (survival-only replay; point-treatment bounds) | same | same kinds |
+| plots `forest`, `influence`, `weights` | draws | draws | plot matrix families `ltmle_mtp_censored`, `sdr_mtp_censored` (`tests/unit/test_plotting_result_matrix.py`) |
+| plot `curve` | refused: one end-of-study estimand | same | plot matrix |
+| plots `overlap`, `balance`, `learners`, `calibration` | refused, X100 | same | plot matrix |
+| plots `repeats`, `bootstrap` | refused: one cross-fitting draw, no bootstrap | same | plot matrix |
+
+No row reads available where its call refuses (the sweep's `problems` is empty on both kinds).
+The kinds cover the Fix-15 exemptions `engine:sdr`, `family:mtp` and `method:longitudinal/sdr`,
+which this row deletes from `tests/unit/test_sweep_coverage.py`.
+
 ## Revision log
 
 - rev 2 (2026-11-14): adopts every finding of `plan-review.md` (0 blockers, 3 majors, 7 minors):
@@ -301,3 +324,12 @@ classifier route and does not wait.
   learner sets; support rows land at registration with limits and the necessity positives cited;
   the docs list adds the test-enforced pages; the red-cell reading names every cell kind;
   locators corrected.
+- rev 3 (2026-11-14, before the declaration): the study n is 2,400, `gated_size` of the law P-C
+  tail size 1,098 (`tests/diagnostics/x77_censored_tail/law_pc_moments.csv`), so these cells
+  differ from their n = 2,000 siblings in the dropout and in n.  Calibration R = 10,800 per arm:
+  the fallback R = 2,800 was conditional on the 400-draw pilots, which read 1.066 / 1.059;
+  extended to 1,200 (1.047 / 1.016; the LTMLE excess was 1.044 with the true retention) and
+  2,800 draws (1.019 / 1.020, coverage 0.949 / 0.951), plug-in pass 0.83 at 2,800, so the
+  per-arm rule over the 2,800-draw pilots sets 10,800 (pass 0.976 / 0.975, family 0.952).
+  Pair pilots at 800 draws.  Section 9 added.  Naming: the feature is censoring for
+  continuous-treatment modified policies (Eric, 05:17Z); "price" names only the study law.
