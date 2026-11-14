@@ -50,3 +50,4 @@ One dated entry per step, newest last.
   it loses S >= IC. A skewness shift gains nothing. Decision: the default stays the IC; part (a1)
   ships the diagnosis and the floors; the correction stays open as X6 (a2), with (d)'s BCa reading
   as its next evidence.
+- 2026-11-14: rev 5 (review 4). 8.1 states S versus IC with the supported-row numbers (lowest-covering rows lifted 0.7 to 1.4 points at 2.6 to 4.7% width; others +0.000 to 0.003). Both paths written so either answer is implementable: if S, rev 3's PV covariance, S on contrasts, T-a7 to T-a14, the regeneration and the ship rule at R = 3,600 (about 90 CPU-h); if IC, rev 4's private diagonal and floors at R = 1,200 (about 25 CPU-h). Floors label risks and RDs only; V6 moved to (a2); stale S text in 3.3 and 2.1.6 removed; Hall citation dropped; the (a2) roadmap entry cites committed readings. Awaiting Eric's S-or-IC decision.
