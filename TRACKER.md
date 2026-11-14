@@ -87,7 +87,8 @@ older references still resolve.
 | 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan rev 5 (`rows/X6/plan.md`; four reviews). PR C (curve, contrast, ratio, restricted means targeted through `restricted_horizons=`, E-value) implemented and reviewed on cleverly-tmle `claude/project-thread-jceyf4` @ bd03c0eb; study `continuous-survival-functionals` declared and design-reviewed, pilot runner started. Part (a) default (S or IC) is Eric's call on a decision card | cloud thread "Add continuous-time survival and competing risks" | PR C pilot, set replicates, full run; then PR A on Eric's answer |
 | 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | claimed; Fang et al. reading requested from the local research thread for part (c) | cloud thread "Add few-cluster intervals for TMLE" | plan |
 | 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | claimed; sources `rows/P1/sources.md` (first-hand read of arXiv:2402.01972v2, 2026-11-05, restored from archive 329f5d8) | cloud thread "Extend EP learner compositions" | plan |
-| 62 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
+| 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
+| 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | claimed (Eric 2026-11-14 04:14Z) | cloud thread "Add learned-rule TMLE value compositions" | plan |
 
 ## Study queue
 
@@ -100,7 +101,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **63**. Take the next one and bump
+Next free: **X99**, **F42**, **Fix-13**, queue **59**, row order **64**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -123,4 +124,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 01:xx: X6 plan rev 5 after four reviews (sources plans #600); PR C implemented, reviewed and its study declared at cleverly-tmle bd03c0eb; pilot runner requested.
 - 2026-11-14 04:3x: X54 claimed by cloud thread "Add few-cluster intervals for TMLE" (49byk0), Eric's OK 04:14Z via the coordinator; remaining parts (a), (b), (c), (e), (h), (i); reading of Fang et al. (arXiv:2510.08438) requested.
 - 2026-11-14 04:2x: P1 compositions opened (Eric's OK 04:14Z, via the coordinator) and claimed by cloud thread "Extend EP learner compositions" (p7j75p); first PR scoped to the natural-extension compositions.
-- 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 62; (b2) stays blocked.
+- 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
+- 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
