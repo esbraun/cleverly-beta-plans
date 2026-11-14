@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "atmle_pooled"}
+{"case": "atmle_pooled", "n": 1000, "operation_s": 0.5456285249997563, "peak_rss_resource_mib": 201.8125, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1, "form": "pooled", "default_working_basis": true, "atmle_passes": 1, "atmle_converged": true}, "estimate_names": ["ate"]}

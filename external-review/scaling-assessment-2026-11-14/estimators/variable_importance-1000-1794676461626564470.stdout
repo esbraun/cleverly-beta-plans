@@ -1,0 +1,1 @@
+{"case": "variable_importance", "n": 1000, "operation_s": 0.18265119200009394, "peak_rss_resource_mib": 198.44921875, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1, "candidates": 2, "full_fits": 2}, "estimate_names": []}

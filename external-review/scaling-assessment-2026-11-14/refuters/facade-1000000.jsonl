@@ -1,0 +1,5 @@
+{"case": "facade", "n": 1000000, "stage": "fixture", "seconds": 8.351551181000104, "learner_fits": 10, "linear_learner_fits": 0, "cross_fit": true, "folds": 5, "covariates": 2, "split_repeats": 1, "targets": 7, "time_nodes": 1, "rss_peak_mib": 679.984375}
+{"case": "facade", "n": 1000000, "stage": "assess_cold", "status": "started", "unix_time": 1794678830.9423678, "rss_peak_mib": 679.984375}
+{"case": "facade", "n": 1000000, "stage": "assess_cold", "status": "ok", "seconds": 6.981550287000118, "learner_fits": 0, "linear_learner_fits": 0, "full_refits": 0, "result_type": "AssessmentReport", "shape": null, "rss_peak_mib": 764.265625}
+{"case": "facade", "n": 1000000, "stage": "assess_cached", "status": "started", "unix_time": 1794678837.9239945, "rss_peak_mib": 764.265625}
+{"case": "facade", "n": 1000000, "stage": "assess_cached", "status": "ok", "seconds": 7.813699994585477e-05, "learner_fits": 0, "linear_learner_fits": 0, "full_refits": 0, "result_type": "AssessmentReport", "shape": null, "rss_peak_mib": 764.265625}

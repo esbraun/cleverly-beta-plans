@@ -1,0 +1,12 @@
+{
+  "source_commit": "619ce112172e11698c4774d752b4f627cad3ffda",
+  "python_scripts_sha256": {
+    "batch.py": "15666a865763ee4da9430a3fa1ef547c85f434a5c8a1654ce12702e314ad25e9",
+    "final_report.py": "45473a7b6eeae6e2fa540d2e0f4ebbff7b8bd97ec31637fd69ca32d5ce21ce58",
+    "probe.py": "1a762b886533250840b6bdeb3d0d2ea9b75afe9a20a7d542883fe0b78cf7efe5",
+    "run_bounded.py": "5d1439a7f7ee6e593984dd89a4f888e839daa3b0dbe168e19df16f35f62b8643",
+    "summarize.py": "b8eb1ed7446178a9376b634e72cfbf051e73a4cdb228d7425f89d2c550227e14"
+  },
+  "raw_attempts": 75,
+  "source_status": "clean after final probes"
+}

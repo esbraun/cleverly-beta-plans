@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "ep"}
+{"case": "ep", "n": 1000000, "operation_s": 6.587651499000003, "peak_rss_resource_mib": 748.21484375, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 2, "threads": 1, "sieve": "fixed Linear(W1), two terms", "default_sieve_cv": false, "chosen_sieve_size": 1}, "estimate_names": []}

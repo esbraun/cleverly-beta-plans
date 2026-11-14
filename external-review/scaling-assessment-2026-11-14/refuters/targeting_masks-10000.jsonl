@@ -1,0 +1,1 @@
+{"case": "targeting_masks", "n": 10000, "stage": "default_mask_primitive", "seconds": 0.5812299359999997, "units": 10000, "draws": 2000, "mask_shape": [2000, 10000], "mask_nbytes": 160000000, "inverse_nbytes": 80000, "exact_half_sample_counts": true, "minimum_simultaneous_array_bytes": 480000000, "rss_peak_mib": 647.82421875}

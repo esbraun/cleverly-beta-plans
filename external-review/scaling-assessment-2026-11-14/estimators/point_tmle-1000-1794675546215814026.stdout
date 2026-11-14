@@ -1,0 +1,1 @@
+{"case": "point_tmle", "n": 1000, "operation_s": 0.12066967800001294, "peak_rss_resource_mib": 197.61328125, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1}, "estimate_names": ["ate"]}

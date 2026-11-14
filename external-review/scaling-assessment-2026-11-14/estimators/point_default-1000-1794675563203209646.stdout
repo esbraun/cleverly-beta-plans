@@ -1,0 +1,1 @@
+{"case": "point_default", "n": 1000, "operation_s": 151.827471811, "peak_rss_resource_mib": 202.21875, "metadata": {"seed": 20261114, "p": 4, "learner": "unmodified default SuperLearner library", "folds": 10, "targets": 1, "threads": 1}, "estimate_names": ["ate"]}

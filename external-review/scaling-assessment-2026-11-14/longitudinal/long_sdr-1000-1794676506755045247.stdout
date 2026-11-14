@@ -1,0 +1,1 @@
+{"case": "long_sdr", "n": 1000, "operation_s": 0.13857678699991993, "peak_rss_resource_mib": 232.87109375, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 3, "threads": 1, "times": 2, "regimens": 2, "simultaneous": false}, "estimate_names": ["ey_regimen[always]", "ey_regimen[never]", "ate_regimen[never vs always]"]}

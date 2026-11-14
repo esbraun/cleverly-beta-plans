@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 35, in <module>
+    engine=cls(regimens,**kwargs)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 9077, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+        outcome_learner=GLM() if outcome_learner is None else outcome_learner,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 8892, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+    ...<23 lines>...
+        **refused,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5077, in __init__
+    self._validate_settings()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 8925, in _validate_settings
+    raise CapabilityError(refusal=baseline_cross_fit_refusal(type(self).__name__))
+cleverly.exceptions.CapabilityError: SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseline has a root-n result, in sample or cross-fitted, and cross-fitting does not remove the first-order bias of a plug-in or IPW estimate. Pass n_folds=1, or for a cross-fitted analysis fit LTMLE or SDR.

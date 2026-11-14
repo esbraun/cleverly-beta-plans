@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 48, in <module>
+    data=LongitudinalData.from_time_to_event(frame,time='time',event='event',treatment='A',baseline=['W1','W2'],grid=[1,2])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1620, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+    ...<41 lines>...
+        **refused,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 8092, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+    ...<30 lines>...
+        **refused,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5077, in __init__
+    self._validate_settings()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1672, in _validate_settings
+    raise CapabilityError.from_refusal(refusal)
+cleverly.exceptions.CapabilityError: SurvivalDRTMLE does not take the reduced-regression settings of point DRTMLE (reduction=, reduced_outcome_learner=, reduced_treatment_learner=, reduced_mechanism_residual_learner=, reduced_crossfit=, update_order=, evaluation=). Its regressions use the fixed kernel smoother of the drift correction.
