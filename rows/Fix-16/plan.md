@@ -1,6 +1,6 @@
 # Fix-16 plan: a known treatment mechanism beside observation weights
 
-Rev 2, 2026-11-14. cleverly-tmle base: main `80895cf` (after #648 sweep coverage and #649 plot
+Rev 2.1, 2026-11-14 (rev 2 plus section 12, which overrides earlier sections where they differ). cleverly-tmle base: main `80895cf` (after #648 sweep coverage and #649 plot
 result matrix); rev 1 cited `709e220`, and the cited lines are unchanged in the files this row
 touches unless noted. Thread "Fix weighted TMLE with known propensity". Review of rev 1:
 `plan-review.md` (amend then implement; 2 blockers, 9 majors, 7 minors, 1 nit). Every finding is
@@ -398,3 +398,70 @@ No dependency on other rows.
 | m6 truth uses Q_w and P_w(W) | 7 (here Q_w = Q0 because w does not read Y; the design test asserts both formulas agree on SW and differ on a Y-reading variant) |
 | m7 citation slips | 0, 4 (support row `AI.known_weighted` is AdaptiveIPTW's; `drtmle.py:1138` is the companion check) |
 | n1 name | 2.1 |
+
+## 12. Rev 2.1 amendments (review 2, `plan-review-2.md`: 2 blockers, 5 majors, 5 minors, 3 nits; all adopted)
+
+These override sections 2 to 7 where they differ.
+
+1. **Law SW (B1).** Halve every weight coefficient: w = exp(0.4 A + 0.5 A W1 + 0.15 W1), so
+   r(1 | W) = expit(0.4 + 0.5 W1); Kish ESS about 0.65 n; truth about 0.3304 against an unweighted
+   ATE of 0.2341; control bias about -0.032 (-1.0 SD at n = 1,000, -2.0 SD at 4,000), far outside the
+   0.25-SD margin. The design test measures each gated cell at the declared size (ESS, SE ratio,
+   kurtosis, SE spread) and sizes R from the measured values for a family pass probability >= 0.95
+   (guide "Sizing"), not from perfect calibration. The red-cell reading is the guide's ("Red cells"):
+   a finite-sample label only when the 99% SE-ratio interval contains 1 and coverage is consistent
+   with 0.95; anything else blocks the merge and goes to remediation. The control's explanation is the
+   paired difference of control and reporting cell on shared draws (m5; no new gate).
+2. **Longitudinal law (m4).** The design test writes the two-node law with coefficients, truth by a
+   longhand g-formula on P_w, ESS >= 0.5 n, and a measured SE ratio at n = 4,000 before declaration.
+3. **LTMLE odds tilts (B2).** `LTMLE._resolve_tilts` (`longitudinal/estimator.py:5061-5097`) turns a
+   tilt on a declared node into a known policy from g0. Under `"sample"` with weights the node is not
+   declared for this purpose: the existing `LTMLE_TILT_REFUSAL` fires (its alternative, IPSI, estimates
+   the tilt with its mechanism term). W10 case: an LTMLE `Incremental` on a `"sample"` node is refused.
+4. **`_known_factors` (B2)** (`longitudinal/estimator.py:1516-1527`) reads a per-node predicate
+   (declared and not a `"sample"` weighted node), so the support key qualifiers
+   (`_support.py:990-993`) and the summary note (`longitudinal/_summary.py:117, 166, 957-962,
+   1041-1044`) carry no known factor for a `"sample"` node. W10 checks the key and the summary.
+5. **Learners that ignore `sample_weight` (M1).** Under `"sample"` with weights, a
+   `treatment_learner` (or any `SuperLearner` member) whose `fit` takes no `sample_weight` is refused
+   before any learner, reusing `interventions/learned.py:574-605` (`_unweighted_member`);
+   alternative "pass a classifier whose fit takes sample_weight". In W11.
+6. **Tilted retention per plan (M2).** r̂_t is predicted at each plan's history design (as the
+   estimated path, `sequential.py:1649-1657`); r0_t is read at the observed row (the convention of the
+   shipped known treatment factor, 1430-1434); the factor is normalize over the two values of
+   r0 r̂. W10 adds a stochastic plan that reads non-followers, with a mutation that predicts r̂ at the
+   observed design and misses.
+7. **Other longitudinal sites (M3).**
+   - `longitudinal/gformula.py:1046-1093` (`declared_natural`): under `"sample"` the natural draw
+     uses normalize(g0 r̂) at the node (keeps the design, same estimator as the other paths); W10 g-formula
+     natural draw exact on the SMART law with the trainable classifier.
+   - `validation/_interpretation.py:350-359, 402-424` (longitudinal fingerprint): per-node predicate.
+   - `validation/_markov_placebo.py:393-430`: the re-declaration sets `law`; if the placebo treatment is
+     independent of (history, w) the value is `"target"` by the point argument, else it carries the
+     original `law`; the implementer verifies which and records it.
+   - `sensitivity/_simulated_confounding_longitudinal.py:768-771`: carries `law`.
+   - `_summary/_setup.py:271`: per-node predicate in the data summary wording.
+   One test each in W10 or W12.
+8. **Point corrections (M4).** `omitted_variable.py:3155-3162` keeps the raw test under both readings
+   (the design randomized in the sample under `"sample"` too, and a benchmark refit would still divide
+   by g0); its text says so; section 6 lists the benchmark as refused. `_summary/_setup.py:232` uses the
+   predicate (W7 checks the data summary wording). `simulated_confounding.py:2112`: under `"sample"`
+   the report says the declared design mechanism was carried with the tilt re-estimated.
+9. **Exemption and law semantics (m1).** The refusal fires when the weights are non-constant
+   (`np.ptp(w) > 0`; constant weights tilt nothing, so both readings coincide) and the declaration has
+   a finite value farther than 1e-12 from 0 and 1. The exemption is per declaration (point
+   declarations lie in (0, 1) and never qualify). `law=None` on data that is not refused reads as
+   `"target"`. A `law` recorded on unweighted data that later gains weights takes its route; W12 pins it.
+10. **Conditioning set (m2).** `treatment_covariates=` is already refused beside
+    `treatment_probabilities=` (`known_and_restricted`), so the tilt classifier always sees the full
+    adjustment set. No change; the docs say so.
+11. **Weights v (m3).** v = w / g0(A | W) is normalised to mean one within each training fold (keeps
+    the regularisation of the estimated branch for penalised learners); the diagnostics record the
+    Kish ESS of v; v = 0 off the risk set at longitudinal nodes. Section 2.2's "r̂ in (0, 1)" becomes
+    "r̂ in [0, 1] after the shipped clip (`_nuisance.py:2419`); a zero reaches `g_bounds` like any
+    estimated mechanism".
+12. **Test helper (n3).** W4 uses a new weighted cell-frequency classifier; the existing
+    `CellMeanClassifier` (`tests/unit/_known_mechanism_support.py:241-268`) ignores `sample_weight`
+    and must not be reused for the tilt.
+13. **Budget (n1).** Measured 0.14 s per fit at n = 16,000 on 4 workers; the point cells cost under
+    5 CPU-h at the sized R; the design test times them. `tmle.py:4863` follows 4787-4791 (n2).
