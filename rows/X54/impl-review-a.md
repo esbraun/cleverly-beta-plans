@@ -330,3 +330,104 @@ table's role list as in M-1.
 - Fit (2): B1 and m-4.
 - Fit (3): score passed, `corrections` passed, the omitted-variable rows refused with a reason,
   `evalue` completed, and all four plots ran.
+
+---
+
+## Confirmation (remediation 3f0dde5, af99c35, 29a1995)
+
+**Verdict: merge.** B1 and M-1 to M-3 are fixed correctly, and I found no new defect of blocker or
+major severity.
+
+I ran targeted tests only, on HEAD 29a1995:
+
+```
+$ pytest -q -n 4 tests/unit/test_constant_target_in_fold.py tests/unit/test_fractional_glm.py tests/unit/test_sweep_coverage.py tests/unit/*marginal*.py
+168 passed, 2718 warnings in 1119.64s
+$ pytest -q -n 4 tests/unit/test_capability_row_sweep.py tests/unit/test_plotting_result_matrix.py -k "constant_fold or constant_arm or constant_pair"
+36 passed in 11.45s
+$ pytest -q -n 4 tests/unit/test_documentation_prose.py tests/unit/test_documentation_links.py
+4715 passed in 11.43s
+```
+
+To check the mutation controls, I edited a worktree of HEAD and ran
+`tests/unit/test_constant_target_in_fold.py` against each edit:
+
+| mutation | result |
+| --- | --- |
+| M-2: drop `constant_folds=constant` from the per-arm leave-two-out call (`_nuisance.py`) | 1 failed, 21 passed |
+| M-1: disable the count-0 exemption (`if False:`) | 1 failed, 21 passed |
+| M-1: widen the exemption to `count <= 1` | 1 failed, 21 passed |
+| B1: `withheld = None` in `marginal_sensitivity_bounds` | 4 failed, 18 passed |
+
+### Each finding
+
+- **B1: fixed.**
+  - `marginal_sensitivity_bounds` now refuses with `inference_gap` and the status text whenever the
+    bounded estimate withholds its interval. For an unreported estimand, it refuses when an arm the
+    estimand reads holds one observed value.
+  - The assessment row and the call agree. The default estimand is refused through the row, and a
+    named estimand is answered by the call.
+  - A selecting C-TMLE keeps its exemption.
+  - Any withheld status now refuses, not only the constant cell. That is the correct direction.
+  - The one registered study that reads these bounds, `marginal_bound_limit_coverage`, cannot move.
+    It runs SH2 binary at n = 8,000 with prevalence near 0.33, and `properties.csv` shows 0 failed
+    replicates in every cell, so no ATE draw there withholds its interval.
+  - The refusal is documented in the `validation-methods.md` table.
+- **M-1: fixed.**
+  - The new rule sits at `tmle.py:3686`: `count == 0 and role == "outcome" and binomial`.
+  - It reaches only the outcome role. For the pooled outcome, a complement with no rows of a class
+    is still refused earlier by the training-support check. A complement with one row of a class is
+    still refused, which a test pins.
+  - The doc table and the role list now name the per-arm target.
+- **M-2: fixed.** `test_a_per_arm_pair_predicts_its_one_value` and its mutation control are in
+  place, and the mutation above fails the suite.
+- **M-3: fixed.**
+  - `KINDS` gains `per_arm+constant_fold`, `per_arm+constant_arm` and `drtmle+constant_pair`. Each
+    has a fit-time precondition assert and a row snapshot.
+  - `per_arm+constant_arm` leaves out the E-value and marginal-bounds rows, so both are expected to
+    refuse.
+  - `test_plotting_result_matrix.py` loops over `KINDS`, so the plot matrix covers the new kinds.
+- **Minors.**
+  - m-2 is covered by the new targeting-bound test, m-3 by the log-loss note, m-4 by the
+    `_constant_cell_cause` clause, and m-6 by the relinked preflight.
+  - n-1 and n-4 are handled: the section is renamed, the `dr-tmle/targeting.md` anchor is updated,
+    and the weighted-LMTP README is reworded.
+  - n-3 is handled by a comment on the guard.
+  - m-1 still stands: the progress.md record is not in the code diff, so it needs checking in the
+    plans repo.
+  - m-5 still belongs to Fix-13.
+
+### The merge
+
+`af99c35` merged cleanly:
+
+- `git show --remerge-diff af99c35` is empty.
+- No file was changed on both sides since `709e2207`.
+
+Main brought `tests/unit/test_sweep_coverage.py` (Fix-14), which passes with the new kinds in
+place.
+
+### The implementer's residual: Super Learner on a leave-two-out pair with one row of a class
+
+**Minor, not this PR.** It is unchanged from main and should become a follow-up item.
+
+In a foldwise DR-TMLE fit whose outcome learner is a package `SuperLearner`, a pair whose
+complement holds exactly one `Y = 0` row raises inside the learner. The error is the same on HEAD
+and on `709e2207`:
+
+```
+HEAD: 1 rows of Y=0 outside pair: ValueError cannot cross-fit: the rarer class has only 1 member(s), so no split into two folds exists
+MAIN: 1 rows of Y=0 outside pair: ValueError cannot cross-fit: the rarer class has only 1 member(s), so no split into two folds exists
+```
+
+Some context:
+
+- With no `Y = 0` row outside the pair, the fit runs on both branches (`ate` -0.003689). On main
+  the Super Learner itself handled the single class. On HEAD `ConstantFit` handles it.
+- So PR A turns no raise into a run and no run into a raise here, and Eric's gate (new fit
+  behaviour) does not apply.
+- The message gives the cause but no remedy.
+
+**Follow-up.** Extend `refuse_untrainable_leave_two_out` with the package Super Learner rule of two
+rows in each class held by the pair complement. It should name the pair and
+`reduced_crossfit="pooled"`.
