@@ -396,3 +396,60 @@ separately, at 2.5 s.
   ("No registered study... experimental"). It uses no em dashes and no paragraph runs over six
   sentences. "Registered study" is registry vocabulary.
 - The prose ledger test passes, and so do the link and roadmap-layout tests.
+
+## Re-check (commits 70ecdd83, fab7c122, 8d025733; plan rev 3.7 a4d61e6)
+
+I ran the targeted tests in the same environment: `test_hazard_time_varying_multinode.py`, the
+study design test, and the plot matrix restricted to the new family plus the new overlap test.
+231 passed in 37 s. I reran the probe scripts on the new head. `run6.py` reproduces every new
+`WITNESS_GAPS` entry exactly:
+- untargeted `outcome_correct`: level plan -4.186 (rule) and -0.514 (policy), held slot 1.493
+  (rule) and 1.951 (policy);
+- targeted: level plan 0.857 and held slot 1.325 (policy), policy prefix 1.143, observed slot
+  3.497;
+- `both_correct`: held slot 2.193.
+
+Positivity is unchanged: $g \in [0.198, 0.786]$, cumulative mechanism 0.01356, smallest follower
+mass 0.072.
+
+- **Finding 1 (must-fix): resolved.**
+  - The policy at $k \ge 2$ is $0.05 + 0.3[L_k=+1] + 0.6A_{k-1}$ (`law.POLICY_LATER`, read by
+    both the runner and the law).
+  - The untargeted rule and policy arms on the `outcome_correct` draws are declared positive
+    cells. They are filled from `records.untargeted` and listed in `PROPERTY_CELLS`, so the cell
+    test covers them.
+  - `test_the_untargeted_positive_limits_are_the_truth` pins their exact limit to the truth.
+  - `test_each_component_is_discriminated` and `test_the_declared_shortfall_is_discriminated`
+    read discrimination probabilities at spreads up to 1.5. `continuation_wrong` (0.80 SE) is the
+    one declared shortfall.
+  - The wrong reason for the rule's shortfall is gone from the design test, the properties
+    docstring, `regenerate.py` and the evidence page.
+- **Finding 2: resolved.**
+  - `SMOKE_CELLS` covers every fit kind the run makes: the five configurations, `crossfit`,
+    n = 1,000 and 8,000, both untargeted passes and both iterated-mean fits.
+  - `COST_SECONDS` has one entry per cell, with `mechanism_correct` at 2.5 s.
+  - The study module has a `__main__` entry, and `smoke.json` is committed (cleared; the largest
+    ratio is `mechanism_correct` at 2.33/2.5 s).
+  - `test_the_committed_smoke_cleared` reads the record and fails if it is missing.
+  - Plan rev 3.7 re-declares the cost (+1,600 fit-seconds).
+- **Finding 3: resolved.** X70 is back in the roadmap ("(b2) shipped, its study declared"), and
+  the delivered row is removed.
+- **Finding 4: resolved.**
+  - `survival.md` now says "moves people to another treatment level" and confines the tilt case
+    to supplied treatment probabilities, so "the default model fits that plan" is true. The
+    registry wording is gone.
+  - On the evidence page the limitation row says "below their floor".
+  - The rule is written $d_k(W, \bar L_k)$.
+- **Finding 5: resolved.** `test_a_static_arm_of_a_multinode_hazard_fit_draws_its_overlap` draws
+  `overlap(result, regimen="a1")`.
+- **Nit, unequal level counts: resolved.** The mutation must raise `IndexError` from
+  `held_cells`.
+
+Still open, two nits. Neither blocks the pilot:
+- The restored X70 roadmap section keeps the stale sentence "H2 names
+  `survival_model="iterated_mean"` ... as the working alternative" (`docs/roadmap.md:856`). H2
+  no longer exists, so drop it or reword it at registration.
+- `smoke_cleared` defaults a missing `largest_node_score` to 0.0. A hazard run always carries
+  the score, so this is harmless today.
+
+**Verdict: ready for pilot.**
