@@ -1,6 +1,7 @@
 # X106 part B comparison plan: targeting-curve half samples in bounded batches
 
-Rev 2, 2026-11-14 (cloud thread "Batch targeting curves to cut memory"). Rev 2 adopts every
+Rev 3, 2026-11-14 (cloud thread "Batch targeting curves to cut memory"). Rev 3 records what the
+implementation and its review changed, before the acceptance runs were read (section 9). Rev 2 adopts every
 finding of the [design review](design-review.md) (B1 REVISE, B2 REVISE; findings 1 to 16, cited
 as DR*n* where each change lands). Follows
 [`rows/X106/plan.md`](../plan.md) rev 3 (plans #649) section 2 and part B (3.2), and the
@@ -367,3 +368,35 @@ Owner: this thread (X106 part B), which implements, writes the acceptance packet
 change is confined to `targeting_curves.py`, the facades' keyword and `utils/memory.py`'s helper;
 reverting the PR restores the baseline exactly. No fallback option is added, because B1 is
 bitwise. After merge, P100 runs once on main to confirm the effect (procedure, "After merge").
+
+## 9. Rev 3: changes from implementation and its review
+
+Recorded after implementation and the implementation review, and before any acceptance result
+was read (the pilot had set the counts only).
+
+1. **Baseline.** Main moved to `1e6b8c8d` (#679, balance-over-time refusal coding, no file on
+   this path), so the branch was rebased and the baseline is `1e6b8c8d`; candidate `755a13e6`.
+2. **No `assess()` route (DR9 corrected).** `EffectCurveResult` has no assessment battery:
+   `CurveDiagnostics` has the operation methods and `capabilities` only, and
+   `fit.assess(arguments={"targeting_curve": ...})` raises `KeyError: unknown assessment
+   operation(s)` (implementation review). The capability row is a listing. Section 1's and
+   section 7's `assess()` entries are void, and witness 6 covers the two facades,
+   `targeting_fit` and `control_values`.
+3. **Tests** live in `tests/unit/test_targeting_curve_memory.py` (a new file, so parallel PRs do
+   not touch `test_targeting_curves.py`), with every witness of section 5, plus a pin of the key
+   stream (`_keys` equals `Generator.random`, review finding 4) and a spy on the facades'
+   preflight dimensions (clusters, `compare=`, split rows; review finding 5).
+4. **Factors.** k = 2 holds for the shipped and `ranks="fixed"` routes (measured
+   predicted/peak 1.02 to 1.98 over a sweep of 960 fixtures on NumPy 2.4.6 and 2.5.4). The general
+   route (`cut="fixed"`, `tie_rule="at_or_above"`), which only the mutation controls reach, costs
+   less per draw in large blocks than in a block of one, and reaches 1.90 at the default block;
+   it gets its own declared factor `GENERAL_DRAW_BYTES_FACTOR = 2.5` rather than a lower
+   coefficient that would under-predict a block of one.
+5. **Split-route preflight.** The score is unknown before the refit, so the facade bounds the
+   tie count by the evaluation rows; its refusal says so and states a factor of 6 (2 x 3), since
+   a score with few ties can cost about a third of that bound (review finding 3). The kernel's
+   own check, with the real tie count, runs again after the refit.
+6. **Order of checks.** The external facade's preflight runs after its capability refusals
+   (repeats, settings) and before the ATE fit, so a refused configuration still gets its
+   `CapabilityError` first (review finding 2).
+7. **Stage memory metric** read as `VmHWM` after `clear_refs`, as rev 2 declared.
