@@ -307,3 +307,38 @@ resolution. After B1 it should report the scope-refit and `R_a` outcome instead.
 
 Required before opening: B1, by Option A, or Option B with the split stated in the body. Also
 M1-M4 and m1-m6. The rest can ride along.
+
+## Remediation (Option A)
+
+Branch `claude/fix3-pr3`, from `b04e7d83`. Commits: `ce4d16c6` (B1, M1), `e22b9a71` (m5, M3,
+m7, n3), `340e84d1` (M2, m1-m4, m9, n2), `9627d0c1` (m6, m8, n1), `a4a8a15c` (the screen
+rewritten under the new disposition rule: 134 studies `refits`, 13 `neutral`, 2 `current`; the 11 studies M1 named moved from `neutral` to `refits`). Runner brief: `runner-brief-refit-audit.md` (local Study queue machine, commit `a4a8a15c`).
+
+| finding | outcome |
+| --- | --- |
+| B1 | **Built; the run is the runner's.** `tests/studies/evidence/asymmetric_refit.py`: the scope stage captures each target study's keys and committed seeds without a fit (`band_rerun.capture` for properties, `fit_primary` swapped for a recorder for the primary loop), refits replicate 0 of every property cell and primary scenario, and logs every interval or test the package forms (`ParameterEstimate._wald_interval`, `_plugin_wald_test`, and `skew_widened_ci` for the model-mean and curve paths) with scale, df, acceleration, MOVER arms and correlation, shipped and normal limits. Rows are matched to logged estimates by estimate and SE (`own` when the study forms its own interval), and estimate and SE are replayed against the committed row at 1e-9 (`ok` / `mismatch` / `absent`). The `refits` stage refits replicates 0-19 of each group taking `mover` or `skew_t` that the screen does not recompute exactly. The screen (`asymmetric_audit.side_bounds`, `bound_flips`) turns each side's shipped/normal half-width ratio into a range (0.01 and 0.99 quantiles, spread inflated by c = 1.5, always containing 1) and re-judges every committed verdict at the four corners (narrow/wide on each side) with the study's own rule; a flip makes the study `moved` (listed for a targeted rerun), none makes it `neutral`, missing or mismatched records keep it `refits`. A remaining group whose committed interval is not the normal one is `unbounded` (moved). `test_no_study_awaits_its_refits` fails while any study reads `refits`: it fails now, by design, until the runner commits `tests/canonical/asymmetric-refit/`. Smoke (4 cores): scope 10-13 s wall per study; R_a 24, 300 and 580 CPU-s for `canonical-stratified-msm-identity`, `canonical-stratified-tmle`, `canonical-tmle`; every row replayed; all three read `neutral` from their records. Expected: scope 2-5 CPU-hours, R_a about 25 (10-60). |
+| M1 | Fixed. Unpaired differences leave the widening screen, and `_disposition` keeps a study with one at `refits` until its records settle it (both directions judged by the bound). Tests: the committed screen has no neutral study with an unpaired difference and no settled scope; a synthetic narrowing side flips the coverage floor at the narrow corner and not at the widening corners. |
+| M2 | Fixed. `inference.md` band section: the band contains a member's own `ci` exactly when `c` reaches its pointwise critical value on each side; table rows for identity/log members, `skew_t` members (`c >= t + |a|K`), `mover` members (both half-widths), and logit bands; the effect curve sentence. `effect_curves.py` module docstring updated. |
+| M3 | Fixed in `test_asymmetric_default.py`: working-model means (level 0 equals `msm[(intercept)].ci`; each level equals a hand-built `skew_widened_ci` of `phi' IC` with |a| > 0.005 and asymmetric half-widths); effect-curve rows the same; mutation controls (no widening, `-a`, gate off) rejected on both paths; a binary curve keeps symmetric half-widths. |
+| M4 | Not run here, as instructed (separate run on the final head). Targeted checks below. |
+| m1 | Fixed: 2.3 and 11.2 at the source (`small_sample_laws.py:12-13`) and in `inference.md`, both evidence pages, `descriptions.py`, `roadmap.md` and `fix3_postrun/run.py`; the sixth-moment sentences reworded ("a very heavy right tail makes the curve's sample skewness noisy at this stratum size"). No committed artifact changes. `small_sample_laws.py` is recorded in two manifests' Python module hashes, which no test gates, and `provenance-revisions.md`'s gated table reads only `reference_sha256` (a row for a Python module would fail its stale-row check), so the docstring-only edit is declared in the commit message, not the ledger. |
+| m2 | Fixed: "on a curve whose sample skewness is zero", with the C3 widening. |
+| m3 | Fixed: "and r can be large when the covariates strongly predict the outcome". |
+| m4 | Fixed: a paragraph on what the evidence covers per target (containment everywhere; tail clause on stratified TMLE means and stratum effects plus one identity-MSM coefficient; K is the studentized-mean polynomial; IPTW, ATMLE, g-formula, SNMM and effect-curve rows carry containment only). |
+| m5 | Fixed: `_skew_reference` returns `None` when `_range_scale()` applies, so scale, interval and test agree. Test plus a source-mutation control. |
+| m6 | Fixed: the golden p-value is recomputed by inverting `skew_widened_ci` at the golden psi/SE (all five sit at the 1e-15 floor, the pinned number) with `p >= golden normal p`, and pinned where informative: at the golden normal lower limit the fit's test equals the inversion of the golden numbers (rel 1e-8) and is at least 0.05. |
+| m7 | Documented in the `WaldTest` docstring and `inference.md` (cap about 8.03; read the p-value far from the null). |
+| m8 | Fixed: all four replicates refitted from their seeds. |
+| m9 | Fixed: survival risk differences added to the identity list; IPTW/ATMLE sentence qualified "for a binary outcome". |
+| n1 | Fixed: `WIDER_THAN_WIDTH` declares the two in-sample SNMM fixtures (narrowest 85); any other table past 78 fails. |
+| n2 | Fixed: the evidence page says the binding kind was added after the run and why. |
+| n3 | Fixed: comment at the clip. |
+| n4 | `pr3-body.md` now describes the audit and carries a placeholder for its outcome, to fill from the runner's report. |
+
+Checks (4 workers, BLAS threads 1): targeted unit files (asymmetric intervals/default/audit/design,
+small-sample scale and design, rule-widened, support label, summary contract, shared OAT replay,
+zipper, outcome-adaptive per arm, contrast conveniences, fix3 postrun reading, study provenance,
+documentation links): 8,569 passed; `test_method_evidence` / prose / framework subset: 168 passed;
+`test_asymmetric_audit.py`: all pass except `test_no_study_awaits_its_refits` (134 studies await
+the runner). `ruff format`, `ruff check .`, `mypy src` clean; `sphinx-build -W --keep-going`
+clean; `python -m tests.prose` ledger unchanged.

@@ -47,12 +47,17 @@ light-side tail clause needed a new composed kind, `affine+affine+se/<f>`, in
 | unpaired differences (381 groups, 55 studies) | no arms recorded, so not recomputable | need plan 9.8 refits |
 | continuous targets | no committed row holds the df or acceleration, so a widening screen at factors 1.02 to 1.25 over a superset that includes binary outcomes | 24 studies neutral; 123 read `refits` (smallest moving factor: 10 at 1.02, 7 at 1.05, 21 at 1.10, 85 at 1.25) |
 
-No study is moved by MOVER, so nothing is regenerated in this PR. The `refits` rows are not
-moved verdicts: the skew-widened interval only widens, a factor of 1.25 is far above its size at
-these sample sizes, and many flagged groups are binary-outcome rows that keep their interval.
-Settling them needs plan 9.8's `R_a` refits (the smallest df and the 99% quantile of `|a| K`
-over 20 refits per estimand). No refit driver exists yet; that is a follow-up, stated in the
-project notes.
+No study is moved by the exact MOVER recomputation. The other 134 studies (123 with a widening
+flip, and every study with an unpaired difference, since MOVER can narrow a side and no widening
+bounds it) are settled by the plan 9.8 refit audit (`tests/studies/evidence/asymmetric_refit.py`):
+a scope refit of replicate 0 of every property cell and primary scenario names which groups take
+MOVER or the skew-widened t at head, with a replay check of each estimate and standard error
+against its committed row, and 20 refits of each such group bound each side's half-width in both
+directions; each committed verdict is re-judged at the four corners of that bound by the study's
+own rule. `test_no_study_awaits_its_refits` fails while any study reads `refits`.
+
+**Refit audit outcome:** <to fill from the runner's report: scope totals and replay, scale
+counts, dispositions (neutral / moved), and the targeted reruns listed for any moved study>.
 
 **Main's new studies.** Main's v0.2.5 screened and audited the DR-TMLE fold-wise studies for
 the logit interval; this branch merges it. The asymmetric screen covers them too
