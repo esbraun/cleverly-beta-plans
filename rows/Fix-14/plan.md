@@ -1,5 +1,11 @@
 # Fix-14 plan: assessment and plot coverage of every estimator
 
+Rev 1.1, 2026-11-14 (scope: Eric 05:34Z, "focus on the process changes"; the coordinator's
+division 05:34Z). This row ships the process and the coverage test only. It does not add sweep
+kinds or plot fixtures: today's gaps are seeded as pinned `UNSWEPT` exemptions owned by the
+refutation thread's row (sweep kinds) and Fix-13 (plot matrix). Item A3 below is superseded by
+that seeding, and the coverage test gains a fifth axis, result families in Fix-13's plot matrix.
+
 Rev 1, 2026-11-14. cleverly-tmle base `709e2207`. Eric 2026-11-14 05:22Z (via the coordinator):
 "we also should add standing instructions these items are checked when adding new estimators".
 Sibling rows: Fix-13 (plots thread, plans #617) audits plots and adds
