@@ -1,0 +1,3 @@
+{"law": "S", "n": 128000, "draw": 0, "B_v3": 235, "v3|cpoly": 0.0019, "v3|slfp": 0.00191, "B_equal": 101, "equal|cpoly": 0.01031, "B_v3w2": 173, "v3w2|cpoly": 0.00199, "B_v3f40": 217, "v3f40|cpoly": 0.00191}
+{"law": "S", "n": 128000, "draw": 1, "B_v3": 238, "v3|cpoly": 0.00193, "v3|slfp": 0.00193, "B_equal": 101, "equal|cpoly": 0.01155, "B_v3w2": 176, "v3w2|cpoly": 0.0023, "B_v3f40": 216, "v3f40|cpoly": 0.00201}
+{"law": "S", "n": 128000, "draw": 2, "B_v3": 237, "v3|cpoly": 0.00269, "v3|slfp": 0.00271, "B_equal": 101, "equal|cpoly": 0.01123, "B_v3w2": 174, "v3w2|cpoly": 0.00274, "B_v3f40": 218, "v3f40|cpoly": 0.00272}

@@ -458,6 +458,97 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X100 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 66 | X100 Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | plan rev 2 (`rows/X100/plan.md`, review `plan-review.md`: amend then implement, all findings adopted); balance over time split to X103 | cloud thread "Review plots for new estimators" | PR 1 merged (cleverly-tmle #655); PR 2 (continuous-time survival overlap, weights, learners) reviewed, in remediation; PR 3 (`curve` and the `plots.ipynb` figures) after X6 PR C |
+
+- 2026-11-14 05:5x: Fix-13 (plot crashes and misleading refusals) and X100 (plots for survival, adaptive and longitudinal fits) opened and claimed by cloud thread "Review plots for new estimators" (oeq4qj) from Eric's 05:22Z ask to review plots against merged and in-flight rows; ranked list posted in the thread.
+- 2026-11-14 06:3x: X103 reserved (cloud oeq4qj): covariate balance over time for longitudinal and continuous-time fits, split from X100 at its plan review; roadmap item in X100 PR 1; Jackson (2016) first-hand read first. Fix-13 merged as cleverly-tmle #649 (80895cf8, merged by Eric); follow-up #650.
+
+### Fix-15 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 68 | Fix-15 Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | claimed; evidence `rows/Fix-15/coverage-review.md` | cloud thread "Review refutation and sensitivity coverage" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-15 assessment rows and bounds that disagree with the fit | `marginal_sensitivity_bounds` builds its limits on a normal quantile and ignores the fit's t reference, so on a 12-cluster fit (t, 10 df) the Γ = 1 limits are ±1.24 beside the fit's ±1.41; with no estimand it bounds the ATE of an ATT, ATC or risk-ratio fit, past the deferral gate of the other operations; the `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` read available and the call refuses. The capability sweep lacks many fit kinds | each call agrees with its row, the fit's reference distribution and its estimand, with witnesses, and the sweep covers the kinds Fix-14's `UNSWEPT` names | none; X54 lowers the cluster floors this reads |
+
+### Fix-16 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 70 | Fix-16 Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w|A,W]/E[w|W], so a misspecified outcome model leaves bias that does not shrink with n (X11 PR 2 review probe: +0.006 at n = 20,000, SE 0.0053). Covariate-only weights are unaffected. Audit LTMLE, SDR and DR-TMLE with known mechanisms and weights | claimed | cloud thread "Fix weighted TMLE with known propensity" | exact-law witness, plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1d | Fix-16 weighted TMLE with a known treatment mechanism | a known `treatment_probabilities=` beside observation weights that depend on treatment or outcome: the clever covariate is built from the design mechanism, not the weighted target's, so double robustness is lost (bias +0.006 at n = 20,000, SE 0.0053, X11 PR 2 review) | the clever covariate targets the weighted estimand's mechanism, or the composition is refused with its reason; exact-law witness and a registered study if the fix moves results; the same audit over LTMLE, SDR and DR-TMLE | none; X11 docs point at the fix |
+
+### X77 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 64 | X77 Censored data for continuous-treatment modified policies | plan rev 3 (`rows/X77/plan.md`); design review `rows/X77/design-review.md` (queue after fixes; all fixed); declared at cleverly-tmle f860021c | cloud thread "Add censoring to continuous-treatment policy fits" | declared run on a cloud runner (`rows/X77/runner-brief.md`), then read and register |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 9 | 3 | X77 censoring for continuous-treatment policies | |
+
+- 2026-11-14 07:0x: X77 declared at cleverly-tmle f860021c (n = 2,400, calibration R = 10,800); runner brief filed; row renamed to continuous-treatment policies (Eric 05:17Z).
+- 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
+
+### X35 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 10 | 3 | X35 efficient known-score ATT and ATC | |
+
+- 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
+
+### Fix-14 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 67 | Fix-14 Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | templates merged (plans #618, #620); coverage test cleverly-tmle #648; plan rev 2 (`rows/Fix-14/plan.md`, reviews). Stays open until the plot-matrix axis follow-up merges after Fix-13 | cloud thread "Make plots and refuters a new-estimator check" | merge #648; then the plot axis PR after Fix-13 |
+
+- 2026-11-14 05:4x: Fix-14 opened and claimed by cloud thread "Make plots and refuters a new-estimator check" (1i60xq), Eric 05:22Z via the coordinator: plot and assessment support as a standing check for new estimators. Plot coverage uses the Fix-13 result matrix.
+- 2026-11-14 07:3x: Fix-14 done: coverage test cleverly-tmle #648, docs #651; templates plans #618, #620, #621. Plot coverage comes from Fix-13's matrix (#649), which plots every sweep kind.
+
+### Fix-13 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 65 | Fix-13 Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | first PR cleverly-tmle #649 is on main (80895cf8); follow-up #650 (g-computation refusals) in CI; plot result matrix `tests/unit/test_plotting_result_matrix.py` on main | cloud thread "Review plots for new estimators" | merge #650, then `close-row Fix-13` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 2 | Fix-13 plot crashes and misleading refusals | plots that raise AttributeError or refuse with a false reason on shipped result types (survival, adaptive, cross-fitted longitudinal). No wrong number is drawn | each plot draws the fit or refuses it with a true reason, with a test per result type | none |
+
+### Fix-5 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | implemented and reviewed on cleverly-tmle `claude/project-thread-rjlmr8`; study `mtp-policy-variance` declared at a1c62db0 after design review; A/B replay of the default path equal on 131 of 132 studies (the other nondeterministic on main, routed) | cloud thread "Fix heavy inverse-weight intervals" | queue item 58, then register and PR |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 58 | Fix-5 / `mtp-policy-variance` (PRIORITY: fix study) | `claude/project-thread-rjlmr8` @ `a1c62db0` | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python tests/canonical/mtp_policy_variance/regenerate.py --output "$HOME/study-runs/mtp-policy-variance-<UTC stamp>" --jobs 16`, after the smoke of `rows/Fix-5/runner-brief.md` | 57 CPU-h measured, 72 with margin; about 4.5 h wall at 16 jobs; stop at 9 h | module docstring of `tests/studies/canonical_mtp_policy_variance.py` (red-cell reading) | `queued`; runs before row 55 (fix studies first) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 5 | Fix-5 heavy inverse weights | `X40-sdr-heavy-ratios`, `mtp-pricing-calibration` (support rows `G39.ltmle.tau5`, `G39.sdr.tau5` read experimental) | the owner's acceptance | none. The X4 finite-sample fix (#617) found a study-design cause, not an SDR correction |
+
+- 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
+- 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
+- 2026-11-13 17:2x: Fix-5 study `mtp-policy-variance` declared at cleverly-tmle a1c62db0 (design review rows/Fix-5/design-review.md, fixes applied); queue item 58 filed ahead of row 55 (fix first); about 72 CPU-h with margin.
+
 ### Fix-6 (closed 2026-11-13)
 
 | order | row | status | owner | next step |
