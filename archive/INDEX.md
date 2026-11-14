@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-14 | Fix-5 | heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | #645 | d2cd5cb |
 | 2026-11-13 | Fix-6 | DR-TMLE one-correct bias on the pooled construction | #643 | 6fb0865 |
 | 2026-11-13 | Fix-12 | Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | #642 | 41dd50d |
 | 2026-11-13 | Fix-11 | Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | 639 | 6706e31 |
