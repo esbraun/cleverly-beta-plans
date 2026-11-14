@@ -238,3 +238,57 @@ def rev2_sh_sizing():
         b = variance_ratio_sim(8, 0.5, R, kurt_psi=1.0, one_sided=True, sims=1000)[0]
         ni = {q: round(paired_noninferiority(0.0, q, R), 3) for q in (0.06, 0.10)}
         print(f"  R={R}: var-ratio pass kurt_se=0.5 {b:.3f}, kurt_se=2 {a:.3f}; non-inferiority {ni}")
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3 additions (plan review 2: N2, N3, m4).  Run: python -c "import sizing; sizing.rev3()"
+# ---------------------------------------------------------------------------------------------
+
+
+def shown_lower_pass(cov, shown, floor=0.92):
+    """P(exact 99% CP lower end of shown-only coverage >= floor) over `shown` shown fits (N3)."""
+    k = np.arange(shown + 1)
+    return float(stats.binom.pmf(k, shown, cov)[cp_lower(k, shown) >= floor].sum())
+
+
+def predictive_g1(pilot_covered, pilot_n, R, floor=0.90, draws=4000, seed=3):
+    """G1 pass probability integrated over a Jeffreys beta posterior of the all-draw rate (m4)."""
+    rng = np.random.default_rng(seed)
+    p = rng.beta(pilot_covered + 0.5, pilot_n - pilot_covered + 0.5, draws)
+    k = np.arange(R + 1)
+    ok = cp_lower(k, R) >= floor
+    return float(np.mean([stats.binom.pmf(k, R, q)[ok].sum() for q in p[:400]]))
+
+
+def rev3():
+    print("N2: paired non-inferiority of (B) or (C) to (A), R=2000, margin -0.02 and -0.025")
+    for margin in (-0.02, -0.025):
+        for q in (0.01, 0.02, 0.04, 0.06):
+            cell = paired_noninferiority(0.0, q, 2000, margin=margin)
+            print(f"  margin={margin} discordant={q}: cell {cell:.4f}; family of 36 "
+                  f"{family_pass([cell] * 36):.3f}; of 44 {family_pass([cell] * 44):.3f}")
+        cell = paired_noninferiority(-0.005, 0.04, 2000, margin=margin)
+        print(f"  margin={margin} diff=-0.005 discordant=0.04: cell {cell:.4f}; family of 36 {family_pass([cell] * 36):.3f}")
+    print("N2 contrast: absolute G1 at R=2000, all-draw 0.93, family of 36:", round(family_pass([g1_pass(0.93, 2000)] * 36), 3))
+    print("N3: S-h shown-only coverage 99% lower end >= 0.92, R=4000 shown fits")
+    print("  ", {c: round(shown_lower_pass(c, 4000), 4) for c in (0.93, 0.935, 0.94, 0.945, 0.95)})
+    print("m4: predictive vs plug-in G1 per cell, pilot 400 draws, R=4000")
+    for kc in (370, 372, 376):
+        pl = g1_pass(kc / 400, 4000)
+        pr = predictive_g1(kc, 400, 4000)
+        pr6 = predictive_g1(kc, 400, 6000)
+        print(f"  pilot {kc}/400 ({kc/400:.3f}): plug-in {pl:.4f}, predictive R=4000 {pr:.4f}, R=6000 {pr6:.4f};"
+              f" predictive family of 38 at R=4000 {pr**38:.3f}, R=6000 {pr6**38:.3f}")
+
+
+def rev3_two_level():
+    """N2 declared rule: pooled paired difference lower end > -0.01 and every cell > -0.03."""
+    print("N2 two-level rule, R=2000 per cell")
+    for q in (0.02, 0.04, 0.06, 0.08):
+        cell = paired_noninferiority(0.0, q, 2000, margin=-0.03)
+        pooled = paired_noninferiority(0.0, q, 2000 * 36, margin=-0.01)
+        print(f"  discordant={q}: cell(-0.03) {cell:.4f}, family of 36 {family_pass([cell]*36):.3f}, of 44 {family_pass([cell]*44):.3f}; pooled(-0.01, 36 cells) {pooled:.4f}")
+    for d in (-0.005, -0.01, -0.02):
+        cell = paired_noninferiority(d, 0.04, 2000, margin=-0.03)
+        pooled = paired_noninferiority(d, 0.04, 2000 * 36, margin=-0.01)
+        print(f"  true diff {d}, discordant 0.04: cell {cell:.4f} family36 {family_pass([cell]*36):.3f}; pooled {pooled:.4f}")
