@@ -256,3 +256,82 @@ raises is dropped. It also says that PR A's separation changes "are not shown to
 bootstrap rows unchanged". PR A's "moves no registered study" claim therefore needs a check:
 does any committed long-horizon run record dropped bootstrap replicates from this learner? If
 so, those studies are stale.
+
+## Redeclaration review (`27cd70c3`, after the first declared run `91cb39ae` / `cbbd634c`)
+
+Verdict: run.
+
+Severity counts: 0 blocker, 0 major, 2 minor, 1 nit. Tests run with `-n 2`:
+`test_boundary_node_study_design.py`, `test_python_phase_failures.py`,
+`test_econml_dynamic_dml_runner.py`, `test_zepid_runner_failures.py`, `test_study_provenance.py`
+and `test_red_cell_ledger.py`, 317 passed. The first-run figures below come from the committed
+`property-replicates.parquet` (paired by replicate, firing draws only).
+
+| cell, `always` | firing draws | plug-in | `oracle_node` | supplemented | oracle gained / lost | exact 99% lower end |
+| --- | --- | --- | --- | --- | --- | --- |
+| `interior_n200` (control) | 1,958 | 0.845 | 0.999 | 1.000 | 303 / 0 | 0.134 |
+| `interior_n100` | 2,758 | 0.897 | 0.998 | 1.000 | 277 / 0 | 0.086 |
+| `interior_n400` | 1,007 | 0.705 | 1.000 | 1.000 | 297 / 0 | 0.258 |
+| cross-fitted | 2,005 | 0.837 | 1.000 | 1.000 | 327 / 0 | 0.142 |
+| `clustered_j40` | 958 | 0.654 | 0.976 | 1.000 | 308 / 0 | 0.283 |
+| `held_n200` (law B) | 2,056 | 0.945 | 0.951 | 0.964 | 13 / 0 | 0.003 |
+| `zero_n200` (true hazard 0) | 4,000 | 0.942 | 0.953 | 1.000 | 45 / 0 | 0.007 |
+
+**Is (ii') a valid attribution test? Yes, with clause (i).**
+- It is not passed trivially. The `oracle_node` interval contains the plug-in interval, so
+  "lost" is 0 by construction (as `oracle_gain_lower` states). But the clause needs the gain to
+  reach 0.05. That gain is the share of firing draws that the true omitted node variance alone
+  rescues. Where the node term is unneeded, the gain stays near 0 and the clause fails: law B
+  0.003, the zero cell 0.007, and the design test's `oracle_gain_lower(13, 0, 2056) < 0.05`
+  (`test_boundary_node_study_design.py:145`) together with its mutation control (`:217`).
+- The oracle reads the law's true hazards and the fit's coefficients, not the bound, so (ii') is
+  a property of the law and the plug-in. Clause (i), 304 gains against 0 losses in the first run,
+  attributes the change to the supplement. Together they say that the node's true variance
+  matters where the node is flagged, and that the supplement supplies it.
+- It reads no non-firing draw, which removes the defect the post-run reading found: clause (ii)
+  contrasted two rare-event shortfalls.
+
+**Is the 0.05 margin principled? Yes, fixed before the rerun and not near the observed value.**
+The margin is the gap between nominal coverage and the study's floor (0.95 against 0.90). On the
+first run the control cell reads 0.134, so the margin was not set to just clear an observed value.
+On a fresh pilot draw it has power 1.00.
+
+**Can the first run inform the redeclaration? Yes.** Under `guide/studies.md` "Red cells", a red
+cell that comes from a design bug that makes the cell measure the wrong thing may be fixed and
+rerun under a fresh declaration that records what changed and why. The post-run diagnosis is that
+bug (`postrun-b.md` section 3), not a finite-sample red. Two things keep this from being gaming:
+- No margin moves, no cell is dropped, and the arms were already published.
+- The rerun uses fresh `SEED`/`RESAMPLING_SEED` (20264751/20264752) and the new stream labels
+  `property_sample_rev33` and `firing_se_ratio_rev33`, so (ii') is read on draws that did not
+  inform its design. `FIRST_DECLARED_RUN` and the README record the first run, and its artifacts
+  stay in history at `cbbd634c`.
+
+**Does the shared `invalid_rows` change move another registered study? No.**
+- The relaxation applies only to a row whose numeric `withheld == 1` and whose `std_error` is NaN.
+  A zero or infinite SE still fails.
+- The only other rows with a `withheld` column are `small_sample_wald`'s, and its values are
+  string triggers (`"constant_cell"` or `""`). `pd.to_numeric(errors="coerce")` reads them as NaN,
+  never 1.
+- `invalid_rows` runs only as the fit-time row check and in runner-parity tests. No committed
+  verdict is recomputed through it, and the runner-parity tests pass. Downstream, the family
+  restates `mean_std_error` and `se_ratio` over the rows that show an SE, and the firing SE ratio
+  filters non-finite values (tested at `:907-916`).
+
+**Minor and nit findings:**
+- **r-m1.** (ii') does not ask whether the plug-in falls short of nominal; it asks whether the
+  oracle term moves coverage. The conditional `oracle_node` coverage on firing draws is about
+  0.999, so a plug-in at 0.94 would still pass. The post-run reading suggested comparing against
+  the nominal level. Remediation, with no change to the gate: publish the exact 99% upper end of
+  the plug-in's firing coverage against 0.95 as a reading on the control row (first run: 0.845,
+  far below), so the attribution states both facts.
+- **r-m2.** `guide/studies.md` says to rerun at most the affected cell, but this rerun repeats all
+  8 cells and the primary. That is defensible: the harness runs one declaration per manifest, the
+  cost is about 0.15 CPU-h, and fresh draws can only add reds to cells that passed. The declaration
+  should say so in one sentence, and the registration should cite the first run's passing cells as
+  history, not evidence.
+- **r-n1.** The `invalid_rows` docstring still calls its rules "the rules of the reference harness's
+  `study_invalid` (RM39a2)", which now differ for withheld rows. Reference rows never carry
+  `withheld`, so parity holds; the docstring could say so.
+
+The relaunch trap does not apply: the first run's artifacts are committed, not untracked, so the
+tree stays clean for the run guard. The record is still not in `registered()`.

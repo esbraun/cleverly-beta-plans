@@ -11,14 +11,14 @@ rerun the study to change a result. Report every result, green or red, to the ro
 ## Checkout
 
 - Repo `esbraun/cleverly-tmle`, branch `claude/x54-part-b`, declaration commit
-  `91cb39ae0469937a54aef7cf9cd8031faccb349d`. Check out that commit on the branch (HEAD must equal
+  `6c94eeab0365f207c565dde5cb9d23d440fc5039`. Check out that commit on the branch (HEAD must equal
   the pushed upstream). Build a venv: `uv venv --python 3.13 && uv pip install -e ".[dev]"`, and
   check that `cleverly.__file__` points into the checkout.
 - `git status -s` must be empty before the run.
 
 ## Environment and command
 
-The first run (03e75140) stopped on an IRLS error and wrote nothing; it is superseded. Run `nproc --all` and use its value for `--jobs`. From the repo root:
+Earlier runs are superseded: 03e75140 stopped on an IRLS error; 91cb39ae ran (artifacts cbbd634c) and was redeclared after its control clause compared the wrong groups. This run overwrites those artifacts. Run `nproc --all` and use its value for `--jobs`. From the repo root:
 
 ```text
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
@@ -50,7 +50,7 @@ the turn mid-run. Check the exit status line, not only the tail.
 
 After a clean exit, commit exactly the files the run wrote into the tree (artifacts under
 `tests/canonical/boundary_node_ltmle/` and any generated pages it rewrites), with the message
-`X54: run boundary-node-ltmle (declared run)` and the trailers the session gives you, and push to
+`X54: run boundary-node-ltmle (declared rerun, rev 3.3)` and the trailers the session gives you, and push to
 `claude/x54-part-b`. If `git push` fails server-side ("commit_refs"), use the GitHub `push_files`
 tool. Do not open a PR.
 
