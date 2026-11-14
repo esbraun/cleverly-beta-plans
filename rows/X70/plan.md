@@ -1,9 +1,28 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.3 (4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334; sections 2.5, 3.4 and 4.4 cite branch `x70-part-c` b68143d (its tip 7c81ba6 adds study commits only). Planner: thread "Add hazard
+Rev 3.4 (part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-13. Code cited at cleverly-tmle `main` 9246a334; sections 2.5, 3.4 and 4.4 cite branch `x70-part-c` b68143d (its tip 7c81ba6 adds study commits only). Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 811-830); refusals H1, H2, H5, H7, H11 in
 `docs/technical-reference/scope-and-refusals.md` lines 591-620.
+
+## Rev 3.4 note (part (a) study design review)
+
+Recorded 2026-11-13. The design review of `hazard-multinode` (`design-review-a.md`, with
+re-review: run pilots) changed the part (a) study row of section 5 in four ways:
+- **Four-node law.** The five-node variant becomes four nodes with the same coefficients. With
+  five nodes, prefix cells with no events were expected in about 16 fits of one calibration
+  pilot, and every regimen that reads such a cell reports no interval. At four nodes the expected
+  count is 2.2e-9 per draw at n = 2,000. A draw that does hold a cell is a recorded lost
+  replicate, and a study-wide design test keeps the expected losses inside each cell's allowance.
+- **Targeting.** The regimen fits use `targeting="iterative"`. A reported, ungated
+  `one_step_walk` family (200 draws) covers the one-step walk. That walk is correct but takes 30
+  to 160 s per fit when an enumerated policy shares paths with other regimens, against 0.6 s with
+  static arms alone. The roadmap records this, and the gated claim names `iterative` only.
+- **Witness.** The gated robustness witness on the four-node contrast is a node-only hazard
+  learner, at +2.20 SE.
+- **Ladder.** The smallest ladder rung is n = 1,600.
+
+The pilot is about 12 CPU-hours and the study about 20.
 
 ## Rev 3.3 note ((b1) implementation review)
 

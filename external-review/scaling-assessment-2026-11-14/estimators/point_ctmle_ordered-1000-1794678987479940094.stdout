@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "point_ctmle_ordered"}
+{"case": "point_ctmle_ordered", "n": 1000, "operation_s": 0.6762663710001107, "peak_rss_resource_mib": 199.109375, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1, "ctmle_strategy": "ordered", "targeting": {"mean": {"n_iter": 1, "n_solver_calls": 1, "converged": true, "failure": null, "trace": [4.53791450074898e-13, 4.537915590928174e-13]}}}, "estimate_names": ["ate"]}

@@ -10,6 +10,11 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-14 | X100 | Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | #655, #663, #674 | cbd0204 |
+| 2026-11-14 | Fix-15 | Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | #656, #666, #668 | aa7fd40 |
+| 2026-11-14 | Fix-16 | Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w | #662 | 2bae095 |
+| 2026-11-14 | X77 | Censored data for continuous-treatment modified policies | #667 | 55e7503 |
+| 2026-11-14 | X35 | Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | #653 | 8477ef7 |
 | 2026-11-14 | Fix-14 | Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | #648, #651 | b3eedab |
 | 2026-11-14 | Fix-13 | Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | #649, #650 | 4094e40 |
 | 2026-11-14 | Fix-5 | heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | #645 | d2cd5cb |

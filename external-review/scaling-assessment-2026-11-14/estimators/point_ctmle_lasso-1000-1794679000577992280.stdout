@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "point_ctmle_lasso"}
+{"case": "point_ctmle_lasso", "n": 1000, "operation_s": 0.2718188110002302, "peak_rss_resource_mib": 197.953125, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 1, "threads": 1, "ctmle_strategy": "lasso", "mechanism_path": "built-in L1 logistic path, penalties [0.1, 0.01]", "targeting": {"mean": {"n_iter": 1, "n_solver_calls": 1, "converged": true, "failure": null, "trace": [4.513764263083679e-17, 4.55769384228644e-17]}}}, "estimate_names": ["ate"]}

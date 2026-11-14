@@ -1,0 +1,35 @@
+"""Assemble the longitudinal handoff from recorded observations, never invent missing runs."""
+import json
+from pathlib import Path
+root=Path(__file__).resolve().parent
+rows=[json.loads(line) for line in (root/'results.jsonl').read_text().splitlines()]
+latest={(r['case'],r['n']):r for r in rows}
+cases={'long_tmle':'LTMLE','long_sdr':'SDR','long_ipsi':'IPSI','long_gcomp':'SequentialGComputation','long_ipw':'SequentialIPW','long_gformula':'ParametricGFormula','long_snmm':'StructuralNestedMean','survival_ctmle':'SurvivalCTMLE','survival_drtmle':'SurvivalDRTMLE','dose':'DoseResponseTMLE, growing bins','dose_fixed':'DoseResponseTMLE, fixed 10 bins','hazard':'LTMLE hazard route','learned':'LTMLE learned policy','msm':'LTMLE regimen MSM','mtp':'LTMLE continuous MTP, fixed 10 bins'}
+def value(case,n):
+    row=latest.get((case,n))
+    if row is None:return 'projected budget stop' if case=='survival_ctmle' and n>100000 else 'not measured'
+    if row['status']=='completed':return f"{row['operation']['operation_s']:.3f} s / {row['peak_rss_polled_mib']:.0f} MiB"
+    if 'quadrature nodes need' in row.get('stderr_tail',''):return 'allocation refusal before fit'
+    return row['status']
+lines=['# Longitudinal, structural and dose-response findings','',
+'All ten assigned estimator classes have a valid small public-call smoke. Seven core estimators and five further estimator/route configurations completed the 100k/300k/1m ladder. The table reports operation wall time and peak whole-process RSS. Source commit is `619ce112172e11698c4774d752b4f627cad3ffda`; all source and registered evidence are unchanged.','',
+'| Public estimator / route | 100k subjects | 300k subjects | 1m subjects |','| --- | --- | --- | --- |']
+for case,label in cases.items():lines.append(f'| {label} | {value(case,100000)} | {value(case,300000)} | {value(case,1000000)} |')
+lines.extend(['',
+'The full configuration and retained harness corrections are in [README.md](README.md); every raw attempt is in [results.jsonl](results.jsonl), with stdout/stderr alongside it. [measurements.md](measurements.md) also includes process startup time and small smokes. These are single exploratory observations, not replicated latency estimates or inferential calibration evidence.','',
+'These timings use explicit GLM/logistic/linear learners, short two-node histories and two plans, with three outer folds except the mandatory in-sample parametric baselines. Simultaneous inference is disabled on the longitudinal/structural engines. DoseResponseTMLE retains its default 10,000 multiplier draws and quadrature resolution; its fixed-10-bin pilot is a different nuisance configuration. Full default longitudinal nuisance libraries were inspected, not benchmarked at large N. No result here establishes the speed of every learner or of unmodified defaults.','',
+'SurvivalCTMLE completed 100k in 92.235 seconds at 2169.97 MiB. The 300k/1m entries are unmeasured budget stops: a linear projection of the excess over a 240 MiB startup baseline gives roughly 6030/19540 MiB, beyond the 5120 MiB ceiling; linear time also exceeds 120 seconds. Candidate paths and allocation lifetimes can change, so these are budget projections rather than measured failures.','',
+'DoseResponseTMLE with growing bins refuses this three-dose curve before nuisance fitting. Its coarse-plus-refined rules have 1704/2448/3600 nodes at 100k/300k/1m; the existing guard estimates 8.9/38.3/187.8 GiB against a 4 GiB limit. Refusal is successful protection, not a completed fit or an observed out-of-memory event. The separate fixed-bin pilot preserves dose points, bandwidth and quadrature resolution, but changes the fitted density. Its 1m call also refused (240 nodes, estimated 12.5 GiB); its 300k diagnostic rung was not run. The primary growing-bin class is covered separately at every ladder size.','',
+'The largest exact engineering priorities are quadrature tiling/integration for dose response and bounded trial-state retention in SurvivalCTMLE. The latter stores rejected trial `_Position` objects with row-sized hazard state/input arrays, mechanism-product caches, and whole accepted paths. Preserve all candidate scores, tie order, restarts and selection folds while changing retention. The growing-bin continuous MTP route also needs sparse or matrix-free pooled hazard designs: source allocation analysis reaches about 150–152 GiB at 1m for dense non-index designs with 2–4 covariates. The fixed-10-bin MTP timing does not test that growing default.','',
+'For fixed small histories and targets, the measured core engines need no special algorithm change to reach one million rows in this environment. Compact result retention, reused history designs and streamed GFormula derivative-copy moments can reduce working memory as targets, time points or draws grow. Per-component recommendations and precise source locations, including aliases, are in [source-audit.md](source-audit.md).','',
+'Existing NumPy/SciPy/BLAS and sklearn kernels already perform most numeric work in compiled code. Prefer streaming, sparse compatible designs and existing factorization routines before bespoke C++/Rust. Custom native fusion is a candidate for the drift smoother\'s repeated row scans or allocation-heavy score assembly only after profiling; it cannot fix retained dense designs of size N times bins squared. No native speedup was measured. Streaming removes storage pressure but still evaluates every quadrature node, so it does not establish acceptable default-dose runtime with complex learners.','',
+'Fixed-bin MTP took 4.100/14.765/65.961 seconds at 100k/300k/1m. This grows faster than a simple linear timing forecast across the observed range; solver iteration and cache behavior were not profiled. The source shape remains linear in N when bins and histories are fixed. Do not infer a fitted complexity exponent or future latency from these single runs.','',
+'Source bytecode writes stay disabled. A 15-second faulthandler import trace caught `importlib.source_to_code` during eager summary imports; a small SurvivalDRTMLE fit took 0.451 seconds while its whole process took 26.347 seconds. Retained 10/30-second startup timeouts do not imply slow fitting. Future cached or lazy-import startup can differ.',''])
+dimension=[]
+for case in ['hazard','hazard_t4','hazard_t8']:
+    row=latest.get((case,1000))
+    if row and row['status']=='completed':
+        op=row['operation'];m=op['metadata'];dimension.append(f"| {m['times']} | {m['targets']} | {m['expanded_person_time_rows']} | {op['operation_s']:.3f} | {row['peak_rss_polled_mib']:.1f} |")
+if dimension:
+    lines.extend(['## Small time-grid dimension probe','','At 1000 subjects, the hazard route reports every horizon; the target count and expanded person-time size change with the grid. These are separate analyses, not speedups for the same target.','','| Grid times | Targets | Expanded person-time rows | Operation seconds | RSS MiB |','| ---: | ---: | ---: | ---: | ---: |',*dimension,''])
+(root/'findings.md').write_text('\n'.join(lines))
