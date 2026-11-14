@@ -205,3 +205,41 @@ comment.
   `python -m tests.prose` runs clean against the ledger. The status table, scope-and-refusals row,
   architecture invariant, hard-stop F31 rows and roadmap X54 (i) row match the code: risk zero
   takes `out_of_range_plugin`, the reach list, the band rule, and "declared, has not run".
+
+## Confirmation (re-declaration at `ef75e87b`)
+
+Verdict: merge after study.
+
+Severity counts: 0 blocker, 0 major, 1 minor open (m4), 1 minor new. Targeted tests pass:
+the boundary-node, design, fractional-GLM, red-cell, provenance and prose files (395 passed), and
+the plot matrix, event-free node and sweep files filtered to boundary, node, matrix or coverage
+(258 passed).
+
+- **M1 fixed.** Re-run of `boot.py`: the bootstrap of a supplemented estimate is
+  `diagnostic=True, boundary_node=True` and is starred in `summary()` with the note "every
+  resample of rows keeps the flagged node's one value". The flagged rows are gone from the
+  bootstrap sup-t band (t = 2 rows absent), which now agrees with the multiplier band and
+  `BOUNDARY_NODE_BAND_NOTE`. `bootstrap_note` is corrected. A mutation test and a
+  `time_to_event_boundary_node_bootstrap` plot family were added.
+- **M2 fixed.** `_competing_full` holds the all-cause hazard at 1 at node 2. The shown, interior
+  `cif_regimen[treated, c1 @ t=2]` carries a node term with `terms` counted from the panel (1 when
+  the causes split, 2 when cause 1 is also empty). Mutations "full dropped" and "one term" fail
+  (`test_boundary_node_variance.py:329-410`).
+- **M3 fixed.** `_clever_witness` reads the coefficient from the estimator itself: n times the
+  central difference of psi in a unit's weight, with cell-mean learners, differenced between an
+  event unit and a survivor of one cell. It checks that against `obs_weights * hazard_clever` (to
+  1e-6) and the curve (to 1e-10). The censoring inverse makes the coefficient exceed 1, and the
+  mutations "half" and "no censoring inverse" fail (`:819-925`). The witness covers the last node
+  of a horizon (survival factor 1). Intermediate nodes still rest on the bound argument plus the
+  existing bound test, which is acceptable.
+- **m1 fixed.** `ltmle_boundary_node_iterated` (clustered, iterated mean) is in KINDS, and the
+  iterated and bootstrap families are in the plot matrix. **m2 fixed:** weighted witnesses, with
+  a wrong-weight mutation. **m3 closed:** refute keeps the reported SE, and the reason is now in
+  the docs. **m5 fixed:** structural reasons for collaborative and learned-rule. **m6 fixed:**
+  `_Recorded` is gone. **m7 fixed:** the wording. **n1 fixed:** the comment order in
+  `_inference_status.py`.
+- **m4 open (minor).** The off-event identity still compares against a monkeypatched build.
+  Pin two fixtures to values from the pre-PR commit before merge.
+- **New minor.** `QuasiBinomialGLM.numerical_separation` is reviewed in design confirmation B1:
+  it changes behaviour only where the learner raised. The design review's PR A observation
+  (long-horizon bootstrap rows) also applies here.

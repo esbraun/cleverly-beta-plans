@@ -198,3 +198,61 @@ the plan text to the code.
   and follows from the -ln f identity, and the 600 firing gate and the 0.92 zero floor come from
   the law and from rev 2. `BELOW_ALL_DRAW_G1` in the design test pins a published reading and is
   not a gate.
+
+## Confirmation (re-declaration at `ef75e87b`)
+
+Verdict: run.
+
+Severity counts: 0 blocker, 0 major, 2 minor (new), 0 nit. Every earlier finding is fixed or
+closed.
+
+Recomputed from the 2,000-draw pilot (`/tmp/claude-0/x54-review-b/confirm.py`, predictive: the
+pilot rates are drawn from their Beta posteriors). The targeted tests pass:
+`test_boundary_node_variance.py`, `test_boundary_node_study_design.py`, `test_fractional_glm.py`,
+`test_red_cell_ledger.py`, `test_study_provenance.py` and `test_documentation_prose.py`, 395
+passed.
+
+- **B1 fixed.** `QuasiBinomialGLM(numerical_separation=True)` acts only in the `for ... else`
+  branch after `max_iter`, where the learner used to raise. Both outcomes of that branch keep the
+  same last iterate, so a fit that converged, or that already kept its last iterate, is
+  bit-identical (`tests/studies/fractional_glm.py:194-228`). Only this study opts in. The pilot
+  now loses 6/2,000 draws at n = 100 and 3/2,000 cross-fitted draws, all "no unit followed".
+  G2 under the worst-case accounting, with k drawn from Beta(lost+1, 2,000-lost+1): every one of
+  the 24 rows passes 300 of 300 simulations. The largest |standardized bias| is 0.088. The
+  family product is about 1.0, and the design test's product over all 47 clauses is 0.993.
+- **B2 fixed.**
+  - `never` G1 at R = 1,000: pilot coverage 0.940 (1,880/2,000), predictive pass 0.945. The 0.65
+    figure was a 400-draw artifact.
+  - The SE ratios are 1.288 for `always` and 1.187 for the contrast. Both are declared red before
+    the run, in code: `PRIMARY_RED_READINGS` (`tests/studies/boundary_node_ltmle.py:84-91`), owner
+    `X54-supplement-width`. That owner is a row of the roadmap's Red-cell owners table, and the
+    design test asserts it is listed in `owner_ids()` (`test_boundary_node_study_design.py:382-383`).
+  - The route is allowed. The record is `reporting`, and `red_cells.findings` accepts a red row
+    with a listed owner under `reporting`. `CLAIMS` entries can be added only once the rows are
+    red, so adding them at registration is the required order, as `F1-power-design` did. Margins
+    stay (0.80, 1.20), and no band was widened.
+- **M1 fixed.** Clause (ii) has predictive power 0.991 (plug-in coverage 830/1,002 on firing
+  draws against 898/998). Clause (i) has power 1.00.
+- **m1 fixed.** Firing-subset SE ratio, `rare_event_limit`, and quiet draws that exclude draws
+  supplemented at another node. **m2 fixed:** the wording. **n1:** the plan text is still to be
+  updated by the row thread. **m3 open:** run the smoke before the brief.
+
+New minors:
+
+- **c-m1.** The owner claims the whole truth row, so a coverage or bias failure on
+  `risk[always]` or the contrast would be red under the same owner. The declaration calls such a
+  failure a defect suspect (`regenerate.py:72-74`), but no code separates the legs.
+  Remediation, at registration: assert that each owned row reads `bias_equivalent` and
+  `coverage_valid` True in `performance-tests.csv`, which already has per-leg columns. Better,
+  add that assertion now to the design test's registration path.
+- **c-m2.** The `never` primary coverage leg, pass probability 0.945, is read as a defect suspect
+  if red. The same shortfall in the property family's quiet draws is read as F31's rare-event
+  limit. That is about a 5% chance of a defect-suspect reading for a known regime. Remediation:
+  route a red `never` primary G1 like `rare_event_limit` (F31), declared before the run.
+
+Observation for PR A, not PR B: the new `fractional_glm.py` docstring says that the long-horizon
+studies refit this learner inside a bootstrap with `n_bootstrap=199`, where a replicate that
+raises is dropped. It also says that PR A's separation changes "are not shown to leave those
+bootstrap rows unchanged". PR A's "moves no registered study" claim therefore needs a check:
+does any committed long-horizon run record dropped bootstrap replicates from this learner? If
+so, those studies are stale.
