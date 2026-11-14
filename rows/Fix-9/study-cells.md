@@ -25,8 +25,8 @@ Checkpoints: under the declared run's scratch `checkpoints/` (or `DIR` of a clou
 | interval_calibration | classifier_dr_G | 2000 | 400 | 54.15 | 6.0 | declared run |
 | interval_calibration | classifier_dr_T | 2000 | 400 | 61.09 | 6.8 | declared run |
 | interval_calibration | classifier_dr_G_both_wrong | 2000 | 400 | 79.90 | 8.9 | declared run |
-| interval_calibration | longitudinal_LTMLE | 2000 | 3200 | 121.33 | 107.8 | `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_LTMLE --replicates 0:1067`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_LTMLE --replicates 1067:2133`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_LTMLE --replicates 2133:3200` |
-| interval_calibration | longitudinal_SDR | 2000 | 3200 | 244.49 | 217.3 | `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_SDR --replicates 0:640`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_SDR --replicates 640:1280`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_SDR --replicates 1280:1920`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_SDR --replicates 1920:2560`; `python -m tests.studies.mtp_density_tails_properties --jobs 4 --parts DIR --streams longitudinal_SDR --replicates 2560:3200` |
+| interval_calibration | longitudinal_LTMLE | 2000 | 3200 | 121.33 | 107.8 | declared parts P5, P6 (see the parts table) |
+| interval_calibration | longitudinal_SDR | 2000 | 3200 | 244.49 | 217.3 | declared parts P8 to P11 (see the parts table) |
 | ic_gap | G_n_2000 | 2000 | 80 | 0.13 | 0.0 | declared run |
 | ic_gap | G_n_20000 | 20000 | 30 | 2.25 | 0.0 | declared run |
 | ic_gap | T_n_2000 | 2000 | 80 | 0.07 | 0.0 | declared run |

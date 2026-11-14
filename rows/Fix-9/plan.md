@@ -84,7 +84,7 @@ Every other pilot waits for the grid fix, and the booster-family labels also for
 | 9 (minor) | line 1637: the shift on B and U is 1, not 1.2 | adopted | 5.1 |
 | 10 (minor) | the B and U truths sit about 2 MC SEs from quadrature; S's SD is 6.6% high | adopted. Quadrature truths and S's SD 2.376; the test asserts quadrature to 1e-5 | 1.2, 5.1 |
 | 11 (minor) | the DR control numbers are stale | adopted. As built: z +1.96 and +1.82, coverage 0.467 and 0.550; pre-fix z -1.60, coverage 0.620; the pre-fix test uses 100 draws | 5.1 |
-| 12 (minor) | nothing checks the noise control's power | adopted. `TestThePilot` reads each pilot's SD against 2.07 x `SD(D0)/sqrt(n)` | 5.1 |
+| 12 (minor) | nothing checks the noise control's power | adopted. `TestThePilot` reads each pilot's SD against the control-count bound (1.85 x `SD(D0)/sqrt(n)` at 1,000 control draws; design review 2 tightens it to the 0.99-power bound, about 1.5) | 5.1 |
 | 13 (minor) | the signature control does not use the booster's breaches | adopted. It fits the booster and asserts its draws breach | 5.1 |
 | 14 (minor) | the stacked pilots are slow, not hung | adopted. 1.8, 1.7, 7 and 14 CPU-h for G, T, C and S (24.5), 4 jobs, the library unchanged | 5.1 |
 | 15 (minor) | a red `GT__pooled` row has no route | adopted. Defect suspect, diagnosed on each warning draw's doses, under finding 4's route | 5.1 |
@@ -1775,7 +1775,7 @@ positive draw.
 The verdict reads the SE-ratio clause only (`property_verdicts.py:1284-1287`, `SE_CONTROL_SIDES`),
 so each control must fail that clause; rev 3.4's "fails both clauses" was wrong. The controls cost
 1,000 x (0.12 + 53.09 + 121.33) s, 48.5 CPU-h at the smoke's times. The noise control is detected
-only while the arm's empirical SD is below about 2.07 x `SD(D0)/sqrt(n)` (design review, finding 12),
+only while the arm's empirical SD is below the 0.99-power bound, about 1.5 x `SD(D0)/sqrt(n)` at 1,000 control draws (design review, finding 12),
 so `TestThePilot` reads each pilot's empirical SD against that bound for G, `G_classifier` and
 `LTMLE`.
 
@@ -1859,7 +1859,7 @@ Reported cells, each with its declared reading:
   They are misspecified, and Table 2 shows the refined grid can raise their error.
 - **Laws B and U with learned hazards** (boosting and pooled logistic, 20 draws at 2,000), read
   with the declared support and with it ignored. Declared reading: with the support, the median
-  ratio error is below the shipped route's and no more than 10% above the support-ignored reading's,
+  ratio error is below the pre-fix reading's and no more than 10% above the support-ignored reading's,
   and boosting's tail reading applies, with the signature routing above (B is at risk); without it,
   the error is reported. This is the measured case
   for telling users to declare a covariate-dependent support (6).

@@ -1,0 +1,3 @@
+{"label": "calibration_classifier_G", "reading": "classifier", "estimate": 0.8127533118929477, "std_error": 0.04880129786511568, "covered": 1, "ratio_error": 0.02438221061211878}
+{"label": "classifier_T_n2000", "reading": "with_steps", "estimate": null, "std_error": null, "covered": null, "ratio_error": 0.07051893878665937}
+{"label": "classifier_T_n2000", "reading": "without_steps", "estimate": null, "std_error": null, "covered": null, "ratio_error": 0.08926629541260918}
