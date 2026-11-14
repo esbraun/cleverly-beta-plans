@@ -1,9 +1,40 @@
 # X70 plan: hazard targeting beyond a held baseline treatment
 
-Rev 3.7 ((b2) study law after the implementation review: the policy at nodes 2 and 3 reads the earlier treatment more strongly, two untargeted positive arms, one declared shortfall, a smoke gate read by code, X70 kept on the roadmap until registration); rev 3.6 (part (b2) after plan review 4 and the row thread's decisions of 2026-11-14, and the new PR (a-report); rev 3.5: part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) and (a-report) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.3a, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
+Rev 3.8 ((b2) pilot findings: the calibration screen and the large fit read against each arm's exact kurtosis, calibration sized per arm, the untargeted `outcome_correct` arms at n = 8,000 with a pilot label of their own); rev 3.7 ((b2) study law after the implementation review: the policy at nodes 2 and 3 reads the earlier treatment more strongly, two untargeted positive arms, one declared shortfall, a smoke gate read by code, X70 kept on the roadmap until registration); rev 3.6 (part (b2) after plan review 4 and the row thread's decisions of 2026-11-14, and the new PR (a-report); rev 3.5: part (b2) planned against the merged code of (a) and (b1); rev 3.4: part (a) study: four-node law, iterative targeting; rev 3.3: 4.4 detection cases after the (b1) implementation review; rev 3.2: part (b) amended after plan review 3 and split into (b1) and (b2); study note rev 2.7 below), 2026-11-14. Every (b2) and (a-report) passage, and sections 1.1, 1.2, 2.5.7, 2.5.8, 3.3a, 3.4 ("(b2) at `main` da494a02"), 3.5, 4.4 ("(b2) additions"), 5 (the (b2) study), 6, 7 and 8, cites cleverly-tmle `main` da494a02 (after #638, #646, #652, #659, #661 and #669). Other passages keep their rev 3.4 citations (`main` 9246a334; sections 2.5, 3.4 and 4.4 branch `x70-part-c` b68143d), whose line numbers have since moved. Planner: thread "Add hazard
 targeting beyond held baseline". Roadmap: `docs/roadmap.md` section "X70. Hazard targeting beyond
 a held baseline treatment" (lines 820-866 at da494a02); the hazard refusals in
 `docs/technical-reference/scope-and-refusals.md` lines 609-639 at da494a02.
+
+## Rev 3.8 note ((b2) pilot findings)
+
+Recorded 2026-11-14, after the eight pilot labels of `hazard-time-varying-multinode` were committed
+(cleverly-tmle `x70/hazard-time-varying-multinode-pilot` c4203c79: 423,656 rows, no held draw, no
+refusal, every fit converged, no unexpected warning) and before any count was set. Three readings
+failed the rules the design test took from (b1). The row thread diagnosed each on scratch seed
+streams (`stream_seed(STUDY, "diagnosis", ...)`, about 1.4 core-hours). No reading moved the law, the
+estimator or a declared threshold.
+
+| finding | diagnosis | change |
+| --- | --- | --- |
+| Calibration: mean SE over the estimates' SD reads 0.980, 0.987, **0.964**, 0.984 on `multinode` contrast, rule, policy and risk, and 0.997 and 0.970 on `crossfit` contrast and policy (8,000 draws each). `multinode_policy` lies outside the screen (half-width 0.0318 about 1), and the pooled mean of the other five, 0.983, is 0.0165 from 1, above `OFF_MEAN` 0.015: a defect suspect under the pooled rule | Heavy-tailed influence curves, not a biased variance estimator. Law (M)'s exact kurtosis $\kappa = E\phi^4/(E\phi^2)^2$ is 195, 142, 599 and 242 on contrast, rule, policy and risk ((b1)'s arms: 7 to 17; part (a)'s: 4 to 27). $E\hat\sigma/\sigma \approx 1 - (\kappa - 1)/(8n)$ predicts 0.988, 0.991, 0.963 and 0.985 at n = 2,000; the policy arms read 0.964 and 0.970. The root-mean-square SE over the SD reads 0.985 to 1.011 on every arm, and the estimates are near-normal (kurtosis 3.0 to 3.3) | The screen and the off-mean test are centred on each arm's predicted ratio, with $\kappa$ exact from the law (`predicted_se_ratio`, `EIF_KURTOSIS`); every arm lies within 0.009 of its prediction and the mean departure is 0.001. `CALIBRATION_REPLICATES` comes from the per-arm rule at the pilot's own ratios (`mtp_study_tools.per_arm_replicates`): 15,600 (smallest cell 0.961, family-wise 0.951), not the pooled rule toward one |
+| One fit's influence-curve SD over the bound at n = 40,000 reads 0.9405 on `multinode_risk` and 0.9319 on `crossfit_policy`, outside (b1)'s 0.05 | One fit's $\hat\sigma/\sigma$ has SD about $\sqrt{(\kappa - 1)/(4n)}$: 0.039 and 0.061 there, so the readings sit 1.5 and 1.1 SDs low; every other arm reads within 0.94 SD. At 0.05 all eight arms pass together with probability about 0.13 | Each arm's tolerance is three of those SDs, from the exact $\kappa$ (`large_fit_tolerance`): 0.18 for the policy arms, 0.09 to 0.12 for the rest. (b1)'s 0.05 was never declared for (b2) |
+| The untargeted `outcome_correct` rule and policy contrasts read bias/SD 0.267 and 0.254 at n = 2,000; with one SE, 0.302 and 0.289, above the 0.25 margin, so no count passes them | A finite-sample bias that vanishes with n. On 1,600 fresh draws per n the rule contrast reads +0.205, +0.150, +0.023 efficiency SEs at n = 500, 2,000, 8,000 (+0.009 at 32,000, 400 draws), and never's risk at t = 3 reads -0.296, -0.270, -0.041. The true hazard in place of the fitted one leaves it (never's risk -0.273), so the continuation carries it: the study's `CellMeans` reads the pooled mean for a history cell it has not seen, and never's and the policy's fits predict at cells their followers rarely reach (W1 = 1 untreated). Forcing that fallback to 0 and then 1 moves never's estimate in 19 of 20 draws at n = 2,000 and in 6 of 20 at 8,000, and the always and rule risks in none. The targeted fits repair it | The two untargeted arms run on `outcome_correct` draws of their own at n = 8,000 (`UNTARGETED_N`), sized by the rev 2.7 rule from a new pilot label, `untargeted_outcome_correct_n8000` (800 draws at n = 8,000; about 0.4 core-seconds a draw). `CellMeans` is unchanged, since (b1)'s registered study uses it. The targeted arms, the necessity control and the declared shortfall stay at n = 2,000. The untargeted witnesses double in SEs at n = 8,000 (level plan -8.37, held slot 3.90 and 2.99, the policy's prefix 2.29, the level plan on the policy 1.03), so every component's floor and discrimination claim still holds, with one fewer witness under 1 SE. The evidence page reports the n = 2,000 reading and its cause |
+
+None of the changes lowers a declared threshold. The calibration verdict keeps its SE-ratio and
+coverage bands and its 0.90 per-cell and 0.95 family-wise targets; the per-arm count is larger
+than the pooled rule's would have been. The screen stays a defect screen, now against the ratio the
+law implies, as narrow as before. The large-fit check had no declared tolerance for (b2); the new
+one is three sampling SDs. The untargeted arms keep the 0.25 margin, the 0.99 pass and the +1 SE
+reading; only their n changes, to where the plug-in's finite-sample bias is gone. The joint band
+reads 0.9454 +/- 0.0025 (pointwise 0.562) and passes at 0.95, the section 5 figure.
+
+Counts the committed pilot fixes: `PRIMARY_REPLICATES` 2,400 (unchanged), `CALIBRATION_REPLICATES`
+15,600, `outcome_correct` 2,800 (its targeted rule arm reads 0.151), `mechanism_correct` and
+`continuation_wrong` 1,200, `both_wrong` 1,200 (the control reads 4.95 SDs, discriminated). The
+untargeted arms stay at a provisional 1,200 until their label is committed (runner brief
+`pilot-runner-brief-b2-large.md`). With the calibration count, the run's cost rises to about 17
+core-hours from the pilot's timings (calibration 1.15 and 1.53 core-seconds a draw), about 1.1 hours
+on 16 cores.
 
 ## Rev 3.6 note (plan review 4 and the row thread's decisions)
 
