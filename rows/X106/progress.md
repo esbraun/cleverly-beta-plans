@@ -15,3 +15,4 @@ One dated entry per step, newest last.
 - 2026-11-14: part B: implemented (cleverly-tmle branch `claude/project-thread-a6443y`), implementation review READY after fixes, comparisons done (`B/acceptance.md`: B1 and B2 READY; 100k peak 12x lower, 1m feasible at 1.7 GiB); PR opens after release #673.
 - 2026-11-14: part A comparison plan rev 2.3, design reviews 1-2, implementation review, acceptance review; A1/A2/A3a READY, A4 READY after rev 2.3 (own PR).
 - 2026-11-14: part B merged as cleverly-tmle #682; P100 rerun once on main e973c0a7 is byte-identical to the acceptance runs at a 370 MiB peak (`B/acceptance.md`). Part B done.
+- 2026-11-14 21:47Z: part A merged as cleverly-tmle #684 (A1, A2, A3a, X106 roadmap item) and #685 (A4); post-merge check on main bitwise, timings match acceptance (`A/acceptance.md`). Part A done.

@@ -43,7 +43,9 @@ Verdict per component: A1 READY; A2 READY (simplification, no speed claim at the
   rev 2.3 at the declared 1m cell with a fresh pilot and fresh pairs: passes, READY on that
   evidence. The part A PR carries A1, A2, A3a; A4 is its own PR.
 Rollback / follow-up owner: each component is one function; revert that function alone.
-  Post-merge check: rerun A1 100k and A3a 1m once on main (this thread).
+  Post-merge check (done 2026-11-14, main after #684/#685, `drive_main.py`, `postmerge.log`, 3 pairs
+  each, all isolation_ok and bitwise): A1 100k estimate 3.24 s to 0.26 s; A3a 1m nuisance_models
+  2.76 s to 1.61 s. Consistent with acceptance.
 ```
 
 ## Results
