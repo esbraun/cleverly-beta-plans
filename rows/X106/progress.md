@@ -12,3 +12,4 @@ One dated entry per step, newest last.
   `rows/X106/I/`, after three Opus-medium design reviews (REVISE, REVISE, REVISE then READY at rev
   5); implementation starts on cleverly-tmle `claude/project-thread-ld3koj`, PR after release #673.
 - 2026-11-14: C1 implemented (cleverly-tmle claude/project-thread-acmynv e2640ec8; implementation review merge-after-fixes, all fixed); acceptance packet READY (rows/X106/C1/acceptance.md). PR waits for release #673.
+- 2026-11-14: part B: implemented (cleverly-tmle branch `claude/project-thread-a6443y`), implementation review READY after fixes, comparisons done (`B/acceptance.md`: B1 and B2 READY; 100k peak 12x lower, 1m feasible at 1.7 GiB); PR opens after release #673.

@@ -1,0 +1,57 @@
+non-completed records: []
+64 runs exited 0 of 64
+acc100k-peak: pairs=7 geo-mean baseline/candidate=12.2078 95% CI [11.9706, 12.4496] limit lower >= 2
+acc100k-wall: pairs=7 geo-mean candidate/baseline=0.5770 95% CI [0.5622, 0.5922] limit upper <= 1.15
+acc10k-wall: pairs=7 geo-mean candidate/baseline=0.7789 95% CI [0.7365, 0.8238] limit upper <= 1.10
+acc10k-stage_mem: pairs=7 geo-mean candidate/baseline=0.1383 95% CI [0.1380, 0.1385] limit upper <= 1.05
+acc100k-stage_mem: pairs=7 geo-mean candidate/baseline=0.0296 95% CI [0.0294, 0.0299] limit (reported)
+
+equality (byte-identical CSV, float.hex):
+  C100k: identical
+  K100k: identical
+  M10k: identical
+  S100k: identical
+  T100k: identical
+  U100k: identical
+  acc100k-0: identical
+  acc100k-1: identical
+  acc100k-2: identical
+  acc100k-3: identical
+  acc100k-4: identical
+  acc100k-5: identical
+  acc100k-6: identical
+  acc10k-0: identical
+  acc10k-1: identical
+  acc10k-2: identical
+  acc10k-3: identical
+  acc10k-4: identical
+  acc10k-5: identical
+  acc10k-6: identical
+  pilot100k-0: identical
+  pilot100k-1: identical
+  pilot100k-2: identical
+  pilot100k-3: identical
+  pilot100k-4: identical
+  pilot10k-0: identical
+  pilot10k-1: identical
+  pilot10k-2: identical
+  pilot10k-3: identical
+  pilot10k-4: identical
+
+single cells (curve stage s, whole-process peak MiB, stage incremental peak MiB):
+  A1000k cand: 12.2 s, 1716 MiB, 1306 MiB 
+  A300k cand: 3.5 s, 687 MiB, 396 MiB 
+  C100k base: 61.1 s, 4886 MiB, 4630 MiB 
+  C100k cand: 38.2 s, 498 MiB, 242 MiB 
+  K100k base: 22.8 s, 836 MiB, 577 MiB 
+  K100k cand: 16.6 s, 409 MiB, 137 MiB 
+  M10k base: 5.3 s, 772 MiB, 473 MiB {'control:cut=fixed': 14.6, 'control:ranks=fixed': 3.8, 'control:tie_rule=at_or_above': 12.7, 'control:scores=one_step': 4.7}
+  M10k cand: 4.2 s, 347 MiB, 66 MiB {'control:cut=fixed': 7.5, 'control:ranks=fixed': 3.1, 'control:tie_rule=at_or_above': 8.2, 'control:scores=one_step': 3.8}
+  P1000k cand: 262.1 s, 1716 MiB, 1306 MiB 
+  P300k cand: 73.2 s, 689 MiB, 399 MiB 
+  S100k base: 34.1 s, 2659 MiB, 2403 MiB 
+  S100k cand: 27.3 s, 400 MiB, 115 MiB 
+  T100k base: 19.8 s, 4861 MiB, 4604 MiB 
+  T100k cand: 8.5 s, 392 MiB, 135 MiB 
+  U100k base: 58.8 s, 6653 MiB, 4632 MiB {'control:paired=False': 71.9}
+  U100k cand: 38.3 s, 372 MiB, 242 MiB {'control:paired=False': 42.5}

@@ -1,0 +1,8 @@
+START imports
+END imports
+START fixture
+END fixture
+START curve
+END curve
+START control:paired=False
+END control:paired=False

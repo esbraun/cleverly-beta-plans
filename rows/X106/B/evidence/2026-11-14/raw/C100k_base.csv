@@ -1,0 +1,66 @@
+score,quantity,q,estimate,std_error,lower,upper,band_lower,band_upper,p_value,rows_in_top,tied_cut,tie_share,mean_score,status,status_reason,source
+S,toc,0x1.999999999999ap-4,0x1.911d28e6bdd19p-1,0x1.3d01db9768c3ep-6,0x1.7db293cb3053ep-1,0x1.a487be024b4f4p-1,0x1.767c0f6386dccp-1,0x1.abbe4269f4c66p-1,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve
+S,toc,0x1.999999999999ap-3,0x1.6bb6be7172b42p-1,0x1.9e5f2ae48e29fp-7,0x1.5f06210d30b92p-1,0x1.78675bd5b4af2p-1,0x1.5a4f4dda42ae3p-1,0x1.7d1e2f08a2ba1p-1,nan,0x1.3880000000000p+14,False,nan,nan,supported,,curve
+S,toc,0x1.3333333333333p-2,0x1.444be31b580acp-1,0x1.46355287cbc16p-7,0x1.3a4e760cc13e7p-1,0x1.4e495029eed71p-1,0x1.369867be213ccp-1,0x1.51ff5e788ed8cp-1,nan,0x1.d4c0000000000p+14,False,nan,nan,supported,,curve
+S,toc,0x1.999999999999ap-2,0x1.1b2189267f00ep-1,0x1.06b0f2dcc0f47p-7,0x1.13161314aa56bp-1,0x1.232cff3853ab1p-1,0x1.101901d3f835dp-1,0x1.262a107905cbfp-1,nan,0x1.3880000000000p+15,False,nan,nan,supported,,curve
+S,toc,0x1.0000000000000p-1,0x1.d9c20230bcd43p-2,0x1.a2622077a1138p-8,0x1.ccf1f1960283cp-2,0x1.e69212cb7724ap-2,0x1.c82f6f7301165p-2,0x1.eb5494ee78921p-2,nan,0x1.86a0000000000p+15,False,nan,nan,supported,,curve
+S,toc,0x1.3333333333333p-1,0x1.7ff182dbc823bp-2,0x1.58f1d0d23d3bep-8,0x1.756131fc20748p-2,0x1.8a81d3bb6fd2ep-2,0x1.717492450a891p-2,0x1.8e6e737285be5p-2,nan,0x1.d4c0000000000p+15,False,nan,nan,supported,,curve
+S,toc,0x1.6666666666666p-1,0x1.1be10dc2a8364p-2,0x1.1a0458d500d2ap-8,0x1.133e14ccf6829p-2,0x1.248406b859e9fp-2,0x1.1008baa417997p-2,0x1.27b960e138d31p-2,nan,0x1.1170000000000p+16,False,nan,nan,supported,,curve
+S,toc,0x1.999999999999ap-1,0x1.73d7210684d09p-3,0x1.aae425bcb2e83p-9,0x1.66c45d0dae485p-3,0x1.80e9e4ff5b58dp-3,0x1.61e9139a8e428p-3,0x1.85c52e727b5eap-3,nan,0x1.3880000000000p+16,False,nan,nan,supported,,curve
+S,toc,0x1.ccccccccccccdp-1,0x1.709b940f32fb8p-4,0x1.16fd8f8958736p-9,0x1.5f851690e59c0p-4,0x1.81b2118d805b0p-4,0x1.592c03412d600p-4,0x1.880b24dd38970p-4,nan,0x1.5f90000000000p+16,False,nan,nan,supported,,curve
+S,toc,0x1.0000000000000p+0,0x0.0p+0,nan,nan,nan,nan,nan,nan,0x1.86a0000000000p+16,False,nan,nan,supported,no interval: TOC(1) is 0 by definition,curve
+S,gain,0x1.999999999999ap-4,0x1.6d64c62fe33bap-3,0x1.0c0c98b81758ep-9,0x1.652f4e987c5ffp-3,0x1.759a3dc74a175p-3,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve
+S,gain,0x1.999999999999ap-3,0x1.5e6f0200f8632p-2,0x1.7172d12650010p-9,0x1.58c6cbda91a9ap-2,0x1.641738275f1cap-2,nan,nan,nan,0x1.3880000000000p+14,False,nan,nan,supported,,curve
+S,gain,0x1.3333333333333p-2,0x1.f5ffff6764955p-2,0x1.c857b14174addp-9,0x1.ef032af1cf43cp-2,0x1.fcfcd3dcf9e6ep-2,nan,nan,nan,0x1.d4c0000000000p+14,False,nan,nan,supported,,curve
+S,gain,0x1.999999999999ap-2,0x1.3e3353163081dp-1,0x1.0bb82cfac2a74p-8,0x1.3a19e236f374dp-1,0x1.424cc3f56d8edp-1,nan,nan,nan,0x1.3880000000000p+15,False,nan,nan,supported,,curve
+S,gain,0x1.0000000000000p-1,0x1.769fe3d4ac56dp-1,0x1.28c01d4bfc13cp-8,0x1.7214a64b50b72p-1,0x1.7b2b215e07f68p-1,nan,nan,nan,0x1.86a0000000000p+15,False,nan,nan,supported,,curve
+S,gain,0x1.3333333333333p-1,0x1.a69aeb3285668p-1,0x1.43307768fe8e1p-8,0x1.a1a80a355de7dp-1,0x1.ab8dcc2face53p-1,nan,nan,nan,0x1.d4c0000000000p+15,False,nan,nan,supported,,curve
+S,gain,0x1.6666666666666p-1,0x1.ca044fd003a8bp-1,0x1.666f8b2b75639p-8,0x1.c4874502d3ba7p-1,0x1.cf815a9d3396fp-1,nan,nan,nan,0x1.1170000000000p+16,False,nan,nan,supported,,curve
+S,gain,0x1.999999999999ap-1,0x1.e443a575492c9p-1,0x1.7ac9bee665ef3p-8,0x1.de76d30a31188p-1,0x1.ea1077e06140ap-1,nan,nan,nan,0x1.3880000000000p+16,False,nan,nan,supported,,curve
+S,gain,0x1.ccccccccccccdp-1,0x1.f69a002a96f92p-1,0x1.9291c0818f53fp-8,0x1.f06ff533b3bc3p-1,0x1.fcc40b217a361p-1,nan,nan,nan,0x1.5f90000000000p+16,False,nan,nan,supported,,curve
+S,gain,0x1.0000000000000p+0,0x1.002f63487d21dp+0,0x1.a81b068afef02p-8,0x1.f9e04ff773234p-1,0x1.036e9e9540b20p+0,nan,nan,nan,0x1.86a0000000000p+16,False,nan,nan,supported,,curve
+S,group_effect,0x1.999999999999ap-3,0x1.b60ac281367bep+0,0x1.cdcf856fe4014p-7,0x1.aef87ed136140p+0,0x1.bd1d063136e3cp+0,nan,nan,nan,nan,False,nan,0x1.c26c7c3c53d34p-1,supported,,curve
+S,group_effect,0x1.999999999999ap-2,0x1.65758d3642c8ap+0,0x1.df8f947f2be2ep-7,0x1.5e1db524232a3p+0,0x1.6ccd654862671p+0,nan,nan,nan,nan,False,nan,0x1.9e33f88f9da5ap-2,supported,,curve
+S,group_effect,0x1.3333333333333p-1,0x1.0502fc46d43bap+0,0x1.dd738f703a31dp-7,0x1.fb66d216c0bc5p-1,0x1.0c528f8248191p+0,nan,nan,nan,nan,False,nan,0x1.0990a950d291ep-9,supported,,curve
+S,group_effect,0x1.999999999999ap-1,0x1.344ba34dd2de8p-1,0x1.dcba138563d70p-7,0x1.25b22b01fd628p-1,0x1.42e51b99a85a8p-1,nan,nan,nan,nan,False,nan,-0x1.9a1126f5eee6ap-2,supported,,curve
+S,group_effect,0x1.0000000000000p+0,0x1.190f4b14eae63p-2,0x1.ddf3ece886652p-7,0x1.f79242d97448fp-3,0x1.365574bd1ba7ep-2,nan,nan,nan,nan,False,nan,-0x1.c005485fb829dp-1,supported,,curve
+S,autoc,0x1.0000000000000p+0,0x1.ccbb881444df2p-2,0x1.a3428dad211d3p-8,0x1.bfe49800a8dc6p-2,0x1.d9927827e0e1ep-2,nan,nan,0x0.0p+0,nan,False,nan,nan,supported,,curve
+S,qini,0x1.0000000000000p+0,0x1.38263981ec896p-3,0x1.e9024cd126553p-10,0x1.30a9583a8193bp-3,0x1.3fa31ac9577f1p-3,nan,nan,0x0.0p+0,nan,False,nan,nan,supported,,curve
+T,toc,0x1.999999999999ap-4,0x1.540b6851533a8p-1,0x1.3cfa30a1804d7p-6,0x1.40a14b706dbfbp-1,0x1.6775853238b55p-1,0x1.398f0186dee33p-1,0x1.6e87cf1bc791dp-1,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve
+T,toc,0x1.999999999999ap-3,0x1.1b9317d5892c2p-1,0x1.9f31bef17eb1fp-7,0x1.0edc0789ed8bap-1,0x1.284a282124ccap-1,0x1.0a3a6bea7d43cp-1,0x1.2cebc3c095148p-1,nan,0x1.3880000000000p+14,False,nan,nan,supported,,curve
+T,toc,0x1.3333333333333p-2,0x1.e278b9f41ec13p-2,0x1.4522730197a4dp-7,0x1.ce8eb5c5728bbp-2,0x1.f662be22caf6bp-2,0x1.c74dd59a90ebbp-2,0x1.fda39e4dac96bp-2,nan,0x1.d4c0000000000p+14,False,nan,nan,supported,,curve
+T,toc,0x1.999999999999ap-2,0x1.8dc9acd59d07ap-2,0x1.07018be2e5e8dp-7,0x1.7dadd0f2149a0p-2,0x1.9de588b925754p-2,0x1.77cfc3401457bp-2,0x1.a3c3966b25b79p-2,nan,0x1.3880000000000p+15,False,nan,nan,supported,,curve
+T,toc,0x1.0000000000000p-1,0x1.45e80e89bb230p-2,0x1.a925c351b63eep-8,0x1.38e2f627ddebcp-2,0x1.52ed26eb985a4p-2,0x1.3424ee8b4f141p-2,0x1.57ab2e882731fp-2,nan,0x1.86a0000000000p+15,False,nan,nan,supported,,curve
+T,toc,0x1.3333333333333p-1,0x1.06bc4914398f2p-2,0x1.62b0e26dad77fp-8,0x1.f7bf1e737e95cp-3,0x1.119902eeb3d36p-2,0x1.efd5719fbf870p-3,0x1.158dd958935acp-2,nan,0x1.d4c0000000000p+15,False,nan,nan,supported,,curve
+T,toc,0x1.6666666666666p-1,0x1.963e46ef3994bp-3,0x1.18864cd145349p-8,0x1.850fbb669b099p-3,0x1.a76cd277d81fdp-3,0x1.7ecda0d58a13ap-3,0x1.adaeed08e915cp-3,nan,0x1.1170000000000p+16,False,nan,nan,supported,,curve
+T,toc,0x1.999999999999ap-1,0x1.1e7bfaf803a9bp-3,0x1.ae499b25e101bp-9,0x1.114e9690fb0b3p-3,0x1.2ba95f5f0c483p-3,0x1.0c81e17ff444fp-3,0x1.30761470130e7p-3,nan,0x1.3880000000000p+16,False,nan,nan,supported,,curve
+T,toc,0x1.ccccccccccccdp-1,0x1.357b5458f1ceep-4,0x1.167ab803b1b62p-9,0x1.246cda6ac711cp-4,0x1.4689ce471c8c0p-4,0x1.1e366e1324accp-4,0x1.4cc03a9ebef10p-4,nan,0x1.5f90000000000p+16,False,nan,nan,supported,,curve
+T,toc,0x1.0000000000000p+0,0x0.0p+0,nan,nan,nan,nan,nan,nan,0x1.86a0000000000p+16,False,nan,nan,supported,no interval: TOC(1) is 0 by definition,curve
+T,gain,0x1.999999999999ap-4,0x1.54f745f41eff2p-3,0x1.0a081b109455ep-9,0x1.4cd19f9370f55p-3,0x1.5d1cec54cd08fp-3,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve
+T,gain,0x1.999999999999ap-3,0x1.3e60bf5c34931p-2,0x1.6fe87d72f2171p-9,0x1.38be92f184f0ep-2,0x1.4402ebc6e4354p-2,nan,nan,nan,0x1.3880000000000p+14,False,nan,nan,supported,,curve
+T,gain,0x1.3333333333333p-2,0x1.c429e22038fc0p-2,0x1.cf01e787cdc41p-9,0x1.bd12ed70397a3p-2,0x1.cb40d6d0387ddp-2,nan,nan,nan,0x1.d4c0000000000p+14,False,nan,nan,supported,,curve
+T,gain,0x1.999999999999ap-2,0x1.1c8171fe504fbp-1,0x1.0da4f232c0d6cp-8,0x1.1860757f39782p-1,0x1.20a26e7d67274p-1,nan,nan,nan,0x1.3880000000000p+15,False,nan,nan,supported,,curve
+T,gain,0x1.0000000000000p-1,0x1.51a966eaebea9p-1,0x1.2b3c576408b14p-8,0x1.4d146b6ad8ec8p-1,0x1.563e626afee8ap-1,nan,nan,nan,0x1.86a0000000000p+15,False,nan,nan,supported,,curve
+T,gain,0x1.3333333333333p-1,0x1.823e26a9daa05p-1,0x1.4c20fab3fb225p-8,0x1.7d283ade78b32p-1,0x1.875412753c8d8p-1,nan,nan,nan,0x1.d4c0000000000p+15,False,nan,nan,supported,,curve
+T,gain,0x1.6666666666666p-1,0x1.adc071028c762p-1,0x1.64d1ac6867cd6p-8,0x1.a849bc8cb76a7p-1,0x1.b33725786181dp-1,nan,nan,nan,0x1.1170000000000p+16,False,nan,nan,supported,,curve
+T,gain,0x1.999999999999ap-1,0x1.d3316aa595be7p-1,0x1.79791010a424ap-8,0x1.cd69c0005b0a9p-1,0x1.d8f9154ad0725p-1,nan,nan,nan,0x1.3880000000000p+16,False,nan,nan,supported,,curve
+T,gain,0x1.ccccccccccccdp-1,0x1.eff32c32e2d75p-1,0x1.8f1a87cf5cb8fp-8,0x1.e9d6b7142076dp-1,0x1.f60fa151a537dp-1,nan,nan,nan,0x1.5f90000000000p+16,False,nan,nan,supported,,curve
+T,gain,0x1.0000000000000p+0,0x1.002f63487d21dp+0,0x1.a81b068afefc2p-8,0x1.f9e04ff773231p-1,0x1.036e9e9540b21p+0,nan,nan,nan,0x1.86a0000000000p+16,False,nan,nan,supported,,curve
+T,group_effect,0x1.999999999999ap-3,0x1.8df8ef3341b7fp+0,0x1.cbe29ccfae9ccp-7,0x1.86ee37ade62d3p+0,0x1.9503a6b89d42bp+0,nan,nan,nan,nan,False,nan,0x1.3599733d12690p+0,supported,,curve
+T,group_effect,0x1.999999999999ap-2,0x1.394aadc8870f7p+0,0x1.ea06499199c90p-7,0x1.31c9d15f6fdfap+0,0x1.40cb8a319e3f4p+0,nan,nan,nan,nan,False,nan,0x1.ed82c0eff6309p-2,supported,,curve
+T,group_effect,0x1.3333333333333p-1,0x1.fcaf8759b392dp-1,0x1.e2069f49fa333p-7,0x1.edec83ede050ep-1,0x1.05b94562c36a6p+0,nan,nan,nan,nan,False,nan,0x1.3481b7cb8721cp-8,supported,,curve
+T,group_effect,0x1.999999999999ap-1,0x1.94c053eaa7968p-1,0x1.e1f3731a0b3d5p-7,0x1.85fde6ce4f6f7p-1,0x1.a382c106ffbd9p-1,nan,nan,nan,nan,False,nan,-0x1.e954d79f056dep-2,supported,,curve
+T,group_effect,0x1.0000000000000p+0,0x1.c3c59731ed33ep-2,0x1.e35ae17b25513p-7,0x1.a62ab932482b8p-2,0x1.e1607531923c4p-2,nan,nan,nan,nan,False,nan,-0x1.34dcb86b7e051p+0,supported,,curve
+T,autoc,0x1.0000000000000p+0,0x1.603b7557d339cp-2,0x1.9f86596034dccp-8,0x1.5381cdc53a0f2p-2,0x1.6cf51cea6c646p-2,nan,nan,0x0.0p+0,nan,False,nan,nan,supported,,curve
+T,qini,0x1.0000000000000p+0,0x1.cb1305bfb8858p-4,0x1.e92f5d1a35c32p-10,0x1.bc17e1e611d37p-4,0x1.da0e29995f379p-4,nan,nan,0x0.0p+0,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.999999999999ap-4,0x1.e88e04ab54b88p-4,0x1.79b0346dc0286p-6,0x1.2f7dab1fde184p-4,0x1.50cf2f1b65ac6p-3,nan,nan,0x1.eba57e4cd9442p-23,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.999999999999ap-3,0x1.408e9a6fa6200p-3,0x1.d3edcd8c1ae8cp-7,0x1.073c9f3ec1bd0p-3,0x1.79e095a08a830p-3,nan,nan,0x1.757903bc16e61p-91,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.3333333333333p-2,0x1.4c3e188522a8ap-3,0x1.612879b021799p-7,0x1.20fb42d4b76e6p-3,0x1.7780ee358de2ep-3,nan,nan,0x1.3ed565c97da57p-168,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.999999999999ap-2,0x1.50f2caeec1f44p-3,0x1.1596e9efd2b32p-7,0x1.2ef1bee7bb78ep-3,0x1.72f3d6f5c86fap-3,nan,nan,0x1.3c5f3aeceffa8p-277,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.0000000000000p-1,0x1.27b3e74e03626p-3,0x1.be25c3123ea22p-8,0x1.0c60706c9fcc5p-3,0x1.43075e2f66f87p-3,nan,nan,0x1.b6953c2e0629ep-330,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.3333333333333p-1,0x1.e4d4e71e3a524p-4,0x1.6e2b89485bdacp-8,0x1.b7fa05473266bp-4,0x1.08d7e47aa11efp-3,nan,nan,0x1.6fce61f82fc94p-329,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.6666666666666p-1,0x1.4307a92c2dafap-4,0x1.29c71303002dbp-8,0x1.1e8d869c91421p-4,0x1.6781cbbbca1d3p-4,nan,nan,0x1.2e1f34c9778ecp-222,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.999999999999ap-1,0x1.556c983a049b8p-5,0x1.df70303996cbdp-9,0x1.1ab1b015e203ep-5,0x1.9027805e27332p-5,nan,nan,0x1.6ad30d8e8a0b4p-98,nan,False,nan,nan,supported,,curve
+S - T,toc,0x1.ccccccccccccdp-1,0x1.d901fdb209650p-7,0x1.51196d0af7233p-9,0x1.33d5077fc6805p-7,0x1.3f1779f22624ep-6,nan,nan,0x1.563fbad4066d4p-26,nan,False,nan,nan,supported,,curve
+S - T,autoc,0x1.0000000000000p+0,0x1.b2004af1c6958p-4,0x1.997c35a3068d5p-8,0x1.7fd712b36e82bp-4,0x1.e42983301ea85p-4,nan,nan,0x1.1b6478afdeda1p-212,nan,False,nan,nan,supported,,curve
+S - T,qini,0x1.0000000000000p+0,0x1.4a72da88411a8p-5,0x1.ab73f80c1b98fp-10,0x1.30448382152c4p-5,0x1.64a1318e6d08cp-5,nan,nan,0x1.83cb8d5b9dadap-447,nan,False,nan,nan,supported,,curve

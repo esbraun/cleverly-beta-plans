@@ -1,0 +1,290 @@
+score,quantity,q,estimate,std_error,lower,upper,band_lower,band_upper,p_value,rows_in_top,tied_cut,tie_share,mean_score,status,status_reason,source,point,se
+S,toc,0x1.999999999999ap-4,0x1.a3f1f819eb046p-1,0x1.f725ce28974ffp-5,0x1.664f8c4554b91p-1,0x1.e19463ee814fbp-1,0x1.4ff13d467c1b2p-1,0x1.f7f2b2ed59edap-1,nan,0x1.f400000000000p+9,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.999999999999ap-3,0x1.7aeaba8c6d4a4p-1,0x1.545dd65579ebep-5,0x1.5139079f8f92ep-1,0x1.a49c6d794b01ap-1,0x1.4217540af3491p-1,0x1.b3be210de74b7p-1,nan,0x1.f400000000000p+10,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.3333333333333p-2,0x1.46801005adbfep-1,0x1.0021b71c499d1p-5,0x1.271feb8917f30p-1,0x1.65e03482438ccp-1,0x1.1bbce49413a37p-1,0x1.71433b7747dc5p-1,nan,0x1.7700000000000p+11,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.999999999999ap-2,0x1.1bd7335919a94p-1,0x1.9e63f88904ca8p-6,0x1.0275ad40254acp-1,0x1.3538b9720e07cp-1,0x1.f27f30052b475p-2,0x1.3e6eceaf9daedp-1,nan,0x1.f400000000000p+11,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.0000000000000p-1,0x1.de791c053753fp-2,0x1.50c36040a90f0p-6,0x1.b53868f2d1b27p-2,0x1.03dce78bce7acp-1,0x1.a63fb7df2e239p-2,0x1.0b594015a0422p-1,nan,0x1.3880000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.3333333333333p-1,0x1.8a0259015a8b0p-2,0x1.17349f0f63ab4p-6,0x1.67ce9f5940584p-2,0x1.ac3612a974bdcp-2,0x1.5b64fe1249e0fp-2,0x1.b89fb3f06b351p-2,nan,0x1.7700000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.6666666666666p-1,0x1.2740cb2cb931bp-2,0x1.bfdca01be2068p-7,0x1.0bd2730acb632p-2,0x1.42af234ea7004p-2,0x1.01dde6006cb06p-2,0x1.4ca3b05905b30p-2,nan,0x1.b580000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.999999999999ap-1,0x1.75d1903d87d15p-3,0x1.59149293f55d0p-7,0x1.4b8c0aca631d8p-3,0x1.a01715b0ac852p-3,0x1.3c34b1643f750p-3,0x1.af6e6f16d02dap-3,nan,0x1.f400000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.ccccccccccccdp-1,0x1.802114e0d439fp-4,0x1.e42bc74314f09p-8,0x1.44d1c1f924da6p-4,0x1.bb7067c883998p-4,0x1.2f4b6c094386ep-4,0x1.d0f6bdb864ed0p-4,nan,0x1.1940000000000p+13,False,nan,nan,supported,,curve,nan,nan
+S,toc,0x1.0000000000000p+0,0x0.0p+0,nan,nan,nan,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,no interval: TOC(1) is 0 by definition,curve,nan,nan
+S,gain,0x1.999999999999ap-4,0x1.714fb958f5921p-3,0x1.a473c3783a433p-8,0x1.578f27965f738p-3,0x1.8b104b1b8bb0ap-3,nan,nan,nan,0x1.f400000000000p+9,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.999999999999ap-3,0x1.60e66d86c3479p-2,0x1.2fd38bf5fd785p-7,0x1.4e4a84a4d9577p-2,0x1.73825668ad37bp-2,nan,nan,nan,0x1.f400000000000p+10,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.3333333333333p-2,0x1.f1e6712c7ecbcp-2,0x1.71a0014829b39p-7,0x1.db42d409e8f20p-2,0x1.044507278a52cp-1,nan,nan,nan,0x1.7700000000000p+11,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.999999999999ap-2,0x1.3ade9dd8a1d41p-1,0x1.b5d7c4ed8c98dp-7,0x1.2d75fde203e31p-1,0x1.48473dcf3fc51p-1,nan,nan,nan,0x1.f400000000000p+11,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.0000000000000p-1,0x1.7348f2a38b498p-1,0x1.eb2f74cac7db1p-7,0x1.643e200e9243ap-1,0x1.8253c538844f6p-1,nan,nan,nan,0x1.3880000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.3333333333333p-1,0x1.a433e8a97e824p-1,0x1.0c0241b020224p-6,0x1.93c99b9b6035dp-1,0x1.b49e35b79ccebp-1,nan,nan,nan,0x1.7700000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.6666666666666p-1,0x1.c7ac0432ca0e0p-1,0x1.22f1ff6fa8390p-6,0x1.b5da13eed6568p-1,0x1.d97df476bdc58p-1,nan,nan,nan,0x1.b580000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.999999999999ap-1,0x1.dd6e2f764a4a9p-1,0x1.3878b83c9a974p-6,0x1.ca4ab8aa558c9p-1,0x1.f091a6423f089p-1,nan,nan,nan,0x1.f400000000000p+12,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.ccccccccccccdp-1,0x1.f036edb0867e9p-1,0x1.4c0e81e25aeb4p-6,0x1.dbe06025832a4p-1,0x1.0246bd9dc4e97p+0,nan,nan,nan,0x1.1940000000000p+13,False,nan,nan,supported,,curve,nan,nan
+S,gain,0x1.0000000000000p+0,0x1.f75557447ae8fp-1,0x1.5c6b199041a1cp-6,0x1.e1fe3dcd0b79ep-1,0x1.0656385df52c0p+0,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve,nan,nan
+S,group_effect,0x1.999999999999ap-3,0x1.b92008e874198p+0,0x1.7bc86ef37cd66p-5,0x1.a1dd25ce0fad5p+0,0x1.d062ec02d885bp+0,nan,nan,nan,nan,False,nan,0x1.c1c65fb992c7ep-1,supported,,curve,nan,nan
+S,group_effect,0x1.999999999999ap-2,0x1.5a0c81b52078ap+0,0x1.886074140c23ap-5,0x1.420426e639106p+0,0x1.7214dc8407e0ep+0,nan,nan,nan,nan,False,nan,0x1.a00af9c5df143p-2,supported,,curve,nan,nan
+S,group_effect,0x1.3333333333333p-1,0x1.07553b0a27b38p+0,0x1.758828d325450p-5,0x1.e0e8b78a9dbe9p-1,0x1.1e361a4f0087cp+0,nan,nan,nan,nan,False,nan,0x1.16083a797b6e2p-10,supported,,curve,nan,nan
+S,group_effect,0x1.999999999999ap-1,0x1.1e2361fffae9ap-1,0x1.8990ef1e03046p-5,0x1.dbdac017e594ap-2,0x1.4e5963f40308fp-1,nan,nan,nan,nan,False,nan,-0x1.a13207a1064b4p-2,supported,,curve,nan,nan
+S,group_effect,0x1.0000000000000p+0,0x1.03078e0de62f6p-2,0x1.80c0b10a673a4p-5,0x1.49889e270ac97p-3,0x1.614acd0846fa0p-2,nan,nan,nan,nan,False,nan,-0x1.c2a13368e93dfp-1,supported,,curve,nan,nan
+S,autoc,0x1.0000000000000p+0,0x1.d1629cf4d2452p-2,0x1.56ee1f45f414cp-6,0x1.a76085506e797p-2,0x1.fb64b4993610dp-2,nan,nan,0x1.198c3cfb7c0eep-345,nan,False,nan,nan,supported,,curve,nan,nan
+S,qini,0x1.0000000000000p+0,0x1.3e81420789ce4p-3,0x1.8a2b98926f7c1p-8,0x1.265cc7ff8f2e4p-3,0x1.56a5bc0f846e4p-3,nan,nan,0x1.9ca80e5c7be09p-488,nan,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.999999999999ap-4,0x1.54982b8491897p-1,0x1.f85fe0430ae2dp-5,0x1.16cf469c5a44dp-1,0x1.9261106cc8ce1p-1,0x1.01f9659894d13p-1,0x1.a736f1708e41bp-1,nan,0x1.f400000000000p+9,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.999999999999ap-3,0x1.1da5abc62209ap-1,0x1.50fc6ec77398fp-5,0x1.e8bbf6def6480p-2,0x1.46ed5c1cc8ef4p-1,0x1.cce48cfee9892p-2,0x1.54d9110ccf4ebp-1,nan,0x1.f400000000000p+10,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.3333333333333p-2,0x1.ccec21f93d1c1p-2,0x1.ff0a1a1deaed0p-6,0x1.8e523acd6e922p-2,0x1.05c3049285d30p-1,0x1.7935de0c0e731p-2,0x1.105132f335e28p-1,nan,0x1.7700000000000p+11,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.999999999999ap-2,0x1.7dcb8f4df6c9ep-2,0x1.a2fbd46d1167dp-6,0x1.4a7878d9bda2dp-2,0x1.b11ea5c22ff0fp-2,0x1.39299ef57b004p-2,0x1.c26d7fa672938p-2,nan,0x1.f400000000000p+11,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.0000000000000p-1,0x1.46a7b9f5901ebp-2,0x1.53bff119a2281p-6,0x1.1d095e8b4b859p-2,0x1.7046155fd4b7dp-2,0x1.0f006f882f995p-2,0x1.7e4f0462f0a41p-2,nan,0x1.3880000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.3333333333333p-1,0x1.076aa54de8e8ap-2,0x1.2663736a4c84ap-6,0x1.c6b595d3f26eep-3,0x1.2b7a7fb1d899dp-2,0x1.ae6321712dd38p-3,0x1.37a3b9e33ae78p-2,nan,0x1.7700000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.6666666666666p-1,0x1.ab191955de90dp-3,0x1.be153a6ca52a9p-7,0x1.747432107550ep-3,0x1.e1be009b47d0cp-3,0x1.6206c38e0cf65p-3,0x1.f42b6f1db02b5p-3,nan,0x1.b580000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.999999999999ap-1,0x1.344e606d99a4bp-3,0x1.5fe2aca7d13a3p-7,0x1.093373aaf0128p-3,0x1.5f694d304336ep-3,0x1.f5545c74df660p-4,0x1.6df292a0c3966p-3,nan,0x1.f400000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.ccccccccccccdp-1,0x1.57ba5348733b2p-4,0x1.c6bc1e2e7cc31p-8,0x1.20061a5912859p-4,0x1.8f6e8c37d3f0bp-4,0x1.0d3d2cdc29336p-4,0x1.a23779b4bd42ep-4,nan,0x1.1940000000000p+13,False,nan,nan,supported,,curve,nan,nan
+T,toc,0x1.0000000000000p+0,0x0.0p+0,nan,nan,nan,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,no interval: TOC(1) is 0 by definition,curve,nan,nan
+T,gain,0x1.999999999999ap-4,0x1.519234506b610p-3,0x1.aa6a79600e7e9p-8,0x1.3774202c154acp-3,0x1.6bb04874c1774p-3,nan,nan,nan,0x1.f400000000000p+9,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.999999999999ap-3,0x1.3b979ad10b944p-2,0x1.2f83a941dbd8dp-7,0x1.2900968445a9ep-2,0x1.4e2e9f1dd17eap-2,nan,nan,nan,0x1.f400000000000p+10,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.3333333333333p-2,0x1.b846d8270f476p-2,0x1.7454c4f519652p-7,0x1.a178ccac0521bp-2,0x1.cf14e3a2196d1p-2,nan,nan,nan,0x1.7700000000000p+11,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.999999999999ap-2,0x1.15b13f9162858p-1,0x1.aef8f2003beacp-7,0x1.087e7c87e3fa4p-1,0x1.22e4029ae110cp-1,nan,nan,nan,0x1.f400000000000p+11,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.0000000000000p-1,0x1.4d549a1fa17c2p-1,0x1.df8b7e12dc837p-7,0x1.3ea50a0730a57p-1,0x1.5c042a381252dp-1,nan,nan,nan,0x1.3880000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.3333333333333p-1,0x1.7d0665f3a937fp-1,0x1.0bb7a7e044ab2p-6,0x1.6ca0aa9dbb3bep-1,0x1.8d6c214997340p-1,nan,nan,nan,0x1.7700000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.6666666666666p-1,0x1.ab1354b8902f8p-1,0x1.25b91cfb972ebp-6,0x1.9915d65ee454ap-1,0x1.bd10d3123c0a6p-1,nan,nan,nan,0x1.b580000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.999999999999ap-1,0x1.d053f2b31aa81p-1,0x1.3a54759af1625p-6,0x1.bd135870f0b37p-1,0x1.e3948cf5449cbp-1,nan,nan,nan,0x1.f400000000000p+12,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.ccccccccccccdp-1,0x1.ebab5e4f61fb6p-1,0x1.4d4f3dd44b9a1p-6,0x1.d7412bbf72b9ap-1,0x1.000ac86fa89e9p+0,nan,nan,nan,0x1.1940000000000p+13,False,nan,nan,supported,,curve,nan,nan
+T,gain,0x1.0000000000000p+0,0x1.f75557447ae8ep-1,0x1.5c6b199041a04p-6,0x1.e1fe3dcd0b79fp-1,0x1.0656385df52bfp+0,nan,nan,nan,0x1.3880000000000p+13,False,nan,nan,supported,,curve,nan,nan
+T,group_effect,0x1.999999999999ap-3,0x1.8a7d81854e794p+0,0x1.7b64939252cf1p-5,0x1.7340bc2557144p+0,0x1.a1ba46e545de4p+0,nan,nan,nan,nan,False,nan,0x1.314a78922fa5fp+0,supported,,curve,nan,nan
+T,group_effect,0x1.999999999999ap-2,0x1.2bbd9d6627d48p+0,0x1.7b001031e5e54p-5,0x1.1487000ac2eddp+0,0x1.42f43ac18cbb3p+0,nan,nan,nan,nan,False,nan,0x1.de8f117ee4d1ap-2,supported,,curve,nan,nan
+T,group_effect,0x1.3333333333333p-1,0x1.0254dff5b0be0p+0,0x1.8e66f00e4fd20p-5,0x1.d3dc16e276377p-1,0x1.1abbb47a26605p+0,nan,nan,nan,nan,False,nan,-0x1.96ce9e69dcb0ep-9,supported,,curve,nan,nan
+T,group_effect,0x1.999999999999ap-1,0x1.a083bfbd3730ap-1,0x1.9de3ec9fc119ap-5,0x1.6dd063026e97fp-1,0x1.d3371c77ffc95p-1,nan,nan,nan,nan,False,nan,-0x1.ee759e2b98a85p-2,supported,,curve,nan,nan
+T,group_effect,0x1.0000000000000p+0,0x1.860dedadc2887p-2,0x1.860e31634e29ep-5,0x1.267e19c7b755ep-2,0x1.e59dc193cdbb0p-2,nan,nan,nan,nan,False,nan,-0x1.379f0b517bd25p+0,supported,,curve,nan,nan
+T,autoc,0x1.0000000000000p+0,0x1.5b99498923ea3p-2,0x1.462d0e6cb3010p-6,0x1.33a49886a4de4p-2,0x1.838dfa8ba2f62p-2,nan,nan,0x1.d04f437d7ce6ep-215,nan,False,nan,nan,supported,,curve,nan,nan
+T,qini,0x1.0000000000000p+0,0x1.ccbf4b91b253fp-4,0x1.83fca7722a936p-8,0x1.9d383fa70e9a4p-4,0x1.fc46577c560dap-4,nan,nan,0x1.0040e924902bdp-265,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.999999999999ap-4,0x1.3d67325565ebcp-3,0x1.3e4706cfb20dap-4,0x1.5fcdf05372c40p-9,0x1.3aa79674bf064p-2,nan,nan,0x1.79a0012fd513ep-5,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.999999999999ap-3,0x1.75143b192d028p-3,0x1.8f5a4adb88262p-5,0x1.62ccb236d70d2p-4,0x1.1c610e8b773f4p-2,nan,nan,0x1.86cd8ea566c74p-13,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.3333333333333p-2,0x1.8027fc243cc76p-3,0x1.1f887aea6cca2p-5,0x1.e688fc1e86310p-4,0x1.0685bd1c9b3b2p-2,nan,nan,0x1.8621582fd60dap-24,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.999999999999ap-2,0x1.73c5aec879114p-3,0x1.c1129812e24a5p-6,0x1.05c05d60f982fp-3,0x1.e1cb002ff89f9p-3,nan,nan,0x1.35bf797b9691bp-35,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.0000000000000p-1,0x1.2fa2c41f4e6a8p-3,0x1.68778845cdecep-6,0x1.aea5646a10bb0p-4,0x1.87f2d60994778p-3,nan,nan,0x1.19190ae0b97c8p-36,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.3333333333333p-1,0x1.052f6766e344cp-3,0x1.31e432ed5fedbp-6,0x1.747c7ed43b708p-4,0x1.50208f63a8d14p-3,nan,nan,0x1.291dbf5b99b9bp-37,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.6666666666666p-1,0x1.46d0fa0727a52p-4,0x1.e65f1ef9874dap-7,0x1.9f50a008fc7f4p-5,0x1.bdf9a409d10aap-4,nan,nan,0x1.47dbb81095aecp-24,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.999999999999ap-1,0x1.060cbf3fb8b28p-5,0x1.7c5dc07868bb8p-7,0x1.2eb1f10e3ea3ap-7,0x1.c06d023be1bc2p-5,nan,nan,0x1.7fbfa7c06cdf4p-8,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,toc,0x1.ccccccccccccdp-1,0x1.43360cc307f68p-7,0x1.195cdf4524b87p-7,-0x1.c87fe40c7bbb0p-8,0x1.b55605c626e54p-6,nan,nan,0x1.00ae7383bf048p-2,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,autoc,0x1.0000000000000p+0,0x1.d7254daeb96bcp-4,0x1.54346352b0308p-6,0x1.3072d14802020p-4,0x1.3eebe50ab86acp-3,nan,nan,0x1.047ad4c2e5617p-25,nan,False,nan,nan,supported,,curve,nan,nan
+S - T,qini,0x1.0000000000000p+0,0x1.608670fac2912p-5,0x1.5e437f1a9e36ap-8,0x1.0ab64ef0bc4c3p-5,0x1.b6569304c8d61p-5,nan,nan,0x1.d6df8ed7c7cdfp-51,nan,False,nan,nan,supported,,curve,nan,nan
+S,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.a3f1f81a18042p-1,0x1.f8102091b8a98p-5
+S,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.714fb9590a9f0p-3,0x1.a42c5c50e8bc1p-8
+S,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.7aeaba8c83175p-1,0x1.54efe1f707166p-5
+S,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.60e66d86cf0d2p-2,0x1.2bce88c8524d7p-7
+S,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.46801005bc732p-1,0x1.0195fc3a2801bp-5
+S,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f1e6712c8c314p-2,0x1.6e306f7cb659ep-7
+S,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.1bd733592344bp-1,0x1.a5dd0fe6da99bp-6
+S,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.3ade9dd8a8b8ep-1,0x1.b23ba88d85e2dp-7
+S,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.de791c054444fp-2,0x1.587fada6ab4a1p-6
+S,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.7348f2a392560p-1,0x1.e12f7bae81df9p-7
+S,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.8a02590164435p-2,0x1.20758aa10b5fbp-6
+S,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.a433e8a986005p-1,0x1.09a3eefedd73fp-6
+S,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.2740cb2cbf895p-2,0x1.d0e0e31801f26p-7
+S,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.c7ac0432d19d3p-1,0x1.1e2af8ad2cb22p-6
+S,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.75d1903d8f4d5p-3,0x1.6be00512eb0a3p-7
+S,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.dd6e2f7651e3fp-1,0x1.325455269b85dp-6
+S,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.802114e0db329p-4,0x1.02adc7c836966p-7
+S,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f036edb08e24bp-1,0x1.492665f84dc2fp-6
+S,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x0.0p+0,0x0.0p+0
+S,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.b92008e882d08p+0,0x1.76c22afa66e0bp-5
+S,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.5a0c81b522fddp+0,0x1.8ae888a305ce3p-5
+S,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.07553b0a2932ap+0,0x1.7b4a7ee6de300p-5
+S,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.1e2361fffb71ep-1,0x1.8e0c142ea2970p-5
+S,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.03078e0de678ap-2,0x1.9d129ff2b0766p-5
+S,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.d1629cf4ff092p-2,0x1.56ee1f45f414cp-6
+S,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.3e81420795b6cp-3,0x1.8a2b98926f7c1p-8
+T,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.54982b849d172p-1,0x1.f56e5a8a70d7ep-5
+T,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.51923450730d2p-3,0x1.a79903d1028d1p-8
+T,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.1da5abc6288f2p-1,0x1.53234aa5ec19ap-5
+T,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.3b979ad1113d2p-2,0x1.2f99f2fffd2fcp-7
+T,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.ccec21f94d838p-2,0x1.fc44d418f0451p-6
+T,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.b846d82718c6cp-2,0x1.6da7288c5c4e1p-7
+T,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.7dcb8f4e0212bp-2,0x1.a62decc1b80bap-6
+T,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.15b13f9167d46p-1,0x1.ab788c01f2084p-7
+T,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.46a7b9f59a49cp-2,0x1.599aef5efdeccp-6
+T,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.4d549a1fa7d74p-1,0x1.dcaddf5ebc181p-7
+T,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.076aa54df0071p-2,0x1.243dacdd1941ep-6
+T,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.7d0665f3afee5p-1,0x1.0c1df15659321p-6
+T,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.ab191955eade2p-3,0x1.c9443b02e7ed3p-7
+T,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.ab1354b897ad9p-1,0x1.2385f2e1d4a41p-6
+T,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.344e606da1284p-3,0x1.63b0a1f688a19p-7
+T,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.d053f2b322430p-1,0x1.39ae63bcad025p-6
+T,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.57ba53487a39ep-4,0x1.da29fb461a3c6p-8
+T,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.ebab5e4f69a25p-1,0x1.4ae5aa7cf34e4p-6
+T,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x0.0p+0,0x0.0p+0
+T,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.8a7d8185558c6p+0,0x1.7b806fbffc7bcp-5
+T,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.2bbd9d662e067p+0,0x1.79be7f3825806p-5
+T,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.0254dff5b440dp+0,0x1.8b0d8253c08c2p-5
+T,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.a083bfbd3ba71p-1,0x1.9829b968d01a7p-5
+T,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.860dedadc2c2dp-2,0x1.8b26cf84abca5p-5
+T,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.5b994989316f2p-2,0x1.462d0e6cb3010p-6
+T,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'cut': 'fixed'},0x1.ccbf4b91bf866p-4,0x1.83fca7722a936p-8
+S,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.a3f1f81a18042p-1,0x1.3e5f6bfd251f4p-4
+S,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.714fb9590a9f0p-3,0x1.0bb3efb924246p-7
+S,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.7aeaba8c83175p-1,0x1.a38b6fa5dd566p-5
+S,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.60e66d86cf0d2p-2,0x1.769eff1643a28p-7
+S,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.46801005bc732p-1,0x1.30c4e1f67ba33p-5
+S,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f1e6712c8c314p-2,0x1.b86eaca04c43ep-7
+S,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.1bd733592344bp-1,0x1.d70770317d512p-6
+S,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.3ade9dd8a8b8ep-1,0x1.efea2f9e72b88p-7
+S,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.de791c054444fp-2,0x1.7343aca638289p-6
+S,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.7348f2a392560p-1,0x1.0ceb73089d283p-6
+S,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.8a02590164435p-2,0x1.28eaff7dc0a85p-6
+S,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.a433e8a986005p-1,0x1.202a28ea92d22p-6
+S,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.2740cb2cbf895p-2,0x1.cf5a8b3d230f0p-7
+S,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.c7ac0432d19d3p-1,0x1.2dd1c6d18fe99p-6
+S,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.75d1903d8f4d5p-3,0x1.5cc96c3c2b326p-7
+S,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.dd6e2f7651e3fp-1,0x1.3b3c21bd475a2p-6
+S,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.802114e0db329p-4,0x1.e53f7e1aa113bp-8
+S,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f036edb08e24bp-1,0x1.4dc03a0db5acap-6
+S,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x0.0p+0,0x0.0p+0
+S,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.b92008e882d08p+0,0x1.d446bedbd48b1p-5
+S,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.5a0c81b522fddp+0,0x1.b86ded5dad2edp-5
+S,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.07553b0a2932ap+0,0x1.92402ae1ae8b4p-5
+S,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.1e2361fffb71ep-1,0x1.7e9c5273fc1b8p-5
+S,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.03078e0de678ap-2,0x1.8168611085021p-5
+S,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.d1629cf4ff092p-2,0x1.96a90f6efaa9cp-6
+S,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.3e81420795b6cp-3,0x1.b5d01a3b709a4p-8
+T,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.54982b849d172p-1,0x1.393970167e766p-4
+T,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.51923450730d2p-3,0x1.0821f71c2f963p-7
+T,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.1da5abc6288f2p-1,0x1.9522496557500p-5
+T,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.3b979ad1113d2p-2,0x1.69abc6c422ca6p-7
+T,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.ccec21f94d838p-2,0x1.2580f0d666b77p-5
+T,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.b846d82718c6cp-2,0x1.a47395a0c8df5p-7
+T,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.7dcb8f4e0212bp-2,0x1.d38a928548aecp-6
+T,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.15b13f9167d46p-1,0x1.d93987b79a8b9p-7
+T,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.46a7b9f59a49cp-2,0x1.72428fa001654p-6
+T,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.4d549a1fa7d74p-1,0x1.020b84d5b0f5bp-6
+T,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.076aa54df0071p-2,0x1.31253a5d3ce97p-6
+T,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.7d0665f3afee5p-1,0x1.1c5a48aae4e34p-6
+T,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.ab191955eade2p-3,0x1.d27d252ae7fd9p-7
+T,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.ab1354b897ad9p-1,0x1.2f035c20f748cp-6
+T,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.344e606da1284p-3,0x1.654cc26602f87p-7
+T,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.d053f2b322430p-1,0x1.4179b9e04d4dcp-6
+T,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.57ba53487a39ep-4,0x1.c905cd1835ce8p-8
+T,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.ebab5e4f69a25p-1,0x1.4e8ec01ff6d82p-6
+T,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x0.0p+0,0x0.0p+0
+T,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.8a7d8185558c6p+0,0x1.c416b8752b7d0p-5
+T,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.2bbd9d662e067p+0,0x1.a1ca4fa480893p-5
+T,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.0254dff5b440dp+0,0x1.a44c80767130fp-5
+T,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.a083bfbd3ba71p-1,0x1.a658bd063aa69p-5
+T,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.860dedadc2c2dp-2,0x1.8318e43ca06bbp-5
+T,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.5b994989316f2p-2,0x1.8a3a4ea60d848p-6
+T,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'ranks': 'fixed'},0x1.ccbf4b91bf866p-4,0x1.ac2cc16ed8644p-8
+S,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.a3f1f81a18042p-1,0x1.f725ce28974fcp-5
+S,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.714fb9590a9f0p-3,0x1.a473c3783a42ep-8
+S,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.7aeaba8c83175p-1,0x1.545dd65579ebfp-5
+S,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.60e66d86cf0d2p-2,0x1.2fd38bf5fd787p-7
+S,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.46801005bc732p-1,0x1.0021b71c499b9p-5
+S,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f1e6712c8c314p-2,0x1.71a0014829b0cp-7
+S,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.1bd733592344bp-1,0x1.9e63f88904c75p-6
+S,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.3ade9dd8a8b8ep-1,0x1.b5d7c4ed8c957p-7
+S,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.de791c054444fp-2,0x1.50c36040a90c3p-6
+S,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.7348f2a392560p-1,0x1.eb2f74cac7d7bp-7
+S,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.8a02590164435p-2,0x1.17349f0f63aa2p-6
+S,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.a433e8a986005p-1,0x1.0c0241b02021ep-6
+S,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.2740cb2cbf895p-2,0x1.bfdca01be2055p-7
+S,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.c7ac0432d19d3p-1,0x1.22f1ff6fa83a2p-6
+S,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.75d1903d8f4d5p-3,0x1.59149293f55b8p-7
+S,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.dd6e2f7651e3fp-1,0x1.3878b83c9a978p-6
+S,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.802114e0db329p-4,0x1.e42bc74314ee0p-8
+S,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f036edb08e24bp-1,0x1.4c0e81e25aed0p-6
+S,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x0.0p+0,0x0.0p+0
+S,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+S,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.b92008e882d08p+0,0x1.7bc86ef37cd69p-5
+S,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.5a0c81b522fddp+0,0x1.886074140c20dp-5
+S,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.07553b0a2932ap+0,0x1.758828d325461p-5
+S,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.1e2361fffb71ep-1,0x1.8990ef1e02ffep-5
+S,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.03078e0de678ap-2,0x1.80c0b10a673a5p-5
+S,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.d1629cf4ff092p-2,0x1.56ee1f45f414cp-6
+S,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.3e81420795b6cp-3,0x1.8a2b98926f7c1p-8
+T,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.54982b849d172p-1,0x1.f85fe0430ae32p-5
+T,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.51923450730d2p-3,0x1.aa6a79600e7eep-8
+T,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.1da5abc6288f2p-1,0x1.50fc6ec7739a0p-5
+T,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.3b979ad1113d2p-2,0x1.2f83a941dbd96p-7
+T,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.ccec21f94d838p-2,0x1.ff0a1a1deaecfp-6
+T,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.b846d82718c6cp-2,0x1.7454c4f51964ap-7
+T,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.7dcb8f4e0212bp-2,0x1.a2fbd46d1167ep-6
+T,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.15b13f9167d46p-1,0x1.aef8f2003beaap-7
+T,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.46a7b9f59a49cp-2,0x1.53bff119a227bp-6
+T,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.4d549a1fa7d74p-1,0x1.df8b7e12dc82bp-7
+T,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.076aa54df0071p-2,0x1.2663736a4c843p-6
+T,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.7d0665f3afee5p-1,0x1.0bb7a7e044aaap-6
+T,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.ab191955eade2p-3,0x1.be153a6ca52dfp-7
+T,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.ab1354b897ad9p-1,0x1.25b91cfb9731bp-6
+T,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.344e606da1284p-3,0x1.5fe2aca7d139dp-7
+T,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.d053f2b322430p-1,0x1.3a54759af1647p-6
+T,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.57ba53487a39ep-4,0x1.c6bc1e2e7cc02p-8
+T,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.ebab5e4f69a25p-1,0x1.4d4f3dd44b9c3p-6
+T,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x0.0p+0,0x0.0p+0
+T,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.f75557448289ap-1,0x1.5c6b199041a3bp-6
+T,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.8a7d8185558c6p+0,0x1.7b64939252cfdp-5
+T,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.2bbd9d662e067p+0,0x1.7b001031e5e62p-5
+T,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.0254dff5b440dp+0,0x1.8e66f00e4fd23p-5
+T,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.a083bfbd3ba71p-1,0x1.9de3ec9fc11ccp-5
+T,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.860dedadc2c2dp-2,0x1.860e31634e2a8p-5
+T,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.5b994989316f2p-2,0x1.462d0e6cb3010p-6
+T,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'tie_rule': 'at_or_above'},0x1.ccbf4b91bf866p-4,0x1.83fca7722a936p-8
+S,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f733343ae67bbp-1,0x1.5c6442b07fb5ep-6
+S,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.70dead4f320c9p-3,0x1.a43b8cdbe8c43p-8
+S,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.a2f97d0b16a3dp-1,0x1.f6e6650ce3a4fp-5
+S,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.60a54907d2f09p-2,0x1.2fa4c20f02488p-7
+S,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.7a6a0258a8dddp-1,0x1.5437880400747p-5
+S,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f1a10bafb8a1ep-2,0x1.718edb6d6672bp-7
+S,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.462e89e9f7e7ap-1,0x1.00249b4f6537fp-5
+S,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.3abd0ef52476bp-1,0x1.b5c2a3d8f6125p-7
+S,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.1ba57129f4ad3p-1,0x1.9e5c995ae1af1p-6
+S,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.73235846f459ep-1,0x1.eb1f5fe4317abp-7
+S,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.de26f8a604702p-2,0x1.50c8e94af3cacp-6
+S,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.a40c4eb49248bp-1,0x1.0bf9a1168ffcap-6
+S,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.89c29de41aa5ep-2,0x1.172c0e3e2084bp-6
+S,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.c780904cdfe6dp-1,0x1.22e687061f239p-6
+S,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.2708eaaefbe56p-2,0x1.bff701f7a6652p-7
+S,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.dd3ef4008552cp-1,0x1.387b88213eb18p-6
+S,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.756df31700af2p-3,0x1.591e6155203e9p-7
+S,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f00e9c67e65d9p-1,0x1.4bfdc9da1e034p-6
+S,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.7fcbcc6f04b8dp-4,0x1.e42bde21fecedp-8
+S,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f733343ae67bbp-1,0x1.5c6442b07fb5ep-6
+S,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x0.0p+0,0x0.0p+0
+S,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.b8ce9b49c7accp+0,0x1.7b8df292c2da9p-5
+S,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.5a0a0a1b137c1p+0,0x1.88655315ac31ep-5
+S,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.07461f5e928d1p+0,0x1.759813f5172bcp-5
+S,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.1dfd3a7bbf321p-1,0x1.89afb757d98a0p-5
+S,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.038a8247cb992p-2,0x1.80c060a975a60p-5
+S,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.d10e93cfc5d0bp-2,0x1.570b347c65e04p-6
+S,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.3e3a14b8963b8p-3,0x1.8a23881400599p-8
+T,ate,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f733343ae67bbp-1,0x1.5c6442b07fb87p-6
+T,gain,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.51361df035a32p-3,0x1.aa4d5f7eb3bc0p-8
+T,toc,0x1.999999999999ap-4,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.53d4169d9f9c2p-1,0x1.f83ac8a484cbcp-5
+T,gain,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.3b62d545a628ap-2,0x1.2f8ac3abf7258p-7
+T,toc,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.1d43e0f338e9fp-1,0x1.51018dba06e4fp-5
+T,gain,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.b8060534d607ep-2,0x1.74544700d8d2dp-7
+T,toc,0x1.3333333333333p-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.cc58538fa7230p-2,0x1.ff199cd174eabp-6
+T,gain,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.158ba68af8a01p-1,0x1.aee87a202a997p-7
+T,toc,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.7d53d8410e28ep-2,0x1.a2f858922e447p-6
+T,gain,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.4d2ead43a16d3p-1,0x1.df70db7b25ac4p-7
+T,toc,0x1.0000000000000p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.46544c98b8bd5p-2,0x1.53b807a8a0a89p-6
+T,gain,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.7ce5b2de5c000p-1,0x1.0ba4f90b65aa7p-6
+T,toc,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.0741ebc4bb08bp-2,0x1.26555ad324873p-6
+T,gain,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.aaef340cf509cp-1,0x1.25a465cfb7b4ap-6
+T,toc,0x1.6666666666666p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.aad333f0b9b68p-3,0x1.be1e54d00cc77p-7
+T,gain,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.d03545b48fb63p-1,0x1.3a333138b787dp-6
+T,toc,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.343d8b9b34a03p-3,0x1.5fde6e02b8a9fp-7
+T,gain,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.eb8a403c16cd8p-1,0x1.4d44abb58406ap-6
+T,toc,0x1.ccccccccccccdp-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.57a50ae996d3bp-4,0x1.c6e17d542c9e1p-8
+T,gain,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.f733343ae67bbp-1,0x1.5c6442b07fb87p-6
+T,toc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x0.0p+0,0x0.0p+0
+T,group_effect,0x1.999999999999ap-3,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.8a3b8a970fb2dp+0,0x1.7b6d7496f4eefp-5
+T,group_effect,0x1.999999999999ap-2,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.2ba195c45ddd5p+0,0x1.7aeae8f3fbf83p-5
+T,group_effect,0x1.3333333333333p-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.02611ed078700p+0,0x1.8e4dd698a1c45p-5
+T,group_effect,0x1.999999999999ap-1,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.a08dde2f028ecp-1,0x1.9db04c7bb72ffp-5
+T,group_effect,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.85eb513f63b70p-2,0x1.862ba54332d67p-5
+T,autoc,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.5b45bb498138fp-2,0x1.4600ee58346a7p-6
+T,qini,0x1.0000000000000p+0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,{'scores': 'one_step'},0x1.cc5b4cfe6f2eep-4,0x1.83f52f2c60c0ep-8
