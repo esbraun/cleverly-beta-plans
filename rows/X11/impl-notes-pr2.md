@@ -200,3 +200,44 @@ Deviations from plan section 5:
   test checks against fitted keys.
 - Record seed searched (steps of 10) until no sample seed is shared with another X11 study or a
   committed X11 pilot.
+
+### Design review amendments (design-review-pr2.md, verdict amend)
+
+- M1: the in-sample row declares `options={"outcome_learner_family": "parametric",
+  "treatment_learner_family": "known"}` (the known-g fit keys `known`, not T43's `parametric`).
+  `SUPPORT_ROWS` are now `point_row` keyword arguments; the design test builds each row and
+  asserts `key.is_covered_by(row.key)` with options and qualifiers equal for every fitted key,
+  both intermediate levels included, plus a mutation (the bare in-sample row differs on options).
+- M3, fix (ii): weight `1 + A Y` (c = 1, W-f3w's `JOINT_C`), with `g_w = g0(1 + Qbar0(1,W)) /
+  (1 + g0 Qbar0(1,W))` passed as `treatment_probabilities=`. `Qbar_w(1)` has odds 2x RM30's, so
+  the interaction logistic learner stays correct and `d0^w = 1{W1 > -0.1 - log 2}`. Truth
+  0.690108 (bound 0.604640). The target family now has two cells on the same 1,200 draws:
+  `target_gap_control` vs unweighted Psi_{d0} = 0.577115 (8.36 SE) and `unweighted_rule_control`
+  vs Psi^w_{d0} = 0.662385 (2.05 SE; power >= 0.90 even at SE x1.07 and -0.5 SE bias). The
+  weighted row carries a limits sentence naming Fix-16. Re-piloted on streams
+  `se_ratio_pilot_ay`/`_folds`: SE ratio 0.983, coverage 0.9415, bias -0.160, 0.171 CPU-s.
+- M2: calibration sized on the joint family (arm-pooled SE family x nine coverage legs): 8,400
+  gives 0.933, 9,600 gives 0.952 but 0.949 under a T46-style stress (pooled mean one pooled SE
+  adverse, coverages one SE adverse, known), so 10,000 (0.957; stressed 0.954).
+- Primary re-sized on the new pilot: 4,400 (0.960; 4,000 gives 0.949), the weighted bias -0.160
+  binds.
+- m1/m6: every truth and bound by `scipy.integrate.quad` split at the rule threshold; an
+  independent quad (root-searched weighted threshold) in the design test checks all truths.
+  Changed: weighted (new law); bounds strata_all/in_sample 0.664444, s0 0.925806, s1 0.950968,
+  contrasts 0.650760/0.708934, z0 1.120875, z1 0.882349. Other truths unchanged at 6 dp.
+- m2: `initial_estimate` filled for strata (fold means within W2) and contrasts
+  (`_learned_rule_contrast_law.untargeted`); the weighted value reads weighted fold means.
+- m3: 73,200 fits, about 4.7 CPU-h (pilot process seconds, harness included).
+- m4: blind spots stated in the record docstring and README; `unnormalised_curve_control` added
+  to both stratum labels (same fit, SE ratio ~0.5, fails by construction, no extra draws).
+- m7: pooling caveat in README and the count comment: strata_s1 one pilot SD high passes its SE
+  leg with ~0.79 at 10,000.
+- Seeds: the larger counts made two within-study collisions across settings (rule L3 groups by
+  law label only); record seeds re-searched (see the record comment).
+- m5: full smoke `regenerate --replicates 4 --jobs 2 --allow-failures --output <scratch>
+  --property-harness-check 3`: exit 0, 32 s wall; 7 artefacts + manifest, `harness.csv.gz` 36
+  rows; `initial_estimate` finite for every parameter; property harness check 93 rows, all 31
+  cells x 3, target controls read 0.577115 and 0.662385; rule agreement 1 everywhere, 0 solver
+  warnings; the 9 performance tests fail at 4 replicates (expected). Recorded in the README.
+- Seeds: RESAMPLING_SEED 20277912 -> 20283472 (SEED unchanged 20277921). The regimen-LTMLE design
+  test's refused-candidate clash count became a floor (`>= 4`; the new seeds add a fifth).
