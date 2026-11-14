@@ -1,0 +1,12 @@
+rd[cause1 @ t=1.12]              sd/eff 1.011 meanSE/eff 1.015 SEratio 1.004 cov 0.945
+rd[cause1 @ t=2.32]              sd/eff 1.004 meanSE/eff 1.017 SEratio 1.013 cov 0.949
+rd[cause2 @ t=1.12]              sd/eff 0.994 meanSE/eff 0.982 SEratio 0.988 cov 0.933
+rd[cause2 @ t=2.32]              sd/eff 0.995 meanSE/eff 0.997 SEratio 1.002 cov 0.945
+cif[control, cause1 @ t=1.12]    sd/eff 1.026 meanSE/eff 1.018 SEratio 0.992 cov 0.940
+cif[control, cause1 @ t=2.32]    sd/eff 1.035 meanSE/eff 1.023 SEratio 0.989 cov 0.942
+cif[control, cause2 @ t=1.12]    sd/eff 1.004 meanSE/eff 1.007 SEratio 1.003 cov 0.948
+cif[control, cause2 @ t=2.32]    sd/eff 1.004 meanSE/eff 1.011 SEratio 1.007 cov 0.948
+cif[treated, cause1 @ t=1.12]    sd/eff 1.001 meanSE/eff 1.001 SEratio 1.000 cov 0.947
+cif[treated, cause1 @ t=2.32]    sd/eff 1.001 meanSE/eff 1.002 SEratio 1.001 cov 0.948
+cif[treated, cause2 @ t=1.12]    sd/eff 0.984 meanSE/eff 0.963 SEratio 0.978 cov 0.923
+cif[treated, cause2 @ t=2.32]    sd/eff 0.981 meanSE/eff 0.986 SEratio 1.005 cov 0.942

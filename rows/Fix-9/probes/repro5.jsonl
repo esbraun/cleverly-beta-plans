@@ -1,0 +1,4 @@
+{"patched0_mmin": 10, "route": "slclassifier", "n": 2000, "draw": 0, "trunc": 0, "K": null, "gap": 0.0539, "l2": 0.1004, "err_se": -0.608, "se_ratio": 1.0355, "rmax_hat": 8.4644, "rmax_true": 6.92, "top20_share": 0.281}
+{"patched0_mmin": 10, "route": "slclassifier", "n": 2000, "draw": 1, "trunc": 0, "K": null, "gap": 0.0382, "l2": 0.0636, "err_se": -0.206, "se_ratio": 0.9966, "rmax_hat": 3.1472, "rmax_true": 2.9341, "top20_share": 0.254}
+{"patched0_mmin": 10, "route": "slclassifier", "n": 2000, "draw": 2, "trunc": 0, "K": null, "gap": 0.0398, "l2": 0.067, "err_se": -0.551, "se_ratio": 0.9853, "rmax_hat": 5.5227, "rmax_true": 5.8981, "top20_share": 0.154}
+{"patched0_mmin": 10, "route": "sldensity", "n": 2000, "draw": 0, "trunc": 0, "K": null, "gap": 0.3533, "l2": 0.9612, "err_se": -0.883, "se_ratio": 1.0984, "rmax_hat": 1.0, "rmax_true": 6.92, "top20_share": 0.119}

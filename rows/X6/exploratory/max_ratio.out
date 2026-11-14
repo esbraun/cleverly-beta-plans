@@ -1,0 +1,13 @@
+                     estimand  se_ratio_ic  se_ratio_mb  se_ratio_max  max_over_ic  share_mb_wins  mean_mb_over_ic
+cif[treated, cause1 @ t=0.46]        0.969        0.987         1.007        1.042          0.681            1.025
+cif[control, cause1 @ t=0.46]        1.006        0.980         1.039        1.037          0.473            0.988
+          rd[cause1 @ t=0.46]        0.970        0.954         0.996        1.030          0.477            0.992
+cif[treated, cause1 @ t=1.12]        1.078        1.096         1.114        1.035          0.731            1.020
+cif[control, cause1 @ t=1.12]        1.027        0.994         1.045        1.019          0.415            0.976
+          rd[cause1 @ t=1.12]        1.065        1.046         1.084        1.020          0.473            0.987
+cif[treated, cause2 @ t=0.46]        0.996        0.991         1.070        1.092          0.608            1.039
+cif[control, cause2 @ t=0.46]        0.999        1.007         1.032        1.035          0.681            1.015
+          rd[cause2 @ t=0.46]        0.966        0.958         1.014        1.056          0.604            1.015
+cif[treated, cause2 @ t=1.12]        1.093        1.038         1.132        1.043          0.465            0.978
+cif[control, cause2 @ t=1.12]        1.048        1.049         1.071        1.024          0.650            1.005
+          rd[cause2 @ t=1.12]        1.074        1.032         1.101        1.028          0.450            0.976

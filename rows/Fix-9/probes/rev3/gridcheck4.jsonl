@@ -1,0 +1,15 @@
+{"law": "G", "n": 200, "K": 20, "rows_per_core": 10.0, "B": 20, "core_kept": true, "min_nonempty": 10, "gap_bins": 0, "bins_below_20": 20, "max_w_over_h": 5.4}
+{"law": "G", "n": 2000, "K": 26, "rows_per_core": 76.9, "B": 38, "core_kept": true, "min_nonempty": 20, "gap_bins": 0, "bins_below_20": 0, "max_w_over_h": 6.7}
+{"law": "G", "n": 2000, "K": 320, "rows_per_core": 6.2, "B": 320, "core_kept": true, "min_nonempty": 6, "gap_bins": 0, "bins_below_20": 320, "max_w_over_h": 23.1}
+{"law": "G", "n": 20000, "K": 55, "rows_per_core": 363.6, "B": 92, "core_kept": true, "min_nonempty": 24, "gap_bins": 0, "bins_below_20": 0, "max_w_over_h": 15.0}
+{"law": "G", "n": 20000, "K": 1486, "rows_per_core": 13.5, "B": 1486, "core_kept": true, "min_nonempty": 13, "gap_bins": 0, "bins_below_20": 1486, "max_w_over_h": 254.8}
+{"law": "C", "n": 200, "K": 20, "rows_per_core": 10.0, "B": 20, "core_kept": true, "min_nonempty": 10, "gap_bins": 0, "bins_below_20": 20, "max_w_over_h": 8.0}
+{"law": "C", "n": 2000, "K": 26, "rows_per_core": 76.9, "B": 38, "core_kept": true, "min_nonempty": 3, "gap_bins": 1, "bins_below_20": 1, "max_w_over_h": 44.6}
+{"law": "C", "n": 2000, "K": 320, "rows_per_core": 6.2, "B": 322, "core_kept": true, "min_nonempty": 3, "gap_bins": 1, "bins_below_20": 321, "max_w_over_h": 380.6}
+{"law": "C", "n": 20000, "K": 55, "rows_per_core": 363.6, "B": 93, "core_kept": true, "min_nonempty": 22, "gap_bins": 1, "bins_below_20": 0, "max_w_over_h": 52.7}
+{"law": "C", "n": 20000, "K": 1486, "rows_per_core": 13.5, "B": 1488, "core_kept": true, "min_nonempty": 5, "gap_bins": 1, "bins_below_20": 1487, "max_w_over_h": 420.7}
+{"law": "S", "n": 200, "K": 20, "rows_per_core": 10.0, "B": 20, "core_kept": true, "min_nonempty": 10, "gap_bins": 0, "bins_below_20": 20, "max_w_over_h": 18.8}
+{"law": "S", "n": 2000, "K": 26, "rows_per_core": 76.9, "B": 40, "core_kept": true, "min_nonempty": 20, "gap_bins": 0, "bins_below_20": 0, "max_w_over_h": 28.4}
+{"law": "S", "n": 2000, "K": 320, "rows_per_core": 6.2, "B": 320, "core_kept": true, "min_nonempty": 6, "gap_bins": 0, "bins_below_20": 320, "max_w_over_h": 157.6}
+{"law": "S", "n": 20000, "K": 55, "rows_per_core": 363.6, "B": 104, "core_kept": true, "min_nonempty": 1, "gap_bins": 1, "bins_below_20": 1, "max_w_over_h": 61.4}
+{"law": "S", "n": 20000, "K": 1486, "rows_per_core": 13.5, "B": 1488, "core_kept": true, "min_nonempty": 1, "gap_bins": 1, "bins_below_20": 1487, "max_w_over_h": 705.5}

@@ -10,6 +10,11 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-14 | Fix-14 | Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | #648, #651 | b3eedab |
+| 2026-11-14 | Fix-13 | Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | #649, #650 | 4094e40 |
+| 2026-11-14 | Fix-5 | heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | #645 | d2cd5cb |
+| 2026-11-13 | Fix-6 | DR-TMLE one-correct bias on the pooled construction | #643 | 6fb0865 |
+| 2026-11-13 | Fix-12 | Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | #642 | 41dd50d |
 | 2026-11-13 | Fix-11 | Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | 639 | 6706e31 |
 | 2026-11-13 | Fix-10 | Hazard step search reports false nonconvergence | #640 | 29057f8 |
 | 2026-11-13 | Fix-2 | the other five `band-finite-sample` cells | #617, #629, #630, #634 | 8b252ef |

@@ -1,0 +1,2 @@
+{"law": "G", "n": 8000, "draw": 0, "variant": "default", "sec": 242.2, "ratio": 0.01165, "icgap": 0.01413}
+{"law": "T", "n": 8000, "draw": 0, "variant": "steps", "sec": 428.8, "ratio": 0.04595, "icgap": 0.05239, "ncols": 2, "share2_top": 0.9044, "bias_top": 0.2514, "share2_bottom": 0.0, "bias_bottom": 0.0}

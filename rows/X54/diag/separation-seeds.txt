@@ -1,0 +1,6 @@
+Review 2 N1 fixtures: the first 12 draws on which the study QuasiBinomialGLM raised at complete
+separation, cross-fitted LTMLE, law equal40, J = 4, seeds 9_204_000 + r (r < 164), produced by
+P.fit_drawn(P.draw("equal40", 4, seed)) with P = tests.studies.few_cluster_crossfit_properties at
+cleverly-tmle 709e2207 (scan run in the rev 3 session; reviewer's ratios in diag/review/irls_ratio.py).
+
+9204012 9204031 9204085 9204094 9204097 9204108 9204121 9204137 9204144 9204152 9204157 9204163
