@@ -108,3 +108,4 @@ Next steps, in order:
 4. Implementation review of the merge and refactor, register the study (interval-audit screen row, clause-bindings rows, validation grid), open PR A, merge on green.
 5. After PR A: tell the X101 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SP6yrjhmKBfjXvT3nKP8hF) to rerun its subset-rho cells if S ships; then PRs B, D, F; E after X70 (b2).
 - 00:48Z: X106 C2 design accepted (plans #671, rows/X106/C2/comparison-plan.md section 7 = X6 porting); a continuation thread implements it on main without waiting for PR A.
+- 01:15Z: declared run crashed at 00:58Z on an uncaught CapabilityError (no treated cause-2 event by 0.46); 0cb80a56 makes the two data-dependent refusals DataError (recorded lost replicates, as the pilot counted them; design re-review 3 already judged them legitimate and inside the bound). Checkpoints not reusable (resume key holds HEAD); relaunch from zero per runner-brief-a2.md.
