@@ -9,3 +9,31 @@ One dated entry per step, newest last.
 - 2026-11-14: impl review A confirmation: merge (B1, M-1..M-3 fixed; mutation controls verified). Registered-study scan (m-1): no committed parquet or failure file holds the two-class or IRLS error text; B1 touches one registered study's marginal bounds (n=8,000, 0 failed replicates), which cannot move. Residual SL leave-two-out count-1 refusal added in PR A. Plan rev 3.1: part (i) hazard path ships with law-B cells; S-i gates only what the supplement changes.
 - 2026-11-14: PR A bootstrap check: no registered study moves (1e5 instrumented bootstrap GLM fits in the long-horizon studies, zero took the separation branch; rows match to 3e-16). PR A main merge 903edafa. PR B declared at 03e75140 (design confirmation: run); runner brief runner-brief-b.md; runner requested. PR C study written uncommitted (commit blocked by permission check, Eric's OK asked); plan rev 3.2 for part (e).
 - 2026-11-14 13:07: S-i rerun (rev 3.3, start 6c94eeab, artifacts 8169c609): all 72 property rows pass; both primary rows red only on the declared X54-supplement-width SE-ratio leg (1.171, 1.261), coverage 0.947/0.927. Registration in progress. PR E design review: fix then run (pilot too small; 400-draw pilot for the local queue being prepared). PR A main merge 767d513d (Fix-15 interplay fix), CI running.
+
+## State at pause (2026-11-15 00:50Z, usage limit)
+
+Merged: PR A (#658), PR B (#670), PR C (#680), main fix #690 (few-cluster-fold-variance exempt).
+
+**PR D** (parts a, b, c; branch `claude/x54-part-d`, worktree `/home/user/x54-d`):
+- Pilot summary crash (NaN SE on withheld draws) fixed in `7c52c1a3`. The few-cluster rule has
+  `shown_only`, and the pilot writes its raw rows first; `--from-raw` re-summarises them.
+- TMLE pilot done (`a1d08d08`): projected 42.9 CPU-h against 60, with 105 DataError losses.
+  The predicted reds are in `tests/canonical/few_cluster_floor_tmle/pilot-sizing.csv`.
+- The LTMLE pilot was running on runner thread "Run X54 part D pilots" at `a1d08d08`.
+- Next: get the LTMLE pilot result. Then commit the pilot readings into the study modules (R per
+  family, PILOT_PREDICTED_REDS, PILOT_SHORTFALLS, JACKKNIFE_SHORTFALLS) and fix m-c5 if it is
+  still open. Then a quick design-review confirmation, a runner brief for the declared runs
+  (S-a about 43 to 60 CPU-h, S-b about 22), the runs, registration, implementation review and
+  the PR. The PR adds sweep and plot families, so merge main right before merging it.
+
+**PR E** (part h; branch `claude/x54-part-e`):
+- Pilot done (`3909d6c5`).
+- Redeclared at `516cf0be`. See `postpilot-e.md`; the review re-confirmation (`9976a16`) is
+  "confirm".
+- The declared run (about 279 CPU-h, brief `runner-brief-e.md`) was started on a cloud runner
+  and stopped for usage. Its checkpoints are kept by the driver; relaunch with the same
+  `--output` and no `--fresh` (the runner reports where they are).
+- Before registration: r1 (tighten the owner test to the `red_reading` owner) and `nox -s docs`.
+
+**Plans checkout:** the local `/home/user/cleverly-beta-plans` branch diverged after an agent's
+rebase onto main. Push plans from a worktree at `origin/claude/project-thread-49byk0`.
