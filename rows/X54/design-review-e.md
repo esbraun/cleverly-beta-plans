@@ -455,3 +455,67 @@ stacked targeting and clustered-variance code. A defect in that code would read 
 name one comparison the shared code cannot hide in. Read the GLM stacked arm at L2 j40 against L1
 at 40 and against `T10.unweighted`'s committed evidence, and read the `wang_inflated` diagnostic
 on the same draws.
+
+## Re-confirmation (516cf0be)
+
+Verdict: **confirm.** Every finding is met: B1 to B5 and m1 to m6. The fix map is in plans
+83720ca. I reviewed `git diff 58084fdc..516cf0be` and ran the design test and
+`test_adaptive_nuisance_support.py` at 516cf0be: 118 passed, 1 skipped (the registration-time
+owner test). Two notes for registration remain (r1, r2). Neither blocks the run.
+
+### Findings
+
+- **B1 and B2.** `red_reading` (`few_cluster_adaptive_properties.py:856-872`) reads shared only
+  when two conditions hold. First, the paired lower end, at the `lost_counts` worst fill, is above
+  -0.02. Second, `mine - {"noninferiority"} <= theirs`, so the GLM arm must fail every clause the
+  row fails. `caveat_outcomes` returns `reading`.
+  - The GLM summary row carries every column `failed_clauses` reads. `adaptive_readings` fills
+    `variance_ratio_ci_lower` and `shown_ci_lower` on every family row, and the shared summary
+    fills `coverage_ci_lower` and `bias_equivalent`.
+  - Witnesses cover B1's counterexample, a red on the variance ratio alone, and a mutation that
+    drops the clause match. Met.
+- **B3.** `AdaptiveNuisanceShortfall.shared` adds the shared sentence, which names the estimated
+  propensity. The limit sentence reads `self.below`. `shared=True` with `below=None` is refused.
+  Both sentences are pinned in the test. Met.
+- **B4.** There are now six ledger `RedKey`s: the three positives and three IID controls taken
+  from `PROPERTY_GROUPS`. The roadmap row names the controls, and a forward test runs at
+  registration. Met. The forward test is loose; see r1.
+- **B5.** The reading `shared, the parametric row fails G1 or G2` is coded, and its owner is
+  `X54-parametric-few-cluster`. The G2 text now agrees across `regenerate.py` and the roadmap.
+  Met.
+- **m1 to m6.** Met.
+  - m1: the joint coverage term `p_coverage` is read at the 0.92 floor on one hit law when
+    nothing is withheld.
+  - m2: the 405 CPU-h cap is added.
+  - m3: the extension deviation is stated for all three rows.
+  - m4: the fill is now stated.
+  - m5: the L2 misspecification is stated.
+  - m6: the three comparisons are named.
+
+### Author's open notes
+
+- **0.234 against 0.226: the author is right.** My 0.234 multiplied only the joint coverage term
+  (0.261) by the variance-ratio term (0.898). L1 rows also carry the non-inferiority clause
+  (predictive 0.965) and G2 (about 1): 0.234 × 0.965 = 0.226. On L2 there is no
+  non-inferiority clause, and my 0.177 and 0.269 match the declared figures.
+- **GLM variance-ratio and bias clauses read on kept fits: accepted.** The failure bound allows at
+  most 40 lost fits in 4,000. No fill in favour of the GLM arm is defined for a variance ratio or
+  a bias the way it is for a cover. A kept-fit (complete-case) reading of the comparator moves the
+  variance-ratio lower end by a fraction of its about 0.02 log-scale spread. The positive row's
+  own clauses keep their worst fills in `PROPERTY_RULES`.
+  - Condition: the evidence page states the GLM arm's lost count beside any reading.
+  - Related asymmetry: `red_reading` takes the default row's failed clauses at the plain reading,
+    not at its worst fill. A larger `mine` only makes shared harder to reach, so the plain reading
+    is the less conservative side. At 0 of 15,200 fits lost in the pilot this is immaterial.
+    Record it in the `red_reading` docstring.
+
+### Remaining notes (non-blocking, before registration)
+
+- **r1.** `tests/unit/test_few_cluster_adaptive_design.py:771-772` accepts either owner in
+  `READING_OWNERS` for every red row. So a row that `red_reading` reads as parametric would still
+  pass the test if it were claimed by `X54-adaptive-learners`.
+  - Fix: for each red positive, assert
+    `red_cells.OWNERS[key] == READING_OWNERS[red_reading(summary, rows, cell)]`.
+  - Assert that each red IID control takes its positive's owner.
+  - Assert that every predicted red that is red has its key in `PREDICTED_RED_OWNERS`.
+- **r2.** `nox -s docs` was not run on the roadmap rows. Run it before handoff, as CLAUDE.md asks.
