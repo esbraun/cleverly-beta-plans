@@ -81,3 +81,30 @@ One dated entry per step, newest last.
 - Extension (0a1e753f): V1 11/2,000 failures (predictive 0.025, passes), four confirmed departures at 6,000 (V1 treated cause 2 @0.52; V4 cause-1 difference, control cause 1, treated cause 2 @0.46), all first-quartile rows.
 - bc630ef4/8abe30d4: the clever covariate's quotient as Σ W S(u−) dΛ / S (no cancellation); SURVIVAL_FLOOR refusal removed, narrower DataError below 1e-250. Implementation review 2 approved with fixes (impl-review-a.md); minors fixed in 47a19d04. Review finding 2: both merged studies' recorded failures are this refusal, so both regenerate in PR A (plan 5.2 already regenerates continuous-time-survival; continuous-survival-functionals added).
 - Pilot rerun at 47a19d04 (brief a3): all cells from scratch, V1/V4 2,000, others 1,000. Then pilot-diagnosis.md for the departures, then the declaration.
+
+## 2026-11-14 19:45Z: V3 gated, pilot diagnosed, design re-review 3
+
+- Pilot rerun at 47a19d04 (aa2c4167): no fit lost. Adding V3 kept the count at 6,000, so Eric gated V3 (19:10Z, decision card). eff7744a/e9418d94: V2 the only reported cell; MEASURED_N falls to 500 if every V3 primary row passes; (a2) owns the heavy-weight cell only.
+- V3 extension to 2,000 (f30799f2): 5 kept refusals (3 combined-jump DataError, 2 no treated cause-2 event by 0.46), predicted bound exceedance 0.00014.
+- pilot-diagnosis.md (95566eb8, fixed in 2221f6b3): six first-quartile departures, none a defect; at 6,000 the five under-width rows will read red with intervals excluding 1, routed now: not gates, share floor stays 0.40, (a2). Design re-review 3: approve with fixes, all applied; plan 5.2 amended (both continuous-time studies regenerate on either path).
+- Next: declared run at 2221f6b3 (about 40 CPU-h, 60 with margin, cloud).
+
+## 2026-11-14 19:55Z: owed to X106 C1 (memory guard)
+
+- After the declared run lands and before PR A merges: replace engine.py's sparse `floored = (indices, ratios)` with one dense float64 (2,n,M) array of min(1, product/floor) (16·n·M bytes, data-independent, bit-identical), and tell the C1 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SaomNj6Tu4eeat8yb9BDjG). Result-neutral refactor: declare it in provenance-revisions.md if a manifest hashes engine.py.
+- Regenerations under S: if C1 has merged, cap jobs (C1 predicts ~3.3 GB per fit for the 4k cells: 3 jobs cloud, 9 local) or use tests.parallel.memory_capped_workers.
+- C1's exact numbers (20:35Z, rows/X106/C1/acceptance.md in plans): continuous-time-survival 1k cells ~0.2 GB per fit; 4k cells (both_fs_4k, both_cf_4k, positivity_4k) ~2.9 GB, ~3.1 GB with S's dense ratio array. If C1 has merged: at most 3 jobs on the cloud class, 8 locally; check jobs × (peak + 0.3 GB) ≤ available memory.
+- 21:49Z: C1 memory guard merged on main (#687, 132849b6). After the declared run: merge main into x6-part-a, add the dense ratio array (16nM) and the bc630ef4 walk temporaries to src/cleverly/survival/_memory.py, rerun tests/unit/test_continuous_survival_memory.py (peak ≤ prediction, within 10%).
+- 11-15 00:20Z: X106 C2 (bounded-memory continuous survival, plans branch claude/project-thread-6dfcms, rows/X106/C2/comparison-plan.md) lands on main without waiting; second to merge ports. walk() becomes a chunk-pass driver (move the `_direction(..., current)` change into it); predictable_covariance runs per unit block and drops the dense reach array; keep tests/unit/_continuous_dense_reference.py in step if PR A lands second. Restricted means differ from main in the last bits under C2, so a functionals regeneration on a commit with C2 doubles as C2's evidence.
+
+## RESTART HERE (2026-11-15 00:50Z, paused for usage)
+
+State: PR A code is final for the declared run at cleverly-tmle `claude/x6-part-a` @ 2221f6b3 (pushed, clean). The declared run of `continuous-survival-variance` is running on runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL93AhZHDcX1uji7zHgiNCaMR (started 11-14 19:37Z, ~10,000 of ~30,000 primary fits at 23:45Z; ETA ~08:00 to 10:00Z 11-15). It commits the record to `claude/x6-part-a` and reports to the X6 thread.
+
+Next steps, in order:
+1. When the runner reports: read `ship-rule.csv`, `floors.csv` and the verdicts; run `pytest -q tests/unit/test_continuous_survival_variance_design.py`. If S fails the ship rule, revert the default to `"influence_curve"` (regenerate.py red-cell readings say exactly what moves). First-quartile reds are expected and routed (pilot-diagnosis.md).
+2. Merge cleverly-tmle main into x6-part-a (C1 #687 memory guard, X101 PR 1 #671 _initial/_target split, release changes). Then: add the dense float64 (2,n,M) ratio array refactor (replace sparse `floored`; result-neutral, bit-identical) and the stable-conditional-risk walk temporaries to `src/cleverly/survival/_memory.py`; rerun `tests/unit/test_continuous_survival_memory.py`. Tell the C1 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SaomNj6Tu4eeat8yb9BDjG). If X106 C2 has landed, port per the 00:20Z note above.
+3. Regenerate both continuous-time studies on the merged commit (plan 5.2 amendment, needed on either path): `continuous-time-survival` (~100 CPU-h, local queue; if C1 is on main cap at 8 local jobs, 3 cloud) and `continuous-survival-functionals` (~16 CPU-h cloud). Write runner briefs from runner-brief-c.md / runner-brief-a.md.
+4. Implementation review of the merge and refactor, register the study (interval-audit screen row, clause-bindings rows, validation grid), open PR A, merge on green.
+5. After PR A: tell the X101 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SP6yrjhmKBfjXvT3nKP8hF) to rerun its subset-rho cells if S ships; then PRs B, D, F; E after X70 (b2).
+- 00:48Z: X106 C2 design accepted (plans #671, rows/X106/C2/comparison-plan.md section 7 = X6 porting); a continuation thread implements it on main without waiting for PR A.

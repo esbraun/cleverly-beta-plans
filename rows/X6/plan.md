@@ -1146,10 +1146,17 @@ failed ship rule keeps the IC.
   68 CPU-h, 90 with margin, about 130 at the cap. Cloud, one job per cell, each under 20 h on a
   4-core runner.
 
-### 5.2 Regeneration: if S only
+### 5.2 Regeneration: both studies, on either path
 
-**If IC:** no regeneration. Fix-3 PR 2's audit already covered the registered study (progress.md,
-21:00).
+**Amendment (2026-11-14, design re-review 3; impl review 2 finding 2).** bc630ef4 removed the
+survival-floor refusal (a rounding defect: the clever covariate now keeps its digits where the
+fitted survival is tiny). The committed failures of both `continuous-time-survival` (14 of 7,600)
+and `continuous-survival-functionals` (19 of 14,800) are that refusal, so both studies regenerate
+whatever the ship rule reads: under S if it ships, under the influence-curve default if not. Same
+law, cells, seeds and sizes. The "if IC" and "if S does not ship" lines below are superseded.
+
+**If IC (superseded):** no regeneration. Fix-3 PR 2's audit already covered the registered study
+(progress.md, 21:00).
 
 **If S** (rev 3's text):
 
