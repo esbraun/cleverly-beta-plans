@@ -1,0 +1,516 @@
+Verdict: fix then run pilots.
+
+# X54 PR D, S-a `few-cluster-floor-tmle` and S-b `few-cluster-floor-cross-fitted-ltmle`: pre-pilot design review
+
+Branch `claude/x54-part-d` at `a072d75b` (worktree `/home/user/x54-d`), commits `cd07fce5..a072d75b`
+on base `2e8de89e`. Plan rev 3.5, sections 1, 2.1 to 2.3, 2.6, 3.4, 3.6, 4.4, 4.4b, 5 (intro), 5.1,
+5.2, 5.7 to 5.9, 8 and 9; `sources.md`. Rules: `CLAUDE.md`, `docs/development/method-benchmarking.md`,
+`testing-strategy.md`, `docs/architecture-invariants.md`. No study or pilot was run.
+
+Severity counts: 4 blocker, 5 major, 9 minor.
+
+Scratch scripts behind the numbers below are in
+`/tmp/claude-0/-home-user/e8737d77-e897-565f-886f-50c220be171d/scratchpad/d/`, run with
+`PYTHONPATH=/home/user/x54-d/src:/home/user/x54-d` on a `"review"` stream label that no study reads:
+`withheld.py` and `ltmle_raise.py` (LTMLE withheld estimates at J = 4), `mini.py` and `why.py`
+(`fit_rows` at J = 4, lost-key causes), `sb.py` (S-b `fit_rows` at J = 4 and 10), `synth.py` (S-b
+synthetic rows and summary time).
+
+## Verified, no finding
+
+- **The jackknife is Fang et al. Section 3.3.** `jackknife_covariance` is
+  $\frac{J-1}{J}\sum_g(\hat\theta^{-g}-\bar\theta)(\hat\theta^{-g}-\bar\theta)^\top$, centred at the
+  mean of the leave-one-out values, as in `sources.md` 1(1). `TMLE._jackknife` and `LTMLE._jackknife`
+  call `refit` on `data.subset(keep)` with `frozen_folds=(refit_folds(folds, keep),)` and the full fit's
+  seed. So every nuisance is refitted and the targeting is redone, and the split is the drawn split
+  less the removed cluster, with no redraw. The interval keeps the fit's `reference_df` ($t_{J-2}$
+  below 40), as Fang's $t(M-2)$. Derived estimates take $\lambda^\top\hat\Sigma_J\lambda$ on the
+  inference scale. A refit that raises is caught and recorded with its error. A refit whose estimate
+  takes a parameter status (not `out_of_range_plugin`) makes that estimate's jackknife undefined. A
+  refit's own cluster-count status is ignored, which is correct: it says nothing about the point.
+- **Witnesses and mutations for part (c)** (`tests/unit/test_cluster_jackknife.py`). The $(J-1)/J$
+  factor is pinned against a linear statistic, with a $1/J$ mutation. The in-sample refits equal
+  independent fits to `1e-10`, and a fixed-nuisance mutation moves them by more than `1e-4`. Cross-fitted
+  refits keep the split less the cluster, and a redraw differs. The LTMLE refits equal independent
+  refits. The nuisance-term witness compares with a stacked-equation sandwich on 100 clusters. Its
+  precondition (IC variance off by more than 15%) holds, and the efficient-curve-only mutation fails.
+  There is a fold rule that reads the split (stratified case, with a $J < 2V$ mutation), the 5/10
+  and 9/10 cluster pairs, an empty-fold mutation, a withheld refit, a raising refit, the contrast's
+  quadratic form, a round trip and the band refusal. The tests pass with the floor and design tests
+  (90 passed).
+- **The R5 refusals and their reasons are right.** The learner rule admits `LogisticRegression`,
+  `LinearRegression`, `GLM`, a Super Learner of those, and classes declaring
+  `cleverly_learner_family = "parametric"`. It refuses the default library and adaptive learners
+  before any learner runs. Configuration refusals cover DR-TMLE, C-TMLE and AdaptiveIPTW (estimated
+  index or data-chosen covariates), `cv_evaluation`, fold targeting, repeats, a learned rule, an
+  incremental intervention, effect modification, `n_bootstrap` ("choose one variance"), SDR and IPSI.
+  Data refusals cover no `id=` and a continuous treatment. Each is a well-posed composition with no
+  linearization argument, refused with that argument stated (CLAUDE.md, scientific changes).
+- **`jackknife_refit_plugin`** is a parameter status that withholds the interval and keeps the point
+  and the plug-in diagnostic. Its record names the clusters and causes. Withholding is the honest
+  choice: dropping failed refits would make the jackknife of a selected subsample.
+- **No floor is lowered.** Every entry of `CLUSTER_INTERVAL_FLOORS` equals
+  `DEFAULT_POINT_INTERVAL_CLUSTERS` (10) or `DEFAULT_LONGITUDINAL_INTERVAL_CLUSTERS` (20). The family
+  hooks (`point_floor_family`, `longitudinal_floor_family`, `_support.interval_floor`) are tested
+  with a lowered-floor fixture. The tests cover each family at and below its floor, the
+  single-floor mutation, a DR-TMLE floor that needs a declared mechanism (with an
+  ignored-declaration mutation), and C-TMLE0, SDR and a repeated split keeping the default.
+- **Deviation 3** (`family_floor`: a failure at or above the anchor keeps the current floor) is
+  sound on merit. A failure at a shipped count cannot coexist with a lowered floor. Moving the floor
+  above the anchor needs a defect diagnosis first (plan 5.8). The M5 family product includes the
+  cells above the anchor, so a chance red there is sized. M3 asks for the defect-suspect route to
+  be returned, not implied.
+- **Deviation 4** ((B) withheld at $J \le p$) is plan 2.6 ("where $J - p < 1$ the candidate gives no
+  interval"). A reference that gives no interval loses availability, and scoring it as a miss in
+  the paired comparison is the honest reading.
+- **Deviation 6** ((C) is a second fit of the same draw) is sound statistically. The second fit is
+  deterministic given the draw, and `candidate_c` asserts its point equals (A)'s. The defect is in
+  how its failures propagate (B1).
+- **Deviation 10** (docs deferred): acceptable before the run. The option docstring and
+  `inference.md` already state the experimental label and the refusals.
+- **Seeds**: S-a uses `SEED` 20265411 and `RESAMPLING_SEED` 20265412, S-b uses 20265421 and
+  20265422, and no other module uses these values. Each draw uses
+  `stream_seed(STUDY, stream, "{law}/J{J}", replicate)` with the `"property"` and `"pilot"` labels.
+  The noise columns come from a child stream of the draw seed, and the length bootstrap uses
+  `stream_seed(STUDY, "length", cell)`. `test_the_two_studies_draw_distinct_streams` pins them.
+- **Commands**: both `regenerate.py` call `declared_run.run`, which accepts `--output`, `--jobs` and
+  `--fresh` only. The README smoke uses the shared `--replicates` smoke form. The pilot command
+  (`study`, `--output`, `--jobs`) is not a declared run.
+- **Plot and assessment coverage (Eric's requirement)**: the KINDS `tmle_jackknife`,
+  `tmle_jackknife_stacked`, `ltmle_jackknife` and `ltmle_jackknife_cross_fitted` are added, and the
+  plot matrix has two jackknife families. The truncation curve, marginal bounds and
+  omitted-variable limits refuse with `inference_gap` and F28. The E-value, refute and benchmark
+  run. The influence plot says the curve is not the reported variance. The floors add no kind,
+  because no floor moved. A withheld-refit kind is missing (m3). I did not finish a run of
+  `test_sweep_coverage`, `test_capability_row_sweep` and the plot matrix on the branch. On the shared
+  machine it passed 12 CPU-minutes per worker, and I stopped it. M5 asks for that run after the main
+  merge.
+- **Budget**: the measured S-a property phase (33.6 CPU-h at R = 4,000, jackknife 10.9, DR-TMLE
+  about 20) matches my arithmetic for the jackknife ($\sum J$ = 153, 114, 114 and 273 refits per
+  draw at 0.005 to 0.03 s). The 60 CPU-h declaration has a margin of 1.33 over R = 6,000 everywhere.
+  S-b: 14.2 measured and 22 declared. My `fit_rows` timings agree in order (`mini.py`: 180 J = 4 keys
+  in 13 s, (C) included). The pilot must re-measure (M4).
+
+## Answers on the listed deviations
+
+| # | deviation | judgement |
+| --- | --- | --- |
+| 1 | `FAILURE_BOUND` 0.05 | Right for the **property** bound: the plan's 0.10 exceeds `MAXIMUM_BOUND`, and G1 reads lost fits as misses either way. Wrong for the **primary** bound: both records set `failure_bound={"cleverly": 0.05}`, and `TestPrimaryBound` needs 0.01 for every registered study (B2) |
+| 2 | registered two-clause rule for the gates, part (c) and floors as functions | The G1, G2 and control verdicts are recomputed by the fast tier: `_few_cluster_rule` is a FamilyRule with a shared function, so `test_method_evidence`, the failure accounting and the ledger read them. Part (c) is not: (B) and (C) rows are diagnostics, so no verdict, accounting row, binding or red cell exists for them, and nothing recomputes the floors or the decision (M1, M3) |
+| 3 | failure above the anchor keeps the floor | Sound; return the defect-suspect route explicitly (M3) |
+| 4 | (B) withheld at $J \le p$ | Sound |
+| 5 | lost draws are lost keys; package GLM as columns | The key design is right for the main fit. Coupling (C) and the package-GLM refit to the (A) key is the defect: their failures delete (A)'s row (B1) |
+| 6 | (C) as a second fit | Sound; see B1 for its failure path |
+| 7 | parametric marker subclasses; d5 estimated loses about 12% | The markers change no fit and the learners are IRLS GLMs, so admitting them is right. The d5 losses are conservative for G1 (misses), not an upward bias, but they exceed the bound and have no declared reading, and d5 is treated as a floor family that does not exist in `src` (M2). (C) on separated study-GLM draws is outside the 2.6 argument (m7) |
+| 8 | pilot not run | See M4 for what it must produce |
+| 9 | excluded from the property differential | Not allowed as done. The documented job perturbs synthetic rows of uncommitted modules, and after the run the committed 4-million-row artifact enters the job by slug anyway (B4) |
+| 10 | docs deferred | Acceptable before the run |
+
+## Findings
+
+### B1 (blocker). A failure of (C), of the package-GLM refit, or of a withheld LTMLE estimate deletes (A)'s row
+
+`fit_rows` computes every arm inside one key, so any exception loses every arm of that fit and draw,
+including `t_reference` and `iid_t_control`. Three paths raise on draws where the main fit
+succeeded:
+
+1. **(C) with a failed refit.** `candidate_c` calls `fit_estimate(..., cluster_variance="jackknife")`.
+   When a refit fails, the estimate takes `jackknife_refit_plugin`, `with_jackknife` sets
+   `reference_df=None`, and `fit_estimate`'s check raises `AssertionError`. `candidate_c` catches only
+   `CapabilityError` and `DataError`.
+2. **(C) on a withheld main estimate.** A constant-arm estimate supplies no inference, so
+   `jackknife_estimates` attaches no record. `jackknife_reading` then raises "the (C) arm's estimate
+   carries no jackknife record".
+3. **Any withheld LTMLE estimate.** `fit_estimate` asserts `reference_df == J - 2` before reading the
+   status. A withheld LTMLE estimate has `reference_df=None`. `few_cluster_floor_ltmle.fit_estimate`
+   has the same check.
+
+Measured on the `"review"` stream:
+
+| fit, law, J | draws | keys lost | cause |
+| --- | --- | --- | --- |
+| `tmle_in_sample_known`, `equal10`, 4 | 60 | 21 (35%) | 17 path 1, 4 path 2 (`why.py`, `mini.py`) |
+| `tmle_in_sample_estimated`, `unequal_informative`, 4 | 60 | 11 | 10 path 1, 1 path 2 |
+| `ltmle_in_sample`, `equal10`, 4 | 400 | 29 (7.25%) | path 3, all `out_of_range_plugin` (`withheld.py`) |
+
+The (C) share falls as J rises, but every in-sample count from 4 up is exposed.
+
+The consequences reach the declared readings:
+
+- (A)'s G1 and both controls are scored with (C)'s refit failures as (A)'s misses.
+- The cell exceeds its 0.05 bound, so it reads `bound exceeded`, not a G1 verdict.
+- G2 is computed on the draws that survived, a selected set. Plan 2.2 says a withheld point counts
+  in the bias.
+- The withheld-by-cause publication is wrong.
+- `paired_counts` gives (C) misses on draws where (A) also has no row, which hides the asymmetry.
+
+The floors of the in-sample families would be raised by the candidate's failures. The 3-draw cost
+measurement did not reach these paths.
+
+`package_glm_columns` catches only `DataError`. Any other exception from the package-GLM refit loses
+the LTMLE (A) row too. S-b at J = 4 lost one key in 60 to the study learner's own `RuntimeError`
+("quasibinomial IRLS did not converge"). That one is a genuine lost main fit (`sb.py`).
+
+Fix:
+
+- Check `reference_df` only when `estimate.supplies_inference`.
+- Give (C) its own key (fit name `<fit>__jackknife`), so a (C) failure costs only (C)'s cell and
+  reads as a (C) miss in `paired_counts`. That is what the module docstring already promises ("it
+  costs that fit's cells one replicate and no other fit's"). Do the same for the package-GLM refit.
+  Failing that, catch every exception in both, record class and message (`jackknife_error`,
+  `package_glm_error`), and never re-raise.
+- Read (C) as withheld with (A)'s trigger when the main estimate withholds.
+- Add a unit test on three frames: the constant-arm draw, a failed-refit draw, and an LTMLE
+  `out_of_range` draw. On each, `fit_rows` must return every (A) and control row with the status
+  the main fit reports. Mutation: re-raising in `candidate_c` loses the key and fails the test.
+- The pilot then audits that (A)'s lost keys are exactly the main-fit failures (M4).
+
+### B2 (blocker). The primary failure bound must be 0.01
+
+`STUDY.failure_bound = {"cleverly": floor.FAILURE_BOUND}` (0.05) in both records is the **primary**
+bound. `tests/unit/test_failure_accounting.py::TestPrimaryBound::test_every_registered_study_declares_each_side_s_bound`
+requires `dict.fromkeys(sides, 0.01)` for every registered study. It is silent now only because the
+records are not in `registered()`. PR B hit this after merge. A bound also cannot be changed after
+a run that lost replicates (`test_a_bound_is_never_raised_after_a_run_that_lost_replicates`).
+
+The **property** bound (`FAILURE_BOUND` in each properties module) at 0.05 is right. It is the
+cap `MAXIMUM_BOUND`, the plan's 0.10 is not admissible, and G1 reads lost fits as misses whatever
+the bound. The primary phases (in-sample LTMLE at 10 clusters of `unequal_informative`, and 10 of
+`equal40`) call the fit directly, not `fit_estimate`. So a withheld estimate there is a row, not a
+loss, and 0.01 is attainable.
+
+Fix: `failure_bound={"cleverly": 0.01}` in both `StudyRecord`s, with the properties modules' 0.05
+unchanged. The design test asserts both values, and the comment above `FAILURE_BOUND` says which
+bound is which.
+
+### B3 (blocker). The declared red-cell owner is not in the owner table, and three red routes have no reading
+
+Both `regenerate.py` give a `finite-sample` red to "F28". `red_cells.owner_ids()` lists 44 ids, and
+neither `F28` nor any floor owner is among them. Only `X54-supplement-width` is, on the branch and
+on `origin/main`. So `test_red_cell_ledger` will fail at registration ("an owner that the id column
+does not list"). This is design-review-c B2 again.
+
+Under `reporting`, every count below a family's floor holds red positive cells. At J = 4 that
+covers most families: constant-arm and constant-node withholding alone is 5 to 7% on `equal10`, plan
+2.2. Three kinds of red have no declared reading at all:
+
+- **Lost-share reds.** The d5 estimated configuration loses 12 to 20% at J = 4 to `GLM`
+  singularity or separation (M2), so its cells read `bound exceeded`. The declared text makes that
+  a defect suspect.
+- **Control reds.** An IID control without power at 4 clusters is a predicted red (plan 5.1) with
+  no owner.
+- **Chance reds** at or above the expected floor (design-review-c, c-M1).
+
+Fix: add a roadmap owner row and paragraph, for example `X54-cluster-floor`, as PR B and PR C did.
+Its readings:
+
+- `below floor (availability)`: G1 red with a withheld-and-lost share above about 3%, shown-only
+  coverage consistent with 0.95, and the SE-ratio interval containing 1.
+- `below floor (finite-sample)`: the declared text.
+- `control power`.
+- `finite-sample (plug-in sizing)`: a red at or above the expected floor whose diagnosis finds no
+  defect, cited against the predictive figure.
+
+Map them in code (`RED_OWNER`, `declared_route`). Assert in the design test that the id is in
+`owner_ids()`. Any other red stays a defect suspect.
+
+### B4 (blocker). The studies cannot leave the property differential, and the job needs a declared size
+
+`fffd3361` removes both modules from `SYNTHETIC_MODULES`, deletes their eight `clause-bindings.csv`
+rows and empties `UNCOMMITTED_MODULES`. `method-benchmarking.md` ("The property differential") says
+the job perturbs synthetic rows of the uncommitted modules, and that each clause a subject uses must
+bind on that subject. Removing the modules means nothing checks before the run that the module's
+summary and the registered rule agree on these rows.
+
+The timeout reason is real, but it does not go away at registration. The job perturbs "the property
+rows of every committed study", so the committed artifact (3,976,000 rows over 1,050 cells for S-a;
+812,000 over 216 for S-b) enters by slug. `synth.py` builds S-b's synthetic rows in 16 s and
+summarizes them once in 113 s. S-a is about five times larger. Dozens of perturbations per subject
+would take hours, against a job of about 7,600 CPU-seconds and a 180-minute timeout.
+
+Fix (a reviewed harness change, in this PR):
+
+- Let a module declare a differential budget, for example `DIFFERENTIAL_BUDGET = 200`.
+  `synthetic_rows` passes it to `generate_property_rows(budget=...)`. Both modules already accept
+  `budget`, so the cells keep their shape and `requested_replicates` follows the budget.
+- For the committed subject, apply the same declaration as a replicate cap or as a declared subset of
+  groups (one group per fit and law at J = 4, the anchor and 39). The rule is one shared rule over
+  every cell, so a subset binds every clause.
+- Restore the eight binding rows and the `UNCOMMITTED_MODULES` entries. Measure the job's time with
+  both subjects, and record it in `method-benchmarking.md`.
+- Correct `regenerate.py`, which still says the module "is an uncommitted subject of the property
+  differential".
+
+### M1 (major). Part (c) has no verdict rows, so the fast tier recomputes none of it
+
+The (B) and (C) arms are `diagnostic` rows of `few_cluster_reference`, so they get no verdict,
+accounting row, binding or red cell. `admissibility` and `reference_decision` are module functions
+that no committed-artifact test reads. If (C) is admissible, plan 5.8 ships it as an option with
+support rows from $F_f(C)$ to 39. Those rows would cite evidence that the validation grid shows with
+no passing verdict, and that the fast suite never recomputes. Plan 3.6 placed
+`paired_noninferiority` in `property_verdicts.py` as a rule.
+
+Fix: publish the candidates as a verdict family, for example `few_cluster_candidate` (roles
+`candidate` and `reference`, grouped per fit, law and count on the first 2,000 draws).
+
+- Per cell, use the harness's S7 `coverage_gain_clause` with `floor=-0.03`. Its aligned fill reads a
+  candidate's lost draw as uncovered and (A)'s as covered, the worst case for the candidate. It
+  replaces the module's normal interval with the paired bootstrap; declare that change.
+- Add one pooled row per family with the $-0.01$ clause, as S-e's pooled clause.
+- Keep calibration and length as reported columns.
+- Declare now a fast-tier test that, once the artifact is committed, recomputes `family_floors`,
+  `decisions` and the M3 outcome from the committed rows. It asserts them equal to
+  `CLUSTER_INTERVAL_FLOORS` and to the shipped (C) status (default, option or refused).
+
+### M2 (major). `tmle_stacked_d5` is scored as a floor family that `src` does not have
+
+`ANCHORS` and `CANDIDATE_FAMILIES` treat `tmle_stacked_d5` as its own family, with its own floor and
+its own part (c) decision. `CLUSTER_INTERVAL_FLOORS` has no such key, and a stacked fit with five
+covariates reads `tmle_stacked`. So the shipped stacked floor would be set without the d5 cells. A
+d5 floor would have no consumer, and a "(C) wins for d5" outcome has no meaning in the package.
+
+The estimated d5 configuration also loses 12 of 60 draws at J = 4 on my stream. The causes are the
+treatment `GLM`'s "information matrix is singular" (11) and "a fitted probability within 1e-13 of 0
+or 1" (1). That is six parameters on as few as 8 to 70 rows (`why.py`), against the implementer's
+12%. As lost fits these are misses. That is conservative for G1, not an upward bias. The published
+shown-only coverage is conditional on the GLM running, which the plan accepts. But the cells exceed
+the 0.05 bound and read `bound exceeded`, an availability failure that the readings do not name.
+
+Fix:
+
+- Remove `tmle_stacked_d5` from `ANCHORS` and from the floor rule.
+- Treat its cells as configurations of `tmle_stacked` in the part (c) decision, as plan 5.7 frames
+  them ("to give (B) a cell where $p > 2$"). Rule 3 then reads (B) on d5 inside the stacked family.
+  (B) undefined at J = 4 and 5 counts as misses, which is (B)'s honest price.
+- Publish the d5 (A) verdicts and their floor reading as reported evidence. The docs state that the
+  stacked floor was measured at two covariates, and quote the d5 reading.
+- Hold the d5 lost-share reds under B3's `below floor (availability)` reading.
+- Record the choice in a plan revision.
+
+### M3 (major). The floor and part (c) consequences are prose
+
+Several outcomes have no function and no test:
+
+- Plan 5.7 rule 3: (B) is adopted only if it wins every compared family across S-a and S-b.
+- Rules 4 to 6: (C) becomes a default or an option, or is refused with the measured reason, and the
+  floor is recomputed under the default.
+- Plan 5.8 "anchor fails, diagnose as defect suspect".
+
+`family_floor` returns the anchor on a failure at or above it and does not say why, so a defect
+suspect and an honest "no lower count passes" look the same. Design-review-c M2 asked the same of
+S-e.
+
+Fix: add `declared_outcome(summary_a, rows_a, summary_b, rows_b)`. It returns, per family, the
+floor, the route (`lowered`, `kept: {count} fails`, or `defect suspect: {counts above or at the
+anchor}`), the (C) status, and whether (B) is adopted. Test it on constructed summaries, with a
+mutation per branch: a red at 15, a red at the anchor, (B) losing one family of four, and (C)
+inadmissible in one family.
+
+### M4 (major). The pilot must produce more than `pilot.csv.gz` before the redeclaration
+
+The pilot writes the rows and prints `sizing(summary)`. It does not persist lost keys or their
+causes, the summary, the predicted reds or their owners, (C)'s predicted admissibility, or timings.
+Before the redeclaration (after B1 to B4), the pilot (400 draws per cell, `"pilot"` stream) must
+commit these under each study's `tests/canonical/` directory:
+
+1. `pilot.csv.gz` (rows) and `pilot-failures.csv`, one row per lost key with fit, law, J, replicate,
+   exception class and message. The audit of B1: every lost (A) key is a main-fit failure.
+2. Per cell: withheld share by trigger (after m1), lost share by cause, shown-only and all-draw
+   coverage, SE ratio and the control's paired ratio, the package-GLM raised share, and (C)'s
+   failed-refit share.
+3. Per floor family (after M2): the expected floor $\hat F_f$, the R that the M5 rule picks
+   (steps of 400 from 4,000 to 6,000), the plug-in family figure with every control clause, the
+   predictive figure, and the predicted reds, each mapped to a B3 reading. Control cells where
+   clause 1 cannot reach 0.90 power are listed as predicted reds.
+4. Per part (c) family: the pilot's discordance between (C) and (A), and the family-wise probability
+   that a (C) as good as (A) passes clause (i) (plan 5.7, `admissibility_probability`). A value
+   below 0.95 is recorded as a predicted shortfall.
+5. Measured CPU-seconds per key by fit and J (main fit, (C), package GLM). If the measured total
+   exceeds 1.25 times the declared 60 (S-a) or 22 (S-b) CPU-h, the plan's rule sends it back to the
+   row thread.
+
+The design test then reads the committed pilot. It asserts `PROPERTY_REPLICATES` per family, the
+family figure at least 0.95 or the cap with the shortfall recorded, the predicted reds and their
+owners, and the (C) shortfall list. `README.md` and `regenerate.py` record the same. The pilot
+changes no rule, margin, law or ladder.
+
+### M5 (major). Merge `origin/main` before the pilot
+
+The base is 20 commits behind `origin/main` (`57ed060e`). Main merged #674 (the 12
+`time_to_event_boundary_node` plot-matrix rows), #676 (continuous-survival crossings) and #677
+(boundary-node multi-node). They touch `_inference_status.py`, `longitudinal/estimator.py`,
+`sequential.py`, `sensitivity/marginal.py`, `positivity.py`, `_capability_sweep_support.py` and
+`test_plotting_result_matrix.py`, all of which this branch also edits. `git merge-tree` reports no
+textual conflict.
+
+The `src` changes are hazard-path and boundary-node reach changes. S-a and S-b run the
+iterated-mean path, so the pilot numbers probably do not move. But the pilot, the redeclaration and
+the run must all be on the code that merges. The plot-matrix meta-test and `test_sweep_coverage`
+gates on main must also pass with the four new kinds and the two plot families.
+
+Fix: merge main, rerun the fast suite, the sweep, the plot matrix and the design test, then run
+the pilots.
+
+### m1 (minor). The commonest withheld cause is published as `other`
+
+`trigger_of` looks for the substring `"constant_cell"`, but the status is
+`"constant_arm_cell_plugin"`. A constant-arm row is labelled `other` (seen in `mini.py`). Fix: match
+`"constant_arm_cell"` and test every status in `TRIGGERS`, with a mutation.
+
+### m2 (minor). `sizing_inputs` reads draws from rows, not from requests
+
+`hits = all_draw_coverage * replicates` and `pilot_draws = replicates` use the summary's row count,
+which excludes lost draws. So `hits` is understated, and the predictive figure and the SE scaling
+read a smaller pilot. Fix: use `requested_replicates`, and test on a cell with lost draws.
+
+### m3 (minor). No sweep kind reaches `jackknife_refit_plugin`
+
+The four KINDS are clean fits. A withheld refit is a reachable state, and the plan says each new
+state must support or refuse every plot and operation. Fix: add `tmle_jackknife_refit_withheld`,
+the 4-cluster frame of `TestAWithheldRefit`, to KINDS with its `must_run` rows, and a plot-matrix
+family.
+
+### m4 (minor). User-facing refusal wording
+
+`JACKKNIFE_LEARNER_REFUSAL` says "no result read here shows". That is the row's internal
+vocabulary. Fix: "no published result shows that leave-one-cluster-out refits of {what}
+linearize".
+
+### m5 (minor). The lost half of the 4.4 accounting test is missing
+
+`test_g1_counts_withheld_rows_as_misses` covers withheld rows. Plan 4.4 also asks for 2 lost
+draws filled as misses by the accounting. Fix: add it through `property_failures` (it binds once B4
+restores the subject).
+
+### m6 (minor). (C) on separated study-GLM draws is outside the 2.6 argument
+
+The jackknife expansion needs smooth estimating equations with a nonsingular derivative. A
+separated last iterate of `QuasiBinomialGLM` is neither, so its leave-one-out values can jump. Fix:
+publish (C)'s shown-only coverage split by `package_glm_raised` for both LTMLE families, as Q15 does
+for (A), and state the split in the (C) docs if it ships.
+
+### m7 (minor). Family names differ between study and package
+
+The study's `drtmle_known` is `drtmle_cross_fitted_known_mechanism` in `CLUSTER_INTERVAL_FLOORS`.
+Fix: add a study-to-package mapping constant, tested against `FLOOR_FAMILY_NAMES`, and use it when the
+floors are written.
+
+### m8 (minor). Budget provenance
+
+The 60 CPU-h figure comes from 3 serial draws per cell, against the plan's 250. Fix: record the
+change and its measurement in a plan revision. Re-measure from the pilot (M4 item 5).
+
+### m9 (minor). The plan contradicts itself on pooling the two mechanisms
+
+Plan 5.7 says a candidate's result for a point family is "the worse of the two" configurations.
+Clause (ii) pools "counts, laws and configurations". `admissibility` follows clause (ii), so a
+one-point loss in one configuration can be diluted by the other. The per-cell clause still binds
+in each, and calibration counts take the conjunction. Fix: choose one in plan rev 3.6. Running the
+pooled clause per configuration and taking the conjunction matches "the worse of the two" and B4.
+
+## Order of work
+
+1. Merge main (M5).
+2. Fix B1 to B4, M1 to M3 and m1 to m9.
+3. Fast suite, sweep and plot matrix, and the property differential with both subjects (timed).
+4. Pilots (M4).
+5. Redeclaration commit with plan rev 3.6.
+6. Confirmation review.
+7. Runs.
+
+No finding asks for a change to a law, ladder, margin, R rule or gate threshold.
+
+## Confirmation (branch `f8cb2665`: `38c9a867`, `f349ecd7`, `bf884f27`, `40b2cd06`, then the main merge; plan rev 3.6 `675914d`, `fc5d29c`)
+
+Verdict: run pilots. No blocker or major remains. Five minors below can be closed in the
+redeclaration commit after the pilot. None of them changes a rule, a law, R or a gate.
+
+Checks run for this confirmation, at `-n 2`. The scratch scripts are in
+`/tmp/claude-0/-home-user/e8737d77-e897-565f-886f-50c220be171d/scratchpad/d/`.
+
+- `test_few_cluster_floor_design`, `test_cluster_jackknife`, `test_failure_accounting` and
+  `test_red_cell_ledger`: 199 passed.
+- The S-b property differential with both subjects present: 71 passed in 171 CPU-seconds.
+- A mutation of that differential (`mut/`): `candidate_verdicts` passing a pair at a gain lower
+  end of `PER_CELL_MARGIN - 0.05`. It fails 16 cases. These include the binding-witness tests of
+  both candidate clauses, per cell and pooled.
+- A smoke of `few_cluster_floor_pilot ltmle` at 4 draws per cell (`pilotsmoke.py`). It writes all
+  seven files.
+- A synthetic (C) row with a NaN point (`nanrow.py`). It summarizes, and only its cell's bias is
+  NaN.
+
+| finding | checked |
+| --- | --- |
+| B1 | `fit_estimate` checks `reference_df` only when an interval is shown. (C) is its own key, `<fit>__jackknife`, whose `_cells_of` is its candidate cell alone. `candidate_c` never raises: a refusal reads `jackknife_refused`, any other error reads `jackknife_error` with its class and message, and a withheld main estimate reads its trigger. The package-GLM refit catches every exception into its columns. Tests use the constant-arm, failed-refit and LTMLE out-of-range frames. The mutation that restores the old catch re-raises and fails |
+| B2 | `failure_bound == {"cleverly": 0.01}` in both records, with the property bound at 0.05 (`MAXIMUM_BOUND`). The design test asserts both |
+| B3 | The roadmap has an `X54-cluster-floor` row and paragraph with five readings. `declared_route` and `candidate_owners` assign them. The test asserts the id is in `owner_ids()` and each reading appears in the roadmap. A red at or above an anchor is held only through `NO_DEFECT_DIAGNOSES`, which is empty |
+| B4 | A module may now declare `DIFFERENTIAL_BUDGET` and `differential_cells()`. `declared_subset` applies them to synthetic and committed rows alike. Both modules are back in `SYNTHETIC_MODULES` and `UNCOMMITTED_MODULES`, with 12 binding rows. A test checks that the subset consists of whole groups and keeps each cell's shape |
+| M1 | The `few_cluster_candidate` family (S7 `coverage_gain_clause`, floor −0.03) and `few_cluster_candidate_pooled` (−0.01 per configuration, S7 fill) are FamilyRule clauses. `test_the_committed_runs_reproduce_the_shipped_floors` recomputes `declared_outcome` against `CLUSTER_INTERVAL_FLOORS` and `SHIPPED_JACKKNIFE` |
+| M2 | `tmle_stacked_d5` has left `ANCHORS`. The d5 fits are configurations of `tmle_stacked` in part (c), and their floor reading is reported under `D5_REPORTED`. `test_study_families_map_to_the_package_floors` pins this |
+| M3 | `declared_route` returns the routes `lowered`, `kept: {count} fails` and `defect suspect: {counts}`. `outcomes` and `declared_outcome` apply rules 3 to 6. Tests cover a red above the anchor, a red at the anchor with and without a diagnosis, (B) losing one family, and the (C) status per family |
+| M4 | The pilot writes `pilot.csv.gz`, `pilot-failures.csv` (main or jackknife key, class, call, message), `pilot-summary.csv`, `pilot-cells.csv`, `pilot-sizing.csv` (M5 sizing plus predicted reds with readings, controls below 0.90 power included), `pilot-candidates.csv` ((C) discordance and clause (i) probability) and `pilot-timing.csv` (main, (C) and package GLM CPU-seconds, projected against 1.25 times the budget). `test_the_declaration_reads_the_committed_pilot` reads them once they are committed |
+| M5 | `origin/main` is merged at `ace81996`. Main has since added #679 (`7e884473`, balance-over-time refusal codes, tests only). It does not touch S-a or S-b |
+| m1 to m9 | `STATUS_TRIGGERS` gives an exact map of statuses to triggers, with a test and a substring mutation. `sizing_inputs` reads requested draws. The kind `tmle_jackknife_refit_withheld` and its plot family are added. The refusal wording is changed. A lost-draw accounting test is added. (C) is split by the package-GLM result. `PACKAGE_FAMILIES` maps study families to package families. The budget is recorded in plan rev 3.6. The pooled clause runs per configuration |
+
+### The flagged decisions
+
+1. **Budget 250 → 60 CPU-h.** Accepted. The 4-draw S-b smoke projects 16.0 CPU-h against the
+   declared 22. The pilot's `pilot-timing.csv` makes the binding measurement (m-c3).
+2. **The (C) key reruns the main fit to check the point, and every (C) failure is a withheld
+   miss.** Sound. The rerun is deterministic, so the equality check guards that the jackknife
+   changes only the variance, and it costs one extra fit per (C) key. Reading every failure as
+   a (C) miss is the conservative choice for a candidate judged by non-inferiority to (A).
+   When the main fit itself raises, (A)'s key is lost and (C) reads a withheld miss. The S7
+   aligned fill then counts (A) covered, which is the worst case for (C). Two consequences are
+   cosmetic: such a row's point is NaN, which only blanks its cell's bias, and a main-fit
+   `DataError` is labelled `jackknife_refused` (m-c1). Keeping the package-GLM refit as
+   columns behind a catch-all is fine, because it never reaches a verdict.
+3. **B4 on one group per family and construction.** Sound, and it binds. The differential
+   checks that the rule and the module's shared function agree on code paths, not on
+   data-dependent cells. Every clause has a binding row, and my mutation was caught by both
+   candidate clauses' witnesses. S-b's subset gives its pooled rows three pairs (10, 20 and 39),
+   so the concatenation and start filter run there. The pooled functions are shared, so S-a
+   needs no second count. The S-a comment says "the smallest count, the anchor and 39", but its
+   groups sit at one count each; fix the comment (m-c2). On CI limits: about 300 + 190
+   CPU-seconds (my S-b run: 171) on a job of about 7,600 CPU-seconds with a 180-minute timeout
+   is under 7% more, and no shard holds both subjects. One limit stays: synthetic rows are
+   all shown, so before the run no withheld row reaches the differential. After the run, the
+   committed J = 4 groups in the subset will carry them.
+4. **Clause (i) on the S7 percentile bootstrap with `>=`.** Sound. Under a lost draw the S7
+   aligned fill is the harness's worst case for the candidate. The bootstrap of the mean paired
+   difference is no less valid than the normal form at 2,000 draws. Moving from `>` to `>=` at
+   −0.03 has measure zero for a continuous interval end. The design-test admissibility figures
+   still use the normal approximation, which is close at these sizes.
+5. **The pooled clause per configuration, bootstrapping the concatenated pairs.** Sound and
+   conservative. Resampling across cells ignores the strata, so the spread between cell means
+   enters the variance. That widens the interval and makes clause (ii) harder to pass, the safe
+   direction for a candidate. The per-configuration conjunction is "the worse of the two" of
+   plan 5.7 (m9).
+6. **(C) moved into `few_cluster_candidate`, with reds owned by `X54-cluster-floor`.** Sound.
+   A red candidate row is exactly what rule 5 reads as "not admissible there". It is a declared
+   consequence, not a defect, so the `candidate not non-inferior` reading is right.
+   `candidate_owners` holds every red candidate row, not only those below the admissibility
+   count. That is consistent with rule 5 and needs no change.
+
+### Remaining minors (close in the redeclaration commit; none blocks the pilots)
+
+- **m-c1.** When the main fit raised a `DataError`, `candidate_c` labels the (C) row
+  `jackknife_refused`. Label it `jackknife_error` (the main-fit failure) when `estimate is None`,
+  so the withheld-by-cause table does not count a GLM singularity as an R5 refusal.
+- **m-c2.** The comment on S-a's `DIFFERENTIAL_GROUPS` says three counts per group; the groups sit
+  at one count each. Correct the comment.
+- **m-c3.** `timing_table` projects at `PROPERTY_REPLICATES`, which is 4,000 before the
+  redeclaration. Project at the R that `pilot-sizing.csv` picks, and also at 6,000, so the 1.25
+  rule is read at the declared size.
+- **m-c4.** `pilot-sizing.csv` lists predicted reds for the floor families only, not for the
+  reported `tmle_stacked_d5` reading. Its cells are published verdict rows, so its predicted reds
+  (lost share at J = 4 and 5) should be listed with their readings too.
+- **m-c5.** `test_the_committed_runs_reproduce_the_shipped_floors` re-summarizes both committed
+  artifacts in the fast tier: about 4.8 million rows, and about 10 minutes for S-a at the S-b
+  rate I measured. Read the committed `property-summary` instead of re-summarizing, or keep the
+  recomputation in the differential job. Fix this before the runs are registered; the pilots do
+  not depend on it.
+
+The pilots may run as written: `python -m tests.studies.few_cluster_floor_pilot {tmle|ltmle}
+--jobs N`. With no `--output`, they write beside each declaration, as intended. Merge main again
+(the #679 test-only change) when the redeclaration is committed.
