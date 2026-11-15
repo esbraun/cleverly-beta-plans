@@ -23,3 +23,17 @@ One dated entry per step, newest last.
 - 2026-11-15: part K6 (this thread): comparison plan rev 2.1, design review (K6a READY, K6b withdrawn), implementation review (merge), acceptance review (REVISE on the band digest, fixed): the default Mammen band fill is 1.75x faster and the 100k conditional fit 1.84x, bitwise (`K6/acceptance.md`). Wave 2 threads C2, J1, K1, K4/K7/K8, L opened 11-14 23:58Z; G waits on Fix-15, X101, X104.
 - 2026-11-15 01:xxZ: part C2 (thread "Design bounded-memory continuous survival"): design note and comparison plan rev 2.1 in `rows/X106/C2/` (subject-chunked walk replaying per-unit state from the walk's history, bitwise with main for risk targets; event-support grid; threads as a second PR). Design review 1 REVISE (2 blockers, 9 majors, all adopted), re-review of rev 2: C2a READY, C2b READY, C2c REVISE (R2 adopted in rev 2.1). Implementation goes to an Opus-medium continuation thread.
 - 2026-11-15 00:55: part I implemented and reviewed (cleverly-tmle `claude/project-thread-ld3koj` @ e75413af; implementation review "merge" after remediation); halted for usage before the section 7 measurements and the PR. See `rows/X106/I/handoff.md`.
+- 2026-11-15 00:50Z: PAUSED on Eric's usage stop. State for restart (thread "Implement plans PR 646 next"):
+  part A done (#684, #685); part B done (#682); C1 done (#687, follow-up #688 by the C1 thread).
+  K6: code PR cleverly-tmle #692 merged by Eric at 00:47Z before CI finished; on restart, check
+  main CI for anything K6 turned red, then rerun the public 100k cell once on
+  main (`K6/evidence/2026-11-15/drive.py pub 100000 3 postmerge`, with the cand arm pointed at a
+  main worktree, as part A's `drive_main.py`) and record it in `K6/acceptance.md`. Wave 2 threads
+  (own state in their threads and lines): C2 design cmsg_01SGEzGjUnRawkmyRzYxJfL9UBJw7gA1WRiA2ekVvbj3wr,
+  J1 cmsg_01SGEzGjUnRawkmyRzYxJfL9GF25WBhFmF9qPKfdkCwEQm, K1 cmsg_01SGEzGjUnRawkmyRzYxJfL93F5j191rPk3HL4AGbUG64F,
+  K4/K7/K8 cmsg_01SGEzGjUnRawkmyRzYxJfL9LB6w8XKXdHKq9UMDmZv9b3 (plans #667; K4 now owns the
+  training-support preflight counts, K1 told to exclude them; K7b waits on part I), L
+  cmsg_01SGEzGjUnRawkmyRzYxJfL97YHyGx1hjCTeEoxpRQptSD. E, F, I: see their threads. G waits on
+  Fix-15, X101, X104; wave 3 (D, H, J2, J3, K2, K3, K5) waits on Fix-9, X70 (b2), X54 A/B, P1.
+  Routed to the coordinator: CoxHazard step-halving accepts a +inf trial likelihood (cox.py ~212),
+  needs a fix row. Main CI red at 132849b6 from X54 part e (#681), not X106.
