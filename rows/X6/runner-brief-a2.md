@@ -22,9 +22,8 @@ place, so the run's pilot check passes (`regenerate.pilot_refusals()` is empty a
 - Repo: esbraun/cleverly-tmle, branch `claude/x6-part-a`, commit `0cb80a56`.
 - Budget: about 40 CPU-hours (median 2.3 to 6.0 s per fit), 60 with margin, so about 10 to 15
   hours on 4 cores. Stop and report if it passes 24 hours of wall time.
-- I ran the 2-replicate smoke on this commit myself; skip it. (At 2 replicates the driver's
-  "coverage below 50%" join guard can fire by chance, which is why the smoke is not part of this
-  brief.)
+- Skip the smoke: I ran it at 2221f6b3, and 0cb80a56 changes only the class of two refusals.
+  (At 2 replicates the driver's "coverage below 50%" join guard can fire by chance.)
 
 ## Setup
 
