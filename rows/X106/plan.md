@@ -459,6 +459,10 @@ Profile-first, because the assessment measured none of these at scale.
   prediction and targeting stage records; share compatible fitted nuisance state across supported
   targets (ATT, ATC, counterfactual means, RR, OR, PAR, PAF, natural-course mean). Controlled
   direct effect: batch counterfactual predictions, 2.1 guard on the arm-by-level design.
+  *Amended by the K1 comparison plan (rev 2, design review 1 finding 11):* no guard is added.
+  Intermediate levels are only 0 and 1, so a CDE fit has at most `2K` counterfactual designs, the
+  order of a `K`-arm fit, its predictions are already batched in one fold pass, and K1a stops
+  holding those designs whole.
 - K2 C-TMLE: cache fold-local invariant predictions and loss inputs; report candidate and fit
   counts. Then the penalized logistic path: a dependency and compatibility audit of a maintained
   compiled glmnet implementation behind a verified adapter (weighted binary and symmetric
