@@ -33,6 +33,8 @@ none
 
 ## Runs in progress or pending
 
+S1 (p = 6, T = 4, 10k) at candidate 461c20af: baseline 138.7 s / 4,561 MiB, candidate 142.4 s / 439 MiB, bitwise (`evidence/2026-11-15/s1-prototype.log`).
+
 none running. Harness ready in `rows/X106/J1/evidence/2026-11-15/` (child.py with strict digest
 incl. statuses, summaries and ru_maxrss; drive.py; stats.py; witnesses.py w1-w9, w3c; replay.py
 for 7 survival-ctmle study keys). Prototype W1-W9 and replays bitwise (logs there), at older
