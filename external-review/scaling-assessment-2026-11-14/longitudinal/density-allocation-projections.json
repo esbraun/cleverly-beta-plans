@@ -1,0 +1,56 @@
+[
+  {
+    "n": 100000,
+    "p": 2,
+    "default_bins": 93,
+    "pooled_records_equal_mass": 4700000,
+    "dense_design_gib": 3.2916665077209473,
+    "index_only_design_gib": 0.10505318641662598,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  },
+  {
+    "n": 100000,
+    "p": 4,
+    "default_bins": 93,
+    "pooled_records_equal_mass": 4700000,
+    "dense_design_gib": 3.3617019653320312,
+    "index_only_design_gib": 0.17508864402770996,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  },
+  {
+    "n": 300000,
+    "p": 2,
+    "default_bins": 134,
+    "pooled_records_equal_mass": 20250000,
+    "dense_design_gib": 20.368024706840515,
+    "index_only_design_gib": 0.45262277126312256,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  },
+  {
+    "n": 300000,
+    "p": 4,
+    "default_bins": 134,
+    "pooled_records_equal_mass": 20250000,
+    "dense_design_gib": 20.66977322101593,
+    "index_only_design_gib": 0.7543712854385376,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  },
+  {
+    "n": 1000000,
+    "p": 2,
+    "default_bins": 200,
+    "pooled_records_equal_mass": 100500000,
+    "dense_design_gib": 150.5054533481598,
+    "index_only_design_gib": 2.246350049972534,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  },
+  {
+    "n": 1000000,
+    "p": 4,
+    "default_bins": 200,
+    "pooled_records_equal_mass": 100500000,
+    "dense_design_gib": 152.00302004814148,
+    "index_only_design_gib": 3.7439167499542236,
+    "scope": "whole-sample single pooled design, excludes copies/targets/arrays; cross-fit training table uses fewer rows"
+  }
+]

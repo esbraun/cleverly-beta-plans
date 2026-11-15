@@ -1,0 +1,17 @@
+{
+ "python": "3.13.14 (main, Jul 18 2026, 17:02:37) [Clang 22.1.3 ]",
+ "platform": "Linux-6.18.44-fc-v470-x86_64-with-glibc2.39",
+ "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "nproc": 4,
+ "cpu_quota": null,
+ "memory_max": null,
+ "MemTotal": "16473776 kB",
+ "MemAvailable": "15622244 kB",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "pandas": "3.1.1",
+ "threads": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR = 1 per run",
+ "baseline": "1e6b8c8de7cd5d157b98492e6ec4e83a1fa0a5ec",
+ "candidate": "755a13e698209872aa4e6f3baaa788a65729f7bb"
+}

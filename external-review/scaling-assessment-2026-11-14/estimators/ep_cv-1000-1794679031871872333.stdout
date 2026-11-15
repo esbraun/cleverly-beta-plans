@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "ep_cv"}
+{"case": "ep_cv", "n": 1000, "operation_s": 0.35109069400004955, "peak_rss_resource_mib": 198.49609375, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 2, "threads": 1, "fixture_modifier": "W1 uniform(-1,1), remaining W normal", "sieve": "default additive cosine, sizes 1 through 6 selected by CV", "default_sieve_cv": true, "chosen_sieve_size": 1}, "estimate_names": []}

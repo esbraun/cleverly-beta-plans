@@ -3,7 +3,7 @@
 Refutation, the truncation curve and the simulated common cause for continuous-time survival
 fits (`ContinuousSurvivalResult`, X91 part G). cleverly-tmle base: main `7da99c5` (after #656).
 Roadmap: `docs/roadmap.md:827-845`. Evidence that opened the row:
-`rows/Fix-15/coverage-review.md` item 1. X6 (#657) shipped the facades and the refusal records
+`rows/X101/coverage-review.md` item 1. X6 (#657) shipped the facades and the refusal records
 this row lifts.
 
 ## Rev 2 changes

@@ -1,0 +1,1 @@
+{"case": "msm", "n": 300000, "operation_s": 4.04068863700013, "peak_rss_resource_mib": 502.23828125, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 2, "threads": 1, "pseudo_learner": "sklearn LinearRegression", "times": 2, "regimens": 2}, "estimate_names": ["msm_regimen[intercept]", "msm_regimen[duration]"]}

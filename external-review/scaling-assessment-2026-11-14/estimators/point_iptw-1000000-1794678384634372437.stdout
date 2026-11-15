@@ -1,0 +1,2 @@
+{"event": "operation_start", "case": "point_iptw"}
+{"case": "point_iptw", "n": 1000000, "operation_s": 6.9130880790003175, "peak_rss_resource_mib": 830.8515625, "metadata": {"seed": 20261114, "p": 4, "learner": "LinearRegression reduced-outcome / sklearn LogisticRegression treatment", "folds": 3, "targets": 1, "threads": 1, "targeting": {"mean": {"n_iter": 2, "n_solver_calls": 1, "converged": true, "failure": null, "trace": [3.777213391606684e-05, 1.2311748784353577e-08, 4.012987982737522e-12]}}, "iptw_rounds": 2, "iptw_stop": "tolerance"}, "estimate_names": ["ate"]}

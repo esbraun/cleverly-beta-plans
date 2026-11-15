@@ -1,0 +1,1 @@
+{"case": "ep", "n": 100000, "operation_s": 0.5311903340000299, "peak_rss_resource_mib": 249.078125, "metadata": {"seed": 20261114, "p": 4, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 2, "threads": 1}, "estimate_names": []}

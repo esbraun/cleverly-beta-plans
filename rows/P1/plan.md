@@ -42,6 +42,12 @@ disagree with the list below, the list and the code win. Each change, with what 
 | red-cell readings, the 1.5x smoke cost gate, `SMOKE_TIMINGS` and `RUN_FILES` in code: `tests/canonical/<study>/regenerate.py`, the study modules (S7) | both | the plan-only readings and file list |
 | `StudyRecord.modules` adds `inference/influence.py`, `results.py`, `multiplier.py` (N4) | projection-compositions | the shorter list |
 
+Declaration (2026-11-14, cleverly-tmle 07943c57): the projection-compositions pilot (cf8219fc)
+computes R = 20,400, now `BUDGETED_R`, so that run costs about 170 CPU-h single-thread (10.7 h on 16
+cores) and the 58 CPU-h below is superseded. The diagnosis (`rows/P1/pilot-diagnosis.md`) found no
+defect; its red-cell reading is declared in code (`DIAGNOSED_READINGS`, `DEFECT_SEARCH_BELOW` =
+0.965, and the regenerate docstring). Laws, margins, cells and learners are unchanged.
+
 New budgets, single-thread CPU-hours from measured seconds on this container (smokes on the
 smoke streams; N1): `projection-compositions` 58 for the run at R = 6,000 plus 25 for the pilot;
 `learned-rule-ep-declared` 211 for the run (S 7,200, L 7,200, `optimal__L` 2,400, control 500,

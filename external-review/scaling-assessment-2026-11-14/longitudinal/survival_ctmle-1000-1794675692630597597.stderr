@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 48, in <module>
+    engine=cls({'always':1,'never':0},**kwargs)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/collaborative.py", line 1568, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+    ...<41 lines>...
+        **refused,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 8092, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        regimens,
+        ^^^^^^^^^
+    ...<30 lines>...
+        **refused,
+        ^^^^^^^^^^
+    )
+    ^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5077, in __init__
+    self._validate_settings()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/collaborative.py", line 1622, in _validate_settings
+    raise CapabilityError.from_refusal(refusal)
+cleverly.exceptions.CapabilityError: SurvivalCTMLE fits its candidate mechanisms as the main-term logistic models of the source, so it takes no treatment_learner=, censoring_learner=, competing_learner= or pseudo_learner=. outcome_learner= fits the initial event hazard. Pass the hazard learner as outcome_learner=.

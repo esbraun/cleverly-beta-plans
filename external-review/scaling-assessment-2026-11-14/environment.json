@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-14",
+  "source_commit": "619ce112172e11698c4774d752b4f627cad3ffda",
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu_quota": "400000 100000",
+  "memory_limit_bytes": 17179869184,
+  "dependencies": {
+    "cleverly": "0.2.5",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "polars": "2.1.0",
+    "narwhals": "2.28.0",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "threadpoolctl": "3.8.0",
+    "pytest": "9.2.0",
+    "psutil": "7.2.2"
+  },
+  "dependency_setup": "uv sync --locked --extra all using external UV_PROJECT_ENVIRONMENT; pytest and psutil added for harness tooling",
+  "source_initial_git_status": "",
+  "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "visible_cpu_count": 5,
+  "affinity_cpu_count": 5,
+  "thread_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1"
+  },
+  "observations": "Synthetic exploratory single runs; heavy jobs serialized, initial small smoke/import work overlapped and is annotated in family artifacts."
+}

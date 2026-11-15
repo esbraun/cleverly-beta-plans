@@ -1,0 +1,1 @@
+{"case": "long_ipw", "n": 1000000, "operation_s": 8.417492375000165, "peak_rss_resource_mib": 1016.05859375, "metadata": {"seed": 20261114, "p": 2, "learner": "parametric GLM", "folds": 1, "targets": 3, "threads": 1, "times": 2, "regimens": 2, "simultaneous": false}, "estimate_names": ["ey_regimen[always]", "ey_regimen[never]", "ate_regimen[never vs always]"]}
