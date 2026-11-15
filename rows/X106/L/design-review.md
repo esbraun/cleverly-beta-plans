@@ -340,3 +340,242 @@ Phrase it as existing behaviour, so a reader does not take it for a new effect o
    entry point, baseline, diagnosis, change, library alternatives, fixtures, limits, witnesses,
    studies (none move), owner and rollback.
 6. **Default.** No budget (finding 13).
+
+## Round 2 (rev 2)
+
+Reviewed: `rows/X106/L/comparison-plan.md` rev 2 (commit `c50a9a8`). Code: cleverly-tmle main
+`b2cc2573`. Reviewer: Opus design review (medium), 2026-11-15, independent of the implementer's
+context. Method: source reading plus small snippets with the repository venv (pickle,
+`cloudpickle`, `joblib` and `copy` round trips of `dict` subclasses shaped like section 3.1). No
+test suite was run.
+
+### Verdict
+
+| component | verdict | gating findings |
+| --- | --- | --- |
+| L budgeted assessment cache | REVISE | 15, 16 |
+
+Rev 2 takes every round-1 finding, and twelve of the fourteen are fully resolved. Two new majors
+remain. Some rows that rule 1 makes evictable fit learners on a request: the derived risk ratio on
+guarded DR-TMLE and AdaptiveIPTW, and the omitted-variable bound under
+`assume_consistent_mechanism=True` on a selecting C-TMLE fit. Rule 2's markers only partly catch
+them. Rule 2 also makes every composite that contains a refit pinned, and a pinned composite holds
+the row-scaling reports, so the budget cannot free them on the sweep's own `assess` call. Both can
+be fixed in the plan text. Counts: **blocker 0, major 2, minor 3, nit 2.**
+
+### Resolution of round-1 findings
+
+1. **Resolved.** Every `refit` row is pinned. The "estimator declares a seed" test is gone. W3 is
+   rewritten with the `LassoCV(cv=KFold(shuffle=True))` control, and M1 states that this battery
+   pins 0 bytes. Two gaps remain: the same hazard on rows that are not declared refit (finding 15),
+   and a W3 control that rule 2 makes vacuous (finding 17).
+2. **Partly.** The four call patterns, the classified site table, the process-wide counter, the
+   `map_parallel` marker and the W9b dynamic witness all landed. Three gaps remain. The plan does not
+   say that a serial `map_parallel` call (`n_jobs=1`) marks. A fit with `cross_fit=False` fits its
+   learner without `map_parallel` (`estimators/_nuisance.py:1233-1245`). The sentence "sklearn's
+   `check_random_state(None)` … rule 1's refit pinning is what covers it" is false for the retarget
+   and summarize rows of finding 15.
+3. **Resolved.** The continuous-survival curve is pinned as a refit and has left W2. Rule 2 alone is
+   now shown by a monkeypatched `summarize` operation, with a mutation control.
+4. **Partly.** The design now stores the evictable set, defines `__reduce__`, overrides
+   `copy`/`__copy__`/`__deepcopy__`, and extends W7. Finding 18 has two gaps: a tuple state needs an
+   explicit `__setstate__`, and a stale evictable record can come back when a key is written again.
+5. **Resolved.** The plan chose over-counting with no back reference and no identity exclusion. That
+   is sound and simpler. W4b and its mutation control test the stop rule. The stop rule can still
+   under-count in one case (finding 19).
+6. **Resolved.** The plan records the curve cache as empty, and W1 asserts that it stays empty.
+7. **Resolved.** Operations are enumerated from the facades, a literal scan covers direct
+   `_cached` calls, and the alias flag is defined. Finding 15 adds that the classification must use
+   the row resolved for the request, not the family's default row.
+8. **Resolved in the plan, evidence not yet committed.** The working tree has
+   `stage0/sweep_inventory.json` untracked, `sweep_inventory.py` and `.log` modified, and an
+   untracked `__pycache__/`. Commit the JSON, the script and the log, and leave out `__pycache__`,
+   before implementation starts. This gates only the diagnosis text.
+9. **Resolved.** W1 counts recomputes and has a mutation control, W6 is folded into the existing
+   sweep, and the plan states the CI cost. W1's claim that "the evicted set holds every row-scaling
+   entry present" has to change after findings 15 and 16.
+10. **Resolved.** The plan states the `tracemalloc` start and drop rules, puts absolute RSS beside
+    M1, and claims retained bytes only, not peak RSS.
+11. **Resolved.** M5 now has its RSS limit, the plan gives a reason for skipping 300k, and the
+    REVISE rule for the M3 pilot is stated.
+12. **Resolved.** The attribute is now `max_bytes`, outside the facade-level guard, and the shared
+    validator gains `name=`. Nit 21 concerns that validator's docstring.
+13. **Resolved.** The user-guide policy paragraph is planned.
+14. **Resolved.** The plan now phrases the `clear()` caveat as behavior that exists today.
+
+### 15. Major. Rule 1 makes evictable some rows that fit learners on a request
+
+Rule 1 makes a row evictable when it is `summarize` or `retarget` and `deterministic_from_saved`, and
+it names `sensitivity.derived_risk_ratio` explicitly. Finding 1's hazard does not depend on the
+declared `execution` value. It applies to any compute that fits a learner: a nested splitter that
+`seed_unset` cannot reach, a learner that reads `np.random` directly, or thread nondeterminism. The
+following computes fit learners although their rows are not declared `refit`:
+
+- **Derived risk ratio on guarded DR-TMLE.** `_derived_risk_ratio` calls `estimator.retarget`
+  (`sensitivity/_derived.py:46-60`). On a fit that solved its corrections, the targeting alternation
+  refits the reduced regressions through the `_reduction` closure (`estimators/drtmle.py:1058-1100`,
+  then `_fit_reduced` at `:1219-1290`). Those learners are seeded only by `estimator.random_state`
+  (`estimators/tmle.py:4549-4555`), so on an unseeded fit they are not seeded at all. The package
+  already prices this same step as a refit for the truncation curve (`assessment.py:1146-1169`,
+  `refits_reduced_regressions`), but nothing does so for the derived ratio. Stage 0 lists DR-TMLE's
+  derived ratio as a row-scaling entry, so the plan intends to evict exactly this entry.
+- **Derived risk ratio on AdaptiveIPTW**, which is in `DERIVED_METHODS` (`_derived.py:21-23`). Its
+  retarget fits the reduced regressions: "unlike a TMLE retarget this runs learners"
+  (`estimators/iptw.py:1507-1510`).
+- **`omitted_confounding`, `robustness_value` and `contour` with `assume_consistent_mechanism=True`
+  on a selecting C-TMLE fit.** `_consistent_draws` refits the treatment learner on every draw
+  through `_full_mechanism` and `cross_fit_predictions` (`sensitivity/omitted_variable.py:1132-1170`
+  and `:1286-1291`). `_consistent_mechanism_gated` lifts the row to available but leaves `execution`
+  as `"summarize"` (`assessment.py:5502-5525`).
+- **`evalue`.** Its row is rebuilt for each estimand (`assessment.py:5422-5433`), and the
+  `response_sd` feature turns it into a refit that fits a regression of Y² (`:5409-5412`,
+  `sensitivity/_outcome_moments.py:48-70`). A rule that reads the family's capability table, which
+  holds the default estimand's row, can make an explicit-estimand request evictable even though it
+  refits. The derived-ratio branch of `evalue` reads the derived entry
+  (`sensitivity/evalue.py:984`). It becomes safe once that entry is pinned and finding 16 lands.
+
+Rule 2 catches these only where the fit passes through a `map_parallel` that marks. The plan does
+not say that a serial call marks, and a fit with `cross_fit=False` fits without `map_parallel`
+(`_nuisance.py:1233-1245`). This also contradicts W1 and W9b. The `drtmle` sweep kind cross-fits
+(`tests/conftest.py:319-335`, `n_folds=3`), so its derived ratio enters `map_parallel`. If serial
+entry marks, that entry is pinned, and W1's "evicted set holds every row-scaling entry" fails. If it
+does not mark, the entry is evictable while it fits learners.
+
+Remediation:
+- Classify each request from the row resolved for that request, as `_invoke` sees it:
+  `_capability_for_arguments(operation, effective)` followed by `_request_gated`. Do not use the
+  family's default table. State this in 3.3.
+- Pin `sensitivity.derived_risk_ratio` when `refits_reduced_regressions(result)` holds or the
+  method is `adaptive_iptw`. Prefer a declaration in the code: have `_consistent_mechanism_gated`
+  set `execution="refit"` on a selecting C-TMLE request. That is a correction to the capability
+  row, following the precedent of `assessment.py:1146-1169`, and it needs no compatibility shim.
+- Make rule 2 a guard on learner fitting as well. Add `note_fresh_entropy()` (or a sibling
+  `note_learner_fit()`) to `learners/_fitting.fit_learner`, which is the choke point for the
+  cross-fit fit closure (`_nuisance.py:1381`), the Super Learner, density and reduced fits. State
+  that `map_parallel` marks on every entry, the serial path included. Rewrite "no evictable row is
+  expected to mark" and the sklearn sentence to match.
+- W1: on `drtmle` (and on AdaptiveIPTW if a kind builds one), the derived ratio is pinned and is
+  reported in `pinned_nbytes`. The claim becomes "every row-scaling entry present is evicted,
+  except those listed as pinned". W9b: run the dynamic check over all `KINDS` inside the existing
+  `test_capability_row_sweep.py` parametrization, as W6 does, instead of only W1's subset. Add
+  explicit cases for a consistent-mechanism C-TMLE request and an `evalue` request with
+  `response_sd`. In the docs and in claim 2, note that DR-TMLE's derived ratio (about 8n per
+  contrast) is pinned.
+
+### 16. Major. Marks propagate to composites, so a composite that holds the row-scaling reports gets pinned
+
+Rule 2 says that a change in the counter during `compute` pins the entry, "an enclosing `run_all`
+too". The counter is process-wide and is snapshotted around the whole compute, so every mark made
+inside a nested `_cached` compute also pins every enclosing entry. On a seeded fit,
+`assess(include_refits=True)`, which is W1's own fill call, runs `refute`, `benchmark` and similar
+rows inside `run_all`. Each enters `map_parallel` or fits a learner, so each marks (more so after
+finding 15). The `run_all` entries are then pinned. Each `AssessmentItem` keeps `_report` by
+reference (`assessment.py:2717-2723`, and `validate` at `:4794-4799`), so a pinned `run_all` keeps
+every member report alive, `sensitivity.elements` at about 32n included. Evicting the `elements` key
+then frees nothing, and the bytes move into `pinned_nbytes`. `evalue` on DR-TMLE, which encloses
+the derived ratio, is pinned the same way. The marks do not justify this. A pinned member is served
+as is on recompute, as 3.3 already says, so a recomputed composite is bitwise.
+
+Remediation: credit each mark to the innermost `_cached` compute that is running. Keep a
+per-context stack of nested computes and subtract the marks counted inside nested `_cached` calls
+from the enclosing call's delta. An enclosing entry is then pinned only by marks made in its own
+code, outside any nested `_cached`. A concurrent thread still over-pins, which is safe. Witness: on
+a seeded fit, after `assess(include_refits=True)` and `evict()`, both `run_all` entries are evicted,
+and the `tracemalloc` bytes of the `elements` entry are released (the W4 mechanics). Mutation
+control: let nested marks propagate again, and the test fails.
+
+### 17. Minor. The W3 mutation control is vacuous while rule 2 is active
+
+The control marks `refute` evictable on a seeded `LassoCV(cv=KFold(3, shuffle=True))` fit and
+expects the bitwise recompute to fail. `refute` refits through `map_parallel`, or through
+`fit_learner` after finding 15, so rule 2 pins it. Nothing is evicted, and the failing comparison
+is never reached. Change: the control disables both rule 1's refit pin and the counter snapshot
+(for example by monkeypatching the classification function), and it asserts that the entry was
+recomputed before it asserts the mismatch.
+
+### 18. Minor. Two persistence gaps remain in the `__reduce__` design
+
+Snippets with the venv, Python 3.13:
+
+- A `dict` subclass whose `__reduce__` returns a **tuple** state with no `__setstate__` fails to
+  load. `pickle.loads(pickle.dumps(c))` and the `cloudpickle` round trip both raise
+  `UnpicklingError: state is not a dictionary`, and `copy.copy` raises `TypeError`. The default
+  `BUILD` reads a 2-tuple as `(dict_state, slot_state)`. With `__reduce__` returning
+  `(cls, (), (max_bytes, evictable), None, iter(items))` and an explicit `__setstate__`, `pickle`,
+  `cloudpickle`, `joblib.dump`/`load`, `copy.copy` and `copy.deepcopy` all keep the entries, the
+  budget and the evictable set, and they give independent side maps (`cls()` runs `__init__`).
+  `dataclasses.replace` gives an empty cache with no budget.
+- `pickle` applies the dict items **before** `BUILD`. `copy._reconstruct` applies the state
+  **before** the items. A `__setstate__` that reads the items, for example to record value
+  identities, raises `KeyError` under `copy.copy`. A `__setitem__` override that clears a flag
+  empties the evictable set of every copy (both checked). The plan's explicit
+  `__copy__`/`__deepcopy__` avoid the problem. State that `__setstate__` must not read the items.
+- The plan prunes only the size and recency maps on read. An evictable key that is removed (`pop`,
+  `del`, `clear`) and then written again by `update`, `setdefault` or a direct assignment from
+  outside `_file` keeps its old evictable record. That breaks "any key without an evictable record
+  is pinned". The same happens when an evictable key is overwritten in place.
+
+Change: name `__setstate__(self, state)` and say it reads no items. Persist only the evictable keys
+that are present (`evictable & self.keys()`). Record the value's `id` at filing in `_file`
+(`evictable: dict[key, int]`), treat an entry as evictable only while
+`id(dict.__getitem__(self, key))` equals that record, and drop stale records in each eviction pass
+and in `info()`. Rebuild the ids lazily after load, not in `__setstate__`. State that a cache loaded
+with a budget is not evicted until the next filing, `evict()` or assignment to `max_bytes`. Add to
+W7: re-inserting an evicted key after `pop` makes it pinned, a copy keeps the evictable set, and a
+tuple state round-trips under `pickle`, `cloudpickle` and `joblib`.
+
+### 19. Minor. The stop rule can under-count an entry that owns a fitted object
+
+Section 3.4 stops the walk at `BaseEstimator`, at "the package's estimators and data containers",
+and at results. It then argues that the accounting only over-counts. That holds only if every stop
+object is shared with the result. An evictable report that owns a freshly fitted learner or
+estimator would count only that object's header, and the budget would retain more than it reports.
+After finding 15, no evictable row is expected to fit, but nothing checks it. Change: list the stop
+types concretely. In W1, record every stop object that the walk of an evictable entry meets, and
+assert that each one is identical to an object reachable from the result's fields. This is a check
+in the test only, so production pays nothing for it. In 3.4, condition the over-count sentence on
+that check.
+
+### 20. Nit. W9b and W1 statements need restating after 15 and 16
+
+As written, W9b ("no evictable row moves the counter") includes the `run_all` entries. Those mark
+whenever they include refits. Restrict W9b to rows, or count only the marks credited to a compute's
+own code (finding 16). Update W1's evicted-set assertion as finding 15 says.
+
+### 21. Nit. The shared validator's docstring
+
+`check_max_memory_bytes` documents `None` as "the memory available now" (`utils/memory.py:202-203`).
+When it gains `name=`, say that the caller decides what `None` means, and that `max_bytes` treats it
+as "no budget". Otherwise the docstring contradicts the attribute it now serves.
+
+### Answers to the specific checks
+
+- **Eviction rule (3.3).** Pinning refits is right. The evictable list is right for `validate`,
+  `diagnostics.influence` (built from stored estimates by `influence_report`), the `summarize` rows
+  and the two `missingness` rows. `missingness` and `tipping_gamma` use their own tilt solver over
+  stored nuisances and fit nothing. The derived ratio, the consistent-mechanism bounds and the
+  per-request `evalue` row are not right (finding 15). `run_all` and `evalue` are right only once
+  marks are credited to the innermost compute (finding 16).
+- **Every `summarize`/`retarget`, `deterministic_from_saved` row.** The rows that fit no learner:
+  `elements`, `omitted_confounding`, `robustness_value` and `contour` without the consistent
+  mechanism (`_elements_for`, `omitted_variable.py:1662` onward, fits nothing), `evalue` on its
+  `summarize` branches, `missingness`, `tipping_gamma`, the point `truncation_curve` on TMLE and
+  C-TMLE (`ctmle.py:3590-3621` continues targeting from stored state), and the stored-artifact
+  summaries of every family. On a guarded DR-TMLE fit, the point `truncation_curve` is declared
+  `refit` (`assessment.py:1146-1169`) and is therefore pinned, so it is fine. On AdaptiveIPTW it is
+  unavailable (`:1011-1026`). The rows that do fit learners are the four cases of finding 15. The
+  effect-modification refit rows are declared `deterministic=True` but are `refit`, so they stay
+  pinned, and their cache is empty in any case.
+- **Process-wide counter and `map_parallel` marker.** Making the marker process-wide is right.
+  Marking on entry to `map_parallel` is right only if the serial path also marks, and it misses the
+  in-sample fits. Finding 15 adds the `fit_learner` marker. Snapshotting around the whole compute
+  over-pins composites (finding 16).
+- **Persistence.** The design works with `pickle`, `cloudpickle`, `joblib` and `copy`, with the
+  changes in finding 18.
+- **Accounting stop rule (3.4).** Over-counting is sound, and the 2x bound for `run_all` sharing is
+  fine. Finding 19 covers the one way it can under-count.
+- **`max_bytes`.** Resolved (nit 21).
+- **Witnesses and measurements.** W2, W4, W5, W6, W7 and W8 and M1 to M7 are adequate as revised,
+  with the W7 additions of finding 18 and the W1 and W9 changes of findings 15, 16 and 20. W3's
+  control needs finding 17. M1's "pinned bytes 0" holds for the default battery without refits on a
+  multi-arm fit, because the sensitivity rows are deferred there and `marginal_bounds` is `refit`.

@@ -1,8 +1,9 @@
 # X106 part L comparison plan: assessment cache budget
 
-Rev 2, 2026-11-15 (cloud thread "Budget the assessment cache"). Rev 2 adopts every finding of
-[design review 1](design-review.md) (REVISE: 5 majors, 7 minors, 2 nits); finding numbers are cited
-where each change lands. Rev 1 is in git history. Plan: `rows/X106/plan.md` rev 3,
+Rev 3, 2026-11-15 (cloud thread "Budget the assessment cache"). Rev 3 adopts every finding of
+round 2 of the [design review](design-review.md) (REVISE: findings 15 to 21, and the open parts of 2
+and 4); rev 2 adopted every finding of round 1 (REVISE: 5 majors, 7 minors, 2 nits). Finding numbers
+are cited where each change lands. Earlier revisions are in git history. Plan: `rows/X106/plan.md` rev 3,
 sections 2 and 3.12. Procedure: `external-review/scaling-assessment-2026-11-14/review-procedure.md`.
 Worked example: `rows/X106/A/`. Owner (implementation): this thread. Design review and
 implementation review: Opus medium subagents of this thread, independent of the implementer's
@@ -32,13 +33,15 @@ point fit at n = 5,000 and 20,000 (`point_inventory.py`) gives the scaling.
 | `sensitivity.elements` (`SensitivityElements`) | yes: `psi_sigma2`, `psi_nu2`, `psi_max_bias`, `riesz_representer` | 32n + ~0.7 KB per (estimand, `nu2_estimator`, `repeat`) request; 640,743 at 20k, so 32 MB at 1m |
 | `sensitivity.derived_risk_ratio` (`ParameterEstimate`) | yes: the influence curve | about 8n per source contrast (known-score, DR-TMLE, OR kinds) |
 | `diagnostics.nuisance_models` on ordered C-TMLE | yes: selection-state arrays | n-length arrays (`ctmle_ordered`); may reference fitted state, so W4 measures it |
+| `diagnostics.nuisance_models` on isotonic LTMLE | yes: one n-length array (`ltmle_isotonic`, 62 KB at n = 600 in the rev 3 rerun) | about 8n to 16n |
+| `diagnostics.truncation_curve` on continuous-time survival | grows with the event-time grid (184 KB at n = 300, largest element count 0.42n) | a refit row, so pinned (3.3); at scale its frame can grow with distinct event times, which part C owns; recorded, not budgeted |
 | `*.run_all`, `validate` | only through the reports above, shared by reference | small otherwise |
 | every other entry (support, score equations, corrections, truncation curves, refutations, bounds, contours, E-values, robustness values, marginal bounds, every longitudinal, structural and continuous-survival entry) | no | 0.4 to 40 KB, independent of n |
 
 The per-entry bytes behind the last row come from one n per kind; independence of n for the
 longitudinal, structural and survival entries is measured again at two sizes on W1's subset in
 stage 0 at scale (8). The design does not depend on it, since every evictable entry is budgeted.
-Stage 0 is rerun before implementation with the committed, runnable script (relative paths, the
+Stage 0 was rerun for rev 3 with the committed, runnable script (`sweep_inventory.json`, all 116 kinds, no errors) (relative paths, the
 `deepsize` walker for detection, tuples and `__slots__` included, JSON committed) (8).
 
 So the cache is not an n-row table per diagnostic. Its row-scaling content is three report types,
@@ -80,7 +83,7 @@ contract). Readers that iterate, take `set(...)`, compare with `{}`, call `.clea
 
 | member | behavior |
 | --- | --- |
-| `max_bytes` (settable attribute, default `None`) | `None`: no budget, today's behavior. A positive integer: the budget in bytes. The integer check is the shared `utils.memory.check_max_memory_bytes`, which gains a `name=` argument so its `DataError` names `max_bytes`. Setting it evicts at once until the cache fits. Not named `max_memory_bytes` (12): the budget is not a guard, `None` here means no budget (an available-memory default would make which entries survive depend on machine load), and it is outside plan 2.1's facade-level `max_memory_bytes` override, which `architecture-invariants.md` states |
+| `max_bytes` (settable attribute, default `None`) | `None`: no budget, today's behavior. A positive integer: the budget in bytes. The integer check is the shared `utils.memory.check_max_memory_bytes`, which gains a `name=` argument so its `DataError` names `max_bytes`, and whose docstring then says the caller decides what `None` means (21). Setting it evicts at once until the cache fits. Not named `max_memory_bytes` (12): the budget is not a guard, `None` here means no budget (an available-memory default would make which entries survive depend on machine load), and it is outside plan 2.1's facade-level `max_memory_bytes` override, which `architecture-invariants.md` states |
 | `nbytes` (property) | the accounted bytes of the retained entries (section 3.4) |
 | `pinned_nbytes` (property) | the part of `nbytes` in entries that are never evicted |
 | `evict()` | removes every evictable entry, whatever the budget; returns the accounted bytes it freed |
@@ -88,15 +91,18 @@ contract). Readers that iterate, take `set(...)`, compare with `{}`, call `.clea
 | `clear()`, `del`, `pop`, `popitem` (inherited) | remove what they name, pinned entries included. As at the baseline, a repeated unseeded refit after its entry is removed draws a new seed (14) |
 | `copy()`, `__copy__`, `__deepcopy__` | return an `AssessmentCache` with the same entries, evictable set and budget and independent side maps (4) |
 
-Persistence (4): the side state is a set of **evictable** keys, a recency map and a size map. Any
-key without an evictable record is pinned by construction, which covers `update`, `setdefault`,
-`|=`, direct `cache[key] = value` writes from outside the package, and any unpickling order. The
-side maps tolerate stale keys (pruned on read: a size or recency for a key no longer in the dict is
-ignored and dropped), so the deleting methods need no override. `__reduce__` returns the class, the
-items and a state tuple `(max_bytes, evictable keys)`;
-sizes and recency are not persisted (recomputed lazily; recency starts at insertion order). No
-`__setitem__` override is needed: filing goes through one module function, `_file(cache, key,
-value, evictable)`.
+Persistence (4, 18): the side state is a map from each **evictable** key to the `id` of the value
+it was filed with, a recency map and a size map. An entry is evictable only while the stored value
+is still the object recorded for it, so any other write (`update`, `setdefault`, `|=`, a direct
+`cache[key] = value` from outside the package, or re-filing a removed key) leaves it pinned by
+construction; no `__setitem__` override is used. The side maps tolerate stale keys (pruned on read),
+so the deleting methods need no override. `__reduce__` returns `(cls, (), state, None, items)` with
+an explicit `__setstate__` taking `(max_bytes, evictable keys)` that never reads the items (copy
+applies state before items, pickle after); on restore, ids are re-recorded lazily against the
+restored values on first read. `__copy__` and `__deepcopy__` build a new cache with the same items,
+evictable keys and budget and independent side maps. Sizes and recency are not persisted (recency
+starts at insertion order). Filing goes through one module function, `_file(cache, key, value,
+evictable)`. W7 checks pickle, cloudpickle, joblib and both copies.
 
 Docs: the "assessment cache" paragraph of `docs/user-guide/results-assessment.md` gains the policy:
 what is kept, why there is no default budget and when to set one (many distinct sensitivity
@@ -121,44 +127,62 @@ insertion order of the survivors, as today.
 ### 3.3 Which entries may be evicted
 
 The roadmap contract is that replayed results stay reproducible. An entry may be evicted only if
-recomputing it is bitwise the same answer from the result's stored artifacts. Rule, per entry:
+recomputing it is bitwise the same answer from the result's stored artifacts. An entry is
+evictable when both rules allow it.
 
-1. **Declared determinism decides (1).** Evictable operations are exactly:
-   - capability rows (diagnostics and sensitivity, resolved for this result's family) with
-     `execution` in {`summarize`, `retarget`} and `deterministic_from_saved`;
-   - `validate`, `diagnostics.influence` (no capability row of that name; reads stored estimates)
-     and `sensitivity.derived_risk_ratio` (retargets stored nuisances);
-   - `diagnostics.run_all` and `sensitivity.run_all`, whose rows are filed as their own entries
-     and read back by a recomputed report (a pinned row is never evicted, so it is served as is).
+1. **The request's resolved row is a deterministic summary or retarget (1, 15).** The row is the
+   one the request resolves to, `facade._capability_for_arguments(operation, effective)` followed by
+   the facade's request gate, not the bare row: `evalue` is rebuilt per estimand and its
+   `response_sd` branch is a refit (`assessment.py:5409-5433`). Evictable requests:
+   - rows with `execution` in {`summarize`, `retarget`} and `deterministic_from_saved`, except the
+     requests declared `refit` here: `omitted_confounding`, `robustness_value` and `contour` with
+     `assume_consistent_mechanism=True` on a selecting C-TMLE fit, which refit the treatment learner
+     (`omitted_variable.py:1132-1170, 1286-1291`); the change re-declares those requests `refit` in
+     their resolved row so the row and the call agree;
+   - `validate` and `diagnostics.influence` (stored estimates and reports only);
+   - `sensitivity.derived_risk_ratio`, except on a guarded DR-TMLE fit
+     (`refits_reduced_regressions`, the retarget refits the reduced regressions,
+     `drtmle.py:1058-1100, 1219`) and on AdaptiveIPTW (`iptw.py:1507-1510`), where it is pinned;
+   - `diagnostics.run_all` and `sensitivity.run_all`, whose rows are filed as their own entries and
+     read back by a recomputed report (a pinned row is never evicted, so it is served as is).
 
-   **Every `execution == "refit"` row is pinned, whatever its seed**: `refute`, `benchmark`,
-   `simulated_confounding`, `marginal_bounds`, the longitudinal and continuous-survival
-   `truncation_curve`, and any future refit row. A seed fixes only the randomness the package
-   routes through it: a nested splitter that `seed_unset` cannot reach (`LassoCV(cv=KFold(shuffle=
-   True))` keeps `cv.random_state=None`), a user learner calling `np.random` directly, or thread
-   nondeterminism with `n_jobs > 1` can make a seeded refit recompute differently. Stage 0 shows
-   every refit entry is small and independent of n while costing a full refit to recompute, so
-   pinning loses nothing. It matches `architecture-invariants.md:510-512` (an operation that is not
-   deterministic from a saved result says so). Any operation not named above is pinned.
-2. **Fresh entropy pins (guard) (2).** A process-wide counter, `utils.random.note_fresh_entropy()`,
-   is incremented by every site that can draw operating-system entropy or read the global
-   generator, and by `utils.parallel.map_parallel` on entry (work in a worker process cannot mark
-   the parent, so entering a parallel section pins). `_cached` snapshots the counter before and
-   after `compute`; a change pins the entry (an enclosing `run_all` too). A concurrent thread can
-   only over-pin, the safe direction. Once rule 1 pins refits, no evictable row is expected to
-   mark; the guard turns a future row that starts drawing into a pinned entry, and the dynamic
-   witness W9b makes that loud. Sites, in a committed table in the test module with a reason each:
-   every `SeedSequence(<arg>)`, `default_rng(<arg>)`, `RandomState(<arg>)` and
-   `check_random_state(<arg>)` under `src/` is classified as "marks when its argument is `None`",
-   "argument provably never `None` here", or "state overwritten before use"
-   (`survival/engine.py:933`). Known marking sites at the baseline: `utils/random.py:23`,
-   `survival/engine.py:615`, `learners/crossfit.py:1411` and `:1348`,
+   **Every request that resolves to `execution == "refit"` is pinned, whatever its seed**:
+   `refute`, `benchmark`, `simulated_confounding`, `marginal_bounds`, the refitting `evalue`, the
+   longitudinal and continuous-survival `truncation_curve`, the guarded DR-TMLE point curve
+   (re-declared `refit`, `assessment.py:1146-1169`), and any future refit row. A seed fixes only the
+   randomness the package routes through it: a nested splitter that `seed_unset` cannot reach
+   (`LassoCV(cv=KFold(shuffle=True))` keeps `cv.random_state=None`), a user learner calling
+   `np.random` directly, or thread nondeterminism with `n_jobs > 1` can make a seeded refit
+   recompute differently. Stage 0 shows every refit entry is small and independent of n while
+   costing a full refit to recompute, so pinning loses nothing. It matches
+   `architecture-invariants.md:510-512`. Any operation not named above is pinned.
+2. **Nothing nondeterministic ran in the entry's own compute (guard) (2, 16).** Three markers note
+   work whose recomputation the package cannot promise to repeat: `note_fresh_entropy()` at each
+   site that draws operating-system entropy, `note_learner_fit()` in `learners/_fitting.fit_learner`
+   (the package's choke point for nuisance-learner fits), and `map_parallel` on entry, serial
+   (`n_jobs=1`) calls included (work in a worker process cannot mark the parent). Marks are
+   credited to the **innermost** enclosing `_cached` compute: `_cached` pushes a frame on a
+   context-variable stack, a marker increments the top frame, and a nested `_cached` call has its own
+   frame. So a refit row inside `assess(include_refits=True)` pins itself and not the enclosing
+   `run_all`, whose recomputation reads the pinned row back; a pinned `run_all` would hold the
+   `elements` reports by reference forever. A marker reached in a thread that did not inherit the
+   context marks nothing; the `map_parallel` entry mark covers the threads it starts. Rule 1 is the
+   guarantee for learners fitted outside `fit_learner` (survival engine, Cox library, the
+   simulated-confounding models, user learners' own randomness), all of which sit in refit rows.
+   Once rule 1 holds, no evictable request is expected to mark; the guard turns a future row that
+   starts fitting or drawing into a pinned entry, and the dynamic witness W9b makes that loud.
+   Production markers sit at the sites that can draw entropy from an argument of `None`:
+   `utils/random.py:23`, `survival/engine.py:615`, `learners/crossfit.py:1348` and `:1411`,
    `longitudinal/estimator.py:9877`, `validation/simulation.py:968`, `inference/bootstrap.py:719`,
-   `targeting_curves.py:719`, `inference/multiplier.py:592`. sklearn's own `check_random_state(None)`
-   inside learners is outside the package's reach; rule 1's refit pinning is what covers it.
+   `targeting_curves.py:719`, `inference/multiplier.py:592`, `estimators/ep.py:1382` and
+   `estimators/atmle.py:1905` (when their argument is `None`). Every other match of
+   `SeedSequence(`, `default_rng(`, `RandomState(` and `check_random_state(` under `src/` is
+   classified in a committed table in the test module with a reason: argument provably never `None`
+   there, state overwritten before use (`survival/engine.py:933`), dataset generators that no
+   assessment calls, or docstring examples.
 3. **Aliases (7).** `_invoke` files the resolved-argument key evictable only when the primary
-   entry for the request is evictable; otherwise pinned. After rule 1, every seed-carrying alias
-   belongs to a refit row and is pinned.
+   entry for the request is evictable; otherwise pinned. Every seed-carrying alias belongs to a refit
+   row and is pinned.
 
 ### 3.4 Accounting (5)
 
@@ -174,7 +198,9 @@ package's estimators and data containers (`CausalData`), and any object that has
 counted although eviction does not free it: the accounting over-counts, so a budget evicts early and
 never retains more than it says. Shared objects within one entry count once; a report shared by two
 entries (a `run_all` item and its own entry) counts in each, a declared over-count of at most 2x on
-W1's `ordinary` kind (W4). Exclusion of result-owned arrays by identity was considered and not taken:
+W1's `ordinary` kind (W4). A stop object owned only by an evictable report would be under-counted;
+a test-only check (W4c) asserts that every stop object met while sizing W1's evictable entries is
+also reachable from the result (19). Exclusion of result-owned arrays by identity was considered and not taken:
 it needs the result graph (O(n) for object columns at 1m) and a back reference that pickling a cache
 alone would drag along.
 
@@ -198,7 +224,11 @@ persists, neither sizes values by bytes, and neither can exempt entries. No new 
   entry (pickle bytes of the packed value, with a NaN- and signed-zero-exact array compare),
   `evict()`, rerun the same calls, and compare each recomputed entry bitwise. Counts `compute`
   invocations and asserts every evicted key was recomputed, the evicted set is not empty, and it
-  holds every row-scaling entry present. **Mutation control:** an evictable `summarize` operation
+  holds every row-scaling entry present that rule 1 allows (on the `drtmle` kind, which is guarded
+only if `refits_reduced_regressions` holds, the derived ratio is expected pinned there and evicted
+on unguarded DR-TMLE) (20). Both `run_all` entries are evicted after the refitting fill and the
+`elements` bytes are released (`tracemalloc`), which fails if marks were credited to the enclosing
+compute (mutation control: credit marks to every open frame) (16). **Mutation control:** an evictable `summarize` operation
   monkeypatched to perturb its answer on the second call makes the comparison fail. The effect-curve
   result's cache stays empty after its diagnostics run (6). Expected cost about 10 to 20 s (stage-0
   build times).
@@ -209,11 +239,13 @@ persists, neither sizes values by bytes, and neither can exempt entries. No new 
   call `resolve_assessment_seed(result, None)` inside its compute is pinned (and evictable without
   that call). Mutation control: the counter snapshot disabled makes that case evictable and the test
   fail.
-- **W3 refit rows are pinned (1).** On a seeded and an unseeded fit of each family with a refit row
-  (point, longitudinal, continuous survival), every refit entry survives `evict()` and a 1-byte
-  budget. **Mutation control** that also shows the hazard: classify `refute` as evictable on a seeded
-  point fit whose outcome learner is `LassoCV(cv=KFold(3, shuffle=True))`, advance the global
-  generator between the passes, and the bitwise recompute fails.
+- **W3 refit rows are pinned (1, 15, 17).** On a seeded and an unseeded fit of each family with a
+  refit row (point, longitudinal, continuous survival), every refit entry survives `evict()` and a
+  1-byte budget; so do the consistent-mechanism bound on a selecting C-TMLE fit, the refitting
+  `evalue` and the derived ratio on guarded DR-TMLE and AdaptiveIPTW. **Mutation control** that also
+  shows the hazard: with both rule 1 and the rule-2 markers disabled, classify `refute` as evictable
+  on a seeded point fit whose outcome learner is `LassoCV(cv=KFold(3, shuffle=True))`, advance the
+  global generator between the passes, and the bitwise recompute fails.
 - **W4 accounting (5, 10).** `tracemalloc` started before the compute, on an isolated result with no
   `run_all`, every returned report dropped before measuring: for `SensitivityElements`, the derived
   risk ratio and ordered C-TMLE's `nuisance_models` at n = 20,000, the accounted bytes are at least
@@ -236,14 +268,15 @@ persists, neither sizes values by bytes, and neither can exempt entries. No new 
 - **W7 persistence and copies (4).** Plain `pickle`, `cloudpickle`, `save()`/`load()` (joblib),
   `copy.copy`, `copy.deepcopy` and `.copy()` keep entries, the evictable set and the budget, asserted
   explicitly (the graph walker of `test_serialization.py` cannot see them); copies do not share side
-  maps; `update`/`setdefault` writes are pinned; after `pop` and `del`, `nbytes` equals the sum over
+  maps; `update`/`setdefault` writes, and a removed evictable key written again, are pinned; after `pop` and `del`, `nbytes` equals the sum over
   survivors; `dataclasses.replace` gives an empty cache with no budget.
 - **W8 keys.** The existing `test_assessment_cache_keys.py` plus: two requests differing only in an
   argument, a setting object or a seed key apart; an evicted entry is refiled under the same key.
 - **W9 coverage (2, 7).** (a) The site table: a scan of `src/` for the four call patterns fails on a
   site the table does not classify, and on a "marks" site whose function does not call the marker
-  (removing one marker fails it). (b) Dynamic: on W1's seeded subset, no evictable row moves the
-  counter. (c) Operations are enumerated from the facades (`SENSITIVITY_ROUTES`, the
+  (removing one marker fails it). (b) Dynamic: on W1's seeded subset, no request that rule 1 allows
+  marks in its own frame (no entropy, no `fit_learner`, no `map_parallel`), and the requests rule 1
+  pins for fitting (finding 15's list) do mark, so the markers are seen to work (20). (c) Operations are enumerated from the facades (`SENSITIVITY_ROUTES`, the
   `DiagnosticsFacade` public operations, `validate`, `diagnostics.influence`,
   `sensitivity.derived_risk_ratio`, both `run_all`s); every operation is classified, and a scan of
   literal strings passed directly to `_cached` finds none outside that list.
