@@ -24,8 +24,8 @@ One dated entry per step, newest last.
 - 2026-11-15 01:xxZ: part C2 (thread "Design bounded-memory continuous survival"): design note and comparison plan rev 2.1 in `rows/X106/C2/` (subject-chunked walk replaying per-unit state from the walk's history, bitwise with main for risk targets; event-support grid; threads as a second PR). Design review 1 REVISE (2 blockers, 9 majors, all adopted), re-review of rev 2: C2a READY, C2b READY, C2c REVISE (R2 adopted in rev 2.1). Implementation goes to an Opus-medium continuation thread.
 - 2026-11-15 00:50Z: PAUSED on Eric's usage stop. State for restart (thread "Implement plans PR 646 next"):
   part A done (#684, #685); part B done (#682); C1 done (#687, follow-up #688 by the C1 thread).
-  K6: code PR cleverly-tmle #692 (branch `claude/x106-part-k6`) open, CI pending at pause; on
-  restart, check its CI, fix anything red, merge on green, then rerun the public 100k cell once on
+  K6: code PR cleverly-tmle #692 merged by Eric at 00:47Z before CI finished; on restart, check
+  main CI for anything K6 turned red, then rerun the public 100k cell once on
   main (`K6/evidence/2026-11-15/drive.py pub 100000 3 postmerge`, with the cand arm pointed at a
   main worktree, as part A's `drive_main.py`) and record it in `K6/acceptance.md`. Wave 2 threads
   (own state in their threads and lines): C2 design cmsg_01SGEzGjUnRawkmyRzYxJfL9UBJw7gA1WRiA2ekVvbj3wr,
