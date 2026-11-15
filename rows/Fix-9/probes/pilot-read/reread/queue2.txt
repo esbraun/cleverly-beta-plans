@@ -1,0 +1,8 @@
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier 60 0 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier 60 1 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier 60 2 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier 60 3 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier_current 60 0 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier_current.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier_current 60 1 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier_current.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier_current 60 2 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier_current.jsonl
+.venv/bin/python /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/scale_se.py classifier_current 60 3 4 /home/user/cleverly-beta-plans/rows/Fix-9/probes/pilot-read/reread/scale_classifier_current.jsonl
