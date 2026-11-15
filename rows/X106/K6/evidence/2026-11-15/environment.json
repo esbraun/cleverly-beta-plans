@@ -1,0 +1,13 @@
+{
+ "python": "3.13.14",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "cpus": 4,
+ "threads": "OMP/OPENBLAS/MKL=1",
+ "note": "session venv, not uv sync --locked",
+ "cpu_model": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "cpu_quota": "4-core cloud quota (nproc reports 4)",
+ "memory": "15 GiB total, about 14 GiB available at the runs",
+ "venv_deviation": "session venv, the same for both arms; not a uv sync --locked environment (as part A; declared in the acceptance packet)"
+}

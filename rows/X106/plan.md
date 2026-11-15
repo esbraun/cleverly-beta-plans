@@ -475,6 +475,9 @@ Profile-first, because the assessment measured none of these at scale.
 - K6 conditional TMLE bands and bases: reuse basis cross-products (bands took 10.2 s of the 16.3 s
   100k profile; the multiplier code is already byte-bounded, so the target is repeated basis work,
   not the draws).
+  Note (2026-11-15, after K6's acceptance): a profile found repeated basis work under 0.6 s of a
+  9.4 s fit at 100k, and the Mammen multiplier fill 7.1 s. K6's target moved to the fill, changed
+  bitwise (`rows/X106/K6/acceptance.md`); basis reuse is withdrawn at the profiled fixtures.
 - K7 `variable_importance`: an explicit retention option (summaries only) and the part I count.
 - K8 Cox `n*p*p` risk products (`cox.py:105`): profiled as `p` grows; fixed under E only if
   material.
