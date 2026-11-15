@@ -19,8 +19,10 @@ Merged: PR A (#658), PR B (#670), PR C (#680), main fix #690 (few-cluster-fold-v
   `shown_only`, and the pilot writes its raw rows first; `--from-raw` re-summarises them.
 - TMLE pilot done (`a1d08d08`): projected 42.9 CPU-h against 60, with 105 DataError losses.
   The predicted reds are in `tests/canonical/few_cluster_floor_tmle/pilot-sizing.csv`.
-- The LTMLE pilot was running on runner thread "Run X54 part D pilots" at `a1d08d08`.
-- Next: get the LTMLE pilot result. Then commit the pilot readings into the study modules (R per
+- LTMLE pilot done (`03ba966a`): projected 13.3 CPU-h against 22, no losses. Family
+  ltmle_cross_fitted: R 4,000, expected floor 19, and 2 predicted reds, both "below floor
+  (finite-sample)". Both pilots are on the branch; no PR is open.
+- Next: commit the pilot readings into the study modules (R per
   family, PILOT_PREDICTED_REDS, PILOT_SHORTFALLS, JACKKNIFE_SHORTFALLS) and fix m-c5 if it is
   still open. Then a quick design-review confirmation, a runner brief for the declared runs
   (S-a about 43 to 60 CPU-h, S-b about 22), the runs, registration, implementation review and
@@ -30,9 +32,10 @@ Merged: PR A (#658), PR B (#670), PR C (#680), main fix #690 (few-cluster-fold-v
 - Pilot done (`3909d6c5`).
 - Redeclared at `516cf0be`. See `postpilot-e.md`; the review re-confirmation (`9976a16`) is
   "confirm".
-- The declared run (about 279 CPU-h, brief `runner-brief-e.md`) was started on a cloud runner
-  and stopped for usage. Its checkpoints are kept by the driver; relaunch with the same
-  `--output` and no `--fresh` (the runner reports where they are).
+- The declared run (about 279 CPU-h, brief `runner-brief-e.md`) ran for 36 min on a cloud
+  runner (00:11Z to 00:47Z) and was stopped for usage. Its checkpoints were in that ephemeral
+  container's cache and are lost. Restart it from scratch with the brief's command (empty
+  `--output`, no `--fresh`), preferably on the local 16-core queue, where it takes about 17.5 h.
 - Before registration: r1 (tighten the owner test to the `red_reading` owner) and `nox -s docs`.
 
 **Plans checkout:** the local `/home/user/cleverly-beta-plans` branch diverged after an agent's
