@@ -107,3 +107,4 @@ Next steps, in order:
 3. Regenerate both continuous-time studies on the merged commit (plan 5.2 amendment, needed on either path): `continuous-time-survival` (~100 CPU-h, local queue; if C1 is on main cap at 8 local jobs, 3 cloud) and `continuous-survival-functionals` (~16 CPU-h cloud). Write runner briefs from runner-brief-c.md / runner-brief-a.md.
 4. Implementation review of the merge and refactor, register the study (interval-audit screen row, clause-bindings rows, validation grid), open PR A, merge on green.
 5. After PR A: tell the X101 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SP6yrjhmKBfjXvT3nKP8hF) to rerun its subset-rho cells if S ships; then PRs B, D, F; E after X70 (b2).
+- 00:48Z: X106 C2 design accepted (plans #671, rows/X106/C2/comparison-plan.md section 7 = X6 porting); a continuation thread implements it on main without waiting for PR A.
