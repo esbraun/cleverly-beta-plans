@@ -98,6 +98,7 @@ references still resolve.
 | 69 | X101 Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | plan rev 2 (`rows/X101/plan.md`, review `plan-review.md`) | cloud thread "Review refutation and sensitivity coverage" | PR 1 implementation |
 | 71 | X104 Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | claimed; found by Fix-15 PR 2 (the remaining `UNSWEPT` exemptions now owned here) | cloud thread "Review refutation and sensitivity coverage" | plan, after X101 |
 | 73 | X106 Scaling and efficiency work from the 2026-11-14 assessment: carry out the recommendations of `external-review/scaling-assessment-2026-11-14.md` (plans #645) under its review procedure (#646) | plan rev 3 final (`rows/X106/plan.md`; reviews `plan-review.md`, `plan-review-2.md`). Wave 1: A (this thread), B, C1, E, F, I (own threads). Part A DONE: cleverly-tmle #684 (A1 constant-cell exit 14.5x at 100k, A2 Breslow counts, A3a AUC 4.3x, all bitwise; X106 roadmap item, scale tier) and #685 (A4 duplicate-covariate digests, 145 MiB less at 1m), both merged 11-14 21:46Z by Eric before CI finished; post-merge check on main 9ed408a2+ bitwise (A1 100k estimate 3.24 s to 0.26 s, A3a 1m nuisance_models 2.76 s to 1.61 s). Acceptance `rows/X106/A/acceptance.md`. Wave 2 (11-14 23:58Z): C2, J1, K1, K4/K7/K8, L in own threads; K6 here: default Mammen band fill 1.75x, 100k conditional fit 1.84x, bitwise (`rows/X106/K6/acceptance.md`), PR open. Part F merged as #686 (plot display limits, overlap/influence/balance speedups, defaults byte-identical); follow-up #689 (influence 1m peak memory, finite Kish guard), merged 23:55Z; post-merge check on main byte-identical. Part F DONE; acceptance `rows/X106/F/acceptance.md` | cloud thread "Implement plans PR 646 next" (part A, roadmap); part threads requested | merge K6; G after Fix-15, X101, X104; wave 3 after Fix-9, X70 (b2), X54, P1 |
+| 74 | Fix-17 Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | claimed | cloud thread "Fix Cox fit on separated data" | plan |
 
 ## Study queue
 
@@ -112,7 +113,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X107**, **F43**, **Fix-17**, queue **61**, row order **74**. Take the next one and bump
+Next free: **X107**, **F43**, **Fix-18**, queue **61**, row order **75**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -154,3 +155,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 20:xx: X106 plan rev 3 final after two Opus medium reviews (all findings adopted); 12 parts in three waves; roadmap item (scale tier) committed on cleverly-tmle branch, PR after the 0.2.6 release.
 - 2026-11-14 21:47Z: X106 part A merged (cleverly-tmle #684, #685, by Eric ahead of CI to free runners); post-merge timing check on main passed, bitwise.
 - 2026-11-14 21:xx: X106 part A accepted under the review procedure (two design reviews, implementation review, acceptance review): A1, A2, A3a in one PR; A4 re-measured on its declared cell and split to its own PR. Plan 2.1 adds one shared facade-level memory override after the guards exist (C1 design review).
+- 2026-11-15 00:5x: Fix-17 opened and claimed by cloud thread "Fix Cox fit on separated data" (hpktcg), coordinator 00:41Z: `CoxHazard` step-halving accepts a +inf trial log-likelihood on separated data (found by X106 K4/K7/K8). A confirmed defect, ranked with the fix rows.
