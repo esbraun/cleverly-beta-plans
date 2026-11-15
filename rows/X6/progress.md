@@ -109,3 +109,12 @@ Next steps, in order:
 5. After PR A: tell the X101 thread (cmsg_01SGEzGjUnRawkmyRzYxJfL9SP6yrjhmKBfjXvT3nKP8hF) to rerun its subset-rho cells if S ships; then PRs B, D, F; E after X70 (b2).
 - 00:48Z: X106 C2 design accepted (plans #671, rows/X106/C2/comparison-plan.md section 7 = X6 porting); a continuation thread implements it on main without waiting for PR A.
 - 01:15Z: declared run crashed at 00:58Z on an uncaught CapabilityError (no treated cause-2 event by 0.46); 0cb80a56 makes the two data-dependent refusals DataError (recorded lost replicates, as the pilot counted them; design re-review 3 already judged them legitimate and inside the bound). Checkpoints not reusable (resume key holds HEAD); relaunch from zero per runner-brief-a2.md.
+
+## 2026-11-15 11:05Z: declared run PASSED (paused for usage; result recorded only)
+
+- `continuous-survival-variance` at 0cb80a56, record 270feb4d on claude/x6-part-a (runner, 9h55m). Driver exit 0: every gated verdict passed. V3 lost 12 of 6,000 fits (DataError, combined Breslow jump), under the 0.01 bound.
+- ship-rule.csv: S ships (harm 0, benefit 20); controls behave (s_pv115 4 harm rows, s_pv130 16, s_never and s_shrunk do not ship; instrument_ok everywhere). So the default stays "switched".
+- floor_values: default s, r_prim 0.2458, share floor stays 0.40, r_cal None, MEASURED_N falls to 500 (every gated V3 row passed).
+- Only failing design test: test_the_floor_constants_are_pending_until_the_run, which wants the measured constants written into src/cleverly/survival/result.py (MEASURED_REL_SD = 0.2458..., MEASURED_N = 500, and whatever else the test reads).
+
+Next on restart: (1) write the measured constants and rerun the design test; (2) then steps 2 to 5 of RESTART HERE above (merge main, memory-guard terms and dense ratio refactor, both continuous-time regenerations, review, register, PR).
