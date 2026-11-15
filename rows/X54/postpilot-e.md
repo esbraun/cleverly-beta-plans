@@ -89,3 +89,31 @@ re-measures against the pilot figures.
   defect is not indicated, and the declared run reads the cell at 4,000. Confirm, or ask for
   800 more draws of that cell (about 9 CPU-h).
 - Not run here: `nox -s docs` (the roadmap gained one owner-table row with code spans only).
+
+## Fixes after the confirmation (cleverly-tmle `516cf0be`)
+
+The confirmation of `58084fdc` came back as fix then run. Every fix is code or declaration text,
+with no new draws, no new seed and no count changed. Checks: the design test, `test_study_provenance`,
+`test_support_rows`, `test_support_label`, `test_adaptive_nuisance_support` and the ledger's owner-id
+test (826 passed, 1 skipped until registration); ruff; prose ledger with 0 undecided.
+
+| finding | fix |
+| --- | --- |
+| B1 shared = NI only | Shared now needs both conditions: the paired lower end is above -0.02 at the worst fill, **and** the GLM arm fails every clause the row fails under the same interval rule. Stated in `SHARED_READING`'s comment, in `regenerate.py` and in the roadmap row. |
+| B2 reading not coded | Added `few_cluster_adaptive_properties.red_reading(summary, rows, cell)`, plus `failed_clauses` and `_glm_failed_at_worst_fill`; `caveat_outcomes` returns `reading`. Witnesses: shared, library (paired lower end -0.02 or below), B1's counterexample (shown lower end 0.917 against GLM 0.928, paired difference -0.010, reads library), a variance-ratio-only red where the GLM passes (library), the parametric reading, a passing row (`None`), and the worst fill. Mutation: replacing the clause match with "GLM fails everything" turns the counterexample to shared. |
+| B3 sentence | `AdaptiveNuisanceShortfall` gains `shared: bool`. The shared sentence uses the confirmation's wording and names "a GLM fit with an estimated propensity on the same draws". The limit sentence reads `self.below`, not a fixed 40. `shared=True` with `below=None` is refused. Both sentences are pinned in `test_adaptive_nuisance_support.py`. `regenerate.py` puts the exact-propensity GLM's 0.935 on the evidence page beside the paired arm. |
+| B4 keys and IID rows | `PREDICTED_RED_OWNERS` is keyed by `RedKey(slug, "property", "adaptive_learners/<cell>")` and holds six rows: the three positives and their `iid_t_control`s, which the design test derives from `PROPERTY_GROUPS`. The roadmap row names the IID controls. `test_every_registered_red_row_has_its_declared_owner` is skipped until registration and then checks `red_cells.OWNERS`. |
+| B5 shared G1/G2 | New reading `shared, the parametric row fails G1 or G2`, coded in `red_reading`, with the new roadmap owner `X54-parametric-few-cluster`. The parametric row (`T11.stacked` below 40, `T10.unweighted` at 40) becomes a defect suspect, and the adaptive shortfall still applies below the smallest passing count. The G2 text now agrees in both places: a G2 red is a defect suspect first, then routed by its reading. |
+| m1 double count | `pilot_readings` reads G1 and shown coverage jointly on one hit law, since nothing was withheld. The product is kept as a lower bound only when intervals are withheld. Predicted passes: 0.226, 0.177 and 0.269 for the three reds; 0.760, 0.875, 0.975 and 0.927 for the other positives. The red set is unchanged. |
+| m2 runner cap | `regenerate.py` adds a stop if the smoke's projected total exceeds 405 CPU-h (1.5 times 270), alongside the per-fit 1.5-times rule. |
+| m3 extension deviation | The deviation is stated for all three rows (j10 plug-in 0.022 and 0.005, L2 j40 0.313), with change 4's reason. |
+| m4 fill | The reading uses `lost_counts` (a lost default fit counts as a miss, a lost GLM fit as a cover). The GLM's lost fits count as covers when deciding whether it fails a coverage clause, so a lost fit can only move a red toward library. |
+| m5 L2 GLM | `regenerate.py`, the `SHARED_READING` comment and the roadmap say that on L2 "parametric baseline" means a misspecified main-terms GLM. The latent dominates there (SD 0.079 against 0.078, bias at most 0.08 SD), and the evidence page says so. |
+| m6 diagnosis | The defect diagnosis at 40 also reads three comparisons: the stacked GLM arm at that law against L1 at 40, that arm against `T10.unweighted`'s committed evidence (`clustered-unequal-cvtmle`), and `wang_inflated` on the same draws. |
+
+Also: the study's `modules` list gains `tests/studies/canonical_tmle.py` and `tests/conftest.py`.
+Without them, `test_study_provenance` would have reported a gap at registration.
+
+Left open: `nox -s docs` was not run (the roadmap changes are owner-table rows with code spans
+only). The reading is coded on the summary's clause columns. The variance-ratio and bias
+clauses of the GLM arm have no worst fill and are read on the fits it kept.
