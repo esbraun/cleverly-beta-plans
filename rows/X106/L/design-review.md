@@ -579,3 +579,252 @@ as "no budget". Otherwise the docstring contradicts the attribute it now serves.
   with the W7 additions of finding 18 and the W1 and W9 changes of findings 15, 16 and 20. W3's
   control needs finding 17. M1's "pinned bytes 0" holds for the default battery without refits on a
   multi-arm fit, because the sensitivity rows are deferred there and `marginal_bounds` is `refit`.
+
+## Round 3 (rev 3)
+
+Reviewed: `rows/X106/L/comparison-plan.md` rev 3 (commit `e07aa7f`). Code: cleverly-tmle main
+`b2cc2573`. Reviewer: Opus design review (medium), 2026-11-15, independent of the implementer's
+context. Method: source reading at `b2cc2573` (`git show HEAD:`), a persistence snippet of the
+section 3.1 design under `pickle`, `cloudpickle`, `joblib`, `copy.copy`, `copy.deepcopy` and
+`.copy()`, and one dynamic snippet. The snippet wraps `_cached` in the uncommitted working tree's
+`recording_marks()` (the markers are already in place there) and logs each compute's own marks for
+`assess(include_refits=True, include_retargets=True, random_state=0)` on the kinds `ordinary`,
+`drtmle`, `ctmle_ordered`, `multi_arm`, `known_score`, `ltmle` and `continuous_survival`. No test
+suite was run.
+
+### Verdict
+
+| component | verdict | gating findings |
+| --- | --- | --- |
+| L budgeted assessment cache | REVISE | 22 |
+
+Rev 3 resolves findings 16, 17, 19 (with a nit), 20 and 21, and closes the open part of 2. Only
+one new major remains. Re-declaring the consistent-mechanism C-TMLE bound as `refit` in its
+resolved row changes what `assess`/`run_all` returns for a request that names
+`assume_consistent_mechanism=True`, even with no budget set. That breaks the plan's mode-E claim.
+The cache-only alternative is smaller, and rule 2 already covers it. The innermost-frame design
+works as claimed. In the dynamic snippet no `run_all`, `validate`, `evalue` or other rule-1 entry
+marks in its own frame. Every refit row and the guarded DR-TMLE derived ratio do mark. The
+remaining findings are minor or nits and can be fixed in the plan text. Counts: **blocker 0, major
+1, minor 4, nit 3.**
+
+### Resolution of round-2 findings and of the open parts of 2 and 4
+
+- **2 (open part). Resolved.** `map_parallel` marks on every entry, serial included. A
+  `cross_fit=False` fit reaches `fit_learner` through the single-fold branch of
+  `cross_fit_companion`, which calls the fit closure (`estimators/_nuisance.py:1361-1381`). The
+  sklearn sentence is gone. Finding 25 corrects three entries of the site list.
+- **4 (open part). Partly.** Finding 18's design works under every copy and pickle path (snippet
+  below). Finding 24 records two holes left by the `id` records.
+- **15. Partly.** Resolved: per-request classification from the resolved row, the derived ratio
+  pinned on guarded DR-TMLE and on AdaptiveIPTW, the `fit_learner` marker, serial
+  `map_parallel` marks, and the W1 and W3 updates. Two gaps remain. The consistent-mechanism case
+  is handled by a row change that alters reports (finding 22). W9b still runs on W1's subset only,
+  although round 2 asked for all `KINDS` inside the existing sweep parametrization at almost no
+  cost (nit 29).
+- **16. Resolved.** Credit goes to the innermost frame on a context-variable stack. `_cached`
+  nesting, `run_all` (members reach `_cached` through `_invoke`, `assessment.py:2685-2689` and
+  `:2862`), `validate` (members are direct `_cached` sites, `:3193-3463`) and `evalue` enclosing
+  the derived ratio (`sensitivity/evalue.py:984`, `_derived.py:73`) each get their own frame. The
+  dynamic snippet shows empty own-frame marks for both `run_all`s, `validate` and `evalue`, and
+  `learner_fit`/`parallel` marks for `refute`, `benchmark`, `marginal_bounds`, the guarded DR-TMLE
+  derived ratio and the DR-TMLE and LTMLE truncation curves. `assess()` files `validate` and the two
+  `run_all`s side by side, not nested (`assessment.py:4858-4870`). Freeing `elements` works. In the
+  stage-0 JSON, only `sensitivity.elements` and `sensitivity.run_all` reach n-length arrays on
+  `ordinary` and `multi_arm`. Pinned entries reach at most 3 elements (`refute`, `benchmark`,
+  `marginal_bounds`). Nit 28 covers frame balance when a member raises.
+- **17. Resolved.** The control disables both rule 1's refit pin and the markers.
+- **18. Partly.** `__setstate__` is named, only present evictable keys persist, and stale records
+  fail the `id` check. Finding 24 covers `id` reuse and the window before the lazy rebind.
+- **19. Resolved, with a nit.** 3.4 names the stop types and conditions the over-count sentence on
+  W4c, but section 4 never defines W4c (nit 27).
+- **20. Resolved.** W9b counts own-frame marks only. W1's evicted-set claim is restated.
+- **21. Resolved.**
+
+### 22. Major. Re-declaring the consistent-mechanism bound as `refit` changes reports with no budget set
+
+Rule 1 says "the change re-declares those requests `refit` in their resolved row", meaning
+`_consistent_mechanism_gated` (`assessment.py:5502-5525`). That row is the one `run_all` passes to
+its cost gate: `_capability_for_arguments` (`:2666`), then `_skipped` and `_cost_refusal`
+(`:2985-3019`), where `refit` runs only under `include_refits`. The baseline returns the row as
+`summarize`, so `allowed["summarize"]` is `True`. Today, on a selecting C-TMLE fit,
+`result.assess(arguments={"omitted_confounding": {"estimand": "ate", "cf_y": ..., "cf_d": ...,
+"assume_consistent_mechanism": True, "mechanism_learner": ...}})` runs the bound and files it.
+After the change, with no budget, the same call returns a `DEFERRED` item ("not run by default
+because it refits the models; pass include_refits=True") and files a different `run_all`. The same
+holds for `robustness_value` and `contour`. The bare `assess()` is unchanged: the bare row is
+unavailable fit-wide, `_skipped` refuses it before the cost gate, and the request gate lifts it only
+when the argument is supplied (`:5496-5499`). Direct calls are unchanged, because `_require`
+(`:2435-2465`) applies no cost gate. `facade_summary` reads the bare rows, so it is unchanged too.
+
+So no *default* report moves. But section 2 claims more: with no budget the candidate "files,
+returns and persists exactly what the baseline does". An argument-carrying `assess` breaks that
+claim. M7 cannot see it, because workload `W` names no such argument. No existing test runs
+`run_all` with the keyword. `git grep '"assume_consistent_mechanism"' tests` finds only the
+direct-call test `test_omitted_variable_consistent_mechanism.py:473`. The change would therefore
+go in silently. If it follows the `assessment.py:1146-1169` precedent, it also sets
+`cost="expensive"` and `requires_replay`, and `_replay_gated` (`:2078-2104`) could then refuse the
+lifted row on a result without that slot. Left as `cheap`, `capability_cost`
+(`_assessment_summary.py:544`) would call a refit "cheap". Either way the cost declaration is a
+scientific-surface change that needs its own review. This part does not.
+
+Change: classify in the cache only and leave the row alone. In 3.3 rule 1, list "`omitted_confounding`,
+`robustness_value` and `contour` whose effective arguments carry a truthy
+`assume_consistent_mechanism` on a `collaborative_tmle` fit" among the requests the cache pins,
+read from the request's own arguments and `result.fitted_method`. Drop "re-declares those requests
+`refit` in their resolved row so the row and the call agree". The guard already holds without
+this. `_full_mechanism` fits through `cross_fit_predictions` → `cross_fit_companion` → the fit
+closure → `fit_learner` (`omitted_variable.py:1132-1170`), so rule 2 pins the entry by its own
+marks. The rule-1 entry is a second line of defence. Record the under-declared cost of that row as
+a separate roadmap item, outside part L. Keep W3's case and W9b's "does mark" case. Add to M7, or
+to a fast witness, one argument-carrying `assess` on a selecting C-TMLE fit compared with the
+baseline (or with an unbudgeted candidate run whose classification is disabled): same items, same
+statuses.
+
+### 23. Minor. How each `_cached` call receives its classification is not specified, and the alias rule can pin a report the budget refused
+
+3.3 classifies "as `_invoke` sees it", but most filings never pass through `_invoke`:
+`diagnostics.support`, `score_equations`, `corrections`, `nuisance_models`, `influence` and
+`truncation_curve` call `_cached` directly (`assessment.py:3193-3201, 3275, 3302, 3367, 3423,
+3458-3463, 3557, 3603`). So do `validate` (`:4802`), the `run_all`s (`:2736`) and the derived
+ratio (`_derived.py:73`). `_cached`'s signature (`_assessment_cache.py:117-123`) carries no row.
+The truncation curve's class depends on the fit (retarget on TMLE and C-TMLE; refit on guarded
+DR-TMLE, longitudinal and continuous survival). Its call site already resolves that class through
+`_require("truncation_curve", {"mechanism": mechanism})` (`:3548`), and `_cached` has to get it
+from there.
+
+Rule 3 files the alias "evictable only when the primary entry for the request is evictable". If
+that is read from the cache's evictable record, it is wrong in two cases. First, under 3.2 an
+evictable answer larger than the budget is returned and not retained. Second, a filing's own
+eviction pass can remove the primary before `_invoke` writes the alias (`assessment.py:2864-2867`).
+In both cases the record is missing, so the alias is filed as pinned and keeps the very report the
+budget refused. Change: give `_cached` an explicit argument, the request's rule-1 verdict (or the
+resolved row), and have each call site pass the row it resolved. `None` means pinned. Have
+`_cached` return or expose its final decision (rule 1 and its own-frame marks), and have `_invoke`
+file the alias with that decision and the same above-budget rule. Extend W9c so that every
+`_cached` call site passes a verdict. Add to W5: with a budget below one entry, a request whose
+resolved arguments differ from its effective ones (an `omitted_confounding` call with `cf_y=None`)
+retains neither key.
+
+### 24. Minor. `id` records admit `id` reuse, and the lazy rebind captures a foreign write
+
+The section 3.1 design was checked with a snippet in the venv (Python 3.13): no `__setitem__`
+override, `evictable: dict[key, id]`, `__reduce__` returning `(cls, (), (max_bytes, present
+evictable keys), None, iter(dict.items(self)))`, an explicit `__setstate__` that reads no items,
+and `__copy__`/`__deepcopy__`/`copy()` that re-record ids against the new values. Under `pickle`,
+`cloudpickle`, `joblib.dump`/`load`, `copy.copy`, `copy.deepcopy`, `.copy()`, and inside a holder
+object (`cloudpickle` and `deepcopy` of the holder), the type, entries, evictable set and budget all
+survive, and the side maps are independent. The design is sound on those paths. Two holes remain:
+
+- **`id` reuse.** `c._file("k", V(), True); c.pop("k"); c.update(k=V())` leaves `"k"` evictable.
+  CPython gave the new `V` the freed object's address, so the stale record matched. The snippet
+  showed this on its first try. "Any other write leaves it pinned by construction" is therefore
+  false for a removed key that is written again by anything except `_file`.
+- **Lazy rebind window.** After `pickle.loads`, `r["a"] = other` before the first read is
+  recorded as evictable, because the rebind records whatever value is present at that point
+  (snippet: `load+write` shows `"a"` evictable).
+
+Change: hold a reference to the filed value instead of its `id` (`evictable: dict[key, object]`,
+checked with `is`). A live reference cannot be reused. Override only `__delitem__`, `pop`, `popitem`
+and `clear` to drop the record, so a removed entry's memory is not held. Those overrides are safe,
+because `cls()` runs `__init__` before pickle applies the items. An in-place overwrite leaves the
+old value held by the record until the next pruning pass in `_file`, `evict()` or `info()`. Say so,
+or prune in `__setitem__` too, which is also safe now. Bind records eagerly in `__setstate__` from
+the items already present (`dict.get(self, key, MISSING)`, dropping absent keys). Pickle,
+`cloudpickle` and `joblib` apply items before `BUILD`. The copy paths never reach `__setstate__`,
+because `__copy__` and `__deepcopy__` are defined, so the round-2 warning about reading items no
+longer applies. Add both cases to W7.
+
+### 25. Minor. Three of the listed production marker sites can never draw entropy
+
+Each was checked at `b2cc2573`:
+
+- `estimators/atmle.py:1905` `np.random.default_rng(random_state)`: `fit_adaptive_tmle` declares
+  `random_state: int = 0` (`:1773`), and its only caller resolves the seed first,
+  `seed = _fresh_seed() if seed is None else int(seed)` (`atmle_result.py:844-845`), where
+  `_fresh_seed` is `crossfit.py:1411` and already marks. The guard the working tree adds
+  (`if random_state is None: note_fresh_entropy()`) is dead code.
+- `estimators/ep.py:1382` `SeedSequence([0 if base is None else int(base), 1_000_003, fold])`: the
+  argument is a list and is never `None`, so the draw is deterministic.
+- `learners/crossfit.py:1348` `RandomState(seed)`: `random_partition` raises on a non-integer
+  seed before this line (`:1340-1345`).
+
+The other eight sites are right: `utils/random.py:23`, `survival/engine.py:615`,
+`crossfit.py:1411`, `longitudinal/estimator.py:9877`, `validation/simulation.py:968`,
+`inference/bootstrap.py:719`, `targeting_curves.py:719` and `inference/multiplier.py:592`. Change:
+move the three to the table as "argument provably never `None`", each with the reason above. The
+working tree's unconditional mark in `crossfit.py` goes in `_fresh_seed`, which is correct. Check
+that it was not also put in `random_partition`.
+
+### 26. Minor. `fit_learner` is the choke point for cross-fit nuisance fits, not for every learner fit, and the dynamic witness cannot see the ones that bypass it
+
+`fit_learner` covers the cross-fit closure (`_nuisance.py:1381`), the Super Learner
+(`super_learner.py:399, 508`), density and density-ratio learners, rule learners, IPTW,
+`marginal.py:696`, the g-formula's non-GLM fits and EP. Direct `.fit(` calls outside it include
+`survival/engine.py:254-268`, `survival/cox.py:473-503`,
+`sensitivity/simulated_confounding.py:1558-1560`, `_simulated_confounding_survival.py:298`,
+`longitudinal/gformula.py:924, 933, 952` (package GLM), `longitudinal/policy_variance.py:395` (HGB,
+seed `result.config.random_state`), `estimators/_working_basis.py:429`, `interventions/tuning.py:470`
+and the validation plasmode and refute models. Every one I traced is reached only at fit time or
+from a refit row. For example, `policy_variance` is reached from `_finish`
+(`longitudinal/estimator.py:9896`, `:10105`). The snippet agrees: the continuous-survival `refute`
+fits learners and records no mark. Rule 1 is therefore what protects these fits. A bypassing fit
+also never marks, so W9b cannot catch a summarize or retarget row that starts reaching one. 3.3
+names only three of these groups. Change: in the W9a site table, also classify every `.fit(` call
+under `src/` outside `learners/_fitting.py` and docstrings, with the reason (fit time only, refit
+rows only, or a deterministic package solver). The scan then fails on a new site, the same way it
+does for the entropy patterns. List the groups in 3.3's sentence, or point to the table.
+
+### 27. Nit. W4c is referenced but not defined
+
+3.4 conditions the over-count claim on "a test-only check (W4c)", and section 4 has no W4c. Add
+it under W4: on W1's subset, every stop object the walk meets while sizing an evictable entry is
+identical to an object reachable from the result's fields other than `assessment_cache`. Add a
+mutation control: an evictable report that owns a fresh `LinearRegression` fails the check.
+
+### 28. Nit. State that the frame stack is exception-safe, and drop returned reports in W1
+
+`run_all` routinely catches a member's `CapabilityError` (`assessment.py:2693-2716`). If `_cached`
+pushed a frame without restoring it in `finally`, later marks from `run_all`'s own code would go to
+the dead member frame. Then `run_all` would pop the wrong frame. The working tree's
+`recording_marks` resets through its token in `finally`, which is right. Write that into 3.3 and add
+a W9b case: a member that raises inside `run_all` leaves `run_all`'s own frame empty and the stack
+depth unchanged. In W1's `tracemalloc` check of `elements`, drop the returned `AssessmentReport`
+first, because its items hold the same report (`_report`). That is the W4 rule, and W1 should
+say so.
+
+### 29. Nit. Smaller wording and coverage points
+
+- W9b runs on W1's subset. Running it inside the existing `test_capability_row_sweep.py`
+  parametrization, as W6 does, covers all `KINDS` for almost nothing, because the sweep already
+  fills every cache (round-2 finding 15).
+- W1's `drtmle` sentence is conditional. The `drtmle` kind is guarded: its derived ratio marks
+  `learner_fit` and `parallel` in the snippet. State that, and name a fixture for "evicted on
+  unguarded DR-TMLE" (a DR-TMLE fit with `solved_corrections` false), or drop the clause. W3's
+  AdaptiveIPTW case also needs a named fixture.
+- "the guarded DR-TMLE point curve (re-declared `refit`, `assessment.py:1146-1169`)" describes
+  code that exists at the baseline. Write "declared `refit` at the baseline", so a reader does
+  not take it for part of this change.
+- A thread that did not inherit the context marks nothing, which is the under-pin direction.
+  That is acceptable only because no package code starts threads outside `map_parallel`.
+  `git grep` finds `threading` only in `learners/_threads.py` and `utils/phases.py`. Add that
+  statement and a scan line to W9a.
+
+### Answers to the specific checks
+
+- **Innermost crediting.** It behaves as claimed for `_cached` nesting, `run_all`, `validate`,
+  `evalue` → derived ratio, and `assess()` across both facades (each `run_all` is a separate
+  top-level entry). `_invoke`'s alias is filed after the primary frame is popped, so the alias
+  decision has to come from `_cached` (finding 23). The `elements` reports can be freed after a
+  refitting battery, because no pinned entry references them (stage-0 JSON) and neither `run_all`
+  marks (snippet).
+- **`fit_learner` marker.** It is the choke point for cross-fit, Super Learner, density and
+  reduced fits. Every rule-1 request fits nothing on the kinds checked. The consistent-mechanism
+  and `response_sd` refits reach `fit_learner` and mark. Fits that bypass it sit behind fit time or
+  refit rows (finding 26).
+- **Persistence.** It works on every copy and pickle path. `id` reuse and the lazy rebind need
+  finding 24.
+- **Marker sites.** `atmle.py:1905` and `ep.py:1382` are not entropy sites, and neither is
+  `crossfit.py:1348` (finding 25).
+- **The `refit` re-declaration.** No default `assess()` report moves, but argument-carrying
+  reports do, which breaks the mode-E claim. Classify in the cache only (finding 22).
