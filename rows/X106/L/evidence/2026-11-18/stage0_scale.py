@@ -8,6 +8,7 @@ The fixture is stage.py's (the acceptance fixture) with workload W; the adaptive
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
 import time
@@ -65,6 +66,6 @@ else:
         method=method
     )
     result.assess()
-entries = [e._asdict() for e in result.assessment_cache.info()]
+entries = [dataclasses.asdict(e) for e in result.assessment_cache.info()]
 print(json.dumps({"kind": kind, "n": n, "seconds": time.perf_counter() - start,
                   "total": sum(e["nbytes"] for e in entries), "entries": entries}))
