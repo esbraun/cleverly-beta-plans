@@ -1,0 +1,1 @@
+{"pair": 0, "order": ["base"], "reasons": {"base": "memory-guarded"}, "isolation": {"base": true}, "bitwise": null, "peak_rss_mib": {"base": 12300.1640625}, "fit_s": {"base": null}}

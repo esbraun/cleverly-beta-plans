@@ -1,0 +1,29 @@
+{
+ "nproc_all": 4,
+ "mem_total_kib": 16473760,
+ "python": "3.13.14",
+ "packages": {
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "pandas": "3.1.1",
+  "scikit-learn": "1.9.1",
+  "psutil": "7.2.2"
+ },
+ "threads": {
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1",
+  "MKL_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "NUMEXPR_NUM_THREADS": "1"
+ },
+ "sentinels": {
+  "base": {
+   "J1": "ba81beccd0373f5d22270926137de76a422580207405cc062f9154e3fe52594d",
+   "head": "5d34744c6a89351a6cdae11dc834ee575d1589ae"
+  },
+  "cand": {
+   "J1": "c79cd7ff7889b65d2b8ae10edff3d54967938af921371fd9e3ae363295ac710b",
+   "head": "1da5f7dc7d58204ed681e8092e9b2903d599e4fe"
+  }
+ }
+}
