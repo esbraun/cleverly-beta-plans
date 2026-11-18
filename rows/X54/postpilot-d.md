@@ -245,3 +245,14 @@ Checks:
   Two cases failed: `ltmle_jackknife` balance still expected the X103 placeholder, which main
   has now shipped. Fixed in `5d9688b3` (expect `draws`). The full files have not been run.
 
+After the re-confirmation (`bdb5155`), two items landed before the run:
+
+- `8799b746`, item 1. A shown-only clause on a cell with fewer than two shown draws and a
+  lost draw now returns the complete-case reading. That reading fails, as the verdict does;
+  before, the clause filled with NaN and raised.
+- `8799b746` and `a28732b7`, item 2. A red at or above the anchor that has no committed
+  counterpart sends its family to a redeclaration, and its floor stays at the anchor. Those
+  counts are J15 and J39 of the point families, J39 of LTMLE, and any d5 cell. The rule is in
+  code and in both declarations, and it is in the roadmap after the prose procedure: no gated
+  finding, ledger unchanged.
+

@@ -1731,6 +1731,7 @@ ladder is measured.
 | S-a | $F_f = 10$ (no lower count passes) | none for $f$ | method-evidence page records each failing count and its cause (withheld share, lost share, coverage); F28's table gains the row "an interval at 4 to 9 clusters for {f}: measured limit: {cause}"; X54 (a) row deleted |
 | S-a | DR-TMLE passes only with the known mechanism | as row 1 for `drtmle_cross_fitted_known_mechanism`; an estimated mechanism keeps 10 | inference.md states the H2 restriction with the audit link |
 | S-a, S-b (rev 3.7) | a red at or above a family's anchor that disagrees with the committed anchor cell (the two-sample 99% interval of the coverage or paired-ratio difference excludes 0; `agrees_with_committed`), with no code defect found | the shipped floor is not supported for that family by the code that ships: `CLUSTER_INTERVAL_FLOORS[f]` keeps its value only under a new roadmap item that owns the re-measurement; the red is a defect suspect that no owner holds until that item exists | the method-evidence page and F28 state the measured coverage (or control ratio) at the anchor; no page says the family is certified from its anchor |
+| S-a, S-b (rev 3.7) | a red at or above a family's anchor that no committed cell can be compared with (J15 and J39 of the point families, J39 of in-sample and cross-fitted LTMLE, every d5 cell from 10) | never read as chance: `declared_route` gives `redeclaration: {counts}`, the family's floor stays at the anchor, and the family goes to a redeclaration; a d5 red there sends `tmle_stacked` to that route (`declared_outcome`) | the method-evidence page and F28 state the red and that the family is redeclared; no floor below the anchor ships for it |
 | S-a, LTMLE in sample | $F < 20$ | `ltmle_in_sample` floor; `MINIMUM_LONGITUDINAL...` text replaced | longitudinal-tmle.md "Clusters" table and the "4 to 19" limit row; it names the learner behaviour the floor assumed (the study GLM keeps the separated last iterate) and quotes the package-GLM arm's lost share by count (M2) |
 | S-b | $F < 20$ / $F = 20$ | as S-a for `ltmle_cross_fitted` | longitudinal-tmle.md "Clusters" limit row "4 to 19 clusters", with the same learner sentence and package-GLM lost share (M2); few-cluster cross-fitted method-evidence page |
 | S-e | `unlicensed` (rev 3.4): in some cell a configuration's deflated control passes the positive rule, or the IID control sees no cluster effect | the instrument cannot see the failure it targets, so nothing ships from that configuration; a design-test failure, redesigned under a fresh declaration (plan 5.8's reading, restored; the declaration's cell-level reading of rev 3.2 is withdrawn) | none |
@@ -1762,7 +1763,8 @@ contains 1 reads `below floor (availability)`; any other red positive reads `bel
 counterpart, the cell of `clustered-few-cluster-tmle` or `few-cluster-cross-fitted-ltmle` at the
 same family, law and J (an estimated configuration reads the committed oracle cell; d5 has
 none), by the two-sample 99% interval of the difference holding 0 (rev 3.7, B3); otherwise no
-owner holds it. A red at the anchor at R = 6,000 has point coverage below about 0.91, which the
+owner holds it. A red at a count with no committed counterpart (15, 39, any d5 cell) is never
+chance: its family goes to a redeclaration with the floor at the anchor. A red at the anchor at R = 6,000 has point coverage below about 0.91, which the
 general `finite-sample` rule (shown coverage consistent with 0.95) can never license, so the
 diagnosis alone cannot. `tmle_fold_evaluated` is declared to keep F = 10: its J10 control is a
 structural red (paired ratio 0.80 to 0.81 wherever each validation fold holds 2 clusters). A red
@@ -2062,4 +2064,6 @@ threshold, margin, law, ladder or R moves.
 | m3: 5.1 wording | both clauses, at the R the family's sizing picks (5.1) |
 | m4: `--resize` after a verdict change | docstring and `--help` say to use `--from-raw` |
 | m5: the four J10 reds are one event | stated in the declaration and `postpilot-d.md` |
+| re-confirmation item 1: a shown arm under two draws with a lost draw raised | the shown-only S9m and S5 clauses return the complete-case reading there (it fails, as the verdict does); tested against the old code |
+| re-confirmation item 2: a red with no committed counterpart | declared now: `redeclaration: {counts}`, floor at the anchor, never chance; the d5 case folds into `tmle_stacked`; tested with the compare-anyway mutation (5.8) |
 
