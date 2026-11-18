@@ -1001,7 +1001,7 @@ to be replaced by the smoke):
 | primaries and controls | 6 | 6 |
 | total | **about 164 CPU-h** | **about 187 CPU-h** |
 
-Local 16-core queue: about 10 to 12 h wall. **Run after Fix-3 PR 2 merges** (section 7): the
+Local 16-core queue: about 10 to 12 h wall. **Fix-3 PR 2 and PR 3 are on main (2026-11-18)** (section 7): the
 Fix-3 default flip moves the Wald scale of bounded binary means, which the learned-rule value is
 (`ey_learned_rule` has `bounded="mean"`, `targets/builtin.py:1057-1058`, and the RM30 laws draw
 binary `Y`).
@@ -1011,7 +1011,7 @@ binary `Y`).
 | study | CPU-hours | where | blocks |
 | --- | --- | --- | --- |
 | `projection-compositions` | 330 to 395 at pilot ratios of 1 (budgeted 395); up to about 660 at pilot ratios within ±0.02 of 1 | local queue (one or two runs) | PR 1 |
-| `learned-rule-ep-declared` | 164 to 187 (budgeted 187) | local queue, after Fix-3 PR 2 | PR 1 |
+| `learned-rule-ep-declared` | 164 to 187 (budgeted 187) | local queue (Fix-3 on main) | PR 1 |
 | total | **about 495 to 580 budgeted; up to about 850 at the top of the range** | 31 to 37 h wall on 16 cores; up to about 53 h | |
 
 Both budgets follow the rebudget rule of 5.0: the design test's computed R replaces the budgeted R
@@ -1057,7 +1057,7 @@ studies moves from P1 to F42. Until then each remaining refusal keeps naming P1.
    `rep3_sl_2k`, `learned-rule-ep-declared`) as a local queue item. Design tests compute R.
    Declaration commits.
 4. Smoke on the cloud (two replicates per group). Local queue items for both declared runs;
-   `learned-rule-ep-declared` after Fix-3 PR 2 merges.
+   `learned-rule-ep-declared` (Fix-3 PR 2 and PR 3 merged 2026-11-18; design review 3 resolved).
 5. Read, register, docs, merge PR 1.
 
 Dependencies:
