@@ -1,5 +1,7 @@
 # Handoff: X106-J1 (cut SurvivalCTMLE candidate retention)
 
+Superseded 2026-11-18: the thread resumed. Current state is `comparison-plan.md` rev 3, `runner-brief.md` and `rows/X106/progress.md`; candidate `1da5f7dc`.
+
 - Written: 2026-11-15 00:55 UTC by session session_015s36Cn32oxAdDmQrvbs2Z4
 - Thread: Cut survival C-TMLE candidate retention (cmsg_01SGEzGjUnRawkmyRzYxJfL9GF25WBhFmF9qPKfdkCwEQm)
 - Reason for the restart: other (Eric paused threads for usage, 2026-11-15 00:47Z)

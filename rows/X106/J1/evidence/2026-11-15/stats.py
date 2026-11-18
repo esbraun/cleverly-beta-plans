@@ -11,7 +11,8 @@ case, n, label, stage = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
 threshold = float(sys.argv[5]) if len(sys.argv) > 5 and not sys.argv[5].startswith("--") else None
 metric = sys.argv[sys.argv.index("--metric") + 1] if "--metric" in sys.argv else "seconds"
 invert = "--candidate-over-baseline" in sys.argv
-rows = [json.loads(l) for l in open("results.jsonl")]
+path = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else "results.jsonl"
+rows = [json.loads(l) for l in open(path)]
 rows = [r for r in rows if r["case"] == case and r["n"] == n and r["label"] == label]
 pairs = {}
 for r in rows:
@@ -34,7 +35,8 @@ logs = np.array(logs)
 out = {"case": case, "n": n, "label": label, "stage": stage, "metric": metric, "pairs": len(pairs),
        "reasons": reasons, "bitwise_all": all(bit) if bit else None, "isolation_all": all(r["isolation_ok"] for r in rows)}
 if logs.size:
-    out["ratio_base_over_cand_geomean"] = float(np.exp(logs.mean()))
+    out["ratio"] = "candidate/baseline" if invert else "baseline/candidate"
+    out["ratio_geomean"] = float(np.exp(logs.mean()))
     out["per_pair_ratio"] = [round(float(np.exp(x)), 4) for x in logs]
 if logs.size >= 2:
     m, s, k = logs.mean(), logs.std(ddof=1), logs.size
