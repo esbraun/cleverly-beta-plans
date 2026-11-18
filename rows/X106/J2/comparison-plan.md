@@ -1,6 +1,7 @@
 # X106 part J2 comparison plan: longitudinal designs, shared arrays and the hazard budget
 
-Rev 1, 2026-11-18. Owner (implementation): cloud thread "Cache longitudinal designs and release
+Rev 2, 2026-11-18 (rev 1 the same day). Rev 2 adopts every finding of `design-review.md`; the
+section "Rev 2 changes" at the end maps each finding to its edit. Owner (implementation): cloud thread "Cache longitudinal designs and release
 training state". Design review, implementation review and acceptance review: Opus medium
 subagents of the same thread, each independent of the implementer's context. Plan:
 `rows/X106/plan.md` rev 3, section 3.10 J2, shared method section 2. Procedure:
@@ -18,12 +19,12 @@ five thread variables at 1), recorded in `environment.json`.
 
 | subpart | component | mode | claim |
 | --- | --- | --- | --- |
-| J2a | a1 shared per-plan and per-node arrays across horizons, causes and folds | E, bitwise | retained and peak memory |
-| J2a | a2 observed-history design cache | E, bitwise | time |
+| J2a | a1 per-plan and per-node arrays shared across horizons, causes and folds while a reader holds them | E, bitwise values; read-only declared | retained memory, peak no higher |
+| J2a | a2 cleaned covariate blocks held per draw; history designs shared while held | E, bitwise | time |
 | J2a | a3 shared regimen arm in the node fluctuation | E, bitwise | retained memory |
-| J2a | a4 presence check of object-valued treatment columns | E, bitwise | time (data build) |
+| J2a | a4 presence check of object-valued treatment columns | E, bitwise (declared target deviation) | time (data build) |
 | J2c | c1 per-horizon hazard states released after their influence curves | E, bitwise | peak memory |
-| J2c | c2 hazard path budget: `PEAKS` re-measured in both targeting modes, constants refitted, `max_memory_bytes=` | G (existing guard, plan 2.1 R2) | guard correctness |
+| J2c | c2 hazard path budget: `PEAKS` re-measured in both targeting modes and at default folds, constants kept, `max_memory_bytes=` | G (existing guard, plan 2.1 R2) | guard correctness |
 | J2d | d1 retention guard for `LTMLE`, `SDR`, `IPSI` and deterministic hazard fits over `n*T*R*H` | G (new) | refusal before an infeasible fit |
 
 Each subpart is one cleverly-tmle PR. J2a and J2c are independent and can merge in either order.
@@ -60,7 +61,7 @@ every node). Raw output in `evidence/2026-11-18-profile/profile-main-70ccd44.log
 **Memory: the result holds the fit's peak, and half of it is duplicate.** The traced peak of a
 fit sits within 5 to 15 per cent of what the returned result retains:
 
-| fixture | fit traced peak | retained by the result | duplicate content in the result |
+| fixture | fit traced peak | retained by the result | content-equal arrays in the result |
 | --- | ---: | ---: | ---: |
 | LTMLE end of study, T = 2 (assessment `long_tmle`) | 56 MiB | 51 MiB | |
 | LTMLE end of study, T = 8 | 195 MiB | 183 MiB | 53 MiB |
@@ -68,6 +69,10 @@ fit sits within 5 to 15 per cent of what the returned result retains:
 | SDR end of study, T = 8 | 405 MiB | 279 MiB | 88 MiB |
 | IPSI end of study, T = 8 | 446 MiB | 329 MiB | 135 MiB |
 | hazard LTMLE, T = 8 (assessment `hazard_t8`, per-horizon targeting) | 861 MiB | 321 MiB | |
+
+The last column counts arrays whose content hashes are equal (`dup.py`), which includes
+coincidentally equal arrays (for example IPSI's all-ones weights); expected gains are derived
+only from the arrays a1 and a3 name. Raw outputs: `evidence/2026-11-18-profile/raw/`.
 
 At S8 the 16 `RegimenFit`s (2 regimens × 8 horizons) each hold their own `cumulative` and
 `cumulative_unbounded` (n, T) products (98 MiB each in total), and every step of every horizon
@@ -117,85 +122,131 @@ The same loop is the 540 MiB gap between peak and retention at `hazard_t8` above
 
 ## J2a: shared arrays and cached designs (E, bitwise)
 
-**One mechanism: a fit-scoped cache.** A new module `longitudinal/_fit_cache.py` holds a context
-variable. `_SequentialEstimator._fit_draw` runs each draw inside `with fit_cache():`. Readers call
-`cached(name, sources, extra, compute)`: inside the block the value is computed once per
-`(name, identities of sources, extra)`, its arrays are marked read-only, the source objects are
-held by the cache so no identity is reused while it lives, and the value is shared by every later
-reader; outside the block, and in a worker thread that does not inherit the context, `compute()`
-runs as before. The cache is dropped when the draw returns, so what survives is only what the
-result itself references. No cache spans two fits, two draws or a refit.
+**One mechanism: a fit-scoped cache whose entries hold their values weakly.** A new module
+`longitudinal/_fit_cache.py` holds a context variable. `_SequentialEstimator._fit_draw` keeps its
+signature and runs inside `fit_cache()` through a `functools.wraps` decorator. Readers call
+`cached(name, sources, extra, compute)`. Inside the block the value is computed once per
+`(name, identities of sources, extra)`, its arrays (and the array fields of a dataclass value,
+such as `RegimenMasks`) are marked read-only, and the entry keeps a weak reference to the value
+(to each part of a tuple value) and a strong reference to the sources. When the last record or
+reader drops the value, a weakref callback removes the entry and releases the sources, so an
+identity can never be reused under a live entry and the cache never keeps alive an array the fit
+without it would have freed. The fit's traced peak and retained bytes can therefore only fall,
+up to the entries' own bookkeeping (a few hundred bytes each). Outside the block every reader
+computes as before. The cache is emptied when the draw returns. No cache spans two fits, two
+draws or a refit. A thread or process that does not see the context (loky workers at
+`n_jobs > 1`, a replay after the fit) computes as before; a thread that shares the context
+shares the cache, where a race only computes a value twice.
 
-- **a1, shared per-plan and per-node arrays.** Cached: `Mechanism.cumulative_with_unbounded`
-  (sources mechanism, panel, plan; extra the bounds), `Plan.masks`, `Plan.cumulative_numerator`,
-  `RegimenMasks.at_risk` and `following` (source the masks; extra the node), and
-  `_clever_covariate` (sources the two masks, the cumulative product and the numerator's base
-  array; extra the node, and the numerator view's data pointer and strides, so two columns of one
-  numerator never share a key). Every call site keeps its call; the sharing happens behind it, so
-  the SDR, IPSI, MSM, learned, hazard and baseline paths share without edits.
-- **a2, observed-history designs.** Cached: `covariate_history(t)`, `window_covariates(t)` under a
-  Markov order, and `history_design(t, treatment=None, include_current)`. A design under a
-  regimen's assignment is still built on demand from the cached covariate block, since it is read
-  once per plan and node.
-- **a3, regimen arm.** `apply_logistic`, `apply_linear`'s `moved` and `InitialFit.map_arms` reuse
-  the observed result for an arm whose input array and submodel column are the same objects as the
-  observed ones, which is exactly the regimen arm of `_fluctuate_node`. Point TMLE passes distinct
-  arrays and is unaffected. The reused array is the same expression on the same inputs, so it is
-  bitwise what the second computation gives.
+Why weak values: rev 1 held every entry until the draw ended, and the design review measured the
+prototype raising the end-of-study traced peak 1.49x (LTMLE T = 8) to 2.0x (IPSI T = 32), where
+SDR and IPSI never hit `cumulative` or `clever` again. With weak values, a value nobody keeps is
+freed exactly when it would have been. Measured on the candidate at 20k, T = 8 (traced, one run
+per arm, `evidence/2026-11-18/tr2.log`): end of study 37.5 against 39.1 MiB, SDR 81.4 against
+81.2, IPSI 89.8 against 89.6 (the 0.2 MiB is the held covariate blocks, 0.25 per cent).
+
+- **a1, shared per-plan and per-node arrays.** Cached weakly: `Mechanism.cumulative_with_unbounded`
+  (sources mechanism, panel, plan; extra the bounds), `Plan.masks` (frozen dataclass, arrays
+  read-only), `Plan.cumulative_numerator`, `RegimenMasks.at_risk` and `following` (source the
+  masks; extra the node), and `_clever_covariate`'s two outputs as two entries on one key
+  (sources the two masks, the cumulative product and the numerator's base array; extra the node
+  and the numerator view's data pointer, shape and strides), so a record that keeps `clever`
+  shares it although nothing keeps the counterfactual weight. Every call site keeps its call; the
+  sharing happens behind it, so the SDR, IPSI, MSM, learned, hazard and baseline paths share
+  without edits, and only where a record holds the value across horizons.
+- **a2, observed-history designs.** Held strongly for the draw: the panel's cleaned covariate
+  blocks (`nan_to_num` of the baseline and of each node's block, once per panel object), at
+  exactly the panel's own covariate size `8 n (p_0 + Σ_t p_t)`, the only strong entry.
+  `covariate_history(t)` and `window_covariates(t)` join the cleaned blocks (filling each block
+  then joining is bitwise joining then filling: the fill acts cell by cell, and the join gives the
+  same layout either way); `history_design(t, None, include_current)` is cached weakly with
+  `include_current` in its key. Outside the cache the readers clean only the blocks they join, so
+  `n_jobs > 1` workers and replays pay no more than before. The held size replaces rev 1's wrong
+  bound; rev 1's prototype held every node's full designs, `8 n Σ_t (3 w_t + arms)`, about
+  100 MiB at S8 100k (design review finding 2), and rev 2 holds none of them past their readers.
+- **a3, regimen arm.** `apply_logistic`, `_solve_linear`'s `moved` and `InitialFit.map_arms`
+  reuse the observed result for an arm whose input array and submodel column are the same objects
+  as the observed ones, which is exactly the regimen arm of `_fluctuate_node`. The node solvers
+  that reach it are `solve_fluctuation`'s Newton loops (`fluctuation/iterative.py` logistic and
+  linear) and `map_arms` in the bounded node fit. Point TMLE passes distinct arrays and is
+  unaffected. The reused array is the same expression on the same inputs, so it is bitwise what
+  the second computation gives.
 - **a4, presence check.** `_check_presence` on an object array first collects the set of element
-  types (`set(map(type, values))`, a C-level pass). When every type is `float` or a NumPy floating
-  type, it uses `np.isfinite(values.astype(float))`; when no type is `NoneType`, a pandas `NAType`,
-  `float` or a NumPy floating type, every value is present; otherwise it runs the shipped per-row
-  loop. Python `int` never goes through `astype`, so a huge integer cannot overflow to `inf`.
-  This is data validation, not a history design; it is in J2a because it is the largest remaining
-  cost in building the observed history of every longitudinal fit (declared here as a deviation
+  types (`set(map(type, values))`, a C-level pass). When every type is exactly `float`,
+  `float64`, `float32` or `float16` (identity on the type), it uses
+  `np.isfinite(values.astype(float))`, exact because each converts to `float64` exactly. When no
+  type is `NoneType`, a subclass of `float` or `np.floating`, or a pandas `NAType`, every value is
+  present. Otherwise it runs the shipped per-row loop: `longdouble` (a finite value above the
+  `float64` range would become `inf`), a `float` subclass, and a Python `int` never go through
+  `astype`. This is data validation, not a history design; it is in J2a because it is the largest
+  remaining cost in building the observed history of every longitudinal fit (a declared deviation
   from the plan text, as K6 declared its change of target).
 
-**Read-only arrays in results.** Shared arrays are marked read-only, so an in-place write through
-one record cannot change another. The result arrays that become read-only are the shared ones
-(`RegimenFit.cumulative`, `cumulative_unbounded`, `SequentialStep.at_risk`, `trained_on`, `clever`,
-the mechanism products a fit reports). Reading them is unchanged; writing into them raised nothing
-before and raises `ValueError` now. No shipped code writes into them (the targeted test files below
-pass with them read-only); the docs of `RegimenFit` and `SequentialStep` say so in one line.
+**Read-only arrays: a declared public behaviour change.** Shared arrays are marked read-only, so
+an in-place write through one record cannot change another. Mode E's equality is on values; the
+flag is declared here as a deviation, as a4's target is. The arrays that may be read-only are the
+shared ones (`RegimenFit.cumulative`, `cumulative_unbounded`, `SequentialStep.at_risk`,
+`trained_on`, `clever`, the mechanism products a fit reports). They are read-only only when the
+fit built them inside its cache: arrays built in a loky worker at `n_jobs > 1` or by a replay come
+back writeable and unshared. The `RegimenFit` and `SequentialStep` docs say the arrays "may be
+shared between records and read-only; copy before writing". Learners now receive read-only
+designs at predict time (`cross_fit_predictions` predicts on the cached design), which is a
+refusal change: a user learner that writes into `X` there raises NumPy's `ValueError`. joblib
+already passes arguments over 1 MB to workers as read-only memmaps at `n_jobs > 1`, and the
+default library tolerates it (design review, checked). A fast-suite test with a learner that
+writes into `X` pins the error. Pickling keeps the flag and the sharing (checked with
+cloudpickle). The targeted files run on the candidate: every `tests/unit/test_longitudinal*`,
+`test_sequential*`, `test_sdr*`, `test_ipsi*`, `test_option_markov_order*`,
+`test_influence_gateaux_longitudinal*`, the longitudinal mutation files, and the new
+`test_longitudinal_fit_cache.py`.
 
-**Prototype** (on `claude/project-thread-6so5bq`, a1 and a2 only, before this plan): S8 at 100k
-retains 434 MiB (659 at baseline, 1.52x) with a traced peak of 542 MiB (671, 1.24x); a full digest
-of every array and scalar reachable from the result (`digest.py`) is equal to the baseline's at
-5k, T = 4, survival, apart from the provenance timestamp. a3 should remove the remaining 55 MiB of
-`targeted.observed`.
-
-**What stays expensive.** The cache holds the observed designs of every node while the draw runs
-(about `8 n (p_0 + T)` bytes at most), which is the difference between the prototype's peak and
-its retention; it is released with the draw. Each horizon's own `pseudo_outcome`, `initial`,
-`targeted` and `regression_target` are genuinely different arrays and stay. The work of the node
-regressions and fluctuations is unchanged.
+**What stays expensive.** The held cleaned blocks (the panel's covariate size); each horizon's
+own `pseudo_outcome`, `initial`, `targeted` and `regression_target`, which are genuinely
+different arrays; and the work of the node regressions and fluctuations. A design read by
+several models at one node is shared only while one of them holds it, so a2's time gain is the
+cleaning (one `nan_to_num` per block per draw instead of one per read) plus the sharing within a
+node; T1 measures it with its own attribution arm.
 
 ## J2c: hazard per-horizon states and the existing budget
 
 - **c1 (E, bitwise).** `_target` runs each horizon's `solve_per_horizon`, then at once the same
-  `influence(state, inputs, horizons)` call `_cell_fits` makes today and keeps only that horizon's
-  levels and curves slice, the `HazardFit` record and nothing else of the state; the one-step walk
-  keeps its one shared state as today. `_bounded_records` and `_cell_fits` read the kept slices.
-  `_secant_step` and the fallback build `np.asarray(basis)` once per outer iteration instead of
-  once per halving. The same calls on the same inputs, so every output is bitwise. The MSM and MTP
-  hazard routes (`target_hazard_msm`, `target_mtp`) read `_target`'s reports and move with it.
-- **c2 (G, existing guard).** After c1, `PEAKS` is re-measured on the candidate for the eight
-  recorded fixtures in both targeting modes with `peaks.py` (the harness above; the record gains a
-  `targeting` column). `PATH_SLOT_BYTES`, `PATH_STATE_BYTES` and `PATH_DESIGN_BYTES` are refitted
-  by least squares on the larger of the two modes' peaks and raised so that every measured peak
-  sits at least 5 per cent below the prediction and above half of it (the existing test, now over
-  sixteen rows). The 2 GiB `PATH_PEAK_LIMIT`, `API_REDIRECTION` and the message stay. `LTMLE` (and
-  the hazard routes that reach `_enumerate_paths`) gains `max_memory_bytes=`, `None` meaning the
-  fixed 2 GiB limit, an explicit value replacing it in both directions, checked with
-  `check_max_memory_bytes`. The refusal names the override. The `max_memory_bytes=` value is
-  stored on the estimator and read by every refit of the fit (truncation replay, bootstrap,
-  refuters), as part C1 does.
-- **Outcome changes (plan 2.1 R2).** If the refitted constants rise, requests whose new prediction
-  crosses 2 GiB while the old one did not now refuse. The comparison lists them as a band of
-  `(n, T, U, J, p)` and checks that no registered study cell and no test fixture falls in it
-  (section "Studies"). If c1 brings the iterative peak under the one-step calibration, the
-  constants may instead fall; either way the PR states the old and new predictions of every
-  `PEAKS` row.
+  `influence(state, inputs, horizons)` call `_cell_fits` made, keeps a copy of that horizon's
+  `levels[:, :, h]` and `curves[:, :, h]` slices (a copy, since the baseline's curves are views
+  of the state's whole `(R, J, H, n)` array) and the `HazardFit` record, and drops the state. The
+  one-step walk keeps its one shared state's levels and curves for every horizon, computed once.
+  `_bounded_records` and `_cell_fits` read the kept reports. The direction basis is one
+  `(size, n, T, L, J)` array filled once per outer step, replacing the list, so the Jacobian
+  probes, halvings and fallback read one copy. `target_hazard_msm` does not call `_target`: it
+  builds its one report from its `walk_curve` state and moves with `_cell_fits`. The same calls
+  on the same inputs, so every output is bitwise; retention also falls, by about
+  `(H − 1)·R·J·H·n·8` bytes, which J2c-M1 reports beside the peak.
+- **c2 (G, existing guard).** After c1, `PEAKS` was re-measured on the candidate for the eight
+  recorded fixtures in both targeting modes (`evidence/2026-11-18/peaks.py`, logistic learners,
+  `n_folds=1`, `iterate="best"`), and for two fixtures (one with `J = 2`) at `n_folds=10` in
+  both modes and at both `iterate` values. Results in "c2 measurements" below. Every measured
+  peak sits at least 13 per cent below the current prediction, so the constants stay
+  (`PATH_SLOT_BYTES` 165, `PATH_STATE_BYTES` 150, `PATH_DESIGN_BYTES` 8) and no request's outcome
+  changes at the default (plan 2.1 R2: the band of changed outcomes is empty). The
+  `PATH_SLOT_BYTES` comment and the technical reference state the configurations the prediction
+  covers. The 2 GiB `PATH_PEAK_LIMIT` and `API_REDIRECTION` stay. The message keeps its text and
+  gains the override in its remedy, which plan 2.1 requires of every guard.
+- **The override.** `LTMLE(max_memory_bytes=...)`, validated with `check_max_memory_bytes` when
+  the estimator is built, `None` meaning the fixed 2 GiB limit and a positive integer replacing it
+  in both directions. It is read only by the multi-node hazard path preflight, which `LTMLE` with
+  `survival_model="hazard"` on a design with a treatment at several nodes, no covariate after
+  baseline and a known-policy regimen reaches; the docstring says every other fit ignores it,
+  until J2d adds its guard on the same argument and the docstring then states each guard's `None`.
+  The value is threaded to every slot build: the fit preflight (`estimator.py`, before any
+  learner), the fit preview (`_plan_draw`, part I), the mechanism's level plans, and the
+  targeting rebuild (`hazard._path_inputs`), which passes `capped=False` because its fit already
+  passed the preflight on the same panel and plans, so a truncation replay or refuter of an
+  admitted fit replays. A bootstrap replicate is a full fit of a copy of the estimator and reads
+  the stored value. Tests: one byte below the prediction refuses and names the override, the
+  prediction admits (learners that raise if touched), with and without the bytes per state
+  raised past 2 GiB; an admitted fit above 2 GiB (raised bytes per state, real learners) previews,
+  fits, targets and reports; mutating any of the three estimator call sites to `None` fails a
+  test; invalid values refuse at construction. The `CausalStudy` facade guards at the default,
+  and its refusal names `LTMLE(max_memory_bytes=...)`.
 - **Target iterations** are already exposed on every hazard record (`HazardFit.n_iter`,
   `best_iterate`, `trace`), so c1 adds no field.
 
@@ -213,13 +264,28 @@ multi-node hazard fits get the same guard over their per-horizon arrays. J2d's c
 revision lists every registered study cell on these paths with its predicted bytes per worker at
 the study's declared `--jobs`. It is reviewed on its own before implementation.
 
+The J2d revision must contain (design review finding 18):
+
+- the prediction with every term: per-horizon step arrays `n·T·R·H·J`; shared per-plan arrays;
+  the held covariate blocks `8 n (p_0 + Σ_t p_t)` per panel object in the draw (two in a
+  survival draw); SDR and IPSI fold mechanisms (folds × `n·T·R`); influence curves `n·R·H·J`;
+  `repeats`, since the result keeps every draw's fits; bootstrap replicates;
+- the declared grid, `k`, and the M3 witnesses, including a mutation that drops one term;
+- one `max_memory_bytes=` across this guard and H17, with each guard's `None` stated;
+- the deterministic multi-node hazard term over `n·T·R·H` (plan 3.10);
+- per-worker bytes at `n_jobs > 1`, and the registered cells per worker at each study's `--jobs`;
+- how the part I preview reports the prediction;
+- the facade refusal naming the direct call;
+- a check that no fixture or registered cell that completes today refuses.
+
 ## Harness and counts
 
 Part A's harness, copied into `evidence/<date>/`: a fresh subprocess per arm, `PYTHONPATH` set to
 the arm's worktree `src`, `cleverly.__file__` and the worktree's `git rev-parse HEAD` recorded and
 checked (a run whose import path is outside its worktree is refused), a sentinel that differs
-between the arms (the source hash of `longitudinal/_fit_cache.py`, absent at baseline, for J2a; of
-`hazard._target` for J2c), seeded alternating arm order per pair, stage markers flushed,
+between the arms (the source hash of `longitudinal/_fit_cache.py`, absent at baseline, for J2a; for
+J2c the code hash of `hazard._target` and the value of `PATH_STATE_BYTES`, so a c2-only change is
+also seen), seeded alternating arm order per pair, stage markers flushed,
 parent-side psutil RSS polling at 20 ms. The fixture is built and the warm-up fit (n = 2,000, T = 2)
 runs before the stage starts, so imports are outside it. Stage `fit` is `estimator.fit(...)`.
 Each child also records the tracemalloc traced peak of the stage and the traced bytes the result
@@ -229,8 +295,10 @@ timed runs are untraced). Budgets: 600 s per child at 100k and below, 1,800 s at
 Counts follow plan 2.2: a 5-pair pilot per timed acceptance or nonregression cell, n from the
 2.2 rule (at least 7, REVISE above 30), pilot pairs not counted; acceptance on the lower 95% bound
 of the mean paired log ratio; nonregression on the upper bound. Traced bytes are deterministic
-(one run per arm, re-run once to confirm equality). Pilot seeds 71 (S8), 73 (I8), 75 (10k cells),
-77 (H8); acceptance seeds 81, 83, 85, 87; descriptive 89; data seed 20261114 throughout.
+(one run per arm, re-run once to confirm equality). Pilot seeds 71 (S8), 73 (I8, I32), 75 (10k
+cells), 77 (H8), 79 (E8, D8); acceptance seeds 81, 83, 85, 87, 91; descriptive 89; data seed
+20261114 throughout. The evidence scripts run from the evidence directory with no import from
+outside it.
 
 ## Acceptance cells
 
@@ -239,59 +307,79 @@ of the mean paired log ratio; nonregression on the upper bound. Traced bytes are
 | J2a-M1 | S8, 100k | retained traced bytes, baseline over candidate | at least 1.5 |
 | J2a-M2 | S8, 100k | incremental stage peak RSS (above the pre-stage RSS), paired | lower bound at least 1.2 |
 | J2a-M3 | S8, 100k | stage wall, candidate over baseline | upper bound at most 1.15 |
-| J2a-T1 | IPSI T = 8 (I8), 100k | stage wall, baseline over candidate | lower bound at least 1.08 |
-| J2a-K1 | `LongitudinalData.from_frame` at I8, 100k | stage wall (kernel, median of 3 after one warm-up) | lower bound at least 1.5 |
+| J2a-P1 | LTMLE end of study T = 8 (E8), SDR T = 8 (D8), IPSI T = 8 (I8), IPSI end of study T = 32 (I32), 100k | fit traced peak, candidate over baseline | at most 1.05 each |
+| J2a-P2 | E8, D8, I8, I32, 100k | incremental stage peak RSS, candidate over baseline, paired | upper bound at most 1.05 (20 MiB floor) each |
+| J2a-T1 | I8, 100k | stage wall, baseline over candidate | lower bound at least 1.05 |
+| J2a-T2 | I8, 100k | stage wall, candidate without the a2 commit over candidate | descriptive: a2's share of T1 |
 | J2a-N1 | assessment `long_tmle`, 10k | wall and incremental RSS | plan 2.2 small-data limits |
 | J2a-N2 | S8, 10k | wall and incremental RSS | plan 2.2 small-data limits |
-| J2c-M1 | assessment `hazard_t8`, 100k (per-horizon) | fit traced peak, baseline over candidate | at least 1.4 |
+| J2c-M1 | assessment `hazard_t8`, 100k (per-horizon) | fit traced peak, baseline over candidate; retained bytes reported | at least 1.4 |
 | J2c-M2 | `hazard_t8`, 100k | incremental stage peak RSS, paired | lower bound at least 1.2 |
 | J2c-M3 | `hazard_t8`, 100k | stage wall, candidate over baseline | upper bound at most 1.15 |
 | J2c-N1 | assessment `hazard`, 10k | plan 2.2 small-data limits | |
 
-Expected values from the profile: J2a-M1 about 1.75 (1.52 from a1 and a2, the rest from a3), M2
-about 1.25, T1 about 1.15 (history designs and presence check together), K1 about 2; J2c-M1 about
-2 (eight horizons' states held at once fall to one).
+J2a-T1's limit falls from rev 1's 1.08 to 1.05: rev 1's expected 1.15 added nested cProfile
+times, and a2 no longer keeps full designs past their readers, so its gain is the cleaning and the
+sharing within a node. The pilot fixes T1 at the measured lower bound if that is higher, before
+the acceptance pairs; a candidate whose pilot T1 falls below 1.05 is REVISE for a2 and a4, and
+J2a ships a1 and a3 alone if they pass.
+
+The `from_frame` kernel (a4 alone) is descriptive: median of three builds after one warm-up per
+arm, with the per-arm spread, no limit; a4's acceptance rests on T1 and T2 and on its exactness
+tests.
+
+Expected values: J2a-M1 about 1.75 (1.52 from a1 and a2 in the prototype, the rest from a3), M2
+about 1.25, P1 and P2 about 1.0, T1 about 1.1; J2c-M1 about 2 (eight horizons' states held at
+once fall to one).
 
 Descriptive, 3 pairs each, no limit: S8 at 300k and 1m (baseline about 6.6 GB retained at 1m);
-LTMLE end of study T = 8, SDR T = 8, IPSI T = 8 at 300k; the assessment's `long_tmle`, `long_sdr`,
-`long_ipsi`, `hazard`, `mtp`, `learned` and `msm` cases at 100k; `hazard_t8` at 300k.
+E8, D8, I8 at 300k; the assessment's `long_tmle`, `long_sdr`, `long_ipsi`, `hazard`, `mtp`,
+`learned` and `msm` cases at 100k; `hazard_t8` at 300k; `SurvivalCTMLE` at the J1 fixture
+(traced peak, to show the cache does not undo J1's release).
 
-**Deterministic guards in the fast suite (plan 2.2, no wall clock).** J2a: at n = 2,000, T = 4,
-survival, a fit holds one `cumulative` object per regimen and cause across its horizons (an
-identity count), one `clever` array per regimen and node, and `targeted` is the same object as
-`fluctuation.targeted.observed`; `covariate_history` is computed once per node per draw (a call
-count through the cache); the tracemalloc retained bytes of the result at that size stay below a
-bound the baseline exceeds by at least 1.3x. J2c: at n = 2,000, T = 6 hazard, the number of live
-`HazardState` objects after each horizon's solve is at most two (a weakref count), against T at
-the baseline.
+**Deterministic guards in the fast suite (plan 2.2, no wall clock).** J2a
+(`tests/unit/test_longitudinal_fit_cache.py`): at three horizons a regimen's records hold one
+`cumulative` and one `cumulative_unbounded` object, one `clever` array per node, and `targeted` is
+the same object as `fluctuation.targeted.observed`; the cleaned blocks are held once per panel; an
+entry dies with its value and its sources are released (the guarantee behind "peak no higher",
+in place of a traced-peak figure that would move with library versions); the cache is inactive and
+empty after the fit; an object column of floats is never read cell by cell. J2c
+(`tests/unit/test_hazard_survival_law.py`): no earlier horizon's state is alive when the next
+horizon is solved (a weakref count: zero on the candidate, `0, 1, 2` at the baseline), and no
+reported influence curve views an array spanning every horizon.
 
 ## Semantics and witnesses
 
-- **Bitwise, every cell.** The full digest of every array, scalar and string reachable from the
-  result (`digest.py`, provenance timestamps excluded), the printed `summary()`, and every
-  estimate's psi, variance, influence curve, inference and status, equal in both arms.
+- **Bitwise, every cell.** The full digest of the result (`child.py`'s `sha`: dataclass fields,
+  `__dict__` and `__slots__` of `cleverly` objects, pandas objects by content, fitted
+  scikit-learn models by their `__dict__`, the recorded warnings; it fails on a structure deeper
+  than its limit rather than truncating), the printed `summary()`, and every estimate's psi,
+  variance, influence curve, inference and status, equal in both arms.
+- **Fast-suite bitwise witness.** LTMLE survival, LTMLE end of study, SDR and IPSI at n = 600,
+  T = 3, three folds: every estimate, variance, influence curve and the summary are bitwise the
+  fit with the cache replaced by a no-op.
 - **Untimed bitwise cells (10k, one pair each).** Every configuration named under "Public entry
   points": single fold and three folds; end of study, survival, two competing causes, repeated
   outcome; static, rule, stochastic policy, MTP shift with fixed bins, incremental odds, learned
   regimen; weights; clusters; `markov_order=1`; an MSM; `repeats=2`; SDR and IPSI; hazard
   iterative and one-step, held and multi-node (a coin policy); `SurvivalCTMLE`, `SurvivalDRTMLE`
-  and the four baselines; and after the fit `truncation_curve()`, `diagnostics()` and one refuter,
-  which replay the recursion outside the fit's cache.
-- **Cache invalidation witnesses (m7).** Two fits on different panels in one process share
-  nothing (the second fit's arrays are not the first's, and equal a fresh process's); a refit with
-  different `g_bounds` gets different cumulative products; a plan resolved twice gets its own
-  masks; two numerator columns of one plan never share a clever covariate (a mutation control
-  that drops the pointer from the key must fail); a fit run in a thread pool worker, outside the
-  context, gives the same digest; after the fit the cache is empty (the context variable is unset).
-- **Mutation controls.** Dropping `bounds` from the cumulative key, or `time` from the masks key,
-  must fail the bitwise witnesses (the first on the `g_bounds` refit, the second on any T > 1 fit).
-  Turning off read-only must fail the test that an in-place write raises. a3 with the identity check
-  replaced by "always reuse" must fail on a point TMLE fit with two arms. a4 with `int` sent through
-  `astype` must fail on a column holding `2**1100`.
-- **Read-only.** A test writes into a shared array of a result and expects `ValueError`.
-- J2c: the `PEAKS` test over both modes; the H17 refusal test unchanged except the constants; a
-  test that `max_memory_bytes` above the prediction admits a fit the 2 GiB limit refuses, and one
-  below refuses a fit it admits, each naming the override.
+  and the four baselines; LTMLE survival at `n_jobs=2` with three folds (workers run without the
+  cache); and after the fit `truncation_curve()`, `diagnostics()` and one refuter, which replay
+  the recursion outside the fit's cache. The identity guards and M1, M2 hold at `n_jobs=1`.
+- **Cache invalidation witnesses (m7), unit tests inside one `fit_cache()` block.** Two bound
+  pairs give two bounded cumulative products and one raw; two columns of one numerator at one
+  node give two clever covariates; one cumulative product read at two nodes gives two; the design
+  with and without the current arm differ; a value nobody holds is dropped and rebuilt.
+- **Mutation controls** (each run against the tests above and recorded in the packet): dropping
+  the bounds from the cumulative key; dropping the numerator view from the clever key; dropping
+  the node from the clever key; dropping `include_current` from the design key; turning off
+  read-only; a4's float test widened to every `float` and `np.floating` subclass (fails on
+  `longdouble('1e400')`); a3's identity check replaced by "always reuse" (must fail on a point TMLE
+  fit with two arms and on a bounded node fit). J2c: each of the three estimator call sites of
+  `path_slots` with the override dropped; c1 reverted (fails the live-state guard); the
+  `PATH_STATE_BYTES` term dropped from `path_peak` (must fail the `PEAKS` test).
+- **Read-only.** Writes into a shared result array raise `ValueError`; a learner that writes into
+  its design at predict time raises NumPy's error.
 
 ## Library and native decision
 
@@ -299,13 +387,53 @@ NumPy and the standard library only. No new dependency, no native code.
 
 ## Studies
 
-J2a and J2c's c1 are bitwise, so they move no study and regenerate none (plan 2.4). c2 changes
-only which hazard requests are refused; before the PR, the registered study cells on the
-multi-node hazard path with a known policy (the X70 (a) and (b2) studies, `hazard_multinode`,
-`hazard_time_varying_multinode`) are listed with their `(n, T, U, J, p)` and their old and new
-predictions, and each must stay under 2 GiB. J2d lists its own cells (section "J2d").
+J2a and J2c's c1 are bitwise, so they move no study and regenerate none (plan 2.4), once the
+bitwise witnesses pass on the listed configurations, including `n_jobs=2`, with the digest of
+"Semantics and witnesses" and a4's exact types. The read-only flag cannot move a study's numbers;
+it can only make study code raise, so before the PR `tests/studies/` and `tests/canonical/` are
+searched for in-place writes into longitudinal result arrays, and the result is recorded in the
+packet.
+
+c2 keeps the constants, so no request's outcome changes at the default and no study cell moves.
+H17 runs only for `survival_model="hazard"` on a multi-node design with no covariate after
+baseline and a known-policy regimen; the X70 (b2) and `hazard_time_varying_multinode` cells have
+covariates after baseline and never reach it. The guard's registered cells are
+`canonical_hazard_multinode`'s scenarios at n = 2,000 (up to five nodes and the 32-path policy
+variant) and the `hazard_multinode` pilot and property cells; the packet lists each with its
+`(n, T, U, J, p)`, its prediction (unchanged) and its predicted bytes per worker at the study's
+declared `--jobs` against the per-worker share. Every known-policy multi-node fixture under
+`tests/unit/` is listed the same way. J2d lists its own cells (section "J2d").
 
 ## Rollback
 
-J2a: remove the `with fit_cache()` line and every reader computes as before; each component is a
-separate commit. J2c: c1 is one function; c2's constants revert with their test.
+J2a: remove the `in_fit_cache` decorator and every reader computes as before; each component is a
+separate commit. J2c: c1 is one function and the basis fill; c2 is the override and its tests.
+
+## Rev 2 changes
+
+Each finding of `design-review.md` and where rev 2 answers it:
+
+| finding | edit |
+| --- | --- |
+| 1 (cache lifetime) | entries hold values weakly (J2a); P1 and P2 nonregression cells at E8, D8, I8, I32; the entry-lifetime unit test as the fast-suite guard; `SurvivalCTMLE` descriptive peak |
+| 2 (a2 bound and attribution) | a2 holds only the cleaned blocks, `8 n (p_0 + Σ p_t)`; designs weak; T2 attribution arm; T1 limit and expectation corrected |
+| 3 (a4 exactness) | exact-type fast path, subclass test for "may be absent", `longdouble` and float-subclass tests and mutation |
+| 4 (default folds) | `n_folds=10` rows in both modes and both `iterate` values (c2 measurements) |
+| 5 (override contract) | one documented reading of `None`, the no-op stated, all four call sites threaded and tested, the estimators named, the facade stated |
+| 6 (c1 details) | copies, one stacked basis replacing the list, the MSM route corrected, retention reported in M1 |
+| 7 (c2 tests) | admission tested with untouched learners; the over-2-GiB fit uses raised bytes per state at small n; `PATH_STATE_BYTES` mutation; H17 message change declared |
+| 8 (c2 cells) | Studies lists the cells H17 reaches, with per-worker bytes |
+| 9 (masks) | `frozen` marks a dataclass value's array fields |
+| 10 (mutation controls) | unit witnesses inside one cache block; `include_current` and clever-node controls added |
+| 11 (guards) | the per-node call-count guard replaced (designs are no longer held); blocks held once per panel object; a4 zero-call guard; c1 live-state and curve-base guards |
+| 12 (read-only) | declared as a public behaviour change, "may be" wording, the learner refusal tested, the targeted files named |
+| 13 (`n_jobs > 1`) | untimed bitwise cell at `n_jobs=2` |
+| 14 (evidence) | raw outputs added under `evidence/2026-11-18/`; "content-equal" wording; scripts self-contained |
+| 15 (K1) | the kernel cell is descriptive |
+| 16 (ordering) | J2a's candidate re-runs the `PEAKS` fixtures in both modes before its PR, or J2c's calibration is re-checked after J2a merges, whichever merges second |
+| 17 (digest) | `__slots__`, scikit-learn and pandas content, warnings, recursion failure instead of truncation |
+| 18 (d1) | the list under "J2d" |
+| 19 (signature) | `_fit_draw` keeps its signature under a `wraps` decorator |
+| 20 (key, threads) | shape in the clever key; the threading sentence rewritten |
+| 21 (a3 paths) | the node solvers named; the mutation also on a bounded node fit |
+| 22 (sentinel) | J2c's sentinel adds `PATH_STATE_BYTES` |
