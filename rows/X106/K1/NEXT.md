@@ -31,3 +31,11 @@ Next steps:
 - S 10k p=4: 7 pairs, geomean 1.019, upper 95% 1.149, mean difference below the 0.05 s floor:
   PASS on the floor. Still to read: S incremental RSS (limit 1.05, 20 MiB floor) from results.jsonl.
 So step 1 above is done except the S RSS read; next is step 2 (acceptance.md, implementation review).
+
+## 2026-11-18 resume
+
+- K1a: implementation review READY, minors fixed (cleverly-tmle `114a818a`); S incremental RSS
+  passes; acceptance packet `acceptance.md`. Next: PR from `claude/project-thread-bhbvsj`, merge on
+  green, post-merge 100k check.
+- K1c: rebased as `claude/x106-k1c-main` (7148fc44 on main 5d34744c). Pilots and acceptance done,
+  all pass (`acceptance.md`). Next: implementation review (`implementation-review-k1c.md`), PR, merge.
