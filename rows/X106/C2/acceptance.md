@@ -114,3 +114,16 @@ prediction, flat over 15 passes, hash unchanged). R7 continues from pilot 2 on `
 findings adopted. At about 1.5 times, threads alone do not bring the 300k step pass (line above)
 within a 6 h budget.
 
+R7 result (cleverly-tmle main `543c874`; evidence/c2c/results.jsonl, r7-threshold.txt,
+accept_r7.py; plans #718). Pilot 2, 5 pairs: ratio 1.53, lower bound 1.507, so `T = 1.50`
+(pilot 1 would have given 1.45, so the memory fix cost no wall time). Acceptance, 7 pairs: all 14
+runs completed with equal hashes; medians 638 s on one thread and 411 s on four; ratio 1.5475,
+lower 95% bound 1.490. **Ratio claim NOT MET** (short of `T` by 0.01). **Memory PASS**: every
+pass 1.061 to 1.075 times the prediction, fit totals 1.071 to 1.078 (limit 1.15). **n_jobs
+invariance PASS.** The registered `T` stands: no rerun and no lower threshold after the
+acceptance pairs. C2c ships as results-invariant threads with a measured, unclaimed speedup of
+about 1.5 times on four threads at 32k. No page in cleverly-tmle claims a speedup for `n_jobs`
+(checked on main), so nothing is retracted. A later speed claim needs a new pre-registered cell
+on changed code, for example the per-worker preallocated buffers that plan 2.10 describes and the
+implementation does not yet use.
+
