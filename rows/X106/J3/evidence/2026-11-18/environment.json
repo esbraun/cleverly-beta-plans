@@ -1,0 +1,12 @@
+{
+ "python": "3.13.14",
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "matplotlib": "3.11.2",
+ "cpus": 4,
+ "machine": "x86_64",
+ "kernel": "6.18.44-fc-v595",
+ "threads_env": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR=1",
+ "pinning": "taskset one core per child, cells on cores 1-3"
+}

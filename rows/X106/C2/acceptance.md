@@ -93,3 +93,24 @@ Rollback / follow-up owner, trigger and next checkpoint: revert the PR. Owner th
   discrete outcome moving away from a threshold. X6 PR A: whichever merges second ports the
   other. C2c (threads) is a second PR. Post-merge: rerun the 4k pair once on main.
 ```
+
+Post-merge check (2026-11-18, cleverly-tmle main `543c874`, with C2a, C2b and C2c;
+evidence/post-merge/results-4k.jsonl): 4k, three one-thread runs and one four-thread run, all
+completed with the baseline's hash `6f5b837a0dd4`. One thread 11.2 to 13.0 s and 483 MiB
+incremental RSS (acceptance median 10.2 s, 488 MiB; walls on a different cloud box, not a
+timing claim); four threads 8.4 s, 565 MiB.
+
+## C2c (threads), cleverly-tmle #713
+
+R7 pilot 1 (32k, 5 pairs, `c3d8a8e`; evidence/c2c/r7-summary.md, results.jsonl): output hashes
+equal in all 10 runs. One thread over four: ratio 1.51, pilot lower 95% bound 1.49, which by the
+plan's rule would have set the threshold at 1.45. The brief's fixed 2.0 claim contradicted plan
+section 6 (DR11: the threshold is fixed from a pilot), so it is withdrawn, not missed. Memory:
+four-thread final passes read 1.14 to 1.33 times the prediction (one thread 1.08).
+evidence/c2c/arena-16k/ traced it to per-thread malloc arenas holding freed kept arrays; #713
+`4e6e0cf` writes each step into the kept block's arrays (16k four-thread last pass 1.03 of the
+prediction, flat over 15 passes, hash unchanged). R7 continues from pilot 2 on `4e6e0cf`
+(runner-briefs.md R7). Opus review of the revision: READY (Q1 threshold, Q2 code), minor
+findings adopted. At about 1.5 times, threads alone do not bring the 300k step pass (line above)
+within a 6 h budget.
+

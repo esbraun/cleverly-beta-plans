@@ -1,0 +1,58 @@
+elapsed 11.445013246000002 traced peak MiB 122.3833475112915 retained MiB 43.97126007080078
+6.1038818359375 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7296
+    block = self._hazard_block(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1929
+    fits, records = run_drift(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1430
+    clever = np.where(view.at_risk & (view.arm > 0.0)[:, None], 1.0 / bounded, 0.0)
+3.815155029296875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 2031
+    predictions, diagnostics = cross_fit_predictions(
+  File "/home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1076
+    predictions, _, diagnostics = cross_fit_companion(
+  File "/home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1287
+    name: np.empty(shape, dtype=float) if selected is None else np.full(shape, np.nan)
+3.052215576171875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1420
+    fit = target_drift(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1070
+    curve = corrected_curve(view, state, covariates, tau, g_bounds)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 828
+    return DriftCurve(1.0 - theta, -survival_eif, d_l, d_r, d_a, -corrected)
+3.0521240234375 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7425
+    _estimates(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 4538
+    scaler.unscale_influence(fit.influence_curve_scaled),
+  File "/home/user/cleverly-tmle/src/cleverly/utils/bounds.py", line 297
+    return np.asarray(self.range * np.asarray(ic, dtype=float), dtype=float)
+3.0521240234375 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5535
+    return fit_mechanism(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 1562
+    _categorical_node(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 2567
+    plan.label: probabilities[plan.label][rows, plan.arm(time).astype(np.int64)]
+3.0521240234375 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5535
+    return fit_mechanism(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 1474
+    treatment.append({plan.label: np.ones(data.n) for plan in plans})
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py", line 232
+    a = empty(shape, dtype, order, device=device)
+3.05194091796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7296
+    block = self._hazard_block(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py", line 1920
+    _frozen_plans(levels),
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 1252
+    values = np.array(plan.values, copy=True)
+3.05194091796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7240
+    _replay_recipe(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 1534
+    plans=_frozen_plans(plans),
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 1252
+    values = np.array(plan.values, copy=True)
+maxrss MiB 397.2578125 before 259.01953125

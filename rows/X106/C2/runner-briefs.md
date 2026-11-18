@@ -136,22 +136,41 @@ counted, not a failure (plan M1 (b)); one that moves elsewhere is a defect. Repo
 
 ## R7: C2c threads at 32k (one runner, 4 vCPU)
 
-Code: cleverly-tmle PR #713 (`claude/project-thread-jlc6ss`, or main once it merges), one worktree
-`/tmp/wt/c2c`. Harness: `evidence/c2c/` (`bench.py` and `drive.py` from `evidence/2026-11-18/`
-plus `--n-jobs` and the mode `n-jobs=K`); results append to `evidence/c2c/results.jsonl`. A 32k
-fit takes about 10 min on one thread. Alternate pairs, one thread first:
+Code: cleverly-tmle PR #713 at `4e6e0cf` or later (`claude/project-thread-jlc6ss`, or main once
+it merges), one worktree `/tmp/wt/c2c`. Harness: `evidence/c2c/` (`bench.py` and `drive.py` from
+`evidence/2026-11-18/` plus `--n-jobs` and the mode `n-jobs=K`); results append to
+`evidence/c2c/results.jsonl`. A 32k fit takes about 10 min on one thread. Alternate pairs, one
+thread first:
 
 ```sh
 for i in $(seq 1 $PAIRS); do
-  $PY drive.py candidate /tmp/wt/c2c 32000 plain    1 7200 c2c-32k
-  $PY drive.py candidate /tmp/wt/c2c 32000 n-jobs=4 1 7200 c2c-32k
+  $PY drive.py candidate /tmp/wt/c2c 32000 plain    1 7200 $PHASE
+  $PY drive.py candidate /tmp/wt/c2c 32000 n-jobs=4 1 7200 $PHASE
 done
 ```
 
-Pilot 5 pairs (phase `c2c-pilot-32k`), then size `PAIRS` with plan 2.2's formula (`size_c2.py`,
-direction reversed as in R5: the claim is the lower 95% bound of one-thread over four-thread wall
-at least 2.0); REVISE above 30 pairs. Pass: every pair's output hashes equal (a difference is a
-defect: stop and report it), the lower bound at least 2.0, and each four-thread run's walk and
-fit-total readings within 1.15 times `peak_bytes(..., n_jobs=4)` (`walk_prediction` marker).
-Report the median walls, the ratio and its bound, the incremental RSS of both arms, and the
+**Pilot 1 (`c3d8a8e`, phase `c2c-pilot-32k`, `evidence/c2c/r7-summary.md`).** Hashes equal;
+ratio 1.51, pilot lower bound 1.49; four-thread final passes read 1.14 to 1.33 times the
+prediction, which `evidence/c2c/arena-16k/` traced to malloc arenas and #713 `4e6e0cf` fixed.
+This brief first stated a fixed 2.0 claim. That contradicted comparison plan section 6 (DR11:
+the threshold "is fixed from a 5-pair pilot of a 32k pass before any acceptance pair, at no more
+than the pilot's lower bound allows"), and the plan's own micro-pilot already measured the kernels
+at 1.9 times on four threads (2.10). Pilot 1 ran on code the memory fix changed, so it does not
+fix the threshold.
+
+**Pilot 2 (phase `c2c-pilot2-32k`, 5 pairs, `4e6e0cf` or later).** It fixes the threshold `T`
+before any acceptance pair: `T` is the pilot's lower 95% bound of one-thread over four-thread wall
+rounded down to a multiple of 0.05, and at least 1.25, the plan's C2b on/off limit (plan section
+6); below that, stop and report. Pilot 1 would have set `T = 1.45`: if pilot 2's `T` is lower, say
+so in the report, since the memory fix would then have cost wall time. Record `T` in `evidence/c2c/r7-threshold.txt` and commit it before the
+first acceptance pair. Then size `PAIRS` with plan 2.2's formula (`size_r7.py`, given `T` and the
+pilot phase as arguments instead of its fixed 2.0); REVISE above 30 pairs.
+
+**Acceptance (phase `c2c-32k`).** Pass: every pair's output hashes equal (a difference is a
+defect: stop and report it), the lower 95% bound at least `T`, and each four-thread run's three
+readings of plan 2.2 (`ALLOCATOR_MARGIN`) within 1.15 times `peak_bytes(..., n_jobs=4)`
+(`walk_prediction` marker): every walk pass against the `walk` phase and the last pass against
+`off_grid` (each pass's `peak_since_last` minus the marker's `vmrss`), and the fit total
+(`incremental_rss`) against the larger of the two phases. Report the
+median walls, the ratio and its bound, the incremental RSS of both arms, and the per-pass
 readings against the prediction.
