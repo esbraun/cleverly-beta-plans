@@ -392,3 +392,182 @@ fit covered 0.855 to 0.950 at n = 1,000 (reported, not gated)") and the `CONTINU
 V4 is now gated and passed under S, at 0.937 to 0.951. Update them with the
 `continuous-time-survival` regeneration, along with the sentence on that page at
 `continuous-time-survival.md:421`.
+
+## Review 4 (2026-11-18): port onto the C2 block walk
+
+Scope: `cd9366c3` (merge of main `1a17f11` with the port and memory model), `1ffa9025` (dense
+reference and golden moved to part A's walk, overflow-bound witnesses), `879de7cd` (docs), at
+`879de7cd` = `origin/claude/x6-functionals-regen`. Compared against both parents, `d2b949e5`
+(part A before the port) and `1a17f11` (main with C2). Read-only on the code repo; scratch
+worktrees of `d2b949e5` and `879de7cd` were used for refits and mutations and then removed.
+
+### What checks out
+
+- **Overflow bound (claim 1).** The derivation holds. At a dropped full-grid position `m` with
+  next kept time `g`, the dense `conditional_risk` is `_after(W S(u^-) dΛ_j)[m] / S(m)`. Its
+  reverse sum adds exact `0.0` at every dropped time, so it equals the inclusive reduced reverse
+  sum from `g`. `S(m)` is the reduced `S` at `g - 1`, which is `_before(S)[g]`, or exactly 1
+  before the first kept time. `Walker.reach` forms `(tail · before) · jumps` in the dense order,
+  cumulates it in reverse, divides by `before[:, ends]` and sums causes from zero in the same
+  order, so `H` is bitwise the dense value. Only `W_l` moves within a run. Taking the max over `l`
+  and over the run's positions, then `max(0, ·)` and the largest dropped weight, is monotone under
+  rounding. That bounds every dense increment, and a trailing run has `H = 0`. The risk branch
+  (`gap_ends`, no trailing run, since `W = 0` there) and the restricted branch (`expand[mask] + 1`
+  as the run's end, `np.maximum.at` for each run's peak W) both index correctly.
+  - **Mutations** (scratch copy, `-k overflow_bound`):
+    - W at the run's end (restricted): the inner-runs witness fails.
+    - The trailing run dropped: the trailing witness fails.
+    - The `/ before` dropped: all three fail.
+    - Main's `(R − F W)/S`: the first witness compares it directly, and `old · margin < largest`
+      holds on ≥ 3 pairs.
+  - W at the run's *start* survives. See N4-1.
+- **Engine (claim 2).** These are intact and match `d2b949e5`:
+  - The `SURVIVAL_UNDERFLOW` check (`<`, 1e-250) is collected over chunks, and the combined-jump
+    `DataError` is still raised first.
+  - The arm/event and follow-up refusals are `DataError`.
+  - `make_estimate`'s switched-branch refusal is in place (`influence.py:2140-2159`, file
+    unchanged from `d2b949e5`), and so are `result.py`'s floors (only a docstring and the
+    `AssessmentCache` from main differ).
+  - `conditional_risk`, `_martingale_block`, `_multinomial_moment` and `predictable_covariance`
+    are byte-identical to `d2b949e5`.
+
+  C2's pieces are kept:
+  - event-support grid, residency and replay, `ALLOCATOR_MARGIN`;
+  - the overflow exact check, which now passes full-grid jumps to `_direction`;
+  - off-grid vectors, and no budget-dependent output.
+
+  `_TargetedJumps.add`'s chained `[:, :, lo:hi][..., kept] =` writes through the basic-slice view.
+  `diagnostics.py` unpacks `_target`'s new 3-tuple, and `_target` has no other caller.
+- **Equivalence (claim 3).** I refit at `d2b949e5` and at `879de7cd` with the public estimator
+  (default `variance="switched"`). The risk fits:
+  - J = 1, n = 1,000, cross-fitted;
+  - J = 2, n = 1,500;
+  - J = 2, n = 1,200, cross-fitted, factual tilt.
+
+  In each, every ψ, variance, influence curve, the predictable matrix and the record are
+  bit-identical. An RMST fit (J = 1, n = 1,000, cross-fitted, τ = 2) differs by at most 3.5e-15
+  relative, and it is bit-identical with `CHUNK_CELLS = 2**40` (one block). `golden_records()`
+  run against `d2b949e5`'s `src` reproduces all 8 fixtures of `_continuous_dense_golden.py`
+  exactly.
+- **Tests.** These all pass:
+  - `tests/unit/test_continuous_survival*.py` with the refuter-calibration design test: 373 passed,
+    170 s, `-n 8`;
+  - `test_documentation_prose.py`;
+  - mypy on `survival/`, `inference/switched.py` and `inference/influence.py`;
+  - `ruff check` and `ruff format --check` on `src` and `tests`.
+- **Claim 6.** The import fix (literal `1e-12`, explained as the floor at design time) and the
+  study docstring are correct. No `SURVIVAL_FLOOR` reference remains. The study module's hash is
+  ungated, and the study is still pending its runner, so nothing is regenerated.
+
+### Findings
+
+**B4-1. blocking (scope): the default fit loses C2's bounded memory, against C2 plan §7, with no
+plan revision.**
+- **Code.** `engine.py:1288, 1316` (`_TargetedJumps`, `dense_predictable`) and `_memory.py:224`.
+- **The departure.** C2 plan §7 says that if X6 merges second, "PR A ports … the full-grid block
+  pass" (2.6: martingale blocks regenerated per block in the final pass, the dense reach and
+  `floored` arrays gone). The port instead collects `(2, J, n, M)` targeted jumps and rebuilds
+  product, weight, floored ratio and curves for every unit at once. `variance="switched"` is the
+  default and the only variance the facade uses.
+- **Size.** `peak_bytes(n=100_000, causes=1, times=60_000, rows=2, kept=40_200, …)` predicts
+  0.24 GiB with `switched=False` and 536.5 GiB with `switched=True` (phase `predictable`). At
+  4,000 units it is 0.04 GiB against 0.99 GiB.
+- **Failure scenario.** A `CausalStudy` continuous fit at 100k that main runs today is refused
+  after this merges. C2's R2 to R4 runner cells (100k, 300k, 1m) no longer describe the default
+  fit.
+- **What is right already.** The docs (`879de7cd`) and the roadmap row state the deferral
+  honestly.
+- **Fix.** Either implement 2.6's block pass, or have the coordinator accept the deferral in a C2
+  plan revision (rev 2.3, §7 and §11) and an X6 plan note, with S4-2 fixed either way. The code
+  is correct; the condition is the registered design.
+
+**S4-1. should-fix: the `predictable` prediction under-predicts for J ≥ 2 with Q ≥ 3, so "every
+phase's prediction is an upper bound" fails.**
+- **Code.** `_memory.py:235`
+  (`blocked = F8 * b * M * (J*J*Q + 3*J*Q + 4) + …`).
+- **Measured** with `tracemalloc` through the test module's `_measure` (`CHUNK_CELLS = 2**17`,
+  N = 2,000):
+
+  | fixture | peak | predicted | short by |
+  | --- | ---: | ---: | ---: |
+  | three causes, `restricted_horizons=(2.0,)`, cross-fitted, no block kept | 605,143,267 | 603,967,976 | 0.19% |
+  | two causes, `restricted_horizons=(1.5, 2.0)`, factual, every block kept | 483,388,898 | 478,443,008 | 1.0% |
+
+  `predictable_covariance` alone peaks (Q − 2) `· 8bM` above the `blocked` term: 1.03 `· 8bM` at
+  J = 3, Q = 3 and 2.02 `· 8bM` at J = 2, Q = 4.
+- **Cause, confirmed.** In `_martingale_block` (`_targeting.py:670`) the last cause's `shared`,
+  `(Q, b, M)`, stays alive through `_multinomial_moment`. A `del shared` before that call lowers
+  the peak by exactly Q `· 8bM` in both cases. The model's constant 4 equals Q + 2 only at Q = 2,
+  which is every committed fixture, so the tests cannot see it.
+- **Size of the error.** Small n is the worst case: when `b = n` the miss is `8 Q n M`, about 7%
+  of the phase at J = 2, Q = 4.
+- **Fix.** Count it, `(J*J*Q + 3*J*Q + Q + 2)`, or add `del shared`; the second changes memory
+  only, no bits. Add a memory fixture with J = 2 and a restricted horizon. The technical
+  reference's sentence at `continuous-time-survival.md:401` then holds.
+
+**S4-2. should-fix: the memory refusal is false when the `predictable` phase binds, and it does
+not name the way out.**
+- **Code.** `_memory.py:429-441`.
+- **The text.** It says "That is the least the fit needs: it walks over blocks of units … so what
+  remains grows with n times the number of targets". Under the switched variance the binding
+  phase grows as `n M`, and `variance="influence_curve"` needs roughly 1/2000 of it at 100k. The
+  alternative offers only `max_memory_bytes=`.
+- **The facade.** `study.py:7027` spells the engine call without `variance`, so a user who
+  copies it gets the same refusal.
+- **Fix.** When `estimate.phase == "predictable"`, say that this phase holds every unit at every
+  grid time, and name `variance="influence_curve"` and its prediction. One test of the message
+  would pin it.
+
+**N4-1. note: the restricted witness does not separate "max of W over the run" from "W at the
+run's start".**
+- **Code.** `test_continuous_survival_blocks.py:844` (`v = np.ones(...)`).
+- **Why it passes.** With `v ≥ 0` and nonnegative weights, `W` does not increase, so its value at
+  the start is the max and that mutation passes. With mixed signs `W` can increase within a run:
+  for two restricted rows τ1 < τ2 and `v = (+1, −1)`, `W(u) = −(τ2 − max(u, τ1))` on
+  `(τ1, τ2]`. Start-of-run would then under-bound.
+- **Fix.** The code (`np.maximum.at`) is right. A second parametrization with mixed-sign `v`
+  would pin both ends.
+
+**N4-2. note (claim 4, flake risk): the predictable phase's ~0.2% headroom is acceptable.**
+- **What the headroom is.** The ~0.9 MB is the `fixed` allowance, not slack in a term.
+- **Precedent.** Main already runs the `final` phase at 0.14% on "three causes, half kept", and I
+  measured 0.03% on a three-cause restricted fit.
+- **Why it does not flake.** `tracemalloc` counts NumPy's own allocations, deterministically and
+  independent of BLAS threads and platform. NumPy's temporary elision only lowers peaks.
+- **What could break it.** A NumPy release that adds an `(n, M)` or `(Q, b, M)` temporary in
+  `cumsum`, `concatenate` or a broadcast product would fail the upper bound. That is a real model
+  change, which the test should catch.
+- **After S4-1.** With S4-1's term the J ≥ 2 fixtures gain Q `· 8bM` (about 1%) of headroom, and
+  the 1.10 tightness still holds.
+- **Default.** `peak_bytes(switched=False)` by default is the unsafe direction for a future
+  caller. Every current caller passes the engine's shape dict, so a required keyword would be
+  safer.
+
+**N4-3. note (claim 5): the two tests moved to `variance="influence_curve"` are legitimate.**
+- **The tests.**
+  - "Peak grows with n": the switched pass is `n M` by design (B4-1).
+  - Memory budget bitwise: under switched, the smallest budget is the dense pass's, which keeps
+    every block, so the test would stop exercising replay.
+- **Coverage kept.** Each still checks C2's walk property.
+- **The gap.** No test now runs a switched fit whose walk replays blocks. The dense pass reads
+  only the final targeted jumps, which the bitwise witnesses pin (`np.array_equal(fit.predictable,
+  reference.predictable)`), so the gap is low risk. A switched fit at a large explicit budget
+  with a patched `resident_blocks = 0` would close it.
+
+**N4-4. note: the dense reference calls the package's `_targeting.predictable_covariance`.**
+- **Code.** `_continuous_dense_reference.py:563`.
+- **Effect.** The bitwise predictable check pins the block engine's inputs (targeted jumps, product,
+  floored ratio, curves), not the kernel. The golden SEs from `d2b949e5` at `rtol=1e-10` anchor
+  the kernel, which is adequate. A frozen copy, as the reference keeps for `_direction`, would
+  make the reference self-contained.
+
+### Verdict
+
+The port is faithful:
+- risk fits are bitwise equal to part A;
+- restricted means differ only by block-size summation order;
+- the rederived overflow bound is exact and witnessed;
+- nothing from either parent was dropped.
+
+Merge after B4-1 is settled, by the block pass or by a coordinator-accepted plan revision, and
+after S4-1 and S4-2. Review 3's B1/B2 are untouched by the port and stay open as written.
