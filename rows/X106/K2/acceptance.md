@@ -131,3 +131,9 @@ K2a post-merge (2026-11-18, PR #718 merged as `ddccec2`; `base` pinned to its ma
 `f1f30e8`; label `postmerge`, seed 441, 3 pairs, `postmerge.log`): ratio 1.246 (1.163 to 1.334),
 isolation true, and every digest equals the acceptance digest `f84bf300…` in both arms. The merge
 is confirmed. CI on #718 passed all 25 checks, including the fast suite on 3.11 to 3.13.
+
+K2b post-merge (PR #719 merged as `1231ef9`; `main` = `ddccec2`, `main2` = `1231ef9`; label
+`postmerge-k2b`, seed 442, one pair each at 10k, `drive_postmerge_k2b.py` = `drive.py` with the
+component forced to K2b, `postmerge-k2b.log`): greedy, lasso and ordered digests equal, isolation
+true. CI on #719 passed every check.
+
