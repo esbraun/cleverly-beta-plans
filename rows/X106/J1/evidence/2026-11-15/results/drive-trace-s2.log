@@ -1,0 +1,1 @@
+{"pair": 0, "order": ["cand", "base"], "reasons": {"cand": "completed", "base": "completed"}, "isolation": {"cand": true, "base": true}, "bitwise": true, "peak_rss_mib": {"cand": 306.85546875, "base": 521.5234375}, "fit_s": {"cand": 18.666796024999712, "base": 18.045771862000038}}

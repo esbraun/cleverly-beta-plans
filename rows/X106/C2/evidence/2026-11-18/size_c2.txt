@@ -1,0 +1,6 @@
+1000 wall pilot ratio 0.8511 sd 0.0393 s80 0.0611 pairs 7
+1000 incremental_rss pilot ratio 0.4394 sd 0.0603 s80 0.0939 pairs 7
+4000 wall pilot ratio 0.6013 sd 0.019 s80 0.0296 pairs 7
+4000 incremental_rss pilot ratio 0.3005 sd 0.0049 s80 0.0077 pairs 7
+8000 wall pilot ratio 0.5439 sd 0.0168 s80 0.0262 pairs 7
+8000 incremental_rss pilot ratio 0.2936 sd 0.0004 s80 0.0006 pairs 7
