@@ -62,6 +62,8 @@ sys.path.insert(0, HERE)
 from tfix import make  # noqa: E402
 
 SKIP = {"provenance"}
+#: J2c adds LTMLE.max_memory_bytes (None by default), absent at baseline; skipped only at None.
+NEW_NONE = {"max_memory_bytes"}
 
 
 def feed(h, v, seen):
@@ -106,7 +108,7 @@ def feed(h, v, seen):
             for name in getattr(klass, "__slots__", ()):
                 if name not in ("__dict__", "__weakref__") and hasattr(v, name):
                     state[name] = getattr(v, name)
-        feed(h, {k: x for k, x in state.items() if k not in SKIP}, seen)
+        feed(h, {k: x for k, x in state.items() if k not in SKIP and not (k in NEW_NONE and x is None)}, seen)
     else:
         h.update(type(v).__name__.encode())
 

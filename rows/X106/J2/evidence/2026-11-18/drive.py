@@ -81,7 +81,7 @@ if os.path.exists(out_path):
             done.add((r["pair"], r["arm"]))
 out = open(out_path, "a")
 component = os.environ.get("J2_COMPONENT", "J2a")
-expected = json.load(open(os.path.join(HERE, f"sentinels-{component}.json")))
+expected = json.load(open(os.environ.get("J2_SENTINELS") or os.path.join(HERE, f"sentinels-{component}.json")))
 arms_arg = args[args.index("--arms") + 1].split(",") if "--arms" in args else None
 for k in range(pairs):
     order = ["base", "cand"] if rng.random() < 0.5 else ["cand", "base"]

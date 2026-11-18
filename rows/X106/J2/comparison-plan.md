@@ -466,3 +466,50 @@ Each finding of `design-review.md` and where rev 2 answers it:
 | 20 (key, threads) | shape in the clever key; the threading sentence rewritten |
 | 21 (a3 paths) | the node solvers named; the mutation also on a bounded node fit |
 | 22 (sentinel) | J2c's sentinel adds `PATH_STATE_BYTES` |
+
+## Handed over for assessment (2026-11-18, from the X106 lead)
+
+- **`RegimenFit.hazard_clever` per horizon and cause (from J3).** `hazard._cell_fits` and the
+  separable, collaborative, backward-hazard and drift producers build a fresh `(n, T)` matrix per
+  regimen, cause and horizon, zeroed from column `t`. Every reader (`scored_nodes`, the constant
+  nodes, the weighted score at `sequential.py` 4500) reads only columns before the horizon. A
+  candidate is one read-only `(n, T)` per regimen with each record holding the view
+  `base[:, :t]`: no copy, the same values at every read, the field's shape becoming
+  `(n, horizon)`. About 580 MB at 1m with `T = H = 6`. Assessment pending: take as J2e (own plan
+  revision and design review) or record as not taken.
+- **GLM learner alias checks (from K3).** `learners/glm.py` `_active_columns` and
+  `_alias_relation` cost about 1.1 s of a 12 s fit at 100k with 10 folds; an early return when no
+  column is aliased is bitwise. Taken only if J2's own profiles show it on these fits.
+
+## Pilots and rev 3 declarations (2026-11-18, before the acceptance pairs)
+
+Pilots on main `70ccd44` against J2a `9fd2f83` and J2c `f87e193` (5 pairs each, files
+`evidence/2026-11-18/pilot-j2a.jsonl`, `pilot-j2c.jsonl`; not counted):
+
+| cell | geomean | 95% bound | sd log | pairs |
+| --- | --- | --- | --- | --- |
+| J2a-M2 S8 100k RSS, base/cand | 1.655 | lower 1.651 | 0.002 | 7 |
+| J2a-M3 S8 100k wall, cand/base | 0.750 | upper 0.817 | 0.070 | 7 |
+| J2a-P2 E8 / D8 / I8 / I32 RSS, cand/base | 0.946 / 1.016 / 1.023 / 1.019 | upper 0.960 / 1.023 / 1.029 / 1.030 | at most 0.012 | 7 |
+| J2a-T1 I8 wall, base/cand | 1.137 | lower 1.091 | 0.033 | 9 |
+| J2a-N1 long_tmle 10k wall, cand/base | 0.841 | upper 1.179 | 0.272 | see below |
+| J2c-M2 hazard_t8 100k RSS, base/cand | 1.981 | lower 1.977 | 0.001 | 7 |
+| J2c-M3 hazard_t8 100k wall, cand/base | 1.039 | upper 1.082 | 0.033 | 7 |
+| J2c-N1 hazard 10k RSS, cand/base | 0.906 | upper 0.973 | | 9 |
+
+Declarations, made before any acceptance pair ran:
+
+1. **T1's limit is fixed at 1.09**, the pilot's lower bound, as the plan's rule requires (above 1.05).
+2. **N1 and J2c-N1 walls use the 0.05 s absolute floor on differences** (part I's precedent): the
+   fits take 0.10 to 0.26 s, so their ratio SD (0.27) sized against 1.10 asks 41 pairs. The cell
+   passes when the upper 95% bound of the mean paired difference is at most 0.05 s, or the ratio's
+   upper bound is at most 1.10. The count formula applied to differences gives 7.
+3. **N2 runs S8 at 50k, not 10k.** At 10k, 20k and 30k the S8 fixture's GLM refuses on both arms
+   (singular information, a `DataError` before any changed code is reached; the 10k pilot pairs
+   refused identically). 50k is the smallest tried size that fits.
+4. **The child digest skips `LTMLE.max_memory_bytes` when it is `None`.** The J2c pilot's digests
+   differed; a per-path comparison of the whole result at n = 3,000 (`pathdiff.py`) found the new
+   attribute, absent at baseline, as the only difference among 2,043 paths. A set value is
+   still hashed.
+5. **T2** compares the candidate (base arm) with the candidate reverted at a2 (`1d8eb55`, a scratch
+   branch, never pushed), 3 pairs, seed 89, `sentinels-J2a-noa2.json`.
