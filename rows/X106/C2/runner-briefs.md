@@ -160,15 +160,17 @@ fix the threshold.
 
 **Pilot 2 (phase `c2c-pilot2-32k`, 5 pairs, `4e6e0cf` or later).** It fixes the threshold `T`
 before any acceptance pair: `T` is the pilot's lower 95% bound of one-thread over four-thread wall
-rounded down to a multiple of 0.05, and at least 1.25 (below that the threads are not worth a
-claim: stop and report). Record `T` in `evidence/c2c/r7-threshold.txt` and commit it before the
-first acceptance pair. Then size `PAIRS` with plan 2.2's formula (`size_c2.py`, direction reversed
-as in R5, against `T`); REVISE above 30 pairs.
+rounded down to a multiple of 0.05, and at least 1.25, the plan's C2b on/off limit (plan section
+6); below that, stop and report. Pilot 1 would have set `T = 1.45`: if pilot 2's `T` is lower, say
+so in the report, since the memory fix would then have cost wall time. Record `T` in `evidence/c2c/r7-threshold.txt` and commit it before the
+first acceptance pair. Then size `PAIRS` with plan 2.2's formula (`size_r7.py`, given `T` and the
+pilot phase as arguments instead of its fixed 2.0); REVISE above 30 pairs.
 
 **Acceptance (phase `c2c-32k`).** Pass: every pair's output hashes equal (a difference is a
-defect: stop and report it), the lower 95% bound at least `T`, and each four-thread run's walk
-and fit-total readings within 1.15 times `peak_bytes(..., n_jobs=4)` (`walk_prediction` marker),
-read per pass from the stage markers (each pass's `peak_since_last` minus the marker's `vmrss`,
-against the `walk` phase for passes before the last and `off_grid` for the last). Report the
+defect: stop and report it), the lower 95% bound at least `T`, and each four-thread run's three
+readings of plan 2.2 (`ALLOCATOR_MARGIN`) within 1.15 times `peak_bytes(..., n_jobs=4)`
+(`walk_prediction` marker): every walk pass against the `walk` phase and the last pass against
+`off_grid` (each pass's `peak_since_last` minus the marker's `vmrss`), and the fit total
+(`incremental_rss`) against the larger of the two phases. Report the
 median walls, the ratio and its bound, the incremental RSS of both arms, and the per-pass
 readings against the prediction.
