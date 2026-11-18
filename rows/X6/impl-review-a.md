@@ -571,3 +571,190 @@ The port is faithful:
 
 Merge after B4-1 is settled, by the block pass or by a coordinator-accepted plan revision, and
 after S4-1 and S4-2. Review 3's B1/B2 are untouched by the port and stay open as written.
+
+## Review 5 (2026-11-18): bounded switched pass
+
+Scope: the fixes to Review 4, `879de7cd..08d4b507` on `origin/claude/x6-functionals-regen`:
+- `f8e7a875`, the predictable variation per buffer in the final pass;
+- `05b6cfdf`, the memory refusal text;
+- `0bbe6cf6`, the mixed-sign overflow witness;
+- `08d4b507`, the docs.
+
+I did not edit the code repo. Mutations ran in scratch worktrees of `08d4b507`, refits in one of
+`879de7cd`, and both were removed afterwards. Environment: Python 3.13.14, NumPy 2.5.4,
+`OMP_NUM_THREADS=1`.
+
+### What checks out
+
+- **Equivalence to the formula (check 1).**
+  - **The martingale term matches in exact arithmetic and in bits.**
+    `PredictableVariation.add` (`_targeting.py:722`) calls `_martingale_block` on a buffer of
+    at most `predictable_rows(J, Q, M)` units, so each call runs one block of the old loop.
+    `_Predictable.add` (`engine.py:1693`) cuts its buffers at `start + size` from 0, which is
+    `range(0, n, block)`. `moments[a]` starts at zero and adds one block's moment per call in
+    row order, the same sequence as the old `out += …`. `matrix()` then adds `moments[a] / n`
+    exactly as before.
+  - **The plug-ins match in exact arithmetic but not always in bits.** They are formed per
+    buffer and centred once. Only the `(b, M) @ (M, Q)` product's summation order can change.
+    For a risk the weight row picks one time exactly, so it is bitwise. For a restricted mean
+    it can differ in the last bit.
+  - **The inputs are built per unit.** `curves`, `_product` (a cumprod over time) and
+    `_inverse` are row-wise, and `floored = min(1, product / floor)` uses the buffer's own
+    product. The jumps come from `walker.state(k)` after the last accepted step, so they are the
+    targeted jumps.
+  - **Blocks arrive in order.** `run_walk` hands them in row order, each exactly once
+    (`_chunked.py:672`).
+  - **Boundaries are handled.** The `while at < hi` loop splits a walk block across buffers.
+    The last partial buffer is flushed when `end == stop == n`, and `matrix()` asserts
+    `added == n`. Cross-fitting reads `censoring_jumps(lo, hi)` per unit, and both arms are
+    built in every buffer.
+  - **Other callers are unchanged.** `predictable_covariance` builds one `PredictableVariation`
+    and makes one `add` over all `n`, which is the old computation operation for operation.
+- **Mutations (check 1).** Each ran against `tests/unit/test_continuous_survival{,_blocks,_variance,_memory}.py`.
+
+  | mutation | caught by |
+  | --- | --- |
+  | initial instead of targeted jumps | 12 `…dense_walk_bit_for_bit` cases |
+  | last partial buffer never flushed | the `added == n` assert, in many tests |
+  | `reach=None`, floor ignored | `test_the_stored_variances_read_the_walks_matrix…` only, because the bitwise fixtures never bind the floor |
+  | rest of a straddling block skipped | only by a crash: `ValueError` shape mismatch in the memory test "peak grows with n" |
+  | straddling block's rows shifted by one | nothing: all 335 tests pass (S5-1) |
+
+- **Refits against `879de7cd` (check 6).** Each fit used the public estimator with
+  `CHUNK_CELLS = 2**17`, so walk blocks straddle buffers, and each spans several buffers.
+
+  | fit | n | M | buffers | result |
+  | --- | ---: | ---: | ---: | --- |
+  | risk, J = 3, cross-fitted | 1,500 | 1,285 | 6 of 259 | `to_frame()`, `to_dict()` and the predictable matrix bit-identical |
+  | risk, J = 2, factual tilt | 1,800 | 1,393 | 4 of 538 | the same |
+  | RMST, J = 2, Q = 4 | 1,500 | 1,132 | 5 | `to_frame()` bit-identical; the predictable matrix differs by at most 4.5e-16 relative |
+
+  This agrees with the implementer's report and the docs' explanation that the plug-in product
+  runs per buffer.
+- **Memory (check 2).**
+  - **The prediction now stays bounded as n grows.** `peak_bytes(n=100_000, causes=1,
+    times=60_000, rows=2, kept=40_200)` is 0.63 GiB under switched, against 536.5 GiB before.
+    The `off_grid` phase binds. At 1m units it is 2.32 GiB against 1.90 GiB.
+    `PeakEstimate.influence_curve` equals `peak_bytes(switched=False).bytes` on 9 shapes I
+    checked.
+  - **The `working` term holds per buffer.** I traced every `_Predictable._flush` with
+    `tracemalloc` and compared its peak above the start with `_variation`'s `working`. I used
+    J/Q of 1/2, 2/4, 3/3 and 2/2, the factual tilt, cross-fitting, and `_PV_BLOCK_CELLS` from
+    2^17 to 2^21.
+    - At large b the measured peak is 1.0007 to 1.003 times `working`.
+    - The overshoot is a constant of 30 to 165 KB (the `tail` (Q, M), slices, the `Problem`).
+      It does not grow with b and fits inside `FIXED = 1 MiB`. On small last buffers it shows
+      as up to 1.14x.
+    - So `working + FIXED` bounds every buffer I measured, and the comments' accounting
+      (`48 bM` held beside the `J²Q + 3JQ + 2` moment) matches my own count.
+  - **`peak_bytes(..., switched: bool)` is keyword-only with no default.** Every caller passes
+    the engine's shape dict (`engine.py:839`).
+  - **`resident_blocks` now subtracts the variation from the budget.** It reads
+    `max(walk, off_grid)`, and `off_grid` now holds the variation, so the blocks it keeps and
+    the buffer are counted together.
+  - **The patched `_PV_BLOCK_CELLS` in "peak grows with n" is legitimate.** It mirrors the
+    `CHUNK_CELLS` patch. The model and the engine read the same global at call time. The test
+    asserts `predictable_rows < block < n` and that every window stays below its prediction. A
+    buffer of every unit (`n M`) would still fail its 2.5x growth bound.
+  - **S4-1 and the new fixtures.** S4-1's `del shared` and `del clever, rho` are in place
+    (`_targeting.py:692-694`). The new fixtures, J = 2 with two restricted means and J = 3
+    restricted cross-fitted, run 9 and 16 buffers at the default cell count and pass the
+    per-window upper bound and the 1.10 tightness.
+- **Refusal (check 3).**
+  - When the variation binds, the refusal names "the final pass (the off-grid diagnostic and
+    the switched variance's predictable variation)". It offers `variance="influence_curve"`
+    with its own prediction only when that is lower (`_memory.py:493`).
+  - `test_a_refusal_names_the_phase_and_the_lower_memory_variance` pins both, and that the
+    influence-curve refusal names neither.
+  - `CausalStudy`'s spelled call now includes `variance='switched'` (`study.py:7072-7074`). It
+    is pinned in `test_a_study_refusal_spells…`. Adding `variance` to `settings` is safe,
+    because `settings` is only spelled.
+- **N4-1 (check 4).** I replaced `np.maximum.at` with W at each run's first dropped time
+    (`np.unique(run, return_index=True)`). The new
+    `test_the_restricted_overflow_bound_takes_a_run_s_largest_w_when_w_rises` fails, and the
+    other three overflow witnesses pass.
+- **Docs (check 5).**
+  - The technical reference's `8 b M (J²Q + 3JQ + 8)` is `_variation`'s third term (48 bM +
+    8 bM(J²Q + 3JQ + 2)), which dominates for every J, Q ≥ 1.
+  - Its "at most about 0.4 GB with one cause and two targets" is 0.43e9 bytes at
+    bM = 3e6.
+  - Its "about 0.7 GB at n = 100,000" is 0.68 GB.
+  - The explanation of the restricted-mean last bit is right, for the reason above.
+  - The user guide's 0.7 / 0.4 / 0.3 GB split is consistent with these, and so is roadmap
+    X106 (c).
+- **Tests and tooling.**
+  - `tests/unit/test_continuous_survival*.py`, the refuter-calibration continuous design test,
+    `test_inference.py` and `test_sparse_influence.py` all pass: 551 passed, 233 s, `-n 8`.
+  - `test_documentation_prose.py` passes.
+  - `ruff check` and `ruff format --check` pass on `src` and `tests`.
+  - mypy passes on `_memory.py`, `_targeting.py`, `engine.py` and `study.py`.
+
+### Findings
+
+**S5-1. should-fix: no value test runs the predictable variation over more than one buffer,
+so a boundary bug passes the suite.**
+- **Code.** `engine.py:1708-1722` (`_Predictable.add`'s split of a walk block across buffers).
+- **The coverage gap.** Every fixture of `test_the_block_walk_equals_the_dense_walk_bit_for_bit`
+  and of the budget test has `n ≤ predictable_rows`. I counted one buffer in each of the 8:
+  n = 600 to 800, M = 382 to 548. The only multi-buffer fits are in the memory tests, which
+  check bytes, not values.
+- **Concrete scenario.** Change line 1715 so that a block continuing past a buffer boundary
+  reads its rows one unit early: `state.jumps[:, :, max(0, at - lo - 1) : max(0, at - lo - 1) +
+  (end - at)]`. The first unit of each new buffer then repeats the previous unit's jumps, and
+  one unit is lost. The predictable matrix, and every switched SE that reads it, is wrong. All
+  335 tests of `tests/unit/test_continuous_survival*.py` pass.
+- **Partial cover.** Skipping the rest of a straddling block is caught only by a shape crash in
+  "peak grows with n".
+- **Fix.** Add a bitwise check with `_PV_BLOCK_CELLS` patched so that b < n and b does not
+  divide the walk's block. For example, patch it in `_patched` for the "blocks, none kept"
+  regime, or add one parametrization. The dense reference's `predictable_covariance` reads the
+  same patched constant, so its cuts match and `np.array_equal(fit.predictable,
+  reference.predictable)` still holds. Assert that more than one buffer was flushed.
+
+**N5-1. note: the floor in the predictable variation is pinned by one spy test only.**
+- **Code.** `engine.py:1733-1735`.
+- **The gap.** No bitwise fixture has a product below the floor, so `floored` is 1 everywhere
+  and passing `reach=None` changes no bit there. Only
+  `test_the_stored_variances_read_the_walks_matrix…` catches it. That is enough. A
+  `frozen pair`-style fixture with a bound share above 0 in the bitwise test would make it
+  redundant.
+
+**N5-2. note: the refusal says "That is the least the fit needs" and then that
+`variance="influence_curve"` needs less.**
+- **Code.** `_memory.py:482-484` and `493-499`.
+- **Why it is only a note.** Both statements are true: the first holds for the fit as
+  configured, the second for another variance. A reader may still trip on "least" followed by
+  "less". "the least this fit needs, with these settings" would remove the tension.
+
+**N5-3. note: the fitted constants are robust here, with the same caveat as N4-2.**
+- **What holds.** Per buffer the `working` term is within 0.3% of the traced peak at large b.
+  The constant overshoot (≤ 165 KB) relies on `FIXED`.
+- **What could break it.** The accounting assumes NumPy's temporary elision. Elision fires only
+  above 256 KiB and with CPython's refcount semantics, for example `1.0 - np.clip(…)` in
+  `_product` and `1.0 / np.maximum(…)` in `_inverse`. An interpreter or NumPy release where it
+  does not fire adds about one `(2, b, M)` temporary (16 bM, about 4% of `working` at J = 1,
+  Q = 2) to the weight path. That path is not the binding branch of the max (64 bM against
+  8 bM(J²Q + 3JQ + 8) ≥ 96 bM), so the binding term is unaffected.
+- **Consequence.** The memory tests would catch a real regression in the moment path and would
+  not flake on rounding.
+
+**Review 4 status.**
+- **B4-1 is resolved in code.** The default fit no longer grows as `n M`, which restores C2's
+  bound: 0.63 GiB at 100k against main's 0.24 GiB, the difference being a working term that
+  does not grow with n.
+- **S4-1 is resolved** (`del shared` plus the J = 2/3 restricted fixtures).
+- **S4-2 is resolved.**
+- **N4-1 is resolved.** The witness catches the run-start mutation.
+- **N4-2 is resolved.** `switched` is now required.
+- **N4-3 is resolved.** The budget test is back on the default variance and asserts
+  `replayed > 0` with an equal predictable matrix.
+
+### Verdict
+
+Merge after S5-1's multi-buffer bitwise check is added. The implementation itself is correct:
+- it is equal to the formula and to `879de7cd`, bitwise on risks, in my refits and by
+  inspection;
+- the memory model bounds every buffer I traced;
+- the refusal and docs are accurate.
+
+Review 3's B1/B2 stay open as written.
