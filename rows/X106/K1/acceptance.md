@@ -81,7 +81,7 @@ Semantics: every pair bitwise identical in the whole-fit digest. Unit witnesses
   swapped-half mutation control. K6's tests/unit/test_exact_hot_paths.py passes unchanged.
   Study impact: none (bitwise).
 Library/native decision: NumPy only.
-Verdict: acceptance cells pass; implementation review pending.
+Verdict: READY (implementation review READY; minors fixed in the K1c PR; every acceptance cell passes).
 Rollback: revert _uint32_words to rng.integers(0, 2**32, dtype=np.uint32).
 ```
 
