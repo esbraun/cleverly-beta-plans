@@ -48,6 +48,10 @@ cores) and the 58 CPU-h below is superseded. The diagnosis (`rows/P1/pilot-diagn
 defect; its red-cell reading is declared in code (`DIAGNOSED_READINGS`, `DEFECT_SEARCH_BELOW` =
 0.965, and the regenerate docstring). Laws, margins, cells and learners are unchanged.
 
+Registration (2026-11-18, cleverly-tmle ea5e3de0): the declared run (94ffa25e, 18h12m) passed all 56
+gated cells and both primaries; projection-compositions is registered with rows T49/T50 variants.
+The EP declared part stays in PR 1, declared and unrun (choice (a), `progress.md`).
+
 New budgets, single-thread CPU-hours from measured seconds on this container (smokes on the
 smoke streams; N1): `projection-compositions` 58 for the run at R = 6,000 plus 25 for the pilot;
 `learned-rule-ep-declared` 211 for the run (S 7,200, L 7,200, `optimal__L` 2,400, control 500,
