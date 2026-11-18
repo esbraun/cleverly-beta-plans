@@ -159,6 +159,18 @@ the pilot draws), and review 5's 20 independent draws give the lower-tail share 
 does not move under rule (a) (the cap's inside term already binds) and reruns as a reproduction
 check, comparing `estimate`, `std_error` and `ratio_error` only.
 
+**Sets C and D read** (cleverly-tmle `30210f1c`, `e84569cf`, frozen at `5cbec8f1`). Every unmoved
+set-C draw reproduces its estimate, SE and ratio error exactly (Gcap 20 of 20; `ic_gap_tail_C`
+2,838 of 3,000; LTMLE 386 and SDR 388 of 400, the moved draws exactly the column scan's). The
+extension rule, read block by block (`calibration_stop`), puts every gated arm at target: density
+G and C at 1,200 draws, density T, DR T, classifier G (plug-in 0.921, SE ratio 1.019, coverage
+0.954) and LTMLE (0.987, 1.009, 0.9475) at 800, DR G, classifier T and SDR at 400; no departure.
+LTMLE's blocks past 800 are committed and not read. Noise power holds (spreads 1.007, 0.983,
+1.082 against 1.523). The `ic_gap` family passes with 0.955 (C's tail 1 of 3,000 is in-sample for
+the grid fix; fresh draws went from 6 to 1), clusters with 1.000, and the whole study with
+**0.934** predictive against 0.90. At the pilot's median seconds P1 to P11 cost 486.1 CPU-h (607.6
+with margin), the largest part P5/P6 at 51.9 (13.0 h on 4 cores); no part splits.
+
 ## Rev 3.5: findings of the study design review and their disposition
 
 The study is built at cleverly-tmle `b053ebca`, and [design-review.md](design-review.md) reviewed its

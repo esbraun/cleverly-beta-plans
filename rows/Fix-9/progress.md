@@ -26,3 +26,22 @@ One dated entry per step, newest last.
 - 2026-11-18: impl-review-4 acted on. cleverly-tmle 360eff5e (rule (a): a one-sided observed bound; declared support wins; rows-at-risk witness restored; undeclared Exp(1 + W/2) witness with its open-sides mutation; W11b held-out maximum kept; W11a mutations replicate rule (a); Gneg check kept as a real comparison; estimands.md 477-481 and 522-524 rewritten; technical reference states the step columns and the rule) and ed4be08e (pilot sets: a later set supersedes a draw, earlier rows stay marked). Targeted tests 1456 passed, 2 known extension failures. Plan rev 3.6 records the post-pilot changes, the probe table, the steps-neutral disposition (under rule (a) G, C, S keep a lower step, so the readings stay evidence, not true by construction), N2 wording, and the regeneration-list check. runner-brief-pilots-C.md written (repinned to 2e6a33b0 after review 5): C-1 LTMLE + SDR (31.6 CPU-h, 39.5 with margin), C-2 the C grid and point classifier labels (20.0, 25.0), same pilot seeds. NEXT: design re-review of rev 3.6 and brief C, then launch set C; extension rule when reading.
 - 2026-11-18: impl-review-5 acted on (cleverly-tmle 358b8c02 mask witnesses, 2727b8b3 DoseOnlyRatio reads the dose, 9d9b0442 collect refuses mixed sets, 2e6a33b0 estimands wording; pushed). hazard-mtp page lines 66 and 74 wait for its regeneration (the page quotes artifact values). Brief C repinned to 2e6a33b0; Gcap labelled a reproduction check; reproduction compares estimate, std_error, ratio_error. NEXT: launch set C.
 - 2026-11-18: set C folded at cleverly-tmle 30210f1c (C-1 05199dda, C-2 f0a3422f; 0 duplicates, 0 refusals). Reproduction: every unmoved draw matches exactly (Gcap 20/20; ic_gap_tail_C 2838/3000, moved 162; ic_gap_C 29/30, moved 25; LTMLE 386/400 and SDR 388/400, the moved draws exactly the column scan's 14 and 12). Readings (probes/set-c/readings.txt): classifier G plug-in 0.878 and LTMLE 0.162 at 400 draws -> extension 1 each (runner-brief-pilots-D.md, repinned to c258b9be: classifier G 400:800 and LTMLE 400:1600, 38.7 CPU-h); every other arm at target; noise power holds; ic_gap family 0.955 (C tail 1/3000 in-sample; fresh draws 6 -> 1); clusters 1.000; booster counts under ceilings; steps readings hold; whole-study pass pending the extensions (0.934 if both reach target). NEXT: run D-1, fold, reread.
+- 2026-11-18: set D folded (e84569cf; D-1 b99332b2). All nine gated arms at target block by block (classifier G at 800, plug-in 0.921; LTMLE at 800, 0.987); whole-study predictive pass 0.934 >= 0.90. Pilot readings frozen with a recompute test (5cbec8f1). Parts rebudgeted at pilot seconds: 486.1 CPU-h, max 51.9. NEXT: declaration-design review, then the declaration commit C2 (regenerate.py docstring and RUNNER_PARTS comment at pilot seconds, designed pass 0.934), rebase onto main before C1, regenerations.
+
+## 2026-11-18 plan step 4: onto current main
+
+- Merged origin/main (departure: merge, not rebase; pinned pilot SHAs stay reachable, no force push).
+  Heads: b61d62d1 (main at 2385e24c+ merge, 19 conflicts), ec11f81f (X106 K2b, clean). Backup of the
+  pre-merge head: local branch `fix9/pre-rebase-backup` (5cbec8f1).
+- Pilot readings: frozen-readings test passes; 36 sample draws over 18 labels (every route: density,
+  dr, ic_gap, logistic, boosting, learned, cluster, classifier calibration and primary, Bp2, LTMLE,
+  SDR) are bit-identical between 5cbec8f1 and the merged tree, and match the committed rows to the
+  CSV's 15-digit rounding (max rel 1.1e-13).
+- Follow-ups made in the merge: `_bound_reaches_a_factor` is True on a censored panel (main's
+  ltmle/sdr_mtp_censored kinds run the g-bound curve); `JointDensityInputs.dose_occupied`; planning
+  reads `_route`; vector_policy kind drops truncation (classifier refusal) and joins M2's kinds; panel
+  balance reads main's continuous-treatment DataError; W15 refusal test now g-computation's
+  no-mechanism reason; W7 hazard-walk case added; interventions notebook re-executed (cell 38 gap
+  interval 0.027 to 0.047).
+- Known failures unchanged from the pre-merge branch: RM18 refit rows (C10, declared regeneration
+  pending) and tutorial semantics of sequential-pricing (C11, notebook rerun pending).
