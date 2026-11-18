@@ -753,6 +753,32 @@ Add these to the report:
 
 Do not interpret the results.
 
+## Step 9: regenerate hazard-time-varying-multinode (added 2026-11-18; after step 8 is pushed)
+
+Its settle would cost about 175 CPU-hours; a full declared regeneration costs about 5 (its
+committed run took 4,288 s wall on 4 cores). Delete its partial settle checkpoints first.
+
+```bash
+cd ~/cleverly-tmle
+git status -s                                   # must be empty
+rm -rf "$HOME/fix3-refit-cache/hazard-time-varying-multinode/settle"
+git fetch origin claude/fix3-pr3
+git checkout fix3-refit-audit
+git merge --no-edit origin/claude/fix3-pr3      # a conflict only in tests/canonical/asymmetric-audit-screen.csv: keep origin/claude/fix3-pr3's side; any other conflict: STOP
+git push origin fix3-refit-audit                # HEAD must equal its upstream for the declared run
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+OUT=/tmp/fix3-htvm-out-1                        # new and empty; -2, -3 on a relaunch
+nohup .venv/bin/python -u -m tests.canonical.hazard_time_varying_multinode.regenerate --output $OUT --jobs $(nproc --all) > /tmp/fix3-htvm-1.log 2>&1 &
+```
+
+A declared run accepts only `--output`, `--jobs` and `--fresh`; do not pass `--fresh`. Stop at
+15 CPU-hours (wall hours x jobs) and report. On exit 0 the run copies its record into
+`tests/canonical/hazard_time_varying_multinode/`; commit every file it wrote there (and nothing
+else) as "Regenerate hazard-time-varying-multinode under the PR 3 intervals", push
+`fix3-refit-audit`, and report the commit, wall time, and the `passed`/`property_passed` diff of
+`properties.csv` and `performance-tests.csv` against the previous commit. A red cell is a result
+to report, not a reason to rerun.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
