@@ -19,7 +19,10 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy.special import expit  # noqa: E402
 from sklearn.linear_model import LinearRegression, LogisticRegression  # noqa: E402
+import subprocess  # noqa: E402
 import cleverly  # noqa: E402
+
+HEAD = subprocess.run(["git", "-C", arm_root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 
 imported = os.path.realpath(cleverly.__file__)
 if not imported.startswith(os.path.realpath(arm_root) + os.sep):
@@ -361,6 +364,81 @@ def c_postfit(n):
     return result, extra
 
 
+def _point_hazard(n, times=4, **draw):
+    frame, _ = ds.make_point_survival(n=n, seed=SEED, n_times=times, **draw)
+    return frame, list(range(1, times + 1))
+
+
+def c_hazard_msm(n):
+    data, grid = point_survival(n)
+
+    def design(label, horizon, frame):
+        ones = np.ones(len(frame))
+        return np.column_stack([ones, np.full(len(frame), {"always": 1.0, "never": 0.0}[str(label)]),
+                                np.full(len(frame), float(horizon))])
+    model = MSM(design=design, terms=("1", "a", "t"), design_kind="known")
+    return LTMLE(STATIC, **_hazard_kwargs(grid, msm=model, targeting="one_step")).fit(data)
+
+
+def c_hazard_mtp(n):
+    """A continuous baseline dose (no atoms), a discrete-time event on 4 nodes, dropout."""
+    rng = np.random.default_rng(SEED)
+    w1, w2 = rng.normal(size=n), rng.normal(size=n)
+    dose = 0.5 * w1 + rng.normal(size=n)
+    time, event, alive = np.full(n, 4.0), np.zeros(n, dtype=int), np.ones(n, dtype=bool)
+    for k in range(1, 5):
+        hit = alive & (rng.random(n) < expit(-2.5 + 0.3 * dose + 0.4 * w1 - 0.2 * w2 + 0.1 * k))
+        time[hit], event[hit] = k, 1
+        alive &= ~hit
+        if k < 4:
+            gone = alive & (rng.random(n) < expit(-3.0 + 0.3 * w2))
+            time[gone] = k
+            alive &= ~gone
+    frame = pd.DataFrame({"W1": w1, "W2": w2, "D": dose, "time": time, "event": event})
+    grid = [1, 2, 3, 4]
+    data = LongitudinalData.from_time_to_event(frame, time="time", event="event", treatment="D",
+                                               baseline=["W1", "W2"], grid=grid, continuous_treatment=True)
+    regimens = {"natural": Shift(0.0, cap=None), "up": Shift(0.5, cap=None)}
+    return LTMLE(regimens, **_hazard_kwargs(grid, treatment_learner=LinearRegression(), density_bins=10)).fit(data)
+
+
+def c_hazard_competing(n):
+    frame, grid = _point_hazard(n, causes=2)
+    data = LongitudinalData.from_time_to_event(frame, time="time", event="event", treatment="A",
+                                               baseline=["W1", "W2"], grid=grid, causes={1: "relapse", 2: "death"})
+    return LTMLE(STATIC, **_hazard_kwargs(grid, competing_learner=LOGIT())).fit(data)
+
+
+def c_hazard_step_bound(n):
+    data, grid = point_survival(n)
+    return LTMLE(STATIC, **_hazard_kwargs(grid, step_bound=0.5)).fit(data)
+
+
+def c_hazard_postfit(n):
+    """One hazard fit, then truncation_curve, diagnostics.run_all() and the placebo refuter."""
+    data, grid = point_survival(n)
+    result = LTMLE(STATIC, **_hazard_kwargs(grid)).fit(data)
+    return result, _after(result)
+
+
+def _after(result):
+    facade = result.diagnostics
+    extra = {}
+    for key, call in (
+        ("truncation_curve", lambda: facade.truncation_curve(bounds=[0.01, 0.05])),
+        ("diagnostics_facade", lambda: facade),
+        ("diagnostics_report", lambda: facade.run_all()),
+        ("refute_placebo", lambda: facade.refute(estimand=contrast(result), tests=("placebo",),
+                                                 n_replicates=2, random_state=1)),
+    ):
+        try:
+            value = call()
+            extra[key] = {"status": "ok", "digest": sha(value), "str": text_sha(str(value))}
+        except Exception as error:
+            extra[key] = {"status": "refused", "error": type(error).__name__, "message": str(error)[:600]}
+    return extra
+
+
 def contrast(result):
     return next(k for k in result.estimates if k.startswith("ate_regimen") or k.startswith("rd_regimen")
                 or "vs" in k)
@@ -370,7 +448,7 @@ CONFIGS = {name.removeprefix("c_"): fn for name, fn in list(globals().items()) i
 
 
 def run(name):
-    record = {"name": name, "n": N, "imported": imported}
+    record = {"name": name, "n": N, "imported": imported, "head": HEAD}
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
