@@ -39,7 +39,7 @@ light-side tail clause needed a new composed kind, `affine+affine+se/<f>`, in
 `tests/studies/evidence/property_failures.py`.
 
 **Screen of every registered study** (`tests/studies/evidence/asymmetric_audit.py`,
-`tests/canonical/asymmetric-audit-screen.csv`, 149 rows):
+`tests/canonical/asymmetric-audit-screen.csv`; counts at the first screen, before main's later studies merged):
 
 | class | what the screen does | result |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ records. Record files over 50 MB are committed gzip-compressed (`COMPRESS_BYTES`
 
 **Main's new studies.** Main's v0.2.5 screened and audited the DR-TMLE fold-wise studies for
 the logit interval; this branch merges it. The asymmetric screen covers them too
-(`stratified-drtmle-foldwise` reads `refits`, the other two neutral).
+(all three neutral after the refit audit).
 
 **Tutorials re-executed:** 19 notebooks that print a difference of two proportions or a
 continuous-outcome estimate. Limits moved by a few units in the last printed decimal. The prose
@@ -119,7 +119,7 @@ after the run-branch merge (85f58b3a): tests/unit/test_asymmetric_audit.py passe
 - [ ] `pytest -q -n auto --dist loadgroup` passes: the whole unit tier ran (results above); the
   failures it found are fixed and their files rerun, but the whole tier was not rerun on the head
 - [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md` (the ledger did not change)
-- [x] `nox -s docs` passes, if a document or a docstring changed (`sphinx-build -W --keep-going`)
+- [ ] `nox -s docs` passes: ran on an earlier head; left to the CI docs job for this head
 - [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass: not run
 - [x] regenerated artifacts carry matching manifest hashes and line-feed endings (five declared runs; two stale `tmle_cde` provenance revisions removed)
 - [x] `docs/roadmap.md` is updated: the two closed F3 owner rows leave it, F41 states that a bounded difference has no interval when either mean is withheld, and Fixes row 2 keeps `X8-drtmle-small-stratum`
