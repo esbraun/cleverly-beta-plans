@@ -126,3 +126,8 @@ Rerun A1 once on main (`drive.py greedy 100000 3 postmerge --arms base,main`, wi
 worktree at the merge commit and `base` pinned to the merge's parent) and record it here. Both
 subparts are bitwise, so a digest equal to the acceptance records confirms the merge. Main moved
 to `543c874` (#713, survival only) after `70ccd44`.
+
+K2a post-merge (2026-11-18, PR #718 merged as `ddccec2`; `base` pinned to its main parent
+`f1f30e8`; label `postmerge`, seed 441, 3 pairs, `postmerge.log`): ratio 1.246 (1.163 to 1.334),
+isolation true, and every digest equals the acceptance digest `f84bf300…` in both arms. The merge
+is confirmed. CI on #718 passed all 25 checks, including the fast suite on 3.11 to 3.13.
