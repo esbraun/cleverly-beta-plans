@@ -514,3 +514,225 @@ Checks run for this confirmation, at `-n 2`. The scratch scripts are in
 The pilots may run as written: `python -m tests.studies.few_cluster_floor_pilot {tmle|ltmle}
 --jobs N`. With no `--output`, they write beside each declaration, as intended. Merge main again
 (the #679 test-only change) when the redeclaration is committed.
+
+## Confirmation (post-pilot, c141ba8f)
+
+Verdict: **fix, then run.** Four blockers. None asks for a floor, threshold, margin, law,
+ladder or R to move, and none needs a new pilot fit: B1 is regenerated from the committed raw
+rows (`--from-raw`, then `--resize`), and B2 to B4 are code, plan and merge work.
+
+Inputs read: `git diff 03ba966a..c141ba8f`, `7c52c1a3`, the committed pilot tables and
+`pilot.csv.gz` of both studies, plan 5 / 5.1 / 5.2 / 5.8 / rev 3.6, `postpilot-d.md`, and
+`docs/roadmap.md:465,547` on the branch. Checks run: `test_few_cluster_floor_design` and
+`test_few_cluster_control`, 63 passed. I also ran a recomputation of the gate on the committed
+pilot rows with withheld rows' SEs masked (`scratchpad/pp/shown.py`; it uses no new fits), and
+`git diff HEAD...origin/main -- src/`.
+
+### Blocking
+
+**B1. The gate's "shown" draws include withheld draws, and decision 5 pairs two different sets.**
+`property_verdicts.py:2157-2166` selects `np.isfinite(se) & (se > 0)` under `shown_only`. But
+`few_cluster_floor.py:253-256` keeps the computed SE on a withheld row (`constant_arm_cell`,
+`out_of_range`). On the gated arms of the pilot, almost every withheld row carries a finite SE:
+in S-a only 1 of the withheld `t_reference`/`iid_t_control` rows has a NaN SE, and S-b has 50
+`out_of_range` rows with finite SEs. So the gate reads withheld draws in both SE ratios. The
+declaration text in both `regenerate.py` files, both property docstrings and postpilot item 9
+calls these "the shown draws". Decision 5 then moved the sizing point to `shown_se_ratio`, which
+is computed over `withheld == 0` (`few_cluster_floor.py:510`, read at `:1558`). The SD still comes
+from the gate's interval over the finite-SE set. The author's own example shows the mismatch:
+`drtmle_known` `equal10` J5 has a gate-centred ratio of 1.088, and 1.182 is the
+`withheld == 0` point the sizing now reads. In the pilot this changes two control verdicts:
+`tmle_stacked_known__equal10__j6__iid_t_control` goes from pass to fail (paired upper end
+0.7996 to 0.8001), and `tmle_stacked_estimated__equal10__j7__iid_t_control` goes from fail to
+pass (positive upper end 1.2018 to 1.1994). Both are at counts where a floor could be lowered.
+The rows sit at J4 to J8 only, so no R or family figure moves.
+*Fix:*
+- Under `shown_only`, select `withheld == 0` together with a finite positive SE, so the shown
+  set is the plan's shown-only set and matches `shown_coverage` and `shown_se_ratio`.
+- Add a witness to `TestShownOnly` where withheld rows keep finite SEs and are excluded. The
+  present filter fails it.
+- Regenerate both `pilot-summary.csv` files with `--from-raw`, then run `--resize`, and update
+  `PILOT_PREDICTED_REDS` from the result.
+- Rewrite decision 5 and the J7 example (the shown point is 1.153, not 1.134).
+
+**B2. The failure accounting reads a different statistic from the verdict, and it can raise.**
+The shared `_few_cluster_rule` (`property_verdicts.py:2889`) has no shown-only form. On a cell
+with a lost replicate, its S9m candidates (`property_failures.py:1667-1678`) and S5 candidates
+(`:1741-1755`, through `se_ratio_sets` at `:808`) fill the lost ids and resample every
+surviving row, NaN SEs included. `paired_se_ratio_interval` raises "finite and positive" on a
+NaN SE (`TestShownOnly`'s first assertion shows this). After B1 the verdict reads the shown
+subset and the worst case reads all rows, so they judge different statistics. S-a lost 105
+keys at J4 to J7 in the pilot, and `regenerate.py:2169` runs the accounting before
+`properties.csv` is written. Rows are saved first, so a raise costs the summary, not the run.
+*Fix:*
+- Give both floor modules a `PROPERTY_RULES` entry for `few_cluster_reference`, or a
+  `shown_only` flag on the shared rule. Its S9m and S5 candidates take `k` from the unfiltered
+  cell (lost only) and then drop withheld rows before `_completed_se` and `se_ratio_sets`.
+- Test it on a pair with one lost replicate, one withheld NaN-SE row and one withheld
+  finite-SE row. The present code raises. A mutation that keeps the withheld rows must disagree
+  with the verdict's interval.
+
+**B3. A red at the anchor needs a coded precondition and a declared consequence before the run.**
+`declared_route` (`few_cluster_floor.py:1300-1301`) holds a red at or above the anchor under
+`finite-sample (plug-in sizing)` once any string sits in `NO_DEFECT_DIAGNOSES`. At R = 6,000 a G1
+red at the anchor has a point coverage below about 0.91. Plan 5's general rule needs shown
+coverage consistent with 0.95, which such a red can never meet, so the general rule cannot
+be what licenses this reading. The anchors exist "so a change there is visible" (5.1), and
+the pilot already shows two visible changes:
+- `tmle_in_sample_known` `equal10` J10 covers 0.900, against the committed 0.930 at 4,000 draws
+  (z about 1.9);
+- the fold-evaluated J10 paired ratio is 0.804 (99% CI 0.775 to 0.836), against the committed
+  `tmle_cv_evaluation` 0.758 (upper end 0.767) at the same J and V = 5. The intervals do not
+  overlap.
+
+Plan 5.8 has no row for "the anchor is red and no code defect is found". A diagnosis written
+after the run would then decide alone whether the shipped floor of 10 stands.
+*Fix:*
+- In `declared_route`, hold an anchor red under the chance reading only when a diagnosis is
+  recorded **and** the cell agrees with its committed counterpart: the two-sample 99% interval
+  of the difference holds 0. The counterpart is the cell of `clustered-few-cluster-tmle` or
+  `few-cluster-cross-fitted-ltmle` at the same family, law and J. Compare coverage for a
+  positive and the paired ratio for a control. An estimated configuration reads the committed
+  oracle cell.
+- Commit the counterparts' hits, draws and intervals as a constant read from those artifacts.
+  Test it with a red that agrees (held) and one that does not (defect suspect), plus the
+  mutation that skips the check.
+- Add a plan 5.8 row (rev 3.7): an anchor red that disagrees with the committed anchor, with
+  no code defect found, means the shipped floor is not supported for that family by the code
+  that ships. `CLUSTER_INTERVAL_FLOORS[f]` keeps its value only under a new roadmap item that
+  owns the re-measurement. The method-evidence page and F28 state the measured coverage at the
+  anchor, and no page says the family is certified from 10.
+
+**B4. Merge main before the run. It is no longer the test-only #679.**
+`origin/main` now carries result-determining changes to code that S-a fits:
+- `estimators/tmle.py` adds the plain-TMLE constant-outcome rule. A training complement with
+  one binary outcome value now fits a `ConstantFit` instead of refusing. That moves the 31
+  training-support refusals of stacked and fold-evaluated fits at J4 to J7.
+- `_inference_status.py` and `inference/cluster.py` add `MINIMUM_FOLD_TRAINING_CLUSTERS`
+  (4 for both mechanisms, X54 part (e)) on fold-evaluated fits whose status would be
+  `influence_curve`.
+
+Both must merge with the branch's `CLUSTER_INTERVAL_FLOORS`. On main, S-b's LTMLE changes are
+hazard-only, which S-b does not use.
+*Fix:*
+- Merge, rerun the narrow design tests and a two-draw smoke of every key, and confirm that no
+  J ≥ 10 cell's fit changes. The J10 fold-evaluated training complement holds 8 clusters, and a
+  complement with one outcome class does not occur there.
+- Record in `postpilot-d.md` that the J4 to J7 loss and withheld shares were measured before
+  the merge. The predicted reds there stay records, and `red_cells.CLAIMS` follow the run.
+- No re-pilot: every cell at or above an expected floor lost and withheld nothing.
+
+### Minor
+
+- **m1.** `control_pass_probability` (`few_cluster_floor.py:1436-1459`) multiplies the two
+  clauses as if they were independent. Both read the positive's cluster SE, and an inflated
+  cluster SE helps clause 1 while it hurts clause 2. The pass events are therefore negatively
+  dependent, and the product overstates joint power. It only feeds the predicted-red list and
+  the M5 plug-in, never a gate. *Fix:* say so in the docstring and postpilot, or take the joint
+  rate from a paired bootstrap of the pilot rows.
+- **m2.** `tmle_fold_evaluated` at J10 is a structural red, not a chance one. Its paired ratio
+  is 0.80 to 0.81 whenever every validation fold holds exactly 2 clusters (J6 0.81, J8 0.78 to
+  0.80, J10 0.80 to 0.81), against 0.75 to 0.76 at J9 and 0.73 at J15. *Fix:*
+  - State in `regenerate.py` and postpilot now that the declared outcome for this family is
+    F = 10 (`defect suspect: 10` until diagnosed).
+  - Make the 0.804 against 0.758 comparison the first item of its diagnosis.
+  - Better, run that comparison before S-a: about 400 draws of the committed and S-a
+    constructions on shared seeds at `equal10` J10. A defect in the fold-evaluated SE path
+    would otherwise force those cells to rerun.
+- **m3.** Plan 5.1 still says "a cell where clause 1 cannot reach 0.90 power" and "pilot-based
+  power at R = 4,000". *Fix:* in rev 3.7, say "both clauses, at the R the family's sizing
+  picks".
+- **m4.** `--resize` (`few_cluster_floor_pilot.py:435`) is correct only after a sizing-code
+  change. After a verdict-code change such as B1, the summary itself is stale. *Fix:* say in
+  the docstring and `--help` that a change to verdict code needs `--from-raw`.
+- **m5.** The four J10 anchor reds in S-a share one set of 400 `equal10` draws (one draw serves
+  every fit of a (law, J)). Every family reads low there together: in-sample known 0.900,
+  stacked known 0.918, fold-evaluated known 0.913 and in-sample estimated 0.920, with J9 at
+  0.93 to 0.945. *Fix:* say in postpilot that they are one event, not four, and that the run's
+  `property` stream draws new samples.
+
+### Rulings
+
+**1. The four design changes.**
+- *A control's predicted red reads both clauses.* Confirmed. Plan 5's general rule governs: a
+  cell whose pass probability under the declared reading is below 0.90 is a predicted red. The
+  control's declared reading has both clauses, and the M5 plug-in already used both. The one
+  added row (stacked estimated `unequal_informative` J7) is right. Update the 5.1 wording (m3).
+- *Sizing reads the shown-only SE ratio.* Right in intent, wrong as committed (B1). After B1,
+  the gate, the sizing point and the SD read one set.
+- *`--resize`.* Confirmed, with the m4 caveat. The design test rebuilds the sizing from the
+  summary, which closes the loop.
+- *The widened `control power` reading.* Confirmed. It covers clause 1, clause 2 and fewer than
+  two shown draws. The last is an availability cause, so the roadmap sentence must say it.
+
+**2. The `shown_only` rule.** Sound once B1 and B2 are fixed. Coverage stays all-draw (withheld
+and lost draws are misses), so withholding cannot hide under-coverage. The SE ratios then
+describe the interval a user sees. Selection on shown draws can only lower the empirical SD of
+the shown estimates, which pushes clause 2 toward failure, the conservative direction. Both
+arms of a fit share one trigger, so the paired ratio's intersection is that fit's shown draws.
+At the pilot's withheld shares (at most 4.3%, at J4 and J5) the conditioning is small. Failing a
+control with fewer than two shown draws is right: a control that cannot be read cannot license
+a count. Such a cell's positive also fails G1 at that share.
+
+**3. The three families short at the cap.** Confirmed as declared. M5 sets R at 6,000, records
+the shortfall and moves nothing, and the plug-in and predictive figures are reported.
+The defect-suspect route is right, subject to B3:
+- `tmle_in_sample` is driven by its anchor;
+- `tmle_fold_evaluated` is settled at F = 10 (m2);
+- `drtmle_known` falls short only through the product. A lone red at J30 keeps its floor at 10,
+  which is the stated price of "every count at or above passes".
+
+**4. The open questions.**
+- *Anchor reds with no owner until diagnosed.* Accepted. A defect suspect blocks registration
+  until it is diagnosed, which is the declared process. B3 decides what a diagnosis may
+  conclude, and m5 makes the four reds one event.
+- *Can the fold-evaluated floor go below 10?* Not in this design. The J10 control cannot show an
+  upper end below 0.80, and `family_floor` keeps the anchor when the anchor fails. Separately,
+  main's training floor of 4 (B4) labels fold-evaluated fits at J4 and J5. With
+  V = min(5, ⌊J/2⌋), their smallest training complement holds 2 clusters, so 6 is the lowest
+  count this design could ever ship.
+- *If in-sample J10 coverage near 0.90 is confirmed.* With 6,000 draws at 0.90 against the
+  committed 0.930 at 4,000, z is about 5.4. That is a measured change at the anchor, not
+  sizing noise. Under B3 the chance reading cannot hold it. The family's shipped floor of 10
+  then loses its support in the code that ships, and the B3 row of 5.8 applies: diagnose what
+  changed since `f4e0c604` (the PR A fixes, the declared-known path), and stop claiming
+  certification at 10 until a new declaration measures it.
+
+**5. The usual checks.**
+- Every predicted red is a published row, keyed
+  `RedKey(slug, "property", "few_cluster_reference/<cell>")` with owner `X54-cluster-floor`
+  (in `owner_ids()`), by `test_every_predicted_red_has_a_reading_and_an_owner`.
+- Each primary's `failure_bound` is `{"cleverly": 0.01}` (`few_cluster_floor_tmle.py:424`,
+  `few_cluster_floor_ltmle.py:203`), asserted by the design test.
+- Every gate is read by code, and both property modules pass `shown_only=True`. B2's
+  accounting gap is the exception.
+- No floor, threshold or margin moved in `03ba966a..c141ba8f`.
+- The red readings are coded (`declared_route`, `red_reading`, `candidate_owners`), except
+  B3's precondition.
+- Budgets: S-a projects 42.9 CPU-h (43.2 at 6,000 everywhere) against 60 (limit 75), and S-b
+  13.3 (14.9) against 22 (limit 27.5). They stand. B4's merge can add a few fits at J4 to J7,
+  which is negligible.
+
+**6. Main merge and the roadmap paragraph.** The merge is required before the run (B4). Before
+registration, the `X54-cluster-floor` paragraph (`docs/roadmap.md:547`, with the lead sentence
+at `:465`) must say:
+- `control power` covers clause 1, a clause-2 joint red (the positive's shown-only SE-ratio
+  upper end above 1.20), and a cell with fewer than two shown draws;
+- "shown-only" means draws whose interval is shown (`withheld == 0`), as B1 makes it;
+- the chance reading needs a recorded diagnosis **and** agreement with the committed anchor
+  cell (B3); otherwise the red is a defect suspect;
+- `tmle_fold_evaluated` is declared to keep F = 10 (m2);
+- the d5 lost share at 4 clusters is the measured figure (pilot 11.8% for the estimated
+  treatment GLM; the run's figure once it exists), in place of "12% to 20%".
+
+Make this edit through the prose procedure in the same commit as the rev 3.7 text.
+
+### Order
+
+1. B1, regenerating the pilot summaries from raw.
+2. B2.
+3. B3 code and plan rev 3.7 (B3, m3).
+4. Merge main (B4), then the narrow tests and the smoke.
+5. Close m1, m2, m4 and m5.
+6. A short check of the B1 to B4 diffs by this reviewer.
+7. The runs.
