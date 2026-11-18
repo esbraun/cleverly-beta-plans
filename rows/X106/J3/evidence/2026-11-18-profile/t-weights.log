@@ -1,0 +1,82 @@
+/home/user/cleverly-tmle/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: start4 at t=6: 5.4%; start5 at t=6: 10.1%; start6 at t=6: 7.5%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+elapsed 3.6889378249999822
+         1724836 function calls (1698586 primitive calls) in 7.036 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2647 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    3.255    3.255    3.255    3.255 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/textpath.py:46(get_text_width_height_descent)
+       18    1.421    0.079    1.442    0.080 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:97(share_beyond_bounds)
+        3    0.569    0.190    0.610    0.203 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:170(node_weights)
+        1    0.000    0.000    0.594    0.594 /home/user/cleverly-tmle/src/cleverly/plotting/_core.py:335(new_figure)
+     85/2    0.001    0.000    0.561    0.281 <frozen importlib._bootstrap>:1349(_find_and_load)
+     85/2    0.000    0.000    0.561    0.280 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)
+     85/2    0.000    0.000    0.561    0.280 <frozen importlib._bootstrap>:911(_load_unlocked)
+     81/2    0.000    0.000    0.560    0.280 <frozen importlib._bootstrap_external>:1017(exec_module)
+    200/4    0.000    0.000    0.558    0.139 <frozen importlib._bootstrap>:480(_call_with_frames_removed)
+     84/2    0.002    0.000    0.558    0.279 {built-in method builtins.exec}
+        1    0.000    0.000    0.557    0.557 /home/user/cleverly-tmle/src/cleverly/plotting/_core.py:84(pyplot)
+        1    0.000    0.000    0.555    0.555 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/pyplot.py:1(<module>)
+   147/40    0.000    0.000    0.499    0.012 <frozen importlib._bootstrap>:1398(_handle_fromlist)
+     29/9    0.000    0.000    0.499    0.055 {built-in method builtins.__import__}
+  459/400    0.008    0.000    0.381    0.001 {built-in method builtins.__build_class__}
+      104    0.001    0.000    0.321    0.003 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:119(__init_subclass__)
+      104    0.005    0.000    0.320    0.003 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:152(_update_set_signature_and_docstring)
+        1    0.000    0.000    0.255    0.255 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/figure.py:1(<module>)
+        1    0.000    0.000    0.254    0.254 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/image.py:1(<module>)
+      118    0.001    0.000    0.249    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1915(kwdoc)
+        1    0.000    0.000    0.240    0.240 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/projections/__init__.py:1(<module>)
+        1    0.000    0.000    0.235    0.235 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/backend_bases.py:1(<module>)
+      118    0.005    0.000    0.211    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1676(pprint_setters)
+     4480    0.014    0.000    0.171    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1544(get_valid_values)
+      3/2    0.000    0.000    0.145    0.073 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/text.py:114(_text_metrics)
+        1    0.000    0.000    0.144    0.144 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/text.py:1(<module>)
+        1    0.000    0.000    0.144    0.144 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/axes/__init__.py:1(<module>)
+       62    0.005    0.000    0.143    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/axis.py:1335(_update_ticks)
+     4720    0.136    0.000    0.136    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      4/2    0.147    0.037    0.132    0.066 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py:251(get_text_width_height_descent)
+     7578    0.073    0.000    0.132    0.000 /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/inspect.py:895(cleandoc)
+        3    0.114    0.038    0.124    0.041 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:86(effective_n)
+     7565    0.006    0.000    0.118    0.000 /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/inspect.py:876(getdoc)
+      113    0.000    0.000    0.110    0.001 {method 'sum' of 'numpy.ndarray' objects}
+      113    0.000    0.000    0.109    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:47(_sum)
+
+
+
+         1724836 function calls (1698586 primitive calls) in 7.036 seconds
+
+   Ordered by: internal time
+   List reduced from 2647 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    3.255    3.255    3.255    3.255 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/textpath.py:46(get_text_width_height_descent)
+       18    1.421    0.079    1.442    0.080 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:97(share_beyond_bounds)
+        3    0.569    0.190    0.610    0.203 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:170(node_weights)
+      4/2    0.147    0.037    0.132    0.066 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/backends/backend_agg.py:251(get_text_width_height_descent)
+     4720    0.136    0.000    0.136    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        3    0.114    0.038    0.124    0.041 /home/user/cleverly-tmle/src/cleverly/longitudinal/weights.py:86(effective_n)
+    154/1    0.090    0.001    0.070    0.070 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/text.py:416(_get_layout)
+       18    0.086    0.005    0.086    0.005 {method 'partition' of 'numpy.ndarray' objects}
+     7578    0.073    0.000    0.132    0.000 /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/inspect.py:895(cleandoc)
+       39    0.038    0.001    0.039    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:323(full)
+      223    0.029    0.000    0.084    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1516(get_aliases)
+       81    0.026    0.000    0.026    0.000 {built-in method marshal.loads}
+184423/183683    0.021    0.000    0.022    0.000 {built-in method builtins.len}
+    10384    0.020    0.000    0.020    0.000 {method 'search' of 're.Pattern' objects}
+      447    0.020    0.000    0.020    0.000 {built-in method builtins.dir}
+       81    0.019    0.000    0.019    0.000 {method 'read' of '_io.BufferedReader' objects}
+109544/109522    0.019    0.000    0.028    0.000 {built-in method builtins.isinstance}
+78543/78528    0.019    0.000    0.028    0.000 {built-in method builtins.getattr}
+      223    0.018    0.000    0.054    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1594(get_setters)
+    92507    0.017    0.000    0.017    0.000 {method 'lstrip' of 'str' objects}
+        2    0.014    0.007    0.015    0.007 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/textpath.py:30(_get_font)
+     4480    0.014    0.000    0.171    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/artist.py:1544(get_valid_values)
+      344    0.013    0.000    0.032    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/matplotlib/font_manager.py:1787(get_font)
+   100505    0.013    0.000    0.013    0.000 {method 'startswith' of 'str' objects}
+     6689    0.013    0.000    0.021    0.000 /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/inspect.py:2768(__init__)
+
+
+
+maxrss MiB 5237.640625 before 4942.76171875
