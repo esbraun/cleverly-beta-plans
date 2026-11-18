@@ -83,5 +83,6 @@ Merge note (11-18): Fix-17 (cleverly-tmle #699) merged first and bounds the line
 spread before a halving trial is evaluated. K8 merges it at 7fea5c53, where the trial calls
 `_loglik` after the bound check. The fit witnesses pass on the merge (bitwise against the
 one-array construction, production and one-row blocks). The acceptance timings were measured
-before the bound and are not rerun: the bound adds one `ptp` per trial in both arms, and the
-regular fixtures here never reach it.
+before the bound and are not rerun: on main and on K8 alike, the bound adds one `Zs @ trial`
+product and `ptp` per trial, which is small next to the information K8 builds. The post-merge
+check below runs on main with the bound in place.
