@@ -60,7 +60,12 @@ Verdict per component: K5a READY, K5b READY. The acceptance review gave REVISE o
   100k and a packet edit (M1). N3m and N4m pass, and every other finding is fixed in this
   packet, rev 2.3 and 113562a, with no code change.
 Rollback / follow-up owner: two private helpers and their call sites; revert the K5 commits.
-  Post-merge check: rerun A1/A2 (default2, 100k, 3 pairs) on main.
+  Post-merge check (done 2026-11-18 on main 017602dd, `postmerge.sh`, `postmerge.log`, threads 1,
+  all isolation_ok and bitwise): `postmerge` 3 pairs, `ep_own` 1.104 (per pair 0.98, 1.13, 1.21),
+  `fit` 1.025 (0.84, 1.10, 1.17). Pair 0's main run was the first run after the container resumed
+  (fit 7.3 s against 5.6 to 5.7 s in its other runs), so 3 more pairs ran (`postmerge2`, seed
+  552): `ep_own` 1.195 (1.26, 1.10, 1.23), `fit` 1.101 (1.17, 1.04, 1.10). Consistent with
+  acceptance (1.211 and 1.110).
 ```
 
 ## Results
