@@ -15,5 +15,11 @@
  "rss_poll": "psutil process tree, 20 ms, parent side",
  "guard": "12 GiB polled RSS",
  "harness": "child.py, drive.py, stats.py copied from rows/X106/K8/evidence/2026-11-18 with the K5 cases",
- "notes": "bitwise cells 'missing' and 'rule' failed in both arms on harness bugs (no missingness indicator; est.se attribute) and were rerun after the harness fix under label bitwise-r"
+ "notes": "bitwise cells 'missing' and 'rule' failed in both arms on harness bugs (no missingness indicator; est.se attribute) and were rerun after the harness fix under label bitwise-r",
+ "cpu_model": "Intel(R) Xeon(R) Processor @ 2.10GHz (4 vCPU)",
+ "cpu_quota": "no cgroup cpu.max visible in the container; quota unknown",
+ "mem_available_mib_after_runs": 14995,
+ "load": "not recorded during any cell; loadavg 1.08 0.77 0.85 read after the rev 2.3 cells. The rev 2.2 acceptance cells and the docs build or reviewer tests were not checked for overlap; paired interleaving bounds the effect on ratios",
+ "dependencies": "uv 0.11.32 venv at /home/user/cleverly-tmle/.venv from the repo's uv.lock (dev extra), CPython 3.13.14 from uv's managed builds; the same interpreter ran both arms",
+ "rev23_cells": "accept23.sh: N3m bspline 100k seed 541, N4m fixed 100k seed 543, 7 pairs each, threads=1"
 }

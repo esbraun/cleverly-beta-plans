@@ -360,5 +360,7 @@ other cell and no limit moved:
 | N4m | `fixed`, 100k | whole-process peak RSS | the same | 7, seed 543, label `accept23` |
 
 n = 7, the minimum: the 13 pairs on record for these cases (pilot, descriptive, count) have peak
-RSS within a few MiB of each other in both arms, so the formula gives 7. Pilot, descriptive and
+RSS within a few MiB of each other in both arms, so the formula gives 7. (Check, computed after
+these pairs ran with `evidence/2026-11-18/nsize.py`: the 5-pair pilots, seeds 507 and 509, give
+c/b 0.968 with sd 0.009 and 1.009 with sd 0.005, n = 7 for both.) Pilot, descriptive and
 count pairs stay uncounted. The N3 and N4 timing stays descriptive and judges nothing.
