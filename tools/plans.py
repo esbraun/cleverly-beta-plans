@@ -99,19 +99,33 @@ def still_cited(files: list[Path], tracker_left: str) -> dict[str, list[str]]:
                if n not in doomed and n != "TRACKER.md" and n.endswith(".md")
                and (n.startswith(("guide/", "rows/", "handoffs/")) or "/" not in n)
                and not any(n.startswith(d.rstrip("/") + "/") for d in doomed)]
+    texts: dict[str, str] = {"TRACKER.md": tracker_left}
+    for reader in readers:
+        try:
+            texts[reader] = (ROOT / reader).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
     out: dict[str, list[str]] = {}
     for f in files:
-        name = f.name
-        if name in tracker_left:
-            out.setdefault(f.relative_to(ROOT).as_posix(), []).append("TRACKER.md")
-        for reader in readers:
-            try:
-                text = (ROOT / reader).read_text(encoding="utf-8")
-            except (OSError, UnicodeDecodeError):
-                continue
-            if name in text:
-                out.setdefault(f.relative_to(ROOT).as_posix(), []).append(reader)
+        rel = f.relative_to(ROOT).as_posix()
+        pattern = citation_pattern(rel)
+        for reader, text in texts.items():
+            if pattern.search(text):
+                out.setdefault(rel, []).append(reader)
     return out
+
+
+def citation_pattern(rel: str) -> re.Pattern[str]:
+    """What counts as naming the plans file ``rel`` from another file.
+
+    A file is named by its path: ``rows/X70/plan.md``, or ``X70/plan.md`` without the ``rows/``
+    prefix. Matching the bare file name would make every ``plan.md`` or ``progress.md`` of another
+    row cite this one. A legacy root file (``X91-plan.md``) has no folder, so its name is its path.
+    A path after ``<commit>:`` is a ``git show`` pointer to an archived copy, not a live citation.
+    """
+    short = rel.removeprefix("rows/")
+    alternatives = {re.escape(rel), re.escape(short)}
+    return re.compile(rf"(?<![\w./:-])(?:rows/)?(?:{'|'.join(sorted(alternatives))})(?![\w-])")
 
 
 def row_files(row_id: str) -> list[Path]:
