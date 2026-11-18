@@ -40,7 +40,7 @@ head = subprocess.run(["git", "-C", arm_root, "rev-parse", "HEAD"], capture_outp
 imported = os.path.realpath(cleverly.__file__)
 emit(event="identity", imported=imported, head=head, arm_root=os.path.realpath(arm_root),
      sentinels={"K2a": code_hash(ctmle_mod._Selector._fluctuate.__code__),
-                "K2b": "candidates" in ctmle_mod.CTMLESelection.__dataclass_fields__},
+                "K2b": "candidate_fits" in ctmle_mod.CTMLESelection.__dataclass_fields__},
      numpy=np.__version__)
 if not imported.startswith(os.path.realpath(arm_root) + os.sep):
     emit(event="refused", reason="imported path outside the arm worktree")
