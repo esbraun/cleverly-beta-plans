@@ -1,6 +1,7 @@
 # X106 part L comparison plan: assessment cache budget
 
-Rev 3, 2026-11-15 (cloud thread "Budget the assessment cache"). Rev 3 adopts every finding of
+Rev 4, 2026-11-18 (cloud thread "Budget the assessment cache"). Rev 4 adopts every finding of
+round 3 of the design review (REVISE: 22 to 29); rev 3 adopted every finding of
 round 2 of the [design review](design-review.md) (REVISE: findings 15 to 21, and the open parts of 2
 and 4); rev 2 adopted every finding of round 1 (REVISE: 5 majors, 7 minors, 2 nits). Finding numbers
 are cited where each change lands. Earlier revisions are in git history. Plan: `rows/X106/plan.md` rev 3,
@@ -91,15 +92,15 @@ contract). Readers that iterate, take `set(...)`, compare with `{}`, call `.clea
 | `clear()`, `del`, `pop`, `popitem` (inherited) | remove what they name, pinned entries included. As at the baseline, a repeated unseeded refit after its entry is removed draws a new seed (14) |
 | `copy()`, `__copy__`, `__deepcopy__` | return an `AssessmentCache` with the same entries, evictable set and budget and independent side maps (4) |
 
-Persistence (4, 18): the side state is a map from each **evictable** key to the `id` of the value
-it was filed with, a recency map and a size map. An entry is evictable only while the stored value
+Persistence (4, 18, 24): the side state is a map from each **evictable** key to the value itself
+(a reference, not its `id`, so a reused address cannot pass for it) it was filed with, a recency map and a size map. An entry is evictable only while the stored value
 is still the object recorded for it, so any other write (`update`, `setdefault`, `|=`, a direct
 `cache[key] = value` from outside the package, or re-filing a removed key) leaves it pinned by
 construction; no `__setitem__` override is used. The side maps tolerate stale keys (pruned on read),
-so the deleting methods need no override. `__reduce__` returns `(cls, (), state, None, items)` with
+and `__delitem__`, `pop`, `popitem` and `clear` are overridden to drop the key's records (24). `__reduce__` returns `(cls, (), state, None, items)` with
 an explicit `__setstate__` taking `(max_bytes, evictable keys)` that never reads the items (copy
-applies state before items, pickle after); on restore, ids are re-recorded lazily against the
-restored values on first read. `__copy__` and `__deepcopy__` build a new cache with the same items,
+applies state before items, pickle after); on restore, each evictable key binds to its value at once, which is safe because
+pickle applies the items before the state and the copies build the items first (24). `__copy__` and `__deepcopy__` build a new cache with the same items,
 evictable keys and budget and independent side maps. Sizes and recency are not persisted (recency
 starts at insertion order). Filing goes through one module function, `_file(cache, key, value,
 evictable)`. W7 checks pickle, cloudpickle, joblib and both copies.
@@ -135,10 +136,14 @@ evictable when both rules allow it.
    the facade's request gate, not the bare row: `evalue` is rebuilt per estimand and its
    `response_sd` branch is a refit (`assessment.py:5409-5433`). Evictable requests:
    - rows with `execution` in {`summarize`, `retarget`} and `deterministic_from_saved`, except the
-     requests declared `refit` here: `omitted_confounding`, `robustness_value` and `contour` with
-     `assume_consistent_mechanism=True` on a selecting C-TMLE fit, which refit the treatment learner
-     (`omitted_variable.py:1132-1170, 1286-1291`); the change re-declares those requests `refit` in
-     their resolved row so the row and the call agree;
+     requests the cache treats as refits (22): `omitted_confounding`, `robustness_value` and
+     `contour` with `assume_consistent_mechanism=True`, which on a selecting C-TMLE fit refit the
+     treatment learner (`omitted_variable.py:1132-1170, 1286-1291`). The classification lives in
+     the cache's rule only. Their capability rows stay as they are, so no combined report
+     changes (an argument-carrying `assess` request would otherwise move behind the
+     `include_refits` cost gate). Rule 2 also pins these requests, because `_full_mechanism`
+     reaches `fit_learner`. The row's under-declared cost is a roadmap note for the row's owner,
+     not part of L;
    - `validate` and `diagnostics.influence` (stored estimates and reports only);
    - `sensitivity.derived_risk_ratio`, except on a guarded DR-TMLE fit
      (`refits_reduced_regressions`, the retarget refits the reduced regressions,
@@ -148,8 +153,8 @@ evictable when both rules allow it.
 
    **Every request that resolves to `execution == "refit"` is pinned, whatever its seed**:
    `refute`, `benchmark`, `simulated_confounding`, `marginal_bounds`, the refitting `evalue`, the
-   longitudinal and continuous-survival `truncation_curve`, the guarded DR-TMLE point curve
-   (re-declared `refit`, `assessment.py:1146-1169`), and any future refit row. A seed fixes only the
+   longitudinal and continuous-survival `truncation_curve`, the guarded DR-TMLE point curve (declared `refit` at the baseline,
+   `assessment.py:1146-1169`), and any future refit row. A seed fixes only the
    randomness the package routes through it: a nested splitter that `seed_unset` cannot reach
    (`LassoCV(cv=KFold(shuffle=True))` keeps `cv.random_state=None`), a user learner calling
    `np.random` directly, or thread nondeterminism with `n_jobs > 1` can make a seeded refit
@@ -174,14 +179,19 @@ evictable when both rules allow it.
    Production markers sit at the sites that can draw entropy from an argument of `None`:
    `utils/random.py:23`, `survival/engine.py:615`, `learners/crossfit.py:1348` and `:1411`,
    `longitudinal/estimator.py:9877`, `validation/simulation.py:968`, `inference/bootstrap.py:719`,
-   `targeting_curves.py:719`, `inference/multiplier.py:592`, `estimators/ep.py:1382` and
-   `estimators/atmle.py:1905` (when their argument is `None`). Every other match of
+   `targeting_curves.py:719` and `inference/multiplier.py:592` (when their argument is `None`).
+   `learners/crossfit.py:1348` (seed validated as an integer), `estimators/ep.py:1382` (list seed)
+   and `estimators/atmle.py:1905` (seed resolved by its only caller, `atmle_result.py:844-845`) can
+   never draw entropy and are classified safe (25). Every other match of
    `SeedSequence(`, `default_rng(`, `RandomState(` and `check_random_state(` under `src/` is
    classified in a committed table in the test module with a reason: argument provably never `None`
    there, state overwritten before use (`survival/engine.py:933`), dataset generators that no
    assessment calls, or docstring examples.
-3. **Aliases (7).** `_invoke` files the resolved-argument key evictable only when the primary
-   entry for the request is evictable; otherwise pinned. Every seed-carrying alias belongs to a refit
+3. **Aliases (7, 23).** Each `_cached` call classifies its own filing (an explicit `evictable=`
+   from callers that know, such as the derived ratio, otherwise the rule). `_invoke` files the
+   resolved-argument key pinned only when the primary entry is retained and pinned; when the
+   budget did not retain the primary answer, the alias is filed evictable and the budget drops
+   it too, so an alias never keeps a report the budget refused. Every seed-carrying alias belongs to a refit
    row and is pinned.
 
 ### 3.4 Accounting (5)
@@ -199,7 +209,7 @@ counted although eviction does not free it: the accounting over-counts, so a bud
 never retains more than it says. Shared objects within one entry count once; a report shared by two
 entries (a `run_all` item and its own entry) counts in each, a declared over-count of at most 2x on
 W1's `ordinary` kind (W4). A stop object owned only by an evictable report would be under-counted;
-a test-only check (W4c) asserts that every stop object met while sizing W1's evictable entries is
+a test-only check (W4c, `test_every_stop_object_of_an_answer_belongs_to_the_fit`) asserts that every stop object met while sizing W1's evictable entries is
 also reachable from the result (19). Exclusion of result-owned arrays by identity was considered and not taken:
 it needs the result graph (O(n) for object columns at 1m) and a back reference that pickling a cache
 alone would drag along.
@@ -272,7 +282,18 @@ compute (mutation control: credit marks to every open frame) (16). **Mutation co
   survivors; `dataclasses.replace` gives an empty cache with no budget.
 - **W8 keys.** The existing `test_assessment_cache_keys.py` plus: two requests differing only in an
   argument, a setting object or a seed key apart; an evicted entry is refiled under the same key.
-- **W9 coverage (2, 7).** (a) The site table: a scan of `src/` for the four call patterns fails on a
+- **W9 coverage (2, 7, 26, 28).** (d) Every direct `.fit(` call under `src/` outside
+  `fit_learner` is classified per file with a count (reached at fit time or from a refit row), so a
+  new bypassing fit changes a count and must be classified (26). (e) The marks frame is
+  exception-safe: a `run_all` member that raises leaves no frame behind and later filings are
+  classified correctly. (f) W9b also runs inside the existing `test_capability_row_sweep.py`
+  parametrization, so it covers every `KINDS` kind at no extra fit cost (28). (g) Derived-ratio
+  fixtures: an unguarded DR-TMLE and an AdaptiveIPTW fit name which is evictable (the first) and
+  which is pinned (the second) (29). (h) An argument-carrying `assess` request (consistent-mechanism
+  bound on a selecting C-TMLE fit, no `include_refits`) still runs the bound rather than deferring
+  it, as at the baseline (22); M7 compares the bytes. (i) A scan for `threading.Thread`,
+  `ThreadPoolExecutor` and `ProcessPoolExecutor` under `src/` finds none outside `map_parallel`
+  (29). Parts (a) to (c): (a) The site table: a scan of `src/` for the four call patterns fails on a
   site the table does not classify, and on a "marks" site whose function does not call the marker
   (removing one marker fails it). (b) Dynamic: on W1's seeded subset, no request that rule 1 allows
   marks in its own frame (no entropy, no `fit_learner`, no `map_parallel`), and the requests rule 1
