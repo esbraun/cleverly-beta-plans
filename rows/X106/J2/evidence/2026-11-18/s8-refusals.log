@@ -1,0 +1,3 @@
+n=10000 base: cleverly.exceptions.DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row
+n=20000 base: cleverly.exceptions.DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row
+n=30000 base: cleverly.exceptions.DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row

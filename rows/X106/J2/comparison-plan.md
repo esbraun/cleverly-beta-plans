@@ -551,3 +551,7 @@ the declared 1.09; the count against 1.09 was 26 pairs, not 9) and c1 short of b
 5. **Harness:** the RSS sampler skips a sample on a `psutil` error instead of stopping (the
    three drop-outs of round 1). The S8 refusals at 20k and 30k are recorded in
    `s8-refusals.log`. The H17 listing adds the study's 1,600 and 8,000-row fits.
+
+Rev 4 note on declaration 3, before its acceptance pairs: the laps pilot (`r4-pilot-j2c.jsonl`)
+sizes 355 pairs on the ratio against 1.10 and 25 on differences against the 0.05 s floor (upper
+80% SD bound 0.048 s, halved gap), so the cell runs 25 pairs (seed 103) and is judged on the floor.
