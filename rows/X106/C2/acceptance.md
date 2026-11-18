@@ -94,6 +94,12 @@ Rollback / follow-up owner, trigger and next checkpoint: revert the PR. Owner th
   other. C2c (threads) is a second PR. Post-merge: rerun the 4k pair once on main.
 ```
 
+Post-merge check (2026-11-18, cleverly-tmle main `543c874`, with C2a, C2b and C2c;
+evidence/post-merge/results-4k.jsonl): 4k, three one-thread runs and one four-thread run, all
+completed with the baseline's hash `6f5b837a0dd4`. One thread 11.2 to 13.0 s and 483 MiB
+incremental RSS (acceptance median 10.2 s, 488 MiB; walls on a different cloud box, not a
+timing claim); four threads 8.4 s, 565 MiB.
+
 ## C2c (threads), cleverly-tmle #713
 
 R7 pilot 1 (32k, 5 pairs, `c3d8a8e`; evidence/c2c/r7-summary.md, results.jsonl): output hashes
