@@ -1064,7 +1064,7 @@ Dependencies:
 
 | row | relation |
 | --- | --- |
-| Fix-3 (in flight, PR 1 implementation) | its PR 2 flips the default Wald scale of bounded binary means and differences library-wide (decision E1). `learned-rule-ep-declared` reads a binary learned-rule value, so it runs after Fix-3 PR 2 merges. Settled for the projection: Fix-3 rule (b) keeps working-model coefficients on a binary outcome at today's reference, and its site list leaves the heterogeneity test and `ProjectionCurve` unchanged (`rows/Fix-3/plan.md:61`, `:537-538`), so `projection-compositions` does not wait |
+| Fix-3 (in flight, PR 1 implementation) | its PR 2 flips the default Wald scale of bounded binary means and differences library-wide (decision E1). `learned-rule-ep-declared` reads a binary learned-rule value, so it runs after Fix-3 PR 2 merges. Settled for the projection: Fix-3 rule (b) keeps working-model coefficients on a binary outcome at today's reference, and its site list leaves the heterogeneity test and `ProjectionCurve` unchanged (`git show 6019021:rows/Fix-3/plan.md:61`, `:537-538`), so `projection-compositions` does not wait |
 | X53 (c) | owns the cross-fitted missing-treatment projection; no dependency for PR 1. When X53 (c) ships, the projection's cross-fitted route follows with its own cell |
 | X11 (f2b), F27 | own the exceptional-law claim; P1 only edits their text |
 | F2 | owns the cross-fitted bootstrap; P1 cites it in a label |
