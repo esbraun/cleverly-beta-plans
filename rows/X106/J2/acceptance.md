@@ -49,6 +49,9 @@ Library/native decision: NumPy only.
 Verdict per component: acceptance re-review READY for a1, a3, c1, c2; a2 and a4 withdrawn.
   Its minor and nit findings are addressed below.
 Rollback: J2a and J2c are separate PRs; each reverts alone.
+Post-merge: J2a merged as #721 (main a7a045c). S8 100k, 3 pairs (`postmerge-j2a.jsonl`): RSS
+  1.66x against 70ccd44 (per pair 1.658, 1.654, 1.666; digests differ from 70ccd44 because main
+  gained other merged changes since) and bitwise against main's pre-merge parent 1231ef9.
 ```
 
 ## Results (rev 4, the shipping heads)
@@ -116,7 +119,7 @@ through `_path_inputs(capped=False)` (`bit-r4b-*.jsonl`), bitwise.
 `tests/studies/`, `tests/canonical/`, `docs/` and `src/` were searched for in-place writes
 (`x[...] =`, augmented assignment, `fill`, `sort`, `out=`, `np.copyto`, `np.put`, `np.place`) into
 `cumulative`, `cumulative_unbounded`, `clever`, `targeted`, `at_risk`, `following` and
-`counterfactual`. No hit. The broad targeted run of the J2a implementation review (4,007 passed)
+`counterfactual`. No hit there. CI on the J2a PR then found one writer in `tests/unit/test_boundary_node_variance.py` (`_loading` narrowed `step.trained_on` in place, which on main also mutated the fit's record); the test now copies first (`faaa8a1`). The broad targeted run of the J2a implementation review (4,007 passed)
 and the fast suite in CI cover the remaining readers.
 
 ## H17 cells
