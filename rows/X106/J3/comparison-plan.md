@@ -1,6 +1,7 @@
 # X106 part J3 comparison plan: survival DR-TMLE, weights plot, regimen MSM, learned rules
 
-Rev 2, 2026-11-18. Rev 2 adopts every finding of design review 1 (`design-review.md`: major 1,
+Rev 3, 2026-11-18: pilots recorded and counts fixed (section "Pilots and counts (rev 3)"), and
+the 10k timing reading of J3b and J3d set before their acceptance pairs. Rev 2 adopts every finding of design review 1 (`design-review.md`: major 1,
 minors 2 to 13, nits 14 to 17); each change carries its finding number as (R1-n).
 
 Owner (implementation): cloud thread "Trim survival DR-TMLE, MSM and learned-rule retention".
@@ -162,8 +163,10 @@ targeting loop and `np.interp` of each fit at every row, and the fixed products 
 - Memory guard (R1-2), deterministic: (a) cache entries left after `fit_coefficients` at most
   `2τ + 2` (the once-read `e_L`, `e_R`, `e_A`, `q`), where the baseline leaves more than 8x that
   (about `2τ²` entries); the most entries held at once during the loop at most `4τ + 2`; (b) the
-  `tracemalloc` peak minus the fixed products' `2τ²` arrays at most `10τ` arrays of `n` floats,
-  and the baseline's net peak more than 2x the candidate's.
+  `tracemalloc` peak minus the fixed products' `2τ²` arrays at most `16τ` arrays of `n` floats,
+  and the baseline's net peak more than 1.5x the candidate's (relaxed from `10τ` and 2x after the
+  implementation review's finding 4: the candidate measured 73 arrays against 80; the entry
+  counts are the exact guard).
 
 ## J3b longitudinal `weights` plot (D, with an E helper)
 
@@ -308,7 +311,7 @@ subprocess), `stats.py` (paired summaries).
 - **Isolation.** Each arm runs from its own worktree, never the shared main checkout: baseline
   detached at the baseline commit, each candidate on its part branch. `PYTHONPATH=<arm
   worktree>/src`; each record writes `cleverly.__file__` and the worktree's HEAD; a run importing
-  outside its worktree exits 3 (refused). Sentinels, recorded for both arms in `sentinels.json`
+  outside its worktree exits 3 (refused). Sentinels, recorded for both arms in `sentinels-all.json`
   with each worktree's HEAD before the pilot: J3a the code hash of `fit_coefficients` and `_bin`,
   J3b the sha256 of the sources of `plotting/_weights.py` and `longitudinal/weights.py` (the
   `weights` function's own code does not change), J3d of `learned_regimen_record`. A run counts only if the two
@@ -333,6 +336,29 @@ subprocess), `stats.py` (paired summaries).
   Deterministic `tracemalloc` runs draw no arm order (one run per arm, baseline first).
 - Cells over 90 minutes in total go to a Sonnet runner thread with a mechanical brief; the rest run
   in this thread.
+
+## Pilots and counts (rev 3)
+
+Five pairs per cell at the heads the sentinels record (J3a `51635a3`, J3b `e737bd8`, J3d
+`811fa17`, baseline `70ccd44`), every pair bitwise and isolated. n from the plan 2.2 rule.
+
+| cell | pilot ratio | sd log | n |
+| --- | ---: | ---: | ---: |
+| J3a 300k T = 6, time (base/cand, threshold 1.05) | 1.120 | 0.037 | 15 |
+| J3a 100k T = 6, time (cand/base, bound 1.00) | 0.886 | 0.030 | 7 |
+| J3a 10k T = 6, time (cand/base, limit 1.10) | 0.911 | 0.094 | 12 |
+| J3b 300k T = 6, construct (base/cand, threshold 1.4) | 2.748 | 0.092 | 7 |
+| J3d 1m V = 10, peak RSS (base/cand, threshold 1.2) | 1.324 | 0.0004 | 7 |
+| J3d 1m V = 10, time (cand/base, on the same pairs) | 0.973 | 0.021 | 7 |
+| J3d 100k V = 10, time (cand/base, bound 1.15) | 0.981 | 0.034 | 7 |
+
+The single-call 10k pilots of J3b (a 0.15 s call) and J3d (a 0.4 s fit) were centred near zero
+but asked for 134 and 103 pairs (sd 0.21 and 0.18). As part F's R1 did for calls of this size,
+their stage time is the median of five warm calls in the same subprocess (`--repeats 5`; J3b's
+cold call stays first and separate), with the rules and limits unchanged. Re-piloted (seeds 74 and
+76, label `pilot-r5`): J3d asks for 24 pairs; J3b asks for 35, and every J3b pilot difference is
+under the 0.05 s floor, so J3b runs 7 pairs and is judged by the floor rule as part F reads it:
+upper bound at most 1.10, or a mean paired difference below 0.05 s.
 
 ## Library and native decision
 

@@ -1,0 +1,5 @@
+default est cf0890f6faf9 cov 6acc65836af8 ic 484c5299d2c3 fw 4f53cda18c2b warn 4f53cda18c2b rec 3cf10769401d int8 asg dc11ead47c2a
+folds5 est 73229ba26b8a cov 63c8f10d7eee ic 29e310cc0e3c fw 4f53cda18c2b warn 4f53cda18c2b rec c898bf1bb260 int8 asg fc7d2c9ff8ff
+jobs2 est cf0890f6faf9 cov 6acc65836af8 ic 484c5299d2c3 fw 4f53cda18c2b warn 4f53cda18c2b rec 3cf10769401d int8 asg dc11ead47c2a
+small est 72c238cf866f cov cf0b8b3c644d ic 20337d694fac fw 3c5fe5663e64 warn 67accccb12d1 rec 866b3a2eef52 int8 asg 77a40de6c596
+folds10 est c6a22bd72fee cov 58e4695832c5 ic 522f66141f21 fw 4f53cda18c2b warn 4f53cda18c2b rec 0cd7884adbd1 int8 asg fd1ec5253d40
