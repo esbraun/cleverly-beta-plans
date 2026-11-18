@@ -1,0 +1,9 @@
+psi 0d86f6449569 cov 0d86f6449569
+ic dict 06f8688ef43f
+warn 4f53cda18c2b []
+('a1', 1) c2182e381ffa eps d7660773cf48 red f3f7f5019694 scores 957021f58fbc 7
+('a1', 3) a814cfe4ebde eps db05614237ff red 016d9b0845c7 scores 6887cbe547ae 8
+('a1', 5) f926721071bf eps d06e349436f0 red f7aa5baf7f18 scores d7a52d75866b 10
+('a0', 1) b4558d552558 eps 7f713e1525a4 red b19c8eca079e scores cf51e6e6fc40 6
+('a0', 3) 749b0a41e541 eps 323a2efdf9c3 red f7bb5d551486 scores e69be8ce4e27 14
+('a0', 5) 512a3ab93950 eps 0f7094140602 red e922648de250 scores a7f870274e8c 8

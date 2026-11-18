@@ -1,0 +1,60 @@
+retained data 32.4 MiB
+retained repeats 298.4 MiB
+elapsed 157.07218634100002 traced peak MiB 585.4045162200928 retained MiB 348.1754570007324
+45.776458740234375 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 7475
+    else learned_regimen_record(prepared, plans[0], rules, seed=seed)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/learned.py", line 1142
+    blips = np.stack(rules.blips)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py", line 465
+    return _nx.concatenate(expanded_arrays, axis=axis, out=out,
+30.5179443359375 MiB
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2334
+    return _wrapfunc(a, 'clip', a_min, a_max, out=out, **kwargs)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py", line 54
+    return bound(*args, **kwds)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py", line 113
+    return um.clip(a, min, max, out=out, **kwargs)
+30.51776123046875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 483
+    raw, bounded = self._cumulative_with_unbounded(data, plan, bounds)
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 512
+    return np.column_stack(raw_columns), np.column_stack(bounded_columns)
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py", line 648
+    return _nx.concatenate(arrays, 1)
+30.51776123046875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 2540
+    probabilities, diagnostics = cross_fit_predictions(
+  File "/home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1076
+    predictions, _, diagnostics = cross_fit_companion(
+  File "/home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py", line 1287
+    name: np.empty(shape, dtype=float) if selected is None else np.full(shape, np.nan)
+15.25897216796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 5805
+    node = pooled_node_inputs(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 5990
+    counterfactual, clever = _clever_covariate(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 3928
+    clever = np.where(trained_on, counterfactual, 0.0)
+15.25897216796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/learned.py", line 931
+    (stitched,) = untargeted_fold_recursions(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 5541
+    regression_target = {time: np.full(data.n, _FILLER, dtype=float) for time in nodes}
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py", line 385
+    a = empty(shape, dtype, order, device=device)
+15.25897216796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/learned.py", line 931
+    (stitched,) = untargeted_fold_recursions(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 5540
+    initial = {time: np.full(data.n, _FILLER, dtype=float) for time in nodes}
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py", line 385
+    a = empty(shape, dtype, order, device=device)
+15.25897216796875 MiB
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5535
+    return fit_mechanism(
+  File "/home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py", line 1580
+    censoring.append({plan.label: np.ones(data.n) for plan in plans})
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py", line 232
+    a = empty(shape, dtype, order, device=device)
+maxrss MiB 947.80859375 before 389.45703125

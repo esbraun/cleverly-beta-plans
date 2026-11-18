@@ -1,0 +1,14 @@
+{"file": "/tmp/claude-0/wt3/base/src/cleverly/__init__.py", "n": 100000, "T": 6, "digest": "428fd3a51c2a4ba182ef1f48329a8b925fbeef938bea2e9479f4e2f9669a773a", "seconds": 27.519878285999994, "maxrss": 723.6640625}
+{"file": "/tmp/claude-0/wt3/base/src/cleverly/__init__.py", "n": 300000, "T": 6, "digest": "de58a8f492605e2bd9ed48a4839916b8c578864503fe08fd212bd87ede4ac721", "seconds": 92.41483392400005, "maxrss": 1693.9609375}
+[1]+  Done                    PYTHONPATH=$src taskset -c 0 $P sdr_hash.py 100000 6 2>&1 | grep digest
+{"file": "/home/user/cleverly-tmle/src/cleverly/__init__.py", "n": 100000, "T": 6, "digest": "428fd3a51c2a4ba182ef1f48329a8b925fbeef938bea2e9479f4e2f9669a773a", "seconds": 25.87753804199997, "maxrss": 684.17578125}
+{"file": "/home/user/cleverly-tmle/src/cleverly/__init__.py", "n": 300000, "T": 6, "digest": "de58a8f492605e2bd9ed48a4839916b8c578864503fe08fd212bd87ede4ac721", "seconds": 82.99322948400004, "maxrss": 1613.92578125}
+[1]+  Done                    PYTHONPATH=$src taskset -c 0 $P sdr_hash.py 100000 6 2>&1 | grep digest
+{"file": "/tmp/claude-0/wt3/base/src/cleverly/__init__.py", "n": 100000, "T": 6, "digest": "428fd3a51c2a4ba182ef1f48329a8b925fbeef938bea2e9479f4e2f9669a773a", "seconds": 27.933004353999877, "maxrss": 726.02734375}
+{"file": "/tmp/claude-0/wt3/base/src/cleverly/__init__.py", "n": 300000, "T": 6, "digest": "de58a8f492605e2bd9ed48a4839916b8c578864503fe08fd212bd87ede4ac721", "seconds": 92.53709702900005, "maxrss": 1697.8671875}
+[1]+  Done                    PYTHONPATH=$src taskset -c 0 $P sdr_hash.py 100000 6 2>&1 | grep digest
+{"file": "/home/user/cleverly-tmle/src/cleverly/__init__.py", "n": 100000, "T": 6, "digest": "428fd3a51c2a4ba182ef1f48329a8b925fbeef938bea2e9479f4e2f9669a773a", "seconds": 24.520665777999966, "maxrss": 684.40234375}
+{"file": "/home/user/cleverly-tmle/src/cleverly/__init__.py", "n": 300000, "T": 6, "digest": "de58a8f492605e2bd9ed48a4839916b8c578864503fe08fd212bd87ede4ac721", "seconds": 82.78402514699997, "maxrss": 1596.484375}
+[1]+  Done                    PYTHONPATH=$src taskset -c 0 $P sdr_hash.py 100000 6 2>&1 | grep digest
+
+[exited with code 0]

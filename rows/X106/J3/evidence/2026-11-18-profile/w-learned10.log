@@ -1,0 +1,5 @@
+[mem] learn_fold_rules: before 246 peak 1048 after 704 MiB
+[mem] fit_learned_regimen: before 795 peak 1068 after 936 MiB
+[mem] learned_regimen_record: before 943 peak 1349 after 1115 MiB
+elapsed 54.83922178900002
+maxrss MiB 1679.50390625 before 473.71875

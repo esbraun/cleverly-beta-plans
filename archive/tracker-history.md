@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-3 (closed 2026-11-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 47 | Fix-3 Wald intervals in small strata and sparse arms | plan rev 4 final (`rows/Fix-3/plan.md`; reviews `plan-review.md`, `-2`, `-3`, implement and run confirmed). Range-logit Wald for bounded binary means and differences, t at max(nu, 5) for unclustered continuous-outcome targets, two withheld statuses; study `small-sample-wald` with three held-out laws. PR 1 (functions, study modules, declaration, run), PR 2 (default flip, audit, regeneration). Decision E1 (library-wide logit default) with Eric. PR 1 merged (#633, #637) | cloud thread "Fix small-strata Wald intervals" | PR 2 |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 3 | Fix-3 Wald intervals in small strata and sparse arms | `X8-drtmle-small-stratum`, `F3-difference-near-bound`, `F3-skewed-continuous` (roadmap fix 2; `composite-high-arm`, `F4-calibration-draws`, `X8-logit-small-stratum` and `X8-identity-small-stratum` are not scheduled, and `strata-boundary-mean` sits with roadmap fix 1). Each reads a shortfall in a stratum of about 400 rows or an arm with a small mechanism, shared with the R comparator where one ran | one small-sample interval correction, read first-hand (local research thread), with its own registered study over these cells | Fix-2 for the stratified band cells |
+
+- 2026-11-12 20:10: Fix-3 claimed by cloud thread "Fix small-strata Wald intervals"; one joint reading request (Fix-2 and Fix-3) sent to the local research thread; `strata__simultaneous_band` stays with the band thread (Fix-2).
+- 2026-11-12 23:30: Fix-3 plan rev 4 final after three review rounds (study design review included); F41 reserved for intervals for a constant arm cell or an estimate on its bound (Fix-3 plan 8.1).
+
 ### Fix-17 (closed 2026-11-18)
 
 | order | row | status | owner | next step |
