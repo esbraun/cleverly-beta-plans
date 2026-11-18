@@ -615,3 +615,31 @@ Written 2026-11-18 by the implementation thread, after the implementation review
 - **R-2.2f (2.4).** A trial that overflows at a dropped time lets NumPy's error state answer as
   the dense tilt did (an overflow in `exp` and an invalid product), so warnings and a raising
   error state match.
+- **R-2.2g (section 6, phase readings in RSS; R1 runner, PR #688).** The memory model counts
+  array bytes; the runner cells read the resident set's increment. At 16k and 32k the walk's
+  reading missed its registered limit: 8.8% and 7.0% above the prediction (the fit total 9% and
+  7%). That record stands. The cause is the C library allocator: once glibc's dynamic mmap
+  threshold rises, freed block-sized arrays stay in its heap. At 8k, every block kept, the walk
+  read 1.077 times its prediction by default and 0.997 times with
+  `MALLOC_MMAP_THRESHOLD_=131072` (at a 70% wall-time cost, so the engine does not set it); with
+  no block kept it read 0.975 times. Code `5d386f9` sizes the kept blocks so the walk's
+  prediction times `ALLOCATOR_MARGIN = 1.15` fits the budget, so that, on glibc, the walk's and
+  final pass's resident increment stays within an explicit budget in the regimes measured; the
+  guard, the nuisance, initial and band phases, and the process's base RSS carry no margin, and
+  other allocators are untested. Results are unchanged. From R2 on (100k, 300k, 1m: the margin's
+  first out-of-sample tests) the walk and final-pass readings and the fit total are held to the
+  prediction times 1.15; the nuisance and initial readings, R4's array window, `ru_maxrss` at
+  most the available memory and R2's 13 GiB stay as registered. The tracemalloc witnesses keep
+  their limits (1.10, nuisance 1.25), which measure the array bytes the model predicts. A unit
+  witness checks the margin in `resident_count` and fails with it removed.
+- **R-2.2h (R1 cost model).** R1's extrapolation (`seconds = a + b n (blocks rebuilt)`) grows as
+  `n^2 M`, while a rebuilt block costs about `c M`, a constant, and a pass with some block not
+  kept runs `LADDER = 4` trials on every block, which dominates. Decomposed from the passes:
+  rebuild about 100 to 115 ns per (unit, full-grid time), one trial on kept blocks about 140 ns
+  per (unit, walk-grid time), four trials about 360 ns (32k step pass and 8k with no block kept
+  agree), replay negligible. At 100k (9.8 times the 32k cells, about 97% rebuilt) pass 0 takes
+  about 700 to 800 s, a step pass about 0.6 to 0.9 h and the final pass about 1,100 s, so 10 h
+  holds up to about 12 to 14 step passes (16k took 14 one-trial passes, 32k two four-trial
+  passes). At 100k a block is 4 rows, so per-block work weighs more and the cost per cell may
+  rise. R2 runs at `4a8427d` (`5d386f9` plus the margin's unit witness) with its 10 h limit unchanged; a timeout is a failed cell. The runner
+  reports pass 0 and the first step pass as they arrive.

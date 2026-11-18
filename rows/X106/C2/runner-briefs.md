@@ -47,6 +47,13 @@ and report the predicted 100k total; if it exceeds 10 h, stop and report before 
 
 ## R2: 100k (one runner, after R1)
 
+Revised 2026-11-18 after R1 (plan R-2.2g, R-2.2h): run at cleverly-tmle `4a8427d` (worktree
+`cand2`), not `0a312ae`. The walk and final-pass readings and the fit total are held to the
+prediction times 1.15 (`ALLOCATOR_MARGIN`); every other limit is unchanged. Post the pass 0 time
+and the first step pass's time to the C2 thread as they arrive; a first step pass over about
+3,000 s makes a timeout likely past about 10 step passes, which is reported, not acted on.
+R3 (300k) also runs at `4a8427d`, under the same reading rule.
+
 ```sh
 $PY drive.py candidate /tmp/wt/cand 100000 plain 1 36000 accept-100k
 ```
