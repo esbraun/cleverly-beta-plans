@@ -1,0 +1,14 @@
+pairs 7 7 statuses {'completed'} hashes equal True
+walls 1t [639, 638, 646, 643, 635, 636, 635] median 638
+walls 4t [443, 404, 411, 390, 417, 417, 410] median 411
+ratio 1.5475 lower95 1.4902 T 1.5 ratio PASS False
+incremental_rss 1t [9978630144, 9979248640, 9978789888, 9978642432, 9978707968, 9978834944, 9981263872]
+incremental_rss 4t [9844895744, 9894141952, 9866653696, 9875722240, 9874841600, 9829896192, 9877147648]
+4t run 1: pass readings/prediction [1.061, 1.064, 1.064, 1.069] fit total/prediction 1.072
+4t run 2: pass readings/prediction [1.067, 1.071, 1.07, 1.075] fit total/prediction 1.078
+4t run 3: pass readings/prediction [1.063, 1.066, 1.067, 1.072] fit total/prediction 1.075
+4t run 4: pass readings/prediction [1.065, 1.069, 1.069, 1.073] fit total/prediction 1.076
+4t run 5: pass readings/prediction [1.066, 1.069, 1.069, 1.073] fit total/prediction 1.076
+4t run 6: pass readings/prediction [1.061, 1.064, 1.065, 1.068] fit total/prediction 1.071
+4t run 7: pass readings/prediction [1.065, 1.068, 1.067, 1.073] fit total/prediction 1.076
+memory PASS (all readings <= 1.15x) True
