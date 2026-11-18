@@ -86,3 +86,8 @@ one-array construction, production and one-row blocks). The acceptance timings w
 before the bound and are not rerun: on main and on K8 alike, the bound adds one `Zs @ trial`
 product and `ptp` per trial, which is small next to the information K8 builds. The post-merge
 check below runs on main with the bound in place.
+
+Post-merge check, done (11-18): K8 merged as cleverly-tmle #704 (main 966041c1, after Fix-17).
+`CoxHazard("interaction").fit` at 100k, p = 20, on main, in the acceptance environment, gives
+digest `c8d8cc6c3946…`, equal to all 82 acceptance and pilot records of that cell (baseline, K8a
+and K8 alike).
