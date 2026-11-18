@@ -1,0 +1,26 @@
+fit_inner_designs            entry    12.2 peak    97.2 exit    50.3
+fit_reduced                  entry    50.3 peak   148.1 exit   100.7
+solve_submodel               entry   153.4 peak   182.4 exit   180.1
+_solve_reduced_mechanism     entry   149.6 peak   165.7 exit   158.0
+fit_reduced                  entry   159.5 peak   232.1 exit   193.1
+solve_submodel               entry   228.2 peak   257.2 exit   254.9
+solve_submodel               entry   254.9 peak   283.9 exit   281.6
+fit_reduced                  entry   224.4 peak   277.1 exit   241.2
+_solve_reduced_mechanism     entry   241.1 peak   257.3 exit   249.5
+fit_reduced                  entry   241.2 peak   313.8 exit   274.7
+solve_submodel               entry   276.3 peak   305.3 exit   303.0
+solve_submodel               entry   276.3 peak   305.3 exit   303.0
+fit_reduced                  entry   245.7 peak   298.5 exit   262.5
+_solve_reduced_mechanism     entry   241.2 peak   257.4 exit   249.6
+fit_reduced                  entry   241.2 peak   313.8 exit   274.8
+solve_submodel               entry   276.3 peak   305.4 exit   303.0
+solve_submodel               entry   276.3 peak   305.4 exit   303.0
+fit_reduced                  entry   245.8 peak   298.5 exit   262.6
+_solve_reduced_mechanism     entry   241.2 peak   257.4 exit   249.6
+fit_reduced                  entry   241.2 peak   313.8 exit   274.8
+solve_submodel               entry   276.3 peak   305.4 exit   303.0
+solve_submodel               entry   276.3 peak   305.4 exit   303.0
+fit_reduced                  entry   245.8 peak   298.5 exit   262.6
+_close_at_frozen_reductions  entry   226.0 peak   261.1 exit   241.2
+end 112.77604007720947
+digest ff86a60dae9ead9a 0.11821646336003044
