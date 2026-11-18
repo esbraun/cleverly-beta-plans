@@ -473,6 +473,10 @@ Profile-first, because the assessment measured none of these at scale.
 - K3 DR-TMLE: reduce fold-slab copies, reuse state-independent arrays, expose pair fits and
   correction rounds; foldwise independence kept. Waits on X54 PR A (DR-TMLE one-class
   leave-two-out) (M8).
+  Note (2026-11-18, after K3's design review): time is learner-bound and the slab state is
+  necessary; the bitwise copy cuts moved the traced peak 1.09x and RSS 1.03x at 300k, 10 folds, so
+  K3 is withdrawn as below practical threshold and ships no code (`rows/X106/K3/comparison-plan.md`
+  rev 1.1). Pair fits and rounds were already exposed by part I and the reduction record.
 - K4 `AdaptiveIPTW`: cache terms invariant across updates.
 - K5 `EPMethod`: reuse nuisance predictions across sieve sizes; cache common basis prefixes.
   Coordinates with P1 (M8).
