@@ -1,0 +1,92 @@
+elapsed 17.668954176 
+         10449937 function calls (10439013 primitive calls) in 17.649 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1947 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   17.669   17.669 /home/user/cleverly-tmle/src/cleverly/_warnings.py:348(wrapper)
+        1    0.000    0.000   17.669   17.669 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1731(fit)
+        1    0.001    0.001   17.575   17.575 /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:3216(_fit_single)
+        1    0.005    0.005   17.397   17.397 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:2728(_nuisances)
+        6    0.000    0.000   16.526    2.754 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4549(build_path)
+       36    0.002    0.000   16.526    0.459 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4796(_forward_path)
+      110    0.001    0.000   16.524    0.150 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4838(_candidate)
+        1    0.004    0.004   14.023   14.023 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4945(cross_validate)
+      110    3.094    0.028   12.812    0.116 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4850(_fluctuate)
+      110    0.053    0.000    4.248    0.039 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4421(target)
+       66    0.107    0.002    4.039    0.061 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1103(cross_fit_companion)
+       65    0.002    0.000    3.885    0.060 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1008(cross_fit_predictions)
+       66    0.002    0.000    3.867    0.059 /home/user/cleverly-tmle/src/cleverly/utils/parallel.py:32(map_parallel)
+      198    0.002    0.000    3.864    0.020 /home/user/cleverly-tmle/src/cleverly/_warnings.py:189(run_recorded)
+      198    0.073    0.000    3.858    0.019 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1263(run_fold)
+      110    0.001    0.000    3.711    0.034 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4301(propensity)
+  9140224    3.711    0.000    3.711    0.000 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:230(column_for)
+       66    0.000    0.000    3.607    0.055 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4313(_fit_propensity)
+       66    0.020    0.000    3.606    0.055 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4316(_fit_propensity_with)
+      198    0.001    0.000    3.306    0.017 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1195(fit)
+      198    0.193    0.001    3.302    0.017 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1376(fit_on_rows)
+      111    0.001    0.000    3.283    0.030 /home/user/cleverly-tmle/src/cleverly/estimators/targeting.py:585(solve_submodel)
+      111    0.198    0.002    3.281    0.030 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:547(solve_fluctuation)
+      198    0.005    0.000    3.091    0.016 /home/user/cleverly-tmle/src/cleverly/learners/_fitting.py:221(fit_learner)
+      180    0.004    0.000    2.486    0.014 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/base.py:1381(wrapper)
+      180    0.012    0.000    2.403    0.013 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1332(fit)
+      180    0.081    0.000    1.762    0.010 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:219(_logistic_regression_path)
+      180    0.009    0.000    1.435    0.008 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_minimize.py:54(minimize)
+      180    0.014    0.000    1.419    0.008 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_lbfgsb_py.py:272(_minimize_lbfgsb)
+      879    0.002    0.000    1.312    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:360(_update_fun)
+      699    0.005    0.000    1.311    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:541(__call__)
+     1398    0.011    0.000    1.310    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:71(_compute_if_needed)
+      699    0.001    0.000    1.303    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:78(__call__)
+      699    0.112    0.000    1.291    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291(loss_gradient)
+      699    0.004    0.000    1.096    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:409(fun_and_grad)
+      111    0.376    0.003    1.027    0.009 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:1379(_newton_logistic)
+    10995    0.932    0.000    0.932    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      699    0.881    0.001    0.882    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+      221    0.230    0.001    0.815    0.004 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:1349(apply_logistic)
+      245    0.001    0.000    0.781    0.003 /home/user/cleverly-tmle/src/cleverly/fluctuation/submodel.py:1570(restrict)
+      245    0.005    0.000    0.780    0.003 /home/user/cleverly-tmle/src/cleverly/fluctuation/submodel.py:272(map_arms)
+      735    0.768    0.001    0.768    0.001 /home/user/cleverly-tmle/src/cleverly/fluctuation/submodel.py:1579(<lambda>)
+      333    0.305    0.001    0.755    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:123(score_columns)
+      135    0.071    0.001    0.715    0.005 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4478(influence)
+      110    0.001    0.000    0.687    0.006 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4471(penalty)
+
+
+         10449937 function calls (10439013 primitive calls) in 17.649 seconds
+
+   Ordered by: internal time
+   List reduced from 1947 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  9140224    3.711    0.000    3.711    0.000 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:230(column_for)
+      110    3.094    0.028   12.812    0.116 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4850(_fluctuate)
+    10995    0.932    0.000    0.932    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      699    0.881    0.001    0.882    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+      735    0.768    0.001    0.768    0.001 /home/user/cleverly-tmle/src/cleverly/fluctuation/submodel.py:1579(<lambda>)
+      111    0.431    0.004    0.602    0.005 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:147(score_scale)
+      111    0.376    0.003    1.027    0.009 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:1379(_newton_logistic)
+     1323    0.375    0.000    0.461    0.000 /home/user/cleverly-tmle/src/cleverly/utils/bounds.py:77(expit)
+     4344    0.374    0.000    0.374    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+      732    0.365    0.000    0.365    0.000 {built-in method numpy._core._multiarray_umath._unique_hash}
+      999    0.322    0.000    0.326    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+      333    0.305    0.001    0.755    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:123(score_columns)
+      330    0.251    0.001    0.284    0.001 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:165(quasi_loglik)
+      774    0.231    0.000    0.324    0.000 /home/user/cleverly-tmle/src/cleverly/utils/bounds.py:83(logit)
+      111    0.230    0.002    0.231    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:109(absolute_score_weights)
+      221    0.230    0.001    0.815    0.004 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:1349(apply_logistic)
+      111    0.219    0.002    0.481    0.004 /home/user/cleverly-tmle/src/cleverly/fluctuation/submodel.py:399(mean_submodel)
+     9940    0.213    0.000    0.217    0.000 {built-in method numpy.array}
+      111    0.198    0.002    3.281    0.030 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:547(solve_fluctuation)
+      198    0.193    0.001    3.302    0.017 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1376(fit_on_rows)
+      135    0.188    0.001    0.210    0.002 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:4458(loss)
+      699    0.136    0.000    0.162    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:186(weight_intercept_raw)
+       90    0.113    0.001    0.146    0.002 /home/user/cleverly-tmle/src/cleverly/learners/glm.py:272(score_and_information)
+      699    0.112    0.000    1.291    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291(loss_gradient)
+       66    0.107    0.002    4.039    0.061 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1103(cross_fit_companion)
+      234    0.106    0.000    0.111    0.000 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1341(_design_rows)
+      735    0.106    0.000    0.106    0.000 /home/user/cleverly-tmle/src/cleverly/estimators/ctmle.py:5651(<lambda>)
+       52    0.103    0.002    0.103    0.002 {built-in method builtins.compile}
+      180    0.081    0.000    1.762    0.010 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:219(_logistic_regression_path)
+      659    0.078    0.000    0.080    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:170(ones)
+
+

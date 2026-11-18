@@ -1,0 +1,6 @@
+{"event": "stage_start", "stage": "import", "rss": 18354176, "t": 1472.941759949}
+{"event": "stage_end", "stage": "import", "rss": 252145664, "t": 1474.377551336}
+{"event": "identity", "imported": "/tmp/claude-0/wtk2/base/src/cleverly/__init__.py", "head": "70ccd44535a8fcb4c4d223e72d27fdf703c2096d", "arm_root": "/tmp/claude-0/wtk2/base", "sentinels": {"K2a": "d25ce5f8fc1589692142542af41164ed73890d84b90902a64541ad7660a4ab83", "K2b": false}, "numpy": "2.5.4"}
+{"event": "stage_start", "stage": "fit", "rss": 267370496, "t": 1474.408415732}
+{"event": "stage_end", "stage": "fit", "seconds": 149.484860691, "rss": 1487863808, "tracemalloc_peak": null, "t": 1623.893423857}
+{"event": "result", "digest": "161da34a7917915bd5127398d8a3b88d82f90d400113c6b1948b382d6d929442", "has_selection": true, "selection": {"selected": 3, "final": 44, "stopped_at": null, "counts": {"candidates": null, "mechanism_fits": null, "target_solves": null}, "treatment_risk_selected": 68337.91892121662}, "psi": {"ate": 0.11823541097016199}}
