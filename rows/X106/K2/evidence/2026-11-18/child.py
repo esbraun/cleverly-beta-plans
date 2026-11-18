@@ -84,9 +84,12 @@ frame["A"] = t
 frame["Y"] = y.astype(float)
 fit_kw = {}
 if "weights_missing" in opts:
+    # Selector strategies refuse cross-fitted missing outcomes (roadmap X51), so this cell
+    # fits in sample (cross_fit=False below) with an observation indicator.
     frame["wt"] = rng.uniform(0.5, 2.0, n)
-    frame.loc[rng.random(n) < 0.1, "Y"] = np.nan
-    fit_kw["weights"] = "wt"
+    frame["obs"] = (rng.random(n) >= 0.1).astype(int)
+    frame.loc[frame["obs"] == 0, "Y"] = np.nan
+    fit_kw.update(weights="wt", delta="obs")
 kw = dict(outcome_learner=GLM(family="binomial"), treatment_learner=LogisticRegression(max_iter=1000),
           n_folds=3, random_state=20261114)
 estimands = ("ate",)
@@ -114,6 +117,8 @@ if "patience" in opts:
     kw["patience"] = 1
 if "nopenalty" in opts:
     kw["penalty"] = False
+if "weights_missing" in opts:
+    kw["cross_fit"] = False
 engine = CTMLE(estimands=estimands, **kw)
 with warnings.catch_warnings():
     warnings.simplefilter("ignore")
@@ -142,7 +147,8 @@ for single in singles:
         psi[name] = float(est.psi)
     selection = selection or (single.extra or {}).get("ctmle")
 sel = {}
-K2B = ("candidates", "mechanism_fits", "target_solves")
+K2B = ("candidate_fits", "mechanism_fits", "target_solves")
+selector_case = strategy not in ("derivative", "oat", "oat_per_arm")
 for single in singles:
     record = (single.extra or {}).get("ctmle")
     if record is not None and dataclasses.is_dataclass(record):
@@ -153,6 +159,9 @@ for single in singles:
             h.update(f.name.encode())
             feed(h, value.assignment if f.name == "folds" else value)
     nuisance = getattr(single, "nuisance", None)
+    if selector_case:
+        assert record is not None and hasattr(record, "path"), "selector record missing"
+        assert nuisance is not None and nuisance.targeting_outcome is not None, "nuisance missing"
     if nuisance is not None:
         feed(h, np.asarray(nuisance.propensity.values))
         target = getattr(nuisance, "targeting_outcome", None)
@@ -160,9 +169,6 @@ for single in singles:
             feed(h, np.asarray(target.observed))
             for level in sorted(target.arms):
                 feed(h, np.asarray(target.arms[level]))
-if strategy not in ("derivative", "oat", "oat_per_arm"):
-    assert selection is not None and hasattr(selection, "path"), "selector record missing"
-    assert all(getattr(single, "nuisance", None) is not None for single in singles), "nuisance missing"
 if selection is not None and hasattr(selection, "path"):
     sel = {f: getattr(selection, f) for f in ("selected", "final", "stopped_at")}
     sel["counts"] = {f: getattr(selection, f, None) for f in K2B}
