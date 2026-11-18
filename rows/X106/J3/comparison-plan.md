@@ -310,7 +310,8 @@ subprocess), `stats.py` (paired summaries).
   worktree>/src`; each record writes `cleverly.__file__` and the worktree's HEAD; a run importing
   outside its worktree exits 3 (refused). Sentinels, recorded for both arms in `sentinels.json`
   with each worktree's HEAD before the pilot: J3a the code hash of `fit_coefficients` and `_bin`,
-  J3b of `plotting/_weights.weights`, J3d of `learned_regimen_record`. A run counts only if the two
+  J3b the sha256 of the sources of `plotting/_weights.py` and `longitudinal/weights.py` (the
+  `weights` function's own code does not change), J3d of `learned_regimen_record`. A run counts only if the two
   arms' hashes differ, its hash equals its arm's and its HEAD equals its arm's declared commit.
 - **Stages.** Flushed JSON start and end markers: `import`, then `fit` (J3a, J3d) or `cold` and
   `construct` (J3b); the end marker carries the stage's seconds, `ru_maxrss` and, in trace runs,
