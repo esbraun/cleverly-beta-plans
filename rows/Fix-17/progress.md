@@ -48,3 +48,4 @@ Next steps (plan not yet written):
 
 Code so far: the one-line `np.isfinite(value)` guard on cleverly-tmle branch
 `claude/project-thread-hpktcg` (not a complete fix).
+- 2026-11-18: resumed. Plan rev 1, Opus review REVISE (stop rule wrong on heavy-tailed regular data); rev 2 adopted all ten findings; implemented; implementation review FIX (no blockers), three majors fixed (spread bound, docstring, K8 overlap), rev 2.1. Impact measured (`impact.md`): gated rows neutral, positivity_4k reported cell changes; X6 restarts its regeneration after Fix-17 merges. cleverly-tmle PR #699 (CI).
