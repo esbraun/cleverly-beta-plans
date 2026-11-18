@@ -11,7 +11,7 @@ switched default interval and stable clever covariate (X6 plan 5.2): same declar
 cells, seeds and sizes (7,600 primary replicates of `both_cf_1k`, 3,200 calibration, 4,800 per
 robustness cell, plus the reported cells including three at n = 4,000).
 
-- Repo: esbraun/cleverly-tmle, branch `claude/x6-part-a`, commit `4736c5a3`.
+- Repo: esbraun/cleverly-tmle, branch `claude/x6-part-a`, commit `01c425bd`.
 - Budget: about 100 CPU-hours (the last run took 10 h 57 min on 9 jobs). Stop and report past
   30 hours of wall time.
 - **Jobs: at most 8.** The n = 4,000 cells predict about 3.1 GB per fit under the memory guard,
@@ -25,12 +25,12 @@ robustness cell, plus the reported cells including three at n = 4,000).
 cd <the cleverly-tmle checkout used for studies>
 git fetch origin claude/x6-part-a
 git checkout -B x6-part-a origin/claude/x6-part-a
-test "$(git rev-parse --short=8 HEAD)" = 4736c5a3
+test "$(git rev-parse --short=8 HEAD)" = 01c425bd
 git status -s   # must be empty
 git branch --set-upstream-to=origin/claude/x6-part-a
 ```
 
-If the branch has moved past 4736c5a3, stop and report. Build or refresh `.venv` so it imports
+If the branch has moved past 01c425bd, stop and report. Build or refresh `.venv` so it imports
 `cleverly` from this tree (`uv pip install -e ".[dev,docs]"`). The declared run refuses a dirty
 tree, a `HEAD` that differs from its upstream, or a `cleverly` imported from elsewhere. The
 2-replicate smoke was run on this commit in the cloud; it ends with "independent performance
@@ -52,7 +52,7 @@ Pass no other flag. After any stop, relaunch with a **new empty** `--output` (`/
 1. The run copies its record into `tests/canonical/continuous_survival/` whenever the driver
    wrote a manifest, even when a gated verdict fails.
 2. Commit exactly the changed and new files under `tests/canonical/continuous_survival/`
-   ("Regenerate continuous-time-survival at 4736c5a3", with the session's trailer lines) and push
+   ("Regenerate continuous-time-survival at 01c425bd", with the session's trailer lines) and push
    to `claude/x6-part-a` (`git fetch` and `git rebase origin/claude/x6-part-a` first if the branch
    moved; only record files differ, so it rebases cleanly, otherwise stop and report). Do this
    whether the verdicts pass or fail.
