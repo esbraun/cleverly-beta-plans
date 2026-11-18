@@ -50,6 +50,15 @@ Section 7 replays (in-thread):
   relative on six keys, largest 1.6e-9 (key 176). Key 176 with one block (--one-block, grid on
   and off) is bitwise equal to the baseline, so the difference is the block size's BLAS
   summation order (R-2.2c). Within 1e-8: PASS.
+Section 7 full replay (runner R6, evidence/2026-11-18/r6/, candidate 0a312ae):
+  Risks, 50 keys: every hash equal. Restricted means: baseline instrumented over all 14,780
+  keys, candidate on 340 (replicates 0-199 plus every key with a margin below 1e-9). Every
+  status, step, halving, convergence flag, frozen and bounded share equal; no discrete outcome
+  moved. Against R-2.2c's 1e-8: every key with margin >= 1e-9 is within (largest key 176,
+  1.6e-9). One near-threshold key exceeds it: key 10961 at 3.0e-8, counted under M1 (b). At
+  0a312ae with one block it replays bitwise equal to the baseline, and with the default blocks it
+  reproduces the runner's numbers (r6-followup/), so like key 176 the difference is the block
+  size's summation order. (The R6 brief still quoted 1e-12; R-2.2c sets 1e-8.) PASS.
 Semantics: fast-suite witnesses tests/unit/test_continuous_survival_blocks.py (about 48 tests:
   bitwise against a verbatim dense reference, schedule/budget/block-size invariance, ladder
   against the dense loop, grid and overflow witnesses with mutation controls, determinism probe,
