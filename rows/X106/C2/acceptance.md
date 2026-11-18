@@ -59,6 +59,12 @@ Section 7 full replay (runner R6, evidence/2026-11-18/r6/, candidate 0a312ae):
   0a312ae with one block it replays bitwise equal to the baseline, and with the default blocks it
   reproduces the runner's numbers (r6-followup/), so like key 176 the difference is the block
   size's summation order. (The R6 brief still quoted 1e-12; R-2.2c sets 1e-8.) PASS.
+C2b on/off ratio (runner R5, rows in evidence/2026-11-18/results.jsonl, analyse_c2b.py,
+  size_c2b.py; results.jsonl now also holds the runner rows, and SHA256SUMS lists its current hash):
+  8k pilot ratio 1.27, sized above 30 pairs: REVISE at 8k, limit unchanged. 32k pilot 1.364
+  sized to 8 pairs; acceptance ratio 1.399, lower 95% bound 1.359 against 1.25, all 16 outputs
+  hash-equal and completed: PASS at 32k. (A worker restart interrupted the 32k pilot at 5 of 10
+  runs; the other 5 ran from the log.)
 Semantics: fast-suite witnesses tests/unit/test_continuous_survival_blocks.py (about 48 tests:
   bitwise against a verbatim dense reference, schedule/budget/block-size invariance, ladder
   against the dense loop, grid and overflow witnesses with mutation controls, determinism probe,
