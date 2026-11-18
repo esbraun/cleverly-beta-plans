@@ -10,6 +10,8 @@ One dated entry per step, newest last.
 - 2026-11-14: PR A bootstrap check: no registered study moves (1e5 instrumented bootstrap GLM fits in the long-horizon studies, zero took the separation branch; rows match to 3e-16). PR A main merge 903edafa. PR B declared at 03e75140 (design confirmation: run); runner brief runner-brief-b.md; runner requested. PR C study written uncommitted (commit blocked by permission check, Eric's OK asked); plan rev 3.2 for part (e).
 - 2026-11-14 13:07: S-i rerun (rev 3.3, start 6c94eeab, artifacts 8169c609): all 72 property rows pass; both primary rows red only on the declared X54-supplement-width SE-ratio leg (1.171, 1.261), coverage 0.947/0.927. Registration in progress. PR E design review: fix then run (pilot too small; 400-draw pilot for the local queue being prepared). PR A main merge 767d513d (Fix-15 interplay fix), CI running.
 
+- 2026-11-18: PR D post-pilot redeclaration `c141ba8f` (see `postpilot-d.md`): S-a R 6,000 for the point families and 4,000 for in-sample LTMLE, shortfalls tmle_in_sample, tmle_fold_evaluated, drtmle_known (anchor-driven, declared route: defect suspect at the anchor, floor kept); S-b R 4,000; 65 + 2 predicted reds owned by X54-cluster-floor; projected 42.9 and 13.3 CPU-h. Next: design-review confirmation, main merge, runner brief.
+
 ## State at pause (2026-11-15 00:50Z, usage limit)
 
 Merged: PR A (#658), PR B (#670), PR C (#680), main fix #690 (few-cluster-fold-variance exempt).
