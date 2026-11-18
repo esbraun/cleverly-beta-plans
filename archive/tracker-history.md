@@ -468,6 +468,9 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 | ---: | --- | --- | --- | --- |
 | 1e | Fix-17 Cox hazard fit on separated data | `CoxHazard` step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with unbounded coefficients instead of a reported fit (row 74) | a bounded or refused separated fit, with a nonzero witness | X106 K8 |
 
+- 2026-11-15 00:5x: Fix-17 opened and claimed by cloud thread "Fix Cox fit on separated data" (hpktcg), coordinator 00:41Z: `CoxHazard` step-halving accepts a +inf trial log-likelihood on separated data (found by X106 K4/K7/K8). A confirmed defect, ranked with the fix rows.
+- 2026-11-18: Fix-17 closed: cleverly-tmle #699 merged (main cdfcc610), two Opus medium reviews; gated study rows result-neutral, the continuous-time-survival reported cell positivity_4k changes (15 of 192,000 Cox fits) and regenerates in X6 PR A; row files archived at plans 6a1aa4f.
+
 ### X70 (closed 2026-11-15)
 
 | order | row | status | owner | next step |
