@@ -55,8 +55,10 @@ Semantics: every timed and untimed pair bitwise identical. Digest: beta, debiasi
   Study impact: none (bitwise). ep-cate, ep-crr, ep-assessment, learned-rule-ep and the unrun
   learned-rule-ep-declared evaluate this path; none regenerates.
 Library/native decision: NumPy only, no dependency.
-Verdict per component: acceptance review K5a REVISE, K5b REVISE (evidence and packet only);
-  every finding fixed in this packet, rev 2.3 and 113562a, with no code change.
+Verdict per component: K5a READY, K5b READY. The acceptance review gave REVISE on evidence only
+  and named its condition for READY: 7 counted peak-RSS pairs each for `fixed` and `bspline` at
+  100k and a packet edit (M1). N3m and N4m pass, and every other finding is fixed in this
+  packet, rev 2.3 and 113562a, with no code change.
 Rollback / follow-up owner: two private helpers and their call sites; revert the K5 commits.
   Post-merge check: rerun A1/A2 (default2, 100k, 3 pairs) on main.
 ```
