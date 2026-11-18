@@ -1,0 +1,9 @@
+SKIPPED [1] tests/unit/test_mtp_density_tails_study_design.py:479: the pilots have not run; the declaration commit runs them first
+SKIPPED [1] tests/unit/test_mtp_density_tails_study_design.py:507: the pilots have not run; the declaration commit runs them first
+SKIPPED [1] tests/unit/test_mtp_density_tails_study_design.py:523: the pilots have not run; the declaration commit runs them first
+SKIPPED [1] tests/unit/test_mtp_density_tails_study_design.py:548: the pilots have not run; the declaration commit runs them first
+SKIPPED [1] tests/unit/test_mtp_density_tails_study_design.py:562: the pilots have not run; the declaration commit runs them first
+30 passed, 5 skipped in 39.28s
+rules.log:81 passed in 131.67s (0:02:11)
+rules.log:630 passed in 58.23s
+rules3.log:10 passed, 10566 deselected in 42.56s

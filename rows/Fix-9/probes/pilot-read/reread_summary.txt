@@ -1,0 +1,104 @@
+                                          n  ratio_err_med  ratio_err_mean  ic_gap_med  ic_gap_max  coverage
+label                    seeds rule                                                                         
+calibration_classifier_G fresh current   60         0.0351          0.0400      0.0506      0.1872      0.95
+                               support   60         0.0347          0.0374      0.0513      0.1174      0.95
+                         pilot support  100         0.0325          0.0358      0.0466      0.1140      0.97
+classifier_C_n2000       fresh current   10         0.4614          0.5044      0.3394      0.5589      0.80
+                               support   10         0.5192          0.7150      0.3078      0.5820      0.80
+                         pilot current   20         0.3417          0.4815      0.3340      3.6589      1.00
+                               support   20         0.6643          6.8931      0.4587      8.7946      1.00
+classifier_G_n2000       fresh current   10         0.0410          0.0503      0.0485      0.0733      1.00
+                               support   10         0.0336          0.0326      0.0447      0.0735      1.00
+                         pilot current   20         0.0472          0.0514      0.0537      0.1213      1.00
+                               support   20         0.0345          0.0389      0.0476      0.1023      1.00
+classifier_Gcap_n2000    fresh current   20         0.0706          0.0708      0.0749      0.0996      0.90
+                               support   20         0.0711          0.0712      0.0753      0.0998      0.90
+                         pilot current   20         0.0688          0.0705      0.0737      0.0978      0.95
+                               support   20         0.0687          0.0701      0.0739      0.0973      0.95
+classifier_S_n2000       fresh current   10         0.1205          0.1280      0.1297      0.1587      0.90
+                               support   10         0.1234          0.1309      0.1308      0.1556      0.90
+                         pilot current   20         0.1231          0.1291      0.1199      0.2034      1.00
+                               support   20         0.1326          0.1511      0.1265      0.2099      1.00
+calibration_classifier_G fresh: paired n=60; ratio error support/current median ratio 1.013; support worse by >10% on 7, better by >10% on 6; IC gap median 0.0513 vs 0.0506
+classifier_C_n2000 fresh: paired n=10; ratio error support/current median ratio 1.018; support worse by >10% on 4, better by >10% on 2; IC gap median 0.3078 vs 0.3394
+classifier_C_n2000 pilot: paired n=20; ratio error support/current median ratio 1.024; support worse by >10% on 9, better by >10% on 4; IC gap median 0.4587 vs 0.3340
+classifier_G_n2000 fresh: paired n=10; ratio error support/current median ratio 0.943; support worse by >10% on 1, better by >10% on 4; IC gap median 0.0447 vs 0.0485
+classifier_G_n2000 pilot: paired n=20; ratio error support/current median ratio 0.982; support worse by >10% on 0, better by >10% on 5; IC gap median 0.0476 vs 0.0537
+classifier_Gcap_n2000 fresh: paired n=20; ratio error support/current median ratio 1.008; support worse by >10% on 0, better by >10% on 0; IC gap median 0.0753 vs 0.0749
+classifier_Gcap_n2000 pilot: paired n=20; ratio error support/current median ratio 0.998; support worse by >10% on 0, better by >10% on 0; IC gap median 0.0739 vs 0.0737
+classifier_S_n2000 fresh: paired n=10; ratio error support/current median ratio 1.002; support worse by >10% on 1, better by >10% on 0; IC gap median 0.1308 vs 0.1297
+classifier_S_n2000 pilot: paired n=20; ratio error support/current median ratio 1.029; support worse by >10% on 5, better by >10% on 0; IC gap median 0.1265 vs 0.1199
+
+== pilot recorded (current rule) readings
+classifier_G_n2000 {'with_steps': 0.059, 'without_steps': 0.0321}
+classifier_C_n2000 {'with_steps': 0.4146, 'without_steps': 0.6507}
+classifier_S_n2000 {'with_steps': 0.1172, 'without_steps': 0.1214}
+classifier_T_n2000 {'with_steps': 0.0565, 'without_steps': 0.0869}
+classifier_Gcap_n2000 {'with_steps': 0.069, 'without_steps': 0.1521}
+classifier_Bp2_n2000 {'with_steps': 0.0473, 'without_steps': 0.0737}
+calibration_classifier_G all 400: cov 0.96 ratio err med 0.0347 | first 100: cov 0.97 ratio err med 0.0339
+calibration_classifier_T all 400: cov 0.945 ratio err med 0.0553 | first 100: cov 0.93 ratio err med 0.0578
+
+== longitudinal arms, fresh seeds
+                                                                 R  bias/SD  SEratio  SEratio_se    cov    zsd
+arm                estimand                                                                                   
+classifier         ate_regimen[scale at 2 vs natural]         60.0    0.138    1.098       0.092  0.983  0.924
+                   ate_regimen[up then history vs natural]    60.0    0.006    1.027       0.092  0.967  0.999
+                   ate_regimen[up vs natural]                 60.0    0.012    1.075       0.092  0.983  0.941
+                   ey_regimen[natural]                        60.0    0.005    0.953       0.092  0.933  1.050
+                   ey_regimen[scale at 2]                     60.0    0.097    1.195       0.092  1.000  0.835
+                   ey_regimen[up then history]                60.0    0.009    1.140       0.092  0.967  0.887
+                   ey_regimen[up]                             60.0    0.014    1.218       0.092  1.000  0.826
+classifier_current ate_regimen[scale at 2 vs natural]         60.0    0.135    1.094       0.092  0.983  0.927
+                   ate_regimen[up then history vs natural]    60.0   -0.008    1.017       0.092  0.983  1.008
+                   ate_regimen[up vs natural]                 60.0    0.032    1.101       0.092  0.983  0.918
+                   ey_regimen[natural]                        60.0    0.005    0.953       0.092  0.933  1.050
+                   ey_regimen[scale at 2]                     60.0    0.095    1.197       0.092  1.000  0.834
+                   ey_regimen[up then history]                60.0   -0.001    1.114       0.092  0.967  0.906
+                   ey_regimen[up]                             60.0    0.027    1.204       0.092  1.000  0.836
+classifier_nosteps ate_regimen[scale at 2 vs natural]        140.0    0.330    0.934       0.060  0.914  1.075
+                   ate_regimen[up then history vs natural]   140.0    0.014    0.864       0.060  0.907  1.160
+                   ate_regimen[up vs natural]                140.0   -0.045    0.935       0.060  0.957  1.065
+                   ey_regimen[natural]                       140.0    0.063    0.997       0.060  0.950  1.003
+                   ey_regimen[scale at 2]                    140.0    0.259    1.066       0.060  0.964  0.942
+                   ey_regimen[up then history]               140.0    0.060    0.984       0.060  0.957  1.016
+                   ey_regimen[up]                            140.0    0.020    1.047       0.060  0.957  0.953
+density            ate_regimen[scale at 2 vs natural]       1200.0   -0.018    0.993       0.020  0.945  1.017
+                   ate_regimen[up then history vs natural]  1200.0   -0.033    0.974       0.020  0.942  1.038
+                   ate_regimen[up vs natural]               1200.0   -0.022    0.974       0.020  0.942  1.036
+                   ey_regimen[natural]                      1200.0   -0.016    0.988       0.020  0.948  1.012
+                   ey_regimen[scale at 2]                   1200.0   -0.024    0.973       0.020  0.946  1.033
+                   ey_regimen[up then history]              1200.0   -0.032    0.976       0.020  0.944  1.027
+                   ey_regimen[up]                           1200.0   -0.026    0.975       0.020  0.950  1.028
+
+== on the 60 draws every arm has
+                                                                R  bias/SD  SEratio  SEratio_se    cov    zsd
+arm                estimand                                                                                  
+classifier         ate_regimen[scale at 2 vs natural]        60.0    0.138    1.098       0.092  0.983  0.924
+                   ate_regimen[up then history vs natural]   60.0    0.006    1.027       0.092  0.967  0.999
+                   ate_regimen[up vs natural]                60.0    0.012    1.075       0.092  0.983  0.941
+                   ey_regimen[natural]                       60.0    0.005    0.953       0.092  0.933  1.050
+                   ey_regimen[scale at 2]                    60.0    0.097    1.195       0.092  1.000  0.835
+                   ey_regimen[up then history]               60.0    0.009    1.140       0.092  0.967  0.887
+                   ey_regimen[up]                            60.0    0.014    1.218       0.092  1.000  0.826
+classifier_current ate_regimen[scale at 2 vs natural]        60.0    0.135    1.094       0.092  0.983  0.927
+                   ate_regimen[up then history vs natural]   60.0   -0.008    1.017       0.092  0.983  1.008
+                   ate_regimen[up vs natural]                60.0    0.032    1.101       0.092  0.983  0.918
+                   ey_regimen[natural]                       60.0    0.005    0.953       0.092  0.933  1.050
+                   ey_regimen[scale at 2]                    60.0    0.095    1.197       0.092  1.000  0.834
+                   ey_regimen[up then history]               60.0   -0.001    1.114       0.092  0.967  0.906
+                   ey_regimen[up]                            60.0    0.027    1.204       0.092  1.000  0.836
+classifier_nosteps ate_regimen[scale at 2 vs natural]        60.0    0.258    0.964       0.092  0.933  1.059
+                   ate_regimen[up then history vs natural]   60.0    0.088    0.956       0.092  0.950  1.058
+                   ate_regimen[up vs natural]                60.0    0.027    1.043       0.092  1.000  0.966
+                   ey_regimen[natural]                       60.0    0.005    0.953       0.092  0.933  1.050
+                   ey_regimen[scale at 2]                    60.0    0.165    1.098       0.092  0.967  0.915
+                   ey_regimen[up then history]               60.0    0.062    1.144       0.092  0.967  0.880
+                   ey_regimen[up]                            60.0    0.024    1.236       0.092  1.000  0.810
+density            ate_regimen[scale at 2 vs natural]       180.0    0.064    0.968       0.053  0.939  1.047
+                   ate_regimen[up then history vs natural]  180.0   -0.018    0.978       0.053  0.950  1.034
+                   ate_regimen[up vs natural]               180.0    0.029    0.936       0.053  0.933  1.075
+                   ey_regimen[natural]                      180.0    0.007    0.937       0.053  0.933  1.068
+                   ey_regimen[scale at 2]                   180.0    0.048    0.973       0.053  0.956  1.018
+                   ey_regimen[up then history]              180.0   -0.005    0.988       0.053  0.967  1.017
+                   ey_regimen[up]                           180.0    0.025    0.978       0.053  0.972  1.026
