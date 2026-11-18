@@ -628,10 +628,10 @@ studies' old checkpoints in `~/fix3-refit-cache` were written before the hook.
 cd ~/cleverly-tmle
 git status -s                             # must be empty
 git fetch origin claude/fix3-pr3 fix3-refit-audit
-git merge-base --is-ancestor 2aa594a1526161ac74d8384811c8d2f4739b0146 origin/claude/fix3-pr3 && echo on-branch   # must print on-branch
+git merge-base --is-ancestor 2070185c0fec5a5768629555e2944bd88675951d origin/claude/fix3-pr3 && echo on-branch   # must print on-branch
 git checkout fix3-refit-audit && git merge --ff-only origin/fix3-refit-audit   # step 7's pushed results
-git merge --no-edit 2aa594a1526161ac74d8384811c8d2f4739b0146   # brings in the hook; it touches no file step 7 writes
-git merge-base --is-ancestor 2aa594a1526161ac74d8384811c8d2f4739b0146 HEAD && echo merged-ok        # must print merged-ok
+git merge --no-edit 2070185c0fec5a5768629555e2944bd88675951d   # the hook, plus the screen's recorder gate (see below)
+git merge-base --is-ancestor 2070185c0fec5a5768629555e2944bd88675951d HEAD && echo merged-ok        # must print merged-ok
 git push origin fix3-refit-audit          # never force
 git status -s                             # must be empty
 git rev-parse HEAD @{u}                   # the two must be equal
@@ -641,8 +641,16 @@ test ! -e $CACHE8 && mkdir -p $CACHE8 && echo fresh   # must print fresh
 S8="ovb-limit-coverage omitted-variable-bound-se marginal-bound-limit-coverage omitted-variable-bound-plugin-se"
 ```
 
-Run this only after step 7's results are committed and pushed to `fix3-refit-audit`. If the
-merge of `2aa594a1` reports a conflict, a check above prints nothing, or the push is refused:
+Run this only after step 7's results are committed and pushed to `fix3-refit-audit`.
+
+`2070185c` (revised 2026-11-18, after the audit review) also gates the screen: it reads these four
+studies' refit records only when the new recorder wrote them (`capture.json` records
+`"recorder": 2`), so until 8a and 8b land they read `refits` with `recorder:scope+refits`. It
+also changes the screen file. If the merge conflicts in `tests/canonical/asymmetric-audit-screen.csv`
+and nowhere else, keep the run branch's file (`git checkout --ours
+tests/canonical/asymmetric-audit-screen.csv && git add tests/canonical/asymmetric-audit-screen.csv
+&& git commit --no-edit`); 8b recomputes the rows the merge would have changed. If the
+merge of `2070185c` conflicts anywhere else, a check above prints nothing, or the push is refused:
 STOP and report (run `git merge --abort` first after a conflict).
 
 **8a: scope (projected 0.1 CPU-hours, about 64 keys).**
@@ -666,7 +674,8 @@ The implementer's smoke expects these scales:
 
 Every replay must be `ok`. STOP and report if the exit code is not 0, or if any study's
 scales are still all `own`. Also STOP and report if any record reads `mismatch` or `failed`, or if
-`unselected_groups` appears in a `capture.json`.
+`unselected_groups` appears in a `capture.json`, or if a `scope` entry there does not read
+`"recorder": 2`.
 
 **8b: screen, projection and R_a refits (projected 2.3 CPU-hours; stop limit 5 CPU-hours over
 the refits).**
@@ -675,8 +684,8 @@ the refits).**
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S8 --jobs $JOBS > /tmp/fix3-8b-screen-1.log 2>&1; echo "exit $?"
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project $S8 > /tmp/fix3-8b-project.log 2>&1; cat /tmp/fix3-8b-project.log
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S8 --force --jobs $JOBS --cache $CACHE8 > /tmp/fix3-8b-refits.log 2>&1; echo "exit $?"
-.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S8 --jobs $JOBS > /tmp/fix3-8b-screen-2.log 2>&1; echo "exit $?"
-git diff --numstat tests/canonical/asymmetric-audit-screen.csv     # at most 4 changed lines
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S8 score-assessment --jobs $JOBS > /tmp/fix3-8b-screen-2.log 2>&1; echo "exit $?"
+git diff --numstat tests/canonical/asymmetric-audit-screen.csv     # at most 5 changed lines
 .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit targets --settle | grep -E "ovb-limit|omitted-variable|marginal-bound" || echo "no settle"
 ```
 
