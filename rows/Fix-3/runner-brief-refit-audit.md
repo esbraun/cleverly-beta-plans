@@ -610,6 +610,140 @@ Report to the Fix-3 thread through the coordinator:
 
 Do not interpret the results.
 
+## Step 8: sensitivity-bound studies (added 2026-11-18; after step 7 is committed)
+
+Four studies whose rows are sensitivity-bound ends need the scope, R_a and (only if flagged)
+settle stages again: `ovb-limit-coverage`, `omitted-variable-bound-se`,
+`marginal-bound-limit-coverage` and `omitted-variable-bound-plugin-se`. Their committed refit
+records were written at `1ef658e7`, before the bounds read the shipped interval rule. They match
+every row `own`, because the recorder did not see `bound_limits`. 2aa594a1526161ac74d8384811c8d2f4739b0146 adds that hook,
+which logs each bound read at the row alpha 0.05. It also makes the two omitted-variable
+harnesses report each end's own standard error. Replicate 0 reproduces the committed rows to
+about 1e-16. The plan is `rows/Fix-3/sensitivity-studies-plan.md`.
+
+**Use a fresh cache.** The checkpoints do not record the code that wrote them, and these
+studies' old checkpoints in `~/fix3-refit-cache` were written before the hook.
+
+```bash
+cd ~/cleverly-tmle
+git status -s                             # must be empty
+git fetch origin claude/fix3-pr3 fix3-refit-audit
+git merge-base --is-ancestor 2aa594a1526161ac74d8384811c8d2f4739b0146 origin/claude/fix3-pr3 && echo on-branch   # must print on-branch
+git checkout fix3-refit-audit && git merge --ff-only origin/fix3-refit-audit   # step 7's pushed results
+git merge --no-edit 2aa594a1526161ac74d8384811c8d2f4739b0146   # brings in the hook; it touches no file step 7 writes
+git merge-base --is-ancestor 2aa594a1526161ac74d8384811c8d2f4739b0146 HEAD && echo merged-ok        # must print merged-ok
+git push origin fix3-refit-audit          # never force
+git status -s                             # must be empty
+git rev-parse HEAD @{u}                   # the two must be equal
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export JOBS=$(nproc --all) CACHE8=$HOME/fix3-refit-cache-sens
+test ! -e $CACHE8 && mkdir -p $CACHE8 && echo fresh   # must print fresh
+S8="ovb-limit-coverage omitted-variable-bound-se marginal-bound-limit-coverage omitted-variable-bound-plugin-se"
+```
+
+Run this only after step 7's results are committed and pushed to `fix3-refit-audit`. If the
+merge of `2aa594a1` reports a conflict, a check above prints nothing, or the push is refused:
+STOP and report (run `git merge --abort` first after a conflict).
+
+**8a: scope (projected 0.1 CPU-hours, about 64 keys).**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope $S8 --force --jobs $JOBS --cache $CACHE8 > /tmp/fix3-8a-scope.log 2>&1; echo "exit $?"
+.venv/bin/python - <<'EOF'
+import pandas as pd
+for s in "ovb-limit-coverage omitted-variable-bound-se marginal-bound-limit-coverage omitted-variable-bound-plugin-se".split():
+    f = pd.read_csv(f"tests/canonical/asymmetric-refit/{s}/scope.csv", keep_default_na=False)
+    print(s, f["scale"].value_counts().to_dict(), f["replay"].value_counts().to_dict())
+EOF
+```
+
+The implementer's smoke expects these scales:
+- `ovb-limit-coverage`: `mover` on the `ate`, CDE and contrast rows of O1, O2, O3 and O5;
+  `range_logit` on `ey1`, `coin` and `plus1`; `identity` on O4.
+- `omitted-variable-bound-se`: `skew_t` on every row.
+- `marginal-bound-limit-coverage`: SH1 `skew_t`, SH2 `mover`.
+- `omitted-variable-bound-plugin-se`: `mover`, or `skew_t` under a linear outcome model.
+
+Every replay must be `ok`. STOP and report if the exit code is not 0, or if any study's
+scales are still all `own`. Also STOP and report if any record reads `mismatch` or `failed`, or if
+`unselected_groups` appears in a `capture.json`.
+
+**8b: screen, projection and R_a refits (projected 2.3 CPU-hours; stop limit 5 CPU-hours over
+the refits).**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S8 --jobs $JOBS > /tmp/fix3-8b-screen-1.log 2>&1; echo "exit $?"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project $S8 > /tmp/fix3-8b-project.log 2>&1; cat /tmp/fix3-8b-project.log
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S8 --force --jobs $JOBS --cache $CACHE8 > /tmp/fix3-8b-refits.log 2>&1; echo "exit $?"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S8 --jobs $JOBS > /tmp/fix3-8b-screen-2.log 2>&1; echo "exit $?"
+git diff --numstat tests/canonical/asymmetric-audit-screen.csv     # at most 4 changed lines
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit targets --settle | grep -E "ovb-limit|omitted-variable|marginal-bound" || echo "no settle"
+```
+
+The implementer's projection, from each `capture.json`'s scope seconds per key, is about
+0.04 CPU-hours for `ovb-limit-coverage` (160 keys) and 0.03 for `omitted-variable-bound-se`
+(40 keys). `marginal-bound-limit-coverage` needs about 1.8 (80 keys at about 82 s, nearly all of
+it SH1), and `omitted-variable-bound-plugin-se` at most 0.43 (960 keys or fewer). Do not start the
+refits if the project log's last line exceeds 5. Stop the refits if they pass 5 CPU-hours, and
+report.
+
+If the last command prints `no settle`, skip 8c.
+
+**8c (only if 8b listed any of the four): settle, with a cap per study.**
+
+First check whether marginal-bound-limit-coverage's settle reaches SH1:
+
+```bash
+.venv/bin/python - <<'EOF'
+from tests.studies.evidence.asymmetric_refit import settle_groups
+print(sorted(settle_groups("marginal-bound-limit-coverage")))
+EOF
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project --settle <listed studies> > /tmp/fix3-8c-project.log 2>&1; cat /tmp/fix3-8c-project.log
+```
+
+**If any printed marginal group starts with `SH1` (a primary `SH1/...` group or a property cell
+`.../SH1_...`), do not settle `marginal-bound-limit-coverage`: STOP and ask, via the
+coordinator.** An SH1 settle refits every replicate of the SH1 keys: 8,800 keys at about 160 CPU-s
+each, about 390 CPU-hours, close to the cost of regenerating the study. The user decides whether to
+settle or rerun. Settle the other listed studies meanwhile.
+
+Caps, from the per-key cost of the refits stage (project `--settle` charges the SH1/SH2 average
+to SH2 keys, so its SH2 line overstates):
+
+| study | worst-case settle | stop at |
+| --- | --- | --- |
+| `ovb-limit-coverage` | 22,400 keys, 5.0 CPU-h | 8 CPU-h |
+| `omitted-variable-bound-se` | 20,000 keys, 15.6 CPU-h | 20 CPU-h |
+| `marginal-bound-limit-coverage` (SH2 groups only) | 8,800 keys, about 5 CPU-h | 10 CPU-h |
+| `omitted-variable-bound-plugin-se` | not projected | 10 CPU-h; STOP and report if its project line exceeds 10 |
+
+```bash
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit settle <listed studies, less an SH1 marginal> --jobs $JOBS --cache $CACHE8 > /tmp/fix3-8c-settle-1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+```
+
+When it exits, rerun the 8b screen command for the settled studies only.
+
+Then commit step 8:
+
+```bash
+git add tests/canonical/asymmetric-refit tests/canonical/asymmetric-audit-screen.csv
+git status -s                             # nothing else may be modified or untracked
+git commit -m "Refit the sensitivity-bound studies for the PR 3 audit"
+git push origin fix3-refit-audit
+.venv/bin/python -m pytest -q -n auto --dist loadgroup tests/unit/test_asymmetric_audit.py > /tmp/fix3-8-test.log 2>&1; tail -n 15 /tmp/fix3-8-test.log
+```
+
+Add these to the report:
+- the 8a scale and replay table;
+- the 8b project log;
+- each `capture.json` entry for `scope`, `refits` and `settle`;
+- the four screen rows (`grep -E "^(ovb-limit|omitted-variable|marginal-bound)" tests/canonical/asymmetric-audit-screen.csv`);
+- the settle groups printed in 8c;
+- the last 15 lines of the test log.
+
+Do not interpret the results.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
