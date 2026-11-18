@@ -1,6 +1,6 @@
 # Fix-9 plan: MTP density-ratio tail weighting
 
-Rev 3.5, 2026-11-14. Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
+Rev 3.6, 2026-11-18 (post-pilot changes; rev 3.5, 2026-11-14). Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
 Code read at cleverly-tmle `0ffb28e5` (origin/main); every `file:line` below is at that commit
 unless it names another ref. X70's hazard-MTP code was read with `git show` at
 `origin/claude/x70-part-c` (rev 1 at `92036ad`; the cited lines still match at `953fe59`).
@@ -60,6 +60,104 @@ Each probe sits next to its `.jsonl` output. They import cleverly from the `0ffb
 run from `/tmp/claude-0/fix9-plan/`, so their `sys.path` lines need editing to rerun. Rev 3 probe
 compute: about 25 CPU-hours on at most 3 processes, single-threaded BLAS, some of it rerun after
 two container restarts.
+
+## Rev 3.6: post-pilot changes before the re-pilot (set C)
+
+Rev 3.6 records the code changes made after pilot sets A and B were read, and what they do to the
+declared readings. No margin, law, budget, cell or threshold changes. Probes are in
+`probes/pilot-read/` and `probes/rule-a/`.
+
+**The thin-stretch count stops at the next wide run** (cleverly-tmle `9debbd19`, `3c9574c4`;
+[impl-review-3.md](impl-review-3.md)). Law C's 20,000 tail read 8 of 3,000 draws over its bound,
+because the factor-3 count ran to the sample's end through the far cluster. The count now stops at
+the next run longer than its own local span and `2 h`, cut or not. The tail falls from 8 to 1 of
+3,000: the fix removes 8 and introduces 1 (draw 2122), and on fresh draws 6 fall to 1 (draw 968,
+cut from 0.393 to 0.1021). Draw 2122 was created by the fix, not left over: it read 0.0234 before
+the fix and 0.1052 after it, through the declared factor-3 merge of an uncut run of 1.08 local spans
+into a 20-row bin beside the far cluster's gap. G's own tail pilot shows the same configuration under
+the rule it already declared (draw 975, 0.1017). Grids without a second wide run beyond the thin stretch are unchanged by
+construction, but that second run need not be a far cluster: an ordinary sparse heavy tail
+(Cauchy, rounded t3) also qualifies, in about 1 draw in 300. The change moves 163 C rows
+(`ic_gap_tail_C_n20000` 162 draws, `ic_gap_C_n20000` draw 25).
+
+**The classifier steps read a one-sided observed bound** (cleverly-tmle `cf1fc429`, then
+`360eff5e`; [impl-review-4.md](impl-review-4.md) option (a)). The pilot's steps read each fold's
+whole observed range as a support, which zeroed a held-out sample maximum on G. Support-only steps
+(`cf1fc429`) lost the true edge step of an undeclared bounded dose (Exp(1 + W/2), `Shift(0.5)`:
+ratio RMSE 3.68 against 0.072). Under rule (a) a declared support always wins; without one, per
+fold, a side of the off-atom training rows' observed range is used only if some training row's
+image passes it, otherwise that side is open. Caps and breakpoints are unchanged. Probe table
+(`probes/rule-a/table.txt`; medians of the ratio error unless named):
+
+| case | rule (a) | pilot rule (both sides) | support only (`cf1fc429`) | declared |
+| --- | --- | --- | --- | --- |
+| W11b held-out maxima, `r_n/r0` | 1.05, 1.34, 1.04, 1.17, 1.24 | 0.005, 1.91, 0.0, 0.003, 0.009 | 1.07 to 1.26 | |
+| G | 0.0484 | 0.0484 | 0.0497 | |
+| Gneg | 0.0477 | 0.0554 | 0.0483 | |
+| T undeclared (bottom-region bias) | 0.0962 (0) | 0.0962 (0) | 0.1383 (+0.222) | 0.0955 |
+| S | 1.5545 | 1.8752 | 1.5530 | |
+| Exp(1 + W/2), `Shift(0.5)` (mean `r_n` on `a < 0.5`) | 0.0666 (0.001) | 0.0719 (0.001) | 3.677 (0.515) | 0.0412 |
+
+The zeroing that remains is on the side rule (a) uses, G's lower tail: at 2,000 about 6 rows lie
+below the minimum plus 1 (truth 0.125, fitted 0.055) and carry 2% of the squared error (RMSE 0.0526
+against 0.0533 with that side open); at 20,000, 0.1% over 3 draws (`used_side.txt`). Review 5's
+20 independent draws at 2,000 (`probes/impl-review-5/used_side_tails.py`) put that share at a
+median of 0.6% and a **maximum of 12.2%** on G (about 5 rows, truth 0.114, fitted 0.067 against
+0.112 with the side open; overall RMSE 0.0453 against 0.0447), at most 6.3% on C (8 rows), and
+nothing added on S, where the logistic misses the one affected row equally either way.
+
+Rule (a) adds two masks, and each has a W11b witness with a mutation control (review 5, B1). Rows
+at a declared atom stay out of the observed range: with an atom at 0 on a quarter of the rows and
+a continuous part `1 + Exp(1 + W/2)` held off the atom and shifted by 0.5, the ratio RMSE on the
+continuous rows is 0.04 to 0.08 and the mean ratio on `[1, 1.5)`, where the truth is 0, is about
+0; with the mask removed they are 2.2 to 5.4 and 0.51 to 0.53. A piece's images count only on its
+own rows: under `Piecewise` (`Shift(-1)` below 0, `Shift(+1)` from 0) on W11b's moved maximum,
+`r_n/r0` there is 0.49 to 1.34; counting the down piece's images outside its piece zeroes it
+(0.000 to 0.004).
+
+**The steps-neutral readings stay evidence.** Under support-only steps G, C and S under `Shift(1)`
+kept no step, so "the steps change the median by at most 10%" would have been true by construction
+and was to be dropped. Under rule (a) each keeps a lower step from its observed minimum, so
+`STEPS_NEUTRAL_CASES = ("G", "C", "S")` is again a real comparison and stays declared unchanged.
+Gscale keeps no step (identical with and without, so it is not evidence). Gneg keeps an upper step,
+and W11a's Gneg check compares two different designs. T and Bp2 declare their support, so rule (a)
+does not touch them.
+
+**Regeneration list (5.3), checked for undeclared one-column classifier fits.** Both `OracleRatio`
+classes, `OracleLogOdds`, the two `QuadraticLogistic` learners (pricing, refuter band) and the
+`mtp-boundaries` learners set `policy_steps = "omit"`, and `mtp-boundaries`' classifier cell uses a
+`DummyClassifier`, so none moves. `mtp-tuning`'s boosted classifier keeps the steps; law Q with a
+tuned cap is undeclared, so it moves, and it is on the list. `hazard-mtp`'s `RatioLogistic` uses all
+columns; its gaussian law is undeclared under `Shift(1)`, so it moves, and it is on the list.
+`longitudinal-mtp`, `mtp-boundaries`, `mtp-policy-variance`, `policy-point-mtp` and
+`refuter_calibration_band` (does not move) are on the list.
+
+**`hazard-mtp`'s wrong classifier was a ratio of 1** (review 5, S1). `DoseOnlyRatio._features`
+took `X[:, -1:]`, the last history column, which both halves of the stack share, so every
+committed mechanism-wrong classifier cell of `hazard-mtp` (`gaussian_classifier`,
+`gaussian_crossfit`, `vector`; `outcome_correct`, `both_wrong`) ran with ratio exactly 1, not a
+dose-only classifier. It now reads the dose by position (column 0 on a one-column dose, column 1 on
+`vector`'s `[F, A, H]`), with a design test that the ratio varies monotonically with the dose. The
+`hazard-mtp` regeneration on the list runs it. The method-evidence page quotes artifact values, so
+its edits wait for that regeneration: line 74's "a classifier on the dose alone" becomes true then,
+and line 66 must add that `RatioLogistic` receives the policy's step column at some nodes under
+rule (a). The study docstrings already describe the fixed learner.
+
+**Pilot sets are refused when they would mix code versions** (review 5, N2). `collect()` refuses a
+label a later set reruns without every replicate an earlier set holds, and a set holding a
+`(label, replicate, reading)` twice.
+
+**Re-pilot (set C).** [runner-brief-pilots-C.md](runner-brief-pilots-C.md) reruns, at the pushed
+head, every pilot label the two changes move, with the same pilot seeds (on the longitudinal labels the
+change is small: 14 `LTMLE` and 12 `SDR` draws of 400 move, `LTMLE` draw 81 by 2.2e-5 on
+`up then history`; `long_columns.py`, `ltmle_parent_*.txt`); the earlier rows stay in
+`pilot.csv.gz` marked `superseded` (`PILOT_SETS`, `load()`). The extension rule is applied when the
+set is read. Both fixes were diagnosed on the pilot draws that set C reruns with the same seeds,
+so set C's pass on those labels is in-sample for the fix. The reading reports the fresh-seed
+checks beside it: C's 20,000 tail fell from 6 exceedances to 1 on fresh draws (against 8 to 1 on
+the pilot draws), and review 5's 20 independent draws give the lower-tail share above. `classifier_Gcap_n2000`
+does not move under rule (a) (the cap's inside term already binds) and reruns as a reproduction
+check, comparing `estimate`, `std_error` and `ratio_error` only.
 
 ## Rev 3.5: findings of the study design review and their disposition
 
