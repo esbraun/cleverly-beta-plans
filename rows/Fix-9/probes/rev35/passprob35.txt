@@ -1,0 +1,10 @@
+arm SE-ratio clause at 3,200: 0.9975; 9 arms 0.9778; 10 arms 0.9753
+none of 30 above, from 0 of 300: 0.9535
+none of 30 above, from 0 of 435: 0.9672
+none of 30 above, from 0 of 1500: 0.9901
+none of 30 above, from 0 of 3000: 0.9950
+none of 30 above, from 1 of 3000: 0.9852
+none of 30 above, from 2 of 3000: 0.9754
+none of 30 above, from 3 of 3000: 0.9658
+C cluster at least 26 of 30 warn, from 299 of 300: 0.99999; from 2990 of 3000: 1.00000
+GT at most 6 of 220 warn, from 0 of 2600: 1.000000; from 2 of 2600: 1.000000

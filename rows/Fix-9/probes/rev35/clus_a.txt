@@ -1,0 +1,3 @@
+{"law": "C", "n": 20000, "draws": 300, "warn": {"shipped": 300, "thin3": 299}, "differ": [[193, [17], []]]}
+{"law": "G", "n": 20000, "draws": 300, "warn": {"shipped": 2, "thin3": 0}, "differ": [[75, [3], []], [203, [4], []]]}
+{"law": "T", "n": 20000, "draws": 300, "warn": {"shipped": 0, "thin3": 0}, "differ": []}

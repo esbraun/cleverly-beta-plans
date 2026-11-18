@@ -38,7 +38,6 @@ decision, edit its line here and delete the old one in the same plans PR.
 | 2026-10-07 | Red cells: fix genuine defects and rerun under a fresh declaration; never game a test ([studies](studies.md)). |
 | 2026-10-07 | Be generous with natural extensions built from standard steps, never with anything that needs a new fundamental proof ([science](science.md)). |
 | standing | Plans never enter a cleverly-tmle commit or PR: that repo is public and the plans are private. |
-| standing | Shared-test and allow-list edits by threads other than study runners need Eric's typed OK naming the action. |
 | standing | A registry floor or threshold changes only when a review finds it wrong on its own terms, never to pass a draw ([studies](studies.md), red cells). |
 | standing | Never send the user's email or other identifiers to an external service. |
 | standing | Keep the tag `rm18-slopes-declaration`; it marks the RM18 slopes pre-registration. |

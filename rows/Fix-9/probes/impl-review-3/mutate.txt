@@ -1,0 +1,24 @@
+--- shipped 9debbd19
+   W4f: 0 problems []
+   W4g: 0 problems []
+   own two-cluster: 0 problems []
+--- M2 farthest wide run instead of nearest
+   W4f: 0 problems []
+   W4g: 0 problems []
+   own two-cluster: 4 problems ['two-cluster r=1.5 lower=False: ordinary spacing left 1', 'two-cluster r=2.5 lower=False: ordinary spacing left 1', 'two-cluster r=1.5 lower=True: ordinary spacing left 1']
+--- M4 count on the inner side
+   W4f: 4 problems ['r = 1.5, lower = False: an ordinary spacing left 1 rows', 'r = 2.5, lower = False: an ordinary spacing left 1 rows', 'r = 1.5, lower = True: an ordinary spacing left 1 rows']
+   W4g: 12 problems ['r = 1.5, lower = False: an ordinary spacing left 1 rows', 'r = 2.5, lower = False: the far cluster lost its gap', 'r = 3.5, lower = False: the far cluster lost its gap']
+   own two-cluster: 6 problems ['two-cluster r=1.5 lower=False: ordinary spacing left 1', 'two-cluster r=3.5 lower=False: far dose shares 26', 'two-cluster r=5.0 lower=False: far dose shares 26']
+--- M1 every empty run stops the count
+   W4f: 0 problems []
+   W4g: 0 problems []
+   own two-cluster: 0 problems []
+--- M3 wide at factor 3
+   W4f: 0 problems []
+   W4g: 2 problems ['r = 2.5, lower = False: an ordinary spacing left 1 rows', 'r = 2.5, lower = True: an ordinary spacing left 1 rows']
+   own two-cluster: 2 problems ['two-cluster r=2.5 lower=False: ordinary spacing left 1', 'two-cluster r=2.5 lower=True: ordinary spacing left 1']
+--- M5 wide needs only 2h
+   W4f: 0 problems []
+   W4g: 0 problems []
+   own two-cluster: 0 problems []

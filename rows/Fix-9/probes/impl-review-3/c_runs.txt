@@ -1,0 +1,30 @@
+== pilot 2122: K=55 h=0.1279 rows/core=364 far rows=34
+   run [7.586, 9.120] len 1.534 local 1.426 ratio 1.08 beyond-to-end 35
+   run [9.248, 16.920] len 7.672 local 3.062 ratio 2.51 beyond-to-end 34
+   run [17.559, 18.199] len 0.639 local 11.149 ratio 0.06 beyond-to-end 30
+   run [20.756, 21.140] len 0.384 local 3.567 ratio 0.11 beyond-to-end 12
+   run [21.651, 22.290] len 0.639 local 2.645 ratio 0.24 beyond-to-end 5
+   edges [5.54, 5.796, 6.18, 9.248, 16.92, 23.057]
+   counts [32, 29, 20, 0, 34]
+== pilot 2107: K=55 h=0.1282 rows/core=364 far rows=35
+   run [7.076, 9.247] len 2.171 local 1.061 ratio 2.05 beyond-to-end 36
+   run [9.375, 17.676] len 8.301 local 3.350 ratio 2.48 beyond-to-end 35
+   run [20.102, 20.486] len 0.383 local 2.236 ratio 0.17 beyond-to-end 14
+   edges [5.671, 5.927, 9.375, 17.676, 22.657]
+   counts [23, 31, 0, 35]
+== pilot 1241: K=55 h=0.1274 rows/core=364 far rows=31
+   run [7.382, 8.783] len 1.401 local 1.155 ratio 1.21 beyond-to-end 32
+   run [8.911, 17.317] len 8.407 local 2.633 ratio 3.19 beyond-to-end 31
+   run [17.954, 18.336] len 0.382 local 11.532 ratio 0.03 beyond-to-end 28
+   run [20.629, 21.139] len 0.510 local 1.715 ratio 0.30 beyond-to-end 5
+   run [21.266, 22.158] len 0.892 local 2.138 ratio 0.42 beyond-to-end 4
+   run [22.795, 23.941] len 1.146 local 3.435 ratio 0.33 beyond-to-end 1
+   edges [5.599, 5.853, 6.236, 8.911, 17.317, 24.068]
+   counts [25, 29, 20, 0, 31]
+== fresh 968: K=55 h=0.1277 rows/core=364 far rows=33
+   run [7.436, 9.600] len 2.164 local 1.095 ratio 1.98 beyond-to-end 34
+   run [9.727, 16.218] len 6.492 local 3.302 ratio 1.97 beyond-to-end 33
+   run [17.618, 18.128] len 0.509 local 11.131 ratio 0.05 beyond-to-end 28
+   run [20.419, 20.801] len 0.382 local 3.357 ratio 0.11 beyond-to-end 11
+   edges [5.526, 5.781, 6.417, 9.727, 16.218, 22.455]
+   counts [26, 29, 20, 0, 33]

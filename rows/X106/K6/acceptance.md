@@ -46,8 +46,9 @@ Library/native decision: NumPy only.
 Verdict per component: K6a READY: acceptance review REVISE on M1 (band digest) only; the
   `bitwise2` cells it asked for are bitwise in every band field, which was its stated condition for
   READY. K6b withdrawn.
-Rollback / follow-up owner: one branch of one function; revert it alone. Post-merge check: rerun
-  the public 100k cell once on main (this thread). Plan 3.11 K6 gets a note that its target moved
+Rollback / follow-up owner: one branch of one function; revert it alone. Post-merge check (done
+  2026-11-18 on main 5d34744c, `drive_main.py`, `postmerge.log`, 3 pairs, all isolation_ok and
+  bitwise): public 100k estimate 1.96x (per pair 2.23, 1.87, 1.82), consistent with acceptance. Plan 3.11 K6 gets a note that its target moved
   from basis work to the multiplier fill.
 ```
 
