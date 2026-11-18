@@ -10,17 +10,20 @@ import json, os, subprocess, sys, threading, time
 import numpy as np, psutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-WORKTREES = {"main": "/tmp/claude-0/wt/base", "k1a": "/tmp/claude-0/wt/k1a", "cand": "/tmp/claude-0/wt/cand"}
+WORKTREES = {"main": "/tmp/claude-0/wt/base", "k1a": "/tmp/claude-0/wt/k1a", "cand": "/tmp/claude-0/wt/cand",
+             "main2": "/tmp/claude-0/wt/main", "k1c": "/tmp/claude-0/wt/k1c"}
+# Rev 3: K1c compares main after #692 (main2) with claude/x106-k1c-main (k1c).
 PY = "/home/user/cleverly-tmle/.venv/bin/python"
 args = sys.argv[1:]
 component, case, n, pairs, label = args[0], args[1], int(args[2]), int(args[3]), args[4]
-ARMS = {"base": WORKTREES["main" if component == "K1a" else "k1a"], "cand": WORKTREES["cand"]}
+BASE, CAND = ("main", "cand") if component == "K1a" else ("main2", "k1c")
+ARMS = {"base": WORKTREES[BASE], "cand": WORKTREES[CAND]}
 trace = "--trace" in args
 budget = float(args[args.index("--budget") + 1]) if "--budget" in args else (600 if n >= 1_000_000 or component == "K1c" else 300 if n >= 300_000 else 120)
 seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 20261114
 GUARD = 12 * 2**30
 sentinels = json.load(open(os.path.join(HERE, "sentinels.json")))
-expected = {"base": sentinels["main" if component == "K1a" else "k1a"], "cand": sentinels["cand"]}
+expected = {"base": sentinels[BASE], "cand": sentinels[CAND]}
 
 
 def run(arm):

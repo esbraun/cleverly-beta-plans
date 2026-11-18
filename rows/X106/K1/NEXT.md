@@ -23,3 +23,19 @@ Next steps:
 3. Open the K1a cleverly-tmle PR from `claude/project-thread-bhbvsj` (update docs/roadmap.md X106
    row (k) for K1a; run `python -m tests.prose` if docs change); merge on green; post-merge 100k check.
 4. K1c as above, then its own PR. Merge plans PR #668 when plans-check is green.
+
+## K1a timing acceptance (completed 2026-11-15 ~01:00Z, all bitwise, isolation checked)
+
+- T1 100k p=4: 11 pairs, cand/base geomean 0.944, upper 95% 1.008 (limit 1.10): PASS.
+- T2 300k p=50: 17 pairs, geomean 0.975, upper 95% 1.017: PASS.
+- S 10k p=4: 7 pairs, geomean 1.019, upper 95% 1.149, mean difference below the 0.05 s floor:
+  PASS on the floor. Still to read: S incremental RSS (limit 1.05, 20 MiB floor) from results.jsonl.
+So step 1 above is done except the S RSS read; next is step 2 (acceptance.md, implementation review).
+
+## 2026-11-18 resume
+
+- K1a: implementation review READY, minors fixed (cleverly-tmle `114a818a`); S incremental RSS
+  passes; acceptance packet `acceptance.md`. Next: PR from `claude/project-thread-bhbvsj`, merge on
+  green, post-merge 100k check.
+- K1c: rebased as `claude/x106-k1c-main` (7148fc44 on main 5d34744c). Pilots and acceptance done,
+  all pass (`acceptance.md`). Next: implementation review (`implementation-review-k1c.md`), PR, merge.
