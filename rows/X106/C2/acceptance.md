@@ -59,6 +59,19 @@ Section 7 full replay (runner R6, evidence/2026-11-18/r6/, candidate 0a312ae):
   0a312ae with one block it replays bitwise equal to the baseline, and with the default blocks it
   reproduces the runner's numbers (r6-followup/), so like key 176 the difference is the block
   size's summation order. (The R6 brief still quoted 1e-12; R-2.2c sets 1e-8.) PASS.
+Scale cells at 4a8427d (runners R2 and R3, evidence/2026-11-18/r2-r3-summary.md):
+  100k (R2): completed in 1.79 h against the 10 h limit; ru_maxrss 9.82 GB against 13 GiB;
+  walk 9.55 GB against 9.05 GB predicted (limit x1.15, 10.40 GB); 1 step, 4 halvings. Convergence
+  and finite estimates are inferred, not read from the record: the loop exits only on
+  convergence, 500 iterations, 1,000 halvings or a step below 1e-8, and none of the last three
+  holds after 1 step and 4 halvings. PASS.
+  300k (R3): censored at the 6 h stop. Memory passes where measured: walk 9.11 GB at the end of
+  pass 0 against 8.78 GB predicted (+3.8%), nuisance and initial below prediction. Time does not
+  finish: pass 0 took 4,764 s and the first step pass was still running after 14,570 s. That
+  is the per-cell cost model (R-2.2h), not block overhead: a pass costs about n x M cells (M
+  179,956 here, 59,980 at 100k), 9x the 100k pass, and the 100k step-pass rate predicts about
+  16,000 to 20,000 s per step pass here (extrapolation). A 300k claim needs C2c's threads or a
+  longer limit; it is a scale cell, not a merge gate.
 C2b on/off ratio (runner R5, rows in evidence/2026-11-18/results.jsonl, analyse_c2b.py,
   size_c2b.py; results.jsonl now also holds the runner rows, and SHA256SUMS lists its current hash):
   8k pilot ratio 1.27, sized above 30 pairs: REVISE at 8k, limit unchanged. 32k pilot 1.364
