@@ -78,3 +78,10 @@ smaller. K8a alone gives 1.8x, and K8b adds 1.3x while cutting the fit's traced 
 Post-merge check: `CoxHazard("interaction").fit` at 100k, p = 20 once on main, digest equal to
 the acceptance records. After merge, the C1 thread gets the post-K8 Cox peak model
 (about 4.5 block budgets plus four `8 n q` arrays per call) as a candidate nuisance-phase term.
+
+Merge note (11-18): Fix-17 (cleverly-tmle #699) merged first and bounds the linear predictor's
+spread before a halving trial is evaluated. K8 merges it at 7fea5c53, where the trial calls
+`_loglik` after the bound check. The fit witnesses pass on the merge (bitwise against the
+one-array construction, production and one-row blocks). The acceptance timings were measured
+before the bound and are not rerun: the bound adds one `ptp` per trial in both arms, and the
+regular fixtures here never reach it.
