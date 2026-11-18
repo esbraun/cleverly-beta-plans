@@ -62,3 +62,8 @@ K7a READY. `keep_fits=False` keeps 1/32 of the memory after the call and a quart
 part I merges.
 
 Post-merge check: one `k7:4:20` call per setting at 100k on main; retained bytes as above.
+
+Post-merge check, done (11-18): K7a merged as cleverly-tmle #706 (main c4653315). One traced
+`k7:4:20` call per setting at 100k on main, in the acceptance environment: the default retains
+585.2 MiB (acceptance 584.9) and `keep_fits=False` retains 18.3 MiB (acceptance 18.3). The traced
+peaks are 704.1 and 165.6 MiB. The 0.3 MiB on the default is within the cell's 1 MiB tolerance.
