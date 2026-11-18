@@ -1,6 +1,7 @@
 # X106 part L comparison plan: assessment cache budget
 
-Rev 4, 2026-11-18 (cloud thread "Budget the assessment cache"). Rev 4 adopts every finding of
+Rev 4.1, 2026-11-18 (cloud thread "Budget the assessment cache"). Rev 4.1 makes the text fixes of
+round 4 (READY; findings 30 to 33, no further round). Rev 4 adopts every finding of
 round 3 of the design review (REVISE: 22 to 29); rev 3 adopted every finding of
 round 2 of the [design review](design-review.md) (REVISE: findings 15 to 21, and the open parts of 2
 and 4); rev 2 adopted every finding of round 1 (REVISE: 5 majors, 7 minors, 2 nits). Finding numbers
@@ -97,13 +98,15 @@ Persistence (4, 18, 24): the side state is a map from each **evictable** key to 
 is still the object recorded for it, so any other write (`update`, `setdefault`, `|=`, a direct
 `cache[key] = value` from outside the package, or re-filing a removed key) leaves it pinned by
 construction; no `__setitem__` override is used. The side maps tolerate stale keys (pruned on read),
-and `__delitem__`, `pop`, `popitem` and `clear` are overridden to drop the key's records (24). `__reduce__` returns `(cls, (), state, None, items)` with
-an explicit `__setstate__` taking `(max_bytes, evictable keys)` that never reads the items (copy
-applies state before items, pickle after); on restore, each evictable key binds to its value at once, which is safe because
-pickle applies the items before the state and the copies build the items first (24). `__copy__` and `__deepcopy__` build a new cache with the same items,
-evictable keys and budget and independent side maps. Sizes and recency are not persisted (recency
-starts at insertion order). Filing goes through one module function, `_file(cache, key, value,
-evictable)`. W7 checks pickle, cloudpickle, joblib and both copies.
+and `__delitem__`, `pop`, `popitem` and `clear` are overridden to drop the key's records (24). `__reduce__` returns `(cls, (), state, None, items)` with an explicit `__setstate__`
+taking `(max_bytes, evictable keys)`. Pickle applies the items before the state, so
+`__setstate__` binds each evictable key to its restored value at once; `__copy__` and
+`__deepcopy__` never reach `__setstate__` and copy the records directly with independent side
+maps (30). A value overwritten from outside the package stays referenced by the stale record,
+uncounted, until the next read prunes it; that is bounded by one value per overwritten key.
+Sizes and recency are not persisted (recency starts at insertion order). Filing goes through one
+module function, `_file(cache, key, value, evictable)`. W7 checks pickle, cloudpickle, joblib and both copies, and a pickled cache whose key is
+overwritten before any read is pinned there (30).
 
 Docs: the "assessment cache" paragraph of `docs/user-guide/results-assessment.md` gains the policy:
 what is kept, why there is no default budget and when to set one (many distinct sensitivity
@@ -131,7 +134,11 @@ The roadmap contract is that replayed results stay reproducible. An entry may be
 recomputing it is bitwise the same answer from the result's stored artifacts. An entry is
 evictable when both rules allow it.
 
-1. **The request's resolved row is a deterministic summary or retarget (1, 15).** The row is the
+1. **The request's resolved row is a deterministic summary or retarget (1, 15, 23).** Every
+   `_cached` call site, `_invoke` and the direct ones (`support`, `nuisance_models`,
+   `score_equations`, `corrections`, `influence`, `truncation_curve`, `validate`, both `run_all`s),
+   is classified the same way: the rule re-resolves the row with
+   `facade._capability_for_arguments(name, kwargs)` from the call's own keyword arguments. The row is the
    one the request resolves to, `facade._capability_for_arguments(operation, effective)` followed by
    the facade's request gate, not the bare row: `evalue` is rebuilt per estimand and its
    `response_sd` branch is a refit (`assessment.py:5409-5433`). Evictable requests:
@@ -177,7 +184,7 @@ evictable when both rules allow it.
    Once rule 1 holds, no evictable request is expected to mark; the guard turns a future row that
    starts fitting or drawing into a pinned entry, and the dynamic witness W9b makes that loud.
    Production markers sit at the sites that can draw entropy from an argument of `None`:
-   `utils/random.py:23`, `survival/engine.py:615`, `learners/crossfit.py:1348` and `:1411`,
+   `utils/random.py:23`, `survival/engine.py:615`, `learners/crossfit.py:1411`,
    `longitudinal/estimator.py:9877`, `validation/simulation.py:968`, `inference/bootstrap.py:719`,
    `targeting_curves.py:719` and `inference/multiplier.py:592` (when their argument is `None`).
    `learners/crossfit.py:1348` (seed validated as an integer), `estimators/ep.py:1382` (list seed)
@@ -227,16 +234,16 @@ persists, neither sizes values by bytes, and neither can exempt entries. No new 
 
 ## 4. Witnesses (fast suite, `tests/unit/test_assessment_cache_budget.py`)
 
-- **W1 recompute is bitwise (nonzero, every family) (9).** For a declared subset of `KINDS` covering
+- **W1 recompute is bitwise (nonzero, every family) (9, 28, 33).** Every `tracemalloc` read drops
+  the returned reports first. For a declared subset of `KINDS` covering
   each family and each row-scaling entry type (`ordinary`, `multi_arm`, `known_score`, `drtmle`,
   `ctmle_ordered`, `ltmle`, `ltmle_hazard`, a structural kind, `continuous_survival`,
   `incremental`) plus an adaptive TMLE fit: fill with the sweep's `assess` call, snapshot every
   entry (pickle bytes of the packed value, with a NaN- and signed-zero-exact array compare),
   `evict()`, rerun the same calls, and compare each recomputed entry bitwise. Counts `compute`
   invocations and asserts every evicted key was recomputed, the evicted set is not empty, and it
-  holds every row-scaling entry present that rule 1 allows (on the `drtmle` kind, which is guarded
-only if `refits_reduced_regressions` holds, the derived ratio is expected pinned there and evicted
-on unguarded DR-TMLE) (20). Both `run_all` entries are evicted after the refitting fill and the
+  holds every row-scaling entry present that rule 1 allows (the derived ratio is pinned on the guarded `drtmle` kind; W9g names the fixtures for both
+outcomes) (20). Both `run_all` entries are evicted after the refitting fill and the
 `elements` bytes are released (`tracemalloc`), which fails if marks were credited to the enclosing
 compute (mutation control: credit marks to every open frame) (16). **Mutation control:** an evictable `summarize` operation
   monkeypatched to perturb its answer on the second call makes the comparison fail. The effect-curve
@@ -265,8 +272,11 @@ compute (mutation control: credit marks to every open frame) (16). **Mutation co
   view of a result-owned array counts the array (over-count direction, documented), and an entry
   holding the result itself counts only the header (the stop rule); mutation control: the stop rule
   removed makes the second case count the result's arrays and fail. Sharing over-count: `nbytes` at
-  most twice the true retained bytes on W1's `ordinary` kind.
-- **W5 budget.** After each filing `nbytes - pinned_nbytes <= max_bytes`; eviction is least recently
+  most twice the true retained bytes on W1's `ordinary` kind. **W4c (27, 33):** every stop object met
+  while sizing W1's evictable entries is reachable from the result; mutation control: an answer
+  given a freshly fitted learner of its own fails it.
+- **W5 budget (23, 33).** A budget that drops a primary answer drops its resolved-seed alias too
+  (or files it evictable when the primary was not retained). After each filing `nbytes - pinned_nbytes <= max_bytes`; eviction is least recently
   used (a hit reorders); an evictable answer above the budget is returned and not retained; setting
   the budget evicts at once; one byte below an entry's size evicts it and its size keeps it; pinned
   entries remain above the budget; iteration order is the survivors' insertion order; `max_bytes`
@@ -284,14 +294,17 @@ compute (mutation control: credit marks to every open frame) (16). **Mutation co
   argument, a setting object or a seed key apart; an evicted entry is refiled under the same key.
 - **W9 coverage (2, 7, 26, 28).** (d) Every direct `.fit(` call under `src/` outside
   `fit_learner` is classified per file with a count (reached at fit time or from a refit row), so a
-  new bypassing fit changes a count and must be classified (26). (e) The marks frame is
-  exception-safe: a `run_all` member that raises leaves no frame behind and later filings are
+  new bypassing fit changes a count and must be classified (26). (e) The marks frame is pushed and restored in a
+  `try`/`finally` (`recording_marks`), so it is exception-safe (28): a `run_all` member that raises leaves no frame behind and later filings are
   classified correctly. (f) W9b also runs inside the existing `test_capability_row_sweep.py`
-  parametrization, so it covers every `KINDS` kind at no extra fit cost (28). (g) Derived-ratio
-  fixtures: an unguarded DR-TMLE and an AdaptiveIPTW fit name which is evictable (the first) and
-  which is pinned (the second) (29). (h) An argument-carrying `assess` request (consistent-mechanism
+  parametrization, so it covers every `KINDS` kind at no extra fit cost (29). (c) also lists each
+  direct `_cached` call site and fails on an unclassified one (23, 33). (g) Derived-ratio
+  fixtures: the `known_score`, `or`, `drtmle` and `drtmle_companion` kinds, which between them
+  give both outcomes (evictable where the retarget fits nothing, pinned on the guarded DR-TMLE
+  reduction), asserted to cover both (29). (h) An argument-carrying `assess` request (consistent-mechanism
   bound on a selecting C-TMLE fit, no `include_refits`) still runs the bound rather than deferring
-  it, as at the baseline (22); M7 compares the bytes. (i) A scan for `threading.Thread`,
+  it, as at the baseline, and its report is byte-identical to the same request against a plain `dict`
+  cache (the baseline's filing) (22, 31). (i) A scan for `threading.Thread`,
   `ThreadPoolExecutor` and `ProcessPoolExecutor` under `src/` finds none outside `map_parallel`
   (29). Parts (a) to (c): (a) The site table: a scan of `src/` for the four call patterns fails on a
   site the table does not classify, and on a "marks" site whose function does not call the marker
