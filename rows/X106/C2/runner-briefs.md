@@ -133,3 +133,25 @@ Pass (plan section 3's tolerance): for each chosen key, steps, halvings, converg
 bounded shares and status equal; every estimate and standard error within `1e-12` relative with a
 `1e-14` times scale floor. A discrete outcome that moves on a key within `1e-9` of a threshold is
 counted, not a failure (plan M1 (b)); one that moves elsewhere is a defect. Report the counts.
+
+## R7: C2c threads at 32k (one runner, 4 vCPU)
+
+Code: cleverly-tmle PR #713 (`claude/project-thread-jlc6ss`, or main once it merges), one worktree
+`/tmp/wt/c2c`. Harness: `evidence/c2c/` (`bench.py` and `drive.py` from `evidence/2026-11-18/`
+plus `--n-jobs` and the mode `n-jobs=K`); results append to `evidence/c2c/results.jsonl`. A 32k
+fit takes about 10 min on one thread. Alternate pairs, one thread first:
+
+```sh
+for i in $(seq 1 $PAIRS); do
+  $PY drive.py candidate /tmp/wt/c2c 32000 plain    1 7200 c2c-32k
+  $PY drive.py candidate /tmp/wt/c2c 32000 n-jobs=4 1 7200 c2c-32k
+done
+```
+
+Pilot 5 pairs (phase `c2c-pilot-32k`), then size `PAIRS` with plan 2.2's formula (`size_c2.py`,
+direction reversed as in R5: the claim is the lower 95% bound of one-thread over four-thread wall
+at least 2.0); REVISE above 30 pairs. Pass: every pair's output hashes equal (a difference is a
+defect: stop and report it), the lower bound at least 2.0, and each four-thread run's walk and
+fit-total readings within 1.15 times `peak_bytes(..., n_jobs=4)` (`walk_prediction` marker).
+Report the median walls, the ratio and its bound, the incremental RSS of both arms, and the
+readings against the prediction.
