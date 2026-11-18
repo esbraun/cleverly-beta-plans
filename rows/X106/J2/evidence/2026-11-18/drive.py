@@ -18,7 +18,6 @@ trace = "--trace" in args
 budget = float(args[args.index("--budget") + 1]) if "--budget" in args else (2400 if n >= 1_000_000 else 900 if n >= 300_000 else 300 if n >= 100_000 else 120 if n >= 10_000 else 300)
 seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 20261114
 GUARD = 14 * 2**30
-expected = json.load(open(os.path.join(HERE, "sentinels.json")))
 
 
 def run(arm):
@@ -82,6 +81,7 @@ if os.path.exists(out_path):
             done.add((r["pair"], r["arm"]))
 out = open(out_path, "a")
 component = os.environ.get("J2_COMPONENT", "J2a")
+expected = json.load(open(os.path.join(HERE, f"sentinels-{component}.json")))
 arms_arg = args[args.index("--arms") + 1].split(",") if "--arms" in args else None
 for k in range(pairs):
     order = ["base", "cand"] if rng.random() < 0.5 else ["cand", "base"]

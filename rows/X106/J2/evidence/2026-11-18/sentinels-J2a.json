@@ -1,0 +1,14 @@
+{
+ "base": {
+  "head": "70ccd44535a8fcb4c4d223e72d27fdf703c2096d",
+  "J2a": "absent",
+  "J2c": "8f3850de487c3dd9734d2d8c955e38798f17875ad60cc210f6a2854808c34a30/150.0/False",
+  "root": "/tmp/claude-0/wt_main"
+ },
+ "cand": {
+  "head": "bfa58c55e9a958fb46772168bec020db173e0a2b",
+  "J2a": "dc650e95e7c9da63b101b8ab791d9ba7e5887bbee3f3d67ac2e63883f3ebdc62",
+  "J2c": "8f3850de487c3dd9734d2d8c955e38798f17875ad60cc210f6a2854808c34a30/150.0/False",
+  "root": "/tmp/claude-0/wt_j2a"
+ }
+}

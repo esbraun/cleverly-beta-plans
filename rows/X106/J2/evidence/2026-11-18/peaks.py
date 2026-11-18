@@ -55,7 +55,7 @@ def _code_hash(code):
     for const in code.co_consts:
         h.update(_code_hash(const).encode() if isinstance(const, types.CodeType) else repr(const).encode())
     return h.hexdigest()
-SENTINEL = dict(path=cleverly.__file__, slot=_hazard.PATH_SLOT_BYTES, state=_hazard.PATH_STATE_BYTES, target=_code_hash(_hazard._target.__code__)[:16])
+SENTINEL = dict(path=cleverly.__file__, slot=_hazard.PATH_SLOT_BYTES, state=_hazard.PATH_STATE_BYTES, target=_code_hash(_hazard._target.__code__)[:16], solve=_code_hash(_hazard.solve_per_horizon.__code__)[:16], walk=_code_hash(_hazard.walk_curve.__code__)[:16], head=__import__("subprocess").run(["git", "-C", os.path.dirname(os.path.dirname(os.path.dirname(cleverly.__file__))), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(), dirty=bool(__import__("subprocess").run(["git", "-C", os.path.dirname(os.path.dirname(os.path.dirname(cleverly.__file__))), "status", "--porcelain", "src"], capture_output=True, text=True).stdout.strip()))
 if __name__ == '__main__':
     run(500, 3, 1, 4, 8)
     for i in map(int, sys.argv[1:]):

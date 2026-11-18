@@ -10,7 +10,7 @@ subagents of the same thread, each independent of the implementer's context. Pla
 
 Baseline: cleverly-tmle main `70ccd44` (contains X70 (b2) #694, X54 PR B, J1, K1, K4, K6, K7, K8,
 L), re-pinned to each subpart's branch point when its PR opens. Candidates: J2a on
-`claude/project-thread-6so5bq`, J2c on `claude/x106-part-j2c`, J2d on `claude/x106-part-j2d`.
+`claude/x106-part-j2a`, J2c on `claude/x106-part-j2c`, J2d on `claude/x106-part-j2d`.
 Evidence: `rows/X106/J2/evidence/<date>/`; the stage-0 profile and its scripts are in
 `evidence/2026-11-18-profile/`. Machine: the assessment's cloud class (4-core quota, 16 GiB, the
 five thread variables at 1), recorded in `environment.json`.
@@ -130,9 +130,12 @@ signature and runs inside `fit_cache()` through a `functools.wraps` decorator. R
 such as `RegimenMasks`) are marked read-only, and the entry keeps a weak reference to the value
 (to each part of a tuple value) and a strong reference to the sources. When the last record or
 reader drops the value, a weakref callback removes the entry and releases the sources, so an
-identity can never be reused under a live entry and the cache never keeps alive an array the fit
-without it would have freed. The fit's traced peak and retained bytes can therefore only fall,
-up to the entries' own bookkeeping (a few hundred bytes each). Outside the block every reader
+identity can never be reused under a live entry and no cached value outlives its last reader. Two
+things can live longer than on main: the held cleaned blocks (below) and the sources of a value
+a record keeps (a regimen's masks behind the node masks its records hold), which is what lets
+later horizons share that value. Retained bytes do not rise; the peak can rise by about the held
+blocks where nothing is shared (the implementation review measured 0.7 to 2.3 per cent on SDR,
+IPSI, MTP and learned-regimen fits at n = 5,000, inside P1's 1.05). Outside the block every reader
 computes as before. The cache is emptied when the draw returns. No cache spans two fits, two
 draws or a refit. A thread or process that does not see the context (loky workers at
 `n_jobs > 1`, a replay after the fit) computes as before; a thread that shares the context
@@ -245,10 +248,36 @@ node; T1 measures it with its own attribution arm.
   prediction admits (learners that raise if touched), with and without the bytes per state
   raised past 2 GiB; an admitted fit above 2 GiB (raised bytes per state, real learners) previews,
   fits, targets and reports; mutating any of the three estimator call sites to `None` fails a
-  test; invalid values refuse at construction. The `CausalStudy` facade guards at the default,
-  and its refusal names `LTMLE(max_memory_bytes=...)`.
+  test; invalid values refuse at construction. `CausalStudy` has no route to
+  `survival_model="hazard"` (`study.py` names no hazard model), so no facade path reaches H17;
+  the refusal names `LTMLE(max_memory_bytes=...)` for direct callers. `hazard_inputs`, exported,
+  rebuilds the slots without the cap and says so in its docstring.
 - **Target iterations** are already exposed on every hazard record (`HazardFit.n_iter`,
   `best_iterate`, `trace`), so c1 adds no field.
+
+### c2 measurements
+
+Traced peak in MB on the J2c candidate at `df9fef1` (`evidence/2026-11-18/peaks/`:
+`c2_iter_head.log`, `c2_one_*.log`, `c2_folds_*.log`; the earlier `c1_iter.log` predates the
+basis fill and is superseded), against the prediction of the unchanged constants. "rec" is the
+original one-step record; one fold and `iterate="best"` unless named.
+
+| fixture | rec | one-step | iterative (main) | 10 folds, max of 4 modes | prediction | prediction / max |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 (20k, 4, 1, 5, 16) | 367.7 | 346.2 | 331.1 (454) | 346.2 | 416.0 | 1.20 |
+| 1 (20k, 5, 1, 6, 32) | 874.0 | 848.9 | 806.2 (1,215) | | 1,038.7 | 1.22 |
+| 2 (20k, 4, 2, 5, 16) | 522.6 | 513.4 | 485.8 (700) | | 608.0 | 1.18 |
+| 3 (20k, 4, 1, 44, 16) | 362.2 | 352.4 | 337.3 (460) | | 515.8 | 1.46 |
+| 4 (40k, 4, 1, 5, 16) | 711.9 | 692.2 | 662.0 (907) | | 832.0 | 1.20 |
+| 5 (2k, 6, 1, 7, 64) | 219.8 | 202.2 | 191.1 (314) | | 249.1 | 1.23 |
+| 6 (10k, 4, 2, 5, 16) | 261.4 | 256.8 | 243.0 (350) | 256.8 | 304.0 | 1.18 |
+| 7 (1k, 7, 1, 8, 128) | 241.8 | 235.5 | 221.5 (394) | | 290.4 | 1.23 |
+
+c1 and the basis fill bring the default iterative peak from 23 to 63 per cent above the record to
+3 to 8 per cent below the one-step peak. Ten folds peak no higher than one (iterative 331.1 and
+243.0, one-step 346.2 and 256.8, equal at both `iterate` values). Over all 24 rows the prediction
+sits 18 to 53 per cent above the peak (18 to 31 except the 44-column fixture), inside the test's
+5 per cent and factor 2, so the constants stay and the band of changed outcomes is empty.
 
 ## J2d: retention guard (G, new), outline
 
