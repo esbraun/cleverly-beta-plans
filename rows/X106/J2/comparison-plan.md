@@ -467,7 +467,7 @@ Each finding of `design-review.md` and where rev 2 answers it:
 | 21 (a3 paths) | the node solvers named; the mutation also on a bounded node fit |
 | 22 (sentinel) | J2c's sentinel adds `PATH_STATE_BYTES` |
 
-## Handed over for assessment (2026-11-18, from the X106 lead)
+## Handed over by the X106 lead (2026-11-18): assessed
 
 - **`RegimenFit.hazard_clever` per horizon and cause (from J3).** `hazard._cell_fits` and the
   separable, collaborative, backward-hazard and drift producers build a fresh `(n, T)` matrix per
@@ -475,11 +475,21 @@ Each finding of `design-review.md` and where rev 2 answers it:
   nodes, the weighted score at `sequential.py` 4500) reads only columns before the horizon. A
   candidate is one read-only `(n, T)` per regimen with each record holding the view
   `base[:, :t]`: no copy, the same values at every read, the field's shape becoming
-  `(n, horizon)`. About 580 MB at 1m with `T = H = 6`. Assessment pending: take as J2e (own plan
-  revision and design review) or record as not taken.
+  `(n, horizon)`. About 580 MB at 1m with `T = H = 6`. **Taken, as J2e**, after J2a and J2c
+  merge, with its own plan revision and design review beside J2d. Assessment: in `hazard._cell_fits`
+  the base (`carried[r]`, or `q[r] * inverse` on the at-risk cells) depends on neither the cause
+  nor the horizon, so the records hold R·n·T floats instead of R·J·H·n·T; separable, collaborative,
+  backward-hazard and drift build theirs the same way (`clever[:, t:] = 0.0` on a fresh matrix).
+  The readers in `sequential.py` (`scored_nodes`, `boundary_coefficient`) read only columns
+  `time - 1` with `time <= horizon`. The field's shape changes, so the record digest is not
+  bitwise; every derived value is. Tests that read the field directly
+  (`test_hazard_time_varying.py` 865 and 879, `test_boundary_node_variance.py`) read columns before
+  the horizon and need a width check only.
 - **GLM learner alias checks (from K3).** `learners/glm.py` `_active_columns` and
   `_alias_relation` cost about 1.1 s of a 12 s fit at 100k with 10 folds; an early return when no
-  column is aliased is bitwise. Taken only if J2's own profiles show it on these fits.
+  column is aliased is bitwise. **Not taken in J2.** On J2's profiles at 100k the two checks take
+  0.07 s of a 9.0 s S8 fit and 0.35 s of a 10.8 s I8 fit (`_active_columns` plus
+  `_alias_relation`, cumulative), so an early return saves under 2 per cent of these fits.
 
 ## Pilots and rev 3 declarations (2026-11-18, before the acceptance pairs)
 
