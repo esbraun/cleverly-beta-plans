@@ -66,3 +66,9 @@ no disagreement with the full count). The plan row's invariant cache stays close
 
 Post-merge check: one `AdaptiveIPTW` probe fit at 1m on main, digest equal to the acceptance
 records.
+
+Post-merge check, done (11-18): K4 merged as cleverly-tmle #705 (main 1a56a2bf). Under the
+acceptance environment (BLAS and OpenMP threads 1, children pinned to cores 0-1), the
+AdaptiveIPTW probe fit at 1m on main gives digest `817ca765…`, equal to every acceptance and
+pilot record. Without the thread settings, any revision, b2cc2573 included, gives `614c3bf6…`:
+the threaded reductions round differently, and the code is not the cause.
