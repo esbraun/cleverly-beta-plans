@@ -1,0 +1,128 @@
+# X106 part C2: runner briefs
+
+- Written: 2026-11-18 by the C2 implementation thread.
+- For: run-only runner threads (Sonnet medium) under the study-runner rules in `guide/`.
+- Code: cleverly-tmle branch `claude/project-thread-jlc6ss` at the commit named in each brief's
+  setup (the C2 PR's head when the brief is sent). Baseline: main at `5d34744`, the commit C2
+  branched from.
+- Harness: `rows/X106/C2/evidence/2026-11-18/` (`bench.py`, `drive.py`, `replay.py`). Each run
+  writes one JSON row to that folder's `results.jsonl` (bench) or the named `.jsonl` (replay).
+- Commit every file a run writes to the plans repo on the runner's own branch and open a plans PR
+  when the cell is done. Never push to cleverly-tmle. Never change the harness to make a cell
+  pass; a cell that misses its limit is reported as it is (plan section 6 last paragraph).
+
+## Common setup
+
+```sh
+git -C /home/user/cleverly-tmle fetch origin claude/project-thread-jlc6ss main
+git -C /home/user/cleverly-tmle worktree add /tmp/wt/cand <C2 head>
+git -C /home/user/cleverly-tmle worktree add /tmp/wt/base 5d34744
+E=/home/user/cleverly-beta-plans/rows/X106/C2/evidence/2026-11-18
+PY=/home/user/cleverly-tmle/.venv/bin/python   # or a fresh venv with `pip install -e .[all]`
+cd $E
+```
+
+Run nothing else on the machine during a timed cell. `drive.py` sets the thread variables to 1
+and refuses a run whose `cleverly` is not imported from the arm's worktree. Record `nproc --all`,
+`free -b` and `available_memory()` (`$PY -c "from cleverly.utils.memory import available_memory as
+a; print(a())"`) at the start of the log.
+
+## R1: 16k and 32k (one runner)
+
+```sh
+$PY drive.py candidate /tmp/wt/cand 16000 plain 1 14400 accept-16k
+$PY drive.py candidate /tmp/wt/cand 32000 plain 1 43200 accept-32k
+$PY drive.py baseline  /tmp/wt/base 16000 plain 1 120  refusal-16k   # C1 refusal recorded
+```
+
+Pass: each candidate run has `status == "completed"`, `ru_maxrss` at most `available_memory()`,
+and each phase within its prediction. `bench.py` prints the guard's prediction (`check`, no block
+kept, full grid) and the prediction at the blocks the walk keeps and its grid
+(`walk_prediction`). A phase's reading is the largest `peak_since_last` among the markers inside
+its window minus the `vmrss` at the window's start, against `walk_prediction`'s phase: nuisance
+(`fit_start` to `nuisance_end`), initial (`nuisance_end` to `walk_prediction`), walk (the `pass`
+markers), and the fit's total against the largest phase. Record every `pass` marker: kind, seconds, blocks kept. Then
+fit the per-pass cost model `seconds = a + b * n * (blocks rebuilt) / 1000` from the two sizes
+and report the predicted 100k total; if it exceeds 10 h, stop and report before R2 runs.
+
+## R2: 100k (one runner, after R1)
+
+```sh
+$PY drive.py candidate /tmp/wt/cand 100000 plain 1 36000 accept-100k
+```
+
+Pass (primary claim): completes within 10 h, `ru_maxrss` at most 13 GiB and each phase within
+its prediction, `converged` true in the record, every estimate finite; report steps, halvings,
+`grid_size` and every pass marker. No runtime ratio is claimed. A timeout is a failed cell.
+Checkpointing: the fit itself cannot resume; if the session stops, rerun the cell from the
+start and say so.
+
+## R3: 300k (one runner, after R2)
+
+```sh
+$PY drive.py candidate /tmp/wt/cand 300000 plain 1 21600 measure-300k
+```
+
+A measurement with no pass or fail limit (DR20): the nuisance time (fit start to the
+`nuisance_end` marker), pass 0 and the first step pass, and peak RSS per phase. A 6 h stop is a
+censored observation: report it with the total extrapolated from the passes seen.
+
+## R4: 1m memory feasibility (one runner)
+
+```sh
+$PY drive.py candidate /tmp/wt/cand 1000000 feasibility=200 1 21600 feasibility-1m
+```
+
+The run records the guard's per-phase prediction (`check` marker), allocates and touches the
+walk's full arrays and the off-grid array after `nuisance_end` (`arrays_start` to `arrays_end`),
+and stops after 200 blocks of the initial pass (`pass0_stop`; one unit per block at 1m). Pass:
+the nuisance window (`fit_start` to `nuisance_end`), the array window and the pass-0 window each
+read at most that phase's predicted increment, where a reading is the window's
+`peak_since_last` minus the `vmrss` at its start. Report the pass-0 throughput (blocks per
+second) as the compute record.
+
+## R5: C2b on and off at 8k and 32k (one runner)
+
+Alternate pairs, grid on first:
+
+```sh
+for i in $(seq 1 $PAIRS); do
+  $PY drive.py candidate /tmp/wt/cand 8000 plain    1 3600 c2b-8k
+  $PY drive.py candidate /tmp/wt/cand 8000 grid-off 1 3600 c2b-8k
+done
+```
+
+then the same at 32000 with a 43200 s timeout. Size `PAIRS` from a 5-pair pilot with plan 2.2's
+formula (`size.py` in the C1 evidence folder, with the limit 1.25 and the direction reversed:
+the claim is the lower 95% bound of off over on at least 1.25); REVISE above 30. Pass: every
+pair's output hashes equal, and the lower bound at least 1.25 at each size.
+
+## R6: study replays, section 7 (one runner, four processes)
+
+Risks, 50 keys of `both_cf_1k`:
+
+```sh
+for arm in base cand; do
+  PYTHONPATH=/tmp/wt/$arm/src $PY replay.py /tmp/wt/$arm continuous_survival 0 50 risk-$arm.jsonl
+done
+```
+
+Pass: every key's `hash` equal across arms (bit for bit). A difference is a defect of C2: stop
+and report it.
+
+Restricted means, `functionals_cf_1k`: first the baseline with `--instrument` over every key
+(14,780; split into four ranges, one process each, about 4 h on four cores), then 200 keys at
+the candidate: replicates 0 to 199 plus every key whose smallest margin in any kind is below
+`1e-9`.
+
+```sh
+for r in 0 1 2 3; do
+  PYTHONPATH=/tmp/wt/base/src $PY replay.py /tmp/wt/base continuous_survival_functionals \
+    $((r*3695)) 3695 restricted-base-$r.jsonl --instrument &
+done; wait
+```
+
+Pass (plan section 3's tolerance): for each chosen key, steps, halvings, convergence, frozen and
+bounded shares and status equal; every estimate and standard error within `1e-12` relative with a
+`1e-14` times scale floor. A discrete outcome that moves on a key within `1e-9` of a threshold is
+counted, not a failure (plan M1 (b)); one that moves elsewhere is a defect. Report the counts.

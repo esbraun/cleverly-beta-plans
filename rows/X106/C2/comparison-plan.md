@@ -1,5 +1,10 @@
 # X106 part C2 comparison plan: bounded-memory continuous-time survival TMLE
 
+Rev 2.2, 2026-11-18 (implementation thread). Records what the implementation changed from rev
+2.1 and the measured differences section 3 asks to be written in before acceptance: see
+[section 11](#11-revisions-after-implementation-rev-22). The two loosened limits (R-2.2b,
+R-2.2c) carry an Opus review in `implementation-review.md`.
+
 Rev 2.1, 2026-11-15. Rev 2.1 adopts every finding of the re-review of rev 2 (`design-review.md`,
 "Re-review of rev 2": C2a READY, C2b READY, C2c REVISE; R1 to R9), cited where each lands. The
 re-review released C2a and C2b for implementation once R1 is written in; C2c's R2 is specified
@@ -562,3 +567,51 @@ Studies on this path: `continuous_survival` (gated `both_cf_1k`, reported 1k and
 - **Q3.** C2c stays in C2 as its own component and second PR, its threshold set from a pilot.
 - **Q4.** The off-grid diagnostic keeps one full array with carried accumulators for `score` and
   `psi` (2.6), peak `1,600 J n`.
+
+## 11. Revisions after implementation (rev 2.2)
+
+Written 2026-11-18 by the implementation thread, after the implementation review
+(`implementation-review.md`) and the in-thread section 7 replays.
+
+- **R-2.2a (section 5, bitwise witness anchor).** The dense reference
+  (`tests/unit/_continuous_dense_reference.py`) is compared with the block engine bit for bit
+  from the same nuisance fits. It is anchored to the engine before blocks by golden numbers
+  (`tests/unit/_continuous_dense_golden.py`, generated at `5d34744`: every estimate and SE,
+  steps, halvings, frozen and off-grid shares of each section 5 fixture) at `rtol=1e-10`, not by
+  output hashes: hashes would break on any platform or library rounding change, which CLAUDE.md
+  forbids a test to fail on. The reviewer's direct bitwise comparison with main covered the
+  same fixtures and more.
+- **R-2.2b (section 5, memory tightness).** Tightness 1.10 holds on the walk and the final pass.
+  The nuisance phase on the interaction Cox fixture measured 1.08 to 1.21 (the Cox `(n, d, d)`
+  temporaries are counted at their peak, which only some Newton steps reach); its limit is 1.25.
+  The nuisance phase is not slack in general: with no block kept it is the largest phase once a
+  Cox design is wide (about `d >= 9` at the default block), so for such a fit the guard can refuse
+  a budget the fit would have met by up to about 20%. That errs on the safe side and is accepted. The initial and band phases do not bind and carry the upper bound only.
+  Mutation controls drop a term larger than the phase's slack (kept blocks, or one block's trial
+  arrays, the off-grid spread, a block's initial arrays, the Cox term); dropping one `(n, P)`
+  array is below the slack of a phase within 10%, so it cannot witness.
+- **R-2.2c (section 3, restricted-mean tolerance).** The section 7 replay of 200
+  `functionals_cf_1k` keys (replicates 0 to 199, baseline `5d34744` and candidate `d7c43b3`,
+  `evidence/2026-11-18/restricted-*.jsonl`): every status, step count, halving count,
+  convergence flag, frozen, bounded and off-grid share is equal; no fit is bitwise; 135 of 13,134
+  estimate and SE values exceed `1e-12` relative, on six keys, the largest `1.6e-9` (key 176,
+  the SE of a cause-2 incidence; four keys reach `8e-12`). The metric's condition number on key
+  176 is 545, so the metric does not explain it. Isolated: key 176 replayed at `0a312ae` with the
+  block size forced to `n` (one block, `replay.py --one-block`) is bitwise equal to the baseline,
+  with the event-support grid on and off (`key176-oneblock*.jsonl`). The difference therefore
+  comes from the block size alone: the restricted sums' matrix products run over `c` rows
+  instead of `n`, so BLAS accumulates in a different order, and the walk's quotients by small
+  survivals amplify that rounding. Section 3's float
+  tolerance for restricted means and user learners becomes `1e-8` relative, with the same
+  `1e-14 x scale` floor; the discrete contract is unchanged. The unit witnesses keep `1e-12` on
+  their fixtures, which they meet. The full replay (runner brief R6) reports against `1e-8`.
+- **R-2.2d (R1).** The off-grid vectors are read through `_OffGrid.vectors`, set where the share
+  is computed; the accumulator mutation control patches `engine._carried`.
+- **R-2.2e (2.8, model terms added).** The exact overflow check at dropped times runs over runs of
+  `max(1, c G // (4 M))` units, counted in `_trial`; the overflow bound's working arrays are
+  counted (`24 c M + 16 c (M - G)` for a restricted mean, `48 c G` otherwise); a stratified
+  learner's kept cell tables are counted, `16 (J + 1) folds c M`. The determinism probe repeats
+  the censoring hazards too.
+- **R-2.2f (2.4).** A trial that overflows at a dropped time lets NumPy's error state answer as
+  the dense tilt did (an overflow in `exp` and an invalid product), so warnings and a raising
+  error state match.
