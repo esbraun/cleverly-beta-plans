@@ -736,3 +736,55 @@ Make this edit through the prose procedure in the same commit as the rev 3.7 tex
 5. Close m1, m2, m4 and m5.
 6. A short check of the B1 to B4 diffs by this reviewer.
 7. The runs.
+
+## Re-confirmation (5d9688b3)
+
+Verdict: **confirm. The runs may start.** B1 to B4 and m1 to m5 are closed. Three non-blocking
+notes follow; none of them changes a gate, R, a floor or a threshold.
+
+I read `c141ba8f..9739a674` and `07cdc073..5d9688b3`, and checked how the merge combines
+`tmle.py` and `_inference_status.py`. On the plans side I read `2e88586` and `60797d4`, and on
+the branch the roadmap paragraph (`docs/roadmap.md:563`). Checks run:
+`test_few_cluster_floor_design` and `test_few_cluster_control`, 68 passed.
+
+| finding | checked |
+| --- | --- |
+| B1 | `shown_mask` (`withheld == 0` and a finite positive SE) is the verdict's selection, and a witness covers withheld rows that keep an SE. The rebuilt `pilot-summary.csv` matches my own masked recomputation exactly: `tmle_stacked_known equal10 J6` control fails (paired upper end 0.8001), `tmle_stacked_estimated equal10 J7` control passes (positive upper end 1.1994), and `drtmle_known equal10 J5` reads [1.008, 1.441]. R and every family figure are unchanged, and there are still 65 predicted reds in S-a. Four J4/J5 known-configuration reds (stacked and fold-evaluated) now read availability, which their shares support |
+| B2 | Both modules declare `few_cluster_rule(shown_only=True)` in `PROPERTY_RULES`. S9m and S5 take the lost count from the unfiltered arm and then drop withheld rows, and S9m pairs on the replicates both arms keep. `TestShownOnlyAccounting` covers a lost replicate together with NaN-SE and finite-SE withheld rows |
+| B3 | `COMMITTED_CELLS` is checked against both committed `properties.csv`. `agrees_with_committed` is wired into `declared_route`, and a test covers both directions with the skip mutation. The pilot's fold-evaluated J10 control disagrees (tested). Plan 5.8 has the rev 3.7 row. The roadmap paragraph covers clause 2, fewer than two shown draws, `withheld == 0`, the agreement precondition, fold-evaluated F = 10 and the 11.8% |
+| B4 | Merged. The fold training floor (`tmle.py:5712-5725`) applies only to the `influence_curve` status, so it composes with the per-family floors. A refit of every key at J ≥ 10 reproduces the pilot rows. Recording the J4 to J7 shares as pre-merge is right |
+| m1 to m5 | Stated in the docstrings, `regenerate.py`, the `--help` text and postpilot |
+
+One consequence of B3, intended and worth stating: at R = 6,000 a G1 red at the anchor has a point
+coverage below about 0.91. Every committed anchor positive covers 0.924 or more, so the
+two-sample interval excludes 0. A positive red at the anchor is therefore a measured change, not
+a chance red, and the rev 3.7 row of 5.8 governs it.
+
+### Notes (not blocking)
+
+- **n1. An arm with no shown draws and a lost replicate makes the accounting raise.** At
+  `property_failures.py:1708,1711`, the fill is the max or min of an empty shown arm, which is
+  NaN, and `paired_se_ratio_interval` raises. The verdict already fails such a control. It
+  cannot happen at the pilot's withheld shares (at most 4.3%). *Fix when convenient:* with fewer
+  than two shown draws, return the complete-case leg as the worst case.
+- **n2. Reds at J15, J39 and in d5 have no committed counterpart, so they are always defect
+  suspects.** Accepted as the conservative default. A count with no comparison has nothing to
+  agree with, and the plug-in risk is low. The lowest J15/J39 coverage at or above an anchor in
+  the pilot is 0.9275 (in-sample known J15), and every such control sits far below 0.80.
+  Declare the consequence in postpilot before registration, so that a red there is not left
+  without one: such a red sends the family to a redeclaration, with its floor kept at the anchor
+  meanwhile. If a counterpart is preferred instead, it must be declared before the run:
+  - J15 agrees when it agrees with either of the committed J10 and J20 cells;
+  - J39 compares with J30;
+  - d5 uses the run's own `tmle_stacked` cell of the same configuration and count, through a
+    paired difference on the shared draws (the independent two-sample form is too lenient
+    there).
+
+  Either choice is acceptable. Choosing after the run is not.
+- **n3. The 400-draw fold-evaluated J10 comparison (m2) was not run before S-a.** Accepted. F = 10
+  is declared whatever the comparison finds. Fold-evaluated fits are separate keys, so if the
+  comparison finds a code defect, only those keys rerun under the defect exception, without
+  disturbing other families. Run the comparison before registration as the first item of the
+  diagnosis, as rev 3.7 declares.
+
+The runs may proceed: S-a at about 43 CPU-h and S-b at about 13 CPU-h on the local queue.
