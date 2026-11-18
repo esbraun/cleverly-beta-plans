@@ -523,3 +523,31 @@ Declarations, made before any acceptance pair ran:
    still hashed.
 5. **T2** compares the candidate (base arm) with the candidate reverted at a2 (`1d8eb55`, a scratch
    branch, never pushed), 3 pairs, seed 89, `sentinels-J2a-noa2.json`.
+
+## Rev 4 declarations (2026-11-18, after the acceptance review, before any rev 4 run)
+
+The [acceptance review](acceptance-review.md) ruled a2 and a4 REVISE (T1 lower bound 1.079 against
+the declared 1.09; the count against 1.09 was 26 pairs, not 9) and c1 short of bitwise cells.
+
+1. **J2a ships a1 and a3 only**, head `e96e173` (`claude/x106-part-j2a`: reverts of a2 and a4,
+   then the `held` store and the a2/a4 tests removed). Claim: memory only (M1, M2), wall no
+   worse (M3), no regression on P1, P2, N1, N2. No wall-time gain is claimed; T1 and T2 are
+   withdrawn. a2 and a4 need a new plan revision, a fresh pilot sized against its declared limit,
+   and a report of the failed run before they come back.
+2. **J2a re-runs on `e96e173`**, sentinel `sentinels-J2a.json` regenerated: M1 and P1 traced (one
+   run per arm, repeated once); M2 and M3 (S8 100k, 7 pairs, seed 93); P2 (E8, D8, I8, I32 100k,
+   7 pairs each, seed 95); N1 (long_tmle 10k, 14 pairs, seed 97, wall on the ratio's upper bound
+   at 1.10 or the 0.05 s floor on differences); N2 (S8 50k, 7 pairs, seed 99); the 31 untimed
+   bitwise configurations. Counts come from the first acceptance round's SDs as pilots (same
+   fixtures; the reviewer's count for N1 is 14).
+3. **J2c-N1's wall is re-measured as the median of 5 fits after one warm fit** in each child
+   (`child.py --laps 5`), because single 0.2 s fits gave a count of 32 on differences. A fresh
+   5-pair pilot (seed 101) sizes the acceptance pairs (seed 103) by the plan 2.2 rule against
+   1.10, with the 0.05 s floor on differences; above 30 is REVISE.
+4. **J2c gets five more untimed bitwise cells** at 10k, base against `f87e193`: hazard MSM, hazard
+   MTP, hazard with two causes, hazard with `step_bound`, and a hazard fit followed by
+   `truncation_curve`, `diagnostics.run_all()` and a refuter. The bitwise records add the arm's
+   HEAD.
+5. **Harness:** the RSS sampler skips a sample on a `psutil` error instead of stopping (the
+   three drop-outs of round 1). The S8 refusals at 20k and 30k are recorded in
+   `s8-refusals.log`. The H17 listing adds the study's 1,600 and 8,000-row fits.

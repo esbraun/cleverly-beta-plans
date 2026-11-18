@@ -13,6 +13,8 @@ import dataclasses, gc, hashlib, json, os, subprocess, sys, time, tracemalloc, t
 
 arm_root, case, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
 trace = "--trace" in sys.argv
+#: rev 4: --laps K times K fits after one warm fit at the same n and reports their median.
+laps = int(sys.argv[sys.argv.index("--laps") + 1]) if "--laps" in sys.argv else 0
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -166,12 +168,12 @@ if trace:
     tracemalloc.start(); before = tracemalloc.get_traced_memory()[0]
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
-    if case == "k_presence":
-        call()  # warm-up build
-        laps = []
-        for _ in range(3):
-            start = time.perf_counter(); result = call(); laps.append(time.perf_counter() - start)
-        seconds = float(np.median(laps))
+    if case == "k_presence" or laps:
+        call()  # warm-up build (or fit)
+        times = []
+        for _ in range(laps or 3):
+            start = time.perf_counter(); result = call(); times.append(time.perf_counter() - start)
+        seconds = float(np.median(times))
     else:
         start = time.perf_counter(); result = call(); seconds = time.perf_counter() - start
 peak = retained = None

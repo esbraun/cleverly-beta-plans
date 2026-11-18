@@ -15,6 +15,7 @@ PY = "/home/user/cleverly-tmle/.venv/bin/python"
 args = sys.argv[1:]
 case, n, pairs, label = args[0], int(args[1]), int(args[2]), args[3]
 trace = "--trace" in args
+laps = int(args[args.index("--laps") + 1]) if "--laps" in args else 0
 budget = float(args[args.index("--budget") + 1]) if "--budget" in args else (2400 if n >= 1_000_000 else 900 if n >= 300_000 else 300 if n >= 100_000 else 120 if n >= 10_000 else 300)
 seed = int(args[args.index("--seed") + 1]) if "--seed" in args else 20261114
 GUARD = 14 * 2**30
@@ -24,7 +25,7 @@ def run(arm):
     env = dict(os.environ, PYTHONPATH=os.path.join(ARMS[arm], "src"), OMP_NUM_THREADS="1",
                OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", VECLIB_MAXIMUM_THREADS="1",
                NUMEXPR_NUM_THREADS="1", PYTHONDONTWRITEBYTECODE="1")
-    cmd = [PY, os.path.join(HERE, "child.py"), ARMS[arm], case, str(n)] + (["--trace"] if trace else [])
+    cmd = [PY, os.path.join(HERE, "child.py"), ARMS[arm], case, str(n)] + (["--trace"] if trace else []) + (["--laps", str(laps)] if laps else [])
     start = time.perf_counter()
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env, cwd="/tmp")
     samples, lines, status = [], [], {"reason": None}
@@ -35,7 +36,8 @@ def run(arm):
             try:
                 total = sum(c.memory_info().rss for c in [p] + p.children(recursive=True))
             except psutil.Error:
-                break
+                # rev 4: a child that vanishes between listing and reading skips one sample.
+                time.sleep(0.02); continue
             samples.append((time.perf_counter(), total))
             if total > GUARD:
                 status["reason"] = "memory-guarded"; proc.kill(); break
