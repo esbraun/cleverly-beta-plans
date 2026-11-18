@@ -421,6 +421,14 @@ def c_hazard_postfit(n):
     return result, _after(result)
 
 
+def c_hazard_multi_postfit(n):
+    """A multi-node coin-policy hazard fit, then the post-fit replays (the capped=False route)."""
+    frame, cols = coin_panel(n, 4)
+    regimens = {"always": (1,) * 4, "coin": DynamicRegimen("coin", tuple(coin(k) for k in range(1, 5)))}
+    result = LTMLE(regimens, **_hazard_kwargs([1, 2, 3, 4])).fit(frame, **cols)
+    return result, _after(result)
+
+
 def _after(result):
     facade = result.diagnostics
     extra = {}

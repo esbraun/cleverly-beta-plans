@@ -20,7 +20,8 @@ Component / public entry point / owner:
   Owner: cloud thread "Cache longitudinal designs and release training state"; reviews: Opus
   medium subagents.
 Baseline revision / candidate revision / evidence directory:
-  main 70ccd44 / J2a e96e173, J2c f87e193 / rows/X106/J2/evidence/2026-11-18/
+  main 70ccd44 / J2a e96e173 (shipping head 30fabef adds a module-docstring rewording only),
+  J2c f87e193 / rows/X106/J2/evidence/2026-11-18/
   Main has since moved to 543c874 (C2c, continuous-time survival only); no file of either part
   overlaps it.
 Claim: J2a memory acceptance (S8 retained 1.74x, incremental RSS 1.66x), wall no worse, no
@@ -37,15 +38,16 @@ Measurement: fresh subprocess per arm, PYTHONPATH per worktree; imported path, H
   log ratios, t intervals. psutil RSS polling at 20 ms (rev 4: a psutil error skips one sample).
   Traced cells under tracemalloc in separate runs, two runs per arm, equal.
 Acceptance limits: plan rev 2 plus rev 3 and rev 4 declarations, each committed before the runs
-  it governs (rev 4's J2c-N1 count note, c1ec453, landed seconds after its first pair started;
-  it changes no limit).
+  it governs (rev 4's J2c-N1 count note, c1ec453, was committed with the first line of the
+  acceptance file; its count comes from the pilot alone and it changes no limit).
 Results: below.
 Semantics: every timed pair bitwise and isolation true. Untimed cells: below. Mutation controls:
   implementation reviews (the a1 and a3 controls stand; a2 and a4's left with their tests).
 Study impact: none (bitwise; c2 keeps the constants). No study or canonical file writes into a
   longitudinal result array (searched, below).
 Library/native decision: NumPy only.
-Verdict per component: pending acceptance re-review.
+Verdict per component: acceptance re-review READY for a1, a3, c1, c2; a2 and a4 withdrawn.
+  Its minor and nit findings are addressed below.
 Rollback: J2a and J2c are separate PRs; each reverts alone.
 ```
 
@@ -76,7 +78,8 @@ Ratios baseline over candidate unless marked c/b; 95% t intervals of the mean pa
 
 J2c's head did not change between rounds, so its round 1 memory and wall cells stand; only its
 10k wall cell was re-measured (rev 4 declaration 3). S8 at 10k, 20k and 30k refuses on the
-baseline with a singular GLM (`s8-refusals.log`).
+baseline with a singular GLM, and at 10k on the J2a candidate with the same error
+(`s8-refusals.log`).
 
 The J2a candidate is slower than round 1's (S8 100k wall ratio 0.90 against 0.75), consistent with
 T2: round 1's wall gain came partly from a2. The cache's docstring states that only the sources of
@@ -104,7 +107,9 @@ one-step), LTMLE survival, and the five rev 4 cells the review asked for: hazard
 (`targeting="one_step"`, which hazard MSM requires), hazard MTP (continuous baseline dose,
 `Shift(0.0)` and `Shift(0.5)`, 10 bins; the generator's discrete dose asks for `dose_atoms=`),
 hazard with two competing causes, hazard with `step_bound=0.5`, and a hazard fit followed by
-`truncation_curve`, `diagnostics.run_all()` and the placebo refuter.
+`truncation_curve`, `diagnostics.run_all()` and the placebo refuter. After the re-review, an
+eleventh: a multi-node coin-policy hazard fit followed by the same three calls, which replays
+through `_path_inputs(capped=False)` (`bit-r4b-*.jsonl`), bitwise.
 
 ## Read-only search
 

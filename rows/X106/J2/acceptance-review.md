@@ -94,3 +94,65 @@ seeds. Isolation holds on every run but T2 (explained). Every timed
 pair and all 31 J2a configurations are bitwise. M1 and P1 match `traced-j2a.jsonl`.
 `bfa58c5..9fd2f83` is docstring only. The J2a untimed list and the read-only search satisfy
 "Semantics and witnesses" and "Studies".
+
+## Re-review (packet rev 2, rev 4 declarations)
+
+Reviewed at `7684a1e`: the rev 4 declarations (`436f9dc`), the J2c-N1 count note (`c1ec453`),
+J2a head `e96e173` and J2c head `f87e193` (unchanged). I recomputed every rev 4 cell from
+`r4-*.jsonl` and `bit-r4-*.jsonl`, and ran `test_longitudinal_fit_cache.py` on `e96e173` (12
+passed).
+
+| component | verdict | reason |
+| --- | --- | --- |
+| a1 | READY | measured on `e96e173`: M1 1.736, M2 lower 1.655, M3 upper 0.928, P1 at most 0.986 (E8 to I32), P2 upper at most 1.015, N1 wall upper 0.973 (14 pairs), N2 passes; 31 configurations bitwise |
+| a3 | READY | same cells; bitwise |
+| a2, a4 | withdrawn | reverted on `e96e173`. Re-entry needs a new plan revision (declaration 1) |
+| c1 | READY | 10 bitwise cells including hazard MSM, MTP, two causes, `step_bound` and post-fit. N1 wall (median of 5 fits, 25 pairs) has difference upper 0.0128 s and ratio upper 1.066, so it passes on either route |
+| c2 | READY | H17 now lists the 1,600 and 8,000 rungs (19.5 and 97.7 MiB) |
+
+### Required changes from the first round
+
+1. **T1 and the a2/a4 claim:** done. The claim is withdrawn and no wall gain is claimed. The
+   packet adds that round 1's wall gain was partly a2: S8 100k is now 0.90 c/b, against 0.75 in
+   round 1.
+2. **Re-run on the shipped head:** done. Every J2a timed and traced row records HEAD `e96e173`.
+   The sentinel was regenerated, and isolation is true on all 112 timed and 20 traced runs.
+   Seeds 93, 95, 97 and 99 reproduce the arm orders. Every pair is bitwise. The traced runs are
+   repeated and equal to 0.02 MiB.
+3. **J2c bitwise cells:** done. HEAD is now recorded in every bit record. One gap remains (R1).
+4. **Count arithmetic:** done. The laps pilot (seed 101) reproduces: ratio count 355,
+   difference count 25 (s80 0.0479 s, mean 0.0100 s, halved gap). Seed 103 reproduces the
+   acceptance order.
+5. **Declaration timing and refusals:** done. `436f9dc` (20:07) precedes every rev 4 evidence
+   file, and `s8-refusals.log` records 10k, 20k and 30k (R3).
+6. **H17 listing and harness:** done. The sampler continues past a `psutil` error, and no rev 4
+   run has a fit stage without samples. `pd_base.json` and `pd_cand.json` are committed.
+
+### J2a branch diff (`70ccd44..e96e173`)
+
+The diff holds `_fit_cache.py`, a1's `cached` call sites, a3 in `fluctuation/iterative.py`,
+the decorator, docstrings and the test file. Nothing from a2 or a4 is left:
+- no held store, no `covariate_history`, `window_covariates` or `history_design` call site, no
+  `_check_presence` change;
+- no a2/a4 test or retargeted test (the reverts restore the markov-order and mixed-node tests);
+- no docs page change.
+
+Every `_fit_cache` export is still used, and the read-only wording names only a1's arrays.
+
+### Remaining findings
+
+**R1. Minor (c1).** `hazard_postfit` fits `point_survival`, a single treatment node. The
+`_path_inputs(capped=False)` rebuild is reached only by multi-node designs, so the multi-node
+replay still has no 10k bitwise cell. The route changes only whether the cap applies, and
+the implementation review found `truncation_curve` identical on a multi-node fit at n = 3,000,
+so I do not hold c1. A `hazard_multi_coin_iter` cell with `_after` would close it.
+
+**R2. Minor.** The pattern repeats: `c1ec453` commits the J2c-N1 count note together with the
+first acceptance line of `r4-accept-j2c.jsonl` (one baseline run). The count comes from the
+pilot alone, so this is harmless, but "before its acceptance pairs" needs that qualification.
+
+**R3. Nit.** `s8-refusals.log` shows only the baseline arm, while declaration 3 says both arms
+refuse.
+
+**R4. Nit.** The `_fit_cache.py` module docstring still opens "Built afresh at each read they
+cost time". It leans on the withdrawn wall claim.
