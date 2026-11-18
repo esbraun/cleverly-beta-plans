@@ -1,6 +1,8 @@
 # X106 part K5 comparison plan
 
-Rev 2, 2026-11-18. Rev 2 adopts every finding of [design review 1](design-review.md) (3 majors,
+Rev 2.1, 2026-11-18. Rev 2.1 adopts every finding of [design review 2](design-review-2.md) (5
+minors, 4 nits; K5a and K5b READY, measurement plan and witnesses REVISE), before any pilot; see
+"Rev 2.1" at the end. Rev 2 adopts every finding of [design review 1](design-review.md) (3 majors,
 6 minors, 4 nits; K5a REVISE, K5b READY); the table at the end says where. Owner: cloud thread "Reuse EP sieve predictions" (implementation, harness,
 acceptance). Design review and implementation review: Opus medium subagents, independent of the
 implementer's context. Plan: `rows/X106/plan.md` section 3.11 K5 ("`EPMethod`: reuse nuisance
@@ -90,8 +92,9 @@ nuisance fit.
   itself unusable and every member is evaluated itself, so the refusal text and order are today's.
   Any other exception (a `MemoryError`) propagates; after (1) only multi-size row sets evaluate
   the family, and the size-step evaluates the largest member there today anyway. Resolution of
-  the largest member happens only when the shared cache is built, which is under CV, where no
-  size can exceed the family and so `size_refusal` cannot fire (10).
+  the largest member happens only under CV, where no size can exceed the family and so
+  `size_refusal` cannot fire (10): in `EPEstimator` when the shared cache is built, in
+  `ep_fold_curve` eagerly at the top of its CV branch.
 - `EPCurve.predict` and `raw` route through private `_predict(frame, design)` and `_raw` that read
   a given design; the public methods pass `None` and evaluate as today. The fold predictor reads
   the held-out member design from the fold's `SieveDesigns`, keyed by the identity of the held-out
@@ -104,8 +107,9 @@ nuisance fit.
   fold's nuisance fit (rev 1 kept them alive through it: +27 MiB traced at 200k, design review).
   Within a fold the family design (`n_train x K`) is alive with one smaller member's `take` copy,
   where today one member at a time is alive; at the largest size the family is the member, as
-  today. In `check` the family and one copy coexist where today one member and `matrix_rank`'s
-  SVD copy do. One 1m pair after the release (`probe1m`, not counted): peak RSS 1,158 MiB against
+  today. In `check` the family, one member copy and `matrix_rank`'s SVD copy coexist, where today one
+  member and its SVD copy do. Within a fold the held-out family design is also live (`n_test x
+  K`). One 1m pair after the release (`probe1m`, not counted): peak RSS 1,158 MiB against
   1,266 MiB at baseline.
 
 ## Component K5b: the debiasing inputs read once per nuisance fit (E, bitwise)
@@ -169,31 +173,36 @@ counts: 5-pair pilot per cell, pilot pairs not counted, n the smallest count of 
 `t(0.975, n-1) s_80 / sqrt(n) <= gap`, REVISE above 30. For acceptance `gap = (log(pilot ratio)
 - log(threshold)) / 2`; for nonregression `gap = (log(limit) - log(pilot candidate-over-baseline
 ratio)) / 2` (9). A1 and A2 share pairs (one run records both stages); their n is the larger of
-the two. N2 is judged on A2's pairs and N5 on D1's 1m pairs extended to its own n.
+the two. N2 is judged on A2's pairs. A cell judging two metrics (N1, N4) takes the larger of the
+two metrics' n. N5 has its own 5-pair pilot and its own acceptance pairs; D1's descriptive 1m
+pairs are separate and count toward nothing.
 
 | cell | case, n | stage | rule |
 | --- | --- | --- | --- |
 | A1 | `default2`, 100k | `ep_own` | acceptance: lower 95% bound at least 1.10 |
-| A2 | `default2`, 100k | `fit` | acceptance: lower 95% bound at least 1.03 |
+| A2 | `default2`, 100k | `fit` | acceptance: lower 95% bound at least 1.05 (rev 1's value, restored in rev 2.1) |
 | A3 | `default5`, 100k | `ep_own` | acceptance: lower 95% bound at least 1.10 |
 | N1 | `default2`, 10k | `fit` | nonregression: upper 95% bound at most 1.10 (0.05 s floor); incremental stage RSS at most 1.05 (20 MiB floor) |
 | N2 | `default2`, 100k, A2's pairs | whole-process peak RSS | nonregression: upper bound at most 1.05 (20 MiB floor) |
 | N3 | `bspline`, 100k | `fit` | nonregression (only K5b applies): upper bound at most 1.05 |
-| N4 | `fixed`, 100k | `fit` and peak RSS | nonregression (no family is read): upper bounds at most 1.05 (1) |
-| N5 | `default2`, 1m | whole-process peak RSS | nonregression: upper bound at most 1.05, at least 3 pairs, sized by the formula; incremental RSS reported beside it (3) |
-| D1 | `default2`, 300k and 1m | `fit`, `ep_own` | descriptive, 3 pairs each (the 1m pairs count toward N5) |
+| N4 | `fixed`, 100k | `fit` and whole-process peak RSS | nonregression (no family is read): upper bounds at most 1.05 (0.05 s and 20 MiB floors) (1) |
+| N5 | `default2`, 1m | whole-process peak RSS | nonregression: upper bound at most 1.05 (20 MiB floor), n by the formula (at least 7, REVISE above 30); incremental RSS, `fit` and `ep_own` reported beside it (3) |
+| D1 | `default2`, 300k | `fit`, `ep_own`, peak RSS | descriptive, 3 pairs (1m is read from N5's pairs) |
 | D2 | `wide`, `logratio`, `default2` with `n_folds=10`, 100k; wide `Tensor(Cosine(W1, 15), Cosine(W2, 15))` at size 2, 200k | `fit`, `ep_own`, peak RSS | descriptive, 3 pairs each (8, 13) |
 | D3 | `rule`, 100k | `fit` | descriptive, 3 pairs |
 | B | every case at 10k; also weights, clusters, missing outcomes (10% of `Y` missing at random given `W1`), size 0 (`Sieve(..., size=0)` if accepted, else recorded as refused in both arms), a schedule `size=lambda n: 3`, `outside="clip"` on the modifiers, `Interactions(Additive(Cosine(W1, 4), Cosine(W2, 4)), 2)` under CV, `n_folds=3` and `n_folds=10`; `default2` and `rule` at 100k; one replicate key of `tests/studies/ep_cate.py:fit_replicate` run in each arm | digest | bitwise, one untimed pair each (timed pairs also compare digests) (8) |
 
-Observed on this container in rev 1 (single runs, not the timing machine; design review): A2
-about 1.08, A1 1.15 to 1.17. With A2's pilot near 1.08 against 1.03 the half-margin is about 0.024
-in log units, so a pilot `s_80` up to about 0.03 still sizes n at or below 30. Expected gains are
+Observed on this container in rev 1 (single runs, not the timing machine; design review 1): A2
+about 1.08, A1 1.15 to 1.17. Against A2's 1.05, a pilot ratio of 1.08 leaves a half-margin of
+about 0.014 in log units, so a pilot `s_80` up to about 0.038 still sizes n at or below 30
+(design review 2, finding 1, which corrects review 1's 0.016, the n = 7 bound); a noisier pilot
+is REVISE, which the procedure accepts as an outcome. Expected gains are
 modest because the Newton solves, the final least squares and the nuisance fits stay. With the
 default learner library (30 to 120 s per nuisance fit) the public gain is negligible; the
-`ep_own` cells measure what the change touches. One 1m pair (`probe1m`) gave `ep_own` 49.2 s
-against 49.4 s at baseline: at 1m the Newton solves and least squares dominate and the gain is
-within noise, which D1 records.
+`ep_own` cells measure what the change touches. Three 1m probe pairs (`probe1m` in
+`results.jsonl`, not counted; candidate `d96349b`, before the read-only views) gave baseline
+against candidate `ep_own` 49.2 against 49.4 s, 53.0 against 44.9 s and 50.7 against 45.2 s, and
+peak RSS 1,266, 1,282 and 1,266 MiB against 1,158 MiB each time. N5 reads 1m.
 
 Digest (8): SHA-256 of `fit.model.beta` (or `None`), the chosen debiasing's coefficients,
 `score_before`, `score_after`, `targeted_t` and `targeted_r`, `cv_risks`, `chosen`,
@@ -207,8 +216,8 @@ Budgets: 120 s per run at 100k and below, 600 s at 200k and above. Isolation as 
 arm's child has `PYTHONPATH=<arm worktree>/src`, records `cleverly.__file__` and HEAD, refuses a
 run imported from elsewhere; sentinel: whether `cleverly.estimators.ep` has `SieveDesigns`
 (absent at baseline, present at candidate). Pilot seeds 501 (A1/A2), 503 (A3), 505 (N1), 507
-(N3), 509 (N4), 510 (N5 and D1 1m); acceptance seeds 511, 513, 515, 517, 519, 520; descriptive
-521 to 528; bitwise 531.
+(N3), 509 (N4), 510 (N5 and D1 1m); acceptance seeds 511, 513, 515, 517, 519, 520 in the same order; descriptive 521 to 528;
+bitwise 531.
 
 ## Witnesses (fast suite, `tests/unit/test_ep_sieve_reuse.py`)
 
@@ -291,3 +300,46 @@ Two private helpers and their call sites; a regression reverts the commit.
 | 11 (nit) exactness wording | adopted |
 | 12 (nit) work-guard scope | adopted |
 | 13 (nit) weak references; D2 duplicate | adopted: weak references; `default5` removed from D2 |
+
+## Rev 2.1: design review 2 findings
+
+| finding | disposition |
+| --- | --- |
+| 1 (minor) A2 lowered on wrong arithmetic | adopted: A2 back to 1.05, the margin restated |
+| 2 (minor) 1m probe misreported | adopted: all three probe pairs reported with arms in order |
+| 3 (minor) N5 counts | adopted: N5 has its own pilot and formula n; D1 drops 1m; two-metric rule; N4 floors |
+| 4 (minor) no witness for the learner held-out read | adopted: work guard with a declared final learner expects `F + 2` in `EPEstimator.fit` and `F + 1` per `ep_fold_curve` call, with the mutation (always reading the held-out design) failing it |
+| 5 (minor) layout control skip probe | adopted: the fit-level control skips when the Fortran fit's digest equals the normal one |
+| 6 (nit) `assert_same_design` | adopted: strides and `f_contiguous` compared |
+| 7 (nit) release witness hides cycles; rule learner | adopted: the witness checks first without `gc.collect()` (reference counting alone must free the fold state), and a rule-learner release case is added |
+| 8 (nit) uncached rule-learner pieces | adopted: the rule learner reads its pieces through a module-level helper the `uncached` fixture patches |
+| 9 (nit) three sentences | adopted |
+
+## Rev 2.2 (2026-11-18, after the pilots, before any acceptance pair)
+
+Pilots (seeds 501 to 510, label `pilot` in `evidence/2026-11-18/results.jsonl`; they set n and
+count toward nothing):
+
+| cell | pilot | n by the formula |
+| --- | --- | --- |
+| A1 `ep_own`, 100k | ratio 1.213, sd of log ratio 0.021 | 7 |
+| A2 `fit`, 100k | 1.114, sd 0.020 | 7 |
+| A3 `default5` `ep_own`, 100k | 1.268, sd 0.054 | 8 |
+| N1 10k `fit` | candidate over baseline 0.94, sd 0.118 | 24 |
+| N3 `bspline` `fit`, 100k (5.2 s) | 1.000, sd 0.056 | 51: REVISE |
+| N4 `fixed` `fit`, 100k (0.80 s) | 0.984, sd 0.069 | 44 (above 30 also with the 0.05 s floor): REVISE |
+
+N3 and N4 are REVISE under plan 2.2 (M10): the container's run-to-run noise on these fits (about
+5 to 7% per pair) cannot resolve a 5% limit within 30 pairs. Neither cell measures a change of
+work: by construction and by the work guards, a fixed-size fit makes the same two basis
+evaluations as today (`test_a_single_size_never_evaluates_the_family`) and a B-spline sieve the
+same per-size evaluations, so the only code they run differently is reading the pieces once
+(fewer operations) and the read-only views (O(1)). The claim is therefore redesigned, not
+dropped: N3 and N4 become a deterministic nonregression, judged in the fast suite and once in
+the harness, that the candidate makes no more basis evaluations than the baseline on those fits
+(counted by wrapping `evaluate` in each arm's child: baseline and candidate both 2 for `fixed`;
+`M + 2FM + 1` for `bspline`, with `nuisance_pieces` reads `F + 1` against `FM + 1`), plus their
+peak RSS from the same pairs (pilot: `bspline` 7 to 13 MiB lower, `fixed` 0.6 to 3.8 MiB higher,
+inside the 20 MiB floor). Their timing is reported descriptively from the five pilot pairs and
+three more pairs per cell (seeds 517 and 519), with the observed bounds, and judges nothing.
+Every other cell keeps its rule; acceptance pair counts: A1/A2 7, A3 8, N1 24, N5 from its pilot.

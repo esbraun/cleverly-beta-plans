@@ -1,0 +1,19 @@
+{
+ "date": "2026-11-18",
+ "baseline": "70ccd44 (cleverly-tmle main, /tmp/claude-0/k5/base)",
+ "candidate": "1b8694a (branch claude/project-thread-sfxcmc, /tmp/claude-0/k5/cand); probe1m pairs ran on d96349b, bitwise and pilot cells on 1b8694a",
+ "python": "3.13.14",
+ "platform": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "affinity": "not pinned",
+ "memory_total_mib": 16088,
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "pandas": "3.1.1",
+ "threads": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR=1",
+ "rss_poll": "psutil process tree, 20 ms, parent side",
+ "guard": "12 GiB polled RSS",
+ "harness": "child.py, drive.py, stats.py copied from rows/X106/K8/evidence/2026-11-18 with the K5 cases",
+ "notes": "bitwise cells 'missing' and 'rule' failed in both arms on harness bugs (no missingness indicator; est.se attribute) and were rerun after the harness fix under label bitwise-r"
+}
