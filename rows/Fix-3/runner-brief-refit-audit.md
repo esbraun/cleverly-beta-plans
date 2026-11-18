@@ -426,6 +426,190 @@ Do not regenerate the screen. Commit only
 `fix3-refit-audit-3` from that HEAD, push it, and report its `refits` capture entry. Stop
 conditions as in step 2; `unselected_groups` in capture.json must be empty.
 
+## Step 7: main's new studies, then four regenerations (added 2026-11-18)
+
+Same machine, environment and cache (`~/fix3-refit-cache`) as before. Main merged ten studies
+into the screen. Seven of them read `refits` (absent) and need the scope and refit stages.
+`score-assessment` needs no run: its step 5 `settle.csv` already holds every replicate, and
+the screen now settles a power cell on its rejections against 0 (it reads `neutral` at
+1ca46cc3589df9d64ee3f9bb0d7293a9b212d700). Then four studies that moved are regenerated in full, as approved. Every stage
+commits and pushes its own results, so the tree is clean and `HEAD` equals its pushed upstream
+before each run.
+
+```bash
+cd ~/cleverly-tmle
+git status -s                             # must be empty
+git fetch origin claude/fix3-pr3 fix3-refit-audit
+git merge-base --is-ancestor origin/fix3-refit-audit 1ca46cc3589df9d64ee3f9bb0d7293a9b212d700 && echo ancestor-ok   # must print ancestor-ok
+git checkout -B fix3-refit-audit 1ca46cc3589df9d64ee3f9bb0d7293a9b212d700
+git push -u origin fix3-refit-audit       # a fast-forward; never force
+git rev-parse HEAD @{u}                   # both 1ca46cc3589df9d64ee3f9bb0d7293a9b212d700
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+export JOBS=$(nproc --all) CACHE=$HOME/fix3-refit-cache
+```
+
+If `git status -s` shows anything, the ancestor check prints nothing, or the push is refused:
+STOP and report. Each commit below uses the trailers of the earlier commits and is pushed with
+`git push origin fix3-refit-audit` (a fast-forward; never force). Do not open a PR.
+
+**7a: scope, projection and refits for the seven new studies (projected under 1 CPU-hour).**
+
+```bash
+S7="continuous-survival-functionals hazard-multinode hazard-time-varying hazard-time-varying-multinode known-mechanism-sample-weights known-score-att learned-rule-optimal-compositions"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit scope $S7 --jobs $JOBS --cache $CACHE > /tmp/fix3-7a-scope.log 2>&1; echo "exit $?"
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project $S7 > /tmp/fix3-7a-project.log 2>&1; tail -n 1 /tmp/fix3-7a-project.log
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit refits $S7 --jobs $JOBS --cache $CACHE > /tmp/fix3-7a-refits.log 2>&1; echo "exit $?"
+```
+
+The implementer's projection, from each study's committed run time per key: scope 79 keys,
+about 0.03 CPU-hours; R_a at most 1,580 keys, about 0.6 CPU-hours (if every group remained).
+**Stop limit for 7a: 5 CPU-hours** (wall hours x JOBS) over both fitting commands. Do not start
+the refits if the projection line exceeds 5. The stop conditions are those of steps 1 and 2, and
+`unselected_groups` must be absent from every `capture.json`.
+
+**7b: the screen for those eight studies.**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit $S7 score-assessment --jobs $JOBS > /tmp/fix3-7b-screen.log 2>&1; echo "exit $?"
+git diff --numstat tests/canonical/asymmetric-audit-screen.csv     # at most 8 changed lines
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit targets --settle
+```
+
+`targets --settle` lists only the studies that still need settling. It leaves out the four
+studies regenerated in 7d and every study a full refit already moved. If it prints nothing,
+skip 7c.
+
+**7c (only if 7b listed studies): settle them, with a cost cap of 20 CPU-hours.**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_refit project --settle > /tmp/fix3-7c-project.log 2>&1; tail -n 1 /tmp/fix3-7c-project.log
+nohup .venv/bin/python -u -m tests.studies.evidence.asymmetric_refit settle --jobs $JOBS --cache $CACHE > /tmp/fix3-7c-settle-1.log 2>&1 &
+echo $! > /tmp/fix3-refit.pid
+```
+
+If the projection line exceeds 10 CPU-hours, do not start the settle run: STOP and report the
+projection log. Stop the run if it passes 20 CPU-hours, and report. When it exits, rerun the 7b
+screen command for the settled studies only.
+
+Then commit 7a to 7c:
+
+```bash
+git add tests/canonical/asymmetric-refit tests/canonical/asymmetric-audit-screen.csv
+git status -s                             # nothing else may be modified or untracked
+git commit -m "Refit main's new studies for the PR 3 audit"
+git push origin fix3-refit-audit
+```
+
+**7d: regenerate four studies, cheapest first.** Each run writes into a new, empty scratch
+`--output` outside the repository, and each is committed and pushed before the next starts.
+
+| order | study | form | projected | stop at |
+| --- | --- | --- | --- | --- |
+| 1 | `refuter-calibration-band` | declared run, no comparator | 0.3 CPU-h | 1 CPU-h |
+| 2 | `cde-tmle` | full run, with its R comparator (container `cleverly-tmle-cde:2.1.1`) | 2.7 CPU-h | 6 CPU-h |
+| 3 | `weighted-ltmle` | full run, its committed R rows reused (`--skip-reference`) | 42 CPU-h | 85 CPU-h |
+| 4 | `ctmle-derivative` | full run, with its R comparator (container `cleverly-ctmle-reference:18de559`) | 171 CPU-h | 340 CPU-h |
+
+```bash
+mkdir -p /tmp/fix3-7d
+# 1. A declared run: it takes only --output, --jobs and --fresh, refuses to start unless the tree
+#    is clean, HEAD equals its upstream and the thread variables are 1, and copies its record
+#    into tests/canonical/refuter_calibration_band/ itself when it ends.
+.venv/bin/python -u -m tests.canonical.refuter_calibration_band.regenerate --output /tmp/fix3-7d/band-1 --jobs $JOBS > /tmp/fix3-7d/band-1.log 2>&1; echo "exit $?"
+# 2 to 4. The shared driver, into scratch; it copies nothing into the tree (see "Copy" below).
+nohup .venv/bin/python -u -m tests.canonical.tmle_cde.regenerate --output /tmp/fix3-7d/cde-1 --jobs $JOBS > /tmp/fix3-7d/cde-1.log 2>&1 &
+nohup .venv/bin/python -u -m tests.canonical.weighted_ltmle.regenerate --skip-reference --output /tmp/fix3-7d/wltmle-1 --jobs $JOBS > /tmp/fix3-7d/wltmle-1.log 2>&1 &
+nohup .venv/bin/python -u -m tests.canonical.ctmle_derivative.regenerate --output /tmp/fix3-7d/ctmle-1 --jobs $JOBS > /tmp/fix3-7d/ctmle-1.log 2>&1 &
+```
+
+Start each line only after the one before it has exited and been committed, saving its pid with
+`echo $! > /tmp/fix3-7d.pid`, and poll it. The shared driver has no guard of its own, but its
+manifest records `git status`, so a run started on a dirty tree records an unclean worktree:
+check `git status -s` is empty and `git rev-parse HEAD @{u}` agree before each start. The first
+run of a comparator builds its container if the image is missing, which needs `docker info` to
+work in the VM; if it does not, STOP and report.
+
+Do not pass `--fresh`, `--replicates` or `--skip-properties`. Do not pass `--skip-reference` to
+`cde-tmle` or `ctmle-derivative`: the driver refuses it for both, because each writes a
+study-specific extra artifact (and `cde-tmle` reads its comparator's result file in a hook).
+`weighted-ltmle` may reuse its R rows. It writes no extra artifact, and its committed run has no
+failures file. The two R files that changed since its run are declared result-neutral, with
+byte-for-byte witnesses, in `tests/canonical/provenance-revisions.md`. Its paired gate compares
+the R rows' own estimates and coverage, which the package's interval does not touch.
+
+A gated study whose verdict fails exits non-zero after writing its record. That is a result:
+commit it and go on. A run that crashes before it writes `manifest.json` into its `--output` is
+not: relaunch with a new empty `--output` (`-2`, `-3`, ...) and a new log name; its scratch and
+checkpoints resume. **Pause rule:** if another Fix study needs the machine, let the run in
+progress finish and commit it, then stop and report; the next run starts from the table.
+
+Copy, for runs 2 to 4 (run 1 copies itself):
+
+```bash
+out=/tmp/fix3-7d/cde-1; dir=tests/canonical/tmle_cde     # wltmle-1 weighted_ltmle; ctmle-1 ctmle_derivative
+ls $out                                                  # the study's artifacts and manifest.json only
+for f in failures.csv failure-accounting.csv property-failures.csv property-failure-accounting.csv property-failure-witnesses.parquet; do
+  [ -e $out/$f ] || rm -f $dir/$f                        # an old failure file must not outlive this run
+done
+cp $out/* $dir/
+```
+
+If an `--output` holds anything other than the study's artifacts and `manifest.json`, STOP and
+report its listing before copying. Commit each run:
+
+```bash
+git add tests/canonical/<dir>
+git status -s                             # only that study directory
+git commit -m "Regenerate <study> under the PR 3 intervals"
+git push origin fix3-refit-audit
+```
+
+**7e: the screen and the report.**
+
+```bash
+.venv/bin/python -u -m tests.studies.evidence.asymmetric_audit refuter-calibration-band cde-tmle weighted-ltmle ctmle-derivative --jobs $JOBS > /tmp/fix3-7e-screen.log 2>&1; echo "exit $?"
+.venv/bin/python -m pytest -q -p no:cacheprovider -n 4 tests/unit/test_asymmetric_audit.py > /tmp/fix3-7e-test.log 2>&1; tail -n 15 /tmp/fix3-7e-test.log
+git add tests/canonical/asymmetric-audit-screen.csv
+git commit -m "Screen the four regenerated PR 3 studies"
+git push origin fix3-refit-audit
+```
+
+Report to the Fix-3 thread through the coordinator:
+
+- each commit SHA; wall time and CPU-hours of 7a, 7c (if run) and each 7d run; the 7a and 7c
+  projection lines;
+- the exit code and the last 20 lines of each 7d log;
+- for each regenerated study, the rows whose `passed` or `property_passed` changed in
+  `properties.csv`, and whose `passed` changed in `performance-tests.csv` and
+  `equivalence.csv`, printed with
+
+  ```bash
+  for d in refuter_calibration_band tmle_cde weighted_ltmle ctmle_derivative; do
+    for f in properties.csv performance-tests.csv equivalence.csv; do
+      [ -e tests/canonical/$d/$f ] || continue
+      echo "== $d/$f"
+      .venv/bin/python - "$d" "$f" 1ca46cc3589df9d64ee3f9bb0d7293a9b212d700 <<'EOF'
+  import io, subprocess, sys
+  import pandas as pd
+  d, f, base = sys.argv[1:4]
+  path = f"tests/canonical/{d}/{f}"
+  old = pd.read_csv(io.StringIO(subprocess.run(["git", "show", f"{base}:{path}"], capture_output=True, text=True, check=True).stdout))
+  new = pd.read_csv(path)
+  keys = [c for c in ("property", "cell", "role", "scenario", "estimand", "implementation") if c in new.columns]
+  cols = [c for c in ("passed", "property_passed") if c in new.columns]
+  joined = old[keys + cols].merge(new[keys + cols], on=keys, how="outer", suffixes=("_old", "_new"))
+  changed = joined.loc[[any(str(r[f"{c}_old"]) != str(r[f"{c}_new"]) for c in cols) for _, r in joined.iterrows()]]
+  print(changed.to_string(index=False) if len(changed) else "no change")
+  EOF
+    done
+  done
+  ```
+
+- the screen's disposition counts and its `refits`/`moved` table, printed as in step 3;
+- the last 15 lines of the test log.
+
+Do not interpret the results.
+
 ## Report
 
 To the Fix-3 thread via the coordinator:
