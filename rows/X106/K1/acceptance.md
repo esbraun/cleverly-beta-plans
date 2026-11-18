@@ -39,7 +39,10 @@ Semantics: every pair bitwise identical in the whole-fit digest. Unit witnesses
 Library/native decision: NumPy only.
 Verdict: READY (implementation review READY; every acceptance cell passes).
 Rollback / follow-up owner: revert the K1a PR; counterfactual_design is unchanged for its callers.
-  Post-merge 100k check: pending.
+  Post-merge check (done 2026-11-18, main before K1a b2cc2573 against main after #698 96b09c65,
+  `run_postmerge.sh`, `postmerge.log`, 3 pairs each, all isolation_ok and bitwise): 300k, p = 50
+  tracemalloc peak of fit 899.1 MiB to 670.3 MiB; 100k fit time unchanged (0.35 to 0.43 s both
+  arms). Consistent with acceptance.
 ```
 
 | cell | pairs | baseline | candidate | result | limit | verdict |

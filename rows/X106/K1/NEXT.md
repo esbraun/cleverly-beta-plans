@@ -39,3 +39,7 @@ So step 1 above is done except the S RSS read; next is step 2 (acceptance.md, im
   green, post-merge 100k check.
 - K1c: rebased as `claude/x106-k1c-main` (7148fc44 on main 5d34744c). Pilots and acceptance done,
   all pass (`acceptance.md`). Next: implementation review (`implementation-review-k1c.md`), PR, merge.
+
+## 2026-11-18 done
+
+K1a merged (#698), K1c merged (#711), post-merge check recorded in `acceptance.md`. Nothing left.
