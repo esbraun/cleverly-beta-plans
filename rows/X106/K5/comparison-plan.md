@@ -1,6 +1,6 @@
 # X106 part K5 comparison plan
 
-Rev 2.1, 2026-11-18. Rev 2.1 adopts every finding of [design review 2](design-review-2.md) (5
+Rev 2.3, 2026-11-18 (see "Rev 2.3" and "Rev 2.2" at the end). Rev 2.1, 2026-11-18. Rev 2.1 adopts every finding of [design review 2](design-review-2.md) (5
 minors, 4 nits; K5a and K5b READY, measurement plan and witnesses REVISE), before any pilot; see
 "Rev 2.1" at the end. Rev 2 adopts every finding of [design review 1](design-review.md) (3 majors,
 6 minors, 4 nits; K5a REVISE, K5b READY); the table at the end says where. Owner: cloud thread "Reuse EP sieve predictions" (implementation, harness,
@@ -343,3 +343,22 @@ peak RSS from the same pairs (pilot: `bspline` 7 to 13 MiB lower, `fixed` 0.6 to
 inside the 20 MiB floor). Their timing is reported descriptively from the five pilot pairs and
 three more pairs per cell (seeds 517 and 519), with the observed bounds, and judges nothing.
 Every other cell keeps its rule; acceptance pair counts: A1/A2 7, A3 8, N1 24, N5 from its pilot.
+
+Rev 2.2 was saved at 16:42 while the N5 pilot (label `pilot`, seed 510) was still running; its
+N3 and N4 rows were fixed from the A1 to N4 pilots, and the N5 pilot set only N5's n. Arm order
+within each pair is drawn from the cell's declared seed (`drive.py`), as in every cell above.
+
+## Rev 2.3 (2026-11-18, after the acceptance review, before these pairs)
+
+The [acceptance review](acceptance-review.md) found (M1) that rev 2.2 kept N4's peak-memory limit
+but counted no pairs for it, and gave N3 no memory rule. Rev 2.3 adds both, with no change to any
+other cell and no limit moved:
+
+| cell | case, n | metric | rule | pairs |
+| --- | --- | --- | --- | --- |
+| N3m | `bspline`, 100k | whole-process peak RSS | nonregression: upper 95% bound of candidate over baseline at most 1.05, or the candidate's median excess at most 20 MiB (the floor) | 7, seed 541, label `accept23` |
+| N4m | `fixed`, 100k | whole-process peak RSS | the same | 7, seed 543, label `accept23` |
+
+n = 7, the minimum: the 13 pairs on record for these cases (pilot, descriptive, count) have peak
+RSS within a few MiB of each other in both arms, so the formula gives 7. Pilot, descriptive and
+count pairs stay uncounted. The N3 and N4 timing stays descriptive and judges nothing.
