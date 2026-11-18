@@ -1,7 +1,10 @@
 # X106 part L progress and handoff
 
 Thread "Budget the assessment cache" (cmsg_01SGEzGjUnRawkmyRzYxJfL97YHyGx1hjCTeEoxpRQptSD).
-Paused 2026-11-15 00:5xZ on Eric's usage stop. Nothing is open on GitHub (no PR in either repo).
+Paused 2026-11-15 00:5xZ on Eric's usage stop; resumed 2026-11-18 00:13Z.
+
+- 2026-11-18: code rebased on main 5d34744c; new witnesses 59/59; plan rev 4 then rev 4.1; design review round 4 READY.
+- 2026-11-18: implementation review MERGE AFTER FIXES (`implementation-review.md`); all majors and minors remediated (see its Remediation section). Next: re-run budget module + targeted tests, docs build, acceptance M1-M7, PR.
 
 ## State
 

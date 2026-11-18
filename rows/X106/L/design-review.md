@@ -828,3 +828,111 @@ say so.
   `crossfit.py:1348` (finding 25).
 - **The `refit` re-declaration.** No default `assess()` report moves, but argument-carrying
   reports do, which breaks the mode-E claim. Classify in the cache only (finding 22).
+
+## Round 4 (rev 4)
+
+Reviewed: `rows/X106/L/comparison-plan.md` rev 4 (commit `0019e8c`), against round 3's findings
+22 to 29. Reviewer: Opus design review (medium), 2026-11-18, independent of the implementer's
+context. Method: the rev-4 diff and full text, plus source reading of the candidate working tree
+on `claude/project-thread-bqc5rh` (`_assessment_cache.py`, the eviction rule at the end of
+`assessment.py`, `learners/crossfit.py`) only to check that plan statements can be realized, and a
+`grep` of `src/` for thread and executor constructors. No test suite or snippet was run.
+
+### Verdict
+
+| component | verdict | gating findings |
+| --- | --- | --- |
+| L budgeted assessment cache | READY | none; fold 30 to 33 into the text before the implementation review, no re-review needed |
+
+The round-3 major (22) is resolved: the classification lives in the cache rule, the rows stay
+unchanged, and section 2's mode-E claim holds again. The candidate rule confirms this can be built
+(`_cache_eviction_rule` returns `False` on a truthy `assume_consistent_mechanism` before it
+resolves the row, and it changes no row). What remains is wording: two places where rev 4
+contradicts itself, one witness that cites a measurement that cannot see it, and several partial
+carries of round-3 nits. Counts: **blocker 0, major 0, minor 2, nit 2.**
+
+### Resolution of round-3 findings
+
+- **22. Resolved.** The row re-declaration is gone, and 3.3 classifies in the cache and records the
+  cost under-declaration as a roadmap note outside L. W9h asserts the argument-carrying `assess`
+  still runs the bound. Its "M7 compares the bytes" clause is wrong (finding 31).
+- **23. Partly.** The alias rule is fixed. The alias is pinned only when the primary is retained
+  and pinned, and the budget drops it otherwise. The candidate `_invoke` does exactly this
+  (`evictable=primary not in cache or _is_evictable(cache, primary)`). The `evictable=` override is
+  named. "Otherwise the rule" is still loose about how a direct `_cached` site such as
+  `truncation_curve` gets its fit-dependent class. The candidate rule re-resolves the row with
+  `_capability_for_arguments(name, kwargs)`, so the plan should say that. The W5 case (an
+  `omitted_confounding` call with `cf_y=None` under a sub-entry budget retains neither key) and the
+  W9c check that every `_cached` site is classified were not added (finding 33).
+- **24. Partly.** The design now holds references with `is` checks, overrides the four deleting
+  methods, binds eagerly in `__setstate__`, and adds "a removed evictable key written again" to W7.
+  That closes `id` reuse. The persistence paragraph now contradicts itself, W7 lacks the
+  load-then-overwrite case, and the retention of an overwritten value is unstated (finding 30).
+- **25. Partly.** The three sites are classified safe, with reasons. But
+  `learners/crossfit.py:1348` is still in the production-marker list one sentence earlier
+  (finding 32). The candidate marks only in `_fresh_seed` (`crossfit.py:1412`), not in
+  `random_partition`, which is right.
+- **26. Resolved.** W9d classifies every direct `.fit(` outside `fit_learner` per file with a
+  count, so a new bypassing site fails the scan. 3.3 still names only the groups, not the table. A
+  pointer to W9d would finish it.
+- **27. Partly.** 3.4 names the test (`test_every_stop_object_of_an_answer_belongs_to_the_fit`),
+  but section 4 still has no W4c entry. Its mutation control (an evictable report that owns a fresh
+  `LinearRegression` fails) is absent (finding 33).
+- **28. Partly.** W9e covers the raising member. 3.3 does not say that the frame is restored in
+  `finally`. W1's `tracemalloc` sentence still does not drop the returned `AssessmentReport` before
+  it measures `elements` (finding 33).
+- **29. Partly.** W9f (all `KINDS` in the sweep), W9i (thread scan) and the "declared `refit` at the
+  baseline" wording landed. W9i is realizable: `grep` finds no `threading.Thread`,
+  `ThreadPoolExecutor`, `ProcessPoolExecutor` or `Thread(` under `src/`. W9g names the two
+  derived-ratio cases, but not how the unguarded DR-TMLE fixture is built. W1's `drtmle` sentence is
+  still conditional ("guarded only if `refits_reduced_regressions` holds"), although the kind is
+  guarded (finding 33).
+
+### 30. Minor. The persistence paragraph contradicts itself, and W7 misses two of finding 24's cases
+
+Rev 4 keeps "an explicit `__setstate__` ... that never reads the items (copy applies state before
+items, pickle after)" and appends "on restore, each evictable key binds to its value at once, which
+is safe because pickle applies the items before the state and the copies build the items first".
+Binding at once reads the items, so "never reads the items" is now false. The copy clause is moot:
+`__copy__` and `__deepcopy__` are defined, so no copy path reaches `__reduce__` or `__setstate__`.
+The candidate `__setstate__` reads items (`dict.__getitem__(self, key) for key in evictable if key
+in self`), which matches the second sentence, not the first. Two parts of finding 24 also did not
+land. W7 has no "`pickle.loads`, then overwrite an evictable key before any read → pinned" case.
+The plan does not say that an outside overwrite (`update`, `|=`, `cache[k] = v`) leaves the old
+value held by the record, uncounted in `nbytes`, until the next prune. Change: replace the
+`__setstate__` sentence with "an explicit `__setstate__` taking `(max_bytes, evictable keys)` binds
+each key to the value already present (pickle, cloudpickle and joblib apply items before `BUILD`)
+and drops absent keys; the copy methods build their own records and never reach it". State the
+overwrite retention, or prune the stale record at every filing and read. Add the load-then-overwrite
+case to W7.
+
+### 31. Minor. W9h says M7 compares the bytes, but M7's workload never makes that request
+
+M7 compares "every returned report of `W`", and `W` is `sensitivity.elements` plus a bare
+`assess()` on a multi-arm fit. It has no C-TMLE fit and no `assume_consistent_mechanism` argument.
+So nothing compares the argument-carrying report bitwise, which round 3 asked for. Change: in
+W9h, compare the candidate's items, statuses and report pickle bytes with an unbudgeted candidate
+run whose rule is replaced by "pin everything" (that run is the baseline's filing path), and drop
+"M7 compares the bytes". Do not add a C-TMLE fit to the M cells.
+
+### 32. Nit. `learners/crossfit.py:1348` is listed both as a marker site and as safe
+
+3.3 rule 2 lists "`learners/crossfit.py:1348` and `:1411`" among the production markers, then
+classifies `:1348` as never drawing entropy. Change: the marker list should read
+"`learners/crossfit.py:1411` (`_fresh_seed`)".
+
+### 33. Nit. Carry the remaining parts of 23, 27, 28 and 29 into section 4
+
+- Add a W4c bullet under W4 with the stop-object reachability check and its `LinearRegression`
+  mutation control (27).
+- In W1, drop the returned `AssessmentReport` before the `elements` `tracemalloc` read. Replace the
+  conditional `drtmle` sentence with "the `drtmle` kind is guarded, so its derived ratio is pinned;
+  the evicted case is W9g's unguarded fixture". Say how W9g builds that fixture (28, 29).
+- Add to W5 the above-budget alias case (`omitted_confounding` with `cf_y=None` under a budget below
+  one entry retains neither key). Add to W9c: every literal `_cached` call site is either covered
+  by the rule's operation list or passes `evictable=` (23). In rule 3, say the rule re-resolves the
+  row with `_capability_for_arguments` from the request's own arguments.
+- In 3.3 rule 2, state that `_cached` restores the frame in `finally`, and point the
+  bypassing-fit sentence to W9d (26, 28).
+- Fix the W9 citations: the header should cite 22 to 29, (f) is finding 29's point and not 28, and
+  (e) is 28.
