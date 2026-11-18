@@ -1,0 +1,295 @@
+CALIBRATION
+  calibration_density_G            draws 1200 se_ratio 0.9888 coverage 0.9483 plug_in 0.9853 departure False bias_z -0.81 -> 0.9975 ok
+  calibration_density_T            draws 800 se_ratio 0.9940 coverage 0.9437 plug_in 0.9943 departure False bias_z +0.28 -> 0.9975 ok
+  calibration_density_C            draws 1200 se_ratio 1.0085 coverage 0.9592 plug_in 0.9889 departure False bias_z +1.06 -> 0.9975 ok
+  calibration_dr_G                 draws 400 se_ratio 0.9809 coverage 0.9425 plug_in 0.9409 departure False bias_z +2.16 -> 0.9975 ok
+  calibration_dr_T                 draws 800 se_ratio 0.9846 coverage 0.9475 plug_in 0.9686 departure False bias_z -0.70 -> 0.9975 ok
+  calibration_classifier_G         draws 400 se_ratio 1.0222 coverage 0.9600 plug_in 0.8782 departure False bias_z -0.62 -> nan STOP: calibration_classifier_G: plug-in 0.878; extend by 400
+  calibration_classifier_T         draws 400 se_ratio 1.0049 coverage 0.9475 plug_in 0.9950 departure False bias_z -0.09 -> 0.9975 ok
+  calibration_LTMLE                draws 400 se_ratio 0.9799 coverage 0.9275 plug_in 0.1620 departure False bias_z +0.85 -> nan STOP: calibration_LTMLE: plug-in 0.162; extend by 400
+  calibration_SDR                  draws 400 se_ratio 1.0120 coverage 0.9475 plug_in 0.9777 departure False bias_z -0.91 -> 0.9975 ok
+  family nan
+NOISE POWER
+  calibration_density_G            spread 1.0071 bound 1.5227
+  calibration_classifier_G         spread 0.9796 bound 1.5227
+  calibration_LTMLE                spread 1.1095 bound 1.5227
+IC GAP
+  G: median 2000 0.0486 (bound 0.1), median 20000 0.0157, tail exceedances 1/3000 (bound 0.1), pass 0.9852
+  T: median 2000 0.0301 (bound 0.05), median 20000 0.0082, tail exceedances 0/3000 (bound 0.04), pass 0.9950
+  C: median 2000 0.0318 (bound 0.1), median 20000 0.0135, tail exceedances 1/3000 (bound 0.1), pass 0.9840
+  B: median 2000 0.0190 (bound 0.04), median 20000 0.0058, tail exceedances 0/3000 (bound 0.03), pass 0.9950
+  U: median 2000 0.0202 (bound 0.04), median 20000 0.0068, tail exceedances 0/3000 (bound 0.03), pass 0.9950
+  family 0.9550 (floor 0.85)
+CLUSTERS pass 1.0000
+WHOLE STUDY nan (floor 0.9)
+BOOSTER
+{
+ "G": {
+  "median_2000": 0.4585350423,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 2,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 3,
+  "above_1": 2,
+  "reopened": false,
+  "median_20000": 0.1249833039,
+  "tail_20000": {
+   "draws": 10,
+   "above_05": 0,
+   "holds": true
+  },
+  "fall": {
+   "ratio": 0.2725708886,
+   "holds": true
+  }
+ },
+ "T": {
+  "median_2000": 0.4687421889,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 3,
+   "above_3": 1,
+   "holds": false
+  },
+  "ceiling": 6,
+  "above_1": 3,
+  "reopened": false,
+  "median_20000": 0.09555812653,
+  "tail_20000": {
+   "draws": 10,
+   "above_05": 0,
+   "holds": true
+  }
+ },
+ "C": {
+  "median_2000": 0.3499418528,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 0,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 2,
+  "above_1": 0,
+  "reopened": false,
+  "median_20000": 0.09881450668,
+  "tail_20000": {
+   "draws": 10,
+   "above_05": 0,
+   "holds": true
+  },
+  "fall": {
+   "ratio": 0.2823740742,
+   "holds": true
+  }
+ },
+ "S": {
+  "median_2000": 0.2350309632,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 0,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 2,
+  "above_1": 0,
+  "reopened": false,
+  "median_20000": 0.07476486238,
+  "tail_20000": {
+   "draws": 10,
+   "above_05": 0,
+   "holds": true
+  }
+ },
+ "B": {
+  "median_2000": 0.3195607107,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 1,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 8,
+  "above_1": 1,
+  "reopened": false
+ },
+ "U": {
+  "median_2000": 0.4122105366,
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 2,
+   "above_3": 1,
+   "holds": false
+  },
+  "ceiling": 4,
+  "above_1": 2,
+  "reopened": false
+ }
+}
+LEARNED
+{
+ "B": {
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 0,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 8,
+  "above_1": 0,
+  "reopened": false,
+  "boosting": {
+   "median": 0.2902307991,
+   "pre_fix_median": 0.4253738,
+   "support_ignored_median": 0.3587020376,
+   "holds": true
+  },
+  "pooled_logistic": {
+   "median": 0.2086181003,
+   "pre_fix_median": 0.5691627672,
+   "support_ignored_median": 0.2379478199,
+   "holds": true
+  }
+ },
+ "U": {
+  "tail_2000": {
+   "draws": 20,
+   "above_1": 0,
+   "above_3": 0,
+   "holds": true
+  },
+  "ceiling": 4,
+  "above_1": 0,
+  "reopened": false,
+  "boosting": {
+   "median": 0.3658298362,
+   "pre_fix_median": 0.9973424605,
+   "support_ignored_median": 0.4663071177,
+   "holds": true
+  },
+  "pooled_logistic": {
+   "median": 0.2750204605,
+   "pre_fix_median": 0.485786538,
+   "support_ignored_median": 0.3091518373,
+   "holds": true
+  }
+ }
+}
+STACKED
+{
+ "G": {
+  "draws": 5,
+  "above_1": 0,
+  "above_3": 0,
+  "holds": true
+ },
+ "T": {
+  "draws": 5,
+  "above_1": 0,
+  "above_3": 0,
+  "holds": true
+ },
+ "C": {
+  "draws": 5,
+  "above_1": 0,
+  "above_3": 0,
+  "holds": true
+ },
+ "S": {
+  "draws": 5,
+  "above_1": 0,
+  "above_3": 0,
+  "holds": true
+ }
+}
+CLASSIFIER_STEPS
+{
+ "T": {
+  "with_steps_fall": 0.5877335217,
+  "without_steps_fall": 1.083589418,
+  "holds": true
+ },
+ "Gcap": {
+  "steps_ratio_2000": 0.4534794981,
+  "holds": true
+ },
+ "Bp2": {
+  "steps_ratio_2000": 0.641537803,
+  "holds": true
+ },
+ "G": {
+  "steps_ratio_2000": 0.9575957241,
+  "holds": true
+ },
+ "C": {
+  "steps_ratio_2000": 1.083772674,
+  "holds": true
+ },
+ "S": {
+  "steps_ratio_2000": 1.008790229,
+  "holds": true
+ }
+}
+CLASSIFIER_DR
+{}
+REPORTED_CALIBRATION
+{}
+BREACHES
+[
+ {
+  "label": "boosting_B_n2000",
+  "replicate": 15,
+  "ratio_error": 1.531144329,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_G_n2000",
+  "replicate": 2,
+  "ratio_error": 1.068199904,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_G_n2000",
+  "replicate": 4,
+  "ratio_error": 2.626252017,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_T_n2000",
+  "replicate": 1,
+  "ratio_error": 1.72323453,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_T_n2000",
+  "replicate": 6,
+  "ratio_error": 5.144850165,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_T_n2000",
+  "replicate": 17,
+  "ratio_error": 1.023072081,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_U_n2000",
+  "replicate": 3,
+  "ratio_error": 6.2954373,
+  "route": "learner_limitation"
+ },
+ {
+  "label": "boosting_U_n2000",
+  "replicate": 12,
+  "ratio_error": 1.083066771,
+  "route": "learner_limitation"
+ }
+]
+REPORTED classifier S calibration
+  draws 400 se_ratio 0.9844 coverage 0.9525
+PROVISIONAL whole study if both pending arms end at target: 0.9338 (each arm 0.9975, gap 0.9550, clusters 1.0000)
+  calibration_classifier_G 400-draw plug-in 0.8782; covered 384/400
+  calibration_LTMLE 400-draw plug-in 0.1620; covered 371/400
