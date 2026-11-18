@@ -1,4 +1,6 @@
-"""Drive X106 part J1 pairs. Usage: drive.py CASE N PAIRS LABEL [--trace] [--budget S] [--seed K]
+"""Drive X106 part J1 pairs. Usage: drive.py CASE N PAIRS LABEL [--trace] [--budget S] [--seed K] [--out FILE] [--arms base,cand]
+
+Resumes: pairs (and arms) already in --out for this label, case and n are skipped.
 
 Runs PAIRS baseline/candidate pairs, each arm a fresh child with PYTHONPATH set to its worktree,
 arm order per pair drawn from a seeded generator. Polls the child's process tree RSS every 20 ms,
@@ -71,20 +73,32 @@ def run(arm):
 
 
 rng = np.random.default_rng(seed)
-out = open(os.path.join(HERE, "results.jsonl"), "a")
+out_path = args[args.index("--out") + 1] if "--out" in args else os.path.join(HERE, "results.jsonl")
+done = set()
+if os.path.exists(out_path):
+    for line in open(out_path):
+        r = json.loads(line)
+        if r["label"] == label and r["case"] == case and r["n"] == n:
+            done.add((r["pair"], r["arm"]))
+out = open(out_path, "a")
 component = "J1"
 arms_arg = args[args.index("--arms") + 1].split(",") if "--arms" in args else None
 for k in range(pairs):
     order = ["base", "cand"] if rng.random() < 0.5 else ["cand", "base"]
     if arms_arg:
         order = [a for a in order if a in arms_arg]
+    if all((k, a) in done for a in order):
+        continue  # resumed: this pair is already recorded (the order draw still advances)
     recs = {}
     for arm in order:
+        if (k, arm) in done:
+            continue
         rec = run(arm); rec["pair"] = k; rec["order"] = order
         ident = rec["identity"]
         ok = (ident.get("imported", "").startswith(os.path.realpath(ARMS[arm]) + os.sep)
               and ident.get("sentinels", {}).get(component) == expected[arm][component]
-              and expected["base"][component] != expected["cand"][component])
+              and expected["base"][component] != expected["cand"][component]
+              and ident.get("head") == expected[arm]["head"])
         rec["isolation_ok"] = ok
         out.write(json.dumps(rec) + "\n"); out.flush(); recs[arm] = rec
     same = (recs["base"]["result"].get("digest") == recs["cand"]["result"].get("digest")) if len(recs) == 2 else None

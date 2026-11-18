@@ -2,8 +2,8 @@
 
 Writes JSON lines to stdout: identity (imported path, HEAD, sentinel), stage markers with the
 child's own RSS, and digests of the fit. Run with PYTHONPATH=ARM_ROOT/src and thread variables 1.
-CASE: timing (the assessment probe's survival_ctmle call), s1 (p = 6, four nodes), s2 (five
-selection folds), or a witness name w1..w9 (see the comparison plan).
+CASE: timing (the assessment probe's survival_ctmle call), s1 (p = 6, four nodes), s1p2 (s1's law
+without the four added columns: p = 2, four nodes), s2 (five selection folds), or a witness name w1..w9 (see the comparison plan).
 """
 import dataclasses, hashlib, json, os, subprocess, sys, time, tracemalloc, types, warnings
 
@@ -89,7 +89,7 @@ def sha(v):
 
 
 def frame_of(case, n):
-    times = 4 if case == "s1" else 2
+    times = 4 if case in ("s1", "s1p2") else 2
     frame, _ = make_point_survival(n=n, seed=20261114, n_times=times)
     base = ["W1", "W2"]
     if case == "s1":
@@ -103,7 +103,7 @@ def build(case, n):
     regimens = {"always": 1, "never": 0}
     settings = dict(outcome_learner=GLM(family="binomial"), n_folds=3, random_state=20261114,
                     simultaneous=False, survival_model="hazard", selection_folds=3)
-    if case in ("timing", "s1", "s2"):
+    if case in ("timing", "s1", "s1p2", "s2"):
         frame, base, grid = frame_of(case, n)
         data = LongitudinalData.from_time_to_event(frame, time="time", event="event", treatment="A",
                                                    baseline=base, grid=grid)
@@ -156,4 +156,5 @@ counts = {repr(k): [list(getattr(v, f, ()) or ()) for f in ("target_solves", "ca
 emit(event="stage_end", stage="digest", rss=rss(), t=time.perf_counter())
 emit(event="result", digest=digest, parts=parts, counts=counts,
      psi={k: float(e.psi) for k, e in result.estimates.items()},
+     warning_texts=sorted(f"{w.category.__name__}: {w.message}" for w in caught),
      restarts=any(any(s > 0 for s in v.n_steps) for v in result.selection.values()))
