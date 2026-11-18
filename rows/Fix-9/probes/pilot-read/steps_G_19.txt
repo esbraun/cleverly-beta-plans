@@ -1,0 +1,13 @@
+G draw 19 steps=True: ratio error 0.0855; top-10 share 0.909; mean r_n 0.999 mean r0 0.991
+G draw 19 steps=False: ratio error 0.0311; top-10 share 0.318; mean r_n 1.003 mean r0 0.991
+  train min/max by fold: [-3.83, -4.04, -4.04, -4.04, -4.04] [6.1, 7.38, 7.38, 7.38, 7.38]
+  rows where the steps add most squared error:
+   a=+7.382 c=2.26 r0=7.785 with=0.011 without=8.047 step(obs)=1 step(policy)=0
+   a=+5.249 c=0.25 r0=7.394 with=8.018 without=7.958 step(obs)=1 step(policy)=1
+   a=-3.226 c=0.26 r0=0.170 with=0.014 without=0.161 step(obs)=0 step(policy)=1
+   a=-2.864 c=1.07 r0=0.140 with=0.000 without=0.134 step(obs)=0 step(policy)=1
+   a=+4.747 c=0.80 r0=4.628 with=5.123 without=5.104 step(obs)=1 step(policy)=1
+   a=-3.524 c=0.36 r0=0.142 with=0.012 without=0.135 step(obs)=0 step(policy)=1
+   a=-3.833 c=0.41 r0=0.121 with=0.000 without=0.121 step(obs)=0 step(policy)=1
+   a=-3.494 c=0.79 r0=0.119 with=0.000 without=0.113 step(obs)=0 step(policy)=1
+  added squared error by dose band (quantile cuts 1,5,25,50,75,95,99%): [0.11, -0.003, -0.024, -0.003, 0.006, 0.019, -0.052, 60.179]

@@ -1,0 +1,3 @@
+pre_fix G: mean z -1.597 (se 0.058), SD z 1.007, coverage 0.620 over 300
+both_wrong G (TMLE): mean z +1.962 (se 0.114), SD z 0.880, coverage 0.467 over 60
+both_wrong T (TMLE): mean z +1.819 (se 0.136), SD z 1.050, coverage 0.550 over 60

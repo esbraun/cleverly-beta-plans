@@ -1,0 +1,4 @@
+{"draw": 11, "variant": "shipped", "gap": 0.120554, "bins": 94, "top_rows": 1, "bottom_rows": 25, "max_ratio_rel": 0.1062}
+{"draw": 11, "variant": "thin3", "gap": 0.061168, "bins": 92, "top_rows": 26, "bottom_rows": 25, "max_ratio_rel": 0.5867}
+{"draw": 12, "variant": "shipped", "gap": 0.068671, "bins": 94, "top_rows": 1, "bottom_rows": 24, "max_ratio_rel": 0.3171}
+{"draw": 12, "variant": "thin3", "gap": 0.053652, "bins": 92, "top_rows": 28, "bottom_rows": 24, "max_ratio_rel": 0.457}

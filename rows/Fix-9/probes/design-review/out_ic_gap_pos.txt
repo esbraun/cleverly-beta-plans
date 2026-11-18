@@ -1,0 +1,9 @@
+G: med2k 0.0462 med20k 0.0200 max20k 0.1206 fall 0.433 | P(fall) 1.000 P(2k bound) 1.000 P(each 20k, plug-in) 0.738
+T: med2k 0.0323 med20k 0.0085 max20k 0.0258 fall 0.264 | P(fall) 1.000 P(2k bound) 1.000 P(each 20k, plug-in) 0.982
+C: med2k 0.0338 med20k 0.0179 max20k 0.0402 fall 0.528 | P(fall) 0.917 P(2k bound) 1.000 P(each 20k, plug-in) 1.000
+B: med2k 0.0183 med20k 0.0070 max20k 0.0115 fall 0.385 | P(fall) 1.000 P(2k bound) 1.000 P(each 20k, plug-in) 0.999
+U: med2k 0.0217 med20k 0.0076 max20k 0.0092 fall 0.349 | P(fall) 1.000 P(2k bound) 1.000 P(each 20k, plug-in) 1.000
+
+real	3m18.723s
+user	3m7.232s
+sys	0m10.397s
