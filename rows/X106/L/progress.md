@@ -6,6 +6,7 @@ Paused 2026-11-15 00:5xZ on Eric's usage stop; resumed 2026-11-18 00:13Z.
 - 2026-11-18: code rebased on main 5d34744c; new witnesses 59/59; plan rev 4 then rev 4.1; design review round 4 READY.
 - 2026-11-18: implementation review MERGE AFTER FIXES (`implementation-review.md`); all majors and minors remediated (see its Remediation section). Next: re-run budget module + targeted tests, docs build, acceptance M1-M7, PR.
 - 2026-11-18: acceptance M1-M7 PASS at candidate 8934df03 (`acceptance.md`, `evidence/2026-11-18/`); cleverly-tmle PR next.
+- 2026-11-18: #707 merged as 507f853f; post-merge M1 PASS. Part L done.
 
 ## State
 

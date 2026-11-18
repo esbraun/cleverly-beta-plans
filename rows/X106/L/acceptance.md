@@ -74,3 +74,7 @@ Shared-test edits: tests/unit/test_capability_row_sweep.py (the sweep asserts th
 Studies: none (mode E).
 Verdict: READY to merge.
 ```
+
+Post-merge check (2026-11-18, main `507f853f` after #707, against `5d34744c`; the same stage.py
+and run.py, records in `evidence/2026-11-18/postmerge/`): M1 baseline 152.6 MiB x3, main with a
+64 MiB budget 45.8 MiB x3, byte-identical to the acceptance runs. PASS.

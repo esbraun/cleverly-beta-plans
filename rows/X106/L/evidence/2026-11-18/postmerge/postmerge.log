@@ -1,0 +1,8 @@
+{"purpose": "sentinel", "arm": "base", "n": 2000, "budget": "none", "mode": "timed", "rep": 0, "wall_s": 0.11207561700000213, "retained_bytes": null, "rss_inc_mib": 1.0703125, "failed": null, "censored": null}
+{"purpose": "sentinel", "arm": "cand", "n": 2000, "budget": "none", "mode": "timed", "rep": 0, "wall_s": 0.09610581399999774, "retained_bytes": null, "rss_inc_mib": 0.4453125, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "base", "n": 1000000, "budget": "none", "mode": "trace", "rep": 0, "wall_s": null, "retained_bytes": 160039771, "rss_inc_mib": null, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "cand", "n": 1000000, "budget": "64MiB", "mode": "trace", "rep": 0, "wall_s": null, "retained_bytes": 48004301, "rss_inc_mib": null, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "base", "n": 1000000, "budget": "none", "mode": "trace", "rep": 1, "wall_s": null, "retained_bytes": 160039771, "rss_inc_mib": null, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "cand", "n": 1000000, "budget": "64MiB", "mode": "trace", "rep": 1, "wall_s": null, "retained_bytes": 48004301, "rss_inc_mib": null, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "base", "n": 1000000, "budget": "none", "mode": "trace", "rep": 2, "wall_s": null, "retained_bytes": 160039771, "rss_inc_mib": null, "failed": null, "censored": null}
+{"purpose": "M1", "arm": "cand", "n": 1000000, "budget": "64MiB", "mode": "trace", "rep": 2, "wall_s": null, "retained_bytes": 48004301, "rss_inc_mib": null, "failed": null, "censored": null}
