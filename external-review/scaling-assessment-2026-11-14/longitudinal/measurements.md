@@ -1,0 +1,60 @@
+| Case | Subjects | Status | Operation seconds | Process seconds | Peak RSS MiB |
+| --- | ---: | --- | ---: | ---: | ---: |
+| dose | 1,000 | completed | 0.424 | 6.325 | 233.7 |
+| dose | 100,000 | allocation refusal before fit | — | 6.218 | 211.2 |
+| dose | 300,000 | allocation refusal before fit | — | 7.121 | 256.3 |
+| dose | 1,000,000 | allocation refusal before fit | — | 9.527 | 405.4 |
+| dose_fixed | 100,000 | completed | 19.999 | 25.699 | 1511.7 |
+| dose_fixed | 1,000,000 | allocation refusal before fit | — | 6.595 | 403.4 |
+| hazard | 1,000 | completed | 0.137 | 6.713 | 231.4 |
+| hazard | 100,000 | completed | 2.407 | 9.072 | 380.7 |
+| hazard | 300,000 | completed | 5.888 | 13.240 | 689.6 |
+| hazard | 1,000,000 | completed | 21.937 | 32.380 | 1764.0 |
+| hazard_t4 | 1,000 | completed | 0.212 | 6.659 | 232.4 |
+| hazard_t8 | 1,000 | completed | 0.401 | 10.259 | 234.4 |
+| learned | 1,000 | completed | 0.129 | 26.633 | 233.8 |
+| learned | 100,000 | completed | 2.372 | 12.585 | 311.3 |
+| learned | 300,000 | completed | 3.484 | 10.476 | 465.5 |
+| learned | 1,000,000 | completed | 12.386 | 19.217 | 1018.5 |
+| long_gcomp | 1,000 | completed | 0.199 | 21.064 | 232.1 |
+| long_gcomp | 100,000 | completed | 0.842 | 7.221 | 301.2 |
+| long_gcomp | 300,000 | completed | 2.523 | 9.269 | 447.6 |
+| long_gcomp | 1,000,000 | completed | 9.319 | 15.928 | 965.5 |
+| long_gformula | 1,000 | completed | 0.089 | 10.467 | 232.0 |
+| long_gformula | 100,000 | completed | 2.438 | 8.849 | 427.2 |
+| long_gformula | 300,000 | completed | 6.319 | 12.896 | 578.3 |
+| long_gformula | 1,000,000 | completed | 24.673 | 31.726 | 1190.8 |
+| long_ipsi | 1,000 | completed | 0.140 | 5.895 | 233.2 |
+| long_ipsi | 100,000 | completed | 2.248 | 8.276 | 376.9 |
+| long_ipsi | 300,000 | completed | 5.890 | 11.850 | 667.1 |
+| long_ipsi | 1,000,000 | completed | 19.179 | 25.723 | 1684.4 |
+| long_ipw | 1,000 | completed | 0.074 | 9.053 | 229.9 |
+| long_ipw | 100,000 | completed | 0.809 | 7.131 | 303.7 |
+| long_ipw | 300,000 | completed | 2.350 | 8.780 | 470.3 |
+| long_ipw | 1,000,000 | completed | 8.417 | 15.110 | 1016.1 |
+| long_sdr | 1,000 | completed | 0.139 | 10.537 | 233.9 |
+| long_sdr | 100,000 | completed | 1.811 | 8.540 | 352.3 |
+| long_sdr | 300,000 | completed | 4.326 | 10.659 | 597.2 |
+| long_sdr | 1,000,000 | completed | 13.278 | 19.699 | 1421.5 |
+| long_snmm | 1,000 | completed | 0.198 | 6.996 | 233.7 |
+| long_snmm | 100,000 | completed | 0.899 | 7.174 | 277.4 |
+| long_snmm | 300,000 | completed | 2.895 | 10.172 | 374.1 |
+| long_snmm | 1,000,000 | completed | 9.890 | 17.894 | 702.3 |
+| long_tmle | 1,000 | completed | 0.142 | 6.730 | 234.7 |
+| long_tmle | 100,000 | completed | 1.214 | 8.027 | 302.2 |
+| long_tmle | 300,000 | completed | 3.294 | 9.898 | 441.2 |
+| long_tmle | 1,000,000 | completed | 10.472 | 16.907 | 918.2 |
+| msm | 1,000 | completed | 0.108 | 5.895 | 234.5 |
+| msm | 100,000 | completed | 1.619 | 11.238 | 322.1 |
+| msm | 300,000 | completed | 4.041 | 10.797 | 502.2 |
+| msm | 1,000,000 | completed | 12.708 | 20.107 | 1144.6 |
+| mtp | 1,000 | completed | 0.147 | 5.538 | 233.4 |
+| mtp | 100,000 | completed | 4.100 | 11.046 | 408.0 |
+| mtp | 300,000 | completed | 14.765 | 21.842 | 677.9 |
+| mtp | 1,000,000 | completed | 65.961 | 72.507 | 1712.4 |
+| survival_ctmle | 1,000 | completed | 3.363 | 10.287 | 239.9 |
+| survival_ctmle | 100,000 | completed | 92.235 | 98.767 | 2170.0 |
+| survival_drtmle | 1,000 | completed | 0.451 | 26.347 | 230.8 |
+| survival_drtmle | 100,000 | completed | 3.838 | 10.171 | 372.8 |
+| survival_drtmle | 300,000 | completed | 12.117 | 19.229 | 655.1 |
+| survival_drtmle | 1,000,000 | completed | 41.459 | 51.278 | 1673.5 |

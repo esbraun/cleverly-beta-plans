@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/workspace/cleverly-beta-plans/external-review/scaling-assessment-2026-11-14/longitudinal/probe.py", line 43, in <module>
+    start=time.perf_counter();result=engine.fit(frame,outcome='Y',treatment=['A1','A2'],baseline=['W1','W2'],time_varying=[[],['L2']]);elapsed=time.perf_counter()-start
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/_warnings.py", line 326, in wrapper
+    result = func(*args, **kwargs)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 5930, in fit
+    self._refuse_design(prepared, plans)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/estimator.py", line 9667, in _refuse_design
+    variables = resolve_covariates(data, self.covariate_types)
+  File "/workspace/cleverly-tmle/src/cleverly/longitudinal/gformula.py", line 452, in resolve_covariates
+    raise CapabilityError(
+    ...<10 lines>...
+    )
+cleverly.exceptions.CapabilityError: the time-varying column 'L2' at node 2 is not binary, and covariate_types= does not declare it. Only a column coded 0/1 is inferred. Each modelled covariate needs a conditional law to draw from. Pass covariate_types={'L2': 'normal'} for a Gaussian column, 'categorical' for a column of integer categories, or a tuple of one-hot columns mapped to 'categorical'.

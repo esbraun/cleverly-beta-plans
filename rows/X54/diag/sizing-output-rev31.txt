@@ -1,0 +1,22 @@
+Identity: a node flagged (all zero) with probability f has about -ln f expected events
+   {0.7: np.float64(0.36), 0.5: np.float64(0.69), 0.3: np.float64(1.2), 0.25: np.float64(1.39)}
+Held baseline treatment: grid early in (0.2..0.6), last in (0.01..0.08), n=200, follow 0.5
+   early, last, node-4 flag, node-4 share, risk: (0.2, 0.01, np.float64(0.599), 0.02, 0.493)
+   early, last, node-4 flag, node-4 share, risk: (0.2, 0.02, np.float64(0.358), 0.04, 0.498)
+   early, last, node-4 flag, node-4 share, risk: (0.3, 0.02, np.float64(0.503), 0.03, 0.664)
+   early, last, node-4 flag, node-4 share, risk: (0.3, 0.03, np.float64(0.356), 0.045, 0.667)
+   early, last, node-4 flag, node-4 share, risk: (0.4, 0.02, np.float64(0.649), 0.025, 0.788)
+   early, last, node-4 flag, node-4 share, risk: (0.4, 0.03, np.float64(0.523), 0.038, 0.79)
+   early, last, node-4 flag, node-4 share, risk: (0.4, 0.05, np.float64(0.339), 0.063, 0.795)
+   early, last, node-4 flag, node-4 share, risk: (0.5, 0.03, np.float64(0.687), 0.034, 0.879)
+   early, last, node-4 flag, node-4 share, risk: (0.5, 0.05, np.float64(0.535), 0.057, 0.881)
+   early, last, node-4 flag, node-4 share, risk: (0.5, 0.08, np.float64(0.367), 0.09, 0.885)
+   early, last, node-4 flag, node-4 share, risk: (0.6, 0.08, np.float64(0.598), 0.085, 0.941)
+  largest node-4 share over feasible points: 0.09
+  chosen (flag closest to 0.5): (0.3, 0.02, np.float64(0.503), 0.03, 0.664)
+   n=100: flags [0.    0.    0.    0.709]
+   n=200: flags [0.    0.    0.    0.503]
+   n=400: flags [0.    0.    0.    0.253]
+Pilot-rate sizing (PR B pilot, 400 draws/cell), R=4000:
+  G1 at all-draw 0.918: 0.911  at 0.947: 1.0
+  firing floor (lower end >= 0.90) at firing coverage 0.99 over 920 / 2000 firing draws: 1.0 1.0

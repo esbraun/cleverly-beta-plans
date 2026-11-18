@@ -58,6 +58,17 @@ Python phases that gate a merge run before R comparator phases. An R comparator 
 `pending (not blocking)` until it runs. A finished item leaves the queue table in the PR that
 registers its result and joins `archive/tracker-history.md`.
 
+Docker hygiene on the local machine. Study drivers run their containers with `--rm`; a brief
+that calls `docker run` itself does the same, and a reference image is tagged
+`cleverly-<reference>:<pinned version>` so its tag says which study needs it. After each queue
+job, and at least weekly, run `python -m tests.canonical.docker_hygiene` (cleverly-tmle PR #681) from a checkout of
+cleverly-tmle `main`, read the plan, then rerun it with `--apply`. It removes stopped containers
+of `cleverly-*` or deleted images, dangling images, `cleverly-*` tags no file under `tests/`
+names, and build cache unused for a week. It never removes volumes (`cleverly-cache` holds the R
+runs' checkpoints), running containers, images a study names, or other projects' images; those
+are left for Eric. Docker Desktop does not shrink its disk file by itself, so freed space shows
+in `docker system df` before it shows on the host disk.
+
 ## Red cells
 
 - Diagnose every red cell first. If it shows a genuine problem (an algorithm defect, an
@@ -82,7 +93,12 @@ registers its result and joins `archive/tracker-history.md`.
   R = 1,600 and 0.95 at R = 2,400. Size R so the pass probability under perfect calibration is at
   least 0.90, computed in the design test. Never copy R from a sibling study.
 - **Calibration budgets across arms.** Use the arm-pooled predictive rule: the smallest multiple
-  of 400 with a family-wise pass probability of at least 0.95.
+  of 400 with a family-wise pass probability of at least 0.95. It applies when the pilots are
+  large enough that the predictive SD of each arm's SE ratio is well inside the band. When pilots of
+  a few hundred draws leave that SD near half the band, the rule cannot size the family at any R;
+  then size each arm at target (pass probability at SE ratio 1 and nominal coverage, family product
+  at least 0.95), extend the pilot of any arm whose plug-in pass probability is below 0.90, and
+  diagnose a confirmed departure before the declaration (Eric, 2026-11-13; Fix-5 plan 6.6).
 - **Power cells.** Compute each power or rejection cell's exact-law power from the declared
   contrast, efficiency SD and n in the design test, and reach the declared floor before the
   declaration commit.

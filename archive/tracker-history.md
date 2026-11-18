@@ -151,6 +151,8 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 | 49 | X21 follow-up / `adaptive-iptw-pairing`: AdaptiveIPTW paired with R `drtmle::adaptive_iptw` (drtmle 538a3a2, image `cleverly-drtmle-reference:538a3a2` from `tests/canonical/drtmle`, runner `tests/canonical/adaptive_iptw_pairing/run_study.R`; non-blocking, X21 merged in #395) | cleverly-tmle claude/project-thread-u07id6 @ 8e98a806 (run from the branch tip so HEAD equals its upstream) | Two steps, one at a time; do not run (b) until the u07id6 thread marks (a) read and names the declaration commit here. (a) smoke: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 BUILDX_NO_DEFAULT_ATTESTATIONS=1`, then `python -m tests.canonical.adaptive_iptw_pairing.regenerate --replicates 20 --jobs 8 --reference-jobs 6 --output C:/Users/erics/Documents/Projects/cleverly-beta-plans/_x21p_smoke`. Copy its `agreement.csv`, `equivalence.csv`, `failure-accounting.csv` (if written) and the run log (with the wall times of the Python and R phases and any `recorded fitting_failure` lines) into the plans repo under `_x21p_smoke/` and push. Commit nothing to cleverly-tmle. (b) declared run, declared at 698fdaa8, rerun at 8e98a806 (pull the branch first): same exports, then `python -m tests.canonical.adaptive_iptw_pairing.regenerate --jobs 16 --output C:/Users/erics/Documents/Projects/cleverly-beta-plans/_x21p_run3` (a declared run takes no `--reference-jobs`; R runs 16 workers at about 0.5 GB). Commit every file the run writes under `tests/canonical/adaptive_iptw_pairing/` (and any `tests/studies/` artifacts it writes) to the cleverly-tmle branch and push; do not commit the samples file in the scratch directory. Push the run log to the plans repo under `_x21p_run3/`. Open no PR | (a) 24 scenarios x 20 replicates: Python about 3 CPU-min, R about 25 CPU-min (cloud pilot: 8 s of Python per replicate of every scenario, 2.8 R CPU-s per scenario-replicate). (b) at R = 1,000: Python about 2.5 CPU-h, R about 19 CPU-h, so about 3 h of wall time on 8 cores; R workers about 0.9 GB each; samples file about 1.7 GB in the scratch directory | the u07id6 thread reads it. A fatal runner stop (fold, composition, curve or stub check) is a defect: paste the message and stop. Expected from the cloud pilot: no recorded failure, every `agreement.csv` row with `verdict` true passes (in sample and one-step about 1e-6 SE or less, cross-fitted targeted PD/ST/C l1 under 0.05) | (a) DONE, read by u07id6: the fits and both phases finished (Python 1.3 min, R 13.5 min on 6 cores, 0 recorded failures); agreement 94/94 pass (in sample and one-step at most 1.8e-6 SE, cross-fitted PD/ST/C l1 at most 0.024 SE against 0.05; descriptive C l3/CN/MA up to 0.16 SE, as in the cloud pilot); the run then stopped at the manifest write on a configuration key the record owns, fixed at 82f3c82a (no rerun of (a) needed). (b) first run at 698fdaa8 fitted everything (1 recorded R failure, within bound; performance 188/188, equivalence 94/94, agreement 94/94) then crashed in the property gate on an empty summary (KeyError 'passed'), a harness defect fixed at 8e98a806 with no change to any fit. RERUN at 8e98a806: the resume key holds HEAD, so it refits in full (measured: Python about 1 h, R about 75 CPU-h, about 5.5 h on 16 cores) (b) DONE: run at 8e98a806 exited 0 (80f40387); 82/82 judged agreement keys pass, equivalence 94/94, truth 188/188; registered and merged in cleverly-tmle #550 (main CI green on fc36fc19, 2026-11-02) |
 | 50 | X59 / smoke of the long-horizon R comparators (ltmle 1.3-0, lmtp 9996b04 pin audit G0, identity, Q bound, smoke parity, mutations, memory, timing; non-blocking, after beta) | cleverly-tmle claude/project-thread-70tw4k @ ef037fd4 (step 1 pins the lmtp image and pushes a new commit; later steps run at it) | `X59-smoke-brief.md` (plans), steps 0 to 3 | about 25 to 35 CPU-h, about 3 to 4 h on 12 cores | the X59 thread reads it (via the coordinator); the main run is a later row after a design review and Eric's go (24 h cap, Eric 2026-11-01) | DONE 2026-11-04 (local thread, five attempts; attempt 5 at 11967f8f passed every gate; logs on plans branch x59-smoke 2592b449, _x59/attempt5-logs.zip). Read by X59: sizing tier 2 at 100, tier 4 at 100, 14.8 h predicted |
 | 51 | X59 / main reference-only comparator run of S1-S3 and the two parity records (R ltmle 1.3-0, lmtp 9996b04; non-blocking, after beta) | cleverly-tmle claude/project-thread-70tw4k @ 9f881a30 (step 2 commits the parity subjects and pushes; later steps run at it) | `X59-main-brief.md` (plans), steps 0 to 4 | 12 cores, predicted 14.8 h wall; built-in deadline 21 h after start (Eric's 24 h cap) | the X59 thread reads it (via the coordinator) and registers. A guard exit 1 stops the row; a cut scenario is expected and needs no action; no reruns except to resume an interruption | DONE 2026-11-05 (local thread, 04:24Z to 21:44Z, 17.3 h, no resume, no scenario cut; subject commit b76f8b69 after fix 9a346b27, results 9de2da30; logs plans x59-smoke fc81a2d). Every graded gate passes (G-P/G-C <= 7.1e-9, G1 <= 1.4e-9); guards 0. Registered in cleverly-tmle #557 |
+| 59 | P1 / projection-compositions pilot | `claude/project-thread-p7j75p` (d2684149) | ran on a cloud runner (`rows/P1/runner-brief-pilot.md`); pilot CSVs at cf8219fc | 25 | computed R 20,400; diagnosis `rows/P1/pilot-diagnosis.md` (no defect) | done cf8219fc; registered with item 60 in cleverly-tmle #701 |
+| 60 | P1 / projection-compositions declared run | `claude/project-thread-p7j75p` @ 07943c57 | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -m tests.canonical.projection_compositions.regenerate --output <new empty dir outside repo> --jobs 16`. Checkpoints per replicate under `~/.cache/cleverly/runs/<resume key>/checkpoints`; resume with the same command and a new empty `--output` (move untracked files the run wrote in `tests/canonical/projection_compositions/` out first; never `--fresh`). On success commit `replicates.parquet`, `summary.csv`, `equivalence.csv`, `performance-tests.csv`, `property-replicates.parquet`, `properties.csv`, `manifest.json`, `run.log` (and the three `property-failure*` files if present) from `tests/canonical/projection_compositions/`, push to the branch, tell the P1 thread. On failure stop, record the error and log path here, edit nothing by hand | 170 (single-thread measure; about 11 h on 16 cores) | red-cell reading declared in the study module at 07943c57 and `rows/P1/pilot-diagnosis.md`; design review: `rows/P1/design-review.md`, `design-review-2.md` | done 94ffa25e (18h12m, 56 of 56 gated cells, both primaries); registered in cleverly-tmle #701 (main a8a1162b) |
 
 ## Log (to 2026-11-11)
 
@@ -457,6 +459,213 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 ## Rows archived after 2026-11-11
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
+
+### Fix-17 (closed 2026-11-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 74 | Fix-17 Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | claimed; defect reproduced, paused 11-15 00:50Z for usage (state and next steps in `rows/Fix-17/progress.md`) | cloud thread "Fix Cox fit on separated data" | plan, building on X106 K8 |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1e | Fix-17 Cox hazard fit on separated data | `CoxHazard` step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with unbounded coefficients instead of a reported fit (row 74) | a bounded or refused separated fit, with a nonzero witness | X106 K8 |
+
+- 2026-11-15 00:5x: Fix-17 opened and claimed by cloud thread "Fix Cox fit on separated data" (hpktcg), coordinator 00:41Z: `CoxHazard` step-halving accepts a +inf trial log-likelihood on separated data (found by X106 K4/K7/K8). A confirmed defect, ranked with the fix rows.
+- 2026-11-18: Fix-17 closed: cleverly-tmle #699 merged (main cdfcc610), two Opus medium reviews; gated study rows result-neutral, the continuous-time-survival reported cell positivity_4k changes (15 of 192,000 Cox fits) and regenerates in X6 PR A; row files archived at plans 6a1aa4f.
+
+### X70 (closed 2026-11-15)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 54 | X70 Hazard targeting beyond a held baseline treatment | DELIVERED 2026-11-15: parts (d) (#638, G60), (c) (#646, G61), (b1) (#659, G63.held, study `hazard-time-varying`), (a) (#669, G62, study `hazard-multinode`) and (b2) several treatment nodes with covariates after baseline (#694, G63.multinode, study `hazard-time-varying-multinode`, plan rev 3.8) merged, with #652, #661, #677 and #683; X70 is in roadmap-delivered. `close-row X70` waits until the live rows that cite `rows/X70/` files (X106, X54, Fix-9, X6, P1, Fix-3, X101 and others) close, so their citations stay readable | cloud thread "Add hazard targeting beyond held baseline" | none (close-row when the citing rows close)
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 6 | 2 | X70 hazard targeting beyond a held baseline treatment | DELIVERED 2026-11-15 (all parts merged, last #694); row stays open only until the rows citing its files close (see row 54) |
+
+- 2026-11-13 05:4x: X70 claimed by cloud thread "Add hazard targeting beyond held baseline" (tkiwcw); planning; first-hand reading of Stitelman et al. (2012) and Rytgaard et al. (2022) requested from the local research thread.
+- 2026-11-13 20:5x: X70 part (d) merged (cleverly-tmle #638, main cad94194). Parts (c), (a), (b1) on their own branches; (b) split into (b1)/(b2) after plan review 3 (Eric chose to build (b)).
+- 2026-11-14 14:5x: X70 parts (c) (#646), (b1) (#659) and (a) (#669) merged, with sweep and plot coverage (#652) and a hazard-mtp study cleanup (#661). Only (b2) remains.
+- 2026-11-15 07:0xZ: X70 part (b2) merged (cleverly-tmle #694, main 5d34744c): declared run passed (21/21 performance, 55/55 property), support rows G63.multinode.*. X70 delivered; its files stay until the rows that cite them close (coordinator 07:10Z).
+
+### X103 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 72 | X103 Covariate balance over time (plots and diagnostics) | plan rev 2 (`rows/X103/plan.md`, review `plan-review.md`: amend then implement, all findings adopted). One PR, no studies (descriptive report, storage-only engine field) | cloud thread "Add covariate balance over time" | implementation on cleverly-tmle `claude/project-thread-oa3wlu` |
+
+- 2026-11-14 16:3x: X103 claimed by cloud thread "Add covariate balance over time" (oa3wlu); planning from `rows/X103/sources.md`.
+
+### X100 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 66 | X100 Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | plan rev 2 (`rows/X100/plan.md`, review `plan-review.md`: amend then implement, all findings adopted); balance over time split to X103 | cloud thread "Review plots for new estimators" | PR 1 merged (cleverly-tmle #655); PR 2 (continuous-time survival overlap, weights, learners) reviewed, in remediation; PR 3 (`curve` and the `plots.ipynb` figures) after X6 PR C |
+
+- 2026-11-14 05:5x: Fix-13 (plot crashes and misleading refusals) and X100 (plots for survival, adaptive and longitudinal fits) opened and claimed by cloud thread "Review plots for new estimators" (oeq4qj) from Eric's 05:22Z ask to review plots against merged and in-flight rows; ranked list posted in the thread.
+- 2026-11-14 06:3x: X103 reserved (cloud oeq4qj): covariate balance over time for longitudinal and continuous-time fits, split from X100 at its plan review; roadmap item in X100 PR 1; Jackson (2016) first-hand read first. Fix-13 merged as cleverly-tmle #649 (80895cf8, merged by Eric); follow-up #650.
+
+### Fix-15 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 68 | Fix-15 Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | claimed; evidence `rows/Fix-15/coverage-review.md` | cloud thread "Review refutation and sensitivity coverage" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-15 assessment rows and bounds that disagree with the fit | `marginal_sensitivity_bounds` builds its limits on a normal quantile and ignores the fit's t reference, so on a 12-cluster fit (t, 10 df) the Γ = 1 limits are ±1.24 beside the fit's ±1.41; with no estimand it bounds the ATE of an ATT, ATC or risk-ratio fit, past the deferral gate of the other operations; the `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` read available and the call refuses. The capability sweep lacks many fit kinds | each call agrees with its row, the fit's reference distribution and its estimand, with witnesses, and the sweep covers the kinds Fix-14's `UNSWEPT` names | none; X54 lowers the cluster floors this reads |
+
+### Fix-16 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 70 | Fix-16 Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w|A,W]/E[w|W], so a misspecified outcome model leaves bias that does not shrink with n (X11 PR 2 review probe: +0.006 at n = 20,000, SE 0.0053). Covariate-only weights are unaffected. Audit LTMLE, SDR and DR-TMLE with known mechanisms and weights | claimed | cloud thread "Fix weighted TMLE with known propensity" | exact-law witness, plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1d | Fix-16 weighted TMLE with a known treatment mechanism | a known `treatment_probabilities=` beside observation weights that depend on treatment or outcome: the clever covariate is built from the design mechanism, not the weighted target's, so double robustness is lost (bias +0.006 at n = 20,000, SE 0.0053, X11 PR 2 review) | the clever covariate targets the weighted estimand's mechanism, or the composition is refused with its reason; exact-law witness and a registered study if the fix moves results; the same audit over LTMLE, SDR and DR-TMLE | none; X11 docs point at the fix |
+
+### X77 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 64 | X77 Censored data for continuous-treatment modified policies | plan rev 3 (`rows/X77/plan.md`); design review `rows/X77/design-review.md` (queue after fixes; all fixed); declared at cleverly-tmle f860021c | cloud thread "Add censoring to continuous-treatment policy fits" | declared run on a cloud runner (`rows/X77/runner-brief.md`), then read and register |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 9 | 3 | X77 censoring for continuous-treatment policies | |
+
+- 2026-11-14 07:0x: X77 declared at cleverly-tmle f860021c (n = 2,400, calibration R = 10,800); runner brief filed; row renamed to continuous-treatment policies (Eric 05:17Z).
+- 2026-11-14 04:3x: X77 claimed by cloud thread "Add censoring to price-policy fits" (hkp7cr), Eric's OK 04:14Z via the coordinator. Díaz et al. (2023) read first-hand on arXiv v4 (reachable from the cloud); JASA locators requested from the local research thread.
+
+### X35 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 62 | X35 Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | claimed; Hahn (1998) Theorem 2 reading requested from the local research thread | cloud thread "Add efficient ATT with known propensity" | plan |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 10 | 3 | X35 efficient known-score ATT and ATC | |
+
+- 2026-11-14 04:3x: X35 claimed by cloud thread "Add efficient ATT with known propensity" (hutgbn), opened by Eric 04:14Z via the coordinator; Hahn (1998) first-hand reading requested.
+
+### Fix-14 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 67 | Fix-14 Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | templates merged (plans #618, #620); coverage test cleverly-tmle #648; plan rev 2 (`rows/Fix-14/plan.md`, reviews). Stays open until the plot-matrix axis follow-up merges after Fix-13 | cloud thread "Make plots and refuters a new-estimator check" | merge #648; then the plot axis PR after Fix-13 |
+
+- 2026-11-14 05:4x: Fix-14 opened and claimed by cloud thread "Make plots and refuters a new-estimator check" (1i60xq), Eric 05:22Z via the coordinator: plot and assessment support as a standing check for new estimators. Plot coverage uses the Fix-13 result matrix.
+- 2026-11-14 07:3x: Fix-14 done: coverage test cleverly-tmle #648, docs #651; templates plans #618, #620, #621. Plot coverage comes from Fix-13's matrix (#649), which plots every sweep kind.
+
+### Fix-13 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 65 | Fix-13 Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | first PR cleverly-tmle #649 is on main (80895cf8); follow-up #650 (g-computation refusals) in CI; plot result matrix `tests/unit/test_plotting_result_matrix.py` on main | cloud thread "Review plots for new estimators" | merge #650, then `close-row Fix-13` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 2 | Fix-13 plot crashes and misleading refusals | plots that raise AttributeError or refuse with a false reason on shipped result types (survival, adaptive, cross-fitted longitudinal). No wrong number is drawn | each plot draws the fit or refuses it with a true reason, with a test per result type | none |
+
+### Fix-5 (closed 2026-11-14)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 49 | Fix-5 heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | implemented and reviewed on cleverly-tmle `claude/project-thread-rjlmr8`; study `mtp-policy-variance` declared at a1c62db0 after design review; A/B replay of the default path equal on 131 of 132 studies (the other nondeterministic on main, routed) | cloud thread "Fix heavy inverse-weight intervals" | queue item 58, then register and PR |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 58 | Fix-5 / `mtp-policy-variance` (PRIORITY: fix study) | `claude/project-thread-rjlmr8` @ `a1c62db0` | `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 .venv/bin/python tests/canonical/mtp_policy_variance/regenerate.py --output "$HOME/study-runs/mtp-policy-variance-<UTC stamp>" --jobs 16`, after the smoke of `rows/Fix-5/runner-brief.md` | 57 CPU-h measured, 72 with margin; about 4.5 h wall at 16 jobs; stop at 9 h | module docstring of `tests/studies/canonical_mtp_policy_variance.py` (red-cell reading) | `queued`; runs before row 55 (fix studies first) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 5 | Fix-5 heavy inverse weights | `X40-sdr-heavy-ratios`, `mtp-pricing-calibration` (support rows `G39.ltmle.tau5`, `G39.sdr.tau5` read experimental) | the owner's acceptance | none. The X4 finite-sample fix (#617) found a study-design cause, not an SDR correction |
+
+- 2026-11-12 20:1x: Fix-5 claimed by cloud thread "Fix heavy inverse-weight intervals" (rjlmr8); planning.
+- 2026-11-12 23:14: Fix-5 plan rev 3.1 after three reviews (`rows/Fix-5/`): diagnosis is SE dispersion coupled with error below the tail size, not an estimator defect; fix is a `policy_weighted` variance option; sources `rows/Fix-5/sources.md` (#566).
+- 2026-11-13 17:2x: Fix-5 study `mtp-policy-variance` declared at cleverly-tmle a1c62db0 (design review rows/Fix-5/design-review.md, fixes applied); queue item 58 filed ahead of row 55 (fix first); about 72 CPU-h with margin.
+
+### Fix-6 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 50 | Fix-6 DR-TMLE one-correct bias on the pooled construction | plan rev 2.6 (`rows/Fix-6/plan.md`): pooled cells stay standing records; three gated records of the foldwise default declared and design-reviewed (`design-review.md`, fixes in cleverly-tmle `9ace1a3c`); support rows D12/D13 follow the runs | cloud thread "Fix DR-TMLE single-nuisance bias" | two cloud runners: `runner-brief-A.md` (multi-arm + n1500, about 8.5 CPU-hours) and `runner-brief-B.md` (stratified + ladder, about 63 CPU-hours) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 6 | Fix-6 DR-TMLE one-correct bias | `RM18-one-sided-bias`, `X8-drtmle-one-sided-bias`. The cells fit `reduced_crossfit="pooled"`, the R `drtmle` parity construction, while foldwise is the default since X83 | a planning call first: whether these cells should measure the shipped default. If not, they stay standing records. Also, found by Fix-6 and owned by Fix-6 (coordinator, 2026-11-12): the default cross-fitted multi-arm and stratified `DRTMLE` read `experimental` while `reduced_crossfit="pooled"` reads `supported`; closes when support rows for both defaults ship with the reading their registered truth and coverage rows earn | none |
+
+### Fix-12 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 59 | Fix-12 Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | plan rev 1.1 (`rows/Fix-12/plan.md`; plan and implementation reviews adopted); `window_arm_start` keeps the held arm, exact-law witnesses and two half-mutation controls; no study moves | cloud thread "Check Markov-window history drop in LTMLE" | cleverly-tmle #642 green, merge, `close-row Fix-12` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-12 Markov window drops the held treatment | a held design with `markov_order=` (labelled experimental, no support row). The window drops the node-1 treatment from later nodes' outcome regressions and censoring mechanisms. With every learner saturated on an exact law whose nuisances read the order-0 window, `SequentialIPW` misses every regimen by 1.1e-2 to 1.3e-2 under treatment-dependent censoring, `SequentialGComputation` misses a rule or a stochastic policy at node 1 by 7e-3 to 3.2e-2, and `LTMLE` and `SDR` miss them by about 1.3e-2; outcome-side double robustness fails at 1.5e-2 to 1.8e-2 without censoring. Found by X70 (b1) implementation review | the held treatment stays in every window, with exact-law witnesses of each estimator and a bit-for-bit check that non-held designs are unchanged | none; coordinate with X70, whose H32 refuses the hazard path's version |
+
+- 2026-11-13 20:5x: Fix-12 opened by the coordinator from X70 (b1) implementation review (`rows/X70/impl-review-b1.md` Re-review, plans 8b61775) and claimed by cloud thread "Check Markov-window history drop in LTMLE" (mcn8p3). Exact-law probes confirm the bias; ranked 1c, a confirmed defect.
+- 2026-11-13 21:57: Fix-12 merged as cleverly-tmle #642 (main 742e0762): `window_arm_start` keeps the held treatment in every Markov window; exact-law witnesses for LTMLE, SDR, SequentialGComputation and SequentialIPW; no study moves.
+
+### Fix-11 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 57 | Fix-11 Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | cause: an unseeded SAGA lasso candidate inside a seeded `SuperLearner` reads numpy's global RNG. Plan rev 2 (`rows/Fix-11/plan.md`; reviews `plan-review.md`, `impl-review.md`, all findings fixed): every `random_state` left `None` takes the fit's seed (`seed_unset`), in `SuperLearner`, `resolve_learner` and the direct-fit sites; the longitudinal replay audit follows. Eric 2026-11-13: no regeneration, run 2 stays with a README note. cleverly-tmle #639 open | cloud thread "Fix nondeterministic adaptive-TMLE study" | A/B replay of the other studies, green CI, merge |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1d | Fix-11 seeded Super Learner candidates | `SuperLearner(random_state=s)` leaves a library candidate with `random_state=None` on numpy's global RNG, so a seeded fit is not a function of its data and seed. `adaptive-tmle-selective` (SAGA lasso candidate) differs on all 40 rows between two runs at one commit (median 2e-5, max 0.007 in the estimate); its committed artifacts cannot be replayed | a seeded ensemble and a seeded estimator are bit-identical under any global RNG state, with a deliberate-mutation witness; the A/B replay of every study shows only the intended change; the study's artifacts are regenerated or the owner keeps them by decision | none |
+
+- 2026-11-13 17:2x: Fix-11 opened (coordinator, from the Fix-5 thread's A/B replay) and claimed by cloud thread "Fix nondeterministic adaptive-TMLE study" (1tqhtc): `adaptive-tmle-selective` does not replay run to run; cause is an unseeded SAGA lasso candidate inside a seeded `SuperLearner`. Ranked 1d: a confirmed reproducibility defect, no wrong estimate.
+- 2026-11-13 21:xx: Fix-11 done: cleverly-tmle #639 merged (main 45ef4eb); every learner `random_state` left `None` takes the fit's seed; A/B replay of the other 139 studies equal at `--rtol 0`; `adaptive-tmle-selective` keeps run 2 (Eric).
+
+### Fix-10 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 56 | Fix-10 Hazard step search reports false nonconvergence | diagnosis (`rows/Fix-10/diagnosis.md`) and plan rev 2.1 (`rows/Fix-10/plan.md`; review `plan-review.md`, amend then implement, all findings adopted): the step length becomes the root of the exact slope of the loss along the direction (brentq), at the point fit and the hazard walk; `walk_loss` split into helpers so X70 part (c) swaps its node weights. X70's 3.3e-5 two-cause case is slow real convergence cut by `max_iter=20`, not a stall. `option-stopping-point` gets a complete regeneration (its step-bound cell moves by about 1e-8) | cloud thread "Fix hazard step-search false nonconvergence" | re-review of rev 2.1, then implementation |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1c | Fix-10 hazard step search reports false nonconvergence | `step_bound=` fits of the hazard walk (and the point fit if it shares the fault) report `converged=False` at the default `tol` while the estimate is right | no `step_bound=` walk stalls above the round-off floor; one-cause fits on the diagnosis law converge within the default `max_iter`; several-cause fits converge with a `max_iter` set from the measured rate (`GridLaw(causes=2)`: 24 to 101 iterations); nonzero witnesses pin the slope and the step | none. Coordinate shared hazard files with X70 and X91 |
+
+- 2026-11-13 15:2x: Fix-10 opened (Eric approved fix rows 14:54Z, via the coordinator) and claimed by cloud thread "Fix hazard step-search false nonconvergence" (sln0rg): the `step_bound=` search floor near 1.5e-8 leaves hazard fits `converged=False` at `tol=1e-10` (X70 plan rev 2.5). Ranked 1c: a wrong convergence report, not a wrong estimate.
+- 2026-11-13 16:0x: Fix-10 plan rev 2.1 after one review (1 blocker, 3 majors, all adopted); definition of done reworded (several-cause walks converge linearly and need a larger `max_iter`); X70's 3.3e-5 case read as slow convergence, not a stall.
+- 2026-11-13 19:5x: Fix-10 closed: cleverly-tmle #640 merged (main d25c4631, main CI green); option-stopping-point regenerated at 3f6ece6 (only the step-bound diagnostic cell moved, at most 1.8e-8).
+
+### Fix-2 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 46 | Fix-2 the other five `band-finite-sample` cells | claimed; diagnosis and plan rev 3.1 (`rows/Fix-2/diagnosis.md`, `rows/Fix-2/plan.md`), reconciled with Fix-3's plan rev 2 (shared `kish_count` and cap at 5; a constant-cell estimate refuses the band as `constant_arm_cell`; held-out strata cell at n = 1,000 declared at risk). After Wave 2 three cells remain: `categorical_ltmle`, `cde_z0` (`default-simultaneous-bands`) and `strata` (`canonical-stratified-tmle`, shared with Fix-3). Route: opt-in per-coordinate t reference on the band (`band_reference="t"`, df = Kish count, floor 5) with its own study `band-t-reference`; decisions D1 to D7 for Eric | cloud thread "Fix six-regimen simultaneous band coverage" | plan review of rev 3.1 |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 2 | Fix-2 simultaneous bands below 0.95 | the other five `band-finite-sample` cells: `all_reported` of `canonical-ltmle-survival`; `categorical_ltmle`, `categorical_ltmle_crossfit` and `cde_z0` of `default-simultaneous-bands`; `clustered_regimens` of `clustered-cross-fitted-ltmle` | the owner's acceptance: a small-sample band correction with its own registered study, or re-declared cells, passes | the six-regimen thread. If it finds a defect or ships a correction, apply it here first |
+
+- 2026-11-12 21:47: Fix-2 claimed by the band thread ("Fix six-regimen simultaneous band coverage"); diagnosis of the three remaining red band cells (all 7,200 replicates refitted; no defect) and plan rev 1 written (`rows/Fix-2/`), plan review next.
+- 2026-11-12 22:08: Fix-2 plan rev 2: review findings addressed; reconciled with Fix-3's plan (one function, two rules; withheld estimates stay in the band or refuse it); `rows/Fix-2/sources.md` applied (common-df arm added as a diagnostic). Plan review of rev 2 next.
+- 2026-11-12 22:34: Fix-2 plan rev 3: rev 2 re-review addressed (3 majors, 13 minors); reconciled with Fix-3 plan rev 2 (no df withholding; constant-cell estimates refuse the band); held-out strata cell kept at n = 1,000, declared at risk (planning 0.9345, pass probability 0.70 at R = 4,000). Plan review of rev 3 next.
+- 2026-11-12 22:45: Fix-2 plan rev 3.1: rev 3 re-review addressed (2 majors, 4 minors); Fix-3's status split adopted (band refuses only on `constant_arm_cell_plugin`; `out_of_range_plugin` keeps today's band); declared R 5,200 with control clauses in the sizing; held-out cell a reporting row.
+- 2026-11-13 18:46: Fix-2 closed: opt-in `band_reference="t"` shipped in cleverly-tmle #634 with registered studies `band-t-reference` (gated, R = 5,600, all 11 t-band cells pass; red cells 0.946/0.954/0.954) and `band-t-reference-held-out` (reporting, 0.954). By owner decision the three red default-band cells stay owned until the default flips; their owner text names the option. Shared `kish_count` with Fix-3; Fix-3's `constant_outcome_cells` agreement test is in the band design test.
+
+### Fix-8 (closed 2026-11-13)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 52 | Fix-8 X76 parts (a) to (g), studies of shipped options | plan rev 2.1 reviewed: implement (`rows/Fix-8/plan.md`); OQ1 (widened stopping-rule interval) with Eric | cloud thread "Add studies for X76 options" | PR 0 plumbing, then parts A, D, B, F, E, C, G |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 8 | Fix-8 shipped options with no registered study | X76 parts (a) to (g): `stopping=`, `outcome_by_arm=`, `patience=`, `treatment_adjustment=`, `ratio_trim=`, `markov_order=`, a binding `isotonic=True`. These are the X69 evidence gaps; the fits read experimental today. Moved up from tier 3 | a registered study per part and a support row naming the option | none |
+
+- 2026-11-11 01:40: Fixes first (Eric 01:04Z): fix tier ahead of the 2026-11-05 order; Fix-1 to Fix-8 (rows 45 to 52); X54 (d, f, g) and X76 moved up from tier 3.
+- 2026-11-12 20:2x: Fix-8 claimed by cloud vd8dst (thread "Add studies for X76 options"); planning.
+- 2026-11-12 22:xx: Fix-8 plan rev 2.1 reviewed (implement); support-row ids T52-T54, C12, G55-G57 reserved; PR 0 implementation next.
 
 ### Fix-4 (closed 2026-11-13)
 

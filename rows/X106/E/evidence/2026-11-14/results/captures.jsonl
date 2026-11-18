@@ -1,0 +1,2 @@
+{"cell": "W", "n": 100000, "calls": 6, "shapes": [[66666, 77], [66666, 154], [66667, 77], [66667, 154], [66667, 77], [66667, 154]], "lasso_calls": 3014, "coordinate_descent_fallbacks": 0, "events": 46489, "refusal": null}
+{"cell": "D", "n": 100000, "calls": 6, "shapes": [[66666, 41], [66666, 82], [66667, 41], [66667, 82], [66667, 41], [66667, 82]], "lasso_calls": 3049, "coordinate_descent_fallbacks": 1, "events": 2393, "refusal": null}

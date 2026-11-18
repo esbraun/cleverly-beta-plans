@@ -1,0 +1,69 @@
+draw 2107: last core edges [4.15, 4.649, 22.657]
+  edges > 4.5: [4.525, 4.649, 4.777, 4.905, 5.033, 5.16, 5.288, 5.416, 5.671, 5.927, 7.076, 9.247, 9.375, 17.676, 22.657]
+  counts: [72, 61, 32, 47, 43, 24, 20, 48, 23, 30, 0, 1, 0, 35]
+  core [4.65,22.66] run [7.076,9.247] len 2.171 2h 0.256 local 1.061 (3x 3.184) beyond-end 36 beyond-stretch 1 -> shipped cut True
+  core [4.65,22.66] run [9.375,17.676] len 8.301 2h 0.256 local 3.350 (3x 10.051) beyond-end 35 beyond-stretch 21 -> shipped cut True
+  core [4.65,22.66] run [20.102,20.486] len 0.383 2h 0.256 local 2.236 (3x 6.709) beyond-end 14 beyond-stretch 14 -> shipped cut False
+draw 951: last core edges [4.189, 4.699, 23.03]
+  edges > 4.5: [4.571, 4.699, 4.827, 4.955, 5.083, 5.212, 5.34, 5.596, 5.853, 6.109, 7.263, 9.57, 9.698, 17.39, 23.03]
+  counts: [70, 57, 58, 46, 41, 26, 35, 23, 23, 21, 0, 1, 0, 33]
+  core [4.70,23.03] run [7.263,9.570] len 2.307 2h 0.257 local 1.136 (3x 3.408) beyond-end 34 beyond-stretch 1 -> shipped cut True
+  core [4.70,23.03] run [9.698,17.390] len 7.691 2h 0.257 local 3.559 (3x 10.678) beyond-end 33 beyond-stretch 26 -> shipped cut True
+  core [4.70,23.03] run [20.466,20.851] len 0.385 2h 0.257 local 2.143 (3x 6.429) beyond-end 7 beyond-stretch 5 -> shipped cut False
+  core [4.70,23.03] run [21.876,22.517] len 0.641 2h 0.257 local 2.642 (3x 7.926) beyond-end 2 beyond-stretch 2 -> shipped cut False
+draw 522: last core edges [4.173, 4.662, 23.468]
+  edges > 4.5: [4.54, 4.662, 4.788, 4.915, 5.041, 5.167, 5.293, 5.546, 5.798, 6.303, 7.691, 9.584, 9.711, 17.788, 23.468]
+  counts: [59, 57, 60, 38, 36, 29, 38, 25, 26, 25, 0, 1, 0, 29]
+  core [4.66,23.47] run [7.691,9.584] len 1.893 2h 0.254 local 1.325 (3x 3.976) beyond-end 30 beyond-stretch 1 -> shipped cut True
+  core [4.66,23.47] run [9.711,17.788] len 8.078 2h 0.254 local 3.326 (3x 9.979) beyond-end 29 beyond-stretch 3 -> shipped cut True
+  core [4.66,23.47] run [18.293,18.798] len 0.505 2h 0.254 local 11.824 (3x 35.471) beyond-end 26 beyond-stretch 19 -> shipped cut False
+  core [4.66,23.47] run [20.944,21.322] len 0.379 2h 0.254 local 2.719 (3x 8.156) beyond-end 7 beyond-stretch 2 -> shipped cut False
+  core [4.66,23.47] run [21.448,21.827] len 0.379 2h 0.254 local 2.377 (3x 7.131) beyond-end 5 beyond-stretch 1 -> shipped cut False
+  core [4.66,23.47] run [21.953,22.584] len 0.631 2h 0.254 local 2.877 (3x 8.630) beyond-end 4 beyond-stretch 3 -> shipped cut False
+  core [4.66,23.47] run [22.963,23.342] len 0.379 2h 0.254 local 3.415 (3x 10.246) beyond-end 1 beyond-stretch 1 -> shipped cut False
+draw 300: last core edges [4.136, 4.664, 22.285]
+  edges > 4.5: [4.559, 4.664, 4.791, 4.918, 5.045, 5.172, 5.298, 5.552, 5.805, 6.186, 6.566, 8.848, 16.707, 22.285]
+  counts: [62, 63, 46, 36, 38, 35, 43, 30, 30, 0, 15, 0, 28]
+  core [4.66,22.28] run [6.186,6.566] len 0.380 2h 0.254 local 0.297 (3x 0.892) beyond-end 43 beyond-stretch 13 -> shipped cut True
+  core [4.66,22.28] run [7.200,7.707] len 0.507 2h 0.254 local 1.137 (3x 3.411) beyond-end 30 beyond-stretch 1 -> shipped cut False
+  core [4.66,22.28] run [7.834,8.721] len 0.887 2h 0.254 local 1.730 (3x 5.190) beyond-end 29 beyond-stretch 1 -> shipped cut False
+  core [4.66,22.28] run [8.848,16.707] len 7.859 2h 0.254 local 2.735 (3x 8.206) beyond-end 28 beyond-stretch 2 -> shipped cut True
+  core [4.66,22.28] run [16.834,17.594] len 0.761 2h 0.254 local 10.715 (3x 32.144) beyond-end 26 beyond-stretch 2 -> shipped cut False
+  core [4.66,22.28] run [17.721,18.608] len 0.887 2h 0.254 local 11.582 (3x 34.745) beyond-end 24 beyond-stretch 3 -> shipped cut False
+  core [4.66,22.28] run [18.989,19.623] len 0.634 2h 0.254 local 12.277 (3x 36.830) beyond-end 21 beyond-stretch 21 -> shipped cut False
+draw 2891: last core edges [4.179, 4.687, 22.24]
+  edges > 4.5: [4.56, 4.687, 4.814, 4.941, 5.068, 5.195, 5.323, 5.45, 5.704, 6.086, 7.612, 9.902, 10.029, 16.007, 22.24]
+  counts: [79, 66, 49, 38, 39, 28, 28, 30, 33, 21, 0, 1, 0, 31]
+  core [4.69,22.24] run [7.612,9.902] len 2.290 2h 0.255 local 1.478 (3x 4.434) beyond-end 32 beyond-stretch 1 -> shipped cut True
+  core [4.69,22.24] run [10.029,16.007] len 5.978 2h 0.255 local 3.870 (3x 11.611) beyond-end 31 beyond-stretch 1 -> shipped cut True
+  core [4.69,22.24] run [16.135,17.152] len 1.018 2h 0.255 local 9.899 (3x 29.697) beyond-end 30 beyond-stretch 1 -> shipped cut False
+  core [4.69,22.24] run [17.279,17.661] len 0.382 2h 0.255 local 11.030 (3x 33.090) beyond-end 29 beyond-stretch 22 -> shipped cut False
+  core [4.69,22.24] run [20.841,21.350] len 0.509 2h 0.255 local 2.600 (3x 7.800) beyond-end 7 beyond-stretch 7 -> shipped cut False
+draw 1066: last core edges [4.142, 4.618, 23.687]
+  edges > 4.5: [4.618, 4.745, 4.871, 4.997, 5.124, 5.25, 5.376, 5.629, 6.008, 6.765, 7.523, 8.533, 17.373, 23.687]
+  counts: [58, 43, 49, 39, 34, 22, 34, 27, 24, 0, 2, 0, 32]
+  core [4.62,23.69] run [6.765,7.523] len 0.758 2h 0.253 local 0.724 (3x 2.173) beyond-end 34 beyond-stretch 1 -> shipped cut True
+  core [4.62,23.69] run [7.649,8.407] len 0.758 2h 0.253 local 1.607 (3x 4.820) beyond-end 33 beyond-stretch 1 -> shipped cut False
+  core [4.62,23.69] run [8.533,17.373] len 8.840 2h 0.253 local 2.491 (3x 7.472) beyond-end 32 beyond-stretch 1 -> shipped cut True
+  core [4.62,23.69] run [17.499,18.257] len 0.758 2h 0.253 local 11.417 (3x 34.250) beyond-end 31 beyond-stretch 7 -> shipped cut False
+  core [4.62,23.69] run [18.888,19.267] len 0.379 2h 0.253 local 12.548 (3x 37.644) beyond-end 24 beyond-stretch 18 -> shipped cut False
+  core [4.62,23.69] run [20.909,21.666] len 0.758 2h 0.253 local 2.127 (3x 6.382) beyond-end 6 beyond-stretch 5 -> shipped cut False
+  core [4.62,23.69] run [22.424,23.560] len 1.137 2h 0.253 local 2.780 (3x 8.340) beyond-end 1 beyond-stretch 1 -> shipped cut False
+draw 515: last core edges [4.141, 4.665, 22.106]
+  edges > 4.5: [4.56, 4.665, 4.792, 4.918, 5.044, 5.171, 5.297, 5.424, 5.55, 5.803, 6.055, 7.319, 9.089, 9.215, 16.798, 22.106]
+  counts: [40, 63, 61, 42, 30, 20, 21, 20, 30, 22, 27, 0, 1, 0, 27]
+  core [4.67,22.11] run [7.319,9.089] len 1.769 2h 0.254 local 1.154 (3x 3.462) beyond-end 28 beyond-stretch 1 -> shipped cut True
+  core [4.67,22.11] run [9.215,16.798] len 7.583 2h 0.254 local 3.050 (3x 9.149) beyond-end 27 beyond-stretch 1 -> shipped cut True
+  core [4.67,22.11] run [16.925,18.315] len 1.390 2h 0.254 local 10.755 (3x 32.266) beyond-end 26 beyond-stretch 19 -> shipped cut False
+  core [4.67,22.11] run [20.590,21.095] len 0.506 2h 0.254 local 3.788 (3x 11.364) beyond-end 7 beyond-stretch 7 -> shipped cut False
+draw 2303: last core edges [4.128, 4.662, 22.715]
+  edges > 4.5: [4.555, 4.662, 4.79, 4.918, 5.046, 5.174, 5.302, 5.559, 5.815, 6.199, 6.967, 7.735, 9.528, 16.57, 22.715]
+  counts: [56, 62, 51, 44, 34, 26, 40, 28, 23, 21, 0, 2, 0, 33]
+  core [4.66,22.72] run [6.967,7.735] len 0.768 2h 0.256 local 0.714 (3x 2.143) beyond-end 35 beyond-stretch 1 -> shipped cut True
+  core [4.66,22.72] run [7.863,9.400] len 1.536 2h 0.256 local 1.596 (3x 4.789) beyond-end 34 beyond-stretch 1 -> shipped cut False
+  core [4.66,22.72] run [9.528,16.570] len 7.042 2h 0.256 local 3.255 (3x 9.765) beyond-end 33 beyond-stretch 1 -> shipped cut True
+  core [4.66,22.72] run [16.698,17.338] len 0.640 2h 0.256 local 10.376 (3x 31.128) beyond-end 32 beyond-stretch 1 -> shipped cut False
+  core [4.66,22.72] run [17.466,17.850] len 0.384 2h 0.256 local 11.138 (3x 33.413) beyond-end 31 beyond-stretch 4 -> shipped cut False
+  core [4.66,22.72] run [18.234,18.618] len 0.384 2h 0.256 local 11.730 (3x 35.191) beyond-end 27 beyond-stretch 24 -> shipped cut False
+  core [4.66,22.72] run [21.435,21.819] len 0.384 2h 0.256 local 1.676 (3x 5.028) beyond-end 3 beyond-stretch 2 -> shipped cut False
+  core [4.66,22.72] run [22.203,22.587] len 0.384 2h 0.256 local 2.332 (3x 6.995) beyond-end 1 beyond-stretch 1 -> shipped cut False

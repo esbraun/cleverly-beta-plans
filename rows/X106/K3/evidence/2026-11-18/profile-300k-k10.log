@@ -1,0 +1,118 @@
+{"n": 300000, "s": 60.13230793599996, "peak_rss_mib": 1346.0703125, "rounds": 10, "psi": 0.12044327910198771}
+         3805022 function calls (3769466 primitive calls) in 60.103 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2012 to 60 due to restriction <60>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   60.132   60.132 _warnings.py:348(wrapper)
+        1    0.000    0.000   60.132   60.132 tmle.py:1731(fit)
+        1    0.000    0.000   60.054   60.054 tmle.py:3216(_fit_single)
+        1    0.000    0.000   44.237   44.237 tmle.py:3548(_targeted_draw)
+        1    0.000    0.000   44.237   44.237 tmle.py:5955(_retarget_detailed)
+        1    0.004    0.004   44.183   44.183 tmle.py:6789(_solve_reduction)
+        1    0.005    0.005   44.178   44.178 targeting.py:1756(solve_with_reduction)
+       86    0.005    0.000   38.696    0.450 parallel.py:32(map_parallel)
+      770    0.008    0.000   38.690    0.050 _warnings.py:189(run_recorded)
+      770    1.805    0.002   33.365    0.043 _nuisance.py:1376(fit_on_rows)
+      770    0.047    0.000   31.455    0.041 _fitting.py:221(fit_learner)
+       21    0.002    0.000   31.346    1.493 drtmle.py:1449(_fit_reduced)
+       21    0.024    0.001   31.319    1.491 reduced.py:442(fit_reduced)
+       20    0.000    0.000   29.030    1.452 targeting.py:2033(refit)
+       20    0.000    0.000   28.571    1.429 drtmle.py:1301(refit)
+       66    0.001    0.000   28.189    0.427 reduced.py:913(_reduced_column)
+       66    0.007    0.000   28.189    0.427 reduced.py:1153(_pooled_column)
+       66    0.118    0.002   28.181    0.427 reduced.py:1220(_slab_column)
+      660    1.146    0.002   26.794    0.041 reduced.py:1257(run_fold)
+      715    0.014    0.000   24.122    0.034 base.py:1381(wrapper)
+      275    0.018    0.000   20.293    0.074 _logistic.py:1332(fit)
+      275    0.539    0.002   16.673    0.061 _logistic.py:219(_logistic_regression_path)
+        1    0.000    0.000   15.643   15.643 drtmle.py:915(_nuisances)
+      275    0.011    0.000   15.512    0.056 _minimize.py:54(minimize)
+      275    0.031    0.000   15.491    0.056 _lbfgsb_py.py:272(_minimize_lbfgsb)
+     2145    0.006    0.000   15.229    0.007 _differentiable_functions.py:360(_update_fun)
+     3740    0.031    0.000   15.227    0.004 _optimize.py:71(_compute_if_needed)
+     1870    0.013    0.000   15.223    0.008 _util.py:541(__call__)
+     1870    0.005    0.000   15.203    0.008 _optimize.py:78(__call__)
+     1870    0.895    0.000   15.168    0.008 _linear_loss.py:291(loss_gradient)
+     1870    0.010    0.000   13.629    0.007 _differentiable_functions.py:409(fun_and_grad)
+       20    0.130    0.006   12.438    0.622 _nuisance.py:1103(cross_fit_companion)
+      110    0.144    0.001   11.876    0.108 _nuisance.py:1263(run_fold)
+     1870   11.290    0.006   11.291    0.006 loss.py:224(loss_gradient)
+      110    0.001    0.000   10.774    0.098 _nuisance.py:1195(fit)
+        1    0.204    0.204   10.250   10.250 _nuisance.py:3421(fit_inner_designs)
+       55    0.215    0.004    6.793    0.124 glm.py:178(fit)
+       22    0.000    0.000    5.578    0.254 targeting.py:585(solve_submodel)
+       22    0.152    0.007    5.577    0.254 iterative.py:547(solve_fluctuation)
+    25998    4.441    0.000    4.441    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+      440    0.011    0.000    3.577    0.008 _base.py:653(fit)
+     1086    0.006    0.000    3.561    0.003 _arraysetops_impl.py:145(unique)
+     1086    0.038    0.000    3.552    0.003 _arraysetops_impl.py:350(_unique1d)
+     3449    3.445    0.001    3.459    0.001 _shape_base_impl.py:607(column_stack)
+     1720    0.030    0.000    3.430    0.002 _fitting.py:269(predict_mean)
+     3180    0.009    0.000    3.357    0.001 _internal.py:33(wrapped_f)
+     1086    3.278    0.003    3.278    0.003 {built-in method numpy._core._multiarray_umath._unique_hash}
+      825    0.008    0.000    3.240    0.004 _aliases.py:254(unique_values)
+      265    0.826    0.003    3.149    0.012 iterative.py:1349(apply_logistic)
+      265    0.001    0.000    2.886    0.011 iterative.py:698(<genexpr>)
+     9807    0.021    0.000    2.877    0.000 fromnumeric.py:48(_wrapfunc)
+       30    0.001    0.000    2.783    0.093 targeting.py:1698(_solve_reduced_mechanism)
+       30    0.013    0.000    2.637    0.088 mechanism.py:644(solve_bounded_mechanism)
+       30    0.217    0.007    2.623    0.087 mechanism.py:438(solve_mechanism)
+        1    0.000    0.000    2.591    2.591 tmle.py:5375(_fit_nuisances)
+        1    0.000    0.000    2.590    2.590 _nuisance.py:2208(fit_nuisances)
+       11    0.000    0.000    2.485    0.226 targeting.py:2001(outcome_carry)
+       11    0.000    0.000    2.485    0.226 targeting.py:1582(outcome_carry)
+      121    0.002    0.000    2.485    0.021 targeting.py:1586(<genexpr>)
+       55    0.034    0.001    2.423    0.044 glm.py:269(_newton_binomial)
+
+
+         3805022 function calls (3769466 primitive calls) in 60.103 seconds
+
+   Ordered by: internal time
+   List reduced from 2012 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1870   11.290    0.006   11.291    0.006 loss.py:224(loss_gradient)
+    25998    4.441    0.000    4.441    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     3449    3.445    0.001    3.459    0.001 _shape_base_impl.py:607(column_stack)
+     1086    3.278    0.003    3.278    0.003 {built-in method numpy._core._multiarray_umath._unique_hash}
+     1870    1.944    0.001    2.029    0.001 _linear_loss.py:186(weight_intercept_raw)
+      770    1.805    0.002   33.365    0.043 _nuisance.py:1376(fit_on_rows)
+     5260    1.797    0.000    1.797    0.000 _methods.py:96(_clip)
+      275    1.789    0.007    2.315    0.008 glm.py:272(score_and_information)
+      104    1.537    0.015    2.120    0.020 _score.py:147(score_scale)
+      440    1.455    0.003    1.455    0.003 {built-in method scipy.linalg._batched_linalg._lstsq}
+       55    1.199    0.022    1.507    0.027 glm.py:592(_active_columns)
+      660    1.146    0.002   26.794    0.041 reduced.py:1257(run_fold)
+      999    1.124    0.001    1.340    0.001 bounds.py:77(expit)
+     2721    1.029    0.000    1.029    0.000 {method 'nonzero' of 'numpy.ndarray' objects}
+       55    0.932    0.017    0.940    0.017 _linalg.py:2434(lstsq)
+       55    0.918    0.017    1.859    0.034 glm.py:580(_alias_relation)
+     1870    0.895    0.000   15.168    0.008 _linear_loss.py:291(loss_gradient)
+      265    0.826    0.003    3.149    0.012 iterative.py:1349(apply_logistic)
+      100    0.762    0.008    0.808    0.008 mechanism.py:412(apply_mechanism_tilt)
+      451    0.749    0.002    0.797    0.002 reduced.py:229(__post_init__)
+      820    0.746    0.001    1.070    0.001 bounds.py:83(logit)
+      181    0.682    0.004    1.620    0.009 _score.py:123(score_columns)
+      132    0.679    0.005    1.485    0.011 submodel.py:399(mean_submodel)
+      462    0.610    0.001    2.142    0.005 reduced.py:842(_roles)
+      880    0.605    0.001    1.078    0.001 _base.py:291(_decision_function)
+      575    0.600    0.001    0.601    0.001 glm.py:63(_expit)
+      540    0.593    0.001    0.596    0.001 _array_api.py:638(_expit)
+      595    0.549    0.001    1.830    0.003 _nuisance.py:241(truncate)
+      275    0.539    0.002   16.673    0.061 _logistic.py:219(_logistic_regression_path)
+      160    0.536    0.003    0.728    0.005 reduced.py:179(reduced_mechanism_covariate)
+      917    0.528    0.001    0.530    0.001 shape_base.py:378(stack)
+      121    0.361    0.003    0.914    0.008 reduced.py:95(reduced_outcome_submodel)
+       55    0.345    0.006    1.031    0.019 iterative.py:1379(_newton_logistic)
+      540    0.287    0.001    0.292    0.001 extmath.py:166(safe_sparse_dot)
+    34606    0.282    0.000    0.299    0.000 {built-in method numpy.array}
+     1606    0.282    0.000    0.289    0.000 numeric.py:170(ones)
+     1014    0.279    0.000    0.539    0.001 _function_base_impl.py:451(average)
+      102    0.272    0.003    0.307    0.003 _score.py:165(quasi_loglik)
+      968    0.239    0.000    1.284    0.001 crossfit.py:471(__iter__)
+     2479    0.239    0.000    0.239    0.000 {method 'copy' of 'numpy.ndarray' objects}
+
+
+

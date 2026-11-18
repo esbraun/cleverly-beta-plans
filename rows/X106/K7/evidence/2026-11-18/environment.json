@@ -1,0 +1,18 @@
+{
+ "date": "2026-11-18",
+ "baseline": "b2cc2573 (cleverly-tmle main at the branch cut; later main commits change none of the four files)",
+ "python": "3.13.14",
+ "platform": "Linux-6.18.44-fc-v595-x86_64-with-glibc2.39",
+ "cpu_count": 4,
+ "affinity": "children pinned to cores 0-1 (taskset)",
+ "memory_total_mib": 16087,
+ "numpy": "2.5.4",
+ "scipy": "1.18.1",
+ "sklearn": "1.9.1",
+ "pandas": "3.1.1",
+ "threads": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR=1",
+ "rss_poll": "psutil process tree, 20 ms, parent side; child writes own RSS at markers",
+ "guard": "12 GiB polled RSS, no RLIMIT_AS",
+ "notes": "The container restarted once during the first acceptance script; drive.py resumes whole pairs. results.jsonl tags the K7 cells that share a baseline case with their seed (see README).",
+ "candidate": "claude/x106-part-k7 ba41c1e7 for every acceptance cell (pilots partly on 76da5ac3; the later commit changes the keep_fits=False summary note and tests only)"
+}

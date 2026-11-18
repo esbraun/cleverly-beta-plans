@@ -1,0 +1,901 @@
+{
+  "source_commit": "619ce112172e11698c4774d752b4f627cad3ffda",
+  "modules": {
+    "src/cleverly/__init__.py": [
+      {
+        "name": "ATC",
+        "import": ".study.ATC"
+      },
+      {
+        "name": "ATE",
+        "import": ".study.ATE"
+      },
+      {
+        "name": "ATT",
+        "import": ".study.ATT"
+      },
+      {
+        "name": "AdaptiveIPTWMethod",
+        "import": ".methods.AdaptiveIPTWMethod"
+      },
+      {
+        "name": "AdaptiveTMLEMethod",
+        "import": ".methods.AdaptiveTMLEMethod"
+      },
+      {
+        "name": "AdaptiveTMLEResult",
+        "import": ".estimators.atmle_result.AdaptiveTMLEResult"
+      },
+      {
+        "name": "AssessmentCapability",
+        "import": ".assessment.AssessmentCapability"
+      },
+      {
+        "name": "AssessmentReport",
+        "import": ".assessment.AssessmentReport"
+      },
+      {
+        "name": "AssessmentStatus",
+        "import": ".assessment.AssessmentStatus"
+      },
+      {
+        "name": "BackdoorMeanContrast",
+        "import": ".study.BackdoorMeanContrast"
+      },
+      {
+        "name": "CapabilityError",
+        "import": ".exceptions.CapabilityError"
+      },
+      {
+        "name": "CausalResult",
+        "import": ".study.CausalResult"
+      },
+      {
+        "name": "CausalStudy",
+        "import": ".study.CausalStudy"
+      },
+      {
+        "name": "CleverlyError",
+        "import": ".exceptions.CleverlyError"
+      },
+      {
+        "name": "CollaborativeTMLEMethod",
+        "import": ".methods.CollaborativeTMLEMethod"
+      },
+      {
+        "name": "ConditionalContrast",
+        "import": ".study.ConditionalContrast"
+      },
+      {
+        "name": "ControlledDirectEffect",
+        "import": ".study.ControlledDirectEffect"
+      },
+      {
+        "name": "ConvergenceWarning",
+        "import": ".exceptions.ConvergenceWarning"
+      },
+      {
+        "name": "CounterfactualMean",
+        "import": ".study.CounterfactualMean"
+      },
+      {
+        "name": "CrossFitting",
+        "import": ".methods.CrossFitting"
+      },
+      {
+        "name": "DRTMLEMethod",
+        "import": ".methods.DRTMLEMethod"
+      },
+      {
+        "name": "DataError",
+        "import": ".exceptions.DataError"
+      },
+      {
+        "name": "DiagnosticReport",
+        "import": ".assessment.DiagnosticReport"
+      },
+      {
+        "name": "EPMethod",
+        "import": ".methods.EPMethod"
+      },
+      {
+        "name": "Estimand",
+        "import": ".study.Estimand"
+      },
+      {
+        "name": "EstimationMethod",
+        "import": ".methods.EstimationMethod"
+      },
+      {
+        "name": "ExplicitAdjustmentProvider",
+        "import": ".study.ExplicitAdjustmentProvider"
+      },
+      {
+        "name": "GComputationMethod",
+        "import": ".methods.GComputationMethod"
+      },
+      {
+        "name": "IPSIMethod",
+        "import": ".methods.IPSIMethod"
+      },
+      {
+        "name": "IPWMethod",
+        "import": ".methods.IPWMethod"
+      },
+      {
+        "name": "IdentificationProvider",
+        "import": ".study.IdentificationProvider"
+      },
+      {
+        "name": "IdentifiedEffect",
+        "import": ".study.IdentifiedEffect"
+      },
+      {
+        "name": "InSampleLearnerWarning",
+        "import": ".exceptions.InSampleLearnerWarning"
+      },
+      {
+        "name": "IncrementalEffect",
+        "import": ".study.IncrementalEffect"
+      },
+      {
+        "name": "IncrementalMean",
+        "import": ".study.IncrementalMean"
+      },
+      {
+        "name": "Inference",
+        "import": ".methods.Inference"
+      },
+      {
+        "name": "LearnedRuleValue",
+        "import": ".study.LearnedRuleValue"
+      },
+      {
+        "name": "LongPanel",
+        "import": ".study.LongPanel"
+      },
+      {
+        "name": "LongitudinalTreatment",
+        "import": ".study.LongitudinalTreatment"
+      },
+      {
+        "name": "MSMProjection",
+        "import": ".study.MSMProjection"
+      },
+      {
+        "name": "MethodAvailabilities",
+        "import": ".methods.MethodAvailabilities"
+      },
+      {
+        "name": "MethodAvailability",
+        "import": ".methods.MethodAvailability"
+      },
+      {
+        "name": "MethodConfigurationError",
+        "import": ".exceptions.MethodConfigurationError"
+      },
+      {
+        "name": "ModelSpec",
+        "import": ".methods.ModelSpec"
+      },
+      {
+        "name": "ModifiedTreatmentPolicy",
+        "import": ".study.ModifiedTreatmentPolicy"
+      },
+      {
+        "name": "ModifiedTreatmentPolicyEffect",
+        "import": ".study.ModifiedTreatmentPolicyEffect"
+      },
+      {
+        "name": "MonteCarloWarning",
+        "import": ".exceptions.MonteCarloWarning"
+      },
+      {
+        "name": "NaturalCourseMean",
+        "import": ".study.NaturalCourseMean"
+      },
+      {
+        "name": "NotFittedError",
+        "import": ".exceptions.NotFittedError"
+      },
+      {
+        "name": "OddsRatio",
+        "import": ".study.OddsRatio"
+      },
+      {
+        "name": "OptimalRuleValue",
+        "import": ".study.OptimalRuleValue"
+      },
+      {
+        "name": "ParameterEstimate",
+        "import": ".inference.ParameterEstimate"
+      },
+      {
+        "name": "ParameterKey",
+        "import": ".study.ParameterKey"
+      },
+      {
+        "name": "ParameterSpaceWarning",
+        "import": ".exceptions.ParameterSpaceWarning"
+      },
+      {
+        "name": "ParametricGFormulaMethod",
+        "import": ".methods.ParametricGFormulaMethod"
+      },
+      {
+        "name": "PointTreatment",
+        "import": ".study.PointTreatment"
+      },
+      {
+        "name": "PopulationAttributableFraction",
+        "import": ".study.PopulationAttributableFraction"
+      },
+      {
+        "name": "PopulationAttributableRisk",
+        "import": ".study.PopulationAttributableRisk"
+      },
+      {
+        "name": "PositivityWarning",
+        "import": ".exceptions.PositivityWarning"
+      },
+      {
+        "name": "Provenance",
+        "import": ".provenance.Provenance"
+      },
+      {
+        "name": "RegimeContrast",
+        "import": ".study.RegimeContrast"
+      },
+      {
+        "name": "RegimeMean",
+        "import": ".study.RegimeMean"
+      },
+      {
+        "name": "Repeated",
+        "import": ".longitudinal.Repeated"
+      },
+      {
+        "name": "Replayability",
+        "import": ".assessment.Replayability"
+      },
+      {
+        "name": "RiskRatio",
+        "import": ".study.RiskRatio"
+      },
+      {
+        "name": "Runtime",
+        "import": ".methods.Runtime"
+      },
+      {
+        "name": "SDRMethod",
+        "import": ".methods.SDRMethod"
+      },
+      {
+        "name": "SparseInfluenceWarning",
+        "import": ".exceptions.SparseInfluenceWarning"
+      },
+      {
+        "name": "SplitPlan",
+        "import": ".learners.SplitPlan"
+      },
+      {
+        "name": "StudyProtocol",
+        "import": ".protocol.StudyProtocol"
+      },
+      {
+        "name": "SuperLearner",
+        "import": ".learners.SuperLearner"
+      },
+      {
+        "name": "TMLEMethod",
+        "import": ".methods.TMLEMethod"
+      },
+      {
+        "name": "Targeting",
+        "import": ".methods.Targeting"
+      },
+      {
+        "name": "TimeToEvent",
+        "import": ".study.TimeToEvent"
+      },
+      {
+        "name": "TrialATE",
+        "import": ".study.TrialATE"
+      },
+      {
+        "name": "TrialWithExternalData",
+        "import": ".study.TrialWithExternalData"
+      },
+      {
+        "name": "TruncationCurve",
+        "import": ".assessment.TruncationCurve"
+      },
+      {
+        "name": "ValidationReport",
+        "import": ".assessment.ValidationReport"
+      },
+      {
+        "name": "VariableImportanceEntry",
+        "import": ".variable_importance.VariableImportanceEntry"
+      },
+      {
+        "name": "VariableImportanceResult",
+        "import": ".variable_importance.VariableImportanceResult"
+      },
+      {
+        "name": "VersionMismatchWarning",
+        "import": ".exceptions.VersionMismatchWarning"
+      },
+      {
+        "name": "WeightingWarning",
+        "import": ".exceptions.WeightingWarning"
+      },
+      {
+        "name": "__version__",
+        "import": "._version.__version__"
+      },
+      {
+        "name": "load",
+        "import": ".estimators.serialize.load"
+      },
+      {
+        "name": "variable_importance",
+        "import": ".variable_importance.variable_importance"
+      }
+    ],
+    "src/cleverly/estimators/__init__.py": [
+      {
+        "name": "ALL_ESTIMANDS",
+        "import": ".base.ALL_ESTIMANDS"
+      },
+      {
+        "name": "CTMLE",
+        "import": ".ctmle.CTMLE"
+      },
+      {
+        "name": "DEFAULT_ESTIMANDS",
+        "import": ".base.DEFAULT_ESTIMANDS"
+      },
+      {
+        "name": "DRTMLE",
+        "import": ".drtmle.DRTMLE"
+      },
+      {
+        "name": "TMLE",
+        "import": ".tmle.TMLE"
+      },
+      {
+        "name": "AdaptiveIPTW",
+        "import": ".iptw.AdaptiveIPTW"
+      },
+      {
+        "name": "AdaptiveIPTWFit",
+        "import": ".iptw.AdaptiveIPTWFit"
+      },
+      {
+        "name": "AdaptiveTMLEResult",
+        "import": ".atmle_result.AdaptiveTMLEResult"
+      },
+      {
+        "name": "CTMLEDerivativeFit",
+        "import": ".ctmle.CTMLEDerivativeFit"
+      },
+      {
+        "name": "CTMLEOutcomeAdaptiveFit",
+        "import": ".ctmle.CTMLEOutcomeAdaptiveFit"
+      },
+      {
+        "name": "CTMLEPreorder",
+        "import": ".ctmle.CTMLEPreorder"
+      },
+      {
+        "name": "CTMLESelection",
+        "import": ".ctmle.CTMLESelection"
+      },
+      {
+        "name": "CTMLEStrategy",
+        "import": ".ctmle.CTMLEStrategy"
+      },
+      {
+        "name": "CVTargeting",
+        "import": ".base.CVTargeting"
+      },
+      {
+        "name": "DoseResponseResult",
+        "import": ".dose_response.DoseResponseResult"
+      },
+      {
+        "name": "DoseResponseTMLE",
+        "import": ".dose_response.DoseResponseTMLE"
+      },
+      {
+        "name": "LogisticPlugin",
+        "import": ".ctmle.LogisticPlugin"
+      },
+      {
+        "name": "NuisanceEstimates",
+        "import": "._nuisance.NuisanceEstimates"
+      },
+      {
+        "name": "PairSupport",
+        "import": ".dose_response.PairSupport"
+      },
+      {
+        "name": "PropensityArrays",
+        "import": ".ctmle.PropensityArrays"
+      },
+      {
+        "name": "ReducedFit",
+        "import": ".drtmle.ReducedFit"
+      },
+      {
+        "name": "TMLEConfig",
+        "import": ".base.TMLEConfig"
+      },
+      {
+        "name": "TMLEResult",
+        "import": ".base.TMLEResult"
+      },
+      {
+        "name": "TMLEResultSet",
+        "import": ".base.TMLEResultSet"
+      },
+      {
+        "name": "logistic_plugin",
+        "import": ".ctmle.logistic_plugin"
+      },
+      {
+        "name": "resolve_estimands",
+        "import": ".base.resolve_estimands"
+      },
+      {
+        "name": "tmle",
+        "import": ".tmle.tmle"
+      }
+    ],
+    "src/cleverly/longitudinal/__init__.py": [
+      {
+        "name": "IPSI",
+        "import": ".estimator.IPSI"
+      },
+      {
+        "name": "LTMLE",
+        "import": ".estimator.LTMLE"
+      },
+      {
+        "name": "SDR",
+        "import": ".estimator.SDR"
+      },
+      {
+        "name": "DriftRecord",
+        "import": ".drift.DriftRecord"
+      },
+      {
+        "name": "DynamicRegimen",
+        "import": ".regimen.DynamicRegimen"
+      },
+      {
+        "name": "LearnedRegimen",
+        "import": ".learned.LearnedRegimen"
+      },
+      {
+        "name": "LearnedRegimenNode",
+        "import": ".learned.LearnedRegimenNode"
+      },
+      {
+        "name": "LearnedRegimenRecord",
+        "import": ".learned.LearnedRegimenRecord"
+      },
+      {
+        "name": "LongitudinalConfig",
+        "import": ".estimator.LongitudinalConfig"
+      },
+      {
+        "name": "LongitudinalData",
+        "import": ".data.LongitudinalData"
+      },
+      {
+        "name": "LongitudinalError",
+        "import": "..exceptions.LongitudinalError"
+      },
+      {
+        "name": "LongitudinalRepeat",
+        "import": ".estimator.LongitudinalRepeat"
+      },
+      {
+        "name": "LongitudinalResult",
+        "import": ".estimator.LongitudinalResult"
+      },
+      {
+        "name": "Mechanism",
+        "import": ".sequential.Mechanism"
+      },
+      {
+        "name": "NodeRule",
+        "import": ".panel.NodeRule"
+      },
+      {
+        "name": "NodeWeights",
+        "import": ".weights.NodeWeights"
+      },
+      {
+        "name": "PanelLayout",
+        "import": ".panel.PanelLayout"
+      },
+      {
+        "name": "ParametricGFormula",
+        "import": ".estimator.ParametricGFormula"
+      },
+      {
+        "name": "Plan",
+        "import": ".regimen.Plan"
+      },
+      {
+        "name": "Regimen",
+        "import": ".regimen.Regimen"
+      },
+      {
+        "name": "RegimenFit",
+        "import": ".sequential.RegimenFit"
+      },
+      {
+        "name": "RegimenSpec",
+        "import": ".regimen.RegimenSpec"
+      },
+      {
+        "name": "Repeated",
+        "import": ".data.Repeated"
+      },
+      {
+        "name": "Separable",
+        "import": ".regimen.Separable"
+      },
+      {
+        "name": "SequentialGComputation",
+        "import": ".estimator.SequentialGComputation"
+      },
+      {
+        "name": "SequentialIPW",
+        "import": ".estimator.SequentialIPW"
+      },
+      {
+        "name": "SequentialStep",
+        "import": ".sequential.SequentialStep"
+      },
+      {
+        "name": "StructuralModelCheck",
+        "import": ".structural.StructuralModelCheck"
+      },
+      {
+        "name": "StructuralNestedMean",
+        "import": ".structural.StructuralNestedMean"
+      },
+      {
+        "name": "StructuralNestedMeanResult",
+        "import": ".structural.StructuralNestedMeanResult"
+      },
+      {
+        "name": "SurvivalCTMLE",
+        "import": ".collaborative.SurvivalCTMLE"
+      },
+      {
+        "name": "SurvivalDRTMLE",
+        "import": ".drift.SurvivalDRTMLE"
+      },
+      {
+        "name": "SurvivalSelection",
+        "import": ".collaborative.SurvivalSelection"
+      },
+      {
+        "name": "each_node",
+        "import": ".panel.each_node"
+      },
+      {
+        "name": "fit_mechanism",
+        "import": ".sequential.fit_mechanism"
+      },
+      {
+        "name": "fit_regimen",
+        "import": ".sequential.fit_regimen"
+      },
+      {
+        "name": "gcomp",
+        "import": ".estimator.gcomp"
+      },
+      {
+        "name": "gformula",
+        "import": ".estimator.gformula"
+      },
+      {
+        "name": "ipsi",
+        "import": ".estimator.ipsi"
+      },
+      {
+        "name": "ipw",
+        "import": ".estimator.ipw"
+      },
+      {
+        "name": "ltmle",
+        "import": ".estimator.ltmle"
+      },
+      {
+        "name": "node_weights",
+        "import": ".weights.node_weights"
+      },
+      {
+        "name": "resolve_plans",
+        "import": ".regimen.resolve_plans"
+      },
+      {
+        "name": "resolve_regimens",
+        "import": ".regimen.resolve_regimens"
+      },
+      {
+        "name": "sdr",
+        "import": ".estimator.sdr"
+      },
+      {
+        "name": "snmm",
+        "import": ".structural.snmm"
+      }
+    ],
+    "src/cleverly/survival/__init__.py": [
+      {
+        "name": "ContinuousSurvivalRecord",
+        "import": ".engine.ContinuousSurvivalRecord"
+      },
+      {
+        "name": "ContinuousSurvivalResult",
+        "import": ".result.ContinuousSurvivalResult"
+      },
+      {
+        "name": "ContinuousSurvivalTMLE",
+        "import": ".engine.ContinuousSurvivalTMLE"
+      },
+      {
+        "name": "CoxHazard",
+        "import": ".cox.CoxHazard"
+      },
+      {
+        "name": "HazardSelection",
+        "import": ".cox.HazardSelection"
+      },
+      {
+        "name": "StratifiedNelsonAalen",
+        "import": ".cox.StratifiedNelsonAalen"
+      },
+      {
+        "name": "select_hazard",
+        "import": ".cox.select_hazard"
+      }
+    ],
+    "src/cleverly/validation/__init__.py": [
+      {
+        "name": "DEFAULT_OUTCOME_REPLICATES",
+        "import": ".refute.DEFAULT_OUTCOME_REPLICATES"
+      },
+      {
+        "name": "DEFAULT_TESTS",
+        "import": ".refute.DEFAULT_TESTS"
+      },
+      {
+        "name": "DEFAULT_TOLERANCE",
+        "import": ".score.DEFAULT_TOLERANCE"
+      },
+      {
+        "name": "IDENTITY_TOLERANCE",
+        "import": ".drtmle.IDENTITY_TOLERANCE"
+      },
+      {
+        "name": "MARGIN_ACTIVE",
+        "import": ".drtmle.MARGIN_ACTIVE"
+      },
+      {
+        "name": "BandReading",
+        "import": ".refute.BandReading"
+      },
+      {
+        "name": "BernoulliAdjustmentOutcome",
+        "import": ".outcome_processes.BernoulliAdjustmentOutcome"
+      },
+      {
+        "name": "BootstrapMeasurementError",
+        "import": ".refute.BootstrapMeasurementError"
+      },
+      {
+        "name": "BoundedAdjustmentOutcome",
+        "import": ".outcome_processes.BoundedAdjustmentOutcome"
+      },
+      {
+        "name": "CorrectionCheck",
+        "import": ".drtmle.CorrectionCheck"
+      },
+      {
+        "name": "CorrectionRow",
+        "import": ".drtmle.CorrectionRow"
+      },
+      {
+        "name": "CoverageStudy",
+        "import": ".simulation.CoverageStudy"
+      },
+      {
+        "name": "DirectoryCheckpoint",
+        "import": ".simulation.DirectoryCheckpoint"
+      },
+      {
+        "name": "EmpiricalInclusionRule",
+        "import": ".refute.EmpiricalInclusionRule"
+      },
+      {
+        "name": "EmpiricalRefitRecord",
+        "import": ".refute.EmpiricalRefitRecord"
+      },
+      {
+        "name": "EquivalenceBands",
+        "import": ".refute.EquivalenceBands"
+      },
+      {
+        "name": "EstimandSummary",
+        "import": ".simulation.EstimandSummary"
+      },
+      {
+        "name": "GaussianAdjustmentOutcome",
+        "import": ".refute.GaussianAdjustmentOutcome"
+      },
+      {
+        "name": "GaussianIndependentOutcome",
+        "import": ".refute.GaussianIndependentOutcome"
+      },
+      {
+        "name": "GaussianNoise",
+        "import": ".refute.GaussianNoise"
+      },
+      {
+        "name": "LogisticHazardOutcome",
+        "import": ".outcome_processes.LogisticHazardOutcome"
+      },
+      {
+        "name": "MultinomialHazardOutcome",
+        "import": ".outcome_processes.MultinomialHazardOutcome"
+      },
+      {
+        "name": "NuisanceDiagnostics",
+        "import": ".nuisance.NuisanceDiagnostics"
+      },
+      {
+        "name": "NuisanceModelReport",
+        "import": ".nuisance.NuisanceModelReport"
+      },
+      {
+        "name": "RefutationResult",
+        "import": ".refute.RefutationResult"
+      },
+      {
+        "name": "RefutationTest",
+        "import": ".refute.RefutationTest"
+      },
+      {
+        "name": "RelativeGaussianNoise",
+        "import": ".refute.RelativeGaussianNoise"
+      },
+      {
+        "name": "RepeatSpreadRow",
+        "import": ".nuisance.RepeatSpreadRow"
+      },
+      {
+        "name": "ReplicationCheckpoint",
+        "import": ".simulation.ReplicationCheckpoint"
+      },
+      {
+        "name": "ReplicationFailure",
+        "import": ".simulation.ReplicationFailure"
+      },
+      {
+        "name": "ReplicationRecord",
+        "import": ".simulation.ReplicationRecord"
+      },
+      {
+        "name": "ScoreCheck",
+        "import": ".score.ScoreCheck"
+      },
+      {
+        "name": "ScoreCheckRow",
+        "import": ".score.ScoreCheckRow"
+      },
+      {
+        "name": "StudyResult",
+        "import": ".simulation.StudyResult"
+      },
+      {
+        "name": "correction_check",
+        "import": ".drtmle.correction_check"
+      },
+      {
+        "name": "nuisance_diagnostics",
+        "import": ".nuisance.nuisance_diagnostics"
+      },
+      {
+        "name": "refute",
+        "import": ".refute.refute"
+      },
+      {
+        "name": "score_check",
+        "import": ".score.score_check"
+      },
+      {
+        "name": "summarize_replications",
+        "import": ".simulation.summarize_replications"
+      }
+    ],
+    "src/cleverly/plotting/__init__.py": [
+      {
+        "name": "PALETTE",
+        "import": "._core.PALETTE"
+      },
+      {
+        "name": "balance",
+        "import": "._weights.balance"
+      },
+      {
+        "name": "bootstrap",
+        "import": "._diagnostics.bootstrap"
+      },
+      {
+        "name": "calibration",
+        "import": "._diagnostics.calibration"
+      },
+      {
+        "name": "confounding",
+        "import": "._confounding.confounding"
+      },
+      {
+        "name": "curve",
+        "import": "._curves.curve"
+      },
+      {
+        "name": "forest",
+        "import": "._forest.forest"
+      },
+      {
+        "name": "influence",
+        "import": "._diagnostics.influence"
+      },
+      {
+        "name": "learners",
+        "import": "._diagnostics.learners"
+      },
+      {
+        "name": "notes",
+        "import": "._core.notes"
+      },
+      {
+        "name": "overlap",
+        "import": "._overlap.overlap"
+      },
+      {
+        "name": "repeats",
+        "import": "._diagnostics.repeats"
+      },
+      {
+        "name": "sensitivity",
+        "import": "._sensitivity.sensitivity"
+      },
+      {
+        "name": "style",
+        "import": "._core.style"
+      },
+      {
+        "name": "targeting",
+        "import": "._targeting.targeting"
+      },
+      {
+        "name": "weights",
+        "import": "._weights.weights"
+      },
+      {
+        "name": "zipper",
+        "import": "._zipper.zipper"
+      }
+    ]
+  }
+}

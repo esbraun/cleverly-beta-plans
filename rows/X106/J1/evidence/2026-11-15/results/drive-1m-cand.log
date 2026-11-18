@@ -1,0 +1,2 @@
+{"pair": 0, "order": ["cand"], "reasons": {"cand": "completed"}, "isolation": {"cand": true}, "bitwise": null, "peak_rss_mib": {"cand": 3484.42578125}, "fit_s": {"cand": 920.187052541}}
+{"pair": 1, "order": ["cand"], "reasons": {"cand": "completed"}, "isolation": {"cand": true}, "bitwise": null, "peak_rss_mib": {"cand": 3532.484375}, "fit_s": {"cand": 929.0165270459997}}

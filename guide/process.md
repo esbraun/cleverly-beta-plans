@@ -20,7 +20,10 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 1. **Claim.** The coordinator assigns a free row from `TRACKER.md`, by priority. The thread sets
    the row's owner and status in a plans PR. It works on its harness branch in both repos.
 2. **Plan.** `rows/<ID>/plan.md`, using the template in [step-prompts.md](step-prompts.md)
-   section 1. Sources read first-hand, code cited as `file:line` at a commit.
+   section 1. Sources read first-hand, code cited as `file:line` at a commit. Every new
+   estimator, engine, target or option answers for each plot and each refutation, validation
+   and sensitivity operation (section 6 of the planning prompt, step-prompts.md section 1). `test_sweep_coverage.py` and the plot
+   result matrix in cleverly-tmle enforce the coverage half of that answer.
 3. **Plan review and remediation**, until the review says implement.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**. Reviews happen on the branch, not on a PR.

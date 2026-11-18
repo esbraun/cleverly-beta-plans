@@ -1,0 +1,18 @@
+== calibration_LTMLE
+ey_regimen[natural]                n=400 bias/SD=-0.015 (MC SE 0.050) SEratio=0.969 cov=0.938 miss low 0.030 high 0.033 z mean -0.018 sd 1.033 skew -0.00 kurt +0.17 cov(oracle-SD) 0.940
+ey_regimen[up]                     n=400 bias/SD=+0.016 (MC SE 0.050) SEratio=0.991 cov=0.948 miss low 0.022 high 0.030 z mean +0.030 sd 1.014 skew -0.07 kurt -0.14 cov(oracle-SD) 0.945
+ey_regimen[scale at 2]             n=400 bias/SD=+0.034 (MC SE 0.050) SEratio=0.916 cov=0.920 miss low 0.028 high 0.052 z mean +0.047 sd 1.095 skew +0.11 kurt +0.19 cov(oracle-SD) 0.940
+ey_regimen[up then history]        n=400 bias/SD=+0.041 (MC SE 0.050) SEratio=0.984 cov=0.945 miss low 0.022 high 0.033 z mean +0.054 sd 1.015 skew -0.09 kurt -0.15 cov(oracle-SD) 0.948
+ate_regimen[up vs natural]         n=400 bias/SD=+0.042 (MC SE 0.050) SEratio=0.980 cov=0.927 miss low 0.035 high 0.037 z mean +0.081 sd 1.034 skew -0.08 kurt +0.05 cov(oracle-SD) 0.935
+ate_regimen[scale at 2 vs natural] n=400 bias/SD=+0.074 (MC SE 0.050) SEratio=0.909 cov=0.917 miss low 0.028 high 0.055 z mean +0.106 sd 1.111 skew +0.15 kurt +0.14 cov(oracle-SD) 0.943
+ate_regimen[up then history vs natural] n=400 bias/SD=+0.087 (MC SE 0.050) SEratio=0.963 cov=0.943 miss low 0.030 high 0.028 z mean +0.143 sd 1.050 skew -0.01 kurt +0.43 cov(oracle-SD) 0.958
+== calibration_SDR
+ey_regimen[natural]                n=400 bias/SD=-0.041 (MC SE 0.050) SEratio=0.968 cov=0.948 miss low 0.028 high 0.025 z mean -0.045 sd 1.033 skew +0.10 kurt -0.49 cov(oracle-SD) 0.958
+ey_regimen[up]                     n=400 bias/SD=-0.059 (MC SE 0.050) SEratio=0.969 cov=0.943 miss low 0.020 high 0.037 z mean -0.038 sd 1.040 skew +0.29 kurt +0.15 cov(oracle-SD) 0.958
+ey_regimen[scale at 2]             n=400 bias/SD=+0.016 (MC SE 0.050) SEratio=0.914 cov=0.902 miss low 0.045 high 0.052 z mean +0.030 sd 1.098 skew +0.04 kurt +0.08 cov(oracle-SD) 0.943
+ey_regimen[up then history]        n=400 bias/SD=-0.021 (MC SE 0.050) SEratio=0.965 cov=0.940 miss low 0.018 high 0.043 z mean -0.002 sd 1.044 skew +0.32 kurt +0.07 cov(oracle-SD) 0.945
+ate_regimen[up vs natural]         n=400 bias/SD=-0.045 (MC SE 0.050) SEratio=1.012 cov=0.948 miss low 0.010 high 0.043 z mean +0.002 sd 1.001 skew +0.41 kurt +0.52 cov(oracle-SD) 0.948
+ate_regimen[scale at 2 vs natural] n=400 bias/SD=+0.077 (MC SE 0.050) SEratio=0.907 cov=0.912 miss low 0.030 high 0.058 z mean +0.117 sd 1.120 skew +0.26 kurt +0.14 cov(oracle-SD) 0.945
+ate_regimen[up then history vs natural] n=400 bias/SD=+0.020 (MC SE 0.050) SEratio=0.991 cov=0.945 miss low 0.010 high 0.045 z mean +0.080 sd 1.038 skew +0.48 kurt +0.27 cov(oracle-SD) 0.963
+P(cov <= 0.927 | 0.95, 400) = 0.030704956264109295
+LTMLE corr of SE with |error|: -0.041 ; SE cv 0.092

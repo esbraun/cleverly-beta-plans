@@ -10,6 +10,23 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-18 | Fix-17 | Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | #699 | 6a1aa4f |
+| 2026-11-15 | X70 | Hazard targeting beyond a held baseline treatment | #638, #646, #652, #659, #661, #669, #677, #683, #694 | ec9823b |
+| 2026-11-14 | X103 | Covariate balance over time (plots and diagnostics) | #678 | 883ce44 |
+| 2026-11-14 | X100 | Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | #655, #663, #674 | cbd0204 |
+| 2026-11-14 | Fix-15 | Assessment rows and bounds that disagree with the fit: marginal sensitivity limits on a normal quantile beside a t-reference fit; `marginal_bounds()` defaulting to the ATE of an ATT, ATC or ratio fit; `truncation_curve` rows of `SurvivalDRTMLE` and `SurvivalCTMLE` reading available where the call refuses; and the fit kinds the capability sweep lacks (the `UNSWEPT` map of Fix-14) | #656, #666, #668 | aa7fd40 |
+| 2026-11-14 | Fix-16 | Weighted TMLE with a known treatment mechanism: with `treatment_probabilities=` and observation weights that depend on treatment or outcome, the clever covariate uses the design g0 instead of the weighted target's mechanism g_w = g0·E[w | #662 | 2bae095 |
+| 2026-11-14 | X77 | Censored data for continuous-treatment modified policies | #667 | 55e7503 |
+| 2026-11-14 | X35 | Efficient known-score ATT and ATC: the g-weighted plug-in at a declared mechanism, as an option on the known-mechanism ATT and ATC | #653 | 8477ef7 |
+| 2026-11-14 | Fix-14 | Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | #648, #651 | b3eedab |
+| 2026-11-14 | Fix-13 | Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | #649, #650 | 4094e40 |
+| 2026-11-14 | Fix-5 | heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | #645 | d2cd5cb |
+| 2026-11-13 | Fix-6 | DR-TMLE one-correct bias on the pooled construction | #643 | 6fb0865 |
+| 2026-11-13 | Fix-12 | Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | #642 | 41dd50d |
+| 2026-11-13 | Fix-11 | Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | 639 | 6706e31 |
+| 2026-11-13 | Fix-10 | Hazard step search reports false nonconvergence | #640 | 29057f8 |
+| 2026-11-13 | Fix-2 | the other five `band-finite-sample` cells | #617, #629, #630, #634 | 8b252ef |
+| 2026-11-13 | Fix-8 | X76 parts (a) to (g), studies of shipped options | #631, #635 | b851b77 |
 | 2026-11-13 | Fix-4 | X54 parts (d), (f), (g), owner `F28` | #632 | 979f23b |
 | 2026-11-12 | X97 | paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | #627 | 0cf9781 |
 | 2026-11-11 | Fix-1 | Codex leftovers: CDR-008 support record on transformed repeated contrasts; Q2 wording | #611 | 329f5d8 |

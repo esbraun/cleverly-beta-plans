@@ -1,0 +1,17 @@
+component	evidence_class	measured_input	other_routes	recommendation
+forest	measured public call	bare estimate smoke;point-result100k/300k/1m	resultset/mapping/mixed-scale source inspected	no special row change;select/paginate targets;avoid full summary just for question
+curve	measured public call	longitudinal smoke+1m no-band;TMLE effect100k/300k;EP effect1m;TMLE1m process timeout	continuous survival,dose,policy,other model levels source inspected	expose rug limit/density;keep all selected inference gridpoints exact;select panels
+sensitivity	measured public call	truncation smoke	marginal bounds,missingness source inspected	reuse prepared grid;explicit target/grid selection
+confounding	measured public call	26x26 contour smoke	simulated surface source inspected;6-panel refusal	select slices;keep producer separate;existing contourpy compiled renderer
+overlap	measured public call	point-result100k/300k/1m	longitudinal1m measured;other result callers inspected plus shared40bin mirror measured	exact histogram adequate;reuse counts;chunk exact aggregation
+weights	measured public call	longitudinal2times2regimens100k/300k;1m no-band	continuous survival caller inspected plus shared exact box primitive measured	stream exact per-node summaries;avoid25nTR matrix copies
+balance	measured public call	point result100k/300k/1m	prepared summary1m measured;time-varying refusedX103	reuse summary;group extrema once;paginate flagged covariates explicitly
+zipper	measured public call	100savedreplications3targets smoke	subject n is metadata	explicit interval selection/rank display;full coverage remains exact
+calibration	measured public call	cold point-result100k/300k/1m	prepared report1m measured;curve/node tables inspected;continuous/adaptive refused	reuse report;bins-only path;existing-library/vectorized AUC before native rewrite
+learners	measured public call	3candidate SuperLearnerDiagnostics smoke	CTMLE/node/continuous selectors inspected;name-only report refused	reuse report;select roles/nodes/candidates;no subject sample
+repeats	measured public call	2fold2repeat point-result smoke	other fitted-family repeat routes inspected	no special row change;keep inferential repeat count unchanged
+bootstrap	measured public call	1000savedBootstrapResult draws smoke	fit-summary transform/interval routes inspected	already exact10to40bins;keep refit cost separate
+influence	measured public call	independent estimate100k/300k/1m	clustered1m measured;fit wrapper/source caveats inspected	exact ranks/stats then explicit max_points line reduction;reuse cluster sums
+PALETTE	source analysis only	constant	no subject input	no change needed
+notes	source analysis only	reads figure metadata	called in every measured figure probe	preserve access to exact inference/support notes
+style	source analysis only	contextmanager rcParams	no subject input	no change needed
