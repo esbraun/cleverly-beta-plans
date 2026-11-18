@@ -1,6 +1,6 @@
 # X106 part K2 comparison plan
 
-Rev 2.1, 2026-11-18 (section "Rev 2.1" at the end: review 2's findings 15 and 16, Eric's
+Rev 2.1, 2026-11-18, with the rev 2.2 text corrections at the end (section "Rev 2.1" at the end: review 2's findings 15 and 16, Eric's
 glmnet direction, the summary label). Rev 2 adopts every finding of [design review 1](design-review.md) (4 major,
 7 minor, 2 nit; K2a and K2b REVISE). Rev 1's text is replaced where a finding required it; the
 review records what rev 1 said. Owner (implementation): cloud thread "Speed up C-TMLE candidate search".
@@ -42,7 +42,8 @@ Python loop (review 1 finding 1). The unprofiled columns are the ones that size 
 | outcome adaptive | 0.66 s | none | | none |
 
 The unprofiled per-row cost of the comprehension is 0.247 us (24.7 ms per 100k-row call, against
-1.1 ms for the vectorized form; review 1's kernel measurement, repeated in the pilot).
+1.1 ms for the vectorized form; review 1's kernel measurement, repeated after acceptance on the K2a worktree as
+`evidence/2026-11-18/kernel.py`: 0.2466 us per row, 24.66 ms against 1.10 ms).
 
 The bottleneck is one line (`ctmle.py:4865-4867` on the baseline): every candidate scores its
 treatment risk with a Python list comprehension that calls `Propensity.column_for(float(arm))` once
@@ -174,7 +175,7 @@ to the fitted record, as J1's `target_solves` does, and leaves every existing ou
 - Change: `CTMLESelection` gains three fields, each a tuple of int with the analysis-sample branch
   first and then each selection fold in fold order (the layout of J1's `target_solves`). Each is
   one event at one code site (review 1 finding 9):
-  - `candidates`: calls of `_Selector._fluctuate` on the branch. This covers every trial,
+  - `candidate_fits`: calls of `_Selector._fluctuate` on the branch. This covers every trial,
     trials re-scored after a step retry (the retry itself is not a candidate), every candidate of
     every indexed pass, and on the analysis sample the lasso final step's options.
   - `target_solves`: calls of `_Selector.target` on the branch: the candidates plus the logistic
@@ -189,10 +190,10 @@ to the fitted record, as J1's `target_solves` does, and leaves every existing ou
     and learners compute every mechanism before position 0, and each indexed pass scores every
     remaining candidate.
   - Derivative and outcome-adaptive fits have no `CTMLESelection` and carry no counts. Under
-    `repeats`, each draw's record carries its own counts.
+    `repeats`, the record describes the first draw, as every other field of the record does.
   `summary()` adds one header row, labelled "Search work" because the summary already has a
-  "Search" row (the strategy), for example `Search work: 110 candidates, 66 mechanism fits,
-  110 solves; 21 candidates on the analysis sample`.
+  "Search" row (the strategy), for example `Search work: 110 candidate fits, 66 mechanism fits,
+  110 solves; 21 candidate fits on the analysis sample`.
 - Counters live on `_Selector` (one instance per branch) and increment at those sites. Fold
   selectors' counters are collected where `cross_validate` and `_cross_validate_patient` create
   them. No estimate, selection or array changes; the new fields default to `()`.
@@ -206,7 +207,7 @@ to the fitted record, as J1's `target_solves` does, and leaves every existing ou
   - The greedy fixture has at least one step retry on each branch, so cache hits occur; a
     mutation control that also counts a cache hit as a fit must disagree with the wrapper.
   - A lasso fixture under `patience=1` pins counts above the positions read.
-  - Ordered (logistic preorder, so `target_solves` exceeds `candidates`), discrete and learners
+  - Ordered (logistic preorder, so `target_solves` exceeds `candidate_fits`), discrete and learners
     with one `PropensityArrays` entry are each pinned once.
   - The digest of every K2a bitwise cell is unchanged by K2b (new fields excluded from it).
     Summary text pinned in one test.
@@ -287,3 +288,14 @@ merged; it waits on Eric if he prefers glmnet.
   and never reaches the lookup); `child.py` asserts the selector record and nuisance exist for
   selector strategies, and adds an `oat_per_arm` bitwise cell beside the shared-design `oat`.
 - `environment.json` added (review 2, finding 6 remainder).
+
+## Rev 2.2 text corrections (2026-11-18, after the acceptance review, no design change)
+
+The acceptance review found that the implementation review's remediation note claimed corrections
+this plan did not yet carry. K2b's first field is named `candidate_fits` (renamed from `candidates`
+during implementation remediation), the summary text says "candidate fits", and under `repeats`
+the record describes the first draw like every other field (the implementation never kept
+per-draw counts). The kernel measurement was not repeated in the pilot, as review 2 asked; it was
+repeated after acceptance (`kernel.py`, `kernel.log`), and the sentence above now says so. The extra seeds 426 (`desc`) and 427 (`desc2`, both K2a against K2b at 10k, descriptive)
+and 432 (`bitwise3`, untimed baseline against K2a alone) were added after rev 2.1 for reruns and
+evidence the reviews asked for; none is an acceptance cell.
