@@ -21,5 +21,5 @@ n 300,000, M 179,956, kept blocks 1,051 of 300,000 (1 row each), grid_kept 120,7
 - nuisance_end to walk_prediction 2,058 s
 - pass 0 (initial) 4,764.1 s
 - first step pass: not finished by the stop; it ran for more than 21,600 - 7,029 = 14,570 s (> 4.0 h)
-- peak RSS per phase: nuisance reading 51.8 MB vs 250.1 MB predicted; initial 154 MB vs 186.8 MB; walk reading at the end of pass 0: 9.577 GB minus 0.468 GB = 9.109 GB vs 8.778 GB predicted (+3.8%); no pass-end marker after pass 0, so no later walk reading and no ru_maxrss (no final row).
+- peak RSS per phase: nuisance reading 136.9 MB vs 250.1 MB predicted; initial 154 MB vs 186.8 MB; walk reading at the end of pass 0: 9.577 GB minus 0.468 GB = 9.109 GB vs 8.778 GB predicted (+3.8%); no pass-end marker after pass 0, so no later walk reading and no ru_maxrss (no final row).
 Extrapolation: at 100k the step pass was 3.45x the initial pass; applying that gives about 16,400 s per step pass at 300k, and a total of about 4,764 + 2 x 16,400 + final (about 0.42 step, 6,900) = about 44,000 s (12 h) for 1 step, longer for more. This is an extrapolation from the 100k ratio, not an observation.
