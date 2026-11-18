@@ -120,9 +120,9 @@ about 46), so its peak is too low; the descriptive pairs judge nothing, and N3m 
   digest changed between that pair's two runs; the baseline's digest equals the later 1m digests.
 - Two `smoke` pairs (2k, `default2` and `rule`) ran on the prototype `32eb2db` to test the harness
   and count toward nothing.
-- `child.py` was edited at 16:43, while the N5 pilot ran (the digest of the rule case, part of
-  the harness fix above); rev 2.2 was saved at 16:42 during the same pilot. No acceptance pair ran
-  before `accept.sh` (16:51), and the timed stages do not depend on the digest code.
+- `child.py` was last edited at 16:43, while the N5 pilot ran; rev 2.2 was saved at 16:42 during
+  the same pilot. The N5 pilot sets only N5's n, and no acceptance pair ran before `accept.sh`
+  (16:51), so every acceptance pair ran the final `child.py`.
 - Memory polling fell to about 6.6 Hz (from about 46) on two baseline runs: N1 pair 0 (incremental
   RSS 5.4 MiB) and one descriptive `bspline` pair (260 MiB peak). Both bias against the candidate;
   N1's memory upper bound without pair 0 is 0.873. In rev 2.3, N3m pair 2's candidate run fell to
