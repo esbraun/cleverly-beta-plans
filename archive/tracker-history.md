@@ -458,6 +458,21 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X70 (closed 2026-11-15)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 54 | X70 Hazard targeting beyond a held baseline treatment | DELIVERED 2026-11-15: parts (d) (#638, G60), (c) (#646, G61), (b1) (#659, G63.held, study `hazard-time-varying`), (a) (#669, G62, study `hazard-multinode`) and (b2) several treatment nodes with covariates after baseline (#694, G63.multinode, study `hazard-time-varying-multinode`, plan rev 3.8) merged, with #652, #661, #677 and #683; X70 is in roadmap-delivered. `close-row X70` waits until the live rows that cite `rows/X70/` files (X106, X54, Fix-9, X6, P1, Fix-3, X101 and others) close, so their citations stay readable | cloud thread "Add hazard targeting beyond held baseline" | none (close-row when the citing rows close)
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 6 | 2 | X70 hazard targeting beyond a held baseline treatment | DELIVERED 2026-11-15 (all parts merged, last #694); row stays open only until the rows citing its files close (see row 54) |
+
+- 2026-11-13 05:4x: X70 claimed by cloud thread "Add hazard targeting beyond held baseline" (tkiwcw); planning; first-hand reading of Stitelman et al. (2012) and Rytgaard et al. (2022) requested from the local research thread.
+- 2026-11-13 20:5x: X70 part (d) merged (cleverly-tmle #638, main cad94194). Parts (c), (a), (b1) on their own branches; (b) split into (b1)/(b2) after plan review 3 (Eric chose to build (b)).
+- 2026-11-14 14:5x: X70 parts (c) (#646), (b1) (#659) and (a) (#669) merged, with sweep and plot coverage (#652) and a hazard-mtp study cleanup (#661). Only (b2) remains.
+- 2026-11-15 07:0xZ: X70 part (b2) merged (cleverly-tmle #694, main 5d34744c): declared run passed (21/21 performance, 55/55 property), support rows G63.multinode.*. X70 delivered; its files stay until the rows that cite them close (coordinator 07:10Z).
+
 ### X103 (closed 2026-11-14)
 
 | order | row | status | owner | next step |
