@@ -458,6 +458,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-17 (closed 2026-11-18)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 74 | Fix-17 Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | claimed; defect reproduced, paused 11-15 00:50Z for usage (state and next steps in `rows/Fix-17/progress.md`) | cloud thread "Fix Cox fit on separated data" | plan, building on X106 K8 |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 1e | Fix-17 Cox hazard fit on separated data | `CoxHazard` step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with unbounded coefficients instead of a reported fit (row 74) | a bounded or refused separated fit, with a nonzero witness | X106 K8 |
+
 ### X70 (closed 2026-11-15)
 
 | order | row | status | owner | next step |
