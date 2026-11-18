@@ -1,3 +1,0 @@
-n=500 const=0.109 floored=0.473 | floored: logit-z 1.000 logit-t(own df) 1.000 | shown: logit-z 0.8958 logit-t 0.9257 | non-constant: logit-z 0.9512 logit-t(max(nu,5)) 0.9652 logit-t(max(K,5)) 0.9776 | lower/upper miss logit-z 0.0000/0.0435
-n=1000 const=0.016 floored=0.163 | floored: logit-z 0.969 logit-t(own df) 1.000 | shown: logit-z 0.9537 logit-t 0.9629 | non-constant: logit-z 0.9563 logit-t(max(nu,5)) 0.9690 logit-t(max(K,5)) 0.9756 | lower/upper miss logit-z 0.0050/0.0380
-n=2000 const=0.000 floored=0.011 | floored: logit-z 0.588 logit-t(own df) 0.971 | shown: logit-z 0.9592 logit-t 0.9723 | non-constant: logit-z 0.9550 logit-t(max(nu,5)) 0.9720 logit-t(max(K,5)) 0.9783 | lower/upper miss logit-z 0.0153/0.0297

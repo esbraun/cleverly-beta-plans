@@ -1,8 +1,0 @@
-scales {'range_logit': 4000} bounds <ArrowStringArray>
-['(0.0, 1.0)']
-Length: 1, dtype: str inference <ArrowStringArray>
-['influence_curve']
-Length: 1, dtype: str
-draws 4000 identity 0.9475 shipped 0.9477
-shipped-only 14 identity-only 13
-bias/sd -0.006643227500305736 se ratio 0.9969393186250413 skew(err/se) 0.01474993078357664
