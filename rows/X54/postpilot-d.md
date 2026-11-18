@@ -216,7 +216,8 @@ ledger requires every claimed row to be red.
 
 The review is "Confirmation (post-pilot, c141ba8f)" in `design-review-d.md`. The commits on
 `claude/x54-part-d` are `9739a674` (B1 to B3), `07cdc073` (merge of `origin/main`, B4, and the
-roadmap paragraph) and `1f905f13` (declaration text, m1, m2, m4, m5). Plan rev 3.7 records them.
+roadmap paragraph), `1f905f13` (declaration text, m1, m2, m4, m5) and `5d9688b3` (the plot-matrix
+expectation the merge moved). Plan rev 3.7 records them.
 
 | finding | fix | evidence |
 | --- | --- | --- |
@@ -238,5 +239,9 @@ Checks:
 - The merge touched floor and status code, so these ran too: `test_cluster_status`,
   `test_fold_training_floor`, `test_few_cluster_reference` and
   `test_longitudinal_cluster_status` (561 passed with the narrow set).
-- The sweep and plot-matrix tests are reported in the hand-back.
+- Sweep and plot matrix: `test_sweep_coverage` and `test_capability_row_predicates` pass
+  (437). `test_capability_row_sweep` and `test_plotting_result_matrix` were run on the subset
+  `-k "cluster or fold or jackknife or few"` after a whole-file run hit its 40-minute limit.
+  Two cases failed: `ltmle_jackknife` balance still expected the X103 placeholder, which main
+  has now shipped. Fixed in `5d9688b3` (expect `draws`). The full files have not been run.
 
