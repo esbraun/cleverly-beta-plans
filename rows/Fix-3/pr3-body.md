@@ -56,8 +56,28 @@ against its committed row, and 20 refits of each such group bound each side's ha
 directions; each committed verdict is re-judged at the four corners of that bound by the study's
 own rule. `test_no_study_awaits_its_refits` fails while any study reads `refits`.
 
-**Refit audit outcome:** <to fill from the runner's report: scope totals and replay, scale
-counts, dispositions (neutral / moved), and the targeted reruns listed for any moved study>.
+**Refit audit outcome** (run branch `fix3-refit-audit`, local queue, merged here): the screen now
+lists 161 studies, 154 `neutral` and 7 `current`, and none reads `refits` or `moved`. 138 studies
+took a scope refit; 25 had a group whose R_a bound reached a verdict and were settled by exact
+refits of every affected replicate (`settle.csv`, judged by each study's own rule). Five studies
+moved at the bound and were regenerated in full under the shipped intervals (declared runs on the
+run branch): `ctmle-derivative`, `weighted-ltmle`, `refuter-calibration-band`, `cde-tmle` and
+`hazard-time-varying-multinode`. Their verdict changes:
+
+- `ctmle-derivative`: the `binary_declared_pair/ate` truth cell goes red (coverage 741/800,
+  lower limit 0.8992; R passes at 742, SE ratio 0.93 for both). New red-cell owner
+  `ctmle-derivative-coverage-draws`; support row `C10.in_sample` stays supported with a stated
+  limit (`LIMIT_OWNERS`), since the owner records a finite-sample effect and no defect.
+- `weighted-ltmle`: the `static__sharp_null` type-I cell turns green (0.0994) and leaves
+  `RM18-ordinary-weighted`.
+- `refuter-calibration-band`, `cde-tmle`, `hazard-time-varying-multinode`: coverage numbers
+  move, no gated verdict changes (the band row stays red on its bias leg).
+
+The settled power cell of `score-assessment` stays neutral. The four sensitivity-bound studies
+(`marginal-bound-limit-coverage`, `omitted-variable-bound-plugin-se`, `omitted-variable-bound-se`,
+`ovb-limit-coverage`) were refit through their own harnesses and are neutral; the plugin study's
+209 refit refusals are the same 209 `truncation_active` property failures its committed run
+records. Record files over 50 MB are committed gzip-compressed (`COMPRESS_BYTES`).
 
 **Main's new studies.** Main's v0.2.5 screened and audited the DR-TMLE fold-wise studies for
 the logit interval; this branch merges it. The asymmetric screen covers them too
@@ -77,25 +97,19 @@ table pass 78 characters only when its unbreakable cells do. The in-sample SNMM 
 experimental, long coefficient names, a df column) cannot fit, and the renderer already prints
 such a table wider.
 
-**Byte-identical:** every committed study artifact. The interval-audit screen rows of the
+**Byte-identical:** every committed study artifact except the five regenerated studies. The interval-audit screen rows of the
 existing studies keep their dispositions; three reasons now point at `asymmetric_audit` for
 their difference cells.
 
-Test runs (two workers, one BLAS thread):
+Test runs, local (the whole fast tier is left to CI):
 
 ```text
-tests/unit without test_method_evidence.py, at e179a9e6:
-  38053 passed, 4 failed, 12 skipped, 1 xfailed (1:07:24)
-  - 2 x test_ctmle_oat_per_arm_parametric_extensions_study_design: the band evidence read
-    wald_test of a withheld estimate; fixed in b04e7d83, the file passes
-  - test_documentation_api ParameterEstimate example: interval_scale now 'skew_t'; fixed in
-    b04e7d83, passes
-  - test_package_metadata: the shared venv's installed metadata says 0.2.4 against the
-    merged 0.2.5 source; environment, not this branch
-tests/unit/test_method_evidence.py, before e179a9e6:
-  9312 passed, 1 failed, 1192 skipped (1:13:47)
-  - the asymmetric-wald page quoted 6 of its 25 declared margins; fixed in 8ccef270, and
-    the asymmetric parametrizations pass (58 passed, 12 skipped)
+earlier head e179a9e6: tests/unit without test_method_evidence.py, 38053 passed; the four
+  failures it found are fixed (one was environment-only package metadata)
+after the regenerations (c65b21ea): test_method_evidence.py 10031 passed, 1323 skipped; the one
+  provenance failure is fixed; documentation, red-cell, support and capability tests 8115 passed
+after the run-branch merge (85f58b3a): tests/unit/test_asymmetric_audit.py passes, including
+  test_no_study_awaits_its_refits
 ```
 
 ## Checks
@@ -107,7 +121,7 @@ tests/unit/test_method_evidence.py, before e179a9e6:
 - [x] `python -m tests.prose` findings are fixed, or carry `accepted: <reason>` in `tests/prose-report.md` (the ledger did not change)
 - [x] `nox -s docs` passes, if a document or a docstring changed (`sphinx-build -W --keep-going`)
 - [ ] `python -m build`, strict Twine validation, archive checks, and clean install checks pass: not run
-- [x] regenerated artifacts carry matching manifest hashes and line-feed endings (no study was regenerated)
+- [x] regenerated artifacts carry matching manifest hashes and line-feed endings (five declared runs; two stale `tmle_cde` provenance revisions removed)
 - [x] `docs/roadmap.md` is updated: the two closed F3 owner rows leave it, F41 states that a bounded difference has no interval when either mean is withheld, and Fixes row 2 keeps `X8-drtmle-small-stratum`
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
