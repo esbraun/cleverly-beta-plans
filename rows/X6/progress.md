@@ -118,3 +118,11 @@ Next steps, in order:
 - Only failing design test: test_the_floor_constants_are_pending_until_the_run, which wants the measured constants written into src/cleverly/survival/result.py (MEASURED_REL_SD = 0.2458..., MEASURED_N = 500, and whatever else the test reads).
 
 Next on restart: (1) write the measured constants and rerun the design test; (2) then steps 2 to 5 of RESTART HERE above (merge main, memory-guard terms and dense ratio refactor, both continuous-time regenerations, review, register, PR).
+
+## 2026-11-18 01:10Z: resumed after the pause
+
+- Done: measured constants (99b76e2e); main merged with C1 memory terms and the dense ratio (4736c5a3, pilot refits bit-identical); both regeneration briefs written (16b4f90).
+- `continuous-survival-functionals` regeneration running on cloud runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL93AhZHDcX1uji7zHgiNCaMR at 4736c5a3, pushing to `claude/x6-functionals-regen` (~34 CPU-h). Fix-17 does not change its fits.
+- `continuous-time-survival` regeneration: started locally at 4736c5a3 00:50Z, then STOPPED (asked coordinator 01:08Z) because Fix-17 (#699, CoxHazard separated data, thread cmsg_01SGEzGjUnRawkmyRzYxJfL9C6UdVWHzsMso9iowD4hHLq) changes the positivity law behind its reported cell positivity_4k. Next: when #699 merges, merge main into x6-part-a, push, and send the coordinator runner-brief-cts-regen.md at the new SHA. Local queue order: Fix-3 regenerations first.
+- Registration of `continuous-survival-variance` (evidence page, grid, interval-audit row, bindings, prose) resumed from the uncommitted draft a container restart left in x6-a.
+- Then: merge the functionals record, implementation review of all of PR A, open PR A, merge on green. Notify X101, C1 (dense ratio done), C2 (porting) after.
