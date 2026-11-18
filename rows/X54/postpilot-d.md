@@ -99,16 +99,19 @@ Both are within budget. The budgets stand.
    The control's declared reading has both clauses, and you asked for the controls that turn red
    jointly with a positive.
    - This adds one red: `tmle_stacked_estimated__unequal_informative__j7__iid_t_control`
-     (clause 2 at 0.503; the positive's shown SE ratio is 1.134).
+     (clause 2 at 0.503). The positive's shown-only SE ratio is 1.153 on the corrected shown
+     set (rev 3.7, B1); the 1.134 first quoted here was the all-row ratio.
    - The other controls that also fail clause 2 were already listed through clause 1:
      `drtmle_known` `equal10` J8 and `unequal_informative` J4; fold-evaluated estimated J4 and J5
      (shown SE ratio 28 and 23); d5 estimated J4 to J9; stacked estimated `unequal_informative`
      J4.
-5. **Sizing reads the shown-only SE ratio** (`floor.sizing_inputs`). Under `shown_only`
-   (`7c52c1a3`), clause 2 gates the positive's SE-ratio interval computed on shown draws. The
-   sizing used the shared `se_ratio` point, which also reads withheld rows; on 72 positive rows
-   it differs, for example `drtmle_known` `equal10` J5 at 1.088 against 1.182. No R or family
-   figure changes, because no cell at or above an expected floor has a withheld draw.
+5. **Sizing reads the shown-only SE ratio** (`floor.sizing_inputs`), corrected after the
+   confirmation (B1). As committed in `c141ba8f` the gate's "shown" set was the finite-SE set,
+   which kept withheld rows that carry an SE, while `shown_se_ratio` reads `withheld == 0`; the
+   sizing paired the second's point with the first's SD (for example `drtmle_known` `equal10`
+   J5: 1.088 gate-centred against 1.182). The gate now reads `withheld == 0` with a finite
+   positive SE, so the gate, the sizing point and the SD read one set. No R or family figure
+   changes, because no cell at or above an expected floor has a withheld draw.
 6. **`--resize`.** The pilot can now rewrite `pilot-sizing.csv` from the committed
    `pilot-summary.csv` without refitting. That was how the committed file was regenerated. The
    diff is the one added row, and every figure is byte-identical.
@@ -208,3 +211,32 @@ ledger requires every claimed row to be red.
 3. Runner brief for the two declared runs on the local queue. S-a takes about 43 CPU-h, about
    3 h of wall time at 16 cores; S-b takes about 13 CPU-h.
 4. After the runs: the runs, registration, `red_cells.CLAIMS`, implementation review and the PR.
+
+## Fixes after the confirmation
+
+The review is "Confirmation (post-pilot, c141ba8f)" in `design-review-d.md`. The commits on
+`claude/x54-part-d` are `9739a674` (B1 to B3), `07cdc073` (merge of `origin/main`, B4, and the
+roadmap paragraph) and `1f905f13` (declaration text, m1, m2, m4, m5). Plan rev 3.7 records them.
+
+| finding | fix | evidence |
+| --- | --- | --- |
+| B1 | The shown set is now `withheld == 0` plus a finite positive SE (`property_failures.shown_mask`), read by the verdict. Both pilot summaries were rebuilt with `--from-raw`, then `--resize` | `TestShownOnly` gains a witness where withheld rows keep an inflated SE; the SE-only selection moves the paired ratio by more than 0.01. The rebuilt summaries change only the SE-ratio columns and S-a's control verdicts. In the predicted reds, four positives at J4 and J5 move from `below floor (finite-sample)` to `below floor (availability)`: `tmle_stacked_known` and `tmle_fold_evaluated_known`, both `equal10`. The list still holds 65 + 2 rows. R and every family figure are unchanged |
+| B2 | Both floor modules declare `few_cluster_rule(shown_only=True)` in `PROPERTY_RULES`. Its S9m and S5 worst cases take the lost count from the unfiltered cell, then drop withheld rows | `TestShownOnlyAccounting` uses one lost replicate, one withheld NaN-SE row and 20 withheld finite-SE rows. The all-row form raises. The shown form equals a hand computation. Keeping the withheld rows (mutation) moves the bound. Filtering before counting (mutation) changes the S4 set size |
+| B3 | `declared_route` holds an anchor red as chance only with a diagnosis **and** agreement with the committed cell (`COMMITTED_CELLS`, `anchor_counterparts`, `agrees_with_committed`). A 5.8 row covers a disagreeing anchor red | Tests cover an agreeing red (held), a disagreeing red and one with no counterpart (defect suspects), and the skip mutation. The pilot's fold-evaluated J10 control (0.804) disagrees with the committed 0.758. `COMMITTED_CELLS` is checked against both committed `properties.csv` files |
+| B4 | `origin/main` (`5d34744c`) is merged. The status text keeps `floor_table()` with `MINIMUM_FOLD_TRAINING_CLUSTERS`. The differential keeps both floor modules as synthetic modules | The smoke refits 2 pilot-stream draws of every key at J >= 10 after the merge. S-a: 344 keys, 1,548 rows. S-b: 104 keys, 468 rows. Both reproduce the committed pilot raw rows exactly (estimate, SE, withheld, trigger, reference df: 0 differ). The J4 to J7 loss and withheld shares predate the merge and stay records |
+| m1 | `control_pass_probability` and the declaration say the two clauses are negatively dependent, so the product overstates joint power. It feeds only the predicted reds and the M5 plug-in | |
+| m2 | `tmle_fold_evaluated` is declared F = 10 (`defect suspect: 10` until diagnosed). The first item of its diagnosis is the 0.804 against 0.758 comparison | Not done: the shared-seed comparison of about 400 draws before S-a, which the review called better |
+| m3 | Plan 5.1 now reads "both clauses, at the R the family's sizing picks" | |
+| m4 | The `--resize` docstring and `--help` send a verdict-code change to `--from-raw` | |
+| m5 | The four S-a anchor reds share one set of 400 `equal10` draws: in-sample known 0.900, stacked known 0.918, fold-evaluated known 0.913, in-sample estimated 0.920. They are one event, not four, and the run's `property` stream draws new samples | |
+| item 6 | The roadmap `X54-cluster-floor` paragraph and row now state four things: `control power` covers clause 1, the clause-2 joint red and fewer than two shown draws; shown-only means `withheld == 0`; the chance reading needs the committed-anchor agreement; fold-evaluated keeps F = 10. The d5 lost share is quoted as the pilot's 11.8%, to be replaced by the run's figure | `python -m tests.prose` shows no roadmap finding; `--update` left the ledger unchanged (22 findings, 0 undecided) |
+
+Checks:
+
+- Narrow: `test_few_cluster_floor_design`, `test_few_cluster_control`, `test_study_provenance`,
+  `test_cluster_interval_floors` and `test_inference_status_registry` all pass.
+- The merge touched floor and status code, so these ran too: `test_cluster_status`,
+  `test_fold_training_floor`, `test_few_cluster_reference` and
+  `test_longitudinal_cluster_status` (561 passed with the narrow set).
+- The sweep and plot-matrix tests are reported in the hand-back.
+

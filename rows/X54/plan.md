@@ -1137,11 +1137,13 @@ General rules for every study below:
 - **Controls and the failures they target**:
   - `iid_t_control`, the two-clause rule of Fix-4. It targets an inert cluster aggregation
     (clause 1, paired IID/cluster ratio upper end below 0.80) and a cluster SE inflated enough
-    to fake clause 1 (clause 2, positive SE-ratio upper end at most 1.20). Pilot-based power
-    at R = 4,000. The committed paired ratios at 10 to 30 clusters are 0.59 to 0.77. At 4
-    clusters the paired ratio's noise is larger, and the design test computes its pass
-    probability from the pilot. A cell where clause 1 cannot reach 0.90 power is a predicted
-    red and is reported as such. No ceiling moves.
+    to fake clause 1 (clause 2, positive SE-ratio upper end at most 1.20). Pilot-based power,
+    under both clauses, at the R the family's sizing picks (rev 3.7). The committed paired
+    ratios at 10 to 30 clusters are 0.59 to 0.77. At 4 clusters the paired ratio's noise is
+    larger, and the design test computes its pass probability from the pilot. A cell whose
+    power under both clauses cannot reach 0.90 is a predicted red and is reported as such. No
+    ceiling moves. Both SE ratios read the shown draws (`withheld == 0` and a finite positive
+    SE), and so do the failure accounting's worst cases (rev 3.7).
   - The G1 reading itself is the control for "dropping hard draws". The design test pins it
     with a mutation that drops withheld rows (4.4).
 - **Replications**: R = 4,000 per cell, raised per family by the family-wise rule above (M5).
@@ -1728,6 +1730,7 @@ ladder is measured.
 | S-a | $F_f < 10$ for family $f$ | `CLUSTER_INTERVAL_FLOORS[f] = F_f`; counts 3 to $F_f - 1$ keep `"few_cluster_plugin"` | inference.md "Few clusters" floor table, stating what a floor certifies (M6); point-treatment-tmle.md; the method-evidence page of S-a; roadmap X54 (a) row deleted |
 | S-a | $F_f = 10$ (no lower count passes) | none for $f$ | method-evidence page records each failing count and its cause (withheld share, lost share, coverage); F28's table gains the row "an interval at 4 to 9 clusters for {f}: measured limit: {cause}"; X54 (a) row deleted |
 | S-a | DR-TMLE passes only with the known mechanism | as row 1 for `drtmle_cross_fitted_known_mechanism`; an estimated mechanism keeps 10 | inference.md states the H2 restriction with the audit link |
+| S-a, S-b (rev 3.7) | a red at or above a family's anchor that disagrees with the committed anchor cell (the two-sample 99% interval of the coverage or paired-ratio difference excludes 0; `agrees_with_committed`), with no code defect found | the shipped floor is not supported for that family by the code that ships: `CLUSTER_INTERVAL_FLOORS[f]` keeps its value only under a new roadmap item that owns the re-measurement; the red is a defect suspect that no owner holds until that item exists | the method-evidence page and F28 state the measured coverage (or control ratio) at the anchor; no page says the family is certified from its anchor |
 | S-a, LTMLE in sample | $F < 20$ | `ltmle_in_sample` floor; `MINIMUM_LONGITUDINAL...` text replaced | longitudinal-tmle.md "Clusters" table and the "4 to 19" limit row; it names the learner behaviour the floor assumed (the study GLM keeps the separated last iterate) and quotes the package-GLM arm's lost share by count (M2) |
 | S-b | $F < 20$ / $F = 20$ | as S-a for `ltmle_cross_fitted` | longitudinal-tmle.md "Clusters" limit row "4 to 19 clusters", with the same learner sentence and package-GLM lost share (M2); few-cluster cross-fitted method-evidence page |
 | S-e | `unlicensed` (rev 3.4): in some cell a configuration's deflated control passes the positive rule, or the IID control sees no cluster effect | the instrument cannot see the failure it targets, so nothing ships from that configuration; a design-test failure, redesigned under a fresh declaration (plan 5.8's reading, restored; the declaration's cell-level reading of rev 3.2 is withdrawn) | none |
@@ -1755,7 +1758,14 @@ share exceeds 3%, whose shown-only 99% coverage interval contains 0.95 and whose
 contains 1 reads `below floor (availability)`; any other red positive reads `below floor
 (finite-sample)`; a red control reads `control power`. A red at or above the anchor is held under
 `finite-sample (plug-in sizing)` only when a no-defect diagnosis is recorded in
-`NO_DEFECT_DIAGNOSES` (empty at the declaration); otherwise no owner holds it. A red
+`NO_DEFECT_DIAGNOSES` (empty at the declaration) **and** the cell agrees with its committed
+counterpart, the cell of `clustered-few-cluster-tmle` or `few-cluster-cross-fitted-ltmle` at the
+same family, law and J (an estimated configuration reads the committed oracle cell; d5 has
+none), by the two-sample 99% interval of the difference holding 0 (rev 3.7, B3); otherwise no
+owner holds it. A red at the anchor at R = 6,000 has point coverage below about 0.91, which the
+general `finite-sample` rule (shown coverage consistent with 0.95) can never license, so the
+diagnosis alone cannot. `tmle_fold_evaluated` is declared to keep F = 10: its J10 control is a
+structural red (paired ratio 0.80 to 0.81 wherever each validation fold holds 2 clusters). A red
 `few_cluster_candidate` or pooled row below the admissibility count reads `candidate not
 non-inferior`. The d5 cells' (A) floor reading is reported, not shipped (M2).
 
@@ -1871,7 +1881,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3, rev 3.4, rev 3.5 and rev 3.6
+## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3, rev 3.4, rev 3.5, rev 3.6 and rev 3.7
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -2035,3 +2045,21 @@ it. No finding is rejected; three answers depart from the review's letter and sa
 | m9: pooling the two mechanisms | clause (ii) runs per configuration and takes the conjunction, matching "the worse of the two" (5.7) |
 
 Budget: S-a 250 → 60, S-b 22 unchanged. Total about 591 → about 401 CPU-h.
+
+### Rev 3.7: the S-a and S-b post-pilot confirmation
+
+`design-review-d.md`, "Confirmation (post-pilot, c141ba8f)", verdict "fix, then run". No floor,
+threshold, margin, law, ladder or R moves.
+
+| finding | fix |
+| --- | --- |
+| B1: the gate's shown draws included withheld rows that keep an SE | the shown set is `withheld == 0` with a finite positive SE (`property_failures.shown_mask`), with a witness; both pilot summaries rebuilt from the raw rows, then resized; four predicted reds at J4 and J5 move from finite-sample to availability; R and family figures unchanged (5.1) |
+| B2: the accounting read another statistic and could raise | `few_cluster_rule(shown_only=True)` in both floor modules' `PROPERTY_RULES`: S9m and S5 take the lost count from the unfiltered cell, then drop withheld rows; tested with a lost replicate and withheld rows, with mutation controls |
+| B3: a red at the anchor needs a coded precondition and a consequence | the chance reading needs a diagnosis and agreement with the committed anchor cell (`COMMITTED_CELLS`, `agrees_with_committed`, tested both ways with the skip mutation); new 5.8 row for an anchor red that disagrees (5.8) |
+| B4: merge main | merged; the status text keeps the per-family floors with main's fold training floor; a two-draw refit of every key at J >= 10 of both studies reproduces the pilot rows exactly; the J4 to J7 shares predate the merge and stay records |
+| m1: clause independence | stated in `control_pass_probability` and the declaration |
+| m2: fold-evaluated J10 is structural | declared F = 10; the 0.804 against 0.758 comparison is the first item of its diagnosis (5.8) |
+| m3: 5.1 wording | both clauses, at the R the family's sizing picks (5.1) |
+| m4: `--resize` after a verdict change | docstring and `--help` say to use `--from-raw` |
+| m5: the four J10 reds are one event | stated in the declaration and `postpilot-d.md` |
+
