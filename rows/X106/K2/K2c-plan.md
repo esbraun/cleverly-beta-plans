@@ -1,8 +1,10 @@
 # X106 part K2c comparison plan: the penalized L1 path
 
-Rev 2, 2026-11-18. Rev 2 adopts every finding of [design review 1](K2c-design-review.md)
-(14 major, 12 minor, 4 nit; K2c-1 and K2c-2 REVISE). The "Rev 2 changes" section at the end maps
-each finding to its fix. Owner (implementation): cloud thread "Speed up C-TMLE candidate search".
+Rev 3, 2026-11-18. Rev 2 adopted every finding of [design review 1](K2c-design-review.md) (14
+major, 12 minor, 4 nit). Rev 3 adopts every finding of [design review 2](K2c-design-review-2.md)
+(6 major, 9 minor, 1 nit; both REVISE) and narrows K2c-1 to bitwise changes, the route
+recommended to Eric on a decision card after review 2 (section "Scope of K2c-1"). The tables at
+the end map each finding to its fix. Owner (implementation): cloud thread "Speed up C-TMLE candidate search".
 Design reviews: Opus medium subagents, independent of the implementer's context.
 
 Parent plan: [comparison-plan.md](comparison-plan.md) (K2, rev 2.2; sections "Penalized path",
@@ -66,8 +68,13 @@ p = 6. They give 0.99x at p = 4 and 1.07 to 1.11x at p = 20 (`proto.log`).
 
 **Layout moves bits.** Plain fancy indexing (`z1[:, cols]`) returns an F-ordered design. In the
 first prototype run that design was 1.19x (`take`) and 1.42x (`take` with cached squares) faster at
-p = 20, and not bitwise (`proto-first-run.log`, recorded from that run's output). A design-review
-check also found that F-ordering `z` changes the null gradient's bits in 179 of 200 seeds.
+p = 20, and not bitwise (`proto-first-run.log`, recorded from that run's output). `_Problem.z` is already F-contiguous (`_l1_logistic.py:359`;
+review 2 finding 2), so its columns in `_cd_class` are contiguous and a transposed copy buys
+nothing; only the stacked design in `_hessian_parts` changes layout. Review 2 found that
+C-ordering `z` breaks the null-gradient shortcut in 48 of 50 seeds and changes `_null_gradient`'s
+bits in 189 of 200. `proto-first-run.log` is a transcription of the first run's console output;
+the variant that produced it is the `take` variants of `proto.py` with `z1[:, cols]` in place of
+`take(axis=1)`.
 
 ## Invariants both subparts keep bitwise
 
@@ -78,12 +85,14 @@ check also found that F-ordering `z` changes the null gradient's bits in 179 of 
   `grid[0]` (`:317-322`) and `_Problem.null_gradient()` are the same arithmetic.
 - **Witness.** `grid[0] == _Problem(...).null_gradient()` bitwise on binary, weighted and
   three-class in-sample fixtures.
-- **Mutation control.** F-ordering `_Problem.z` must fail that witness on at least one of the
-  fixtures (seeded so that it does).
+- **Mutation control.** C-ordering `_Problem.z` (it is F-contiguous today) must fail that witness
+  on at least one fixture (review 2 found 48 of 50 seeds fail).
 - **`_mle` stays bitwise.** It keeps private copies of today's `_hessian_parts`, `objective` and
   `kkt` arithmetic (named `_mle_hessian_parts`, `_mle_objective`, and the unchanged `_kkt`). A
-  witness hashes `_mle`'s output on binary, weighted and three-class fixtures against hashes
-  recorded on the baseline.
+  fast-suite witness compares `_mle`'s output bitwise at run time against a frozen test-side
+  copy of today's `_mle` and helpers on binary, weighted and three-class fixtures, so a library
+  upgrade moves both sides alike (CLAUDE.md: tests tolerate library rounding changes). The
+  baseline-against-head hash of the same fixtures goes in the acceptance evidence only.
 - **What `_mle` staying bitwise covers.** The penalty-0 candidate of every lasso path, the
   sensitivity refit, and derivative pairs that end at 0 keep their bits.
 
@@ -109,147 +118,95 @@ one constructed so that a coordinate sits within 1e-12 of the boundary. That fix
 same active set, or the plan's claim of exact `path` tuples is withdrawn for K2c before
 acceptance.
 
-## Tolerances and δ (declared in stage 1, before any replay)
+## Tolerances, margins and δ (declared in stage 1, before any replay)
 
-1. **Measure the perturbation.** Stage 1 measures, for each candidate change and the glmstar arm,
-   the largest change on its fixtures in:
-   - predicted probabilities (the primary measure, since every reader consumes propensities and
-     the module already compares predictions under K > 2, `_l1_logistic.py:19-21`);
-   - candidate risks;
-   - `cv_penalty` risks;
-   - final-step losses;
+This section applies to the glmstar arm (K2c-2). Under the recommended scope K2c-1 is bitwise and
+needs none of it; if Eric chooses the algorithmic rewrite, it applies to K2c-1 as well.
+
+1. **Margins, in each decision's own units.**
+   - Risks, `cv_penalty` risks and final-step losses: the gap to the runner-up.
+   - Active-set membership: `λ − |g_j|` for a zero coefficient, `|b_j| · sqrt(column scale)` for a
+     nonzero one (review 2 finding 4).
+   - The patience counter: the gap between the new score and the best score.
+2. **Where margins come from.** The record holds `cv_risk` along the reported path and the chosen
+   indices, not pass-level argmins, final-step losses, patience comparisons or fold active sets
+   (`ctmle.py:1232-1300`). The margin pass runs a test-only instrumented copy of the baseline arm.
+   It records its HEAD plus the instrumentation patch's hash, and its outputs must equal the
+   uninstrumented baseline bitwise on five keys per study before its margins are used. The pass
+   also reproduces the committed rows of the keys it refits (testing-strategy.md, runtime row).
+3. **Measure the perturbation on the final change set.** Measure it on the fixtures and on a pilot
+   of ten keys per replayed study (excluded from the replay set), and take the larger. The
+   quantities measured:
+   - predicted probabilities (the primary measure; the module already compares predictions under
+     K > 2, `_l1_logistic.py:19-21`);
+   - the gradient at the solution, for the active-set δ (the KKT contract bounds it near 2e-10);
+   - risks, `cv_penalty` risks, final-step losses;
    - estimates and SEs.
-2. **Set δ and the tolerances.** δ, and the probability, estimate and SE tolerances, are 10 times
-   the largest measured change of each quantity. They are written into `k2c-stage1/tolerances.md`
-   and committed before the replay starts. Plan 2.1's 1e-12 default does not apply, because the
-   solver differs below 1e-10 in the gradient, and testing-strategy.md asks that a replay tolerance
-   be declared before fitting (`:108`).
-3. **Coefficient check (narrow).** A 1e-8 coefficient check applies to binary well-conditioned
-   fixtures only, as a measured tolerance. The objective gap is reported in ulps, not tested.
-4. **The δ witness asserts.** Every decision whose margin exceeds δ agrees exactly. A positive
-   control, a fixture with a constructed near tie, proves the counter sees a tie.
-5. **Finding near ties.** The committed artifacts store selections, not margins. So a baseline pass
-   over every committed key of each replayed study records each decision's margin, and the keys
-   within δ join the declared replay set. Stage 1 states the pass's cost. Any pass or replay over
-   90 minutes goes to a runner thread through a coordinator brief.
+4. **Set δ and the tolerances.** Each δ and each tolerance is 10 times the largest measured change
+   in its own units. They are committed in `k2c-stage1/tolerances.md` before the replay. Plan 2.1's
+   1e-12 default does not apply, and testing-strategy.md asks that a replay tolerance be declared
+   before fitting (`:108`).
+5. **The δ witness asserts.** Every decision whose margin exceeds δ agrees exactly, active-set
+   membership included. Boundary coordinates inside δ are near ties. A positive control, a fixture
+   with a constructed near tie (one in risk units and one at the active-set boundary), proves the
+   counter sees a tie. The objective gap is reported in ulps, not tested. A 1e-8 coefficient check
+   applies to binary well-conditioned fixtures only.
+6. **Keys.** The replay set is the δ near ties from the margin pass, plus 50 keys drawn at random
+   (seed stated) from the cells that read the path. The derivative study's declared-learner cells
+   do not read it (`canonical_ctmle_derivative.py:315`). A pass or replay over 90 minutes goes to a
+   runner thread through a coordinator brief.
+7. **Outcomes.**
+   - A flip with margin inside δ is a near tie, reported in the option's evidence.
+   - A flip with margin above δ, or an estimate or SE outside tolerance with no flip, is REVISE: a
+     defect to explain before merge.
 
-## K2c-1: speed up the built-in solver
+## Scope of K2c-1 (rev 3)
 
-Stage 0 shows the bitwise route stays near 1.1x at p = 20 and 1.0x at p = 4. The remaining in-house
-gain is algorithmic and moves bits, so K2c-1 is an E component that is not bitwise (plan 2.4,
-second bullet), under M1 (b).
+Both design reviews found the algorithmic rewrite of rev 2 costly to evidence:
+- an instrumented margin pass and a replay over about eight studies;
+- an active-set contract that is likely to see flips, so studies would likely regenerate;
+- a projected public-fit gain that clears 1.10 only at p = 20, with none at the usual p = 4.
 
-### Candidate changes, in prototype order
+After review 2, Eric was asked on a decision card to choose among:
+- **(a) exact changes only, glmstar first** (recommended);
+- **(b) the full algorithmic rewrite**;
+- **(c) glmstar only.**
 
-1. **Active-set cycling.** After a full coordinate sweep, cycle the nonzero coordinates until they
-   settle, then run one confirming full sweep. An entering coordinate reopens the full sweep.
-2. **Strong rules.**
-   - Sequential rule: skip (j, k) at λ_k when |g_jk(λ_{k-1})| < 2λ_k − λ_{k-1}, using the per-class
-     gradient for the ungrouped multinomial.
-   - Basic rule: where λ_{k-1} or its gradient is undefined, use the basic rule with λ_max (the
-     fitted problem's own null gradient). That covers the first penalty below the null gradient on
-     a fold fitted on an analysis-sample grid (`ctmle.py:4325-4334`), the derivative pair solved
-     cold, and `L1Logistic`'s one-value grid.
-   - Violator check: after convergence, every skipped coordinate's KKT condition is checked, and
-     violators are added and re-solved.
-3. **F-ordered local designs.** Use local F-ordered design copies in `_hessian_parts` and
-   `_cd_class` only (never `_Problem.z`).
-4. **Fewer objective evaluations.** `_descend` accepts the unit step on the quadratic model's
-   predicted decrease, and evaluates the objective only to backtrack.
+Rev 3 is written for (a). If Eric picks (b), rev 2's K2c-1 section comes back with review 2's
+findings 1 to 4 and 10 to 15 fixed, and goes to a third review. If he picks (c), K2c-1 is withdrawn
+and the packet records why.
 
-The bitwise micro changes of stage 0 are kept only if they pay for themselves at the public-fit
-level.
+## K2c-1: exact speedups of the built-in solver (mode E, bitwise)
 
-### Gate (stage 1, before implementation)
+- **Changes.** These are the stage-0 bitwise changes that touch the hot paths:
+  - a cached `[1, z]` read with C-ordered `take(axis=1)` in `_hessian_parts` (replacing
+    `np.column_stack`);
+  - a cached `z**2` for the coordinate scales in `_cd_class`.
 
-- **Measurement.** The median of five alternating in-process runs per variant, threads 1, on the
-  baseline and the prototype. The path share s of the public fit is measured on the baseline.
-- **Projection.** The projected public-fit ratio is `1 / (1 − s (1 − 1/r))`, where r is the
-  measured path ratio.
-- **Margin.** It must clear each acceptance threshold below by 10%, the margin plan 2.2 needs at
-  the K2 pilots' SDs.
-- **p = 4.** At p = 4, the path is 35 to 38% of the 100k lasso fit (comparison-plan.md "Penalized
-  path"). A fit ratio of 1.10 therefore needs a path ratio of 1.31 to 1.35, and stage 0 suggests
-  p = 4 will not get there.
-- **Claim placement.** If p = 4 does not clear its projection, the primary claim moves to the
-  p = 20 public fit (P1 below), and p = 4 becomes a nonregression cell.
-- **Dropping and withdrawal.** Any change slower at p = 4 is dropped. If no change set clears the
-  fit-level projection at any p, the non-bitwise changes are withdrawn before any replay. Only
-  bitwise changes that pay for themselves would then remain; if none do, K2c-1 is withdrawn, and
-  the packet says so.
+  The transposed-column copy is dropped, since `z` is F-contiguous already. Further bitwise
+  candidates found in stage 1 may join only if they pass the same bitwise witness. Every change
+  keeps every intercept, coefficient, KKT value and refusal bitwise. The invariants section (the
+  null-gradient shortcut and `_mle`) holds by construction.
+- **Gate.** The changes ship only if they pay at the public-fit level. Stage 1 measures the median
+  of five alternating in-process runs per arm at threads 1:
+  - P1, the `lasso_default:p=20` fit at 100k;
+  - the path share s.
 
-### Numerical contract
-
-- **KKT.** Every penalty still meets `KKT_TOLERANCE = 1e-10` under the unchanged `_kkt`.
-- **Unchanged paths.** `L1ConvergenceError` (when it fires and its text), the null-gradient
-  shortcut and `_mle` are bitwise or unchanged, as stated above.
-- **No new refusal.** On every witness fixture, the candidate raises exactly where the baseline
-  raises.
-
-### Acceptance cells
-
-Plan 2.2 pairs from a 5-pair pilot. The thresholds are fixed now.
-
-- **P1 (primary):** a public lasso fit, default grid, at 100k with p = 20 (the probe law plus 16
-  noise covariates, `lasso_default:p=20`). The lower bound of baseline over K2c-1 must be at least
-  1.10.
-- **P2:** the path alone at n = 66,667, p = 20, lower bound at least 1.40. This is the gate's
-  projection for P1 plus margin.
-- **N1:** the p = 4 lasso fit (`lasso_default`) at 100k, and the 10k p = 4 lasso fit. The upper
-  bound of K2c-1 over baseline must be at most 1.05 at 100k and 1.10 at 10k. Incremental stage RSS
-  at most 1.05 (20 MiB floor).
-- **N2:** the derivative fit at 100k, upper bound at most 1.05.
-- **Descriptive:** three-arm lasso at 100k and p = 50.
-
-### Witnesses
-
-- **No new `L1ConvergenceError`.** On each fixture, refusal status and decisions are compared with
-  the baseline. The fixtures:
-  - binary, weighted (lognormal weights), three-class;
-  - near-collinear (two columns with correlation 0.999);
-  - quasi-separated;
-  - a rare arm (2% of rows);
-  - a constant column on one fold;
-  - zero weights on some rows;
-  - a class absent from a fold, which must refuse as today;
-  - p > n (grid ratio 1e-2);
-  - a grid ending at 0.
-- **Predicted probabilities** within the stage-1 tolerance on all fixtures. Coefficients within
-  1e-8 on binary well-conditioned fixtures only.
-- **Strong rule.**
-  - Positive control: on a fixture, the rule discards at least one coordinate that is active at the
-    solution.
-  - Mutation control: with the violator check removed, the solver raises `L1ConvergenceError`
-    after `_MAX_ROUNDS` on that fixture.
-- **Active set.** `_cd_class` is tested directly. On exit, the quadratic subproblem's own
-  optimality residual is below its threshold, on a fixture built so that a coordinate enters only
-  after the active set settles. With the confirming sweep removed, this direct test fails, even
-  though the outer loops would repair the final fit.
-- **Invariants.** The invariant witnesses above, the δ witness and its positive control.
-- **R glmnet comparator.** The R glmnet comparisons in `tests/unit/test_ctmle_sequence_witness.py:130-170`
-  (binary, weighted, multinomial) stay green.
-
-### Replay (plan 2.4)
-
-These validation-grid rows read `_solve`. The implementer confirms the list against
-`tests/canonical/` manifests and `docs/technical-reference/method-evidence/validation-grid.md`
-before the baseline pass.
-
-| grid row | studies | cells |
-| --- | --- | --- |
-| C-TMLE candidate sequences (`validation-grid.md:48`) | `canonical_ctmle_sequences.py`, `ctmle_sequence_properties.py` | the lasso cells, including the `multi_arm` pair (three-class path); and the `binary_learners` cells, whose `PropensityArrays` come from `L1Logistic(penalty=...)` fits (`canonical_ctmle_sequences.py:766-797, 828-835`) |
-| Patience on the cross-validated C-TMLE path (`validation-grid.md:97`) | `canonical_option_patience.py`, `option_patience_properties.py` | lasso under patience; the `lc2_learners` stream (`_option_patience_laws.py:388`) |
-| C-TMLE derivative rows | `canonical_ctmle_derivative.py`, `ctmle_derivative_laws.py`, `ctmle_derivative_properties.py`, `ctmle_derivative_dr_pilot.py` | every cell |
-
-- **Penalty 0 and the sensitivity refit.** These stay bitwise by the `_mle` invariant. No
-  registered study runs the omitted-variable bound on a lasso C-TMLE fit.
-- **Keys.** The keys are the δ near ties from the baseline pass, plus a fixed random 50 keys per
-  study.
-- **Isolation.** Both arms refit under the 2.2 isolation rule.
-- **What must match.** Exact keys, counts, the M1 table's discrete outputs and statuses, and
-  estimates and SEs within the stage-1 tolerances.
-- **Near-tie flips.** A near-tie flip regenerates that study under the normal rule. It is not a
-  defect.
+  The projected ratio `1 / (1 − s (1 − 1/r))` must clear P1's threshold of 1.10 by 10%, the margin
+  plan 2.2 needs at the K2 pilots' SDs. The nonregression cells are not subject to the margin; they
+  only must not regress. Stage 0 measured a 1.07 to 1.11x path ratio at p = 20, which projects to
+  about 1.03 to 1.05. **The expected outcome is withdrawal**, recorded in the packet with the
+  stage-1 numbers. If the gate is cleared, the acceptance cells are:
+  - P1 (lower bound at least 1.10);
+  - N1: `lasso_default` at 100k and 10k, upper bound at most 1.05 and 1.10, with incremental RSS
+    at most 1.05 (20 MiB floor);
+  - every pair bitwise, as in K2a.
+- **Study impact.** None (bitwise). No replay.
+- **Witnesses.**
+  - Equality with the frozen test-side copy of today's helpers on the K2c-2 fixture list.
+  - The invariant witnesses.
+  - The R glmnet comparisons of `tests/unit/test_ctmle_sequence_witness.py:130-170`.
+  - Fast tests that pin lasso outputs stay green unchanged, since outputs are bitwise.
 
 ## K2c-2: optional glmstar accelerator
 
@@ -267,17 +224,31 @@ before the baseline pass.
   `_selector_only_overrides` is not used.
 - **`SurvivalCTMLE`.** It refuses the keyword, with a row in its refusal table
   (`longitudinal/collaborative.py:1871-1880`, `tests/unit/test_survival_ctmle.py:1002-1027`).
+- **`SurvivalCTMLE` detail.** `_settings_refusal` refuses point keywords with
+  `getattr(self, name) is not None`. The new default is `"builtin"`, so the keyword gets its own
+  check (refuse unless `"builtin"`), its own test, and the facade's longitudinal translation
+  (`methods.py:1704-1730`) passes it.
+- **`PER_ARM_PARAMETRIC_OPTIONS`** (`ctmle.py:703-706`) gains `l1_solver: lambda v: v == "builtin"`,
+  since the per-arm stack is `strategy="oat"`; `tests/unit/test_oat_per_arm_support.py` checks
+  completeness.
+- **Internal solver argument.** `penalty_path` and `cv_penalty` take a private `solver=` argument
+  (default the built-in solver), which the strategies pass and the glmstar test module uses to run
+  the R glmnet witness on the glmstar arm.
 - **M11 option-table row.** Its behaviour elsewhere is the `ValueError` above (an inapplicable
-  setting, so no roadmap id). The sweep test pins it.
+  setting, so no roadmap id), pinned by a test beside the selector-only precedent in
+  `tests/unit/test_refusal_codes.py:385`.
 
 ### Extra, lock and tooling
 
 - **The extra.** `cleverly[glmstar]` is `glmstar>=0.7.1`, a floor only. It is not in `all`, because
   it is GPL-2.0-only and about 390 MB. Follow `contributing.md#add-an-optional-dependency`.
-- **Lock check before adding it.** Inspect glmstar's requirement bounds (statsmodels, coxdev,
-  scatter-smooth, modelmatrix, narwhals and others). If they would hold back versions in
-  `uv.lock`, declare a uv `conflicts` entry.
-- **Typing.** A targeted mypy ignore for the untyped import.
+- **Lock check, with a stop rule.** Before adding the extra, inspect glmstar's requirement bounds
+  (statsmodels, coxdev, scatter-smooth, modelmatrix, narwhals and others) and lock with it. If they
+  would hold back any library that cleverly or its `all` extra uses, stop and report to Eric
+  before adding it. No uv `conflicts` entry is used, since conflicting extras could not be
+  installed with `dev`, `all` or the replay venv.
+- **Typing.** The ignore names both mypy codes, `import-not-found` (the typecheck job runs without
+  glmstar) and `import-untyped` (where it is installed).
 
 ### Import, identity and availability
 
@@ -311,9 +282,12 @@ before the baseline pass.
 - **Polish.** Every returned penalty is checked with the built-in `_kkt`. Above 1e-10, the built-in
   `_solve` polishes from glmstar's point. The survey saw this on 11 to 12 of 99 binary penalties
   and on all 99 three-class penalties.
-- **Refusal equality.** If a penalty's polish from glmstar's point does not reach 1e-10, that path
-  reruns with the built-in warm start before any refusal. So `L1ConvergenceError` fires exactly
-  when the built-in solver would raise it, with the same text.
+- **Refusal, one direction guaranteed.** If a penalty's polish from glmstar's point does not reach
+  1e-10, that path reruns with the built-in warm start before any refusal. So the option never
+  refuses where the built-in solver succeeds, and refuses with the same text when both fail. The
+  converse is not guaranteed: glmstar's point plus the polish can converge where the built-in warm
+  start exhausts `_MAX_ROUNDS`. Such a fit is a discrete change, compared on the fixtures and
+  reported in the replay under the support decision's reopen rule.
 - **Fallback.** Falls back to the built-in solver for the path only on these declared numerical
   outcomes:
   - glmnet's non-convergence code;
@@ -326,17 +300,20 @@ before the baseline pass.
 
 ### Record, summary and support
 
-- **Record.** `CTMLESelection` (lasso) and `CTMLEDerivativeFit` (derivative) gain three fields:
-  - `l1_solver`, the solver requested;
-  - `l1_polished`, a tuple per branch: penalties re-solved by the polish, summed over every path
-    the branch fits (outer folds, or nested inner folds plus the full-training fit);
-  - `l1_fallbacks`, a tuple per branch: the number of paths that fell back, with the reasons in a
-    separate field.
+- **Record.** `CTMLESelection` (lasso) and `CTMLEDerivativeFit` (derivative) gain `l1_solver`
+  (the solver requested), `l1_polished` (penalties re-solved by the polish), `l1_fallbacks` (paths
+  that fell back) and `l1_fallback_reasons`.
+  - On `CTMLESelection` the counts are tuples per branch, summed over every path the branch fits
+    (outer folds, or nested inner folds plus the full-training fit).
+  - On `CTMLEDerivativeFit`, which has no branches, they hold one entry per training set aligned
+    with `penalties` (`ctmle.py:1707-1712`). Each entry counts that set's inner-fold `cv_penalty`
+    paths and its pair path.
 
   Under `repeats=`, these describe the first draw, as K2b's fields do. They are serialized with the
   record.
-- **Summary.** It prints a note only when a fallback occurred. Library bookkeeping stays out
-  (contributing.md "Write a summary", rule 3).
+- **Summary.** It prints a note only when a fallback occurred, through a new code in `NOTE_CODES`
+  and its template in `NOTE_TEXTS` (contributing.md "Write a summary", rule 1). Library
+  bookkeeping otherwise stays out (rule 3).
 - **Assessment caches.** Assessment cache keys read the new keyword; the implementation confirms
   this with a test.
 - **Support (M12-style decision, stated now).** `l1_solver` does not enter the support key. A
@@ -355,11 +332,31 @@ E, opt-in, not bitwise, under M1 (b).
   `L1Logistic`.
 - Both replay arms and the timing run in one venv with the extra installed.
 
+### Replay (plan 2.4)
+
+The implementer confirms these against `tests/canonical/` manifests and
+`docs/technical-reference/method-evidence/validation-grid.md` before the margin pass. The arms are
+built-in and glmstar on the same head. Keys, margins and outcomes follow the tolerances section.
+
+| grid row | studies | cells |
+| --- | --- | --- |
+| C-TMLE candidate sequences (`validation-grid.md:48`) | `canonical_ctmle_sequences.py`, `ctmle_sequence_properties.py` | the lasso cells, including the `multi_arm` pair (three-class path) |
+| Patience on the cross-validated C-TMLE path (`validation-grid.md:97`) | `canonical_option_patience.py`, `option_patience_properties.py` | lasso under patience |
+| C-TMLE derivative rows | `canonical_ctmle_derivative.py`, `ctmle_derivative_laws.py`, `ctmle_derivative_properties.py`, `ctmle_derivative_dr_pilot.py` | every cell that reads the path |
+
+The `binary_learners` and `lc2_learners` cells read `L1Logistic`, which the option does not reach,
+so they are out of K2c-2's replay.
+
 ### Acceptance cells
 
-The built-in arm is the K2c-1 head, or main if K2c-1 is withdrawn. Thresholds come from the same
-projection: the survey's 3.7x path ratio at p = 4, with the polish, on a 35 to 38% share gives about
-1.34 to 1.38 against main's solver and about 1.28 against a 1.3x K2c-1 solver.
+The built-in arm is the K2c-1 head, or main if K2c-1 is withdrawn (the expected case). Thresholds
+come from the projection `1 / (1 − s (1 − 1/r))`. The survey's 3.7x path ratio at p = 4, with the
+polish, on a 35 to 38% share gives about 1.34 to 1.38 against main's solver.
+
+**Stage-1 gate for K2c-2.** On the built-in arm's head, measure s and the glmstar path ratio (median
+of five alternating in-process runs, threads 1). The projected G1 must clear 1.20 by 10%, the same
+margin rule as K2c-1 (review 2 finding 14). If it does not, G1 is lowered before any pilot only
+with the reason recorded, never after.
 
 - **G1:** `lasso_default` at 100k, built-in over glmstar, lower bound at least 1.20.
 - **G2:** the path alone at p = 20, lower bound at least 2.0.
@@ -372,19 +369,43 @@ projection: the survey's 3.7x path ratio at p = 4, with the polish, on a 35 to 3
   as the option's fixed cost.
 - **N3:** the three-arm lasso at 100k, upper bound at most 1.10, because the multinomial path
   polishes every penalty (survey: 1.9x overall, so a loss is possible on another law).
-- **Descriptive:** derivative at 100k, weighted lasso, p = 50.
+- **Descriptive:**
+  - a new harness case `derivative_cv` (derivative with `lambdas=None`, so it runs `cv_penalty`)
+    at 100k; the existing `derivative` case uses a declared pair and never reaches it;
+  - weighted lasso;
+  - p = 50.
 
 ### Witnesses
 
 These run only where glmstar is installed: a test module skipped without it.
 
-- **CI.** One CI job installs the extra and runs the module at both the locked and the latest
-  resolution, as the 3.13 test row does for other libraries (`.github/workflows/ci.yml:100-109`).
-  It runs on `ubuntu-latest`, `windows-latest` and `macos-latest`. Windows and macOS run the KKT
-  and refusal witnesses only; the timing claim stays Linux.
-- **Fixtures.** No new `L1ConvergenceError` on the K2c-1 fixture list; refusal status equal to the
-  built-in solver's on each.
-- **Mapping mutation controls.** Each must fail the pre-polish KKT:
+- **CI.** One job, `glmstar`, runs the module on `ubuntu-latest` at the locked resolution and at
+  `resolution: latest`.
+  - **Installing two extras.** `.github/actions/setup-env` installs one extra, so it gains a list
+    input (`uv sync --locked --extra dev --extra glmstar`).
+  - **Windows path.** It also gains a Windows branch that puts `.venv\Scripts` on the path. The
+    module could instead run under `uv run`.
+  - **Other platforms.** `windows-latest` and `macos-latest` rows run the KKT, mapping and refusal
+    witnesses only. They are the repository's first non-Linux jobs, so the PR states their added CI
+    minutes and keeps the whole run under the 1.5 h budget. The timing claim stays Linux.
+- **Fixtures.** On each fixture: no `L1ConvergenceError` where the built-in solver succeeds, and
+  refusal status and decisions compared with the built-in solver. The fixtures:
+  - binary, weighted (lognormal weights), three-class;
+  - near-collinear (two columns with correlation 0.999);
+  - quasi-separated;
+  - a rare arm (2% of rows);
+  - a constant column on one fold;
+  - zero weights on some rows;
+  - a class absent from a fold, which must refuse as today;
+  - p > n (grid ratio 1e-2);
+  - a grid ending at 0.
+- **Correct adapter, positive bounds.** Before the polish, max KKT is at most 1e-8 on the binary and
+  weighted fixtures and at most 1e-7 on the three-class fixture, and the polish re-solves at most
+  25% of penalties on binary fixtures. The exact numbers are set in stage 1 from measured values,
+  before the tests are written. The polish count bound is also the deterministic work guard plan
+  2.2 asks for.
+- **Mapping mutation controls.** Each must push the pre-polish max KKT to at least 1e-6 (a right
+  mapping that stops early shows 1e-9 to 1e-6, a wrong one 1e-3 to 1e-1, SURVEY.md):
   - unit weights on a weighted fixture;
   - a row permutation of the weights;
   - flipped class labels;
@@ -414,11 +435,14 @@ These run only where glmstar is installed: a test module skipped without it.
 
 ## Order, PRs, study impact, rollback
 
-- **Order.** Stage 1 (gate and tolerances) comes first. Then K2c-1, then K2c-2 on top, so the polish
-  and fallback use the faster built-in solver. One PR each, merged on green, with a post-merge
-  check.
-- **K2c-1 study impact.** None if the replay holds. Otherwise the studies whose decisions moved
-  regenerate under the normal rule.
+- **Order.**
+  1. Stage 1: the K2c-1 gate, the K2c-2 gate and the K2c-2 positive bounds.
+  2. K2c-1, only if its gate clears, as a bitwise PR.
+  3. The K2c-2 tolerances and margin pass.
+  4. K2c-2.
+
+  One PR each, merged on green, with a post-merge check.
+- **K2c-1 study impact.** None (bitwise).
 - **K2c-2 study impact.** None on default rows. The option's evidence is its replay.
 - **Rollback.** Either PR reverts alone. K2c-2's keyword, record fields and extra leave with it.
 
@@ -456,3 +480,25 @@ These run only where glmstar is installed: a test module skipped without it.
 | 28 KKT witness phrasing | "no new `L1ConvergenceError`" |
 | 29 mode | stated |
 | 30 baseline if K2c-1 withdrawn | stated |
+
+## Rev 3 changes (design review 2)
+
+| finding | fix in rev 3 |
+| --- | --- |
+| 1 K2c-1 gate and nonregression margin | K2c-1 narrowed to bitwise changes; the 10% margin applies to P1 only; nonregression cells must only not regress |
+| 2 null-gradient control a no-op | `_Problem.z` is F-contiguous: control C-orders it; stage-0 sentence corrected; transposed copy dropped |
+| 3 `_mle` hash witness fragile | run-time comparison with a frozen test-side copy; baseline hash in evidence only |
+| 4 replay and tolerances undefined | active-set margin and δ in its own units; instrumented margin pass with patch hash and bitwise check; δ measured on the final change set and a 10-key pilot per study; flip above δ is REVISE; random keys only from cells that read the path |
+| 5 vacuous mapping controls | 1e-6 mutation threshold; positive pre-polish KKT and polish-count bounds |
+| 6 CI and lock | setup-env list input and Windows path; stop rule instead of conflicts; both mypy codes |
+| 7 one-directional refusal | stated, with the converse reported in the replay |
+| 8 surface items | `PER_ARM_PARAMETRIC_OPTIONS`, `SurvivalCTMLE` check, private `solver=` argument, M11 test location |
+| 9 record and summary | derivative entries per training set; note code and template |
+| 10 work guard | polish-count bound (K2c-2); K2c-1 is bitwise |
+| 11 derivative case | `derivative_cv` harness case |
+| 12 change 4 wording | change removed with the algorithmic scope |
+| 13 confirming-sweep residual | removed with the algorithmic scope |
+| 14 G1 margin | stage-1 G1 gate with the 10% margin |
+| 15 fast tests pinning lasso | K2c-1 bitwise keeps them; K2c-2 leaves the default unchanged |
+| 16 transcribed log | stated in stage 0 |
+
