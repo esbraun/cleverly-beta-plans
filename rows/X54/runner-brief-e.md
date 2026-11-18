@@ -17,6 +17,15 @@ restarts by the driver's checkpoints. The heaviest keys run first, so early prog
 under-states the rate. The run goes back to the row thread when the measured per-fit time,
 projected over the run, would take the total above 405 CPU-h.
 
+## Local queue (2026-11-18)
+
+This run goes on the local 16-core queue. A first cloud attempt on 2026-11-15 ran for 36 minutes
+and was stopped. Its checkpoints were lost with that container, so start from scratch. Use the
+queue's usual checkout, run guard (HEAD equal to the pushed upstream) and environment, and pass
+`--jobs 16` or the machine's core count. The keep-alive section below applies only to a cloud
+runner. Expect about 17.5 h wall. Send the row thread a one-line progress note every 3 to 4
+hours, and a full report at the end.
+
 ## Checkout
 
 - Repo `esbraun/cleverly-tmle`, branch `claude/x54-part-e`, declaration commit `516cf0be`.
