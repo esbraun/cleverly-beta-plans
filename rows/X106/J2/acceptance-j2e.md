@@ -80,3 +80,46 @@ repeats, node bounds, boundary node: 1,262 passed plus `test_drift_retention.py`
 the new file 10 passed), ruff, mypy (258 files clean), `python -m tests.prose` (ledger
 unchanged), `tests/unit/test_documentation_prose.py`, and the Sphinx build with `-W` (clean).
 The full suite is left to CI.
+
+## After the acceptance review
+
+[acceptance-review-j2e.md](acceptance-review-j2e.md) is READY WITH CHANGES; every finding is
+adopted here.
+
+1. **Mutation history.** The first mutation run (before the implementation review) did not catch
+   the multi-node "base from r = 0" mutation; the multi-node test then gained its witness (the
+   static arm weights only the rows that followed it, the coin also weights rows that did not).
+   In the final run only that witness catches it; `test_hazard_time_varying_multinode.py`'s value
+   check, which the design review expected to fail, does not, because it covers the backward
+   pass, not `_cell_fits`.
+2. **Absolute values** (means over the acceptance pairs; plan 2.2 reports whole-process peaks):
+
+   | | baseline | candidate |
+   | --- | --- | --- |
+   | whole-process peak RSS, `hazard_t8` 100k | 735.9 MiB | 736.4 MiB |
+   | whole-process peak RSS, `hazard` 10k | 263.8 MiB | 263.5 MiB |
+   | whole-process peak RSS, `hazard_t8` 1m | 4,921.8 MiB | 4,907.2 MiB |
+   | incremental RSS, `hazard_t8` 100k | 448.1 MiB | 449.3 MiB |
+   | incremental RSS, `hazard` 10k | 16.4 MiB | 16.1 MiB |
+   | wall, `hazard_t8` 100k | 13.26 s | 13.44 s |
+
+3. **Template items.** Mode E for every derived value; the record's field narrows from `(n, T)`
+   to `(n, horizon)` (declared in rev 5). Studies: none move or regenerate, since every derived
+   value is bitwise. Rollback: revert a producer commit and delete that producer's test in
+   `tests/unit/test_hazard_clever_views.py` (the tests sit in `8503079` and `9dfaa3b`). The
+   implementation review's REVISE finding and the others are resolved in `9dfaa3b` and
+   `61211aa` (rev 5 note after the implementation review); this acceptance review read the
+   result in place of a separate re-review. Follow-ups: the post-merge `hazard_t8` 100k check on
+   main, then the a2/a4 profile (rev 5).
+4. **Run order.** Traced seed 104 is declared in `runs1.sh` only and sets only the arm order. The
+   passing self-test (02:21Z) ran after the baseline bitwise cells (02:13Z); only `selftest()`
+   changed between, so it checks the same normaliser. The rev 5 note after the implementation
+   review was committed after the mutation re-run and the `61211aa` bitwise run it describes.
+   The acceptance pairs started about 2 s after the declaration commit; the first fit takes
+   17 s, so no result predates it.
+5. **1m.** Nothing was traced at 1m; the retained figure there is the plan's arithmetic, not a
+   measurement.
+6. **Loaded copies.** A loaded result's field is unshared but not writable (unpickling gives a
+   read-only array); the field comment now says "unshared copies" (head `4390ed4`, a comment,
+   test and roadmap change after `61211aa`; the roadmap now states the 243 to 158 MiB figure).
+   Rev 5 change 8's "writable" is wrong in the same way.
