@@ -30,3 +30,10 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-*.jsonl sep.jsonl > fit.out
 # $P packet.py constants.json > packet.out
 # $P witness.py constants.json witness-probe.jsonl [fixture ...]
+# Rev 10 (after design-review-j2d-rev9.md; declared before these runs):
+# $P grid.py 5000 rev10.jsonl rev10; $P grid.py 20000 rev10.jsonl rev10; $P grid.py 100000 rev10.jsonl rev10_big
+# J2D_WORKERS=f10 $P workers.py 100000 workers-f10-100k.jsonl
+# J2D_RSS=rev10 $P rss.py 20000 rss10.jsonl 1; J2D_RSS=rev10 $P rss.py 20000 rss10.jsonl default; J2D_RSS=rev10 $P rss.py 100000 rss10.jsonl 1
+# grid twins for the RSS cells: $P grid.py 20000 rev10.jsonl @twins.json (twins.json below), $P grid.py 100000 rev10.jsonl @twins100.json
+# J2D_MARGIN=1.35 $P fit.py constants.json <all grids> rev10.jsonl > fit.out; J2D_MARGIN=1.35 $P packet.py constants.json > packet.out
+# J2D_MARGIN=1.35 $P witness.py constants.json witness-probe.jsonl ltmle_RSJ_RHJ ltmle_eos_RT hz_back_more width sdr_width sep2_RSJ

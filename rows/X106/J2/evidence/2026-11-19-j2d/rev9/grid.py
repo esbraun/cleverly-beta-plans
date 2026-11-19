@@ -92,6 +92,17 @@ def cases_of(family):
         for T, F, P in itertools.product((2, 4, 8), (1, 3), (2, 32)):
             for H in Hs(T):
                 c.append(dict(est="hz_separable", T=T, R=4, folds=F, H=H, J=2, P=P))
+    elif family == "rev10":
+        # rev 10 (design review of rev 9): separable fits with two arms, and box corners (checked).
+        for T, F, H in itertools.product((4, 8), (1, 3), ("T", 1)):
+            c.append(dict(est="hz_separable", T=T, R=2, folds=F, H=T if H == "T" else 1, J=2))
+        c += [dict(est="hz_back", T=8, R=8, folds=3, H=8), dict(est="ipsi_surv", T=12, R=4, folds=10, H=12),
+              dict(est="ltmle_surv", T=12, R=8, folds=10, H=12, outcome="linear"),
+              dict(est="sdr_surv", T=12, R=8, folds=10, H=12, outcome="linear"),
+              dict(est="ltmle_surv", T=8, R=4, folds=10, H=8, J=3, outcome="linear"),
+              dict(est="hz_path", T=12, R=4, folds=10, H=12, J=2)]
+    elif family == "rev10_big":
+        c += [dict(est="hz_separable", T=4, R=4, folds=3, H=4, J=2), dict(est="hz_separable", T=8, R=2, folds=3, H=8, J=2)]
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so

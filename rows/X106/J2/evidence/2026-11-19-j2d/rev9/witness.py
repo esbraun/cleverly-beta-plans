@@ -8,6 +8,8 @@ import dataclasses, gc, json, sys, tracemalloc, warnings
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from cases import DEFAULTS, build  # noqa: E402
 from cleverly.longitudinal import _memory_guard as G  # noqa: E402
+import os as _os
+G.MARGIN = float(_os.environ.get("J2D_MARGIN", G.MARGIN))  # rev 10: 1.35
 
 G.CONSTANTS.update(json.load(open(sys.argv[1])))
 out = sys.argv[2]
@@ -23,6 +25,13 @@ FIXTURES = [
     ("hz_point_TJ", dict(est="hz_point", T=8, R=2, folds=1, H=8, J=2), 2000, ["TJ", "T"]),
     ("hz_back_RTJ", dict(est="hz_back", T=4, R=4, folds=1, H=4), 2000, ["RTJ", "TJ"]),
     ("sep_RSJ", dict(est="hz_separable", T=8, R=4, folds=1, H=8, J=2), 2000, ["RSJ", "RT"]),
+    # rev 10 (design review of rev 9, finding 8): stronger iterated-mean and backward controls, a width control
+    ("ltmle_RSJ_RHJ", dict(est="ltmle_surv", T=4, R=4, folds=1, H=4), 2000, ["RSJ", "RHJ"]),
+    ("ltmle_eos_RT", dict(est="ltmle_eos", T=8, R=4, folds=1, H=1, outcome="linear"), 2000, ["RT", "RSJ", "FRT"]),
+    ("hz_back_more", dict(est="hz_back", T=4, R=4, folds=1, H=4), 2000, ["RTJ", "TJ", "RSJ", "FRT"]),
+    ("width", dict(est="ltmle_eos", T=4, R=4, folds=1, H=1, P=64, outcome="linear"), 2000, ["p", "Rp", "Tp"]),
+    ("sdr_width", dict(est="sdr", T=4, R=4, folds=1, H=1, P=64, outcome="linear"), 2000, ["p", "Rp", "Tp"]),
+    ("sep2_RSJ", dict(est="hz_separable", T=8, R=2, folds=1, H=8, J=2), 2000, ["RSJ", "RT"]),
     ("ltmle_two_cause", dict(est="ltmle_surv", T=4, R=2, folds=1, H=4, J=2), 2000, ["RSJ"]),
 ]
 captured = []

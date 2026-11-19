@@ -19,6 +19,9 @@ CELLS = [
     dict(est="hz_back", T=4, R=2, folds=3, H=4),
     dict(est="hz_path", T=8, R=2, folds=3, H=8),
 ]
+if os.environ.get("J2D_RSS") == "rev10":  # rev 10: the LTMLE 20k twin and the separable family
+    CELLS = [dict(est="ltmle_surv", T=8, R=4, folds=3, H=8, outcome="linear"),
+             dict(est="hz_separable", T=4, R=4, folds=3, H=4, J=2)]
 THREAD_VARS = ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")
 
 if len(sys.argv) == 4:

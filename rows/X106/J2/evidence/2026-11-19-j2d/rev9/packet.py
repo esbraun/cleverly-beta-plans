@@ -3,6 +3,8 @@ calibrated ranges. Usage: packet.py CONSTANTS.json  (PYTHONPATH = J2d src)."""
 import collections, json, sys
 from pathlib import Path
 from cleverly.longitudinal import _memory_guard as G
+import os as _os
+G.MARGIN = float(_os.environ.get("J2D_MARGIN", G.MARGIN))  # rev 10: 1.35
 
 HERE = Path(__file__).parent
 G.CONSTANTS.update(json.load(open(sys.argv[1])))

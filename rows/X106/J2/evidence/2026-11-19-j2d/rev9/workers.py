@@ -40,11 +40,18 @@ def poll(stop, peaks):
         time.sleep(0.02)
 
 
-CASES = [dict(est="ltmle_eos", T=8, R=2, folds=3, H=1), dict(est="ltmle_surv", T=8, R=1, folds=3, H=8),
+import os
+CASES_F3 = [dict(est="ltmle_eos", T=8, R=2, folds=3, H=1), dict(est="ltmle_surv", T=8, R=1, folds=3, H=8),
          dict(est="sdr", T=8, R=2, folds=3, H=1), dict(est="ipsi", T=8, R=2, folds=3, H=1),
          dict(est="ltmle_eos", T=4, R=2, folds=3, H=1, boot=4), dict(est="ltmle_eos", T=4, R=2, folds=10, H=1, boot=2),
          dict(est="mtp", T=4, R=2, folds=3, H=1, B=20), dict(est="hz_point", T=8, R=2, folds=3, H=8),
          dict(est="hz_back", T=4, R=2, folds=3, H=4), dict(est="hz_path", T=8, R=2, folds=3, H=8)]
+#: rev 10 (design review of rev 9, finding 2): the default ten folds.
+CASES_F10 = [dict(est="ltmle_eos", T=8, R=2, folds=10, H=1), dict(est="sdr", T=8, R=2, folds=10, H=1),
+             dict(est="ipsi", T=8, R=2, folds=10, H=1), dict(est="mtp", T=4, R=2, folds=10, H=1, B=20),
+             dict(est="hz_point", T=8, R=2, folds=10, H=8), dict(est="hz_separable", T=4, R=4, folds=10, H=4, J=2),
+             dict(est="sdr_mtp", T=4, R=2, folds=10, H=1, B=20)]
+CASES = CASES_F10 if os.environ.get("J2D_WORKERS") == "f10" else CASES_F3
 with open(out, "a") as fh:
     for case in CASES:
         for jobs in (1, 2, 4):
