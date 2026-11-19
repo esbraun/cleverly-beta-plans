@@ -24,6 +24,8 @@ SURV = ("ltmle_surv", "sdr_surv", "ipsi_surv")
 
 def cases_of(family):
     c = []
+    if family.startswith("@"):  # a JSON list of cases (refit.py)
+        return [{**DEFAULTS, **x} for x in json.load(open(family[1:]))]
     if family == "im":
         for est, T, R, F in itertools.product(EOS + SURV, (2, 4, 8), (1, 2, 4), (1, 3)):
             for H in (Hs(T) if est in SURV else [1]):
@@ -129,7 +131,7 @@ done = set()
 try:
     for line in open(out):
         r = json.loads(line)
-        done.add(key({k: r[k] for k in DEFAULTS.keys() | {"est", "T", "R", "folds", "H"}}) + f"/{r['n']}")
+        done.add(key({k: r.get(k, DEFAULTS.get(k)) for k in DEFAULTS.keys() | {"est", "T", "R", "folds", "H"}}) + f"/{r['n']}")
 except FileNotFoundError:
     pass
 
@@ -137,7 +139,7 @@ warmed = set()
 with open(out, "a") as fh:
     for fam in families:
         for c in cases_of(fam):
-            if key(c) + f"/{n}" in done:
+            if key({k: c.get(k) for k in DEFAULTS.keys() | {"est", "T", "R", "folds", "H"}}) + f"/{n}" in done:
                 continue
             if c["est"] not in warmed:
                 warmed.add(c["est"])
@@ -165,7 +167,7 @@ with open(out, "a") as fh:
             gc.collect(); retained = tracemalloc.get_traced_memory()[0] - base
             tracemalloc.stop(); del result, engine
             counts = dataclasses.asdict(recorded[0]) if recorded else None
-            rec = dict(c, family=fam, n=n, status=status, error=err, peak=peak, retained=retained,
+            rec = dict(c, family=fam if not fam.startswith("@") else c.get("family", "refit"), n=n, status=status, error=err, peak=peak, retained=retained,
                        seconds=round(seconds, 3), counts=counts, guard_calls=len(recorded))
             fh.write(json.dumps(rec) + "\n"); fh.flush()
             print(fam, " ".join(f"{k}={c[k]}" for k in ("est", "T", "R", "folds", "H", "J", "P", "B", "k")),

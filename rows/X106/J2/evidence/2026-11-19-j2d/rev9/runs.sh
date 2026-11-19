@@ -16,3 +16,7 @@ wait
 ($P rss.py 100000 rss.jsonl 1; $P rss.py 100000 rss.jsonl default) > rss100.log 2>&1
 $P workers.py 100000 workers-100k.jsonl > workers-100k.log 2>&1
 $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl > fit.out 2>&1
+# Added while the grid ran (before it ended): refit the cells the unpenalized GLM refused as
+# singular with a least-squares outcome regression (refit.py), then refit the constants.
+for N in 5000 20000 100000; do $P refit.py $N refit-$N.jsonl g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl > refit-$N.log 2>&1; done
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl > fit.out 2>&1

@@ -3,7 +3,8 @@
 A case is a dict: ``est`` (below), ``T`` nodes, ``R`` regimens, ``folds``, ``H`` reported horizons
 (the last ``H`` nodes, survival only), and optional ``J`` causes (1-3), ``P`` baseline columns,
 ``censor``, ``repeats``, ``boot``, ``n_jobs``, ``B`` density bins (0 means the default), ``k`` the
-coin nodes of a policy path fit, ``levels`` treatment levels.
+coin nodes of a policy path fit, ``levels`` treatment levels, ``outcome`` "glm" (default) or
+"linear" (a least-squares outcome regression, for cells the GLM refused as singular).
 
 est: ltmle_eos, ltmle_surv, sdr, sdr_surv, ipsi, ipsi_surv (iterated mean); mtp, sdr_mtp (Shift
 policies on continuous nodes); msm (LTMLE with a known regimen working model; ``surv`` for a
@@ -29,7 +30,7 @@ from cleverly.msm import MSM
 from tfix import make
 
 SEED = 20261114
-DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False)
+DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm")
 SHIFTS = [0.0, 0.2, -0.2, 0.4]
 SURVIVAL = {"ltmle_surv", "sdr_surv", "ipsi_surv", "hz_back", "hz_path", "hz_policy"}
 
@@ -48,6 +49,9 @@ def settings(case):
                   pseudo_learner=LinearRegression())
         if case["J"] > 1 and hazard:
             kw["competing_learner"] = logistic()
+        if case["outcome"] == "linear" and not hazard:
+            # the refits of cells the unpenalized GLM refused as singular (refit.py)
+            kw["outcome_learner"] = LinearRegression()
     kw["simultaneous"] = False
     if hazard:
         kw["survival_model"] = "hazard"
