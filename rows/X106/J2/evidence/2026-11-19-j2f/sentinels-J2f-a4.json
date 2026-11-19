@@ -1,0 +1,18 @@
+{
+ "base": {
+  "head": "674dcabc104a1fbca55abbc4cde49592acda4aa7",
+  "J2a": "332b12ad86654e2d45d8188e577524b02386ea52884b9852fc0608d7aaef4f59",
+  "J2c": "64e312622b9bb824a4643063b6c45f115c211be3dfcdb4ca6ca6ea88d5548321/150.0/True",
+  "J2e": "8ea9a09d08c01100286fa2261bb72bc09d87a5b762be6d74d76d793321bdd82c",
+  "J2f": "d7d5a94dcadcb7bcd2d34558853e26c302d4a17ce9317e115f55214fc19e34ad",
+  "root": "/tmp/claude-0/wt_a2only"
+ },
+ "cand": {
+  "head": "e2d2d4dfb4122df1a51fefdff18db6fe0cae1f9a",
+  "J2a": "332b12ad86654e2d45d8188e577524b02386ea52884b9852fc0608d7aaef4f59",
+  "J2c": "64e312622b9bb824a4643063b6c45f115c211be3dfcdb4ca6ca6ea88d5548321/150.0/True",
+  "J2e": "8ea9a09d08c01100286fa2261bb72bc09d87a5b762be6d74d76d793321bdd82c",
+  "J2f": "2f552f68c27d4180a94dfdb4d34175d7dc9a19e19849ee3076a549b90e69705b",
+  "root": "/tmp/claude-0/wt_a2a4"
+ }
+}
