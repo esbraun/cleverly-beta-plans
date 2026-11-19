@@ -1,0 +1,28 @@
+cell                    up_learned_density_tau2__correctly_specified up_learned_density_tau3__correctly_specified up_learned_density_tau5__correctly_specified
+replicates_main                                                 2000                                         2000                                         2000
+bias_main                                                  -0.000546                                    -0.000357                                     0.001343
+empirical_se_main                                           0.019579                                     0.026337                                     0.047511
+mean_std_error_main                                         0.020931                                     0.028785                                     0.051569
+se_ratio_main                                               1.069047                                     1.092953                                      1.08541
+se_ratio_ci_lower_main                                      1.026468                                     1.049281                                     1.042844
+se_ratio_ci_upper_main                                      1.116209                                      1.14083                                     1.132303
+coverage_main                                                  0.965                                         0.96                                        0.961
+coverage_ci_lower_main                                      0.953003                                      0.94732                                     0.948452
+coverage_ci_upper_main                                      0.974717                                      0.97043                                     0.971291
+passed_main                                                    False                                        False                                        False
+replicates_regen                                                2000                                         2000                                         2000
+bias_regen                                                 -0.000572                                     -0.00013                                     0.001222
+empirical_se_regen                                          0.019093                                     0.025187                                     0.043776
+mean_std_error_regen                                        0.019706                                     0.026217                                     0.044781
+se_ratio_regen                                              1.032097                                     1.040866                                     1.022963
+se_ratio_ci_lower_regen                                     0.987766                                     1.000012                                     0.982201
+se_ratio_ci_upper_regen                                      1.07865                                      1.08672                                      1.06653
+coverage_regen                                                0.9575                                        0.952                                       0.9575
+coverage_ci_lower_regen                                     0.944496                                      0.93832                                     0.944496
+coverage_ci_upper_regen                                     0.968268                                     0.963473                                     0.968268
+passed_regen                                                   False                                        False                                         True
+
+P(SE-ratio interval inside (0.93, 1.07)) at R = 2,000 given true ratio rho:
+  up_learned_density_tau2__correctly_specified: half-width 0.0440 (log); rho 1.00: 0.870, rho 1.01: 0.777, rho 1.02: 0.587, rho 1.03: 0.364, rho 1.04: 0.181
+  up_learned_density_tau3__correctly_specified: half-width 0.0416 (log); rho 1.00: 0.920, rho 1.01: 0.836, rho 1.02: 0.651, rho 1.03: 0.415, rho 1.04: 0.208
+  up_learned_density_tau5__correctly_specified: half-width 0.0412 (log); rho 1.00: 0.926, rho 1.01: 0.844, rho 1.02: 0.661, rho 1.03: 0.423, rho 1.04: 0.213
