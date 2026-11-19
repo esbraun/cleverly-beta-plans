@@ -558,3 +558,21 @@ These run only where glmstar is installed: a test module skipped without it.
 | 12 "final change set" | stated as the glmstar arm as merged |
 | notes | null-gradient control over 20 seeded fixtures; cache memory reported; K2c-2 gate on K2c-1 head if it clears; withdrawal reported to Eric |
 
+
+## Implementation amendments (K2c-2, 2026-11-19)
+
+Recorded after the [implementation review](K2c-implementation-review.md) (MERGE AFTER FIXES). Each
+row says what shipped where the text above says otherwise, and why. The acceptance packet cites
+this table.
+
+| plan text | as implemented | why |
+| --- | --- | --- |
+| a missing extra is a `MISSING_DEPENDENCY` refusal | the loader raises `ImportError` naming `pip install "cleverly[glmstar]"`; a stand-in `glmnet` module without `LogNet` or a release below 0.7.1 (a pre-release or dev build of 0.7.1 counts as below) raises the same way | no such `RefusalReason` exists; the option is an install choice, not a data condition |
+| controls `thresh=1e-14` | `thresh=1e-18` | removes almost all polish (binary 0 of 99 polished, max KKT 6.5e-11; three-class 28 of 99, max 1.6e-10); `k2c-stage1/RESULTS.md` records the correction |
+| `pmax` pinned to p | `pmax=p+1` | the plan's "at least p + 1" and glmstar's own default |
+| fallback reasons nonconvergence, short_path, nonfinite, polish | adds `fatal` (glmstar 0.7.1 logs `jerr > 0` without raising; the adapter reads it) and `absent_class` (glmstar sizes the multinomial by the labels it sees, so a class with no training row cannot be mapped back; checked before glmstar loads) | review findings 8 and 15 |
+| margin pass: an instrumented copy covering every decision in the M1 table | the margin pass records the reported-path CV-risk gap of the selected candidate, the derivative CV-risk gaps and every active-set margin. A flip in the final step, the patience stop or the constructed path (accepted steps, candidates, labels) has no measured margin and is classed **REVISE**, never a near tie (`judge.py`, `_measured_flip`) | review finding 3: instrumenting the pass-level argmins, final step and patience counter would need a second copy of the search loop. Classing those flips REVISE is the conservative side: no such flip can pass as a near tie |
+| the instrumented copy is checked bitwise against the uninstrumented baseline on five keys per study | the harness wraps `penalty_path` and `cv_penalty` as seen from `ctmle` and returns the original call's output unchanged under the built-in arm, so that arm's outputs equal the uninstrumented baseline by construction; no separate five-key check was run | the wrapper adds no arithmetic to the built-in arm |
+| tolerances in `k2c-stage1/tolerances.md` | `k2c-replay/pilot/tolerances.json`, written by `judge.py tolerances` from the fixtures and the pilot (30 keys, all agreeing) before the replay | one machine-read file for the judge |
+| replay studies include `ctmle_derivative_dr_pilot.py` | not covered | a design pilot, not a validation-grid row (review finding 15) |
+| non-Linux CI rows run the KKT, mapping and refusal witnesses | as planned: Windows and macOS run `TestTheAdapter`, `TestTheLoader` and `TestTheKeyword`; Linux (locked and latest) runs the whole module and the solver rows of the sequence witness | review finding 14 |

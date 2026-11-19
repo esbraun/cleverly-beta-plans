@@ -43,15 +43,26 @@ Positive-bound inputs for the K2c-2 witnesses (binary, unit weights): pre-polish
 (p = 4) and 4.4e-10 (p = 20), median 8e-14 to 9e-14; the polish re-solved 11 and 12 of 99
 penalties, worst after polish 2.2e-17. Five glmstar runs per p were bitwise identical. No warnings.
 
+**Correction (implementation, 2026-11-19).** The numbers above are at the plan's `thresh=1e-14`.
+The adapter ships `thresh=1e-18`, which removes almost all polish: measured in the witness tests
+(`tests/unit/test_l1_glmstar.py`), binary max KKT 6.5e-11 with 0 of 99 penalties polished, and
+three-class max 1.6e-10 with 28 of 99 polished. The witness bounds are `BINARY_KKT=1e-9`,
+`MULTINOMIAL_KKT=2e-9` and a binary polish share of at most 0.05. The timing pilots and the
+acceptance runs use `1e-18`.
+
 ## glmstar facts for the adapter (read from the 0.7.1 source in the side install)
 
 - **Non-convergence signal:** glmstar reads the C++ error code `jerr` (`glmnet/paths/fastnet.py:324-331`).
-  A fatal code raises; a non-fatal one emits `warnings.warn(msg)` and returns the solutions for the
-  larger penalties only, so the path is shorter than the grid. The adapter records warnings during
+  A non-fatal code emits `warnings.warn(msg)` and returns the solutions for the larger penalties
+  only, so the path is shorter than the grid. **Correction (implementation review finding 8):** in
+  0.7.1 a fatal code (`jerr > 0`) only logs and does not raise, so the adapter reads
+  `estimator._fit["jerr"]` after the call (and inside the error handler) and treats `jerr > 0` as
+  the declared `fatal` outcome. The adapter records warnings during
   the call and treats "a warning from glmstar plus a short path" as the declared non-convergence
   outcome.
 - **pmax / df_max:** `pmax` defaults to the number of features when `df_max` is None
-  (`fastnet.py:562-568`), so no early stop on variable count; the adapter pins `pmax=p` explicitly.
+  (`fastnet.py:562-568`), so no early stop on variable count. **Correction:** the adapter pins `pmax=p+1`, the plan's
+  "at least p + 1" and glmstar's own `df_max` default (`fastnet.py:264-265`), not `pmax=p`.
 - **Threads:** no OpenMP or pthread symbols in any of glmstar's compiled modules; single-threaded.
 - **Requirements:** floors only, no upper bounds (numpy, scipy>=1.8, pandas>=1.4, scikit-learn>=1.3,
   joblib, statsmodels>=0.13, coxdev>=0.5.0, scatter-smooth>=0.3.0, tqdm, matplotlib,
