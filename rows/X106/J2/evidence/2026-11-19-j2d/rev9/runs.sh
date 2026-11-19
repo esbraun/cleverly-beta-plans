@@ -10,4 +10,9 @@ $P grid.py 20000 g20b.jsonl mtp msm f10 > g20-b.log 2>&1 &
 $P grid.py 20000 g20c.jsonl wide extra hz_point hz_back hz_path hz_policy ext variants > g20-c.log 2>&1 &
 ($P grid.py 5000 g5.jsonl $ALL > g5.log 2>&1; $P grid.py 100000 g100.jsonl big > g100.log 2>&1) &
 wait
-$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl > fit.out 2>&1
+$P grid.py 5000 gap.jsonl gap > gap.log 2>&1 &
+($P rss.py 20000 rss.jsonl 1; $P rss.py 20000 rss.jsonl default) > rss20.log 2>&1 &
+wait
+($P rss.py 100000 rss.jsonl 1; $P rss.py 100000 rss.jsonl default) > rss100.log 2>&1
+$P workers.py 100000 workers-100k.jsonl > workers-100k.log 2>&1
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl > fit.out 2>&1

@@ -7,8 +7,8 @@ FitCounts of the fit's own preflight (the first call; replicates skip it) are re
 traced peak, the retained bytes and the seconds.  Calls a refusal records keep the peak up to it.
 
 Families (see ``CASES``): im, f10, wide, extra, mtp, msm, hz_point, hz_back, hz_path, hz_policy,
-ext (axis extensions, checked not fitted), variants (learned, separable, levels), big (the 100k
-subset).  Cells already in OUT (same case and n) are skipped, so a stopped run resumes.
+ext (axis extensions, checked not fitted), variants (learned, separable, levels), gap (default
+learners, checked), big (the 100k subset).  Cells already in OUT (same case and n) are skipped, so a stopped run resumes.
 """
 import dataclasses, gc, itertools, json, sys, time, tracemalloc, warnings
 
@@ -84,6 +84,13 @@ def cases_of(family):
             c.append(dict(est=est, T=4, R=2, folds=3, H=4 if est in SURV else 1, levels=6))
     elif family == "variants":
         c += [dict(est="learned", T=2, R=1, folds=3, H=1), dict(est="hz_separable", T=4, R=4, folds=3, H=4, J=2)]
+    elif family == "gap":
+        # finding 4a: the default learner library, one cell per family (rss.py's cells), checked only.
+        for x in (dict(est="ltmle_surv", T=8, R=4, folds=3, H=8), dict(est="mtp", T=4, R=2, folds=3, H=1, B=20),
+                  dict(est="sdr", T=8, R=4, folds=3, H=1), dict(est="sdr_mtp", T=4, R=2, folds=3, H=1, B=20),
+                  dict(est="ipsi", T=8, R=4, folds=3, H=1), dict(est="hz_point", T=8, R=2, folds=3, H=8, J=2),
+                  dict(est="hz_back", T=4, R=2, folds=3, H=4), dict(est="hz_path", T=8, R=2, folds=3, H=8)):
+            c.append(dict(x, default=True))
     elif family == "big":
         for est, T, R in itertools.product(EOS + SURV, (4, 8), (1, 4)):
             c.append(dict(est=est, T=T, R=R, folds=3, H=T if est in SURV else 1))
