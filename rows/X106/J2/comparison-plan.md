@@ -732,3 +732,15 @@ Rollback (amends finding 12): the tests sit in one file, one test per producer
 (`test_a_single_node_*`, `test_a_multi_node_*`, `test_a_separable_*`, `test_a_backward_*`,
 `test_a_drift_*`, `test_a_collaborative_*`), in the last commit. Reverting one producer commit
 also removes that producer's tests.
+
+## a2/a4 profile result (2026-11-19, rev 5 condition)
+
+`evidence/2026-11-19-j2e/a2a4.jsonl` (`a2a4.sh`, seed 113): I8 at 100k, main `2e52eb6` against
+main with a2 (`8166496`), a4 (`175920a`) and the held store re-applied (local `32e9813`, profile
+only). Five pairs, all bitwise, isolation passing: stage wall 8.59 s to 7.28 s, baseline over
+candidate 1.180 [1.144, 1.217]. The lower bound clears 1.10, so a2 and a4 re-enter under their
+own revision (rev 6, next), with this run as its pilot (8 pairs against 1.10 by the 2.2 rule).
+Whole-process peak RSS rose 720 to 730 MiB in these pairs (the held covariate blocks), which
+rev 6 must judge against the memory nonregression limits. For the record, the failed run that
+withdrew them (rev 4): T1 lower bound 1.079 against the declared 1.09 on main `70ccd44`
+(`acceptance-review.md`); main has since gained J2a (a1, a3), J2c and J2e.
