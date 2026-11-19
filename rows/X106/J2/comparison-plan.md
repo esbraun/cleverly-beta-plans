@@ -2148,3 +2148,41 @@ The other seven families keep their rev 11b constants unchanged, byte for byte. 
 `J2D_RELATIVE=ltmle_continuous,sdr_continuous`, and only those two families' entries of
 `constants.json` are replaced. The checks of the first amendment apply to the new constants
 unchanged.
+
+### Third amendment: the design review of rev 11c
+
+The rev 11c design review (`design-review-j2d-rev11c.md`) returned READY WITH CHANGES, with 1
+major, 4 should and 4 minor findings. This amendment was declared before its runs.
+
+- **Finding 1 (major): low bins at n 2,000.** The refit's n 2,000 cells all had B ≥ 40. The
+  acceptance cell `mtp` at n 2,000, T 2, R 4, B 20 reads 1.26 under the refit constants, inside
+  the new fitted box. The `bins_low` grid fits n 2,000 at B 5 and 20, for `mtp` and `sdr_mtp`,
+  at T 2, 4 and 8, R 1 and 4, and F 1, 3 and 10 (72 cells). The two continuous families are then
+  refit with the relative objective, as in the second amendment.
+- **Finding 6: held-out corners.** The `bins_check` cells are checked, not fitted:
+  - `mtp` and `sdr_mtp` at n 2,000, T 8, R 1, F 1 and B 320;
+  - both at n 2,000, T 2, R 4, F 10 and B 320;
+  - both at n 5,000, T 2, R 4, F 3 and B 20.
+
+  Each must read at least 1.32.
+- **Finding 3: the floor as a mechanical check.** `extbox.py` exits non-zero when a checked cell
+  reads below 1.32 inside its family's fitted bounds or inside a standing box. The check skips
+  default-library cells and cells the plan already lists as excluded. The fast suite gains the
+  same check over the generated bounds and the recorded rows: the continuous cells of
+  `bins_check`, kept as literals.
+- **Finding 2: the objective was chosen after the data.** The relative objective was chosen after
+  the sum objective had failed k. The relative fit had also been probed before it was declared.
+  This is recorded here and in the packet. The guarantee on fitted cells comes from the constraint
+  and MARGIN, so it is unchanged. Held-out cells move: the B 20 cell reads 1.39 under the sum
+  objective and 1.26 under the relative one. The other seven families keep the sum objective.
+  `fit.py`'s docstring and the technical reference say which families use which objective.
+- **Findings 4 and 5: the technical reference.** The page states once that the 1.35 margin covers
+  the RSS rise on fitted cells, and that interior shapes left out of the fit read down to 1.19,
+  never below 1 (the reviewer's leave-one-shape-out refit). It also gives the refit's numbers.
+- **Finding 8: deviations from the declarations.**
+  - The n 5,000 rows are in `bins-5k.jsonl`.
+  - The failed sum fit is in `fit11c-sum.out`.
+  - `merge11c.py` replaces the continuous entries of `constants.json` and is now a recorded
+    command.
+- **Finding 9.** The packet reports the default-library gap of 0.94. It names the 8 · n · B²
+  density transient as the reason the two studies exceed the local share.

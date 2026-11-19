@@ -2,7 +2,8 @@
 
 Reads each completed cell's recorded FitCounts (the guard's own) and traced peak.  The count terms
 are the guard's ``TERMS``; per family the draw constants are the linear program minimising the sum
-of predictions over the fitted cells subject to prediction >= peak and c >= 0 (``c0`` included).
+of predictions (rev 11c: for the families in J2D_RELATIVE, the sum of prediction / peak, chosen after the
+sum objective failed k on the continuous refit) over the fitted cells subject to prediction >= peak and c >= 0 (``c0`` included).
 
 Fitted: completed cells of families im, f10, wide, extra (J 2 only), mtp, msm, hz_* with repeats 1,
 no bootstrap, no censoring, n_jobs 1.  Checked, not fitted: censoring, repeats, bootstrap at one
@@ -35,7 +36,7 @@ def counts_of(r):
 def fitted(r):
     if r["family"] == "rev10" and r["est"] == "hz_separable":
         return True  # the two-arm separable cells are fitted; the box corners are checked
-    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11", "bins")
+    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11", "bins", "bins_low")
             or (r["family"] == "extra" and r["J"] > 1 and not r["censor"])) and r["repeats"] == 1 and not r["boot"] \
         and not r["censor"] and r["n_jobs"] == 1 and not r.get("default")
 

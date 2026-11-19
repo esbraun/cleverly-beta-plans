@@ -113,6 +113,17 @@ def cases_of(family):
             c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B))
             if T == 2 and R == 4:
                 c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B, P=1))
+    elif family == "bins_low":
+        # rev 11c third amendment (review finding 1): n 2,000 at low bins, fitted.
+        for est, T, R, F, B in itertools.product(("mtp", "sdr_mtp"), (2, 4, 8), (1, 4), (1, 3, 10), (5, 20)):
+            c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B))
+    elif family == "bins_check":
+        # rev 11c third amendment (review finding 6): held-out corners, checked (n from argv: 2,000 or 5,000).
+        for est in ("mtp", "sdr_mtp"):
+            if n == 2000:
+                c += [dict(est=est, T=8, R=1, folds=1, H=1, B=320), dict(est=est, T=2, R=4, folds=10, H=1, B=320)]
+            else:
+                c.append(dict(est=est, T=2, R=4, folds=3, H=1, B=20))
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so

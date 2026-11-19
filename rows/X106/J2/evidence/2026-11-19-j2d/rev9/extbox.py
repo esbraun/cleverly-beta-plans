@@ -9,7 +9,7 @@ G.MARGIN = float(os.environ.get("J2D_MARGIN", G.MARGIN))
 HERE = Path(__file__).parent
 G.CONSTANTS.update(json.load(open(HERE / "constants.json")))
 exec(open(HERE / "packet10.py").read().split("grid = {}")[0].split("G.CONSTANTS.update")[0])  # imports only
-FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11", "bins", "bins-5k"]  # rev 11c: bins
+FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11", "bins", "bins-5k", "bins-low", "bins-check"]  # rev 11c: bins
 rows = [json.loads(l) for f in FILES for l in open(HERE / f"{f}.jsonl")]
 rows = [r for r in rows if r["status"] == "ok" and r.get("counts") and not r.get("default")]
 src = open(HERE / "packet10.py").read()
@@ -50,3 +50,29 @@ for r in rows:
     g["cells"] += 1; g["min_ratio"] = min(g.get("min_ratio", 9), round(ratio, 2)) if g["cells"] > 1 else round(ratio, 2)
 for (fam, over), g in sorted(groups.items()):
     print(fam, over, dict(g))
+
+# Rev 11c (review finding 3): the floor as a check.  A checked cell (not default-library, not one of the
+# hazard_paths plans-8 cells rev 11b excluded) that reads below 1.32 inside its family's fitted bounds or a
+# standing box fails the run.
+import sys
+boxes = {}
+for (fam, over), g in groups.items():
+    boxes.setdefault(fam, []).append(g)
+bad = []
+for r in rows:
+    if fitted(r):
+        continue
+    c = counts(r)
+    ratio = G.predicted_bytes(dataclasses.replace(c, jobs=1)) / r["peak"]
+    if ratio >= 1.32:
+        continue
+    f = fields(r, c)
+    if c.family == "hazard_paths" and f["plans"] == 8:
+        continue
+    inside = all(fit[c.family][k][0] <= v <= fit[c.family][k][1] for k, v in f.items()) or any(
+        all(fit[c.family][k][0] <= v <= g[k] for k, v in f.items()) for g in boxes.get(c.family, ()))
+    if inside:
+        bad.append((c.family, round(ratio, 3), {k: f[k] for k in ("n", "T", "plans", "folds", "width", "bins")}))
+print("\n== floor check (checked cells inside the range below 1.32):", "none" if not bad else bad)
+if bad:
+    sys.exit(1)
