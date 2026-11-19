@@ -1,6 +1,6 @@
 """Rev 11: the worker term from the cold footprint (coldworkers.jsonl).
 
-children <= min(j, F) (w(F) draw + WORKER) + HELPER, parent <= m(F) draw, with draw the one-worker traced
+children <= min(j, F) w(F) draw + j WORKER + HELPER (loky starts all j workers), parent <= m(F) draw, with draw the one-worker traced
 peak of the same case and n, WORKER = 240 MiB (a started worker's idle RSS, 213 to 238 measured) and
 HELPER = 64 MiB (loky's two helper processes, 14 + 39 measured).  w(F) and m(F) per family are the
 largest over n and j of the rows' minimal values; then MARGIN (m draw + min(j, F) (w draw + WORKER) +
@@ -13,7 +13,7 @@ HERE = Path(__file__).parent
 MARGIN, WORKER, HELPER = 1.35, 240 * 2**20, 64 * 2**20
 FAMILY = {"ltmle_eos": "ltmle", "sdr": "sdr", "ipsi": "ipsi", "mtp": "ltmle_continuous", "sdr_mtp": "sdr_continuous",
           "hz_point": "hazard_one_node", "hz_back": "hazard_backward", "hz_path": "hazard_paths", "hz_separable": "hazard_separable"}
-rows = [json.loads(l) for l in open(HERE / "coldworkers.jsonl")]
+rows = [json.loads(l) for f in ("coldworkers.jsonl", "coldworkers-b.jsonl") if (HERE / f).exists() for l in open(HERE / f)]
 base = {(r["case"], r["n"]): r["parent_traced"] for r in rows if r["n_jobs"] == 1}
 pts = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 1.0]))
 for r in rows:
@@ -22,7 +22,7 @@ for r in rows:
         continue
     d = base[(r["case"], r["n"])]; k = min(r["n_jobs"], c["folds"])
     p = pts[FAMILY[c["est"]]][c["folds"]]
-    p[0] = max(p[0], (r["children_part"] - k * WORKER - HELPER) / (k * d))
+    p[0] = max(p[0], (r["children_part"] - r["n_jobs"] * WORKER - HELPER) / (k * d))
     p[1] = max(p[1], max(r["parent_part"], r["parent_traced"]) / d)
 # The warm rows (rev 9 and 10: a worker's RSS above its idle RSS, the parent's traced peak, at 100k) give
 # the working share directly; at each measured fold the larger of the cold and warm figures is taken.
@@ -67,10 +67,10 @@ for r in rows:
     d = base[(r["case"], r["n"])]; fam = FAMILY[c["est"]]
     if c.get("boot"):
         k = min(r["n_jobs"], c["boot"])  # parallel replicates: draw + panel each, not measured panel here: draw only
-        pred = MARGIN * (d + k * (d + WORKER) + HELPER)
+        pred = MARGIN * (d + k * d + r["n_jobs"] * WORKER + HELPER)
     else:
         w, m = wm(fam, c["folds"]); k = min(r["n_jobs"], c["folds"])
-        pred = MARGIN * (m * d + k * (w * d + WORKER) + HELPER)
+        pred = MARGIN * (m * d + k * w * d + r["n_jobs"] * WORKER + HELPER)
     ratio = pred / r["adjusted"]; low = min(low, ratio)
     print(f"{c['est']:12} F{c['folds']:>2} boot{c.get('boot', 0)} n{r['n']:>6} j{r['n_jobs']}  {ratio:.2f}")
 print(f"lowest: {low:.2f}")

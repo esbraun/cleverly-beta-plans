@@ -61,3 +61,10 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # $P grid.py 5000 rev11.jsonl rev11; $P grid.py 20000 rev11.jsonl rev11
 # $P coldworkers.py coldworkers.jsonl
 # J2D_MARGIN=1.35 $P fit.py constants.json <rev 10 grids> rev11.jsonl > fit.out; J2D_MARGIN=1.35 $P packet10.py constants.json > packet10.out
+# Rev 11b (declared before these runs, after design-review-j2d-rev11.md, READY WITH CHANGES): the worker
+# term counts j started workers (j WORKER), not min(j, F); coldterm.py re-derives w with it over the rev 11
+# rows plus these confirming cold rows: F 2 at j 4 (LTMLE end of study, hazard paths, hazard one node, 5k),
+# a two-replicate parallel bootstrap at j 4 (5k), SDR F 7 (5k), SDR and IPSI F 3 and 10 at 5k, hazard
+# paths F 3 and LTMLE survival F 3 at 20k.  The 5k and F 7 rows are checks: w and m are re-derived from the
+# rev 11 rows only, and the new rows must read at least 1 against the adjusted cold footprint.
+# J2D_COLD=b $P coldworkers.py coldworkers-b.jsonl

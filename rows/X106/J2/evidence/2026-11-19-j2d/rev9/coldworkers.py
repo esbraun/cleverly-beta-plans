@@ -25,6 +25,13 @@ CASES = ([(dict(est=e, T=8, R=2, folds=F, H=1), n) for e in ("sdr", "ipsi") for 
          + [(dict(est="mtp", T=4, R=2, folds=10, H=1, B=20), 100000), (dict(est="hz_path", T=8, R=2, folds=10, H=8), 100000)]
          + [(dict(est="ltmle_eos", T=4, R=2, folds=3, H=1, boot=4), 20000), (dict(est="sdr", T=8, R=2, folds=10, H=1, boot=4), 20000)])
 
+#: rev 11b (design review of rev 11, findings 1 and 2): j > F, j > B, and 5k.
+CASES_B = ([(dict(est=e, T=4, R=2, folds=2, H=h), 5000) for e, h in (("ltmle_eos", 1), ("hz_path", 4), ("hz_point", 4))]
+           + [(dict(est="ltmle_eos", T=4, R=2, folds=3, H=1, boot=2), 5000), (dict(est="sdr", T=8, R=2, folds=7, H=1), 5000)]
+           + [(dict(est=e, T=8, R=2, folds=F, H=1), 5000) for e in ("sdr", "ipsi") for F in (3, 10)]
+           + [(dict(est="hz_path", T=8, R=2, folds=3, H=8), 20000), (dict(est="ltmle_surv", T=4, R=2, folds=3, H=4), 20000)])
+if os.environ.get("J2D_COLD") == "b":
+    CASES = CASES_B
 if len(sys.argv) == 2:
     out = sys.argv[1]
     done = set()

@@ -8,7 +8,7 @@ G.MARGIN = float(os.environ.get("J2D_MARGIN", G.MARGIN))
 
 HERE = Path(__file__).parent
 G.CONSTANTS.update(json.load(open(sys.argv[1])))
-FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10"]
+FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11"]
 rows = [json.loads(l) for f in FILES for l in open(HERE / f"{f}.jsonl")]
 ok = [r for r in rows if r["status"] == "ok" and r.get("counts")]
 FAMILY = {"ltmle_eos": "ltmle", "ltmle_surv": "ltmle", "msm": "ltmle", "sdr": "sdr", "sdr_surv": "sdr",
