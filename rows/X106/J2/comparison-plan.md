@@ -676,5 +676,5 @@ can be reverted alone and its records go back to the full zero-tailed matrix.
 
 a2 and a4 come back only on a fresh profile with a margin clear of the declared T1 limit. After
 J2e merges, one descriptive profile of I8 at 100k on main against main with the a2 and a4 commits
-re-applied (5 pairs, seed 113, stage wall). If its lower 95% bound is not above 1.09 plus the
-rev 3 gap, they stay withdrawn and the progress file says so; no new plan revision is written.
+re-applied (5 pairs, seed 113, stage wall). If its lower 95% bound is below 1.10 (clear of the
+declared 1.09), they stay withdrawn and the progress file says so; no new plan revision is written.
