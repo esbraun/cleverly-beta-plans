@@ -52,6 +52,8 @@ Rollback: J2a and J2c are separate PRs; each reverts alone.
 Post-merge: J2a merged as #721 (main a7a045c). S8 100k, 3 pairs (`postmerge-j2a.jsonl`): RSS
   1.66x against 70ccd44 (per pair 1.658, 1.654, 1.666; digests differ from 70ccd44 because main
   gained other merged changes since) and bitwise against main's pre-merge parent 1231ef9.
+  J2c merged as #720 (main 51e1f9a). hazard_t8 100k, 3 pairs (`postmerge-j2c.jsonl`) against
+  the pre-merge parent a7a045c: RSS 1.977x (per pair 1.976, 1.979, 1.975), bitwise.
 ```
 
 ## Results (rev 4, the shipping heads)
