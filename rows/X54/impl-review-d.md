@@ -192,3 +192,24 @@ parameter-status warning, and that `constant_node_plugin` still does.
   cluster): not run to completion (killed at the background time limit; the fixes rerun it).
 - Probes, in the scratchpad: statuses, summary and plots at 7 and 6 clusters; marginal (B1),
   omitted-variable and E-value; bootstrap (B2, m2); construction refusals; `csv_text` digest.
+
+## Fixes
+
+On `claude/x54-part-d`, on top of `2a56e4cc`.
+
+| item | fix | commit | tests |
+| --- | --- | --- | --- |
+| B1 | `marginal_sensitivity_bounds` refuses an estimate under `few_cluster_estimand_plugin` with its record's reason, per estimand; the `marginal_bounds` row resolves per named estimand (`_marginal_estimand_gated`). Audit of the other consumers: E-value, omitted-variable bounds, refute, nuisance, score and plotting read the per-estimate status, which supplies the shown interval, so none changed. New sweep kinds `floor_mixed_tmle` and `floor_mixed_ltmle` (6 clusters; the LTMLE kind is in M3's `fails_on`) and plot-matrix families `point_tmle_floor_mixed` and `ltmle_floor_mixed` | `a0b8f536` | `test_cluster_status.py::TestTheMarginalBoundsReadTheEstimandStatus` (ey0 refuses, ate bounds, mutation of the status guard serves a bound); `test_capability_row_sweep.py::test_a_floor_fit_bounds_the_ate_and_refuses_an_arm_mean` |
+| B2 | witness and mutation control for the bootstrap `unmeasured` branch, plus the LTMLE `n_bootstrap` split | `75d60d64` | `test_support_review_fixes.py`: `ey1` at 7 clusters reads floor 10 and a percentile range, `ate` a percentile CI; monkeypatching the guard's status fails; measured LTMLE design: means below 20, contrast at its floor |
+| m1 | restricted (preferred option): `MEASURED_LONGITUDINAL_DESIGNS` and `measured_design`; the contrast reads its family floor only on one binary node without censoring (in sample) or two binary nodes with censoring (cross-fitted). Any other design keeps 20 for every estimate. `MEASURED_CONTRASTS` text, inference.md and longitudinal-tmle.md name the design; plan omission 1 row updated | `a3428140`, `cf7d9bcc` | `test_longitudinal_cluster_status.py`: three-level node and two censored nodes keep 20; a mutation reading every design as measured fails; the design table |
+| m2 | wording: the lower floor was measured for the influence-curve interval, and the bootstrap of the measured contrast follows it with no cell of its own (behaviour kept) | `cf7d9bcc` | prose ledger, sphinx `-W` |
+| m3 | plan names "treat" and "do not treat" in `descriptions.py`; both evidence pages regenerated | `cf7d9bcc` | `test_method_evidence.py -k` the three floor slugs: 183 passed, 30 skipped |
+| m4 | "main effect" replaced by the average treatment effect (always-versus-never difference for LTMLE) on results-assessment.md, workflow.md and cross-fitting.ipynb | `cf7d9bcc` | documentation tests |
+| m5 | inference.md "Few clusters" documents that a post-hoc `contrast()` over arm means takes their `few_cluster_estimand_plugin` label | `cf7d9bcc` | sphinx `-W` |
+| m6 | both evidence pages call the missing LTMLE jackknife support row a declared departure and say the option is offered below its admissible count | `cf7d9bcc` | method-evidence subset |
+| m7 | roadmap part (k) names ATT, ATC, `rr`/`or`, the second LTMLE contrast, curves, MSM coefficients and unmeasured designs | `cf7d9bcc` | link test |
+| m8 | an LTMLE fit at the floor emits no parameter-status warning; `constant_node_plugin` still warns | `a3428140` | `test_longitudinal_cluster_status.py::test_a_shown_parameter_status_warns_nothing` |
+
+Checks: narrow batch `-n 2` (cluster status, LTMLE status, status registry and reach, bootstrap note, jackknife, support, sweep, plot matrix, red-cell ledger, refusal codes, documentation, marginal, LTMLE bootstrap, floor design, row predicates): 7867 passed. Method-evidence for `clustered-few-cluster-tmle`, `few-cluster-floor-tmle`, `few-cluster-floor-cross-fitted-ltmle`: 183 passed, 30 skipped. Sphinx `-W`: clean. Prose: ledger unchanged, `test_documentation_prose.py` passes.
+
+Left open: multi-arm and stratum ATE aliases keep the default floor (outside the measured contrast); the fit-level support-key dependence tier still reads the family floor on an unmeasured LTMLE design (labels only); the marginal gate has no entry in the sweep `MUTATIONS`, covered by its own pin and mutation tests.
