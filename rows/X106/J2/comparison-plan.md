@@ -802,3 +802,58 @@ files) plus the J2e file.
 A design review of this revision (Opus medium), an implementation review of the J2f diff, and an
 acceptance review, as for every subpart. Bitwise, so no study moves (plan 2.4). Rollback: a2 and
 a4 are separate commits, and the `held` store goes with a2.
+
+### Rev 6 changes after the J2f reviews
+
+[design-review-j2f.md](design-review-j2f.md) was REVISE (a2) and READY WITH CHANGES (a4);
+[implementation-review-j2f.md](implementation-review-j2f.md) was REVISE on one missing test.
+Every finding is adopted; the J2f head is now `e2d2d4d` (two commits: a2 with the held store and
+its tests, `674dcab`; a4 with its tests).
+
+1. **a2 gets its own cell, and every timed cell a sentinel that differs.** Sentinel `J2f`: the
+   source hash of `longitudinal/data.py`, which differs between main, a2 alone and a2 + a4.
+   - **J2f-T3**, I8 100k, main against `674dcab` (a2 alone): stage wall, baseline over
+     candidate, lower bound at least 1.05. A 5-pair pilot (seed 137, balanced order) sizes it by
+     the 2.2 rule; a pilot ratio at or below 1.05 is REVISE for a2, and a2 and a4 then stay
+     withdrawn together (a4 alone is not worth its own subpart).
+   - **J2f-T2** (a4's share, descriptive): `674dcab` against `e2d2d4d`, I8 100k, 3 pairs,
+     seed 129; and the `from_frame` kernel (`k_presence`, median of three builds after a warm
+     build) for the same two arms, 3 pairs, seed 139, with the per-arm spread.
+2. **The rev 2 rule "the pilot sets the T1 limit" is retired** for J2f; T1's limit is the 1.10
+   fixed in rev 5 before the profile ran. The profile was a pass/fail gate and an earlier round
+   drifted between batches, so T1 is sized conservatively: 15 pairs (the 2.2 count at a pilot
+   ratio of 1.15 with the profile's upper 80% SD), seed 121, in balanced order (`drive.py
+   --balanced` alternates the arm order pair by pair; four of the profile's five pairs ran the
+   baseline first). T3's acceptance pairs (seed 141) are balanced too.
+3. **A wide-covariate memory cell.** `w8` (end of study, T = 8, 22 baseline covariates and five
+   per node after the first, regularized outcome learner because the noise columns put the GLM
+   at separation) at 100k joins P1 and R1 (traced, one run per arm, repeated once). The held
+   store's bound is restated as "one copy of the cleaned blocks per panel object read in the
+   draw" (one panel per draw today), in the module and `held` docstrings, and a fast test now
+   checks the held bytes equal `8 n (p_0 + Σ_t p_t)` and that the store is empty after the fit.
+   I32 covers large T; 1m needs no limit.
+4. **Witnesses for every keying decision**, each with a mutation control that fails it by name
+   (`evidence/2026-11-19-j2f/mutations.log`): two panels read in one cache keep their own
+   blocks (held key); the windows of several nodes held at once are each their own (window key,
+   `time`); the design with and without the current arm differ (`include_current`); a4's float
+   path widened to every float subclass fails the `longdouble` case; a4 forced to the per-cell
+   loop fails a new guard through `from_frame`. The cleaned-blocks test now uses a survival panel
+   whose covariates are missing after the event, so the fill acts.
+5. **Bitwise list.** Every configuration of `evidence/2026-11-19-j2f/bitcells.py`: 48 cells (30
+   non-hazard, 18 hazard), including five new ones: string treatment labels at both nodes,
+   numeric covariates handed over as objects, and three refusals (a string baseline column,
+   `None` in a covariate, `pd.NA` in a covariate). A refusal cell compares the exception type
+   and message across arms. (`pd.NA` in an object covariate raises a `TypeError` on main too, a
+   crash rather than a `DataError`; recorded, not changed here.)
+6. **Read-only designs.** The refusal change stated in "J2a" holds for a2's designs: a learner
+   that writes into `X` at predict time raises NumPy's `ValueError` (fast test). The search for
+   writes into a returned history or design on main `2e52eb6`
+   (`grep -rnE "(covariate_history|window_covariates|history_design)\([^)]*\)\s*\[[^]]*\]\s*(=[^=]|\+=|-=|\*=)" src tests`)
+   finds none. `survival/_chunked.py` copies the fit context into its threads; a race there only
+   computes a value twice.
+7. **Commits and docs.** a2's commit carries the held store and its own tests, a4's commit its
+   own, so either reverts alone. The public docstrings of `covariate_history`,
+   `window_covariates` and `history_design` say the matrix may be shared and read-only inside a
+   fit. After acceptance the roadmap X106 (j) sentence gains J2f, with `python -m tests.prose`
+   and the Sphinx build. The `longdouble('1e400')` case is skipped where `longdouble` is
+   `float64`.
