@@ -1,8 +1,8 @@
 #!/bin/bash
-# J2d rev 9 calibration on the J2g base (claude/x106-part-j2d, /tmp/claude-0/wt_j2d), threads at 1,
+# J2d rev 9 calibration on the J2g base (claude/x106-part-j2d a4ac5ab, frozen copy /tmp/claude-0/wt_j2d_grid), threads at 1,
 # four shards in parallel (traced peaks are per process; seconds are not compared).
 cd "$(dirname "$0")"
-export PYTHONPATH=/tmp/claude-0/wt_j2d/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH=/tmp/claude-0/wt_j2d_grid/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 P=/home/user/cleverly-tmle/.venv/bin/python
 ALL="im f10 wide extra mtp msm hz_point hz_back hz_path hz_policy ext variants"
 $P grid.py 20000 g20a.jsonl im > g20-a.log 2>&1 &

@@ -214,7 +214,8 @@ def warm():
     frame, cols = panel(2000, 2, False)
     LTMLE({"always": 1, "never": 0}, **CHEAP).fit(frame, **cols)
     if case in ("hazard", "hazard_t8", "mtp", "learned", "msm", "path_t12", "path_tfix_t12") or case.startswith("long_"):
-        build(case, 2000)()
+        # path_tfix_t12: no unit follows 'always' through 12 nodes in a fold at 2,000; warm at n.
+        build(case, n if case == "path_tfix_t12" else 2000)()
 
 
 with warnings.catch_warnings():
