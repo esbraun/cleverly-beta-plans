@@ -124,3 +124,50 @@ an option for stacked TMLE, in-sample LTMLE and cross-fitted LTMLE, and refused 
    adopt (B).
 2. Then registration as the brief lists (registry, ledger, floors, status text, support rows,
    evidence pages, plan section 6 docs, prose procedure), with the m2 run first if wanted.
+
+## Registration under the post-run ruling: stopped at an unowned primary red (2026-11-19)
+
+Registration under P1 to P4 (`design-review-d.md`, `11f569dd`) was started on
+`claude/x54-part-d` and stopped when the red-cell ledger, run over the registered S-a, returned
+one red that no declaration owns. The step-1 reading above read only `properties.csv` and missed
+it, because it sits in S-a's primary truth table (`performance-tests.csv`), not in a property
+family.
+
+| row | measured | gate |
+| --- | --- | --- |
+| `truth` `cleverly/floor_unequal_informative_j10/ey_regimen[never]` | coverage 0.914 [0.889, 0.935], SE ratio 0.887 [0.834, 0.947], bias -0.0055 [-0.0140, 0.0030] | coverage floor: 99% lower end 0.889 < 0.90 |
+| same primary, `ey_regimen[always]` | coverage 0.931 [0.908, 0.950], SE ratio 0.921 | passes |
+| same primary, `ate_regimen[always vs never]` | coverage 0.931 [0.908, 0.950], SE ratio 0.908 | passes |
+
+The primary is the in-sample LTMLE at 10 clusters on `unequal_informative`, 1,000 replications
+(plan 5.8 "Primary: none new", declared only because the schema needs one), with no reading or
+owner declared for a primary red. J10 is above the `ltmle_in_sample` floor of 6, so under the
+declared route this is a red at or above the floor with no owner: a defect suspect for
+`ltmle_in_sample`, which by the brief stops registration. No owner, reading, gate or floor was
+changed.
+
+What the evidence says, as a hint and not a diagnosis:
+
+- The property cells of `ltmle_in_sample` measure the ATE only. At J10 `unequal_informative`
+  the ATE `t_reference` passes at R = 4,000: coverage 0.9305 [0.9195], SE ratio 0.917
+  [0.889, 0.947]; J9 covers 0.9325. No property cell reads an arm mean, so the arm-mean
+  `ey_regimen[never]` at J10 is measured only by this primary.
+- The primary's coverage gate needs the 99% lower end at 0.90, so at R = 1,000 it needs about
+  0.922 observed. With a true coverage near the expected floor coverage 0.925, the chance of
+  failing it on one estimand is roughly one in three (normal approximation), so a sizing reading
+  is plausible. Its SE ratio 0.887 is in line with the ATE cells' 0.91 to 0.92 understatement at
+  J9 and J10, and the shown interval stays inside the calibration band only through $t_{J-2}$.
+- The reviewer needs to rule on the reading and owner (for example a declared primary-power
+  reading under `X54-cluster-floor`, or arm-mean cells for `ltmle_in_sample`), or on whether the
+  in-sample LTMLE floor of 6 stands for arm means.
+
+State of the branch: the registration work so far (registry entries, `CLUSTER_INTERVAL_FLOORS`
+6 / 10 / 8 / 8 / 6 / 4, status text pointing to F28, the in-sample TMLE jackknife refusal and the
+stacked deferral in `cluster_jackknife.JACKKNIFE_FAMILY_REFUSALS`, `SHIPPED_JACKKNIFE` and
+`JACKKNIFE_DEPARTURES` (P2), `REDECLARED_REDS` with owner `X54-stacked-d5-redeclaration` (P1),
+the ledger claims, the sweep and plot-matrix kinds, the floor-dependent unit tests, the property
+modules' `CellLaw`, the measured-text branches) is committed as WIP commit `98d27fa5` (pushed; the thread
+report has it). The narrow checks there: 457 passed, 4 failed (the two differential-subset tests, pending the clause-binding search; the inference.md status-table F28 link; the owner test, pending the roadmap row). Not yet done: the evidence pages, the roadmap owner row and X54/F28 text, the other
+docs, the support exemption, clause bindings (search running), the prose procedure and the docs
+build. The ledger and the owner tests fail on the branch until the primary red has an owner and
+the roadmap row exists.
