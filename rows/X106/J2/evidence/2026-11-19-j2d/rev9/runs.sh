@@ -47,3 +47,9 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # the arithmetic width and the fit_counts cost on the candidate (alloc.py, hwcheck.py).
 # J2D_RSS=rev10b $P rss.py 20000 rss10b.jsonl 1; J2D_RSS=rev10b $P rss.py 20000 rss10b.jsonl default
 # J2D_WORKERS=f5 $P workers.py 100000 workers-f5-100k.jsonl
+# Rev 10c (declared before this run, after kfactor.py found the F 10 SDR and IPSI rows' parent traced
+# plus the sum of per-worker RSS peaks above the predicted worker phase): the concurrent footprint
+# (parent RSS rise plus every child's RSS above idle at one instant; a child started in the fit
+# counts whole) for SDR and IPSI at F 3, 5, 10, SDR MTP and LTMLE at F 10, 100k, j 1, 2, 4.
+# The worker term is chosen against this footprint.
+# OMP_NUM_THREADS=1 J2D_WORKERS=conc $P workers.py 100000 workers-conc-100k.jsonl
