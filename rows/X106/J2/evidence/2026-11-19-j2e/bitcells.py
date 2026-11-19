@@ -501,7 +501,7 @@ def selftest(n=2000):
     fit = next(f for f in result.fits.values() if f.horizon < max(grid))
     width = len(grid)
     padded = np.zeros((fit.hazard_clever.shape[0], width))
-    padded[:, : fit.horizon] = fit.hazard_clever
+    padded[:, : fit.horizon] = fit.hazard_clever[:, : fit.horizon]
     CANDIDATE[0] = False
     clean = dataclasses.replace(fit, hazard_clever=padded.copy())
     tail = padded.copy(); tail[0, width - 1] = 1.0

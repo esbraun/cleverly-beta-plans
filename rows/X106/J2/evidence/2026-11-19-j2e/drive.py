@@ -10,7 +10,7 @@ import json, os, subprocess, sys, threading, time
 import numpy as np, psutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ARMS = {"base": os.environ.get("J2_BASE", "/tmp/claude-0/wt_main"), "cand": os.environ.get("J2_CAND", "/tmp/claude-0/wt_j2a")}
+ARMS = {"base": os.environ.get("J2_BASE", "/tmp/claude-0/wt_main"), "cand": os.environ.get("J2_CAND", "/tmp/claude-0/wt_j2e")}
 PY = "/home/user/cleverly-tmle/.venv/bin/python"
 args = sys.argv[1:]
 case, n, pairs, label = args[0], int(args[1]), int(args[2]), args[3]
@@ -82,7 +82,7 @@ if os.path.exists(out_path):
         if r["label"] == label and r["case"] == case and r["n"] == n:
             done.add((r["pair"], r["arm"]))
 out = open(out_path, "a")
-component = os.environ.get("J2_COMPONENT", "J2a")
+component = os.environ.get("J2_COMPONENT", "J2e")
 expected = json.load(open(os.environ.get("J2_SENTINELS") or os.path.join(HERE, f"sentinels-{component}.json")))
 arms_arg = args[args.index("--arms") + 1].split(",") if "--arms" in args else None
 for k in range(pairs):
