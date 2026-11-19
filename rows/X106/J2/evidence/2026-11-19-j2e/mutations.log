@@ -1,0 +1,18 @@
+freeze_removed: FAILS (caught) | 2 failed in 4.43s
+width_plus_one: FAILS (caught) | 2 failed in 4.65s
+copy_per_record: FAILS (caught) | 2 failed in 4.40s
+hazard_base_r0_single: FAILS (caught) | 2 failed, 169 passed, 2 warnings in 34.68s
+hazard_base_r0_multi: PASSES (NOT caught) | 130 passed, 16 warnings in 25.62s
+separable_unordered_key: FAILS (caught) | 1 failed in 5.64s
+drift_first_plan: FAILS (caught) | 1 failed in 3.19s
+collaborative_plus_one: FAILS (caught) | 1 failed in 4.10s
+hazard_base_r0_multi: FAILS (caught) | 1 failed, 129 passed, 16 warnings in 25.60s
+--- rerun 2026-11-19T02:18:37Z after implementation review (anchor-preserving r0 mutation, failing test names)
+freeze_removed: FAILS (caught) | 2 failed in 4.54s | tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[1]; tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[2]
+width_plus_one: FAILS (caught) | 2 failed in 4.41s | tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[1]; tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[2]
+copy_per_record: FAILS (caught) | 2 failed in 4.41s | tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[1]; tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[2]
+hazard_base_r0_single: FAILS (caught) | 2 failed, 181 passed, 2 warnings in 34.76s | tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[1]; tests/unit/test_hazard_clever_views.py::test_a_single_node_hazard_fit_shares_one_base_per_regimen[2]
+hazard_base_r0_multi: FAILS (caught) | 1 failed, 129 passed, 16 warnings in 25.17s | tests/unit/test_hazard_clever_views.py::test_a_multi_node_hazard_fit_shares_one_base_per_regimen
+separable_unordered_key: FAILS (caught) | 1 failed in 5.49s | tests/unit/test_hazard_clever_views.py::test_a_separable_fit_shares_a_base_per_level_pair_with_the_values_of_its_pair
+drift_first_plan: FAILS (caught) | 1 failed in 3.16s | tests/unit/test_hazard_clever_views.py::test_a_drift_fit_shares_one_base_per_arm_and_weights_only_its_arm
+collaborative_plus_one: FAILS (caught) | 1 failed in 4.15s | tests/unit/test_hazard_clever_views.py::test_a_collaborative_fit_holds_a_read_only_field_of_its_horizon

@@ -555,3 +555,250 @@ the declared 1.09; the count against 1.09 was 26 pairs, not 9) and c1 short of b
 Rev 4 note on declaration 3, before its acceptance pairs: the laps pilot (`r4-pilot-j2c.jsonl`)
 sizes 355 pairs on the ratio against 1.10 and 25 on differences against the 0.05 s floor (upper
 80% SD bound 0.048 s, halved gap), so the cell runs 25 pairs (seed 103) and is judged on the floor.
+
+## Rev 5: J2e, one clever-weight base per regimen (2026-11-19, before any J2e run)
+
+Requested by the X106 lead after J2a and J2c merged: J2e first, then J2d, each with its own plan
+revision and design review. Baseline: cleverly-tmle main `51e1f9a` (J2a and J2c merged).
+Candidate: `claude/x106-part-j2e`. Mode E for every derived value, with one declared change to the
+record (below). Evidence: `evidence/2026-11-19-j2e/`, scripts copied from `evidence/2026-11-18/`.
+
+### What changes
+
+`RegimenFit.hazard_clever` is today a fresh `(n, T)` matrix per regimen, cause and horizon, zero
+from column `horizon` on. Each producer builds the same base for every cause and horizon of a
+regimen and zeroes a different tail. J2e builds the base once, marks it read-only, and gives each
+record the view `base[:, :horizon]`. The field becomes `(n, horizon)`: the zero tail is dropped,
+and the records of one regimen share one buffer.
+
+| producer | base today | J2e |
+| --- | --- | --- |
+| `hazard._cell_fits`, single node | `where(at_risk, q[r] * inverse, 0)` per (r, j, t) | one per r |
+| `hazard._cell_fits`, multi-node | `array(carried[r])` per (r, j, t) | one per r |
+| `separable._fits` (the loop over `targets`) | `where(at_risk & reads & before > 0, weight, 0)` per target; `before` reads `state.composed(target.levels)` on the final state, `factual` is the same for every target | one per `target.levels`, shared by both roles (causes) and every kept horizon; `factual` computed once |
+| `hazard_backward._regimen_fits` | `where(at_risk, weight, 0)` per (j, t) | one per regimen pass |
+| `drift` fits loop | `where(view.at_risk & arm > 0, 1 / bounded, 0)` per (plan, t); `view` and `bounded` do not depend on `t` | one per plan |
+| `collaborative._regimen_fit` | one per (arm, horizon) from that horizon's selected state | no sharing (the state differs by horizon); builds only the first `horizon` columns |
+
+Every reader reads column `time - 1` with `time <= horizon` only: `RegimenFit.scored_nodes`
+(through which `leverage`, `max_weight`, `effective_n`, `_summary`, `weights.py`, the estimator's
+diagnostics and `validation/longitudinal.py` read it), `boundary_coefficient` (also called by
+`tests/studies/boundary_node_ltmle.py`), and the `None` checks in `constant_nodes` and
+`boundary_cells`. No reader reads the shape. The field's comment says `(n, horizon)`, read-only,
+possibly a view shared with the other causes and horizons of the regimen.
+
+Saving: pickle writes each view as its own array, so a saved result holds `n · horizon` floats
+per record (less than today's `n · T`) and a loaded result no longer shares the buffer. Not a
+compatibility question (no backward compatibility); stated so nobody reads the in-memory figure as
+the on-disk one.
+
+### Size
+
+`hazard_t8` at 100k (R = 2, J = 1, H = T = 8): 16 records hold 97.7 MiB of `hazard_clever` on
+main (measured at 20k: 19.53 MiB, 16 records, 16 buffers, linear in n); J2e holds 12.2 MiB.
+J2c's packet records 243.5 MiB retained traced on main, so the expected retained ratio is
+243.5 / 158.0 = 1.54. At 1m with `T = H = 6`, two regimens and two causes, the field falls from
+about 1.07 GiB to 92 MiB. The traced peak and RSS fall less: the matrices are built after the
+targeting, when the per-horizon states are already released (J2c), so the peak moves by the
+records only if the peak falls in `_cell_fits`.
+
+### Cells
+
+| cell | fixture | measure | limit |
+| --- | --- | --- | --- |
+| J2e-M1 | `hazard_t8`, 100k | retained traced bytes, baseline over candidate | at least 1.4 |
+| J2e-P1 | `hazard_t8`, 100k | fit traced peak, candidate over baseline | at most 1.01 |
+| J2e-P2 | `hazard_t8`, 100k | incremental stage peak RSS, candidate over baseline, paired | upper bound at most 1.05 (20 MiB floor) |
+| J2e-P3 | `hazard_t8`, 100k | stage wall, candidate over baseline, paired | upper bound at most 1.15 |
+| J2e-N1 | assessment `hazard`, 10k, `--laps 5` | wall and incremental RSS | plan 2.2 small-data limits (wall 1.10 or the 0.05 s floor on differences; RSS 1.05, 20 MiB floor) |
+
+Traced cells: one run per arm, repeated once to confirm equality. Timed cells: a 5-pair pilot per
+cell (seed 105 for `hazard_t8`, 107 for N1), n by the plan 2.2 rule (at least 7, REVISE above 30;
+for N1, sized on differences against the floor with the upper 80% SD and the halved gap, as rev 4
+declaration 3), acceptance pairs seed 109 (`hazard_t8`) and 111 (N1); data seed 20261114. The
+pilot and acceptance JSONL and this revision are committed before the acceptance pairs start, and
+the counts are written into `acceptance.md` before those pairs run. Sentinel: the source hash of
+`hazard._cell_fits` (absent difference would mean the arm is wrong).
+
+Descriptive, no limit: retained traced bytes, one run per arm, at 20k for a separable fit, a
+backward-hazard fit (time-varying covariate), `SurvivalDRTMLE` and `SurvivalCTMLE`, each with two
+regimens and four horizons; `hazard_t8` at 1m, one pair, incremental RSS.
+
+### Bitwise
+
+Untimed cells at 10k, one run per arm, base `51e1f9a`: the existing hazard cells of
+`bitcells.py` (held iterative and one-step, multi-node coin iterative and one-step, MSM, MTP, two
+causes, `step_bound`, post-fit replays single and multi-node, `SurvivalCTMLE`, `SurvivalDRTMLE`)
+plus three new ones: a separable fit with two regimens, a backward-hazard fit with a time-varying
+covariate, and hazard LTMLE at `n_jobs=2` with three folds. Each cell compares the full result
+digest, the summary, the recorded warnings, and every estimate's psi, variance, influence curve,
+inference and status. Before hashing, both arms replace each record's `hazard_clever` by
+`ascontiguousarray(hazard_clever[:, :horizon])`; the baseline arm first asserts that its columns
+from `horizon` on are all exactly zero and the candidate arm asserts the width is `horizon`. A
+cell fails if either assertion fails. Every other field is hashed unchanged.
+
+### Fast-suite guards and witnesses
+
+In `tests/unit/test_longitudinal_fit_cache.py` (or a new `test_hazard_clever_views.py`), at
+n = 400 to 600, one test per producer:
+
+- **Sharing:** the records of one regimen (single-node and multi-node hazard, backward hazard,
+  drift) share one base across causes and horizons (`np.shares_memory`, and the same `.base`);
+  two regimens do not. Separable: the records of one level pair share a base; two regimens with
+  different levels do not.
+- **Width and read-only:** every record's field is `(n, horizon)`, and a write raises
+  `ValueError`. Collaborative: width only.
+- **Values:** the existing column-by-column checks against the iterated-mean clever covariate
+  (`test_hazard_time_varying.py` 865 and 879, `test_hazard_time_varying_multinode.py` 448) stay as
+  they are and pass unchanged. A new separable check: on each record the nonzero rows at each node
+  are exactly the rows at risk whose observed level is one the target's levels read, with
+  `before > 0` (a nonzero witness: it fails if one level pair's base is given to the other).
+
+Mutation controls, each run and recorded in the packet: the freeze removed (read-only test
+fails); `base[:, :horizon + 1]` (width fails); a fresh copy per record (sharing fails);
+separable's base keyed by role instead of levels (the separable value witness fails); drift's base
+built from the first plan for every plan (sharing across plans fails).
+
+### Studies and docs
+
+Every derived value is bitwise, so no study moves or regenerates (plan 2.4). The read-only flag can
+only make code raise: `tests/studies/` and `tests/canonical/` are searched for writes into
+`hazard_clever` before the PR (the J2a search found none for the other fields), and the result is
+recorded in the packet. The field comment in `sequential.py` is the only doc that names the shape;
+the roadmap X106 (j) sentence gains J2e.
+
+### Rollback
+
+One commit per producer group (hazard; separable; backward and drift; collaborative), so any one
+can be reverted alone and its records go back to the full zero-tailed matrix.
+
+### a2 and a4 (lead's condition)
+
+a2 and a4 come back only on a fresh profile with a margin clear of the declared T1 limit. After
+J2e merges, one descriptive profile of I8 at 100k on main against main with the a2 and a4 commits
+re-applied (5 pairs, seed 113, stage wall). If its lower 95% bound is below 1.10 (clear of the
+declared 1.09), they stay withdrawn and the progress file says so; no new plan revision is written.
+
+### Rev 5 changes after the design review
+
+[design-review-j2e.md](design-review-j2e.md) is READY WITH CHANGES. Every finding is adopted:
+
+1. The single-node base line `where(inputs.at_risk, q[r][:, None] * inverse, 0.0)` stays inside
+   `_cell_fits`, once, so the source-text mutation in `test_boundary_node_variance.py` 960 to 972
+   still finds it. That file joins the reader list.
+2. Separable's base is keyed by the ordered pair `target.levels`; two labels with equal levels
+   share one base (it depends only on the levels and the final state). The value witness
+   recomputes each record's columns from the final state (`state.composed(levels)`, the factual
+   survival and `inputs.inverse`) on a fixture with both pairs `(1, 0)` and `(0, 1)`, and a
+   mutation keyed by the unordered level set must fail it.
+3. The bitwise normaliser runs inside `child.py`'s `feed` on every `RegimenFit` it reaches, and
+   the child records how many records it normalised (equal in both arms, above zero). A
+   self-test before the cells: a nonzero baseline tail trips the assertion, and one changed entry
+   in the kept columns changes the digest.
+4. Two-cause sharing tests for single-node hazard and backward hazard, and a descriptive
+   traced-retained cell at 100k with two causes (the 1m figure in "Size" is arithmetic, not a
+   measurement).
+5. Three more bitwise hazard cells: `node_bounds=`, `repeats=2`, non-unit observation weights.
+6. Each regimen's base owns its buffer (`np.array(carried[r])`, not a view of `carried`); "share
+   a base" means `np.shares_memory` and the same `.base` object. A deterministic check sums the
+   distinct buffers to `R · n · T · 8` bytes.
+7. Collaborative freezes its field too.
+8. A loaded result's field is writable and unshared; one fast `dumps()`/`loads()` round trip of a
+   hazard fit checks the values and widths.
+9. P2 and P3 share one pair count, the larger of the two. The 1m descriptive pair uses seed 115.
+   No 300k run: the change is linear in n, and 100k and 1m bracket it.
+10. M1's expectation is B / (B − 85.5 MiB) with B measured this round on `51e1f9a`; 1.4 holds
+    while B is at most about 299 MiB.
+11. More mutation controls: the hazard base from `r = 0` for every regimen (single and
+    multi-node), collaborative building `horizon + 1` columns, the level-set key of 2. Drift's
+    values rest on the `SurvivalDRTMLE` bitwise cell plus a per-arm row check in the fast suite.
+12. Each producer group's tests go in that group's commit. The roadmap edit runs through
+    `python -m tests.prose` and `nox -s docs`. The packet records the command of the write search
+    over `tests/studies/` and `tests/canonical/`.
+
+### Rev 5 note after the implementation review
+
+[implementation-review-j2e.md](implementation-review-j2e.md) was REVISE on one finding: the
+single-node hazard mutation "r = 0 for every regimen" failed only because it removed the source
+anchor of `test_boundary_node_variance.py`. The single-node test now checks that each static arm
+weights only its own arm's rows, and the control is re-run with an anchor-preserving mutation
+(`q = inputs.q_observed()[[0] * len(plans)]`); `mutate.py` logs the failing tests' names. The
+other findings are adopted: the normaliser self-test covers both arms and all four checks; the
+field comment and the test docstring name the separable and collaborative cases and the loaded
+copies; the save test asserts no sharing after loading; distinct bases are checked with
+`np.shares_memory`; `bitcompare.py` fails a hazard cell with no normalised record.
+
+Rollback (amends finding 12): the tests sit in one file, one test per producer
+(`test_a_single_node_*`, `test_a_multi_node_*`, `test_a_separable_*`, `test_a_backward_*`,
+`test_a_drift_*`, `test_a_collaborative_*`), in the last commit. Reverting one producer commit
+also removes that producer's tests.
+
+## a2/a4 profile result (2026-11-19, rev 5 condition)
+
+`evidence/2026-11-19-j2e/a2a4.jsonl` (`a2a4.sh`, seed 113): I8 at 100k, main `2e52eb6` against
+main with a2 (`8166496`), a4 (`175920a`) and the held store re-applied (local `32e9813`, profile
+only). Five pairs, all bitwise, isolation passing: stage wall 8.59 s to 7.28 s, baseline over
+candidate 1.180 [1.144, 1.217]. The lower bound clears 1.10, so a2 and a4 re-enter under their
+own revision (rev 6, next), with this run as its pilot (8 pairs against 1.10 by the 2.2 rule).
+Whole-process peak RSS rose 720 to 730 MiB in these pairs (the held covariate blocks), which
+rev 6 must judge against the memory nonregression limits. For the record, the failed run that
+withdrew them (rev 4): T1 lower bound 1.079 against the declared 1.09 on main `70ccd44`
+(`acceptance-review.md`); main has since gained J2a (a1, a3), J2c and J2e.
+
+## Rev 6: a2 and a4 re-enter as J2f (2026-11-19, before any J2f acceptance run)
+
+The rev 5 profile cleared its condition (1.180 [1.144, 1.217] against 1.10, section above), so
+a2 and a4 come back as their own subpart, J2f, with the design of section "J2a" unchanged:
+a2 holds the panel's cleaned covariate blocks for the draw (the strong `held` store, at
+`8 n (p_0 + Σ_t p_t)`), joins them for `covariate_history` and `window_covariates`, and caches
+`history_design(t, None, include_current)` weakly; a4 gives `_check_presence` its exact-type
+fast path. Mode E, bitwise. Baseline main `2e52eb6`; candidate `claude/x106-part-j2f`: the
+commits `8166496` (a2) and `175920a` (a4) cherry-picked, the `held` store restored in
+`_fit_cache.py` with its docstring paragraph, and the a2/a4 tests and mutation targets that
+`e96e173` removed restored in `tests/unit/test_longitudinal_fit_cache.py`. Evidence:
+`evidence/2026-11-19-j2f/`.
+
+What changed since the withdrawal: nothing in a2 or a4. Main gained J2a (a1, a3), J2c and J2e,
+which moved the baseline; on main `2e52eb6` a2/a4 save about 1.3 s of I8's 8.6 s stage (rev 5
+profile). The claim is wall time only, on the cell that failed.
+
+### Cells
+
+| cell | fixture | measure | limit | pairs, seed |
+| --- | --- | --- | --- | --- |
+| J2f-T1 | I8, 100k | stage wall, baseline over candidate | lower bound at least 1.10 | 8 by the 2.2 rule on the rev 5 profile as pilot; seed 121 |
+| J2f-P1 | E8, D8, I8, I32, S8, 100k | fit traced peak, candidate over baseline | at most 1.05 each | 1 per arm, repeated once |
+| J2f-R1 | the same | retained traced bytes, candidate over baseline | at most 1.01 each (the held blocks die with the draw) | the same runs |
+| J2f-P2 | E8, D8, I8, I32, S8, 100k | incremental stage peak RSS, candidate over baseline, paired | upper bound at most 1.05 or the 20 MiB floor on differences, each | 5-pair pilot (seed 123), count by the 2.2 rule (at least 7, REVISE above 30) |
+| J2f-N1 | assessment `long_tmle`, 10k, `--laps 5` | wall and incremental RSS | 1.10 or 0.05 s floor; 1.05 or 20 MiB floor | 5-pair pilot (seed 125), count on differences as rev 4 declaration 3 |
+| J2f-N2 | S8, 50k | wall and incremental RSS | the same | 5-pair pilot (seed 127), count by the 2.2 rule |
+| J2f-T2 | I8 100k, candidate without a4 | stage wall, descriptive | none | 3 pairs, seed 129 |
+
+The rev 5 profile is the T1 pilot and is not counted. Every count is written into the packet and
+committed before its acceptance pairs run (seeds 131 for P2, 133 for N1, 135 for N2). Sentinel:
+the source hash of `_fit_cache.py` (component `J2a`), base main, candidate the J2f head.
+
+### Bitwise
+
+The 31 untimed configurations of J2a (`evidence/2026-11-18/bitcells.py`, every `c_*` that is not
+a hazard cell) at 10k, base main `2e52eb6`, candidate the J2f head, plus the J2e hazard cells
+(18), since a2's designs feed the hazard fits' covariate reads. Full digest, summary and
+warnings equal; the J2e normaliser stays (both arms have the `(n, horizon)` field).
+
+### Tests and controls
+
+Restored from `ab924ef` and `bfa58c5`: the cleaned blocks are held once per panel; a design with
+and without the current arm differ; an object column of floats is never read cell by cell; the
+a4 exactness tests (`longdouble('1e400')`, a `float` subclass, `pd.NA`, Python `int`). Mutation
+controls, each recorded with the failing test's name: `include_current` dropped from the design
+key; a4's float test widened to every `float` and `np.floating` subclass; the held store keyed
+without the panel identity; the cleaned block reused across two panels. Targeted files as in
+"J2a" (every `tests/unit/test_longitudinal*`, `test_sequential*`, `test_sdr*`, `test_ipsi*`,
+`test_option_markov_order*`, `test_influence_gateaux_longitudinal*`, the longitudinal mutation
+files) plus the J2e file.
+
+### Reviews, studies, rollback
+
+A design review of this revision (Opus medium), an implementation review of the J2f diff, and an
+acceptance review, as for every subpart. Bitwise, so no study moves (plan 2.4). Rollback: a2 and
+a4 are separate commits, and the `held` store goes with a2.
