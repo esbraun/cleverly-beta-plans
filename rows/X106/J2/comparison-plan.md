@@ -1757,3 +1757,175 @@ the same range clause and "X depends on the resolved worker count".
 
 A third design review (Opus medium) of this revision, then the implementation review and the
 acceptance packet and review, as rev 8.
+
+## Rev 11: J2d after the third design review (2026-11-19)
+
+The rev 10 design review (`design-review-j2d-rev10.md`) returned REVISE: 2 major, 4 should and
+4 minor findings. Its probes are in `evidence/2026-11-19-j2d/rev9/review10/`. This revision
+supersedes rev 10 where the two differ. The rev 11 runs were declared in `c5a016c3` before they
+ran:
+
+- hazard paths R 4 × J 2 at T 4, 8, 12, F 1 and 3, fitted (`rev11.jsonl`);
+- the cold worker footprint, one fresh process per case, n and `n_jobs` (`coldworkers.py`,
+  `coldworkers.jsonl`).
+
+The worker term's form (parent multiple `m`, share `w`, piecewise linear in F) was chosen in
+rev 10 after seeing the F 10 rows. Rev 11 adds a per-worker and a helper constant after seeing the
+review's cold probes. Both choices were made after seeing data, as rev 9's separable family was.
+The constants were refitted over every earlier grid plus `rev11.jsonl` (`fit.out`,
+`constants.json`; the rev 10 outputs are kept as `constants-rev10.json`, `fit-rev10.out` and
+`packet10-rev10.out`). The refit moved only `hazard_paths`. Candidate code is on
+`claude/x106-part-j2d` at `e09499d`.
+
+### What changed, by finding
+
+| finding | rev 11 |
+| --- | --- |
+| 1 paths R 4 × J 2 | Twelve fitted cells were added (one refused at 5k, T 12, F 3: no follower of `first` to node 12). Every fitted `hazard_paths` cell now reads 1.35 or more. The T 12 × J 2 × F 10 corner moved from 1.24 to 1.37, so footnote (f) is gone. R 8 (1.22) stays outside the range. |
+| 2 cold workers | The footprint is taken in a fresh process per case, n and `n_jobs`, with the executor cold. The parent counts at least its traced peak. The term gains a per-worker constant and a helper constant (below). Over all 46 parallel rows the prediction over the cold footprint is 1.35 to 2.13 (`coldterm.out`). |
+| 3 Markov width | `fit_counts` takes `max(history_width(t, include_current=True) for t in 1..T)`, which is still independent of n. `alloc.py` at 100k: 1.1 KiB, 0.20 to 0.36 ms (`alloc.out`). The width witness gains a Markov panel whose early block is the widest. |
+| 4 in-range predicate | `FitCounts` gains `censored`, `markov` and `levels`. The predicate is defined below on named fields, and a witness covers one out-of-range fit of each kind. |
+| 5 worker witness | Unit witnesses of `predicted_bytes` on fixed counts, plus two mutation controls (below). |
+| 6 one n, flat above F 10 | `m` and `w` are now the larger of the 20k cold and the 100k warm figures. For SDR and IPSI they are measured at F 3, 5, 10 and 20 and extend above F 20 along the last segment, never below the largest measured value. The other families were measured at F 3 and 10 and take their largest value, flat in F. Above F 10 the draw itself is outside the fitted range, so the clause fires. |
+| 7 refusal mechanism | The guard builds its own message and raises `LongitudinalMemoryError` directly. It reads only `available_memory()` and `check_max_memory_bytes` from `utils/memory.py`. `check_memory_budget` and the B2, C1 and D3 message tests are unchanged. The example is corrected. |
+| 8 numbers | Corrected below. `hwcheck.out` and `alloc.out` are committed. |
+| 9 separable space | "For a binary treatment, R 2 to 4 is the whole space." `R > 4`, or `levels > 2` with separable arms, is outside the range. |
+| 10 wording | Both sentences are reworded (below and above). |
+
+### The worker term
+
+    workers   = (m(F) − 1) · draw + min(j, F) · (w(F) · draw + WORKER) + HELPER   (j > 1, F > 1)
+    bootstrap = draw (j = 1);  min(j, B) · (draw + panel + WORKER) + HELPER        (j > 1)
+
+`WORKER = 240 MiB` is the idle RSS of a started loky worker; 213 to 238 MiB were measured over 46
+parallel rows. `HELPER = 64 MiB` covers loky's two helper processes, measured at 14 and 39 MiB.
+Both are constants of the library stack, not of the data. Where workers are already warm, their
+memory is outside `available_memory()`, so the constants over-count. That is the conservative
+direction.
+
+`worker-share.json` (`coldterm.py`) gives, per family, (F, w, m):
+
+| family | (F, w, m) |
+| --- | --- |
+| sdr | (3, 1.15, 2.10), (5, 0.85, 1.71), (10, 1.52, 2.22), (20, 1.81, 2.67) |
+| ipsi | (3, 1.31, 1.92), (5, 0.85, 1.47), (10, 1.39, 1.96), (20, 0.94, 2.46) |
+| ltmle | 0.39, 1.54 (flat) |
+| ltmle_continuous | 0.80, 1.00 (flat) |
+| sdr_continuous | 0.68, 1.61 (flat; F 10 only) |
+| hazard_one_node | 0.06, 1.07 (flat) |
+| hazard_backward | 0.12, 1.20 (flat) |
+| hazard_paths | 0.09, 1.20 (flat) |
+| hazard_separable | 0.02, 1.09 (flat; F 10 only) |
+
+The prediction over the cold footprint at j 2 and 4 (`coldterm.out`) is 1.35 to 1.69 at 20k and
+1.51 to 2.13 at 100k for SDR and IPSI at F 3 to 20. For the other families at F 10 it is 1.40 to
+1.64, and for two parallel bootstraps it is 1.54 to 1.58. The lowest is 1.35, at the rows that set
+`w` and `m`, because those values were fitted there. The footprint already counts RSS, so 1.35 is
+the margin over RSS. Between measured folds the term is interpolated. The F 5 rows, which sit
+between F 3 and F 10, are fitted and not a test.
+
+The worker evidence is j ≤ 4 on a 4-core machine. At larger j the term is linear in j by
+construction. What could grow faster with j is memory the parent holds per worker, such as
+pre-dispatched arguments and results arriving at once. That growth was not measured above j 4. A
+sum of per-worker RSS would count shared pages more than once, which errs on the safe side.
+
+### The in-range predicate
+
+The guard holds, per family, bounds on named `FitCounts` fields. A fit is in range when every
+field is within its family's fitted bounds, or when it matches one of the checked extensions
+below, with every other field within the base given. Otherwise the refusal and the preview add
+the clause.
+
+| family | n | T | plans | causes | folds | width | bins | paths |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ltmle, sdr | 5k-100k | ≤ 8 | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 143 | 0 | – |
+| ipsi | 5k-100k | ≤ 8 | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 143 | 0 | – |
+| ltmle_continuous, sdr_continuous | 5k-100k | ≤ 8 | ≤ 4 | 1 | ≤ 10 | ≤ 17 | ≤ 93 | – |
+| hazard_one_node | 5k-100k | ≤ 8 | ≤ 2 | ≤ 2 | ≤ 10 | ≤ 129 | 0 | – |
+| hazard_backward | 5k-100k | ≤ 8 | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 135 | 0 | – |
+| hazard_paths | 5k-100k | ≤ 12 | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 132 | 0 | ≤ 18 |
+| hazard_separable | 5k-100k | ≤ 8 | 2-4 | 2 | ≤ 3 | ≤ 33 | 0 | – |
+
+All families require `markov = False`. Every family except ltmle and sdr requires `levels = 2`.
+Only ltmle, sdr and ipsi may be censored.
+
+The checked extensions are explicit points. Each is in range only with the base on the other
+fields.
+
+| family | extension | base |
+| --- | --- | --- |
+| ltmle, sdr | T ≤ 12 | plans ≤ 2, folds ≤ 3, causes 1 |
+| ltmle, sdr | plans ≤ 8 | T ≤ 4 (sdr: end of study only) |
+| ltmle, sdr, ipsi | causes 3 | T ≤ 4, plans ≤ 2; ltmle also T ≤ 8, plans ≤ 4, folds ≤ 10 |
+| ltmle, sdr | levels ≤ 6 | T ≤ 4, plans ≤ 2 |
+| ltmle, sdr, ipsi | censored | T ≤ 4, plans ≤ 2 |
+| ipsi | T ≤ 12 | plans ≤ 4 |
+| hazard_backward | plans ≤ 8 | T ≤ 8 |
+
+Censoring and six-level nodes are therefore in range only at the shapes checked. A censored LTMLE
+fit at T 8 gets the clause. The guard still checks it with the same formula, and the checked
+ratios (1.33 to 1.86) suggest the formula holds there. Rev 11 says this no more strongly than the
+evidence allows.
+
+### Witnesses added (fast suite)
+
+- **Worker arithmetic.** `predicted_bytes` on fixed `FitCounts`:
+  - SDR at F 3, 5, 7 (between points), 10, 20 and 30 (extension);
+  - ltmle at F 3 and 10 (flat);
+  - j 1 and F 1, where the term is zero;
+  - j > F;
+  - a bootstrap against workers, both orders;
+  - the `n_jobs=1` remedy present exactly when the term is non-zero.
+
+  Each value is checked against the formula written out in the test.
+- **Mutation controls on the worker term.** Setting `m := 1`, or freezing `w` at its F 3 value,
+  must fail the SDR F 10 witness. Dropping `WORKER` must fail the j 4 witness.
+- **In-range predicate.** The clause appears for one fit of each kind: T 12 at R 4 (ltmle), J 2 ×
+  R 8 (hazard paths), censoring at T 8, a Markov order, levels 3 on IPSI, and n 2,000. It is
+  absent for an in-range fit.
+- **Width under a Markov order.** A panel with 20 baseline covariates at node 1 and order 1: the
+  counted width equals the widest node's design width (26), not the last node's (6).
+
+### Numbers corrected (finding 8)
+
+- `repeats = 2` and the bootstrap rows read 1.64 to 1.97.
+- The end-of-study control reads 0.70 after the mutation (0.705), and SDR 0.31 (0.315).
+- The `sdr_width` (0.81) and `sep2_RSJ` (0.72) controls were declared and are dropped as too weak,
+  like the rev 9 `R H J` and backward controls.
+- The separable checked cells read 1.46 (20k) and 1.74 (5k).
+- The width equality held on 2,964 `history_design` calls over 254 tests (`hwcheck.out`).
+- "No cell was dropped" is wrong: the separable R 2 records that refused under the first design
+  were dropped when R 2 became one static and one separable arm (`runs.sh`). No other cell was
+  dropped.
+
+### Refusal wording
+
+    LTMLE's fit (20,000 units, 12 nodes, 4 regimens, 12 horizons, 3 folds, n_jobs 4) is predicted
+    to need about 3.1 GiB (3,312,345,678 bytes) at its peak, counting the whole call including
+    the prepared panel and the parallel workers; the budget is 2.0 GiB. The prediction counts the
+    arrays the estimator holds, calibrated with GLM, logistic and linear learners, and other
+    learners' own memory is not counted. At one worker it can exceed the true peak by up to 3.5
+    times, and by more with n_jobs > 1. This fit lies outside the calibrated range of the memory
+    model (12 nodes with 4 regimens), so the prediction is an extrapolation. Pass
+    max_memory_bytes= a value above 3,312,345,678, or n_jobs=1.
+
+The rest of the rev 10 wording rules stand.
+
+### Implementation checklist (replaces rev 10's)
+
+- `_memory_guard`:
+  - `MARGIN = 1.35` and `FACTOR = 3.5`;
+  - `WORKER_SHARE` from `worker-share.json`, with `WORKER_BYTES` and `HELPER_BYTES`;
+  - the interpolation and extension rule;
+  - the range table with its extensions and `in_range(counts)`;
+  - a guard-local message and raise.
+- `FitCounts.censored`, `markov` and `levels`, and the widest-width change (done in `f4d3a8b` and
+  `e09499d`).
+- Every rev 10 checklist item not replaced here.
+- The witnesses and controls of rev 10, minus the two dropped controls, plus those above.
+
+### Reviews
+
+A fourth design review (Opus medium) of this revision, scoped to rev 11's changes and to whether
+rev 10's findings are resolved. Then the implementation, its review, and the acceptance packet and
+review.

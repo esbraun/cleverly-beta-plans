@@ -5,8 +5,8 @@ hazard_backward       100000    1   1.39   1.39   1.39
 hazard_one_node         5000   69   1.35   1.36   2.09
 hazard_one_node        20000   69   1.35   1.36   2.08
 hazard_one_node       100000    1   1.35   1.35   1.35
-hazard_paths            5000   84   1.35   1.39   2.02
-hazard_paths           20000   85   1.35   1.39   2.02
+hazard_paths            5000   89   1.35   1.39   2.07
+hazard_paths           20000   91   1.35   1.39   2.07
 hazard_paths          100000    2   1.39   1.39   1.39
 hazard_separable        5000   48   1.35   1.75   2.50
 hazard_separable       20000   48   1.35   1.49   1.78
@@ -32,9 +32,8 @@ gap       sdr_continuous        5000   0.94  est=sdr_mtp T=2 R=2 folds=3 H=1 J=1
 gap       ltmle_continuous      5000   0.94  est=mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 levels=2 censor=False repeats=1 boot=0
 gap       ipsi                  5000   1.00  est=ipsi T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 gap       sdr                   5000   1.16  est=sdr T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
-ext       hazard_paths          5000   1.22  est=hz_path T=4 R=8 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       hazard_paths         20000   1.22  est=hz_path T=4 R=8 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
-rev10     hazard_paths         20000   1.24  est=hz_path T=12 R=4 folds=10 H=12 J=2 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
+ext       hazard_paths          5000   1.22  est=hz_path T=4 R=8 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 gap       ltmle                 5000   1.28  est=ltmle_surv T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 extra     sdr                  20000   1.33  est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 extra     sdr                  20000   1.33  est=sdr T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
@@ -44,6 +43,7 @@ ext       sdr                   5000   1.35  est=sdr_surv T=12 R=2 folds=3 H=12 
 ext       sdr                  20000   1.36  est=sdr_surv T=12 R=2 folds=3 H=12 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 extra     ipsi                 20000   1.36  est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 ext       ipsi                  5000   1.37  est=ipsi_surv T=12 R=2 folds=3 H=12 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
+rev10     hazard_paths         20000   1.37  est=hz_path T=12 R=4 folds=10 H=12 J=2 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 extra     sdr                   5000   1.37  est=sdr_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 extra     sdr                   5000   1.37  est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 extra     ipsi                  5000   1.37  est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
@@ -54,13 +54,13 @@ ext       sdr                  20000   1.38  est=sdr_surv T=4 R=2 folds=3 H=4 J=
 extra     ipsi                 20000   1.38  est=ipsi_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 extra     ipsi                  5000   1.38  est=ipsi_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 ext       ltmle                20000   1.38  est=ltmle_surv T=12 R=2 folds=3 H=12 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
-gap       hazard_paths          5000   1.38  est=hz_path T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 extra     ipsi                 20000   1.38  est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
 ext       ltmle                20000   1.38  est=ltmle_eos T=12 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       sdr                   5000   1.39  est=sdr_surv T=4 R=2 folds=3 H=4 J=3 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       ltmle                 5000   1.39  est=ltmle_eos T=12 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       sdr                  20000   1.40  est=sdr T=12 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 extra     ipsi                  5000   1.40  est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=True repeats=1 boot=0
+gap       hazard_paths          5000   1.40  est=hz_path T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       ipsi                  5000   1.40  est=ipsi_surv T=4 R=2 folds=3 H=4 J=3 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       ipsi                 20000   1.40  est=ipsi_surv T=4 R=2 folds=3 H=4 J=3 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 rev10     ipsi                  5000   1.41  est=ipsi_surv T=12 R=4 folds=10 H=12 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
@@ -154,19 +154,18 @@ constants: {
   "p": 1.9842937061014176
  },
  "hazard_paths": {
-  "FRT": 0.0013072265627585246,
-  "RHJ": 1.0126630208335348,
-  "RT": 20.58414421091769,
-  "RTJ": 18.452554485877197,
-  "Rp": 1.051415370535705,
-  "TJ": 0.4176227810731501,
-  "TU": 6.79829476557105,
-  "TUJ": 17.740416649933056,
-  "Tp": 0.14182138608483028,
-  "Up": 2.9361394313303926,
-  "c0": 201451.4166652784,
-  "one": 14.901354652576693,
-  "p": 4.012616267168325
+  "FRT": 0.001307226562468958,
+  "RHJ": 1.0126630208332636,
+  "RT": 13.563276176569342,
+  "RTJ": 25.330605729166834,
+  "Rp": 1.0557431520831322,
+  "TU": 8.041822450347535,
+  "TUJ": 16.617276041666656,
+  "Tp": 0.1681739031322395,
+  "Up": 2.8483565640046695,
+  "c0": 215711.66666668633,
+  "one": 18.767787871317974,
+  "p": 3.889895072789339
  },
  "hazard_separable": {
   "FRT": 0.00203398437500291,

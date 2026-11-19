@@ -1,0 +1,58 @@
+hazard_backward    (F, w, m): [(10, 0.12, 1.2)]
+hazard_one_node    (F, w, m): [(10, 0.06, 1.07)]
+hazard_paths       (F, w, m): [(10, 0.09, 1.2)]
+hazard_separable   (F, w, m): [(10, 0.02, 1.09)]
+ipsi               (F, w, m): [(3, 1.31, 1.92), (5, 0.85, 1.47), (10, 1.39, 1.96), (20, 0.94, 2.46)]
+ltmle              (F, w, m): [(10, 0.39, 1.54)]
+ltmle_continuous   (F, w, m): [(10, 0.8, 1.0)]
+sdr                (F, w, m): [(3, 1.15, 2.1), (5, 0.85, 1.71), (10, 1.52, 2.22), (20, 1.81, 2.67)]
+sdr_continuous     (F, w, m): [(10, 0.68, 1.61)]
+
+MARGIN (m draw + min(j, F) (w draw + WORKER) + HELPER) / adjusted cold footprint
+sdr          F 3 boot0 n 20000 j2  1.67
+sdr          F 3 boot0 n 20000 j4  1.40
+sdr          F 5 boot0 n 20000 j2  1.39
+sdr          F 5 boot0 n 20000 j4  1.48
+sdr          F10 boot0 n 20000 j2  1.43
+sdr          F10 boot0 n 20000 j4  1.50
+sdr          F20 boot0 n 20000 j2  1.35
+sdr          F20 boot0 n 20000 j4  1.69
+ipsi         F 3 boot0 n 20000 j2  1.63
+ipsi         F 3 boot0 n 20000 j4  1.35
+ipsi         F 5 boot0 n 20000 j2  1.41
+ipsi         F 5 boot0 n 20000 j4  1.51
+ipsi         F10 boot0 n 20000 j2  1.43
+ipsi         F10 boot0 n 20000 j4  1.55
+ipsi         F20 boot0 n 20000 j2  1.35
+ipsi         F20 boot0 n 20000 j4  1.37
+sdr          F 3 boot0 n100000 j2  2.13
+sdr          F 3 boot0 n100000 j4  1.99
+sdr          F10 boot0 n100000 j2  1.69
+sdr          F10 boot0 n100000 j4  1.87
+ipsi         F 3 boot0 n100000 j2  2.09
+ipsi         F 3 boot0 n100000 j4  1.92
+ipsi         F10 boot0 n100000 j2  1.64
+ipsi         F10 boot0 n100000 j4  1.78
+ltmle_eos    F10 boot0 n 20000 j2  1.52
+ltmle_eos    F10 boot0 n 20000 j4  1.53
+mtp          F10 boot0 n 20000 j2  1.59
+mtp          F10 boot0 n 20000 j4  1.51
+sdr_mtp      F10 boot0 n 20000 j2  1.59
+sdr_mtp      F10 boot0 n 20000 j4  1.77
+hz_point     F10 boot0 n 20000 j2  1.50
+hz_point     F10 boot0 n 20000 j4  1.50
+hz_back      F10 boot0 n 20000 j2  1.53
+hz_back      F10 boot0 n 20000 j4  1.54
+hz_path      F10 boot0 n 20000 j2  1.46
+hz_path      F10 boot0 n 20000 j4  1.50
+hz_separable F10 boot0 n 20000 j2  1.45
+hz_separable F10 boot0 n 20000 j4  1.49
+mtp          F10 boot0 n100000 j2  1.75
+mtp          F10 boot0 n100000 j4  1.70
+hz_path      F10 boot0 n100000 j2  1.57
+hz_path      F10 boot0 n100000 j4  1.65
+ltmle_eos    F 3 boot4 n 20000 j2  1.58
+ltmle_eos    F 3 boot4 n 20000 j4  1.58
+sdr          F10 boot4 n 20000 j2  1.54
+sdr          F10 boot4 n 20000 j4  1.57
+lowest: 1.35
