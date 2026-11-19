@@ -577,6 +577,23 @@ def c_hazard_policy_paths_t8(n):
     return _paths(n, 8, True)
 
 
+def _first_coins(T, k):
+    def make(node):
+        def density(history):
+            out = np.zeros((len(history), 2))
+            out[:, :] = 0.5 if node <= k else (0.0, 1.0)
+            return out
+        return Stochastic(density, f"coin {node}", density_kind="known")
+    return DynamicRegimen("coin", tuple(make(t) for t in range(1, T + 1)))
+
+
+def c_hazard_policy_paths_t8_k3(n):
+    """Added after hazard_policy_paths_t8 met the path cap (H17) on both arms: coins at nodes 1-3."""
+    frame, cols = coin_panel(n, 8)
+    regimens = {"always": 1, "never": 0, "coin": _first_coins(8, 3)}
+    return LTMLE(regimens, **_hazard_kwargs(list(range(1, 9)))).fit(frame, **cols)
+
+
 CONFIGS = {name.removeprefix("c_"): fn for name, fn in list(globals().items()) if name.startswith("c_")}
 
 

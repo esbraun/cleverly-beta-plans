@@ -5,3 +5,6 @@ CELLS="hazard_paths_t4 hazard_paths_t8 hazard_paths_t12 hazard_policy_paths_t8 h
 bash "$HERE/bitrun.sh" base /tmp/claude-0/wt_post "$HERE/bit-base.jsonl" $CELLS > "$HERE/bit-base.log" 2>&1 &
 bash "$HERE/bitrun.sh" cand /tmp/claude-0/wt_j2g "$HERE/bit-cand.jsonl" $CELLS > "$HERE/bit-cand.log" 2>&1 &
 wait
+# Added after the first pass (hazard_policy_paths_t8 met the path cap on both arms):
+# bash "$HERE/bitrun.sh" base /tmp/claude-0/wt_post "$HERE/bit-base.jsonl" hazard_policy_paths_t8_k3
+# bash "$HERE/bitrun.sh" cand /tmp/claude-0/wt_j2g "$HERE/bit-cand.jsonl" hazard_policy_paths_t8_k3
