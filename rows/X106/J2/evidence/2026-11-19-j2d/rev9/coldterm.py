@@ -13,10 +13,11 @@ HERE = Path(__file__).parent
 MARGIN, WORKER, HELPER = 1.35, 240 * 2**20, 64 * 2**20
 FAMILY = {"ltmle_eos": "ltmle", "sdr": "sdr", "ipsi": "ipsi", "mtp": "ltmle_continuous", "sdr_mtp": "sdr_continuous",
           "hz_point": "hazard_one_node", "hz_back": "hazard_backward", "hz_path": "hazard_paths", "hz_separable": "hazard_separable"}
-rows = [json.loads(l) for f in ("coldworkers.jsonl", "coldworkers-b.jsonl") if (HERE / f).exists() for l in open(HERE / f)]
+fitrows = [json.loads(l) for l in open(HERE / "coldworkers.jsonl")]  # w and m come from the rev 11 rows only
+rows = fitrows + [json.loads(l) for f in ("coldworkers-b.jsonl",) if (HERE / f).exists() for l in open(HERE / f)]
 base = {(r["case"], r["n"]): r["parent_traced"] for r in rows if r["n_jobs"] == 1}
 pts = collections.defaultdict(lambda: collections.defaultdict(lambda: [0.0, 1.0]))
-for r in rows:
+for r in fitrows:
     c = json.loads(r["case"])
     if r["n_jobs"] == 1 or c.get("boot"):
         continue
