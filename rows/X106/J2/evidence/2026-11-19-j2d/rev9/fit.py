@@ -1,0 +1,78 @@
+"""J2d rev 9 constants. Usage: fit.py OUT.json GRID.jsonl ...  (PYTHONPATH = the J2d worktree's src)
+
+Reads each completed cell's recorded FitCounts (the guard's own) and traced peak.  The count terms
+are the guard's ``TERMS``; per family the draw constants are the linear program minimising the sum
+of predictions over the fitted cells subject to prediction >= peak and c >= 0 (``c0`` included).
+
+Fitted: completed cells of families im, f10, wide, extra (J 2 only), mtp, msm, hz_* with repeats 1,
+no bootstrap, no censoring, n_jobs 1.  Checked, not fitted: censoring, repeats, bootstrap at one
+worker (``predicted_bytes`` as the guard computes it), and the ext and variants families (axis
+extensions).  For every cell prints MARGIN x prediction / peak, through ``draw_bytes`` and
+``predicted_bytes`` with the fitted constants installed, so the path-peak max is included.
+"""
+import collections, json, sys
+
+import numpy as np
+from scipy.optimize import linprog
+
+from cleverly.longitudinal import _memory_guard as G
+
+out, paths = sys.argv[1], sys.argv[2:]
+rows = [json.loads(l) for p in paths for l in open(p)]
+rows = [r for r in rows if r.get("status") == "ok" and r.get("counts")]
+NAMES = ["c0"] + list(G.TERMS)
+
+
+def counts_of(r):
+    c = dict(r["counts"]); c["horizons"] = tuple(c["horizons"])
+    return G.FitCounts(**c)
+
+
+def fitted(r):
+    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "big")
+            or (r["family"] == "extra" and r["J"] > 1 and not r["censor"])) and r["repeats"] == 1 and not r["boot"] \
+        and not r["censor"] and r["n_jobs"] == 1
+
+
+def row_terms(c):
+    return np.array([1.0] + [8.0 * c.n * term(c) for term in G.TERMS.values()])
+
+
+by_family = collections.defaultdict(list)
+for r in rows:
+    c = counts_of(r)
+    if fitted(r):
+        by_family[c.family].append((c, r["peak"]))
+constants = {}
+for fam, items in sorted(by_family.items()):
+    X = np.array([row_terms(c) for c, _ in items])
+    y = np.array([p for _, p in items], dtype=float)
+    used = X.any(axis=0)
+    scale = X[:, used].max(axis=0)
+    res = linprog(c=(X[:, used] / scale).sum(axis=0), A_ub=-(X[:, used] / scale), b_ub=-y,
+                  bounds=[(0, None)] * int(used.sum()), method="highs")
+    if not res.success:
+        sys.exit(f"{fam}: {res.message}")
+    coef = np.zeros(len(NAMES)); coef[used] = res.x / scale
+    constants[fam] = {name: float(v) for name, v in zip(NAMES, coef) if v > 0}
+G.CONSTANTS.clear(); G.CONSTANTS.update(constants)
+json.dump(constants, open(out, "w"), indent=1, sort_keys=True)
+
+print("family / fitted / n: cells, min, median, max of MARGIN x draw / peak (fitted cells)")
+table = collections.defaultdict(list)
+checked = []
+for r in rows:
+    c = counts_of(r)
+    if fitted(r):
+        table[(c.family, c.n)].append(G.MARGIN * G.draw_bytes(c) / r["peak"])
+    else:
+        single = G.FitCounts(**{**r["counts"], "horizons": c.horizons, "jobs": 1})
+        checked.append((r, c, G.predicted_bytes(single) / r["peak"]))
+for (fam, n), ratios in sorted(table.items()):
+    a = np.array(ratios)
+    print(f"{fam:20} {n:>7} {a.size:>4} {a.min():6.2f} {np.median(a):6.2f} {a.max():6.2f}")
+print("\nchecked cells (not fitted): predicted_bytes / peak")
+for r, c, ratio in sorted(checked, key=lambda x: x[2]):
+    what = " ".join(f"{k}={r[k]}" for k in ("est", "T", "R", "folds", "H", "J", "P", "B", "k", "levels", "censor", "repeats", "boot"))
+    print(f"{r['family']:9} {c.family:18} {c.n:>7} {ratio:6.2f}  {what}")
+print("\nconstants:", json.dumps(constants, indent=1, sort_keys=True))
