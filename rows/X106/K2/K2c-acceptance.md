@@ -4,7 +4,7 @@ Plan: [K2c-plan.md](K2c-plan.md) rev 3.1 with its "Implementation amendments (K2
 table. Reviews: [design review 1](K2c-design-review.md), [2](K2c-design-review-2.md) and
 [3](K2c-design-review-3.md) (K2c-2 REVISE on text only, fixed in rev 3.1);
 [implementation review](K2c-implementation-review.md) (MERGE AFTER FIXES, 15 findings, remediation
-below); acceptance review: pending. K2c-1 (bitwise built-in speedups) was withdrawn under its own
+below); acceptance review: [K2c-acceptance-review.md](K2c-acceptance-review.md). K2c-1 (bitwise built-in speedups) was withdrawn under its own
 gate and is not part of this packet. Evidence: `evidence/k2c-stage0/`, `evidence/k2c-stage1/`
 (prototype gate, corrected `RESULTS.md`), `evidence/k2c-accept/` (timing: `results.jsonl`,
 `pilot.log`, `accept.log`, `accept2.log`, `g2.log`, `environment.json`, harness `child.py`,
@@ -38,14 +38,17 @@ Measurement: stage fit = CTMLE.fit after the import; glmstar import timed separa
 Acceptance limits: G1 lower bound at least 1.20; G2 lower bound at least 2.0; N1 wall upper bound
   of glmstar / built-in at most 1.10; N1 incremental fit-stage RSS at most 1.05 (20 MiB floor);
   N3 upper bound at most 1.10; replay with no REVISE outcome left unexplained.
-Results: below. G1 1.32, G2 4.41, N1 and N3 faster under glmstar; replay: pending the runner.
+Results: below. G1 1.32, G2 4.41, N1 and N3 faster under glmstar; replay 14,128 keys with no
+  decision flip, 917 derivative keys REVISE on estimate or SE changes of at most 2.7e-8 and 2.9e-9,
+  explained below.
 Semantics: decision equivalence by replay (selected candidate, final step, patience stop, path,
   derivative penalties, active sets exact except near ties inside delta; estimates and standard
   errors inside the declared tolerances). Default path bitwise unchanged (no code on it changed).
 Library/native decision: glmstar 0.7.1+ (GPL-2.0-only, Eric's choice 2026-11-18), optional extra,
   wheels for Linux x86-64, Windows amd64 and macOS arm64, CPython 3.11 to 3.14. Every declared
   glmstar failure falls back to the built-in path with a warning and a record field.
-Verdict per component: K2c-2 READY on timing; final verdict waits on the replay.
+Verdict per component: K2c-2 READY, subject to the acceptance review accepting the explanation
+  of the 917 REVISE replay keys.
 Rollback / follow-up owner, trigger and next checkpoint: revert the K2c-2 merge commit (the option
   is opt-in, so nothing else depends on it). Owner of the post-merge G1 rerun: the implementing
   thread; trigger: the merge; checkpoint: "After merge" below, before the progress line. Follow-up:
@@ -96,19 +99,66 @@ N3, G2 and the descriptive cells ran with the container otherwise idle.
 
 Pilot (5 pairs each, not counted): G1 1.335 (1.310 to 1.360), N1 1.366, N3 2.27; each asked for 7.
 
-## Decision equivalence (replay): pending
+## Decision equivalence (replay): 917 REVISE, explained, no decision flip
 
 Runner thread "Run X106 K2c-2 glmstar replay", brief `evidence/k2c-replay/RUNNER.md`, on 69d4eff
-with glmstar 0.7.1. Tolerances (`pilot/tolerances.json`, committed before the replay, from the
-three-class fixture and 30 pilot keys, all agreeing): delta_active 1.02e-9 (gradient units),
-delta_risk 4.5e-8 (risk units), estimate 1.12e-9, standard error 2.98e-11. Margin pass over 38,570
-path keys, then the replay over the near ties, 50 random keys per study (seed 20261119) and the
-first key of every path-reading cell. A flip in the final step, the patience stop or the path
-construction is REVISE by rule (plan amendment). Selftest controls: 7 judge cases and the
-fallback no-recursion check.
+with glmstar 0.7.1, 4 cores, threads 1 (`run/replay-environment.json`). Outputs on plans branch
+`claude/x106-k2c-replay-run` (`f9ab175`), `rows/X106/K2/evidence/k2c-replay/run/`:
+`margins.jsonl.gz`, `margins-environment.json`, `near-ties.json`, `replay.jsonl.gz`,
+`replay-environment.json`, `replay-verdict.json`. Selftest: "judge controls: ok, 7 cases" and
+"fallback: ok, 17 paths fell back without recursion".
 
-To fill: `near-ties.json` header, the `replay-verdict.json` tally, and an explanation of each
-REVISE outcome.
+Tolerances (`pilot/tolerances.json`, committed before the replay, from the fixtures and 30 pilot
+keys, all agreeing): delta_active 1.02e-9 (gradient units), delta_risk 4.50e-8 (risk units),
+estimate 1.12e-9, standard error 2.98e-11.
+
+**Margin pass.** 38,570 path keys, 0 errors, 22,770 s wall. Near ties 13,984, all in
+`ctmle-derivative`: 13,982 by the derivative CV-risk gap (best against second-best penalty, at most
+delta_risk; adjacent small penalties score almost alike) and 3 by an active-set margin. Margin keys
+per study: canonical-ctmle-sequences 6,390, option-patience 1,590, ctmle-derivative 30,590.
+
+**Replay.** 14,128 keys (near ties, 50 random keys per study, the first key of every path-reading
+cell), about 6 h wall on 4 cores, resumed once from `replay.jsonl`.
+
+| study | keys | agree | near_tie | REVISE |
+| --- | ---: | ---: | ---: | ---: |
+| canonical-ctmle-sequences | 56 | 56 | 0 | 0 |
+| option-patience | 51 | 51 | 0 | 0 |
+| ctmle-derivative | 14,021 | 13,104 | 0 | 917 |
+
+No key had an error, a decision flip (selected candidate, final step, patience stop, constructed
+path, derivative penalty pair) or an active-set flip. Every probability change along the paths was
+at most 7.6e-10. Outside `ctmle-derivative` the largest changes were 1.4e-11 (estimate) and 2.5e-12
+(standard error).
+
+**The 917 REVISE keys.** Every one is the "estimate or standard error outside tolerance with no
+flip" kind: 706 standard error only, 50 estimate only, 161 both. The largest changes are 2.72e-8 in
+an estimate (0.101259020 against 0.101259047) and 2.90e-9 in a standard error; medians among the
+917 are 4.2e-10 and 5.3e-11. I reproduced the top eight locally on 69d4eff bit for bit
+(`evidence/k2c-replay/drill.py` reads the verdict, refits a key under both arms and prints the
+changes).
+
+Explanation:
+- The paths are not worse on these keys. The median and maximum path probability change are
+  2.5e-10 and 4.3e-10 on the REVISE keys against 2.3e-10 and 5.7e-10 on the agreeing ones.
+- The derivative strategy amplifies the path change. Its clever covariate carries
+  `h_a (g_a - g+_a) / g_a`, the difference between the mechanism and its partner at adjacent
+  penalties. The amplification grows as the penalties shrink, where the two nearly coincide. The
+  REVISE rate by the pair's smaller penalty: below 5e-5, 31% of 107 keys; 5e-5 to 1e-4, 41% of 290;
+  1e-4 to 5e-4, 6.4% of 8,011; 5e-4 to 1e-3, 4.8% of 4,721; above 1e-3, 2.5% of 883. The lasso
+  and patience keys of the other two studies, which carry no such difference, changed by less than
+  1.5e-11.
+- The tolerance under-sampled that tail. The pilot held 10 derivative keys, and their largest
+  changes (1.1e-10 and 3.0e-12) set the tolerances at ten times those. Across 14,021 replayed keys,
+  6.5% exceed them.
+
+Reading: these are rounding-scale changes (relative change at most about 3e-7 in an estimate and
+1e-7 in a standard error) with every discrete decision exact. They are not a solver defect and not
+the decision-sensitivity the replay looks for, so I classify them as explained and propose no code
+change. The technical reference now states the measured bounds (estimates within 3e-8, standard
+errors within 3e-9, largest in the derivative strategy at small penalties). The pre-declared
+tolerances stay as they were: the REVISE count is reported, not re-judged against a looser bound.
+The acceptance review decides whether this explanation suffices.
 
 ## Witnesses (fast suite and the glmstar CI job)
 
@@ -179,7 +229,7 @@ fallback.
 - `tests/unit/test_l1_glmstar.py` 53 passed; summaries, refusal codes, survival C-TMLE and the
   sequence witness 233 passed, 2 skipped (manifest predates the rebuild check); documentation links,
   prose and API 5,414 passed; mypy clean on the changed modules; ruff check and format clean.
-- Prose check: no new findings; ledger unchanged.
+- Prose check: no new findings; ledger unchanged (also after the replay sentence added to `docs/technical-reference/collaborative-tmle.md`).
 - Docs build with `sphinx-build -W --keep-going` on c457d68: clean, no warnings.
 
 ## After merge
