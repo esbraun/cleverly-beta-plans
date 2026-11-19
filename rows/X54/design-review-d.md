@@ -880,3 +880,101 @@ Nothing beyond P1 to P4.
   the method-evidence page.
 - Both J10 anchor reds the pilot predicted passed (in-sample known covers 0.934, committed 0.930).
 - S-b has no red and registers with the five.
+
+## Post-run ruling 2
+
+Inputs: `postrun-d.md`, "Registration under the post-run ruling" (`441f3d43`); S-a's
+`performance-tests.csv` at `d4fbd52e`; S-b's at `3a64ef44`; the committed primaries of
+`clustered-few-cluster-tmle` and `few-cluster-cross-fitted-ltmle`; and the study targets
+(`TARGET = "ate"`, `LTMLE_TARGET = "ate_regimen[always vs never]"`, S-b `CONTRAST_NAMES[0]`).
+
+Ruling: **(b). The X54 floors are certified for the measured contrast only. Arm means and every
+other estimand keep their pre-X54 floor until cells measure them.** Under that scope, the J10
+`ey_regimen[never]` red sits below the arm-mean floor of 20. It reads `below floor
+(finite-sample)` under `X54-cluster-floor`, an existing reading whose definition it meets.
+Reject (a). Use (c) only as the fallback described below.
+
+### Why not (a)
+
+No reading for a primary red was declared before the run, and adding one after seeing the red
+is what B3 exists to prevent. The section 5 general rule also excludes a finite-sample reading
+at or above a floor. That rule needs the shown coverage to be consistent with 0.95 and the
+SE-ratio interval to hold 1. Here coverage is 0.914 [0.889, 0.935], which excludes 0.95, and the
+SE ratio is 0.887 [0.834, 0.947], which excludes 1. A sizing story is plausible: a true coverage
+of 0.925 fails this gate at R = 1,000 about one time in three. But "plausible" is not a declared
+reading.
+
+### Why (b)
+
+Every property cell of both studies reads one contrast: the ATE for point TMLE, and
+`ate_regimen[always vs never]` for both LTMLE families. A floor certifies "every count from F
+passes", and only the contrast was measured at every count. The package floor applies to every
+estimate of a fit. Lowering it on contrast evidence alone would extend a claim the data do not
+support. Here the one arm-mean measurement below the old floor fails, and its SE understatement
+(0.887) is larger than the ATE's at the same count (0.908 on the primary, 0.917 in the property
+cell). That is the expected direction: a cluster effect partly cancels in a contrast and enters
+an arm mean in full.
+
+The shipped LTMLE floor of 20 had arm-mean support. The committed primaries pass
+`ey_regimen[always]` and `[never]` at J20 (0.931 to 0.947). So keeping 20 for arm means takes
+back no claim.
+
+This is not a defect signal: the bias is null (−0.0055 [−0.0140, 0.0030]), `ey[always]` and the
+ATE pass on the same draws, and the SE trend is monotone toward fewer clusters.
+
+### What it requires
+
+- **R1. The floor is per estimand.** `CLUSTER_INTERVAL_FLOORS` applies to the contrast an X54
+  study measured. Every other estimate of the fit keeps its pre-X54 floor:
+  - 10 for point TMLE;
+  - 20 for LTMLE;
+  - DR-TMLE: the pre-X54 floor for the known mechanism.
+  
+  Below that floor, such an estimate keeps `"few_cluster_plugin"`, an experimental label on the
+  shown interval. That is the existing behaviour for counts no study measured, not a new
+  approximation.
+  
+  This is a status and label change only. Labelled intervals stay shown, `trigger_of` does not
+  read that status, and no study row or verdict moves. No rerun is needed.
+- **R2. Status text and docs.** The status text, inference.md and the family pages state each
+  floor with its estimand: "from 6 clusters for the ATE contrast; arm means from 20". F28's
+  table gains: "in-sample LTMLE arm means at 10 clusters: measured coverage 0.914 [0.889, 0.935],
+  SE ratio 0.887 (`few-cluster-floor-tmle` primary)".
+- **R3. The owner text.** Extend the `X54-cluster-floor` roadmap paragraph so that its
+  below-floor readings also hold the primary's truth rows below the estimand's floor. That is a
+  scope sentence, not a new reading.
+  
+  In code, the ledger claim reads the row's estimand floor. Add a test that an arm-mean primary
+  row at or above its floor, red, stays unowned. The mutation that reads the contrast floor must
+  hold it, and the test must fail on that mutation.
+- **R4. A follow-up roadmap item for arm-mean cells.** It must name the estimands and counts.
+  Until it exists, no page claims arm means below the old floors.
+- **Fallback (c).** If per-estimand floors cannot land in this PR, hold `ltmle_in_sample` at 20
+  for every estimate, with the red under the same reading. The arm-mean floor is then 20 for
+  all. Apply the same choice to `ltmle_cross_fitted` and the point families (next section), so
+  that no family claims a non-contrast estimate below its old floor.
+
+### The rule that should have existed
+
+Yes, two rules were missing.
+1. Section 5.8 says what a passing count certifies, but it never named the estimand. It should
+   have read "certifies the measured contrast". Other estimands must be measured or keep the
+   old floor. This is the substantive gap, and it touches every family, not only in-sample
+   LTMLE.
+2. Every gated row of a study needs a declared red reading. The primary was gated with none.
+   Add both rules to plan rev 3.8 as declared corrections of omissions, made after the run. Mark
+   them as such. Neither one moves a gate, threshold, R or measured verdict.
+
+### S-b
+
+S-b's primary passes all five estimands at J10 `equal40`. Its lowest is `ey_regimen[always]` at
+0.926 [0.902, 0.946]. So there is no red, but the same gap exists. The cross-fitted LTMLE floor of
+4 rests on contrast cells alone. Arm means were measured only at J10 (here) and J20 (committed),
+never at 4 to 9 or 11 to 19, so they cannot take 4. Under R1, the floor of 4 holds for
+`ate_regimen[always vs never]`, and every other estimate keeps 20. That includes the second
+contrast, `ate_regimen[treat then continue if l2 positive vs never]`, which no property cell
+measured. The same holds for the point families: 6 / 8 / 8 for the ATE, 10 for ATT, ATC, arm means
+and ratios. Register on that basis.
+
+After R1 to R4 (or the fallback), the five families register as ruled in "Post-run ruling".
+`tmle_stacked` is unchanged: 10, redeclared.
