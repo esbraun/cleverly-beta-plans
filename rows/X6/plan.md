@@ -1209,6 +1209,16 @@ experimental. Either reading is a result; no rerun with a new law.
 At the cap: $7{,}600 \times 12$ s ≈ 25 CPU-h, pilots 2.7, controls (two fits on 1,000 draws per law)
 5.6; about 33, at most 50 with margin: 12.5 h on 4 cores. **Cloud.**
 
+**Amendment (2026-11-19, design review b, `rows/X6/design-review-b.md`).** As declared: gated rows are
+every risk and RD at the median and upper quartile (6 for L1, 18 for L3; the first quartile is
+reported, since the share floor stays 0.40). Each law adds a gated calibration cell (`l1_rd`,
+`l3_rd`, the median RD; cause 3 for L3) at 3,200 replicates, from which the shrunk-SE (0.85) and
+noise controls derive. The double-robustness cells (wrong hazards, right propensity) run on 1,600
+draws per law (review b, S2), each with `mechanism_correct`, `plug_in_control` and
+`factual_tilt_control`; the plug-in control's SE screen is vacuous and its coverage is no claim.
+Primary R = 7,200 from the pilot. Measured cost: L1 about 2.5 s and L3 about 5.4 s per fit; about
+28 CPU-h, 42 with margin. Experimental labels tag X6.
+
 ### 5.4 `continuous-survival-functionals` (new; PR C)
 
 **Law and cell.** The base law, default cross-fitted fit, $n = 1{,}000$, `restricted_horizons=(2.32,)`,
