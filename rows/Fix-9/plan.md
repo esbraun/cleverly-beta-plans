@@ -1582,6 +1582,26 @@ the atom.
 Witnesses W11a to W11e (4.1: five laws, a mutation per column kind, the bound and fold contracts, the longitudinal steps and degenerate columns) and the reported classifier
 cells of 5.1 cover it. The classifier-route cells PR 4 moves are listed in 5.3.
 
+**Cost of the step columns (measured 2026-11-19, `probes/classifier-timing/`).** Each fit ran
+single-threaded on an idle core, 3 repeats, origin/main 8950d563 against 58538bfa:
+
+| fit | main | 58538bfa | 58538bfa, steps off |
+| --- | --- | --- | --- |
+| point, law G at n = 2,000, `Shift(+1)`, default stack, 5 folds | 31.5–33.7 s | 49.4–53.7 s (1.6x) | 32.2–32.5 s |
+| sequential-pricing renewal, seed 1000, the page's poly-2 logistic | 3.9–4.9 s | 16.7–18.3 s (4.3x) | 3.7–4.9 s |
+
+With the steps switched off, 58538bfa matches main's time, and its estimates are bit-identical to
+main's. So the whole slowdown is the step columns: the route, the cluster check and the rest of
+the fit add under 0.2 s. All the extra time is spent inside the learners' solvers on the wider design:
+- The point fit's L1 `saga` lasso goes from 1.6 s to 16.3 s over the same 1,230 solver calls. The
+  forest adds 3.4 s and the booster 1.5 s.
+- The page's L-BFGS logistic goes from 2,297 to 10,498 loss evaluations, each about 20% more costly.
+
+A change to the solver, the scaling or the columns would move the estimates, so no fix is
+bit-identical. The cost is inherent to the steps as shipped. A cheaper design, such as leaving
+steps that are nearly constant in a fold out of the standardised lasso, would change results and
+need its own review and regeneration.
+
 ### 3.7 The default flips to the classifier route (PR 5)
 
 Eric decided OQ1 on 2026-11-14 at 04:08Z: the default becomes the classifier route, with a warning

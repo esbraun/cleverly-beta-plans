@@ -7,7 +7,7 @@ design choice. It is the last step of the study's declared run, a **local queue*
 runs once all eleven cloud parts of `runner-brief-declared.md` have pushed. It runs at the
 **declaration commit `58538bfa`** (`58538bfa7ce7a5395afa2137aa447db1b707e81e`). It checks each part's reported commit, copies the parts'
 checkpoints into the declared run's scratch, and runs `regenerate.py` once. That run reuses the
-22,200 heavy keys and fits the density, DR, `ic_gap`, `cluster_warning` and primary cells itself,
+20,200 heavy keys and fits the density, DR, `ic_gap`, `cluster_warning` and primary cells itself,
 about 3 CPU-h (under 1 h at 16 jobs). Then it commits the artifacts.
 
 ## What the runner must never do
@@ -92,7 +92,7 @@ from its report that every batch was pushed. Then check that no two parts hold t
 cd "$WORK/parts/fix9-declared" && find . -name '*.pkl.gz' -printf '%P\n' | sed 's|^[^/]*/||' | sort | uniq -d | wc -l; cd -
 ```
 
-That must print 0, and the total `.pkl.gz` count over the eleven parts must be 22,200.
+That must print 0, and the total `.pkl.gz` count over the eleven parts must be 20,200.
 
 ## Step 2: seed the declared run's scratch
 
@@ -123,7 +123,7 @@ PY
 export SCRATCH="$(cat "$WORK/scratch.txt")"; echo "$SCRATCH"
 mkdir -p "$SCRATCH/checkpoints"
 for P in P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11; do cp -a "$WORK/parts/fix9-declared/$P/." "$SCRATCH/checkpoints/"; done
-find "$SCRATCH/checkpoints" -name '*.pkl.gz' | wc -l     # must print 22200
+find "$SCRATCH/checkpoints" -name '*.pkl.gz' | wc -l     # must print 20200
 ```
 
 If the snippet's assertion fires, an earlier attempt left checkpoints there: stop and report. Do
@@ -185,7 +185,7 @@ driver holds .../_lock` and no `regenerate.py` process exists, remove only `$SCR
 Report to the project thread **"Fix MTP density-ratio tail weighting"**:
 
 - the commit SHA on `fix9/declared-assembly`, and that the run tree was `58538bfa7ce7a5395afa2137aa447db1b707e81e`;
-- each part's checks (parent, other paths, `.pkl.gz` count) and the 22,200 total;
+- each part's checks (parent, other paths, `.pkl.gz` count) and the 20,200 total;
 - the `run scratch:` line, and the `reusing` lines of the heavy streams;
 - the exit status, the last 30 lines of `regenerate.log`, and `properties.csv`'s verdict count by
   family (`python -c "import pandas as pd; print(pd.read_csv('tests/canonical/mtp_density_tails/properties.csv').groupby(['property','passed']).size())"`);
