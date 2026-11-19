@@ -292,3 +292,171 @@ def rev3_two_level():
         cell = paired_noninferiority(d, 0.04, 2000, margin=-0.03)
         pooled = paired_noninferiority(d, 0.04, 2000 * 36, margin=-0.01)
         print(f"  true diff {d}, discordant 0.04: cell {cell:.4f} family36 {family_pass([cell]*36):.3f}; pooled {pooled:.4f}")
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.1 additions (PR B pilot decisions).  Run: python -c "import sizing; sizing.rev31()"
+# ---------------------------------------------------------------------------------------------
+
+
+def si_held_design(haz, n, follow=0.5):
+    """Held baseline treatment (the hazard path's reach), no W: node flag probabilities under one
+    regimen and node 4's share of the efficient variance of the horizon-4 risk.
+
+    Node t's term variance is S_4^2 h_t / ((1 - h_t) pi S_{t-1}) (boundary_node_laws.node_variances
+    with pi constant over nodes); flagged = risk set non-empty and one value.
+    """
+    s, flags, before = 1.0, [], []
+    for h in haz:
+        p = follow * s
+        q1, q0 = p * h, p * (1 - h)
+        flags.append((1 - q1) ** n + (1 - q0) ** n - 2 * (1 - p) ** n)
+        before.append(s)
+        s *= 1 - h
+    terms = np.array([s**2 * h / ((1 - h) * follow * b) for h, b in zip(haz, before)])
+    return np.array(flags), float(terms[-1] / terms.sum()), 1 - s
+
+
+def rev31():
+    print("Identity: a node flagged (all zero) with probability f has about -ln f expected events")
+    print("  ", {f: round(-np.log(f), 2) for f in (0.7, 0.5, 0.3, 0.25)})
+    print("Held baseline treatment: grid early in (0.2..0.6), last in (0.01..0.08), n=200, follow 0.5")
+    feasible = []
+    for e in (0.2, 0.3, 0.4, 0.5, 0.6):
+        for last in (0.01, 0.02, 0.03, 0.05, 0.08):
+            flags, share, risk = si_held_design((e, e, e, last), 200)
+            if flags[:3].max() <= 0.10 and 0.3 <= flags[3] <= 0.7:
+                feasible.append((e, last, round(flags[3], 3), round(share, 3), round(risk, 3)))
+    for row in feasible:
+        print("   early, last, node-4 flag, node-4 share, risk:", row)
+    print("  largest node-4 share over feasible points:", max(r[3] for r in feasible))
+    chosen = min(feasible, key=lambda r: abs(r[2] - 0.5))
+    print("  chosen (flag closest to 0.5):", chosen)
+    for n in (100, 200, 400):
+        flags, share, _ = si_held_design((chosen[0],) * 3 + (chosen[1],), n)
+        print(f"   n={n}: flags {np.round(flags, 3)}")
+    print("Pilot-rate sizing (PR B pilot, 400 draws/cell), R=4000:")
+    print("  G1 at all-draw 0.918:", round(g1_pass(0.918, 4000), 3), " at 0.947:", round(g1_pass(0.947, 4000), 3))
+    print("  firing floor (lower end >= 0.90) at firing coverage 0.99 over 920 / 2000 firing draws:",
+          round(shown_lower_pass(0.99, 920, floor=0.90), 4), round(shown_lower_pass(0.99, 2000, floor=0.90), 4))
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.2 additions (PR C pilot, S-e).  Run: python -c "import sizing; sizing.rev32('<pilot>')"
+# ---------------------------------------------------------------------------------------------
+
+
+def rev32(pilot_path):
+    """Plug-in pass probabilities of the rev 3.2 S-e gates from the PR C pilot, per configuration
+    (estimated, known propensity), and the family product above each candidate training floor."""
+    import re
+    d = pd_read(pilot_path)
+    z = stats.norm.ppf(1 - TAIL)
+    for R in (4000, 8000):
+        print(f"R={R}")
+        for arm, tag in (("t_reference", "estimated"), ("known_propensity", "known")):
+            cells = []
+            for cell, g in d.groupby("cell", sort=False):
+                v, j = map(int, re.search(r"v(\d+)_j(\d+)", cell).groups())
+                shown = g[g[f"{arm}_withheld"].isna() & g.lost.isna()]
+                cov = shown[f"{arm}_covered"].mean()
+                alld = shown[f"{arm}_covered"].sum() / len(g)
+                se2 = shown[f"{arm}_std_error"].to_numpy() ** 2
+                psi = shown[f"{arm}_psi"].to_numpy()
+                ratio = se2.mean() / psi.var(ddof=1)
+                se_log = np.sqrt(se2.var(ddof=1) / se2.mean() ** 2 / R + (2 + stats.kurtosis(psi)) / (R - 1))
+                vr = float(stats.norm.cdf((np.log(ratio) - np.log(0.93**2)) / se_log - z))
+                band = band_pass(min(cov, 0.9999), int(R * len(shown) / len(g)), high=1.0)
+                p = band * g1_pass(alld, R) * vr
+                cells.append((j - j // v, cell, round(cov, 3), round(p, 3)))
+            print(f"  {tag}:", [(c[1].replace('cluster_covariate', 'cov'), c[2], c[3]) for c in cells])
+            for floor in (2, 4, 6, 8, 16):
+                prod = np.prod([c[3] for c in cells if c[0] >= floor])
+                print(f"    training floor {floor}: family product of cells at or above {prod:.3f}")
+
+
+def pd_read(path):
+    import pandas as pd
+    return pd.read_csv(path)
+
+
+# ---------------------------------------------------------------------------------------------
+# Rev 3.3 additions (S-i clause (ii) redesign).  Run:
+#   python -c "import sizing; sizing.rev33('<property-replicates.parquet>', '<pilot.csv.gz>')"
+# ---------------------------------------------------------------------------------------------
+
+
+def mcnemar_lower(b, c, conf=CONF):
+    """Exact 99% lower end of the paired difference (b - c)/N on the discordant draws, as
+    a Clopper-Pearson interval for b/(b+c) mapped to (2p - 1)(b + c)/N; N is passed by the caller."""
+    if b + c == 0:
+        return 0.0
+    lo = stats.beta.ppf((1 - conf) / 2, b, c + 1) if b > 0 else 0.0
+    return 2 * lo - 1  # times (b + c)/N by the caller
+
+
+def clause_ii_power(b_rate, c_rate, n_firing, R_sims=4000, seed=7, pilot=None):
+    """P(McNemar 99% lower end of oracle_node minus plug-in coverage on firing draws > 0).
+
+    With ``pilot=(b, c, N)`` the rates are drawn from a Dirichlet posterior (predictive)."""
+    rng = np.random.default_rng(seed)
+    ok = 0
+    for _ in range(R_sims):
+        if pilot is None:
+            pb, pc = b_rate, c_rate
+        else:
+            b0, c0, n0 = pilot
+            pb, pc, _ = rng.dirichlet([b0 + 0.5, c0 + 0.5, n0 - b0 - c0 + 0.5])
+        b, c, _ = rng.multinomial(n_firing, [pb, pc, 1 - pb - pc])
+        ok += mcnemar_lower(b, c) * (b + c) / n_firing > 0
+    return ok / R_sims
+
+
+def rev33(run_path, pilot_path):
+    import pandas as pd
+    run = pd.read_parquet(run_path)
+    pil = pd.read_csv(pilot_path, low_memory=False)
+    print("Clause (ii'): oracle_node vs plug-in on firing draws (b = oracle covers, plug-in misses)")
+    rows = {}
+    for cell in sorted({c.rsplit("__", 2)[0] for c in run.cell.unique()}):
+        for target in ("always", "never", "contrast"):
+            o = run[run.cell == f"{cell}__{target}__oracle_node"].set_index("replicate")
+            p = run[run.cell == f"{cell}__{target}__plugin"].set_index("replicate")
+            if o.empty or p.empty:
+                continue
+            j = o.join(p, lsuffix="_o", rsuffix="_p", how="inner")
+            f = j[j.firing_o == 1]
+            if len(f) == 0:
+                continue
+            b = int(((f.covered_o == 1) & (f.covered_p == 0)).sum())
+            c = int(((f.covered_o == 0) & (f.covered_p == 1)).sum())
+            lo = mcnemar_lower(b, c) * (b + c) / len(f)
+            rows[(cell, target)] = (b, c, len(f))
+            print(f"  run {cell:16s} {target:8s} firing {len(f):5d} plug-in {f.covered_p.mean():.3f}"
+                  f" oracle {f.covered_o.mean():.3f}  b={b} c={c}  99% lower end {lo:+.4f}")
+    pc = pil[(pil.cell == "interior_n200") & (pil.target.astype(str).str.contains("always"))]
+    pc = pc[pc.firing == 1]
+    pb_ = int(((pc.oracle_node_covered == 1) & (pc.plugin_covered == 0)).sum())
+    pcc = int(((pc.oracle_node_covered == 0) & (pc.plugin_covered == 1)).sum())
+    print(f"  pilot interior_n200 always: firing {len(pc)} plug-in {pc.plugin_covered.mean():.3f}"
+          f" oracle {pc.oracle_node_covered.mean():.3f} b={pb_} c={pcc}")
+    b, c, n = rows[("interior_n200", "always")]
+    for label, src in (("pilot", (pb_, pcc, len(pc))), ("run", (b, c, n))):
+        nf = 1950  # expected firing draws at R = 4,000 (flag probability 0.50, minus losses)
+        plug = clause_ii_power(src[0] / src[2], src[1] / src[2], nf, R_sims=2000)
+        pred = clause_ii_power(0, 0, nf, R_sims=2000, pilot=src)
+        print(f"  power at {nf} firing draws from the {label} rates: plug-in {plug:.4f}, predictive {pred:.4f}")
+
+
+def rev33_margin(delta=0.05, n_firing=1950, seed=11):
+    """Clause (ii') with a margin: the exact 99% lower end of b/N (c = 0 by construction: the
+    oracle arm adds a non-negative variance at the same centre) at least ``delta``."""
+    rng = np.random.default_rng(seed)
+    print(f"Clause (ii') margin {delta}: P(CP 99% lower end of b/N >= {delta}) at {n_firing} firing draws")
+    for label, (b0, n0) in {"pilot": (170, 1002), "run": (303, 1958), "law B run (held_n200)": (13, 2056),
+                             "law A n400 run": (297, 1007), "clustered run": (308, 958)}.items():
+        p = rng.beta(b0 + 0.5, n0 - b0 + 0.5, 2000)
+        bs = rng.binomial(n_firing, p)
+        lo = np.where(bs > 0, stats.beta.ppf(TAIL, bs, n_firing - bs + 1), 0.0)
+        print(f"  {label:22s} rate {b0/n0:.3f}: predictive pass {np.mean(lo >= delta):.4f};"
+              f" observed lower end {stats.beta.ppf(TAIL, b0, n0 - b0 + 1):.4f}")

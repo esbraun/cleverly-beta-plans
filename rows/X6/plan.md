@@ -177,7 +177,7 @@ Nothing else in 2.3, 3.3 or 4.3 changed.
 | `X91-G-design.md` | 1-62 (scope, refusals moved to X6), 210-211 (`concrete` divides the cutoff by a further 3, `getEIC.R:108`), 284-310 (curve, band, off-grid), 529-560 (study as run: 10 h 57 min on 9 jobs) | the engine's design and the cost of the registered study |
 | X70 `sources.md` §2 on plans branch `claude/project-thread-tkiwcw` | Rytgaard, Gerds and van der Laan (2022), *Ann Statist* 50(5):2469-2491, DOI 10.1214/21-AOS2114, read first-hand: Theorem 1 and display (19) (canonical gradient as a sum over the non-interventional counting processes $x \in \{\ell, a, d\}$), displays (12)-(13) and Remark 1 (double-robust remainder), (15)-(18) (clever weights), §5 (targets $Z$, not the covariate density), §7.3 (iterate to $s_n$), §9 (simulations). Supplement S3.2 not obtained; arXiv v1 App C.2 read instead **[relayed]** | the base of part (e) |
 | X70 `plan.md` rev 3.3, same branch | 22-34, 300-317 | X70 (b) split into (b1) held designs and (b2) treatment at every node, both with competing causes |
-| `rows/Fix-3/plan.md` rev 4 | 2.6, 5.6 | E1: range-logit Wald for every bounded unclustered target; PR 2 flips the default and audits every bounded row exactly from committed estimates |
+| `git show 6019021:rows/Fix-3/plan.md` rev 4 | 2.6, 5.6 | E1: range-logit Wald for every bounded unclustered target; PR 2 flips the default and audits every bounded row exactly from committed estimates |
 | Fix-5 plan rev 3.3 (`rows/Fix-5/plan.md`, now archived: see `archive/INDEX.md`) | 4.1-4.3, 4.9, Decision | `CovarianceRule "policy_weighted"`, `variance_source`, support kind `wald_policy`; the max-of-two-variances construction |
 
 ### 0.3 First-hand reading of R0 to R5 (`rows/X6/sources.md`, 2026-11-13)

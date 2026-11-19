@@ -1,0 +1,14 @@
+{
+ "base": {
+  "head": "a7a045c66504d585ada9c84ad23ccf40b1bbfe5c",
+  "J2a": "76b05733e3d411bd750207977862ac295db101be67598a3938d7a8921492fbf0",
+  "J2c": "8f3850de487c3dd9734d2d8c955e38798f17875ad60cc210f6a2854808c34a30/150.0/False",
+  "root": "/tmp/claude-0/wt_pre_c"
+ },
+ "cand": {
+  "head": "51e1f9aa7ee4c248ab1baeea5f18ee393ee08775",
+  "J2a": "76b05733e3d411bd750207977862ac295db101be67598a3938d7a8921492fbf0",
+  "J2c": "64e312622b9bb824a4643063b6c45f115c211be3dfcdb4ca6ca6ea88d5548321/150.0/True",
+  "root": "/tmp/claude-0/wt_post_c"
+ }
+}

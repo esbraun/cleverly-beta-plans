@@ -1,0 +1,4 @@
+60 draws
+shipped n 60 exceed>0.10 0 mean 0.0062 med 0.0059 q95 0.0102 max 0.0138 thin-end 0 maxratio med 0.994 min 0.975
+thin3 n 60 exceed>0.10 0 mean 0.0062 med 0.0059 q95 0.0102 max 0.0138 thin-end 0 maxratio med 0.994 min 0.975
+changed draws 0

@@ -1,0 +1,81 @@
+         1176357 function calls (1174239 primitive calls) in 12.544 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1219 to 40 due to restriction <40>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   12.544   12.544 _warnings.py:323(wrapper)
+        1    0.000    0.000   12.544   12.544 study.py:6405(estimate)
+        1    0.000    0.000   12.541   12.541 study.py:6550(_estimate_trial)
+        1    0.000    0.000   12.541   12.541 atmle_result.py:816(fit_trial_effect)
+        1    0.011    0.011   12.490   12.490 atmle.py:1753(fit_adaptive_tmle)
+        3    0.039    0.013   10.062    3.354 atmle.py:2037(_select)
+        6    1.144    0.191    8.137    1.356 atmle.py:590(select_working_model)
+       36    0.312    0.009    4.868    0.135 atmle.py:288(path)
+     3024    2.704    0.001    3.378    0.001 atmle.py:259(coefficients)
+       36    1.876    0.052    2.059    0.057 atmle.py:209(__init__)
+        9    0.023    0.003    1.649    0.183 atmle.py:2121(_unit)
+        3    0.171    0.057    1.638    0.546 _working_basis.py:387(fit)
+       30    0.192    0.006    1.444    0.048 _working_basis.py:494(psi)
+       42    0.408    0.010    1.412    0.034 _working_basis.py:479(phi)
+     3024    0.010    0.000    1.174    0.000 atmle.py:336(_lasso)
+     3024    0.382    0.000    1.105    0.000 atmle.py:355(_feature_sign)
+       45    0.001    0.000    1.100    0.024 _working_basis.py:550(_with_constant)
+      369    1.082    0.003    1.083    0.003 _shape_base_impl.py:607(column_stack)
+        6    0.174    0.029    1.054    0.176 _working_basis.py:205(independent_columns)
+        1    0.002    0.002    0.990    0.990 atmle.py:2297(_assemble)
+       45    0.002    0.000    0.946    0.021 _set_output.py:325(wrapped)
+       45    0.309    0.007    0.943    0.021 _working_basis.py:133(transform)
+        6    0.000    0.000    0.807    0.134 _decomp_qr.py:32(qr)
+        6    0.793    0.132    0.793    0.132 {built-in method scipy.linalg._batched_linalg._qr}
+        6    0.029    0.005    0.556    0.093 atmle.py:1602(_nuisances_on)
+       30    0.000    0.000    0.445    0.015 atmle.py:1593(_fit)
+       30    0.001    0.000    0.444    0.015 _fitting.py:220(fit_learner)
+       37    0.000    0.000    0.397    0.011 functools.py:1009(__get__)
+       36    0.394    0.011    0.394    0.011 atmle.py:241(xu)
+       33    0.073    0.002    0.339    0.010 _working_basis.py:258(bias_columns)
+     3030    0.064    0.000    0.277    0.000 _util.py:1102(wrapper)
+    42514    0.249    0.000    0.249    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       12    0.008    0.001    0.219    0.018 glm.py:178(fit)
+        6    0.008    0.001    0.207    0.035 _working_basis.py:299(supported_columns)
+       18    0.000    0.000    0.202    0.011 base.py:1381(wrapper)
+      360    0.001    0.000    0.199    0.001 {built-in method builtins.all}
+      702    0.187    0.000    0.198    0.000 _working_basis.py:338(<genexpr>)
+       18    0.001    0.000    0.195    0.011 _logistic.py:1332(fit)
+     4966    0.122    0.000    0.195    0.000 _linalg.py:374(solve)
+     5031    0.012    0.000    0.159    0.000 _arraysetops_impl.py:145(unique)
+
+
+         1176357 function calls (1174239 primitive calls) in 12.544 seconds
+
+   Ordered by: internal time
+   List reduced from 1219 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     3024    2.704    0.001    3.378    0.001 atmle.py:259(coefficients)
+       36    1.876    0.052    2.059    0.057 atmle.py:209(__init__)
+        6    1.144    0.191    8.137    1.356 atmle.py:590(select_working_model)
+      369    1.082    0.003    1.083    0.003 _shape_base_impl.py:607(column_stack)
+        6    0.793    0.132    0.793    0.132 {built-in method scipy.linalg._batched_linalg._qr}
+       42    0.408    0.010    1.412    0.034 _working_basis.py:479(phi)
+       36    0.394    0.011    0.394    0.011 atmle.py:241(xu)
+     3024    0.382    0.000    1.105    0.000 atmle.py:355(_feature_sign)
+       36    0.312    0.009    4.868    0.135 atmle.py:288(path)
+       45    0.309    0.007    0.943    0.021 _working_basis.py:133(transform)
+    42514    0.249    0.000    0.249    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       30    0.192    0.006    1.444    0.048 _working_basis.py:494(psi)
+      702    0.187    0.000    0.198    0.000 _working_basis.py:338(<genexpr>)
+        6    0.174    0.029    1.054    0.176 _working_basis.py:205(independent_columns)
+        3    0.171    0.057    1.638    0.546 _working_basis.py:387(fit)
+     4966    0.122    0.000    0.195    0.000 _linalg.py:374(solve)
+       33    0.073    0.002    0.339    0.010 _working_basis.py:258(bias_columns)
+    10109    0.067    0.000    0.105    0.000 atmle.py:315(_lasso_objective)
+       91    0.065    0.001    0.065    0.001 loss.py:224(loss_gradient)
+     3030    0.064    0.000    0.277    0.000 _util.py:1102(wrapper)
+       60    0.062    0.001    0.079    0.001 glm.py:272(score_and_information)
+     5031    0.061    0.000    0.143    0.000 _arraysetops_impl.py:350(_unique1d)
+      138    0.056    0.000    0.068    0.000 _linalg.py:2615(norm)
+    31076    0.052    0.000    0.121    0.000 fromnumeric.py:66(_wrapreduction)
+     5015    0.042    0.000    0.042    0.000 {built-in method numpy._core._multiarray_umath._unique_hash}
+
+

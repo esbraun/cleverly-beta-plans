@@ -1,0 +1,34 @@
+calibration_density_G 1200 changed 0 []
+calibration_density_T 1200 changed 0 []
+calibration_density_C 1200 changed 0 []
+calibration_dr_G 800 changed 0 []
+calibration_dr_T 800 changed 0 []
+ic_gap_G_n2000 80 changed 0 []
+ic_gap_G_n20000 30 changed 0 []
+ic_gap_T_n2000 80 changed 0 []
+ic_gap_T_n20000 30 changed 0 []
+ic_gap_C_n2000 80 changed 0 []
+ic_gap_C_n20000 30 changed 1 [25]
+ic_gap_S_n2000 80 changed 0 []
+ic_gap_S_n20000 30 changed 0 []
+ic_gap_B_n2000 80 changed 0 []
+ic_gap_B_n20000 30 changed 0 []
+ic_gap_U_n2000 80 changed 0 []
+ic_gap_U_n20000 30 changed 0 []
+ic_gap_tail_G_n20000 3000 changed 0 []
+ic_gap_tail_T_n20000 3000 changed 0 []
+ic_gap_tail_C_n20000 3000 changed 162 [21, 26, 41, 42, 57, 111, 127, 129, 173, 193, 199, 202, 224, 295, 300, 307, 327, 329, 336, 339]
+ic_gap_tail_B_n20000 3000 changed 0 []
+ic_gap_tail_U_n20000 3000 changed 0 []
+fresh G 2000 0 of 2000
+fresh G 20000 0 of 3000
+fresh T 2000 0 of 2000
+fresh T 20000 0 of 3000
+fresh C 2000 0 of 2000
+fresh C 20000 150 of 3000
+fresh S 2000 0 of 2000
+fresh S 20000 0 of 3000
+fresh B 2000 0 of 2000
+fresh B 20000 0 of 3000
+fresh U 2000 0 of 2000
+fresh U 20000 0 of 3000

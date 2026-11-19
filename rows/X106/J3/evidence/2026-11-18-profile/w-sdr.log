@@ -1,0 +1,15 @@
+[mem] target_drift: before 592 peak 737 after 642 MiB
+[mem] target_drift: before 656 peak 855 after 713 MiB
+[mem] target_drift: before 679 peak 963 after 743 MiB
+[mem] target_drift: before 702 peak 1089 after 773 MiB
+[mem] target_drift: before 725 peak 1233 after 803 MiB
+[mem] target_drift: before 748 peak 1396 after 832 MiB
+[mem] target_drift: before 771 peak 916 after 821 MiB
+[mem] target_drift: before 752 peak 951 after 810 MiB
+[mem] target_drift: before 775 peak 1059 after 839 MiB
+[mem] target_drift: before 798 peak 1185 after 869 MiB
+[mem] target_drift: before 821 peak 1329 after 899 MiB
+[mem] target_drift: before 844 peak 1492 after 929 MiB
+[mem] run_drift: before 415 peak 1492 after 635 MiB
+elapsed 97.83286700100007
+maxrss MiB 1810.11328125 before 487.33203125

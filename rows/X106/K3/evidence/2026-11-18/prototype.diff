@@ -1,0 +1,298 @@
+diff --git a/src/cleverly/estimators/reduced.py b/src/cleverly/estimators/reduced.py
+index 62e0ad2..318318e 100644
+--- a/src/cleverly/estimators/reduced.py
++++ b/src/cleverly/estimators/reduced.py
+@@ -660,8 +660,15 @@ def fit_reduced(
+     columns: dict[str, list[FloatArray]] = {name: [] for name in names}
+     # ``(K, m)`` per role per arm, assembled into one ``ReducedSet`` per fold at the end.
+     companion_columns: dict[str, list[FloatArray]] = {name: [] for name in names}
+-    # ``(K, n)`` per role per arm: fold ``k``'s model at every row of slab ``k``.
+-    slab_columns: dict[str, list[FloatArray]] = {name: [] for name in names}
++    # ``(n, arms)`` per role per fold: fold ``k``'s model at every row of slab ``k``.
++    slab_out: dict[str, list[FloatArray]] = (
++        {}
++        if inner is None
++        else {
++            name: [np.empty((data.n, len(arms)), dtype=float) for _ in range(inner.n_folds)]
++            for name in names
++        }
++    )
+ 
+     for arm in arms:
+         indicator = (np.asarray(data.treatment, dtype=float) == float(arm)).astype(float)
+@@ -672,6 +679,7 @@ def fit_reduced(
+             indicator=indicator,
+             g_bounds=g_bounds,
+             reduction=reduction,
++            families=names,
+         )
+         training = (
+             None
+@@ -686,6 +694,7 @@ def fit_reduced(
+                     reduction=reduction,
+                     inner=inner,
+                     fold=fold,
++                    families=names,
+                 )
+                 for fold in range(inner.n_folds)
+             ]
+@@ -765,7 +774,10 @@ def fit_reduced(
+                 if companion is not None:
+                     companion_columns[name].append(at_companion[:, :m])
+                 if training is not None:
+-                    slab_columns[name].append(at_companion[:, m:])
++                    column = arms.index(arm)
++                    for fold, target_array in enumerate(slab_out[name]):
++                        target_array[:, column] = at_companion[fold, m:]
++            del at_companion
+ 
+     at_folds: tuple[ReducedSet, ...] = ()
+     if companion is not None:
+@@ -797,10 +809,7 @@ def fit_reduced(
+     if inner is not None:
+         slabs: list[ReducedSet] = []
+         for fold in range(inner.n_folds):
+-            fresh_slab = {
+-                name: np.column_stack([column[fold] for column in slab_columns[name]])
+-                for name in names
+-            }
++            fresh_slab = {name: slab_out[name][fold] for name in names}
+             if partial:
+                 slabs.append(_replace_families(inner.reduced[fold], fresh_slab))
+             else:
+@@ -849,6 +858,7 @@ def _roles(
+     reduction: str,
+     inner: InnerDesigns | None = None,
+     fold: int = 0,
++    families: Sequence[str] | None = None,
+ ) -> dict[str, tuple[FloatArray, FloatArray]]:
+     r"""The ``(design, target)`` of each reduced regression, off one pair of primary arrays.
+ 
+@@ -867,13 +877,14 @@ def _roles(
+     else:
+         mechanism_fit, regression_fit = inner.propensity[fold], inner.outcome[fold]
+     designs = reduced_designs(mechanism_fit, regression_fit, arm, reduction=reduction)
+-    regression = regression_fit.arms[arm]
+-    truncated = mechanism_fit.bounded(g_bounds)[:, mechanism_fit.column_for(arm)]
+-    roles = {
+-        "qr": (designs["qr"], scaled - regression),
+-        "gr1": (designs["gr1"], indicator),
+-    }
+-    if reduction == "univariate":
++    wanted = set(designs if families is None else families)
++    roles = {}
++    if "qr" in wanted:
++        roles["qr"] = (designs["qr"], scaled - regression_fit.arms[arm])
++    if "gr1" in wanted:
++        roles["gr1"] = (designs["gr1"], indicator)
++    if reduction == "univariate" and "gr2" in wanted:
++        truncated = mechanism_fit.bounded(g_bounds)[:, mechanism_fit.column_for(arm)]
+         roles["gr2"] = (designs["gr2"], (indicator - truncated) / truncated)
+     return roles
+ 
+@@ -1289,16 +1300,14 @@ def _slab_column(
+ 
+     jobs = [(index, train, test) for index, (train, test) in enumerate(folds)]
+     out = np.empty(n, dtype=float)
+-    slabs: dict[int, FloatArray] = {}
++    slab = None if companion is None else np.empty((folds.n_folds, companion[0].shape[0]))
+     for index, test, values, elsewhere, fitted in map_parallel(run_fold, jobs, n_jobs=n_jobs):
+         out[test] = values
+-        if elsewhere is not None:
+-            slabs[index] = elsewhere
++        if slab is not None:
++            slab[index] = elsewhere
+         if fitted is not None:
+             diagnostics.append(fitted)
+-    if companion is None:
+-        return out, None
+-    return out, np.stack([slabs[index] for index in range(folds.n_folds)])
++    return out, slab
+ 
+ 
+ def _as_reduced_design(values: FloatArray) -> FloatArray:
+diff --git a/src/cleverly/estimators/targeting.py b/src/cleverly/estimators/targeting.py
+index 9eedfc0..618adc5 100644
+--- a/src/cleverly/estimators/targeting.py
++++ b/src/cleverly/estimators/targeting.py
+@@ -1492,6 +1492,7 @@ class _Companion:
+     #: ``True`` for the foldwise slabs, whose rows are the fitting rows: their blocks are the
+     #: fit's own strata rather than a companion's.
+     fitting_rows: bool = False
++    mechanism_moved: bool = False
+ 
+     @classmethod
+     def of(
+@@ -1657,6 +1658,7 @@ class _Companion:
+ 
+     def take_mechanism(self, carried: Sequence[FloatArray]) -> None:
+         self.mechanism = tuple(carried)
++        self.mechanism_moved = True
+ 
+     def take_partial(self, sets: Sequence[ReducedSet], names: Sequence[str]) -> None:
+         """Replace only ``names`` of each fold's set -- the paper order's two-vintage refit."""
+@@ -2146,9 +2148,7 @@ def solve_with_reduction(
+                 )
+                 targeted_g = mechanism.propensity
+                 take_mechanism(mechanism.carried)
+-                current = _retargeted_mechanism(
+-                    nuisance, targeted_g, arms, None if slabs is None else slabs.mechanism
+-                )
++                current = _retargeted_mechanism(nuisance, targeted_g, arms)
+         else:
+             if "Q" in guard:
+                 mechanism = _solve_reduced_mechanism(
+@@ -2168,9 +2168,7 @@ def solve_with_reduction(
+                 # of the fit, which is the load-bearing half of the centring identity.
+                 targeted_g = mechanism.propensity
+                 take_mechanism(mechanism.carried)
+-                current = _retargeted_mechanism(
+-                    nuisance, targeted_g, arms, None if slabs is None else slabs.mechanism
+-                )
++                current = _retargeted_mechanism(nuisance, targeted_g, arms)
+ 
+             if "g" in guard:
+                 mechanism_families: tuple[ReducedFamily, ...] = (
+@@ -3485,10 +3483,16 @@ def _reduction_inputs(
+         updated = replace(updated, companion=companion.record())
+     if slabs is None or nuisance.inner is None:
+         return updated
+-    return replace(
+-        updated,
+-        inner=replace(nuisance.inner, outcome=tuple(slabs.outcome), reduced=tuple(slabs.reduced)),
+-    )
++    inner = replace(nuisance.inner, outcome=tuple(slabs.outcome), reduced=tuple(slabs.reduced))
++    if slabs.mechanism_moved:
++        simplex = nuisance.propensity.simplex
++        inner = replace(
++            inner,
++            propensity=tuple(
++                _propensity_from(each, slabs.arms, simplex=simplex) for each in slabs.mechanism
++            ),
++        )
++    return replace(updated, inner=inner)
+ 
+ 
+ def _column_block(
+diff --git a/src/cleverly/fluctuation/iterative.py b/src/cleverly/fluctuation/iterative.py
+index 6c4fbc8..d17a7db 100644
+--- a/src/cleverly/fluctuation/iterative.py
++++ b/src/cleverly/fluctuation/iterative.py
+@@ -675,7 +675,7 @@ def solve_fluctuation(
+     # evaluation companion cannot pick up a covariate from a later iterate than the one
+     # its own state was built at.
+     carry_fits, carry_submodels = split_carry(carry, fit_submodel)
+-    carried = tuple(fit.shrunk(alpha) for fit in carry_fits)
++    carried = [_shrunk_once(fit, alpha) for fit in carry_fits]
+     epsilon = np.zeros(fit_submodel.dim)
+     scale = score_scale(scoring_submodel.observed, w, mask)
+     # trace[0] is the score at epsilon = 0, so the same entry means the same thing
+@@ -695,10 +695,8 @@ def solve_fluctuation(
+         )
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+-        carried = tuple(
+-            apply_logistic(fit, own, step, alpha)
+-            for fit, own in zip(carried, carry_submodels, strict=True)
+-        )
++        for index, own in enumerate(carry_submodels):
++            carried[index] = apply_logistic(carried[index], own, step, alpha)
+         score = score_columns(y, current.observed, scoring_submodel.observed, w, mask)
+         trace.append(relative_score(score, scale))
+         if trace[-1] <= tol or (step_converged and np.max(np.abs(step)) <= tol):
+@@ -724,7 +722,7 @@ def solve_fluctuation(
+     return Fluctuation(
+         epsilon=epsilon,
+         targeted=current,
+-        carried=carried,
++        carried=tuple(carried),
+         score=score,
+         converged=converged,
+         n_iter=iterations,
+@@ -824,7 +822,7 @@ def _solve_fluctuation_ruled(
+ 
+     current = initial.shrunk(alpha)
+     carry_fits, carry_submodels = split_carry(carry, fit_submodel)
+-    carried = tuple(fit.shrunk(alpha) for fit in carry_fits)
++    carried = [_shrunk_once(fit, alpha) for fit in carry_fits]
+     epsilon = np.zeros(fit_submodel.dim)
+     scale = score_scale(submodel.observed, w, mask)
+     score_before = score_columns(y, current.observed, submodel.observed, w, mask)
+@@ -848,10 +846,8 @@ def _solve_fluctuation_ruled(
+         )
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+-        carried = tuple(
+-            apply_logistic(fit, own, step, alpha)
+-            for fit, own in zip(carried, carry_submodels, strict=True)
+-        )
++        for index, own in enumerate(carry_submodels):
++            carried[index] = apply_logistic(carried[index], own, step, alpha)
+         score = score_columns(y, current.observed, submodel.observed, w, mask)
+         trace.append(relative_score(score, scale))
+         if stop is not None and declared:
+@@ -902,7 +898,7 @@ def _solve_fluctuation_ruled(
+     return Fluctuation(
+         epsilon=epsilon,
+         targeted=current,
+-        carried=carried,
++        carried=tuple(carried),
+         score=score,
+         converged=converged,
+         n_iter=iterations,
+@@ -1163,7 +1159,7 @@ def _solve_fluctuation_bounded(
+ 
+     current = initial.shrunk(alpha)
+     carry_fits, carry_submodels = split_carry(carry, fit_submodel)
+-    carried = tuple(fit.shrunk(alpha) for fit in carry_fits)
++    carried = [_shrunk_once(fit, alpha) for fit in carry_fits]
+     epsilon = np.zeros(fit_submodel.dim)
+     scale = score_scale(submodel.observed, w, mask)
+     score_before = score_columns(y, current.observed, submodel.observed, w, mask)
+@@ -1192,10 +1188,8 @@ def _solve_fluctuation_bounded(
+         iterations += 1
+         epsilon = epsilon + step
+         current = apply_logistic(current, fit_submodel, step, alpha)
+-        carried = tuple(
+-            apply_logistic(fit, own, step, alpha)
+-            for fit, own in zip(carried, carry_submodels, strict=True)
+-        )
++        for index, own in enumerate(carry_submodels):
++            carried[index] = apply_logistic(carried[index], own, step, alpha)
+         score = score_columns(y, current.observed, submodel.observed, w, mask)
+         trace.append(relative_score(score, scale))
+         if stop is not None and declared:
+@@ -1251,7 +1245,7 @@ def _solve_fluctuation_bounded(
+     return Fluctuation(
+         epsilon=epsilon,
+         targeted=current,
+-        carried=carried,
++        carried=tuple(carried),
+         score=score,
+         converged=converged,
+         n_iter=iterations,
+@@ -1346,6 +1340,15 @@ def split_carry(
+     return tuple(fits), tuple(submodels)
+ 
+ 
++def _shrunk_once(fit: InitialFit, alpha: float) -> InitialFit:
++    lower, upper = 1.0 - alpha, alpha
++    def inside(values):
++        return values.dtype == np.float64 and bool(np.all((values >= lower) & (values <= upper)))
++    if inside(fit.observed) and all(inside(v) for v in fit.arms.values()):
++        return fit
++    return fit.shrunk(alpha)
++
++
+ def apply_logistic(
+     fit: InitialFit, submodel: Submodel, epsilon: FloatArray, alpha: float
+ ) -> InitialFit:
+@@ -1505,7 +1508,7 @@ def _solve_linear(
+     return Fluctuation(
+         epsilon=epsilon,
+         targeted=targeted,
+-        carried=carried,
++        carried=tuple(carried),
+         score=score,
+         converged=converged,
+         n_iter=1,

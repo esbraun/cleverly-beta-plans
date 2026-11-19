@@ -1,0 +1,16 @@
+{"case": "long_tmle", "n": 2000, "operation_s": 0.09858990299997572, "peak_rss_resource_mib": 269.34765625, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 3, "threads": 1, "pseudo_learner": "sklearn LinearRegression", "times": 2, "regimens": 2, "simultaneous": false}, "estimate_names": ["ey_regimen[always]", "ey_regimen[never]", "ate_regimen[never vs always]"]}
+{"case": "long_tmle", "n": 100000, "operation_s": 2.217629149000004, "peak_rss_resource_mib": 344.8203125, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 3, "threads": 1, "pseudo_learner": "sklearn LinearRegression", "times": 2, "regimens": 2, "simultaneous": false}, "estimate_names": ["ey_regimen[always]", "ey_regimen[never]", "ate_regimen[never vs always]"]}
+MEM long_tmle n=100000 fit_peak=55.8MiB retained_at_fit_end=51.1MiB retained_result_only=46.5MiB
+      31.0 MiB R.repeats.[].fits
+       9.2 MiB R.repeats.[].mechanism
+       3.1 MiB R.repeats.[].replay_recipe
+       1.5 MiB R.data.baseline
+       1.5 MiB R.data.treatment
+       0.8 MiB R.estimates.ey_regimen[always].influence_curve
+       0.8 MiB R.estimates.ey_regimen[never].influence_curve
+       0.8 MiB R.estimates.ate_regimen[never vs.influence_curve
+       0.8 MiB R.data.outcome
+       0.8 MiB R.data.time_varying.[]
+       0.8 MiB R.data.weights
+       0.8 MiB R.repeats.[].folds
+       0.2 MiB R.data.uncensored

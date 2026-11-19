@@ -1,0 +1,80 @@
+elapsed 31.459178078000008
+         938577 function calls (935488 primitive calls) in 31.447 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1565 to 35 due to restriction <35>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   31.459   31.459 /tmp/claude-0/j3/prof.py:20(<lambda>)
+        1    0.000    0.000   31.459   31.459 /home/user/cleverly-tmle/src/cleverly/_warnings.py:348(wrapper)
+        1    0.000    0.000   31.459   31.459 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:5720(fit)
+        1    0.000    0.000   30.898   30.898 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:7180(_fit_draw)
+        1    0.000    0.000   30.868   30.868 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:1829(_hazard_block)
+        1    0.051    0.051   29.621   29.621 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:1365(run_drift)
+       12    0.008    0.001   29.246    2.437 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:1004(target_drift)
+       12    0.276    0.023   19.031    1.586 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:477(fit_coefficients)
+      670    0.008    0.000   18.196    0.027 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:368(fit)
+      460    2.016    0.004   18.185    0.040 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:143(smooth)
+     8526   10.796    0.001   11.480    0.001 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:110(_loo_error)
+       49    2.347    0.048    6.050    0.123 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:681(fluctuate_once)
+      252    0.060    0.000    4.069    0.016 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:435(d)
+       61    1.471    0.024    3.647    0.060 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:573(clever_covariates)
+      139    0.816    0.006    3.537    0.025 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:618(_logistic_epsilon)
+       70    0.023    0.000    3.108    0.044 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:425(v)
+      112    0.039    0.000    3.046    0.027 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:420(u)
+      140    0.034    0.000    2.901    0.021 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:430(b)
+      508    2.535    0.005    2.572    0.005 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:647(loglik)
+      406    0.004    0.000    2.182    0.005 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:1550(interp)
+      406    2.177    0.005    2.177    0.005 {built-in method numpy._core._multiarray_umath.interp}
+       42    0.063    0.002    1.791    0.043 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:402(e_l)
+     8932    0.137    0.000    1.425    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:105(_convolve)
+    33767    1.357    0.000    1.357    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       42    0.035    0.001    1.275    0.030 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:394(e_r)
+       12    0.000    0.000    1.149    0.096 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:415(q)
+       12    0.004    0.000    1.147    0.096 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:408(e_a)
+    17864    0.062    0.000    1.120    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:801(convolve)
+       12    0.000    0.000    1.060    0.088 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1008(cross_fit_predictions)
+       12    0.044    0.004    1.060    0.088 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1103(cross_fit_companion)
+    17864    1.028    0.000    1.028    0.000 {built-in method numpy._core._multiarray_umath.correlate}
+       12    0.000    0.000    0.983    0.082 /home/user/cleverly-tmle/src/cleverly/utils/parallel.py:32(map_parallel)
+       36    0.000    0.000    0.982    0.027 /home/user/cleverly-tmle/src/cleverly/_warnings.py:189(run_recorded)
+       36    0.016    0.000    0.981    0.027 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1263(run_fold)
+      981    0.005    0.000    0.857    0.001 {method 'sum' of 'numpy.ndarray' objects}
+
+
+
+         938577 function calls (935488 primitive calls) in 31.447 seconds
+
+   Ordered by: internal time
+   List reduced from 1565 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     8526   10.796    0.001   11.480    0.001 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:110(_loo_error)
+      508    2.535    0.005    2.572    0.005 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:647(loglik)
+       49    2.347    0.048    6.050    0.123 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:681(fluctuate_once)
+      406    2.177    0.005    2.177    0.005 {built-in method numpy._core._multiarray_umath.interp}
+      460    2.016    0.004   18.185    0.040 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:143(smooth)
+       61    1.471    0.024    3.647    0.060 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:573(clever_covariates)
+    33767    1.357    0.000    1.357    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    17864    1.028    0.000    1.028    0.000 {built-in method numpy._core._multiarray_umath.correlate}
+      139    0.816    0.006    3.537    0.025 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:618(_logistic_epsilon)
+      547    0.657    0.001    0.734    0.001 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:292(_ratio)
+      177    0.403    0.002    0.403    0.002 {method 'cumprod' of 'numpy.ndarray' objects}
+       12    0.276    0.023   19.031    1.586 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:477(fit_coefficients)
+       18    0.244    0.014    0.268    0.015 /home/user/cleverly-tmle/src/cleverly/inference/sparse.py:268(influence_row)
+     1624    0.240    0.000    0.240    0.000 {method 'at' of 'numpy.ufunc' objects}
+    10843    0.211    0.000    0.211    0.000 {built-in method numpy.zeros}
+     8932    0.183    0.000    0.239    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:99(_kernel)
+      532    0.168    0.000    0.208    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:458(_forward)
+       85    0.167    0.002    0.408    0.005 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:275(survival)
+       85    0.165    0.002    0.395    0.005 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:281(retention)
+     9450    0.164    0.000    0.177    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:378(stack)
+      205    0.158    0.001    0.158    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+      406    0.148    0.000    0.475    0.001 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:80(_bin)
+      872    0.145    0.000    0.150    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:170(ones)
+       12    0.140    0.012    0.332    0.028 /home/user/cleverly-tmle/src/cleverly/longitudinal/drift.py:783(corrected_curve)
+     8932    0.137    0.000    1.425    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/_kernel.py:105(_convolve)
+
+
+
+maxrss MiB 714.19140625 before 275.73046875

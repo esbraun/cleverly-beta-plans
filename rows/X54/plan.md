@@ -1,7 +1,7 @@
 # X54 plan: few-cluster intervals for TMLE and LTMLE (parts (a), (b), (c), (e), (h), (i))
 
-Rev 3, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
-`plan-review-2.md`; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
+Rev 3.6, 2026-11-14 (remediates plan reviews 1 and 2, `rows/X54/plan-review.md` and
+`plan-review-2.md`, plus the PR B and PR C pilot decisions, the S-i redesign after its declared run, the S-e design review `design-review-c.md` with its confirmation, and the S-a/S-b design review `design-review-d.md`; the changes are listed in section 9). Code read at cleverly-tmle `709e2207` (branch `claude/project-thread-49byk0`,
 equal to `origin/main`). Every `file:line` below is at that commit. Probe scripts, their outputs
 and the sizing script are in `rows/X54/diag/` (section 2.7 gives the commands). Rev 2's sizing
 numbers come from `diag/sizing.py`'s rev 2 functions, output in `diag/sizing-output-rev2.txt`;
@@ -33,7 +33,7 @@ jackknife arms in two mechanism configurations, which run on the local 16-core q
 | `docs/technical-reference/inference.md` | "Few clusters", 417-521 | the shipped floors, the $t_{J-2}$ and $t_{J-V}$ rules, the bootstrap and band behaviour | read here |
 | `docs/technical-reference/longitudinal-tmle.md` | "A node with no event", 1037-1083; "Clusters", 2155-2236 | the constant-node rule and status; the clustered LTMLE contract and its few-cluster limits | read here |
 | Fix-4 plan, rev 2 | `git show 979f23b:rows/Fix-4/plan.md`, sections 2.3 and 5 | the two-clause IID control, the regeneration practice, the budgets of the existing few-cluster studies | read here |
-| Fix-3 plan | `rows/Fix-3/plan.md`, section 5.1 ("Rule of a gated coverage cell", lines 613-623) and finding B-1 (line 49) | the precedent of counting withheld and failed fits as misses in the lower coverage leg | read here |
+| Fix-3 plan | `git show 6019021:rows/Fix-3/plan.md`, section 5.1 ("Rule of a gated coverage cell", lines 613-623) and finding B-1 (line 49) | the precedent of counting withheld and failed fits as misses in the lower coverage leg | read here |
 | Wang, Park, Small and Li (2024), "Model-robust and efficient covariate adjustment for cluster-randomized experiments", *JASA* 119(548):2959-2971, doi:10.1080/01621459.2023.2289693 | accepted manuscript PMC11795269: Section 4.2, Remark 3; Section 5.2 (simulation results) | Remark 3: machine learning "when the number of clusters is sufficiently large, e.g., m = 100"; "With a small number of clusters, e.g., m = 20, we caution against using complex working nuisance models, and instead recommend parsimonious parametric nuisance models to avoid over-fitting and ensure numerical stability". It cites cross-fitting's finite-sample bias at small samples (Hines et al., 2022, not read here). Section 5.2: "when m = 30, methods with covariate adjustment tend to underestimate the true standard error, causing 0-5% undercoverage" | read first-hand from the PMC accepted manuscript in the rev 1 session; the quoted passages are also recorded in `sources.md` section 4. The published version was not read; the locators are the accepted manuscript's. Rev 2 drops a Section 5.1 learner-library claim that `sources.md` does not record (review m9) |
 | Fang, Wang, Hu and Li, arXiv:2510.08438v1 | Section 3.3 (pp. 10-11); Section 4.1; Web Appendix D, Table 16; Discussion (pp. 19-20) | the cluster jackknife: drop cluster $g$, refit the censoring and outcome Cox models, recompute; covariance $((M-1)/M)\sum_g(\hat\theta^{-g}-\bar\theta)(\hat\theta^{-g}-\bar\theta)^\top$; $t(M-2)$ intervals. Applied to a single-stage AIPWCC survival estimator, not a TMLE. No cross-fitting and no machine-learning nuisances (future work, Discussion). **No consistency or coverage result**. Simulations at $M = 50$ and 26, 1,000 replications, coverage about 0.89 to 0.97. No comparison of $t(M-2)$ with any other reference | through `rows/X54/sources.md` (first-hand read by the local research thread, arXiv v1; the journal version was not read). This plan cites only what that file records |
 | Wang, Park, Small and Li (2024), arXiv:2210.07324v3 and the accepted manuscript, Section 5 | as recorded in `rows/X54/sources.md` section 4 | the variance multiplied by $m/(m-5)$ (MacKinnon and White 1985, not read), with 5 the number of adjusted covariates, and a $t$ with $m-5$ degrees of freedom. It "improved the coverage probability ... by 1 - 3% for m = 30 and less than 1% for m = 100" (arXiv v3, p. 22). With machine learning at small $m$: "less accurate standard error estimators" from "several outlier point estimates and variance estimates", without undercoverage | through `rows/X54/sources.md` |
@@ -146,7 +146,9 @@ remains under plugin_std_error and plugin_interval.
 `{kind}` and `{why}` come from a fixed table: SDR reads a doubly robust transform of every later
 node; IPSI adds a mechanism term at each tilt node; IPW and g-formula fit no targeted node
 regression; MSM pools the regimes' nodes into one projection; repeated draws take a median over
-draws whose constant nodes differ. Code `inference_gap`, reopened by `F31`. The F31 section
+draws whose constant nodes differ. Rev 3.1 adds the kinds PR B found outside 2.5's setting:
+`variance="policy_weighted"`, drift-corrected, collaborative, separable-effects, learned-rule,
+fold-average, isotonic-projection and continuous-outcome fits (3.2, decision table). Code `inference_gap`, reopened by `F31`. The F31 section
 records these kinds as kept claims (section 6).
 
 **R3. A boundary-node interval when the estimate sits on its bound.** Unchanged. A risk of 0 or
@@ -264,7 +266,7 @@ fair claim in itself, but the shown event depends on the data: a law with near-d
 would show intervals only on its easier draws. The gated leg therefore reads coverage over all
 $R$ requested draws, with every withheld or lost fit as a miss. That bounds
 $P(\text{shown and cover})$, which can only understate the procedure. This is Fix-3's lower leg
-(`rows/Fix-3/plan.md:613-617`; `tests/studies/small_sample_wald_properties.py:16-21`). The
+(`git show 6019021:rows/Fix-3/plan.md:613-617`; `tests/studies/small_sample_wald_properties.py:16-21`). The
 shown-only coverage and the withheld and lost shares by cause are published beside it, so the
 reader can see both the conditional claim and its price. No draw is dropped or redrawn, and the
 failure accounting's lost-replicate fill reads a lost fit as a miss.
@@ -329,6 +331,45 @@ the $t$ reference claims. The SE ratio and $c_k$ are reported. The two are the s
 large $k$, where the SE ratio is the square root of the variance ratio. This is a stricter
 instrument than the SE ratio at small $k$, not a looser margin: its band is the same band on the
 variance scale.
+
+**Rev 3.2: what the PR C pilot showed, and what follows** (worktree of PR C,
+`tests/studies/few_cluster_fold_variance*.py`, `tests/canonical/few_cluster_fold_variance/pilot.csv.gz`;
+probe and sizing in `diag/sizing-output-rev32.txt` and `diag/se-iid-median-power.txt`).
+
+1. *The limit is the training complement, not the validation fold.* At 2 clusters per
+   validation fold the $V = 5$ cells (8 training clusters) read variance ratios of 1.15 and 1.04
+   and the $V = 2$ cells (2 training clusters) 7.63 and 17.4. The fold-centring argument above
+   concerns the validation fold and holds at $J_v = 2$; what breaks is the nuisance fitted on the
+   training complement of $J - J_v$ clusters. The floor S-e can set is therefore a floor on
+   training clusters, $\min_v (J - J_v)$, which is $J(V-1)/V$ at equal folds. The design's
+   training counts are 2, 4, 6 ($V = 2$) and 8, 16, 24 ($V = 5$).
+2. *The excesses with an estimated propensity are outlier variance estimates.* A propensity
+   fitted on 2 to 6 training clusters (20 to 180 rows, unpenalized, bounded at 0.01) occasionally
+   nears separation, the clever covariate reaches 100, and that draw's SE explodes: the largest SE
+   in SD units is 107 (`cluster_covariate`, (2,4)), 26 (`equal10`, (2,4)) and 9.5 at 4 training
+   clusters. The mean of $\hat\sigma^2$ is carried by those draws: dropping the top 5% of
+   $\hat\sigma^2$ gives 0.91 to 1.18 where the mean gives 1.3 to 17, and coverage stays 0.92 to
+   0.96. This is the failure Wang et al. report for small $m$ ("several outlier point estimates
+   and variance estimates", `sources.md` section 4), here driven by the training complement.
+3. *The excesses with the true propensity are within pilot noise.* `equal10` at $V = 2$ reads
+   1.17, 1.06 and 1.12 and `cluster_covariate` (5,20) reads 1.10 with the true propensity. At 400
+   draws the ratio's relative SE is about 0.07 to 0.09 (the variance of $\hat\psi$ alone
+   contributes $\sqrt{2/400}$), so these are 1.4 to 1.9 SE from 1, their 5%-trimmed values are 0.99
+   to 1.07, and the largest SE is at most 2.7 SD. No mechanism in the construction pushes the
+   ratio above 1: given the training folds, $E[s_v^2]$ is the conditional variance of the totals,
+   and the variance of $\hat\psi$ adds the variance of the conditional mean, so if anything the
+   ratio's target is at most 1. The law needs no change, and the declared run (R = 8,000)
+   resolves 0.03 instead of 0.08.
+4. *What the variance ratio of means can and cannot gate.* Its lower side detects an
+   underestimated variance, which is the failure that costs coverage, and a heavy upper tail
+   only raises it. Its upper side measures the mass of outlier SEs, not calibration: a ratio of 7
+   came with coverage 0.952. Gating the upper side would make a conservative tail a defect
+   suspect with no defect to fix (`guide/studies.md`, "Red cells": a red row is finite-sample
+   only when its SE ratio's interval contains 1), so rev 3.2 gates the variance ratio's
+   **lower** end only, gates the **two-sided** coverage band, whose upper leg (0.98) still
+   catches a variance that is too large on typical draws, and **reports** the upper side, the
+   trimmed ratio and the largest SE as the tail limit. This is decided from the mechanism in item
+   2, before the declaration.
 
 ### 2.5 Part (i): the node-variance supplement
 
@@ -408,8 +449,30 @@ delta-method slope as the curve variance. The $t$ reference of the curve stays.
    is 1 and the causes vary. Rev 2 measures the zero case only (S-i); item 5's argument and a
    unit witness on such a contrast (4.2) carry the mirror case.
 
+7. *The hazard path (rev 3.1).* On a hazard fit the coefficient of a residual of node $t$'s cell
+   in the curve of a risk is the hazard clever weight at $t$ times a survival factor in
+   $[-1, 1]$, so $|C_{t,i}| \le$ `hazard_clever` at $t$ (`boundary_coefficient`, `sequential.py:4010-4022` on
+   the PR B branch). Using the clever weight as $C$ makes each loading an upper bound, so the Minkowski
+   bound of item 2 still holds, and items 4 and 5 hold unchanged: the interval differs from the
+   ordinary one only on the flagged event, and at a true hazard of exactly 0 it adds a
+   non-negative variance to a correct point. **Decision: part (i) ships on the hazard path**,
+   under the same status as the iterated-mean path, on that argument plus a unit witness of the
+   bound (4.2) and law B's cells (5.5). The evidence is weaker than on the iterated-mean path and
+   is stated so: the hazard path fits a held baseline treatment, under which a node flagged often
+   carries at most a few percent of the curve variance (5.5, law B), so no cell can attribute a
+   coverage change to the supplement there; law B shows only that the supplement does not lose
+   coverage on firing draws, and its width cost. Refusing instead would withhold an interval whose
+   validity follows from the same two arguments and a bound that only widens it, which is the
+   worse choice on merits. If law B's firing floor or zero cell is red, the hazard path takes
+   the R2 refusal with the text "a hazard fit, whose node coefficient is bounded rather than
+   computed, and whose registered cells (boundary-node-ltmle, law B) {what failed}" and the
+   iterated-mean path ships alone (5.8).
+
 **What it does not claim.** In finite samples at an interior law where the flagged event is
-common, nothing above guarantees coverage. That is what S-i measures. A common $\hat h_U$ for
+common, nothing above guarantees coverage. That is what S-i measures, on the draws where the
+supplement acts. It also does not claim anything about the draws where no node is flagged: at a
+law where a node is flagged often, those draws hold one or two events at that node, and the
+shipped interval there is in the rare-event regime of R4 (5.5). A common $\hat h_U$ for
 every row ignores heterogeneity in $h(H_t)$. The fixed-law argument does not need it, and the
 study measures its finite-sample effect. The rare-event local regime stays with F31 (R4).
 
@@ -597,13 +660,32 @@ library timing (one fit each, J = 20, `equal10`): stacked `TMLE` 19.1 s, in-samp
   sentence, and `plain_reason`, `assessment_note` and `reopened_by="F31"` change from "X54
   reopens this" to the reach statement. If S-i fails, PR B changes none of this; see 5.8.
 
+**Rev 3.1: decisions on PR B's deviations from this section** (branch `claude/x54-part-b`,
+head `69a1fec`):
+
+| deviation | decision | reason |
+| --- | --- | --- |
+| hazard path: $C$ is `hazard_clever`, an upper bound on the coefficient | **accept** | 2.5(7): a bound only widens each loading, so items 2, 4 and 5 hold. Add the unit witness of 4.2 (exact coefficient by finite differences on a fixture, $|C_{\text{exact}}| \le$ bound, nonzero) |
+| `variance="policy_weighted"` with a flagged node is out of reach (`constant_node_plugin`, R2) rather than "add to both, report the larger" | **accept** | The policy rule reports a maximum of two variances whose guarantee is stated for curve variances; adding a bound that is not a covariance to both terms needs its own argument, and withholding with a named reason is the honest default (CLAUDE.md: refuse well-posed compositions that are unsupported). F31 keeps it |
+| `drift`, `collaborative`, `separable`, `learned_rule`, `fold_average`, `isotonic`, `continuous` out of reach | **accept** each, with its R2 `{why}` as in `BOUNDARY_NODE_OUT_OF_REACH` (`_inference_status.py:807-861` on the branch) | Each fails 2.5's setting: drift subtracts residual-regression terms; collaborative selects the mechanism along the fit; separable weights each cause's residual by a different covariate; learned-rule and fold-average curves are not one node residual times one covariate; isotonic pools horizons whose loadings the projection does not carry; a continuous outcome has no binomial bound. None was measured, and the plan's reach (1.1(2)) names none of them. 1.2 R2's table gains these rows |
+| `score_check` scales its tolerance by the supplemented SE | **reject** | `score_check` audits whether the targeting solved $P_n \hat D^* = 0$ on the scale of the estimate's own sampling variability (`validation/score.py`, module docstring). The supplement is a bound for a term that the score equation does not contain, so it must not loosen the audit: a flagged node would otherwise widen the tolerance by the ratio of 1.5 to 4 the pilot measured. Keep the curve SE (`plugin_std_error` as the curve's, without the node term); add a test that a supplemented fit's threshold equals the unsupplemented fit's |
+| `covariance()` and the simultaneous band refuse supplemented estimates | **accept** | The band exclusion is this section's own rule. The node term is a per-gradient bound, not a quadratic form (2.5), so no covariance matrix exists to return; refusing with the reason ("{names} add a boundary-node variance bound, which has no covariance between estimates") is correct |
+
 ### 3.3 PR C: part (e)
 
 No estimator change before the run. Study modules only (3.6). The declared consequences of 5.8
-name the code each outcome needs. The only non-trivial one is a per-fold floor:
-`ClusterReference` (`influence.py:583-667`) would stamp `"few_cluster_plugin"` on a fold-evaluated
-estimate whose smallest validation fold holds fewer than `MINIMUM_FOLD_CLUSTERS` (new constant)
-positive-mass clusters, through `cluster_inference_status` gaining a `fold_minimum` argument.
+name the code each outcome needs. The only non-trivial one is a training-cluster floor (rev 3.2,
+2.4 item 1): `ClusterReference` (`influence.py:583-667`) stamps `"few_cluster_plugin"` on a
+fold-evaluated estimate whose smallest training complement holds fewer than
+`MINIMUM_FOLD_TRAINING_CLUSTERS[mechanism]` (new mapping, keyed `"estimated"` and `"known"`)
+positive-mass clusters, through `cluster_inference_status` gaining a `training_minimum` argument.
+The status reason names the smallest training complement and the floor. Rev 2's per-validation-fold
+`MINIMUM_FOLD_CLUSTERS` is dropped: the pilot shows a validation fold of 2 clusters is fine when
+the training complement is large (2.4). If the fold-evaluated preflight refuses a training
+complement that lacks an **outcome class** (the PR C pilot lost 2.1% of `equal10` (2,4) draws to
+such refusals at `tmle.py:3837` and `:3869`), PR C routes that case through PR A's constant-target
+rule, as the stacked path does, with a test and its mutation; a complement that lacks an **arm**
+stays a refusal (a positivity failure, M1) and counts as lost.
 
 ### 3.4 PR D: parts (a) and (b)
 
@@ -692,6 +774,36 @@ positive-mass clusters, through `cluster_inference_status` gaining a `fold_minim
 - Study columns: each S-a and S-b row records `n_covariates` ($d$) and, for jackknife arms, the
   leave-one-out vector length and `failed_refits`, so (B) and every df variant are recomputed
   from the rows without a refit.
+
+**Rev 3.6 (design review D), also in PR D.**
+
+- **(C) is its own key (B1).** Each part (c) fit has a second property key, `<fit>__jackknife`,
+  whose only cell is (C)'s `few_cluster_candidate` row. The key refits the main fit only to
+  check that (C)'s point equals (A)'s; a raising main fit there leaves (C) to read its own fit
+  and never loses the key. Inside the key, `candidate_c` catches every exception of the
+  jackknife fit: a pre-fit `CapabilityError` or `DataError` reads `jackknife_refused`, any other
+  exception `jackknife_error` with its class and message, an estimate withheld before any refit
+  the main fit's trigger, and a withheld refit `jackknife_refit_plugin`. All are withheld misses
+  of (C) and cost (A) nothing. The package-GLM refit stays as columns on (A)'s row, behind a
+  catch-all that records `package_glm_raised` and the error text. `reference_df` is checked only
+  when an estimate supplies an interval, so a withheld LTMLE estimate keeps (A)'s row. Tests on
+  frames of a `"unit"` stream (a constant arm, an out-of-range LTMLE estimate, a failed refit),
+  with a mutation that re-raises (C)'s error and a test that a raising package-GLM refit keeps
+  the key.
+- **Withheld-refit state (m3).** `tmle_jackknife_refit_withheld` (four clusters, one refit with a
+  constant treated arm) is a sweep kind: the read rows, `refute` and the plug-in bound rows run,
+  `benchmark` is declined (one covariate, so no proper subset), and the truncation curve is
+  declined as on the other jackknife kinds. The plot matrix pins it: `influence()` refuses,
+  every other plot draws or refuses as on the clean jackknife fit.
+- **Refusal wording (m4).** `jackknife_learner_refusal`: "no published result shows that
+  leave-one-cluster-out refits of {what} linearize".
+- **Property differential subset (B4).** `tests/canonical/property_differential.py` lets a
+  property module declare its size: `DIFFERENTIAL_BUDGET` (a replicate cap) and
+  `differential_cells()` (`family/cell` names in whole groups of its rule).
+  `declared_subset` applies it to committed and synthetic rows alike, and the kind count and
+  cost estimate are sized from it. Both floor modules are `SYNTHETIC_MODULES` and
+  `UNCOMMITTED_MODULES` again, with their clause-binding rows. The edit is documented in
+  `method-benchmarking.md`, "The property differential".
 
 ### 3.5 PR E: part (h)
 
@@ -822,6 +934,14 @@ declared before any run (Q4). New shared pieces:
   node term equals $n^{-2}\sum_u(\ell_{t_1,u}+\ell_{t_2,u})^2$. **Mutation**: the per-node sum
   of squares is smaller and fails. On the same data unclustered, the per-node sum is the
   formula, and a version that adds cross-node terms there fails.
+- **Hazard-path coefficient bound (rev 3.1)**: on a hazard-fit fixture with a flagged node, the
+  exact coefficient of each residual of the node's cell (central finite differences of the risk
+  in that residual) satisfies $|C_{\text{exact}}| \le$ the `hazard_clever` loading, with at least
+  one row strictly inside and the loading nonzero. **Mutation**: a loading of half the clever
+  weight violates the bound and fails.
+- **`score_check` keeps the curve scale (rev 3.1)**: a supplemented fit's score threshold equals
+  the threshold the same fit has with the supplement removed. **Mutation**: scaling by the
+  supplemented SE fails.
 - **Range-logit scale**: the interval half-width on the logit scale equals the slope times
   $\sqrt{\hat\sigma^2_{IC}+\hat\sigma^2_{node}}$ times the $t$ quantile at the curve's df.
 - **Reach and refusals (pre-fit or post-fit pins)**: SDR, IPSI, an IPW baseline, a g-formula
@@ -981,7 +1101,7 @@ General rules for every study below:
   has no projection slack, and an estimated GLM, whose IC variance is conservative by the
   projection on the propensity scores when $\bar Q$ is misspecified (2.6, remark 1; the
   main-terms outcome is misspecified on both laws, because the cluster latent enters it). Each
-  of `tmle_in_sample`, `tmle_stacked`, `tmle_fold_evaluated` and `tmle_stacked_d5` therefore runs
+  of `tmle_in_sample`, `tmle_stacked` (including its d5 configurations, rev 3.6), `tmle_fold_evaluated` therefore runs
   as `..._known` (`treatment_probabilities=` the exact propensity column, the harder case) and
   `..._estimated` (a binomial main-terms `GLM`), on the same draws. A count passes for the family
   only when both pass. `drtmle_known` is declared-known by construction (2.1). `ltmle_in_sample`
@@ -1053,6 +1173,47 @@ General rules for every study below:
   **declared 250 CPU-h** with room for one family's R rising to 4,800 under M5 (local, about
   16 h wall at 16 cores). The smoke re-measures the jackknife cost per count before the queue item
   is filed; a measured cost more than 1.25 times this goes back to the row thread.
+- **Rev 3.6 (design review D).**
+  - *d5 (M2).* `tmle_stacked_d5_known` and `tmle_stacked_d5_estimated` are configurations of
+    `tmle_stacked` in the part (c) decision (5.7) and are outside the floor rule:
+    `CLUSTER_INTERVAL_FLOORS` has no d5 key, and a five-covariate stacked fit reads
+    `tmle_stacked`. Their (A) verdicts and floor reading are published as reported evidence
+    (`D5_REPORTED`). The docs state that the stacked floor was measured at two covariates and
+    quote the d5 reading. (B) undefined at 4 and 5 clusters counts as (B)'s misses. The d5 lost
+    share at 4 clusters (the treatment GLM's singular information matrix) is held under
+    `below floor (availability)` (5.8).
+  - *Failure bounds (B2).* The primary's `failure_bound` is 0.01, as every registered primary;
+    the property bound stays 0.05.
+  - *Red owner (B3).* `X54-cluster-floor`, a row of the roadmap's Red-cell owners table and a
+    paragraph, with five readings (5.8). `RED_OWNER` names it, and the design test asserts it
+    is in `owner_ids()`.
+  - *Differential subset (B4).* `DIFFERENTIAL_BUDGET = 200` on six groups:
+    `tmle_in_sample_known` `equal10` J4, `tmle_stacked_estimated` `unequal_informative` J10,
+    `tmle_fold_evaluated_known` `equal10` J10, `drtmle_known` `unequal_informative` J39,
+    `tmle_stacked_d5_estimated` `unequal_informative` J10 and `ltmle_in_sample`
+    `unequal_informative` J20. Every clause binds (none, `pair_collapse`, or a `mixed` kind).
+    The whole differential of the subject took 300 CPU-seconds on one core, so the four 90-minute
+    CI parts keep their margin. The review asked for every fit and law at 4, the anchor and 39;
+    that subset multiplies the cost by about 6 for no extra clause, so the declared subset is
+    one group per family and construction.
+  - *Pilot (M4).* `few_cluster_floor_pilot` writes, beside the declaration, `pilot.csv.gz`,
+    `pilot-failures.csv` (each lost key, its fit, law, J, replicate, key, exception class, call
+    and message), `pilot-summary.csv`, `pilot-cells.csv` (withheld share by trigger, lost share by
+    cause, both coverages, the SE ratio, the control's paired ratio, the package-GLM raised share,
+    (C)'s failed-refit share), `pilot-sizing.csv` (per floor family $\hat F_f$, the M5 R, the
+    plug-in figure with every control clause, the predictive figure, then each predicted red
+    with its reading), `pilot-candidates.csv` ((C)'s discordance with (A) and
+    `admissibility_probability`; below 0.95 a predicted shortfall) and `pilot-timing.csv`
+    (CPU-seconds per key by fit and J for the main fit, (C) and the package GLM, projected to the
+    declared R against 1.25 times the declared budget). The declaration copies R per family,
+    `PILOT_PREDICTED_REDS`, `PILOT_SHORTFALLS` and `JACKKNIFE_SHORTFALLS` into the study module,
+    and the design test reads the committed tables and checks them.
+  - *Budget (m8).* Declared **60 CPU-h**, down from 250. The 250 assumed 0.15 s per jackknife
+    refit; measured on 3 serial draws of every cell, a refit costs 0.005 to 0.02 s and the
+    property phase at R = 4,000 is 33.6 CPU-h (jackknife arms 10.9, DR-TMLE about 20), about 45
+    at R = 6,000. After B1 two-draw smokes of every key, timed per key, project 33 to 35 CPU-h. The
+    pilot (about 4.5 CPU-h) re-measures it from 400 draws, and a projection above 75 CPU-h
+    (1.25 times 60) goes back to the row thread.
 
 ### 5.2 S-b: `few-cluster-floor-cross-fitted-ltmle` (part (b))
 
@@ -1089,51 +1250,109 @@ General rules for every study below:
   the package-GLM arm the same. The jackknife at $J \ge 10$ adds $\sum J = 234$ refits by 2 laws
   by 2,000 draws at 0.05 s, about 13 CPU-h, and the pilot about 2. Subtotal 20; **declared 22
   CPU-h** (local queue, or about 6 h of cloud background).
+- **Rev 3.6 (design review D)**: as S-a for B1 (the key `ltmle_cross_fitted__jackknife`), B2,
+  B3 and M4. Differential subset: 200 replicates on `equal40` J4, `unequal40` J10, `equal40` J20
+  and `unequal40` J39 (the smallest count, the first with a (C) pair, the anchor and 39), every
+  clause bound; the whole differential took 190 CPU-seconds on one core. The 22 CPU-h stands:
+  the two-draw smoke projects 13.1, and the pilot (about 2.4 CPU-h) re-measures it against
+  27.5.
 
 ### 5.3 S-e: `few-cluster-fold-variance` (part (e))
 
+Rev 3.2 rewrites this section after the PR C pilot (2.4, items 1 to 4; sizing in
+`diag/sizing-output-rev32.txt`).
+
 - **Laws**: `equal10` (as S-a) and the cluster-level covariate law of `clustered_unequal_laws.py`
-  (W1 shared within cluster, 30 rows per cluster, `COVARIATE_LAW_ROWS`). Both have equal sizes.
-  The second is the X24 probe law, where the plug-in part of the curve carries the cluster effect
-  and the fold centering matters most.
-- **Cells**: $(V, J) \in \{(2,4), (2,8), (2,12), (5,10), (5,20), (5,30)\}$, that is 2, 4 and 6
-  clusters per fold at each $V$, by 2 laws: 12 cells. Fit: `TMLE(cv_evaluation=True)` with `id=`,
-  `ate` (equal sizes, so Fix-4's refusal does not apply), GLM propensity, outcome
-  `LogisticRegression(C=1e6)`.
-- **Arms**: `t_reference` (positive, $t_{J-V}$), `iid_t_control` (control), and the reported
-  `t_j_minus_2_reference`, `normal_reference` and `pooled_centered` diagnostics. The last is the
-  stacked-style cluster variance centred at the pooled estimate on the same fits, which shows
-  what fold centering buys.
-- **Must-fail controls for the instrument (m10)**:
-  - `deflated_control`, gated in every cell: the positive arm's fits with every variance
-    multiplied by 0.7225 ($0.85^2$, below the band's lower end). Its variance-ratio 99% upper end
-    must be below 0.8649. It targets "the variance-ratio statistic cannot flag an
-    underestimated variance". Power: at least 0.987 in every sized scenario, including $k = 2$
-    with heavy tails (`diag/sizing-output-rev2.txt`).
-  - `pooled_centered`, gated only in the cells with 2 clusters per fold, and only if the pilot
-    reads its variance ratio above 1.25 there: its 99% interval must lie above 1.1449. Centring
-    at the pooled point adds the between-fold spread, about $(1-1/V)/(J_v-1)$ in relative terms,
-    0.5 at $(2,4)$. It targets "the statistic cannot flag a mis-centred variance". The pilot
-    decision is recorded before the declaration.
-- **Rule**: positive `variance_calibration` (2.4): the variance-ratio 99% interval inside
-  $[0.8649, 1.1449]$ and the exact coverage 99% interval inside $[0.92, 0.98]$, both over the
-  shown fits. The withheld share is published and also read by G1 (the floor rule) as a
-  reported column. Control: clause 1 of the IID control.
-- **Pass probability**: under exact calibration (variance ratio 1, coverage 0.95), R = 4,000
-  gives 0.996 at $k = 5$, 0.999 at $k = 15$ and 0.999 at $k = 25$ with Gaussian totals and a
-  normal $\hat\psi$ (rev 1). Rev 2's function also gives $\hat\psi$ excess kurtosis, which
-  widens the denominator's interval (m10). At $k = 2$, R = 4,000 gives 0.971 with an added
-  relative variance of 0.5 for $\hat\sigma^2$, 0.836 with 2.0, and 0.693 with 2.0 and a
-  $\hat\psi$ excess kurtosis of 1. R = 6,000 gives 0.997, 0.975 and 0.932, and R = 8,000 gives
-  1.000, 0.997 and 0.983. At $k = 5$ and 25 the heavy-tailed case gives 0.77 and 0.82 at
-  R = 4,000 (`diag/sizing-output-rev2.txt`, 1,000 simulated studies each). The coverage band at
-  R = 4,000 passes with probability about 1. The design test redoes this at each cell's pilot
-  kurtosis of the SE squared and of $\hat\psi$, and sets each cell's R to the smallest multiple
-  of 400 from 4,000 to 8,000 that gives at least 0.90 per cell and at least 0.95 for the family
-  of 12, or records the shortfall at 8,000 before the declaration.
-- **Budget**: about 0.25 s per fit on `equal10` and 0.5 s on the covariate law (900 rows at 30
-  clusters). 12 cells by 4,000 is about 5 CPU-h, plus the pilot. At the 8,000 ceiling it is
-  about 10. **Declared 12 CPU-h** (cloud or local).
+  (W1 shared within cluster, 30 rows per cluster). Both have equal sizes. Unchanged: the
+  excesses the pilot read are explained without a law defect (2.4 items 2 and 3).
+- **Estimands**: `ate` on `equal10`, `ey1` on `cluster_covariate` (deviation accepted, below).
+  The claim is about the fold variance construction, which does not depend on the estimand, and
+  the docs name both.
+- **Cells**: $(V, J) \in \{(2,4), (2,8), (2,12), (5,10), (5,20), (5,30)\}$ by 2 laws, unchanged.
+  They are now read by **training clusters** $J(V-1)/V \in \{2, 4, 6, 8, 16, 24\}$, with clusters
+  per validation fold (2, 4, 6 at each $V$) as a reported second axis. Fit:
+  `TMLE(cv_evaluation=True)` with `id=`, unpenalized logistic outcome and propensity in `W1, W2`,
+  `g_bounds = (0.01, 0.99)`.
+- **Two positive configurations (rev 3.2, as B4 for S-a)**: `t_reference` (the propensity
+  estimated) and `known_propensity` (the same draw refitted with the law's propensity declared
+  known), both on $t_{J-V}$. The implementer's reported `known_propensity` arm becomes gated:
+  the known mechanism is the configuration with no projection slack, and the pilot shows it is
+  the harder one on `equal10` (coverage 0.926 to 0.938 at 4 to 16 training clusters against
+  0.939 to 0.944 estimated).
+- **Rule per positive cell** (`fold_variance_calibration`, rev 3.2):
+  - the exact 99% coverage interval of the shown fits inside $[0.92, 0.98]$;
+  - G1 over all draws (withheld and lost fits as misses) at least 0.90, as in S-a;
+  - the variance ratio's 99% lower end at least 0.8649 (one-sided, 2.4 item 4).
+  Reported, not gated: the two-sided variance ratio, its 5%-trimmed version, the largest SE in SD
+  units, the median SE over SD, $c_k$, and the other reference arms.
+- **Controls**:
+  - **Deflated controls (rev 3.4)**: `deflated_control` and `known_deflated_control`, each
+    positive configuration's variance times 0.64 ($0.80^2$, an SE 20% too small, outside the
+    SE-ratio band). Must fail in every cell, and the form is rule-level: the control passes when
+    its rows **fail the positive rule** (any of the three gates). The rev 2 form (variance-ratio
+    upper end below 0.8649) had no power in 6 of 12 cells once the upper side went ungated,
+    because the estimated propensity's outlier tail lifts the ratio. The factor was sized from the
+    committed pilot columns, no refit: at $0.85^2$ the estimated `equal10` (2,12) control failed the
+    rule with probability 0.555 (the positive there is conservative, ratio 1.31 and coverage
+    0.955, so a 15% narrower interval still covers 0.927), and that probability falls with R; at
+    $0.82^2$ it is 0.9995, at $0.80^2$ 1.000. $0.80^2$ keeps margin against pilot noise (SD about
+    0.0065 at 1,600 draws). Plug-in power is at least 0.999 in every cell of both configurations.
+  - **IID control, median form (rev 3.2)**: the median over shown draws of the paired ratio
+    IID SE over cluster SE, with its 99% upper end below 0.95. An inert cluster aggregation makes
+    the two SEs equal on every draw, so the ratio is exactly 1 and its median is 1; the median
+    form targets exactly that failure. Fix-4's clause 1 (mean ratio upper end below 0.80) has no
+    power at 2 clusters per fold, because a cluster SE on 1 degree of freedom per fold has a heavy
+    lower tail that drives the mean of the ratio above 1 (pilot means 1.14 and 1.42 at (2,4), and
+    0.84 and 0.86 on `equal10` (2,8) and (5,10)). Pilot medians are 0.35 to 0.47 on
+    `cluster_covariate` and 0.72 to 0.90 on `equal10`, with power 1.000 in every cell already at
+    R = 4,000 (`diag/se-iid-median-power.txt`, bootstrap of the pilot ratios). The mean form is reported. This replaces a
+    control statistic before the declaration, with the failure it targets stated; the Opus plan
+    review checks it, since it is a different threshold on a different statistic, not a lowered
+    one.
+  - `pooled_centered`: reported only, as the declared condition (gated only if the pilot read
+    above 1.25 at 2 clusters per fold) did not hold: the pilot read 0.71 to 1.01. Rev 2's
+    "between-fold spread" argument was wrong for this arm, which is the stacked variance of the
+    same fit and adds no variance in expectation.
+- **Training-cluster floor, per configuration** (fixed before the run):
+  $T^*_c = \min\{T \in \{2, 4, 6, 8, 16, 24\}$ : every positive cell of configuration $c$ with
+  at least $T$ training clusters passes on both laws$\}$ (`training_floor`). The route of each
+  configuration is code, `declared_route` in `few_cluster_fold_variance_properties.py`, tested
+  branch by branch (5.8). The pilot predicts $T^* = 4$ for the estimated
+  propensity (both (2,4) cells fail: the `cluster_covariate` coverage band at 0.920, and
+  `equal10` G1 at 7% withheld and lost) and $T^* = 6$ for the known propensity (`equal10` (2,8) at
+  coverage 0.926). Validation folds of 2 clusters pass at 8 or more training clusters, so no
+  validation-fold floor is set.
+- **Replications and family sizing**: R = 8,000 per cell. Plug-in family products from the
+  pilot (band, G1 and the variance-ratio clause above the predicted floor, times every cell's
+  deflated and IID control, as 4.6 asks): estimated configuration above $T = 4$, 0.970 at
+  R = 4,000 and 1.000 at 8,000; known configuration above $T = 6$, 0.847 at R = 4,000 and 0.997 at
+  8,000. The 8,000 ceiling of rev 2 is therefore the declared size for every cell. The
+  Jeffreys-predictive figures (each cell's shown coverage integrated over its pilot posterior,
+  the variance ratio at plug-in) are 0.718 and 0.646; the weakest cells are known `equal10`
+  (5,20) at 0.87 and `cluster_covariate` (5,10) at 0.91 in both configurations, so a chance red at
+  16 or 24 training clusters is read against these figures. The rule gates the plug-in figure.
+- **Red-cell owner (rev 3.4)**: `X54-training-floor`, a row of the roadmap's Red-cell owners
+  table. It holds the coverage band and G1 of a positive cell below its configuration's floor.
+  A red variance-ratio lower end, a red at or above the floor, or a control that does not do its
+  job is not held. Rev 3.5 gives it two readings (`owners[name] = (RED_OWNER, reading)` in
+  `declared_route`): `training-floor limit` below the configuration's `PREDICTED_FLOOR`, and
+  `finite-sample (plug-in sizing)` at or above it or on the non-monotone signature (a red count
+  above a passing count of the same configuration; the training-complement mechanism is monotone
+  in the count). The second reading's text cites the predictive figures and does not name the
+  training complement. A red at 24 is held only under the `no floor (finite-sample)` outcome
+  (5.8). The predicted reds (both (2,4) cells in each configuration, known `equal10`
+  (2,8)) are mapped to it in code (`PREDICTED_RED_OWNERS`), and the design test asserts the id is
+  in `owner_ids()`. F28 is not an owner id, so section 5's F28 assignment does not apply to S-e.
+- **Known mechanism (rev 3.4)**: the known configuration declares the law's propensity through
+  `treatment_probabilities=`, the form `MINIMUM_FOLD_TRAINING_CLUSTERS["known"]` will key on. The
+  pilot supplied it as an oracle learner; a design-test witness shows the two give the same point,
+  SE and status.
+- **Failure bound 0.05** (deviation accepted): the pilot's largest lost share is 2.1%; at
+  R = 8,000 a 5% bound is not reached with any practical probability, and lost fits are misses
+  in G1 whatever the bound.
+- **Budget**: two fits per draw (estimated and known), measured at 0.03 to 0.07 s per draw
+  together; 12 cells by 8,000 draws is about 1.5 CPU-h, and the run with its primary and
+  accounting 1.5 to 2 CPU-h. The ceiling stays **20 CPU-h** (rev 2: 12), local or cloud.
 
 ### 5.4 S-h: `few-cluster-adaptive-learners` (part (h))
 
@@ -1239,87 +1458,139 @@ General rules for every study below:
 
 ### 5.5 S-i: `boundary-node-ltmle` (part (i))
 
-- **Law** (rev 2, B1 and m4): a new `tests/studies/boundary_node_laws.py`. Baseline
-  $W \sim N(0,1)$. Three treatment nodes, before event nodes 1, 3 and 4, with known mechanisms
-  $g_k = \mathrm{expit}(\gamma_k + 0.3W)$; $\gamma$ sets the marginal follow probabilities of
-  `always` to about $(0.5, 0.5, 0.25)$, so `never` follows with $(0.5, 0.5, 0.75)$. A
-  discrete-time event process over 4 nodes with hazard
-  $h_t(W, \bar A) = \mathrm{expit}(\alpha_t + 0.4W - 0.5A_{k(t)})$, no censoring. The third
-  treatment node shrinks node 4's risk set under `always` to about $n/16$, which is what lets
-  node 4 be flagged often while carrying most of the curve variance. A node's variance share is
-  about $h_t/((1-h_t)\,m_t)$, and a node that is rarely flagged has $h_t m_t \gtrsim 3$, so a
-  flagged node can carry a large share only when its risk set is small relative to the others'.
-  **Design constraints**, checked in the design test from the law (exact flag probabilities
-  $E[(1-h)^{M_t}]$ over the binomial follower count, by quadrature in $W$), with $\alpha_t$ chosen
-  from a declared grid before the pilot: (1) under `always`, node 4's share of the horizon-4 risk
-  variance when it is not flagged is at least 0.4; (2) node 4's flag probability under `always`
-  is between 0.3 and 0.7 at $n = 200$; (3) nodes 1 to 3 are flagged with probability at most 0.10
-  at $n = 200$. Feasibility without $W$ (`diag/sizing.py:si_design`, hazards $(0.03, 0.03, 0.05, 0.07)$):
-  node 4 carries 0.79 of the variance and is flagged with probability 0.68, 0.46, 0.21 and 0.04
-  at $n = 100, 200, 400, 800$; nodes 1 to 3 are flagged with probability 0.05 to 0.09 at
-  $n = 200$. Rev 1's "about $n/2$ followers, flagged with probability 0.6, 0.3, 0.008" was
-  wrong; the review's stand-in measured 0.945 and 0.758 at its law (m4). Truth: the risk at
-  horizon 4 under each static regimen, by quadrature in $W$ (closed-form product of the
-  conditional survivals).
-  - **zero** variant: $h_4 \equiv 0$ under `always` (a true hazard of exactly 0 at node 4,
-    flagged on every draw). The risk at horizon 4 stays interior through nodes 1 to 3.
-  - The rev 1 **one** variant is dropped (B2): with $h_4 \equiv 1$ the risk is exactly 1 and takes
-    `"out_of_range_plugin"`, and its replacement targets did not read node 4. 2.5(6) states why
-    a single-cause all-ones node always puts its regimen on the bound; the conservative argument
-    2.5(5) and the contrast witness of 4.2 carry the mirror case.
-- **Targets**: `risk[always]`, `risk[never]` and their contrast at horizon 4, on the hazard
-  targeting path and on the iterated-mean path (two fits per draw).
-- **Cells**: interior law in sample at $n \in \{100, 200, 400\}$; interior at $n = 200$,
-  cross-fitted ($V = 5$); interior at $J = 40$ clusters of 10 rows (cluster latent on the hazard;
-  $m_t$ counts clusters); the zero variant at $n = 200$, in sample. That is 6 cells by 2 paths by
-  3 targets. Learners: GLM main terms for the hazards and the node regressions, known mechanisms.
-- **Arms**: `supplemented` (positive: the shipped construction); `plugin` (the same fits with
-  the supplement removed, the plug-in interval the status withholds today); `oracle_node` (the
-  same fits with the flagged node's variance computed at the true hazard, from the law); and the
-  reported split of every arm into firing draws (node 4 flagged under `always`) and non-firing
-  draws. The split is by node 4 alone. Draws on which node 4 and another node are flagged are
-  reported as a third group, with their count; constraint (3) holds at $n = 200$ only, and at
-  $n = 100$ nodes 1 to 3 are flagged with probability 0.22, 0.23 and 0.31 (`si_design(100)`), so
-  that cell mixes flagged nodes (review 2 m5).
+Rev 3.1 records the decisions the PR B pilot needed (cleverly-tmle branch `claude/x54-part-b`,
+head `69a1fec`; `tests/studies/boundary_node_laws.py`, `boundary_node_pilot.py`, pilot rows in
+`tests/canonical/boundary_node_ltmle/pilot.csv.gz`). Sizing in `diag/sizing-output-rev31.txt`.
+
+- **Law A, iterated-mean path** (as implemented): baseline $W \sim N(0,1)$; three treatment
+  decisions before event nodes 1, 3 and 4 with known mechanisms
+  $g_k = \mathrm{expit}(\gamma_k + 0.3W)$, $\gamma$ setting the follow probabilities of `always` to
+  $(0.5, 0.5, 0.25)$; hazard $h_t = \mathrm{expit}(\alpha_t + 0.4W - 0.5A_{k(t)} + b)$ with $b$ the
+  cluster effect (SD 0.5) in the clustered cell only; no censoring. The design constraints of
+  rev 2 stand: (1) node 4's share of the `always` risk variance at least 0.4; (2) node 4's flag
+  probability under `always` in $[0.3, 0.7]$ at $n = 200$; (3) nodes 1 to 3 flagged with
+  probability at most 0.10 at $n = 200$. Rev 3's illustrative hazards (0.03 to 0.07, a $W$-free
+  sketch) fail (3) once $W$ is integrated, so the declared grid starts at 0.06 (early nodes
+  $\{0.06, 0.08, 0.10, 0.12\}$, node 4 $\{0.04, \dots, 0.20\}$) and the declared selection rule
+  (constraints met, node 4 flag closest to 0.5) picks 0.08 at every node: node 4 share 0.696, flag
+  probability 0.498 at $n = 200$, nodes 1 to 3 at most 0.070. Choosing a grid point before the
+  declaration under constraints fixed in rev 2 is a design step, not a change of rule. Truths:
+  `always` 0.195, `never` 0.294, contrast $-0.099$.
+- **Law B, hazard path (new in rev 3.1)**: the hazard targeting path fits a held baseline
+  treatment only, so it cannot run law A. Law B is law A with one decision before node 1, held
+  ($A_t = A_1$), follow probability 0.5, hazards $(e, e, e, \ell)$ at $W = 0, A = 0$ chosen by the
+  same constraints (2) and (3) and the same selection rule from the declared grid
+  $e \in \{0.2, \dots, 0.6\}$, $\ell \in \{0.01, \dots, 0.08\}$. Constraint (1) is infeasible under a
+  held treatment, and that is a property of the hazard path's reach, not of this design: with a
+  common follow probability, node $t$'s term has variance about $S_4^2 h_t/((1-h_t)\pi S_{t-1})$, a
+  node flagged with probability $f$ has about $-\ln f$ expected events (0.69 at $f = 0.5$), and
+  every unflagged node has at least about 2.3, so the flagged node's share is small. Over the
+  feasible grid points it is at most 0.09 ($W$-free, `sizing.py:si_held_design`); the chosen point
+  $(0.3, 0.3, 0.3, 0.02)$ gives flag probability 0.50 and share 0.03. The design test recomputes
+  both with $W$.
+- **zero** variants: law A and law B with $h_4 \equiv 0$ for a treated unit, so node 4 is
+  flagged under `always` on every draw. The risk stays interior through nodes 1 to 3.
+- **Targets**: `risk[always]`, `risk[never]` and their contrast at horizon 4. Law A cells fit the
+  iterated-mean path, law B cells the hazard path.
+- **Cells**: law A in sample at $n \in \{100, 200, 400\}$, cross-fitted at $n = 200$ ($V = 5$),
+  clustered at $J = 40$ clusters of 10 rows, and its zero variant at $n = 200$; law B in sample at
+  $n = 200$ and its zero variant at $n = 200$. That is 8 cells by 3 targets.
+- **Arms**: `supplemented` (positive), `plugin` (the supplement removed), `oracle_node` (the
+  flagged node's variance at the true row hazards), each split into firing draws (node 4 flagged
+  under `always`; for `never`, node 4 flagged under `never`), non-firing draws, and a third group
+  of draws with node 4 and another node flagged (review 2 m5).
+- **What every gated statistic measures (rev 3.1).** The supplement acts only on firing draws.
+  A non-firing draw's interval is the interval the package already ships today, with no status,
+  and in these laws it sits in the rare-event regime: when node 4 is flagged with probability
+  $f$, its expected event count is about $-\ln f$, so a non-firing draw carries one or two events
+  at the node that holds most of the variance (law A: 0.70 expected events under `always` at
+  $n = 200$, 1.39 at 400). The pilot read non-firing coverage 0.892 at $n = 200$ and 0.893 at
+  $n = 400$ in both arms. That is the shipped Wald interval at a node with one or two events
+  (R4, owned by F31), and it is the same identity that makes firing common, so no law can make
+  node 4 flag often and also give its non-firing draws many events. The all-draw G1 of an
+  interior cell therefore mixes the supplement with that pre-existing regime: at $n = 400$ the
+  pilot all-draw coverage of `always` is 0.918 (G1 pass probability 0.911), red for a reason the
+  supplement does not touch. Rev 3.1 fixes the gates, not the ladder: every gated statistic is
+  one the supplement changes, and the all-draw reading is published. Dropping $n = 400$ would
+  instead hide a real property of the shipped interval, and raising its R would buy a pass for
+  a reading that is not part (i)'s. This is decided before the declaration, from the identity
+  above and not from the pilot's value, and the rare-event reading is declared before the run
+  as F31's, so it is not a red cell to be explained away afterwards.
 - **Rules**:
-  - Interior cells: G1 and G2 of S-a over all draws, and on the firing draws the exact 99% lower
-    end of coverage at least 0.90 (`firing_floor`). `firing_floor` is gated in every interior
-    cell whose exact expected firing count at R = 4,000 is at least 600, computed from the law
-    in the design test, and reported in the others.
-  - Zero variant: G1 with the exact 99% lower end at least 0.92 (the conservative claim), and
-    the upper end reported.
-  - **`paired_attributable` control (B1)**, on the `always` risk in the $n = 200$ interior cell
-    (and reported in every interior cell): (i) on the firing draws, plug-in coverage is below
-    supplemented coverage, with the exact 99% interval of the paired difference (McNemar-type,
-    on the discordant draws) above 0; and (ii) plug-in coverage on firing draws is below
-    plug-in coverage on non-firing draws of the same cell, with the 99% interval of the
-    difference (two independent binomials, Newcombe score interval) excluding 0. Clause (i) shows
-    the supplement changes coverage on the draws where it acts; clause (ii) shows the plug-in
-    loses coverage *because* the node fired, not because the cell is small: rev 1's single clause
-    would have read the small-sample Wald failure the review's stand-in found (plug-in coverage
-    0.890 on firing draws and 0.895 on all draws at $n = 200$, `diag/review/si_control.py`).
-    Constraint (1) of the law gives the omitted node a variance share of at least 0.4, which is
-    what gives clause (ii) its power. Before the declaration the pilot must show power of at
-    least 0.90 for both clauses at $n = 200$. If not, $\alpha_t$ move within the declared grid
-    under the same constraints, recorded before the declaration commit, never after.
-- **Width and over-coverage (m5)**: every cell reports the median half-width ratio of the
-  supplemented to the `oracle_node` interval on firing draws, and the over-coverage reading
-  against 0.99. The review's stand-in covered 1.000 on firing draws at $n = 200$
-  (`diag/review/si_control2.py`, $\hat h_U \approx 0.07$ at $m \approx 50$ against a true hazard of
-  0.005). The review's stand-in for the rev 2 law (`diag/review/si_rev2.py`, IPW product-limit,
-  not the LTMLE) gives supplemented coverage 1.000 on firing draws with a median SE ratio to the
-  plug-in of 3.99, 3.62 and 2.99 at $n = 100, 200, 400$, against plug-in coverage 0.645, 0.583
-  and 0.381 there. The supplemented interval is valid but wide at this law, and
-  `longitudinal-tmle.md` states the measured width cost (6).
-- **Replications**: R = 4,000 per cell. At a firing share of 0.3 that gives about 1,200 firing
-  draws, and a firing-only coverage of 0.95 then has a 99% lower end near 0.934, so the firing
-  floor passes with probability about 1. The design test computes it from the exact firing share.
+  - Every cell with an expected 600 or more firing draws for a target at R = 4,000 (exact, from
+    the law): `firing_floor`, the exact 99% lower end of supplemented coverage on that target's
+    firing draws at least 0.90. At the pilot's firing coverage (about 0.99 or more) it passes with
+    probability 1.000 over 920 or more firing draws.
+  - Every cell: G2 (bias within 0.25 SD over all draws).
+  - Zero variants: G1 on `risk[always]` (every draw firing) with the exact 99% lower end at least
+    0.92, the conservative claim of 2.5(5). `never` and the contrast, which also read `never`'s
+    unflagged node 4, are reported.
+  - **`paired_attributable` control (B1; clause (ii) redesigned in rev 3.3)**, law A,
+    `risk[always]`, $n = 200$ in sample, on the firing draws only:
+    - clause (i), unchanged: plug-in coverage below supplemented coverage, the exact 99%
+      McNemar interval of the paired difference above 0 (the declared run: 304 gained, 0 lost,
+      lower end +0.150);
+    - **clause (ii'), new**: the omitted node's own contribution. On the same firing draws,
+      `oracle_node` (the curve variance plus the flagged node's variance at the true row
+      hazards, same centre) minus `plugin` coverage, with the exact 99% lower end at least
+      $\delta = 0.05$. The `oracle_node` interval contains the plug-in interval on every draw, so
+      the discordant draws are one-sided ($c = 0$ by construction) and the difference is $b/N$,
+      read by its Clopper-Pearson lower end. The clause asks whether the node's **true** variance,
+      not the supplement's bound, changes coverage materially where the node is flagged; it does
+      not use the non-firing draws at all. $\delta = 0.05$ is the gap between nominal coverage and
+      the study's coverage floor (0.95 against 0.90): a node whose true variance moves coverage
+      by less than that on its own draws is not one the study can be said to see.
+    Rev 2's clause (ii) compared plug-in coverage on firing draws with the non-firing draws of
+    the same cell. Those draws are not a well-covered reference: they hold one or two events at
+    node 4 and under-cover for the rare-event reason of R4 (0.861 in the declared run, 0.900 in
+    the pilot), so the clause measured the difference between two shortfalls, and it went red
+    (Newcombe -0.0456 to +0.0122) although the supplement gained 304 draws and lost none
+    (`rows/X54/postrun-b.md`). Clause (ii') measures the comparison clause (ii) was meant to
+    approximate. **This redesign is informed by the declared run** (artifacts `cbbd634c`), and it
+    is not gaming for three reasons: the run showed that the old clause compared the wrong
+    groups, which is a design error the guide routes to a fresh declaration; no margin or
+    threshold of a gated statistic moves, and every other gate stays as declared; and $\delta$
+    is set from the floor's meaning, not from the run's value (the run's lower end of 0.134
+    would pass any $\delta$ up to 0.13). The run's rows are used only as a second pilot for the
+    power of the new clause.
+    Power at about 1,950 firing draws (`diag/sizing-output-rev33.txt`): from the pilot
+    ($b = 170$ of 1,002, lower end 0.140) and from the run ($b = 303$ of 1,958, lower end 0.134),
+    both plug-in and predictive (beta posterior) power are 1.000. The clause can fail: on law B
+    the same statistic reads $b = 13$ of 2,056 (lower end 0.003), which is why law B carries no
+    attributable control. Across the run's law A cells the gain is 0.10 to 0.32 for `always`.
+  - **Law B, no attributable control.** A clause cannot have power at a share of 0.03, which is
+    also why the omission matters little on the hazard path. Law B's cells show that the
+    hazard-path supplement, with its coefficient bound, does not lose coverage on firing draws
+    and what it costs in width. They cannot show that it is needed. That is stated wherever the
+    hazard path's evidence is cited (2.5(7), 6).
+  - Reported in every cell: all-draw coverage of each arm with its exact interval and G1
+    reading, the firing, non-firing and multi-flag coverages, and the median half-width ratio of
+    `supplemented` to `oracle_node` on firing draws (pilot: 1.5 to 1.9 in the interior cells,
+    3.3 in the zero cell) with the over-coverage reading against 0.99.
+- **Withheld rows (rev 3.3, harness fix).** When the plug-in arm's estimate is exactly 0 or 1 its
+  curve variance is 0 and the package withholds it (`out_of_range_plugin`). The declared run
+  wrote that row with `std_error = 0`, `invalid_rows` rejected it, and 8 `interior_n100` keys
+  were lost in all nine cells, including their valid `never` rows (`postrun-b.md` section 4;
+  `withheld_draws` read 0 everywhere). `draw_arms` writes a withheld arm's row with `withheld = 1`,
+  `covered = 0`, `rejected = 0` and `std_error` NaN, and the row check accepts NaN on a withheld
+  row and nothing else; a design test feeds one such row and asserts it reads as a withheld miss,
+  with the mutation "SE 0 on a withheld row" failing it. The other arms and targets of the draw
+  are kept.
+- **Fresh seed stream (rev 3.3).** The redeclared run uses new `SEED` and `RESAMPLING_SEED`
+  values that no other stream uses, and new `stream_seed` labels for the property and primary
+  streams, so its draws are disjoint from the pilot's and from the declared run's. Rerunning
+  the old stream would read the new clause on draws that informed its design. Every cell, R,
+  gate, margin and owner other than clause (ii') and the withheld-row fix is unchanged, and the
+  primary's declared `X54-supplement-width` reading stays.
+- **Replications**: R = 4,000 per cell. Firing shares of law A under `always` at $n = 100, 200,
+  400$: 0.74, 0.51 and 0.23 in the pilot (exact 0.70, 0.50 and 0.25), so 920 or more firing draws
+  in every law A interior cell.
 - **Comparator**: none can be paired. R `survtmle` reads such a node as zero and has no supplement
   (`longitudinal-tmle.md:1041-1043`), so it reproduces only the `plugin` arm. That is
   informative but not acceptance evidence, and it is not run.
-- **Budget**: about 0.2 s per fit (two paths) at $n \le 400$; the three arms reuse one fit. 6
-  cells by 4,000 draws by 2 fits is about 3 CPU-h, with the pilot about 4. **Declared 6 CPU-h**
-  (cloud).
+- **Budget**: about 0.2 s per fit at $n \le 400$; the three arms reuse one fit. 8 cells by
+  4,000 draws is about 2 CPU-h, the law B pilot and smoke about 1, so with the law A pilot already
+  run about 4. **Declared 6 CPU-h** (cloud), unchanged.
 
 ### 5.6 Comparators
 
@@ -1339,7 +1610,8 @@ clusters, and that is already registered. A missing comparator blocks nothing
   pure-noise baseline columns (independent N(0,1), declared in the law module), at every point
   ladder count. (C) `cluster_jackknife` with $t_{J-2}$. For the point families the comparison
   runs in each mechanism configuration, and a candidate's result for the family is the worse of
-  the two (B4).
+  the two (B4). Rev 3.6 (M2): the d5 cells are configurations of `tmle_stacked`, so rule 3 reads
+  (B) on them inside the stacked family.
 - **One draw set (M3)**: every part (c) statistic (admissibility, calibration count, length)
   reads the same first 2,000 draws of each cell for all three candidates. Rev 1 judged (A) and
   (B) on 4,000 and (C) on 2,000, and the band's pass probability depends on R: a coverage of
@@ -1351,7 +1623,9 @@ clusters, and that is already registered. A missing comparator blocks nothing
     undefined jackknife draws as misses for the candidate (and (A)'s own withheld and lost draws
     as misses for (A)). Two declared margins: **(i) per cell**, the 99% interval's lower end above
     $-0.03$; **(ii) pooled** over every cell of the family at or above the admissibility count
-    (counts, laws and configurations), the 99% lower end above $-0.01$. Clause (ii) catches a
+    (counts and laws) **in each configuration**, the 99% lower end above $-0.01$, and the
+    conjunction over configurations (rev 3.6, m9: this is "the worse of the two", so a loss in
+    one configuration is not diluted by the other). Clause (ii) catches a
     systematic loss of one point, which a per-cell margin could only catch with far larger R;
     clause (i) catches a local loss of three points. G2 (bias) is the same point for all three.
     (A) is admissible from $F_f(A)$ by construction: its floor was set on its full 4,000 draws
@@ -1401,6 +1675,26 @@ clusters, and that is already registered. A missing comparator blocks nothing
      measured reason, as an R5-style pre-fit refusal naming the study.
   6. Each family's floor is then recomputed under its default reference: by the 5.8 rule if
      (A) or (B) is the default (both read every draw), and as $F_f(C)$ if (C) is.
+- **Verdict rows (rev 3.6, M1, M3).** Part (c) publishes two verdict families that the fast tier
+  recomputes. `few_cluster_candidate`: per cell, a pair of the candidate's row (positive) and
+  (A)'s copy on the same draws (control), judged by the harness's S7 `coverage_gain_clause`
+  (99% lower end of the paired gain at least $-0.03$, the bootstrap interval; rev 3.5 used the
+  normal interval with a strict inequality). Under a lost draw the S7 fill reads a lost
+  candidate draw uncovered and a lost (A) draw covered. `few_cluster_candidate_pooled`: one row
+  per configuration, candidate and admissibility start, the pooled gain over that
+  configuration's cells (a bootstrap over the concatenated paired draws, conservative against a
+  stratified one), above $-0.01$, recomputed with the same fill. `admissibility` reads both, and
+  `reference_decision` applies rules 1 and 2. `outcomes` folds each family's floor route and
+  decision into its outcome: (B) adopted only when it wins every compared family (rule 3), (C)
+  `default` with the floor at its admissibility count (rules 4 and 6), `option`, or `refused:
+  {reason}` (rule 5). `declared_outcome(summary_a, rows_a, summary_b, rows_b)` computes every
+  family's outcome from the two runs. Each branch has a constructed-summary test and a mutation:
+  a red at 15, a red at the anchor, (B) losing one family of four, (C) inadmissible in one
+  family. After both runs commit, a fast-tier test recomputes `declared_outcome` from the rows
+  and asserts the shipped `CLUSTER_INTERVAL_FLOORS` and (C) status (`SHIPPED_JACKKNIFE`).
+- **Separated draws (rev 3.6, m6)**: (C)'s shown-only coverage is published split by
+  `package_glm_raised` for both LTMLE families, and the (C) docs state the split if it ships,
+  because a separated last iterate is outside the 2.6 expansion.
 - **Regeneration if a default changes**: `clustered-few-cluster-tmle` (12 CPU-h including its R
   `ltmle` phase, on the local queue) and `few-cluster-cross-fitted-ltmle` (1 CPU-h) score their
   `t_reference` arm with the shipped reference and variance, so they are regenerated in PR D
@@ -1436,19 +1730,34 @@ ladder is measured.
 | S-a | DR-TMLE passes only with the known mechanism | as row 1 for `drtmle_cross_fitted_known_mechanism`; an estimated mechanism keeps 10 | inference.md states the H2 restriction with the audit link |
 | S-a, LTMLE in sample | $F < 20$ | `ltmle_in_sample` floor; `MINIMUM_LONGITUDINAL...` text replaced | longitudinal-tmle.md "Clusters" table and the "4 to 19" limit row; it names the learner behaviour the floor assumed (the study GLM keeps the separated last iterate) and quotes the package-GLM arm's lost share by count (M2) |
 | S-b | $F < 20$ / $F = 20$ | as S-a for `ltmle_cross_fitted` | longitudinal-tmle.md "Clusters" limit row "4 to 19 clusters", with the same learner sentence and package-GLM lost share (M2); few-cluster cross-fitted method-evidence page |
-| S-e | a must-fail control passes (the instrument cannot see a deflated or mis-centred variance) | the study cannot license a calibration verdict; nothing ships from it; a design-test failure, redesigned under a fresh declaration | none |
-| S-e | all 12 cells pass | no change; the fold-evaluated family's floor comes from S-a | cv-tmle.md and inference.md: "the centred fold variance is calibrated at 2, 4 and 6 clusters per fold (V = 2 and 5) at equal sizes"; X54 (e) row deleted |
-| S-e | cells pass from $m^*$ clusters per fold but fail below it (for both laws) | `MINIMUM_FOLD_CLUSTERS = m^*` (3.3): a fold-evaluated estimate whose smallest validation fold has fewer than $m^*$ positive-mass clusters takes `"few_cluster_plugin"` | inference.md and cv-tmle.md state the per-fold floor; F28 table gains the measured limit |
-| S-e | a variance ratio outside the band with its interval excluding 1 at every per-fold count | defect suspect: diagnose (the within-fold weight renormalisation in `_estimates_for`, `tmle.py:6119-6150`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
+| S-e | `unlicensed` (rev 3.4): in some cell a configuration's deflated control passes the positive rule, or the IID control sees no cluster effect | the instrument cannot see the failure it targets, so nothing ships from that configuration; a design-test failure, redesigned under a fresh declaration (plan 5.8's reading, restored; the declaration's cell-level reading of rev 3.2 is withdrawn) | none |
+| S-e | `calibrated`: every cell of a configuration passes ($T^*_c = 2$) | no training floor for $c$; the fold-evaluated family's cluster floor comes from S-a | cv-tmle.md and inference.md: "the centred fold variance is calibrated from 2 training clusters at 2 to 6 clusters per validation fold (V = 2 and 5), equal sizes, {c} propensity"; X54 (e) row deleted when both configurations have shipped |
+| S-e | `training floor`: configuration $c$ passes from $T^*_c > 2$ training clusters | `MINIMUM_FOLD_TRAINING_CLUSTERS[c] = T^*_c` (3.3): a fold-evaluated estimate whose smallest training complement has fewer positive-mass clusters takes `"few_cluster_plugin"`; validation folds keep only the preflight's 2. Each red positive cell below $T^*_c$ with a passing variance-ratio lower end is held by `X54-training-floor` | inference.md and cv-tmle.md state the training floor per mechanism and why the limit is the training complement (2.4); the owner closes when the floors ship |
+| S-e | the upper side of the variance ratio, the trimmed ratio or the largest SE shows outlier variance estimates (reported) | none; this is a reported limit, not a red cell (2.4 item 4) | cv-tmle.md states it: "with an estimated propensity on {T} training clusters, a few fits report very wide intervals (largest SE {x} SD)", with the trimmed ratio |
+| S-e | `no floor (finite-sample)` (rev 3.5): a red at 24 training clusters, so no count from which every cell of $c$ passes, every red's variance-ratio lower end passing, and a no-defect diagnosis recorded for $c$ in `NO_DEFECT_DIAGNOSES` (empty at the declaration; the only way to this outcome) | no `MINIMUM_FOLD_TRAINING_CLUSTERS[c]`; $c$'s estimates keep only the cluster-count floor (S-a, `CLUSTER_INTERVAL_FLOORS`; 10 until S-a ships); `X54-training-floor` holds the red at 24 under `finite-sample (plug-in sizing)` | the method-evidence page and F28 record "no certified training count for {c}" with each red cell's reading |
+| S-e | `defect suspect`: no training count from which every cell of a configuration passes without that recorded diagnosis, or a red variance-ratio lower end (no owner holds it) | diagnose (the within-fold weight renormalisation in `_estimates_for`, per Fix-4; centering) before anything else; fix and redeclare | per the fix |
 | S-h | every positive cell passes all five clauses of the caveat rule (G1 and G2, variance-ratio lower end, shown-coverage lower end, L1 non-inferiority, controls) | none | the T_REFERENCE_NOTE sentence (`_inference_status.py:123-126`) and the "parametric only" sentences (inference.md:474-475, longitudinal-tmle.md:2187-2188, the four method-evidence pages, natural-extension-verdicts.md:38, hard-stop-review.md:127) say "measured with the default learner library at 10, 20 and 40 clusters (few-cluster-adaptive-learners)" and keep Remark 3 as the source's caution; X54 (h) row deleted |
 | S-h | G1 and G2 pass but the variance-ratio, shown-coverage or non-inferiority clause fails at a count, or a must-fail control has no power there | `adaptive_nuisance` shortfall for that configuration at that count and below; the floor reading is unchanged | the pages state "measured: coverage lower end at least 0.90, but the SE is underestimated (or the study cannot see the failure) at {counts}" and keep Remark 3; F28 records the limit |
 | S-h | stacked passes and in-sample fails at a count (or vice versa) | `adaptive_nuisance` qualifier; the failing configuration's t-tier rows below the smallest passing count list it as a shortfall: experimental label, interval shown | the same pages state the configuration and counts; F28 table records the measured limit |
 | S-h | both fail at 10 and pass from 20 | `adaptive_nuisance` shortfall below 20 for both | as above |
 | S-h | a positive fails at 40 too | defect suspect for the library or the law; diagnose before reading it as a few-cluster limit | per diagnosis |
-| S-i | interior, firing and zero cells pass, and the paired control passes | supplement ships (3.2); out-of-reach kinds keep `"constant_node_plugin"` with R2 | longitudinal-tmle.md "A node with no event" rewritten, with the measured half-width ratio to the oracle-node interval (m5); inference.md status table; F31 section narrowed to R2 kinds and R4; X54 (i) row deleted |
-| S-i | interior all-draw cells pass, firing floor red with `finite-sample` reading | supplement ships under a new shown status `"boundary_node_plugin"` (experimental label, interval shown), reopened by F31 | as above, with the measured firing coverage |
-| S-i | zero cell red | defect suspect (the conservative argument of 2.5(5) failed); diagnose; nothing ships until fixed | none until fixed |
-| S-i | a paired control clause fails (the plug-in does not lose coverage on firing draws, or the supplement does not change it) or has no power at the declared law | the study cannot license the construction; nothing ships; the law is redesigned under a fresh declaration (a design-test failure, not a red cell) | none |
+| S-i | the gated statistics of 5.5 pass (firing floors, G2, zero-cell G1 on `always`) and the paired control passes | supplement ships on both paths (3.2, 2.5(7)); out-of-reach kinds keep `"constant_node_plugin"` with R2; the published non-firing coverage below 0.925 in an interior cell is recorded under F31 as a measured rare-event limit of the shipped interval (R4), not as a part (i) red cell | longitudinal-tmle.md "A node with no event" rewritten, with the measured half-width ratio to the oracle-node interval (m5); inference.md status table; F31 section narrowed to R2 kinds and R4; X54 (i) row deleted |
+| S-i | law A passes, a law B gated statistic is red | iterated-mean path ships; the hazard path takes the R2 refusal of 2.5(7), reopened by F31 | longitudinal-tmle.md states the hazard-path refusal and the measured failure |
+| S-i | firing floor red with `finite-sample` reading | supplement ships under a new shown status `"boundary_node_plugin"` (experimental label, interval shown), reopened by F31 | as above, with the measured firing coverage |
+| S-i | law A zero cell red | defect suspect (the conservative argument of 2.5(5) failed); diagnose; nothing ships until fixed | none until fixed |
+| S-i | a paired control clause fails (the supplement does not change firing-draw coverage, clause (i), or the true node variance changes it by less than 0.05, clause (ii')) or has no power at the declared law | the study cannot license the construction; nothing ships; the law is redesigned under a fresh declaration (a design-test failure, not a red cell) | none |
+
+**Red readings and routes of S-a and S-b (rev 3.6, B3 and M3).** `declared_route` reads each
+floor family's route: `lowered` (the floor moved below the anchor), `kept: {count} fails` (no lower
+count passes), or `defect suspect: {counts}` (a red at or above the anchor). Every red is held by
+`X54-cluster-floor` under one reading. Below the floor, a red positive whose withheld-and-lost
+share exceeds 3%, whose shown-only 99% coverage interval contains 0.95 and whose SE-ratio interval
+contains 1 reads `below floor (availability)`; any other red positive reads `below floor
+(finite-sample)`; a red control reads `control power`. A red at or above the anchor is held under
+`finite-sample (plug-in sizing)` only when a no-defect diagnosis is recorded in
+`NO_DEFECT_DIAGNOSES` (empty at the declaration); otherwise no owner holds it. A red
+`few_cluster_candidate` or pooled row below the admissibility count reads `candidate not
+non-inferior`. The d5 cells' (A) floor reading is reported, not shipped (M2).
 
 After the last part lands, X54 leaves `docs/roadmap.md` (6).
 
@@ -1457,16 +1766,16 @@ After the last part lands, X54 leaves `docs/roadmap.md` (6).
 | study | CPU-h (rev 1 → rev 2) | where | runs after |
 | --- | --- | --- | --- |
 | S-i `boundary-node-ltmle` | 6 → 6 | cloud | PR B code, review |
-| S-e `few-cluster-fold-variance` | 7 → 12 (R up to 8,000, m10) | cloud or local | PR A merged |
-| S-b `few-cluster-floor-cross-fitted-ltmle` (with part (c) arms) | 22 → 22 (package-GLM arm added, jackknife only from 10, M2, M4) | local | PR A and PR B merged |
-| S-a `few-cluster-floor-tmle` (with part (c) arms) | 145 → 250 (second mechanism configuration and its jackknife, B4; package-GLM LTMLE arm, M2) | local | PR A and PR B merged |
+| S-e `few-cluster-fold-variance` | 7 → 12 → 20 (rev 3.2: R = 8,000, two configurations; rev 3.4: measured 1.5 to 2, ceiling 20) | cloud or local | PR A merged |
+| S-b `few-cluster-floor-cross-fitted-ltmle` (with part (c) arms) | 22 → 22 (package-GLM arm added, jackknife only from 10, M2, M4; rev 3.6: smoke projects 13.1, pilot re-measures) | local | PR A and PR B merged, design review D, pilot |
+| S-a `few-cluster-floor-tmle` (with part (c) arms) | 145 → 250 → 60 (second mechanism configuration and its jackknife, B4; package-GLM LTMLE arm, M2; rev 3.6: measured jackknife refits at 0.005 to 0.02 s, smokes project 33 to 35, pilot re-measures, m8) | local | PR A and PR B merged, design review D, pilot |
 | regeneration of `clustered-few-cluster-tmle` and `few-cluster-cross-fitted-ltmle`, only if a default reference changes | 13 → 13 | local, last | S-a and S-b read |
 | S-h `few-cluster-adaptive-learners` | 200 → 270 (R = 4,000, stacked control, primary, B3, m10) | local | PR A merged |
 | pilots and smokes (beyond those counted) | 10 → 10 | cloud | before each declaration |
-| total | **about 403 → about 583** (570 without the regeneration) | | |
+| total | **about 403 → about 591 → about 401** (388 without the regeneration; rev 3.6) | | |
 
 The cloud has 4 cores and the local machine 16. S-h is about 17 h of local wall time, S-a
-about 16 h and S-b 1.4 h, each one local queue item. S-i and S-e fit in cloud background runs of under 2 h
+about 4 h (rev 3.6; 16 h at the old 250) and S-b 1.4 h, each one local queue item. S-i and S-e fit in cloud background runs of under 2 h
 each. The regeneration's R phase runs after its Python phases.
 
 ## 6. Docs
@@ -1478,7 +1787,7 @@ and `nox -s docs`.
 | page | PR | change |
 | --- | --- | --- |
 | `docs/technical-reference/point-treatment-tmle.md` | A | "A fold with one outcome value" paragraph and its test |
-| `docs/technical-reference/longitudinal-tmle.md:1037-1083` | B | the node supplement: when it applies, the formula (per-unit sum, 2.5), the reach table (R2), why a single-cause all-ones node is always on its bound (2.5(6)), the band rule, the measured width cost (m5), the tests; the risk-zero row stays out of range |
+| `docs/technical-reference/longitudinal-tmle.md:1037-1083` | B | the node supplement: when it applies, the formula (per-unit sum, 2.5), the reach table (R2), why a single-cause all-ones node is always on its bound (2.5(6)), the band rule, the measured width cost (m5), the tests; the hazard path's weaker evidence (2.5(7): bound plus no-loss cells, no attributable cell); the non-firing rare-event reading (5.5), linked to F31; the risk-zero row stays out of range |
 | `docs/technical-reference/inference.md` "Inference status" (201-352) | B | the `constant_node_plugin` row narrows to R2 |
 | `docs/technical-reference/inference.md:417-521` "Few clusters" | D, C, E | the floor table by family (D); the per-fold calibration sentence or floor (C); the learner sentence at :474-475 (E) |
 | `docs/technical-reference/cv-tmle.md` | C | the calibration result at 2, 4, 6 clusters per fold, V = 2 and 5 |
@@ -1562,7 +1871,7 @@ wrong. The recommendation column states the adopted answer.
 | Q14 | The jackknife at 4 clusters refits on 3 clusters, and many refits may withhold. Should it be offered there at all? | **Let the study decide**, on the same 2,000 draws as (A) and (B) (M3) and under the fold rule of M4 |
 | Q15 (new) | S-a and S-b gate the study learner, which keeps a separated last iterate; the package GLM raises on those draws. Gate the package-GLM arm instead? | **No, report it** (M2's first remedy; review 2 agrees). On draws where both run the fits coincide (unique MLE), so a package-GLM user loses availability, not validity. **Condition adopted from review 2**: each LTMLE cell publishes the study learner's shown-only coverage separately on the draws where the package GLM raised and on those where it ran, with exact intervals, so a reader sees that the gated coverage is not carried by the separated draws. This is a reported column of S-a's in-sample LTMLE and of S-b (5.1, 5.2). The floor is a property of the interval, and the study learner is the better-behaved parametric fit; the docs name the learner behaviour and quote the package-GLM lost share, so a user of the package GLM sees what they lose. If Eric prefers the floor to cover the package GLM, the package-GLM arm becomes the gated positive with no other change to the design |
 
-## 9. Changes in rev 2 and rev 3
+## 9. Changes in rev 2, rev 3, rev 3.1, rev 3.2, rev 3.3, rev 3.4, rev 3.5 and rev 3.6
 
 Each finding of plan review 1 and where rev 2 answers it. No finding is rejected. Numbers come
 from `diag/sizing.py`'s rev 2 functions (`diag/sizing-output-rev2.txt`).
@@ -1616,3 +1925,113 @@ rejected. Numbers come from `diag/sizing.py`'s rev 3 functions (`diag/sizing-out
 Budgets are unchanged by rev 3 (every new clause reads existing rows): about 583 CPU-h. The N1
 fixtures add about 1 s to the fast tier (cross-fitted LTMLE draws at J = 4 take about 0.05 s
 each, `probe_b` timing in 2.7).
+
+### Rev 3.1: decisions for PR B's S-i declaration
+
+The PR B implementer stopped before declaring S-i and asked for these decisions (branch
+`claude/x54-part-b`, head `69a1fec`). Sizing is in `diag/sizing-output-rev31.txt`.
+
+| question | decision |
+| --- | --- |
+| Hazard path | **Ships**, under the same status, on 2.5(4) and (5) plus the coefficient bound (`hazard_clever` bounds the coefficient, since the survival factor lies in [-1, 1]), a unit witness of the bound, and law B's cells: a held-baseline-treatment variant run on the hazard path, gated on the firing floor, G2 and the zero-cell G1. Under a held treatment, a node that is flagged often carries at most about 0.09 of the variance (0.03 at the chosen point), so no attributable control is possible there. The docs say the hazard-path evidence shows no loss of coverage, not that the supplement is needed. If law B is red, the hazard path is refused with a stated R2 text and the iterated-mean path ships alone (2.5(7), 5.5, 5.8) |
+| S-i law and ladder | Law A is accepted as implemented. The grid starts at 0.06 because rev 3's sketch fails constraint (3) once W is integrated, and the declared rule picks 0.08 at every node (share 0.696, flag 0.498). The n = 400 predicted red (all-draw 0.918, G1 pass probability 0.911) comes from non-firing draws, which hold about −ln f, that is 1.4, expected events at node 4. That is the shipped interval in the rare-event regime (R4), and the same identity that makes flagging common, so no law fixes it. **Fix**: only statistics the supplement changes are gated (firing floors, G2, zero-cell G1 on `always`, the paired control). All-draw coverage is published, and a non-firing shortfall is declared before the run as an F31 measured limit. The ladder is kept. This is a design fix and not gaming: it follows from the identity, not from the pilot value; it keeps every cell and every draw published; it moves no margin; and it buys no replications. Dropping n = 400 would hide a real property of the shipped interval (5.5) |
+| `policy_weighted` out of reach | accepted (3.2) |
+| drift, collaborative, separable, learned_rule, fold_average, isotonic, continuous out of reach | accepted. R2's table gains them (1.2, 3.2) |
+| `score_check` on the supplemented SE | **rejected**: keep the curve SE, and add a test (3.2, 4.2) |
+| `covariance()` and band refuse supplemented estimates | accepted (3.2) |
+
+Budget: S-i stays at 6 CPU-h (8 cells, law B adds about 1). Total about 583 CPU-h.
+
+### Rev 3.2: decisions for PR C's S-e declaration
+
+From the PR C pilot (worktree `/home/user/x54-c`, uncommitted). The probe and sizing are in
+`diag/sizing-output-rev32.txt` and `diag/se-iid-median-power.txt`.
+
+| question | decision |
+| --- | --- |
+| What S-e measures and gates | Cells are read by training clusters (2, 4, 6, 8, 16, 24). Per positive cell and configuration, three gates: the two-sided coverage band, all-draw G1, and the variance-ratio lower end. A training-cluster floor is set per mechanism configuration. It replaces rev 2's per-validation-fold floor, because the V = 2 cells fail where V = 5 cells with equally small validation folds pass (2.4 item 1, 3.3, 5.3, 5.8) |
+| Over-conservative variance | A reported limit, not a red cell. Its upper side measures the mass of outlier SEs, not calibration: a ratio of 7.6 came with coverage 0.952. The coverage band's upper leg still gates a variance that is too large on typical draws (2.4 item 4) |
+| The two excesses | With the estimated propensity: outlier SEs from a propensity fitted on 2 to 6 training clusters (largest SE 107, 26 and 9.5 SD; trimmed ratios 0.91 to 1.18). With the true propensity: 1.4 to 1.9 pilot SEs from 1, trimmed 0.99 to 1.07, largest SE at most 2.7 SD, and no mechanism pushes the ratio's target above 1. The law needs no change (2.4 items 2 and 3) |
+| IID control power | Use a median form: the median paired IID/cluster SE ratio must have a 99% upper end below 0.95. An inert aggregation gives exactly 1. Power is 1.000 in every cell. Fix-4's mean form is reported. Flagged for the Opus review as a new statistic with its own threshold (5.3) |
+| ey1 on the covariate law | accepted (5.3) |
+| `known_propensity` arm | accepted, and **promoted** to a second gated configuration with its own floor (5.3) |
+| `pooled_centered` gated nowhere | accepted: the declared condition did not hold, and rev 2's rationale was wrong (5.3) |
+| failure bound 0.05 | accepted (5.3) |
+| closed-form sizing checked by simulation | accepted |
+| Lost fits (2.1%) | Outcome-class gaps in a training complement go through PR A's constant-target rule in PR C. Arm gaps stay refusals and count as lost in G1 (3.3) |
+
+Budget: S-e 12 → 20 CPU-h, total about 591.
+
+### Rev 3.3: S-i redesign after the declared run
+
+The S-i run (declaration `91cb39ae`, artifacts `cbbd634c`, reading `postrun-b.md`) followed the
+declared route for a failed paired clause: nothing ships, and the study is redesigned under a
+fresh declaration. The sizing is in `diag/sizing-output-rev33.txt`.
+
+| item | change |
+| --- | --- |
+| clause (ii) | Replaced by clause (ii'): on the firing draws, `oracle_node` minus `plugin` coverage (paired; c = 0 by construction), exact 99% lower end at least 0.05. The new clause measures the true omitted node's effect where it is flagged, not the quiet draws' own rare-event shortfall. Power is 1.000 from both the pilot and the run. Law B's 0.003 shows the clause can fail. The redesign is informed by the run, and why that is not gaming is stated in 5.5 |
+| withheld rows | A withheld arm's row is written with SE NaN, read as a withheld miss, and kept. Previously its SE was 0, the key was rejected and the draw lost. A design test with a mutation is added (5.5) |
+| seed stream | Fresh `SEED`, `RESAMPLING_SEED` and stream labels for the rerun (5.5) |
+| everything else | Unchanged: cells, R, firing floors, G2, zero cells, failure bound, clause (i), the primary and its declared owner, and the F31 rare-event reading |
+
+Budget: S-i rerun about 3 CPU-h within its declared 6. Total about 591 CPU-h.
+
+### Rev 3.4: the S-e design review
+
+Each finding of `design-review-c.md` (verdict "fix then run") and where rev 3.4 and PR C answer
+it. No finding is rejected.
+
+| finding | fix |
+| --- | --- |
+| B1: the estimated floor rides on a deflated control with power 0.555 that R cannot repair | deflation $0.85^2 \to 0.80^2$, sized from the committed pilot columns with no refit; plug-in power at least 0.999 in every cell of both configurations; the design test multiplies every control into the family product and asserts at least 0.95, and its mutation at $0.85^2$ reads the coin flip; `DEFLATED_PREDICTED_PASS` removed (5.3) |
+| B2: the predicted reds have no owner the ledger accepts | roadmap owner `X54-training-floor` (row and paragraph, as PR B's `X54-supplement-width`); `PREDICTED_RED_OWNERS` maps the predicted reds to it; `declared_route` assigns it to below-floor reds whose variance-ratio lower end passes; the design test asserts the id is in `owner_ids()` (5.3, 5.8) |
+| M1: the pooled constant-fold plain TMLE has no sweep kind | `constant_fold` (stacked) and `cv_evaluation+constant_fold` (fold-evaluated, `ate`/`ey1`/`ey0`) in `KINDS` with the twelve rows as `must_run`; the plot matrix covers both |
+| M2: plan and declaration disagree; the licensing route is prose | this revision (5.3, 5.8, 5.9); `declared_route` maps a summary to `unlicensed`, `calibrated`, `training floor` or `defect suspect`, tested on constructed summaries with a mutation per branch. 5.8's reading is restored: a must-fail control that does not fail in any cell withholds the configuration |
+| M3: run on the code that merges | `origin/main` merged into PR C before the redeclaration; the design test, the sweep and plot tests for the new kinds and the targeted suites rerun; the pilot readings did not move |
+| m1: the learned-rule conjunct has no test | a learned-rule fit on the stranded draw must still refuse with the learned-rule remedy; removing the conjunct fails it |
+| m2: `methods-learners.md` states the old refusal | rewritten, with the link to the one-value section; prose procedure run |
+| m3: predictive figures not reported | 0.718 (estimated) and 0.646 (known), in the design test and the declaration (5.3) |
+| m4: the known configuration is an oracle learner | switched to `treatment_probabilities=`; a design-test witness shows the oracle form the pilot used gives the same point, SE and status (5.3) |
+| m5: stale figures | budget measured at 1.5 to 2 CPU-h with the 20 CPU-h ceiling kept; 0.847 at 4,000 (5.3, 5.9) |
+
+Budget: S-e measured 1.5 to 2 CPU-h within its 20 ceiling. Total unchanged, about 591 CPU-h.
+
+### Rev 3.5: the S-e confirmation review
+
+The confirmation section of `design-review-c.md` finds every rev 3.4 fix in place except c-M1.
+Rev 3.5 and PR C answer it as the review writes it; no further review is needed.
+
+| finding | fix |
+| --- | --- |
+| c-M1: a chance red at or above the predicted floor has no declared reading, and the owner's text publishes the training-complement mechanism at 8 or 16 | `X54-training-floor` gains the reading `finite-sample (plug-in sizing)`, whose roadmap text cites the predictive figures 0.718 and 0.646 and does not name the mechanism; `declared_route` returns `(RED_OWNER, reading)` per owned cell and lists the non-monotone signature in `Route.non_monotone`; the fifth outcome `no floor (finite-sample)` (5.8) is reached only through a recorded entry in `NO_DEFECT_DIAGNOSES`. Design tests: a chance red at 8 or 16 raises the floor under the finite-sample reading; a red at the predicted floor and a non-monotone red below it read finite-sample; a red at 24 is a defect suspect without the flag and `no floor` with it. Mutations: the other configuration's flag, a red variance-ratio lower end at 24, and a flag on a configuration with a floor each leave the outcome unchanged; dropping the signature from the reading fails a test |
+
+Budget: unchanged.
+
+### Rev 3.6: the S-a and S-b design review
+
+Each finding of `design-review-d.md` (verdict "fix then run pilots") and where rev 3.6 and PR D answer
+it. No finding is rejected; three answers depart from the review's letter and say why.
+
+| finding | fix |
+| --- | --- |
+| B1: a failure of (C), the package-GLM refit or a withheld LTMLE estimate deletes (A)'s row | (C) is its own key `<fit>__jackknife`, and a raising main fit there never loses it; every (C) failure is a withheld miss with its trigger and error; the package-GLM refit is caught and recorded on (A)'s row; `reference_df` is checked only when an interval is supplied. Tests on `"unit"`-stream frames, a re-raise mutation, a package-GLM catch-all test, and a lost-draw accounting test where (C) keeps its rows (3.4) |
+| B2: the primary failure bound | `failure_bound=0.01` on both primaries; the property bound stays 0.05 (5.1, 5.2) |
+| B3: owner not in the table; three red routes unread | `X54-cluster-floor` row and paragraph in the roadmap and the ledger, with readings for lost-draw (availability), control and chance reds plus finite-sample and candidate readings; `RED_OWNER` in code; the design test asserts it is in `owner_ids()` (5.8) |
+| B4: the studies cannot leave the differential | the reviewed harness change: a module declares `DIFFERENTIAL_BUDGET` and `differential_cells()`, applied by `declared_subset`; both modules restored to `SYNTHETIC_MODULES`, `UNCOMMITTED_MODULES` and the clause-binding table; measured 300 and 190 CPU-seconds on one core. Departure: one group per family and construction rather than every fit and law at 4, the anchor and 39, which costs about 6 times as much and binds no further clause (3.4, 5.1, 5.2) |
+| M1: part (c) has no verdict rows | `few_cluster_candidate` (S7 `coverage_gain_clause` on each candidate/(A) pair) and `few_cluster_candidate_pooled` (per configuration, recomputed with the S7 fill), a module `PROPERTY_RULES` entry, and a post-run test that recomputes the floors and the (C) status from the committed rows. Clause (i) now uses the S7 bootstrap interval with `>=` (5.7) |
+| M2: d5 scored as its own floor family | removed from `ANCHORS` and the floor rule; configurations of `tmle_stacked` in part (c); d5 (A) verdicts and floor reading reported; its lost-share reds read `below floor (availability)` (5.1, 5.7, 5.8) |
+| M3: consequences in prose | `declared_route`, `outcomes` and `declared_outcome`, each branch tested on constructed summaries with a mutation (5.7, 5.8) |
+| M4: the pilot must produce more | seven outputs, the design test reading them, and the copied constants (5.1) |
+| M5: merge `origin/main` | merged before the fixes |
+| m1: constant-arm trigger published as `other` | `trigger_of` matches `constant_arm_cell`; every status in `TRIGGERS` tested, with a mutation |
+| m2: `sizing_inputs` reads rows, not requests | reads `requested_replicates`; tested on a cell with lost draws |
+| m3: no sweep kind for a withheld refit | `tmle_jackknife_refit_withheld` in `KINDS` and in the plot matrix (3.4) |
+| m4: refusal wording | "no published result shows that leave-one-cluster-out refits of {what} linearize" (3.4) |
+| m5: the lost half of the 4.4 accounting test | two lost main fits on S-b's `equal40` J10 at budget 40, read as misses by `property_accounting`, with the S7 fill on the candidate pair |
+| m6: (C) on separated study-GLM draws | (C)'s shown-only coverage split by `package_glm_raised` for both LTMLE families (5.7) |
+| m7: family names | `PACKAGE_FAMILIES`, tested against `FLOOR_FAMILY_NAMES` |
+| m8: budget provenance | S-a declared 60 CPU-h from measured refit costs, re-measured by the smokes (33 to 35) and the pilot against 75 (5.1, 5.9) |
+| m9: pooling the two mechanisms | clause (ii) runs per configuration and takes the conjunction, matching "the worse of the two" (5.7) |
+
+Budget: S-a 250 → 60, S-b 22 unchanged. Total about 591 → about 401 CPU-h.

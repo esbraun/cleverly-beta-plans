@@ -1,0 +1,18 @@
+{"case": "hazard", "n": 2000, "operation_s": 0.1423974390000069, "peak_rss_resource_mib": 268.078125, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 6, "threads": 1, "times": 2, "regimens": 2, "simultaneous": false, "survival_model": "hazard", "expanded_person_time_rows": 3681}, "estimate_names": ["risk_regimen[always @ t=1]", "risk_regimen[always @ t=2]", "risk_regimen[never @ t=1]", "risk_regimen[never @ t=2]", "ate_regimen[never vs always @ t=1]", "ate_regimen[never vs always @ t=2]"]}
+{"case": "hazard", "n": 100000, "operation_s": 2.5818874450000067, "peak_rss_resource_mib": 425.94921875, "metadata": {"seed": 20261114, "p": 2, "learner": "GLM binomial / sklearn logistic", "folds": 3, "targets": 6, "threads": 1, "times": 2, "regimens": 2, "simultaneous": false, "survival_model": "hazard", "expanded_person_time_rows": 183028}, "estimate_names": ["risk_regimen[always @ t=1]", "risk_regimen[always @ t=2]", "risk_regimen[never @ t=1]", "risk_regimen[never @ t=2]", "ate_regimen[never vs always @ t=1]", "ate_regimen[never vs always @ t=2]"]}
+MEM hazard n=100000 fit_peak=127.7MiB retained_at_fit_end=45.1MiB retained_result_only=36.6MiB
+      15.3 MiB R.repeats.[].fits
+      12.2 MiB R.repeats.[].mechanism
+       6.1 MiB R.repeats.[].replay_recipe
+       3.1 MiB R.repeats.[].initial_hazards
+       1.5 MiB R.estimates.risk_regimen[always .influence_curve
+       1.5 MiB R.estimates.risk_regimen[never @.influence_curve
+       1.5 MiB R.estimates.ate_regimen[never vs.influence_curve
+       1.5 MiB R.data.baseline
+       1.5 MiB R.data.treatment
+       0.8 MiB R.data.outcome
+       0.8 MiB R.data.weights
+       0.8 MiB R.repeats.[].folds
+       0.2 MiB R.data.uncensored
+       0.2 MiB R.data.event
+       0.0 MiB R.data.time_varying.[]
