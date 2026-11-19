@@ -213,3 +213,78 @@ On `claude/x54-part-d`, on top of `2a56e4cc`.
 Checks: narrow batch `-n 2` (cluster status, LTMLE status, status registry and reach, bootstrap note, jackknife, support, sweep, plot matrix, red-cell ledger, refusal codes, documentation, marginal, LTMLE bootstrap, floor design, row predicates): 7867 passed. Method-evidence for `clustered-few-cluster-tmle`, `few-cluster-floor-tmle`, `few-cluster-floor-cross-fitted-ltmle`: 183 passed, 30 skipped. Sphinx `-W`: clean. Prose: ledger unchanged, `test_documentation_prose.py` passes.
 
 Left open: multi-arm and stratum ATE aliases keep the default floor (outside the measured contrast); the fit-level support-key dependence tier still reads the family floor on an unmeasured LTMLE design (labels only); the marginal gate has no entry in the sweep `MUTATIONS`, covered by its own pin and mutation tests.
+
+## Confirmation (cf7d9bcc)
+
+I read `2a56e4cc..cf7d9bcc` (21 files). I probed a copy of `cf7d9bcc` extracted to the scratchpad
+with `git archive`, leaving the author's worktree untouched. I also ran the new tests with
+`-n 2`: `TestTheMarginalBoundsReadTheEstimandStatus`,
+`test_a_floor_fit_bounds_the_ate_and_refuses_an_arm_mean`,
+`TestTheFloorHoldsForTheMeasuredContrast` and the four new `test_support_review_fixes.py` tests.
+All 23 passed.
+
+**Verdict: fix then merge.** One small item, C1 below, remains. Every original finding is fixed.
+
+| item | confirmed |
+| --- | --- |
+| B1 | Fixed. `_withheld_status` returns `few_cluster_estimand_plugin`, so `marginal_sensitivity_bounds` refuses it with the record's reason ("labels its interval"). The `marginal_bounds` row resolves per named estimand (`_marginal_estimand_gated`). The new sweep kinds and plot families cover the mixed-status fit, and the mutation test fails as it should. |
+| B2 | Fixed. There is now a witness for `ey1` (floor 10, percentile range) beside `ate` (CI), a mutation that blinds the guard, and the measured-design LTMLE bootstrap split. |
+| m1 | Fixed, taking the stricter option. `measured_design` requires one binary node without censoring in sample, and two binary nodes with censoring when cross-fitted. Any other design reads every estimate at 20. The three-level and two-censored-node witnesses pass, and so does the mutation. |
+| m2, m4 to m7 | Wording confirmed. "main effect" is gone from both reader pages. |
+| m3 | Fixed. The evidence page reads "treat" and "do not treat". |
+| m8 | Fixed, with a witness and the `constant_node_plugin` control. |
+
+### Rulings on the author's open notes
+
+**Support-key dependence tier on an unmeasured LTMLE design: no better label, so not blocking.**
+
+- What I probed: in-sample LTMLE at 8 clusters on `multivalue_panel` (two nodes, a three-level
+  node, censoring), with `n_bootstrap=20`.
+- What every estimate gets, the contrast included:
+  - status `few_cluster_estimand_plugin`;
+  - label `experimental`;
+  - t(6);
+  - a cluster bootstrap that is a diagnostic below 20.
+- Why the label cannot be better: `support_for` makes any shown status experimental, so the "t"
+  tier the key reads cannot license a row.
+- The bootstrap is right only because of the `unmeasured` branch in `attach_bootstrap`. That
+  branch keys on the parameter status. So the key's tier and the status are coupled:
+  - If a later change stamps `few_cluster_plugin` on these fits without also making
+    `floor_family(key)` aware of the design, the key still reads "t".
+  - Its bootstrap would then print as a CI.
+  - Any such change must move both together.
+
+**C1 (small, the reason for fix then merge). The status text is false on an unmeasured
+design.**
+
+- The text, for the case probed above:
+  - `result.inference_status` is `few_cluster_estimand_plugin` for the whole fit.
+  - The summary note reads: "This fit has enough clusters for its measured effect, but this
+    estimate is not that effect" (`_inference_status.py:827`).
+  - The note covers `ate_regimen[always vs never]` too.
+  - The record's `reason` likewise speaks of "a measured fit family that reads at least its
+    family's floor".
+- Why it is false here:
+  - The fit has no measured effect.
+  - The contrast is that effect, on a design no cell measured.
+  - The case is common: multi-node in-sample LTMLE at 6 to 19 clusters.
+- Fix, either of these:
+  - (a) Reword `plain_reason`, `reason`, `assessment_note` and `shown_reason` so that they also
+    cover "this fit's design is not the one the floor study measured". This is the smallest
+    change, and labels are unchanged.
+  - (b) Read the fit's family floor only on a measured design: `_inference_status` passes
+    `family=None` when `measured_design` is false, so these fits take `few_cluster_plugin`. In
+    the same change, make `floor_family(key)` design-aware, for example a `measured_design`
+    qualifier on the key. Then the dependence tier reads `below_floor` and the bootstrap stays
+    a diagnostic.
+  - (a) is enough for this PR. (b) is the cleaner end state.
+  - Add a summary-text assertion to `test_an_unmeasured_design_keeps_the_default_floor`.
+
+**Multi-arm and stratum ATE aliases keep the default floor: acceptable.** No cell measured
+`ate[b vs a]` on more than two arms, or a stratum ATE. Keeping 10 is conservative, and the
+family floor still counts the fewest clusters in a stratum. No change is needed.
+
+**Marginal gate with no sweep `MUTATIONS`/`SEAMS` entry: acceptable.** The gate has its own
+witness (`ey0` refuses, `ate` bounds) and a mutation that serves a bound. The new sweep kinds pin
+the row's outcome on both estimands. A sweep mutation would add coverage without catching a new
+failure, so I would not require one.
