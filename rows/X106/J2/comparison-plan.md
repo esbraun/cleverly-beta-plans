@@ -802,3 +802,109 @@ files) plus the J2e file.
 A design review of this revision (Opus medium), an implementation review of the J2f diff, and an
 acceptance review, as for every subpart. Bitwise, so no study moves (plan 2.4). Rollback: a2 and
 a4 are separate commits, and the `held` store goes with a2.
+
+### Rev 6 changes after the J2f reviews
+
+[design-review-j2f.md](design-review-j2f.md) was REVISE (a2) and READY WITH CHANGES (a4);
+[implementation-review-j2f.md](implementation-review-j2f.md) was REVISE on one missing test.
+Every finding is adopted; the J2f head is now `e2d2d4d` (two commits: a2 with the held store and
+its tests, `674dcab`; a4 with its tests).
+
+1. **a2 gets its own cell, and every timed cell a sentinel that differs.** Sentinel `J2f`: the
+   source hash of `longitudinal/data.py`, which differs between main, a2 alone and a2 + a4.
+   - **J2f-T3**, I8 100k, main against `674dcab` (a2 alone): stage wall, baseline over
+     candidate, lower bound at least 1.05. A 5-pair pilot (seed 137, balanced order) sizes it by
+     the 2.2 rule; a pilot ratio at or below 1.05 is REVISE for a2, and a2 and a4 then stay
+     withdrawn together (a4 alone is not worth its own subpart).
+   - **J2f-T2** (a4's share, descriptive): `674dcab` against `e2d2d4d`, I8 100k, 3 pairs,
+     seed 129; and the `from_frame` kernel (`k_presence`, median of three builds after a warm
+     build) for the same two arms, 3 pairs, seed 139, with the per-arm spread.
+2. **The rev 2 rule "the pilot sets the T1 limit" is retired** for J2f; T1's limit is the 1.10
+   fixed in rev 5 before the profile ran. The profile was a pass/fail gate and an earlier round
+   drifted between batches, so T1 is sized conservatively: 15 pairs (the 2.2 count at a pilot
+   ratio of 1.15 with the profile's upper 80% SD), seed 121, in balanced order (`drive.py
+   --balanced` alternates the arm order pair by pair; four of the profile's five pairs ran the
+   baseline first). T3's acceptance pairs (seed 141) are balanced too.
+3. **A wide-covariate memory cell.** `w8` (end of study, T = 8, 22 baseline covariates and five
+   per node after the first, regularized outcome learner because the noise columns put the GLM
+   at separation) at 100k joins P1 and R1 (traced, one run per arm, repeated once). The held
+   store's bound is restated as "one copy of the cleaned blocks per panel object read in the
+   draw" (one panel per draw today), in the module and `held` docstrings, and a fast test now
+   checks the held bytes equal `8 n (p_0 + Σ_t p_t)` and that the store is empty after the fit.
+   I32 covers large T; 1m needs no limit.
+4. **Witnesses for every keying decision**, each with a mutation control that fails it by name
+   (`evidence/2026-11-19-j2f/mutations.log`): two panels read in one cache keep their own
+   blocks (held key); the windows of several nodes held at once are each their own (window key,
+   `time`); the design with and without the current arm differ (`include_current`); a4's float
+   path widened to every float subclass fails the `longdouble` case; a4 forced to the per-cell
+   loop fails a new guard through `from_frame`. The cleaned-blocks test now uses a survival panel
+   whose covariates are missing after the event, so the fill acts.
+5. **Bitwise list.** Every configuration of `evidence/2026-11-19-j2f/bitcells.py`: 48 cells (30
+   non-hazard, 18 hazard), including five new ones: string treatment labels at both nodes,
+   numeric covariates handed over as objects, and three refusals (a string baseline column,
+   `None` in a covariate, `pd.NA` in a covariate). A refusal cell compares the exception type
+   and message across arms. (`pd.NA` in an object covariate raises a `TypeError` on main too, a
+   crash rather than a `DataError`; recorded, not changed here.)
+6. **Read-only designs.** The refusal change stated in "J2a" holds for a2's designs: a learner
+   that writes into `X` at predict time raises NumPy's `ValueError` (fast test). The search for
+   writes into a returned history or design on main `2e52eb6`
+   (`grep -rnE "(covariate_history|window_covariates|history_design)\([^)]*\)\s*\[[^]]*\]\s*(=[^=]|\+=|-=|\*=)" src tests`)
+   finds none. `survival/_chunked.py` copies the fit context into its threads; a race there only
+   computes a value twice.
+7. **Commits and docs.** a2's commit carries the held store and its own tests, a4's commit its
+   own, so either reverts alone. The public docstrings of `covariate_history`,
+   `window_covariates` and `history_design` say the matrix may be shared and read-only inside a
+   fit. After acceptance the roadmap X106 (j) sentence gains J2f, with `python -m tests.prose`
+   and the Sphinx build. The `longdouble('1e400')` case is skipped where `longdouble` is
+   `float64`.
+
+## Rev 7: a2 REVISE again, a4 alone (2026-11-19, after the rev 6 pilots, before any rev 7 run)
+
+Rev 6 stage 1 (`evidence/2026-11-19-j2f/`, `runs1.sh`):
+
+- Bitwise: 48 of 48 configurations equal (main `2e52eb6` against `e2d2d4d`), refusals with
+  equal type and message.
+- P1/R1 (traced, two runs per arm, equal): traced peak c/b E8 1.020, D8 1.017, I8 1.016,
+  I32 1.015, S8 1.004, W8 0.941; retained 1.000 on all six. All within 1.05 and 1.01.
+- P2 pilots (5 pairs, seed 123): incremental RSS c/b at most 1.025 upper on every fixture
+  (I32's difference is +30 MiB, inside the ratio limit).
+- N1, N2 pilots within limits.
+- **T3, a2 alone** (`pilot-t3.log`, 5 balanced pairs, seed 137): 1.093 [1.030, 1.160],
+  sd_log 0.048. The 2.2 count against 1.05 is 56 pairs, above 30: **REVISE for a2** under plan
+  2.2. a2 is withdrawn again; it re-enters only with a new revision whose pilot sizes it at 30
+  pairs or fewer against a limit declared before the pilot.
+
+The profile's 1.180 for a2 + a4 against a2's 1.093 says a4 carries a share of its own; a4 holds
+no memory and needs nothing of a2. So **J2f becomes a4 alone**: branch
+`claude/x106-part-j2f-a4`, head `4a2d13a` (main `2e52eb6` plus the a4 commit with its tests;
+the a2 tests, witnesses and the held store leave with a2). Sentinel `J2f` (the hash of
+`data.py`), `sentinels-J2f-a4only.json`.
+
+| cell | fixture | measure | limit | pairs, seed |
+| --- | --- | --- | --- | --- |
+| J2f-T4 | I8, 100k, main against `4a2d13a` | stage wall, b/c | lower bound at least 1.05 | 5-pair balanced pilot (seed 143), count by the 2.2 rule, REVISE above 30 or at a pilot ratio at or below 1.05; acceptance pairs balanced, seed 149 |
+| J2f-P2a | the T4 pairs | incremental stage peak RSS, c/b | upper at most 1.05 or the 20 MiB floor | the T4 pairs |
+| J2f-N1a | `long_tmle` 10k, `--laps 5` | wall and incremental RSS | 1.10 or 0.05 s floor; 1.05 or 20 MiB floor | 5-pair pilot (seed 145), count on differences; acceptance seed 151 |
+| J2f-K | `k_presence` (`from_frame` on the I8 panel, median of three builds after a warm build) | build time, descriptive | none | 3 pairs, seed 147 |
+
+Bitwise: the 48 configurations, main against `4a2d13a`. Mutation controls: the two a4 controls
+of rev 6 change 4 (widened float path; forced per-cell loop), re-run on the a4 branch. Reviews:
+an implementation review of the a4-only diff and an acceptance review. Every count goes into the
+packet, committed before its acceptance pairs.
+
+### Rev 7 result: a4 REVISE; a2 and a4 stay withdrawn
+
+`evidence/2026-11-19-j2f/runs2.sh`:
+
+- Bitwise: 48 of 48 configurations equal, main against `4a2d13a`.
+- **T4, a4 alone** (`pilot-t4.log`, 5 balanced pairs, seed 143): I8 100k stage wall
+  1.046 [1.019, 1.075], at or below the declared 1.05, so **REVISE** under the rev 7 rule. P2a
+  1.003 (upper 1.019) and N1a (long_tmle 10k: wall 0.80, RSS 0.99) within limits.
+- **K, the `from_frame` kernel** (descriptive, 3 pairs, seed 147): building the I8 panel at 100k
+  takes 1.08 s on main and 0.52 s with a4 (2.08x [2.01, 2.16]).
+
+Both components are withdrawn again, by their declared rules: a2 needs 56 pairs at 1.093 against
+1.05, and a4's fit-level gain is 1.046 against 1.05. No acceptance pairs ran and no PR is
+opened; the branches `claude/x106-part-j2f` and `claude/x106-part-j2f-a4` stay as records.
+A future revision could claim a4 on what it changes, the `from_frame` build, with a limit
+declared before a fresh pilot; this revision does not move its claim after seeing the data.
