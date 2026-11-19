@@ -1206,3 +1206,71 @@ preview; docs. Reverting the first removes the refusal and changes nothing else.
 Design review (Opus medium, independent) of this revision before implementation; implementation
 review of the diff; acceptance review of the packet (`acceptance-j2d.md`). Every count above is
 committed before the runs it governs.
+
+## Rev 9a: J2g, hazard held cells counted by key (2026-11-19, found by the J2d design review)
+
+The J2d design review (finding 2) found deterministic path fits beyond eight nodes far above any
+J2d constant. The source is `hazard._held_cells`: it built the follower indicator
+`observed[:, :, None] == arange(K)`, an `(n, T, K)` boolean array, plus its `&` with the at-risk
+mask and the event masks. On a path fit `K` is the number of distinct observed treatment prefixes,
+which grows with both n and T, so this array grew faster than linearly in n: a deterministic path
+fit at `T = 12` peaked at 187.6 MiB traced at 5k and 546.3 MiB at 10k on main `2e52eb6`. J2g goes
+first, as its own PR, because J2d's constants are fitted on top of it.
+
+Baseline: main `2e52eb6`. Candidate: `claude/x106-part-j2g` `468e914`. Mode E (the held cells are
+exactly equal, so every result is bitwise). Evidence: `evidence/2026-11-19-j2g/`, scripts copied
+from `evidence/2026-11-19-j2e/`.
+
+### What changes
+
+`_held_cells` takes the follower rows once (`np.nonzero` of at risk, positive weight and a key in
+`[0, K)`), forms the `(node, key)` index of each, and counts with `np.bincount`: presence, events
+of each cause and event-free rows per cell. A cell is empty for cause `j` when it has followers and
+no event of `j`, and full when it has followers and none without an event, as before. Counts of
+0/1 values are exact, so the three outputs are equal to the dense ones. The bounded-node handling
+is unchanged. Memory falls from `O(nTK)` to `O(n_followers + TKJ)`.
+
+Not changed: `hazard_backward.soft_held_cells` and `separable._held_cells`, whose key sets are the
+treatment levels (small and fixed); J2d's grid measures both families.
+
+### Cells (declared in `runs.sh` before the runs)
+
+| cell | fixture | measure | limit |
+| --- | --- | --- | --- |
+| J2g-M1 | `path_t12` at 10k (deterministic path fit, 12 nodes, two static regimens), 5 pairs traced | fit traced peak, candidate over baseline | upper95 at most 0.25 |
+| J2g-P1 | `path_t12` at 10k, 5 pairs, median of 3 laps | stage seconds, candidate over baseline | upper95 at most 1.05 |
+| J2g-P2 | `hazard_t8` at 100k, 7 pairs | stage seconds, candidate over baseline | upper95 at most 1.05 |
+| J2g-P3 | assessment `hazard` at 10k, 8 pairs, median of 5 laps | stage seconds, candidate over baseline | upper95 at most 1.05 |
+
+A cell short of pairs follows `stats.py`'s `pairs_needed` once. Sentinel: the code hash of
+`hazard._held_cells` (`sentinels-J2g.json`); every run checks it and its arm's HEAD.
+
+### Bitwise
+
+`bitcells.py` (copy of J2e's, both arms post-J2e so the `hazard_clever` normaliser reads the same
+width on both) at 10k, one run per arm: the 18 J2e hazard cells plus deterministic path fits at
+4, 8 and 12 nodes and a policy path fit at 8 nodes with coins at nodes 1 to 3. A policy fit with a
+coin at all eight nodes meets the path cap (H17) on both arms with the same refusal. 23 of 23 cells
+equal (`bitcompare.out`).
+
+### Tests and control
+
+`tests/unit/test_hazard_held_cells.py`: equality with a dense reference over 200 random inputs
+for level keys and prefix keys, a bounded-node case, and a memory witness (traced peak below
+`n·T·K/10` at n = 20,000, T = 6, K = 500). Mutation control: restoring the dense body fails the
+witness (`test_the_cells_never_build_an_n_by_t_by_k_array`, 120.1 MB against the 6.0 MB limit) and
+passes the three equality tests. The hazard, boundary-node, point-survival hazard and separable
+test files pass on the candidate (1,082 passed, 4 skipped).
+
+### Result and rev 9a declarations
+
+`acceptance-j2g.md` holds the table. M1 failed at its declared limit (0.482 against 0.25) on the
+coin panel, which has few distinct prefixes; rev 9a then declared M1b on the J2d grid fixture
+(limit 0.25, 3 pairs traced; result 0.145), P1's extension to the 51 pairs `stats.py` asked for
+(upper95 1.001), and P3's reading on paired differences against the plan 2.2 small-data floor of
+0.05 s, which the first declaration omitted (upper95 +0.026 s). P2 passed as declared (1.049).
+
+### Studies, docs, rollback
+
+No study result can move (bitwise). No reader-facing claim changes; the roadmap X106 entry names
+J2g. Rollback: revert the one commit.

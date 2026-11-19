@@ -1,0 +1,33 @@
+wide est=ltmle_eos T=4 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 35.5 MiB 1.1 s 
+wide est=ltmle_eos T=8 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 44.8 MiB 2.1 s 
+wide est=ltmle_eos T=4 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 117.9 MiB 2.6 s 
+wide est=ltmle_eos T=8 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 127.2 MiB 4.6 s 
+wide est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 43.5 MiB 1.3 s 
+wide est=ltmle_eos T=8 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 56.4 MiB 3.2 s 
+wide est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=128 B=None k=0 ok 140.5 MiB 5.6 s 
+wide est=ltmle_eos T=8 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 153.4 MiB 6.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 59.3 MiB 2.9 s 
+wide est=ltmle_eos T=8 R=4 folds=3 H=1 J=1 P=32 B=None k=0 refused 79.6 MiB 3.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=4 folds=3 H=1 J=1 P=128 B=None k=0 ok 185.7 MiB 8.5 s 
+wide est=ltmle_eos T=8 R=4 folds=3 H=1 J=1 P=128 B=None k=0 refused 205.9 MiB 8.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=1 folds=3 H=4 J=1 P=32 B=None k=0 ok 35.8 MiB 2.1 s 
+wide est=ltmle_surv T=8 R=1 folds=3 H=8 J=1 P=32 B=None k=0 ok 59.7 MiB 4.4 s 
+wide est=ltmle_surv T=4 R=1 folds=3 H=4 J=1 P=128 B=None k=0 ok 118.2 MiB 7.5 s 
+wide est=ltmle_surv T=8 R=1 folds=3 H=8 J=1 P=128 B=None k=0 refused 127.5 MiB 13.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=32 B=None k=0 ok 47.0 MiB 2.9 s 
+wide est=ltmle_surv T=8 R=2 folds=3 H=8 J=1 P=32 B=None k=0 refused 82.0 MiB 6.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=128 B=None k=0 refused 140.8 MiB 12.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=2 folds=3 H=8 J=1 P=128 B=None k=0 refused 153.7 MiB 13.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=4 folds=3 H=4 J=1 P=32 B=None k=0 ok 70.8 MiB 5.4 s 
+wide est=ltmle_surv T=8 R=4 folds=3 H=8 J=1 P=32 B=None k=0 refused 91.8 MiB 7.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=4 folds=3 H=4 J=1 P=128 B=None k=0 refused 185.9 MiB 12.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=4 folds=3 H=8 J=1 P=128 B=None k=0 refused 206.2 MiB 10.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 43.4 MiB 1.5 s 
+wide est=sdr T=8 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 62.0 MiB 3.1 s 
+wide est=sdr T=4 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 125.8 MiB 3.9 s 
+wide est=sdr T=8 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 142.4 MiB 7.6 s 
+wide est=sdr T=4 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 55.0 MiB 1.9 s 
+wide est=sdr T=8 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 90.4 MiB 3.7 s 
+wide est=sdr T=4 R=2 folds=3 H=1 J=1 P=128 B=None k=0 ok 152.0 MiB 6.2 s 
+wide est=sdr T=8 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 175.9 MiB 7.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 83.5 MiB 2.7 s 

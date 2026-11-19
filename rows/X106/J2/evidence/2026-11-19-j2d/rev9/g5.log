@@ -1,0 +1,197 @@
+im est=ltmle_eos T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 1.7 MiB 0.1 s 
+im est=ltmle_eos T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 1.8 MiB 0.2 s 
+im est=ltmle_eos T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.6 MiB 0.1 s 
+im est=ltmle_eos T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 2.8 MiB 0.2 s 
+im est=ltmle_eos T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.1 s 
+im est=ltmle_eos T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 4.8 MiB 0.3 s 
+im est=ltmle_eos T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.9 MiB 0.2 s 
+im est=ltmle_eos T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 3.0 MiB 0.4 s 
+im est=ltmle_eos T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.6 MiB 0.2 s 
+im est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 4.9 MiB 0.4 s 
+im est=ltmle_eos T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.1 MiB 0.4 s 
+im est=ltmle_eos T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 8.8 MiB 0.6 s 
+im est=ltmle_eos T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 5.5 MiB 0.4 s 
+im est=ltmle_eos T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.7 MiB 0.8 s 
+im est=ltmle_eos T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.7 MiB 0.5 s 
+im est=ltmle_eos T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 9.3 MiB 0.9 s 
+im est=ltmle_eos T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 refused 12.3 MiB 0.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_eos T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 refused 13.1 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.2 MiB 0.1 s 
+im est=sdr T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 3.3 MiB 0.3 s 
+im est=sdr T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 3.8 MiB 0.1 s 
+im est=sdr T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.3 MiB 0.3 s 
+im est=sdr T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 6.8 MiB 0.2 s 
+im est=sdr T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 9.4 MiB 0.4 s 
+im est=sdr T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.2 MiB 0.2 s 
+im est=sdr T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 6.3 MiB 0.5 s 
+im est=sdr T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 7.2 MiB 0.3 s 
+im est=sdr T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 10.3 MiB 0.6 s 
+im est=sdr T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 13.1 MiB 0.3 s 
+im est=sdr T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 18.3 MiB 1.3 s 
+im est=sdr T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.2 MiB 0.6 s 
+im est=sdr T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 12.2 MiB 1.5 s 
+im est=sdr T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 14.0 MiB 0.6 s 
+im est=sdr T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 20.2 MiB 2.2 s 
+im est=sdr T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 refused 13.7 MiB 0.6 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 refused 23.0 MiB 2.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ipsi T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 3.5 MiB 0.1 s 
+im est=ipsi T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.3 s 
+im est=ipsi T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.2 s 
+im est=ipsi T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 6.4 MiB 0.5 s 
+im est=ipsi T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.3 MiB 0.3 s 
+im est=ipsi T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 10.9 MiB 0.5 s 
+im est=ipsi T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 5.9 MiB 0.3 s 
+im est=ipsi T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 8.0 MiB 1.3 s 
+im est=ipsi T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.3 MiB 0.6 s 
+im est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 11.6 MiB 1.4 s 
+im est=ipsi T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 15.6 MiB 0.5 s 
+im est=ipsi T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 20.8 MiB 1.7 s 
+im est=ipsi T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 10.7 MiB 0.5 s 
+im est=ipsi T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 15.0 MiB 1.7 s 
+im est=ipsi T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 16.1 MiB 0.8 s 
+im est=ipsi T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 22.3 MiB 2.3 s 
+im est=ipsi T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 30.3 MiB 1.0 s 
+im est=ipsi T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 40.7 MiB 2.4 s 
+im est=ltmle_surv T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 1.8 MiB 0.3 s 
+im est=ltmle_surv T=2 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 2.0 MiB 0.2 s 
+im est=ltmle_surv T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 1.9 MiB 0.3 s 
+im est=ltmle_surv T=2 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 2.1 MiB 0.5 s 
+im est=ltmle_surv T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.7 MiB 0.2 s 
+im est=ltmle_surv T=2 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 3.1 MiB 0.1 s 
+im est=ltmle_surv T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 2.8 MiB 0.2 s 
+im est=ltmle_surv T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 3.3 MiB 0.6 s 
+im est=ltmle_surv T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.4 s 
+im est=ltmle_surv T=2 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 5.5 MiB 0.2 s 
+im est=ltmle_surv T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 4.9 MiB 0.4 s 
+im est=ltmle_surv T=2 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 6.0 MiB 0.6 s 
+im est=ltmle_surv T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.9 MiB 0.3 s 
+im est=ltmle_surv T=4 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 3.4 MiB 0.5 s 
+im est=ltmle_surv T=4 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 3.9 MiB 0.3 s 
+im est=ltmle_surv T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 3.1 MiB 0.6 s 
+im est=ltmle_surv T=4 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 3.7 MiB 0.7 s 
+im est=ltmle_surv T=4 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 4.3 MiB 0.6 s 
+im est=ltmle_surv T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.7 MiB 0.5 s 
+im est=ltmle_surv T=4 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 5.6 MiB 0.6 s 
+im est=ltmle_surv T=4 R=2 folds=1 H=4 J=1 P=2 B=None k=0 ok 6.8 MiB 0.6 s 
+im est=ltmle_surv T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.0 MiB 0.7 s 
+im est=ltmle_surv T=4 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 6.1 MiB 0.8 s 
+im est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 7.5 MiB 0.8 s 
+im est=ltmle_surv T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.2 MiB 0.5 s 
+im est=ltmle_surv T=4 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 10.1 MiB 0.6 s 
+im est=ltmle_surv T=4 R=4 folds=1 H=4 J=1 P=2 B=None k=0 ok 12.6 MiB 0.7 s 
+im est=ltmle_surv T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 8.8 MiB 0.7 s 
+im est=ltmle_surv T=4 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 11.3 MiB 1.2 s 
+im est=ltmle_surv T=4 R=4 folds=3 H=4 J=1 P=2 B=None k=0 ok 14.2 MiB 1.5 s 
+im est=ltmle_surv T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 5.4 MiB 0.4 s 
+im est=ltmle_surv T=8 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 7.9 MiB 0.8 s 
+im est=ltmle_surv T=8 R=1 folds=1 H=8 J=1 P=2 B=None k=0 ok 9.5 MiB 0.9 s 
+im est=ltmle_surv T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.7 MiB 0.9 s 
+im est=ltmle_surv T=8 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 8.9 MiB 1.6 s 
+im est=ltmle_surv T=8 R=1 folds=3 H=8 J=1 P=2 B=None k=0 ok 10.9 MiB 1.6 s 
+im est=ltmle_surv T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 refused 7.9 MiB 0.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=2 folds=1 H=4 J=1 P=2 B=None k=0 refused 12.9 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=2 folds=1 H=8 J=1 P=2 B=None k=0 refused 15.8 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 refused 8.3 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=2 folds=3 H=4 J=1 P=2 B=None k=0 refused 13.5 MiB 2.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=2 folds=3 H=8 J=1 P=2 B=None k=0 refused 17.1 MiB 1.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 refused 10.5 MiB 0.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=1 H=4 J=1 P=2 B=None k=0 refused 15.3 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=1 H=8 J=1 P=2 B=None k=0 refused 18.2 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 refused 10.8 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=3 H=4 J=1 P=2 B=None k=0 refused 15.9 MiB 1.7 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ltmle_surv T=8 R=4 folds=3 H=8 J=1 P=2 B=None k=0 refused 19.6 MiB 2.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 2.4 MiB 0.1 s 
+im est=sdr_surv T=2 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 2.9 MiB 0.1 s 
+im est=sdr_surv T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 3.5 MiB 0.5 s 
+im est=sdr_surv T=2 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 4.1 MiB 0.5 s 
+im est=sdr_surv T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.0 MiB 0.1 s 
+im est=sdr_surv T=2 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 5.2 MiB 0.1 s 
+im est=sdr_surv T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.5 MiB 0.4 s 
+im est=sdr_surv T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 6.8 MiB 0.5 s 
+im est=sdr_surv T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 7.3 MiB 0.3 s 
+im est=sdr_surv T=2 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 9.7 MiB 0.3 s 
+im est=sdr_surv T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 9.7 MiB 0.6 s 
+im est=sdr_surv T=2 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 12.5 MiB 0.5 s 
+im est=sdr_surv T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.3 s 
+im est=sdr_surv T=4 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 6.0 MiB 0.3 s 
+im est=sdr_surv T=4 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 7.9 MiB 0.3 s 
+im est=sdr_surv T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 6.5 MiB 0.9 s 
+im est=sdr_surv T=4 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 8.2 MiB 0.7 s 
+im est=sdr_surv T=4 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 10.3 MiB 1.2 s 
+im est=sdr_surv T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 7.8 MiB 0.3 s 
+im est=sdr_surv T=4 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 10.9 MiB 0.4 s 
+im est=sdr_surv T=4 R=2 folds=1 H=4 J=1 P=2 B=None k=0 ok 14.7 MiB 0.4 s 
+im est=sdr_surv T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 10.5 MiB 0.8 s 
+im est=sdr_surv T=4 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 14.5 MiB 0.8 s 
+im est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 18.8 MiB 1.2 s 
+im est=sdr_surv T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 14.2 MiB 0.5 s 
+im est=sdr_surv T=4 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 20.7 MiB 0.6 s 
+im est=sdr_surv T=4 R=4 folds=1 H=4 J=1 P=2 B=None k=0 ok 28.3 MiB 0.6 s 
+im est=sdr_surv T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 19.0 MiB 1.2 s 
+im est=sdr_surv T=4 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 27.0 MiB 1.4 s 
+im est=sdr_surv T=4 R=4 folds=3 H=4 J=1 P=2 B=None k=0 ok 35.7 MiB 1.8 s 
+im est=sdr_surv T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.8 MiB 0.6 s 
+im est=sdr_surv T=8 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 18.3 MiB 0.8 s 
+im est=sdr_surv T=8 R=1 folds=1 H=8 J=1 P=2 B=None k=0 ok 24.7 MiB 0.8 s 
+im est=sdr_surv T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 12.6 MiB 1.3 s 
+im est=sdr_surv T=8 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 24.1 MiB 2.0 s 
+im est=sdr_surv T=8 R=1 folds=3 H=8 J=1 P=2 B=None k=0 ok 31.5 MiB 2.2 s 
+im est=sdr_surv T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 refused 9.4 MiB 0.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=2 folds=1 H=4 J=1 P=2 B=None k=0 refused 22.4 MiB 0.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=2 folds=1 H=8 J=1 P=2 B=None k=0 refused 31.0 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 refused 15.0 MiB 1.4 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=2 folds=3 H=4 J=1 P=2 B=None k=0 refused 25.4 MiB 1.6 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=2 folds=3 H=8 J=1 P=2 B=None k=0 refused 34.0 MiB 1.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 refused 12.1 MiB 0.4 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=1 H=4 J=1 P=2 B=None k=0 refused 25.1 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=1 H=8 J=1 P=2 B=None k=0 refused 33.7 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 refused 21.4 MiB 1.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=3 H=4 J=1 P=2 B=None k=0 refused 31.8 MiB 2.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=sdr_surv T=8 R=4 folds=3 H=8 J=1 P=2 B=None k=0 refused 40.4 MiB 1.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+im est=ipsi_surv T=2 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 3.4 MiB 0.1 s 
+im est=ipsi_surv T=2 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 3.8 MiB 0.1 s 
+im est=ipsi_surv T=2 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 4.5 MiB 0.3 s 
+im est=ipsi_surv T=2 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 5.1 MiB 0.3 s 
+im est=ipsi_surv T=2 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 4.6 MiB 0.2 s 
+im est=ipsi_surv T=2 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 6.1 MiB 0.2 s 
+im est=ipsi_surv T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 6.4 MiB 0.3 s 
+im est=ipsi_surv T=2 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 7.7 MiB 0.4 s 
+im est=ipsi_surv T=2 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.5 MiB 0.2 s 
+im est=ipsi_surv T=2 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 11.6 MiB 0.2 s 
+im est=ipsi_surv T=2 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 10.9 MiB 0.5 s 
+im est=ipsi_surv T=2 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 14.0 MiB 0.5 s 
+im est=ipsi_surv T=4 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 5.5 MiB 0.2 s 
+im est=ipsi_surv T=4 R=1 folds=1 H=2 J=1 P=2 B=None k=0 ok 6.8 MiB 0.3 s 
+im est=ipsi_surv T=4 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 9.1 MiB 0.3 s 
+im est=ipsi_surv T=4 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 7.8 MiB 0.5 s 
+im est=ipsi_surv T=4 R=1 folds=3 H=2 J=1 P=2 B=None k=0 ok 9.4 MiB 0.6 s 
+im est=ipsi_surv T=4 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 11.4 MiB 0.7 s 
+im est=ipsi_surv T=4 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 8.6 MiB 0.3 s 
+im est=ipsi_surv T=4 R=2 folds=1 H=2 J=1 P=2 B=None k=0 ok 12.5 MiB 0.3 s 
+im est=ipsi_surv T=4 R=2 folds=1 H=4 J=1 P=2 B=None k=0 ok 17.1 MiB 0.4 s 
+im est=ipsi_surv T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 11.5 MiB 0.8 s 
+im est=ipsi_surv T=4 R=2 folds=3 H=2 J=1 P=2 B=None k=0 ok 15.4 MiB 0.8 s 
+im est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 20.0 MiB 1.0 s 
+im est=ipsi_surv T=4 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 16.1 MiB 0.4 s 
+im est=ipsi_surv T=4 R=4 folds=1 H=2 J=1 P=2 B=None k=0 ok 23.8 MiB 0.5 s 
+im est=ipsi_surv T=4 R=4 folds=1 H=4 J=1 P=2 B=None k=0 ok 33.2 MiB 0.7 s 
+im est=ipsi_surv T=4 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 20.9 MiB 1.0 s 
+im est=ipsi_surv T=4 R=4 folds=3 H=2 J=1 P=2 B=None k=0 ok 28.6 MiB 1.4 s 
+im est=ipsi_surv T=4 R=4 folds=3 H=4 J=1 P=2 B=None k=0 ok 38.0 MiB 1.6 s 
+im est=ipsi_surv T=8 R=1 folds=1 H=1 J=1 P=2 B=None k=0 ok 9.3 MiB 0.5 s 
+im est=ipsi_surv T=8 R=1 folds=1 H=4 J=1 P=2 B=None k=0 ok 20.5 MiB 0.6 s 
+im est=ipsi_surv T=8 R=1 folds=1 H=8 J=1 P=2 B=None k=0 ok 28.3 MiB 0.7 s 
+im est=ipsi_surv T=8 R=1 folds=3 H=1 J=1 P=2 B=None k=0 ok 14.2 MiB 1.4 s 
+im est=ipsi_surv T=8 R=1 folds=3 H=4 J=1 P=2 B=None k=0 ok 24.3 MiB 1.5 s 
+im est=ipsi_surv T=8 R=1 folds=3 H=8 J=1 P=2 B=None k=0 ok 32.2 MiB 2.1 s 
+im est=ipsi_surv T=8 R=2 folds=1 H=1 J=1 P=2 B=None k=0 ok 16.7 MiB 0.5 s 
+im est=ipsi_surv T=8 R=2 folds=1 H=4 J=1 P=2 B=None k=0 ok 39.0 MiB 0.9 s 
+im est=ipsi_surv T=8 R=2 folds=1 H=8 J=1 P=2 B=None k=0 ok 54.8 MiB 1.1 s 
+im est=ipsi_surv T=8 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 22.3 MiB 1.5 s 
+im est=ipsi_surv T=8 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 44.7 MiB 2.3 s 
+im est=ipsi_surv T=8 R=2 folds=3 H=8 J=1 P=2 B=None k=0 ok 60.6 MiB 3.0 s 
+im est=ipsi_surv T=8 R=4 folds=1 H=1 J=1 P=2 B=None k=0 ok 31.4 MiB 0.8 s 
+im est=ipsi_surv T=8 R=4 folds=1 H=4 J=1 P=2 B=None k=0 ok 76.0 MiB 1.7 s 
+im est=ipsi_surv T=8 R=4 folds=1 H=8 J=1 P=2 B=None k=0 ok 107.6 MiB 1.9 s 
+im est=ipsi_surv T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 40.8 MiB 2.0 s 
+im est=ipsi_surv T=8 R=4 folds=3 H=4 J=1 P=2 B=None k=0 ok 85.6 MiB 4.0 s 
