@@ -1,0 +1,8 @@
+mtp      n 2000 T 2 R 4 B  20  traced     11.8 MiB  predicted      15.0 MiB  ratio   1.27  outside: 2,000 units
+mtp      n 2000 T 2 R 4 B  80  traced    108.0 MiB  predicted     149.0 MiB  ratio   1.38  outside: 2,000 units
+mtp      n 2000 T 2 R 4 B 160  traced    410.1 MiB  predicted     565.1 MiB  ratio   1.38  outside: 2,000 units, 160 density bins
+mtp      n 2000 T 2 R 4 B 320  traced   1600.3 MiB  predicted    2211.0 MiB  ratio   1.38  outside: 2,000 units, 320 density bins
+sdr_mtp  n 2000 T 2 R 4 B  20  traced      9.6 MiB  predicted      15.2 MiB  ratio   1.58  outside: 2,000 units
+sdr_mtp  n 2000 T 2 R 4 B  80  traced    108.0 MiB  predicted     146.9 MiB  ratio   1.36  outside: 2,000 units
+sdr_mtp  n 2000 T 2 R 4 B 160  traced    410.1 MiB  predicted     559.9 MiB  ratio   1.37  outside: 2,000 units, 160 density bins
+sdr_mtp  n 2000 T 2 R 4 B 320  traced   1600.3 MiB  predicted    2200.2 MiB  ratio   1.37  outside: 2,000 units, 320 density bins
