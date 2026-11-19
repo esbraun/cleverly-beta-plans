@@ -1,0 +1,10 @@
+calibration_classifier_G 0 low 1.0046 high 1.0015 cov 1 old 1
+calibration_classifier_G 1 low 1.0012 high 1.0032 cov 1 old 1
+calibration_classifier_G 2 low 1.0012 high 1.0036 cov 1 old 1
+calibration_classifier_G 3 low 1.0028 high 1.0016 cov 1 old 1
+calibration_classifier_G 4 low 1.0016 high 1.0015 cov 1 old 1
+calibration_classifier_T 0 low 1.0013 high 1.0054 cov 1 old 1
+calibration_classifier_T 1 low 1.0018 high 1.0045 cov 1 old 1
+calibration_classifier_T 2 low 1.0022 high 1.0052 cov 1 old 1
+calibration_classifier_T 3 low 1.0013 high 1.0055 cov 1 old 1
+calibration_classifier_T 4 low 1.0011 high 1.0033 cov 1 old 1

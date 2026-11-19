@@ -1,0 +1,14 @@
+LTMLE 0 ey_regimen[natural] range_logit low 0.9959 high 1.0029 cov 1 old 1
+LTMLE 0 ey_regimen[up] range_logit low 1.0040 high 0.9938 cov 1 old 1
+LTMLE 0 ey_regimen[scale at 2] range_logit low 0.9993 high 0.9986 cov 1 old 1
+LTMLE 0 ey_regimen[up then history] range_logit low 1.0024 high 0.9956 cov 1 old 1
+LTMLE 0 ate_regimen[up vs natural] mover low 1.0040 high 0.9937 cov 1 old 1
+LTMLE 0 ate_regimen[scale at 2 vs natural] mover low 0.9994 high 0.9986 cov 1 old 1
+LTMLE 0 ate_regimen[up then history vs natural] mover low 1.0024 high 0.9956 cov 1 old 1
+LTMLE 1 ey_regimen[natural] range_logit low 0.9957 high 1.0030 cov 1 old 1
+LTMLE 1 ey_regimen[up] range_logit low 1.0029 high 0.9949 cov 1 old 1
+LTMLE 1 ey_regimen[scale at 2] range_logit low 0.9986 high 0.9993 cov 1 old 1
+LTMLE 1 ey_regimen[up then history] range_logit low 1.0013 high 0.9967 cov 1 old 1
+LTMLE 1 ate_regimen[up vs natural] mover low 1.0029 high 0.9948 cov 1 old 1
+LTMLE 1 ate_regimen[scale at 2 vs natural] mover low 0.9986 high 0.9994 cov 1 old 1
+LTMLE 1 ate_regimen[up then history vs natural] mover low 1.0012 high 0.9967 cov 1 old 1
