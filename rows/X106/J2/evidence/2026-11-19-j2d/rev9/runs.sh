@@ -1,0 +1,42 @@
+#!/bin/bash
+# J2d rev 9 calibration on the J2g base (claude/x106-part-j2d a4ac5ab, frozen copy /tmp/claude-0/wt_j2d_grid), threads at 1,
+# four shards in parallel (traced peaks are per process; seconds are not compared).
+cd "$(dirname "$0")"
+export PYTHONPATH=/tmp/claude-0/wt_j2d_grid/src OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+P=/home/user/cleverly-tmle/.venv/bin/python
+ALL="im f10 wide extra mtp msm hz_point hz_back hz_path hz_policy ext variants"
+$P grid.py 20000 g20a.jsonl im > g20-a.log 2>&1 &
+$P grid.py 20000 g20b.jsonl mtp msm f10 > g20-b.log 2>&1 &
+$P grid.py 20000 g20c.jsonl wide extra hz_point hz_back hz_path hz_policy ext variants > g20-c.log 2>&1 &
+($P grid.py 5000 g5.jsonl $ALL > g5.log 2>&1; $P grid.py 100000 g100.jsonl big > g100.log 2>&1) &
+wait
+$P grid.py 5000 gap.jsonl gap > gap.log 2>&1 &
+($P rss.py 20000 rss.jsonl 1; $P rss.py 20000 rss.jsonl default) > rss20.log 2>&1 &
+wait
+($P rss.py 100000 rss.jsonl 1; $P rss.py 100000 rss.jsonl default) > rss100.log 2>&1
+$P workers.py 100000 workers-100k.jsonl > workers-100k.log 2>&1
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl > fit.out 2>&1
+# Added while the grid ran (before it ended): refit the cells the unpenalized GLM refused as
+# singular with a least-squares outcome regression (refit.py), then refit the constants.
+for N in 5000 20000 100000; do $P refit.py $N refit-$N.jsonl g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl > refit-$N.log 2>&1; done
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl > fit.out 2>&1
+# Added after the preliminary fit (separable fits under-predicted 3x as one-node hazard): the
+# hazard_separable family, then the constants again.
+$P grid.py 5000 sep.jsonl hz_sep > sep5.log 2>&1 &
+$P grid.py 20000 sep.jsonl hz_sep > sep20.log 2>&1 &
+wait
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl sep.jsonl > fit.out 2>&1
+# Final: fit.py (checked-cell family fix) and packet.py over the committed runs; witness.py probes.
+# $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-*.jsonl sep.jsonl > fit.out
+# $P packet.py constants.json > packet.out
+# $P witness.py constants.json witness-probe.jsonl [fixture ...]
+# Rev 10 (after design-review-j2d-rev9.md; declared before these runs):
+# $P grid.py 5000 rev10.jsonl rev10; $P grid.py 20000 rev10.jsonl rev10; $P grid.py 100000 rev10.jsonl rev10_big
+# J2D_WORKERS=f10 $P workers.py 100000 workers-f10-100k.jsonl
+# J2D_RSS=rev10 $P rss.py 20000 rss10.jsonl 1; J2D_RSS=rev10 $P rss.py 20000 rss10.jsonl default; J2D_RSS=rev10 $P rss.py 100000 rss10.jsonl 1
+# grid twins for the RSS cells: $P grid.py 20000 rev10.jsonl @twins.json (twins.json below), $P grid.py 100000 rev10.jsonl @twins100.json
+# J2D_MARGIN=1.35 $P fit.py constants.json <all grids> rev10.jsonl > fit.out; J2D_MARGIN=1.35 $P packet.py constants.json > packet.out
+# J2D_MARGIN=1.35 $P witness.py constants.json witness-probe.jsonl ltmle_RSJ_RHJ ltmle_eos_RT hz_back_more width sdr_width sep2_RSJ
+# The container restarted at about 13:38 UTC and stopped every rev 10 run; the separable R 2 cells
+# had refused (a separable fit needs a static arm), so R 2 is now one static and one separable arm,
+# and R 3 adds the second separable arm; those refused records were dropped. Every run resumes.

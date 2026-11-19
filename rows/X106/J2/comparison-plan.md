@@ -908,3 +908,580 @@ Both components are withdrawn again, by their declared rules: a2 needs 56 pairs 
 opened; the branches `claude/x106-part-j2f` and `claude/x106-part-j2f-a4` stay as records.
 A future revision could claim a4 on what it changes, the `from_frame` build, with a limit
 declared before a fresh pilot; this revision does not move its claim after seeing the data.
+
+## Rev 8: J2d, the retention guard (2026-11-19, before any J2d implementation)
+
+Requested by the X106 lead after J2e: J2d next, with its own revision and design review. This
+section replaces the outline in "J2d: retention guard (G, new), outline" and answers its eight
+required items (design review finding 18). Baseline: cleverly-tmle main `2e52eb6` (J2a, J2c and
+J2e merged). Candidate: `claude/x106-part-j2d`. Mode G (plan 2.1 M2, M3). Evidence:
+`evidence/2026-11-19-j2d/`.
+
+### What the guard does
+
+Before any learner, `LTMLE`, `SDR` and `IPSI` predict the traced peak of the whole call from
+counts known once the plans, horizons and draws are resolved, and refuse when the prediction
+exceeds the budget. The check sits at the end of `_SequentialEstimator._preflight`, after the
+per-draw preflights and before `return _Preflight(...)`, so `fit` and the part I preview
+(`_planned_fits`) run the same check on the same counts. An admitted fit runs exactly as today:
+the guard reads counts and settings, allocates nothing the fit uses and changes no value, so
+every admitted result is bitwise (checked below).
+
+Scope. Guarded: `LTMLE` (iterated mean, every outcome form; `survival_model="hazard"` with one
+treatment node, with several nodes and covariates after baseline (the backward pass), and with
+several nodes and none (the path fits)), `SDR` and `IPSI`, and every route that builds them,
+including `CausalStudy`. Not guarded, stated in their docstrings: `SurvivalCTMLE` and
+`SurvivalDRTMLE` (subclasses of `LTMLE` whose memory is their own; J1 and J3 own it), the
+baselines (`SequentialGComputation`, `SequentialIPW`, `ParametricGFormula`) and
+`StructuralNestedMean`. A class attribute `_retention_guard: ClassVar[bool]` switches the check
+on for the three guarded classes only; the subclasses set it off. A configuration outside the
+calibrated set (section "Coverage") is checked with its family's prediction only where the
+coverage cells pass; any that fails gets its own term or is listed as unguarded, with no check.
+
+### The prediction
+
+Counts (all known at the preflight): `n` units; `T` nodes; `R` plans (slots on a path fit);
+`H` reported horizons (1 at end of study); `S = Σ_h h` over the reported horizons, the
+horizon-node pairs the recursion fits (`S = T` at end of study); `J` causes (1 without competing
+events); `F` outer folds; `p = p_0 + Σ_t (q_t + k_t)`, the width of the widest history design
+(baseline columns, time-varying covariates, and one column per binary or continuous treatment or
+`K − 1` per categorical node), an upper bound under a Markov window; `B` density bins at
+continuous nodes (0 without).
+
+One draw:
+
+    draw = c0 + 8 n · Σ_k c_k x_k,   x over {R S J, R T, R T J, T, T J, R H J, p, 1, F R T, F T, T B, B², T B²}
+
+with one constant set per family (table below): iterated-mean `LTMLE` with discrete nodes
+(also the regimen working model), iterated-mean `LTMLE` with continuous nodes (modified
+treatment policies), `SDR` with discrete nodes, `SDR` with continuous nodes, `IPSI`, hazard with
+one treatment node, hazard backward pass, hazard path fits. A path fit whose regimens draw from a
+known policy uses H17's calibrated `path_peak(n, T, U, J, p)` instead (J2c re-measured it on
+those fits); the deterministic path fits, which H17 never checks, use their own constants,
+because `path_peak` with `U = R` sits 5 to 54 per cent *below* their measured peaks
+(`pathcheck.py`, 5k: ratios 0.46 to 0.95).
+
+The whole call:
+
+    predicted = MARGIN · ( repeats · draw + bootstrap + workers )
+
+- `repeats`: the result keeps every draw's fits (checked at `repeats = 2`: margined prediction 1.23 to 1.70 times the peak).
+- `bootstrap`: with `n_bootstrap > 0` at one worker, one replicate fit lives beside the kept
+  result: `+ draw` (checked at three replicates: 1.37 to 1.61). With `n_jobs = j > 1` the replicates run in
+  parallel, each a full fit at one worker on a resampled copy of the panel:
+  `+ min(j, n_bootstrap) · (draw + panel)`, `panel = 8 n (p_0 + Σ_t (q_t + 2) + J T)`.
+- `workers`: without a bootstrap, `n_jobs = j > 1` fans the fold recursions out to processes:
+  `+ min(j, F · R) · w · draw`, with `w = 0.5` for `LTMLE` and 1 for `SDR`, `IPSI` and the hazard
+  fits (measured below; hazard not measured, so the bound is one whole draw per worker).
+- `MARGIN = 1.25`: the constants are fitted to `tracemalloc` peaks, and the budget is resident
+  memory. One worker's RSS rose 1.16 times its traced peak (`w100.jsonl`, LTMLE T = 8 at 100k:
+  212 MiB RSS, 183 MiB traced); the rest of the margin covers library drift in allocation.
+
+`max_memory_bytes`, `available_memory()` and `n_jobs = -1` (resolved with
+`utils.parallel.resolve_n_jobs` and the CPU count) are read once, in the preflight.
+
+### Stage 0 (the calibration grid)
+
+`grid2.py`, `grid3.py`, `grid4.py`, `grid5.py` (with `grid2_cases.py`), `tfix.py`, `fit2.py`,
+`pathcheck.py`, `workers.py`, `breakdown.py`, with their JSONL and logs (`grid.py` and
+`grid-20k.jsonl` are the first pass, without a warm-up fit, kept as a record and not fitted). One process per n, a warm-up fit first, each fit after
+`gc.collect()` under a fresh `tracemalloc.start()`; peak and retained traced bytes per fit.
+Learners: GLM binomial outcome (logistic regression on hazard fits), logistic treatment and
+censoring, linear pseudo-outcome. Fixture: `tfix.py` (two baseline covariates, one time-varying
+covariate per node after the first, binary treatment per node; survival form with an absorbing
+event per node; `causes=2`, `censor=True` and `extra` columns draw after the default stream,
+so the default panel is the 2026-11-18 profile panel, hash-checked); hazard with one node:
+`make_point_survival`.
+
+| family | grid | n |
+| --- | --- | --- |
+| iterated mean (end of study, survival) | T 2, 4, 8 × R 1, 2, 4 × F 1, 3 × H 1, T/2, T | 2k, 5k, 20k, 100k |
+| SDR, IPSI (end of study, survival) | same | 2k, 5k, 20k, 100k |
+| MTP (`LTMLE`, `SDR`) | T 2, 4, 8 × R 1, 2, 4 × B 5, 10, 20 × F 1, 3 | 5k, 20k, 100k |
+| regimen working model | T 2, 4, 8 × R 2, 4 × F 1, 3, end of study and survival | 5k, 20k, 100k |
+| hazard, one node | T 2, 4, 8 × R 1, 2 × F 1, 3 × J 1, 2 × H | 2k, 5k, 20k, 100k |
+| hazard backward, hazard paths | T 2, 4, 8 × R 1, 2, 4 × F 1, 3 × H | 5k, 20k, 100k (backward to T 4 at 100k) |
+| wide designs | every family at T 2, 4 × R 1, 2 × 2, 12 and 32 baseline columns | 5k, 20k, 100k |
+| checked, not fitted | censoring, repeats 2, bootstrap 3; learned regimen, three-level node, weights (1.22 to 1.80 margined) | 2k to 100k |
+
+A fit that refuses (GLM separation at T = 8 with R ≥ 2 on survival, a follower set of a few
+units at small n) records its peak to the refusal and is left out. `fit2.py` fits each family's
+constants by the linear program that minimizes the total prediction over the family's completed
+cells subject to covering every one of them, with `c ≥ 0`; the guard uses them times `MARGIN`.
+The table is the fit on every cell completed when this revision was written; the 100k cells of
+`grid4.py` and `grid5.py` that were still running join before implementation, the same program
+refits, and the packet records the final table beside this one.
+
+Constants (bytes per unit per count; `c0` in MiB), before `MARGIN` (`evidence/2026-11-19-j2d/constants.json`):
+
+| family | R S J | R T | R T J | T | T J | R H J | p | 1 | F R T | F T | F T B | B² | T B² | R S (MSM) | c0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| LTMLE, discrete nodes | 3.96 | 4.39 |  |  |  | 3.61 | 5.39 |  | 0.571 |  |  |  |  | 8.51 | 0.14 MiB |
+| LTMLE, continuous nodes | 20.4 |  |  |  |  |  | 8.21 |  | 0.0913 |  |  | 1.05 | 0.0985 |  | 0.08 MiB |
+| SDR, discrete nodes | 16.9 |  |  |  |  | 2.24 | 4.58 |  | 3.13 | 1.2 |  |  |  |  | 0.41 MiB |
+| SDR, continuous nodes | 20.2 |  |  | 11.7 |  |  |  |  | 6.04 | 0.509 | 0.626 | 1.08 | 0.0634 |  | 0.30 MiB |
+| IPSI | 17.4 |  |  |  |  | 2.07 | 7.3 | 6.24 | 3.46 | 1.16 |  |  |  |  | 0.32 MiB |
+| hazard, one node |  | 0.123 | 5.88 | 22.1 | 27 | 1 | 4.08 | 2.48 |  |  |  |  |  |  | 0.16 MiB |
+| hazard, backward pass | 0.648 | 14.8 |  | 36.4 |  |  | 7.71 |  | 2.3 |  |  |  |  |  | 1.16 MiB |
+| hazard, deterministic paths |  | 27.3 |  | 51.8 |  | 1 | 2.7 | 24.7 |  |  |  |  |  |  | 0.11 MiB |
+
+Margined prediction over traced peak, fitted cells (`fit2.out`):
+
+| family | cells | n | min | median | max |
+| --- | ---: | --- | ---: | ---: | ---: |
+| hazard, backward pass | 60 | 5,000 | 1.250 | 1.561 | 2.127 |
+| hazard, backward pass | 58 | 20,000 | 1.250 | 1.517 | 1.999 |
+| hazard, backward pass | 29 | 100,000 | 1.366 | 1.602 | 1.789 |
+| hazard, deterministic paths | 60 | 5,000 | 1.250 | 1.541 | 2.383 |
+| hazard, deterministic paths | 60 | 20,000 | 1.250 | 1.541 | 2.385 |
+| hazard, deterministic paths | 43 | 100,000 | 1.250 | 1.414 | 2.347 |
+| hazard, one node | 64 | 2,000 | 1.250 | 1.277 | 1.342 |
+| hazard, one node | 76 | 5,000 | 1.250 | 1.268 | 1.740 |
+| hazard, one node | 76 | 20,000 | 1.250 | 1.263 | 1.733 |
+| hazard, one node | 64 | 100,000 | 1.250 | 1.257 | 1.286 |
+| IPSI | 19 | 2,000 | 1.250 | 1.359 | 1.661 |
+| IPSI | 91 | 5,000 | 1.250 | 1.323 | 1.658 |
+| IPSI | 91 | 20,000 | 1.250 | 1.313 | 1.641 |
+| IPSI | 19 | 100,000 | 1.250 | 1.315 | 1.529 |
+| LTMLE, discrete nodes | 42 | 2,000 | 1.250 | 1.449 | 1.685 |
+| LTMLE, discrete nodes | 107 | 5,000 | 1.250 | 1.480 | 1.951 |
+| LTMLE, discrete nodes | 121 | 20,000 | 1.250 | 1.473 | 2.324 |
+| LTMLE, discrete nodes | 71 | 100,000 | 1.250 | 1.411 | 1.610 |
+| LTMLE, continuous nodes | 66 | 5,000 | 1.250 | 1.497 | 1.961 |
+| LTMLE, continuous nodes | 66 | 20,000 | 1.250 | 1.500 | 1.959 |
+| SDR, discrete nodes | 15 | 2,000 | 1.323 | 1.494 | 2.036 |
+| SDR, discrete nodes | 76 | 5,000 | 1.250 | 1.389 | 1.774 |
+| SDR, discrete nodes | 82 | 20,000 | 1.250 | 1.354 | 1.636 |
+| SDR, discrete nodes | 30 | 100,000 | 1.250 | 1.355 | 1.599 |
+| SDR, continuous nodes | 54 | 5,000 | 1.250 | 1.367 | 1.720 |
+| SDR, continuous nodes | 54 | 20,000 | 1.250 | 1.360 | 1.708 |
+
+### k
+
+Over every fitted and checked cell the margined prediction sits between 1.22 (a checked cell: censoring) and 2.39 (a deterministic path fit at 5k) times
+the traced peak. The fast-suite witness uses `k = 3` at its fixtures (n 1,000 to 2,000, where the
+fixed term `c0` weighs most), so a library release that moves allocations by a few per cent does
+not fail it, while a dropped term does (controls below).
+
+### Budget, override and the two guards' `None`
+
+One keyword, `max_memory_bytes`, validated by `check_max_memory_bytes` at construction, on
+`LTMLE` (it exists), `SDR` and `IPSI` (new). It is stored on the estimator, so the refit template,
+the refuter refits and every bootstrap replicate (copies of the estimator) read it. Each guard's
+`None`:
+
+| guard | applies to | `None` | a positive integer |
+| --- | --- | --- | --- |
+| H17 path cap (unchanged) | multi-node hazard path fits with a policy regimen | the fixed 2 GiB limit | that limit |
+| J2d retention guard | every guarded fit | `available_memory()`; no check where it is `None` (macOS) | that budget, higher or lower |
+
+A policy path fit meets H17 first (its message unchanged), then J2d. The docstrings of the three
+classes state both rows.
+
+### Refusal
+
+Through `utils.memory.check_memory_budget`, which gains two keyword arguments: `alternative`
+(the remedy sentence; default today's text) and `error` (the class to raise; default
+`MethodConfigurationError`). J2d raises `LongitudinalMemoryError(MethodConfigurationError)`,
+with `predicted` and `budget` in bytes as C1's `ContinuousSurvivalMemoryError`, reason
+`INVALID_DECLARATION` (what `check_memory_budget` raises today), no roadmap id. `what` names the
+counts: "LTMLE's fit (n units, T nodes, R regimens, H horizons, J causes, F folds, repeats,
+bootstrap replicates and workers)". The alternative names `LTMLE(max_memory_bytes=...)` (the
+class's own name), `n_jobs=1` when workers add more than a draw, and fewer horizons or regimens
+per fit. A refusal row joins `docs/technical-reference/scope-and-refusals.md`.
+
+### Facade
+
+`CausalStudy` has no memory setting until D3 adds the shared facade override (plan 2.1). The
+facade guards at the default budget, and `_estimate_longitudinal` and `planned_fits` wrap the
+engine call as C1's `_spelled_memory_refusal` does: a `LongitudinalMemoryError` is re-raised
+with an alternative that spells the direct call,
+`cleverly.longitudinal.<Class>(<interventions>, reference=..., horizons=..., msm=..., <estimator
+kwargs>, max_memory_bytes=...).fit(study.data)`, with the seed sentence C1 uses.
+
+### Preview
+
+`_planned_fits` runs the same `_preflight`, so a refused fit refuses in the preview with the same
+message. An admitted preview adds one note: "The fit is predicted to need about X MiB at its peak
+(units, nodes, regimens, horizons, causes, folds, repeats, bootstrap and workers counted), which
+the memory guard checks against max_memory_bytes or the memory available when the fit starts."
+X is deterministic; the available memory is not printed (it changes between calls).
+
+### Workers (`workers.py`, 100k, one process per arm)
+
+Resident memory polled every 20 ms in the parent and in every loky worker, workers warmed first;
+per-worker figure = a worker's peak RSS above its idle RSS.
+
+| fit | traced peak at one worker (MiB) | per worker at `n_jobs` 2 and 4 (MiB) | ratio | margined `w · draw` (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| LTMLE end of study, T 8, R 2, F 3 | 183 | 60, 60 | 0.33 | 127 |
+| LTMLE survival, T 8, R 1, H 8, F 3 | 214 | 54, 53 | 0.25 | 151 |
+| SDR, T 8, R 2, F 3 | 399 | 266, 268 | 0.67 | 513 |
+| IPSI, T 8, R 2, F 3 | 440 | 351, 351 | 0.80 | 586 |
+| LTMLE bootstrap 4, T 4, R 2, F 3 | 92 | 114, 112 | 1.23 | 144 (`draw + panel`) |
+
+The parent at `n_jobs > 1` stayed at or below its one-worker figure in every row, so
+`draw + workers` bounds the total.
+
+### Coverage
+
+Before the PR, `coverage.py` measures on the candidate, at 5k and 20k, one cell each of: a
+separable-effects hazard fit, a hazard fit with a modified treatment policy, a hazard regimen
+working model, two causes on the backward pass and on a path fit, a learned regimen, clusters,
+observation weights, a three-level node, a stochastic categorical policy, `markov_order`
+(where the class takes it) and censoring. Each must have margined prediction ≥ traced peak; a cell
+that fails gets a term fitted the same way or its configuration is listed as unguarded (no check)
+in the docstring and the technical reference. The packet records each ratio.
+
+### Registered cells (plan 2.1)
+
+`cells.py` hooks the guard on the candidate and runs every registered study whose fits reach
+`LTMLE`, `SDR` or `IPSI` for one replicate at its declared n (`tests/canonical/<study>/
+regenerate.py`), recording each fit's prediction. Studies run their replicates in a process pool
+of `--jobs` workers (default: the core count) with one fit at a time per worker, so the
+per-worker figure is the study's largest prediction. The packet lists every study with that
+figure against the per-worker share of the assessment machine (16 GiB over 4 workers) and of the
+local machine (the 24 GiB Docker VM over 16 workers, 1.5 GiB). Any study above its share stops the
+PR for a decision.
+
+### Witnesses (fast suite, `tests/unit/test_longitudinal_memory_guard.py`)
+
+- **M3 bound, per family.** At n 1,000 to 2,000, T 3: iterated-mean end of study, survival with
+  two causes, `SDR`, `IPSI`, MTP (B = 20), hazard one node with two causes, hazard backward,
+  hazard deterministic path fit, `repeats = 2`, `n_bootstrap = 2`. Each asserts
+  `peak ≤ predicted ≤ 3 · peak`, with the traced peak of the fit measured in the test.
+- **Count wiring.** For one fixture, the prediction for estimators that differ in one setting
+  (R, H, J, F, `repeats`, `n_bootstrap`, `density_bins`, `n_jobs`, an extra covariate) differs by
+  exactly the term that setting moves (a value test of each count's source).
+- **Edges.** `max_memory_bytes = predicted − 1` refuses before any learner (learners that raise if
+  touched) and names the predicted bytes, the budget and `LTMLE(max_memory_bytes=...)`;
+  `max_memory_bytes = predicted` completes (real learners). For `LTMLE`, `SDR`, `IPSI` and a
+  deterministic path fit.
+- **Default and `None`.** `available_memory` patched below the prediction refuses with "is
+  available now"; patched to `None`, the same fit completes.
+- **Stored and reused.** A fit at a budget that admits one draw and refuses with
+  `n_bootstrap = 2` refuses (the replicate counted); a refuter refit of an admitted fit whose
+  data the refuter enlarges past the stored budget refuses with the stored value.
+- **Facade.** With `available_memory` patched low, `CausalStudy.estimate` refuses with the spelled
+  call in its alternative; running that call with `max_memory_bytes=2**62` reproduces the
+  facade's estimates bitwise (when unpatched).
+- **Preview.** `planned_fits` refuses with the fit's message, and an admitted preview carries the
+  note with the same X the guard computed.
+- **Construction.** `SDR(max_memory_bytes=0)` and `IPSI(max_memory_bytes="1")` raise as `LTMLE`
+  does.
+- **No fixture refuses.** The whole fast suite runs under the default budget; a fixture refused
+  by the guard fails its own test.
+
+Mutation controls, run and logged (`mutate.py`, failing test names recorded), each failing a value
+test: the `R S J` term dropped (iterated mean; survival witness), the `repeats` factor dropped, the
+bootstrap term dropped, the `T J` term dropped (hazard one node; two-cause witness), the `B²` term
+dropped (MTP witness), the worker term dropped (count wiring), the stored budget not copied into
+the refit template (stored-and-reused test), and the facade's spelled call missing
+`max_memory_bytes` (facade test).
+
+### Bitwise and cost
+
+Admitted fits: the J2e bitwise harness (`bitcells.py`, every configuration of rev 5 and the J2f
+cells, main `2e52eb6` against the candidate) must give equal digests in every cell. Cost: the
+guard reads `/proc/meminfo` and the cgroup files once and does a few dozen multiplications; the
+packet records the median of 1,000 preflight-guard calls on S8 at 100k, with a limit of 1 ms
+(below the 0.05 s small-data floor, so no paired timing cell runs).
+
+### Docs and studies
+
+`docs/technical-reference/longitudinal-tmle.md` gains a "Memory" section: the guarded fits, the
+counts, the constants table, `MARGIN`, `k`, the per-worker rule, the budget and each guard's
+`None`, and the unguarded configurations; the H17 row stays. `scope-and-refusals.md` gains the
+refusal row. `docs/user-guide/longitudinal.md` gains one plain sentence on refusing a fit that
+would not fit in memory and on `max_memory_bytes=`. Roadmap X106 (j) gains J2d. Prose check,
+ledger and `nox -s docs`. No study moves (admitted fits bitwise).
+
+### Rollback
+
+Three commits: the prediction and the guard with the keyword on `SDR` and `IPSI`; the facade and
+preview; docs. Reverting the first removes the refusal and changes nothing else.
+
+### Reviews
+
+Design review (Opus medium, independent) of this revision before implementation; implementation
+review of the diff; acceptance review of the packet (`acceptance-j2d.md`). Every count above is
+committed before the runs it governs.
+
+## Rev 9a: J2g, hazard held cells counted by key (2026-11-19, found by the J2d design review)
+
+The J2d design review (finding 2) found deterministic path fits beyond eight nodes far above any
+J2d constant. The source is `hazard._held_cells`: it built the follower indicator
+`observed[:, :, None] == arange(K)`, an `(n, T, K)` boolean array, plus its `&` with the at-risk
+mask and the event masks. On a path fit `K` is the number of distinct observed treatment prefixes,
+which grows with both n and T, so this array grew faster than linearly in n: a deterministic path
+fit at `T = 12` peaked at 187.6 MiB traced at 5k and 546.3 MiB at 10k on main `2e52eb6`. J2g goes
+first, as its own PR, because J2d's constants are fitted on top of it.
+
+Baseline: main `2e52eb6`. Candidate: `claude/x106-part-j2g` `468e914`. Mode E (the held cells are
+exactly equal, so every result is bitwise). Evidence: `evidence/2026-11-19-j2g/`, scripts copied
+from `evidence/2026-11-19-j2e/`.
+
+### What changes
+
+`_held_cells` takes the follower rows once (`np.nonzero` of at risk, positive weight and a key in
+`[0, K)`), forms the `(node, key)` index of each, and counts with `np.bincount`: presence, events
+of each cause and event-free rows per cell. A cell is empty for cause `j` when it has followers and
+no event of `j`, and full when it has followers and none without an event, as before. Counts of
+0/1 values are exact, so the three outputs are equal to the dense ones. The bounded-node handling
+is unchanged. Memory falls from `O(nTK)` to `O(nT + n_followers·J + TKJ)`.
+
+Not changed: `hazard_backward.soft_held_cells` and `separable._held_cells`, whose key sets are the
+treatment levels or the categorical component codes of a mixed node (small and fixed); J2d's grid measures both families.
+
+### Cells (declared in `runs.sh` before the runs)
+
+| cell | fixture | measure | limit |
+| --- | --- | --- | --- |
+| J2g-M1 | `path_t12` at 10k (deterministic path fit, 12 nodes, two static regimens), 5 pairs traced | fit traced peak, candidate over baseline | upper95 at most 0.25 |
+| J2g-P1 | `path_t12` at 10k, 5 pairs, median of 3 laps | stage seconds, candidate over baseline | upper95 at most 1.05 |
+| J2g-P2 | `hazard_t8` at 100k, 7 pairs | stage seconds, candidate over baseline | upper95 at most 1.05 |
+| J2g-P3 | assessment `hazard` at 10k, 8 pairs, median of 5 laps | stage seconds, candidate over baseline | upper95 at most 1.05 |
+
+A cell short of pairs follows `stats.py`'s `pairs_needed` once. Sentinel: the code hash of
+`hazard._held_cells` (`sentinels-J2g.json`); every run checks it and its arm's HEAD.
+
+### Bitwise
+
+`bitcells.py` (copy of J2e's, both arms post-J2e so the `hazard_clever` normaliser reads the same
+width on both) at 10k, one run per arm: the 18 J2e hazard cells plus deterministic path fits at
+4, 8 and 12 nodes and a policy path fit at 8 nodes with coins at nodes 1 to 3. A policy fit with a
+coin at all eight nodes meets the path cap (H17) on both arms with the same refusal. 23 of 23 cells
+equal (`bitcompare.out`).
+
+### Tests and control
+
+`tests/unit/test_hazard_held_cells.py`: equality with a dense reference over 200 random inputs
+for level keys and prefix keys, a bounded-node case, and a memory witness (traced peak below
+`n·T·K/10` at n = 20,000, T = 6, K = 500). Mutation control: restoring the dense body fails the
+witness (`test_the_cells_never_build_an_n_by_t_by_k_array`, 120.1 MB against the 6.0 MB limit) and
+passes the three equality tests. The hazard, boundary-node, point-survival hazard and separable
+test files pass on the candidate (1,082 passed, 4 skipped).
+
+### Result and rev 9a declarations
+
+`acceptance-j2g.md` holds the table. M1 failed at its declared limit (0.482 against 0.25) on the
+coin panel, which has few distinct prefixes; rev 9a then declared M1b on the J2d grid fixture
+(limit 0.25, 3 pairs traced; result 0.145), P1's extension to the 51 pairs `stats.py` asked for
+(upper95 1.001), and P3's reading on paired differences against the plan 2.2 small-data floor of
+0.05 s, which the first declaration omitted (upper95 +0.026 s). P2 passed as declared (1.049).
+
+### Studies, docs, rollback
+
+No study result can move (bitwise). No reader-facing claim changes; the roadmap X106 entry names
+J2g. Rollback: revert the one commit.
+
+### Rev 9b: P1 and P3 again, after the J2g review (declared before any rev 9b run)
+
+The review (`review-j2g.md`) is REVISE: P1 and P3 are REVISE as first declared (see
+`acceptance-j2g.md`), and the floor reading and 51-pair reading are descriptive only. Rev 9b, on
+candidate `f01f9f5` (the same code, formatted; new sentinel file `sentinels-J2g-b.json`), with a
+quiet machine (after the J2d calibration run ends):
+
+| cell | pilot | count | acceptance | limit |
+| --- | --- | --- | --- | --- |
+| J2g-P1b | `path_t12` 10k, median of 3 laps, 5 pairs, seed 206 | `stats.py` `pairs_needed` against 1.05 (upper-80% SD, halved gap), at least 7; REVISE above 30 | fresh pairs, seed 208 | ratio upper95 ≤ 1.05 |
+| J2g-P3b | assessment `hazard` 10k, median of 5 laps, 5 pairs, seed 207 | plan 2.2 small-data rule as J2e-N1: sized on differences against the 0.05 s floor (upper-80% SD, halved gap), at least 7; REVISE above 30 | fresh pairs, seed 209 | ratio upper95 ≤ 1.10, or difference upper95 ≤ 0.05 s |
+
+Pilot pairs do not count. The counts are written here before the acceptance pairs run.
+
+Rev 9b pilots (`accept9b.jsonl`, `pilot9b-*.log`; every pair isolated and bitwise equal):
+
+- P1b pilot: geomean 1.006, upper95 1.072, sd_log 0.051, `pairs_needed` 56. Above 30, so
+  **P1b is REVISE** at its pilot, as plan 2.2 M10 says; no acceptance pairs run.
+- P3b pilot: differences −0.018, +0.023, −0.017, +0.006, −0.090 s (mean −0.019, SD 0.043); sized
+  on differences against the 0.05 s floor with the upper-80% SD and halved gap: **18 pairs**
+  (seed 209).
+
+P1c (declared here, before its pilot): `path_t12` at 10k with the median of 7 laps per run (more
+laps per run is the only change; the fit and arms are the same), pilot 5 pairs seed 210, count by
+the same rule (at least 7, REVISE above 30), acceptance seed 211, ratio upper95 ≤ 1.05. If P1c is
+REVISE too, J2g makes no time claim for path fits and the reviewer and the X106 lead decide
+whether the memory change merges without one (P2 covers the eight-node hazard fit's time).
+
+Rev 9b/9c results so far: **P3b passes** at its 18 pairs (ratio geomean 1.036, upper95 1.080 ≤ 1.10;
+difference mean +0.007 s, upper95 +0.015 s ≤ 0.05 s; every pair isolated and bitwise). P1c pilot:
+geomean 0.974, upper95 1.012, sd_log 0.030, `pairs_needed` **9** (acceptance seed 211).
+**P1c passes** at its 9 pairs: geomean 0.960, upper95 0.980 ≤ 1.05 (every pair isolated and
+bitwise). J2g's acceptance is then M1b (memory), P1c, P2 and P3b (time) and the 23 bitwise cells.
+
+## Rev 9: J2d, the retention guard, revised (2026-11-19, after the rev 8 design review)
+
+Rev 8's design review (`design-review-j2d.md`) is REVISE with 6 major, 5 should and 3 minor
+findings. This revision supersedes rev 8 where they differ; sections not restated here (what the
+guard does, its placement at the end of `_preflight`, the scoping `ClassVar`, the error class,
+the facade wrap) stand. Baseline: main after J2g (#724). Candidate: `claude/x106-part-j2d`, on
+J2g. Evidence: `evidence/2026-11-19-j2d/rev9/` (`runs.sh` lists every run in order; each
+declaration was committed before the runs it governs, and `git log` shows the order).
+
+### What changed, by finding
+
+| finding | rev 9 |
+| --- | --- |
+| 1 `p` without `R` | counts `R p` and `T p` join every family; wide cells R 1, 2, 4 × P 32, 128 × T 4, 8 (P 128 gives widths up to 143) |
+| 2 path fits beyond T 8 | the `(n, T, K)` array is gone (J2g, #724: 560 to 81 MiB at T 12, 10k); path cells at T 10 and 12 fitted |
+| 3 policy path fits | counts `T U`, `T U J`, `U p` (U = slots from `path_slots`) in the path family, fitted on policy cells at U 4, 6, 10, 18, T 4 and 8, J 1 and 2; the prediction is the larger of the family's and `path_peak` |
+| 4 defaults outside the grid | (a) the prediction covers the arrays cleverly holds with the calibration learners, not a learner's own working memory, stated in the docstrings and the technical reference; one default-library cell per family recorded (below); (b) F 10 cells fitted; (c) `density_bins=None` counts as `default_density_bins(n)`, the bins the fit will use, and default-B cells (35, 55, 93 at 5k, 20k, 100k) are fitted |
+| 5 workers and bootstrap | `workers = min(j, F) · w · draw` per family; `MARGIN · (repeats · draw + max(workers, bootstrap))`; j resolved by `joblib.effective_n_jobs`; the parent's traced peak at j 2 and 4 measured |
+| 6 replicates re-enter | `_replicate_estimator` sets `_check_memory = False`; refit templates keep the check |
+| 7 MARGIN on one cell | cold-process RSS per family at 20k and 100k, threads 1 and default (below) |
+| 8 ranges | calibrated ranges stated per family; axis-extension cells checked (below); outside the ranges the guard still runs and the docs say the prediction is an extrapolation there |
+| 9 mutation fixtures | fixtures chosen so the dropped term is at least 40 per cent of the prediction, with the expected post-mutation ratio written below; count wiring kept but not counted as M3; one warm-up fit per family before any traced witness |
+| 10 two-cause fixture | `tfix.make(causes=2)` (event about 8 per cent and competing event 3 per cent per node) completes at 2,000 (`witness-probe.jsonl`) |
+| 11 counts | the counts are computed in product code (`_memory_guard.fit_counts`) and the grid records exactly those (it wraps the function); R is the plans the recursion fits (`len(checked) + len(separable)`, so a learned regimen counts its four branch plans), slots on a path fit; width is the widest history design the prepared panel builds |
+| 12 numbers | every table below is regenerated from the committed `fit.out` and `packet.out` |
+| 13 binned-density guard | stated: `density.py`'s mid-fit refusal reads `available_memory()` only, so `max_memory_bytes` does not override it; J2d now refuses earlier some fits it refused; the refusal names `density_bins=` when bins are counted |
+| 14 wording | the refusal and the preview note say the prediction counts the whole call, including the prepared panel already held; X depends on the resolved worker count |
+
+A new family came out of the grid: a hazard fit with separable arms was under-predicted 3 times
+as a one-node hazard fit (checked ratio 0.34), so separable fits are their own family
+(`hazard_separable`), fitted on 64 cells (T 2, 4, 8 × F 1, 3 × P 2, 32 × H, two causes, two
+static and two separable arms).
+
+### The prediction
+
+    draw = c0 + 8 n · Σ_k c_k x_k
+
+over the counts of `_memory_guard.TERMS`: `R S J`, `R T`, `R T J`, `T`, `T J`, `R H J`, `p`,
+`R p`, `T p`, `1`, `F R T`, `F T`, `T B`, `R T B`, `F T B`, `B²`, `T B²`, `R S` (regimen working
+model only), `T U`, `T U J`, `U p`. `S` is the sum of the reported horizons, `H` their number,
+`B` the bins (0 without a continuous node), `U` the slots of a policy path fit (0 otherwise). Nine
+families: `ltmle`, `ltmle_continuous`, `sdr`, `sdr_continuous`, `ipsi`, `hazard_one_node`,
+`hazard_backward`, `hazard_paths`, `hazard_separable`. A policy path fit takes the larger of its
+family's draw and `path_peak(n, T, U, J, p)`.
+
+    predicted = MARGIN · ( repeats · draw + max(workers, bootstrap) )
+    workers   = min(j, F) · w · draw                  (j > 1 and F > 1; else 0)
+    bootstrap = draw  (j = 1),  min(j, n_bootstrap) · (draw + panel)  (j > 1)
+
+`panel` is the bytes of the prepared panel's arrays. `j` is `joblib.effective_n_jobs(n_jobs)`.
+`MARGIN = 1.25`, `k = 3.5`.
+
+Constants: the linear program that minimises the summed prediction over each family's fitted
+cells subject to `draw ≥ traced peak`, all constants non-negative (`fit.py`, `constants.json`).
+Fitted cells: every completed cell of the main grid with one draw, no bootstrap, no censoring and
+one worker, at 5k, 20k and 100k; the cells the unpenalised GLM refused as singular were refitted
+with a least-squares outcome regression, same counts (`refit.py`). Checked, not fitted:
+censoring, `repeats = 2`, three bootstrap replicates, the axis extensions, a learned regimen, the
+default-library cells.
+
+### Results (`fit.out`)
+
+Margined draw over traced peak, fitted cells:
+
+| family | n | cells | min | median | max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ltmle | 5k / 20k / 100k | 142 / 142 / 8 | 1.25 / 1.25 / 1.26 | 1.42 / 1.41 / 1.46 | 2.07 / 2.01 / 1.76 |
+| ltmle_continuous | 5k / 20k / 100k | 55 / 55 / 2 | 1.25 | 1.50 / 1.48 / 1.81 | 2.00 / 1.99 / 1.84 |
+| sdr | 5k / 20k / 100k | 86 / 86 / 8 | 1.25 | 1.44 / 1.32 / 1.27 | 2.05 / 1.66 / 1.30 |
+| sdr_continuous | 5k / 20k / 100k | 55 / 55 / 2 | 1.25 / 1.25 / 1.45 | 1.43 / 1.45 / 1.51 | 3.05 / 3.03 / 1.57 |
+| ipsi | 5k / 20k / 100k | 86 / 86 / 8 | 1.25 | 1.33 / 1.32 / 1.25 | 1.67 / 1.64 / 1.34 |
+| hazard_one_node | 5k / 20k / 100k | 69 / 69 / 1 | 1.25 | 1.26 / 1.26 / 1.25 | 1.93 / 1.93 / 1.25 |
+| hazard_backward | 5k / 20k / 100k | 51 / 51 / 1 | 1.25 / 1.25 / 1.29 | 1.43 / 1.41 / 1.29 | 1.66 / 1.68 / 1.29 |
+| hazard_paths | 5k / 20k / 100k | 84 / 85 / 2 | 1.25 / 1.25 / 1.28 | 1.29 / 1.29 / 1.28 | 1.87 / 1.87 / 1.29 |
+| hazard_separable | 5k / 20k | 32 / 32 | 1.25 | 1.42 / 1.40 | 1.64 / 1.71 |
+
+Checked cells (predicted bytes over traced peak, at one worker): censoring 1.23 to 1.82;
+`repeats = 2` and three bootstrap replicates inside 1.23 to 1.82 (the `extra` rows); axis
+extensions T 12 (iterated mean, SDR, IPSI) 1.25 to 2.23, R 8 1.13 (path fit) to 2.06 (backward),
+J 3 1.27, a six-level node 1.27 to 1.46; separable variant 1.26 and 1.34; a learned regimen 3.02
+and 3.07 (its four branch plans counted against one fitted rule). Over every fitted and checked
+cell: 1.13 to 3.07. The lowest, the R 8 path fit at 1.13, is above the peak but inside the
+margin, so R 8 is outside the stated range for path fits.
+
+### Calibrated ranges
+
+| family | n | T | R | J | F | width p | B | U |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ltmle, sdr | 5k-100k | ≤ 12 | ≤ 8 | ≤ 3 | ≤ 10 | ≤ 143 | 0 | 0 |
+| ipsi | 5k-100k | ≤ 12 | ≤ 4 | ≤ 3 | ≤ 10 | ≤ 143 | 0 | 0 |
+| ltmle_continuous, sdr_continuous | 5k-100k | ≤ 8 | ≤ 4 | 1 | ≤ 10 | ≤ 17 | ≤ 93 | 0 |
+| hazard_one_node | 5k-100k | ≤ 8 | ≤ 2 | ≤ 2 | ≤ 10 | ≤ 129 | 0 | 0 |
+| hazard_backward | 5k-100k | ≤ 8 | ≤ 8 | ≤ 2 | ≤ 10 | ≤ 135 | 0 | 0 |
+| hazard_paths | 5k-100k | ≤ 12 | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 132 | 0 | ≤ 18 |
+| hazard_separable | 5k-20k | ≤ 8 | 4 | 2 | ≤ 3 | ≤ 33 | 0 | 0 |
+
+Outside these ranges the guard still checks, with the same formula; the technical reference and
+the docstrings say the prediction there is an extrapolation and may under-count. Below 5k the
+fixed term dominates and the prediction over-counts (the witnesses at 2k read 1.25 to 1.96).
+
+### MARGIN and k (`packet.py`, `packet.out`)
+
+Cold-process peak RSS rise over the fit (no warm-up, fixture built first) against the traced
+peak of the same cell, one cell per family: at 20k, 1.09 to 1.32 at threads 1 and the same at
+the default threads; at 100k, 1.02 to 1.09 at both. The margined prediction over that RSS is
+1.08 to 1.35 at 20k and 1.18 to 1.71 at 100k, so `MARGIN · draw ≥ RSS` in every cell. The default
+BLAS threading moved no cell by more than 0.01. `MARGIN = 1.25` is a judgement over these ratios
+(the largest, 1.32, is a 20k MTP cell 28 MiB above its traced peak, which the LP's own slack
+covers) plus library drift; it does not cover a default learner library's own memory (below) or
+BLAS buffers beyond what these runs saw.
+
+`k = 3.5`: the largest checked ratio is 3.07 (learned regimen); every fitted ratio is at most
+3.05. The refusal says the prediction may exceed the true peak by up to that factor.
+
+### Default learner library (finding 4a, `gap.jsonl`)
+
+One cell per family at 5k with the default learners (two nodes, two regimens; the T 8 cells
+first declared did not finish in an hour under `tracemalloc`). The prediction does not cover
+the library's own memory; the ratios record the gap: [filled from `gap.jsonl` when the last
+cells finish; so far iterated-mean survival 1.18, SDR 1.07, MTP 0.87].
+
+### Workers (`workers-100k.jsonl`)
+
+Per-worker RSS peak over the one-worker traced draw, at j 2 and 4 with F 3: LTMLE 0.24 to 0.33,
+SDR 0.67, IPSI 0.80, MTP 0.78, hazard one node 0.05, hazard backward 0.11, hazard paths 0.08.
+`w` per family is the largest of these: `ltmle` 0.33, `sdr` 0.67, `ipsi` 0.80,
+`ltmle_continuous` 0.78, `hazard_one_node` 0.05, `hazard_backward` 0.11, `hazard_paths` 0.08;
+`sdr_continuous` and `hazard_separable`, not measured, take 1. The parent's traced peak at
+j 2 and 4 is the one-worker figure for LTMLE and the hazard families, 1.10 to 1.11 times it for
+SDR and IPSI (inside `MARGIN`), and about half for a bootstrap and for MTP, whose fold work moves
+to the workers. Bootstrap replicates at j 2 and 4 held 0.61 to 0.62 of a draw each, under the
+`draw + panel` per replicate the formula counts. The worker term has no traced fast-suite
+witness (it spans processes); this run is its evidence.
+
+### Witnesses (fast suite, `tests/unit/test_longitudinal_memory_guard.py`)
+
+As rev 8, with these changes. Every traced witness runs one untraced warm-up fit of the same
+family first. The M3 bound fixtures are at n = 2,000 and assert `peak ≤ predicted ≤ 3.5 · peak`.
+Mutation controls, each dropping one term set from the installed constants and expected to fail
+the bound (`witness-probe.jsonl`, measured on the calibration candidate; share of the prediction
+dropped, then margined ratio after the mutation):
+
+| control | fixture (n 2,000, F 1) | dropped | share | ratio after |
+| --- | --- | --- | ---: | ---: |
+| iterated mean | LTMLE survival, T 4, R 4, H 4 | `R H J` | 0.51 | 0.89 |
+| SDR | SDR survival, T 4, R 4, H 4 | `R S J` | 0.80 | 0.29 |
+| IPSI | IPSI survival, T 4, R 4, H 4 | `R S J` | 0.78 | 0.28 |
+| MTP | LTMLE, T 2, R 2, B 40 | `B²`, `T B` | 0.94 | 0.08 |
+| SDR MTP | SDR, T 2, R 2, B 40 | `B²`, `T B` | 0.89 | 0.14 |
+| path fit | hazard, T 8, R 4, no covariate after baseline | `R T`, `R T J` | 0.89 | 0.14 |
+| policy path fit | hazard, T 4, R 2 plus a policy with coins at 4 nodes (U 18) | `T U`, `T U J` and the `path_peak` floor | 0.70 | 0.42 |
+| one node | hazard, T 8, R 2, two causes | `T J`, `T` | 0.72 | 0.35 |
+| backward | hazard, T 4, R 4 | `R T J`, `T J` | 0.44 | 0.86 |
+| separable | hazard, T 8, two static and two separable arms | `R S J`, `R T` | 0.93 | 0.10 |
+
+Plus the rev 8 controls on the `repeats` factor, the bootstrap term, the replicate skip (a fit
+admitted at the start, with `available_memory` patched below the prediction after the main fit,
+completes its bootstrap; restoring the check in replicates fails it), the stored budget in the
+refit template, and the facade's spelled call.
+
+### Budget, refusal, facade, preview
+
+As rev 8, with finding 13 and 14's wording: the refusal reads "LTMLE's fit (…) is predicted to
+need about X at its peak, counting the whole call including the prepared panel; the budget is
+Y", and the preview note says X depends on the resolved worker count. `max_memory_bytes` joins
+`SDR` and `IPSI`. Each class's docstring states both guards' `None` (H17: 2 GiB; J2d:
+`available_memory()`, no check where it is `None`), that an explicit value replaces both, that
+`density.py`'s mid-fit refusal is not overridden, that the prediction excludes a learner's own
+working memory, and the calibrated ranges by reference to the technical reference.
+
+### Registered cells, bitwise, cost, docs, rollback
+
+As rev 8 (`cells.py` at each study's `--jobs`, per-worker figures against both machines'
+shares; the J2e bitwise harness on admitted fits; the 1 ms preflight cost limit; the
+"Memory" section, refusal row and user-guide sentence; three commits). The constants table in
+the technical reference is generated from `constants.json`.

@@ -1,0 +1,37 @@
+performance replicates in audit: 18000 matched: 18000
+regen covered == audit covered_shipped: 18000 of 18000
+                                                main  audit  regen
+scenario           estimand                                       
+pricing_ltmle_tau2 ey_regimen[natural_prices]  0.941  0.943  0.943
+                   ey_regimen[price_down]      0.946  0.947  0.947
+                   ey_regimen[price_up]        0.949  0.952  0.952
+pricing_ltmle_tau3 ey_regimen[natural_prices]  0.942  0.944  0.944
+                   ey_regimen[price_down]      0.947  0.950  0.950
+                   ey_regimen[price_up]        0.942  0.939  0.939
+pricing_ltmle_tau5 ey_regimen[natural_prices]  0.955  0.957  0.957
+                   ey_regimen[price_down]      0.917  0.933  0.933
+                   ey_regimen[price_up]        0.943  0.945  0.945
+pricing_sdr_tau2   ey_regimen[natural_prices]  0.941  0.943  0.943
+                   ey_regimen[price_down]      0.947  0.947  0.947
+                   ey_regimen[price_up]        0.949  0.949  0.949
+pricing_sdr_tau3   ey_regimen[natural_prices]  0.942  0.944  0.944
+                   ey_regimen[price_down]      0.949  0.952  0.952
+                   ey_regimen[price_up]        0.940  0.940  0.940
+pricing_sdr_tau5   ey_regimen[natural_prices]  0.955  0.957  0.957
+                   ey_regimen[price_down]      0.923  0.935  0.935
+                   ey_regimen[price_up]        0.944  0.945  0.945
+cleverly groups outside the audit with any coverage flip: 113
+                                                               main  regen  flips  change
+scenario           estimand                                                              
+pricing_ltmle_tau2 ate_regimen[price_down vs natural_prices]  0.959  0.952      7  -0.007
+                   ate_regimen[price_up vs natural_prices]    0.957  0.958      1   0.001
+pricing_ltmle_tau3 ate_regimen[price_down vs natural_prices]  0.936  0.934     12  -0.002
+                   ate_regimen[price_up vs natural_prices]    0.946  0.947      5   0.001
+pricing_ltmle_tau5 ate_regimen[price_down vs natural_prices]  0.916  0.920     22   0.004
+                   ate_regimen[price_up vs natural_prices]    0.938  0.940      2   0.002
+pricing_sdr_tau2   ate_regimen[price_down vs natural_prices]  0.957  0.951      8  -0.006
+                   ate_regimen[price_up vs natural_prices]    0.958  0.958      4   0.000
+pricing_sdr_tau3   ate_regimen[price_down vs natural_prices]  0.932  0.936     20   0.004
+                   ate_regimen[price_up vs natural_prices]    0.947  0.946      3  -0.001
+pricing_sdr_tau5   ate_regimen[price_down vs natural_prices]  0.919  0.923     24   0.004
+                   ate_regimen[price_up vs natural_prices]    0.940  0.943      5   0.003
