@@ -857,3 +857,37 @@ its tests, `674dcab`; a4 with its tests).
    fit. After acceptance the roadmap X106 (j) sentence gains J2f, with `python -m tests.prose`
    and the Sphinx build. The `longdouble('1e400')` case is skipped where `longdouble` is
    `float64`.
+
+## Rev 7: a2 REVISE again, a4 alone (2026-11-19, after the rev 6 pilots, before any rev 7 run)
+
+Rev 6 stage 1 (`evidence/2026-11-19-j2f/`, `runs1.sh`):
+
+- Bitwise: 48 of 48 configurations equal (main `2e52eb6` against `e2d2d4d`), refusals with
+  equal type and message.
+- P1/R1 (traced, two runs per arm, equal): traced peak c/b E8 1.020, D8 1.017, I8 1.016,
+  I32 1.015, S8 1.004, W8 0.941; retained 1.000 on all six. All within 1.05 and 1.01.
+- P2 pilots (5 pairs, seed 123): incremental RSS c/b at most 1.025 upper on every fixture
+  (I32's difference is +30 MiB, inside the ratio limit).
+- N1, N2 pilots within limits.
+- **T3, a2 alone** (`pilot-t3.log`, 5 balanced pairs, seed 137): 1.093 [1.030, 1.160],
+  sd_log 0.048. The 2.2 count against 1.05 is 56 pairs, above 30: **REVISE for a2** under plan
+  2.2. a2 is withdrawn again; it re-enters only with a new revision whose pilot sizes it at 30
+  pairs or fewer against a limit declared before the pilot.
+
+The profile's 1.180 for a2 + a4 against a2's 1.093 says a4 carries a share of its own; a4 holds
+no memory and needs nothing of a2. So **J2f becomes a4 alone**: branch
+`claude/x106-part-j2f-a4`, head `4a2d13a` (main `2e52eb6` plus the a4 commit with its tests;
+the a2 tests, witnesses and the held store leave with a2). Sentinel `J2f` (the hash of
+`data.py`), `sentinels-J2f-a4only.json`.
+
+| cell | fixture | measure | limit | pairs, seed |
+| --- | --- | --- | --- | --- |
+| J2f-T4 | I8, 100k, main against `4a2d13a` | stage wall, b/c | lower bound at least 1.05 | 5-pair balanced pilot (seed 143), count by the 2.2 rule, REVISE above 30 or at a pilot ratio at or below 1.05; acceptance pairs balanced, seed 149 |
+| J2f-P2a | the T4 pairs | incremental stage peak RSS, c/b | upper at most 1.05 or the 20 MiB floor | the T4 pairs |
+| J2f-N1a | `long_tmle` 10k, `--laps 5` | wall and incremental RSS | 1.10 or 0.05 s floor; 1.05 or 20 MiB floor | 5-pair pilot (seed 145), count on differences; acceptance seed 151 |
+| J2f-K | `k_presence` (`from_frame` on the I8 panel, median of three builds after a warm build) | build time, descriptive | none | 3 pairs, seed 147 |
+
+Bitwise: the 48 configurations, main against `4a2d13a`. Mutation controls: the two a4 controls
+of rev 6 change 4 (widened float path; forced per-cell loop), re-run on the a4 branch. Reviews:
+an implementation review of the a4-only diff and an acceptance review. Every count goes into the
+packet, committed before its acceptance pairs.
