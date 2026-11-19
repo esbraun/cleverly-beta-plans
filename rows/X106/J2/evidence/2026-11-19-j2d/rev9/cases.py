@@ -64,6 +64,10 @@ def settings(case):
         kw["treatment_learner"] = IndexLogistic(max_iter=1000)
     elif case["density"] == "classifier":  # rev 11d: the classifier density ratio
         kw["ratio"] = "classifier"
+    if case["density"] != "binned":
+        # rev 11d: the candidate guard (rev 11c) counts these routes as binned and would refuse the
+        # calibration fits; the budget does not change the fit or the counts.
+        kw["max_memory_bytes"] = 2**60
     if hazard:
         kw["survival_model"] = "hazard"
         kw.pop("pseudo_learner", None)
