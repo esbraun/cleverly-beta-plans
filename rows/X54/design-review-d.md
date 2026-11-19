@@ -788,3 +788,95 @@ a chance red, and the rev 3.7 row of 5.8 governs it.
   diagnosis, as rev 3.7 declares.
 
 The runs may proceed: S-a at about 43 CPU-h and S-b at about 13 CPU-h on the local queue.
+
+## Post-run ruling
+
+Inputs: `postrun-d.md` (`ec143911`), the committed S-a `properties.csv` at `d4fbd52e`, and plan
+rev 3.7 section 5.8. I re-read the d5 J10 to J20 cells and every red at J ≥ 10 from the committed
+summary. The only red at J ≥ 10 is
+`tmle_stacked_d5_estimated__unequal_informative__j10__iid_t_control`.
+
+Verdict: **the proposal is consistent with the declaration and statistically sound. Register the
+five families, with four conditions (P1 to P4).**
+
+### Consistency with the declaration
+
+- The rev 3.7 row of 5.8 for a red at or above the anchor with no committed counterpart applies
+  per family. It says the family's floor stays at the anchor, the family goes to a
+  redeclaration, and no floor below the anchor ships *for it*. A d5 red folds into
+  `tmle_stacked` alone. `declared_outcome` gives the other five families `lowered` (6 / 8 / 8 /
+  6 / 4) whatever happens to `tmle_stacked`. Registering them now is the declared outcome, not a
+  departure. The runner brief's "registration stops here" was an operational hold, and it does
+  not reach beyond the family under redeclaration.
+- Holding `tmle_stacked` at its shipped 10 is the declared consequence. The two-covariate cells
+  alone would reach 7, and 7 must not ship.
+- The other routes read as declared:
+  - in-sample TMLE: (C) refused with its measured reason (clause (i) fails at `equal10` J6);
+  - in-sample LTMLE and cross-fitted LTMLE: (C) an option from 6 and from 10;
+  - (B) is not adopted, because it loses `tmle_stacked` (calibrated counts A 5, B 2, C 5).
+  
+  Every red below a floor carries its declared reading under `X54-cluster-floor`.
+- **Deferring the stacked jackknife option is a departure,** because 5.8 says an admissible (C)
+  ships as an option. It is a conservative departure: it withholds a construction and does not
+  widen a claim. It is right while the family's (A) reading is under redeclaration, since the
+  (C) admissibility was read against that (A) on the same configurations, d5 included. It must
+  be recorded as a departure (P2).
+
+### Statistical soundness
+
+The red is genuine, not chance. The positive's SE-ratio interval [1.062, 1.390] lies wholly
+above 1, so the estimated d5 cluster SE is conservative at 10 clusters. That is exactly what
+clause 2 exists to catch: an inflated cluster SE can fake clause 1. The d5 estimated positive's
+SE ratio stays significantly above 1 at J15 (1.048 [1.023, 1.076]) and J20 (1.048 [1.024, 1.074]).
+This is the projection slack that plan 2.6 remark 1 predicts for an estimated mechanism with a
+misspecified outcome regression. At J10 a heavy upper tail is added on top. Coverage is not at
+risk (0.956, lower end 0.949). What fails is that the control cannot be licensed at that cell.
+No reading would honestly call it `finite-sample (plug-in sizing)`, so leaving it unowned until
+a redeclaration owner exists is correct.
+
+### Conditions
+
+- **P1. The owner of the d5 J10 red.** A new owner such as `X54-stacked-d5-redeclaration` is the
+  right ledger form of "the family goes to a redeclaration". It needs:
+  - a row in the roadmap's Red-cell owners table and a paragraph, through the prose procedure,
+    whose reading is `redeclaration`, never finite-sample or chance;
+  - `NO_DEFECT_DIAGNOSES` to stay empty.
+  
+  In code, name exactly this one row, for example in a one-entry `REDECLARED_REDS` map read by
+  the post-run test and the ledger. Add a test that any other unowned red still fails. Do not
+  edit `declared_route`'s result.
+
+  The follow-up row's diagnosis should cover the SE tail (largest SEs, median or trimmed SE
+  ratio, near-separation of the five-covariate treatment GLM) and the slack seen at J15 and J20.
+- **P2. Record the stacked (C) deferral as a departure.**
+  - Plan rev 3.8 and the method-evidence page record it. `SHIPPED_JACKKNIFE` carries the
+    deferral explicitly, and the post-run test compares the shipped map with `declared_outcome`
+    plus that one named departure.
+  - The redeclaration decides the stacked (C) status.
+- **P3. Fix the scope of the redeclaration now.** Rule 3 reads every compared family jointly.
+  - If the redeclaration reruns `tmle_stacked`'s part (c) comparison and (B) then won there,
+    (B) would win every compared family. Rule 3 would then adopt it and recompute the five
+    floors just registered.
+  - Declare before the redeclaration either:
+    - (a) the stacked part (c) result stands as measured (A wins), and the redeclaration covers
+      only the floor and control reading; or
+    - (b) the five registrations are conditional on rule 3, with the recomputation declared as
+      the consequence.
+  - I recommend (a). (B) lost stacked 2 to 5, and the d5 red does not bear on part (c).
+- **P4. Docs and status text.**
+  - Stacked TMLE's page states that its floor stays 10 pending the redeclaration. It also states
+    the d5 estimated reading at 10 clusters: SE ratio 1.158 [1.062, 1.390], conservative, with
+    the control unlicensed.
+  - F28 records the red.
+  - The roadmap paragraph's pilot 11.8% becomes the run's 13.4% at J4.
+  - `SHIPPED_JACKKNIFE` changes in-sample TMLE to refused, with the measured reason.
+
+### What else waits
+
+Nothing beyond P1 to P4.
+- The m2 fold-evaluated comparison is no longer needed. Its trigger (a red fold-evaluated J10
+  control) did not occur, and the run's J10 paired ratios (0.761 known, 0.772 estimated) sit at
+  the committed 0.758. The pilot's 0.804 was the shared-draw event noted in m5. Record that in
+  the method-evidence page.
+- Both J10 anchor reds the pilot predicted passed (in-sample known covers 0.934, committed 0.930).
+- S-b has no red and registers with the five.
