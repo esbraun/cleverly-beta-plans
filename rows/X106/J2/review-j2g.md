@@ -185,3 +185,99 @@ fresh pairs. One formatting fix (CI gate) and a scoped roadmap claim are also ne
   matches `is_multinode` and the multi-node time-varying refusal (`hazard.py:2010-2023`,
   `refuse_multinode_time_varying`). "Identical results" is supported by the bitwise cells and the
   unit equality tests.
+
+## Second pass (2026-11-19, after plans commits `afabe2da` to `20834ce1` and code `f01f9f5`)
+
+### Verdict: READY
+
+Major 0, should 0, minor 2 (both are wording in the acceptance record and do not block).
+
+### How each first-pass finding was resolved
+
+- **Finding 1 (P3) is resolved.** P3 is recorded as REVISE under its first declaration
+  (acceptance table: upper95 1.159, `pairs_needed` 789). The floor reading and P1's 51 pairs are
+  kept as descriptive records only. P3b was declared in `afabe2da` (08:31): pilot seed 207,
+  sized on differences as J2e-N1, fresh acceptance seed 209, limit ratio 1.10 or the 0.05 s floor.
+  The pilot ran later (`pilot9b-n1.log` mtime 12:13:03). Its count of 18 was committed in
+  `5b3238bb` (12:13:23), and the 18 acceptance pairs finished at 12:15:48 after 2.2 minutes of
+  runs, so they started after that commit. Recomputed from `accept9b.jsonl`:
+  - pilot mean difference −0.019 s, which sizes 18 pairs;
+  - acceptance ratio geomean 1.036, upper95 1.0798 (limit 1.10);
+  - acceptance difference mean +0.007 s, upper95 +0.0154 s (floor 0.05 s).
+
+  Both limits hold, the pilot pairs were not counted, and all 36 runs show `isolation_ok`, head
+  `2e52eb6` or `f01f9f5`, and equal digests.
+- **Finding 2 (P1) is resolved. The P1, P1b, P1c sequence is not optional stopping.**
+  - P1 is REVISE as declared.
+  - P1b (declared in `afabe2da`) had a pilot geomean of 1.006, upper95 1.0715, sd_log 0.051 and
+    a count of 56. That is above 30, so it was recorded as REVISE at the pilot and no acceptance
+    pairs ran. This is the plan 2.2 M10 outcome applied as written.
+  - P1c then changed the measurement: median of 7 laps instead of 3, with the same fit, arms and
+    limit. Plan 2.2 M10 names this option ("redesign the measurement or the claim").
+  - P1c was declared in `5b3238bb` with the P1b result, before its own pilot (`pilot9c-path.log`
+    mtime 12:25:26, 9.6 minutes of runs, so it started after 12:13). The declaration fixes fresh
+    seeds 210 and 211, the same count rule, and a fallback stated in advance: if P1c failed, no
+    time claim for path fits, with the merge decided by the reviewer and the X106 lead.
+  - The count of 9 was committed in `95c7a32e` (12:25:41). The 9 acceptance pairs ran for 16.4
+    minutes and ended at 12:42:06, so they started at about 12:25:42, after that commit.
+
+  The redesign does not depend on the direction of P1b's result. It reduces within-run noise, and
+  P1b's point estimate was neutral (1.006). It is one redesign with a stated stop. At most two
+  valid looks at the claim (P1b, P1c) bound the false-pass rate near twice one look's one-sided
+  2.5%. The result also agrees with the code: the dense `_held_cells` costs about 0.47 s per call
+  at this size against 2.5 ms for the new one (first pass, microbenchmark). That matches P1c's
+  roughly 4% speed-up on a 6.5 s fit. Recomputed: P1c pilot geomean 0.974, upper95 1.0115, count
+  9; acceptance geomean 0.960, upper95 0.9803 (limit 1.05). All 28 runs are isolated with equal
+  digests, in random arm order. Condition: no further P1 variant may be added. The record's
+  fallback already says so in effect.
+- **Finding 3 (M1 and M1b) is resolved.** The record now says the 45 MiB figure was an
+  uncommitted probe at R 1, F 1, while M1b runs R 2, F 3 and reads 81 MiB. It calls M1b
+  confirmatory, not independent, and gives the 3-pair reason (traced peaks identical to 0.01 MiB).
+  See minor A for one sentence left over.
+- **Finding 4 (roadmap) is resolved.** `docs/roadmap.md:608` at `f01f9f5` gives both fixtures
+  (560 to 81 MiB, and 162 to 78 MiB "where treatment rarely switches") and says the saving grows
+  with the number of distinct observed treatment paths. Both figures are traced fit peaks from the
+  acceptance table. 162 to 78 comes from M1, which failed only against its 0.25 limit; the
+  measurement itself is valid.
+- **Finding 5 (ruff) is resolved.** `f01f9f5` changes only formatting and the roadmap line
+  (`git diff 468e914 f01f9f5`: hazard.py 3 lines re-wrapped, test file 2 lines re-wrapped).
+  `ruff format --check` and `ruff check` pass on both files. The `_held_cells` code hash is the
+  same in `sentinels-J2g.json` and `sentinels-J2g-b.json` (`2bd3e93f…`), which confirms the
+  function is unchanged. The first-pass M1, M1b, P2 and bitwise evidence on `468e914` therefore
+  applies to `f01f9f5`.
+- **Findings 6 and 8 are resolved.** comparison-plan.md:1231 now gives
+  `O(nT + n_followers·J + TKJ)`, and line 1234 names "treatment levels or the categorical
+  component codes of a mixed node".
+- **Finding 7 is not done.** It was optional, and its rationale stands: `excluded` is derived by
+  unchanged code from `empty` and `full`, which are value-tested.
+
+### Minor (second pass)
+
+A. **acceptance-j2g.md, "What failed and what was added (first pass)", has two stale sentences.**
+   (1) The first sentence still says "M1's limit came from the J2d grid fixture (546 to 45 MiB at
+   T 12, 10k)", which the corrected sentences below it contradict (45 was a probe at R 1, F 1, not
+   a grid figure). (2) The P3 paragraph still ends "Rev 9a reads it on paired differences ...
+   Both deviations are for the reviewer to accept or reject", which the review section above
+   supersedes. Required: reword the first sentence (for example "the baseline's 546 MiB in the
+   design review, and a probe's 45 MiB for the candidate"). Mark the P3 paragraph as superseded:
+   the reading was rejected, P3 is REVISE, and P3b replaces it.
+
+B. **The acceptance record's header still names candidate `468e914` and "Rev 9a" only.** The
+   outcome line above it names `f01f9f5`. Required: say that the first pass ran on `468e914` and
+   rev 9b on `f01f9f5`, with identical `_held_cells` code hashes, so the pull request is opened
+   from `f01f9f5` or later.
+
+### Checked in the second pass, not findings
+
+- **Every rev 9b and 9c figure reproduces** from `accept9b.jsonl` with an independent script (same
+  formulas as `stats.py`: t interval on paired logs or differences, upper-80% SD, halved gap,
+  minimum 7).
+- **Labels are separate.** `pilot9b`, `accept9b`, `pilot9c` and `accept9c` keep pilot pairs out
+  of the acceptance sets. Arm order is randomised in every set.
+- **P2 is unchanged** (7 pairs, upper95 1.049 at the 1.05 limit) and stays a pass as declared.
+  The first pass found no plausible slowdown in the code.
+- **Machine load.** Rev 9b was declared for a quiet machine, but J2d evidence commits overlap in
+  time (`5b3238bb` also carries J2d refit output). Concurrent load adds noise to both arms of a
+  randomised paired design, not bias. The cells passed with that noise included.
+- **Code at `f01f9f5`:** `pytest -q tests/unit/test_hazard_held_cells.py` passes (first pass, same
+  code), and formatting and lint are clean.

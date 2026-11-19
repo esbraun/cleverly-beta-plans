@@ -4,7 +4,9 @@ Outcome: memory M1b, time P1c, P2 and P3b, and 23 bitwise cells pass; M1, P1, P3
 recorded as failed or REVISE where they stood. Rev 9b runs on candidate `f01f9f5`
 (`sentinels-J2g-b.json`, `accept9b.jsonl`).
 
-Baseline main `2e52eb6`; candidate `claude/x106-part-j2g` `468e914`. Cells declared in
+Baseline main `2e52eb6`; candidate `claude/x106-part-j2g`: the first pass ran on `468e914`, rev 9b on
+`f01f9f5` (formatting and the roadmap line only; the `_held_cells` code hash is the same in both
+sentinel files). Cells declared in
 `evidence/2026-11-19-j2g/runs.sh` (and the rev 9a additions there) before each run; plan section
 "Rev 9a" of `comparison-plan.md`. Cloud class, 4 cores, threads at 1. Every pair: isolation (HEAD
 and the `_held_cells` code-hash sentinel) true on both arms, result digest equal.
@@ -35,7 +37,8 @@ count and fresh acceptance pairs (`runs.sh`), on the formatted candidate `f01f9f
 
 ## What failed and what was added (first pass)
 
-M1's limit came from the J2d grid fixture (546 to 45 MiB at T 12, 10k), but the cell used the
+M1's limit was set from the design review's baseline figure on the J2d grid fixture (546 MiB at
+T 12, 10k) and an uncommitted candidate probe, but the cell used the
 bitwise coin panel, whose treatment switches with probability 0.1 per node and so has far fewer
 distinct observed prefixes (the `K` that `_held_cells` scaled with). Its dense array was a smaller
 share of the peak; the change still halves it. M1 is recorded as failed at its declared limit.
@@ -49,4 +52,4 @@ independent test. Three pairs, below the plan's seven, because a traced peak is 
 P3: the declaration in `runs.sh` gave a ratio limit without the plan 2.2 small-data floor that
 J2e's N1 used for this 0.18 s fit; at this noise the ratio rule asks for 789 pairs. Rev 9a reads
 it on paired differences against the 0.05 s floor, stated before any further run, with no new
-pairs. Both deviations are for the reviewer to accept or reject.
+pairs. (Superseded: the review rejected this reading; P3 is REVISE and P3b replaces it.)
