@@ -759,8 +759,8 @@ commits `8166496` (a2) and `175920a` (a4) cherry-picked, the `held` store restor
 `evidence/2026-11-19-j2f/`.
 
 What changed since the withdrawal: nothing in a2 or a4. Main gained J2a (a1, a3), J2c and J2e,
-which moved the baseline: I8's stage fell from about 10.8 s (rev 3 pilots on `70ccd44`) to 8.6 s,
-and a2/a4 now save about 1.3 s of it. The claim is wall time only, on the cell that failed.
+which moved the baseline; on main `2e52eb6` a2/a4 save about 1.3 s of I8's 8.6 s stage (rev 5
+profile). The claim is wall time only, on the cell that failed.
 
 ### Cells
 
