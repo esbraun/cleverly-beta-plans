@@ -13,3 +13,10 @@ $P drive.py path_t12 10000 5 mem --trace --seed 201 --out accept.jsonl > accept-
 $P drive.py path_t12 10000 5 time --laps 3 --seed 202 --out accept.jsonl > accept-path.log 2>&1
 $P drive.py hazard_t8 100000 7 time --seed 203 --out accept.jsonl > accept-t8.log 2>&1
 $P drive.py hazard 10000 8 time --laps 5 --seed 204 --out accept.jsonl > accept-n1.log 2>&1
+# Rev 9a (declared after the first pass, before these runs; see comparison-plan "Rev 9a"):
+#  M1b: path_tfix_t12 at 10k, 3 pairs traced. Pass: candidate/baseline traced fit peak upper95 <= 0.25.
+#  P1 extension: path_t12 at 10k to the 51 pairs stats.py asked for (one extension, as declared).
+#  P3 is read on paired differences against the plan 2.2 small-data floor of 0.05 s (upper95 of the
+#  mean difference <= 0.05 s), the rule J2e's N1 used; the declaration above omitted it.
+# $P drive.py path_tfix_t12 10000 3 mem --trace --seed 205 --out accept.jsonl > accept-mem-b.log 2>&1
+# $P drive.py path_t12 10000 51 time --laps 3 --seed 202 --out accept.jsonl >> accept-path.log 2>&1

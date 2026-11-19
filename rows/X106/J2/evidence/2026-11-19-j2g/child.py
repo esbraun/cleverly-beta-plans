@@ -186,6 +186,22 @@ def build(case, nn):
                        censoring_learner=logit(), survival_model="hazard", horizons=list(nodes), n_folds=3,
                        random_state=20261114, simultaneous=False)
         return lambda: engine.fit(frame, **cols)
+    if case == "path_tfix_t12":
+        # J2g rev 9a (M1b): the J2d grid's hz_path fixture at 12 nodes, the fixture of design-review
+        # finding 2: tfix9.make survival panel, no covariate after baseline, two static regimens.
+        sys.path.insert(0, HERE)
+        from tfix9 import make as make9
+        import pandas as pd  # noqa: F401
+        from sklearn.linear_model import LogisticRegression
+        frame, _ = make9(nn, 12, survival=True)
+        nodes = range(1, 13)
+        cols = dict(outcome=[f"Y{t}" for t in nodes], treatment=[f"A{t}" for t in nodes],
+                    baseline=["W1", "W2"], time_varying=[[] for _ in nodes])
+        logit = lambda: LogisticRegression(max_iter=1000)  # noqa: E731
+        engine = LTMLE({"always": 1, "never": 0}, outcome_learner=logit(), treatment_learner=logit(),
+                       censoring_learner=logit(), survival_model="hazard", horizons=list(nodes), n_folds=3,
+                       random_state=20261114, simultaneous=False)
+        return lambda: engine.fit(frame, **cols)
     if case == "k_presence":
         frame, cols = panel(nn, 8, False)
         return lambda: LongitudinalData.from_frame(frame, **cols)
@@ -197,7 +213,7 @@ def build(case, nn):
 def warm():
     frame, cols = panel(2000, 2, False)
     LTMLE({"always": 1, "never": 0}, **CHEAP).fit(frame, **cols)
-    if case in ("hazard", "hazard_t8", "mtp", "learned", "msm", "path_t12") or case.startswith("long_"):
+    if case in ("hazard", "hazard_t8", "mtp", "learned", "msm", "path_t12", "path_tfix_t12") or case.startswith("long_"):
         build(case, 2000)()
 
 
