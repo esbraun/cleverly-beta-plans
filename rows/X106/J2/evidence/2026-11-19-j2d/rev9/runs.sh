@@ -40,3 +40,10 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # The container restarted at about 13:38 UTC and stopped every rev 10 run; the separable R 2 cells
 # had refused (a separable fit needs a static arm), so R 2 is now one static and one separable arm,
 # and R 3 adds the second separable arm; those refused records were dropped. Every run resumes.
+# Rev 10b (declared before these runs, after reading the F 10 worker rows: the parent's traced peak at
+# j > 1 grew to 1.6-1.8 draws for SDR and IPSI at F 10, against 1.10 at F 3, and w rose to 1.4-1.5):
+# binding cells per family at 20k (draw / peak at most 1.01 under the rev 9 constants, binding.py),
+# cold RSS at threads 1 and default; F 5 worker rows for SDR and IPSI at 100k (the shape in F);
+# the arithmetic width and the fit_counts cost on the candidate (alloc.py, hwcheck.py).
+# J2D_RSS=rev10b $P rss.py 20000 rss10b.jsonl 1; J2D_RSS=rev10b $P rss.py 20000 rss10b.jsonl default
+# J2D_WORKERS=f5 $P workers.py 100000 workers-f5-100k.jsonl

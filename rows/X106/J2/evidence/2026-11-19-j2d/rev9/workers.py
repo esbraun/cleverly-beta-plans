@@ -51,7 +51,8 @@ CASES_F10 = [dict(est="ltmle_eos", T=8, R=2, folds=10, H=1), dict(est="sdr", T=8
              dict(est="ipsi", T=8, R=2, folds=10, H=1), dict(est="mtp", T=4, R=2, folds=10, H=1, B=20),
              dict(est="hz_point", T=8, R=2, folds=10, H=8), dict(est="hz_separable", T=4, R=4, folds=10, H=4, J=2),
              dict(est="sdr_mtp", T=4, R=2, folds=10, H=1, B=20)]
-CASES = CASES_F10 if os.environ.get("J2D_WORKERS") == "f10" else CASES_F3
+CASES_F5 = [dict(est="sdr", T=8, R=2, folds=5, H=1), dict(est="ipsi", T=8, R=2, folds=5, H=1)]  # rev 10: shape in F
+CASES = {"f10": CASES_F10, "f5": CASES_F5}.get(os.environ.get("J2D_WORKERS"), CASES_F3)
 import os.path
 done = set()
 if os.path.exists(out):  # rev 10: resume after a container restart (same case and n_jobs skipped)
