@@ -1797,8 +1797,9 @@ The constants were refitted over every earlier grid plus `rev11.jsonl` (`fit.out
     workers   = (m(F) − 1) · draw + min(j, F) · (w(F) · draw + WORKER) + HELPER   (j > 1, F > 1)
     bootstrap = draw (j = 1);  min(j, B) · (draw + panel + WORKER) + HELPER        (j > 1)
 
-`WORKER = 240 MiB` is the idle RSS of a started loky worker; 213 to 238 MiB were measured over 46
-parallel rows. `HELPER = 64 MiB` covers loky's two helper processes, measured at 14 and 39 MiB.
+`WORKER = 240 MiB` covers the idle RSS of a started loky worker. After the light fits (LTMLE end of
+study and the hazard families) it read 213 to 238 MiB. After heavier fits a worker can keep more,
+which `w` absorbs. `HELPER = 64 MiB` covers loky's two helper processes, measured at 14 and 39 MiB.
 Both are constants of the library stack, not of the data. Where workers are already warm, their
 memory is outside `available_memory()`, so the constants over-count. That is the conservative
 direction.
