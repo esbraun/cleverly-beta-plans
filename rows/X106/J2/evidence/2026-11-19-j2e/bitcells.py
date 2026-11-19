@@ -12,6 +12,10 @@ args = sys.argv[1:]
 arm_root, out_path = args[0], args[1]
 rest = args[2:]
 N = 10_000
+#: J2e descriptive cells: --retained records the traced bytes the result keeps (and the peak).
+RETAINED = "--retained" in rest
+if RETAINED:
+    rest.remove("--retained")
 if "--n" in rest:
     i = rest.index("--n"); N = int(rest[i + 1]); del rest[i:i + 2]
 
@@ -558,7 +562,15 @@ def run(name):
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:
-            value = CONFIGS[name](N)
+            if RETAINED:
+                import gc, tracemalloc
+                gc.collect(); tracemalloc.start(); before = tracemalloc.get_traced_memory()[0]
+                value = CONFIGS[name](N)
+                gc.collect(); record["retained_bytes"] = tracemalloc.get_traced_memory()[0] - before
+                record["traced_peak_bytes"] = tracemalloc.get_traced_memory()[1] - before
+                tracemalloc.stop()
+            else:
+                value = CONFIGS[name](N)
         except Exception as error:
             record.update(status="refused", error=type(error).__name__, message=str(error)[:1500],
                           where=traceback.format_exc().splitlines()[-3:-1])
