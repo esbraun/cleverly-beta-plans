@@ -936,7 +936,11 @@ T-a1 to T-a6 and T-a9 are written on both paths; the rows marked "if S" only on 
 
 T-b1: on a one-cause exact law, the EIF equals the Gateaux derivative (the existing helper with
 $J = 1$). T-b2: on a three-cause exact law, the same, and the three causes' incidences and the
-survival add to one after the walk; mutation: drop cause 3 from the tilt, the sum fails.
+survival add to one after the walk. The sum is an identity of the parametrization and cannot
+catch a dropped tilt term (amended 2026-11-19, impl review B N5). The mutation control is instead:
+drop cause 3 from `_direction`'s shared term; on a non-degenerate three-cause law (cause 1 gains
+1/8 at w = 1, so the all-cause hazard is not constant) the log-likelihood path derivative along
+the walk direction no longer equals the score norm, and that check fails for J = 3.
 
 ### 4.3 Part (c)
 
@@ -1208,6 +1212,16 @@ experimental. Either reading is a result; no rerun with a new law.
 **Budget.** One cause about 4 s, three causes about 8 s per fit (estimate; the pilot measures).
 At the cap: $7{,}600 \times 12$ s ≈ 25 CPU-h, pilots 2.7, controls (two fits on 1,000 draws per law)
 5.6; about 33, at most 50 with margin: 12.5 h on 4 cores. **Cloud.**
+
+**Amendment (2026-11-19, design review b, `rows/X6/design-review-b.md`).** As declared: gated rows are
+every risk and RD at the median and upper quartile (6 for L1, 18 for L3; the first quartile is
+reported, since the share floor stays 0.40). Each law adds a gated calibration cell (`l1_rd`,
+`l3_rd`, the median RD; cause 3 for L3) at 3,200 replicates, from which the shrunk-SE (0.85) and
+noise controls derive. The double-robustness cells (wrong hazards, right propensity) run on 1,600
+draws per law (review b, S2), each with `mechanism_correct`, `plug_in_control` and
+`factual_tilt_control`; the plug-in control's SE screen is vacuous and its coverage is no claim.
+Primary R = 7,200 from the pilot. Measured cost: L1 about 2.5 s and L3 about 5.4 s per fit; about
+28 CPU-h, 42 with margin. Experimental labels tag X6.
 
 ### 5.4 `continuous-survival-functionals` (new; PR C)
 
