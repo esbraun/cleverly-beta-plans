@@ -1,0 +1,3 @@
+{"pair": 0, "order": ["cand", "base"], "reasons": {"cand": "failed", "base": "failed"}, "isolation": {"cand": true, "base": true}, "bitwise": true, "peak_rss_mib": {"cand": 233.640625, "base": 234.109375}, "fit_s": {"cand": null, "base": null}}
+{"pair": 1, "order": ["base", "cand"], "reasons": {"base": "failed", "cand": "failed"}, "isolation": {"base": true, "cand": true}, "bitwise": true, "peak_rss_mib": {"base": 233.93359375, "cand": 233.90625}, "fit_s": {"base": null, "cand": null}}
+{"pair": 2, "order": ["cand", "base"], "reasons": {"cand": "failed", "base": "failed"}, "isolation": {"cand": true, "base": true}, "bitwise": true, "peak_rss_mib": {"cand": 234.05078125, "base": 233.96484375}, "fit_s": {"cand": null, "base": null}}

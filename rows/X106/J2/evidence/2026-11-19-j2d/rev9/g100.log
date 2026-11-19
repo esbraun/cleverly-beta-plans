@@ -1,0 +1,8 @@
+big est=mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=0 k=0 ok 5247.2 MiB 732.9 s 
+big est=sdr_mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 ok 679.7 MiB 61.6 s 
+big est=sdr_mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=0 k=0 ok 6114.1 MiB 1549.2 s 
+big est=hz_point T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 ok 692.1 MiB 50.7 s 
+big est=hz_path T=8 R=2 folds=3 H=8 J=1 P=2 B=None k=0 ok 543.4 MiB 37.8 s 
+big est=hz_path T=12 R=2 folds=3 H=12 J=1 P=2 B=None k=0 ok 809.4 MiB 80.5 s 
+big est=hz_back T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 286.7 MiB 45.9 s 
+big est=hz_policy T=8 R=2 folds=3 H=8 J=1 P=2 B=None k=3 refused 131.3 MiB 4.0 s CapabilityError: regimen 'coin' draws its treatment from a known policy at 3 nodes, which gives 8 tr
