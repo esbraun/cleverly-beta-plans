@@ -1,0 +1,164 @@
+===== properties
+-- interval_calibration | up_learned_density_tau2__correctly_specified
+   coverage               main=0.965                    regen=0.9575
+   coverage_ci_lower      main=0.9530034265842826       regen=0.9444958386836169
+   coverage_ci_upper      main=0.9747173806864378       regen=0.9682675775415566
+   se_ratio               main=1.0690474571993507       regen=1.0320971049392755
+   se_ratio_ci_lower      main=1.0264676726126738       regen=0.9877660297257777
+   se_ratio_ci_upper      main=1.116209069248391        regen=1.0786495961826028
+   bias                   main=-0.0005463342521151437   regen=-0.0005719397154897443
+   bias_margin            main=0.004894664091121387     regen=0.004773367337286297
+   passed                 main=False                    regen=False
+   property_passed        main=False                    regen=False
+-- interval_calibration | up_learned_density_tau3__correctly_specified
+   coverage               main=0.96                     regen=0.952
+   coverage_ci_lower      main=0.9473195640401078       regen=0.9383204460089475
+   coverage_ci_upper      main=0.97042985257586         regen=0.9634732141230512
+   se_ratio               main=1.0929527116786648       regen=1.0408659616403988
+   se_ratio_ci_lower      main=1.0492806592219488       regen=1.0000115819318853
+   se_ratio_ci_upper      main=1.1408300253662826       regen=1.086719714159655
+   bias                   main=-0.0003567854587184227   regen=-0.00013007960938171692
+   bias_margin            main=0.006584138774840102     regen=0.006296816164780447
+   passed                 main=False                    regen=False
+   property_passed        main=False                    regen=False
+-- interval_calibration | up_learned_density_tau5__correctly_specified
+   coverage               main=0.961                    regen=0.9575
+   coverage_ci_lower      main=0.9484522875300071       regen=0.9444958386836169
+   coverage_ci_upper      main=0.9712914769961672       regen=0.9682675775415566
+   se_ratio               main=1.0854104276301155       regen=1.0229633977797103
+   se_ratio_ci_lower      main=1.0428436812825426       regen=0.9822009272404434
+   se_ratio_ci_upper      main=1.1323028137107922       regen=1.0665297814519856
+   bias                   main=0.0013427703345375575    regen=0.0012218228093936467
+   bias_margin            main=0.011877665464436915     regen=0.01094394067245436
+   passed                 main=False                    regen=True
+   property_passed        main=False                    regen=True
+flips:                 property                                          cell  passed_main  passed_regen
+26  interval_calibration  up_learned_density_tau5__correctly_specified        False          True
+===== performance-tests
+-- cleverly-mtp-pricing | pricing_ltmle_tau5 | ate_regimen[price_down vs natural_prices]
+   coverage               main=0.916                    regen=0.92
+   coverage_ci_lower      main=0.8908691769021035       regen=0.8953417976384106
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9310463612692821       regen=0.9310463612692834
+   se_ratio_ci_lower      main=0.8841098736127877       regen=0.8841098736127884
+   se_ratio_ci_upper      main=0.9840969252147886       regen=0.9840969252147874
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0007021762860496067    regen=0.000702176286049626
+   bias_margin            main=0.005136014205927291     regen=0.005136014205927284
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+-- cleverly-mtp-pricing | pricing_ltmle_tau5 | ey_regimen[price_down]
+   coverage               main=0.917                    regen=0.933
+   coverage_ci_lower      main=0.8919858872858664       regen=0.909994765179701
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=True
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9478544023253425       regen=0.9478544023253425
+   se_ratio_ci_lower      main=0.8988970536082735       regen=0.8988970536082735
+   se_ratio_ci_upper      main=1.006000139739397        regen=1.0060001397393965
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0006677135166935739    regen=0.0006677135166935756
+   bias_margin            main=0.005083365919838218     regen=0.005083365919838219
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=True
+-- cleverly-mtp-pricing | pricing_sdr_tau5 | ate_regimen[price_down vs natural_prices]
+   coverage               main=0.919                    regen=0.923
+   coverage_ci_lower      main=0.8942221817154129       regen=0.898706721925168
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9338994811343133       regen=0.9338994811343133
+   se_ratio_ci_lower      main=0.8857929979537319       regen=0.8857929979537319
+   se_ratio_ci_upper      main=0.9861608008594769       regen=0.9861608008594769
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0007003304664639605    regen=0.0007003304664639547
+   bias_margin            main=0.005150997142464231     regen=0.005150997142464231
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+-- cleverly-mtp-pricing | pricing_sdr_tau5 | ey_regimen[price_down]
+   coverage               main=0.923                    regen=0.935
+   coverage_ci_lower      main=0.898706721925168        regen=0.9122669089353219
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=True
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9518379018859096       regen=0.9518379018859096
+   se_ratio_ci_lower      main=0.9028469273400417       regen=0.9028469273400417
+   se_ratio_ci_upper      main=1.0082128671982933       regen=1.008212867198293
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0006658676972122855    regen=0.0006658676972122797
+   bias_margin            main=0.005093000581708709     regen=0.005093000581708709
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=True
+-- lmtp | pricing_ltmle_tau5 | ate_regimen[price_down vs natural_prices]
+   coverage               main=0.916                    regen=0.916
+   coverage_ci_lower      main=0.8908691769021035       regen=0.8908691769021035
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9310463930552202       regen=0.9310463930552199
+   se_ratio_ci_lower      main=0.8842087257274106       regen=0.8842087257274102
+   se_ratio_ci_upper      main=0.9839809403154054       regen=0.9839809403154051
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0007021750707929275    regen=0.0007021750707929174
+   bias_margin            main=0.0051360140304814944    regen=0.005136014030481496
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+-- lmtp | pricing_ltmle_tau5 | ey_regimen[price_down]
+   coverage               main=0.917                    regen=0.917
+   coverage_ci_lower      main=0.8919858872858664       regen=0.8919858872858664
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9478544356031338       regen=0.9478544356031338
+   se_ratio_ci_lower      main=0.8991849436377842       regen=0.899184943637784
+   se_ratio_ci_upper      main=1.0044249330340451       regen=1.0044249330340456
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0006677121844262989    regen=0.0006677121844263038
+   bias_margin            main=0.005083365741515522     regen=0.005083365741515522
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+-- lmtp | pricing_sdr_tau5 | ate_regimen[price_down vs natural_prices]
+   coverage               main=0.919                    regen=0.919
+   coverage_ci_lower      main=0.8942221817154129       regen=0.8942221817154129
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9338994811343788       regen=0.9338994811343786
+   se_ratio_ci_lower      main=0.8866176037454275       regen=0.8866176037454275
+   se_ratio_ci_upper      main=0.9891827182760854       regen=0.9891827182760854
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0007003304664653181    regen=0.0007003304664653179
+   bias_margin            main=0.005150997142464308     regen=0.005150997142464309
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+-- lmtp | pricing_sdr_tau5 | ey_regimen[price_down]
+   coverage               main=0.923                    regen=0.923
+   coverage_ci_lower      main=0.898706721925168        regen=0.898706721925168
+   coverage_floor         main=0.9                      regen=0.9
+   coverage_valid         main=False                    regen=False
+   over_covered           main=False                    regen=False
+   se_ratio               main=0.9518379018859642       regen=0.9518379018859643
+   se_ratio_ci_lower      main=0.9028125198520901       regen=0.9028125198520899
+   se_ratio_ci_upper      main=1.0068150108298712       regen=1.0068150108298715
+   se_calibrated          main=True                     regen=True
+   bias                   main=0.0006658676972133581    regen=0.0006658676972133581
+   bias_margin            main=0.005093000581708914     regen=0.005093000581708914
+   bias_equivalent        main=True                     regen=True
+   passed                 main=False                    regen=False
+flips:           implementation            scenario                estimand  passed_main  passed_regen
+13  cleverly-mtp-pricing  pricing_ltmle_tau5  ey_regimen[price_down]        False          True
+28  cleverly-mtp-pricing    pricing_sdr_tau5  ey_regimen[price_down]        False          True
+===== equivalence: rows 30 passed main 30 regen 30
+              scenario                                   estimand  mean_difference_main  mean_difference_regen comparison_conclusion_main comparison_conclusion_regen  reference_valid_main  reference_valid_regen
+10  pricing_ltmle_tau5  ate_regimen[price_down vs natural_prices]          1.215257e-09           1.215257e-09                 equivalent                  equivalent                 False                  False
+11  pricing_ltmle_tau5    ate_regimen[price_up vs natural_prices]         -4.381989e-11          -4.381988e-11                 equivalent                  equivalent                  True                   True
+12  pricing_ltmle_tau5                 ey_regimen[natural_prices]          1.170103e-10           1.170103e-10                 equivalent                  equivalent                  True                   True
+13  pricing_ltmle_tau5                     ey_regimen[price_down]          1.332267e-09           1.332267e-09                 equivalent                    superior                 False                  False
+14  pricing_ltmle_tau5                       ey_regimen[price_up]          7.319043e-11           7.319042e-11                 equivalent                  equivalent                  True                   True
+25    pricing_sdr_tau5  ate_regimen[price_down vs natural_prices]         -1.524114e-15          -1.529693e-15                 equivalent                  equivalent                 False                  False
+26    pricing_sdr_tau5    ate_regimen[price_up vs natural_prices]         -3.887168e-16          -3.939210e-16                 equivalent                  equivalent                  True                   True
+27    pricing_sdr_tau5                 ey_regimen[natural_prices]          0.000000e+00           0.000000e+00                 equivalent                  equivalent                  True                   True
+28    pricing_sdr_tau5                     ey_regimen[price_down]         -1.516676e-15          -1.522560e-15                 equivalent                    superior                 False                  False
+29    pricing_sdr_tau5                       ey_regimen[price_up]         -3.844702e-16          -3.895773e-16                 equivalent                  equivalent                  True                   True

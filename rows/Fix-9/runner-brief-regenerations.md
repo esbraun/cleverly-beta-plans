@@ -37,7 +37,7 @@ for every part below except where noted.
 | G1 | `dose-response` (`dose_response`) | cloud | declared | 44.6 (run.log: 40,115 s × 4) | 55.8 | 11.2 h on 4 | `fix9/regen-dose-response` |
 | G2 | `hazard-mtp` (`hazard_mtp`) | cloud | declared | 42.9 (run.log: 9,655 s × 16) | 53.6 | 10.7 h on 4 | `fix9/regen-hazard-mtp` |
 | G3 | `mtp-tuning` (`mtp_tuning`) | cloud | plain | 26 (plan 5.3) | 32.5 | 6.5 h on 4 | `fix9/regen-mtp-tuning` |
-| G4 | checks: RM18 CD regeneration, the `mtp-pricing-censored` one-draw check, the `sequential-pricing` and `dose-response` notebook re-executions | cloud | see G4 | about 5 | 6.3 | about 1.5 h on 4 | `fix9/regen-checks` |
+| G4 | checks: the `mtp-pricing-censored` one-draw check (RM18 moved to Q9c), the `sequential-pricing` and `dose-response` notebook re-executions | cloud | see G4 | about 5 | 6.3 | about 1.5 h on 4 | `fix9/regen-checks` |
 | Q1 | `mtp-pricing` (`mtp_pricing`) | local (R `lmtp`) | plain | 148 (plan) | 185 | 9.3 h on 16 | `fix9/regen-mtp-pricing` |
 | Q2 | `vector-mtp` (`vector_mtp`) | local (R `lmtp`) | plain | 124 (plan) | 155 | 7.8 h on 16 | `fix9/regen-vector-mtp` |
 | Q3 | `mtp-policy-variance` (`mtp_policy_variance`) | local (no R; 106.6 CPU-h is over a cloud part, and the declared form cannot split) | declared | 106.6 (run.log: 23,981 s × 16) | 133 | 6.7 h on 16 | `fix9/regen-mtp-policy-variance` |
@@ -213,17 +213,11 @@ matters here. It still fits a 20 h runner.
 `ITEM=checks BRANCH=fix9/regen-checks`. Common setup steps 1 to 4, then four steps in order. Each
 step names the only paths it may change.
 
-1. **RM18 CD regeneration** (plan 5.3; about 4 CPU-h). Paths:
-   `tests/diagnostics/rm18_comparator_density/`.
-
-   ```bash
-   .venv/bin/python -m tests.diagnostics.rm18_comparator_density.run --part CD --output "$WORK/rm18"
-   ```
-
-   Then copy the run's output files over the committed ones as its README's "Run" section says.
-   Run `pytest -q tests/unit/test_rm18_comparator_density_diagnostic.py` and report its result.
-   The registered-excess pin, and the roadmap's 0.064762 and 0.043925, are updated by the row
-   thread, not here.
+1. **RM18 CD regeneration: moved to Q9c** (correction, 2026-11-19). Its harness validation
+   compares the refit Cb arm with `shift-policies`' committed `replicates.parquet` and
+   `equivalence.csv` (R4, 1e-9), and Fix-9 moves those rows, so it cannot pass before Q9b lands.
+   The G4 run at `58538bfa` read "harness not validated, no reading" (Cb rows 0.005838, excess
+   0.052299); its commit `42bf01c5` is dropped. Skip this step.
 2. **`mtp-pricing-censored` one-draw check** (5.3; about 0.2 CPU-h). Writes no repository file.
    Run the plans repo's `rows/Fix-9/probes/b1-shipped/pricing_censored.py` from the clone's root
    with `PYTHONPATH="$PWD"`. Every `estimate`, `std_error` and `initial_estimate` line must read
@@ -263,7 +257,27 @@ pushed, ahead of any remaining Q item.
 | Q8 | `ITEM=longitudinal-sdr DIR=longitudinal_sdr BRANCH=fix9/regen-longitudinal-sdr` | plain |
 | Q9a | `ITEM=policy-point-mtp DIR=policy_point_mtp BRANCH=fix9/regen-policy-point-mtp` | plain |
 | Q9b | `ITEM=shift-policies DIR=lmtp_shift BRANCH=fix9/regen-shift-policies` | plain |
+| Q9c | RM18 CD, after Q9b's artifacts are merged and pushed on `claude/project-thread-3rxpsh` (below) | diagnostic |
 | Q10 | `runner-brief-assembly.md` | declared |
+
+**Q9c: RM18 CD.** Runs only after the row thread has merged Q9b's `shift-policies` artifacts
+into `claude/project-thread-3rxpsh` and pushed. No R; about 1.2 CPU-h (the G4 attempt took
+1,068 s on 4 cores), so it may run on any machine. Check out that pushed commit (call it `$BASE`)
+as `fix9/regen-rm18`, push the branch so that HEAD equals its upstream (the run refuses
+otherwise), and run with the Setup environment:
+
+```bash
+git checkout -B fix9/regen-rm18 "$BASE" && git push -u origin fix9/regen-rm18
+PYTHONPATH="$PWD" .venv/bin/python -m tests.diagnostics.rm18_comparator_density.run \
+  --part CD --output "$WORK/rm18" --jobs "$JOBS"
+```
+
+`$WORK/rm18/cd-validation.csv` must read `holds` on both rows. If either reads `fails`, stop
+and report; do not loosen `TOLERANCE` and do not commit. Otherwise copy `cd-reading.csv`,
+`cd-validation.csv`, `cd-rows.csv.gz` and `run.log` over the files in
+`tests/diagnostics/rm18_comparator_density/`, commit only that directory, and push. The row thread
+then updates the registered-excess pin in `tests/unit/test_rm18_comparator_density_diagnostic.py`
+and the roadmap's 0.064762 and 0.043925 to the regenerated `equivalence.csv` values.
 
 `refuter_calibration_band` and `mtp-pricing-censored` do not regenerate (5.3). The latter
 regenerates only if G4's check fails.
@@ -279,11 +293,20 @@ As each study's result branch lands, the row thread:
   `tests/canonical/asymmetric-audit-screen.csv`;
 - runs `pytest -q tests/unit/test_asymmetric_audit.py`, then reads the study's gates and routes
   any red cell by its declared reading.
+- for a study with an `interval-audit.parquet` (the logit audit of `interval_audit.AUDITS`;
+  `mtp-pricing` has one), removes the study from `AUDITS`, deletes the file, and refreshes the
+  logit screen with `python -m tests.studies.evidence.interval_audit --screen`. Precedent: the
+  module docstring's `learned-rule-arms`, which left the list when it was rerun under the shipped
+  interval. Tests that read the audit or quote committed identity-interval coverage are updated
+  to the regenerated rows (for `mtp-pricing`: `test_interval_audit.py`'s pricing tests,
+  `tests/diagnostics/fix5_heavy_ratios/reading.csv` and `test_heavy_ratio_reading.py`, the
+  roadmap rows `mtp-pricing-calibration` and `mtp-pricing-learned-density`, `red_cells.py` and
+  `support_dispositions.py`).
 
 At `mtp-density-tails`' registration (after Q10), the same commit adds its screen row. That
 study is born under the shipped intervals, so its row reads current with nothing to refit.
-After `shift-policies` lands, the RM18 owner row in `docs/roadmap.md` is re-read and closed if
-the gap closed.
+After Q9c lands, the RM18 owner row in `docs/roadmap.md` is re-read and closed if the gap
+closed.
 
 ## Report back
 
