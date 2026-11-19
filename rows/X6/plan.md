@@ -936,7 +936,11 @@ T-a1 to T-a6 and T-a9 are written on both paths; the rows marked "if S" only on 
 
 T-b1: on a one-cause exact law, the EIF equals the Gateaux derivative (the existing helper with
 $J = 1$). T-b2: on a three-cause exact law, the same, and the three causes' incidences and the
-survival add to one after the walk; mutation: drop cause 3 from the tilt, the sum fails.
+survival add to one after the walk. The sum is an identity of the parametrization and cannot
+catch a dropped tilt term (amended 2026-11-19, impl review B N5). The mutation control is instead:
+drop cause 3 from `_direction`'s shared term; on a non-degenerate three-cause law (cause 1 gains
+1/8 at w = 1, so the all-cause hazard is not constant) the log-likelihood path derivative along
+the walk direction no longer equals the score norm, and that check fails for J = 3.
 
 ### 4.3 Part (c)
 
