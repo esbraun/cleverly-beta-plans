@@ -171,3 +171,45 @@ report has it). The narrow checks there: 457 passed, 4 failed (the two different
 docs, the support exemption, clause bindings (search running), the prose procedure and the docs
 build. The ledger and the owner tests fail on the branch until the primary red has an owner and
 the roadmap row exists.
+
+## Registration under post-run ruling 2 (2026-11-19)
+
+Registered on `claude/x54-part-d` under R1 to R4 (`design-review-d.md`, `fc5c84cc`), as three
+commits on top of the WIP `98d27fa5` (no force push):
+
+| commit | what |
+| --- | --- |
+| `51e715cd` | per-estimand floors: each `CLUSTER_INTERVAL_FLOORS` entry holds for its measured contrast; the new parameter status `few_cluster_estimand_plugin` |
+| `4cca33da` | registration: primary owner by estimand floor, evidence pages, grid rows, clause bindings, `EXEMPT_STUDIES`, method-evidence gates, provenance declarations |
+| `2a56e4cc` | docs: inference.md, longitudinal-tmle.md, cv-tmle.md, roadmap (X54 narrowed to (h), (j), (k); owner rows; F28), roadmap-delivered.md, reader pages |
+
+Shipped floors, each for the measured contrast (ATE for point fits,
+`ate_regimen[always vs never]` in either order for LTMLE): in-sample TMLE 6, stacked 10
+(redeclaration, part (j)), fold-evaluated 8, cross-fitted DR-TMLE with a declared mechanism 8,
+in-sample LTMLE 6, cross-fitted LTMLE 4. Every other estimate keeps 10 (point) or 20
+(longitudinal).
+
+**Deviation from R1's wording.** R1 named `few_cluster_plugin` for the unmeasured estimates. A fit
+carries one fit status (`reported_status` refuses a mix), so those estimates take a new parameter
+status, `few_cluster_estimand_plugin`: the same shown interval on t(J - 2), experimental label,
+reopened by X54. When the fit already has another labelled or withheld status, that status stands
+and the parameter status is not added. The cluster bootstrap of such an estimate reads the default
+floor, so below it the bootstrap prints as a diagnostic range.
+
+**Owners.** `X54-cluster-floor`: 73 property cells of S-a and S-a's primary
+`ey_regimen[never]` at J10 (below the arm-mean floor of 20; `primary_owners`).
+`X54-stacked-d5-redeclaration`: the d5 J10 IID control. S-b: no red row.
+
+**Support rows.** Both studies are in `EXEMPT_STUDIES`: they set the floors the t-tier rows read,
+and no support row was declared before the run.
+
+**For the implementation review.** Plan 5.7 rule 4 said an admissible LTMLE (C) would be
+"supported from F_f(C) to 39". It ships as an experimental option with no support row, a
+conservative departure.
+
+Other changes made during registration: `declared_outcome` moved from
+`tests/studies/few_cluster_floor.py` into the design test, so neither study's runner imports the
+other study; nine modules the runners reach only through imports are declared result-neutral in
+`tests/canonical/provenance-revisions.md`. `test_method_evidence` classifies the part (c)
+candidate families row by row and lists them in `SAME_DRAW_FAMILIES`; both evidence pages quote
+every declared margin.
