@@ -153,7 +153,13 @@ def tolerances(directory: Path) -> None:
             est, se = max(est, e), max(se, s)
         else:
             flipped += 1
+    fixtures = directory / "fixtures.json"
+    if fixtures.exists():  # plan step 3: the larger of the fixtures and the pilot
+        for entry in json.loads(fixtures.read_text()).values():
+            grad = max(grad, entry["grad_gap"])
+            prob = max(prob, entry["prob_gap"])
     out = {
+        "fixtures": fixtures.exists(),
         "pilot_keys": len(pairs),
         "agreeing_keys": agreeing,
         "keys_with_a_flip": flipped,
