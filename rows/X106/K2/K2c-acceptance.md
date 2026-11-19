@@ -180,7 +180,7 @@ fallback.
   sequence witness 233 passed, 2 skipped (manifest predates the rebuild check); documentation links,
   prose and API 5,414 passed; mypy clean on the changed modules; ruff check and format clean.
 - Prose check: no new findings; ledger unchanged.
-- Docs build with `-W`: clean before the review fixes; to rerun before the PR.
+- Docs build with `sphinx-build -W --keep-going` on c457d68: clean, no warnings.
 
 ## After merge
 
