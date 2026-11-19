@@ -54,6 +54,7 @@ sentinels = {
     "J2c": code_hash(hazard_module._target.__code__) + f"/{hazard_module.PATH_STATE_BYTES}/"
     + str("max_memory_bytes" in hazard_module.path_slots.__code__.co_varnames),
     "J2e": code_hash(hazard_module._cell_fits.__code__),
+    "J2g": code_hash(hazard_module._held_cells.__code__),
 }
 emit(event="identity", imported=imported, head=head, arm_root=os.path.realpath(arm_root),
      sentinels=sentinels, numpy=np.__version__)

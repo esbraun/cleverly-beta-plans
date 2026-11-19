@@ -8,6 +8,7 @@
 #  3. Bitwise: every pair's result digest equal (and bitall.sh / bitcompare.out, 23 cells).
 cd "$(dirname "$0")"
 P=/home/user/cleverly-tmle/.venv/bin/python
+[ -f sentinels-J2g.json ] || $P make_sentinels.py J2g /tmp/claude-0/wt_post /tmp/claude-0/wt_j2g
 $P drive.py path_t12 10000 5 mem --trace --seed 201 --out accept.jsonl > accept-mem.log 2>&1
 $P drive.py path_t12 10000 5 time --laps 3 --seed 202 --out accept.jsonl > accept-path.log 2>&1
 $P drive.py hazard_t8 100000 7 time --seed 203 --out accept.jsonl > accept-t8.log 2>&1

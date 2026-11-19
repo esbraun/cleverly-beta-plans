@@ -82,7 +82,7 @@ if os.path.exists(out_path):
         if r["label"] == label and r["case"] == case and r["n"] == n:
             done.add((r["pair"], r["arm"]))
 out = open(out_path, "a")
-component = os.environ.get("J2_COMPONENT", "J2e")
+component = os.environ.get("J2_COMPONENT", "J2g")
 expected = json.load(open(os.environ.get("J2_SENTINELS") or os.path.join(HERE, f"sentinels-{component}.json")))
 arms_arg = args[args.index("--arms") + 1].split(",") if "--arms" in args else None
 for k in range(pairs):
