@@ -86,6 +86,12 @@ def cases_of(family):
             c.append(dict(est=est, T=4, R=2, folds=3, H=4 if est in SURV else 1, levels=6))
     elif family == "variants":
         c += [dict(est="learned", T=2, R=1, folds=3, H=1), dict(est="hz_separable", T=4, R=4, folds=3, H=4, J=2)]
+    elif family == "hz_sep":
+        # added after the first fit: a separable fit was under-predicted 3x as hazard_one_node, so
+        # separable fits get their own family (hazard_separable): two static and two separable arms.
+        for T, F, P in itertools.product((2, 4, 8), (1, 3), (2, 32)):
+            for H in Hs(T):
+                c.append(dict(est="hz_separable", T=T, R=4, folds=F, H=H, J=2, P=P))
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family (rss.py's cells), checked only.
         for x in (dict(est="ltmle_surv", T=8, R=4, folds=3, H=8), dict(est="mtp", T=4, R=2, folds=3, H=1, B=20),

@@ -25,11 +25,13 @@ NAMES = ["c0"] + list(G.TERMS)
 
 def counts_of(r):
     c = dict(r["counts"]); c["horizons"] = tuple(c["horizons"])
+    if r["est"] == "hz_separable":
+        c["family"] = "hazard_separable"  # the J2d guard's family for a fit with separable arms
     return G.FitCounts(**c)
 
 
 def fitted(r):
-    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "big")
+    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big")
             or (r["family"] == "extra" and r["J"] > 1 and not r["censor"])) and r["repeats"] == 1 and not r["boot"] \
         and not r["censor"] and r["n_jobs"] == 1 and not r.get("default")
 

@@ -20,3 +20,9 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # singular with a least-squares outcome regression (refit.py), then refit the constants.
 for N in 5000 20000 100000; do $P refit.py $N refit-$N.jsonl g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl > refit-$N.log 2>&1; done
 $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl > fit.out 2>&1
+# Added after the preliminary fit (separable fits under-predicted 3x as one-node hazard): the
+# hazard_separable family, then the constants again.
+$P grid.py 5000 sep.jsonl hz_sep > sep5.log 2>&1 &
+$P grid.py 20000 sep.jsonl hz_sep > sep20.log 2>&1 &
+wait
+$P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl sep.jsonl > fit.out 2>&1
