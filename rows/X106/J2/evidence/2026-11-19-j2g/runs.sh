@@ -28,3 +28,6 @@ $P drive.py hazard 10000 8 time --laps 5 --seed 204 --out accept.jsonl > accept-
 # (counts written into comparison-plan "Rev 9b" and committed), then:
 # $P drive.py path_t12 10000 <count> accept9b --laps 3 --seed 208 --out accept9b.jsonl > accept9b-path.log 2>&1
 # $P drive.py hazard 10000 <count> accept9b --laps 5 --seed 209 --out accept9b.jsonl > accept9b-n1.log 2>&1
+# Rev 9b counts and P1c (declared in comparison-plan before these runs):
+# $P drive.py hazard 10000 18 accept9b --laps 5 --seed 209 --out accept9b.jsonl > accept9b-n1.log 2>&1
+# $P drive.py path_t12 10000 5 pilot9c --laps 7 --seed 210 --out accept9b.jsonl > pilot9c-path.log 2>&1

@@ -1288,3 +1288,17 @@ quiet machine (after the J2d calibration run ends):
 | J2g-P3b | assessment `hazard` 10k, median of 5 laps, 5 pairs, seed 207 | plan 2.2 small-data rule as J2e-N1: sized on differences against the 0.05 s floor (upper-80% SD, halved gap), at least 7; REVISE above 30 | fresh pairs, seed 209 | ratio upper95 ≤ 1.10, or difference upper95 ≤ 0.05 s |
 
 Pilot pairs do not count. The counts are written here before the acceptance pairs run.
+
+Rev 9b pilots (`accept9b.jsonl`, `pilot9b-*.log`; every pair isolated and bitwise equal):
+
+- P1b pilot: geomean 1.006, upper95 1.072, sd_log 0.051, `pairs_needed` 56. Above 30, so
+  **P1b is REVISE** at its pilot, as plan 2.2 M10 says; no acceptance pairs run.
+- P3b pilot: differences −0.018, +0.023, −0.017, +0.006, −0.090 s (mean −0.019, SD 0.043); sized
+  on differences against the 0.05 s floor with the upper-80% SD and halved gap: **18 pairs**
+  (seed 209).
+
+P1c (declared here, before its pilot): `path_t12` at 10k with the median of 7 laps per run (more
+laps per run is the only change; the fit and arms are the same), pilot 5 pairs seed 210, count by
+the same rule (at least 7, REVISE above 30), acceptance seed 211, ratio upper95 ≤ 1.05. If P1c is
+REVISE too, J2g makes no time claim for path fits and the reviewer and the X106 lead decide
+whether the memory change merges without one (P2 covers the eight-node hazard fit's time).
