@@ -93,11 +93,13 @@ def cases_of(family):
             for H in Hs(T):
                 c.append(dict(est="hz_separable", T=T, R=4, folds=F, H=H, J=2, P=P))
     elif family == "gap":
-        # finding 4a: the default learner library, one cell per family (rss.py's cells), checked only.
-        for x in (dict(est="ltmle_surv", T=8, R=4, folds=3, H=8), dict(est="mtp", T=4, R=2, folds=3, H=1, B=20),
-                  dict(est="sdr", T=8, R=4, folds=3, H=1), dict(est="sdr_mtp", T=4, R=2, folds=3, H=1, B=20),
-                  dict(est="ipsi", T=8, R=4, folds=3, H=1), dict(est="hz_point", T=8, R=2, folds=3, H=8, J=2),
-                  dict(est="hz_back", T=4, R=2, folds=3, H=4), dict(est="hz_path", T=8, R=2, folds=3, H=8)):
+        # finding 4a: the default learner library, one cell per family, checked only.  First
+        # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so
+        # shrunk to two-node fits with two regimens (hazard one node: four nodes).
+        for x in (dict(est="ltmle_surv", T=2, R=2, folds=3, H=2), dict(est="mtp", T=2, R=2, folds=3, H=1, B=20),
+                  dict(est="sdr", T=2, R=2, folds=3, H=1), dict(est="sdr_mtp", T=2, R=2, folds=3, H=1, B=20),
+                  dict(est="ipsi", T=2, R=2, folds=3, H=1), dict(est="hz_point", T=4, R=2, folds=3, H=4, J=1),
+                  dict(est="hz_back", T=2, R=2, folds=3, H=2), dict(est="hz_path", T=2, R=2, folds=3, H=2)):
             c.append(dict(x, default=True))
     elif family == "big":
         for est, T, R in itertools.product(EOS + SURV, (4, 8), (1, 4)):
