@@ -77,4 +77,12 @@ hz_path      F 3 boot0 n 20000 j2  1.46
 hz_path      F 3 boot0 n 20000 j4  1.48
 ltmle_surv   F 3 boot0 n 20000 j2  1.51
 ltmle_surv   F 3 boot0 n 20000 j4  1.52
+mtp          F 5 boot0 n  2000 j2  1.61
+mtp          F 5 boot0 n  2000 j4  1.64
+mtp          F 5 boot0 n  2000 j2  1.72
+mtp          F 5 boot0 n  2000 j4  1.48
+sdr_mtp      F 5 boot0 n  2000 j2  1.77
+sdr_mtp      F 5 boot0 n  2000 j4  1.55
+sdr_mtp      F 5 boot0 n  2000 j2  1.94
+sdr_mtp      F 5 boot0 n  2000 j4  1.56
 lowest: 1.29

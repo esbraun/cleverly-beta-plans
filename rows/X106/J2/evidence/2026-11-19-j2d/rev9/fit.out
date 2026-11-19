@@ -17,19 +17,21 @@ ipsi                  100000    8   1.35   1.36   1.45
 ltmle                   5000  142   1.35   1.54   2.24
 ltmle                  20000  142   1.35   1.52   2.17
 ltmle                 100000    8   1.36   1.58   1.91
-ltmle_continuous        5000   55   1.35   1.62   2.16
-ltmle_continuous       20000   55   1.35   1.60   2.15
-ltmle_continuous      100000    2   1.92   1.95   1.99
+ltmle_continuous        2000   40   1.35   1.53   1.74
+ltmle_continuous        5000   95   1.35   1.55   2.18
+ltmle_continuous       20000   55   1.35   1.55   2.17
+ltmle_continuous      100000    2   1.93   1.97   2.00
 sdr                     5000   86   1.35   1.56   2.22
 sdr                    20000   86   1.35   1.42   1.79
 sdr                   100000    8   1.35   1.37   1.40
-sdr_continuous          5000   55   1.35   1.54   3.30
-sdr_continuous         20000   55   1.35   1.57   3.27
-sdr_continuous        100000    2   1.56   1.63   1.69
+sdr_continuous          2000   40   1.35   1.46   1.69
+sdr_continuous          5000   95   1.35   1.49   1.93
+sdr_continuous         20000   55   1.35   1.50   1.93
+sdr_continuous        100000    2   1.60   1.70   1.80
 
 checked cells (not fitted): predicted_bytes / peak
-gap       sdr_continuous        5000   0.94  est=sdr_mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 levels=2 censor=False repeats=1 boot=0
 gap       ltmle_continuous      5000   0.94  est=mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 levels=2 censor=False repeats=1 boot=0
+gap       sdr_continuous        5000   0.94  est=sdr_mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 levels=2 censor=False repeats=1 boot=0
 gap       ipsi                  5000   1.00  est=ipsi T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 gap       sdr                   5000   1.16  est=sdr T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
 ext       hazard_paths         20000   1.22  est=hz_path T=4 R=8 folds=3 H=4 J=1 P=2 B=None k=0 levels=2 censor=False repeats=1 boot=0
@@ -187,21 +189,20 @@ constants: {
  "ltmle": {
   "FRT": 0.5059925781249999,
   "RHJ": 15.987778093529716,
-  "RSJ": 2.0475151059368706,
-  "RS_msm": 2.1093052380334147,
-  "RT": 3.793068851885071,
-  "Rp": 0.7599453868223397,
-  "c0": 345299.01334340434,
-  "p": 4.613350122839041
+  "RSJ": 2.0475151059368684,
+  "RS_msm": 2.109305238033416,
+  "RT": 3.7930688518850717,
+  "Rp": 0.7599453868223395,
+  "c0": 345299.01334340323,
+  "p": 4.613350122839039
  },
  "ltmle_continuous": {
-  "BB": 1.0287870187500001,
-  "FRT": 0.07702607421875,
-  "RSJ": 20.044318703188786,
-  "TB": 2.7856598741444523,
-  "Tp": 0.3250279857859037,
-  "c0": 345876.3333333333,
-  "one": 19.290138538214478
+  "BB": 1.0328263754385962,
+  "FRT": 0.09439765625,
+  "RSJ": 21.590859536732452,
+  "TB": 2.853103008771927,
+  "c0": 49296.666666666664,
+  "one": 16.952748421052835
  },
  "sdr": {
   "FRT": 2.6710343784101345,
@@ -213,12 +214,13 @@ constants: {
   "p": 4.6976572703230035
  },
  "sdr_continuous": {
-  "BB": 1.0292966480331256,
-  "FRT": 6.867518554687499,
-  "RSJ": 3.0088451531768414,
-  "T": 68.78678366876093,
-  "TB": 1.8051069457249724,
-  "Tp": 0.2699785083462739,
-  "c0": 551231.3333333334
+  "BB": 1.0225833053320863,
+  "FRT": 6.107617982245862,
+  "FT": 0.755301348953458,
+  "FTB": 0.5249759694126136,
+  "RSJ": 20.038782511595738,
+  "TB": 2.551187300621684,
+  "Tp": 0.10517433802034729,
+  "c0": 147246.00000000003
  }
 }
