@@ -1,2 +1,6 @@
 resumed Thu Nov 19 09:34:34 UTC 2026
 GRID-DONE Thu Nov 19 11:52:36 UTC 2026
+resumed after disk-full Thu Nov 19 15:12:10 UTC 2026
+killed and relaunched after a stash replaced open files (no records lost) Thu Nov 19 15:14:08 UTC 2026
+REV10B-DONE Thu Nov 19 15:38:24 UTC 2026
+REV10-DONE Thu Nov 19 15:47:37 UTC 2026

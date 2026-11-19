@@ -1485,3 +1485,275 @@ As rev 8 (`cells.py` at each study's `--jobs`, per-worker figures against both m
 shares; the J2e bitwise harness on admitted fits; the 1 ms preflight cost limit; the
 "Memory" section, refusal row and user-guide sentence; three commits). The constants table in
 the technical reference is generated from `constants.json`.
+
+## Rev 10: J2d after the second design review (2026-11-19)
+
+The rev 9 design review (`design-review-j2d-rev9.md`) returned REVISE: 2 major, 6 should and 4
+minor findings. This revision supersedes rev 9 where the two differ. The baseline is main after
+J2g (`8e339be`, #724). The candidate is `claude/x106-part-j2d`. Its prototype commit `58f239d`
+already holds findings 1 and 6 and a crash fix, so that the width witness and the cost probe had
+code to run on.
+
+The evidence is in `evidence/2026-11-19-j2d/rev9/`. `runs.sh` lists every rev 10 run, under the
+headings "Rev 10", "Rev 10b" and "Rev 10c". Each declaration was committed before its run.
+
+- Rev 10: separable cells at R 2 and 3, box corners, F 10 workers, RSS for the LTMLE twin and the
+  separable family. Declared in `9f2c842c` and `e3cc45c1`.
+- Rev 10b: RSS on binding cells, F 5 workers, width probes. Declared in `9f5a1104`.
+- Rev 10c: concurrent worker footprint. Declared after kfactor.py, in the commit before
+  `workers-conc-100k.jsonl`.
+
+The runs were stopped twice, by a container restart and by a full disk, and resumed from their
+records each time. No cell was dropped.
+
+The constants were refitted with `MARGIN = 1.35` over every rev 9 grid plus `rev10.jsonl`
+(`fit.out`, `constants.json`). The rev 9 outputs are kept as `constants-rev9.json`,
+`fit-rev9.out` and `packet-rev9.out`.
+
+### What changed, by finding
+
+| finding | rev 10 |
+| --- | --- |
+| 1 width builds the design | `LongitudinalData.history_width(time, include_current=)` computes the width from block sizes: the window's covariate columns, then per decision node in the arm range `K − 1` for a `K`-level node, `1 + a` for a continuous node with `a` declared atoms, the components' blocks for a mixed node, and nothing for a held node. `fit_counts` uses it. Equal to `history_design(...).shape[1]` on 2,964 calls over 254 tests (binary, categorical, continuous, mixed, Markov-order and held panels; `hwcheck.py`). At n 100,000, `fit_counts` allocates 1.1 KiB in 0.11 to 0.26 ms (`alloc.py`), against 270 MiB and 596 ms in rev 9. |
+| 2 `w` only at F 3 | Worker rows at F 5 and F 10 (100k, j 2 and 4). At F 10, SDR and IPSI workers hold 1.5 and 1.4 draws each, and the parent holds 1.8 and 1.6 draws, not 1.1. A sum of per-worker RSS peaks overstates concurrent memory, so rev 10c measured the concurrent footprint directly. The worker term now carries a parent multiple `m` and a share `w`, both piecewise linear in F through the measured folds (below). |
+| 3 MARGIN and binding cells | `MARGIN = 1.35`. Cold RSS was measured on one binding cell per family at 20k (draw / traced 1.00 to 1.01): RSS over traced 1.03 to 1.17, margined / RSS 1.16 to 1.32 (`rss10b.jsonl`). The largest RSS over traced in any run is 1.32, on a non-binding MTP cell. Default threads moved RSS over traced by at most 0.02 (`hz_path` 100k: 1.08 at threads 1, 1.09 at the default). |
+| 4 `k` at j > 1 | `k = 3.5` holds at one worker: the largest margined ratio over fitted and checked cells is 3.31. With workers the over-count is larger (up to about 3.8 times the concurrent footprint before family slack). The refusal now states the one-worker bound and says it can be larger with `n_jobs > 1`. |
+| 5 in-range rule | One rule: a cell is in the stated range when its prediction is at least 1.32 times its traced peak (the largest measured RSS over traced), so that the prediction covers RSS. Fitted cells meet it by construction. Checked cells below it put their shape outside the range. Axes extended at one point are footnoted. Joint corners were run where the fixture allows them; censoring is now a column. |
+| 6 separable family | `fit_counts` returns `hazard_separable` for a hazard fit with any separable plan (`separable > 0`). Separable cells at R 2 (one static plus one separable arm) and R 3 are fitted beside R 4. A fit with separable arms only is refused by the estimator (a separable fit needs a static arm), so R 2 to 4 is the whole space. |
+| 7 learner wording | "The arrays the estimator holds, calibrated with GLM, logistic and linear learners; other learners' own memory is not counted." This sentence goes in the docstrings, the technical reference, the user-guide sentence ("a fit that passes the check can still run out of memory with heavier learners") and the preview note. The default-library cells are a packet record (below). |
+| 8 thin controls | New controls with post-mutation ratio at most 0.71 (below). Width control `p`, `R p`, `T p`: 0.38. Policy control stated as "family terms plus floor". |
+| 9 numbers | Every number below is read from `fit.out`, `packet10.out`, `workerterm.py`, `witness10.jsonl`, `rss10b.jsonl`. `packet10.py` labels fitted and checked ranges separately. |
+| 10 scaffold differences | In the implementation checklist (below). |
+| 11 refusal wording | Wording below. |
+| 12 concurrent refits | One sentence in the technical reference: the guard predicts one call, and callers that run guarded refits in parallel processes own the sum. |
+
+The prototype also found a crash in the scaffold. `fit_counts` called `is_continuous_node` on a
+mixed node, which raises `CapabilityError`. It now reads `node_kind(t) in ("continuous",
+"mixed")`. The mixed-node audit tests list `history_width` beside `history_design` as a
+reviewed reader.
+
+### The prediction
+
+    draw      = c0 + 8 n · Σ_k c_k x_k              (TERMS as rev 9; nine families)
+    predicted = MARGIN · ( repeats · draw + max(workers, bootstrap) )
+    workers   = ( m(F) − 1 + min(j, F) · w(F) ) · draw        (j > 1 and F > 1; else 0)
+    bootstrap = draw (j = 1),  min(j, B) · (draw + panel) (j > 1)
+
+`MARGIN = 1.35`. `m(F)` and `w(F)` are piecewise linear in F through each family's measured
+folds and flat outside them (`worker-share.json`):
+
+| family | measured (F, w, m) |
+| --- | --- |
+| ltmle | (3, 0.33, 1.00), (10, 0.38, 1.00) |
+| sdr | (3, 0.67, 1.11), (5, 0.84, 1.44), (10, 1.52, 1.83) |
+| ipsi | (3, 0.80, 1.10), (5, 0.84, 1.23), (10, 1.38, 1.64) |
+| ltmle_continuous | (3, 0.78, 1.00), (10, 0.79, 1.00) |
+| sdr_continuous | (10, 0.68, 1.36) |
+| hazard_one_node | (3, 0.05, 1.00), (10, 0.06, 1.00) |
+| hazard_backward | (3, 0.11, 1.00) |
+| hazard_paths | (3, 0.08, 1.00) |
+| hazard_separable | (10, 0.02, 1.00) |
+
+Above F 10 the flat extension is an extrapolation and is footnoted in the range table. The
+parent's growth at F 10 is real: SDR and IPSI hold every fold's returned mechanism in the parent
+beside the unpickled copies. Making those copies smaller is a separate memory change and is not
+J2d's.
+
+### Results (`fit.out`, MARGIN 1.35)
+
+Margined draw over traced peak, fitted cells:
+
+| family | n | cells | min | median | max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| ltmle | 5k / 20k / 100k | 142 / 142 / 8 | 1.35 / 1.35 / 1.36 | 1.54 / 1.52 / 1.58 | 2.24 / 2.17 / 1.91 |
+| ltmle_continuous | 5k / 20k / 100k | 55 / 55 / 2 | 1.35 / 1.35 / 1.92 | 1.62 / 1.60 / 1.95 | 2.16 / 2.15 / 1.99 |
+| sdr | 5k / 20k / 100k | 86 / 86 / 8 | 1.35 | 1.56 / 1.42 / 1.37 | 2.22 / 1.79 / 1.40 |
+| sdr_continuous | 5k / 20k / 100k | 55 / 55 / 2 | 1.35 / 1.35 / 1.56 | 1.54 / 1.57 / 1.63 | 3.30 / 3.27 / 1.69 |
+| ipsi | 5k / 20k / 100k | 86 / 86 / 8 | 1.35 | 1.44 / 1.43 / 1.36 | 1.80 / 1.77 / 1.45 |
+| hazard_one_node | 5k / 20k / 100k | 69 / 69 / 1 | 1.35 | 1.36 / 1.36 / 1.35 | 2.09 / 2.08 / 1.35 |
+| hazard_backward | 5k / 20k / 100k | 51 / 51 / 1 | 1.35 / 1.35 / 1.39 | 1.55 / 1.52 / 1.39 | 1.79 / 1.82 / 1.39 |
+| hazard_paths | 5k / 20k / 100k | 84 / 85 / 2 | 1.35 / 1.35 / 1.39 | 1.39 | 2.02 / 2.02 / 1.39 |
+| hazard_separable | 5k / 20k / 100k | 48 / 48 / 2 | 1.35 | 1.75 / 1.49 / 1.38 | 2.50 / 1.78 / 1.41 |
+
+The hazard families have one or two 100k cells each. Linear scaling in n between 20k and 100k
+rests on those cells and on J2g's removal of the one superlinear array.
+
+Checked cells, predicted bytes over traced peak at one worker (default-library cells apart):
+
+| check | shapes | ratio |
+| --- | --- | --- |
+| censoring | LTMLE, SDR, IPSI, end of study and survival, J 1 and 2, T 4, R 2 | 1.33 (SDR end of study, 20k) to 1.86 |
+| `repeats = 2`, three bootstrap replicates | the `extra` rows | 1.72 to 1.97 |
+| T 12 | iterated mean, SDR, IPSI, R 2, F 3 | 1.35 to 1.43 |
+| T 12 × R 4 × F 10 (joint corner) | IPSI survival | 1.41, 1.42 |
+| R 8 | LTMLE, SDR end of study and LTMLE survival at T 4 | 1.41 to 1.79 |
+| R 8 | hazard backward T 4; T 8 (joint corner) | 2.12, 2.23; 1.75, 2.27 |
+| R 8 | hazard paths T 4 | **1.22** |
+| T 12 × J 2 × F 10 (joint corner) | hazard paths R 4 | **1.24** |
+| J 3 | iterated mean, SDR, IPSI at T 4, R 2; iterated mean T 8, R 4, F 10 | 1.38 to 1.91; 1.56, 1.59 |
+| six levels | LTMLE, SDR at T 4, R 2 | 1.51 to 2.41 |
+| learned regimen | T 2 | 3.26, 3.31 |
+
+Two cells fall below the 1.32 rule: hazard paths at R 8, and hazard paths at T 12 with two
+causes and ten folds. Both are outside the stated ranges. The LTMLE and SDR survival corners at
+T 12 with R 8 cannot be measured on this fixture, because no unit follows `odd` or `first`
+through node 11 or 12 at 5k and 20k. Rev 10 leaves them out of the range instead of changing the
+fixture after seeing the data. Many T 12 and six-level cells are least-squares refits. On a
+shape where both learners complete, the GLM and least-squares peaks agreed to 0.1 MiB (review
+2), so the refits do not bias the constants.
+
+### Calibrated ranges
+
+The rows are fitted ranges; the footnotes give checked extensions, each at the base values of the
+other axes. Joint corners outside a row are an extrapolation.
+
+| family | n | T | R | J | F | width p | B | U | censoring |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ltmle | 5k-100k | ≤ 8 (a) | ≤ 4 (b) | ≤ 2 (c) | ≤ 10 | ≤ 143 | 0 | 0 | checked T 4, R 2 |
+| sdr | 5k-100k | ≤ 8 (a) | ≤ 4 (b) | ≤ 2 (c) | ≤ 10 | ≤ 143 | 0 | 0 | checked T 4, R 2 |
+| ipsi | 5k-100k | ≤ 8 (d) | ≤ 4 | ≤ 2 (c) | ≤ 10 | ≤ 143 | 0 | 0 | checked T 4, R 2 |
+| ltmle_continuous, sdr_continuous | 5k-100k | ≤ 8 | ≤ 4 | 1 | ≤ 10 | ≤ 17 | ≤ 93 | 0 | no |
+| hazard_one_node | 5k-100k | ≤ 8 | ≤ 2 | ≤ 2 | ≤ 10 | ≤ 129 | 0 | 0 | no |
+| hazard_backward | 5k-100k | ≤ 8 | ≤ 4 (e) | ≤ 2 | ≤ 10 | ≤ 135 | 0 | 0 | no |
+| hazard_paths | 5k-100k | ≤ 12 (f) | ≤ 4 | ≤ 2 | ≤ 10 | ≤ 132 | 0 | ≤ 18 | no |
+| hazard_separable | 5k-100k (g) | ≤ 8 | 2-4 | 2 | ≤ 3 | ≤ 33 | 0 | 0 | no |
+
+(a) T 12 checked at R 2, F 3, J 1. (b) R 8 checked at T 4 (SDR at end of study only). (c) J 3
+checked at T 4, R 2, and for LTMLE at T 8, R 4, F 10. (d) T 12 checked at R 2, F 3 and at R 4,
+F 10. (e) R 8 checked at T 4 and T 8. (f) T 12 at J 2 with F 10 falls below the rule, so T 12
+is J 1 only. (g) Two 100k cells. The worker term is measured at j ≤ 4 on a 4-core machine. At
+larger j it is an extrapolation, linear in j by construction, which is conservative only while
+workers do not share pages. Above F 10 the flat `m` and `w` are an extrapolation.
+
+Outside the ranges the guard still checks with the same formula, and the refusal and the preview
+say the prediction is an extrapolation there (finding 11). Below 5k the fixed term `c0` is a
+larger share. The 2k witnesses read 1.35 to 2.12 margined.
+
+### MARGIN and k
+
+The largest cold RSS over traced peak in any run is 1.32. It is MTP T 4, R 2 at 20k, whose draw
+over traced is 1.42, so margined over RSS is 1.46. On the binding cells (draw over traced 1.00 to
+1.01) RSS over traced is 1.03 to 1.17 at 20k, and margined over RSS is 1.16 to 1.32. Every RSS
+row in `packet10.out` has margined over RSS of at least 1.16.
+
+`MARGIN = 1.35` covers the largest ratio with drift. It does not cover a default learner
+library's own memory or BLAS buffers beyond what these runs saw.
+
+`k = 3.5` at one worker: the largest margined ratio is 3.30 among fitted cells (`sdr_continuous`,
+5k) and 3.31 among checked cells (learned regimen). At `n_jobs > 1` the prediction can exceed
+the concurrent footprint by more. On the concurrent rows, `workerterm.py` gives 1.47 to 3.77
+before family slack.
+
+### Workers (`workerterm.py`, `workers-conc-100k.jsonl`)
+
+The concurrent footprint is the parent's RSS rise plus each child's RSS above idle, at one
+instant. A child that starts during the fit counts whole, including its import baseline. The
+prediction over that footprint at 100k, j 2 and 4:
+
+| fit | F 3 | F 5 | F 10 |
+| --- | --- | --- | --- |
+| SDR T 8, R 2 | 1.47, 1.58 | 1.67, 2.12 | 1.84, 1.68 |
+| IPSI T 8, R 2 | 1.57, 1.78 | 1.52, 1.82 | 1.51, 1.92 |
+| SDR MTP T 4, R 2 | | | 2.04, 3.77 |
+| LTMLE end of study T 8, R 2 | | | 2.43, 2.93 |
+
+The lowest is 1.47, so the worker term covers the concurrent footprint with room inside the
+margin. The F 3 rows of rev 9 (LTMLE, MTP and the hazard families) used the sum of per-worker
+peaks. That sum is at least the concurrent footprint, so those rows are conservative for this
+check. Bootstrap replicates at j 2 and 4 held 0.61 to 0.62 of a draw each, under the `draw +
+panel` that the formula counts. The worker term has no traced fast-suite witness because it spans
+processes. These runs are its evidence.
+
+### Default learner library (packet record)
+
+Eight cells at 5k (T 2, R 2; hazard one node T 4) with the default learners. Predicted bytes
+over the traced peak (`fit.out`, gap rows):
+
+| family | ratio |
+| --- | ---: |
+| MTP | 0.94 |
+| SDR MTP | 0.94 |
+| IPSI | 1.00 |
+| SDR | 1.16 |
+| LTMLE survival | 1.28 |
+| hazard one node | 1.33 |
+| hazard backward | 1.37 |
+| hazard paths | 1.38 |
+
+These shapes take 6 to 62 minutes each under `tracemalloc`. The acceptance packet adds one
+isolated default-library nuisance fit, a single default treatment learner on `n × p`, traced at
+20k and 100k. That fit gives the technical reference the size of the gap at realistic n.
+
+### Witnesses (fast suite, `tests/unit/test_longitudinal_memory_guard.py`)
+
+As rev 9, plus:
+
+- Width: `history_width(t, include_current=…) == history_design(t, include_current=…).shape[1]`
+  for every t on six panels: binary, categorical (three levels), continuous with an atom, mixed,
+  `markov_order=1`, and a held node.
+- Cost: `fit_counts` traced bytes below 64 KiB at n 20,000, and equal within 4 KiB at n 2,000
+  and 20,000, so the cost does not grow with n.
+- Separable wiring: a separable fit's counts carry `hazard_separable`. A one-node fit without
+  separable arms carries `hazard_one_node`.
+- Mixed-node counts: `fit_counts` on a mixed panel returns `ltmle_continuous` and does not raise.
+
+Mutation controls drop one term set from the installed constants. The bound
+`peak ≤ predicted ≤ 3.5 · peak` must then fail. Ratios are from `witness10.jsonl` on the rev 10
+constants, n 2,000, F 1:
+
+| control | fixture | dropped | margined | after |
+| --- | --- | --- | ---: | ---: |
+| iterated mean | LTMLE survival T 4, R 4, H 4 | `R S J`, `R H J` | 1.97 | 0.63 |
+| end of study | LTMLE T 8, R 4 (least squares) | `R T`, `R S J`, `F R T` | 1.37 | 0.71 |
+| width | LTMLE T 4, R 4, P 64 (least squares) | `p`, `R p`, `T p` | 1.47 | 0.38 |
+| SDR | SDR survival T 4, R 4, H 4 | `R S J` | 1.61 | 0.32 |
+| IPSI | IPSI survival T 4, R 4, H 4 | `R S J` | 1.37 | 0.30 |
+| MTP | LTMLE T 2, R 2, B 40 | `B²`, `T B` | 1.38 | 0.09 |
+| SDR MTP | SDR T 2, R 2, B 40 | `B²`, `T B` | 1.39 | 0.15 |
+| path fit | hazard T 8, R 4, no later covariate | `R T`, `R T J` | 1.35 | 0.15 |
+| policy path fit | hazard T 4, R 2 + coins at 4 nodes (U 18) | `T U`, `T U J` and the `path_peak` floor | 1.52 | 0.45 |
+| one node | hazard T 8, R 2, two causes | `T J`, `T` | 1.35 | 0.37 |
+| backward | hazard T 4, R 4 | `R T J`, `T J`, `R S J`, `F R T` | 1.65 | 0.51 |
+| separable | hazard T 8, two static and two separable arms | `R S J`, `R T` | 1.72 | 0.53 |
+
+The policy control witnesses the family terms plus the floor together. `T U` alone binds only
+above the fixture's U. The rev 9 controls on `R H J` alone (0.96) and backward `R T J, T J`
+alone (0.93) are dropped as too weak. The rev 8 controls on the repeats factor, the bootstrap
+term, the replicate skip, the stored budget in the refit template and the facade's spelled call
+stand.
+
+### Refusal and preview wording
+
+    LTMLE's fit (20,000 units, 8 nodes, 4 regimens, 8 horizons, 3 folds, 2 repeats, n_jobs 4)
+    is predicted to need about 3.1 GiB (3,312,345,678 bytes) at its peak, counting the whole call
+    including the prepared panel; the budget is 2.0 GiB. The prediction counts the arrays the
+    estimator holds, calibrated with GLM, logistic and linear learners. At one worker it can
+    exceed the true peak by up to 3.5 times, and by more with n_jobs > 1. [This fit lies outside
+    the calibrated range of the memory model (T 12 > 8), so the prediction is an extrapolation.]
+    Pass max_memory_bytes= a value above 3,312,345,678, or n_jobs=1, …
+
+The message omits "repeats" when it is 1 and omits `n_jobs` when it is 1. It offers `n_jobs=1`
+only when the worker term is non-zero (j > 1 and F > 1, or a bootstrap at j > 1). It names
+`density_bins=` when B is counted. The bracketed clause appears when any count lies outside the
+family's range table, which the guard holds. The preview note carries the same learner sentence,
+the same range clause and "X depends on the resolved worker count".
+
+### Implementation checklist (finding 10)
+
+- `MARGIN = 1.35`, `FACTOR = 3.5`, `WORKER_SHARE` as the table above (F, w, m), interpolation in
+  `predicted_bytes`. `CONSTANTS` from `constants.json`. The technical reference table is
+  generated from it.
+- `history_width` and the `fit_counts` change (done in `58f239d`), the separable family rule
+  (done), the mixed-node fix (done).
+- The range table in `_memory_guard` and the out-of-range clause.
+- The `n_jobs=1` remedy only when the worker term is non-zero.
+- `max_memory_bytes` on `SDR` and `IPSI`. Docstrings state both guards' `None`, the learner
+  sentence and the ranges by reference.
+- The witnesses and controls above. `cells.py` registered cells, the bitwise harness on admitted
+  fits, the 1 ms cost check, and docs: the "Memory" section, the refusal row, the user-guide
+  sentence, the roadmap, and the concurrent-refits sentence.
+
+### Reviews
+
+A third design review (Opus medium) of this revision, then the implementation review and the
+acceptance packet and review, as rev 8.
