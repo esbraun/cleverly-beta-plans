@@ -1,5 +1,9 @@
 # X106 J2g acceptance: hazard held cells counted by key
 
+Outcome: memory M1b, time P1c, P2 and P3b, and 23 bitwise cells pass; M1, P1, P3 and P1b are
+recorded as failed or REVISE where they stood. Rev 9b runs on candidate `f01f9f5`
+(`sentinels-J2g-b.json`, `accept9b.jsonl`).
+
 Baseline main `2e52eb6`; candidate `claude/x106-part-j2g` `468e914`. Cells declared in
 `evidence/2026-11-19-j2g/runs.sh` (and the rev 9a additions there) before each run; plan section
 "Rev 9a" of `comparison-plan.md`. Cloud class, 4 cores, threads at 1. Every pair: isolation (HEAD
@@ -12,6 +16,9 @@ and the `_held_cells` code-hash sentinel) true on both arms, result digest equal
 | J2g-P1 | `path_t12` seconds, cand/base, median of 3 laps | 5 (then 46 more, see below) | upper95 1.079 at 5 pairs, `pairs_needed` 51 | ≤ 1.05 | **REVISE** (count above 30, plan 2.2 M10) |
 | J2g-P2 | `hazard_t8` 100k seconds, cand/base | 7 | geomean 1.023, upper95 1.049 | ≤ 1.05 | pass |
 | J2g-P3 | assessment `hazard` 10k seconds, median of 5 laps | 8 | ratio upper95 1.159, `pairs_needed` 789 | ≤ 1.05 | **REVISE** |
+| J2g-P1b (rev 9b) | `path_t12` seconds, median of 3 laps | pilot 5 | upper95 1.072, `pairs_needed` 56 | ≤ 1.05 | **REVISE** at pilot |
+| J2g-P1c (rev 9b) | `path_t12` seconds, median of 7 laps | 9 (pilot 5 asked 9) | geomean 0.960, upper95 0.980 | ≤ 1.05 | pass |
+| J2g-P3b (rev 9b) | assessment `hazard` 10k seconds, median of 5 laps | 18 (pilot 5 asked 18, on differences) | ratio geomean 1.036, upper95 1.080; difference +0.007 s, upper95 +0.015 s | ratio ≤ 1.10 or difference ≤ 0.05 s | pass |
 | bitwise | 23 untimed cells (`bitcompare.out`) | 1 run per arm | 23 of 23 equal | all equal | pass |
 
 Peak RSS (descriptive): `path_tfix_t12` 801 to 807 MiB baseline against 322 MiB candidate;

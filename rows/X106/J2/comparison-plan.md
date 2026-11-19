@@ -1306,3 +1306,5 @@ whether the memory change merges without one (P2 covers the eight-node hazard fi
 Rev 9b/9c results so far: **P3b passes** at its 18 pairs (ratio geomean 1.036, upper95 1.080 ≤ 1.10;
 difference mean +0.007 s, upper95 +0.015 s ≤ 0.05 s; every pair isolated and bitwise). P1c pilot:
 geomean 0.974, upper95 1.012, sd_log 0.030, `pairs_needed` **9** (acceptance seed 211).
+**P1c passes** at its 9 pairs: geomean 0.960, upper95 0.980 ≤ 1.05 (every pair isolated and
+bitwise). J2g's acceptance is then M1b (memory), P1c, P2 and P3b (time) and the 23 bitwise cells.
