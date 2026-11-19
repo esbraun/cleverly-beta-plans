@@ -744,3 +744,61 @@ Whole-process peak RSS rose 720 to 730 MiB in these pairs (the held covariate bl
 rev 6 must judge against the memory nonregression limits. For the record, the failed run that
 withdrew them (rev 4): T1 lower bound 1.079 against the declared 1.09 on main `70ccd44`
 (`acceptance-review.md`); main has since gained J2a (a1, a3), J2c and J2e.
+
+## Rev 6: a2 and a4 re-enter as J2f (2026-11-19, before any J2f acceptance run)
+
+The rev 5 profile cleared its condition (1.180 [1.144, 1.217] against 1.10, section above), so
+a2 and a4 come back as their own subpart, J2f, with the design of section "J2a" unchanged:
+a2 holds the panel's cleaned covariate blocks for the draw (the strong `held` store, at
+`8 n (p_0 + Σ_t p_t)`), joins them for `covariate_history` and `window_covariates`, and caches
+`history_design(t, None, include_current)` weakly; a4 gives `_check_presence` its exact-type
+fast path. Mode E, bitwise. Baseline main `2e52eb6`; candidate `claude/x106-part-j2f`: the
+commits `8166496` (a2) and `175920a` (a4) cherry-picked, the `held` store restored in
+`_fit_cache.py` with its docstring paragraph, and the a2/a4 tests and mutation targets that
+`e96e173` removed restored in `tests/unit/test_longitudinal_fit_cache.py`. Evidence:
+`evidence/2026-11-19-j2f/`.
+
+What changed since the withdrawal: nothing in a2 or a4. Main gained J2a (a1, a3), J2c and J2e,
+which moved the baseline: I8's stage fell from about 10.8 s (rev 3 pilots on `70ccd44`) to 8.6 s,
+and a2/a4 now save about 1.3 s of it. The claim is wall time only, on the cell that failed.
+
+### Cells
+
+| cell | fixture | measure | limit | pairs, seed |
+| --- | --- | --- | --- | --- |
+| J2f-T1 | I8, 100k | stage wall, baseline over candidate | lower bound at least 1.10 | 8 by the 2.2 rule on the rev 5 profile as pilot; seed 121 |
+| J2f-P1 | E8, D8, I8, I32, S8, 100k | fit traced peak, candidate over baseline | at most 1.05 each | 1 per arm, repeated once |
+| J2f-R1 | the same | retained traced bytes, candidate over baseline | at most 1.01 each (the held blocks die with the draw) | the same runs |
+| J2f-P2 | E8, D8, I8, I32, S8, 100k | incremental stage peak RSS, candidate over baseline, paired | upper bound at most 1.05 or the 20 MiB floor on differences, each | 5-pair pilot (seed 123), count by the 2.2 rule (at least 7, REVISE above 30) |
+| J2f-N1 | assessment `long_tmle`, 10k, `--laps 5` | wall and incremental RSS | 1.10 or 0.05 s floor; 1.05 or 20 MiB floor | 5-pair pilot (seed 125), count on differences as rev 4 declaration 3 |
+| J2f-N2 | S8, 50k | wall and incremental RSS | the same | 5-pair pilot (seed 127), count by the 2.2 rule |
+| J2f-T2 | I8 100k, candidate without a4 | stage wall, descriptive | none | 3 pairs, seed 129 |
+
+The rev 5 profile is the T1 pilot and is not counted. Every count is written into the packet and
+committed before its acceptance pairs run (seeds 131 for P2, 133 for N1, 135 for N2). Sentinel:
+the source hash of `_fit_cache.py` (component `J2a`), base main, candidate the J2f head.
+
+### Bitwise
+
+The 31 untimed configurations of J2a (`evidence/2026-11-18/bitcells.py`, every `c_*` that is not
+a hazard cell) at 10k, base main `2e52eb6`, candidate the J2f head, plus the J2e hazard cells
+(18), since a2's designs feed the hazard fits' covariate reads. Full digest, summary and
+warnings equal; the J2e normaliser stays (both arms have the `(n, horizon)` field).
+
+### Tests and controls
+
+Restored from `ab924ef` and `bfa58c5`: the cleaned blocks are held once per panel; a design with
+and without the current arm differ; an object column of floats is never read cell by cell; the
+a4 exactness tests (`longdouble('1e400')`, a `float` subclass, `pd.NA`, Python `int`). Mutation
+controls, each recorded with the failing test's name: `include_current` dropped from the design
+key; a4's float test widened to every `float` and `np.floating` subclass; the held store keyed
+without the panel identity; the cleaned block reused across two panels. Targeted files as in
+"J2a" (every `tests/unit/test_longitudinal*`, `test_sequential*`, `test_sdr*`, `test_ipsi*`,
+`test_option_markov_order*`, `test_influence_gateaux_longitudinal*`, the longitudinal mutation
+files) plus the J2e file.
+
+### Reviews, studies, rollback
+
+A design review of this revision (Opus medium), an implementation review of the J2f diff, and an
+acceptance review, as for every subpart. Bitwise, so no study moves (plan 2.4). Rollback: a2 and
+a4 are separate commits, and the `held` store goes with a2.
