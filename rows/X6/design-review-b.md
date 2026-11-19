@@ -114,8 +114,8 @@ plan's 1,000 draws they pass together with only 0.936 on the plug-in reading.**
   diagnosis of a defect that likely does not exist. Every other gated family here is sized to at
   least 0.95 (primary clauses at `PRIMARY_CLAUSE_SHARE`, calibration family 0.993).
 - *Fix.* Raise `ROBUSTNESS_REPLICATES` to 1,600: plug-in product 0.997, predictive 0.82 (2,000
-  gives 0.9997 and 0.87). The cost is 600 more draws per law at about 12.5 s per pair of laws'
-  four fits, about 2.1 CPU-h, for a total near 28 CPU-h (42 with the margin), still under the
+  gives 0.9997 and 0.87). The cost is 600 more draws per law at about 12.5 s for the four fits of one
+  draw index across both laws, about 2.1 CPU-h, for a total near 28 CPU-h (42 with the margin), still under the
   plan's 50. Record the count's rule in the design test (plug-in family at least 0.95), and state
   the study-wide designed chance of a red, as the guide asks before any rerun decision. The plan's
   "1,000 draws per law" (5.3) needs a one-line amendment. The controls are unaffected: with biases
