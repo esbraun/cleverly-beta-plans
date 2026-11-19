@@ -1,0 +1,2 @@
+ipsi n=100000 T=8 surv=False wall=14.21s targets=3
+  fit_peak=446.3MiB retained=328.9MiB

@@ -1,0 +1,13 @@
+unique bytes 342.6 MiB, duplicate content bytes 134.9 MiB
+    48.8 MiB  groups=  1 writeable=True  R.data.weights
+    24.4 MiB  groups=  1 writeable=True  R.data.treatment
+    18.3 MiB  groups=  1 writeable=True  R.repeats.fits.double.cumulative_unbounded
+    18.3 MiB  groups= 24 writeable=True  R.repeats.fold_mechanisms.mechanism.treatment.double
+     6.1 MiB  groups=  8 writeable=True  R.repeats.mechanism.treatment.double
+     5.3 MiB  groups=  7 writeable=True  R.repeats.fits.double.steps.pseudo_outcome
+     5.3 MiB  groups=  7 writeable=True  R.repeats.fits.half.steps.pseudo_outcome
+     3.0 MiB  groups=  1 writeable=True  R.repeats.fits.double.steps.trained_on
+     1.5 MiB  groups=  1 writeable=False  R.data.outcome
+     1.5 MiB  groups=  1 writeable=True  R.repeats.fits.double.steps.targeted_by_arm
+     1.5 MiB  groups=  2 writeable=True  R.estimates.ey_regimen.influence_curve
+     0.8 MiB  groups=  1 writeable=True  R.repeats.fits.double.steps.initial
