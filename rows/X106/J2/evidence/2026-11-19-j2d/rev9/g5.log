@@ -195,3 +195,225 @@ im est=ipsi_surv T=8 R=4 folds=1 H=4 J=1 P=2 B=None k=0 ok 76.0 MiB 1.7 s
 im est=ipsi_surv T=8 R=4 folds=1 H=8 J=1 P=2 B=None k=0 ok 107.6 MiB 1.9 s 
 im est=ipsi_surv T=8 R=4 folds=3 H=1 J=1 P=2 B=None k=0 ok 40.8 MiB 2.0 s 
 im est=ipsi_surv T=8 R=4 folds=3 H=4 J=1 P=2 B=None k=0 ok 85.6 MiB 4.0 s 
+im est=ipsi_surv T=8 R=4 folds=3 H=8 J=1 P=2 B=None k=0 ok 117.2 MiB 5.0 s 
+f10 est=ltmle_eos T=4 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 5.2 MiB 1.3 s 
+f10 est=ltmle_eos T=8 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 9.4 MiB 2.2 s 
+f10 est=sdr T=4 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 17.2 MiB 1.8 s 
+f10 est=sdr T=8 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 33.6 MiB 4.0 s 
+f10 est=ipsi T=4 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 19.5 MiB 2.0 s 
+f10 est=ipsi T=8 R=2 folds=10 H=1 J=1 P=2 B=None k=0 ok 37.5 MiB 5.1 s 
+f10 est=ltmle_surv T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 7.7 MiB 1.6 s 
+f10 est=ltmle_surv T=8 R=2 folds=10 H=8 J=1 P=2 B=None k=0 refused 17.7 MiB 4.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+f10 est=sdr_surv T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 25.9 MiB 2.4 s 
+f10 est=sdr_surv T=8 R=2 folds=10 H=8 J=1 P=2 B=None k=0 refused 49.7 MiB 3.4 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+f10 est=ipsi_surv T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 27.7 MiB 2.9 s 
+f10 est=ipsi_surv T=8 R=2 folds=10 H=8 J=1 P=2 B=None k=0 ok 74.4 MiB 9.6 s 
+f10 est=mtp T=4 R=2 folds=10 H=1 J=1 P=2 B=10 k=0 ok 12.7 MiB 3.4 s 
+f10 est=sdr_mtp T=4 R=2 folds=10 H=1 J=1 P=2 B=10 k=0 ok 37.7 MiB 6.2 s 
+f10 est=hz_point T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 11.3 MiB 1.3 s 
+f10 est=hz_back T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 18.1 MiB 6.2 s 
+f10 est=hz_path T=4 R=2 folds=10 H=4 J=1 P=2 B=None k=0 ok 14.0 MiB 1.7 s 
+wide est=ltmle_eos T=4 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 8.9 MiB 0.4 s 
+wide est=ltmle_eos T=8 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 11.2 MiB 0.8 s 
+wide est=ltmle_eos T=4 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 29.6 MiB 1.1 s 
+wide est=ltmle_eos T=8 R=1 folds=3 H=1 J=1 P=128 B=None k=0 refused 31.9 MiB 1.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 10.9 MiB 0.6 s 
+wide est=ltmle_eos T=8 R=2 folds=3 H=1 J=1 P=32 B=None k=0 refused 14.2 MiB 0.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 35.2 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=8 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 38.4 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 14.9 MiB 0.8 s 
+wide est=ltmle_eos T=8 R=4 folds=3 H=1 J=1 P=32 B=None k=0 refused 20.0 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=4 R=4 folds=3 H=1 J=1 P=128 B=None k=0 refused 46.5 MiB 1.4 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_eos T=8 R=4 folds=3 H=1 J=1 P=128 B=None k=0 refused 51.6 MiB 1.7 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=1 folds=3 H=4 J=1 P=32 B=None k=0 ok 9.0 MiB 0.6 s 
+wide est=ltmle_surv T=8 R=1 folds=3 H=8 J=1 P=32 B=None k=0 refused 11.6 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=1 folds=3 H=4 J=1 P=128 B=None k=0 refused 29.6 MiB 2.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=1 folds=3 H=8 J=1 P=128 B=None k=0 refused 31.9 MiB 2.7 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=32 B=None k=0 refused 11.1 MiB 0.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=2 folds=3 H=8 J=1 P=32 B=None k=0 refused 14.2 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=128 B=None k=0 refused 35.2 MiB 2.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=2 folds=3 H=8 J=1 P=128 B=None k=0 refused 38.5 MiB 2.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=4 folds=3 H=4 J=1 P=32 B=None k=0 refused 14.9 MiB 1.0 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=4 folds=3 H=8 J=1 P=32 B=None k=0 refused 20.0 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=4 R=4 folds=3 H=4 J=1 P=128 B=None k=0 refused 46.5 MiB 2.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ltmle_surv T=8 R=4 folds=3 H=8 J=1 P=128 B=None k=0 refused 51.6 MiB 2.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 10.9 MiB 0.7 s 
+wide est=sdr T=8 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 15.6 MiB 1.4 s 
+wide est=sdr T=4 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 31.5 MiB 1.7 s 
+wide est=sdr T=8 R=1 folds=3 H=1 J=1 P=128 B=None k=0 refused 35.7 MiB 2.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 13.9 MiB 0.8 s 
+wide est=sdr T=8 R=2 folds=3 H=1 J=1 P=32 B=None k=0 refused 19.8 MiB 1.5 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 38.1 MiB 1.7 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=8 R=2 folds=3 H=1 J=1 P=128 B=None k=0 refused 44.1 MiB 2.7 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 21.1 MiB 1.3 s 
+wide est=sdr T=8 R=4 folds=3 H=1 J=1 P=32 B=None k=0 refused 29.3 MiB 1.8 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=4 R=4 folds=3 H=1 J=1 P=128 B=None k=0 refused 51.2 MiB 1.9 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=sdr T=8 R=4 folds=3 H=1 J=1 P=128 B=None k=0 refused 60.9 MiB 3.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+wide est=ipsi T=4 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 16.4 MiB 0.7 s 
+wide est=ipsi T=8 R=1 folds=3 H=1 J=1 P=32 B=None k=0 ok 23.4 MiB 1.5 s 
+wide est=ipsi T=4 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 43.4 MiB 1.9 s 
+wide est=ipsi T=8 R=1 folds=3 H=1 J=1 P=128 B=None k=0 ok 50.4 MiB 3.9 s 
+wide est=ipsi T=4 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 20.1 MiB 1.3 s 
+wide est=ipsi T=8 R=2 folds=3 H=1 J=1 P=32 B=None k=0 ok 30.6 MiB 2.5 s 
+wide est=ipsi T=4 R=2 folds=3 H=1 J=1 P=128 B=None k=0 ok 47.0 MiB 3.3 s 
+wide est=ipsi T=8 R=2 folds=3 H=1 J=1 P=128 B=None k=0 ok 57.6 MiB 6.3 s 
+wide est=ipsi T=4 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 27.4 MiB 1.6 s 
+wide est=ipsi T=8 R=4 folds=3 H=1 J=1 P=32 B=None k=0 ok 45.0 MiB 3.0 s 
+wide est=ipsi T=4 R=4 folds=3 H=1 J=1 P=128 B=None k=0 ok 54.3 MiB 6.1 s 
+wide est=ipsi T=8 R=4 folds=3 H=1 J=1 P=128 B=None k=0 ok 72.0 MiB 9.1 s 
+wide est=hz_point T=4 R=1 folds=3 H=4 J=1 P=32 B=None k=0 ok 10.8 MiB 0.6 s 
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+wide est=hz_point T=4 R=1 folds=3 H=4 J=1 P=128 B=None k=0 ok 35.1 MiB 0.9 s 
+wide est=hz_point T=4 R=2 folds=3 H=4 J=1 P=32 B=None k=0 ok 11.8 MiB 0.7 s 
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+/home/user/cleverly-beta-plans/rows/X106/J2/evidence/2026-11-19-j2d/rev9/cases.py:120: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  frame[name] = noise[:, k]
+wide est=hz_point T=4 R=2 folds=3 H=4 J=1 P=128 B=None k=0 ok 39.7 MiB 1.2 s 
+wide est=hz_back T=4 R=1 folds=3 H=4 J=1 P=32 B=None k=0 ok 20.4 MiB 2.2 s 
+wide est=hz_back T=4 R=1 folds=3 H=4 J=1 P=128 B=None k=0 ok 59.9 MiB 3.3 s 
+wide est=hz_back T=4 R=2 folds=3 H=4 J=1 P=32 B=None k=0 ok 25.0 MiB 6.1 s 
+wide est=hz_back T=4 R=2 folds=3 H=4 J=1 P=128 B=None k=0 ok 64.6 MiB 8.7 s 
+wide est=hz_path T=4 R=1 folds=3 H=4 J=1 P=32 B=None k=0 ok 10.9 MiB 0.8 s 
+wide est=hz_path T=4 R=1 folds=3 H=4 J=1 P=128 B=None k=0 ok 35.2 MiB 1.2 s 
+wide est=hz_path T=4 R=2 folds=3 H=4 J=1 P=32 B=None k=0 ok 15.1 MiB 1.3 s 
+wide est=hz_path T=4 R=2 folds=3 H=4 J=1 P=128 B=None k=0 ok 46.6 MiB 1.8 s 
+extra est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 5.0 MiB 0.6 s 
+extra est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 8.8 MiB 0.7 s 
+extra est=ltmle_eos T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 9.5 MiB 1.5 s 
+extra est=sdr T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 10.9 MiB 1.0 s 
+extra est=sdr T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 16.8 MiB 1.1 s 
+extra est=sdr T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 17.6 MiB 2.2 s 
+extra est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 12.1 MiB 1.0 s 
+extra est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 19.4 MiB 1.2 s 
+extra est=ipsi T=4 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 20.2 MiB 2.5 s 
+extra est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 7.7 MiB 0.9 s 
+extra est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 14.4 MiB 1.1 s 
+extra est=ltmle_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 14.8 MiB 2.5 s 
+extra est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 19.4 MiB 1.0 s 
+extra est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 28.2 MiB 1.5 s 
+extra est=sdr_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 29.0 MiB 3.0 s 
+extra est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 20.7 MiB 1.3 s 
+extra est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 32.3 MiB 2.0 s 
+extra est=ipsi_surv T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 33.2 MiB 4.1 s 
+extra est=ltmle_surv T=4 R=1 folds=3 H=4 J=2 P=2 B=None k=0 ok 6.8 MiB 0.6 s 
+extra est=ltmle_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 ok 12.2 MiB 1.0 s 
+extra est=ltmle_surv T=8 R=1 folds=3 H=8 J=2 P=2 B=None k=0 refused 10.2 MiB 1.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+extra est=ltmle_surv T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 refused 11.4 MiB 1.1 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+extra est=sdr_surv T=4 R=1 folds=3 H=4 J=2 P=2 B=None k=0 ok 17.2 MiB 0.8 s 
+extra est=sdr_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 ok 32.4 MiB 1.3 s 
+extra est=sdr_surv T=8 R=1 folds=3 H=8 J=2 P=2 B=None k=0 refused 28.6 MiB 1.2 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+extra est=sdr_surv T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 refused 31.8 MiB 1.3 s DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+extra est=ipsi_surv T=4 R=1 folds=3 H=4 J=2 P=2 B=None k=0 ok 17.8 MiB 0.9 s 
+extra est=ipsi_surv T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 ok 33.5 MiB 1.5 s 
+extra est=ipsi_surv T=8 R=1 folds=3 H=8 J=2 P=2 B=None k=0 ok 56.7 MiB 2.8 s 
+extra est=ipsi_surv T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 ok 109.7 MiB 4.6 s 
+extra est=hz_back T=4 R=1 folds=3 H=4 J=2 P=2 B=None k=0 ok 16.2 MiB 16.3 s 
+extra est=hz_back T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 ok 22.4 MiB 27.5 s 

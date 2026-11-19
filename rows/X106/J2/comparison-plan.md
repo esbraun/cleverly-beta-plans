@@ -1228,10 +1228,10 @@ from `evidence/2026-11-19-j2e/`.
 of each cause and event-free rows per cell. A cell is empty for cause `j` when it has followers and
 no event of `j`, and full when it has followers and none without an event, as before. Counts of
 0/1 values are exact, so the three outputs are equal to the dense ones. The bounded-node handling
-is unchanged. Memory falls from `O(nTK)` to `O(n_followers + TKJ)`.
+is unchanged. Memory falls from `O(nTK)` to `O(nT + n_followers·J + TKJ)`.
 
 Not changed: `hazard_backward.soft_held_cells` and `separable._held_cells`, whose key sets are the
-treatment levels (small and fixed); J2d's grid measures both families.
+treatment levels or the categorical component codes of a mixed node (small and fixed); J2d's grid measures both families.
 
 ### Cells (declared in `runs.sh` before the runs)
 
@@ -1274,3 +1274,17 @@ coin panel, which has few distinct prefixes; rev 9a then declared M1b on the J2d
 
 No study result can move (bitwise). No reader-facing claim changes; the roadmap X106 entry names
 J2g. Rollback: revert the one commit.
+
+### Rev 9b: P1 and P3 again, after the J2g review (declared before any rev 9b run)
+
+The review (`review-j2g.md`) is REVISE: P1 and P3 are REVISE as first declared (see
+`acceptance-j2g.md`), and the floor reading and 51-pair reading are descriptive only. Rev 9b, on
+candidate `f01f9f5` (the same code, formatted; new sentinel file `sentinels-J2g-b.json`), with a
+quiet machine (after the J2d calibration run ends):
+
+| cell | pilot | count | acceptance | limit |
+| --- | --- | --- | --- | --- |
+| J2g-P1b | `path_t12` 10k, median of 3 laps, 5 pairs, seed 206 | `stats.py` `pairs_needed` against 1.05 (upper-80% SD, halved gap), at least 7; REVISE above 30 | fresh pairs, seed 208 | ratio upper95 ≤ 1.05 |
+| J2g-P3b | assessment `hazard` 10k, median of 5 laps, 5 pairs, seed 207 | plan 2.2 small-data rule as J2e-N1: sized on differences against the 0.05 s floor (upper-80% SD, halved gap), at least 7; REVISE above 30 | fresh pairs, seed 209 | ratio upper95 ≤ 1.10, or difference upper95 ≤ 0.05 s |
+
+Pilot pairs do not count. The counts are written here before the acceptance pairs run.

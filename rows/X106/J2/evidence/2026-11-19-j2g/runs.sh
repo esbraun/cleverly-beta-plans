@@ -20,3 +20,11 @@ $P drive.py hazard 10000 8 time --laps 5 --seed 204 --out accept.jsonl > accept-
 #  mean difference <= 0.05 s), the rule J2e's N1 used; the declaration above omitted it.
 # $P drive.py path_tfix_t12 10000 3 mem --trace --seed 205 --out accept.jsonl > accept-mem-b.log 2>&1
 # $P drive.py path_t12 10000 51 time --laps 3 --seed 202 --out accept.jsonl >> accept-path.log 2>&1
+# Rev 9b (after review-j2g.md; declared before these runs; candidate f01f9f5):
+# $P make_sentinels.py J2g-b /tmp/claude-0/wt_post /tmp/claude-0/wt_j2g   (writes sentinels-J2g-b.json)
+# export J2_SENTINELS=sentinels-J2g-b.json   (component stays J2g)
+# $P drive.py path_t12 10000 5 pilot9b --laps 3 --seed 206 --out accept9b.jsonl > pilot9b-path.log 2>&1
+# $P drive.py hazard 10000 5 pilot9b --laps 5 --seed 207 --out accept9b.jsonl > pilot9b-n1.log 2>&1
+# (counts written into comparison-plan "Rev 9b" and committed), then:
+# $P drive.py path_t12 10000 <count> accept9b --laps 3 --seed 208 --out accept9b.jsonl > accept9b-path.log 2>&1
+# $P drive.py hazard 10000 <count> accept9b --laps 5 --seed 209 --out accept9b.jsonl > accept9b-n1.log 2>&1
