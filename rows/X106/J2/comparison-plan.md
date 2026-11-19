@@ -1973,7 +1973,7 @@ Cold rows at 5k: SDR and IPSI at F 3 and 10, and SDR at F 7 (interpolated betwee
 They read 1.29 to 1.46. The lowest is SDR F 10 at j 4 (1.29), then SDR F 7 at j 2 and IPSI F 10
 at j 2 (1.30). All are above 1 against an RSS footprint, so none is an under-count. But they sit
 below `MARGIN`, so "the lowest is 1.35" holds only for the rows that fitted `w` and `m`. Across
-all 64 parallel cold rows the lowest is 1.29. The predicate gains `jobs ≤ 4`: above four workers,
+all 68 parallel cold rows the lowest is 1.29. The predicate gains `jobs ≤ 4`: above four workers,
 the refusal and the preview add the extrapolation clause.
 
 ### Finding 3: the predicate as a function of `FitCounts`
@@ -2020,7 +2020,8 @@ jointly. Any other pair is covered only through the box rule.
   folds 3) and the edge of its base (plans 3, out). Add a `HELPER` mutation control. The j > F
   witness asserts `j · WORKER`.
 - **Finding 5.** The rev 11 numbers are corrected:
-  - SDR and IPSI at 100k read 1.64 to 2.13. The other families at F 10 read 1.45 to 1.77.
+  - Under rev 11b's term, SDR and IPSI read 1.64 to 1.87 at 100k (rev 11's term gave 1.64 to
+    2.13) and 1.35 to 1.69 at 20k. The other families at F 10 read 1.45 to 1.77.
   - Eleven paths cells were fitted, not twelve.
   - `coldterm.py` divides by the one-worker traced peak of the same case, not by the guard's
     model draw. The model draw is at least the peak, so the guard's own ratio is higher.
