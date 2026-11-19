@@ -1,0 +1,8 @@
+rev10 est=hz_separable T=4 R=2 folds=1 H=4 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=4 R=2 folds=1 H=1 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=4 R=2 folds=3 H=4 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=4 R=2 folds=3 H=1 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=8 R=2 folds=1 H=8 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=8 R=2 folds=1 H=1 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r
+rev10 est=hz_separable T=8 R=2 folds=3 H=1 J=2 P=2 B=None k=0 refused 0.0 MiB 0.0 s DataError: a fit with a Separable regimen needs at least one static arm in regimens=, which is the r

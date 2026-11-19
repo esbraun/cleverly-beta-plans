@@ -52,9 +52,17 @@ CASES_F10 = [dict(est="ltmle_eos", T=8, R=2, folds=10, H=1), dict(est="sdr", T=8
              dict(est="hz_point", T=8, R=2, folds=10, H=8), dict(est="hz_separable", T=4, R=4, folds=10, H=4, J=2),
              dict(est="sdr_mtp", T=4, R=2, folds=10, H=1, B=20)]
 CASES = CASES_F10 if os.environ.get("J2D_WORKERS") == "f10" else CASES_F3
+import os.path
+done = set()
+if os.path.exists(out):  # rev 10: resume after a container restart (same case and n_jobs skipped)
+    for line in open(out):
+        r = json.loads(line)
+        done.add((r["est"], r["T"], r["folds"], r.get("boot", 0), r["n_jobs"]))
 with open(out, "a") as fh:
     for case in CASES:
         for jobs in (1, 2, 4):
+            if (case["est"], case["T"], case["folds"], case.get("boot", 0), jobs) in done:
+                continue
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
                 build_case(dict(case, T=2, H=min(case["H"], 2), n_jobs=jobs), 2000)()  # start and warm the workers (T = 2: a T = 8 fit at 2,000 rows is singular)

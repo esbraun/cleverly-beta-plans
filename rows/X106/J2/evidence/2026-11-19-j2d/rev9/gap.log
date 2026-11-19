@@ -3,3 +3,4 @@ gap est=mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 ok 34.7 MiB 940.2 s
 gap est=sdr T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 7.3 MiB 649.4 s 
 gap est=sdr_mtp T=2 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 ok 40.3 MiB 3736.4 s 
 gap est=ipsi T=2 R=2 folds=3 H=1 J=1 P=2 B=None k=0 ok 9.3 MiB 721.4 s 
+gap est=hz_point T=4 R=2 folds=3 H=4 J=1 P=2 B=None k=0 ok 11.6 MiB 541.7 s 

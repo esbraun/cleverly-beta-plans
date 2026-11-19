@@ -140,8 +140,8 @@ def build(case, n):
             from cleverly.longitudinal import Separable
             regimens = {"a0": 0, "a1": 1, "sep": Separable(arms={"death": 0, "relapse": 1}, first="death"),
                         "pes": Separable(arms={"death": 1, "relapse": 0}, first="death")}
-            if R == 2:  # rev 10: the two separable arms alone
-                regimens = {k: regimens[k] for k in ("sep", "pes")}
+            if R in (2, 3):  # rev 10: fewer arms (a separable fit needs a static arm beside it)
+                regimens = {k: regimens[k] for k in ("a0", "sep", "pes")[:R]}
         else:
             regimens = static(R, 1) if R <= 2 else None
         engine = LTMLE(regimens, **kw)

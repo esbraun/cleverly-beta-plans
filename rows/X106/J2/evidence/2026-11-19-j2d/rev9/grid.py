@@ -94,8 +94,8 @@ def cases_of(family):
                 c.append(dict(est="hz_separable", T=T, R=4, folds=F, H=H, J=2, P=P))
     elif family == "rev10":
         # rev 10 (design review of rev 9): separable fits with two arms, and box corners (checked).
-        for T, F, H in itertools.product((4, 8), (1, 3), ("T", 1)):
-            c.append(dict(est="hz_separable", T=T, R=2, folds=F, H=T if H == "T" else 1, J=2))
+        for T, F, H, R in itertools.product((4, 8), (1, 3), ("T", 1), (2, 3)):
+            c.append(dict(est="hz_separable", T=T, R=R, folds=F, H=T if H == "T" else 1, J=2))
         c += [dict(est="hz_back", T=8, R=8, folds=3, H=8), dict(est="ipsi_surv", T=12, R=4, folds=10, H=12),
               dict(est="ltmle_surv", T=12, R=8, folds=10, H=12, outcome="linear"),
               dict(est="sdr_surv", T=12, R=8, folds=10, H=12, outcome="linear"),

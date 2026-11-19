@@ -37,3 +37,6 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # grid twins for the RSS cells: $P grid.py 20000 rev10.jsonl @twins.json (twins.json below), $P grid.py 100000 rev10.jsonl @twins100.json
 # J2D_MARGIN=1.35 $P fit.py constants.json <all grids> rev10.jsonl > fit.out; J2D_MARGIN=1.35 $P packet.py constants.json > packet.out
 # J2D_MARGIN=1.35 $P witness.py constants.json witness-probe.jsonl ltmle_RSJ_RHJ ltmle_eos_RT hz_back_more width sdr_width sep2_RSJ
+# The container restarted at about 13:38 UTC and stopped every rev 10 run; the separable R 2 cells
+# had refused (a separable fit needs a static arm), so R 2 is now one static and one separable arm,
+# and R 3 adds the second separable arm; those refused records were dropped. Every run resumes.
