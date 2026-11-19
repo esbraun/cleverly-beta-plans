@@ -2123,3 +2123,28 @@ The amendment replaces "The predicate" and the implementation list above:
   new constants. Add a witness that the registered shape (`mtp`, n 2,000, T 2, plans 4, width 4,
   B 320) is in range, and one at B 321 that is out. A mutation that restores the rev 11b constants
   must fail a value test on the F 5, B 40 cell.
+
+### Second amendment: the objective of the continuous refit
+
+The first refit failed the k check, as the amendment declared it could. It used the rev 9
+objective, which minimises the sum of predictions. `sdr_continuous` read 3.99 on `g5`'s smallest
+cell (n 5,000, T 2, R 1, F 1, B 5, a 3.8 MiB peak), and the bound is 3.5. The 1.6 to 4 GiB bins
+cells dominate that sum, so the program buys their fit with a 5.9 MB `c0` that small fits pay for.
+`fit11c.out` (sum objective) records this.
+
+For the two refit families only, the objective becomes the sum of prediction over peak. The
+constraint stays the same (prediction at least the peak on every fitted cell), and so does MARGIN.
+Each cell then weighs by its ratio rather than its bytes. A probe of both objectives on the same
+cells gave these ratios:
+
+| family | objective | min | median | max | max at B ≥ 160 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| `ltmle_continuous` | sum | 1.35 | 1.66 | 2.73 | 1.69 |
+| `ltmle_continuous` | relative | 1.35 | 1.56 | 2.18 | 1.73 |
+| `sdr_continuous` | sum | 1.35 | 1.58 | 3.99 | 1.64 |
+| `sdr_continuous` | relative | 1.35 | 1.49 | 1.93 | 1.69 |
+
+The other seven families keep their rev 11b constants unchanged, byte for byte. `fit.py` takes
+`J2D_RELATIVE=ltmle_continuous,sdr_continuous`, and only those two families' entries of
+`constants.json` are replaced. The checks of the first amendment apply to the new constants
+unchanged.

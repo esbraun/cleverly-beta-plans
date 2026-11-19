@@ -35,7 +35,7 @@ def counts_of(r):
 def fitted(r):
     if r["family"] == "rev10" and r["est"] == "hz_separable":
         return True  # the two-arm separable cells are fitted; the box corners are checked
-    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11")
+    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11", "bins")
             or (r["family"] == "extra" and r["J"] > 1 and not r["censor"])) and r["repeats"] == 1 and not r["boot"] \
         and not r["censor"] and r["n_jobs"] == 1 and not r.get("default")
 
@@ -55,7 +55,9 @@ for fam, items in sorted(by_family.items()):
     y = np.array([p for _, p in items], dtype=float)
     used = X.any(axis=0)
     scale = X[:, used].max(axis=0)
-    res = linprog(c=(X[:, used] / scale).sum(axis=0), A_ub=-(X[:, used] / scale), b_ub=-y,
+    # rev 11c (second amendment): families in J2D_RELATIVE minimise the sum of prediction / peak
+    weight = 1.0 / y if fam in _os.environ.get("J2D_RELATIVE", "").split(",") else np.ones(len(y))
+    res = linprog(c=((X[:, used] / scale) * weight[:, None]).sum(axis=0), A_ub=-(X[:, used] / scale), b_ub=-y,
                   bounds=[(0, None)] * int(used.sum()), method="highs")
     if not res.success:
         sys.exit(f"{fam}: {res.message}")

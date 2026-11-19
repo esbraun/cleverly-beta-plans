@@ -8,7 +8,7 @@ G.MARGIN = float(os.environ.get("J2D_MARGIN", G.MARGIN))
 
 HERE = Path(__file__).parent
 G.CONSTANTS.update(json.load(open(sys.argv[1])))
-FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11"]
+FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11", "bins", "bins-5k"]  # rev 11c: bins
 rows = [json.loads(l) for f in FILES for l in open(HERE / f"{f}.jsonl")]
 ok = [r for r in rows if r["status"] == "ok" and r.get("counts")]
 FAMILY = {"ltmle_eos": "ltmle", "ltmle_surv": "ltmle", "msm": "ltmle", "sdr": "sdr", "sdr_surv": "sdr",
@@ -20,7 +20,7 @@ FAMILY = {"ltmle_eos": "ltmle", "ltmle_surv": "ltmle", "msm": "ltmle", "sdr": "s
 def fitted(r):  # as fit.py
     if r["family"] == "rev10" and r["est"] == "hz_separable":
         return True
-    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11")
+    return (r["family"] in ("im", "f10", "wide", "mtp", "msm", "hz_point", "hz_back", "hz_path", "hz_policy", "hz_sep", "big", "rev10_big", "rev11", "bins")
             or (r["family"] == "extra" and r["J"] > 1 and not r["censor"])) and r["repeats"] == 1 and not r["boot"] \
         and not r["censor"] and r["n_jobs"] == 1 and not r.get("default")
 

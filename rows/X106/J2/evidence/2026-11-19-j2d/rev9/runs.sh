@@ -78,3 +78,6 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # Rev 11c amendment (declared before the refit, after sdr_mtp n 5k T 4 R 1 F 5 B 40 read 1.20 inside the
 # fitted range): the bins cells are fitted; refit the two continuous families; extbox.py as rev 11b.
 # J2D_MARGIN=1.35 $P fit.py constants.json <rev 11 grids> bins.jsonl bins-5k.jsonl > fit.out; extbox.py > extbox.out
+# Rev 11c second amendment (declared after fit11c-sum.out failed k: sdr_continuous 3.99 > 3.5): the two
+# continuous families minimise the sum of prediction / peak; only their constants.json entries change.
+# J2D_RELATIVE=ltmle_continuous,sdr_continuous J2D_MARGIN=1.35 $P fit.py /tmp/c11c.json <rev 11 grids> bins.jsonl bins-5k.jsonl > fit.out
