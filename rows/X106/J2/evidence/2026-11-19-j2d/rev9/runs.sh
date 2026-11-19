@@ -26,3 +26,7 @@ $P grid.py 5000 sep.jsonl hz_sep > sep5.log 2>&1 &
 $P grid.py 20000 sep.jsonl hz_sep > sep20.log 2>&1 &
 wait
 $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-5000.jsonl refit-20000.jsonl refit-100000.jsonl sep.jsonl > fit.out 2>&1
+# Final: fit.py (checked-cell family fix) and packet.py over the committed runs; witness.py probes.
+# $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl gap.jsonl refit-*.jsonl sep.jsonl > fit.out
+# $P packet.py constants.json > packet.out
+# $P witness.py constants.json witness-probe.jsonl [fixture ...]

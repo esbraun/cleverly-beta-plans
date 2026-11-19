@@ -10,7 +10,7 @@ worker (``predicted_bytes`` as the guard computes it), and the ext and variants 
 extensions).  For every cell prints MARGIN x prediction / peak, through ``draw_bytes`` and
 ``predicted_bytes`` with the fitted constants installed, so the path-peak max is included.
 """
-import collections, json, sys
+import collections, dataclasses, json, sys
 
 import numpy as np
 from scipy.optimize import linprog
@@ -68,7 +68,7 @@ for r in rows:
     if fitted(r):
         table[(c.family, c.n)].append(G.MARGIN * G.draw_bytes(c) / r["peak"])
     else:
-        single = G.FitCounts(**{**r["counts"], "horizons": c.horizons, "jobs": 1})
+        single = dataclasses.replace(c, jobs=1)
         checked.append((r, c, G.predicted_bytes(single) / r["peak"]))
 for (fam, n), ratios in sorted(table.items()):
     a = np.array(ratios)
@@ -77,4 +77,6 @@ print("\nchecked cells (not fitted): predicted_bytes / peak")
 for r, c, ratio in sorted(checked, key=lambda x: x[2]):
     what = " ".join(f"{k}={r[k]}" for k in ("est", "T", "R", "folds", "H", "J", "P", "B", "k", "levels", "censor", "repeats", "boot"))
     print(f"{r['family']:9} {c.family:18} {c.n:>7} {ratio:6.2f}  {what}")
+allr = [x for v in table.values() for x in v] + [x[2] for x in checked if not x[0].get("default")]
+print(f"\nover every fitted and checked cell (default-library cells apart): min {min(allr):.2f}, max {max(allr):.2f}")
 print("\nconstants:", json.dumps(constants, indent=1, sort_keys=True))
