@@ -31,7 +31,7 @@ plan's `diag/` probes, `sources.md`, `guide/studies.md`, `guide/science.md` and
 | `LogisticRegression(C=1e6)` `clustered_unequal_cvtmle.py:218-220`; propensity logistic in W1, W2 `clustered_unequal_laws.py:87-89`; LTMLE subject `clustered_crossfit_ltmle.py:210-231`; `CONTROL_DESIGN` paired ratios 0.59-0.68 | correct |
 | default library `learners/library.py:32-110`: HGB, RF, L1 logistic/lasso; Super Learner inner folds grouped | correct (the lasso's own `LogisticRegressionCV(cv=5)` is row-level; S-h measures that as shipped) |
 | committed few-cluster cells: R = 4,000, gate 0.90 lower end, oracle propensity | correct (`tests/canonical/ltmle_few_cluster/properties.csv`; `clustered_unequal_cvtmle.py:227` `OracleTreatment(ExactPropensity())`) |
-| Fix-3 lower leg precedent (`Fix-3/plan.md:613-617`, `small_sample_wald_properties.py:16-21`) | correct, but Fix-3 gated the lower leg at 0.92 and only cells with ≤0.5% predicted withheld share; X54 uses 0.90 (M6) |
+| Fix-3 lower leg precedent (`git show 6019021:rows/Fix-3/plan.md:613-617`, `small_sample_wald_properties.py:16-21`) | correct, but Fix-3 gated the lower leg at 0.92 and only cells with ≤0.5% predicted withheld share; X54 uses 0.90 (M6) |
 | sizing table of 5.1 and the S-e pass probabilities at k = 5, 15, 25 | correct (`sizing-output.txt` reproduces) |
 | Jensen factors c_k | correct |
 | variance-ratio band [0.93², 1.07²] = [0.8649, 1.1449] | correct |

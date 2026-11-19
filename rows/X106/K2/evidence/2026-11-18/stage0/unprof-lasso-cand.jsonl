@@ -1,0 +1,6 @@
+{"event": "stage_start", "stage": "import", "rss": 18259968, "t": 1472.946042579}
+{"event": "stage_end", "stage": "import", "rss": 252284928, "t": 1474.412119586}
+{"event": "identity", "imported": "/home/user/cleverly-tmle/src/cleverly/__init__.py", "head": "70ccd44535a8fcb4c4d223e72d27fdf703c2096d", "arm_root": "/home/user/cleverly-tmle", "sentinels": {"K2a": "90cffad4635937950c6b265f569be4f2b775ce99dcc201b374bf002e9730376d", "K2b": false}, "numpy": "2.5.4"}
+{"event": "stage_start", "stage": "fit", "rss": 267358208, "t": 1474.444050001}
+{"event": "stage_end", "stage": "fit", "seconds": 120.49837626399994, "rss": 1487745024, "tracemalloc_peak": null, "t": 1594.942603168}
+{"event": "result", "digest": "161da34a7917915bd5127398d8a3b88d82f90d400113c6b1948b382d6d929442", "has_selection": true, "selection": {"selected": 3, "final": 44, "stopped_at": null, "counts": {"candidates": null, "mechanism_fits": null, "target_solves": null}, "treatment_risk_selected": 68337.91892121662}, "psi": {"ate": 0.11823541097016199}}

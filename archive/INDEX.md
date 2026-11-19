@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-18 | Fix-3 | Wald intervals in small strata and sparse arms | #633, #637, #712 | 6019021 |
 | 2026-11-18 | Fix-17 | Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | #699 | 6a1aa4f |
 | 2026-11-15 | X70 | Hazard targeting beyond a held baseline treatment | #638, #646, #652, #659, #661, #669, #677, #683, #694 | ec9823b |
 | 2026-11-14 | X103 | Covariate balance over time (plots and diagnostics) | #678 | 883ce44 |

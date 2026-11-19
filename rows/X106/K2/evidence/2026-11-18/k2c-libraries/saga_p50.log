@@ -1,0 +1,1 @@
+RESULT sklearn saga tol=1e-10 iscale=1 p=50 fit 237.32s | max kkt 6.44e-06 (below null 7.96e-12) median 2.20e-12 | polish 0.66s on 0/99 penalties, worst 0.0e+00 | total 237.98s 

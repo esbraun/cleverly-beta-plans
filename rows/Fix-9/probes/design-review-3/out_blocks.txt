@@ -1,0 +1,11 @@
+columns ['label', 'replicate', 'case', 'n', 'reading', 'estimate', 'std_error', 'covered', 'ratio_error', 'exact_error', 'worst_share', 'log_gap', 'mark_exact', 'mark_top5', 'mark_logp', 'seconds', 'refusal', 'pilot_set', 'superseded']
+calibration_density_G held 1200 1200 400:0.9205/0.9375/0.000/dep=False 800:0.9654/0.9450/0.639/dep=False 1200:0.9888/0.9483/0.985/dep=False target
+calibration_density_T held 800 800 400:0.9428/0.9250/0.005/dep=False 800:0.9940/0.9437/0.994/dep=False target
+calibration_density_C held 1200 1200 400:1.0638/0.9700/0.013/dep=False 800:1.0259/0.9637/0.798/dep=False 1200:1.0085/0.9592/0.989/dep=False target
+calibration_dr_G held 400 400 400:0.9809/0.9425/0.941/dep=False target
+calibration_dr_T held 800 800 400:0.9719/0.9500/0.809/dep=False 800:0.9846/0.9475/0.969/dep=False target
+calibration_classifier_G held 800 800 400:1.0222/0.9600/0.878/dep=False 800:1.0192/0.9537/0.921/dep=False target
+calibration_classifier_T held 400 400 400:1.0049/0.9475/0.995/dep=False target
+calibration_LTMLE held 1600 1600 400:0.9799/0.9275/0.162/dep=False 800:1.0093/0.9475/0.987/dep=False 1200:0.9962/0.9450/0.996/dep=False 1600:0.9854/0.9437/0.972/dep=False target
+calibration_SDR held 400 400 400:1.0120/0.9475/0.978/dep=False target
+Series([], Name: superseded, dtype: int64)
