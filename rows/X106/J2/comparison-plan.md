@@ -2090,3 +2090,36 @@ The registered-cell probe re-runs `longitudinal_mtp` and `longitudinal_sdr` with
 packet lists every study's largest prediction against both shares, as before. The two studies stay
 above the local share (2.2 GiB against 1.5 GiB), so the packet puts the local `--jobs` question
 back to Eric with the evidence.
+
+### Amendment after the first rows (declared before the refit)
+
+A checked cell inside the fitted range read below 1.32. `sdr_mtp` at n 5,000, T 4, R 1, F 5 and
+B 40 reads 1.20 (`extbox.py` on the first 151 rows), and at B 80 it reads 1.32. Both fields are
+inside the fitted bounds (F 1 to 10, B 5 to 93), but the fitted grid never paired F 5 with B 40.
+The prediction is still above the traced peak, but by less than the 1.32 that covers the RSS
+over the traced peak (rev 10). So the fitted range of `sdr_continuous` is not honoured at F 5, and
+widening boxes on top of it would be wrong.
+
+The amendment replaces "The predicate" and the implementation list above:
+
+- **Refit the two continuous families.** `fit.py` counts the `bins` cells as fitted (n 2,000 and
+  5,000) beside the `mtp` and `big` cells. It refits `ltmle_continuous` and `sdr_continuous` only,
+  because the linear program is per family and no other family's cells change. MARGIN stays 1.35,
+  so every fitted cell reads at least 1.35, the 1.20 cell included.
+- **Fitted bounds come from the refit cells.** `extbox.py` is unchanged from rev 11b. The
+  continuous families' fitted bounds become n 2,000 to 100,000, width 4 to 17, B 5 to 320, and F 1
+  to 10. That puts the registered shape inside the fitted range, so no box needs lower bounds and
+  the rev 11b predicate code stands.
+- **Checks, all reported:**
+  - the largest ratio over the refit cells against k 3.5;
+  - every other continuous cell (rev 10 corners and the default-library cell) against the new
+    constants;
+  - the cold-worker rows at B 160 and 320 against rev 11b's flat (w, m), at least 1;
+  - the RSS rise over the traced peak at B 320, at most 1.32.
+
+  If a check fails, the refit stops and the packet reports it.
+- **Implementation.** `generate.py` regenerates `CONSTANTS` and `FITTED` from the new
+  `constants.json` and `extbox.out`. Exact-value witnesses on the two continuous families take the
+  new constants. Add a witness that the registered shape (`mtp`, n 2,000, T 2, plans 4, width 4,
+  B 320) is in range, and one at B 321 that is out. A mutation that restores the rev 11b constants
+  must fail a value test on the F 5, B 40 cell.

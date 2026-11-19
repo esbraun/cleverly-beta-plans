@@ -75,3 +75,6 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # J2D_COLD=c $P coldworkers.py coldworkers-c.jsonl
 # J2D_RSS=rev11c $P rss.py 2000 rss11c.jsonl 1
 # then extbox.py (rev 11c: lower bounds, excluded cells inside a box drop it) > extbox.out
+# Rev 11c amendment (declared before the refit, after sdr_mtp n 5k T 4 R 1 F 5 B 40 read 1.20 inside the
+# fitted range): the bins cells are fitted; refit the two continuous families; extbox.py as rev 11b.
+# J2D_MARGIN=1.35 $P fit.py constants.json <rev 11 grids> bins.jsonl bins-5k.jsonl > fit.out; extbox.py > extbox.out
