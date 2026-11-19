@@ -678,3 +678,40 @@ a2 and a4 come back only on a fresh profile with a margin clear of the declared 
 J2e merges, one descriptive profile of I8 at 100k on main against main with the a2 and a4 commits
 re-applied (5 pairs, seed 113, stage wall). If its lower 95% bound is below 1.10 (clear of the
 declared 1.09), they stay withdrawn and the progress file says so; no new plan revision is written.
+
+### Rev 5 changes after the design review
+
+[design-review-j2e.md](design-review-j2e.md) is READY WITH CHANGES. Every finding is adopted:
+
+1. The single-node base line `where(inputs.at_risk, q[r][:, None] * inverse, 0.0)` stays inside
+   `_cell_fits`, once, so the source-text mutation in `test_boundary_node_variance.py` 960 to 972
+   still finds it. That file joins the reader list.
+2. Separable's base is keyed by the ordered pair `target.levels`; two labels with equal levels
+   share one base (it depends only on the levels and the final state). The value witness
+   recomputes each record's columns from the final state (`state.composed(levels)`, the factual
+   survival and `inputs.inverse`) on a fixture with both pairs `(1, 0)` and `(0, 1)`, and a
+   mutation keyed by the unordered level set must fail it.
+3. The bitwise normaliser runs inside `child.py`'s `feed` on every `RegimenFit` it reaches, and
+   the child records how many records it normalised (equal in both arms, above zero). A
+   self-test before the cells: a nonzero baseline tail trips the assertion, and one changed entry
+   in the kept columns changes the digest.
+4. Two-cause sharing tests for single-node hazard and backward hazard, and a descriptive
+   traced-retained cell at 100k with two causes (the 1m figure in "Size" is arithmetic, not a
+   measurement).
+5. Three more bitwise hazard cells: `node_bounds=`, `repeats=2`, non-unit observation weights.
+6. Each regimen's base owns its buffer (`np.array(carried[r])`, not a view of `carried`); "share
+   a base" means `np.shares_memory` and the same `.base` object. A deterministic check sums the
+   distinct buffers to `R · n · T · 8` bytes.
+7. Collaborative freezes its field too.
+8. A loaded result's field is writable and unshared; one fast `dumps()`/`loads()` round trip of a
+   hazard fit checks the values and widths.
+9. P2 and P3 share one pair count, the larger of the two. The 1m descriptive pair uses seed 115.
+   No 300k run: the change is linear in n, and 100k and 1m bracket it.
+10. M1's expectation is B / (B − 85.5 MiB) with B measured this round on `51e1f9a`; 1.4 holds
+    while B is at most about 299 MiB.
+11. More mutation controls: the hazard base from `r = 0` for every regimen (single and
+    multi-node), collaborative building `horizon + 1` columns, the level-set key of 2. Drift's
+    values rest on the `SurvivalDRTMLE` bitwise cell plus a per-arm row check in the fast suite.
+12. Each producer group's tests go in that group's commit. The roadmap edit runs through
+    `python -m tests.prose` and `nox -s docs`. The packet records the command of the write search
+    over `tests/studies/` and `tests/canonical/`.
