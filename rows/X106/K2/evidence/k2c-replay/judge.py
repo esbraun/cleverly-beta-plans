@@ -46,10 +46,29 @@ def _pairs(items: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, 
 
 def _decisions(record: dict[str, Any]) -> Any:
     if record.get("type") == "CTMLESelection":
-        return (record["selected"], record["final"], record["stopped_at"])
+        return (record["selected"], record["final"], record["stopped_at"], _path(record))
     if record.get("type") == "CTMLEDerivativeFit":
         return tuple(tuple(p) for p in record["penalties"])
     return None
+
+
+def _path(record: dict[str, Any]) -> Any:
+    """The constructed path (accepted steps, candidates); absent from the margin-pass records."""
+    return (
+        tuple(record.get("n_steps", ())),
+        tuple(tuple(p) for p in record.get("path", ())),
+        tuple(record.get("labels", ())),
+    )
+
+
+def _measured_flip(x: dict[str, Any], y: dict[str, Any]) -> bool:
+    """Whether a flip lies only in a decision whose margin the records hold: the selected
+    candidate of a selection, or the penalties of a derivative fit. A flip in the final step,
+    the patience stop or the path construction has no measured margin and is REVISE (the
+    amendment to plan step 2 recorded in the acceptance packet)."""
+    if x.get("type") == "CTMLESelection":
+        return (x["final"], x["stopped_at"], _path(x)) == (y["final"], y["stopped_at"], _path(y))
+    return x.get("type") == "CTMLEDerivativeFit"
 
 
 def _risk_changes(a: dict[str, Any], b: dict[str, Any]) -> list[float]:
@@ -173,8 +192,13 @@ def replay(directory: Path) -> None:
             entry["errors"] = [a["error"], b["error"]]
             verdicts.append(entry)
             continue
+        if len(a["records"]) != len(b["records"]):
+            entry["outcome"] = "REVISE"
+            entry["reason"] = "the arms returned different numbers of C-TMLE records"
+            verdicts.append(entry)
+            continue
         flips = [
-            (_decisions(x), _decisions(y), _risk_margin(x))
+            (_decisions(x), _decisions(y), _risk_margin(x) if _measured_flip(x, y) else math.inf)
             for x, y in zip(a["records"], b["records"], strict=True)
             if _decisions(x) != _decisions(y)
         ]
@@ -182,7 +206,9 @@ def replay(directory: Path) -> None:
         entry["active_flips"] = count
         if flips or count:
             margin = min([*(m for _, _, m in flips), math.inf])
-            inside = margin <= tol["delta_risk"] and (count == 0 or flip_margin <= tol["delta_active"])
+            inside = (not flips or margin <= tol["delta_risk"]) and (
+                count == 0 or flip_margin <= tol["delta_active"]
+            )
             entry["outcome"] = "near_tie" if inside else "REVISE"
             entry["decision_flips"] = [[str(x), str(y), m] for x, y, m in flips]
             entry["flip_margin"] = flip_margin

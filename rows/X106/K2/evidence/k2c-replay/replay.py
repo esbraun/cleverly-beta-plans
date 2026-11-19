@@ -157,12 +157,20 @@ def install() -> None:
     def penalty_path(x, y, weights, lambdas, classes=None, *, layer="the fit", solver="builtin", work=None):  # noqa: E501
         if not _STATE.get("in_ctmle"):
             return original(x, y, weights, lambdas, classes, layer=layer, solver=solver, work=work)
-        slow = original(x, y, weights, lambdas, classes, layer=layer)
-        if _STATE["arm"] == "builtin":
-            _STATE["paths"].append(_measure(None, slow, x, y, weights, classes))
-            return slow
-        used = l1.L1Work()
-        fast = original(x, y, weights, lambdas, classes, layer=layer, solver="glmstar", work=used)
+        # A glmstar fallback re-enters penalty_path by its module name; outside C-TMLE's
+        # wrappers that call runs unchanged, so the calls below never recurse here.
+        _STATE["in_ctmle"] = False
+        try:
+            slow = original(x, y, weights, lambdas, classes, layer=layer)
+            if _STATE["arm"] == "builtin":
+                _STATE["paths"].append(_measure(None, slow, x, y, weights, classes))
+                return slow
+            used = l1.L1Work()
+            fast = original(
+                x, y, weights, lambdas, classes, layer=layer, solver="glmstar", work=used
+            )
+        finally:
+            _STATE["in_ctmle"] = True
         entry = _measure(fast, slow, x, y, weights, classes)
         entry.update(polished=used.polished, fallbacks=used.fallbacks, reasons=list(used.reasons))
         _STATE["paths"].append(entry)
@@ -218,6 +226,9 @@ def _record(record: Any, single: Any) -> dict[str, Any]:
     if out["type"] == "CTMLESelection":
         out.update(
             selected=int(record.selected),
+            n_steps=[int(v) for v in record.n_steps],
+            path=[list(map(str, names)) for names in record.path],
+            labels=[str(v) for v in record.labels],
             final=None if record.final is None else int(record.final),
             stopped_at=None if record.stopped_at is None else int(record.stopped_at),
             cv_risk=_floats(record.cv_risk),

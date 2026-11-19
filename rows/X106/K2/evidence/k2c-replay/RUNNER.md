@@ -19,6 +19,8 @@ Run-only. Do not edit code or harness files. Owner: the "Speed up C-TMLE candida
 ```bash
 H=<plans>/rows/X106/K2/evidence/k2c-replay
 python $H/replay.py margins --jobs $(nproc --all) --out $OUT   # about 34 CPU-hours
+git -C <plans> pull --ff-only    # harness fixes after the implementation review (replay stage only)
+python $H/selftest.py           # must print "judge controls: ok" and "fallback: ok"
 python $H/judge.py near-ties $OUT
 python $H/replay.py replay --jobs $(nproc --all) --out $OUT    # about 0.5 to 1 CPU-hour
 python $H/judge.py replay $OUT
