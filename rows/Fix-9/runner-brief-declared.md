@@ -208,10 +208,12 @@ these three variables set.
 ## Launch
 
 ```bash
-nohup .venv/bin/python -m tests.studies.mtp_density_tails_properties --jobs "$JOBS" \
-  --parts "$CK" --part "$PART" > "$CK/../run.log" 2>&1 &
+nohup .venv/bin/python -c "import os; from pathlib import Path; import tests.studies.mtp_density_tails_properties as m; s, r = m.RUNNER_PARTS[os.environ['PART']]; m.generate_property_rows(n_jobs=int(os.environ['JOBS']), parts=Path(os.environ['CK']), streams=s, replicates=r)" \
+  > "$CK/../run.log" 2>&1 &
 echo $! > "$CK/../pid"
 ```
+
+(Correction, 2026-11-19: `PART`, `CK` and `JOBS` must be exported. The module's `python -m ... --part` entry point cannot pickle its task under loky on cloud machines and respawns workers forever with no `.started` marker. This inline call is exactly what its `__main__` block calls, and checkpoint keys do not depend on the entry point.)
 
 ## Keepalive
 
