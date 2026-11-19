@@ -1,0 +1,14 @@
+#!/bin/bash
+# J2g acceptance (declared before the runs). Base main 2e52eb6 (/tmp/claude-0/wt_post), candidate
+# claude/x106-part-j2g 468e914 (/tmp/claude-0/wt_j2g); cloud class, 4 cores, nothing else running.
+#  1. Memory: path_t12 at 10k, 5 pairs traced. Pass: candidate/baseline traced fit peak upper95 <= 0.25.
+#  2. Nonregression of time (seconds, candidate over baseline, upper95 <= 1.05; stats.py --candidate-over-baseline):
+#     path_t12 at 10k (the same 5 pairs, untraced laps: 3 laps median), hazard_t8 at 100k (7 pairs),
+#     hazard at 10k (8 pairs, median of 5 laps). A cell short of pairs follows stats.py pairs_needed once.
+#  3. Bitwise: every pair's result digest equal (and bitall.sh / bitcompare.out, 23 cells).
+cd "$(dirname "$0")"
+P=/home/user/cleverly-tmle/.venv/bin/python
+$P drive.py path_t12 10000 5 mem --trace --seed 201 --out accept.jsonl > accept-mem.log 2>&1
+$P drive.py path_t12 10000 5 time --laps 3 --seed 202 --out accept.jsonl > accept-path.log 2>&1
+$P drive.py hazard_t8 100000 7 time --seed 203 --out accept.jsonl > accept-t8.log 2>&1
+$P drive.py hazard 10000 8 time --laps 5 --seed 204 --out accept.jsonl > accept-n1.log 2>&1

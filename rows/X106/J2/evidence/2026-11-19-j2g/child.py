@@ -1,4 +1,4 @@
-"""One X106 J2 case in a fresh process. Usage: child.py ARM_ROOT CASE N [--trace].
+"""One X106 J2 case in a fresh process (J2g copy of 2026-11-19-j2e/child.py, plus path_t12). Usage: child.py ARM_ROOT CASE N [--trace].
 
 Writes JSON lines to stdout: identity (imported path, HEAD, sentinels), stage markers with the
 child's own RSS, and a digest of the result. Run with PYTHONPATH=ARM_ROOT/src and thread variables
@@ -163,6 +163,28 @@ def build(case, nn):
         regimens = {"double": Incremental(2.0), "half": Incremental(0.5)} if case.startswith("i") else {"always": 1, "never": 0}
         engine = cls(regimens, **CHEAP)
         return lambda: engine.fit(frame, **cols)
+    if case == "path_t12":
+        # J2g: a deterministic multi-node hazard path fit at 12 nodes (bitcells.py coin_panel).
+        sys.path.insert(0, HERE)
+        rng = np.random.default_rng(0)
+        data = {"W": rng.normal(size=nn)}
+        alive = np.ones(nn, dtype=bool); arm = rng.integers(0, 2, nn)
+        for k in range(1, 13):
+            arm = np.where(rng.random(nn) < 0.1, 1 - arm, arm)
+            data[f"A{k}"] = np.where(alive, arm, np.nan); data[f"C{k}"] = np.where(alive, 1.0, np.nan)
+            event = rng.random(nn) < 0.02
+            data[f"Y{k}"] = np.where(alive, event, np.nan); alive &= ~event
+        import pandas as pd
+        from sklearn.linear_model import LogisticRegression
+        nodes = range(1, 13)
+        cols = dict(treatment=[f"A{k}" for k in nodes], outcome=[f"Y{k}" for k in nodes],
+                    censoring=[f"C{k}" for k in nodes], baseline=["W"])
+        frame = pd.DataFrame(data)
+        logit = lambda: LogisticRegression(max_iter=1000)  # noqa: E731
+        engine = LTMLE({"always": 1, "never": 0}, outcome_learner=logit(), treatment_learner=logit(),
+                       censoring_learner=logit(), survival_model="hazard", horizons=list(nodes), n_folds=3,
+                       random_state=20261114, simultaneous=False)
+        return lambda: engine.fit(frame, **cols)
     if case == "k_presence":
         frame, cols = panel(nn, 8, False)
         return lambda: LongitudinalData.from_frame(frame, **cols)
@@ -174,7 +196,7 @@ def build(case, nn):
 def warm():
     frame, cols = panel(2000, 2, False)
     LTMLE({"always": 1, "never": 0}, **CHEAP).fit(frame, **cols)
-    if case in ("hazard", "hazard_t8", "mtp", "learned", "msm") or case.startswith("long_"):
+    if case in ("hazard", "hazard_t8", "mtp", "learned", "msm", "path_t12") or case.startswith("long_"):
         build(case, 2000)()
 
 
