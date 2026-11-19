@@ -53,3 +53,12 @@ P3: the declaration in `runs.sh` gave a ratio limit without the plan 2.2 small-d
 J2e's N1 used for this 0.18 s fit; at this noise the ratio rule asks for 789 pairs. Rev 9a reads
 it on paired differences against the 0.05 s floor, stated before any further run, with no new
 pairs. (Superseded: the review rejected this reading; P3 is REVISE and P3b replaces it.)
+
+## Post-merge check
+
+Main `8e339be` (#724 merged) against its first parent `8950d56`, case `path_tfix_t12` at 10,000
+rows, one traced pair (`evidence/2026-11-19-j2g/postmerge.sh`, sentinels
+`sentinels-J2g-post.json`, records `postmerge.jsonl`), threads pinned to 1. Traced fit peak 560.4
+MiB on the parent and 81.2 MiB on main (6.9x, as M1b), process RSS peak 784 to 321 MiB, fit
+seconds 11.07 and 11.14, and the result digests are bitwise equal. The merged code behaves as the
+accepted candidate did.
