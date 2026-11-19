@@ -53,3 +53,11 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # counts whole) for SDR and IPSI at F 3, 5, 10, SDR MTP and LTMLE at F 10, 100k, j 1, 2, 4.
 # The worker term is chosen against this footprint.
 # OMP_NUM_THREADS=1 J2D_WORKERS=conc $P workers.py 100000 workers-conc-100k.jsonl
+# Rev 11 (declared before these runs, after design-review-j2d-rev10.md, REVISE):
+# finding 1: hazard paths R 4 x J 2 at T 4, 8, 12, F 1 and 3, H = T, fitted (family rev11) at 5k and 20k;
+# findings 2 and 6: the cold worker footprint, one fresh process per case, n and n_jobs (coldworkers.py),
+# SDR and IPSI at F 3, 5, 10, 20 (20k) and F 3, 10 (100k), every other family at F 10 (20k; MTP and paths
+# also 100k), two parallel bootstraps; the worker term is re-chosen against the adjusted footprint.
+# $P grid.py 5000 rev11.jsonl rev11; $P grid.py 20000 rev11.jsonl rev11
+# $P coldworkers.py coldworkers.jsonl
+# J2D_MARGIN=1.35 $P fit.py constants.json <rev 10 grids> rev11.jsonl > fit.out; J2D_MARGIN=1.35 $P packet10.py constants.json > packet10.out

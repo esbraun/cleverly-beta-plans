@@ -103,6 +103,10 @@ def cases_of(family):
               dict(est="hz_path", T=12, R=4, folds=10, H=12, J=2)]
     elif family == "rev10_big":
         c += [dict(est="hz_separable", T=4, R=4, folds=3, H=4, J=2), dict(est="hz_separable", T=8, R=2, folds=3, H=8, J=2)]
+    elif family == "rev11":
+        # rev 11 (design review of rev 10, finding 1): hazard paths with four regimens and two causes, fitted.
+        for T, F in itertools.product((4, 8, 12), (1, 3)):
+            c.append(dict(est="hz_path", T=T, R=4, folds=F, H=T, J=2))
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so
