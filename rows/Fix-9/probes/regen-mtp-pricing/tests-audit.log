@@ -1,0 +1,144 @@
+bringing up nodes...
+bringing up nodes...
+
+..................F.............F....................................... [ 24%]
+............................................F........................... [ 49%]
+....................F................................................... [ 73%]
+........................................................................ [ 98%]
+.....                                                                    [100%]
+=================================== FAILURES ===================================
+_________ test_the_shipped_columns_are_recomputed_exactly[mtp-pricing] _________
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+committed = ('mtp-pricing',          source        implementation  ...  covered_shipped  rejected_shipped
+0         truth  cleverl...          1.0
+63599  property  cleverly-mtp-pricing  ...                1               1.0
+
+[81600 rows x 16 columns])
+
+    def test_the_shipped_columns_are_recomputed_exactly(committed: tuple[str, pd.DataFrame]) -> None:
+        slug, frame = committed
+        record = audit.record_for(slug)
+        # A constant arm cell comes from the data scan; every other trigger is recomputed.
+        given = frame.drop(columns=SHIPPED[1:]).assign(
+            trigger=np.where(frame["trigger"] == audit.CONSTANT_ARM_CELL, audit.CONSTANT_ARM_CELL, "")
+        )
+        again = audit.shipped(given, alpha=record.margins.alpha)
+>       pd.testing.assert_frame_equal(
+            again[SHIPPED].reset_index(drop=True), frame[SHIPPED].reset_index(drop=True)
+        )
+
+tests/unit/test_interval_audit.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+left = array([1, 1, 1, ..., 1, 1, 1], shape=(81600,))
+right = array([1, 1, 1, ..., 1, 1, 1], shape=(81600,)), err_msg = None
+
+    def _raise(left: np.ndarray, right: np.ndarray, err_msg: str | None) -> NoReturn:
+        if err_msg is None:
+            if left.shape != right.shape:
+                raise_assert_detail(
+                    obj, f"{obj} shapes are different", left.shape, right.shape
+                )
+    
+            diff = 0.0
+            # ravel so the count is over values, matching the `left.size` total
+            for left_val, right_val in zip(left.ravel(), right.ravel(), strict=True):
+                # count up differences
+                if not array_equivalent(left_val, right_val, strict_nan=strict_nan):
+                    diff += 1
+    
+            diff = diff * 100.0 / left.size
+            msg = f"{obj} values are different ({np.round(diff, 5)} %)"
+>           raise_assert_detail(obj, msg, left, right, index_values=index_values)
+E           AssertionError: DataFrame.iloc[:, 2] (column name="covered_shipped") are different
+E           
+E           DataFrame.iloc[:, 2] (column name="covered_shipped") values are different (0.1973 %)
+E           [index]: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, ...]
+E           [left]:  [1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, ...]
+E           [right]: [1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, ...]
+
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/_testing/asserters.py:858: AssertionError
+_______________________ test_the_quoted_pricing_numbers ________________________
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+    def test_the_quoted_pricing_numbers() -> None:
+        """`mtp-pricing-calibration`: the five-node `price_down` levels pass their floor on logit."""
+        frame = audit.read(audit.record_for("mtp-pricing"))
+        for scenario, before, after, lower in (
+            ("pricing_ltmle_tau5", 0.917, 0.933, 0.9100),
+            ("pricing_sdr_tau5", 0.923, 0.935, 0.9123),
+        ):
+            key = f"{scenario}/ey_regimen[price_down]"
+>           assert audit.coverage(frame, "covered_committed")[key] == pytest.approx(before)
+E           assert np.float64(0.933) == 0.917 ± 9.2e-07
+E             
+E             comparison failed
+E             Obtained: 0.933
+E             Expected: 0.917 ± 9.2e-07
+
+tests/unit/test_interval_audit.py:165: AssertionError
+_____ test_each_screen_row_recomputes_from_the_committed_rows[mtp-pricing] _____
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+screen =                        study  ...                                             reason
+0              adaptive-iptw  ......          
+161            weighted-tmle  ...                                                   
+
+[162 rows x 9 columns]
+slug = 'mtp-pricing'
+
+    @pytest.mark.parametrize("slug", sorted(record.slug for record in registered()))
+    def test_each_screen_row_recomputes_from_the_committed_rows(
+        screen: pd.DataFrame, slug: str
+    ) -> None:
+        """A new cell or a regenerated study changes its row; refresh with ``--screen``."""
+        committed_row = screen.loc[screen["study"] == slug].iloc[0].to_dict()
+        again = audit.screen_row(audit.record_for(slug))
+>       assert committed_row["max_coverage_change"] == pytest.approx(
+            again.pop("max_coverage_change"), abs=1e-6
+        )
+E       assert 0.016 == 0.0 ± 1.0e-06
+E         
+E         comparison failed
+E         Obtained: 0.016
+E         Expected: 0.0 ± 1.0e-06
+
+tests/unit/test_interval_audit.py:326: AssertionError
+__________ test_the_reading_rebuilds_from_the_committed_replications ___________
+[gw2] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+    def test_the_reading_rebuilds_from_the_committed_replications() -> None:
+        committed = _reading()
+        rebuilt = run.committed_reading()
+        assert list(committed.columns) == list(rebuilt.columns)
+        for column in committed.columns:
+            if not pd.api.types.is_numeric_dtype(committed[column]):
+                assert committed[column].tolist() == rebuilt[column].tolist()
+            else:
+>               np.testing.assert_allclose(committed[column], rebuilt[column], rtol=1e-5)
+E               AssertionError: 
+E               Not equal to tolerance rtol=1e-05, atol=0
+E               
+E               Mismatched elements: 6 / 12 (50%)
+E               First 5 mismatches are at indices:
+E                [0]: 0.917 (ACTUAL), 0.933 (DESIRED)
+E                [1]: 0.916 (ACTUAL), 0.92 (DESIRED)
+E                [2]: 0.943 (ACTUAL), 0.945 (DESIRED)
+E                [3]: 0.923 (ACTUAL), 0.935 (DESIRED)
+E                [4]: 0.919 (ACTUAL), 0.923 (DESIRED)
+E               Max absolute difference among violations: 0.016
+E               Max relative difference among violations: 0.01714898
+E                ACTUAL: array([0.917   , 0.916   , 0.943   , 0.923   , 0.919   , 0.944   ,
+E                      0.935667, 0.938523, 0.932   , 0.929   , 0.936   , 0.937   ])
+E                DESIRED: array([0.933   , 0.92    , 0.945   , 0.935   , 0.923   , 0.945   ,
+E                      0.935667, 0.938523, 0.932   , 0.929   , 0.936   , 0.937   ])
+
+tests/unit/test_heavy_ratio_reading.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_interval_audit.py::test_the_shipped_columns_are_recomputed_exactly[mtp-pricing]
+FAILED tests/unit/test_interval_audit.py::test_the_quoted_pricing_numbers - a...
+FAILED tests/unit/test_interval_audit.py::test_each_screen_row_recomputes_from_the_committed_rows[mtp-pricing]
+FAILED tests/unit/test_heavy_ratio_reading.py::test_the_reading_rebuilds_from_the_committed_replications
+4 failed, 289 passed in 569.82s (0:09:29)
+exit 1
