@@ -1,0 +1,62 @@
+"""J2d stage 0: per-worker memory at n_jobs > 1. Usage: workers.py N OUT.jsonl
+
+For each case and n_jobs, runs one fit in this process with a thread polling the RSS of this process
+and of every child (loky workers) every 20 ms. Workers are started and warmed by a small fit at the
+same n_jobs first, and the reading is the peak of each child's RSS above its idle RSS before the fit
+(max over children: the per-worker figure) and the parent's peak RSS above its RSS before the fit.
+"""
+import gc, json, sys, threading, time, warnings
+import psutil
+sys.path.insert(0, ".")
+from grid2_cases import build_case  # noqa: E402
+
+n, out = int(sys.argv[1]), sys.argv[2]
+me = psutil.Process()
+
+
+def children():
+    return {c.pid: c for c in me.children(recursive=True)}
+
+
+def poll(stop, peaks):
+    while not stop.is_set():
+        try:
+            peaks["parent"] = max(peaks["parent"], me.memory_info().rss)
+            for pid, c in children().items():
+                try:
+                    peaks.setdefault(pid, 0)
+                    peaks[pid] = max(peaks[pid], c.memory_info().rss)
+                except psutil.Error:
+                    pass
+        except psutil.Error:
+            pass
+        time.sleep(0.02)
+
+
+CASES = [dict(est="ltmle_eos", T=8, R=2, folds=3, H=1), dict(est="ltmle_surv", T=8, R=1, folds=3, H=8),
+         dict(est="sdr", T=8, R=2, folds=3, H=1), dict(est="ipsi", T=8, R=2, folds=3, H=1),
+         dict(est="ltmle_eos", T=4, R=2, folds=3, H=1, boot=4)]
+with open(out, "a") as fh:
+    for case in CASES:
+        for jobs in (1, 2, 4):
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                build_case(dict(case, T=2, H=min(case["H"], 2), n_jobs=jobs), 2000)()  # start and warm the workers (T = 2: a T = 8 fit at 2,000 rows is singular)
+            call = build_case(dict(case, n_jobs=jobs), n)
+            gc.collect()
+            idle = {pid: c.memory_info().rss for pid, c in children().items()}
+            before = me.memory_info().rss
+            peaks = {"parent": before}
+            stop = threading.Event(); t = threading.Thread(target=poll, args=(stop, peaks)); t.start()
+            start = time.perf_counter()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                result = call()
+            seconds = time.perf_counter() - start
+            stop.set(); t.join()
+            per_worker = [peaks[pid] - idle.get(pid, 0) for pid in peaks if pid != "parent"]
+            rec = dict(case, n=n, n_jobs=jobs, parent=peaks["parent"] - before, workers=len(per_worker),
+                       worker_max=max(per_worker, default=0), worker_sum=sum(per_worker), new_workers=sum(pid not in idle for pid in peaks if pid != "parent"), seconds=seconds)
+            del result, call
+            fh.write(json.dumps(rec) + "\n"); fh.flush()
+            print(rec, flush=True)

@@ -1,0 +1,120 @@
+{"est": "ltmle_eos", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 1862903, "retained": 1499538, "seconds": 0.18150979400070355}
+{"est": "ltmle_eos", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 3690354, "retained": 1902302, "seconds": 0.202825211000345}
+{"est": "ltmle_eos", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 8148214, "retained": 2710613, "seconds": 0.26217974400060484}
+{"est": "ltmle_eos", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 2894219, "retained": 2560428, "seconds": 0.24506718700013153}
+{"est": "ltmle_eos", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 4540302, "retained": 2960367, "seconds": 0.26378878299965436}
+{"est": "ltmle_eos", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9744806, "retained": 3766008, "seconds": 0.3714250200000606}
+{"est": "ltmle_eos", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 3151056, "retained": 2749350, "seconds": 0.38587564500085136}
+{"est": "ltmle_eos", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 4960156, "retained": 3152261, "seconds": 0.38364870800069184}
+{"est": "ltmle_eos", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9364039, "retained": 3962645, "seconds": 0.43178374000035546}
+{"est": "ltmle_eos", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 5133783, "retained": 4726283, "seconds": 0.38024122300066665}
+{"est": "ltmle_eos", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 6603140, "retained": 5127554, "seconds": 0.44002353500036406}
+{"est": "ltmle_eos", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11438941, "retained": 5935246, "seconds": 0.628384396999536}
+{"est": "ltmle_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 2186320, "retained": 1808771, "seconds": 0.2174493299999085}
+{"est": "ltmle_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 3791022, "retained": 2211101, "seconds": 0.22968701799982227}
+{"est": "ltmle_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 8190871, "retained": 3013890, "seconds": 0.3393804649995218}
+{"est": "ltmle_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 3450609, "retained": 3173036, "seconds": 0.2749031439998362}
+{"est": "ltmle_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 5046350, "retained": 3577048, "seconds": 0.30935680199945637}
+{"est": "ltmle_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9792313, "retained": 4381319, "seconds": 0.4939166579997618}
+{"est": "ltmle_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 4483629, "retained": 4118982, "seconds": 0.4711239879998175}
+{"est": "ltmle_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 6069790, "retained": 4522411, "seconds": 0.5960016560002259}
+{"est": "ltmle_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9419817, "retained": 5326216, "seconds": 0.7531400349998876}
+{"est": "ltmle_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 7901927, "retained": 7525165, "seconds": 0.5998585930001354}
+{"est": "ltmle_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 9245419, "retained": 7928952, "seconds": 0.6754087780000191}
+{"est": "ltmle_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "refused", "error": "DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row", "peak": 11656694, "retained": 28086, "seconds": 0.7554895339999348}
+{"est": "sdr", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 3481883, "retained": 2429011, "seconds": 0.20205019700006233}
+{"est": "sdr", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 4893287, "retained": 2833178, "seconds": 0.23975238599996374}
+{"est": "sdr", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9246027, "retained": 3636766, "seconds": 0.2950563650001641}
+{"est": "sdr", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 5569384, "retained": 3938052, "seconds": 0.23253257899978053}
+{"est": "sdr", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 6803310, "retained": 4340640, "seconds": 0.26256139799988887}
+{"est": "sdr", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11327396, "retained": 5145338, "seconds": 0.37631626399979723}
+{"est": "sdr", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 6574423, "retained": 4632043, "seconds": 0.4957920220003871}
+{"est": "sdr", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 7660656, "retained": 5033885, "seconds": 0.4234237740001845}
+{"est": "sdr", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11428803, "retained": 5839346, "seconds": 0.7351132009998764}
+{"est": "sdr", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 10771673, "retained": 7528221, "seconds": 0.5629144280001128}
+{"est": "sdr", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 11427888, "retained": 7929372, "seconds": 0.749165567000091}
+{"est": "sdr", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 14531574, "retained": 8736414, "seconds": 0.9014960980002797}
+{"est": "ipsi", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 4693238, "retained": 2787909, "seconds": 0.25617722300012247}
+{"est": "ipsi", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 7637453, "retained": 3190532, "seconds": 0.38139240900000004}
+{"est": "ipsi", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 13526729, "retained": 3998614, "seconds": 0.6900705059997563}
+{"est": "ipsi", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 6669873, "retained": 4658488, "seconds": 0.37262309699963225}
+{"est": "ipsi", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 9614159, "retained": 5061621, "seconds": 0.31643597400034196}
+{"est": "ipsi", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 15502361, "retained": 5868419, "seconds": 0.6470521880000888}
+{"est": "ipsi", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 8379697, "retained": 5311445, "seconds": 0.6338997879993258}
+{"est": "ipsi", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 11323932, "retained": 5713862, "seconds": 0.4942328050001379}
+{"est": "ipsi", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 17215974, "retained": 6525440, "seconds": 0.8425750669994159}
+{"est": "ipsi", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 12207507, "retained": 8888747, "seconds": 0.7156607030001396}
+{"est": "ipsi", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 15153396, "retained": 9293009, "seconds": 0.7667507859996476}
+{"est": "ipsi", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 21040313, "retained": 10097792, "seconds": 1.0229602669996893}
+{"est": "sdr_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 4312234, "retained": 2759669, "seconds": 0.27765866899972025}
+{"est": "sdr_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 5602239, "retained": 3160462, "seconds": 0.31216309899991757}
+{"est": "sdr_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 9295111, "retained": 3960769, "seconds": 0.42025621900029364}
+{"est": "sdr_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 7119059, "retained": 4593927, "seconds": 0.33552472199971817}
+{"est": "sdr_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 8252203, "retained": 4993207, "seconds": 0.381747524000275}
+{"est": "sdr_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11458022, "retained": 5793977, "seconds": 0.5265594219999912}
+{"est": "sdr_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 10846922, "retained": 6143126, "seconds": 0.6361465149993819}
+{"est": "sdr_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 11723530, "retained": 6543211, "seconds": 0.6883400579999943}
+{"est": "sdr_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 14625846, "retained": 7342396, "seconds": 0.996001511999566}
+{"est": "sdr_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 19696821, "retained": 10616757, "seconds": 0.7533645089997663}
+{"est": "sdr_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 20099167, "retained": 11017471, "seconds": 0.8896444600004543}
+{"est": "sdr_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "refused", "error": "DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row", "peak": 17389786, "retained": 18257, "seconds": 0.8753846380004688}
+{"est": "ipsi_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 5382079, "retained": 3281667, "seconds": 0.301740040000368}
+{"est": "ipsi_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 8215613, "retained": 3681838, "seconds": 0.3378080080001382}
+{"est": "ipsi_surv", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 13881567, "retained": 4482148, "seconds": 0.5224761380004566}
+{"est": "ipsi_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 8071644, "retained": 5637426, "seconds": 0.3488614020006935}
+{"est": "ipsi_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 10904595, "retained": 6036351, "seconds": 0.5111800220001896}
+{"est": "ipsi_surv", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 16569390, "retained": 6835907, "seconds": 0.7123075839999728}
+{"est": "ipsi_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 11971766, "retained": 7660459, "seconds": 0.603902893999475}
+{"est": "ipsi_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 14596280, "retained": 8064098, "seconds": 0.8121136540003135}
+{"est": "ipsi_surv", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 19852405, "retained": 8863536, "seconds": 1.254340322000644}
+{"est": "ipsi_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 21019706, "retained": 13656971, "seconds": 1.0310969749998549}
+{"est": "ipsi_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 22373987, "retained": 14057402, "seconds": 1.2246109170000636}
+{"est": "ipsi_surv", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 27629470, "retained": 14856454, "seconds": 1.9901034340000479}
+{"est": "mtp", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 2, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 6700739, "retained": 3065925, "seconds": 0.46872967399940535}
+{"est": "mtp", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 12, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 10643665, "retained": 3464748, "seconds": 0.5380238729994744}
+{"est": "mtp", "T": 2, "R": 1, "folds": 3, "H": 1, "P": 32, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 18531745, "retained": 4265413, "seconds": 0.6651909530000921}
+{"est": "mtp", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 2, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 7227291, "retained": 5066364, "seconds": 0.5137415459994372}
+{"est": "mtp", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 12, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 11168438, "retained": 5462021, "seconds": 0.5577915359999679}
+{"est": "mtp", "T": 2, "R": 2, "folds": 3, "H": 1, "P": 32, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 19056490, "retained": 6262132, "seconds": 0.7918430770005216}
+{"est": "mtp", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 2, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 9781068, "retained": 5912284, "seconds": 0.8824458680001044}
+{"est": "mtp", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 12, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 13736079, "retained": 6312738, "seconds": 0.9095537290004359}
+{"est": "mtp", "T": 4, "R": 1, "folds": 3, "H": 1, "P": 32, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 21638532, "retained": 7113169, "seconds": 1.250672664999911}
+{"est": "mtp", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 2, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 10943130, "retained": 9772668, "seconds": 1.0259233159995347}
+{"est": "mtp", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 12, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 14897318, "retained": 10174974, "seconds": 1.19715552299931}
+{"est": "mtp", "T": 4, "R": 2, "folds": 3, "H": 1, "P": 32, "B": 10, "n": 5000, "status": "ok", "error": null, "peak": 22803122, "retained": 10980148, "seconds": 1.5028503769999588}
+{"est": "hz_point", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 5488714, "retained": 1471589, "seconds": 0.22665687199969398}
+{"est": "hz_point", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 5488440, "retained": 1471098, "seconds": 0.30672065899943846}
+{"est": "hz_point", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 10193384, "retained": 1472430, "seconds": 0.31945865499983483}
+{"est": "hz_point", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 6265880, "retained": 2076807, "seconds": 0.30961505599952943}
+{"est": "hz_point", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 6268152, "retained": 2078174, "seconds": 0.34099143499952334}
+{"est": "hz_point", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11095373, "retained": 2078109, "seconds": 0.389150332999634}
+{"est": "hz_point", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 10659395, "retained": 2922889, "seconds": 0.38520522300041193}
+{"est": "hz_point", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 10660856, "retained": 2924495, "seconds": 0.6311940860005052}
+{"est": "hz_point", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11330631, "retained": 2923142, "seconds": 0.5947998340006961}
+{"est": "hz_point", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 11809725, "retained": 4177906, "seconds": 0.6121239419999256}
+{"est": "hz_point", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 11809488, "retained": 4176990, "seconds": 0.5536365919997479}
+{"est": "hz_point", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 12332347, "retained": 4177613, "seconds": 0.6966665850004574}
+{"est": "hz_back", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 5587053, "retained": 1513333, "seconds": 0.5102203800006464}
+{"est": "hz_back", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 6387888, "retained": 1913533, "seconds": 0.536995145000219}
+{"est": "hz_back", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 10823289, "retained": 2724987, "seconds": 0.763502009000149}
+{"est": "hz_back", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 7709203, "retained": 2345043, "seconds": 1.16600501099947}
+{"est": "hz_back", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 8512242, "retained": 2748432, "seconds": 1.1805251330006286}
+{"est": "hz_back", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11501983, "retained": 3555190, "seconds": 1.2159612280001966}
+{"est": "hz_back", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 11068326, "retained": 2848046, "seconds": 1.8656292469995606}
+{"est": "hz_back", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 12771878, "retained": 3257592, "seconds": 2.158857397999782}
+{"est": "hz_back", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 21357659, "retained": 4074026, "seconds": 2.0062702329996682}
+{"est": "hz_back", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 15577833, "retained": 4609910, "seconds": 4.8507188890007455}
+{"est": "hz_back", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 17574281, "retained": 5056646, "seconds": 6.369239460999779}
+{"est": "hz_back", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 26228616, "retained": 5857617, "seconds": 5.6026137740000195}
+{"est": "hz_path", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 4386097, "retained": 1617574, "seconds": 0.25068728200039914}
+{"est": "hz_path", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 4845192, "retained": 2021350, "seconds": 0.30530245099998865}
+{"est": "hz_path", "T": 2, "R": 1, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 10149733, "retained": 2825209, "seconds": 0.3702450949995182}
+{"est": "hz_path", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 7662205, "retained": 2585486, "seconds": 0.4569754920003106}
+{"est": "hz_path", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 8065963, "retained": 2989731, "seconds": 0.4612739619997228}
+{"est": "hz_path", "T": 2, "R": 2, "folds": 3, "H": 2, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 13633034, "retained": 3794491, "seconds": 0.5467733280001994}
+{"est": "hz_path", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 8304529, "retained": 3012389, "seconds": 0.6005062479998742}
+{"est": "hz_path", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 8704204, "retained": 3411714, "seconds": 0.6423829630002729}
+{"est": "hz_path", "T": 4, "R": 1, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 11469524, "retained": 4216926, "seconds": 0.7852213599999232}
+{"est": "hz_path", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 2, "n": 5000, "status": "ok", "error": null, "peak": 14655189, "retained": 4948362, "seconds": 1.05900426000062}
+{"est": "hz_path", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 12, "n": 5000, "status": "ok", "error": null, "peak": 15057595, "retained": 5350958, "seconds": 1.0640398649993585}
+{"est": "hz_path", "T": 4, "R": 2, "folds": 3, "H": 4, "P": 32, "n": 5000, "status": "ok", "error": null, "peak": 15861678, "retained": 6154169, "seconds": 1.1792095380005776}

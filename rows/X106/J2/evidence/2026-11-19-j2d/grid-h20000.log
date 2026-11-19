@@ -1,0 +1,248 @@
+est=sdr_surv T=2 R=1 folds=1 H=1 ok 9.4 5.7 0.3 
+est=sdr_surv T=2 R=1 folds=1 H=2 ok 11.5 6.7 0.3 
+est=sdr_surv T=2 R=1 folds=3 H=1 ok 13.8 9.3 0.5 
+est=sdr_surv T=2 R=1 folds=3 H=2 ok 16.2 10.4 0.5 
+est=sdr_surv T=2 R=2 folds=1 H=1 ok 15.9 9.6 0.3 
+est=sdr_surv T=2 R=2 folds=1 H=2 ok 20.5 11.9 0.4 
+est=sdr_surv T=2 R=2 folds=3 H=1 ok 21.5 15.1 0.6 
+est=sdr_surv T=2 R=2 folds=3 H=2 ok 26.8 17.4 0.6 
+est=sdr_surv T=2 R=4 folds=1 H=1 ok 28.9 17.4 0.3 
+est=sdr_surv T=2 R=4 folds=1 H=2 ok 38.4 22.1 0.4 
+est=sdr_surv T=2 R=4 folds=3 H=1 ok 38.3 26.5 0.6 
+est=sdr_surv T=2 R=4 folds=3 H=2 ok 49.3 31.3 0.9 
+est=sdr_surv T=4 R=1 folds=1 H=1 ok 17.9 10.4 0.5 
+est=sdr_surv T=4 R=1 folds=1 H=2 ok 23.7 13.0 0.6 
+est=sdr_surv T=4 R=1 folds=1 H=4 ok 31.2 15.9 0.5 
+est=sdr_surv T=4 R=1 folds=3 H=1 ok 25.8 17.8 1.0 
+est=sdr_surv T=4 R=1 folds=3 H=2 ok 32.6 20.3 1.1 
+est=sdr_surv T=4 R=1 folds=3 H=4 ok 40.9 23.3 1.3 
+est=sdr_surv T=4 R=2 folds=1 H=1 ok 30.7 17.7 0.6 
+est=sdr_surv T=4 R=2 folds=1 H=2 ok 43.3 23.1 0.7 
+est=sdr_surv T=4 R=2 folds=1 H=4 ok 58.2 29.2 0.8 
+est=sdr_surv T=4 R=2 folds=3 H=1 ok 41.3 28.8 1.1 
+est=sdr_surv T=4 R=2 folds=3 H=2 ok 57.3 34.1 1.3 
+est=sdr_surv T=4 R=2 folds=3 H=4 ok 74.4 40.2 1.4 
+est=sdr_surv T=4 R=4 folds=1 H=1 ok 56.4 32.4 0.7 
+est=sdr_surv T=4 R=4 folds=1 H=2 ok 82.4 43.3 0.9 
+est=sdr_surv T=4 R=4 folds=1 H=4 ok 112.3 55.8 1.1 
+est=sdr_surv T=4 R=4 folds=3 H=1 ok 75.3 50.8 1.4 
+est=sdr_surv T=4 R=4 folds=3 H=2 ok 107.1 61.6 1.6 
+est=sdr_surv T=4 R=4 folds=3 H=4 ok 141.4 74.2 2.3 
+est=sdr_surv T=8 R=1 folds=1 H=1 ok 35.0 19.9 1.1 
+est=sdr_surv T=8 R=1 folds=1 H=4 ok 72.7 34.6 1.3 
+est=sdr_surv T=8 R=1 folds=1 H=8 ok 98.1 43.4 1.4 
+est=sdr_surv T=8 R=1 folds=3 H=1 ok 49.8 34.6 2.3 
+est=sdr_surv T=8 R=1 folds=3 H=4 ok 95.3 49.2 2.8 
+est=sdr_surv T=8 R=1 folds=3 H=8 ok 124.7 58.1 2.6 
+est=sdr_surv T=8 R=2 folds=1 H=1 ok 60.4 34.1 1.2 
+est=sdr_surv T=8 R=2 folds=1 H=4 ok 138.0 63.9 1.7 
+est=sdr_surv T=8 R=2 folds=1 H=8 ok 188.8 82.2 2.0 
+est=sdr_surv T=8 R=2 folds=3 H=1 refused 59.5 0.0 2.1 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=2 folds=3 H=4 refused 111.1 0.0 2.3 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=2 folds=3 H=8 refused 145.4 0.0 2.6 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=1 H=1 refused 59.3 0.0 1.2 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=1 H=4 refused 136.6 0.0 1.5 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=1 H=8 refused 187.9 0.0 2.2 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=3 H=1 refused 84.9 0.0 2.4 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=3 H=4 refused 136.6 0.0 2.6 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=sdr_surv T=8 R=4 folds=3 H=8 refused 170.8 0.0 3.1 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=ipsi_surv T=2 R=1 folds=1 H=1 ok 13.5 7.0 0.3 
+est=ipsi_surv T=2 R=1 folds=1 H=2 ok 15.1 8.7 0.3 
+est=ipsi_surv T=2 R=1 folds=3 H=1 ok 17.7 10.7 0.6 
+est=ipsi_surv T=2 R=1 folds=3 H=2 ok 20.2 12.4 0.6 
+est=ipsi_surv T=2 R=2 folds=1 H=1 ok 18.2 12.3 0.3 
+est=ipsi_surv T=2 R=2 folds=1 H=2 ok 24.3 15.8 0.4 
+est=ipsi_surv T=2 R=2 folds=3 H=1 ok 25.3 17.8 0.7 
+est=ipsi_surv T=2 R=2 folds=3 H=2 ok 30.4 21.3 0.8 
+est=ipsi_surv T=2 R=4 folds=1 H=1 ok 33.7 22.9 0.4 
+est=ipsi_surv T=2 R=4 folds=1 H=2 ok 45.9 30.0 0.5 
+est=ipsi_surv T=2 R=4 folds=3 H=1 ok 43.2 32.0 0.9 
+est=ipsi_surv T=2 R=4 folds=3 H=2 ok 55.4 39.2 1.1 
+est=ipsi_surv T=4 R=1 folds=1 H=1 ok 21.6 13.0 0.6 
+est=ipsi_surv T=4 R=1 folds=1 H=2 ok 26.9 16.8 0.6 
+est=ipsi_surv T=4 R=1 folds=1 H=4 ok 36.2 21.7 0.7 
+est=ipsi_surv T=4 R=1 folds=3 H=1 ok 30.7 20.3 0.9 
+est=ipsi_surv T=4 R=1 folds=3 H=2 ok 37.3 24.2 1.1 
+est=ipsi_surv T=4 R=1 folds=3 H=4 ok 45.2 29.1 1.4 
+est=ipsi_surv T=4 R=2 folds=1 H=1 ok 34.2 22.9 0.7 
+est=ipsi_surv T=4 R=2 folds=1 H=2 ok 49.5 30.7 0.9 
+est=ipsi_surv T=4 R=2 folds=1 H=4 ok 68.1 40.8 1.0 
+est=ipsi_surv T=4 R=2 folds=3 H=1 ok 45.6 33.9 1.3 
+est=ipsi_surv T=4 R=2 folds=3 H=2 ok 60.9 41.7 1.6 
+est=ipsi_surv T=4 R=2 folds=3 H=4 ok 79.5 51.8 2.0 
+est=ipsi_surv T=4 R=4 folds=1 H=1 ok 64.2 42.8 0.8 
+est=ipsi_surv T=4 R=4 folds=1 H=2 ok 94.7 58.5 1.2 
+est=ipsi_surv T=4 R=4 folds=1 H=4 ok 132.0 79.0 1.6 
+est=ipsi_surv T=4 R=4 folds=3 H=1 ok 82.8 61.1 1.8 
+est=ipsi_surv T=4 R=4 folds=3 H=2 ok 113.4 76.9 2.2 
+est=ipsi_surv T=4 R=4 folds=3 H=4 ok 150.7 97.4 2.9 
+est=ipsi_surv T=8 R=1 folds=1 H=1 ok 36.9 24.9 1.2 
+est=ipsi_surv T=8 R=1 folds=1 H=4 ok 81.4 46.5 1.7 
+est=ipsi_surv T=8 R=1 folds=1 H=8 ok 112.8 62.3 1.8 
+est=ipsi_surv T=8 R=1 folds=3 H=1 ok 56.2 39.6 2.4 
+est=ipsi_surv T=8 R=1 folds=3 H=4 ok 96.5 61.1 3.3 
+est=ipsi_surv T=8 R=1 folds=3 H=8 ok 127.9 77.0 3.6 
+est=ipsi_surv T=8 R=2 folds=1 H=1 ok 66.3 44.2 1.5 
+est=ipsi_surv T=8 R=2 folds=1 H=4 ok 155.2 87.7 2.0 
+est=ipsi_surv T=8 R=2 folds=1 H=8 ok 218.1 120.1 2.3 
+est=ipsi_surv T=8 R=2 folds=3 H=1 ok 88.7 66.2 3.0 
+est=ipsi_surv T=8 R=2 folds=3 H=4 ok 177.7 109.7 5.1 
+est=ipsi_surv T=8 R=2 folds=3 H=8 ok 240.7 142.1 5.8 
+est=ipsi_surv T=8 R=4 folds=1 H=1 ok 125.1 82.7 2.0 
+est=ipsi_surv T=8 R=4 folds=1 H=4 ok 302.9 170.2 3.6 
+est=ipsi_surv T=8 R=4 folds=1 H=8 ok 428.7 235.6 4.6 
+est=ipsi_surv T=8 R=4 folds=3 H=1 ok 162.2 119.3 4.1 
+est=ipsi_surv T=8 R=4 folds=3 H=4 ok 340.1 206.9 8.1 
+est=ipsi_surv T=8 R=4 folds=3 H=8 ok 466.0 272.2 10.0 
+est=mtp T=2 R=1 folds=1 H=1 B=5 ok 15.1 9.8 0.4 
+est=mtp T=2 R=1 folds=3 H=1 B=5 ok 13.1 10.1 0.6 
+est=mtp T=2 R=1 folds=1 H=1 B=10 ok 32.4 11.3 0.7 
+est=mtp T=2 R=1 folds=3 H=1 B=10 ok 25.4 11.6 1.1 
+est=mtp T=2 R=1 folds=1 H=1 B=20 ok 89.7 14.3 1.3 
+est=mtp T=2 R=1 folds=3 H=1 B=20 ok 65.5 14.6 2.6 
+est=mtp T=2 R=2 folds=1 H=1 B=5 ok 21.0 17.0 0.4 
+est=mtp T=2 R=2 folds=3 H=1 B=5 ok 20.5 17.6 0.6 
+est=mtp T=2 R=2 folds=1 H=1 B=10 ok 34.4 18.5 0.7 
+est=mtp T=2 R=2 folds=3 H=1 B=10 ok 27.4 19.2 1.2 
+est=mtp T=2 R=2 folds=1 H=1 B=20 ok 91.7 21.6 1.4 
+est=mtp T=2 R=2 folds=3 H=1 B=20 ok 67.5 22.2 2.7 
+est=mtp T=2 R=4 folds=1 H=1 B=5 ok 35.3 31.5 0.7 
+est=mtp T=2 R=4 folds=3 H=1 B=5 ok 35.4 32.8 1.1 
+est=mtp T=2 R=4 folds=1 H=1 B=10 ok 38.4 33.1 1.0 
+est=mtp T=2 R=4 folds=3 H=1 B=10 ok 36.9 34.3 1.3 
+est=mtp T=2 R=4 folds=1 H=1 B=20 ok 95.7 36.1 1.6 
+est=mtp T=2 R=4 folds=3 H=1 B=20 ok 71.5 37.3 3.0 
+est=mtp T=4 R=1 folds=1 H=1 B=5 ok 24.5 18.7 0.8 
+est=mtp T=4 R=1 folds=3 H=1 B=5 ok 22.9 19.3 1.0 
+est=mtp T=4 R=1 folds=1 H=1 B=10 ok 46.5 21.8 1.3 
+est=mtp T=4 R=1 folds=3 H=1 B=10 ok 37.1 22.4 2.5 
+est=mtp T=4 R=1 folds=1 H=1 B=20 ok 113.0 27.9 2.7 
+est=mtp T=4 R=1 folds=3 H=1 B=20 ok 84.4 28.5 5.1 
+est=mtp T=4 R=2 folds=1 H=1 B=5 ok 38.5 32.8 1.0 
+est=mtp T=4 R=2 folds=3 H=1 B=5 ok 37.6 34.0 1.5 
+est=mtp T=4 R=2 folds=1 H=1 B=10 ok 50.9 35.8 1.3 
+est=mtp T=4 R=2 folds=3 H=1 B=10 ok 41.5 37.1 2.3 
+est=mtp T=4 R=2 folds=1 H=1 B=20 ok 117.4 42.0 2.9 
+est=mtp T=4 R=2 folds=3 H=1 B=20 ok 88.9 43.2 5.5 
+est=mtp T=4 R=4 folds=1 H=1 B=5 ok 66.6 60.9 1.4 
+est=mtp T=4 R=4 folds=3 H=1 B=5 ok 66.9 63.4 2.0 
+est=mtp T=4 R=4 folds=1 H=1 B=10 ok 69.7 64.0 2.0 
+est=mtp T=4 R=4 folds=3 H=1 B=10 ok 70.0 66.4 2.8 
+est=mtp T=4 R=4 folds=1 H=1 B=20 ok 126.3 70.1 3.3 
+est=mtp T=4 R=4 folds=3 H=1 B=20 ok 97.7 72.5 5.4 
+est=mtp T=8 R=1 folds=1 H=1 B=5 ok 45.5 36.7 1.6 
+est=mtp T=8 R=1 folds=3 H=1 B=5 ok 42.6 37.9 2.7 
+est=mtp T=8 R=1 folds=1 H=1 B=10 ok 74.6 42.8 3.1 
+est=mtp T=8 R=1 folds=3 H=1 B=10 ok 60.5 44.0 5.4 
+est=mtp T=8 R=1 folds=1 H=1 B=20 ok 159.6 55.0 6.4 
+est=mtp T=8 R=1 folds=3 H=1 B=20 ok 122.3 56.2 11.9 
+est=mtp T=8 R=2 folds=1 H=1 B=5 ok 73.4 64.3 2.0 
+est=mtp T=8 R=2 folds=3 H=1 B=5 ok 71.7 66.8 2.9 
+est=mtp T=8 R=2 folds=1 H=1 B=10 ok 84.0 70.5 3.1 
+est=mtp T=8 R=2 folds=3 H=1 B=10 ok 77.8 72.9 5.8 
+est=mtp T=8 R=2 folds=1 H=1 B=20 ok 168.9 82.7 7.4 
+est=mtp T=8 R=2 folds=3 H=1 B=20 ok 131.7 85.1 12.3 
+est=mtp T=8 R=4 folds=1 H=1 B=5 ok 129.2 119.7 3.0 
+est=mtp T=8 R=4 folds=3 H=1 B=5 ok 129.9 124.6 4.3 
+est=mtp T=8 R=4 folds=1 H=1 B=10 ok 135.3 125.8 4.2 
+est=mtp T=8 R=4 folds=3 H=1 B=10 ok 136.0 130.7 7.4 
+est=mtp T=8 R=4 folds=1 H=1 B=20 ok 187.5 138.0 8.2 
+est=mtp T=8 R=4 folds=3 H=1 B=20 ok 150.3 142.9 13.5 
+est=sdr_mtp T=2 R=1 folds=1 H=1 B=5 ok 15.1 9.1 0.4 
+est=sdr_mtp T=2 R=1 folds=3 H=1 B=5 ok 22.6 16.5 0.8 
+est=sdr_mtp T=2 R=1 folds=1 H=1 B=10 ok 32.4 10.7 0.5 
+est=sdr_mtp T=2 R=1 folds=3 H=1 B=10 ok 36.9 22.6 1.9 
+est=sdr_mtp T=2 R=1 folds=1 H=1 B=20 ok 89.7 13.7 1.4 
+est=sdr_mtp T=2 R=1 folds=3 H=1 B=20 ok 85.2 34.8 5.5 
+est=sdr_mtp T=2 R=2 folds=1 H=1 B=5 ok 21.5 15.8 0.5 
+est=sdr_mtp T=2 R=2 folds=3 H=1 B=5 ok 33.4 25.9 1.0 
+est=sdr_mtp T=2 R=2 folds=1 H=1 B=10 ok 34.4 17.3 0.7 
+est=sdr_mtp T=2 R=2 folds=3 H=1 B=10 ok 42.0 32.0 2.0 
+est=sdr_mtp T=2 R=2 folds=1 H=1 B=20 ok 91.7 20.4 1.4 
+est=sdr_mtp T=2 R=2 folds=3 H=1 B=20 ok 90.2 44.2 5.2 
+est=sdr_mtp T=2 R=4 folds=1 H=1 B=5 ok 39.8 29.1 0.6 
+est=sdr_mtp T=2 R=4 folds=3 H=1 B=5 ok 56.4 44.7 1.3 
+est=sdr_mtp T=2 R=4 folds=1 H=1 B=10 ok 41.3 30.6 0.9 
+est=sdr_mtp T=2 R=4 folds=3 H=1 B=10 ok 62.6 50.8 2.4 
+est=sdr_mtp T=2 R=4 folds=1 H=1 B=20 ok 95.7 33.7 1.6 
+est=sdr_mtp T=2 R=4 folds=3 H=1 B=20 ok 100.3 63.0 5.8 
+est=sdr_mtp T=4 R=1 folds=1 H=1 B=5 ok 26.0 17.5 0.8 
+est=sdr_mtp T=4 R=1 folds=3 H=1 B=5 ok 42.0 32.2 2.0 
+est=sdr_mtp T=4 R=1 folds=1 H=1 B=10 ok 46.5 20.6 1.2 
+est=sdr_mtp T=4 R=1 folds=3 H=1 B=10 ok 60.8 44.4 4.2 
+est=sdr_mtp T=4 R=1 folds=1 H=1 B=20 ok 113.0 26.7 2.5 
+est=sdr_mtp T=4 R=1 folds=3 H=1 B=20 ok 125.5 68.8 10.4 
+est=sdr_mtp T=4 R=2 folds=1 H=1 B=5 ok 41.8 30.3 1.0 
+est=sdr_mtp T=4 R=2 folds=3 H=1 B=5 ok 63.4 50.5 2.0 
+est=sdr_mtp T=4 R=2 folds=1 H=1 B=10 ok 50.9 33.4 1.6 
+est=sdr_mtp T=4 R=2 folds=3 H=1 B=10 ok 75.6 62.7 4.2 
+est=sdr_mtp T=4 R=2 folds=1 H=1 B=20 ok 117.4 39.5 3.1 
+est=sdr_mtp T=4 R=2 folds=3 H=1 B=20 ok 136.0 87.1 11.1 
+est=sdr_mtp T=4 R=4 folds=1 H=1 B=5 ok 77.5 56.0 1.5 
+est=sdr_mtp T=4 R=4 folds=3 H=1 B=5 ok 111.1 87.2 2.9 
+est=sdr_mtp T=4 R=4 folds=1 H=1 B=10 ok 80.6 59.1 1.9 
+est=sdr_mtp T=4 R=4 folds=3 H=1 B=10 ok 123.3 99.4 5.4 
+est=sdr_mtp T=4 R=4 folds=1 H=1 B=20 ok 126.3 65.2 3.4 
+est=sdr_mtp T=4 R=4 folds=3 H=1 B=20 ok 157.1 123.8 11.3 
+est=sdr_mtp T=8 R=1 folds=1 H=1 B=5 ok 48.3 34.2 1.5 
+est=sdr_mtp T=8 R=1 folds=3 H=1 B=5 ok 80.8 63.6 3.4 
+est=sdr_mtp T=8 R=1 folds=1 H=1 B=10 ok 74.6 40.3 2.9 
+est=sdr_mtp T=8 R=1 folds=3 H=1 B=10 ok 108.7 88.0 9.0 
+est=sdr_mtp T=8 R=1 folds=1 H=1 B=20 ok 159.6 52.6 6.8 
+est=sdr_mtp T=8 R=1 folds=3 H=1 B=20 ok 206.2 136.8 23.1 
+est=sdr_mtp T=8 R=2 folds=1 H=1 B=5 ok 82.4 59.4 2.1 
+est=sdr_mtp T=8 R=2 folds=3 H=1 B=5 ok 125.4 99.8 4.5 
+est=sdr_mtp T=8 R=2 folds=1 H=1 B=10 ok 88.5 65.5 3.4 
+est=sdr_mtp T=8 R=2 folds=3 H=1 B=10 ok 149.8 124.2 9.6 
+est=sdr_mtp T=8 R=2 folds=1 H=1 B=20 ok 168.9 77.8 6.7 
+est=sdr_mtp T=8 R=2 folds=3 H=1 B=20 ok 227.7 173.0 23.6 
+est=sdr_mtp T=8 R=4 folds=1 H=1 B=5 ok 153.1 109.8 2.9 
+est=sdr_mtp T=8 R=4 folds=3 H=1 B=5 ok 220.3 172.2 6.2 
+est=sdr_mtp T=8 R=4 folds=1 H=1 B=10 ok 159.2 116.0 3.9 
+est=sdr_mtp T=8 R=4 folds=3 H=1 B=10 ok 244.7 196.6 11.1 
+est=sdr_mtp T=8 R=4 folds=1 H=1 B=20 ok 187.5 128.2 7.8 
+est=sdr_mtp T=8 R=4 folds=3 H=1 B=20 ok 293.6 245.4 24.4 
+est=msm T=2 R=2 folds=1 H=1 surv=False ok 13.8 10.0 0.4 
+est=msm T=2 R=2 folds=1 H=1 surv=True ok 14.3 10.2 0.3 
+est=msm T=2 R=2 folds=1 H=2 surv=True ok 20.1 12.6 0.4 
+est=msm T=2 R=2 folds=3 H=1 surv=False ok 14.4 10.6 0.5 
+est=msm T=2 R=2 folds=3 H=1 surv=True ok 14.9 10.8 0.5 
+est=msm T=2 R=2 folds=3 H=2 surv=True ok 21.0 13.6 0.5 
+est=msm T=2 R=4 folds=1 H=1 surv=False ok 25.5 17.9 0.3 
+est=msm T=2 R=4 folds=1 H=1 surv=True ok 26.2 18.1 0.3 
+est=msm T=2 R=4 folds=1 H=2 surv=True ok 37.9 23.0 0.4 
+est=msm T=2 R=4 folds=3 H=1 surv=False ok 26.7 19.2 0.6 
+est=msm T=2 R=4 folds=3 H=1 surv=True ok 27.5 19.3 0.5 
+est=msm T=2 R=4 folds=3 H=2 surv=True ok 39.8 24.8 0.6 
+est=msm T=4 R=2 folds=1 H=1 surv=False ok 21.7 17.7 0.7 
+est=msm T=4 R=2 folds=1 H=1 surv=True ok 22.2 17.9 0.6 
+est=msm T=4 R=2 folds=1 H=2 surv=True ok 30.1 22.4 0.7 
+est=msm T=4 R=2 folds=1 H=4 surv=True ok 42.9 28.4 0.6 
+est=msm T=4 R=2 folds=3 H=1 surv=False ok 23.0 18.9 0.9 
+est=msm T=4 R=2 folds=3 H=1 surv=True ok 23.5 19.1 0.9 
+est=msm T=4 R=2 folds=3 H=2 surv=True ok 32.3 24.6 1.1 
+est=msm T=4 R=2 folds=3 H=4 surv=True ok 46.0 31.4 1.1 
+est=msm T=4 R=4 folds=1 H=1 surv=False ok 40.0 32.0 0.7 
+est=msm T=4 R=4 folds=1 H=1 surv=True ok 40.8 32.2 0.6 
+est=msm T=4 R=4 folds=1 H=2 surv=True ok 56.6 41.1 0.9 
+est=msm T=4 R=4 folds=1 H=4 surv=True ok 82.0 53.0 0.9 
+est=msm T=4 R=4 folds=3 H=1 surv=False ok 42.5 34.5 1.0 
+est=msm T=4 R=4 folds=3 H=1 surv=True ok 43.2 34.6 0.9 
+est=msm T=4 R=4 folds=3 H=2 surv=True ok 60.9 45.4 1.4 
+est=msm T=4 R=4 folds=3 H=4 surv=True ok 88.2 59.1 1.7 
+est=msm T=8 R=2 folds=1 H=1 surv=False ok 37.4 32.9 1.2 
+est=msm T=8 R=2 folds=1 H=1 surv=True ok 37.9 33.1 1.1 
+est=msm T=8 R=2 folds=1 H=4 surv=True ok 70.2 55.2 1.5 
+est=msm T=8 R=2 folds=1 H=8 surv=True ok 99.7 71.1 1.9 
+est=msm T=8 R=2 folds=3 H=1 surv=False ok 39.8 35.3 1.9 
+est=msm T=8 R=2 folds=3 H=1 surv=True refused 28.5 0.0 1.4 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=2 folds=3 H=4 surv=True refused 34.5 0.0 1.9 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=2 folds=3 H=8 surv=True refused 40.2 0.0 1.9 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=1 H=1 surv=False ok 68.7 59.7 1.5 
+est=msm T=8 R=4 folds=1 H=1 surv=True refused 45.1 0.0 1.1 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=1 H=4 surv=True refused 52.4 0.0 1.0 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=1 H=8 surv=True refused 67.2 0.0 1.1 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=3 H=1 surv=False ok 73.6 64.6 2.1 
+est=msm T=8 R=4 folds=3 H=1 surv=True refused 44.7 0.0 1.4 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=3 H=4 surv=True refused 57.5 0.0 2.1 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
+est=msm T=8 R=4 folds=3 H=8 surv=True refused 69.0 0.0 2.3 DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause
