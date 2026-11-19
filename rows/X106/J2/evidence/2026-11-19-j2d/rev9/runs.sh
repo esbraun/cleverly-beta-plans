@@ -68,3 +68,10 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # paths F 3 and LTMLE survival F 3 at 20k.  The 5k and F 7 rows are checks: w and m are re-derived from the
 # rev 11 rows only, and the new rows must read at least 1 against the adjusted cold footprint.
 # J2D_COLD=b $P coldworkers.py coldworkers-b.jsonl
+# Rev 11c (declared before these runs, after the registered-cell probe found longitudinal_mtp and
+# longitudinal_sdr at B 320, n 2,000 predicted 2.2 GiB against 1.6 GiB traced; Eric chose a bins
+# calibration): checked high-bin cells, cold workers at high B, and RSS at B 320.  Constants unchanged.
+# $P grid.py 2000 bins.jsonl bins; $P grid.py 5000 bins.jsonl bins
+# J2D_COLD=c $P coldworkers.py coldworkers-c.jsonl
+# J2D_RSS=rev11c $P rss.py 2000 rss11c.jsonl 1
+# then extbox.py (rev 11c: lower bounds, excluded cells inside a box drop it) > extbox.out

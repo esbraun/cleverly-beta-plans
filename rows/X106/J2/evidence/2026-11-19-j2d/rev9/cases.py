@@ -156,7 +156,7 @@ def build(case, n):
     else:
         outcome = [f"Y{t}" for t in nodes] if survival else "Y"
     cols = dict(outcome=outcome, treatment=[f"A{t}" for t in nodes],
-                baseline=["W1", "W2"] + [f"X{k + 1}" for k in range(case["P"] - 2)],
+                baseline=["W1", "W2"][:min(case["P"], 2)] + [f"X{k + 1}" for k in range(case["P"] - 2)],  # P 1: W1 only (rev 11c)
                 time_varying=[[] for _ in nodes] if est in ("hz_path", "hz_policy") else tv)
     if case["censor"]:
         cols["censoring"] = [f"C{t}" for t in nodes]

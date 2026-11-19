@@ -107,6 +107,12 @@ def cases_of(family):
         # rev 11 (design review of rev 10, finding 1): hazard paths with four regimens and two causes, fitted.
         for T, F in itertools.product((4, 8, 12), (1, 3)):
             c.append(dict(est="hz_path", T=T, R=4, folds=F, H=T, J=2))
+    elif family == "bins":
+        # rev 11c: density bins above the fitted 93 (registered studies use 320 at n 2,000), checked.
+        for est, T, R, F, B in itertools.product(("mtp", "sdr_mtp"), (2, 4), (1, 4), (1, 5), (40, 80, 160, 320)):
+            c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B))
+            if T == 2 and R == 4:
+                c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B, P=1))
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so
@@ -172,6 +178,9 @@ with open(out, "a") as fh:
                     quiet(build(small, 1000)[1])
                 except Exception:
                     pass
+            if fam == "bins" and 8 * 1.03 * n * c["B"] ** 2 > 10 * 2**30:
+                # rev 11c: skip a cell whose leading term (8 n BB B^2 bytes, BB 1.03) alone passes 10 GiB
+                continue
             try:
                 engine, call = build(c, n)
             except Exception as e:

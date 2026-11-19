@@ -2032,3 +2032,61 @@ jointly. Any other pair is covered only through the box rule.
   call is over-counted by about `j · (WORKER + HELPER / j)`, about j × 300 MiB, because warm
   workers are already outside `available_memory()`. Under mode G this errs toward a needless
   refusal near the budget. `max_memory_bytes=` is the override.
+
+## Rev 11c: density bins above the fitted range (2026-11-19)
+
+The registered-cell probe (`evidence/2026-11-20-j2d-accept/cells.jsonl`) found two studies above the
+local per-worker share of 1.5 GiB: `longitudinal_mtp` and `longitudinal_sdr`. Their continuous fits
+use 320 density bins at n 2,000, width 4, T 2, plans 4. The guard predicts 2.2 GiB for them, and a
+traced check (`bins.out`) measured 1.6 GiB on the candidate, so the ratio is 1.37 to 1.38. These
+cells lie outside the calibrated range on three fields: bins (fitted 5 to 93), n (fitted from
+5,000) and width (fitted from 5). Eric chose to hold J2d for a bins calibration. The constants do
+not change. The calibration checks the prediction at high bin counts and widens the in-range
+predicate where the checks hold. It does not lower the 2.2 GiB prediction.
+
+### Cells (checked, not fitted)
+
+- **`bins` grid** (`grid.py` family `bins`, n 2,000 and 5,000): `mtp` and `sdr_mtp` at T 2 and 4,
+  R 1 and 4, F 1 and 5, and B 40, 80, 160 and 320. At T 2, R 4 the grid adds P 1 (one baseline
+  column), so width 4 is checked. That is 80 cells per n. A cell whose prediction is above 10 GiB
+  at n 5,000 is skipped, because the container has 15 GiB.
+- **Cold workers** (`coldworkers.py`, `J2D_COLD=c`): `mtp` and `sdr_mtp` at n 2,000, T 2, R 4,
+  F 5 and B 160 and 320, at j 1, 2 and 4. Each row must read at least 1 against the adjusted cold
+  footprint under rev 11b's flat (w, m) for the two continuous families. These rows are checks:
+  they do not move w or m.
+- **RSS** (`rss.py`, `J2D_RSS=rev11c`): `mtp` and `sdr_mtp` at T 2, R 4, F 1, B 320 and n 2,000,
+  at threads 1. As in rev 10, the RSS rise over the traced peak must stay at most 1.32.
+
+### The predicate
+
+An extension box gains lower bounds. Each box is the hull of its group's checked cells, from the
+smaller of the fitted minimum and the checked minimum up to the checked maximum, on every field.
+Rev 11b took each box's lower bound from the fitted minimum, so no box could reach below a fitted
+range. In the generated module, `EXTENSIONS` holds `(fields, low, top)`.
+
+A checked cell below 1.32 times its traced peak is excluded, as in rev 11b. New in rev 11c: a box
+stands only if no excluded cell of its family lies inside it. Before this revision, `extbox.py`
+built each box from the remaining cells only. Rev 11c re-runs `extbox.py`. Every rev 11b box must
+come out unchanged except for its lower bounds, and the packet records the difference.
+
+The decision rule for the new cells is the rev 11b rule. A cell enters a box only if its
+prediction is at least 1.32 times its traced peak. The k bound (at most 3.5 times at one worker) is
+reported for every checked cell. A cell above 3.5 times is listed, and it keeps its group out of
+range.
+
+### Implementation
+
+- `generate.py` reads `extbox.out` with the lower bounds. `outside_range` tests `low <= value <=
+  top` per box.
+- Witnesses:
+  - The registered shape (`mtp`, n 2,000, T 2, plans 4, width 4, B 320) is in range.
+  - One field past the box edge (B 321, or n 1,999) is out.
+  - A mutation that drops the lower bounds (rev 11b semantics) fails the in-range witness.
+- The technical reference's range table gains the bins box.
+
+### After the runs
+
+The registered-cell probe re-runs `longitudinal_mtp` and `longitudinal_sdr` with the hook. The
+packet lists every study's largest prediction against both shares, as before. The two studies stay
+above the local share (2.2 GiB against 1.5 GiB), so the packet puts the local `--jobs` question
+back to Eric with the evidence.
