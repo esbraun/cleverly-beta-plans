@@ -1302,3 +1302,7 @@ laps per run is the only change; the fit and arms are the same), pilot 5 pairs s
 the same rule (at least 7, REVISE above 30), acceptance seed 211, ratio upper95 ≤ 1.05. If P1c is
 REVISE too, J2g makes no time claim for path fits and the reviewer and the X106 lead decide
 whether the memory change merges without one (P2 covers the eight-node hazard fit's time).
+
+Rev 9b/9c results so far: **P3b passes** at its 18 pairs (ratio geomean 1.036, upper95 1.080 ≤ 1.10;
+difference mean +0.007 s, upper95 +0.015 s ≤ 0.05 s; every pair isolated and bitwise). P1c pilot:
+geomean 0.974, upper95 1.012, sd_log 0.030, `pairs_needed` **9** (acceptance seed 211).
