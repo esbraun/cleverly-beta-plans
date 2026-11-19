@@ -1,0 +1,6 @@
+calibration_density_G 1200 cov old 0.9483333333333334 new 0.9483333333333334 flips 0 low ratio [1.00077 1.00114 1.03327] high ratio [1.00083 1.00314 1.01131]
+calibration_density_T 800 cov old 0.94375 new 0.94375 flips 0 low ratio [1.00084 1.00112 1.00667] high ratio [1.001   1.00401 1.01049]
+calibration_density_C 1200 cov old 0.9591666666666666 new 0.9633333333333334 flips 5 low ratio [1.00084 1.08033 1.2178 ] high ratio [1.00103 1.01776 1.05579]
+calibration_dr_G 400 cov old 0.9425 new 0.945 flips 1 low ratio [1.00159 1.00744 1.0574 ] high ratio [1.00048 1.00096 1.01365]
+calibration_dr_T 800 cov old 0.9475 new 0.9475 flips 0 low ratio [1.00039 1.00264 1.0135 ] high ratio [1.00038 1.00057 1.0017 ]
+calibration_dr_T 800 cov old 0.9475 new 0.9475 flips 0 low ratio [1.00039 1.00264 1.0135 ] high ratio [1.00038 1.00057 1.0017 ]
