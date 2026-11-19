@@ -123,3 +123,11 @@ adopted here.
    read-only array); the field comment now says "unshared copies" (head `4390ed4`, a comment,
    test and roadmap change after `61211aa`; the roadmap now states the 243 to 158 MiB figure).
    Rev 5 change 8's "writable" is wrong in the same way.
+
+## Post-merge check
+
+#722 merged as `2e52eb6` (main) on green CI, after one rerun of a 3.11 shard that lost its
+runner at 49 minutes with no log. `postmerge.jsonl` (`postmerge.sh`, seeds 117 and 119), main
+against its parent `51e1f9a` at `hazard_t8` 100k: retained traced 243.47 to 158.02 MiB (1.541,
+as before merge), incremental RSS 448.4/451.5/448.7 against 449.5/447.5/447.7 MiB over 3 pairs
+(unchanged), every run bitwise on the normalised digest with isolation passing.
