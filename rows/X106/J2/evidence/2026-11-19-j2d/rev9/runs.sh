@@ -87,3 +87,7 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # $P grid.py 2000 bins-low.jsonl bins_low; $P grid.py 2000 bins-check.jsonl bins_check; $P grid.py 5000 bins-check.jsonl bins_check
 # J2D_RELATIVE=ltmle_continuous,sdr_continuous J2D_MARGIN=1.35 $P fit.py /tmp/c11c.json <rev 11 grids> bins.jsonl bins-5k.jsonl bins-low.jsonl bins-check.jsonl > fit.out
 # $P merge11c.py /tmp/c11c.json; $P extbox.py > extbox.out
+# Rev 11d (declared before these runs, after acceptance-review-j2d.md, REVISE): the density route.
+# $P grid.py 2000 dens.jsonl dens; $P grid.py 5000 dens.jsonl dens; $P grid.py 20000 dens.jsonl dens; $P grid.py 100000 dens.jsonl dens
+# $P grid.py 5000 dens-check.jsonl dens_check
+# J2D_COLD=d $P coldworkers.py coldworkers-d.jsonl; J2D_RSS=rev11d $P rss.py 20000 rss11d.jsonl 1

@@ -2186,3 +2186,81 @@ major, 4 should and 4 minor findings. This amendment was declared before its run
     command.
 - **Finding 9.** The packet reports the default-library gap of 0.94. It names the 8 · n · B²
   density transient as the reason the two studies exceed the local share.
+
+## Rev 11d: the density route (2026-11-19)
+
+The J2d acceptance review (`acceptance-review-j2d.md`) returned REVISE, with 2 major, 2 should
+and 4 minor findings. This revision was declared before its runs.
+
+### Findings 1 and 2 (major)
+
+**The guard counts a binned density that many fits never build.** `fit_counts` reads
+`density_bins` for every continuous fit, but the density step has three routes.
+
+| route | when | what the density step holds | traced peak, n 2,000, T 2, R 4, B 320 |
+| --- | --- | --- | ---: |
+| binned | the default | the pooled hazard design with its `K − 2` indicator columns, about 8 · n · B² bytes | 1,600 MiB |
+| index-only | the treatment learner sets `bin_design = "index"` | the pooled design without the indicator block, linear in B | 43 MiB |
+| classifier | `ratio="classifier"` | no binned density | 3.5 to 3.9 MiB |
+
+The peaks come from `smoke11d.py`. The registered MTP studies use the index-only route (their
+oracle hazards) or the classifier route (the `p4` fits of `mtp_policy_variance`). Rev 11c
+calibrated only the binned route, so the guard over-counts those fits by up to about 45 times.
+One study, `mtp_boundaries`, is refused on the 15 GiB cloud machine. Rev 11c's 1.6 GiB "study"
+figure came from a calibration case, not from the studies' own fits.
+
+**The registered-cell probe missed studies.** `cells.sh` searched only each `regenerate.py`, but
+most studies build their fits in `tests/studies/`.
+
+### Fix
+
+- **Families.** `fit_counts` reads the route:
+  - `ratio == "classifier"` on any continuous node gives `ltmle_continuous_classifier` or
+    `sdr_continuous_classifier`, with bins counted as 0;
+  - otherwise a treatment learner whose `bin_design` is `"index"` gives
+    `ltmle_continuous_index` or `sdr_continuous_index`, with bins counted;
+  - otherwise the rev 11c families.
+
+  Each new family is fitted by the same linear program with the relative objective (rev 11c, second
+  amendment), MARGIN 1.35, and its own fitted bounds. The other nine families do not change.
+- **Grid `dens`** (`grid.py`, `cases.py` `density=`), fitted, for `mtp` and `sdr_mtp`:
+  - index-only, n 2,000 and 5,000: T 2, 4 and 8; R 1 and 4; F 1, 3 and 10; B 20, 80 and 320 (108
+    cells per n);
+  - classifier, n 2,000 and 5,000: the same T, R and F (36 cells per n);
+  - n 20,000: index-only at T 2 and 8, R 1 and 4, F 1 and 10, B 20 and 320 (32 cells), and
+    classifier at the same T, R and F (16 cells);
+  - n 100,000: T 4, R 2, F 3, index-only B 80 and classifier (4 cells).
+
+  The index-only learner is `cases.IndexLogistic`, a logistic regression with
+  `bin_design = "index"`.
+- **Held out, `dens_check`** (checked, each at least 1.32): both routes, both estimators, at
+  n 5,000, T 4, R 2, F 5 and B 160 (index-only) or the default bins (classifier).
+- **Cold workers** (`J2D_COLD=d`): both routes, both estimators, n 20,000, T 4, R 2, F 10,
+  B 80, at j 1, 2 and 4. `coldterm.py` derives the new families' flat (w, m) from these rows,
+  as rev 11 did for the other families. The 5,000-unit rows (F 3) are checks, each at least 1.
+- **RSS** (`J2D_RSS=rev11d`): the index-only route at n 20,000, T 2, R 4, F 1, B 320, at most
+  1.32 against the traced peak.
+- **Floor check.** `extbox.py`'s check covers the new families.
+
+### Registered cells, complete
+
+The probe runs every directory in `tests/canonical/` with the hook. The hook records each guarded
+fit's prediction and then runs the real guard, so a refusal is observed and logged as one. After
+two records of a fit shape, the hook skips that shape's later fits with a recordable `DataError`.
+Each study runs at `--replicates 2`, or at its reference-prefix minimum, with
+`--primary-only --skip-properties --allow-failures`, under a timeout of 20 minutes. The runs use
+an isolated cache: `HOME` and `XDG_CACHE_HOME` point under `/tmp/claude-0/scratch/`, so no stale
+checkpoint is reused. A study that records no guarded fit is listed with its exit code. The packet
+lists every study's largest prediction against both shares. It also lists the traced peaks of the
+studies' own fits that the acceptance reviewer measured (`trace.jsonl`, copied into the evidence).
+
+### Findings 3 to 8
+
+- **3.** The implementation review covers every commit after `ac50f857e`.
+- **4.** The cost check runs at 1,000 calls per family. The plan's S8 is read as the cost probe's
+  8 families, and the packet records that reading.
+- **5 to 8.** The packet is corrected:
+  - each figure says which constants it uses;
+  - the cold-worker ratios come from j 2 and 4;
+  - `bins.out` traces a calibration case on the candidate only;
+  - every checked continuous cell is reported under both objectives.

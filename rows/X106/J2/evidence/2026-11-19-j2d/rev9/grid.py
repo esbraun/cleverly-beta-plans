@@ -124,6 +124,20 @@ def cases_of(family):
                 c += [dict(est=est, T=8, R=1, folds=1, H=1, B=320), dict(est=est, T=2, R=4, folds=10, H=1, B=320)]
             else:
                 c.append(dict(est=est, T=2, R=4, folds=3, H=1, B=20))
+    elif family == "dens":
+        # rev 11d: the index-only and classifier density routes, fitted.
+        T_, R_, F_ = ((2, 8), (1, 4), (1, 10)) if n >= 20000 else ((2, 4, 8), (1, 4), (1, 3, 10))
+        if n >= 100000:
+            T_, R_, F_ = (4,), (2,), (3,)
+        for est, T, R, F in itertools.product(("mtp", "sdr_mtp"), T_, R_, F_):
+            for B in ((80,) if n >= 100000 else (20, 320) if n >= 20000 else (20, 80, 320)):
+                c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=B, density="index"))
+            c.append(dict(est=est, T=T, R=R, folds=F, H=1, B=0, density="classifier"))
+    elif family == "dens_check":
+        # rev 11d: held-out cells, checked.
+        for est in ("mtp", "sdr_mtp"):
+            c += [dict(est=est, T=4, R=2, folds=5, H=1, B=160, density="index"),
+                  dict(est=est, T=4, R=2, folds=5, H=1, B=0, density="classifier")]
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so

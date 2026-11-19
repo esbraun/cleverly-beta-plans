@@ -29,7 +29,11 @@ NAMES = ["c0"] + list(G.TERMS)
 def counts_of(r):
     c = dict(r["counts"]); c["horizons"] = tuple(c["horizons"])
     if r["est"] == "hz_separable":
-        c["family"] = "hazard_separable"  # the J2d guard's family for a fit with separable arms
+        c["family"] = "hazard_separable"
+    if r.get("density") in ("index", "classifier"):  # rev 11d: the density route's family
+        c["family"] = c["family"] + "_" + r["density"]
+        if r["density"] == "classifier":
+            c["bins"] = 0  # the J2d guard's family for a fit with separable arms
     return G.FitCounts(**c)
 
 

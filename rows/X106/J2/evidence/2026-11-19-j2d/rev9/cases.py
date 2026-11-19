@@ -30,13 +30,20 @@ from cleverly.msm import MSM
 from tfix import make
 
 SEED = 20261114
-DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm")
+DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm",
+                density="binned")
 SHIFTS = [0.0, 0.2, -0.2, 0.4]
 SURVIVAL = {"ltmle_surv", "sdr_surv", "ipsi_surv", "hz_back", "hz_path", "hz_policy"}
 
 
 def logistic():
     return LogisticRegression(max_iter=1000)
+
+
+class IndexLogistic(LogisticRegression):
+    """Rev 11d: a logistic hazard that reads only the bin index (``bin_design = "index"``), as the MTP
+    studies' oracle hazards do."""
+    bin_design = "index"
 
 
 def settings(case):
@@ -53,6 +60,10 @@ def settings(case):
             # the refits of cells the unpenalized GLM refused as singular (refit.py)
             kw["outcome_learner"] = LinearRegression()
     kw["simultaneous"] = False
+    if case["density"] == "index":  # rev 11d: the index-only bin design
+        kw["treatment_learner"] = IndexLogistic(max_iter=1000)
+    elif case["density"] == "classifier":  # rev 11d: the classifier density ratio
+        kw["ratio"] = "classifier"
     if hazard:
         kw["survival_model"] = "hazard"
         kw.pop("pseudo_learner", None)

@@ -29,6 +29,10 @@ def counts(r):
     c = dict(r["counts"]); c["horizons"] = tuple(c["horizons"])
     if r["est"] == "hz_separable":
         c["family"] = "hazard_separable"
+    if r.get("density") in ("index", "classifier"):  # rev 11d: the density route's family
+        c["family"] = c["family"] + "_" + r["density"]
+        if r["density"] == "classifier":
+            c["bins"] = 0
     return G.FitCounts(**c)
 
 

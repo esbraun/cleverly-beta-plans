@@ -32,6 +32,11 @@ CASES_B = ([(dict(est=e, T=4, R=2, folds=2, H=h), 5000) for e, h in (("ltmle_eos
            + [(dict(est="hz_path", T=8, R=2, folds=3, H=8), 20000), (dict(est="ltmle_surv", T=4, R=2, folds=3, H=4), 20000)])
 #: rev 11c: high density-bin counts (checks against rev 11b's flat continuous (w, m)).
 CASES_C = [(dict(est=e, T=2, R=4, folds=5, H=1, B=B), 2000) for e in ("mtp", "sdr_mtp") for B in (160, 320)]
+#: rev 11d: the index-only and classifier density routes (20k F 10 derive w, m; 5k F 3 check).
+CASES_D = ([(dict(est=e, T=4, R=2, folds=10, H=1, B=80, density=d), 20000) for e in ("mtp", "sdr_mtp") for d in ("index", "classifier")]
+           + [(dict(est=e, T=4, R=2, folds=3, H=1, B=80, density=d), 5000) for e in ("mtp", "sdr_mtp") for d in ("index", "classifier")])
+if os.environ.get("J2D_COLD") == "d":
+    CASES = CASES_D
 if os.environ.get("J2D_COLD") == "c":
     CASES = CASES_C
 if os.environ.get("J2D_COLD") == "b":
