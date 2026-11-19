@@ -715,3 +715,20 @@ declared 1.09), they stay withdrawn and the progress file says so; no new plan r
 12. Each producer group's tests go in that group's commit. The roadmap edit runs through
     `python -m tests.prose` and `nox -s docs`. The packet records the command of the write search
     over `tests/studies/` and `tests/canonical/`.
+
+### Rev 5 note after the implementation review
+
+[implementation-review-j2e.md](implementation-review-j2e.md) was REVISE on one finding: the
+single-node hazard mutation "r = 0 for every regimen" failed only because it removed the source
+anchor of `test_boundary_node_variance.py`. The single-node test now checks that each static arm
+weights only its own arm's rows, and the control is re-run with an anchor-preserving mutation
+(`q = inputs.q_observed()[[0] * len(plans)]`); `mutate.py` logs the failing tests' names. The
+other findings are adopted: the normaliser self-test covers both arms and all four checks; the
+field comment and the test docstring name the separable and collaborative cases and the loaded
+copies; the save test asserts no sharing after loading; distinct bases are checked with
+`np.shares_memory`; `bitcompare.py` fails a hazard cell with no normalised record.
+
+Rollback (amends finding 12): the tests sit in one file, one test per producer
+(`test_a_single_node_*`, `test_a_multi_node_*`, `test_a_separable_*`, `test_a_backward_*`,
+`test_a_drift_*`, `test_a_collaborative_*`), in the last commit. Reverting one producer commit
+also removes that producer's tests.

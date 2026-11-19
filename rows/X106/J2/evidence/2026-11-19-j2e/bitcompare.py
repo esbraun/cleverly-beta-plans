@@ -10,6 +10,8 @@ for name, c in cand.items():
         print(f"{name:28} missing in base"); continue
     if b["status"] == c["status"] == "ok":
         same = b["digest"] == c["digest"]
+        if name.startswith(("hazard_", "survival_")) and int(c["parts"].get("normalised", "0")) == 0:
+            same = False  # J2e: a hazard cell must normalise at least one record
         diff = [k for k in sorted(set(b["parts"]) | set(c["parts"])) if b["parts"].get(k) != c["parts"].get(k)]
     else:
         same = (b["status"], b.get("error"), b.get("message")) == (c["status"], c.get("error"), c.get("message"))

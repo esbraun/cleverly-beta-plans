@@ -495,24 +495,35 @@ def c_hazard_weights(n):
 
 
 def selftest(n=2000):
-    """The normaliser trips on a nonzero baseline tail and sees a change in a kept column."""
+    """The normaliser trips on a nonzero baseline tail, on a candidate field of the wrong width
+    or writable, and sees a change in the last kept column."""
     data, grid = point_survival(n)
     result = LTMLE(STATIC, **_hazard_kwargs(grid)).fit(data)
-    fit = next(f for f in result.fits.values() if f.horizon < max(grid))
-    width = len(grid)
-    padded = np.zeros((fit.hazard_clever.shape[0], width))
-    padded[:, : fit.horizon] = fit.hazard_clever[:, : fit.horizon]
-    CANDIDATE[0] = False
-    clean = dataclasses.replace(fit, hazard_clever=padded.copy())
+    fit = next(f for f in result.fits.values() if 1 < f.horizon < max(grid))
+    width, t = len(grid), fit.horizon
+    kept = np.array(fit.hazard_clever[:, :t])
+
+    def trips(candidate, value):
+        CANDIDATE[0] = candidate
+        try:
+            sha(dataclasses.replace(fit, hazard_clever=value)); return False
+        except AssertionError:
+            return True
+        finally:
+            CANDIDATE[0] = None
+
+    padded = np.zeros((kept.shape[0], width)); padded[:, :t] = kept
     tail = padded.copy(); tail[0, width - 1] = 1.0
-    try:
-        sha(dataclasses.replace(fit, hazard_clever=tail)); tripped = False
-    except AssertionError:
-        tripped = True
-    kept = padded.copy(); kept[0, 0] += 1.0
-    seen = sha(dataclasses.replace(fit, hazard_clever=kept)) != sha(clean)
+    wide = padded[:, : t + 1].copy(); wide.flags.writeable = False
+    writable = kept.copy()
+    frozen_kept = kept.copy(); frozen_kept.flags.writeable = False
+    changed = padded.copy(); changed[0, t - 1] += 1.0
+    CANDIDATE[0] = False
+    seen = sha(dataclasses.replace(fit, hazard_clever=changed)) != sha(dataclasses.replace(fit, hazard_clever=padded))
     CANDIDATE[0] = None
-    return {"tail_tripped": tripped, "kept_change_seen": seen}
+    return {"base_clean_passes": not trips(False, padded), "base_tail_tripped": trips(False, tail),
+            "cand_clean_passes": not trips(True, frozen_kept), "cand_wide_tripped": trips(True, wide),
+            "cand_writable_tripped": trips(True, writable), "last_kept_change_seen": seen}
 
 
 def _after(result):
