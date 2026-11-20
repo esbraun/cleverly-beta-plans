@@ -1,0 +1,10 @@
+{"pair": 0, "arm": "base", "t_refute": 60.44646322000003, "rss_refute_incr": 304549888, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 0, "arm": "cand", "t_refute": 56.477382858, "rss_refute_incr": 197500928, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 1, "arm": "cand", "t_refute": 54.191389689000005, "rss_refute_incr": 200953856, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 1, "arm": "base", "t_refute": 53.31199595199996, "rss_refute_incr": 304558080, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 2, "arm": "base", "t_refute": 52.51516401099997, "rss_refute_incr": 296148992, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 2, "arm": "cand", "t_refute": 54.228892451000036, "rss_refute_incr": 200949760, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 3, "arm": "base", "t_refute": 53.09510392499999, "rss_refute_incr": 304574464, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 3, "arm": "cand", "t_refute": 54.42792819900001, "rss_refute_incr": 200970240, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 4, "arm": "base", "t_refute": 54.35307986099997, "rss_refute_incr": 304558080, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}
+{"pair": 4, "arm": "cand", "t_refute": 52.19369825399997, "rss_refute_incr": 200863744, "values_sha": "e24cf22883707aa00ba8a93b9c2cc87708fca3256e4811f16e189d298c18f445", "censored": null, "error": null}

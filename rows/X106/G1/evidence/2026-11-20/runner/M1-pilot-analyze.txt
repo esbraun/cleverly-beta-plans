@@ -1,0 +1,4 @@
+pairs 5 values bitwise on every pair: True
+reduction mean 102.6 MB sd 4.41 MB floor 90.0 MB
+count rule n: 8
+lower 95% bound 97.2 MB -> PASS
