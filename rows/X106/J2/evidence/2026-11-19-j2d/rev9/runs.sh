@@ -91,3 +91,7 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # $P grid.py 2000 dens.jsonl dens; $P grid.py 5000 dens.jsonl dens; $P grid.py 20000 dens.jsonl dens; $P grid.py 100000 dens.jsonl dens
 # $P grid.py 5000 dens-check.jsonl dens_check
 # J2D_COLD=d $P coldworkers.py coldworkers-d.jsonl; J2D_RSS=rev11d $P rss.py 20000 rss11d.jsonl 1
+# Rev 11d fit (after the runs): J2D_RELATIVE=<the two rev 11c families and the four new ones> J2D_MARGIN=1.35 $P fit.py /tmp/c11d.json
+#   <rev 11c grids> dens.jsonl dens-5k.jsonl dens-20k.jsonl dens-100k.jsonl dens-check.jsonl > fit.out; only the four new
+#   families' entries are added to constants.json; extbox.py > extbox.out; coldterm.py > coldterm.out (new families' w, m
+#   from coldworkers-d.jsonl 20k rows; the 5k rows check).

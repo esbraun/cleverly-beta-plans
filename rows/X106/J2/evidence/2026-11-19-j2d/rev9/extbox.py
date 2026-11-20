@@ -9,7 +9,7 @@ G.MARGIN = float(os.environ.get("J2D_MARGIN", G.MARGIN))
 HERE = Path(__file__).parent
 G.CONSTANTS.update(json.load(open(HERE / "constants.json")))
 exec(open(HERE / "packet10.py").read().split("grid = {}")[0].split("G.CONSTANTS.update")[0])  # imports only
-FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11", "bins", "bins-5k", "bins-low", "bins-check"]  # rev 11c: bins
+FILES = ["g5", "g20a", "g20b", "g20c", "g100", "refit-5000", "refit-20000", "refit-100000", "sep", "rev10", "rev11", "bins", "bins-5k", "bins-low", "bins-check", "dens", "dens-5k", "dens-20k", "dens-100k", "dens-check"]  # rev 11c: bins; rev 11d: dens
 rows = [json.loads(l) for f in FILES for l in open(HERE / f"{f}.jsonl")]
 rows = [r for r in rows if r["status"] == "ok" and r.get("counts") and not r.get("default")]
 src = open(HERE / "packet10.py").read()

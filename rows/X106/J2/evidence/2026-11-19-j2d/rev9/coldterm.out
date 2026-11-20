@@ -5,8 +5,12 @@ hazard_separable   (F, w, m): [(10, 0.02, 1.09)]
 ipsi               (F, w, m): [(3, 0.81, 1.92), (5, 0.85, 1.47), (10, 1.39, 1.96), (20, 0.94, 2.46)]
 ltmle              (F, w, m): [(10, 0.39, 1.54)]
 ltmle_continuous   (F, w, m): [(10, 0.8, 1.0)]
+ltmle_continuous_classifier (F, w, m): [(10, 0.01, 1.15)]
+ltmle_continuous_index (F, w, m): [(10, 0.49, 1.0)]
 sdr                (F, w, m): [(3, 0.68, 2.1), (5, 0.85, 1.71), (10, 1.52, 2.22), (20, 1.81, 2.67)]
 sdr_continuous     (F, w, m): [(10, 0.68, 1.61)]
+sdr_continuous_classifier (F, w, m): [(10, 0.75, 3.11)]
+sdr_continuous_index (F, w, m): [(10, 0.16, 1.15)]
 
 MARGIN (m draw + min(j, F) (w draw + WORKER) + HELPER) / adjusted cold footprint
 sdr          F 3 boot0 n 20000 j2  1.52
@@ -55,6 +59,14 @@ ltmle_eos    F 3 boot4 n 20000 j2  1.58
 ltmle_eos    F 3 boot4 n 20000 j4  1.58
 sdr          F10 boot4 n 20000 j2  1.54
 sdr          F10 boot4 n 20000 j4  1.57
+mtp          F10 boot0 n 20000 j2  1.53
+mtp          F10 boot0 n 20000 j4  1.47
+mtp          F10 boot0 n 20000 j2  1.40
+mtp          F10 boot0 n 20000 j4  1.39
+sdr_mtp      F10 boot0 n 20000 j2  1.36
+sdr_mtp      F10 boot0 n 20000 j4  1.36
+sdr_mtp      F10 boot0 n 20000 j2  1.39
+sdr_mtp      F10 boot0 n 20000 j4  1.49
 ltmle_eos    F 2 boot0 n  5000 j2  1.50
 ltmle_eos    F 2 boot0 n  5000 j4  1.50
 hz_path      F 2 boot0 n  5000 j2  1.49
@@ -85,4 +97,12 @@ sdr_mtp      F 5 boot0 n  2000 j2  1.77
 sdr_mtp      F 5 boot0 n  2000 j4  1.55
 sdr_mtp      F 5 boot0 n  2000 j2  1.94
 sdr_mtp      F 5 boot0 n  2000 j4  1.56
+mtp          F 3 boot0 n  5000 j2  1.54
+mtp          F 3 boot0 n  5000 j4  1.51
+mtp          F 3 boot0 n  5000 j2  1.46
+mtp          F 3 boot0 n  5000 j4  1.46
+sdr_mtp      F 3 boot0 n  5000 j2  1.39
+sdr_mtp      F 3 boot0 n  5000 j4  1.39
+sdr_mtp      F 3 boot0 n  5000 j2  1.47
+sdr_mtp      F 3 boot0 n  5000 j4  1.50
 lowest: 1.29
