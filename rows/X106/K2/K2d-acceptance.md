@@ -233,5 +233,7 @@ also found a harness bug (every call flagged as a refusal mismatch), fixed befor
 
 ## After merge
 
-Rerun P1 (`lasso_default` 100k, 7 pairs) on main against 4fca3008 and record it here; then the
-progress line, TRACKER, the plans PR, the merge line to the X106 lead, and the G3 decision card.
+cleverly-tmle #737 merged on green CI (29 of 29 checks) at d72c5d46, 2026-11-20 18:41Z. Post-merge
+P1 on main d72c5d46 against 4fca3008 (`evidence/k2d-accept/postmerge.log`, seed 631, 7 pairs):
+1.319 [1.274, 1.366], isolation held, lower bound above 1.20. The survival C-TMLE check asked by
+the X106 lead is above (bitwise equal). Open for Eric: keep or drop `l1_solver="glmstar"` (G3).
