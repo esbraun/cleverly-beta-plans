@@ -1,0 +1,39 @@
+/tmp/claude-0/j2/tprof.py:22: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[never @ t=2] (Kish 61, relative SD 0.126, Edgeworth coverage loss 0.003). The Wald interval may under-cover. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+  T0=T; T=2; eng, f, fk = go(2000); eng.fit(f, **fk); T=T0
+/home/user/cleverly-tmle/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 5.7%; never at t=6: 7.1%; never at t=7: 11.1%; never at t=8: 18.0%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+tmle n=100000 T=8 surv=True wall=9.42s targets=24
+         2558710 function calls (2551396 primitive calls) in 9.406 seconds
+
+   Ordered by: internal time
+   List reduced from 1197 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+   800000    0.945    0.000    1.031    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:4230(_categorical_value_is_present)
+      392    0.389    0.001    0.898    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_type_check_impl.py:368(nan_to_num)
+      259    0.385    0.001    0.386    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+      314    0.381    0.001    0.381    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+       24    0.375    0.016    0.407    0.017 /home/user/cleverly-tmle/src/cleverly/inference/sparse.py:268(influence_row)
+      912    0.369    0.000    0.369    0.000 {method 'sort' of 'numpy.ndarray' objects}
+      216    0.299    0.001    0.336    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:123(score_columns)
+      280    0.255    0.001    0.258    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:293(hstack)
+     7367    0.243    0.000    0.247    0.000 {built-in method numpy.array}
+      720    0.242    0.000    0.372    0.001 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:4582(constant_target)
+     8883    0.232    0.000    0.232    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     3279    0.230    0.000    0.230    0.000 {method 'astype' of 'numpy.ndarray' objects}
+       15    0.216    0.014    1.265    0.084 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:4201(_check_presence)
+       48    0.191    0.004    0.366    0.008 /home/user/cleverly-tmle/src/cleverly/learners/glm.py:161(design)
+      392    0.152    0.000    0.152    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_ufunclike_impl.py:75(isposinf)
+      392    0.126    0.000    0.126    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_ufunclike_impl.py:145(isneginf)
+      304    0.126    0.000    0.126    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:3985(at_risk)
+     1823    0.117    0.000    0.117    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+      240    0.113    0.000    1.875    0.008 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1376(fit_on_rows)
+      314    0.113    0.000    0.124    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:186(weight_intercept_raw)
+   903887    0.113    0.000    0.130    0.000 {built-in method builtins.isinstance}
+       72    0.112    0.002    1.082    0.015 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:547(solve_fluctuation)
+      314    0.109    0.000    0.676    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291(loss_gradient)
+      304    0.103    0.000    0.103    0.000 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:3992(following)
+       72    0.101    0.001    0.120    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:147(score_scale)
+
+
+

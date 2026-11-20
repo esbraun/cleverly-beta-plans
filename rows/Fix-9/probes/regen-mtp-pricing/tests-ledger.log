@@ -1,0 +1,571 @@
+bringing up nodes...
+bringing up nodes...
+
+.F.F.............FF..................................................... [ 27%]
+....................................F..........................s.....s.. [ 54%]
+.........FF......F.FFF.ssFFF..............................ss..s....ssss. [ 81%]
+...s...............s...s.s.......................                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_every_owner_entry_is_still_red ______________________
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+rows = [RedRow(key=RedKey(slug='canonical-stratified-tmle', kind='truth', key='cleverly-stratified-tmle/stratified_binary/ey[...000, coverage difference bound -0.0220 vs -0.0250, calibration excess bound 0.0523 vs 0.0500, resolution 0.0476'), ...]
+
+    def test_every_owner_entry_is_still_red(rows: list[RedRow]) -> None:
+        """The other direction of the ratchet.  A cell that turns green must leave the ledger."""
+        stale = sorted(set(OWNERS) - {row.key for row in rows})
+>       assert stale == [], (
+            f"red_cells.CLAIMS owns these verdicts, but none of them is red: {stale}. Remove them"
+        )
+E       AssertionError: red_cells.CLAIMS owns these verdicts, but none of them is red: [RedKey(slug='mtp-pricing', kind='property', key='interval_calibration/up_learned_density_tau5__correctly_specified'), RedKey(slug='mtp-pricing', kind='truth', key='cleverly-mtp-pricing/pricing_ltmle_tau5/ey_regimen[price_down]'), RedKey(slug='mtp-pricing', kind='truth', key='cleverly-mtp-pricing/pricing_sdr_tau5/ey_regimen[price_down]')]. Remove them
+E       assert [RedKey(slug=...price_down]')] == []
+E         
+E         Left contains 3 more items, first extra item: RedKey(slug='mtp-pricing', kind='property', key='interval_calibration/up_learned_density_tau5__correctly_specified')
+E         Use -v to get more diff
+
+tests/unit/test_red_cell_ledger.py:79: AssertionError
+_______________________ test_the_ledger_has_no_findings ________________________
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+rows = [RedRow(key=RedKey(slug='canonical-stratified-tmle', kind='truth', key='cleverly-stratified-tmle/stratified_binary/ey[...000, coverage difference bound -0.0220 vs -0.0250, calibration excess bound 0.0523 vs 0.0500, resolution 0.0476'), ...]
+
+    def test_the_ledger_has_no_findings(rows: list[RedRow]) -> None:
+>       assert findings(rows, OWNERS, POLICIES, owner_ids(), ACCEPTED_BY_EXCEPTION) == []
+E       assert ["RedKey(slug...t is not red"] == []
+E         
+E         Left contains 3 more items, first extra item: "RedKey(slug='mtp-pricing', kind='property', key='interval_calibration/up_learned_density_tau5__correctly_specified') has an owner but is not red"
+E         Use -v to get more diff
+
+tests/unit/test_red_cell_ledger.py:96: AssertionError
+___ test_the_published_block_is_the_one_the_results_render[red-cell-summary] ___
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+blocks = {'red-cell-summary': ['| owner | red rows | studies |', '| --- | --- | --- |', '| [`F18`](../../roadmap.md#f18-selecto...d longitudinal TMLE on a t reference at few clusters](few-cluster-cross-fitted-longitudinal-tmle.md) | 13 | 0 |', ...]}
+name = 'red-cell-summary'
+
+    @pytest.mark.parametrize("name", BLOCKS)
+    def test_the_published_block_is_the_one_the_results_render(
+        blocks: dict[str, list[str]], name: str
+    ) -> None:
+>       assert published()[name] == [blocks[name]], (
+            f"red-cells.md's {name} block is not what the committed tables render. Run "
+            f"`python -m tests.studies.evidence.red_cells` rather than editing it by hand"
+        )
+E       AssertionError: red-cells.md's red-cell-summary block is not what the committed tables render. Run `python -m tests.studies.evidence.red_cells` rather than editing it by hand
+E       assert [['| owner | ...TMLE |', ...]] == [['| owner | ...TMLE |', ...]]
+E         
+E         At index 0 diff: ['| owner | red rows | studies |', '| --- | --- | --- |', '| [`F18`](../../roadmap.md#f18-selector-path-c-tmle-inference) | 12 | selector-based point-treatment C-TMLE, selector-based multi-arm C-TMLE, C-TMLE candidate sequences |', '| [`F19`](../../roadmap.md#f19-outcome-adaptive-c-tmle-generated-design-inference) | 90 | outcome-adaptive multi-arm C-TMLE, outcome-adaptive per-arm C-TMLE, outcome-adaptive per-arm C-TMLE with strata and missing data (point estimates) |', '| [`F27`](../../roadmap.md#f27-learned-policy-value-outside-the-published-conditions...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/unit/test_red_cell_ledger.py:254: AssertionError
+______ test_the_published_block_is_the_one_the_results_render[red-cells] _______
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+blocks = {'red-cell-summary': ['| owner | red rows | studies |', '| --- | --- | --- |', '| [`F18`](../../roadmap.md#f18-selecto...d longitudinal TMLE on a t reference at few clusters](few-cluster-cross-fitted-longitudinal-tmle.md) | 13 | 0 |', ...]}
+name = 'red-cells'
+
+    @pytest.mark.parametrize("name", BLOCKS)
+    def test_the_published_block_is_the_one_the_results_render(
+        blocks: dict[str, list[str]], name: str
+    ) -> None:
+>       assert published()[name] == [blocks[name]], (
+            f"red-cells.md's {name} block is not what the committed tables render. Run "
+            f"`python -m tests.studies.evidence.red_cells` rather than editing it by hand"
+        )
+E       AssertionError: red-cells.md's red-cells block is not what the committed tables render. Run `python -m tests.studies.evidence.red_cells` rather than editing it by hand
+E       assert [['| study | ...ers) |', ...]] == [['| study | ...ers) |', ...]]
+E         
+E         At index 0 diff: ['| study | kind | row | role | fails by | measured | owner |', '| --- | --- | --- | --- | --- | --- | --- |', '| [ordinary point-treatment TMLE with baseline strata](stratified-point-treatment-tmle.md) | truth | `cleverly-stratified-tmle/stratified_binary/ey[1][V=2]` | cleverly-stratified-tmle | its truth gate | bias -0.0027 to 0.000813, coverage 0.9170, SE ratio 0.9850 | [`F3-normal-reference`](../../roadmap.md#red-cell-owners) |', '| [ordinary point-treatment TMLE with baseline strata](stratified-point-treatment-tmle.md) | truth | `tmle3-stratified/s...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/unit/test_red_cell_ledger.py:254: AssertionError
+________ TestCommittedDecisions.test_the_committed_table_has_no_problem ________
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_support_dispositions.TestCommittedDecisions object at 0x7fcb46ad8410>
+keys = {RedKey(slug='adaptive-iptw', kind='property', key='bias/ate__flexible'), RedKey(slug='adaptive-iptw', kind='property'...dKey(slug='adaptive-iptw', kind='property', key='interval_calibration/ey0__known_clustered__correctly_specified'), ...}
+
+    def test_the_committed_table_has_no_problem(self, keys: set[RedKey]) -> None:
+>       assert problems(sd.DISPOSITIONS, sd.DECISIONS, keys) == []
+E       assert ["RedKey(slug...tive red row"] == []
+E         
+E         Left contains 3 more items, first extra item: "RedKey(slug='mtp-pricing', kind='truth', key='cleverly-mtp-pricing/pricing_sdr_tau5/ey_regimen[price_down]') is no positive red row"
+E         Use -v to get more diff
+
+tests/unit/test_support_dispositions.py:379: AssertionError
+_ TestTheMethodEvidenceGrid.test_every_count_is_derived_from_the_committed_results[mtp-pricing-accuracy vs known truth] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestTheMethodEvidenceGrid object at 0x7fcb3a6bec60>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+column = 'accuracy vs known truth'
+
+    @pytest.mark.parametrize("column", sorted(COUNTED))
+    def test_every_count_is_derived_from_the_committed_results(
+        self, study: StudyRecord, column: str
+    ) -> None:
+        """The 34/34 that counted a different study is why this is not read by eye."""
+        cell = _grid()[study.name][column]
+        if column == "theory properties" and not study.property_cells:
+            assert NO_PROPERTY_CELLS in cell, (
+                f"{study.slug} declares no property cell, so its theory-properties cell reads "
+                f"{NO_PROPERTY_CELLS!r}"
+            )
+            return
+        found = COUNT.findall(cell)
+        passed_name, total_name = COUNTED[column]
+        if column == "`cleverly` vs canonical" and study.paired_role == "descriptive":
+            # A descriptive comparison counts no passes, so its cell carries no count.
+            assert found == [], f"{column!r} is descriptive and carries no count, found {found}"
+            assert "descriptive" in cell, f"{column!r} must say the comparison is descriptive"
+            return
+        assert len(found) == 1, f"{column!r} should carry exactly one count, found {found}"
+        data = _artifacts(study.slug)
+        passed, total = (int(part) for part in found[0])
+        assert total == int(value(study, total_name, data)), (
+            f"{column!r} claims {total} tests; {total_name} is "
+            f"{int(value(study, total_name, data))}"
+        )
+>       assert passed == int(value(study, passed_name, data)), (
+            f"{column!r} claims {passed} passed; {passed_name} is "
+            f"{int(value(study, passed_name, data))}"
+        )
+E       AssertionError: 'accuracy vs known truth' claims 52 passed; independent_tests_passed is 54
+E       assert 52 == 54
+E        +  where 54 = int(54.0)
+E        +    where 54.0 = value(StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={}), 'independent_tests_passed', {'replicates':              implementation            scenario  ...  covered  initial_estimate\n0      cleverly-mtp-pri...tau5  ...    True\n28    pricing_sdr_tau5  ...    True\n29    pricing_sdr_tau5  ...    True\n\n[30 rows x 36 columns], ...})
+
+tests/unit/test_method_evidence.py:3204: AssertionError
+_ TestTheMethodEvidenceGrid.test_every_count_is_derived_from_the_committed_results[mtp-pricing-theory properties] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestTheMethodEvidenceGrid object at 0x7fcb3a6bed50>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+column = 'theory properties'
+
+    @pytest.mark.parametrize("column", sorted(COUNTED))
+    def test_every_count_is_derived_from_the_committed_results(
+        self, study: StudyRecord, column: str
+    ) -> None:
+        """The 34/34 that counted a different study is why this is not read by eye."""
+        cell = _grid()[study.name][column]
+        if column == "theory properties" and not study.property_cells:
+            assert NO_PROPERTY_CELLS in cell, (
+                f"{study.slug} declares no property cell, so its theory-properties cell reads "
+                f"{NO_PROPERTY_CELLS!r}"
+            )
+            return
+        found = COUNT.findall(cell)
+        passed_name, total_name = COUNTED[column]
+        if column == "`cleverly` vs canonical" and study.paired_role == "descriptive":
+            # A descriptive comparison counts no passes, so its cell carries no count.
+            assert found == [], f"{column!r} is descriptive and carries no count, found {found}"
+            assert "descriptive" in cell, f"{column!r} must say the comparison is descriptive"
+            return
+        assert len(found) == 1, f"{column!r} should carry exactly one count, found {found}"
+        data = _artifacts(study.slug)
+        passed, total = (int(part) for part in found[0])
+        assert total == int(value(study, total_name, data)), (
+            f"{column!r} claims {total} tests; {total_name} is "
+            f"{int(value(study, total_name, data))}"
+        )
+>       assert passed == int(value(study, passed_name, data)), (
+            f"{column!r} claims {passed} passed; {passed_name} is "
+            f"{int(value(study, passed_name, data))}"
+        )
+E       AssertionError: 'theory properties' claims 39 passed; property_cells_passed is 40
+E       assert 39 == 40
+E        +  where 40 = int(40.0)
+E        +    where 40.0 = value(StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={}), 'property_cells_passed', {'replicates':              implementation            scenario  ...  covered  initial_estimate\n0      cleverly-mtp-pri...tau5  ...    True\n28    pricing_sdr_tau5  ...    True\n29    pricing_sdr_tau5  ...    True\n\n[30 rows x 36 columns], ...})
+
+tests/unit/test_method_evidence.py:3204: AssertionError
+_ TestTheQuotedMeasurements.test_every_quoted_value_is_the_one_the_generator_writes[mtp-pricing] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestTheQuotedMeasurements object at 0x7fcb3a377ed0>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+
+    def test_every_quoted_value_is_the_one_the_generator_writes(self, study: StudyRecord) -> None:
+        """Not merely *a* rounding of the computed value, but the one ``fill`` would write.
+    
+        ``claims.matches`` accepts any correct rounding at the precision printed.  That is the
+        right rule for reading a published table and the wrong one for gating a generated one,
+        and the difference is not academic.  Seven digits typed into this study's bound rows
+        satisfied it while ``python -m tests.studies.evidence.document`` rewrote the same rows
+        to four.  The gate was green, the committed document was not what the generator
+        produces, and the next person to run the generator got a diff nobody asked for.
+        Precision is the generator's decision alone now, and a study whose claim needs a
+        longer one declares it in ``quoted_decimals`` rather than typing it into the table.
+        """
+        data = _artifacts(study.slug)
+        wrong = []
+        quoted = set()
+        for row in pipe_table(study.document_path, MEASURED_COLUMNS, section=study.anchor):
+            name = row["quantity"].strip("`")
+            quoted.add(name)
+            written = citation(study, name, data, render)
+            if row["value"] != written:
+                wrong.append(f"{name}: quoted {row['value']}, generator writes {written}")
+>       assert wrong == [], (
+            "the measured table is not what `python -m tests.studies.evidence.document` "
+            "writes:\n  " + "\n  ".join(wrong)
+        )
+E       AssertionError: the measured table is not what `python -m tests.studies.evidence.document` writes:
+E           independent_tests_passed: quoted 52, generator writes 54
+E           property_cells_passed: quoted 39, generator writes 40
+E       assert ['independent...or writes 40'] == []
+E         
+E         Left contains 2 more items, first extra item: 'independent_tests_passed: quoted 52, generator writes 54'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3386: AssertionError
+_ TestThePublishedTestTables.test_the_published_table_is_the_one_its_results_render[mtp-pricing-accuracy] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb3a199950>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'accuracy'
+
+    @pytest.mark.parametrize("name", sorted(GENERATED))
+    def test_the_published_table_is_the_one_its_results_render(
+        self, study: StudyRecord, name: str
+    ) -> None:
+        """Nothing between the sentinels is typed, so nothing between them can go stale."""
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        published = _published_block(study, name)
+        rendered = GENERATED[name](study, _artifacts(study.slug))
+>       assert _same_printed_table(published, rendered), (
+            f"{study.slug}'s {name} table is not what its artefacts render. Run "
+            f"`python -m tests.studies.evidence.document` rather than editing it by hand. "
+            f"First difference: {_first_difference(published, rendered)}"
+        )
+E       AssertionError: mtp-pricing's accuracy table is not what its artefacts render. Run `python -m tests.studies.evidence.document` rather than editing it by hand. First difference: published '| 2-node pricing law with engagement feedback on the declared price support, LTMLE | `ate_regimen[price_down vs natural_prices]` | difference in mean outcome between the plans "multiply each price by 0.85, holding a price within 15% of the support\'s lower end" against "leave every observed price unchanged" | `cleverly` LTMLE and SDR under price policies that bind at a declared support | -0.000818 to 0.000549 | 0.9590 | 0.9772 | pass |', rendered '| 2-node pricing law with engagement feedback on the declared price support, LTMLE | `ate_regimen[price_down vs natural_prices]` | difference in mean outcome between the plans "multiply each price by 0.85, holding a price within 15% of the support\'s lower end" against "leave every observed price unchanged" | `cleverly` LTMLE and SDR under price policies that bind at a declared support | -0.000818 to 0.000549 | 0.9520 | 0.9772 | pass |'
+E       assert False
+E        +  where False = _same_printed_table(['| law | estimand | what was tested | implementation | bias (99% interval) | coverage | SE ratio | result |', '| --- ...nd" against "leave every observed price unchanged" | R `lmtp` | -0.000628 to 0.000542 | 0.9570 | 1.0186 | pass |', ...], ['| law | estimand | what was tested | implementation | bias (99% interval) | coverage | SE ratio | result |', '| --- ...nd" against "leave every observed price unchanged" | R `lmtp` | -0.000628 to 0.000542 | 0.9570 | 1.0186 | pass |', ...])
+
+tests/unit/test_method_evidence.py:3625: AssertionError
+_ TestThePublishedTestTables.test_the_published_table_is_the_one_its_results_render[mtp-pricing-agreement] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb3a1999a0>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'agreement'
+
+    @pytest.mark.parametrize("name", sorted(GENERATED))
+    def test_the_published_table_is_the_one_its_results_render(
+        self, study: StudyRecord, name: str
+    ) -> None:
+        """Nothing between the sentinels is typed, so nothing between them can go stale."""
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        published = _published_block(study, name)
+        rendered = GENERATED[name](study, _artifacts(study.slug))
+>       assert _same_printed_table(published, rendered), (
+            f"{study.slug}'s {name} table is not what its artefacts render. Run "
+            f"`python -m tests.studies.evidence.document` rather than editing it by hand. "
+            f"First difference: {_first_difference(published, rendered)}"
+        )
+E       AssertionError: mtp-pricing's agreement table is not what its artefacts render. Run `python -m tests.studies.evidence.document` rather than editing it by hand. First difference: published '| 2-node pricing law with engagement feedback on the declared price support, LTMLE | `ate_regimen[price_down vs natural_prices]` | difference in mean outcome between the plans "multiply each price by 0.85, holding a price within 15% of the support\'s lower end" against "leave every observed price unchanged" | 7.190e-10 | 5.722e-07 | 1.0000 | 0 | matching implementation | 1.225e-08 vs 0.0500 | equivalent |', rendered '| 2-node pricing law with engagement feedback on the declared price support, LTMLE | `ate_regimen[price_down vs natural_prices]` | difference in mean outcome between the plans "multiply each price by 0.85, holding a price within 15% of the support\'s lower end" against "leave every observed price unchanged" | 7.190e-10 | 5.722e-07 | 1.0000 | -0.0070 | matching implementation | 1.225e-08 vs 0.0500 | equivalent |'
+E       assert False
+E        +  where False = _same_printed_table(['Comparator-backed: a paired comparison with `lmtp` on the same samples. Each row reports estimate equivalence within... unchanged" | -8.215e-11 | 7.635e-08 | 1.0000 | 0 | matching implementation | 5.701e-09 vs 0.0500 | equivalent |', ...], ['Comparator-backed: a paired comparison with `lmtp` on the same samples. Each row reports estimate equivalence within...anged" | -8.215e-11 | 7.635e-08 | 1.0000 | 0.0010 | matching implementation | 5.701e-09 vs 0.0500 | equivalent |', ...])
+
+tests/unit/test_method_evidence.py:3625: AssertionError
+_ TestThePublishedTestTables.test_the_published_table_is_the_one_its_results_render[mtp-pricing-properties] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb3a1999f0>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'properties'
+
+    @pytest.mark.parametrize("name", sorted(GENERATED))
+    def test_the_published_table_is_the_one_its_results_render(
+        self, study: StudyRecord, name: str
+    ) -> None:
+        """Nothing between the sentinels is typed, so nothing between them can go stale."""
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        published = _published_block(study, name)
+        rendered = GENERATED[name](study, _artifacts(study.slug))
+>       assert _same_printed_table(published, rendered), (
+            f"{study.slug}'s {name} table is not what its artefacts render. Run "
+            f"`python -m tests.studies.evidence.document` rather than editing it by hand. "
+            f"First difference: {_first_difference(published, rendered)}"
+        )
+E       AssertionError: mtp-pricing's properties table is not what its artefacts render. Run `python -m tests.studies.evidence.document` rather than editing it by hand. First difference: published '| `interval_calibration` | `crossfit_ltmle_learned_classifier_tau3__correctly_specified` | positive | the mean purchase under the 12% price rise at 3 nodes, LTMLE cross-fitted over five folds: both nuisances are correctly specified | SE ratio and coverage intervals both inside their calibration bands | coverage 0.9437 to 0.9570, SE ratio 0.9849 to 1.0285 | pass |', rendered '| `interval_calibration` | `crossfit_ltmle_learned_classifier_tau3__correctly_specified` | positive | the mean purchase under the 12% price rise at 3 nodes, LTMLE cross-fitted over five folds: both nuisances are correctly specified | SE ratio and coverage intervals both inside their calibration bands | coverage 0.9448 to 0.9579, SE ratio 0.9849 to 1.0285 | pass |'
+E       assert False
+E        +  where False = _same_printed_table(['| property | cell | role | what was tested | what must hold | measured | result |', '| --- | --- | --- | --- | --- |...io interval must fall below the calibration band | coverage 0.8232 to 0.8458, SE ratio 0.6921 to 0.7226 | pass |', ...], ['| property | cell | role | what was tested | what must hold | measured | result |', '| --- | --- | --- | --- | --- |...io interval must fall below the calibration band | coverage 0.8232 to 0.8458, SE ratio 0.6921 to 0.7226 | pass |', ...])
+
+tests/unit/test_method_evidence.py:3625: AssertionError
+_ TestThePublishedTestTables.test_every_published_result_is_the_committed_verdict[mtp-pricing-accuracy-columns0-performance-keys0] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb39e68230>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'accuracy'
+columns = ('law', 'estimand', 'what was tested', 'implementation', 'bias (99% interval)', 'coverage', ...)
+artifact = 'performance', keys = ('scenario', 'estimand', 'implementation')
+
+    @pytest.mark.parametrize(
+        ("name", "columns", "artifact", "keys"),
+        [
+            (
+                "accuracy",
+                ACCURACY_COLUMNS,
+                "performance",
+                ("scenario", "estimand", "implementation"),
+            ),
+            ("agreement", AGREEMENT_COLUMNS, "equivalence", ("scenario", "estimand")),
+            ("properties", PROPERTY_COLUMNS, "properties", ("property", "cell")),
+        ],
+    )
+    def test_every_published_result_is_the_committed_verdict(
+        self,
+        study: StudyRecord,
+        name: str,
+        columns: tuple[str, ...],
+        artifact: str,
+        keys: tuple[str, ...],
+    ) -> None:
+        """Read out of the document and compared with the CSV, not with the renderer.
+    
+        The test above would pass a renderer that printed every verdict as a pass, because it
+        compares the document with that same renderer's output.  This one goes to the committed
+        column instead, so the two checks fail for different reasons.
+        """
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        rows = pipe_table(study.document_path, columns, section=study.anchor)
+        frame = _artifacts(study.slug)[artifact]
+        assert len(rows) == len(frame), (
+            f"{study.slug}'s {name} table publishes {len(rows)} rows against {len(frame)} "
+            f"committed tests"
+        )
+        published = [row["result"] for row in rows]
+        if name == "agreement":
+            expected = [_agreement_result(row) for row in frame.itertuples()]
+        elif name == "properties":
+            expected = [_committed_property_result(row) for row in frame.itertuples()]
+        else:
+            # A failed truth row accepted as valid by a named exception reads as that, and only
+            # that row; an exception whose row keeps an owner still reads as failed.  The label
+            # is spelled out here, not imported from the renderer.
+            accepted = {
+                key.key
+                for key in ACCEPTED_BY_EXCEPTION
+                if key.slug == study.slug and key not in OWNERS
+            }
+            expected = [
+                "pass"
+                if bool(row.passed)
+                else "accepted (named exception)"
+                if f"{row.implementation}/{row.scenario}/{row.estimand}" in accepted
+                else "**fail**"
+                for row in frame.itertuples()
+            ]
+>       assert sorted(published) == sorted(expected), (
+            f"{study.slug}'s {name} results are not the committed ones"
+        )
+E       AssertionError: mtp-pricing's accuracy results are not the committed ones
+E       assert ['**fail**', ...*fail**', ...] == ['**fail**', ...*fail**', ...]
+E         
+E         At index 6 diff: '**fail**' != 'pass'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3774: AssertionError
+_ TestThePublishedTestTables.test_every_published_result_is_the_committed_verdict[mtp-pricing-agreement-columns1-equivalence-keys1] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb39e68280>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'agreement'
+columns = ('law', 'estimand', 'what was compared', 'paired difference', 'share of margin used', 'RMSE ratio bound', ...)
+artifact = 'equivalence', keys = ('scenario', 'estimand')
+
+    @pytest.mark.parametrize(
+        ("name", "columns", "artifact", "keys"),
+        [
+            (
+                "accuracy",
+                ACCURACY_COLUMNS,
+                "performance",
+                ("scenario", "estimand", "implementation"),
+            ),
+            ("agreement", AGREEMENT_COLUMNS, "equivalence", ("scenario", "estimand")),
+            ("properties", PROPERTY_COLUMNS, "properties", ("property", "cell")),
+        ],
+    )
+    def test_every_published_result_is_the_committed_verdict(
+        self,
+        study: StudyRecord,
+        name: str,
+        columns: tuple[str, ...],
+        artifact: str,
+        keys: tuple[str, ...],
+    ) -> None:
+        """Read out of the document and compared with the CSV, not with the renderer.
+    
+        The test above would pass a renderer that printed every verdict as a pass, because it
+        compares the document with that same renderer's output.  This one goes to the committed
+        column instead, so the two checks fail for different reasons.
+        """
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        rows = pipe_table(study.document_path, columns, section=study.anchor)
+        frame = _artifacts(study.slug)[artifact]
+        assert len(rows) == len(frame), (
+            f"{study.slug}'s {name} table publishes {len(rows)} rows against {len(frame)} "
+            f"committed tests"
+        )
+        published = [row["result"] for row in rows]
+        if name == "agreement":
+            expected = [_agreement_result(row) for row in frame.itertuples()]
+        elif name == "properties":
+            expected = [_committed_property_result(row) for row in frame.itertuples()]
+        else:
+            # A failed truth row accepted as valid by a named exception reads as that, and only
+            # that row; an exception whose row keeps an owner still reads as failed.  The label
+            # is spelled out here, not imported from the renderer.
+            accepted = {
+                key.key
+                for key in ACCEPTED_BY_EXCEPTION
+                if key.slug == study.slug and key not in OWNERS
+            }
+            expected = [
+                "pass"
+                if bool(row.passed)
+                else "accepted (named exception)"
+                if f"{row.implementation}/{row.scenario}/{row.estimand}" in accepted
+                else "**fail**"
+                for row in frame.itertuples()
+            ]
+>       assert sorted(published) == sorted(expected), (
+            f"{study.slug}'s {name} results are not the committed ones"
+        )
+E       AssertionError: mtp-pricing's agreement results are not the committed ones
+E       assert ['equivalent'...ivalent', ...] == ['equivalent'...ivalent', ...]
+E         
+E         At index 28 diff: 'equivalent' != 'superior'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3774: AssertionError
+_ TestThePublishedTestTables.test_every_published_result_is_the_committed_verdict[mtp-pricing-properties-columns2-properties-keys2] _
+[gw0] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7fcb39e682d0>
+study = StudyRecord(name='boundary-binding price plans over follow-up lengths', slug='mtp-pricing', artifacts=PosixPath('/tmp/..., truth_varies_by_replicate=False, failure_bound={'cleverly-mtp-pricing': 0.01, 'lmtp': 0.01}, reference_replicates={})
+name = 'properties'
+columns = ('property', 'cell', 'role', 'what was tested', 'what must hold', 'measured', ...)
+artifact = 'properties', keys = ('property', 'cell')
+
+    @pytest.mark.parametrize(
+        ("name", "columns", "artifact", "keys"),
+        [
+            (
+                "accuracy",
+                ACCURACY_COLUMNS,
+                "performance",
+                ("scenario", "estimand", "implementation"),
+            ),
+            ("agreement", AGREEMENT_COLUMNS, "equivalence", ("scenario", "estimand")),
+            ("properties", PROPERTY_COLUMNS, "properties", ("property", "cell")),
+        ],
+    )
+    def test_every_published_result_is_the_committed_verdict(
+        self,
+        study: StudyRecord,
+        name: str,
+        columns: tuple[str, ...],
+        artifact: str,
+        keys: tuple[str, ...],
+    ) -> None:
+        """Read out of the document and compared with the CSV, not with the renderer.
+    
+        The test above would pass a renderer that printed every verdict as a pass, because it
+        compares the document with that same renderer's output.  This one goes to the committed
+        column instead, so the two checks fail for different reasons.
+        """
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        rows = pipe_table(study.document_path, columns, section=study.anchor)
+        frame = _artifacts(study.slug)[artifact]
+        assert len(rows) == len(frame), (
+            f"{study.slug}'s {name} table publishes {len(rows)} rows against {len(frame)} "
+            f"committed tests"
+        )
+        published = [row["result"] for row in rows]
+        if name == "agreement":
+            expected = [_agreement_result(row) for row in frame.itertuples()]
+        elif name == "properties":
+            expected = [_committed_property_result(row) for row in frame.itertuples()]
+        else:
+            # A failed truth row accepted as valid by a named exception reads as that, and only
+            # that row; an exception whose row keeps an owner still reads as failed.  The label
+            # is spelled out here, not imported from the renderer.
+            accepted = {
+                key.key
+                for key in ACCEPTED_BY_EXCEPTION
+                if key.slug == study.slug and key not in OWNERS
+            }
+            expected = [
+                "pass"
+                if bool(row.passed)
+                else "accepted (named exception)"
+                if f"{row.implementation}/{row.scenario}/{row.estimand}" in accepted
+                else "**fail**"
+                for row in frame.itertuples()
+            ]
+>       assert sorted(published) == sorted(expected), (
+            f"{study.slug}'s {name} results are not the committed ones"
+        )
+E       AssertionError: mtp-pricing's properties results are not the committed ones
+E       assert ['**fail**', ..., 'pass', ...] == ['**fail**', ..., 'pass', ...]
+E         
+E         At index 2 diff: '**fail**' != 'pass'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3774: AssertionError
+=========================== short test summary info ============================
+SKIPPED [2] tests/unit/test_method_evidence.py:1877: study declares no cross-fit overfitting cells
+SKIPPED [1] tests/unit/test_method_evidence.py:2599: mtp-pricing declares no control with an exact limit
+SKIPPED [1] tests/unit/test_method_evidence.py:3652: study declares a comparator
+SKIPPED [2] tests/unit/test_method_evidence.py:3685: study is on the grid
+SKIPPED [1] tests/unit/test_method_evidence.py:863: study declares no comparison implementation
+SKIPPED [1] tests/unit/test_method_evidence.py:926: study declares no comparison implementation
+SKIPPED [1] tests/unit/test_method_evidence.py:2555: the study declares no union-model cells
+SKIPPED [1] tests/unit/test_method_evidence.py:2599: mtp-pricing-censored declares no control with an exact limit
+SKIPPED [1] tests/unit/test_method_evidence.py:2625: study declares no comparison implementation
+SKIPPED [1] tests/unit/test_method_evidence.py:2644: study declares no comparison implementation
+SKIPPED [1] tests/unit/test_method_evidence.py:2922: study declares no comparison implementation
+SKIPPED [1] tests/unit/test_method_evidence.py:3620: study declares no comparator
+SKIPPED [1] tests/unit/test_method_evidence.py:3743: study declares no comparator
+FAILED tests/unit/test_red_cell_ledger.py::test_every_owner_entry_is_still_red
+FAILED tests/unit/test_red_cell_ledger.py::test_the_ledger_has_no_findings - ...
+FAILED tests/unit/test_red_cell_ledger.py::test_the_published_block_is_the_one_the_results_render[red-cell-summary]
+FAILED tests/unit/test_red_cell_ledger.py::test_the_published_block_is_the_one_the_results_render[red-cells]
+FAILED tests/unit/test_support_dispositions.py::TestCommittedDecisions::test_the_committed_table_has_no_problem
+FAILED tests/unit/test_method_evidence.py::TestTheMethodEvidenceGrid::test_every_count_is_derived_from_the_committed_results[mtp-pricing-accuracy vs known truth]
+FAILED tests/unit/test_method_evidence.py::TestTheMethodEvidenceGrid::test_every_count_is_derived_from_the_committed_results[mtp-pricing-theory properties]
+FAILED tests/unit/test_method_evidence.py::TestTheQuotedMeasurements::test_every_quoted_value_is_the_one_the_generator_writes[mtp-pricing]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_the_published_table_is_the_one_its_results_render[mtp-pricing-accuracy]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_the_published_table_is_the_one_its_results_render[mtp-pricing-agreement]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_the_published_table_is_the_one_its_results_render[mtp-pricing-properties]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_every_published_result_is_the_committed_verdict[mtp-pricing-accuracy-columns0-performance-keys0]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_every_published_result_is_the_committed_verdict[mtp-pricing-agreement-columns1-equivalence-keys1]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_every_published_result_is_the_committed_verdict[mtp-pricing-properties-columns2-properties-keys2]
+14 failed, 236 passed, 15 skipped in 133.96s (0:02:13)
+exit 1

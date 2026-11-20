@@ -1,6 +1,6 @@
 # Fix-9 plan: MTP density-ratio tail weighting
 
-Rev 3.6, 2026-11-18 (post-pilot changes; rev 3.5, 2026-11-14). Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
+Rev 3.6, 2026-11-18, amended 2026-11-19 after design review 3 (post-pilot changes; rev 3.5, 2026-11-14). Planner: Opus (cloud thread "Fix MTP density-ratio tail weighting", 3rxpsh).
 Code read at cleverly-tmle `0ffb28e5` (origin/main); every `file:line` below is at that commit
 unless it names another ref. X70's hazard-MTP code was read with `git show` at
 `origin/claude/x70-part-c` (rev 1 at `92036ad`; the cited lines still match at `953fe59`).
@@ -132,16 +132,15 @@ columns; its gaussian law is undeclared under `Shift(1)`, so it moves, and it is
 `longitudinal-mtp`, `mtp-boundaries`, `mtp-policy-variance`, `policy-point-mtp` and
 `refuter_calibration_band` (does not move) are on the list.
 
-**`hazard-mtp`'s wrong classifier was a ratio of 1** (review 5, S1). `DoseOnlyRatio._features`
-took `X[:, -1:]`, the last history column, which both halves of the stack share, so every
-committed mechanism-wrong classifier cell of `hazard-mtp` (`gaussian_classifier`,
-`gaussian_crossfit`, `vector`; `outcome_correct`, `both_wrong`) ran with ratio exactly 1, not a
-dose-only classifier. It now reads the dose by position (column 0 on a one-column dose, column 1 on
-`vector`'s `[F, A, H]`), with a design test that the ratio varies monotonically with the dose. The
-`hazard-mtp` regeneration on the list runs it. The method-evidence page quotes artifact values, so
-its edits wait for that regeneration: line 74's "a classifier on the dose alone" becomes true then,
-and line 66 must add that `RatioLogistic` receives the policy's step column at some nodes under
-rule (a). The study docstrings already describe the fixed learner.
+**`hazard-mtp`'s unused wrong classifier is gone** (review 5, S1; design review 3, (6) 3). Main
+removed `DoseOnlyRatio` as unused (`0e9ed980`) and now refuses a wrong mechanism off `levels`; the
+merge took main's side, and this branch's column fix is superseded. Every fit set of the study and
+every primary draw declares a wrong treatment or censoring model on `levels` only, so the committed
+`properties.csv` has no mechanism-wrong classifier cell and no committed value ran through that
+learner. Line 74 of the method-evidence page is already right on main. Only the line-66 edit stays
+held for the `hazard-mtp` regeneration: `RatioLogistic` receives the policy's step column at some
+nodes under rule (a). `hazard-mtp` stays on the list for PR 1's density cells and rule (a)'s
+classifier cells.
 
 **Pilot sets are refused when they would mix code versions** (review 5, N2). `collect()` refuses a
 label a later set reruns without every replicate an earlier set holds, and a set holding a
@@ -158,6 +157,78 @@ checks beside it: C's 20,000 tail fell from 6 exceedances to 1 on fresh draws (a
 the pilot draws), and review 5's 20 independent draws give the lower-tail share above. `classifier_Gcap_n2000`
 does not move under rule (a) (the cap's inside term already binds) and reruns as a reproduction
 check, comparing `estimate`, `std_error` and `ratio_error` only.
+
+**Sets C and D read** (cleverly-tmle `30210f1c`, `e84569cf`, frozen at `5cbec8f1`). Every unmoved
+set-C draw reproduces its estimate, SE and ratio error exactly (Gcap 20 of 20; `ic_gap_tail_C`
+2,838 of 3,000; LTMLE 386 and SDR 388 of 400, the moved draws exactly the column scan's). The
+extension rule, read block by block (`calibration_stop`), puts every gated arm at target: density
+G and C at 1,200 draws, density T, DR T, classifier G (plug-in 0.921, SE ratio 1.019, coverage
+0.954) and LTMLE (0.987, 1.009, 0.9475) at 800, DR G, classifier T and SDR at 400; no departure.
+LTMLE's blocks past 800 are committed and not read. Noise power holds (spreads 1.007, 0.983,
+1.082 against 1.523). The `ic_gap` family passes with 0.955 (C's tail 1 of 3,000 is in-sample for
+the grid fix; fresh draws went from 6 to 1), clusters with 1.000, and the whole study with
+**0.934** predictive against 0.90. At the pilot's median seconds P1 to P11 cost 486.1 CPU-h (607.6
+with margin), the largest part P5/P6 at 51.9 (13.0 h on 4 cores); no part splits.
+
+**The coverage leg reads the shipped interval** (design review 3, B1; decided by the coordinator).
+The merge with main brought main's default intervals: the skew-widened t interval for a point
+estimate of a continuous outcome, and MOVER on the range-logit arms for the longitudinal contrast.
+The study's positive cells read `fitted.ci`, so every gated calibration and density DR cell's
+coverage leg is the shipped interval. The gate reads it, because the study validates what ships.
+The shrunken-SE and noise controls and the pre-fix row stay symmetric at `CRITICAL`. The
+regenerate.py docstring, the properties docstring and the design test say so.
+
+The pilot rows predate the shipped interval, so the design test now reads pilot coverage at it:
+
+- The density and DR arms (4,400 draws) are refitted on the merged code. Their limits are stored in
+  `pilot-limits.csv.gz` with each refit's estimate and SE, which match the committed rows to 1e-12.
+  A fast test refits one draw per label.
+- The classifier and longitudinal arms (classifier G and T, `LTMLE`, `SDR`) use a conservative
+  bound. The design test counts any draw within 1% of a symmetric limit (`NEAR_LIMIT`) as able to
+  change side in either direction. `calibration_stop` evaluates the plug-in and the departure test
+  at every count the bound allows, for every block up to the stop, and refuses if the counts
+  disagree on a decision. No count disagrees, so no draw needed an exact refit. What the bound
+  rests on differs by interval (design review 3, verification (a)):
+  - **Skew-widened t (classifier G and T): one-sided, gains only.** The skew-widened t never
+    narrows a side, by construction (`delta.py:420`). Across the 4,400 same-law density and DR
+    refits, the smallest side ratio, shipped over symmetric, is 1.0004. The largest widening is
+    3.3% (G) and 1.05% (T), so a symmetric 1% band is not itself a demonstrated bound. Counting
+    gains only, the classifier decisions hold up to a 6% widening: the worst plug-in is 0.920 on G
+    and 0.916 on T.
+  - **MOVER (`LTMLE`, `SDR`): two-sided.** MOVER can narrow a side, by about 0.6% where probed.
+    Both arms keep their stops at ±3%: `LTMLE` stops at 800 with plug-in 0.987, and `SDR` stops at
+    400.
+
+  No reading changes.
+- An arm at target enters the whole study as its SE-ratio clause times its coverage clause, the
+  latter at the shipped coverage (worst count where bounded). Before the merge it entered as 0.9975
+  flat.
+
+Worst cases (`probes/b1-shipped/readings.txt`):
+
+| arm | stop (draws) | coverage at the stop, symmetric to shipped | earlier blocks' plug-in (worst/best) | plug-in at the stop (worst) | arm reading |
+| --- | --- | --- | --- | --- | --- |
+| density G | 1,200, target | 0.9483 to 0.9483 (exact) | 0.000; 0.639 | 0.985 | 0.9975 |
+| density T | 800, target | 0.9437 to 0.9437 (exact) | 0.005 | 0.994 | 0.9969 |
+| density C | 1,200, target | 0.9592 to 0.9633 (exact, 5 draws gain) | 0.004; 0.693 | 0.982 | 0.9902 |
+| DR G | 400, target | 0.9425 to 0.9450 (exact, 1 draw gains) | | 0.943 | 0.9974 |
+| DR T | 800, target | 0.9475 to 0.9475 (exact) | 0.809 | 0.969 | 0.9975 |
+| classifier G | 800, target | 0.9537; bound 0.9525 to 0.9550 (1 may lose, 1 may gain) | 0.878/0.879 | 0.921 | 0.9975 |
+| classifier T | 400, target | 0.9475; bound 0.9450 to 0.9475 (1 may lose) | | 0.995 | 0.9974 |
+| `LTMLE` | 800, target | 0.9475; bound 0.9463 to 0.9500 (1 may lose, 2 may gain) | 0.162/0.556 | 0.987 | 0.9975 |
+| `SDR` | 400, target | 0.9475 (no draw within 1%) | | 0.978 | 0.9975 |
+
+Every stop is unchanged, and no departure appears at any count. Calibration family 0.9697,
+`ic_gap` family 0.9550, clusters 1.000: the whole study passes with **0.926** predictive (0.9261),
+against 0.934 at the symmetric interval and the 0.90 floor. C's coverage clause (0.990 at 0.963)
+accounts for most of the fall. The frozen readings carry it, with a control that the symmetric
+read of the stored rows gives C 1,151 covered draws and a higher figure.
+
+`mtp-pricing-censored`'s one-draw check ran on the merged tree (`probes/b1-shipped/pricing_censored.txt`).
+Replicate 0 of both scenarios reproduces `estimate`, `std_error` and `initial_estimate` exactly. Its
+`ci_lower` and `ci_upper` move by up to 0.9% under main's interval, which main's asymmetric screen
+already records for the study (`neutral`, coverage change 0.004). The censored-panel bound change
+(`_bound_reaches_a_factor`) touches only the truncation curve, not a fit. The study does not queue.
 
 ## Rev 3.5: findings of the study design review and their disposition
 
@@ -1511,6 +1582,26 @@ the atom.
 Witnesses W11a to W11e (4.1: five laws, a mutation per column kind, the bound and fold contracts, the longitudinal steps and degenerate columns) and the reported classifier
 cells of 5.1 cover it. The classifier-route cells PR 4 moves are listed in 5.3.
 
+**Cost of the step columns (measured 2026-11-19, `probes/classifier-timing/`).** Each fit ran
+single-threaded on an idle core, 3 repeats, origin/main 8950d563 against 58538bfa:
+
+| fit | main | 58538bfa | 58538bfa, steps off |
+| --- | --- | --- | --- |
+| point, law G at n = 2,000, `Shift(+1)`, default stack, 5 folds | 31.5–33.7 s | 49.4–53.7 s (1.6x) | 32.2–32.5 s |
+| sequential-pricing renewal, seed 1000, the page's poly-2 logistic | 3.9–4.9 s | 16.7–18.3 s (4.3x) | 3.7–4.9 s |
+
+With the steps switched off, 58538bfa matches main's time, and its estimates are bit-identical to
+main's. So the whole slowdown is the step columns: the route, the cluster check and the rest of
+the fit add under 0.2 s. All the extra time is spent inside the learners' solvers on the wider design:
+- The point fit's L1 `saga` lasso goes from 1.6 s to 16.3 s over the same 1,230 solver calls. The
+  forest adds 3.4 s and the booster 1.5 s.
+- The page's L-BFGS logistic goes from 2,297 to 10,498 loss evaluations, each about 20% more costly.
+
+A change to the solver, the scaling or the columns would move the estimates, so no fix is
+bit-identical. The cost is inherent to the steps as shipped. A cheaper design, such as leaving
+steps that are nearly constant in a fold out of the standardised lasso, would change results and
+need its own review and regeneration.
+
 ### 3.7 The default flips to the classifier route (PR 5)
 
 Eric decided OQ1 on 2026-11-14 at 04:08Z: the default becomes the classifier route, with a warning
@@ -2244,7 +2335,10 @@ times:
 The longest part is an `SDR` part at 13.6 h, which leaves about 6 h for the smoke's two-draw timing
 to be low. If the pilot's times make a part longer than 20 h, it splits further by replicate range.
 The assembly run suits the local queue: it costs under 3 CPU-h, needs every part's checkpoints copied
-in, and must start from the committed declaration. The eleven heavy parts go to the cloud, because the
+in, and must start from the committed declaration. Every part's brief and the assembly brief pin the
+declaration SHA (design review 3, N3). The assembly run cannot tell which code wrote a checkpoint, so
+its brief checks each runner's reported SHA against the declaration before it copies that part's
+checkpoints, and stops on a mismatch. The eleven heavy parts go to the cloud, because the
 local queue already carries the 365.5 CPU-h of R-reference regenerations on the critical path (7).
 Among the pilots, the cheap labels (density, DR, `ic_gap`, the tail and dose pilots, logistic and
 boosting at 2,000; about 11 CPU-h) suit the local queue or one cloud runner. `calibration_SDR` with
@@ -2352,7 +2446,8 @@ budget.
 | `shift-policies` | `T21`, RM18 comparator row | 4 | rev 1 timing |
 | `stratified-incremental-msm` | continuous MSM dose cells | 1.5 | rev 1 timing |
 | `refuter_calibration_band` | does not move. It is the one registered study the band-rank placebo feeds (3.7). Its cells fit `ratio="classifier"` with its own `QuadraticLogistic`, which already adds the policy's knees on the declared band (`refuter_calibration_band.py:483-534, 560, 573`) and sets `policy_steps = "omit"` in PR 4 (3.6). W11c checks the design is unchanged; if a later choice gives it the package's columns, it is re-timed then | 0 | |
-| `mtp-pricing-censored` (X77, declaring now; law P with a censoring draw after each price node, cross-fitted LTMLE and SDR, `tau = 3`, n = 2,000) | as the coordinator describes it, its classifier cells use the screened `QuadraticLogistic`, which opts out of the steps, beside a logistic censoring learner, and set `ratio="classifier"`, so neither PR 1 nor PR 4 nor PR 5 moves them. X77's study is not on a branch Fix-9 can read, so that is not confirmed, and a density-route or default-route cell would move (review 3.1, nit 2). One draw of **every** cell is therefore refitted after PR 1, PR 4 and PR 5 and must match the registered estimates to 1e-12, and the design-test route assertion of 5.3 applies; only a mismatch queues the study, at its own figure | at most 10, only on a mismatch | X77's declared 5 to 10 CPU-h |
+| `mtp-pricing-censored` (X77, on the branch since the merge with main; law P with a censoring draw after each price node, LTMLE and SDR, `tau = 3`, n = 2,400) | its cells use `OracleRatio` and the screened `QuadraticLogistic`, both with `policy_steps = "omit"`, and set `ratio="classifier"`, so neither PR 1 nor PR 4 nor PR 5 moves them. The merge also changed `_bound_reaches_a_factor` on censored panels, so the one-draw check must run: replicate 0 of each scenario is refitted and must match the registered `estimate`, `std_error` and `initial_estimate` to 1e-12, and the design-test route assertion of 5.3 applies. Run on the merged tree (rev 3.6, design review 3): both scenarios match exactly; only main's interval moves the limits, which main's screen already records. It reruns once on the final code; only a mismatch queues the study, at its own figure | at most 10, only on a mismatch | X77's declared 5 to 10 CPU-h |
+| `mtp-density-tails` (new, 5.1) | registration needs its row in `tests/canonical/asymmetric-audit-screen.csv` in the same commit (`test_the_screen_lists_every_registered_study_once`); the study is born under the shipped intervals, so the row reads current with nothing to refit | 0 | design review 3, (6) 1 |
 | RM18 comparator density diagnostic | **run on the first stage's code (7).** It is the one study test PR 1 moves: PR 1's implementation reads it off by 6.2e-4, so the fast suite fails until its committed rows are regenerated. A declared run of `tests/diagnostics/rm18_comparator_density/run.py` on the row branch regenerates them; then its registered-excess pin in `test_rm18_comparator_density_diagnostic.py` and the roadmap's values 0.064762 and 0.043925 are updated to the regenerated rows | 4 | its README; PR 1's implementation review |
 | `hazard-mtp` (X70 part (c), cleverly-tmle #646; support rows `G61`) | through PR 1, the density cells: `G61.density` on the truncated dose (`gaussian_density`, gated) and the reported `untruncated_density` rows (800 replicates). Through PR 4, the classifier cells (`gaussian_classifier`, `gaussian_crossfit`) on a one-column dose. The hazard path reads both routes' ratios from `sequential.py`'s `RegimenFit`. The declared run regenerates the whole study (`regenerate.py` takes only `--jobs` and `--fresh`) | at most 42.9 | #646 `run.log`: 9,655 s wall on 16 cores |
 
@@ -2366,6 +2461,85 @@ declares every dose an atom and fits no continuous density. The `ipsi`, `ltmle` 
 property studies name a boosting *classifier* as a learner, not the classifier ratio route, and do
 not move. After the `shift-policies` regeneration, re-read the RM18 owner row (`docs/roadmap.md`
 510) and close it if the gap closes.
+
+**Asymmetric-interval screen bookkeeping** (main's PR 3; design review 3, (6) 1). Each regenerated
+study (`vector-mtp`, `mtp-boundaries`, `mtp-pricing`, `mtp-tuning`, `mtp-policy-variance`,
+`dose-response`, `policy-point-mtp`, `longitudinal-mtp`, `longitudinal-sdr`, `shift-policies`,
+`stratified-incremental-msm`, `hazard-mtp`) replaces rows that its `tests/canonical/asymmetric-refit/`
+records replay. In the commit that lands its regenerated artifacts, each study therefore gets a
+`CURRENT` entry ("regenerated under the shipped intervals, Fix-9") and its screen row refreshed from
+the new artifacts. Without both, the refit-record test and the screen tests fail. `mtp-density-tails`
+gets its screen row at registration (table above).
+
+**Band-rerun bookkeeping** (2026-11-20, coordinator's choice of option 1, guarded). Three
+regenerated studies are planned studies of the band wave (`tests/canonical/band-rerun-plan.json`):
+`dose-response`, `canonical-stratified-incremental-msm` (Q6) and `longitudinal-mtp` (Q7). A full
+regeneration replaces the baseline or composite that the plan and `band-rerun-decision.json`
+describe, so three `test_band_rerun.py` tests fail (one-unit install state, the plan's baseline
+hash, the decision's band reading). Local commit `f0b1ad94` on `fix9/landing` (on the landing base:
+`58538bfa` plus the `dose-response` result commit `465bea19`; unpushed until the landing PR is
+assembled) adds `band_rerun.REGENERATED` (slug, run commit, reason) and `WAVE_INSTALL_COMMIT`
+(`1fcb07ee`, the Wave 2 install). `installed_state` reads a listed study `regenerated`, and the plan
+check and the decision check pass over it, only while its committed manifest has no `composite`,
+no `generation_mode`, a clean tree at the listed commit, and that commit descends from
+`1fcb07ee`; otherwise it raises or reports. A mutation test turns a composite, the band-rerun mode,
+an older run and an unclean tree each into a failure (and a deliberate removal of the composite
+check fails it). The plan, its hash and the decision are unchanged. CI's test job checks out
+shallow, so there the ancestry is not read and the listed commit is held to the manifest alone;
+`test_every_regenerated_study_descends_from_the_wave_install` reads it where history exists and
+skips in a shallow checkout. As Q6 and Q7 land, each adds its entry to `REGENERATED` with its run
+commit (`58538bfa`) in the commit that merges its artifacts.
+
+**Landing bookkeeping per regenerated study.** In the commit that merges a study's artifacts:
+1. its `CURRENT` entry and refreshed screen row (above);
+2. `python -m tests.studies.evidence.document --slug <slug>` (tables, quoted values, red-cell
+   ledger), then the validation-grid row's headline numbers by hand;
+3. prose the generator does not write, through the docs procedure (prose check, docs build);
+4. its `REGENERATED` entry if it is a band-wave planned study (`dose-response`, Q6, Q7);
+5. a logit `interval-audit.parquet`, where one exists, retired as the regenerations brief says
+   (`mtp-pricing`).
+
+For `dose-response` (G1, `465bea19`; reading in `probes/regen-dose-response/`, accepted
+2026-11-20): `CURRENT` "regenerated under the shipped intervals (Fix-9)" and the refreshed screen
+row (trial: `test_asymmetric_audit` 42/42; the `REPLAY_CAUSES` entry stays, a unit test reads it);
+the generator's 29 accuracy and 11 property lines, `max_standardized_bias` 0.0308 -> 0.0302,
+`min_coverage` 0.9215 -> 0.9207; the validation-grid row "worst standardized bias 0.0302, lowest
+coverage 0.9207" (counts 27/27 and 7/7 unchanged); `docs/technical-reference/dose-response.md`
+192-194 (stratified pair: Kish size 136, all but 3 of 4,000 fits unlabelled, coverage 0.921, SE
+ratio 0.96; tail pair 0.922 unlabelled, 0.948 labelled) and 254 (0.9207, 0.030); `docs/roadmap.md`
+X95 1747-1748 (the same pair-support numbers); `method-evidence/dose-response.md` 35, where "32 at
+n = 4,000" is now the core before the outer bins are refined (49 bins on replicate 0); its
+`REGENERATED` entry (already in `f0b1ad94`). No red-cell ledger entry and no interval audit.
+**PR text, restart note:** the declared run restarted once in its property phase; the resumed run
+reused the cached Python phase and 9,702 property checkpoints under the same resume key
+(`47e098e10bd5`: the same commit, clean tree and library versions), and its `run.log` covers only
+the resumed segment (00:24:34 to 00:42:33 on 2026-11-20, 1,078.6 s). The first segment's start and
+wall time come from the runner's report.
+
+For `shift-policies` (K1, `09fe39c5`; reading in `probes/regen-shift-policies/`): properties
+21/21 and performance 10/10 on both sides, no flip; the one verdict change is the paired
+`ate_policy[+0.25 vs natural course]` row, inconclusive -> equivalent (calibration excess bound
+0.064762 -> 0.012462, resolution 0.043925 -> 0.009881), all movement from Fix-9's density (a
+refit at origin/main reproduces main's rows, 58538bfa the regenerated ones, lmtp rows
+untouched). Bookkeeping: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and the
+screen row now `current`; the generator's 12 accuracy, 9 agreement and 23 property lines,
+`paired_tests_passed` 4 -> 5, `max_margin_utilization` 0.2745 -> 0.1918 (bias 0.0564 and coverage
+0.9437 unchanged); the evidence page's intro and the RM18 history moved from Limits to the
+agreement section (eight limits); the validation-grid row "5/5 paired ... pass", "eight declared
+limits; reporting, not gated". Not a band-wave study, so no `REGENERATED` entry (confirmed:
+absent from `band-rerun-plan.json`). No interval audit. 320 core bins are not refined at n = 2,000
+(replicates 0-2), so the page's "320 bins" stays. The regenerated manifest declares the failure bounds
+(`failure_bound`), so the page's summary table gains the four `margin:*failure*` rows (0.01, 8
+allowed per side); `test_method_evidence` refused the page without them.
+For RM18 CD (K2, `55f922bd`): the pin in `test_rm18_comparator_density_diagnostic.py` is
+(0.012462, 0.009881); reading `unresolved` (Cb's D 0.0724 -> 0.0005, D_Cb - D_L covers 0). The
+owner `RM18-comparator-density` retires on the d91a8c51 and fa3f1c82 precedents: its `CLAIMS`
+entry, the support-disposition owner and T21 row, `MEASURED_LIMITS["T21"]` and T21's limit line,
+the roadmap owner row (replaced by a "former owner" paragraph saying the Fix-9 density closes the
+calibration leg), red-cells.md regenerated (214 -> 213 cells, 45 -> 44 studies), the diagnostic
+README and the point-survival-policies docstring tense. `test_red_cell_ledger`'s paired-verdict
+mutations read the red row; they now read `canonical-stratified-msm-identity` `msm[W][V=2]`,
+the other committed paired row red on its calibration leg alone (no failed fits).
 
 ## 6. Docs
 
