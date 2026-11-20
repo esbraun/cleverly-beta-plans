@@ -1,14 +1,16 @@
 # PRIORITY: fix study
 
-## Runner brief: mtp-density-tails declared run, assembly (local queue)
+## Runner brief: mtp-density-tails declared run, assembly (cloud or local)
 
 Row Fix-9, study `mtp-density-tails`. This brief is mechanical: follow it exactly and make no
-design choice. It is the last step of the study's declared run, a **local queue** item (Q10) that
-runs once all eleven cloud parts of `runner-brief-declared.md` have pushed. It runs at the
+design choice. It is the last step of the study's declared run: runner K3 of
+`runner-brief-cloud-regenerations.md` (formerly local queue item Q10). It runs on a 4-core cloud
+runner or on the local machine, once all eleven cloud parts of `runner-brief-declared.md` have
+pushed. It needs no R and no Docker. It runs at the
 **declaration commit `58538bfa`** (`58538bfa7ce7a5395afa2137aa447db1b707e81e`). It checks each part's reported commit, copies the parts'
 checkpoints into the declared run's scratch, and runs `regenerate.py` once. That run reuses the
 20,200 heavy keys and fits the density, DR, `ic_gap`, `cluster_warning` and primary cells itself,
-about 3 CPU-h (under 1 h at 16 jobs). Then it commits the artifacts.
+about 3 CPU-h (about 1 h on 4 cores, under 1 h at 16 jobs). Then it commits the artifacts.
 
 ## What the runner must never do
 
@@ -50,7 +52,7 @@ about 3 CPU-h (under 1 h at 16 jobs). Then it commits the artifacts.
    ```bash
    export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
           VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-   export PYTHONPATH="$PWD" JOBS=16
+   export PYTHONPATH="$PWD" JOBS="$(nproc --all)"
    export WORK="$(cd .. && pwd)/fix9-assembly"; mkdir -p "$WORK/parts"
    ```
 
@@ -135,7 +137,7 @@ Rerun the run guard (Setup step 3), then:
 
 ```bash
 nohup .venv/bin/python tests/canonical/mtp_density_tails/regenerate.py \
-  --output "$WORK/declared" --jobs "$JOBS" > "$WORK/regenerate.log" 2>&1 &
+  --output "$WORK/declared" --jobs "$JOBS" > "$WORK/regenerate.log" 2>&1 < /dev/null &
 echo $! > "$WORK/pid"
 sleep 60; grep -m1 "run scratch" "$WORK/regenerate.log"
 ```
@@ -146,13 +148,16 @@ lines: each heavy stream (`classifier_*`, `classifier_dr_*`, `control_*`, `longi
 report every one of its replicates reused. A heavy stream that starts fitting instead means a
 copy went wrong: stop the run and report, because fitting it locally would take a day.
 
-Keep the session active until the process exits:
+Launch it exactly so, from an ordinary foreground command. In a cloud session, never pass the
+run to the tool's background option: that option stops its task after 2 hours (part P8 lost its
+run that way). Keep the session active until the process exits, with this as one foreground
+command, again and again, never ending your turn while the run is unfinished:
 
 ```bash
 sleep 240; kill -0 "$(cat "$WORK/pid")" 2>/dev/null && echo RUNNING || echo EXITED; tail -3 "$WORK/regenerate.log"
 ```
 
-**If the machine restarts**, rerun Setup steps 3 and 4 and `export SCRATCH=...`, then run Step 3's
+**If the machine restarts, or the process is gone before it finished**, rerun Setup steps 3 and 4 and `export SCRATCH=...`, then run Step 3's
 command again with a **new, empty** `--output` (for example `"$WORK/declared-2"`). The run resumes
 from its scratch, and `run.log` records what it reused. If the driver refuses with `another
 driver holds .../_lock` and no `regenerate.py` process exists, remove only `$SCRATCH/_lock`.

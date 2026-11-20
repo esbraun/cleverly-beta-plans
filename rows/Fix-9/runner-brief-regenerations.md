@@ -9,6 +9,10 @@ every registered study that section 5.3 of the plan lists as moved. Every run is
 pins everything. Each run regenerates its whole study and commits only that study's artifacts, on
 its own result branch.
 
+(Correction, 2026-11-20: the local machine is down. Q3, Q9b, Q9c and Q10 now run in the cloud as
+K4, K1, K2 and K3 of `runner-brief-cloud-regenerations.md`. Q2, Q4 to Q8 and Q9a need R and stay
+in the local queue.)
+
 The brief has three sections:
 - **cloud parts G1 to G4**, one 4-core runner each, at most 55 CPU-h each;
 - **local queue items Q1 to Q10**, which need R or the local Docker reference image, or exceed a
