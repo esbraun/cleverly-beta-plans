@@ -1,0 +1,18 @@
+{
+ "fixtures": true,
+ "pilot_keys": 30,
+ "agreeing_keys": 30,
+ "keys_with_a_flip": 0,
+ "measured": {
+  "gradient": 1.0211849617765741e-10,
+  "probability": 6.562058119108372e-10,
+  "risk": 4.503363015828654e-09,
+  "estimate": 1.1234957408845503e-10,
+  "std_error": 2.9809488211185453e-12
+ },
+ "delta_active": 1.021184961776574e-09,
+ "delta_risk": 4.503363015828654e-08,
+ "tolerance_estimate": 1.1234957408845503e-09,
+ "tolerance_std_error": 2.980948821118545e-11,
+ "rule": "delta for decision margins comes only from quantities at fixed decisions: the\ngradient change at each solution (active-set delta, gradient units) and the CV-risk change at each\nfixed candidate index or penalty (risk delta). The estimate and standard-error tolerances come only\nfrom pilot keys whose every discrete decision agrees (selection, final step, patience stop,\nderivative penalties, active sets). Each is 10 times the largest measured change, with a floor of\n1e-12 so an all-zero measurement does not make every rounding a defect."
+}

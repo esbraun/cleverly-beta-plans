@@ -1,0 +1,12 @@
+mtp 20000 1 ok 738.6 MiB
+sdr_mtp 20000 1 ok 747.2 MiB
+msm 20000 1 ok 251.5 MiB
+sdr_surv 20000 1 ok 470.3 MiB
+ipsi_surv 20000 1 ok 493.7 MiB
+hz_separable 20000 1 ok 1109.8 MiB
+mtp 20000 default ok 738.7 MiB
+sdr_mtp 20000 default ok 747.4 MiB
+msm 20000 default ok 251.5 MiB
+sdr_surv 20000 default ok 469.8 MiB
+ipsi_surv 20000 default ok 495.1 MiB
+hz_separable 20000 default ok 1122.4 MiB

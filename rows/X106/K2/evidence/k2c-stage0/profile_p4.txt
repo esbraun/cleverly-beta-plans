@@ -1,0 +1,23 @@
+unprofiled p=4: 3.43 s
+         38209 function calls in 3.351 seconds
+
+   Ordered by: internal time
+   List reduced from 124 to 14 due to restriction <14>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      385    0.894    0.002    0.899    0.002 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:369(objective)
+      218    0.753    0.003    0.844    0.004 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:401(_cd_class)
+      203    0.688    0.003    0.895    0.004 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:474(_hessian_parts)
+      109    0.305    0.003    0.441    0.004 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:188(_smooth_gradient)
+      312    0.235    0.001    0.237    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+     2581    0.152    0.000    0.152    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       99    0.147    0.001    1.878    0.019 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:443(_descend)
+       99    0.044    0.000    0.931    0.009 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:503(_polish)
+      221    0.026    0.000    0.026    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:96(_clip)
+      109    0.023    0.000    0.468    0.004 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:253(_kkt)
+       99    0.017    0.000    3.252    0.033 /home/user/cleverly-tmle/src/cleverly/learners/_l1_logistic.py:612(_solve)
+      103    0.010    0.000    0.015    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py:2434(lstsq)
+     2021    0.007    0.000    0.032    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:66(_wrapreduction)
+      204    0.006    0.000    0.007    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:170(ones)
+
+

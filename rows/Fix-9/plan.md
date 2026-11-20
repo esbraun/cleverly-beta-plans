@@ -2471,6 +2471,76 @@ records replay. In the commit that lands its regenerated artifacts, each study t
 the new artifacts. Without both, the refit-record test and the screen tests fail. `mtp-density-tails`
 gets its screen row at registration (table above).
 
+**Band-rerun bookkeeping** (2026-11-20, coordinator's choice of option 1, guarded). Three
+regenerated studies are planned studies of the band wave (`tests/canonical/band-rerun-plan.json`):
+`dose-response`, `canonical-stratified-incremental-msm` (Q6) and `longitudinal-mtp` (Q7). A full
+regeneration replaces the baseline or composite that the plan and `band-rerun-decision.json`
+describe, so three `test_band_rerun.py` tests fail (one-unit install state, the plan's baseline
+hash, the decision's band reading). Local commit `f0b1ad94` on `fix9/landing` (on the landing base:
+`58538bfa` plus the `dose-response` result commit `465bea19`; unpushed until the landing PR is
+assembled) adds `band_rerun.REGENERATED` (slug, run commit, reason) and `WAVE_INSTALL_COMMIT`
+(`1fcb07ee`, the Wave 2 install). `installed_state` reads a listed study `regenerated`, and the plan
+check and the decision check pass over it, only while its committed manifest has no `composite`,
+no `generation_mode`, a clean tree at the listed commit, and that commit descends from
+`1fcb07ee`; otherwise it raises or reports. A mutation test turns a composite, the band-rerun mode,
+an older run and an unclean tree each into a failure (and a deliberate removal of the composite
+check fails it). The plan, its hash and the decision are unchanged. CI's test job checks out
+shallow, so there the ancestry is not read and the listed commit is held to the manifest alone;
+`test_every_regenerated_study_descends_from_the_wave_install` reads it where history exists and
+skips in a shallow checkout. As Q6 and Q7 land, each adds its entry to `REGENERATED` with its run
+commit (`58538bfa`) in the commit that merges its artifacts.
+
+**Landing bookkeeping per regenerated study.** In the commit that merges a study's artifacts:
+1. its `CURRENT` entry and refreshed screen row (above);
+2. `python -m tests.studies.evidence.document --slug <slug>` (tables, quoted values, red-cell
+   ledger), then the validation-grid row's headline numbers by hand;
+3. prose the generator does not write, through the docs procedure (prose check, docs build);
+4. its `REGENERATED` entry if it is a band-wave planned study (`dose-response`, Q6, Q7);
+5. a logit `interval-audit.parquet`, where one exists, retired as the regenerations brief says
+   (`mtp-pricing`).
+
+For `dose-response` (G1, `465bea19`; reading in `probes/regen-dose-response/`, accepted
+2026-11-20): `CURRENT` "regenerated under the shipped intervals (Fix-9)" and the refreshed screen
+row (trial: `test_asymmetric_audit` 42/42; the `REPLAY_CAUSES` entry stays, a unit test reads it);
+the generator's 29 accuracy and 11 property lines, `max_standardized_bias` 0.0308 -> 0.0302,
+`min_coverage` 0.9215 -> 0.9207; the validation-grid row "worst standardized bias 0.0302, lowest
+coverage 0.9207" (counts 27/27 and 7/7 unchanged); `docs/technical-reference/dose-response.md`
+192-194 (stratified pair: Kish size 136, all but 3 of 4,000 fits unlabelled, coverage 0.921, SE
+ratio 0.96; tail pair 0.922 unlabelled, 0.948 labelled) and 254 (0.9207, 0.030); `docs/roadmap.md`
+X95 1747-1748 (the same pair-support numbers); `method-evidence/dose-response.md` 35, where "32 at
+n = 4,000" is now the core before the outer bins are refined (49 bins on replicate 0); its
+`REGENERATED` entry (already in `f0b1ad94`). No red-cell ledger entry and no interval audit.
+**PR text, restart note:** the declared run restarted once in its property phase; the resumed run
+reused the cached Python phase and 9,702 property checkpoints under the same resume key
+(`47e098e10bd5`: the same commit, clean tree and library versions), and its `run.log` covers only
+the resumed segment (00:24:34 to 00:42:33 on 2026-11-20, 1,078.6 s). The first segment's start and
+wall time come from the runner's report.
+
+For `shift-policies` (K1, `09fe39c5`; reading in `probes/regen-shift-policies/`): properties
+21/21 and performance 10/10 on both sides, no flip; the one verdict change is the paired
+`ate_policy[+0.25 vs natural course]` row, inconclusive -> equivalent (calibration excess bound
+0.064762 -> 0.012462, resolution 0.043925 -> 0.009881), all movement from Fix-9's density (a
+refit at origin/main reproduces main's rows, 58538bfa the regenerated ones, lmtp rows
+untouched). Bookkeeping: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and the
+screen row now `current`; the generator's 12 accuracy, 9 agreement and 23 property lines,
+`paired_tests_passed` 4 -> 5, `max_margin_utilization` 0.2745 -> 0.1918 (bias 0.0564 and coverage
+0.9437 unchanged); the evidence page's intro and the RM18 history moved from Limits to the
+agreement section (eight limits); the validation-grid row "5/5 paired ... pass", "eight declared
+limits; reporting, not gated". Not a band-wave study, so no `REGENERATED` entry (confirmed:
+absent from `band-rerun-plan.json`). No interval audit. 320 core bins are not refined at n = 2,000
+(replicates 0-2), so the page's "320 bins" stays. The regenerated manifest declares the failure bounds
+(`failure_bound`), so the page's summary table gains the four `margin:*failure*` rows (0.01, 8
+allowed per side); `test_method_evidence` refused the page without them.
+For RM18 CD (K2, `55f922bd`): the pin in `test_rm18_comparator_density_diagnostic.py` is
+(0.012462, 0.009881); reading `unresolved` (Cb's D 0.0724 -> 0.0005, D_Cb - D_L covers 0). The
+owner `RM18-comparator-density` retires on the d91a8c51 and fa3f1c82 precedents: its `CLAIMS`
+entry, the support-disposition owner and T21 row, `MEASURED_LIMITS["T21"]` and T21's limit line,
+the roadmap owner row (replaced by a "former owner" paragraph saying the Fix-9 density closes the
+calibration leg), red-cells.md regenerated (214 -> 213 cells, 45 -> 44 studies), the diagnostic
+README and the point-survival-policies docstring tense. `test_red_cell_ledger`'s paired-verdict
+mutations read the red row; they now read `canonical-stratified-msm-identity` `msm[W][V=2]`,
+the other committed paired row red on its calibration leg alone (no failed fits).
+
 ## 6. Docs
 
 Every Fix-9 docs line that cites Díaz et al. (2023) names "arXiv v4 (2006.01366v4)" and its arXiv

@@ -1,0 +1,5 @@
+{"est": "hz_back", "T": 4, "R": 4, "folds": 3, "H": 4, "J": 2, "P": 2, "levels": 2} n=20000 fam=hazard_backward width=9 peak=96.5MiB margined/peak=1.973 pred/peak=1.973 ok 91s
+{"est": "hz_path", "T": 4, "R": 4, "folds": 3, "H": 4, "J": 2, "P": 2, "levels": 2} n=20000 fam=hazard_paths width=6 peak=172.9MiB margined/peak=1.221 pred/peak=1.221 ok 21s
+{"est": "sdr_surv", "T": 8, "R": 4, "folds": 3, "H": 8, "J": 2, "P": 2, "levels": 2} n=5000 fam=sdr width=17 peak=213.8MiB margined/peak=1.354 pred/peak=1.354 ok 6s
+{"est": "ipsi_surv", "T": 8, "R": 4, "folds": 3, "H": 8, "J": 2, "P": 2, "levels": 2} n=5000 fam=ipsi width=17 peak=215.7MiB margined/peak=1.346 pred/peak=1.346 ok 9s
+{"est": "hz_path", "T": 8, "R": 4, "folds": 3, "H": 8, "J": 2, "P": 2, "levels": 2} n=5000 fam=hazard_paths width=10 peak=84.8MiB margined/peak=1.230 pred/peak=1.230 ok 25s

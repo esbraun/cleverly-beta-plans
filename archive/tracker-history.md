@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X101 (closed 2026-11-20)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 69 | X101 Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | plan rev 2 (`rows/X101/plan.md`, review `plan-review.md`). Core (#657) and PR 1 (#671) merged; parts (b) and (d) remain | cloud thread "Review refutation and sensitivity coverage" | parts (b) and (d) |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 7b | 2 | X101 assessment of continuous-time survival fits | row 69; roadmap tier 2 order X91, X6, X101 |
+
+- 2026-11-14 06:2x: refutation and sensitivity coverage review (cloud thread "Review refutation and sensitivity coverage", abqnh4, Eric 05:22Z via the coordinator): Fix-15 (confirmed assessment defects and the missing sweep kinds, rank 1c) and X101 (assessment of continuous-time survival fits) opened and claimed; X102 reserved for refutation and sensitivity of the adaptive TMLE of a trial with external data (roadmap only, on demand). Evidence `rows/X101/coverage-review.md`.
+- 2026-11-14 12:xx: X101 plan rev 2 after review 1 (amend then implement, all findings adopted); X105 claimed (roadmap only): negative-control, generated-outcome and resampling refits of continuous-time survival fits. Fix-15 PR 2 is cleverly-tmle #666 (CI), PR 3 (refutation p-values read the control fit's Wald test) reviewed.
+
 ### Fix-3 (closed 2026-11-18)
 
 | order | row | status | owner | next step |

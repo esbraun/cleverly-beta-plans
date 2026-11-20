@@ -1,0 +1,8 @@
+HW (('categorical', 'continuous'), False, False) 10
+HW (('categorical',), False, False) 1766
+HW (('categorical',), False, True) 33
+HW (('categorical',), True, False) 628
+HW (('categorical',), True, True) 154
+HW (('continuous',), False, False) 208
+HW (('mixed',), False, False) 165
+254 passed, 27 deselected, 29 warnings in 133.55s (0:02:13)

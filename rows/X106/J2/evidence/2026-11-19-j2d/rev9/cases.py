@@ -30,13 +30,20 @@ from cleverly.msm import MSM
 from tfix import make
 
 SEED = 20261114
-DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm")
+DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm",
+                density="binned", sim=False)
 SHIFTS = [0.0, 0.2, -0.2, 0.4]
 SURVIVAL = {"ltmle_surv", "sdr_surv", "ipsi_surv", "hz_back", "hz_path", "hz_policy"}
 
 
 def logistic():
     return LogisticRegression(max_iter=1000)
+
+
+class IndexLogistic(LogisticRegression):
+    """Rev 11d: a logistic hazard that reads only the bin index (``bin_design = "index"``), as the MTP
+    studies' oracle hazards do."""
+    bin_design = "index"
 
 
 def settings(case):
@@ -52,7 +59,15 @@ def settings(case):
         if case["outcome"] == "linear" and not hazard:
             # the refits of cells the unpenalized GLM refused as singular (refit.py)
             kw["outcome_learner"] = LinearRegression()
-    kw["simultaneous"] = False
+    kw["simultaneous"] = bool(case["sim"])  # rev 11e: the band on (default False, as every earlier cell)
+    if case["density"] == "index":  # rev 11d: the index-only bin design
+        kw["treatment_learner"] = IndexLogistic(max_iter=1000)
+    elif case["density"] == "classifier":  # rev 11d: the classifier density ratio
+        kw["ratio"] = "classifier"
+    if case["density"] != "binned":
+        # rev 11d: the candidate guard (rev 11c) counts these routes as binned and would refuse the
+        # calibration fits; the budget does not change the fit or the counts.
+        kw["max_memory_bytes"] = 2**60
     if hazard:
         kw["survival_model"] = "hazard"
         kw.pop("pseudo_learner", None)
@@ -156,7 +171,7 @@ def build(case, n):
     else:
         outcome = [f"Y{t}" for t in nodes] if survival else "Y"
     cols = dict(outcome=outcome, treatment=[f"A{t}" for t in nodes],
-                baseline=["W1", "W2"] + [f"X{k + 1}" for k in range(case["P"] - 2)],
+                baseline=["W1", "W2"][:min(case["P"], 2)] + [f"X{k + 1}" for k in range(case["P"] - 2)],  # P 1: W1 only (rev 11c)
                 time_varying=[[] for _ in nodes] if est in ("hz_path", "hz_policy") else tv)
     if case["censor"]:
         cols["censoring"] = [f"C{t}" for t in nodes]

@@ -1,0 +1,3 @@
+{"est": "sdr", "T": 8, "R": 4, "folds": 10, "H": 1, "J": 1, "P": 128, "levels": 2} n=5000 fam=sdr width=143 peak=82.6MiB margined/peak=1.554 pred/peak=1.554 ok 12s
+{"est": "ipsi", "T": 8, "R": 4, "folds": 10, "H": 1, "J": 1, "P": 128, "levels": 2} n=5000 fam=ipsi width=143 peak=102.7MiB margined/peak=1.418 pred/peak=1.418 ok 34s
+{"est": "ltmle_surv", "T": 8, "R": 4, "folds": 10, "H": 8, "J": 2, "P": 32, "levels": 2} n=5000 fam=ltmle width=47 peak=68.9MiB margined/peak=1.694 pred/peak=1.694 ok 21s
