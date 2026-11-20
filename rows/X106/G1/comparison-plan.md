@@ -1,6 +1,6 @@
 # X106 part G1 comparison plan: replayable subset and banded-placebo draws
 
-Rev 2, 2026-11-20. Rev 2 adopts every finding of [design review 1](design-review.md) on G1 (findings 1 to 8 and 22; 3 major, 4 minor, 1 nit). Plan: `rows/X106/plan.md` rev 3, section 3.7 G1. Procedure:
+Rev 2.1, 2026-11-20 (amendments before any acceptance pair: section "Amendments 2.1"). Rev 2 adopts every finding of [design review 1](design-review.md) on G1 (findings 1 to 8 and 22; 3 major, 4 minor, 1 nit). Plan: `rows/X106/plan.md` rev 3, section 3.7 G1. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Harness and counting rules:
 part A's (`rows/X106/A/comparison-plan.md`, "Harness" and "Counts and rules"), reused unchanged
 except where this plan says otherwise.
@@ -203,6 +203,17 @@ Failure route: if a memory cell misses its floor, the packet reports it and the 
 REVISE (the floors are allocation bounds, so a miss means the draws were not the retained peak).
 If a wall-time cell fails, the fallback is retaining `uint32` index arrays at the two-pass sites
 under its own revised plan.
+
+## Amendments 2.1 (2026-11-20, before any acceptance pair)
+
+Recorded after the implementation and smoke runs (one unpaired run per arm, `evidence/2026-11-20/smoke.jsonl`), before any pilot pair.
+
+- M3 floor: the baseline tracemalloc run (`harness/s3size.py`, 100k) retains 8.02 bytes per row per replacement data set, so the floor stays 192 MB.
+- Learners: the banded cells (M3, T2, M5) use the classifier density ratio with the dose law's point learners (`tests/dose_declarations.py`). The density-ratio refit takes 79 s at 100k against 4.7 s for the classifier, which would put M3 at about four hours per process.
+- Budgets: M1 1,200 s, M2 and M3 3,600 s per process (100 refits at 1m or 300k), T2 300 s, M5 900 s. The rev 2 budgets were set before any refit was timed; a budget only censors, it moves no rule.
+- M4 runs at n = 5,000: one continuous-survival fit with the Cox learners takes 564 s at 20,000 rows. It stays descriptive.
+- Harness: `evidence/2026-11-20/harness/` (`measure.py` one call per process, `drive.py` pairs in seeded random order, `analyze.py` the count rule and acceptance bounds). M1 to M3 go to a runner thread with `runner-brief.md`.
+- Witness deviations accepted by the implementation review (`implementation-review.md`): W1's real-estimator check compares the reported values (the stub W1 shows every refit's input is identical); W4 allows one recorded state per draw (45 KiB over 45 draws) and runs survival at n = 2,000 and the banded cell at n = 5,000 to keep the fast tier fast.
 
 ## Deliverables
 
