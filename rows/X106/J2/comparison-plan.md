@@ -2328,3 +2328,36 @@ node". The prediction is unchanged. Calibrating mixed nodes is left for later.
 - **8.** An explicit witness checks that a `None` or `SuperLearner` treatment learner counts as
   binned.
 - **9.** The reference drops the plan wording, and states that `c_k` is in units of 8n bytes.
+
+### Amendment after the band runs
+
+The declared term failed the floor, as this revision allowed. With `BAND` outside MARGIN, the
+band-on cells read down to 1.30: the `mtp` classifier at n 2,000 and 5,000
+(`band_check-outside.out`). The measured band increment, band-on peak minus band-off peak, runs
+from 0 to 1.85 buffers. It is largest on survival fits with many estimates, because the band
+runs over every horizon.
+
+The term moves inside MARGIN:
+
+    predicted = MARGIN · (repeats · draw + max(workers, bootstrap) + BAND),  BAND = 2 · block(n) · 8n
+
+The term applies whenever `simultaneous` is True.
+
+**Results** (`band_check.out`, 280 cells, the rev 11d constants):
+
+- band-on cells read 1.54 to 5.02;
+- band-off cells read at least 1.35.
+
+Three band-on cells read above 3.5. All three are `hazard_separable` at T 2 with traced peaks
+under 20 MiB:
+
+- n 2,000, R 2: 5.02;
+- n 2,000, R 4: 4.08;
+- n 5,000, R 2: 3.58.
+
+The two at n 2,000 lie outside that family's fitted range. On fits that small, a fixed band
+buffer of 2 to 8 MiB dominates.
+
+**Wording.** The refusal's bound sentence changes to "At one worker it can exceed the true peak by
+up to 3.5 times, more on fits under about 20 MiB with the simultaneous band on, and more with
+n_jobs > 1." The technical reference states the band term and these readings.

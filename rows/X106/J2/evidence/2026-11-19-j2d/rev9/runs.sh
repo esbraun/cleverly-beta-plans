@@ -98,3 +98,5 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # Rev 11e (declared before these runs, after review-j2d-rev11cd.md): the band on and off, checked.
 # $P grid.py 2000 band.jsonl band; $P grid.py 5000 band.jsonl band; $P grid.py 20000 band.jsonl band; $P grid.py 100000 band.jsonl band
 # $P band_check.py band.jsonl > band_check.out   (every band-on cell >= 1.32 under rev 11d constants + BAND)
+# Rev 11e amendment (after band_check-outside.out failed the floor at 1.30): BAND inside MARGIN.
+# J2D_BAND_INSIDE=1 $P band_check.py band-2k.jsonl band-5k.jsonl band-20k.jsonl band-100k.jsonl > band_check.out
