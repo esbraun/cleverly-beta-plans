@@ -83,5 +83,6 @@ for r in rows:
         w, m = wm(fam, c["folds"]); k = min(r["n_jobs"], c["folds"])
         pred = MARGIN * (m * d + k * w * d + r["n_jobs"] * WORKER + HELPER)
     ratio = pred / r["adjusted"]; low = min(low, ratio)
-    print(f"{c['est']:12} F{c['folds']:>2} boot{c.get('boot', 0)} n{r['n']:>6} j{r['n_jobs']}  {ratio:.2f}")
+    label = f"{c.get('density', 'binned')} B{c['B']}" if c["est"] in ("mtp", "sdr_mtp") else ""  # rev 11e: route and B
+    print(f"{c['est']:12} {label:16} F{c['folds']:>2} boot{c.get('boot', 0)} n{r['n']:>6} j{r['n_jobs']}  {ratio:.2f}")
 print(f"lowest: {low:.2f}")

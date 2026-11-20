@@ -21,5 +21,6 @@ one() {
   echo "$s exit $rc rows $(grep -c "\"study\": \"$s\"" $J2D_CELLS_OUT 2>/dev/null) refusals $(grep -c 'LongitudinalMemoryError' $OUT/log)"
 }
 export -f one; export HERE WT P
-ls $WT/tests/canonical | grep -v __ | xargs -P 4 -I{} bash -c 'one {}' >> $HERE/cellsall.log 2>&1
+# resume: skip what the log already lists; only directories with a regenerate.py
+for s in $(ls $WT/tests/canonical); do [ -f $WT/tests/canonical/$s/regenerate.py ] || continue; grep -q "^$s exit" $HERE/cellsall.log 2>/dev/null || echo $s; done | xargs -P 4 -I{} bash -c 'one {}' >> $HERE/cellsall.log 2>&1
 echo done >> $HERE/cellsall.log

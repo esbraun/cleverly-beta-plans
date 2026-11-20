@@ -1,121 +1,216 @@
 # X106 J2d acceptance: the longitudinal memory guard
 
-Outcome: every acceptance item passes. Two registered studies, `longitudinal_mtp` and
-`longitudinal_sdr`, are predicted above the local per-worker share. Under the plan that stops
-the PR for a decision. Eric chose a bins calibration (rev 11c), and that is done. The two studies
-are now inside the calibrated range, and their prediction is still 2.2 GiB. The local `--jobs`
-question for them goes back to Eric with this packet.
+Outcome: every acceptance item passes on the final candidate. The first packet (on `98082ffa5`)
+was reviewed REVISE (`acceptance-review-j2d.md`). That review found that the guard counted a
+binned density for fits that never build one, and that the registered-cell probe had missed
+studies. Rev 11d and rev 11e fixed both, and the implementation review then found the uncounted
+simultaneous band and the uncalibrated mixed nodes. No registered study is above either machine's
+per-worker share any more, so the local `--jobs` question no longer arises.
 
 - Baseline: main `8e339be`.
-- Candidate: `claude/x106-part-j2d` at `98082ffa5`, which is rev 11b plus rev 11c.
-- Plan: `comparison-plan.md`, sections "Rev 11", "Rev 11b" and "Rev 11c" with its three
-  amendments.
-- Reviews:
-  - design: `design-review-j2d-rev11.md`, READY WITH CHANGES;
-  - design: `design-review-j2d-rev11c.md`, READY WITH CHANGES, all findings applied in the third
-    amendment;
-  - implementation: `review-j2d.md`, READY on the second pass.
+- Candidate: `claude/x106-part-j2d` at `6a6e88589`.
+- Plan, all in `comparison-plan.md`:
+  - "Rev 11" and "Rev 11b";
+  - "Rev 11c" with three amendments;
+  - "Rev 11d";
+  - "Rev 11e" with one amendment.
 - Machine: cloud class, 4 cores, 15 GiB, threads at 1.
-- Evidence: `evidence/2026-11-20-j2d-accept/` and `evidence/2026-11-19-j2d/rev9/`.
+
+| review | file | verdict |
+| --- | --- | --- |
+| design, rev 11 | `design-review-j2d-rev11.md` | READY WITH CHANGES, applied as rev 11b |
+| design, rev 11c | `design-review-j2d-rev11c.md` | READY WITH CHANGES, applied in the third amendment |
+| implementation, to `ac50f857e` | `review-j2d.md` | READY on the second pass |
+| implementation, rev 11c to 11e | `review-j2d-rev11cd.md` | see its second pass |
+| acceptance, first packet | `acceptance-review-j2d.md` | REVISE, answered by rev 11d and this packet |
 
 | item | measure | result | limit | verdict |
 | --- | --- | --- | --- | --- |
-| bitwise | 48 configurations of the J2 harness, base `8e339be` against the candidate (`bitcompare-final.out`; first run on `ac50f857e`, `bitcompare.out`) | 48 of 48 equal; the 2 refusals unchanged | all equal | pass |
-| cost | `check_fit` at 100k, median of 5, 8 families (`cost-final.out`) | worst median 0.254 ms; the first call reaches at most 1.19 ms | median ≤ 1 ms | pass |
-| registered cells | every registered study whose fits reach `LTMLE`, `SDR` or `IPSI`, with the hook recording each guarded fit (`cells.jsonl`, `cells-final.jsonl`) | 30 studies, 237 fits, 0 refusals | none refuses | pass |
-| per-worker share | each study's largest prediction against 4 GiB (cloud, 16 GiB over 4) and 1.5 GiB (local, 24 GiB over 16) | all within 4 GiB; two studies above 1.5 GiB (2.2 GiB) | above the share stops for a decision | decision taken (rev 11c); `--jobs` asked |
-| rev 11c fitted cells | continuous families after the refit (`rev9/fit.out`) | 1.35 to 2.19 | ≥ 1.35 and ≤ k 3.5 | pass |
-| rev 11c held out | `bins_check` cells: T 8 and F 10 at B 320, n 2,000; B 20 at n 5,000 | 1.38 to 2.08 | ≥ 1.32 | pass |
-| floor check | `extbox.py`: checked cells inside a fitted range or box below 1.32 | none | none | pass |
-| RSS at B 320 | RSS rise over the traced peak, n 2,000 (`rss11c.jsonl`) | 1.00 | ≤ 1.32 | pass |
-| cold workers at high B | B 160 and 320, n 2,000, j 1, 2 and 4 (`coldterm.out`) | 1.48 to 1.94 | ≥ 1 | pass |
-| fast tests | `test_longitudinal_memory_guard.py`, the H17 tests, prose | 88, 36 and 25 passed | all pass | pass |
+| bitwise | the 48 configurations of the J2 harness, base `8e339be` against the candidate (`bitcompare-11e.out`) | 48 of 48 equal; the 2 refusals unchanged | all equal | pass |
+| cost | `check_fit` at 100k, 1,000 calls for each of the 8 families (`cost-11e-1000.out`) | worst median 0.152 ms, largest single call 0.755 ms | median ≤ 1 ms | pass |
+| registered cells | every directory in `tests/canonical/` (201 entries), real guard on, isolated cache (`cells-all.jsonl`, `cellsall.log`) | 62 studies reach the guard; 518 fit records; 0 refusals | none refuses | pass |
+| per-worker share | each study's largest prediction plus the rev 11e band bound, against 4 GiB (cloud) and 1.5 GiB (local) | largest 1.33 GiB (`long_horizon_sdr`) | within both | pass |
+| fitted cells, rev 11c and 11d families | `rev9/fit.out` | binned continuous 1.35 to 2.19; index-only 1.35 to 2.39; classifier 1.35 to 1.56 | ≥ 1.35 and ≤ k 3.5 | pass |
+| held out | `bins_check` and `dens_check` (`rev9/fit.out`) | 1.34 to 2.08 | ≥ 1.32 | pass |
+| floor check | `extbox.py`: checked cells inside a fitted range or a box below 1.32 | none | none | pass |
+| band | 280 cells with the band on and off (`rev9/band_check.out`) | band on 1.54 to 5.02; band off at least 1.35 | ≥ 1.32 | pass; above k, see below |
+| RSS | RSS rise over the traced peak: binned B 320 at 2k (`rss11c.jsonl`); index-only B 320 at 20k (`rss11d.jsonl`) | 1.00; 0.90 | ≤ 1.32 | pass |
+| cold workers | 92 parallel runs, 2,000 to 100,000 units (`rev9/coldterm.out`; ratios from j 2 and 4) | 1.29 to 1.94 | ≥ 1 | pass |
+| fast tests | the memory-guard file, the H17 tests, the mixed-node tests, prose, links, refusals | 112, 36, 87, 25, 5,128 and 28 passed | all pass | pass |
 
 ## Registered cells
 
-`cells.sh`, `cells2.sh` and `cells3.sh` ran each study's `regenerate` on the candidate with
-`--primary-only --skip-properties --allow-failures`. Studies with a reference prefix ran at 100
-replicates. For the long-horizon studies the hook skipped repeats of a recorded fit shape
-(`J2D_CELLS_MAX=2`). The hook (`hook/sitecustomize.py`) records each fit's counts and prediction,
-then runs the real guard. Some exit codes are non-zero. Each comes from the harness after the
-fits, for example a coverage gate on two replicates or a missing parity file. None is a guard
-refusal; every `log` was searched. `cells-final.jsonl` holds the two continuous studies, re-run
-on `98082ffa5`. The table gives each study's largest prediction.
+`cellsall.sh` ran every directory in `tests/canonical/` with `--primary-only --skip-properties
+--allow-failures`. Each run had a 20-minute timeout, and `HOME` pointed at an isolated cache. The
+hook (`hook/sitecustomize.py`) records each guarded fit's counts and prediction and then runs the
+real guard. After two records of a fit shape, it skips that shape's later fits with a recordable
+`DataError`.
 
-| study | fits | family | n | T | plans | folds | MiB | in range |
-| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `categorical_ltmle` | 2 | ltmle | 2,000 | 2 | 5 | 1 | 4.4 | no |
-| `categorical_ltmle_crossfit` | 2 | ltmle | 2,000 | 2 | 5 | 5 | 4.9 | no |
-| `few_cluster_crossfit_ltmle` | 2 | ltmle | 800 | 2 | 3 | 5 | 1.5 | no |
-| `ipsi_repeated` | 4 | ipsi | 8,000 | 3 | 3 | 5 | 47.9 | no |
-| `known_node_mechanisms` | 4 | ltmle | 2,000 | 2 | 2 | 1 | 2.1 | no |
-| `lmtp_clustered_ltmle` | 2 | ltmle | 4,000 | 2 | 3 | 5 | 5.9 | no |
-| `lmtp_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 3.2 | no |
-| `lmtp_ltmle_competing` | 2 | ltmle | 4,000 | 2 | 3 | 1 | 12.1 | no |
-| `lmtp_ltmle_competing_crossfit` | 2 | ltmle | 4,000 | 2 | 3 | 5 | 12.6 | no |
-| `lmtp_ltmle_msm` | 2 | ltmle | 2,500 | 2 | 4 | 5 | 5.2 | no |
-| `lmtp_ltmle_survival` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 4.3 | no |
-| `long_horizon_categorical_ltmle` | 47 | ltmle | 128,000 | 4 | 5 | 1 | 812.5 | no |
-| `long_horizon_ltmle` | 24 | ltmle | 76,000 | 5 | 6 | 1 | 592.8 | no |
-| `long_horizon_sdr` | 48 | sdr | 116,000 | 5 | 4 | 1 | 1,244.9 | no |
-| `longitudinal_incremental_dropout` | 8 | ipsi | 80,000 | 3 | 3 | 5 | 462.2 | no |
-| `longitudinal_mtp` | 8 | ltmle_continuous | 2,000 | 2 | 4 | 5 | 2,220.7 | yes |
-| `longitudinal_repeated_crossfit` | 10 | sdr | 8,000 | 2 | 3 | 5 | 59.2 | no |
-| `longitudinal_sdr` | 10 | sdr_continuous | 2,000 | 2 | 4 | 1 | 2,207.6 | yes |
-| `ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 2.9 | no |
-| `ltmle_msm` | 2 | ltmle | 2,500 | 2 | 4 | 1 | 4.8 | no |
-| `ltmle_repeated` | 2 | ltmle | 3,000 | 3 | 3 | 1 | 8.9 | no |
-| `ltmle_survival` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 4.0 | no |
-| `npcausal_longitudinal_incremental` | 4 | ipsi | 96,000 | 3 | 3 | 5 | 388.2 | yes |
-| `option_ratio_trim` | 2 | ltmle | 2,000 | 2 | 1 | 1 | 1.5 | no |
-| `refuter_calibration_longitudinal` | 4 | sdr | 1,000 | 2 | 2 | 5 | 3.1 | no |
-| `sdr_repeated` | 4 | sdr | 12,000 | 3 | 3 | 5 | 64.4 | no |
-| `stochastic_categorical_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 3.1 | no |
-| `survival_ctmle` | 28 | hazard_one_node | 2,000 | 2 | 2 | 1 | 3.6 | no |
-| `weighted_lmtp_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 3.2 | no |
-| `weighted_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 2.9 | no |
-Most studies are outside the calibrated range only because n is below 5,000, the fitted floor of
-every family except the two continuous ones. Outside the range the prediction still applies; the
-refusal and the preview add one clause saying so.
+Studies with a reference prefix ran at 100 replicates. The two parity studies ran at their 500
+(`cellsparity.sh`). The long-horizon studies take the union of this run and the earlier
+scenario-major pass (`cells3.sh`, in `cells.jsonl`), because their 20-minute runs stopped before
+the last scenarios.
 
-## The two studies above the local share
+A non-zero exit code comes from the harness after the fits. Examples are a coverage gate on two
+replicates, a missing parity file, and a Docker reference build. A search of every log found no
+guard refusal. The 139 directories with no guarded fit are listed in `cellsall.log` with their
+exit codes.
 
-Both studies fit continuous treatments with the study's oracle density bins: 320 at n 2,000
-(`ceil(320 (n / 2000)^(2/3))`). The traced peak is 1.6 GiB per fit on both main and the
-candidate (`bins.out`). Its source is a single transient of about 8 · n · B² bytes in the
-density step. The guard predicts 2.2 GiB, which is 1.38 times that peak. A local run of either
-study at 16 workers already needs more than 1.5 GiB per worker. With the guard, a fit that
-starts while less than 2.2 GiB is free is refused rather than run. The fix that lowers the figure
-would be in the density step, outside J2d.
+The probe ran on `5001e1808`, before the band term. The "with band" column adds the band bound
+`1.35 · 2 · block(n) · 8n` to each study's largest fit, which is at most 86 MiB.
 
-## Rev 11c
+| study | fit records | family | n | T | plans | folds | bins | MiB, probe | MiB, with band | in range |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `long_horizon_sdr` | 110 | sdr | 116,000 | 5 | 4 | 1 | 0 | 1,244.9 | 1,330.9 | no |
+| `long_horizon_categorical_ltmle` | 99 | ltmle | 128,000 | 4 | 5 | 1 | 0 | 812.5 | 896.9 | no |
+| `long_horizon_ltmle` | 47 | ltmle | 76,000 | 5 | 6 | 1 | 0 | 592.8 | 674.2 | no |
+| `longitudinal_incremental_dropout` | 10 | ipsi | 80,000 | 3 | 3 | 5 | 0 | 462.2 | 547.9 | no |
+| `mtp_policy_variance` | 16 | sdr_continuous_index | 6,400 | 2 | 2 | 1 | 695 | 494.9 | 528.7 | no |
+| `npcausal_longitudinal_incremental` | 4 | ipsi | 96,000 | 3 | 3 | 5 | 0 | 388.2 | 467.3 | yes |
+| `mtp_boundaries` | 8 | sdr_continuous_index | 5,000 | 2 | 5 | 1 | 590 | 317.5 | 343.8 | no |
+| `separable_effects` | 4 | hazard_separable | 16,000 | 3 | 4 | 2 | 0 | 254.6 | 338.9 | no |
+| `survival_dr_tmle` | 11 | hazard_one_node | 16,000 | 5 | 2 | 10 | 0 | 59.4 | 143.8 | yes |
+| `sdr_repeated` | 4 | sdr | 12,000 | 3 | 3 | 5 | 0 | 64.4 | 127.6 | no |
+| `eliminated_competing_events` | 6 | hazard_one_node | 16,000 | 3 | 3 | 1 | 0 | 40.9 | 125.3 | no |
+| `longitudinal_repeated_crossfit` | 10 | sdr | 8,000 | 2 | 3 | 5 | 0 | 59.2 | 101.4 | no |
+| `long_horizon_ltmle_parity` | 4 | ltmle | 12,000 | 5 | 4 | 1 | 0 | 33.5 | 96.8 | no |
+| `ipsi_repeated` | 4 | ipsi | 8,000 | 3 | 3 | 5 | 0 | 47.9 | 90.1 | no |
+| `hazard_multinode` | 6 | hazard_paths | 2,000 | 4 | 3 | 1 | 0 | 60.6 | 71.2 | no |
+| `longitudinal_sdr` | 10 | sdr_continuous_index | 2,000 | 2 | 4 | 1 | 320 | 60.3 | 70.9 | no |
+| `longitudinal_mtp` | 8 | ltmle_continuous_index | 2,000 | 2 | 4 | 5 | 320 | 59.5 | 70.1 | no |
+| `vector_mtp` | 6 | ltmle_continuous_index | 2,000 | 2 | 3 | 1 | 320 | 58.1 | 68.7 | yes |
+| `mtp_tuning` | 4 | ltmle_continuous_index | 2,000 | 2 | 1 | 1 | 320 | 57.3 | 67.8 | no |
+| `categorical_incremental` | 4 | ipsi | 8,000 | 2 | 3 | 5 | 0 | 23.8 | 66.0 | no |
+| `long_horizon_lmtp_parity` | 12 | sdr | 8,000 | 5 | 1 | 5 | 0 | 22.7 | 64.9 | no |
+| `mtp_pricing` | 12 | sdr_continuous_classifier | 5,000 | 5 | 3 | 1 | 0 | 26.9 | 53.3 | yes |
+| `lmtp_ltmle_competing_crossfit` | 2 | ltmle | 4,000 | 2 | 3 | 5 | 0 | 12.6 | 33.7 | no |
+| `lmtp_ltmle_competing` | 2 | ltmle | 4,000 | 2 | 3 | 1 | 0 | 12.1 | 33.2 | no |
+| `lmtp_clustered_ltmle` | 2 | ltmle | 4,000 | 2 | 3 | 5 | 0 | 5.9 | 27.0 | no |
+| `ltmle_repeated` | 2 | ltmle | 3,000 | 3 | 3 | 1 | 0 | 8.9 | 24.7 | no |
+| `hazard_time_varying` | 6 | hazard_one_node | 2,000 | 4 | 2 | 1 | 0 | 10.0 | 20.6 | no |
+| `point_survival_hazard` | 4 | hazard_one_node | 2,000 | 4 | 2 | 1 | 0 | 9.7 | 20.2 | no |
+| `hazard_msm` | 4 | hazard_one_node | 2,000 | 4 | 2 | 1 | 0 | 9.7 | 20.2 | no |
+| `point_survival` | 4 | ltmle | 2,000 | 4 | 2 | 1 | 0 | 8.5 | 19.0 | no |
+| `hazard_time_varying_multinode` | 2 | hazard_backward | 2,000 | 3 | 4 | 1 | 0 | 8.5 | 19.0 | no |
+| `hazard_mtp` | 8 | hazard_one_node | 2,000 | 5 | 2 | 1 | 0 | 8.3 | 18.9 | no |
+| `lmtp_ltmle_msm` | 2 | ltmle | 2,500 | 2 | 4 | 5 | 0 | 5.2 | 18.4 | no |
+| `mtp_pricing_censored` | 4 | sdr_continuous_classifier | 2,400 | 3 | 2 | 1 | 0 | 5.7 | 18.3 | no |
+| `point_survival_curve_crossfit` | 2 | hazard_one_node | 2,000 | 5 | 2 | 5 | 0 | 7.8 | 18.3 | no |
+| `point_survival_curve` | 2 | hazard_one_node | 2,000 | 5 | 2 | 1 | 0 | 7.8 | 18.3 | no |
+| `option_stopping_ltmle` | 4 | hazard_one_node | 2,000 | 5 | 2 | 1 | 0 | 7.8 | 18.3 | no |
+| `evalue_limit_coverage` | 2 | hazard_one_node | 2,000 | 5 | 2 | 1 | 0 | 7.8 | 18.3 | no |
+| `survival_node_bounds` | 4 | hazard_one_node | 2,000 | 5 | 2 | 1 | 0 | 7.7 | 18.2 | no |
+| `ltmle_msm` | 2 | ltmle | 2,500 | 2 | 4 | 1 | 0 | 4.8 | 18.0 | no |
+| `point_survival_policies` | 4 | ltmle | 2,000 | 5 | 2 | 1 | 0 | 6.8 | 17.3 | no |
+| `point_survival_crossfit` | 4 | ltmle | 2,000 | 5 | 2 | 5 | 0 | 6.7 | 17.2 | no |
+| `categorical_ltmle_crossfit` | 2 | ltmle | 2,000 | 2 | 5 | 5 | 0 | 4.9 | 15.4 | no |
+| `categorical_ltmle` | 2 | ltmle | 2,000 | 2 | 5 | 1 | 0 | 4.4 | 15.0 | no |
+| `learned_regimen_ltmle` | 2 | ltmle | 2,000 | 2 | 4 | 10 | 0 | 4.3 | 14.9 | no |
+| `lmtp_ltmle_survival` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 0 | 4.3 | 14.8 | no |
+| `ltmle_survival` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 0 | 4.0 | 14.6 | no |
+| `survival_ctmle` | 12 | hazard_one_node | 2,000 | 2 | 2 | 1 | 0 | 3.6 | 14.2 | no |
+| `weighted_lmtp_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 0 | 3.2 | 13.7 | no |
+| `lmtp_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 5 | 0 | 3.2 | 13.7 | no |
+| `stochastic_categorical_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 0 | 3.1 | 13.6 | no |
+| `weighted_ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 0 | 2.9 | 13.5 | no |
+| `ltmle` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 0 | 2.9 | 13.5 | no |
+| `option_markov_order` | 2 | ltmle | 2,000 | 4 | 2 | 1 | 0 | 2.9 | 13.5 | no |
+| `isotonic_binding` | 2 | ltmle | 2,000 | 2 | 2 | 1 | 0 | 2.9 | 13.4 | no |
+| `full_refit_bootstrap` | 2 | ltmle | 2,000 | 2 | 3 | 1 | 0 | 2.8 | 13.3 | no |
+| `known_node_mechanisms` | 3 | ltmle | 2,000 | 2 | 2 | 1 | 0 | 2.1 | 12.7 | no |
+| `option_ratio_trim` | 2 | ltmle | 2,000 | 2 | 1 | 1 | 0 | 1.5 | 12.0 | no |
+| `refuter_calibration_longitudinal` | 4 | sdr | 1,000 | 2 | 2 | 5 | 0 | 3.1 | 8.3 | no |
+| `few_cluster_crossfit_ltmle` | 2 | ltmle | 800 | 2 | 3 | 5 | 0 | 1.5 | 5.8 | no |
+| `boundary_node_ltmle` | 2 | ltmle | 200 | 4 | 2 | 1 | 0 | 0.9 | 2.0 | no |
+| `ltmle_few_cluster` | 2 | ltmle | 225 | 1 | 2 | 1 | 0 | 0.6 | 1.8 | no |
+Most studies are outside the calibrated range only because n is below 5,000, which is the fitted
+floor of every family except the continuous ones. Outside the range the prediction still applies,
+and the refusal and the preview add a clause that says so.
 
-Rev 11c measured 238 new continuous cells:
+Some registered shapes behind rev 11d also lie outside the new families' ranges (review finding 2):
 
-- `bins`: n 2,000 and 5,000, B 40 to 320, with T, R, F and width 4 to 9;
-- `bins_low`: n 2,000, B 5 and 20, T up to 8, F up to 10;
-- `bins_check`: six held-out cells.
+- `longitudinal_mtp`, `longitudinal_sdr`, `mtp_tuning` and `vector_mtp` at width 4;
+- `mtp_boundaries` at B 590;
+- `mtp_policy_variance` at B 695 and in its tail at n 104,400.
 
-It refit only `ltmle_continuous` and `sdr_continuous`. The other seven families' constants are
-byte-identical to rev 11b, and every rev 11b extension box is unchanged.
+Calibrating width 4 and more than 320 bins is left for later.
 
-The first refit, with the rev 9 objective (sum of predictions), read 3.99 on a 3.8 MiB cell,
-above k (`fit11c-sum.out`). The second amendment switched the two families to minimise the sum of
-prediction over peak. That objective was chosen after the data. The design review accepted it
-because the guarantee on fitted cells comes from the constraint and MARGIN, not from the
-objective. The packet records what the switch cost: the acceptance cell at B 20 read 1.39 under
-the sum objective and 1.26 under the relative one, before `bins_low` fitted that corner.
+The acceptance reviewer traced `longitudinal_mtp`'s own fits on `98082ffa5` at 37 to 49 MiB
+(`review-trace.jsonl`). The guard then predicted 2.2 GiB for them, through the binned family. On
+the final candidate the index family predicts about 59 MiB, plus the band.
 
-The continuous families' fitted bounds are now n 2,000 to 100,000, width 4 to 17 and B 5 to
-320, and both registered studies are in range. The rev 11b constants under-covered one interior
-cell, `sdr_mtp` F 5 B 40 at 1.20. It now reads 1.46, and a fast test fails on the old constants.
-The reviewer's leave-one-shape-out refit found interior shapes in other families reading 1.19 to
-1.29, never below 1. The technical reference records this as a limitation of the box predicate.
+## The density route (rev 11d)
 
-The default-library cells (`gap`) of the continuous families read 0.94 (`ltmle_continuous`) and
-0.97 (`sdr_continuous`). The documented default-library range stays 0.94 to 1.40.
+The density step has three routes:
+
+| route | when | traced peak at n 2,000, T 2, R 4, B 320 (`bins.jsonl`, `dens.jsonl`) |
+| --- | --- | ---: |
+| binned | the default | about 1,600 MiB |
+| index-only | the treatment learner sets `bin_design = "index"` | 43 MiB |
+| classifier | `ratio="classifier"` | 3.5 to 3.9 MiB |
+
+Each route is now its own family for LTMLE and SDR, which adds four families fitted on 370 cells:
+
+- index-only: n 2,000 to 100,000, B 20 to 320;
+- classifier: the same n range.
+
+The guard reads `bin_design` from both the learner and its clone, so a learner that loses the
+attribute on cloning falls back to binned, which over-counts. The constants of the other nine
+families are byte-identical to rev 11b.
+
+## Rev 11c: refit of the binned continuous families
+
+Rev 11c measured 238 binned cells and refit `ltmle_continuous` and `sdr_continuous`:
+
+- `bins`: n 2,000 and 5,000, B 40 to 320;
+- `bins_low`: n 2,000, B 5 and 20;
+- `bins_check`: held out.
+
+The first refit, with the sum-of-predictions objective, read 3.99 on a 3.8 MiB cell, above k
+(`fit11c-sum.out`). The two families, and later the four route families, minimise the sum of
+prediction over peak instead. That objective was chosen after the data. The guarantee on fitted
+cells comes from the constraint and MARGIN, so the objective moves only the held-out cells. Under
+both objectives:
+
+| cell | sum | relative |
+| --- | ---: | ---: |
+| `mtp` B 20 at n 2,000 (later fitted by `bins_low`) | 1.39 | 1.26 |
+| `bins_check` (six cells), on the final cell set (`fit-sum-objective.out`, a record only) | 1.35 to 2.19 | 1.38 to 2.08 |
+| largest fitted cell, final cell set | 3.49 (`sdr_continuous`, n 2,000) | 2.19 |
+
+The rev 11b constants under-covered an interior cell, `sdr_mtp` at F 5, B 40, which read 1.20. It
+now reads 1.46, and a fast test fails on the old constants. A leave-one-shape-out refit by the
+rev 11c design reviewer found interior shapes in other families at 1.19 to 1.29, never below 1.
+The technical reference records this as a limit of the box predicate.
+
+## The band and mixed nodes (rev 11e)
+
+Every calibration cell had run with `simultaneous=False`, but the estimators default to `True`.
+With the band on, in-range fits had read 0.49 to 0.82. The term `2 · block(n) · 8n` is the
+multiplier band's reused draw buffer plus its intermediates. It is about 7.8 MiB at 2,000 units
+and 64 MiB at 100,000 units.
+
+Declared outside MARGIN, the term read down to 1.30 (`band_check-outside.out`), below the floor.
+The amendment moved it inside MARGIN. Band-on cells now read 1.54 to 5.02. Three
+`hazard_separable` cells at T 2 with traced peaks under 20 MiB read above 3.5:
+
+| n | R | reading | in that family's range |
+| ---: | ---: | ---: | --- |
+| 2,000 | 2 | 5.02 | no |
+| 2,000 | 4 | 4.08 | no |
+| 5,000 | 2 | 3.58 | yes |
+
+The refusal states this: "At one worker it can exceed the true peak by up to 3.5 times, more on
+fits under about 20 MiB with the simultaneous band on, and more with n_jobs > 1."
+
+Mixed treatment nodes were never calibrated, and they read 1.07 to 1.51. They are now outside the
+range, and the prediction is unchanged.
 
 ## Not done
 
 - `nox -s docs` was not run in the cloud. The `docs` CI job builds with `-W` on the PR.
-- The default-library nuisance fit at 20k and 100k stays as rev 10 recorded it. No rerun.
+- The default-library cells stay as rev 10 recorded them: `gap`, at 0.94 to 1.40. The two
+  continuous `gap` cells read 0.94 and 0.97.
+- 28 run directories that the first acceptance reviewer's probe left in this container's study
+  cache (`/root/.cache/cleverly/runs/`) were not removed, because the permission layer blocked
+  their deletion. They affect only regenerations in this container that use the default cache.

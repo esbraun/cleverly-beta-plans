@@ -13,7 +13,7 @@ class Stop(Exception):
 laps = []
 real = mg.check_fit
 def timed(estimator, data, **counts):
-    for _ in range(5):
+    for _ in range(int(os.environ.get("J2D_LAPS", "5"))):  # rev 11d finding 4: 1,000 calls
         t = time.perf_counter()
         try:  # a refusal (the sdr 10-fold 4-worker case at 100k on a 16 GiB container) is timed too
             real(estimator, data, **counts)
@@ -39,5 +39,5 @@ for case in CASES:
         pass
     med = statistics.median(laps) * 1e3
     worst = max(worst, med)
-    print(f"{case['est']:13s} n {n} median {med:.3f} ms  laps {[round(x * 1e3, 3) for x in laps]}", flush=True)
+    print(f"{case['est']:13s} n {n} calls {len(laps)} median {med:.3f} ms  max {max(laps) * 1e3:.3f} ms", flush=True)
 print(f"worst median {worst:.3f} ms; bound 1 ms: {'pass' if worst <= 1 else 'FAIL'}")
