@@ -28,7 +28,13 @@ def rss():
 def code_hash(code):
     h = hashlib.sha256(code.co_code)
     for const in code.co_consts:
-        h.update(code_hash(const).encode() if isinstance(const, types.CodeType) else repr(const).encode())
+        if isinstance(const, types.CodeType):
+            h.update(code_hash(const).encode())
+        elif isinstance(const, frozenset):
+            # A set literal's order follows string hashing, which PYTHONHASHSEED randomizes.
+            h.update(repr(sorted(map(repr, const))).encode())
+        else:
+            h.update(repr(const).encode())
     return h.hexdigest()
 
 

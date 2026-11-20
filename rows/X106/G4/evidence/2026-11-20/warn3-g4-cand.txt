@@ -1,0 +1,4 @@
+/home/user/g4-cand/src/cleverly/__init__.py 2
+python warnings: 20 [('UserWarning', 'KNeighborsRegressor does not accept sample_weight;', 'marginal.py')]
+recorded: [('UserWarning', 'KNeighborsRegressor does not accept sample_weight;', 20)]
+a3d8f4df32c5

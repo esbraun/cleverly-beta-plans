@@ -8,5 +8,5 @@
  "sklearn": "1.9.1",
  "threads": "OMP/OPENBLAS/MKL/VECLIB/NUMEXPR=1 set per child by drive.py",
  "base": "/home/user/g4-base 8eafe154",
- "cand": "/home/user/g4-cand ed663efc"
+ "cand": "/home/user/g4-cand 797f8057 (ed663efc for the superseded second launch)"
 }
