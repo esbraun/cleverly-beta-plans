@@ -1,6 +1,8 @@
 # X106 part G4 comparison plan
 
-Rev 1, 2026-11-20. Owner (implementation): cloud thread "Profile slow sensitivity and truncation
+Rev 2, 2026-11-20. Rev 2 adopts every finding of [design review 1](design-review.md) (3 major,
+8 minor, 5 nits; G4a READY, G4b REVISE, G4c REVISE); the finding numbers are cited where each
+change lands. Rev 1 is in git history. Owner (implementation): cloud thread "Profile slow sensitivity and truncation
 paths". Design review and implementation review: Opus medium subagents, each independent of the
 implementer's context. Plan: `rows/X106/plan.md` rev 3, section 3.7 G4. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Harness and counting rules:
@@ -94,10 +96,30 @@ flags and recorded fields, and the fluctuated mechanism `g*` can move below a bo
 step even when the initial `g` does not. Inactive clipping at the start therefore does not certify
 equal results, and a run-time certificate would have to instrument every site. That is an
 invariant across five modules for a diagnostic, and a missed site would silently return another
-bound's numbers. **G4c is recorded as "assessed, no mode-E change in G"**: the refits are the
-method (the docstring already says "budget it as refitting work", and part I and G2 price it), and
-the reduced refits already run on the fit's `n_jobs` through `map_parallel`. Nothing in G4 changes
-this path.
+bound's numbers.
+
+One level down there is an exact saving the whole-retarget argument does not cover (3). The
+reviewer counted, on the baseline at n = 5,000, 2,190 `fit_learner` calls for 562 distinct
+(learner, X, y, weights) problems: 262 problems are fitted seven times, once per bound that clips
+no unit. A memo of learner fits keyed on the learner's parameters and the bytes of its inputs would
+skip about 74% of the fits, without any clip certificate. (Rev 1's "960 learner fits" counted
+`fit_on_rows` calls inside `run_fold` at 100k, where the alternation converged in fewer outer
+steps; the reviewer's count covers every `fit_learner` call at 5k, including the primary
+closures.)
+
+Decision: **not adopted in G4; G4c is recorded as "assessed, no mode-E change in G"**, with these
+numbers. The memo is exact only if a learner fit is a pure function of (learner parameters, X, y,
+weights). The package declines that assumption by design (`assessment.py:6118-6124`: "a learner's
+nested splitter or a user callback can read global state"), which is why no assessment memoizes
+refits today. Making the memo exact would need an allow-list of learners known to be pure, and
+the learners a real guarded DR-TMLE uses for its reduced regressions (Super Learner libraries,
+user learners) are the ones that cannot be listed; for the listed linear and logistic learners
+the refits are the cheap part. An unseeded stochastic learner admitted by mistake would also
+change its global random-number consumption and therefore every later draw. Adopting the memo is
+a change to that package decision, not an implementation detail of a diagnostic, so it is put to
+the X106 lead and Eric as a question rather than decided here. The reduced refits already run on
+the fit's `n_jobs` through `map_parallel`, and the docstring already tells the user to budget the
+curve as refitting work (part I and G2 price it).
 
 ## G4a tilt sweep (mode E, bitwise)
 
@@ -118,7 +140,9 @@ Change, in `sensitivity/_tilt_targeting.py` and `sensitivity/missingness.py`:
    downstream writes into these arrays: `solve_tilt` copies through `np.clip` and `np.asarray`
    without in-place writes, the curve builders allocate their outputs, and the fold rescaling of the
    contrast columns happens inside the builder before the array is stored.
-   `targeted_tilt_estimates(..., inputs=None)` builds a fresh one when none is passed, so its other
+   Every stored array is a read-only view (`view.flags.writeable = False`; the caller's base array
+stays writable), so a write by any later edit raises at once instead of contaminating later tilts
+(8). `targeted_tilt_estimates(..., inputs=None)` builds a fresh one when none is passed, so its other
    callers are unchanged. `_tilt_payload` shares one dict of inputs (keyed by draw position) across
    its grid; `tipping_gamma` shares one across the baseline row, the probe frame and every Brent
    evaluation; `missingness_tilt` shares one across its grid.
@@ -136,8 +160,14 @@ Considered and not done:
 - Adaptive bracketing in place of the dense grid: changes which crossings are found (plan 3.7 and
   the assessment exclude it from E).
 
-Expected dimensions: time per tilt falls by the duplicate covariate evaluations and the setup;
-memory unchanged (the shared inputs are arrays every solve already held). Prototype: 10k 20.4 s to
+Expected dimensions: time per tilt falls by the duplicate covariate evaluations and the setup.
+Memory (7): with one draw the shared inputs are arrays every solve already held. With R draws every
+draw's inputs stay alive for the whole sweep, because the sweep loops over gamma outside and draws
+inside; at K = 2 and the ATE that is about 97n bytes per draw (received 8n, observed n, scaled 8n,
+mechanism 16n, regression 16n, propensity 16n, arm columns 32n), plus 16n per extra group or
+contrast key and 8n of folds under `cv_evaluation`. Bound: at most 97n R + 16n R per extra key
+bytes above the baseline peak, about 400 MB at 1m with five draws. A descriptive incremental-RSS
+cell with `repeats=3` at 100k reports it. Prototype: 10k 20.4 s to
 13.6 s profiled; 100k 196 s to 126.5 s unprofiled (one run each, not acceptance evidence).
 
 Entry points and cells:
@@ -145,12 +175,14 @@ Entry points and cells:
 - Acceptance: public `tipping_gamma(result)` at 100k on the probe fixture (stage `tipping_gamma`),
   lower 95% bound of the wall ratio at least **1.25** (prototype about 1.55).
 - Descriptive: `missingness_tilt(result)` (default 9-point grid) at 100k, 3 pairs;
-  `tipping_gamma` at 300k, 1 pair (the baseline extrapolates to about 10 minutes per call). 1m is
-  not run: the baseline extrapolates to over 30 minutes per call, past the 90-minute runner rule for
-  any paired count; the descriptive 300k pair shows the scaling.
+  `tipping_gamma` at 100k with `repeats=3`, 1 pair, incremental stage RSS reported against the
+  bound above (7); `tipping_gamma` at 300k, 1 pair (baseline about 10 minutes); `tipping_gamma` at
+  1m, 1 pair (baseline extrapolates to about 33 minutes, candidate about 22, so one pair is about
+  55 minutes plus fixtures), in a runner thread (11).
 - Nonregression: `tipping_gamma` at 10k, upper 95% bound of candidate over baseline at most 1.10
   (0.05 s floor), and the plan 2.2 incremental stage RSS limit at 10k.
-- Budgets: 600 s at 100k (the baseline is about 3 to 4 minutes), 1,800 s at 300k, 120 s at 10k.
+- Budgets: 600 s at 100k (the baseline is about 3 to 4 minutes), 1,800 s at 300k, 3,600 s at 1m,
+  120 s at 10k.
   The part A harness budget of 120 s at 100k is raised for this cell because the baseline
   completes in about 196 s; declared here before runs.
 - Sentinel: the code hash of `solve_tilt` and of `targeted_tilt_estimates` (both change).
@@ -163,27 +195,46 @@ Witnesses (fast suite, `tests/unit/test_tilt_sweep_reuse.py`, written with the p
 - Work guard: `expit` calls in one solve equal `1 + 3 n_iter` (old: `1 + 5 n_iter`), a
   deterministic count the baseline exceeds.
 - Shared against fresh inputs at five tilts, every estimate's psi, influence-curve bytes, standard
-  error and interval bytes, on four constructions: the conditional contrasts and ratios with `par`
+  error and interval bytes, on five constructions: the conditional contrasts and ratios with `par`
   and `ey_obs`; `cv_evaluation=True` (fold-rescaled contrast columns); three arms with a declared
-  nonuniform direction; `repeats=2`.
+  nonuniform direction; `repeats=2`; a clustered `cv_evaluation=True` fit (10; fold evaluation
+  refuses clusters of unequal total weight, so its clusters carry equal weight).
+- Read-only: a write into each stored array raises; mutation control: a curve builder
+  monkeypatched to write into its propensity argument raises on the first tilt (8).
+- Warning path (9): the `missingness_bound` `DataWarning` fires inside a shared-input solve with
+  the same (category, message) list as a fresh one, on a fit with `nuisance_bound=0.45`.
+- Work guard for `missingness_tilt` (14): one `TiltInputs` per draw for the default grid.
 - Mutation control for the per-draw key: draw 0's inputs read on draw 1 change the estimate.
 - `received` equals the per-row lookup on a three-arm fit, dtype included.
 - One `TiltInputs` per draw for a whole `tipping_gamma` search with a crossing.
-- Public equivalence (evidence, `equiv_tilt.py` at n = 2,000, both arms): six fits (binary
+- Public equivalence (evidence, `equiv_tilt.py` at n = 2,000, both arms): nine fits (binary
   cross-fitted, the full contrast set, continuous in sample, three arms, fold-evaluated, three
-  repeats), each digest covering the `missingness_tilt` frame bytes, `tipping_gamma` under the
-  default, a declared direction, a nonzero null, conditional estimands and `use_ci=True`, and the
-  warning set. All six digests are identical across arms (`eq-*-2k.txt`). The acceptance run
+  repeats, and from rev 2 a weighted clustered fit, a stratified fit and a fit whose tilt update
+  crosses `missingness_bound`, so its warning list is not empty (9, 10); a stratified
+  `cv_evaluation=True` fit with missing outcomes is refused by the fit itself, so the stratified
+  fold-evaluated weights cannot reach the tilt), each digest covering the `missingness_tilt` frame bytes, `tipping_gamma` under the
+  default, a declared direction, a nonzero null, conditional estimands and `use_ci=True`, and
+  the ordered list of (category, message, source file) of every warning. Line numbers are left out
+  because the warning's source line in `_tilt_targeting.py` moves with the edit (the warning-bound
+  case's 1,619 warnings agree on category, message and file, in order, and differ only in that
+  line, 542 against 631, the same statement). Rev 1's six digests
+were identical across arms (`eq-*-2k.txt`); rev 2's nine are in `eq2-*-2k.txt`. The acceptance run
   repeats the digest at every timed cell.
 
 Studies: bitwise, so no study moves and none is regenerated (plan 2.4).
 
 ## G4b marginal sides on the fit's `n_jobs` (mode E, bitwise)
 
-Change, in `sensitivity/marginal.py` `_draw_sides`: the per-side work of the continuous outcome
-runs through `utils.parallel.map_parallel(..., n_jobs=result.estimator.n_jobs)`, the helper the
-fit and the reduced refits already use, which returns values in payload order and replays each
-task's warnings in task order at every `n_jobs`. Each side is a pure function of its arrays, its
+Change, in `sensitivity/marginal.py` `_draw_sides`: on a fit made with `n_jobs > 1`, the per-side
+work of the continuous outcome runs through `utils.parallel.map_parallel`, which returns values in
+payload order and carries the package's warning records back. `map_parallel` does not carry Python
+warnings out of a worker (1): each side therefore runs under `warnings.catch_warnings(record=True)`
+with `simplefilter("always")` in the worker, returns its (message, category, file, line) list with
+its value, and the parent replays them in task order with `warnings.warn_explicit`, passing the
+registry of the module that raised each one, so the caller's filters and the once-per-location
+registry decide visibility as in the serial loop, and a caller filter `"error"` raises in the
+caller. At `n_jobs=1`, and for the binary closed forms, `_draw_sides` runs the serial loop itself,
+with no recorder wrapper and no parallel marker (4). Each side is a pure function of its arrays, its
 learners (fresh instances per side, seeded per side by `seed_unset`) and `seed`; no side reads
 another's output. The binary sides are closed forms and stay serial. At the default `n_jobs=1`
 the code path is the serial loop it was. What remains expensive: the LP per fit, and with fewer
@@ -194,27 +245,49 @@ Not done: parallelizing inside a side over folds and candidates (finer tasks, mo
 the covariate matrix per task, and nested `n_jobs` with the learners' own threads); any change of
 quantile learner, solver, solver options or warm start (analysis change, out of G).
 
+Conditions the claim covers (5, 6): thread variables at 1 (the acceptance configuration). With
+threads unpinned the baseline's boosted fits use every core serially, so the gain is smaller;
+scikit-learn 1.9.1's boosted fits were bitwise across 1, 2 and 4 OpenMP threads in review, but that
+is a property of the library version, not of this code. joblib memory-maps arguments over 1 MB
+read-only, which the 100k cell reaches; a fast-suite witness forces it on small arrays.
+
 Entry points and cells (both arms called identically with `n_jobs=4` on the fit, the baseline
 ignoring it in this call):
 
 - Acceptance: public `marginal_sensitivity_bounds(result)` on the continuous probe fixture
   refitted with `n_jobs=4`, at 30k (baseline about 41 s), lower 95% bound of the wall ratio at
   least **1.5** (expected 2.5 to 3.5 on 4 cores).
-- Descriptive: 100k, 1 pair (baseline about 350 s, the cell the assessment stopped).
-- Nonregression: 10k at `n_jobs=1`, upper bound at most 1.10 (0.05 s floor); incremental stage RSS
-  at `n_jobs=4`, 30k, reported (worker processes are counted by the process-tree poll), limit 1.5
-  of baseline with the reason that each worker holds its side's arrays.
+- Descriptive: 100k, 1 pair (baseline about 350 s, the cell the assessment stopped). 300k and 1m:
+  not attempted (cost): at the measured n^1.8 the baseline is about 2,500 s per call at 300k and
+  about 22,000 s at 1m, and the fits the change parallelizes are unchanged in cost (6).
+- Acceptance at 30k rather than 100k loosens plan 2.2's 100k pilot cell, because a 100k pair is
+  about 10 minutes and the pilot plus n pairs would pass 90 minutes for a component whose speedup
+  is bounded by the core count at any n; declared before runs (6).
+- Nonregression: 10k at `n_jobs=1`, upper bound at most 1.10 (0.05 s floor).
+- Memory (2): the loky pool is **warmed** before the stage start marker by a no-op `map_parallel`
+  at `n_jobs=4`, and each worker's RSS is recorded there. The incremental stage RSS is the
+  process-tree peak during the stage minus the tree RSS at the start marker (workers included).
+  Limit: candidate increment at most the baseline increment plus 4 x 64 MiB (each worker's copy of
+  its side's arrays, about 64n bytes = 2 MB at 30k, and the quantile LP working set), 20 MiB floor.
+  The cold-pool whole-tree peak (about 1.1 GiB above the serial run at 5k in review, mostly the
+  four workers' imports) is reported beside it, labelled as the user-facing cost of `n_jobs=4`.
 - Budgets: 300 s at 30k, 900 s at 100k, 120 s at 10k.
 - Sentinel: code hash of `_draw_sides`.
 
 Witnesses (fast suite, added to `tests/unit/test_tilt_sweep_reuse.py` or a sibling module):
 
-- Bitwise bounds frame at `n_jobs=1` and `n_jobs=2` on a small continuous fit with weights, one with
-  missing outcomes, and an `estimand="ey1"` call (one side per bound), each against a reference
-  computed by calling `_continuous_side` serially in the test.
-- Warning order: a side that warns (a learner that emits a `ConvergenceWarning`) yields the same
-  recorded warnings at `n_jobs=1` and `2`.
-- Mutation control: a reference that swaps two payloads (sides returned out of order) differs.
+Implemented in `tests/unit/test_marginal_parallel_sides.py`:
+
+- Bitwise bounds frame at `n_jobs=1` and `n_jobs=2` on a small continuous fit: plain, weighted,
+  missing outcomes, `estimand="ey1"`, and a closure `quantile_learner` factory (which only
+  cloudpickle can send to a worker) (5).
+- The same under `joblib.parallel_config(max_nbytes="1K")`, which forces read-only memory maps (5).
+- Warnings (1): the (category, message, file, line) list the caller sees, and the package's records,
+  are equal at `n_jobs=1` and `2`, for a package warning (`KNeighborsRegressor` ignoring sampling
+  weights, 20 warnings) and a third-party `ConvergenceWarning` from a user tail learner; each case
+  asserts the serial list is not empty.
+- Mutation control: with the replay monkeypatched out, the caller's list at `n_jobs=2` differs.
+- A caller's `simplefilter("error", ConvergenceWarning)` raises from a worker's warning.
 - Public equivalence (evidence, `equiv_marg.py` at n = 4,000): three fits, frame digests equal for
   baseline `n_jobs=1`, candidate `n_jobs=1` and candidate `n_jobs=3` (`marginal-timing.txt`).
 
@@ -222,14 +295,30 @@ Studies: bitwise, none moves.
 
 ## G4c guarded DR-TMLE truncation curve
 
-Assessed, no change (see the profile above). Recorded in the acceptance packet with the profile.
+Assessed, no mode-E change in G (see the profile above, with the learner-fit memo and why it is
+not adopted). Recorded in the acceptance packet with the profile and the reviewer's fit count.
+
+## Nits (12 to 16)
+
+- 12: the unknown-arm `KeyError` keeps its class; its message now says "a treatment value is not
+  one of the fitted arms" instead of the bare key. No caller reads the message (a code that is not
+  an arm cannot reach the tilt on a fitted result).
+- 13: `logit(q)` is evaluated in the covariates and again in the update; reusing it would be bitwise
+  but saves one ufunc per step, below any threshold. Not done.
+- 14: done (the `missingness_tilt` work guard above).
+- 15: evidence paths are under `rows/X106/G4/evidence/2026-11-20/`; `environment.json` is written by
+  the acceptance harness; the prototype is split into one commit per component before the PR.
+- 16: the inputs are shared over the whole grid of one call, not per gamma; that is the intent, and
+  the memory bound above states its cost.
 
 ## Counts, harness, rollback
 
 As part A: 5-pair pilot per acceptance and nonregression cell, n from the plan 2.2 rule (at least
 7, REVISE above 30), seeded arm order per pair, fresh subprocess per arm, `PYTHONPATH` per
 worktree, imported path and HEAD recorded, sentinels read back. Timings run on the cloud class in
-this thread when a cell's whole count fits in 90 minutes; the 100k G4a acceptance cell at about 10
-pairs of 3 to 4 minutes for both arms runs in a run-only runner thread if the pilot sets n above 7.
+this thread when a cell's whole count fits in 90 minutes. One G4a 100k pair is about 196 s + 127 s
+plus two fixture fits, about 5.5 minutes, so the pilot (5) plus n = 7 is about 67 minutes; the G4a
+acceptance cell moves to a run-only runner thread if the pilot sets n at 11 or above (11). The 1m
+descriptive pair always runs in a runner thread.
 Rollback: G4a and G4b are independent commits; a component whose acceptance cell fails is reverted
 from the PR and recorded as such.

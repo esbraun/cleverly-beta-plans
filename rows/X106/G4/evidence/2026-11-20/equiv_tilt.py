@@ -38,15 +38,22 @@ cases = {
  "three-arm": (data(n, k=3), est(cross_fit=True)),
  "cv-eval": (data(n), est(cross_fit=True, cv_evaluation=True, estimands=["ate","att"])),
  "repeats": (data(n), est(cross_fit=True, repeats=3)),
+ "weighted-cluster": (data(n).assign(sw=np.random.default_rng(5).uniform(0.3, 2.5, n), cl=np.arange(n)//4), est(cross_fit=True)),
+ "strata": (data(n).assign(S=lambda f: (f["W1"] > 0).astype(int)), est(cross_fit=True, estimands=["ey1","ey0","ate"])),
+ "bound-warning": (__import__("cleverly.datasets", fromlist=["x"]).make_missing_outcome_binary(n=n, seed=83)[0], est(cross_fit=True, nuisance_bound=0.45, estimands=["ey1","ey0","ate"])),
 }
+fit_options = {"strata": dict(strata=["S"], covariates=["W0","W1","S"]), "bound-warning": dict(covariates=["W1","W2","W3"], delta="Delta"), "weighted-cluster": dict(weights="sw", id="cl"), "strata-cv-eval": dict(strata=["S"], covariates=["W0","W1","S"])}
+only = sys.argv[3].split(',') if len(sys.argv) > 3 else None
 for name, (f, e) in cases.items():
+    if only and name not in only: continue
     try:
-        r = e.fit(f, outcome="Y", treatment="A", covariates=["W0","W1"], delta="delta").single()
+        opts = dict(covariates=["W0","W1"], delta="delta"); opts.update(fit_options.get(name, {}))
+        r = e.fit(f, outcome="Y", treatment="A", **opts).single()
     except Exception as exc:
-        print(name, "FIT-ERR", type(exc).__name__, str(exc)[:100]); continue
+        print(name, "FIT-ERR", type(exc).__name__, str(exc)[:600]); continue
     with warnings.catch_warnings(record=True) as wl:
         warnings.simplefilter("always")
-        t=time.perf_counter(); tilt = sens.missingness_tilt(r); tt=time.perf_counter()-t
+        t=time.perf_counter(); tilt = sens.missingness_tilt(r, [-2.0, 0.0, 0.5, 2.0] if name == "bound-warning" else None); tt=time.perf_counter()-t
         out = {"tilt": frame_digest(tilt.to_frame())}
         es = "ate" if name != "three-arm" else [k for k in r.estimates if k.startswith("ate[")][0]
         t=time.perf_counter(); out["tip"] = sens.tipping_gamma(r, estimand=es); tp=time.perf_counter()-t
@@ -61,5 +68,7 @@ for name, (f, e) in cases.items():
                 out["tip-"+es] = sens.tipping_gamma(r, estimand=es, null_hypothesis=0.05 if es!="rr" else 1.1)
         try: out["tip-ci"] = sens.tipping_gamma(r, estimand=es, use_ci=True)
         except Exception as exc: out["tip-ci"] = type(exc).__name__
-    out["warnings"] = sorted({str(w.message)[:80] for w in wl})
+    out["warnings"] = [(w.category.__name__, str(w.message), w.filename.split("/src/")[-1]) for w in wl]  # line numbers move with the edited source
+    if os.environ.get("G4_WARN_DUMP"):
+        import json; json.dump(out["warnings"], open(f"warn-{name}-{os.path.basename(arm)}.json","w"))
     print(name, f"tilt={tt:.2f}s tip={tp:.2f}s", h(out), {k: v for k, v in out.items() if k != "warnings"}, len(out["warnings"]), flush=True)
