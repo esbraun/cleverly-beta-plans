@@ -1,0 +1,6 @@
+{"case": "g5c", "arm": "base", "n": 100000, "refute_s": 4.326398209000217, "rss_mib": 375.3203125, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}
+{"case": "g5c", "arm": "cand", "n": 100000, "refute_s": 0.34069010300027003, "rss_mib": 331.0078125, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}
+{"case": "g5c", "arm": "base", "n": 100000, "refute_s": 5.608408217000033, "rss_mib": 375.734375, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}
+{"case": "g5c", "arm": "cand", "n": 100000, "refute_s": 0.38278233900018677, "rss_mib": 330.98046875, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}
+{"case": "g5c", "arm": "base", "n": 100000, "refute_s": 4.770682167999894, "rss_mib": 374.953125, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}
+{"case": "g5c", "arm": "cand", "n": 100000, "refute_s": 0.41287449399987963, "rss_mib": 330.984375, "values": [["future_treatment", ["-0x1.d5f61a76986fep-8"]]]}

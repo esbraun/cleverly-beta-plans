@@ -1,6 +1,6 @@
 # X106 part G3 comparison plan: checkpoints and progress for the long refutation tests
 
-Rev 1, 2026-11-20. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
+Rev 2, 2026-11-20. Rev 2 adopts every finding of the [design review](../G1/design-review.md) on G3 (findings 16 to 24; 3 major, 5 minor, 1 nit) and finding 2's in-process reference. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Mode: **E, bitwise** for
 every reported number (a resumed call equals an uninterrupted one), plus two new opt-in keywords
 that report or store progress and change no result.
@@ -26,13 +26,18 @@ over `(replicate, child_seed)` pairs:
   data from `np.random.default_rng(child_seed)` or the target's `draw(..., seed=)`, and refits at
   `random_state=child_seed`;
 - bootstrap tests: `_bootstrap_design(data, n_replicates, resampling, random_state=root_seed)`
-  gives each draw its own seed descriptor, and `_CopyFolds.sample` builds the resample from it.
+  gives each draw a spawned `SeedSequence` and a 32-bit `draw.seed` digest of it
+  (`inference/bootstrap.py:127-134, 704-742`). `_CopyFolds.sample` draws the resample from
+  `default_rng(draw.sequence)`; `draw.seed` seeds the refit and the measurement-error perturbation.
 
 No draw reads the shared `refute()` generator or any earlier draw. So a draw's record is a
-function of the fit, the request and its `(replicate, child_seed)` alone, which is what "keyed by
-generator state" in plan 3.7 reduces to here: each draw's generator state is
-`default_rng(child_seed)`. The plan's wording assumed a shared stream; this plan records the
-correction. The records kept are scalars already (`EmpiricalRefitRecord`: replicate, seed,
+function of the fit, the request, the environment and its seed descriptor alone, which is what
+"keyed by generator state" in plan 3.7 reduces to here. For the generated tests the descriptor is
+`child_seed` (the draw's generator is `default_rng(child_seed)`). For the bootstrap tests it is the
+spawned sequence, which is determined by the root seed, the draw count and the resolved resampling
+(`"auto"` resolved to `iid` or `cluster`); all three enter the request digest, and the per-draw
+`draw.seed` check is a secondary identity check there. The plan's wording assumed a shared stream;
+this plan records the correction. The records kept are scalars already (`EmpiricalRefitRecord`: replicate, seed,
 estimand, estimate, standard error, family; `ReplicationFailure`: replicate, seed, error type,
 message, call).
 
@@ -58,45 +63,86 @@ Storage format: JSON, not pickle. The records are scalars; Python's `json` write
 `repr`, which round-trips every finite double exactly, and non-finite estimates are already
 recorded as failures, never as records. JSON also avoids unpickling a file from a shared directory.
 
-**Request key.** The directory holds a `request.json` written on first use: a digest over the
-result's `_cache_token()` (method, config repr, n, estimates; `estimators/base.py:1863-1874` and
-the longitudinal and continuous-survival equivalents), the data fingerprint the fit's provenance
-records (`provenance.data_fingerprint`, or `fingerprint_array` over the data's arrays where a
-family records none), the estimand, the resolved root seed, and for each target test its name,
-draw count, process or declaration repr, bands, rule and resampling. Each draw file also stores
-its test, replicate and child seed. On load:
+**Request key.** The directory holds a `request.json` written on first use. Its digest is built
+through `_assessment_cache._normalize` (which hashes arrays by content, unlike `repr`, whose array
+form elides the middle), never through `repr` of a configuration, because a custom learner's repr
+can hold a memory address and would change the digest in every process. Per family (only
+`TMLEResult` defines `_cache_token`, so the key is specified here rather than borrowed):
 
-- a different request digest refuses the call with `INVALID_DECLARATION`, naming the directory
-  and saying it belongs to another request (as `CoverageStudy` refuses a seed mismatch, but
-  comparing the whole request, because a refutation directory reused for another fit must not
-  read its records);
+| part | point (`TMLEResult` and point engines) | longitudinal (`LongitudinalResult`) | structural (`StructuralNestedMeanResult`, `bootstrap_stability` only) |
+| --- | --- | --- | --- |
+| estimator | class qualname and `_normalize` of its constructor parameters (`get_params`-style, learners by class qualname and their own params) | same | same |
+| data | `provenance.data_fingerprint` | `provenance.data_fingerprint` | the recorded `data_fingerprint` (`structural.py:1937`) |
+| seeds | resolved root seed, repeat seeds | resolved root seed, repeat seeds | resolved root seed, `structural_fit_seeds` |
+| estimates | every estimate's `psi` and plug-in SE as `float.hex` | same | same |
+
+plus the estimand and, per target test, its name, draw count, `_normalize` of the process or
+declaration, bands, rule and resolved resampling, and the environment: `cleverly.__version__` and
+the NumPy, SciPy and scikit-learn versions. A resume after any of these changes would mix draws
+from two versions and equal neither run, so a version difference refuses (keys and branches on
+external library versions are permitted, CLAUDE.md). Each draw file also stores its test,
+replicate and seed. On load:
+
+- a different request digest refuses the call with `INVALID_DECLARATION`, naming the directory and
+  the part that differs (estimator, data, seeds, estimates, request, or library versions);
 - a stored draw whose seed differs from the one this call derives refuses likewise;
 - a stored draw is never refit. Missing draws run in order and are stored as they finish.
 
-The facade's assessment cache must not key on `checkpoint` or `progress`, which change no answer:
-the facade drops both from the cache key and passes them through (witness W5). An unseeded fit
+**Records and order.** The checkpoint stores the raw output of `_run_empirical_refits` per draw (a
+record or a failure), before the ratio filter that moves nonpositive estimates to failures
+(`refute.py:4104-4119`), so the filter runs on the merged list exactly as today. After loading and
+running, `records` and `failures` are rebuilt in replicate order, as the uninterrupted loop
+appends them. `progress` is called after the draw's file is renamed into place and outside both
+`except Exception` blocks (`:3410-3449`), so a user's stop raised from the callback propagates and
+never becomes a retained failure.
+
+**Shape.** `RefutationCheckpoint` has the `load`/`save` shape of the shipped
+`ReplicationCheckpoint` protocol (`validation/simulation.py:167-296`), keyed by `(test, replicate)`,
+so the two checkpoints read alike; the storage is JSON. NumPy integers are cast before `json.dump`.
+
+**Variable importance (X104).** The facade forwards one set of keywords to every candidate
+(`_importance_assessment.py:291-305`), so one directory would hold the first candidate's request
+and refuse the second. The facade passes each candidate `checkpoint.child(<candidate name>)`, a
+subdirectory named for the candidate, and `RefutationProgress` carries a `candidate` field (`None`
+outside the facade).
+
+**Facade cache.** The facade drops `checkpoint` and `progress` from the cache key and from the
+alias filing (`assessment.py:2872-2883`) and passes them through; `run_all(arguments=...)` accepts
+them for `refute` and treats them the same way. A resume that loads every draw fits no learner, so
+`_cached` would file its answer as evictable where the uninterrupted answer is pinned
+(`_assessment_cache.py:162-188`, `utils/random.py:43-45`). Loading a stored draw marks the call as
+having fitted learners (the same mark a refit sets), so the answer stays pinned. An unseeded fit
 already resolves and reports one seed (`resolve_assessment_seed`); resuming an unseeded call needs
-that seed passed as `random_state=`, and the refusal on a digest mismatch says so.
+that seed passed as `random_state=`, and the refusal on a seed mismatch says so.
 
 ## Equivalence witnesses (fast suite)
 
-- **W1 resume equals uninterrupted.** For each of the five tests on a point fit (and the
-  generated tests on a longitudinal and a survival target), run with a checkpoint and a progress
-  callback that raises after draw `k` (k = 0, mid, last-1), then rerun with the same directory.
-  The resumed `RefutationResult` equals the uninterrupted one field by field (`==`, which is
-  bitwise for floats), including failures, readings, details and verdicts.
+Results are compared bitwise by a field walk (every float through `struct.pack("<d", x)`, tuples
+and strings exactly), not `==`, which treats two `nan` values as unequal and `-0.0` as `0.0`.
+
+- **W1 resume equals uninterrupted.** For each of the five tests on a point fit, the generated
+  tests on a longitudinal and a survival target, and `bootstrap_stability` on a structural fit: run
+  with a checkpoint and a progress callback that raises after draw `k` (k = 0, mid, last-1), then
+  rerun with the same directory. The resumed `RefutationResult` equals the uninterrupted one
+  under the field walk, including failures, readings, details and verdicts. One case includes a
+  ratio estimand with a nonpositive draw, so the filter's position is exercised. One case
+  interrupts in a subprocess and resumes in a fresh one, with a learner whose repr holds an
+  address, so the digest is shown to be process-stable.
 - **W2 stored draws are not refit.** A counting refit hook sees exactly the missing draws on
   resume. Mutation control: a resume that ignores the directory must fail this witness.
-- **W3 mismatches refuse.** Changing the estimand, seed, draw count, process, or using another
-  fit with the same seed, refuses on load; a tampered seed in one draw file refuses.
-- **W4 no checkpoint, no change.** Without the keywords, results equal baseline on the
-  generated-outcome and plasmode test fixtures (the existing tests pass unchanged), and no file is
-  written.
-- **W5 facade cache.** A facade call with a checkpoint followed by one without returns the cached
-  result, and both equal the direct call.
+- **W3 mismatches refuse.** Changing the estimand, seed, draw count, process, resampling, or using
+  another fit with the same seed, refuses on load, naming the part; a tampered library version in
+  `request.json` refuses; a tampered seed in one draw file refuses.
+- **W4 no checkpoint, no change.** Without the keywords, the five tests equal an in-process copy of
+  the baseline `_run_empirical_refits` path under the field walk, and no file is written.
+- **W5 facade cache.** A facade call with a checkpoint, followed by one without, returns the cached
+  answer, and both equal the direct call. A fully loaded resume files a pinned answer.
 - **W6 progress.** The callback sees `completed` run 1..R per test, `resumed` counts loaded draws,
-  and it is called in the caller's process.
+  it runs in the caller's process after the file exists, and a raise from it leaves no retained
+  failure.
 - **W7 atomic write.** A file left under the temporary name is ignored on load.
+- **W8 variable importance.** Two candidates through the X104 facade with one checkpoint each
+  write their own subdirectory, and a resume equals the uninterrupted facade answer.
 
 ## Studies and measurement
 
