@@ -13,7 +13,8 @@ derivative penalties, active sets). Each is 10 times the largest measured change
 
 **Outcomes.** A decision flip whose built-in margin is inside delta is a near tie, reported. A flip
 above delta, an active-set flip above delta, or an estimate or standard error outside tolerance on a
-key whose decisions agree is REVISE.
+key whose decisions agree is REVISE. So is a key whose C-TMLE record was not captured; the margin pass
+sends such a key to the replay as unmeasured.
 """
 
 from __future__ import annotations
@@ -176,14 +177,16 @@ def tolerances(directory: Path) -> None:
 
 def near_ties(directory: Path) -> None:
     tol = json.loads((directory / "tolerances.json").read_text())
-    keys, counts = [], defaultdict(int)
+    keys, counts, unmeasured = [], defaultdict(int), 0
     for item in _read(directory / "margins.jsonl"):
         counts[item["study"]] += 1
+        missing = any("error" in r for r in item["records"])
+        unmeasured += missing
         risk = min((_risk_margin(r) for r in item["records"]), default=math.inf)
         active = _active_margin(item)
-        if risk <= tol["delta_risk"] or active <= tol["delta_active"]:
+        if missing or risk <= tol["delta_risk"] or active <= tol["delta_active"]:
             keys.append([item["study"], item["job"], item["position"]])
-    out = {"margin_keys": dict(counts), "near_ties": len(keys), "keys": keys}
+    out = {"margin_keys": dict(counts), "near_ties": len(keys), "unmeasured": unmeasured, "keys": keys}
     (directory / "near-ties.json").write_text(json.dumps(out, indent=1))
     print({k: v for k, v in out.items() if k != "keys"})
 
@@ -196,6 +199,11 @@ def replay(directory: Path) -> None:
         if a["error"] or b["error"]:
             entry["outcome"] = "same_refusal" if a["error"] == b["error"] else "REVISE"
             entry["errors"] = [a["error"], b["error"]]
+            verdicts.append(entry)
+            continue
+        if any("error" in r for r in (*a["records"], *b["records"])):
+            entry["outcome"] = "REVISE"
+            entry["reason"] = "a C-TMLE record was not captured, so its decisions were not compared"
             verdicts.append(entry)
             continue
         if len(a["records"]) != len(b["records"]):

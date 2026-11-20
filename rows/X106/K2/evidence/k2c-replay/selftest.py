@@ -94,6 +94,7 @@ def judge_controls() -> None:
         "path_flip": (_selection(0, [0.5, 0.6], steps=(1, 1)), _selection(0, [0.5, 0.6], steps=(1, 2)),
                       [], "REVISE"),
         "agree": (_selection(0, [0.5, 0.6]), _selection(0, [0.5, 0.6]), [], "agree"),
+        "record_missing": ({"error": "Traceback"}, {"error": "Traceback"}, [], "REVISE"),
     }
     for name, (a, b, paths, expected) in cases.items():
         with tempfile.TemporaryDirectory() as directory:
@@ -107,6 +108,39 @@ def judge_controls() -> None:
     print("judge controls: ok,", len(cases), "cases")
 
 
+def multi_arm_record() -> None:
+    """A three-arm C-TMLE fit yields a captured record, not an error (acceptance review 1)."""
+    import pandas as pd
+    from scipy.special import softmax
+    from sklearn.linear_model import LogisticRegression
+
+    from cleverly.estimators import CTMLE
+    from cleverly.learners import GLM
+
+    replay["install"]()
+    state = replay["_STATE"]
+    state.update(arm="builtin", paths=[], records=[])
+    rng = np.random.default_rng(2)
+    w = rng.normal(size=(600, 3))
+    frame = pd.DataFrame(w, columns=["W1", "W2", "W3"])
+    prob = softmax(np.column_stack([np.zeros(600), 0.5 * w[:, 0], -0.5 * w[:, 1]]), axis=1)
+    frame["A"] = [rng.choice(3, p=row) for row in prob]
+    frame["Y"] = rng.binomial(1, 0.3 + 0.1 * (frame["A"] == 1))
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        CTMLE(
+            outcome_learner=GLM(family="binomial"),
+            treatment_learner=LogisticRegression(max_iter=1000),
+            strategy="lasso",
+            n_folds=2,
+            random_state=0,
+        ).fit(frame, outcome="Y", treatment="A")
+    assert state["records"], "no record captured"
+    assert all("error" not in r for r in state["records"]), state["records"][0]
+    print("multi-arm record: ok,", len(state["records"]), "records")
+
+
 if __name__ == "__main__":
     judge_controls()
+    multi_arm_record()
     fallback_does_not_recurse()

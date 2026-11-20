@@ -72,6 +72,8 @@ SELECTION_SEED = 20261119
 
 _STATE: dict[str, Any] = {"arm": "builtin", "paths": [], "records": []}
 _JOBS: dict[str, list[Any]] = {}
+#: ``--keys FILE``: restrict ``margins`` to, and set ``replay`` to, the listed keys.
+ONLY: set[tuple[str, int, int]] | None = None
 
 
 # ------------------------------------------------------------------- path measurements
@@ -219,7 +221,10 @@ def _floats(values: Any) -> list[float]:
 
 def _record(record: Any, single: Any) -> dict[str, Any]:
     out: dict[str, Any] = {"type": type(record).__name__, "strategy": str(record.strategy)}
-    estimate = getattr(single, "estimate", None)
+    try:  # a multi-arm result has no single estimate and raises here (acceptance review 1)
+        estimate = getattr(single, "estimate", None)
+    except ValueError:
+        estimate = None
     if estimate is not None and hasattr(estimate, "psi"):
         out["psi"] = float(estimate.psi)
         out["variance"] = float(getattr(estimate, "variance", float("nan")))
@@ -434,6 +439,8 @@ def margins(out: Path, jobs: int) -> None:
     pilot_keys, _ = _draws(out)
     excluded = {k for keys in pilot_keys.values() for k in keys}
     tasks = [(s, j, p, "builtin") for s, j, p in _path_keys(out) if (s, j, p) not in excluded]
+    if ONLY is not None:
+        tasks = [t for t in tasks if t[:3] in ONLY]
     _run(tasks, jobs, out / "margins.jsonl")
     (out / "margins-environment.json").write_text(json.dumps(_environment(), indent=1))
 
@@ -455,6 +462,8 @@ def replay(out: Path, jobs: int) -> None:
         | {tuple(k) for k in near}
         | firsts
     )
+    if ONLY is not None:  # a targeted rerun: exactly the listed keys
+        chosen = set(ONLY)
     tasks = [(s, j, p, arm) for s, j, p in sorted(chosen) for arm in ("builtin", "glmstar")]
     _run(tasks, jobs, out / "replay.jsonl")
     (out / "replay-environment.json").write_text(
@@ -467,7 +476,11 @@ def main() -> None:
     parser.add_argument("command", choices=("project", "pilot", "margins", "replay"))
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--out", type=Path, default=Path("k2c-replay-out"))
+    parser.add_argument("--keys", type=Path, default=None, help="JSON list of [study, job, position]")
     arguments = parser.parse_args()
+    global ONLY
+    if arguments.keys is not None:
+        ONLY = {(str(s), int(j), int(p)) for s, j, p in json.loads(arguments.keys.read_text())}
     arguments.out.mkdir(parents=True, exist_ok=True)
     {"project": project, "pilot": pilot, "margins": margins, "replay": replay}[arguments.command](
         arguments.out, arguments.jobs

@@ -20,7 +20,8 @@ Component / public entry point / owner: C-TMLE's own lasso candidate generator, 
   CollaborativeTMLEMethod; opt-in keyword l1_solver="glmstar", extra cleverly[glmstar] (not in
   `all`). Owner the cloud thread "Speed up C-TMLE candidate search".
 Baseline revision / candidate revision / evidence directory: main 2e52eb6 (built-in solver) /
-  cleverly-tmle branch claude/project-thread-dowgzn, timed at 69d4eff, final head c457d68 /
+  cleverly-tmle branch claude/project-thread-dowgzn, timed and replayed at 69d4eff, final head
+  eaf34f5 /
   rows/X106/K2/evidence/k2c-accept/ and k2c-replay/.
 Claim: optimization acceptance of an opt-in accelerator; the default path is unchanged.
 Mode: E (opt-in, not bitwise), under M1 (b) decision equivalence with declared tolerances.
@@ -39,16 +40,17 @@ Acceptance limits: G1 lower bound at least 1.20; G2 lower bound at least 2.0; N1
   of glmstar / built-in at most 1.10; N1 incremental fit-stage RSS at most 1.05 (20 MiB floor);
   N3 upper bound at most 1.10; replay with no REVISE outcome left unexplained.
 Results: below. G1 1.32, G2 4.41, N1 and N3 faster under glmstar; replay 14,128 keys with no
-  decision flip, 917 derivative keys REVISE on estimate or SE changes of at most 2.7e-8 and 2.9e-9,
-  explained below.
+  decision flip (with the three-class rerun, 14,861 keys), 1,451 derivative keys REVISE on
+  estimate or SE changes of at most 7.6e-8 (2.6e-6 SE units) and 5.4e-9, explained below.
 Semantics: decision equivalence by replay (selected candidate, final step, patience stop, path,
   derivative penalties, active sets exact except near ties inside delta; estimates and standard
-  errors inside the declared tolerances). Default path bitwise unchanged (no code on it changed).
+  errors against the declared tolerances, exceedances reported and explained). Default path bitwise unchanged (no code on it changed).
 Library/native decision: glmstar 0.7.1+ (GPL-2.0-only, Eric's choice 2026-11-18), optional extra,
   wheels for Linux x86-64, Windows amd64 and macOS arm64, CPython 3.11 to 3.14. Every declared
   glmstar failure falls back to the built-in path with a warning and a record field.
-Verdict per component: K2c-2 READY, subject to the acceptance review accepting the explanation
-  of the 917 REVISE replay keys.
+Verdict per component: K2c-2 READY. The acceptance review (ACCEPT AFTER FIXES) accepted the
+  explanation of the first 917 REVISE keys and set the three-class rerun as the condition, needing
+  no re-review if it found no flip above delta; it found none.
 Rollback / follow-up owner, trigger and next checkpoint: revert the K2c-2 merge commit (the option
   is opt-in, so nothing else depends on it). Owner of the post-merge G1 rerun: the implementing
   thread; trigger: the merge; checkpoint: "After merge" below, before the progress line. Follow-up:
@@ -64,7 +66,7 @@ acceptance runs below use it.
 
 ## Timing: verdict READY
 
-Built-in arm main `2e52eb6`, glmstar arm `69d4eff` (the final head `c457d68` differs only on paths
+Built-in arm main `2e52eb6`, glmstar arm `69d4eff` (the final head differs only on paths
 glmstar fails, see "Final head"). Ratios are built-in over glmstar; above 1 means glmstar is faster.
 
 | cell | rule | label, seed | pairs | ratio | 95% bounds | outcome |
@@ -88,18 +90,24 @@ is about 50 MiB higher under glmstar in every cell (N1 510 to 560 MiB; G1 3,042 
 the incremental fit-stage memory is within 10 MiB.
 
 **First G1 and N1 run (reported, not used).** `accept.sh` ran G1 (seed 511) and N1 (seed 513)
-while I ran niced pytest jobs on the same 4-core container. I declared a clean rerun
-(`accept2.sh`, seeds 531 and 533) before running it, and its pairs are the acceptance pairs. The
-first run agrees: G1 1.311 (1.296 to 1.327), N1 1.353 (glmstar faster). Its N1 memory cell had one
-pair with a transient peak 185 MiB above the others (incremental 486 MiB against 303 MiB; end-of-
-stage RSS equal), so its bound failed (upper 1.297); the other six pairs were +7.9 MiB, and the
-clean rerun's seven pairs are all +7.7 MiB to +8.4 MiB. I read the spike as a sampling or allocator
-transient in a contended run, not a property of the option; the acceptance review should judge it.
-N3, G2 and the descriptive cells ran with the container otherwise idle.
+while I ran niced pytest jobs on the same 4-core container. The first run's last N1 pair finished
+at about 08:54:50 and I wrote `accept2.sh` (seeds 531 and 533) at 08:55:40, so the clean rerun was
+declared before it ran but after the first G1 and N1 results existed (acceptance review finding 3).
+Its pairs are the acceptance pairs. The first run's wall cells pass on their own: G1 1.311 (1.296
+to 1.327), N1 1.353 (glmstar faster). Its N1 memory cell fails: glmstar / built-in 1.100, upper
+bound 1.297, from one pair whose glmstar arm peaked about 185 MiB above the others (incremental 463
+against 288 MiB). Pooled over all 14 N1 pairs the memory ratio is 1.063, upper bound 1.144; the
+clean rerun alone is 1.028, upper 1.029. CPU contention cannot raise a process's own resident
+memory, and `drive.py` sums RSS over the child's process tree, so the cause is unknown: the glmstar
+arm showed one transient of about +185 MiB in 19 N1 runs (pilot, accept, accept2), and in the clean
+rerun its end-of-stage RSS was 483 MiB in two pairs against 367 MiB in the other five, while the
+built-in arm was 317 MiB in every pair. I report it as an unexplained memory variability of the
+glmstar arm, not as a property ruled out. N3, G2 and the descriptive cells ran with the container
+otherwise idle.
 
 Pilot (5 pairs each, not counted): G1 1.335 (1.310 to 1.360), N1 1.366, N3 2.27; each asked for 7.
 
-## Decision equivalence (replay): 917 REVISE, explained, no decision flip
+## Decision equivalence (replay): no decision flip; 1,451 REVISE on rounding-scale changes, explained
 
 Runner thread "Run X106 K2c-2 glmstar replay", brief `evidence/k2c-replay/RUNNER.md`, on 69d4eff
 with glmstar 0.7.1, 4 cores, threads 1 (`run/replay-environment.json`). Outputs on plans branch
@@ -131,7 +139,7 @@ path, derivative penalty pair) or an active-set flip. Every probability change a
 at most 7.6e-10. Outside `ctmle-derivative` the largest changes were 1.4e-11 (estimate) and 2.5e-12
 (standard error).
 
-**The 917 REVISE keys.** Every one is the "estimate or standard error outside tolerance with no
+**The first run's 917 REVISE keys (913 binary, 4 three-class).** Every one is the "estimate or standard error outside tolerance with no
 flip" kind: 706 standard error only, 50 estimate only, 161 both. The largest changes are 2.72e-8 in
 an estimate (0.101259020 against 0.101259047) and 2.90e-9 in a standard error; medians among the
 917 are 4.2e-10 and 5.3e-11. I reproduced the top eight locally on 69d4eff bit for bit
@@ -152,13 +160,50 @@ Explanation:
   changes (1.1e-10 and 3.0e-12) set the tolerances at ten times those. Across 14,021 replayed keys,
   6.5% exceed them.
 
-Reading: these are rounding-scale changes (relative change at most about 3e-7 in an estimate and
-1e-7 in a standard error) with every discrete decision exact. They are not a solver defect and not
-the decision-sensitivity the replay looks for, so I classify them as explained and propose no code
-change. The technical reference now states the measured bounds (estimates within 3e-8, standard
-errors within 3e-9, largest in the derivative strategy at small penalties). The pre-declared
-tolerances stay as they were: the REVISE count is reported, not re-judged against a looser bound.
-The acceptance review decides whether this explanation suffices.
+Two contributing factors, measured by the acceptance review within one penalty band: outcome
+misspecification (the treatment-correct cells have 10 to 20% REVISE against about 1% in the
+outcome-correct and both-wrong cells, and the pilot held none of them), and the polish (keys with a
+polished path have 2 to 5 times the REVISE rate). The REVISE keys spread over 18 cells.
+
+**Three-class keys (acceptance review finding 1).** The harness's `_record` raised on multi-arm
+results (`single.estimate` raises `ValueError` there), so the C-TMLE records of every three-class
+key were stored as errors, and the judge compared nothing on them: 5,400 margin keys and 21 replay
+keys. I fixed `_record`, made the judge class a missing record as REVISE and the margin pass send it
+to the replay as unmeasured, and added a selftest control for each ("judge controls: ok, 8 cases",
+"multi-arm record: ok"). Then I reran on this container (4 cores, threads 1, head 69d4eff, glmstar
+0.7.1, outputs in `evidence/k2c-replay/run-three-class/`):
+
+- margin pass on the 5,400 three-class keys: 0 errors, 0 unmeasured, 737 near ties (all by the
+  derivative CV-risk gap);
+- replay of those 737 plus the 21 earlier keys, 754 keys: 216 agree, 538 REVISE, 0 near_tie;
+- 0 decision flips and 0 active-set flips; every REVISE key is the estimate or standard-error kind
+  (308 both, 192 standard error only, 38 estimate only), all in the derivative study's two
+  multi-arm cells; the 12 lasso three-class keys agree;
+- largest changes 7.6e-8 in an estimate (2.6e-6 of its standard error) and 5.4e-9 in a standard
+  error (1.7e-7 relative); path probability changes at most 9.4e-10.
+
+The three-class derivative keys exceed the tolerance more often and by more than the binary ones,
+consistent with the multinomial path's larger residuals and more frequent polish (three-class
+witness: max KKT 1.6e-10, 28 of 99 penalties polished, against 6.5e-11 and 0 for binary).
+
+**Totals.** 14,861 distinct keys replayed (14,128 plus 754, less the 21 rerun): no decision or
+active-set flip; 1,451 REVISE (913 binary, plus 538 three-class from the rerun, which replaces
+the first run's 4 three-class REVISE keys), all estimate or standard-error
+changes in the derivative study. Largest changes in standard-error units: 2.6e-6 for an estimate
+(three-class; binary 1.03e-6) and 1.7e-7 relative for a standard error (binary 1.0e-7).
+
+Reading: these are rounding-scale changes, at most about three millionths of a standard error, with
+every discrete decision exact. They are not a solver defect and not the decision-sensitivity the
+replay looks for, so I classify them as explained and propose no code change. The technical
+reference, the `CTMLE` docstring and `CollaborativeTMLEMethod` now state the measured bounds
+(estimates within 8e-8, about 3e-6 of a standard error; standard errors within 6e-9). The
+pre-declared tolerances stay as they were: the REVISE count is reported, not re-judged against a
+looser bound. The plan's amendments table records the exceedance.
+
+**Committed rows (plan step 2, acceptance review nit 6).** The replay's built-in arm reproduces the
+committed derivative study rows (`tests/canonical/ctmle_derivative/property-replicates.parquet`,
+13,597 property keys) within 5.3e-10 in the estimate (median 6e-16), from library drift since the
+study ran. That noise floor is about half the declared estimate tolerance.
 
 ## Witnesses (fast suite and the glmstar CI job)
 
@@ -213,16 +258,32 @@ stated in the PR.
 | 12 loader identity, error context, cost | `hasattr(module, "LogNet")` in the identity check; interface errors name the glmstar version; `load()` cached. The optional early load at the start of `fit` was not added |
 | 13 edge grids | `p_greater_than_n` drops penalty 0 from its grid (the review suggested ending at 1e-2 lambda_max); `quasi_separated_positive` added with a grid ending above 0 |
 
+## Acceptance review remediation
+
+| finding | remediation |
+| --- | --- |
+| 1 three-class records never captured | `replay.py` `_record` fixed; judge classes a missing record REVISE and the margin pass sends it to the replay; two selftest controls; margin pass and replay rerun on the three-class keys (section above): no flip |
+| 2 explanation numbers and factors | standard-error-unit bounds replace the relative-change sentence; misspecification and polish factors named; three-class population reported separately; amendment row added to the plan. The optional perturbation control was not run |
+| 3 rerun timeline and memory spike | timeline stated as it was; pooled 14-pair memory figure reported; contention attribution dropped; transient reported as unexplained (no diagnostic run) |
+| 4 docstrings overclaim | `CTMLE` and `CollaborativeTMLEMethod` now say the estimate agrees to many digits, within 8e-8 in the replay |
+| 5 final head and docs build | final head named; docs paragraph rewrapped; `sphinx-build -W` rerun on the final head |
+| 6 committed rows | stated in the replay section |
+| 7 absent_class without glmstar | stated in "Final head" |
+| 8 "fits" | the reference says "study replicates" |
+
 ## Final head
 
-The timing and the replay ran on `69d4eff`. The final head `c457d68` changes, under
+The timing and the replay ran on `69d4eff`. The final head `eaf34f5` adds, under
 `src/cleverly/learners/` and `estimators/ctmle.py`: the `fatal` reason (fires only when glmstar
 returns `jerr > 0`, which on `69d4eff` fell back as `short_path` or raised), the `absent_class`
-check before the import (same outcome, earlier), the pre-release floor, the interface-error
-message, `not residual <= KKT_TOLERANCE` (differs only for a NaN residual, unreachable because
-non-finite starts fall back first), and docstrings. On every path glmstar solves, the two heads
-run the same arithmetic, so the timing and the replay carry over. No run in either set reported a
-fallback.
+check before the import (same outcome when glmstar is installed; without glmstar, a path with an
+absent class now falls back with a warning instead of raising the install `ImportError`, and the
+next path raises it), the pre-release floor, the interface-error message,
+`not residual <= KKT_TOLERANCE` (differs only for a NaN residual, unreachable because non-finite
+starts fall back first), and docstrings. The later commits change only docs and docstrings
+(`docs/technical-reference/collaborative-tmle.md`, the `l1_solver` text in `ctmle.py` and
+`methods.py`). On every path glmstar solves, the heads run the same arithmetic, so the timing and
+the replay carry over. No run in either set reported a fallback.
 
 ## Handoff checks on the final head
 
@@ -230,7 +291,7 @@ fallback.
   sequence witness 233 passed, 2 skipped (manifest predates the rebuild check); documentation links,
   prose and API 5,414 passed; mypy clean on the changed modules; ruff check and format clean.
 - Prose check: no new findings; ledger unchanged (also after the replay sentence added to `docs/technical-reference/collaborative-tmle.md`).
-- Docs build with `sphinx-build -W --keep-going` on c457d68: clean, no warnings.
+- Docs build with `sphinx-build -W --keep-going` on eaf34f5: clean, no warnings; the glmstar, summary and documentation tests 5,484 passed; ruff clean.
 
 ## After merge
 
