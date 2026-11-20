@@ -1,6 +1,7 @@
 # X106 part K2d comparison plan: rewrite the built-in L1 solver
 
-Rev 3, 2026-11-20. Rev 3 adopts every finding of [design review 2](K2d-design-review-2.md) (the
+Rev 3.1, 2026-11-20 (rev 3 plus the text fixes of [design review 3](K2d-design-review-3.md):
+READY, 4 minor and 3 nit findings, all adopted). Rev 3 adopts every finding of [design review 2](K2d-design-review-2.md) (the
 replay and tolerance sections; REVISE: 3 major, 5 minor, 3 nit), which asked for a short
 confirmation pass on findings 1 to 3. Rev 2 adopted every finding of
 [design review 1](K2d-design-review.md) (REVISE: 5 major, 8 minor, 2 nit). The tables at the end
@@ -61,9 +62,17 @@ candidate arm.**
      refuses. It imports `cleverly._typing`, `cleverly._warnings` and `cleverly.exceptions` from the
      candidate package, so the harness records those three blobs on both heads and refuses if any
      differs. `_measure` uses the reference module's `_normalized` (nit 10).
-   - **Exceptions.** The candidate's call runs first and its result or exception goes to the study
-     unchanged. The reference runs inside `try`; its exception is caught and recorded on the path
-     entry. A call where exactly one solver raises is a per-call refusal mismatch, judged REVISE.
+   - **Exceptions.** The candidate's call runs first and its outcome (result or exception) is
+     captured; then the reference runs inside `try`, its exception caught; then the path entry is
+     recorded; only then does the candidate's result return or its exception re-raise, unchanged
+     (review 3 finding 1). A call where exactly one solver raises is a per-call refusal mismatch,
+     judged REVISE.
+   - **Re-entrancy and arguments** (review 3 finding 2). A depth counter measures only the
+     outermost call (a glmstar fallback re-enters `penalty_path`). The reference is called with
+     `solver="builtin"` and `work=None`. The wrapper is installed on the module attribute **and**
+     on every module that imported `penalty_path` by name (`ctmle.py:371-378`), and each key
+     records the count of `penalty_path` calls beside its count of path entries; a difference is
+     an unmeasured call (REVISE) (review 3 finding 3).
    - **Measurement errors.** `_measure` runs inside `try`; an error is recorded as an unmeasured
      call (REVISE) and never reaches the study.
    - **Warnings.** The reference runs under `warnings.catch_warnings()` with warnings ignored, so it
@@ -134,13 +143,16 @@ candidate arm.**
      `cv_penalty`'s chosen index and the derivative pair, refusal status and text; **must match or
      be a reported near tie:** each fold path's active set, through the in-call `flips`;
    - **every row column** (review 2 finding 2): integer and string columns exactly, float columns
-     within their item 4 tolerance. Indicator columns are classed as follows:
+     within their item 4 tolerance; NaN in both arms matches, NaN in one arm is a mismatch
+     (review 3 nit). Indicator columns are classed as follows:
      - if a record decision flips on the same key, the indicator flip follows that flip's class;
      - an interval indicator (`covered = int(low <= truth <= high)`, `properties.py:530`,
        `canonical_ctmle_sequences.py:1012`) has margin the baseline distance from `truth` to the
        nearer bound; a rejection indicator (`rejected`, `properties.py:531`) has margin
        `(|estimate / SE| − z_crit) · SE`; either margin is compared with
-       `tolerance_estimate + z_crit · tolerance_std_error`: inside, a near tie; outside, REVISE;
+       `tolerance_estimate + z_crit · tolerance_std_error`, using each indicator's own columns'
+       tolerances (the `tmle_*` tolerances for `tmle_covered`, the `ci_lower`/`ci_upper` tolerances
+       where those columns exist): inside, a near tie; outside, REVISE;
      - a flip of a decision-derived or exact-equality reading with no record flip (`stopped`,
        `excludes`, and `paired`'s `covered = int(difference == 0.0)`,
        `option_patience_properties.py:245-257`) is REVISE.
@@ -154,9 +166,10 @@ candidate arm.**
    kind (interval, rejection, exact equality); (d) a row-count mismatch, as REVISE;
    (e) a reference-only refusal and a candidate-only refusal, each REVISE, with the study seeing
    only the candidate's outcome; and (f) a harness-level mutation: the candidate's `_newton` patched
-   to zero its smallest nonzero coefficient, run on one `binary_learners` key and one derivative key
-   with `lambdas=None`, must show `flips > 0` on an `L1Logistic` call and on a `cv_penalty` fold
-   call.
+   to zero its smallest nonzero coefficient, run on one `binary_learners` key, one derivative key
+   with `lambdas=None`, one lasso key and one derivative key with a declared pair, must show
+   `flips > 0` on an `L1Logistic` call, a `cv_penalty` fold call, a C-TMLE lasso path
+   (`ctmle.py:4853`) and a pair solve (`ctmle.py:3625`).
    **Runner thread.** The replay (about 17,000 keys on two arms, about 15 CPU-hours per arm plus
    the in-call reference solves) goes to a run-only runner thread through a coordinator brief
    (plan 2.2). The pilot may run in this thread.
@@ -189,7 +202,9 @@ candidate arm.**
      error is of order `1/sqrt(replicates)` of an SE, at least `1e-2`; a change below `1e-6` SE
      cannot move a reported figure or a verdict. Tier two is therefore part of the plan 2.4
      tolerance for result neutrality: explained keys are counted and reported with their cells and
-     regenerate nothing. Anything beyond tier two is a defect; the change does not merge until it
+     regenerate nothing. Because the cap never binds tier two, tier two is the replay's working
+     estimate tolerance, and the packet puts it to the X106 lead beside the fold-flip reading
+     (review 3 nit). Anything beyond tier two is a defect; the change does not merge until it
      is fixed or the plan is revised and reviewed.
 7. **The glmstar arm** (review 2 finding 7). `l1_solver="glmstar"` re-solves above-tolerance starts
    with the built-in `_solve` and a failed path with the built-in `penalty_path`, both of which K2d
@@ -286,8 +301,10 @@ within rounding of the same optimum, unlike glmstar, whose own stop left KKT res
   computed. A solution is accepted only when it is at most `KKT_TOLERANCE`. (Amended during stage 1:
   recomputing it with `_kkt` costs two more full passes per penalty; on the port the path ratio was
   2.98 with the recomputation and 3.89 without at p = 4, and 3.39 against 3.73 at p = 20.) The
-  public `kkt_residual` stays the independent check, and the contract witness asserts it on every
-  penalty. A penalty that fails raises today's `L1ConvergenceError` with today's text. There
+  public `kkt_residual` stays the independent check. Because the acceptance test now shares its
+  gradient code with the Newton step (review 3 finding 4), the contract witness compares the stored
+  residual with `kkt_residual` on every penalty of every contract fixture (within `1e-13`), and a
+  deliberate-bug control (weights dropped in `_Point.finish`) must fail it. A penalty that fails raises today's `L1ConvergenceError` with today's text. There
   is no fallback to the old algorithm: the fixture witness and the replay's refusal column show no
   new refusal, and a dormant second solver would carry code no study exercises.
 - **Quadratic subproblem stop rule.** The coordinate sweeps stop on the subproblem's own KKT
@@ -348,8 +365,10 @@ measurement only:
   the derivative fit with `lambdas=None` (the `cv_penalty` reader; the K2 harness gains a
   `derivative_cv` case).
 - **Projection.** Fit ratio `1 / (1 − s (1 − 1/r))`, with r the five-run median path ratio of the
-  port **including** the production `_kkt` recomputation of each stored residual (pn3 left it out;
-  a ratio of 3.3 instead of 4 projects P1 at 1.33).
+  port **as it ships**, which stores the solver's own residual (The change, "Acceptance and
+  refusal"). Stage 1 records r with and without a `_kkt` recomputation, so the cost of that choice
+  is on record (review 3 finding 4: at s = 0.358, r = 2.98 projects P1 at 1.31, below its 1.32
+  margin; r = 3.89 projects 1.36).
   Stage 0's r near 4 projects 1.36 at p = 4 and 1.65 at p = 20.
 - **Margin.** Each primary claim's projection must clear its threshold by 10% (the K2c rule,
   primary claims only). Nonregression cells only must not regress: a projected ratio at or below
@@ -483,3 +502,13 @@ change of K2c-2.
 | 9 (nit) patience gap | dropped (item 3) |
 | 10 (nit) `_normalized` | `_measure` uses the reference's (item 1) |
 | 11 (nit) reference blob | asserted against `git show` (item 1) |
+
+## Design review 3: findings and fixes
+
+| finding | fix in rev 3.1 |
+| --- | --- |
+| 1 (minor) candidate exception skips the reference | capture, run reference, record, then re-raise (item 1) |
+| 2 (minor) re-entrancy and reference arguments | depth counter; `solver="builtin"`, `work=None` (item 1) |
+| 3 (minor) by-name import of `penalty_path` | wrapper on every importing module; per-key call count against entries; control (f) on all four call sites (items 1, 5) |
+| 4 (minor) acceptance shares gradient code; projection text inconsistent | stored residual checked against `kkt_residual` on every fixture penalty with a deliberate-bug control; projection measures the code as it ships, both ratios recorded (The change, Gates) |
+| nits | indicator tolerances per column; NaN rule; tier two put to the lead (item 5, 6) |
