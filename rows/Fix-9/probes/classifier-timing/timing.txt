@@ -1,0 +1,23 @@
+cleverly from /home/user/cleverly-tmle-main/src/cleverly
+point repeat 0: 32.00 s
+point repeat 1: 31.49 s
+point repeat 2: 33.69 s
+  ey_policy[+1]: psi 0.7267740694685472 se 0.05340539239163239
+cleverly from /home/user/cleverly-tmle/src/cleverly
+point repeat 0: 49.44 s
+point repeat 1: 50.28 s
+point repeat 2: 53.70 s
+  ey_policy[+1]: psi 0.7264758239647335 se 0.053410491563857854
+cleverly from /home/user/cleverly-tmle-main/src/cleverly
+seq repeat 0: 4.92 s
+seq repeat 1: 3.99 s
+seq repeat 2: 3.87 s
+  ate_regimen[price_up vs natural_prices]: psi -0.10254509066319983 se 0.006476268172424007
+  ate_regimen[price_down vs natural_prices]: psi 0.10495996557347076 se 0.007828274813058094
+cleverly from /home/user/cleverly-tmle/src/cleverly
+seq repeat 0: 18.26 s
+seq repeat 1: 16.95 s
+seq repeat 2: 16.66 s
+  ate_regimen[price_up vs natural_prices]: psi -0.10645876681128208 se 0.007526473563320698
+  ate_regimen[price_down vs natural_prices]: psi 0.10906868836981154 se 0.0075961789347330205
+done

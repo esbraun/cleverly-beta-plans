@@ -1,0 +1,15 @@
+# First run of proto.py, before the take() fix: the 'take' variants used z1[:, cols], which
+# returns an F-ordered design. Recorded from the run's console output (2026-11-18); proto.log
+# holds the rerun with C-ordered take(axis=1).
+n=66667 p=4 k=2 base       min   3.25 s  bitwise=None
+n=66667 p=4 k=2 take       min   3.10 s  bitwise=False
+n=66667 p=4 k=2 take_sq    min   3.00 s  bitwise=False
+n=66667 p=4 k=2 take_sq_f  min   3.10 s  bitwise=False
+n=66667 p=20 k=2 base       min   7.40 s  bitwise=None
+n=66667 p=20 k=2 take       min   6.21 s  bitwise=False
+n=66667 p=20 k=2 take_sq    min   5.20 s  bitwise=False
+n=66667 p=20 k=2 take_sq_f  min   5.65 s  bitwise=False
+n=20000 p=6 k=3 base       min   6.14 s  bitwise=None
+n=20000 p=6 k=3 take       min   6.07 s  bitwise=True
+n=20000 p=6 k=3 take_sq    min   6.15 s  bitwise=True
+n=20000 p=6 k=3 take_sq_f  min   5.58 s  bitwise=True

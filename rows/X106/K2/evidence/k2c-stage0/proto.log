@@ -1,0 +1,12 @@
+n=66667 p=4 k=2 base       min   3.15 s  bitwise=None
+n=66667 p=4 k=2 take       min   3.36 s  bitwise=True
+n=66667 p=4 k=2 take_sq    min   3.18 s  bitwise=True
+n=66667 p=4 k=2 take_sq_f  min   3.19 s  bitwise=True
+n=66667 p=20 k=2 base       min   6.67 s  bitwise=None
+n=66667 p=20 k=2 take       min   6.81 s  bitwise=True
+n=66667 p=20 k=2 take_sq    min   6.24 s  bitwise=True
+n=66667 p=20 k=2 take_sq_f  min   6.03 s  bitwise=True
+n=20000 p=6 k=3 base       min   6.44 s  bitwise=None
+n=20000 p=6 k=3 take       min   6.50 s  bitwise=True
+n=20000 p=6 k=3 take_sq    min   6.26 s  bitwise=True
+n=20000 p=6 k=3 take_sq_f  min   6.22 s  bitwise=True

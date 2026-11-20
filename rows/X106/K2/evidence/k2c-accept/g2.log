@@ -1,0 +1,11 @@
+{"pair": 0, "order": ["glmstar", "builtin"], "glmstar": 1.7518520100002206, "builtin": 7.738707332999184, "polished": 0, "fallbacks": 0}
+{"pair": 1, "order": ["builtin", "glmstar"], "builtin": 7.666272115000538, "glmstar": 1.7684026070000982, "polished": 0, "fallbacks": 0}
+{"pair": 2, "order": ["builtin", "glmstar"], "builtin": 7.749012169999332, "glmstar": 1.793654348999553, "polished": 0, "fallbacks": 0}
+{"pair": 3, "order": ["builtin", "glmstar"], "builtin": 8.239347492000888, "glmstar": 1.8681690850007726, "polished": 0, "fallbacks": 0}
+{"pair": 4, "order": ["glmstar", "builtin"], "glmstar": 1.7796940030002588, "builtin": 8.272097132999988, "polished": 0, "fallbacks": 0}
+{"pair": 5, "order": ["glmstar", "builtin"], "glmstar": 1.736863532998541, "builtin": 7.745821403999798, "polished": 0, "fallbacks": 0}
+{"pair": 6, "order": ["builtin", "glmstar"], "builtin": 7.851766032001251, "glmstar": 1.8893747759993857, "polished": 0, "fallbacks": 0}
+{"pair": 7, "order": ["builtin", "glmstar"], "builtin": 7.905572812000173, "glmstar": 1.720948688000135, "polished": 0, "fallbacks": 0}
+{"pair": 8, "order": ["glmstar", "builtin"], "glmstar": 1.7881857229986053, "builtin": 7.774442264999379, "polished": 0, "fallbacks": 0}
+{"pair": 9, "order": ["builtin", "glmstar"], "builtin": 7.852213091000522, "glmstar": 1.7791633859997091, "polished": 0, "fallbacks": 0}
+{"p": 20, "n": 66667, "pairs": 10, "seed": 517, "penalties": 101, "ratio_geomean": 4.408164482490726, "lower95": 4.309554147329847, "upper95": 4.509031199139828, "sd_log": 0.031626077606402826, "median_builtin_s": 7.813104148500315, "median_glmstar_s": 1.779428694499984}

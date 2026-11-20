@@ -1,0 +1,137 @@
+bringing up nodes...
+bringing up nodes...
+
+............ss..s.......s...s..........F.F.FsF..s.s..................... [ 51%]
+..s...........s.s..ss.s...s................sss.s.s...................    [100%]
+=================================== FAILURES ===================================
+_ TestTheMethodEvidenceGrid.test_the_headline_results_are_the_committed_ones[dose-response] _
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestTheMethodEvidenceGrid object at 0x7f8f881af5c0>
+study = StudyRecord(name='kernel-smoothed dose-response CV-TMLE', slug='dose-response', artifacts=PosixPath('/home/user/clever...pport.csv',), truth_varies_by_replicate=False, failure_bound={'cleverly-dose-response': 0.01}, reference_replicates={})
+
+    def test_the_headline_results_are_the_committed_ones(self, study: StudyRecord) -> None:
+        """The one grid column carrying measured numbers rather than verdicts."""
+        cell = _grid()[study.name]["study design and headline results"]
+        data = _artifacts(study.slug)
+        missing = [
+            f"{label} {render(value(study, quantity, data))}"
+            for label, quantity in HEADLINE.items()
+            if f"{label} {render(value(study, quantity, data))}" not in cell
+        ]
+        for shown in (f"{study.replicates:,}", f"{study.n:,}"):
+            if shown not in cell:
+                missing.append(shown)
+>       assert missing == [], (
+            f"{study.slug}'s headline cell does not publish {missing}. Every number here is "
+            f"derived, so an edited one is a failure rather than a stale reading"
+        )
+E       AssertionError: dose-response's headline cell does not publish ['worst standardized bias 0.0302', 'lowest coverage 0.9207']. Every number here is derived, so an edited one is a failure rather than a stale reading
+E       assert ['worst stand...erage 0.9207'] == []
+E         
+E         Left contains 2 more items, first extra item: 'worst standardized bias 0.0302'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3345: AssertionError
+_ TestTheQuotedMeasurements.test_every_quoted_value_is_the_one_the_generator_writes[dose-response] _
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestTheQuotedMeasurements object at 0x7f8f79f87b60>
+study = StudyRecord(name='kernel-smoothed dose-response CV-TMLE', slug='dose-response', artifacts=PosixPath('/home/user/clever...pport.csv',), truth_varies_by_replicate=False, failure_bound={'cleverly-dose-response': 0.01}, reference_replicates={})
+
+    def test_every_quoted_value_is_the_one_the_generator_writes(self, study: StudyRecord) -> None:
+        """Not merely *a* rounding of the computed value, but the one ``fill`` would write.
+    
+        ``claims.matches`` accepts any correct rounding at the precision printed.  That is the
+        right rule for reading a published table and the wrong one for gating a generated one,
+        and the difference is not academic.  Seven digits typed into this study's bound rows
+        satisfied it while ``python -m tests.studies.evidence.document`` rewrote the same rows
+        to four.  The gate was green, the committed document was not what the generator
+        produces, and the next person to run the generator got a diff nobody asked for.
+        Precision is the generator's decision alone now, and a study whose claim needs a
+        longer one declares it in ``quoted_decimals`` rather than typing it into the table.
+        """
+        data = _artifacts(study.slug)
+        wrong = []
+        quoted = set()
+        for row in pipe_table(study.document_path, MEASURED_COLUMNS, section=study.anchor):
+            name = row["quantity"].strip("`")
+            quoted.add(name)
+            written = citation(study, name, data, render)
+            if row["value"] != written:
+                wrong.append(f"{name}: quoted {row['value']}, generator writes {written}")
+>       assert wrong == [], (
+            "the measured table is not what `python -m tests.studies.evidence.document` "
+            "writes:\n  " + "\n  ".join(wrong)
+        )
+E       AssertionError: the measured table is not what `python -m tests.studies.evidence.document` writes:
+E           max_standardized_bias: quoted 0.0308, generator writes 0.0302
+E           min_coverage: quoted 0.9215, generator writes 0.9207
+E       assert ['max_standar...rites 0.9207'] == []
+E         
+E         Left contains 2 more items, first extra item: 'max_standardized_bias: quoted 0.0308, generator writes 0.0302'
+E         Use -v to get more diff
+
+tests/unit/test_method_evidence.py:3386: AssertionError
+_ TestThePublishedTestTables.test_the_published_table_is_the_one_its_results_render[dose-response-accuracy] _
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7f8f78a7f7f0>
+study = StudyRecord(name='kernel-smoothed dose-response CV-TMLE', slug='dose-response', artifacts=PosixPath('/home/user/clever...pport.csv',), truth_varies_by_replicate=False, failure_bound={'cleverly-dose-response': 0.01}, reference_replicates={})
+name = 'accuracy'
+
+    @pytest.mark.parametrize("name", sorted(GENERATED))
+    def test_the_published_table_is_the_one_its_results_render(
+        self, study: StudyRecord, name: str
+    ) -> None:
+        """Nothing between the sentinels is typed, so nothing between them can go stale."""
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        published = _published_block(study, name)
+        rendered = GENERATED[name](study, _artifacts(study.slug))
+>       assert _same_printed_table(published, rendered), (
+            f"{study.slug}'s {name} table is not what its artefacts render. Run "
+            f"`python -m tests.studies.evidence.document` rather than editing it by hand. "
+            f"First difference: {_first_difference(published, rendered)}"
+        )
+E       AssertionError: dose-response's accuracy table is not what its artefacts render. Run `python -m tests.studies.evidence.document` rather than editing it by hand. First difference: published '| a dose with a normal location model nonlinear in three normal covariates, and an outcome whose logit is nonlinear in the dose with a dose-varying covariate slope, binary outcome, 15 (bandwidth, dose) pairs, n = 4,000 | `dose_response[h=0.5,a=0.25]` | the counterfactual outcome mean averaged over doses near 0.25 by the local-linear kernel weight of bandwidth 0.5 | `cleverly` DoseResponseTMLE: CV-TMLE of the kernel-smoothed dose-response curve, one pooled fluctuation per (bandwidth, dose) pair | -0.0018 to 0.0012 | 0.9260 | 0.9996 | pass |', rendered '| a dose with a normal location model nonlinear in three normal covariates, and an outcome whose logit is nonlinear in the dose with a dose-varying covariate slope, binary outcome, 15 (bandwidth, dose) pairs, n = 4,000 | `dose_response[h=0.5,a=0.25]` | the counterfactual outcome mean averaged over doses near 0.25 by the local-linear kernel weight of bandwidth 0.5 | `cleverly` DoseResponseTMLE: CV-TMLE of the kernel-smoothed dose-response curve, one pooled fluctuation per (bandwidth, dose) pair | -0.0018 to 0.0011 | 0.9297 | 0.9938 | pass |'
+E       assert False
+E        +  where False = _same_printed_table(['| law | estimand | what was tested | implementation | bias (99% interval) | coverage | SE ratio | result |', '| --- ...onse curve, one pooled fluctuation per (bandwidth, dose) pair | -0.000564 to 0.000947 | 0.9530 | 1.0205 | pass |', ...], ['| law | estimand | what was tested | implementation | bias (99% interval) | coverage | SE ratio | result |', '| --- ...onse curve, one pooled fluctuation per (bandwidth, dose) pair | -0.000554 to 0.000954 | 0.9497 | 1.0080 | pass |', ...])
+
+tests/unit/test_method_evidence.py:3625: AssertionError
+_ TestThePublishedTestTables.test_the_published_table_is_the_one_its_results_render[dose-response-properties] _
+[gw1] linux -- Python 3.13.14 /home/user/cleverly-tmle/.venv/bin/python
+
+self = <tests.unit.test_method_evidence.TestThePublishedTestTables object at 0x7f8f78a7f930>
+study = StudyRecord(name='kernel-smoothed dose-response CV-TMLE', slug='dose-response', artifacts=PosixPath('/home/user/clever...pport.csv',), truth_varies_by_replicate=False, failure_bound={'cleverly-dose-response': 0.01}, reference_replicates={})
+name = 'properties'
+
+    @pytest.mark.parametrize("name", sorted(GENERATED))
+    def test_the_published_table_is_the_one_its_results_render(
+        self, study: StudyRecord, name: str
+    ) -> None:
+        """Nothing between the sentinels is typed, so nothing between them can go stale."""
+        if name == "agreement" and study.reference is None:
+            pytest.skip("study declares no comparator")
+        if name == "properties" and not study.property_cells:
+            pytest.skip("study declares no property cell")
+        published = _published_block(study, name)
+        rendered = GENERATED[name](study, _artifacts(study.slug))
+>       assert _same_printed_table(published, rendered), (
+            f"{study.slug}'s {name} table is not what its artefacts render. Run "
+            f"`python -m tests.studies.evidence.document` rather than editing it by hand. "
+            f"First difference: {_first_difference(published, rendered)}"
+        )
+E       AssertionError: dose-response's properties table is not what its artefacts render. Run `python -m tests.studies.evidence.document` rather than editing it by hand. First difference: published '| `double_robustness` | `h1_a3_5__both_wrong` | control | the binary dose-response law, the smoothed curve at dose 3.5 and bandwidth 1.0, n = 4,000: an outcome spline in the dose alone and the binned marginal density, so neither nuisance reads the confounder | bias interval must fall entirely outside the margin | bias 0.0379 to 0.0405, margin 0.0035, SE ratio 0.9832 | pass |', rendered '| `double_robustness` | `h1_a3_5__both_wrong` | control | the binary dose-response law, the smoothed curve at dose 3.5 and bandwidth 1.0, n = 4,000: an outcome spline in the dose alone and the binned marginal density, so neither nuisance reads the confounder | bias interval must fall entirely outside the margin | bias 0.0380 to 0.0405, margin 0.0035, SE ratio 0.9812 | pass |'
+E       assert False
+E        +  where False = _same_printed_table(['| property | cell | role | what was tested | what must hold | measured | result |', '| --- | --- | --- | --- | --- |...: the bias the targeting step has to remove | bias 0.0384 to 0.0409, margin 0.0033, SE ratio 1.1230 | reported |', ...], ['| property | cell | role | what was tested | what must hold | measured | result |', '| --- | --- | --- | --- | --- |...: the bias the targeting step has to remove | bias 0.0384 to 0.0409, margin 0.0033, SE ratio 1.1112 | reported |', ...])
+
+tests/unit/test_method_evidence.py:3625: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_method_evidence.py::TestTheMethodEvidenceGrid::test_the_headline_results_are_the_committed_ones[dose-response]
+FAILED tests/unit/test_method_evidence.py::TestTheQuotedMeasurements::test_every_quoted_value_is_the_one_the_generator_writes[dose-response]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_the_published_table_is_the_one_its_results_render[dose-response-accuracy]
+FAILED tests/unit/test_method_evidence.py::TestThePublishedTestTables::test_the_published_table_is_the_one_its_results_render[dose-response-properties]
+4 failed, 117 passed, 20 skipped in 129.36s (0:02:09)

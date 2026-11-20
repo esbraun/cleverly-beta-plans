@@ -1,0 +1,6 @@
+dose-response: 4 value(s) updated in docs/technical-reference/method-evidence/dose-response.md
+  accuracy table: 29 line(s)
+  properties table: 11 line(s)
+  max_standardized_bias: 0.0308 -> 0.0302
+  min_coverage: 0.9215 -> 0.9207
+red-cell ledger: 0 block(s) updated in docs/technical-reference/method-evidence/red-cells.md
