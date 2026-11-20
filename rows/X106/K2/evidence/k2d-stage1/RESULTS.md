@@ -42,6 +42,11 @@ Projection `1 / (1 − s (1 − 1/r))` with the shipped r.
 | P2 `lasso_default:p=20` 100k | 0.545 | 4.13 | **1.70** | clears 1.40 × 1.10 = 1.54 | clears |
 | P3 derivative `lambdas=None` 100k | 0.986 | 4.16 | **3.99** | threshold `floor_0.05(3.99 / 1.10)` | **threshold 3.60** (primary) |
 
+**Erratum (2026-11-20, acceptance):** the P3 projection applied the default lasso grid's r to the
+derivative fit, whose `cv_penalty` paths use 101 penalties ending at 0. Timed per call
+(`p3_calls.py`, `p3_calls.log`), r is 3.10 there and the projection 3.01; the measured ratio was
+2.73 and P3 is REVISE (`../../K2d-acceptance.md`).
+
 Both primary claims clear their margins, so the partial-gate rule is not used. **P3's declared
 threshold is a lower bound of at least 3.60**, fixed here before the pilot. The r at p = 4 is
 used for P3 because the derivative fixture has p = 4.

@@ -390,6 +390,10 @@ measurement only:
 - **P3:** the derivative fit with `lambdas=None` at 100k. Its threshold is
   `floor_0.05(projection / 1.10)`, written into `k2d-stage1/RESULTS.md` before the pilot; if that
   is below 1.10 the cell is descriptive. **Stage 1: projection 3.99, threshold 3.60 (primary).**
+  **Amended at acceptance (2026-11-20):** P3's pilot (2.85) fell below 3.60, so P3 is REVISE
+  under plan 2.2 and K2d claims nothing for it; acceptance is scoped to P1, P2, N1, N2 and the
+  replay. The projection used the default-grid r; the derivative fit's own path calls give
+  r = 3.10, which projects 3.01 (`K2d-acceptance.md`, "Timing").
   Stage 1 projected P1 at 1.38 and P2 at 1.70 (s 0.361 and 0.545 from three runs; shipped r 4.16
   and 4.13).
 - **N1:** `lasso_default` at 10k, upper bound of K2d over baseline at most 1.10 (0.05 s floor);

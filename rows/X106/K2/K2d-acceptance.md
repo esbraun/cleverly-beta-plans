@@ -3,7 +3,7 @@
 Plan: [K2d-plan.md](K2d-plan.md) rev 3.1 with its stage-1 amendments. Reviews: design reviews
 [1](K2d-design-review.md), [2](K2d-design-review-2.md) and [3](K2d-design-review-3.md) (READY at
 rev 3.1); [implementation review](K2d-implementation-review.md) (REVISE on the replay judge, 11
-findings, all remediated; confirmation READY); acceptance review: `K2d-acceptance-review.md`.
+findings, all remediated; confirmation READY); acceptance review: [K2d-acceptance-review.md](K2d-acceptance-review.md) (ACCEPT AFTER FIXES, 7 findings, remediation below).
 Evidence: `evidence/k2d-stage0/` (prototype), `evidence/k2d-stage1/` (`RESULTS.md`: shares, r,
 gate projections, controls, pinned-test audit; `p3_calls.log`), `evidence/k2d-accept/` (timing:
 `results.jsonl`, `pilot.log`, `accept.log`, `environment.json`, harness `child.py`, `drive.py`,
@@ -21,7 +21,8 @@ Component / public entry point / owner: the built-in L1-penalized logistic and m
   Owner the cloud thread "Speed up C-TMLE candidate search".
 Baseline revision / candidate revision / evidence directory: main 4fca3008 (coordinate descent) /
   cleverly-tmle branch claude/project-thread-dowgzn, solver blob c55ab2f2 from 11d1de649 on;
-  timed and replayed at 2455a6ab6; final head 88fc8356e (docs and one blank line in the frozen test copy since 2455a6ab6) /
+  timed and replayed at 2455a6ab6; final head 14043037e (since 2455a6ab6: docs, one blank line in
+  the frozen test copy, and the glmstar witness's start chain; no solver change) /
   rows/X106/K2/evidence/k2d-accept/ and k2d-replay/.
 Claim: optimization acceptance of a default-path rewrite.
 Mode: E (default path, not bitwise), under M1 (b) decision equivalence with declared tolerances.
@@ -42,8 +43,9 @@ Acceptance limits: P1 lower bound at least 1.20; P2 lower bound at least 1.40; P
   least 3.60 (fixed in stage 1 before the pilot); N1 upper bound of K2d / baseline at most 1.10
   and incremental RSS at most 1.05 (20 MiB floor) at 10k and 100k; N2 incremental RSS at most
   1.05 at p = 50; replay with no REVISE.
-Results: P1 1.32 [1.30, 1.33] pass; P2 1.64 [1.60, 1.69] pass; P3 2.73 [2.65, 2.80] MISSES 3.60
-  (cause below; descriptive under the partial-gate rule); N1 K2d faster (1.21 [1.18, 1.23]
+Results: P1 1.32 [1.30, 1.33] pass; P2 1.64 [1.60, 1.69] pass; P3 REVISE under plan 2.2 (pilot
+  2.85, below its declared 3.60; the declared pairs gave 2.73 [2.65, 2.80]; cause below; not
+  re-thresholded, and no P3 claim is made); N1 K2d faster (1.21 [1.18, 1.23]
   baseline / K2d), RSS ratio at most 1.002; N2 RSS ratio at most 1.026 at p = 50 (and 1.035 at
   p = 4, 100k), wall 2.00 [1.93, 2.08] faster; G3 glmstar no longer faster (built-in / glmstar
   1.00 [0.98, 1.03]); replay 22,022 keys: 22,021 agree, 1 explained, 0 decision flips, 0
@@ -52,9 +54,12 @@ Semantics: decision equivalence by replay (selection, final step, patience stop,
   penalties, every active set in every path call, refusals, every row column), against
   tolerances derived from a 110-key stratified pilot on the reviewed head and capped by K2c's.
 Library/native decision: NumPy/SciPy only (scipy.linalg.blas.dsyrk for the binary Gram); no new
-  dependency. One deliberate refusal change: a negative row weight now raises ValueError (it was
-  silently accepted; NaN and inf were already refused through the total weight).
-Verdict per component: K2d READY (P1, P2, N1, N2 pass; P3 missed and reported; replay passes).
+  dependency. One deliberate refusal change: a negative row weight now raises ValueError in the
+  solver's weight normalization, so at every penalty, 0 included, and in L1Logistic(0.0) too (main
+  accepted it silently; NaN and inf were already refused through the total weight). Public
+  estimators never reach it: the data layer refuses negative weights first.
+Verdict per component: K2d READY, scoped to P1, P2, N1, N2 and the replay. P3 is REVISE and
+  carries no claim; the derivative fit's measured 2.7x is descriptive only. The X106 lead is told.
 Rollback / follow-up owner, trigger and next checkpoint: revert the K2d merge commit (the old
   solver is self-contained; tests/unit/_l1_reference.py holds a frozen copy). Owner of the
   post-merge P1 rerun: the implementing thread; trigger: the merge; checkpoint: "After merge"
@@ -72,7 +77,7 @@ threshold `floor_0.05(3.99 / 1.10)` = 3.60). Every positive control fired on the
 tests in the files that touch the L1 path passed unchanged, and the audit found no assertion
 pinning old-solver output beyond a stated tolerance.
 
-## Timing: P1 and P2 pass, P3 misses
+## Timing: P1 and P2 pass, P3 REVISE
 
 Pilots (`pilot.log`, seeds 601 to 609) set 7 pairs for P1, P2 and N1; the declared pairs
 (`accept.sh`, seeds 611 to 627) follow. Ratio is baseline / K2d, 95% t bounds.
@@ -81,33 +86,37 @@ Pilots (`pilot.log`, seeds 601 to 609) set 7 pairs for P1, P2 and N1; the declar
 | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `lasso_default` 100k | 7 | 1.316 | 1.304 to 1.329 | lower ≥ 1.20 | pass |
 | P2 | `lasso_default:p=20` 100k | 7 | 1.640 | 1.595 to 1.686 | lower ≥ 1.40 | pass |
-| P3 | `derivative_cv` 100k | 7 | 2.725 | 2.649 to 2.803 | lower ≥ 3.60 | **miss** |
+| P3 | `derivative_cv` 100k | 7 | 2.725 | 2.649 to 2.803 | lower ≥ 3.60 | **REVISE** (pilot 2.85) |
 | N1 | `lasso_default` 10k | 7 | 1.205 | 1.183 to 1.226 | K2d / base upper ≤ 1.10 | pass (0.85) |
 | N2 | `lasso_default:p=50` 100k | 7 | 2.003 | 1.929 to 2.080 | RSS only | descriptive wall |
 
-**Why P3 missed.** The projection used r from the default lasso grid. The derivative fit's
-`cv_penalty` paths use a different grid: 101 penalties ending at 0, on about 53,000 training
-rows. Timing each of its 18 path calls with both solvers in one process (`p3_calls.py`,
-`p3_calls.log`) gives r = 3.10 there (2.88 to 3.39 per call), and the projection with that r is
-3.01, close to the measured 2.73. The threshold was fixed before the pilot and is not moved; P3 is
-reported as a missed primary claim and becomes descriptive under the partial-gate rule (P1 and P2
-clear). The derivative fit is still 2.7 times faster.
+**P3 is REVISE.** Its pilot (2.85, lower bound 2.61) was below the declared 3.60, which makes the
+claim REVISE under X106 plan 2.2; the partial-gate rule covers stage-1 projections only. The 7
+pairs declared in `accept.sh` ran anyway and are reported as measurements. The threshold is not
+moved and no P3 claim is made; K2d's acceptance is scoped to P1, P2, N1, N2 and the replay.
+**Cause.** The stage-1 projection used r from the default lasso grid. The derivative fit's
+`cv_penalty` paths use a different grid, 101 penalties ending at 0 on about 53,000 training rows,
+and its pair solves have two penalties. Timing each of its 18 path calls with both solvers in one
+process (`p3_calls.py`, `p3_calls.log`) gives r = 3.10 overall (2.31 to 3.39 per call), and the
+projection with that r is 3.01, close to the measured 2.73. Stage 1's `RESULTS.md` carries an
+erratum, and the plan an amendment.
 
 **Memory.** Incremental fit-stage RSS, K2d over baseline, per pair: at most 1.0023 at 10k (every
 difference under 1 MiB), at most 1.035 at 100k (p = 4) and at most 1.026 at p = 50 (N2). At 100k
 both arms show the same two modes about 75 MiB apart (2,803 and 2,881 MiB on the baseline), so the
-signed differences are symmetric (−168 to +95 MiB). All within 1.05.
+signed differences are symmetric (−108 to +95 MiB at p = 4, −168 to +75 MiB at p = 50). All
+within 1.05.
 
 **G3** (`--arms cand,cand2 --case-b lasso_default:glmstar --same-head`, seed 621, five pairs):
 built-in / glmstar 1.004 [0.982, 1.026], per pair 0.996, 0.987, 1.000, 1.003, 1.033. The median is
-below 1.05, so the user guide no longer calls glmstar a faster path and states the measured ratio
-(`docs/user-guide/methods-learners.md`, "The optional glmstar solver"; README). Whether to keep the
+below 1.05, so the user guide no longer calls glmstar a faster path and states the measured ratio,
+naming the one case timed (`docs/user-guide/methods-learners.md`, "The optional glmstar solver";
+README). Whether to keep the
 option goes to Eric after merge.
 
 **Descriptive.** Three-arm lasso at 100k: 422.1 s against 147.6 s (2.9x). Lasso at 300k: 324.1 s
 against 239.3 s (1.35x). Lasso at 1m: both arms stopped at the harness's 12 GiB memory guard
-before the fit finished, so no ratio; the guard bounds the container, and the memory is outside
-the solver (both arms reached it).
+before the fit finished, so there is no ratio at 1m.
 
 ## Decision equivalence (replay): 22,021 agree, 1 explained
 
@@ -115,7 +124,9 @@ the solver (both arms reached it).
 gradient 1.0e-14, probability 4.8e-14, CV risk 4.5e-13, estimate 3.2e-13, SE 4.6e-14. Declared
 (10 times, floor 1e-12): delta_active 1e-12, delta_probability 1e-12, delta_risk 4.5e-12,
 estimate 3.16e-12, SE 1e-12, every other column 1e-12; all under K2c's caps
-(`pilot/tolerances.json`).
+(`pilot/tolerances.json`). Plan item 4 also names the stage-0 fixtures as a source; they were not
+included (`"fixtures": false`), which can only make the tolerances tighter, so no outcome depends
+on it.
 
 **Replay set** (seed 20261121, `pilot/replay-sources.json`): 22,022 keys, the union of K2c's
 near ties within the K2d delta (5,411), 50 random path keys per study (150), the first key of
@@ -137,8 +148,8 @@ probability change 8.1e-14, largest gradient change 1.8e-14, smallest baseline a
 
 **The explained key.** `ctmle-derivative`, `double_robustness/both_wrong`, replicate 709: no
 decision changed and no membership flipped; its estimate moved by 3.31e-12 against the
-tolerance 3.16e-12 (the SE by 1.2e-13). Tier two (at most 1e-6 of the row's SE) holds by six
-orders of magnitude, and the change is below K2c's estimate cap (1.1e-9). No recorded output
+tolerance 3.16e-12 (the SE by 1.2e-13). Tier two (at most 1e-6 of the row's SE) holds about
+7,800 times over, and the change is below K2c's estimate cap (1.1e-9). No recorded output
 moved beyond rounding, so nothing is regenerated.
 
 **For the X106 lead** (plan item 6): tier two is the replay's working estimate tolerance, and
@@ -151,8 +162,9 @@ both rewritten. K2c's glmstar mode reran on the K2d head (2455a6ab6) over 1,600 
 the 1,550 whose glmstar arm polished or fell back, and 50 random (seed 20261122)
 (`glmstar-run/`). Under K2c's rules and tolerances: no decision flip, no membership flip in
 41,038 glmstar path calls, 0 fallbacks; 678 derivative keys REVISE on estimate or SE changes of
-at most 7.6e-8 (2.6e-6 SE units) and 5.4e-9, the same pattern and size K2c explained (its 1,451
-such keys, max 7.6e-8 and 5.4e-9). The technical reference restates its figures against the new
+at most 7.6e-8 (2.6e-6 SE units) and 5.4e-9, the same pattern and size K2c explained (all 678 are
+among its 1,451 such keys, with the same maxima, 7.6e-8 and 5.4e-9). These exceed K2d's own tier
+two; they are accepted under K2c's acceptance of the glmstar option, not under K2d's rule. The technical reference restates its figures against the new
 solver. `tests/unit/test_l1_glmstar.py` (polish counts and residual bounds) passes on the new
 solver.
 
@@ -189,10 +201,31 @@ also found a harness bug (every call flagged as a refusal mismatch), fixed befor
 
 ## Handoff checks
 
-On the final head: `test_l1_solver.py` 38 passed; every test file touching the L1 path passed
-(4,650) at ea297069f and the solver-touching files again after the fixes; documentation tests
-5,664 passed; `python -m tests.prose` 0 undecided; `nox -s docs` succeeded; ruff and mypy clean on
-the changed files.
+- Every fast test file touching the L1 path, plus the summary tests: 4,650 passed at ea297069f
+  (`evidence/k2d-stage1/audit.log`) and again on the final head 14043037e
+  (`evidence/k2d-accept/final-tests.log`).
+- Documentation tests (`pytest tests/unit/test_documentation*.py -k "not slow"`): 5,664 passed at
+  5cc39cc3 (no log kept). `python -m tests.prose`: 0 undecided on the final head. `nox -s docs` at
+  5cc39cc3: success (`evidence/k2d-accept/docs-build.log`).
+- `ruff check .`, `ruff format --check .` clean on the final head; mypy clean on the solver module.
+- CI on PR #737: the glmstar job first failed on `test_exact_starts_are_kept_and_moved_starts_are_polished`
+  (two coefficients 1 ulp apart). Its injected starts were cold per-penalty solves, while the path
+  solves warm from the previous penalty (the strong rule reads it); on CI's BLAS the two chains
+  round differently. The adapter now passes the previous penalty, and a check showed every
+  `_newton` call of the adapter receives the same penalty, previous penalty and start bits as the
+  path's (0e760d05e). Not reproducible on the 4-core container before or after.
+
+## Acceptance review remediation
+
+| finding | fix |
+| --- | --- |
+| 1 (major) P3 handled under the partial-gate rule | P3 REVISE under plan 2.2, scope and verdict narrowed, plan amendment, stage-1 erratum, lead told |
+| 2 four figures beyond the evidence | corrected (7,800x; 2.31 to 3.39; RSS ranges per cell; 1m sentence) |
+| 3 glmstar "no faster" stated generally | README and user guide name the one case timed |
+| 4 negative-weight refusal scope | stated in the procedure block |
+| 5 fixtures left out of the tolerances | stated |
+| 6 handoff counts without logs | commands, heads and logs named; path tests rerun on the final head |
+| 7 glmstar-run REVISE keys under K2d's tier two | stated as accepted under K2c's acceptance |
 
 ## After merge
 
