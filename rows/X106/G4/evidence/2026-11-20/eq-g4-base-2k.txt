@@ -1,0 +1,6 @@
+bin-cf tilt=0.12s tip=5.41s 0fe9681772158207 {'tilt': '3074a9e3c5a9e0d8', 'tip': None, 'tip-arm': 0.6817550232812333, 'tilt-arm': '429426cf6114e691', 'tip-null': None, 'tip-ci': None} 0
+bin-cf-att tilt=0.11s tip=5.71s 8d7982a34b2877cc {'tilt': '47fabb0fe80af1fa', 'tip': None, 'tip-att': 4.081020355133236, 'tip-rr': 2.919122982834348, 'tip-par': None, 'tip-ey_obs': None, 'tip-ci': None} 0
+cont-nocf tilt=0.09s tip=4.07s 08be077516012e23 {'tilt': '6f523597666302b8', 'tip': 2.3823829010552906, 'tip-ci': 1.1985414135894943} 0
+three-arm tilt=0.11s tip=6.54s 9ad854779ec5fffe {'tilt': 'f94787fe366a937a', 'tip': 4.149098691491958, 'tip-arm': 0.5483168380339788, 'tilt-arm': 'ad2e974b55f5ab06', 'tip-null': None, 'tip-ci': 0.02053266469395212} 0
+cv-eval tilt=0.12s tip=7.99s 1900c73c03d51b51 {'tilt': '1955a2203032a5a5', 'tip': None, 'tip-ci': None} 0
+repeats tilt=0.39s tip=14.42s 7f107942a5b576b6 {'tilt': 'f8460711893e485a', 'tip': None, 'tip-ci': None} 0

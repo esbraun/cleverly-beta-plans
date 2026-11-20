@@ -1,0 +1,17 @@
+# time_marginal.py on main 8eafe154, thread variables 1, review container (4 cores), 2026-11-20
+$ python time_marginal.py 10000
+total 7.290115709999981
+QuantileRegressor 40 5.36
+HistGradientBoostingRegressor:quantile 40 1.07
+LinearRegression 40 0.03
+HistGradientBoostingRegressor:squared_error 40 0.49
+$ python time_marginal.py 30000
+total 41.149185571000004
+QuantileRegressor 40 38.41
+HistGradientBoostingRegressor:quantile 40 1.26
+LinearRegression 40 0.04
+HistGradientBoostingRegressor:squared_error 40 0.63
+# equiv_marg.py at 4000: base n_jobs=1, candidate n_jobs=1, candidate n_jobs=3 (frame digests)
+base   plain 24e7df3b1f3f2c15 (ey1 1c89676daa6b85eb), weighted e50d254b247ef9fc, missing 3a8917afdfe6c694; 2.59 s, 8.97 s, 2.29 s
+cand1  identical digests; 2.39 s, 8.20 s, 2.16 s
+cand3  identical digests; 3.28 s, 4.36 s, 1.05 s (first call pays the worker pool start)

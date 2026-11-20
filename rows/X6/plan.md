@@ -1307,8 +1307,14 @@ tarball's `R/formatArguments.R` is in no commit), so the pin is the tarball itse
 `R CMD INSTALL` and checked against its SHA-256 recorded in the runner (a copy is in
 `cleverly-references\X6\` on the local machine). The runner records `94a86a4` and `ef91f89` as the
 nearest commits. The R runner's container hash is gated as every R runner's is.
-**Reading:** P1 agreement within 2e-3 on every estimate; P3 `concrete` bias above the margin,
-cleverly's below. **Budget:** `concrete` time per fit unknown (estimate 30-60 s), about 25 CPU-h
+**Reading (amended 2026-11-19, design review F B1):** P1a (gated): a Python emulation of
+`concrete`'s initial plug-in form on the mirrored hazards (its baseline is the treatment-only Cox
+at Z = 0 for every hazard, exp(-Lambda), risk accumulated with survival after the jump) agrees
+with `concrete`'s initial row to about 1e-5. P1b (reported only): targeted-estimate agreement as
+a distribution over both-converged draws; the walks differ in path (no step regrowth, exp tilt,
+exp censoring weight, all-cause survival rows in the stopping check), so no per-draw 2e-3 gate.
+P3 `concrete` bias above the margin, cleverly's below; P2 reported only. Each gated verdict needs
+a minimum paired-draw count. **Budget:** `concrete` time per fit unknown (estimate 30-60 s), about 25 CPU-h
 local.
 
 ### 5.7 Part (e): `continuous-time-longitudinal` (PR E)

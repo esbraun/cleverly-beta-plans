@@ -1,0 +1,3 @@
+env 3.13.14 2.5.5 1.18.1 1.9.1 /home/user/cleverly-tmle/src/cleverly/__init__.py
+estimand ate_regimen[never vs always @ t=2]
+ERROR CapabilityError dummy_outcome draws events that read nothing; declare effect 0 and adjustment_scale 0, or run simulated_outcome for a hazard that reads W and A

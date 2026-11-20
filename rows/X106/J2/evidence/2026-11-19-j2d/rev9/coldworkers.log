@@ -1,0 +1,87 @@
+sdr 3 20000 1 ok 95.1 MiB
+sdr 3 20000 2 ok 734.4 MiB
+sdr 3 20000 4 ok 1199.0 MiB
+sdr 5 20000 1 ok 110.0 MiB
+sdr 5 20000 2 ok 853.5 MiB
+sdr 5 20000 4 ok 1391.2 MiB
+sdr 10 20000 1 ok 146.8 MiB
+sdr 10 20000 2 ok 1184.3 MiB
+sdr 10 20000 4 ok 1934.2 MiB
+sdr 20 20000 1 ok 239.1 MiB
+sdr 20 20000 2 ok 1868.0 MiB
+sdr 20 20000 4 ok 2483.8 MiB
+ipsi 3 20000 1 ok 105.8 MiB
+ipsi 3 20000 2 ok 792.6 MiB
+ipsi 3 20000 4 ok 1312.1 MiB
+ipsi 5 20000 1 ok 125.9 MiB
+ipsi 5 20000 2 ok 855.1 MiB
+ipsi 5 20000 4 ok 1392.7 MiB
+ipsi 10 20000 1 ok 164.7 MiB
+ipsi 10 20000 2 ok 1192.4 MiB
+ipsi 10 20000 4 ok 1885.3 MiB
+ipsi 20 20000 1 ok 258.0 MiB
+ipsi 20 20000 2 ok 1529.0 MiB
+ipsi 20 20000 4 ok 2399.9 MiB
+sdr 3 100000 1 ok 433.6 MiB
+sdr 3 100000 2 ok 1465.2 MiB
+sdr 3 100000 4 ok 2047.3 MiB
+sdr 10 100000 1 ok 699.3 MiB
+sdr 10 100000 2 ok 3216.3 MiB
+sdr 10 100000 4 ok 4720.5 MiB
+ipsi 3 100000 1 ok 489.7 MiB
+ipsi 3 100000 2 ok 1650.3 MiB
+ipsi 3 100000 4 ok 2374.3 MiB
+ipsi 10 100000 1 ok 779.0 MiB
+ipsi 10 100000 2 ok 3348.3 MiB
+ipsi 10 100000 4 ok 5005.6 MiB
+ltmle_eos 10 20000 1 ok 53.2 MiB
+ltmle_eos 10 20000 2 ok 561.6 MiB
+ltmle_eos 10 20000 4 ok 1012.6 MiB
+mtp 10 20000 1 ok 148.7 MiB
+mtp 10 20000 2 ok 712.6 MiB
+mtp 10 20000 4 ok 1343.2 MiB
+sdr_mtp 10 20000 1 ok 312.4 MiB
+sdr_mtp 10 20000 2 ok 1149.7 MiB
+sdr_mtp 10 20000 4 ok 1677.6 MiB
+hz_point 10 20000 1 ok 94.0 MiB
+hz_point 10 20000 2 ok 587.9 MiB
+hz_point 10 20000 4 ok 1024.7 MiB
+hz_back 10 20000 1 ok 82.9 MiB
+hz_back 10 20000 2 ok 572.2 MiB
+hz_back 10 20000 4 ok 1003.4 MiB
+hz_path 10 20000 1 ok 126.2 MiB
+hz_path 10 20000 2 ok 643.0 MiB
+hz_path 10 20000 4 ok 1079.1 MiB
+hz_separable 10 20000 1 ok 354.2 MiB
+hz_separable 10 20000 2 ok 846.6 MiB
+hz_separable 10 20000 4 ok 1277.0 MiB
+mtp 10 100000 1 ok 594.3 MiB
+mtp 10 100000 2 ok 1551.7 MiB
+mtp 10 100000 4 ok 2687.2 MiB
+hz_path 10 100000 1 ok 600.2 MiB
+hz_path 10 100000 2 ok 1113.2 MiB
+hz_path 10 100000 4 ok 1537.1 MiB
+ltmle_eos 3 20000 1 ok 51.1 MiB
+ltmle_eos 3 20000 2 ok 568.7 MiB
+ltmle_eos 3 20000 4 ok 1043.9 MiB
+sdr 10 20000 1 ok 271.6 MiB
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: never at t=6: 5.4%; never at t=7: 12.7%; never at t=8: 18.2%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 5.5%; never at t=6: 6.8%; never at t=7: 15.1%; never at t=8: 29.7%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+<dynamic-code>:791: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[never] (Kish 54, relative SD 0.136, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: never at t=6: 6.3%; never at t=7: 11.8%; never at t=8: 21.5%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 6.2%; never at t=6: 5.9%; never at t=7: 12.3%; never at t=8: 20.1%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+sdr 10 20000 2 ok 1113.6 MiB
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 5.5%; never at t=6: 6.8%; never at t=7: 15.1%; never at t=8: 29.7%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+<dynamic-code>:791: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[never] (Kish 54, relative SD 0.136, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: never at t=6: 5.4%; never at t=7: 12.7%; never at t=8: 18.2%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 6.2%; never at t=6: 5.9%; never at t=7: 12.3%; never at t=8: 20.1%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+/tmp/claude-0/wt_j2d_grid/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: never at t=6: 6.3%; never at t=7: 11.8%; never at t=8: 21.5%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
+  result = func(*args, **kwargs)
+sdr 10 20000 4 ok 1920.6 MiB

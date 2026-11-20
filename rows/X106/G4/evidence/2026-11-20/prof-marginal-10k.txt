@@ -1,0 +1,91 @@
+fit 0.1230590669999998
+op 8.311956773000006
+MarginalSensitivityBounds(ate, gamma 1 to 2, breakdown=2)
+         2737973 function calls (2696379 primitive calls) in 3.330 seconds
+
+   Ordered by: cumulative time
+   List reduced from 853 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       80    0.106    0.001    2.454    0.031 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:393(fit)
+     1466    0.073    0.000    0.846    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:68(_update_leaves_values)
+    10467    0.031    0.000    0.803    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4065(percentile)
+    10307    0.014    0.000    0.779    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:662(fit_intercept_only)
+    10467    0.013    0.000    0.729    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4513(_quantile_unchecked)
+    10479    0.030    0.000    0.717    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3828(_ureduce)
+    10467    0.015    0.000    0.638    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4652(_quantile_ureduce_func)
+    10467    0.114    0.000    0.616    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4727(_quantile)
+     2686    0.093    0.000    0.436    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:244(__init__)
+     2686    0.008    0.000    0.433    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:383(grow)
+    16226    0.268    0.000    0.423    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:486(split_next)
+     2686    0.046    0.000    0.296    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:402(_initialize_root)
+      120    0.001    0.000    0.257    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:1695(predict)
+      120    0.002    0.000    0.252    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:1180(_raw_predict)
+      120    0.013    0.000    0.219    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:1220(_predict_iterations)
+    17721    0.021    0.000    0.214    0.000 {built-in method numpy.asarray}
+     4152    0.202    0.000    0.203    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/predictor.py:49(predict)
+     2686    0.005    0.000    0.193    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:627(_dtype_from_pep3118)
+5372/2686    0.085    0.000    0.187    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:632(__dtype_from_pep3118)
+      160    0.001    0.000    0.173    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:1106(_bin_data)
+  240/160    0.001    0.000    0.172    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/_set_output.py:325(wrapped)
+       80    0.001    0.000    0.158    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/base.py:913(fit_transform)
+     2766    0.011    0.000    0.150    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:1052(_check_early_stopping_loss)
+    10467    0.062    0.000    0.145    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4692(_get_indexes)
+     5532    0.012    0.000    0.131    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:402(__call__)
+     2686    0.007    0.000    0.128    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:709(make_predictor)
+       80    0.002    0.000    0.123    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py:212(fit)
+    10799    0.016    0.000    0.122    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_arraysetops_impl.py:145(unique)
+      892    0.013    0.000    0.115    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py:733(check_array)
+35138/2686    0.112    0.000    0.112    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:745(_fill_predictor_arrays)
+      400    0.003    0.000    0.103    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py:2932(validate_data)
+    10799    0.038    0.000    0.098    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_arraysetops_impl.py:350(_unique1d)
+       80    0.000    0.000    0.096    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py:54(__call__)
+       80    0.001    0.000    0.095    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py:1995(__call__)
+      320    0.001    0.000    0.092    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/parallel.py:1914(_get_sequential_output)
+      160    0.006    0.000    0.086    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/utils/parallel.py:140(__call__)
+    16227    0.069    0.000    0.076    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:461(_compute_best_split_and_push)
+    81024    0.072    0.000    0.072    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     5684    0.011    0.000    0.071    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:451(average)
+    16006    0.012    0.000    0.070    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:2474(any)
+    41444    0.034    0.000    0.070    0.000 {method 'any' of 'numpy.generic' objects}
+      160    0.004    0.000    0.069    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/binning.py:31(_find_binning_thresholds)
+    31493    0.028    0.000    0.066    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numerictypes.py:418(issubdtype)
+       80    0.009    0.000    0.066    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/sparse/_construct.py:1314(_block)
+     1692    0.003    0.000    0.064    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/narwhals/stable/v2/dependencies.py:58(is_into_dataframe)
+
+
+
+         2737973 function calls (2696379 primitive calls) in 3.330 seconds
+
+   Ordered by: internal time
+   List reduced from 853 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    16226    0.268    0.000    0.423    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:486(split_next)
+     49/3    0.220    0.004    0.034    0.011 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py:306(check_option)
+     4152    0.202    0.000    0.203    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/predictor.py:49(predict)
+    10467    0.114    0.000    0.616    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4727(_quantile)
+35138/2686    0.112    0.000    0.112    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:745(_fill_predictor_arrays)
+       80    0.106    0.001    2.454    0.031 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:393(fit)
+     2686    0.093    0.000    0.436    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:244(__init__)
+5372/2686    0.085    0.000    0.187    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:632(__dtype_from_pep3118)
+     1466    0.073    0.000    0.846    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py:68(_update_leaves_values)
+    81024    0.072    0.000    0.072    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+    16227    0.069    0.000    0.076    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:461(_compute_best_split_and_push)
+    10467    0.062    0.000    0.145    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4692(_get_indexes)
+    10479    0.053    0.000    0.053    0.000 {method 'partition' of 'numpy.ndarray' objects}
+     5532    0.048    0.000    0.053    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:179(loss)
+     2686    0.046    0.000    0.296    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:402(_initialize_root)
+    10467    0.039    0.000    0.039    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4595(_lerp)
+    10799    0.038    0.000    0.098    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_arraysetops_impl.py:350(_unique1d)
+    41444    0.034    0.000    0.070    0.000 {method 'any' of 'numpy.generic' objects}
+    10467    0.031    0.000    0.803    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4065(percentile)
+    35138    0.030    0.000    0.035    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/grower.py:85(__init__)
+    10479    0.030    0.000    0.717    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:3828(_ureduce)
+    16518    0.030    0.000    0.040    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:323(full)
+     2686    0.029    0.000    0.031    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/ensemble/_hist_gradient_boosting/predictor.py:85(predict_binned)
+    31493    0.028    0.000    0.066    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numerictypes.py:418(issubdtype)
+    10427    0.027    0.000    0.043    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:1427(normalize_axis_tuple)
+
+
+
