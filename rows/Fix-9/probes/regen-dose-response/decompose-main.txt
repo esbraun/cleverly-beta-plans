@@ -1,0 +1,16 @@
+main bins 32 edges [-3.0491, -0.4674, 0.0344, 0.4381, 0.6941, 0.933, 1.1306, 1.3083, 1.4781, 1.6174, 1.7602, 1.8798, 2.0217, 2.1526, 2.2902, 2.414, 2.5245, 2.6491, 2.7802, 2.9314, 3.0508, 3.178, 3.2952, 3.4404, 3.5507, 3.7429, 3.9285, 4.1033, 4.3467, 4.6032, 4.9453, 5.4605, 8.0934]
+main declared     dose_response[h=0.5,a=0.25]    psi 0.256898 se 0.035087
+main declared     dose_response[h=0.5,a=1.5]     psi 0.445169 se 0.019380
+main declared     dose_response[h=0.5,a=2.5]     psi 0.595138 se 0.016398
+main declared     dose_response[h=0.5,a=3.5]     psi 0.575047 se 0.018587
+main declared     dose_response[h=0.5,a=4.75]    psi 0.350950 se 0.032702
+main declared     dose_response[h=1,a=0.25]      psi 0.258689 se 0.034241
+main declared     dose_response[h=1,a=1.5]       psi 0.442832 se 0.013940
+main declared     dose_response[h=1,a=2.5]       psi 0.583312 se 0.012016
+main declared     dose_response[h=1,a=3.5]       psi 0.557043 se 0.013488
+main declared     dose_response[h=1,a=4.75]      psi 0.352559 se 0.031986
+main declared     dose_response[h=1.5,a=0.25]    psi 0.252221 se 0.031860
+main declared     dose_response[h=1.5,a=1.5]     psi 0.440393 se 0.011770
+main declared     dose_response[h=1.5,a=2.5]     psi 0.562170 se 0.010171
+main declared     dose_response[h=1.5,a=3.5]     psi 0.541597 se 0.011556
+main declared     dose_response[h=1.5,a=4.75]    psi 0.352303 se 0.029973

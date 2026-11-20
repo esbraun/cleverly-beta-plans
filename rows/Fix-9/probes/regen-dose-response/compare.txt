@@ -1,0 +1,76 @@
+===== properties rows main 9 regen 9 {'both': 9, 'left_only': 0, 'right_only': 0}
+passed main 9 regen 9
+-- [] double_robustness | h1_a3_5__both_wrong
+      bias 0.039198->0.039226; coverage 0.1825->0.17375; se_ratio 0.98319->0.9812
+-- [] double_robustness | h1_a3_5__outcome_correct_density_wrong
+      bias 1.4172e-05->5.1207e-05; coverage 0.93375->0.93625; se_ratio 0.95383->0.95227
+-- [] double_robustness | h1_a3_5__outcome_wrong_density_declared
+      bias -0.004544->-0.0033535; coverage 0.945->0.9525; se_ratio 1.0522->1.0422
+-- [] double_robustness | h1_a3_5__outcome_wrong_density_declared_plug_in
+      bias 0.039648->0.039648; coverage 0.19375->0.1875; se_ratio 1.123->1.1112
+-- [] interval_calibration | interior_h1_a2_5__correctly_specified
+      bias -0.00035947->-0.00034525; coverage 0.95037->0.95012; se_ratio 1.0061->0.99647
+-- [] interval_calibration | interior_h1_a2_5__noise_control
+      bias -0.00047117->-0.00045695; coverage 0.84075->0.83637; se_ratio 0.72064->0.71332
+-- [] interval_calibration | interior_h1_a2_5__shrunken_se_control
+      bias -0.00035947->-0.00034525; coverage 0.83788->0.83237; se_ratio 0.70428->0.69753
+-- [] simultaneous_coverage | binary_curve__pointwise_joint_control
+      bias 1.7514->1.7668; coverage 0.67937->0.66775; se_ratio 3.2688->3.2668
+-- [] simultaneous_coverage | binary_curve__simultaneous_band
+      bias 1.7514->1.7668; coverage 0.93825->0.934; se_ratio 4.5753->4.5733
+===== performance-tests rows main 27 regen 27 {'both': 27, 'left_only': 0, 'right_only': 0}
+passed main 27 regen 27
+-- [] cleverly-dose-response | binary | dose_response[h=0.5,a=0.25]
+      bias -0.000337->-0.00034742; coverage 0.926->0.92975; se_ratio 0.99964->0.99379
+-- [] cleverly-dose-response | binary | dose_response[h=0.5,a=1.5]
+      bias 0.00034289->0.00030804; coverage 0.95825->0.9555; se_ratio 1.0513->1.0343
+-- [] cleverly-dose-response | binary | dose_response[h=0.5,a=2.5]
+      bias 5.973e-06->6.5145e-07; coverage 0.94975->0.94775; se_ratio 1.0047->0.99443
+-- [] cleverly-dose-response | binary | dose_response[h=0.5,a=3.5]
+      bias 0.00019146->0.00020014; coverage 0.953->0.94975; se_ratio 1.0205->1.008
+-- [] cleverly-dose-response | binary | dose_response[h=0.5,a=4.75]
+      bias -0.00014517->-0.00015382; coverage 0.9375->0.94; se_ratio 1.0237->1.0153
+-- [] cleverly-dose-response | binary | dose_response[h=1,a=0.25]
+      bias -0.00034777->-0.00036288; coverage 0.928->0.9285; se_ratio 1.0047->0.99647
+-- [] cleverly-dose-response | binary | dose_response[h=1,a=1.5]
+      bias 0.0002166->0.00019978; coverage 0.9595->0.95775; se_ratio 1.0457->1.0333
+-- [] cleverly-dose-response | binary | dose_response[h=1,a=2.5]
+      bias -1.2787e-05->-1.8378e-05; coverage 0.949->0.94725; se_ratio 1.0021->0.9926
+-- [] cleverly-dose-response | binary | dose_response[h=1,a=3.5]
+      bias -0.00011653->-0.00013126; coverage 0.956->0.9545; se_ratio 1.0136->1.0051
+-- [] cleverly-dose-response | binary | dose_response[h=1,a=4.75]
+      bias -8.2596e-05->-8.165e-05; coverage 0.9385->0.9395; se_ratio 1.0237->1.0119
+-- [] cleverly-dose-response | binary | dose_response[h=1.5,a=0.25]
+      bias -0.00039981->-0.0004404; coverage 0.93625->0.93675; se_ratio 1.0154->1.0093
+-- [] cleverly-dose-response | binary | dose_response[h=1.5,a=1.5]
+      bias 0.00011098->8.8698e-05; coverage 0.9615->0.96; se_ratio 1.0451->1.0357
+-- [] cleverly-dose-response | binary | dose_response[h=1.5,a=2.5]
+      bias 7.8963e-05->7.3674e-05; coverage 0.95275->0.951; se_ratio 1.0058->0.99572
+-- [] cleverly-dose-response | binary | dose_response[h=1.5,a=3.5]
+      bias -0.00010154->-0.00011446; coverage 0.9525->0.948; se_ratio 1.0018->0.9962
+-- [] cleverly-dose-response | binary | dose_response[h=1.5,a=4.75]
+      bias -0.00021661->-0.00022935; coverage 0.9415->0.942; se_ratio 1.0212->1.0122
+-- [] cleverly-dose-response | gaussian | dose_response[h=1,a=0.25]
+      bias -0.0011274->-0.00091289; coverage 0.94025->0.93775; se_ratio 1.0076->0.99862
+-- [] cleverly-dose-response | gaussian | dose_response[h=1,a=1.5]
+      bias 0.00029666->0.0003042; coverage 0.95225->0.94975; se_ratio 1.0316->1.0226
+-- [] cleverly-dose-response | gaussian | dose_response[h=1,a=2.5]
+      bias 0.00024545->0.00027411; coverage 0.95625->0.9565; se_ratio 1.0273->1.0188
+-- [] cleverly-dose-response | gaussian | dose_response[h=1,a=3.5]
+      bias -0.00047865->-0.00051292; coverage 0.958->0.95525; se_ratio 1.0274->1.0192
+-- [] cleverly-dose-response | gaussian | dose_response[h=1,a=4.75]
+      bias -0.0017154->-0.0015575; coverage 0.95625->0.95275; se_ratio 1.0794->1.065
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=0.25][V=0]
+      bias 0.00020681->0.00017607; coverage 0.956->0.95675; se_ratio 1.0476->1.0504
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=0.25][V=1]
+      bias 0.00043673->0.00042831; coverage 0.9215->0.92075; se_ratio 0.93455->0.95807
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=2.5][V=0]
+      bias -0.00037228->-0.00036401; coverage 0.94975->0.94875; se_ratio 1.0033->0.99493
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=2.5][V=1]
+      bias -0.00011344->-0.00010113; coverage 0.9585->0.957; se_ratio 1.0379->1.0339
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=4.75][V=0]
+      bias -0.00075968->-0.00065068; coverage 0.94825->0.95275; se_ratio 1.0501->1.0568
+-- [] cleverly-dose-response | strata | dose_response[h=1,a=4.75][V=1]
+      bias -0.00047994->-0.00044337; coverage 0.95175->0.949; se_ratio 1.0301->1.0136
+-- [] cleverly-dose-response | tail | dose_response[h=0.5,a=0.4]
+      bias 0.0010689->0.0010977; coverage 0.932->0.9265; se_ratio 1.065->1.0302
