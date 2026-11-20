@@ -25,16 +25,23 @@ def children():
     return {c.pid: c for c in me.children(recursive=True)}
 
 
-def poll(stop, peaks):
+def poll(stop, peaks, idle=None):
     while not stop.is_set():
         try:
-            peaks["parent"] = max(peaks["parent"], me.memory_info().rss)
+            total = 0
+            parent = me.memory_info().rss
+            peaks["parent"] = max(peaks["parent"], parent)
             for pid, c in children().items():
                 try:
+                    rss = c.memory_info().rss
                     peaks.setdefault(pid, 0)
-                    peaks[pid] = max(peaks[pid], c.memory_info().rss)
+                    peaks[pid] = max(peaks[pid], rss)
+                    total += rss - (idle or {}).get(pid, 0)
                 except psutil.Error:
                     pass
+            # rev 10c: the concurrent footprint, parent rise plus every child's RSS above its idle
+            # RSS (a child started during the fit counts whole), at one instant.
+            peaks["concurrent"] = max(peaks.get("concurrent", 0), parent - peaks["before"] + total)
         except psutil.Error:
             pass
         time.sleep(0.02)
@@ -51,7 +58,11 @@ CASES_F10 = [dict(est="ltmle_eos", T=8, R=2, folds=10, H=1), dict(est="sdr", T=8
              dict(est="ipsi", T=8, R=2, folds=10, H=1), dict(est="mtp", T=4, R=2, folds=10, H=1, B=20),
              dict(est="hz_point", T=8, R=2, folds=10, H=8), dict(est="hz_separable", T=4, R=4, folds=10, H=4, J=2),
              dict(est="sdr_mtp", T=4, R=2, folds=10, H=1, B=20)]
-CASES = CASES_F10 if os.environ.get("J2D_WORKERS") == "f10" else CASES_F3
+CASES_F5 = [dict(est="sdr", T=8, R=2, folds=5, H=1), dict(est="ipsi", T=8, R=2, folds=5, H=1)]  # rev 10: shape in F
+#: rev 10c: the concurrent footprint where the sum of per-worker peaks exceeded the prediction.
+CASES_CONC = [dict(est=e, T=8, R=2, folds=F, H=1) for e in ("sdr", "ipsi") for F in (3, 5, 10)] + [
+    dict(est="sdr_mtp", T=4, R=2, folds=10, H=1, B=20), dict(est="ltmle_eos", T=8, R=2, folds=10, H=1)]
+CASES = {"f10": CASES_F10, "f5": CASES_F5, "conc": CASES_CONC}.get(os.environ.get("J2D_WORKERS"), CASES_F3)
 import os.path
 done = set()
 if os.path.exists(out):  # rev 10: resume after a container restart (same case and n_jobs skipped)
@@ -70,8 +81,8 @@ with open(out, "a") as fh:
             gc.collect()
             idle = {pid: c.memory_info().rss for pid, c in children().items()}
             before = me.memory_info().rss
-            peaks = {"parent": before}
-            stop = threading.Event(); t = threading.Thread(target=poll, args=(stop, peaks)); t.start()
+            peaks = {"parent": before, "before": before}
+            stop = threading.Event(); t = threading.Thread(target=poll, args=(stop, peaks, idle)); t.start()
             tracemalloc.start(); traced_base = tracemalloc.get_traced_memory()[0]
             start = time.perf_counter()
             with warnings.catch_warnings():
@@ -81,9 +92,10 @@ with open(out, "a") as fh:
             parent_traced = tracemalloc.get_traced_memory()[1] - traced_base
             tracemalloc.stop()
             stop.set(); t.join()
+            concurrent = peaks.pop("concurrent", 0); peaks.pop("before")
             per_worker = [peaks[pid] - idle.get(pid, 0) for pid in peaks if pid != "parent"]
             rec = dict(case, n=n, n_jobs=jobs, parent=peaks["parent"] - before, workers=len(per_worker),
-                       worker_max=max(per_worker, default=0), worker_sum=sum(per_worker), new_workers=sum(pid not in idle for pid in peaks if pid != "parent"), parent_traced=parent_traced, seconds=seconds)
+                       worker_max=max(per_worker, default=0), worker_sum=sum(per_worker), new_workers=sum(pid not in idle for pid in peaks if pid != "parent"), parent_traced=parent_traced, concurrent=concurrent, seconds=seconds)
             del result, call
             fh.write(json.dumps(rec) + "\n"); fh.flush()
             print(rec, flush=True)

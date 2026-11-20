@@ -1,0 +1,235 @@
+grep: /tmp/claude-0/wt_j2d/tests/canonical/LICENSE/regenerate.py: Not a directory
+grep: /tmp/claude-0/wt_j2d/tests/canonical/README.md/regenerate.py: Not a directory
+LICENSE exit 1 rows  refusals 0
+README.md exit 1 rows  refusals 0
+adaptive_iptw exit 0 rows  refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/asymmetric-audit-screen.csv/regenerate.py: Not a directory
+asymmetric-audit-screen.csv exit 1 rows  refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/asymmetric-refit/regenerate.py: No such file or directory
+asymmetric-refit exit 1 rows  refusals 0
+asymmetric_wald exit 0 rows  refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/band-rerun-decision.json/regenerate.py: Not a directory
+band-rerun-decision.json exit 1 rows  refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/band-rerun-plan.json/regenerate.py: Not a directory
+adaptive_iptw_pairing exit 1 rows  refusals 0
+band-rerun-plan.json exit 1 rows  refusals 0
+band_t_reference exit 0 rows  refusals 0
+band_t_reference_held_out exit 0 rows  refusals 0
+calibration_slope_warning exit 0 rows 0 refusals 0
+boundary_node_ltmle exit 0 rows 2 refusals 0
+categorical_ltmle exit 0 rows 2 refusals 0
+categorical_incremental exit 0 rows 4 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/categorical_ltmle_runner.R/regenerate.py: Not a directory
+categorical_ltmle_runner.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/clause-binding-reasons.csv/regenerate.py: Not a directory
+clause-binding-reasons.csv exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/clause-bindings.csv/regenerate.py: Not a directory
+categorical_ltmle_crossfit exit 0 rows 2 refusals 0
+clause-bindings.csv exit 1 rows 0 refusals 0
+clustered_unequal_cvtmle exit 0 rows 0 refusals 0
+conditional_projection exit 0 rows 0 refusals 0
+continuous_survival exit 0 rows 0 refusals 0
+adaptive_tmle_trial exit 1 rows 0 refusals 0
+continuous_survival_functionals exit 0 rows 0 refusals 0
+ctmle3_oat exit 0 rows 0 refusals 0
+ctmle_derivative_witness exit 1 rows 0 refusals 0
+ctmle_logistic_plugin exit 1 rows 0 refusals 0
+ctmle_derivative exit 1 rows 0 refusals 0
+ctmle_oat_per_arm_parametric exit 0 rows 0 refusals 0
+ctmle_oat_per_arm_parametric_crossfit exit 0 rows 0 refusals 0
+ctmle_oat_per_arm_parametric_extensions exit 0 rows 0 refusals 0
+ctmle_selector exit 0 rows 0 refusals 0
+ctmle_sequence_witness exit 1 rows 0 refusals 0
+cvtmle_fold exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/declared_run.py/regenerate.py: Not a directory
+declared_run.py exit 1 rows 0 refusals 0
+ctmle_sequences exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/docker_hygiene.py/regenerate.py: Not a directory
+docker_hygiene.py exit 1 rows 0 refusals 0
+continuous_survival_variance exit 1 rows 0 refusals 0
+default_bands exit 0 rows 0 refusals 0
+dose_response_npcausal exit 0 rows 0 refusals 0
+drtmle_composite exit 1 rows 0 refusals 0
+drtmle exit 1 rows 0 refusals 0
+drtmle_foldwise_n1500 exit 0 rows 0 refusals 0
+drtmle_foldwise exit 0 rows 0 refusals 0
+dose_response exit 0 rows 0 refusals 0
+drtmle_mar exit 0 rows 0 refusals 0
+drtmle_mar_multi_arm exit 0 rows 0 refusals 0
+drtmle_oat_per_arm exit 1 rows 0 refusals 0
+drtmle_oat_per_arm_strata_missing exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/econml_dynamic_dml/regenerate.py: No such file or directory
+drtmle_one_wrong exit 0 rows 0 refusals 0
+econml_dynamic_dml exit 1 rows 0 refusals 0
+ep_assessment exit 0 rows 0 refusals 0
+eliminated_competing_events exit 0 rows 6 refusals 0
+drtmle_stratified exit 0 rows 0 refusals 0
+ep_cate exit 0 rows 0 refusals 0
+ep_crr exit 0 rows 0 refusals 0
+evalue_limit_coverage exit 0 rows 2 refusals 0
+few_cluster_crossfit_ltmle exit 0 rows 2 refusals 0
+few_cluster_fold_variance exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/harness_fixture/regenerate.py: No such file or directory
+harness_fixture exit 1 rows 0 refusals 0
+full_refit_bootstrap exit 0 rows 2 refusals 0
+hazard_msm exit 0 rows 4 refusals 0
+hazard_mtp exit 0 rows 8 refusals 0
+fold_evaluated_strata exit 0 rows 0 refusals 0
+hazard_multinode exit 0 rows 6 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/interval-audit-screen.csv/regenerate.py: Not a directory
+hazard_time_varying_multinode exit 0 rows 2 refusals 0
+interval-audit-screen.csv exit 1 rows 0 refusals 0
+isotonic_binding exit 0 rows 2 refusals 0
+hazard_time_varying exit 0 rows 6 refusals 0
+known_mechanism exit 0 rows 0 refusals 0
+known_mechanism_drtmle exit 0 rows 0 refusals 0
+known_node_mechanisms exit 1 rows 3 refusals 0
+ipsi_repeated exit 0 rows 4 refusals 0
+known_sample_weights exit 0 rows 0 refusals 0
+known_score_att exit 0 rows 0 refusals 0
+learned_regimen_ltmle exit 0 rows 2 refusals 0
+learned_rule_arms exit 0 rows 0 refusals 0
+learned_rule_compositions exit 0 rows 0 refusals 0
+learned_rule_contrast exit 0 rows 0 refusals 0
+learned_rule_cvtmle exit 0 rows 0 refusals 0
+learned_rule_cvtmle_boundary exit 1 rows 0 refusals 0
+learned_rule_in_sample exit 0 rows 0 refusals 0
+learned_rule_ep exit 0 rows 0 refusals 0
+learned_rule_intermediate exit 0 rows 0 refusals 0
+learned_rule_learners exit 0 rows 0 refusals 0
+learned_rule_optimal_compositions exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/learned_rule_run.py/regenerate.py: Not a directory
+learned_rule_run.py exit 1 rows 0 refusals 0
+learned_rule_ep_declared exit 0 rows 0 refusals 0
+learned_rule_optimal_value exit 0 rows 0 refusals 0
+learned_rule_stacked exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_9996b04/regenerate.py: No such file or directory
+learned_rule_split_mean exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_9996b04_crossfit_adapter.R/regenerate.py: Not a directory
+lmtp_9996b04_crossfit_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_9996b04_policy_adapter.R/regenerate.py: Not a directory
+lmtp_9996b04 exit 1 rows 0 refusals 0
+lmtp_9996b04_policy_adapter.R exit 1 rows 0 refusals 0
+lmtp_clustered_ltmle exit 0 rows 2 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_competing_adapter.R/regenerate.py: Not a directory
+lmtp_clustered_tmle exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_crossfit/regenerate.py: No such file or directory
+learned_rule_strata exit 0 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_crossfit_adapter.R/regenerate.py: Not a directory
+lmtp_competing_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_held_survival_adapter.R/regenerate.py: Not a directory
+lmtp_crossfit exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_horizon_learners.R/regenerate.py: Not a directory
+lmtp_crossfit_adapter.R exit 1 rows 0 refusals 0
+lmtp_held_survival_adapter.R exit 1 rows 0 refusals 0
+adaptive_tmle_selective exit 0 rows 0 refusals 0
+lmtp_horizon_learners.R exit 1 rows 0 refusals 0
+lmtp_ltmle exit 0 rows 2 refusals 0
+lmtp_ltmle_competing exit 0 rows 2 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_mtp_adapter.R/regenerate.py: Not a directory
+lmtp_ltmle_competing_crossfit exit 0 rows 2 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_point_adapter.R/regenerate.py: Not a directory
+lmtp_ltmle_msm exit 0 rows 2 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_policy_adapter.R/regenerate.py: Not a directory
+lmtp_mtp_adapter.R exit 1 rows 0 refusals 0
+lmtp_point_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_sdr_adapter.R/regenerate.py: Not a directory
+lmtp_policy_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_sdr_repeated_adapter.R/regenerate.py: Not a directory
+lmtp_sdr_adapter.R exit 1 rows 0 refusals 0
+lmtp_ltmle_survival exit 0 rows 2 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_vector_adapter.R/regenerate.py: Not a directory
+lmtp_sdr_repeated_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/lmtp_weighted_glm_adapter.R/regenerate.py: Not a directory
+lmtp_vector_adapter.R exit 1 rows 0 refusals 0
+lmtp_weighted_glm_adapter.R exit 1 rows 0 refusals 0
+grep: /tmp/claude-0/wt_j2d/tests/canonical/long_horizon_lmtp_adapter.R/regenerate.py: Not a directory
+lmtp_regimes exit 0 rows 0 refusals 0
+long_horizon_lmtp_adapter.R exit 1 rows 0 refusals 0
+long_horizon_lmtp_parity exit 1 rows 0 refusals 0
+long_horizon_ltmle_parity exit 1 rows 0 refusals 0
+lmtp_shift exit 0 rows 0 refusals 0
+longitudinal_incremental_dropout exit 1 rows 10 refusals 0
+longitudinal_mtp exit 0 rows 8 refusals 0
+longitudinal_repeated_crossfit exit 0 rows 10 refusals 0
+longitudinal_sdr exit 1 rows 10 refusals 0
+ltmle exit 0 rows 2 refusals 0
+ltmle_few_cluster exit 0 rows 2 refusals 0
+ltmle_msm exit 0 rows 2 refusals 0
+ltmle_repeated exit 0 rows 2 refusals 0
+ltmle_survival exit 0 rows 2 refusals 0
+marginal_bound_limit_coverage exit 0 rows 0 refusals 0
+missingness_tilt_inference exit 0 rows 0 refusals 0
+mtp_boundaries exit 1 rows 8 refusals 0
+mtp_policy_variance exit 0 rows 16 refusals 0
+mtp_pricing exit 1 rows 12 refusals 0
+mtp_pricing_censored exit 0 rows 4 refusals 0
+long_horizon_ltmle exit 1 rows 23 refusals 0
+mtp_tuning exit 0 rows 4 refusals 0
+multi_arm_ctmle3_oat exit 0 rows 0 refusals 0
+multi_arm_ctmle_selector exit 0 rows 0 refusals 0
+multi_arm_drtmle_foldwise exit 0 rows 0 refusals 0
+multi_arm_drtmle exit 1 rows 0 refusals 0
+multi_arm_tmle3 exit 0 rows 0 refusals 0
+npcausal_incremental exit 0 rows 0 refusals 0
+npcausal_stratified_incremental exit 0 rows 0 refusals 0
+omitted_variable_bound exit 0 rows 0 refusals 0
+omitted_variable_bound_plugin exit 0 rows 0 refusals 0
+option_markov_order exit 0 rows 2 refusals 0
+option_outcome_by_arm exit 0 rows 0 refusals 0
+option_patience exit 0 rows 0 refusals 0
+option_ratio_trim exit 0 rows 2 refusals 0
+option_stopping_ltmle exit 0 rows 4 refusals 0
+npcausal_longitudinal_incremental exit 0 rows 4 refusals 0
+option_stopping_point exit 0 rows 0 refusals 0
+option_treatment_adjustment exit 0 rows 0 refusals 0
+ovb_limit_coverage exit 0 rows 0 refusals 0
+parametric_gformula_study exit 0 rows 0 refusals 0
+point_survival exit 1 rows 4 refusals 0
+point_survival_crossfit exit 0 rows 4 refusals 0
+point_survival_curve exit 0 rows 2 refusals 0
+point_survival_curve_crossfit exit 0 rows 2 refusals 0
+point_survival_hazard exit 0 rows 4 refusals 0
+point_survival_policies exit 0 rows 4 refusals 0
+policy_point_mtp exit 0 rows 0 refusals 0
+projection_compositions exit 0 rows 0 refusals 0
+refuter_calibration_band exit 0 rows 0 refusals 0
+refuter_calibration_longitudinal exit 0 rows 4 refusals 0
+refuter_calibration_continuous_survival exit 0 rows 0 refusals 0
+refuter_calibration_point exit 0 rows 0 refusals 0
+repeated_crossfit exit 0 rows 0 refusals 0
+score_assessment exit 0 rows 0 refusals 0
+sdr_repeated exit 0 rows 4 refusals 0
+separable_effects exit 0 rows 4 refusals 0
+sequential_baselines_study exit 0 rows 0 refusals 0
+small_sample_wald exit 0 rows 0 refusals 0
+stochastic_categorical_ltmle exit 0 rows 2 refusals 0
+stochastic_regimes exit 0 rows 0 refusals 0
+stratified_drtmle_foldwise exit 0 rows 0 refusals 0
+structural_nested_mean_study exit 1 rows 0 refusals 0
+survival_dr_tmle exit 0 rows 11 refusals 0
+survival_node_bounds exit 1 rows 4 refusals 0
+targeting_curves exit 0 rows 0 refusals 0
+tmle3 exit 0 rows 0 refusals 0
+survival_ctmle exit 1 rows 12 refusals 0
+tmle3_cvtmle exit 0 rows 0 refusals 0
+tmle3_msm exit 0 rows 0 refusals 0
+tmle3_stratified exit 0 rows 0 refusals 0
+tmle3_stratified_msm exit 0 rows 0 refusals 0
+tmle_cde exit 1 rows 0 refusals 0
+tmle_learned_weighted exit 0 rows 0 refusals 0
+tmle_mar exit 0 rows 0 refusals 0
+tmle_mar_arm_indexed_cvtmle exit 1 rows 0 refusals 0
+tmle_mar_attributable exit 1 rows 0 refusals 0
+tmle_mar_natural_course_cvtmle exit 0 rows 0 refusals 0
+tmle_mar_natural_course exit 1 rows 0 refusals 0
+tmle_weighted exit 0 rows 0 refusals 0
+weighted_lmtp_ltmle exit 1 rows 2 refusals 0
+vector_mtp exit 0 rows 6 refusals 0
+weighted_ltmle exit 0 rows 2 refusals 0
+zepid_cvtmle exit 0 rows 0 refusals 0
+long_horizon_sdr exit 124 rows 62 refusals 0
+long_horizon_categorical_ltmle exit 124 rows 52 refusals 0
+done
+long_horizon_lmtp_parity exit 0 rows 12 refusals 0
+long_horizon_ltmle_parity exit 1 rows 4 refusals 0
