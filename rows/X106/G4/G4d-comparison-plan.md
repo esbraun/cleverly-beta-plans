@@ -1,5 +1,16 @@
 # X106 part G4d comparison plan: cache refits of known-pure learners
 
+**Withdrawn 2026-11-20 16:13Z by Eric's decision ("Drop G4d and record why").** The design review
+([G4d-design-review.md](G4d-design-review.md), REVISE: 1 blocker, 5 major) built a prototype of
+this memo and measured a 100k `truncation_curve()` ratio of 1.147 (28.54 s to 24.89 s, frame
+bitwise), below the 1.25 acceptance bar. A skipped refit saves only `clone` and `model.fit`, about
+7.8 s of the curve, and hashing the inputs costs about 2.1 s. The allow-list was also not pure as
+written: `Lasso` and `ElasticNet` with `selection="cyclic"` draw once from NumPy's global generator
+on every fit, so a memo hit would move every later global draw. The larger saving, reusing whole
+bounds that clip no unit (about 6/8 of the curve on this fixture), stays declined for G4's reason: it
+needs a clip certificate across the 55 sites that read the bounds. No code was written. The plan
+below is kept as the record.
+
 Rev 1, 2026-11-20. Opened by Eric's answer to G4's open question (2026-11-20 15:44Z, "Yes, plan
 it as G4d"). Owner: cloud thread "Profile slow sensitivity and truncation paths". Design review
 and implementation review: Opus medium subagents, independent of the implementer's context.
