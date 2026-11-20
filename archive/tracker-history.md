@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-19 (closed 2026-11-20)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 76 | Fix-19 Silent undersizing in study calibration: `calibration_replicates` returns R = 400 when the pilot heterogeneity bound tau is large (about 0.1 or more), because the pooled quadrature evaluates the cell pass probability at negative SE ratios, returns NaN, and `nan < family_pass` is False (found by P1) | plan rev 2 (`rows/Fix-19/plan.md`, review `plan-review.md`); implemented (zero pass probability at ratio <= 0, non-finite guards, grid integral for the pooled reading); audit so far finds no study sized by a NaN | cloud thread "Fix silent undersizing in study calibration" | implementation review, then the cleverly-tmle PR |
+
 ### X101 (closed 2026-11-20)
 
 | order | row | status | owner | next step |
