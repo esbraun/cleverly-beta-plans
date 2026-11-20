@@ -2264,3 +2264,67 @@ studies' own fits that the acceptance reviewer measured (`trace.jsonl`, copied i
   - the cold-worker ratios come from j 2 and 4;
   - `bins.out` traces a calibration case on the candidate only;
   - every checked continuous cell is reported under both objectives.
+
+## Rev 11e: the simultaneous band and mixed nodes (2026-11-20)
+
+The implementation review of rev 11c and 11d (`review-j2d-rev11cd.md`) returned READY WITH
+CHANGES: 1 major, 2 should and 6 minor findings. Two of them are older gaps that need a plan
+decision. This revision was declared before its runs.
+
+### Finding 1 (major): the band is not counted
+
+Every calibration cell ran with `simultaneous=False`, but the default is `True`. With two or
+more estimates the multiplier band runs inside the call. Its reused draw buffer holds
+`block · n` doubles (`cleverly.inference.multiplier._block_size`):
+
+- the byte budget is 32 MiB;
+- the block holds 4 to 256 replicates, rounded down to a multiple of four;
+- intermediates add at most 0.6 of the buffer: the multiplier bits, one uint32 or uint8 per
+  element, and the draws.
+
+So the peak rises by up to about 32 MiB, or by `4 · 8n` bytes at very large n. In-range fits read
+0.49 to 0.82 with the band on, which is below 1 (the reviewer's `simul2.py`).
+
+**Fix.** Add one term outside MARGIN, because it is an analytic bound rather than a fitted one:
+
+    BAND = 2 · block(n) · 8n    when the estimator's simultaneous is True
+
+`block(n)` is the package's own `_block_size(n, n_replicates)`. The factor 2 covers the buffer
+plus the intermediates. The term applies whenever `simultaneous` is on, whatever the estimate
+count, so a fit with one estimate is over-counted by it. The term is added once per call. Bands
+run in the parent after the workers return, so it does not scale with the workers.
+
+**Cells: `band.py`, checked.** Each cell runs with the band on and off:
+
+- families: `ltmle_eos`, `ltmle_surv`, `sdr`, `ipsi`, `mtp` (binned B 20, index B 80 and
+  classifier), `sdr_mtp` index B 80, `hz_point`, `hz_back`, `hz_path` and `hz_separable`;
+- R 2 and 4 (at least two estimates), T 2 and 4, F 1;
+- n 2,000, 5,000 and 20,000;
+- plus `ltmle_eos` and the `mtp` classifier at n 100,000, T 4, R 2.
+
+Every cell with the band on must read at least 1.32, under the rev 11d constants plus `BAND`.
+The band-off cells are printed beside them, as a check against the existing constants.
+
+### Finding 3 (should): mixed nodes are uncalibrated
+
+On a mixed law, fits read 1.07 to 1.51, below the floor on the index route. No mixed cell was ever
+calibrated. **Fix:** the in-range predicate adds the out-of-range reason "a mixed treatment
+node". The prediction is unchanged. Calibrating mixed nodes is left for later.
+
+### Finding 2 and the minor findings
+
+- **2.** The packet states that the registered shapes behind rev 11d lie outside the new
+  families' ranges:
+  - `longitudinal_mtp`, width 4;
+  - `mtp_boundaries`, B 590;
+  - the `mtp_policy_variance` tail, n 104,400.
+
+  Their predictions apply, with the out-of-range clause. Calibrating width 4 and more than 320 bins
+  is left for later.
+- **4.** The reference cites `dens.jsonl` and `bins.jsonl`, not `smoke11d.py`.
+- **5.** The four `dens_check` rows join the fast-suite floor literals.
+- **6.** `coldterm.out` labels the route and B.
+- **7.** The binned-route refusal offers `ratio="classifier"` as a remedy.
+- **8.** An explicit witness checks that a `None` or `SuperLearner` treatment learner counts as
+  binned.
+- **9.** The reference drops the plan wording, and states that `c_k` is in units of 8n bytes.

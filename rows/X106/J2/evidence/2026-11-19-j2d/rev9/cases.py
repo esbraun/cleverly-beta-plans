@@ -31,7 +31,7 @@ from tfix import make
 
 SEED = 20261114
 DEFAULTS = dict(J=1, P=2, censor=False, repeats=1, boot=0, n_jobs=1, B=None, k=0, levels=2, surv=False, default=False, outcome="glm",
-                density="binned")
+                density="binned", sim=False)
 SHIFTS = [0.0, 0.2, -0.2, 0.4]
 SURVIVAL = {"ltmle_surv", "sdr_surv", "ipsi_surv", "hz_back", "hz_path", "hz_policy"}
 
@@ -59,7 +59,7 @@ def settings(case):
         if case["outcome"] == "linear" and not hazard:
             # the refits of cells the unpenalized GLM refused as singular (refit.py)
             kw["outcome_learner"] = LinearRegression()
-    kw["simultaneous"] = False
+    kw["simultaneous"] = bool(case["sim"])  # rev 11e: the band on (default False, as every earlier cell)
     if case["density"] == "index":  # rev 11d: the index-only bin design
         kw["treatment_learner"] = IndexLogistic(max_iter=1000)
     elif case["density"] == "classifier":  # rev 11d: the classifier density ratio

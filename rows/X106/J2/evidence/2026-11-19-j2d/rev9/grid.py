@@ -138,6 +138,22 @@ def cases_of(family):
         for est in ("mtp", "sdr_mtp"):
             c += [dict(est=est, T=4, R=2, folds=5, H=1, B=160, density="index"),
                   dict(est=est, T=4, R=2, folds=5, H=1, B=0, density="classifier")]
+    elif family == "band":
+        # rev 11e: the simultaneous band on and off, checked (n from argv; 100k: two cells only).
+        base = [dict(est="ltmle_eos", H=1), dict(est="ltmle_surv", H="T"), dict(est="sdr", H=1), dict(est="ipsi", H=1),
+                dict(est="mtp", H=1, B=20), dict(est="mtp", H=1, B=80, density="index"), dict(est="mtp", H=1, B=0, density="classifier"),
+                dict(est="sdr_mtp", H=1, B=80, density="index"), dict(est="hz_point", H="T"), dict(est="hz_back", H="T"),
+                dict(est="hz_path", H="T"), dict(est="hz_separable", H="T", J=2)]
+        if n >= 100000:
+            base, TR = [base[0], base[6]], [(4, 2)]
+        else:
+            TR = [(T, R) for T in (2, 4) for R in (2, 4)]
+        for b in base:
+            for T, R in TR:
+                for sim in (False, True):
+                    x = dict(b, T=T, R=R, folds=1, sim=sim)
+                    x["H"] = T if b["H"] == "T" else 1
+                    c.append(x)
     elif family == "gap":
         # finding 4a: the default learner library, one cell per family, checked only.  First
         # declared on rss.py's cells (T 8, R 4); no cell finished in an hour under tracemalloc, so

@@ -95,3 +95,6 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 #   <rev 11c grids> dens.jsonl dens-5k.jsonl dens-20k.jsonl dens-100k.jsonl dens-check.jsonl > fit.out; only the four new
 #   families' entries are added to constants.json; extbox.py > extbox.out; coldterm.py > coldterm.out (new families' w, m
 #   from coldworkers-d.jsonl 20k rows; the 5k rows check).
+# Rev 11e (declared before these runs, after review-j2d-rev11cd.md): the band on and off, checked.
+# $P grid.py 2000 band.jsonl band; $P grid.py 5000 band.jsonl band; $P grid.py 20000 band.jsonl band; $P grid.py 100000 band.jsonl band
+# $P band_check.py band.jsonl > band_check.out   (every band-on cell >= 1.32 under rev 11d constants + BAND)
