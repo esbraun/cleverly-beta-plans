@@ -15,7 +15,8 @@ jsonl.
 imported it by name (``estimators.ctmle``), so C-TMLE's own paths, ``cv_penalty``'s fold paths
 and ``L1Logistic.fit`` are all seen; each entry names its caller (file and function). A depth
 counter measures only the outermost call (a glmstar fallback re-enters). Each key records its
-count of wrapped calls beside its path entries.
+count of wrapped calls beside its path entries, and the count of ``_Problem`` objects built outside
+the wrapper (``bypassed``: a solve the wrapper did not see), which the judge requires to be 0.
 
 **In-call reference (candidate arm).** The candidate's call runs first and its outcome is captured.
 Then the reference, main's ``_l1_logistic.py`` read from the baseline worktree and registered as
@@ -71,7 +72,7 @@ SOLVER_FILES = (
 )
 SHARED_FILES = ("src/cleverly/_typing.py", "src/cleverly/_warnings.py", "src/cleverly/exceptions.py")
 
-_STATE: dict[str, Any] = {"arm": "baseline", "paths": [], "records": [], "calls": 0, "depth": 0}
+_STATE: dict[str, Any] = {"arm": "baseline", "paths": [], "records": [], "calls": 0, "depth": 0, "bypassed": 0}
 _JOBS: dict[str, list[Any]] = {}
 _ARGS: dict[str, Any] = {}
 
@@ -217,6 +218,16 @@ def install() -> None:
 
     l1.penalty_path = penalty_path
     ctmle.penalty_path = penalty_path
+    problem_init = l1._Problem.__init__
+
+    def counted_init(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+        # ``_Problem`` is built only inside ``penalty_path``; one built outside the wrapper is a
+        # solve the wrapper never saw (implementation review finding 5).
+        if not _STATE["depth"]:
+            _STATE["bypassed"] += 1
+        problem_init(self, *args, **kwargs)
+
+    l1._Problem.__init__ = counted_init
     fit = ctmle.CTMLE.fit
 
     def recorded_fit(self, *args, **kwargs):  # type: ignore[no-untyped-def]
@@ -307,7 +318,7 @@ def _fit_task(task: tuple[str, int, int]) -> dict[str, Any]:
     slug, job_index, position = task
     job = _JOBS[slug][job_index]
     key = job.keys[position]
-    _STATE.update(paths=[], records=[], calls=0, depth=0)
+    _STATE.update(paths=[], records=[], calls=0, depth=0, bypassed=0)
     started, wall = time.process_time(), time.monotonic()
     out: dict[str, Any] = {
         "study": slug,
@@ -328,6 +339,7 @@ def _fit_task(task: tuple[str, int, int]) -> dict[str, Any]:
         out["rows"], out["error"] = [], f"{type(raised).__name__}: {raised}"
     out["paths"] = list(_STATE["paths"])
     out["calls"] = int(_STATE["calls"])
+    out["bypassed"] = int(_STATE["bypassed"])
     out["records"] = list(_STATE["records"])
     out["cpu_seconds"] = time.process_time() - started
     out["wall_seconds"] = time.monotonic() - wall

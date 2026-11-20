@@ -37,7 +37,8 @@ TOL = {
     "delta_active": 1e-9,
     "delta_risk": 1e-8,
     "delta_probability": 1e-9,
-    "columns": {"estimate": 1e-9, "std_error": 1e-11, "tmle_estimate": 1e-9, "tmle_std_error": 1e-11},
+    "columns": {"estimate": 1e-9, "std_error": 1e-11, "tmle_estimate": 1e-9, "tmle_std_error": 1e-11,
+                "ci_lower": 1e-12, "ci_upper": 1e-12},
     "candidate_blobs": {"src/cleverly/learners/_l1_logistic.py": "x"},
 }
 
@@ -124,6 +125,36 @@ def _cases() -> dict[str, tuple[dict[str, Any], dict[str, Any], str, bool | None
                                     "near_tie", True),
         "selection_risk_outside": (_item([_selection(0, (0.5, 0.5 + 5e-7, 0.7))], [_row()]),
                                    _item([_selection(1, (0.5, 0.5 + 5e-7, 0.7))], [_row()]), "REVISE", None),
+        # Implementation review finding 1: a one-sided NaN, None or missing value is REVISE.
+        "tier_two_estimate_nan": (_item([sel], [_row()]), _item([sel], [_row(estimate=float("nan"))]),
+                                  "REVISE", None),
+        "tier_two_estimate_none": (_item([sel], [_row()]), _item([sel], [_row(estimate=None)]), "REVISE", None),
+        "tier_two_se_nan": (_item([sel], [_row()]), _item([sel], [_row(std_error=float("nan"))]), "REVISE", None),
+        "tier_two_estimate_missing": (_item([sel], [_row()]),
+                                      _item([sel], [{k: v for k, v in _row().items() if k != "estimate"}]),
+                                      "REVISE", None),
+        "tier_two_ci_inside": (_item([sel], [_row(ci_lower=0.08, ci_upper=0.12)]),
+                               _item([sel], [_row(ci_lower=0.08 + 2e-8, ci_upper=0.12)]), "explained", None),
+        # Finding 2: the same error text with a one-sided refusal or an unmeasured call is REVISE.
+        "same_error_with_mismatch": (_item([], [], error="DataError: x"),
+                                     _item([], [], [_path(candidate_error="L1ConvergenceError",
+                                                          refusal_mismatch=True)], error="DataError: x"),
+                                     "REVISE", None),
+        "same_error_unmeasured": (_item([], [], error="DataError: x"),
+                                  {**_item([], [], error="DataError: x"), "calls": 1}, "REVISE", None),
+        # Finding 3: an interval flip is judged on the row's own bounds when it has them.
+        "c_interval_bounds_near": (_item([sel], [_row(truth=0.08 + 1e-13, ci_lower=0.08, ci_upper=0.12)]),
+                                   _item([sel], [_row(truth=0.08 + 1e-13, ci_lower=0.08, ci_upper=0.12,
+                                                      covered=False)]), "near_tie", True),
+        "c_interval_bounds_far": (_item([sel], [_row(truth=0.0804, ci_lower=0.08, ci_upper=0.12)]),
+                                  _item([sel], [_row(truth=0.0804, ci_lower=0.08, ci_upper=0.12, covered=False)]),
+                                  "REVISE", None),
+        # Finding 5: a solve the wrapper did not see is an unmeasured call.
+        "extra_candidate_column": (_item([sel], [_row()]), _item([sel], [_row(extra=1)]), "REVISE", None),
+        "inference_estimate_log_scale": (_item([sel], [_row(inference_estimate=0.1, inference_scale="log")]),
+                                         _item([sel], [_row(inference_estimate=0.1 + 1e-9, inference_scale="log")]),
+                                         "REVISE", None),
+        "bypassed_solve": (_item([sel], [_row()]), {**_item([sel], [_row()]), "bypassed": 1}, "REVISE", None),
         "derivative_pair_near_tie": (_item([dv], [_row()]),
                                      _item([_derivative([[1e-3, 2e-4]], [[0.5, 0.5 + 5e-9, 0.7]])], [_row()]),
                                      "near_tie", True),
@@ -158,6 +189,36 @@ def judge_controls() -> None:
         else:
             raise SystemExit("the blob guard did not fire")
     print("blob guard: ok")
+
+
+def tolerances_controls() -> None:
+    """Finding 4: a key with a flip adds nothing to any delta, and every column is capped."""
+    sel = _selection()
+
+    def run(pairs: list[tuple[dict[str, Any], dict[str, Any]]]) -> dict[str, Any]:
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            for i, (a, b) in enumerate(pairs):
+                a["position"] = b["position"] = i
+            (d / "pilot-baseline.jsonl").write_text("\n".join(json.dumps(a) for a, _ in pairs) + "\n")
+            (d / "pilot-candidate.jsonl").write_text("\n".join(json.dumps(b) for _, b in pairs) + "\n")
+            (d / "pilot-candidate-environment.json").write_text(json.dumps({"blobs": {}}))
+            try:
+                judge["tolerances"](d)
+            except SystemExit as stop:
+                return {"stopped": str(stop)}
+            return json.loads((d / "tolerances.json").read_text())
+
+    clean = (_item([sel], [_row()], [_path(grad_gap=1e-14)]), _item([sel], [_row()], [_path(grad_gap=1e-14)]))
+    flipped = (_item([sel], [_row()], [_path()]),
+               _item([sel], [_row(estimate=0.2)], [_path(flips=1, flip_margin=1e-3, grad_gap=1e-3, prob_gap=1e-3)]))
+    out = run([clean, flipped])
+    assert out["delta_active"] == 1e-12 and out["delta_probability"] == 1e-12, out
+    assert out["columns"]["estimate"] == 1e-12 and out["keys_with_a_flip_or_mismatch"] == 1, out
+    wide = (_item([sel], [_row(ci_lower=0.08)]), _item([sel], [_row(ci_lower=0.08 + 1e-8)]))
+    out = run([clean, wide])
+    assert "ci_lower" in out.get("stopped", ""), out
+    print("tolerance controls: ok (a flipped key adds nothing; an uncapped column stops the judge)")
 
 
 # ------------------------------------------------------------------------------ harness
@@ -307,6 +368,7 @@ if __name__ == "__main__":
     arguments = parser.parse_args()
     if arguments.part == "judge":
         judge_controls()
+        tolerances_controls()
     else:
         harness_refusals(arguments.reference)
         harness_mutation(arguments.reference, arguments.keys)

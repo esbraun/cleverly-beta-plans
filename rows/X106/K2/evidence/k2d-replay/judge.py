@@ -45,6 +45,9 @@ LABELS = ("estimand", "scenario", "cell", "property", "role")
 #: reading for some cells (``option_patience_properties.py:245-257``); the judge treats every
 #: option-patience indicator flip with no record flip as REVISE, the conservative side.
 INTERVAL = {"covered": ("estimate", "std_error"), "tmle_covered": ("tmle_estimate", "tmle_std_error")}
+#: The interval bounds a row records for each indicator; without them the judge uses
+#: estimate +- z SE (implementation review finding 3).
+BOUNDS = {"covered": ("ci_lower", "ci_upper"), "tmle_covered": ("tmle_ci_lower", "tmle_ci_upper")}
 REJECTION = {"rejected": ("estimate", "std_error")}
 DECISION_STUDIES = {"option-patience"}
 
@@ -120,7 +123,8 @@ def _in_call(item: dict[str, Any]) -> dict[str, Any]:
         "flips": sum(p.get("flips", 0) for p in paths),
         "flip_margin": min((p.get("flip_margin", math.inf) for p in paths), default=math.inf),
         "refusal_mismatches": sum(bool(p.get("refusal_mismatch")) for p in paths),
-        "unmeasured": sum("measure_error" in p for p in paths) + (item["calls"] != len(paths)),
+        "unmeasured": sum("measure_error" in p for p in paths) + (item["calls"] != len(paths))
+        + int(item.get("bypassed", 0)),
         "prob_gap": max((p.get("prob_gap", 0.0) for p in paths), default=0.0),
         "grad_gap": max((p.get("grad_gap", 0.0) for p in paths), default=0.0),
     }
@@ -128,6 +132,10 @@ def _in_call(item: dict[str, Any]) -> dict[str, Any]:
 
 def _is_float(value: Any) -> bool:
     return isinstance(value, float)
+
+
+def _finite(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
 def _row_label(row: dict[str, Any]) -> tuple[Any, ...]:
@@ -162,8 +170,22 @@ def _agree(a: dict[str, Any], b: dict[str, Any]) -> bool:
         return False
     if len(a["rows"]) != len(b["rows"]):
         return False
+    for ra, rb in zip(a["rows"], b["rows"], strict=True):
+        if _row_label(ra) != _row_label(rb) or set(ra) != set(rb):
+            return False
+        if any(ra[n] != rb[n] for n in ra if not (_is_float(ra[n]) or _is_float(rb[n]))):
+            return False
     calls = _in_call(b)
     return calls["flips"] == 0 and calls["refusal_mismatches"] == 0 and calls["unmeasured"] == 0
+
+
+#: Standard-error columns take K2c's SE cap; every other float column takes its estimate cap
+#: (implementation review finding 4: no column tolerance is uncapped).
+SE_COLUMNS = ("std_error", "tmle_std_error")
+
+
+def _column_cap(name: str) -> float:
+    return CAPS["std_error"] if name in SE_COLUMNS else CAPS["estimate"]
 
 
 def _blobs(directory: Path, command: str) -> dict[str, str]:
@@ -177,11 +199,11 @@ def tolerances(directory: Path) -> None:
     columns: dict[str, float] = defaultdict(float)
     agreeing = flipped = 0
     for a, b in pairs:
-        calls = _in_call(b)
-        grad, prob = max(grad, calls["grad_gap"]), max(prob, calls["prob_gap"])
-        for ra, rb in zip(a["records"], b["records"], strict=False):
-            risk = max([risk, *risk_changes(ra, rb)])
-        if _agree(a, b):
+        if _agree(a, b):  # every delta and tolerance comes from keys at fixed decisions
+            calls = _in_call(b)
+            grad, prob = max(grad, calls["grad_gap"]), max(prob, calls["prob_gap"])
+            for ra, rb in zip(a["records"], b["records"], strict=True):
+                risk = max([risk, *risk_changes(ra, rb)])
             agreeing += 1
             for name, change in _float_changes(a, b).items():
                 columns[name] = max(columns[name], change)
@@ -197,10 +219,8 @@ def tolerances(directory: Path) -> None:
         "delta_risk": max(FACTOR * risk, FLOOR),
         "columns": {name: max(FACTOR * change, FLOOR) for name, change in sorted(columns.items())},
     }
-    over = [
-        name for name, cap in CAPS.items()
-        if (declared["columns"].get(name, FLOOR) if name in ("estimate", "std_error") else declared[name]) > cap
-    ]
+    over = [name for name in ("delta_active", "delta_risk", "delta_probability") if declared[name] > CAPS[name]]
+    over += [name for name, value in declared["columns"].items() if value > _column_cap(name)]
     out = {
         "fixtures": fixtures.exists(),
         "pilot_keys": len(pairs),
@@ -211,6 +231,7 @@ def tolerances(directory: Path) -> None:
         "tolerance_estimate": declared["columns"].get("estimate", FLOOR),
         "tolerance_std_error": declared["columns"].get("std_error", FLOOR),
         "caps": CAPS,
+        "column_caps": {name: _column_cap(name) for name in declared["columns"]},
         "over_cap": over,
         "candidate_blobs": _blobs(directory, "pilot"),
         "rule": __doc__.split("**Tolerances.**")[1].split("**Outcomes.**")[0].strip(),
@@ -230,12 +251,18 @@ def _indicator_flip(
     columns = tol["columns"]
     if name in INTERVAL:
         est, se = INTERVAL[name]
-        low, high, truth = ra.get(f"{name}_low"), ra.get(f"{name}_high"), ra.get("truth")
-        estimate, std_error = ra.get(est), ra.get(se)
-        if truth is None or estimate is None or std_error is None:
+        lower, upper = BOUNDS[name]
+        low, high, truth = ra.get(lower), ra.get(upper), ra.get("truth")
+        if truth is None or not math.isfinite(truth):
             return "REVISE"
-        if low is None or high is None:
-            low, high = estimate - Z_CRIT * std_error, estimate + Z_CRIT * std_error
+        if _finite(low) and _finite(high):
+            margin = min(abs(truth - low), abs(truth - high))
+            allowed = max(columns.get(lower, FLOOR), columns.get(upper, FLOOR))
+            return "near_tie" if margin <= allowed else "REVISE"
+        estimate, std_error = ra.get(est), ra.get(se)
+        if not (_finite(estimate) and _finite(std_error)):
+            return "REVISE"
+        low, high = estimate - Z_CRIT * std_error, estimate + Z_CRIT * std_error
         margin = min(abs(truth - low), abs(truth - high))
     elif name in REJECTION:
         est, se = REJECTION[name]
@@ -263,7 +290,8 @@ def replay(directory: Path) -> None:
         reasons: list[str] = []
         if a["error"] or b["error"]:
             entry["errors"] = [a["error"], b["error"]]
-            entry["outcome"] = "same_refusal" if a["error"] == b["error"] else "REVISE"
+            clean = calls["refusal_mismatches"] == 0 and calls["unmeasured"] == 0
+            entry["outcome"] = "same_refusal" if a["error"] == b["error"] and clean else "REVISE"
             verdicts.append(entry)
             continue
         if any("error" in r for r in (*a["records"], *b["records"])):
@@ -274,6 +302,8 @@ def replay(directory: Path) -> None:
             reasons.append("different numbers of rows")
         elif any(_row_label(x) != _row_label(y) for x, y in zip(a["rows"], b["rows"], strict=True)):
             reasons.append("row labels differ")
+        elif any(set(x) != set(y) for x, y in zip(a["rows"], b["rows"], strict=True)):
+            reasons.append("row columns differ")
         if calls["refusal_mismatches"]:
             reasons.append("a path call refused on one solver only")
         if calls["unmeasured"]:
@@ -346,23 +376,37 @@ def replay(directory: Path) -> None:
     print({k: v for k, v in out.items() if k != "verdicts"})
 
 
+#: Tier-two bounds in units of the row's baseline SE (plan item 6, as amended after the
+#: implementation review): an estimate-like column may move by 1e-6 SE; an interval bound,
+#: a function of the estimate and the SE, by (1 + z) 1e-6 SE.
+TIER_TWO_SE_UNITS = {"estimate": 1.0, "inference_estimate": 1.0, "ci_lower": 1.0 + Z_CRIT, "ci_upper": 1.0 + Z_CRIT,
+                     "tmle_estimate": 1.0, "tmle_ci_lower": 1.0 + Z_CRIT, "tmle_ci_upper": 1.0 + Z_CRIT}
+
+
 def _tier_two(name: str, a: dict[str, Any], b: dict[str, Any]) -> bool:
-    """Tier two (plan item 6): an estimate change at most 1e-6 of the row's baseline SE, an SE
-    change at most 1e-6 relative; any other float column is held to tier one."""
+    """Tier two: an estimate-like change within its multiple of 1e-6 of the row's baseline SE,
+    an SE change at most 1e-6 relative; any other float column is held to tier one. A value
+    missing, None or NaN on one arm only, or a row with no finite positive SE, fails."""
     for ra, rb in zip(a["rows"], b["rows"], strict=True):
         x, y = ra.get(name), rb.get(name)
-        if x is None or y is None or not (_is_float(x) and _is_float(y)):
+        if x is None and y is None:
             continue
+        if not (_is_float(x) and _is_float(y)):
+            return False
         if math.isnan(x) and math.isnan(y):
             continue
-        if name in ("estimate", "tmle_estimate"):
-            se = ra.get("std_error" if name == "estimate" else "tmle_std_error")
-            if se is None or not math.isfinite(se) or se <= 0.0:
-                return False  # a row with no finite SE is held to tier one alone
-            if abs(x - y) > TIER_TWO * se:
+        if not (math.isfinite(x) and math.isfinite(y)):
+            return False
+        if name in TIER_TWO_SE_UNITS:
+            if name == "inference_estimate" and ra.get("inference_scale") not in (None, "identity"):
+                return False  # the SE bound holds on the identity scale only
+            se = ra.get("tmle_std_error" if name.startswith("tmle_") else "std_error")
+            if not (_finite(se) and se > 0.0):
                 return False
-        elif name in ("std_error", "tmle_std_error"):
-            if not math.isfinite(x) or abs(x - y) > TIER_TWO * abs(x):
+            if not abs(x - y) <= TIER_TWO_SE_UNITS[name] * TIER_TWO * se:
+                return False
+        elif name in SE_COLUMNS:
+            if not abs(x - y) <= TIER_TWO * abs(x):
                 return False
         else:
             return False
