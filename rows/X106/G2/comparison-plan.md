@@ -1,6 +1,6 @@
 # X106 part G2 comparison plan: refutation fit-count preview
 
-Rev 2, 2026-11-20. Rev 2 adopts every finding of the [design review](../G1/design-review.md) on G2 (findings 9 to 15; 3 major, 3 minor, 1 nit): the preview becomes its own operation, subset draws are not replayed, and only the noise and one-off rows are exact. Plan: `rows/X106/plan.md` rev 3, section 3.7 G2. Procedure:
+Rev 3, 2026-11-20. Rev 3 adopts every finding of [design review 2](../G1/design-review-2.md) on G2 (findings 38 to 43): a nominal mode for every engine's refit preview, the replay copy for held-rule tests, the longitudinal plasmode refusal split shared with G5e, and the checkpoint reading. Rev 2 adopted every finding of the [design review](../G1/design-review.md) on G2 (findings 9 to 15; 3 major, 3 minor, 1 nit): the preview becomes its own operation, subset draws are not replayed, and only the noise and one-off rows are exact. Plan: `rows/X106/plan.md` rev 3, section 3.7 G2. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Mode: **I, information**
 (plan 2.1): a read-only report of planned work that fits nothing.
 
@@ -71,16 +71,33 @@ row is exact only where the refit's data, folds and seeds are all known before a
 other row is counted at nominal caps with no constant-fold skip (`_planned_fits.count_nominal`,
 the form part I uses for bootstrap replicates) and labelled upper, with `min_fits`.
 
+**Nominal mode.** `count_nominal` counts one learner, and no engine's `_planned_refit` has a
+nominal mode; part I builds its nominal bootstrap rows inside each engine (`tmle.py:2535-2568`,
+`ctmle.py:3347`, `longitudinal/estimator.py:6955`). G2 adds `nominal: bool = False` to every
+engine's `_planned_refit` (and to the new structural one), threading `FitCounter(nominal=True)`
+through the plan the engine already builds for its bootstrap replicates, with part I's
+`min_fits` rule per row (for a continuous nuisance `fits * fewest // nominal`, else 0).
+`test_every_engine_defines_a_preview_beside_its_fit` is extended to require the keyword.
+`min_fits` is the floor **when no draw fails**: a refit that raises after some of its learners
+fitted is retained as a failure (`refute.py:3420-3434`) and can fall below it. The notes and the
+docstring say so.
+
+**Held rules and frozen folds.** Every test that refits with `hold_rule=True` (noise, subset, the
+generated tests) is priced on the replay copy `frozen_rule_replay(estimator, _frozen_rule(result),
+...)`, which is fit-free to build (`refute.py:1442-1450`, `interventions/learned.py:853-873`) and
+fits no rule learner, with the seeds and options the refit receives (`seed=fit_seed`,
+`frozen_folds` and `frozen_seeds` as at `:5545-5561` for noise).
+
 | test | refits | unit priced | bound |
 | --- | --- | --- | --- |
-| `random_common_cause` | `R` (`2R` with `seed_spread`) | `refit_plan` on the original data: the noise refits reuse the fit seed, the repeat seeds and on a structural fit its folds (`refute.py:5545-5568`); the noise column changes no count. The `seed_spread` baseline refits redraw folds at child seeds, so those `R` refits are nominal | exact for the noise refits; upper for the seed-spread refits |
+| `random_common_cause` | `R` (`2R` with `seed_spread`) | the refit's own estimator (replay copy on a learned-rule fit) and options: fit seed, repeat seeds, and on a structural fit its frozen folds (`refute.py:5545-5568`); the noise column changes no count. The `seed_spread` baseline refits refit the original data at child seeds known in advance (`:5569-5574`), so each of the `R` is priced by its own fit-free preview | exact |
 | `negative_control_outcome` | 1 | `_control_estimator`'s estimator on `data.with_outcome(control)`, at refute's seed, both fit-free | exact |
 | `future_treatment` | 1 | the point TMLE it builds on the risk set (`_future_treatment_test`), through `TMLE._planned_fits` on the same history and seed | exact |
-| `placebo` | `R` | nominal caps on the original data at refute's seed with no frozen folds or seeds, as the placebo refits run (`:5442`, `:5366-5392`); a tuned banded policy's cap fit adds its nominal fits | upper |
-| `subset` | `R` | nominal caps (draws differ, so draw 1's count bounds nothing) | upper |
-| `dummy_outcome`, `simulated_outcome` | `R` (400 default) | nominal caps on the process family at each child seed | upper |
-| `plasmode` | `R` | nominal caps on the process family; preparation adds the law's treatment model fits (exact) | upper |
-| `bootstrap_stability`, `bootstrap_measurement_error` | `R` (100 default) | nominal caps, as part I counts bootstrap replicates; a draw that fails to build is dropped, so `min_fits` assumes none drops | upper |
+| `placebo` | `R` | `_planned_refit(..., nominal=True)` on the original data at refute's seed with no frozen folds or seeds, as the placebo refits run (`:5442`, `:5366-5392`); a tuned banded policy's cap fit adds its nominal fits | upper |
+| `subset` | `R` | nominal, on the replay copy where the rule is held (draws differ, so draw 1's count bounds nothing) | upper |
+| `dummy_outcome`, `simulated_outcome` | `R` (400 default) | nominal on the process family at each child seed | upper |
+| `plasmode` | `R` | nominal on the process family; preparation adds the law's fits: the point law's treatment model, and on a longitudinal fit the frozen law's models (one per covariate column, treatment node and censoring node, `_longitudinal_plasmode.py:142-205`), all exact | upper |
+| `bootstrap_stability`, `bootstrap_measurement_error` | `R` (100 default) | nominal, as part I counts bootstrap replicates | upper |
 
 Adapters (option table, plan 3.7):
 
@@ -91,7 +108,7 @@ Adapters (option table, plan 3.7):
 | structural (`StructuralNestedMean`) | G2 adds `_planned_fits` and `_planned_refit` beside its `fit` and `refit` and removes its `UNPREVIEWED` entry (pinned both ways today); the noise refits freeze folds and seeds (`structural_frozen_folds`, `structural_fit_seeds`), so they are exact |
 | continuous survival | its adapter refits `estimator._for_estimate_refits()`, which drops the bootstrap (`_continuous_survival_refute.py:301`, `survival/engine.py:879-894`), so the unit is `_for_estimate_refits()._planned_refit(...)` at each test's own seed: refute's seed for placebo and subset, the fit seed for noise (`:341-346`, `:403`). Pricing the estimator itself would overcount by `B + 1` times with `n_bootstrap = B` |
 | adaptive TMLE trial family | `refute()` refuses an augmented-trial fit first (`refute.py:5235`, `_trial_family.py:118-138`, X104's row `assessment.py:686-691`); the preview raises the same refusal |
-| variable importance (X104) | the facade's `planned_refits` runs each candidate's, like its other operations, and returns `CandidateReports` of `PlannedRefits`. `CandidateReports.to_frame()` stacks each candidate's frame with a `candidate` column; a `total_learner_fits` reading is the sum over that frame's rows (W7) |
+| variable importance (X104) | the facade's `planned_refits` runs each candidate's, like its other operations, and returns `CandidateReports` of `PlannedRefits`. `CandidateReports.to_frame()` stacks each candidate's per-test frame (one row per test, no total rows) with a `candidate` column; the total is the sum of that frame's `learner_fits` column (W7) |
 | effect curve, dose response (X104) | refute is refused by their rows; the preview raises the same refusal (P1, X82 part K) |
 
 If an adapter cannot price a test, the preview refuses that request with a reason code and a
@@ -106,6 +123,15 @@ augmented-trial refusal. It also runs the banded placebo preflight (G1's pass 1)
 generator set to refute's initial state: the banded sets are the first consumer of the shared
 generator (`refute.py:5347`), so that replay is exact.
 
+**Longitudinal plasmode (with G5e, review 2 finding 40).** Today the request rules run
+`_validate_generated_eligibility`, which on a longitudinal `plasmode` request builds the whole
+target: the frozen law (scikit-learn fits) and the Monte Carlo truth, 15.5 s at 100k. G5e splits
+`_longitudinal_plasmode_target` into a fit-free refusal part (the structure checks,
+`_held_parameter`, the process checks) and the build; every refusal the function raises today is
+raised before `LongitudinalPlasmodeLaw.fit`. The request rules, the facade's `_require` and the
+preview run only the refusal part, and `refute()` builds once. G2 lands before G5, so G2's branch
+makes the split (the shared preflight needs it to fit nothing) and G5 measures it.
+
 Not previewed (review finding 10): the structural subset fold check and the continuous-survival
 subset guard. Their draws follow 20 placebo draws and 20 noise columns on the shared generator,
 whose consumption varies (rejection in `permutation` and the ziggurat `normal`; up to 1000
@@ -117,7 +143,7 @@ could drift from it. The record's notes say that a subset draw, and any refit, c
 
 - **W1 counting.** For each adapter and each test, an instrumented counting learner (part I's
   pattern: every top-level and candidate `fit` increments a counter) runs the real `refute()` at
-  small `n` with `n_replicates=3` and `seed_spread` on and off. Realized fits equal `learner_fits`
+  small `n` with `n_replicates=3` and `seed_spread` on and off, on fixtures where no draw fails. Realized fits equal `learner_fits`
   on exact rows and lie in `[min_fits, learner_fits]` on upper rows. Nonzero cases: a fixture where
   a permuted treatment, and one where a generated binary outcome, turns one fold constant, so an
   "exact" label on those rows would fail; a continuous-survival fit with `n_bootstrap > 0`, which
@@ -139,8 +165,21 @@ could drift from it. The record's notes say that a subset draw, and any refit, c
   assessment cache gains no entry from the preview.
 - **W7 variable importance.** The facade's stacked frame's total equals the sum of each
   candidate's `total_learner_fits`.
+- **W9 nominal and replay.** A pseudo-outcome learned-rule fixture on which pricing
+  `result.estimator` instead of the replay copy must fail the noise row's exact equality; a
+  longitudinal plasmode request whose preview builds no law (the counting hook on
+  `LongitudinalPlasmodeLaw.fit` sees zero) and whose preparation row equals the law's realized fit
+  count.
 - **W8 shared preflight.** A test that monkeypatches one check in the shared preflight function sees
   both `refute` and `planned_refits` raise it.
+
+## Checkpoint and progress (after G3)
+
+G3, cut from G2's head, adds `checkpoint=` and `progress=` to `refute`, and `planned_refits` takes
+`refute`'s keywords. G3's PR defines them there: the preview opens the checkpoint read-only,
+refuses a mismatched request as `refute` would, and reports stored and remaining draws per test,
+so `refits` counts what a resume would run; `progress` is ignored, and the docstring says so. G3's
+witnesses pin both.
 
 ## Studies and measurement
 

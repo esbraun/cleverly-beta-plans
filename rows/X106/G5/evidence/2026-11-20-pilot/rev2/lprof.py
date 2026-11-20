@@ -10,7 +10,7 @@ from cleverly import validation as val
 from cleverly.validation.refute import GaussianAdjustmentOutcome
 from cleverly.validation import LogisticHazardOutcome
 case, n, R = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
-print("env", platform.python_version(), np.__version__, scipy.__version__, sklearn.__version__, cleverly.__file__)
+print("argv", sys.argv, "env", platform.python_version(), np.__version__, scipy.__version__, sklearn.__version__, cleverly.__file__)
 warnings.simplefilter("ignore")
 if case.startswith("surv"):
     from tests.unit.test_longitudinal_refutation import _ltmle, _survival_panel

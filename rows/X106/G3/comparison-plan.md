@@ -1,6 +1,6 @@
 # X106 part G3 comparison plan: checkpoints and progress for the long refutation tests
 
-Rev 2, 2026-11-20. Rev 2 adopts every finding of the [design review](../G1/design-review.md) on G3 (findings 16 to 24; 3 major, 5 minor, 1 nit) and finding 2's in-process reference. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
+Rev 3, 2026-11-20. Rev 3 adopts [design review 2](../G1/design-review-2.md) findings 42, 44, 45 and 46. Rev 2 adopted every finding of the [design review](../G1/design-review.md) on G3 (findings 16 to 24; 3 major, 5 minor, 1 nit) and finding 2's in-process reference. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Mode: **E, bitwise** for
 every reported number (a resumed call equals an uninterrupted one), plus two new opt-in keywords
 that report or store progress and change no result.
@@ -71,10 +71,18 @@ can hold a memory address and would change the digest in every process. Per fami
 
 | part | point (`TMLEResult` and point engines) | longitudinal (`LongitudinalResult`) | structural (`StructuralNestedMeanResult`, `bootstrap_stability` only) |
 | --- | --- | --- | --- |
-| estimator | class qualname and `_normalize` of its constructor parameters (`get_params`-style, learners by class qualname and their own params) | same | same |
-| data | `provenance.data_fingerprint` | `provenance.data_fingerprint` | the recorded `data_fingerprint` (`structural.py:1937`) |
+| estimator | class qualname and, for each parameter of its constructor signature (`inspect.signature(type(estimator).__init__)`), the attribute of that name where it exists, through the key walk below | same | same |
+| data | `provenance.data_fingerprint`, or `cleverly.provenance.data_fingerprint(result.data)` when `provenance` is `None` (`base.py:590`, `provenance.py:96`) | `provenance.data_fingerprint` (`longitudinal/estimator.py:1943`) | the recorded `data_fingerprint` (`structural.py:1931-1937`) |
 | seeds | resolved root seed, repeat seeds | resolved root seed, repeat seeds | resolved root seed, `structural_fit_seeds` |
 | estimates | every estimate's `psi` and plug-in SE as `float.hex` | same | same |
+
+**Key walk.** `_assessment_cache._normalize`, with two additions for configurations. A learner
+with `get_params` is keyed by class qualname and its `get_params(deep=True)` walked the same way; a
+learner without it by class qualname alone. A callable (a function inside a learner, a rule) is
+keyed by module and qualname; a lambda or local function, whose qualname is not unique, refuses the
+checkpoint with a message naming it, because its key could not survive a new process. The point
+data fingerprint omits weights, cluster ids and missingness (`provenance.py:116-121`); the
+estimates part (every `psi` and SE) separates fits that differ only there.
 
 plus the estimand and, per target test, its name, draw count, `_normalize` of the process or
 declaration, bands, rule and resolved resampling, and the environment: `cleverly.__version__` and
@@ -103,7 +111,9 @@ so the two checkpoints read alike; the storage is JSON. NumPy integers are cast 
 **Variable importance (X104).** The facade forwards one set of keywords to every candidate
 (`_importance_assessment.py:291-305`), so one directory would hold the first candidate's request
 and refuse the second. The facade passes each candidate `checkpoint.child(<candidate name>)`, a
-subdirectory named for the candidate, and `RefutationProgress` carries a `candidate` field (`None`
+subdirectory named by a digest of the candidate name (names are variable names and may hold `/` or
+`..`), with the name-to-directory mapping recorded in the parent directory and a collision
+refused, and `RefutationProgress` carries a `candidate` field (`None`
 outside the facade).
 
 **Facade cache.** The facade drops `checkpoint` and `progress` from the cache key and from the
@@ -112,8 +122,13 @@ them for `refute` and treats them the same way. A resume that loads every draw f
 `_cached` would file its answer as evictable where the uninterrupted answer is pinned
 (`_assessment_cache.py:162-188`, `utils/random.py:43-45`). Loading a stored draw marks the call as
 having fitted learners (the same mark a refit sets), so the answer stays pinned. An unseeded fit
-already resolves and reports one seed (`resolve_assessment_seed`); resuming an unseeded call needs
-that seed passed as `random_state=`, and the refusal on a seed mismatch says so.
+resolves one seed with fresh entropy (`resolve_assessment_seed`, `utils/random.py:81-82`), and a
+call stopped by its progress callback never returns the result that names it. So `request.json`
+records the resolved seed, and the seed-mismatch refusal names the stored seed and says to pass it
+as `random_state=` to resume. A facade cache hit returns the stored answer without opening the
+checkpoint, so a mismatched directory is not reported on a hit; the docstring says so. Development
+commits can share `cleverly.__version__`, so the version check does not separate them; the
+docstring says so.
 
 ## Equivalence witnesses (fast suite)
 
@@ -131,7 +146,9 @@ and strings exactly), not `==`, which treats two `nan` values as unequal and `-0
 - **W2 stored draws are not refit.** A counting refit hook sees exactly the missing draws on
   resume. Mutation control: a resume that ignores the directory must fail this witness.
 - **W3 mismatches refuse.** Changing the estimand, seed, draw count, process, resampling, or using
-  another fit with the same seed, refuses on load, naming the part; a tampered library version in
+  another fit with the same seed, refuses on load, naming the part; an unseeded call stopped by
+  its callback and resumed without `random_state=` refuses naming the stored seed; a lambda inside
+  a learner refuses the checkpoint by name; a tampered library version in
   `request.json` refuses; a tampered seed in one draw file refuses.
 - **W4 no checkpoint, no change.** Without the keywords, the five tests equal an in-process copy of
   the baseline `_run_empirical_refits` path under the field walk, and no file is written.
@@ -141,6 +158,9 @@ and strings exactly), not `==`, which treats two `nan` values as unequal and `-0
   it runs in the caller's process after the file exists, and a raise from it leaves no retained
   failure.
 - **W7 atomic write.** A file left under the temporary name is ignored on load.
+- **W9 preview reading (with G2).** `planned_refits(..., checkpoint=...)` on a half-finished
+  directory reports stored and remaining draws per test and counts only the remaining refits; a
+  mismatched directory refuses as `refute` would; `progress` is ignored.
 - **W8 variable importance.** Two candidates through the X104 facade with one checkpoint each
   write their own subdirectory, and a resume equals the uninterrupted facade answer.
 
@@ -153,6 +173,13 @@ Overhead bound, measured: one small JSON write per draw. At 10k with the configu
 `dummy_outcome` with `n_replicates=50`, with versus without a checkpoint, paired (plan 2.2
 formula against 1.05, at least 7 pairs): candidate over baseline upper 95% bound at most 1.05.
 A descriptive 100k run interrupted at draw 200 of 400 and resumed records both wall times.
+
+## G2's preview
+
+`planned_refits` takes `refute`'s keywords, so this PR defines `checkpoint` and `progress` there:
+the preview opens the checkpoint read-only, refuses a mismatched request as `refute` would, and
+reports stored and remaining draws per test, so its `refits` count what a resume would run;
+`progress` is ignored and the docstring says so (W9).
 
 ## Docs and deliverables
 

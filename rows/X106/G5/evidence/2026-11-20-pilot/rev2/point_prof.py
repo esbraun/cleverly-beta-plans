@@ -5,6 +5,8 @@ from sklearn.linear_model import LinearRegression, LogisticRegression
 from cleverly import ATE, CausalStudy, PointTreatment
 from cleverly import validation as val
 n = int(sys.argv[2]); case = sys.argv[1]
+import platform, scipy, sklearn, cleverly
+print("argv", sys.argv, "env", platform.python_version(), np.__version__, scipy.__version__, sklearn.__version__, cleverly.__file__)
 rng = np.random.default_rng(4715)
 w = rng.normal(size=(n, 6)); a = rng.binomial(1, expit(0.3*w[:,0]-0.2*w[:,1]))
 cont = case in ("simulated","plasmode","noise","negctl","bme","dummy")

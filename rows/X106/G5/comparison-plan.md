@@ -1,6 +1,6 @@
 # X106 part G5 comparison plan: refuter input reuse
 
-Rev 2, 2026-11-20. Rev 2 adopts every finding of the [design review](../G1/design-review.md) on
+Rev 3, 2026-11-20. Rev 3 adopts every finding of [design review 2](../G1/design-review-2.md) on G5 (findings 47 to 55): G5e longitudinal becomes a refusal split plus a static-regimen shortcut (no memo), clustered point plasmode draws compute their cluster members once, continuous survival is settled as unchanged in G5g, and every figure is quoted from the recorded files (profiles now print their arguments and environment). Rev 2 adopted every finding of the [design review](../G1/design-review.md) on
 G5 (findings 25 to 37; 4 major, 7 minor, 2 nits). The pilot was rerun with full profiles, on
 longitudinal and survival targets as well as point ones, with allocation measurements and
 unprofiled pilots of the changed items. It found one more cost the plan did not list (the
@@ -35,19 +35,24 @@ wall time inside the profiler.
 | --- | --- | ---: | ---: | --- |
 | G5a `random_common_cause` | point | 4.5 ms | 2% | the new covariate matrix (`hstack`), which is the refit's input |
 | G5b `negative_control_outcome` | point | 12 ms, one refit | 5% | `with_outcome` validation of the control outcome |
-| G5c `future_treatment` | longitudinal, two nodes | 39 ms history | 1% | **the control TMLE's default band: 4.17 s of 4.54 s** |
+| G5c `future_treatment` | longitudinal, two nodes | 39 ms history | 1% | **the control TMLE's default band**: unprofiled refute stage 4.3 to 5.6 s with it, 0.34 to 0.41 s without (`g5c_pilot.jsonl`, five pairs) |
 | G5d `dummy_outcome`, `simulated_outcome` | point | 2.5 ms | 1.5% | `process.sample`, `with_outcome`; the mean is already computed once (`refute.py:4065-4075`) |
 | G5d | longitudinal | 7.5 ms, 9.7 ms | 1.4%, 1.5% | the draw, including `_generated_adjustment` per draw (`refute.py:2205-2210`) |
 | G5d `simulated_outcome` | survival | 17 ms | 2.7% | the event draw (`_SurvivalGenerated.draw`) |
-| G5e `plasmode` | point | 28 ms | 14% | the resample (`data.subset`), the arm draw and `with_treatment`; the invariant `cumsum` of the frozen probabilities is under 1 ms |
-| G5e `plasmode` | longitudinal | 34 ms per draw; **31.6 s once per call** | 6.6% per draw; **86% of the call at 10 draws** | per draw: the resampled history. Once: `_longitudinal_plasmode_target` runs twice (`_refuse_generated_eligibility` in the request rules, `refute.py:1786-1798`, and `_validate_generated_eligibility` in the body, `:5293-5296`), 15.5 s each, and `encode_assignment` takes 10.2 s over 36 calls inside it (`longitudinal/data.py:3608`, via `resolve_plans`) |
-| G5f `bootstrap_measurement_error` | point | 14 ms (9 ms resample) | 6.5% | the resample; column lookups under 0.1 ms |
+| G5e `plasmode` | point, iid | 32 ms (`replacement`, 0.321 s over 10) | 14% | the resample (`data.subset`), the arm draw and `with_treatment`; the invariant `cumsum` of the frozen probabilities is 1.6 ms (0.016 s over 10) |
+| G5e `plasmode` | longitudinal | 34 ms per draw; **31.6 s once per call** | 6.6% per draw; **86% of the call at 10 draws** | per draw: the resampled history. Once: `_longitudinal_plasmode_target` runs twice (`_refuse_generated_eligibility` in the request rules, `refute.py:1786-1798`, and `_validate_generated_eligibility` in the body, `:5293-5296`), 15.5 s each. Inside the 8 truth calls per build, `_policy_density` takes 17.8 s over 16 calls, of which `_histories` (mostly `LongitudinalData.subset`) 7.2 s and `resolve_plans`/`encode_assignment` most of the rest; 16 of the 36 `encode_assignment` calls come from the truths, 20 from the refits |
+| G5f `bootstrap_measurement_error` | point | 14 ms (7.5 ms resample: `sample`, 0.300 s over 40) | 6.5% | the resample; column lookups under 0.1 ms |
 
 Allocation (`mem.txt`, n = 100k): the noise draw allocates exactly one copy of the covariate
 matrix plus the new column (6.1 MiB at p = 6, 154.1 MiB at p = 200, against 4.6 and 152.6 MiB of
 covariates). That copy is the refit's input, and nothing else is copied. `with_outcome` shares the
 covariate array with the original (`np.shares_memory` true) and allocates 4.7 MiB at both widths.
-So the storage halves of G5a and G5b are already what plan 3.7 asks.
+So the storage halves of G5a and G5b are already what plan 3.7 asks. The plasmode draw's
+allocation was not measured, so no storage verdict is recorded for G5e. The point profiles record
+their arguments and environment in their first line (`argv ... env ...`); n = 100k, draws: noise
+2, negative control 1, measurement error 40, generated and plasmode 10. The noise `hstack` time is
+read as the refute total minus the refits (0.433 s against 0.424 s over 2 draws, rev 1 run) because
+`_noise_data` has no callee section.
 
 With the default learner library a refit takes 30 to 120 s, so the per-draw shares fall by two
 orders of magnitude. The changed items below do not depend on the learners: G5c's and G5g's bands
@@ -77,7 +82,11 @@ Verdicts:
   not invariant); covariates already shared. Its I item is specified below.
 - G5d: below threshold on point (1.5%), longitudinal (1.4%, 1.5%) and survival (2.7%) targets.
   The per-draw `_generated_adjustment` is invariant but is inside those shares.
-- G5e point: below threshold (14%, but the invariant part is under 1 ms per draw).
+- G5e point, iid: below threshold (14%, but the invariant part is 1.6 ms per draw).
+- G5e point, clustered: **changed**. `PlasmodeLaw._rows` rebuilds `np.unique(clusters)` and every
+  cluster's member list on every draw (`_point_generated.py:906-915`), O(n K) and invariant; the
+  review's probe at 100k timed 0.048 s per draw with 1,000 clusters and 0.325 s with 10,000,
+  against a 0.16 to 0.21 s refit.
 - G5e longitudinal: **changed** (once-per-call preparation, 86% of a 10-draw call).
 - G5f: below threshold, point (6.5% is the resample itself).
 - G5c and G5g: **changed**.
@@ -97,14 +106,16 @@ Verdicts:
   the caller; none is part of the test's reading.
 - **History memo dropped.** It removed 39 ms (1%), below threshold (finding 27).
 - **I: state the control's learner and family.** The detail gains one clause after the risk-set
-  clause: "outcome learner `<name>` for a `<family>` control", where `<name>` is the learner as a
-  result summary names it (`_interpretation.learner_fingerprint`-style naming used by summaries)
-  and `<family>` is `binomial` or `gaussian`. When a classifier cannot regress a continuous control
-  and the pseudo-outcome learner stands in (`:4712-4716`), the clause says so ("the fit's
-  pseudo-outcome learner `<name>`, because its outcome learner is a classifier"). Tests that pin
-  the `future_treatment` detail string are updated in the same PR.
-- **Pilot (unprofiled, 100k, three alternating pairs).** Baseline 4.33, 5.61, 4.77 s; candidate
-  0.34, 0.38, 0.41 s; ratio about 12. **Acceptance:** lower 95% bound of the paired
+  clause naming the control fit's outcome learner through `_summary/_learners.py:learner_name`
+  (the naming summaries use) and the control's family. Three cases (`refute.py:4712-4716`): the
+  template's outcome learner; the template's pseudo-outcome learner, when the outcome learner is a
+  classifier and the control is continuous ("the fit's pseudo-outcome learner `<name>`, because
+  its outcome learner is a classifier"); and the default library when neither exists
+  (`learner_name`'s `None` reading). Tests that pin the `future_treatment` detail string are
+  updated in the same PR.
+- **Pilot (unprofiled, 100k, five alternating pairs, `g5c_pilot.jsonl`).** Pair ratios 12.7,
+  14.7, 11.6, 10.9, 13.6, every value identical in `float.hex`. The plan 2.2 formula on these
+  pairs gives n = 7. **Acceptance:** lower 95% bound of the paired
   baseline/candidate ratio of the refute stage at least 5.0, n from the plan 2.2 formula on these
   pilot pairs (at least 7); 10k nonregression per plan 2.2.
 - **Witnesses.** Bitwise (field walk through `struct.pack`) equality of value, SE, z and p-value
@@ -119,44 +130,70 @@ Verdicts:
 The negative-control detail (`refute.py:5686-5690`) gains the same clause as G5c, naming the
 control refit's outcome learner and the control outcome's family; when `_control_estimator` swaps
 a classifier for the pseudo-outcome learner (`:4654-4664`), the clause says so. Tests pinning the
-detail are updated. Witness: binary and continuous controls, and the swap case.
+detail are updated. The swap occurs only on a longitudinal fit: a point estimator has no
+pseudo-outcome learner, keeps the classifier, and its control refit fails (`:4660-4664`), which
+is reported as today, not as a clause. Witness: binary and continuous controls on a point fit,
+and the swap case on a longitudinal fit.
 
-## G5e longitudinal plasmode: build the frozen law and truth once per call
+## G5e longitudinal plasmode: build once, and skip history simulation for static regimens
 
-- **Change.** `_longitudinal_plasmode_target` (`refute.py:2299-2358`) fits the plasmode law and
-  computes the Monte Carlo truth; the request rules call it to decide refusals and the body calls
-  it again for the contrast, and through a facade the refusal check (`_require`) runs it a third
-  time. The target is a deterministic function of the result (immutable), the estimand, the
-  process and the test name: the law's fit is deterministic, and every truth call takes an
-  explicit seed (`seed=index`, `seed=1000 + index`). It is filed in the result's own assessment
-  cache under a private key built from `(estimand, _normalize(process), name)` the first time and
-  read from there afterwards, so the facade's check, the request rules and the body share one
-  computation, and nothing outlives the result. A refusal raised while building it is not filed.
-  Inside the truth computation, `resolve_plans` and `encode_assignment` are called with the same
-  regimen on the same data for every truth call (36 calls in the pilot); the resolved plan per
-  regimen label is computed once per target build.
-- **Equivalence.** Bitwise: the same calls with the same arguments, made fewer times. Witness: the
-  `RefutationResult` equals an in-process baseline under the field walk on the longitudinal
-  plasmode fixtures of `test_longitudinal_plasmode.py` (enumerable and Monte Carlo truths); a
-  counting hook sees one law fit and one truth sequence per facade call. Invalidation: another
-  estimand, process or result builds its own target; a mutation control that keys the memo on the
-  test name alone must fail. A deliberate-mutation check that the cached target is the one the
-  draws read: perturbing the cached truth changes the reading.
-- **Measurement.** 100k on the pilot's longitudinal fixture, `plasmode` with `n_replicates=10`
-  (the preparation dominates and does not depend on the draw count), refute stage, unprofiled.
-  Projection from the profile: the two 15.5 s builds become one, and the 10.2 s of
-  `encode_assignment` falls to about 0.6 s, so about 37 s to about 11 s. **Acceptance:** lower 95%
-  bound of the paired ratio at least 2.0, n by plan 2.2 from a 5-pair pilot; 10k nonregression
-  per plan 2.2. Descriptive: the same call through `result.diagnostics.refute`.
+- **Refusal split (shared with G2).** `_longitudinal_plasmode_target` (`refute.py:2299-2358`)
+  is split into a fit-free refusal part (the structure checks, `_held_parameter`, the process
+  checks) and the build (`LongitudinalPlasmodeLaw.fit` and the truths). Every refusal the function
+  raises today is raised before the law fit, so refusal parity holds. The request rules
+  (`_refuse_generated_eligibility`), the facade's `_require` and G2's preview run only the refusal
+  part; `refute()`'s body builds once (`:5293-5296`). Three builds through a facade, or two
+  directly, become one, with no memo and nothing filed in the assessment cache. G2's branch makes
+  the split, because its shared preflight must fit nothing; G5 measures it. Warnings raised by the
+  build (a `LogisticRegression` convergence warning) now appear once instead of two or three times;
+  the PR says so.
+- **Static-regimen shortcut.** `_policy_density` resolves each regimen on
+  `_histories(law, rows, blocks, treatment)`, a simulated panel that is new at every node of every
+  truth call (`_longitudinal_plasmode.py:538-595`). For a static regimen (`type(regimen) is
+  Regimen`, not a `DynamicRegimen` rule and no stochastic node), `plan.values[:, node]` is the same
+  on every row, so the density is read from one resolution on the support and broadcast. That
+  skips `_histories` and the per-history `resolve_plans`. The arithmetic on the density is the
+  same, so the truth is bitwise unchanged; the implementation review checks the broadcast against
+  the per-row read. Dynamic rules and stochastic nodes keep today's per-history resolution.
+- **Projection.** From the profile: one build removed (15.8 s), and in the remaining build
+  `_policy_density`'s 8.9 s mostly removed for the pilot's static regimens: about 36.7 s to about
+  12 s, a ratio of about 3. Without the shortcut it would be about 21 s (1.76), so the threshold
+  rests on both parts.
+- **Measurement.** 100k on the pilot's longitudinal fixture (static regimens `always`, `never`),
+  `plasmode` with `n_replicates=10`, refute stage, unprofiled. A 5-pair pilot of the implemented
+  change runs before any acceptance pair and sets n by plan 2.2. **Acceptance:** lower 95% bound
+  of the paired ratio at least 2.0; 10k nonregression per plan 2.2. Descriptive: the same call
+  through `result.diagnostics.refute` (three builds today).
+- **Witnesses.** The `RefutationResult` equals an in-process baseline under the field walk on the
+  longitudinal plasmode fixtures of `test_longitudinal_plasmode.py`, including the dynamic `RULE`
+  and stochastic `COIN` regimens (`:62-63`) and enumerable and Monte Carlo truths. A counting hook
+  sees one law fit per facade call and no `_histories` call for a static regimen. Mutation
+  controls: applying the static shortcut to a dynamic regimen must fail the equality; a body that
+  skips the build (reading nothing) must fail it too.
+
+## G5e point plasmode, clustered: cluster members once
+
+`PlasmodeLaw` computes `labels` and the member lists once when the law is built (as
+`_BootstrapDesign` keeps `members`, `inference/bootstrap.py:118-134`), and `_rows` reads them. The
+generator calls and the concatenation order are unchanged, so the draws are bitwise. Witness: a
+clustered plasmode fixture equals the in-process baseline under the field walk; a counting hook
+sees one member computation per call. Measurement: 100k with 1,000 and 10,000 clusters,
+`n_replicates=10`, refute stage; acceptance lower 95% bound of the paired ratio at least 1.10 at
+1,000 clusters (projection from the review's probe: 0.048 s removed from about 0.24 s per draw),
+descriptive at 10,000; iid control within the 1.10 nonregression limit.
 
 ## G5g point refits skip the band no refutation reads
 
 - **Scope.** Point engines whose `refit` builds a band: `TMLE` and the engines sharing its fit path
-  (`estimators/tmle.py:3407-3466`). Longitudinal engines are out: the pilot measured no gain (two
-  regimens at 20k, refute 1.08 s baseline against 1.10 s with the band off), and the longitudinal
+  (`estimators/tmle.py:3407-3466`). Longitudinal engines are out: the pilot measured little gain (two
+  regimens at 20k, band built on the fit, refute 1.24 s baseline against 1.04 s with the band off,
+  one pair, `g5g_long.jsonl`), and the longitudinal
   fit path reads `simultaneous` in several places that are not the band (finding 29). Continuous
-  survival refits go through `_for_estimate_refits` (`survival/engine.py:879-887`); if its band is
-  built on refits the change goes there, else it is recorded "no band on refit". Structural fits
+  survival is **not changed**: its refits go through `_for_estimate_refits`
+  (`survival/engine.py:879-894`), whose band is built whenever `simultaneous` is set, with none of
+  the point path's data-dependent gates, and `simultaneous_bands` can refuse a refit's estimates
+  (`inference/multiplier.py:1032-1060`) where the original passed. Turning it off would turn a
+  failing refit into a success, which is not bitwise. Structural fits
   already set `simultaneous = False` for internal fits (`longitudinal/structural.py:1777`).
 - **Rule.** A refit runs with the band off only when the original result built one
   (`result.simultaneous is not None`). That implies the original fit passed every gate with the
@@ -181,6 +218,8 @@ detail are updated. Witness: binary and continuous controls, and the swap case.
   near a minute): lower 95% bound of the paired ratio at least 5.0, n by plan 2.2 from a 5-pair
   pilot. Control: a one-estimate fit (no band) within the 1.10 nonregression limit. 10k
   nonregression per plan 2.2.
+- **Warnings.** The PR lists the warnings the band code can raise on a refit and states that they no
+  longer appear; no refutation reads them.
 - **Witnesses.** `RefutationResult` equality with an in-process baseline under the field walk on
   the three-estimand fixture for placebo, noise, subset, negative control and dummy outcome; a
   counting hook proves no band is built on refits; mutation control: a copy that leaves
@@ -196,7 +235,7 @@ studies fit with `simultaneous=False` (`tests/studies/refuter_calibration_point.
 
 ## Deliverables
 
-One cleverly-tmle PR: G5c, G5g, G5e longitudinal, the two information clauses, witnesses, a
+One cleverly-tmle PR: G5c, G5g, the G5e longitudinal shortcut (its refusal split lands with G2), the clustered plasmode members, the two information clauses, witnesses, a
 roadmap X106 (g) line listing the assessed items. Plans: acceptance packet with every item's
 verdict (changed, or assessed below threshold with its pilot numbers and the targets measured),
 evidence, reviews.
