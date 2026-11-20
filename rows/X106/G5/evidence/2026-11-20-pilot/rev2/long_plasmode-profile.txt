@@ -1,0 +1,133 @@
+env 3.13.14 2.5.5 1.18.1 1.9.1 /home/user/cleverly-tmle/src/cleverly/__init__.py
+estimand ate_regimen[never vs always]
+wall 36.74815760899992
+         617211 function calls (612725 primitive calls) in 36.741 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1277 to 80 due to restriction <80>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   36.748   36.748 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:5086(refute)
+        2    0.000    0.000   31.635   15.817 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2700(_validate_generated_eligibility)
+        2    0.000    0.000   31.635   15.817 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2434(_longitudinal_generated_target)
+        2    0.019    0.009   31.634   15.817 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2299(_longitudinal_plasmode_target)
+        8    8.595    1.074   31.160    3.895 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:393(truth)
+       16    0.336    0.021   17.787    1.112 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:538(_policy_density)
+        1    0.000    0.000   15.521   15.521 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:1914(_first_refusal)
+        1    0.000    0.000   15.521   15.521 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:1786(_refuse_generated_eligibility)
+  275/261    0.001    0.000   15.183    0.058 {built-in method builtins.sum}
+        6    0.016    0.003   15.181    2.530 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2343(<genexpr>)
+       26    0.001    0.000   10.193    0.392 /home/user/cleverly-tmle/src/cleverly/longitudinal/regimen.py:1149(resolve_plans)
+       62    0.000    0.000   10.192    0.164 /home/user/cleverly-tmle/src/cleverly/longitudinal/regimen.py:1183(<genexpr>)
+       36    0.004    0.000   10.192    0.283 /home/user/cleverly-tmle/src/cleverly/longitudinal/regimen.py:1189(_resolve_plan)
+       36    9.981    0.277   10.183    0.283 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:3608(encode_assignment)
+       16    0.310    0.019    7.231    0.452 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:560(_histories)
+       26    4.366    0.168    6.974    0.268 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:2515(subset)
+        1    0.001    0.001    5.109    5.109 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:4017(_generated_outcome_test)
+        1    0.002    0.002    5.106    5.106 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:3356(_run_empirical_refits)
+       10    0.000    0.000    4.767    0.477 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:7797(refit)
+       10    0.000    0.000    4.765    0.477 /home/user/cleverly-tmle/src/cleverly/_warnings.py:348(wrapper)
+       10    0.002    0.000    4.764    0.476 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:5742(fit)
+       10    0.000    0.000    3.796    0.380 /home/user/cleverly-tmle/src/cleverly/longitudinal/_fit_cache.py:99(run)
+       10    0.001    0.000    3.795    0.379 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:7224(_fit_draw)
+       10    0.000    0.000    2.230    0.223 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:5525(_fit_mechanism)
+       10    0.003    0.000    2.230    0.223 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:1357(fit_mechanism)
+      234    2.094    0.009    2.095    0.009 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+       80    0.001    0.000    2.007    0.025 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1028(cross_fit_predictions)
+       80    0.002    0.000    2.006    0.025 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1123(cross_fit_companion)
+       78    1.921    0.025    1.921    0.025 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:2572(<genexpr>)
+       18    0.370    0.021    1.893    0.105 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:223(outcome_mean)
+       92    0.002    0.000    1.865    0.020 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/base.py:1381(wrapper)
+       48    0.003    0.000    1.666    0.035 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1332(fit)
+       80    0.000    0.000    1.643    0.021 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1215(fit)
+       80    0.073    0.001    1.627    0.020 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1396(fit_on_rows)
+     6118    1.576    0.000    1.576    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+       80    0.001    0.000    1.547    0.019 /home/user/cleverly-tmle/src/cleverly/learners/_fitting.py:221(fit_learner)
+       48    0.026    0.001    1.413    0.029 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:219(_logistic_regression_path)
+       48    0.002    0.000    1.326    0.028 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_minimize.py:54(minimize)
+       48    0.006    0.000    1.323    0.028 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_lbfgsb_py.py:272(_minimize_lbfgsb)
+      544    0.001    0.000    1.271    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:360(_update_fun)
+      992    0.006    0.000    1.270    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:71(_compute_if_needed)
+      496    0.002    0.000    1.270    0.003 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:541(__call__)
+      496    0.001    0.000    1.266    0.003 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_optimize.py:78(__call__)
+      496    0.141    0.000    1.259    0.003 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_linear_loss.py:291(loss_gradient)
+       10    0.001    0.000    1.233    0.123 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:3511(_run_recursion)
+       20    0.021    0.001    1.232    0.062 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:4867(fit_regimen)
+      496    0.002    0.000    1.185    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/scipy/optimize/_differentiable_functions.py:409(fun_and_grad)
+     2292    0.006    0.000    1.185    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:2342(sum)
+     2622    0.008    0.000    1.180    0.000 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:66(_wrapreduction)
+       20    0.019    0.001    1.100    0.055 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:2516(_categorical_node)
+       20    0.003    0.000    1.080    0.054 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:2004(_retention_factor)
+      496    0.853    0.002    0.853    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/_loss/loss.py:224(loss_gradient)
+       40    0.001    0.000    0.661    0.017 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:3986(_fluctuate_node)
+       36    0.627    0.017    0.627    0.017 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:87(mean)
+       40    0.092    0.002    0.622    0.016 /home/user/cleverly-tmle/src/cleverly/fluctuation/iterative.py:558(solve_fluctuation)
+       26    0.479    0.018    0.589    0.023 /home/user/cleverly-tmle/src/cleverly/data/validate.py:547(check_weights)
+       18    0.002    0.000    0.530    0.029 /home/user/cleverly-tmle/src/cleverly/validation/outcome_processes.py:410(adjustment)
+       18    0.395    0.022    0.528    0.029 /home/user/cleverly-tmle/src/cleverly/validation/outcome_processes.py:22(standardized_sum)
+        2    0.024    0.012    0.428    0.214 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:141(fit)
+       10    0.000    0.000    0.411    0.041 /home/user/cleverly-tmle/src/cleverly/inference/sparse.py:358(influence_report)
+       30    0.372    0.012    0.411    0.014 /home/user/cleverly-tmle/src/cleverly/inference/sparse.py:282(influence_row)
+       40    0.001    0.000    0.388    0.010 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:3833(prepare_node)
+       80    0.001    0.000    0.352    0.004 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1232(predict_all)
+      160    0.001    0.000    0.351    0.002 /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:1225(predict)
+      160    0.003    0.000    0.340    0.002 /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:3469(history_design)
+       40    0.014    0.000    0.339    0.008 /home/user/cleverly-tmle/src/cleverly/longitudinal/sequential.py:3480(_fit_node_regression)
+        8    0.000    0.000    0.337    0.042 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:56(fit)
+       10    0.000    0.000    0.336    0.034 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:4038(replacement)
+       10    0.000    0.000    0.336    0.034 /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2279(draw)
+       10    0.051    0.005    0.336    0.034 /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:296(draw)
+       10    0.002    0.000    0.325    0.033 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:6112(_preflight)
+      160    0.003    0.000    0.308    0.002 /home/user/cleverly-tmle/src/cleverly/learners/_fitting.py:269(predict_mean)
+       10    0.003    0.000    0.302    0.030 /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:4421(_estimates)
+      120    0.001    0.000    0.253    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:1573(predict_proba)
+      120    0.007    0.000    0.246    0.002 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_base.py:429(_predict_proba_lr)
+      324    0.002    0.000    0.242    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_arraysetops_impl.py:145(unique)
+      324    0.014    0.000    0.240    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_arraysetops_impl.py:350(_unique1d)
+      120    0.223    0.002    0.236    0.002 /home/user/cleverly-tmle/src/cleverly/fluctuation/_score.py:123(score_columns)
+      460    0.079    0.000    0.236    0.001 /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_type_check_impl.py:368(nan_to_num)
+       30    0.001    0.000    0.219    0.007 /home/user/cleverly-tmle/src/cleverly/inference/influence.py:2729(make_estimate)
+
+
+   Ordered by: cumulative time
+   List reduced from 1277 to 5 due to restriction <'\\((draw|replacement|_run_empirical_refits|_generated_adjustment)\\)'>
+
+Function                                                                                called...
+                                                                                            ncalls  tottime  cumtime
+/home/user/cleverly-tmle/src/cleverly/validation/refute.py:3356(_run_empirical_refits)  ->      20    0.000    0.000  /home/user/cleverly-tmle/src/cleverly/inference/influence.py:1925(plugin_std_error)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:2104(__getitem__)
+                                                                                                10    0.000    4.767  /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:7797(refit)
+                                                                                                10    0.000    0.336  /home/user/cleverly-tmle/src/cleverly/validation/refute.py:4038(replacement)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/src/cleverly/validation/refute.py:5053(_intermediate_option)
+                                                                                                10    0.000    0.000  {method 'append' of 'list' objects}
+/home/user/cleverly-tmle/src/cleverly/validation/refute.py:4038(replacement)            ->      10    0.000    0.336  /home/user/cleverly-tmle/src/cleverly/validation/refute.py:2279(draw)
+/home/user/cleverly-tmle/src/cleverly/validation/refute.py:2279(draw)                   ->      10    0.051    0.336  /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:296(draw)
+/home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:296(draw)    ->      10    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:496(inner)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3320(_prod_dispatcher)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:3325(prod)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/multiarray.py:197(concatenate)
+                                                                                                40    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/multiarray.py:406(where)
+                                                                                                20    0.001    0.001  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/_core/numeric.py:170(ones)
+                                                                                                50    0.000    0.000  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:603(_column_stack_dispatcher)
+                                                                                                50    0.037    0.037  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:607(column_stack)
+                                                                                                20    0.000    0.000  /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:2119(n)
+                                                                                                10    0.000    0.000  /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:2418(is_survival)
+                                                                                                10    0.058    0.097  /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:2515(subset)
+                                                                                                20    0.014    0.014  /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:65(probability)
+                                                                                                10    0.007    0.030  /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:223(outcome_mean)
+                                                                                                20    0.033    0.053  /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:365(_draw_block)
+                                                                                                20    0.000    0.015  /home/user/cleverly-tmle/src/cleverly/validation/_longitudinal_plasmode.py:387(_propensity)
+                                                                                                10    0.014    0.014  /home/user/cleverly-tmle/src/cleverly/validation/outcome_processes.py:212(draw)
+                                                                                                20    0.000    0.001  /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/dataclasses.py:1628(replace)
+                                                                                                10    0.000    0.000  /root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/lib/python3.13/threading.py:122(RLock)
+                                                                                                10    0.000    0.000  <frozen abc>:117(__instancecheck__)
+                                                                                                10    0.000    0.000  {built-in method builtins.len}
+                                                                                                20    0.000    0.000  {built-in method numpy.asarray}
+                                                                                                30    0.005    0.005  {built-in method numpy.zeros}
+                                                                                                10    0.015    0.015  {method 'accumulate' of 'numpy.ufunc' objects}
+                                                                                                20    0.000    0.000  {method 'append' of 'list' objects}
+                                                                                                20    0.001    0.001  {method 'astype' of 'numpy.ndarray' objects}
+/home/user/cleverly-tmle/src/cleverly/validation/outcome_processes.py:212(draw)         ->      10    0.000    0.000  {built-in method numpy.asarray}
+
+
+
