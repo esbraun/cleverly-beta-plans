@@ -1,0 +1,11 @@
+plain {'dprob': '4.0e-14', 'dcoef': '5.7e-14', 'flips': 0, 'kkt': '9.8e-15', 'status': 0}
+weighted {'dprob': '4.0e-14', 'dcoef': '5.7e-14', 'flips': 0, 'kkt': '1.0e-14', 'status': 0}
+three {'dprob': '5.6e-14', 'dcoef': '8.4e-14', 'flips': 0, 'kkt': '9.8e-15', 'status': 0}
+collinear {'dprob': '4.7e-14', 'dcoef': '8.0e-13', 'flips': 0, 'kkt': '9.9e-15', 'status': 0}
+quasi {'dprob': '2.1e-13', 'dcoef': '2.3e-12', 'flips': 0, 'kkt': '9.9e-15', 'status': 0}
+rare {'dprob': '8.0e-14', 'dcoef': '2.0e-13', 'flips': 0, 'kkt': '9.5e-15', 'status': 0}
+constant {'dprob': '4.1e-14', 'dcoef': '6.4e-14', 'flips': 0, 'kkt': '9.9e-15', 'status': 0}
+zeros {'dprob': '4.0e-14', 'dcoef': '5.8e-14', 'flips': 0, 'kkt': '9.9e-15', 'status': 0}
+pgtn {'dprob': '1.1e-13', 'dcoef': '6.1e-13', 'flips': 0, 'kkt': '1.0e-14', 'status': 0}
+
+[exited with code 0]

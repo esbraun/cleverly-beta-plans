@@ -1,0 +1,28 @@
+harness refusals: ok (reference-only and candidate-only recorded; the caller sees the candidate)
+{
+ "callers": {
+  "_l1_logistic.py:cv_penalty": {
+   "calls": 10,
+   "flipped": 10
+  },
+  "_l1_logistic.py:fit": {
+   "calls": 24,
+   "flipped": 24
+  },
+  "ctmle.py:_derivative_nuisances": {
+   "calls": 2,
+   "flipped": 2
+  },
+  "ctmle.py:_lasso_propensities": {
+   "calls": 14,
+   "flipped": 14
+  }
+ },
+ "errors": {
+  "('canonical-ctmle-sequences', 0, 800)": null,
+  "('canonical-ctmle-sequences', 1, 0)": null,
+  "('ctmle-derivative', 0, 0)": null,
+  "('ctmle-derivative', 1, 0)": null
+ }
+}
+harness mutation: ok

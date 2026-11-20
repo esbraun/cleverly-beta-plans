@@ -1,0 +1,18 @@
+{"layer": "outer fold 0, penalty cross-validation fold 0", "n": 53332, "penalties": 101, "ends_at_zero": true, "old_s": 1.905, "new_s": 0.581, "r": 3.28}
+{"layer": "outer fold 0, penalty cross-validation fold 1", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.994, "new_s": 0.613, "r": 3.25}
+{"layer": "outer fold 0, penalty cross-validation fold 2", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.908, "new_s": 0.624, "r": 3.06}
+{"layer": "outer fold 0, penalty cross-validation fold 3", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.865, "new_s": 0.595, "r": 3.13}
+{"layer": "outer fold 0, penalty cross-validation fold 4", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.887, "new_s": 0.635, "r": 2.97}
+{"layer": "outer fold 0", "n": 66666, "penalties": 2, "ends_at_zero": false, "old_s": 0.065, "new_s": 0.026, "r": 2.46}
+{"layer": "outer fold 1, penalty cross-validation fold 0", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.736, "new_s": 0.625, "r": 2.78}
+{"layer": "outer fold 1, penalty cross-validation fold 1", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.848, "new_s": 0.615, "r": 3.01}
+{"layer": "outer fold 1, penalty cross-validation fold 2", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.847, "new_s": 0.583, "r": 3.17}
+{"layer": "outer fold 1, penalty cross-validation fold 3", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.856, "new_s": 0.588, "r": 3.16}
+{"layer": "outer fold 1, penalty cross-validation fold 4", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.878, "new_s": 0.557, "r": 3.37}
+{"layer": "outer fold 1", "n": 66667, "penalties": 2, "ends_at_zero": false, "old_s": 0.057, "new_s": 0.025, "r": 2.31}
+{"layer": "outer fold 2, penalty cross-validation fold 0", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.593, "new_s": 0.492, "r": 3.24}
+{"layer": "outer fold 2, penalty cross-validation fold 1", "n": 53333, "penalties": 101, "ends_at_zero": true, "old_s": 1.748, "new_s": 0.606, "r": 2.88}
+{"layer": "outer fold 2, penalty cross-validation fold 2", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.782, "new_s": 0.525, "r": 3.39}
+{"layer": "outer fold 2, penalty cross-validation fold 3", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.989, "new_s": 0.649, "r": 3.07}
+{"layer": "outer fold 2, penalty cross-validation fold 4", "n": 53334, "penalties": 101, "ends_at_zero": true, "old_s": 1.859, "new_s": 0.639, "r": 2.91}
+{"layer": "outer fold 2", "n": 66667, "penalties": 2, "ends_at_zero": false, "old_s": 0.063, "new_s": 0.027, "r": 2.34}
