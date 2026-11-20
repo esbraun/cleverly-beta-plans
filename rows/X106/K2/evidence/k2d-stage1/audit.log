@@ -1,0 +1,355 @@
+bringing up nodes...
+bringing up nodes...
+
+...................................s.................................... [  1%]
+........................................................................ [  3%]
+..........................ss............................................ [  4%]
+.s...................................................................... [  6%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+..............................................                           [100%]
+=============================== warnings summary ===============================
+tests/unit/test_ctmle_derivative_strategy.py::test_both_mechanisms_are_bounded_before_the_ratio
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 19.0% of units have an estimated treatment probability outside the truncation bounds [0.05, 0.95] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_evalue_part_g.py::TestATimeToEventRiskRatio::test_the_ratio_is_the_fit_s_own
+tests/unit/test_evalue_part_g.py::TestATimeToEventRiskRatio::test_a_malformed_request_names_the_accepted_form[risk_regimen[a1 @ t=2]-reads the risk ratio of two reported risks]
+tests/unit/test_evalue_part_g.py::TestATimeToEventRiskRatio::test_a_malformed_request_names_the_accepted_form[estimand1-reads the risk ratio of two reported risks]
+  /home/user/cleverly-tmle/tests/unit/test_evalue_part_g.py:644: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 42, relative SD 0.150, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    CausalStudy(frame, design=design)
+
+tests/unit/test_fold_policy_rules.py::TestTheLongitudinalSplitReadsNoTreatment::test_the_folds_do_not_move_when_the_first_node_arms_do
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:792: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 21, relative SD 0.215, Edgeworth coverage loss 0.007); ey_regimen[never] (Kish 16, relative SD 0.243, Edgeworth coverage loss 0.000); ate_regimen[never vs always] (Kish 26, relative SD 0.189, Edgeworth coverage loss 0.000). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = sequential().fit(frame, **LONGITUDINAL_COLUMNS)
+
+tests/unit/test_fold_policy_rules.py::TestTheLongitudinalSplitReadsNoTreatment::test_the_folds_do_not_move_when_the_first_node_arms_do
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:792: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 55, relative SD 0.125, Edgeworth coverage loss 0.001); ey_regimen[never] (Kish 9, relative SD 0.327, Edgeworth coverage loss -0.000); ate_regimen[never vs always] (Kish 13, relative SD 0.270, Edgeworth coverage loss 0.000). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = sequential().fit(frame, **LONGITUDINAL_COLUMNS)
+
+tests/unit/test_fold_policy_rules.py::TestTheLongitudinalSplitReadsNoTreatment::test_a_split_stratified_on_the_first_node_moves
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:792: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 22, relative SD 0.205, Edgeworth coverage loss 0.006); ey_regimen[never] (Kish 4, relative SD 0.524, Edgeworth coverage loss 0.029); ate_regimen[never vs always] (Kish 5, relative SD 0.448, Edgeworth coverage loss 0.019). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = sequential().fit(frame, **LONGITUDINAL_COLUMNS)
+
+tests/unit/test_fold_policy_rules.py::TestTheLongitudinalSplitReadsNoTreatment::test_a_split_stratified_on_the_first_node_moves
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:792: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 44, relative SD 0.141, Edgeworth coverage loss 0.001); ey_regimen[never] (Kish 6, relative SD 0.423, Edgeworth coverage loss 0.012); ate_regimen[never vs always] (Kish 8, relative SD 0.342, Edgeworth coverage loss 0.007). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    result = sequential().fit(frame, **LONGITUDINAL_COLUMNS)
+
+tests/unit/test_fold_policy_rules.py::TestTheCommittedFirstNodeStratifiedSeam::test_the_seam_draws_a_split_the_first_node_moves_and_the_shipped_one_does_not
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:850: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 22, relative SD 0.205, Edgeworth coverage loss 0.006); ey_regimen[never] (Kish 4, relative SD 0.524, Edgeworth coverage loss 0.029); ate_regimen[never vs always] (Kish 5, relative SD 0.448, Edgeworth coverage loss 0.019). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return np.asarray(estimator.fit(frame, **LONGITUDINAL_COLUMNS).folds.assignment)
+
+tests/unit/test_fold_policy_rules.py::TestTheCommittedFirstNodeStratifiedSeam::test_the_seam_draws_a_split_the_first_node_moves_and_the_shipped_one_does_not
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:850: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 49, relative SD 0.134, Edgeworth coverage loss 0.001); ey_regimen[never] (Kish 18, relative SD 0.232, Edgeworth coverage loss 0.001); ate_regimen[never vs always] (Kish 32, relative SD 0.170, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return np.asarray(estimator.fit(frame, **LONGITUDINAL_COLUMNS).folds.assignment)
+
+tests/unit/test_fold_policy_rules.py::TestTheCommittedFirstNodeStratifiedSeam::test_the_seam_draws_a_split_the_first_node_moves_and_the_shipped_one_does_not
+tests/unit/test_fold_policy_rules.py::TestTheCommittedFirstNodeStratifiedSeam::test_the_seam_draws_a_split_the_first_node_moves_and_the_shipped_one_does_not
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:850: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 21, relative SD 0.215, Edgeworth coverage loss 0.007); ey_regimen[never] (Kish 16, relative SD 0.243, Edgeworth coverage loss 0.000); ate_regimen[never vs always] (Kish 26, relative SD 0.189, Edgeworth coverage loss 0.000). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return np.asarray(estimator.fit(frame, **LONGITUDINAL_COLUMNS).folds.assignment)
+
+tests/unit/test_fold_policy_rules.py::TestTheCommittedFirstNodeStratifiedSeam::test_the_seam_draws_a_split_the_first_node_moves_and_the_shipped_one_does_not
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:850: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 44, relative SD 0.142, Edgeworth coverage loss 0.001); ey_regimen[never] (Kish 19, relative SD 0.224, Edgeworth coverage loss 0.002); ate_regimen[never vs always] (Kish 32, relative SD 0.170, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return np.asarray(estimator.fit(frame, **LONGITUDINAL_COLUMNS).folds.assignment)
+
+tests/unit/test_fold_policy_rules.py::TestTheLongitudinalRefusals::test_the_same_outcome_fits_in_sample
+  /home/user/cleverly-tmle/tests/unit/test_fold_policy_rules.py:893: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 30, relative SD 0.177, Edgeworth coverage loss 0.001); ey_regimen[never] (Kish 17, relative SD 0.241, Edgeworth coverage loss 0.001); ate_regimen[never vs always] (Kish 36, relative SD 0.158, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    result = sequential(n_folds=1, outcome_learner=LinearRegression()).fit(
+
+tests/unit/test_fold_policy_rules.py::TestAPlainTMLETakesTheRule::test_a_complement_without_an_event_fits_and_names_its_fold[stacked]
+tests/unit/test_fold_policy_rules.py::TestAPlainTMLETakesTheRule::test_one_event_in_the_sample_fits
+tests/unit/test_fold_policy_rules.py::TestAPlainTMLETakesTheRule::test_a_complement_without_an_event_fits_and_names_its_fold[fold-evaluated]
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[per_arm+constant_arm]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/estimators/targeting.py:640: ConvergenceWarning: targeting step did not drive the relative score below 1e-10 after 20 iteration(s) (relative score = 0.0005): epsilon ran away, the signature of separation: the logistic MLE within the submodel is at infinity, so no finite fluctuation solves the score equation. Inspect res.fluctuations[group].failure and res.diagnostics.support().
+    return solve_fluctuation(
+
+tests/unit/test_fold_policy_rules.py::TestTheBootstrapDropsWhatThePreflightRefuses::test_some_replicates_are_dropped_and_none_of_them_fitted_a_learner
+tests/unit/test_fold_policy_rules.py::TestTheBootstrapDropsWhatThePreflightRefuses::test_some_replicates_are_dropped_and_none_of_them_fitted_a_learner
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 92.5% of units have an estimated treatment probability outside the truncation bounds [0.09534, 0.9047] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_fold_policy_rules.py::test_a_live_fit_on_an_undeclared_scale_is_refused
+tests/unit/test_fold_policy_rules.py::test_a_reconfigured_refit_names_the_requested_strata[treatment+outcome]
+tests/unit/test_fold_policy_rules.py::test_a_reconfigured_refit_names_the_requested_strata[treatment]
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[shift]
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[reconfigured_unbounded_scale]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:2503: PositivityWarning: policy '+0.5' has cap=5, which lies above the largest dose observed (4.91), and 0.3% of rows are assigned a dose above it. The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    policy_set = PolicySet.evaluate(
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_cv_penalty
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2071: FutureWarning: The default value for l1_ratios will change from None to (0.0,) in version 1.10. From version 1.10 onwards, only array-like with values in [0, 1] will be allowed, None will be forbidden. To avoid this warning, explicitly set a value, e.g. l1_ratios=(0,).
+    warnings.warn(
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_cv_penalty
+  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2116: FutureWarning: The default value of the parameter 'scoring' will change from None, i.e. accuracy, to 'neg_log_loss' in version 1.11. To silence this warning, explicitly set the scoring parameter: scoring='neg_log_loss' for the new, scoring='accuracy' or scoring=None for the old default.
+    warnings.warn(
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_cv_penalty
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2129: FutureWarning: The fitted attributes of LogisticRegressionCV will be simplified in scikit-learn 1.10 to remove redundancy. Set`use_legacy_attributes=False` to enable the new behavior now, or set it to `True` to silence this warning during the transition period while keeping the deprecated behavior for the time being. The default value of use_legacy_attributes will change from True to False in scikit-learn 1.10. See the docstring of LogisticRegressionCV for more details.
+    warnings.warn(
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_other_learner
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 19.7% of units have an estimated treatment probability outside the truncation bounds [0.02289, 0.9771] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryFoldClauseCarriesNoRoadmapItem::test_singular
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 100.0% of units have an estimated treatment probability outside the truncation bounds [0.01, 0.99] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+  /home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/sklearn/linear_model/_logistic.py:2102: FutureWarning: 'penalty' was deprecated in version 1.8 and will be removed in 1.10. To avoid this warning, leave 'penalty' set to its default value and use 'l1_ratios' and 'Cs' instead. Use l1_ratios=(0,) instead of penalty='l2', l1_ratios=(1,) instead of penalty='l1', l1_ratios set to floats between 0 and 1 instead of penalty='elasticnet', and Cs=(np.inf,) instead of penalty=None.
+    warnings.warn(
+
+tests/unit/test_omitted_variable_plugin_refusals.py::TestEveryLearnerClauseCitesF26::test_the_default_learner_is_a_super_learner
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 6.7% of units have an estimated treatment probability outside the truncation bounds [0.1577, 0.8423] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[multi_arm]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 8.2% of units have an estimated treatment probability outside the truncation bounds [0.03191, 0.9681] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[tmle_known_sample_weights]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/data/causal_data.py:623: WeightingWarning: w are whole numbers averaging 2.58, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(2.58) = 1.61. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+    built = cls._build(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[shift+missing]
+  /home/user/cleverly-tmle/src/cleverly/estimators/_nuisance.py:2503: PositivityWarning: policy '+0.5' has cap=None, and 0.2% of rows are assigned a dose above the largest one observed (4.07). The outcome regression is extrapolating there. Identification requires the policy to preserve conditional treatment support; a cap alone does not establish this.
+    policy_set = PolicySet.evaluate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+tests/unit/test_summary_and_message_accuracy.py::TestTheReferenceLineBelongsToAContrast::test_a_regime_mean_summary_prints_no_reference
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1396: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 23, relative SD 0.203, Edgeworth coverage loss 0.006); ey_regimen[never] (Kish 24, relative SD 0.200, Edgeworth coverage loss 0.001); ate_regimen[never vs always] (Kish 39, relative SD 0.152, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return study.identify(RegimeMean({"always": 1, "never": 0})).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_known_sample_weights]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:805: WeightingWarning: w are whole numbers averaging 4.75, which looks like counts of identical units. They are being read as probability weights, which estimates the right parameter but with a standard error too large by roughly sqrt(4.75) = 2.18. If they are counts, expand the rows instead; if they are sampling weights, ignore this. See cleverly.data.weighting.
+    built = cls._build(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard]
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard_one_step]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1442: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 42, relative SD 0.150, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"a1": 1, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_boundary_node_iterated]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/_warnings.py:351: DataWarning: 2 reported parameter(s) read a node regression that held one value, 0 or 1, on its fitted rows: risk_regimen[a1 @ t=2], ate_regimen[a1 vs a0 @ t=2] (boundary_node_parameters(result) lists them). Their variance adds the node's variance at the exact one-sided binomial bound of its hazard over the node's independent units, so their intervals are wider and can be conservative. Flagged nodes: risk_regimen[a1 @ t=2] node 2 (held 0): 60 units, hazard bound 0.0596. The simultaneous band leaves these parameters out
+    result = func(*args, **kwargs)
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_boundary_node]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/_warnings.py:351: DataWarning: 6 reported parameter(s) read a node regression that held one value, 0 or 1, on its fitted rows: risk_regimen[a1 @ t=2], risk_regimen[a1 @ t=3], risk_regimen[a1 @ t=4], ate_regimen[a1 vs a0 @ t=2], ate_regimen[a1 vs a0 @ t=3], ate_regimen[a1 vs a0 @ t=4] (boundary_node_parameters(result) lists them). Their variance adds the node's variance at the exact one-sided binomial bound of its hazard over the node's independent units, so their intervals are wider and can be conservative. Flagged nodes: risk_regimen[a1 @ t=2] node 2 (held 0): 233 units, hazard bound 0.0157; risk_regimen[a1 @ t=3] node 2 (held 0): 233 units, hazard bound 0.0157; risk_regimen[a1 @ t=4] node 2 (held 0): 233 units, hazard bound 0.0157. The simultaneous band leaves these parameters out
+    result = func(*args, **kwargs)
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_boundary_node]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1505: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 42, relative SD 0.150, Edgeworth coverage loss 0.005); risk_regimen[a1 @ t=2] (Kish 42, relative SD 0.150, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"a1": 1, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard_time_varying]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1612: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 42, relative SD 0.150, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"a1": 1, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard_mtp]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1587: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[up @ t=1] (Kish 49, relative SD 0.138, Edgeworth coverage loss 0.004); risk_regimen[a0 @ t=1] (Kish 50, relative SD 0.136, Edgeworth coverage loss 0.004). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"up": up, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard_time_varying_multinode]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1683: SparseInfluenceWarning: 4 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 50, relative SD 0.135, Edgeworth coverage loss 0.004); risk_regimen[a1 @ t=2] (Kish 54, relative SD 0.129, Edgeworth coverage loss 0.002); risk_regimen[a0 @ t=2] (Kish 57, relative SD 0.126, Edgeworth coverage loss 0.001); ate_regimen[policy vs a0 @ t=2] (Kish 48, relative SD 0.138, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens=regimens, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_hazard_multinode]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1640: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 50, relative SD 0.135, Edgeworth coverage loss 0.004); risk_regimen[a0 @ t=2] (Kish 21, relative SD 0.215, Edgeworth coverage loss 0.000); ate_regimen[a1 vs a0 @ t=2] (Kish 43, relative SD 0.148, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"a1": 1, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_isotonic]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1442: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 41, relative SD 0.150, Edgeworth coverage loss 0.005). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return study.identify(RegimeContrast(regimens={"a1": 1, "a0": 0}, reference="a0")).estimate(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ltmle_mtp_censored]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/studies/canonical_mtp_pricing_censored.py:278: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 32, relative SD 0.172, Edgeworth coverage loss 0.003); ate_regimen[price_up vs natural_prices] (Kish 22, relative SD 0.209, Edgeworth coverage loss 0.003). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return model.fit(frame, outcome="Y", **law.roles(TAU))
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[sdr_mtp_censored]
+  /home/user/cleverly-tmle/tests/studies/canonical_mtp_pricing_censored.py:278: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[price_up] (Kish 31, relative SD 0.176, Edgeworth coverage loss 0.003); ate_regimen[price_up vs natural_prices] (Kish 21, relative SD 0.214, Edgeworth coverage loss 0.003). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return model.fit(frame, outcome="Y", **law.roles(TAU))
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ctmle_derivative]
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[ctmle_lasso]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 7.2% of units have an estimated treatment probability outside the truncation bounds [0.05727, 0.9427] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[survival_drtmle]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:184: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[a1 @ t=1] (Kish 41, relative SD 0.150, Edgeworth coverage loss 0.003); risk_regimen[a0 @ t=1] (Kish 40, relative SD 0.153, Edgeworth coverage loss 0.004); risk_regimen[a0 @ t=3] (Kish 44, relative SD 0.146, Edgeworth coverage loss 0.002). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return effect.estimate(method=method, cross_fit=False, random_state=0, **settings)
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[vector_policy]
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:5406: PositivityWarning: policy 'dose up' assigns 2.2% of rows a 'D' dose above the largest one observed in the categorical cell the policy sends them to. The outcome regression is extrapolating there. Identification requires the doses a policy assigns in a cell to lie inside the conditional support of the dose in that cell.
+    estimates = fit_nuisances(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[sdr]
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1896: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 27, relative SD 0.188, Edgeworth coverage loss 0.003); ey_regimen[never] (Kish 14, relative SD 0.266, Edgeworth coverage loss 0.001); ate_regimen[always vs never] (Kish 24, relative SD 0.198, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
+    return SDR({"always": 1, "never": 0}, reference="never", **settings).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[stochastic_categorical]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:2012: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[low] (Kish 36, relative SD 0.158, Edgeworth coverage loss 0.001); ate_regimen[tilted vs low] (Kish 49, relative SD 0.134, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE(regimens, reference="low", **settings).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[repeated]
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1958: SparseInfluenceWarning: 8 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always @ t=1] (Kish 44, relative SD 0.142, Edgeworth coverage loss 0.005); ey_regimen[always @ t=2] (Kish 10, relative SD 0.319, Edgeworth coverage loss 0.021); ey_regimen[always @ t=3] (Kish 5, relative SD 0.458, Edgeworth coverage loss 0.034); ey_regimen[never @ t=1] (Kish 44, relative SD 0.143, Edgeworth coverage loss 0.004); ey_regimen[never @ t=2] (Kish 47, relative SD 0.137, Edgeworth coverage loss 0.002); and 3 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE({"always": 1, "never": 0}, reference="never", **_longitudinal_settings()).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[mixed_mtp]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:2076: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[dose up] (Kish 25, relative SD 0.192, Edgeworth coverage loss 0.001); ate_regimen[dose up vs natural] (Kish 14, relative SD 0.266, Edgeworth coverage loss 0.004). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE(regimens, reference="natural", **settings).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[competing]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:1944: SparseInfluenceWarning: 12 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[always, relapse @ t=1] (Kish 15, relative SD 0.255, Edgeworth coverage loss 0.015); cif_regimen[always, relapse @ t=2] (Kish 14, relative SD 0.259, Edgeworth coverage loss 0.010); cif_regimen[always, death @ t=1] (Kish 5, relative SD 0.427, Edgeworth coverage loss 0.039); cif_regimen[always, death @ t=2] (Kish 8, relative SD 0.348, Edgeworth coverage loss 0.026); cif_regimen[never, relapse @ t=1] (Kish 19, relative SD 0.223, Edgeworth coverage loss 0.010); and 7 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE({"always": 1, "never": 0}, reference="never", **_longitudinal_settings()).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[categorical_mtp]
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:2037: SparseInfluenceWarning: 2 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[minus one] (Kish 43, relative SD 0.144, Edgeworth coverage loss 0.001); ate_regimen[minus one vs natural] (Kish 19, relative SD 0.226, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. For a modified treatment policy, variance='policy_weighted' (with simultaneous=False) adds a standard error that reads the density ratio at each row's policy dose and reports the larger of the two. It is validated only on the configurations its support label names, with an exact or known ratio or, for a learned ratio, a correct outcome model. On the five-node price rows of its study it covers 0.980 to 0.985, where the default interval covers 0.918 to 0.937 and the BCa interval 0.908 to 0.923. See result.diagnostics.influence().
+    return LTMLE(regimens, reference="natural", **settings).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[eliminated]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:2098: SparseInfluenceWarning: 6 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[always @ t=1] (Kish 15, relative SD 0.256, Edgeworth coverage loss 0.015); risk_regimen[always @ t=2] (Kish 13, relative SD 0.272, Edgeworth coverage loss 0.011); risk_regimen[never @ t=1] (Kish 20, relative SD 0.217, Edgeworth coverage loss 0.010); risk_regimen[never @ t=2] (Kish 7, relative SD 0.373, Edgeworth coverage loss 0.016); ate_regimen[always vs never @ t=1] (Kish 34, relative SD 0.163, Edgeworth coverage loss 0.001); and 1 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE({"always": 1, "never": 0}, reference="never", **_longitudinal_settings()).fit(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[separable]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/longitudinal/estimator.py:3906: ConvergenceWarning: one-step separable targeting stopped after 60 step(s) with a relative score of 7.44e-05 > 1e-10. A hazard the targets move can solve its score only at zero or one, as when one fold's cell holds no event of a cause; the bound set by alpha stops it
+    targeted = target_separable(
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[separable]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/src/cleverly/_warnings.py:351: DataWarning: 8 reported parameter(s) take the 'constant_node_plugin' status: cif_regimen[a1, death @ t=3], cif_regimen[a1, relapse @ t=3], cif_regimen[sep, death @ t=3], cif_regimen[sep, relapse @ t=3], ate_regimen[a1 vs a0, death @ t=3], ate_regimen[a1 vs a0, relapse @ t=3], ate_regimen[sep vs a0, death @ t=3], ate_regimen[sep vs a0, relapse @ t=3] (constant_node_parameters(result) lists them). A longitudinal parameter reports no confidence interval, no p-value and no standard error when a node regression of its recursion read a constant target, such as a grid node at which no follower of the regimen had the event, and the fit is outside the reach of the boundary-node supplement. That regression is its maximum-likelihood value, 0 or 1, so the point estimate stands, and the node's term of the influence curve is identically zero. On an LTMLE iterated-mean or hazard fit whose estimate lies inside its bounds, the interval adds the node's variance at the exact one-sided binomial bound of its hazard (X54 part (i)). The fits outside that reach keep this status, because no construction here bounds their node variance: SDR reads a doubly robust transform of every later node; IPSI adds a mechanism term at each tilt node; IPW and g-formula baselines fit no targeted node regression; a fit with repeated fold draws takes a median over draws whose constant nodes differ; variance='policy_weighted' reports a maximum of two variances that no rule here combines with a node bound; the drift-corrected and separable-effects survival fits, a fold-average plan and an isotonic projection change the node's term of the curve; a collaborative survival fit and a learned rule choose the node's coefficient along the fit, which no bound here covers; a hazard fit with covariates measured after baseline adds the residual of a regression of the future at each node; and a continuous outcome's node has no binomial bound. The fit's warning names which. A contrast or a restricted mean that reads such a parameter takes this status too, and the simultaneous band leaves it out. The plug-in standard error remains as a diagnostic under plugin_std_error and plugin_interval. F31 in docs/roadmap.md holds these kinds and the rare-event regime in which the node hazard shrinks with n. This fit is a separable-effects fit: its curve weights each cause's residual by a different clever covariate. Report horizons at which the followers of every regimen hold both outcome values, or declare a coarser grid, for intervals there
+    result = func(*args, **kwargs)
+
+tests/unit/test_planned_fits_refit.py::test_refit_plan_counts_the_fits_of_one_refit[separable]
+tests/unit/test_planned_fits_refit.py::test_every_engine_defines_a_preview_beside_its_fit
+  /home/user/cleverly-tmle/tests/unit/_capability_sweep_support.py:2118: SparseInfluenceWarning: 20 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[a0, death @ t=1] (Kish 15, relative SD 0.253, Edgeworth coverage loss 0.010); cif_regimen[a0, death @ t=2] (Kish 23, relative SD 0.201, Edgeworth coverage loss 0.003); cif_regimen[a0, death @ t=3] (Kish 25, relative SD 0.191, Edgeworth coverage loss 0.003); cif_regimen[a0, relapse @ t=1] (Kish 32, relative SD 0.168, Edgeworth coverage loss 0.002); cif_regimen[a0, relapse @ t=2] (Kish 30, relative SD 0.174, Edgeworth coverage loss 0.001); and 15 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. No registered study measures a bootstrap interval for this kind of fit, so its bootstrap is a diagnostic only. Read the Wald interval with care, and see result.diagnostics.influence().
+    return LTMLE(regimens, **settings).fit(frame, **law.fit_columns())
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSelectionSplitRefusalOffersAnInSampleFitNothing::test_each_named_remedy_fits_the_refused_frame_as_written
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 9.2% of estimated P(Delta = 1 | A, W) values fall below the nuisance bound 0.01. That probability divides the clever covariate just as g(W) does, so those rows carry outsized leverage and the bound is trading bias for variance. Inspect res.diagnostics.support() and re-run with a different nuisance_bound.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheReferenceLineBelongsToAContrast::test_a_regime_contrast_summary_keeps_its_reference
+tests/unit/test_summary_and_message_accuracy.py::TestTheProtocolPrintsAtFullDetailOnly::test_the_short_default_prints_no_protocol_line[longitudinal]
+  /home/user/cleverly-tmle/tests/unit/test_summary_and_message_accuracy.py:655: SparseInfluenceWarning: 3 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: ey_regimen[always] (Kish 23, relative SD 0.203, Edgeworth coverage loss 0.006); ey_regimen[never] (Kish 24, relative SD 0.200, Edgeworth coverage loss 0.001); ate_regimen[always vs never] (Kish 39, relative SD 0.152, Edgeworth coverage loss 0.001). The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return effect.estimate(
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheIdentificationSummaryPrintsEachNodesHistory::test_each_node_lists_the_history_its_mechanism_reads
+  /home/user/cleverly-tmle/src/cleverly/longitudinal/data.py:805: UserWarning: dropped 1 constant or duplicated covariate(s): ['K']
+    built = cls._build(
+
+tests/unit/test_summary_and_message_accuracy.py::TestTheSupportTableStatesEachColumnsBasis::test_a_binding_bound_separates_the_two_bases
+  /home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 31.5% of units have an estimated treatment probability outside the truncation bounds [0.4, 0.6] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+    return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+
+tests/unit/test_summary_and_message_accuracy.py::TestCompetingRisksFollowerLines::test_each_regimen_line_prints_once
+tests/unit/test_summary_and_message_accuracy.py::TestCompetingRisksFollowerLines::test_a_cause_whose_line_differs_is_named
+  /home/user/cleverly-tmle/tests/unit/test_stopping_rule_longitudinal.py:168: SparseInfluenceWarning: 12 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: cif_regimen[always, relapse @ t=1] (Kish 16, relative SD 0.245, Edgeworth coverage loss 0.014); cif_regimen[always, relapse @ t=2] (Kish 34, relative SD 0.161, Edgeworth coverage loss 0.005); cif_regimen[always, death @ t=1] (Kish 3, relative SD 0.557, Edgeworth coverage loss 0.071); cif_regimen[always, death @ t=2] (Kish 4, relative SD 0.513, Edgeworth coverage loss 0.052); cif_regimen[never, relapse @ t=1] (Kish 29, relative SD 0.175, Edgeworth coverage loss 0.007); and 7 more. The Wald interval may under-cover. On an unclustered estimate of a continuous outcome the interval already takes a t at the capped degrees of freedom and widens the side a skewed outcome misses on; on any other estimate the reference does not widen for this noise. Refit with n_bootstrap=199, bootstrap_interval='bca' for an interval that reads the skew, and see result.diagnostics.influence(). The BCa interval is experimental until a registered study measures it.
+    return LTMLE(PLANS, n_folds=n_folds, stopping=rule, **learners()).fit(frame, **COMPETING)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/unit/test_ctmle_candidate_sequences.py:524: the order of a declared covariate set does not apply to learners
+SKIPPED [1] tests/unit/test_ctmle_sequence_witness.py:370: the committed manifest predates the rebuild check; rerun regenerate.py
+SKIPPED [1] tests/unit/test_ctmle_sequence_witness.py:386: the committed manifest predates the rebuild check; rerun regenerate.py
+SKIPPED [1] tests/unit/test_ctmle_sequences_design.py:531: lambdas.csv is committed
+4650 passed, 4 skipped, 114 warnings in 124.91s (0:02:04)

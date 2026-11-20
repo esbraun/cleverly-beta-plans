@@ -1,0 +1,4 @@
+{"band_on_fit": true}
+{"case": "g5g_long", "arm": "base", "n": 20000, "refute_s": 1.2406398810003338, "rss_mib": 292.30078125, "values": [["random_common_cause", ["-0x1.74c368c4bfc8ap+0", "-0x1.74c3465ebf5c6p+0", "-0x1.74a62db657101p+0", "-0x1.74a220b5b0873p+0", "-0x1.7475d6352becbp+0"]], ["subset", ["-0x1.6b3e539e30428p+0", "-0x1.7d6d19af7510dp+0", "-0x1.77938a146c7e6p+0", "-0x1.79ecfefcb0059p+0", "-0x1.6ebb84b903703p+0"]]]}
+{"band_on_fit": true}
+{"case": "g5g_long", "arm": "cand", "n": 20000, "refute_s": 1.0433580149997397, "rss_mib": 292.3515625, "values": [["random_common_cause", ["-0x1.74c368c4bfc8ap+0", "-0x1.74c3465ebf5c6p+0", "-0x1.74a62db657101p+0", "-0x1.74a220b5b0873p+0", "-0x1.7475d6352becbp+0"]], ["subset", ["-0x1.6b3e539e30428p+0", "-0x1.7d6d19af7510dp+0", "-0x1.77938a146c7e6p+0", "-0x1.79ecfefcb0059p+0", "-0x1.6ebb84b903703p+0"]]]}

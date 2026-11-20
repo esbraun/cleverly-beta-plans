@@ -460,6 +460,20 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X104 (closed 2026-11-20)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 71 | X104 Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | planning (X101 closed 11-20); found by Fix-15 PR 2 (the remaining `UNSWEPT` exemptions now owned here) | cloud thread "Deliver roadmap row X104" | plan rev 1, then Opus review |
+
+- 2026-11-14 09:0x: X104 opened (cloud abqnh4): assessment facades for effect curves, the structural nested mean model, dose response and variable importance, which Fix-15 PR 2's sweep cannot ask; their `UNSWEPT` exemptions now name X104. Fix-15 PR 1 is cleverly-tmle #656 (CI); PR 2 adds 26 sweep kinds and fixes two row/call mismatches (projection E-value with an explicit estimand, learned-regimen truncation and refute rows).
+
+### Fix-19 (closed 2026-11-20)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 76 | Fix-19 Silent undersizing in study calibration: `calibration_replicates` returns R = 400 when the pilot heterogeneity bound tau is large (about 0.1 or more), because the pooled quadrature evaluates the cell pass probability at negative SE ratios, returns NaN, and `nan < family_pass` is False (found by P1) | plan rev 2 (`rows/Fix-19/plan.md`, review `plan-review.md`); implemented (zero pass probability at ratio <= 0, non-finite guards, grid integral for the pooled reading); audit so far finds no study sized by a NaN | cloud thread "Fix silent undersizing in study calibration" | implementation review, then the cleverly-tmle PR |
+
 ### X101 (closed 2026-11-20)
 
 | order | row | status | owner | next step |

@@ -10,6 +10,8 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-20 | X104 | Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | #733 | edf0b3e |
+| 2026-11-20 | Fix-19 | Silent undersizing in study calibration: `calibration_replicates` returns R = 400 when the pilot heterogeneity bound tau is large (about 0.1 or more), because the pooled quadrature evaluates the cell pass probability at negative SE ratios, returns NaN, and `nan < family_pass` is False (found by P1) | #731 | 4f5f3ea |
 | 2026-11-20 | X101 | Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | #671, #700, #727 | f75f1e8 |
 | 2026-11-18 | Fix-3 | Wald intervals in small strata and sparse arms | #633, #637, #712 | 6019021 |
 | 2026-11-18 | Fix-17 | Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | #699 | 6a1aa4f |
