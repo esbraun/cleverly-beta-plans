@@ -2516,6 +2516,31 @@ reused the cached Python phase and 9,702 property checkpoints under the same res
 the resumed segment (00:24:34 to 00:42:33 on 2026-11-20, 1,078.6 s). The first segment's start and
 wall time come from the runner's report.
 
+For `shift-policies` (K1, `09fe39c5`; reading in `probes/regen-shift-policies/`): properties
+21/21 and performance 10/10 on both sides, no flip; the one verdict change is the paired
+`ate_policy[+0.25 vs natural course]` row, inconclusive -> equivalent (calibration excess bound
+0.064762 -> 0.012462, resolution 0.043925 -> 0.009881), all movement from Fix-9's density (a
+refit at origin/main reproduces main's rows, 58538bfa the regenerated ones, lmtp rows
+untouched). Bookkeeping: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and the
+screen row now `current`; the generator's 12 accuracy, 9 agreement and 23 property lines,
+`paired_tests_passed` 4 -> 5, `max_margin_utilization` 0.2745 -> 0.1918 (bias 0.0564 and coverage
+0.9437 unchanged); the evidence page's intro and the RM18 history moved from Limits to the
+agreement section (eight limits); the validation-grid row "5/5 paired ... pass", "eight declared
+limits; reporting, not gated". Not a band-wave study, so no `REGENERATED` entry (confirmed:
+absent from `band-rerun-plan.json`). No interval audit. 320 core bins are not refined at n = 2,000
+(replicates 0-2), so the page's "320 bins" stays. The regenerated manifest declares the failure bounds
+(`failure_bound`), so the page's summary table gains the four `margin:*failure*` rows (0.01, 8
+allowed per side); `test_method_evidence` refused the page without them.
+For RM18 CD (K2, `55f922bd`): the pin in `test_rm18_comparator_density_diagnostic.py` is
+(0.012462, 0.009881); reading `unresolved` (Cb's D 0.0724 -> 0.0005, D_Cb - D_L covers 0). The
+owner `RM18-comparator-density` retires on the d91a8c51 and fa3f1c82 precedents: its `CLAIMS`
+entry, the support-disposition owner and T21 row, `MEASURED_LIMITS["T21"]` and T21's limit line,
+the roadmap owner row (replaced by a "former owner" paragraph saying the Fix-9 density closes the
+calibration leg), red-cells.md regenerated (214 -> 213 cells, 45 -> 44 studies), the diagnostic
+README and the point-survival-policies docstring tense. `test_red_cell_ledger`'s paired-verdict
+mutations read the red row; they now read `canonical-stratified-msm-identity` `msm[W][V=2]`,
+the other committed paired row red on its calibration leg alone (no failed fits).
+
 ## 6. Docs
 
 Every Fix-9 docs line that cites Díaz et al. (2023) names "arXiv v4 (2006.01366v4)" and its arXiv
