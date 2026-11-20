@@ -1,6 +1,7 @@
 # X106 part G4 comparison plan
 
-Rev 2, 2026-11-20. Rev 2 adopts every finding of [design review 1](design-review.md) (3 major,
+Rev 2.1, 2026-11-20. Rev 2.1 adopts the re-review's findings R1 to R6 (all three components
+READY). Rev 2 adopts every finding of [design review 1](design-review.md) (3 major,
 8 minor, 5 nits; G4a READY, G4b REVISE, G4c REVISE); the finding numbers are cited where each
 change lands. Rev 1 is in git history. Owner (implementation): cloud thread "Profile slow sensitivity and truncation
 paths". Design review and implementation review: Opus medium subagents, each independent of the
@@ -113,11 +114,16 @@ weights). The package declines that assumption by design (`assessment.py:6118-61
 nested splitter or a user callback can read global state"), which is why no assessment memoizes
 refits today. Making the memo exact would need an allow-list of learners known to be pure, and
 the learners a real guarded DR-TMLE uses for its reduced regressions (Super Learner libraries,
-user learners) are the ones that cannot be listed; for the listed linear and logistic learners
-the refits are the cheap part. An unseeded stochastic learner admitted by mistake would also
+user learners) are the ones that cannot be listed. On this plan's own fixture, whose reduced
+learners are `LinearRegression`, an allow-list would save about half the curve (refits are 13.3 of
+26.8 s at 100k), so the saving is real for simple learners and absent for the learners that need it
+most (R2). An unseeded stochastic learner admitted by mistake would also
 change its global random-number consumption and therefore every later draw. Adopting the memo is
 a change to that package decision, not an implementation detail of a diagnostic, so it is put to
-the X106 lead and Eric as a question rather than decided here. The reduced refits already run on
+Eric as a question rather than decided here. Owner: this thread asks it in its result message and
+records it in `rows/X106/G4/acceptance.md` under "Open questions"; trigger: Eric's answer. A yes
+opens a G4d component (allow-list, key, retained-model memory bound, the reviewer's witnesses) under
+this plan's rules; a no closes it (R2). The reduced refits already run on
 the fit's `n_jobs` through `map_parallel`, and the docstring already tells the user to budget the
 curve as refitting work (part I and G2 price it).
 
@@ -230,12 +236,18 @@ work of the continuous outcome runs through `utils.parallel.map_parallel`, which
 payload order and carries the package's warning records back. `map_parallel` does not carry Python
 warnings out of a worker (1): each side therefore runs under `warnings.catch_warnings(record=True)`
 with `simplefilter("always")` in the worker, returns its (message, category, file, line) list with
-its value, and the parent replays them in task order with `warnings.warn_explicit`, passing the
-registry of the module that raised each one, so the caller's filters and the once-per-location
-registry decide visibility as in the serial loop, and a caller filter `"error"` raises in the
-caller. At `n_jobs=1`, and for the binary closed forms, `_draw_sides` runs the serial loop itself,
+its value, and the parent replays them in task order with `warnings.warn_explicit` and no
+registry, so the caller's filters decide visibility and a caller filter `"error"` raises in the
+caller. Warning contract (R1, R6): the serial loop resets Python's once-per-location registry
+between fits (each learner fit changes the filters), so under the `"always"`, `"default"` and
+`"module"` actions it shows every repeat, and so does the replay: the caller's (category, message,
+file, line) list is identical at `n_jobs=1` and `n_jobs > 1` under those actions and under
+`"error"` and `"ignore"`. Under `"once"` the serial loop shows a repeat after each reset and the
+replay shows it once; this difference is declared. If a side raises in a worker, the warnings of
+the sides before it are not replayed (the serial loop would have shown them before the error);
+declared (R4). At `n_jobs=1`, and for the binary closed forms, `_draw_sides` runs the serial loop itself,
 with no recorder wrapper and no parallel marker (4). Each side is a pure function of its arrays, its
-learners (fresh instances per side, seeded per side by `seed_unset`) and `seed`; no side reads
+learners (fresh instances per side, each seeded by `seed_unset` with the draw's seed) and that seed (R3); no side reads
 another's output. The binary sides are closed forms and stay serial. At the default `n_jobs=1`
 the code path is the serial loop it was. What remains expensive: the LP per fit, and with fewer
 cores than sides the speedup is bounded by the core count; with 2 arms and both sides wanted the
@@ -264,7 +276,7 @@ ignoring it in this call):
   about 10 minutes and the pilot plus n pairs would pass 90 minutes for a component whose speedup
   is bounded by the core count at any n; declared before runs (6).
 - Nonregression: 10k at `n_jobs=1`, upper bound at most 1.10 (0.05 s floor).
-- Memory (2): the loky pool is **warmed** before the stage start marker by a no-op `map_parallel`
+- Memory (2): in both arms (R3) the loky pool is **warmed** before the stage start marker by a no-op `map_parallel`
   at `n_jobs=4`, and each worker's RSS is recorded there. The incremental stage RSS is the
   process-tree peak during the stage minus the tree RSS at the start marker (workers included).
   Limit: candidate increment at most the baseline increment plus 4 x 64 MiB (each worker's copy of
@@ -282,8 +294,8 @@ Implemented in `tests/unit/test_marginal_parallel_sides.py`:
   missing outcomes, `estimand="ey1"`, and a closure `quantile_learner` factory (which only
   cloudpickle can send to a worker) (5).
 - The same under `joblib.parallel_config(max_nbytes="1K")`, which forces read-only memory maps (5).
-- Warnings (1): the (category, message, file, line) list the caller sees, and the package's records,
-  are equal at `n_jobs=1` and `2`, for a package warning (`KNeighborsRegressor` ignoring sampling
+- Warnings (1, R1): the (category, message, file, line) list the caller sees, and the package's
+  records, are equal at `n_jobs=1` and `2` under the `"always"`, `"default"` and `"module"` filters, for a package warning (`KNeighborsRegressor` ignoring sampling
   weights, 20 warnings) and a third-party `ConvergenceWarning` from a user tail learner; each case
   asserts the serial list is not empty.
 - Mutation control: with the replay monkeypatched out, the caller's list at `n_jobs=2` differs.
@@ -309,7 +321,10 @@ not adopted). Recorded in the acceptance packet with the profile and the reviewe
 - 15: evidence paths are under `rows/X106/G4/evidence/2026-11-20/`; `environment.json` is written by
   the acceptance harness; the prototype is split into one commit per component before the PR.
 - 16: the inputs are shared over the whole grid of one call, not per gamma; that is the intent, and
-  the memory bound above states its cost.
+  the memory bound above states its cost. The marginal sides of different Gamma values are not
+  pooled into one parallel call: with 2 arms and both sides there are already 4 tasks per Gamma
+  for 4 cores, and pooling would change the order sides' warnings are shown in (R3).
+- R5: `TiltInputs.folds` index arrays are read-only views too.
 
 ## Counts, harness, rollback
 

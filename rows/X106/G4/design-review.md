@@ -323,3 +323,133 @@ which the planned witness cannot detect, and the worker-memory limit fails by co
 REVISE: the curve repeats about 74% of its learner fits on identical inputs, which a parent-side
 memo could skip bitwise for pure learners. The plan has to weigh that and record a decision before
 "assessed, no change" stands.
+
+## Re-review of rev 2
+
+Stage: **plan review, round 2**. Reviewed: `rows/X106/G4/comparison-plan.md` rev 2. Candidate code:
+`/home/user/cleverly-tmle` at `c0650c14` (`git diff origin/main`, and `git diff ac5063e3 c0650c14`
+for the rev 2 changes). New evidence read: `eq2-*-2k.txt`, `warn-bound-warning-*.json`,
+`equiv_tilt.py`. Reviewer: Opus design review, 2026-11-20. As before, small checks only, thread
+variables at 1, scripts in the session scratchpad (`.../scratchpad/g4r/`).
+
+### Verdicts (rev 2)
+
+| component | verdict | gating findings |
+| --- | --- | --- |
+| G4a tilt sweep | READY | none (R5 nit) |
+| G4b marginal sides on `n_jobs` | READY (R1 before acceptance runs) | none |
+| G4c truncation curve, "assessed, no change" | READY as a decision record (R2 before the acceptance packet) | none |
+
+New findings: **blocker 0, major 0, minor 2, nit 4.** Review 1's findings 1 to 16 are resolved or
+answered as recorded below, except where R1 to R6 narrow them.
+
+### What was checked
+
+- **Tests.** `tests/unit/test_tilt_sweep_reuse.py` and `tests/unit/test_marginal_parallel_sides.py`:
+  27 passed in 22 s. The warning witnesses assert a non-empty serial list. The replay mutation
+  control fails without `_replay`. The caller `"error"` filter test raises from a worker's warning.
+  The read-only mutation control raises on the first tilt.
+- **Read-only views (8).** `_frozen` (`_tilt_targeting.py:431-435`) takes a view and clears its
+  write flag, so `data.weights` and the other base arrays stay writable. It covers every stored
+  array and every cached builder output except the `folds` index list (R5). The `eq2` digests are
+  unchanged from rev 1 on the six original fits, so the flag changes no number.
+- **Public equivalence (9, 10).** The nine `eq2-*-2k.txt` lines match across arms, apart from the
+  arm's own path in one fit-time `PositivityWarning` echoed to stderr. The bound-warning fit gives
+  1,619 `DataWarning`s, equal in order, category, message and file across arms
+  (`warn-bound-warning-*.json`). Leaving out line numbers is justified: the same statement moved
+  from line 542 to 631. A stratified `cv_evaluation=True` fit with missing outcomes is refused by
+  the fit itself, so the stratified fold-weight branch cannot reach the tilt. I accept that
+  reasoning in place of the fixture review 1 asked for.
+- **G4b serial path (4).** At `n_jobs=1`, and for the binary sides, `_draw_sides` runs the plain
+  loop (`marginal.py:1101-1105`): no `run_recorded` wrapper and no `note_parallel` mark. Finding 4
+  is resolved.
+- **G4b warnings under filters other than `"always"`.** One process per case, weighted fit,
+  `gamma=(1, 2)`, 20 warnings when every one is shown:
+
+  | caller filter | `n_jobs=1` shown | `n_jobs=2` shown (rev 2 replay) | `n_jobs=2`, replay with `registry=None` |
+  | --- | ---: | ---: | ---: |
+  | `"always"` (the witness) | 20 | 20 | 20 |
+  | `"default"` (Python's normal action) | 20 | **1** | 20 |
+  | `"module"` | 20 | **1** | 20 |
+  | `"once"` | 20 | **1** | 1 |
+
+  The same pattern holds for the third-party `ConvergenceWarning` (location `_fitting.py:265`), and
+  a second call in the same process repeats it (20 against 1).
+- **G4b memory with a warmed pool (2).** Continuous probe fit at n = 5,000. A no-op `map_parallel`
+  at `n_jobs=4` runs before the start marker, then the incremental process-tree peak is measured
+  above the tree RSS at the marker: **9.7 MiB at `n_jobs=1`, 37.5 MiB at `n_jobs=4`**. The
+  increase of 28 MiB includes the workers' first real imports (HiGHS, boosted trees) and sits far
+  below the declared 4 x 64 MiB allowance. The measurement now judges the work, not worker
+  start-up, so finding 2 is resolved.
+
+### R1. Minor (G4b). The replay shows fewer warnings than the serial loop under Python's default filters
+
+Rev 2 says the replay lets "the caller's filters and the once-per-location registry decide
+visibility as in the serial loop". The table above shows otherwise for every action except
+`"always"` and `"ignore"`/`"error"`. In the serial loop, the filter list is changed between fits
+(a `catch_warnings` block inside the per-fit path mutates the filters and so invalidates the
+registries), so every warning is shown again, 20 of 20, even under `"once"`. The replay calls
+`warn_explicit` back to back with the module's real registry, so the location's first warning
+fills the registry and the other 19 are dropped. The set of distinct (category, message,
+location) values is the same. Only the count differs, and it differs under Python's ordinary
+default action. All the unit witnesses use `simplefilter("always")`, so none of them sees this.
+
+Fix, before acceptance runs, either of:
+- Match the serial count. Replaying with `registry=None` matches `"default"` and `"module"`, as
+  the table shows. `"once"` still differs, because its registry is global; declare that
+  difference.
+- Declare the contract: the ordered list is identical under `"always"`, and the distinct set is
+  identical under every other action.
+
+In both cases add a witness under `simplefilter("default")` in a fresh registry that asserts the
+chosen contract, and correct the sentence in the plan.
+
+### R2. Minor (G4c). The decision record is adequate, but one premise is false and the question has no owner
+
+The record now has the measurement, the exactness condition, the package decision it would
+change (`assessment.py:6118-6124`), the risk from an unseeded learner, and an escalation. That is
+enough to let "assessed, no mode-E change in G" stand. Two corrections remain:
+- "For the listed linear and logistic learners the refits are the cheap part" is contradicted by
+  the plan's own profile. On this fixture the reduced learners are `LinearRegression`, and the
+  refits take 13.3 of 26.8 s at 100k (3.4 of 6.2 s at 5k in review 1). Replace it with the true
+  statement: an allow-list of linear and logistic learners would save about half of the curve on
+  the fixture, but would not cover the Super Learner and user learners that a real guarded fit
+  uses, where purity cannot be assumed.
+- "Put to the X106 lead and Eric as a question" needs an owner, a place it is tracked (an X106
+  follow-up line or roadmap entry), and a trigger, as the procedure requires for every exception.
+
+### R3. Nit (plan text)
+
+G4b still says the learners are "seeded per side by `seed_unset`". The seed is the draw's
+(`marginal.py:1035`), shared by every side, which is why the sides agree across modes. The rev 2
+answer to nit 16 discusses the tilt inputs. Nit 16 was about putting the marginal sides of every
+gamma and draw into one `map_parallel`. Reword both. Also state that the pool warm-up runs in
+both arms, so the baseline's tree RSS at the start marker includes the same idle workers.
+
+### R4. Nit (G4b). A failing side drops the earlier sides' warnings
+
+If one side raises in a worker, `map_parallel` re-raises before `_replay` runs. The caller gets
+the exception but none of the warnings that sides earlier in task order raised; the serial loop
+would have shown them first. The records are lost too, since `map_parallel` merges only after
+every task returns. This is rare and does not affect results. Record it as a known difference,
+or catch the exception per task and replay up to it.
+
+### R5. Nit (G4a). The fold index list is not frozen
+
+`TiltInputs.folds` (`_tilt_targeting.py:482-486`) is a list of writable index arrays. Nothing
+writes into them. For consistency with finding 8, pass them through `_frozen` too.
+
+### R6. Nit (G4b). A warning whose source module is not found replays without a registry
+
+`_replay` searches `sys.modules` for the module whose `__file__` equals the warning's filename. A
+warning from a frozen or extension module, or one whose path differs between parent and worker,
+gets `registry=None` and `module=None`. If R1 is resolved by keeping the registry, this mixed
+behaviour should be stated. If R1 is resolved with `registry=None`, the lookup can go.
+
+### Summary (rev 2)
+
+G4a READY. G4b READY: the warning loss and the memory limit of review 1 are fixed. R1 is a smaller
+residual: under Python's default filters the caller sees 1 of 20 repeated warnings where the
+serial loop shows all 20, and it must be matched or declared before acceptance runs. G4c READY as a
+decision record, once R2 corrects the "cheap part" premise and gives the question an owner. New
+findings: 0 blocker, 0 major, 2 minor, 4 nit.
