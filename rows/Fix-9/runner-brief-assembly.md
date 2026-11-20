@@ -123,10 +123,23 @@ scratch.mkdir(parents=True, exist_ok=True)
 print(scratch)
 PY
 export SCRATCH="$(cat "$WORK/scratch.txt")"; echo "$SCRATCH"
-mkdir -p "$SCRATCH/checkpoints"
-for P in P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11; do cp -a "$WORK/parts/fix9-declared/$P/." "$SCRATCH/checkpoints/"; done
-find "$SCRATCH/checkpoints" -name '*.pkl.gz' | wc -l     # must print 20200
+# copy rows/Fix-9/probes/assembly-rekey/rekey.py from the plans repo to "$WORK/rekey.py"
+.venv/bin/python -I -c "import sys; sys.path.insert(0, '.'); sys.argv = ['rekey', '$WORK/parts/fix9-declared', '$SCRATCH']; exec(open('$WORK/rekey.py').read())"
+find "$SCRATCH/checkpoints/cleverly/properties" -name '*.pkl.gz' | wc -l     # must print 20200 on a fresh scratch
 ```
+
+**Correction (2026-11-20).** The first version of this step copied the part trees into
+`$SCRATCH/checkpoints/`, which leaves them at `checkpoints/properties/properties/`. The driver
+reads `checkpoints/cleverly/properties/`, and a checkpoint's file name is a digest of
+`(implementation, label, cell, replicate)`: a part, run outside the driver, names the
+implementation `properties`, and the driver names it `cleverly`. So the copied files were never
+found and the first assembly attempt refitted. `rekey.py` copies each part checkpoint to the name
+the driver looks for. It refuses unless all 20,200 are present, and checks that each one holds
+`(value, None)`. A part runs with no failure collector, where any failure is fatal, so that is
+exactly what the driver would have written. It was checked on P8: 800 of 800 names match the
+part tree, and all 800 files hold `(value, None)`. Step 3's gate is that the run's log prints
+`cleverly/properties: reusing N checkpointed replicates` with N at least 20,200. Stop if it does
+not.
 
 If the snippet's assertion fires, an earlier attempt left checkpoints there: stop and report. Do
 not delete them.
