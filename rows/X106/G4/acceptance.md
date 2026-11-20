@@ -110,6 +110,6 @@ as assessed, no mode-E change in G.
 
 ## Open questions
 
-- For Eric: should refits of learners known to be pure (an allow-list) be memoized by their
-  parameters and input bytes? A yes opens G4d (allow-list, key, a memory bound on retained
-  models, the reviewer's witnesses) with its own comparison plan. Trigger: Eric's answer.
+- Resolved. Eric chose to plan the refit memo as G4d (2026-11-20 15:44Z). Its design review
+  measured 1.147 at 100k against a 1.25 bar, and Eric withdrew it (16:13Z). See
+  [G4d-comparison-plan.md](G4d-comparison-plan.md) and [G4d-design-review.md](G4d-design-review.md).
