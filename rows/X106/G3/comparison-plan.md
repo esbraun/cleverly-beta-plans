@@ -1,6 +1,6 @@
 # X106 part G3 comparison plan: checkpoints and progress for the long refutation tests
 
-Rev 3, 2026-11-20. Rev 3 adopts [design review 2](../G1/design-review-2.md) findings 42, 44, 45 and 46. Rev 2 adopted every finding of the [design review](../G1/design-review.md) on G3 (findings 16 to 24; 3 major, 5 minor, 1 nit) and finding 2's in-process reference. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
+Rev 4, 2026-11-20. Rev 4 adopts [design review 3](../G1/design-review-3.md) findings 62 and 65. Rev 3 adopted [design review 2](../G1/design-review-2.md) findings 42, 44, 45 and 46. Rev 2 adopted every finding of the [design review](../G1/design-review.md) on G3 (findings 16 to 24; 3 major, 5 minor, 1 nit) and finding 2's in-process reference. Plan: `rows/X106/plan.md` rev 3, section 3.7 G3. Procedure:
 `external-review/scaling-assessment-2026-11-14/review-procedure.md`. Mode: **E, bitwise** for
 every reported number (a resumed call equals an uninterrupted one), plus two new opt-in keywords
 that report or store progress and change no result.
@@ -78,7 +78,12 @@ can hold a memory address and would change the digest in every process. Per fami
 
 **Key walk.** `_assessment_cache._normalize`, with two additions for configurations. A learner
 with `get_params` is keyed by class qualname and its `get_params(deep=True)` walked the same way; a
-learner without it by class qualname alone. A callable (a function inside a learner, a rule) is
+learner without it by class qualname alone. The walk recurses into configuration objects: a
+dataclass (a `learned_rule`, each regimen) by its fields, a `functools.partial` by its function,
+arguments and keywords, tuples, lists and mappings by their items. Anything else that is neither a
+scalar nor an array is keyed by class qualname only when its repr holds no address (checked by
+pattern `0x[0-9a-f]+`); otherwise the checkpoint refuses naming the object, so no part of the key
+depends on a memory address. A callable (a function inside a learner, a rule) is
 keyed by module and qualname; a lambda or local function, whose qualname is not unique, refuses the
 checkpoint with a message naming it, because its key could not survive a new process. The point
 data fingerprint omits weights, cluster ids and missingness (`provenance.py:116-121`); the
@@ -158,11 +163,11 @@ and strings exactly), not `==`, which treats two `nan` values as unequal and `-0
   it runs in the caller's process after the file exists, and a raise from it leaves no retained
   failure.
 - **W7 atomic write.** A file left under the temporary name is ignored on load.
+- **W8 variable importance.** Two candidates through the X104 facade with one checkpoint each
+  write their own subdirectory, and a resume equals the uninterrupted facade answer.
 - **W9 preview reading (with G2).** `planned_refits(..., checkpoint=...)` on a half-finished
   directory reports stored and remaining draws per test and counts only the remaining refits; a
   mismatched directory refuses as `refute` would; `progress` is ignored.
-- **W8 variable importance.** Two candidates through the X104 facade with one checkpoint each
-  write their own subdirectory, and a resume equals the uninterrupted facade answer.
 
 ## Studies and measurement
 
