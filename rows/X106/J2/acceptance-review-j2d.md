@@ -124,3 +124,103 @@ counting gap that also undermines the framing of the "two studies above the loca
 Probe artefacts (scratch, not committed) are in
 `/tmp/claude-0/-home-user/6775bede-638d-5e80-a1dc-518b3a268ed8/scratchpad/`: `probe.jsonl`,
 `trace.jsonl`, `trace-mb.jsonl`, `hook/`, `hook2/` and `out/*/log`.
+
+## Second pass (packet at plans `20b74cf2`, candidate `f795f65ba`, runs on `6a6e88589`)
+
+**Verdict: ACCEPT WITH CHANGES.** All eight first-pass findings are resolved. No new major
+finding. 1 should and 4 minor findings remain, all packet wording. The worktree is clean at
+`f795f65ba`.
+
+### What I checked
+
+- **Code.** `src` changes only a comment over `6a6e88589..f795f65ba`. The three later commits
+  (docs, `scope-and-refusals.md` template, a once-per-call band test) answer the second pass of
+  `review-j2d-rev11cd.md` (S1, m1 to m3), and I read them. `test_longitudinal_memory_guard.py`
+  gives 115 passed (`-n 2`).
+- **Generated literals.** `constants.json`, `extbox.out` and `worker-share.json` in
+  `tests/diagnostics/x106_j2d_memory/` match `rev9/` byte for byte. Against `98082ffa5`, only the
+  four route families are new.
+- **Registered cells.** The packet table (62 rows) matches what I recompute from `cells-all.jsonl`
+  plus the long-horizon rows of `cells.jsonl` (518 records), on every column: records, family, n,
+  T, plans, folds, bins, MiB, and MiB with `1.35 · 2 · _block_size(n, 1000) · 8n` added, and in
+  range. Every study in my first-pass `probe.jsonl` has rows. A static scan of all 170
+  `regenerate.py` files and the `tests/studies` modules they import finds three more studies that
+  build `LTMLE`, `SDR` or `IPSI`: `default_bands`, `parametric_gformula_study` and
+  `refuter_calibration_band`. All three build them only in property phases, which the declared
+  `--primary-only --skip-properties` probe excludes. None of the 19 zero-row studies with a
+  non-zero exit reaches the guard. No log contains a refusal.
+- **Re-probe on `f795f65ba`** (isolated HOME, stopping before learners):
+  - `mtp_boundaries`: 306 to 318 MiB on the index route, out of range at B 590;
+  - `mtp_policy_variance`: tails at 142 to 164 MiB on the classifier route, at most 495 MiB at
+    n 6,400 and B 695;
+  - `longitudinal_mtp`: 58.5 and 59.5 MiB.
+
+  These match the packet. None is near either share.
+- **Numbers.**
+  - `bitcompare-11e.out`: 48 of 48 equal and 2 refusals, base `8e339be`, candidate `6a6e88589`.
+  - `cost-11e-1000.out`: worst median 0.152 ms, largest single call 0.755 ms.
+  - `fit.out`: fitted cells read 1.35 to 2.19 (binned), 1.35 to 2.39 (index-only) and 1.35 to
+    1.56 (classifier). Held-out `bins_check` and `dens_check` read 1.34 to 2.08.
+  - `fit-sum-objective.out`: 1.35 to 2.19, with a largest fitted reading of 3.49.
+  - `band_check.out`: 280 cells, band on 1.54 to 5.02, band off 1.35 and up, `hazard_one_node` at
+    R 2 only. `band_check-outside.out` reads 1.30.
+  - `rss11d.jsonl`: 405.4 MB over 450.5 MB traced, a ratio of 0.90.
+  - `coldterm.out`: 92 rows from j 2 and 4, reading 1.29 to 1.94, now labelled by route and B.
+  - All of these match the packet.
+
+### First-pass findings
+
+| # | status |
+| --- | --- |
+| 1 coverage | resolved: every directory probed with an isolated cache; 62 studies, 0 refusals |
+| 2 density route | resolved: three route families, index or classifier read from the learner and its clone, witnesses and a mutation control; residual in S1 below |
+| 3 implementation review | resolved: `review-j2d-rev11cd.md` covers `ac50f857e..6a6e88589`; I read the three later commits |
+| 4 cost | resolved: 1,000 calls per family; the S8 reading is recorded |
+| 5 `bins.out` | resolved: the packet cites the calibration case in `bins.jsonl` and `dens.jsonl` |
+| 6 cold workers | resolved: j 2 and 4, route and B labelled |
+| 7 constants per figure | resolved: the probe commit and the band addition are stated |
+| 8 both objectives | resolved for `bins_check`; see m4 |
+
+### Findings
+
+- **S1 (should): report the one direct check of a study's own fit, which reads 1.19.** On
+  `f795f65ba` the guard predicts 58.5 MiB (61,349,579 B) for `longitudinal_mtp`'s one-fold fit.
+  Its traced peak was 49.1 MiB (51,486,715 B, `review-trace.jsonl`). That is 1.19: above 1, but
+  below the 1.32 that covers RSS over the traced peak. The shape is outside the range (width 4),
+  so the refusal and the preview already carry the extrapolation clause, and nothing in the
+  acceptance table fails. The packet should still give the ratio next to the 37 to 49 MiB
+  sentence.
+  - It should also correct "plus the band": this study's fits run with the band off, so the final
+    prediction equals the probe figure, and the "with band" column is an upper bound.
+  - It should name width 4 on the index route as a known under-floor shape alongside the
+    deferred calibration.
+- **m1 (minor):** "adds four families fitted on 370 cells". The `dens` records hold 340 fitted
+  cells: 144 + 144 + 48 + 4, which is also the plan's grid. With `dens_check` it is 344.
+- **m2 (minor):** "The constants of the other nine families are byte-identical to rev 11b." Seven
+  are identical to rev 11b. `ltmle_continuous` and `sdr_continuous` are identical to rev 11c
+  (`98082ffa5`).
+- **m3 (minor):** "every directory in `tests/canonical/` (201 entries)" and "the 139 directories
+  with no guarded fit" both count 31 files and helper directories with no `regenerate.py`
+  (`LICENSE`, the `*.R` adapters, `lmtp_crossfit`, and others). There are 170 studies, and 108 of
+  them have no guarded fit. Also say that property-phase fits are outside the probe, and name the
+  three studies above.
+- **m4 (minor):** `fit-sum-objective.out` refits only the binned families, so the four
+  `dens_check` cells have no sum-objective reading. That is acceptable, because rev 11d declared
+  the relative objective before those runs. The packet should say so rather than imply that every
+  checked continuous cell has both readings.
+
+### Still open outside the packet
+
+The 28 checkpoint directories that my first-pass probe left under `/root/.cache/cleverly/runs/`
+remain. The packet records them correctly. They should be deleted by someone with permission
+before anyone regenerates those studies in this container with the default cache. All of this
+pass's study runs used `HOME=/tmp/claude-0/scratch/home-review`.
+
+### Response to the second pass
+
+S1 and m1 to m4 are applied in `acceptance-j2d.md`: the 1.19 reading for `longitudinal_mtp`'s
+one-fold fit is stated, width 4 on the index route is named as a known shape below the floor,
+"plus the band" is replaced by the upper-bound note, the cell count reads 340 (344 with
+`dens_check`), the nine families are split into seven at rev 11b and two at rev 11c, the probe
+counts read 170 and 108 with the property-phase exclusion and its three studies named, and the
+sum-objective table says which cells have both readings. No code or evidence changed.

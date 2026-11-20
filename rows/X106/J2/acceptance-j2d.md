@@ -28,7 +28,7 @@ per-worker share any more, so the local `--jobs` question no longer arises.
 | --- | --- | --- | --- | --- |
 | bitwise | the 48 configurations of the J2 harness, base `8e339be` against the candidate (`bitcompare-11e.out`) | 48 of 48 equal; the 2 refusals unchanged | all equal | pass |
 | cost | `check_fit` at 100k, 1,000 calls for each of the 8 families (`cost-11e-1000.out`) | worst median 0.152 ms, largest single call 0.755 ms | median ≤ 1 ms | pass |
-| registered cells | every directory in `tests/canonical/` (201 entries), real guard on, isolated cache (`cells-all.jsonl`, `cellsall.log`) | 62 studies reach the guard; 518 fit records; 0 refusals | none refuses | pass |
+| registered cells | every study in `tests/canonical/` with a `regenerate.py` (170 studies), real guard on, isolated cache (`cells-all.jsonl`, `cellsall.log`) | 62 studies reach the guard; 518 fit records; 0 refusals | none refuses | pass |
 | per-worker share | each study's largest prediction plus the rev 11e band bound, against 4 GiB (cloud) and 1.5 GiB (local) | largest 1.33 GiB (`long_horizon_sdr`) | within both | pass |
 | fitted cells, rev 11c and 11d families | `rev9/fit.out` | binned continuous 1.35 to 2.19; index-only 1.35 to 2.39; classifier 1.35 to 1.56 | ≥ 1.35 and ≤ k 3.5 | pass |
 | held out | `bins_check` and `dens_check` (`rev9/fit.out`) | 1.34 to 2.08 | ≥ 1.32 | pass |
@@ -53,11 +53,14 @@ the last scenarios.
 
 A non-zero exit code comes from the harness after the fits. Examples are a coverage gate on two
 replicates, a missing parity file, and a Docker reference build. A search of every log found no
-guard refusal. The 139 directories with no guarded fit are listed in `cellsall.log` with their
-exit codes.
+guard refusal. The 108 studies with no guarded fit are listed in `cellsall.log` with their exit codes. The
+probe runs `--primary-only --skip-properties`, so fits in property phases are outside it. Three
+studies build `LTMLE`, `SDR` or `IPSI` only there: `default_bands`, `parametric_gformula_study`
+and `refuter_calibration_band`.
 
 The probe ran on `5001e1808`, before the band term. The "with band" column adds the band bound
-`1.35 · 2 · block(n) · 8n` to each study's largest fit, which is at most 86 MiB.
+`1.35 · 2 · block(n) · 8n` to each study's largest fit, which is at most 86 MiB. For a study that runs with the band off, that column is an upper
+bound, not the prediction.
 
 | study | fit records | family | n | T | plans | folds | bins | MiB, probe | MiB, with band | in range |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -137,7 +140,11 @@ Calibrating width 4 and more than 320 bins is left for later.
 
 The acceptance reviewer traced `longitudinal_mtp`'s own fits on `98082ffa5` at 37 to 49 MiB
 (`review-trace.jsonl`). The guard then predicted 2.2 GiB for them, through the binned family. On
-the final candidate the index family predicts about 59 MiB, plus the band.
+the final candidate the index family predicts 58.5 to 59.5 MiB. This study runs with the band off,
+so the "with band" column is an upper bound for it, not the prediction. Against the 49.1 MiB
+traced peak of its one-fold fit the ratio is 1.19: above 1 but below the 1.32 floor. Width 4 on
+the index route is a known shape below the floor. It lies outside the fitted range, so the
+refusal and the preview carry the extrapolation clause.
 
 ## The density route (rev 11d)
 
@@ -149,14 +156,15 @@ The density step has three routes:
 | index-only | the treatment learner sets `bin_design = "index"` | 43 MiB |
 | classifier | `ratio="classifier"` | 3.5 to 3.9 MiB |
 
-Each route is now its own family for LTMLE and SDR, which adds four families fitted on 370 cells:
+Each route is now its own family for LTMLE and SDR, which adds four families fitted on 340 cells (344 counting `dens_check`):
 
 - index-only: n 2,000 to 100,000, B 20 to 320;
 - classifier: the same n range.
 
 The guard reads `bin_design` from both the learner and its clone, so a learner that loses the
-attribute on cloning falls back to binned, which over-counts. The constants of the other nine
-families are byte-identical to rev 11b.
+attribute on cloning falls back to binned, which over-counts. Of the other nine families, seven
+have constants byte-identical to rev 11b, and `ltmle_continuous` and `sdr_continuous` match rev
+11c (`98082ffa5`).
 
 ## Rev 11c: refit of the binned continuous families
 
@@ -169,8 +177,9 @@ Rev 11c measured 238 binned cells and refit `ltmle_continuous` and `sdr_continuo
 The first refit, with the sum-of-predictions objective, read 3.99 on a 3.8 MiB cell, above k
 (`fit11c-sum.out`). The two families, and later the four route families, minimise the sum of
 prediction over peak instead. That objective was chosen after the data. The guarantee on fitted
-cells comes from the constraint and MARGIN, so the objective moves only the held-out cells. Under
-both objectives:
+cells comes from the constraint and MARGIN, so the objective moves only the held-out cells. The table gives both readings where both exist. `fit-sum-objective.out` refits only the binned
+families, so the four `dens_check` cells have a reading under the relative objective only; rev
+11d declared that objective before those runs.
 
 | cell | sum | relative |
 | --- | ---: | ---: |
