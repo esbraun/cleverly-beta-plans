@@ -7,3 +7,4 @@ One dated entry per step, newest last.
 - 2026-11-20: claimed by cloud thread "Deliver roadmap row X104" (X101 closed in plans #736); planning.
 - 2026-11-20: plan rev 1 written (`plan.md`); Opus plan review next.
 - 2026-11-20: plan review (`plan-review.md`): amend then implement, 2 blockers, 6 majors. Plan rev 2 answers every finding; re-review of rev 2 next.
+- 2026-11-20: re-review of rev 2: implement (3 minors r1 to r3, applied in rev 2.1). Implementation next.

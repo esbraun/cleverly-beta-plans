@@ -313,3 +313,42 @@ conditional line.
    answer. It needs the M1 to M3 amendments, and the docs must say that each candidate's reading is
    unadjusted for the m candidates.
 3. The O(n) dose nuisance record: keep it, with B1's witness and m4's evaluation label.
+
+## Rev 2 re-review
+
+**Verdict: implement.** Rev 2 resolves every blocker and major. The changes introduce no new
+blocker or major. Three new minors (r1 to r3) can be fixed during implementation.
+
+| finding | rev 2 | resolved |
+| --- | --- | --- |
+| B1 nuisance control cannot fail | 4.3: independent `fit_nuisances` equality, fold-flip control, mutation at the record seam, in-sample label | yes. Fix `q_bounds` in the fold-flip fit so the scaler cannot move with the flipped outcomes |
+| B2 dose support "passed" | 2 and 3.1: `completed` or `warning`, never `passed`, X95 wording; test both ways | yes |
+| M1 VI re-gated by base facade | 3.5: `_gated_map`, `_capability_map` and `_capability_for_arguments` are overridden to compose the candidates' resolved rows; helpers delegated by grep audit; one `_invoke`; one `CandidateReports` dispatch for `_run_all` and `validate_result`; VI replayability is the conjunction and is not re-gated; refute witness in 4.4 | yes |
+| M2 infeasible witness | `variable_importance_mixed` (one-covariate candidate, `benchmark`), with a fallback if it does not hold; audit of existing `fails_on`, and M8 gains the kind | yes |
+| M3 sweep helpers and build isolation | VI-aware `_fillers` and `_first_estimand`; nested-fit copies in `Kind.build`; fresh-copy test extended | yes |
+| M4 undeclared curve refusals | rules for `modifier_stability`, `stability` (zero spread, sieve) and `targeting_curve` (repeats), with witness kinds and the M-curve-rules mutation | yes, see r3 |
+| M5 EP score reads failed | `DebiasingScores` branch reads `completed` with no pass rule; test plus mutation | yes |
+| M6 plots | section 6 lists the new outcomes and the no-crash kinds; VI plots refuse `CandidateReports` with a redirect | yes, see r1 |
+| m1 `influence` | supported on dose response, refused on curve and VI | yes. It is a bare method (no row in `ASSESSMENT_CAPABILITIES`, `assessment.py:3320`), so the method raises the record directly, the plan's fallback branch |
+| m2 replay slots | summary needs `fit is not None`; refit reads the producer's `replayability`; alternative kept | yes |
+| m3 score threshold | `score_threshold` with scaled `plugin_std_error`; docs say it restates convergence | yes |
+| m4 in-sample label | `evaluation` set from the folds | yes |
+| m5 status order | FAILED, WARNING, PASSED, COMPLETED, then the omissions; a candidate raise propagates | yes |
+| m6 test and doc lists | all files added; tutorial dropped | yes, see r2 |
+| m7 `Kind.arguments` | per-operation mapping threaded through `sweep` and `sweep_arguments` | yes |
+| m8 VI methods | `POINT_METHODS`, with drtmle and ctmle kinds | yes |
+
+New minors:
+
+- **r1.** Section 6 says the SNMM `learners` plot "keeps drawing". Today it refuses
+  (`test_plotting_result_matrix.py:710`: "TypeError: learners() cannot read the nuisance"). The GLM
+  fixture also has empty `learner_diagnostics`, so reading the renamed field still refuses. The
+  `calibration` text also changes, because `snmm.diagnostics.nuisance_models()` now raises the
+  redirect. Pin both outcomes as the code gives them, as the plan already says for dose response.
+- **r2.** 4.6 adds `variable_importance` to the family set of
+  `test_assessment_contract.py:272-280`. That test asserts the set equals the families present in
+  `ASSESSMENT_CAPABILITIES`, which holds no VI row, so add `dose_response` only.
+- **r3.** M-curve-rules must patch the row-side application of the rules, not the shared predicate
+  helper. Patching the helper removes the refusal from the call as well. Row and call would then
+  agree, the sweep could never report "declined", and the mutation meta-test would fail. Register
+  the row-side function as the seam.

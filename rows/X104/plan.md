@@ -1,4 +1,6 @@
-# X104 plan, rev 2
+# X104 plan, rev 2.1
+
+Rev 2.1 applies the re-review's r1 to r3 and its B1 note.
 
 Rev 2 answers `plan-review.md` (rev 1): B1, B2, M1 to M6, m1 to m8, n1 to n4. Each change is
 marked with its finding id.
@@ -302,7 +304,8 @@ Linear-remainder check: not applicable, since no interval ships.
   `universe()` adds `method:variable_importance/<m>` for each method in `_FAMILY_METHODS`.
 - Mutations (M2): new seams, each failing on exactly its kinds and registered in `SEAMS`:
   M-curve-replay (the curve replay branch reads the fit as kept: `curve_without_fit` fails);
-  M-curve-rules (the M4 rules return no refusal: `curve_ep`, `curve_projection_one_modifier`,
+  M-curve-rules (the step in `assessment_capabilities` that applies the M4 rules to the rows is
+  skipped, while the shared predicate helpers stay intact so the calls still refuse, r3: `curve_ep`, `curve_projection_one_modifier`,
   `curve_projection_repeated` fail with "declined"); M-vi-compose (the composition reads only the
   first candidate's row: `variable_importance_mixed` fails); M-vi-keep-fits (the composed rows
   ignore `keep_fits`: `variable_importance_no_fits` fails). Then run every existing mutation on
@@ -336,7 +339,8 @@ New or changed unit tests (fast tier, explicit linear learners):
      scale flips one of the two (m3).
    - nuisance record (B1): (a) the record's predictions equal `nuisance.outcome.observed` from an
      independent `fit_nuisances(...)` call with the result's folds, scaler and seed; (b) fold flip:
-     flip fold 0's outcomes, refit the dose-response fit with the same folds, and assert the
+     flip fold 0's outcomes, refit the dose-response fit with the same folds and a fixed
+     `q_bounds` (so the outcome scaling cannot move), and assert the
      record's fold-0 predictions do not move while the other folds' do; (c) a deliberate mutation
      at the record-building seam (fill it from the targeted vector, or from an in-sample refit)
      makes (a) fail; (d) every array in the record has length n; (e) on `cross_fit=False` the
@@ -354,7 +358,8 @@ New or changed unit tests (fast tier, explicit linear learners):
      candidate's `CapabilityError` inside a composed call raises, naming the candidate (m5).
 5. The sweep, its per-kind arguments, the fresh-copy test and the mutations, as in 3.6.
 6. Contract and coverage tables: `test_assessment_contract.py:263-293` (family set gains
-   `dose_response` and `variable_importance`); `test_summary_coverage.py:108-129` (fixtures for
+   `dose_response` only, since that set equals the families with rows and variable importance
+   declares none, r2); `test_summary_coverage.py:108-129` (fixtures for
    `DoseResponseSupportReport`, `DoseResponseScoreReport`, `CandidateReports`); any other table
    that pairs `ASSESSMENT_CAPABILITIES` or `SENSITIVITY_ROUTES` with families (m6). Update the
    tables, not their assertions.
@@ -381,9 +386,9 @@ Plots (M6). `calibration()` and `learners()` probe `result.diagnostics.nuisance_
   regression's calibration from the new nuisance report (a restatement of the record; intended)
   and `learners` draws from the report's learner diagnostics, or refuses with the report's own
   omission if it has none. Pin whichever the code gives after the change, each read by a test.
-- SNMM (710-711): `learners` reads `structural_diagnostics.learner_diagnostics` directly (as the
-  pre-row plot did through the old field) so it keeps drawing; `calibration` keeps its current
-  outcome, read through the renamed field. The overlap plot reads the renamed field (545, 587).
+- SNMM (710-711): `learners` and `calibration` refuse today; after the change their refusal
+  texts may change (the facade's redirect row, or the renamed field). Pin both outcomes as the
+  code gives them (r1). The overlap plot reads the renamed field (545, 587).
 - Variable importance: stays in `NOT_FITS` (453), since each candidate is a point fit. The new
   VI kinds enter the no-crash test; every plot keeps refusing cleanly (a `TypeError` or
   `CapabilityError`), and the test pins that, because `vi.diagnostics` now exists and
