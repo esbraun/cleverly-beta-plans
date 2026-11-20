@@ -1,0 +1,12 @@
+== g4-base n_jobs=1
+plain 2.83s 24e7df3b1f3f2c15 1c89676daa6b85eb []
+weighted-cf 9.32s e50d254b247ef9fc  []
+missing 2.34s 3a8917afdfe6c694  []
+== g4-cand n_jobs=1
+plain 2.49s 24e7df3b1f3f2c15 1c89676daa6b85eb []
+weighted-cf 9.29s e50d254b247ef9fc  []
+missing 2.15s 3a8917afdfe6c694  []
+== g4-cand n_jobs=3
+plain 2.73s 24e7df3b1f3f2c15 1c89676daa6b85eb []
+weighted-cf 4.26s e50d254b247ef9fc  []
+missing 1.07s 3a8917afdfe6c694  []

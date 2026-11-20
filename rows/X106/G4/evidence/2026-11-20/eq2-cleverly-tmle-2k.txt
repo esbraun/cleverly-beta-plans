@@ -1,0 +1,11 @@
+bin-cf tilt=0.10s tip=3.87s 0fe9681772158207 {'tilt': '3074a9e3c5a9e0d8', 'tip': None, 'tip-arm': 0.6817550232812333, 'tilt-arm': '429426cf6114e691', 'tip-null': None, 'tip-ci': None} 0
+bin-cf-att tilt=0.10s tip=3.96s 8d7982a34b2877cc {'tilt': '47fabb0fe80af1fa', 'tip': None, 'tip-att': 4.081020355133236, 'tip-rr': 2.919122982834348, 'tip-par': None, 'tip-ey_obs': None, 'tip-ci': None} 0
+cont-nocf tilt=0.08s tip=2.85s 08be077516012e23 {'tilt': '6f523597666302b8', 'tip': 2.3823829010552906, 'tip-ci': 1.1985414135894943} 0
+three-arm tilt=0.07s tip=3.97s 9ad854779ec5fffe {'tilt': 'f94787fe366a937a', 'tip': 4.149098691491958, 'tip-arm': 0.5483168380339788, 'tilt-arm': 'ad2e974b55f5ab06', 'tip-null': None, 'tip-ci': 0.02053266469395212} 0
+cv-eval tilt=0.08s tip=5.23s 1900c73c03d51b51 {'tilt': '1955a2203032a5a5', 'tip': None, 'tip-ci': None} 0
+repeats tilt=0.20s tip=10.83s 7f107942a5b576b6 {'tilt': 'f8460711893e485a', 'tip': None, 'tip-ci': None} 0
+weighted-cluster tilt=0.07s tip=3.47s 98953d3b58e3a542 {'tilt': '771c7b2a268cfd07', 'tip': None, 'tip-ci': 4.672038571909998} 0
+strata tilt=0.04s tip=3.77s c4325a98217735c7 {'tilt': '94f74937cc6add4a', 'tip': None, 'tip-ci': None} 0
+/home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:1899: PositivityWarning: 6.0% of estimated P(Delta = 1 | A, W) values fall below the nuisance bound 0.45. That probability divides the clever covariate just as g(W) does, so those rows carry outsized leverage and the bound is trading bias for variance. Inspect res.diagnostics.support() and re-run with a different nuisance_bound.
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+bound-warning tilt=0.01s tip=3.78s 289618c650ea93af {'tilt': '81f6221675cbfc1f', 'tip': None, 'tip-ci': None} 1619
