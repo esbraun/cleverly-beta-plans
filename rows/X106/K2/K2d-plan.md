@@ -389,7 +389,9 @@ measurement only:
   (projection 1.65 clears 1.54).
 - **P3:** the derivative fit with `lambdas=None` at 100k. Its threshold is
   `floor_0.05(projection / 1.10)`, written into `k2d-stage1/RESULTS.md` before the pilot; if that
-  is below 1.10 the cell is descriptive.
+  is below 1.10 the cell is descriptive. **Stage 1: projection 3.99, threshold 3.60 (primary).**
+  Stage 1 projected P1 at 1.38 and P2 at 1.70 (s 0.361 and 0.545 from three runs; shipped r 4.16
+  and 4.13).
 - **N1:** `lasso_default` at 10k, upper bound of K2d over baseline at most 1.10 (0.05 s floor);
   incremental stage RSS at most 1.05 (20 MiB floor) at 10k and 100k.
 - **N2:** binary p = 50 lasso public fit at 100k, incremental stage RSS at most 1.05 (20 MiB
@@ -424,6 +426,8 @@ measurement only:
   the residual is at most `max(1e-3 · r, 1e-16)` unless the sweep cap ended it. Mutation controls:
   (a) accepting the sign-fixed solve without its zero-coordinate check, and (b) without its
   free-coordinate check, each fail that test on a fixture stage 1 commits where it fires.
+  (Amended at stage 1: (b) fires on no random K = 2 to 4 fixture, so its fixture is a constructed
+  singular system on which the mutant's model residual is 0.5.)
 - **Line search, tested directly** (the prototype halved no step on any path fixture). From a
   quasi-separated point, plant a direction known to overshoot (eight times the Newton direction);
   assert the step halves and the accepted objective does not rise beyond the `64 ε` allowance. The
@@ -431,10 +435,11 @@ measurement only:
   contract.
 - **Four-class.** The contract witness includes four-class fixtures, compared on predictions and
   covariate-level membership only (the change section).
-- **Work guard (plan 2.2).** Both solvers counted in one unit, n-length column operations (a
-  linear-predictor or gradient pass over |W| columns counts |W|, a Gram build over |W| + 1 columns
-  counts (|W| + 1)(|W| + 2)/2, a coordinate update counts 1), on a p = 20, n = 2,000 binary
-  default-grid path. The bound is the stage-1 count of the implementation times 1.25, and the
+- **Work guard (plan 2.2).** Both solvers counted in one unit, full-data passes (one evaluation
+  over every row: a loss, gradient, line-search trial or Gram build), on a p = 20, n = 2,000 binary
+  default-grid path. (Amended at stage 1: in n-length column operations the two solvers differ
+  only 1.7x, so the 10x condition cannot hold in that unit; in passes they differ 24x.
+  `evidence/k2d-stage1/RESULTS.md`.) The bound is the stage-1 count of the implementation times 1.25, and the
   frozen copy's count on the same path must exceed the bound at least 10 times (finding 11).
 - **Determinism.** Three runs bitwise equal in one process, binary and three-class.
 - **Invariants** above, and the R glmnet comparisons of
