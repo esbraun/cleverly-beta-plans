@@ -202,8 +202,12 @@ also found a harness bug (every call flagged as a refusal mismatch), fixed befor
 ## Handoff checks
 
 - Every fast test file touching the L1 path, plus the summary tests: 4,650 passed at ea297069f
-  (`evidence/k2d-stage1/audit.log`) and again on the final head 14043037e
-  (`evidence/k2d-accept/final-tests.log`).
+  (`evidence/k2d-stage1/audit.log`) and 4,656 passed on the final head 14043037e (the six new
+  witnesses; `evidence/k2d-accept/final-tests.log`).
+- Survival C-TMLE (asked by the X106 lead): J2's `survival_ctmle` cell (J2g `bitcells.py`,
+  n = 10,000) on 4fca3008 and on 14043037e (`survival_check.py`, `survival_check.log`): all 12
+  estimates bitwise equal in psi, and their influence curves bitwise equal (SurvivalCTMLE reports
+  no SE, so the curve's scale stands in). Its greedy selection reads no L1 path.
 - Documentation tests (`pytest tests/unit/test_documentation*.py -k "not slow"`): 5,664 passed at
   5cc39cc3 (no log kept). `python -m tests.prose`: 0 undecided on the final head. `nox -s docs` at
   5cc39cc3: success (`evidence/k2d-accept/docs-build.log`).
