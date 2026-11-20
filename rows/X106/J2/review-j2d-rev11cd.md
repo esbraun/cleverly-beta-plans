@@ -180,3 +180,128 @@ temporary mutation below was restored from a backup and checked with `cmp`. At t
 - The probe scripts are in
   `/tmp/claude-0/-home-user/6775bede-638d-5e80-a1dc-518b3a268ed8/scratchpad/`: `chk.py` (records
   against the module), `simul.py`/`simul2.py` (finding 1), `mixed5.py` (finding 3), `ctrl*.py`.
+
+## Second pass: rev 11e (`5001e1808..6a6e88589`)
+
+Reviewer: Opus, 2026-11-20. Commit `6a6e88589`, which implements "## Rev 11e" and its
+"### Amendment after the band runs". Evidence: `rev9/band-*.jsonl`, `band_check.out`,
+`band_check-outside.out` and `band_check.py`. The worktree was clean before and after.
+
+**Verdict: READY WITH CHANGES.** 0 major, 1 should and 3 minor findings. They concern documentation
+and coverage, not the code. Every first-pass finding assigned to this commit is resolved, the band
+term matches the multiplier code, and the MARGIN move is recorded honestly. Finding 2 is still for
+the packet. Finding 6 is still open: `coldterm.out` has no route or B labels yet.
+
+### Status of the first-pass findings
+
+| # | status | evidence |
+| --- | --- | --- |
+| 1 (band) | resolved, with should finding S1 below | `band_bytes` = `2 · _block_size(n, n_multiplier) · 8n`, inside MARGIN, once per call. From the records with the installed module: band-on cells 1.54 to 5.02, band-off cells 1.349 to 4.34 (see m3), 280 ok rows of 292 |
+| 3 (mixed) | resolved | `FitCounts.mixed` and the reason "a mixed treatment node"; the prediction is unchanged; the mixed-panel test asserts it |
+| 4 | resolved | the reference cites `bins.jsonl` and `dens.jsonl` |
+| 5 | resolved | the four `dens_check` rows are in `HELD_OUT`, and their values equal `dens-check.jsonl` |
+| 7 | resolved | `ratio="classifier" (no binned density)` appears only for `ltmle_continuous`/`sdr_continuous`; the classifier route gets no bins remedy and no ratio remedy (tested) |
+| 8 | resolved | `None` and a `SuperLearner` holding an index learner both count as binned (tested) |
+| 9 | resolved | "units of $8n$ bytes per count, so $c_k = 1$ is one double per unit per count"; the plan wording is dropped |
+| 2, 6 | packet / plans repo | not in this commit |
+
+### The band term against the multiplier code
+
+- **`_block_size`.** `band_bytes` calls the package's own `_block_size(n, n_multiplier)`, so the
+  32 MiB budget, the 4 to 256 clamp, the rounding down to a multiple of four and the cap at
+  `n_replicates` are all shared. The reference's figures check out: 2 · 256 · 8 · 2,000 = 7.8 MiB,
+  and 2 · 208 · 8 · 20,000 = 63.5 MiB, which the reference rounds to 64.
+- **The `n_multiplier` plumbing.** `fit_counts` reads `estimator.n_multiplier` and
+  `estimator.simultaneous`, the attributes `_bands` uses (`estimator.py:8109`). Both are set on
+  every `_SequentialEstimator` (`estimator.py:5100`).
+- **Rows.** The band draws over `cluster_sums` when there is a cluster, so its rows are at most
+  n and the term over-counts. `kind="normal"` (`_normal_statistics`) allocates no
+  `block × n` buffer, so the term over-counts there too.
+- **Repeats.** With `repeats > 1`, `_bands` calls `median_bands`, which loops over the draws
+  sequentially (`multiplier.py:1307`). Each draw calls `multiplier_critical_value` with its own
+  buffer, and the buffer is released before the next draw, so one buffer is live at a time. Once
+  per call is right. An MSM fit calls `_bands` twice (`estimator.py:6051`, `6055`), also
+  sequentially.
+- **Bootstrap.** Replicates run with `replicate.simultaneous = False` (`estimator.py:7778`). The
+  bootstrap band is B × k numbers. So there is no band inside the parallel workers, and the band
+  term correctly sits outside `max(workers, bootstrap)` and is not multiplied by `j`.
+
+### The MARGIN move
+
+The plan's amendment records what happened, in order:
+1. the declared term outside MARGIN failed the floor (1.30, `band_check-outside.out`);
+2. the term moved inside MARGIN;
+3. the three band-on cells above 3.5 are all `hazard_separable` at T 2 with peaks under 20 MiB,
+   and two of them are outside that family's range;
+4. the refusal's bound sentence changed.
+
+The reference repeats points 1, 3 and 4. I re-derived the readings independently from the
+installed module: band-on cells read 1.536 to 5.019. That record is honest.
+
+### Mutations (temporary, each restored and checked with `cmp`)
+
+| mutation | result |
+| --- | --- |
+| `band_bytes` returns 0 | 3 fail (lowest band cell, the exact-value test, counts read the setting) |
+| band added outside MARGIN | 2 fail (lowest band cell reads below 1.35; exact `predicted` identity) |
+| `fit_counts` ignores `simultaneous` | 1 fails |
+| `_block_size` ignores `n_multiplier` | 1 fails |
+| mixed reason dropped | 1 fails |
+| `ratio="classifier"` remedy dropped | 1 fails |
+| band multiplied by `repeats`, or by `jobs`, inside `predicted` | **none fail** (m1) |
+
+`test_mutation_a_dropped_band_term_fails_the_band_cell` monkeypatches the term away and asserts
+the prediction drops below the peak. That control is sound, and the source mutation of
+`band_bytes` above fails the value tests independently. Suite: the memory-guard and mixed-node
+files, 183 passed. The documentation prose and links tests and `test_planned_fits_parity.py`:
+5,170 passed. `band_bytes` and the changed classes pass the numpydoc checks in `docs/conf.py`.
+`nox -s docs` was not run.
+
+### Wording
+
+The code, `scope-and-refusals.md` and `longitudinal-tmle.md` carry the same bound sentence ("up to
+3.5 times, more on fits under about 20 MiB with the simultaneous band on, and more with n_jobs >
+1"), and a test pins it. The remedy list matches. One template mismatch is minor finding m2.
+
+### Findings
+
+- **S1 (should): the reference calls the factor 2 analytic, but the records show it is
+  empirical, and close to its limit.** The reference says the bits and draws "add at most 0.6 of
+  the buffer, so band = 2 · block · 8n" and "the term is analytic, not fitted". The measured band
+  increment (band-on minus band-off peak, over `block · 8n`) is much larger on most families:
+  - `ltmle_eos` 1.56 to 1.67;
+  - `ipsi` and `sdr` about 1.5;
+  - `mtp` about 1.6;
+  - `ltmle_surv` 1.82 to 1.85.
+
+  That exceeds the 1.6 the "0.6" argument gives. The excess grows with the estimate count: about
+  14 bytes per unit per estimate, from `ltmle_surv` R·H 8 to 16 at n 20,000. That fits the
+  `column_stack` of the influence curves plus the `centred` copy, which are `n × k` doubles and
+  are not in the term.
+  - In the checked cells the effective cover, 1.35 · 2 = 2.7 buffers plus the margined draw,
+    holds.
+  - But the k part is linear in n while the buffer stays at 32 MiB. At n 100,000 and the largest
+    in-range k (T 8, H 8, R 4, about 56 estimates), extrapolating gives about 4 buffers. Only
+    R 2, T 4 cells were run at 100,000, so that is unchecked. There the margined draw is several
+    GiB, so the total almost surely still covers it.
+  - Fix: state in the reference that the measured increment reaches 1.85 buffers and grows with
+    the number of estimates, that the factor 2 is set on those runs, and that the `n × k` score
+    copies are covered by the margin rather than by the term. Or add a `16 n k` term and say so.
+    A text-only fix is enough for acceptance.
+- **m1 (minor):** "Once per call, not per worker or per repeat" is pinned only on the
+  `Prediction.band` field (`parallel.band == on.band`), not on `predicted`. Multiplying the band by
+  `repeats` or `jobs` inside `predicted` passes every test. Both are over-counts, so this is a
+  test gap only. Add a `repeats=2` case asserting `predicted == ceil(MARGIN · (2 · draw + band))`.
+- **m2 (minor):** The `scope-and-refusals.md` template "including the prepared panel{, the
+  simultaneous band}{ and the parallel workers}" renders as "the prepared panel, the simultaneous
+  band" when only the band applies. The code (`_whole_call`) says "the prepared panel and the
+  simultaneous band" there.
+- **m3 (minor):** The record and the reference say "every family" and band-off cells "at least
+  1.35". All 12 `hz_point` R 4 rows failed in the harness ("needs regimens="), so
+  `hazard_one_node` is checked at R 2 only. The lowest band-off cell reads 1.349. Say "R 2 for
+  `hazard_one_node`", and 1.34 or 1.35 by rounding. The `FACTOR` comment in `_memory_guard.py`
+  ("the largest margined ratio over the fitted and checked cells was 3.31") could add "with the
+  band off".
+
+Second-pass probe: `/tmp/claude-0/-home-user/6775bede-638d-5e80-a1dc-518b3a268ed8/scratchpad/band2.py`
+(readings and band increments from the records against the installed module).

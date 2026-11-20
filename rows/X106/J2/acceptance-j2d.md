@@ -8,7 +8,7 @@ simultaneous band and the uncalibrated mixed nodes. No registered study is above
 per-worker share any more, so the local `--jobs` question no longer arises.
 
 - Baseline: main `8e339be`.
-- Candidate: `claude/x106-part-j2d` at `6a6e88589`.
+- Candidate: `claude/x106-part-j2d` at `f795f65ba`. The runs used `6a6e88589`. The three later commits change docs, tests and one code comment (`git diff --stat 6a6e88589 f795f65ba -- src`).
 - Plan, all in `comparison-plan.md`:
   - "Rev 11" and "Rev 11b";
   - "Rev 11c" with three amendments;
@@ -21,7 +21,7 @@ per-worker share any more, so the local `--jobs` question no longer arises.
 | design, rev 11 | `design-review-j2d-rev11.md` | READY WITH CHANGES, applied as rev 11b |
 | design, rev 11c | `design-review-j2d-rev11c.md` | READY WITH CHANGES, applied in the third amendment |
 | implementation, to `ac50f857e` | `review-j2d.md` | READY on the second pass |
-| implementation, rev 11c to 11e | `review-j2d-rev11cd.md` | see its second pass |
+| implementation, rev 11c to 11e | `review-j2d-rev11cd.md` | READY WITH CHANGES twice; the second pass's 1 should and 3 minor findings fixed in `5538321c6` and `957959db0` |
 | acceptance, first packet | `acceptance-review-j2d.md` | REVISE, answered by rev 11d and this packet |
 
 | item | measure | result | limit | verdict |
@@ -33,10 +33,10 @@ per-worker share any more, so the local `--jobs` question no longer arises.
 | fitted cells, rev 11c and 11d families | `rev9/fit.out` | binned continuous 1.35 to 2.19; index-only 1.35 to 2.39; classifier 1.35 to 1.56 | ≥ 1.35 and ≤ k 3.5 | pass |
 | held out | `bins_check` and `dens_check` (`rev9/fit.out`) | 1.34 to 2.08 | ≥ 1.32 | pass |
 | floor check | `extbox.py`: checked cells inside a fitted range or a box below 1.32 | none | none | pass |
-| band | 280 cells with the band on and off (`rev9/band_check.out`) | band on 1.54 to 5.02; band off at least 1.35 | ≥ 1.32 | pass; above k, see below |
+| band | 280 cells with the band on and off (`rev9/band_check.out`) | band on 1.54 to 5.02; band off 1.349 and up; `hazard_one_node` at R 2 only (no R 4 harness case) | ≥ 1.32 | pass; above k, see below |
 | RSS | RSS rise over the traced peak: binned B 320 at 2k (`rss11c.jsonl`); index-only B 320 at 20k (`rss11d.jsonl`) | 1.00; 0.90 | ≤ 1.32 | pass |
 | cold workers | 92 parallel runs, 2,000 to 100,000 units (`rev9/coldterm.out`; ratios from j 2 and 4) | 1.29 to 1.94 | ≥ 1 | pass |
-| fast tests | the memory-guard file, the H17 tests, the mixed-node tests, prose, links, refusals | 112, 36, 87, 25, 5,128 and 28 passed | all pass | pass |
+| fast tests | the memory-guard file, the H17 tests, the mixed-node tests, prose, links, refusals | 115, 36, 87, 25, 5,128 and 28 passed | all pass | pass |
 
 ## Registered cells
 
