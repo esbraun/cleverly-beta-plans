@@ -100,3 +100,5 @@ $P fit.py constants.json g5.jsonl g20a.jsonl g20b.jsonl g20c.jsonl g100.jsonl ga
 # $P band_check.py band.jsonl > band_check.out   (every band-on cell >= 1.32 under rev 11d constants + BAND)
 # Rev 11e amendment (after band_check-outside.out failed the floor at 1.30): BAND inside MARGIN.
 # J2D_BAND_INSIDE=1 $P band_check.py band-2k.jsonl band-5k.jsonl band-20k.jsonl band-100k.jsonl > band_check.out
+bash bitall.sh postmerge /tmp/claude-0/wt_post_j2d   # post-merge main 1c64e423 vs bit-base
+bash bitrun.sh parent /tmp/claude-0/wt_parent_j2d bit-parent.jsonl survival_ctmle   # merge parent of 1c64e423, isolates survival_ctmle diff
