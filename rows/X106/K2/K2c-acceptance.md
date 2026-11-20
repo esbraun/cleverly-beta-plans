@@ -295,4 +295,11 @@ the replay carry over. No run in either set reported a fallback.
 
 ## After merge
 
-To fill: post-merge G1 rerun on main.
+cleverly-tmle #726 merged 2026-11-20 03:2xZ as `4fca3008` on green CI (one Python 3.13 shard lost its
+runner at about 50 minutes with no log and passed on its one re-run). Post-merge G1 on main: built-in
+arm `961d28f` (main before the merge; the default path is unchanged by #726), glmstar arm
+`4fca3008`, label `postmerge`, seed 541, 3 pairs: 1.306 (1.232 to 1.384; per pair 1.293, 1.341,
+1.284), isolation true, every pair completed. Consistent with the acceptance 1.322.
+
+Follow-up: K2d, a full algorithmic rewrite of the built-in L1 solver (Eric 2026-11-19, "queue a
+bigger rewrite after"), its own plan, design review and any study regeneration it needs.
