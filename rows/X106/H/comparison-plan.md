@@ -1,6 +1,8 @@
 # X106 part H comparison plan: sampled refutation
 
-Rev 1, 2026-11-21 (cloud thread "Add sampled refutation"). Plan: `rows/X106/plan.md` rev 3,
+Rev 2, 2026-11-21 (cloud thread "Add sampled refutation"). Rev 2 adopts every finding of the
+[design review](design-review.md) (READY AFTER FIXES: H1 to H3 major, H4 to H12 minor, H13 and
+H14 nits); each change names its finding. Plan: `rows/X106/plan.md` rev 3,
 section 3.8. Procedure: `external-review/scaling-assessment-2026-11-14/review-procedure.md`.
 Support decision: [support-decision.md](support-decision.md) (M12), whose D1 to D5 this plan
 implements. Mode: **A, changed analysis**, opt-in; the default `sample_limit=None` is bitwise the
@@ -57,8 +59,8 @@ and becomes:
 
 1. `_validated_checkpoint`; then the shared `_refute_preflight`, which now also validates the
    sampling keywords and runs one new rule, `("sampling", _refuse_sampling)`, at the end of
-   `_REQUEST_RULES` (and in `continuous_survival_rules`): the split-plan refusal and the
-   `sampling` mismatch refusals. `planned_refits`, `refute_refusal` and the capability row read
+   `_REQUEST_RULES` (and after `continuous_survival_rules`): the `sampling` mismatch refusals and
+   the unclustered floor of 10 units (H14). `planned_refits`, `refute_refusal` and the capability row read
    the same preflight, so they refuse identically (G2's contract).
 2. Resolve the root seed as today (`resolve_assessment_seed`).
 3. If `sample_limit is None` or `sample_limit >= N`: run `_refute_fit` on `result` exactly as
@@ -68,10 +70,15 @@ and becomes:
    `_subset_draw`, `refute.py:5231-5250`, with a count in place of a fraction). Build the sampled
    data with the family's own subset (`CausalData.subset`, `LongitudinalData.subset`, the
    continuous-survival `_rows`), and subset the row-aligned user arrays
-   (`negative_control_outcome`, `(n,)` or `(n, T)`; `future_treatment_control`).
+   (`negative_control_outcome`, `(n,)` or `(n, T)`; `future_treatment_control`). Before any refit,
+   `check_sample` (H1) refuses with `DataError` a sample that holds no unit of a treatment level
+   (at any node) or stratum the fit holds, and returns the covariates that are constant or a
+   copy of another only on the sample; those withhold every verdict (`withheld` names them) and
+   are recorded in `RefutationSample.departures`.
 5. Refit the sampled baseline: `_bandless(result).refit(sampled, random_state=seed,
    **_intermediate_option(result))` on point, longitudinal and structural fits (G5's band-free
-   estimator, as plan section 3.7 G5 hands over), and the continuous-survival estimator's own
+   estimator, as plan section 3.7 G5 hands over; a fit given `split_plan=` refits under the plan
+   its generator records draw on the sampled units, bound to the sampled data, H2), and the continuous-survival estimator's own
    `refit(sampled, random_state=seed)` through its band-free `_for_estimate_refits()` copy. A
    `CleverlyError` from it is re-raised with the label "on the sampled baseline refit".
 6. Run `_refute_fit` on the sampled baseline with the same request (row-aligned arrays replaced by
@@ -91,7 +98,10 @@ draws keep G1's `generator_state`/`replay` paths unchanged, on the sampled basel
 **Checkpoints (G3).** `checkpoint_session` builds `request_parts` from the **full** result (its
 estimator, data, seeds and estimates) and, when sampled, adds a part `"sampling": {"limit": m,
 "rule": ..., "seed": child, "units": N}`; `_PART_NAMES` gains it so a mismatch names "sampling".
-An unsampled call writes no such part, so every directory written today keeps its digest. The
+An unsampled call writes `"sampling": null`, which matches a directory written before this
+change (absent key reads as null), and a sampled directory refuses an unsampled call and the
+reverse. After the baseline refit, `CheckpointSession.bind_reference` adds the baseline's
+estimate and SE to every stored test's parts, so a resume whose baseline moved refuses (H10). The
 sampling keywords stay out of the facade's `_UNKEYED_ARGUMENTS` (`assessment.py:3136`), so the
 facade cache keys on them. `stored_draws` and `planned_refits` open the same session.
 
@@ -112,10 +122,10 @@ and says so.
 | longitudinal (`LongitudinalData`: LTMLE family, SDR, IPSI, the sequential and IPW estimators that `refute` admits) | applies; units with whole trajectories | W1, W4 |
 | structural (`StructuralNestedMean`) | applies through the shared layer, no structural code (support decision, "Adapters") | W1 |
 | continuous-time survival | applies; units | W1, W4 |
-| any fit given `split_plan=` | refuses before any refit, `INVALID_DECLARATION`, no roadmap id (permanent; support decision, "Refusals") | W5 |
+| any fit given `split_plan=` | applies: the baseline refits under the plan its generator records draw on the sampled units (H2) | W1 |
 | `sampling` that disagrees with the fit's unit | refuses before any refit, `INVALID_DECLARATION` | W5 |
 | augmented-trial and projection results | refused as today, before the sampling rule | existing tests |
-| variable-importance candidates | each candidate runs its own sampled analysis on the same `S` (same root seed, same rows) | W8 |
+| variable-importance candidates | each candidate runs its own sampled analysis; they share `S` when they share a root seed (explicit `random_state=` or seeded fits, H12) | W8 |
 
 `tests/unit/test_sweep_coverage.py` gains a sampled refutation sweep over every `KINDS` fit that
 `refute` admits (each either runs a two-test sampled call or meets its pinned refusal), and the
@@ -128,25 +138,33 @@ the `refute()` docstring, and the X106 roadmap contract row (h).
 
 `tests/unit/test_refute_sampled.py`, small fits with GLM learners, each under a few seconds.
 
-- **W1 identity (D1).** For a point fit, a clustered point fit, a longitudinal fit, a structural
-  fit and a continuous-survival fit: `refute(fit, sample_limit=m, random_state=s, tests=...)` has
-  every test's values, reading, verdict and detail equal, bitwise, to `refute(baseline, tests=...,
-  random_state=s)` where `baseline` is the stored estimator refitted on the rows the documented
-  child seed draws. Mutation control: a wrapper that passes the full result to the inner call, or
-  draws `S` from the shared generator, fails W1.
+- **W1 identity (D1), reference built independently (H6).** The rows come from
+  `default_rng(SeedSequence([s, 5]).spawn(1)[0] state).choice(N, m, replace=False)` written out
+  in the test, and the reference is the user-level fit of the frame rows `frame.iloc[S]` with the
+  same estimator settings and `random_state=s` (H1), then `refute(reference, random_state=s)`;
+  every test's values, reading, verdict and detail equal the sampled call's, bitwise. Fixtures:
+  point, clustered point, weighted, known treatment mechanism, strata, a band-rank placebo (pins
+  a fresh request: `placebo_bands` caches the full data's bands), `split_plan=`, longitudinal,
+  structural, continuous survival, and a `simultaneous=True` fit. After a sampled call an
+  unsampled `refute` of the same fit is bitwise what it was before. Mutation control: a wrapper
+  that passes the full result to the inner call, or draws `S` from the shared generator, fails.
 - **W2 non-binding.** `sample_limit >= N` equals `sample_limit=None` bitwise and records
   `applied=False`; `sample_limit=None` equals main (the existing refute tests stay green
   unchanged).
 - **W3 no full-data reference (nonzero witness).** On a fit whose full estimate and SE differ
-  from the sampled baseline's: every `original` is the baseline estimate; the subset `rho`
-  recomputed with the full SE and unit count differs from the reported one; the negative-control
-  `z` uses the baseline's SE. A mutation that reads `result[estimand]` for the reference fails it.
+  from the sampled baseline's: every `original` is the baseline estimate, and the subset `rho`
+  recomputed with the full SE and unit count differs from the reported one (H4: the control `z`
+  reads the control refit's own SE, so it has no clause here; W4's misaligned-control witness
+  covers the control). A mutation that reads `result[estimand]` for the reference fails it.
+- **W3b sample departures (H1).** A sample that loses an arm, a node's treatment level or a
+  stratum raises `DataError` before any refit; a sample on which a binary covariate is constant
+  withholds every verdict, names the column, and records it in `departures`.
 - **W4 sample law.** Exactly `m` units; on a clustered fit every row of every drawn cluster and
   no row of another (no partial cluster); panel units keep every node and their `nan` pattern;
   weights renormalised to mean one on `S`; `negative_control_outcome` (both shapes) and
   `future_treatment_control` subset with the same rows (nonzero witness: a misaligned control
-  changes `z`). Over 2,000 seeds on a 50-unit fit, each unit's inclusion frequency is within a
-  binomial 99.9% band of `m/N` (cheap: draws only).
+  changes `z`). Over 2,000 seeds on a 50-unit fit, one chi-squared test of uniform inclusion
+  counts at 0.001 (H9), and the same seed on permuted outcome and treatment draws the same `S`.
 - **W5 refusals.** Malformed keywords raise `ValueError` before any refusal; the split-plan and
   mismatch refusals raise `CapabilityError` with zero refits (an instrumented estimator counts
   refits); `refute_refusal`, the capability row, `planned_refits` and `refute` give the same
@@ -156,7 +174,8 @@ the `refute()` docstring, and the X106 roadmap contract row (h).
   refit and every test with the counts `refute` makes on the sampled rows (an instrumented run's
   refit count equals `total_refits`; learner fits within the upper bound).
 - **W7 checkpoint.** A sampled call's directory refuses an unsampled call, a different limit and
-  a different seed, naming "sampling" (or "seeds"); an interrupted sampled call resumed equals an
+  a different seed, naming "sampling" (or "seeds"), and a resume whose baseline moved (patched
+  refit) refuses naming the sampled baseline (H10); an interrupted sampled call resumed equals an
   uninterrupted one bitwise; an unsampled directory's request digest is unchanged by this PR.
 - **W8 facade.** `CausalStudy` diagnostics `refute(sample_limit=...)` caches under a key that
   differs from the unsampled call; `planned_refits` through the facade matches the function;
@@ -184,14 +203,14 @@ random_state=seed)` (the full cells call it with `sample_limit=None`).
 
 | cell | units | `m` | `n` | `m/n` | trials | role |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| I2-F | subjects | 2,000 | 2,000 | 1 | 400 | full rule at `n = m` (registered configuration) |
-| I2-H | subjects | 2,000 | 4,000 | 0.5 | 400 | sampled |
-| I2-T | subjects | 2,000 | 20,000 | 0.1 | 400 | sampled |
-| I1-F | subjects | 1,000 | 1,000 | 1 | 400 | full rule at a smaller `n` (below the registered `n_min`; statistics only) |
-| I1-T | subjects | 1,000 | 10,000 | 0.1 | 400 | sampled |
-| C-F | clusters of 5 | 400 clusters | 400 | 1 | 400 | full rule, clustered |
-| C-H | clusters of 5 | 400 | 800 | 0.5 | 400 | sampled |
-| C-T | clusters of 5 | 400 | 4,000 | 0.1 | 400 | sampled |
+| I2-F | subjects | 2,000 | 2,000 | 1 | 1,000 | full rule at `n = m` (registered configuration) |
+| I2-H | subjects | 2,000 | 4,000 | 0.5 | 1,000 | sampled |
+| I2-T | subjects | 2,000 | 20,000 | 0.1 | 1,000 | sampled |
+| I1-F | subjects | 1,000 | 1,000 | 1 | 1,000 | full rule at a smaller `n` (below the registered `n_min`; statistics only) |
+| I1-T | subjects | 1,000 | 10,000 | 0.1 | 1,000 | sampled |
+| C-F | clusters of 5 | 400 clusters | 400 | 1 | 1,000 | full rule, clustered |
+| C-H | clusters of 5 | 400 | 800 | 0.5 | 1,000 | sampled |
+| C-T | clusters of 5 | 400 | 4,000 | 0.1 | 1,000 | sampled |
 | P-4k | subjects | full | 4,000 | 1 | 50 | full rule at moderate `n` (power comparison) |
 | P-20k | subjects | full | 20,000 | 1 | 50 | full rule at moderate `n` (power comparison) |
 
@@ -203,29 +222,36 @@ power sizing, are settled in the study declaration and its pre-queue review.
 placebo `t` p-value, the subset `rho` p-value and the negative-control `z` p-value (two-sided at
 0.05), the printed verdicts, and the sampled baseline's estimate and SE beside the full fit's.
 
-**Gates** (declared before the run; counts from the binomial, computed in the design test
-`tests/unit/test_refuter_sampled_design.py`, never copied):
+Every `-F` cell fits at seed `s` and refutes at `s` (`random_state=None` on a fit seeded `s`),
+the sampled path's seed structure (H5).
 
-- *Size, absolute* (i.i.d. cells I2-*, I1-*): rejections per rule at most `K` of 400, with `K`
-  set so a rule of true size 0.05 passes with probability at least 0.999 per reading and the
-  family of 15 readings at least 0.98, and a rule of size 0.10 fails with probability at least
-  0.9.
-- *Size, relative to the full rule at `n = m`* (every sampled cell, including the clustered
-  ones, whose absolute size is not registered): the two-sample difference of rejection rates
-  against the matching `-F` cell lies inside a declared equivalence margin (±0.05 by a two
-  one-sided test at 0.05 each side), sized so equal rates pass with probability at least 0.95
-  per reading.
-- *Power*: trials 0 to 49 of each `m = 2,000` and clustered cell also run the X82 defects (stale
-  rows for the placebo, half and double SE for the subset, the confounded control for the
-  negative control), sized in the design test for per-trial power at least 0.95 at `m = 2,000`;
-  pass at no fewer than 38 detections of 50. At `m = 1,000` and in P-4k and P-20k the same defects
-  are read and reported, not gated: they show what sampling costs in power against the full rule
-  at moderate `n`.
-- *Mutation control (the rejected reference)*: in the sampled cells with `m/n = 0.1`, the subset
-  `rho` and the control `z` recomputed with the full fit's estimate, SE and unit count (what a
-  sliced implementation would read; costs no fit) must reject in at least the count a declared
-  power computation gives (null rate of the mutated `z` is about 0.54 at `m/n = 0.1`). A study
-  that cannot see this mutation fails.
+**Gates** (declared before the run; counts from the binomial, computed in the design test
+`tests/unit/test_refuter_sampled_design.py`, never copied). One family-wise target (H3): the
+probability of at least one false red across every gated reading, when the sampled path is D1
+and the X82 rules have size 0.05 and the declared power, is at most 0.05. At 1,000 trials:
+
+- *Size, absolute* (I2-F, I2-H, I2-T; 9 readings): at most `K = 73` rejections of 1,000 (a rule
+  of size 0.05 passes with probability 0.99935, one of size 0.10 fails with 0.998). I1 and the
+  clustered cells' absolute sizes are reported, not gated (H7, H8): I1 sits below the registry's
+  `n_min` and covariates-per-row bound, and no clustered rule is registered.
+- *Size, relative to the full rule at `n = m`* (I2-H, I2-T, I1-T, C-H, C-T; 15 readings): a two
+  one-sided test of the difference of rejection rates against the matching `-F` cell, margin
+  ±0.05 at 0.05 each side; equal rates of 0.05 pass with probability 0.99932 per reading (0.9976
+  at 0.06), the family 0.990.
+- *Power*: trials 0 to 49 of each I2 cell also run the X82 defects (stale rows for the placebo,
+  half and double SE for the subset, the confounded control for the negative control), sized in
+  the design test for per-trial power at least 0.95 at `m = 2,000`; pass at no fewer than 38
+  detections of 50 (0.9990 per reading at power 0.90; 12 readings, 0.988). A weaker level of each
+  defect, sized for per-trial power about 0.5 at `m = 2,000`, is read in the I2, I1, clustered and
+  P cells and reported, not gated (H8): it shows what sampling costs in power against the full
+  rule at moderate `n`, where the strong level reads near 1 everywhere.
+- Family: 0.99935^9 x 0.990 x 0.988 = 0.972, a false-red probability of 0.028.
+- *Mutation control (the rejected reference)*: in I2-T, I1-T and C-T, the subset `rho`
+  recomputed from each trial's recorded refits with the full fit's SE and unit count (what a
+  sliced implementation would read; costs no fit) is passed through the same absolute and
+  relative gate functions, which must return red (H4). At `m/n = 0.1` that reading multiplies
+  `rho` by about 0.57 and rejects about 0.9 of null trials, so red is certain at 1,000 trials. The
+  control `z` is not mutated: it reads the control refit's own SE (H4).
 - *Verdict scope*: every I2 trial prints a verdict for each rule and every I1 and clustered trial
   prints `passed=None`; checked by code.
 
@@ -234,11 +260,10 @@ X82 rule, routed to the refutation owner, not to H; a red relative or absolute c
 cell whose full partner is green is a defect suspect in the sampled path and is diagnosed first
 (W1's identity on the failing trials' seeds), never re-run to change the count.
 
-**Cost** (to be measured by a 20-trial pilot per cell before the brief): a point trial at 2,000
-rows makes about 42 refits; X82's GLM cells ran at about 18 s per trial, and a 20,000-row fit adds
-about 4 s. About 3,200 size trials plus the power refits and P-4k/P-20k: roughly 20 CPU-hours,
-about 5 to 6 hours on a 4-core cloud runner. It fits the "Python studies under 24 hours run in
-the cloud" rule; a Sonnet-medium runner runs it from a mechanical brief.
+**Cost** (H3; measured by the reviewer's probe, to be confirmed by a 20-trial pilot per cell):
+fit 0.07 s at 2,000 rows and 0.13 s at 20,000, the three-test refute 1.13 s, so a size trial is
+about 1.3 s. 8,000 size trials, the power refits and P-4k/P-20k (about 11 s a trial) come to about
+4 CPU-hours, about an hour on a 4-core cloud runner, run from a mechanical brief.
 
 **Registration.** A `StudyRecord` with its properties (`refuter_size/<cell>__<rule>`,
 `refuter_size_relative/...`, `refuter_power/...`, `refuter_mutation/...`), committed artifacts,
@@ -257,7 +282,8 @@ covariates). Default battery (`placebo`, `random_common_cause`, `subset`).
   alternating processes per arm, median; harness `rows/X106/G1/evidence/2026-11-20/harness/drive_block.py`)
   because single-process times on 4-core containers jump about 25% between modes.
 - **P2 (overhead)**: 300k, `sample_limit=20_000` against `refute()` on the sampled baseline
-  fitted beforehand (the identical inner work); upper 95% bound of the ratio at most 1.10, with
+  fitted beforehand (the identical inner work); pairs sized by plan 2.2's formula on its own
+  pilot, at least 7, REVISE above 30 (H13); upper 95% bound of the ratio at most 1.10, with
   the sampled call's extra time attributed to the baseline refit and the subset build in stage
   markers.
 - **M1 (memory, reported)**: 1m rows, `sample_limit=20_000`: incremental stage RSS of the sampled

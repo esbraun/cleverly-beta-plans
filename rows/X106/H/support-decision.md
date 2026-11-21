@@ -1,6 +1,7 @@
 # X106 part H support decision (M12): what a sampled refutation estimates
 
-Rev 1, 2026-11-21 (cloud thread "Add sampled refutation"). Plan: `rows/X106/plan.md` rev 3,
+Rev 2, 2026-11-21 (cloud thread "Add sampled refutation"). Rev 2 adopts the
+[design review](design-review.md) findings H1, H2, H5, H11 and H12 (H1 and H2 major). Plan: `rows/X106/plan.md` rev 3,
 section 3.8, which asks for this decision before H's design review. Code is cited at
 cleverly-tmle main `cb17f08f`. The [comparison plan](comparison-plan.md) carries out what this
 page decides.
@@ -47,8 +48,19 @@ units, and no other.** Why this holds exactly, not approximately:
 - the sampled procedure applied to them is, by D1, the same deterministic-given-seeds function
   `refute()` applies to an `m`-unit data set.
 
-Hence, unconditionally on the full data, the sampled verdict at `(m, n)` has the same
-distribution as the full-data verdict at `n = m`, for every `n >= m`; size and power do not
+One condition (review H1). The sampled data is the full data's prepared container restricted
+to `S` (`CausalData.subset`, `LongitudinalData.subset`), so it keeps the column set, encodings,
+treatment and strata levels and family resolved on all `n` rows. That equals a fresh preparation
+of the `S` rows whenever `S` shows every treatment level and stratum and no kept column is
+constant or a copy of another on `S`. The call checks this on the drawn rows before the baseline
+refit: a sample that loses a treatment level (at any node) or a stratum is refused with a
+`DataError`, since the fit's estimand is not defined on it; a covariate that becomes constant or
+a duplicate only in the sample is recorded in `RefutationSample.departures` and every verdict is
+withheld with that reason (the statistics still print). The "twin" is the estimator fitted at
+seed `s` and refuted at `s` (the default `random_state=None` call on an `m`-unit fit, review H5).
+
+Hence, under that condition and unconditionally on the full data, the sampled verdict at
+`(m, n)` has the same distribution as the full-data verdict at `n = m`, for every `n >= m`; size and power do not
 depend on `m/n`. The same argument holds for whole clusters when clusters are the i.i.d. unit
 (the fit's cluster-robust inference assumes it). The verdict registry therefore reads the sampled
 baseline's own configuration (`n = m`, its clusters, event counts and covariates per row), and a
@@ -112,12 +124,21 @@ analysis, bitwise equal to `sample_limit=None`, and the report says the limit di
   structural and non-TMLE longitudinal fits get it as a side effect of the shared layer
   (plan 1.2: shared code improves for them; guide/decisions.md 2026-11-14 bars new work that
   extends those estimators, which this is not).
-- **Refusals.** A fit given `split_plan=` refuses `sample_limit=`: the plan labels the `n` rows
-  it was realised on and is checked against them, so the sampled baseline and every refit on `S`
-  would refit a split the fit never ran (the reasoning of `_refuse_row_set_under_plan`,
-  `refute.py:1724-1765`). This is a permanent property of a supplied plan, not a gap, so it names
-  no roadmap id; the alternative is to refit without `split_plan=`. `sampling="units"` on a
-  clustered fit and `sampling="clusters"` on an unclustered fit refuse for D5's reason.
+- **Split plans (review H2).** Every plan a fit accepts records how `random_partition` drew
+  each repeat (scheme, requested folds, seed; `crossfit.py:366-392`), and that draw reads no
+  data. The sampled baseline runs under the plan those records draw on the sampled units, bound
+  to the sampled data, which is the plan a caller would build for an `m`-unit fit; the inner tests
+  then treat it as any plan fit (bootstrap tests refuse a plan as they do today). No refusal.
+- **Refusals.** `sampling="units"` on a clustered fit and `sampling="clusters"` on an
+  unclustered fit refuse for D5's reason; an unclustered `sample_limit` below the 10 rows a fit
+  needs refuses (review H14). All are `INVALID_DECLARATION` before any refit and name no roadmap
+  id, since none is a missing capability.
+- **Several fits on one call (review H12).** The variable-importance fan-out passes the same
+  keywords to each candidate; candidates read the same sample only when they share a root seed
+  (an explicit `random_state=` or seeded fits). The docstring says so.
+- **Plan 3.8's wording (review H11).** "Carries no full-data calibrated verdict" is read as: no
+  verdict of the `n`-unit rule is inherited; a verdict of the `m`-unit rule prints where the
+  registry covers `m`. Plan 3.8 gains this line in the same plans PR.
 - **Order of refusals.** Every refusal the full-data request meets, and every sampling refusal,
   comes before any refit. A refusal that depends on the sampled rows themselves (a sample with an
   arm and no event, a band-rank placebo draw outside the sampled support) is decided by the inner

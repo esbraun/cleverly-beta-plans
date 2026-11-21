@@ -408,7 +408,10 @@ Before H's design review, a support decision states (M12): the estimand of a sam
 the outer-sample reference for the bootstrap and subset refuters. The registered study is
 parameterized by m and m/n (iid and whole clusters), at sizes it can afford, and reads size under
 each null and power against a declared alternative, compared with the full-data refuter at
-moderate n. Default `None` keeps the full-data analysis. Option table: point, longitudinal,
+moderate n. Default `None` keeps the full-data analysis. (H support decision rev 2: "no
+full-data calibrated verdict" means the `n`-unit rule's verdict is never inherited; the sampled
+analysis prints the `m`-unit rule's verdict where the registry covers a fit of `m` units, by the
+exchangeability argument of `rows/X106/H/support-decision.md` D3.) Option table: point, longitudinal,
 structural and continuous-survival adapters each apply it or refuse with a reason code and
 roadmap id. H starts after G (it reuses G1's replayable draws).
 
