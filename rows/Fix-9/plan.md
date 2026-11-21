@@ -2668,6 +2668,26 @@ studies: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and its scr
   two limits) and the grid row (54/60, 40/42).
 - [x] `mtp-pricing-censored`: not regenerated (G4: estimate, SE and initial estimate exact;
   limits moved only by main's intervals, already in main's screens); nothing to land.
+- [x] `vector-mtp` (Q2): run `f949ed79` at `58538bfa` landed on `fix9/landing` (merge `a6a14776`,
+  bookkeeping `a9cd3fbc`, pushed). Properties 36/36, performance 40/40, equivalence 20/20 on both
+  sides, no flip. As predicted (table above: density cells `T33.density`, `T34`; classifier cells
+  unmoved), only the density-route estimates move: the mixed-law primaries (up to 9.0e-3 estimate,
+  both implementations, since `lmtp` reads the ratios `cleverly` computes) and every density,
+  double-robustness and necessity property cell (up to 2.3e-2); the classifier cells and the
+  categorical and ordered-classifier primaries keep estimate and SE (at most 9e-15). Attribution
+  refits (2 primary samples per scenario, one replicate of every property fit set): `1231ef9c`
+  reproduces the old estimates and SEs (at most 1.8e-15) and differs only in interval ends (main's
+  shipped intervals since the old run at `40a39a1a`); `58538bfa` on a clean tree reproduces the new
+  rows to 1.3e-15, so the manifest's `cleverly_worktree_clean: false` moved nothing (every recorded
+  module matches `58538bfa`). The run commit says jobs 16; the brief said 8 workers.
+  Bookkeeping: `CURRENT` entry and asymmetric row `current`; interval row 23,20,0.011 ->
+  23,11,0.0145, neutral, no flip (one crossing that is no flip,
+  `double_robustness/longitudinal_vector_ordered_density__outcome_wrong`); generator tables, lowest
+  coverage 0.9320 -> 0.9330 on the page and the grid (worst bias 0.0464 unchanged); page status
+  paragraph and largest point-pair gap 1.25e-5 -> 1.21e-5 (0.6% of margin); the 459/479
+  `PositivityWarning` paragraph re-checked on the merged tree over all 1,000 samples (same two, 3 to
+  20 rows); provenance note for the three recorded modules main changed. Not a band-wave study, no
+  `POST_FLIP` entry; no support note, ledger or disposition change.
 - [x] Notebooks: `sequential-pricing.ipynb` and `dose-response.ipynb` re-executed on `58538bfa`,
   with the sequential-pricing prose, probes and `tutorial_semantics/sequential_pricing.py`.
 
