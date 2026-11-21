@@ -6,13 +6,16 @@ CPU-h figures use the pilot's cloud seconds, as `runner-brief-bootstrap-full.md`
 
 ## Summary
 
-| study | declared | after the code change (bitwise) | plus futility look | plus B = 200 (option, not recommended) |
-| --- | ---: | ---: | ---: | ---: |
-| `continuous-survival-bootstrap` (gated, R = 3,200, B = 500) | 580 | 468 | 468 worst case, 234 if it stops; expected 333 to 454 | 188 (134 to 182 with the look) |
-| `continuous-survival-bootstrap-cross-fitted` (reported, R = 1,000, B = 500) | 482 | 446 | n/a (reported) | 179 |
-| total | 1,062 | 914 | expected 780 to 900 | about 320 to 370 |
-| Fix-9 Q4 `mtp-boundaries` regeneration (mid-run) | about 520 local | leave as is | | |
-| X54 part E `few-cluster-adaptive-learners` | 279 | leave as is | | |
+Opus-medium review: `review-study-shortening.md` (code: merge after fixes, applied; design:
+approve with changes: the futility look is dropped, below).
+
+| study | declared CPU-h | after the code change (bitwise) | with B = 200 (option, not recommended) |
+| --- | ---: | ---: | ---: |
+| `continuous-survival-bootstrap` (gated, R = 3,200, B = 500) | 580 | 468 | 188 |
+| `continuous-survival-bootstrap-cross-fitted` (reported, R = 1,000, B = 500) | 482 | 446 | 179 |
+| total | 1,062 | 914 | 367 |
+| Fix-9 Q4 `mtp-boundaries` regeneration (mid-run) | as briefed | leave as is | |
+| X54 part E `few-cluster-adaptive-learners` | 279 | leave as is | |
 
 "X6 PR D bootstrap (~3,000 CPU-h)" in the coordinator's list is the same pair of records: the
 2,300 to 3,500 CPU-h figure was the plan-time estimate before the pilot sized them at 1,062.
@@ -37,9 +40,21 @@ estimate, percentile and BCa limit is bit for bit unchanged (checked on 2 x 20 i
 `test_a_replicate_is_the_fit_of_its_resampled_frame` now asserts it on every draw). Speed:
 1.24x in sample, 1.08x cross-fitted. Neither record reads `bootstrap.std_errors`, so no
 declared reading moves and the declaration needs no change; the pilot's seconds are now an
-over-estimate. cleverly-tmle branch `claude/project-thread-1phcf3` (551582c4).
+over-estimate. cleverly-tmle branch `claude/project-thread-1phcf3` (551582c4, review fixes 8af39646: a band-less replicate is sized at the influence-curve peak in the memory model).
 
-## Lever 2, recommended: a declared futility look in the gated record
+## Lever 2, dropped after review: a declared futility look
+
+A futility stop at 1,600 fits (any gated row's conditional probability of reaching 2,924
+covered below 0.01) keeps the gate valid, since it can only end a run red, and costs at most
+1 point of power. The review rejected declaring it as written: a stop narrates under-coverage
+on 1,600 draws where `guide/studies.md` (Sizing, coverage readings) asks for 3,000; the
+declared paired-Wald diagnosis of a red row loses power (0.85 against 0.99 on the weakest row);
+the calibration table loses the resolution R = 3,200 was kept for; and the expected saving is
+about 3% at the pilot's plug-in coverages, large only where the run is red anyway. It would
+also need a driver interim mode, a registry field for a stopped record and a re-declaration.
+Not adopted.
+
+### The futility simulation, for the record
 
 The gate (lower 99% Clopper-Pearson limit of coverage at least 0.90 on 12 rows, SE-ratio
 interval inside (0.80, 1.20), bias within 0.2 SD) needs at least 2,924 of 3,200 covered per row.
@@ -68,7 +83,7 @@ Implementation: the driver runs replicates 0 to 1,599, reads the look by code, a
 stops and copies the artifacts or continues on the same seeds (replicate streams are keyed by
 index, so the continued run equals the unstaged one).
 
-## Lever 3, offered, not recommended: B = 200 refits per fit
+## Lever 3, offered, not recommended (Eric's card): B = 200 refits per fit
 
 The gated quantities barely depend on B: the mean bootstrap SE's B-noise averages out over
 3,200 fits (well under 0.1% against the 1.25% noise of the empirical SD), and the percentile
@@ -94,6 +109,10 @@ and the record would then validate B = 200 while the docs recommend 500. Eric's 
   on a fit's own draws, so it cannot replace the gate.
 - Nested B = 200 on all fits plus B = 500 on a subset with a control-variate correction: the
   combined coverage estimate loses the exact Clopper-Pearson reading and saves about 1.4x.
+- Skip a replicate's whole final pass (review finding 13): the off-grid reader and a
+  whole-state rebuild that runs when every block is kept and is then discarded. Bitwise, about
+  5 to 8% in sample, less cross-fitted; the same discarded rebuild runs on ordinary fits. A
+  follow-up for X106-style work; not needed before these runs.
 - Further walk speedups (step trials' `cumsum`, Cox Hessian second moments): exact rewrites
   belong to X106-style acceptance work, not this run.
 
