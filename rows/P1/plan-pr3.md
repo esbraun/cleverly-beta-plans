@@ -1042,3 +1042,11 @@ and 0.5, the `D_A` witness by `p1pr3/da_AW1.py`, and the L-Q figures and cell co
 | N9 weights, `target_weights`, curve OVB rows | rows added; `_axis_target_moved` branch; curve-family OVB rows stay refused | 1.3, 1.6 |
 | found while applying S5 | the point-family `corrections` row opens `correction_check` on a DRTMLE projection fit, which is per arm only, and the curve-family `corrections` text becomes false for a DRTMLE curve. Both added with tests | 1.6, 3.1 step 8 |
 | coordinator Q2 to Q6 | answers recorded; R-ovb-ratio recoded to `IMPLEMENTATION_GAP` X82; `reopened_by` P1 then F42; R-curve-ep keeps the shipped text, reason and roadmap until PR 4 | 11, 1.5 |
+
+## Implementation correction (after `impl-review-pr3.md`)
+
+| finding | change | where |
+| --- | --- | --- |
+| F1 known-mechanism predictions at the untargeted `Q` | recomputed at the targeted limit, epsilon (-0.0795, 0.0700): SD of `D* - D_A` 0.0157 / 0.0162, of `D*` 0.0163 / 0.0171, d_star ratios 1.039 / 1.057 (both inside the calibration band, so the study has no `D_A` witness; the fast-tier exact-law curve test is the witness); ladder -0.698 / -0.887 / -1.122 and -0.518 / -0.659 / -0.835; plug-in witness +5.35 / -4.86 SD; `dr_glm` 1.189 / 1.000 unchanged; sizing unchanged (3,600 / 5,600 / 10,800). A fit at n = 60,000 reads d_star 1.01 to 1.04, so the figures stay labelled predictions | 5.1, 5.3, 6.2; code `6549caff` |
+| F2, F3 residual mask | relative tolerance, rounding witness, bridge test extended to sigma^2, bound and robustness value | 3.5, 4.4; `3e0ce204` |
+| F4, nits | `correction_check` term-index witness at K = 2 and 3; `guard=()` curve corrections row mirrors the fit's refusal | 3.1, 4.1; `e0511702` |
