@@ -1,0 +1,128 @@
+===== properties 94 94 {'both': 94, 'left_only': 0, 'right_only': 0} passed 94 94 flips 0
+===== performance-tests 22 22 {'both': 22, 'left_only': 0, 'right_only': 0} passed 22 22 flips 0
+===== coverage-controls 14 14 {'both': 14, 'left_only': 0, 'right_only': 0} passed 14 14 flips 0
+
+===== replicates.parquet: per scenario/estimand, max |d| estimate and std_error
+                                                                          rows        max_de  moved        max_ds
+scenario                       estimand                                                                          
+atom_ltmle_tail                ate_regimen[p5 vs natural]                 1800  4.833821e-04   1800  1.127265e-04
+atom_ltmle_tail_policy         ate_regimen[p5 vs natural]                 1800  4.833821e-04   1800  2.282754e-04
+                               ey_regimen[p5]                             1800  4.833821e-04   1800  1.966241e-04
+atom_sdr_tail                  ate_regimen[p5 vs natural]                 1800  5.740044e-04   1800  1.440479e-04
+atom_sdr_tail_policy           ate_regimen[p5 vs natural]                 1800  5.740044e-04   1800  1.440479e-04
+                               ey_regimen[p5]                             1800  5.740044e-04   1800  1.357648e-04
+p4_ltmle_tail                  ate_regimen[p4 vs natural]                 1800  2.442491e-15      0  5.204170e-18
+                               ey_regimen[p4]                             1800  2.220446e-16      0  5.204170e-18
+p4_sdr_tail                    ate_regimen[p4 vs natural]                 1800  2.220446e-16      0  8.673617e-18
+                               ey_regimen[p4]                             1800  2.220446e-16      0  7.806256e-18
+pricing_ltmle_tau3_tail        ate_regimen[price_down vs natural_prices]  1800  2.331468e-15      0  6.938894e-18
+                               ey_regimen[price_down]                     1800  3.330669e-16      0  8.673617e-18
+pricing_ltmle_tau3_tail_policy ate_regimen[price_down vs natural_prices]  1800  2.331468e-15      0  2.338962e-13
+                               ey_regimen[price_down]                     1800  3.330669e-16      0  2.205736e-13
+pricing_ltmle_tau5_tail        ate_regimen[price_down vs natural_prices]  1800  7.216450e-15      0  2.602085e-18
+                               ey_regimen[price_down]                     1800  2.220446e-16      0  2.602085e-18
+pricing_sdr_tau3_tail          ate_regimen[price_down vs natural_prices]  1800  3.330669e-16      0  5.204170e-18
+                               ey_regimen[price_down]                     1800  3.330669e-16      0  5.204170e-18
+pricing_sdr_tau3_tail_policy   ate_regimen[price_down vs natural_prices]  1800  3.330669e-16      0  3.189306e-13
+                               ey_regimen[price_down]                     1800  3.330669e-16      0  3.023467e-13
+pricing_sdr_tau5_tail          ate_regimen[price_down vs natural_prices]  1800  2.220446e-16      0  6.938894e-18
+                               ey_regimen[price_down]                     1800  2.220446e-16      0  6.938894e-18
+
+===== property-replicates.parquet: per property/cell
+merge {'both': 318400, 'left_only': 0, 'right_only': 0}
+                                                                        rows        max_de  moved        max_ds  nan_m  nan_r
+property              cell                                                                                                   
+interval_calibration  p4_sdr_twin__correctly_specified                  4000  2.553513e-14      0  3.541438e-15      0      0
+                      p4_sdr_twin__noise_control                        4000  2.553513e-14      0  3.541438e-15      0      0
+                      p4_sdr_twin__shrunken_se_control                  4000  2.553513e-14      0  2.479354e-15      0      0
+                      p4_twin__correctly_specified                      4800  7.438494e-15      0  1.283695e-16      0      0
+                      p4_twin__noise_control                            4800  7.438494e-15      0  1.283695e-16      0      0
+                      p4_twin__shrunken_se_control                      4800  7.438494e-15      0  8.977194e-17      0      0
+                      p5_sdr_twin__correctly_specified                  4000  4.897740e-04   4000  1.557932e-04      0      0
+                      p5_sdr_twin__noise_control                        4000  4.897740e-04   4000  1.557932e-04      0      0
+                      p5_sdr_twin__shrunken_se_control                  4000  4.897740e-04   4000  1.090553e-04      0      0
+                      p5_twin__correctly_specified                      4000  5.164849e-04   4000  1.082849e-04      0      0
+                      p5_twin__noise_control                            4000  5.164849e-04   4000  1.082849e-04      0      0
+                      p5_twin__shrunken_se_control                      4000  5.164849e-04   4000  7.579942e-05      0      0
+                      up_oracle_tau5_twin__correctly_specified          6400  3.330669e-15      0  2.671474e-16      0      0
+                      up_oracle_tau5_twin__noise_control                6400  3.330669e-15      0  2.671474e-16      0      0
+                      up_oracle_tau5_twin__shrunken_se_control          6400  3.330669e-15      0  1.873501e-16      0      0
+policy_calibration    p4_ltmle__coverage_floor_control                  3600  1.715719e-02   3600  9.144124e-03      0      0
+                      p4_ltmle__inflated_se_control                     3600  1.715719e-02   3600  2.133629e-02      0      0
+                      p4_ltmle__noise_control                           3600  1.715719e-02   3600  1.524021e-02      0      0
+                      p4_ltmle__option                                  3600  1.715719e-02   3600  1.524021e-02      0      0
+                      p4_ltmle__shrunken_se_control                     3600  1.715719e-02   3600  1.066814e-02      0      0
+                      p4_ltmle__wald                                    3600  1.715719e-02   3600  1.524021e-02      0      0
+                      p4_sdr__coverage_floor_control                    3600  2.038640e-02   3600  1.101261e-02      0      0
+                      p4_sdr__inflated_se_control                       3600  2.038640e-02   3600  2.569608e-02      0      0
+                      p4_sdr__noise_control                             3600  2.038640e-02   3600  1.835434e-02      0      0
+                      p4_sdr__option                                    3600  2.038640e-02   3600  1.835434e-02      0      0
+                      p4_sdr__shrunken_se_control                       3600  2.038640e-02   3600  1.284804e-02      0      0
+                      p4_sdr__wald                                      3600  2.038640e-02   3600  1.835434e-02      0      0
+policy_variance       boundaries_ltmle_p4__ate__coverage_floor_control  3600  1.124395e-02   3600  7.462327e-03      0      0
+                      boundaries_ltmle_p4__ate__option                  3600  1.124395e-02   3600  1.243721e-02      0      0
+                      boundaries_ltmle_p4__ate__wald                    3600  1.124395e-02   3600  1.243721e-02      0      0
+                      boundaries_ltmle_p4__ey__coverage_floor_control   3600  1.124395e-02   3600  7.435914e-03      0      0
+                      boundaries_ltmle_p4__ey__option                   3600  1.124395e-02   3600  1.239319e-02      0      0
+                      boundaries_ltmle_p4__ey__wald                     3600  1.124395e-02   3600  1.239319e-02      0      0
+                      boundaries_sdr_p4__ate__coverage_floor_control    3600  1.154654e-02   3600  6.447294e-03      0      0
+                      boundaries_sdr_p4__ate__option                    3600  1.154654e-02   3600  1.074549e-02      0      0
+                      boundaries_sdr_p4__ate__wald                      3600  1.154654e-02   3600  1.074549e-02      0      0
+                      boundaries_sdr_p4__ey__coverage_floor_control     3600  1.154654e-02   3600  6.418161e-03      0      0
+                      boundaries_sdr_p4__ey__option                     3600  1.154654e-02   3600  1.069694e-02      0      0
+                      boundaries_sdr_p4__ey__wald                       3600  1.154654e-02   3600  1.069694e-02      0      0
+                      pricing_learned_ltmle_tau5__ate__option           1000  8.665320e-04    822  6.293469e-04      0      0
+                      pricing_learned_ltmle_tau5__ate__wald             1000  8.665320e-04    822  6.293469e-04      0      0
+                      pricing_learned_ltmle_tau5__ey__option            1000  8.665320e-04    822  6.345123e-04      0      0
+                      pricing_learned_ltmle_tau5__ey__wald              1000  8.665320e-04    822  6.345123e-04      0      0
+                      pricing_learned_sdr_tau5__ate__option             1000  4.262925e-04    850  2.169512e-04      0      0
+                      pricing_learned_sdr_tau5__ate__wald               1000  4.262925e-04    850  1.547130e-04      0      0
+                      pricing_learned_sdr_tau5__ey__option              1000  4.262925e-04    850  2.147478e-04      0      0
+                      pricing_learned_sdr_tau5__ey__wald                1000  4.262925e-04    850  1.569191e-04      0      0
+                      pricing_ltmle_tau2__ate__coverage_floor_control   3600  1.887379e-15      0  7.476225e-14      0      0
+                      pricing_ltmle_tau2__ate__option                   3600  1.887379e-15      0  1.246035e-13      0      0
+                      pricing_ltmle_tau2__ate__wald                     3600  1.887379e-15      0  1.734723e-18      0      0
+                      pricing_ltmle_tau2__ey__coverage_floor_control    3600  4.440892e-16      0  6.596720e-14      0      0
+                      pricing_ltmle_tau2__ey__option                    3600  4.440892e-16      0  1.099450e-13      0      0
+                      pricing_ltmle_tau2__ey__wald                      3600  4.440892e-16      0  3.469447e-18      0      0
+                      pricing_ltmle_tau5__ate__coverage_floor_control   6000  3.552714e-15      0  5.588759e-13      0      0
+                      pricing_ltmle_tau5__ate__inflated_se_control      6000  3.552714e-15      0  1.304044e-12      0      0
+                      pricing_ltmle_tau5__ate__option                   6000  3.552714e-15      0  9.314598e-13      0      0
+                      pricing_ltmle_tau5__ate__wald                     6000  3.552714e-15      0  4.857226e-17      0      0
+                      pricing_ltmle_tau5__ey__coverage_floor_control    6000  4.440892e-16      0  5.530836e-13      0      0
+                      pricing_ltmle_tau5__ey__inflated_se_control       6000  4.440892e-16      0  1.290534e-12      0      0
+                      pricing_ltmle_tau5__ey__option                    6000  4.440892e-16      0  9.218078e-13      0      0
+                      pricing_ltmle_tau5__ey__wald                      6000  4.440892e-16      0  4.163336e-17      0      0
+                      pricing_sdr_tau2__ate__coverage_floor_control     3600  4.440892e-16      0  7.137520e-14      0      0
+                      pricing_sdr_tau2__ate__option                     3600  4.440892e-16      0  1.189587e-13      0      0
+                      pricing_sdr_tau2__ate__wald                       3600  4.440892e-16      0  3.469447e-18      0      0
+                      pricing_sdr_tau2__ey__coverage_floor_control      3600  4.440892e-16      0  6.354899e-14      0      0
+                      pricing_sdr_tau2__ey__option                      3600  4.440892e-16      0  1.059153e-13      0      0
+                      pricing_sdr_tau2__ey__wald                        3600  4.440892e-16      0  3.469447e-18      0      0
+                      pricing_sdr_tau5__ate__coverage_floor_control     6000  4.440892e-16      0  6.832174e-13      0      0
+                      pricing_sdr_tau5__ate__inflated_se_control        6000  4.440892e-16      0  1.594169e-12      0      0
+                      pricing_sdr_tau5__ate__option                     6000  4.440892e-16      0  1.138693e-12      0      0
+                      pricing_sdr_tau5__ate__wald                       6000  4.440892e-16      0  4.163336e-17      0      0
+                      pricing_sdr_tau5__ey__coverage_floor_control      6000  4.440892e-16      0  6.750486e-13      0      0
+                      pricing_sdr_tau5__ey__inflated_se_control         6000  4.440892e-16      0  1.575108e-12      0      0
+                      pricing_sdr_tau5__ey__option                      6000  4.440892e-16      0  1.125079e-12      0      0
+                      pricing_sdr_tau5__ey__wald                        6000  4.440892e-16      0  4.163336e-17      0      0
+reporting_calibration up_learned_classifier_tau5_twin__wald             6400  4.587076e-04   4838  1.460195e-04      0      0
+sdr_default_pseudo    p4_sdr__superlearner__option                      1200  1.513403e-02   1200  1.155347e-02      0      0
+                      p4_sdr__superlearner__wald                        1200  1.513403e-02   1200  1.155347e-02      0      0
+tail_option           p4_ltmle_tail__ate__option                         400  2.109424e-15      0  3.548984e-14      0      0
+                      p4_ltmle_tail__ate__wald                           400  2.109424e-15      0  6.071532e-18      0      0
+                      p4_ltmle_tail__ey__option                          400  1.110223e-16      0  3.399538e-14      0      0
+                      p4_ltmle_tail__ey__wald                            400  1.110223e-16      0  6.938894e-18      0      0
+                      p4_sdr_tail__ate__option                           400  1.110223e-16      0  3.968527e-14      0      0
+                      p4_sdr_tail__ate__wald                             400  1.110223e-16      0  1.301043e-17      0      0
+                      p4_sdr_tail__ey__option                            400  1.110223e-16      0  3.794014e-14      0      0
+                      p4_sdr_tail__ey__wald                              400  1.110223e-16      0  1.214306e-17      0      0
+                      pricing_ltmle_tau5_tail__ate__option               400  6.439294e-15      0  2.153746e-14      0      0
+                      pricing_ltmle_tau5_tail__ate__wald                 400  6.439294e-15      0  2.602085e-18      0      0
+                      pricing_ltmle_tau5_tail__ey__option                400  2.220446e-16      0  2.160338e-14      0      0
+                      pricing_ltmle_tau5_tail__ey__wald                  400  2.220446e-16      0  2.602085e-18      0      0
+                      pricing_sdr_tau5_tail__ate__option                 400  2.220446e-16      0  6.239433e-08      0      0
+                      pricing_sdr_tau5_tail__ate__wald                   400  2.220446e-16      0  4.336809e-18      0      0
+                      pricing_sdr_tau5_tail__ey__option                  400  2.220446e-16      0  6.187495e-08      0      0
+                      pricing_sdr_tau5_tail__ey__wald                    400  2.220446e-16      0  5.204170e-18      0      0
