@@ -20,7 +20,7 @@ cross-fitted one, if nothing else runs.
 ## Where and how to run
 
 1. Start from `main` at the merge commit of esbraun/cleverly-tmle **#746** (the bit-for-bit
-   replicate speedup; the X6 thread fills in the SHA when it merges) or later. The declaration is
+   replicate speedup; the thread "Shorten long study runs" fills in the SHA when it merges) or later. The declaration is
    #744 (a8e83edd); any
    later main is fine if `pilot_refusals()` of both regeneration scripts still returns `[]`). Create a branch `claude/x6-bootstrap-runs` at that commit and push it, so `HEAD` equals its
    upstream (the run guard refuses otherwise). Keep the tree clean; edit nothing during the run.
