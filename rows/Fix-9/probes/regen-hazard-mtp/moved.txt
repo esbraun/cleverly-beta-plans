@@ -1,0 +1,111 @@
+===== replicates {'both': 115200, 'left_only': 0, 'right_only': 0}
+                                                                        rows  moved        max_de
+implementation scenario            estimand                                                      
+cleverly       gaussian_classifier ate_regimen[shift vs natural @ t=1]  2400   2400  4.829999e-04
+                                   ate_regimen[shift vs natural @ t=2]  2400   2400  7.656176e-04
+                                   ate_regimen[shift vs natural @ t=3]  2400   2400  9.112807e-04
+                                   ate_regimen[shift vs natural @ t=4]  2400   2400  7.422175e-04
+                                   ate_regimen[shift vs natural @ t=5]  2400   2400  7.280874e-04
+                                   risk_regimen[natural @ t=1]          2400      9  1.622844e-11
+                                   risk_regimen[natural @ t=2]          2400     49  3.881334e-11
+                                   risk_regimen[natural @ t=3]          2400     52  2.618494e-11
+                                   risk_regimen[natural @ t=4]          2400     94  7.880102e-11
+                                   risk_regimen[natural @ t=5]          2400     98  3.224687e-11
+                                   risk_regimen[shift @ t=1]            2400   2400  4.829999e-04
+                                   risk_regimen[shift @ t=2]            2400   2400  7.656176e-04
+                                   risk_regimen[shift @ t=3]            2400   2400  9.112807e-04
+                                   risk_regimen[shift @ t=4]            2400   2400  7.422175e-04
+                                   risk_regimen[shift @ t=5]            2400   2400  7.280874e-04
+               gaussian_density    ate_regimen[shift vs natural @ t=1]  2400   2400  1.233417e-03
+                                   ate_regimen[shift vs natural @ t=2]  2400   2400  1.084863e-03
+                                   ate_regimen[shift vs natural @ t=3]  2400   2400  1.464327e-03
+                                   ate_regimen[shift vs natural @ t=4]  2400   2400  1.367822e-03
+                                   ate_regimen[shift vs natural @ t=5]  2400   2400  1.366445e-03
+                                   risk_regimen[natural @ t=1]          2400     17  3.208950e-11
+                                   risk_regimen[natural @ t=2]          2400     52  5.536324e-11
+                                   risk_regimen[natural @ t=3]          2400     74  9.289125e-11
+                                   risk_regimen[natural @ t=4]          2400    105  7.413858e-11
+                                   risk_regimen[natural @ t=5]          2400    119  8.102169e-11
+                                   risk_regimen[shift @ t=1]            2400   2400  1.233417e-03
+                                   risk_regimen[shift @ t=2]            2400   2400  1.084863e-03
+                                   risk_regimen[shift @ t=3]            2400   2400  1.464327e-03
+                                   risk_regimen[shift @ t=4]            2400   2400  1.367822e-03
+                                   risk_regimen[shift @ t=5]            2400   2400  1.366445e-03
+               levels              ate_regimen[shift vs natural @ t=1]  2400   1307  7.868533e-09
+                                   ate_regimen[shift vs natural @ t=2]  2400   1445  1.077849e-08
+                                   ate_regimen[shift vs natural @ t=3]  2400   1616  1.631647e-08
+                                   ate_regimen[shift vs natural @ t=4]  2400   1701  1.017411e-08
+                                   ate_regimen[shift vs natural @ t=5]  2400   1662  1.780629e-08
+                                   risk_regimen[natural @ t=1]          2400     32  3.577795e-11
+                                   risk_regimen[natural @ t=2]          2400     69  7.457496e-11
+                                   risk_regimen[natural @ t=3]          2400     90  5.096312e-11
+                                   risk_regimen[natural @ t=4]          2400    131  1.402630e-10
+                                   risk_regimen[natural @ t=5]          2400    117  5.690265e-11
+                                   risk_regimen[shift @ t=1]            2400   1291  7.868533e-09
+                                   risk_regimen[shift @ t=2]            2400   1440  1.077850e-08
+                                   risk_regimen[shift @ t=3]            2400   1604  1.631648e-08
+                                   risk_regimen[shift @ t=4]            2400   1697  1.017411e-08
+                                   risk_regimen[shift @ t=5]            2400   1650  1.780629e-08
+               vector              ate_regimen[shift vs natural @ t=1]  2400    123  1.440220e-09
+                                   risk_regimen[natural @ t=1]          2400     46  1.815534e-10
+                                   risk_regimen[shift @ t=1]            2400    124  1.440220e-09
+===== property-replicates {'both': 115600, 'left_only': 0, 'right_only': 0}
+                                                                            rows  moved        max_de
+property                 cell                                                                        
+double_robustness        gaussian_classifier_contrast__mechanism_correct    1200   1200  7.232426e-04
+                         gaussian_crossfit_contrast__mechanism_correct      1600   1600  8.112318e-04
+                         gaussian_density_contrast__mechanism_correct       1200   1200  9.733619e-04
+                         levels_contrast__both_correct                      1200    802  8.969014e-09
+                         levels_contrast__both_wrong                        1200    769  4.892826e-10
+                         levels_contrast__mechanism_correct                 1200    983  1.167519e-08
+                         levels_contrast__outcome_correct                   1200    677  4.725528e-10
+                         vector_contrast__mechanism_correct                 1200    121  2.680055e-09
+interval_calibration     gaussian_classifier_contrast__correctly_specified  4400   4400  8.638696e-04
+                         gaussian_classifier_risk__correctly_specified      4400   4400  8.638696e-04
+                         gaussian_crossfit_contrast__correctly_specified    4400   4400  7.873242e-04
+                         gaussian_crossfit_risk__correctly_specified        4400   4400  7.873242e-04
+                         gaussian_density_contrast__correctly_specified     4400   4400  1.127891e-03
+                         gaussian_density_contrast__noise_control           4400   4400  1.127891e-03
+                         gaussian_density_contrast__shrunken_se_control     4400   4400  1.127891e-03
+                         gaussian_density_risk__correctly_specified         4400   4400  1.127891e-03
+                         levels_contrast__correctly_specified               4400   3048  1.228909e-08
+                         levels_contrast__noise_control                     4400   3048  1.228909e-08
+                         levels_contrast__shrunken_se_control               4400   3048  1.228909e-08
+                         levels_risk__correctly_specified                   4400   3055  1.228904e-08
+                         untruncated_density_contrast__reported              800    800  1.468237e-02
+                         untruncated_density_risk__reported                  800    800  1.468237e-02
+                         vector_contrast__correctly_specified               4400    277  1.867232e-09
+                         vector_risk__correctly_specified                   4400    273  1.867232e-09
+iterated_mean_difference gaussian_density__iterated_curve_decrease           800    749  4.756751e-04
+                         gaussian_density_contrast__hazard_fit               800    800  1.115537e-03
+                         gaussian_density_contrast__isotonic_difference      800    800  1.686253e-05
+                         gaussian_density_contrast__iterated_fit             800    800  1.113604e-03
+                         gaussian_density_contrast__paired_difference        800    800  1.686253e-05
+                         gaussian_density_risk__hazard_fit                   800    800  1.115537e-03
+                         gaussian_density_risk__isotonic_difference          800    800  1.686253e-05
+                         gaussian_density_risk__iterated_fit                 800    800  1.113604e-03
+                         gaussian_density_risk__paired_difference            800    800  1.686253e-05
+                         levels__iterated_curve_decrease                     800    104  3.499591e-09
+                         levels_contrast__hazard_fit                         800    532  7.488579e-09
+                         levels_contrast__isotonic_difference                800    510  3.544804e-09
+                         levels_contrast__iterated_fit                       800    167  6.761123e-09
+                         levels_contrast__mechanism_correct_difference      1200    951  6.385253e-09
+                         levels_contrast__paired_difference                  800    510  3.544804e-09
+                         levels_risk__hazard_fit                             800    535  7.488579e-09
+                         levels_risk__isotonic_difference                    800    515  3.544804e-09
+                         levels_risk__iterated_fit                           800    173  6.761123e-09
+                         levels_risk__mechanism_correct_difference          1200    940  6.385253e-09
+                         levels_risk__paired_difference                      800    515  3.544804e-09
+power                    levels_contrast__alternative                        800    551  9.695697e-09
+root_n_and_efficiency    levels_contrast__n_1000                             800    639  7.392679e-09
+                         levels_contrast__n_2000                             800    548  1.336362e-08
+                         levels_contrast__n_8000                             800    255  3.700266e-09
+                         levels_risk__n_1000                                 800    642  7.392292e-09
+                         levels_risk__n_2000                                 800    542  1.336362e-08
+                         levels_risk__n_8000                                 800    247  3.700266e-09
+simultaneous_coverage    gaussian_density_curve__pointwise_joint_control    4400   4400  1.240765e+00
+                         gaussian_density_curve__simultaneous_band          4400   3261  5.697681e-02
+                         levels_curve__pointwise_joint_control              4400   4400  6.299977e-01
+                         levels_curve__simultaneous_band                    4400   3072  1.655731e-06
+targeting_necessity      levels_contrast__targeted                          1200    974  2.947672e-08
+                         levels_contrast__untargeted                        1200    503  1.264444e-09

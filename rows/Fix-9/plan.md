@@ -2581,6 +2581,85 @@ support row was declared before the run, so the study licenses none and moves no
 `test_support_rows.py::test_every_registered_study_is_row_evidence_or_exempt` failed on its
 registration (`0fceaec8`), which had not run that file. A row naming it instead is a licensing
 decision for the coordinator.
+For `hazard-mtp` (G2, `e8b05c04`), `mtp-tuning` (G3, `dc4158b9`), `mtp-pricing` (Q1,
+`4956146b`) and the notebook re-executions (`390e4787` and `92253fb4`, through
+`fix9/sequential-pricing-prose`; `42bf01c5` not merged), landed on `fix9/landing` (readings in
+`probes/regen-hazard-mtp/`, `probes/regen-mtp-tuning/`, `probes/regen-mtp-pricing/`). None is a
+band-wave study (absent from `band-rerun-plan.json`), so no `REGENERATED` entry; `hazard-mtp` is
+in `band_rerun.POST_FLIP`, whose manifest check failed after the merge, so its entry now records
+`58538bfa` (as `hazard-time-varying-multinode` did at Fix-3); test_band_rerun 168 passed.
+Bookkeeping commit `dc8c0872` on `fix9/landing` (pushed). Each of the three
+studies: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and its screen row `current`.
+- [x] `hazard-mtp`: 61/61 and 48/48 on both sides, no flip. Refits of interval-calibration keys at
+  `7c81ba65` (the old artifact's commit), `1231ef9c` and `58538bfa`: the density and classifier
+  cells move through Fix-9 (up to 1.5e-2 on the reported untruncated rows, 1e-3 elsewhere); the
+  `*_curve__pointwise_joint_control` statistics moved on main (`7c81ba65` -> `1231ef9c`), where
+  the pointwise reading went to the shipped intervals' scale, as the interval screen's docstring
+  predicts; `levels` and `vector` move by at most 2e-8 (floating point: the run commit's refit
+  reproduces the regenerated rows exactly). Generator: 4 values; grid "worst standardized bias
+  0.0418, lowest coverage 0.9404"; line 66 now names the step column without the pre-run caveat.
+  The interval screen row 39,36 -> 39,0. **Open:** plan 7 step 13's re-read of the untruncated
+  `ic_gap` pilot label did not run; the page's gap table (0.31, 0.26), its "does not halve"
+  sentence and the `G61.density` limits note still describe the pre-fix route.
+  **Step 13 re-read (2026-11-21), on the landing tree (src identical to `58538bfa` but for
+  `_support_rows` text):** the six `untruncated_density` jobs of the `ic_gap` label (replicates
+  30 to 35, the committed rows' seeds) through `hazard_mtp_pilot._one`, to scratch
+  (`probes/regen-hazard-mtp/ic-gap-untruncated/`). Contrast: draws at 2,000 read 0.116, 0.200,
+  0.139, 0.096, 0.109 (median 0.116; committed 0.31), 20,000 reads 0.029 (committed 0.26). Risk:
+  median 0.068, 20,000 reads 0.018. Both arms **halve** (0.029 <= 0.058, 0.018 <= 0.034) within
+  the sanity bounds (0.30, 0.10). All fits converged, no refusal. So the gating condition the
+  study's design rests on no longer holds under Fix-9; per the coordinator's rule nothing was
+  changed in the repository, and the decision (rerun with the fit moved to the gated FITS, or
+  not) is the coordinator's. The committed gated fits' `ic_gap` rows are also pre-fix and were
+  not re-read.
+  **Step 13 applied (coordinator: the plan's branch, no new decision).** Declaration commit
+  `6b45305f` on `fix9/hazard-mtp-declaration` (child of `fix9/landing` dc8c0872, pushed; not on
+  landing because the committed artifacts predate the design and three hazard-mtp checks in
+  test_method_evidence fail until the run lands: the published properties table, a description
+  for the old `__reported` keys, the committed-truth cell match). `untruncated_density` moved to
+  `FITS`; the reported-fit path removed. `ic_gap` refreshed on Fix-9 (all 12 arms halve; at
+  n = 40,000 SD ratios 0.982 to 1.032; untruncated contrast 0.116 -> 0.029, risk 0.068 -> 0.018;
+  gated fits within 0.005 of the old table). New `calibration_untruncated_density` pilot
+  (8,000 draws, 6,241 s on 3 workers, 2.34 s per fit): SE ratios 0.9941 and 0.9925, coverage
+  0.946, efficiency 0.975 to 0.998; the 12-arm rule keeps R = 4,400 (mean 0.996, tau 0.0059,
+  family-wise 0.967), so no other count moves. Stream ("interval_calibration",
+  "untruncated_density"), unique among the 21 fit sets. Halving test rewritten with the 0.313 /
+  0.260 witness; mutants (large gap 0.26; IC_GAP_FALL 0.2) fail it. Budget: the Fix-9 run took
+  15,361 s wall at --jobs 4 (17.1 CPU-h, with the 800 reported fits); 3,600 more fits at 2.34 s
+  add 2.3 CPU-h, so about 19.4 CPU-h, 4.9 h on one 4-core runner. Tests: design 76 passed 1
+  skipped, provenance 170, band_rerun 168/1, support_rows 558, dispositions 50, ledger 66,
+  asymmetric 42, interval 195, links, prose; method_evidence 1640 passed, the 3 expected
+  failures; mypy, ruff, sphinx -W clean. G61.density `cells` still name `gaussian_density`
+  only: add `untruncated_density` when the run lands.
+  Fresh stream (coordinator): the gated cells read ("interval_calibration",
+  "untruncated_density_gated") through `hazard_mtp_properties.CALIBRATION_STREAMS`, so they share
+  no draw with the 800 reported rows already read; new design test
+  `test_the_gated_untruncated_cells_read_unseen_draws`. New declaration commit `336bac14`
+  (design 77 passed 1 skipped, provenance 170).
+- [x] `mtp-tuning`: 24/24 and 2/2, no flip; every cell moves by at most 1e-3 (oracle density at
+  `oracle_bins` and the boosted classifier). Generator: 3 values; grid worst bias 0.0205.
+- [x] `mtp-pricing`: the Q1 reading stands (every red row was red on main or moved only through
+  main's intervals; Fix-9 caused none). Verdicts 40/42 and 54/60; the `cleverly` level rows
+  `ey_regimen[price_down]` at tau 5 flip green (logit interval, 0.933 and 0.935) and
+  `up_learned_density_tau5` flips green (SE ratio 1.023, 0.982 to 1.067). The logit audit is
+  retired (`AUDITS` entry, `_pricing_audit` and `interval-audit.parquet` removed; the docstring
+  names `mtp-pricing` beside `learned-rule-arms`; `test_the_quoted_pricing_numbers` removed); the
+  interval screen row reads `neutral` 32,0. `reading.csv` rebuilt: the pricing rows' `covered`
+  flags now read the shipped intervals, so coverage moves (0.917 -> 0.933, 0.923 -> 0.935, 0.916
+  -> 0.920, 0.919 -> 0.923) and `coverage_q1` reads 0.744 to 0.788 (was 0.696 to 0.720);
+  `test_heavy_ratio_reading.py`'s cited coverages and its `coverage_q1 < 0.75` bound (now
+  `< 0.80`) and `run.py`'s docstring follow. Red-cell ledger: `mtp-pricing-calibration` 8 -> 6
+  (the two `cleverly` level rows left), `mtp-pricing-learned-density` 3 -> 2 (tau 5 left), total
+  213 -> 210; `red_cells.CLAIMS`, `support_dispositions._X40_PRICING` (the two level rows and the
+  tau 5 limit removed, the tau 2 and tau 3 texts), `_PRICE_DOWN_LIMIT`, `_support_rows`
+  `SHORTFALLS` G39.*.tau5 ("red for the price_down contrast", coverage 0.9200 / 0.9230) and
+  `MEASURED_LIMITS` G10.continuous, G40.tau3 (G40.tau5 removed); the roadmap owner rows and the
+  owner paragraph; the evidence page (status of the logit interval, the agreement paragraph, the
+  two limits) and the grid row (54/60, 40/42).
+- [x] `mtp-pricing-censored`: not regenerated (G4: estimate, SE and initial estimate exact;
+  limits moved only by main's intervals, already in main's screens); nothing to land.
+- [x] Notebooks: `sequential-pricing.ipynb` and `dose-response.ipynb` re-executed on `58538bfa`,
+  with the sequential-pricing prose, probes and `tutorial_semantics/sequential_pricing.py`.
 
 ## 6. Docs
 

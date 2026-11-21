@@ -198,6 +198,41 @@ git commit -m "Regenerate shift-policies on the Fix-9 code" \
 The manifest does not record that the reference was reused, so the commit message and the
 report must say so.
 
+## K5: `hazard-mtp` with the gated untruncated cells (added 2026-11-21)
+
+`ITEM=hazard-mtp BRANCH=fix9/regen-hazard-mtp-gated RUN_COMMIT=336bac14303ac013267fa74db01d99da1c1e5f22`.
+This is the exception to the declaration commit above. `336bac14` is hazard-mtp's own
+declaration under plan 7 step 13: on the Fix-9 code the untruncated density route's IC gap halves,
+so `untruncated_density` is gated with two calibration cells (4,400 draws each, on a fresh stream).
+It is a declared run of the whole study, about 19.4 CPU-h, about 5 h at 4 jobs. No R, no Docker.
+Common setup, then:
+
+```bash
+nohup .venv/bin/python tests/canonical/hazard_mtp/regenerate.py \
+  --output "$WORK/declared" --jobs "$JOBS" > "$WORK/regenerate.log" 2>&1 < /dev/null &
+echo $! > "$WORK/pid"
+sleep 60; grep -m1 "run scratch" "$WORK/regenerate.log"
+```
+
+Use K1's check command. At each check, also count the busy loky workers
+(`ps -eo pid,pcpu,args | grep -c "[l]oky"`, or the Python children of `$(cat "$WORK/pid")`). After a
+session restart, or whenever fewer than `$JOBS` are busy outside the last few minutes, stop the
+process group and relaunch the same command with a new `--output` (`declared-r2`, ...). The resume
+reuses every checkpoint. The driver halves its workers on each pool break and never raises them
+again. Record each relaunch for the commit message.
+
+When it exits 0, commit only the study's directory:
+
+```bash
+git add tests/canonical/hazard_mtp/
+git commit -m "Regenerate hazard-mtp with the gated untruncated density cells" \
+  -m "Declaration commit 336bac14303ac013267fa74db01d99da1c1e5f22 (plan 7 step 13); jobs $JOBS; unmodified driver; relaunches: <list or none>."
+```
+
+Report `properties.csv`'s `passed` column for the two `untruncated_density__correctly_specified`
+cells, and any row whose `passed` is False. A red row is not a reason to rerun or change anything:
+report it.
+
 ## K2: RM18 CD
 
 Runs only after the row thread has merged K1's artifacts into `claude/project-thread-3rxpsh` and

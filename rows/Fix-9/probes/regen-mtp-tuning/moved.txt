@@ -1,0 +1,32 @@
+===== replicates {'both': 2000, 'left_only': 0, 'right_only': 0}
+                                                                     rows  moved    max_de
+implementation      scenario                  estimand                                    
+cleverly-mtp-tuning population_quantile_ltmle ey_regimen[tuned_cap]  1000   1000  0.000435
+                    population_quantile_sdr   ey_regimen[tuned_cap]  1000   1000  0.000441
+===== property-replicates {'both': 172800, 'left_only': 0, 'right_only': 0}
+                                                                                              rows  moved    max_de
+property             cell                                                                                          
+interval_calibration fold_average_dose_quantile_tau2__correctly_specified                     7200   7200  0.000616
+                     fold_average_dose_quantile_tau2__noise_control                           7200   7200  0.000616
+                     fold_average_dose_quantile_tau2__population_truth_control                7200   7200  0.000616
+                     fold_average_dose_quantile_tau2__shrunken_se_control                     7200   7200  0.000616
+                     fold_average_quantile_regression_tau2__correctly_specified               7200   7200  0.000716
+                     fold_average_quantile_regression_tau2__noise_control                     7200   7200  0.000716
+                     fold_average_quantile_regression_tau2__population_truth_control          7200   7200  0.000716
+                     fold_average_quantile_regression_tau2__shrunken_se_control               7200   7200  0.000716
+                     population_dose_quantile_crossfit_classifier_tau2__correctly_specified   7200   7200  0.000973
+                     population_dose_quantile_crossfit_classifier_tau2__noise_control         7200   7200  0.000973
+                     population_dose_quantile_crossfit_classifier_tau2__shrunken_se_control   7200   7200  0.000973
+                     population_dose_quantile_crossfit_classifier_tau2__term_dropped_control  7200   7200  0.000973
+                     population_dose_quantile_crossfit_tau2__correctly_specified              7200   7200  0.000666
+                     population_dose_quantile_crossfit_tau2__noise_control                    7200   7200  0.000666
+                     population_dose_quantile_crossfit_tau2__shrunken_se_control              7200   7200  0.000666
+                     population_dose_quantile_crossfit_tau2__term_dropped_control             7200   7200  0.000666
+                     population_dose_quantile_tau2__correctly_specified                       7200   7200  0.000746
+                     population_dose_quantile_tau2__noise_control                             7200   7200  0.000746
+                     population_dose_quantile_tau2__shrunken_se_control                       7200   7200  0.000746
+                     population_dose_quantile_tau2__term_dropped_control                      7200   7200  0.000746
+                     population_quantile_regression_tau2__correctly_specified                 7200   7200  0.000839
+                     population_quantile_regression_tau2__noise_control                       7200   7200  0.000839
+                     population_quantile_regression_tau2__shrunken_se_control                 7200   7200  0.000839
+                     population_quantile_regression_tau2__term_dropped_control                7200   7200  0.000839

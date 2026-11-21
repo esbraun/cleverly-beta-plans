@@ -1,0 +1,88 @@
+===== refit 7c81ba65 vs old artifact
+                                                 rows        max_de        max_ds
+cell                                                                             
+gaussian_density_contrast__correctly_specified      4  2.546454e-10  3.640483e-10
+gaussian_density_curve__pointwise_joint_control     4  6.318777e-08  0.000000e+00
+gaussian_density_curve__simultaneous_band           4  6.315165e-08  5.037962e-08
+gaussian_density_risk__correctly_specified          4  2.546454e-10  3.628811e-10
+levels_contrast__correctly_specified                4  1.145328e-11  8.315923e-12
+levels_curve__pointwise_joint_control               4  5.564880e-10  0.000000e+00
+levels_curve__simultaneous_band                     4  5.562040e-10  2.440492e-11
+levels_risk__correctly_specified                    4  1.150130e-11  6.898907e-12
+===== refit 7c81ba65 vs regen artifact
+                                                 rows    max_de    max_ds
+cell                                                                     
+gaussian_density_contrast__correctly_specified      4  0.000126  0.000017
+gaussian_density_curve__pointwise_joint_control     4  0.158016  0.000000
+gaussian_density_curve__simultaneous_band           4  0.009067  0.006302
+gaussian_density_risk__correctly_specified          4  0.000126  0.000014
+levels_contrast__correctly_specified                4  0.000000  0.000000
+levels_curve__pointwise_joint_control               4  0.129893  0.000000
+levels_curve__simultaneous_band                     4  0.000000  0.000000
+levels_risk__correctly_specified                    4  0.000000  0.000000
+===== refit 1231ef9c vs old artifact
+                                                 rows        max_de        max_ds
+cell                                                                             
+gaussian_density_contrast__correctly_specified      4  2.546454e-10  3.640483e-10
+gaussian_density_curve__pointwise_joint_control     4  1.576489e-01  0.000000e+00
+gaussian_density_curve__simultaneous_band           4  6.315165e-08  5.037962e-08
+gaussian_density_risk__correctly_specified          4  2.546454e-10  3.628811e-10
+levels_contrast__correctly_specified                4  1.145328e-11  8.315923e-12
+levels_curve__pointwise_joint_control               4  1.298930e-01  0.000000e+00
+levels_curve__simultaneous_band                     4  5.562040e-10  2.440492e-11
+levels_risk__correctly_specified                    4  1.150130e-11  6.898907e-12
+===== refit 1231ef9c vs regen artifact
+                                                 rows    max_de    max_ds
+cell                                                                     
+gaussian_density_contrast__correctly_specified      4  0.000126  0.000017
+gaussian_density_curve__pointwise_joint_control     4  0.008753  0.000000
+gaussian_density_curve__simultaneous_band           4  0.009067  0.006302
+gaussian_density_risk__correctly_specified          4  0.000126  0.000014
+levels_contrast__correctly_specified                4  0.000000  0.000000
+levels_curve__pointwise_joint_control               4  0.000000  0.000000
+levels_curve__simultaneous_band                     4  0.000000  0.000000
+levels_risk__correctly_specified                    4  0.000000  0.000000
+===== refit 58538bfa vs old artifact
+                                                 rows        max_de        max_ds
+cell                                                                             
+gaussian_density_contrast__correctly_specified      4  1.260829e-04  1.657797e-05
+gaussian_density_curve__pointwise_joint_control     4  1.580161e-01  0.000000e+00
+gaussian_density_curve__simultaneous_band           4  9.066762e-03  6.302464e-03
+gaussian_density_risk__correctly_specified          4  1.260829e-04  1.358238e-05
+levels_contrast__correctly_specified                4  1.145328e-11  8.315923e-12
+levels_curve__pointwise_joint_control               4  1.298930e-01  0.000000e+00
+levels_curve__simultaneous_band                     4  5.562040e-10  2.440492e-11
+levels_risk__correctly_specified                    4  1.150130e-11  6.898907e-12
+===== refit 58538bfa vs regen artifact
+                                                 rows  max_de  max_ds
+cell                                                                 
+gaussian_density_contrast__correctly_specified      4     0.0     0.0
+gaussian_density_curve__pointwise_joint_control     4     0.0     0.0
+gaussian_density_curve__simultaneous_band           4     0.0     0.0
+gaussian_density_risk__correctly_specified          4     0.0     0.0
+levels_contrast__correctly_specified                4     0.0     0.0
+levels_curve__pointwise_joint_control               4     0.0     0.0
+levels_curve__simultaneous_band                     4     0.0     0.0
+levels_risk__correctly_specified                    4     0.0     0.0
+===== refit 7c81ba65 vs refit 1231ef9c
+                                                 rows    max_de  max_ds
+cell                                                                   
+gaussian_density_contrast__correctly_specified      4  0.000000     0.0
+gaussian_density_curve__pointwise_joint_control     4  0.157649     0.0
+gaussian_density_curve__simultaneous_band           4  0.000000     0.0
+gaussian_density_risk__correctly_specified          4  0.000000     0.0
+levels_contrast__correctly_specified                4  0.000000     0.0
+levels_curve__pointwise_joint_control               4  0.129893     0.0
+levels_curve__simultaneous_band                     4  0.000000     0.0
+levels_risk__correctly_specified                    4  0.000000     0.0
+===== refit 1231ef9c vs refit 58538bfa
+                                                 rows    max_de    max_ds
+cell                                                                     
+gaussian_density_contrast__correctly_specified      4  0.000126  0.000017
+gaussian_density_curve__pointwise_joint_control     4  0.008753  0.000000
+gaussian_density_curve__simultaneous_band           4  0.009067  0.006302
+gaussian_density_risk__correctly_specified          4  0.000126  0.000014
+levels_contrast__correctly_specified                4  0.000000  0.000000
+levels_curve__pointwise_joint_control               4  0.000000  0.000000
+levels_curve__simultaneous_band                     4  0.000000  0.000000
+levels_risk__correctly_specified                    4  0.000000  0.000000
