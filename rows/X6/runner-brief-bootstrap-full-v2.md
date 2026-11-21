@@ -1,9 +1,9 @@
 # Brief: declared runs of the two continuous-survival bootstrap records (local, idle priority), v2
 
 This replaces `runner-brief-bootstrap-full.md` (thread "Shorten long study runs", 2026-11-21).
-Two changes only: start from the cleverly-tmle `main` commit that merged the bit-for-bit
-bootstrap speedup (PR named below), and the budgets below. The records, seeds, cells and
-readings are unchanged (`study-shortening.md`).
+Two changes only: start from cleverly-tmle `main` fba15fdc, which merged the bit-for-bit
+bootstrap speedup (#746), and the budgets below. The records, seeds, cells and
+readings are unchanged (`study-shortening.md`). Eric kept 500 refits per fit (2026-11-21).
 
 Kind: **two declared runs**, local only, at the **lowest priority**: behind every other local job
 (Fix runners, Fix-9, and R comparators included), as the owner decided on 2026-11-19. Pause or
@@ -19,8 +19,8 @@ cross-fitted one, if nothing else runs.
 
 ## Where and how to run
 
-1. Start from `main` at the merge commit of esbraun/cleverly-tmle **#746** (the bit-for-bit
-   replicate speedup; the thread "Shorten long study runs" fills in the SHA when it merges) or later. The declaration is
+1. Start from `main` at **fba15fdc** (the merge of esbraun/cleverly-tmle #746, the bit-for-bit
+   replicate speedup) or later. The declaration is
    #744 (a8e83edd); any
    later main is fine if `pilot_refusals()` of both regeneration scripts still returns `[]`). Create a branch `claude/x6-bootstrap-runs` at that commit and push it, so `HEAD` equals its
    upstream (the run guard refuses otherwise). Keep the tree clean; edit nothing during the run.
