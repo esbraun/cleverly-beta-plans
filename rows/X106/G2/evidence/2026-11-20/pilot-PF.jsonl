@@ -1,0 +1,6 @@
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g1-cand/src/cleverly/__init__.py", "t_refute": 57.25953410799957, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 0, "arm": "base"}
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g2-cand/src/cleverly/__init__.py", "t_refute": 22.335608778999813, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 0, "arm": "cand"}
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g2-cand/src/cleverly/__init__.py", "t_refute": 20.949710736998895, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 1, "arm": "cand"}
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g1-cand/src/cleverly/__init__.py", "t_refute": 55.30151277200093, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 1, "arm": "base"}
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g1-cand/src/cleverly/__init__.py", "t_refute": 55.772806983999544, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 2, "arm": "base"}
+{"cell": "PF", "n": 100000, "cleverly": "/home/user/g2-cand/src/cleverly/__init__.py", "t_refute": 21.553755076000016, "values_sha": "5f22a8a6f8e92ec8fa4dbca7da6d17eea9c317d9754da3a82d23374725721d54", "pair": 2, "arm": "cand"}
