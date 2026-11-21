@@ -14,8 +14,8 @@ cross-fitted one, if nothing else runs.
 
 ## Where and how to run
 
-1. Start from the **pushed head of `main`** after the declaration PR (esbraun/cleverly-tmle #744)
-   merges. Create a branch `claude/x6-bootstrap-runs` at that commit and push it, so `HEAD` equals its
+1. Start from `main` at **a8e83edd** (the declaration, esbraun/cleverly-tmle #744, merged; any
+   later main is fine if `pilot_refusals()` of both regeneration scripts still returns `[]`). Create a branch `claude/x6-bootstrap-runs` at that commit and push it, so `HEAD` equals its
    upstream (the run guard refuses otherwise). Keep the tree clean; edit nothing during the run.
 2. Import `cleverly` from this tree (`pip install -e .` in the run's environment, or
    `PYTHONPATH=<tree>/src;<tree>` on Windows). The driver checks this and refuses otherwise.
