@@ -1,0 +1,1044 @@
+# P1 plan, PR 3: the projection by DR-TMLE and per-arm C-TMLE, and the truncation curve, refutations and omitted-variable bound of a projection (rev 2)
+
+Row P1 of cleverly-tmle `docs/roadmap.md` ("P1. EP learner", lines 1674-1720 at `8a1f61b6`). This
+file plans PR 3 in full. Its scope is parts (c) and (d) of `rows/P1/plan.md` 1.1 and 1.4. It is
+self-contained. Where it cites `plan.md` or `plan-pr2.md` it names the section, and where they
+disagree with this file for PR 3, this file wins. PR 2 merged as cleverly-tmle #738 (main
+`8a1f61b6`), so PR 3 builds on the CDE projection, the band rows and `CDE_CURVE_TOOLS_REFUSAL`.
+
+Every code anchor is `file:line` at cleverly-tmle `origin/main` `8a1f61b6`. Each one was checked in
+a detached worktree of that commit
+(`/tmp/claude-0/-home-user/f9635f3d-2d15-5643-88e8-7d8ff09fe129/scratchpad/wt-pr3`). The figures
+were computed by the scripts in `scratchpad/p1pr3/`, which the section quoting each figure names.
+Rev 2 figures for law P's wrong outcome regression were recomputed by the review's
+`scratchpad/pr3review/lawP_AW1.py`, `bp.py` and `size.py` and by `p1pr3/da_AW1.py`; the
+"Revision 2" table at the end lists every change.
+
+Sources are cited as follows:
+
+- "BCLG" is Benkeser, Carone, van der Laan and Gilbert (2017), *Biometrika* 104(4):863-880. The
+  shipped DR-TMLE contract reads it at Theorem 1 and Appendices A and B
+  (`docs/technical-reference/dr-tmle/theorem.md`).
+- "BCvdL" is Benkeser, Cai and van der Laan (2020), *Statistical Science* 35(3):484-495. The
+  shipped per-arm C-TMLE reads it at the preprint arXiv:1901.05056v1 locators
+  (`docs/technical-reference/collaborative-tmle.md:731-822`).
+- "CCNSS" is Chernozhukov, Cinelli, Newey, Sharma and Syrgkanis (2026), *Review of Economics and
+  Statistics*, doi:10.1162/REST.a.1705. The package read the online appendix and arXiv:2112.13398v6
+  (`docs/references.md:2057-2064`; `validation-methods.md:1373`).
+- "The projection" is the shipped `ConditionalContrast(..., model=basis)`.
+
+Decisions in force, not reopened here:
+
+- everything in `plan.md`'s header and revs 2 to 2.2;
+- `plan-pr2.md` rev 3, and the coordinator's answers recorded in its section 11;
+- the point-reading fallback at a family target of 0.95 (Eric's choice for PR 2, kept here);
+- the theory rule of `docs/architecture-invariants.md` ("Theory and comparators");
+- the linear-remainder rule of `guide/science.md:34-44`.
+
+## Lessons carried from PR 2
+
+| lesson | source | where this plan applies it |
+| --- | --- | --- |
+| list every path a deleted refusal opens, each with a test and a label or a refusal | `plan-pr2-review.md` S7; `impl-review-pr2.md` S1 (three compositions were missed) | 1.6 |
+| the composition a study registers needs its own exact-law test, on the route it registers (per-arm, not pooled) | `impl-review-pr2.md` S2 and R1 | 4.1, 4.2 |
+| a witness or control must move the estimator that is actually run (the TMLE limit, not the one-step), and its expected value must be computed for that estimator | `plan-pr2-review.md` B1, S5 | 2.1, 5.1, 5.3 |
+| a guard that protects a public entry is a `CapabilityError` at that entry, not an assertion | `plan-pr2-review.md` R2 | 3.1, 3.3 |
+| a design test must read the rule the code runs; heterogeneity inside one arm gives no budget | `plan-pr2-review.md` S2; `learned-rule-ep-declared` pilot (`progress.md`, 2026-11-19) | 5.4, 6 |
+| a computed witness can vanish by symmetry: a linear-in-`W2` mechanism error barely moves the slope of `Linear(W1)` on law P (0.03 SD), and a wrong GLM that keeps `A W1` barely moves the slope's plug-in (-0.15 SD) | this plan's own computation (`lawP.py`); `plan-pr3-review.md` S1 | 5.1, 5.3 |
+| smoke every new group before sizing; label cost figures unsmoked until then | `plan-pr2-review.md` S12 | 5.6 |
+| the fallback is declared before the pilot, with a family target, on either side of 1 | `plan-pr2-review.md` S3, S4, R5 | 5.0 |
+| a fallback path catches only the no-budget error and checks that `pilot_2` ran | `impl-review-pr2.md` S6 | 5.0 |
+| name the exact refusal, status and support-row texts in the plan | coordinator, 2026-11-21 | 1.3, 1.5, 3.1, 8 |
+
+## 0. Sources read
+
+| source | what this plan takes from it |
+| --- | --- |
+| `docs/technical-reference/dr-tmle/theorem.md:8-145, 416-716` | the objects, Theorem 1, the known-mechanism case, the remainder terms. The section "The conditioning terms are linear in one error" (`:463-570`) gives the H1/H2 case table and the release claim. Also "A parametric mechanism makes the interval conservative" (`:664-693`) |
+| `docs/technical-reference/dr-tmle/supported-estimands.md:1-80` | DR-TMLE covers arm means and reference contrasts only; the two-arm route tilts `g_1` along a two-column covariate |
+| `guide/linear-remainder-audit.md` | the pattern, the identity `P_0[(F_0 - E[F_0 given index_0])(index_0 - index_n)/index_n]`, and what a detecting cell needs |
+| `src/cleverly/estimators/drtmle.py:351-382, 385-, 679-711, 895-911` | `drtmle_axis_refusal`, the class, the status hook, the axis refusals |
+| `src/cleverly/estimators/reduced.py:442-` | `fit_reduced`, one set of reduced regressions per arm |
+| `tests/studies/drtmle_one_wrong.py:1-120, 136-260, 351-420, 481-552` | law L, its quadrature, its outcome limit, the level-set mean, the offset learners, the remainder proxy (each term enters "with a plus sign, so its mean predicts the bias") |
+| `docs/technical-reference/collaborative-tmle.md:731-822` | the per-arm outcome-adaptive design, the curve of BCvdL Theorem 1, the measurability step, condition (v) |
+| `src/cleverly/estimators/ctmle.py:634-655, 709, 780-791, 892-` | `is_per_arm_oat`, the parametric predicate and its `effect_modification=None` requirement |
+| `src/cleverly/sensitivity/omitted_variable.py:1-137, 405-430, 632-700, 2000-2130` | the CCNSS scope, the axis refusals, the MSM coefficient representer `e_j' M^{-1} H(A, W)` with the `M`-hat curve term |
+| `docs/technical-reference/validation-methods.md:874-960` | the regime, shift and MSM bound table, and the tests that pin it |
+| `src/cleverly/validation/refute.py:1-80, 1091-1105` | the refutation catalog and `_refuse_projection` |
+| `src/cleverly/sensitivity/positivity.py:1200-1230, 1424-1500` | the truncation curve; `_reported_beta` already reads a projection's coefficients |
+| `src/cleverly/assessment.py:348, 392-411, 784-820, 1040-1060, 5666-5700, 5856-5869` | the method families, `projection_sensitivity_refusal` (R9), the curve-family rows, `_refuse_on_projection`, `curve_sensitivity_refusal` |
+| `src/cleverly/study.py:6202-6247` | `_effect_modification_methods`: every method but `tmle` and `ep` refuses with "{name} has no projection target for a conditional contrast." |
+| `rows/P1/impl-review-pr2.md`, `rows/P1/plan-pr2-review.md` | the lessons above |
+
+**Probes run for this plan** (scratch scripts, no code edited):
+
+- `p1pr3/probe_engine.py`. The engine `DRTMLE(effect_modification=...)` and
+  `CTMLE(effect_modification=...)` refuse today, but only by accident. With the default
+  estimands they refuse ATT and ATC. With `estimands=["cate_projection"]` they raise "do not
+  belong to a fit without interventions=, ...". Neither text says that no projection route
+  exists. PR 3 replaces both with explicit routes and refusals (1.6).
+- `p1pr3/probe_trunc.py`. On a TMLE projection fit, `diagnostics`/`sensitivity`
+  `truncation_curve()` already runs and returns `TruncationCurve(16 rows, ...)`. The point-family
+  row is available (`test_projection_composition_operations.py:71`). Only the curve-family row
+  refuses (`assessment.py:797-810`).
+
+## 1. Scope
+
+### 1.1 What PR 3 ships
+
+| part | what changes | label after PR 3 |
+| --- | --- | --- |
+| (c1) DR-TMLE | `method="drtmle"` fits `ConditionalContrast(..., model=basis)` on the difference scale, with one block of reduced regressions per basis term | with a declared known treatment mechanism on complete data, the interval ships (`influence_curve`), and the in-sample `("Q", "g")` fit is measured (`T49.drtmle.known`). With an estimated mechanism the interval is withheld (new status `reduced_regression_plugin`) and the point reads measured on the registered key (`T49.drtmle`) |
+| (c2) per-arm C-TMLE | `CTMLE(strategy="oat", oat_design="per_arm")` fits the projection on both scales, points only | `generated_design_plugin` (shipped status); the in-sample point is measured on `T49.ctmle_oat` |
+| (d1) truncation curve | the curve-family row routes a projection curve to its producing fit's truncation curve; EP curve redirected | the curve's rows inherit the producing fit's status |
+| (d2) refutations | `refute` runs on a projection fit of any admitted method | readings without verdicts, as for any configuration no evidence row covers |
+| (d3) omitted-variable bound | `omitted_confounding`, `robustness_value`, `elements`, `benchmark`, `contour` on a difference-scale projection coefficient, with the representer `e_j' M^{-1} phi(V) sum_a s(a) 1{A=a}/g_a` | point bound supported as for the MSM axis; limits descriptive (no `ovb_limit` row) |
+| (d4) the other sensitivity rows | the E-value, the missingness tilt, `tipping_gamma`, `simulated_confounding`, `marginal_bounds` | refused with specific texts (1.3, 1.5) |
+
+### 1.2 PR 3 in one paragraph each
+
+**(c1).** The projection's difference-scale coefficients are `beta = M^{-1} psi` with
+`psi_j = sum_a s(a) E[phi_j(V) Qbar(a, W)]`. Each `psi_j` is a known-weight mean of the arm
+regressions. BCLG Theorem 1 is stated for `E[Qbar(a, W)]`. With a known bounded weight `f(W)` the
+proof runs with `f` multiplying every term, and the reduced regressions read `f` in their targets.
+The DR-TMLE projection therefore fits one block of reduced regressions per basis term, in place of
+one per arm. Its remainder has the linear-remainder form (`guide/science.md:34-44`). So the
+interval ships only where the conditioning term vanishes and a fit can check it, which is a
+declared known mechanism. Everywhere else the point ships with a withholding status. A registered
+detecting cell (`dr_slow`, non-H1, level-set-breaking mechanism error) shows the term.
+
+**(c2).** The per-arm outcome-adaptive C-TMLE supplies, for each arm, the propensity
+`G_n(a given Qbar_n(a, W))`. The projection's submodel reads it in place of `g_n(a given W)`. The
+point is consistent when `Qbar_n` is. BCvdL's interval needs condition (v), which fails for an
+estimated outcome regression (`collaborative-tmle.md:770-790`). Once `phi(V)` enters the covariate,
+the measurability step (`Q*(a, .)` a function of `Qbar_n(a, W)` alone) also fails. So points only,
+under the shipped `generated_design_plugin` status. The study gates the point's bias.
+
+**(d).** The point-family truncation curve of a projection fit already runs. PR 3 routes the
+curve-family row to it, and redirects the EP curve's row. Refutations refit the estimator and add
+no claim: PR 3 deletes `_refuse_projection` and supplies the projection's plasmode truth. The
+omitted-variable bound of a difference-scale coefficient is a linear functional of `Qbar` with a
+Riesz representer. CCNSS Theorem 2 covers linear functionals, and the shipped bound already
+applies it to the identity-link MSM coefficient, with the same `M^{-1}` structure
+(`validation-methods.md:921-960`). The log-ratio coefficient is not linear in `Qbar` and refuses,
+as a non-identity MSM does.
+
+### 1.3 Refusals lifted or replaced
+
+| key | anchor | text today | what replaces it |
+| --- | --- | --- | --- |
+| the generic method refusal | `study.py:6234-6246` | "{record.name} has no projection target for a conditional contrast." alternative "Fit method='tmle' with model= declared." | `drtmle` and `collaborative_tmle` get availability rules (3.1 step 2). Every other method keeps this text. PR 4 recodes it (`plan.md` 1.4 (c)) |
+| R9 on `refute` of a point projection fit | `validation/refute.py:1098-1105`; `assessment.py:812-820` (curve row) | "refute is defined for a mean or a contrast of means, and a working-model coefficient of a conditional contrast has no derivation of it." | point fit: deleted (3.4). Curve family: refute refuses with R-curve-refute (1.5), because a curve is not a fitted estimand |
+| R9 on the omitted-variable bound of a point projection fit | `omitted_variable.py:421-422`; `assessment.py:5856-5869` | "the omitted-variable bound is defined for a mean or a contrast of means, ..." | difference scale: admitted (3.5). Log ratio: R-ovb-ratio (1.5) |
+| R9 on `evalue` of a point projection fit | `assessment.py:5856-5869` | as above | R-evalue-slope and R-evalue-constant (1.5) |
+| the curve-family truncation row | `assessment.py:797-810` | "truncation_curve retargets one arm-indexed parameter at each bound, and no retargeting of a projection's coefficients across bounds is built." | projection curve: routed to the producing fit (3.3). EP curve: R-curve-ep (1.5) |
+| the accidental engine refusals | `estimators/drtmle.py` (ATT/ATC check); the axis check (`tmle.py:5270-5292`) | "DRTMLE does not support estimand(s) ['att', 'atc'] ..."; "estimand(s) ['cate_projection'] do not belong to a fit without interventions=, ..." | an explicit engine route for the admitted fits, and the 1.5 refusals for the rest (3.1 step 4) |
+
+On a projection curve (the curve family), only the `truncation_curve` row and the `refute` row
+change. The curve-family omitted-variable, E-value and other sensitivity rows keep their shipped
+refusals (`assessment.py:5666-5700`): a curve is computed from a fit, and the bound is run on that
+fit's coefficient.
+
+### 1.4 Refusals that stay, and why
+
+| refusal | anchor | why it stays |
+| --- | --- | --- |
+| R9 on `missingness`, `tipping_gamma`, `simulated_confounding`, `marginal_bounds` of a projection | `assessment.py:392-411` | no derivation read for a working-model coefficient. The MNAR tilt and `tipping_gamma` derive arm means under a tilted response law. `simulated_confounding` refits under a simulated common cause of arm means. The marginal sensitivity bounds (`marginal.py`) are matched to `dvds.binary` for the ATE. Text unchanged; PR 4 recodes |
+| `DRTMLE` refusal of `intermediate=` | `drtmle.py` (before its nuisances; `linear-remainder-audit.md` names it) | unchanged; the CDE projection by DR-TMLE has no reductions |
+| `drtmle_axis_refusal` for `msm=` and the others | `drtmle.py:351-382`, `:909-911` | X50 owns the DR-TMLE MSM. PR 3 adds the effect-modification axis only |
+| DR-TMLE fold-wise targeting and `cv_evaluation` | `drtmle.py:895-907` | inherited, text unchanged |
+| the OVB premise refusals of `drtmle` and selecting C-TMLE fits | `sensitivity/omitted_variable.py:102-104`; `validation-methods.md:982-997` | inherited, with the `assume_consistent_mechanism=True` point bound (3.5) |
+| `per_arm_parametric_support` refusing on the effect-modification axis | `ctmle.py:788-791` | its stacked interval solves the arm-mean equations, not a projection; it keeps refusing, so C-TMLE projections take `generated_design_plugin` |
+| `EP_*` refusals, `CDE_CURVE_TOOLS_REFUSAL`, R-int-strata, X53, F33, X63, X28 | as `plan-pr2.md` 1.4 and 1.5 | unchanged |
+
+### 1.5 New refusals, statuses and texts
+
+All are raised before any learner, as `CapabilityError.from_refusal`. "P1 then F42" means owner P1
+until PR 4, which moves them with the other P1 compositions.
+
+| key | where | reason, roadmap | text | alternative |
+| --- | --- | --- | --- | --- |
+| R-dr-ratio | DRTMLE availability (3.1 step 2) and `DRTMLE.check` | `IMPLEMENTATION_GAP`, P1 then F42 | "DRTMLE fits a projection on the difference scale only. A log-ratio coefficient weights the arm regressions by expit(phi(V)'beta), which moves with the coefficients, so its reduced regressions would regress on a target the fit changes, and no derivation here covers that." | "Fit scale='difference' with method='drtmle', or the log ratio with method='tmle'." |
+| R-dr-bivariate | as above | `IMPLEMENTATION_GAP`, P1 then F42 | "DRTMLE fits a projection with reduction='univariate' only. The bivariate reduction conditions on (Qbar, g), and no derivation here says what it must condition on when each basis term weights the target." | "Use reduction='univariate'." |
+| R-dr-missing | as above, when `data.has_missing_outcome or data.has_missing_treatment` | `IMPLEMENTATION_GAP`, P1 then F42 | "DRTMLE fits a projection on complete outcomes and treatments only. The randomized missing-outcome and composite routes would need one block of reduced regressions per basis term over the response or composite mechanism, and none is built." | "Fit method='tmle' with model=: missing outcomes in sample or cross-fitted, a missing treatment in sample." |
+| R-dr-strata | as above, when `data.has_strata` | `IMPLEMENTATION_GAP`, P1 then F42 | "DRTMLE fits a projection without strata=. The stratified projection fluctuation has no reduced regressions per stratum and basis term." | "Fit method='tmle' with strata=, or add the stratum to the basis as a modifier." |
+| R-dr-one-step | as above, when `targeting="one_step"` or `evaluation=` is set | `IMPLEMENTATION_GAP`, P1 then F42 | "DRTMLE fits a projection with the iterative alternation and no evaluation companion. The one-step update and the companion carry one scalar per arm, and the projection needs one per arm and basis term." | "Use targeting='iterative' and drop evaluation=." |
+| R-ct-strategy | C-TMLE availability (3.2 step 1) and `CTMLE.check` | `IMPLEMENTATION_GAP`, P1 then F42 | "Only the per-arm outcome-adaptive C-TMLE (strategy='oat', oat_design='per_arm') fits a projection, as a point estimate. A selector path chooses its treatment model by the loss of the arm means, and the shared design's vector mechanism has no derivation for a weighted target." | "Use CTMLE(strategy='oat', oat_design='per_arm'), or method='tmle' with model=." |
+| R-ct-data | as above, when `data.has_strata`, `has_missing_outcome` or `has_missing_treatment` | `IMPLEMENTATION_GAP`, P1 then F42 | "The per-arm outcome-adaptive C-TMLE fits a projection on complete, unstratified data only. Its point contract for strata and missing data covers the arm means." | "Fit method='tmle' with model=." |
+| R-curve-refute | curve-family `refute` row (`assessment.py:812-820`) | `API_REDIRECTION`, no roadmap | "refute refits an estimator and compares one reported estimate. A curve is computed from a fit and reports no estimand of its own." | "Run refute on the fit that produced the curve, naming a coefficient such as 'cate_projection[W1]'." |
+| R-curve-ep | curve-family `truncation_curve` row of an EP curve | `IMPLEMENTATION_GAP`, P1: the shipped reason and roadmap of the row it replaces (11.5) | the shipped text of `assessment.py:797-810`, unchanged, scoped to an EP curve. The curve sensitivity rows of an EP curve keep `curve_sensitivity_refusal` (`assessment.py:5666-5700`) unchanged. PR 4 recodes both to `API_REDIRECTION`, with the draft text "An EP curve carries no influence curve, so it has no truncation curve and no sensitivity analysis. The projection on the same basis is the estimand these analyses are defined for." | shipped: "Refit the projection at the bounds you want to compare, with g_bounds=." |
+| R-ovb-ratio | `omitted_variable._refuse_axis_configuration` (`:642-678`), effect-modification branch, through the shipped `_axis_gap` (`:632-639`) | `IMPLEMENTATION_GAP`, X82, as the non-identity MSM (11.4) | "the omitted-variable bound covers a projection coefficient only in its basic form, and a log-ratio coefficient is not linear in the outcome regression, so the linearized bound it would need is not derived." | `_axis_gap`'s shipped `NO_ALTERNATIVE` |
+| R-ovb-strata | as above, when the fit has `strata=` | `IMPLEMENTATION_GAP`, P1 then F42 | "the omitted-variable bound of a projection coefficient is not built for a stratified projection, whose stratum and marginal coefficients read different representers." | "Fit the projection without strata=, with the stratum in the basis." |
+| R-evalue-slope | `evalue` row of a projection fit | `INVALID_DECLARATION`, no roadmap | "An E-value maps a risk ratio, and a working-model coefficient of a conditional contrast other than the constant term on the log-ratio scale is not one." | "Bound the CATE projection with omitted_confounding() on scale='difference'." |
+| R-evalue-constant | the same row, for a log-ratio fit whose basis is the constant alone | `API_REDIRECTION`, no roadmap | "The constant term of a log-ratio projection on the constant basis is the marginal log risk ratio." | "Identify RiskRatio() on the same study and run the E-value there." |
+
+**New inference status `reduced_regression_plugin`** (`_inference_status.py:79-97` list, a
+`StatusRecord` at `:500-`), taken by a DRTMLE projection fit with a non-empty guard and an
+estimated treatment mechanism:
+
+- `plain_reason`: "DR-TMLE fits its extra regressions on the fitted values of an estimated
+  treatment model. Its estimate of a projection coefficient can then carry a bias of the same
+  order as that model's error, unless conditions hold that no fit can check. The point estimate
+  stands. For an interval, pass the known treatment probabilities, or fit method='tmle' with
+  model=."
+- `reason`: "A DRTMLE fit of a conditional contrast's projection with an estimated treatment
+  mechanism reports no confidence interval, p-value or standard error. For each basis term its
+  remainder holds P_0[(phi_j (Qbar_0 - Qbar) - E[phi_j (Qbar_0 - Qbar) | g_0]) (g_0 - g_n) / g_0],
+  which is linear in g_n - g_0 (docs/technical-reference/dr-tmle/theorem.md, 'The conditioning
+  terms are linear in one error'). It vanishes when the mechanism is declared known, when g_n
+  keeps the level sets of g_0, when phi_j (Qbar_0 - Qbar) is a function of g_0, or, with a wrong
+  treatment model, when the error of Qbar_n is a function of Qbar_0. No fit can check the last
+  three. The scalar DR-TMLE keeps its interval under a contract that predates the rule of
+  guide/science.md; theorem.md's route table records both. The plug-in standard error remains as a diagnostic under plugin_std_error
+  and plugin_interval."
+- `assessment_note`: "the plug-in interval is not valid inference here: the treatment mechanism is
+  estimated, and the conditioning term of the reduced regressions cannot be checked".
+- `bootstrap_note`: "a diagnostic: the bootstrap resamples the same estimator, so its range rests
+  on the same remainder".
+- `diagnostic_noun`: "reduced-regression plug-in diagnostic".
+- `reopened_by`: "P1" until PR 4, then "F42" (11.2, coordinator's answer).
+- `alternative`: "Pass treatment_probabilities= on complete data, or fit method='tmle' with
+  model=."
+
+The status is resolved through `precedent_status` with the shipped hook
+(`drtmle.py:679-711`), so `estimated_weight_plugin` and the cluster statuses keep their order.
+`guard=()` is the plain TMLE, bit for bit (`supported-estimands.md:72-80`), and keeps
+`influence_curve`.
+
+### 1.6 Every path the deleted refusals open
+
+Each row gets a fast test (4.x). "experimental" means the fit runs and matches no support row.
+The roadmap's acceptance asks for "a registered study for each composition that ships"
+(`docs/roadmap.md`, P1 "Acceptance"). As in PR 1 and PR 2, an experimental composition is recorded
+with owner P1 then F42.
+
+**DR-TMLE projection** (opened by the `study.py:6234-6246` deletion for `drtmle`, and by the new
+engine route):
+
+| composition | outcome | test |
+| --- | --- | --- |
+| difference, guard `("Q","g")`, univariate, in sample, known mechanism, complete binary outcome | measured, interval (`T49.drtmle.known`) | exact law (4.1); `dr_known_4k` |
+| the same with an estimated mechanism | measured point, interval withheld (`T49.drtmle`) | exact law at the oracle mechanism; `dr_both_4k` |
+| cross-fitted, either `reduced_crossfit` | experimental, status by mechanism | exact law with the six-copies fold trick (`impl-review-pr2.md` S1) |
+| guard `("Q",)` or `("g",)` | experimental, status by mechanism | exact law, and the reported curve subtracts only the solved corrections |
+| guard `()` | experimental, `influence_curve` | equals the TMLE projection bit for bit |
+| `repeats` above 1, full-refit bootstrap | experimental | fits; bootstrap reads the status's bootstrap note |
+| fixed weights, clusters | experimental | exact law with weights against duplicated rows; the cluster sum of the curve |
+| a pair of a multi-arm treatment | experimental | exact law on `tests/discrete_law_multi.py` |
+| `randomized=True` on complete data | as its mechanism: declared probabilities read known, else withheld | the status on each |
+| continuous outcome with `q_bounds` | experimental | fits |
+| log ratio; bivariate reduction; missing outcome or treatment; strata; one-step or evaluation | refused: R-dr-ratio, R-dr-bivariate, R-dr-missing, R-dr-strata, R-dr-one-step | refusal before any learner |
+| intermediate; `msm=` and the other axes; fold-wise targeting | refused, shipped texts | refusal text |
+| `diagnostics.corrections()` on a DRTMLE projection fit | opened by the point-family `corrections` row (`assessment.py:451-457`, `methods=("drtmle",)`), whose `correction_check` (`validation/drtmle.py:587-`) recomputes one scalar correction per arm today. It gains a term index: one row per arm and basis term, each identity checked per term (3.1 step 8) | exact law: every `P_n D_A,j,a` and `P_n D_Y,j,a` below tolerance after targeting; on the 4.1 law P draw, nonzero before |
+| the curve-family `corrections` row of a DR-TMLE curve | its text (`assessment.py:784-796`, "a projection curve is fitted by TMLE ... and neither solves doubly-robust correction equations") is false for a DRTMLE producing fit. Routed to the producing fit's `corrections`, as the truncation row (3.3); TMLE and EP curves keep the row, reworded to "a projection curve fitted by TMLE and an EP curve fitted by one debiasing regression solve no doubly-robust correction equations" | equals `fit.diagnostics.corrections()`; the TMLE and EP curve texts |
+| `curve.diagnostics` on a DR-TMLE curve | refused: new text R-dr-tools, "The held-out curve checks rebuild the TMLE pseudo-outcome from the fit's nuisances, and a DRTMLE projection's estimate also solves the reduced-regression equations, which they would not reproduce." (`IMPLEMENTATION_GAP`, P1 then F42). Raised only where the producing fit is held: `EffectCurveResult.diagnostics` (`effect_curves.py:733-735`, `self.fit`) | refusal before any learner |
+| `study.assess_score`, `study.targeting_curve`, `score_assessment`, the pooled targeting fit, on a study whose projection was fit by DRTMLE | unchanged: each fits its own `TMLE` (`study.py:5700-5765`, `:5875-5935`) or receives `data` only (`effect_curves.py:1887-1889`, `_pooled_targeting.py:225-229`), so none reads the DRTMLE fit. The CDE refusal stays at `effect_curves.py:1889`, `_pooled_targeting.py:229`, `study.py:5711`, `:5886` | each runs and reports the TMLE reading |
+
+**Per-arm C-TMLE projection** (opened by the same deletion for `collaborative_tmle`):
+
+| composition | outcome | test |
+| --- | --- | --- |
+| `oat`, `per_arm`, in sample, difference, complete data | measured point (`T49.ctmle_oat`), `generated_design_plugin` | exact law (4.2); `ctmle_points_4k` |
+| the same on the log ratio | experimental point | exact law |
+| cross-fitted, `repeats` | experimental point | exact law with the fold trick |
+| fixed weights, clusters, a pair of a multi-arm treatment | experimental point | exact law |
+| every other strategy, and `oat_design="shared"` | refused, R-ct-strategy | refusal before any learner |
+| strata, missing outcome or treatment | refused, R-ct-data | refusal |
+| intermediate | refused, shipped C-TMLE text | refusal |
+| `curve.diagnostics` | refused, R-dr-tools text with "also reads the per-arm outcome-adaptive design" in place of "also solves the reduced-regression equations", at `effect_curves.py:735` only | refusal |
+| the study-level score tools | unchanged, as for DR-TMLE above | each runs |
+
+**Refutations** (opened by deleting `_refuse_projection`, `refute.py:1098-1105`), for each TMLE
+projection kind of the sweep (`test_projection_composition_operations.py:22-31`) and the two new
+method kinds:
+
+| test | on a projection fit | check |
+| --- | --- | --- |
+| `placebo` | runs; null 0 for every coefficient on both scales | reading against 0 |
+| `random_common_cause`, `subset`, `bootstrap_stability`, `bootstrap_measurement_error`, `negative_control_outcome` | run; descriptive | runs and names the coefficient |
+| `dummy_outcome`, `simulated_outcome` | difference scale: runs, truth from the simulated effect function. Log ratio: refused by the shipped log-ratio outcome rule (`log_ratio_scale_refusal`), which a Gaussian outcome fails | truth equals the closed form; refusal text |
+| `plasmode` | runs; truth per kind below, a finite sum like the MSM truth (`refute.py:58-66`) | truth equals an independent finite sum to 1e-12 |
+| on a CDE projection | `placebo` of the treatment runs; the learned-rule placebo of a level is not applicable | as above |
+| no verdict anywhere | no `_interpretation` row covers a projection | `passed is None` on every reading |
+
+The generated truth of `plasmode`, `dummy_outcome` and `simulated_outcome`, per sweep kind and
+estimand (`tau_sim(W) = Qbar_sim(t, W) - Qbar_sim(r, W)`, sums over the resampled rows, weights
+where the fit has them):
+
+| kind | truth, or the shipped refusal that applies | test |
+| --- | --- | --- |
+| `projection`, `+repeats`, `+bootstrap`, the DRTMLE and C-TMLE kinds, difference | `M_n^{-1} P_n[phi tau_sim]` | independent finite sum |
+| the same, log ratio | the Newton root of the empirical `U(beta)` (`tests/discrete_law.py:283` mirrors it) | independent root |
+| `projection+strata`, `+strata+log_ratio` | marginal coefficients as `projection`; stratum `s`: `M_{n,s}^{-1} P_n[phi tau_sim given S = s]` with `M_{n,s} = P_n[phi phi' given S = s]` (`conditional-effects.md:561-564`), or the stratum root of `U` on the log ratio | independent finite sum per stratum |
+| `projection+missing_treatment` | as `projection`: the truth reads `W` alone, so the held-design refusal for ATT and ATC on a missing treatment (`refute.py:2922-2931`) does not apply. `plasmode` runs, one observation mechanism | independent finite sum |
+| `projection+intermediate`, `+intermediate+log_ratio` (CDE) | `Qbar_sim(a, z, W)` with the intermediate held at the declared `z`, threaded as `refute.py:2934-2966` does | independent finite sum at `z` |
+| two observation mechanisms (for example a missing outcome with an intermediate) | `plasmode` refuses with the shipped text (`refute.py:2150-2165`) | refusal |
+
+**Omitted-variable bound** (opened by deleting the effect-modification branch at
+`omitted_variable.py:421-422` and the point-family block at `assessment.py:5856-5869`):
+
+| composition | outcome | test |
+| --- | --- | --- |
+| TMLE projection, difference, complete, in sample or cross-fitted | point bound, limits under the shipped rules with feature `projection` (descriptive) | Riesz identity on an exact law (4.4) |
+| with a missing outcome, a missing treatment in sample, an intermediate (CDE projection) | point bound; features `response`, `missing_treatment`, `intermediate` compose as for the arm bound | Riesz identity per feature |
+| `repeats` above 1 | median rule (shipped) | bound per draw equals the single-draw bound at that seed |
+| log ratio | R-ovb-ratio | refusal |
+| strata | R-ovb-strata | refusal |
+| DRTMLE or C-TMLE projection | shipped premise refusal; `assume_consistent_mechanism=True` gives the point bound | refusal text; point bound |
+| `benchmark` naming a modifier | refused by the shipped rule (`_axis_benchmark_refusal`, `omitted_variable.py:3444-3458`, noun "basis of the modifiers") | refusal |
+| fixed weights | point bound; `M = P_n^w[phi phi']` and every moment through the shipped weighted averages (`omitted_variable.py:1715-1745`) | weights against duplicated rows |
+| `target_weights=True` | no projection fit carries it: every row loads `p` covariate columns, which `weighted_form` refuses (`submodel.py:1561-1569`). The fit test pins that refusal, so the bound needs no branch | refusal at the fit |
+| `benchmark` naming no modifier | runs. `_axis_target_moved` (`omitted_variable.py:3461-3474`) gains an `effect_modification` branch that compares the basis design and the row weights of the long and short fits, as its `msm` branch does. It is false in every admitted case, because the basis reads only modifiers | the branch returns false; a mutated basis returns true |
+
+**Truncation curve:**
+
+| composition | outcome | test |
+| --- | --- | --- |
+| TMLE projection fit (point family) | shipped, unchanged | rows equal a refit at each bound with the cached nuisances, both scales, to 1e-10 (new) |
+| DRTMLE projection fit | runs; refits the reductions per bound, as the guarded DR-TMLE does (`positivity.py:1440-1450`) | rows equal a refit at each bound |
+| C-TMLE projection fit | runs; status `generated_design_plugin`, so plug-in columns | columns named `plugin_*` |
+| projection curve (curve family) | routed to the producing fit | equals `fit.sensitivity.truncation_curve()` |
+| EP curve | R-curve-ep | refusal |
+
+## 2. Theory
+
+Notation as `plan.md` section 2: arms `t, r`, `s(A) = 1{A=t} - 1{A=r}`, a known basis `phi(V)` of
+dimension `p` with `V` within `W`, `M = E[phi phi']`. For arm `a`, `g_a = P(A = a given W)`.
+
+### 2.1 (c1) The DR-TMLE projection on the difference scale
+
+**Estimand.** Unchanged: `beta = M^{-1} psi`, `psi_j = sum_a s(a) psi_{j,a}`,
+`psi_{j,a} = E[phi_j(V) Qbar(a, W)]`.
+
+**Reduced regressions, per arm `a` and term `j`.** This is BCLG's univariate construction
+(`theorem.md:12-30`), with the target multiplied by the known weight `phi_j(V)`:
+
+- `Q_r,j,a(w) = E_0[phi_j(V)(Y - Qbar(a, W)) given A = a, g_a(W) = g_a(w)]`;
+- `g_r1,a(w) = E_0[1{A = a} given Qbar(a, W) = Qbar(a, w)]`, the same for every term;
+- `g_r2,j,a(w) = E_0[phi_j(V)(1{A = a} - g_a(W))/g_a(W) given Qbar(a, W) = Qbar(a, w)]`.
+
+**Corrections and equations.** `D_A,j,a = (Q_r,j,a / g_a)(1{A = a} - g_a)` and
+`D_Y,j,a = 1{A = a}(g_r2,j,a / g_r1,a)(Y - Qbar(a, W))`. The extra equations are BCLG (9) and (10)
+for each `j`:
+
+- `P_n[Q_r,j,a/g*_a (1{A=a} - g*_a)] = 0` fluctuates the mechanism. On two arms the shipped route
+  tilts `g_1` alone (`supported-estimands.md:20-30`), along `2p` columns
+  `(-Q_r,j,0/g_0, +Q_r,j,1/g_1)` for `j = 1, ..., p`. A pair of a multi-arm treatment tilts `g_t` and
+  `g_r`, `p` columns each. `beta` itself needs only the `p` combinations
+  `sum_a s(a) P_n D_A,j,a`;
+- `P_n[1{A=a} g_r2,j,a/g_r1,a (Y - Qbar*)] = 0` fluctuates the outcome along `p` columns per arm.
+
+These run beside the projection's own score `P_n[phi(V) s(A)/g_A (Y - Qbar*)] = 0`, solved by the
+shipped `solve_with_projection` (`targeting.py:812-960`).
+
+**Influence curve.** The limit curve of `beta` is
+`IC_beta = M^{-1}[ phi(V){tau(W) - phi(V)'beta} + sum_a s(a){phi(V) 1{A=a}/g_a (Y - Qbar(a, W)) - I(g = g_0) D_A,a - I(Qbar = Qbar_0) D_Y,a} ]`.
+Here `D_A,a` and `D_Y,a` are the `p`-vectors of the corrections. The reported curve subtracts one
+correction per solved equation, as the shipped `guard=` does (`supported-estimands.md:72-80`).
+
+**Steps.** BCLG Theorem 1 for each `psi_{j,a}`, with the weight carried through each display of
+Appendices A and B. Then linearity over arms, the delta method through `M^{-1}`, and a
+fixed-dimension stack over `p` terms. The weight is known and bounded, so no display needs a new
+limit theorem. **Natural extension.** No source records a step as open. Two things are new to this
+plan and stated as its own derivation: the weighted reduced regressions, and the H1 condition
+below. A reviewer should check both (11.1).
+
+**Remainder, outcome-wrong branch.** For term `j` and arm `a`, with `D = Qbar_0 - Qbar` and
+`F_{j,a} = phi_j(V) D(a, W) - E[phi_j(V) D(a, W) given g_0]`:
+
+`R_{3,n,j,a} = P_0[ F_{j,a} (g_{0,a} - g_{n,a}) / g_{0,a} ]`, which is linear in `g_n - g_0`
+(the identity at `theorem.md:480-492`, with `D` replaced by `phi_j D`).
+
+**Remainder, mechanism-wrong branch.** The leftover is `P_0[h_{j,a} (Qbar_0 - Qbar_n)]`. Here
+`h_{j,a} = phi_j r_a - g_{0,a} E[phi_j r_a given Qbar_0]/E[g_{0,a} given Qbar_0]` and
+`r_a = (g_{0,a} - gbar_a)/gbar_a`. It is linear in `Qbar_n - Qbar_0`.
+
+**Linear-remainder check.** **Yes, the linear-remainder form.** Both terms condition on an
+estimated index. The term vanishes in five cases:
+
+1. both nuisances consistent at the product rates;
+2. H2, a declared known mechanism (`g_n = g_0`), in the outcome branch, where the mechanism
+   branch cannot occur;
+3. H1 for term `j`, outcome branch: `phi_j(V)(Qbar_0 - Qbar)(a, .)` is a function of `g_0`. When
+   the basis contains a constant, "for every `j`" is stronger than the arm-mean H1, because the
+   weight must not break it. Without a constant neither condition implies the other;
+4. H1, mechanism branch: `Qbar_n - Qbar_0` is a function of `Qbar_0`. Because `h_{j,a}` is
+   orthogonal to every function of `Qbar_0`, the term is then zero, and the condition carries no
+   `phi_j`;
+5. an error direction orthogonal to `F_{j,a}` or `h_{j,a}` by accident.
+
+Case 2 also needs `Q_r,j,a` consistent for `E[phi_j D given g_0]` (BCLG's condition). If it is
+not, the estimator carries `c D_A` with `c` the regression coefficient of the truth on the fitted
+`Q_r`, while the reported curve subtracts `D_A`. That is a variance error, not a bias. The study's cubic reduced
+learners on the scalar index are its working assumption for this condition, and
+`T49.drtmle.known` names both (8). The `dr_known_4k` calibration rows would show a failure.
+
+Only case 2 is checkable from a fit, and the H2 check is exact (`theorem.md:170-178, 246-258`:
+`g* - g_0` moves along `Q_r,j,a/g_0`, a function of `g_0`, and `E[F given g_0] = 0`). **So the interval ships only with a declared known mechanism
+on complete data (`guide/science.md:41-43`); every other fit takes `reduced_regression_plugin`.**
+This is stricter than the scalar DR-TMLE, whose status stays `influence_curve` on every route
+(`theorem.md:556-560`, `linear-remainder-audit.md`, "Verdict"). The guide's rule applies to new
+rows, and the scalar contract predates it (11.2).
+
+**A correctly specified parametric mechanism.** As `theorem.md:664-693`, term by term: the
+estimator's curve is the `L_2` residual of `IC_beta` on the score span. The reported variance is
+too large by `c'I^{-1}c` per coefficient, with `c = Cov(IC_beta, S)` and `S = X(A - g_0)`. The
+interval is conservative. It is still withheld, because a fit cannot know that its mechanism is
+correctly specified. The study publishes the predicted ratio as a reading (5.3).
+
+**Zero-at-truth components and their witnesses.**
+
+| component | vanishes when | witness |
+| --- | --- | --- |
+| `D_A` (equation 9) | `g_n = g_0`: `P_n D_A = 0` at an exact law before any fluctuation | finite sample, as the shipped known-mechanism test (`theorem.md:118-123`): initial `P_n D_A,j > 1e-3` for every `j`, final solved, `max abs(g* - g_0) > 1e-4` (4.1) |
+| `D_Y` (equation 10) | `Qbar_n = Qbar_0` (`g_r2 = 0` at `g = g_0`) | exact law at an arm-specific wrong `g`, row-wise curve against the closed form (4.1) |
+| the weight `phi_j` inside `Q_r,j` | `phi_j` constant on the level sets of `g_0` | variant L-g with `G = (0.40, 0.40, 0.25)`, a tie in `g` across `w = 0, 1` (4.1). It witnesses the weight-after mutant `phi_j E[D given g]` on the `w = 0` rows. The drop-`phi_j` mutant departs only on the `w = 2` rows, because `w^2 = w` on `{0, 1}` |
+| the weight `phi_j` inside `g_r2,j` | `phi_j` constant on the level sets of `Qbar_0(a, .)` | variant L-Q with a tie in `Qbar_0(1, .)` across `w = 0, 1` (4.1). The base law's `Qbar_0(a, .)` has no ties, so without this variant the weight-after mutant equals the right construction on every row |
+| both, on law P | | `L_2(Q_r,slope - W1 Q_r,intercept) = 0.137` for arm 1 (`lawP_AW1.py`) |
+| the conditioning term `R_3` | H1, H2, or an orthogonal error | the registered ladder `dr_slow` (5.1, 5.3) on a non-H1 law, with an error that loads on both terms |
+
+### 2.2 (c2) The per-arm C-TMLE projection, points only
+
+**Construction.** BCvdL step 1 gives `Qbar_n`. For each arm, step 2 fits `G_n(a given Qbar_n(a, W))`
+by a binary regression of `1{A = a}` on `Qbar_n(a, W)` (the shipped per-arm design,
+`collaborative-tmle.md:733-740`). The projection submodel (`fluctuation/submodel.py:795-882`,
+`msm_submodel`) then reads `G_n` in place of `g_n`. Difference scale: covariate
+`phi(V) s(a)/G_n(a)`. Log ratio: `c_a(V)/G_n(a)`, iterated by `solve_with_projection`.
+
+**Point.** The plug-in `M_n^{-1} P_n[phi (Q*_t - Q*_r)]` is consistent when `Qbar_n` is consistent,
+whatever `G_n` converges to. A correct `g` alone does not make it consistent, as for the arm mean
+(`collaborative-tmle.md:790`). **No new theory** for the point: the plug-in of a consistent
+regression, with a bounded fluctuation.
+
+**Why no interval.** First, condition (v) of BCvdL fails for an estimated outcome regression on a
+continuous `W` (`collaborative-tmle.md:762`). Second, the measurability step needs the fluctuated
+regression to be a function of `(Qbar_n(W), Qbar_0(W))`. With the covariate `phi(V)/G_n`,
+`Q*(a, .)` depends on `phi(V)` as well, so the proof's replacement of `A` by
+`G_0(. given Qbar_n, Qbar_0)` no longer applies. F19 owns the generated-design term. The diagnostic
+curve `M^{-1}[phi(tau - phi'beta) + phi sum_a s(a) 1{A=a}/G_n(a)(Y - Q*_a)]` is reported under
+`plugin_std_error`, labelled a diagnostic by the shipped status.
+
+**Zero-at-truth component.** The per-arm design differs from `g_n(a given W)` whenever `g` is not
+a function of `Qbar(a, W)`, which is unrelated to H1. Witness: the exact law of `tests/unit/test_outcome_adaptive_per_arm.py`, on which the two designs
+differ (`collaborative-tmle.md:808`). The diagnostic curve with `g` in place of `G` differs from the
+closed form there (4.2).
+
+### 2.3 (d1) The truncation curve
+
+The truncation curve retargets the fit at other `g_bounds` from cached nuisances
+(`positivity.py:1424-1500`). On a projection fit it already runs, and reads the coefficients
+through `_reported_beta` (`:1225-1228`). **No new theory**: the bound changes a finite-sample
+regularization, not the estimand (`positivity.py:1485-1490`). The curve-family row reads the
+producing fit's curve. The rows carry the producing fit's status, so a withheld fit reports
+`plugin_*` columns.
+
+### 2.4 (d2) Refutations
+
+Each test refits the estimator on perturbed data and compares a reported estimate with a stated
+reference (`refute.py:1-80`). **No new theory, no new claim.** A verdict prints only where an
+evidence row licenses the rule (`refute.py:9-14`), and no row covers a projection, so every
+reading prints with `passed = None`. What PR 3 adds is the plasmode truth of a projection.
+
+### 2.5 (d3) The omitted-variable bound: source audit
+
+**Claim.** For a difference-scale coefficient `beta_j = e_j' M^{-1} E[phi(V){Qbar(t, W) - Qbar(r, W)}]`,
+the map `Qbar -> beta_j` is linear for a fixed `M`. Its Riesz representer is
+`alpha_j(A, W) = e_j' M^{-1} phi(V) s(A)/g_A(W)`, and `m(O, alpha) = sum_a s(a) e_j' M^{-1} phi(V) alpha(a, W)`.
+
+**Audit.**
+
+| question | answer | evidence |
+| --- | --- | --- |
+| does CCNSS cover it | yes. Theorem 2 (Section 3.2, v6) gives the bias of a linear functional with a Riesz representer; Eq. (14) the bounds; Lemma 3 the `nu^2` score; Theorem 4 the limits | `validation-methods.md:1373`, read by this package |
+| does `M` depend on the omitted confounder | no. `M = E[phi(V) phi(V)']` is a function of the observed `V`, identical in the short and the long model, so `M^{-1}` is a known weight for the bound | the definition |
+| precedent | the shipped bound covers the identity-link MSM coefficient with representer `e_j' M^{-1} h(A,V) phi(A,V)/g(A given W)`. Its `nu^2` curve adds the `M`-hat term, which the package derived | `validation-methods.md:938-950`; `omitted_variable.py:2064-2120` |
+| the `M`-hat term here | each row's Gram contribution `phi(V) phi(V)'` differs from `M`, so the term is nonzero, unlike a marginal MSM. It has the same form with `h phi phi'` replaced by `phi(V) phi(V)'` | this plan; tested by a Gateaux derivative (4.4) |
+| log ratio | not linear in `Qbar`; refused (R-ovb-ratio), as the non-identity MSM refuses (`omitted_variable.py:658-662`) | |
+| a nonzero witness | wrong mechanisms on an exact law: `nu^2_hat = nu^2_0 - E[(alpha_hat - alpha_0)^2]` with the error term nonzero (`validation-methods.md:956-959` pattern) | 4.4 |
+
+**Verdict: covered by CCNSS Theorem 2, by the same argument as the shipped MSM axis.** No new
+source read is needed. The limits are descriptive, because no `ovb_limit` evidence row covers the
+`projection` feature (`validation-methods.md:1180-1185`).
+
+**Residual mask.** The shipped rule masks the residual to the rows the representer reads
+(`support = support * stratum`, `omitted_variable.py:1717-1721`). For coefficient `j` the mask is
+the targeted rows times `1{e_j' M^{-1} phi(V) != 0}`. For a `Linear` basis that is every targeted
+row almost surely. For `Indicators` it is the strata the coefficient reads.
+
+**Bridge.** `Indicators` defaults to `intercept=True` (`bases.py:947-964`), and then its
+coefficients are the reference stratum's CATE and differences from it. With
+`Indicators(V, intercept=False)` on a discrete `V` the coefficients are the stratum CATEs. Their
+bounds must equal the shipped stratum-conditional bound of `ATE()` with `strata=["V"]`, which
+restricts the representer to the stratum and divides by its share (`omitted_variable.py:68-79`).
+Under `intercept=True` the bridge holds for the intercept only. The test runs on an exact law,
+where both fits' fluctuations are zero. Away from the truth the two fits target different
+covariates, so their `Qbar*` and `sigma^2` agree only to a tolerance (4.4).
+
+### 2.6 (d4) The other sensitivity rows
+
+- **E-value.** It maps a risk ratio (VanderWeele and Ding), and a working-model slope is not one.
+  The constant term on the log-ratio scale with the constant basis is the marginal log risk ratio,
+  so it is redirected to `RiskRatio()`.
+- **Missingness tilt, `tipping_gamma`, `simulated_confounding`, `marginal_bounds`.** These keep R9:
+  no derivation for a coefficient has been read (1.4).
+
+### 2.7 Classification summary
+
+| part | classification | comparator |
+| --- | --- | --- |
+| (c1) DR-TMLE projection | natural extension, **linear-remainder form**; interval only with a known mechanism | none: R `drtmle` fits no projection. Absence blocks nothing |
+| (c2) per-arm C-TMLE projection | no new theory for the point; the interval stays missing theory (F19) | none |
+| (d1) truncation curve | no new theory | none |
+| (d2) refutations | no new theory | none |
+| (d3) omitted-variable bound | source audit: covered (CCNSS Theorem 2, MSM precedent) | none |
+| (d4) the other rows | refused | none |
+
+## 3. Code
+
+### 3.1 (c1) DR-TMLE
+
+1. `estimators/reduced.py:442-` `fit_reduced`. Add a `weights` argument: a `(n, p)` array of
+   `phi(V)`. Given it, the `Q_r` and `g_r2` families fit one regression per arm and term on the
+   weighted target; `g_r1` stays one per arm. Both `reduced_crossfit` paths go through the same
+   column builders (`_foldwise_column` `:1074`, `_pooled_column` `:1153`).
+2. `study.py:6202-6247` `_effect_modification_methods`. Add a `drtmle` branch: available on the
+   difference scale; else R-dr-ratio, then R-dr-bivariate, R-dr-missing, R-dr-strata,
+   R-dr-one-step, read from the method and the data. Add a `collaborative_tmle` branch as 3.2
+   step 1. `assessment.py:348` adds `"drtmle"` and `"collaborative_tmle"` to the
+   `effect_modification` method family.
+3. `estimators/drtmle.py`:
+   - `check` (`:895-911`) runs the same refusals on the engine route;
+   - the alternation reads the `p`-column reduced covariates for the projection axis;
+   - `_inference_status` (`:679-711`) adds `reduced_regression_plugin` for a projection fit with
+     a non-empty guard and `data.known_treatment is None`.
+4. The engine routes. `DRTMLE(effect_modification=...)` and `CTMLE(effect_modification=...)` take
+   the projection axis explicitly. The ATT/ATC check and the axis-estimand check stop being the
+   reason a projection fails (1.3, last row). Test: the engine and study routes agree to 1e-12
+   (the PR 2 `eq.py` pattern).
+5. `_inference_status.py:79-97` and its `StatusRecord` table: add `reduced_regression_plugin` with
+   the 1.5 texts. `tests/unit/test_inference_status_registry.py` pins the two lists.
+6. `EffectCurveResult.diagnostics` (`effect_curves.py:733-735`) raises R-dr-tools on a DRTMLE or
+   C-TMLE producing fit (`self.fit`), as a `CapabilityError` before any learner (PR 2 R2), after
+   the shipped `refuse_cde_curve_tools` call. The other four entries
+   (`effect_curves.py:1889`, `_pooled_targeting.py:229`, `study.py:5711`, `:5886`) fit their own
+   TMLE or receive `data` only, so they hold no producing fit and stay unchanged. A test runs each
+   on a study whose projection was fit by DRTMLE.
+7. `targets/builtin.py` and `_point_summary._meaning` (PR 2 S3 pattern). The meaning line of a
+   DRTMLE projection is unchanged, since the target is the same; the status row names the
+   withholding.
+8. `validation/drtmle.py:587-` `correction_check` and `correction_parts`: one row per arm and
+   basis term for a projection fit, read from the weighted reductions. `assessment.py:784-796`, the
+   curve-family `corrections` row, routes a DRTMLE producing fit to it and keeps the reworded text
+   for TMLE and EP curves (1.6).
+
+### 3.2 (c2) Per-arm C-TMLE
+
+1. `study.py` `collaborative_tmle` branch: available when `strategy == "oat"` and
+   `oat_design == "per_arm"` (`ctmle.py:634-655` `is_per_arm_oat`); else R-ct-strategy. Then
+   R-ct-data on the data.
+2. `estimators/ctmle.py`: the per-arm design's column `G_n(a)` reaches the projection submodel as
+   its propensity; the arm-mean stack is not run. `per_arm_parametric_support` keeps refusing on
+   `effect_modification` (`:788-791`), so the status is `generated_design_plugin`.
+
+### 3.3 (d1) Truncation curve
+
+1. `assessment.py:797-810`: the curve-family row becomes available for a curve whose producing fit
+   is a projection fit, and delegates to it. The EP curve gets R-curve-ep.
+2. `EffectCurveResult.sensitivity.truncation_curve` calls the producing fit's
+   `truncation_curve`. A loaded curve with no fit refuses with the shipped "needs the fit" text.
+
+### 3.4 (d2) Refutations
+
+1. `validation/refute.py:1098-1105`: delete `_refuse_projection` and its entry in the refusal
+   chain.
+2. The plasmode and simulated-outcome truths gain a projection branch: a finite sum over the
+   resampled support, per kind as the 1.6 truth table. On the difference scale it is
+   `M_n^{-1} P_n[phi tau_sim]`; on the log ratio, the Newton root of the empirical `U(beta)`, the
+   routine `discrete_law.effect_modification_beta` (`tests/discrete_law.py:283`) mirrors. Strata
+   add the per-stratum Gram and moment; a CDE kind holds the intermediate at `z` through the
+   shipped `intermediate` thread (`refute.py:2934-2966`).
+3. `assessment.py:812-820`: the curve-family `refute` row takes R-curve-refute.
+
+### 3.5 (d3), (d4) Omitted-variable bound and the other rows
+
+1. `omitted_variable.py:405-430` `_refuse_non_arm_axis`: the effect-modification branch returns
+   `_refuse_axis_configuration(result, "effect_modification")`, which raises R-ovb-ratio on the log
+   ratio and R-ovb-strata with strata.
+2. `_AxisInputs.build` (`:2064-2110`) gains the projection inputs as two arrays. The first is the
+   `(n, K, p)` arm numerators `c_a(V) = s(a) phi(V)`, read by `K b`. The second is `phi(V)`, with
+   `M = P_n^w[phi phi']`, read by the inverse and by the bracket `(phi'z)(phi'b)` of
+   `_gram_influence`. The shipped MSM path forms `M` as `sum_a h phi_a phi_a'`, which fed the
+   numerators `+-phi` would give `2M`; the two arrays keep the jobs apart. The representer is
+   `submodel.observed @ M^{-1} e_j`, the shipped MSM line unchanged, because the projection's
+   observed covariate (`effect_modification_submodel`, `submodel.py:1214-1290`, through
+   `msm_submodel`) is already `phi(V) s(A)/g`. The `nu^2` curve adds the `M`-hat term.
+   The residual is masked per coefficient as 2.5 states.
+3. `AXIS_ESTIMANDS` and `_FEATURE_MECHANISMS` (`:205-240`, `:1549-1560`) gain
+   `"effect_modification"` and the feature `"projection"`.
+4. `assessment.py:5856-5869`: the blanket refusal goes. The five OVB rows read the bound's own
+   refusals. `evalue` reads R-evalue-slope or R-evalue-constant. The other four keep R9
+   (`_refuse_on_projection` with an explicit operation list).
+
+### 3.6 What does not change
+
+- the TMLE projection's estimator, IC and support rows;
+- the scalar DR-TMLE and C-TMLE;
+- `CDE_CURVE_TOOLS_REFUSAL`'s text;
+- the EP learner;
+- `repeated_sizing.py`.
+
+## 4. Tests (fast tier)
+
+### 4.1 (c1) DR-TMLE projection
+
+**Exact laws.** The base is `tests/discrete_law.py` (`W` in {0, 1, 2}, `N = 1000`,
+`EFFECT_MODIFICATION_DESIGN` at `:280`, `P_W = (0.50, 0.30, 0.20)`, `G = (0.40, 0.60, 0.25)`).
+Two variants carry the ties, each with every cell count integral at `N = 1000`:
+
+- **L-g**: `G = (0.40, 0.40, 0.25)` ties the propensity of `w = 0` and `w = 1`, so a reduction on
+  `g` merges those cells while `phi = (1, w)` separates them. The wrong outcome regression is
+  arm-specific, `Q + 0.1 w` on arm 1 only (PR 2 N9);
+- **L-Q**: `Q[1, 1] = 0.70`, so `Qbar_0(1, .) = (0.70, 0.70, 0.80)` ties `w = 0` and `w = 1` on
+  arm 1, with the base `G`. The wrong mechanism is arm 1's `g_n = G + (0.05, -0.05, 0)`, so
+  `r_1 = (g_0 - g_n)/g_n = (-0.1111, 0.0909, 0)`. On the tied rows the slope term's
+  `g_r2 = E[w r_1 given tie] = 0.0341`; the weight-after mutant gives `w E[r_1 given tie]`, which is
+  0 on `w = 0` and -0.0354 on `w = 1`; the drop-`phi_j` mutant gives -0.0354 on both. The cell
+  counts are (180, 120, 60, 140), (96, 24, 54, 126), (60, 90, 10, 40) (`p1pr3`, inline check).
+
+- **known mechanism, wrong `Qbar`, in sample, on L-g** (the registered composition): `beta`
+  equals the truth to 1e-10, and the curve equals `IC_beta` with `D_A` row by row, with saturated
+  reduced learners on the discrete index. The weighted `Q_r,j` differs from the weight-after
+  mutant `phi_j E[D given g]` on the `w = 0` rows, by `0.0375 (1{A=1} - g)/g` on arm 1 at the
+  slope term. The drop-`phi_j` mutant equals the right `Q_r` there (both -0.0375, since
+  `w^2 = w` on `{0, 1}`) and departs on the `w = 2` rows. The test asserts both departures.
+- **estimated mechanism at the oracle**: exact `beta`; status `reduced_regression_plugin`;
+  `plugin_std_error` equals the closed form.
+- **wrong `g`, oracle `Qbar`, on L-Q** (the `D_Y` witness): exact `beta`; the curve with `D_Y`
+  weighted by `phi_j` row by row. The weight-after mutant departs on the tied rows and the
+  drop-`phi_j` mutant on every tied row, by the figures above.
+- **finite-sample `D_A` witness**, on a 2,000-row draw of law P with the mechanism declared, at a
+  fixed seed: initial `abs(P_n D_A,j) > 1e-3` for each `j`, final score below tolerance,
+  `max abs(g* - g_0) > 1e-4`. At a random seed the first holds with probability about 0.83 (SDs of
+  `P_n D_A` 0.0080 and 0.0110; 0.900 and 0.927 per term, `p1pr3/da_AW1.py`), so the test fixes the
+  seed and its docstring says the threshold was checked at it.
+- **guard `()` equals the TMLE projection** bit for bit; guards `("Q",)` and `("g",)` subtract
+  only their correction.
+- **cross-fitted**: six copies of the law grouped by cluster into three folds make every fold the
+  law, so the stacked fit is exact (`impl-review-pr2.md` S1, R1); both `reduced_crossfit` values.
+- **every row of the 1.6 DR-TMLE table**: one test each, refusals before any learner (sentinel
+  learners that fail if fitted).
+- **engine route equals study route** to 1e-12 at `n = 1,000`.
+
+### 4.2 (c2) Per-arm C-TMLE projection
+
+- the exact law of `test_outcome_adaptive_per_arm.py` with the oracle `Qbar`: the point equals the
+  truth on both scales; the diagnostic curve equals the closed form with `G(a given Qbar(a))` row by
+  row; the mutant with `g(a given W)` departs (the designs differ on that law);
+- at an arm-specific wrong `Qbar`: the point is not the truth, which shows the point needs a
+  consistent `Qbar` (it is not doubly robust);
+- the status is `generated_design_plugin`; `ci` raises the status's reason;
+- every row of the 1.6 C-TMLE table.
+
+### 4.3 (d1), (d2) Truncation curve and refutations
+
+- on the TMLE projection (both scales), the DRTMLE projection and the C-TMLE projection, each
+  truncation row equals a refit at that bound with the same oracle learners, to 1e-10;
+- the curve-family row equals the producing fit's; the EP curve refuses with R-curve-ep;
+- each refutation test of the 1.6 table runs on each projection kind. The generated truth of
+  each kind in the 1.6 truth table, the stratum and CDE kinds included, equals an independent
+  finite sum to 1e-12 on both scales; the two-mechanism plasmode refuses. Gaussian outcomes on the log ratio refuse. No
+  reading prints a verdict;
+- a curve's `refute` row refuses with R-curve-refute.
+
+### 4.4 (d3) Omitted-variable bound
+
+In `tests/unit/test_omitted_variable_axes.py`, following the MSM tests listed at
+`validation-methods.md:952-960`:
+
+- **Riesz identity** on exact laws, `nu^2_hat = nu^2_0 - E[(alpha_hat - alpha_0)^2]` to
+  `rtol=1e-12`. The mechanisms are wrong, which is the nonzero witness. It runs for the complete
+  projection, and for each feature: response, missing treatment in sample, intermediate;
+- **oracle representer**: at the law's mechanisms, `alpha_hat = alpha_0` on every row. Three
+  mutations each fail: one drops `M^{-1}`, one drops `phi_j`, and one doubles `M` (the MSM Gram
+  path fed the arm numerators), which the drop-`M^{-1}` mutant does not cover;
+- **the `M`-hat term**: the `nu^2` curve equals a finite-difference Gateaux derivative on every row.
+  A mutation without the term departs, nonzero because `phi phi' != M` row by row;
+- **residual mask**: on `Indicators(V, intercept=False)`, `sigma^2` of coefficient `j` averages
+  over its stratum's rows only; a mutant on the unmasked support departs;
+- **bridge**, on an exact law: `Indicators(V, intercept=False)` coefficients' bounds, robustness
+  values and contours equal `ATE()` with `strata=["V"]`; under `intercept=True` the intercept's
+  equals the reference stratum's;
+- the refusals R-ovb-ratio, R-ovb-strata, R-evalue-slope, R-evalue-constant, the inherited DR/C-TMLE
+  premise refusal, and `benchmark` naming a modifier.
+
+### 4.5 Contract, plot and docs tests
+
+- `tests/unit/test_projection_composition_operations.py`. `WORKING_MODEL_REFUSED` (`:38-50`) splits.
+  On the difference-scale kinds, `refute` and the five OVB rows become available. On the log-ratio
+  kinds the OVB rows refuse with R-ovb-ratio. `evalue` refuses with its texts. `missingness`,
+  `tipping_gamma`, `simulated_confounding` and `marginal_bounds` keep R9.
+- `tests/unit/test_inference_status_registry.py` pins `reduced_regression_plugin`.
+- the plot matrix and sweep (section 7).
+
+## 5. Study `projection-methods` (gated)
+
+### 5.0 Rules
+
+These are `plan-pr2.md` 5.0, unchanged in substance:
+
+- **margins**: the framework defaults;
+- **sizing**: `calibration_replicates` at family pass 0.95 over every gated calibration row, with
+  one heterogeneity spread across the study's arms, as the code computes it;
+- **pilots**: 3,200 draws per gated calibration cell, plus a declared `pilot_2` of 3,200 for any arm
+  whose plug-in pass is below 0.90;
+- **point-reading fallback**, at a family target of 0.95. If no R up to 50,000 meets the rule after
+  `pilot_2`, every calibration row is read at its pooled pilot ratio (`tau = 0`). R is the smallest
+  multiple of 400 at which the product of the rows' pass probabilities is at least 0.95. Any arm
+  whose pilot 99% interval excludes 1, on either side, is diagnosed first, and only points within
+  [0.97, 1.03] with no defect found are absorbed. The fallback catches only the no-budget error,
+  and it checks that every `pilot_2` arm carries its draws (`impl-review-pr2.md` S6);
+- **smoke before sizing**: 20 replicates of every group on `smoke_sample`, which replace the
+  unsmoked cost figures of 5.6;
+- **arms**: one coefficient per arm (6.1).
+
+One `StudyRecord`: name `projection-methods`, seed `20261531` (unique against the registry by the
+design test), streams `property_sample`, `pilot_sample`, `pilot_2_sample`, `smoke_sample`,
+`primary_sample`. Primary scenario: `dr_known_4k` intercept (R3 of PR 2: every registered study
+declares primary scenarios).
+
+- **Source modules**: `estimators/drtmle.py`, `estimators/reduced.py`, `estimators/targeting.py`,
+  `estimators/ctmle.py`, `estimators/tmle.py`, `estimators/_nuisance.py`,
+  `fluctuation/submodel.py`, `inference/influence.py`, `effect_modification.py`,
+  `_inference_status.py`, `_support_rows.py`.
+- **Test-side modules**: `tests/studies/projection_methods.py`, `projection_methods_law.py`,
+  `projection_methods_pilot.py`, `projection_methods_properties.py`, `drtmle_one_wrong.py` (law L
+  pieces), `repeated_sizing.py`.
+
+### 5.1 Law P
+
+Law P is law L of `drtmle_one_wrong.py` with effect modification by `W1` on the logit scale:
+
+- `W1, W2 ~ N(0, 1)`; `g_0(1 given W) = expit(0.6 W1 + 0.3 W2)`, which is law L's mechanism;
+- `Qbar_0(a, W) = expit(-0.2 + a(0.5 + 0.6 W1) - W1 + 2 W2)`;
+- `V = W1`, `Linear(["W1"])`, n = 4,000, binary `Y`.
+
+The wrong outcome regression is law L's own wrong learner, a logistic GLM on `(A, W1)` (the
+shipped `drtmle_one_wrong` "wrong" learner), which omits `W2` and the modification. Its
+population limit is `(-0.2473, 0.6678, -0.4731)`. Rev 1 used a GLM on `(A, W1, A W1)`, whose
+interaction carries most of the slope's modification: its plug-in moved the slope by only
+-0.15 SD, so a no-targeting slope would pass the bias row (review S1, `pr3review/alt.py`).
+
+Figures by 120 x 120 Gauss-Hermite quadrature on the `g_0` index and its orthogonal coordinate
+(`scratchpad/pr3review/lawP_AW1.py`, rerun for rev 2):
+
+| quantity | intercept | slope |
+| --- | --- | --- |
+| `beta` | 0.07302 | 0.08141 |
+| efficient SD at n = 4,000 | 0.0128 | 0.0136 |
+| SD of `IC_beta` (known `g`, wrong `Qbar`, `D* - D_A`) at n = 4,000 | 0.0157 | 0.0159 |
+| SD of `D*` alone (the TMLE projection at the same wrong `Qbar` and known `g`) | 0.0167 | 0.0177 |
+| plug-in at the wrong `Qbar`, displacement in SD of `IC_beta` | +5.35 | -4.95 |
+| `L_2(F_{j,1})`, `L_2(F_{j,0})` (H1 fails when nonzero) | 0.259, 0.282 | 0.221, 0.243 |
+| predicted conservative SE ratio, correct GLM mechanism, wrong `Qbar` | 1.19 | 1.00 |
+| correlation of the two coefficients' `IC_beta` | 0.002 | |
+
+**The slow mechanism of `dr_slow`.** It is the correct GLM plus a logit offset
+`n^(-1/3) W2 (1 + W1)`, a constructed error in the manner of `drtmle_one_wrong.py:351-420`. The
+offset breaks the level sets of `g_0 = expit(0.6 W1 + 0.3 W2)`. Predicted `R_3` displacement of
+`beta` in SD of `IC_beta` (the remainder proxy convention, `drtmle_one_wrong.py:492-529`):
+
+| n | intercept | slope |
+| --- | --- | --- |
+| 1,000 | -0.71 | -0.54 |
+| 4,000 | -0.91 | -0.69 |
+| 16,000 | -1.15 | -0.88 |
+
+The term grows like `n^(1/2 - 1/3)`. **Why the product offset.** The registered study's offset
+`n^(-1/3) W2` alone moves the slope by -0.03 to -0.04 SD on this law. A pure `W1 W2` offset moves
+only the slope (-0.53, -0.67, -0.84 SD; intercept 0.01), and a `W1` offset moves only the
+intercept (0.36, 0.45, 0.57 SD; slope 0.01 to 0.02). These are near-symmetries of the Gaussian
+law (`lawP_AW1.py`). The combined offset loads on both terms, so the slope's own
+reduction is witnessed.
+
+**Why law L itself is not used.** On law L the projection's slope is 0.0005 on `Linear(W1)` and
+-0.0009 on `Linear(W2)` (`lawL_proj.py`). Its CATE is close to symmetric around its peak, so its
+slope witnesses read 0.004 to 0.017 SD.
+
+### 5.2 Cells
+
+The reduced learners are cubic polynomials in the scalar design (`drtmle_one_wrong.py:294-340`).
+The outcome learner is the wrong GLM except in `dr_both_4k` and `ctmle_points_4k`, which use the
+correct logistic GLM on `(A, W1, W2, A W1)`. The mechanism is a logistic GLM on `(W1, W2)`, the
+declared law, or the offset learner. Every fit is in sample, with guard `("Q", "g")` and
+`g_bounds = (0.01, 0.99)`.
+
+| group | fit | gated arms or family | R |
+| --- | --- | --- | --- |
+| `dr_known_4k` | DRTMLE, mechanism declared, wrong `Qbar` | calibration `__dr_known_intercept` (1 row), `__dr_known_slope` (1 row); bias on both | sized |
+| primary | `dr_known_4k` intercept, `primary_sample` | coverage floor 0.90 | 2,400 |
+| `dr_both_4k` | DRTMLE, correct GLM mechanism and outcome | bias, 2 rows; the plug-in SE ratio published, no verdict | 2,400 |
+| `dr_slow_1k`, `dr_slow_4k`, `dr_slow_16k` | DRTMLE, slow mechanism, wrong `Qbar` | the ladder control (5.3) | 1,000 each |
+| `dr_glm_4k` | DRTMLE, correct GLM mechanism, wrong `Qbar` | gated under the shipped `one_wrong_rule`: intercept `conservative`, slope `valid` (5.3) | 2,400 |
+| `ctmle_points_4k` | per-arm OAT C-TMLE, correct outcome GLM, per-arm logistic design | bias, 2 rows; plug-in SE ratio published | 2,400 |
+
+K = 2 gated calibration arms, 2 rows. Bias rows: 8 gated rows (2 each in `dr_known_4k`,
+`dr_both_4k`, `dr_glm_4k` and `ctmle_points_4k`). The R of 2,400 is sized against a design
+standardized bias of 0.10. Per row, `bias_equivalent_probability` at R = 2,400 is 0.999999 at 0.10
+and 0.990 at 0.15. Over the 8 rows the family probability is 0.99999 at 0.10 and 0.922 at 0.15
+(`pr3review/bp.py`, raised to the eighth power).
+
+**SE columns of the withheld groups.** `dr_slow_*`, `dr_glm_4k`, `dr_both_4k` and
+`ctmle_points_4k` take a withholding status, so `std_error` is not reported. Their SE ratio and
+coverage columns read `plugin_std_error` and `plugin_interval`, as the C-TMLE studies do. The
+shipped `one_wrong_rule` reads `se_ratio` in its union band for `first_order` cells and in its C
+clauses (`property_verdicts.py:3590-3630`); those columns feed it.
+
+### 5.3 Controls and readings
+
+| control or reading | read on | expected | rule |
+| --- | --- | --- | --- |
+| `dr_slow__ladder_control` | the three `dr_slow` groups | intercept -0.71, -0.90, -1.15 SD and slope -0.52, -0.66, -0.84 SD: signs predicted, magnitude growing with n | the shipped `one_wrong_rule` (`drtmle_one_wrong_properties.py:101-106`, `:412-422`; `property_verdicts.py:3549`) with `PREDICTED_SIGNS` and the ladder; plug-in SE columns in the union band. Each rung fails the ±0.25 bias bound with probability above `1 - 1e-9` at R = 1,000 (`bias_discriminated_probability(0.52, 1000) = 1 - 1.2e-9`, and the smallest rung is now 0.54). Growth, smallest to largest rung: 0.44 and 0.34 SD at an SE of about 0.045 |
+| `dr_known_intercept__shrunken_se_control` | `dr_known_4k` | SE times 0.70 falls below the band | `calibration_control_probability(500, 0.70)` above 0.999999 |
+| `dr_glm__conservative` (intercept), `dr_glm__valid` (slope) | `dr_glm_4k`, plug-in SE columns | SE ratio 1.19 and 1.00; predicted coverage 0.980 and 0.950 | gated under the shipped `one_wrong_rule`: the intercept as `conservative` (SE ratio above the band, coverage floor, bias equivalent), the slope as `valid` (SE sanity, coverage floor, bias equivalent), with planning figures in the manner of `drtmle_one_wrong_properties.py:108-120` (`PLANNING_RATIO`, `PLANNING_COVERAGE`). The design test pins the predicted ratios and computes each clause's pass probability at R = 2,400 (SE-ratio spread 0.014 to 0.017) |
+| `dr_known__d_star_reading` | `dr_known_4k` | the reported SE beside the SD of `D*` alone: predicted ratios 1.063 (intercept) and 1.113 (slope). A fit that skips equation (9) but subtracts `D_A` would report 0.94 and 0.90 | published, not gated. The slope's 1.113 lies above the band (0.93, 1.07), so this reading is the study's only `D_A` witness; the intercept's 1.063 lies inside. As a gated control its 99% interval would clear 1.07 with probability 0.76 at R = 3,600 and 0.98 at 7,200, too low at the expected R |
+| `dr_both__plugin_reading`, `ctmle__plugin_reading` | those groups | plug-in SE ratio near 1 | published, no verdict, because the status withholds the interval |
+| `dr_known__wrong_q_witness` | `dr_known_4k` | plug-in at the wrong `Qbar`: +5.35 SD (intercept) and -4.95 SD (slope) | must fail bias on both terms, gated |
+
+### 5.4 Pilot and sizing
+
+Pilot: 3,200 draws per gated calibration cell, on `pilot_sample`, committed as
+`tests/studies/projection_methods_pilot.csv`.
+
+The calibration rule runs over the two one-row arms. The one-row-per-arm column is the same at
+every correlation (checked at 0, 0.002 and 0.5). The both-rows-in-one-arm column depends on it
+and is computed at law P's quadrature correlation of the two curves, 0.002 (`pr3review/size.py
+0.002`; rev 1 used 0.5):
+
+| pilot ratios (intercept, slope) | `tau` | R, one row per arm | R, both rows in one arm |
+| --- | --- | --- | --- |
+| 1.00, 1.00 | 0 | 3,600 | 3,200 |
+| 0.98, 0.98 | 0 | 7,200 | 5,200 |
+| 0.98, 0.985 | 0 | 6,400 | 5,200 (`tau` 0.006) |
+| 1.00, 0.98 | 0 | 5,600 | none (`tau` 0.054) |
+| 1.00, 0.97 | 0 | 10,800 | none (`tau` 0.083) |
+| 1.03, 1.03 | 0 | 20,400 | 10,800 |
+| 1.00, 1.03 | 0 | 13,200 | none (`tau` 0.083) |
+
+The declared design is one row per arm. It costs a little more when the two ratios agree and buys a
+budget when they differ, which is the PR 1 failure (6.1). Expected R is 3,600 to 10,800. The
+primary is `primary_replicates(Margins(), covered, 3200, implementations=1)`, which gives 2,400 at a
+pilot coverage of 0.95.
+
+### 5.5 Red-cell readings (declared before the run)
+
+These are `plan-pr2.md` 5.5, with the two-sided precondition. One reading is added:
+
+- **`dr_glm_4k` intercept above the band** is the predicted conservative case and passes its
+  gated `conservative` clauses. Its slope is gated `valid`. A miss of either is a defect suspect,
+  diagnosed as below.
+
+Every other red row is a defect suspect: diagnose it with paired arms on fresh seeds, fix the
+defect, and rerun the affected cell under a fresh declaration. No margin, R, law or cell moves to
+make a row pass.
+
+### 5.6 Cost (unsmoked)
+
+No DRTMLE projection or C-TMLE projection has been timed. The guesses below scale the shipped
+DR-TMLE in sample at n = 4,000 by the extra `2p` reduced regressions per arm. All are replaced by
+the smoke (5.0).
+
+| item | seconds per fit (guess) | replicates | CPU-h |
+| --- | --- | --- | --- |
+| `dr_known_4k` calibration | 0.5 | 3,600 to 10,800 (cap 50,000) | 0.5 to 1.5 (7 at the cap) |
+| primary | 0.5 | 2,400 | 0.3 |
+| `dr_both_4k`, `dr_glm_4k` | 0.5 | 2,400 each | 0.7 |
+| `dr_slow` ladder | 0.12, 0.5, 2.0 | 1,000 each | 0.7 |
+| `ctmle_points_4k` | 0.3 | 2,400 | 0.2 |
+| pilot | 0.5 | 3,200 | 0.4 |
+
+The expected total is about 3 to 4 CPU-h, or about 9 at the cap. The cloud container is
+sufficient.
+
+## 6. Lessons applied to the sizing
+
+### 6.1 One coefficient per arm
+
+The PR 1 EP pilot failed because X32a's arm-pooled rule reads a gap between genuinely different
+cells of one arm as spread between true ratios. Two coefficients of one fit can be such cells: the
+intercept and the slope of a projection have different curves and can sit at different SE ratios.
+5.4 shows the cost. With both rows in one arm, ratios of 1.00 and 0.98 give `tau = 0.055` and no
+budget up to 50,000. With one row per arm they give 5,600. PR 2's projection arms held two or three
+coefficients, and it was not hurt only because its pilots agreed. This plan does not rely on that.
+
+### 6.2 A witness that vanishes by symmetry
+
+The first candidate law (law L) and the first candidate offset (`W2`) both gave slope witnesses of
+about 0.004 to 0.04 SD. Rev 1's wrong GLM kept `A W1` and moved the slope's plug-in by only
+-0.15 SD, which the review caught (S1). None of these failures was visible from the formula. Each
+became visible only once the number was computed, for every term. The design test therefore
+asserts each declared displacement above a floor before the pilot: 0.4 SD for the ladder at
+n = 1,000 and 3 SD for the wrong-`Qbar` witness, both terms.
+
+## 7. Plot-matrix and refutation coverage
+
+Eric requires both in in-flight work.
+
+- `tests/unit/test_plotting_result_matrix.py`: families `projection_drtmle_known`,
+  `projection_drtmle` (withheld: forest and curve plots draw points with no interval) and
+  `projection_ctmle_oat` in `FAMILIES` (`:418`), with pins in `EXPECTED` (`:506`). An
+  `effect_curve()` from a DRTMLE fit with a known mechanism draws its band; one from a withheld fit
+  draws no band; one from C-TMLE draws no band.
+- `tests/unit/_capability_sweep_support.py` (`:2600-2680`): new kinds `projection+drtmle_known`,
+  `projection+drtmle`, `projection+ctmle_oat`, `projection+ctmle_oat+log_ratio`, and
+  `curve_projection_drtmle` beside the curve kinds (`:2851-2881`).
+  - The existing projection kinds change their rows: `refute` and the OVB rows become available on
+    the difference scale (`:2619-2631`).
+  - Each new kind asserts its status, its support label, and the refusals of 1.6.
+- `tests/unit/test_sweep_coverage.py:75`: `UNSWEPT` stays empty.
+- `tests/unit/test_projection_composition_operations.py`: rewritten as 4.5. It also pins that every
+  refutation runs and prints no verdict on each projection kind, and that the EP kinds' rows are
+  unchanged except R-curve-ep on the curve family.
+
+## 8. Support rows and keys
+
+Two rows in `_support_rows.py`, in a new `_projection_method_rows()` beside `_projection_rows`
+(`:3417-3517`):
+
+**`T49.drtmle.known`**: `point_row("T49.drtmle.known", ["projection-methods"], families=("P13",),
+engine=("drtmle",), qualifiers=("known_mechanism",), cells=["dr_known_4k"], limits=...)`.
+The default DRTMLE options (`_support_rows.py:102-110`) key `reduced_crossfit="pooled"`, which an
+in-sample fit records. The limits:
+
+1. "The study measures the pointwise Wald intervals of the coefficients of the projection on
+   Linear(['W1']) fitted by DRTMLE with guard=('Q', 'g'), the univariate reduction and cubic
+   reduced regressions, in sample, on a binary treatment whose probabilities are declared
+   (treatment_probabilities=), with complete binary outcomes and a wrong outcome regression (a
+   logistic GLM on the treatment and W1 that omits W2). The interval also needs the reduced
+   regressions to be consistent; cubic polynomials in the scalar index
+   (the treatment probability or the outcome prediction) were used. The
+   basis, the law and n are not in the key."
+2. "With the mechanism declared, the conditioning term of Benkeser et al. (2017) vanishes, so the
+   interval holds with a wrong outcome regression; the ordinary projection TMLE's interval holds
+   there too, and on this law its standard deviation was larger (predicted 0.0167 and 0.0177
+   against 0.0157 and 0.0159). With an estimated mechanism the fit withholds its interval
+   (reduced_regression_plugin).
+   The ladder dr_slow measured a bias that grows with n under a mechanism error that breaks the
+   level sets of the true mechanism."
+3. "Every other DRTMLE composition of a projection reads experimental: another guard,
+   cross-fitting, repeats, the bootstrap, weights, clusters and a pair of a multi-arm treatment.
+   The log ratio, the bivariate reduction, strata=, missing outcomes or treatments, an
+   intermediate, targeting='one_step' and evaluation= refuse. No comparator: R drtmle fits no
+   projection."
+
+**`T49.drtmle`** (`kinds=_POINT`, no qualifier, `cells=["dr_both_4k"]`). Its limit: "The study
+measures the bias of the point estimate of the projection on Linear(['W1']) fitted by DRTMLE in
+sample with correctly specified logistic outcome and treatment models. The interval is withheld
+(reduced_regression_plugin), so the row covers the point only."
+
+**`T49.ctmle_oat`** (`engine=_ctmle("oat", "per_arm")` (`_support_rows.py:313-314`),
+`kinds=_POINT`, `cells=["ctmle_points_4k"]`). Its limit: "The study measures the bias of the point
+estimate of the projection on Linear(['W1']) fitted by the per-arm outcome-adaptive C-TMLE in
+sample, with a correctly specified logistic outcome regression and a logistic per-arm design. The
+interval is withheld (generated_design_plugin): condition (v) of Benkeser, Cai and van der Laan
+(2020) fails for an estimated outcome regression, and the projection's covariate reads phi(V), so
+the fluctuated regression is not a function of the outcome prediction alone. A correct treatment
+model alone does not make the point consistent."
+
+The `T49`/`T50` common limit (`:3446-3452`) changes in two places. "The plug-in learner
+(method='ep'), ..." gains "DRTMLE and the per-arm C-TMLE have rows of their own (study
+projection-methods)". Its refutation and sensitivity sentence becomes "Refutations run and print no
+verdict; the omitted-variable bound of a difference-scale coefficient reports limits as
+descriptive."
+
+## 9. Docs
+
+| page | change |
+| --- | --- |
+| `docs/technical-reference/conditional-effects.md` | a "Methods" subsection before "Refusals" (`:672`): the DR-TMLE projection (reduced regressions per term, the IC, the remainder, both branches' H1, H2 with its `Q_r` consistency condition, the withholding) and the per-arm C-TMLE points. It states the efficiency comparison on law P with a declared mechanism and a wrong outcome regression: SDs 0.0157 and 0.0159 for the DR-TMLE projection, 0.0167 and 0.0177 for the TMLE projection, and 0.0128 and 0.0136 for the efficient bound, which needs a correct outcome regression. The DR-TMLE is 6% and 10% tighter than the TMLE there. "Assessing a curve" (`:620-670`, `:643`) gets the truncation-curve routing, refutations and the OVB. "Refusals" (`:672-717`) gets every 1.5 text. "Status and evidence" (`:718-`) gets the new rows |
+| `docs/technical-reference/dr-tmle/supported-estimands.md`, `theorem.md` | the projection as a supported estimand; the route row "projection coefficients" in the route table (`theorem.md:556-566`) with its index and withholding |
+| `docs/technical-reference/collaborative-tmle.md:731-822` | the per-arm design admits the projection for points; "the diagnostic's cases" row |
+| `docs/technical-reference/validation-methods.md:874, 921-960` | the projection axis in the OVB axis table, the `M`-hat term, the refusals |
+| `docs/technical-reference/inference.md` | the status table gains `reduced_regression_plugin` |
+| `docs/technical-reference/scope-and-refusals.md:93` | the conditional-contrast row's list |
+| `docs/technical-reference/method-evidence/projection-methods.md` (new) and `validation-grid.md` | at registration |
+| `docs/user-guide/conditional-effects.md` | one paragraph on which methods fit the projection and when the interval shows, in plain words. With known treatment probabilities the DR-TMLE interval is predicted to be 6% to 10% narrower than the ordinary fit's in the study's setting (the method page gives the measured figure), and with estimated probabilities it gives a point estimate only |
+| `docs/roadmap.md` P1 (`:1674-1720`) | (c) and (d) shipped; what stays |
+| `tests/prose-report.md` | `python -m tests.prose --update`, each finding judged |
+
+`nox -s docs` before handoff. The numpydoc rules of `CLAUDE.md` apply to `fit_reduced`'s new
+`weights` and the status record.
+
+## 10. Order of work and CPU-hours
+
+1. (d1), (d2): the truncation routing, `_refuse_projection` deleted, plasmode truths, R-curve-*.
+   These are independent and small.
+2. (d3), (d4): the OVB projection axis, the E-value texts, the R9 rows that stay.
+3. (c2): the per-arm C-TMLE route, its refusals and exact laws.
+4. (c1): weighted reductions, the DRTMLE route, the status, its refusals and exact laws.
+5. Plot and sweep coverage.
+6. The study: smoke all groups (under 0.1 CPU-h), then the pilot (about 0.4), sizing, `pilot_2` if
+   needed, the declaration commit, and the run (expected 3 to 4 CPU-h).
+7. Registration: support rows, docs, the prose ledger.
+
+Steps 1 to 5 can merge with the study declared and unrun, as PR 1 did for its EP part, if the run
+lags.
+
+## 11. Open questions and answers
+
+1. **The weighted reductions and their H1.** 2.1 states this plan's own derivation of BCLG Theorem 1
+   with a known weight: `phi_j` multiplies the targets of `Q_r` and `g_r2`, and `g_r1` stays
+   unweighted. **Review answer:** agreed, derived independently. `g_r1` carries no weight because
+   the mechanism-branch residual `h` is orthogonal to every function of `Qbar_0`. Rev 2 adds the
+   mechanism branch's own H1 (2.1 case 4, S8) and the `Q_r` consistency of H2 (N3). Still open for
+   Eric only as part of the method page's review.
+2. **A stricter status than the scalar DR-TMLE.** **Answer (coordinator):** acceptable.
+   `reduced_regression_plugin` names `reopened_by` P1 until PR 4, then F42. The status reason
+   cites the guide's rule and `theorem.md`'s route table, so a reader sees why the scalar contract
+   differs (1.5).
+3. **Is the DR-TMLE projection worth its surface?** **Answer (coordinator):** keep the method. The
+   docs state the efficiency comparison (S9): with a declared mechanism and a wrong outcome
+   regression on law P the DR-TMLE projection's SDs are 0.0157 and 0.0159, the TMLE projection's
+   0.0167 and 0.0177, and the efficient bound's 0.0128 and 0.0136 (9).
+4. **R-ovb-ratio's code.** **Answer (coordinator):** `IMPLEMENTATION_GAP`, following the MSM
+   precedent (X82, through `_axis_gap`), without the words "no Riesz representer". The text says
+   the coefficient "is not linear in the outcome regression, so the linearized bound it would need
+   is not derived" (1.5). The shipped MSM text keeps its wording; PR 4's recode can align it.
+5. **EP-curve recoding in PR 3.** **Answer (coordinator):** recoding stays in PR 4. R-curve-ep
+   therefore keeps the shipped text, reason and roadmap of the row it replaces, scoped to EP
+   curves (1.5), and PR 4 recodes it with the drafted text.
+   R-curve-refute is a new refusal that PR 3's own capability creates, so it is not a recode.
+6. **Refused DR-TMLE compositions.** **Answer (coordinator):** missing data, strata, the bivariate
+   reduction and the log ratio stay refused in PR 3, with follow-ups under P1 (then F42). The
+   composite route's observation-mechanism step has a linear term of its own
+   (`theorem.md:205-224`), so the follow-up needs its own remainder audit, not only the per-term
+   weights.
+
+## Revision 2
+
+Rev 2 applies `plan-pr3-review.md` (APPROVE WITH CHANGES) and the coordinator's answers. Every
+changed number was recomputed: law P figures by `pr3review/lawP_AW1.py` and `alt.py`, bias and
+control probabilities by `pr3review/bp.py`, sizing by `pr3review/size.py` at correlations 0, 0.002
+and 0.5, the `D_A` witness by `p1pr3/da_AW1.py`, and the L-Q figures and cell counts inline.
+
+| finding | change | where |
+| --- | --- | --- |
+| S1 slope witness nearly vanishes | wrong GLM is law L's `(A, W1)` learner; limit `(-0.2473, 0.6678, -0.4731)`; plug-in +5.35 / -4.95 SD; `L_2(F)`, ladder (-0.54, -0.69, -0.88 on the slope) and the `W2`, `W1 W2`, `W1` offsets recomputed; the witness gated on both terms | 5.1, 5.3, 6.2, 8, lessons |
+| S2 `g_r2` weight unwitnessed | variant L-Q with a tie in `Qbar_0(1, .)`; each mutant's departure stated per variant; the drop-`phi_j` `Q_r` mutant departs only at `w = 2` | 2.1 witness table, 4.1 |
+| S3 Indicators bridge | per-coefficient residual mask; bridge on `intercept=False` (intercept only under `intercept=True`), exact law only | 2.5, 3.5, 4.4 |
+| S4 `phi` squared, `M` doubled | two input arrays; representer `submodel.observed @ M^{-1} e_j`; mutant "`M` doubled" | 3.5, 4.4 |
+| S5 R-dr-tools sites | raised only at `EffectCurveResult.diagnostics`; the four study and data-only entries unchanged and tested; anchors corrected | 1.6, 3.1 |
+| S6 refutation truths per kind | truth table per sweep kind, strata and CDE truths, the missing-treatment and two-mechanism cases | 1.6, 3.4, 4.3 |
+| S7 withheld SE columns, `dr_glm` status | plug-in SE columns named; `dr_glm` gated, intercept `conservative`, slope `valid`; bias rows 6 to 8 | 5.2, 5.3, 5.5 |
+| S8 mechanism-branch H1 | case 4 added; status reason extended | 2.1, 1.5, 9 |
+| S9 efficiency comparison | the three SDs in the method page and user guide; SD of `D*` in 5.1 | 5.1, 9, 8 |
+| N1 `2p` columns | equation (9) covariate stated per route | 2.1 |
+| N2 H1 with no constant | stated | 2.1 case 3 |
+| N3 `Q_r` consistency for H2 | stated, and in `T49.drtmle.known` | 2.1, 8 |
+| N4 per-arm design wording | reworded | 2.2 |
+| N5 `D_A` witness in the study | `d_star` reading: 1.063 / 1.113 predicted; the slope is the only study witness; not gated, with the pass probabilities that rule a gate out | 5.3 |
+| N6 discrimination call and design bias | `(0.52, 1000)`; design bias 0.10; family 0.922 at 0.15 over 8 rows | 5.2, 5.3 |
+| N7 correlation of the sizing table | stated (0.002); one-arm column recomputed | 5.4 |
+| N8 `D_A` witness at a random seed | fixed seed; probability 0.83 stated | 4.1 |
+| N9 weights, `target_weights`, curve OVB rows | rows added; `_axis_target_moved` branch; curve-family OVB rows stay refused | 1.3, 1.6 |
+| found while applying S5 | the point-family `corrections` row opens `correction_check` on a DRTMLE projection fit, which is per arm only, and the curve-family `corrections` text becomes false for a DRTMLE curve. Both added with tests | 1.6, 3.1 step 8 |
+| coordinator Q2 to Q6 | answers recorded; R-ovb-ratio recoded to `IMPLEMENTATION_GAP` X82; `reopened_by` P1 then F42; R-curve-ep keeps the shipped text, reason and roadmap until PR 4 | 11, 1.5 |
