@@ -42,3 +42,13 @@ Merged: PR A (#658), PR B (#670), PR C (#680), main fix #690 (few-cluster-fold-v
 
 **Plans checkout:** the local `/home/user/cleverly-beta-plans` branch diverged after an agent's
 rebase onto main. Push plans from a worktree at `origin/claude/project-thread-49byk0`.
+
+## 2026-11-21: PR D merged
+
+- PR D (parts a, b, c) merged as cleverly-tmle #729 (d5d0d80c). It covers the per-family floors in
+  `CLUSTER_INTERVAL_FLOORS` and the LTMLE `cluster_variance="jackknife"`.
+- CI fixes in the same PR:
+  - `tests/conftest.py` restores xdist loadgroup grouping under pytest 9.2.
+  - The evidence checks hold one copy of a study's rows and index cells by position. The
+    floor-TMLE group dropped from 64 to 24 min and from about 8 to 3.5 GB.
+- Remaining: PR E (part h), declared run at 516cf0be on the local queue.
