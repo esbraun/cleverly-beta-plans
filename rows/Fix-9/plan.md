@@ -2636,6 +2636,16 @@ studies: `CURRENT` "regenerated under the shipped intervals (Fix-9)" and its scr
   no draw with the 800 reported rows already read; new design test
   `test_the_gated_untruncated_cells_read_unseen_draws`. New declaration commit `336bac14`
   (design 77 passed 1 skipped, provenance 170).
+- [x] `hazard-mtp` K5 (gated untruncated cells): run `ab87e00f` at the declaration `336bac14`
+  (manifest commit 336bac14, clean tree; 4 workers, no relaunches) landed on `fix9/landing`
+  (merge `323b48ba`, bookkeeping `7aff72f5`, pushed). 61/61 property rows pass and 48/48 primary;
+  the gated cells read SE ratio 1.006, coverage 0.950 (contrast) and 0.976, 0.944 (risk) on 4,400
+  draws each, with no failed, non-converged or warned fit. Against the `58538bfa` run every other
+  property row and all 114,000 other replicate rows are bitwise equal; the primary artifacts are
+  unchanged. Bookkeeping: `G61.density` cells add `untruncated_density` and its limits note; page
+  through the generator (39 -> 41); grid row 41/41 with the untruncated dose; interval screen 39 -> 40
+  candidate groups, neutral; asymmetric row unchanged (CURRENT); `POST_FLIP` -> 336bac14; a
+  provenance note for the four recorded modules main changed (bitwise refit witness).
 - [x] `mtp-tuning`: 24/24 and 2/2, no flip; every cell moves by at most 1e-3 (oracle density at
   `oracle_bins` and the boosted classifier). Generator: 3 values; grid worst bias 0.0205.
 - [x] `mtp-pricing`: the Q1 reading stands (every red row was red on main or moved only through
