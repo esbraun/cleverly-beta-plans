@@ -1,0 +1,7 @@
+{"control": "line_search", "accepted_size": 0.25, "halved": true, "unit_step_rise": 0.9021270458196968, "allowance": 1.4210854715202004e-14}
+{"control": "strong_rule", "missed": [6], "mutated_residual": 0.001123628552717467, "mutated_path_refuses": true, "tolerance": 1e-10}
+{"control": "quadratic_stop", "K": 2, "shipped": {"exits": 267, "above": 0, "worst_ratio": 0.9760432370810208}, "without_any_check": {"exits": 267, "above": 0, "worst_ratio": 0.9760432370810208}, "without_free_check": {"exits": 267, "above": 0, "worst_ratio": 0.9760432370810208}}
+{"control": "quadratic_stop", "K": 3, "shipped": {"exits": 256, "above": 0, "worst_ratio": 0.6154756658363638}, "without_any_check": {"exits": 256, "above": 0, "worst_ratio": 0.6154756658363638}, "without_free_check": {"exits": 256, "above": 0, "worst_ratio": 0.6154756658363638}}
+{"control": "quadratic_stop", "K": 4, "shipped": {"exits": 265, "above": 0, "worst_ratio": 0.34028655080968645}, "without_any_check": {"exits": 267, "above": 2, "worst_ratio": 20513.08024143302}, "without_free_check": {"exits": 265, "above": 0, "worst_ratio": 0.34028655080968645}}
+{"control": "free_check", "shipped_rejects": true, "mutant_model_residual": 0.5000000000000007}
+{"control": "work_guard", "unit": "full-data passes (one evaluation over every row)", "new_passes": 782, "bound": 978, "old_passes": 19004, "old_over_bound": 19.441432225063938, "column_ops_new": 48470, "column_ops_old": 82288, "instrumented_copy_bitwise": true}
