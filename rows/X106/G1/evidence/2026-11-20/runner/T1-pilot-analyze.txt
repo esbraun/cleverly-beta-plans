@@ -1,0 +1,3 @@
+pairs 5 values bitwise on every pair: True
+ratio 1.0579 upper95 1.1741 limit 1.05 -> FAIL
+count rule n: REVISE
