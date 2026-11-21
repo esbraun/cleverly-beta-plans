@@ -1,0 +1,75 @@
+{
+ "fixtures": false,
+ "pilot_keys": 110,
+ "agreeing_keys": 110,
+ "keys_with_a_flip_or_mismatch": 0,
+ "measured": {
+  "gradient": 1.0019112275938546e-14,
+  "probability": 4.785061236134425e-14,
+  "risk": 4.547473508864641e-13,
+  "columns": {
+   "truth": 0.0,
+   "estimate": 3.1585845050585704e-13,
+   "inference_estimate": 1.1823875212257917e-14,
+   "std_error": 4.628936123296512e-14,
+   "ci_lower": 1.8381129951450248e-14,
+   "ci_upper": 1.0602629885170245e-14,
+   "initial_estimate": 0.0,
+   "package_final": 0.0,
+   "tmle_estimate": 3.885780586188048e-16,
+   "tmle_std_error": 8.326672684688674e-17,
+   "mechanism_penalty": 0.0,
+   "partner_penalty": 0.0
+  }
+ },
+ "delta_active": 1e-12,
+ "delta_probability": 1e-12,
+ "delta_risk": 4.547473508864641e-12,
+ "columns": {
+  "ci_lower": 1e-12,
+  "ci_upper": 1e-12,
+  "estimate": 3.1585845050585704e-12,
+  "inference_estimate": 1e-12,
+  "initial_estimate": 1e-12,
+  "mechanism_penalty": 1e-12,
+  "package_final": 1e-12,
+  "partner_penalty": 1e-12,
+  "std_error": 1e-12,
+  "tmle_estimate": 1e-12,
+  "tmle_std_error": 1e-12,
+  "truth": 1e-12
+ },
+ "tolerance_estimate": 3.1585845050585704e-12,
+ "tolerance_std_error": 1e-12,
+ "caps": {
+  "delta_active": 1.021184961776574e-09,
+  "delta_risk": 4.503363015828654e-08,
+  "delta_probability": 6.5620581191083716e-09,
+  "estimate": 1.1234957408845503e-09,
+  "std_error": 2.980948821118545e-11
+ },
+ "column_caps": {
+  "ci_lower": 1.1234957408845503e-09,
+  "ci_upper": 1.1234957408845503e-09,
+  "estimate": 1.1234957408845503e-09,
+  "inference_estimate": 1.1234957408845503e-09,
+  "initial_estimate": 1.1234957408845503e-09,
+  "mechanism_penalty": 1.1234957408845503e-09,
+  "package_final": 1.1234957408845503e-09,
+  "partner_penalty": 1.1234957408845503e-09,
+  "std_error": 2.980948821118545e-11,
+  "tmle_estimate": 1.1234957408845503e-09,
+  "tmle_std_error": 2.980948821118545e-11,
+  "truth": 1.1234957408845503e-09
+ },
+ "over_cap": [],
+ "candidate_blobs": {
+  "src/cleverly/learners/_l1_logistic.py": "c55ab2f2f7392eb3fd02b5d4fb954f5e379b2973",
+  "src/cleverly/learners/_glmstar.py": "9edebe3792dc733c00c9915d6380db84911cd6dd",
+  "src/cleverly/estimators/ctmle.py": "6e6fb66422cf47fa4ced9f980ea98b6947d62a4d",
+  "src/cleverly/_typing.py": "17e55802466072d434208f2d37c767810de8ff8a",
+  "src/cleverly/_warnings.py": "aadac6c9c2ba33e27d11f335fd1159317f515f87",
+  "src/cleverly/exceptions.py": "700cc03a533c64a47c67f66a3b72e9c12163a064"
+ },
+ "rule": "Each delta and each tolerance is 10 times the largest change measured on the pilot\n(and the fixtures, when ``fixtures.json`` is present), with a floor of 1e-12. Delta comes only\nfrom quantities at fixed decisions: the in-call gradient change (``delta_active``, gradient\nunits), the in-call probability change (``delta_probability``) and the CV-risk change at each\nfixed candidate index or penalty (``delta_risk``). The row tolerances (one per float column, the\nestimate and standard error among them) come only from pilot keys whose every decision agrees.\nEach declared tolerance is capped by K2c's declared tolerance for the same quantity; a tolerance\nabove its cap stops the judge (REVISE before the replay). The candidate blobs are recorded, and\nthe replay is refused if its candidate blobs differ."
+}
