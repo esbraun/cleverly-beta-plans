@@ -1,0 +1,11 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "nproc": 4,
+ "heads": {
+  "base": "4fca30081730768e8b57c762ffcc7c8656ba1f96",
+  "cand": "2455a6ab62f95a7a0906751a5edc0d6d57104e78",
+  "cand2": "2455a6ab62f95a7a0906751a5edc0d6d57104e78"
+ },
+ "threads": 1,
+ "note": "nothing else ran during pilot.sh and accept.sh"
+}
