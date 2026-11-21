@@ -2540,6 +2540,47 @@ calibration leg), red-cells.md regenerated (214 -> 213 cells, 45 -> 44 studies),
 README and the point-survival-policies docstring tense. `test_red_cell_ledger`'s paired-verdict
 mutations read the red row; they now read `canonical-stratified-msm-identity` `msm[W][V=2]`,
 the other committed paired row red on its calibration leg alone (no failed fits).
+For `mtp-policy-variance` (K4, `1aef9366`; reading in `probes/regen-mtp-policy-variance/`):
+properties 94/94, performance 22/22 and coverage controls 14/14 on both sides, no flip, no
+reading changes (every option row keeps `conservative`, `calibrated` or its learned label; the
+`boundaries_*_p4` Wald rows keep "rms: contains 1"). Moved by Fix-9 (a refit at `a1c62db0`, the
+old artifact's commit, and at `1231ef9c`, main at the Fix-9 base, reproduces the old rows to
+1e-15; `58538bfa` reproduces the regenerated ones exactly): every law-B density-route cell, the
+`atom_*` (p5) truth and option rows, the `p5` calibration twins, `sdr_default_pseudo`, and also
+the `policy_calibration` `p4_ltmle`/`p4_sdr` cells and the `boundaries_*_p4` `policy_variance`
+cells, which are law-B density cells (`Config` default `ratio="density"`) that the row above did
+not name. The `p4` primaries and calibration twins (`OracleRatio`), every law-P `OracleRatio`
+cell and `up_oracle_tau5_twin` did not move (max 1e-14). The `pricing_learned_*_tau5` and
+`up_learned_classifier_tau5_twin` cells (`QuadraticLogistic`, steps omitted) moved, up to 8.7e-4
+in an estimate on 82 to 85% and 76% of draws, but not through the code: all three trees refit
+them identically and reproduce the regenerated rows, so the movement is the run machine's
+floating point under an L-BFGS fit at `tol=1e-4` (the old rows came from another machine; the
+summaries move in the fourth decimal). Bookkeeping: `CURRENT` "regenerated under the shipped
+intervals (Fix-9)" and the screen row now `current`; the interval screen row 20,17 -> 20,18
+(still neutral); the generator's 24 accuracy and 96 property lines (no red-cell block); the grid
+row unchanged (22/22, 57/57, worst bias 0.0514, lowest coverage 0.9289, all law-P rows); prose
+quoting moved rows in `method-evidence/mtp-policy-variance.md` 235-245,
+`longitudinal-tmle.md` 2822 and 2829-2836 and `roadmap.md` X40; `_support_rows.py`
+`POLICY_NOTES` (G10.continuous, G24.mtp.in_sample) and `TAIL_NOTES` (G10.continuous,
+G24.mtp.in_sample); `test_the_policy_notes_quote_the_committed_option_rows` now reads the
+`policy_variance` and `policy_calibration` option rows only, since its `p4_sdr__` prefix also
+caught the `sdr_default_pseudo` option row that the G24 note quotes on its own. Not a band-wave
+study (absent from `band-rerun-plan.json`), so no `REGENERATED` entry; no interval audit, no
+ledger or disposition change. **PR text, restart note:** the declared run (jobs 4, 4 cores,
+`58538bfa`, one scratch, resume key `24299861167e`) ran as 2 relay legs. Leg 1
+(`fix9/relay-mtp-policy-variance-1`, `d365dd30`, `regenerate-1.log`) launched once and was
+relaunched three times after its driver died (stale locks of pids 603, 250, 230 removed),
+reusing 9,416, 14,073 and 14,232 checkpointed primary replicates of 14,400; it handed off 46,494
+checkpointed keys (`count.txt`). Leg 2 resumed that scratch and was relaunched once as
+`declared-2-r2` from its checkpoints; its `run.log` covers only that last segment (04:17:58 to
+08:22:49 on 2026-11-21, 14,690.8 s), which reused the whole Python primary phase. The earlier
+segments' wall times are not in the committed log; the leg-2 property checkpoint count is not
+recorded.
+The same commit adds `mtp-density-tails` to `EXEMPT_STUDIES` in `_support_rows.py` ("no
+support row was declared before the run, so the study licenses none and moves no label"):
+`test_support_rows.py::test_every_registered_study_is_row_evidence_or_exempt` failed on its
+registration (`0fceaec8`), which had not run that file. A row naming it instead is a licensing
+decision for the coordinator.
 
 ## 6. Docs
 
