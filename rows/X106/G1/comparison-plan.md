@@ -220,3 +220,23 @@ Recorded after the implementation and smoke runs (one unpaired run per arm, `evi
 One cleverly-tmle PR: one-pass point and longitudinal subset draws, two-pass draws at structural S1, S2 and S3, the single-draw check refactors, W1 to
 W5, a roadmap X106 (g) line. Plans: acceptance packet `rows/X106/G1/acceptance.md`, evidence,
 reviews, progress line.
+
+## Amendment 2.2 (2026-11-20, after the T1 pilots, before any counted wall-time pair)
+
+The memory cells passed on the runner (M1, M2, M3, `runner/*-main-analyze.txt`). The runner's T1
+pilot (`runner/T1-pilot.jsonl`, 5 one-process pairs) gave a ratio of 1.058 with upper bound
+1.174, and the count rule printed REVISE; the owner's pilot (`owner/pilot-T1.jsonl`) gave 1.027.
+The refute-stage times in both pilots switch between two levels near 3.8 s and 4.8 s on either
+arm, independent of the arm, so one unlucky pair decides the mean. The work G1 adds to a
+structural `subset` refit is one extra draw per refit, far below that spread.
+
+- Wall-time cells (T1, T2) use blocks: each pair is `2 * 3` fresh processes alternating the arms,
+  the first arm from the same seeded shuffle (`harness/drive_block.py`), and each arm of a block
+  is reduced to the median of its three refute-stage times before the paired log ratio
+  (`harness/analyze.py`, which leaves one-process files unchanged). The limit (1.05), the count
+  rule and the acceptance bound are unchanged.
+- The one-process pilots are recorded and do not count. A new 5-block pilot sets n.
+- The owner's blocked T1 pilot (`owner/T1-block-pilot.jsonl`, 4-core container, clean worktrees
+  at base `1e784e971` and candidate `40d276caa`): ratio 0.989, upper bound 1.051, count rule n 28.
+  T1's counted blocks run in the owner thread (pair ids from 100). T2 (about 190 s per process)
+  goes to the runner with the blocked design.

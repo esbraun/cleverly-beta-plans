@@ -1,0 +1,3 @@
+pairs 5 values bitwise on every pair: True
+ratio 0.9983 upper95 1.0474 limit 1.05 -> PASS
+count rule n: 25

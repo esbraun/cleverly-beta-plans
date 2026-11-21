@@ -1,0 +1,14 @@
+{"pair": 100, "arm": "cand", "t_refute": 247.08564545299987, "rss_refute_incr": 200867840, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 100, "arm": "base", "t_refute": 243.89684885499992, "rss_refute_incr": 747057152, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 101, "arm": "base", "t_refute": 245.09167358900004, "rss_refute_incr": 758255616, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 101, "arm": "cand", "t_refute": 251.6799294120001, "rss_refute_incr": 201183232, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 102, "arm": "base", "t_refute": 260.21671998500005, "rss_refute_incr": 758403072, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 102, "arm": "cand", "t_refute": 265.7877691270005, "rss_refute_incr": 201187328, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 103, "arm": "base", "t_refute": 256.5060759329999, "rss_refute_incr": 747057152, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 103, "arm": "cand", "t_refute": 265.2424563659997, "rss_refute_incr": 200867840, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 104, "arm": "base", "t_refute": 262.7197126729998, "rss_refute_incr": 758259712, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 104, "arm": "cand", "t_refute": 262.89111535200027, "rss_refute_incr": 200876032, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 105, "arm": "cand", "t_refute": 254.30597696900077, "rss_refute_incr": 200871936, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 105, "arm": "base", "t_refute": 247.455117427, "rss_refute_incr": 764006400, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 106, "arm": "base", "t_refute": 254.17927964000046, "rss_refute_incr": 763981824, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}
+{"pair": 106, "arm": "cand", "t_refute": 266.7833450830003, "rss_refute_incr": 201183232, "values_sha": "dc7e5db1f2a87b6207d6a046076cf20a77412682885cd654f5ad69c8f92342b3", "censored": null, "error": null}

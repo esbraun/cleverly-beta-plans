@@ -11,9 +11,15 @@ for line in open(f):
     r = json.loads(line)
     if r.get("censored") or r.get("error"):
         print("skip", r.get("pair"), r.get("arm"), "censored" if r.get("censored") else "error"); continue
-    recs[r["pair"]][r["arm"]] = r
+    recs[r["pair"]].setdefault(r["arm"], []).append(r)
 pairs = sorted(p for p in recs if len(recs[p]) == 2)
-shas = {(recs[p]["base"]["values_sha"] == recs[p]["cand"]["values_sha"]) for p in pairs}
+shas = {len({x["values_sha"] for arm in ("base", "cand") for x in recs[p][arm]}) == 1 for p in pairs}
+def _median(xs):
+    xs = sorted(xs); k = len(xs)
+    return xs[k // 2] if k % 2 else (xs[k // 2 - 1] + xs[k // 2]) / 2
+# A blocked file (drive_block.py, amendment 2.2) has several processes per arm and pair: each arm
+# is reduced to the median of each measured quantity; a one-process arm is unchanged.
+recs = {p: {arm: {**rs[0], **{key: _median([x[key] for x in rs]) for key in ("t_refute", "rss_refute_incr") if all(key in x for x in rs)}} for arm, rs in recs[p].items()} for p in recs}
 print("pairs", len(pairs), "values bitwise on every pair:", shas == {True})
 def summary(d):
     n = len(d); m = sum(d) / n; s = math.sqrt(sum((x - m) ** 2 for x in d) / (n - 1)) if n > 1 else float("nan")
