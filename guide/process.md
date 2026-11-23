@@ -95,7 +95,7 @@ continues with "Next steps". A handoff is deleted when its row closes.
 A cloud thread prepares and merges the release PR (`docs/development/releases.md` in
 cleverly-tmle). The local release thread then pushes the annotated tag `v0.2.N`, approves the
 `pypi` environment and creates the GitHub release, whose body is the notes file without its H1.
-Eric's typed OK comes before the tag push. Docs deploy on a release or a manual Pages run, not on
+The standing release permission is in [decisions](decisions.md). Docs deploy on a release or a manual Pages run, not on
 a merge. A stalled Pages deploy blocks retries of the same SHA; dispatch it from a newer main
 commit.
 
