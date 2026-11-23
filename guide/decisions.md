@@ -10,13 +10,13 @@ decision, edit its line here and delete the old one in the same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-11-23 | Releases run end to end on one local thread with no per-step approvals and no wait for a typed OK: Eric's standing permission covers the release PR merge, the tag push, the environment approvals and the GitHub release ("the end to end release permission should be a standing rule"). Release notes skip the examples. |
 | 2026-11-14 | No new work extends a non-TMLE estimator (sequential g-computation, IPW, the parametric g-formula, the structural nested mean model) unless a TMLE row needs it as an auxiliary: "we dont need non tmle methods to add". X71, X72, X73, X74, F35 and F36 left the roadmap; their refusals redirect to `LTMLE`, `SDR` or `IPSI`. |
 | 2026-11-13 | A change that only seeds randomness (or another change of that size, such as a solver ordering) does not trigger a study rerun or a check run; the committed run stays, with a README note that it predates the change, until a more substantial change moves the study (Fix-11: "we should wait for a more substantial change than seeding to rerun studies"). |
 | 2026-11-12 | Pointwise Wald intervals for every unclustered binary-outcome mean and difference default to the range-logit scale (the default band's map), library-wide, not only in small strata (Fix-3 decision E1; `git show 6019021:rows/Fix-3/plan.md` 8.9). |
 | 2026-11-11 | From the causaltune review (X97): adopt none of its selection scores (energy distance, CODEC, Frobenius, BITE, policy risk; ERUPT, Qini and the R-score are already covered by TMLE forms), and do not add cross-validated selection of CATE learners by a DR or EP risk: no published theorem covers it and benchmarks find it unreliable (`rows/X97/sources.md`, now archived: see `archive/INDEX.md`). |
 | 2026-11-11 | Plans repo layout: sessions read `README.md`, then `TRACKER.md`. The priority order lives in `TRACKER.md`. Finished rows leave the tree and are listed in `archive/INDEX.md`. The layout is enforced by `tools/plans_check.py` in CI and by Claude Code hooks. |
 | 2026-11-11 | Fixes first: after the work in flight finishes, the fix rows take threads and study compute before any feature row (`TRACKER.md`, Priority). |
-| 2026-11-11 | Releases run on one local thread with no per-step approvals; Eric's standing OK covers the merge, the environment approvals and the GitHub release. The tag push alone waits for Eric's typed OK. Release notes skip the examples. |
 | 2026-11-10 | Do not repeat a long run just to re-register a known-acceptable result. |
 | 2026-11-09 | One thread per new tutorial. New tutorials follow "Which checks a page runs" in `docs/development/example-notebooks.md`. |
 | 2026-11-08 | CI must stay under 1.5 hours, and its checks must stay meaningful. |
