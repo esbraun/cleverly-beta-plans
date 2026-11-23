@@ -77,3 +77,36 @@ Report to the row thread:
 - the failed and lost replications;
 - the verdict lines the run prints: the passed and failed cells, and each red row with its
   reading (shared, parametric row fails G1/G2, or default-library limit).
+
+## Relaunch after the 405 CPU-h stop (2026-11-23)
+
+On 2026-11-23 the queue stopped the run cleanly at `516cf0be`, on the 405 CPU-h projection rule.
+By then it had finished all 1,200 primaries and 6,474 property keys, the heavy stacked and
+cross-fitted keys first, in about 96 CPU-h (about 53 CPU-s per key). The checkpoints are under
+`...\cleverly\runs\few-cluster-adaptive-learners\e2e1e6dc7ca9`.
+
+Decision (row thread): raise the cap. Leave the design unchanged.
+
+- The projection miss is a cost per fit, not a statistical finding. The declared R = 4,000 is
+  sized by the predictive pass and by the 0.007 half-width of the paired GLM difference, and
+  neither depends on CPU time.
+- No fit has failed, and nothing in the readings so far is in question.
+- The likely cause is the machine. CPU seconds on 16 hyperthreaded jobs on the local machine run
+  about 1.8 times the 4-core cloud pilot's. Wall time is what the queue pays.
+- The cheaper fixes are design changes, and they save little. Halving the reported-only
+  in-sample cells would save about 35 CPU-h at the measured rate. Any such change needs a design
+  review and costs usage during the pause.
+
+Relaunch the same command, at the same commit, with a new `--output`. The driver resumes from the
+checkpoints, and `run.log` must show the reuse. Do not use `--fresh`. Keep the queue's place and
+priority: behind the fix runs, ahead of the lowest-priority X6 bootstrap.
+
+- New stop: return to the row thread if the measured projection of the whole run, the 96 CPU-h
+  already spent included, passes **700 CPU-h**. The present estimate is about 500 CPU-h, which is
+  the pilot's 279 at 1.8 times, or about 26 h more wall on 16 jobs.
+- The per-fit 1.5 times rule no longer applies on this machine. The total cap replaces it.
+- Every 3 to 4 hours, send one line: keys done by class (heavy and cheap), CPU-h, and the
+  projected total. The cheap keys' rate is not yet measured, so the first line after the heavy
+  keys finish settles the estimate.
+- Everything else in this brief stands: commit, push, the report, and no changes to code, seeds
+  or thresholds.
