@@ -52,3 +52,19 @@ rebase onto main. Push plans from a worktree at `origin/claude/project-thread-49
   - The evidence checks hold one copy of a study's rows and index cells by position. The
     floor-TMLE group dropped from 64 to 24 min and from about 8 to 3.5 GB.
 - Remaining: PR E (part h), declared run at 516cf0be on the local queue.
+
+## 2026-11-24: PR E declared run passed
+
+- The run is committed as 237aca29 on `claude/x54-part-e` (run at 516cf0be), with no PR yet.
+- It was relaunched from checkpoints after the 405 CPU-h stop. The whole run took about 470 CPU-h,
+  under the raised 700 cap. Wall time was 23 Nov 06:28Z to 24 Nov 05:59Z on 16 jobs, exit 0.
+- Results: properties 64/64 pass with 0 failed replicates, and performance tests 1/1 pass. There
+  is no comparator.
+- None of the three predicted reds (stacked L1 j10, L2 j10, L2 j40) went red. At registration:
+  - Remove the predicted-red owner rows (`PREDICTED_RED_OWNERS`; the roadmap rows
+    `X54-adaptive-learners` and `X54-parametric-few-cluster`), unless they are still needed.
+  - Lift the `T11.stacked` shortfall that was planned below 20 clusters.
+  - Check the evidence page's text against the passing rows.
+- Registration is deferred while Eric's usage pause holds. On resume: merge main into
+  `claude/x54-part-e` (772 commits behind), register the study, update the docs and support
+  labels, run `nox -s docs` and the fast checks, open PR E, and admin-merge on green.
