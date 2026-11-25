@@ -123,7 +123,7 @@ references still resolve.
 | 75 | Fix-18 Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | open, low priority; evidence in `rows/Fix-18/evidence/` (`scale_se.py`, `reread_summary.txt`) | unclaimed | a paired 400-draw run, classifier against density route, same draws |
 | 78 | X108 Example notebooks: shared upkeep, word budget and freshness guards | implementing; PRs 1 to 4 merged (cleverly-tmle #759, #768, #778, #760) | cloud thread "Add shared notebook upkeep and freshness checks" | PR 6 (shared wording), then PR 5 (weights and balance over time), per plan rev 3 |
 | 80 | X110 User guide: intervals, assessment, sensitivity and refutation | planning; scope `rows/X110/scope.md` | cloud thread "Deliver next docs review rows" | plan part (a), then (b)+(c) as one rewrite, then (d) |
-| 81 | X111 User guide: designs and estimands | planning; scope `rows/X111/scope.md` | cloud thread "Update user guide design and estimand pages" | plan parts (a) and (b); (c) after X110 |
+| 81 | X111 User guide: designs and estimands | in progress; plan `rows/X111/plan.md`; (a) #782 and (b) #783 merged; code fixes #784 open | cloud thread "Update user guide design and estimand pages" | merge #784; (c) after X110 |
 | 82 | X112 User guide: analyses over time and survival | open; scope `rows/X112/scope.md` | unclaimed | plan the first part |
 | 83 | X113 User guide: conditional effects and trials with external data | open; scope `rows/X113/scope.md` | unclaimed | plan the first part |
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | open; scope `rows/X114/scope.md` | unclaimed | plan the first part |
@@ -196,5 +196,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-25 07:1x: X108 claimed by cloud thread "Add shared notebook upkeep and freshness checks"; plan rev 2 after review 1 (implement after fixes, applied).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
 - 2026-11-25 20:5x: X110 claimed by cloud thread "Deliver next docs review rows"; planning part (a).
+- 2026-11-25 23:50: X111 (a) cleverly-tmle #782 and (b) #783 merged; #784 (vector-treatment refusal messages, randomizer refusal doc) open.
 - 2026-11-25 21:1x: X111 claimed by cloud thread "Update user guide design and estimand pages"; planning parts (a) and (b).
 - 2026-11-25 21:2x: X108 PRs 1 to 4 merged (cleverly-tmle #759, #768, #778, #760): notebooks re-executed on 0.2.8, freshness guards, word-budget gate with 19 trims, index tables. PR 5 and PR 6 (X124 closed) planned in plan rev 3 after review 3.
