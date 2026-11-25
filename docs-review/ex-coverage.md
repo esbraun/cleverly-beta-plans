@@ -152,7 +152,7 @@ describe the methods in general terms, as Eric asked.
    continuous-time survival has no estimation page, and the survival options that the user guide
    documents (restricted means, curves that cannot dip, later covariates, collaborative and doubly
    robust variants) appear in no notebook. Split into a new continuous-time page (L) and one
-   "choose a survival estimator" addition to `discharge-to-readmission` or a new page (L).
+   "choose a survival estimator" addition to `discharge-to-readmission` or a new page (M).
 4. **Design options of a point treatment** (EC-11, with `make_biased_sample` and
    `make_longitudinal_weighted`). One new page, M.
 5. **Learned rules and the remaining estimand and intervention types** (EC-40 to EC-44). All
