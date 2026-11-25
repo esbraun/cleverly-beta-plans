@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-25 | X107 | Front door pages: getting started and workflow | #754, #758, #767 | 63362ff |
 | 2026-11-25 | X124 | Messages, docstrings and records that misstate the code | #755, #756, #764 | e1c6cc5 |
 | 2026-11-25 | Fix-9 | MTP density-ratio tail weighting: the binned density route of the shift ratio (`HazardMTP` and the iterated-mean MTP path) mis-weights an unbounded dose's upper tail | #748 | 9ffab52 |
 | 2026-11-20 | X104 | Assessment facades for fit results that have none: diagnostics, refutation and sensitivity rows for effect curves (CATE by EP and TMLE), the structural nested mean model, dose response and variable importance | #733 | edf0b3e |

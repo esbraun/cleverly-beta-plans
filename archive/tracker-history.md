@@ -460,6 +460,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X107 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 77 | X107 Front door pages: getting started and workflow | plan rev 2 reviewed (`rows/X107/plan.md`); part (a) accuracy implemented on cleverly-tmle `claude/project-thread-55nl39`, in implementation review | cloud thread "Refresh getting started and workflow pages" | part (a) PR and merge, then parts (b) and (c) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D2 | X107 Front door pages: getting started and workflow | docs | part (a) first |
+
+- 2026-11-25 06:5x: X107 claimed by cloud thread "Refresh getting started and workflow pages"; plan rev 2 after review; part (a) in implementation review.
+
 ### X124 (closed 2026-11-25)
 
 | order | row | status | owner | next step |
