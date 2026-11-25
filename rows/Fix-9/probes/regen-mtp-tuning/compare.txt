@@ -1,3 +1,0 @@
-===== properties 24 24 {'both': 24, 'left_only': 0, 'right_only': 0} passed 24 24
-===== performance-tests 2 2 {'both': 2, 'left_only': 0, 'right_only': 0} passed 2 2
-===== equivalence 0 0 {'left_only': 0, 'right_only': 0, 'both': 0} passed 0 0

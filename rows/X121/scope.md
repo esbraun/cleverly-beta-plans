@@ -51,3 +51,8 @@ One part per notebook, one thread and one PR each, with X108 (e) applied.
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+## Findings X108 discharges
+
+X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+MP-S1 (install line on all 11 pages), the interval sentence pattern (TW-S1, RP-3).

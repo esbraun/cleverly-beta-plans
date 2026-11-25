@@ -1,7 +1,0 @@
-0 ey_regimen[natural]                      psi a-parent +0.00e+00  se a/parent 1.000000
-0 ey_regimen[up]                           psi a-parent +0.00e+00  se a/parent 1.000000
-0 ey_regimen[scale at 2]                   psi a-parent +0.00e+00  se a/parent 1.000000
-0 ey_regimen[up then history]              psi a-parent +0.00e+00  se a/parent 1.000000
-0 ate_regimen[up vs natural]               psi a-parent +0.00e+00  se a/parent 1.000000
-0 ate_regimen[scale at 2 vs natural]       psi a-parent +0.00e+00  se a/parent 1.000000
-0 ate_regimen[up then history vs natural]  psi a-parent +0.00e+00  se a/parent 1.000000

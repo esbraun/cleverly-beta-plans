@@ -1,4 +1,0 @@
-refit origin/main vs 58538bfa artifact   rows  15 estimate max|d| 3.55e-15  std_error max|d| 2.6e-18
-refit 58538bfa vs regen artifact         rows  15 estimate max|d| 0  std_error max|d| 0
-refit origin/main vs refit 58538bfa      rows  15 estimate max|d| 0.000621  std_error max|d| 0.00017
-lmtp rows 4000 max|d| estimate 0.0

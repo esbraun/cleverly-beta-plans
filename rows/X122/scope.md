@@ -46,3 +46,8 @@ to EC-29, EC-36). Each is named in its notebook's part in X118 to X121.
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+## Findings X108 discharges
+
+X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+EC-01, EC-02, EC-03 (index and contributor tables).

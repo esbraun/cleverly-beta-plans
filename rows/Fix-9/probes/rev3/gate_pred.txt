@@ -1,9 +1,0 @@
-[('B', 'r3'), ('B', 'r3s'), ('C', 'r3'), ('G', 'r3'), ('S', 'r3'), ('T', 'r3'), ('U', 'r3'), ('U', 'r3s')]
-G n2k=40 n20k=20 med2k 0.0471 med20k 0.0165 max20k 0.0694 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 0.9978  each20k(predictive) 0.9796
-T n2k=40 n20k=20 med2k 0.0270 med20k 0.0088 max20k 0.0224 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 0.9822  each20k(predictive) 0.9358
-C n2k=40 n20k=20 med2k 0.0359 med20k 0.0161 max20k 0.0271 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 1.0000  each20k(predictive) 0.9992
-S n2k=40 n20k=20 med2k 0.0147 med20k 0.0053 max20k 0.0079 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 1.0000  each20k(predictive) 1.0000
-B n2k=40 n20k=20 med2k 0.0183 med20k 0.0059 max20k 0.0144 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 0.9990  each20k(predictive) 0.9871
-U n2k=40 n20k=20 med2k 0.0186 med20k 0.0069 max20k 0.0121 | fall 1.0000 b2000 1.0000 each20k(plug-in lognormal) 0.9999  each20k(predictive) 0.9958
-family product over gated laws (plug-in): 0.979
-family product over gated laws (predictive): 0.9003

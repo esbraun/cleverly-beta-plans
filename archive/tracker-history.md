@@ -460,6 +460,47 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-20 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 97 | Fix-20 Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | claimed; plan in `rows/Fix-20/` | cloud thread "Fix correlation screening defaults" | plan |
+
+### X107 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 77 | X107 Front door pages: getting started and workflow | plan rev 2 reviewed (`rows/X107/plan.md`); part (a) accuracy implemented on cleverly-tmle `claude/project-thread-55nl39`, in implementation review | cloud thread "Refresh getting started and workflow pages" | part (a) PR and merge, then parts (b) and (c) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D2 | X107 Front door pages: getting started and workflow | docs | part (a) first |
+
+- 2026-11-25 06:5x: X107 claimed by cloud thread "Refresh getting started and workflow pages"; plan rev 2 after review; part (a) in implementation review.
+
+### X124 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 94 | X124 Messages, docstrings and records that misstate the code | implementing plan rev 2 (`rows/X124/plan.md`): PR A cleverly-tmle #755 (impl review: merge), PR B and PR C in review | thread "Fix messages that misstate the code" | merge #755, then PRs B and C |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D1 | X124 Messages, docstrings and records that misstate the code | code, small | land the separable item before X120 (c) |
+
+### Fix-9 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 55 | Fix-9 MTP density-ratio tail weighting: the binned density route of the shift ratio (`HazardMTP` and the iterated-mean MTP path) mis-weights an unbounded dose's upper tail | plan rev 3.4 (`rows/Fix-9/plan.md`, six reviews, sources #589). Corrected grid and segmented log-polygon reading (stage PR 1, reviewed: merge-ready after studies); classifier policy steps per row (PR 4) and default `ratio=None` resolving to the classifier with an isolated-cluster warning (PR 5, Eric 2026-11-14 04:08); MTP plot/refute coverage (W15) and the `ratio_trim` no-op on continuous nodes fixed in PR 5. One cleverly-tmle PR after `mtp-density-tails` (about 1,090 CPU-h), RM18 and all moved-study regenerations (about 527 CPU-h) pass on one commit | cloud thread "Fix MTP density-ratio tail weighting" | DECLARED at cleverly-tmle 58538bfa (11-19; whole-study predictive pass 0.926, gate reads the shipped interval). Running P1 to P11 (`runner-brief-declared.md`, 486 CPU-h), regenerations (`runner-brief-regenerations.md`: cloud G1 to G4, local Q1 to Q9), then the assembly; one PR |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| 1b | Fix-9 MTP density-ratio tail weighting | the binned density route of the MTP shift ratio. On a Gaussian dose law (A ~ N(c(W), 1.5²), shift A + 1) the upper quantile bins are wider than the shift, so the ratio reads about 1 where the truth is 5 to 8; the influence curve misses the exact EIF by 0.17 to 0.71 efficiency SDs at n = 2,000 and 0.11 to 0.29 at n = 20,000 (classifier route 0.02), and the two routes' estimates differ by 0.3 to 0.7 SE on the same draws. Shared by the iterated-mean MTP path | a corrected density ratio whose IC gap to the exact EIF falls at the root-n rate on unbounded and truncated dose laws, with its own registered study; X70's untruncated reported row turns gated or is re-read | none; coordinate with X70, which gates its density cells on a truncated dose law meanwhile |
+
+- 2026-11-13 15:0x: Fix-9 opened (Eric's OK 14:54Z, via the coordinator) and claimed by cloud thread "Fix MTP density-ratio tail weighting" (3rxpsh): MTP density-ratio tail weighting found by X70 design review (c), finding 1. Ranked 1b, a confirmed defect ahead of the interval rows.
+- 2026-11-14 06:5x: Fix-9 plan rev 3.4 after six reviews; stage PR 1 (density grid and reading) implemented and reviewed on cleverly-tmle branch `claude/project-thread-3rxpsh`; Eric flipped the MTP default ratio route to the classifier (04:08Z).
+
 ### X104 (closed 2026-11-20)
 
 | order | row | status | owner | next step |
