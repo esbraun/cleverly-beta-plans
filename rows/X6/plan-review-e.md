@@ -214,3 +214,54 @@ is "Reported only" (`tests/studies/evidence/registry.py:42-43`). This predates r
    with 8.11 (E1 experimental first, as PR D): labels say what is unmeasured, and the golden tests
    pin the shared `_chunked.py` refactor. Agree with 8.12 (local, ahead of the bootstrap runs), after
    E1's smoke measures the `cont_cf` and X70 30-node per-fit times.
+
+## Re-check of rev 7
+
+Narrow follow-up at plans `f65260c` (rev 7), 2026-11-25, on the five points the coordinator named.
+I read the Rev 7 table, 3.5.2, 3.5.3, 3.5.5, 3.5.6, 4.5 and 5.7. No code was needed.
+
+**Verdict: implement after fixes.** One blocking item (R7-1) must be settled in the plan before E1's
+code starts. B1, B2, B3 and S1 are resolved.
+
+1. **B1 is fixed.** The slot weight $\tilde h_k$ (3.5.3) is the product of the indicators for
+   $m < k$, $1/\pi(d_r(s_k) \mid \mathcal F_{s_k})$ and $1/S_c(u^- \mid \bar O_k, A(s_k) = d_r)$. It is
+   free of the observed $A(s_k)$, and the indicator at visit k enters only the score weight $h_k$.
+   That is the baseline's all-unit form and is equivalent to X70's loss-weight form. T-e16b on PL and
+   PL2 under `NoL` Q and the right mechanism is the right detection setup.
+2. **B2 is fixed.** On PL2 a visit at u = 2 comes after the deaths at 2, so $F_j(2 \mid u = 2) = 0$
+   while $F_j(2 \mid u = 1) > 0$. The continuation's dependence on u is therefore large, and T-e9 (b)
+   and (c) can see it. T-e9b (the untargeted link) and T-e9c (node 2 on a random schedule) have
+   nonzero witnesses under `NoL` learners. Note: at node 0, mutation (b) evaluates
+   $\nu_0$ at $s_0 = 0$, an empty saturated cell, so it fails by an error, not by a numeric miss. Run
+   (b) at node 1 as well, where $s_1 = 1$ against u = 2 is a numeric miss. Having certain visits where
+   L = 1 also exercises the guard on a random schedule.
+3. **B3's choice is sound.** `outcome_correct` is reported with its pilot bias, it starts no
+   diagnosis (5.7), and slot-value repair rests on the exact-law T-e8. `mechanism_correct` stays
+   gated, which is the side the paper's Table 2 shows.
+4. **S1 is fixed.** The guard $Z_k(u) = v^p_v(u)$ makes the per-term reductions and T-e2a's control
+   hold, and T-e2d is its mutation. Note on the visit-jump bound: with cross-fitting, judge "every row
+   at risk visits" on the pooled pass's full-sample rows, per fitted row and time. A stitched
+   held-out prediction can reach one where the fold's training rows all visited.
+5. **R7-1 (blocking): $K_r$ is not a model restriction when read from the data, and C15 as written
+   fires on most cross-fitted fits with random visits.**
+   - *Target.* A bound K fixed in advance is a model restriction: at most K visits before
+     $\tau$. Where the law breaks it, the fit estimates a different functional (a world where visits
+     stop after K). Read as the full-sample maximum among followers, $K_r$ instead truncates the
+     estimator. The target is unchanged, and the truncation's bias is at most
+     $P^{G_r}(N_v > K_r)$, which is $O_P(1/n)$ under the bounded weights, so it is $o(n^{-1/2})$. On a
+     scheduled design $K_r$ equals the true bound with probability tending to one. So do not record
+     it as a model restriction. Record it as a truncation, with the weighted share of followers it
+     cuts.
+   - *Operation.* With visits that follow a Poisson-like process (law CT, about 3 a unit), the
+     maximum visit count among followers is usually reached by a single unit. In the outer fold that
+     holds that unit out, no training follower shows visit $K_r$. Node $K_r - 1$ then raises C15
+     ("Use fewer folds"). The default cross-fitted fit would refuse on most `cont_cf` and `day_cf`
+     draws, and fewer folds do not fix it.
+   - *Fix.* Choose the cap $K^*$ as the largest k at which every outer training fold holds at least
+     m followers' visits k + 1 (m declared, e.g. 5). At node $K^*$, do not set the visit intensity to
+     zero, because followers there still visit and the score would face a probability-zero exit, as
+     in S1. Instead ignore later visits: merge the rows after visit $K^*$ into segment $K^*$, so the
+     history stops updating. Record the weighted share of followers with more than $K^*$ visits,
+     label a fit experimental when that share is above what E2 measured, and keep C15 for a cap
+     below 1. Add a test on a draw where one unit holds the maximum, showing that the cross-fitted
+     fit runs and reports the share.
