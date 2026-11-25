@@ -144,7 +144,7 @@ references still resolve.
 | 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 93 | X123 Public API gaps the documentation needs | open; scope `rows/X123/scope.md` | unclaimed | plan the first part |
-| 94 | X124 Messages, docstrings and records that misstate the code | plan rev 1 in review (`rows/X124/plan.md`): PRs A (separable), B (messages), C (records) | thread "Fix messages that misstate the code" | plan review |
+| 94 | X124 Messages, docstrings and records that misstate the code | plan rev 2 reviewed (`rows/X124/plan.md`, amend then implement): PRs A (separable), B (messages), C (records) | thread "Fix messages that misstate the code" | implement PR A |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 
 ## Study queue
