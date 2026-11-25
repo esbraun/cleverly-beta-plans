@@ -1,8 +1,9 @@
 # X106 part D comparison plan: binned density and dose-response quadrature
 
-Rev 2, 2026-11-25 (cloud thread "Cut dose-response memory"). Rev 2 adopts every finding of
-[design review 1](design-review.md) (3 blockers, 8 majors, 7 minors, 2 nits); section 11 maps
-them. Rev 1 is in git history (plans `claude/project-thread-o48jot`). Plan section: [`../plan.md`](../plan.md)
+Rev 3, 2026-11-25 (cloud thread "Cut dose-response memory"). Rev 3 adopts [design review 2](design-review-2.md)
+(2 blockers, 6 majors, 10 minors, 2 nits) and records the implementation on `claude/x106-part-d`;
+section 0 lists what changed and supersedes the text below where they differ. Rev 2 adopted every
+finding of [design review 1](design-review.md); section 11 maps them. Rev 1 and rev 2 are in git history (plans `claude/project-thread-o48jot`). Plan section: [`../plan.md`](../plan.md)
 section 3.4 (D1 to D3 and the lower-priority integration item), under section 2 (modes, evidence,
 witnesses, studies) and the [review procedure](../../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 
@@ -20,6 +21,38 @@ designed and implemented on a local base and measured only after Fix-9's cleverl
 Evidence for this revision: [`evidence/2026-11-25-profile/`](evidence/2026-11-25-profile/)
 (`profile_dose.py`, `census_cells.py`, the JSON records, the cProfile listing). Machine: cloud
 container, 4 cores, 15 GiB, thread variables at 1, Python 3.13, NumPy 2.5.5 on OpenBLAS.
+
+## 0. Rev 3: changes after design review 2 and implementation
+
+Implementation: cleverly-tmle `claude/x106-part-d` at `3363cf41` (on the local base `f733ac21`).
+Commits: D1a in-place table, column-wise covariate fill; D2a one-row constant counterfactual and
+one-row pickling; D2b/D2c per-fold `NodePredictions` and the tiled node pass; tail-tile fix; D3
+`node_memory` and `max_memory_bytes`; D1b liblinear CSR route; the refusal-table row.
+
+| finding (review 2) | disposition |
+| --- | --- |
+| B1: newton-cholesky splits from dense when unpenalized (bin index collinear with the indicators) | adopted. The automatic sparse route is exact-type `LogisticRegression(solver="liblinear")` only, and the `bin_design="sparse"` declaration is dropped (it would also change the ratio route, `_ratio_route.py`). Bitwise density on both designs for default, `C=1e10`, `l1` and `dual` (W4, `test_density_long_design.py`). No studies use liblinear densities, so the census and replay for D1b are dropped. T1 and C1s are dropped; M4 moves to liblinear and reads RSS (M5 of review 2). |
+| B2: D3's `S` omitted the stacked prediction design and fold training | adopted. `node_memory` = held `K n 8` + 1.25 x max(outcome stage: `_STACKED_ROWS 8 (3w+2)` + `2 n 8 (w+1)`, plus per worker `2 K n_f 8` + the same at `n_jobs > 1`; tile `20 K_rule 8 max(height, 127)` + cells `8 n 8 C`; band `2 r n 8 + 2 n 8 C` + cells). Measured tracemalloc peaks from the outcome fit's start to the band's end were 0.73 to 0.94 of the prediction over 8 configurations (n 2k to 100k, fixed and growing bins, 3 to 200 pairs, strata, linear and logistic outcome learners); W10 asserts measured <= predicted <= 1.5 measured on two of them. Worker memory at `n_jobs > 1` is outside tracemalloc and stays J1's descriptive RSS. |
+| M1: W7's reference shared the candidate's path | partly adopted: the unit witness compares against `target_pair` on whole matrices plus deliberate row mix-up, refusal-order and `n mod 64 = 1` witnesses; the end-to-end check fit 4 configurations (strata, weights, in-sample, binomial/gaussian, 64-row tiles) on base `f733ac21` and candidate in separate processes at one thread: every psi, SE, influence-curve byte, support row, score and quadrature shift equal. Before acceptance: a test-only copy of base `_target` as the in-process reference. |
+| M2: cell M1's section undefined | the section is `_target` entry to band exit (both rules and the band), measured above its start; the candidate measured 63 MiB (`_target`) and 54 MiB (band) at 100k fixed 10 against 1,476 MiB for the base refined `_target` alone. Threshold stays at least 5x. |
+| M3: C2 sits near 4 GiB | `node_memory` predicts 3.93 GiB for 1m fixed 10 (width 5, 3 pairs), so it passes the default by 0.07 GiB. Declared fallback now: if C2 is refused at the default, it runs with `max_memory_bytes=6 * 1024**3` and the R2 row reads "passes with an explicit budget". |
+| M4: W7b vacuous on one core | adopted: W7b forces `threadpool_limits(4)`. |
+| M5: tracemalloc misses liblinear's copy | adopted: M4 and the J2d re-measure read RSS. Measured: 30k growing density fit, liblinear, dense 1,464 MiB RSS 27.7 s, sparse 592 MiB 18.9 s. |
+| M6: T1 unprofiled | T1 dropped (B1). |
+| tail tile (implementation) | a one-row final tile goes to a dot product and moved one influence-curve entry by 1 ulp at `n mod 64 = 1`. The final tile now holds the last `64 + n mod 64` rows in order (every row when fewer); witness at n = 1,025. |
+| 200-pair tile (implementation) | holding every pair's clever covariate per tile cost 1.3 GB at 200 pairs; the pass now holds one pair's at a time (158 MB). |
+| R2 300k growing row | 75.1 GiB today; `node_memory` 10.9 GiB, refused at the default. Updated rows: 100k growing 2.64 GiB (passes), 300k fixed 10 1.23 GiB (passes), 1m fixed 10 3.93 GiB (passes, M3), 300k growing 10.9 (refused), 1m growing 62.9 (refused). |
+| C1 memory cap | C1 runs under `prlimit --as` at 14 GiB so a dense-table OOM is a recorded failure, not a killed container. |
+| gemv unit witness on CI's kernel | added before acceptance: `n mod 64` in {1, 63}, odd K, permuted tiles; the bitwise contract is stated for OpenBLAS, MKL and Accelerate under the `1e-12` clause. |
+| locator line 76, `.venv` symlink | line 76 now reads per-fold matrices; the symlink was removed from the branch history before the first push. |
+| D1a fill speed (1.3 to 1.7x slower build) | kept: the build is a small share of the density fit (the 100k fixed 10 density fit went from 28.3 s to 31.4 s with lbfgs, within noise of the learner); T2 bounds the whole fit. |
+
+Still open before acceptance: the J2d small cells re-measured with liblinear on the sparse route
+(a `_sparse` guard family only if the 3.5 factor is exceeded); the base-`_target` reference copy;
+the CI gemv witness; W7b at four threads; the `nox -s docs` build.
+
+Candidate stage-0 profile at 100k fixed 10 (one thread, lbfgs): whole fit 46 s and 755 MiB peak
+RSS (base 48.7 s and 2.37 GiB); `_target` peak 63 MiB above its start.
 
 ## 1. Entry points, configurations, baseline, bottleneck
 
@@ -371,13 +404,12 @@ claim cell to size `n` by plan 2.2 (REVISE above 30 pairs). Each claim credits o
 | M1 | 100k fixed 10, assessment learner (lbfgs), post-nuisance section | D2 | tracemalloc peak above section start | at least 5x lower |
 | M2 | 100k fixed 10, assessment learner (lbfgs), whole fit | D1a + D2 | peak RSS | at least 1.5x lower, lower bound |
 | M3 | 30k growing, density fit, bare lbfgs `LogisticRegression` (dense route) | D1a | tracemalloc peak of the density fit | at least 1.5x lower (expected about 2.04 to 1.1 tables) |
-| M4 | 30k growing, density fit, newton-cholesky, candidate sparse against candidate dense (route forced) | D1b | tracemalloc peak of the density fit | at least 4x lower |
+| M4 | 30k growing, density fit, liblinear, candidate sparse against candidate dense (route forced) | D1b | peak RSS of the density fit (separate processes) | at least 2x lower |
 | M5 | 30k growing, density fit, `Pipeline(StandardScaler, LogisticRegression)` | D1a | tracemalloc peak | not worse: ratio upper bound at most 1.02 |
-| T1 | 100k fixed 10, newton-cholesky hazard learner, whole fit | D1b | wall time | at least 1.5x faster |
 | T2 | 100k fixed 10, assessment learner (lbfgs), whole fit | D1a + D2 | wall time | not worse: upper bound at most 1.05 |
 | S1 | 10k growing, whole fit, the studies' `HazardDesign` pipeline | all | plan 2.2 small-data nonregression | wall 1.10 (0.05 s floor), incremental RSS 1.05 (20 MiB floor) |
 | C1 | 100k growing, assessment learner (lbfgs) | D1a + D2 + D3 | completes at the default budget | completion, peak RSS and wall recorded |
-| C1s | 100k growing, newton-cholesky hazard learner | D1b + D2 + D3 | completes at the default budget | completion, peak RSS and wall recorded |
+| C1s | 100k growing, liblinear hazard learner | D1b + D2 + D3 | completes at the default budget | completion, peak RSS and wall recorded |
 | C2 | 1m fixed 10, assessment learner | D2 + D3 | completes at the default budget | completion, peak RSS and wall recorded |
 | C3 | 300k fixed 10, assessment learner | D2 + D3 | completes at the default budget | completion; baseline refused, bypassed run recorded above |
 | J1 | 100k fixed 10, `n_jobs=3` | D2a, D2b | wall time; parent and worker RSS | wall upper bound at most 1.10; RSS descriptive |
