@@ -4,11 +4,13 @@ Runner model and effort: Eric's project instructions (study runners). Mechanical
 design judgment, and no code, threshold, seed, test or artifact edits. Never rerun to change a
 result.
 
-Where: the local laptop, because both stages need Docker. Queue behind other local work; do not
-start while another study holds the machine. The smoke is about 15 minutes of Python on 4
-cores plus the image build. The declared run's Python phase is about 10 CPU-h at the pilot's
-seconds (R = 100 per reading cell, 20 for M1 and M2); the smoke's `recost.csv` gives the
-R-phase seconds, and the full figure goes in the stage 1 report.
+Where: the local laptop, because both stages need Docker. Stage 1 (the smoke) ran at
+`005b1dad` and is committed as `0112674c`; only stage 2 remains. It starts only when the laptop
+is otherwise idle: no other study, build or container running. Its expected cost is about 35 to
+40 local CPU-h uncontended (R = 100 per reading cell, 20 for M1 and M2). The committed smoke
+projects 73.4 CPU-h (Python 70.1, R 3.3), measured about 2x oversubscribed; the 35 to 40 figure
+assumes that oversubscription explains the difference. The in-run projection below is the
+guard.
 
 ## Machine and setup
 
@@ -16,7 +18,7 @@ R-phase seconds, and the full figure goes in the stage 1 report.
   uses the commit the P1 thread names when it hands back.
 - Venv: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`; use `.venv/bin/python`.
 - Docker running; at least 8 GB free disk for the image.
-- Jobs: `J=$(nproc --all)`, or fewer if other local work needs cores.
+- Jobs: `J=$(( $(nproc --all) - 2 ))`.
 - Every command runs with
   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`.
 
@@ -25,7 +27,7 @@ R-phase seconds, and the full figure goes in the stage 1 report.
 Start each long command in the background with output to a log outside the repo, and poll in
 the foreground every few minutes (process and log tail). Never end your turn mid-run.
 
-## Stage 1: image and smoke
+## Stage 1: image and smoke (done: `0112674c`)
 
 Build the image (the driver also builds it on first use; building first makes a failure
 cheap to read):
@@ -47,8 +49,9 @@ log tail; do not edit the Dockerfile. Then:
 - On success copy `agreement.csv points.csv sieve-index.csv timings.csv recost.csv session.txt`
   from `/tmp/hte3-smoke` into `tests/canonical/hte3_ep/smoke/`, then run
   `.venv/bin/python -m pytest -q tests/unit/test_ep_hte3_design.py tests/unit/test_ep_hte3_comparator.py`.
-- **Stop rule.** If the last smoke line says `STOP` (Python seconds per replicate more than 3
-  times the pilot's), commit nothing and report.
+- **Stop rule.** If the last smoke line says `STOP` (the declared run projects above the 45
+  CPU-h local budget), commit nothing and report. Python seconds against the pilot's are
+  reported only.
 - Otherwise commit the six smoke files, whether pytest passes or not, with the message
   "ep-hte3 R smoke" and the session trailers, and push to `claude/p1-pr4b`. If the push fails
   with "commit_refs", use GitHub `push_files`.
@@ -70,7 +73,10 @@ Then wait. The P1 thread re-declares a gate if the smoke used more than 10% of i
 
 ## Stage 2: declared run
 
-After the P1 thread names the commit: `git fetch origin && git checkout claude/p1-pr4b && git reset --hard origin/claude/p1-pr4b`
+Stage 2 runs at the declaration commit `2d5b4b49`, the commit that sets `REPLICATES` in
+`tests/studies/ep_hte3.py`, which the P1 thread names when it hands back; never at an earlier
+one (the driver refuses while `REPLICATES` is empty). Start only when the laptop is otherwise
+idle. `git fetch origin && git checkout claude/p1-pr4b && git reset --hard origin/claude/p1-pr4b`
 and confirm HEAD is that commit, then
 
 ```
@@ -79,6 +85,16 @@ and confirm HEAD is that commit, then
 
 - The run guard needs a clean tree with HEAD equal to its pushed upstream, and the thread
   variables above set to 1.
+- **Budget.** The driver prints `<cell>: done at N s` after each reading cell (M1 runs with
+  E8, M2 with C6). After each line, project the total as elapsed CPU-h (wall hours times `J`)
+  divided by the completed share. The share weights each cell by its Python plus R seconds per
+  replicate in `tests/canonical/hte3_ep/smoke/recost.csv` times 100, and M1 and M2 by their R
+  seconds only (times 20). From the committed smoke, the completed share after each cell is:
+  E1 0.045, E2 0.108, E3 0.164, E4 0.244, E5 0.471, E6 0.628, E7 0.656, E8 0.692, C1 0.757,
+  C2 0.831, C3 0.900, C4 0.945, C5 0.969, C6 1.000. Example: E5 done at 6,000 s with `J = 14`
+  is 23.3 CPU-h / 0.471 = 49.5 CPU-h, so stop. If the projection exceeds 45 CPU-h, stop the run
+  (Ctrl-C the driver, then remove its containers as below) and report the projection and the
+  log tail. Do not relaunch without the P1 thread.
 - Checkpoints live under `~/.cache/cleverly/runs/hte3-ep-<resume key>/`; the driver prints the
   path. To relaunch after a stop: move untracked files the run wrote in
   `tests/canonical/hte3_ep/` out of the tree, check `git status -s` is empty, and rerun with a
