@@ -304,7 +304,7 @@ the last horizon.
 
 Fix-9 rewrites the shared `fit_nuisances(..., dose_nodes=...)` path that dose response uses
 (`dose_response.py:652-665`), the density preflight (`learners/density.py` `_refuse_unaffordable`,
-`hazard_design_bytes`) and `dose_response.py:643-667, 763-766` (rows/Fix-9/plan.md). So all of D
+`hazard_design_bytes`) and `dose_response.py:643-667, 763-766` (`9ffab52:rows/Fix-9/plan.md`). So all of D
 starts after Fix-9's cleverly-tmle PR merges and builds on its code (M8).
 
 - D1 (E per learner): binned-density training designs (`O(n*B^2)` dense, `B ~ 2 n^(1/3)`) in a

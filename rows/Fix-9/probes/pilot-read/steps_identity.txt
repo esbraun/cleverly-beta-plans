@@ -1,9 +1,0 @@
-G     declared=False support==current False support==no-steps True max|support-current| 9.22
-T     declared=True  support==current True support==no-steps False max|support-current| 0
-C     declared=False support==current False support==no-steps True max|support-current| 694
-S     declared=False support==current False support==no-steps True max|support-current| 0.0137
-Gcap  declared=False support==current False support==no-steps False max|support-current| 0.268
-Bp2   declared=True  support==current True support==no-steps False max|support-current| 0
-Gscale declared=False support==current True support==no-steps True max|support-current| 0
-cases: {'G': ('G', 'own'), 'T': ('T', 'own'), 'C': ('C', 'own'), 'S': ('S', 'own'), 'B': ('B', 'own'), 'U': ('U', 'own'), 'Gscale': ('G', 'scale'), 'Gcap': ('G', 'cap'), 'Bp2': ('B', 'own')}
-declared on laws: {'G': False, 'T': True, 'C': False, 'S': False, 'B': True, 'U': True, 'Gscale': False, 'Gcap': False, 'Bp2': True}

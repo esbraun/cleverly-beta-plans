@@ -1,6 +1,0 @@
-draw 11: max A 7.901; bins of a-1, a: [92 93], occupied [False  True]; edges [5.632 6.01  6.892 7.775 7.901]
-  g(a-1): read 1.2118e-04 true 2.9912e-04 ratio 0.405; g(a): read 7.8307e-05 true 2.0529e-05 ratio 3.814
-  r_n 1.548 r0 14.571; second max 6.887, D1 1.013
-draw 12: max A 8.552; bins of a-1, a: [92 93], occupied [False  True]; edges [5.753 5.997 6.97  8.43  8.552]
-  g(a-1): read 6.2985e-05 true 5.3778e-05 ratio 1.171; g(a): read 1.0171e-05 true 2.7536e-06 ratio 3.694
-  r_n 6.193 r0 19.530; second max 6.860, D1 1.692

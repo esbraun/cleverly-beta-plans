@@ -1,3 +1,0 @@
-G 20,000: 120 draws; gap > 0.10 in 0; > 0.06 in 1; one-row end bin in 5; median 0.0171; largest [0.0392 0.0444 0.0555 0.0672]
-gaps of the one-row-end-bin draws: [0.0143 0.0294 0.0672 0.0167 0.0444]
-P(none of 30 above 0.10), Jeffreys predictive from 0/120: 0.895

@@ -1,6 +1,0 @@
-{"law": "G", "n": 2000, "onestep_bias_se": 1.02, "tmle_bias_se": 1.09}
-{"law": "G", "n": 8000, "onestep_bias_se": 2.04, "tmle_bias_se": 2.18}
-{"law": "T", "n": 2000, "onestep_bias_se": 0.9, "tmle_bias_se": 0.92}
-{"law": "T", "n": 8000, "onestep_bias_se": 1.8, "tmle_bias_se": 1.85}
-{"law": "C", "n": 2000, "onestep_bias_se": 1.0, "tmle_bias_se": 0.61}
-{"law": "C", "n": 8000, "onestep_bias_se": 1.99, "tmle_bias_se": 1.22}
