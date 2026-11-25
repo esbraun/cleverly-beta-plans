@@ -19,7 +19,7 @@ inference claim needs its own evidence or reads experimental.
   (LS-S2).
 - **(b) The dose-response curve in `CausalStudy`.** `DoseResponseTMLE` is "not wired" into the study
   API (dose-response P2, UG-10); wire it with its protocol, labels and assessment surface.
-- **(c) The structural nested mean fit on the study route.** `snmm()` takes no protocol, so its
+- **(c) Dropped (Eric, 2026-11-25 06:24Z, decision card).** It would extend the structural nested mean model, which the 2026-11-14 decision bars; the docs keep `snmm()` outside `CausalStudy` and the `contrast` route, and say so (X119 model-based-over-time part, X112). Original text: **The structural nested mean fit on the study route.** `snmm()` takes no protocol, so its
   result has no protocol fingerprint and identify does not list it (MBT-12); add the route, and a
   helper that returns a blip effect for named feature values with its interval.
 - **(d) A typed learned-rule contrast.** `RegimeMean`/`RegimeContrast` refuse a `LearnedRule` item
