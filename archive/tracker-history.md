@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X109 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 79 | X109 User guide: capability map and configuration reference | planning; scope `rows/X109/scope.md` | cloud thread "Add user guide capability map" | plan parts (a) and (b), then review |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D5 | X109 User guide: capability map and configuration reference | docs | |
+
+- 2026-11-25 17:1x: X109 claimed by cloud thread "Add user guide capability map"; planning.
+- 2026-11-25 18:2x: Fix-20 opened by the coordinator from the X109 docs finding (`screen_by_correlation` keeps every covariate at `min_retain=None`); the thread "Fix correlation screening defaults" also found the screen tests association with treatment, where R `tmle` `prescreenW.g` screens on the outcome; planning.
+
 ### X123 (closed 2026-11-25)
 
 | order | row | status | owner | next step |

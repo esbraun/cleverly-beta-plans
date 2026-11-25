@@ -10,7 +10,7 @@ groups A to G).
   continuous-time fit), S-3 (`eliminate=` is refused by C-TMLE and DR-TMLE), L-1.
 - **(b) Continuous-time survival surface.** S-4 (`curve`, `contrast`, `to_frame`, `plot` measures,
   the survival-view refusal), S-5 (curve, restricted-mean and refute examples), X-3 (one table of
-  the label rules), plus UG-P4 from `rows/X109/reviews/ug-inventory.md`: choosing hazard learners
+  the label rules), plus UG-P4 from `rows/X114/reviews/ug-inventory.md`: choosing hazard learners
   (`CoxHazard`, `StratifiedNelsonAalen`, `select_hazard`, the Cox separation warning). The
   study-route reach of `hazard_library=` is X123.
 - **(c) Dose shifts over time.** L-2: declaring a continuous node, the cap, the two ratio routes and

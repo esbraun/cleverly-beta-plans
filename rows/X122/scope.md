@@ -2,7 +2,7 @@
 
 Evidence: `reviews/ex-coverage.md` (the library-wide coverage map, 33 findings), plus pointers in
 `rows/X112/reviews/ug-time.md` X-2, `rows/X113/reviews/ug-effects.md` CE-P1,
-`rows/X116/reviews/tr-other-methods.md` MP4, `rows/X109/reviews/ug-inventory.md` UG-P1.
+`rows/X116/reviews/tr-other-methods.md` MP4, `rows/X114/reviews/ug-inventory.md` UG-P1.
 One thread per new tutorial (Eric, 2026-11-09), each following "Which checks a page runs" in
 `docs/development/example-notebooks.md`, with a callback and simulated data of a known answer.
 
