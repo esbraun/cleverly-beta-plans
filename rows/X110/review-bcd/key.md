@@ -26,6 +26,10 @@ and the built page then disagree.
 answers and lines" at the end of this file supersedes the supporting lines above and records the
 four answer changes. Grade persona round 2 against it.
 
+**Round 3 (`6e53f20a9`).** The pages were revised again. The section "Round 3: revised answers and
+lines" at the end of this file supersedes the round-2 lines and records three answer changes. Grade
+persona round 3 against it.
+
 ---
 
 ## Page 1: `results-assessment.md`, "Read and save results"
@@ -353,3 +357,78 @@ substance; only its supporting lines moved. The four answer changes are marked *
 | over-time cap "`(b, 1)`, not `(b, 1 - b)`" | S, the negative dropped (finding 10, nit) |
 | calibration Q&A table | S, AS 261-275, two paragraphs; every answer kept |
 | placebo level refusal | K, RF 279-287 (round-1 finding 3 text) |
+
+---
+
+## Round 3: revised answers and lines (`6e53f20a9`)
+
+Line numbers are of the pages at `6e53f20a9`. An answer not restated is unchanged in substance from
+round 2; only its lines moved. Three answers change, marked **changed**.
+
+### Page 1: `results-assessment.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-7 |
+| Q2 | unchanged in substance. The page now defines the 95% interval (about 95 in 100 such ranges over repeated samples would contain the true effect, in large samples with reasonably accurate models) and writes the manager sentence as "raised the mean score by about 1.5 points, and the data are consistent with an effect between 1.42 and 1.60 points". Accept either phrasing | 41-51 |
+| Q3 | unchanged. The case list (yes/no mean, difference of two means, skew-widened t, `att`/`atc` centred) is in Go deeper; the main path keeps "not always estimate plus or minus two standard errors", the yes/no range, the skew widening, the no-interval cases and the band. Accept an answer from the main path alone | 111-127, 339-347, 389-394 |
+| Q4 | unchanged (round 2: causal condition, label, cluster floors, a few hundred bootstrap replicates, the coverage study's process and truth). Add, if given, the conditions on the in-sample route: sound for simple linear and logistic models, too narrow with flexible ones | 48-51, 61-67, 83-101, 160-172, 266-272, 377-382 |
+| Q5 | **changed**: the bootstrap fence no longer needs `study` or learners. Change `alpha` and `n_bootstrap` in `result.identified_effect.estimate(result.method, ...)`, which refits with the result's own models and settings (also on a loaded result); the file name in `result.save(...)`; in the coverage study, `simulate_data` (rows, covariates, treated share, outcome type), the learners and `cross_fit`, `n_replicates` (several hundred) and the `fit_kwargs` column names | 131-144, 175-187, 217-272 |
+| Q6 | unchanged, plus "that the bootstrap reads `supported` on the quickstart fit" (it reads `experimental` on a continuous outcome) | 96-101, 131-132, 160-172, 249-251, 274-280, 412-419 |
+| Q7 | unchanged | 412-419 |
+
+### Page 2: `assessment.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-20 |
+| Q2 | unchanged; the page now shows the full default report and reads it: header (8 run, 0 need attention, 8 not run) as the manager summary, the overlap cap at 0.0%, the confounding rows (0.514; E-value 3.52, 3.34), `equations solved` passed, and the `Not run` rows. The fence prints the header block twice (`accuracy-3.md` finding 1); do not mark a persona down for reading it as two reports | 31-135, 137-156 |
+| Q3 | unchanged | 129-135, 158-173 |
+| Q4 | unchanged (balance ignores unadjusted covariates; calibration slope does not show misspecification or bias, now under Go deeper; weight-load row cannot prove overlap; equations solved does not show the SE is right; no-unmeasured-confounding never checked) | 17-20, 124-127, 300-305, 336-338, 591-594 |
+| Q5 | unchanged: `result`, the `arguments` mapping (replace `W1`, `W2`; grid values near your covariates' strengths), `random_state`, the two flags | 178-200 |
+| Q6 | **changed**: add "that the E-value or the robustness value has a fixed cutoff for robust enough" (154). The rest unchanged | 17-20, 129-131, 154, 221-230, 336-338 |
+| Q7 | unchanged; the page names the printed "worst-case bounds" row (77, 170-173), a refit that `include_refits=True` runs, or `result.sensitivity.marginal_bounds()` directly (note [1], 93) | 77, 89-94, 158-173 |
+
+### Page 3: `sensitivity.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-9 |
+| Q2 | unchanged; the manager sentence is the benchmark comparison, "a confounder as strong as `W1` could move the estimate at most to between 1.21 and 1.72; that range excludes 0", with the robustness value and E-value beside it | 23-29, 96-98, 167-173 |
+| Q3 | unchanged | 3-9 |
+| Q4 | unchanged; add that the three scales (shares, risk ratios, `gamma` on treatment odds) are not converted into one another | 23-26, 131-144, 167-173, 194-201, 234-241, 305-313 |
+| Q5 | unchanged (`linear_fit` with its own settings, `cf_y`/`cf_d`, `covariates=`, `gamma`, the grid, `benchmark_covariates`, `random_state`) | 33-38, 115, 153, 218, 255-263, 316-318 |
+| Q6 | unchanged | 7-9, 131-135, 194-201, 234-239, 297-313 |
+| Q7 | unchanged (accept the E-value or the robustness value, each with its reading) | 23-24, 137-141, 175-209 |
+
+### Page 4: `refutation.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-14 |
+| Q2 | unchanged; the page now also reads the placebo's `mean std. error / refit SD` 0.660 (no cutoff, 20 refits rough) and the noise `SD of the shifts` 0.073 against an interval about four SE wide | 73-120 |
+| Q3 | unchanged in substance. The main path says a `no pass or fail` test is compared by its numbers, not passed (115-120); `report.passed is None` and `bool(report)` raising moved to Go deeper (305-307). Accept either | 11-14, 115-120, 305-307 |
+| Q4 | unchanged | 182-195, 213-219, 223-227, 257-261, 326-342, 396-404 |
+| Q5 | **changed**: add `effect` and `noise=GaussianNoise(standard_deviation=...)` set near your estimate and leftover spread, and `variables=` with the noise size of the measurement-error test | 25-26, 55, 129, 159-170, 199-211, 229-238, 272-299 |
+| Q6 | changed in round 2 and now in force: add "that passing the tests shows the standard error accounts for rows that depend on each other" (7-9) | 7-14, 253-255, 466-471 |
+| Q7 | unchanged; main-path summary at 213-219, rule and example in Go deeper | 213-219, 326-369 |
+
+### Ledger changes in the round-2 fix commit
+
+| claim | fate at `6e53f20a9` |
+| --- | --- |
+| interval cases by scale (yes/no mean, difference, skew t, `att`/`atc`, clusters) | K, RA 339-347 (Go deeper "Which interval each estimate carries") |
+| derived and restricted-mean kinds | K, RA 303-310 |
+| replay refusal examples (stratified folds, cross-fitted continuous with `q_bounds=None`, C-TMLE on clustered data), the `refit_nuisances` slot, `retarget_cached_nuisances`, `point_replay_refit_configuration` | L, `scope-and-refusals.md:552-553, 613`; the guarded DR-TMLE curve and its reduction-setting refusals L, `validation-methods.md:218-229`. RA 520-529 keeps a plain summary and links both |
+| `summary(detail="full")` adds "the description of the study" | S, RA 77-79 names the assumptions and settings only; the real output also prints "Study description". Accept (not a scientific claim) |
+| calibration-slope paragraphs, "a correct model can warn too" | K, AS 309-348; the caveat is in the printed finding quoted at 325-329 |
+| cost-class execution, retarget list, seed default | K, AS 371-372, 406-418 |
+| request/seed record, ambiguous-estimand paragraph | K, AS 232-235, 420-427 |
+| policy rows "read those rows, not the generic overlap function"; "`(b, 1)`, not `(b, 1 - b)`" | K, restored, AS 598, 617 |
+| `truncation_curve()` summary "the share of units each cap changed" | X without reason (AS 251-253); the printed `capped` column exists. `accuracy-3.md` finding 9 |
+| `nu2_estimator` paragraph, benchmark refusals | K, SE 323-339 |
+| marginal-bound support paragraph | K, SE 379-390 |
+| `passed`/`bool`/`random_state`, `seed_spread` | K, RF 303-313 |
+| bias-only rule on a yes/no outcome | K, RF 326-342, with a main-path summary at 213-219 |
+| bootstrap stability | K, RF 406-432 |
+| dependent-rows claim | removed as false (`accuracy-2.md` finding 1); clusters instruction added, RF 7-9 |
