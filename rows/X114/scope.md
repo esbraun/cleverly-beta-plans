@@ -1,6 +1,6 @@
 # X114 New user-guide pages: variable importance, run time and memory, plots
 
-Evidence: `rows/X109/reviews/ug-inventory.md` UG-P1, UG-P2, UG-P3; `rows/X114/reviews/x107-workflow.md`
+Evidence: `rows/X114/reviews/ug-inventory.md` UG-P1, UG-P2, UG-P3; `rows/X114/reviews/x107-workflow.md`
 W-16; `rows/X117/reviews/tr-evidence-coverage.md` TR-EV-11.
 
 ## Parts
