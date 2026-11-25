@@ -472,3 +472,198 @@ the separation (0.58) predicts a power near 1.
   `docs/development/testing-strategy.md`. Draws of about 300,000 units would keep each witness's
   margin: the $K = 2$ gap is about 0.009 against an SE of about 0.0012. Also, the module docstring
   says the gap is "at most 0.0016" at $K = 4$, but the committed table gives 0.0013.
+
+## Sharding and declaration review (commits `fe1fa15a` and `81b92117`)
+
+### Verdict: not yet READY FOR DECLARED RUN. One blocker (D1), a declaration change.
+
+The sharding (`fe1fa15a`) is sound. The declaration (`81b92117`) has one blocker. Its anchored
+check reports a family pass of 0.997, but the real risk of a red row is concentrated in four rows
+whose own pass probabilities lie between 0.74 and 0.95. The declaration neither states that risk
+nor fixes how those foreseen reds end. The fix is text in `regenerate.py` and
+`pilot-diagnosis.md`, plus one test, and needs no new pilot draw. Once D1 is fixed and the
+`cont_cf` extension is committed, the study is ready for the declared run.
+
+Shards must start only after both of those commits are pushed. The run key includes `HEAD`, so a
+shard started earlier cannot be merged.
+
+What I ran:
+- the design, shard and provenance tests (207 passed);
+- `pilot_refusals()` on the head, which returns only the `cont_cf` extension request (plug-in pass
+  0.603 at 3,200);
+- the pass probabilities of every gated row at the declared counts, from the committed second
+  pilot (`cae91ae0`).
+
+### Sharding (`fe1fa15a`)
+
+**Does a merged record equal a single run?** Yes, apart from wall-clock columns.
+- A replicate's seed depends on its key alone, and a shard runs the same `_replicate` on the same
+  key.
+- `replication.checkpoint_file` computes the path that `fit_primary` uses: the digest of
+  implementation, label, cell and replicate, under `<root>/<implementation>/<label>`.
+- A recorded failure is checkpointed too, as an outcome with its record, so "complete" is
+  well defined even when a fit fails.
+- The merge copies the checkpoints into the scratch the shared driver keys by `run_key`. The key
+  holds the declaration hash, the git state, `n`, `replicates` and the package versions, but not
+  `--output`, so the shard keys and the merge key agree. The merge then runs the ordinary declared
+  run with `--keep-cache` and without `--fresh`. That run reuses every checkpoint and fits nothing:
+  the test asserts "reusing 24 checkpointed replicates".
+- Rows come out in the unsharded order, because the merged run calls `draw_and_fit` with
+  `shard=None`.
+- The test compares every published file byte for byte, `manifest.json` included once
+  `generated_with.shards` is removed. A recorded failure is in the comparison (`failures.csv`).
+- The `seconds` columns carry the shards' own wall times, as the docstring says.
+- One limit (minor, SH1): "byte-identical" holds for shards run on the same stack and the same
+  machine type. The run key records package versions, not the CPU or BLAS kernel. Three cloud
+  machines of different CPU generations could differ at rounding level, which can occasionally
+  change a targeting step count. The record would still be valid, but the claim should say "on
+  the same machine type". Record the CPU model and `numpy.show_config()`'s BLAS in `shard.json`,
+  and warn in the merge on a mismatch.
+
+**Can the guards be bypassed?** No path I found reaches the study directory without them.
+- A declared shard runs `_arguments` (`--output`, `--jobs`, `--fresh` only; replicates and `n`
+  forced to the declaration), `outside()`, `_guard()` (clean tree, `HEAD` equal to its upstream,
+  `cleverly` imported from this tree, thread variables at 1) and `refuse_undeclared()`, the
+  pilot's refusals.
+- A declared merge runs the same checks, then `merge_refusals`, then `declared_run.declared()`,
+  which checks the guards again and refuses an `--output` that is not empty.
+- `merge_refusals` refuses:
+  - mixed commits, or a commit other than the merge's;
+  - another resume key, which covers a dirty tree, another declaration or other versions;
+  - a mixed `k`, an overlap or a gap;
+  - an incomplete shard, a missing checkpoint, or a key count short of the run's;
+  - a smoke shard in a declared merge, or the reverse.
+- A smoke shard or a smoke merge (`--replicates`) skips the declared guards, but it writes only
+  to a scratch `--output` outside the repository. The shared driver also refuses a smoke run at
+  the declared count.
+- A hand-edited `shard.json` cannot fake completeness: the merge checks each checkpoint file
+  itself. Hand-copied checkpoint contents are not verified, which is the same trust level as any
+  declared scratch.
+
+**Is any other study affected?** No.
+- `replication.checkpoint_file` is a new pure function.
+- `manifest.merged_shards` sets a module global only inside its context, and `write_manifest`
+  adds `generated_with.shards` only then.
+- `refuse_undeclared(argv)` changed its signature only in this study's driver. The other
+  studies' drivers and design tests call their own zero-argument versions.
+- `test_study_provenance` passes. The driver is not a runner module, so its new imports do not
+  enter the manifest's module list.
+
+**Minor (sharding).**
+- **SH2.** `fit_primary` builds the same ident inline. Make it call `checkpoint_file` so the
+  formula has one source. Today a divergence would fail loudly, as a "misses the checkpoint"
+  refusal, but it would cost a merge.
+- **SH3.** The code refuses a smoke shard in a declared merge, but no test covers it. Call
+  `merge_refusals(..., declared=True)` on smoke shard outputs in a test.
+- **SH4.** Each shard's `run.log`, `failures.csv` and `shard.json` are audit material, and the
+  record keeps only `generated_with.shards`. State in the driver docstring, and in the runner
+  brief, that shard outputs are kept until the PR merges, as declared scratch is.
+- **SH5.** The run key's `versions` require the three machines and the merge machine to share
+  one package set. Say so in the runner brief.
+
+### Declaration (`81b92117`)
+
+**Counts and the 0.925 remedy.** Fixing the counts at 3,200 and 2,400 by Eric's choice, with all
+60 rows gated and the plan's move of rows below 0.925 coverage to reported not applied, is
+declared plainly in the module, the driver and the diagnosis. That is an owner's deviation from
+plan 5.7, recorded as one. 2,400 ≤ 3,200 satisfies S2. The budget is 159.5 CPU-h, under the hold;
+`cont_cf` now costs 143 s per fit, and four workers at 2.2 GB fit a 15 GB machine.
+
+**Is the anchored reading defensible?** For coverage and the SE ratio, yes. For bias, no, as
+built. Two problems:
+
+1. **It averages signed biases.** `pooled_table` takes the mean of the signed standardized biases
+   per group, so opposite biases cancel. `mechanism_correct` is the live case. Its rows include
+   never, cause 1, day 30 at −0.112 and the cause-1 day-30 RD at +0.134, yet the group's pooled
+   bias is +0.022. These are exactly the visit-cap rows of S1. Against the capped truth they read
+   −0.076 and +0.094, so about 0.04 SD of each is the cap gap, as S1 predicted.
+2. **Bias is not exchangeable across rows.** Coverage and the SE ratio plausibly share a group
+   value up to pilot noise. Bias is a property of each estimand. In `day_cf` rule, the three
+   cause-1 risks read +0.132, +0.132 and +0.124, while the cause-2 risks read +0.087, +0.079 and
+   +0.081. The first diagnosis measured the cause-1 deficit on separate fits, so it is not pilot
+   noise. A naive test that treats rows as independent finds the spread consistent with noise
+   (SE 0.05). But rows of one cell share their fits, so their errors are positively correlated,
+   and that test understates real heterogeneity.
+
+The text also cites the `continuous-survival-bootstrap` pilot as its precedent ("as the ...
+pilot did"). That pilot anchored each row's SE ratio to the 6,000-fit `v4_in_sample` study, row by
+row. It pooled nothing across rows and read no bias. The citation is not accurate.
+
+**Each row's own pass at the declared counts.** Read at the row's own pilot bias with its
+group's pooled coverage and SE ratio:
+
+| row | pilot standardized bias | bias against the capped truth | own pass |
+| --- | ---: | ---: | ---: |
+| `day_cf` rule, cause 1, day 10 | +0.132 | +0.132 | 0.899 |
+| `day_cf` rule, cause 1, day 20 | +0.132 | +0.130 | 0.899 |
+| `day_cf` rule, cause 1, day 30 | +0.124 | +0.119 | 0.955 |
+| `mechanism_correct` RD always − never, cause 1, day 30 (2,400 fits) | +0.134 | +0.094 | 0.744 |
+| `mechanism_correct` never, cause 1, day 30 (2,400 fits) | −0.112 | −0.076 | 0.959 |
+| every other gated row | | | above 0.99 |
+
+The bias clause alone gives 0.917 at 0.13 SD and 0.877 at 0.134 SD at 3,200. At 2,400 those
+values are 0.80 and 0.745.
+
+The family at different readings:
+
+| reading | `day_cf` rule group | `mechanism_correct` group | all 60 rows |
+| --- | ---: | ---: | ---: |
+| declared (signed pooled bias) | | | 0.997 |
+| pooled mean absolute bias | | | 0.997 |
+| own bias, pooled coverage and SE ratio | 0.77 | 0.71 | 0.54 |
+| own coverage, SE ratio and bias (row-level) | | | about 0.03 |
+
+The three rule cause-1 rows share fits and so are strongly correlated. Their joint pass is
+probably about 0.85 to 0.88, not the product 0.77.
+
+My central reading: the declared run has about a 15% chance of a red rule cause-1 row from the
+known finite-sample bias. It has a 5% to 25% chance of a red `mechanism_correct` cause-1 day-30 row
+against $\psi_r$, part of it the visit cap, where 25% is the point reading and less applies if
+some of the 0.134 is pilot noise. In all, it has roughly a 20% to 40% chance of at least one red
+gated row.
+
+**Is that acceptable?** It is acceptable as a scientific choice: Eric chose to gate the rule rows,
+and a measured red is information. It is not acceptable to declare it as a 0.997 pass with no
+stated end state for these foreseen reds. Under `publication_policy == "gated"`, any red primary
+row fails the run. The declared readings allow an owner row only for a finite-sample calibration
+red. For other reds they say "defect suspect", and the visit-cap bullet calls a cap red "governed
+by the share condition" without saying how the record then lands. A foreseen red on a 160 CPU-h
+run would thus be resolved after the verdict is seen.
+
+**D1 (blocking; text and one test).** Fix before the shards start.
+
+- **(a) Read bias per row.** Keep the anchored pooling for coverage and the SE ratio, but read
+  each row's bias clause at its own pilot bias, or at least at the group's mean absolute bias.
+  Report the readings above in `pilot-diagnosis.md`: the declared value, own bias with pooled
+  coverage and SE ratio, and row-level. Name the four exposed rows with their own pass. Eric's
+  choice stands, so the refusal threshold can stay where it is. But the 0.997 must not be the
+  only number the declaration shows. Correct the bootstrap-precedent sentence in the driver, the
+  pilot module and the diagnosis.
+- **(b) Declare the end state of the two foreseen red modes** in `regenerate.py` and
+  `pilot-diagnosis.md`:
+  1. A `day_cf` rule row red on bias or coverage alone, with its SE-ratio interval inside
+     (0.8, 1.2) and its bias near the pilot's (for example, the bias interval inside (0, 0.3) SD).
+     This reads as the rule regime's known finite-sample deficit at n = 1,000, which the first
+     diagnosis measured. Rules stay experimental, static labels follow their own rows, and the row
+     goes to the Red-cell owners table with that reason. Say whether the record then counts as
+     passing for E2's merge.
+  2. A red never or never-referenced day-30 row (in `day_cf`, `cont_cf` or `mechanism_correct`)
+     that passes against the capped truth in `visit-cap.csv`. This is a cap red. It goes to an
+     owner row whose reason names the share condition of 3.5.9, and no engine diagnosis starts.
+
+  Any other red stays a defect suspect.
+- **(c) Add a test** that a group with rows at +0.15 and −0.15 SD fails the check under the new
+  bias reading. That case passes under the signed mean. The current `_coverage` stand-in spreads
+  rows symmetrically, so it never tests cancellation.
+
+**The tests.**
+- The design test pins (3,200, 2,400) and checks the pooled arithmetic, the
+  `mechanism_correct` count's separate factor, a failing pooled bias of 0.15, and S2 on the
+  report.
+- `test_the_regeneration_refuses_a_failing_anchored_family` monkeypatches the pass to 0.9 and
+  checks the refusal.
+- `test_the_regeneration_refuses_until_the_pilot_agrees` now expects exactly the extension
+  request. It will expect an empty list once the extension lands, unless the extended
+  `cont_cf` row confirms a departure.
+
+These tests are correct for what they test. Their gap is (c).
