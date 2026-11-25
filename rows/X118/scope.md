@@ -66,5 +66,5 @@ parallel. Re-execution after X108 (a) is still owed by every part that edits cod
 
 ## Findings X108 discharges
 
-X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+X108 (delivered, see cleverly-tmle `docs/roadmap-delivered.md`) fixed these shared findings; a part of this row does not redo them:
 PT-S1 (stored outputs), PL-S1, PL-S2, PL-S3, TW-S1, TW-P3, RP-3 and the matching interval note on the other pages, the install line.

@@ -54,5 +54,5 @@ One part per notebook, one thread and one PR each, with X108 (e) applied.
 
 ## Findings X108 discharges
 
-X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+X108 (delivered, see cleverly-tmle `docs/roadmap-delivered.md`) fixed these shared findings; a part of this row does not redo them:
 MP-S1 (install line on all 11 pages), the interval sentence pattern (TW-S1, RP-3).
