@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-25 | X109 | User guide: capability map and configuration reference | #770, #774 | 188eafb |
 | 2026-11-25 | Fix-20 | Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | #772 | e35256d |
 | 2026-11-25 | X107 | Front door pages: getting started and workflow | #754, #758, #767 | 63362ff |
 | 2026-11-25 | X124 | Messages, docstrings and records that misstate the code | #755, #756, #764 | e1c6cc5 |
