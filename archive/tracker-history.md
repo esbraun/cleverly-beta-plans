@@ -473,6 +473,18 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-11-25 17:1x: X109 claimed by cloud thread "Add user guide capability map"; planning.
 - 2026-11-25 18:2x: Fix-20 opened by the coordinator from the X109 docs finding (`screen_by_correlation` keeps every covariate at `min_retain=None`); the thread "Fix correlation screening defaults" also found the screen tests association with treatment, where R `tmle` `prescreenW.g` screens on the outcome; planning.
 
+### X123 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D3 | X123 Public API gaps the documentation needs | code | X109 (c), X112 (b) and X121 (b) build on it |
+
+- 2026-11-25 06:3x: X123 claimed by cloud thread "Close public API gaps the docs need"; planning per part.
+
 ### Fix-20 (closed 2026-11-25)
 
 | order | row | status | owner | next step |
