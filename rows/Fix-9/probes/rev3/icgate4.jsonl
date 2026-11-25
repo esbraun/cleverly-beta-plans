@@ -1,6 +1,0 @@
-{"law": "G", "fall": 1.0, "b2000": 1.0, "each20k": 0.9978, "fall05": 0.9993, "control_shipped": {"fall": 0.0, "b2000": 0.0, "each20k": 0.0, "fall05": 0.0}}
-{"law": "T", "fall": 1.0, "b2000": 1.0, "each20k": 0.9822, "fall05": 1.0, "control_shipped": {"fall": 1.0, "b2000": 0.0, "each20k": 0.0436, "fall05": 0.9999}}
-{"law": "C", "fall": 1.0, "b2000": 1.0, "each20k": 1.0, "fall05": 0.9623, "control_shipped": {"fall": 0.0, "b2000": 0.0, "each20k": 0.0, "fall05": 0.0}}
-{"law": "S", "fall": 1.0, "b2000": 1.0, "each20k": 1.0, "fall05": 1.0}
-{"law": "U", "fall": 1.0, "b2000": 1.0, "each20k": 0.9999, "fall05": 0.9999, "control_support_ignored": {"fall": 0.0, "b2000": 0.0, "each20k": 0.0, "fall05": 0.0}, "control_shipped": {"fall": 0.0, "b2000": 0.0, "each20k": 0.0, "fall05": 0.0}, "control_rev2_median2000": 11700.48}
-{"law": "B", "fall": 1.0, "b2000": 1.0, "each20k": 0.999, "fall05": 1.0, "control_support_ignored": {"fall": 0.7523, "b2000": 0.0001, "each20k": 0.0, "fall05": 0.4954}, "control_shipped": {"fall": 0.9944, "b2000": 0.0, "each20k": 0.0, "fall05": 0.8129}, "control_rev2_median2000": 16.97}
