@@ -49,3 +49,7 @@ here.
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+## Part (g): restricted means in CausalStudy (added 2026-11-25)
+
+Eric chose on 2026-11-25 to add part (g): a restricted mean survival (and restricted mean time lost) estimand on the `CausalStudy` route for time-to-event questions, so a study user gets what the engine already ships (`ContinuousSurvivalResult.rmst`/`rmtl`, `result.rmst(d, tau)` on binned grids). The plan-a review (Q2) states the reasoning: a restricted mean joins the targeting equations, so it belongs on the estimand declaration, not a method field; the registered `continuous-survival-functionals` study already licenses the engine path. When (g) lands, part (a)'s R10 refusal changes to point at the new estimand.

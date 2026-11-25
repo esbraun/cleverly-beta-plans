@@ -16,7 +16,8 @@ declared number except where a step says so.
       export WT=/home/user/wt-t58-run
       export PY=/home/user/cleverly-tmle/.venv/bin/python
       export PYTHONPATH=$WT/src:$WT
-      export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+      export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+          VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1   # the run's guard checks all five
       export S=<a scratch directory outside the repository>
       cd $WT
       $PY -c "import cleverly; print(cleverly.__file__)"    # must print $WT/src/cleverly/__init__.py
