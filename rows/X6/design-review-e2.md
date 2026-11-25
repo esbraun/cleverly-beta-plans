@@ -1,0 +1,358 @@
+# Design review: `continuous-time-longitudinal` (X6 part (e), step E2)
+
+Reviewer: independent study-design review, before the pilot.
+Tree: `/home/user/x6-e2`, branch `claude/x6-part-e2`, head `6fbd2074`.
+Plan: `rows/X6/plan.md` rev 7.1, sections 3.5.2, 3.5.3, 3.5.9, 5 (preface), 5.7, 7.3.
+
+## Verdict: READY WITH FIXES
+
+The declaration is faithful to plan 5.7 in its law, cells, rows, rules, sizes and red-cell
+readings, and the gates are read by code. The truths are correct for the estimand the plan
+names. One blocking defect sits in the pilot's acceptance rules: the shrunk-SE power refusal
+is evaluated at the pilot's noisy point SE ratio and refuses a perfectly calibrated estimator
+about 60% of the time, with no declared remedy, and the same control can void the declared run
+under the conservative SE ratio the plan expects (B1). Fix B1, and the pilot-row additions in
+S3, before the pilot runs. They are code-only changes, and making them after the pilot has been
+read would look post hoc. The other S findings must land before the declared run.
+
+What I ran: the design tests (16 passed in 11.6 s); `tests/unit/test_documentation_prose.py`
+(25 passed); `python -m tests.prose`; `regenerate.pilot_refusals()` on the committed pilot rows
+(four "pilot holds 0 draws" refusals, as expected); and five small Monte Carlo scripts in the
+scratchpad: the capped-regime risks $\psi^{(K)}$, the distribution of $K^*$ at $n = 1{,}000$, the
+9-node panel's estimand, the feasibility percentile on two fresh $10^6$ draws, and the pilot's
+acceptance probabilities. I ran no fit of the engine and no part of the pilot.
+
+## Findings
+
+### Blocking
+
+**B1. The shrunk-SE power refusal fails by chance, and the shrunk control contradicts the
+declared conservative exception.**
+`tests/canonical/continuous_time_longitudinal/regenerate.py:104` (`SHRUNK_POWER = 0.999`) and
+`:172-174`, `tests/studies/continuous_time_longitudinal_pilot.py:493-501`,
+`tests/studies/continuous_time_longitudinal_readings.py:169`, `regenerate.py:63-68` and `:78-79`.
+
+- The pilot check computes `calibration_control_probability` at 0.85 times the pilot's point
+  SE ratio. At $R = 2{,}400$ it passes 0.999 only if the pilot ratio is at most 1.011. A 400-draw
+  SE ratio has a relative SD of $1/\sqrt{798} = 0.035$. So with a true ratio of exactly 1.00,
+  each calibration row refuses with probability 0.37 (0.33 on an 800-draw extension). The pair
+  refuses with probability about 0.6. No remedy is declared: no rung raises the threshold enough
+  (it is 1.022 at 3,200 and 1.034 at 4,800), and a pilot is never redrawn.
+- In the declared run, the shrunk control "passes" only when its 99% SE-ratio interval lies below
+  0.93 (`readings.py:169`). If the row's true ratio is 1.05, the control fails with probability
+  0.37. At 1.07 it fails with 0.85, and at 1.08 with 0.95. `regenerate.py:78-79` declares a shrunk
+  control that stays in the band an instrument failure that voids the run. But plan 5.7 (review
+  S6), and `regenerate.py:63-68`, declare an SE ratio above 1 as the expected direction, and a row
+  red only above 1.07 as conservative. Under that declared scenario, the run is voided by its own
+  control.
+- Fix, before the pilot:
+  1. Evaluate the pilot's shrunk power at the at-target ratio 1.0, as the plan's section 5 preface
+     states it ("detected with probability 1.000"). Alternatively, use the lower 99% bound of the
+     pilot ratio. Keep the point-estimate value in the diagnosis as a report, not a refusal.
+  2. Declare, in `regenerate.py` and `pilot-diagnosis.md`, how the shrunk control reads when its
+     calibration row reads conservative under the S6 exception. Read it relative to the row: it
+     passes when its SE-ratio interval lies wholly below the row's own interval. It is not an
+     instrument failure in that case.
+  3. Keep the factor at 0.85, since plan 5.7 fixes it. A test of the new rule should include a
+     synthetic run at ratio 1.08 (conservative) that does not void.
+
+### Should fix
+
+**S1. The visit cap: the gates compare with the full risk; instrument the gap and declare its
+reading.** `tests/studies/continuous_time_longitudinal_law.py:463-525`,
+`tests/studies/continuous_time_longitudinal.py:308-334` and `:344-378`, `regenerate.py:69-72`.
+This is the main question of the brief. See the section "The visit-cap question" below for the
+numbers. The gate choice (the full risk $\psi_r$) is correct and faithful to plan 3.5.3. But the
+record cannot tell a cap gap from an engine bias, and the diagnosis route does not name the cap.
+Fix, before the run:
+
+- Add `capped_risks(law, regime, K)` to the law module. It should draw on the `truth` stream with
+  labels `("truth_capped", law, regime, K)`, for $K = 2, \dots, 7$. Each $\psi^{(K)}$ is a fixed law
+  quantity: the regime at baseline and at the first $K$ visits, and natural treatment after.
+  Commit those values beside `TRUTH_RISKS`.
+- Add a nonzero witness to the design test. $\psi^{(K)}$ should equal $\psi$ within Monte Carlo
+  error at $K \ge 12$, and should differ from it by more than 0.006 at $K = 2$ for never, cause 1,
+  day 30. That gap is about −0.009.
+- Record each regime's own $K^*_r$ per row (`record.caps[position]`, and the reference's cap for an
+  RD) in place of only `largest_cap`, the maximum over regimes (`continuous_time_longitudinal.py:319`).
+  Attach `capped_truth` $= \psi^{(K^*_r)}$ to each row.
+- Have `targeting-readings.csv` or a new table report the bias against both truths and the
+  distribution of $K^*_r$. The gate stays $\psi_r$.
+- Add a line to the red-cell readings: "a red bias at a day-30 row of never, or at an RD against
+  never, is first read against the capped truth at the fit's $K^*_r$; a row green against it is a
+  cap red, which the share condition of 3.5.9 governs, not an engine defect suspect."
+- Add the cap to the evidence page draft. The truth is the full-regime risk, the fit targets the
+  capped risk, and the measured bias includes the gap.
+
+**S2. `counts()` can choose a `mechanism_correct` count above the primary count, which the
+design cannot run.** `continuous_time_longitudinal_pilot.py:447-457`;
+`tests/unit/test_continuous_longitudinal_design.py:30` and `:63`.
+`mechanism_correct` runs inside `day_cf`'s replicates (`continuous_time_longitudinal.py:504`), so
+it can hold at most `PRIMARY_REPLICATES` fits. `itertools.product(PRIMARY_RUNGS, MECHANISM_RUNGS)`
+includes (2,400, 3,200). That pair is also cheaper than (3,200, 1,600), by 3.3 CPU-h against
+26.8. If the `mechanism_correct` rows need 3,200, which is plausible since X70's `outcome_correct`
+needed 2,800, `counts()` returns a pair that the design test forbids
+(`min(PRIMARY_RUNGS) >= MECHANISM_REPLICATES`) and the run would truncate silently. Fix: filter the
+product to `mechanism <= primary`. In the design test, replace `min(PRIMARY_RUNGS)` with
+`PRIMARY_REPLICATES`, and add a test that `counts()` never returns `mechanism > primary`.
+
+**S3. The pilot rows record no visit-cap readings.** `continuous_time_longitudinal_pilot.py:129-164`.
+The pilot is the only pre-declaration chance to measure $K^*_r$ and the past-cap share at scale.
+The smoke's 0.093 is not recorded in any committed file: `pilot-diagnosis.md` has no cap line.
+Fix, before the pilot (a rerun costs 15.6 CPU-h): add `cap` (per regime, plus the reference's for
+an RD), `past_cap_share`, `followers_at_last`, `variance_rel_sd` and `bounded_share` to each
+primary pilot row. Add a "Visit cap" section to `pilot-diagnosis.md` that states the $K^*$
+distribution and the expected cap gap from S1's $\psi^{(K)}$ table.
+
+**S4. The calibration extension rule fires by chance and then demands a diagnosis.**
+`regenerate.py:151-164`, `continuous_time_longitudinal_pilot.py:474-490`.
+A plug-in pass of at least 0.90 at 2,400 needs a pilot SE ratio inside [0.985, 1.013]. With a
+true ratio of 1.00, a 400-draw pilot lands there with probability 0.31. An 800-draw extension
+lands there with probability 0.43. So even a perfectly calibrated estimator extends a row with
+probability 0.69, and needs a committed diagnosis with probability 0.57 per row (0.82 for at
+least one of the two). Plan 5.7 asks for a diagnosis of a "confirmed departure". Fix: after the
+extension, require a diagnosis only when the extended pilot's 99% SE-ratio interval excludes 1,
+or its coverage interval excludes 0.95. Otherwise, record the row as a chance reading in
+`pilot-diagnosis.md`. The `continuous-survival-bootstrap` pilot diagnosis is the precedent:
+11 of its 12 rows were below 0.90 by chance. State these probabilities in the diagnosis now.
+
+**S5. The 9-node panel's estimand is not $\psi_r$, so "paired on the same estimand" is false and
+the diagnosis trigger is partly spent by design.**
+`continuous_time_longitudinal.py:42-45`, `regenerate.py:44-47`,
+`docs/technical-reference/method-evidence/continuous-time-longitudinal.md:85-86`,
+`continuous_time_longitudinal_readings.py:321`.
+
+- A daily panel reproduces law CT-day exactly. A 3- or 4-day node does not. A visit inside a
+  node changes $L$ and, naturally, $A$, and the panel sees neither until the next node. The
+  panel's g-formula then sets $A$ to the regime at each node start.
+- Under the Markov law, it identifies a "reset" quantity: natural treatment at visits inside a
+  node, and the regime at node boundaries. I simulated it on $4 \times 10^6$ units per regime
+  (Monte Carlo SE about 0.00024). Against $\psi$ the gaps are:
+
+  | row | gap |
+  | --- | --- |
+  | never, cause 1, days 10, 20, 30 | −0.0022, −0.0039, −0.0051 |
+  | always, cause 1, days 10, 20, 30 | +0.0014, +0.0024, +0.0031 |
+  | never, cause 2, day 30 | +0.0020 |
+  | always, cause 2, day 30 | −0.0010 |
+  | RD always − never, cause 1, day 30 | +0.0082 |
+
+- The RD gap is at least 0.16 true-weight IPW SDs, which is likely 0.25 to 0.4 of the continuous
+  engine's SE. It therefore uses up much of the 0.5-SE `diagnose` trigger before X70's own
+  learner bias is added. X70 is fitted here with L2-penalized `LogisticRegression` at C = 1 on
+  unscaled columns (`continuous_time_longitudinal.py:469-473`).
+- Fix:
+  1. Compute $\psi_{\text{panel}}$ by simulation on the `truth` stream, and commit it.
+  2. In `ltmle-pairing.csv`, report X70's bias against it, and the expected difference
+     $\psi_{\text{panel}} - \psi$.
+  3. Apply `diagnose` to the mean difference minus that expected difference.
+  4. Correct the "same estimand" claim in the module docstring, the driver and the evidence page:
+     the target days agree, and the estimands differ by the coarsening.
+  5. Record the planner's acceptance of the deviation in `progress.md`. Plan 5.7 says a projection
+     above 200 CPU-h "holds the run and reports", and here the implementer redesigned instead.
+
+**S6. Secondary fits swallow every exception.** `continuous_time_longitudinal.py:523-524`.
+`except Exception` records any error, including a `TypeError` or `KeyError` from a code defect,
+as a failed fit, and keeps no error class. The shared harness re-raises non-recordable errors
+(`tests/studies/evidence/replication.py:358-359`, `cleverly.validation._failures.recordable`). For
+the reported cells, `outcome_correct`, `both_wrong` and `ltmle_daily`, a systematic bug would
+publish empty tables and the run would pass. Fix: re-raise unless `recordable(error)`, and store
+the error class in a `<cell>_error` column, as the pilot's `refusal` column does.
+
+**S7. Part (e)'s support floors are not declared.** `continuous_time_longitudinal.py:179-211`,
+`continuous_time_longitudinal_readings.py:327-379`; plan 3.5.9 and 7.5.
+Plan 3.5.9 reads `LONGITUDINAL_REL_SD` from "E2's committed floors file: the largest median rung
+at which every gated primary row at or below it passes". The other constants are the event-share
+window, the fewest followers at the last target and the largest past-cap share. The record has no
+floors artifact and no declared computation. `targeting-readings.csv` gives only the maxima and
+minima over all rows, red rows included. The precedent declares its floors before the run
+(`continuous_survival_variance_readings.py:427-470`, `floors.csv`). Fix: add a `floors()` reading
+and a `floors.csv` extra artifact, with the rung rule and the window rules written down, and a
+synthetic test. Every input is already in `longitudinal-rows.csv.gz`, so the gates are untouched.
+
+### Minor
+
+**m1.** `continuous_time_longitudinal_readings.py:313`: the pairing's `se_ratio` divides X70's
+mean SE over non-refused draws by the continuous engine's mean SE over all pairs. Take both over
+the same non-refused draws, and report the refused share beside it.
+
+**m2.** `continuous_time_longitudinal_readings.py:285`: `plug_in_standardized_bias` is always NaN.
+Fill it from `initial`, which is what plan 5.7's "the pilot's bias is stated" needs for
+`outcome_correct`, or drop the column.
+
+**m3.** `pilot-diagnosis.md:16-17` says the percentile is "of the baseline followers". The code
+reads the followers to their exit (`continuous_time_longitudinal_law.py:650`). Match the text to
+the code. Consider also reporting the percentile among the followers at risk at day 30. I measured
+about 27 for never, against 19.3 for the declared metric. This is a report only: the plan's bound
+does not name the population, and the law stays.
+
+**m4.** `tests/unit/test_continuous_longitudinal_design.py:141-160`: the IPW witness mutates only
+the censoring factor, and checks only never. Add a treatment-factor mutation, for example `log_pi`
+set to zero. Add always too, which carries the 0.53 separation.
+
+**m5.** `continuous_time_longitudinal_law.py:85-88`: `HAZARD_L = 3` and `TREATMENT_L = 2` are
+assumed, not tested against the engine. Add a wiring witness in which
+`_longitudinal_nuisance.design` and `treatment_design` on a two-unit frame put $L$ at those
+columns.
+
+**m6.** `regenerate.py:103`: the plug-in control power floor is 0.80, while plan 5.7 claims
+"above 0.999". State the floor's reason, or align it with the plan.
+
+**m7.** Deviation 5 lists the `EXEMPT_STUDIES` and `UNCOMMITTED_MODULES` entries, the
+asymmetric-screen row and the toctree entry. Registration also touches the registry import and
+`descriptions.py` (plan 7.3), and the precedent touched `tests/canonical/interval-audit-screen.csv`,
+`clause-bindings.csv` and `asymmetric-audit-screen.csv`, plus an `asymmetric-refit/<slug>/capture.json`.
+List them in the deferral note. `UNCOMMITTED_MODULES` holds property modules with declared cells.
+This study declares none, so it needs no entry.
+
+**m8.** In the evidence page draft, at about two visits per unit the plan's "about three visits a
+unit" no longer holds, so state the new rate. Also state that W2 (share above 0.05) fires on most
+default fits of this law.
+
+**m9.** For the planner, not the code: the past-cap share (0.093) bounds the cap gap by 0.093,
+while the realised gap is about 0.0016 (S1 section). A support constant of "the largest share
+E2's gated rows saw" is a maximum over about 12,000 regime-fits (7,200 in `day_cf`, 4,800 in `cont_cf`), and it guarantees nothing for a
+user law with another gap-to-share ratio. Consider a quantile, and words that do not present the
+share as the bias.
+
+**m10.** The brief's "72 gated primary rows (60 without rules)" is rev 6's count (plan line 82).
+Rev 7 (review B3) moved `outcome_correct` to reported. The code's 60 gated primary rows, 48 of
+them static (30 + 18 + 12, with 12 rule rows), matches rev 7 and §5.7's sizing text.
+
+## What checks out
+
+- **Law and truths.** `Coefficients` equals plan 5.7's table except for the two adjusted values.
+  The samplers follow the stated orders: CT by competing exponentials; CT-day by death, then visit
+  ($L$, then $A$), then censoring, with no visit or censoring on day 30. The regime simulators
+  remove censoring and set $A$ at baseline and at every visit. The truths are the full-regime risk
+  $\psi_r$ on $10^7$ units, and they match the committed pilot's truth rows exactly.
+- **Gates read by code.** The primary rule gates `day_cf` (30 rows) and `cont_cf` (18 rows)
+  through the shared framework (`publication_policy == "gated"`). The `scientific_failures` hook
+  gates four things:
+  - `mechanism_correct`'s 12 rows by the primary rule, with its failure bound;
+  - the plug-in control, where any one of the four day-30 risks must establish a bias beyond
+    0.2 SD of its own spread;
+  - the two calibration rows (RD always − never, cause 1, day 20, in each cell);
+  - the two shrunk-SE controls.
+
+  `account_failures` charges a lost `day_cf` replicate to the secondary gates. `sparse_calibration`,
+  `outcome_correct`, `both_wrong` and the pairing are reported. The red-cell readings repeat plan
+  5.7 nearly word for word.
+- **Sizing.** `row_pass` multiplies the coverage-floor, SE-band and bias-equivalence
+  probabilities. The family covers the 60 gated rows. The rungs are (2,400, 3,200, 4,800) and
+  (1,600, 2,400, 3,200). `binding_rows` moves rows below 0.925 to reported when no pair carries
+  the family. `at_target_pass(2400)` is 0.9539. The plan's arithmetic is reproduced by the design
+  test, and I recomputed it: 12 rows at 0.925 pass with 0.594 at 2,400 and 0.998 at 4,800, and
+  the bias clause passes with 0.9995 at 0.08 SD. The 800-draw extension is mechanically coherent
+  (`--draws 800 --cells <cell> --resume`, and `seconds()` reads the first 400 draws), but see S4.
+- **Seeds.** `SEED` 2026112571 and `RESAMPLING_SEED` 2026112572 occur nowhere else in `tests/`
+  or `src/`. The design test scans every 7-or-more-digit literal, which covers every other study's
+  `PILOT_SEED`. The study has no `PILOT_SEED`: pilot draws come from `stream_seed(STUDY, "pilot",
+  cell, r)`, so they share no stream with the replicate seeds. Streams are hashed labels under
+  `SeedSequence`, and the design test checks that all of them are distinct, with the pairing
+  reusing `day_cf`'s draws by design. One base seed with named streams stands in for the plan's
+  "one integer per cell", which is equivalent here.
+- **Driver guards.** `declared_run.declared` accepts only `--output`, `--jobs` and `--fresh`. It
+  refuses an `--output` inside the repository or a non-empty one, and it refuses unless the tree
+  is clean, `HEAD` equals its upstream and every thread variable is 1. `refuse_undeclared()` runs
+  `pilot_refusals()` before any declared run. Only `--replicates` smoke runs bypass it, and the
+  harness refuses a smoke run at the declared count.
+- **Artifacts.** `publish_run` copies every `ARTIFACT_NAMES` file, all seven `extra_artifacts`,
+  `manifest.json` and `run.log` into the study directory. The pilot file and `pilot-diagnosis.md`
+  are committed by hand, which is normal for a pilot. The manifest's module list covers the
+  runner's transitive `tests/` imports (runner, law, readings and properties).
+- **Budget.** The smoke projects 92.6 CPU-h at the design counts and 176 at the largest rungs,
+  under the 200 hold. `cont_cf`'s 2.1 GB per worker drives the `--jobs` rule.
+
+## The five reported deviations
+
+1. **X70 pairing: 400 draws on a 9-node panel.** The reason is real. A 30-node fit that did not
+   finish in 3,000 s would project 1,000 fits to more than 830 CPU-h. Four hundred pairs are
+   enough for the 0.5-SE trigger: the mean paired difference has an SE near 0.03 of the
+   continuous engine's SE. The rule rows are not paired, which plan 5.7 does not require. But the
+   9-node panel changes the estimand (S5), and the claim that each static row is paired on the
+   same estimand is wrong. The plan's rule for a projection above 200 CPU-h is to hold and report,
+   so the planner's acceptance should be recorded. Acceptable once S5 is fixed.
+2. **X70 interval refusals.** Correct as built. The `CapabilityError` from `.ci` or `.std_error`
+   is caught per row, the point estimate pairs, and `x70_interval_refused` counts the refusals.
+   The smoke refused four of 18 rows in one of two draws, so the X70 SE ratio and coverage are
+   read on a selected subset. Report the refused share and fix the subset mismatch (m1). Since the
+   pairing gates nothing, this is acceptable.
+3. **Feasibility adjustment.** Plan 5.7 allows a truth-only adjustment of "these values" before
+   the declaration, reading only simulated counts and weights. The implementer did exactly that,
+   and only the visit base rate (0.10 to 0.07) and the visit treatment intercept (−1.0 to −1.5)
+   moved. Every other coefficient equals the plan's table, and the coefficients of $L$ were left
+   to the separation step, as the plan orders. The margin of 0.74 is enough. The percentile is a
+   fixed law quantity: on two fresh $10^6$ draws I read 19.31 and 18.96 against the committed
+   19.26, a spread of about 0.2. The metric chosen (followers to their exit) is the lenient
+   reading (m3), but the plan does not fix the population.
+4. **One replicate count for `day_cf` and `cont_cf`.** Confirmed: `StudyRecord.replicates` is one
+   integer, and `reference_replicates` applies only to a reference. Running both cells at the
+   larger cell's rung changes no row's target and only raises power, so the family rule over a
+   shared count is coherent. The secondary cells on their own streams inside `day_cf`'s
+   replicates are sound, but S2's constraint `mechanism <= primary` follows from this choice and
+   is not enforced.
+5. **Registration deferred.** Coherent. The study is not registered, so no fast-tier test reads
+   it, and the roadmap edit says E1 and E2 land in one change once the artifacts are committed.
+   Complete the list (m7).
+
+## The visit-cap question
+
+**Which truth.** `TRUTH_RISKS` holds the full-regime risk $\psi_r = P^{G_r}(T \le \tau, J = j)$,
+with the regime at baseline and at every visit (`_regime_events_ct`, `_regime_events_day`).
+`result_rows` and every secondary fit compare with `laws.TRUTHS`, so every gate compares with
+$\psi_r$. The engine targets $\psi^{(K^*_r)}$. Gating against $\psi_r$ is right, and it is what plan
+3.5.3 asks for: "the target of inference stays $\psi_r$". The cap's gap is part of the estimator's
+finite-sample bias, which the study exists to measure.
+
+**A capped truth cannot be the gate.** $K^*_r$ is data-dependent, so no single fixed capped truth
+exists. Each $\psi^{(K)}$ is a fixed law quantity, though, so a per-replicate diagnostic truth
+$\psi^{(K^*_r)}$ is well defined. That is what S1 adds, as a reading and not as a gate.
+
+**How big is the gap.**
+
+- *Distribution of $K^*$.* I reimplemented `visit_cap`'s rule (10 random folds, $m = 5$, visits
+  before day 30) on 200 CT-day draws and 100 CT draws at $n = 1{,}000$. The engine stratifies its
+  folds, so these are approximate.
+
+  | cell | regime | $K^* = 3$ | $K^* = 4$ | $K^* = 5$ |
+  | --- | --- | --- | --- | --- |
+  | `day_cf` | never | 4% | 91% | 5% |
+  | `day_cf` | always | 7.5% | 90% | 2.5% |
+  | `day_cf` | rule | 11% | 89% | |
+  | `cont_cf` | never | | 81% | 19% |
+  | `cont_cf` | always | 1% | 95% | 4% |
+
+- *Gap $\psi^{(K)} - \psi$.* I simulated on CT-day, $2 \times 2 \times 10^6$ units per $K$ and
+  regime, with SE about 0.0003.
+
+  | regime | $K$ | gaps |
+  | --- | --- | --- |
+  | never | 3 | cause 1 day 30 −0.0034, cause 2 day 30 +0.0010 |
+  | never | 4 | cause 1 day 30 −0.0016, cause 2 day 30 +0.0008, cause 1 day 20 −0.0005 |
+  | never | 5 | cause 1 day 30 −0.0005 |
+  | always | 4 | cause 1 day 30 +0.0004, cause 2 day 30 −0.0005 |
+  | rule | 4 | below 0.0004 everywhere |
+
+  At day 10, every gap is below 0.0003.
+- *RD rows.* At $K^* = 4$ in both regimes, the RD always − never is off by +0.0019 for cause 1
+  and −0.0013 for cause 2, at day 30.
+- *Against the bias gate.* The true-weight IPW SD at $n = 1{,}000$ is 0.0457 for never, cause 1,
+  day 30, and 0.052 for its RD. That SD bounds the TMLE's SD from above. So at the modal $K^* = 4$
+  the gap is at least 0.035 SD and, at a TMLE SD of about 0.6 of the IPW SD, about 0.06 SD. At
+  $K^* = 3$ it is about 0.07 to 0.13 SD. The mixture is about 0.04 to 0.065 SD on never's cause-1
+  day-30 risk and on the cause-1 day-30 RD, in `day_cf`, `cont_cf` and `mechanism_correct`. It is
+  near zero elsewhere.
+- *Is that material.* The bias clause passes with 0.9995 at a true bias of 0.08 SD, 0.990 at 0.10
+  and 0.91 at 0.12. The cap alone does not sink a row. But it uses most of the comfortable bias
+  budget on those rows, and any targeting bias of the same sign stacks on it. Its effect on
+  coverage is negligible, under 0.002. The pilot's family rule reads the pilot's bias against
+  $\psi_r$, so sizing already accounts for it.
+- *The share.* At 0.093, the bound $P^{G_r}(N^v(\tau) > K^*)$ is about 60 times the realised gap,
+  because past the cap treatment drifts only partly from the regime and has little time to act.
+  The share is a valid bound but a poor estimate of the bias (m9).
+
+**Conclusion.** The design compares with the right truth, and the gap at this law and $n$ is small
+but not negligible on four row types. It is not blocking. Without S1 and S3, though, a red bias on
+never's day-30 rows could not be attributed, and the red-cell route would send it to "the visit
+or covariate term" with no instrument to separate the cap from targeting.

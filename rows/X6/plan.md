@@ -2027,7 +2027,13 @@ the measured values).
 | **total** | | | **about 80; 120 with a 1.5× margin; about 130 at the caps (about 195 with the margin)** |
 
 If E1's smoke or the pilot projects more than 200 CPU-h, the row thread holds the run and reports
-before it starts. The `cont_cf` time may be well above 60 s: node rows times a grid of about 3,500
+before it starts.
+
+**Measured and accepted (row lead, 2026-11-25).** E1's smoke put a 30-node X70 fit above 3,000 s, so
+`ltmle_daily` as written projected over 800 CPU-h. The row lead accepted the redesign E2 declares:
+the first 400 `day_cf` draws on a 9-node X70 panel ending at days 3, 6, 10, 13, 16, 20, 23, 26 and
+30, reported, with that panel's own truth computed by simulation (it is a different estimand from
+$\psi_r$; design review E2, S5). With it the smoke projects about 93 cloud CPU-h, under the hold. The `cont_cf` time may be well above 60 s: node rows times a grid of about 3,500
 times and three exits, plus the continuation over every row, visit-grid time and eight cells, is
 about 5 to 15 times the baseline's cells per step (review N5). Peak memory is estimated at 1.5 GB, so
 `--jobs` is min(cores, ⌊RAM / 2 GB⌋) until E1's smoke replaces the estimate with
