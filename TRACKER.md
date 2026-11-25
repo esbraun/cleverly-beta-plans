@@ -143,6 +143,7 @@ references still resolve.
 | 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 | 96 | X126 Informative visit processes (self-censoring, shadow variable) for longitudinal policies: assessment of arXiv:2610.09234 | reserved for its reading only: `rows/X126/sources.md`; no thread has claimed the row | none yet | claim, then plan |
+| 97 | Fix-20 Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | claimed; plan in `rows/Fix-20/` | cloud thread "Fix correlation screening defaults" | plan |
 
 ## Study queue
 
@@ -156,7 +157,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X127**, **F43**, **Fix-20**, queue **62**, row order **97**. Take the next one and bump
+Next free: **X127**, **F43**, **Fix-21**, queue **62**, row order **98**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -203,3 +204,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-25 06:5x: X107 claimed by cloud thread "Refresh getting started and workflow pages"; plan rev 2 after review; part (a) in implementation review.
 - 2026-11-25 07:1x: X108 claimed by cloud thread "Add shared notebook upkeep and freshness checks"; plan rev 2 after review 1 (implement after fixes, applied).
 - 2026-11-25 17:1x: X109 claimed by cloud thread "Add user guide capability map"; planning.
+- 2026-11-25 18:2x: Fix-20 opened by the coordinator from the X109 docs finding (`screen_by_correlation` keeps every covariate at `min_retain=None`); the thread "Fix correlation screening defaults" also found the screen tests association with treatment, where R `tmle` `prescreenW.g` screens on the outcome; planning.
