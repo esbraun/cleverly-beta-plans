@@ -52,7 +52,7 @@ def n_for(ratio_log, thr_log, sd, n0):
     for n in range(7, 31):
         if stats.t.ppf(0.975, n - 1) * s80 / math.sqrt(n) <= margin:
             return n, s80
-    return 31, s80
+    return "REVISE(>30)", s80
 
 
 mode = sys.argv[1]

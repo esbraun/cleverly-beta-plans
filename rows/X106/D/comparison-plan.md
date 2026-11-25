@@ -22,6 +22,25 @@ Evidence for this revision: [`evidence/2026-11-25-profile/`](evidence/2026-11-25
 (`profile_dose.py`, `census_cells.py`, the JSON records, the cProfile listing). Machine: cloud
 container, 4 cores, 15 GiB, thread variables at 1, Python 3.13, NumPy 2.5.5 on OpenBLAS.
 
+## 0a. Rev 4: acceptance review dispositions (`acceptance-review.md`, ACCEPT WITH FIXES)
+
+Candidate `claude/x106-part-d` at `00716003` (on main `6e5779da`).
+
+| finding | disposition |
+| --- | --- |
+| M1 J1 turned into a completion | redone as planned: both arms with main's preflight lifted (`--bypass-preflight`), pilot 5, n 7, wall ratio 0.747, bound 0.790 <= 1.10, PASS. Worker RSS now sampled with psutil (summed 2,759 vs 1,626 MiB); the bogus children field is fixed (HEAD read before imports). |
+| M2 vacuous D3 sweep | `_preflight_memory` is now called directly: both counts at the budget pass, both one node above refuse, only one above passes (each way), explicit budget at and one byte above, and the held term `K n 8` checked by difference. The sweep stays as a property check of `node_memory`. |
+| M3 sparse guard undercount | `_record_columns` counts the build's record vectors and per-covariate mask (`p + 84` bytes a record beside the CSR arrays); measured build peaks 0.85 to 0.94 of the count. W5 added: peak <= count <= 1.5 peak on three fixtures, a CSR-only mutation that falls below the peak, and a liblinear fit that completes at the count and refuses one byte below. |
+| M4 many-cell regression | fixed rather than documented: `_CellRows` rebuilds mask, weights, clever covariate and omega per stage. 600 cells at n 20k: 417.5 MiB vs main 417.2 (was 828 in the review's setup); 3 x 4: 63 vs 196; 40 x 4: 148 vs 247; digests equal (`evidence/2026-11-25-fixes/`). `_CELL_ARRAYS` comment corrected (measured 3.9, counted 8). M1 rerun on the fix: ratio 21.93, PASS. |
+| M5 missing witnesses | added: per-fold node predictions against the separately predicted observed outcome at rows whose dose is a node (cross-fitted, `n_jobs=2`, in sample, logistic), with position and fold-swap mutations; W9 observer test (bitwise per rule and cell in report order); per-stratum support minimum with a rare stratum hitting the all/mixed/none tile branches, and without strata. |
+| M6 W10 not tight | W10 forces 256 KiB tiles, and a mutation that gathers the whole `(n, K)` matrix during the node pass pushes the measured peak above the count (198 vs 152 MB). |
+| m1 docs | dose-response.md names 4 GiB, `max_memory_bytes=` and the refusal table; the refusal row describes `node_memory`'s three-way max with the margin. |
+| m2, m4, m5 | README notes; `size.py` prints `REVISE(>30)`; records carry `clean`. |
+| m3 | the review's cross-arm band and pair-support match stands; stated in the README. |
+| m6, m7 | superseded by the J2d recalibration inside part D (coordinator relaying Eric's standing rule, 11-25): the binned continuous families are refitted on the candidate (`evidence/2026-11-25-j2d-recal/`), and the over-count text goes with it. |
+| m8 | "today's count" renamed "the untiled count"; one-level assumption now raises. |
+| m9 | `sphinx-build -W --keep-going` passed locally on the fixed branch. |
+
 ## 0. Rev 3: changes after design review 2 and implementation
 
 Implementation: cleverly-tmle `claude/x106-part-d` at `3363cf41` (on the local base `f733ac21`).

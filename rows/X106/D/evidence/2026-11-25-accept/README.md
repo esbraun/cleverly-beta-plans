@@ -34,12 +34,42 @@ alternate, so the ratio absorbs the drift.
 Identity: every pair's digest (psi, SE, influence curve of each estimate, quadrature shift; the
 density on density cells) is the same in both arms on every cell, and dense against sparse on M4.
 
-## J1: deviation
+## J1 (redone after the acceptance review, finding M1)
 
-The baseline refuses J1 (100k fixed 10, `n_jobs=3`) at its preflight on main ("the quadrature nodes
-need about 10.0 GB"), so no paired wall ratio exists. J1 is recorded as a completion: the candidate
-completed all 5 pilot runs (wall 35.7 to 36.7 s, parent RSS 1,006 to 1,015 MiB, children 214 MiB)
-with a digest equal to the `n_jobs=1` digest. No acceptance pairs were run.
+Main refuses J1 (100k fixed 10, `n_jobs=3`) at its preflight ("the quadrature nodes need about
+10.0 GB"; `pilot-J1-refused.jsonl`). The first packet recorded J1 as a completion; the review
+asked for the planned paired claim instead. Both arms now run with `--bypass-preflight`, which
+lifts main's `NODE_MEMORY_BUDGET` in the parent (the candidate passes its own preflight). Pilot 5
+pairs (`pilot-J1.jsonl`), n = 7 by plan 2.2, 7 fresh pairs (`accept-J1.jsonl`) on candidate
+`00716003` (the review fixes):
+
+| cell | claim | threshold | n | mean ratio | 95% bound | verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| J1 | `n_jobs=3` wall (cand / base) | <= 1.10 | 7 | 0.747 | 0.790 | PASS |
+
+Medians: wall 49.6 s vs 36.2 s; parent peak RSS 2,528 vs 1,007 MiB; worker RSS sampled every
+50 ms with psutil (descriptive): summed peak 2,759 vs 1,626 MiB, largest worker 1,299 vs 592 MiB.
+The earlier "children 214 MiB" field was the `git rev-parse` child carrying the parent's RSS (the
+review's finding); `cell.py` now reads HEAD and worktree cleanliness before its imports. Digests
+equal across arms and equal to `n_jobs=1`.
+
+## M1 recheck on the fixed candidate
+
+The review fixes change `_target` (each cell's per-row arrays are rebuilt per stage), so M1 ran
+again, 7 pairs, against main (`recheck-M1.jsonl`): traced post-nuisance peak 1,478 MiB vs 67 MiB,
+ratio 21.93, bound 21.93 (threshold 5): PASS. Digests equal. The other cells' code paths are
+unchanged by the fixes except the sparse density guard's count, which moves no measured cell.
+
+## Notes on the statistics (review m2, m4)
+
+- S1's incremental RSS had no pilot (the field was added for the acceptance pairs), so its n is
+  S1's wall-sized 7; its bound 0.667 sits far inside 1.05.
+- The 0.05 s and 20 MiB floors are plan 2.2's small-data floors; no verdict used them.
+- `size.py` prints `REVISE(>30)` when the formula needs more than 30 pairs.
+- Every record from the J1 rerun on carries `clean: true` (tracked files unmodified). The first
+  packet's records predate the field; both worktrees were clean then (`git status` before the run).
+- The identity digest covers psi, SE, influence curves and the quadrature shift, not the band
+  or pair support; the review's own cross-arm check matched those (`acceptance-review.md`).
 
 ## Completion cells (candidate only, once)
 

@@ -1,6 +1,7 @@
 """One X106 part D acceptance cell in one arm, in a fresh process (plan rev 3 section 6).
 
 Usage: python cell.py <arm worktree> <cell> [--force-dense] [--mem-cap-gib G] [--max-memory-gib G]
+       [--bypass-preflight]
 
 The arm's ``src`` and root go first on ``sys.path``; the run refuses if ``cleverly`` is not
 imported from that worktree.  Prints one JSON record: arm HEAD, ``cleverly.__file__``, the
@@ -29,8 +30,12 @@ parser.add_argument("cell")
 parser.add_argument("--force-dense", action="store_true")
 parser.add_argument("--mem-cap-gib", type=float, default=None)
 parser.add_argument("--max-memory-gib", type=float, default=None)
+parser.add_argument("--bypass-preflight", action="store_true")
 args = parser.parse_args()
 arm = os.path.realpath(args.arm)
+# Read before the imports, so the git child's RSS is a small process's, not the fit's.
+HEAD = subprocess.run(["git", "-C", arm, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+CLEAN = not subprocess.run(["git", "-C", arm, "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
 sys.path[:0] = [os.path.join(arm, "src"), arm]
 if args.mem_cap_gib:
     cap = int(args.mem_cap_gib * 2**30)
@@ -57,7 +62,8 @@ warnings.simplefilter("ignore")
 record = {
     "cell": args.cell,
     "arm": arm,
-    "head": subprocess.run(["git", "-C", arm, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(),
+    "head": HEAD,
+    "clean": CLEAN,
     "cleverly_file": cleverly.__file__,
     "sentinel_max_memory_bytes": "max_memory_bytes" in inspect.signature(DoseResponseTMLE).parameters,
     "threads": {k: os.environ.get(k) for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS")},
@@ -107,6 +113,43 @@ def learner_of(name: str):
         return hazard_learner(4)
     raise ValueError(name)
 
+
+if args.bypass_preflight:
+    # J1's baseline: main refuses n_jobs=3 at 100k at its preflight; the run lifts its budget.
+    dr.NODE_MEMORY_BUDGET = 2**62
+    record["bypass_preflight"] = True
+
+
+class _Workers:
+    """Samples the summed and the largest RSS of this process's descendants every 50 ms."""
+
+    def __init__(self) -> None:
+        import threading
+
+        import psutil
+
+        self.total = self.largest = 0
+        self._stop = threading.Event()
+        me = psutil.Process()
+
+        def run() -> None:
+            while not self._stop.wait(0.05):
+                try:
+                    rss = [c.memory_info().rss for c in me.children(recursive=True)]
+                except Exception:  # noqa: BLE001  a child can exit between listing and reading
+                    continue
+                self.total = max(self.total, sum(rss))
+                self.largest = max(self.largest, max(rss, default=0))
+
+        self._thread = threading.Thread(target=run, daemon=True)
+        self._thread.start()
+
+    def stop(self) -> None:
+        self._stop.set()
+        self._thread.join()
+
+
+workers = _Workers() if jobs > 1 else None
 
 if args.force_dense:
     if not hasattr(dens, "_sparse_route"):
@@ -180,5 +223,9 @@ if tracemalloc.is_tracing():
 record["section_peak_bytes"] = traced.get("peak")
 record["peak_rss_mib"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 record["children_peak_rss_mib"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024
+if workers is not None:
+    workers.stop()
+    record["workers_sum_peak_rss_mib"] = workers.total / 2**20
+    record["worker_max_peak_rss_mib"] = workers.largest / 2**20
 record["digest"] = digest.hexdigest()
 print(json.dumps(record), flush=True)

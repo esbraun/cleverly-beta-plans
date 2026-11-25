@@ -6,4 +6,4 @@ M4    peak_rss_mib        lower    n 7 mean ratio 2.4359 bound 2.4351 thr 2.0 PA
 M5    section_peak_bytes  notworse n 7 mean ratio 1.0000 bound 1.0000 thr 1.02 PASS
 S1    wall_s              notworse n 7 mean ratio 0.8821 bound 0.9241 thr 1.1 PASS
 S1    incremental_rss     notworse n 7 mean ratio 0.6665 bound 0.6666 thr 1.05 PASS
-J1 wall_s no file
+J1    wall_s              notworse n 7 mean ratio 0.7471 bound 0.7902 thr 1.1 PASS

@@ -1,10 +1,11 @@
-baseline 0 DataError: the quadrature nodes need about 10.0 GB (480 nodes at 100000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins 0.03 237 None
-candidate 0 ok 36.23 1006 None
-candidate 1 ok 36.74 1007 None
-baseline 1 DataError: the quadrature nodes need about 10.0 GB (480 nodes at 100000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins 0.03 237 None
-baseline 2 DataError: the quadrature nodes need about 10.0 GB (480 nodes at 100000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins 0.03 237 None
-candidate 2 ok 36.73 1015 None
-candidate 3 ok 35.73 1008 None
-baseline 3 DataError: the quadrature nodes need about 10.0 GB (480 nodes at 100000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins 0.04 237 None
-baseline 4 DataError: the quadrature nodes need about 10.0 GB (480 nodes at 100000 rows); declare fewer pairs or fewer nodes_per_piece, or fewer density bins 0.03 237 None
-candidate 4 ok 35.76 1008 None
+baseline 0 ok 51.52 2537 None
+candidate 0 ok 35.12 1007 None
+candidate 1 ok 35.79 1007 None
+baseline 1 ok 50.22 2529 None
+baseline 2 ok 45.91 2524 None
+candidate 2 ok 35.93 1007 None
+candidate 3 ok 33.58 1007 None
+baseline 3 ok 44.78 2529 None
+baseline 4 ok 48.04 2528 None
+candidate 4 ok 35.81 1007 None
+J1 n=7
