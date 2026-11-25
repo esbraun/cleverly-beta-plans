@@ -1,7 +1,8 @@
 # X6 plan: continuous-time survival and competing risks, parts (a) to (f)
 
-Rev 5, 2026-11-14 (revs 1 to 3 on 2026-11-13, rev 4 the same day). Planner: cloud thread "Add continuous-time survival and
-competing risks" (jceyf4). Code cited at cleverly-tmle `d25c4631` (main after X91 part G, #636). The
+Rev 6, 2026-11-25 (revs 1 to 3 on 2026-11-13, rev 4 the same day, rev 5 on 2026-11-14). Planner: cloud thread "Add continuous-time survival and
+competing risks" (jceyf4). Code cited at cleverly-tmle `d25c4631` (main after X91 part G, #636), except rev 6's part (e)
+sections (3.5, 4.5, 5.7, 7.5), which cite `a5d13ce6` (main after X70 (b2), #694, and PR D). The
 roadmap row is `docs/roadmap.md:799-819`. This plan stands alone: a reviewer or implementer needs no
 other file, but every claim names the file it rests on.
 
@@ -18,9 +19,26 @@ cloud container; the first-hand reading of R0 to R5 is `rows/X6/sources.md` (sec
 | (b) one cause, three causes | studies only, plus the support rule's `causes == 2` condition lifted | new `continuous-survival-causes` | cloud (at most 50 CPU-h) | B, third |
 | (d) bootstrap | `n_bootstrap=` full-refit bootstrap (percentile and BCa), copies of a unit in every fold; in sample gated, cross-fitted reported and experimental | new `continuous-survival-bootstrap` | local, about 2,300 to 3,500 CPU-h; scheduling is Eric's call (8.4) | D, fourth |
 | (f) `concrete` comparator | three paired cells against `concrete` 1.0.5 pinned by the CRAN archive tarball's checksum | comparator phase of `continuous-time-survival` | local R, never blocks | F, fifth |
-| (e) time-varying treatment and covariates | the continuous-time TMLE of Rytgaard, Gerds and van der Laan (2022), with competing causes as a natural extension (R1 read) | new `continuous-time-longitudinal` | local (about 150 CPU-h) | E, after X70 (b2) merges |
+| (e) time-varying treatment and covariates | the continuous-time TMLE of Rytgaard, Gerds and van der Laan (2022), with competing causes as a natural extension (R1 read): static regimes and, if 8.10, deterministic rules; visit-indexed nodes targeted backward (3.5) | new `continuous-time-longitudinal` | local (about 80 CPU-h, 120 with margin, 5.7) | E1 (engine, experimental) then E2 (study), 7.5; X70 (b2) merged (#694) |
 
 Linear-remainder verdict: **not exposed** in any part (2.7).
+
+## Rev 6 changes
+
+X70 (b2) merged (cleverly-tmle #694), so rev 6 writes part (e)'s detailed plan, as rev 5's 3.5
+promised. Code is cited at cleverly-tmle `a5d13ce6` (main on 2026-11-23) in the rewritten sections.
+Nothing outside part (e) changes, except the cross-references listed.
+
+| change | where |
+| --- | --- |
+| the code plan: counting-process long format and its relation to `ContinuousSurvivalData`; static regimes and (if 8.10) deterministic rules; the refusal table; the nuisances (cause, visit and censoring intensities with delayed entry, treatment at every visit, the binned continuation $Z_{t,L(t)}$; the law of $L$ never modelled); the order within a time, with X70 (b2)'s order verified at file:line and the shift map; the clever covariates and the EIF as one multinomial cell per time; the backward walk and its stopping rule against §7.3; the IC variance; the block walk; support labels; modules; the coverage table | 3.5 |
+| three design choices with reasons: visit-indexed nuisances (supplement display (17)), the binned continuation (X70 2.5.3), one backward pass (node-specific fluctuations make §7.3's iteration unnecessary) | 3.5 preface |
+| the switched variance does not carry over: the covariate term's predictable variation needs the law of $L(s)$, which the method avoids; estimates report the IC variance and take (a1)'s `variance_rel_sd` floor | 3.5.7 |
+| tests T-e1 to T-e20: point law PL with a random visit, X70 agreement on law (M), the reduction to the baseline engine, a mutation or a control for every term that vanishes somewhere | 4.5 |
+| the study: laws CT and CT-day, cells, 72 gated primary rows (60 without rules) and two calibration rows at $R = 2{,}400$, double-robustness cells, an X70 paired reading, no R comparator, about 80 CPU-h (120 with margin), local, red-cell readings declared | 5.7 |
+| PR E splits into E1 (engine, experimental) and E2 (study) | 7.5 |
+| owner questions 8.10 (rules), 8.11 (merge E1 first), 8.12 (where E2 runs) | 8 |
+| cross-references: Summary row (e); 1.1 (e); C7 in 1.2 points at 3.5.2; 2.5's "not verified here" now cites 3.5.4; 7.1 row E; 7.2 X70 | those places |
 
 ## Rev 5 changes
 
@@ -248,8 +266,8 @@ and reruns everything: folds, selectors, the walk.
 
 **(e) Time-varying treatment and covariates.** A new engine `ContinuousLongitudinalTMLE` in
 `cleverly.survival` for the risk of each cause by $\tau$ under static treatment regimes at every
-treatment monitoring time, with time-varying covariates, right censoring and competing causes, by
-the targeting of Rytgaard, Gerds and van der Laan (2022) (2.5). Starts after X70 (b2) merges; R1 is read (`sources.md` §2).
+treatment monitoring time (and deterministic rules if Eric answers 8.10 yes), with time-varying covariates, right censoring and competing causes, by
+the targeting of Rytgaard, Gerds and van der Laan (2022) (2.5). Rev 6's code plan is 3.5; X70 (b2) has merged (#694); R1 is read (`sources.md` §2).
 
 **(f) A comparator.** Three paired cells against `concrete` 1.0.5 pinned by its CRAN archive tarball (5.6), in a later PR,
 run locally.
@@ -265,7 +283,7 @@ All are `CapabilityError` with `RefusalReason` as shown, raised before any learn
 | C3 | `ratio()` of two estimates that are not the two arms' risks at one cause and time | `API_REDIRECTION` | "ratio() compares the two arms' risks at one cause and one time; for any other smooth function of reported estimates use contrast()." |
 | C4 | a $\tau$ past an arm's follow-up | `IMPLEMENTATION_GAP` | the existing follow-up text (`engine.py:503-508`), with "restricted horizon" for "target time" |
 | C6 | a bootstrap where more than 1% of replicates raise `DataError` | interval withheld, status `"bootstrap_unstable"`, `ConvergenceWarning` | "{k} of {B} bootstrap refits failed ({reasons}); the percentile interval would condition on the replicates that fit, so it is withheld. The Wald interval stands." |
-| C7 | (e): a dynamic or stochastic regime, a continuous treatment, an intervention on the monitoring intensity | `IMPLEMENTATION_GAP` | "the continuous-time longitudinal TMLE estimates static regimes at every treatment time; Rytgaard, Gerds and van der Laan (2022) treat dynamic regimes, but no study here measures one." Roadmap: none (8.6) |
+| C7 | (e): superseded in rev 6 by 3.5.2's refusal table, which refuses a stochastic policy, a modified treatment policy, an odds tilt, a continuous treatment and an intervention on the visit intensity, and lets deterministic rules fit if Eric answers 8.10 yes | `IMPLEMENTATION_GAP` | 3.5.2. Roadmap: none (8.6) |
 | C8 | withdrawn in rev 2: R1 found no open step for competing causes (2.5) | | |
 
 Unchanged: every refusal in the technical reference's table (`continuous-time-survival.md`,
@@ -723,8 +741,8 @@ history longer than the longest the study measures.
 of `LTMLE(survival_model="hazard")`. Part (e) is its continuous-time form. On a law whose
 monitoring, covariate and event times all fall on an integer grid, the two EIFs coincide
 **[derivation]** provided both order the jumps within one grid time the same way. Part (e) uses the
-paper's order above; E reads X70 (b2)'s within-node order from its merged code (not verified here),
-and T-e3 states the order and checks agreement on a law where the orders coincide. (e) reuses
+paper's order above; X70 (b2)'s within-node order, read from its merged code at `a5d13ce6`, is the
+same under a shift map (3.5.4), and T-e3 states the order and checks agreement on such a law. (e) reuses
 X70 (b2)'s exact laws, mutation controls and derivation notes, so it starts after (b2) merges.
 
 **Supplement S3.2.** Read (R1 (iii)): it matches arXiv v1 App C.2 nearly word for word, so the
@@ -893,12 +911,339 @@ The files:
   `continuous_survival_support` per mode (in sample, cross-fitted).
 - `data.py:186-206`: `_READ` gains the bootstrap settings.
 
-### 3.5 PR E, part (e)
+### 3.5 PR E, part (e) (rev 6; code cited at cleverly-tmle `a5d13ce6`)
 
-New module `src/cleverly/survival/longitudinal.py` (`ContinuousLongitudinalTMLE`) and
-`_longitudinal_targeting.py`; a long-format data class beside `ContinuousSurvivalData` with one row
-per monitoring event. The detailed code plan is written after X70 (b2) merges, as a later revision of this
-section.
+Part (e) is X70 (b2)'s node design (`LTMLE(survival_model="hazard")` with covariates after baseline
+and a treatment at several nodes, cleverly-tmle #694) carried to continuous time, with the baseline
+engine's walk doing the targeting inside each node. A node is a visit (a monitoring event), not a
+grid time. Between two visits of a unit its history is fixed, and the death, visit and censoring
+intensities run on the pooled grid of observed times, as in the baseline engine. Every number below
+that depends on the pilot is an estimate until E2's pilot measures it.
+
+**Three design choices, with the reason for each.**
+
+| choice | taken | reason | rejected |
+| --- | --- | --- | --- |
+| what indexes the nuisances | the visit count $k$: segment $k$ runs from visit $k$ to the next exit, with the history $\bar O_k$ fixed | Rytgaard et al. index every nuisance by the number of event times so far, $f^x = \sum_k 1\{K(t) = k\} f^x_k(t, \bar O_k)$ (supplement display (17), Assumption S1, p. S21; `sources.md` §2(ii) **[relayed]**). It also makes X70 (b2)'s node $k$ the continuous engine's visit $k - 1$ on an integer grid (3.5.4), which T-e3 checks | one regression of $Z_{t,L(t)}$ pooled over all $t$ with no visit index (the paper's initial fits are regressions pooled over $t$, arXiv v1 App. C.4 **[relayed]**): its fit couples every time, which forces the iteration of §7.3 and loses the X70 bridge |
+| how the continuation $Z_{t,L(t)}$ is held | one binned sub-distribution of the event time after the visit, over the bins $(u, \tau_{b_0}], (\tau_{b_0}, \tau_{b_0+1}], \ldots$ cut at the target times, by cause, fitted by the soft-label hazard loss | X70 2.5.3: one scalar regression per horizon and cause gives each horizon its own nuisance, so a risk curve can decrease and the causes can sum above one. The binned curve keeps each regime's plug-in non-decreasing in $\tau$ and the causes' sum at most one, by construction **[derivation]** | X70's option C (a scalar $Z$ per target), which is the paper's form read literally for one $\tau$ |
+| how often each node is targeted | once, backward from the last visit index to the baseline segment, each node's walk after every later node is final (X70 (b2), `backward_pass`, `hazard_backward.py:971-1082`) | node $k$'s score terms read node $k$'s intensities and continuation, the clever weight and the targeted value $Z_{k+1}$ at the observed next visit; later nodes never read node $k$. So one backward pass solves every term, with node-specific fluctuation parameters **[derivation]**. Rytgaard et al. iterate updates until $|P_n D^*| \le s_n$ (§7.3, p. 2484 **[relayed]**). With regressions pooled over all times an update moves every time's fit, which the visit index and the per-node fluctuation avoid **[derivation]** | the iterated alternation of §7.3 over all nodes at once |
+
+#### 3.5.1 Data layout
+
+`ContinuousLongitudinalData.from_frame(data, *, id, start, stop, event, treatment, baseline,
+time_varying, causes=None)` reads the counting-process long format (`survival::tmerge`'s
+layout): one row per interval between monitoring events. A row starts at a visit, where the
+`time_varying` covariates $L(s)$ are measured and then the `treatment` $A(s)$ is decided; both are
+constant on (start, stop]. A unit's first row starts at 0 (the baseline visit, holding $L(0)$ and
+$A(0)$). Its rows are contiguous, and only its last row carries an event code (0 for censored at
+the last stop). The container holds unit arrays (`time`, `event`, `baseline`, `n`) and visit arrays
+(`unit`, `visit_time`, `visit_index` $k$, `covariates`, `treatment`, `previous_treatment`), with the
+backend kept as `ContinuousSurvivalData` keeps it.
+
+**Relation to `ContinuousSurvivalData`** (`survival/data.py:31-140`). The unit arrays are its
+`time`, `event` and `baseline` columns. A frame with one row per unit is a `ContinuousSurvivalData`
+with $A(0)$ as `treatment` and $L(0)$ added to `baseline`; `baseline_view()` returns that object,
+and T-e5 fits both engines on it. Rows after the last target time are dropped at preparation,
+since no target reads them.
+
+**One visit process.** Rytgaard et al. keep two monitoring processes, $N^a$ (treatment visits) and
+$N^\ell$ (covariate visits), and exclude their simultaneous jumps (S1.6, p. S12; `sources.md`
+§2(i) **[relayed]**). The engine holds one marked visit process $N^v$: each jump records $L(s)$, then
+$A(s)$. The generic lemmas apply to any list of counting processes (Lemmas S4 and S7), so the
+gradient keeps its form with $N^v$ in place of the pair and no simultaneous jumps arise
+**[derivation]**. A visit that measures covariates only, or decides treatment only, is a visit with
+the other value carried forward; a column naming the visit's kind may sit among `time_varying`, and
+then enters the treatment model's design.
+
+**Data errors** (`DataError`, raised before any learner): rows of one unit that overlap or leave a
+gap; a zero-length row anywhere but last; an event code on a non-final row; a non-finite value; a
+treatment level outside the declared levels; a unit whose first row does not start at 0. A last row
+of zero length is read by the order of 3.5.4. With an event code (a visit and a death at one time)
+it is read death first: the visit is dropped, and a `UserWarning` names the count, which the record
+keeps. With code 0 (a visit, then censoring at one time) the visit is kept.
+
+#### 3.5.2 Estimands, and what is refused
+
+A regime $r$ fixes $A$ at baseline and at every visit: a static level $a^*$, or a deterministic rule
+$A(s) = d_r(s, k, W, L(s), A(s^-))$ evaluated at each observed visit (rules only if Eric answers 8.10
+yes; the callable receives a frame of those columns and returns levels). Censoring is removed. For
+each regime, cause $j$ and target time $\tau$,
+
+$$
+\psi_{r,j,\tau} = P^{G_r}(T \le \tau,\ \text{cause } j),
+$$
+
+the risk had every unit followed $r$ at every visit (Rytgaard et al. display (8), §2.4, with
+$Y = N^{d_j}(\tau)$; §2.2 allows dynamic regimes **[relayed]**). The fit reports each regime's risk of
+each cause at each target time, and the risk difference of each regime against the reference
+regime. `ratio()` gives the log risk ratio by the delta method, labelled as the baseline engine
+labels it (`RATIO_REASON`, `result.py:175`).
+
+Identification: positivity $P_{Q,G_r} \ll P_{Q,G_0}$ and
+no unmeasured confounding at each treatment time (Assumptions 1 and 2 **[relayed]**), and censoring
+independent of the outcome process given the observed history. The visit process is not intervened
+on: its intensity is left as observed.
+
+| id | request | reason | text |
+| --- | --- | --- | --- |
+| C7 (rev 6, replaces 1.2's) | a known stochastic policy, a modified treatment policy, an odds tilt, a continuous treatment, or an intervention on the visit intensity | `IMPLEMENTATION_GAP`, roadmap none (8.6) | "ContinuousLongitudinalTMLE estimates static regimes and deterministic rules at every visit; {kind} is not built. Rytgaard, Gerds and van der Laan (2022) define the target for deterministic regimes and list stochastic interventions as future work." (Without rules, by 8.10: "static regimes at every visit".) |
+| C9 | `rmtl()`, `rmst()` or a restricted horizon on the result | `API_REDIRECTION` | "A continuous-time longitudinal fit targets the risks at its target times only; a restricted mean is not one of its targets." |
+| C10 | a rule that returns a level outside the treatment's levels, or a missing value, at some visit | `DataError` | "rule {label!r} returned {value!r} at {count} visits; it must return one of the treatment levels {levels}." |
+| C11 | a target time past the follow-up of the units following some regime at baseline | `DataError` | the baseline engine's follow-up text (`engine.py:1372-1381`), with "the units following regime {label!r}" for "arm" |
+| C12 | no event of a cause at or before the first target time among the units following some regime at baseline | `DataError` | the baseline engine's text (`engine.py:1361-1371`), likewise |
+| C13 | a user learner (any nuisance) with `cross_fit=False` | `MethodConfigurationError` | "an in-sample fit takes the default finite libraries; Lemma S8 of Rytgaard et al. (2022) needs nuisances of bounded variation, which a user learner fitted in sample does not guarantee. Use cross_fit=True." (The baseline engine already needs `cross_fit=True` for a user treatment learner, `engine.py` class docstring.) |
+
+The engine takes no `variance=`, `n_bootstrap=` or `restricted_horizons=` argument (3.5.7 says why
+for the variance). The `CausalStudy` route is not extended: `TimeToEvent(grid="continuous")` keeps
+reading one row per unit.
+
+#### 3.5.3 Nuisances
+
+Every intensity is a calendar-time model on the segment rows $(s_k, \text{stop}]$, with delayed entry
+at $s_k$ and the design $x_k = (W, L(s_k), A(s_k), A(s_{k-1}), k, s_k)$, which is constant on the
+segment (the Andersen-Gill form). Each is pooled over $k$ and fluctuated per node. Each segment's
+hazards are evaluated with $A(s_k)$ set to the regime's value at the observed history: the slot rule
+of X70 (b2) (`_multinode_slots`, `hazard_backward.py:477-509`; `_current_level_designs`,
+`hazard.py:1577-1592`).
+
+| factor | part | fitted on | default learner | fluctuated |
+| --- | --- | --- | --- | --- |
+| cause hazards $\lambda^{d_l}(t \mid \mathcal F_{t^-})$ | $Q$ | segment rows, event: death of cause $l$ at stop | the three Cox models of `default_library` (`cox.py:679`), selected by cross-validated partial likelihood (`select_hazard`, `cox.py:603`), with delayed entry | yes, as an exit of the segment |
+| visit intensity $\lambda^v(t \mid \mathcal F_{t^-})$ | $Q$ | segment rows, event: the next visit at stop; a death at a visit time is moved below it (3.5.4) | the same | yes, as an exit |
+| censoring $\lambda^c(t \mid \mathcal F_{t^-})$ | $G$ | segment rows, event: censoring; deaths moved below ties as `engine.py:1473-1475` does | the same | no; it enters the clever weight |
+| treatment $\pi(a \mid \mathcal F_s, L(s))$ at baseline and every visit | $G$ | visit rows, design $x_k$ with $L(s)$ | main-terms and L1 logistic, selected by cross-validated log loss (`_fit_propensity`, `_logistic_candidates`, `engine.py:341-405`) | no |
+| continuation $\nu_k(b, l \mid u, \bar O_k)$, the binned law of the event time after a visit at $u$ ($Z_{t,L(t)}$ of the paper) | $Q$ | the visits $k + 1$ of units following $r$ through visit $k$; soft outcome: node $k + 1$'s targeted binned sub-distribution at $u$ | the weighted-fraction construction of `fit_continuation` (`hazard_backward.py:777-872`) with a main-terms and an L1 logistic member on the soft labels, selected by cross-validated log loss | yes, by a tilt of its bin hazards |
+| the law of $L(s)$ | | never modelled (Rytgaard et al. §5, p. 2481, and Discussion, p. 2489 **[relayed]**) | | |
+
+`CoxHazard.fit`, `StratifiedNelsonAalen.fit`, `partial_log_likelihood` and `select_hazard` gain
+`entry=` (risk set $\{i : \text{entry}_i < t \le \text{stop}_i\}$), built on `_risk_sets`
+(`cox.py:98-117`); `entry=None` keeps every shipped fit bit for bit (T-e13). Delayed entry stays out
+of the baseline engine's public scope (1.3). Cross-fitting follows X70 (b2): each outer fold runs an
+untargeted backward pass on its training rows, the held-out predictions are stitched, and one pooled
+pass walks every node with the stitched fits as offsets (`hazard_backward.py:73-77`; `fold_hazards`,
+`:1197`; `_stitched_continuations`, `:1564`). The clever weight of row $(i, k)$ at $u$ is
+
+$$
+h^{G_r}_k(u) = \prod_{m \le k} \frac{1\{A_i(s_m) = d_r(\cdot)\}}{\pi(A_i(s_m) \mid \mathcal F_{s_m})}
+\cdot \frac{1}{S_c(u^- \mid \text{observed history})},
+$$
+
+with the cumulative denominator floored at `g_bounds` (`"auto"` = $5/(\sqrt n \log n)$, `_floor`,
+`engine.py:925-929`). The floored weight enters the score and the influence curve as in the baseline
+engine, and the record keeps the share of weighted cells where the floor binds.
+
+#### 3.5.4 Order within one time
+
+**The paper's order** (supplement S3.2, displays (23)-(27); `sources.md` §2(iii) **[relayed]**).
+The recursion runs over the pooled unique times. Within one time $t$ the forward order is $N^d(t)$,
+$N^a(t)$, $N^\ell(t)$, the value $L(t)$; the intervention nodes $A(t)$ and $N^c(t)$ are integrated
+out at the start of the next interval.
+
+The relayed text lists $N^c$ before $A$ in that backward
+integration, so the engine reads $A(t)$ before $N^c(t)$ forward **[derivation]**. The order of the two
+intervention nodes does not move the estimand of a regime that removes censoring; it sets only which
+history the censoring model reads. With one visit process: death, then the visit ($L(t)$, then $A(t)$), then
+censoring. Simultaneous jumps are excluded, not ordered, so the engine adopts this order as its tie
+rule (rev 2, 2.5).
+
+**X70 (b2)'s order at a node, verified at `a5d13ce6`.** The survival panel's order is
+$W, L_1, A_1, C_1, Y_1, L_2, A_2, C_2, Y_2, \ldots$ (`longitudinal/data.py:23`). Node $k$'s hazard
+reads $[W, L_1, \ldots, L_k, A_1, \ldots, A_k]$ (`history_design(time, include_current=True)`,
+`longitudinal/data.py:3469-3483`, called at `hazard.py:1400` and, for the slots, `:1590`), so $L_k$ and
+$A_k$ precede $Y_k$. Its risk set is the rows uncensored through $k$ and event-free before $k$
+(`event_indicators`, `hazard.py:1293-1294`), so $C_k$ precedes $Y_k$. The continuation conditions on
+$(H_k, A_k = a, C_k = 1, Y_k = 0)$ (`hazard_backward.py:21`), so $Y_k$ precedes $L_{k+1}$. The order
+is $\ldots, Y_{k-1}, L_k, A_k, C_k, Y_k, L_{k+1}, \ldots$
+
+**The shift map.** Put X70's $(L_k, A_k)$ at visit time $k - 1$, $C_k = 0$ at time $k - 1/2$, and
+$Y_k$ at time $k$. At each integer time the continuous order (death, visit, censoring) is then X70's
+sequence, so on such a law the two EIFs coincide term by term **[derivation]**. The visit term
+vanishes there, because every unit at risk visits at every integer time ($d\Lambda^v = 1$). T-e3
+checks the agreement and T-e1 checks the visit term on a law with random visits.
+
+**How the engine applies the order.**
+
+- Exits at $u$ form one multinomial cell: $dE_{d_l}(u) = d\Lambda^{d_l}(u)$ and
+  $dE_v(u) = (1 - \sum_l d\Lambda^{d_l}(u))\, d\Lambda^v(u)$, the visit hazard among those who did not
+  die at $u$. Segment survival is $S_k(u) = \prod (1 - \sum_e dE_e)$.
+- The visit-intensity fit moves each death time below the visit times it ties with, and the
+  censoring fit moves each death time below the censoring times it ties with, by half the smallest
+  gap between distinct times (the shift of `engine.py:1473-1475`).
+- A censoring that ties with the unit's own visit (a final zero-length row with code 0) moves above
+  the visit by half that gap, so the censoring model reads the post-visit history. No event time lies
+  in between, so no hazard changes.
+- Death jumps are bounded by `bound_jumps` (`_chunked.py:1007-1050`, `JUMP_BOUND` at `:67`), with its
+  warning and experimental label. Visit jumps are clipped to $[0, 1]$: a jump of one is a certain
+  visit, as on a schedule, and the multinomial tilt keeps it at one.
+
+#### 3.5.5 The clever covariates and the EIF
+
+Fix a regime, a node $k$ and a row (a unit that reached visit $k$ following the regime through visit
+$k - 1$). On the grid $u_m \in (s_k, \tau_K]$, target $p = (j, \tau)$ gives each exit a value:
+
+$$
+v^p_{d_l}(u) = 1\{l = j\}\, 1\{u \le \tau\}, \qquad v^p_v(u) = 1\{u \le \tau\}\, \bar Z^p_{k+1}(u),
+\qquad \bar Z^p_{k+1}(u) = F^{\nu}_j(\tau \mid u, \bar O_k),
+$$
+
+where $F^\nu_j(\tau \mid u, \bar O_k)$ is the cause-$j$ incidence by $\tau$ of the binned curve
+$\nu_k(\cdot \mid u, \bar O_k)$ started at $u$. The value after time $t$, with no exit yet, is
+
+$$
+Z^p_k(t) = \sum_{t < u \le \tau} \frac{S_k(u^-)}{S_k(t)} \sum_e v^p_e(u)\, dE_e(u),
+$$
+
+computed without cancellation by `conditional_risk`'s swap (`_targeting.py:201-221`) with the sum
+over exits inside. The clever covariate of exit $e$ is $c^p_e(u) = v^p_e(u) - Z^p_k(u)$, and
+
+$$
+D^p = Z^p_0(0) - \psi^p + \sum_k \Bigl[\sum_e \int_{\text{seg } k} h_k(u)\, c^p_e(u)\, \{dN_e(u) - Y_k(u)\, dE_e(u)\}
++ 1\{\text{visit } k + 1 \text{ seen}\}\, h_k(s_{k+1}^-)\, \{Z^p_{k+1}(s_{k+1}) - \bar Z^p_{k+1}(s_{k+1})\}\Bigr],
+$$
+
+with $Y_k$ the at-risk indicator of segment $k$ and $dN_v$ the next visit. **[derivation]** This is
+display (19) of Rytgaard et al. (**[relayed]**) with $N^v$ for the monitoring pair, the death terms
+split by cause as in 2.5, and the death and visit terms written as one multinomial cell. Lemma S7's
+projection onto a cell's tangent space, $\sum_e (E[Y \mid e] - E[Y \mid \text{none}])(dN_e - dE_e)$,
+is the same in either coordinate system. The "none" value is $Z_k(u)$, the value given survival
+through $u$, which is 2.5's conditioning on $S(t)$ (review 2, m2).
+
+**Three reductions, each a test.** With no visits after baseline, $c^p_{d_l} = 1\{l = j\} -
+(F_j(\tau) - F_j(u))/S(u)$, item 10's $c_l$ (T-e5). On the integer grid with certain visits, $c_{d_l} =
+1\{l = j\} - M_k$ and the visit term vanishes, so $D^p$ is X70's regrouped EIF
+(`hazard_backward.py:27-38`) (T-e3). With one bin and one cause, the continuation's tilt below is the
+logistic submodel of Rytgaard et al. §5.1 (a check beside T-e1).
+
+**A guard.** Where $S_k(u) = 0$ (a certain visit, as on the integer grid), the "none" outcome has
+probability zero and any finite value of $Z_k(u)$ gives the same projection **[derivation]**. The
+engine sets $Z_k(u) = 0$ there instead of dividing by zero; T-e3 exercises it.
+
+#### 3.5.6 Targeting
+
+Each regime runs its own backward pass (X70 runs one per regimen, `target_time_varying`,
+`hazard_backward.py:1322`). Node $k$'s walk is the baseline engine's universal walk (`run_walk`,
+`_chunked.py:622`) over that regime's $J \times K$ targets, with the covariance norm held at the
+initial fit (`_metric`, `_targeting.py:447-458`). Its submodel tilts two families with one step:
+
+- **exits:** `tilt_jumps` (`_targeting.py:415-444`) over the $J + 1$ exits of every row and grid
+  time, with direction $\sum_p \omega_p\, h_k(u)\, c^p_e(u)$ ($\omega$ the walk's direction over
+  targets), the generalization of `_direction`
+  (`_targeting.py:380-412`, `own[l] - shared`) to row-varying exit values;
+- **continuation:** the bin hazards of $\nu_k$ at every row and every visit-grid time $u$ of its
+  segment, tilted multinomially with covariate $h_k(u)$ times the bins' clever covariate (X70's
+  $\kappa^{l,\nu}$ over later nodes, now over later bins). The loss is the soft-label hazard
+  log-likelihood at the observed visits, whose score at zero is the covariate term: X70's
+  counting-process identity (`hazard_backward.py:40-50`) holds on the coarsened time, because every
+  target sits at a bin edge **[derivation]**. The tilt is a function of $(u, \bar O_k)$, so it applies
+  at the counterfactual visit times where no data sit.
+
+After a node's walk its targeted segment gives node $k - 1$'s soft outcome: the binned
+sub-distribution of the event time from $s_k$, the analogue of `pseudo_distribution`
+(`hazard_backward.py:730-764`). **Stopping.** Rytgaard et al. stop at
+$|P_n D^*| \le s_n = \hat\sigma_n/(\sqrt n \log n)$ (§7.3 **[relayed]**), which is the baseline
+engine's standardized cutoff (`default_cutoff`, `_targeting.py:579-593`). $P_n D^p$ sums the nodes'
+score parts, and node $k$'s walk stops when each target's node part, standardized by the target's
+whole-curve $\hat\sigma_p$ from the initial pass, is at most $s_n / N$, with $N$ the number of nodes
+holding a row. By the triangle inequality every target's total is then at most $s_n$, and the record
+stores each node's and the total standardized score. A node walk that stops on its cap warns, as the
+baseline walk does.
+
+#### 3.5.7 Influence curve and variance
+
+Each unit's influence curve is the sum of its rows' score parts over the nodes, at each node's final
+state, plus $Z^p_0(0) - \psi^p$. The variance is $P_n \hat D^2$ (Rytgaard et al. §8, display (27)
+**[relayed]**), and `build_estimates` (`result.py:872`) builds the estimates. Levels take the
+range-logit interval (Fix-3 E1, decision 2026-11-12), and differences take the shipped default for
+differences. `simultaneous=True` adds the multiplier band over every risk and difference, labelled
+`BAND_SUPPORT` (`result.py:468`).
+
+**The switched variance does not carry over.** Its predictable variation integrates each martingale
+increment's conditional variance under the fitted law (2.1.3). For the death and visit exits that is
+computable: `_multinomial_moment` (`_targeting.py:600-632`) extends to $J + 1$ exits with row-varying
+values. For the covariate term it is $\operatorname{Var}(Z_{k+1}(s) \mid \text{visit at } s, \bar O_k)$,
+which needs the conditional law of $L(s)$, the factor the method avoids (§5). Estimating it by a
+second regression of squared pseudo-outcomes is covered by no source and no study. So the engine
+takes no `variance=` argument, every estimate carries `variance_source="influence_curve"`, and
+part (a1)'s `variance_rel_sd` floor labels sparse rows (3.5.9).
+
+#### 3.5.8 Memory and the block walk
+
+Each node's walk works through blocks of rows, as the baseline walk does (`blocks`, `chunk_size`,
+`for_blocks`, `_chunked.py:76-185`), on that node's grid from $s_k$, reduced to the times where an
+exit jumps (`Problem.expand`/`kept`, `_targeting.py:65-100`). The continuation is held only at
+visit-grid times, since $dE_v = 0$ elsewhere. The `Plan` protocol (`_chunked.py:304-340`) and
+`_Walker` (`:399`) take the regime count $R$ and the exit count $E$ from the plan in place of the
+fixed 2 arms and $J$ causes, and gain a hook for the continuation family. The baseline engine passes
+$R = 2$, $E = J$ and no hook. This is a refactor of shipped code, so `test_continuous_survival_blocks.py`
+and `tests/unit/_continuous_dense_golden.py` must pass unchanged, and no study regenerates.
+
+`_memory.py` gains `longitudinal_peak_bytes` beside `peak_bytes` (`:323`). Before any learner the fit
+predicts its peak from the largest node's rows, its grid, $E$ and the $K \times J$ continuation cells,
+and refuses through `check_memory` (`:580`) over `max_memory_bytes`. `resident_blocks`
+(`engine.py:2267`) keeps blocks between passes, and `n_jobs` changes the run time only (T-e17).
+
+#### 3.5.9 Support labels
+
+`continuous_longitudinal_support` in `longitudinal_result.py` follows `continuous_survival_support`
+(`result.py:252`). Until E2's record passes, every estimate reads experimental with the reason "no
+registered study measures the continuous-time longitudinal TMLE yet (continuous-time-longitudinal is
+declared and pending)". After E2, a risk or difference reads supported only when every condition
+holds:
+
+| condition | value from E2 | why |
+| --- | --- | --- |
+| cross-fitted, default libraries | as measured | the study measures that configuration |
+| regime kind | static; rules only if the rule rows pass | each kind has its own rows |
+| causes | the study's count (two) | (b) labels cause counts the same way |
+| $n$ | at least the study's 1,000 | `MEASURED_N` pattern |
+| event share at the target time | inside the measured window | the share floor of (a1) |
+| `variance_rel_sd` | at most the floor read from the gated rows | (a1)'s sparse-cell floor; the variance is the IC's |
+| visits per unit before $\tau_K$ | at most the most the study saw | Lemma S8 needs a bound on the event times per unit, implicit in its finite-sum argument (`sources.md` §2(ii) **[relayed]**) |
+| weight-floor share and jump bound | at most the measured share; no jump bound acted | as the baseline engine |
+
+The ratio and the band stay experimental (`RATIO_REASON`, `BAND_SUPPORT`) until evidence of their
+own exists. **Never supported:** a fit with a user learner for any nuisance. A study measures fixed
+libraries and can never measure an arbitrary learner, which is the baseline engine's rule
+(`default_nuisances`, `result.py:259`). In sample such a fit is refused outright (C13), because
+Lemma S8 holds only for nuisances of bounded sectional variation and nothing checks that for an
+arbitrary learner. Every other experimental label can move with a study.
+
+#### 3.5.10 Modules and files
+
+| file | content | reuses |
+| --- | --- | --- |
+| `src/cleverly/survival/_longitudinal_data.py` (new) | `ContinuousLongitudinalData`, `from_frame`, `baseline_view`, the order rule of 3.5.4, segment and visit arrays | `utils.frames`, as `ContinuousSurvivalData.from_frame` does (`data.py:71-140`) |
+| `src/cleverly/survival/_longitudinal_nuisance.py` (new) | segment rows, exit, censoring and treatment fits, the continuation fit, fold stitching, clever weights | `select_hazard`, `HazardSource` (`_chunked.py:1061`), `_fit_propensity`, `_stratified_folds` (`engine.py:407`), `fit_continuation`'s construction |
+| `src/cleverly/survival/_longitudinal_targeting.py` (new) | `NodeProblem`, segment curves, `evaluate_node_rows`, the node direction, the continuation tilt and its score, the binned soft outcome | `curves`, `_before`, `_after`, `conditional_risk`, `tilt_jumps`, `_metric`, `default_cutoff` (`_targeting.py`) |
+| `src/cleverly/survival/longitudinal.py` (new) | `ContinuousLongitudinalTMLE(horizons, *, regimes, reference=None, causes=None, cross_fit=True, n_folds=10, learner_folds=5, hazard_library=None, visit_library=None, censoring_library=None, treatment_learner=None, continuation_learner=None, norm="covariance", g_bounds="auto", max_iter=500, step_size=0.1, tol=None, alpha=0.05, random_state=None, simultaneous=False, max_memory_bytes=None, n_jobs=None)`, the backward pass, the record | `run_walk`, `bound_jumps`, `check_memory`, `resident_blocks` |
+| `src/cleverly/survival/longitudinal_result.py` (new) | `ContinuousLongitudinalResult`, `ContinuousLongitudinalRecord`, `continuous_longitudinal_support` | `curve`, `contrast`, `ratio`, `_derive`, `to_dict` of `ContinuousSurvivalResult` (`result.py:1091-1925`), factored into a shared base so both results use one code path |
+| `src/cleverly/survival/cox.py` | `entry=` on the fits and the partial likelihood | `_risk_sets` |
+| `src/cleverly/survival/_chunked.py`, `_memory.py` | the regime and exit counts and the continuation hook; `longitudinal_peak_bytes` | |
+| `src/cleverly/survival/__init__.py` | export the engine, data and result | |
+
+#### 3.5.11 Plots, assessment and API (planning prompt section 6)
+
+| operation | E1 | reason or test |
+| --- | --- | --- |
+| `curve()`, `contrast()`, `ratio()`, `to_dict()`, `summary()`, `to_frame()` | supported | the shared base; T-e19 |
+| `plot()` (risk at the targeted points, per regime) | supported | plot result matrix entry `continuous_longitudinal` (`tests/unit/test_plotting_result_matrix.py`) |
+| `diagnostics()` (support, scores per node, nuisance selections) | supported | `diagnostics.py` patterns; T-e19 |
+| `refute()`, `validate()`, `continuous_truncation_curve`, `assess()` | refused, `IMPLEMENTATION_GAP`, roadmap X105 (a new part (d), "time-varying continuous fits", added in E1's roadmap edit) | no adapter replays a node pass |
+| `sensitivity()`, `evalue` | refused, `INFERENCE_GAP`, roadmap none | an E-value reads one point exposure's risk ratio; a sustained regime is not one |
+| capability sweep | kind `continuous_longitudinal` in `KINDS` (`tests/unit/_capability_sweep_support.py`) | each operation runs or refuses with its text |
+
+The result class, the engine, the estimand family "continuous-time longitudinal risk" and the
+support-key value `continuous_longitudinal` are new. The study is exempt from support rows, as the
+baseline engine's are (`EXEMPT_STUDIES`, `_support_rows.py:6976`, entry shape at `:7133`; 7.3).
+
+#### 3.5.12 Docs for E
+
+A new technical-reference page `docs/technical-reference/continuous-time-longitudinal.md`: the
+data, the estimand, the EIF with the order rule and the shift map, the three design choices, the
+variance and why S does not carry over, the refusal table, and the labels (E1). E2 adds its
+method-evidence page and the evidence rows (`index.md`, `evidence.md`). `docs/user-guide/survival.md`
+gains a short section, main path first. `docs/references.md` gains the supplement's locators
+(section 6). E2 removes row (e) from the X6 table in `docs/roadmap.md`.
 
 ### 3.6 PR F, part (f)
 
@@ -969,17 +1314,56 @@ T-d2: a replicate's fit equals a direct fit on the resampled frame. T-d3: C6 fir
 so that 2 of 20 replicates have no early event of one cause (nonzero witness for the guard).
 T-d4: `bootstrap_interval="bca"` matches `bootstrap.interval` on the stored draws.
 
-### 4.5 Part (e)
+### 4.5 Part (e) (rev 6)
 
-Written with rev 2. At least: T-e1, EIF against the Gateaux derivative on an exact discrete-time
-law with a time-varying binary covariate and two competing causes, with large jumps (hazards of at
-least 0.2 per grid time), so that a coefficient conditioned on $S(t^-)(1 - d\Lambda_l)$ in place of
-$S(t)$ fails (2.5); T-e2, a mutation per intensity
-term ($\ell$, $a$, each $d_l$) and the $Z_{t,L(t)}$ term, each with a competing-risk law where the
-term is nonzero; T-e3, agreement with X70 (b2)'s EIF on an integer-grid law where both engines' within-time orders
-coincide, with the paper's order ($(N^c, A)$ of the previous time, then $N^d$, $N^a$, $N^\ell$, $L$)
-stated in the test (2.5); T-e4, a unit whose death and covariate change share a time reads the death
-first (nonzero witness: the covariate change would move that death's hazard).
+Two exact laws. **Law PL** (new, `tests/discrete_law_continuous_longitudinal.py`) is a point law on
+an integer grid that a finite sample realizes exactly, built as `tests/discrete_law_point_survival.py:1-6`
+builds its laws, with every conditional probability a multiple of one quarter. Its nodes are $W$
+binary; $L(0)$ and $A(0)$; censoring; deaths of two causes at time 1; a **random** visit at time 1
+(its probability depending on $W$, $L(0)$ and $A(0)$) that records $L(1)$ and then $A(1)$; censoring;
+deaths at time 2. Target times are 1 and 2, and the cause hazards are at least 1/4 per time (large
+jumps, review 2 m2). A common denominator of $2 \times 4^9$ rows realizes it, and putting some factors
+on multiples of one half keeps it near $2^{17}$ rows.
+
+Its truths and its EIF are quotients of cell masses with complex-step Gateaux derivatives, as
+`tests/unit/test_continuous_survival.py:43-146` computes them. **Law (M)** is X70 (b2)'s
+`MultiNodeLaw` (`tests/discrete_law_hazard_time_varying.py:365`, `causes=2`), converted by 3.5.4's
+shift map. It has certain visits, so the visit term vanishes there.
+
+Detection follows X70 (b2) (`tests/unit/test_hazard_time_varying_multinode.py:1-14`). A defect of a
+term, a weight, an at-risk value or a clever covariate shows under wrong intensities and a wrong
+continuation (`NoL`-style learners that drop $L$) with the right mechanism. A defect of the initial
+slot values is repaired by the walk under the right mechanism, so it shows on the other side:
+saturated intensities and continuation with a mechanism that omits $L$. Each mutation keeps a control
+on which its term vanishes. Saturated learners are the stratified Nelson-Aalen by history cell with
+`entry=` and cell means.
+
+| id | test | vanishes at the truth, or in some law? | nonzero witness or mutation |
+| --- | --- | --- | --- |
+| T-e1 | on PL, saturated learners in sample: every risk and RD equals the law's g-formula, and its influence curve equals the Gateaux derivative, to 1e-10 | | the base witness for T-e2 to T-e11 |
+| T-e2a | the visit-intensity term | yes, with certain visits (law (M)) or when the visit moves nothing | mutation: drop it; T-e1 fails by more than 1e-6 on PL. Control: PL with certain visits, where the mutation passes |
+| T-e2b | the covariate term $Z_{k+1} - \bar Z_{k+1}$ | yes, when $L(1)$ enters no later factor | mutation: drop it; fails on PL. Control: PL with `l_moves=False`, where it passes |
+| T-e2c | each cause's death term, and the competing coefficient $-Z_k(u)$ for $l \ne j$ | the conditioning on $S(u)$ against $S(u^-)(1 - d\Lambda_l)$ is invisible in continuous time | mutations: drop cause 2's term; condition on $S(u^-)(1 - d\Lambda_l)$. Each fails on PL's large jumps |
+| T-e3 | X70 agreement: a 2,000-unit draw from law (M), shift-mapped; both engines in sample with saturated learners; estimates and per-unit influence curves agree to 1e-9 and equal the empirical g-formula. The docstring states both orders (3.5.4) | the visit term vanishes here (T-e2a covers it) | exercises the $S_k = 0$ guard (3.5.5); mutation: leave $Z_k$ as $0/0$, and the test fails on NaN |
+| T-e4 | the tie order: on PL a death and the visit share time 1, and the visit's $L(1)$ would raise that death's hazard | yes, in continuous time | mutation: the visit before the death (visit hazard not conditioned on survival at $u$, and $L(1)$ in the death's design); fails by more than 1e-3 |
+| T-e5 | the reduction: one row per unit, `baseline_view()`; the engine equals `ContinuousSurvivalTMLE` with the same learners, seed and `cross_fit=False`, estimates and SEs to 1e-10 | | |
+| T-e6 | the treatment factor at every visit in $h_k$ | yes, where $A(1)$ is not random | under `NoL` intensities and the right mechanism on PL; mutation: the baseline factor only; fails |
+| T-e7 | the censoring weight $S_c(u^-)$, and censoring after a visit at one time | yes, with no censoring at a visit time | mutations: $S_c(u)$; censoring before the visit. Each fails on a PL variant that censors at visit times |
+| T-e8 | the regime slot: segment hazards and continuation evaluated with $A(s_k)$ at the regime's value | repaired under the right mechanism | saturated $Q$, a mechanism omitting $L$; mutation: the observed slot; fails |
+| T-e9 | the continuation at the counterfactual visit times $u$ of the segment | yes, with certain visits | mutation: $\bar Z$ read only at the observed next visit; fails on PL |
+| T-e10 | the earlier treatment $A(s_{k-1})$ in the design | yes, when no factor reads it | law (M) with `prefix_hazard=True` in T-e3's setup; mutation: drop the column; fails |
+| T-e11 | the weight floor | yes, when the floor does not bind | PL variant with one cell at $\pi = 1/64$ and a floor that binds; the influence curve equals the closed form with the floored weight (as T-a4) |
+| T-e12 | the stopping rule: every target's total standardized score is at most $s_n$ after the pass | | on a three-node fixture where the per-node cutoff $s_n$ (not divided by $N$) leaves a total above $s_n$; mutation: that cutoff; the assertion fails |
+| T-e13 | `entry=` in `CoxHazard`, `StratifiedNelsonAalen` and `partial_log_likelihood`: the Breslow jumps and the log partial likelihood equal a hand computation on six rows; `entry=None` is bit for bit the shipped fit | yes, when every entry is 0 | mutation: ignore `entry`; fails |
+| T-e14 | each regime's plug-in risks are non-decreasing in $\tau$ and the causes sum to at most one, on 20 seeded small fits with the default learners | | |
+| T-e15 | (if 8.10 yes) a rule is evaluated at each observed visit | yes, for a rule that reads only $W$ | PL with "treat when $L = 1$"; mutation: the rule read at baseline only; fails |
+| T-e16 | non-followers: exits of segment $k$ weigh zero once $A(s_k)$ differs from the regime's value | | under `NoL` intensities; mutation: keep their exits; fails |
+| T-e17 | `n_jobs` 1 against 4, and a small `max_memory_bytes` against `None`, give bit-identical results; the memory refusal fires above the prediction | | |
+| T-e18 | refusals C7, C9 to C13, each with its text, and the dropped-visit warning of 3.5.1 | | |
+| T-e19 | the capability sweep kind and the plot matrix entry run or refuse each operation (3.5.11) | | |
+| T-e20 | docstring examples for the engine and the result's `curve` and `contrast` run in the fast tier: explicit one-member Cox libraries, `cross_fit=False`, 300 units | | |
+
+T-e1 to T-e4 are written and fail before the engine exists (7.4).
 
 ### 4.6 Part (f)
 
@@ -1317,12 +1701,128 @@ P3 `concrete` bias above the margin, cleverly's below; P2 reported only. Each ga
 a minimum paired-draw count. **Budget:** `concrete` time per fit unknown (estimate 30-60 s), about 25 CPU-h
 local.
 
-### 5.7 Part (e): `continuous-time-longitudinal` (PR E)
+### 5.7 Part (e): `continuous-time-longitudinal` (PR E2; rev 6)
 
-Designed with rev 2. Law: a continuous-time version of Rytgaard et al. §9 **[relayed]** (binary
-$A(t)$ and $L(t)$, time-dependent confounding of treatment and censoring), truth by a large
-Monte Carlo under the intervention, plus the integer-grid cell shared with X70 (b2). Estimated 100 to
-150 CPU-h, **local**.
+**What it decides.** Whether the default cross-fitted fit's risks and RDs read supported, and in
+which configuration (3.5.9): static regimes; rules if Eric answers 8.10 yes; two causes; $n$ from
+1,000; tied (daily) and untied (continuous) times. Every row is a Python row; nothing waits on R.
+
+**Law (CT).** A continuous-time version of the setting of Rytgaard et al. §9 (binary $A(t)$ and
+$L(t)$, a baseline covariate with six levels, time-dependent confounding of treatment and censoring,
+$n = 1{,}000$; pp. 2485-2488 **[relayed]**), with two causes added. The paper's own coefficients were
+not read, so this law is the plan's own. Time is in days on $[0, 30]$, and every intensity is constant
+between visits given the history:
+
+| factor | design value |
+| --- | --- |
+| $W_1 \sim$ Bernoulli(0.5), $W_2$ uniform on $\{1, \ldots, 6\}$ | |
+| $L(0)$ | Bernoulli(expit$(-0.5 + 0.6 W_1)$) |
+| $A(0)$ | Bernoulli(expit$(-0.3 + 0.8 L(0) + 0.3 W_1)$) |
+| visit intensity | $0.10 \exp(0.4 L - 0.3 A)$ per day (about three visits a unit) |
+| $L(s)$ at a visit | Bernoulli(expit$(-0.4 + 1.2 L(s^-) - 0.8 A(s^-) + 0.4 W_1)$) |
+| $A(s)$ at a visit | Bernoulli(expit$(-1.0 + 1.0 L(s) + 2.0 A(s^-) + 0.2 W_2 / 6)$) |
+| cause 1 | $0.010 \exp(-0.6 A + 0.8 L + 0.3 W_1)$ per day |
+| cause 2 | $0.006 \exp(0.2 A + 0.5 L - 0.3 W_1 + 0.1 W_2)$ per day |
+| censoring | $0.008 \exp(0.6 L - 0.4 A)$ per day |
+
+**Law (CT-day)** is the same law on whole days: each day's probabilities are $1 - e^{-\lambda}$, and
+events are recorded in the order death, visit ($L$, then $A$), censoring, so the tie rule of 3.5.4
+acts on every day. The default libraries hold every intensity of law CT (a Cox model with a constant
+baseline, linear in the design) and approximate those of CT-day through Breslow ties on whole days.
+They hold the treatment model, and the continuation approximately.
+
+Before the declaration a truth-only feasibility check may adjust these values. It reads only
+simulated event counts and weights, never a fit: at least 30 expected events of each cause by day 10
+among each regime's baseline followers, and a 99th weight percentile at most 20. The values are then
+fixed.
+
+**Regimes, targets, truths.** Always treat, never treat, and (if 8.10) the rule "treat when
+$L(s) = 1$". Target times are days 10, 20 and 30. Truths come from $10^7$ simulated units per regime
+under the intervention, with no censoring (Monte Carlo SE about $1 \times 10^{-4}$, against SEs near
+0.015), from a stream named `truth`.
+
+**Cells, declared before any run on them.**
+
+| cell | law, fit | gated rows (primary rule) | calibration row | role |
+| --- | --- | --- | --- | --- |
+| `day_cf` | CT-day, default cross-fitted, all regimes | every risk (3 regimes × 2 causes × 3 times = 18) and RD against never (2 × 2 × 3 = 12): 30; 18 without rules | RD always minus never, cause 1, day 20 | gated |
+| `cont_cf` | CT, default cross-fitted, always and never | 12 risks and 6 RDs: 18 | the same RD | gated |
+| `mechanism_correct` | CT-day; intensities and continuation omit $L$; treatment and censoring right | risks and RDs at days 20 and 30, always and never: 12 | | gated: double robustness, targeting repairs $Q$ |
+| `outcome_correct` | CT-day; treatment and censoring models omit $L$; intensities and continuation right | the same 12 | | gated: the other side, the slot values |
+| `plug_in_control` | the `mechanism_correct` fits' untargeted plug-in | | | control: its bias must exceed 0.2 SD at day 30 for always or never; power from the pilot. If the pilot's bias is below that, the reading says the law does not separate them, and targeting necessity rests on T-e2 and T-e8 |
+| `shrunk_se` | the two calibration rows with SE × 0.85 | | | control: detected with probability 1.000 (section 5 preface) |
+| `both_wrong` | CT-day, both sides omit $L$ | | | reported |
+| `ltmle_daily` | the first 1,000 `day_cf` draws, refitted by X70 (b2) (`LTMLE(survival_model="hazard")`) on the 30-node daily panel (covariates carried forward, a visit indicator among them, `markov_order=0`) | | | reported: the paired difference and SE ratio against the continuous engine on the same draws. Rytgaard et al. Table 1 (**[relayed]**) found the discrete LTMLE's SE drifting off as days grow |
+
+**Row rules.** A primary row passes when the coverage interval lies above 0.90 and below 0.99, the
+SE-ratio interval inside (0.8, 1.2), and the bias equivalent to zero within 0.2 SD (section 5
+preface). A calibration row passes when the 99% interval of its SE ratio lies inside (0.93, 1.07)
+and its coverage interval inside (0.92, 0.98).
+
+**Sizing** (`guide/studies.md`, "Sizing"). Pilots of 400 per gated cell. The two calibration rows
+take the at-target branch (each sized at SE ratio 1 and nominal coverage, family product at least
+0.95): $R = 2{,}400$ gives 0.977 per row and 0.954 for the pair. Any row whose plug-in pass is below
+0.90 extends its pilot, and a confirmed departure is diagnosed before the declaration.
+
+The 72 gated primary rows (60 without rules) are sized as a family at `FAMILY_WISE_PASS` 0.95, rows
+taken as independent, which needs 0.99929 a row. At $R = 2{,}400$ a row covering 0.94 clears the
+0.90 floor by 8 SEs, and the bias clause passes with 0.9993 for a true bias up to about 0.08 SD (its
+99% half-width is 0.053 SD). Design values are 2,400 for `day_cf` and `cont_cf` and 1,600 for the
+double-robustness cells, whose finite-sample bias the pilot reads (X70's `outcome_correct` needed
+2,800, rev 3.8). The caps are 4,800 and 3,200, `both_wrong` runs 800, and every row has one $n$
+(1,000).
+
+**Seeds.** One new integer base seed per cell, with streams named `day_cf`, `cont_cf`,
+`mechanism_correct`, `outcome_correct`, `both_wrong`, `pilot/<cell>` and `truth`. The design test
+records each one, and the seed test that scans `tests/` checks that they are distinct. Smoke: two
+replicates per cell, read by code.
+
+**Comparator.** None in continuous time. `concrete` 1.0.5 handles a baseline treatment only (5.6).
+R `ltmle` on the daily panel would compare one discrete estimator with another, which `ltmle_daily`
+already does with the shipped and separately registered X70 engine
+(`hazard-time-varying-multinode`). The paper's own code uses HAL (arXiv v1 App. C.4
+**[relayed]**), which is out of scope (decision 2026-11-05); it is no released package and was not
+read. So no R phase exists and nothing waits on idle capacity.
+
+**Budget** (per-fit times are estimates; the pilot measures them and the brief uses the measured
+values).
+
+| item | fits | seconds per fit (estimate) | CPU-h |
+| --- | --- | --- | --- |
+| `day_cf` | 2,400 | 10 (grid at most 30 days, about 4,000 segment rows, up to about 12 nodes) | 6.7 |
+| `cont_cf` | 2,400 | 60 (grid about 3,500 times) | 40 |
+| `mechanism_correct`, `outcome_correct` | 2 × 1,600 | 10 | 8.9 |
+| `both_wrong` | 800 | 10 | 2.2 |
+| `ltmle_daily` | 1,000 | 30 (30 nodes) | 8.3 |
+| pilots (400 per gated cell), smoke | 1,600 + | | 11 |
+| truths | $6 \times 10^7$ simulated units | | 2 |
+| **total** | | | **about 80; 120 with a 1.5× margin; 135 at the caps (200 with the margin)** |
+
+If the pilot projects more than 200 CPU-h, the row thread holds the run and reports before it
+starts. Peak memory of a `cont_cf` fit is estimated at 1.5 GB (the memory model of 3.5.8 predicts it,
+and the pilot measures it), so `--jobs` is min(cores, ⌊RAM / 2 GB⌋).
+
+**Where it runs.** Local (8.12): about 12 hours on the 16-thread machine, ahead of the bootstrap
+runs, which Eric put at the lowest local priority (2026-11-19). A cloud runner on 4 cores would take
+about 30 hours. No R phase exists.
+
+**Red-cell readings, declared now.**
+
+- A red calibration row is a finite-sample red only when the 99% interval of its SE ratio contains
+  1, its coverage is consistent with 0.95, and the diagnosis finds no defect. It then goes to
+  `reporting` with an owner in the roadmap's Red-cell owners table. Any other red row is a defect
+  suspect, and an unfixed defect never ends as an owner row (`guide/studies.md`, "Red cells").
+- Diagnosis first reads where the red falls. Red in `cont_cf` only points at the untied path (the
+  reduced grid, the continuation held at many visit times). Red in `day_cf` only points at the tie
+  rule. Red at day 30 in both, with day 10 green, points at the visit or covariate term, which grows
+  with the visits.
+- Red rule rows alone point at the rule's slot or its evaluation. Red in `mechanism_correct` points
+  at targeting, and red in `outcome_correct` at the initial slot values. Each diagnosis runs paired
+  arms on fresh seeds and reruns at most the affected cell, only for a code defect.
+- A red rule row keeps rules experimental while its diagnosis runs. Static regimes are labelled from
+  their own rows, so a red rule row holds back no static label.
+- `ltmle_daily` gates nothing. A mean paired difference above 0.5 of the continuous engine's SE
+  starts a diagnosis of both engines on the same draws.
 
 ### 5.8 What each study extends
 
@@ -1377,7 +1877,7 @@ Per PR, following `docs/development/writing-for-readers.md` and the documentatio
 | 3 | B | (b): support rule, `continuous-survival-causes` | A (its gate reads the default interval and floors A ships) | `result.py` support only |
 | 4 | D | (d): bootstrap, `continuous-survival-bootstrap` | C (it resamples the whole fit, restricted means included); A for the Wald reference | `engine.py` |
 | 5 | F | (f): comparator phase | if S, A's regeneration of the registered study; if IC, nothing open | tests only |
-| - | E | (e): new engine and study | X70 (b2) merged (R1 already read) | new modules |
+| - | E1, E2 | (e): new engine (E1, experimental), then its study (E2); 7.5 | X70 (b2) merged (#694); E2 after E1 | new modules; `_chunked.py`, `cox.py`, `result.py` shared |
 
 B's code and A's code can be written while C is in review; their studies run in the order above.
 If Fix-3 PR 3 (correlated MOVER differences) lands after A's studies run, Fix-3 PR 3's own audit
@@ -1393,7 +1893,7 @@ reads A's and C's difference rows, as Fix-3 PR 2's audit read the registered stu
 - **Fix-5:** if S, reuse `variance_source` and the support-kind pattern (or PR A adds the
   explicit-variance path itself); if IC, no dependency.
 - **Band thread:** C's band row waits for its PR 2.
-- **X70:** E waits for (b2). `rows/X6/sources.md` §2 (R1) is shared with X70, whose (b) rests on the same paper: Lemma S8's bounded-number-of-jumps condition and S3.2's within-time order apply to X70 (b) too.
+- **X70:** (b2) merged (#694); E reuses its node design, slot rule, continuation and law (M) (3.5, 4.5). `rows/X6/sources.md` §2 (R1) is shared with X70, whose (b) rests on the same paper: Lemma S8's bounded-number-of-jumps condition and S3.2's within-time order apply to X70 (b) too.
 
 ### 7.3 Shared-test and allow-list edits (pre-approved under Eric's 2026-11-13 20:46Z rule; each needs the implementation review's confirmation that it is needed and does not game a test)
 
@@ -1413,6 +1913,22 @@ reads A's and C's difference rows, as Fix-3 PR 2's audit read the registered stu
 Theory notes and tests first (exact witnesses fail before the code), then code, then the study module
 and declaration, design review, pilot, run, artifacts, docs, roadmap edit.
 
+### 7.5 PR E: order and size (rev 6)
+
+E splits in two, as PR D did once Eric chose to merge D's code before its full run (2026-11-19).
+
+| PR | content | merges when | size (estimate) | effort (estimate) |
+| --- | --- | --- | --- | --- |
+| E1 | the engine, data, nuisances, targeting and result (3.5.1 to 3.5.10), `entry=` in `cox.py`, the `_chunked.py` and `_memory.py` generalization, tests T-e1 to T-e20, the capability-sweep kind and plot-matrix entry, the technical-reference page, every estimate experimental, and a smoke pilot of 50 fits per cell for cost and memory | review and remediation done, the fast suite and `nox -s docs` green, the baseline engine's block and golden tests unchanged (if Eric answers 8.11 yes) | library about 2,500 to 3,500 lines; tests about 2,000 to 2,500; docs about 400 | rev 6 plan review, then 3 to 4 implementer sessions, the implementation review and remediation: about 4 to 6 days |
+| E2 | the study module (law, truths, pilot, properties, regeneration), declaration, design review, pilot, run, registration, the support constants (3.5.9), the method-evidence page, the roadmap edit | the record is committed and passes | study code about 2,500 to 3,500 lines | 2 to 3 sessions and about 12 hours of local run: about 3 to 5 days |
+
+E1 goes first and E2 starts from main after E1 merges, because the study reads the merged engine.
+Before E1's code starts, rev 6 takes a plan review (`guide/step-prompts.md` section 2). E1 touches
+files the baseline engine shares (`_chunked.py`, `cox.py`, `result.py`). Open follow-ups touch them
+too: PR F is tests only, and the bootstrap registration reads committed artifacts. So E1 rebases on
+whatever lands first. If Eric answers 8.11 no, E1 and E2 merge as one PR after the run, about 7 to 10
+days from the start.
+
 ## 8. Open questions
 
 | # | question | recommendation | whose call |
@@ -1426,3 +1942,6 @@ and declaration, design review, pilot, run, artifacts, docs, roadmap edit.
 | 8.7 | Should the restricted mean be allowed without `restricted_horizons=` as an untargeted plug-in labeled experimental? | No: it is a different estimator with no solved score; refuse (C1) | settled |
 | 8.8 | Should `TimeToEvent(grid="continuous")` pass `restricted_horizons` from a declared `tau`? | Yes, where the estimand declares one; otherwise the study route offers only the risks | planner |
 | 8.9 | The in-sample bootstrap's label before R3(i) is read | `experimental` with the reason "the bootstrap delta-method conditions are not yet read first-hand", lifted to the B1 reading once R3(i) confirms them (2.4) | planner; R3(i) via the local research thread |
+| 8.10 | Should part (e) fit deterministic rules ("treat when $L(s) = 1$") beside static regimes? Rev 5's C7 refused them for want of a study | **Yes.** Rytgaard et al. §2.2 define the target for dynamic regimes (**[relayed]**), the gradient keeps its form with $1\{A = d(\cdot)\}$ in the clever weight, X70 (b2) already fits known rules on the grid, and the rule's rows reuse `day_cf`'s fits at no extra fit cost (12 more gated rows, 30 instead of 18). Rules read experimental until those rows pass. Stochastic policies stay refused (C7): the paper lists them as future work | Eric |
+| 8.11 | Merge E1 (the engine, every estimate experimental) before E2's study runs, as Eric chose for PR D on 2026-11-19? | **Yes.** It keeps each PR reviewable (about 5,000 lines in E1), the labels say what is not yet measured, and the study then runs on merged code. The alternative is one PR of about 8,000 lines after the run | Eric |
+| 8.12 | Where does E2's run (about 120 CPU-h with margin) go? | **The local queue, ahead of the X6 bootstrap runs**, which Eric put at the lowest local priority on 2026-11-19: about 12 hours on 16 threads. If the local machine is unavailable when E2 is declared, a cloud runner on 4 cores (about 30 hours). There is no R phase | Eric |
