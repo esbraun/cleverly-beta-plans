@@ -18,7 +18,7 @@ five studies that have neither property cells nor a comparator. Every shipped `*
 least one study. No keyword, call name or GitHub link on the pages is stale, and one `tests/` path
 is. What is wrong is smaller: a few stale sentences, an index that does not say who is off the grid,
 a matrix that omits the unweighted ordinary study, one shipped method with no study
-(`variable_importance`), and a flat 168-page list nobody can navigate.
+(`variable_importance`), and a flat 174-entry list that is hard to navigate.
 
 Counts: STALE 8, MISSING-USE 2, MISSING-PAGE 2. Sizes: S 8, M 3, L 1.
 
@@ -126,9 +126,9 @@ policy, whether a comparator exists) in the first paragraph and drop the status 
 ## MISSING-USE
 
 ### TR-EV-09 · MISSING-USE · M
-`method-evidence/index.md:35-205` is one flat toctree of 168 pages in registry order, and
+`method-evidence/index.md:35-205` is one flat toctree of 174 entries (171 studies plus the grid, the reading guide and the ledger) in registry order, and
 `validation-grid.md` is one 166-row table. A reader asking "what has been validated for DR-TMLE" or
-"for survival" has to scan 168 titles. The index says "Read the pages in this order" and then gives
+"for survival" has to scan 171 titles. The index says "Read the pages in this order" and then gives
 no order for the study pages. Verified: no caption or grouping in the toctree; grid has no family
 column. Fix: split the toctree into captioned toctrees by family (point treatment, longitudinal,
 survival and hazard, policies and incremental, collaborative and DR, conditional effects and
@@ -139,7 +139,7 @@ mapping in the docs with a test that every page is placed once).
 
 ### TR-EV-10 · MISSING-USE · S
 The implementation matrix (`docs/technical-reference/index.md`) does not use the studies it is
-about. Verified by link count: 30 of the 167 study pages are not linked from the matrix. The two
+about. Verified by link count: 30 of the 171 study pages are not linked from the matrix. The two
 that matter most: row 1 (line 20, "Counterfactual means; ATE; risk and odds ratios; multi-arm
 contrasts") links the weighted and learned-weighted studies but not `canonical-point-treatment-tmle`,
 the unweighted ordinary study, nor `ordinary-multi-arm-tmle`; row 2 (line 21, "ATT and ATC") links
