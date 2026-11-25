@@ -16,7 +16,7 @@ Every method name, signature and printed structure the page uses still exists an
 written. I found no wrong code. The page's weakness is coverage: it is a point-treatment TMLE
 walk-through that never reaches plotting, the support label, refutation, per-check sensitivity,
 the other designs, the other methods, cost preview or provenance, and it links to none of the user
-guides that cover them. There are 5 STALE items (none a false statement of behaviour), 9 MISSING-USE
+guides that cover them. There are 5 STALE items (none a false statement of behaviour), 11 MISSING-USE
 items and 2 MISSING-PAGE items.
 
 What I checked and found correct (no finding needed):
@@ -220,7 +220,7 @@ is a judgment call (**guess**: a "which columns matter" aside in step 5). Low pr
 ### MISSING-PAGE
 
 **W-17 · MISSING-PAGE · whole page · M**
-The page links five pages (`conditional-effects`, `data-design`, `results-assessment`,
+The page links six pages (`conditional-effects`, `data-design`, `results-assessment`,
 `point-treatment-tmle`, `inference`, `cv-tmle`) and none of: `user-guide/estimands.md`,
 `methods-learners.md`, `longitudinal.md`, `survival.md`, `trial-with-external-data.md`,
 `reading-output.md`, `capabilities.md`, `api/plotting.md`, or any `examples/` notebook. The page is
