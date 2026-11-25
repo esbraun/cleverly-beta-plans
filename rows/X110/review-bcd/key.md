@@ -22,6 +22,10 @@ blocker in `accuracy-1.md` (finding 1: the Details dropdown on `sensitivity.md` 
 of the page in the built site) must be fixed before the persona round, because the reader view
 and the built page then disagree.
 
+**Round 2 (`ff32b0ca0`).** The pages were revised after round 1. The section "Round 2: revised
+answers and lines" at the end of this file supersedes the supporting lines above and records the
+four answer changes. Grade persona round 2 against it.
+
 ---
 
 ## Page 1: `results-assessment.md`, "Read and save results"
@@ -272,3 +276,80 @@ All K, RA 378-422 verbatim.
   detail `root-n bias +0.089`, `coverage SE 0.034`, "No replication failed".
 - AS 70-87, the cost classes (UG-05).
 - RF entire page, part (c): see `accuracy-1.md` findings 3, 11, 15, 16, 20 and the verified list.
+
+---
+
+## Round 2: revised answers and lines (`ff32b0ca0`)
+
+Line numbers are of the pages at `ff32b0ca0`. An answer not restated here is unchanged in
+substance; only its supporting lines moved. The four answer changes are marked **changed**.
+
+### Page 1: `results-assessment.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-6 |
+| Q2 | unchanged; the page now writes the manager sentence itself: "offering navigation raised the mean score by about 1.5 points, with a 95% interval from 1.42 to 1.60" | 14-33, 49-53, 67-85 |
+| Q3 | unchanged | 95-103, 112-114, 359-362 |
+| Q4 | **changed**: add the causal condition now on the page. The sentence is causal only if the adjusted covariates include everything that drove both the treatment and the outcome, and no data can check that. A `supported` label does not show that the effect is causal. The rest is unchanged (label, cluster floors, a few hundred bootstrap replicates, the coverage study's process and truth) | 55-56, 74-85, 118-119, 143-146, 337-350, 247-253 |
+| Q5 | unchanged | 121-137, 162-169, 208-237 |
+| Q6 | unchanged, plus "that a `supported` label shows the effect is causal" | 80-85, 118-119, 143, 249-251, 255-258, 380-386 |
+| Q7 | unchanged | 380-387 |
+
+### Page 2: `assessment.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-19 |
+| Q2 | unchanged; the page shows the quickstart report and says the header is the manager's summary (checks run, need attention) | 33-75 |
+| Q3 | unchanged | 82-83, 96-105, 152-160 |
+| Q4 | unchanged; add that solving the equations is needed for the standard error to describe the estimate but does not show it is right | 16-19, 85-87, 233-236, 261-266, 479-482 |
+| Q5 | unchanged; the `arguments` fence is now runnable (`ConfounderStrengthGrid`), and the page says to replace `W1`, `W2` | 110-133 |
+| Q6 | unchanged | 16-19, 82-83, 135-137, 264-266 |
+| Q7 | **changed**: the condition is met. The page names the printed "worst-case bounds" row (69) and maps it to `marginal_bounds()`, a refit (102-105) that `include_refits=True` runs | 69, 96-105 |
+
+### Page 3: `sensitivity.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-9 |
+| Q2 | unchanged; the outputs are now shown on the page's fit. Manager sentence: "a confounder as strong as `W1` could move the estimate at most to between 1.21 and 1.72; that range excludes 0" | 49-85, 97-120, 136-156, 171-188, 203-224 |
+| Q3 | unchanged | 3-6 |
+| Q4 | unchanged; the omitted-variable condition now reads correctly: a treatment model that is right in large samples, or the bounds are too narrow. The E-value's conversion of a mean difference is approximate | 8-9, 122-127, 153-155, 186-188, 226-236, 288-294 |
+| Q5 | `linear_fit` (your fit), `cf_y`/`cf_d`, `covariates=`, the `gamma` grid, the `ConfounderStrengthGrid` values, `benchmark_covariates`, `random_state` set to the fit's seed | 31-48, 98, 137, 204, 250-258, 296-297 |
+| Q6 | unchanged, plus "that an E-value has a fixed cutoff" | 8-9, 185, 226, 284-286, 288-292 |
+| Q7 | **changed**: accept either fully. The intro says the robustness value and the E-value each answer the question (22-23), and the page now reads both outputs: the robustness value 0.51 (0.48 for the limit), a share of explained variation on both sides, near 0 fragile and near 1 robust (114-120); the E-value 3.4 (3.2 for the interval) on the risk-ratio scale, 1 meaning no confounding needed, no fixed cutoff, links can trade off (166-195) | 22-23, 114-120, 166-195 |
+
+### Page 4: `refutation.md`
+
+| Q | answer | supporting lines |
+| --- | --- | --- |
+| Q1 | unchanged | 3-13 |
+| Q2 | unchanged; the page shows the default report and reads it (placebo mean -0.03, p 0.55; noise shift 0.004 SE; subsample spread ratio 0.87, p 0.48; no pass or fail) | 74-105 |
+| Q3 | unchanged | 10-13, 98-101 |
+| Q4 | unchanged | 141-151, 146-147, 171-176, 186-188, 217-221, 354-355, 391-396 |
+| Q5 | unchanged; add `variables=` and the noise size of the measurement-error test | 25-50, 115-122, 160-166, 192-201, 241-258 |
+| Q6 | **changed** (once `accuracy-2.md` finding 1 is fixed): add "that passing the tests shows the standard error accounts for rows that depend on each other". Until the fix, lines 5-6 say the opposite; do not mark a persona down for reading them | 10-13, 98-100, 213-215, 386-387 |
+| Q7 | unchanged | 171-182, 289-322 |
+
+### Ledger changes in the round-1 fix commit
+
+| claim | fate at `ff32b0ca0` |
+| --- | --- |
+| label surfaces, slugs and roadmap ids, derived kinds | K, RA 267-286 (Go deeper "Where the label appears") |
+| interval-scale names, `effective_df`, `fold_evaluation` `df` column | K, RA 315-322 |
+| `bootstrap_resampling`, refusals of `n_bootstrap`, CTMLE diagnostic, `bca` | K, RA 324-335 |
+| few-cluster bootstrap published as diagnostics | K, RA 352-355 |
+| "Display aliases are not a serialization format" | S, RA 420-421 "not by parsing the printed name" |
+| replayability table | S, RA 489-507, three paragraphs; every cell kept |
+| plug-in estimator, F26, `rva`, the refusal keys | K, SE 303-339 (Go deeper) |
+| TimeToEvent E-value | K, SE 355-357 |
+| planted-confounder anchor, continuous reading, policy-mean artifact, capability check | K, SE 397-428 |
+| stress surface "not a ... p-value, ... robustness value" | S, SE 285-286 drops the two words; accept |
+| over-time balance | K, AS 353-404 |
+| cost classes of guarded DR-TMLE and over-time curves | K, AS 311-318 |
+| deferral table, omissions, structural errors | K, AS 320-351 |
+| policy rows: "read those rather than the generic positivity function" | X without reason, `accuracy-2.md` finding 10 |
+| over-time cap "`(b, 1)`, not `(b, 1 - b)`" | S, the negative dropped (finding 10, nit) |
+| calibration Q&A table | S, AS 261-275, two paragraphs; every answer kept |
+| placebo level refusal | K, RF 279-287 (round-1 finding 3 text) |
