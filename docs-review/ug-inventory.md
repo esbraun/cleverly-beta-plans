@@ -25,9 +25,9 @@ Nothing was edited and no PR was opened.
 | kind | findings | size S / M / L |
 | --- | --- | --- |
 | STALE | 3 | 3 / 0 / 0 |
-| MISSING-USE | 11 | 5 / 6 / 0 |
+| MISSING-USE | 11 | 6 / 5 / 0 |
 | MISSING-PAGE | 4 | 0 / 4 / 0 |
-| total | 18 | 8 / 10 / 0 |
+| total | 18 | 9 / 9 / 0 |
 
 Section 5 adds 4 observations about neighbouring pages that I came across and checked. They sit
 outside the three pages and are not counted.
@@ -49,7 +49,7 @@ or `methods-learners.md` name it. The method names come from `effect.available_m
 | interventions | `Static Rule Stochastic Shift Incremental Piecewise Randomizer LearnedRule(loss="plug_in"/"blip"/"weighted_classification"/"ep") ModifiedPolicy RiskRatioTilt` | estimands | `Incremental` only |
 | assessment | `result.diagnostics.{support, nuisance_models, influence, score_equations, corrections, truncation_curve, refute, planned_refits, run_all}`, `result.sensitivity.{omitted_confounding, robustness_value, elements, benchmark, contour, simulated_confounding, evalue, marginal_bounds, missingness, tipping_gamma, run_all}`, `result.assess()`, `result.validate()`, `replayability` | results-assessment | no |
 | effect modification | `assess_score(compare=)`, `targeting_curve`, `EffectCurveResult`, `HeterogeneityTest`, `ScoreAssessment`, `Sieve/Cosine/...` bases | conditional-effects | `EPMethod` only |
-| variable importance | `variable_importance`, `variable_importance_plan`, `VariableImportanceResult` | none | one clause (`methods-learners.md:236` region) |
+| variable importance | `variable_importance`, `variable_importance_plan`, `VariableImportanceResult` | none | one clause (the `variable_importance_plan` sentence under "Count the model fits before a long run") |
 | plotting | `balance bootstrap calibration confounding curve forest influence learners notes overlap repeats sensitivity targeting weights zipper` + `style`, `PALETTE` | five pages, `plots.ipynb` | no |
 | planning | `PlannedFits` (`study.planned_fits`, `effect.planned_fits`), `planned_refits`, `variable_importance_plan` | methods-learners, results-assessment | yes |
 | persistence | `result.save()`, `cleverly.load`, `StudyProtocol`, `Provenance` | results-assessment, workflow | no |
@@ -142,11 +142,13 @@ when to use `band_scale="identity"` or `band_reference="t"`. M.
 `methods-learners.md:253-282` ("Learner choices").
 Evidence (run): `ModelSpec` has seven learner slots (`outcome`, `treatment`, `missingness`,
 `intermediate`, `pseudo`, `censoring`, `competing`) plus `density_bins`, `ratio`, `screen_treatment`,
-`screen_threshold`, `min_retain`, `survival_model`. Zero mentions of `missingness_learner`,
+`screen_threshold`, `min_retain`, `survival_model`. Grep: none of `missingness_learner`,
 `intermediate_learner`, `competing_learner`, `density_bins`, `ratio=`, `screen_treatment`,
-`survival_model` on the three pages (grep). `CorrelationScreener` and `ConditionalDensity` appear in no
-guide page. The other guide pages name a slot where the design needs it, so a reader of this page
-cannot find the full list.
+`survival_model` is on the three pages. `missingness_learner` appears in `data-design.md` and
+`estimands.md`, `intermediate_learner` in `conditional-effects.md`, `competing_learner` and
+`survival_model` in the survival and longitudinal pages, `density_bins` and `ratio=` in `estimands.md`.
+`screen_treatment`, `CorrelationScreener` and `ConditionalDensity` appear in no guide page. Each
+other page names a slot where its design needs it, so the full list is nowhere.
 Fix: a table "slot | read by | default" and one paragraph for screening and the density ratio. M.
 
 **UG-U6. Engine-only options are presented as if the method object carried them.** MISSING-USE.
@@ -175,7 +177,7 @@ Fix: one table of all 18 fields with default, what it changes, and which engines
 **UG-U8. `CrossFitting.targeting_scheme="fold"` and `fold_evaluation=True` are unexplained on the cross-fitting page.** MISSING-USE.
 `methods-learners.md:392-465`.
 Evidence (run, grep): `targeting_scheme` appears once, as a refused setting of `EPMethod`.
-`fold_evaluation` and `cv_evaluation` appear once, also as a refusal. `estimands.md` explains the
+`cv_evaluation` appears once on the page, also as an EP refusal, and `fold_evaluation` not at all. `estimands.md` explains the
 fold-evaluated report for learned rules only. The matrix row "Cross-fitting and CV-TMLE" lists
 the fold-specific update as shipped, and `roadmap.md` X61 builds on it.
 Fix: add a "pooled or fold-wise update" subsection with when to choose each, and link
@@ -186,8 +188,10 @@ Fix: add a "pooled or fold-wise update" subsection with when to choose each, and
 Evidence (run): seven strategies (`greedy ordered discrete lasso learners derivative oat`) and ten
 selection fields (`preorder ordering candidates selection_folds selection_inner_folds loss penalty
 selection_estimand oat_design selection_split`). The page says `"greedy"` is the default and never
-says what it does, and describes four of the other six. No `preorder`, `ordering`, `candidates`,
-`selection_folds`, `loss`, `penalty` or `selection_split` on any guide page.
+says what it does, and describes four of the other six (`ordered` and `discrete` are named only as
+refusing the interval). Grep: `preorder`, `ordering`, `selection_folds`, `selection_inner_folds`,
+`selection_split` and `selection_estimand` appear on no guide page, and `oat_design` only in
+`estimands.md`.
 Fix: a one-row-per-strategy chooser table (what it selects, interval or not, cost) with a link to the
 technical page. S.
 
@@ -291,8 +295,7 @@ Checked by running code. Passed on for the reviewers of those pages.
    (run) `Inference().simultaneous` is `None`, and a default `CounterfactualMean()` fit prints
    "Simultaneous 95% bands". The band is on by default for a fit with several parameters. The sentence
    reads as opt-in. This also bears on U4.
-2. `survival.md` and `estimands.md` use `id=` at `estimands.md:307` and `longitudinal.md:504` in the
-   same engine spelling as U1.
+2. `estimands.md:307` and `longitudinal.md:504` use `id=` in the same engine spelling as U1.
 3. `estimators/ctmle.py` has `ctmle_estimand` where `CollaborativeTMLEMethod` has `selection_estimand`
    (run: signatures). The guide uses neither. A reader who moves from the method object to the engine
    meets a rename. Low priority, **guess** that it is intended.
