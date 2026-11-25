@@ -1,12 +1,16 @@
-# Brief: run the continuous-time-longitudinal pilot (X6 part (e), E2)
+# Brief: run the continuous-time-longitudinal pilot (X6 part (e), E2), second pilot
 
-Kind: **pilot run** (not a declared run), about 15.6 cloud CPU-h (about 4 hours on 4 cores).
-Allow up to 25 CPU-h before stopping to report. Cloud, run-only thread. Change no code.
+Revision 2026-11-25 (second pilot). The first pilot (a6b630d2) found a defect in the default
+treatment model; the engine is fixed and the pilot's primary rows were reset at **8af58a2b**. Run the
+same command again from that commit; the steps below are otherwise unchanged.
+
+Kind: **pilot run** (not a declared run), about 16 to 23 cloud CPU-h (the first pilot took 5.75 h on 4 cores).
+Allow up to 30 CPU-h before stopping to report. Cloud, run-only thread. Change no code.
 
 ## Where and how to run
 
 1. Check out the pushed head of **`claude/x6-part-e2`** in esbraun/cleverly-tmle (commit
-   **1a1b249b** or later). Keep the tree clean.
+   **8af58a2b** or later). Keep the tree clean.
 2. Import `cleverly` from this tree: `pip install -e .`, or `PYTHONPATH=<tree>/src:<tree>`. Check with
    `python -c "import cleverly; print(cleverly.__file__)"`.
 3. Set every thread variable to 1 and use all cores:
@@ -28,8 +32,8 @@ Allow up to 25 CPU-h before stopping to report. Cloud, run-only thread. Change n
 ## Outcomes
 
 - **Completed.** Commit only `tests/studies/continuous_time_longitudinal_pilot.csv.gz`
-  (`git add -f` if ignored) on `claude/x6-part-e2`, message "Run the continuous-time-longitudinal
-  pilot", and push. Open no PR.
+  (`git add -f` if ignored) on `claude/x6-part-e2`, message "Rerun the continuous-time-longitudinal
+  pilot on the stratified treatment default", and push. Open no PR.
 - **A crash.** Report the traceback; change nothing; resume with the same command if the cause was
   the machine.
 
