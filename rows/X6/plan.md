@@ -1,8 +1,8 @@
 # X6 plan: continuous-time survival and competing risks, parts (a) to (f)
 
-Rev 7, 2026-11-25 (revs 1 to 3 on 2026-11-13, rev 4 the same day, rev 5 on 2026-11-14, rev 6 earlier on 2026-11-25). Planner: cloud thread "Add continuous-time survival and
+Rev 7.1, 2026-11-25 (revs 1 to 3 on 2026-11-13, rev 4 the same day, rev 5 on 2026-11-14, revs 6 and 7 earlier on 2026-11-25). Planner: cloud thread "Add continuous-time survival and
 competing risks" (jceyf4). Code cited at cleverly-tmle `d25c4631` (main after X91 part G, #636), except the part (e)
-sections of revs 6 and 7 (3.5, 4.5, 5.7, 7.5), which cite `a5d13ce6` (main after X70 (b2), #694, and PR D). The
+sections of revs 6 to 7.1 (3.5, 4.5, 5.7, 7.5), which cite `a5d13ce6` (main after X70 (b2), #694, and PR D). The
 roadmap row is `docs/roadmap.md:799-819`. This plan stands alone: a reviewer or implementer needs no
 other file, but every claim names the file it rests on.
 
@@ -22,6 +22,18 @@ cloud container; the first-hand reading of R0 to R5 is `rows/X6/sources.md` (sec
 | (e) time-varying treatment and covariates | the continuous-time TMLE of Rytgaard, Gerds and van der Laan (2022), with competing causes as a natural extension (R1 read): static regimes and deterministic rules (8.10, decided by the planner); visit-indexed nodes targeted backward, every row tilted with the slot weight (3.5) | new `continuous-time-longitudinal` | local (about 80 CPU-h, 120 with margin, 5.7) | E1 (engine, experimental) then E2 (study), 7.5; X70 (b2) merged (#694) |
 
 Linear-remainder verdict: **not exposed** in any part (2.7).
+
+## Rev 7.1 changes
+
+The reviewer's re-check of rev 7 (`plan-review-e.md`, "Re-check of rev 7", plans `5c423b1`)
+confirmed B1, B2, B3 and S1 and found one blocking item, R7-1, in rev 7's visit bound, plus two small
+points. Rev 7.1 changes only those places. Code is still cited at `a5d13ce6`.
+
+| finding | change | where |
+| --- | --- | --- |
+| R7-1: $K_r$, read from the data, is a truncation of the estimator rather than a model restriction; C15 would fire in the fold that holds out the one unit with the most visits, so most default cross-fitted fits would refuse | the cap $K^*_r$ is the largest $K$ at which every outer training fold holds at least $m = 5$ units that followed $r$ through visit $K - 1$ and visit a $K$-th time before $\tau_K$. Visits after $K^*_r$ are ignored: their rows merge into segment $K^*_r$, whose only exits are deaths, so no exit gets probability zero. The fit targets $\psi^{(K^*)}_r$ (the regime at baseline and the first $K^*_r$ visits, natural treatment after them), and $\lvert\psi^{(K^*)}_r - \psi_r\rvert \le P^{G_r}(N^v(\tau) > K^*_r)$. The record keeps $K^*_r$ and the estimated weighted share past it. W2 warns above 0.05, and the label is experimental above E2's measured share. C15 now fires only when $K^*_r < 1$. New T-e23 (one unit holds the maximum) and T-e24 (the target statement checked exactly on PL2) | 3.5.2, 3.5.3, 3.5.9, 3.5.10, 3.5.12, 4.5 |
+| re-check 2: at node 0, T-e9 (b) evaluates $\nu_0$ at $s_0 = 0$, an empty saturated cell, so it fails by an error rather than by a numeric miss | (b) also runs at node 1, where $s_1 = 1$ against $u = 2$ is a numeric miss | 4.5 |
+| re-check 4: under cross-fitting a stitched held-out visit jump can reach one where the fold's training rows all visited | "every row at risk visits" is judged on the pooled pass's full-sample rows, per fitted row and time | 3.5.4, 4.5 |
 
 ## Rev 7 changes
 
@@ -1032,11 +1044,16 @@ on: its intensity is left as observed.
 | C12 | no event of a cause at or before the first target time among the units following some regime at baseline | `DataError` | the baseline engine's text (`engine.py:1361-1371`), likewise |
 | C13 | a user learner (any nuisance) with `cross_fit=False` | `MethodConfigurationError` | "an in-sample fit takes the default finite libraries; Lemma S8 of Rytgaard et al. (2022) needs nuisances of bounded variation, which a user learner fitted in sample does not guarantee. Use cross_fit=True." (The baseline engine already needs `cross_fit=True` for a user treatment learner, `engine.py` class docstring.) |
 | C14 (rev 7) | a treatment with more than two levels | `IMPLEMENTATION_GAP`, roadmap none (8.6) | "ContinuousLongitudinalTMLE fits a binary treatment: the treatment model at each visit is a binary logistic library (`_fit_propensity`, `engine.py:372-405`). A treatment with {count} levels is not built." |
-| C15 (rev 7) | a node $k < K_r$ whose training rows, in the full sample or in some outer fold, hold no follower's visit $k + 1$ | `DataError` | "regime {label!r}: {count} units reach visit {k} following it{fold}, but none shows a next visit before {tau}, so the continuation after visit {k} cannot be fitted. Use fewer folds or an earlier last target time." |
+| C15 (revs 7 and 7.1) | a cap $K^*_r < 1$: some outer training fold holds fewer than $m = 5$ units that follow regime $r$ at baseline and visit before the last target time (3.5.3) | `DataError` | "regime {label!r}: training fold {fold} holds {count} units that follow it at baseline and visit before {tau}, fewer than {m}, so no visit after baseline can be modelled. Use fewer folds, more units or an earlier last target time." |
 
 **W1** (rev 7, review S7; `UserWarning`, recorded): fewer than 30 units following a regime through
 every decision visit are at risk at the last target time. Their weights are large, the text names
 the regime, the count and the target, and the label is experimental (3.5.9).
+
+**W2** (rev 7.1, review R7-1; `UserWarning`, recorded): the estimated share of a regime's followers
+with more than $K^*_r$ visits before a target time (3.5.3) is above 0.05. The text names the regime,
+$K^*_r$, the share and the target, and says that it bounds the gap between the reported risk and
+the risk under the regime at every visit.
 
 The engine takes no `variance=`, `n_bootstrap=` or `restricted_horizons=` argument (3.5.7 says why
 for the variance). The `CausalStudy` route is not extended: `TimeToEvent(grid="continuous")` keeps
@@ -1068,12 +1085,41 @@ observed-data model in the words of X70's `markov_restriction` (`longitudinal/da
 the docs repeat it. A user who suspects longer memory adds summaries (lags of $L$, cumulative
 treatment, time since the last switch) as `time_varying` columns, which then enter $x_k$.
 
-**Visit bound (rev 7, review S7).** The model also bounds the number of visits before the last
-target time by $K_r$, the largest visit index that a unit following regime $r$ shows in the full
-sample; Lemma S8 needs such a bound (3.5.9). At node $K_r$ the visit intensity is set to zero, so no
-continuation is fitted there, and the record states the bound beside the history window. Below
-$K_r$, a node whose training rows hold no follower's visit $k + 1$ raises C15 rather than an
-extrapolated continuation fit.
+**Visit cap (rev 7.1, review R7-1).** The engine models at most $K^*_r$ visits per unit for regime
+$r$. Before any learner, $K^*_r$ is the largest $K$ at which every outer training fold (the full
+sample when `cross_fit=False`) holds at least $m = 5$ units that followed $r$ through visit $K - 1$
+and visit a $K$-th time before $\tau_K$; $m$ is a module constant, `VISIT_CAP_MIN_FOLLOWERS`. Every
+continuation for $k < K^*_r$ then has at least $m$ soft labels in every fold. Visits after $K^*_r$ are
+ignored: their rows merge into segment $K^*_r$, which runs from $s_{K^*_r}$ to the unit's exit with
+the design $x_{K^*_r}$, has deaths as its only exits and needs no continuation. Setting the visit
+intensity to zero there instead would give a follower who does visit an exit of probability zero,
+the S1 problem.
+
+**What the fit targets past the cap.** For a unit with more than $K^*_r$ visits before $\tau$, the
+treatment and covariates recorded after visit $K^*_r$ are not read, so it counts as following $r$
+when it followed $r$ at baseline and at its first $K^*_r$ visits. The fit therefore targets
+
+$$
+\psi^{(K^*)}_{r,j,\tau} = P^{G_{r,K^*}}(T \le \tau,\ \text{cause } j),
+$$
+
+the risk had every unit followed $r$ at baseline and at its first $K^*_r$ visits, with treatment at
+later visits left as it would evolve without intervention, and censoring removed. The two
+interventions agree on every path with at most $K^*_r$ visits before $\tau$, so
+$\lvert \psi^{(K^*)}_{r,j,\tau} - \psi_{r,j,\tau} \rvert \le P^{G_r}(N^v(\tau) > K^*_r)$ **[derivation]**.
+
+**Bias, and what the record keeps.** On static-regime risks the cap is a bias of unknown sign,
+bounded by that probability. With $m$ fixed, $K^*_r$ grows with $n$ so that the probability is
+$O_P(1/n)$ under bounded weights, which is $o(n^{-1/2})$; the target of inference stays $\psi_r$, and
+on a scheduled design $K^*_r$ reaches the true bound with probability tending to one (review R7-1)
+**[derivation]**. Paths past the cap are also where the merged segment's hazards and censoring read
+the history at visit $K^*_r$ only, so any misfit there acts on the same mass.
+
+The record keeps
+$K^*_r$ and, for each regime and target time, the share of followers through visit $K^*_r$ who visit
+again before $\tau$, weighted by $\tilde h_{K^*_r}$, as the estimate of the bound. It is not called a
+model restriction. W2 warns above 0.05 (3.5.2), and 3.5.9 labels an estimate experimental when its
+share is above the largest E2 measured.
 
 `CoxHazard.fit`, `StratifiedNelsonAalen.fit`, `partial_log_likelihood` and `select_hazard` gain
 `entry=` (risk set $\{i : \text{entry}_i < t \le \text{stop}_i\}$), built on `_risk_sets`
@@ -1151,7 +1197,9 @@ checks the agreement and T-e1 checks the visit term on a law with random visits.
 - Death jumps are bounded by `bound_jumps` (`_chunked.py:1007-1050`, `JUMP_BOUND` at `:67`), with its
   warning and experimental label. A fitted visit jump of one or more is kept at exactly one only at
   a time where every row of the node at risk then has its next visit there (a scheduled visit, as on
-  law (M)); the multinomial tilt keeps it at one. Anywhere else it is bounded at $1 - $ `JUMP_BOUND`
+  law (M)); the multinomial tilt keeps it at one. Under cross-fitting this is judged per fitted row
+  and time on the pooled pass's full-sample rows, since a stitched held-out prediction can reach one
+  where the fold's training rows all visited (rev 7.1). Anywhere else it is bounded at $1 - $ `JUMP_BOUND`
   with the same warning and label, because a row there shows no exit and would get an arbitrary
   score and an infinite tilt loss (rev 7, review S1; T-e22).
 
@@ -1315,7 +1363,7 @@ holds:
 | event share at the target time | inside the window E2's gated rows reach | part (e)'s own window; (a1)'s 0.40 share floor does not transfer (review S6) |
 | `variance_rel_sd` | at most `LONGITUDINAL_REL_SD`, part (e)'s own constant from E2's committed floors file: the largest median rung at which every gated primary row at or below it passes | (a1)'s constants (`MEASURED_REL_SD` and the share floor, `result.py:47-73`) were read where the S interval served sparse cells; an IC-only interval needs its own, which certifies only the range E2's rows reach (review S6) |
 | followers of the regime at risk at the last target time | at least the fewest that E2's gated rows saw | positivity at later nodes (review S7); below 30 the fit also warns (W1, 3.5.2) |
-| visits per unit before $\tau_K$ | at most the most the study saw | Lemma S8 needs a bound on the event times per unit, implicit in its finite-sum argument (`sources.md` §2(ii) **[relayed]**) |
+| visits per unit | modelled up to $K^*_r$ by construction; the weighted share of followers past $K^*_r$ at most the largest E2's gated rows saw | Lemma S8 needs a bound on the event times per unit, implicit in its finite-sum argument (`sources.md` §2(ii) **[relayed]**); the share bounds the cap's gap to $\psi_r$ (3.5.3) |
 | weight-floor share and jump bound | at most the measured share; no jump bound acted | as the baseline engine |
 
 The ratio and the band stay experimental (`RATIO_REASON`, `BAND_SUPPORT`) until evidence of their
@@ -1329,7 +1377,7 @@ arbitrary learner. Every other experimental label can move with a study.
 
 | file | content | reuses |
 | --- | --- | --- |
-| `src/cleverly/survival/_longitudinal_data.py` (new) | `ContinuousLongitudinalData`, `from_frame` with `decision=`, `baseline_view`, the order rule of 3.5.4, segment and visit arrays, the visit bound $K_r$, and (only if PL2 needs it, 4.5) a private row-weight seam that no public argument reaches | `utils.frames`, as `ContinuousSurvivalData.from_frame` does (`data.py:71-140`) |
+| `src/cleverly/survival/_longitudinal_data.py` (new) | `ContinuousLongitudinalData`, `from_frame` with `decision=`, `baseline_view`, the order rule of 3.5.4, segment and visit arrays, the visit cap $K^*_r$ and the merged segment past it, and (only if PL2 needs it, 4.5) a private row-weight seam that no public argument reaches | `utils.frames`, as `ContinuousSurvivalData.from_frame` does (`data.py:71-140`) |
 | `src/cleverly/survival/_longitudinal_nuisance.py` (new) | segment rows, exit, censoring and treatment fits, the continuation fit, unit-level folds and fold stitching, slot and score weights | `select_hazard`, `HazardSource` (`_chunked.py:1061`), `_fit_propensity`, `_stratified_folds` (`engine.py:407`), `fit_continuation`'s construction |
 | `src/cleverly/survival/_longitudinal_targeting.py` (new) | `NodeProblem`, segment curves, `evaluate_node_rows`, the node direction, the continuation tilt and its score, the binned soft outcome | `curves`, `_before`, `_after`, `conditional_risk`, `tilt_jumps`, `_metric`, `default_cutoff` (`_targeting.py`) |
 | `src/cleverly/survival/longitudinal.py` (new) | `ContinuousLongitudinalTMLE(horizons, *, regimes, reference=None, causes=None, cross_fit=True, n_folds=10, learner_folds=5, hazard_library=None, visit_library=None, censoring_library=None, treatment_learner=None, continuation_learner=None, norm="covariance", g_bounds="auto", max_iter=500, step_size=0.1, tol=None, alpha=0.05, random_state=None, simultaneous=False, max_memory_bytes=None, n_jobs=None)`, the backward pass, the record | `run_walk`, `bound_jumps`, `check_memory`, `resident_blocks` |
@@ -1357,7 +1405,7 @@ baseline engine's are (`EXEMPT_STUDIES`, `_support_rows.py:6976`, entry shape at
 
 A new technical-reference page `docs/technical-reference/continuous-time-longitudinal.md`: the
 data, the estimand, the EIF with the order rule and the shift map, the three design choices, the model restrictions
-(history window, visit bound), the
+(history window) and the visit cap with its target statement, the
 variance and why S does not carry over, the refusal table, and the labels (E1). E2 adds its
 method-evidence page and the evidence rows (`index.md`, `evidence.md`). `docs/user-guide/survival.md`
 gains a short section, main path first. `docs/references.md` gains the supplement's locators
@@ -1488,7 +1536,7 @@ tolerance **[derivation]**.
 | T-e6 | the treatment factor at every visit in $h_k$ | yes, where $A(1)$ is not random | under `NoL` intensities and the right mechanism on PL; mutation: the baseline factor only; fails |
 | T-e7 | the censoring weight $S_c(u^-)$ at the slot history, and censoring after a visit at one time | yes, with no censoring at a visit time | mutations: $S_c(u)$; censoring before the visit; $S_c$ read at the observed $A(s_k)$ on deviating rows. Each fails on a PL variant that censors at visit times and lets censoring read $A$ |
 | T-e8 | the regime slot: segment hazards and continuation evaluated with $A(s_k)$ at the regime's value | repaired under the right mechanism | saturated $Q$, a mechanism omitting $L$; mutation: the observed slot; fails |
-| T-e9 | the continuation at the counterfactual visit times $u$ of the segment | yes, with certain visits, or with one possible visit time | mutations on PL2: (a) $\bar Z$ read only at the observed next visit; (b) the continuation evaluated at $s_k$ in place of $u$; (c) the first bin started at $s_k$ in place of $u$. Each fails T-e1 on PL2 by more than 1e-6, and (a) also on PL |
+| T-e9 | the continuation at the counterfactual visit times $u$ of the segment | yes, with certain visits, or with one possible visit time | mutations on PL2: (a) $\bar Z$ read only at the observed next visit; (b) the continuation evaluated at $s_k$ in place of $u$, at node 1 (where $s_1 = 1$ against $u = 2$ is a numeric miss) as well as at node 0 (where $s_0 = 0$ is an empty saturated cell, so it fails by an error); (c) the first bin started at $s_k$ in place of $u$. Each fails T-e1 on PL2 by more than 1e-6, and (a) also on PL |
 | T-e9b | the binned soft outcome chained from node 2 to node 1 to node 0 | repaired only if every link is targeted | on PL2 under `NoL` intensities and continuation and the right mechanism; mutation: node $k - 1$'s soft outcome built from node $k$'s initial, untargeted segment; misses the truth by more than 1e-6 |
 | T-e9c | node $k = 2$ on a random schedule | | witness: on PL2 under `NoL` learners the node-2 score part is nonzero on units of positive mass; mutation: the pass stops at node 1, as if no unit had a second visit; fails T-e1 on PL2 |
 | T-e10 | the earlier treatment $A(s_{k-1})$ in the design | yes, when no factor reads it | law (M) with `prefix_hazard=True` in T-e3's setup; mutation: drop the column; fails |
@@ -1500,13 +1548,15 @@ tolerance **[derivation]**.
 | T-e16 | non-followers: exits of segment $k$ count in the score with weight zero once $A(s_k)$ differs from the regime's value | | under `NoL` intensities; mutation: keep their exits; fails |
 | T-e16b | the slot-weight tilt (review B1): every row of node $k$, deviating at visit $k$ or not, tilts its slot curve with $\tilde h_k$ | yes, where no row deviates at a visit | on PL and PL2 under `NoL` intensities and continuation and the right mechanism; mutation: the factual direction $h_k$, which leaves deviating rows' slot curves at the initial fit; the estimate misses the truth by more than 1e-3 |
 | T-e17 | `n_jobs` 1 against 4, and a small `max_memory_bytes` against `None`, give bit-identical results; the memory refusal fires above the prediction | | |
-| T-e18 | refusals C7, C9 to C15 (C15 per outer fold), each with its text; warning W1; the dropped-visit warning of 3.5.1; the record's statement of the history window and the visit bound $K_r$ (3.5.3) | | |
+| T-e18 | refusals C7, C9 to C15 (C15 per outer fold), each with its text; warning W1; the dropped-visit warning of 3.5.1; warning W2; the record's statement of the history window, and of $K^*_r$ with its share (3.5.3) | | |
 | T-e19 | the capability sweep kind and the plot matrix entry run or refuse each operation (3.5.11) | | |
 | T-e20 | docstring examples for the engine and the result's `curve` and `contrast` run in the fast tier: explicit one-member Cox libraries, `cross_fit=False`, 300 units | | |
 | T-e21 | folds by unit (review S4): every unit's segment and visit rows share one outer fold, and one fold in each library's inner cross-validation | | mutation: folds drawn by row; the assertion fails |
-| T-e22 | the visit-jump bound (3.5.4): a one-member Cox visit model whose fitted jump reaches one at a time where some row at risk does not visit is bounded at $1 - $ `JUMP_BOUND`, with the warning and the label; at a scheduled time where every row at risk visits, the jump stays at one | yes, where no fitted jump reaches one | mutation: clip to one everywhere; the score is non-finite there and the test fails |
+| T-e22 | the visit-jump bound (3.5.4): a one-member Cox visit model whose fitted jump reaches one at a time where some row at risk does not visit is bounded at $1 - $ `JUMP_BOUND`, with the warning and the label; at a scheduled time where every row at risk visits, the jump stays at one; under cross-fitting the judgment uses the full-sample rows, on a fixture where a stitched held-out jump reaches one but some full-sample row does not visit | yes, where no fitted jump reaches one | mutation: clip to one everywhere; the score is non-finite there and the test fails |
+| T-e23 | the visit cap under cross-fitting (review R7-1): a 400-unit draw from law CT in which one unit holds the most visits, `n_folds=10` | | the cross-fitted fit runs; $K^*_r$ equals the rule's value counted by hand; the recorded share equals a hand computation; W2 fires on a variant with many units past the cap. Mutation: the cap at the full-sample maximum; C15 fires (or the score is non-finite) and the test fails |
+| T-e24 | the target past the cap: on PL2 with `VISIT_CAP_MIN_FOLLOWERS` patched so that $K^*_r = 1$, saturated learners in sample, the estimate and its IC equal $\psi^{(K^*)}_r$ and its Gateaux derivative from the law (the regime at baseline and visit 1, treatment at visit 2 natural) to 1e-10 | yes, where no unit has a second visit | mutation: zero visit intensity at node $K^*_r$ in place of the merge; the score is non-finite or the estimate misses $\psi^{(K^*)}_r$, and the test fails |
 
-T-e1 to T-e4, T-e9b, T-e9c and T-e16b are written and fail before the engine
+T-e1 to T-e4, T-e9b, T-e9c, T-e16b and T-e24 are written and fail before the engine
 exists (7.4).
 
 ### 4.6 Part (f)
@@ -2109,7 +2159,7 @@ E splits in two, as PR D did once Eric chose to merge D's code before its full r
 
 | PR | content | merges when | size (estimate) | effort (estimate) |
 | --- | --- | --- | --- | --- |
-| E1 | the engine, data, nuisances, targeting and result (3.5.1 to 3.5.10), `entry=` in `cox.py`, the `_chunked.py` and `_memory.py` generalization, laws PL and PL2 and tests T-e1 to T-e22, the capability-sweep kind and plot-matrix entry, the technical-reference page, every estimate experimental, and a smoke pilot of 50 fits per cell that measures the `cont_cf` and 30-node X70 per-fit times and the peak memory (review N4, N5) | review and remediation done, the fast suite and `nox -s docs` green, the baseline engine's block and golden tests unchanged (8.11, decided by the planner) | library about 2,500 to 3,500 lines; tests about 2,500 to 3,000; docs about 400 | 3 to 4 implementer sessions, the implementation review and remediation: about 5 to 7 days |
+| E1 | the engine, data, nuisances, targeting and result (3.5.1 to 3.5.10), `entry=` in `cox.py`, the `_chunked.py` and `_memory.py` generalization, laws PL and PL2 and tests T-e1 to T-e24, the capability-sweep kind and plot-matrix entry, the technical-reference page, every estimate experimental, and a smoke pilot of 50 fits per cell that measures the `cont_cf` and 30-node X70 per-fit times and the peak memory (review N4, N5) | review and remediation done, the fast suite and `nox -s docs` green, the baseline engine's block and golden tests unchanged (8.11, decided by the planner) | library about 2,500 to 3,500 lines; tests about 2,500 to 3,000; docs about 400 | 3 to 4 implementer sessions, the implementation review and remediation: about 5 to 7 days |
 | E2 | the study module (law, plug-in separation, truths, pilot, properties, regeneration), declaration, design review, pilot, run, registration, part (e)'s support constants (3.5.9), the method-evidence page, the roadmap edit | the record is committed and passes | study code about 2,500 to 3,500 lines | 2 to 3 sessions and about 15 to 23 hours of local run: about 3 to 5 days |
 
 E1 goes first and E2 starts from main after E1 merges, because the study reads the merged engine.
