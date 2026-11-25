@@ -156,10 +156,10 @@ applies. Exact texts:
 - A `nan` limit E-value on an object with a finite point (an edited object): the mismatch
   `ValueError` with `{which}` = `limit`.
 - A `CandidateReports` (variable-importance run) whose values are `EValue`: `CapabilityError`,
-  `reason=RefusalReason.API_REDIRECTION`: "confounding() draws the E-value of one estimate, and a
-  variable-importance run holds one E-value per candidate.", alternative "Call
-  cleverly.plotting.confounding(reports[candidate]) or reports[candidate].plot() for one
-  candidate." (precedent `_diagnostics.py:1010-1028`).
+  `reason=RefusalReason.API_REDIRECTION`: "confounding() draws the analysis of one estimate, and a
+  variable-importance run holds one {operation} report per candidate.", alternative "Call
+  cleverly.plotting.confounding(reports[candidate]) for one candidate." (any
+  `CandidateReports`, not only E-values) (precedent `_diagnostics.py:1010-1028`).
 - A non-`EValue` object keeps `confounding`'s `TypeError`, whose text gains the new type:
   "confounding() takes a SensitivityContour, SimulatedConfoundingResult or EValue; got {name}".
 - A contour or surface keyword (`robustness=`, `at=`, `null=` ...) passed with an `EValue` is
@@ -218,7 +218,7 @@ applies. Exact texts:
    - `bounding_factor(x, y)` and `partner(t, x)`, module-level, so tests and the notebook callback
      check the drawn vertices against a formula written once in tests, not this one.
    - `evalue_curves(data, *, max_strength=None, ax=None) -> Figure`: `_core.figure_for(ax,
-     figsize=(6.4, 5.4))`, `_core.style_axes(axis, grid="none")`, curves in `PALETTE[0]` and
+     figsize=(5.6, 5.6))` (near square, so the equal-aspect panel fills the width), `_core.style_axes(axis, grid="none")`, curves in `PALETTE[0]` and
      `PALETTE[1]`, diagonal in `_core.REFERENCE` dotted, marks and direct labels in `_core.INK`
      with a white edge, `axis.set_aspect("equal")`, limits `(1, M)`, `_confounding._header(axis,
      title, subtitle, share)` (it wraps the subtitle and calls `_core.header`), `_core.add_notes`.

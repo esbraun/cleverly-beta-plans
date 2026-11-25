@@ -1,8 +1,30 @@
-# X123 part (b): the dose-response curve in `CausalStudy` (plan, rev 1)
+# X123 part (b): the dose-response curve in `CausalStudy` (plan, rev 2)
 
 Row X123, part (b). Findings: dose-response P2 (`rows/X121/reviews/ex-dose-response.md:74`) and
 UG-10 (`rows/X110/reviews/ug-analysis.md:141`). Code anchors are at cleverly-tmle main `d30703e`
 (0.2.8). No backward compatibility is kept (cleverly-tmle `CLAUDE.md`, "Compatibility").
+Rev 2 is implemented on `origin/main` `95b494c`, where `study.py`, `methods.py` and
+`estimators/dose_response.py` are unchanged since `d30703e`.
+
+## Rev 2 changes
+
+Review: `rows/X123/plan-b-review.md` (0 blockers, 0 majors, 9 minors, 3 nits).
+
+| finding | fix in rev 2 |
+| --- | --- |
+| 1 label witnesses vacuous at n = 400 | label tests declare `support_floor=0.0` and first assert the baseline band reads `supported`, so the `n_multiplier` flip is observed (Section 4) |
+| 2 `learner_folds` needs a Super Learner | witnessed through `planned_fits` candidate counts with a two-candidate Super Learner (Section 4) |
+| 3 preview not registered with its gate | `DoseResponseTMLE._planned_fits` mirrors `fit`'s parameters; `DoseResponseTMLE` joins `engine_classes()` in `tests/unit/_planned_fits_support.py` and `DISPATCHED` in `test_planned_fits_refit.py`; the route count in `test_planned_fits_parity.py` goes from 5 to 6 (Sections 3, 4) |
+| 4 stale continuous-dose texts, missing page | `_continuous_dose_refusal`'s `ipsi`, `rr_tilt` and fallback branches name `DoseResponseCurve`; `docs/user-guide/data-design.md` "Continuous treatment" added to Section 7 |
+| 5 notebook shows refusals, word budget | the notebook shows no refusal; the "not wired" paragraphs go, the refute cell links the technical reference's assessment list in one sentence, and the main path stays under 2,000 words (Section 7) |
+| 6 observed dose outside a declared support | the preflight first refuses an observed dose outside the declared support with the policy route's `DataError` wording (`check_observed_support`), then runs the kernel check; a test each |
+| 7 continuous MSM ignores `treatment_support` | fixed here: the shared helper `refuse_unsupported_doses` runs in the continuous-MSM preflight of `TMLE` and in `identify` for `MSMProjection`, checking the observed doses and every grid dose (item 8, Section 3) |
+| 8 band options misclassified | `inference.multiplier_kind` and `band_reference` are forwarded to `simultaneous_bands`; `dose_response_support` adds a band reason so any band other than Mammen with the normal reference reads `experimental`; `band_scale` stays does-not-apply, its text says the band is on the identity scale |
+| 9 `randomized=True` not addressed | a test fits a randomized continuous-dose study with no adjustment columns, reads the randomized condition words and the label (Section 4) |
+| nit a | the label flag compares data-level names, as `_point_identification` compares design-level names; noted in Section 3 |
+| nit b | assumption 4's plain words say "inside the declared range" once |
+| nit c | the monkeypatch control is replaced by an equal-set subset (reads `supported`) and an empty tuple (reads `experimental`) |
+| Q1-Q6 | the reviewer agrees with each recommendation; adopted as written. The new X95 part is written in `docs/roadmap.md` in the same PR |
 
 ## 0. Sources read
 
@@ -149,8 +171,19 @@ UG-10 (`rows/X110/reviews/ug-analysis.md:141`). Code anchors are at cleverly-tml
    only by policy fits (`causal_data.py:389-392`); a dose-response fit ignores it. A declared
    support that excludes, for some row, a dose inside a pair's kernel support declares that
    positivity fails for that pair. `dose_response_preflight` reads
-   `declared_support_bounds(data)` (`interventions/policy.py:5834`) and refuses (text below). A
-   declared support that covers every pair's kernel on every row changes nothing.
+   `declared_support_bounds(data)` (`interventions/policy.py:5834`). It first refuses an observed
+   dose outside its row's declared support, as a policy fit does (`check_observed_support`,
+   `interventions/policy.py:2677`), then refuses a pair whose kernel the support cuts (text
+   below). A declared support that covers the observed doses and every pair's kernel on every
+   row changes nothing.
+
+8. **Continuous MSM and a declared support (review finding 7).** A continuous-dose
+   `MSMProjection` (or `TMLE(msm=)`) evaluates the outcome regression at each grid dose on every
+   row and ignores `treatment_support` too. The same helper,
+   `refuse_unsupported_doses(data, intervals, subject=...)` in `interventions/policy.py`,
+   runs in `TMLE._preflight_fit_configuration` beside `refuse_continuous_msm_mechanisms`
+   (`tmle.py:4053`) and in `_identify_point` beside its call (`study.py:5058`), with one
+   degenerate interval per grid dose.
 
 ### What is refused, with exact text
 
@@ -165,17 +198,23 @@ Each raise is `CapabilityError` unless marked, built from a `Refusal` constant i
 | `PointTreatment` with a vector treatment | `invalid_declaration` | `"DoseResponseCurve is a curve over one dose, and treatment {name!r} is a vector."` | `"A vector design supports ModifiedTreatmentPolicy with policies=[JointPolicy(...), ...]."` | none |
 | clustered rows, a missing outcome, missing treatment, intermediate, declared mechanism, dose atoms, fewer than 20 distinct doses | as today | the engine texts at `estimators/dose_response.py:673-720`, unchanged, now raised at `identify` | as today | as today (X95, X10) |
 | a dose interval outside the observed dose range | `DataError` | the text at `estimators/dose_response.py:1038-1042`, unchanged, now also raised at `identify` | | |
+| an observed dose outside its row's declared support (dose curve and continuous MSM) | `DataError` | the policy route's text: `"the declared support of node {A!r} excludes {k} observed dose(s) (first: {a} against [{l}, {u}]). The declaration contradicts the data; widen it or correct the dose"` | | |
+| a declared support that excludes a continuous MSM's grid dose on some rows | `invalid_declaration` | `"{k} rows have a declared dose support that excludes grid dose(s) {doses} of the MSM integration grid: the projection averages the outcome regression at doses those rows cannot receive, so positivity fails by declaration."` | `"Declare MSM doses inside every row's declared support."` | none |
 | a declared conditional support that excludes part of a pair's kernel | `invalid_declaration` | `"{k} rows have a declared dose support that excludes doses inside the kernel of pair(s) {names}: the smoothed curve at those pairs averages the outcome regression over doses those rows cannot receive, so positivity fails by declaration."` | `"Narrow the bandwidths or move the doses so every pair's kernel lies inside each row's declared support."` | none |
 | method `collaborative_tmle`, `drtmle` | `implementation_gap` | `"no collaborative or reduced-dimension score is derived for the kernel-smoothed dose-response curve."` | `"Fit method='tmle'."` | F5 |
 | method `adaptive_iptw` | `invalid_declaration` | `"AdaptiveIPTW weights each row by the probability of its own treatment arm, and a continuous dose has no arms."` | | |
 | `sdr`, `ipsi`, `gcomp`, `ipw`, `parametric_gformula`, `riesz_tmle`, `ep`, `atmle` | as today | the existing records of `available_methods` (probe 1), reused unchanged | | |
-| `TMLEMethod` field the curve does not read (models, targeting, inference groups) | `invalid_declaration` (`MethodConfigurationError`) | `"{why}; {group}.{field} does not apply. Remove it."`, with `{why}` per group: models `"the dose-response curve fits an outcome regression and a conditional dose density and reads nothing else of ModelSpec"`; targeting `"each declared pair takes one pooled one-dimensional fluctuation solved to its score, and no mechanism bound enters its clever covariate"`; inference `"the curve reports influence-curve intervals and always reports its multiplier band over the declared pairs"` | | |
-| `cross_fitting.repeats > 1`, `split_plan`, `stratify_by`, `inference.n_bootstrap`, `bootstrap_resampling`, `multiplier_kind`, `models.screen_treatment` (and its `screen_threshold`, `min_retain`) | `implementation_gap` (`MethodConfigurationError`) | `"the dose-response curve does not yet take {group}.{field}: {why}."`, `{why}`: repeats `"a median over repeated splits of each pair's CV-TMLE is not implemented"`; split_plan `"the curve draws its own folds"`; stratify_by `"the curve draws unstratified folds"`; bootstrap `"the curve reports influence-curve intervals and a multiplier band, and no bootstrap"`; multiplier_kind `"the band is the Mammen multiplier band the registered study measured"`; screening `"the dose density reads every adjustment column, or the declared treatment_adjustment= subset"` | `"Fit with the default of this field."` | X95, new part |
+| `TMLEMethod` field the curve does not read (models, targeting, inference groups) | `invalid_declaration` (`MethodConfigurationError`) | `"{why}; {group}.{field} does not apply. Remove it."`, with `{why}` per group: models `"the dose-response curve fits an outcome regression and a conditional dose density and reads nothing else of ModelSpec"`; targeting `"each declared pair takes one pooled one-dimensional fluctuation solved to its score, and no mechanism bound enters its clever covariate"`; inference (`band_scale` only) `"the curve's estimates carry no range, so its band is built on the identity scale"` | | |
+| `cross_fitting.repeats > 1`, `split_plan`, `stratify_by`, `inference.n_bootstrap`, `bootstrap_resampling`, `models.screen_treatment` (and its `screen_threshold`, `min_retain`) | `implementation_gap` (`MethodConfigurationError`) | `"the dose-response curve does not yet take {group}.{field}: {why}."`, `{why}`: repeats `"a median over repeated splits of each pair's CV-TMLE is not implemented"`; split_plan `"the curve draws its own folds"`; stratify_by `"the curve draws unstratified folds"`; bootstrap `"the curve reports influence-curve intervals and a multiplier band, and no bootstrap"`; screening `"the dose density reads every adjustment column, or the declared treatment_adjustment= subset"` | `"Fit with the default of this field."` | X95, new part |
 | `cross_fitting.targeting_scheme="fold"`, `fold_evaluation=True` | `inference_gap` (`MethodConfigurationError`) | `"each declared pair is fluctuated once over every row's out-of-fold predictions, the pooled CV-TMLE of Zheng and van der Laan (2011); a fold-specific fluctuation or a fold-evaluated report of a smoothed pair has no reviewed interval."` | `"Keep targeting_scheme='pooled' and fold_evaluation=False."` | none |
 | `inference.simultaneous=False` | `invalid_declaration` (`MethodConfigurationError`) | `"the curve always reports its band over the declared pairs; simultaneous=False would not remove it."` | | |
 | `assess_score`, `targeting_curve` on the effect | as today | `study.py:5713-5717`, `:5888-5892`, unchanged | | |
 
-`simultaneous=None` and `True` are accepted. The training-fold refusal is science.md's rule
+`simultaneous=None` and `True` are accepted. `multiplier_kind` and `band_reference` are
+forwarded to `simultaneous_bands` (review finding 8); a band other than the Mammen band with the
+normal reference reads `experimental` with the reason `"The registered dose-response study
+measured the Mammen multiplier band with the normal reference; this band uses the {kind}
+multiplier with the {reference} reference."`. The training-fold refusal is science.md's rule
 ("a training-fold fluctuation replacing the pooled one" needs new theory), so it is an
 `inference_gap` with no roadmap item rather than an implementation gap.
 
@@ -209,7 +248,7 @@ worded so `CONDITION_WORDS` maps each recurring one:
    pair's kernel, almost surely, so units at every covariate value receive doses near each
    declared dose"`; a new `CONDITION_WORDS` entry, placed before `"positivity: "`, gives it
    the plain row (`"overlap"`, `"Every group of units that share the adjusted-for values had
-   some chance of every dose near each declared dose, inside the declared interval."`,
+   some chance of every dose near each declared dose inside the declared range."`,
    `"partly"`).
 5. Full summary only: `"the dose interval, the doses, the bandwidths and the kernel are
    declared without reading the data: an interval read from sample quantiles of the dose moves
@@ -267,10 +306,17 @@ All edits in cleverly-tmle; file:line at `d30703e`.
   `restricted_mechanism=data.treatment_covariate_names is not None and set(...) != set(data.covariate_names)`.
   `_experimental_notes` (:872) adds `"experimental: a declared treatment-mechanism subset; no
   registered study measures a restricted dose density"`.
-- `DoseResponseTMLE.__init__` gains `run_id: str | None = None`. `_fit_prepared` builds
+- `DoseResponseTMLE.__init__` gains `multiplier_kind="mammen"`, `band_reference="normal"`
+  (forwarded to `simultaneous_bands`, and to `dose_response_support`, whose band reads
+  `experimental` unless both are the defaults) and `run_id: str | None = None`. The restriction
+  flag compares data-level names (`data.treatment_covariate_names` against
+  `data.covariate_names`), as `_point_identification` compares the design's; they differ only
+  when a constant column is dropped, which the record then still prints (review nit a). `_fit_prepared` builds
   `provenance.record(data, nuisance.folds, random_state=self.random_state, run_id=self.run_id)`.
-- `DoseResponseTMLE._planned_fits(data) -> PlannedFits`: `dose_response_preflight`, the scale
-  refusal, then `plan_nuisances` (`_nuisance.py:2987`) with the resolved learners, the folds
+- `DoseResponseTMLE._planned_fits(data, *, outcome, treatment, covariates, weights, id, strata)
+  -> PlannedFits`, with `fit`'s exact parameters (the `_priced` gate,
+  `tests/unit/test_planned_fits_refit.py:258-275`): the same prepare, `dose_response_preflight`,
+  scale refusal, quadrature and memory preflight as `fit`, then `plan_nuisances` (`_nuisance.py:2987`) with the resolved learners, the folds
   `engine._folds(data, random_state)` and the resolved `density_bins`, wrapped as `PlannedFits`
   the way `TMLE._planned_fits` (`tmle.py:2093`) does.
 - `DoseResponseResult` (:150): new fields after `backend`, all `compare=False`:
@@ -320,7 +366,8 @@ All edits in cleverly-tmle; file:line at `d30703e`.
 
 - `DOSE_RESPONSE_FIELDS` (beside `ATMLE_FIELDS`, :2023): `models.{outcome_learner,
   treatment_learner, density_bins}`, `cross_fitting.{enabled, n_folds, learner_folds}`,
-  `targeting.{fluctuation, q_bounds}`, `inference.{alpha, n_multiplier, simultaneous}`,
+  `targeting.{fluctuation, q_bounds}`, `inference.{alpha, n_multiplier, multiplier_kind,
+  band_reference, simultaneous}`,
   `runtime.{random_state, run_id, n_jobs}`. `DOSE_RESPONSE_GAP_FIELDS` and
   `DOSE_RESPONSE_FOLD_FIELDS` as in Section 1.
 - `dose_response_estimator_kwargs(method: TMLEMethod) -> dict[str, Any]`: refuses a method
@@ -328,8 +375,8 @@ All edits in cleverly-tmle; file:line at `d30703e`.
   `TMLEMethod()`'s defaults with `_differs_from_default` (:1066), classifying each changed
   field as read, gap, fold, `simultaneous=False` or does-not-apply; returns `outcome_learner`,
   `treatment_learner`, `cross_fit`, `n_folds`, `learner_folds`, `density_bins`, `fluctuation`,
-  `q_bounds`, `alpha`, `n_replicates` (`inference.n_multiplier`), `random_state`, `run_id`,
-  `n_jobs`. A field outside every set raises `RuntimeError` naming it, so a new config field
+  `q_bounds`, `alpha`, `n_replicates` (`inference.n_multiplier`), `multiplier_kind`,
+  `band_reference`, `random_state`, `run_id`, `n_jobs`. A field outside every set raises `RuntimeError` naming it, so a new config field
   cannot slip through unclassified.
 - Default folds: `TMLEMethod`'s `CrossFitting` defaults to 10 folds and the engine to 5. The
   route keeps the method default (Section 9, Q3). The label does not read the fold count.
@@ -362,7 +409,12 @@ non-default value on the route and assert (i) the result equals the direct engin
 matching keyword, and (ii) it differs from the default fit (a nonzero witness: estimate, interval
 width, band, label or fold count moves). `n_multiplier=2_000` must flip the binary band from
 `supported` to `experimental`, which also witnesses the draw-count branch of the label through
-the route. `run_id` lands on `result.provenance.run_id`.
+the route. `run_id` lands on `result.provenance.run_id`. Every label test declares
+`support_floor=0.0` and first asserts that the baseline pairs and band read `supported`
+(review finding 1). `learner_folds` is witnessed through `planned_fits`: with a two-candidate
+Super Learner the candidate counts move with it (review finding 2). `multiplier_kind="rademacher"`
+and `band_reference="t"` each equal the direct engine, move the band, and flip its label to
+`experimental`.
 
 **Labels unchanged.** The four rows of the label table (`dose-response.md:219-224`) read the
 same through the route as `dose_response_support` returns, and a pair below the floor reads
@@ -371,15 +423,21 @@ witness that the floor branch reaches the route).
 
 **Restricted mechanism (item 6).** With `treatment_adjustment=("W1",)` on a two-covariate law,
 every pair and the band read `experimental` and the reason names `treatment_adjustment=`; the
-same fit without it reads `supported` (both sides of the new branch). Mutation control: a fit
-whose `restricted_mechanism` flag is forced `False` (monkeypatch) reads `supported`, so the test
-fails if the flag is dropped. The density's design has one covariate column (read from the
+same fit without it reads `supported` (both sides of the new branch). An equal-set
+`treatment_adjustment` reads `supported` and an empty tuple reads `experimental`, which pins the
+proper-subset rule (review nit c). The density's design has one covariate column (read from the
 fitted density's diagnostics).
 
 **Declared support (item 7).** A covering `Support` gives a result identical to no declaration.
 A support that cuts exactly one pair's kernel on some rows refuses, names exactly that pair and
 the row count, and runs before any learner. Nonzero witness: moving the cut inside a second
-pair's kernel adds that pair to the message.
+pair's kernel adds that pair to the message. An observed dose outside the declared support
+raises the policy route's `DataError` first. The same two refusals, and a covering support that
+changes nothing, are tested on a continuous `MSMProjection` (item 8).
+
+**Randomized design (review finding 9).** `PointTreatment(randomized=True)` with no adjustment
+columns fits through the study, prints the randomized condition words, and carries the label of
+its configuration.
 
 **Identification.** The functional's target, axis and `interventions`; `expression`; each
 assumption string; `effect.summary()`'s conditions table shows the four plain rows, overlap with
@@ -407,7 +465,10 @@ intermediate, dose atoms, 19 distinct doses, an interval outside the observed ra
 study protocol was recorded."
 
 **Planned fits.** `effect.planned_fits(...)` counts the fits the route then makes (the
-counting-learner harness the planned-fits tests use), on a Super Learner and a bare learner.
+counting-learner harness `tests/unit/_planned_fits_support.witness` and `check`), on a Super
+Learner and a bare learner. `DoseResponseTMLE` joins `engine_classes()` and `DISPATCHED`, so
+`test_every_engine_defines_a_preview_beside_its_fit` and the preview-parity replay of every
+`assert_refused_before_any_call` refusal cover it; the refusal tests use that helper.
 
 **Round trip.** `result.save` and `cleverly.load` keep `identified_effect`, `method`,
 `parameter_keys`, `provenance` and every assessment row's status.
@@ -488,6 +549,10 @@ finding, `python -m tests.prose --update`, `accepted: <reason>` rows in `tests/p
   declared-support and restricted-mechanism rows. "Support label": a sentence and a row for the
   restricted mechanism. "Validation": rows for the route-equivalence and forwarding tests; fix A1
   (:287-289, the npcausal study has reported) since the paragraph is touched.
+- `docs/user-guide/data-design.md` "Continuous treatment" (:250): name the smoothed curve
+  beside the modified treatment policy (review finding 4).
+- `docs/technical-reference/msm-projections.md`: one row for the declared-support refusals of
+  item 8.
 - `docs/technical-reference/scope-and-refusals.md:273-293`: the design and method refusals of
   Section 1, by link to `dose-response.md` for the shared engine rows.
 - `docs/technical-reference/index.md:57`: add `study.py` to the code column.
@@ -498,13 +563,14 @@ finding, `python -m tests.prose --update`, `accepted: <reason>` rows in `tests/p
   `CausalStudy` docstrings that list designs and estimands, `IdentifiedEffect.estimate` return
   type, `dose_response_support`'s new parameter, `DoseResponseTMLE(run_id=)`.
 - `docs/examples/dose-response.ipynb`: cells `identify` (11), `estimate` (15) and `refute` (26):
-  build the `StudyProtocol` and `CausalStudy`, print `effect.summary()` for the conditions,
-  estimate through the study, and say the refutation and bound rows report their refusals with
-  the roadmap items. Run `pytest -q tests/unit/test_documentation_runtime.py -k dose-response -m
+  build the `StudyProtocol` and `CausalStudy`, print the identified question for the conditions,
+  and estimate through the study. The notebook shows no refusal: the refute cell's "not wired"
+  paragraph becomes one sentence that links the technical reference's "Assessing the curve".
+  The markdown main path stays under 2,000 words (trim elsewhere if the study step adds words). Run `pytest -q tests/unit/test_documentation_runtime.py -k dose-response -m
   slow`. The notebook stamp refresh stays with the release (finding S6).
 - `docs/examples/index.md:157-161`: drop "its estimator does not run inside `CausalStudy`".
-- `docs/roadmap.md`: X95 gains a part for the study-route gaps (other designs, repeats, split
-  plans, stratified folds, bootstrap, other multipliers, treatment screening), each refusal of
+- `docs/roadmap.md`: X95 gains a part, written in this PR, for the study-route gaps (other designs, repeats, split
+  plans, stratified folds, bootstrap, treatment screening), each refusal of
   Section 1 that names X95 citing it; the X95 summary row (:110) mentions it.
 
 ## 8. Order of work
@@ -527,6 +593,8 @@ Depends on nothing else in X123. Part (a) touches `methods.py` routing for other
 lands first, reuse any per-field classification helper it adds rather than a second one.
 
 ## 9. Open questions
+
+Resolved in review: the reviewer agreed with each recommendation below, and rev 2 adopts them.
 
 - **Q1. Wrapper or bare declaration?** Accept `DoseResponse` itself as the estimand (give it
   `name` and `definition`), or wrap it in `DoseResponseCurve`. Recommend the wrapper: it follows
@@ -551,3 +619,15 @@ lands first, reuse any per-field classification helper it adds rather than a sec
   here: P2 asks that each result be tied to the study description, and the full summary is
   where every other study result prints it. The result does not become a `CausalResult`:
   `contrast` and `ratio` stay absent until X95's contrast part.
+
+## Implementation notes (branch `claude/x123-b`)
+
+- Finding 7 did not need a new check. `TMLE._preflight_fit_configuration` already refuses
+  `treatment_support=` or `dose_atoms=` without `policies=` before any learner, so a continuous
+  MSM never ignored a declared support. Item 8's MSM helper was dropped. A test witnesses the
+  existing refusal on `MSMProjection`, and `msm-projections.md` states it in a row.
+- `CrossFitting(stratify_by=...)` other than `"none"` is refused when the group is built (F32),
+  for every fit, so it never reaches the curve's gap list. It stays classified there, and the
+  docs give the F32 refusal rather than X95 (e).
+- `learner_folds` is witnessed through `planned_fits` with the default library (counted
+  unfitted), because a user-built Super Learner fixes its own folds.
