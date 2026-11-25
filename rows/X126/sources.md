@@ -10,7 +10,7 @@ claim. "Not read" means exactly that, and nothing below rests on it.
 | item | status |
 | --- | --- |
 | Iván Díaz, "Longitudinal causal inference under informative missingness using the self-censoring model", **arXiv:2610.09234v1** (stat.ME, 6 Oct 2026), 3,117 lines of extracted text | Read the abstract, Sections 1 to 6 (pp. 1-26) in full, the Appendix A.2 finite-dimensional examples (Examples 1 to 5) and Assumption 16 of A.6. **The proofs (Appendix A.3 to A.7 and B.1 to B.8) were not read line by line.** v1 only; no published version exists to my knowledge. The paper has **no simulation study, no data application and no software link** in v1 (searched for "simulation", "application", "R package", "github": none; the Conclusion lists "more extensive evaluations of the finite-sample performance" as future work). |
-| Susmann, Williams, Liu, Young and Díaz (2025), "Computationally and statistically efficient estimation of time-smoothed counterfactual curves", arXiv:2509.26554 | **Not read** (abstract seen). The paper builds its curve estimator on it ("pool-and-smooth"), so the mechanics of pooling are described here only as this paper summarises them. |
+| Susmann, Williams, Liu, Young and Díaz (2025), "Computationally and statistically efficient estimation of time-smoothed counterfactual curves", arXiv:2509.26554 | **Read afterwards: see `sources-2.md`.** The paper builds its curve estimator on it ("pool-and-smooth"), so the mechanics of pooling are described here only as this paper summarises them. |
 | The nuisance-learning literature it cites (Muandet et al. 2020, Lewis and Syrgkanis 2018, Kallus et al. 2021, Bennett et al. 2023, Hines and Miles 2025, Miao et al. 2024, Chen et al. 2023, Li et al. 2023) | Not read. |
 
 Roadmap and tracker context was read from `docs/roadmap.md` on cleverly-tmle `main` at `49d57a71` (2026-11-25) and
@@ -68,7 +68,7 @@ backward MTP recursion. Under full-history adjustment the recursion gets a visit
   parameter is pathwise differentiable with gradient `D = D^seq + D^br`, where `D^seq` is the usual Díaz et al.
   (2023) sequential-regression term `Σ_s Ω_s {ϕ_{s+1} − m_s}` plus `q_1 − ψ`, and **`D^br(O) = −λ_t(A_t, H_t){R_{t+1} β_t(H_t, C_{t+1}) − 1}`** (display after Theorem 2, p. 11) is the contribution of estimating the bridge. `λ_t` solves the **adjoint equation** `T*_t λ_t = φ_t`. The paper does not project onto the tangent space: "Estimation based on these gradients does not necessarily attain the semiparametric efficiency bound ... a task we leave for future work" (Conclusion).
 - **Second-order remainder (Propositions 1 and 2).** Observed-history: `|R_{t,2}| ≤ Σ_s ‖ω̂_s − ω_s‖ ‖m̂_s − m_s‖ + ‖λ̂_t − λ_t‖ ‖β̂_t − β_t‖` (L2(P) norms; uniformly bounded density ratios, bridges, representers and regressions assumed). Full-history: four terms: visit-time and no-visit policy density ratio errors times regression errors, the bridge-adjoint product at each time, and **mixed products of bridge errors across times** (`Σ_{r<s} ‖β̂_r − β_r‖ ‖β̂_s − β_s‖`) "specific to the full-history recursion". Root-n inference needs `R_{t,2} = o_P(n^{−1/2})` and cross-fitting.
-- **Estimator (displays (7) and (21)).** `ψ̂_{t+1} = ψ̂^{seq}_{t+1} + n^{−1} Σ_i D^{br}_{t,j(i)}(O_i)`. The first term is "the cross-fitted **longitudinal TMLE or sequentially doubly robust (SDR) estimator**" of Susmann et al. (2025) built on pooled-and-smoothed regressions, "treating the fitted bridge function as fixed within each training fold". The second term is an **additive one-step correction** for the bridge. So the final estimator is a **TMLE/SDR estimator for the sequential part plus a one-step add-on**, not a single substitution estimator; the paper itself lists targeted and one-step and double-ML estimators together as admissible (Section 3, before Theorem 3).
+- **Estimator (displays (7) and (21)).** `ψ̂_{t+1} = ψ̂^{seq}_{t+1} + n^{−1} Σ_i D^{br}_{t,j(i)}(O_i)`. The first term is "the cross-fitted **longitudinal TMLE or sequentially doubly robust (SDR) estimator**" of Susmann et al. (2025) built on pooled-and-smoothed regressions, "treating the fitted bridge function as fixed within each training fold" (but Susmann et al. give only an SDR estimator: `sources-2.md`). The second term is an **additive one-step correction** for the bridge. So the final estimator is a **TMLE/SDR estimator for the sequential part plus a one-step add-on**, not a single substitution estimator; the paper itself lists targeted and one-step and double-ML estimators together as admissible (Section 3, before Theorem 3).
 - **Inference.** Pointwise standard errors from the empirical variance of the cross-fitted gradients; **simultaneous confidence bands across outcome times** from the joint **multiplier bootstrap** of the gradients (as in Susmann et al. 2025); the covariance across outcome times is `Σ_{tr} = cov{D_t(O), D_r(O)}` (Section 3.2).
 - **Pool-and-smooth (Section 3.2, 4.4).** The regressions `m_{t+1,s}` for all outcome times `t+1` and recursion steps `s` form a lower-triangular array; regressions at the **same lag `ℓ = t − s`** (the same number of backward recursion steps from the terminal regression) are pooled into one regression with **calendar time `t` as a predictor** (`m_ℓ(a, h, t)`), fitted diagonal by diagonal from `ℓ = 0` up. A learner saturated in `t` recovers separate fitting; smoother learners "borrow information across outcome times", useful "if the outcome is sparsely measured at any given time `t`".
 
@@ -103,13 +103,13 @@ backward MTP recursion. Under full-history adjustment the recursion gets a visit
 ### Fits (ordered by how little new theory they need)
 
 1. **Pooled sequential regressions across outcome times for multi-horizon `LTMLE`/`SDR` curves (pool-and-smooth).**
-   The mechanism is in Susmann et al. (2025), which this paper only summarises; the lag-`ℓ` diagonal pooling with calendar time as a
-   predictor, cross-fitted TMLE or SDR on the pooled regressions, and a **joint multiplier-bootstrap band** over horizons. This is a
-   TMLE-compatible construction (the paper states the first term of its estimator as "the cross-fitted longitudinal TMLE or
-   SDR"), applies to the shipped sequential estimators, and is independent of missing data. **Needed first: read Susmann et al.
-   (arXiv:2509.26554), which is not in the plans repo.** The roadmap has no item for it (no match for Susmann,
-   pool-and-smooth, or time-smoothed in `docs/roadmap.md` or `TRACKER.md`). **[derivation]** It would touch the `LTMLE` and
-   `SDR` multi-horizon curve and the survival curve bands (X91, X92), and its study cost is the usual sample-size ladder.
+   The mechanism is in Susmann et al. (2025), which this paper only summarises: lag-`ℓ` diagonal pooling with calendar time as a
+   predictor, and a **joint multiplier-bootstrap band** over horizons. **Correction after reading Susmann et al. (see
+   `sources-2.md`): their estimator is a cross-fitted SDR estimator with an isotonic calibration step, not a TMLE.** Díaz (2026) writes
+   "cross-fitted longitudinal TMLE or sequentially doubly robust estimator" for the first term of his estimator, but Susmann et al.
+   give no TMLE variant. A TMLE-first pooled version would need its own derivation (`sources-2.md`, section 5). The roadmap has no item
+   for it (no match for Susmann, pool-and-smooth, or time-smoothed in `docs/roadmap.md` or `TRACKER.md`). **[derivation]** It would touch
+   the `LTMLE` and `SDR` multi-horizon curve and the survival curve bands (X91, X92).
 2. **Policies defined on the visit process with a known continuation rule (grace period, escalation at visits, random
    continuation), as declarations, under the MAR special case.** **[derivation]** If the visit mechanism is MAR
    (`R_{t+1} ⫫ C_{t+1} | H_t, A_t`), the bridge is `1 / P(R_{t+1} = 1 | H_t, A_t)`, an ordinary inverse-probability-of-observation
@@ -151,11 +151,11 @@ backward MTP recursion. Under full-history adjustment the recursion gets a visit
 
 The paper is mostly **new identification and estimation theory for a visit-contingent, missing-not-at-random longitudinal MTP**, and
 for the shipped MAR-based `LTMLE`/`SDR` machinery its directly usable pieces are (1) pool-and-smooth multi-horizon curves with
-simultaneous bands (mechanics in Susmann et al. 2025, to be read), and (2) policy declarations that read the counterfactual visit
+simultaneous bands (Susmann et al. 2025, read in `sources-2.md`: an SDR estimator, not a TMLE), and (2) policy declarations that read the counterfactual visit
 with a known continuation rule. The shadow-variable MNAR route is a larger bet: untested, with a restrictive range condition and
 a non-TMLE correction term.
 
 ## 5. Not read
 
-The proofs (Appendix A.3 to A.7, B.1 to B.8) beyond what is quoted; Susmann et al. (2025); every cited nuisance-learning paper; the
+The proofs (Appendix A.3 to A.7, B.1 to B.8) beyond what is quoted; every cited nuisance-learning paper; the
 package source; any author software (none is announced).
