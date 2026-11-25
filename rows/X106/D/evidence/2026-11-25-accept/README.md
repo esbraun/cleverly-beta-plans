@@ -58,7 +58,8 @@ equal across arms and equal to `n_jobs=1`.
 The review fixes change `_target` (each cell's per-row arrays are rebuilt per stage), so M1 ran
 again, 7 pairs, against main (`recheck-M1.jsonl`): traced post-nuisance peak 1,478 MiB vs 67 MiB,
 ratio 21.93, bound 21.93 (threshold 5): PASS. Digests equal. The other cells' code paths are
-unchanged by the fixes except the sparse density guard's count, which moves no measured cell.
+unchanged in kind by the fixes (the whole-fit cells run the rebuilt `_target`, small O(n) work at
+3 pairs) except the sparse density guard's count, which moves no measured cell.
 
 ## Notes on the statistics (review m2, m4)
 

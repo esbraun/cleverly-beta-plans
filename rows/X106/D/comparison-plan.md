@@ -40,6 +40,8 @@ Candidate `claude/x106-part-d` at `00716003` (on main `6e5779da`).
 | m6, m7 | superseded by the J2d recalibration inside part D (coordinator relaying Eric's standing rule, 11-25): the binned continuous families are refitted on the candidate (`evidence/2026-11-25-j2d-recal/`), and the over-count text goes with it. |
 | m8 | "today's count" renamed "the untiled count"; one-level assumption now raises. |
 | m9 | `sphinx-build -W --keep-going` passed locally on the fixed branch. |
+| re-review N1 (few bins: sparse count above dense) | the sparse route also needs its count below the dense table's (`_sparse_route` takes `n_hazards`); route-table test covers few bins; the bitwise liblinear test asserts its fixture takes the sparse route (40 bins). Commit after `00716003`. |
+| re-review N2 | README says "unchanged in kind"; no rerun (margins wide, M1 rechecked). |
 
 ## 0. Rev 3: changes after design review 2 and implementation
 

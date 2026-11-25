@@ -233,3 +233,108 @@ M1 (J1 pairs against a bypassed baseline, or withdrawal in a plan revision, and 
 statement), M2, M3, M5 and M6 (witnesses), M4 (fix it, or document the many-cell region and
 correct `_CELL_ARRAYS`'s comment), and m1 and m9 (docs). The minors m2 to m8 can land with the
 README and plan update.
+
+## Re-review (candidate `00716003`)
+
+Inputs: `git diff d0710026..00716003` (one commit: "Rebuild dose-response cell rows per stage;
+count the sparse build; add D review witnesses"), plan section 0a, the updated packet README,
+`pilot-J1.jsonl`, `accept-J1.jsonl`, `pilot-J1-refused.jsonl`, `recheck-M1.jsonl` and
+`evidence/2026-11-25-fixes/many_cells.out`. The worktree is clean at `00716003`.
+
+### Verdict: ACCEPT WITH FIXES (one small item, N1)
+
+Every finding from the first review is resolved or properly dispositioned. One new issue came in
+with the M3 fix. The sparse guard's per-record term now exceeds the dense width when the bins are
+few, so for a liblinear learner the guard can refuse a request that main's dense count accepts.
+The fix is one line.
+
+### Checks I ran
+
+- **Targeted tests.** `test_dose_response_tiles.py`, `test_dose_response.py`,
+  `test_density_long_design.py` and `test_counterfactual_row_designs.py` gave 204 passed.
+- **Cross-arm identity, rerun on `00716003`.** The fixture is the same as before: 7 strata,
+  weights, binomial outcome, n = 5,003, `n_jobs` 1 and 2, cross-fitted and in sample. The hash
+  covers psi, SE, influence curves, quadrature shift, `repr(pair_support)` and `repr(band)`.
+  Base and candidate both gave `5579bb9714b2fe8f`.
+- **Many cells, in my own setup from M4** (n 20k, 150 strata x 4 pairs, traced from `_target`
+  entry to band exit). The candidate now peaks at 422 MiB, down from 828 MiB. The base peaked at
+  489 MiB.
+- **Source mutations of `_node_pass`, run against the new support witness.** Reading all rows in
+  mixed tiles (`g_block[chosen]` replaced by `g_block`) is killed. Treating a mixed tile as whole
+  (`chosen.all()` replaced by `chosen.any()`) is killed. Dropping the zero-density reduction
+  survives this witness, as expected, because the refusal tests own that case.
+- **Sparse build peak against the new count** (`_long_expansion(..., sparse=True)`, tracemalloc).
+  Peak/count was 0.87 (K 60, p 4), 0.85 (K 12, p 4), 0.94 (K 60, p 20), 0.87 (K 200, p 1),
+  0.81 (K 3, p 1), 0.68 (K 60, p 4, half the covariates zero) and 0.93 (K 400, p 8). The count
+  always covers the peak.
+- **J1, recomputed with `size.py`.** The pilot ratio was 0.734 (s80 0.082), giving n = 7. The
+  acceptance mean ratio is 0.747 with a bound of 0.790 against a limit of 1.10: PASS. All 24
+  records show the expected HEAD (`6e5779da` or `00716003`), `clean: true`, the arm's own
+  `cleverly_file` and the bypass flag. The digest `1361d240baf2` is equal across arms and equal to
+  `n_jobs=1`. `children_peak_rss_mib` now reads 18 to 19 MiB, because HEAD is read before the
+  imports.
+
+### First-review findings
+
+| finding | status | evidence |
+| --- | --- | --- |
+| M1 J1 | resolved | Paired against main with its budget lifted (`cell.py:117-120`, `dr.NODE_MEMORY_BUDGET = 2**62`, set in both arms and harmless for the candidate). Pilot-sized n = 7, PASS. Worker RSS is sampled from psutil descendants every 50 ms (`cell.py:123-152`): summed peak 2,759 vs 1,626 MiB, largest worker 1,299 vs 592 MiB. The README corrects the 214 MiB statement. |
+| M2 vacuous D3 sweep | resolved | `_preflight_memory` is now called directly (`test_dose_response.py` `_preflight` and its parametrized cases). The cases separate `min` from `max`, from `new` alone and from `old` alone, and check the explicit budget at and one byte above. The held term is pinned by difference. |
+| M3 sparse undercount | resolved, but see N1 | `_record_columns` adds `p + 84` bytes per record (`density.py:1464-1476`). W5 checks peak <= count <= 1.5 peak on three fixtures and includes the CSR-only mutation. A real liblinear fit completes at the count and refuses one byte below it. |
+| M4 many-cell regression | resolved | `_CellRows` rebuilds the per-row arrays at each stage (`dose_response.py:134-155`, `1456-1463`, `1501`). Measurements: 600 cells 417.5 vs 417.2 MiB in the packet (422 vs 489 in my setup), 160 cells 148 vs 247, 12 cells 63 vs 196. Digests are equal. The `_CELL_ARRAYS` comment is corrected. |
+| M5 witnesses | resolved | Fold storage is checked against the independently predicted observed outcome at rows whose dose is a node (cross-fitted, `n_jobs=2`, in sample, logistic), with position and fold-swap controls. W9 compares bytes per rule and cell in report order, against a whole-matrix product. The per-stratum minimum test uses a rare stratum and a no-strata case, and both branch mutations are killed (above). |
+| M6 W10 | resolved | `TILE_BYTES` is forced to 256 KiB. The `whole` mutation, which gathers `(n, K)` during the pass, pushes the peak above the count. |
+| m1 docs | resolved | `dose-response.md:163-166` and `scope-and-refusals.md:288` match `node_memory`: held term plus 1.25 x the max of three terms. |
+| m2, m4, m5 | resolved | README notes; `REVISE(>30)`; `clean` field from the J1 rerun on. |
+| m3 | accepted | The README states the band and pair-support gap and points to my cross-arm match. That match was rerun above. |
+| m6, m7 | out of scope | Superseded by the J2d recalibration inside part D. |
+| m8 | resolved | The docstring says "the untiled count". `fit_nuisances` raises on more than one level (`_nuisance.py:2958-2959`). |
+| m9 | not verified here | The plan reports `sphinx-build -W --keep-going` passing locally. I did not rerun it. |
+
+### `_CellRows` and the errstate
+
+The arrays are rebuilt by the same deterministic expressions in the same order
+(`(codes == s).astype(float)`, `weights * mask`, `curve.weight`, `np.divide(..., where=)`,
+`omega / omega.mean()`), so each rebuild is bitwise the array it replaces. The tile witness against
+`target_pair` and the cross-arm hash both confirm this. The `errstate(divide="ignore")`
+(`dose_response.py:151-152`) suppresses only x/0 with x nonzero. The `where=weight_obs != 0`
+already skips unweighted rows, so a divide-by-zero can occur only at a weighted row with
+`g_obs == 0`. That is exactly the `observed_zero` condition. Such a cell is never solved and never
+enters the node pass. In the report loop it raises before the second `_CellRows.of` call
+(`:1482-1501`). A NaN density raises "invalid", which is not suppressed, and `omega.mean()` sits
+outside the context. The errstate therefore hides nothing on a path that produces a number. The
+cost is three rebuilds per cell (O(n) each), which is negligible next to the node pass.
+
+### New findings
+
+**N1 (minor, fix before merge). With few bins the sparse route now counts, and holds, more than
+the dense design.**
+The sparse count is `ceil((13p + 112) / 8)` columns per record, and the dense count is
+`p + n_hazards`. They cross near `n_hazards ~ 0.6p + 14`. On the refined grid (n 20k, p = 4),
+`density_bins` 3, 5 and 8 give `n_hazards` 7, 14 and 19, so the dense counts are 11, 18 and 23
+columns against a constant 21 for sparse. Measured per-record build peaks at p = 4: K 6 gave
+dense 101 B and sparse 143 B; K 10 gave 131 vs 142; the routes break even near K 14; K 30 gave
+290 vs 146. So for an exact-type liblinear learner with `density_bins` up to about 7:
+- `_refuse_unaffordable` counts up to about 2x what main counted (main's dense width is unchanged
+  in the candidate). The guard can therefore refuse a request that main accepts. That moves a
+  refusal the wrong way under plan 2.1 R2, though only at tens of millions of rows.
+- The build holds up to about 40% more than the candidate's own dense build would. It is still
+  less than main's two-table build.
+
+The fix: take the sparse route only when its count is below the dense count, for example by
+adding `and _record_columns(p, n_hazards, False, True) < _record_columns(p, n_hazards, False, False)`
+to `_sparse_route`, or by passing `n_hazards` in. liblinear is bitwise on either design, so the
+change moves no value. Add a route-table case at few bins to
+`test_only_liblinear_logistic_regression_takes_the_sparse_design`. M4 (growing bins) and C1s are
+unaffected.
+
+**N2 (note). M2, T2, S1, M3, M4, M5 and C1 to C3 were measured on `d0710026`.**
+The README says the fix changes no other cell's path. That holds for the density cells. The
+whole-fit cells (M2, T2, S1, C1 to C3) do run the changed `_target`, but at 3 pairs the rebuild
+adds three O(n) passes per cell against margins of 0.836 vs 1.05 (T2) and 3.15 vs 1.5 (M2).
+The recheck of M1 on `00716003` (ratio 21.93) covers the section the fix touched. No rerun is
+needed. The README should say "unchanged in kind" rather than "unchanged".
+
+### Required before merge
+
+N1, plus the docs build (m9) in CI.
