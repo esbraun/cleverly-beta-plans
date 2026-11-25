@@ -141,7 +141,6 @@ references still resolve.
 | 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
-| 97 | Fix-20 Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | claimed; plan in `rows/Fix-20/` | cloud thread "Fix correlation screening defaults" | plan |
 
 ## Study queue
 

@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-20 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 97 | Fix-20 Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | claimed; plan in `rows/Fix-20/` | cloud thread "Fix correlation screening defaults" | plan |
+
 ### X107 (closed 2026-11-25)
 
 | order | row | status | owner | next step |
