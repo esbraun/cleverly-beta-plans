@@ -1,6 +1,6 @@
 # X108 plan: example notebooks, shared upkeep, word budget and freshness guards
 
-Rev 2, 2026-11-25 (review 1 applied: `reviews/plan-review-1.md`; the finding numbers are cited as R1-n), against cleverly-tmle main `95b494c8` (0.2.8). Scope: `rows/X108/scope.md`.
+Rev 2, 2026-11-25 (review 1 applied: `reviews/plan-review-1.md`; the finding numbers are cited as R1-n), against cleverly-tmle main `95b494c8` (0.2.8). Rev 3, 2026-11-25: section 10 plans PR 5 and PR 6 against main `86db1420`, after PRs 1 to 4 merged and X124 closed. Scope: `rows/X108/scope.md`.
 Evidence: the review files under `rows/X118` to `rows/X122` `reviews/`.
 
 ## 0. What was measured on main `95b494c8`
@@ -250,4 +250,127 @@ notebooks), the GS-S1 pattern, MP-S1, EC-01 to EC-03.
 3. Should summary cells also be scoped? Recommended no: they restate section results, and the
    section readings they restate are scoped. Kept inside this row, not a new roadmap row
    (project rule; R1-15): PR 6 scopes At a glance to the estimate cell (as `example-notebooks.md:83` already says) and
-   key `UNPRINTED_DECIMALS` to cells.
+   key `UNPRINTED_DECIMALS` to cells. Rev 3: PR 2 already keyed `UNPRINTED_DECIMALS` to cells;
+   section 10.2 replaces "the estimate cell" with "the main path" and says why.
+
+## 10. Rev 3: PR 5 and PR 6
+
+Measured on main `86db1420` and `8394abfb` (cloud) by running each notebook's cells in one process
+and calling the checks on every fitted result. Review 3 (`reviews/plan-review-3.md`, cited R3-n):
+implement after fixes; the fixes are applied below.
+
+### 10.1 PR 5 (part f): check the fit over time
+
+**What exists.** None of the five longitudinal pages (`weekly-outcomes`, `sequential-offers`,
+`sequential-pricing`, `longitudinal-survival`, `discharge-to-readmission`) calls
+`covariate_balance`, `plotting.weights`, `plotting.overlap`, `diagnostics.truncation_curve` or
+`diagnostics.influence`. Each one prints `assess().report("support")`.
+
+**What runs** (each call takes about a second):
+
+| page | balance over time | weights figure | weight-cap curve | influence rows |
+| --- | --- | --- | --- | --- |
+| weekly-outcomes, longitudinal-survival, discharge-to-readmission | runs | runs | runs | runs |
+| sequential-offers | runs | needs `regimens=` (5 regimens, at most 3 per panel) | refused at any cap of 0.02 or more: capping a probability the design declares moves the estimate with no gain in variance, and 0.0156 is the discount plan's three-week probability (0.25 cubed). A grid below 0.0156 still moves the estimates through the estimated consent model (R3-3) | runs |
+| sequential-pricing | refused: the prices are a continuous treatment (state once, from the message; R3-4) | runs | runs | runs |
+
+**The template** (R3-16). On each page, a lesson under "Go deeper" titled "Weights and balance week
+by week" (or the page's time unit), so it does not repeat the main-path "Check the weights and the
+models". It has two code cells, each followed by its reading, all inside the lesson, so the
+section-scoped narration check ties each reading to its own outputs. The lesson sits after every
+refit cell's bindings and reads only names that non-refit cells bind (R3-13), so `REFIT_CALLS` and
+the fast tier's split stay as they are.
+
+1. **Balance.** `sensitivity.covariate_balance(result).average(over="history")` printed for the
+   confounding and censoring checks, before and after weighting. The averaged statistic is the one
+   to read. The largest difference in a single stratum can grow after weighting while the average
+   falls (weekly-outcomes' tracking-loss check: 0.475 to 0.741 per stratum, 0.243 to 0.068
+   averaged; R3-1). The reading defines a standardized difference in plain words. It says the
+   feedback rows (an earlier treatment against a later covariate) stay or grow by design, because
+   weighting does not remove a treatment's own effect on later records. It says balance covers only
+   the recorded covariates, so it is not evidence against a missing confounder.
+2. **Weights.** `plotting.weights(result, regimens=...)` for at most three regimens, the ones the
+   main answer compares, with `plotting.overlap(result, regimen=..., censoring=True)` for the main
+   regimen where it adds to the reading (R3-6; otherwise the reading says why not). The same cell
+   prints the plotted per-week weight summary, so the figure has its non-image companion in its
+   own cell (R3-5).
+3. **Cap curve.** `result.diagnostics.truncation_curve(bounds=...)` with the page's own grid. The
+   curve prints no standard errors, so the cell divides each move by the full fit's standard error
+   and prints that (R3-7). The reading says the curve shows how much a week's estimate leans on its
+   largest weights, and that it is not a validity check. Where the fit refuses a pair, the reading
+   gives the refusal's reason in one sentence, taken from the message.
+4. **Influence.** `result.diagnostics.influence()` rows for the estimates the main answer reads at
+   the last time point. The reading defines "influence" in plain words. It says the effective-rows
+   figure is the information behind that interval, a different quantity from the support report's
+   effective sample size, and names both (R3-7).
+
+`interpret` gains at most one sentence on what the lesson found. The five pages have 24 to 28
+main-path words left (R3-12), so each sentence is paid for by an equal trim, and the gate holds.
+
+**Tests.** None of the calls is in `REFIT_CALLS`, so the cells run in the fast tier. Each
+callback's `check` asserts what the readings claim, read from the namespace, with ranges rather
+than exact values for counts that the stored text also prints (R3-14). For example, the averaged
+confounding difference after weighting is below its before value, and the narrated cap moves are
+under the stated number of standard errors. Each of the five notebooks is re-executed, and the fast
+and slow semantic tests are run for each.
+
+**Dev guide.** `example-notebooks.md` gets a row in its checks table: "weights and balance over
+time (longitudinal fits)", with the calls above and how to read them, including the three cautions
+from step 1 and the one from step 3.
+
+**MBT-15 (R3-2).** Two rows in the "Sensitivity analysis for each kind of fit" table:
+- **Parametric g-formula.** Refit without one recorded covariate at a time and print each move in
+  standard errors (a benchmark, not a bound). `simulated_confounding()` runs on a g-formula fit
+  under the same condition as the longitudinal TMLE row (no time-varying covariate after the first
+  decision). model-based-over-time's fit has one, so it is refused there. Every other entry point
+  and the truncation curve are not available; each reason is quoted from the `AssessmentItem` text.
+- **Structural nested mean (blip) fit.** The same refit benchmark. Every `cleverly.sensitivity`
+  entry point is not available, with no omitted-variable bound or E-value (no representer is
+  derived), stated in one sentence.
+
+**Controlled direct effect (EPI group 5; R3-11).** A row for a point fit with an intermediate
+(`ControlledDirectEffect`). The omitted-variable bound is a bound only in the registry's O2
+configuration. `evalue()` reads each arm, and its confidence-limit E-value is descriptive.
+`simulated_confounding()` runs on the intermediate and outcome axes only (F15). `marginal_bounds`
+refuses (X87). Each fact is checked against `population-impact`'s `direct_fit` and the code before
+the row is written.
+
+### 10.2 PR 6 (part g): shared wording
+
+1. **Refusal reasons (R3-10).** The grep terms are `refus`, `not defined`, `no derivation`, `is not
+   derived`, `has no bound` and `has no derivation`, over the markdown of the 22 notebooks. The site
+   list (21 sentences for `refus`, plus the others) is committed as `rows/X108/claims/refusal-sites.md`,
+   with each site's verdict against the code. Each wrong reason is rewritten from the message the
+   code raises. The known wrong one is WO-S2: weekly-outcomes' `sensitivity-reading` says the replay
+   is refused because "a weekly outcome is a time-indexed process for which that shift is not
+   defined". The code's first reason is that each node's outcome enters the next node as a covariate
+   (`sensitivity/_simulated_confounding_longitudinal.py`, roadmap F13). The fix links F13 and F16,
+   and adds one sentence that the tracking-loss tilt is refused for a longitudinal fit (F16 part d).
+   Each rewritten reason gets a callback check that calls the refused entry point, catches the
+   `CapabilityError`, and asserts that its message carries the phrase the prose paraphrases. That
+   ties the prose to the code, not to itself.
+2. **TR-EV-04 (R3-15).** The adaptive-IPTW record's `pending_reference` is X117 part (b)'s decision
+   (and X124 (f) in the roadmap), and that decision is still open. randomized-pilot's
+   `method-evidence` says the comparison with `drtmle` "is pending". It becomes: "This study does not
+   run the R package; a separate study, [adaptive IPTW against drtmle](...), compares the two on the
+   same simulated data." That is true under either reading. The record is not touched.
+3. **Summary scope (R3-8).** `title` and `interpret` read only the code cells on the main path,
+   before "## Go deeper", found with the same heading match the word-budget gate uses. A summary
+   that quotes a lesson declares the quote in `NARRATION_SOURCES`. Measured on main: 3 decimals
+   need a declaration (discharge-to-readmission `interpret` 2.15 and 4.1, separable-effects `title`
+   -16.5). "The estimate cell" in `example-notebooks.md` is too narrow, because interventions' At a
+   glance quotes three fits, each from its own estimate cell, as the page's outline intends. These
+   are reworded to "the printed numbers of the main path": the outline row, `example-notebooks.md`
+   lines 86 to 87 ("may quote any cell"), the `SUMMARY_CELLS` comment and the `narration_scopes`
+   docstring. A mutation control shows that a summary quoting an undeclared lesson number fails.
+
+**Discharged findings.** The plans PR for rev 3 marks WO-U2, WO-U3, WO-U4, WO-U9, MBT-15 and WO-S2
+(X119) and the EPI sensitivity-table note (X118) as covered by X108. TR-EV-04 stays with X117 (b),
+apart from the notebook sentence.
+
+**Order (R3-9).** X124 is closed, so the dependency in section 8 is met. PR 6 merges first: it is
+smaller, and it sets the summary rule that PR 5's new `interpret` sentences must meet. PR 5 then
+brings in main. Both edit `weekly-outcomes.ipynb` (PR 6 its `sensitivity-reading`, PR 5 a new
+lesson and `interpret`), so merging in that order avoids a notebook conflict. PR 5, landing last,
+removes X108 from `docs/roadmap.md` and adds its row to the delivered page. The roadmap's X108
+entry gains the part (g) line it lacks (R3-15).
