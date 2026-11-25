@@ -1,0 +1,9 @@
+instrument: C,P lead: holds on 200/200 seeds
+instrument control marginal: C,P lead: holds on 0/200 seeds
+instrument control on_treatment: C,P lead: holds on 0/200 seeds
+interaction: C first: holds on 200/200 seeds
+interaction control additive: C first: holds on 0/200 seeds
+dose: C,P lead: holds on 200/200 seeds
+dose control linear: C,P lead: holds on 0/200 seeds
+categorical: P first: holds on 200/200 seeds
+categorical control marginal: P first: holds on 0/200 seeds
