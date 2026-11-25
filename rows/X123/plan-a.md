@@ -627,3 +627,17 @@ No dependency on other X123 parts. Part (b) (dose-response on the study) and thi
   choice and a separate `continuous_variance`. Decided: one field; the engines spell it `variance`,
   the advice text uses that spelling, and R5 refuses a value the engine does not take instead of
   translating it.
+
+## Implementation notes (after impl-a-review)
+
+- Q4: `scripts/execute_notebook.py docs/examples/longitudinal-survival.ipynb --check` moved the
+  sparse-advice text and also the `setup` cell's version line (0.2.4 to 0.2.8, upstream drift), so
+  the diff is not limited to the warning. The notebook is left to X120 (LS-P2) and not
+  re-executed here.
+- Deliberate deviation: `IPSIMethod.estimator_kwargs` keeps `variance` (always
+  `"influence_curve"` after R8) as a backstop, since `IPSI` now names the parameter and refuses
+  `"policy_weighted"` itself.
+- R13's reason is corrected: the baselines report the percentile bootstrap interval only, under
+  the experimental label. The minor-8 note that `sequential-baselines.md:124` "stays true" was
+  wrong; that sentence now says the percentile interval runs and BCa is refused. For X124 (a):
+  the BCa half is now refused on the baselines.

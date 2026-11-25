@@ -54,8 +54,14 @@ Branch `claude/x123-a` (one commit, `006a24f`, base `origin/main` `95b494c`), ag
   route-neutral; `planned_fits` raises the same refusal (memory-guard test).
 - ruff check, ruff format and mypy (`methods.py`, `study.py`, `survival/data.py`) are clean.
 
-Tests run (`-n 2`, loaded machine): `test_plotting_result_matrix.py -k study` 58 passed;
-RESULTS_PLACEHOLDER
+Tests run (`-n 2`, loaded machine): `test_method_engine_options.py` 70 passed;
+`test_atmle_refusals.py` 75; `test_policy_variance.py` 85; `test_continuous_survival_memory.py`
+32; `test_longitudinal_memory_guard.py` 115; `test_sweep_coverage.py`, `test_causal_study.py`,
+`test_sparse_influence.py`, `test_documentation_prose.py`, `test_targeting_curves.py` 273 passed
+together (so the prose ledger has no unjudged or stale row); `test_plotting_result_matrix.py -k
+study` 58; `test_capability_row_sweep.py` for the seven new kinds, M3 on every new kind and the
+`ltmle_jackknife*` kinds, and the mutation-seam checks, 31 passed. Not run: the full M3 matrix
+over every kind (timed out at 40 minutes under load, no failure before it) and `nox -s docs`.
 
 ## Findings
 

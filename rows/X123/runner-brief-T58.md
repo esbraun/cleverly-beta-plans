@@ -5,7 +5,7 @@ declared number except where a step says so.
 
 ## 0. Commit and environment
 
-- Repository: `cleverly-tmle`, branch `claude/x123-d`, commit `055242e4072bacd6376bddca47e620764723bb83` (the declaration commit).
+- Repository: `cleverly-tmle`, branch `claude/x123-d`, commit `72ead793456149b6a96e96e8c2e0eb8396e20017` (the declaration commit, pushed; HEAD = upstream).
 - The declared run's guard (RM18 rule R6) needs a clean tree and `HEAD` equal to its upstream, so
   the branch must be pushed before step 4. Check with `git rev-parse HEAD @{u}`; if there is no
   upstream or the two differ, STOP and ask the coordinator to push.
@@ -51,53 +51,77 @@ Checkpoint: all pass, with 4 skipped ("the sizing pilot has not been run"). Anyt
     nohup $PY -m tests.studies.learned_rule_contrast_comparators_pilot --raw $S/pilot --jobs $J \
         > $S/pilot.log 2>&1 &
 
-- Poll as above; progress is `wc -l $S/pilot/non_exceptional.jsonl` (target 4,000 lines).
-- Resume: run the same command again; it skips the draws already in the file and drops a line cut
-  short by a stop.
-- When the process has exited and the file holds 4,000 draws:
+- Poll as above. Progress is the number of valid draws, not lines:
+
+      $PY -m tests.studies.learned_rule_contrast_comparators_pilot --raw $S/pilot --count
+
+- Resume: run the same command again. It ends a line cut short by a stop with a newline, skips
+  the valid draws already in the file and re-runs the cut draw.
+- When the process has exited, run `--count`. If it prints less than 4000, run the pilot command
+  again (in the foreground is fine; it only fills the missing draws) and repeat until `--count`
+  prints 4000. Do not use `wc -l`: a cut line counts as a line but not as a draw. Then:
 
       $PY -m tests.studies.learned_rule_contrast_comparators_pilot --raw $S/pilot --summarize
 
   This writes `tests/studies/learned_rule_contrast_comparators_pilot.csv` (22 rows).
-- Checkpoint: `solver_warnings` is 0 in every row; every `se_ratio` lies between 0.95 and 1.05.
-  Otherwise STOP and report the CSV.
+- Checkpoint: `replicates` is 4000 in every row; `solver_warnings` is 0 in every row; every
+  `se_ratio` lies between 0.95 and 1.05. Otherwise STOP and report the CSV.
 
-## 3. Design test with the pilot, and the calibration count
+## 3. The calibration count, then the design test with the pilot
 
-    $PY -m pytest -q -p no:cacheprovider tests/unit/test_learned_rule_contrast_comparators_design.py
+One rule sizes the calibration count: the per-arm rule (`per_arm_replicates`) on the pilot's
+sixteen calibration SE ratios. Raise the count first, re-run, and only then require every test to
+pass.
 
-- All pass with no skip: go to the commit below.
-- Only `test_the_calibration_count_meets_the_pilot_rule` fails, with the message
-  `raise CALIBRATION_REPLICATES to <R> before the declared run`: this is expected (the arm-pooled
-  rule gives 4,800 at ideal ratios over sixteen cells). Then, and only then:
-  1. In `tests/studies/learned_rule_contrast_comparators_properties.py` set
-     `CALIBRATION_REPLICATES = <R>` (keep the comment; add one sentence: "Raised from 3,600 to
-     <R> by the arm-pooled rule on the 4,000-draw pilot before any declared draw.").
-  2. In `tests/canonical/learned_rule_contrast_comparators/README.md`, row `interval_calibration`,
-     replace "3,600 draws, raised before the run if the pilot's arm-pooled rule asks for more" with
-     "<R> draws, the arm-pooled rule on the pilot (planned 3,600)".
-  3. In `tests/unit/test_learned_rule_contrast_comparators_design.py`, in
-     `test_the_calibration_count`, replace the two lines that compare `family(...)` with
-     `properties.CALIBRATION_REPLICATES` by `assert family(3_600) >= 0.95` and
-     `assert family(3_200) < 0.95`, and in `test_the_family_wise_false_red_chance` replace
-     `properties.CALIBRATION_REPLICATES` by `3_600` (both pin the planning figures).
-  4. Re-run the whole design test file. It must pass with no skip.
-- Any other failure, a seed test failing after the count changed, or
-  `test_the_family_at_the_pilot_values` failing: STOP and report the output and the CSV.
-- Run `$PY -m ruff format tests && $PY -m ruff check tests` (or the venv's `ruff` binary).
-- Commit (only the files changed in this step):
+1. Run the count test alone:
 
-      git add tests/studies/learned_rule_contrast_comparators_pilot.csv \
-              tests/studies/learned_rule_contrast_comparators_properties.py \
-              tests/canonical/learned_rule_contrast_comparators/README.md \
-              tests/unit/test_learned_rule_contrast_comparators_design.py
-      git commit -m "Record the T58 sizing pilot and fix the calibration count" \
-        -m "<one line: pilot SE ratio range, coverage range, R>" \
-        -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-      Claude-Session: https://claude.ai/code/session_015s36CnLVJ6vNHBttQdzXJP"
+       $PY -m pytest -q -p no:cacheprovider -s \
+           tests/unit/test_learned_rule_contrast_comparators_design.py \
+           -k test_the_calibration_count_meets_the_pilot_rule
 
-- Push to the upstream so the guard of step 4 holds (`git push`). If you may not push, STOP and
-  ask the coordinator to push.
+   - It passes: the declared count (6,400) stands. Go to 3.3.
+   - It fails with `STOP: the per-arm rule asks for <R> draws, above the budget cap 26400` (or
+     `None`): STOP and report the output and the CSV. Do not raise the count.
+   - It fails with `raise CALIBRATION_REPLICATES to <R> before the declared run`: go to 3.2.
+   - Any other failure: STOP.
+2. Raise the count to `<R>` (a multiple of 400, at most 26,400):
+   1. In `tests/studies/learned_rule_contrast_comparators_properties.py` set
+      `CALIBRATION_REPLICATES = <R>`. Keep the comment and add one sentence at its end: "Raised
+      from 6,400 to <R> by the per-arm rule on the 4,000-draw pilot before any declared draw."
+   2. In `tests/canonical/learned_rule_contrast_comparators/README.md`, row
+      `interval_calibration`, replace "6,400 draws, the per-arm rule at ideal ratios, raised
+      before the run if the rule on the pilot asks for more" with "<R> draws, the per-arm rule on
+      the pilot (planned 6,400)".
+   3. Do not edit the design test: its planning figures are pinned at `PLANNED_CALIBRATION`.
+3. Run the whole design test file, then the seed tests of the sibling studies (a raised count
+   changes T58's sample seeds, which they check):
+
+       $PY -m pytest -q -p no:cacheprovider -s tests/unit/test_learned_rule_contrast_comparators_design.py
+       $PY -m pytest -q -p no:cacheprovider -n 2 -k "seed" \
+           tests/unit/test_fold_evaluated_strata_design.py tests/unit/test_learned_regimen_ltmle_design.py \
+           tests/unit/test_learned_rule_arms_design.py tests/unit/test_learned_rule_contrast_design.py \
+           tests/unit/test_learned_rule_in_sample_design.py tests/unit/test_learned_rule_intermediate_design.py \
+           tests/unit/test_learned_rule_optimal_value_design.py tests/unit/test_learned_rule_stacked_design.py \
+           tests/unit/test_learned_rule_strata_design.py
+
+   Both must pass with no skip. Any failure: STOP and report the output and the CSV.
+   `test_the_family_at_the_pilot_values` prints one line, `plug-in family pass <p> at <R> draws
+   (reported, not gated)`. Copy it into the report. It gates nothing: it reads the raw pilot
+   ratios as the truth, which biases it low.
+4. Run `$PY -m ruff format tests && $PY -m ruff check tests` (or the venv's `ruff` binary).
+5. Commit only the files changed in this step (the properties and README files only if 3.2
+   changed them):
+
+       git add tests/studies/learned_rule_contrast_comparators_pilot.csv \
+               tests/studies/learned_rule_contrast_comparators_properties.py \
+               tests/canonical/learned_rule_contrast_comparators/README.md
+       git commit -m "Record the T58 sizing pilot and fix the calibration count" \
+         -m "<one line: pilot SE ratio range, coverage range, R, plug-in family figure>" \
+         -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+       Claude-Session: https://claude.ai/code/session_015s36CnLVJ6vNHBttQdzXJP"
+
+6. Push to the upstream so the guard of step 4 holds (`git push`). If you may not push, STOP and
+   ask the coordinator to push.
 
 ## 3b. Smoke run (a few minutes)
 
@@ -110,8 +134,12 @@ Checkpoint: it ends without a traceback, prints "rule agreement 1 on every fitte
 
 ## 4. Declared run
 
-Declared budget: primary 1,600; calibration 3,600 or the step-3 count; coverage 4,000; necessity
-1,200. About 8,000 to 9,100 CPU-s, so roughly 40 to 50 minutes on 4 idle cores.
+Declared budget: primary 1,600; calibration 6,400 or the step-3 count (at most 26,400, the 95th
+percentile of the per-arm count over well-behaved pilots); coverage 4,000; necessity 1,200.
+About 4,760 + 0.9 x (calibration count) CPU-s: about 10,500 CPU-s (2.9 CPU-h) at 6,400,
+15,600 CPU-s (4.3 CPU-h) at 12,000 (the median pilot) and 28,500 CPU-s (7.9 CPU-h) at the cap,
+inside the 8 CPU-h budget. The pilot's 1 CPU-h is outside that budget. On 4 idle cores that is
+roughly 45 minutes at 6,400 and up to about 2 hours at the cap.
 
     git status --short          # must print nothing
     git rev-parse HEAD @{u}     # the two must be equal
@@ -147,6 +175,7 @@ the coordinator says so.
 
 ## 6. Report
 
-Commit SHAs of steps 3 and 5; `nproc --all`; the calibration count used; wall time of steps 2 and
+Commit SHAs of steps 3 and 5; `nproc --all`; the calibration count used and the plug-in family
+line of step 3; wall time of steps 2 and
 4; the scratch and checkpoint paths; from `properties.csv` every row whose `passed` is false;
 from `performance-tests.csv` any failed test; the solver-warning total.

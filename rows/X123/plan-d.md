@@ -1,9 +1,28 @@
-# X123 part (d): a typed learned-rule contrast (plan, rev 4)
+# X123 part (d): a typed learned-rule contrast (plan, rev 5)
 
 Findings: TR-14, TR-5, TR-1 (`rows/X121/reviews/ex-treatment-rules.md:40, :52, :61`). Code read at
 cleverly-tmle `d30703e` (0.2.8). Every file:line below is at that commit. Review:
 `rows/X123/plan-d-review.md` (rev 1: 1 blocker, 3 majors, 7 minors, 2 nits; "Rev 2 review":
 2 majors, 3 minors).
+
+## Rev 5 changes
+
+From the implementation review (`impl-d-review.md`, merge after fixes: M1, m1 to m4, n1 to n4).
+
+| finding | fix |
+| --- | --- |
+| M1 two rules size the calibration count | One rule, declared before the pilot: the per-arm rule (`mtp_study_tools.per_arm_replicates`), because the sixteen calibration cells are distinct parameters, not exchangeable arms. At ideal ratios it gives R = 6,400 (family 0.957), now `CALIBRATION_REPLICATES`. The design test applies the rule to the pilot's sixteen ratios; a larger R is copied into `CALIBRATION_REPLICATES` before the declared run, and R above `CALIBRATION_REPLICATES_CAP` = 26,400 (or none up to 40,000) stops the run. The plug-in family figure at the raw pilot ratios is printed, not asserted. The planning figures are pinned at `PLANNED_CALIBRATION` = 6,400: family-wise false red at a true ratio of 1 is about 3e-5 at perfect calibration and 0.021 at T44-like coverage. A pilot with one cell at 0.98 raises R above 6,400 and stays under the cap |
+| M1 budget | Per draw about 0.5 core-s primary, 0.9 calibration and coverage, 0.3 necessity: about 4,760 + 0.9 R core-s, so 2.9 CPU-h at R = 6,400 and 3.0 at 6,800. A budget must not stop a well-behaved pilot: over 2,000 simulated pilots at a true ratio of 1 with pilot error (SD 0.012 per ratio), the per-arm R has median 12,000 and 95th percentile 26,400 (2% none). The cap is 26,400, and the study budget is **8 CPU-h** (7.9 at the cap), with the 4,000-draw pilot (about 1 CPU-h) outside it. This replaces the 5 CPU-h of rev 2 to 4. The design test pins the cap's budget and checks by a seeded 400-pilot simulation that about 95% of pilots fit |
+| m4 brief step 3 | Reordered: raise R first, re-run, then require every design test to pass. The family test no longer gates |
+| m1 user guide | `estimands.md` says the best-rule comparison reads supported only with the treatment chances supplied, linking the optimal-value table |
+| m2 two items not built | `ScoreCheck.natural_course` and the note `natural_course_no_equation` (the natural course has no equation the correction step solves; only its estimate's equation is checked). `SupportReport.natural_course` and the note `natural_course_no_weights` (no row: no treatment weights). Both are tested in `test_learned_rule_natural_course.py`, and the score note has a summary fixture |
+| m3 resumed pilot | The pilot ends the file with a newline before appending, so a cut line loses only its own draw (which is re-run). `--count` prints the valid draws; the brief counts those, not lines |
+| n1 refusal texts | Recorded: R-d8b reads "the only comparator declared, on a fit without a learned rule", and R-d8a cites X11 (c4). Both kept |
+| n2 | The no-comparator refusal names a known regime or `NaturalCourse()` as the comparator |
+| n3 | The composition rows link the new heading "Stochastic regimes and the natural course beside a learned rule" |
+| n4 | Recorded: `offer_grid`'s midpoint at W1 = 0 is an O(h) error of about 1e-4 relative in the bounds, which size controls only; noted in its docstring |
+
+Section 5's sizing text below (R = 3,600, the arm-pooled rule) is superseded by this table.
 
 ## Rev 4 changes
 
