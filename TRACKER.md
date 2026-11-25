@@ -144,7 +144,7 @@ references still resolve.
 | 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
-| 94 | X124 Messages, docstrings and records that misstate the code | open; scope `rows/X124/scope.md` | unclaimed | plan the first part |
+| 94 | X124 Messages, docstrings and records that misstate the code | implementing plan rev 2 (`rows/X124/plan.md`): PR A cleverly-tmle #755 (impl review: merge), PR B and PR C in review | thread "Fix messages that misstate the code" | merge #755, then PRs B and C |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 
 ## Study queue
