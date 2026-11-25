@@ -126,7 +126,7 @@ references still resolve.
 | 75 | Fix-18 Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | open, low priority; evidence in `rows/Fix-18/evidence/` (`scale_se.py`, `reread_summary.txt`) | unclaimed | a paired 400-draw run, classifier against density route, same draws |
 | 77 | X107 Front door pages: getting started and workflow | plan rev 2 reviewed (`rows/X107/plan.md`); part (a) accuracy implemented on cleverly-tmle `claude/project-thread-55nl39`, in implementation review | cloud thread "Refresh getting started and workflow pages" | part (a) PR and merge, then parts (b) and (c) |
 | 78 | X108 Example notebooks: shared upkeep, word budget and freshness guards | planning; plan `rows/X108/plan.md` (6 PRs) | cloud thread "Add shared notebook upkeep and freshness checks" | plan review, then PR 1 (re-execute all 22, interval sentences, install line) |
-| 79 | X109 User guide: capability map and configuration reference | open; scope `rows/X109/scope.md` | unclaimed | plan the first part |
+| 79 | X109 User guide: capability map and configuration reference | planning; scope `rows/X109/scope.md` | cloud thread "Add user guide capability map" | plan parts (a) and (b), then review |
 | 80 | X110 User guide: intervals, assessment, sensitivity and refutation | open; scope `rows/X110/scope.md` | unclaimed | plan the first part |
 | 81 | X111 User guide: designs and estimands | open; scope `rows/X111/scope.md` | unclaimed | plan the first part |
 | 82 | X112 User guide: analyses over time and survival | open; scope `rows/X112/scope.md` | unclaimed | plan the first part |
@@ -201,3 +201,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-25 06:3x: X123 claimed by cloud thread "Close public API gaps the docs need"; planning per part.
 - 2026-11-25 06:5x: X107 claimed by cloud thread "Refresh getting started and workflow pages"; plan rev 2 after review; part (a) in implementation review.
 - 2026-11-25 07:1x: X108 claimed by cloud thread "Add shared notebook upkeep and freshness checks"; plan rev 2 after review 1 (implement after fixes, applied).
+- 2026-11-25 17:1x: X109 claimed by cloud thread "Add user guide capability map"; planning.
