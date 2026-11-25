@@ -31,7 +31,7 @@ one-row pickling; D2b/D2c per-fold `NodePredictions` and the tiled node pass; ta
 
 | finding (review 2) | disposition |
 | --- | --- |
-| B1: newton-cholesky splits from dense when unpenalized (bin index collinear with the indicators) | adopted. The automatic sparse route is exact-type `LogisticRegression(solver="liblinear")` only, and the `bin_design="sparse"` declaration is dropped (it would also change the ratio route, `_ratio_route.py`). Bitwise density on both designs for default, `C=1e10`, `l1` and `dual` (W4, `test_density_long_design.py`). No studies use liblinear densities, so the census and replay for D1b are dropped. T1 and C1s are dropped; M4 moves to liblinear and reads RSS (M5 of review 2). |
+| B1: newton-cholesky splits from dense when unpenalized (bin index collinear with the indicators) | adopted. The automatic sparse route is exact-type `LogisticRegression(solver="liblinear")` only, and the `bin_design="sparse"` declaration is dropped (it would also change the ratio route, `_ratio_route.py`). Bitwise density on both designs for default, `C=1e10`, `l1` and `dual` (W4, `test_density_long_design.py`). No studies use liblinear densities, so the census and replay for D1b are dropped. T1 is dropped, C1s and M4 move to liblinear, and M4 reads RSS (M5 of review 2). |
 | B2: D3's `S` omitted the stacked prediction design and fold training | adopted. `node_memory` = held `K n 8` + 1.25 x max(outcome stage: `_STACKED_ROWS 8 (3w+2)` + `2 n 8 (w+1)`, plus per worker `2 K n_f 8` + the same at `n_jobs > 1`; tile `20 K_rule 8 max(height, 127)` + cells `8 n 8 C`; band `2 r n 8 + 2 n 8 C` + cells). Measured tracemalloc peaks from the outcome fit's start to the band's end were 0.73 to 0.94 of the prediction over 8 configurations (n 2k to 100k, fixed and growing bins, 3 to 200 pairs, strata, linear and logistic outcome learners); W10 asserts measured <= predicted <= 1.5 measured on two of them. Worker memory at `n_jobs > 1` is outside tracemalloc and stays J1's descriptive RSS. |
 | M1: W7's reference shared the candidate's path | partly adopted: the unit witness compares against `target_pair` on whole matrices plus deliberate row mix-up, refusal-order and `n mod 64 = 1` witnesses; the end-to-end check fit 4 configurations (strata, weights, in-sample, binomial/gaussian, 64-row tiles) on base `f733ac21` and candidate in separate processes at one thread: every psi, SE, influence-curve byte, support row, score and quadrature shift equal. Before acceptance: a test-only copy of base `_target` as the in-process reference. |
 | M2: cell M1's section undefined | the section is `_target` entry to band exit (both rules and the band), measured above its start; the candidate measured 63 MiB (`_target`) and 54 MiB (band) at 100k fixed 10 against 1,476 MiB for the base refined `_target` alone. Threshold stays at least 5x. |
@@ -44,7 +44,7 @@ one-row pickling; D2b/D2c per-fold `NodePredictions` and the tiled node pass; ta
 | R2 300k growing row | 75.1 GiB today; `node_memory` 10.9 GiB, refused at the default. Updated rows: 100k growing 2.64 GiB (passes), 300k fixed 10 1.23 GiB (passes), 1m fixed 10 3.93 GiB (passes, M3), 300k growing 10.9 (refused), 1m growing 62.9 (refused). |
 | C1 memory cap | C1 runs under `prlimit --as` at 14 GiB so a dense-table OOM is a recorded failure, not a killed container. |
 | gemv unit witness on CI's kernel | added before acceptance: `n mod 64` in {1, 63}, odd K, permuted tiles; the bitwise contract is stated for OpenBLAS, MKL and Accelerate under the `1e-12` clause. |
-| locator line 76, `.venv` symlink | line 76 now reads per-fold matrices; the symlink was removed from the branch history before the first push. |
+| locator line 76, `.venv` symlink | the stage-0 locator now says the base scatters fold slabs into per-node arrays; the symlink was removed from the branch history before the first push. |
 | D1a fill speed (1.3 to 1.7x slower build) | kept: the build is a small share of the density fit (the 100k fixed 10 density fit went from 28.3 s to 31.4 s with lbfgs, within noise of the learner); T2 bounds the whole fit. |
 
 Still open before acceptance: the J2d small cells re-measured with liblinear on the sparse route
@@ -105,8 +105,8 @@ Locators at the local base:
   whose treatment block is a full `(n, 1)` array (`causal_data.py:1442-1445`, `np.full`), so the
   parent holds `K n 8` bytes of constant columns, shipped to every worker when `n_jobs > 1`.
   `cross_fit_companion(stack_predictions=True)` (`_nuisance.py:1233-1251`) predicts chunks of
-  `_STACKED_ROWS // fold size` nodes per call; the fold slabs all return at once and are stacked
-  into per-node arrays (`:2120` area, `np.stack`), so the outcome stage peaks near `2 K n 8`.
+  `_STACKED_ROWS // fold size` nodes per call; the fold slabs all return at once and are scattered
+  into per-node `(n,)` arrays (`out[name][test] = values`), so the outcome stage peaks near `2 K n 8`.
 - **The targeting** (D2). Each `_target` call (`dose_response.py:1160-1271`) runs once per rule
   (coarse, then refined) and builds `q_nodes` by `column_stack` of the held predictions (a copy),
   `g_nodes` by `K` calls of `density_at` over all rows, and per pair `h_nodes`; `target_pair`
