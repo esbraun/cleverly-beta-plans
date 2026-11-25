@@ -63,3 +63,8 @@ parallel. Re-execution after X108 (a) is still owed by every part that edits cod
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+## Findings X108 discharges
+
+X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+PT-S1 (stored outputs), PL-S1, PL-S2, PL-S3, TW-S1, TW-P3, RP-3 and the matching interval note on the other pages, the install line.
