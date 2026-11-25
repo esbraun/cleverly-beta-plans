@@ -68,3 +68,16 @@ rebase onto main. Push plans from a worktree at `origin/claude/project-thread-49
 - Registration is deferred while Eric's usage pause holds. On resume: merge main into
   `claude/x54-part-e` (772 commits behind), register the study, update the docs and support
   labels, run `nox -s docs` and the fast checks, open PR E, and admin-merge on green.
+
+## 2026-11-25: PR E merged
+
+- PR E (part h, `few-cluster-adaptive-learners` registration) merged as cleverly-tmle #749
+  (b2699f50). Registration added the evidence page, the grid row, and the
+  `adaptive_nuisance_measured` qualifier (default library only; at least 10 clusters point,
+  at least 20 longitudinal; kept on T11.stacked and G07). Unmeasured adaptive settings read
+  experimental.
+- A scikit-learn Pipeline of fixed-basis transforms before a parametric final step now reads
+  parametric (it had wrongly downgraded the learned-rule T37.few_cluster setting).
+- Residual X54 (h) scope is a roadmap row: fold-evaluated, DR-TMLE, SDR, LTMLE below 20
+  clusters, other learners, unequal sizes, non-binary outcomes.
+- X54 parts a, b, c, e, h, i are delivered.
