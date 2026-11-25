@@ -73,7 +73,7 @@ hospital choosing who gets a limited offer.
 
 ## Counts
 
-STALE 3, MISSING-USE 12, MISSING-PAGE 5 (20 findings). Sizes: S 11, M 6, L 3.
+STALE 3, MISSING-USE 12, MISSING-PAGE 5 (20 findings). Sizes: S 12, M 6, L 2.
 
 ## Suggested grouping for roadmap rows
 
