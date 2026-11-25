@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X108 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 78 | X108 Example notebooks: shared upkeep, word budget and freshness guards | implementing; PRs 1 to 4 merged (cleverly-tmle #759, #768, #778, #760) | cloud thread "Add shared notebook upkeep and freshness checks" | PR 6 (shared wording), then PR 5 (weights and balance over time), per plan rev 3 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D4 | X108 Example notebooks: shared upkeep, word budget and freshness guards | docs and test | (a), (b), (d) and (e) merged 11-25 (#759, #768, #778); X118 to X121 may add main-path text within the gated budget |
+
+- 2026-11-25 07:1x: X108 claimed by cloud thread "Add shared notebook upkeep and freshness checks"; plan rev 2 after review 1 (implement after fixes, applied).
+- 2026-11-25 21:2x: X108 PRs 1 to 4 merged (cleverly-tmle #759, #768, #778, #760): notebooks re-executed on 0.2.8, freshness guards, word-budget gate with 19 trims, index tables. PR 5 and PR 6 (X124 closed) planned in plan rev 3 after review 3.
+
 ### X109 (closed 2026-11-25)
 
 | order | row | status | owner | next step |
