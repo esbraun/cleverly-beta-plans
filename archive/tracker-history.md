@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X124 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 94 | X124 Messages, docstrings and records that misstate the code | implementing plan rev 2 (`rows/X124/plan.md`): PR A cleverly-tmle #755 (impl review: merge), PR B and PR C in review | thread "Fix messages that misstate the code" | merge #755, then PRs B and C |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D1 | X124 Messages, docstrings and records that misstate the code | code, small | land the separable item before X120 (c) |
+
 ### Fix-9 (closed 2026-11-25)
 
 | order | row | status | owner | next step |

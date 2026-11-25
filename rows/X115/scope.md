@@ -49,3 +49,5 @@ findings). Reader: a statistician.
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+**X124 handoff (2026-11-25):** cleverly-tmle #756 rewrote the science-stop prose and refusal rows of `validation-methods.md` and dropped the counts in `scope-and-refusals.md`; #764 merged the two policy-ratio truncation rows into one. Part (a) starts from that text.

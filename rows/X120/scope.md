@@ -37,3 +37,5 @@ One part per notebook, one thread and one PR each, with X108 (e) and (f) applied
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+**X124 handoff (2026-11-25):** cleverly-tmle #755 changed the separable records and `available_methods()` text; part (c) must re-execute `docs/examples/separable-effects.ipynb` so its stored outputs match (the identify cell now prints six conditions).

@@ -40,3 +40,5 @@ Order: (a) can merge first. (b) and (c) are one rewrite and may be one PR. Cross
 - Describe methods generally, keep TMLE first, and write no "alpha" or "beta".
 - A finding that turns out to need a code change goes to X124 (a message, docstring or record that
   misstates the code) or X123 (an option or call the public API does not reach), not into a docs PR.
+
+**X124 handoff (2026-11-25):** cleverly-tmle #756 dropped the refuter and stop counts from the technical reference; `results-assessment.md` lines ~1289-1296 still state counts and should drop or derive them the same way.
