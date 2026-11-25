@@ -142,6 +142,7 @@ references still resolve.
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
+| 96 | X126 Informative visit processes (self-censoring, shadow variable) for longitudinal policies: assessment of arXiv:2610.09234 | reserved for its reading only: `rows/X126/sources.md`; no thread has claimed the row | none yet | claim, then plan |
 
 ## Study queue
 
@@ -155,7 +156,7 @@ A finished item leaves this table in the PR that registers its result.
 
 ## IDs
 
-Next free: **X126**, **F43**, **Fix-20**, queue **62**, row order **96**. Take the next one and bump
+Next free: **X127**, **F43**, **Fix-20**, queue **62**, row order **97**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
