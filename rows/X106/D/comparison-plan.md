@@ -47,9 +47,15 @@ one-row pickling; D2b/D2c per-fold `NodePredictions` and the tiled node pass; ta
 | locator line 76, `.venv` symlink | the stage-0 locator now says the base scatters fold slabs into per-node arrays; the symlink was removed from the branch history before the first push. |
 | D1a fill speed (1.3 to 1.7x slower build) | kept: the build is a small share of the density fit (the 100k fixed 10 density fit went from 28.3 s to 31.4 s with lbfgs, within noise of the learner); T2 bounds the whole fit. |
 
-Still open before acceptance: the J2d small cells re-measured with liblinear on the sparse route
-(a `_sparse` guard family only if the 3.5 factor is exceeded); the base-`_target` reference copy;
-the CI gemv witness; W7b at four threads; the `nox -s docs` build.
+J2d re-measure (done, `evidence/2026-11-25-impl/j2d.py`): with a liblinear treatment learner the
+binned family reads 7.62 at 200 bins and 13.99 at 320 on an LTMLE cell (lbfgs 3.52 at 200), above
+the stated 3.5. A calibrated `_sparse` family would need the J2d calibration rerun on its own
+cells; since no refusal moves (the prediction is the dense one) the guard keeps the binned family
+and its refusal and the reference now say "more with n_jobs > 1 or a liblinear treatment learner"
+with the measured readings. A `_sparse` family stays a follow-up for the acceptance review to
+weigh. Done since: the in-process reference writes the clever covariates out independently, the CI
+gemv witness (`n mod 64 = 1`, odd K, permuted folds) and W7b at four threads are in
+`tests/unit/test_dose_response_tiles.py`. Still open: the `nox -s docs` build.
 
 Candidate stage-0 profile at 100k fixed 10 (one thread, lbfgs): whole fit 46 s and 755 MiB peak
 RSS (base 48.7 s and 2.37 GiB); `_target` peak 63 MiB above its start.
