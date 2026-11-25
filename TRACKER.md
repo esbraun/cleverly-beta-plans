@@ -143,7 +143,7 @@ references still resolve.
 | 90 | X120 Survival example notebooks, one notebook per part | open; scope `rows/X120/scope.md` | unclaimed | plan the first part |
 | 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
-| 93 | X123 Public API gaps the documentation needs | open; scope `rows/X123/scope.md` | unclaimed | plan the first part |
+| 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
 | 94 | X124 Messages, docstrings and records that misstate the code | open; scope `rows/X124/scope.md` | unclaimed | plan the first part |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 
@@ -204,3 +204,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-20 07:0x: Fix-19 closed: cleverly-tmle #731 merged (zero pass probability at SE ratio <= 0, non-finite guards on every sizing rule, grid integral for the pooled reading); audit of all 143 study and design test files found no study sized by a NaN, so no rerun.
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 06:1x: docs review (thread "Audit docs and add priority roadmap rows", Eric 05:36Z): 35 review threads, 579 findings; rows X107 to X125 opened at the top of the priority order; Eric chose to keep the notebook word limit (`guide/decisions.md`).
+- 2026-11-25 06:3x: X123 claimed by cloud thread "Close public API gaps the docs need"; planning per part.
