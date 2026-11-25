@@ -1,6 +1,7 @@
-# X123 part (g) plan: restricted means in CausalStudy (rev 1)
+# X123 part (g) plan: restricted means in CausalStudy (rev 2)
 
-Planner: cloud thread, 2026-11-25. Code read in the worktree `/home/user/wt-x123-a` (branch
+Planner: cloud thread, 2026-11-25. Rev 2 answers `plan-g-review.md` (2 major, 9 minor, 7 nit);
+the mapping is in "Changes in rev 2" at the end. Code read in the worktree `/home/user/wt-x123-a` (branch
 `claude/x123-a` = main `6e5779da` plus part (a)). **Every `file:line` below is at that worktree**,
 not at `d30703e`, because part (a) changes `methods.py` (`ENGINE_ONLY`, R10) and the test module
 this part edits. Probes ran with `/home/user/cleverly-tmle/.venv/bin/python` and
@@ -84,31 +85,42 @@ kind; every other composition reads experimental or is refused.
 ### What ships
 
 1. **The estimand field.** `RegimeMean.restricted_horizons` and
-   `RegimeContrast.restricted_horizons`: a sequence of restriction times, default `()`. Each τ
-   adds, for every regimen, `rmst_regimen[d @ t=τ]` and `rmtl_regimen[d, cause @ t=τ]` (one per
-   cause; `rmtl_regimen[d @ t=τ]` on a one-event design) to a `RegimeMean`, and the differences
-   against the reference (`rmst_regimen[d vs ref @ t=τ]`, `rmtl_regimen[d vs ref, cause @ t=τ]`)
-   to a `RegimeContrast`, beside the risks or risk differences at `horizons=` that the estimand
-   already reports. The names are the engines' own (`survival/result.py:860`,
-   `estimator.py:2690-2693, 2842-2845`).
+   `RegimeContrast.restricted_horizons`: a sequence of restriction times τ, default `()`, given as
+   grid times on a binned grid (node indices on the wide layout) and as times with exact times.
+   Each τ adds, for every regimen, `rmst_regimen[d @ t=·]` and `rmtl_regimen[d, cause @ t=·]`
+   (one per cause; `rmtl_regimen[d @ t=·]` on a one-event design) to a `RegimeMean`, and the
+   differences against the reference (`rmst_regimen[d vs ref @ t=·]`,
+   `rmtl_regimen[d vs ref, cause @ t=·]`) to a `RegimeContrast`, beside the risks or risk
+   differences at `horizons=` that the estimand already reports. The names are the engines' own
+   (`survival/result.py:860`, `estimator.py:2690-2693, 2842-2845`). **On a binned fit the name
+   carries the node index m of τ = g_m, as every binned parameter name does**
+   (`longitudinal-tmle.md:1003`): on grid `(1, 2.5, 4, 7)`, `rmst("one", 7.0)` is
+   `rmst_regimen[one @ t=4]` (review probe `r2.py`), and `to_frame()` reports τ in its `time`
+   column. With exact times the name carries τ itself, as the continuous engine names it.
 2. **Binned route** (`TimeToEvent` with a grid, a survival or competing-risk
    `LongitudinalTreatment` or `LongPanel`), methods `tmle` (LTMLE, both survival models), `sdr`
    and `collaborative_tmle` (`SurvivalCTMLE`). The engine gains `restricted_horizons=` (on
-   `LTMLE` and `SDR`; `SurvivalCTMLE` inherits it from `LTMLE`) and reports the restricted means
+   `LTMLE` and `SDR`; `SurvivalCTMLE`'s own `__init__`, `collaborative.py:1717`, passes it to
+   `LTMLE.__init__` through `**refused`) and reports the restricted means
    in `estimates`, read from the targeted risks by the existing `rmst`/`rmtl` arithmetic
    (`estimator.py:2601-2846`). The study requests every grid time below the largest τ. Section 2
    says why this reading is the TMLE of the restricted mean.
 3. **Exact-time route** (`TimeToEvent(grid="continuous")`, method `tmle`): the study passes
    `restricted_horizons=` to `ContinuousSurvivalTMLE`, whose walk targets the RMTLs
    (`engine.py:423-428, 1385-1391`). The engine path, labels and limits are unchanged.
-4. **Reads on the result.** `LongitudinalResult.rmst(d, τ)` and `rmtl(d, τ, cause)` return the
-   stored estimate when τ is one of the result's `restricted_horizons` (the same arithmetic, so
-   the same number), and compute from the risks otherwise, as today.
-   `ContinuousSurvivalResult.rmst`/`rmtl` are unchanged.
+4. **Reads on the result.** `LongitudinalResult.rmst(d, τ)` and `rmtl(d, τ, cause)` normalize
+   τ to its node index through `_restriction` and return the stored estimate when that node is
+   one of the result's restricted nodes (the same arithmetic, so the same number), and compute
+   from the risks otherwise, as today. `ContinuousSurvivalResult.rmst`/`rmtl` keep their
+   behaviour; their refusal of an undeclared τ gains the estimand route in its alternative
+   (R-g10).
 5. **Support.** Two new support kinds, `"restricted_mean"` (a level) and
    `"restricted_mean_difference"` (a difference against another regimen). The rows whose cells
-   measured an RMST license them (section 5 table). `G14.survival`'s RMST difference then reads
-   `supported`, on the study and the engine route alike.
+   measured an RMST license them (section 5 table). `G14.survival`'s RMST difference (and its
+   one-event RMTL difference) then reads `supported`, on the study and the engine route alike.
+   The derived **bootstrap** interval keeps the `derived` kind (`derived_bootstrap`,
+   `inference/results.py:1366`): the new kinds govern the Wald interval only, so no bootstrap
+   label moves and `test_ltmle_bootstrap.py:501` stays as it is. The PR says so.
 6. **R10 points at the estimand** (part (a)'s `ENGINE_ONLY["restricted_horizons"]`), and the
    untyped `KeyError` of probe 1 becomes a typed refusal.
 
@@ -141,16 +153,20 @@ Each refusal fires before any learner fits, at `identify` unless stated otherwis
   (`engine.py:1366-1376`), since it reads the draw.
 - **R-g5, `method="drtmle"`** (`MethodAvailability` false; `CapabilityError` from `estimate`;
   `inference_gap`, roadmap X62), in `available_methods` when `functional.restricted_horizons`:
-  condition "SurvivalDRTMLE reports no restricted mean. Its drift correction regresses residuals
-  on scalar indices of the initial fits, horizon by horizon (Díaz 2019, Section 5), and no
-  restricted mean of that fit has been derived or measured."; alternative "Fit method='tmle'.".
+  condition "SurvivalDRTMLE reports no restricted mean. Its drift correction regresses
+  residuals on scalar indices of the initial fits (Díaz 2019, Section 5), a pattern whose
+  remainder has not been audited for any new target."; alternative "Fit method='tmle'.".
   The same condition replaces `RMST_REFUSAL`'s (`drift.py:1311-1317`), whose stated reason
   ("only the requested horizons are" targeted) is false when every horizon is requested; its
   engine-route alternative stays. `SurvivalDRTMLE(restricted_horizons=(τ,))` raises it at
   construction. Why refuse rather than extend by linearity: the drift engine fits reduced
   regressions on an estimated index (`drift.py:9-14`), the pattern of
-  `guide/linear-remainder-audit.md`, and no registered cell for it is non-H1 with an estimated
-  index; extending it adds a target to a path whose remainder this part cannot audit.
+  `guide/linear-remainder-audit.md`, and that audit does not cover the drift engine (it
+  postdates the audit); extending it adds a target to a path whose remainder this part cannot
+  audit. By linearity the restricted mean of that fit is well defined, so the condition does not
+  say otherwise. `test_survival_drtmle.py:766` (it matches "restricted mean survival time") and
+  roadmap X62 (g) (`roadmap.md:1590`) change with the text. Recording the drift engine as an
+  unaudited path goes to the tracker as a note, outside (g).
 - **R-g6, the baselines** (`gcomp`, `ipw`, `parametric_gformula`; `api_redirection`):
   condition "restricted_horizons= adds restricted means to the targeted fits: LTMLE, SDR and the
   collaborative TMLE. The sequential g-computation, IPW and parametric g-formula baselines are
@@ -167,10 +183,19 @@ Each refusal fires before any learner fits, at `identify` unless stated otherwis
   only, so it holds no risk curve of {regimen!r} to sum."; alternative "Read
   result.rmst(regimen, tau, versus={ref!r}) from RegimeContrast(..., restricted_horizons=(tau,)),
   or declare RegimeMean(..., restricted_horizons=(tau,)) for each regimen's own restricted
-  mean.". The engine route never meets it (an engine result reports levels).
+  mean.". The engine route never meets it (an engine result reports levels). A contrast result
+  holds the risk differences, and the RMST difference is linear in them
+  ($-\sum_k \Delta_k \mathrm{RD}(g_k)$), so R-g8 could compute it. It refuses so that every
+  restricted mean goes through one code path (levels, then `versus`); the difference stays
+  reachable as the stored estimate of `RegimeContrast(..., restricted_horizons=)`.
 - **R-g9, a τ the result did not declare and cannot sum** (existing `ValueError`,
   `estimator.py:2592-2598`): the sentence gains "or declare restricted_horizons=(tau,) on the
   estimand" after "Refit with horizons=None or include ...".
+- **R-g10, an undeclared τ on an exact-time result** (existing `CapabilityError`,
+  `survival/result.py:1749-1762`): the alternative becomes "Refit ContinuousSurvivalTMLE with
+  restricted_horizons=({τ},), or declare restricted_horizons=({τ},) on RegimeMean or
+  RegimeContrast." A study on `TimeToEvent(grid="continuous")` returns this result
+  (`study.py:7094-7098`), so the advice must name the study route too.
 - **R10 (part (a), new text)**, `ENGINE_ONLY["restricted_horizons"]` (`methods.py:1339-1350`),
   `MethodConfigurationError`, `api_redirection`: condition "restricted_horizons= declares
   restricted means, which are targets of the estimand, not a method setting."; alternative
@@ -297,10 +322,13 @@ All anchors at the worktree.
   `Parameters` (frozen dataclass rule), one sentence each for the two routes, and a second example
   on `RegimeContrast`.
 - `BackdoorMeanContrast` (`:3267-3335`): add `restricted_horizons: tuple[float, ...] = ()`, and
-  the `longitudinal` branch of `expression` (`:3367-3368`) appends ", with the restricted means up
+  the `longitudinal` branch of `expression` (`:3374`) appends ", with the restricted means up
   to {τ, ...}" when non-empty.
-- `ParameterKey` (`:3504-3540`): add `measure: Literal["rmst", "rmtl"] | None = None`; a restricted
-  key carries `horizon=τ` (the field's annotation widens to `float | int | None`).
+- `ParameterKey` (`:3504-3540`): add `measure: Literal["rmst", "rmtl"] | None = None`. A binned
+  restricted key carries `horizon=m`, **the node index of τ = g_m from `_restriction`**, the
+  convention of every risk key (`study.py:7221-7230`, from `parameter_index`); the annotation
+  stays `int | None`. So on grid `(1, 2.5, 4, 7)` the RMST at τ = 7 and the risk at grid time 7
+  both carry `horizon=4`. (The exact-time route builds no keys, `study.py:7094-7098`.)
 - `_identify_point` (`:5027-5033`): R-g1 when the estimand carries a non-empty field.
 - `_identify_longitudinal` (`:5112-5190`): read the field from `RegimeMean`/`RegimeContrast`
   (`:5131-5133`), raise R-g2 when the held data report no curve, and R-g3 for each τ against the
@@ -308,8 +336,8 @@ All anchors at the worktree.
 - `_identify_continuous` (`:4855-4898`): accept the field, run R-g4, pass it into the functional.
   `horizons=` stays required (`:4874-4878`): the walk needs target times.
 - `available_methods` (`:5979-6143`): when `functional.restricted_horizons`, set `drtmle` to R-g5
-  and `gcomp`, `ipw`, `parametric_gformula` to R-g6, after the existing blockers (an existing
-  refusal keeps precedence, as the separable block does at `:6084-6100`).
+  and `gcomp`, `ipw`, `parametric_gformula` to R-g6. They apply after the existing blockers and
+  do not override them: a method already unavailable keeps its own reason.
 - `_continuous_engine` (`:7100-7108`): pass `restricted_horizons=functional.restricted_horizons`.
 - `_longitudinal_engine` (`:7110-7136`): when the field is non-empty, pass
   `restricted_horizons=` and `horizons=` the union of the declared horizons and every grid time
@@ -324,41 +352,68 @@ All anchors at the worktree.
   difference", `engine.py` docstring); an extra fitted horizon narrows the band as any narrowed
   family does today (experimental, `_NARROWED_BAND`, `:3243-3247`).
 - `_longitudinal_parameter_keys` (`:7183-7257`): build a `ParameterKey` for each restricted name
-  from `restricted_index` (regimen, reference, cause, τ, measure), so the keys still equal the
-  estimates (the check at `:7253-7256`).
+  from `restricted_index` (regimen, reference, cause, node m, measure), so the keys still equal
+  the estimates (the check at `:7253-7256`).
 
 ### 3.2 The binned engines (`longitudinal/estimator.py`)
 
 - `LTMLE.__init__` and `SDR.__init__` (`:9202`, `:9656` classes): add
   `restricted_horizons: Sequence[float] = ()`, documented ("Each τ adds every regimen's RMST and
   RMTL to each cause, and their differences against the reference, read from the targeted risks
-  at the grid times below τ; it changes no risk. The fit refuses a τ whose lower grid times are
-  not in `horizons=`."). `SurvivalCTMLE` inherits it. `SurvivalDRTMLE` raises R-g5 for a non-empty
+  at the grid times below τ. On the iterated mean, the iterative hazard walk and SDR the extra
+  times change no declared risk; on the one-step hazard walk (`survival_model="hazard",
+  targeting="one_step"`) they join the walk and move the declared risks slightly, as with exact
+  times. The fit refuses a τ whose lower grid times are not in `horizons=`."). The review's
+  `r1.py`/`r3.py` measured this: risk at t = 3 identical for `horizons=(3,)`, `(1, 2, 3)` and
+  `None` on the first three, and 0.384158, 0.384155, 0.384153 on the one-step walk.
+  `SurvivalCTMLE` reaches it through `**refused` (`collaborative.py:1717-1844`). `SurvivalDRTMLE` raises R-g5 for a non-empty
   value. `IPSI` and `_Baseline` take no such parameter.
 - `_SequentialEstimator.fit`, after `_attach_bootstrap` and before `record_fit`
   (`:6375-6418`): when `restricted_horizons`, build each restricted estimate with the existing
   `rmst`/`rmtl` code on the built result (so `_linear` gives the repeat rule and the derived
   bootstrap), add each to `estimates`, to each `LongitudinalRepeat.estimates` (per-draw, by the
   single-draw functional), and to `bootstrap.draws` (by `linear_function`), and record
-  `restricted_index: Mapping[str, tuple[str, str | None, str | None, float, str]]`
-  (regimen, versus, cause, τ, measure). The names never enter `parameter_index`, because
+  `restricted_index: Mapping[str, tuple[str, str | None, str | None, int, str]]`
+  (regimen, versus, cause, node m, measure); `restricted_horizons` keeps the declared τ as
+  given. The names never enter `parameter_index`, because
   `_levels()` reads every level-scale name of that index as a risk (`:2339-2349`).
-- `_refit_template` keeps `restricted_horizons`, so `refit` (`:8337-8370`), and through it
-  `refute`, `truncation_curve` and the bootstrap replicates, report the same names.
+- `_refit_template` (`:8322-8335`, `copy.copy(self)`) carries `restricted_horizons`, so `refit`
+  (`:8337-8370`), and through it `refute`, the full-refit bootstrap replicates and the
+  simulated-confounding refits, report the same names.
+- **The truncation replay.** `truncation_curve` and the ratio-trim curve do not refit: they call
+  `_refit_bound(result, draw, bounds)` (`:11564`; callers `:12051, :12071, :12264, :12276`),
+  which rebuilds the estimates through `_estimates` and raises `RuntimeError` for any reported
+  name the replay omits (`:11712-11716`), and `_fitted_replay_matches` (`:11772-11805`) compares
+  fitted and replayed estimates name by name. A restricted name added after the recursion would
+  make every truncation curve raise. So `_refit_bound` rebuilds the restricted estimates from the
+  replayed risks with the same single-draw function `fit` uses (one shared helper,
+  `_restricted_estimates(estimates, data, restricted_nodes, reference, alpha)`), before the
+  `missing` check, and `_fitted_replay_matches` compares them as it compares the risks. Each row
+  of the curve then carries the RMST at that bound.
+- **Other whole-estimate consumers**, audited in the same step: `validation/score.py:772` (every
+  estimate gets a score row; see 3.6), `validation/nuisance.py:1140` (repeat spread through
+  `repeat_spread()`, which reads the per-draw restricted names this hook writes), and
+  `sensitivity/positivity.py:1574` (the point-treatment truncation registry, which a
+  longitudinal result does not reach; the implementer confirms with the sweep).
 - `LongitudinalResult` (`:1852`): fields `restricted_horizons: tuple[float, ...] = ()` and
-  `restricted_index`; `rmst`/`rmtl` (`:2601`, `:2741`) return the stored estimate when the
-  requested `(regimen, versus, cause, τ)` is in `restricted_index` (looked up by key, never by
-  parsing a name), otherwise compute as today; R-g8 in `_risk_names` (`:2579-2599`); R-g9's added
-  clause. `to_frame`, `summary` and `to_dict` list the restricted estimates as any estimate.
+  `restricted_index`; `rmst`/`rmtl` (`:2601`, `:2741`) first normalize τ through `_restriction`
+  to its node m (so `7`, `7.0` and a unit grid's integer node all find the same entry), then
+  return the stored estimate when `(regimen, versus, cause, m)` is in `restricted_index` (looked
+  up by key, never by parsing a name), otherwise compute as today; R-g8 in `_risk_names`
+  (`:2579-2599`); R-g9's added clause. `to_frame` (`:3479-3486`) fills the `time` column of a
+  restricted row with its grid time (`_time_of(m)`) where it writes `None` today for a name
+  outside `parameter_index`; `summary` and `to_dict` list the restricted estimates as any
+  estimate.
 - `_restriction` (`:2544-2577`) becomes a module function used by the identify step (R-g3).
 
 ### 3.3 Support (`_support.py`, `_support_rows.py`, `inference/results.py`)
 
 - `Kind` (`_support.py:108-118`): add `"restricted_mean"` and `"restricted_mean_difference"`;
   `_KIND_NAMES` (`:1670-1680`): "restricted mean", "restricted mean difference".
-- `smooth_contrast` (`inference/results.py:457`), `linear_functional` (`:1422`) and
-  `median_derived` (`:704`): a keyword `support_kind: Kind = "derived"` passed to
-  `combine_support`. `rmst`/`rmtl` pass `"restricted_mean"` for a level and
+- `smooth_contrast` (`inference/results.py:457`) and `linear_functional` (`:1422`): a keyword
+  `support_kind: Kind = "derived"` passed to `combine_support`. `median_derived` (`:704`) needs
+  none: its per-draw function, `linear_functional`, already stamps the support
+  (`:704-781`). `derived_bootstrap` (`:1366`) keeps `kind="derived"` (section 1.5). `rmst`/`rmtl` pass `"restricted_mean"` for a level and
   `"restricted_mean_difference"` with `versus=`. Every other caller keeps `"derived"`.
 - Rows (`_support_rows.py`):
   - `G14.survival` (`:4537-4545`): kinds `_LONG_BAND | {"restricted_mean_difference"}`; cells
@@ -376,17 +431,30 @@ All anchors at the worktree.
 
 ### 3.5 Evalue and plotting
 
-- `sensitivity/evalue.py`: on a `LongitudinalResult`, a name in `restricted_index` raises the
-  refusal the continuous route raises (probe 4), worded for the binned fit: "an E-value reads a
-  risk ratio, and {name!r} is a restricted mean in units of time." alternative: "Pass the two
-  regimens' risks at one grid time, evalue(result, ('risk_regimen[a @ t=g]',
-  'risk_regimen[b @ t=g]')).", code `different_estimand`. Without it the branch
-  selection could read an RMST difference as a Gaussian mean difference (`evalue.py:768`), the
-  standardized-difference approximation of a different outcome.
-- `plotting/_curves.py:_restricted` (`:1432-1467`): on a result with `restricted_horizons`, draw
-  the stored estimates at those times (as `_continuous_curve.py:121-132` does), so
-  `curve(result, measure="rmst")` works on a study result that holds only the declared risks;
-  otherwise unchanged.
+- `sensitivity/evalue.py`: no code change. A `LongitudinalResult` never reaches the Gaussian
+  branch: `_select_evalue` (`evalue.py:600-640`) sends it to `_select_time_to_event`, which needs
+  a pair of names in `parameter_index`, or to the F16 refusal, and restricted names stay out of
+  `parameter_index`. The review's `r4.py` showed both refusals firing on RMST names ("an E-value
+  on a TimeToEvent fit reads the risk ratio of two reported risks at one horizon ..." and
+  "[...] are not risks this fit reports"). Test 15 pins those texts on a result with stored
+  restricted means.
+- `plotting/_curves.py:_restricted` (`:1432-1467`): at each grid time draw the stored estimate
+  where the result holds one, and compute the rest from the risks where they are all present, as
+  today; only where the risks are missing (a study result with declared `horizons=`) fall back to
+  the stored restricted means alone. An engine result or a `horizons=None` study keeps every
+  grid time.
+
+### 3.6 Score equations (`validation/score.py`)
+
+`score.py:772` gives every estimate a row with its own `estimate.score`, the mean of its curve.
+For a restricted mean that mean is the combination $\sum_k w_k P_n D^*_k$ of the risks' solved
+scores, but the relative rule's threshold (`tolerance × SE / √n` of the restricted mean) is not
+implied by the risks' thresholds: the triangle inequality gives only
+$\sum_k |w_k| \cdot \text{tolerance} \cdot SE_k / \sqrt n$, which can exceed it. So a restricted
+row is judged against that sum of the risks' thresholds and labelled as the combination of the
+risks' equations ("restricted mean: the combination of the risks' score equations, with their
+summed tolerance"), never flagged as an unsolved equation of its own. The technical reference
+says so; test 16 pins the row.
 
 ## 4. Tests
 
@@ -404,9 +472,11 @@ from `make_point_survival` and `make_longitudinal_survival`, and the finite laws
 2. **Exact-law value.** On the `survival_grid_law` law with every nuisance passed as its truth
    (the existing oracle-learner pattern of the exact-law LTMLE tests), the stored RMST of each
    regimen equals `grid.rmst_truth` to 1e-10, and the RMST difference equals the difference of
-   truths. The law has a nonzero treatment effect on the RMST, so a sign error in `versus` cannot
-   vanish at the truth. **Mutation control:** reverse the sign of the `versus` weights; the
-   difference test must fail by more than 10 × the tolerance.
+   truths. The RMTL difference of each cause equals the difference of `grid.rmtl_truth` (its
+   sign is set separately, `estimator.py:2830-2834`). The law has a nonzero treatment effect on
+   both, so a sign error in `versus` cannot vanish at the truth. **Mutation control:** reverse the
+   sign of the `versus` weights in `rmst` and, separately, in `rmtl`; each difference test must
+   fail by more than 10 × the tolerance.
 3. **Causes (nonzero witness for the cause index).** A competing-risk `TimeToEvent` with two
    causes whose incidences differ by construction: $\sum_j \mathrm{RMTL}_{d,j} + \mathrm{RMST}_d
    = \tau$ to 1e-12 on both routes; each RMTL equals its own cause's weighted sum. **Mutation
@@ -415,16 +485,30 @@ from `make_point_survival` and `make_longitudinal_survival`, and the finite laws
    from the RMST without elimination (nonzero witness that the eliminated mask reaches the sum).
 5. **Contrast equals difference of levels.** Same seed: `RegimeContrast` stored RMST difference
    equals `RegimeMean`'s level difference, value and curve, to 1e-12.
-6. **Stored equals computed.** On an engine `LTMLE(..., restricted_horizons=(τ,))` fit, the stored
-   estimate equals the from-risks computation (the private path) exactly, in a single fit, in a
-   `repeats=2` fit (median rule) and with `n_bootstrap=5` (the derived percentile interval).
-7. **Requested horizons.** `RegimeMean(horizons=(g_2,), restricted_horizons=(g_4,))`: the engine
-   is built with horizons $\{g_1, g_2, g_3\}$, the report holds `risk_regimen[d @ t=g_2]` and the
-   restricted means only, and its parameter keys equal its estimates.
-8. **Refits carry the names.** `refute(result, estimand="rmst_regimen[one vs zero @ t=τ]",
-   tests=("subset",), n_replicates=2, random_state=0)` and `truncation_curve` run on the binned
-   study result. **Mutation control:** drop `restricted_horizons` from `_refit_template`; the
-   refute call must raise `KeyError`.
+6. **Stored equals computed, at two τ.** On an engine `LTMLE(..., restricted_horizons=(τ1, τ2))`
+   fit on an uneven grid, each stored estimate equals its own from-risks computation (the private
+   path) exactly, so a lookup that returns the wrong τ fails; in a single fit, in a `repeats=2`
+   fit (median rule), and with `n_bootstrap=5`: the derived percentile interval matches, and
+   `result.bootstrap.draws[rmst_name]` equals the weighted sum of the risks' draws column by
+   column (a wrong weight in the stored draws would otherwise pass). Lookups by `7`, `7.0` and,
+   on a unit grid, the integer node all return the same stored estimate.
+7. **Requested horizons and keys.** On grid `(1, 2.5, 4, 7, 9)`,
+   `RegimeMean(horizons=(2.5,), restricted_horizons=(7.0,))`: the engine is built with horizons
+   $\{1, 2.5, 4\}$, the report holds the risk at 2.5 and the restricted means only, and its
+   parameter keys equal its estimates. On the same grid with `horizons=None`, the restricted key's
+   `horizon` equals the risk key's `horizon` at grid time 7 (both 4), and `to_frame()` shows 7.0 in
+   the `time` column of both rows. **Mutation control:** store τ instead of m in the key; the
+   equality fails. A one-step hazard fit (`survival_model="hazard", targeting="one_step"`) pins
+   that the declared risk moves when the field adds times (the documented exception), and an
+   iterated-mean fit pins that it does not.
+8. **Refits and the replay carry the names.** On the binned study result,
+   `refute(result, estimand="rmst_regimen[one vs zero @ t=m]", tests=("subset",),
+   n_replicates=2, random_state=0)` runs, and `truncation_curve(result)` returns a row for the RMST
+   name at each bound, whose value at the fitted bound equals the stored estimate
+   (`_fitted_replay_matches` true). **Mutation controls:** (a) set
+   `template.restricted_horizons = ()` in `_refit_template`; the refute call must raise
+   `KeyError`. (b) Skip the restricted rebuild in `_refit_bound`; the truncation curve must raise
+   the replay's `RuntimeError` ("omitted reported parameters").
 9. **Support labels.**
    - The `G14.survival` configuration (held, five nodes, in sample, one event, the study's
      learners): the RMST difference reads `supported` with row `G14.survival`; the level RMST
@@ -447,12 +531,13 @@ from `make_point_survival` and `make_longitudinal_survival`, and the finite laws
     it contains `RegimeMean(regimens, horizons=..., restricted_horizons=(tau,))` and
     `result.rmst(arm, tau)`, then runs that study call (impl-a-review finding 3's rule: the text
     and the call are tied).
-11. **Refusals.** One test per R-g1 to R-g9 and R10: type, reason code, condition and alternative
+11. **Refusals.** One test per R-g1 to R-g10 and R10: type, reason code, condition and alternative
     text; the identify-time ones with a learner whose `fit` raises, to show they fire before any
     learner. R-g7: `available_methods()` with the field lists the same unavailable methods as
     without it, plus R-g5 and R-g6. Update `test_an_engine_only_setting_raises_its_own_refusal`
     (`test_method_engine_options.py:627-640`) for the new text, and add `restricted_horizons` to
-    `_STUDY_SET` (`:763-777`) with LTMLE and SDR in the reach test (`:780-806`).
+    `_STUDY_SET` (`:763-777`); LTMLE and SDR are already in the reach test (`:780-806`). Update
+    `test_survival_drtmle.py:766` for R-g5's text.
 12. **Band.** A `RegimeMean(horizons=None, restricted_horizons=(τ,), simultaneous=True)` study fit
     keeps the engine's band and its support; the restricted means are not members. **Mutation
     control:** let the restricted names into the narrowing family; the band's support must turn
@@ -461,8 +546,16 @@ from `make_point_survival` and `make_longitudinal_survival`, and the finite laws
     `result.rmst("one", 5)` raises R-g8 (not `KeyError`).
 14. **Serialization.** `result.save()`/`cleverly.load()` round trip keeps `restricted_horizons`,
     `restricted_index`, the estimates and the parameter keys (no old-format test).
-15. **E-value.** `evalue(result, "rmst_regimen[...]")` on a binned result raises the section 3.5
-    refusal.
+15. **E-value.** On a binned result with stored restricted means, `evalue(result,
+    "rmst_regimen[...]")` and `evalue(result, (rmst_a, rmst_b))` raise the existing refusals whose
+    texts section 3.5 quotes (no code change; the test guards that the stored names stay out of
+    `parameter_index`).
+16. **Score rows.** `score_equations` on a binned restricted result has one row per restricted
+    mean, labelled as the combination of the risks' equations, judged against the summed
+    tolerance (3.6), and passing on a converged fit; the risks' rows are unchanged.
+17. **Exact-time redirect.** On a study `ContinuousSurvivalResult`, `result.rmst(arm, τ')` for an
+    undeclared τ' raises R-g10, whose alternative names `restricted_horizons=` on `RegimeMean` or
+    `RegimeContrast` (asserted in test 10's module).
 
 ## 5. Studies
 
@@ -471,16 +564,19 @@ exact-time route builds the same engine call as the study measured, and the binn
 same targeted risks with the same arithmetic the registered RMST cells measured
 (`point_survival_properties.py:297-298`, `full_refit_bootstrap_properties.py:315-318` call
 `result.rmst`). Moving the sum into `fit` (3.2) changes where it runs, not what it returns
-(test 6). Support labels are recomputed by the fast suite from the committed artifacts.
+(test 6). One behaviour does move: on the one-step hazard walk the times the field adds join the
+walk and move the declared risks slightly (3.2, test 7). That fit is still a TMLE of every risk
+and restricted mean it reports, and no row licenses restricted means on the hazard model, so no
+supported label rests on it. Support labels are recomputed by the fast suite from the committed artifacts.
 
 | composition | route | what covers it | label |
 | --- | --- | --- | --- |
-| RMTL each arm and cause, RMST each arm, and their differences: two causes, n ≥ 1,000, cross-fitted, default libraries and `MEASURED_DEFAULTS`, one τ at or before the last target time, 67% to 85% of events by τ | exact times | `continuous-survival-functionals` (25 gated rows, all `rmst`/`rmtl` levels and differences; `rmst_rd` calibration coverage 0.9446, SE ratio 0.9958, 3,200 draws), through `continuous_survival_support` (`survival/result.py:293-525`) | supported |
+| RMTL each arm and cause, RMST each arm, and their differences: two causes, n ≥ 1,000, cross-fitted, default libraries and `MEASURED_DEFAULTS`, one τ at or before the last target time, 67% to 85% of events by τ | exact times | `continuous-survival-functionals` (25 gated rows, 9 of them the `rmst`/`rmtl` levels and differences; `rmst_rd` calibration coverage 0.9446, SE ratio 0.9958, 3,200 draws), through `continuous_survival_support` (`survival/result.py:293-525`) | supported |
 | the same outside any of those conditions: one or three causes, n < 1,000, in sample, other learners or settings, two or more τ, τ past the last target time, an event share outside the band, any bootstrap interval | exact times | engine reasons (`survival/result.py:205-233, 406-470`; "No bootstrap interval of this engine reads supported", `engine.py` docstring) | experimental (X6) |
 | RMST difference, LTMLE iterated mean, one baseline treatment held over five nodes, in sample, one event, censoring | binned | `point-treatment-survival` cell `rmst_5` (coverage 0.9489, SE ratio 1.0019, 9,600 draws, both derived controls pass), row `G14.survival` + `restricted_mean_difference` | supported |
 | RMST level on that configuration | binned | no cell measures a level there | experimental |
 | RMST level and difference, LTMLE iterated mean, four treatment nodes, in sample | binned | `full-refit-bootstrap-and-derived-contrasts` cells `rmst_survival` (0.949, 0.9972) and `rmst_contrast_survival` (0.9467, 1.0047), 4,000 draws each, row `G11.nodes4` | supported |
-| the same, cross-fitted | binned | cells `rmst_crossfit` (0.9527, 1.0374) and `rmst_contrast_crossfit` (0.9547, 1.0348), row `G12.nodes4` | supported |
+| the same, cross-fitted | binned | cells `rmst_crossfit` (0.953, 1.037) and `rmst_contrast_crossfit` (0.955, 1.035), row `G12.nodes4` | supported |
 | everything else on the binned route: other node counts, competing-risk RMST and RMTL, the hazard model, SDR, the collaborative TMLE (interval withheld already), weights, clusters, `eliminate=`, stochastic or modified policies, separable regimens, repeats | binned | the input risks' rows lack the kinds | experimental (or withheld, from the risks' status) |
 | `SurvivalDRTMLE`, the baselines | binned | refused (R-g5, R-g6) | refused |
 
@@ -501,27 +597,28 @@ except where the table says otherwise.
 
 | new result | sweep kind | twin |
 | --- | --- | --- |
-| binned study, `RegimeMean(..., restricted_horizons=(τ,))`, `make_point_survival(n_times=4)` | `study_time_to_event_restricted` | the same study without the field (rows of `competing`'s shape: `*_READ, *_POINT`) |
-| binned study, `RegimeContrast(..., restricted_horizons=(τ,))` | `study_time_to_event_restricted_contrast` | the same |
+| engine, `LTMLE(regimens, restricted_horizons=(τ,))` on `make_point_survival(n_times=4)` (rows `*_READ, *_POINT`, the shape of `competing`) | `ltmle_restricted` | new engine kind, itself the twin |
+| binned study, `RegimeMean(..., restricted_horizons=(τ,))` on the same data | `study_time_to_event_restricted` | `ltmle_restricted` (add to `STUDY_TWINS`, `:2807`, which maps a study kind to an engine kind; this also checks study and engine parity of the field) |
+| binned study, `RegimeContrast(..., restricted_horizons=(τ,))` | `study_time_to_event_restricted_contrast` | `ltmle_restricted` (add to `STUDY_TWINS`) |
 | exact-time study, `RegimeMean(..., horizons, restricted_horizons=(τ,))` | `study_continuous_survival_restricted` | `continuous_survival+restricted` (add to `STUDY_TWINS`, `:2807`) |
 
-Plot families: `time_to_event_restricted_study`, `time_to_event_restricted_contrast_study`
-(expectations as `time_to_event_ltmle`), `continuous_survival_restricted_study` (as
+Plot families: `ltmle_restricted`, `time_to_event_restricted_study`,
+`time_to_event_restricted_contrast_study` (expectations as `time_to_event_ltmle`), `continuous_survival_restricted_study` (as
 `continuous_survival_restricted`, `:863-874`).
 
 | operation | binned restricted result | exact-time restricted result |
 | --- | --- | --- |
-| `forest` | supported: draws the risks and the restricted means (test: the restricted names appear among the drawn rows) | unchanged (engine result) |
-| `curve` | supported: `measure="curve"` draws the declared risks; `measure="rmst"`/`"rmtl"` draws the stored restricted means at `restricted_horizons` (test on the contrast family too, which draws the differences) | unchanged: `measure="rmst"` already draws them (`_continuous_curve.py`) |
+| `forest` | supported: draws the risks and the restricted means. `forest` panels by scale only (`plotting/_forest.py:5, 22`), so a level RMST (time units) shares the "level" panel with the risks; this part records that as a stated limit in `docs/api/plotting.md` rather than splitting panels, since the exact-time engine result has the same mix today. Test: the restricted names appear among the drawn rows | unchanged (engine result; same limit) |
+| `curve` | supported: `measure="curve"` draws the declared risks; `measure="rmst"`/`"rmtl"` draws the stored value where one exists and computes the other grid times where the risks are present; with declared `horizons=` it draws the stored restricted means alone (3.5; tests on an engine result, which keeps every grid time, and on the contrast family, which draws the differences) | unchanged: `measure="rmst"` already draws them (`_continuous_curve.py`) |
 | `influence` | supported: a restricted mean carries its curve (test on the RMST name) | unchanged |
 | `overlap`, `weights`, `balance`, `learners`, `calibration` | unchanged: read the nuisances, which the field does not change | unchanged (`calibration` refuses as its twin) |
 | `repeats` | unchanged: "ValueError: this fit has one cross-fitting"; with `repeats=2` the stored draws hold the restricted names (test 6) | unchanged (refuses as twin) |
 | `bootstrap` | unchanged: "holds no bootstrap" without `n_bootstrap`; with it, each restricted mean has its derived percentile interval (test 6) | unchanged |
 | `refute` | supported for `subset`, `random_common_cause` and, on a difference, `placebo` (null 0); a level refuses `placebo` and `negative_control_outcome` by the existing no-fixed-null rule (test 8) | unchanged: "random_common_cause and subset on any estimate" (`refute.py` docstring); `placebo` refuses a restricted name as for any non-`ate`/`rr` name |
-| `truncation_curve` | supported: the refits report the restricted names (test 8) | unchanged |
+| `truncation_curve` | supported: `_refit_bound` rebuilds the restricted means from each replay's risks and `_fitted_replay_matches` compares them (3.2), so each row carries the RMST at its bound (test 8, with mutation (b)) | unchanged |
 | `nuisance_models`, `support` | supported: read the fit | unchanged |
-| `score_equations` | unchanged: lists the risks' equations; a restricted mean has no equation of its own, its score is their combination (section 2) | unchanged: the engine lists the RMTL targets' equations |
-| `evalue` | refused, `different_estimand` (section 3.5; test 15) | refused already (probe 4) |
+| `score_equations` | supported: one row per restricted mean, the combination of the risks' equations, judged against their summed tolerance (3.6, test 16); the risks' rows unchanged | unchanged: the engine lists the RMTL targets' equations |
+| `evalue` | refused by the existing time-to-event refusals (section 3.5; test 15) | refused already (probe 4) |
 | omitted-variable bounds (`contour`, `elements`, `omitted_confounding`, `robustness_value`, `benchmark`, `marginal_bounds`) | unchanged: refused on every longitudinal fit, as for the twin | unchanged |
 | `simulated_confounding` | unchanged: not a longitudinal row | supported as its twin (`continuous_survival+restricted` lists it) |
 | `missingness`, `tipping_gamma` | unchanged: point-treatment rows only | unchanged |
@@ -541,7 +638,13 @@ rewritten survival.md sections.
     `RegimeContrast(..., restricted_horizons=(4,))`, then `result.rmst("arm1", 4, versus="arm0")`.
     Define the RMST in plain words once. State the grid condition in plain words: an event counts
     at the next check time, so this average is never below the exact-time one and is above it by
-    less than the longest gap between check times. Keep `ratio` second. Link the support labels to
+    less than the longest gap between check times. Say that the name keeps the time point's
+    position on the grid while the `time` column of `to_frame()` gives τ, that the fit needs a
+    risk at every grid time before τ, which costs $K(K+1)/2$ regressions per plan and cause on the
+    default model (`longitudinal-tmle.md:1000-1001`; `planned_fits` counts it), and that on the
+    one-step hazard model those extra times nudge the reported risks. Say the binned interval is a
+    plain (symmetric) interval, unlike the exact-time one, which is bounded on (0, τ)
+    (`inference.md:63`). Keep `ratio` second. Link the support labels to
     `results-assessment.md` and the evidence to the method-evidence pages; do not copy the row
     table.
   - "Restricted means and risk ratios with exact times" (`:291-337`): lead with the study call on
@@ -563,7 +666,14 @@ rewritten survival.md sections.
   the declaration of the walk's extra targets.
 - `docs/technical-reference/scope-and-refusals.md` "Engine settings on a method object"
   (`:724-748`): row `:747` takes R10's new text; a new short section "Restricted means on the
-  study route" with R-g1 to R-g9.
+  study route" with R-g1 to R-g10.
+- `docs/api/plotting.md:136-137`: `curve(result, measure="rmst")` on both routes (binned: every
+  grid time where the risks are present, the stored values otherwise), and the forest's shared
+  level panel as a limit.
+- `docs/technical-reference/inference.md:295, 448, 452`: check only (a stored restricted mean
+  follows the derived rules listed there); `:63` stays exact-time only.
+- `docs/technical-reference/longitudinal-tmle.md`, same subsection: the score-equation row of a
+  restricted mean (3.6).
 - `docs/technical-reference/evidence.md:571` (RMST and RMTL row) and `index.md`: the study
   route and the three binned rows that license restricted means.
 - Method-evidence pages: `point-treatment-survival` (the `rmst_5` cell now licenses `G14.survival`'s
@@ -572,13 +682,19 @@ rewritten survival.md sections.
   same fit).
 - API docstrings: `RegimeMean`, `RegimeContrast` (field, example), `ParameterKey`,
   `LTMLE`/`SDR` (`restricted_horizons`), `SurvivalDRTMLE` (refusal), `LongitudinalResult.rmst`/
-  `rmtl` (stored read, Raises entries for R-g8), `Kind` and `combine_support` docs in
-  `_support.py`, `linear_functional`'s new keyword. `RegimeMean` and `RegimeContrast` are on the
-  task spine if `EXAMPLE_TARGETS` lists them; the new example runs in the fast tier with explicit
-  learners.
+  `rmtl` (stored read, node normalization, Raises entries for R-g8), `Kind` and
+  `combine_support` docs in `_support.py`, `linear_functional`'s new keyword,
+  `ContinuousSurvivalResult.rmst`/`rmtl` (R-g10). `EXAMPLE_TARGETS` lists
+  `cleverly.RegimeContrast` (`test_documentation_api.py:55`) and not `RegimeMean`, so
+  `RegimeContrast`'s new example is required and runs in the fast tier with explicit learners;
+  `RegimeMean` gets the field documented without a required example.
 - `docs/roadmap.md`: X123 gains "(g) Restricted means (RMST, RMTL by cause) on `RegimeMean` and
   `RegimeContrast` for time-to-event designs, binned and exact." No roadmap item opens: the
   experimental compositions are already X6 (k) (exact) and fall under the binned rows' own items.
+  X62 (g) (`roadmap.md:1590`): the RMST under `SurvivalDRTMLE` takes R-g5's reason (the drift
+  reductions' unaudited remainder) in place of "the joint curve of separately targeted horizons".
+- Release notes for the next version: the `G14.survival` RMST and one-event RMTL differences turn
+  `supported` on the engine route too (Q6).
 - No notebook changes (examples show workflows; the survival notebooks may adopt the field later
   under X108/X120).
 
@@ -588,15 +704,18 @@ Depends on part (a) merged (R10, `ENGINE_ONLY`, `test_method_engine_options.py`)
 edits `study.py`; rebase on whichever lands first.
 
 1. Support kinds and the `support_kind` keyword (3.3), with test 9's engine-route assertions.
-2. The engine field on LTMLE/SDR, the fit hook, `restricted_index`, stored reads, R-g5 on
-   `SurvivalDRTMLE`, R-g8, R-g9 (3.2), with tests 1 to 6, 8, 13, 14.
+2. The engine field on LTMLE/SDR, the fit hook, the node-indexed `restricted_index`, stored
+   reads with `_restriction` normalization, the `to_frame` time column, the `_refit_bound`
+   rebuild and `_fitted_replay_matches` comparison, R-g5 on `SurvivalDRTMLE`, R-g8, R-g9 (3.2),
+   the score rows (3.6), with tests 1 to 6, 8, 13, 14, 16.
 3. The estimand field, identify, availability, engine builders, narrowing and keys (3.1), R-g1 to
-   R-g7, R10 (3.4), with tests 7, 10, 11, 12.
-4. Evalue and the plotting change (3.5), sweep kinds and plot families (section 6), test 15.
+   R-g7, R-g10, R10 (3.4), with tests 7, 10, 11, 12, 17.
+4. The plotting change (3.5), the `ltmle_restricted` engine kind, the study kinds and plot
+   families (section 6), test 15.
 5. Docs and docstrings; prose ledger; `nox -s docs`; fast suite
    (`pytest -q -n auto --dist loadgroup`).
 
-## 9. Open questions
+## 9. Open questions (answered by the review; rev 2 adopts each answer)
 
 - **Q1. A field on `RegimeMean`/`RegimeContrast`, or new estimand classes
   (`RestrictedMean`/`RestrictedMeanContrast`)?** Recommend the field. An RMST is the mean outcome
@@ -605,17 +724,46 @@ edits `study.py`; rebase on whichever lands first.
   honest shape (declaring τ visibly changes the walk, and the docs say so); and plan-a Q2 named
   "`RegimeMean`/`RegimeContrast` beside `horizons`" first. New classes would duplicate regimen,
   reference and horizon handling and would still return the risks on the exact-time route.
+  **Adopted** (review: field, with the `measure` key field and the node-index convention).
 - **Q2. Refuse the baselines (R-g6)?** Recommend refuse: the field is new work on the study route,
   and the 2026-11-14 decision bars extending non-TMLE estimators. Their engine `result.rmst()`
-  stays.
+  stays. **Adopted.**
 - **Q3. Narrow the exact-time study result?** Recommend no in this part: the continuous route has
   never narrowed (`study.py:7094-7098`), its result methods read the whole family, and narrowing
   belongs to a change of that convention for `RegimeMean`/`RegimeContrast` together, not to (g).
+  **Adopted.**
 - **Q4. Restricted means under incremental or modified-policy estimands?** Recommend out of scope:
   the extension is linear and natural, but no reader page needs it and no cell measures it; add it
-  when a page does.
-- **Q5. `SurvivalDRTMLE`.** Recommend keep the refusal (R-g5, X62) with the corrected condition;
-  the drift path's reduced regressions on estimated indices need the audit before any new target.
+  when a page does. **Adopted**: those estimands carry no such field, so nothing needs refusing.
+- **Q5. `SurvivalDRTMLE`.** Keep the refusal (R-g5, X62) with the review's condition: "Its drift
+  correction regresses residuals on scalar indices of the initial fits (Díaz 2019, Section 5), a
+  pattern whose remainder has not been audited for any new target." **Adopted**; the unaudited
+  path goes to the tracker as a note.
 - **Q6. Label change on the engine route.** `G14.survival`'s RMST difference turns `supported` on
   `LTMLE(...).rmst()` too. Recommend accept and state it in the PR: the cell measured exactly that
   estimate, and the old label was an artefact of one kind covering every derived estimate.
+  **Adopted**: stated in the PR and the release notes, and it covers the one-event RMTL
+  difference on `G14.survival` too.
+
+## Changes in rev 2
+
+| review finding | fix in rev 2 |
+| --- | --- |
+| major 1: the truncation curve replays through `_refit_bound`/`_fitted_replay_matches` and would raise | 3.2 "The truncation replay": `_refit_bound` rebuilds the restricted means from the replayed risks with the shared helper before its `missing` check, and `_fitted_replay_matches` compares them; the other whole-estimate consumers are audited (3.2, 3.6). Section 6 `truncation_curve` row rewritten. Test 8: refute mutation is now "`template.restricted_horizons = ()` in `_refit_template`", plus a second mutation "skip the rebuild in `_refit_bound`" that must raise the replay's `RuntimeError` |
+| major 2: keys mixed grid time and node index | 1.1, 3.1, 3.2: names, `ParameterKey.horizon` (still `int | None`) and `restricted_index` carry the node index m from `_restriction`; every lookup normalizes τ through `_restriction`; `to_frame` gives the grid time in `time`. Test 7 asserts equal `horizon` for the RMST and risk keys at grid time 7 on an uneven grid, with a mutation control; test 6 checks `7`, `7.0` and the unit-grid node |
+| minor 3: one-step hazard walk moves declared risks | LTMLE docstring (3.2), section 5 and survival.md say so; test 7 pins both the one-step change and the iterated-mean invariance; survival.md states the $K(K+1)/2$ cost |
+| minor 4: E-value already refused; false rationale | 3.5: no code change, rationale removed, test 15 pins the existing texts |
+| minor 5: derived bootstrap kind undecided | 1.5, 3.3: the bootstrap keeps `derived`; `test_ltmle_bootstrap.py:501` unchanged; the `median_derived` keyword dropped |
+| minor 6: exact-time undeclared-τ advice | new R-g10 (alternative adds the estimand field); test 17 |
+| minor 7: binned twins did not exist | new engine kind `ltmle_restricted` as twin of both study kinds in `STUDY_TWINS`, with its plot family |
+| minor 8: missing pages | section 7 adds `docs/api/plotting.md:136-137`, `inference.md` (check), roadmap X62 (g), and the interval-form sentence in survival.md |
+| minor 9: witnesses and `score_equations` | test 6 at two τ and the `bootstrap.draws` column; test 2 adds the RMTL difference and its `versus` mutation; new 3.6 and test 16 for the score rows (summed tolerance); forest mixed units recorded as a limit |
+| minor 10: R-g5 wording | condition replaced by the review's; `test_survival_drtmle.py:766` and roadmap X62 (g) listed |
+| minor 11: curve losing computable times | 3.5: stored where present, computed where the risks are present, stored alone only when risks are missing |
+| nit 1 | 1.2 and 3.2 say `SurvivalCTMLE` passes the field through `**refused` |
+| nit 2 | `expression` anchor `:3374` |
+| nit 3 | `rmst_crossfit` 0.953 (and 0.955, 1.037, 1.035) |
+| nit 4 | "25 gated rows, 9 of them restricted means" |
+| nit 5 | section 7 states `EXAMPLE_TARGETS` lists `RegimeContrast` only |
+| nit 6 | 3.1: R-g5/R-g6 apply after existing blockers and do not override them; separable precedent removed |
+| nit 7 | R-g8 says why it refuses rather than computing from differences |
