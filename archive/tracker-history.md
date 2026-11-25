@@ -460,6 +460,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X123 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 93 | X123 Public API gaps the documentation needs | planning; scope `rows/X123/scope.md` | cloud thread "Close public API gaps the docs need" | per-part plans (a), (b), (d), (e), (f); (c) waits on Eric (non-TMLE extension, decision 2026-11-14) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D3 | X123 Public API gaps the documentation needs | code | X109 (c), X112 (b) and X121 (b) build on it |
+
+- 2026-11-25 06:3x: X123 claimed by cloud thread "Close public API gaps the docs need"; planning per part.
+
 ### Fix-20 (closed 2026-11-25)
 
 | order | row | status | owner | next step |
