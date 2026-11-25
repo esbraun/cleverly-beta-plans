@@ -356,3 +356,119 @@ $\psi^{(K^*_r)}$ is well defined. That is what S1 adds, as a reading and not as 
 but not negligible on four row types. It is not blocking. Without S1 and S3, though, a red bias on
 never's day-30 rows could not be attributed, and the red-cell route would send it to "the visit
 or covariate term" with no instrument to separate the cap from targeting.
+
+## Re-check (commit `24938425`)
+
+### Verdict: READY FOR PILOT
+
+B1 and S1 to S7 are resolved, and no blocker remains. One should-fix item (R1) and three minor
+items (R2 to R4) can wait until the declared run, because none of them changes a pilot draw or a
+pilot reading.
+
+What I ran: the design tests (25 passed, 61 s); `pilot_refusals()` on the committed pilot file,
+which returns only the four refusals for the missing draws; a check that the committed capped and
+panel rows equal `CAPPED_RISKS` and `PANEL_RISKS` (48 and 2 tables, each on $10^7$ units); and a
+simulation of the nested 400/800-draw extension.
+
+### Status of each finding
+
+| finding | status | evidence |
+| --- | --- | --- |
+| B1 | resolved | `pilot.shrunken_power(R)` reads a true ratio of 1 (0.99996 at 2,400), and the point-ratio value is now `shrunken_power_at_pilot`, a report. `readings.calibration` reads the control against the row's own interval when that interval lies above 1. A synthetic test at ratio 1.08 voids nothing. The red-cell text in `regenerate.py` says the same. |
+| S1 | resolved | `CAPPED_RISKS` covers caps 1 to 8, both laws and all three regimes, on the `truth_capped` stream. Each row carries `cap`, `reference_cap` and `capped_truth`. `visit-cap.csv` reports bias against both truths, and the gates stay on $\psi_r$. The red-cell route and the evidence page name the cap. A nonzero witness checks $K = 2$ and $K = 12$. The committed gap at $K = 4$ (never, cause 1, day 30, CT-day) is −0.0013, which agrees with my −0.0016 ± 0.0003. |
+| S2 | resolved | `counts()` filters to `mechanism <= primary`, and a monkeypatched test checks every pair of rungs. |
+| S3 | resolved | Pilot rows now carry `bounded_share`, `variance_rel_sd`, `followers_at_last`, `past_cap_share`, `cap`, `reference_cap` and `capped_truth`. See the next subsection. |
+| S4 | resolved | `calibration_departure` (99% SE-ratio interval excludes 1, or the coverage interval excludes 0.95) is the only route to a diagnosis. Other rows are recorded as chance readings. |
+| S5 | resolved | `PANEL_RISKS` resets the regime at the node starts. My independent simulation agrees: never, cause 1, day 30 is off by −0.0051 against their −0.0054, and the cause-1 day-30 RD by +0.0082 against +0.0085. X70 is read against the panel truth, `diagnose` reads the departure from the expected difference, the "same estimand" claim is gone, and the row lead's acceptance is recorded. |
+| S6 | resolved | Secondary and pilot fits re-raise unless `recordable(error)`, and store the class in `<cell>_error` or `refusal`. |
+| S7 | resolved | `floors.csv` holds per-row readings. `floor_values` reads the rel-SD rung from the precedent's `rel_sd_floor`, the share window, the fewest followers and the largest share past the cap (with the 99th percentile reported), over the passing static rows. |
+| m1 to m5, m7, m8 | resolved | The pairing reads its SE ratio over matched subsets and reports the refused share. The reported cells get their plug-in bias. `weight_p99_day30` is reported (26.4 for never, 23.6 for the rule). The IPW witness mutates both factors for never and always. A wiring witness checks the omitted columns. The registration list is complete. |
+| m6 | declined; my judgement is below | |
+
+### Is the B1 rule sound?
+
+Yes, and it removes the run-voiding path the first review found. Two points about it should be
+understood, and the second needs a small fix.
+
+- **It is close to a tautology on a conservative row.** The shrunk SEs are the row's own SEs times
+  0.85, so the control's ratio is exactly 0.85 times the row's. Only the bootstrap seed of the
+  interval differs. Its interval lies below the row's whenever the row's 99% interval has
+  high/low under 1/0.85 = 1.176. At $R \ge 2{,}400$ that ratio is about 1.08, so on a conservative
+  row the control fails only if the interval is very wide. What it still checks is resolution:
+  whether $R$ separates a 15% shortfall from the row. That was already all the band reading checked,
+  since it too rescales the same draws, so the rule is acceptable. The record should not describe
+  it as more than that.
+- **R1 (S, before the declared run): a narrow void window at the switch point.** The relative
+  reading starts only when the row's lower bound exceeds 1. Just below that switch point, the band
+  reading applies. There the control's upper bound is about $0.85(1+h)/(1-h)$, where $h$ is the
+  interval's relative half-width. That bound exceeds 0.93, and so voids the run, when $h > 0.045$.
+  Under normal estimates $h \approx 0.037$ at 2,400, so the window is closed. But $h$ grows with
+  the kurtosis $\kappa$ of the estimates, as $2.576\sqrt{(\kappa - 1)/(4R)}$. The window opens for
+  $\kappa > 3.9$, which is plausible for a weighted day-20 RD, at a true ratio of about 1.04.
+  Fix: let the control pass when its interval lies below the band or wholly below the row's
+  interval, the union of the two readings, whatever the row reads. `calibration()` changes by one
+  line, and the 1.08 test still holds.
+
+### Do the pilot rows carry what the readings need?
+
+Yes. I traced every pilot reading to its columns:
+
+| reading | columns it uses |
+| --- | --- |
+| `coverage_table` and `family_pass` | `estimate`, `truth`, `std_error`, `covered`, `initial_estimate` |
+| `calibration_checks` and `calibration_departure` | the same, plus `replicate` for the extension |
+| `control_power` | `initial_estimate` of `mechanism_correct` |
+| `failure_refusals` | `refusal` |
+| `seconds` and `budget` | `seconds` |
+| `peak_mb` | `peak_mb` |
+| the diagnosis note's visit-cap section | `cap`, `reference_cap`, `capped_truth`, `past_cap_share`, `followers_at_last` |
+
+`converged`, `bounded_share` and `variance_rel_sd` are also recorded. Some columns are absent from
+pilot rows: `event_share`, `jump_bound_share`, the step counts and the grid size. Only the
+declared run's `floors.csv` and `targeting-readings.csv` read those, and no pilot reading does.
+Nothing I can foresee would force the 15.6 CPU-h pilot to be rerun.
+
+### S4: whose probability is right
+
+The implementer's 0.44 is right, and my 0.57 was wrong. My figure was the marginal probability that
+an 800-draw ratio falls outside [0.985, 1.013]. A row reaches the 800-draw stage only after failing
+at 400, and the 800 draws contain the first 400.
+
+A nested simulation (40,000 pairs, true ratio 1) gives:
+- P(fail at 400) = 0.676;
+- P(fail at 800 | failed at 400) = 0.632;
+- P(both) = 0.427 per row, or 0.68 for at least one of the pair, not my 0.82.
+
+The difference no longer matters. Under the new rule a calibrated row needs a diagnosis only on a
+confirmed departure, which happens with probability at most about 0.02 per row (two 1% tests).
+
+### m6: the decline is not well founded, but it is not blocking
+
+The B1 argument does not carry over. In B1 the null value (ratio 1) sat on the threshold (1.011).
+Here the plan's separation puts the plug-in's standardized bias well above the power threshold.
+
+At $R = 1{,}600$ the control's lower bound clears 0.2 only if the estimated bias exceeds about
+0.264. That gives power 0.80 at a true bias of 0.285 and 0.999 at 0.341. A 400-draw pilot reads the
+bias with an SE of about 0.05.
+
+- **Chance refusal at 0.999:** a true bias of 0.5, which the separation implies (0.58 IPW SDs, and
+  likely more in the plug-in's own SD), reads below 0.341 with probability 0.0007. A refusal by
+  chance is likely only when the true bias is within about 0.1 of 0.34.
+- **The cost of 0.80:** the floor accepts a control with a true power of 0.8, which then voids the
+  93 CPU-h run with probability 0.2.
+
+Recommendation (R2, m): set `CONTROL_POWER` to 0.99, or to 0.999 evaluated at the pilot bias minus
+one SE. Either version still refuses almost nothing by chance at the expected bias. Not blocking:
+the separation (0.58) predicts a power near 1.
+
+### Minor
+
+- **R3.** `readings.floors()` recomputes the primary verdicts with
+  `independent_performance_tests` instead of reading `performance-tests.csv`. Add a check in the
+  driver, or in a test on the synthetic run, that the two sets of verdicts agree, so the floors can
+  never rest on a verdict that differs from the gate's.
+- **R4.** The design test now takes 61 s, up from 11.6 s, mostly from three one-million-unit draws
+  in the capped and panel witnesses. Check it against the fast-tier budget in
+  `docs/development/testing-strategy.md`. Draws of about 300,000 units would keep each witness's
+  margin: the $K = 2$ gap is about 0.009 against an SE of about 0.0012. Also, the module docstring
+  says the gap is "at most 0.0016" at $K = 4$, but the committed table gives 0.0013.
