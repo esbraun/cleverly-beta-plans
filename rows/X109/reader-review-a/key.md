@@ -17,9 +17,9 @@ Page: `docs/user-guide/capabilities.md` (rewrite). Reader: data scientist. Reade
 - Q4 Where do you find whether a fit reports an interval? A: the guide page and the linked
   technical section of the row (L1 second paragraph); refusals via `error.refusal` and the scope
   page ("Why a request can be refused").
-- Q5 What would you change to fit with your own learners? A: the page does not cover it; the
-  `Targeting`, `ModelSpec` row of "Choosing how to fit" links methods and learners. A persona answer
-  that names that row is correct.
+- Q5 What would you change to fit with your own learners? A: the row "How do I use my own scikit-learn models?" in
+  "Choosing how to fit": `outcome_learner=`, `treatment_learner=` and other `ModelSpec` settings,
+  methods and learners "Learner choices".
 - Q6 What should you not conclude from the page? A: that a listed analysis always gives an interval
   or a `supported` label (L1); that a similarly named estimand is a workaround for a refusal
   ("Why a request can be refused").
@@ -47,9 +47,9 @@ Page: `docs/user-guide/capabilities.md` (rewrite). Reader: data scientist. Reade
 | baselines refuse n_folds > 1 and msm=; parametric g-formula same, accepts fixed/rule continuous dose | moved to linked page: sequential-baselines.md#refusals, parametric-gformula.md:314-315; the g-formula row keeps "a plan that fixes a continuous dose" |
 | SNMM reports blips and static contrasts; refusals; comparator-backed vs EconML DynamicDML; G42 supported | moved to linked page: longitudinal.md:742, structural-dynamic-effects.md; map row keeps "effect of each treatment time" and adds engine-only |
 | refusal codes table and `error.refusal` | kept unchanged |
-| unimplemented: graph identification, front door, IV, mediation, transport, direct Riesz | kept, made precise: separable effects and CDE ship; mediation X5; Riesz R1/R2 and the `riesz_tmle` row; others no roadmap item |
-| EP: ConditionalContrast without interval; sets LearnedRule(loss="ep") rule; nothing else | kept |
-| roadmap states evidence for a release claim | kept |
+| unimplemented: graph identification, front door, IV, mediation, transport, direct Riesz | kept, made precise: natural and interventional mediation X5, with controlled direct and separable effects shipping; Riesz R1/R2 and the `riesz_tmle` row; others no roadmap item |
+| EP: ConditionalContrast without interval; sets LearnedRule(loss="ep") rule; nothing else | simplified: EP row says no interval; not-implemented says the EP learner fits no target other than a conditional effect and a learned rule |
+| roadmap states evidence for a release claim | dropped: contributor content, word budget; the roadmap page states it |
 | extending the package | kept unchanged |
 
 New claims (beyond the old page), each with its check: the 41 rows' API names (exports checked by
@@ -61,3 +61,21 @@ continuous time takes the default method only (`study.py` `_continuous_methods`)
 
 One-row tables (trial, variable importance): kept as tables with the map's three columns so the
 reader scans one shape and the tie test reads every map row from a table.
+
+## Rounds
+
+- Accuracy 1 (`accuracy-review-1.md`): fix then pass; all fixed (commit 772711de).
+- Persona 1: quiz Q5 unsupported (no learners row), many blocking vocabulary flags; fixed by glosses,
+  a learners row, the contributor section in a dropdown.
+- Persona 2: Q1-Q7 correct; blocking flags on a garbled overlap sentence, the learned-cap row,
+  basis/EP, the two longitudinal designs, the DR-TMLE and IPTW rows, Riesz; fixed.
+- Persona 3: Q1-Q7 correct, opening gave the answer; 3 blocking flags (g-formula row grammar, the
+  survival row did not say Static plans and risk difference, the evidence row gave no outcome for more
+  times); all three fixed after the round. Per the guide, three rounds is the stop: the open state is
+  reported to Eric in the PR body (no blocking flag left unaddressed; the fixes were not re-read by a
+  fourth persona).
+- Accuracy 2 (`accuracy-review-2.md`): fix then pass; majors (prose ledger, causal-conditions
+  sentence) and minors fixed in 772711de.
+- Retained tells: two one-row tables (trial, variable importance) keep the map's three columns so
+  the tie test reads every row from a table; "a scientific boundary rather than a missing feature"
+  keeps the contrast because it is the point.
