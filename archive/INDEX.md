@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-25 | X108 | Example notebooks: shared upkeep, word budget and freshness guards | #759, #760, #768, #778, #781, #785, #786 | fa0def4 |
 | 2026-11-25 | X109 | User guide: capability map and configuration reference | #770, #774 | 188eafb |
 | 2026-11-25 | X123 | Public API gaps the documentation needs | #761, #762, #763, #765, #769, #775, #776, #777, #779 | 2034fe3 |
 | 2026-11-25 | Fix-20 | Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | #772 | e35256d |
