@@ -2029,6 +2029,16 @@ the measured values).
 If E1's smoke or the pilot projects more than 200 CPU-h, the row thread holds the run and reports
 before it starts.
 
+**Pilot finding (2026-11-25, `e2-pilot-diagnosis.md`).** The first pilot (a6b630d2) carried no
+rung: the influence-curve SE ran 7 to 8% wide on every static cell at any n, because the default
+treatment model pooled baseline and visit rows under one main-terms fit while the law's baseline and
+visit mechanisms differ. "The defaults hold the treatment model" was therefore false, and
+`mechanism_correct` did not test double robustness. The row lead chose the fix (option A): the
+default treatment library fits baseline and visits separately, a witness test checks the influence
+curve against the exact EIF on a law whose mechanisms differ, and the pilot reruns on the fixed
+engine. No gate moved. The rule-regime bias (pooled +0.093 SD, present before targeting) is not a
+demonstrated defect and stays a reported reading.
+
 **Measured and accepted (row lead, 2026-11-25).** E1's smoke put a 30-node X70 fit above 3,000 s, so
 `ltmle_daily` as written projected over 800 CPU-h. The row lead accepted the redesign E2 declares:
 the first 400 `day_cf` draws on a 9-node X70 panel ending at days 3, 6, 10, 13, 16, 20, 23, 26 and
