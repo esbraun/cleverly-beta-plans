@@ -1050,3 +1050,419 @@ and 0.5, the `D_A` witness by `p1pr3/da_AW1.py`, and the L-Q figures and cell co
 | F1 known-mechanism predictions at the untargeted `Q` | recomputed at the targeted limit, epsilon (-0.0795, 0.0700): SD of `D* - D_A` 0.0157 / 0.0162, of `D*` 0.0163 / 0.0171, d_star ratios 1.039 / 1.057 (both inside the calibration band, so the study has no `D_A` witness; the fast-tier exact-law curve test is the witness); ladder -0.698 / -0.887 / -1.122 and -0.518 / -0.659 / -0.835; plug-in witness +5.35 / -4.86 SD; `dr_glm` 1.189 / 1.000 unchanged; sizing unchanged (3,600 / 5,600 / 10,800). A fit at n = 60,000 reads d_star 1.01 to 1.04, so the figures stay labelled predictions | 5.1, 5.3, 6.2; code `6549caff` |
 | F2, F3 residual mask | relative tolerance, rounding witness, bridge test extended to sigma^2, bound and robustness value | 3.5, 4.4; `3e0ce204` |
 | F4, nits | `correction_check` term-index witness at K = 2 and 3; `guard=()` curve corrections row mirrors the fit's refusal | 3.1, 4.1; `e0511702` |
+
+## Redesign after the declared run (rev 3)
+
+The declared run `c566a4c2` (commit `32f9d8ac`) failed two gated cells. The diagnosis is
+`pilot-diagnosis-pr3.md`, and the review of this section is `redesign-review-pr3.md` (APPROVE WITH
+CHANGES, S1 to S8 and nits applied below). Neither failure is an estimator defect. In both, the
+design measured something other than what the cell was for.
+
+The law-P quadrature models the outcome regression's limit under equations (8) and (9). The
+declared estimator also solves (10). Equation (10)'s covariate `1_a g_r2,j / g_r1` goes to 0 at a
+correct mechanism, but its fitted fluctuation grows like `sqrt(n)`. `Qbar*` therefore moves by an
+amount that does not shrink with n. With `guard=("Q",)` the fit reproduces every quadrature figure,
+and only the declared `("Q", "g")` departs from them.
+
+This revision changes no margin, band, rule, law, offset or threshold. It redesigns two groups on
+fresh streams, under a fresh declaration and before any new draw.
+
+**Sources.** The probe scripts are in
+`/tmp/claude-0/-home-user/f9635f3d-2d15-5643-88e8-7d8ff09fe129/scratchpad/pr3diag/`. Run them from
+the `p1-pr3` worktree with `PYTHONPATH=src:.` and `OMP_NUM_THREADS=1`. Declared-stream probes
+(`p9.py`) seed with `stream_seed(STUDY, "<stream>_sample" | "<stream>_fold_partition", group,
+replicate)`. The earlier private probes (`p4.py`, `p6.py`) seeded with `default_rng`. `p4.py`
+seeded through the salted `hash` of a string, so its batches cannot be reproduced. No planning
+number below rests on `p4.py`. `p7.py` reproduces the run's replicates 0 to 4 of `dr_glm_4k` and
+`dr_slow_1k` bit for bit. The reviewer's `rv_c.py` did the same for replicates 0 and 1 of the
+three other groups (34 rows). The implementation commits the declared-stream readings as probe
+artifacts (R3.8).
+
+### R3.0 Route: a design bug, not a resize to cross a bound
+
+`docs/development/method-benchmarking.md` ("Red cells") lists "adding replications to cross a
+bound" and "dropping or relabelling a cell" as gaming. R3.1 raises `dr_glm_4k`'s R, and R3.2 drops
+the `n1000` cells, so both need the route spelled out. Both changes go under the table's first row:
+"a test or design bug that makes the cell measure the wrong thing". Under that row, a rerun under a
+fresh declaration commit is allowed after a verdict.
+
+- **`dr_glm` intercept.** The cell was sized from a harness that modelled the (8)+(9) estimator,
+  not the declared (8)+(9)+(10) one. Its design showed a pass probability of 0.999 where the
+  estimator actually run had about 0.4. Its R therefore measured the harness's estimator, not the
+  claim.
+- **`n1000` ladder rung.** The intercept rung measured a finite-sample bias of the opposite sign
+  (+0.0022 with no offset), not the first-order term. That is outside the regime the ladder claim
+  addresses. The `drtmle_oat_per_arm_strata_missing` precedent dropped its `n_500` rung on the
+  same ground.
+- **Why this is not gaming.**
+  - The first verdicts stand and are published (R3.3).
+  - The draws are new, and no row of a failed cell enters the new verdict.
+  - R follows the declared sizing rule at a corrected planning value. The planning value is now
+    lower than the one declared before, so R rises, which is the conservative direction.
+  - No threshold, band or rule moves, and the ladder keeps its spacing and span.
+- **One-time departure in `regenerate.py`.** The docstring's red-cell readings say "no cell is
+  re-sized, re-drawn or downgraded after the run" and "No re-run buys a pass". They are rewritten
+  to say that rev 3 departed from them once, under the design-bug route, for these two groups.
+  They also gain the second-run readings of R3.4. The `dr_glm` reading's "diagnosed against the
+  quadrature's predicted SE ratios (1.19 and 1.00)" becomes "the planning ratio 1.105 (pooled
+  finite-n pilot reading 1.108) and 1.00, beside the declared-guard limit 1.143".
+
+### R3.1 `dr_glm_4k`: conservative intercept
+
+| quantity | value | source |
+| --- | --- | --- |
+| guard `("Q",)`, n = 200,000: reported SD x sqrt(n) / true SD / ratio, intercept | 0.994 / 0.837 / **1.188** (quadrature 0.993 / 0.835 / **1.189**) | `p5.py 200000 Q 1` |
+| declared guard `("Q","g")`, n = 200,000, seeds 1 and 2: ratio, intercept | 1.148, 1.137, mean **1.143**; slope 1.001 | `p3.py 200000 {1,2}`, `p5.py 200000 Q,g 1` |
+| run `c566a4c2`, 2,400 replicates: SD, mean SE, ratio (99% CI) | 0.01369, 0.01517, **1.108** (1.066, 1.151) | `properties.csv` |
+| declared probe `glm4k_probe`, n = 4,000, 1,000 replicates: SD, mean SE, ratio | 0.013672, 0.015164, **1.109**; bias -0.0005 +- 0.0004; slope 0.982 | `p9.py glm4k_probe 1000 4 glm4k_probe.csv` |
+| pooled n = 4,000 (3,400 replicates) | SD 0.013688, ratio **1.108** | `p10.py` |
+| excluded: private probe (`p4.py`, salted seeds), 1,000 replicates | 1.162 | not reproducible (S4) |
+
+"True SD" means the reported curve with its projection on the mechanism GLM's scores
+`(1, W1, W2)(A - g)` removed. That is `LawP.conservative_ratio`'s construction, applied to the
+fit's own curve.
+
+- **Planning value.** The derived prediction is the declared-guard limit, 1.143. The cell measures
+  the finite-n ratio at 4,000, which lies below it. The review (S4) declared, before the
+  declared-stream probe ran, that the planning ratio is `min(1.12, pooled)` rounded down to 0.005
+  and that R follows it.
+  - The probe read 1.109, and the pooled value is 1.108, so the **planning ratio is r = 1.105**.
+  - It is a pooled finite-n pilot reading, not a prediction.
+  - The quadrature's 1.189 stays as the harness check, the (8)+(9) estimator under `guard=("Q",)`.
+  - Predicted coverage: `2 Phi(1.959964 x 1.105) - 1 = 0.970`.
+  - `PLANNING_RATIO = {"(intercept)": 1.105, "W1": 1.00}` and
+    `PLANNING_COVERAGE = {"(intercept)": 0.970, "W1": 0.950}`.
+- **Spread constant `k = spread x sqrt(R) / r`.** Measured three ways:
+
+  | estimate | k | source |
+  | --- | --- | --- |
+  | first run, 10,000-draw bootstrap SD of the ratio | 0.736 | `p10.py` |
+  | first run, by the reviewer (bootstrap SD, percentile half-width, delta method) | 0.742 / 0.738 / 0.736 | `rv_a.py` |
+  | first run, percentile half-width, earlier estimate | 0.732 | `pilot-diagnosis-pr3.md` |
+  | declared probe, 1,000 rows, 10,000-draw bootstrap | 0.681 | inline on `glm4k_probe.csv` |
+
+  **Declare k = 0.74**, at least every estimate. The design function's `sqrt(0.51) = 0.714` reads
+  narrow.
+- **Sizing.** The clause passes when `r_hat - 2.5758 k r_hat / sqrt(R) > 1.07`. The convention is a
+  pass probability of 0.999 at the planning ratio, with `z = 3.0902`:
+  `R = (0.74 x 1.105 x (2.5758 + 3.0902) / 0.035)^2 = 17,522`, the smallest passing multiple of 400
+  is **R = 17,600** (0.99904; 17,200 gives 0.99881). R is the same 17,600 at k = 0.736. At
+  k = 0.732 it is 17,200. Pass probability at 17,600 (`p10.py`):
+
+  | true r | 1.100 | 1.105 | 1.108 | 1.110 | 1.120 |
+  | --- | --- | --- | --- | --- | --- |
+  | pass probability | 0.990 | 0.999 | 0.9998 | 0.9999 | about 1 |
+
+  For comparison, R = 8,800 (rev 3a) gives 0.925 at 1.105. The declared 2,400 gave about 0.39 at
+  1.108.
+- **Honest pass probability (S2).** Integrated over the planning uncertainty, `r ~ N(1.108, 0.014)`
+  (the pooled ratio's SE at 3,400 replicates and k = 0.74), the predictive pass probability at
+  17,600 is **0.928**. At sd 0.020 it is 0.858. A second red therefore has a probability of about
+  7%, not 0.1%. More R buys little: R = 8,800 would give 0.829.
+- **Other clauses at R = 17,600.** The coverage floor (0.90 against 0.970) and the bias clause
+  (half-width `2.5758 x 0.0137 / 132.7 = 0.00027` against a margin of 0.0034) pass with probability
+  about 1. The slope's `valid` row reruns with the group. It read 0.957 in the run and 0.982 in the
+  probe, inside the sanity band (0.80, 1.20) of `Margins.se_ratio_sanity`.
+- **Seeds.** `dr_glm_4k` takes `stream = "property_r3"` (R3.6). The cell names stay
+  `dr_glm__intercept__conservative` and `dr_glm__W1__valid`.
+- **Cost.** 17,600 x 0.50 s = 2.44 CPU-h.
+
+### R3.2 The slow-mechanism ladder: (4k, 16k, 64k)
+
+The 1k rung goes. At n = 1,000 the intercept's bias read -0.26 SD in the run and -0.095 +- 0.05 in
+a 400-replicate private probe (`p6.py 1000 1000 1 400 4`). A pass needs -0.383 or below at
+R = 1,000, and no reachable R passes. Scaling the offset does not help at 1k: at 2 x and 3 x the
+intercept reads -0.136 and -0.244 SD (`p6.py 1000 1000 {2,3} 400 4`). The law and the offset
+`n^(-1/3) W2 (1 + W1)` are unchanged.
+
+**Top rung: 64k, not 32k.**
+- 64k keeps the factor-4 spacing and the factor-16 growth span of the first ladder.
+- The declared probe measured it, whereas 32k would need its own probe.
+- It costs about 1.3 CPU-h more than 32k.
+
+| rung | intercept (SD units) | slope (SD units) | source |
+| --- | --- | --- | --- |
+| 4k | -0.634 | -0.531 | run `c566a4c2`, `properties.csv` (R = 1,000; planning only) |
+| 16k | -0.961 | -0.800 | same |
+| 64k | **-1.401 +- 0.141** | **-0.898 +- 0.118** | declared probe `ladder_probe`, 100 fits (`p9.py ladder_probe 100 4 ladder_probe.csv`). Raw bias -0.00460 / -0.00354, SD 0.00329 / 0.00395 (root-n extrapolation from 16k: 0.00344 / 0.00393), SE ratio 1.151 / 1.024. The SE combines the bias and SD errors by the delta method: `sqrt((1 + b^2 / 2) / m)` |
+| superseded: private 40-fit probe | -1.25 +- 0.16 | -1.28 +- 0.16 | `p6.py 64000 64000 1 40 4`; replaced by the 100-fit declared probe (S7) |
+| quadrature `R_3` proxy (sign and floor only) | -0.887 / -1.122 / -1.418 | -0.659 / -0.835 / -1.056 | `LawP.remainder_displacement` at 4k / 16k / 64k |
+
+The proxy overstates the bias because it ignores equation (10)'s response under a slow mechanism.
+With the 1k offset at n = 16,000, the bias is -0.0116 against the proxy's -0.0219
+(`p4.py slow_off1k_at16k 160 2`; private seeds, diagnostic only). The proxy keeps plan 6.2's role
+only: the signs, and a floor of 0.4 SD at the smallest rung, which now reads at 4k.
+
+- **R per rung: 1,000.**
+  - At the smallest planning rung (0.531), the miss probability is 1.4e-10
+    (`repeated_sizing.bias_discriminated_probability(Margins(), 0.531, 1000)`). At a pessimistic
+    0.45 it is 8.9e-5.
+  - The 64k slope (-0.898) misses with probability about 0.
+- **Growth from 4k to 64k.**
+  - Planned at 0.766 on the intercept and 0.367 on the slope. The verdict SE is
+    `sqrt(2 / 1000) = 0.045`, and the rule needs growth above 0.116.
+  - At the planning values both pass with probability about 1.
+  - At the probe's 99% low end, the intercept passes with probability about 1. The slope's low-end
+    growth is 0.062, where it passes with probability 0.12.
+  - **Predictive pass probability.** Combining the verdict SE, the probe SE (0.141 / 0.118) and the
+    4k planning SE (0.032): 1.000 on the intercept and **0.973** on the slope (inline, `p10.py`
+    figures).
+  - `ladders["dr_slow"]` becomes `(4_000, 16_000, 64_000)`. The growth cells keep their names, and
+    their bootstrap seeds take the new sizes.
+- **Seeds: all three rungs on `property_r3`.** The precedent replayed its unchanged rungs on their
+  first-run streams. Here, replaying 4k and 16k would make the verdict data the same rows the
+  planning values came from, so fresh streams avoid that. Cells become
+  `dr_slow_n{4000,16000,64000}__{term}__first_order`, and `PREDICTED_SIGNS` is unchanged (-1, -1).
+- **Cost.** By CPU time, a 64k fit takes 4.7 x a 16k fit (5.4 s against 1.15 s, `p8.py`). Against
+  the smoke's 1.88 s at 16k, that gives about 8.8 s at 64k. The rungs cost 1,000 x
+  (0.70 + 1.88 + 8.8) s = 3.16 CPU-h. The smoke (R3.8) replaces the 64k figure.
+
+### R3.3 Publishing the two red rows of `c566a4c2`
+
+- **`dr_glm__intercept__conservative`, red.**
+  - Read under the declared "defect suspect" reading, the diagnosis found no estimator defect:
+    - coverage 0.9675, CI (0.957, 0.976);
+    - SE-ratio CI (1.066, 1.151), which excludes 1;
+    - bias equivalent.
+  - It found a design bug (R3.0). For that run, the claim of a conservative interval at a correct
+    parametric mechanism is withheld, and the redesigned cell decides it.
+- **`dr_slow_n1000__intercept__first_order`, red.**
+  - The declared reading applies: "a control that does not detect ... a red of the study, not of
+    the estimator".
+  - The ladder's claim (5.3: the projection's first-order bias under a slow mechanism is visible
+    and grows with n) is withheld until the redesigned ladder passes.
+- **Study page section "The re-declared cells" (S3).** History is not publication. The study page
+  (`docs/technical-reference/method-evidence/<projection-methods page>`) gets a section modelled on
+  the precedent's "The re-declared ladder", with two tables.
+  - **`dr_glm` intercept, first run.** It shows:
+    - SE ratio 1.1076 (99% CI 1.0661 to 1.1514);
+    - coverage 0.9675 (0.957 to 0.976);
+    - bias 0.00075;
+    - the (8)+(9) limit 1.189 against the declared limit 1.143;
+    - the n = 200,000 guard table of `pilot-diagnosis-pr3.md`;
+    - the pooled 4k reading 1.108.
+  - **`dr_slow_n1000`, first run.** It shows:
+    - -0.26 SD on the intercept and -0.44 SD on the slope;
+    - the private probe's -0.095;
+    - the +0.0022 bias of the no-offset fit at 1k;
+    - the 2 x and 3 x offset readings.
+  - **Limitation of the first-order claim.** At n = 1,000 on law P, the slow mechanism's bias on
+    the intercept is masked by an opposing finite-sample bias.
+  - **Quoted values.** The page quotes them through `tests/studies/evidence/claims.py` from
+    committed artifacts. The first-run values come from the probe artifact's `first_run` rows
+    (R3.8), which copy them from `c566a4c2`'s `properties.csv`.
+- **What the second run supersedes.**
+  - It replaces every artifact in `tests/canonical/projection_methods/`.
+  - The rev 3 cells (`dr_glm_4k`, all rungs, the growth cells) supersede the first run's, and the
+    `n1000` cells cease to exist.
+  - Every other row reproduces the first run's (R3.5).
+  - The `regenerate.py` docstring and the manifest `configuration` cite `c566a4c2`, its two red
+    rows and `pilot-diagnosis-pr3.md`.
+
+### R3.4 Readings of the second run (declared now, S2)
+
+- **A red rev 3 cell publishes red.** This covers `dr_glm__intercept__conservative`,
+  `dr_glm__W1__valid`, any `dr_slow` rung and either growth cell.
+  - Its claim is withheld.
+  - An owner row goes in `docs/roadmap.md` under `reporting` (owner P1, then F42 after PR 4).
+  - PR 3 does not resize, redraw or re-ladder that cell again. There is no rev 4 for these cells.
+- **Registry.** `publication_policy="gated"` refuses publication on a failed verdict
+  (`registry.py:277-280`). So the rev 3 declaration sets **`publication_policy="reporting"`
+  before the run**, which is the "declare the route before the repeat run" requirement of the
+  red-cell table.
+  - Under `reporting` the study registers with any red rows published, and the claims they gate
+    are withheld in the docs and the evidence grid.
+  - The unchanged groups cannot hide a red under `reporting`: they reproduce rows that passed, and
+    the R3.5 check stops the run on any verdict flip.
+- **A red on an unchanged group** cannot occur without a determinism failure. That failure stops
+  the run as a defect suspect, and the run publishes nothing.
+- **Error rates.** Over two attempts at the same claim, the false-pass rate at the boundary is at
+  most about 1% (0.5% each, rule C). The honest pass probability of the redesigned cells together
+  is about 0.93 x 0.97, roughly 0.90.
+
+### R3.5 The second declared run
+
+**What it fits.** The whole study, at one new declared commit.
+- The unchanged groups keep their labels and the `property` stream: `dr_known_4k` (R = 5,600), the
+  primary (2,400), `dr_both_4k` (2,400) and `ctmle_points_4k` (2,400). Sample and fold seeds depend
+  only on the record's seed, the stream label, the group label and the replicate. The primary
+  uses `replicate_seed(record, scenario, replicate)`. Verdict bootstraps key on `(family, cell)`
+  or `(family, cell, size)` (`property_verdicts.py:407, 2334, 2376`). Their rows and verdicts
+  therefore reproduce `c566a4c2`'s.
+- `dr_glm_4k` (17,600) and the three rungs (1,000 each) draw on `property_r3`.
+
+**Why not a partial run.** The driver has no partial declared run.
+- `regenerate.main` calls `generate_property_rows(n_jobs=...)` over every group. Passing `groups=`
+  only checks declared cells (`projection_methods_properties.py:210-245`).
+- The resume key covers the code, so no checkpoint of `c566a4c2` carries over
+  (`regenerate.py:_claim_scratch`).
+- A partial run would need three changes: a declared `--groups` path in `declared_run`, a merge
+  with the first run's committed `property-replicates.parquet`, and a manifest that records two
+  commits and two stacks.
+- That would save about 1.5 CPU-h. The full run keeps one commit, one manifest and one stack.
+
+**Determinism check, as code (S6).** Add `tests/canonical/projection_methods/first_run.py`,
+listed in the record's `modules`.
+- **What it reads.** It reads the first run with
+  `git show c566a4c2:tests/canonical/projection_methods/<file>` through `subprocess`, for
+  `property-replicates.parquet`, `replicates.parquet`, `properties.csv` and `summary.csv`.
+- **What it compares.** The rows of the four unchanged groups and the primary: estimate,
+  `std_error`, covered and rejected per replicate. It also compares their summary rows: verdict,
+  intervals and SE ratios.
+- **Outcomes.**
+  - Exact equality is expected.
+  - A relative difference within 1e-9 is recorded with the stack difference. The first run's stack
+    is in its manifest, and this run's is in `run.log`.
+  - Anything larger, or any verdict flip, raises and stops the run.
+- **Where it runs.** The shared driver gains one optional hook, `study.check_rows(rows,
+  property_rows)`, called in `regenerate.main` after the property rows are generated and before
+  the verdicts. Its returned lines go to `RUN_NOTES`, which `run.log` publishes. That is about
+  5 lines in `regenerate.py`, plus a unit test of the hook with a mismatching frame and a matching
+  frame.
+- **Manifest.** The `configuration` names both commits (`32f9d8ac` declared the first run, the rev 3
+  commit declares this one), both streams, and the check's outcome line.
+
+**Cost** (declared seconds, `run_cpu_hours`):
+
+| item | seconds x R | CPU-h |
+| --- | --- | --- |
+| dr_known_4k | 5,600 x 0.55 | 0.86 |
+| primary | 2,400 x 0.55 | 0.37 |
+| dr_both_4k | 2,400 x 0.32 | 0.21 |
+| ctmle_points_4k | 2,400 x 0.03 | 0.02 |
+| dr_glm_4k | 17,600 x 0.50 | 2.44 |
+| ladder 4k, 16k, 64k | 1,000 x (0.70 + 1.88 + 8.8) | 3.16 |
+| total | | **7.06** |
+
+The first run measured about 0.85 x its declared seconds, so expect about 6.0 CPU-h, or about
+1.8 h of wall time on 4 cores. A smoke of the redesigned groups adds about 0.06 CPU-h.
+
+### R3.6 Streams (S8)
+
+- **Stream pair.** `property_r3 = ("property_r3_sample", "property_r3_fold_partition")`.
+- **Group field.** Add `stream: str = "property"` to `Group`. It overrides only the declared
+  `property` stream. `smoke`, `pilot` and `pilot_2` keep their own streams for every group.
+- **One function.** `sample_seed(label, replicate, stream)` and `fold_seed(...)` both route through
+  `_stream_labels(label, stream)`. It returns `STREAMS[group.stream]` when
+  `stream == "property"`, and `STREAMS[stream]` otherwise.
+- **Same mapping everywhere.** `_draw`, `_replicate` and the failure accounting's
+  `seed_of=lambda key: sample_seed(*key)` all call these functions, so a lost replicate records the
+  seed it was drawn with.
+- **Probe streams.** `glm4k_probe` and `ladder_probe` (declared above) and `limit_probe` (R3.8)
+  are named in `STREAMS` for the uniqueness test. No group reads them.
+
+### R3.7 Corrections for the equation (10) SDs
+
+The declared estimator's curve SDs x sqrt(n) at n = 200,000 (`p3.py`, `p5.py`):
+
+| fit | intercept | slope |
+| --- | --- | --- |
+| DR-TMLE, declared guard | 0.967 (seed 2: 0.962) | 1.024 (seed 2: 1.025) |
+| DR-TMLE, `guard=("Q",)` | 0.994 | 1.036 |
+| TMLE projection, `guard=()` | 1.031 | 1.093 |
+
+- **`docs/technical-reference/conditional-effects.md:746-748`.**
+  - Replace "0.0157 and 0.0162 ... 0.0163 and 0.0171 ..., about 4% and 5% wider" with the large-n
+    fit figures at n = 4,000: 0.0153 and 0.0162 for the declared DR-TMLE projection, against
+    0.0163 and 0.0173 for the TMLE projection, about 6% wider on both terms.
+  - Add one sentence: the quadrature's 0.0157 / 0.0162 are the limit without equation (10), whose
+    fluctuation along a vanishing covariate moves the outcome regression's limit by an amount that
+    does not vanish with n.
+  - The efficient bound (0.0128 / 0.0136) is unchanged.
+  - The paragraph still ends "inside the calibration band", because run `c566a4c2` read d_star
+    ratios of 1.033 and 1.008.
+  - Follow the documentation procedure (`python -m tests.prose`, refreshed ledger).
+- **`READING_CLAIMS["d_star_reading"]`.** The quadrature's 1.039 / 1.057 become the
+  (8)+(9) estimator's figures. The declared estimator's limit carries the equation (10) move, and
+  `c566a4c2` read 1.033 / 1.008, both inside the band, so the reading is still not a `D_A` witness.
+  The "0.96 and 0.95" mutant figure is labelled as quadrature.
+- **Superseded by rev 3.** This plan's 5.1 (SD, conservative-ratio and ladder figures), 5.2
+  (`dr_slow_1k` and `dr_glm_4k` rows), 5.3 (ladder and `dr_glm` rows), 5.6 (cost), 6.2 (the 0.4 SD
+  floor at n = 1,000, which now reads at 4k) and the F1 row are each marked "superseded by R3".
+
+### R3.8 Fast-tier and design-test changes
+
+- **Probe artifacts.** `tests/studies/projection_methods_limit.py` regenerates them, joins the
+  record's `modules`, and is checked by `test_study_provenance.py`. The design test reads the
+  artifacts and never refits.
+  - `tests/studies/projection_methods_limit.csv` holds:
+    - the five 200k fits above, recomputed on `limit_probe` (guard, replicate, the reported and
+      true SD per term, the ratio);
+    - the `glm4k_probe` summary;
+    - `first_run` rows copied from `c566a4c2`'s `properties.csv` (the two red rows and the `dr_glm`
+      SD and mean SE), with the commit named.
+  - `tests/studies/projection_methods_probes.parquet` holds the per-replicate rows of
+    `glm4k_probe` (1,000) and `ladder_probe` (100). The rows already drawn by `p9.py` on those
+    stream labels are what the module writes.
+- **`test_the_law_p_readings_are_the_plans`.** Keep the quadrature pins and rename `dr_known_sd`
+  and `conservative_ratio` as the (8)+(9) readings.
+- **New `test_the_quadrature_is_the_guard_q_estimator`.** The `("Q",)` ratio is within 0.005 of
+  1.189, and the reported SDs are within 1.5% of the quadrature.
+- **New `test_equation_10_moves_the_conservative_ratio`.**
+  - The declared-guard mean ratio lies in (1.12, 1.16).
+  - The pooled 4k ratio is computed from the artifact's `first_run` and `glm4k_probe` rows.
+  - Assert `PLANNING_RATIO["(intercept)"] == min(1.12, floor(pooled / 0.005) x 0.005)`, which is
+    1.105.
+- **`test_the_dr_glm_clauses_pass_at_their_planning_figures`.**
+  - Planning figures 1.105 / 0.970.
+  - `RATIO_SPREAD = 0.74` is declared. The test computes the constant from the artifact rows: a
+    10,000-draw bootstrap on `stream_seed(STUDY, "ratio_spread")` over the probe rows, and the
+    recorded first-run 0.736. It asserts `RATIO_SPREAD` is at least each.
+  - `conservative_pass_probability` reads `RATIO_SPREAD`. The test asserts that R = 17,600 is the
+    smallest multiple of 400 with pass probability >= 0.999 at (1.105, 0.74), computed by search.
+    It pins no third digit.
+  - It publishes the predictive 0.928 at sd 0.014, to a tolerance of 0.01.
+- **Ladder tests.**
+  - `test_the_ladder_is_the_plans_and_each_other_offset_vanishes_on_a_term` takes the quadrature at
+    4k / 16k / 64k: -0.887 / -1.122 / -1.418 and -0.659 / -0.835 / -1.056.
+  - `test_every_declared_witness_clears_its_floor_before_the_pilot` reads the 4k rung.
+  - `test_every_ladder_rung_and_growth_cell_detects` reads the planning rungs. The 4k and 16k values
+    come from the `first_run` rows, and 64k is computed from the probe rows.
+    - Discrimination is above 1 - 1e-9 at the smallest.
+    - Growth is 0.766 / 0.367, with predictive pass probability above 0.95 on each term.
+  - `test_the_declared_signs_are_the_conditioning_terms` covers the new rungs.
+- **Groups, cells, record, streams, cost.**
+  - `test_the_groups_are_the_plans`: `dr_glm_4k` at 17,600 on `property_r3`, rungs 4k / 16k / 64k
+    on `property_r3`.
+  - `test_every_cell_is_declared_once_and_the_record_reads_them`: reads `STUDY.property_cells` and
+    the module. It requires `n64000` cells, no `n1000` cells, and `publication_policy ==
+    "reporting"`.
+  - `test_each_stream_has_its_own_samples_and_folds_per_group` adds `property_r3`, `glm4k_probe`,
+    `ladder_probe` and `limit_probe`. For every group on `property_r3` and replicates 0 to 9, it
+    asserts the sample and fold seeds differ from the `property` seeds of the same label.
+    `seed_of` returns the routed seed.
+  - `test_the_smoke_cost_stays_inside_the_cost_gate` needs a 20-replicate smoke of the redesigned
+    groups in `projection_methods_smoke.csv`, with `LADDER_SECONDS[64_000]` taken from it.
+  - New test of `first_run.py`. A frame equal to the first run's passes. A 1e-12 relative change
+    passes with a note, and a 1e-6 change or a flipped verdict raises. It runs on a small fixture,
+    not on `git show`.
+- **Nits in `tests/studies/projection_methods.py` and `projection_methods_law.py`.**
+  - The module docstring's ladder ("1,000, 4,000 and 16,000 rows").
+  - The `PLANNING_RATIO` comment ("the quadrature's predicted ratios (1.19 ...)").
+  - `LADDER_SECONDS` keyed on 1,000.
+  - `LADDER` (`projection_methods_law.py:48`).
+
+  All four follow R3 and cite it.
+- **`regenerate.py` docstring.** The one-time departure and the second-run readings (R3.0, R3.4),
+  the first run and its two red rows, and the determinism check.
+
+### R3.9 Reviewer's answers recorded
+
+- **(a) Planning at r = 1.12 was not circular, and the label changes.** The cell measures the
+  finite-n ratio at 4,000, not the limit. Adding the failed run lowers r and raises R, which is the
+  conservative direction. Rule C's false-pass rate at a true 1.07 is at most 0.5% per attempt
+  whatever R is, and the draws are fresh. 1.12 was a pooled finite-n pilot reading, not a
+  prediction; the prediction is the declared-guard limit 1.143.
+  - Since the review, the declared-stream probe (S4) replaced the unreproducible private probe. The
+    pooled reading fell to 1.108, so under the declared rule the planning value is 1.105, with
+    R = 17,600.
+- **(b) Replacing the 1k rung with 4k / 16k / 64k is a legitimate redesign.** It repairs a control
+  and downgrades no claim. It keeps the factor-4 spacing, the factor-16 span, the law, the offset,
+  the margin and the rule, and it matches the `n_500` precedent. Planning from the failed run's 4k
+  and 16k rows is acceptable because they passed with wide margins and only size the cell. Fresh
+  streams keep the verdict rows apart from the planning rows. The 1k result is published as a
+  finding (R3.3).
+- **(c) The unchanged groups reproduce `c566a4c2`.** The seeding depends only on the record's seed,
+  the stream, the label and the replicate (the primary on the scenario index). `rv_c.py` matched 34
+  rows bit for bit. numpy has since moved from 2.5.5 to 2.5.4, so the check tolerates library
+  drift (R3.5).
