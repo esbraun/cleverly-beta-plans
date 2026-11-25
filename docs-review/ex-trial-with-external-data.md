@@ -30,8 +30,8 @@ How it was checked:
 
 It calls no protocol, no `summary()` of a fit, no `assess()`, `validate()` or `diagnostics`, no
 plot, and none of `form="pooled"`, `force_arm`, `source_learner`, `working_basis`, `missingness`,
-`outcome_family` or `planned_fits`. It is the only `CausalStudy` tutorial with no `StudyProtocol`
-and no `assess()`, and one of three with no plot.
+`outcome_family` or `planned_fits`. Of the 22 notebooks it is the only one whose code uses none of
+`protocol=`, `assess()`, `diagnostics` or `cleverly.plotting`.
 
 ## Findings
 
@@ -44,8 +44,8 @@ L is a new generator or study. Each finding names its cell by id.
 
 - Evidence: the stored output is `cleverly 0.2.4` and the stamp records 0.2.4 at 26d6a178;
   `src/cleverly/_version.py:5` says 0.2.8. `--check` exits 1 and the diff is that one line. No
-  test gates the version, so the fast tier is green. Eight other notebooks carry 0.2.3 to 0.2.6
-  stamps.
+  test gates the version, so the fast tier is green. No notebook carries a stamp newer than
+  0.2.6.
 - Fix: re-execute with `scripts/execute_notebook.py` at the next regeneration. Do it in one sweep
   with the other stale stamps. It changes no number. **Guess:** whether a sweep belongs to this
   review or to a hygiene row.
@@ -104,7 +104,7 @@ L is a new generator or study. Each finding names its cell by id.
   (equations solved, overlap, outcome and treatment models, corrections) and 12 not run, each
   with a reason that names the working-model projection; `score_equations()` reports influence
   8.3e-4 against a tolerance of 0.058 and `converged=True`; `corrections()` reports one pass,
-  converged. Both guarantees are read from the stored fit, so no cell refits.
+  converged. All of these read the stored fit, so no cell refits.
 - A reading that the printed columns support: `nuisance_models()` lists each fold's selected bias
   columns, and every one of the five folds holds a `prior_utilization` term (folds 0, 1, 3 and 4
   hold `prior_utilization` itself, fold 2 holds `prior_utilization_hinge0`). The generator's
