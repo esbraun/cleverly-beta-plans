@@ -8,7 +8,7 @@ inference claim needs its own evidence or reads experimental.
 ## Parts
 
 - **(a) Route engine-only options through the method objects.** UG-U6
-  (`rows/X109/reviews/ug-inventory.md`): `bootstrap_interval`, `variance` (including
+  (`rows/X114/reviews/ug-inventory.md`): `bootstrap_interval`, `variance` (including
   `"policy_weighted"` and the continuous-time `"switched"` choice), `cluster_variance="jackknife"`
   (tr-longitudinal MU1), `max_memory_bytes`, and on continuous-time fits `hazard_library`,
   `censoring_library`, `restricted_horizons`, `norm`, `tilt` (tr-other-methods MP1). Today they
