@@ -1,0 +1,3 @@
+rev 9 rows 2217, replaced 714, candidate rows 640, rev 9 target rows dropped (no candidate row) 2:
+   {'family': 'dens', 'est': 'sdr_mtp', 'T': 8, 'R': 1, 'folds': 10, 'B': 320, 'density': 'index', 'n': 20000, 'peak': 5422036094}
+   {'family': 'dens', 'est': 'sdr_mtp', 'T': 8, 'R': 4, 'folds': 10, 'B': 320, 'density': 'index', 'n': 20000, 'peak': 5570485664}

@@ -1,4 +1,4 @@
-"""J2d rev 9 constants. Usage: fit.py OUT.json GRID.jsonl ...  (PYTHONPATH = the J2d worktree's src)
+"""J2d rev 9 constants (X106 D copy: optional J2D_CEILING / J2D_CEILED cap). Usage: fit.py OUT.json GRID.jsonl ...  (PYTHONPATH = the J2d worktree's src)
 
 Reads each completed cell's recorded FitCounts (the guard's own) and traced peak.  The count terms
 are the guard's ``TERMS``; per family the draw constants are the linear program minimising the sum
@@ -62,7 +62,12 @@ for fam, items in sorted(by_family.items()):
     scale = X[:, used].max(axis=0)
     # rev 11c (second amendment): families in J2D_RELATIVE minimise the sum of prediction / peak
     weight = 1.0 / y if fam in _os.environ.get("J2D_RELATIVE", "").split(",") else np.ones(len(y))
-    res = linprog(c=((X[:, used] / scale) * weight[:, None]).sum(axis=0), A_ub=-(X[:, used] / scale), b_ub=-y,
+    # X106 D: J2D_CEILING caps MARGIN x draw at that multiple of the peak on every fitted cell.
+    ceiling = float(_os.environ.get("J2D_CEILING", "0"))
+    A, b = -(X[:, used] / scale), -y
+    if ceiling and fam in _os.environ.get("J2D_CEILED", "").split(","):
+        A = np.vstack([A, G.MARGIN * X[:, used] / scale]); b = np.concatenate([b, ceiling * y])
+    res = linprog(c=((X[:, used] / scale) * weight[:, None]).sum(axis=0), A_ub=A, b_ub=b,
                   bounds=[(0, None)] * int(used.sum()), method="highs")
     if not res.success:
         sys.exit(f"{fam}: {res.message}")

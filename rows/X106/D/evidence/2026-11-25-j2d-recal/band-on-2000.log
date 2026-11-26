@@ -1,0 +1,12 @@
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=2 R=2 folds=1 H=1 J=1 P=2 B=20 k=0 ok 14.9 MiB 1.1 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=2 R=4 folds=1 H=1 J=1 P=2 B=20 k=0 ok 15.3 MiB 0.9 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=4 R=2 folds=1 H=1 J=1 P=2 B=20 k=0 ok 19.8 MiB 1.9 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=4 R=4 folds=1 H=1 J=1 P=2 B=20 k=0 ok 20.6 MiB 2.2 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=2 R=2 folds=1 H=1 J=1 P=2 B=80 k=0 ok 39.4 MiB 0.8 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=2 R=4 folds=1 H=1 J=1 P=2 B=80 k=0 ok 39.8 MiB 1.0 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=4 R=2 folds=1 H=1 J=1 P=2 B=80 k=0 ok 47.6 MiB 2.1 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=mtp T=4 R=4 folds=1 H=1 J=1 P=2 B=80 k=0 ok 48.5 MiB 2.5 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=sdr_mtp T=2 R=2 folds=1 H=1 J=1 P=2 B=80 k=0 ok 39.4 MiB 0.9 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=sdr_mtp T=2 R=4 folds=1 H=1 J=1 P=2 B=80 k=0 ok 39.8 MiB 0.9 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=sdr_mtp T=4 R=2 folds=1 H=1 J=1 P=2 B=80 k=0 ok 47.6 MiB 1.9 s 
+@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-band-on-2000.json est=sdr_mtp T=4 R=4 folds=1 H=1 J=1 P=2 B=80 k=0 ok 48.5 MiB 2.1 s 
