@@ -1,3 +1,0 @@
-{"mmin": 20, "grid": "none", "rep": "step", "sec": 0.3, "route": "oracle:default", "n": 20000, "draw": 0, "trunc": 1, "K": 55, "gap": 0.0387, "l2": 0.0794, "err_se": 2.183, "se_ratio": 1.0022, "rmax_hat": 3.5531, "rmax_true": 4.4715, "top20_share": 0.095}
-{"mmin": 20, "grid": "none", "rep": "mm", "sec": 10.8, "route": "interacted:default", "n": 20000, "draw": 0, "trunc": 1, "K": 55, "gap": 0.0913, "l2": 0.1951, "err_se": 2.156, "se_ratio": 1.0047, "rmax_hat": 2.6205, "rmax_true": 4.4715, "top20_share": 0.042}
-{"mmin": 20, "grid": "hybrid", "rep": "step", "sec": 17.7, "route": "interacted:default", "n": 20000, "draw": 0, "trunc": 1, "K": 55, "gap": 0.1614, "l2": 0.356, "err_se": 2.063, "se_ratio": 1.0422, "rmax_hat": 2.634, "rmax_true": 4.4715, "top20_share": 0.024}

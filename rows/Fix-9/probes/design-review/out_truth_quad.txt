@@ -1,6 +1,0 @@
-G: quadrature 0.762500  module 0.762088  diff +0.000412 = +0.46 MC SE (SD(Q0(d)) 1.790); test tolerance 0.0055
-T: quadrature 0.801801  module 0.801298  diff +0.000503 = +0.57 MC SE (SD(Q0(d)) 1.754); test tolerance 0.0054
-C: quadrature 0.710994  module 0.710848  diff +0.000146 = +0.13 MC SE (SD(Q0(d)) 2.257); test tolerance 0.0064
-S: quadrature 0.612500  module 0.611147  diff +0.001353 = +1.33 MC SE (SD(Q0(d)) 2.030); test tolerance 0.0063
-B: quadrature -0.407387  module -0.404736  diff -0.002651 = -2.01 MC SE (SD(Q0(d)) 2.640); test tolerance 0.0074
-U: quadrature -0.270793  module -0.268327  diff -0.002466 = -2.23 MC SE (SD(Q0(d)) 2.213); test tolerance 0.0064

@@ -10,6 +10,7 @@ decision, edit its line here and delete the old one in the same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-11-25 | Example notebooks keep the main-path word limit (2,000 words; 2,600 for the four multi-analysis pages). A notebook over it is trimmed, and new checks and analyses go after its "Go deeper" heading (decision card in thread "Audit docs and add priority roadmap rows"). |
 | 2026-11-23 | Releases run end to end on one local thread with no per-step approvals and no wait for a typed OK: Eric's standing permission covers the release PR merge, the tag push, the environment approvals and the GitHub release ("the end to end release permission should be a standing rule"). Release notes skip the examples. |
 | 2026-11-14 | No new work extends a non-TMLE estimator (sequential g-computation, IPW, the parametric g-formula, the structural nested mean model) unless a TMLE row needs it as an auxiliary: "we dont need non tmle methods to add". X71, X72, X73, X74, F35 and F36 left the roadmap; their refusals redirect to `LTMLE`, `SDR` or `IPSI`. |
 | 2026-11-13 | A change that only seeds randomness (or another change of that size, such as a solver ordering) does not trigger a study rerun or a check run; the committed run stays, with a README note that it predates the change, until a more substantial change moves the study (Fix-11: "we should wait for a more substantial change than seeding to rerun studies"). |

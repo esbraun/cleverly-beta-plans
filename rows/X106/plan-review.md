@@ -227,7 +227,7 @@ bitwise unchanged.
   dose_nodes=...)` (`dose_response.py:652-665`), which is the `_nuisance.py` path Fix-9 rewrites.
   The density preflight `_refuse_unaffordable` and `hazard_design_bytes` (`learners/density.py`
   122-218, preflight 821-888) and `dose_response.py` 643-667, 763-766 are all in Fix-9's plan
-  (rows/Fix-9/plan.md l. 188-189). "D2 and D3 touch dose response only" is false. Move D2/D3 after
+  (`9ffab52:rows/Fix-9/plan.md` l. 188-189). "D2 and D3 touch dose response only" is false. Move D2/D3 after
   Fix-9 merges, or confine them to code Fix-9 does not touch and coordinate with its thread.
 - **K DR-TMLE with X54 PR A** (DR-TMLE one-class leave-two-out, the pair fits K restructures).
 - **K EPMethod and part I's EP sieve counts with P1** (EP compositions; PR 1 implemented).
