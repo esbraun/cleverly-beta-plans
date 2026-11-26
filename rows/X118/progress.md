@@ -12,3 +12,11 @@ One dated entry per step, newest last.
   review 1 (`reviews/impl-h-review-1.md`, merge after fixes: RMST vs RMTL figure, method-evidence
   pairing, a cap curve that never bound) remediated in full. PR waits on #817 (user-guide plots page
   the tutorial links).
+- 2026-11-26: part (f) `survey-nonresponse`: plan (`plan-f.md`), Opus review (implement after
+  fixes; the weight-concentration reading named the wrong denominator) remediated; implementation
+  review (ship after small fixes) remediated; both page probes rerun at 0.2.8. cleverly-tmle PR
+  #832 from `claude/project-thread-yqapvk`. Left out on purpose: SN-P1 (a sampled survey with design
+  weights or clusters) and SN-P2 (a declared missing treatment) are new data situations, candidates
+  for a new tutorial (X122); SN-P2 would also need a family-table row in `example-notebooks.md`.
+  Reported for X124: the overlap summary's note [2] ("930.0 effective rows of 3,051") divides the
+  most uneven column's Kish count by rows that include the other arm's structural zeros.
