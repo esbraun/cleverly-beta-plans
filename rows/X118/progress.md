@@ -3,10 +3,6 @@
 One dated entry per step, newest last.
 
 - 2026-11-25: row opened.
-<<<<<<< HEAD
-- 2026-11-26: part (g) population-impact: plan `rows/X118/plan-g.md` written (thread "Review population impact notebook", branch `claude/project-thread-cmtbvh` in both repos); Opus plan review running.
-- 2026-11-26: part (g): plan review (implement after fixes) and implementation review (fix then merge) done, fixes in; cleverly-tmle PR #829 open (branch `claude/project-thread-cmtbvh`), waiting on CI. 400-refit review probe: `dummy_outcome` fails on seed 61 (SE ratio 1.0911), passes on seed 62 (0.9780); read as chance, no new row.
-=======
 - 2026-11-26: claimed (cloud thread "Review over-time example notebooks", row admin and part (a) `point-treatment-tmle`); parts (b) to (h) to their own threads.
 - 2026-11-26: (a) plan and Opus review (amend then implement; 0/4/7/3), rev 2 accepts all.
 - 2026-11-26: part (h) `plots`: plan rev 1 (`plan-h.md`), review 1 (implement after fixes: the
@@ -34,5 +30,6 @@ One dated entry per step, newest last.
   branch). PR cleverly-tmle #828 opened.
 - 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
   main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
->>>>>>> origin/main
+- 2026-11-26: part (g) population-impact: plan `rows/X118/plan-g.md` written (thread "Review population impact notebook", branch `claude/project-thread-cmtbvh` in both repos); Opus plan review running.
+- 2026-11-26: part (g): plan review (implement after fixes) and implementation review (fix then merge) done, fixes in; cleverly-tmle PR #829 open (branch `claude/project-thread-cmtbvh`), waiting on CI. 400-refit review probe: `dummy_outcome` fails on seed 61 (SE ratio 1.0911), passes on seed 62 (0.9780); read as chance, no new row.
 - 2026-11-26: part (g) merged: cleverly-tmle #829 (Eric merged 15:32Z, before CI finished; the thread watches main CI on the merge commit). Part (g) done.
