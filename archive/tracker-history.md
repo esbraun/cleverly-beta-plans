@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X111 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 81 | X111 User guide: designs and estimands | in progress; plan `rows/X111/plan.md`; (a) #782, (b) #783 and code fixes #784 merged | cloud thread "Update user guide design and estimand pages" | (c) after X110 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D7 | X111 User guide: designs and estimands | docs | (c) after X110 |
+
+- 2026-11-25 23:50: X111 (a) cleverly-tmle #782 and (b) #783 merged; #784 (vector-treatment refusal messages, randomizer refusal doc) merged.
+- 2026-11-25 21:1x: X111 claimed by cloud thread "Update user guide design and estimand pages"; planning parts (a) and (b).
+
 ### X110 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
