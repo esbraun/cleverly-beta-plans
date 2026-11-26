@@ -460,16 +460,6 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
-### X119 (closed 2026-11-26)
-
-| order | row | status | owner | next step |
-| ---: | --- | --- | --- | --- |
-| 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
-
-| rank | row | kind | note |
-| ---: | --- | --- | --- |
-| D15 | X119 Over-time example notebooks | docs | 5 parts; (c) unblocked: Fix-9 merged 11-25 (#748) |
-
 ### X120 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
