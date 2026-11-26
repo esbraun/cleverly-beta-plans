@@ -88,6 +88,26 @@ and `python tools/plans.py close-row <ID>` does the mechanical part:
 
 Read an archived file with `git show <commit>:<path>`, using the commit in `archive/INDEX.md`.
 
+## Branches
+
+Push a new branch whenever the work needs one; stale ones are cleaned up on a schedule, not by
+hand. The `branch-hygiene` workflow runs `tools/branches.py` every Monday at 06:30 UTC on both
+repos. It deletes a branch when no open pull request uses it, no live plans file names it, and
+either its tip is already in `main` or ended a closed pull request (after 3 days without a push)
+or it has had no commit or push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+
+- While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
+  local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
+  brief, `progress.md`, the TRACKER row or the handoff. The name protects it until `close-row`
+  deletes those files, so closing a row releases its branches with no separate step.
+- A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
+- To bring a deleted branch back, run the workflow by hand with `restore_repo` and
+  `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
+  with a token. Then name it in your row's files or push to it.
+- The weekly hygiene check reports a failed `branch-hygiene` run. A run stops without deleting
+  anything when more than 40 branches are stale; check its list, then dispatch it with a larger
+  `max_delete`.
+
 ## Handoffs
 
 When a thread or the coordinator restarts a session (at a merge, a long wait or a finished
