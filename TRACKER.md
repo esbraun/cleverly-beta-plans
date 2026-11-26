@@ -118,7 +118,7 @@ references still resolve.
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | implementing; plan `rows/X114/plan.md` | cloud thread "Deliver X116 method pages" | PR (a) variable importance page |
 | 86 | X116 Technical reference: method pages | blocked; plan `rows/X116/plan.md` | cloud thread "Deliver X116 method pages" | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); only W1, the continuous-survival bootstrap sentences, waits on X6 part D, then close-row |
 | 87 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | planning; scope `rows/X117/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
-| 88 | X118 Point-treatment example notebooks, one notebook per part | open; scope `rows/X118/scope.md` | unclaimed | plan the first part |
+| 88 | X118 Point-treatment example notebooks, one notebook per part | planning; scope `rows/X118/scope.md` | cloud thread "Review over-time example notebooks" (row admin, part (a)); parts (b) to (h) one thread each | plan part (a) |
 | 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
 | 90 | X120 Survival example notebooks, one notebook per part | open; scope `rows/X120/scope.md` | unclaimed | plan the first part |
 | 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
