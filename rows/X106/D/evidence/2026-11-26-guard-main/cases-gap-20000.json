@@ -1,0 +1,42 @@
+[
+{
+"est": "mtp",
+"T": 2,
+"R": 2,
+"folds": 3,
+"H": 1,
+"default": true,
+"family": "gap",
+"B": 20
+},
+{
+"est": "mtp",
+"T": 2,
+"R": 2,
+"folds": 3,
+"H": 1,
+"default": true,
+"family": "gap",
+"B": 80
+},
+{
+"est": "sdr_mtp",
+"T": 2,
+"R": 2,
+"folds": 3,
+"H": 1,
+"default": true,
+"family": "gap",
+"B": 20
+},
+{
+"est": "sdr_mtp",
+"T": 2,
+"R": 2,
+"folds": 3,
+"H": 1,
+"default": true,
+"family": "gap",
+"B": 80
+}
+]

@@ -460,6 +460,38 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X115 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 85 | X115 Technical reference: shared inference, validation and scope pages | implementing; plan `rows/X115/plan.md` | cloud thread "Fix technical reference shared pages" | PR 1 (stale statements) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D10 | X115 Technical reference: shared inference, validation and scope pages | docs and test | shares `scope-and-refusals.md` with X116 (d) |
+
+### X127 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 98 | X127 Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | implementing; plan rev 2 `rows/X127/plan.md`, review `plan-review.md` | cloud thread "Keep docs current with every PR" | implementation review, then the cleverly-tmle PR |
+
+- 2026-11-26 01:2x: X127 opened and claimed by cloud thread "Keep docs current with every PR" (Eric 01:09Z via the coordinator): a framework that makes a docs review and fix a required step before every cleverly-tmle PR.
+- 2026-11-26 02:1x: X127 merged as cleverly-tmle #802 (0ad3c5fa); docs review is now step 6 of a row's path; row closed.
+
+### X111 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 81 | X111 User guide: designs and estimands | in progress; plan `rows/X111/plan.md`; (a) #782, (b) #783 and code fixes #784 merged | cloud thread "Update user guide design and estimand pages" | (c) after X110 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D7 | X111 User guide: designs and estimands | docs | (c) after X110 |
+
+- 2026-11-25 23:50: X111 (a) cleverly-tmle #782 and (b) #783 merged; #784 (vector-treatment refusal messages, randomizer refusal doc) merged.
+- 2026-11-25 21:1x: X111 claimed by cloud thread "Update user guide design and estimand pages"; planning parts (a) and (b).
+
 ### X110 (closed 2026-11-26)
 
 | order | row | status | owner | next step |

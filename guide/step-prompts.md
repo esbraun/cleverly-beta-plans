@@ -260,7 +260,10 @@ Run each of these and record the command and its result: ruff format and ruff ch
 mypy; the tests you added or changed;
 tests/unit/test_sweep_coverage.py and the plot result matrix; the fast suite (pytest -q -n auto --dist loadgroup, in the
 background); when docs changed, python -m tests.prose (judge each finding in tests/prose-report.md)
-and nox -s docs. Fix root causes. Do not silence a check.
+and nox -s docs; write the draft PR body, waiver lines included, to rows/{ROW}/pr-body.md and run
+python -m tests.docs_impact --worktree --body-file on it, fixing each page it lists or adding a
+waiver with its true reason (docs/development/pull-requests.md, "Bring the docs up to date").
+Fix root causes. Do not silence a check.
 </verify>
 
 <output>
@@ -304,6 +307,10 @@ Write the review to {OUTPUT_FILE}.
    tests/unit/test_sweep_coverage.py and the plot matrix pass with no new exemption. List each
    exemption the diff adds; each names a reason and an owning row that exists in TRACKER.md. Each refusal the plan names is what the
    capability row or the plot raises, with the same text.
+8. Docs impact: run python -m tests.docs_impact --worktree --body-file rows/{ROW}/pr-body.md. Each
+   edited page now says what the code does. Each waiver's reason is true: read the page. An `all`
+   waiver over more than three pages: read at least the first three. Any map change (an area
+   narrowed, a module moved to INTERNAL) is justified.
 {ROW_CHECKS}
 </checks>
 
@@ -522,6 +529,8 @@ Open the PR only when every item holds:
 2. The implementation review is remediated, and any re-review it triggered is done.
 3. Statistical claims in theory and method-property docs had a review on the review model of the project instructions.
 4. The fast checks pass on the branch, and GitHub shows no conflict with main.
+5. The docs review is done (guide/process.md step 6): `python -m tests.docs_impact` passes with
+   the PR body you will open with, and that body carries the waiver lines.
 
 Open the PR with the repo's template (docs/development/pull-requests.md), assign Eric and request a
 review from Eric. Watch it.

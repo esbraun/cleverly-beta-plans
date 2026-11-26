@@ -28,10 +28,17 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
-6. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
+6. **Docs review**, a required step before every cleverly-tmle PR, docs-only rows included. After
+   the studies and any sync with main, run `python -m tests.docs_impact --worktree --body-file
+   <draft body>` in cleverly-tmle and follow "Bring the docs up to date" in its
+   `docs/development/pull-requests.md`: read each page it lists against the diff, fix what the
+   change made stale, and put a `Docs-waiver:` line with a true reason in the PR body for each
+   finding that needs nothing. A new module joins an area of `tests/docs_map.py`. Run it again
+   after any later push. The `docs-impact` CI check must be green like every other job.
+7. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
    Follow `docs/development/pull-requests.md` in cleverly-tmle. Admin-merge it yourself once every
    CI job on its head finished green (a running or cancelled job is not green).
-7. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
+8. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
    main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
    in later PRs.
 
