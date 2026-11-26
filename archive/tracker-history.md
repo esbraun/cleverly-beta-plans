@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X112 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 82 | X112 User guide: analyses over time and survival | implementing; plan `rows/X112/plan.md`; (a) cleverly-tmle #788 and (b) #789 merged | cloud thread "Update user guide design and estimand pages" | plan (c) to (g) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D8 | X112 User guide: analyses over time and survival | docs | (c) unblocked: Fix-9 merged 11-25 (#748); (f) re-reads X54 floors |
+
+- 2026-11-26 00:40: X112 (a) cleverly-tmle #788 and (b) #789 merged; X111 (c) #790 open.
+- 2026-11-25 23:55: X112 claimed by cloud thread "Update user guide design and estimand pages" while X111 (c) waits on X110.
+
 ### X113 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
