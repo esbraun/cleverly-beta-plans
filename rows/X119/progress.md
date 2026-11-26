@@ -11,3 +11,5 @@ One dated entry per step, newest last.
 - 2026-11-26: part (c): implementation review applied (8 findings); cleverly-tmle PR #822 opened, CI running. Note for X124: g-computation's default diagnostic price model fails (singular GLM) on the banded pricing prices and its PositivityWarning speaks of outcome GLMs and an interval on a fit that reports none.
 - 2026-11-26: part (e) planned (plan-e.md), reviewed (plan-e-review.md), implemented, implementation-reviewed (impl-e-review.md); PR cleverly-tmle #821 (branch claude/project-thread-kyxq9c). Side findings sent to the coordinator: a known rule on G29.g2_g5 reads supported with no rule cell on that law; the one-row bootstrap summary says its bands cover 3 rows.
 - 2026-11-26: part (a) DONE: cleverly-tmle #816 merged (ffb02ba2).
+- 2026-11-26: part (b) DONE: `sequential-offers` (plan `plan-b.md`, plan and implementation reviews; weighting-only lesson, stale readings fixed, probe rerun); cleverly-tmle #819 merged (3408d2d8).
+- 2026-11-26: part (c) done: cleverly-tmle #822 merged (e671bb7c). Skipped findings and reasons in `plan-c.md` and `plan-c-review.md`.

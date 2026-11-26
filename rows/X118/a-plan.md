@@ -155,3 +155,15 @@ All findings accepted. Changes to the plan above:
 14. (nit 14) EC-36: `planned_fits()` joins the keep lesson's comment line; `result.validate()` and
     `replayability` declined (no conclusion on this page changes; the technical reference owns
     them).
+
+## Implementation review (`a-impl-review.md`: fix then merge; 0/0/7/6)
+
+All minors fixed on the branch before the PR: sample qualifiers on the ATT/ATC non-overlap (137 of
+200, pinned) and on `prior_utilization` as the strongest weight-side characteristic; the 0.24
+crossing sentence split; "about a tenth of the average standard error or less" (ey1 0.102, check
+at 0.11); `marginal_bounds` deferred because it refits; non-refit span about 30 s; the bisection
+edge counted as `ratio > 1 + 1e-6` (still 194 of 200); Adaptive IPTW reports no interval with an
+estimated treatment model. Nits applied except the repeated `import cleverly` (code edit would
+need re-execution). Coordinator asked this row to fix the `kish` gloss too: `example-notebooks.md`
+and five over-time `caps-reading` cells now say the count is the rows the standard error rests on.
+Measured refit total 202 s, non-refit about 30 s. PR cleverly-tmle #831.
