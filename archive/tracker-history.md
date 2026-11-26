@@ -460,6 +460,26 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X118 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 88 | X118 Point-treatment example notebooks, one notebook per part | planning; scope `rows/X118/scope.md` | cloud thread "Review over-time example notebooks" (row admin, part (a)); parts (b) to (h) one thread each | plan part (a) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D14 | X118 Point-treatment example notebooks | docs | 8 parts, one thread each |
+
+### X114 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 84 | X114 New user-guide pages: variable importance, run time and memory, plots | implementing; plan `rows/X114/plan.md` | cloud thread "Deliver X116 method pages" | PR (a) variable importance page |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D13 | X114 New user-guide pages: variable importance, run time and memory, plots | docs | |
+
 ### X117 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
