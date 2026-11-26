@@ -1,0 +1,9 @@
+M1    section_peak_bytes  lower    n 7 mean ratio 18.7430 bound 18.7429 thr 5.0 PASS
+M2T2  peak_rss_mib        lower    n 8 mean ratio 3.1593 bound 3.1498 thr 1.5 PASS
+M2T2  wall_s              notworse n 8 mean ratio 0.8101 bound 0.8362 thr 1.05 PASS
+M3    section_peak_bytes  lower    n 7 mean ratio 1.8544 bound 1.8544 thr 1.5 PASS
+M4    peak_rss_mib        lower    n 7 mean ratio 2.4359 bound 2.4351 thr 2.0 PASS
+M5    section_peak_bytes  notworse n 7 mean ratio 1.0000 bound 1.0000 thr 1.02 PASS
+S1    wall_s              notworse n 7 mean ratio 0.8821 bound 0.9241 thr 1.1 PASS
+S1    incremental_rss     notworse n 7 mean ratio 0.6665 bound 0.6666 thr 1.05 PASS
+J1    wall_s              notworse n 7 mean ratio 0.7471 bound 0.7902 thr 1.1 PASS
