@@ -49,3 +49,6 @@ One dated entry per step, newest last.
 - 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
 - 2026-11-26: part (c): cleverly-tmle PR #847 opened (branch `claude/project-thread-15jvvm`); waiting on CI, then admin merge.
 - 2026-11-26: part (c) merged: cleverly-tmle #847 (merge commit `932fef7e`, merged by Eric before CI finished; main CI watched). Part (c) done; the branch `claude/project-thread-15jvvm` can go in both repos once plans #841 merges.
+- 2026-11-26: part (g) population-impact: plan `rows/X118/plan-g.md` written (thread "Review population impact notebook", branch `claude/project-thread-cmtbvh` in both repos); Opus plan review running.
+- 2026-11-26: part (g): plan review (implement after fixes) and implementation review (fix then merge) done, fixes in; cleverly-tmle PR #829 open (branch `claude/project-thread-cmtbvh`), waiting on CI. 400-refit review probe: `dummy_outcome` fails on seed 61 (SE ratio 1.0911), passes on seed 62 (0.9780); read as chance, no new row.
+- 2026-11-26: part (g) merged: cleverly-tmle #829 (Eric merged 15:32Z, before CI finished; the thread watches main CI on the merge commit). Part (g) done.
