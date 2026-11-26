@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | X110 | User guide: intervals, assessment, sensitivity and refutation | #780, #787 | c815782 |
 | 2026-11-25 | X108 | Example notebooks: shared upkeep, word budget and freshness guards | #759, #760, #768, #778, #781, #785, #786 | fa0def4 |
 | 2026-11-25 | X109 | User guide: capability map and configuration reference | #770, #774 | 188eafb |
 | 2026-11-25 | X123 | Public API gaps the documentation needs | #761, #762, #763, #765, #769, #775, #776, #777, #779 | 2034fe3 |

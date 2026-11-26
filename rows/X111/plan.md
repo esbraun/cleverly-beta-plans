@@ -4,7 +4,7 @@ Row: X111 "User guide: designs and estimands" (`docs/roadmap.md:704`). Parts (a)
 part (c), the tutorial links (UG-22), waits for these two and for X110.
 
 Base: cleverly-tmle main `8394abfb0` (worktree `/home/user/wt-x111`, branch `claude/x111-a`). The
-review (`rows/X110/reviews/ug-analysis.md`) ran at `d30703e`; every finding is re-checked below
+review (`rows/X111/reviews/ug-analysis.md`) ran at `d30703e`; every finding is re-checked below
 at `8394abfb0`. Line numbers are at `8394abfb0`.
 
 Probes ran with `PYTHONPATH=/home/user/wt-x111/src /home/user/cleverly-tmle/.venv/bin/python`,
@@ -15,7 +15,7 @@ are not cited as evidence beyond the results quoted here.
 
 | source | what it gives |
 | --- | --- |
-| `rows/X111/scope.md`, `rows/X110/reviews/ug-analysis.md` (G3 to G5) | the parts and findings |
+| `rows/X111/scope.md`, `rows/X111/reviews/ug-analysis.md` (G3 to G5) | the parts and findings |
 | `CLAUDE.md`, `docs/development/writing-for-readers.md`, `docs/development/contributing.md` ("Write documentation") | reader rules R1 to R15, the tells, the borrowed-facts owners, the prose procedure, the reader-review trigger |
 | `docs/user-guide/data-design.md` (316 lines), `docs/user-guide/estimands.md` (751 lines) | the two pages |
 | `src/cleverly/study.py:526-940` (`PointTreatment`), `:2665-2860`, `:3240-3520` | design fields and the mean-level, MSM, dose and CDE estimands |

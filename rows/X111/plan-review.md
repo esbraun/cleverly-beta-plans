@@ -2,7 +2,7 @@
 
 Verdict: **approve with changes.** No blocker. 0 blocker, 6 major, 12 minor, 7 nit.
 
-Reviewed: `rows/X111/plan.md` rev 1 against `rows/X111/scope.md`, `rows/X110/reviews/ug-analysis.md`
+Reviewed: `rows/X111/plan.md` rev 1 against `rows/X111/scope.md`, `rows/X111/reviews/ug-analysis.md`
 (UG-08 to UG-12, UG-17 to UG-19), and the code at `/home/user/wt-x111` (`8394abfb0`). Decisions
 already taken on the open questions: (1) fix the vector-treatments row in PR (a); (2) no separate
 `RegimeMean` fence; (3) "Most fits ...". The review takes those as settled.
