@@ -41,10 +41,14 @@ new_ok = {key(r) for r in new if r["status"] == "ok" and r.get("counts") and r["
 band_rows = {key(r): r for r in new if r["status"] == "ok" and r.get("counts") and r["family"] == "band"
              and not r.get("band")}
 keep, kept_rev9, relabelled, dropped = [], [], [], 0
+rerouted = []
+new_family = {key(r): fit_families.family(r) for r in new if r["status"] == "ok" and r.get("counts")}
 for r in old:
     if r.get("status") == "ok" and r.get("counts") and fit_families.family(r) in TARGET:
         if key(r) in new_ok:
             dropped += 1
+            if new_family[key(r)] not in TARGET:
+                rerouted.append((r, new_family[key(r)]))
             continue
         if key(r) in band_rows:
             dropped += 1
@@ -53,13 +57,17 @@ for r in old:
         kept_rev9.append(r)
         continue
     keep.append(r)
-# Band cells are checked by band_check.py, as in J2d; classifier-route cells (no hazard table)
-# keep their rev 9 rows and are checked against the unchanged constants by check_classifier.py.
+# Band cells are checked by band_check.py, as in J2d.  Rev 9 cells with the default bin count now
+# route to the classifier families on current code; their rev 9 rows are dropped (printed below)
+# and their current rows are checked against the unchanged classifier constants (classifier.out).
 added = [r for r in new if r["status"] == "ok" and r.get("counts") and r["family"] != "band"
          and fit_families.family(r) in TARGET] + relabelled
 with open(sys.argv[1], "w") as fh:
     for r in keep + added:
         fh.write(json.dumps(r) + "\n")
-print(f"rev 9 rows {len(old)}, replaced {dropped}, candidate rows {len(added)}, rev 9 target rows dropped (no candidate row) {len(kept_rev9)}:")
+print(f"rev 9 rows of the four families now on another route (dropped, not replaced): {len(rerouted)}")
+for r, fam in rerouted:
+    print("  ", fam, {k: r.get(k) for k in ("family", "est", "T", "R", "folds", "B", "n")})
+print(f"rev 9 rows {len(old)}, replaced or dropped {dropped}, candidate rows {len(added)}, rev 9 target rows dropped (no candidate row) {len(kept_rev9)}:")
 for r in kept_rev9:
     print("  ", {k: r.get(k) for k in ("family", "est", "T", "R", "folds", "B", "density", "n", "peak")})
