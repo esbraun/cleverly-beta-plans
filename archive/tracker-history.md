@@ -460,6 +460,18 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X120 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 90 | X120 Survival example notebooks, one notebook per part | planning; scope `rows/X120/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D16 | X120 Survival example notebooks | docs | 3 parts |
+
+- 2026-11-26 12:30: X120 claimed by cloud thread "Deliver next docs review rows" after X117 closed.
+
 ### X118 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
