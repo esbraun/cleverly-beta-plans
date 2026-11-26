@@ -29,10 +29,10 @@ under the true density and outcome regression).
 Cause, from `cause.py` (160 paired draws each) and `oracle.py`: the 5% under-coverage is not the
 outcome model (a correctly specified logistic outcome model gives the same 0.82 / 0.76) and not the
 density's bin count (24 bins: 0.81 / 0.76). The true efficient SE at dose 5 is 2.5-3 times the
-reported one: high-usage subscribers almost never get a small discount, so the true weights
+reported one (rev 2 corrects this reading): low-usage, newer subscribers almost never get a small discount, so the true weights
 `w / g` have a heavy tail that the fitted binned logistic hazard smooths over. The fitted clever
 covariate's Kish size at dose 5 (median 250-330) and the influence-curve Kish size (median 65-77)
-are well above the floor, so neither fitted diagnostic sees it. On the page's own fit,
+are well above the floor (superseded in part by rev 2 below), so neither fitted diagnostic sees it. On the page's own fit,
 `validate()`'s overlap line reads only the three tail pairs.
 
 Consequence: the page's headline ("the band separates 5% from 20%, so the larger discount does
@@ -127,3 +127,52 @@ which teaches the stronger point: the overlap check reads a fitted model and can
 1. Redraw the engine (recommended, above) or keep it and name the under-coverage? Recommend redraw.
 2. Report the thin-overlap finding beyond the roadmap sentence? Recommend telling the coordinator
    at merge so the X95 owner sees it; no new row (X95 (a) already holds the diagnostic).
+
+## Rev 2 (after the Opus plan review, 2026-11-26)
+
+The review asked for a flexible discount-model arm before deciding. New committed probes:
+`cause.py flexible_density` (boosted hazard classifier, depth 3, so the covariate effect can differ
+by bin), `summarize_cause.py` -> `cause-summary.log` (all arms on 160 paired seeds), and
+`oracle_onestep.py` -> `oracle_onestep.log`, `oracle_onestep-jitter1.log` (the one-step estimate
+from the true outcome regression and true density, 2,000 draws, no fitted model).
+
+| arm (dose 5, h = 2.5 / 5) | coverage | SE ratio |
+| --- | --- | --- |
+| page | 0.819 / 0.762 | 0.69 / 0.60 |
+| correct outcome model | 0.819 / 0.762 | 0.67 / 0.60 |
+| 24 bins | 0.806 / 0.762 | 0.67 / 0.59 |
+| flexible discount model | 0.881 / 0.800 | 0.78 / 0.67 |
+| true nuisances, no fit, old engine | 0.934 / 0.932 | 0.81 / 0.81 |
+| true nuisances, no fit, redrawn engine | 0.953 / 0.949 | 0.98 / 0.96 |
+
+Reading: with the true nuisances the old engine's 5% intervals still run short (SE ratio 0.81), so
+at n = 4,000 the influence curve's heavy tail is pre-asymptotic there; fitting the discount model
+then removes more of the rare large weights. A flexible discount model helps a little and does not
+restore coverage. Bias at dose 5 is about 0.001 in every arm, so this is variance under-estimation,
+not boundary-kernel or quadrature bias, and the interior pair (h = 2.5, window 2.5-7.5) under-covers
+too. Criterion for the redraw: with a Gaussian score, the influence curve's second moment at a low
+dose behaves like E exp(m(W)^2 / s^2)-type terms, which have a thin margin when Var m(W) = 0.265 is
+close to s^2 / 2 (0.32 at s = 0.8) and a comfortable one at s = 1.0 (0.5). The redraw is a
+positivity decision, and the old engine's failure stays on the page in the Go deeper lesson.
+
+Changes to the plan:
+- Direction: the thin cell is low-usage, newer subscribers at low discounts (the engine gives
+  them more off). Fixed above and in the lesson.
+- No oracle multiplier on the page. Quote the old engine's coverage (0.82, 0.76) and its SE ratios
+  from `summary.log` / `cause-summary.log`, and the true-nuisance check, as the lesson's evidence.
+  Drop the "jitter 1.2" number (no committed source).
+- Truth: the page's population for the true curve rises from 100,000 to 1,000,000 rows, so the
+  truth's Monte Carlo error (about 0.0006) is small against the margins it is read at. On seed 2 the
+  20% intervals end at about the true value; the reading quotes the numbers, calls the near-miss
+  sampling variation (the redrawn sweep covers 0.94-0.95 at dose 20), and the callback asserts the
+  band covers and does not assert pointwise cover at 20%.
+- Main path: one sentence where the 5% estimate is read that this interval runs somewhat short in
+  the page's repeated draws (0.895 at bandwidth 5), pointing to Go deeper. The `weights` cell adds
+  dose 5 (cut at 2, no margin) and its reading links the two lessons.
+- Word plan: refute (-34), assessment cell reading (+80), protocol sentence (+20), 5% caveat
+  (+30), interpret rise caveat (+25); trims if over 2,000: the second paragraph of `plan` (window
+  explanation duplicated in `estimate-heading`), the `estimate-heading` settings list wording.
+- `docs/technical-reference/index.md:57` and `scope.md` still say three of six npcausal rows red:
+  fix the index line in this PR (a reference page the change touches through the method-evidence
+  link); scope.md is the row owner's.
+- The callback parses probe logs numerically.
