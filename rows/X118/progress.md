@@ -43,3 +43,4 @@ One dated entry per step, newest last.
 - 2026-11-26: part (c) twins-causal-inference: plan `plan-c.md` written (branch `claude/project-thread-15jvvm`, both repos); Opus plan review running.
 - 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
 - 2026-11-26: part (c): cleverly-tmle PR #847 opened (branch `claude/project-thread-15jvvm`); waiting on CI, then admin merge.
+- 2026-11-26: part (c) merged: cleverly-tmle #847 (merge commit `932fef7e`, merged by Eric before CI finished; main CI watched). Part (c) done; the branch `claude/project-thread-15jvvm` can go in both repos once plans #841 merges.
