@@ -1,4 +1,4 @@
-# X112 plan, parts (a) and (b), rev 1
+# X112 plan, parts (a) and (b), rev 2
 
 Row: X112 "User guide: analyses over time and survival". This plan covers part (a), the false
 sentences, and part (b), the continuous-time survival surface. Parts (c) to (g) get their own plans
@@ -9,6 +9,26 @@ The review (`reviews/ug-time.md`) ran at `d30703e`. Every finding below is re-ch
 `045cde7ea`, and line numbers are at that commit. Probes ran with
 `PYTHONPATH=/home/user/wt-x112/src /home/user/cleverly-tmle/.venv/bin/python` on the page's own
 continuous-time example: n = 1,000, two causes, default libraries, `random_state=0`.
+
+## Rev 2 (after `plan-review.md`, verdict revise)
+
+Every blocking and should-fix finding is adopted:
+- 1-3: S-3 now also names the exact-time refusal (X6) and links the C-TMLE and DR-TMLE owners.
+- 4: the grid figure is drawn on the `RegimeMean` fit `risks`, called as
+  `cleverly.plotting.curve`, and described as drawn. It says a `RegimeContrast` fit draws only
+  differences.
+- 5: the refute example uses two refits and prints `summary()`. It states 60 default refits, the
+  study's scope in summary, and the subset false-alarm rate.
+- 6-7: the label table lists only the cases the page meets. One sentence covers every other
+  change from the defaults, with pointers to `support.reason` and the owner's Evidence section.
+  The share is pooled over kinds of event, and the floor is 0.246 on `variance_rel_sd`.
+- 8: the S-4 table adds only `curve`, `contrast`, `to_frame` and `to_dict`. It says `contrast`
+  always reads experimental, and that `rr_regimen` reads supported only with one cut-off.
+- 10: the hazard-model subsection adds the CoxHazard-only rule, "may warn", both remedies, and
+  that the default library also covers censoring.
+- 9 (nit): the restricted-mean figure is dropped.
+- 12 (nit): checks use the exact runtime test ids.
+- 8 (nit, `ContinuousSurvivalResult.ratio` docstring): the docstring is stale; it goes to X124.
 
 ## 0. Sources read
 
