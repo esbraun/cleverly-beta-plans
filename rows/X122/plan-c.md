@@ -232,3 +232,9 @@ implementation review; prose, docs_impact, targeted tests, `nox -s docs`; PR whe
 - F9: refit-cell assertions in `check_refits`; the weights-gap witness divides by
   `sqrt(se_w^2 + se_u^2)`; calibration slope left out without the wrong reason.
 - F10: "age, standardized" in the protocol and the record rule.
+
+## Rev 3 (after implementation review)
+
+- m7 deviation: the two-decision lesson keeps `make_longitudinal_weighted`'s generic columns (`A1, A2, W1, W2, L2, C1, C2, Y, w`). That generator's law has a yes-or-no outcome, dropout and a time-varying measure that do not match the navigation program's columns, so program names would describe variables the law does not have. The heading says the columns keep their generic names, and a code comment names each one.
+- Tipping strength: bisected on the point bound (`.lower`), not the one-sided confidence limit (impl-review M1).
+- Contour grid widened to `grid_bounds=(0.4, 1.0)` so the zero line and both benchmarks are drawn (accuracy A1).
