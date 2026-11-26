@@ -115,7 +115,7 @@ references still resolve.
 | 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
 | 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | planning; scope `rows/X121/scope.md` | cloud thread "Review sequential offers notebook" (row admin, part (a)); parts (b) to (f) one thread each | plan part (a) |
 | 92 | X122 New tutorials for shipped methods that no example fits | planning; scope `rows/X122/scope.md` | cloud thread "Deliver next docs review rows" (row admin, part (b)); other parts one thread each | plan part (b) |
-| 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
+| 95 | X125 Registered study of variable importance | source read; scope `rows/X125/scope.md`, brief `rows/X125/reading-brief.md` | cloud thread "Deliver next docs review rows"; source read on the local research thread | sources.md back, then design the study |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
 
 ## Study queue
@@ -177,3 +177,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".
 - 2026-11-26 17:1x: X122 claimed by cloud thread "Deliver next docs review rows" after X120 closed (#855).
 - 2026-11-26 18:5x: X122 part (f) (two-decision learned-rule tutorial) opened as cleverly-tmle #856; plan, reviews and reader review in `rows/X122/`.
+- 2026-11-26 19:0x: X125 claimed by cloud thread "Deliver next docs review rows"; reading brief sent to the local research thread.
