@@ -1,6 +1,6 @@
 # X111 User guide: designs and estimands
 
-Pages: `docs/user-guide/data-design.md`, `estimands.md`. Review: `rows/X110/reviews/ug-analysis.md`
+Pages: `docs/user-guide/data-design.md`, `estimands.md`. Review: `rows/X111/reviews/ug-analysis.md`
 (groups G3, G4, G5; ids UG-08 to UG-12, UG-17 to UG-19, UG-22).
 
 ## Parts
