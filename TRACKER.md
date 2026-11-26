@@ -24,7 +24,6 @@ notebook for the example rows). Ranks order the starts when threads are scarce.
 | rank | row | kind | note |
 | ---: | --- | --- | --- |
 | D11 | X116 Technical reference: method pages | docs | (c) bootstrap sentences move with X6 part D |
-| D12 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | docs and test | |
 | D13 | X114 New user-guide pages: variable importance, run time and memory, plots | docs | |
 | D14 | X118 Point-treatment example notebooks | docs | 8 parts, one thread each |
 | D15 | X119 Over-time example notebooks | docs | 5 parts; (c) unblocked: Fix-9 merged 11-25 (#748) |
@@ -117,11 +116,10 @@ references still resolve.
 | 75 | Fix-18 Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | open, low priority; evidence in `rows/Fix-18/evidence/` (`scale_se.py`, `reread_summary.txt`) | unclaimed | a paired 400-draw run, classifier against density route, same draws |
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | implementing; plan `rows/X114/plan.md` | cloud thread "Deliver X116 method pages" | PR (a) variable importance page |
 | 86 | X116 Technical reference: method pages | blocked; plan `rows/X116/plan.md` | cloud thread "Deliver X116 method pages" | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); only W1, the continuous-survival bootstrap sentences, waits on X6 part D, then close-row |
-| 87 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | planning; scope `rows/X117/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
-| 88 | X118 Point-treatment example notebooks, one notebook per part | open; scope `rows/X118/scope.md` | unclaimed | plan the first part |
-| 89 | X119 Over-time example notebooks, one notebook per part | planning; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" | plan parts (a) to (e) |
-| 90 | X120 Survival example notebooks, one notebook per part | open; scope `rows/X120/scope.md` | unclaimed | plan the first part |
-| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
+| 88 | X118 Point-treatment example notebooks, one notebook per part | planning; scope `rows/X118/scope.md` | cloud thread "Review over-time example notebooks" (row admin, part (a)); parts (b) to (h) one thread each | plan part (a) |
+| 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
+| 90 | X120 Survival example notebooks, one notebook per part | planning; scope `rows/X120/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
+| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | planning; scope `rows/X121/scope.md` | cloud thread "Review sequential offers notebook" (row admin, part (a)); parts (b) to (f) one thread each | plan part (a) |
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
@@ -176,7 +174,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 - 2026-11-18 11:5x: P1 PR 1 merged as cleverly-tmle #701 (main a8a1162b) after implementation review of the registration and three main merges (each result-neutral at seed 0 across all 13 groups); `projection-compositions` registered (queue items 59, 60 done and archived); `learned-rule-ep-declared` declared, waits for Fix-3's interval-default PR.
 - 2026-11-18 21:xx: P1 learned-rule-ep-declared unblocked (Fix-3 PR 3 on main); design review 3 fixes applied (fe674c96); pilot queued as item 61.
-- 2026-11-26 04:20: X117 claimed by cloud thread "Deliver next docs review rows" after X113 closed.
+- 2026-11-26 12:30: X120 claimed by cloud thread "Deliver next docs review rows" after X117 closed.
 - 2026-11-20 03:1x: X104 claimed by cloud thread "Deliver roadmap row X104" (X101 closed, plans #736); planning. X106 part G waits on it.
 - 2026-11-20 04:3x: Fix-19 opened by the coordinator from P1's report (calibration sizing silently returns R = 400 when the pooled pass probability is NaN at large tau); claimed by cloud thread "Fix silent undersizing in study calibration".
 - 2026-11-20 07:0x: Fix-19 closed: cleverly-tmle #731 merged (zero pass probability at SE ratio <= 0, non-finite guards on every sizing rule, grid integral for the pooled reading); audit of all 143 study and design test files found no study sized by a NaN, so no rerun.
