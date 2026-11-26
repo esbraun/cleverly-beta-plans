@@ -25,7 +25,6 @@ notebook for the example rows). Ranks order the starts when threads are scarce.
 | ---: | --- | --- | --- |
 | D8 | X112 User guide: analyses over time and survival | docs | (c) unblocked: Fix-9 merged 11-25 (#748); (f) re-reads X54 floors |
 | D9 | X113 User guide: conditional effects and trials with external data | docs | |
-| D10 | X115 Technical reference: shared inference, validation and scope pages | docs and test | shares `scope-and-refusals.md` with X116 (d) |
 | D11 | X116 Technical reference: method pages | docs | (c) bootstrap sentences move with X6 part D |
 | D12 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | docs and test | |
 | D13 | X114 New user-guide pages: variable importance, run time and memory, plots | docs | |
@@ -121,7 +120,6 @@ references still resolve.
 | 82 | X112 User guide: analyses over time and survival | implementing; plan `rows/X112/plan.md`; (a) cleverly-tmle #788 and (b) #789 merged | cloud thread "Update user guide design and estimand pages" | plan (c) to (g) |
 | 83 | X113 User guide: conditional effects and trials with external data | planning; scope `rows/X113/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | open; scope `rows/X114/scope.md` | unclaimed | plan the first part |
-| 85 | X115 Technical reference: shared inference, validation and scope pages | implementing; plan `rows/X115/plan.md` | cloud thread "Fix technical reference shared pages" | PR 1 (stale statements) |
 | 86 | X116 Technical reference: method pages | open; scope `rows/X116/scope.md` | unclaimed | plan the first part |
 | 87 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | open; scope `rows/X117/scope.md` | unclaimed | plan the first part |
 | 88 | X118 Point-treatment example notebooks, one notebook per part | open; scope `rows/X118/scope.md` | unclaimed | plan the first part |
