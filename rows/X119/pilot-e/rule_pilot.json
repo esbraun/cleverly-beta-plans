@@ -1,0 +1,24 @@
+{
+ "rule_g2": {
+  "replicates": 1200,
+  "truth": 3.8403606964120063,
+  "se_ratio": 0.9727855472645615,
+  "se_rel_sd": 0.013468596825089607,
+  "root_n_sd": 5.594239019305524,
+  "bias_over_sd": -0.028236383936444887,
+  "coverage": 0.9333333333333333,
+  "wall_seconds": 36.5607545375824,
+  "seconds_per_replicate_4_workers": 0.03046729544798533
+ },
+ "rule_g5": {
+  "replicates": 1200,
+  "truth": 5.774220592912042,
+  "se_ratio": 0.9978875920476181,
+  "se_rel_sd": 0.014839876654995116,
+  "root_n_sd": 3.622879242832558,
+  "bias_over_sd": 0.03437812623415992,
+  "coverage": 0.955,
+  "wall_seconds": 43.833290338516235,
+  "seconds_per_replicate_4_workers": 0.03652774194876353
+ }
+}
