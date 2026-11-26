@@ -1,7 +1,7 @@
 # X125 Registered study of variable importance
 
 `variable_importance` ships and is presented on reader pages, but no registered study measures it
-(TR-EV-11 in `rows/X117/reviews/tr-evidence-coverage.md`). It fits the causal estimator once per
+(TR-EV-11 in `rows/X125/reviews/tr-evidence-coverage.md`). It fits the causal estimator once per
 candidate covariate and adjusts the p-values by Benjamini and Hochberg, a repeated-sampling
 multiplicity claim.
 
