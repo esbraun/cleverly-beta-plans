@@ -1,7 +1,7 @@
 # X121 part (b): `treatment-rules` notebook
 
 Owner: thread "Review treatment rules notebook". Base: cleverly-tmle main `e671bb7c` (0.2.8).
-Branch: `claude/project-thread-q8fmz3` in both repos. One cleverly-tmle PR. Docs only, no study.
+Branch: `claude/project-thread-q8fmz3` in both repos. One cleverly-tmle PR: docs, plus two public truth helpers in `cleverly.datasets` (revision 2). No study.
 
 ## State on main (re-checked 2026-11-26)
 
