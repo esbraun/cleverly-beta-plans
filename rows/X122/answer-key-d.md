@@ -61,3 +61,14 @@ also add bias when something unrecorded drives that practice and the outcome.
   the result; second-run navigation overlap added; robustness at the 95% limit explained; both
   single-draw relations qualified "in this sample" (the sweep records 266/400 and 304/400); the BH
   bound stated with its condition; the controlled-direct-effect link corrected.
+- Persona round 3 (fresh reviewer, all seven answers correct) still raised seven blocking flags,
+  so the reader review ends without a clean pass after the three rounds the guide allows. All seven
+  were fixed in the final build rather than left open: TMLE defined in At a glance; At a glance no
+  longer names "the first ranking" or "the plan's question" before they appear; "confounder" tied to
+  the plan's U; the folds explained in the estimator comment; the overlap reading gives a verdict;
+  the weight side defined as sharpening the prediction of who got the practice (wording from
+  `docs/user-guide/sensitivity.md`); the sensitivity reading opens with who survives the benchmark.
+  Also: "law" replaced in method-evidence, two repeated caveats trimmed, the chain comment moved to
+  the covariates line, a clause that a row is not predictive feature importance. Main path 1,961
+  words. Left as is: the single-draw qualifiers the accuracy review required (fewer than 90% of
+  swept draws), and the FDR condition in the estimate output's note, which the library prints.

@@ -9,5 +9,6 @@ One dated entry per step, newest last.
   cleverly-tmle `claude/project-thread-sqe2db`: new law `cleverly.datasets.make_discharge_practices`
   (quadrature truths, 30 tests), the notebook and callback, a 400-draw page probe, docs links.
   Implementation review `impl-d-review.md` (0/3/10) and reader review (answer key
-  `answer-key-d.md`, persona rounds) addressed. Note for X123: `variable_importance` takes no
-  `StudyProtocol`, so a ranking records no study description.
+  `answer-key-d.md`, three persona rounds; round 3's flags fixed in the final build, see the
+  ledger notes) addressed. Note for X123: `variable_importance` takes no
+  `StudyProtocol`, so a ranking records no study description. Code PR cleverly-tmle #855.

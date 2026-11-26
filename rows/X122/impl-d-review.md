@@ -241,3 +241,66 @@ size". The size could mean the sample or the effect.
 - The law's Monte Carlo checks reuse `law.CHANCES` and `law.outcome_probability`, so they verify
   the enumeration and not the coefficients. The 4-decimal pins on the shares, the stay-home rate
   and the four nonzero truths cover the coefficients, as m7 asked.
+
+## Round 2
+
+**Verdict: merge after three minor wording fixes. No blocker or major remains.**
+
+Counts: 0 blockers, 0 major, 3 minor.
+
+Reviewed at `27f8fc0d`, using commits `b288d215..27f8fc0d` and the rebuilt reader view.
+
+### Checks
+
+| check | result |
+| --- | --- |
+| fast tier and links | `pytest -q tests/unit/test_documentation_runtime.py tests/unit/test_documentation_links.py -k ranking`: 13 passed |
+| prose | `python -m tests.prose --path docs/examples/ranking-exposures.ipynb`: no gated finding |
+| `sweep.log` against the committed CSV | `summarize(read_csv("sweep.csv"))` reproduces it byte for byte |
+| subset statistic | a rerun of `refute` gives the ratios 0.924, 0.825, 0.801, 1.102 and 1.100. All lie inside the new `(0.75, 1.25)` assertion, and the noise maximum, 0.000167, is below 0.0002 |
+| numbers in the rewritten prose | every number matches a stored output or the log: 0.089 (about 9 points), 0.044 (4), 0.059 (6), 0.0794, 0.0477, 0.7214, 0.0361, 0.0070, 0.0448, 54%, every value in the sensitivity table (0.094/0.050/0.063, 0.099/0.028, 0.108/0.195, the bounds), 254/400, 33, 20, 0.0158 (0.0035), 0.0061 and 0.0892/0.0893 |
+| added claims | "standard error, the largest of the five" holds (home health 0.017) and is asserted. The note that `cleverly` adds an `experimental` mark where no study covers a fit agrees with `docs/user-guide/results-assessment.md:95-100` |
+
+### Round-1 findings
+
+| finding | status |
+| --- | --- |
+| 1, 2 | resolved. The overlap reading names both runs' models. `identify` prints only the fit count. The real `adjustment_set` prints in `estimate` and `chain`, and `check` asserts all three sets |
+| 3 | resolved. Both relations read "in this sample", the log records 266/400 and 304/400, and `check` asserts that each is below 360/400 |
+| 4 to 10, 12, 13 | resolved as proposed |
+| 11 | the coordinator dropped the sentence on purpose. The ledger entry is still to be written |
+
+### R2-1. Minor: "the others agree across runs here" has no printed output behind it
+
+**Evidence.** `chain-reading` says "navigation from the second run; the others agree across runs
+here". The `chain` cell prints only navigation and the booking for the second run. A rerun gives the
+second-run estimates:
+
+| practice | first run | second run |
+| --- | --- | --- |
+| review | 0.0439 | 0.0434 |
+| teach-back | -0.0046 | -0.0042 |
+| home health | -0.0065 | -0.0075 |
+
+The claim is true, but no stored output shows it and no assertion checks it.
+
+**Fix.** Either print every second-run row in `chain`, or write "the booking agrees across runs".
+If the rows are printed, assert in `_check_chain` that each non-navigation difference is below its
+standard error.
+
+### R2-2. Minor: At a glance states the sensitivity result without "in this sample"
+
+**Evidence.** At a glance says "navigation's answer would not survive a hidden factor as strong as
+discharge risk". This rests on one draw and on the point bound (−0.088). `interpret` qualifies the
+same relation, but At a glance does not.
+
+**Fix.** Write "in this sample, navigation's estimate would not stay above zero under a hidden
+factor as strong as discharge risk".
+
+### R2-3. Minor: the refutation reading overstates what descriptive checks show
+
+**Evidence.** `refutation-reading` says "So each fit reacts as it should to these known changes".
+Every verdict is `descriptive`, and the same paragraph says that no pass or fail line applies.
+
+**Fix.** Write "In this sample each fit reacts to these known changes as expected, though no
+calibrated rule judges it".
