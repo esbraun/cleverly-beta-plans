@@ -121,7 +121,7 @@ references still resolve.
 | 75 | Fix-18 Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | open, low priority; evidence in `rows/Fix-18/evidence/` (`scale_se.py`, `reread_summary.txt`) | unclaimed | a paired 400-draw run, classifier against density route, same draws |
 | 81 | X111 User guide: designs and estimands | in progress; plan `rows/X111/plan.md`; (a) #782, (b) #783 and code fixes #784 merged | cloud thread "Update user guide design and estimand pages" | (c) after X110 |
 | 82 | X112 User guide: analyses over time and survival | planning; scope `rows/X112/scope.md` | cloud thread "Update user guide design and estimand pages" | plan the first part |
-| 83 | X113 User guide: conditional effects and trials with external data | open; scope `rows/X113/scope.md` | unclaimed | plan the first part |
+| 83 | X113 User guide: conditional effects and trials with external data | planning; scope `rows/X113/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | open; scope `rows/X114/scope.md` | unclaimed | plan the first part |
 | 85 | X115 Technical reference: shared inference, validation and scope pages | open; scope `rows/X115/scope.md` | unclaimed | plan the first part |
 | 86 | X116 Technical reference: method pages | open; scope `rows/X116/scope.md` | unclaimed | plan the first part |
@@ -190,6 +190,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 06:1x: docs review (thread "Audit docs and add priority roadmap rows", Eric 05:36Z): 35 review threads, 579 findings; rows X107 to X125 opened at the top of the priority order; Eric chose to keep the notebook word limit (`guide/decisions.md`).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
+- 2026-11-26 00:15: X113 claimed by cloud thread "Deliver next docs review rows" after X110 closed.
 - 2026-11-25 23:55: X112 claimed by cloud thread "Update user guide design and estimand pages" while X111 (c) waits on X110.
 - 2026-11-25 23:50: X111 (a) cleverly-tmle #782 and (b) #783 merged; #784 (vector-treatment refusal messages, randomizer refusal doc) merged.
 - 2026-11-25 21:1x: X111 claimed by cloud thread "Update user guide design and estimand pages"; planning parts (a) and (b).
