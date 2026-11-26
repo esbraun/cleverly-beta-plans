@@ -460,6 +460,15 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X127 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 98 | X127 Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | implementing; plan rev 2 `rows/X127/plan.md`, review `plan-review.md` | cloud thread "Keep docs current with every PR" | implementation review, then the cleverly-tmle PR |
+
+- 2026-11-26 01:2x: X127 opened and claimed by cloud thread "Keep docs current with every PR" (Eric 01:09Z via the coordinator): a framework that makes a docs review and fix a required step before every cleverly-tmle PR.
+- 2026-11-26 02:1x: X127 merged as cleverly-tmle #802 (0ad3c5fa); docs review is now step 6 of a row's path; row closed.
+
 ### X111 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
