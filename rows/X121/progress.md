@@ -3,3 +3,4 @@
 One dated entry per step, newest last.
 
 - 2026-11-25: row opened.
+- 2026-11-26: part (b) `treatment-rules` taken by thread "Review treatment rules notebook"; plan `plan-b.md` (branch `claude/project-thread-q8fmz3` in both repos). X123 (d) is on main, so TR-14 and TR-5 are in scope.
