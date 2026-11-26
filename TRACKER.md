@@ -131,7 +131,6 @@ references still resolve.
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
-| 98 | X127 Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | planning | cloud thread "Keep docs current with every PR" | plan |
 
 ## Study queue
 
@@ -192,4 +191,3 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-26 00:15: X113 claimed by cloud thread "Deliver next docs review rows" after X110 closed.
 - 2026-11-26 00:40: X112 (a) cleverly-tmle #788 and (b) #789 merged; X111 (c) #790 open.
 - 2026-11-25 23:55: X112 claimed by cloud thread "Update user guide design and estimand pages" while X111 (c) waits on X110.
-- 2026-11-26 01:2x: X127 opened and claimed by cloud thread "Keep docs current with every PR" (Eric 01:09Z via the coordinator): a framework that makes a docs review and fix a required step before every cleverly-tmle PR.
