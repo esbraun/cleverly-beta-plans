@@ -111,8 +111,9 @@ Verdict: implement after fixes. Each finding and what the implementation does:
    identity with the same consent learner (gap < 1e-10) and that IPW differs from the main LTMLE. The
    probe count becomes "LTMLE SE below IPW SE: k of 100". The GLM reason is given in the code's terms.
 2. major, SDR and GLM g-computation are only reference values on this law. Fixed: both dropped. EC-47
-   (end-of-study SDR) is delivered by X119 part (c) on `sequential-pricing` (supported row G39.sdr.tau3),
-   so part (b) leaves the family table's SDR row to part (c). The lesson becomes "Weighting only" and the
+   (end-of-study SDR) is not delivered here: on this law SDR only repeats LTMLE. Part (c) decided on
+   2026-11-26 not to add SDR to `sequential-pricing` either, so EC-47 goes back to the coordinator with
+   the reviewer's suggested home, `discharge-to-readmission` (X120). The family table's SDR row stays. The lesson becomes "Weighting only" and the
    forest figure draws LTMLE and IPW with the truth.
 3. major, SO-S6 bias context. Fixed: the dropdown quotes the seed 1000 to 1099 bias beside the committed
    `bias_check_summary.log` (400 separate draws, seeds 2000 to 2399: win-back -0.0016, MC SE 0.0010,
