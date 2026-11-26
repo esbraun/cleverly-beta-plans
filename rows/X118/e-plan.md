@@ -211,3 +211,36 @@ and learner figures are descriptive. Label sentence for the page's own probe. No
    stress. Recommended: as listed (method then extensions, then the checks).
 2. Should the balance lesson sit on the main path, since it pictures the page's lesson? Recommended: no; the
    budget forbids it and `assessment-reading` already states the condition it illustrates.
+
+## Rev 2: remediation of `e-plan-review.md` (amend then implement; 0 blockers, 4 majors)
+
+All findings accepted.
+
+1. (major 1) The declared bound's $\sigma^2$ reads each fit's own targeted regression, so the shift is nearly,
+   not exactly, the standard fit's. Reading: "the same treatment model and the same outcome model before its
+   final correction, so a confounder means nearly the same on both fits". Callback: `abs(bias ratio - 1) < 1e-3`,
+   plus a mutation witness in `check_refits` only: `mechanism_learner=LogisticRegression(C=0.01)` moves the
+   bias by more than 1e-3.
+2. (major 2) The derivative cell passes no `treatment_learner` (it is ignored when `lambdas=None`). Reading: its
+   treatment model is a lasso logistic regression at a penalty ordinary cross-validation picks, with a partner at
+   the next penalty; nothing is selected collaboratively. No cap-count contrast. The silent ignore goes to the
+   coordinator as a code finding.
+3. (major 3) `interpret` keeps only standard TMLE for grouped patients, with its label (supported when
+   cross-fitted at five folds, rechecked: in sample experimental, T10.unweighted at 5 folds). The derivative
+   clause moves to the derivative reading and `where-next`, with its label (C10.clustered at 5 folds; in
+   sample experimental).
+4. (major 4) The sensitivity cell also prints the standard fit's point range at readiness's strengths
+   ([0.0711, 0.2547]); the reading compares point range with point range, rv with rv. Callback asserts the
+   collaborative lower end is below the standard one.
+5. Trims named in implementation: the staffing sentences of `sensitivity-reading` that the Details dropdown
+   repeats, and wording in `title`, `identify-reading`, `tmle-reading`, `collaborative-heading`.
+6. Balance reading adds need (-0.029 to -0.099); callback witness `|weighted| > |unweighted|` for need.
+7. Item 9 sentence names only the robustness value and the bounds; `elements()` and `benchmark()` stay refused.
+8. `method-evidence` gives each new fit its study and whether it uses this page's law.
+9. ECT-S2 dropped (already fixed).
+10. At a glance keeps the standard-fit caveat: it is the only bound with sampling limits. No change.
+11. Greedy cell prints the estimate and selection table only, not the summary; callback asserts
+    `inference == "working_mechanism_plugin"` and `CapabilityError` on `.ci`.
+12. P2 waived in the PR as out of scope for (e) and over budget.
+Order under Go deeper: method-evidence, balance, cross-fit, other strategies, generated, stress.
+New cells use fresh names (none of the refit-bound names).
