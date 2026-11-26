@@ -1,0 +1,5 @@
+wall 157.2s for 800 runs; max-T step 0.0570s per run
+dobriban_like alpha 0.05: max-T FWER 0.037  avg power 0.873  padj>=p always: False; IC sd / reported SE 1.000-1.000
+dobriban_like alpha 0.1: max-T FWER 0.090  avg power 0.909  padj>=p always: False; IC sd / reported SE 1.000-1.000
+nulls_beside_signals alpha 0.05: max-T FWER 0.050  avg power 1.000  padj>=p always: False; IC sd / reported SE 1.000-1.000
+nulls_beside_signals alpha 0.1: max-T FWER 0.102  avg power 1.000  padj>=p always: False; IC sd / reported SE 1.000-1.000
