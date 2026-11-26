@@ -3,10 +3,6 @@
 One dated entry per step, newest last.
 
 - 2026-11-25: row opened.
-<<<<<<< HEAD
-- 2026-11-26: part (c) twins-causal-inference: plan `plan-c.md` written (branch `claude/project-thread-15jvvm`, both repos); Opus plan review running.
-- 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
-=======
 - 2026-11-26: claimed (cloud thread "Review over-time example notebooks", row admin and part (a) `point-treatment-tmle`); parts (b) to (h) to their own threads.
 - 2026-11-26: (a) plan and Opus review (amend then implement; 0/4/7/3), rev 2 accepts all.
 - 2026-11-26: part (h) `plots`: plan rev 1 (`plan-h.md`), review 1 (implement after fixes: the
@@ -34,5 +30,6 @@ One dated entry per step, newest last.
   branch). PR cleverly-tmle #828 opened.
 - 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
   main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
->>>>>>> origin/main
+- 2026-11-26: part (c) twins-causal-inference: plan `plan-c.md` written (branch `claude/project-thread-15jvvm`, both repos); Opus plan review running.
+- 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
 - 2026-11-26: part (c): cleverly-tmle PR #847 opened (branch `claude/project-thread-15jvvm`); waiting on CI, then admin merge.
