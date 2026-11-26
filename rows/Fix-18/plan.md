@@ -97,13 +97,14 @@ EIF on the same frame.
   (`result.config.ratio_route.route`); the natural plan's ratio is exactly 1; and SE² equals the
   curve's variance over n. Compare curve variances, not levels, because `continuous_eif` is
   centred at psi0.
-- n = 2,000. R = 400 from a new named stream `fix18_stage1b`, after a grep for collisions with
-  the `mtp-density-tails` and `longitudinal-mtp` streams and `PILOT_SEED`. LTMLE only, because
+- n = 2,000. R = 400, seeded by `SeedSequence([2026112618, arm, replicate])` (`stage12/run.py`),
+  disjoint by construction from the registered studies' integer seeds and `stream_seed` hashes. LTMLE only, because
   reading 3 shows SDR tracks it. At R = 400 the standard error of Var(R_n)/V is about 0.01 when R_n
   is as small as in the oracle `up` cell. That separates 0.007 from the default's 0.13 with a wide
   margin. Coverage is not read.
-- Time one fit first, and quote CPU-h from that timing in the brief. The review measured 177 CPU-s
-  for a default-route fit. The oracle fit drops the stack and should cost less.
+- Timed 2026-11-26 (`run.py check`): 0.4 CPU-s per Stage 1b fit and 41 CPU-s per Stage 2 fit, so
+  about 4.6 CPU-h for both arms. The check also confirmed the classifier route and SE² = curve
+  variance / n on both arms. Brief: `runner-brief-stage1b-2.md`.
 
 Stage 1b also records the median curve-to-EIF variance ratio (expected 0.95 to 1.05 if the curve
 is right). Its declared readings are in the joint table under Stage 2.
@@ -115,7 +116,7 @@ classifier stack (`ratio=None`, `treatment_learner=None`, as registered) with
 `CorrectOutcome()` and `RichPseudo()` from `longitudinal_mtp_common`, the learners of
 `longitudinal-mtp`'s `both_correct` configuration. With Stage 1a's default cell and the oracle
 cell, this gives the two-by-two of classifier (default, correct) by outcome (registered, correct).
-Same n, R, estimator and checks as Stage 1b, on its own stream `fix18_stage2`. Re-time one fit.
+Same n, R, estimator and checks as Stage 1b, on its own arm code in the same seed root.
 
 The `mtp-density-tails` page already says that with a learned ratio and a wrong outcome regression
 the route claims consistency, not calibrated intervals, because the remainder is then linear in
