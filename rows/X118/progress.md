@@ -40,3 +40,7 @@ One dated entry per step, newest last.
   exact `att`/`atc` truths, balance wording for declared chances. Waiting on CI.
 - 2026-11-26: part (b) merged: cleverly-tmle #827 (merge commit `15af9144`), all CI jobs green.
   EC-34 left to X120 (b). Part (b) done; the row admin stays with the X118 owner thread.
+- 2026-11-26: part (c) twins-causal-inference: plan `plan-c.md` written (branch `claude/project-thread-15jvvm`, both repos); Opus plan review running.
+- 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
+- 2026-11-26: part (c): cleverly-tmle PR #847 opened (branch `claude/project-thread-15jvvm`); waiting on CI, then admin merge.
+- 2026-11-26: part (c) merged: cleverly-tmle #847 (merge commit `932fef7e`, merged by Eric before CI finished; main CI watched). Part (c) done; the branch `claude/project-thread-15jvvm` can go in both repos once plans #841 merges.
