@@ -134,8 +134,10 @@ the ratio error. Stage 2 tests whether that is what happens here.
 
 ## Stage 3 (only if the default stack leaves a remainder with correct outcomes): the rate
 
-On the Stage 2 configuration (correct outcomes, default classifier) at n = 8,000, R = 400, on a
-new stream `fix18_stage3`, on the local queue at idle (re-timed; about 4 × the n = 2,000 fit).
+On the Stage 2 configuration (correct outcomes, default classifier) at n = 8,000, R = 400, arm
+code 3 of `stage12/run.py`'s seed root. Timed at 146 CPU-s per fit (about 22 CPU-h with Stage 2's
+runner overhead), so it runs on a cloud runner, fix studies taking compute first
+(`runner-brief-stage3.md`), rather than waiting for the busy local queue.
 With correct outcome regressions the remainder is a product of the two nuisance errors. If the
 stack's ratio error is o(n^-1/4), then √n R_n → 0 and Var(R_n)/V falls with n. If it is only
 O(n^-1/4) or slower, the share stays flat or grows.
@@ -189,3 +191,14 @@ CLAUDE.md nonzero-witness rule), fix it, and regenerate the longitudinal cells o
 - The point-treatment classifier route, whose gated cells pass.
 - The `SDR` pseudo-outcome projection shortfall of `mtp-boundaries` p4. Reading 3 shows SDR adds
   nothing here beyond LTMLE.
+
+## Readings so far
+
+- **Stages 1b and 2, read 2026-11-26** (plans #867, `stage12/summary.log`, 400 draws each,
+  cleverly-tmle `7c2f231a`). Stage 1b (correct classifier, registered outcome learners):
+  Var(R_n)/V 0.020, 2Cov/V 0.005, mean R_n/SD 0.003, curve-to-EIF ratio 1.027, SE ratio 1.049.
+  Clean. Stage 2 (default classifier, correct outcome regressions): Var(R_n)/V 0.115, 2Cov/V
+  -0.190, mean R_n/SD -0.036, curve-to-EIF ratio 0.795, SE ratio 0.960. Flagged on the variance
+  share. Joint table row 2: the default stack's ratio leaves a remainder even with correct outcome
+  regressions, and the curve is right when the ratio is right. Next: Stage 3. Stage 3 compares
+  against Stage 2's values (0.115 and 0.190) and its bias (-0.036).

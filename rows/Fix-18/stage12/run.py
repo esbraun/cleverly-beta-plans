@@ -1,8 +1,10 @@
-"""Fix-18 Stages 1b and 2: the scale contrast on two nuisance swaps, LTMLE, n = 2,000.
+"""Fix-18 Stages 1b, 2 and 3: the scale contrast on two nuisance swaps, LTMLE.
 
 usage (from cleverly-tmle, PYTHONPATH=.):
     python run.py ARM LANE LANES R OUT.jsonl      ARM is stage1b or stage2
-    python run.py check                            one-draw pre-run checks and timing
+    python run.py check [ARM ...]                  one-draw pre-run checks and timing
+
+stage3:  the stage2 fit at n = 8,000 (the rate check of plan.md Stage 3).
 
 stage1b: the registered outcome learners (QuasiBinomialGLM, LinearRegression) with
          OracleLogOdds("scale at 2"), the correctly specified classifier, ratio="classifier".
@@ -32,7 +34,9 @@ CONTRAST = "ate_regimen[scale at 2 vs natural]"
 #: Fix-18's own seed root. Seeds come from SeedSequence([ROOT, arm code, replicate]), a stream
 #: disjoint by construction from the registered studies' integer seeds and stream_seed hashes.
 ROOT = 2026112618
-ARMS = {"check": 0, "stage1b": 1, "stage2": 2}
+ARMS = {"check": 0, "stage1b": 1, "stage2": 2, "stage3": 3}
+#: Rows per draw by arm: Stage 3 is the Stage 2 fit at n = 8,000 (the rate check).
+SIZES = {"stage1b": 2_000, "stage2": 2_000, "stage3": 8_000}
 
 
 def seed(arm, rep):
@@ -47,7 +51,7 @@ def regimens():
 def estimator(arm):
     if arm == "stage1b":
         outcome, pseudo, treatment, ratio = QuasiBinomialGLM(), LinearRegression(), c.OracleLogOdds("scale at 2"), "classifier"
-    elif arm == "stage2":
+    elif arm in ("stage2", "stage3"):
         outcome, pseudo, treatment, ratio = c.CorrectOutcome(), c.RichPseudo(), None, None
     else:
         raise SystemExit(f"unknown arm {arm}")
@@ -79,20 +83,21 @@ def record(arm, rep, frame, result, seconds):
                 seconds=seconds)
 
 
-def check():
-    frame = c.sample_continuous(N, seed("check", 0))
-    for arm in ("stage1b", "stage2"):
+def check(arms=("stage1b", "stage2")):
+    for arm in arms:
+        n = SIZES[arm]
+        frame = c.sample_continuous(n, seed("check", 0 if n == N else n))
         t = time.process_time(); w = time.time()
         result = fit(arm, frame)
         row = record(arm, -1, frame, result, time.time() - w)
         row["cpu_seconds"] = time.process_time() - t
-        row["se2_over_curve_var_n"] = row["se"] ** 2 / (row["curve_var"] / N)
+        row["se2_over_curve_var_n"] = row["se"] ** 2 / (row["curve_var"] / n)
         print(json.dumps(row))
 
 
 def main():
     if sys.argv[1] == "check":
-        return check()
+        return check(tuple(sys.argv[2:]) or ("stage1b", "stage2"))
     arm, lane, lanes, R, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
     done = set()
     if os.path.exists(out):
@@ -101,7 +106,7 @@ def main():
         for rep in range(lane, R, lanes):
             if rep in done:
                 continue
-            frame = c.sample_continuous(N, seed(arm, rep))
+            frame = c.sample_continuous(SIZES[arm], seed(arm, rep))
             w = time.time()
             result = fit(arm, frame)
             fh.write(json.dumps(record(arm, rep, frame, result, time.time() - w)) + "\n")
