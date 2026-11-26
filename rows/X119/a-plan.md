@@ -135,3 +135,13 @@ All findings accepted. Changes to the plan above:
    re-execute from a committed tree. List `user-guide/longitudinal.md:839` and
    `longitudinal-tmle.md:541` as now-true in the docs-impact body. WO-U5 decline leads with the
    page's one-nudge question and the checks rule ("Which checks a page runs").
+
+## Implementation review (`a-impl-review.md`: fix then merge; 0/1/5/5)
+
+All findings fixed on the branch before the PR: refusal pins for the two refused checks (major 1);
+SDR and LTMLE interval sentence now links `#sdr-on-a-repeated-outcome` and `#known-node-mechanisms`
+and keeps the "no weight at the cap" condition (2); the pre-campaign control sentence gives the
+code's reason (3); the interventions dropdown names the SE and interval bands and says the raise
+runs only the version that keeps its intensities (4); the risk-ratio tilt is defined in plain words
+and its sentence pinned (5); the row-naming rule and "Eight of the nine" asserted (6); nits 7 to 11
+applied. PR cleverly-tmle #816.
