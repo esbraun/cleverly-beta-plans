@@ -21,3 +21,22 @@ One dated entry per step, newest last.
   for a new tutorial (X122); SN-P2 would also need a family-table row in `example-notebooks.md`.
   Fixed in cleverly-tmle #835 (X124 closed): the overlap summary's note [2] ("930.0 effective rows of 3,051") divides the
   most uneven column's Kish count by rows that include the other arm's structural zeros.
+- 2026-11-26: part (d) `cross-fitting` started in thread "Review cross-fitting notebook", branch
+  `claude/project-thread-ueb5el` in both repos. Plan `plan-d.md`; Opus plan review `plan-d-review.md`
+  (verdict revise then implement, no blocker; remediation recorded in the plan). XF-S3 link texts
+  handed to parts (a), (b) and (e) in `scope.md`.
+- 2026-11-26: part (d) implemented on cleverly-tmle `claude/project-thread-ueb5el`; Opus
+  implementation review `impl-d-review.md` (fix first: 1 major, 4 minor, 2 nits, all fixed on the
+  branch). PR cleverly-tmle #828 opened.
+- 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
+  main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
+- 2026-11-26: part (b) `randomized-pilot` started by cloud thread "Review randomized pilot notebook"
+  on branch `claude/project-thread-i9dhgd` (both repos). Plan `plan-b.md` rev 1. Findings
+  re-checked at cleverly-tmle `3f6dea23`: RP-2 and RP-3 already done by X108; the sweep rerun puts
+  RP-1's count at 58 of 200. EC-34 (survival DR-TMLE) is left to X120 (b), which decides it.
+- 2026-11-26: part (b) plan review (implement with changes; rev 2 in `plan-b.md`) and
+  implementation review (merge after fixes; all applied) done. cleverly-tmle PR #827 opened from
+  `claude/project-thread-i9dhgd`: new Go deeper lessons (draw check, sensitivity, ATT/ATC/RR),
+  exact `att`/`atc` truths, balance wording for declared chances. Waiting on CI.
+- 2026-11-26: part (b) merged: cleverly-tmle #827 (merge commit `15af9144`), all CI jobs green.
+  EC-34 left to X120 (b). Part (b) done; the row admin stays with the X118 owner thread.
