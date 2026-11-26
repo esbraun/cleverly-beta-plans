@@ -49,5 +49,5 @@ to EC-29, EC-36). Each is named in its notebook's part in X118 to X121.
 
 ## Findings X108 discharges
 
-X108 (`rows/X108/plan.md`) fixes these shared findings; a part of this row does not redo them:
+X108 (delivered, see cleverly-tmle `docs/roadmap-delivered.md`) fixed these shared findings; a part of this row does not redo them:
 EC-01, EC-02, EC-03 (index and contributor tables).
