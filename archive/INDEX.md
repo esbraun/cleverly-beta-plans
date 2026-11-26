@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | X120 | Survival example notebooks, one notebook per part | cleverly-tmle #846, #849, #839, #838 | 87cad6b |
 | 2026-11-26 | X118 | Point-treatment example notebooks, one notebook per part | #826, #827, #828, #829, #830, #831, #832, #834, #835, #847, #852 | 1ec1134 |
 | 2026-11-26 | X114 | New user-guide pages: variable importance, run time and memory, plots | #814, #817, #833 | 495916a |
 | 2026-11-26 | X117 | Technical reference: evidence pages, navigation and a nuisance-learner page | #815, #824, #825 | b713798 |
