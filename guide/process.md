@@ -106,9 +106,9 @@ or it has had no commit or push for 14 days. It writes each deleted tip to `refs
 - To bring a deleted branch back, run the workflow by hand with `restore_repo` and
   `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
   with a token. Then name it in your row's files or push to it.
-- The weekly hygiene check reports a failed `branch-hygiene` run. A run stops without deleting
-  anything when more than 40 branches are stale; check its list, then dispatch it with a larger
-  `max_delete`.
+- GitHub emails the repo owner when a scheduled `branch-hygiene` run fails. A run fails, and
+  deletes nothing, when more than 40 branches are stale; check its list, then dispatch it with a
+  larger `max_delete`.
 
 ## Handoffs
 
