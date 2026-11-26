@@ -35,3 +35,9 @@ library on the binned route reads 0.735 (n 1,000, 28 bins), 0.786 (2,000, 31), 0
 1,250, 30), and 0.599 and 0.606 at 80 bins (n 1,000 and 2,000). The uncounted bytes per pooled
 row (n x bins x T) rise from about 100 at 30 bins to about 250 at 80, so the under-count deepens
 with the bin count; the random forest and boosting candidates hold memory the guard does not count.
+
+Second probe (`cases-gapprobe2-*.json`, this thread): n 1,000 at 40 bins reads 0.657 (145 uncounted
+bytes per pooled row). The 160-bin cells (n 500 and 1,500) did not finish inside the two-hour
+limit of a tracked task here and were stopped. Across 28, 40 and 80 bins the uncounted memory is
+about 3.2 x bins bytes per pooled row, so it grows as n x T x bins^2, the shape of the pooled
+hazard design (the random forest's float32 copy and the boosting's binned copy of it, by size).
