@@ -207,3 +207,28 @@ implementation review; prose, docs_impact, targeted tests, `nox -s docs`; PR whe
    unstratified fit.
 3. Keep the two-decision lesson? Recommend yes (the row names `make_longitudinal_weighted`; G04
    supports it) under Go deeper, kept to one cell.
+
+## Rev 2: remediation of plan-review-c.md
+
+- F1: the unweighted failure-mode fit uses the default `Targeting()` (supported, T01.continuous);
+  the page says the weighted fit uses the linear update because that is the setting the weighted
+  study measured. Both stratified fits read `experimental`; the callback asserts every printed label.
+- F2: Details say the estimate stays on target because the treatment model is right, that with a
+  correct parametric treatment model the interval is valid or slightly wide although the outcome
+  model is wrong (probe SD/SE), and that flexible learners need the rate condition.
+- F3: add `point-treatment-tmle.md` (tutorial list and weights section), `user-guide/sensitivity.md`
+  and `user-guide/refutation.md` tutorial tables, index "twenty-third", `docs/README.md` count; link
+  the composite study by its file `observational-missing-data-dr-tmle.md`.
+- F4: the robustness value's confidence-limit value and the one-sided limits read as descriptive on
+  a weighted fit; the reading explains the `cf_y = 1` clip of the `discharge_risk` benchmark.
+- F5: the missing-offer reading says the offer and record models are not correctly specified here
+  (recording depends on the offer), and makes no double-robustness claim; probe coverage quoted.
+- F6: the exact selected-population effect 1.48656 and selected-stratum effects 2.089/0.254 are
+  computed in the notebook by one-dimensional quadrature over discharge risk; probe and callback
+  score against them.
+- F7: two-decision lesson at `n=8_000`; the "misses" reading is backed by the probe.
+- F8: the plan cell says only the interviewed patients' records reach the analyst (outside survey
+  firm); Where to go next points to `survey-nonresponse.ipynb` when every record is at hand.
+- F9: refit-cell assertions in `check_refits`; the weights-gap witness divides by
+  `sqrt(se_w^2 + se_u^2)`; calibration slope left out without the wrong reason.
+- F10: "age, standardized" in the protocol and the record rule.
