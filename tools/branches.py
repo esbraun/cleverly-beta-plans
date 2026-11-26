@@ -19,8 +19,9 @@ A branch is **stale**, and ``prune`` deletes it, only when every one of these ho
   ``--done-grace-days`` (default 3) and either that tip is already in
   the default branch or a closed pull request ended at it, or else that activity is older than
   ``--grace-days`` (default 14);
-* no live plans file (``TRACKER.md``, ``rows/``, ``handoffs/``) names it, so a branch an open row,
-  a runner brief, a handoff or the local Study queue still names is kept until that row closes;
+* no live plans file (``TRACKER.md``, ``rows/``, ``handoffs/``, legacy root files) names it, or a
+  template for it such as ``band-wave2/$SHARE`` or ``fix9/<part>``, so a branch an open row, a
+  runner brief, a handoff or the local Study queue still needs is kept until that row closes;
 * it matches no line of ``tools/branch-keep.txt``.
 
 Before deleting, ``prune --apply`` writes the tip to ``refs/archive/branches/<branch>/<date>``. That
@@ -52,9 +53,12 @@ ROOT = Path(__file__).resolve().parents[1]
 KEEP_FILE = ROOT / "tools" / "branch-keep.txt"
 API = "https://api.github.com"
 ARCHIVE_PREFIX = "refs/archive/branches/"
-#: Live plans files whose branch names protect a branch. Archived history does not.
+#: Live plans files whose branch names protect a branch. Archived history does not. Files at the
+#: root (other than README.md) are the legacy files of rows open before 2026-11-11.
 LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
 NAME_TOKEN = re.compile(r"[A-Za-z0-9._/-]+")
+#: A branch-name template such as ``band-wave2/$SHARE`` or ``fix9/<part>`` protects its prefix.
+PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._/-]*/)(?=[$<{])")
 
 
 class GitHub:
@@ -124,21 +128,31 @@ class Branch:
     why: str = ""  # reason it is stale
 
 
-def live_names(root: Path) -> set[str]:
-    """Every branch-like token in the live plans files, with trailing punctuation stripped."""
-    names: set[str] = set()
+def live_files(root: Path) -> list[Path]:
+    files = [p for p in sorted(root.iterdir()) if p.is_file() and p.name != "README.md"]
     for rel in LIVE_PATHS:
         path = root / rel
-        files = [path] if path.is_file() else sorted(p for p in path.rglob("*") if p.is_file())
-        for file in files:
-            try:
-                text = file.read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
-                continue
-            for token in NAME_TOKEN.findall(text):
-                names.add(token)
-                names.add(token.rstrip("./-"))
-    return names
+        if path.is_file():
+            files.append(path)
+        elif path.is_dir():
+            files.extend(sorted(p for p in path.rglob("*") if p.is_file()))
+    return list(dict.fromkeys(files))
+
+
+def live_names(root: Path) -> tuple[set[str], set[str]]:
+    """Branch-like tokens in the live plans files, and the prefixes of branch-name templates."""
+    names: set[str] = set()
+    prefixes: set[str] = set()
+    for file in live_files(root):
+        try:
+            text = file.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        for token in NAME_TOKEN.findall(text):
+            names.add(token)
+            names.add(token.rstrip("./-"))
+        prefixes.update(m for m in PREFIX_TOKEN.findall(text) if m.count("/") == 1 and len(m) > 3)
+    return names, prefixes
 
 
 def keep_rules(repo_name: str) -> list[tuple[str, str]]:
@@ -167,7 +181,7 @@ def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[st
     for pr in gh.pages("/pulls?state=closed"):
         if pr["head"]["repo"] and pr["head"]["repo"]["full_name"] == gh.repo:
             closed_tips.setdefault((pr["head"]["ref"], pr["head"]["sha"]), pr["number"])
-    names = live_names(ROOT)
+    names, prefixes = live_names(ROOT)
     rules = keep_rules(gh.repo.split("/")[1])
     idle_cutoff = now - dt.timedelta(days=args.grace_days)
     done_cutoff = now - dt.timedelta(days=args.done_grace_days)
@@ -188,6 +202,9 @@ def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[st
             b.keep = f"open PR #{open_refs[name]}"
         elif name in names:
             b.keep = "named in a live plans file"
+        elif any(name.startswith(prefix) for prefix in prefixes):
+            prefix = next(prefix for prefix in prefixes if name.startswith(prefix))
+            b.keep = f"a live plans file names the template {prefix}..."
         elif rule:
             b.keep = f"branch-keep.txt: {rule}"
         elif date > done_cutoff:

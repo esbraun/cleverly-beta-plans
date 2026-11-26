@@ -99,14 +99,16 @@ or it has had no commit or push for 14 days. It writes each deleted tip to `refs
 - While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
   local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
   brief, `progress.md`, the TRACKER row or the handoff. The name protects it until `close-row`
-  deletes those files, so closing a row releases its branches with no separate step.
+  deletes those files, so closing a row releases its branches with no separate step. A brief that
+  lets the runner pick the name gives a template with a fixed prefix (`band-wave2/$SHARE`,
+  `x6/<shard>`), which protects every branch under that prefix.
 - A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
 - To bring a deleted branch back, run the workflow by hand with `restore_repo` and
   `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
   with a token. Then name it in your row's files or push to it.
-- The weekly hygiene check reports a failed `branch-hygiene` run. A run stops without deleting
-  anything when more than 40 branches are stale; check its list, then dispatch it with a larger
-  `max_delete`.
+- GitHub emails the repo owner when a scheduled `branch-hygiene` run fails. A run fails, and
+  deletes nothing, when more than 40 branches are stale; check its list, then dispatch it with a
+  larger `max_delete`.
 
 ## Handoffs
 
