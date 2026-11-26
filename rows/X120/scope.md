@@ -13,7 +13,10 @@ One part per notebook, one thread and one PR each, with X108 (e) and (f) applied
   few-cluster sentence is wrong (team interval reported from 3 clusters, supported from 4); weight,
   overlap, balance, calibration and influence plots with printed values and the truncation curve
   (D2R-B, EC-20); restricted mean and risk ratio at day 90 (EC-30); a curve that cannot dip
-  (EC-31); refutation on the main path; main path 3,136 words. Optional comparisons (exact-time fit,
+  (EC-31); refutation on the main path; main path 3,136 words. Moved here from X119 (b) on 2026-11-26:
+  the end-of-study SDR fit beside LTMLE (EC-47, `rows/X122/reviews/ex-coverage.md`), since
+  `sequential-offers` dropped it as a repeat of LTMLE on that law; check first that SDR's reading
+  differs on this law, under "Go deeper", or record why no page fits it. Optional comparisons (exact-time fit,
   survival DR-TMLE, survival C-TMLE: EC-33, EC-34) only if they teach a distinction; a learned
   two-decision rule (EC-42) needs the direct `LTMLE` class.
 - **(c) `separable-effects`** (`reviews/ex-separable-effects.md`, 16). The headline table uses
