@@ -40,7 +40,7 @@ cross-validation (`_DefaultContinuation.fit` -> `_SoftLogistic.fit`): the whole 
 holds events, so `ContinuationModel.fit`'s single-label guard passes, but one inner training
 fold holds none, and scikit-learn refuses the single-class fit.
 
-Fix (on `claude/x6-part-e2`, uncommitted at writing): `_SoftLogistic` predicts the label when
+Fix (`claude/x6-part-e2` b5c25bec; replicate 936 now fits): `_SoftLogistic` predicts the label when
 every positive weight carries one label, as the outer guard already does. It acts only where
 the old code raised, so every fit that completed is unchanged bit for bit. Witness test
 `test_continuation_inner_fold_without_events_predicts_the_constant` fails without the fix.
