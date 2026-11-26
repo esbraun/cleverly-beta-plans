@@ -272,3 +272,159 @@ natural extension, not new theory.
 | 5 | cross-fitted three-level rows | keep them diagnostic. Remove them from the sizing family and from the `VI02` supported key (finding 3) |
 | 6 | planning coverage | run the declared pilot on both configurations first, commit it, and size with pooled per-row `family_pass` (finding 7) |
 | 7 | follow-up under (B) | decide BH or BY on theory, not on these draws (finding 1). A switch certifies BY on a fresh stream (finding 4) |
+
+## Rev 2 review
+
+Reviewer: the same independent reviewer, 2026-11-26. Under review: `rows/X125/design.md` rev 2,
+`rows/X125/runner-briefs.md`, `rows/X125/sources.md` §2, §3 and §6, and the new probes
+(`sizing2.py`, `plan_rev2.json`, `maxt_pilot_is_n2000.log`, `maxt_pilot_is_n4000.log`). Code read at
+`ece0ee6de`.
+
+What I reran or checked:
+
+- I reran `probes/sizing2.py plan_rev2.json`. It reproduces 0.957 at R = 3,200 (0.952 at a planning
+  coverage of 0.945). It counts 29 gated cells per configuration, 58 in all.
+- `influence_covariance` (`src/cleverly/inference/cluster.py:360-393`) is the centred covariance,
+  per row or per cluster sum, as §2.1 step 1 says.
+- I read `sources.md` against each theorem the design cites.
+- I estimated the size of the stored R̂ columns in Parquet.
+
+### Verdict
+
+**Approve with changes.** All four rev-1 blockers are fixed. The max-T procedure is sound, and the
+cited theorems cover it as the code will compute it, with two steps the design already marks as
+derivations. One new finding blocks: the supported key has no sample-size floor, although the
+design moved n to 4,000 because max-T's FWER was liberal at n = 2,000.
+
+### Rev-1 blockers
+
+| rev-1 finding | status | where |
+| --- | --- | --- |
+| 1. the pairs laws were mislabelled as BH stress | fixed. MTP2 table, `dobriban_like` added, `positive_pairs_null` dropped, the evidence page says plainly that the study cannot produce a BH counterexample, and the procedure is chosen on theory | design.md:183-207, 253-254, 426 |
+| 2. the definition of (A) | fixed, word for word, and applied per procedure | design.md:171-181 |
+| 3. three-level rows in the cross-fitted key | fixed. Cross-fitted runs are binary only, every entry's label must be `supported`, and no such cell enters the sizing | design.md:321-323, 363-366 |
+| 4. certification on the selecting draws | fixed. A fresh `property_sample/<procedure>` stream, and BH and BY stay diagnostic forever | design.md:419-428, 444 |
+
+Rev-1 non-blocking findings 7, 8, 9, 10, 11 and 12 are applied (design.md:325-341, 351-380, 399-404,
+430-451, 494-504). The 1/3 local-to-cloud ratio of finding 13 stays, now marked unmeasured, which is
+acceptable.
+
+### Findings
+
+**R2-1. BLOCKING. The supported key needs n ≥ 4,000, or it labels runs the study did not cover.**
+design.md:286-295 moves n from 2,000 to 4,000 because max-T's FWER on `nulls_beside_signals` was
+0.080 at α = 0.05 at n = 2,000, and `dobriban_like` gave 0.070 (`maxt_pilot_is_n2000.log`). These
+are 400-replicate readings, about 2 standard errors over α. The cause is the finite-sample
+liberality of the per-candidate tests that are tied to signals. Moving n before any declaration is
+legitimate design. The key in §8 (design.md:358-366), however, has no sample-size condition, so a
+run at n = 2,000 would read `supported` while the design's own probe shows it liberal. The user
+guide's example runs at n = 1,000 (`docs/user-guide/variable-importance.md:18`). The notebook runs at
+n = 4,000 (`make_discharge_practices(n=4_000)`) and is therefore unaffected.
+
+The fix:
+
+- add `n ≥ MEASURED_N` (the declared n) to `variable_importance_support`, as
+  `continuous_survival_support` carries `MEASURED_N` (`src/cleverly/survival/result.py:313-318`);
+- have the reason name the floor;
+- have the evidence page report the n = 2,000 probe as the reason for the floor;
+- in §15, either raise the user guide's example to n = 4,000 or let it show the experimental label
+  and say why.
+
+A second, reporting-only record at n = 2,000 would turn that probe into registered evidence. It is
+optional.
+
+**R2-2. NON-BLOCKING. The theorem citations cover the computed procedure; tighten two wordings.**
+
+- DvdLP Part II Theorem 1 (step-down max-T, assumption AT1) with Theorem 6 (cut-offs from a
+  consistent estimate of Q0) is the closest fit. The code's null law N(0, R̂) is a consistent
+  estimate of Q0 = N(0, R), the limit of the studentized statistics (Theorem 3's construction with
+  unit variance). Its successive maxima over the remaining rows are exactly the step-down max-T of
+  Part II.
+- CCK Theorem 5.1 covers the same draws read as a Gaussian-multiplier bootstrap. Its conditional law
+  given the data is N(0, R̂) only when the multipliers act on curves scaled by the same σ̂_j that
+  R̂ is normalized by. State this.
+- Comment 5.1 gives the "any dependence" claim, and CCK's pairs of inequalities give the two-sided
+  max. Both are first-hand per `sources.md` §0.
+- design.md:82-84 says that "rescaling each curve by a fixed constant is harmless". The code
+  rescales by an *estimated* σ̂_j. At fixed m the step needs Slutsky (σ̂_j/σ_j → 1), not a fixed
+  constant, so word the derivation that way.
+- Step 2's o_P(1) argument (the MOVER p-value against the Wald p-value) is a sound derivation for
+  the null rows. Non-null rows only need to diverge.
+- The guarantee is pointwise in the law, which is the reason R2-1 matters. CCK's uniform version
+  needs condition (M) at rates the study does not check, so cite the pointwise statement.
+- The complete-null band (design.md:304) is justified: the first step of the step-down is
+  single-step max-T, whose FWER tends to α exactly. With strong signals the partial-null FWER also
+  tends to α. With moderate ones (`dobriban_like`) it stays below, so a ceiling there is right.
+
+**R2-3. NON-BLOCKING. The API is sound; implementation details to settle in the code PR.**
+
+- Compute t_j as `norm.isf(p_j / 2)`, not Φ⁻¹(1 − p_j/2). The latter returns `inf` for any
+  p_j < 1e-16. The probe already has rows with p ≈ 0.
+- The Cholesky refusal catches an exactly singular R̂. A near-singular one, for example the
+  0.9-correlated candidates of `collinear_pair`, passes it and can be numerically unstable. Use an
+  eigenvalue tolerance and name the rows in the refusal.
+- The "fewer than 40 clusters" refusal can be decided from the data before any fit, and so can be
+  made in the plan. Only the fold-evaluated `reference_df` case needs the fits (design.md:144).
+- The `keep_fits=False` docstring ("memory no longer grows with the number of candidates") becomes
+  approximate, because m length-n curves are kept. Update the docstring.
+- Fixed weights: `influence_covariance` does no reweighting. Correct only if each weighted
+  estimate's curve already carries its weights, so that var = mean(IC²)/n. Add a fast test. The
+  configuration is experimental in any case.
+- A fixed `multiplier_seed=0` across replicates (design.md:439, 446) makes the Monte Carlo error of
+  the critical value common to all replicates. That is about ±0.002 in level at B = 10,000, under a
+  tenth of the 0.025 margin. Have the design test report the oracle FWER of that fixed draw matrix
+  on each law's exact R, so the published FWER is read against it.
+
+**R2-4. NON-BLOCKING. Sizing: the arithmetic holds; three corrections.**
+
+- design.md:406 says "58 gated cells per configuration, 116 in all". `sizing2.py:62` squares a
+  29-cell product, so there are 58 in all. R = 3,200 stands.
+- `sizing2.py` omits the `one_sided` power controls and the `noise_control` of the calibration
+  cells. Add them to the declared design test.
+- FWER planning: `family_pass(pooled=True)` shrinks coverage readings toward a common mean. That
+  suits the calibration cells, but FWER cells of different laws have different true values. Plan
+  each FWER cell from its own pilot reading, unpooled, with its binomial uncertainty, and take the
+  larger of the pilot and the oracle values.
+- The SE-ratio pass curve (κ = 0.756) is borrowed from another study's figures. Have the declared
+  test fit κ from this pilot's calibration cells.
+
+**R2-5. NON-BLOCKING. Is n = 4,000 with R = 3,200 justified? Yes as a design choice, on thin evidence that the pilot must confirm.**
+
+The n = 4,000 readings are 400 replicates on two laws: 0.050 on `nulls_beside_signals` (95%
+interval about 0.029 to 0.071) and 0.037 on `dobriban_like`. That cannot rule out an FWER near
+0.065, where the 1.5α ceiling passes with probability of only about 0.6 at R = 3,200. The stop rule
+at design.md:293-295 (report rather than raise n again) is the right guard. Keep it in the
+declaration commit. R = 3,200 follows from the rule as stated: the interval-calibration cells bind,
+and FWER cells at oracle values pass with probability ≥ 0.99. Compute rises to about 25
+vCPU-hours, which is fine.
+
+**R2-6. NON-BLOCKING. Runner briefs: complete in scope; four safety fixes.**
+
+- Checkpoints and logs sit in `/tmp` (runner-briefs.md:46, 56-64, 85). A machine restart, the case
+  the brief plans for, can clear `/tmp`, and resume then silently refits from zero. Put `--raw`,
+  `--output` and the logs under `$HOME` (for example `~/x125-runs/`), and have the report state the
+  reused-checkpoint count.
+- "Foreground sleep-and-check polling" (runner-briefs.md:23-26): in this agent environment a
+  foreground `sleep` is blocked. Tell the runner to start the job with `run_in_background` and poll
+  with the Monitor tool or short checks.
+- The artifact size needs a check before the run. Storing R̂ as 66 columns on every row
+  (design.md:338-339) adds about 28 MB to a `property-replicates.parquet` of about 456,000 rows (my
+  write test: 51 MB against 24 MB without it). That is under GitHub's 100 MB limit but a large
+  share of it, and the biggest committed file is 93 MB (`few_cluster_floor_tmle`). Store R̂ once
+  per replicate in its own `property_artifacts` file. Have the smoke run print a projected size,
+  and have the brief stop if it projects over 90 MB, since the `push_files` fallback has the same
+  limit.
+- The commit list for brief 2 (runner-briefs.md:99-104) should be read from the run's own list
+  (`git status -s` restricted to `tests/canonical/variable_importance/`), with the named files as
+  the expected set. A missing expected file then becomes a stop-and-report, not a silent omission.
+  Seeds, the pilot stream, no PR, no edits and no reruns to change a result are all correct.
+
+**R2-7. NON-BLOCKING. Open questions.**
+
+1. Keep the study modules on the row branch if the registry refuses an artifact-less record. I
+   expect it will, because the method-evidence tests read each record's artifacts. The function
+   then returns experimental everywhere until step 4.
+2. Changing the default is the coordinator's call. The release note must also say that adjusted
+   p-values now depend on `multiplier_seed`.
+3. m ≤ 12: agreed, a later row.
+4. Agreed: stop and report, and add the n floor of R2-1.
