@@ -30,6 +30,16 @@ One dated entry per step, newest last.
   branch). PR cleverly-tmle #828 opened.
 - 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
   main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
+- 2026-11-26: part (b) `randomized-pilot` started by cloud thread "Review randomized pilot notebook"
+  on branch `claude/project-thread-i9dhgd` (both repos). Plan `plan-b.md` rev 1. Findings
+  re-checked at cleverly-tmle `3f6dea23`: RP-2 and RP-3 already done by X108; the sweep rerun puts
+  RP-1's count at 58 of 200. EC-34 (survival DR-TMLE) is left to X120 (b), which decides it.
+- 2026-11-26: part (b) plan review (implement with changes; rev 2 in `plan-b.md`) and
+  implementation review (merge after fixes; all applied) done. cleverly-tmle PR #827 opened from
+  `claude/project-thread-i9dhgd`: new Go deeper lessons (draw check, sensitivity, ATT/ATC/RR),
+  exact `att`/`atc` truths, balance wording for declared chances. Waiting on CI.
+- 2026-11-26: part (b) merged: cleverly-tmle #827 (merge commit `15af9144`), all CI jobs green.
+  EC-34 left to X120 (b). Part (b) done; the row admin stays with the X118 owner thread.
 - 2026-11-26: part (g) population-impact: plan `rows/X118/plan-g.md` written (thread "Review population impact notebook", branch `claude/project-thread-cmtbvh` in both repos); Opus plan review running.
 - 2026-11-26: part (g): plan review (implement after fixes) and implementation review (fix then merge) done, fixes in; cleverly-tmle PR #829 open (branch `claude/project-thread-cmtbvh`), waiting on CI. 400-refit review probe: `dummy_outcome` fails on seed 61 (SE ratio 1.0911), passes on seed 62 (0.9780); read as chance, no new row.
 - 2026-11-26: part (g) merged: cleverly-tmle #829 (Eric merged 15:32Z, before CI finished; the thread watches main CI on the merge commit). Part (g) done.
