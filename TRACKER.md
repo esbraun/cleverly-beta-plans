@@ -119,7 +119,7 @@ references still resolve.
 | 88 | X118 Point-treatment example notebooks, one notebook per part | planning; scope `rows/X118/scope.md` | cloud thread "Review over-time example notebooks" (row admin, part (a)); parts (b) to (h) one thread each | plan part (a) |
 | 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
 | 90 | X120 Survival example notebooks, one notebook per part | planning; scope `rows/X120/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
-| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | open; scope `rows/X121/scope.md` | unclaimed | plan the first part |
+| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | planning; scope `rows/X121/scope.md` | cloud thread "Review sequential offers notebook" (row admin, part (a)); parts (b) to (f) one thread each | plan part (a) |
 | 92 | X122 New tutorials for shipped methods that no example fits | open; scope `rows/X122/scope.md` | unclaimed | plan the first part |
 | 95 | X125 Registered study of variable importance | open; scope `rows/X125/scope.md` | unclaimed | plan the first part |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
