@@ -100,3 +100,28 @@ plain-language read in the implementation review.
 
 X108 work already delivered (balance, caps, weights figure). No code change: the tenure refusal is the
 documented X63 limit, and no message misstates the code.
+
+## Plan review (Opus, 2026-11-26) and remediation
+
+Verdict: implement after fixes. Each finding and what the implementation does:
+
+1. major, IPW equals blind LTMLE exactly (constant initial fit plus the weighted intercept fluctuation
+   is the Hajek IPW). Fixed: the reading states the identity; the new cell fits IPW with a `GLM()` consent
+   model (interval) and prints the LTMLE and IPW standard errors side by side; the callback asserts the
+   identity with the same consent learner (gap < 1e-10) and that IPW differs from the main LTMLE. The
+   probe count becomes "LTMLE SE below IPW SE: k of 100". The GLM reason is given in the code's terms.
+2. major, SDR and GLM g-computation are only reference values on this law. Fixed: both dropped. EC-47
+   (end-of-study SDR) is delivered by X119 part (c) on `sequential-pricing` (supported row G39.sdr.tau3),
+   so part (b) leaves the family table's SDR row to part (c). The lesson becomes "Weighting only" and the
+   forest figure draws LTMLE and IPW with the truth.
+3. major, SO-S6 bias context. Fixed: the dropdown quotes the seed 1000 to 1099 bias beside the committed
+   `bias_check_summary.log` (400 separate draws, seeds 2000 to 2399: win-back -0.0016, MC SE 0.0010,
+   every contrast within |z| < 2) and says the shift belongs to that seed range.
+4. minor, SDR defaults. Moot (SDR dropped).
+5. minor, replay reason. Fixed: lead with the F13 censoring refusal; keep three-level nodes as a second
+   refusal; do not call the old text wrong.
+6. minor, evidence rows. Fixed: LTMLE gap names the learner (penalized sklearn logistic vs the studies'
+   GLM); g-computation and IPW say "other law" with fitted treatment mechanism, gap = declared offer
+   probabilities; refutation line says the calibrated LTMLE cell is a cross-fitted GLM fit on a
+   time-to-event law, so this fit is outside it.
+7. nit, run the probe in the background. Done.
