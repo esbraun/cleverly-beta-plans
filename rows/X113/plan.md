@@ -367,3 +367,4 @@ PR 1 and PR 2 touch different files and can run in parallel.
 3. Only the EP dropdown on the conditional-effects page; no restructure.
 4. CE-N1 and CE-N2 are fixed in PR 1.
 5. Two PRs: (a)+(b) and (c)+(d).
+6. Coordinator 11-26 00:24Z: PR 1 also moves X124 to delivered in cleverly-tmle docs/roadmap.md (table row :89, section :644, a roadmap-delivered.md row) and fixes X120's dependency cell that names X124.
