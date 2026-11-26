@@ -1,0 +1,52 @@
+[
+{
+"R": 2,
+"H": 1,
+"default": true,
+"family": "gap",
+"est": "mtp",
+"T": 2,
+"folds": 3,
+"B": 160
+},
+{
+"R": 2,
+"H": 1,
+"default": true,
+"family": "gap",
+"est": "mtp",
+"T": 4,
+"folds": 3,
+"B": 40
+},
+{
+"R": 2,
+"H": 1,
+"default": true,
+"family": "gap",
+"est": "mtp",
+"T": 2,
+"folds": 1,
+"B": 80
+},
+{
+"R": 2,
+"H": 1,
+"default": true,
+"family": "gap",
+"est": "mtp",
+"T": 2,
+"folds": 10,
+"B": 40
+},
+{
+"R": 2,
+"H": 1,
+"default": true,
+"family": "gap",
+"est": "sdr_mtp",
+"T": 2,
+"folds": 3,
+"B": 80
+}
+]
