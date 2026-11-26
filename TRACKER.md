@@ -187,3 +187,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
 - 2026-11-26 00:40: X112 (a) cleverly-tmle #788 and (b) #789 merged; X111 (c) #790 open.
 - 2026-11-25 23:55: X112 claimed by cloud thread "Update user guide design and estimand pages" while X111 (c) waits on X110.
+- 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".

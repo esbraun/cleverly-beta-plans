@@ -42,7 +42,8 @@ rows/<ID>/           plan, reviews, progress, briefs and sources of a row
 handoffs/            TEMPLATE.md and handoffs of open threads
 archive/             INDEX.md (finished rows, newest first) and tracker-history.md
 external-review/     whole-library reviews from outside the project and their triage
-tools/               plans_check.py (layout checker) and plans.py (new-row, close-row)
+tools/               plans_check.py (layout checker), plans.py (new-row, close-row),
+                     branches.py and branch-keep.txt (weekly stale-branch cleanup)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```

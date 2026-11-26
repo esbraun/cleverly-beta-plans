@@ -1,0 +1,9 @@
+# Branches tools/branches.py never deletes, beyond its built-in rules (default branch, open pull
+# requests, commits in the last 14 days, names in TRACKER.md, rows/ and handoffs/).
+#
+# One line each: <repo name or *> <branch glob> <reason>. Prefer naming the branch in the row's
+# files instead: that protection ends by itself when the row closes. Add a line here only for a
+# branch no open row owns, and delete the line when the branch is no longer needed.
+#
+# Example:
+# cleverly-tmle  gh-pages-preview  manual docs previews Eric reviews
