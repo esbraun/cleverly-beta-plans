@@ -1,0 +1,6 @@
+stage1b n_rep 400 reps 0 399
+  V=8.73874e-05  Var(R)/V=0.0195  2Cov(pn_d0,R)/V=0.0046  mean(R)/sqrt(V)=0.0026
+  SE ratio mean(se)/sqrt(V)=1.0485  median(curve_var/var_d0)=1.0270  coverage=0.9575
+stage2 n_rep 400 reps 0 399
+  V=7.96272e-05  Var(R)/V=0.1148  2Cov(pn_d0,R)/V=-0.1895  mean(R)/sqrt(V)=-0.0363
+  SE ratio mean(se)/sqrt(V)=0.9602  median(curve_var/var_d0)=0.7945  coverage=0.9350

@@ -1,0 +1,9 @@
+cleverly-tmle commit: 7c2f231adbb88fc9830ef388486ae21859e3db85
+Python 3.13.14
+numpy 2.5.4 scipy 1.18.1 scikit-learn 1.9.1 pandas 3.1.1
+nproc --all: 4
+stage1b wall: 57 s
+stage2 wall: 5538 s
+CPU per arm: sum of per-replicate seconds (single-threaded lanes, wall ~ CPU); see summary below
+lane restarts: none
+CPU: stage1b ~50 s, stage2 ~21915 s (6.09 CPU-h)
