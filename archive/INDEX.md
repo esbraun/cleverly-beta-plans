@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | X117 | Technical reference: evidence pages, navigation and a nuisance-learner page | #815, #824, #825 | b713798 |
 | 2026-11-26 | X112 | User guide: analyses over time and survival | #788, #789, #797, #800, #803, #804, #811, #813 | 9087efb |
 | 2026-11-26 | X113 | User guide: conditional effects and trials with external data | #792, #793, #806 | 4567fb4 |
 | 2026-11-26 | X115 | Technical reference: shared inference, validation and scope pages | #795, #796, #798, #799, #805 | 2e823bf |
