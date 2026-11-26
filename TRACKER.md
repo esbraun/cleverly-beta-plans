@@ -120,7 +120,7 @@ references still resolve.
 | 82 | X112 User guide: analyses over time and survival | implementing; plan `rows/X112/plan.md`; (a) cleverly-tmle #788 and (b) #789 merged | cloud thread "Update user guide design and estimand pages" | plan (c) to (g) |
 | 83 | X113 User guide: conditional effects and trials with external data | planning; scope `rows/X113/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
 | 84 | X114 New user-guide pages: variable importance, run time and memory, plots | open; scope `rows/X114/scope.md` | unclaimed | plan the first part |
-| 86 | X116 Technical reference: method pages | planning; scope `rows/X116/scope.md` | cloud thread "Deliver X116 method pages" | plan; (c) bootstrap sentences wait on X6 part D |
+| 86 | X116 Technical reference: method pages | implementing; plan `rows/X116/plan.md` | cloud thread "Deliver X116 method pages" | PR (a) point-treatment pages; (c) bootstrap sentences wait on X6 part D |
 | 87 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | open; scope `rows/X117/scope.md` | unclaimed | plan the first part |
 | 88 | X118 Point-treatment example notebooks, one notebook per part | open; scope `rows/X118/scope.md` | unclaimed | plan the first part |
 | 89 | X119 Over-time example notebooks, one notebook per part | open; scope `rows/X119/scope.md` | unclaimed | plan the first part |
