@@ -13,3 +13,11 @@ One dated entry per step, newest last.
   pairing, a cap curve that never bound) remediated in full. PR waits on #817 (user-guide plots page
   the tutorial links).
 - 2026-11-26: (a) implemented; impl review fix then merge (0/0/7/6), fixed; PR cleverly-tmle #831.
+- 2026-11-26: part (f) `survey-nonresponse`: plan (`plan-f.md`), Opus review (implement after
+  fixes; the weight-concentration reading named the wrong denominator) remediated; implementation
+  review (ship after small fixes) remediated; both page probes rerun at 0.2.8. cleverly-tmle PR
+  #832 from `claude/project-thread-yqapvk`. Left out on purpose: SN-P1 (a sampled survey with design
+  weights or clusters) and SN-P2 (a declared missing treatment) are new data situations, candidates
+  for a new tutorial (X122); SN-P2 would also need a family-table row in `example-notebooks.md`.
+  Fixed in cleverly-tmle #835 (X124 closed): the overlap summary's note [2] ("930.0 effective rows of 3,051") divides the
+  most uneven column's Kish count by rows that include the other arm's structural zeros.
