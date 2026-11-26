@@ -145,3 +145,34 @@ at a wrong outcome model (the first row's estimands). Keep the table's columns.
   randomized`, `test_datasets_pilot.py`, the balance unit tests, doctest of `pilot.py`.
 - `python -m tests.prose` on the touched pages, ledger update; reader review for the rewritten
   lessons; `python -m tests.docs_impact --worktree --body-file <body>`; `nox -s docs` (CI gate).
+
+## Rev 2: plan review applied (review 2026-11-26, verdict "implement with changes")
+
+1. Lesson B and `interpret` state the bound's condition: it covers overrides that kept the offer
+   rate, among patients alike on the recorded characteristics, at the recorded chance (the bound
+   reads $\nu^2$ at the declared $g_0$, validation-methods.md:887-892). An override that changed
+   those rates makes the declared chances wrong, and with this page's wrong outcome model the
+   estimate is then biased outside the bound; lesson A is the check for that kind. No check rules
+   out an override that followed something unrecorded; the robustness value says how strong it
+   would have to be.
+2. Balance reading uses the right tail: `balance.py` now prints the draws whose largest
+   difference reaches 0.118 (5 of 200). Read as unusual but within chance, and explain that the
+   weights change which patients count, which moved `medication_burden` from -0.041 to -0.118.
+3. The balance code change covers every declared-mechanism string: `BALANCE_WEIGHT_TEXTS`
+   ("the probability the fit gave"), the `balance_descriptive` note ("fitted weights"), the source
+   text (declared branch before the cross-fitted branch), the plot that reuses them
+   (`plotting/_weights.py`), the summary fixtures, and the `covariate_balance` docstring;
+   `declared` documented under `Parameters`.
+4. Evidence row says outright that no registered study covers the default ATT/ATC at a wrong
+   outcome model; the committed probe (192/200) is the evidence. The known-score sentence: it
+   averages over every patient weighted by the chance of the offer, agreed within 0.001 here and
+   had the same spread over the 200 draws.
+5. ATT-vs-ATC "larger" rests on the truths and the simulated law, not on the intervals; RR reads
+   "1.39 times as likely if every patient got the offer as if none did".
+6. Keep the default ATT form (the manager's question is the effect among patients this pilot
+   offered; no efficiency gain on this law).
+7. `NARRATION_SOURCES` also for `draw-check-reading` (0.193, 0.795 from `association`).
+8. Word target: at most 1,995 main-path words; fallback: move "Try to break the result" to open
+   Go deeper (outline allows it).
+9. Cell order after `method-evidence`: `draw-check`, `sensitivity`, `att-atc`, then the existing
+   `comparison` (with `corrections`), `step-bound`. The `benchmark()` refusal links the owner page.
