@@ -123,3 +123,29 @@ fallback the outline allows is to move "What if a confounder is missing?" under 
   cells well under 5 minutes in total.
 - Reader review: the page is edited, not rewritten, so the reader review is not required; the
   gated measures still run.
+
+## Plan review (Opus, 2026-11-26): implement after fixes. Remediation adopted
+
+1. U6: the truths at visit 0 and 1 are nearly equal (0.1142, 0.1160), so the held-at-no fit moves
+   under Go deeper (direct-effect lesson), read as "true effects almost equal; separate fits give no
+   interval for the gap". The main-path sentence stays. Callback pins `intermediate == 0.0` and a
+   nonzero gap between the two estimates as the witness.
+2. Budget: main path keeps only rv (sensitivity row), P1, P2, P3, P6, the interval tip as a printed
+   line plus one clause, the overlap and contour figures (no words), and the `interpret` updates.
+3. U4 balance dropped: `covariate_balance` uses ATE-style offer weights and ignores response, so it
+   is not the gain's weighting. Named once with `plots.ipynb`. The truncation curve stays under Go
+   deeper and replaces the unmeasured "widens its interval".
+4. Print rv only (rva treats today's rate as fixed).
+5. The CDE E-value is read as "in each of four associations", in the lesson and in `interpret`.
+6. The CDE limit is descriptive because O2's law has no missing outcomes and a discrete W
+   (`ovb-limit-coverage.md:24`); cf_d for the CDE combines offer, response and visit weights.
+7. U7 runs at the default R = 20; the reading flips the sign to the gain and says the generated
+   outcomes are missing at random by construction.
+8. Refit derivation: direct-effect `evalue`/`robustness_value`/`omitted_confounding` in a non-refit
+   cell; `benchmark` and `simulated_confounding` in a separate refit cell; no Go deeper cell reads a
+   name a refit cell binds. Placebo bound uses `abs(psi)`.
+9. ATT/ATC kept under Go deeper, label sentence from the library-words table; products pinned as a
+   relation in this sample with a tolerance.
+10-13. P3 wording says the weighting method gives no interval here; interval-tip witness pinned;
+   contour API `sensitivity.contour(estimand="ey1")` plotted with `null=today`; PAR worked-examples
+   row names the PAR refutation and generated-outcome checks.
