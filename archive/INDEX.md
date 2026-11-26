@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | X114 | New user-guide pages: variable importance, run time and memory, plots | #814, #817, #833 | 495916a |
 | 2026-11-26 | X117 | Technical reference: evidence pages, navigation and a nuisance-learner page | #815, #824, #825 | b713798 |
 | 2026-11-26 | X112 | User guide: analyses over time and survival | #788, #789, #797, #800, #803, #804, #811, #813 | 9087efb |
 | 2026-11-26 | X113 | User guide: conditional effects and trials with external data | #792, #793, #806 | 4567fb4 |
