@@ -30,7 +30,7 @@ One part per notebook, one thread and one PR each, with X108 (e) applied.
   contrasts (the low-to-medium step is the most fragile); no model checks in "Check the fit"; logit
   link, effect-modifier and over-time projections have no tutorial (the over-time projection needs
   a generator that meets the supported row, EC-45).
-- **(f) `trial-with-external-data`** (`reviews/ex-trial-with-external-data.md`, 14, with a probe).
+- **(f) `trial-with-external-data`** (`reviews/ex-trial-with-external-data.md`, 14, with a probe). Also owns X113's TR-P1 (handed over 2026-11-26): run each trial option against the known truth in the notebook's Go deeper, since a guide fence stores no output.
   No protocol step, no `assess()` or diagnostics, no figures, no fit summary, no `force_arm` or
   flexible-learner comparison; the technical entry lacks "Validation issues special to this
   method"; a wrong mechanism claim (the records' offset does not move the pooled gap: 7.179 against
