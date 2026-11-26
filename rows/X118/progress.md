@@ -3,5 +3,36 @@
 One dated entry per step, newest last.
 
 - 2026-11-25: row opened.
+<<<<<<< HEAD
 - 2026-11-26: part (c) twins-causal-inference: plan `plan-c.md` written (branch `claude/project-thread-15jvvm`, both repos); Opus plan review running.
 - 2026-11-26: part (c): plan reviewed (`plan-c-review.md`, remediated in `plan-c.md`); implemented on cleverly-tmle branch `claude/project-thread-15jvvm`; implementation review `impl-c-review.md` (1 major, 6 minors) fixed; final re-execution running.
+=======
+- 2026-11-26: claimed (cloud thread "Review over-time example notebooks", row admin and part (a) `point-treatment-tmle`); parts (b) to (h) to their own threads.
+- 2026-11-26: (a) plan and Opus review (amend then implement; 0/4/7/3), rev 2 accepts all.
+- 2026-11-26: part (h) `plots`: plan rev 1 (`plan-h.md`), review 1 (implement after fixes: the
+  medication benchmark is empty and the weight-side framing omitted the outcome side), rev 2
+  remediates every finding. Branch `claude/project-thread-8w6rja` in both repos.
+- 2026-11-26: part (h) implemented on cleverly-tmle `claude/project-thread-8w6rja`; implementation
+  review 1 (`reviews/impl-h-review-1.md`, merge after fixes: RMST vs RMTL figure, method-evidence
+  pairing, a cap curve that never bound) remediated in full. PR waits on #817 (user-guide plots page
+  the tutorial links).
+- 2026-11-26: (a) implemented; impl review fix then merge (0/0/7/6), fixed; PR cleverly-tmle #831.
+- 2026-11-26: part (f) `survey-nonresponse`: plan (`plan-f.md`), Opus review (implement after
+  fixes; the weight-concentration reading named the wrong denominator) remediated; implementation
+  review (ship after small fixes) remediated; both page probes rerun at 0.2.8. cleverly-tmle PR
+  #832 from `claude/project-thread-yqapvk`. Left out on purpose: SN-P1 (a sampled survey with design
+  weights or clusters) and SN-P2 (a declared missing treatment) are new data situations, candidates
+  for a new tutorial (X122); SN-P2 would also need a family-table row in `example-notebooks.md`.
+  Fixed in cleverly-tmle #835 (X124 closed): the overlap summary's note [2] ("930.0 effective rows of 3,051") divides the
+  most uneven column's Kish count by rows that include the other arm's structural zeros.
+- 2026-11-26: part (d) `cross-fitting` started in thread "Review cross-fitting notebook", branch
+  `claude/project-thread-ueb5el` in both repos. Plan `plan-d.md`; Opus plan review `plan-d-review.md`
+  (verdict revise then implement, no blocker; remediation recorded in the plan). XF-S3 link texts
+  handed to parts (a), (b) and (e) in `scope.md`.
+- 2026-11-26: part (d) implemented on cleverly-tmle `claude/project-thread-ueb5el`; Opus
+  implementation review `impl-d-review.md` (fix first: 1 major, 4 minor, 2 nits, all fixed on the
+  branch). PR cleverly-tmle #828 opened.
+- 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
+  main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
+>>>>>>> origin/main
+- 2026-11-26: part (c): cleverly-tmle PR #847 opened (branch `claude/project-thread-15jvvm`); waiting on CI, then admin merge.
