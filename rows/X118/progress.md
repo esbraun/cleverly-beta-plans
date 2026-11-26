@@ -5,6 +5,10 @@ One dated entry per step, newest last.
 - 2026-11-25: row opened.
 - 2026-11-26: claimed (cloud thread "Review over-time example notebooks", row admin and part (a) `point-treatment-tmle`); parts (b) to (h) to their own threads.
 - 2026-11-26: (a) plan and Opus review (amend then implement; 0/4/7/3), rev 2 accepts all.
+- 2026-11-26: part (e) collaborative-tmle: plan rev 1 (`e-plan.md`), thread "Review collaborative TMLE notebook"; Opus plan review started.
+- 2026-11-26: (e) plan review `e-plan-review.md`: amend then implement (0 blockers, 4 majors); rev 2 remediation appended to `e-plan.md`; implementation started.
+- 2026-11-26: (e) implementation review `e-impl-review.md`: fix then merge (0 blockers, 1 major, 8 minors); all fixed. cleverly-tmle #826 opened (docs-only). Coordinator asked for a follow-up code PR in this part: derivative strategy silently ignores treatment_learner, DR-TMLE ParametricOutcome bare ValueError, refute simulated_outcome annotation.
+- 2026-11-26: follow-up code PR cleverly-tmle #830 opened (unused treatment_learner warning for derivative/lasso C-TMLE, ParametricOutcome refusal in DR-TMLE reduced slots, refute annotation). Opus code review findings M1, M2, N1, N2 fixed in it (e-code-review.md).
 - 2026-11-26: part (h) `plots`: plan rev 1 (`plan-h.md`), review 1 (implement after fixes: the
   medication benchmark is empty and the weight-side framing omitted the outcome side), rev 2
   remediates every finding. Branch `claude/project-thread-8w6rja` in both repos.
@@ -30,6 +34,7 @@ One dated entry per step, newest last.
   branch). PR cleverly-tmle #828 opened.
 - 2026-11-26: part (d) merged: cleverly-tmle #828 (merge commit `965659fb`). Prose ledger clean on
   main after the merge. Part (d) is done; the branch `claude/project-thread-ueb5el` can go.
+- 2026-11-26: cleverly-tmle #826 (notebook) and #830 (code follow-up) merged; part (e) done.
 - 2026-11-26: part (b) `randomized-pilot` started by cloud thread "Review randomized pilot notebook"
   on branch `claude/project-thread-i9dhgd` (both repos). Plan `plan-b.md` rev 1. Findings
   re-checked at cleverly-tmle `3f6dea23`: RP-2 and RP-3 already done by X108; the sweep rerun puts
