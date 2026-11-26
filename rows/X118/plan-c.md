@@ -169,3 +169,56 @@ Targeted only (no full suite in the cloud): `pytest tests/unit/test_documentatio
 twins`, `tests/unit/test_documentation_links.py -k twins`, the reader measures, prose, `nox -s
 docs`, docs impact. The reader review (writing-for-readers.md) runs on the changed and new
 readings, since the main path barely changes this is not a whole-page rewrite.
+
+## Remediation of the plan review (`plan-c-review.md`)
+
+Probe added after the plan (full 51,874 rows, the page's outcome library, three treatment
+libraries): current SL slope 1.073 ± 0.027, ATT -173.27 (SE 8.87); plus a less-regularized booster
+(max_leaf_nodes 63, no depth cap) slope 1.071, weight 0.16-0.25, ATT -172.76; discrete SL (picks
+the page's booster) slope 1.052 ± 0.026, ATT -171.44. Out-of-fold slopes of the single candidates
+(sklearn, 3 folds): logistic 0.99, page booster 1.03, depth-3 booster 1.06, free booster 1.01,
+penalized pairwise-interaction logistic 0.61 (overfits; dropped).
+
+- **C-P1** plasmode reading: it resamples the real covariates, redraws smoking from a logistic
+  model fitted once and clipped to the probability limits, and draws birth weight from the
+  declared `BoundedAdjustmentOutcome` (validation-methods.md plasmode section). No "fitted outcome
+  law".
+- **C-P2** dose reading: each row read on its own interval as the effect among mothers who smoked
+  that amount. No row-to-row gradient claim; one sentence says the rows are different groups of
+  mothers, so their differences mix amount and who smokes it. The cell prints the share-weighted
+  average of the four rows beside the binary ATT (the binary ATT is that average when every smoker
+  has a stated amount; here 456 do not, so the reading calls it a near match, not an identity).
+  The tie-back is to versions of the smoking arm (the protocol's "any amount"), not to the
+  no-smoking condition.
+- **C-P3** dose limits fixed before the run: `Targeting(q_bounds=NCHS_RANGE, g_bounds=(0.001,
+  0.999))`, printed truncation curve at 0.0005, 0.001, 0.005. Probe (GLM learners) moved each row
+  by under 0.02 SE across those limits, and the 21+ row has df 88. Declared rule: pool 21+ into
+  11-20 only if the 21+ row prints df below 30 or moves by more than 0.5 SE across the printed
+  limits. Otherwise four levels.
+- **C-P4** richer-treatment lesson, decided by the probe, not by the ATT: no candidate removes the
+  flag (best slope 1.05, interval excludes 1), so the main fit stays. The lesson refits with the
+  less-regularized booster added and prints its weight, slope and ATT. Reading: the flag is a
+  small, precisely measured under-dispersion that a richer library does not remove, and the
+  estimate agrees with the main one well within either interval (no SE-unit test language).
+- **C-P5** method-evidence table: drop the plug-in study; say `asymmetric-wald-intervals` has no
+  ATT row; the omitted-variable-bound standard-error study is in-sample, linear law, n = 1,000;
+  gap sentence for the generated-outcome tests (no study page) and the dose fit.
+- **C-P6** full report: print only the assessment rows that ran (from `assessment.to_frame()`),
+  not the not-run table; the page's one full summary stays `att-fit`.
+- **C-P7** marginal bounds: "by gamma 1.5" with the coarse grid, or a finer grid (1, 1.1, 1.2,
+  1.3, 1.5) if cheap; say the gamma 1 row is the bound's own doubly robust estimate; one sentence
+  on why it tips earlier (no limit on the confounder's link to birth weight).
+- **C-P8** E-value wording: the square root is the common-outcome approximation and can err either
+  way; no "any fixed cutoff" in the risk-ratio clause.
+- **C-P9** every figure cell prints the values it plots (truncation figure goes in a cell that
+  prints the curve).
+- **C-P10** callback: update the pinned generated-outcome line, the figure count, the "refus" scan
+  stays green (no refusal printed), `NARRATION_SOURCES` for main-path numbers the new readings
+  quote; `planned_refits` stays inside `refute`; dummy fallback removed.
+- **C-P11** keep "is not a program tutorial"; delete only the X88 sentences; full-report sentence
+  is at lines 327-330.
+- **C-P12** cell time: the TWINS notebook is static-only and already exceeds the 60 s rule
+  (att-fit 47 s plus refits); the PR body states the new fits' times. Interaction design dropped.
+
+Verdict after remediation: implement (minors and majors fixed in this plan; blocker C-P1 is a
+wording fix).
