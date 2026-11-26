@@ -667,3 +667,140 @@ run would thus be resolved after the verdict is seen.
   `cont_cf` row confirms a departure.
 
 These tests are correct for what they test. Their gap is (c).
+
+## D1 re-check (commits `9b7cc2da` and `2c1f5b37`)
+
+### Verdict: READY FOR DECLARED RUN (pending the extension), once one declaration paragraph (R1) lands in the same push as the extension
+
+D1 is resolved. The route is narrow and the code enforces it. The per-row reading and the
+55-row remainder check are correct, and the failure modes are honestly declared. SH1 to SH3 and
+the precedent sentence are fixed. One gap remains, and it is text only: the declaration says a
+routed row "gets an owner row" and "the record registers", but it does not name how the
+repository's red-cell ledger will accept a red verdict from a `gated` study (R1). The shards wait
+on the extension in any case, because the run key holds HEAD, so R1 costs no time if it goes into
+that push. I ran 310 tests (design, shards, provenance, `test_red_cell_ledger.py`,
+`test_canonical_regenerate.py`) and all pass. `pilot_refusals()` still returns only the cont_cf
+800-draw extension request.
+
+### 1. The route cannot carry a broader red, and no other study is affected
+
+- `readings.routed` (readings.py) routes a row only when all of these hold: the row is in
+  `study.EXPOSED_ROWS`, `bias_equivalent` is false, `coverage_valid` and `se_calibrated` are
+  true, and, for `mechanism_correct`, the failure bound holds. `routed_performance` applies it
+  row by row to the driver's failures. `gates()` removes only the `mechanism_correct` estimands
+  that `exposed-rows.csv` marks `routed`. The plug-in, calibration and shrunk-SE gates are
+  unchanged.
+- `drop_routed` (`tests/canonical/regenerate.py:2267`) adds a second check that does not trust
+  the study. Every returned row must be one of the failures and red on the bias clause alone, or
+  the run stops with a `RuntimeError`. It can only remove rows. The test
+  `test_the_driver_drops_only_a_routed_bias_red` has a witness for this: a hook that returns all
+  failures stops the run.
+  - Which rows may be routed is checked on the study side only. The shared hook would accept a
+    bias-only red outside `EXPOSED_ROWS` if a study returned one. That is acceptable, because
+    `readings.routed` checks list membership and its test covers a non-exposed row (`other`).
+- `independent_performance_tests` seeds each cell by `(scenario, estimand)`, so `exposed()`
+  recomputes the same verdict the driver reached. The test asserts this. `record.reference` is
+  None, so no comparator row can share a key with an exposed row.
+- No other study is affected. The hook runs only under `hasattr(study, "routed_performance")`,
+  and no other study module defines it (grep).
+- The failure-accounting gate is untouched, so a lost fit in an exposed cell is still read
+  strictly, as declared.
+
+### 2. The per-row reading and the remainder check are correct
+
+I recomputed them from the committed second pilot:
+
+| row | own bias (SD) | own pass |
+| --- | ---: | ---: |
+| mechanism RD always − never, c1@30 (2,400 fits) | +0.134 | 0.744 |
+| rule c1 d10 | +0.132 | 0.899 |
+| rule c1 d20 | +0.132 | 0.899 |
+| rule c1 d30 | +0.124 | 0.955 |
+| mechanism never c1@30 | −0.112 | 0.959 |
+| next row: day_cf never c2@10 | +0.108 | 0.996 |
+
+- The rows split cleanly: no row lies between 0.959 and 0.996. Any threshold in that range names
+  the same five rows, so the choice of 0.96 does not decide which rows are exposed. The never row
+  sits only 0.0013 below the threshold. The cont_cf extension cannot move it, because it touches
+  neither the `mechanism_correct` readings nor that group's pooled coverage and SE ratio.
+- `pilot.exposed_rows` equals `study.EXPOSED_ROWS`. The remainder is 0.98816, and a manual
+  product gives the same figure. The declared 0.988 is right.
+- The remainder leaves the exposed rows out entirely, yet they can still fail the record on
+  coverage or the SE ratio. That chance is small: their pooled coverage and SE-ratio passes
+  multiply to 0.9992. The probability that the record registers is therefore 0.9874, not 0.988.
+  The page could say this, but it is not required.
+- These are plug-in figures from 400-draw point readings. Each row's bias carries a pilot SE
+  near 0.05 SD, so the 0.988 is optimistic for rows such as rule − never c1@30 (+0.107 SD). The
+  page states the 0.544 all-row figure and the 0.997 pooled figure beside it, which is the honest
+  framing.
+
+### 3. The failure modes are honestly declared, with one sharpening (R2)
+
+- The rule rows' mode says what the evidence supports. The bias is present in the initial
+  estimate and targeting does not remove it. The diagnosis excluded the visit cap, the residual
+  score and the treatment misfit. CT-day's tie and day-grid approximations are named as
+  "suspected, not shown".
+- The never row's mode is accurate: −0.112 SD against the full risk and −0.076 against the
+  capped truth, so about 0.04 SD is the cap's gap. The rest is about 1.5 pilot SEs from zero.
+- The RD row's figures are accurate (+0.134 against the full difference, +0.094 against the
+  capped one), and so is "within about 2 pilot SEs" (0.094 / 0.05 = 1.9). Calling the remainder
+  "no identified cause" undersells what the pilot shows, though. The arms read always c1@30
+  +0.068 SD and never c1@30 −0.112 (−0.076 capped). Their difference is
+  (0.068 + 0.076) / √2 ≈ 0.10 SD, which matches the +0.094. The RD's leftover bias is the sum of
+  the two arms' own small residuals, not a separate unexplained effect.
+- **R2 (minor, text).** Say that the RD's capped +0.09 SD is the always arm's +0.07 plus the never
+  arm's −0.08 (capped) residual, each within about 1.5 pilot SEs. Say also that the never route
+  and the RD route are therefore correlated: one cause can turn both red. This sharpens the
+  declaration and changes no figure.
+
+### 4. SH1 to SH3 and the precedent sentence are done
+
+- **SH1:** `shard.json` records the machine (`machine()`: CPU model from `/proc/cpuinfo`, BLAS
+  from threadpoolctl), the manifest carries it per shard, and the merge warns on a mismatch
+  rather than refusing. A test covers both the warning and the manifest field. Warning instead of
+  refusing is right, because the record stays valid.
+- **SH2:** `fit_replicates` and `checkpoint_file` now share `_ident`.
+- **SH3:** `test_the_merge_refuses_smoke_shards_for_a_declared_run` checks that both smoke shards
+  are refused for a declared merge and accepted for a smoke merge.
+- **Precedent:** `regenerate.py`, the pilot module and `pilot-diagnosis.md` now say no earlier
+  study pooled across rows, and that the `continuous-survival-bootstrap` pilot anchored SE ratios
+  row by row and read no bias. Line 234 of `pilot-diagnosis.md` cites that study for a different
+  point, a chance reading, and is fine.
+- **D1(c):** `test_opposite_biases_in_a_group_fail_the_per_row_reading` is the cancellation
+  test I asked for.
+
+### R1: name the ledger mechanism the route ends in (required text, before shards start)
+
+The route's end state ("the record registers … the row goes to an owner row in the roadmap's
+Red-cell owners table") does not match what the repository accepts after a run:
+
+- **A routed `day_cf` rule row** stays red in `performance.csv`. `red_cells.red_rows` reads it,
+  and `test_red_cell_ledger.py` refuses a red truth row in a `gated` study unless the row is in
+  `ACCEPTED_BY_EXCEPTION` (`red_cells.py:178`). An OWNERS entry alone fails "publish a red verdict
+  but are not `reporting`".
+  - The mechanism exists for exactly this case. An exception that also has an owner keeps the
+    row in the ledger under that owner and lifts only the `reporting` requirement. It needs a
+    written owner decision (Eric's 2026-11-25 choice), an `EXCEPTION_DECISIONS` entry, and the
+    `replicates_sha256` filled in after the run.
+- **A routed `mechanism_correct` row** lives only in the study's `scientific_failures` hook. The
+  ledger does not read that hook (`EXCLUDED_HOOKS`). An OWNERS entry for it would fail "has an
+  owner but is not red". Its owner row has to be a roadmap entry outside the ledger's map, with
+  `exposed-rows.csv` as the record.
+- **At registration** the slug must also join `EXCLUDED_HOOKS`, and the evidence page's ledger
+  section must name it. Then `test_a_gated_study_hook_reports_nothing` holds, because `gates()`
+  removes the routed estimands.
+
+Fix: add one paragraph to the red-cell readings in `regenerate.py`, and its counterpart on the
+evidence page. A routed rule row registers through an `ACCEPTED_BY_EXCEPTION` entry with an
+owner, granted by the 2026-11-25 decision, whose hash is filled after the run. A routed
+`mechanism_correct` row gets a roadmap owner entry that cites `exposed-rows.csv`. This only names
+the existing mechanism the declared end state needs, so no code changes. Without it, a routed
+outcome would meet a fast-suite refusal the declaration did not foresee, and the route would be
+settled after the verdict was seen.
+
+### After the extension lands
+
+Re-read `pilot.exposed_rows` and `remainder_family_pass`. No cont_cf row's own pass is within
+0.03 of 0.96, so the exposed list should not change. The cont_cf pooled coverage and SE ratio
+will move, and the remainder should stay well above 0.95. Push the extension and R1 together,
+then start the shards from that HEAD.
