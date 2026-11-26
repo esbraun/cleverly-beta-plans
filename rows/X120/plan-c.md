@@ -134,3 +134,31 @@ findings; `pytest tests/unit/test_documentation_runtime.py -k separable-effects`
 `render_for_reader_review.py` (main path <= 2,000); reader review (the page is not a whole
 rewrite, but three lessons are new: run the reader review on the changed cells);
 `python -m tests.docs_impact --worktree --body-file <body>`; `nox -s docs`.
+
+## Plan review and remediation (2026-11-26)
+
+Opus plan review: "revise", 14 findings, none blocking. Remediation, folded into the steps above:
+
+1. Range prints at three places, 0.685 to 1.315.
+2. The potassium part stays `contrast_fit.contrast(whole - fluid)` (one fit for the table); its
+   readmission interval prints -5.8 to -4.1, and `effects-reading` quotes that.
+3. The SE-S4 and SE-P4 edits the reviewer saw on the tree are this branch's own uncommitted edits
+   (made during the review); kept.
+4. The cross-fit lesson borrows the study page's figure (`method-evidence/separable-effects.md`:
+   66 of 9,200 two-fold fits, 0.7%, stopped short and warn), not the technical entry's 0.65%. The
+   mismatch goes to X124 through the coordinator.
+5. Cross-fit lesson says "within 0.001" and prints four places.
+6. The leave-one-out gap sentence is replaced: the refits read `supported`, but no study checks
+   reading a move as the size of a missing confounder (a benchmark, not a bound).
+7. `assessment-reading` says a logistic model checked on its own rows matches on average by
+   construction, so the table catches only gross errors; the cross-fit lesson prints the
+   out-of-fold slopes of the same models.
+8. The month-by-month lesson prints typed `RegimeContrast(..., horizons=(30, 60, 90))`
+   differences for the timing reading, states that the death risks sit below the truth on days 60
+   and 90 in this sample, and asserts coverage only as a relation of this draw.
+9. Label readings link `method-evidence/separable-effects.md`.
+10. `RegimeContrast` import and the fluid-part name bind in `effects`; nothing outside `refute`
+    reads its names.
+11. Measure words after each cell; dropdown fallback if needed.
+12. EC-32 recorded in progress.md as a false premise, already covered by `longitudinal-survival`.
+14. Capture the placebo warnings once at execution, or soften the comment.
