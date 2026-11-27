@@ -1,7 +1,7 @@
 import json, sys, numpy as np
 from pathlib import Path
 d = Path(__file__).parent
-for arm in ("stage1b", "stage2"):
+for arm in ("stage1b", "stage2", "stage3"):
     rows = [json.loads(l) for l in open(d / f"{arm}.jsonl")]
     rows.sort(key=lambda r: r["replicate"])
     est = np.array([r["estimate"] for r in rows]); se = np.array([r["se"] for r in rows])
