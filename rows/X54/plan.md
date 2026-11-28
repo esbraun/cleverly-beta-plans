@@ -1,8 +1,9 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2.5, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2 to 2.4 answer
+Rev 2.6, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2 to 2.4 answer
 `plan-review.md` to `plan-review-5.md` (section 10); review 5 found no blocker or major. Rev 2.5
-records the implementation's departures that `impl-review.md` m4 found unrecorded. The earlier X54 row (parts (a) to (i))
+records the implementation's departures that `impl-review.md` m4 found unrecorded; rev 2.6 records
+the S-k changes from `design-review.md` and `design-review-2.md`. The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -132,7 +133,9 @@ influence-curve references) covers the theory; this row adds measurements only. 
   that their estimated cells used the exact-propensity bounds (7). S-k refits those families'
   estimated configurations at `"auto"` on the ATE laws, and its ATE rows there are declared the
   transfer check (5.2, 5.4): a red at or above a shipped floor is a defect suspect for that floor
-  (review m8).
+  unless it agrees with the committed cell of the same fit, law and count on every condition that
+  failed (rev 2.6, design reviews B1 and B2), in which case it reads chance at the registered
+  margin (review m8).
 - X54 (h)'s residual (adaptive learners outside the measured ground) and F31.
 - ATT, ATC, ratios, other `LTMLE` contrasts and designs (roadmap (k) names them as left
   unmeasured; a later study names its cells there).
@@ -473,9 +476,12 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   expected outcome is an arm-mean floor above the default for at least the in-sample families.
 - **Primary** (declared rule, review 2 major 2): in-sample TMLE known on `equal10_arms`, the
   first of `ey1` at J10, `ey1` at J20, `ey1` at J39 whose pilot-predicted G1 pass probability at
-  1,000 replicates reaches 0.90; if none does, the ATE of the same fit at J10 (the contrast whose
-  floor of 6 S-a registered). `failure_bound=0.01`. The design test applies the rule and pins the
-  chosen cell. A primary red at or above its estimand's floor is a defect suspect.
+  3,000 replicates (rev 2.6, design review S2) reaches 0.90; if none does, the ATE of the same fit
+  at J10 (the contrast whose floor of 6 S-a registered). `failure_bound=0.01`. The design test
+  applies the rule and pins the chosen cell (`ey1` at J20 after the pilot). A primary red below
+  its estimand's floor is consistent with that floor and held by `X54-estimand-floor` as the
+  primary below the arm-mean floor; a primary red at or above it is a defect suspect (design
+  review 2 S5).
 - **Budget**: S-a measured DR-TMLE at about 20 CPU-h for 11 counts (4 to 39) by 2 laws at
   R = 4,000, with the counts 15 to 39 about half of it; 7 counts (8 to 10, 15, 20, 30, 39) by 4
   laws at R up to 6,000 is about 55; the other point families about 12 (stacked includes d5,
@@ -510,7 +516,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 | S-k, S-k2 | $F_m$ below the default for family $f$ | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` | floor tables gain the arm-mean column; longitudinal-tmle.md "Clusters"; the evidence pages; roadmap (k) row deleted |
 | S-k, S-k2 | $F_m$ equals the default | no entry | the pages record the failing counts and causes; F28's table gains the row |
 | S-k, S-k2 | a red at or above the default, no defect found | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` above the default (5.2), or `= FEW_CLUSTER_THRESHOLD` (40) when 39 is red | the pages and F28 state the measured failure at the default |
-| S-k | an ATE transfer-check row red at or above its shipped floor | defect suspect for that shipped floor; diagnose first; with no defect found the family's `CLUSTER_INTERVAL_FLOORS` entry returns to the default (no mechanism-keyed floor exists for those families, review 2 m3) | the family's evidence page and F28 |
+| S-k | an ATE transfer-check row red at or above its shipped floor that disagrees with the committed cell (S-a's, or S-j's for the stacked family, which registers first) on a failing condition | defect suspect for that shipped floor; diagnose first; with no defect found the family's `CLUSTER_INTERVAL_FLOORS` entry returns to the default (no mechanism-keyed floor exists for those families, review 2 m3) | the family's evidence page and F28 |
 | any | a defect found | fix it, redeclare the affected cells, rerun them only | per the fix |
 
 ### 5.5 Red readings and owners
@@ -706,3 +712,13 @@ merges.
 | sizing uses the M5 plug-in rule (4,000 in steps of 400 to 6,000, target 0.95) the committed floor studies use, not the arm-pooled predictive rule of 5.2, which is reported beside it | an optimistic size only adds chance reds, which raise $F_m$: the conservative direction (impl review) |
 | S-k2 keeps S-b's laws though the 5.3 probe read regimen-mean ratios 0.64 to 0.81 (above 0.70) | the longitudinal law has no untreated-path latent coefficient to raise; both means read as much dependence as the contrast S-b certified with the same control; clause 1 stays gated on both laws, so a weak control raises the floor (`diag/k2probe/`) |
 | 5.1's floor sentence counted the fixed-bounds arm in $F$ | corrected above: it gates its own positive and is reported, as 5.4 row 2 and the code read |
+
+### Rev 2.6: S-k design reviews (`design-review.md`, `design-review-2.md`)
+
+| finding | change |
+| --- | --- |
+| B1, B2: a transfer red at a shipped floor was a defect suspect on noise (S-a's J8 fold-evaluated control passes with probability 0.65) | a transfer red agreeing with the committed cell on every failing condition (coverage, bias, paired ratio, SE ratio; the two-sample 99% interval holding 0) reads chance; a disagreeing red is a defect suspect (1.4, 5.4). Power against a 0.02 coverage drop: held as chance at most 0.038 |
+| S1: R sized only from the expected floor | every family sized from the anchor: R 6,000 each, 44.6 CPU-h projected |
+| S2: J39 primary weakly informative | 3,000 primary replications; the rule picks `ey1` J20 (5.2) |
+| S3: stacked transfer threshold read at call time | S-k registers after S-j, and the stacked transfer cells compare with S-j's (5.4) |
+| S5: primary red below the floor had no reading | held by `X54-estimand-floor` as the primary below the arm-mean floor (5.2) |
