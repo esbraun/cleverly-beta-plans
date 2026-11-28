@@ -128,16 +128,17 @@ Budget: about 5.4 cloud vCPU-hours, about 70 minutes of wall time on 4 vCPUs (re
 
 ## Brief 2: the declared run
 
-Starts only after the row thread names the declaration commit (`<COMMIT>`), which holds the R
-computed from the committed pilot and its extension and passed design re-review.
+Runs on branch `claude/x125-max-t` at the declaration commit
+`013b36b860e580819da540be3411c1b2eae1c8b9` (`<COMMIT>` below), which holds R = 12,000 computed
+from the committed pilot and its extension, and passed the declaration re-review.
 
-Budget (rev 3): about 31 cloud vCPU-hours at the forecast R = 6,800 with R_primary = 1,600 (≈ 39
-with overhead), about 10 hours of wall time on 4 vCPUs. CPU ceiling: 50 vCPU-hours. If the
-projected total passes it, stop and report. The row thread restates the budget at the declared
-R in its handoff.
+Budget (rev 3.1, declared R = 12,000, R_primary = 1,600): about 48 cloud vCPU-hours (≈ 60 with
+overhead), about 15 hours of wall time on 4 vCPUs. CPU ceiling: 75 vCPU-hours. If the projected
+total passes it, stop and report.
 
 Before the run, at `<COMMIT>`: run the smoke of brief 1, step 1 (it projects file sizes at the
-declared R). If any file is projected over 90 MB, stop and report.
+declared R). If any file is projected over 90 MB, stop and report. Also read its "s per fit"
+line: if that number × 143,200 / 3,600 exceeds 75 (about 1.88 s per fit), stop and report.
 
 ```
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
@@ -159,8 +160,8 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
   (`git status -s --untracked-files=all tests/canonical/variable_importance/`): commit exactly
   that list. Expected today: `replicates.parquet`,
   `summary.csv`, `performance-tests.csv`, `equivalence.csv`, `property-replicates.parquet`,
-  `properties.csv`, `variable-importance-replicates-in-sample.csv`,
-  `variable-importance-replicates-cross-fitted.csv`, `manifest.json`, `run.log`, plus any of `failures.csv`,
+  `properties.csv`, the twelve `variable-importance-replicates-<configuration>-<law>.csv`
+  files, `manifest.json`, `run.log`, plus any of `failures.csv`,
   `failure-accounting.csv`, `property-failures.csv`, `property-failure-accounting.csv` and
   `property-failure-witnesses.parquet` that the run wrote. Commit every file the run wrote and no
   other. Message: "variable-importance declared run (X125)". Before committing, check each file is under 90 MB. Push to `claude/x125-max-t`. Do not open a PR.
@@ -169,3 +170,8 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
   reads them.
 - On a failure that stops the run (traceback, identity gate, shape gate), stop and report the error
   and the log path. Edit nothing.
+- **Red gates are a result.** If the log shows the files copied into
+  `tests/canonical/variable_importance/` and then "gates failed" with a nonzero exit, that is a
+  finished run with red cells, not a crash. Commit and push the untracked file list exactly as on
+  success, then report the failed gates verbatim with the `passed` and `property_passed` columns.
+  Do not rerun.
