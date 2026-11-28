@@ -433,8 +433,8 @@ Return at most 25 lines: the verdict, the counts, and each blocker in one line.
 
 ## 8. Local study queue request
 
-When: The design review is remediated, the declaration is pushed, and the local machine is the
-faster place to run (otherwise brief a runner thread: guide/studies.md, "Runner briefs").
+When: The design review is remediated, the declaration is pushed, and guide/studies.md ("Where a
+study runs") places the run locally (otherwise brief cloud runner threads: "Runner briefs").
 
 ```text
 Before you add the row, confirm each of these:
