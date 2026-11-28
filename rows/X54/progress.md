@@ -110,3 +110,55 @@ One dated entry per step, newest last.
   modules raise `KeyError` on a declared cell missing from the summary, so `arm_mean_floor`
   never sees a silently dropped arm; m4 recorded as plan rev 2.5; n1 S-k2 docstring names the
   0.808 probe cell. Pilots restarted 15:17Z after a container restart lost the first run.
+- 2026-11-28: stage B pilot declaration, commit 43bd0051f. The three pilot readings went into
+  the declarations, and the pilot tables were committed as in the `few_cluster_floor_tmle/`
+  precedent, raw rows and log included. S-k's `pilot-raw-rows.csv.gz` is 80 MB, over GitHub's
+  50 MB recommendation (warning only). Design tests now read the committed tables, with no
+  pre-pilot branch. Each predicted red is checked against the reading its position gives. The
+  sizing code recomputes every committed `pilot-sizing.csv` exactly, after 38db3cf27 too.
+  - S-j: R 4,000 (plug-in 0.965, predictive 0.265, expected floor 10).
+    - 16 predicted reds, all below 10: 14 finite-sample, 1 availability, 1 control power.
+    - No (C) shortfall (discordance 0.7% over 30 cells).
+    - 11.0 CPU-h projected, against 25 declared.
+  - S-k: R = in-sample 6,000, stacked 5,600, fold-evaluated 6,000, DR-TMLE 4,800,
+    in-sample LTMLE 4,400.
+    - Expected and predicted floors are 30 in every family.
+    - Shortfalls: in-sample (plug-in 0.004) and fold-evaluated (0.857).
+    - Primary: ey1 at J39 (pilot coverage 0.915 at J10, 0.925 at J20, 0.9375 at J39), so
+      SCENARIO is `arm_means_equal10_arms_j39`.
+    - Hard cell: G1 0.80 and G2 1.0 at R 4,400. The pilot cell (0.915 over 400 draws) cannot
+      pass G1, so the implied in-sample LTMLE contrast floor is 15. This is moot while
+      F_m = 30.
+    - 36.8 CPU-h projected, against 80 declared.
+  - Why 30 in S-k: every family has arm-mean positives under 0.925 at J20, and every count from
+    J30 qualifies.
+    - The J20 lows: in-sample known ey1 equal10 0.905; stacked known ey1 equal10 0.9075;
+      fold-evaluated known ey0 equal10_arms 0.91; DR-TMLE ey1 equal10 0.9125; LTMLE always
+      equal10 0.91.
+    - They sit on the same pilot draws, since every fit reads one draw per (law, J, rep). The
+      J20 dip is partly one shared sampling event, so the families are not independent there.
+    - Below 20, many cells sit at 0.88 to 0.91 (J7 unequal_arms 0.875 to 0.885; stacked J4 d5
+      0.82).
+  - Why S-k in-sample plug-in is 0.004: transfer-check positives, not arm means. All three
+    are G1/G2 on the estimated ATE at `"auto"`, at or above the shipped contrast floor 6:
+    - equal10 J7, coverage 0.9025, G1 pass 0.025;
+    - unequal_informative J7, standardized bias 0.20, G2 pass 0.34;
+    - unequal_informative J8, coverage 0.91, G1 0.51.
+    These are the predicted `defect suspect` reds.
+  - Why fold-evaluated is 0.857: its transfer-check control at equal10 J9 fails clause 1 (paired
+    ratio 0.788, upper end 0.82 against the 0.80 ceiling).
+    - If these reds hold in the run, plan 5.4's transfer row returns those `CLUSTER_INTERVAL_FLOORS`
+      entries to 10 unless a defect is found.
+    - S-a measured these contrasts at the exact bounds, so `"auto"` is the change under test.
+    - No gate changed.
+  - S-k2: no count qualifies for the expected floor because the top count fails it
+    (ey_regimen[never] on unequal40 at J30 reads 0.915), so the expected floor is 40.
+    - The top count is sized: R 6,000, plug-in 0.920, short of the target.
+    - The predicted floor is 14 from pass probabilities: the reds up to J13 are 9 finite-sample
+      positives and 1 control power (clause 1 at unequal40 J4/J5).
+    - Primary G1 pass 0.952.
+    - 2.8 CPU-h projected, against 10 declared.
+  - Validation: ruff clean over the tree.
+    - 3 design tests + test_few_cluster_floor_design: 122 passed.
+    - Line-endings, runner-parity, harness-failures, provenance and the method-evidence
+      differential/declared-rule classes: 2225 passed.
