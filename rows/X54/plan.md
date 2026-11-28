@@ -1,7 +1,7 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2.2, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2, 2.1 and 2.2 answer
-`plan-review.md`, `plan-review-2.md` and `plan-review-3.md` (section 10). The earlier X54 row (parts (a) to (i))
+Rev 2.3, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2, 2.1, 2.2 and 2.3 answer
+`plan-review.md`, `plan-review-2.md`, `plan-review-3.md` and `plan-review-4.md` (section 10). The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -237,21 +237,33 @@ influence-curve references) covers the theory; this row adds measurements only. 
   or above the anchor with no committed counterpart reads `support withdrawn: {counts}` rather
   than `redeclaration: {counts}`, tested on a constructed summary with the mutation that leaves
   the redeclaration branch on.
-- `tests/studies/few_cluster_floor.py`, new `arm_mean_floor(verdicts, *, anchor, contrast_floor,
-  ladder)` for S-k and S-k2 (review 3 major 1). `family_floor` (603-617) never raises a floor
+- `tests/studies/few_cluster_floor.py`, new `arm_mean_floor(cells, *, family, anchor,
+  contrast_floor, ladder, owner, clause_one_laws) -> Route` for S-k and S-k2 (review 3 major 1,
+  review 4 major 1). It takes the summary rows (the `cells` mapping `declared_route` takes), not
+  folded booleans, so it recomputes each control's clause split itself. `family_floor` (603-617) never raises a floor
   above its anchor; this function does. It returns the smallest ladder count $F$, at least the
   contrast floor, from which every count passes; when the highest red is at or above the anchor,
   $F$ is the smallest ladder count above that red from which every count passes, and a red at
   the top count (39) returns `FEW_CLUSTER_THRESHOLD` (40, `_inference_status.py:113`). Its route
-  reads `lowered: {F}`, `kept` or `raised: {F}`. A red with a defect diagnosed still goes to
-  diagnosis (5.4, last row). Tests on constructed summaries: a red at 10 only gives 15, reds at
+  reads `lowered: {F}`, `kept` or `raised: {F}`. It returns a full `Route` (family, floor, route,
+  owners) and never reads chance. Its owners loop holds every red below $F$ under `owner` (the
+  study's `RED_OWNER`, `X54-estimand-floor` for S-k and S-k2) with the four readings
+  (`red_reading` for a positive, `CONTROL_READING` for a control); it holds a control red whose
+  only failing condition is clause 1 on a law outside `clause_one_laws` at every count, reading
+  `control unpowered by law`; and it leaves every other red at or above $F$ as `None`, which
+  `red_owners` raises on. S-k and S-k2 do not call `declared_route`. The function is run on
+  registered rows only after the diagnosis of every red at or above the default is recorded
+  (5.4, last row); a recorded defect blocks registration of the affected cells rather than
+  feeding the function (review 4 m2). Tests on constructed summaries: a red at 10 only gives 15, reds at
   10 and 20 give 30, a red at 39 gives 40, reds only below 8 with every count from 8 passing give
   8 (or the contrast floor if higher); a mutation that restores the anchor cap turns the first
-  case into 10 and fails. The post-run test compares `ARM_MEAN_INTERVAL_FLOORS` with this
+  case into 10 and fails. Owners: with reds at 10 and 20 and $F = 30$, both rows are owned by
+  `X54-estimand-floor` and a red placed at 30 is `None`; a mutation that holds reds only below
+  the anchor leaves the 20 row unowned and fails. The post-run test compares `ARM_MEAN_INTERVAL_FLOORS` with this
   function's output on the committed rows, an entry being written whenever $F$ differs from the
   default.
-- The per-law clause split (review 3 m1) lives in `declared_route` and `arm_mean_floor`, not in
-  `count_passes`, which receives one boolean per cell (620-641). From the rows they recompute
+- The per-law clause split (review 3 m1) lives in `declared_route` (S-j and S-a) and
+  `arm_mean_floor` (S-k and S-k2), not in `count_passes`, which receives one boolean per cell (620-641). From the rows they recompute
   each control's verdict: clause 1 (the control row's `paired_se_ratio_ci_upper` below 0.80)
   only on `clause_one_laws`, clause 2 (the positive's shown-only SE-ratio upper end at most
   1.20) on every law, and the "fewer than two shown draws" condition (`CONTROL_READING`,
@@ -393,7 +405,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   reads the positive's calibration and is powered on every law, so it is gated on all four.
   Clause 1 (paired IID-to-cluster ratio upper end below 0.80) is gated on the arm-mean laws only;
   on the ATE laws it is reported with its computed power, read `control unpowered by law`. The
-  verdict composition is a keyword of `few_cluster_floor.count_passes` and `declared_route`,
+  verdict composition is a keyword,
   `clause_one_laws` (the laws whose clause 1 gates; default every law, so S-a and S-b are
   unchanged) on `declared_route` and `arm_mean_floor` (3.2), with a constructed-summary test and
   two mutations: one that drops clause 2 on an ATE law, one that gates clause 1 there.
@@ -428,9 +440,10 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   floor to the default.
 - **Anchor and above (review F2)**: no committed cell measures an arm mean at the point anchor
   10, or at the `LTMLE` anchor 20 except in-sample `LTMLE` on `unequal_informative`
-  (`clustered_few_cluster_tmle.py`'s primary). `declared_route` runs with `redeclaration=False`
-  and `counterparts={}`, so the chance reading is never available to an arm-mean cell, that J20
-  cell included (review 2 m1).
+  (`clustered_few_cluster_tmle.py`'s primary). S-k and S-k2 read their routes and owners from
+  `arm_mean_floor` (3.2), which never reads chance, so the chance reading is never available to
+  an arm-mean cell, that J20 cell included (review 2 m1). `declared_route`'s
+  `redeclaration=False` mode serves S-j only (review 4 major 1).
   A red at or above the default with no defect found is never read as chance: $F_m$ is set above
   the default to the smallest count above the red from which every count passes
   (`arm_mean_floor`, 3.2), and
@@ -652,3 +665,12 @@ merges.
 | N1 | `FEW_CLUSTER_THRESHOLD` named as the map value (5.2, 5.4) |
 | N2 | S-k re-projection rule at 1.25 times (5.2) |
 | N3 | reworded (5.2) |
+
+### Rev 2.3: `plan-review-4.md` (0 blockers, 1 major)
+
+| finding | fix |
+| --- | --- |
+| major 1: S-k's raised floor has no owners; two routes for one family | `arm_mean_floor` takes the rows and returns a `Route` with its own owners loop (reds below $F$ under `X54-estimand-floor`, clause-1-only ATE-law control reds at every count, others `None`), tested with an owners case and a below-anchor mutation; 5.2's "`declared_route` runs with `redeclaration=False` and `counterparts={}`" sentence for S-k is replaced, and that mode serves S-j only (3.2, 5.2) |
+| m1: `verdicts` argument and 5.2's `count_passes` sentence | `arm_mean_floor` takes `cells`; the `count_passes` mention is deleted (3.2, 5.2) |
+| m2: "defect diagnosed" branch has no input | the function runs only after every red at or above the default has a recorded diagnosis; a recorded defect blocks registration of those cells (3.2) |
+| N1 | this row names the owners loop and the replaced 5.2 sentence |
