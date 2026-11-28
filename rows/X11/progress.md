@@ -11,3 +11,4 @@ One dated entry per step, newest last.
 - 2026-11-14 11:2x: PR 3 (bound, simulated confounding) implemented, reviewed (impl-review-pr3.md), fixed; combined with PR 2 as #665.
 - 2026-11-14 15:08Z: #665 merged (main fe2f8a59). (f3) delivered; new part (f4) for the replay beside known regimes or with strata. Row 63 closed.
 - 2026-11-28 06:2x: (f4), (j4), (n2) claimed by cloud thread "Deliver X11 learned-rule extensions"; planning.
+- 2026-11-28 06:4x: plan-f4-j4.md rev 1 written (no study: exact witnesses only); plan review next. plan-n2.md in progress.
