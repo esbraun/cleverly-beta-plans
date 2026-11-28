@@ -52,7 +52,7 @@ Each finding is accepted. Where this section and the rev 1 text below differ, th
 
 
 Part (f) of X122 (EC-42 in `rows/X122/reviews/ex-coverage.md`, TR-20 in
-`rows/X121/reviews/ex-treatment-rules.md`). Base: cleverly-tmle main `f1b5596c`. One PR: a new
+`rows/X121/reviews/ex-treatment-rules.md` (archived; at plans commit `f3802104`)). Base: cleverly-tmle main `f1b5596c`. One PR: a new
 tutorial notebook, its callback, a new simulated-data module in `cleverly.datasets` with its tests,
 and the doc tables that list tutorials. No study: the page uses the law, size, folds and learners
 of the registered `learned-regimen-ltmle` study, so its method-evidence row reads "the law of this
