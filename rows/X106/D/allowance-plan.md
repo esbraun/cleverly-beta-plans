@@ -147,3 +147,15 @@ bootstrap, split or worker cell, so the docs call those readings in-sample.
   bound on the T 4 cell for the no-node-factor claim.
 - Docs: the Memory section of `longitudinal-tmle.md` and the refusal row in
   `scope-and-refusals.md`, quoted from `generate.py`.
+
+## Results (11-28)
+
+- Base 15, check 28 and pass 2 10 cells ran on cleverly-tmle 454e38a1 with no real failure (empty
+  partials from machine restarts in `out/failed/`). Unpinned threads read about 8 to 10% above the
+  pinned twins; they enter the fit as check cells.
+- Frozen (plans 28d50ad2, `analysis/frozen.json`, before any final cell was read): LTMLE
+  K 4,170,000, a 23.85; SDR K 7,160,000, a 23.20; LEARNER_FACTOR 3.75 (largest one-worker traced
+  reading 3.52, repeats 5). Fitted cells read 2.17 to 3.52 traced and 1.10 to 2.13 resident.
+- Final set (`analysis/final.py`): 2.16 to 3.14 traced and 1.27 to 1.92 resident; every cell
+  passes the pre-declared rule, so the constants ship (cleverly-tmle #887).
+- Implementation review (Opus medium): no blockers; wording fixes applied.
