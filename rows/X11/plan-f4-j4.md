@@ -1,4 +1,14 @@
-# X11 parts (f4) and (j4): plan (rev 5)
+# X11 parts (f4) and (j4): plan (rev 6)
+
+## Rev 6
+
+Rev 6 resolves both minors of `rows/X11/plan-review-f4-j4-r5.md`; both are adopted, and nothing
+else changes.
+
+| finding | decision | sections changed |
+| --- | --- | --- |
+| 1 (minor): every arm by default refuses an identified `ey1` or `ey0` fit (probe B: `ey1` at Z = 1 on the cut table gives 0.462274, bit-identical to `Static(1)`'s `ey_regime`) | adopted. `_intermediate_arms_read` keeps every arm by default and maps three more cases to fewer arms: arm 1.0 when every stem is `ey1`, arm 0.0 when every stem is `ey0`, their union when the stems are only `ey1` and `ey0` (the codes in their `reads=`, `targets/builtin.py:633-641`). W-r6-7 gains the `ey1` and `ey0` cases and a mutation control | 1.2 (R6), 2.4, 3.7, 4.9 (W-r6-7), 7 |
+| 2 (minor): no witness tells "every resolved target is a regime stem" from "regimes are declared" | adopted. W-r6-7 gains the learned rule beside `Static(1)`, no strata, which raises R6 at level 1 naming arm 0; relaxing on declared regimes fails it | 4.9 (W-r6-7) |
 
 ## Rev 5
 
@@ -216,7 +226,8 @@ question 3).
   no positive-weight row with $A = a$, $Z = z$ and, with `delta=`, an observed outcome. The arms
   read are those of section 2.4: per stratum every arm; in the sample every arm, except that a fit
   whose every resolved target is a known-regime value or contrast reads only the arms with
-  positive regime density on some row (rev 5). Condition:
+  positive regime density on some row (rev 5), and a fit whose every resolved target is `ey1`
+  and/or `ey0` reads only arm 1 and/or arm 0 (rev 6). Condition:
   "the fit at {intermediate} = {z:g} reads E(Y | A = {arm}, Z = {z:g}, W), and {where} contains
   no positive-weight observation{observed} with {treatment} = {arm} and {intermediate} = {z:g};
   the value at this level is not identified there". `{where}` is "the sample" or "baseline stratum
@@ -410,8 +421,11 @@ reports every arm, and the CDE projection (`cate_projection`) projects the contr
 $Z = z$, so all of them need every arm. Review r4's probe 12 shows the projection meets the defect:
 with no (1, 1) row, `cate_projection[W1]` at $Z = 1$ is 0.3938 (0.264, 0.523) against 0.2687
 intact. The default is relaxed only when every resolved target is a known-regime value or
-contrast (`ey_regime`, `ate_regime`), so a target this list does not name cannot slip through
-with no arm read. A known regime $K$ reads arm
+contrast (`ey_regime`, `ate_regime`), or every resolved target is `ey1` and/or `ey0`, which read
+arm 1 and arm 0 only (`targets/builtin.py:633-641`; review r5 probe B gives `ey1` at $Z = 1$ on
+the cut table 0.462274, bit-identical to `Static(1)`'s `ey_regime`). The condition is on the
+resolved targets, not on the declared regimes, so a target this list does not name cannot slip
+through with no arm read. A known regime $K$ reads arm
 $a$ only where $K(a \mid W) > 0$, so it needs the arms with positive density on some row.
 Known regimes read $W$ only, so `RegimeSet.evaluate` gives those arms from the data without a
 learner. The reviewer's probe shows the coarse rule would refuse an identified target: with
@@ -615,9 +629,12 @@ shipped level fit and changes no public signature. The private
   `ate_regime` does it give the union, over the known regimes with a density (not
   `self.interventions` raw; a `NaturalCourse` has none and is admitted only beside a learned rule,
   which takes the default), of the arms whose `RegimeSet.evaluate` density is positive on some
-  row of `data`. `RegimeSet.evaluate` (`interventions/base.py:1052-1097`) reads data only and is
-  the call the shipped `_regimes` makes on the same data (`tmle.py:6035`, `:6048`), so it adds no
-  refusal. It fits nothing.
+  row of `data`. When every resolved stem is `ey1` it gives `(1.0,)`, when every stem is `ey0`
+  `(0.0,)`, and when the stems are only `ey1` and `ey0` both, the codes their `reads=` declare
+  (`targets/builtin.py:633-641`). Every other mix, including a learned rule beside a regime,
+  takes the default. `RegimeSet.evaluate` (`interventions/base.py:1052-1097`) reads data only and
+  is the call the shipped `_regimes` makes on the same data (`tmle.py:6035`, `:6048`), so it adds
+  no refusal. It fits nothing.
 - `tmle.py`, placement (review r3 finding 1). Every path runs the configuration refusals first
   and R6 second, before any learner:
   - `_intermediate_preflight(data, levels)` (`:2808-2830`) calls
@@ -889,7 +906,10 @@ through the study fit, and through `refit`; `planned_fits` and `_planned_refit` 
   every $A = 0$ row, `learned_rule=None`, `interventions=[Static(1)]`, no strata: level 1 runs and
   gives 0.4409 at the reviewer's seed, equal at `abs=1e-12` to the 415fca9 value. The learned rule
   and the arm CDE on the same table raise R6 naming arm 0. With `strata=["W2"]` the `Static(1)`
-  fit raises R6, because a stratum keeps every arm.
+  fit raises R6, because a stratum keeps every arm. On the same table without strata (rev 6):
+  `estimands=("ey1",)` at level 1 runs and equals 0.462274 at `abs=1e-12`; `estimands=("ey0",)`
+  at level 1 raises R6 naming arm 0; and the learned rule beside `Static(1)` raises R6 at level
+  1 naming arm 0, before any learner, because its resolved targets are not all regime stems.
 - W-r6-8 (bootstrap, review r3 finding 5). A spy shows each bootstrap replicate calls the check
   before `_nuisances`, and a replicate whose resample empties a cell is dropped and counted in
   `n_failed` (a fixture with two rows in the (1, 1) cell and `n_bootstrap=50`; about $e^{-2}$, or
@@ -903,7 +923,9 @@ through the study fit, and through `refit`; `planned_fits` and `_planned_refit` 
 - Mutation controls: removing the call from `_intermediate_preflight` lets W-r6-1's `TMLE.fit`
   reach the learners (the spy fails) and report 0.5248 for the stratum; dropping the $\Delta$ mask
   fails W-r6-6; requiring every arm in the sample fails W-r6-7; the rev 4 "otherwise" rule fails
-  W-r6-9; fitting both levels in the study
+  W-r6-9; dropping the `ey1` case fails W-r6-7's `ey1` assertion; relaxing on declared
+  regimes instead of on the resolved stems fails W-r6-7's learned-rule-beside-`Static(1)` case;
+  fitting both levels in the study
   fails W-r6-1 at level 0.
 
 ### 4.7 Tests that change with the removed refusals
@@ -1057,7 +1079,7 @@ none. The placebo reading's rung stays descriptive.
   level" (`:2553-2600`) a sentence on R6: the fit at level $z$ needs a positive-weight row, with an
   observed outcome under `delta=`, in every (arm, Z = z) cell it reads (every arm in each
   baseline stratum; in the sample, every arm, except that a fit of known-regime values and
-  contrasts only reads the arms its regimes assign), and refuses before any learner otherwise, because the level's value is
+  contrasts only reads the arms its regimes assign, and a fit of `ey1` or `ey0` only its arm), and refuses before any learner otherwise, because the level's value is
   not identified there (section 2.4). It also says that a study estimand at one level fits that
   level only, and that `TMLE.fit` reports both levels and refuses when either is not identified.
 - `docs/technical-reference/scope-and-refusals.md`: the R6 refusal beside the stratum's
