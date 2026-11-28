@@ -211,7 +211,7 @@ def content_in_default(comparison: dict, tree: dict[str, str] | None) -> bool:
         if f["status"] == "removed":
             if f["filename"] in tree:
                 return False
-        elif tree.get(f["filename"]) != f["sha"]:
+        elif not f.get("sha") or tree.get(f["filename"]) != f["sha"]:
             return False
         if f["status"] == "renamed" and f.get("previous_filename") in tree:
             return False
@@ -268,7 +268,12 @@ def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[st
         elif (name, sha) in closed_tips:
             b.why = f"PR #{closed_tips[(name, sha)]} closed at this tip"
         else:
-            comparison = gh.call("GET", f"/compare/{urllib.parse.quote(default)}...{sha}")
+            try:
+                comparison = gh.call("GET", f"/compare/{urllib.parse.quote(default)}...{sha}")
+            except urllib.error.HTTPError as err:
+                if err.code != 404:
+                    raise
+                comparison = {"status": "unrelated"}  # no shared history with the default branch
             if comparison["status"] in ("behind", "identical"):
                 b.why = f"tip already in {default}"
             elif comparison.get("files") and content_in_default(comparison, tree()):

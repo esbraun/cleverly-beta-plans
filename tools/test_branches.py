@@ -122,6 +122,23 @@ class ClassifyTest(unittest.TestCase):
             ("src/a.py", "removed", "0" * 40))}})
         self.assertIn("within 14 days", self.judge(gh)["part/rm"].keep)
 
+    def test_file_cap_rename_and_null_sha_keep_the_branch(self) -> None:
+        many = [(f"results/{i}.csv", "added", "blob-r") for i in range(br.COMPARE_FILE_LIMIT)]
+        renamed = diverged(("results/r.csv", "renamed", "blob-r"))
+        renamed["files"][0]["previous_filename"] = "src/a.py"
+        gh = FakeGitHub({"capped": {"sha": "s1", "age": 5, "compare": diverged(*many)},
+                         "renamed": {"sha": "s2", "age": 5, "compare": renamed},
+                         "null-sha": {"sha": "s3", "age": 5, "compare": diverged(
+                             ("results/none.csv", "added", None))}})
+        got = self.judge(gh)
+        for name in ("capped", "renamed", "null-sha"):
+            self.assertIn("within 14 days", got[name].keep, name)
+
+    def test_removing_a_file_main_also_lacks_is_done(self) -> None:
+        gh = FakeGitHub({"part/rm-done": {"sha": "s1", "age": 5, "compare": diverged(
+            ("src/gone.py", "removed", "0" * 40))}})
+        self.assertIn("same in main", self.judge(gh)["part/rm-done"].why)
+
     def test_truncated_tree_disables_the_rule(self) -> None:
         gh = FakeGitHub({"runner/done": {"sha": "s1", "age": 5, "compare": diverged(
             ("results/r.csv", "modified", "blob-r"))}}, truncated=True)
