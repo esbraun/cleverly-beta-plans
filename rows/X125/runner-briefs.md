@@ -107,6 +107,25 @@ Budget: about 2.7 cloud vCPU-hours, about 45 minutes of wall time on 4 vCPUs. CP
 3. Report: the commit SHA, the printed R and pass probability (or the error line), the wall
    time, the reused-checkpoint count if any, and the last 40 log lines. Then stop.
 
+## Brief 1c: the second pilot extension (design rev 3.1, Eric's choice of 2026-11-28)
+
+Brief 1b ran (`287cbcf8c`): its 4,000 draws read the cross-fitted X5 SE ratio at 1.040 and no R
+up to 8,000 sized the family. Brief 1c carries the extension to 8,000 fresh draws.
+
+Runs on branch `claude/x125-max-t` at commit `85a65e77a` (fill the full SHA from
+`git rev-parse origin/claude/x125-max-t` and check it starts with `85a65e77a`).
+
+Budget: about 5.4 cloud vCPU-hours, about 70 minutes of wall time on 4 vCPUs (replicates 800 to
+4,799 are refitted identically, 4,800 to 8,799 are new). CPU ceiling: 10 vCPU-hours.
+
+1. The command of brief 1b, step 1, with `--raw ~/x125-runs/vi-extension-2` and the log
+   `~/x125-runs/vi-extension-2.log`. Never reuse `~/x125-runs/vi-extension`. Checkpoints,
+   resume and the expected `RuntimeError` read as in brief 1b.
+2. It overwrites `tests/studies/variable_importance_pilot_extension.csv`. Commit **only** that
+   file (message "variable-importance pilot extension to 8,000 (X125)"). Push to
+   `claude/x125-max-t`. Do not open a PR.
+3. Report as in brief 1b, step 3.
+
 ## Brief 2: the declared run
 
 Starts only after the row thread names the declaration commit (`<COMMIT>`), which holds the R
