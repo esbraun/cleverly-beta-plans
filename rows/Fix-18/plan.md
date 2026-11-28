@@ -155,6 +155,74 @@ Locate the term in `cleverly.longitudinal`, add a unit witness that fails withou
 CLAUDE.md nonzero-witness rule), fix it, and regenerate the longitudinal cells of
 `mtp-density-tails` and the affected `longitudinal-mtp` and `mtp-boundaries` cells.
 
+## Stage 4: the remedy study (Stage 3 took the remedy branch)
+
+Stage 3 (reading below, under "Readings so far") located the defect in the variance estimator:
+the influence curve is a plug-in of the default stack's ratio, which is shrunk where a scale
+policy's ratio rises steeply, so the curve sits about 19% below the EIF's variance at both
+n = 2,000 and 8,000 while the estimate itself is near efficient.
+
+**Candidates, screened 2026-11-28 on two Stage 3 draws** (`evidence/stage3/remedy_probe.py`,
+draws 0 and 16, whose default curve-to-EIF ratios are 0.947 and 0.813, the 90th percentile and
+the median of Stage 3):
+
+| candidate | curve / var(D0), draw 0 | draw 16 | CPU-s per fit | kept |
+| --- | --- | --- | --- | --- |
+| default stack (Stage 3) | 0.947 | 0.813 | 146 | baseline |
+| default stack plus a second-order logistic candidate | 1.109 | 1.036 | 147 | yes, the remedy under test |
+| second-order logistic alone | 1.131 | 1.147 | 0.7 | as a contrast arm only |
+| `variance="policy_weighted"` | refused | refused | | no: refused under cross-fitting (`n_folds > 1`), as registered |
+| `ratio="density"` | did not finish | | > 2,400 | no: one fit at n = 8,000 ran past 40 CPU-min |
+| the classifier's step columns | | | | already on: the default route hands them to every candidate |
+
+**Why a second-order logistic candidate is the principled remedy.** For a dose whose
+conditional law is a location-scale family close to normal, the stacked classification's true
+log odds under an affine policy are a polynomial of degree two in the dose with coefficients
+that move with the history: linear in the dose for a shift (which main-terms lasso already
+spans, and `up` reads wide, not narrow) and quadratic for a scale. The candidate is a
+`LogisticRegression` on `PolynomialFeatures(2)` of the whole stacked design (dose, step
+columns, history), standardized, with a light ridge penalty (`C = 100`). It is a library
+candidate, not a replacement: the Super Learner weights it by cross-validated log loss, so on a
+law where it fits worse the stack keeps its present members (van der Laan, Polley and Hubbard
+2007, the oracle inequality the `SuperLearner` docstring cites). It is not exact here: the
+truncation's normalizing constant and the caps make the true log odds non-polynomial, which is
+why the logistic alone overshoots on both draws and the stack is the arm under test.
+
+**Arms** (all LTMLE, plans `{natural, scale at 2}` plus `up` in arm 4c, the registered folds,
+bounds and walk; `stage12/run.py` gains arms 4a to 4d on the same seed root):
+
+| arm | outcome learners | classifier | n | draws | seeds | CPU-h |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4a | correct (`CorrectOutcome`, `RichPseudo`) | default stack + quad | 8,000 | 400 | Stage 3's (paired) | 16.5 |
+| 4b | correct | default stack + quad | 2,000 | 400 | Stage 2's (paired) | 4.6 |
+| 4c | registered (`QuasiBinomialGLM`, `LinearRegression`) | default stack + quad | 2,000 | 400 | fresh, arm code 6 | about 7 (three plans) |
+| 4d | correct | quad alone | 8,000 | 400 | Stage 3's (paired) | 0.1 |
+
+Arms 4a and 4b are the test. Arm 4c reads the user-facing configuration (learned, misspecified
+outcome regressions) and the `up` contrast, so the remedy is seen not to break a shift policy
+(today's `up` curve reads 1.17, wide). Arm 4d separates the candidate from the ensemble. About
+28 CPU-h, so 7 to 8 hours on a 4-core cloud runner. Each draw records, per contrast, the
+estimate, SE, curve variance, P_n D0, var(D0), and the Super Learner's weight on the new
+candidate at node 2 (mean over folds).
+
+**Declared readings (fixed before the run).** Precision from Stage 3: the median of
+curve / var(D0) has a bootstrap SE of about 0.004 to 0.009, the SE ratio about 0.03, coverage
+about 0.012 at R = 400.
+
+| reading on 4a and 4b | conclusion | next |
+| --- | --- | --- |
+| median curve / var(D0) in [0.93, 1.10] at both sizes, SE ratio's 95% bootstrap interval holds 1 at n = 8,000, coverage ≥ 0.930 at n = 8,000, and 4c's `up` SE ratio no lower than 0.95 | the second-order candidate removes the shortfall | Eric's call on the default change; if yes, a code PR adding the candidate to the classifier route's library (not to the global default library) with a unit witness on a scale policy, and the regenerated `mtp-density-tails` longitudinal cells and `longitudinal-mtp` default-route cells as its registered study |
+| the median moves up by at least 0.08 at n = 8,000 but some check above fails | the candidate helps but does not close the gap | write it up, size one more candidate (a degree-two candidate on the dose and its log, or HGB with smaller leaves), Opus review before any run |
+| the median moves by less than 0.08 | the ratio is not the binding error | Stage 2b's curve read at n = 20,000 with this configuration, to look for a curve term |
+
+The Super Learner weight is read, not gated; a weight near zero with a moved curve would point to
+a bug in the arm, and the runner stops on the first draw for the row thread to check.
+
+**Rules.** No registered study, margin or default changes in Stage 4. The arms run on a
+Sonnet-medium cloud runner from `runner-brief-stage4.md` after an Opus-medium design review, with
+per-draw JSONL checkpoints and foreground polling. The docs PR (deliverable 1) goes now with the
+Stage 3 reading and does not wait for Stage 4.
+
 ## Deliverables
 
 - **On every branch (PR 1, docs only, now):** correct the `mtp-density-tails` method-evidence page.
@@ -202,3 +270,30 @@ CLAUDE.md nonzero-witness rule), fix it, and regenerate the longitudinal cells o
   share. Joint table row 2: the default stack's ratio leaves a remainder even with correct outcome
   regressions, and the curve is right when the ratio is right. Next: Stage 3. Stage 3 compares
   against Stage 2's values (0.115 and 0.190) and its bias (-0.036).
+- **Stage 3, read 2026-11-28** (plans #870, `stage12/summary.log`, 400 draws at n = 8,000,
+  cleverly-tmle `71bad5e5`). Var(R_n)/V 0.073 (Stage 2: 0.115, ratio 0.64), 2Cov/V -0.095
+  (ratio 0.50), mean R_n/SD -0.003, curve-to-EIF ratio 0.814, SE ratio 0.894, coverage 0.928.
+  The variance share fails its halving test, so the declared outcome is the remedy branch: the
+  default stack is too slow on this ratio.
+  - **What moved and what did not.** Scaled by the per-draw EIF variance var(D0) (precision by a
+    500-draw bootstrap of the replicates): n·V/var(D0) went from 0.86 (0.07) to 1.01 (0.07), so
+    the estimator itself now spreads at the efficiency bound and is unbiased (bias/SD 0.00).
+    n·SE²/var(D0) went from 0.80 (0.009) to 0.81 (0.004): the fitted curve stays about 19% below
+    the EIF's variance at both sizes. The interval built from the exact EIF on the same draws
+    covers 0.950 and 0.960. The SE ratio fell from 0.960 to 0.894 because at n = 2,000 the
+    anticorrelated remainder shrank the estimator's spread to match the low curve; at n = 8,000
+    the remainder has mostly gone and the curve's shortfall shows in full. Coverage 0.928 is what
+    an SE 10% low gives (2Φ(1.96 × 0.894) - 1 = 0.920).
+  - **The defect is the variance estimator, not the estimate.** The point estimate is
+    consistent and near efficient once the outcome regressions are right. The influence-curve
+    variance is a plug-in of the fitted ratio, so it is consistent only if the ratio is, and on
+    this ratio it does not move between n = 2,000 and 8,000. A ratio probe on two draws at each
+    size (`evidence/stage3/ratio_probe.py`) shows where: the fitted node-2 ratio tracks the truth
+    over most doses (correlation 0.95 to 0.97) but is shrunk in the band A2 in [3.5, 4.4), just
+    below the point where `scale` stops moving the dose (1.16 to 1.37 against a true mean of 1.40
+    to 1.43). That is where the true ratio rises fastest: for a normal dose, the log ratio of a
+    scale policy is quadratic in the dose, so the ratio grows exponentially into that band before
+    it jumps at the cap. The stacked classifier's trees and its main-terms lasso round that rise
+    off, and the curve's variance, which weights rows by the squared ratio, loses most where the
+    ratio is largest. On `up` the log ratio is linear in the dose, which the main-terms lasso can
+    represent, and the curve reads 1.17 (too wide), not low.
