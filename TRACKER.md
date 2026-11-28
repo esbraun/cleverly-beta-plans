@@ -186,3 +186,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-28 08:1x: X54 plan review 4 (0 blockers, 1 major: arm-mean reds unowned); rev 2.3 gives `arm_mean_floor` its own owners loop; review 5 (narrow) started.
 - 2026-11-28 08:3x: X54 plan review 5: no blocker or major (3 minor); rev 2.4 answers the minors; plan approved, implementation started.
 - 2026-11-28 08:1x: X54 stages A (routing, package tests) and B (S-j, S-k, S-k2 modules, design tests) committed; pilots started in the cloud.
+- 2026-11-28 15:3x: X54 implementation review: merge after fixes (0 blockers, 0 majors, 4 minor); fixes pushed (38db3cf27); plan rev 2.5 records the departures; pilots restarted after a container restart.

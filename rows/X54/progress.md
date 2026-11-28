@@ -104,3 +104,9 @@ One dated entry per step, newest last.
   Open: `X54-estimand-floor` is not yet in `red_cells.owner_ids()` (roadmap row is the other
   agent's); no test asserts it yet. `reds.csv` `diagnosis` column read at registration
   (plan 3.2) is registration-time code, not written. Pilot commands in the report.
+- 2026-11-28: implementation review (`impl-review.md`): merge after fixes, 0 blockers, 0 majors.
+  Fixes in cleverly-tmle 38db3cf27: m1 stale owner text (`_support_rows.py`, S-a README); m2
+  `few_cluster_estimand_plugin` texts name the estimate's own floor; m3 the three new properties
+  modules raise `KeyError` on a declared cell missing from the summary, so `arm_mean_floor`
+  never sees a silently dropped arm; m4 recorded as plan rev 2.5; n1 S-k2 docstring names the
+  0.808 probe cell. Pilots restarted 15:17Z after a container restart lost the first run.

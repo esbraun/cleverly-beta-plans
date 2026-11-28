@@ -1,7 +1,8 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2.4, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2 to 2.4 answer
-`plan-review.md` to `plan-review-5.md` (section 10). Review 5 found no blocker or major. The earlier X54 row (parts (a) to (i))
+Rev 2.5, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2 to 2.4 answer
+`plan-review.md` to `plan-review-5.md` (section 10); review 5 found no blocker or major. Rev 2.5
+records the implementation's departures that `impl-review.md` m4 found unrecorded. The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -359,7 +360,9 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   design test notes that the stacked standardized bias of 0.15 to 0.21 SD sits near G2's 0.25 SD
   margin at small J and computes G2's pass probability there from the pilot.
 - **Floor**: plan A 5.8's rule. $F = \min\{J : \text{every count} \ge J \text{ passes}\}$ over
-  every gated configuration and law (fixed-bounds arm by G1 and G2), counts never interpolated;
+  every gated default-bounds configuration and law, counts never interpolated (the fixed-bounds
+  arm is gated by G1 and G2 on its positive and reported beside F, not part of it, as 5.4 row 2
+  reads);
   10 and every count above it must pass. `declared_route` runs with `redeclaration=False` (3.2): a
   red at or above 10 is a defect suspect, held only by a recorded no-defect diagnosis and
   agreement with the committed two-covariate known cell of `clustered-few-cluster-tmle` where one
@@ -695,3 +698,11 @@ merges.
 | m3: owner prefix hard-coded | `prefix=` argument (3.2) |
 | N1: diagnoses have no structure | the `diagnosis` column of `reds.csv` (3.2) |
 | outside scope: 5.5's in-sample `LTMLE` condition vs the post-run test | the condition feeds `arm_mean_floor` as its contrast floor, so the function stays the one rule (5.5) |
+
+### Rev 2.5: implementation departures (`impl-review.md` m4)
+
+| departure | reading |
+| --- | --- |
+| sizing uses the M5 plug-in rule (4,000 in steps of 400 to 6,000, target 0.95) the committed floor studies use, not the arm-pooled predictive rule of 5.2, which is reported beside it | an optimistic size only adds chance reds, which raise $F_m$: the conservative direction (impl review) |
+| S-k2 keeps S-b's laws though the 5.3 probe read regimen-mean ratios 0.64 to 0.81 (above 0.70) | the longitudinal law has no untreated-path latent coefficient to raise; both means read as much dependence as the contrast S-b certified with the same control; clause 1 stays gated on both laws, so a weak control raises the floor (`diag/k2probe/`) |
+| 5.1's floor sentence counted the fixed-bounds arm in $F$ | corrected above: it gates its own positive and is reported, as 5.4 row 2 and the code read |
