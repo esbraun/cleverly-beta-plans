@@ -142,9 +142,13 @@ Read an archived file with `git show <commit>:<path>`, using the commit in `arch
 
 Push a new branch whenever the work needs one; stale ones are cleaned up on a schedule, not by
 hand. The `branch-hygiene` workflow runs `tools/branches.py` every Monday at 06:30 UTC on both
-repos. It deletes a branch when no open pull request uses it, no live plans file names it, and
-either its tip is already in `main` or ended a closed pull request (after 3 days without a push)
-or it has had no commit or push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+repos. It deletes a branch when no open pull request uses it, no live plans file or keep list
+names it, and either its work is done (its tip is in `main`, ended a closed pull request, or every
+file it changed reads the same on `main`; after 3 days without a push) or it has had no commit or
+push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+Both repos delete a pull request's branch when it merges. cleverly-tmle's
+`docs/development/pull-requests.md` ("Branches") states the same rules for contributors outside
+this project.
 
 - While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
   local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
@@ -153,12 +157,18 @@ or it has had no commit or push for 14 days. It writes each deleted tip to `refs
   lets the runner pick the name gives a template with a fixed prefix (`band-wave2/$SHARE`,
   `x6/<shard>`), which protects every branch under that prefix.
 - A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
+  Contributors without access to this repo use `.github/branch-keep.txt` in cleverly-tmle;
+  the job reads both.
 - To bring a deleted branch back, run the workflow by hand with `restore_repo` and
   `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
   with a token. Then name it in your row's files or push to it.
 - GitHub emails the repo owner when a scheduled `branch-hygiene` run fails. A run fails, and
   deletes nothing, when more than 40 branches are stale; check its list, then dispatch it with a
   larger `max_delete`.
+- Pruning cleverly-tmle needs the `TMLE_BRANCH_TOKEN` secret in this repo (a fine-grained token
+  for esbraun/cleverly-tmle with Contents read and write and Pull requests read). Without it the
+  cleverly-tmle job only lists, and the scheduled run fails so the gap is seen. When the token
+  expires, Eric renews it under the same name.
 
 ## Handoffs
 
