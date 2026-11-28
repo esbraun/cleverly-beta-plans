@@ -442,7 +442,22 @@ stream; per-row summary `probes/coverage_rev3_summary.csv`):
 The pilot's 0.935 was mostly noise (its SE is 0.009). What remains is a small in-sample SE
 shortfall: the in-sample SE ratios average 0.991 over the 12 rows (0.974 to 1.014; X1, X4, X5
 and X10 near 0.98), against 1.016 cross-fitted. Its mechanism is measured, not isolated; the
-n-scaling check below tests whether it shrinks with n as a finite-sample effect should. Both
+n-scaling check below tests whether it shrinks with n as a finite-sample effect should.
+
+**n-scaling check** (same probe, in sample, 3,200 draws at each n on the streams
+`probe/rev3-coverage/n<N>`; `probes/coverage_rev3_nscaling.csv`):
+
+| n | mean SE ratio over 12 rows | mean coverage | X1 SE ratio | X5 SE ratio |
+| --- | --- | --- | --- | --- |
+| 2,000 | 0.985 | 0.945 | 1.004 | 0.991 |
+| 4,000 | 0.991 | 0.947 | 0.981 | 0.982 |
+| 8,000 | 0.993 | 0.947 | 0.978 | 0.980 |
+
+The mean shortfall falls with n (1.5%, 0.9%, 0.7%), slower than 1/n, and a single row's ratio
+moves by about ±0.012 from noise, so X1 is not singled out (it reads 1.004 at n = 2,000). This is
+consistent with a finite-sample shortfall of the in-sample variance estimate, without isolating
+its mechanism, and it does not point at a defect. It is the starting point of any red-cell
+diagnosis below. Both
 the coverage and the SE ratio sit well inside the gate bands ([0.92, 0.98] and [0.93, 1.07]), so
 this is not a departure from the cell's claim, and no estimator or gate changes. The cell is
 correct as declared; it only needs enough R to resolve a ratio of 0.975 inside a band whose edge
