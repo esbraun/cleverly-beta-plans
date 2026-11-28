@@ -157,71 +157,118 @@ CLAUDE.md nonzero-witness rule), fix it, and regenerate the longitudinal cells o
 
 ## Stage 4: the remedy study (Stage 3 took the remedy branch)
 
-Stage 3 (reading below, under "Readings so far") located the defect in the variance estimator:
-the influence curve is a plug-in of the default stack's ratio, which is shrunk where a scale
-policy's ratio rises steeply, so the curve sits about 19% below the EIF's variance at both
-n = 2,000 and 8,000 while the estimate itself is near efficient.
+Rev 2, 2026-11-28, answering the design review in `stage4-design-review.md` (revise: 1 blocker,
+6 major). Script: `stage4/run4.py`; reading: `stage4/summarize4.py`.
 
-**Candidates, screened 2026-11-28 on two Stage 3 draws** (`evidence/stage3/remedy_probe.py`,
-draws 0 and 16, whose default curve-to-EIF ratios are 0.947 and 0.813, the 90th percentile and
-the median of Stage 3):
+Stage 3 (reading under "Readings so far") located the defect in the ratio: the default stack's
+node-2 ratio is shrunk in the band A2 in [3.5, 4.4) where a scale policy's ratio rises steeply.
+That error leaves the influence curve about 19% below the EIF's variance at n = 2,000 and 8,000
+and leaves a remainder that does not vanish.
 
-| candidate | curve / var(D0), draw 0 | draw 16 | CPU-s per fit | kept |
+**Screen, 2026-11-28** (`evidence/stage3/remedy_probe.py`, Stage 3 draws 0 and 16, whose default
+curve-to-EIF ratios are 0.947 and 0.813):
+
+| candidate | curve / var(D0), draw 0 | draw 16 | CPU-s per fit at 8,000 | kept |
 | --- | --- | --- | --- | --- |
 | default stack (Stage 3) | 0.947 | 0.813 | 146 | baseline |
-| default stack plus a second-order logistic candidate | 1.109 | 1.036 | 147 | yes, the remedy under test |
-| second-order logistic alone | 1.131 | 1.147 | 0.7 | as a contrast arm only |
-| `variance="policy_weighted"` | refused | refused | | no: refused under cross-fitting (`n_folds > 1`), as registered |
-| `ratio="density"` | did not finish | | > 2,400 | no: one fit at n = 8,000 ran past 40 CPU-min |
-| the classifier's step columns | | | | already on: the default route hands them to every candidate |
+| default stack + full `PolynomialFeatures(2)` logistic | 1.109 | 1.036 | 147 | replaced by the targeted basis (review 6) |
+| that logistic alone | 1.131 | 1.147 | 0.7 | replaced by the targeted basis alone |
+| oracle classifier (positive control, `run4.py check 4e`) | 1.222 | | 0.2 | arm 4e |
+| `variance="policy_weighted"` | refused | | | no: refused under cross-fitting |
+| `ratio="density"` | did not finish | | > 2,400 | no: one fit ran past 40 CPU-min |
 
-**Why a second-order logistic candidate is the principled remedy.** For a dose whose
-conditional law is a location-scale family close to normal, the stacked classification's true
-log odds under an affine policy are a polynomial of degree two in the dose with coefficients
-that move with the history: linear in the dose for a shift (which main-terms lasso already
-spans, and `up` reads wide, not narrow) and quadratic for a scale. The candidate is a
-`LogisticRegression` on `PolynomialFeatures(2)` of the whole stacked design (dose, step
-columns, history), standardized, with a light ridge penalty (`C = 100`). It is a library
-candidate, not a replacement: the Super Learner weights it by cross-validated log loss, so on a
-law where it fits worse the stack keeps its present members (van der Laan, Polley and Hubbard
-2007, the oracle inequality the `SuperLearner` docstring cites). It is not exact here: the
-truncation's normalizing constant and the caps make the true log odds non-polynomial, which is
-why the logistic alone overshoots on both draws and the stack is the arm under test.
+The per-draw curve-to-EIF ratio is noisy (the oracle reads 1.22 on draw 0), so every gate below
+is read against the oracle arm on the same draws, not against 1.
 
-**Arms** (all LTMLE, plans `{natural, scale at 2}` plus `up` in arm 4c, the registered folds,
-bounds and walk; `stage12/run.py` gains arms 4a to 4d on the same seed root):
+**The candidates.**
 
-| arm | outcome learners | classifier | n | draws | seeds | CPU-h |
-| --- | --- | --- | --- | --- | --- | --- |
-| 4a | correct (`CorrectOutcome`, `RichPseudo`) | default stack + quad | 8,000 | 400 | Stage 3's (paired) | 16.5 |
-| 4b | correct | default stack + quad | 2,000 | 400 | Stage 2's (paired) | 4.6 |
-| 4c | registered (`QuasiBinomialGLM`, `LinearRegression`) | default stack + quad | 2,000 | 400 | fresh, arm code 6 | about 7 (three plans) |
-| 4d | correct | quad alone | 8,000 | 400 | Stage 3's (paired) | 0.1 |
+- *Targeted second-order logistic* (`TargetedSecondOrder` in `run4.py`): a logistic regression on
+  {a, a², h, a·h, a²·h} of the stacked design [a, step columns, H], standardized, ridge `C = 100`.
+  For a dose whose conditional law is a location-scale family, the stacked classification's log
+  odds under an affine policy are of this form (linear in the dose for a shift, quadratic for a
+  scale), at linear cost in the history's width. It enters the default stack as one more
+  candidate, weighted by cross-validated log loss.
+- *Fine histogram boosting* (generic, law-agnostic): the default stack plus
+  `HistGradientBoostingClassifier(max_iter=400, max_leaf_nodes=31, min_samples_leaf=5)`, to see
+  whether a flexible learner with less smoothing reaches the band.
+- Each stack is the default's own settings (`learner_folds` inner folds, clip (0, 1), `n_jobs=1`,
+  no explicit seed, so the estimator seeds it as it seeds the default) plus the one candidate
+  (review 8).
 
-Arms 4a and 4b are the test. Arm 4c reads the user-facing configuration (learned, misspecified
-outcome regressions) and the `up` contrast, so the remedy is seen not to break a shift policy
-(today's `up` curve reads 1.17, wide). Arm 4d separates the candidate from the ensemble. About
-28 CPU-h, so 7 to 8 hours on a 4-core cloud runner. Each draw records, per contrast, the
-estimate, SE, curve variance, P_n D0, var(D0), and the Super Learner's weight on the new
-candidate at node 2 (mean over folds).
+**Not candidates, and why.** The bootstrap and other variance-only fixes would leave the ratio
+error in place, and with it a remainder of order n^-1/2 whose influence function is not D0; they
+cost B × 146 CPU-s per fit, and bootstrap validity for a cross-fitted Super Learner TMLE is not
+established here. Fixing the ratio is the better target. Riesz-loss direct ratio estimation
+(loss E[r²] - 2 E_d[r], which targets the L2(P) error of r that the curve weights) is the next
+candidate on theoretical grounds if both arms below fail.
 
-**Declared readings (fixed before the run).** Precision from Stage 3: the median of
-curve / var(D0) has a bootstrap SE of about 0.004 to 0.009, the SE ratio about 0.03, coverage
-about 0.012 at R = 400.
+**Arms** (LTMLE, the registered folds, bounds and walk):
 
-| reading on 4a and 4b | conclusion | next |
-| --- | --- | --- |
-| median curve / var(D0) in [0.93, 1.10] at both sizes, SE ratio's 95% bootstrap interval holds 1 at n = 8,000, coverage ≥ 0.930 at n = 8,000, and 4c's `up` SE ratio no lower than 0.95 | the second-order candidate removes the shortfall | Eric's call on the default change; if yes, a code PR adding the candidate to the classifier route's library (not to the global default library) with a unit witness on a scale policy, and the regenerated `mtp-density-tails` longitudinal cells and `longitudinal-mtp` default-route cells as its registered study |
-| the median moves up by at least 0.08 at n = 8,000 but some check above fails | the candidate helps but does not close the gap | write it up, size one more candidate (a degree-two candidate on the dose and its log, or HGB with smaller leaves), Opus review before any run |
-| the median moves by less than 0.08 | the ratio is not the binding error | Stage 2b's curve read at n = 20,000 with this configuration, to look for a curve term |
+| arm | outcome learners | classifier | n | seeds (paired with) | role |
+| --- | --- | --- | --- | --- | --- |
+| 4a | correct | stack + targeted | 8,000 | Stage 3 | the test |
+| 4b | correct | stack + targeted | 2,000 | Stage 2 | the test, rate |
+| 4c | registered (`QuasiBinomialGLM`, `LinearRegression`) | stack + targeted | 2,000 | Stage 1b | user-facing configuration; adds `up` |
+| 4d | correct | targeted alone | 8,000 | Stage 3 | separates the candidate from the stack |
+| 4e | correct | `OracleLogOdds("scale at 2")` | 8,000 | Stage 3 | positive control |
+| 4f | correct | stack + fine boosting | 8,000 | Stage 3 | the generic candidate |
+| 4g | correct | `OracleLogOdds("scale at 2")` | 2,000 | Stage 2 | positive control at 2,000 |
 
-The Super Learner weight is read, not gated; a weight near zero with a moved curve would point to
-a bug in the arm, and the runner stops on the first draw for the row thread to check.
+R = 400 per arm. Each draw records, per contrast, the estimate, SE, curve variance, P_n D0 and
+var(D0); and for `scale at 2` the node-2 fitted and true ratio in five dose bands, the largest
+fitted ratio and how many rows sit at it (a `G_BOUNDS` clip check), and the ratio's mean squared
+error. CPU per fit from `run4.py check` on 2026-11-28: 4a 148 s, 4b about 41 s (Stage 2's), 4c 67 s,
+4f 161 s, 4d, 4e and 4g under 2 s. About 47 CPU-h in all: runner 1 (4a, 4b, 4d, 4e, 4g) about
+21 CPU-h, runner 2 (4c, 4f) about 25 CPU-h, each 6 to 7 hours on 4 cores.
 
-**Rules.** No registered study, margin or default changes in Stage 4. The arms run on a
-Sonnet-medium cloud runner from `runner-brief-stage4.md` after an Opus-medium design review, with
-per-draw JSONL checkpoints and foreground polling. The docs PR (deliverable 1) goes now with the
-Stage 3 reading and does not wait for Stage 4.
+**Declared readings (fixed before the run).** For a candidate arm X (4a, 4b, 4f; 4d read the
+same way but not eligible for a default) and its oracle arm O at the same n (4e or 4g), on the
+paired draws:
+
+1. *Remainder:* Var(R_n)/V ≤ O's + 0.02, and abs(mean R_n)/SD ≤ 0.10.
+2. *Band ratio:* the median over draws of (mean fitted / mean true) in A2 in [3.5, 4.4) lies
+   within 0.05 of O's median.
+3. *Curve:* the median of curve / var(D0) lies within 0.05 of O's median.
+4. *Interval:* the SE ratio's 99% bootstrap interval holds 1.
+5. Coverage is reported with its 99% binomial interval, not gated.
+6. 4c: on `scale at 2`, Var(R_n)/V ≤ 0.04 and the curve median within 0.05 of 1.03 (Stage 1b's
+   oracle values 0.020 and 1.027 on the same seeds); on `up`, the SE ratio is at least 0.93.
+
+Precision (Stage 3, R = 400): Var(R_n)/V about 0.006, the curve median 0.004 to 0.009 (paired
+differences smaller), the SE ratio 0.03. Under a remedy that works, checks 1 to 3 each pass with
+probability above 0.99, check 4 with 0.99 at a true ratio of 1.00 and about 0.97 at 0.985 or
+1.015, and check 6's `up` part with 0.99 at 1.02; the joint pass probability is about 0.95 to
+0.97. Mutation control: `summarize4.py` run on Stage 3's committed rows as the candidate (with
+4e as O) must fail checks 1, 3 and 4 (it has no band record, so check 2 is not read); the summary prints that control first.
+
+| branch | condition | conclusion | next |
+| --- | --- | --- | --- |
+| A | checks 1 to 4 pass at both n for X, and check 6 passes (for the targeted candidate) | X removes the shortfall on this law | Eric's call on the default change; the default-change PR and its registered study below |
+| B | curve or band median above O's by more than 0.05 | X inflates the curve by over-dispersing the ratio | write it up; next candidate (Riesz loss) after an Opus review |
+| C | the band error and Var(R_n)/V move at least halfway from Stage 3's toward O's, but A fails | X helps and does not close the gap | the same |
+| D | neither moves halfway | X fails on this law | the same |
+| E | check 2 passes and the curve stays more than 0.05 below O's | the ratio is fixed and the curve is not | Stage 2b's curve read at n = 20,000 with X |
+
+If both 4a/4b and 4f reach branch A, the default-change study below carries both, and the
+second law decides.
+
+**The default change, if branch A.** `ratio=None` today resolves through `resolve_learner` to the
+same ensemble every binary propensity uses, so there is no classifier-route library to change
+yet. The code PR adds a route-specific default where the continuous-node classifier ratios are
+resolved (the `classifier_ratio` callers in `cleverly/longitudinal/sequential.py`) and decides,
+with Eric, whether the point-treatment classifier route (`cleverly/interventions/policy.py`) takes
+it too; if it does, the gated point-treatment classifier cells and `mtp-boundaries` regenerate as
+well. Its registered study regenerates the `mtp-density-tails` longitudinal cells and the
+`longitudinal-mtp` default-route cells, and adds a cell on a second law that the location-scale
+argument does not match (a skewed or mixture dose with a nonlinear, heteroscedastic mean and a
+wider history), so the evidence is not law-matched (review 6). Unit witness: on a scale policy
+the route's curve variance differs with and without the candidate; on `up` it stays within a
+declared tolerance.
+
+**Rules.** No registered study, margin or default changes in Stage 4. Two Sonnet-medium cloud
+runners run the arms from `runner-brief-stage4.md` (runner 1: 4a, 4b, 4d, 4e, 4g; runner 2: 4c,
+4f) after the Opus re-review, with per-draw JSONL checkpoints and foreground polling. The docs PR
+(deliverable 1) goes now with the Stage 3 reading and does not wait for Stage 4.
 
 ## Deliverables
 
@@ -281,13 +328,17 @@ Stage 3 reading and does not wait for Stage 4.
     n·SE²/var(D0) went from 0.80 (0.009) to 0.81 (0.004): the fitted curve stays about 19% below
     the EIF's variance at both sizes. The interval built from the exact EIF on the same draws
     covers 0.950 and 0.960. The SE ratio fell from 0.960 to 0.894 because at n = 2,000 the
-    anticorrelated remainder shrank the estimator's spread to match the low curve; at n = 8,000
-    the remainder has mostly gone and the curve's shortfall shows in full. Coverage 0.928 is what
+    anticorrelated remainder shrank the estimator's spread to match the low curve. At n = 8,000
+    the remainder is smaller but has not gone (Var(R_n)/V 0.073, 2Cov/V -0.095): with correct
+    parametric outcome regressions and a ratio error that persists in the band, √n R_n stays of
+    order one, so the estimator's influence function is not D0 and its spread near the bound is
+    a cancellation (review finding 4). Coverage 0.928 is what
     an SE 10% low gives (2Φ(1.96 × 0.894) - 1 = 0.920).
-  - **The defect is the variance estimator, not the estimate.** The point estimate is
-    consistent and near efficient once the outcome regressions are right. The influence-curve
-    variance is a plug-in of the fitted ratio, so it is consistent only if the ratio is, and on
-    this ratio it does not move between n = 2,000 and 8,000. A ratio probe on two draws at each
+  - **The ratio's error in one dose band drives both the low curve and a remainder that does not
+    vanish.** The point estimate is consistent and unbiased once the outcome regressions are
+    right, and its spread is compatible with the bound (1.01, bootstrap SE 0.07). The
+    influence-curve variance is a plug-in of the fitted ratio, so it is consistent only if the
+    ratio is, and on this ratio it does not move between n = 2,000 and 8,000. A ratio probe on two draws at each
     size (`evidence/stage3/ratio_probe.py`) shows where: the fitted node-2 ratio tracks the truth
     over most doses (correlation 0.95 to 0.97) but is shrunk in the band A2 in [3.5, 4.4), just
     below the point where `scale` stops moving the dose (1.16 to 1.37 against a true mean of 1.40
