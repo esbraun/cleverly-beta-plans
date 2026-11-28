@@ -34,6 +34,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch every plans branch, so branches are judged by content
+        run: git fetch --no-tags --quiet origin '+refs/heads/*:refs/remotes/origin/*'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -41,4 +45,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event_name != 'pull_request' && '--issue' || '' }}
-        run: python tools/tracker_drift.py --summary "$GITHUB_STEP_SUMMARY" $ISSUE
+        run: python tools/tracker_drift.py --local-git --summary "$GITHUB_STEP_SUMMARY" $ISSUE
