@@ -460,6 +460,29 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X122 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 92 | X122 New tutorials for shipped methods that no example fits | parts (b) #861, (c) #857, (d) #855, (e) #862, (f) #856 merged | cloud thread for part (a) | part (a), exact event times and competing risks; the bootstrap reads experimental now and its label follows the X6 bootstrap registration |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D18 | X122 New tutorials for shipped methods that no example fits | docs | parts (b) to (f) merged; part (a), the exact-time tutorial, is left |
+
+- 2026-11-26 17:1x: X122 claimed by cloud thread "Deliver next docs review rows" after X120 closed (#855).
+- 2026-11-26 18:5x: X122 part (f) (two-decision learned-rule tutorial) opened as cleverly-tmle #856; plan, reviews and reader review in `rows/X122/`.
+
+### X121 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | parts (a) #844, (b) #841, (c) #842, (d) #845, (e) #840 and #851, (f) #843 merged; (a2) the point shift with a learned density reads experimental and its study is declared (#853). Open: (b2) `point-shift-learned-density`: the declared run finished 2026-11-27 on cleverly-tmle `claude/learned-density-run-results` (dec727a7; strip the committed `__pycache__` files before registering) | cloud thread for the (b2) registration | read and register the (b2) study, then close-row |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D17 | X121 Policy, rule and effect-curve example notebooks | docs | parts (a) to (f) merged; only the (b2) `point-shift-learned-density` registration is left, then close-row |
+
 ### band-finite-sample (closed 2026-11-12)
 
 | work | thread | state |

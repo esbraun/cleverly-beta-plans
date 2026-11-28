@@ -1,6 +1,8 @@
-# X125 design, rev 2: step-down max-T for `variable_importance`, and its registered study
+# X125 design, rev 3: step-down max-T for `variable_importance`, and its registered study
 
-Status: rev 2, 2026-11-26. Nothing is declared, registered or run. This revision applies the
+Status: rev 3, 2026-11-28 (§9a changes the sizing after the pilot, the primary count (1,600) and declares the red-cell reading; everything else is rev 2, and §9a overrides §6, §9 and §12 where they differ).
+The pilot has run (`claude/x125-max-t` `69e2ad302`); nothing is declared, registered or run
+beyond it. Rev 2 status line: rev 2, 2026-11-26. This revision applies the
 design review (`reviews/design-review.md`, blocking findings B1 to B4 and the non-blocking ones
 that hold against the code) and the source verdicts (`sources.md`, plans `origin/main` `8fedc30`).
 It also applies the coordinator's decision of 2026-11-26: **outcome (B) for BH**, so the row
@@ -415,6 +417,167 @@ scenario (provisional until the pilot), `R_property = 1,000` for the reported `c
 `R_primary = 1,000` per scenario, the adjustment witness at 1,000 per configuration (paired with
 the first 1,000 property draws of `nulls_beside_signals`), and the declared pilot at 800 per
 scenario.
+
+## 9a. Rev 3: sizing after the pilot
+
+**What stopped the declaration.** The pilot (800 per scenario at n = 4,000; committed as
+`tests/studies/variable_importance_pilot.csv`) gave no R up to 4,800 with a family pass of 0.95
+(0.834 at 4,800). Every FWER, power and control cell sizes by R = 3,600. The single binding cell
+was `interval_calibration/X1` in sample: the pilot read coverage 0.935 and SE ratio 0.949 there,
+and rev 2's rule plugged in the coverage while still planning the SE ratio at 1.
+
+**Diagnosis** (`probes/coverage_rev3.py`, 3,200 fresh draws per configuration of
+`nulls_beside_signals` on the probe stream `probe/rev3-coverage`, disjoint from every study
+stream; per-row summary `probes/coverage_rev3_summary.csv`):
+
+| configuration | row | coverage (SE) | SE ratio | standardized bias |
+| --- | --- | --- | --- | --- |
+| in sample | X1 | 0.943 (0.004) | 0.981 | −0.01 |
+| in sample | X5 | 0.939 (0.004) | 0.982 | −0.02 |
+| in sample | all 12 rows | 0.939 to 0.953 | 0.974 to 1.014 | ≤ 0.03 |
+| cross-fitted | X1 | 0.949 (0.004) | 1.004 | −0.01 |
+| cross-fitted | X5 | 0.951 (0.004) | 1.013 | −0.03 |
+| cross-fitted | all 12 rows | 0.947 to 0.960 | 0.997 to 1.042 | ≤ 0.03 |
+
+The pilot's 0.935 was mostly noise (its SE is 0.009). What remains is a small in-sample SE
+shortfall: the in-sample SE ratios average 0.991 over the 12 rows (0.974 to 1.014; X1, X4, X5
+and X10 near 0.98), against 1.016 cross-fitted. Its mechanism is measured, not isolated; the
+n-scaling check below tests whether it shrinks with n as a finite-sample effect should.
+
+**n-scaling check** (same probe, in sample, 3,200 draws at each n on the streams
+`probe/rev3-coverage/n<N>`; `probes/coverage_rev3_nscaling.csv`):
+
+| n | mean SE ratio over 12 rows | mean coverage | X1 SE ratio | X5 SE ratio |
+| --- | --- | --- | --- | --- |
+| 2,000 | 0.985 | 0.945 | 1.004 | 0.991 |
+| 4,000 | 0.991 | 0.947 | 0.981 | 0.982 |
+| 8,000 | 0.993 | 0.947 | 0.978 | 0.980 |
+
+The mean shortfall falls with n (1.5%, 0.9%, 0.7%), slower than 1/n, and a single row's ratio
+moves by about ±0.012 from noise, so X1 is not singled out (it reads 1.004 at n = 2,000). This is
+consistent with a finite-sample shortfall of the in-sample variance estimate, without isolating
+its mechanism, and it does not point at a defect. It is the starting point of any red-cell
+diagnosis below. Both
+the coverage and the SE ratio sit well inside the gate bands ([0.92, 0.98] and [0.93, 1.07]), so
+this is not a departure from the cell's claim, and no estimator or gate changes. The cell is
+correct as declared; it only needs enough R to resolve a ratio of 0.975 inside a band whose edge
+is 0.93.
+
+**The rule, from `guide/studies.md` ("Calibration budgets across arms").** An arm is a
+(configuration, calibration row) pair: four arms.
+
+1. Size every gated cell with the calibration arms at target (coverage 0.95, SE ratio 1, the
+   pilot's largest kappa). This gives R = 3,600 (pass 0.969).
+2. Any arm whose plug-in pass at that R is below 0.90 needs a pilot extension before the
+   declaration. On the committed pilot: X1 in sample 0.165, X1 cross-fitted 0.652, X5
+   cross-fitted 0.772. `declared_replicates` now raises with this list.
+3. **Pilot extension** (runner brief 1b): `nulls_beside_signals`, both configurations, 4,000
+   fresh draws, replicates 800 to 4,799 on the new stream `variable-importance/pilot-extension`.
+   It leaves out the pilot's 800 draws, which were selected for reading low (review rev 3, S3).
+   4,000 draws per arm meets the 3,000-draw rule for reading a coverage ("Coverage readings").
+   It writes `tests/studies/variable_importance_pilot_extension.csv` in the pilot's format.
+4. With the extension, the four arms are sized by the **arm-pooled predictive rule**: the
+   coverages, and separately the SE ratios, are pooled by a normal-normal model with tau at its
+   one-sided 80% Q-profile upper bound (the `band_t_reference` pooling), **within each
+   configuration** (two arms per pool): in-sample SE ratios sit systematically below
+   cross-fitted ones, so the configurations are not exchangeable (review rev 3, S1),
+   each arm's planning value is drawn from the predictive law (SE-ratio variance kappa²/4,000
+   per arm, with the arm's own kappa), then the study's Monte Carlo noise is drawn, and a draw
+   passes when every arm's CP coverage interval lies in [0.92, 0.98] and its SE-ratio interval
+   in [0.93, 1.07] (`calibration_pass`, 40,000 draws). The guide's condition for this rule holds:
+   the predictive SD of each arm's SE ratio at 4,000 draws is about 0.011, a sixth of the band's
+   half-width. The other cells keep rev 2's planning (FWER at the largest of oracle, pilot and
+   extension readings; power at the oracle). **The 120 gated primary coverage floors** (10
+   gated scenarios × 12 rows, 99% CP lower bound ≥ 0.90) join the product, planned at 0.946 in
+   sample and 0.952 cross-fitted (the probe's row means, rounded down; review rev 3, B1). The
+   family pass is the product of all of these.
+5. The smallest multiple of 400 up to the raised ceiling of 8,000 with family pass ≥ 0.95 is the
+   declared R. **If none, the thread stops and reports to Eric** with the readings and the R
+   each option needs. It does not raise the ceiling, change n, drop a cell or move a margin by
+   itself. The chance of a stop, on readings like the probe's, is about 0.13 (review rev 3, S3).
+
+**Primaries: R_primary = 1,600** (was 1,000). At 1,000 the 120 primary floors alone fail with
+probability 0.12 at the probe's in-sample coverage; at 1,600, 0.0002. The guide's "1,000 or
+more" is a floor, not a size.
+
+**Expected R.** On the probe's fresh readings alone the rule gives R = 5,600; on probe plus
+pilot (4,000 draws per arm) it gives 6,800 (pass 0.956; 6,400 fails). Pooling across all four
+arms would give 6,000 and no pooling 7,200. Pooling within configuration is the guide's rule
+applied to exchangeable arms only, and it propagates each arm's measured uncertainty. The
+extension decides the number; **5,600 to 6,800** is the forecast.
+
+**Red-cell reading, declared before the run (review rev 3, S2).** The guide's reading applies
+unchanged ("Red cells"): a red calibration cell is a finite-sample red only when the 99%
+interval of its SE ratio contains 1, its coverage is consistent with 0.95, and the diagnosis
+finds no defect; it then goes to `reporting` with an owner. Any other red calibration cell is a
+defect suspect, and an unfixed defect never ends as an owner row. Because the in-sample arms'
+true SE ratio is near 0.98, an in-sample arm red on its SE ratio would have an interval that
+excludes 1, so it is a defect suspect. Its diagnosis starts from this section's readings and the
+n-scaling check, and asks whether the in-sample variance estimator of `TMLE` (not the max-T
+step) is at fault. A defect found there is fixed in the estimator under a fresh declaration; the
+max-T label's outcome follows §8. A red FWER, power or primary cell is read by the same rule:
+diagnose, fix a defect, never move a margin or buy replications after the run.
+
+**Other rev-3 changes, all result-neutral for the pilot:**
+
+- The replicates record is split into `variable-importance-replicates-in-sample.csv` and
+  `…-cross-fitted.csv` (`REPLICATES_FILES`). At R = 6,000 one file would be about 115 MB, over
+  GitHub's 100 MB limit; each half is about 58 MB.
+- `MAXIMUM_REPLICATES` 4,800 → 8,000; `PRIMARY_REPLICATES` 1,000 → 1,600; the declared-run CPU
+  ceiling 35 → 50 vCPU-hours.
+- The design test drops rev 2's "no pilot yet" assertion (the pilot is committed) and gains:
+  the extension trigger on the committed pilot, the pooled rule's R on probe-like readings
+  (6,800; 6,400 fails), pooled above unpooled, a stop when the arms' SE ratio is 0.945, the
+  primary factor (1,600 fits, 1,000 does not), the seed distinctness over the extension stream,
+  and the split record.
+
+**Compute at R = 6,800, R_primary = 1,600** (per-run costs of §12; review rev 3, N1): about 31
+vCPU-h, ≈ 39 with 25% overhead, about 10 hours of wall time on a 4-vCPU runner; at the 8,000
+ceiling ≈ 44. Under 24 hours either way, so it runs in the cloud. The CSVs split by
+configuration project to 59 MB each at 6,000 and 77 MB at 8,000, under the 90 MB stop. The
+extension is 4,000 × 2 configurations ≈ 2.7 vCPU-h, about 45 minutes on 4 vCPUs.
+
+## 9b. Rev 3.1: the declaration (2026-11-28)
+
+**Extension 1** (brief 1b, `287cbcf8c`, 4,000 fresh draws) read cross-fitted X5 at SE ratio
+1.040 and stopped the rule (best pass 0.72 at 8,000). At that reading's own uncertainty no R up
+to 20,000 sized the family, so Eric chose a second extension. **Extension 2** (brief 1c,
+`6098a9d86`, 8,000 fresh draws, replicates 800 to 8,799) reads:
+
+| arm | coverage | SE ratio | kappa |
+| --- | --- | --- | --- |
+| X1 in sample | 0.9465 | 0.984 | 0.725 |
+| X5 in sample | 0.9485 | 1.003 | 0.699 |
+| X1 cross-fitted | 0.9506 | 1.001 | 0.731 |
+| X5 cross-fitted | 0.9544 | 1.034 | 0.750 |
+
+`nulls_beside_signals` FWER at α = 0.05 / 0.10 on the same 8,000 draws: 0.0546 / 0.1098 in
+sample, 0.0446 / 0.0938 cross-fitted; it enters the planning as the largest reading.
+
+The cross-fitted X5 arm's SE reads 3.4% high on 8,000 draws. It sits inside [0.93, 1.07] and
+binds only because the band edge is 0.036 away; its mechanism is not isolated. Every arm is
+inside both bands. **Declared reading of its likeliest red** (re-review S1b): if cross-fitted
+X5 crosses the 1.07 edge, its SE-ratio interval excludes 1, so under the guide it is a defect
+suspect, not a finite-sample red. Its diagnosis starts from these readings and asks whether the
+fold-wise variance estimate of the per-candidate TMLE overstates the variance; a defect is fixed
+in the estimator under a fresh declaration, and an unfixed one never ends as an owner row. The
+same reading is in `tests/canonical/variable_importance/regenerate.py` (`013b36b86`).
+
+**Declared R = 12,000** (`declared_replicates`, pass 0.954; 10,000 gives 0.930). Eric's choice
+of 2026-11-28 covered R up to about 19,000, so `MAXIMUM_REPLICATES` is now 20,000. Changes in
+the declaration commit:
+
+- `DECLARED_REPLICATES = 12_000`; the design test checks it equals the rule on the committed
+  pilot and extension.
+- The replicates record is split by configuration and law (12 files, each about 24 MB at
+  12,000); one file per configuration would be about 115 MB.
+- The run's CPU ceiling is 75 vCPU-hours.
+
+**Compute**: properties 12,000 × 5 gated laws × (0.79 + 1.6) CPU-s ≈ 39.8 vCPU-h;
+`collinear_pair` 0.7; primaries 1,600 × 6 laws ≈ 6.4; witness 0.7; summaries 0.5; total ≈ 48,
+≈ 60 with 25% overhead, about 15 hours of wall time on a 4-vCPU runner. Under 24 hours, so it
+runs in the cloud (brief 2). The pre-run smoke projects each replicates file at 21.6 to
+23.4 MB and `property-replicates.parquet` at 35 MB.
 
 ## 10. Method switches (B4)
 

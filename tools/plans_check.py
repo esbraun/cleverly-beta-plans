@@ -93,6 +93,7 @@ BANNED = (
     (re.compile(r"never Fable", re.I), "the project instructions allow Fable at medium for a problem two fixes failed on"),
     (re.compile(r"Opus,? high", re.I), "the project instructions put reviews on Opus medium; never name an effort here"),
     (re.compile(r"\b(AGENT-BRIEF|HANDOFF|STEP-PROMPTS|PRIORITIES)\.md\b"), "replaced on 2026-11-11; link README.md or guide/ instead"),
+    (re.compile(r"fast suite[^.]*in the background", re.I), "never the full or fast suite in a cloud session; CI runs it (project instructions)"),
     (re.compile(r"\bbeta milestone|\bB0 to B5\b|first beta", re.I), "no beta framing (Eric, 2026-11-04)"),
 )
 

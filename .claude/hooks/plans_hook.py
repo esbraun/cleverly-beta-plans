@@ -11,7 +11,9 @@ Three events, one script (``run.sh <event>`` calls it):
     open), with the reason. Exit 2 blocks the call and shows Claude the reason.
 ``stop``
     When the session changed the plans repo, runs the checker and, if a finding touches a changed
-    path, asks Claude to fix it before ending the turn.
+    path, asks Claude to fix it before ending the turn. Otherwise, if plans changes are uncommitted
+    or unpushed, asks Claude to land them through a plans PR (``guide/process.md``, "Keeping
+    TRACKER current"); the ``tracker-drift`` workflow catches what a session leaves anyway.
 
 A hook is a guard, not a boundary: a shell command can still write a file. The ``plans-check``
 CI job is the backstop. Every unexpected error exits 0, so a broken hook never blocks work.
@@ -59,6 +61,9 @@ def session_start() -> int:
     if behind not in ("0", "unknown"):
         note.append(f"This checkout is {behind} commit(s) behind plans main; pull before reading it.")
     note.append(f"plans-check on this checkout: {len(errors)} error(s).")
+    note.append("Before working on a row, read the open \"TRACKER drift\" issue in esbraun/cleverly-beta-plans "
+                "and fix what it lists for that row; land every TRACKER or row-file change through a plans "
+                "PR before going idle (guide/process.md, \"Keeping TRACKER current\").")
     if ids:
         note.append(ids.split(". ")[0] + ".")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart",
@@ -119,6 +124,22 @@ def changed_paths() -> set[str]:
     return names
 
 
+def unlanded_work() -> str:
+    """Describe uncommitted or unpushed plans changes, or return an empty string."""
+    dirty = [line for line in git("status", "--porcelain").splitlines() if not line.startswith("??")]
+    if dirty:
+        return f"{len(dirty)} uncommitted change(s)"
+    upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+    branch = git("rev-parse", "--abbrev-ref", "HEAD")
+    if not upstream:
+        if git("branch", "-r", "--contains", "HEAD"):
+            return ""  # pushed under another name or without tracking
+        ahead = git("rev-list", "--count", "origin/main..HEAD") or "0"
+        return f"{ahead} commit(s) on {branch} that were never pushed" if ahead != "0" else ""
+    ahead = git("rev-list", "--count", f"{upstream}..HEAD") or "0"
+    return f"{ahead} unpushed commit(s) on {branch}" if ahead != "0" else ""
+
+
 def stop() -> int:
     import plans_check
 
@@ -135,6 +156,12 @@ def stop() -> int:
 
     findings = [f for f in plans_check.run(ROOT) if f.level == "error" and touches(f.path)]
     if not findings:
+        unlanded = unlanded_work()
+        if unlanded:
+            print(json.dumps({"decision": "block", "reason": (
+                f"The plans checkout at {ROOT} has {unlanded}. Another session sees only what is merged: "
+                "commit, push, open the plans PR and merge it once plans-check is green "
+                "(guide/process.md, 'Keeping TRACKER current'), or say why it must wait.")}))
         return 0
     lines = "; ".join(f"{f.path}: {f.message}" for f in findings[:8])
     print(json.dumps({"decision": "block", "reason": (

@@ -3,7 +3,8 @@ name: branch-hygiene
 # Deletes stale branches in this repo and in esbraun/cleverly-tmle every Monday, after archiving
 # each tip to refs/archive/branches/<branch>/<date> so it can be restored. tools/branches.py
 # defines "stale" and the protections (open pull requests, commits in the last 14 days, branch
-# names in TRACKER.md, rows/ and handoffs/, tools/branch-keep.txt). Run it by hand for a dry run,
+# names in TRACKER.md, rows/ and handoffs/, tools/branch-keep.txt, and the pruned repo's own
+# .github/branch-keep.txt). Run it by hand for a dry run,
 # a larger first sweep, or a restore.
 #
 # Pruning cleverly-tmle needs the TMLE_BRANCH_TOKEN secret here: a fine-grained token for

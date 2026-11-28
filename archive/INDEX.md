@@ -10,6 +10,8 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | X122 | New tutorials for shipped methods that no example fits | #855, #856, #857, #861, #862, #879 | ff150d1 |
+| 2026-11-28 | X121 | Policy, rule and effect-curve example notebooks, one notebook per part | #840, #841, #842, #843, #844, #845, #851, #853, #878 | f380210 |
 | 2026-11-26 | X119 | Over-time example notebooks, one notebook per part | #816, #818, #819, #820, #821, #822, #848, #869 | ff663bb |
 | 2026-11-26 | X120 | Survival example notebooks, one notebook per part | cleverly-tmle #846, #849, #839, #838 | 87cad6b |
 | 2026-11-26 | X118 | Point-treatment example notebooks, one notebook per part | #826, #827, #828, #829, #830, #831, #832, #834, #835, #847, #852 | 1ec1134 |

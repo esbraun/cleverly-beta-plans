@@ -16,13 +16,15 @@ A branch is **stale**, and ``prune`` deletes it, only when every one of these ho
 * it is not the default branch;
 * it is not the head or base of an open pull request;
 * its last activity (the later of its tip's commit date and its last push) is older than
-  ``--done-grace-days`` (default 3) and either that tip is already in
-  the default branch or a closed pull request ended at it, or else that activity is older than
-  ``--grace-days`` (default 14);
+  ``--done-grace-days`` (default 3) and either that tip is already in the default branch, a
+  closed pull request ended at it, or every file it changed since it left the default branch
+  has the same content there (a runner's results copied into a row's PR), or else that activity
+  is older than ``--grace-days`` (default 14);
 * no live plans file (``TRACKER.md``, ``rows/``, ``handoffs/``, legacy root files) names it, or a
   template for it such as ``band-wave2/$SHARE`` or ``fix9/<part>``, so a branch an open row, a
   runner brief, a handoff or the local Study queue still needs is kept until that row closes;
-* it matches no line of ``tools/branch-keep.txt``.
+* it matches no line of ``tools/branch-keep.txt`` here, nor of ``.github/branch-keep.txt`` on the
+  pruned repo's default branch (the keep list for contributors who never see this repo).
 
 Before deleting, ``prune --apply`` writes the tip to ``refs/archive/branches/<branch>/<date>``. That
 ref is not a branch: clones do not fetch it and the branch list does not show it, but it keeps the
@@ -37,6 +39,7 @@ Standard library only.
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import fnmatch
 import json
@@ -53,6 +56,10 @@ ROOT = Path(__file__).resolve().parents[1]
 KEEP_FILE = ROOT / "tools" / "branch-keep.txt"
 API = "https://api.github.com"
 ARCHIVE_PREFIX = "refs/archive/branches/"
+#: The pruned repo's own keep list, read from its default branch: ``<glob> <reason>`` per line.
+REPO_KEEP_PATH = ".github/branch-keep.txt"
+#: The compare API lists at most 300 files; a longer list cannot show the content is on main.
+COMPARE_FILE_LIMIT = 300
 #: Live plans files whose branch names protect a branch. Archived history does not. Files at the
 #: root (other than README.md) are the legacy files of rows open before 2026-11-11.
 LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
@@ -169,6 +176,48 @@ def keep_rules(repo_name: str) -> list[tuple[str, str]]:
     return rules
 
 
+def repo_keep_rules(gh: GitHub, default: str) -> list[tuple[str, str]]:
+    """``(glob, reason)`` lines of the pruned repo's own ``.github/branch-keep.txt``."""
+    try:
+        data = gh.call("GET", f"/contents/{REPO_KEEP_PATH}?ref={urllib.parse.quote(default)}")
+    except urllib.error.HTTPError as err:
+        if err.code == 404:
+            return []
+        raise
+    text = base64.b64decode(data["content"]).decode("utf-8")
+    rules = []
+    for line in text.splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            glob, *reason = line.split(maxsplit=1)
+            rules.append((glob, f"{REPO_KEEP_PATH}: {reason[0] if reason else 'keep list'}"))
+    return rules
+
+
+def default_tree(gh: GitHub, default: str) -> dict[str, str] | None:
+    """Path to blob sha on the default branch, or None when GitHub truncates the tree."""
+    tree = gh.call("GET", f"/git/trees/{urllib.parse.quote(default)}?recursive=1")
+    if tree.get("truncated"):
+        return None
+    return {item["path"]: item["sha"] for item in tree["tree"] if item["type"] != "tree"}
+
+
+def content_in_default(comparison: dict, tree: dict[str, str] | None) -> bool:
+    """Whether every file the branch changed since its merge base reads the same on main."""
+    files = comparison.get("files") or []
+    if tree is None or not files or len(files) >= COMPARE_FILE_LIMIT:
+        return False
+    for f in files:
+        if f["status"] == "removed":
+            if f["filename"] in tree:
+                return False
+        elif not f.get("sha") or tree.get(f["filename"]) != f["sha"]:
+            return False
+        if f["status"] == "renamed" and f.get("previous_filename") in tree:
+            return False
+    return True
+
+
 def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[str, list[Branch]]:
     info = gh.call("GET", "")
     default = info["default_branch"]
@@ -182,7 +231,14 @@ def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[st
         if pr["head"]["repo"] and pr["head"]["repo"]["full_name"] == gh.repo:
             closed_tips.setdefault((pr["head"]["ref"], pr["head"]["sha"]), pr["number"])
     names, prefixes = live_names(ROOT)
-    rules = keep_rules(gh.repo.split("/")[1])
+    rules = keep_rules(gh.repo.split("/")[1]) + repo_keep_rules(gh, default)
+    tree_cache: list[dict[str, str] | None] = []
+
+    def tree() -> dict[str, str] | None:  # the default branch's files, fetched once if needed
+        if not tree_cache:
+            tree_cache.append(default_tree(gh, default))
+        return tree_cache[0]
+
     idle_cutoff = now - dt.timedelta(days=args.grace_days)
     done_cutoff = now - dt.timedelta(days=args.done_grace_days)
     branches = []
@@ -211,13 +267,21 @@ def classify(gh: GitHub, args: argparse.Namespace, now: dt.datetime) -> tuple[st
             b.keep = f"activity within {args.done_grace_days} days"
         elif (name, sha) in closed_tips:
             b.why = f"PR #{closed_tips[(name, sha)]} closed at this tip"
-        elif gh.call("GET", f"/compare/{urllib.parse.quote(default)}...{sha}")["status"] in (
-                "behind", "identical"):
-            b.why = f"tip already in {default}"
-        elif date > idle_cutoff:
-            b.keep = f"activity within {args.grace_days} days"
         else:
-            b.why = f"no open PR, no activity for {args.grace_days} days"
+            try:
+                comparison = gh.call("GET", f"/compare/{urllib.parse.quote(default)}...{sha}")
+            except urllib.error.HTTPError as err:
+                if err.code != 404:
+                    raise
+                comparison = {"status": "unrelated"}  # no shared history with the default branch
+            if comparison["status"] in ("behind", "identical"):
+                b.why = f"tip already in {default}"
+            elif comparison.get("files") and content_in_default(comparison, tree()):
+                b.why = f"every file it changed is the same in {default}"
+            elif date > idle_cutoff:
+                b.keep = f"activity within {args.grace_days} days"
+            else:
+                b.why = f"no open PR, no activity for {args.grace_days} days"
         branches.append(b)
     branches.sort(key=lambda b: (b.keep == "", b.date))
     return default, branches

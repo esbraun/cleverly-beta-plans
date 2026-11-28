@@ -8,7 +8,7 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 
 | role | does |
 | --- | --- |
-| coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads |
+| coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads and for the "TRACKER drift" issue ([below](#keeping-tracker-current)) |
 | row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, the TRACKER row |
 | runner thread | runs one study brief on the runner model of the project instructions and reports back to the row thread ([studies](studies.md)) |
 | local Study queue thread | runs local queue items on the 16-core machine through Remote Control |
@@ -24,9 +24,13 @@ the study-run, merge, PR and testing rules, and are not repeated here.
    estimator, engine, target or option answers for each plot and each refutation, validation
    and sensitivity operation (section 6 of the planning prompt, step-prompts.md section 1). `test_sweep_coverage.py` and the plot
    result matrix in cleverly-tmle enforce the coverage half of that answer.
-3. **Plan review and remediation**, until the review says implement.
+   A docs-only row (TRACKER kind `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
+   plan and the plan review: the scope is the plan, and the implementation review still vets the
+   work. A docs row that adds code or a study takes the full path.
+3. **Plan review and remediation**, repeated until a review says implement and is clean of
+   significant issues ([below](#repeating-a-review)).
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
-   remediation**. Reviews happen on the branch, not on a PR.
+   remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
 6. **Docs review**, a required step before every cleverly-tmle PR, docs-only rows included. After
    the studies and any sync with main, run `python -m tests.docs_impact --worktree --body-file
@@ -41,6 +45,39 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 8. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
    main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
    in later PRs.
+
+### Repeating a review
+
+Every review (plan, implementation, study design, statistical claims) is repeated after its
+remediation until one comes back clean of significant issues (Eric's rule). Significant means a
+blocker or a major finding, or a blocker or should-fix in a study design review. A review whose
+findings are only minor or nits ends the loop once they are fixed, with no further review. A repeat
+review stays narrow so that it carries no unrelated context: it reads the previous review, its
+remediation table and the diff since, checks each fix and whatever the fixes touched, and does not
+re-review unchanged work. It runs as a fresh subagent, never the one that did the remediation.
+
+### Revising a plan
+
+A plan, a study design or a brief holds only its current revision. Git keeps the earlier ones, so
+the file carries no "Rev N changes" sections, struck-out text or superseded paragraphs.
+
+- **Header.** The file's first line after the title says `Rev N, YYYY-MM-DD`, and nothing else
+  about history. Decisions a later reader must not reopen are stated as current facts in the
+  plan's own sections, with their reason.
+- **One revision, one commit on main.** Each revision lands on plans `main` (its own plans PR)
+  before its review starts, with a commit title `<ID> plan rev N: <what changed>`. The review
+  pins that main commit, so the commit survives a squash merge and a branch deletion, and
+  `git log -p -- rows/<ID>/plan.md` is the revision history.
+- **What changed and why.** The remediation appends a table to the review file it answers:
+  finding id, adopted or rejected, the section changed, and the reason for each rejection. A
+  repeat review reads that table and `git diff <pinned commit> -- <plan>`.
+- **Archived rows.** `close-row` records the last plans commit in `archive/INDEX.md`; read an old
+  revision with `git show <commit>:<path>`.
+- **Plans written before this rule.** Their "Rev N changes" tables can still override text
+  in the body that was never edited (the X6 plan's body still names "rev 3's ship rule", which its
+  rev 4 table withdrew). Only the row's own thread folds them: at its next revision it brings each
+  section the tables touch up to date, deletes the superseded text, then deletes the tables.
+  Deleting a table without that fold leaves stale text that reads as current.
 
 Eric sometimes merges a PR himself before CI finishes. The thread then checks main CI and fixes
 what is red there.
@@ -67,14 +104,80 @@ what is red there.
 - A rule has one home. To change a rule, edit it there and delete the old line in the same PR.
   `tools/plans_check.py` rejects known superseded phrasing.
 
+## Keeping TRACKER current
+
+`TRACKER.md` and the row files are the only state another session sees. Work on more than one
+account means any session can stop without warning, so the plans files must be current at every
+pause, not only at the end of a row.
+
+- **Same step.** The step that changes a row's state also lands its TRACKER line, in a plans PR
+  the session merges before it goes idle: a claim, a PR opened or merged, a part or study
+  finished, a run launched, stopped or relaunched, a queue status checked, a handoff written. A
+  commit that only exists on a branch has not updated TRACKER.
+- **No plans work parked on a branch.** A plans branch with commits not in `main` has an open
+  plans PR, and the session merges it once `plans-check` is green. A progress update is meant to
+  merge, so it gets its PR at once; do not wait for the row to finish.
+- **Name what you push.** Every cleverly-tmle branch that holds work (code, results, a part
+  branch, a runner's branch) is named in the row's files, and every open cleverly-tmle PR is named
+  in the row's TRACKER status. The PR's title, body or branch names the row ID, and the row's
+  status names the PR number once it merges.
+- **Pin the commit.** Write a branch as `` `branch` @ <sha> `` (or `` `branch` (<sha> ``) when
+  its state matters; when the branch moves, the row's status and the pin move with it.
+- **Date queue statuses.** Each Study queue status carries the date it was last checked
+  (`checked 2026-11-28`). The local Study queue thread checks running items at least every two
+  days and the others every four.
+- **Resuming after a pause.** A session that picks up a row, or any session on the other account,
+  first reads the open "TRACKER drift" issue and fixes what it lists for its row.
+
+The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours (or by hand from the
+Actions tab). It checks each rule above against git and GitHub in both repos, ignoring anything younger
+than six hours, and keeps one open issue titled "TRACKER drift" with a line per finding; the
+issue closes itself on the first clean run. The coordinator reads that issue in its hourly check
+and sends each finding to the thread that owns the row, or fixes it in a plans PR when no thread
+does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
+The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
+but they run only in sessions opened in the plans repo; for cleverly-tmle sessions the workflow is
+the only guard.
+
 ## Working habits
 
 - If the permission check denies a command, stop and report it. Never retry a variant, and never
   run the denied action for another agent or session.
-- Commit and push before going idle: cloud containers are reclaimed.
+- Commit and push before going idle: cloud containers are reclaimed. Plans commits also need
+  their PR ([Keeping TRACKER current](#keeping-tracker-current)).
 - No loose ends: finish, hand off in writing, or file a TRACKER item for what remains.
 - Put no model identifiers in code, docs, commit text or PR text beyond the trailers the harness
   requires.
+
+## Reading context
+
+Every byte a session reads stays in its context until the context is summarized, and a summary
+loses detail a later step may need. Read what the step uses, and leave the rest on disk.
+
+- **Long files by section.** Plans, progress files, reviews, cleverly-tmle `docs/roadmap.md`,
+  `docs/architecture-invariants.md`, `docs/development/method-benchmarking.md`,
+  `tests/canonical/provenance-revisions.md` and `archive/tracker-history.md` run from 20 KB to
+  350 KB. List the headings (`grep -n '^#' <file>`), then read the sections the step needs with
+  a line range. A review still reads every section it judges.
+- **Current state, not history.** A plan holds its current revision
+  ([Revising a plan](#revising-a-plan)). A `progress.md` opens with a short "Current state"
+  section (status, branches with commits, open runs, next step) that the row's thread rewrites at
+  each step; dated entries follow it, and a resuming session reads them only when the current
+  state points to one.
+- **Data files.** Never print an evidence or canonical data file (`.jsonl`, `.csv`, `.parquet`,
+  `.gz`, a large `.json`): several are 30 MB to 90 MB with one record per line. Read them with a
+  script that prints the counts or rows the step needs. Search with `grep -l` or a path filter
+  before printing matching lines, so a hit inside a data file does not flood the context.
+- **Command output.** Redirect a long command to a file, check `$?`, then read only the failing
+  part (`grep -n -m 40 -E 'FAILED|ERROR|Traceback' <log>` and the lines around it). For targeted
+  pytest runs add `--tb=short -rfE`: the repo's `-ra` default also lists every skipped test.
+- **CI logs.** Read a failed job with the GitHub `get_job_logs` tool's `failed_only` and
+  `tail_lines` options (start near 150 lines), not the whole log.
+- **Polling.** A runner's check prints one short status line: whether the process is alive,
+  replicates or checkpoints done out of the total, and the last line of the log. A full log tail
+  every few minutes over a long run fills the context with repeats.
+- **Subagent reports.** A subagent writes its detail to its file and returns the verdict, the
+  findings and the file's path, so the parent reads the file only where it acts.
 
 ## Closing a row
 
@@ -92,9 +195,13 @@ Read an archived file with `git show <commit>:<path>`, using the commit in `arch
 
 Push a new branch whenever the work needs one; stale ones are cleaned up on a schedule, not by
 hand. The `branch-hygiene` workflow runs `tools/branches.py` every Monday at 06:30 UTC on both
-repos. It deletes a branch when no open pull request uses it, no live plans file names it, and
-either its tip is already in `main` or ended a closed pull request (after 3 days without a push)
-or it has had no commit or push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+repos. It deletes a branch when no open pull request uses it, no live plans file or keep list
+names it, and either its work is done (its tip is in `main`, ended a closed pull request, or every
+file it changed reads the same on `main`; after 3 days without a push) or it has had no commit or
+push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+Both repos delete a pull request's branch when it merges. cleverly-tmle's
+`docs/development/pull-requests.md` ("Branches") states the same rules for contributors outside
+this project.
 
 - While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
   local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
@@ -103,12 +210,18 @@ or it has had no commit or push for 14 days. It writes each deleted tip to `refs
   lets the runner pick the name gives a template with a fixed prefix (`band-wave2/$SHARE`,
   `x6/<shard>`), which protects every branch under that prefix.
 - A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
+  Contributors without access to this repo use `.github/branch-keep.txt` in cleverly-tmle;
+  the job reads both.
 - To bring a deleted branch back, run the workflow by hand with `restore_repo` and
   `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
   with a token. Then name it in your row's files or push to it.
 - GitHub emails the repo owner when a scheduled `branch-hygiene` run fails. A run fails, and
   deletes nothing, when more than 40 branches are stale; check its list, then dispatch it with a
   larger `max_delete`.
+- Pruning cleverly-tmle needs the `TMLE_BRANCH_TOKEN` secret in this repo (a fine-grained token
+  for esbraun/cleverly-tmle with Contents read and write and Pull requests read). Without it the
+  cleverly-tmle job only lists, and the scheduled run fails so the gap is seen. When the token
+  expires, Eric renews it under the same name.
 
 ## Handoffs
 

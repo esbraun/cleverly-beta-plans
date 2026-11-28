@@ -1,4 +1,14 @@
 
+## Runner 1 (arms 4e 4g 4d 4b 4a)
+
+- cleverly-tmle commit: 1b3fc2f1b65b19ef39d6f384969bb056fdb0b30c (main); plans main 466a558 or later.
+- Python 3.13.14, numpy 2.5.5, pandas 3.1.1, scipy 1.18.1, scikit-learn 1.9.1; `nproc --all` = 4 (4 lanes).
+- Check line for every arm: se2_over_curve_var_n 1.0, ratio_at_max 1; no fit raised and no lane log holds a traceback.
+- CPU time (sum of per-replicate cpu_seconds): 4a 19.76 h, 4b 6.62 h, 4d 0.06 h, 4e 0.03 h, 4g 0.02 h; total 26.49 CPU-h (limit 32).
+- Wall time: about 13.2 h from first launch to last replicate, including container downtime.
+- Restarts: 2 container restarts (during 4b and during 4a). Each time the same loop was relaunched and resumed from the per-draw checkpoints; no replicate was rerun or altered.
+- Each arm merged into stage4/<arm>.jsonl (400 lines, replicates 0 to 399); lane jsonl files deleted, lane logs kept.
+
 ## Runner 2 (arms 4c, 4f)
 
 - cleverly-tmle commit: 1b3fc2f (main, descendant of 454e38a). Python 3.13.14, numpy 2.5.5, scipy 1.18.1, scikit-learn 1.9.1. `nproc --all` = 4. Script run4.py unchanged, 4 lanes, 400 replicates per arm.
