@@ -7,3 +7,4 @@
 #
 # Example:
 # cleverly-tmle  gh-pages-preview  manual docs previews Eric reviews
+cleverly-tmle  claude/pgf-rule-rerun-hold  X119 (closed 2026-11-26) part (e): parametric g-formula rule-cell rerun outputs held and not adopted (existing rows' intervals differ from base); kept for audit until 2026-12-12, then delete this line
