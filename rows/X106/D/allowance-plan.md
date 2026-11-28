@@ -102,6 +102,39 @@ a run time near 24 h on striped shards. All adopted:
 - Time: about 25 CPU-h base and check, 30 to 38 CPU-h final (h1 traced alone 10 to 15 h). Two
   cloud runners, one on base and check, one on final, each four drivers.
 
+## Rev 3.2 (11-28, before any final cell is read)
+
+The base LP (per estimator: LTMLE K 1.40e7, a 15.2; SDR K 1.18e7, a 19.4) read against the check
+cells failed the RSS floor 1.10 on three LTMLE cells: n 2,000 F 1 (0.999), n 2,000 F 10 (0.984)
+and the 11-26 n 1,000 F 10 (1.042). Every traced check cell passed (2.09 to 3.49). The form review
+(Opus medium, 11-28) found:
+
+- The row variable is right: at n 2,000 and 31 bins the resident residual per training row and bin
+  is 1,065, 1,057 and 1,122 bytes at F 1, 3 and 10; nothing in the code grows with the fold count.
+  The defect is the split between K and a: the residual is sublinear in n and the bins^2 term
+  rises faster than resident memory, so the base LP takes a large K and a small a, and the F 1 and
+  F 10 cells (more training rows at the same n) fall about 10% short, beyond the 4% repeat noise.
+  Every alternative form fitted on base alone fails a check cell (0.75 to 0.94).
+- So, as rev 3.1 says, the form came back to review. Decision: keep the form
+  `K + a * n_train * bins * (bins + width + 1)`, once per fitting process (K is mostly one-time
+  native state). The check set is spent: refit on base + check + pass 2, taking each cell's
+  largest sample. No folds term (no mechanism; it gains nothing).
+- Per-estimator constants stay, because at matched cells SDR's residual exceeds LTMLE's by 9% at
+  n 2,000 and 17 to 20% at 5,000 and 10,000, beyond the noise; at n 1,000 they match. The docs say
+  the constants absorb estimator-specific resident error, not that the learner differs.
+- FACTOR: on repeats 5 the bare model reads 2.19 and the allowance adds about 1.3, so a default-
+  library fit can exceed 3.5. A separate `LEARNER_FACTOR` is set from the measured maximum over
+  every in-range default-library cell after rounding the constants, rounded up to 0.25, and the
+  refusal names it for default-library binned fits. The constants are not chosen to fit under 3.5.
+- The split cells: LTMLE all-default bounds the split (35.2 vs 32.4 MB); for SDR they match
+  (35.7 vs 35.8). The docs say "matches or bounds".
+- c13 and c14 (unpinned threads) and pass 2 finish before the constants are frozen.
+
+The sealed final set is then the one held-out test. Pre-declared outcome: if every final cell
+reads at least MARGIN traced and 1.10 resident, the constants ship. If any reads below, stop and
+take it to Eric with the readings; no third refit. The final set has no F 1, T 4, repeats 5,
+bootstrap, split or worker cell, so the docs call those readings in-sample.
+
 ## Code, tests, docs (after the runs)
 
 - `_memory_guard.py`: `LEARNER_FIXED`, `LEARNER_ALLOWANCE`, `learner_bytes(counts)`, the
