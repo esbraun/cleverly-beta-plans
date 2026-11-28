@@ -1,0 +1,21 @@
+hazard_backward              check            1 min 1.37 median 1.37 max 1.37
+hazard_backward              fitted-shape   107 min 1.35 median 1.56 max 2.27
+hazard_one_node              check            1 min 1.33 median 1.33 max 1.33
+hazard_one_node              fitted-shape   139 min 1.35 median 1.36 max 2.09
+hazard_paths                 check            1 min 1.40 median 1.40 max 1.40
+hazard_paths                 fitted-shape   185 min 1.22 median 1.39 max 2.07
+hazard_separable             fitted-shape   101 min 1.35 median 1.63 max 2.50
+ipsi                         check           15 min 1.00 median 1.65 max 1.75
+ipsi                         fitted-shape   188 min 1.35 median 1.43 max 1.80
+ltmle                        check           15 min 1.26 median 1.83 max 1.97
+ltmle                        fitted-shape   311 min 1.35 median 1.54 max 3.30
+ltmle_continuous_classifier  fitted-shape    46 min 1.34 median 1.37 max 1.55
+sdr                          check           15 min 1.16 median 1.65 max 1.88
+sdr                          fitted-shape   190 min 1.35 median 1.47 max 2.22
+sdr_continuous_classifier    fitted-shape    46 min 1.35 median 1.39 max 1.54
+rows below 1.32:
+  (0.998, 'ipsi', 5000, {'est': 'ipsi', 'T': 2, 'R': 2, 'folds': 3, 'H': 1, 'J': 1, 'B': None, 'default': True, 'boot': 0, 'repeats': 1, 'censor': False, 'n_jobs': 1})
+  (1.158, 'sdr', 5000, {'est': 'sdr', 'T': 2, 'R': 2, 'folds': 3, 'H': 1, 'J': 1, 'B': None, 'default': True, 'boot': 0, 'repeats': 1, 'censor': False, 'n_jobs': 1})
+  (1.217, 'hazard_paths', 5000, {'est': 'hz_path', 'T': 4, 'R': 8, 'folds': 3, 'H': 4, 'J': 1, 'B': None, 'default': False, 'boot': 0, 'repeats': 1, 'censor': False, 'n_jobs': 1})
+  (1.217, 'hazard_paths', 20000, {'est': 'hz_path', 'T': 4, 'R': 8, 'folds': 3, 'H': 4, 'J': 1, 'B': None, 'default': False, 'boot': 0, 'repeats': 1, 'censor': False, 'n_jobs': 1})
+  (1.263, 'ltmle', 5000, {'est': 'ltmle_surv', 'T': 2, 'R': 2, 'folds': 3, 'H': 2, 'J': 1, 'B': None, 'default': True, 'boot': 0, 'repeats': 1, 'censor': False, 'n_jobs': 1})
