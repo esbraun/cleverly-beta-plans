@@ -1,4 +1,28 @@
-# X11 parts (f4) and (j4): plan (rev 1)
+# X11 parts (f4) and (j4): plan (rev 2)
+
+## Rev 2
+
+Rev 2 resolves every finding of `rows/X11/plan-review-f4-j4.md` (0 blockers, 2 major, 6 minor,
+1 nit). All nine are adopted and none is rejected. Where a rev 1 passage conflicts with this
+table, the section named here supersedes it.
+
+| finding | decision | sections changed |
+| --- | --- | --- |
+| 1 (major): `with_treatment(Z)` keeps A's arm declaration, labels and covariate restriction | adopted. The derived design is built from scratch with `CausalData.from_arrays` (`causal_data.py:713-803`), Z under its own name, levels and codes, no known mechanism and no treatment-covariate restriction. The alias is read by Z's level label. A failed build reaches R3. W-p2 adds a fit whose A is coded `("control", "treated")` and a three-arm A at a level | 1.2 (R3), 2.3 (the reference), 3.5, 4.6 (W-p2, W-p6) |
+| 2 (major): the printed detail claims the `t` keeps its reference law, a large-sample claim with no study | adopted. The detail, the condition line and `validation-methods.md` say what the reference is and that the reading is descriptive; no sentence states the `t`'s law. Section 2.3's argument is relabelled the design reason for an efficient reference, under the rate conditions, not a calibration result. W-p4 stays a single-seed witness of the reference's direction. The reviewer's 40-dataset pilot is recorded in 2.3 | 2.3 (supersedes "Why the `t` reading still has its reference law" and the probe 7 paragraph), 3.5 (detail), 4.6 (W-p4), 5, 7 |
+| 3 (minor): docs list misses pages | adopted: `scope-and-refusals.md:116` and `:1054-1063`, the witness table `validation-methods.md:2036-2042`, the docstring `simulated_confounding.py:1855-1857` ("and repeat seeds"), the comment `:2002-2005`, the sweep docstring `_capability_sweep_support.py:540` | 3.3, 7 |
+| 4 (minor): the stratum gap range in W-f4s3 is wrong | adopted. Observed gaps in probe 3 are 0.032, 0.064, 0.055 and 0.023; the margin is 0.01, half the smallest, recorded beside the observed values | 4.1 |
+| 5 (minor): R3's witness may be unreachable | adopted. Before writing W-p6 the implementer probes for a configuration the fit admits and the derived preflight (`tmle.py:4234-4272`) refuses, and records it. If none exists, R3's preflight source is defensive and is tested by patching the preflight. The derived-data build (finding 1) is a second, reachable source of R3 and gets its own case | 1.2 (R3), 4.6 (W-p6) |
+| 6 (minor): a new public field while 3.6 says none | adopted. `SimulatedConfoundingResult.rule_replay` gets its `Parameters` entry (`simulated_confounding.py:259-290`) and is listed in 3.6 as the one public addition | 3.3, 3.6, 6.4 |
+| 7 (minor): no witness that a comparator or contrast alias gets its fit's reading | adopted as W-f4r8 and W-f4c-read | 4.2, 4.5 |
+| 8 (minor): no fold-weight witness for (f4c) | adopted. The fold-weight witness (folds of 81 and 80 rows) is extended to one (f4c) alias and to the frozen level replay | 4.3, 4.5 |
+| 9 (nit): W-f4r5's "named floor" | adopted. Under `simultaneous=False` each column is targeted on its own, so the comparator cell is asserted at `abs=1e-12`. If the probe shows otherwise, that is a defect to diagnose, not a floor to set | 4.2 |
+
+The review's answers to the open questions agree with rev 1's recommendations, and section 9
+records them. On question 1 the coordinator should tell the (n2) plan's author that this plan
+owns `_refuse_learned_rule_comparators`. On question 2 the PR body says that a roadmap rule is
+reworded. On question 3 the behaviour change goes into the release notes of the next release.
+Question 5 is closed: no reading is needed.
 
 Roadmap X11 in cleverly-tmle `docs/roadmap.md` ("### X11. Learned-policy follow-ups", the parts
 table rows (f4) at line 888 and (j4) at line 890). Base: cleverly-tmle `main` 415fca9. Every code
@@ -28,8 +52,9 @@ The base results are the repository's own written contracts, which record their 
 | cleverly-tmle `docs/roadmap.md` | "Eligibility" lines 234-372; "Definition of done" lines 373-413 | the standard steps (linearity is the one this plan adds) and "an interval or another repeated-sampling claim also needs a registered study" |
 | cleverly-tmle `docs/development/method-benchmarking.md` | line 436 | "Repeated-sampling, large-sample, and flexible-learner claims belong in a registered study" |
 
-Open question 5 lists the two readings the local research thread may confirm. Neither blocks the
-plan.
+Rev 1's open question 5 listed two optional readings. The review closed it: no reading is
+needed, because the reference's influence function and product remainder are the shipped `ey`
+contract.
 
 ## 1. Scope
 
@@ -110,16 +135,17 @@ question 3).
   is E[Y], with no counterfactual treatment dependence for a simulated common cause to move."
   Alternative: "Replay the contrast {contrast!r}, which compares the rule's value with the natural
   course." It mirrors the `NaturalCourseMean` refusal (`_simulated_confounding_request.py:1764-1775`).
-- R3 (new). The placebo reference cannot be fitted under the fit's settings (for example a level
-  $z$ with no rows in a validation fold, or a configuration the derived TMLE refuses). Reason,
+- R3 (new). The placebo reference cannot be built or fitted under the fit's settings. It has two
+  sources. One is the build of the derived design $(W, Z, Y)$ (section 3.5), which is reachable.
+  The other is the derived estimator's preflight, which may be only defensive (W-p6). Reason,
   roadmap and remedy are the inner refusal's; the condition is
   "the placebo of {estimand!r} reads its refits against the value of every rule at Z = {z:g} under
   the placebo law, E_W E(Y | Z = z, W), which a TMLE with the intermediate as the treatment
   estimates, and that fit refuses: {inner condition}". The alternative is the inner one, followed
   by "The stability tests run on this fit: refute(result, estimand={estimand!r},
-  tests=('random_common_cause', 'subset'))." It is decided before any permutation from the derived
-  estimator's preflight (`TMLE._refit_configuration_refusal`), so the capability row and the call
-  agree.
+  tests=('random_common_cause', 'subset'))." It is decided before any permutation, from the
+  derived build and the derived estimator's preflight (`TMLE._refit_configuration_refusal`,
+  `tmle.py:4234`). Neither fits a model, so the capability row and the call agree.
 - R4 (kept). The frozen replay of a fit with `repeats` above 1 keeps `learned_rule_splits`
   (`_simulated_confounding_request.py:314-326`), at a level and beside comparators too. The
   relearning replay keeps admitting `repeats` above 1.
@@ -195,14 +221,20 @@ has $E[Y] = 0.563$ and $\theta_0 = 0.295$, $\theta_1 = 0.731$).
 treatment and $W$ as the adjustment set, a statistical functional of the observed law. Its
 efficient influence function is
 $$D_\theta = \frac{1\{Z = z\}}{q(z \mid W)}\,(Y - Q_z(W)) + Q_z(W) - \theta_z,$$
-the influence function of the shipped `ey` arm mean on the derived design $(W, Z, Y)$. The
+the influence function of the shipped `ey` arm mean on the derived design $(W, Z, Y)$. That design
+is built from scratch, with $Z$ as the treatment under its own name, levels and codes, and no
+declaration carried over from $A$ (section 3.5). The
 reference $\hat\theta_z$ is the shipped TMLE of `ey[z]` on that design: the fit's own outcome
 learner (now reading $(Z, W)$), the fit's intermediate learner as the mechanism of $Z$ given $W$,
 the fit's folds, seed, report (`cv_evaluation`), targeting scheme, bounds, weights, clusters and
 strata. It is fitted once per call on the original rows and does not involve $A$, so it is
 constant across permutations, as $E_n[Y]$ is.
 
-**Why the `t` reading still has its reference law.** Write the placebo law's nuisances with a
+**Why an efficient reference (the design argument, not a calibration result).** The argument below
+is why the plan chooses an efficient reference over a plug-in. It holds under the rate conditions
+of the fit and of the reference. It is not printed and makes no claim about the `t`'s null law:
+that would be a large-sample claim, and such a claim needs a registered refuter-calibration row
+(`method-benchmarking.md:435-436`; open question 4). Write the placebo law's nuisances with a
 superscript $\pi$. A placebo draw is the shipped CV-TMLE at level $z$ on the permuted table, so
 $\hat\psi^\pi - \theta_z = P_n D^\pi + R^\pi$ with
 $D^\pi = \frac{1\{A^\pi = d^\pi(W)\}1\{Z = z\}}{g^\pi(A^\pi \mid W)\,q(z \mid W)}(Y - Q_z(W)) +
@@ -216,8 +248,7 @@ zero over permutations up to the learning of $d^\pi$ and $g^\pi$, which is secon
 spread across draws is of order $n^{-1/2}$, the spread the `t` reads. Both remainders are
 $o_P(n^{-1/2})$ under the rate conditions of the fit and of the reference TMLE. So for a fixed
 number $R$ of draws the deviation of the draws' mean from $\hat\theta_z$ is the Monte Carlo term
-plus $o_P(n^{-1/2})$, and the one-sample `t` on $R - 1$ degrees of freedom keeps the reference law
-it has with $E_n[Y]$. With no intermediate the same display holds with $D_\theta = Y - E Y$,
+plus $o_P(n^{-1/2})$. A plug-in reference would add a first-order error. With no intermediate the same display holds with $D_\theta = Y - E Y$,
 $\hat\theta = E_n[Y]$ and $R_{\rm ref} = 0$; that is the shipped case. The only new term is
 $R_{\rm ref}$, the remainder of a shipped TMLE of an arm mean, a product of the errors of
 $\hat q(z \mid W)$ and $\hat Q_z$. The step is the standard linearity step (the difference of two
@@ -226,10 +257,13 @@ asymptotically linear estimates on the same rows). No limit theorem is new.
 This is not the computed-projection case the shipped placebo withholds (`refute.py:6270-6276`,
 X82 plan 5.1.4). There the reference is a plug-in projection of the fitted regression, whose
 first-order term is not the draws' first-order term, so the mean misses it by order $n^{-1/2}$.
-Here the reference is efficient for $\theta_z$, so the first-order terms cancel. Probe 7 confirms
-it at $n = 2{,}000$ on the strong-$Z$ law with the fixture's GLM learners and 20 draws: the `t`
-against the reference reads $+0.01$ at $z = 0$ and $-1.30$ at $z = 1$, and against $E_n[Y]$ it
-reads $-53.4$ and $+49.8$.
+Here the reference is efficient for $\theta_z$, so the first-order terms cancel. Two measurements
+point the same way, and neither is calibration evidence. Probe 7, one dataset at $n = 2{,}000$ on
+the strong-$Z$ law with the fixture's GLM learners and 20 draws, gives a `t` of $+0.01$ at $z = 0$
+and $-1.30$ at $z = 1$ against the reference, and $-53.4$ and $+49.8$ against $E_n[Y]$. The
+review's pilot ran 40 datasets per law. It found pooled rejection rates of 0.050 (strong-$Z$) and
+0.037 (confounded), but per-level `t` SDs of 0.75 to 1.34 against 1.057 for $t_{19}$, each 2 to
+2.5 Monte Carlo SEs away. So the reading stays descriptive and prints no law.
 
 **Designs not chosen, and why.**
 
@@ -315,8 +349,14 @@ One shared check replaces the duplicated blocks of the two validators (`:44-103`
   `learned_rule_reading` and `optimal_rule_reading` key on it, not on the alias prefix, so a
   comparator or contrast alias of either fit gets its reading. At a level, the reading adds
   "every rule holds the intermediate at {name} = {z:g}"; the existing intermediate line (`:600-607`)
-  stays.
-- Docstring `:1855-1860`: replace the refusal sentence with the admitted compositions.
+  stays. The field gets its own `Parameters` entry in the class docstring
+  (`simulated_confounding.py:259-290`), because numpydoc reads the generated signature (review
+  finding 6).
+- Docstring `:1855-1860`: replace the refusal sentence with the admitted compositions. The
+  sentence "A learned-rule fit keeps the fit's folds and each row's realized rule" (`:1855-1857`)
+  becomes "keeps the fit's folds, its repeat seeds and each row's realized rule".
+- The comment at `:2002-2005` describes the seeds of every learned-rule replay, frozen or
+  relearning, not only the relearning one.
 
 ### 3.4 `src/cleverly/interventions/learned.py`
 
@@ -331,13 +371,20 @@ Remove `OPTIMAL_RULE_REPLAY_REGIMES_REFUSAL` and `OPTIMAL_RULE_REPLAY_STRATA_REF
     `learned_rule=None`, `interventions=()`, `natural_course=None`, `estimands=("ey",)`,
     `treatment_learner=result.estimator.intermediate_learner`, `intermediate_learner=None`; every
     other setting kept.
-  - `level_reference_data(result) -> CausalData`: `result.data` with the intermediate as the
-    treatment (`with_treatment(Z)`, intermediate removed, any treatment declaration dropped),
-    weights, clusters and strata kept.
-  - `level_reference_refusal(result, estimand) -> Refusal | None`: the derived estimator's
-    `_refit_configuration_refusal(derived data)`, wrapped as R3. No fit.
+  - `level_reference_data(result) -> CausalData`: built from scratch with
+    `CausalData.from_arrays` (`causal_data.py:713-803`), not with `with_treatment`.
+    `with_treatment` (`causal_data.py:1908-1965`) is the placebo's replacement: it requires A's
+    arm codes and keeps A's name, levels and any `with_treatment_covariates` restriction
+    (`:1867`), so it would raise on a three-arm A and mislabel a non-0/1 A. The build passes the
+    covariates $W$; $Z$ as the treatment under its own name, levels and codes; $Y$ with its
+    family and bounds; and the weights, cluster ids and strata of `result.data`. It declares no
+    known mechanism, no treatment-covariate restriction and no intermediate.
+  - `level_reference_refusal(result, estimand) -> Refusal | None`: a `DataError` or
+    `CapabilityError` from the build, or the derived estimator's
+    `_refit_configuration_refusal(derived data)`, wrapped as R3. No model is fitted.
   - `level_reference(result, estimand) -> float`: refit the derived estimator with
-    `frozen_folds` and `frozen_seeds` of every stored split and the fit's seed; read `ey[z]`, or
+    `frozen_folds` and `frozen_seeds` of every stored split and the fit's seed. It reads the
+    `ey` alias of Z's level whose code is the fit's `intermediate_value`, by Z's level label, or
     its stratum alias for a stratum alias of the fit (the stratum code of
     `_learned_rule_stratum`, `refute.py:1523-1538`); with several splits, the mean of the split
     estimates, as the learned-rule fit combines them.
@@ -353,15 +400,17 @@ Remove `OPTIMAL_RULE_REPLAY_REGIMES_REFUSAL` and `OPTIMAL_RULE_REPLAY_STRATA_REF
     before any permutation.
   - Detail (`:6311-6315`): at a level, "The reference {ref:.5g} is the TMLE of E_W E(Y | Z = z, W)
     with the intermediate as the treatment, the value of every rule at Z = {z:g} under the
-    placebo law. It is estimated on these rows, and its first-order term is the draws' own, so
-    the t keeps its reference under the rate conditions of both fits". The condition line takes
-    the same sentence. `expectation` reads `~ {ref:g} (estimated)`.
+    placebo law, estimated on these rows. The reading is descriptive". The detail states no law
+    for the `t` (review finding 2). The condition line takes the same sentence, and
+    `expectation` reads `~ {ref:g} (estimated)`.
   - Docstrings of `_learned_rule_reference` (`:1499-1520`) and `_placebo_null` updated.
 
 ### 3.6 Signatures that do not change
 
 `simulated_confounding(...)`, `refute(...)`, `ConfounderStrengthGrid`, every estimand class and
-every result class's public methods. No new public name.
+every result class's public methods. The one public addition is the field
+`SimulatedConfoundingResult.rule_replay` (`"frozen"`, `"relearned"` or `None`), documented under
+`Parameters`. No new public function, class or estimand.
 
 ## 4. Tests
 
@@ -382,7 +431,10 @@ implementation, recorded beside it in a comment (as `W_J2_SHARE` at
   `repeats=2`.
 - W-f4s3 (the stratum mask, nonzero). In one refit the marginal cell equals the share mixture of
   the stratum cells (`1e-12`), and the two stratum cells differ by more than a declared margin
-  (probe 3: 0.03 to 0.13 apart), so a replay that read the marginal for a stratum alias fails.
+  of 0.01, so a replay that read the marginal for a stratum alias fails. The margin is half the
+  smallest gap observed in probe 3, where the two stratum cells of the four cells differ by
+  0.032, 0.064, 0.055 and 0.023. Those values are recorded beside the constant, and the margin is
+  re-derived from the witness fixture's own observed gaps if the fixture differs from probe 3's.
 - W-f4s4 (one rule per fold). The refit's fold rules are one set shared by the strata, equal to
   the manual refit's, and differ from the fit's on more than 2% of entries (the relearning
   witness of `:767-777`).
@@ -409,7 +461,10 @@ and `NaturalCourse()`, and `known_regimes_strata`, all study-identified, known $
   its second call is refused with R5 before any draw (mutation control of the freeze).
 - W-f4r5 (the rule is relearned). The refit's learned column differs from the fit's on more than
   2% of entries; the frozen-rule replay of the same cell moves the rule and contrast cells by more
-  than a declared margin while the comparator cell stays within a named floor of the manual refit.
+  than a declared margin, while the comparator cell equals the manual refit's at `abs=1e-12`.
+  Under `simultaneous=False` each column is targeted on its own, so the comparator cell does not
+  read the rule. If the implementation probe shows a difference above `1e-12`, diagnose it as a
+  defect; do not set a floor.
 - W-f4r6 (the natural course). The contrast with the natural course equals the relearned value
   minus the weighted mean of the cell's perturbed outcome (`1e-12`), and moves at an outcome-only
   cell by more than a declared margin (nonzero). `ey_natural_course[...]` raises R2 before any
@@ -421,6 +476,12 @@ and `NaturalCourse()`, and `known_regimes_strata`, all study-identified, known $
   (`key.estimand == "ey_optimal_rule"`) fails the spy for the contrast alias.
 - Defect witness: the `NaturalCourse()`-only fit of probe 2 replays its contrast instead of
   raising "inconsistent optimal-rule parameter metadata".
+- W-f4r8 (the reading follows the fit, review finding 7). On the (f4b) fit the surfaces of
+  `ey_known_regime[always 1]` and `ate_optimal_rule[learned rule vs always 1]` carry the
+  `optimal_rule_reading` note and population line and not `learned_rule_reading`, and their
+  `rule_replay` is `"relearned"`. The same holds for the strata and level aliases of 4.1 and 4.4.
+  Mutation: routing a comparator alias of an optimal fit to the frozen validator gives
+  `rule_replay == "frozen"` and the wrong note, and this test fails.
 
 ### 4.3 (j4a) frozen at a level, in `tests/unit/test_simulated_confounding_learned_rule.py`
 
@@ -445,6 +506,9 @@ one beside `Static(1)`.
 - W-j4f6. A nonzero treatment strength raises R1 before any draw.
 - W-j4f7 (seeds, the frozen replay). The spy of W-f4r7 on an unseeded frozen level fit: the refit
   carries `frozen_seeds`; without them it does not reproduce the stored estimate (mutation).
+- W-j4f8 (fold weights at a level, review finding 8). On folds of 81 and 80 rows (the shipped
+  witness, `validation-methods.md:2042`) the level cell equals the mean of the fold values and
+  not the row-weighted mean.
 
 ### 4.4 (j4b) relearned at a level, in `tests/unit/test_optimal_rule_sensitivity.py`
 
@@ -462,7 +526,13 @@ intermediate=1.0)`.
 `LearnedRuleContrast(against=(Static(0), offer))` and `(NaturalCourse(),)` (the sweep fixtures at
 `_capability_sweep_support.py:1293-1311`): anchor, manual frozen refit of every alias, the
 contrast identity and column-swap margin of W-f4r3, the freeze of W-f4r4, R2, and R4 at
-`repeats=2`.
+`repeats=2`. Also:
+
+- W-f4c-fold (review finding 8). On folds of 81 and 80 rows, the frozen rule's cell and the
+  contrast cell beside `Static(0)` equal the mean of the fold values, not the row-weighted mean.
+- W-f4c-read (review finding 7). Every alias of these fits, `ey_known_regime[...]` and
+  `ate_learned_rule[...]` included, carries `learned_rule_reading` and not
+  `optimal_rule_reading`, with `rule_replay == "frozen"`.
 
 ### 4.6 (j4c) the placebo, in `tests/unit/test_learned_rule_intermediate.py`
 
@@ -474,27 +544,39 @@ $E(Y \mid Z = z)$; on the shipped strong-$Z$ law they are only 0.016 and 0.008 a
 - W-p1 (the exact law, nonzero). On each law, by the quadrature helper, $|\theta_z - E[Y]| > 0.1$
   at both levels (kept from `:919-922`), $|\theta_0 - \theta_1|$ above a declared margin, and on the
   confounded law $|\theta_z - E(Y \mid Z = z)|$ above a declared margin (target 0.05).
-- W-p2 (the reference is the derived TMLE). `level_reference` equals the `ey[z]` estimate of a
-  manual `TMLE` fit on $(W, Z, Y)$ with the fit's learners, folds and seed, bit for bit, at both
-  levels, under the fold-evaluated and the stacked report, with weights, and for each stratum
-  alias of a stacked stratified fit.
+- W-p2 (the reference is the derived TMLE). `level_reference` equals the estimate for level $z$
+  of a manual `TMLE` fit on $(W, Z, Y)$ with the fit's learners, folds and seed, bit for bit. It
+  is checked at both levels, under the fold-evaluated and the stacked report, with weights, and
+  for each stratum alias of a stacked stratified fit. Two more cases come from review finding 1.
+  One is a fit whose A is coded `("control", "treated")`: the reference reads Z's label, not A's.
+  The other is a three-arm A at a level: the derived build does not raise. In both the derived
+  design carries Z's name and levels and no restriction from A.
 - W-p3 (the reference is consistent). At $n = 20{,}000$ with correct parametric learners the
   reference is within 3 of its own SEs of $\theta_z$ at both levels (probe 7 has 0.290 against
   0.295 at $n = 2{,}000$). Mutations, each failing by more than a declared margin: $E_n[Y]$;
   the unadjusted mean of $Y$ on $Z = z$ (confounded law); the other level's reference; the
   unweighted reference on the weighted fit; the marginal reference for a stratum alias.
-- W-p4 (the placebo reads its reference). On the strong-$Z$ law at $n = 2{,}000$ with 20 draws
-  and a fixed seed, the reading's `t` lies in $[-3, 3]$ at both levels, and the same draws read
-  against $E_n[Y]$ give $|t| > 10$ (probe 7: $|t| \approx 50$). `passed is None`, the
-  `expectation` names the estimated reference, and the condition line carries the sentence of
-  section 3.5.
+- W-p4 (the reference's direction, a single-seed witness; not calibration). On the strong-$Z$
+  law at $n = 2{,}000$ with 20 draws and a fixed seed, the reading's `t` lies in $[-3, 3]$ at both
+  levels, and the same draws read against $E_n[Y]$ give $|t| > 10$ (probe 7: $|t| \approx 50$).
+  `passed is None`, the `expectation` names the estimated reference, and the detail and condition
+  line carry the sentence of section 3.5. A negative check confirms the detail contains no
+  sentence about the `t`'s law or degrees-of-freedom reference beyond the shipped
+  `_placebo_detail` wording.
 - W-p5 (aliases). The placebo runs on `ey_learned_rule[...]`, `ey_known_regime[always 1]` beside
   it, `ey_optimal_rule[...]` and each stratum alias, each against its own reference; the contrast
   still reads 0 (`:940-945`), and a fit without an intermediate still reads $E_n[Y]$
   (`:947-951`).
-- W-p6 (R3). A configuration whose derived TMLE refuses (for example a fold with no row at
-  $Z = z$, built by a declared split plan) raises R3 before any permutation
-  (`forbid_draw_and_refit`), and the capability row reads the same text.
+- W-p6 (R3, review finding 5). Two cases, each raising R3 before any permutation
+  (`forbid_draw_and_refit`) with the capability row reading the same text:
+  - The build source. A derived design that `CausalData.from_arrays` refuses, for example a
+    stratum with no row at $Z = z$ that the level fit still admits. Find it by probe and record
+    it.
+  - The preflight source. Before writing it, probe for a configuration that the level fit admits
+    and that the derived estimator's `_refit_configuration_refusal` (`tmle.py:4234`) refuses, and
+    record what was tried. If none exists, this source is defensive. Mark it so in the docstring
+    and test it by patching the preflight to return a refusal, as other defensive rows are
+    tested.
 - W-p7. The default `refute(result, estimand=...)` on a level now runs its three default tests
   (replaces `:933-935`).
 
@@ -529,8 +611,13 @@ none:
   controls) are the evidence the rule asks for.
 - The placebo of a learned-rule fit prints no verdict: a verdict needs rung `L2`, which only a
   registered refuter-calibration row gives, and no row covers a learned-rule fit
-  (`validation-methods.md:3884-3897`). The level placebo keeps that status. Its `t` is reported as
-  a descriptive statistic, and section 2.3 with W-p3 and W-p4 is its evidence.
+  (`validation-methods.md:3884-3897`). The level placebo keeps that status. Its `t` is printed as
+  a descriptive statistic, and nothing printed or documented states its null law (review finding
+  2). A sentence that the `t` keeps its $t_{R-1}$ law would be a large-sample claim, and it waits
+  for a registered refuter-calibration row (open question 4). The review's 40-dataset pilot
+  (section 2.3) shows that one probe cannot carry such a claim. Section 2.3 is the design reason
+  for an efficient reference, and W-p2 to W-p4 are exact or single-seed witnesses of the
+  reference.
 
 Study CPU-hours: 0. Fast-tier cost: about 25 new fits of 400 to 2,000 rows (0.1 to 0.3 s each,
 probe 7) plus one $n = 20{,}000$ reference fit and about 120 placebo refits; under two CPU-minutes
@@ -592,24 +679,34 @@ section 4.
 
 ### 6.4 What is added
 
-Result classes: none. New fields: `SimulatedConfoundingResult.rule_replay`,
+Result classes: none. New fields: `SimulatedConfoundingResult.rule_replay`, a public field
+documented under the class's `Parameters` (section 3.6), and the private
 `_ValidatedRequest.rule_replay`. Fitted methods, target families, estimands and support-key values:
 none. The placebo reading's rung stays descriptive.
 
 ## 7. Docs
 
 - `docs/technical-reference/validation-methods.md`: the "Learned rules" replay paragraph and table
-  (`:2022-2042`, a level and comparators, seeds, (f4c)); "The value of the optimal rule" paragraph
+  (`:2022-2042`, a level and comparators, seeds, (f4c)). Its witness table (`:2036-2042`) gains
+  the seed witness (W-j4f7) and the (f4c) fold-weight witness; "The value of the optimal rule" paragraph
   and table (`:2044-2061`, strata, comparators, a level, the new witnesses); the stops sentence at
   `:2279-2281` (drop `optimal_rule` and `learned_rule_level`); the `learned_rule_comparators` row at
   `:2298` (removed under (f4c)); the refusal rows at `:2326-2327` (removed) and new rows for R2
   and R5; the learned-rule refute paragraph at `:3962-3968` (the level reference, its condition,
-  the descriptive reading).
+  the descriptive reading). The paragraph says what the reference is and that the reading is
+  descriptive. It may give section 2.3's argument as the reason for choosing an efficient
+  reference, labelled a design argument under the rate conditions. It states no law for the `t`
+  (review finding 2).
 - `docs/technical-reference/point-treatment-tmle.md`: the optimal-value `simulated_confounding` row
   at `:2436`; the intermediate table rows at `:2598-2599`.
-- `docs/technical-reference/scope-and-refusals.md:113`: drop "the placebo and
-  `simulated_confounding` of a level with `intermediate=`" and the matching sentence; coordinate
-  with the (n2) plan, which edits the same row.
+- `docs/technical-reference/scope-and-refusals.md`. In row `:113`, drop "the placebo and
+  `simulated_confounding` of a level with `intermediate=`" and the matching sentence. In row `:116`
+  (the value of the optimal rule), drop "`simulated_confounding` beside known regimes, with strata
+  or with an intermediate" and "The replay ... does not rebuild known regimes, strata or a level of
+  an intermediate". In `:1054-1063`, drop the learned-rule and optimal-rule compositions from the
+  fit-wide stops. Edit rows 113 and 116 together with the (n2) plan, which edits the same rows.
+- `tests/unit/_capability_sweep_support.py:540`: the `fit_learned_rule_level` docstring no longer
+  says `simulated_confounding` "refuses the level by name (X11 (j4))".
 - `docs/technical-reference/evidence.md`: the rows for `test_learned_rule_intermediate.py`
   (`:206`), and rows naming the replay witnesses in `test_optimal_rule_sensitivity.py` and
   `test_simulated_confounding_learned_rule.py`.
@@ -663,21 +760,28 @@ release.
    It refuses the frozen replay of a learned-rule value beside comparators and cites X11 (n2), but
    (n2)'s row holds only bound work. Recommendation: this plan owns it as (f4c), because it is a
    replay built from the same freeze as (f4b); the (n2) plan should leave it alone, and its text's
-   citation goes away with it.
+   citation goes away with it. The review agrees. The coordinator tells the (n2) plan's author,
+   so that neither plan edits the refusal.
 2. **The X11 header** (`roadmap.md:877-878`) asks every part for a registered study. Recommendation:
    reword to "its own contract and witnesses, and a registered study for each interval or other
    repeated-sampling claim", matching Eligibility, since (f3)'s replay already shipped without
-   one and this plan's parts carry no such claim.
+   one and this plan's parts carry no such claim. The PR body says that a roadmap rule is
+   reworded.
 3. **The frozen replay's seeds.** The plan makes every learned-rule replay pass the fit's repeat
    seeds (section 1.1), which changes the shipped frozen replay on an unseeded fit with a
    stochastic learner: its cells stop carrying learner-seed noise. Recommendation: adopt it; the
    frozen replay already freezes the folds for the same reason, and the docs' "keeps the fit's
-   folds" becomes "folds and repeat seeds".
+   folds" becomes "folds and repeat seeds". The review verified it: with the seeds, an unseeded
+   random forest reproduces the stored estimate exactly, and without them it moves by 6.4e-4.
+   Record it as a behaviour change in the next release's notes.
 4. **A verdict for the learned-rule placebo.** No refuter-calibration row covers any learned-rule
    placebo, with or without an intermediate. Recommendation: no verdict in this row. A verdict is
    a new repeated-sampling claim for every learned-rule placebo, a refuter-calibration study's
-   subject, and the level placebo should not be the only learned-rule placebo with one.
-5. **Readings for the local research thread** (not blocking): (a) van der Laan and Rubin (2006),
+   subject, and the level placebo should not be the only learned-rule placebo with one. By the
+   same rule, the level placebo prints no law for its `t` (review finding 2).
+5. **Readings for the local research thread.** Closed in rev 2: the review found none needed,
+   because the arm-mean influence function and its product remainder are the shipped `ey`
+   contract. The rev 1 text follows for the record. (Not blocking:) (a) van der Laan and Rubin (2006),
    DOI 10.2202/1557-4679.1043, Section 4.2, to confirm that the remainder of the reference TMLE is
    the product form section 2.3 states; (b) a published statement of the efficient influence
    function of $E_W E(Y \mid Z = z, W)$, for example van der Laan and Rose (2011), *Targeted
