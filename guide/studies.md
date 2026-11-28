@@ -12,7 +12,8 @@ instructions ("Studies", "Local runs") say who runs what on which model and win 
    reading (below).
 2. **Design review.** A review on the review model of the project instructions checks the design before any run or rerun: the law,
    whether each control can show its failure, the ladder and cell sizes, replication counts and
-   pass probability, and whether every check has something to measure. Fix findings first.
+   pass probability, and whether every check has something to measure. Fix findings first, and
+   repeat the review until it is clean ([process](process.md#repeating-a-review)).
    `step-prompts.md` section 7 is the review template.
 3. **Smoke.** Smoke the shared driver on cheap cells before briefing a runner, with at least two
    replicates per group.

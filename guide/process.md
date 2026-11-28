@@ -24,9 +24,13 @@ the study-run, merge, PR and testing rules, and are not repeated here.
    estimator, engine, target or option answers for each plot and each refutation, validation
    and sensitivity operation (section 6 of the planning prompt, step-prompts.md section 1). `test_sweep_coverage.py` and the plot
    result matrix in cleverly-tmle enforce the coverage half of that answer.
-3. **Plan review and remediation**, until the review says implement.
+   A docs-only row (TRACKER kind `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
+   plan and the plan review: the scope is the plan, and the implementation review still vets the
+   work. A docs row that adds code or a study takes the full path.
+3. **Plan review and remediation**, repeated until a review says implement and is clean of
+   significant issues ([below](#repeating-a-review)).
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
-   remediation**. Reviews happen on the branch, not on a PR.
+   remediation**, repeated the same way. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
 6. **Docs review**, a required step before every cleverly-tmle PR, docs-only rows included. After
    the studies and any sync with main, run `python -m tests.docs_impact --worktree --body-file
@@ -41,6 +45,16 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 8. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
    main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
    in later PRs.
+
+### Repeating a review
+
+Every review (plan, implementation, study design, statistical claims) is repeated after its
+remediation until one comes back clean of significant issues (Eric's rule). Significant means a
+blocker or a major finding, or a blocker or should-fix in a study design review. A review whose
+findings are only minor or nits ends the loop once they are fixed, with no further review. A repeat
+review stays narrow so that it carries no unrelated context: it reads the previous review, its
+remediation table and the diff since, checks each fix and whatever the fixes touched, and does not
+re-review unchanged work. It runs as a fresh subagent, never the one that did the remediation.
 
 Eric sometimes merges a PR himself before CI finishes. The thread then checks main CI and fixes
 what is red there.

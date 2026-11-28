@@ -10,6 +10,7 @@ decision, edit its line here and delete the old one in the same plans PR.
 
 | date | decision |
 | --- | --- |
+| 2026-11-27 | Lighter path for low-risk work (decision card in thread "Align PR workflow with plans repo"): docs-only rows with a `scope.md` skip the plan and plan review; runner threads and subagents read only their brief; review prompts drop checks the row's kind leaves nothing to check; the statistical-claim review runs only when a diff adds or changes a claim. Rules in `guide/process.md` and `guide/step-prompts.md`. |
 | 2026-11-27 | Claude's pull requests are assigned to Eric but never sent to him for review; they merge on green CI by the merge rules in `guide/step-prompts.md` ("we dont need me to review Claude's PR's"). |
 | 2026-11-26 | Every new tutorial joins one topic page under `docs/examples/topics/` and that topic's list in `docs/examples/index.md` (topic navigation, cleverly-tmle #864); `tests/unit/test_examples_navigation.py` enforces it. |
 | 2026-11-25 | Example notebooks keep the main-path word limit (2,000 words; 2,600 for the four multi-analysis pages). A notebook over it is trimmed, and new checks and analyses go after its "Go deeper" heading (decision card in thread "Audit docs and add priority roadmap rows"). |

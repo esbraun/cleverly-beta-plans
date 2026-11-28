@@ -4,8 +4,8 @@ Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cle
 holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
 finished rows. Plans never enter a cleverly-tmle commit.
 
-Authority, highest first: Eric's words in the thread; Eric's project instructions (project
-settings); the files under `guide/`; everything else. Git and GitHub are the final word on state.
+Authority, highest first: Eric's words in the thread; Eric's project settings (the project
+instructions and the project topic); the files under `guide/`; everything else. Git and GitHub are the final word on state.
 
 ## First steps of a session
 
@@ -15,6 +15,9 @@ settings); the files under `guide/`; everything else. Git and GitHub are the fin
 4. In cleverly-tmle, read `CLAUDE.md`, then build the venv
    ([guide/environment.md](guide/environment.md#cloud-sessions)).
 5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
+
+Runner threads and subagents skip these steps and read only their brief, so they carry no context
+their step does not use.
 
 ## Where to look
 
