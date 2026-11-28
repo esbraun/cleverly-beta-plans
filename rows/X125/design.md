@@ -537,6 +537,48 @@ ceiling ≈ 44. Under 24 hours either way, so it runs in the cloud. The CSVs spl
 configuration project to 59 MB each at 6,000 and 77 MB at 8,000, under the 90 MB stop. The
 extension is 4,000 × 2 configurations ≈ 2.7 vCPU-h, about 45 minutes on 4 vCPUs.
 
+## 9b. Rev 3.1: the declaration (2026-11-28)
+
+**Extension 1** (brief 1b, `287cbcf8c`, 4,000 fresh draws) read cross-fitted X5 at SE ratio
+1.040 and stopped the rule (best pass 0.72 at 8,000). At that reading's own uncertainty no R up
+to 20,000 sized the family, so Eric chose a second extension. **Extension 2** (brief 1c,
+`6098a9d86`, 8,000 fresh draws, replicates 800 to 8,799) reads:
+
+| arm | coverage | SE ratio | kappa |
+| --- | --- | --- | --- |
+| X1 in sample | 0.9465 | 0.984 | 0.725 |
+| X5 in sample | 0.9485 | 1.003 | 0.699 |
+| X1 cross-fitted | 0.9506 | 1.001 | 0.731 |
+| X5 cross-fitted | 0.9544 | 1.034 | 0.750 |
+
+`nulls_beside_signals` FWER at α = 0.05 / 0.10 on the same 8,000 draws: 0.0546 / 0.1098 in
+sample, 0.0446 / 0.0938 cross-fitted; it enters the planning as the largest reading.
+
+The cross-fitted X5 arm's SE reads 3.4% high on 8,000 draws. It sits inside [0.93, 1.07] and
+binds only because the band edge is 0.036 away; its mechanism is not isolated. Every arm is
+inside both bands. **Declared reading of its likeliest red** (re-review S1b): if cross-fitted
+X5 crosses the 1.07 edge, its SE-ratio interval excludes 1, so under the guide it is a defect
+suspect, not a finite-sample red. Its diagnosis starts from these readings and asks whether the
+fold-wise variance estimate of the per-candidate TMLE overstates the variance; a defect is fixed
+in the estimator under a fresh declaration, and an unfixed one never ends as an owner row. The
+same reading is in `tests/canonical/variable_importance/regenerate.py` (`013b36b86`).
+
+**Declared R = 12,000** (`declared_replicates`, pass 0.954; 10,000 gives 0.930). Eric's choice
+of 2026-11-28 covered R up to about 19,000, so `MAXIMUM_REPLICATES` is now 20,000. Changes in
+the declaration commit:
+
+- `DECLARED_REPLICATES = 12_000`; the design test checks it equals the rule on the committed
+  pilot and extension.
+- The replicates record is split by configuration and law (12 files, each about 24 MB at
+  12,000); one file per configuration would be about 115 MB.
+- The run's CPU ceiling is 75 vCPU-hours.
+
+**Compute**: properties 12,000 × 5 gated laws × (0.79 + 1.6) CPU-s ≈ 39.8 vCPU-h;
+`collinear_pair` 0.7; primaries 1,600 × 6 laws ≈ 6.4; witness 0.7; summaries 0.5; total ≈ 48,
+≈ 60 with 25% overhead, about 15 hours of wall time on a 4-vCPU runner. Under 24 hours, so it
+runs in the cloud (brief 2). The pre-run smoke projects each replicates file at 21.6 to
+23.4 MB and `property-replicates.parquet` at 35 MB.
+
 ## 10. Method switches (B4)
 
 Any later change of the shipped adjustment (BH to BY, max-T to another procedure, or a change of

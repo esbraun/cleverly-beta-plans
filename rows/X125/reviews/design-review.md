@@ -622,3 +622,128 @@ All fixed before the extension, at cleverly-tmle `6cfe8d16c`:
 - S4: wording corrected; an n-scaling check (n = 2,000 and 8,000 in sample, 3,200 draws each) runs on the probe stream.
 - N1: CPU ceiling 50; sizes and CPU restated in §9a.
 - N2: brief 1b names its commit and the expected RuntimeError; the "no extension" assertion is dropped from the design test; brief 2 gains a pre-run smoke and a generated file list.
+## Declaration re-review (rev 3.1, 2026-11-28)
+
+# X125 declaration re-review (rev 3.1, commit 763bb356b)
+
+**Verdict: run after fixes.** 0 blockers, 2 should-fix, 4 nits. Nothing found forces a rerun of
+anything already run. Both should-fix items are a brief edit and a docstring commit. The docstring
+commit changes the `<COMMIT>` that brief 2 names.
+
+Reviewed: `git diff 6cfe8d16c..763bb356b`, plans `rows/X125/design.md` §9a and §9b (uncommitted
+rev 3.1), `rows/X125/runner-briefs.md` brief 2 (uncommitted), `tests/studies/variable_importance*.py`,
+`tests/canonical/{declared_run,regenerate}.py`, `tests/canonical/variable_importance/regenerate.py`.
+Probes are in `/tmp/claude-0/x125-rereview/probe{1..4}.py`. Logs: `design-test.log`, `smoke.log`.
+
+## 1. Declared R and the diff: no finding
+
+- `declared_replicates(read_pilot(), read_extension())` at this commit returns **(12000, 0.9535)**.
+  10,000 gives 0.930 and 11,600 gives 0.948, so 12,000 is the smallest passing multiple of 400.
+  The margin over 0.95 is about 3 Monte Carlo SEs of the 40,000-draw `calibration_pass`, and the
+  result is deterministic per R. Every extension `coverage_by_configuration` row reads
+  `replicates = 8000`. Planning FWER is the maximum of oracle, pilot and extension, as declared.
+- `pytest tests/unit/test_variable_importance_design.py`: 41 passed. The new test ties
+  `DECLARED_REPLICATES` to the rule.
+- What the diff changes: `DECLARED_REPLICATES` 12,000, `MAXIMUM_REPLICATES` 20,000 (Eric's range),
+  `PILOT_EXTENSION_REPLICATES` 8,000 (commit 85a65e77a, described in §9b), `RUN_CPU_CEILING_HOURS`
+  75, `REPLICATES_FILES` keyed by (configuration, law), `split_records`, `projected_megabytes`, a
+  docstring and the tests. Unchanged: fits, learners, n, laws, property, primary, pilot and
+  extension seed streams, gates, margins, cells, `PRIMARY_REPLICATES` 1,600, reported and witness
+  counts. Nothing result-determining is changed beyond what §9b lists.
+
+## 2. Pass probabilities at R = 12,000 and R_primary = 1,600: no finding
+
+| group (per configuration unless noted) | pass |
+| --- | --- |
+| `fwer_calibration` bands (planning 0.055 / 0.111 independent_null, 0.0525 / 0.1009 negative_pairs) | ≥ 0.99999 |
+| `family_wise_error` ceilings and FWER controls | ≥ 0.99999 |
+| `power` floors and `one_sided` controls | ≥ 0.99999 |
+| `interval_calibration` shrunken_se and noise controls | ≥ 0.99999 |
+| 120 primary coverage floors at 1,600, both configurations together | 0.99977 (0.878 at 1,000) |
+| four calibration arms, pooled predictive | 0.9537 |
+| of which cross-fitted X5 alone (others set to target) | 0.955. The other three arms are ≥ 0.9999 |
+| **family** | **0.9535** |
+
+Family chance of a false red: **0.047** under the declared predictive rule. Nearly all of it is the
+cross-fitted X5 SE ratio crossing the 1.07 edge. If the extension readings are taken as the
+truth (plug-in), the chance is 0.0044 (X5-cf plug-in pass 0.9958). The arm's sensitivity to its
+true ratio is steep: pass 0.9995 at a ratio of 1.03, 0.96 at 1.04, 0.86 at 1.045 and 0.64 at
+1.05. The 8,000-draw reading is 1.034 with SD about 0.008.
+
+## 3. Red-cell reading: should-fix S1
+
+The §9a reading (the guide's rule) is declared, but it has two gaps:
+
+- **S1a.** `tests/canonical/variable_importance/regenerate.py` still carries the rev-2 "Red-row
+  reading, declared before any run". It says a red `interval_calibration` row is finite-sample
+  when "its interval contains the planning value". §9a says the SE-ratio 99% interval must
+  contain 1 and the coverage must be consistent with 0.95. The committed record therefore
+  declares two different readings. **Fix:** replace that paragraph with the §9a reading, or a
+  pointer to it, before the run. This is a result-neutral docstring edit, and it moves `<COMMIT>`.
+- **S1b.** The most likely red (about 4.5%) is cross-fitted X5 failing the *upper* SE-ratio edge.
+  Its interval would then exclude 1, so the guide makes it a defect suspect. But §9b already
+  calls the 3.4% excess "a finite-sample feature of fold-wise variance estimation", and §9a's
+  red-cell paragraph discusses only the in-sample arms. **Fix:** add one sentence to §9b
+  declaring how an upper-edge red of a cross-fitted arm reads (under the guide, a defect suspect)
+  and where its diagnosis starts (the two extension readings, 1.040 at 4,000 and 1.034 at 8,000,
+  and the fold-wise variance estimator). No margin moves.
+
+## 4. Seeds: no finding
+
+`test_every_seed_of_the_declared_run_is_distinct` covers property replicates 0 to 19,999 of all
+six laws, 1,600 primaries per law, pilot 0 to 799 per law, and extension 800 to 8,799. It passes.
+I recomputed the set directly: 142,400 seeds, all distinct. The seeds are 32-bit
+(`generate_state(1)`), so the collision-free result is particular to these labels; the test
+guards it. Extension 1 (800 to 4,799) is a subset of extension 2. Outside the test, the plans
+probe streams (`probe/rev3-coverage[/n2000|/n8000]`) share one seed with a used property seed:
+probe n=2000 in_sample r=2902 and `dobriban_like` r=11,768. The law and n differ, so the data
+differ, and the probe enters no verdict. Not a finding.
+
+## 5. Artifact split and brief 2 mechanics: should-fix S2, nits
+
+- The pre-run smoke runs at this commit: `exit 0`, "identity gate: passed", 24 fits at 1.19 s
+  per fit, 0 failure records. Projections: 21.6 MB per replicates file (23.4 MB for the two
+  `nulls-beside-signals` files, which carry the witness), 1.8 MB per `collinear-pair` file, and
+  `property-replicates.parquet` 35.4 MB. All are under 90 MB.
+- `generate_property_artifacts(budget=1)` (14 fits) returns exactly the 12 names of
+  `STUDY.property_artifacts`. Witness records land in the `nulls-beside-signals` files, and every
+  file is non-empty and writes. `regenerate._property_artifacts` checks
+  `set(extras) == set(record.property_artifacts)`. The output `paths` and `publish_run`'s copy list
+  both include `property_artifacts`, so all 12 are written and copied.
+- The guard passes: HEAD 763bb356b equals `origin/claude/x125-max-t`, and the tree is clean.
+  `declared` takes `--output` and `--jobs`, refuses a non-empty output (hence `vi-run-2`, `-3`),
+  and the resume key does not include the output path, so a relaunch reuses checkpoints. The
+  relaunch-trap step is harmless. Under the declared form the tree gets files only at the end,
+  through the copy.
+- **S2 (should-fix). Brief 2 does not cover a red gated cell.** With `publication_policy="gated"`,
+  a red cell makes the driver copy every file into `tests/canonical/variable_importance/` and
+  then raise `RuntimeError("... gates failed: ...")`, so the run exits nonzero. Brief 2 commits
+  only "on success", and its failure bullet says to stop on a traceback. A runner would stop
+  without committing a valid 15-hour result. If the container is then reclaimed, the run has to
+  be repeated. **Fix:** add a bullet to brief 2: when `run.log` shows "copied N files" followed by
+  "gates failed", treat it as a result. Commit and push exactly the untracked list, as on
+  success, and report the failed-gate text verbatim without interpreting it. Brief 1b handles its
+  expected `RuntimeError` the same way.
+
+## 6. Anything that forces a rerun
+
+Nothing beyond S2. The compute (about 48 vCPU-h, about 60 with overhead) matches the smoke's
+1.19 s per fit times about 143,200 fits. That is 120,000 gated property fits, 2,000
+`collinear_pair` fits, 2,000 witness fits and 19,200 primary fits, giving 47 vCPU-h, under the
+75 ceiling.
+
+## Nits
+
+- N1. Brief 2's ceiling has no executable test: no command prints a projected total. Add: stop
+  if the smoke's "s per fit" × 143,200 / 3,600 > 75, that is, above about 1.88 s per fit.
+- N2. Stale docstrings: `regenerate.py` says "Declared, not run ... `requested` refuses the property
+  phase". The module docstring of `variable_importance.py` says the extension reads "4,000 draws".
+  Fold both into the S1a commit.
+- N3. §9b projects `property-replicates.parquet` at about 62 MB. The smoke measures 35 MB.
+- N4. Brief 2 could list the twelve file names exactly. They are hyphenated
+  (`...-in-sample-nulls-beside-signals.csv`), not `<configuration>-<law>` with underscores. It
+  could also ask for `property_passed` beside `passed`, since the gate reads both.
+
+### Disposition (row thread)
+
+S1a fixed in `013b36b86` (regenerate.py reading). S1b declared in design §9b. S2 added to brief 2 ("Red gates are a result"). Nits: CPU-ceiling test added to brief 2; docstrings fixed; §9b parquet estimate corrected.
