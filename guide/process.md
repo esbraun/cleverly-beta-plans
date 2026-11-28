@@ -126,6 +126,37 @@ the only guard.
 - Put no model identifiers in code, docs, commit text or PR text beyond the trailers the harness
   requires.
 
+## Reading context
+
+Every byte a session reads stays in its context until the context is summarized, and a summary
+loses detail a later step may need. Read what the step uses, and leave the rest on disk.
+
+- **Long files by section.** Plans, progress files, reviews, cleverly-tmle `docs/roadmap.md`,
+  `docs/architecture-invariants.md`, `docs/development/method-benchmarking.md`,
+  `tests/canonical/provenance-revisions.md` and `archive/tracker-history.md` run from 20 KB to
+  350 KB. List the headings (`grep -n '^#' <file>`), then read the sections the step needs with
+  a line range. A review still reads every section it judges.
+- **Current state, not history.** A plan holds its current revision. What changed between
+  revisions goes in the review's remediation table and the commit message, not in "Rev N changes"
+  sections that every later reader pays for. A `progress.md` opens with a short "Current state"
+  section (status, branches with commits, open runs, next step) that the row's thread rewrites at
+  each step; dated entries follow it, and a resuming session reads them only when the current
+  state points to one.
+- **Data files.** Never print an evidence or canonical data file (`.jsonl`, `.csv`, `.parquet`,
+  `.gz`, a large `.json`): several are 30 MB to 90 MB with one record per line. Read them with a
+  script that prints the counts or rows the step needs. Search with `grep -l` or a path filter
+  before printing matching lines, so a hit inside a data file does not flood the context.
+- **Command output.** Redirect a long command to a file, check `$?`, then read only the failing
+  part (`grep -n -m 40 -E 'FAILED|ERROR|Traceback' <log>` and the lines around it). For targeted
+  pytest runs add `--tb=short -rfE`: the repo's `-ra` default also lists every skipped test.
+- **CI logs.** Read a failed job with the GitHub `get_job_logs` tool's `failed_only` and
+  `tail_lines` options (start near 150 lines), not the whole log.
+- **Polling.** A runner's check prints one short status line: whether the process is alive,
+  replicates or checkpoints done out of the total, and the last line of the log. A full log tail
+  every few minutes over a long run fills the context with repeats.
+- **Subagent reports.** A subagent writes its detail to its file and returns the verdict, the
+  findings and the file's path, so the parent reads the file only where it acts.
+
 ## Closing a row
 
 The PR that finishes a row (or the first plans PR after its cleverly-tmle merge) does all of this,

@@ -41,8 +41,10 @@ When: Prepended to every subagent prompt below, with the braces filled in.
 <environment>
 Repo: /home/user/cleverly-tmle, branch {BRANCH}. It holds `cleverly`, a TMLE library.
 Venv: .venv/bin/python. Plans repo (private): /home/user/cleverly-beta-plans.
-Read the repo's CLAUDE.md, then the guide/ file this step names. They hold the working rules;
-this prompt adds only the step.
+The repo's CLAUDE.md is already in your context; read the guide/ file this step names, by
+section when it is long. They hold the working rules; this prompt adds only the step.
+Never print a data file (.jsonl, .csv, .parquet, .gz): summarize it with a script. Report the
+verdict, the findings and the path of any file you wrote; the detail stays in the file.
 Machine: 4 vCPU and 16 GB RAM. A foreground command stops at 10 minutes, so run anything longer in
 the background with its output redirected to a file, then check its exit status. Do not pipe a run
 into tail or head: the pipe reports tail's exit status and hides a traceback.
