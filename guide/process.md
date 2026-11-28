@@ -84,20 +84,23 @@ pause, not only at the end of a row.
   branch, a runner's branch) is named in the row's files, and every open cleverly-tmle PR is named
   in the row's TRACKER status. The PR's title, body or branch names the row ID, and the row's
   status names the PR number once it merges.
-- **Pin the commit.** Write a branch as ``branch` @ <sha>` (or ``branch` (<sha>`) when its state
-  matters; when the branch moves, the row's status and the pin move with it.
+- **Pin the commit.** Write a branch as `` `branch` @ <sha> `` (or `` `branch` (<sha> ``) when
+  its state matters; when the branch moves, the row's status and the pin move with it.
 - **Date queue statuses.** Each Study queue status carries the date it was last checked
   (`checked 2026-11-28`). The local Study queue thread checks running items at least every two
   days and the others every four.
 - **Resuming after a pause.** A session that picks up a row, or any session on the other account,
   first reads the open "TRACKER drift" issue and fixes what it lists for its row.
 
-The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours and on each push to
-`main`. It checks each rule above against git and GitHub in both repos, ignoring anything younger
+The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours (or by hand from the
+Actions tab). It checks each rule above against git and GitHub in both repos, ignoring anything younger
 than six hours, and keeps one open issue titled "TRACKER drift" with a line per finding; the
 issue closes itself on the first clean run. The coordinator reads that issue in its hourly check
 and sends each finding to the thread that owns the row, or fixes it in a plans PR when no thread
 does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
+The plans session hooks also stop a turn that ends with plans changes uncommitted or unpushed,
+but they run only in sessions opened in the plans repo; for cleverly-tmle sessions the workflow is
+the only guard.
 
 ## Working habits
 

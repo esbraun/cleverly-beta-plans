@@ -132,6 +132,8 @@ def unlanded_work() -> str:
     upstream = git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
     branch = git("rev-parse", "--abbrev-ref", "HEAD")
     if not upstream:
+        if git("branch", "-r", "--contains", "HEAD"):
+            return ""  # pushed under another name or without tracking
         ahead = git("rev-list", "--count", "origin/main..HEAD") or "0"
         return f"{ahead} commit(s) on {branch} that were never pushed" if ahead != "0" else ""
     ahead = git("rev-list", "--count", f"{upstream}..HEAD") or "0"

@@ -109,9 +109,35 @@ def live_text(root: Path) -> str:
     return "\n".join(parts)
 
 
+#: What may sit between two PR numbers of one run ("plans #645, review procedure #646").
+RUN_GAP = re.compile(r"[^.;:()#\n]{0,30}")
+
+
+def pr_refs(text: str) -> list[tuple[str, int, int, int]]:
+    """``(repo, number, start, end)`` per PR number; ``repo`` is ``plans`` or ``tmle``.
+
+    A number without a repo word takes the repo of the number just before it when only a short
+    gap without sentence punctuation separates them, so "plans #645, review procedure #646" reads
+    both as plans PRs. Any other bare number is a cleverly-tmle PR.
+    """
+    out = []
+    prev_repo, prev_end = "tmle", -10**9
+    for m in PR_REF.finditer(text):
+        word = m.group(1)
+        if word:
+            repo = "plans" if word == "plans" else "tmle"
+        elif prev_end >= 0 and RUN_GAP.fullmatch(text, prev_end, m.start()):
+            repo = prev_repo
+        else:
+            repo = "tmle"
+        out.append((repo, int(m.group(2)), m.start(), m.end()))
+        prev_repo, prev_end = repo, m.end()
+    return out
+
+
 def tmle_pr_numbers(text: str) -> set[int]:
     """PR numbers ``text`` names, other than those it marks as plans PRs."""
-    return {int(m.group(2)) for m in PR_REF.finditer(text) if m.group(1) != "plans"}
+    return {n for repo, n, _, _ in pr_refs(text) if repo == "tmle"}
 
 
 def id_pattern(row_id: str) -> re.Pattern[str]:
@@ -123,6 +149,19 @@ def id_pattern(row_id: str) -> re.Pattern[str]:
 def rows_named(text: str, row_ids: set[str]) -> set[str]:
     """Open row ids that ``text`` names."""
     return {r for r in row_ids if id_pattern(r).search(text)}
+
+
+def pr_rows(pr: dict, row_ids: set[str]) -> set[str]:
+    """Open rows a PR belongs to: named in its title or branch, or as "row X6" in its body.
+
+    A body that only mentions another row for context ("see X6") does not count.
+    """
+    found = rows_named(" ".join([pr.get("title") or "", pr["head"]["ref"]]), row_ids)
+    body = pr.get("body") or ""
+    for r in row_ids - found:
+        if re.search(rf"\b(?:row|roadmap item|item|part of)\s+{re.escape(r)}(?![0-9A-Za-z])", body, re.I):
+            found.add(r)
+    return found
 
 
 def row_text(root: Path, tracker: str, row_id: str) -> str:
@@ -169,23 +208,34 @@ def listed_open(tracker: str) -> list[tuple[str, int]]:
     out = []
     for heading in ("## In flight", "## Open rows", "## Study queue"):
         for line in section(tracker, heading).splitlines():
-            for m in PR_REF.finditer(line):
-                before = line[max(0, m.start() - 30):m.start()]
-                if OPEN_BEFORE.search(before) or OPEN_AFTER.match(line, m.end()):
-                    out.append(("plans" if m.group(1) == "plans" else "tmle", int(m.group(2))))
+            for repo, number, start, end in pr_refs(line):
+                before = line[max(0, start - 30):start]
+                if OPEN_BEFORE.search(before) or OPEN_AFTER.match(line, end):
+                    out.append((repo, number))
     return list(dict.fromkeys(out))
 
 
-def newest_date(cell: str, today: dt.date) -> dt.date | None:
-    """The latest date written in ``cell``: full ``YYYY-MM-DD`` or ``MM-DD`` of this year."""
-    dates = [dt.date.fromisoformat(d) for d in DATE.findall(cell)]
-    stripped = DATE.sub("", cell)
-    for month, day in SHORT_DATE.findall(stripped):
+CHECK_WORD = re.compile(r"\bcheck(?:ed)?\b", re.I)
+
+
+def _dates(text: str, today: dt.date) -> list[dt.date]:
+    dates = [dt.date.fromisoformat(d) for d in DATE.findall(text)]
+    for month, day in SHORT_DATE.findall(DATE.sub("", text)):
         try:
-            d = dt.date(today.year, int(month), int(day))
+            dates.append(dt.date(today.year, int(month), int(day)))
         except ValueError:
             continue
-        dates.append(d if d <= today else d.replace(year=today.year - 1))
+    return [d for d in dates if d <= today]  # "done about 11-30" is a forecast, not a check
+
+
+def newest_date(cell: str, today: dt.date) -> dt.date | None:
+    """When ``cell`` says it was last checked.
+
+    The latest date within 25 characters after "check" or "checked" wins; without one, the latest
+    date anywhere in the cell. Dates after today are forecasts and never count.
+    """
+    checked = [d for m in CHECK_WORD.finditer(cell) for d in _dates(cell[m.end():m.end() + 25], today)]
+    dates = checked or _dates(cell, today)
     return max(dates) if dates else None
 
 
@@ -240,15 +290,24 @@ class Repo:
                            if p["head"]["repo"] and p["head"]["repo"]["full_name"] == gh.repo}
         self.closed_tips = {(p["head"]["ref"], p["head"]["sha"]) for p in self.closed_prs}
         self.branches = {b["name"]: b["commit"]["sha"] for b in gh.pages("/branches")}
+        # One paged call gives the last push of every branch pushed this month, instead of one
+        # call per branch: the GITHUB_TOKEN budget is 1,000 calls an hour.
+        self.pushed: dict[str, dt.datetime] = {}
+        for event in pages_until(gh, "/activity?time_period=month", 1000):
+            ref = event.get("ref") or ""
+            if ref.startswith("refs/heads/"):
+                name, when = ref[len("refs/heads/"):], parse_time(event["timestamp"])
+                self.pushed[name] = max(when, self.pushed.get(name, when))
         self._dates: dict[str, dt.datetime] = {}
 
     def tip_date(self, name: str) -> dt.datetime:
+        """The branch's last activity: its last push this month, else its tip's commit date."""
+        if name in self.pushed:
+            return self.pushed[name]
         sha = self.branches[name]
         if sha not in self._dates:
             commit = self.gh.call("GET", f"/commits/{sha}")
-            date = parse_time(commit["commit"]["committer"]["date"])
-            pushed = self.gh.last_push(name)
-            self._dates[sha] = max(date, pushed) if pushed else date
+            self._dates[sha] = parse_time(commit["commit"]["committer"]["date"])
         return self._dates[sha]
 
     def ahead(self, name: str) -> bool:
@@ -265,8 +324,10 @@ class Repo:
         """``open``, ``merged``, ``closed`` or None when the number is not a PR here."""
         try:
             pr = self.gh.call("GET", f"/pulls/{number}")
-        except urllib.error.HTTPError:
-            return None
+        except urllib.error.HTTPError as err:
+            if err.code == 404:
+                return None
+            raise  # a rate limit or outage must fail the run, not read as "no drift"
         if pr["state"] == "open":
             return "open"
         return "merged" if pr.get("merged_at") else "closed"
@@ -287,16 +348,15 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
         date = repo.tip_date(name)
         if not (now - window < date < now - grace) or not repo.ahead(name):
             continue
-        age = (now - date).total_seconds() / 3600
         if label == "plans":
             findings.append(Finding("unlanded-plans-work", f"`{name}`",
-                                    f"commits not in plans main and no open PR; last push {age:.0f} h ago. "
+                                    f"commits not in plans main and no open PR; last push {date:%Y-%m-%d %H:%MZ}. "
                                     "Open its plans PR and merge it, or fold what it holds into another "
                                     "PR and delete the branch"))
         else:
             findings.append(Finding("unrecorded-branch", f"`{name}`",
                                     f"cleverly-tmle commits not in main, no open PR, and no live plans file "
-                                    f"names it; last push {age:.0f} h ago. Name it in its row's files "
+                                    f"names it; last push {date:%Y-%m-%d %H:%MZ}. Name it in its row's files "
                                     "(TRACKER row, progress.md or brief), or open its PR"))
     return findings
 
@@ -311,8 +371,7 @@ def merge_findings(tmle: Repo, root: Path, tracker: str, row_ids: set[str], now:
         merged = parse_time(pr["merged_at"])
         if not (now - window < merged < now - grace):
             continue
-        text = " ".join([pr["title"] or "", pr.get("body") or "", pr["head"]["ref"]])
-        for row in sorted(rows_named(text, row_ids)):
+        for row in sorted(pr_rows(pr, row_ids)):
             if row not in cache:
                 cache[row] = tmle_pr_numbers(row_text(root, tracker, row))
             if pr["number"] not in cache[row]:
@@ -397,15 +456,24 @@ def sync_issue(gh: GitHub, body: str, clean: bool) -> str:
             gh.call("PATCH", f"/issues/{number}", {"body": body})
             return f"updated #{number}"
         return f"#{number} unchanged"
+    try:
+        gh.call("POST", "/labels", {"name": ISSUE_LABEL, "color": "d93f0b",
+                                    "description": "opened by tools/tracker_drift.py"})
+    except urllib.error.HTTPError as err:
+        if err.code != 422:  # 422: the label exists
+            raise
     made = gh.call("POST", "/issues", {"title": ISSUE_TITLE, "body": body, "labels": [ISSUE_LABEL]})
     return f"opened #{made['number']}"
 
 
-def run(args: argparse.Namespace, now: dt.datetime) -> tuple[list[Finding], dict[str, Repo]]:
+def run(args: argparse.Namespace, now: dt.datetime,
+        repos: dict[str, Repo] | None = None) -> tuple[list[Finding], dict[str, Repo]]:
+    """Every finding; ``repos`` replaces the live GitHub repos in tests."""
     root = args.root
     tracker = (root / "TRACKER.md").read_text(encoding="utf-8")
-    token = os.environ.get("GH_TOKEN")
-    repos = {"plans": Repo(GitHub(PLANS, token)), "tmle": Repo(GitHub(TMLE, token))}
+    if repos is None:
+        token = os.environ.get("GH_TOKEN")
+        repos = {"plans": Repo(GitHub(PLANS, token)), "tmle": Repo(GitHub(TMLE, token))}
     grace = dt.timedelta(hours=args.grace_hours)
     window = dt.timedelta(days=args.window_days)
     names, prefixes = live_names(root)
