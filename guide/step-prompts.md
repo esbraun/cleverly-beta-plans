@@ -96,8 +96,8 @@ When: A row is claimed and has no plan, or needs a replan.
 
 <task>
 Write the plan for roadmap row {ROW} ({ROW_TITLE}) and save it as
-/home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev 1. A reviewer and then an implementer read it
-with no other context, so it must stand alone.
+/home/user/cleverly-beta-plans/rows/{ROW}/plan.md, with `Rev 1, {DATE}` as the line under its title.
+A reviewer and then an implementer read it with no other context, so it must stand alone.
 </task>
 
 <approach>
@@ -151,10 +151,12 @@ When: A plan revision is ready for review.
 {PREAMBLE}
 
 <context>
-Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}. Code at {SHA}.
+Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}, at plans main {PLAN_SHA}.
+Code at {SHA}.
 Accepted already. Do not re-raise these unless you find one wrong, and then say what is new:
 {ACCEPTED}
-{PRIOR_REVIEW}  (a repeat review only: the previous review file and its remediation section.
+{PRIOR_REVIEW}  (a repeat review only: the previous review file, its remediation table, and
+`git -C /home/user/cleverly-beta-plans diff {PRIOR_PLAN_SHA} {PLAN_SHA} -- rows/{ROW}/plan.md`.
 Check each fix and the sections it touched; do not re-review unchanged sections.)
 </context>
 
@@ -194,9 +196,10 @@ Give the command and its output for every number you report.
 {SEVERITY}
 
 <output>
-In the file: a verdict line first (implement / amend then implement / replan), counts per
-severity, a table of verified plan claims (claim, verdict), then numbered findings. Each finding
-has a severity, evidence (file:line, or a command and its result) and a concrete remediation.
+In the file: a verdict line first (implement / amend then implement / replan), the plans commit
+{PLAN_SHA} you read, counts per severity, a table of verified plan claims (claim, verdict), then
+numbered findings. Each finding has a severity, evidence (file:line, or a command and its result)
+and a concrete remediation.
 Return at most 25 lines: the verdict, the counts, and each blocker and major finding in one line.
 </output>
 ```
@@ -218,8 +221,11 @@ Adopt each finding, or reject it with a reason grounded in theory, code or a mea
 time is never a reason to reject one.
 When a finding changes the theory, a study law or the scope, re-read every section it touches,
 not only the paragraph it names.
-Open the plan with a "Rev {NEXT_REV}" section: each finding id, adopted or rejected, and the
-section that changed. Say which earlier sections it supersedes.
+Rewrite the sections a finding changes in place and delete the text they supersede. Set the line
+under the title to `Rev {NEXT_REV}, {DATE}`, and add no changes section: git keeps rev {REV}
+(guide/process.md, "Revising a plan").
+Append to {REVIEW_FILE} a remediation table: finding id, adopted or rejected, the section
+changed, and the reason for each rejection.
 </approach>
 
 <output>
