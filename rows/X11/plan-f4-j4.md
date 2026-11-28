@@ -1,4 +1,21 @@
-# X11 parts (f4) and (j4): plan (rev 3)
+# X11 parts (f4) and (j4): plan (rev 4)
+
+## Rev 4
+
+Rev 4 resolves every finding of `rows/X11/plan-review-f4-j4-r3.md` (0 blockers, 3 major, 2 minor,
+1 nit, all on R6). All six are adopted and none is rejected. Where a rev 3 passage conflicts with
+this table, the section named here supersedes it. The Rev 3 and Rev 2 tables stay as the record.
+
+| finding | decision | sections changed |
+| --- | --- | --- |
+| 1 (major): in `TMLE.fit`, R6 in `_single_preflight` runs after the shared nuisance learners, and its order against the configuration refusals differs between `fit` and `refit` | adopted. The check runs in `_intermediate_preflight` (`tmle.py:2808-2830`), after `_preflight_fit_configuration`, for the levels the call fits, so `fit`, `_plan_prepared` and the study meet it before `_prepare_shared`. `_single_preflight` keeps it for `refit` and `planned_refit`, also after `_preflight_fit_configuration`, so the order is the same on every path. W-r6-1 spies on learners through `TMLE.fit` and through the study | 1.2 (R6), 3.7, 4.9 |
+| 2 (major): refusing the whole call refuses an identified level the request reads; the remedy names no real option; R3's data source becomes unreachable | adopted, option one: a decision per level. `_fit_prepared` and `_plan_prepared` take the `levels` that `_prepare_shared` already takes (`:2843`), and the study fits only the level its estimand reads. Probe 9 shows a fit of one level equals that level of the two-level fit bit for bit (both reports, learned and known regimes, with strata, on probe 8's table). `TMLE.fit` still reports both levels by contract, so it refuses when either fails, and its remedy names the study estimand at the other level and `TMLE.refit(data, intermediate_value=)`. Option two (a result set holding the failed level's refusal) is not taken: `TMLEResultSet` is a `Mapping` (`base.py:1931`), and a level that `__getitem__` refuses while `__iter__` and `len` skip it breaks that contract for every reader of the set. R3's data source is reachable through the study at level 0, and W-p6 builds its fixture that way | 1.2 (R3, R6), 2.4, 3.7, 4.6 (W-p6), 4.9 |
+| 3 (major): R6 misses a cell with rows but no observed outcome | adopted. With `delta=`, the cell mask adds `data.delta == 1`, and the condition reads "no positive-weight observation with an observed outcome". W-r6-6 uses the reviewer's table (254 (A = 1, Z = 1) rows with `D = 0`), with a control in which one observed row in the cell passes | 1.2 (R6), 2.4, 3.7, 4.9, 5 |
+| 4 (minor): without strata, R6 refuses an identified known-regime fit | adopted. Without strata the check requires only the arms the targets read: every arm for a learned rule, an optimal rule or an arm estimand, and for known regimes the arms with positive regime density on some row (`RegimeSet.evaluate`, which reads $W$ only and fits no learner). Per stratum it keeps every arm, as `absent_arm_error` does. W-r6-7 is the reviewer's `Static(1)` fit with an empty (A = 0, Z = 1) cell, which runs and equals the intact value | 2.4 (supersedes its last paragraph), 3.7, 4.9 |
+| 5 (minor): bootstrap replicates bypass R6; jackknife refits change status | adopted. `_bootstrap_point_estimates` (`tmle.py:8208-8245`) calls the check per replicate, and its `DataError` drops the replicate as every failed replicate is dropped today (`bootstrap.py:20-27`, `_run_draws` `:860-890`, counted in `n_failed`). The jackknife status change (a left-out cluster that empties a cell becomes a recorded failure and the estimate's status becomes `jackknife_refit_plugin`, `:3946-3953`) is named in section 5, the PR body and the release notes | 3.7, 4.9, 5, 8 |
+| 6 (nit): `WeightSpec` has no `weights_type` field | adopted: `weights_type=d.weight_spec.kind`, `weights_estimated=d.weight_spec.estimated` (`data/weighting.py:380-383`) | 3.5 |
+
+Probe 9 (`rows/X11/scripts/f4j4-probe9.py`) is new in rev 4.
 
 ## Rev 3
 
@@ -157,9 +174,10 @@ question 3).
 - R3 (new). The placebo reference cannot be built or fitted under the fit's settings. It has three
   sources, read in this order. The reachable one is a data check: on a stratified fit, some
   stratum holds no positive weight at one level of $Z$, so the derived fit's stratum targeting
-  (`tmle.py:7099-7112`) would raise after the nuisance fits (review r2 finding 2). After R6 it is
-  reached at the level the fit identifies, for example level 0 when a stratum has no row at
-  $Z = 1$. Its inner condition is the text of `absent_arm_error` (`_strata.py:113-153`) for the
+  (`tmle.py:7099-7112`) would raise after the nuisance fits (review r2 finding 2). R6 decides per
+  level, so it is reached through a study request at the identified level, for example level 0
+  when a stratum has no row at $Z = 1$ (W-p6). `TMLE.fit` reports both levels and refuses such
+  data with R6 first. Its inner condition is the text of `absent_arm_error` (`_strata.py:113-153`) for the
   derived data, built before any learner. The other two, the build of the derived design and the
   derived estimator's preflight, are defensive (W-p6). Reason, roadmap and remedy are the inner
   refusal's; the condition is
@@ -173,17 +191,24 @@ question 3).
   the data, so a fit whose data fail it has a capability row that admits the placebo and a call
   that raises R3 before any draw; the capability row reads configuration only, as for every
   data refusal (`absent_arm_error` itself is not a capability row).
-- R6 (new, a fix to the shipped level fit, `DataError`). A fit at level $z$ of the intermediate
-  whose sample, or one of whose baseline strata, holds no positive-weight row with $A = a$ and
-  $Z = z$ for some arm $a$:
-  "the fit at {intermediate} = {z:g} reads E(Y | A = a, Z = {z:g}, W) for every arm a, and
-  {where} contains no positive-weight observations with {treatment} = {arm} and
-  {intermediate} = {z:g}; the value of a rule at this level is not identified there". `{where}`
-  is "the sample" or "baseline stratum {label}". Remedy: "Fit only a level whose cells all hold
-  rows (intermediate={other:g}, when its cells do), drop or merge the stratum, or collect rows in
-  the empty cell." The clause in parentheses is printed only when the other level passes.
-  It is raised from `TMLE._single_preflight` before any learner, at every level the call fits
-  (section 3.7).
+- R6 (new, a fix to the shipped level fit, `DataError`, rev 4). A fit at level $z$ of the
+  intermediate that reads arm $a$ at $Z = z$, where the sample or one of its baseline strata holds
+  no positive-weight row with $A = a$, $Z = z$ and, with `delta=`, an observed outcome. The arms
+  read are those of section 2.4: per stratum every arm; in the sample every arm for a learned
+  rule, an optimal rule or an arm estimand, and for known regimes the arms with positive regime
+  density on some row. Condition:
+  "the fit at {intermediate} = {z:g} reads E(Y | A = {arm}, Z = {z:g}, W), and {where} contains
+  no positive-weight observation{observed} with {treatment} = {arm} and {intermediate} = {z:g};
+  the value at this level is not identified there". `{where}` is "the sample" or "baseline stratum
+  {label}"; `{observed}` is " with an observed outcome" when `delta=` is set, else empty.
+  Remedy on `TMLE.fit`, which reports both levels: "Estimate the other level alone, with the
+  study estimand at intermediate={other:g} or TMLE.refit(data, intermediate_value={other:g}); or
+  drop or merge the stratum, or collect rows in the empty cell." The first clause is printed only
+  when the other level passes. On a study request, a refit or a single-level plan the remedy is
+  the second clause, plus "or a regime that does not assign {arm}" for a known regime in the
+  sample. It is raised before any learner on every path, after the configuration refusals
+  (section 3.7). A study request at a level that passes is fitted at that level only and is
+  unchanged.
 - R4 (kept). The frozen replay of a fit with `repeats` above 1 keeps `learned_rule_splits`
   (`_simulated_confounding_request.py:314-326`), at a level and beside comparators too. The
   relearning replay keeps admitting `repeats` above 1.
@@ -358,9 +383,36 @@ stratum without an arm, and it runs at preflight because it reads the data only.
 fold-evaluated report already refuses strata with an intermediate (X28), so the stratified case
 is reached only under the stacked report; the whole-sample case is reached under both.
 
-The rule requires every arm, as the stratum targets do, also for a fit of one static regime that
-reads one arm only. That matches the shipped every-arm rule (`_strata.py:644`); a per-regime rule
-would be a relaxation with its own witnesses and is not needed here.
+**Which arms a cell check reads (rev 4, review r3 finding 4).** Without strata, the check
+requires only the arms the targets read. A learned or optimal rule compares every arm, and an arm
+estimand (`ey`, `ate`) reports every arm, so they need every arm. A known regime $K$ reads arm
+$a$ only where $K(a \mid W) > 0$, so it needs the arms with positive density on some row.
+Known regimes read $W$ only, so `RegimeSet.evaluate` gives those arms from the data without a
+learner. The reviewer's probe shows the coarse rule would refuse an identified target: with
+$Z = 0$ on every $A = 0$ row, `Static(1)` at $Z = 1$ gives 0.4409 (0.382, 0.502) at $n = 800$ and
+0.4107 (0.399, 0.422) at $n = 20{,}000$, equal to the intact table's values to four places,
+because it reads only the (1, 1) cell. Inside a stratum the check keeps every arm. The shipped
+stratum targeting reads every arm's share and refuses an absent one (`absent_arm_error`,
+`tmle.py:7099-7112`), so a stratum without one arm at $Z = z$ leaves that arm's stratum score
+without rows. The check is a data condition on whole cells; it does not test positivity row by
+row, which no data check can do.
+
+**Missing outcomes (review r3 finding 3).** With `delta=` the level fit reads
+$E(Y \mid A = a, Z = z, \Delta = 1, W)$, identified only where that cell holds observed
+outcomes. The reviewer's probe sets $D = 0$ and $Y$ missing on all 254 rows with
+$(A = 1, Z = 1)$; the arm CDE without cross-fitting then reports `ey[1]` 0.5752 (0.562, 0.589)
+and `ate` 0.0376 at $Z = 1$, the same defect. So the cell mask adds $\Delta = 1$. Learned-rule
+and cross-fitted level fits already refuse `delta=` (F27 and the cross-fit CDE refusal), so the
+reachable case is the arm CDE without cross-fitting.
+
+**Per level (review r3 finding 2).** The two levels are different parameters, and one can be
+identified while the other is not. A request that reads only level $z'$ (a study estimand with
+`intermediate=z'`, or `refit(..., intermediate_value=z')`) is answered at $z'$ and does not meet
+the other level's cells. Probe 9 shows the shipped shared-nuisance fit of one level equals that
+level of the two-level fit bit for bit, on the intact table and on probe 8's, for the learned rule
+and a known regime with strata, and under both reports without strata, so fitting the requested
+level only changes no number. `TMLE.fit(..., intermediate=)` reports both levels by its contract
+(`_fit_prepared`, `tmle.py:2109-2133`), so it reads both and refuses when either fails.
 
 ## 3. Code
 
@@ -456,8 +508,8 @@ Remove `OPTIMAL_RULE_REPLAY_REGIMES_REFUSAL` and `OPTIMAL_RULE_REPLAY_STRATA_REF
     result.data`, the build passes the covariates $W$ with `covariate_names`; `d.intermediate`
     as the treatment with `treatment_name=d.intermediate_name`, so $Z$ keeps its name and its 0/1
     codes (the build keeps no labels of $Z$, `causal_data.py:919`); `d.outcome` with
-    `family=d.family`; `weights=d.weights` with `weights_type` and `weights_estimated` from
-    `d.weight_spec`; `id=d.cluster`; and the strata as the fit's level rows,
+    `family=d.family`; `weights=d.weights` with `weights_type=d.weight_spec.kind` and
+    `weights_estimated=d.weight_spec.estimated` (`data/weighting.py:380-383`); `id=d.cluster`; and the strata as the fit's level rows,
     `np.array([d.strata_levels[c] for c in d.strata], dtype=object)` with
     `strata_names=d.strata_names`. Passing the codes instead would turn the labels into codes
     (`from_arrays` passes `strata_levels=()`, `:792`, and re-encodes in first-appearance order,
@@ -516,37 +568,68 @@ Remove `OPTIMAL_RULE_REPLAY_REGIMES_REFUSAL` and `OPTIMAL_RULE_REPLAY_STRATA_REF
 every result class's public methods. The one public addition is the field
 `SimulatedConfoundingResult.rule_replay` (`"frozen"`, `"relearned"` or `None`), documented under
 `Parameters`. No new public function, class or estimand. R6 (section 3.7) adds a refusal to the
-shipped level fit and changes no signature.
+shipped level fit and changes no public signature. The private
+`_fit_prepared`, `_plan_prepared` and `_intermediate_preflight` take `levels`.
 
-### 3.7 The shipped level fit: `src/cleverly/estimators/_strata.py` and `tmle.py` (R6)
+### 3.7 The shipped level fit: `src/cleverly/estimators/_strata.py`, `tmle.py` and `study.py` (R6)
 
-- `_strata.py`: `refuse_absent_intermediate_cells(data: CausalData, intermediate_value: float)
-  -> None`, exported in `__all__` beside `refuse_absent_tilt_arms` (`:157-192`), whose shape it
-  follows. On an arm-coded treatment it reads, for the whole sample and then for each stratum
-  code, the weight of the rows with $A = a$ and $Z = z$ for every arm in `data.arm_codes`
-  (`arm_share(data.treatment, data.weights, arm, mask=mask & (data.intermediate == z))`, or the
-  weight sum on that mask, either one positive exactly when the cell holds a positive-weight
-  row). It raises the R6 `DataError` at the first empty cell, naming the stratum by
+- `_strata.py`: `refuse_absent_intermediate_cells(data: CausalData, intermediate_value: float,
+  arms: Sequence[float]) -> None`, exported in `__all__` beside `refuse_absent_tilt_arms`
+  (`:157-192`), whose shape it follows. `arms` are the arms the targets read in the sample
+  (section 2.4). The cell mask is `(data.intermediate == z)`, and with `data.delta` set also
+  `data.delta == 1`. For the sample it requires positive weight on the mask and `A = a` for
+  each arm in `arms`; for each stratum code it requires it for every arm in `data.arm_codes`. It
+  raises the R6 `DataError` at the first empty cell, naming the stratum by
   `data.stratum_label(code)`, the arm by `data.arm_label(arm)` and the intermediate by
   `data.intermediate_name`. The docstring gives section 2.4's reason. A continuous or vector
-  treatment returns at once: no shipped level fit admits one (implementation probe confirms; if
-  one does, the check covers it by the same rule on its arms or is a recorded follow-up).
-- `tmle.py`: `_single_preflight` (`:3957-3965`) calls it when `intermediate_value is not None`,
-  after `frozen_level_refusal` and before `_preflight_fit_configuration`. Every level path goes
-  through it: the level loop (`:2267`), `_plan_single` (`:2283`), the engine path (`:2980`) and
-  `_fit_single` (`:3601`), so `planned_fits`, the fit and every refit (bootstrap, placebo and
-  replay refits) meet the same check before any learner. A call that fits both levels refuses as
-  a whole when one level fails, with the remedy naming the other level when it passes.
-- The other estimators that fit a level (the subclasses that reuse `_single_preflight`) inherit
-  it. The implementer lists, from `grep -n "intermediate_value" src/cleverly/estimators`, any
-  estimator that fits a level without that preflight, and gives it the same call.
-- Order with the X28 refusal: under the fold-evaluated report a stratified level fit keeps its
-  X28 refusal text. If the X28 check runs later than `_single_preflight`, the new call goes after
-  it, so that refusal is unchanged (asserted in W-r6-4).
+  treatment returns at once: no shipped level fit admits one (the implementation probe
+  confirms; if one does, the check covers it by the same rule or the gap is recorded).
+- `tmle.py`, the arms read: a method `_intermediate_arms_read(data) -> tuple[float, ...]` gives
+  every arm for a learned rule, an optimal rule or any arm estimand among the resolved targets,
+  and otherwise the union over the known regimes of the arms whose `RegimeSet.evaluate` density
+  is positive on some row of `data`. It fits nothing.
+- `tmle.py`, placement (review r3 finding 1). Every path runs the configuration refusals first
+  and R6 second, before any learner:
+  - `_intermediate_preflight(data, levels)` (`:2808-2830`) calls
+    `_preflight_fit_configuration`, then the check at each level in `levels`. `_fit_prepared`
+    (`:2109-2133`) and `_plan_prepared` (`:2241-2272`) call it before `_prepare_shared`, so
+    `TMLE.fit`, the study fit and `planned_fits` meet R6 before the shared learners.
+  - `_single_preflight` (`:3957-3965`) calls `frozen_level_refusal`, then
+    `_preflight_fit_configuration`, then the check at `intermediate_value`. That covers
+    `refit` (`:2867`), `_planned_refit` and the engine path (`:2980`). On the `fit` path
+    `_fit_single` meets it again after `_intermediate_preflight` passed, where it is a no-op.
+  - The bootstrap (review r3 finding 5): `_bootstrap_point_estimates` (`:8208-8245`) calls the
+    check at its level before `_nuisances`. Its `DataError` drops the replicate, as
+    `_run_draws` drops every replicate that raises (`bootstrap.py:860-890`), and `n_failed`
+    counts it. That is the module's stated contract for a resample that leaves an arm out
+    (`bootstrap.py:20-27`).
+  - The cluster jackknife refits through `refit` (`:3920-3929`), so a left-out cluster that
+    empties a cell becomes a recorded failure, and the estimate withholds its interval with
+    status `jackknife_refit_plugin` (`:3946-3953`). That is the right outcome and a change to
+    shipped output (section 5, release notes).
+- `tmle.py`, levels (review r3 finding 2). `_fit_prepared(prepared, levels=(0.0, 1.0))` replaces
+  the fixed `levels = (0.0, 1.0)` (`:2122`) and passes `levels` to `_prepare_shared` (which
+  already takes it, `:2843`) and to the per-level loop; the non-sharing branch loops over the
+  same `levels`. `_plan_prepared(data, levels=(0.0, 1.0))` loops over them at `:2255` and
+  `:2266` and multiplies by `len(levels)`. A private `TMLE._fit_levels(data, levels)` runs
+  `fit`'s preparation on a `CausalData` and then `_fit_prepared(prepared, levels)`, and
+  `_planned_fits` gains the same private `levels`. Public `TMLE.fit` is unchanged and passes
+  both levels.
+- `study.py`: `_estimate_point` (`:7876-7885`) calls `estimator._fit_levels(self._study.data,
+  (functional.intermediate,))` when `functional.intermediate` is set, in place of
+  `estimator.fit(...)`, and `planned_fits` (`:7637`) passes the same level. The implementer greps
+  `study.py` for every other `.fit(self._study.data)` or `_planned_fits(self._study.data)` on a
+  functional with an intermediate and routes it the same way.
+- The other estimators that fit a level inherit both preflights. The implementer lists, from
+  `grep -n "intermediate_value" src/cleverly/estimators`, any estimator that fits a level
+  without them, and gives it the same calls.
+- Order with the X28 refusal: it is a configuration refusal, so it comes first on every path by
+  construction (W-r6-4).
 - A replay cell that flips $Z$ (j4a, j4b) can empty a cell on a small table, and its refit then
-  meets R6. That is the shipped situation of a flipped treatment emptying a stratum's arm
-  (`absent_arm_error` at targeting). The implementer reads how a replay surface treats a refit
-  `DataError` today and makes R6 follow it, so the cell is reported the same way, only earlier.
+  meets R6 through `refit`. That is the shipped situation of a flipped treatment emptying a
+  stratum's arm (`absent_arm_error` at targeting). The implementer reads how a replay surface
+  treats a refit `DataError` today and makes R6 follow it, so the cell is reported the same way,
+  only earlier.
 
 ## 4. Tests
 
@@ -714,8 +797,10 @@ $E(Y \mid Z = z)$; on the shipped strong-$Z$ law they are only 0.016 and 0.008 a
 - W-p6 (R3, review findings 5 and r2-2). Each case raises R3 before any permutation and before
   any learner of the reference (`forbid_draw_and_refit`):
   - The data source (reachable). The fixture is probe 8 part 1: `cde_frame(800, 0)` with
-    $Z = 0$ on every $W_2 = 1$ row, `strata=["W2"]`, stacked report, fitted at level 0 only
-    (R6 refuses level 1). The level-0 fit runs; its placebo raises R3 whose inner condition
+    $Z = 0$ on every $W_2 = 1$ row, identified through a study as `LearnedRuleValue(intermediate=0)`
+    on `PointTreatment(strata=("W2",))`, stacked report. The study fits level 0 only (section 3.7),
+    which R6 admits, and `TMLE.fit` on the same table refuses with R6 (W-r6-1). The level-0 fit
+    runs; its placebo raises R3 whose inner condition
     names stratum `W2=1.0` (its own label, not a code) and level 1 of `Z`. The capability row
     for that fit admits the placebo, as it does for every data refusal (R3 text), and the test
     records that. Mutation: removing the data check lets the call reach the derived fit, which
@@ -734,28 +819,53 @@ $E(Y \mid Z = z)$; on the shipped strong-$Z$ law they are only 0.016 and 0.008 a
 
 ### 4.9 R6, the shipped level fit, in `tests/unit/test_learned_rule_intermediate.py`
 
-Fixtures are probe 8's two tables. Each refusal is asserted before any learner
-(`forbid_draw_and_refit`, or a learner spy with zero calls), and `planned_fits` meets it too.
+Fixtures are probe 8's two tables and the reviewer's tables of review r3 findings 3 and 4. Each
+refusal is asserted before any learner by a learner spy with zero calls, through `TMLE.fit`,
+through the study fit, and through `refit`; `planned_fits` and `_planned_refit` meet it too.
 
-- W-r6-1 (the stratified case). Probe 8 part 1 at level 1, stacked report: the learned-rule fit,
-  the learned-rule fit beside `Static(1)`, the known-regime fit (`interventions=[Static(1)]`) and
-  the arm CDE (`estimands=("ey", "ate")`) each raise R6 naming `W2=1.0`, an arm and `Z = 1`. A
-  call that fits both levels raises R6 too, and its remedy names `intermediate=0`. At level 0
-  alone each fit runs and equals, at `abs=1e-12`, the same fit at 415fca9's code path (the
-  values probe 8 records: `ey_learned_rule[learned rule]` 0.5532 at the probe's seed), so the
-  check moves nothing it admits.
-- W-r6-2 (the whole sample). Probe 8 part 2 (no strata, no row at $(A = 1, Z = 1)$): level 1
-  raises R6 naming "the sample" and arm 1; level 0 runs unchanged (0.5451 in the probe).
-- W-r6-3 (the boundary, nonzero). The part 1 table with one $W_2 = 1$ row moved back to
-  $Z = 1$ (and $A$ so that each arm holds one row at $Z = 1$ in the stratum) passes the check: the
-  fit reaches its learners. A table whose stratum holds $Z = 1$ rows of arm 0 only raises R6
-  naming arm 1, so a check that read $Z$ alone and not the (arm, Z) cell fails. A zero-weight row
-  in an otherwise empty cell still raises R6 on a weighted fit (the "positive-weight" clause).
-- W-r6-4 (order). The part 1 table under `cv_evaluation=True` keeps the X28 refusal text
-  (`CapabilityError`, "cv_evaluation=True with baseline strata reports ...", the review r2
-  probe).
-- Mutation control: removing the call from `_single_preflight` lets W-r6-1 reach the learners
-  and report 0.5248 for the stratum, and the test fails.
+- W-r6-1 (the stratified case, per level). Probe 8 part 1, stacked report. `TMLE.fit` of the
+  learned-rule fit, the learned-rule fit beside `Static(1)`, the known-regime fit
+  (`interventions=[Static(1)]`) and the arm CDE (`estimands=("ey", "ate")`) each raise R6 naming
+  `W2=1.0`, an arm and `Z = 1`, with the remedy naming intermediate=0. The study estimand at level
+  1 raises R6 too. The study estimand at level 0 runs and equals, at `abs=1e-12`, level 0 of the
+  shipped two-level fit at 415fca9 (`ey_learned_rule[learned rule]` 0.5532 at the probe's seed;
+  probe 9 shows the equality holds bit for bit). `refit(intermediate_value=1.0)` raises R6 and
+  `refit(intermediate_value=0.0)` runs.
+- W-r6-2 (the whole sample). Probe 8 part 2 (no strata, no row at $(A = 1, Z = 1)$): the learned
+  rule at level 1 raises R6 naming "the sample" and arm 1; level 0 runs unchanged (0.5451).
+- W-r6-3 (the boundary, nonzero). The part 1 table with one $W_2 = 1$ row of each arm moved back
+  to $Z = 1$ passes the check and reaches the learners. A stratum whose $Z = 1$ rows are all of
+  arm 0 raises R6 naming arm 1, so a check that read $Z$ alone fails. A zero-weight row in an
+  otherwise empty cell still raises R6 on a weighted fit.
+- W-r6-4 (order). The part 1 table under `cv_evaluation=True` keeps the X28 refusal text on
+  `fit`, on the study and on `refit` (`CapabilityError`, "cv_evaluation=True with baseline strata
+  reports ..."). A configuration refusal and an empty cell together give the configuration
+  refusal on every path.
+- W-r6-5 (one level equals that level of two). On the intact `cde_frame(800, 0)` with
+  `strata=["W2"]`, the study estimand at each level equals that level of `TMLE.fit` at
+  `abs=1e-12` (point, variance, curve), also with `n_bootstrap` set, so the bootstrap draws of a
+  level do not depend on which other level was fitted. If the bootstrap draws differ, the
+  implementer keys each level's bootstrap seeds by the level, not by the loop order, and records
+  it.
+- W-r6-6 (missing outcomes, review r3 finding 3). `cde_frame(800, 0)` with `D = 0` and `Y` missing
+  on all (A = 1, Z = 1) rows, `delta="D"`, `cross_fit=False`, `learned_rule=None`,
+  `estimands=("ey", "ate")`, `missingness_learner=LogisticRegression()`: level 1 raises R6 with
+  "with an observed outcome" in the condition, and level 0 runs. Control: one observed row in the
+  cell passes the check.
+- W-r6-7 (arms a known regime reads, review r3 finding 4). `cde_frame(800, 0)` with $Z = 0$ on
+  every $A = 0$ row, `learned_rule=None`, `interventions=[Static(1)]`, no strata: level 1 runs and
+  gives 0.4409 at the reviewer's seed, equal at `abs=1e-12` to the 415fca9 value. The learned rule
+  and the arm CDE on the same table raise R6 naming arm 0. With `strata=["W2"]` the `Static(1)`
+  fit raises R6, because a stratum keeps every arm.
+- W-r6-8 (bootstrap and jackknife, review r3 finding 5). A spy shows each bootstrap replicate
+  calls the check before `_nuisances`, and a replicate whose resample empties a cell is dropped
+  and counted in `n_failed` (a fixture with two rows in the (1, 1) cell and `n_bootstrap=50`).
+  A clustered fit whose (1, 1) cell sits in one cluster records that cluster's jackknife refit as
+  failed and reports status `jackknife_refit_plugin`.
+- Mutation controls: removing the call from `_intermediate_preflight` lets W-r6-1's `TMLE.fit`
+  reach the learners (the spy fails) and report 0.5248 for the stratum; dropping the $\Delta$ mask
+  fails W-r6-6; requiring every arm in the sample fails W-r6-7; fitting both levels in the study
+  fails W-r6-1 at level 0.
 
 ### 4.7 Tests that change with the removed refusals
 
@@ -797,12 +907,20 @@ none:
   for an efficient reference, and W-p2 to W-p4 are exact or single-seed witnesses of the
   reference.
 - R6 refuses data on which the shipped level fit returned a number for a non-identified target.
-  It moves no number it admits (W-r6-1). A registered study moves only if one of its datasets has
-  an empty (arm, Z = z) cell in the sample or a stratum. In commit 4 the implementer lists the
-  registered studies that fit a level (`grep -rln "intermediate" tests/studies`) and runs the
-  check on each study's generated data at its recorded seeds; any study that meets R6 is
-  regenerated, and its verdict change is reported in the PR body. The expectation is none,
-  because the studies draw from laws with positivity.
+  It moves no number it admits (W-r6-1, W-r6-5, W-r6-7). The registered level studies
+  (`canonical_cde_tmle`, `cde_tmle_properties` with smallest $n$ 500,
+  `learned_rule_intermediate(_properties)`, the `intermediate` setting of
+  `learned_rule_optimal_compositions`, `ovb_limit_coverage` O2 and `projection_evidence`, as the
+  r3 review lists them) draw $Z$ and $A$ from expit laws with positivity, and none combines strata
+  with an intermediate. A study moves only if one of its datasets, or a bootstrap resample of one,
+  has an empty cell, now including a cell with no observed outcome. In commit 4 the implementer
+  runs the check, with the $\Delta$ mask, on each study's generated data at its recorded seeds;
+  any study that meets R6 is regenerated, and its change is reported in the PR body. The
+  expectation is none.
+- Two shipped outputs change on data R6 refuses: a bootstrap replicate that empties a cell is now
+  dropped and counted in `n_failed`, and a cluster jackknife refit that empties a cell is now a
+  recorded failure, so the estimate's status becomes `jackknife_refit_plugin`. Both are named in
+  the PR body and the release notes.
 
 Study CPU-hours: 0. Fast-tier cost: about 25 new fits of 400 to 2,000 rows (0.1 to 0.3 s each,
 probe 7) plus one $n = 20{,}000$ reference fit and about 120 placebo refits; under two CPU-minutes
@@ -821,7 +939,7 @@ comparators, and with strata, each study-identified (engine fits differ only whe
 | operation | after this plan |
 | --- | --- |
 | `simulated_confounding` | supported on the compositions of section 1.1 (tests 4.1 to 4.5). Refused: R1 (`implementation_gap`, F15), R2 (`invalid_declaration`), R4 (`different_estimand`), R5 (`invalid_declaration`); an engine fit keeps "needs identification metadata" (`invalid_declaration`) |
-| the fit itself at a level | refuses with R6 (`DataError`, before any learner) when the sample or a stratum has an empty (arm, Z = z) cell (4.9); otherwise unchanged. Every operation below then has no fit to read on such data |
+| the fit itself at a level | refuses with R6 (`DataError`, before any learner) when a cell the request reads is empty (4.9); a study request at an identified level runs at that level, unchanged. A bootstrap replicate that empties a cell is dropped; a jackknife refit that does is a recorded failure |
 | `refute`: `placebo` | supported at a level, descriptive (4.6), with no printed p-value. R3 carries the derived fit's reason, including a stratum without one level of Z. Without an intermediate, unchanged |
 | `refute`: `random_common_cause`, `subset`, `bootstrap_stability`, `bootstrap_measurement_error` | unchanged: they already run at a level with the frozen rules (`test_learned_rule_intermediate.py:867-872`) |
 | `refute`: `negative_control_outcome` | unchanged: a level has no fixed null, `_refuse_no_effect_null`, `invalid_declaration`. A contrast runs |
@@ -885,9 +1003,12 @@ none. The placebo reading's rung stays descriptive.
   (review finding 2).
 - `docs/technical-reference/point-treatment-tmle.md`: the optimal-value `simulated_confounding` row
   at `:2436`; the intermediate table rows at `:2598-2599`; and in "An intermediate held at each
-  level" (`:2553-2600`) a sentence on R6: the fit at level $z$ needs a positive-weight row in
-  every (arm, Z = z) cell of the sample and of each baseline stratum, and refuses before any
-  learner otherwise, because the level's value is not identified there (section 2.4).
+  level" (`:2553-2600`) a sentence on R6: the fit at level $z$ needs a positive-weight row, with an
+  observed outcome under `delta=`, in every (arm, Z = z) cell it reads (every arm in each
+  baseline stratum; in the sample, every arm for a learned rule or an arm estimand and the arms a
+  known regime assigns), and refuses before any learner otherwise, because the level's value is
+  not identified there (section 2.4). It also says that a study estimand at one level fits that
+  level only, and that `TMLE.fit` reports both levels and refuses when either is not identified.
 - `docs/technical-reference/scope-and-refusals.md`: the R6 refusal beside the stratum's
   absent-arm refusal wherever that page lists data refusals of a stratified fit (the
   implementer locates it with `grep -n "absent\|no positive-weight" `); and the placebo's R3
@@ -934,12 +1055,15 @@ first-PR line. Commits, in order:
    and the intermediate branch; tests 4.3, 4.4.
 3. (f4c), if open question 1 lands here; tests 4.5.
 4. R6 in the shipped level fit (section 3.7); tests 4.9, and the study check of section 5. It
-   goes before the placebo, because W-p6's reachable fixture is fitted at the level R6 admits.
+   goes before the placebo, because W-p6's reachable fixture is the study fit at the level R6
+   admits. It includes the `levels` change of `_fit_prepared` and the study routing.
 5. The placebo reference module and `refute.py`; tests 4.6.
 6. Sweep kinds and mutations (6.2), pins (4.7), docs (section 7), roadmap.
 
 R6 is a fix to shipped behaviour, so the PR body and the next release's notes say that a level
-fit with an empty (arm, Z = z) cell now refuses instead of returning a number.
+fit that reads an empty (arm, Z = z) cell, or one without an observed outcome, now refuses
+instead of returning a number; that a study request fits only its own level; that such a
+bootstrap replicate is dropped; and that such a jackknife refit is a recorded failure.
 
 Dependencies. The (n2) plan edits the same docs rows (`scope-and-refusals.md:113`,
 `point-treatment-tmle.md:2435-2436` and `:2597`, the X11 paragraphs of the roadmap) and the M8 set
