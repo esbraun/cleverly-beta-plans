@@ -115,6 +115,7 @@ Witnesses (section numbers are those of the X11 plan):
   `learned_rule_natural_course`; M3 no longer names `learned_rule+level` and
   `optimal_rule+intermediate`, whose default `refute` now runs.
 - `tests/unit/test_planned_refits.py`: new level-placebo cases, including a Super Learner reference, pin that `planned_refits` counts the reference's fits and raises its refusal.
+- `tests/unit/summary_fixtures/coverage.py`: the learned-rule surface fixture sets `rule_replay="frozen"`, which the reading note now follows.
 - `tests/docs_map.py`: `src/cleverly/validation/_level_placebo.py` joins the refutation area.
 
 ## Docs
