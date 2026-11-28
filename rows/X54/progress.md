@@ -162,3 +162,14 @@ One dated entry per step, newest last.
     - 3 design tests + test_few_cluster_floor_design: 122 passed.
     - Line-endings, runner-parity, harness-failures, provenance and the method-evidence
       differential/declared-rule classes: 2225 passed.
+
+- 2026-11-28, stage B phase 3 (S-k design-review fixes), commit 09abd59f6, pushed.
+  | finding | fix |
+  | --- | --- |
+  | B1 | `transfer_reading`/`transfer_owners` in `few_cluster_arm_means_properties.py`: a transfer red at or above the shipped floor that agrees with its committed cell (`floor.agrees_with_committed`, two-sample 99% interval of the difference holds 0) reads `floor.CHANCE_READING` under X54-estimand-floor; only a disagreeing red is a defect suspect (plan 5.4 return to 10). The 4 pilot defect suspects (in-sample ATE equal10 J7, unequal_informative J7/J8, fold control equal10 J9) all agree with S-a and are relabelled chance. `test_the_transfer_check_owners` covers below/agrees/differs/control/reported/no counterpart, and a mutation forcing disagreement reads every red as a defect suspect. |
+  | S1 | `family_sizing` sizes from `min(start, ANCHORS[family])`; all five families at R 6,000, 44.6 CPU-h projected (pilot-sizing.csv, pilot-timing.csv regenerated). Source mutation `sized = start` fails `test_every_family_is_sized_from_the_default_floor`; restored, sha256 checked. |
+  | S2 | `PRIMARY_REPLICATES = 3_000`; the declared rule now picks ey1 J20 (arm_means_equal10_arms_j20, N 200; G1 0.987 against 0.568 at J10). |
+  | S3 | `REGISTERS_AFTER = "few-cluster-floor-stacked"`; stacked-family counterparts are S-j's cells (`STACKED_COUNTERPARTS`), read at call time; `transfer_counterparts` raises until S-j's properties.csv exists. Test pins the mapping and the error. |
+  | N3 | noted in the `PILOT_SHORTFALLS` comment (shared draws across fits). N1, N2 left. |
+  - Hard cell now G1 0.920 at R 6,000. All five families stay short of the 0.95 target at the cap (in-sample 0.00014, stacked 0.0083, fold 0.43, DR-TMLE 0.74, LTMLE 0.25); no gate, margin, law or ladder changed.
+  - Validation: ruff check/format clean; 3 design tests + test_few_cluster_floor_design + test_study_provenance: 308 passed.
