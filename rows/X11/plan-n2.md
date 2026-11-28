@@ -1,4 +1,4 @@
-# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 2)
+# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 3)
 
 Roadmap X11 in cleverly-tmle `docs/roadmap.md` ("### X11. Learned-policy follow-ups"; the
 omitted-variable paragraph at `:1086-1097` and the (n2) row at `:1102`). Base: cleverly-tmle
@@ -14,6 +14,25 @@ A parallel plan, `rows/X11/plan-f4-j4.md` rev 2, owns parts (f4) and (j4). It al
 the frozen `simulated_confounding` replay beside known regimes or a natural course. That refusal
 cites (n2) today, but it is replay work, so this plan does not touch it. Section 8 says how the
 two plans' PRs share lines.
+
+## Rev 3
+
+Rev 3 resolves every finding of `plan-review-n2-r2.md` (0 blockers, 1 major, 5 minor, 1 nit),
+all adopted. It also folds in the local research read `rows/X11/sources-n2.md` (plans #908),
+which I read first-hand. One further defect turned up while working on finding 4: under the
+all-regime reading, the natural-course contrast's uniform shares are degenerate. Rev 3 fixes
+that reading.
+
+| item | verdict | what changed | sections |
+| --- | --- | --- | --- |
+| r2-1 (major): S8, S9 and S10 register limit rows for estimates whose interval reads experimental | adopted, as the coordinator directed. A new rule: a limit's label is never better than the label of the estimate it bounds. `cap_by_estimate` caps every `ovb_limit` and `evalue_limit` resolution at the bounded estimate's `Support.label`, and 4.6 tests it with a deliberate-mutation control. S8, S9 and S10 become reporting cells (no verdict, no registry row) while their estimates read experimental (`_support_rows.py:751-757`: T45 withdrawn; an estimated-$g$ optimal value matches no row). The design test asserts the label of every gated scenario's estimate. The 5.1 sentence is corrected. S10 gets its own law, fit and truth harness: the S9 law refit with `cross_fit=False`, and its truth from `_learned_rule_law.rule_value` | 3.2, 3.4, 4.6, 4.9, 5, 6.1, 7, 8 |
+| r2-2 (minor): the stacked curve lacks the fold-weight term | adopted. $c_i$ gains $n w_i(\hat\nu_{v(i)} - \hat{\bar\nu})/W$ under the stacked report, per split under a stacked split mean. W8 adds a mutation that drops it. The review's `fd.py` gives $3.6\times10^{-9}$ with the term and $6.0\times10^{-3}$ without | 2.2, 4.2 |
+| r2-3 (minor): `scale_ordering` cannot see the estimated scale | adopted. It becomes a truth-harness self-check: it raises on every draw, its target failure is an inconsistent truth computation, and it is not a property family. The bias rule alone carries the estimated-scale claim | 5.2, 5.3, 5.5 |
+| r2-4 (minor): the contrast root search has no sign change; the natural-course contrast is unspecified | adopted. $\lambda^\star = \inf\{\lambda : F(\lambda) \le 0\}$, found by bisection on the predicate $F > $ floor, with a closed-form upper bracket. The natural-course objective is specified. Working it out showed that over every stochastic regime the natural-course contrast's shares are degenerate: at $\pi = g_s$ the short representer is 0, so $C_D = 1$ under any confounding. Its uniformity class is therefore narrowed to deterministic rules and the fold-average regime $g^\star$. That leaves the bound's numbers unchanged, because the vertex maximum is attained at a deterministic rule, and its benchmark runs over deterministic rules of $W_{-j}$. W13 adds both | 2.6, 2.9, 4.5, 7, 9 |
+| r2-5 (minor): refusal 1 names the least likely arm in every setting | adopted. The text now says "the arm at which the setting's second moment is largest". The alternative names the mechanisms each setting reads. There is no declaration of a known intermediate mechanism at 415fca9, so with an intermediate the doubly robust $\nu^2_{\sup}$ always refuses and the upper limit is always the majorant. 1.1, 2.7 and 2.8 say so | 1.1, 1.2, 2.7, 2.8 |
+| r2-6 (minor): which budget rule | adopted. 5.3 and 4.9 name the guide's at-target rule. The ladder adds the pilot extension for any row whose plug-in pass probability is below 0.90, and diagnosis of a confirmed departure before the declaration | 4.9, 5.3 |
+| r2-7 (nit): wording | adopted. The design test asserts 0.95. $S\sigma_0\bar\nu = 0.1816$ | 4.9, 5.2 |
+| sources-n2 | adopted. CCNSS locators are arXiv v6, because the published main text was unreadable: Assumption 2 (Sec 3.1, p. 14), Theorem 2, benchmarking in Sec 3.5, Sec 5.2.3 and Appendix E (E.1 p. 25, Remark 8 p. 28, E.5-E.6 pp. 28-30). Refusal 2 rests on Assumption 2 plus Theorem 2. $\rho = 1$ matches Sec 5.2.3's default contour. The uniform supremum over regimes is the plan's own step. JCI: the proof of Theorem 6 is in Appendix A (manuscript p. 32), and Appendix B defines the estimator. C3ν becomes a maximum over folds with a limit $g$ that may differ from $g_0$. The delta method's conditions are stated: each $\nu_v^2$ bounded away from 0 (new C6ν), $\varphi$ bounded, and the sup-norm bound $M$ | 0, 1.2, 2.3, 2.9, 9 |
 
 ## Rev 2
 
@@ -41,18 +60,19 @@ the surface it names does not exist at 415fca9.
 
 | source | locator | what it gives |
 | --- | --- | --- |
-| Chernozhukov, Cinelli, Newey, Sharma and Syrgkanis (2026), *Long Story Short*, REStat, doi:10.1162/REST.a.1705 ("CCNSS") | published online appendix (C.7, C.10, E.5) and arXiv:2112.13398v6, read for the library as `docs/references.md:2099-2107` records. The published main text was refused by the publisher and not read, so main-text locators follow v6 | Theorem 2 (Sec 3.2): the bias of a linear functional is $-E[\Delta\bar Q\,\Delta\alpha]$, so $\lvert\text{bias}\rvert^2 \le \rho^2 C_Y^2 C_D^2 \sigma^2\nu^2$ for the short representer. Equation (14) (Sec 4): the bounds. Lemma 3: the doubly robust $\nu^2$ score $2m(O,\alpha) - \alpha^2$, whose mean is $\nu^2 - \lVert\hat\alpha - \alpha\rVert^2$. Theorem 4: the curve of each bound and its one-sided limits. Appendix E.5, Remark 8: the benchmark gains are proxies for the two shares |
-| van der Laan and Luedtke (2015), *J. Causal Inference* 3(1):61-95, doi:10.1515/jci-2013-0022 ("JCI") | Sec 6 Thm 5; Sec 7 and App B, Thm 6, Cor 3; Sec 7.2 last paragraph; Lemma 1; condition (6). Read first-hand in PMC4517487 (author manuscript of the published article) for the library (`docs/references.md:630-640`) and for X11 wave 2 (`rows/X11/plan.md` section 0) | Thm 5: the in-sample TMLE under a Donsker condition (C5a). Thm 6: the CV-TMLE of the fold-average value under a limiting rule (C3) and a product remainder (C4), with no Donsker condition (C5). Sec 7.2: the CV-TMLE estimates the optimal value when the limit rule is optimal and the fold-average regret is $o_P(n^{-1/2})$. Lemma 1: regret bounded by the blip error and the margin |
+| Chernozhukov, Cinelli, Newey, Sharma and Syrgkanis (2026), *Long Story Short*, REStat, doi:10.1162/REST.a.1705 ("CCNSS") | arXiv:2112.13398v6 main text Sec 3.1, 3.2, 3.5, 4, 5.2.3 and its bound-in Appendix E (appendix pp. 25-31), read first-hand by the local research thread (`rows/X11/sources-n2.md`), plus the library's earlier read of the published online appendix (`docs/references.md:2099-2107`). The published main text could not be read (a Cloudflare challenge), so every locator is v6 | Assumption 2 (Sec 3.1, p. 14): the short parameter $\theta_s = Em(W, g_s)$ requires $m(W, g_s)$ to be a function of $W_s$ alone. Theorem 2 (Sec 3.2): the bias is $-E[\Delta\bar Q\,\Delta\alpha]$, so $\lvert\text{bias}\rvert^2 \le \rho^2 C_Y^2 C_D^2 \sigma^2\nu^2$. Equation (14) (Sec 4): the bounds. Lemma 3: the doubly robust $\nu^2$ score $2m(O,\alpha) - \alpha^2$, with mean $\nu^2 - \lVert\hat\alpha - \alpha\rVert^2$. Theorem 4: the curve of each bound and its one-sided limits. Benchmarking: Sec 3.5, Sec 5.2.3 and Appendix E. E.1 (p. 25) defines $\Delta\theta_{s,j}$ and $\rho_j$; Remark 8 (p. 28) gives the debiased $G_{Y,j} = \sigma^2_{s,-j}/\sigma^2_s - 1$, $G_{D,j} = \nu^2_s/\nu^2_{s,-j} - 1$ and $\rho_j$; E.5-E.6 (pp. 28-30) give their influence functions and say they are proxies. Sec 5.2.3 (pp. 32-33) sets $\lvert\rho\rvert = 1$ for its main contours. No sup over target functionals appears anywhere |
+| van der Laan and Luedtke (2015), *J. Causal Inference* 3(1):61-95, doi:10.1515/jci-2013-0022 ("JCI") | Sec 6 Thm 5; Sec 7.1-7.2 (manuscript pp. 19-22), Thm 6 (p. 21) and its proof in Appendix A (p. 32); Appendix B (pp. 33-38), which defines the CV-TMLE; Cor 3; Sec 7.2 last paragraph; Lemma 1; condition (6). Read first-hand in PMC4517487 (the author manuscript; page numbers are the manuscript's) for the library (`docs/references.md:630-640`), for X11 wave 2 (`rows/X11/plan.md` section 0), and for this plan (`rows/X11/sources-n2.md` section 3) | Thm 5: the in-sample TMLE under a Donsker condition (C5a). Thm 6: the CV-TMLE of the fold-average value under $\max_j P_0\{D^*(d_{nj}, Q^*_{nj}, g_{nj}) - D^*(d_1, Q^{d_1}, g)\}^2 \to 0$ for some $d_1$ and a possibly misspecified $g$ (the library's C3), a sup-norm bound $M$ on the fold functions, and a product remainder (C4), with no Donsker condition (C5). The Appendix A proof handles the fold term by conditioning on the training sample, with an entropy argument only for the fluctuation parameter fitted on the validation rows. Sec 7.2: the CV-TMLE estimates the optimal value when the limit rule is optimal and the fold-average regret is $o_P(n^{-1/2})$. Lemma 1: regret bounded by the blip error and the margin |
 | Luedtke and van der Laan (2016), *Ann. Statist.* 44(2), with the 2021 correction | Sec 5.1 warning; Thm 8 (margin). As recorded in `rows/X11/plan.md` section 0 | no claim at an exceptional law; a margin condition bounds the regret of a plug-in rule |
 | `rows/X11/plan.md` rev 2, section 2.6 | the derivation of the shipped asymmetric bound of the optimal value | the uniform reading of $(\rho, c_Y, c_D)$ over regimes measurable in $W$; the convexity of $\nu^2_\pi$ in $\pi$ and its vertex maximum $E[\max_a 1/g(a \mid W)]$ |
 
-I did not re-read any source for this plan; the reads above are first-hand reads recorded by the
-library and by the X11 wave-2 plan. Two steps would benefit from a re-read by the local research
-thread before implementation, and section 9 lists them: the fold-term step of JCI Theorem 6
-(Appendix B) as it applies to a second-moment functional, and CCNSS's benchmarking section
-(main text Sec 5 in v6) on a target whose functional $m$ reads the dropped covariate. Neither
-re-read blocks the plan: the first confirms a step the shipped CV-TMLE already uses, and the
-second can only strengthen a refusal.
+The local research thread re-read both steps that rev 2 flagged (`rows/X11/sources-n2.md`), and
+I read that record first-hand. (a) The JCI fold-term step carries to $\hat\nu_v^2$ with
+fold-specific $\hat g_v$. The step is simpler there, because $\varphi_v$ has no parameter fitted
+on the validation rows, so conditional Chebyshev given $T_v$ suffices (2.3). (b) CCNSS's
+benchmark keeps the same $m$ across the drop (E.1, Remark 8). Assumption 2, applied with
+$W_{s,-j}$ as the short vector, requires $m$ evaluated at the short regression to be a function
+of $(D, X_{-j})$, which a rule reading $X_j$ violates (1.2, refusal 2). Steps marked as the
+plan's own: the fold-norm scale, the majorant, and the uniform supremum over regimes in 2.9.
 
 Pilots run for this plan (scratch scripts, not kept; numbers reproduced here):
 
@@ -133,25 +153,27 @@ an intermediate its mechanism) is estimated:
 OPTIMAL_RULE_DOUBLY_ROBUST_NU2 = Refusal(
     RefusalReason.INFERENCE_GAP,
     "nu2_estimator='doubly_robust' on the bound of the value of the optimal rule with an "
-    "estimated treatment mechanism: the upper side reads the setting's nu^2_sup, the mean over "
-    "W of the largest second moment over arms, which belongs to the least likely arm. A doubly "
-    "robust estimate scores the arm that the estimated mechanism ranks least likely. Where arms "
-    "tie, as at every row of a balanced randomized design, that ranking has no limit, so the "
-    "estimate has no limiting influence curve. Near a tie it falls short of nu^2_sup by the "
-    "ranking's regret, which is negligible only under a margin condition on the treatment "
-    "mechanism, an assumption the fit cannot check (F27 in docs/roadmap.md).",
+    "estimated mechanism: the upper side reads the setting's nu^2_sup, the mean over W of the "
+    "largest second moment over arms. A doubly robust estimate scores the arm at which the "
+    "setting's second moment is largest under the estimated mechanism. Where two arms tie at "
+    "that maximum, as at every row of a balanced randomized design, the estimated choice has "
+    "no limit, so the estimate has no limiting influence curve. Near a tie it falls short of "
+    "nu^2_sup by the regret of that choice, which is negligible only under a margin condition "
+    "on the mechanism, an assumption the fit cannot check (F27 in docs/roadmap.md).",
     alternative=(
         "Pass nu2_estimator='auto', which reads the plug-in nu^2_sup for the point bound and, "
         "for the confidence limit, the setting's doubly robust majorant of it, which needs no "
-        "ranking. Or supply the known treatment mechanism, under which the doubly robust "
-        "estimate is exact."
+        "choice of arm. Without an intermediate, supplying the known treatment mechanism "
+        "(treatment_probabilities=) makes the doubly robust estimate exact. With an "
+        "intermediate its mechanism is always estimated, so 'auto' is the only route."
     ),
     roadmap="F27",
 )
 ```
 
-Why it needs new theory (section 2.8). At a tie the vertex rule $\arg\min_a\hat g(a \mid W)$
-has no limit. That is the exceptional-law obstacle of F27's first row, for which no read source
+Why it needs new theory (section 2.8). At a tie the estimated vertex (the arm at which the
+setting's second moment is largest: $\arg\min_a\hat g$ for the value, $\arg\min_a\hat g\hat q_z$ at a
+level, $\arg\max_b(1 - 2K(b))/\hat g(b)$ for a contrast with $K$) has no limit. That is the exceptional-law obstacle of F27's first row, for which no read source
 gives a CV interval. Away from ties, JCI Lemma 1 is an analytic bound that transfers to the blip
 $1/g(1 \mid W) - 1/g(0 \mid W)$, so a margin condition on $g$ with a rate on $\hat g$ would make the
 regret $o_P(n^{-1/2})$. That margin condition is an extra assumption that no fit diagnostic
@@ -190,7 +212,13 @@ $E[g^\star(a \mid W) \mid W_{-j}]$. That is another target, and its $\Delta\psi$
 rules' use of $W_j$ with confounding. This corrects the roadmap row, which says that holding
 the rules fixed suffices and that the in-sample benchmark is well posed. Both hold only when no
 rule reads the dropped covariates. The reason rests on the shipped refusal's argument and not on
-an unread main-text passage, so Q6(b) only confirms it.
+an unread passage. The local research read (`rows/X11/sources-n2.md` section 1) confirms it from
+the source. No benchmarking sentence of CCNSS says that $m$ must not read $X_j$. But the
+benchmark keeps $m$ fixed across the drop ($\Delta\theta_{s,j} = Em(W, g_s) - Em(W, g_{s,-j})$, E.1,
+p. 25), and reading the pair $(W_s, W_{s,-j})$ as a long and short model is an instance of
+Theorem 2 only if Assumption 2 (Sec 3.1, p. 14) holds with $W_{s,-j}$ as the short vector: $m$ at
+the short regression must be a function of $(D, X_{-j})$. A rule reading $X_j$ violates it. So
+refusal 2 rests on Assumption 2 and Theorem 2.
 
 ### 1.3 Out of scope
 
@@ -240,7 +268,17 @@ under a split mean), with row curve
 
 $$c_i = \omega_{v(i)}\frac{n\,w_i}{W_{v(i)}}\cdot\frac{\varphi_{v(i)}(O_i) - \hat\nu^2_{v(i)}}{2\hat\nu_{v(i)}},$$
 
-by the delta method on a fixed-dimension stack of $V$ fold means. The bias scale of the limits is
+by the delta method on a fixed-dimension stack of $V$ fold means. Under the stacked report the
+weights $\omega_v = W_v/W$ are themselves means of the row weights, and
+$\partial\omega_v/\partial w_i = (1\{i \in v\} - \omega_v)/W$. So the stacked curve adds
+
+$$n\,w_i(\hat\nu_{v(i)} - \hat{\bar\nu})/W,$$
+
+and a stacked split mean adds it per split before averaging. The fold-evaluated report has
+$\omega_v = 1/V$ and no such term. The term has variance zero on unweighted equal folds, and it
+vanishes under C3 when the fold norms converge to a common limit. It is still part of the curve:
+the review's `fd.py` gives a finite-difference error of $6.0\times10^{-3}$ without it and
+$3.6\times10^{-9}$ with it on a weighted frame with unequal fold rules. The bias scale of the limits is
 $\bar B = S\hat\sigma\hat{\bar\nu}$ with curve $S(\hat{\bar\nu}\,\psi_{\sigma^2}/(2\hat\sigma) + \hat\sigma c)$.
 
 Stratum share. For a stratum parameter the shipped estimate is $\hat\nu^2_s = \hat F/\hat p_s^2$,
@@ -300,15 +338,38 @@ endpoints $\theta \pm S\sigma\nu_n$ at least as often. Joint asymptotic linearit
 $(\hat\psi, \hat\sigma^2, \hat\nu_1^2, \ldots, \hat\nu_V^2)$ about their fold targets needs, beyond
 what $\hat\psi$ already needs (C1-C4, C6):
 
-- **C3ν**: $\lVert\varphi(d_{nv}, \hat g_v) - \varphi(d_1, g_0)\rVert_{2} \to 0$ in probability. With
-  $g$ bounded away from 0 (the contract's positivity) and $\hat g_v \to g_0$, it holds when
+- **C3ν**: $\max_v P_0\{\varphi(d_{nv}, \hat g_v) - \varphi(d_1, g)\}^2 \to 0$ in probability, for some limit
+  rule $d_1$ and some limit mechanism $g$ that need not equal $g_0$. This is the form of JCI
+  Theorem 6's condition (manuscript p. 21: "for some $d_1$ [...] and possibly misspecified
+  $Q^{d_1}$ and $g$"). With $V$ fixed the maximum equals the per-fold statement. With $\hat g$ bounded
+  away from 0 (the contract's positivity) and $\hat g_v \to g$, it holds when
   $P(d_{nv} \ne d_1) \to 0$, which C3 implies when ${\rm Var}(Y \mid A, W)$ is bounded below
   (C3's curve carries $1\{A = d\}(Y - \bar Q)/g$, whose $L^2$ distance between two rules is at
   least a constant times the mass where they differ). Otherwise C3ν is stated as its own
-  condition. It is the step JCI Theorem 6 uses for $\hat\psi$'s fold term, applied to a second
-  fold mean.
+  condition. It is the step of JCI Theorem 6's proof (Appendix A, manuscript p. 32) for $\hat\psi$'s
+  fold term. For $\varphi_v$ the step is simpler, because $\varphi_v$ depends on the validation rows
+  only through the rows themselves; nothing is fitted on them. Conditional on $T_v$,
+  $(P_{n,v} - P_0)(\varphi_v - \varphi_1)$ is a centred mean of $n_v$ independent terms with variance
+  $P_0(\varphi_v - \varphi_1)^2/n_v$, so conditional Chebyshev gives $o_P(n^{-1/2})$ from C3ν alone,
+  with no entropy argument (`sources-n2.md` section 3).
 - **C4ν**: $\lVert\hat g_v - g_0\rVert^2 = o_P(n^{-1/2})$, already implied by C4's product rate
-  with a consistent $\bar Q$ and the positivity bound.
+  with a consistent $\bar Q$ and the positivity bound. The fold-term step of C3ν allows a limit
+  $g \ne g_0$. The Lemma 3 remainder $-E[g_0(\hat\alpha_v - \alpha_v)^2]$ vanishes only when
+  $\hat g_v \to g_0$, so C4ν is what makes $\hat\nu_v^2$ consistent for $\lVert\alpha_v\rVert^2$.
+- **C6ν** (regularity of the square root): each fold target $\nu_v^2 = \lVert\alpha_v\rVert^2$ is
+  bounded away from 0 with probability tending to 1, and the limit $\nu^2(d_1) > 0$. The delta
+  method on $\hat{\bar\nu} = \sum_v\omega_v\hat\nu_v$ has derivative $1/(2\nu_v)$ in each fold. For a value,
+  $\nu_v^2 = E[1/g(d_v)] \ge 1$. For the natural-course contrast, $\nu_v^2 = E[1/g(d_v)] - 1 \ge 1/\max g - 1 > 0$
+  under positivity. For a contrast with a known $K$, $\nu_v^2$ vanishes when a fold rule agrees with
+  $K$ almost surely. C6ν then requires the limit rule to differ from $K$ on a set of positive
+  probability. When an estimated fold norm is exactly 0, the shipped zero-bias refusal
+  (`_ZERO_BIAS_LIMITS_REFUSAL`, read by `_limit_reason`) withholds the limits, as it does for
+  every bound.
+- **Boundedness**: JCI Theorem 6 assumes a sup-norm bound $M$ on the fold functions with
+  probability tending to 1. Under the contract's positivity bound $\delta \le \hat g$ (and
+  $\delta \le \hat q$ with an intermediate), $\lvert\varphi_v\rvert \le 2/\delta + 1/\delta^2$ for a value
+  ($\delta^2$ in place of $\delta$ at a level, and a constant multiple for a contrast), so the sup-norm bound holds, and $\varphi_1$ is square-integrable, which the Lindeberg
+  step needs.
 
 No Donsker condition and no margin rate enter: each fold mean is a mean over rows independent of
 $(d_v, \hat g_v)$. The sum over folds becomes a sum of means of the fixed function $\varphi(d_1,g_0)$
@@ -352,6 +413,20 @@ $\nu^2_\pi$ is convex in $\pi$:
 | contrast with the natural course | $\nu^2_\pi - 1$ | $E[\max_a 1/g] - 1$ |
 
 For a deterministic $K$ at arm $k$ the per-$W$ maximum is $1/g(k) + \max_{a\ne k}1/g(a)$.
+
+The uniformity class of the natural-course contrast. The all-regime reading is degenerate here.
+At $\pi = g_s$ (the short model's own natural course) the short contrast representer
+$\pi/g_s - 1$ is identically 0, while the long one, $g_s/g_L - 1$, is not whenever the confounder
+moves $g$. So $\sup_\pi C_D(\pi) = 1$ under any confounding, and a uniform $c_D < 1$ over all
+stochastic regimes is never satisfiable. The derivation needs less. The upper side reads the
+long-optimal rule $d_L$, which is deterministic, and the lower side reads $g^\star$. So for this
+contrast the parameters are read as uniform over every deterministic rule measurable in $W$ and
+over $g^\star$. For each deterministic rule $d$, $\nu^2_{s,d} - 1 = E[1/g_s(d)] - 1 \ge 1/\max g_s - 1 > 0$
+under positivity, so the shares stay below 1. The supremum of $\nu^2_d - 1$ over deterministic
+rules is the vertex maximum $E[\max_a 1/g] - 1$, so the bound's numbers are unchanged. The value
+and the contrast with a known $K$ keep the all-regime reading of `rows/X11/plan.md` 2.6. Their
+long-to-short ratios are bounded by $\sup_{w,a} r_a g_s(a)$, so no degeneracy arises there. The
+summary, the docstring and `validation-methods.md` state the narrower class for this contrast.
 Lower side in each row: $\theta \ge \Psi_{g^\star} \ge \tilde\Psi_{g^\star} - B(g^\star)$, the
 learned-rule bound of the setting, with no regret condition. Upper:
 $\theta \le \theta_s + \sup_\pi B(\pi)$ and $\theta_s = \tilde\Psi_{g^\star} + $ regret, the regret
@@ -365,8 +440,10 @@ setting's per-row vertex maximum.
 
 Lower: the learned-rule limits of the setting (2.3).
 
-Upper, every mechanism the representer reads known (a randomized design's $g$, and $q$ when an
-intermediate is present and declared known): without strata, $\nu^2_{\sup,K}$ is the mean of a
+Upper, every mechanism the representer reads known. At 415fca9 this means a randomized design's
+$g$ (`treatment_probabilities=`) with no intermediate. `git grep` finds no declaration of a known
+intermediate mechanism, so with an intermediate $q$ is always estimated and the upper limit is
+always the majorant below. Without strata, $\nu^2_{\sup,K}$ is the mean of a
 known function $h(W)$, estimated by $P_nh$ with curve $h - P_nh$ and no nuisance remainder. For
 a stratum, $\nu^2_{\sup,s} = P_n[1\{S = s\}h]/\hat p_s^2$ with an estimated share, so its curve is
 $(1\{S = s\}h - \hat H)w/\hat p_s^2 - 2\nu^2_{\sup,s}w(1\{S = s\} - p_s)/p_s$, by the delta
@@ -403,8 +480,10 @@ and refusing would withhold a supported claim.
 With every mechanism known, the Lemma 3 score at the known vertex regime
 $d^\star_0(W) = \arg\min_a g_0(a \mid W)$ has mean $E[1/g_0(d^\star_0)] = \nu^2_{\sup}$ exactly; ties are
 broken by the lowest arm code, and the value does not depend on the choice. Each setting of 2.6
-uses its own vertex: $\arg\min_a g_0q_z$ at a level, the stratum share as in 2.7, and the contrast
-vertex $\arg\max_b(1 - 2K(b))/g_0(b)$. No nuisance is estimated, so
+uses its own vertex: the stratum share as in 2.7, and the contrast vertex
+$\arg\max_b(1 - 2K(b))/g_0(b)$. A level would use $\arg\min_a g_0q_z$, but its $q$ cannot be declared
+known (2.7), so every setting with an intermediate takes the estimated-mechanism branch below. No
+nuisance is estimated, so
 `nu2_estimator="doubly_robust"` ships there, on the point and on the limits.
 
 With an estimated mechanism, the score at $\hat d^\star = \arg\min_a\hat g$ has mean
@@ -445,8 +524,15 @@ regimes for which the short model is defined, those measurable in $W_{-j}$:
 - With $r_a(W_{-j}) = E[1/g(a \mid W) \mid W_{-j}]$, $\nu^2_{L,\pi} = E\sum_a\pi(a)^2 r_a$ and
   $\nu^2_{s,\pi} = E\sum_a\pi(a)^2/g_s(a \mid W_{-j})$. $\lambda^\star = \sup_\pi\nu^2_{L,\pi}/\nu^2_{s,\pi}$
   solves $F(\lambda) = E\big[\max_{\pi\in\Delta}\sum_a\pi(a)^2c_a(\lambda)\big] = 0$ with
-  $c_a = r_a - \lambda/g_s(a)$ (Dinkelbach). $F$ is decreasing and continuous, and a
-  one-dimensional root search finds the root.
+  $c_a = r_a - \lambda/g_s(a)$ (Dinkelbach). $F$ is continuous and nonincreasing in $\lambda$ (each
+  $c_a$ decreases and multiplies a nonnegative weight). Define
+  $\lambda^\star = \inf\{\lambda \ge 0 : F(\lambda) \le 0\}$, and find it by bisection on the predicate
+  $F(\lambda) > \epsilon$, with a named floor $\epsilon = 10^{-12}$ times $E\sum_a r_a$. The bracket is
+  $[0, \lambda_{\rm hi}]$, with $\lambda_{\rm hi} = \max_{i,a}\hat r_a(W_{-j,i})\hat g_s(a \mid W_{-j,i})$, at which every
+  $c_a \le 0$. For a value, $F$ crosses 0 at $\lambda^\star$. For a contrast, $F \ge 0$ everywhere, because
+  $\pi = K$ gives 0, and $F = 0$ on $[\lambda^\star, \infty)$, so a root finder that needs a sign change
+  would fail and the predicate form is required. The ratio is taken over $\pi \ne K$; at $\pi = K$
+  it is $0/0$ and excluded.
 - Inner maximum for a value. If $\max_a c_a \ge 0$, the maximizer is the vertex of the largest
   coefficient, with value $\max_a c_a$. If every $c_a < 0$, the quadratic is concave and its
   maximizer is interior, $\pi_a \propto 1/c_a$, with value $1/\sum_a(1/c_a)$. (Rev 1's "any
@@ -457,7 +543,16 @@ regimes for which the short model is defined, those measurable in $W_{-j}$:
   solve the equality-constrained stationary point in closed form (one linear equation in the
   multiplier), keep the feasible points, and add the vertices. Then take the maximum. With all
   $c_a < 0$ the maximum is 0, at $\pi = K$.
-- $\text{gain}_D = \lambda^\star - 1$.
+- The natural-course contrast. The class is the deterministic rules of $W_{-j}$ (2.6), because
+  over stochastic regimes $\lambda^\star = \infty$ ($\pi = g_s$ has a short representer of 0). Its
+  ratio is $(\nu^2_{L,d} - 1)/(\nu^2_{s,d} - 1)$. Dinkelbach's objective is
+  $F(\lambda) = E[\max_a c_a(\lambda)] + \lambda - 1$, the per-row maximum over vertices plus the
+  constant that the $-1$ terms leave. $F$ is nonincreasing because $E[1/g_s(d)] \ge 1$. Bisect on
+  $F > \epsilon$ as above; $F(0) > 0$ and $F(\lambda_{\rm hi}) \le 0$ when positivity bounds
+  $\nu^2_{s,d} - 1$ away from 0.
+- $\text{gain}_D = \lambda^\star - 1$. This is CCNSS Remark 8's $G_{D,j} = \nu^2_s/\nu^2_{s,-j} - 1$ (v6,
+  p. 28) taken at the worst regime of the class. The paper defines it for one functional, and the
+  supremum over regimes is this plan's own step (`sources-n2.md` section 2).
 - In each setting of 2.6, $1/g(a)$ becomes that setting's per-arm second moment, in the long and
   the short model alike: $1/(g(a)q(z \mid a, W))$ at a level, and $1\{S = s\}/(g(a)p_s^2)$ in a
   stratum (the short refit keeps the strata, which are not benchmark covariates).
@@ -472,7 +567,9 @@ regimes for which the short model is defined, those measurable in $W_{-j}$:
   is the short refit's estimate of the optimal value over rules of $W_{-j}$: the refit relearns
   the rule without $W_j$, which is well posed here because the optimal value's target is defined
   on any covariate set. `delta_psi = psi_long - psi_short` is reported and not read. `rho = 1`,
-  the uniform worst case, because no single regime defines it. The summary says so in a note.
+  the uniform worst case, because no single regime defines Remark 8's $\rho_j$. This is also the
+  paper's own default: Sec 5.2.3 (v6 pp. 32-33) sets $\lvert\rho\rvert = 1$ for its main contours. The
+  summary says so in a note.
 
 The gains are proxies (CCNSS Remark 8), as for every shipped benchmark. Known $g$ keeps the
 known-treatment refusal.
@@ -516,8 +613,15 @@ sensitivity area of `tests/docs_map.py`.
 - `bound_features` (`:1622`) and `_FEATURE_MECHANISMS` (`:1607`): add `split_mean` (replaces
   `repeats` for a learned-rule fit), `stacked_report`, `rule_contrast` and `optimal_rule`. The
   `+`-joined rule is what the registry licenses.
-- `_limit_reading` (`:1661`): drop the learned-rule early return (`:1667-1673`); every
-  learned-rule configuration asks the registry.
+- `_limit_reading` (`:1661`): drop the learned-rule early return (`:1667-1673`), so every
+  learned-rule configuration asks the registry. It takes the bounded `ParameterEstimate` and
+  returns `cap_by_estimate(resolve(...), estimate.support)` (3.4). Both callers pass it: the
+  bound at `:3060`, and the robustness and contour path at `:3867`. `evalue.py:1190` applies the
+  same cap to its `evalue_limit` reading. The rule: a limit's label is never better than the
+  label of the estimate it bounds. At zero strength the limits are the estimate's own CI (2.3),
+  so a licensed limit on an experimental estimate would print a supported interval that the
+  estimate's own label denies. A limit row licenses only the bias adjustment, given an estimate
+  whose interval already reads supported.
 - `SensitivityElements` (`~:909-970`): new fields, documented under `Parameters`:
   `max_bias_limit: float | None`, `psi_max_bias_limit: FloatArray | None`,
   `max_bias_upper_limit: float | None`, `psi_max_bias_upper_limit: FloatArray | None`,
@@ -582,11 +686,21 @@ sensitivity area of `tests/docs_map.py`.
   fold-norm scale and for the uniform benchmark's $\rho$. Update
   `tests/unit/summary_fixtures/sensitivity.py:225` (the `bounds_learned_rule` case), which now
   prints limits.
-- `src/cleverly/validation/_interpretation.py`: `_LR_OVB_CELLS` and `_lr_rows()` beside
-  `_SG_OVB_CELLS` (`:1428`) and `_sg_rows` (`:1490`), one `ovb_limit` `VerdictEvidence` per
-  gated scenario of section 5, `rule` the feature-joined string, `CalibrationScope` with
-  `cross_fitting={"on"}` (`{"off"}` for the in-sample cell S10), `n_min=2000`, the learners and arms
-  measured, and sentences naming the law, n and strengths.
+- `src/cleverly/validation/_interpretation.py`:
+  - `_LR_OVB_CELLS` and `_lr_rows()` beside `_SG_OVB_CELLS` (`:1428`) and `_sg_rows` (`:1490`),
+    with one `ovb_limit` `VerdictEvidence` per gated scenario of section 5 (S1-S7). Each row has
+    `rule` the feature-joined string, `CalibrationScope` with `cross_fitting={"on"}`,
+    `n_min=2000`, the learners and arms measured, and a sentence naming the law, n and
+    strengths. The reporting cells S8-S10 add no row.
+  - `cap_by_estimate(reading: Resolution, support: Support) -> Resolution` beside `resolve`
+    (`:1866`). When `support.label != "supported"` and `reading.licensed`, it returns
+    `Resolution(rung="L0", licensed=False, sentence=ESTIMATE_CAP_SENTENCE, evidence=reading.evidence, plain=...)`.
+    The sentence: "The estimate these limits adjust reads experimental, so the limits cannot
+    read better than it: a registered limit study covers this configuration, but no study
+    covers the estimate's own interval here." Otherwise it returns `reading` unchanged.
+  - Every shipped `ovb_limit` and `evalue_limit` row passes through the cap. The implementer
+    lists, in the PR body, every shipped configuration whose printed limit label changes. If any
+    changes, that is a behaviour change, and the release notes record it.
 - `src/cleverly/_support_rows.py:1025`, `:1405`: drop the (n2) clauses.
 
 ### 3.5 Signatures that do not change
@@ -633,8 +747,11 @@ named minimum displacement.
   fold-evaluated, stacked, split-mean, stratified (each stratum), intermediate (both levels) and
   three-arm frames. It also runs on the known-mechanism and majorant upper curves of the optimal
   value, marginal and per stratum. Mutations that must fail it: drop the $\sigma^2$ term, drop the
-  $\omega_v n w_i/W_v$ factor, and drop the stratum share term (on the stratified frame, whose
-  shares are 0.25, 0.35 and 0.40, so that the term is nonzero). At zero strength both limits
+  $\omega_v n w_i/W_v$ factor, drop the stratum share term (on the stratified frame, whose shares
+  are 0.25, 0.35 and 0.40, so that the term is nonzero), and drop the stacked fold-weight term
+  $n w_i(\hat\nu_{v(i)} - \hat{\bar\nu})/W$ (on the weighted stacked frame with unequal fold masses
+  and ParityRule rules, where the review's `fd.py` measured $6.0\times10^{-3}$ without it and
+  $3.6\times10^{-9}$ with it). At zero strength both limits
   equal the CI to $10^{-12}$ on the fold-evaluated, stacked and split-mean fits and on a clustered
   single-split fit (`id=` with unequal cluster sizes, where `cross_validated_variance` with the
   cluster differs from the row rule). A mutation that reads the row rule there must fail. On the
@@ -681,6 +798,13 @@ named minimum displacement.
   wrong), and for a contrast with `Static(0)` and with a stochastic $K$, against a brute-force
   grid on the simplex. The fields of `BenchmarkResult` satisfy `gain_d = nu2_long / nu2_short - 1
   = lambda_star - 1`, and `rho == 1`.
+- **W13, natural-course contrast.** On a law where $g$ depends on $W_j$, the uniform gain over
+  stochastic regimes of $W_{-j}$ diverges (a brute-force grid toward $\pi = g_s$ grows without
+  bound), and the shipped computation over deterministic rules matches a brute-force enumeration
+  of rules to $10^{-6}$. Mutation controls: (i) admitting stochastic regimes for this contrast
+  makes the search return the upper bracket $\lambda_{\rm hi}$, and the test must catch it; (ii) a
+  sign-change root finder in place of the predicate bisection must fail on the contrast with
+  `Static(0)`, where $F \ge 0$ everywhere.
 - **Keyword routing.** `fit.sensitivity.benchmark(..., nu_regressor=LinearRegression())` reaches
   `uniform_gains` with that learner, and `nu_regressor` on a non-optimal fit raises
   `ValueError`.
@@ -692,6 +816,16 @@ named minimum displacement.
   configuration (three arms with strata, say) prints the registry's unlicensed label.
 - `tests/unit/test_sensitivity_summaries.py` (or the file holding `_learned_rule_note`): the new
   note and the removed keys.
+- **W17 the estimate cap**, in `tests/unit/test_sensitivity_limit_coverage_registry.py`. (a) A
+  registered `ovb_limit` row covers the fit, and the bounded estimate reads `"experimental"`. The
+  printed limit is unlicensed with `ESTIMATE_CAP_SENTENCE`, `limit_descriptive` is `True`, and
+  the robustness value at the limit carries the same label. (b) The same with a supported
+  estimate: the limit is licensed. (c) Both again for `evalue_limit`. (d) A sweep over every
+  `VerdictEvidence` row of the two instruments, each with a synthetic experimental estimate:
+  none prints licensed. Mutation control: with the cap removed, (a) and (d) print licensed, and
+  the test must fail. (e) On an S9-like fit (an optimal value with an estimated $g$, which reads
+  experimental at 415fca9), the limits print unlicensed even when a test-local row covering it
+  is patched into `VERDICT_EVIDENCE`.
 
 ### 4.7 Plots (`tests/unit/test_plotting_confounding.py`)
 
@@ -704,11 +838,25 @@ Section 6.2.
 
 ### 4.9 Design test (`tests/unit/test_learned_rule_ovb_limits_design.py`)
 
-Computes each calibration row's pass probability (SE-ratio band, coverage band and bias
-equivalence) and the products of 5.3, each necessity control's exact-law displacement and
-power, the inflated control's power, and the product over every gated family. It asserts that
-the declared R is the smallest multiple of 400 at which the calibration family reaches 0.95 and
-every gated family together reaches 0.90 (section 5.3).
+The design test does six things:
+
+- It applies the guide's at-target rule ("Calibration budgets across arms", `guide/studies.md`):
+  each gated row is sized at target (SE ratio 1, nominal coverage), and the family product must
+  reach at least 0.95. The pass probability of the declared rule, the 99% bootstrap interval of
+  the SE ratio, is computed by Monte Carlo at SE ratio 1, with the pilot's empirical kurtosis
+  for each row. The normal model of 5.3 is only the provisional figure.
+- It computes the products of 5.3, each necessity control's exact-law displacement and power,
+  and the inflated control's power.
+- It asserts that the declared R is the smallest multiple of 400 at which the gated calibration
+  family reaches 0.95, and that the product over every gated family reaches 0.95 too.
+- It flags each row whose plug-in pass probability, at the pilot's SE ratio, is below 0.90. The
+  ladder of 5.3 extends that row's pilot.
+- It asserts, on one pilot draw per scenario, that the bounded estimate reads
+  `support.label == "supported"` for every gated scenario (S1-S7) and `"experimental"` for every
+  reporting cell (S8-S10). A gated scenario whose estimate reads experimental is moved to
+  reporting before the declaration, and a reporting cell whose estimate has come to read
+  supported is moved to gated, with the sizing recomputed.
+- It runs the truth harness's `scale_ordering` self-check on the pilot truths.
 
 ### 4.10 Pins that change with the removed refusals
 
@@ -733,56 +881,74 @@ tree; `mypy`; `nox -s docs`; `python -m tests.prose` and `--update`;
 
 ## 5. Studies
 
-One study, `learned-rule-ovb-limits`, gated, with a diagnostic block that carries no verdict.
-Files: `tests/studies/learned_rule_ovb_limits.py`, `..._properties.py`,
-`tests/canonical/learned_rule_ovb_limits/` (manifest, README, regenerate), registered in
-`tests/studies/evidence/registry.py` and `descriptions.py` as `ovb-limit-coverage` is, with its
-own seed stream (`tests/unit/test_study_seed_roots.py`). Method-evidence page:
-`docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`.
+One study, `learned-rule-ovb-limits`. It has gated cells S1-S7, reporting cells S8-S10 (no
+verdict, no registry row) and a diagnostic block. Files:
 
-### 5.1 Laws and scenarios
+- `tests/studies/learned_rule_ovb_limits.py` and `..._properties.py`;
+- `tests/canonical/learned_rule_ovb_limits/` (manifest, README, regenerate);
+- registration in `tests/studies/evidence/registry.py` and `descriptions.py`, as for
+  `ovb-limit-coverage`, with its own seed stream (`tests/unit/test_study_seed_roots.py`);
+- the method-evidence page `docs/technical-reference/method-evidence/learned-rule-ovb-limits.md`.
 
-All at n = 2,000 (one n for the record), strengths cf_y 0.3, cf_d 0.2, rho 1 for calibration.
-Each scenario reuses a shipped law module, so each law has already passed its estimate's study.
+The S9 and S10 harness is new. S9 and S10 share the `_learned_rule_law` non_exceptional law and
+one truth function, `optimal_truth(law)`. It returns $\theta_s$ as the value of the true blip-sign
+rule through `rule_value` and `fixed_rule_grid` (`_learned_rule_law.py:443`, `:463`), together with
+the law's $\sigma_0^2$, $\nu^2_{\sup}$ and $M$ on the same grid. S9 fits `OptimalRuleValue()` with an
+estimated logistic $g$. S10 fits the same with `cross_fit=False`.
+`_learned_rule_in_sample_law` is not used, because it fits no `OptimalRuleValue` and has no
+optimal truth.
 
-| scenario | law module | fit | parameters (each with lower and upper end) | rows |
-| --- | --- | --- | --- | --- |
-| S1 fold-evaluated | `_learned_rule_law` non_exceptional, estimated logistic $g$ | V = 10 | `ey_learned_rule` | 2 |
-| S2 stacked | `_learned_rule_stacked_law` | `cv_evaluation=False` | the value | 2 |
-| S3 split mean | `_learned_rule_split_mean_law`, SPLITS = 5 | `repeats=5` | the value | 2 |
-| S4 strata | `_learned_rule_strata_law`, V = 5, STRATA (0, 1, 2) | `strata=` | three strata and the marginal | 8 |
-| S5 intermediate | `_learned_rule_intermediate_law` | `intermediate=` | both levels | 4 |
-| S6 contrasts | `_learned_rule_contrast_law` with `Static(0)` | `interventions=[Static(0)]` | the value, the contrast with `Static(0)`, the contrast with the natural course | 6 |
-| S7 optimal, known $g$ | `_learned_rule_optimal_law` non_exceptional | `OptimalRuleValue()` | lower (fold-norm), upper (exact known) | 2 |
-| S8 three arms | `_learned_rule_arms_law` | three arms | the value | 2 |
-| S9 optimal, estimated $g$ | `_learned_rule_law` non_exceptional | `OptimalRuleValue()` | lower, upper (majorant) | 2 |
-| S10 optimal, in sample, estimated $g$ | `_learned_rule_in_sample_law` | `OptimalRuleValue()`, `cross_fit=False` | lower (in-sample, $\bar\nu = \nu$, C5a), upper (majorant) | 2 |
+### 5.1 Laws, scenarios and roles
 
-32 calibration rows. The per-draw target of each end is the conservative endpoint at the
-realized rules: $\theta_n \pm S\sigma_0\bar\nu_n$, with $\bar\nu_n$ from the law's known $g$ (and
-$q$) and the fold rules refitted on a grid (`fold_rule`, `_learned_rule_law.py:468`), and
-`truth_varies_by_replicate=True`. The upper ends of S7, S9 and S10 target $\theta_s + S\sigma_0\nu_{\sup}$
-(S7) and $\theta_s + S\sigma_0\sqrt{M}$ (S9, S10), with $\theta_s$ the law's optimal value. The
-stratum targets use the law's true shares $p_s$. Every configuration that no scenario measures
-(three arms with strata, a level of an intermediate on the optimal value, and so on) prints the
-registry's unlicensed label, as a feature-joined rule with no `ovb_limit` row does today
-(`cv-tmle.md:157`).
+All cells run at n = 2,000 (one n for the record), with strengths cf_y 0.3, cf_d 0.2, rho 1 for
+calibration. A cell is gated only when the estimate it bounds reads supported at its
+configuration, because a limit's label is never better than the estimate's (3.2, W17). At
+415fca9, S1-S7 meet that, and the design test asserts it on a pilot draw (4.9). S8-S10 do not:
+
+- three arms: row T45 was withdrawn and its study is reporting (`_support_rows.py:751-753`);
+- the optimal value with an estimated $g$ matches no row, cross-fitted or in sample
+  (`_support_rows.py:754-757`; the in-sample optimal value is calibrated only with a known $g$,
+  `learned-rule-optimal-compositions.md:120`).
+
+These three are therefore reporting cells. Each reuses or extends a shipped law module.
+
+| scenario | role | law module | fit | parameters (each with lower and upper end) | rows |
+| --- | --- | --- | --- | --- | --- |
+| S1 fold-evaluated | gated | `_learned_rule_law` non_exceptional, estimated logistic $g$ | V = 10 | `ey_learned_rule` | 2 |
+| S2 stacked | gated | `_learned_rule_stacked_law` | `cv_evaluation=False` | the value | 2 |
+| S3 split mean | gated | `_learned_rule_split_mean_law`, SPLITS = 5 | `repeats=5` | the value | 2 |
+| S4 strata | gated | `_learned_rule_strata_law`, V = 5, STRATA (0, 1, 2) | `strata=` | three strata and the marginal | 8 |
+| S5 intermediate | gated | `_learned_rule_intermediate_law` | `intermediate=` | both levels | 4 |
+| S6 contrasts | gated | `_learned_rule_contrast_law` with `Static(0)` | `interventions=[Static(0)]` | the value, the contrast with `Static(0)`, the contrast with the natural course | 6 |
+| S7 optimal, known $g$ | gated | `_learned_rule_optimal_law` non_exceptional | `OptimalRuleValue()` | lower (fold-norm), upper (exact known) | 2 |
+| S8 three arms | reporting | `_learned_rule_arms_law` | three arms | the value | 2 |
+| S9 optimal, estimated $g$ | reporting | `_learned_rule_law` non_exceptional | `OptimalRuleValue()` | lower, upper (majorant) | 2 |
+| S10 optimal, in sample, estimated $g$ | reporting | `_learned_rule_law` non_exceptional | `OptimalRuleValue()`, `cross_fit=False` | lower (in sample, $\bar\nu = \nu$, C5a), upper (majorant) | 2 |
+
+That gives 26 gated rows and 6 reporting rows.
+
+Per-draw targets. Each end targets the conservative endpoint at the realized rules,
+$\theta_n \pm S\sigma_0\bar\nu_n$. $\bar\nu_n$ comes from the law's known $g$ (and $q$) and the fold
+rules refitted on a grid (`fold_rule`, `_learned_rule_law.py:468`), with
+`truth_varies_by_replicate=True`. The upper ends of S7, S9 and S10 target
+$\theta_s + S\sigma_0\nu_{\sup}$ (S7) and $\theta_s + S\sigma_0\sqrt{M}$ (S9, S10). The stratum targets use
+the law's true shares $p_s$.
+
+A configuration that no gated cell measures prints the registry's unlicensed label: three arms
+with strata, a level of an intermediate on the optimal value, and so on. So does any limit
+whose estimate reads experimental, by the cap.
 
 ### 5.2 Properties and controls
 
-Gated families:
+Gated families (S1-S7):
 
 - `interval_calibration`: on each row, the SE-ratio band [0.93, 1.07] (99% bootstrap interval),
   the coverage band [0.92, 0.98], and the standardized-bias equivalence (99% Student interval
-  inside $\pm 0.25$ empirical SDs, `Margins()` defaults, `tests/studies/evidence/registry.py`),
-  through the shipped `calibration_verdicts`, as `ovb_limit_coverage_properties.py` does.
+  inside $\pm 0.25$ empirical SDs, `Margins()` defaults in `tests/studies/evidence/registry.py`).
+  These run through the shipped `calibration_verdicts`, as `ovb_limit_coverage_properties.py`
+  does.
 - `inflated_se_control` on every row (SE times 1.5). Target failure: an SE-ratio reading that
   cannot see a wrong standard error. It must rise above the band.
-- `scale_ordering`, an exactness gate read by code in every draw: at the truth,
-  $\nu_n \le \bar\nu_n$ for every learned-rule parameter (per stratum with the true share), and
-  $\nu^2_{\sup} \le M$ on the upper ends of S9 and S10, each with the named floor $10^{-12}$.
-  Target failure: a truth module or a setting in which the scale that the limits read falls
-  below the exact scale.
 - `rule_bound_necessity`, at strengths (0.5, 0.5, 1). Each control is paired with its positive
   arm on the same draw, and the shipped `necessity_verdicts` rule applies: the positive arm's
   bias is equivalent, the control's is discriminated, and the least displacement over labels is
@@ -794,74 +960,96 @@ Gated families:
 | `level_mask` | S5 | the representer without $1\{Z = z\}/q_z$ | about 9 value SDs (proxy) |
 | `difference_known` | S6 | the value's $\nu$ for the contrast with `Static(0)` | 2.59 value SDs; the design test computes it in the contrast's SD |
 | `difference_natural_course` | S6 | the value's $\nu$ for the natural-course contrast (the $-1$ dropped) | 9.78 value SDs |
-| `upper_scale` | S7, S9 | the learned-rule $\nu$ on the upper side | 2.59 value SDs at S9's law; S7's computed by the design test |
+| `upper_scale` | S7 | the learned-rule $\nu$ on the upper side | computed by the design test at S7's law. The same control at S9's law gives 2.59 value SDs, and S9 reports it |
 
-What the exact-endpoint check of rev 1 targeted, a limit scale below $\nu$, is measured by two
-gated checks. `scale_ordering` holds the truths' ordering in every draw. The calibration rows'
-bias rule ties the estimated scale to $\bar\nu_n$. At the calibration strengths
-($S = 0.274$, $S\sigma_0\bar\nu \approx 0.179$, end SD about 0.015), a row whose true standardized
-bias is 0.15 passes the bias rule with probability 0.9999 and one at about 0.21 with
-probability one half. So an estimated scale more than about 1.8% below $\bar\nu_n$ fails with
-probability at least one half, and one 2.5% below fails with probability near 1. The rev 1
-exact-endpoint gate would have failed only below about 2.3% (its 99% CP bound of 0.96 at
-R = 4,000 needs one-sided coverage of at least 0.9673, and S1's own fold gap gives a cushion of
-0.16 SDs). The gated reading is therefore at least as sensitive, without the one-sided skew
-exposure the review measured: at a true one-sided coverage of 0.972 the 32-row exact family would
-pass with probability about 0.34.
+Reporting cells (S8-S10): the same properties, including `upper_scale` on S9, are computed and
+reported with no verdict. Their reading is declared in 5.5.
 
-Diagnostic (no verdict): `exact_endpoint_coverage` on every row. It reports the one-sided
+The estimated scale. Only the calibration rows' bias rule ties the estimated scale
+$\hat{\bar\nu}$ to $\bar\nu_n$. At the calibration strengths ($S = 0.274$,
+$S\sigma_0\bar\nu \approx 0.1816$, end SD about 0.015), a row whose true standardized bias is 0.15 passes
+with probability 0.9999. A row at 0.209 passes with probability 0.506, which is an undershoot of
+about 1.72% of $\bar\nu$; one 2.5% low fails with probability near 1 (the review's `fam.py`).
+Rev 1's exact-endpoint gate would have failed only below about 2.3%, so the bias rule is at
+least as sensitive, without the one-sided skew exposure: at a true one-sided coverage of 0.972
+the exact family passes with probability about 0.34.
+
+Truth-harness self-check `scale_ordering`. On every draw the truth function asserts
+$\nu_n \le \bar\nu_n$ for every learned-rule parameter (per stratum with the true share), and
+$\nu^2_{\sup} \le M$ on the majorant ends, with the named floor $10^{-12}$. Both hold for any
+representers, by Minkowski and pointwise, so the check cannot fail for a statistical reason. Its
+target failure is an inconsistent truth computation, for example the two norms computed from
+different rules or grids. A violation raises and stops the run. It is not a property family,
+and the design test runs it on the pilot truths.
+
+Diagnostic (no verdict): `exact_endpoint_coverage` on all 32 rows. It reports the one-sided
 coverage of the exact endpoint $\theta_n \pm S\sigma_0\nu_n$ at the limit's nominal one-sided level
-(0.975 at the default `level=0.95`) with its 99% Clopper-Pearson interval. Its reading is
-declared in 5.5.
+(0.975 at the default `level=0.95`), with its 99% Clopper-Pearson interval.
 
-No study control for the stacked weights, the split mean or fold locality: equal folds give the
-stacked weights no power, the split-mean convexity gap is below the study's resolution, and the
-fold-locality pilot measured no difference (section 0). Unit witnesses W2, W1 and W7 carry them.
+No study control covers the stacked weights, the split mean or fold locality. Equal folds give
+the stacked weights no power, the split-mean convexity gap is below the study's resolution, and
+the fold-locality pilot measured no difference (section 0). Unit witnesses W2, W1, W7 and W8 (the
+stacked fold-weight term) carry them.
 
 ### 5.3 Ladder, sizing, pass probability, power
 
-Ladder: a 400-draw pilot per scenario reads the SE ratios and the standardized biases before
-the declaration (the guide's rule to read calibration cells at the declared size before
-queuing), then the declared run. Per fit: n = 2,000, V = 10 (S4: 5; S10: in sample), with the
-logistic nuisances each law module declares.
+Ladder.
 
-Sizing. A normal model of the 99% bootstrap interval, with relative SD $c/\sqrt R$ of the SE
-ratio, is fitted to the guide's quoted points. $c = 0.726$ reproduces 0.80 at R = 1,600, and
-$c = 0.756$ reproduces 0.95 at R = 2,400. The SE-ratio rule then gives, per row and for the 32-row
-family (the review's `pass.py`, re-run for 32 rows):
+1. A 400-draw pilot per scenario reads the SE ratios and the standardized biases before the
+   declaration, following the guide's rule to read calibration cells at the declared size before
+   queuing.
+2. The budget rule is the guide's at-target rule ("Calibration budgets across arms",
+   `guide/studies.md`). With 400 pilot draws, the predictive SD of each row's SE ratio is about
+   $0.75/\sqrt{400} \approx 0.037$, about half the band's half-width of 0.07, so the arm-pooled
+   predictive rule cannot size the family. Each gated row is therefore sized at target (SE ratio
+   1, nominal coverage), with a family product of at least 0.95.
+3. Any gated row whose plug-in pass probability at its pilot SE ratio is below 0.90 has its pilot
+   extended in blocks of 400 draws on fresh seeds. A departure from SE ratio 1 that the extended
+   pilot confirms (its 99% interval excludes 1), or a bias equivalence that fails, is diagnosed
+   before the declaration, as the guide requires. Only a diagnosis that finds no defect lets
+   the declaration proceed, and the reading is recorded.
+4. The declared run follows. Per fit: n = 2,000, V = 10 (S4: 5; S10: in sample), with the
+   logistic nuisances each law module declares.
+
+Sizing (provisional). A normal model of the 99% bootstrap interval, with relative SD $c/\sqrt R$
+of the SE ratio, gives the provisional figures. $c = 0.726$ reproduces the guide's 0.80 at
+R = 1,600, and $c = 0.756$ its 0.95 at R = 2,400. Neither reproduces its 0.16 at R = 800 (they give
+0.12 and 0.034), so the design test's Monte Carlo of the declared rule is the binding
+computation (4.9). Per gated row, and for the 26-row gated family:
 
 | R | row ($c = 0.726$) | family | row ($c = 0.756$) | family |
 | --- | --- | --- | --- | --- |
-| 3,200 | 0.996 | 0.880 | 0.9922 | 0.779 |
-| 3,600 | 0.9987 | 0.958 | 0.9971 | 0.912 |
-| 4,000 | 0.9996 | 0.986 | 0.9990 | 0.967 |
+| 3,200 | 0.996 | 0.901 | 0.9922 | 0.817 |
+| 3,600 | 0.9987 | 0.966 | 0.9971 | 0.928 |
+| 4,000 | 0.9996 | 0.989 | 0.9990 | 0.973 |
 
 The other gated families at R = 4,000 and nominal behaviour:
 
 - coverage band: above $1 - 10^{-12}$ per row;
-- bias equivalence: 1.0 per row at a true standardized bias of 0, and 0.9971 for all 32 rows at
+- bias equivalence: 1.0 per row at a true standardized bias of 0, and 0.9977 for all 26 rows at
   0.15;
 - inflated control: the SE ratio is about 1.5 with SD about 0.017, so the 99% interval leaves the
   band with probability above $1 - 10^{-12}$ per row;
-- necessity: each control sits at least 2.59 SDs from its positive arm against a threshold of
-  0.25, and the mean displacement's SE is about 0.016 SDs. The positive arm's bias is equivalent
-  and the control's is discriminated, each with probability above $1 - 10^{-9}$, so each family
-  passes with probability above 0.9999;
-- `scale_ordering`: a theorem at the truth, so it passes with probability 1 unless there is a
-  defect.
+- necessity: each control with a computed displacement sits at least 2.59 SDs from its positive
+  arm against a threshold of 0.25, and the mean displacement's SE is about 0.016 SDs. The
+  positive arm's bias is equivalent and the control's is discriminated, each with probability
+  above $1 - 10^{-9}$, so each family passes with probability above 0.9999. S7's `upper_scale`
+  displacement is computed by the design test, which asserts power of at least 0.90.
 
-The product over every gated family is 0.967 under the pessimistic fit and 0.986 under the
-other, above the 0.90 the review asks for and the 0.95 of the guide's calibration rule. R = 4,000
-per scenario is the smallest multiple of 400 at which the calibration family reaches 0.95 under
-both fits (3,600 gives 0.912 under the pessimistic one). The design test (4.9) recomputes all of
-this and asserts it.
+The product over every gated family is 0.973 under the pessimistic fit and 0.989 under the
+other, at or above the guide's 0.95. R = 4,000 per scenario is the smallest multiple of 400 at
+which the gated calibration family reaches 0.95 under both fits; 3,600 gives 0.928 under the
+pessimistic one. The reporting cells run at the same R on the same seeds' schedule, so their
+numbers are comparable. The design test (4.9) recomputes all of this and asserts it.
 
-### 5.4 Diagnostics (no verdict)
+### 5.4 Reporting cells and diagnostics (no verdict)
 
+- S8, S9 and S10: every property of 5.2, reported on the evidence page with the estimate's
+  experimental label beside each row.
 - `exact_endpoint_coverage` on the 32 rows, from the same draws (5.2).
-- 1,000 draws each, reported on the evidence page: `weak_blip` and `exceptional`
-  (`_learned_rule_law`) with S1's fit, reading the gap $\bar\nu/\nu - 1$ and both coverages. At
-  the exceptional law C3 fails, and F27 holds any shortfall.
+- 1,000 draws each: `weak_blip` and `exceptional` (`_learned_rule_law`) with S1's fit, reading
+  the gap $\bar\nu/\nu - 1$ and both coverages. At the exceptional law C3 fails, and F27 holds any
+  shortfall.
 
 ### 5.5 Comparator, red cells, budget
 
@@ -876,26 +1064,29 @@ this and asserts it.
     with owner F27 in the Red-cell owners table, and its registry row is withheld. Any other red
     row is a defect suspect, diagnosed by paired arms on fresh seeds before any rerun of that
     cell alone.
-  - `interval_calibration`, bias equivalence: a defect suspect (a scale, share or centring
-    error). It is a finite-sample red only when a paired diagnosis on fresh seeds at n = 8,000
-    shows the standardized bias falling at the rate of a second-order remainder (by about half
-    or more) and finds no defect. It is then handled as above.
-  - `inflated_se_control`: a red means the SE-ratio reading cannot see a 1.5-fold error, a
-    harness defect. There is no finite-sample reading. Fix it and rerun under a fresh
+  - `interval_calibration`, bias equivalence: a defect suspect (a scale, share, fold-weight or
+    centring error). It is a finite-sample red only when a paired diagnosis on fresh seeds at
+    n = 8,000 shows the standardized bias falling at the rate of a second-order remainder (by
+    about half or more) and finds no defect. It is then handled as above.
+  - `inflated_se_control`: a red means the SE-ratio reading cannot see a 1.5-fold error, which is
+    a harness defect. There is no finite-sample reading. Fix it and rerun under a fresh
     declaration that records the change.
-  - `rule_bound_necessity`: a red (a non-equivalent positive arm, an undiscriminated control,
-    or a displacement below 0.25) is a defect suspect in the component or the control, since
-    every exact-law displacement is at least 2.59 SDs. There is no finite-sample reading.
-  - `scale_ordering`: any violation is a defect in the truth module or in the theorem's
-    application. There is no finite-sample reading.
-  - Diagnostics carry no verdict. `exact_endpoint_coverage` is reported with its 99% CP interval.
-    A lower bound below 0.96 is investigated as a defect suspect, by a paired diagnosis, before
-    the evidence page narrates it. Under-coverage is narrated only as the guide allows, on at
+  - `rule_bound_necessity`: a red (a non-equivalent positive arm, an undiscriminated control, or
+    a displacement below 0.25) is a defect suspect in the component or the control. There is no
+    finite-sample reading.
+  - The `scale_ordering` self-check raises, so a violation never yields a red row. It is a truth
+    defect, fixed before any rerun.
+  - Reporting cells and diagnostics carry no verdict and need no owner row: their limits print
+    unlicensed by the cap whatever the numbers. A reporting row whose calibration misses is
+    diagnosed as a defect suspect before the evidence page narrates it, because the bound's
+    code is shared with the gated cells. `exact_endpoint_coverage` is reported with its 99% CP
+    interval. A lower bound below 0.96 is investigated as a defect suspect, by a paired
+    diagnosis, before narration. Under-coverage is narrated only as the guide allows, on at
     least 3,000 draws, which the 4,000 draws meet.
 - CPU budget: per replicate index across the ten scenarios, about 6.2 s of fits and per-draw
   truths (S3 about 2 s with five splits; S5 about 1 s; S10 about 0.2 s). That is about
-  7 CPU-hours at R = 4,000, plus 0.5 for the diagnostics and 0.8 for the pilots. Declared:
-  16 CPU-hours.
+  7 CPU-hours at R = 4,000, plus 0.5 for the diagnostics and 0.8 for the pilots and any
+  extension blocks. Declared: 16 CPU-hours.
 
 ## 6. Plots and assessment
 
@@ -904,13 +1095,14 @@ this and asserts it.
 | operation | status | evidence |
 | --- | --- | --- |
 | `omitted_variable_bounds`, point bounds, every setting of 1.1 | supported | W1-W6, W9, W15 |
-| one-sided limits and the confidence-limit robustness value, cross-fitted and in sample | supported | W7, W8, W10, W16, study rows S1-S10 |
+| one-sided limits and the confidence-limit robustness value, cross-fitted and in sample | supported; licensed only where a gated cell (S1-S7) covers the configuration and the bounded estimate reads supported, and unlicensed otherwise by the cap | W7, W8, W10, W16, W17, gated rows S1-S7; reporting cells S8-S10 |
 | `robustness_value`, `contour_data`, `sensitivity_elements` | supported | W1-W15 through the shared elements |
 | `benchmark` | supported when no dropped covariate is a rule input; refused otherwise, `invalid_declaration`, new refusal 2 | W12, W13 |
 | `nu2_estimator="doubly_robust"` on the optimal value with an estimated mechanism, in every setting | refused, `inference_gap`, new refusal 1, roadmap F27 | W11 |
 | `nu2_estimator="doubly_robust"` on the optimal value with every mechanism known | supported | W11 |
 | `nu2_estimator="plugin"` limits with features | unchanged in every branch: the shipped plug-in rule (`omitted_variable.py:1855-1905`), the same reading as 1.2 | shipped |
-| limits of a configuration no study measures (three arms with strata, a level on the optimal value, and so on) | supported, printed with the registry's unlicensed label | 4.6 |
+| limits of a configuration no gated cell measures (three arms, the optimal value with an estimated $g$, three arms with strata, a level on the optimal value, and so on) | supported, printed with the registry's unlicensed label | 4.6, W17 |
+| the label of any `ovb_limit` or `evalue_limit` reading on an estimate that reads experimental | capped at the estimate's label (new rule) | W17 |
 | `cluster_variance="jackknife"` limits | unchanged: `inference_gap`, F28 | shipped |
 | `evalue` | unchanged: `LEARNED_RULE_EVALUE_REFUSAL`, F27; no E-value of a regime contrast ships | shipped |
 | missingness tilt, `tipping_gamma` | unchanged: `LEARNED_RULE_TILT_REFUSAL`, F27 | shipped |
@@ -957,7 +1149,8 @@ this and asserts it.
 Result classes: none. New fields: the seven `SensitivityElements` limit fields;
 `FrozenLearnedRule.fold_rules` and `.folds` (PR 3). New keyword: `benchmark(nu_regressor=...)`.
 New features: `split_mean`, `stacked_report`, `rule_contrast`, `optimal_rule`. Registry rows: one
-`ovb_limit` row per gated scenario.
+`ovb_limit` row per gated scenario (S1-S7). New rule: `cap_by_estimate`, applied to every
+`ovb_limit` and `evalue_limit` reading.
 
 ## 7. Docs
 
@@ -970,11 +1163,21 @@ Each item names the PR that edits it (section 8).
   and C4ν. The heading is quoted at `omitted_variable.py:465` and in the notebook (below), and
   each quote is updated in the same PR. The optimal section (`:1198`; table `:1225-1234`): the
   settings and the known-regime contrast (PR 1), the majorant and the DR rows (PR 1 and PR 2),
-  and the uniform benchmark (PR 3). The limits and evidence paragraph (`:1254`) names the new
-  rows. The SE section (`:1360`) and its sources table (`:1449`) cite CCNSS Lemma 3 and
-  Theorem 4 for the fold scale and JCI Theorem 6 for the fold term (PR 2).
+  and the uniform benchmark with the natural-course contrast's narrower class (PR 1 for the
+  bound's reading, PR 3 for the benchmark). The limits and evidence paragraph (`:1254`) names the
+  new rows and states the cap: a limit's label never exceeds the label of the estimate it bounds
+  (PR 2). The E-value limit paragraph says the same. The SE section (`:1360`) and its sources
+  table (`:1449`) cite CCNSS Lemma 3 and Theorem 4 for the fold scale, and JCI Theorem 6 (proof in
+  Appendix A) for the fold term (PR 2). The benchmark paragraph cites CCNSS Assumption 2
+  (Sec 3.1, v6 p. 14), Theorem 2, Appendix E.1, Remark 8 and Sec 5.2.3, each at its v6 locator
+  (PR 3).
+- `docs/references.md`: the CCNSS entry (`:2099-2107`) records the second read
+  (`rows/X11/sources-n2.md`): the published main text was again unreadable, and the v6 main text
+  Sec 3.1, 3.2, 3.5, 4 and 5.2.3 and Appendix E were read first-hand. The JCI entry (`:630-640`)
+  records that the proof of Theorem 6 is in Appendix A (manuscript p. 32) and that Appendix B
+  (pp. 33-38) defines the estimator (PR 2).
 - `docs/technical-reference/point-treatment-tmle.md`: the learned-rule contract (`:1579`; C1-C6 at
-  `:1630-1635`, with C3ν and C4ν added as bound conditions in PR 2), the split mean (`:1685`),
+  `:1630-1635`, with C3ν, C4ν and C6ν added as bound conditions in PR 2), the split mean (`:1685`),
   strata (`:1978`), stacked (`:2055`), in-sample (`:2150`), contrasts (`:2227`), natural course
   (`:2301`), arms (`:2345`), optimal (`:2435`), intermediate (`:2597`) and the refusal paragraph
   (`:2726`). Each omitted-variable row reads "runs" (PR 1) and then "runs, with its limits" (PR 2).
@@ -1027,7 +1230,7 @@ Each item names the PR that edits it (section 8).
   - PR 3: the (n2) row is removed. The X11 header list (`:877`), the X11 summary row's readiness
     cell (`:114`) and F27's "(i2) to (n2)" (`:2540`) drop (n2).
   - PR 1: F27 gains the row "a doubly robust $\nu^2_{\sup}$ with an estimated mechanism | adaptive-optimum
-    inference | at a tie of the two least likely arms (every row of a balanced randomized design)
+    inference | at a tie of the arms at which the setting's second moment is largest (every row of a balanced randomized design)
     the estimated vertex rule has no limit, as at an exceptional law; near ties, JCI Lemma 1
     transfers to the blip of $1/g$, but the margin condition on $g$ it needs is an assumption the
     fit cannot check. The conservative majorant ships for the limits".
@@ -1049,8 +1252,9 @@ rows); docs for the point bounds, including the notebook's and the guide's contr
 roadmap: the settings leave the (n2) row, which keeps the limits and the benchmark.
 
 **PR 2: limits.** `fold_norm_scale`, `majorant_nu2`, the exact known upper scale, the limit
-fields, `_limit` and the variance rule (2.3), the stratum share terms; registry rows; summaries
-and the vocabulary; tests W7, W8, W10, W16, 4.6 and 4.9; the study declaration, pilot, design
+fields, `_limit` and the variance rule (2.3), the stratum share and stacked fold-weight terms;
+`cap_by_estimate` and its callers (3.2, 3.4); registry rows; summaries and the vocabulary; tests
+W7, W8, W10, W16, W17, 4.6 and 4.9; the study declaration, pilot, design
 test, run and registration; the evidence page; docs for the limits, including the notebook's
 limits text.
 
@@ -1104,13 +1308,22 @@ thread. No callback changes.
    nonlinear.
 5. **$\rho$ for the uniform benchmark.** Recommendation: report $\rho = 1$ with a note that no
    single regime defines it; the bound already takes $\lvert\rho\rvert \le 1$ uniformly.
-6. **Readings for the local research thread.** (a) JCI Theorem 6, Appendix B: confirm that the
-   fold-term step ($\sum_v(P_{n,v} - P)(\varphi_v - \varphi_1) = o_P(n^{-1/2})$ under C3) carries
-   to a second fold mean with fold-specific $\hat g_v$. Recommendation: proceed; the step is
-   the one the shipped CV-TMLE uses. (b) CCNSS main text Sec 5 (benchmarking), published
-   version: confirm how it treats a target whose $m$ reads the dropped covariate.
-   Recommendation: keep new refusal 2 either way. Its reason (the short model estimates the value
-   of the averaged regime, another target) is the shipped `_axis_benchmark_refusal`'s, and it
-   needs no main-text passage.
+6. **Readings for the local research thread.** Closed by `rows/X11/sources-n2.md`. (a) The
+   fold-term step of JCI Theorem 6 (proof in Appendix A, manuscript p. 32) carries to $\hat\nu_v^2$
+   with fold-specific $\hat g_v$, by conditional Chebyshev and without the entropy argument; 2.3
+   restates C3ν in the source's form. (b) The published CCNSS main text was unreadable. In v6, the
+   benchmarking text (Sec 3.5, 5.2.3, Appendix E) does not say that $m$ must not read $X_j$, but
+   Assumption 2 (p. 14) with Theorem 2 implies it. Refusal 2 now cites both.
 7. **Should the in-sample learned-rule bound also read $\bar\nu$?** Recommendation: no. With one
    rule $\bar\nu = \nu$, and its shipped limits rest on C5a; nothing changes.
+8. **Should the estimate cap also apply outside the omitted-variable and E-value limits?** Other
+   sensitivity readings bound an estimate too, for example the marginal sensitivity bounds and the
+   missingness tilt. Recommendation: apply it here to `ovb_limit` and `evalue_limit` only, the two
+   instruments this plan touches, and open no new row. The same rule should reach every limit
+   that adjusts an estimate's interval, and the coordinator may route that to whichever row owns
+   the registry (X82). It does not block (n2).
+9. **The natural-course contrast's uniformity class** (2.6). Recommendation: narrow it to
+   deterministic rules plus $g^\star$, as 2.6 derives. The alternative, the all-regime reading,
+   makes the uniform $c_D$ equal to 1 under any confounding, so the bound would be vacuous. The
+   numbers do not change. The reading of the shipped value and of the known-$K$ contrast is
+   unchanged.
