@@ -45,3 +45,13 @@ Verdict: revise. 2 blockers, 7 major, 3 minor, 1 nit.
     default classifier ratio); add docs/api learners, the `classifier_ratio` and
     `resolve_learner` docstrings, release notes, the `tests/docs_map.py` area, and the list of
     affected estimators.
+
+## Re-review of Rev 2 (2026-11-28)
+
+Revise (minor); answered in place. 1: the pilot's SE-ratio rule is noise at 50 draws; decide on
+the curve rule only. 2: reading 5 needs a paired non-inferiority margin on the SE ratio (99%
+upper bound ≤ 0.02). 3: name the lasso grouping mechanism, keep the discrete path unchanged, build
+H1 as the explicit pre-change default. 4: the family pass probability is about 0.7 on the matched
+law (H4 reading 1 about 0.80, reading 3 about 0.92); raise R before the freeze if the pilot
+predicts under 0.90. 5: bootstrap lower bound for the rate; near-zero share rule. 6: cover C = 1
+in witness 1. 7: measure witness tolerances on two seeds and versions.

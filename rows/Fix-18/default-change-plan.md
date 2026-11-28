@@ -1,7 +1,7 @@
 # Fix-18 default-change plan: a dose second-order candidate in the classifier ratio route's default
 
 Rev 2, 2026-11-28, answering `default-change-review.md` (revise: 2 blockers, 7 major, 3 minor, 1
-nit). Eric's decision (thread, 2026-11-28 23:07Z): take the targeted second-order candidate
+nit) and its re-review (revise, minor: 3 major, 2 minor, 2 nits, answered in place). Eric's decision (thread, 2026-11-28 23:07Z): take the targeted second-order candidate
 forward as the default, with the n = 2,000 remainder check rewritten as a rate check declared
 before the registered study runs. Evidence so far: `plan.md` Stage 4 reading,
 `stage4-feasibility-review.md`. Code base: cleverly-tmle main.
@@ -52,10 +52,13 @@ the plan says so rather than wrapping it.
 Unaffected by construction: fold-tuned plans, clusters, weights, pickling and replay (the clone is
 an ordinary `SuperLearner`); the solver is deterministic, so no seed moves.
 
-**Lasso inner CV (review 11).** Before implementation, check whether the default lasso's
-`LogisticRegressionCV(cv=5)` splits a unit's two stacked copies across its inner folds. If it does,
-the inner split on the ratio route is grouped by unit (the Super Learner's groups), on the ratio
-route only, in this row; that changes the regenerated cells' baseline and is stated in the PR.
+**Lasso inner CV (review 11, re-review 3).** Before implementation, check whether the default
+lasso's `LogisticRegressionCV(cv=5)` splits a unit's two stacked copies across its inner folds. If
+it does, `ratio_library` replaces that member with a grouped version: a wrapper that receives the
+Super Learner's unit groups (the route already passes `groups` to group-aware learners) and hands
+`LogisticRegressionCV` explicit `GroupKFold` splits as `cv`. It applies where `dose_columns` is
+non-empty, so the discrete `ratio="classifier"` path is unchanged. The PR states it; H1 below is
+built without it.
 
 **Planned fits.** `plan_classifier_ratio` counts the two candidates when `dose_columns` is
 non-empty. `_planned_fits_support.py:176` pins candidate names; continuous-dose default plans gain
@@ -72,8 +75,9 @@ learner: `mtp-boundaries` uses `DummyClassifier` and `OracleHazard`; `vector-mtp
 ## Unit witnesses (fast tier, each under 2 s; review 4 and 5)
 
 1. **Analytic recovery.** On stacked data drawn exactly from a heteroscedastic normal dose
-   (A | h ~ N(μ(h), σ(h)²), scale policy), `DoseSecondOrder(C=100)` recovers the analytic log-odds
-   coefficients within a declared tolerance. Mutation: deleting the a² · h block fails it.
+   (A | h ~ N(μ(h), σ(h)²), scale policy), `DoseSecondOrder` at C = 100 and at C = 1 recovers the
+   analytic log-odds coefficients within a declared tolerance (C = 1 a wider one, for its
+   shrinkage). Mutation: deleting the a² · h block fails it.
 2. **Cross term.** For d = 2 correlated normal components under a joint scale, deleting a_1 a_2
    fails the recovery.
 3. **Route.** `classifier_ratio` on one node-2 draw of the continuous law (n = 2,000), with the
@@ -89,7 +93,9 @@ learner: `mtp-boundaries` uses `DummyClassifier` and `OracleHazard`; `vector-mtp
 6. **Design.** `test_classifier_policy_steps.py`'s `[dose, atoms, steps, H]` contract holds; on a
    mixed node the squared columns are exactly the continuous indices.
 
-End-to-end variance is left to the study.
+Each tolerance and factor is measured on two seeds and two scikit-learn versions before it is
+committed, and set with at least twice the observed headroom (re-review 7). End-to-end variance is
+left to the study.
 
 ## Law H: a second law the location-scale argument does not match
 
@@ -117,7 +123,9 @@ An oracle classifier feeds the exact log ratio as `OracleLogOdds` does. Each dra
 
 **Pilot, declared (review 9).** 50 draws at n = 2,000 of H1 (correct outcomes, current default
 stack) and H3 (correct outcomes, oracle). The law can see the defect if H1's median curve /
-var(D0) is at least 0.08 below H3's, or H1's SE ratio is at most 0.95. If neither, the law is
+var(D0) is at least 0.08 below H3's (the per-draw curve is precise; an SE ratio from 50 draws has
+an SD near 0.10, so it is reported, not used, re-review 1). The pilot also predicts the family
+pass probability below; if it is under 0.90, R is raised before the freeze. Margins never change. If neither, the law is
 redesigned once (a stronger scale or a sharper mixture) and re-piloted. The law is then frozen;
 no H2 or H4 draw is made before.
 
@@ -136,20 +144,27 @@ not a blind test of it; law H is.
 
 1. *Net remainder at both sizes:* (Var(R_n) + 2Cov(P_n D0, R_n))/V, paired with O by draw,
    exceeds O's by at most δ.
-2. *Rate:* Var(R_n)/V at 2,000 divided by that at 8,000 is at least 2.
+2. *Rate:* Var(R_n)/V at 2,000 divided by that at 8,000 is at least 2, with the 99% bootstrap
+   lower bound of the ratio above 1. If the share at 8,000 is within 0.005 of O's, the remainder is
+   already negligible and the rate passes (re-review 5).
 3. *Curve and interval at both sizes:* median curve / var(D0) within 0.05 of O's; the SE ratio's
    99% bootstrap interval holds 1.
 4. *Efficiency at 8,000:* n·V/var(D0) within 0.10 of O's.
 5. *Comparative (the default question):* H2 is non-inferior to H1, paired by draw: net remainder
-   no larger by more than 0.02, SE ratio no further from O's, coverage no lower by more than 0.02.
+   no larger by more than 0.02; the 99% bootstrap upper bound of |SE ratio(H2) - SE ratio(O)| -
+   |SE ratio(H1) - SE ratio(O)| at most 0.02 (re-review 2); coverage no lower by more than 0.02.
+   H1 is the pre-change default built as an explicit list (the old library, the old lasso, no
+   candidates), so reading 5 covers every change in this row together.
 6. Reported: Stage 4's check 1 (Var(R_n)/V ≤ O's + 0.02 at 8,000), coverage with its 99% binomial
    interval, `ratio_max`, ESS.
 
 **Pass probability on the matched law** (Stage 4's 4a, 4b, 4e, 4g, 2,000 bootstrap resamples of
-the draws): reading 1 at 2,000 0.99 and at 8,000 1.00; reading 2 1.00; reading 3 about 0.97
-(Stage 4's design review); the old check 1 at 8,000 would have passed with probability 0.61,
-which is why it is now reported. Law H's probabilities are read from the pilot before the full
-run.
+the draws): reading 1 at 2,000 0.99 and at 8,000 1.00; reading 2 1.00; the old check 1 at 8,000
+would have passed with probability 0.61, which is why it is now reported. The family is wider
+(re-review 4): reading 3 is eight intervals and curves, about 0.92 together; reading 1 on H4
+against H5 is the 4c case (+0.032, SE about 0.021), about 0.80. So the full family under a
+working remedy is about 0.7 at R = 400 on the matched law. That is why the pilot predicts the
+family on law H and R is raised before the freeze if it is under 0.90.
 
 **Decision.** All of 1 to 5 on H2, and 1, 3 and 4 on H4: the default change goes ahead to the
 regeneration. A failure is written up and returned to Eric, not rerun.
