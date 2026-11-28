@@ -2,3 +2,7 @@ c16-mtp1000-boot4-B20-j2-rss ok 950 s
 c6-mtp1000-P40-B40-traced ok 2254 s
 c9-mtp1000-boot3-B20-rss ok 842 s
 b1-sdr1250-B20-rss-r2 ok 476 s
+c1-mtp2000-F1-B20-traced ok 419 s
+b3-mtp1000-B40-rss-r2 ok 334 s
+c10-mtp1000-split-B40-rss ok 292 s
+c4-mtp1000-P20-B20-traced ok 1366 s
