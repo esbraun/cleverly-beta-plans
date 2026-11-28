@@ -2,7 +2,7 @@
 
 Base: cleverly-tmle `origin/main` f1b5596c (0.2.8), read in a detached worktree. Findings: CE-P1
 (`reviews/ug-effects.md`), EC-50's remainder and the EC-03 table rows (`reviews/ex-coverage.md`),
-and the overlap decision recorded in `progress.md` (2026-11-26) and `rows/X121/plan-c.md`
+and the overlap decision recorded in `progress.md` (2026-11-26) and `rows/X121/plan-c.md` (archived; at plans commit `f3802104`)
 decision 6. Probe scripts: the session scratch dir `x122b/` (`gen.py`, `p1.py` to `p8.py`,
 `sweep.py`, `timing.py`); the implementer commits `gen.py`'s law as the new generator and the sweep
 under `reviews/notebook-review/probes/subgroup-effects/`.

@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X121 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | parts (a) #844, (b) #841, (c) #842, (d) #845, (e) #840 and #851, (f) #843 merged; (a2) the point shift with a learned density reads experimental and its study is declared (#853). Open: (b2) `point-shift-learned-density`: the declared run finished 2026-11-27 on cleverly-tmle `claude/learned-density-run-results` (dec727a7; strip the committed `__pycache__` files before registering) | cloud thread for the (b2) registration | read and register the (b2) study, then close-row |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D17 | X121 Policy, rule and effect-curve example notebooks | docs | parts (a) to (f) merged; only the (b2) `point-shift-learned-density` registration is left, then close-row |
+
 ### band-finite-sample (closed 2026-11-12)
 
 | work | thread | state |

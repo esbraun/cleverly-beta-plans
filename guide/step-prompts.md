@@ -545,8 +545,8 @@ Open the PR only when every item holds:
 5. The docs review is done (guide/process.md step 6): `python -m tests.docs_impact` passes with
    the PR body you will open with, and that body carries the waiver lines.
 
-Open the PR with the repo's template (docs/development/pull-requests.md), assign Eric and request a
-review from Eric. Watch it.
+Open the PR with the repo's template (docs/development/pull-requests.md) and assign Eric. Do not
+request his review: Claude's PRs merge on the merge rules below. Watch it.
 
 Merge when every item holds:
 1. Every CI job on the current head finished green (running or cancelled is not green).
