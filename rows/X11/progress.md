@@ -16,3 +16,13 @@ One dated entry per step, newest last.
 - 2026-11-28 07:3x: plan-n2.md rev 1 written (study learned-rule-ovb-limits, about 16 CPU-h declared); plan review next. f4-j4 repeat review: 1 blocker, 1 major; rev 3 in progress.
 - 2026-11-28 07:4x: plan-f4-j4 reviews r3 (3 major), r4 (2 major), r5 (2 minor); rev 6 final. Implementation starts on cleverly-tmle claude/project-thread-wv3wzk.
 - 2026-11-28 08:1x: plan-n2 reviews r2 (1 major), r3 (1 blocker), r4 (minors only); rev 5 final. Implementation starts on cleverly-tmle claude/x11-n2 (worktree /home/user/cleverly-tmle-n2).
+- 2026-11-28 (n2 impl): PR 1 (point bounds in every setting) on cleverly-tmle claude/x11-n2, commits c88c86d (code and tests, subject still says checkpoint) and 7128e98 (docs), pushed. An amend-and-force-push to retitle c88c86d was denied by the permission check and not retried. PR 2 (limits, study) and PR 3 (benchmarks) not started; the session stopped at the denial. Verified: ruff format/check clean, mypy clean, targeted pytest 8504 passed and 2755 passed 1 skipped, sweep learned/optimal kinds 345 passed, slow treatment-rules notebook 1 passed, prose no unjudged findings (ledger unchanged), nox -s docs succeeded, docs_impact PASS with the body in pr-body-n2.md. Decisions where the plan was silent:
+  - The DR nu^2 zero check admits nu^2 = 0 when the representer is identically zero (a stratum contrast whose rule equals the comparator there); a zero estimate with a nonzero representer still refuses.
+  - A split-mean learned-rule fit combines its splits as one draw for every parameter it reports, ey_known_regime included, and its feature reads split_mean in place of repeats.
+  - The natural-course contrast's m(O, alpha) was negated for the reversed order; fixed (the reversed representer is already negated).
+  - The unit regime set that _sup_rule_nu2 builds takes reference code 0.0, since it holds one column.
+  - Refusal 1's alternative drops the majorant clause until PR 2 ships the majorant.
+  - The settings witnesses live in a new file, tests/unit/test_learned_rule_bound_settings.py, with exact-law helpers in tests/unit/_rule_bound_support.py; test_learned_rule_bound.py keeps the shipped part (n) witnesses.
+  - evidence.md indexes no sensitivity unit test, so the new tests get no row there; validation-methods.md lists their claims.
+  - Sweep: the repeats kinds must answer only nuisance_models, score_equations and the plug-in bound rows, because support, truncation_curve and refute decline over several splits; M2 and M3 name them with a declined-signature alternative.
+  - _rule_bound.py needs no tests/docs_map.py edit: the sensitivity area's glob sensitivity/* covers it.
