@@ -108,6 +108,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 86 | X116 Technical reference: method pages | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); plan `rows/X116/plan.md` | none until W1 | W1, the continuous-survival bootstrap sentences, at the X6 bootstrap registration (row 58); then close-row |
 | 95 | X125 Registered study of variable importance | sources read (plans #862); design rev 2 (`rows/X125/design.md`): step-down max-T default, Benjamini-Hochberg experimental, n = 4,000, R = 3,200; code and declaration in draft cleverly-tmle #875 (`claude/x125-max-t`). The pilot (69e2ad30, 2026-11-27) found no R up to 4,800 that sizes the family (pass probability 0.834) | cloud thread for the design review | design review of the pilot result (Opus), redeclare, declared run, register, then X114 (a) reads the label |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
+| 99 | X54 Few-cluster intervals: parts (j), the stacked-family redeclaration, and (k), the arm-mean cells below the default floors | claimed 2026-11-28; plan in progress | cloud thread "Deliver X54 few-cluster parts" | plan, then plan review |
 
 ## Study queue
 
@@ -128,7 +129,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **99**. Take the next one and bump
+Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **100**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -175,3 +176,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-26 20:3x: Fix-18 claimed by cloud thread "Review over-time example notebooks" (after X118 and X119 closed; first unblocked, unclaimed row past the docs tier); planning.
 - 2026-11-28 02:xx: tracker brought up to date after a branch sweep of both repos (thread "Review status and pick up work"): X54, P1 (but 4b), X106 (but the D follow-up), X121 (but b2) and X122 (but a) state from merged PRs; X6 and X54 progress copied from their plans branches; band wave 2 line closed (#629); queue items 54 and 61 done, items 62 to 66 added from the rows' progress files.
 - 2026-11-28 02:4x: local queue checked on the machine (read only): only item 62 runs (2,736 of 3,200, done about 11-28 evening UTC); items 63 to 66 not started; no finished local run is missing from GitHub. X106 is not ready for close-row: the D follow-up is in recalibration.
+- 2026-11-28 06:2x: X54 reopened as row 99 for parts (j) and (k) by cloud thread "Deliver X54 few-cluster parts"; planning.
