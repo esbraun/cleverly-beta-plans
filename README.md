@@ -4,8 +4,8 @@ Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cle
 holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
 finished rows. Plans never enter a cleverly-tmle commit.
 
-Authority, highest first: Eric's words in the thread; Eric's project instructions (project
-settings); the files under `guide/`; everything else. Git and GitHub are the final word on state.
+Authority, highest first: Eric's words in the thread; Eric's project settings (the project
+instructions and the project topic); the files under `guide/`; everything else. Git and GitHub are the final word on state.
 
 ## First steps of a session
 

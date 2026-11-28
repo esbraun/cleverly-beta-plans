@@ -149,6 +149,8 @@ When: A plan revision is ready for review.
 Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}. Code at {SHA}.
 Accepted already. Do not re-raise these unless you find one wrong, and then say what is new:
 {ACCEPTED}
+{PRIOR_REVIEW}  (a repeat review only: the previous review file and its remediation section.
+Check each fix and the sections it touched; do not re-review unchanged sections.)
 </context>
 
 <task>
@@ -217,7 +219,8 @@ section that changed. Say which earlier sections it supersedes.
 
 <output>
 Return at most 15 lines: counts adopted and rejected, each rejection with its reason, and whether
-the plan needs another review. It does when the theory, a study law or the scope changed.
+the plan needs another review. It does when the review had a blocker or major finding, or the
+theory, a study law or the scope changed (guide/process.md, "Repeating a review").
 </output>
 ```
 
@@ -258,8 +261,9 @@ End each commit message with these trailers: {TRAILERS}
 <verify>
 Run each of these and record the command and its result: ruff format and ruff check over the tree;
 mypy; the tests you added or changed;
-tests/unit/test_sweep_coverage.py and the plot result matrix; the fast suite (pytest -q -n auto --dist loadgroup, in the
-background); when docs changed, python -m tests.prose (judge each finding in tests/prose-report.md)
+tests/unit/test_sweep_coverage.py and the plot result matrix; the other tests of the modules you
+changed. Never run the full or fast suite in a cloud session: it chokes the machine, and CI runs it
+on the PR. When docs changed, python -m tests.prose (judge each finding in tests/prose-report.md)
 and nox -s docs; write the draft PR body, waiver lines included, to rows/{ROW}/pr-body.md and run
 python -m tests.docs_impact --worktree --body-file on it, fixing each page it lists or adding a
 waiver with its true reason (docs/development/pull-requests.md, "Bring the docs up to date").
@@ -284,6 +288,8 @@ Diff: git diff {BASE}...{HEAD} on {BRANCH}. Ignore files that arrived by merging
 Plan: /home/user/cleverly-beta-plans/rows/{ROW}/plan.md, rev {REV}.
 Accepted already, not to re-raise unless wrong: {ACCEPTED}
 Known state, not to report: {KNOWN_STATE}  (for example: study not yet run, grid row missing)
+{PRIOR_REVIEW}  (a repeat review only: the previous review file and its remediation table. Check
+each fix and the code it touched; do not re-review unchanged code.)
 </context>
 
 <task>
@@ -351,7 +357,9 @@ Run the same checks as the implementation step and record each command and its r
 <output>
 Append to the review file a table: finding id, fixed in commit or rejected, and the reason.
 Return at most 15 lines: counts fixed and rejected, each rejection with its reason, and whether any
-fix touched theory, a study or a statistical claim. If one did, the parent runs another review.
+fix touched theory, a study or a statistical claim. The parent runs another review when the review
+had a blocker or major finding, or a fix touched theory, a study or a statistical claim
+(guide/process.md, "Repeating a review").
 </output>
 ```
 
@@ -371,6 +379,8 @@ Rules a study must meet: docs/development/method-benchmarking.md and testing-str
 the plans repo guide/studies.md ("Sizing", "Red cells", "Design rules") and guide/science.md
 ("The linear-remainder check").
 Accepted already, not to re-raise unless wrong: {ACCEPTED}
+{PRIOR_REVIEW}  (a repeat review only: the previous design review and the fixes since. Check each
+fix and the cells it touched.)
 </context>
 
 <task>
@@ -405,7 +415,8 @@ For every cell of the study:
   repeated.
 - should-fix: weakens the evidence without voiding it.
 - nit: optional.
-For each finding, say whether its fix changes the declaration.
+For each finding, say whether its fix changes the declaration. The parent repeats this review
+after the fixes while it finds a blocker or should-fix (guide/process.md, "Repeating a review").
 </severity>
 
 <output>
@@ -509,7 +520,8 @@ a rebase, so that other checkouts of the branch stay valid.
 
 <verify>
 Run ruff format and ruff check over the tree, mypy, the row's tests, main's new tests in the
-conflicting areas, then the fast suite in the background. Fix what the merge breaks.
+conflicting areas, and the other tests of the modules the merge touched (never the full or fast
+suite in a cloud session; CI runs it). Fix what the merge breaks.
 </verify>
 
 <output>
@@ -528,7 +540,8 @@ Open the PR only when every item holds:
    is closed with a one-line note and reopened once the results are in.
 2. The implementation review is remediated, and any re-review it triggered is done.
 3. Statistical claims in theory and method-property docs had a review on the review model of the project instructions.
-4. The fast checks pass on the branch, and GitHub shows no conflict with main.
+4. The targeted tests pass on the branch (CI runs the full suite), and GitHub shows no conflict
+   with main.
 5. The docs review is done (guide/process.md step 6): `python -m tests.docs_impact` passes with
    the PR body you will open with, and that body carries the waiver lines.
 
