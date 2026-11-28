@@ -460,6 +460,25 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### band-finite-sample (closed 2026-11-12)
+
+| work | thread | state |
+| --- | --- | --- |
+| band-finite-sample: six-regimen band wave 2 (PR 1 #617 and the default band flip PR 2 #629 merged; Fix-2 archived) | "Fix six-regimen simultaneous band coverage" | done: wave 2 read flip and was installed with #629 |
+
+### X54 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | DONE: A (#658), B (#670, #675), C (#680, #690), D (#729, parts a, b, c), E (#749, part h). Residual (h) scope is a roadmap row. Progress copied 2026-11-28 from plans branch `claude/project-thread-49byk0` | none | `close-row X54` (next housekeeping PR) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
+
+- 2026-11-14 04:3x: X54 claimed by cloud thread "Add few-cluster intervals for TMLE" (49byk0), Eric's OK 04:14Z via the coordinator; remaining parts (a), (b), (c), (e), (h), (i); reading of Fang et al. (arXiv:2510.08438) requested.
+- 2026-11-14 05:2x: X54 plan rev 3 final after three review rounds (study design included); implementation of PR A starts.
+
 ### X119 (closed 2026-11-26)
 
 | order | row | status | owner | next step |
