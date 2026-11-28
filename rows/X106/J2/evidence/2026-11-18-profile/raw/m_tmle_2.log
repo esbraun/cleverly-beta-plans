@@ -1,2 +1,0 @@
-tmle n=100000 T=2 surv=False wall=2.00s targets=3
-  fit_peak=55.8MiB retained=51.0MiB

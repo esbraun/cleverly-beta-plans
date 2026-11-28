@@ -1,4 +1,0 @@
-hashes equal True statuses {'completed'}
-walls 1t [580, 583, 610, 616, 624] 4t [389, 385, 398, 410, 411]
-ratio 1.5127 sd 0.0104 lower95 (pilot n=5) 1.4934 pairs REVISE (>30)
-{'incremental_rss': [9962840064, 9962930176, 9978101760, 9975021568, 9974956032]} {'incremental_rss': [10473762816, 12201742336, 11318169600, 11311857664, 10622476288]}

@@ -1,9 +1,0 @@
-{"n": 100000, "p": 4, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 93.9, "path_s": 33.91, "share": 0.361, "path_calls": 18}
-{"n": 100000, "p": 20, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 148.69, "path_s": 81.41, "share": 0.548, "path_calls": 18}
-{"n": 100000, "p": 4, "strategy": "derivative_cv", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 27.91, "path_s": 27.52, "share": 0.986, "path_calls": 6}
-{"n": 100000, "p": 4, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 93.25, "path_s": 34.41, "share": 0.369, "path_calls": 18}
-{"n": 100000, "p": 20, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 147.8, "path_s": 80.62, "share": 0.545, "path_calls": 18}
-{"n": 100000, "p": 4, "strategy": "derivative_cv", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 27.65, "path_s": 27.26, "share": 0.986, "path_calls": 6}
-{"n": 100000, "p": 4, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 92.04, "path_s": 32.05, "share": 0.348, "path_calls": 18}
-{"n": 100000, "p": 20, "strategy": "lasso", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 146.59, "path_s": 79.78, "share": 0.544, "path_calls": 18}
-{"n": 100000, "p": 4, "strategy": "derivative_cv", "cleverly": "/tmp/claude-0/wtsv_4fca3008/src/cleverly/__init__.py", "fit_s": 28.09, "path_s": 27.7, "share": 0.986, "path_calls": 6}

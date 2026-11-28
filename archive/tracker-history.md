@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X106 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 73 | X106 Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | every part done (A, B, C1, C2, D #794, #801 and #823, E, F, G (G2 #740, G3 #741, G5 #742), H #743, I, J1 to J3, K1 to K8, L); acceptance files under `rows/X106/<part>/`. Open: the part D follow-up, a learner memory allowance for the default library only, on cleverly-tmle `claude/x106-part-d` (559826fb, review REVISE answered) with held-out and resident-memory results on plans branch `claude/project-thread-o48jot` (3fd343f2, 2026-11-27) | cloud thread for the part D follow-up (two runner threads) | the D follow-up is in recalibration with two runner threads in flight; then review, its PR and merge on green; then close-row |
+
+- 2026-11-14 19:1x: X106 opened and claimed by cloud thread "Implement plans PR 646 next" (s366xu): Eric 18:58Z made the plans #646 scaling work the top priority after the 0.2.6 release, ahead of every row not already in flight.
+- 2026-11-14 20:xx: X106 plan rev 3 final after two Opus medium reviews (all findings adopted); 12 parts in three waves; roadmap item (scale tier) committed on cleverly-tmle branch, PR after the 0.2.6 release.
+- 2026-11-14 21:47Z: X106 part A merged (cleverly-tmle #684, #685, by Eric ahead of CI to free runners); post-merge timing check on main passed, bitwise.
+- 2026-11-14 21:xx: X106 part A accepted under the review procedure (two design reviews, implementation review, acceptance review): A1, A2, A3a in one PR; A4 re-measured on its declared cell and split to its own PR. Plan 2.1 adds one shared facade-level memory override after the guards exist (C1 design review).
+- 2026-11-20 03:1x: X104 claimed by cloud thread "Deliver roadmap row X104" (X101 closed, plans #736); planning. X106 part G waits on it.
+- 2026-11-28 02:4x: local queue checked on the machine (read only): only item 62 runs (2,736 of 3,200, done about 11-28 evening UTC); items 63 to 66 not started; no finished local run is missing from GitHub. X106 is not ready for close-row: the D follow-up is in recalibration.
+
 ### X122 (closed 2026-11-28)
 
 | order | row | status | owner | next step |

@@ -1,9 +1,0 @@
-s8 50000 wt_main peak,retained MiB,s (335.6, 329.4, 7.3) digest 45791ba7261c 
-s8 50000 cleverly-tmle peak,retained MiB,s (196.8, 189.8, 5.1) digest 45791ba7261c 
-e8 20000 wt_main peak,retained MiB,s (39.1, 36.6, 2.1) digest c665d4ba0f47 
-e8 20000 cleverly-tmle peak,retained MiB,s (37.5, 34.2, 1.5) digest c665d4ba0f47 
-d8 20000 wt_main peak,retained MiB,s (81.2, 55.8, 3.2) digest 814478fd39d4 
-d8 20000 cleverly-tmle peak,retained MiB,s (81.4, 55.8, 2.5) digest 814478fd39d4 
-i8 20000 wt_main peak,retained MiB,s (89.6, 65.9, 3.5) digest 9ad63c0ddf68 
-i8 20000 cleverly-tmle peak,retained MiB,s (89.8, 65.9, 3.1) digest 9ad63c0ddf68 
-EXIT

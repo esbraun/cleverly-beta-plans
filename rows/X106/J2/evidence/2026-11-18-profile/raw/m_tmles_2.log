@@ -1,4 +1,0 @@
-/tmp/claude-0/j2/tprof.py:21: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[never @ t=2] (Kish 61, relative SD 0.126, Edgeworth coverage loss 0.003). The Wald interval may under-cover. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
-  eng, f, fk = go(2000); eng.fit(f, **fk)
-tmle n=100000 T=2 surv=True wall=2.55s targets=6
-  fit_peak=76.8MiB retained=72.2MiB

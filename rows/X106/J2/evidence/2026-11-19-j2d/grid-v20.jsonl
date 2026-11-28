@@ -1,7 +1,0 @@
-{"variant": "mtp", "cls": "LTMLE", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 43523940, "retained": 38885693, "seconds": 2.6329782530001467}
-{"variant": "learned", "cls": "LTMLE", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 10812879, "retained": 6959486, "seconds": 0.520535265000035}
-{"variant": "msm", "cls": "LTMLE", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 24095034, "retained": 19865900, "seconds": 0.8914613380002265}
-{"variant": "sdr_surv", "cls": "SDR", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 78009316, "retained": 42181927, "seconds": 1.5461576810002953}
-{"variant": "ipsi_surv", "cls": "IPSI", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 83397465, "retained": 54341880, "seconds": 1.9196701729997585}
-{"variant": "three_level", "cls": "LTMLE", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 20512576, "retained": 19183407, "seconds": 1.1868723110001156}
-{"variant": "weights", "cls": "LTMLE", "T": 4, "n": 20000, "status": "ok", "error": null, "peak": 20183482, "retained": 18722653, "seconds": 0.8550601099996129}

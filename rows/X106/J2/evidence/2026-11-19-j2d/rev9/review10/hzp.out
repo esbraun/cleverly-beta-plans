@@ -1,2 +1,0 @@
-{"est": "hz_path", "T": 12, "R": 4, "folds": 10, "H": 12, "J": 1, "P": 2, "levels": 2} n=20000 fam=hazard_paths width=14 peak=316.2MiB margined/peak=1.357 pred/peak=1.357 ok 47s
-{"est": "hz_path", "T": 12, "R": 4, "folds": 3, "H": 12, "J": 2, "P": 2, "levels": 2} n=20000 fam=hazard_paths width=14 peak=504.0MiB margined/peak=1.235 pred/peak=1.235 ok 196s

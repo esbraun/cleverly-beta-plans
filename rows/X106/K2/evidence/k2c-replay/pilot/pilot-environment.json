@@ -1,9 +1,0 @@
-{
- "head": "69d4eff47d96490d09e28ba68d5b0ffcfb6dd59c",
- "harness_sha256": "51bccbe99f7565845dec4bd7eaa2d21707adcfbe787c50921477757a07f42c5a",
- "python": "3.13.14",
- "glmstar": "0.7.1",
- "numpy": "2.5.4",
- "scipy": "1.18.1",
- "nproc": 4
-}
