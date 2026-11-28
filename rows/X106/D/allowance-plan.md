@@ -64,40 +64,43 @@ everywhere. Other learners stay uncounted, as now.
 Range rule: a default-library binned fit outside the measured box (n, T, F, bins, width, R,
 repeats, bootstrap, jobs) gets the existing extrapolation clause.
 
-## New runs (declaration)
+## New runs (declaration, rev 3.1 after the design review)
 
-Harness: `evidence/2026-11-28-allowance/` (`cases_ext.py` adds the split option to the D recal
-builder; `child.py` runs one cell in a fresh process, traced through the recal `grid.py` or
-resident through `rss_gap.py`; `run.py SET SHARD SHARDS` drives and resumes). Code: cleverly-tmle
-main (the guard does not refuse these sizes; the counts are recorded and the allowance is applied
-in analysis). Smoke-tested on two 400-unit cells.
+The design review (Opus medium, 11-28) found: (1) control cells inside the LP cannot fail, since
+a wrong form only raises a constant; (2) `threads: "default"` left the learners' own thread limit
+(`cleverly.learners._threads`) at 1; plus no cell varying T, F 1/F 10 or LTMLE noise in the fit,
+too few repeated RSS samples, rows without id/threads/commit, a resume that kept failed rows, and
+a run time near 24 h on striped shards. All adopted:
 
-Fit set (`cells-fit.json`, 28 cells), all T 2, R 2, F 3 unless stated:
-
-- repeated RSS samples of the binding SDR cells: n 1,250 and 5,000, B 20, two each;
-- SDR n 2,000 and 10,000, LTMLE n 10,000, B 20 (traced and RSS): large n;
-- width: LTMLE and SDR n 1,000, B 40, P 20 (traced and RSS);
-- repeats 3 (B 40) and one-worker bootstrap 3 (B 20), LTMLE n 1,000 (traced and RSS);
-- R 4, LTMLE n 1,000, B 40 (traced and RSS);
-- split: LTMLE and SDR n 1,000, B 40, default treatment learner only (traced and RSS);
-- default threads (RSS): LTMLE n 1,000 B 40; SDR n 5,000 B 20;
-- workers (RSS): LTMLE n 2,000, F 5, B 40, four workers; bootstrap 4 at two workers, n 1,000, B 20.
-
-Final held-out set (`cells-final.json`, 8 cells), read once after the constants are frozen and
-never used to pick the form: LTMLE n 3,000 T 3 F 5 B 60 P 5; SDR n 3,000 T 3 F 5 B 40 P 5; SDR
-n 8,000 B 20; LTMLE n 1,500 F 2 B 60 repeats 2 P 10 (traced and RSS each).
-
-Each control and what it can show: the repeated samples bound RSS noise at the binding cells; the
-large-n cells test linear extrapolation in n, where the need per row falls on LTMLE but SDR is
-open; P 20 can fail a `bins^2`-only form (about 1.3x more design at 40 bins); repeats and bootstrap
-can fail a once-per-process allowance if the learner's memory is retained across draws; R 4 can
-fail if the allowance scales with regimens; the split cells can show the all-default cells do not
-upper-bound treatment-only; the threads cells can show the pinned RSS is low; the worker cells
-check the per-worker add. The final set can fail the frozen constants.
-
-Expected run time: about 40 to 60 CPU-hours (traced cells run about twice the RSS time; the 10,000
-unit SDR cells are the longest, around 3 to 6 hours each). Four to six shards on a cloud runner,
-under 24 hours.
+- Three sets. **base** (15 cells) is the only input to the LP: n, bins and estimator at T 2, R 2,
+  F 3, P 2, with three RSS samples of each binding SDR cell, two of SDR n 10,000 and two more of
+  LTMLE n 1,000 B 40 (with the 11-26 sample, three). The 8 gap cells and the two T 2 F 3 11-27
+  cells of the same shape (160 and SDR 80 bins) join it. **check** (28 cells) is read once
+  against the frozen constants: F 1 and F 10 (n 2,000), T 4 (n 2,000, B 40), P 20 at B 20 (LTMLE,
+  SDR) and P 40 at B 40 (about 1.7x and 2.1x more design than P 2), R 4, repeats 5, one-worker
+  bootstrap 3, split learners (LTMLE, SDR, with an all-default SDR twin), unpinned threads (RSS),
+  four workers and a two-worker bootstrap (RSS; these check the floor only, since a worker's
+  ~300 MB baseline swamps where the allowance sits). The 11-27 F 1, F 10 and T 4 cells are read
+  with them. **final** (10 cells, sealed): LTMLE n 3,000 T 3 F 5 B 60 P 5; SDR n 3,000 T 3 F 5
+  B 40 P 5; SDR n 8,000 B 20; LTMLE n 1,500 F 2 B 60 repeats 2 P 10; SDR n 2,000 F 10 B 30 P 30.
+  It starts at once on its own runner; its numbers are not read until the constants are
+  committed.
+- Floors apply to the largest rise over a cell's samples. A second pass of two more RSS samples
+  goes to whichever base cells bind the first LP (declared now; it does not change the floors).
+- A form term passes only if leaving it out fails a check or final cell, or the reason it stays is
+  physical and stated; a check cell that fails sends the form back to review, not to a refit that
+  absorbs it.
+- Harness (`evidence/2026-11-28-allowance/`): `cases_ext.py` (split option; every case passes
+  `max_memory_bytes=2**60`); `child.py` (one cell per fresh process; `ALLOWANCE_UNPIN=1` also calls
+  `set_thread_limit(None)`); `run.py SET...` (one driver per core over a shared longest-first
+  queue with exclusive claims; keeps a row only on exit 0 and a parsed `ok` last line, else moves
+  it to `out/failed/`; adds id, set, mode, threads, commit, library versions and `nproc` to
+  `out/<id>.json`; `--reset` clears stale claims after a restart). Smoke-tested 11-28 on three
+  300-unit cells, two drivers.
+- Code: cleverly-tmle main at a fixed commit through `PYTHONPATH=<main>/src` (the provenance
+  records the path and commit actually imported).
+- Time: about 25 CPU-h base and check, 30 to 38 CPU-h final (h1 traced alone 10 to 15 h). Two
+  cloud runners, one on base and check, one on final, each four drivers.
 
 ## Code, tests, docs (after the runs)
 
