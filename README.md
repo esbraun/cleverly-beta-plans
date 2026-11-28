@@ -43,7 +43,8 @@ handoffs/            TEMPLATE.md and handoffs of open threads
 archive/             INDEX.md (finished rows, newest first) and tracker-history.md
 external-review/     whole-library reviews from outside the project and their triage
 tools/               plans_check.py (layout checker), plans.py (new-row, close-row),
-                     branches.py and branch-keep.txt (weekly stale-branch cleanup)
+                     branches.py and branch-keep.txt (weekly stale-branch cleanup),
+                     tracker_drift.py (TRACKER against git and GitHub, every three hours)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
@@ -64,3 +65,6 @@ the session hooks, and in a weekly hygiene check.
   goes in the log.
 - A rule has one home. To change one, edit it there and delete the old line in the same PR.
 - Every change lands through a plans PR, merged by its author once `plans-check` is green.
+- TRACKER moves with the work: the step that changes a row's state lands its TRACKER line before
+  the session goes idle. The `tracker-drift` workflow flags what fell behind in an open "TRACKER
+  drift" issue ([guide/process.md](guide/process.md#keeping-tracker-current)).

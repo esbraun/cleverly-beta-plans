@@ -8,7 +8,7 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 
 | role | does |
 | --- | --- |
-| coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads |
+| coordinator | talks with Eric in the project chat, starts threads on free rows, relays between threads and the local machine, keeps project memory, checks hourly for stalled threads and for the "TRACKER drift" issue ([below](#keeping-tracker-current)) |
 | row thread | owns one row from plan to merge: plan, reviews, implementation, study declaration and runner briefs, reading results, the PRs, the TRACKER row |
 | runner thread | runs one study brief on the runner model of the project instructions and reports back to the row thread ([studies](studies.md)) |
 | local Study queue thread | runs local queue items on the 16-core machine through Remote Control |
@@ -67,11 +67,44 @@ what is red there.
 - A rule has one home. To change a rule, edit it there and delete the old line in the same PR.
   `tools/plans_check.py` rejects known superseded phrasing.
 
+## Keeping TRACKER current
+
+`TRACKER.md` and the row files are the only state another session sees. Work on more than one
+account means any session can stop without warning, so the plans files must be current at every
+pause, not only at the end of a row.
+
+- **Same step.** The step that changes a row's state also lands its TRACKER line, in a plans PR
+  the session merges before it goes idle: a claim, a PR opened or merged, a part or study
+  finished, a run launched, stopped or relaunched, a queue status checked, a handoff written. A
+  commit that only exists on a branch has not updated TRACKER.
+- **No plans work parked on a branch.** A plans branch with commits not in `main` has an open
+  plans PR, and the session merges it once `plans-check` is green. A progress update is meant to
+  merge, so it gets its PR at once; do not wait for the row to finish.
+- **Name what you push.** Every cleverly-tmle branch that holds work (code, results, a part
+  branch, a runner's branch) is named in the row's files, and every open cleverly-tmle PR is named
+  in the row's TRACKER status. The PR's title, body or branch names the row ID, and the row's
+  status names the PR number once it merges.
+- **Pin the commit.** Write a branch as ``branch` @ <sha>` (or ``branch` (<sha>`) when its state
+  matters; when the branch moves, the row's status and the pin move with it.
+- **Date queue statuses.** Each Study queue status carries the date it was last checked
+  (`checked 2026-11-28`). The local Study queue thread checks running items at least every two
+  days and the others every four.
+- **Resuming after a pause.** A session that picks up a row, or any session on the other account,
+  first reads the open "TRACKER drift" issue and fixes what it lists for its row.
+
+The `tracker-drift` workflow runs `tools/tracker_drift.py` every three hours and on each push to
+`main`. It checks each rule above against git and GitHub in both repos, ignoring anything younger
+than six hours, and keeps one open issue titled "TRACKER drift" with a line per finding; the
+issue closes itself on the first clean run. The coordinator reads that issue in its hourly check
+and sends each finding to the thread that owns the row, or fixes it in a plans PR when no thread
+does. A finding that is not drift is fixed in the script, with a test, not waived in TRACKER.
+
 ## Working habits
 
 - If the permission check denies a command, stop and report it. Never retry a variant, and never
   run the denied action for another agent or session.
-- Commit and push before going idle: cloud containers are reclaimed.
+- Commit and push before going idle: cloud containers are reclaimed. Plans commits also need
+  their PR ([Keeping TRACKER current](#keeping-tracker-current)).
 - No loose ends: finish, hand off in writing, or file a TRACKER item for what remains.
 - Put no model identifiers in code, docs, commit text or PR text beyond the trailers the harness
   requires.
