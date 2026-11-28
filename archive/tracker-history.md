@@ -460,6 +460,104 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X119 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 89 | X119 Over-time example notebooks, one notebook per part | in progress; (a) done #816; (c) PR #822, (e) PR #821, (b) and (d) in own threads; scope `rows/X119/scope.md` | cloud thread "Review over-time example notebooks" (row admin) and one thread per part | merge (b) to (e), then close-row |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D15 | X119 Over-time example notebooks | docs | 5 parts; (c) unblocked: Fix-9 merged 11-25 (#748) |
+
+### X120 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 90 | X120 Survival example notebooks, one notebook per part | planning; scope `rows/X120/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D16 | X120 Survival example notebooks | docs | 3 parts |
+
+- 2026-11-26 12:30: X120 claimed by cloud thread "Deliver next docs review rows" after X117 closed.
+
+### X118 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 88 | X118 Point-treatment example notebooks, one notebook per part | planning; scope `rows/X118/scope.md` | cloud thread "Review over-time example notebooks" (row admin, part (a)); parts (b) to (h) one thread each | plan part (a) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D14 | X118 Point-treatment example notebooks | docs | 8 parts, one thread each |
+
+### X114 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 84 | X114 New user-guide pages: variable importance, run time and memory, plots | implementing; plan `rows/X114/plan.md` | cloud thread "Deliver X116 method pages" | PR (a) variable importance page |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D13 | X114 New user-guide pages: variable importance, run time and memory, plots | docs | |
+
+### X117 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 87 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | planning; scope `rows/X117/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D12 | X117 Technical reference: evidence pages, navigation and a nuisance-learner page | docs and test | |
+
+- 2026-11-26 04:20: X117 claimed by cloud thread "Deliver next docs review rows" after X113 closed.
+
+### X112 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 82 | X112 User guide: analyses over time and survival | implementing; plan `rows/X112/plan.md`; (a) cleverly-tmle #788 and (b) #789 merged | cloud thread "Update user guide design and estimand pages" | plan (c) to (g) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D8 | X112 User guide: analyses over time and survival | docs | (c) unblocked: Fix-9 merged 11-25 (#748); (f) re-reads X54 floors |
+
+- 2026-11-26 00:40: X112 (a) cleverly-tmle #788 and (b) #789 merged; X111 (c) #790 open.
+- 2026-11-25 23:55: X112 claimed by cloud thread "Update user guide design and estimand pages" while X111 (c) waits on X110.
+
+### X113 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 83 | X113 User guide: conditional effects and trials with external data | planning; scope `rows/X113/scope.md` | cloud thread "Deliver next docs review rows" | plan the first part |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D9 | X113 User guide: conditional effects and trials with external data | docs | |
+
+- 2026-11-26 00:15: X113 claimed by cloud thread "Deliver next docs review rows" after X110 closed.
+
+### X115 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 85 | X115 Technical reference: shared inference, validation and scope pages | implementing; plan `rows/X115/plan.md` | cloud thread "Fix technical reference shared pages" | PR 1 (stale statements) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D10 | X115 Technical reference: shared inference, validation and scope pages | docs and test | shares `scope-and-refusals.md` with X116 (d) |
+
+### X127 (closed 2026-11-26)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 98 | X127 Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | implementing; plan rev 2 `rows/X127/plan.md`, review `plan-review.md` | cloud thread "Keep docs current with every PR" | implementation review, then the cleverly-tmle PR |
+
+- 2026-11-26 01:2x: X127 opened and claimed by cloud thread "Keep docs current with every PR" (Eric 01:09Z via the coordinator): a framework that makes a docs review and fix a required step before every cleverly-tmle PR.
+- 2026-11-26 02:1x: X127 merged as cleverly-tmle #802 (0ad3c5fa); docs review is now step 6 of a row's path; row closed.
+
 ### X111 (closed 2026-11-26)
 
 | order | row | status | owner | next step |

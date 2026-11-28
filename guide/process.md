@@ -28,10 +28,17 @@ the study-run, merge, PR and testing rules, and are not repeated here.
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and
    remediation**. Reviews happen on the branch, not on a PR.
 5. **Studies**: declaration, design review, runs and registration ([studies](studies.md)).
-6. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
+6. **Docs review**, a required step before every cleverly-tmle PR, docs-only rows included. After
+   the studies and any sync with main, run `python -m tests.docs_impact --worktree --body-file
+   <draft body>` in cleverly-tmle and follow "Bring the docs up to date" in its
+   `docs/development/pull-requests.md`: read each page it lists against the diff, fix what the
+   change made stale, and put a `Docs-waiver:` line with a true reason in the PR body for each
+   finding that needs nothing. A new module joins an area of `tests/docs_map.py`. Run it again
+   after any later push. The `docs-impact` CI check must be green like every other job.
+7. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
    Follow `docs/development/pull-requests.md` in cleverly-tmle. Admin-merge it yourself once every
    CI job on its head finished green (a running or cancelled job is not green).
-7. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
+8. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
    main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
    in later PRs.
 
@@ -80,6 +87,28 @@ and `python tools/plans.py close-row <ID>` does the mechanical part:
 3. deletes the row's files (`rows/<ID>/`, or its legacy root files, and its handoff). It stops first if a live file still names one of them.
 
 Read an archived file with `git show <commit>:<path>`, using the commit in `archive/INDEX.md`.
+
+## Branches
+
+Push a new branch whenever the work needs one; stale ones are cleaned up on a schedule, not by
+hand. The `branch-hygiene` workflow runs `tools/branches.py` every Monday at 06:30 UTC on both
+repos. It deletes a branch when no open pull request uses it, no live plans file names it, and
+either its tip is already in `main` or ended a closed pull request (after 3 days without a push)
+or it has had no commit or push for 14 days. It writes each deleted tip to `refs/archive/branches/<branch>/<date>` first.
+
+- While a branch is still needed and may sit idle (a runner's results branch, a part branch, a
+  local Study queue branch, a branch a handoff resumes from), name it in the row's files: the
+  brief, `progress.md`, the TRACKER row or the handoff. The name protects it until `close-row`
+  deletes those files, so closing a row releases its branches with no separate step. A brief that
+  lets the runner pick the name gives a template with a fixed prefix (`band-wave2/$SHARE`,
+  `x6/<shard>`), which protects every branch under that prefix.
+- A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
+- To bring a deleted branch back, run the workflow by hand with `restore_repo` and
+  `restore_branch`, or `python tools/branches.py restore --repo <owner/name> --branch <name>`
+  with a token. Then name it in your row's files or push to it.
+- GitHub emails the repo owner when a scheduled `branch-hygiene` run fails. A run fails, and
+  deletes nothing, when more than 40 branches are stale; check its list, then dispatch it with a
+  larger `max_delete`.
 
 ## Handoffs
 

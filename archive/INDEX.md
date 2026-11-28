@@ -10,6 +10,15 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | X119 | Over-time example notebooks, one notebook per part | #816, #818, #819, #820, #821, #822, #848, #869 | ff663bb |
+| 2026-11-26 | X120 | Survival example notebooks, one notebook per part | cleverly-tmle #846, #849, #839, #838 | 87cad6b |
+| 2026-11-26 | X118 | Point-treatment example notebooks, one notebook per part | #826, #827, #828, #829, #830, #831, #832, #834, #835, #847, #852 | 1ec1134 |
+| 2026-11-26 | X114 | New user-guide pages: variable importance, run time and memory, plots | #814, #817, #833 | 495916a |
+| 2026-11-26 | X117 | Technical reference: evidence pages, navigation and a nuisance-learner page | #815, #824, #825 | b713798 |
+| 2026-11-26 | X112 | User guide: analyses over time and survival | #788, #789, #797, #800, #803, #804, #811, #813 | 9087efb |
+| 2026-11-26 | X113 | User guide: conditional effects and trials with external data | #792, #793, #806 | 4567fb4 |
+| 2026-11-26 | X115 | Technical reference: shared inference, validation and scope pages | #795, #796, #798, #799, #805 | 2e823bf |
+| 2026-11-26 | X127 | Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | #802 | a644590 |
 | 2026-11-26 | X111 | User guide: designs and estimands | #782, #783, #784, #790, #791 | 9489729 |
 | 2026-11-26 | X110 | User guide: intervals, assessment, sensitivity and refutation | #780, #787 | c815782 |
 | 2026-11-25 | X108 | Example notebooks: shared upkeep, word budget and freshness guards | #759, #760, #768, #778, #781, #785, #786 | fa0def4 |

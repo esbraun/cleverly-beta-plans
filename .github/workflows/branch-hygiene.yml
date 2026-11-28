@@ -1,0 +1,108 @@
+name: branch-hygiene
+
+# Deletes stale branches in this repo and in esbraun/cleverly-tmle every Monday, after archiving
+# each tip to refs/archive/branches/<branch>/<date> so it can be restored. tools/branches.py
+# defines "stale" and the protections (open pull requests, commits in the last 14 days, branch
+# names in TRACKER.md, rows/ and handoffs/, tools/branch-keep.txt). Run it by hand for a dry run,
+# a larger first sweep, or a restore.
+#
+# Pruning cleverly-tmle needs the TMLE_BRANCH_TOKEN secret here: a fine-grained token for
+# esbraun/cleverly-tmle with Contents read and write and Pull requests read. Without it the
+# cleverly-tmle job only lists what it would delete, and fails so the missing secret is seen.
+
+on:
+  schedule:
+    - cron: "30 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: Delete the stale branches (false lists them only)
+        type: boolean
+        default: false
+      max_delete:
+        description: Stop without deleting if more branches than this are stale
+        default: "40"
+      restore_repo:
+        description: "Restore instead of pruning: the repo (cleverly-tmle or cleverly-beta-plans)"
+        default: ""
+      restore_branch:
+        description: "Restore instead of pruning: the branch name"
+        default: ""
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: branch-hygiene
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    if: github.event_name == 'workflow_dispatch' && inputs.restore_branch != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore the branch from its newest archive ref
+        env:
+          GH_TOKEN: ${{ inputs.restore_repo == 'cleverly-tmle' && secrets.TMLE_BRANCH_TOKEN || github.token }}
+          RESTORE_REPO: ${{ inputs.restore_repo }}
+          RESTORE_BRANCH: ${{ inputs.restore_branch }}
+        run: python tools/branches.py restore --repo "esbraun/$RESTORE_REPO" --branch "$RESTORE_BRANCH"
+
+  prune:
+    if: github.event_name == 'schedule' || inputs.restore_branch == ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        repo: [cleverly-beta-plans, cleverly-tmle]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prune stale branches
+        env:
+          REPO: esbraun/${{ matrix.repo }}
+          APPLY: ${{ github.event_name == 'schedule' || inputs.apply }}
+          MAX_DELETE: ${{ inputs.max_delete || '40' }}
+          TMLE_TOKEN: ${{ secrets.TMLE_BRANCH_TOKEN }}
+          OWN_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$MAX_DELETE" =~ ^[0-9]+$ ]] || { echo "max_delete must be a whole number"; exit 1; }
+          flags=(--max-delete "$MAX_DELETE" --summary "$GITHUB_STEP_SUMMARY" --log deleted.tsv)
+          missing=0
+          if [ "$REPO" = "esbraun/cleverly-tmle" ]; then
+            if [ -n "$TMLE_TOKEN" ]; then
+              export GH_TOKEN="$TMLE_TOKEN"
+            else
+              # cleverly-tmle is public: the workflow token can read it but not delete branches.
+              export GH_TOKEN="$OWN_TOKEN"
+              missing=1
+              APPLY=false
+            fi
+          else
+            export GH_TOKEN="$OWN_TOKEN"
+          fi
+          [ "$APPLY" = "true" ] && flags+=(--apply)
+          python tools/branches.py prune --repo "$REPO" "${flags[@]}"
+          if [ "$missing" = 1 ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "::error::TMLE_BRANCH_TOKEN is not set, so cleverly-tmle was only listed, not pruned."
+            exit 1
+          fi
+      - name: Keep the list of deleted branches
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deleted-branches-${{ matrix.repo }}
+          path: deleted.tsv
+          if-no-files-found: ignore
+          retention-days: 90

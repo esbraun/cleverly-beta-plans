@@ -1,0 +1,6 @@
+                                         case    R  var_PnD0/V  var_Rn/V  2cov/V  mean_Rn/SD  se_ratio  med_nSE2/varD0  nV/SD0^2  coverage
+                     default LTMLE scale at 2 3200       1.174     0.130  -0.304       0.115     0.972           0.790     0.832     0.942
+                             default LTMLE up 3200       0.871     0.069   0.060      -0.018     1.022           1.167     1.152     0.949
+                       default SDR scale at 2 3200       1.178     0.129  -0.307       0.102     0.955           0.792     0.864     0.933
+                               default SDR up 3200       0.873     0.069   0.058      -0.021     1.016           1.168     1.167     0.953
+oracle classifier LTMLE up (longitudinal-mtp) 2000       0.998     0.007  -0.005      -0.001     0.968           0.997     1.065     0.938
