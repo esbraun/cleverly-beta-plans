@@ -56,6 +56,29 @@ review stays narrow so that it carries no unrelated context: it reads the previo
 remediation table and the diff since, checks each fix and whatever the fixes touched, and does not
 re-review unchanged work. It runs as a fresh subagent, never the one that did the remediation.
 
+### Revising a plan
+
+A plan, a study design or a brief holds only its current revision. Git keeps the earlier ones, so
+the file carries no "Rev N changes" sections, struck-out text or superseded paragraphs.
+
+- **Header.** The file's first line after the title says `Rev N, YYYY-MM-DD`, and nothing else
+  about history. Decisions a later reader must not reopen are stated as current facts in the
+  plan's own sections, with their reason.
+- **One revision, one commit on main.** Each revision lands on plans `main` (its own plans PR)
+  before its review starts, with a commit title `<ID> plan rev N: <what changed>`. The review
+  pins that main commit, so the commit survives a squash merge and a branch deletion, and
+  `git log -p -- rows/<ID>/plan.md` is the revision history.
+- **What changed and why.** The remediation appends a table to the review file it answers:
+  finding id, adopted or rejected, the section changed, and the reason for each rejection. A
+  repeat review reads that table and `git diff <pinned commit> -- <plan>`.
+- **Archived rows.** `close-row` records the last plans commit in `archive/INDEX.md`; read an old
+  revision with `git show <commit>:<path>`.
+- **Plans written before this rule.** Their "Rev N changes" tables can still override text
+  in the body that was never edited (the X6 plan's body still names "rev 3's ship rule", which its
+  rev 4 table withdrew). Only the row's own thread folds them: at its next revision it brings each
+  section the tables touch up to date, deletes the superseded text, then deletes the tables.
+  Deleting a table without that fold leaves stale text that reads as current.
+
 Eric sometimes merges a PR himself before CI finishes. The thread then checks main CI and fixes
 what is red there.
 
@@ -136,9 +159,8 @@ loses detail a later step may need. Read what the step uses, and leave the rest 
   `tests/canonical/provenance-revisions.md` and `archive/tracker-history.md` run from 20 KB to
   350 KB. List the headings (`grep -n '^#' <file>`), then read the sections the step needs with
   a line range. A review still reads every section it judges.
-- **Current state, not history.** A plan holds its current revision. What changed between
-  revisions goes in the review's remediation table and the commit message, not in "Rev N changes"
-  sections that every later reader pays for. A `progress.md` opens with a short "Current state"
+- **Current state, not history.** A plan holds its current revision
+  ([Revising a plan](#revising-a-plan)). A `progress.md` opens with a short "Current state"
   section (status, branches with commits, open runs, next step) that the row's thread rewrites at
   each step; dated entries follow it, and a resuming session reads them only when the current
   state points to one.
