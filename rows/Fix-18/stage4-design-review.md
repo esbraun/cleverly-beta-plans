@@ -42,3 +42,17 @@ Verdict: revise. 1 blocker, 6 major, 1 minor, 1 nit. The Stage 3 diagnosis mostl
 8. **Minor: the screen's Super Learner had `random_state=0`**, so inner folds differ from Stage 3.
    Build the arm with the default's settings and no explicit seed.
 9. **Nit:** cost figures check out.
+
+## Re-review of Rev 2 (Opus medium, 2026-11-28)
+
+Verdict: revise, no blocker, 2 major, 3 minor; answered in place in plan.md and summarize4.py.
+
+1. Major: the oracle arms were never checked; gate each (check 0) and stop if one fails. Done.
+2. Major: overshoot above the cap (band A2 in [4.4, 5.5)) went unrecorded; report it, let branch
+   B fire on it, and pair check 6 with Stage 1b by draw. Done.
+3. Minor: branch C read the remainder only; now stated in the plan.
+4. Minor: branch A must combine 4a, 4b and check 6 in one line; done, and the joint pass
+   probability is stated over them (reviewer's estimate about 0.95).
+5. Minor: report the SE ratio's paired difference from the oracle's. Done.
+Deferring the second law to the default-change study is accepted if that cell is gated and
+includes `up`; the plan now says so. `summarize4.py` was smoke-tested on synthetic arm files.

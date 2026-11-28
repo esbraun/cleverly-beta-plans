@@ -158,7 +158,7 @@ CLAUDE.md nonzero-witness rule), fix it, and regenerate the longitudinal cells o
 ## Stage 4: the remedy study (Stage 3 took the remedy branch)
 
 Rev 2, 2026-11-28, answering the design review in `stage4-design-review.md` (revise: 1 blocker,
-6 major). Script: `stage4/run4.py`; reading: `stage4/summarize4.py`.
+6 major), and its re-review (revise: 2 major, 3 minor, answered in place). Script: `stage4/run4.py`; reading: `stage4/summarize4.py`.
 
 Stage 3 (reading under "Readings so far") located the defect in the ratio: the default stack's
 node-2 ratio is shrunk in the band A2 in [3.5, 4.4) where a scale policy's ratio rises steeply.
@@ -221,35 +221,42 @@ error. CPU per fit from `run4.py check` on 2026-11-28: 4a 148 s, 4b about 41 s (
 4f 161 s, 4d, 4e and 4g under 2 s. About 47 CPU-h in all: runner 1 (4a, 4b, 4d, 4e, 4g) about
 21 CPU-h, runner 2 (4c, 4f) about 25 CPU-h, each 6 to 7 hours on 4 cores.
 
-**Declared readings (fixed before the run).** For a candidate arm X (4a, 4b, 4f; 4d read the
+**Declared readings (fixed before the run).** Check 0 comes first: each oracle arm (4e, 4g) must
+read Var(R_n)/V ≤ 0.03, abs(mean R_n)/SD ≤ 0.05 and an SE ratio whose 99% bootstrap interval
+holds 1, or `summarize4.py` stops and nothing is read (re-review finding 1). For a candidate arm X (4a, 4b, 4f; 4d read the
 same way but not eligible for a default) and its oracle arm O at the same n (4e or 4g), on the
 paired draws:
 
 1. *Remainder:* Var(R_n)/V ≤ O's + 0.02, and abs(mean R_n)/SD ≤ 0.10.
 2. *Band ratio:* the median over draws of (mean fitted / mean true) in A2 in [3.5, 4.4) lies
-   within 0.05 of O's median.
+   within 0.05 of O's median, and in A2 in [4.4, 5.5), where the r² weight is heaviest, within
+   0.10 of O's (re-review finding 2).
 3. *Curve:* the median of curve / var(D0) lies within 0.05 of O's median.
-4. *Interval:* the SE ratio's 99% bootstrap interval holds 1.
+4. *Interval:* the SE ratio's 99% bootstrap interval holds 1. The paired difference from O's SE
+   ratio is reported beside it, because O itself read 1.049 at n = 2,000.
 5. Coverage is reported with its 99% binomial interval, not gated.
-6. 4c: on `scale at 2`, Var(R_n)/V ≤ 0.04 and the curve median within 0.05 of 1.03 (Stage 1b's
-   oracle values 0.020 and 1.027 on the same seeds); on `up`, the SE ratio is at least 0.93.
+6. 4c, paired by draw with Stage 1b (the oracle classifier under the registered outcomes, same
+   seeds): on `scale at 2`, Var(R_n)/V ≤ Stage 1b's + 0.02 (0.020) and the median paired
+   difference of curve / var(D0) within 0.05 of zero; on `up`, the SE ratio is at least 0.93.
 
 Precision (Stage 3, R = 400): Var(R_n)/V about 0.006, the curve median 0.004 to 0.009 (paired
 differences smaller), the SE ratio 0.03. Under a remedy that works, checks 1 to 3 each pass with
 probability above 0.99, check 4 with 0.99 at a true ratio of 1.00 and about 0.97 at 0.985 or
 1.015, and check 6's `up` part with 0.99 at 1.02; the joint pass probability is about 0.95 to
-0.97. Mutation control: `summarize4.py` run on Stage 3's committed rows as the candidate (with
+0.97, counting the 4a, 4b and 4c checks together (the reviewer's estimate is about 0.95).
+Mutation control: `summarize4.py` run on Stage 3's committed rows as the candidate (with
 4e as O) must fail checks 1, 3 and 4 (it has no band record, so check 2 is not read); the summary prints that control first.
 
 | branch | condition | conclusion | next |
 | --- | --- | --- | --- |
 | A | checks 1 to 4 pass at both n for X, and check 6 passes (for the targeted candidate) | X removes the shortfall on this law | Eric's call on the default change; the default-change PR and its registered study below |
-| B | curve or band median above O's by more than 0.05 | X inflates the curve by over-dispersing the ratio | write it up; next candidate (Riesz loss) after an Opus review |
-| C | the band error and Var(R_n)/V move at least halfway from Stage 3's toward O's, but A fails | X helps and does not close the gap | the same |
+| B | curve or the lower band above O's by more than 0.05, or the upper band by more than 0.10 | X inflates the curve by over-dispersing the ratio | write it up; next candidate (Riesz loss) after an Opus review |
+| C | Var(R_n)/V moves at least halfway from Stage 3's toward O's (Stage 3 has no band record, so C reads the remainder only), but A fails | X helps and does not close the gap | the same |
 | D | neither moves halfway | X fails on this law | the same |
 | E | check 2 passes and the curve stays more than 0.05 below O's | the ratio is fixed and the curve is not | Stage 2b's curve read at n = 20,000 with X |
 
-If both 4a/4b and 4f reach branch A, the default-change study below carries both, and the
+`summarize4.py` prints one final line that requires 4a, 4b and check 6 together for branch A
+of the targeted candidate (re-review finding 4). If both 4a/4b and 4f reach branch A, the default-change study below carries both, and the
 second law decides.
 
 **The default change, if branch A.** `ratio=None` today resolves through `resolve_learner` to the
@@ -259,9 +266,9 @@ resolved (the `classifier_ratio` callers in `cleverly/longitudinal/sequential.py
 with Eric, whether the point-treatment classifier route (`cleverly/interventions/policy.py`) takes
 it too; if it does, the gated point-treatment classifier cells and `mtp-boundaries` regenerate as
 well. Its registered study regenerates the `mtp-density-tails` longitudinal cells and the
-`longitudinal-mtp` default-route cells, and adds a cell on a second law that the location-scale
-argument does not match (a skewed or mixture dose with a nonlinear, heteroscedastic mean and a
-wider history), so the evidence is not law-matched (review 6). Unit witness: on a scale policy
+`longitudinal-mtp` default-route cells, and adds a gated cell, with `up` as well as a scale policy, on a second law that the
+location-scale argument does not match (a skewed or mixture dose with a nonlinear,
+heteroscedastic mean and a wider history), so the evidence is not law-matched (review 6). Unit witness: on a scale policy
 the route's curve variance differs with and without the candidate; on `up` it stays within a
 declared tolerance.
 
