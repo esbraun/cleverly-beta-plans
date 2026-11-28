@@ -173,3 +173,13 @@ One dated entry per step, newest last.
   | N3 | noted in the `PILOT_SHORTFALLS` comment (shared draws across fits). N1, N2 left. |
   - Hard cell now G1 0.920 at R 6,000. All five families stay short of the 0.95 target at the cap (in-sample 0.00014, stacked 0.0083, fold 0.43, DR-TMLE 0.74, LTMLE 0.25); no gate, margin, law or ladder changed.
   - Validation: ruff check/format clean; 3 design tests + test_few_cluster_floor_design + test_study_provenance: 308 passed.
+
+- 2026-11-28, S-k design review 2 fixes, commit fbe60eab3 (pushed). Launchers for S-j, S-k, S-k2 committed earlier as a0e5c0479.
+  | finding | fix |
+  | --- | --- |
+  | B2 | `transfer_reading` holds a red as chance only when it agrees with its committed cell on every condition it fails (`failing_conditions`, `condition_agrees`): coverage for G1 (`agrees_with_committed`), standardized bias for G2 (two-sample 99%, SE sqrt(1/R + 1/R_c)), paired ratio for clause 1, the positive's shown-only SE ratio for clause 2 (SEs off each 99% interval), never for fewer than two shown draws. `Committed` carries the committed bias and SE ratio; `few_cluster_floor.py` untouched. The pilot forecast compares every condition of the role; the four chance reds agree on all (J7 G2 red: bias 0.20 vs committed, inside the half-width), so `PILOT_PREDICTED_REDS` and pilot-sizing.csv are unchanged. `test_each_failing_condition_is_compared` covers G2, G1+G2, clause 2, clause 1, shown, a red with no failing condition, and a mutation comparing coverage/ratio only that holds the G2 and clause-2 reds. |
+  | S5 | `primary_owners(performance, arm_floor=F_m)`: a primary red below its estimand's floor (F_m for an arm mean, the shipped contrast floor for the ATE) is held by `X54-estimand-floor` as `below floor (finite-sample)`; at or above it, unowned. `PILOT_PRIMARY_PREDICTIVE` = 0.765 recorded beside the pick; the module docstring declares the reading. `test_a_primary_red_below_the_arm_mean_floor_is_held`, with the contrast-floor mutation. |
+  | S4 | left to the coordinator (plan rev 2.6). |
+  | N8 | launchers committed (a0e5c0479); S-k and S-k2 README/regenerate now name `X54-estimand-floor`, which is not yet in docs/roadmap.md (the text says registration adds it). |
+  | N5, N6, N7 | left: N5 needs S-j's route at read time, N6/N7 are plan or evidence-page text. |
+  - Validation: ruff clean over the tree; S-k design test, test_few_cluster_floor_design, test_study_provenance: 28 + 263 passed after one counterpart-attribute fix in the test.

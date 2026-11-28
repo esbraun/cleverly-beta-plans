@@ -478,7 +478,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   first of `ey1` at J10, `ey1` at J20, `ey1` at J39 whose pilot-predicted G1 pass probability at
   3,000 replicates (rev 2.6, design review S2) reaches 0.90; if none does, the ATE of the same fit
   at J10 (the contrast whose floor of 6 S-a registered). `failure_bound=0.01`. The design test
-  applies the rule and pins the chosen cell (`ey1` at J20 after the pilot). A primary red below
+  applies the rule and pins the chosen cell (`ey1` at J20 after the pilot: plug-in G1 pass 0.987, predictive 0.765). A primary red below
   its estimand's floor is consistent with that floor and held by `X54-estimand-floor` as the
   primary below the arm-mean floor; a primary red at or above it is a defect suspect (design
   review 2 S5).
@@ -717,8 +717,9 @@ merges.
 
 | finding | change |
 | --- | --- |
-| B1, B2: a transfer red at a shipped floor was a defect suspect on noise (S-a's J8 fold-evaluated control passes with probability 0.65) | a transfer red agreeing with the committed cell on every failing condition (coverage, bias, paired ratio, SE ratio; the two-sample 99% interval holding 0) reads chance; a disagreeing red is a defect suspect (1.4, 5.4). Power against a 0.02 coverage drop: held as chance at most 0.038 |
+| B1, B2: a transfer red at a shipped floor was a defect suspect on noise (S-a's J8 fold-evaluated control passes with probability 0.65) | a transfer red agreeing with the committed cell on every failing condition (coverage, bias, paired ratio, SE ratio; the two-sample 99% interval holding 0) reads chance; a disagreeing red is a defect suspect (1.4, 5.4). Fewer than two shown draws never agrees; the bias comparison uses SE $\sqrt{1/R + 1/R_c}$. Power at R 6,000 (design review 3): against a 0.02 coverage drop a red is held as chance at most 0.078 (two J6 in-sample cells, 0 elsewhere); against a 0.25 SD bias shift, 0 |
 | S1: R sized only from the expected floor | every family sized from the anchor: R 6,000 each, 44.6 CPU-h projected |
 | S2: J39 primary weakly informative | 3,000 primary replications; the rule picks `ey1` J20 (5.2) |
 | S3: stacked transfer threshold read at call time | S-k registers after S-j, and the stacked transfer cells compare with S-j's (5.4) |
 | S5: primary red below the floor had no reading | held by `X54-estimand-floor` as the primary below the arm-mean floor (5.2) |
+| N9: 5.5 omitted the chance reading | a transfer red agreeing with its committed cell on every failing condition is held by `X54-estimand-floor` as chance at the registered margin (5.5, by this row) |
