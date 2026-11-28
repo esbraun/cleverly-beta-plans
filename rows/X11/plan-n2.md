@@ -1,4 +1,4 @@
-# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 3)
+# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 4)
 
 Roadmap X11 in cleverly-tmle `docs/roadmap.md` ("### X11. Learned-policy follow-ups"; the
 omitted-variable paragraph at `:1086-1097` and the (n2) row at `:1102`). Base: cleverly-tmle
@@ -14,6 +14,17 @@ A parallel plan, `rows/X11/plan-f4-j4.md` rev 2, owns parts (f4) and (j4). It al
 the frozen `simulated_confounding` replay beside known regimes or a natural course. That refusal
 cites (n2) today, but it is replay work, so this plan does not touch it. Section 8 says how the
 two plans' PRs share lines.
+
+## Rev 4
+
+Rev 4 resolves every finding of `plan-review-n2-r3.md` (1 blocker, 1 minor, 1 nit), all adopted.
+The edits touch only what the findings name.
+
+| finding | verdict | what changed | sections |
+| --- | --- | --- | --- |
+| r3-1 (blocker): the cap withdraws five of seven shipped licensed limit rows, and its sentence is false on the E-value rows | adopted. `cap_by_estimate` applies only to readings whose features include `learned_rule` or `optimal_rule`, which are the readings this row adds. The shipped `ovb_limit` rows (O1-O5) and `evalue_limit` rows (E3, E4) are unchanged: their own studies measured the limit at configurations where, as the review's `cap.py` and `cap_evalue.py` show, O2, O4, O5, E3 and E4 bound estimates that read experimental. No E-value reading is capped, because the E-value refuses learned-rule fits (`LEARNED_RULE_EVALUE_REFUSAL`). The sentence no longer claims that no study covers the estimate's interval. W17 (c) and (d) are narrowed to the new rows, and a mutation control pins that O2 still licenses. Open question 8 is answered as the reviewer did: no wider cap in this row. The wider question is recorded for X82 in section 9, with the review's table as evidence, and is not opened as a roadmap row | 3.2, 3.4, 4.6, 6.1, 6.3, 7, 9 |
+| r3-2 (minor): the natural-course upper bracket is not a bracket | adopted. $\lambda_{\rm hi}^{\rm nc} = (\lambda_{\rm hi}m - 1)/(m - 1)$ with $m = P_n[1/\max_a\hat g_s(a \mid W_{-j})]$, and the benchmark refuses when $m \le 1$ (text in 2.9). W13's mutation (i) is now identified by its mismatch with the brute-force enumeration, not by the bracket value. A witness checks $F(\lambda_{\rm hi}^{\rm nc}) \le 0$ | 2.9, 4.5 |
+| r3-3 (nit): the fold term's limit mechanism | adopted: $\varphi(d_1, g)$, and C4ν makes $g = g_0$ | 2.3 |
 
 ## Rev 3
 
@@ -372,7 +383,7 @@ what $\hat\psi$ already needs (C1-C4, C6):
   step needs.
 
 No Donsker condition and no margin rate enter: each fold mean is a mean over rows independent of
-$(d_v, \hat g_v)$. The sum over folds becomes a sum of means of the fixed function $\varphi(d_1,g_0)$
+$(d_v, \hat g_v)$. The sum over folds becomes a sum of means of the fixed function $\varphi(d_1, g)$ (C4ν makes $g = g_0$)
 after C3ν, as in the CV-TMLE fold term.
 
 ### 2.4 Linear-remainder verdict
@@ -548,8 +559,22 @@ regimes for which the short model is defined, those measurable in $W_{-j}$:
   ratio is $(\nu^2_{L,d} - 1)/(\nu^2_{s,d} - 1)$. Dinkelbach's objective is
   $F(\lambda) = E[\max_a c_a(\lambda)] + \lambda - 1$, the per-row maximum over vertices plus the
   constant that the $-1$ terms leave. $F$ is nonincreasing because $E[1/g_s(d)] \ge 1$. Bisect on
-  $F > \epsilon$ as above; $F(0) > 0$ and $F(\lambda_{\rm hi}) \le 0$ when positivity bounds
-  $\nu^2_{s,d} - 1$ away from 0.
+  $F > \epsilon$ as above, but with its own upper bracket. The value's $\lambda_{\rm hi}$ is not a
+  bracket here. $\lambda_{\rm hi} \ge 1$ (Jensen gives $r_a g_s(a) \ge 1$), so the constant $\lambda - 1$
+  keeps $F(\lambda_{\rm hi})$ positive on most laws: the review's `ncbracket.py` found
+  $F(\lambda_{\rm hi}) > 0$ in 1,941 of 2,000. The bracket is
+
+  $$\lambda_{\rm hi}^{\rm nc} = \frac{\lambda_{\rm hi}m - 1}{m - 1}, \qquad m = P_n\big[1/\max_a\hat g_s(a \mid W_{-j})\big].$$
+
+  It is valid for every deterministic $d$. $E\,r_d \le \lambda_{\rm hi}x$ with $x = E[1/g_s(d)] \ge m$, so the ratio
+  is at most $(\lambda_{\rm hi}x - 1)/(x - 1)$. That expression is nonincreasing in $x$ for
+  $\lambda_{\rm hi} \ge 1$, hence at most $\lambda_{\rm hi}^{\rm nc}$. `ncbracket.py` gives
+  $F(\lambda_{\rm hi}^{\rm nc}) > 0$ in 0 of 2,000 laws. When $m \le 1$ (one arm has short probability 1 at
+  every row), some rule has short $\nu^2_{s,d} - 1 = 0$, so the gain has no finite value, and the
+  benchmark refuses with INVALID_DECLARATION: "benchmark of the natural-course contrast has no
+  finite treatment gain here: without the named covariates the short mechanism gives one arm
+  probability 1 at every row, so the short contrast of some rule with the natural course
+  vanishes. Alternative: benchmark ey_optimal_rule[...] or a contrast with a known regime."
 - $\text{gain}_D = \lambda^\star - 1$. This is CCNSS Remark 8's $G_{D,j} = \nu^2_s/\nu^2_{s,-j} - 1$ (v6,
   p. 28) taken at the worst regime of the class. The paper defines it for one functional, and the
   supremum over regimes is this plan's own step (`sources-n2.md` section 2).
@@ -615,13 +640,19 @@ sensitivity area of `tests/docs_map.py`.
   `+`-joined rule is what the registry licenses.
 - `_limit_reading` (`:1661`): drop the learned-rule early return (`:1667-1673`), so every
   learned-rule configuration asks the registry. It takes the bounded `ParameterEstimate` and
-  returns `cap_by_estimate(resolve(...), estimate.support)` (3.4). Both callers pass it: the
-  bound at `:3060`, and the robustness and contour path at `:3867`. `evalue.py:1190` applies the
-  same cap to its `evalue_limit` reading. The rule: a limit's label is never better than the
-  label of the estimate it bounds. At zero strength the limits are the estimate's own CI (2.3),
-  so a licensed limit on an experimental estimate would print a supported interval that the
-  estimate's own label denies. A limit row licenses only the bias adjustment, given an estimate
-  whose interval already reads supported.
+  returns `cap_by_estimate(resolve(...), estimate.support, features)` (3.4). Both callers pass
+  it: the bound at `:3060`, and the robustness and contour path at `:3867`. The rule, for the
+  readings this row adds (features including `learned_rule` or `optimal_rule`): a limit's label
+  is never better than the label of the estimate it bounds. At zero strength the limits are the
+  estimate's own CI (2.3), so a licensed limit on an experimental estimate would print a
+  supported interval that the estimate's own label denies. Here a limit row licenses only the
+  bias adjustment, given an estimate whose interval already reads supported.
+
+  Every other reading is left as shipped, including the O1-O5 `ovb_limit` rows. Their own studies
+  measured the limit at the covered configuration, the estimate's interval included, so
+  capping them would withdraw direct evidence (`plan-review-n2-r3.md` finding 1). `evalue.py` is
+  not touched: the E-value refuses every learned-rule fit, so no E-value reading has these
+  features.
 - `SensitivityElements` (`~:909-970`): new fields, documented under `Parameters`:
   `max_bias_limit: float | None`, `psi_max_bias_limit: FloatArray | None`,
   `max_bias_upper_limit: float | None`, `psi_max_bias_upper_limit: FloatArray | None`,
@@ -692,15 +723,15 @@ sensitivity area of `tests/docs_map.py`.
     `rule` the feature-joined string, `CalibrationScope` with `cross_fitting={"on"}`,
     `n_min=2000`, the learners and arms measured, and a sentence naming the law, n and
     strengths. The reporting cells S8-S10 add no row.
-  - `cap_by_estimate(reading: Resolution, support: Support) -> Resolution` beside `resolve`
-    (`:1866`). When `support.label != "supported"` and `reading.licensed`, it returns
+  - `cap_by_estimate(reading: Resolution, support: Support, features: tuple[str, ...]) -> Resolution`
+    beside `resolve` (`:1866`). It acts only when `features` includes `learned_rule` or
+    `optimal_rule`, `support.label != "supported"` and `reading.licensed`. It then returns
     `Resolution(rung="L0", licensed=False, sentence=ESTIMATE_CAP_SENTENCE, evidence=reading.evidence, plain=...)`.
-    The sentence: "The estimate these limits adjust reads experimental, so the limits cannot
-    read better than it: a registered limit study covers this configuration, but no study
-    covers the estimate's own interval here." Otherwise it returns `reading` unchanged.
-  - Every shipped `ovb_limit` and `evalue_limit` row passes through the cap. The implementer
-    lists, in the PR body, every shipped configuration whose printed limit label changes. If any
-    changes, that is a behaviour change, and the release notes record it.
+    Otherwise it returns `reading` unchanged. The sentence states what is known and claims
+    nothing about other studies: "The estimate these limits adjust reads experimental, and a
+    limit cannot read better than the estimate it adjusts, so these limits are descriptive."
+  - The shipped rows (O1-O5, E3, E4) and every shipped printed label are unchanged. No release
+    note is needed.
 - `src/cleverly/_support_rows.py:1025`, `:1405`: drop the (n2) clauses.
 
 ### 3.5 Signatures that do not change
@@ -801,8 +832,11 @@ named minimum displacement.
 - **W13, natural-course contrast.** On a law where $g$ depends on $W_j$, the uniform gain over
   stochastic regimes of $W_{-j}$ diverges (a brute-force grid toward $\pi = g_s$ grows without
   bound), and the shipped computation over deterministic rules matches a brute-force enumeration
-  of rules to $10^{-6}$. Mutation controls: (i) admitting stochastic regimes for this contrast
-  makes the search return the upper bracket $\lambda_{\rm hi}$, and the test must catch it; (ii) a
+  of rules to $10^{-6}$. $F(\lambda_{\rm hi}^{\rm nc}) \le 0$ holds on the W13 laws and on a law built so that
+  $F(\lambda_{\rm hi}) > 0$ (one cell with $g_s = (0.5, 0.5)$ and $r = (2.2, 2.2)$, where $\lambda^\star = 1.2$ exceeds
+  $\lambda_{\rm hi} = 1.1$). The $m \le 1$ refusal is pinned. Mutation controls: (i) admitting stochastic regimes
+  for this contrast, or using $\lambda_{\rm hi}$ as its bracket, makes the result differ from the
+  brute-force enumeration, and the test must catch the mismatch; (ii) a
   sign-change root finder in place of the predicate bisection must fail on the contrast with
   `Static(0)`, where $F \ge 0$ everywhere.
 - **Keyword routing.** `fit.sensitivity.benchmark(..., nu_regressor=LinearRegression())` reaches
@@ -820,10 +854,13 @@ named minimum displacement.
   registered `ovb_limit` row covers the fit, and the bounded estimate reads `"experimental"`. The
   printed limit is unlicensed with `ESTIMATE_CAP_SENTENCE`, `limit_descriptive` is `True`, and
   the robustness value at the limit carries the same label. (b) The same with a supported
-  estimate: the limit is licensed. (c) Both again for `evalue_limit`. (d) A sweep over every
-  `VerdictEvidence` row of the two instruments, each with a synthetic experimental estimate:
-  none prints licensed. Mutation control: with the cap removed, (a) and (d) print licensed, and
-  the test must fail. (e) On an S9-like fit (an optimal value with an estimated $g$, which reads
+  estimate: the limit is licensed. (c) Scoping: the shipped O2 row (`_SG_OVB_CELLS`, an
+  intermediate, whose estimate reads experimental at its covered configuration per the review's
+  `cap.py`) still prints licensed on its study's configuration. So do O4 and O5, and E3 and E4
+  through `evalue.py`. (d) A sweep over every `_lr_rows` row, each with a synthetic experimental
+  estimate: none prints licensed. Mutation controls: with the cap removed, (a) and (d) print
+  licensed and the test must fail; with the feature scope removed (the cap applied to every
+  reading), (c) withdraws O2 and the test must fail. (e) On an S9-like fit (an optimal value with an estimated $g$, which reads
   experimental at 415fca9), the limits print unlicensed even when a test-local row covering it
   is patched into `VERDICT_EVIDENCE`.
 
@@ -1102,7 +1139,8 @@ numbers are comparable. The design test (4.9) recomputes all of this and asserts
 | `nu2_estimator="doubly_robust"` on the optimal value with every mechanism known | supported | W11 |
 | `nu2_estimator="plugin"` limits with features | unchanged in every branch: the shipped plug-in rule (`omitted_variable.py:1855-1905`), the same reading as 1.2 | shipped |
 | limits of a configuration no gated cell measures (three arms, the optimal value with an estimated $g$, three arms with strata, a level on the optimal value, and so on) | supported, printed with the registry's unlicensed label | 4.6, W17 |
-| the label of any `ovb_limit` or `evalue_limit` reading on an estimate that reads experimental | capped at the estimate's label (new rule) | W17 |
+| the label of a learned-rule or optimal-value limit reading on an estimate that reads experimental | capped at the estimate's label (new rule, scoped to this row's readings) | W17 |
+| the label of every shipped `ovb_limit` and `evalue_limit` reading (O1-O5, E3, E4) | unchanged | W17 (c) |
 | `cluster_variance="jackknife"` limits | unchanged: `inference_gap`, F28 | shipped |
 | `evalue` | unchanged: `LEARNED_RULE_EVALUE_REFUSAL`, F27; no E-value of a regime contrast ships | shipped |
 | missingness tilt, `tipping_gamma` | unchanged: `LEARNED_RULE_TILT_REFUSAL`, F27 | shipped |
@@ -1149,8 +1187,8 @@ numbers are comparable. The design test (4.9) recomputes all of this and asserts
 Result classes: none. New fields: the seven `SensitivityElements` limit fields;
 `FrozenLearnedRule.fold_rules` and `.folds` (PR 3). New keyword: `benchmark(nu_regressor=...)`.
 New features: `split_mean`, `stacked_report`, `rule_contrast`, `optimal_rule`. Registry rows: one
-`ovb_limit` row per gated scenario (S1-S7). New rule: `cap_by_estimate`, applied to every
-`ovb_limit` and `evalue_limit` reading.
+`ovb_limit` row per gated scenario (S1-S7). New rule: `cap_by_estimate`, applied to the
+`ovb_limit` readings whose features include `learned_rule` or `optimal_rule`.
 
 ## 7. Docs
 
@@ -1165,8 +1203,10 @@ Each item names the PR that edits it (section 8).
   settings and the known-regime contrast (PR 1), the majorant and the DR rows (PR 1 and PR 2),
   and the uniform benchmark with the natural-course contrast's narrower class (PR 1 for the
   bound's reading, PR 3 for the benchmark). The limits and evidence paragraph (`:1254`) names the
-  new rows and states the cap: a limit's label never exceeds the label of the estimate it bounds
-  (PR 2). The E-value limit paragraph says the same. The SE section (`:1360`) and its sources
+  new rows and states the cap for learned-rule and optimal-value limits: their label never
+  exceeds the label of the estimate they bound (PR 2). The shipped rows' paragraphs, the
+  `ovb-limit-coverage` and `evalue-limit-coverage` evidence pages and
+  `docs/examples/msm-projections.ipynb` do not change. The SE section (`:1360`) and its sources
   table (`:1449`) cite CCNSS Lemma 3 and Theorem 4 for the fold scale, and JCI Theorem 6 (proof in
   Appendix A) for the fold term (PR 2). The benchmark paragraph cites CCNSS Assumption 2
   (Sec 3.1, v6 p. 14), Theorem 2, Appendix E.1, Remark 8 and Sec 5.2.3, each at its v6 locator
@@ -1316,12 +1356,19 @@ thread. No callback changes.
    Assumption 2 (p. 14) with Theorem 2 implies it. Refusal 2 now cites both.
 7. **Should the in-sample learned-rule bound also read $\bar\nu$?** Recommendation: no. With one
    rule $\bar\nu = \nu$, and its shipped limits rest on C5a; nothing changes.
-8. **Should the estimate cap also apply outside the omitted-variable and E-value limits?** Other
-   sensitivity readings bound an estimate too, for example the marginal sensitivity bounds and the
-   missingness tilt. Recommendation: apply it here to `ovb_limit` and `evalue_limit` only, the two
-   instruments this plan touches, and open no new row. The same rule should reach every limit
-   that adjusts an estimate's interval, and the coordinator may route that to whichever row owns
-   the registry (X82). It does not block (n2).
+8. **Should the estimate cap reach beyond this row's readings?** Answer (the reviewer's): no, not
+   in (n2), and not for the shipped `ovb_limit` and `evalue_limit` rows either. Recorded for X82,
+   the owner of the evidence registry, as a question in this plan and not as a new roadmap row.
+   The evidence is the review's table (`plan-review-n2-r3.md` finding 1, `cap.py`,
+   `cap_evalue.py`). At their covered configurations, the estimates of O2 (intermediate), O4
+   (MSM), O5 (shift), E3 (stratum ratios) and E4 (survival) read experimental, while their limit
+   rows license. Before any general rule, X82 would have to do two things. It would measure, row
+   by row, whether each shipped limit row's estimate reads supported. It would also decide how a
+   limit study that measured the estimate's interval itself (the E-value rows' sentences say so)
+   counts as evidence for that interval. The other limit paths are `msm_bound_limit`
+   (`marginal.py:1356-1392`) and `missingness_tilt_interval` (`missingness.py:671`). The
+   principle holds, since at zero strength the limits are the CI. Applied blind, it would
+   withdraw direct evidence.
 9. **The natural-course contrast's uniformity class** (2.6). Recommendation: narrow it to
    deterministic rules plus $g^\star$, as 2.6 derives. The alternative, the all-regime reading,
    makes the uniform $c_D$ equal to 1 under any confounding, so the bound would be vacuous. The
