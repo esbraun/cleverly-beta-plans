@@ -1,7 +1,7 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2.1, 2026-11-28, cleverly-tmle base `415fca9` (main). Rev 2 answers `plan-review.md`, rev 2.1
-`plan-review-2.md` (section 10). The earlier X54 row (parts (a) to (i))
+Rev 2.2, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2, 2.1 and 2.2 answer
+`plan-review.md`, `plan-review-2.md` and `plan-review-3.md` (section 10). The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -103,7 +103,9 @@ influence-curve references) covers the theory; this row adds measurements only. 
    stacked fit with user-set bounds keeps 10. If the arm passes, the floor holds for bounds at
    least as wide as `(0.01, 0.99)` (the measured bound and, on the pilot's `1e-9` coverage, the
    wider ones); an estimated stacked fit with a bound narrower than 0.01 keeps 10, because its
-   truncation bias is unmeasured (review 2 m3).
+   truncation bias is unmeasured (review 2 m3). Either way, whenever the stacked floor falls
+   below 10, `point_floor_family` (`_inference_status.py`, now 252-282) takes the resolved bound
+   specification (3.1, 4).
 5. **Status text, support labels.** `MEASURED_CONTRASTS` gains the arm-mean clause where a
    floor ships; the t-tier support rows that read `CLUSTER_INTERVAL_FLOORS` read the new map for
    arm means. The three new studies join `EXEMPT_STUDIES` (`src/cleverly/_support_rows.py`, as
@@ -167,6 +169,12 @@ influence-curve references) covers the theory; this row adds measurements only. 
   the default; `floor_table()` text. This part, the per-name point status and the per-level
   `LTMLE` status, began before plan review 2, on cleverly-tmle `claude/project-thread-9wjk78`
   (commit `X54 (k): arm-mean floor map ...`), with the map empty so nothing changes.
+- `src/cleverly/_inference_status.py` `point_floor_family` and `src/cleverly/_support.py`
+  `point_fit_floor_family` / `floor_family`: required when S-j's floor is below 10. An estimated
+  stacked fit reads `tmle_stacked` only with `g_bounds="auto"` or bounds at least as wide as
+  `(0.01, 0.99)` (or, if the fixed-bounds arm is red, `"auto"` only); otherwise it keeps the
+  default point floor (1.2 item 4). The support key carries the bound class so the dependence
+  tier and the stamped status agree.
 - `src/cleverly/inference/cluster.py:751` `unmeasured_estimand_status` takes the floor to read
   (the caller resolves it from family and estimand) and compares the positive-mass count, in
   total and per stratum, with it.
@@ -229,6 +237,26 @@ influence-curve references) covers the theory; this row adds measurements only. 
   or above the anchor with no committed counterpart reads `support withdrawn: {counts}` rather
   than `redeclaration: {counts}`, tested on a constructed summary with the mutation that leaves
   the redeclaration branch on.
+- `tests/studies/few_cluster_floor.py`, new `arm_mean_floor(verdicts, *, anchor, contrast_floor,
+  ladder)` for S-k and S-k2 (review 3 major 1). `family_floor` (603-617) never raises a floor
+  above its anchor; this function does. It returns the smallest ladder count $F$, at least the
+  contrast floor, from which every count passes; when the highest red is at or above the anchor,
+  $F$ is the smallest ladder count above that red from which every count passes, and a red at
+  the top count (39) returns `FEW_CLUSTER_THRESHOLD` (40, `_inference_status.py:113`). Its route
+  reads `lowered: {F}`, `kept` or `raised: {F}`. A red with a defect diagnosed still goes to
+  diagnosis (5.4, last row). Tests on constructed summaries: a red at 10 only gives 15, reds at
+  10 and 20 give 30, a red at 39 gives 40, reds only below 8 with every count from 8 passing give
+  8 (or the contrast floor if higher); a mutation that restores the anchor cap turns the first
+  case into 10 and fails. The post-run test compares `ARM_MEAN_INTERVAL_FLOORS` with this
+  function's output on the committed rows, an entry being written whenever $F$ differs from the
+  default.
+- The per-law clause split (review 3 m1) lives in `declared_route` and `arm_mean_floor`, not in
+  `count_passes`, which receives one boolean per cell (620-641). From the rows they recompute
+  each control's verdict: clause 1 (the control row's `paired_se_ratio_ci_upper` below 0.80)
+  only on `clause_one_laws`, clause 2 (the positive's shown-only SE-ratio upper end at most
+  1.20) on every law, and the "fewer than two shown draws" condition (`CONTROL_READING`,
+  1200-1203) on every law. The constructed-summary test includes an ATE-law control with fewer
+  than two shown draws, which still turns its count red.
 
 ## 4. Tests (fast tier)
 
@@ -255,6 +283,9 @@ influence-curve references) covers the theory; this row adds measurements only. 
   policy-weighted fit and a curve keep 20. A bootstrap summary of a labelled arm mean names the
   arm-mean floor in `cluster_floor`, with a mutation that reads the default (review F5).
 - `floor_table()` text, `test_inference_status` pins, and the jackknife refusal or option text.
+- If S-j's floor is below 10: an estimated stacked fit at $F \le J < 10$ with
+  `g_bounds=(0.05, 0.95)` reads the stacked floor 10, one at `(0.01, 0.99)` or `"auto"` reads $F$
+  (or `"auto"` only, by 1.2 item 4); a mutation that ignores the bound fails (review 3 m3).
 - Post-run (after registration): `declared_outcome` recomputed from the committed rows of each
   study equals the shipped `CLUSTER_INTERVAL_FLOORS["tmle_stacked"]`, `ARM_MEAN_INTERVAL_FLOORS`
   and the stacked jackknife status; every red is owned (5.5), any other red raises.
@@ -364,8 +395,8 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   on the ATE laws it is reported with its computed power, read `control unpowered by law`. The
   verdict composition is a keyword of `few_cluster_floor.count_passes` and `declared_route`,
   `clause_one_laws` (the laws whose clause 1 gates; default every law, so S-a and S-b are
-  unchanged), with a constructed-summary test and two mutations: one that drops clause 2 on an
-  ATE law, one that gates clause 1 there (review 2 m2).
+  unchanged) on `declared_route` and `arm_mean_floor` (3.2), with a constructed-summary test and
+  two mutations: one that drops clause 2 on an ATE law, one that gates clause 1 there.
 - **Fits and counts** (contrast floor to the default, plus counts above it, review F2):
 
   | family | configurations | J |
@@ -393,18 +424,19 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   for **both** arms, every configuration and law, and never below the family's contrast floor
   (the fit's status is read there first, 1.2 item 3). One number per family: a user reads the two
   arms together, and two floors that differ by one count would be a chance reading of the same
-  interval. With a control on each arm's law (above), one floor no longer locks a family at the
-  default.
+  interval. With a powered control on each arm's law (above), the controls no longer force the
+  floor to the default.
 - **Anchor and above (review F2)**: no committed cell measures an arm mean at the point anchor
   10, or at the `LTMLE` anchor 20 except in-sample `LTMLE` on `unequal_informative`
   (`clustered_few_cluster_tmle.py`'s primary). `declared_route` runs with `redeclaration=False`
   and `counterparts={}`, so the chance reading is never available to an arm-mean cell, that J20
   cell included (review 2 m1).
   A red at or above the default with no defect found is never read as chance: $F_m$ is set above
-  the default to the smallest count above the red from which every count passes, and
+  the default to the smallest count above the red from which every count passes
+  (`arm_mean_floor`, 3.2), and
   `ARM_MEAN_INTERVAL_FLOORS` ships it, so those arm means take `few_cluster_estimand_plugin` up to
-  it (1.2 item 3). A red at the top count leaves no certified count below 40: the arm mean is
-  labelled below 40 and the docs say so.
+  it (1.2 item 3). A red at the top count leaves no certified count below 40: the entry is
+  `FEW_CLUSTER_THRESHOLD`, the arm mean is labelled below 40, and the docs say so.
 - **The known hard cell (review F3)**: S-a's in-sample `LTMLE` primary read `ey_regimen[never]`
   at 10 clusters coverage 0.914 [0.889, 0.935]. At that coverage G1 passes with probability 0.117
   at R = 1,000, 0.666 at 4,000 and 0.870 at 6,000 (`few_cluster_floor.g1_pass_probability`), so
@@ -424,7 +456,8 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   laws at R up to 6,000 is about 55; the other point families about 12 (stacked includes d5,
   fold-evaluated on the equal laws only); in-sample `LTMLE` 18 counts by 4 laws about 4. Pilot
   about 4. **Declared 80 CPU-h**, run as three shards (DR-TMLE J of 20 and above; DR-TMLE below
-  20; everything else) on three runners.
+  20; everything else) on three runners. The smoke and the pilot re-measure it per family, and a
+  projection above 100 CPU-h (1.25 times) returns to this thread (review 3 N2).
 
 ### 5.3 S-k2: `few-cluster-arm-means-cross-fitted-ltmle`
 
@@ -451,7 +484,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 | S-j | (C) not admissible | refused, 1.3's text | the same paragraph, as refused |
 | S-k, S-k2 | $F_m$ below the default for family $f$ | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` | floor tables gain the arm-mean column; longitudinal-tmle.md "Clusters"; the evidence pages; roadmap (k) row deleted |
 | S-k, S-k2 | $F_m$ equals the default | no entry | the pages record the failing counts and causes; F28's table gains the row |
-| S-k, S-k2 | a red at or above the default, no defect found | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` above the default (5.2), or labelled below 40 when 39 is red | the pages and F28 state the measured failure at the default |
+| S-k, S-k2 | a red at or above the default, no defect found | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` above the default (5.2), or `= FEW_CLUSTER_THRESHOLD` (40) when 39 is red | the pages and F28 state the measured failure at the default |
 | S-k | an ATE transfer-check row red at or above its shipped floor | defect suspect for that shipped floor; diagnose first; with no defect found the family's `CLUSTER_INTERVAL_FLOORS` entry returns to the default (no mechanism-keyed floor exists for those families, review 2 m3) | the family's evidence page and F28 |
 | any | a defect found | fix it, redeclare the affected cells, rerun them only | per the fix |
 
@@ -463,7 +496,10 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 - S-k, S-k2: a new owner `X54-estimand-floor` with the same four readings, scoped to the cells
   of the two studies below each family's arm-mean floor (`RED_OWNER` in their modules, asserted
   in `owner_ids()`), plus the reading `control unpowered by law` for clause 1 of a control row on an ATE law
-  (5.2), declared with its computed power. A red at or above the floor is not held (5.2, 5.4).
+  (5.2), declared with its computed power. That reading holds a red control whose only failing
+  condition is clause 1 on an ATE law at every count, above the floor included (review 3 m2);
+  the owners loop assigns it there, and a test pins that. Any other red at or above the floor is
+  not held (5.2, 5.4).
 - The committed S-a red that `X54-stacked-d5-redeclaration` holds stays in S-a's artifacts as a
   standing record. This plan declares now, before S-j runs, that on S-j's registration that
   owner row is replaced by a reading of `X54-cluster-floor`, `superseded (study defect)`, for
@@ -604,3 +640,15 @@ merges.
 | m3: "every bound"; mechanism-keyed transfer consequence | scoped to bounds at least as wide as `(0.01, 0.99)`; the transfer consequence returns the family's entry to the default (1.2 item 4, 5.4) |
 | m4, N1 | corrected (1.1, 5.5) |
 | N2 | the plan names `ARM_MEAN_INTERVAL_FLOORS` and the reader's signature as the code does, and records the early start (1.2 item 3, 3.1) |
+
+### Rev 2.2: `plan-review-3.md` (0 blockers, 1 major)
+
+| finding | fix |
+| --- | --- |
+| major 1: no named code raises $F_m$ above the default | `arm_mean_floor` with its tests and anchor-cap mutation; the post-run test compares the map with it (3.2, 5.2) |
+| m1: `clause_one_laws` on `count_passes` | the clause split lives in `declared_route` and `arm_mean_floor`, keeping the two-shown-draws condition, tested (3.2, 5.2) |
+| m2: clause-1 reds on the ATE laws unheld above the floor | `control unpowered by law` holds them at every count, tested (5.5) |
+| m3: `point_floor_family` change needed whenever $F < 10$ | listed in 3.1 with a fit test and mutation (1.2 item 4, 3.1, 4) |
+| N1 | `FEW_CLUSTER_THRESHOLD` named as the map value (5.2, 5.4) |
+| N2 | S-k re-projection rule at 1.25 times (5.2) |
+| N3 | reworded (5.2) |
