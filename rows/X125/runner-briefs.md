@@ -26,7 +26,7 @@ change a result and never interprets a red cell.
 - **Push fallback.** When `git push` fails server-side ("commit_refs"), push the same files with the
   GitHub `push_files` tool.
 - Commit trailers: the session attribution lines the environment gives.
-- Report to the X125 row thread ("Deliver next docs review rows", cmsg_01SGEzGjUnRawkmyRzYxJfL9BypTGLK9K11fiE8aVcfRVF) with `message_thread`, not to the coordinator's chat.
+- Report to the X125 row thread ("Redesign X125 variable importance study", cmsg_013CscbJrJhves7imeu355zq6ZDadkTgpnTz84nMfKxjad) with `message_thread`, not to the coordinator's chat.
 
 ## Brief 1: the declared pilot
 
@@ -72,13 +72,53 @@ CPU ceiling: 8 vCPU-hours. If the log's progress line projects past it, stop and
    count if any, and the last 40 log lines. Then stop. The row thread writes the declaration commit
    and hands back brief 2.
 
+## Brief 1b: the pilot extension (design rev 3, §9a)
+
+Runs on branch `claude/x125-max-t` at commit `6cfe8d16cce703f125ef59d33da3f83286391cef` (the
+rev-3 sizing after its design review). Brief 1 is done (pilot committed at `69e2ad302`).
+
+Purpose: read the four calibration arms (`nulls_beside_signals`, rows X1 and X5, both
+configurations) on 4,000 fresh draws each: replicates 800 to 4,799 on the stream
+`variable-importance/pilot-extension`. The draws enter no verdict.
+
+Budget: about 2.7 cloud vCPU-hours, about 45 minutes of wall time on 4 vCPUs. CPU ceiling:
+6 vCPU-hours. If the log's progress line projects past it, stop and report.
+
+1. Extension:
+
+   ```
+   OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
+     .venv/bin/python -m tests.studies.variable_importance_properties --pilot-extension --raw ~/x125-runs/vi-extension --jobs $J \
+     > ~/x125-runs/vi-extension.log 2>&1; echo "exit $?" >> ~/x125-runs/vi-extension.log
+   ```
+
+   - **Checkpoints and resume** as in brief 1, with `--raw ~/x125-runs/vi-extension`. Never
+     reuse brief 1's `~/x125-runs/vi-pilot` directory.
+   - On success it writes `tests/studies/variable_importance_pilot_extension.csv` and prints the
+     declared R and family pass. A `RuntimeError` ("no R up to 8000 sizes the family") after the
+     CSV exists is an expected outcome, not a run failure: the log then ends with a nonzero
+     exit. Commit the CSV and report the error line. Any traceback before the CSV exists is a
+     failure: stop and report the log.
+   - Report the `failure records:` count whatever it is. Do not rerun to change it.
+
+2. Commit **only** `tests/studies/variable_importance_pilot_extension.csv` (message
+   "variable-importance pilot extension (X125)"). Push to `claude/x125-max-t`. Do not open a PR.
+
+3. Report: the commit SHA, the printed R and pass probability (or the error line), the wall
+   time, the reused-checkpoint count if any, and the last 40 log lines. Then stop.
+
 ## Brief 2: the declared run
 
 Starts only after the row thread names the declaration commit (`<COMMIT>`), which holds the R
-computed from the committed pilot and passed design re-review.
+computed from the committed pilot and its extension and passed design re-review.
 
-Budget: about 16.5 cloud vCPU-hours at R = 3,200 (≈ 21 with overhead), about 5 to 6 hours of wall
-time on 4 vCPUs. CPU ceiling: 35 vCPU-hours. If the projected total passes it, stop and report.
+Budget (rev 3): about 31 cloud vCPU-hours at the forecast R = 6,800 with R_primary = 1,600 (≈ 39
+with overhead), about 10 hours of wall time on 4 vCPUs. CPU ceiling: 50 vCPU-hours. If the
+projected total passes it, stop and report. The row thread restates the budget at the declared
+R in its handoff.
+
+Before the run, at `<COMMIT>`: run the smoke of brief 1, step 1 (it projects file sizes at the
+declared R). If any file is projected over 90 MB, stop and report.
 
 ```
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
@@ -96,9 +136,12 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREAD
   check `git status -s` is empty, and rerun the same command with a new empty output
   (`--output ~/x125-runs/vi-run-2`, then `-3`, ...). Confirm in `run.log` that the cached phases and
   checkpoints were reused.
-- On success, commit from `tests/canonical/variable_importance/`: `replicates.parquet`,
+- On success, list the untracked files under `tests/canonical/variable_importance/`
+  (`git status -s --untracked-files=all tests/canonical/variable_importance/`): commit exactly
+  that list. Expected today: `replicates.parquet`,
   `summary.csv`, `performance-tests.csv`, `equivalence.csv`, `property-replicates.parquet`,
-  `properties.csv`, `manifest.json`, `run.log`, plus any of `failures.csv`,
+  `properties.csv`, `variable-importance-replicates-in-sample.csv`,
+  `variable-importance-replicates-cross-fitted.csv`, `manifest.json`, `run.log`, plus any of `failures.csv`,
   `failure-accounting.csv`, `property-failures.csv`, `property-failure-accounting.csv` and
   `property-failure-witnesses.parquet` that the run wrote. Commit every file the run wrote and no
   other. Message: "variable-importance declared run (X125)". Before committing, check each file is under 90 MB. Push to `claude/x125-max-t`. Do not open a PR.
