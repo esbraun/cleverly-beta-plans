@@ -1,0 +1,48 @@
+name: tracker-drift
+
+# Runs tools/tracker_drift.py, which compares TRACKER.md and the row files with git and GitHub in
+# both repos: plans work left on a branch without a PR, cleverly-tmle branches and PRs no plans
+# file names, merged PRs a row does not record, moved branch pins and undated queue statuses.
+# Scheduled and manual runs keep one open "TRACKER drift" issue in this repo up to date and close
+# it on the first clean run. Pull request runs only print the report. There is no push trigger: a
+# run makes a few hundred API calls, and GITHUB_TOKEN allows 1,000 an hour for this repo. The rules are in
+# guide/process.md, "Keeping TRACKER current".
+
+on:
+  schedule:
+    - cron: "40 */3 * * *"
+  pull_request:
+    paths:
+      - tools/tracker_drift.py
+      - tools/branches.py
+      - tools/plans_check.py
+      - .github/workflows/tracker-drift.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+
+concurrency:
+  group: tracker-drift-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch every plans branch, so branches are judged by content
+        run: git fetch --no-tags --quiet origin '+refs/heads/*:refs/remotes/origin/*'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare TRACKER with git and GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event_name != 'pull_request' && '--issue' || '' }}
+        run: python tools/tracker_drift.py --local-git --summary "$GITHUB_STEP_SUMMARY" $ISSUE

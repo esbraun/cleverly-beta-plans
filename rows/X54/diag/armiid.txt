@@ -1,0 +1,8 @@
+equal10 6 known 149 ey0 meanIID/meanCL 0.897 ey1 meanIID/meanCL 0.477 ate meanIID/meanCL 0.761
+equal10 6 est 149 ey0 meanIID/meanCL 0.903 ey1 meanIID/meanCL 0.484 ate meanIID/meanCL 0.769
+equal10 10 known 150 ey0 meanIID/meanCL 0.939 ey1 meanIID/meanCL 0.480 ate meanIID/meanCL 0.733
+equal10 10 est 150 ey0 meanIID/meanCL 0.947 ey1 meanIID/meanCL 0.486 ate meanIID/meanCL 0.744
+unequal_informative 6 known 150 ey0 meanIID/meanCL 0.796 ey1 meanIID/meanCL 0.651 ate meanIID/meanCL 0.620
+unequal_informative 6 est 150 ey0 meanIID/meanCL 0.802 ey1 meanIID/meanCL 0.655 ate meanIID/meanCL 0.631
+unequal_informative 10 known 150 ey0 meanIID/meanCL 0.799 ey1 meanIID/meanCL 0.625 ate meanIID/meanCL 0.605
+unequal_informative 10 est 150 ey0 meanIID/meanCL 0.796 ey1 meanIID/meanCL 0.632 ate meanIID/meanCL 0.609

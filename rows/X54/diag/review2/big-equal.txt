@@ -1,0 +1,8 @@
+equal10_arms truth {'ey0': 0.4639, 'ey1': 0.5361, 'ate': 0.0722}
+equal10_arms J10 1000 ey0 ratio 0.534 tcov 0.930 SE/SD 0.95 df 8 | ey1 ratio 0.534 tcov 0.925 SE/SD 0.93 df 8 | ate ratio 0.402 tcov 0.946 SE/SD 0.95 df 8 14s
+equal10_arms J20 1000 ey0 ratio 0.536 tcov 0.948 SE/SD 1.02 df 18 | ey1 ratio 0.535 tcov 0.938 SE/SD 0.98 df 18 | ate ratio 0.406 tcov 0.948 SE/SD 1.00 df 18 12s
+equal10_arms J30 1000 ey0 ratio 0.534 tcov 0.935 SE/SD 0.98 df 28 | ey1 ratio 0.533 tcov 0.933 SE/SD 0.96 df 28 | ate ratio 0.406 tcov 0.936 SE/SD 0.97 df 28 13s
+equal10 truth {'ey0': 0.4141, 'ey1': 0.5181, 'ate': 0.104}
+equal10 J10 1000 ey0 ratio 0.910 tcov 0.921 SE/SD 0.91 df 8 | ey1 ratio 0.476 tcov 0.925 SE/SD 0.94 df 8 | ate ratio 0.726 tcov 0.926 SE/SD 0.92 df 8 14s
+equal10 J20 1000 ey0 ratio 0.898 tcov 0.938 SE/SD 0.98 df 18 | ey1 ratio 0.481 tcov 0.935 SE/SD 1.00 df 18 | ate ratio 0.718 tcov 0.951 SE/SD 0.99 df 18 13s
+equal10 J30 1000 ey0 ratio 0.890 tcov 0.936 SE/SD 0.95 df 28 | ey1 ratio 0.482 tcov 0.933 SE/SD 0.98 df 28 | ate ratio 0.710 tcov 0.947 SE/SD 0.96 df 28 12s

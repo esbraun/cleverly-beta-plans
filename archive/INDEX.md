@@ -10,6 +10,8 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-28 | X122 | New tutorials for shipped methods that no example fits | #855, #856, #857, #861, #862, #879 | ff150d1 |
+| 2026-11-28 | X121 | Policy, rule and effect-curve example notebooks, one notebook per part | #840, #841, #842, #843, #844, #845, #851, #853, #878 | f380210 |
 | 2026-11-26 | X119 | Over-time example notebooks, one notebook per part | #816, #818, #819, #820, #821, #822, #848, #869 | ff663bb |
 | 2026-11-26 | X120 | Survival example notebooks, one notebook per part | cleverly-tmle #846, #849, #839, #838 | 87cad6b |
 | 2026-11-26 | X118 | Point-treatment example notebooks, one notebook per part | #826, #827, #828, #829, #830, #831, #832, #834, #835, #847, #852 | 1ec1134 |
@@ -21,6 +23,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-26 | X127 | Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | #802 | a644590 |
 | 2026-11-26 | X111 | User guide: designs and estimands | #782, #783, #784, #790, #791 | 9489729 |
 | 2026-11-26 | X110 | User guide: intervals, assessment, sensitivity and refutation | #780, #787 | c815782 |
+| 2026-11-25 | X54 | Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | #658, #670, #675, #680, #690, #729, #749 | a591619 |
 | 2026-11-25 | X108 | Example notebooks: shared upkeep, word budget and freshness guards | #759, #760, #768, #778, #781, #785, #786 | fa0def4 |
 | 2026-11-25 | X109 | User guide: capability map and configuration reference | #770, #774 | 188eafb |
 | 2026-11-25 | X123 | Public API gaps the documentation needs | #761, #762, #763, #765, #769, #775, #776, #777, #779 | 2034fe3 |
@@ -50,6 +53,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-13 | Fix-2 | the other five `band-finite-sample` cells | #617, #629, #630, #634 | 8b252ef |
 | 2026-11-13 | Fix-8 | X76 parts (a) to (g), studies of shipped options | #631, #635 | b851b77 |
 | 2026-11-13 | Fix-4 | X54 parts (d), (f), (g), owner `F28` | #632 | 979f23b |
+| 2026-11-12 | band-finite-sample | six-regimen band wave 2 (PR 1 #617 and the default band flip PR 2 #629 merged; Fix-2 archived) | #617, #629 | a591619 |
 | 2026-11-12 | X97 | paired risk comparison of two external CATE scores, `assess_score(compare=)` (from the causaltune review) | #627 | 0cf9781 |
 | 2026-11-11 | Fix-1 | Codex leftovers: CDR-008 support record on transformed repeated contrasts; Q2 wording | #611 | 329f5d8 |
 | 2026-11-11 | X4-finite-sample | SDR `both_correct__n_2000` cell of `longitudinal-sdr` (fix with the SDR correction; n = 2,000 row stays red under `X39-below-tail-size`) | #617 | 329f5d8 |

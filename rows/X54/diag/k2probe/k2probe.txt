@@ -1,0 +1,5 @@
+equal40 J4 150 ey_regimen[always] ratio 0.745 SE/SD 0.98 shown 150 | ey_regimen[never] ratio 0.716 SE/SD 0.91 shown 149 | ate_regimen[always vs never] ratio 0.717 SE/SD 0.96 shown 149
+equal40 J10 150 ey_regimen[always] ratio 0.709 SE/SD 0.94 shown 150 | ey_regimen[never] ratio 0.652 SE/SD 0.97 shown 150 | ate_regimen[always vs never] ratio 0.655 SE/SD 0.95 shown 150
+unequal40 J4 150 ey_regimen[always] ratio 0.808 SE/SD 0.80 shown 150 | ey_regimen[never] ratio 0.779 SE/SD 0.81 shown 150 | ate_regimen[always vs never] ratio 0.772 SE/SD 0.83 shown 150
+unequal40 J10 150 ey_regimen[always] ratio 0.715 SE/SD 1.03 shown 150 | ey_regimen[never] ratio 0.641 SE/SD 0.99 shown 150 | ate_regimen[always vs never] ratio 0.666 SE/SD 1.09 shown 150
+seconds 15.7

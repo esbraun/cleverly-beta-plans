@@ -7,3 +7,13 @@ stage2 wall: 5538 s
 CPU per arm: sum of per-replicate seconds (single-threaded lanes, wall ~ CPU); see summary below
 lane restarts: none
 CPU: stage1b ~50 s, stage2 ~21915 s (6.09 CPU-h)
+
+== Stage 3 (arm stage3, n = 8000, 400 replicates) ==
+cleverly-tmle commit: 71bad5e53f2b1f2ff9fb6944dfa31f76a620b135 (main; includes 7c2f231a)
+Python 3.13.14
+numpy 2.5.5 scipy 1.18.1 scikit-learn 1.9.1 pandas 3.1.1
+nproc --all: 4
+check stage3: se2_over_curve_var_n = 1.0 (146.9 s per fit)
+started 2026-11-26T23:09Z, finished before 2026-11-27T03:14Z; wall ~14,700 s (~4.1 h)
+lane restarts: none (the relaunch script found all four lanes alive at each poll)
+CPU: stage3 ~58,180 s (16.16 CPU-h, sum of per-replicate seconds)

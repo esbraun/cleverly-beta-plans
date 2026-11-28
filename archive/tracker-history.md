@@ -460,6 +460,48 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X122 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 92 | X122 New tutorials for shipped methods that no example fits | parts (b) #861, (c) #857, (d) #855, (e) #862, (f) #856 merged | cloud thread for part (a) | part (a), exact event times and competing risks; the bootstrap reads experimental now and its label follows the X6 bootstrap registration |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D18 | X122 New tutorials for shipped methods that no example fits | docs | parts (b) to (f) merged; part (a), the exact-time tutorial, is left |
+
+- 2026-11-26 17:1x: X122 claimed by cloud thread "Deliver next docs review rows" after X120 closed (#855).
+- 2026-11-26 18:5x: X122 part (f) (two-decision learned-rule tutorial) opened as cleverly-tmle #856; plan, reviews and reader review in `rows/X122/`.
+
+### X121 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 91 | X121 Policy, rule and effect-curve example notebooks, one notebook per part | parts (a) #844, (b) #841, (c) #842, (d) #845, (e) #840 and #851, (f) #843 merged; (a2) the point shift with a learned density reads experimental and its study is declared (#853). Open: (b2) `point-shift-learned-density`: the declared run finished 2026-11-27 on cleverly-tmle `claude/learned-density-run-results` (dec727a7; strip the committed `__pycache__` files before registering) | cloud thread for the (b2) registration | read and register the (b2) study, then close-row |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D17 | X121 Policy, rule and effect-curve example notebooks | docs | parts (a) to (f) merged; only the (b2) `point-shift-learned-density` registration is left, then close-row |
+
+### band-finite-sample (closed 2026-11-12)
+
+| work | thread | state |
+| --- | --- | --- |
+| band-finite-sample: six-regimen band wave 2 (PR 1 #617 and the default band flip PR 2 #629 merged; Fix-2 archived) | "Fix six-regimen simultaneous band coverage" | done: wave 2 read flip and was installed with #629 |
+
+### X54 (closed 2026-11-25)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | DONE: A (#658), B (#670, #675), C (#680, #690), D (#729, parts a, b, c), E (#749, part h). Residual (h) scope is a roadmap row. Progress copied 2026-11-28 from plans branch `claude/project-thread-49byk0` | none | `close-row X54` (next housekeeping PR) |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
+
+- 2026-11-14 04:3x: X54 claimed by cloud thread "Add few-cluster intervals for TMLE" (49byk0), Eric's OK 04:14Z via the coordinator; remaining parts (a), (b), (c), (e), (h), (i); reading of Fang et al. (arXiv:2510.08438) requested.
+- 2026-11-14 05:2x: X54 plan rev 3 final after three review rounds (study design included); implementation of PR A starts.
+
 ### X119 (closed 2026-11-26)
 
 | order | row | status | owner | next step |

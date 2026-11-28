@@ -4,17 +4,23 @@ Private planning repo for [esbraun/cleverly-tmle](https://github.com/esbraun/cle
 holds the tracker of open work, the working rules, open rows' plans and reviews, and an archive of
 finished rows. Plans never enter a cleverly-tmle commit.
 
-Authority, highest first: Eric's words in the thread; Eric's project instructions (project
-settings); the files under `guide/`; everything else. Git and GitHub are the final word on state.
+Authority, highest first: Eric's words in the thread; Eric's project settings (the project
+instructions and the project topic); the files under `guide/`; everything else. Git and GitHub are the final word on state.
 
 ## First steps of a session
 
 1. `git -C <plans clone> pull --rebase`. The container snapshot can be a week old.
-2. Read `TRACKER.md`: priority, what is in flight, the open rows, the queue and the next free IDs.
-3. Open the guide file your task needs (table below), and your row's files.
-4. In cleverly-tmle, read `CLAUDE.md`, then build the venv
-   ([guide/environment.md](guide/environment.md#cloud-sessions)).
+2. Read the parts of `TRACKER.md` your task needs: a row thread reads its row's line, its Study
+   queue items and the IDs line; the coordinator reads everything but the log.
+3. Open the guide file your task needs (table below), and your row's files, by section when they
+   are long ([guide/process.md](guide/process.md#reading-context)).
+4. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
+   Claude Code loads its `CLAUDE.md` into a cloud session on its own. Read the file only when it is
+   not already in your context, as in a local session started in the plans clone.
 5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
+
+Runner threads and subagents skip these steps and read only their brief, so they carry no context
+their step does not use.
 
 ## Where to look
 
@@ -43,7 +49,8 @@ handoffs/            TEMPLATE.md and handoffs of open threads
 archive/             INDEX.md (finished rows, newest first) and tracker-history.md
 external-review/     whole-library reviews from outside the project and their triage
 tools/               plans_check.py (layout checker), plans.py (new-row, close-row),
-                     branches.py and branch-keep.txt (weekly stale-branch cleanup)
+                     branches.py and branch-keep.txt (weekly stale-branch cleanup),
+                     tracker_drift.py (TRACKER against git and GitHub, every three hours)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script
 ```
@@ -64,3 +71,5 @@ the session hooks, and in a weekly hygiene check.
   goes in the log.
 - A rule has one home. To change one, edit it there and delete the old line in the same PR.
 - Every change lands through a plans PR, merged by its author once `plans-check` is green.
+- The `tracker-drift` workflow lists where TRACKER fell behind git in an open "TRACKER drift"
+  issue; the rules it checks are in [guide/process.md](guide/process.md#keeping-tracker-current).

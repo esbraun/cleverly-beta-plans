@@ -3,7 +3,8 @@
 How a registered study is designed, reviewed, run and read. The cleverly-tmle pages
 `docs/development/method-benchmarking.md` and `docs/development/testing-strategy.md` hold the
 harness rules; this file holds the project's working rules on top of them. Eric's project
-instructions ("Studies", "Local runs") say who runs what on which model and win over this file.
+instructions ("Studies", "Local runs") say who runs what on which model and win over this file;
+where a run goes is decided here ([Where a study runs](#where-a-study-runs)).
 
 ## The path of a study
 
@@ -12,13 +13,14 @@ instructions ("Studies", "Local runs") say who runs what on which model and win 
    reading (below).
 2. **Design review.** A review on the review model of the project instructions checks the design before any run or rerun: the law,
    whether each control can show its failure, the ladder and cell sizes, replication counts and
-   pass probability, and whether every check has something to measure. Fix findings first.
+   pass probability, and whether every check has something to measure. Fix findings first, and
+   repeat the review until it is clean ([process](process.md#repeating-a-review)).
    `step-prompts.md` section 7 is the review template.
 3. **Smoke.** Smoke the shared driver on cheap cells before briefing a runner, with at least two
    replicates per group.
-4. **Brief.** The row thread writes a mechanical runner brief (below) and asks the coordinator to
-   start a runner thread, or files a local queue item in `TRACKER.md` when the local machine is
-   faster.
+4. **Place and brief.** The row thread decides where the run goes
+   ([below](#where-a-study-runs)), writes a mechanical runner brief, and asks the coordinator to
+   start the cloud runner threads or files a local queue item in `TRACKER.md`.
 5. **Run.** A runner thread runs exactly the brief. It may commit the files the
    declared run writes, push them to the named branch and open a results PR, without a further OK.
    It never changes code, thresholds, seeds, tests or artifacts, and never reruns to change a
@@ -40,13 +42,49 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
   jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
   polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
-  restart;
+  restart. Each check prints one short status line (process alive, done out of total, last log
+  line), not a log tail ([reading context](process.md#reading-context));
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
   cached phase;
 - the push fallback: when `git push` fails server-side ("commit_refs"), push the files with the
   GitHub `push_files` tool.
+
+## Where a study runs
+
+The row thread places each run when it writes the brief, and puts the two estimates below and the
+choice at the top of the brief, so the coordinator and the runners need not redo them. The aim is
+the earliest correct, registered result, so the estimate is wall-clock to a pushed result, not
+core count.
+
+- **R phases run locally**, always: R package downloads are blocked in the cloud. They never block
+  a merge, so they queue behind every Python item that gates one.
+- **Measure throughput, not cores.** Convert the smoke into replicates (or cells) per hour on each
+  machine. Core counts mislead: item 62 ran at about 5 replicates an hour while Windows held it on
+  the E-cores and about 25 to 30 an hour once unthrottled, and its pilot's CPU-hours were a
+  quarter of the laptop's measured cost. Use the latest local rate the local Study queue thread
+  recorded for a comparable study, and a cloud smoke for the cloud rate; when one is missing,
+  smoke a few replicates there first.
+- **Cloud estimate:** the work divided by the cloud rate times the number of runners, plus about
+  an hour per runner to set up, register and push. A driver with `--shard` (for example
+  `continuous-time-longitudinal`) splits across runners; use up to four by default, and more when
+  the coordinator agrees. A runner whose own share would take over 24 hours is too exposed to
+  restarts and session limits: shard it further, or go local.
+- **Local estimate:** the wait for the items ahead in the Study queue (their ETAs; one heavy job
+  runs at a time), plus the wait for a launch, plus the work divided by the local rate. The launch
+  wait is zero when the local Study queue thread can start the job itself. When a step needs
+  Eric's hands (auto mode refuses PowerShell steps, or the machine is asleep), count the time to
+  his next morning, about 8 AM Pacific, and say in the brief which step needs him.
+- **Choose the smaller estimate.** When they are within 20% of each other, go local if the job can
+  start within an hour without Eric and no Python item that gates a merge is waiting; otherwise go
+  cloud. Local runs save shared cloud capacity; cloud runs need no hands and do not hold the one
+  local slot.
+- **Check at the first checkpoint.** The runner or the queue thread compares its measured rate
+  with the brief's. When the run is on track to finish more than 50% later than estimated
+  (throttling, a sleeping laptop, repeated restarts), it tells the row thread, which re-estimates.
+  Only shards that have not started move; a started shard finishes where it started, so one
+  shard's results never mix two machines.
 
 ## The local Study queue
 
