@@ -1,7 +1,7 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2.3, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2, 2.1, 2.2 and 2.3 answer
-`plan-review.md`, `plan-review-2.md`, `plan-review-3.md` and `plan-review-4.md` (section 10). The earlier X54 row (parts (a) to (i))
+Rev 2.4, 2026-11-28, cleverly-tmle base `415fca9` (main). Revs 2 to 2.4 answer
+`plan-review.md` to `plan-review-5.md` (section 10). Review 5 found no blocker or major. The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -238,9 +238,13 @@ influence-curve references) covers the theory; this row adds measurements only. 
   than `redeclaration: {counts}`, tested on a constructed summary with the mutation that leaves
   the redeclaration branch on.
 - `tests/studies/few_cluster_floor.py`, new `arm_mean_floor(cells, *, family, anchor,
-  contrast_floor, ladder, owner, clause_one_laws) -> Route` for S-k and S-k2 (review 3 major 1,
+  contrast_floor, ladder, owner, prefix, clause_one_laws) -> Route` for S-k and S-k2 (review 3 major 1,
   review 4 major 1). It takes the summary rows (the `cells` mapping `declared_route` takes), not
-  folded booleans, so it recomputes each control's clause split itself. `family_floor` (603-617) never raises a floor
+  folded booleans, so it recomputes each control's clause split itself. Its `cells` key is
+  `(configuration, law, estimand, count)`, one positive/control pair per gated arm mean (`ey0`,
+  `ey1`, or the two `LTMLE` static levels); a count passes only when every arm mean's pair
+  passes (review 5 m2). `prefix` is the family prefix of the owner names, the slug under which
+  S-k and S-k2 publish their red rows, not S-a's `FAMILY` (review 5 m3). `family_floor` (603-617) never raises a floor
   above its anchor; this function does. It returns the smallest ladder count $F$, at least the
   contrast floor, from which every count passes; when the highest red is at or above the anchor,
   $F$ is the smallest ladder count above that red from which every count passes, and a red at
@@ -251,14 +255,19 @@ influence-curve references) covers the theory; this row adds measurements only. 
   (`red_reading` for a positive, `CONTROL_READING` for a control); it holds a control red whose
   only failing condition is clause 1 on a law outside `clause_one_laws` at every count, reading
   `control unpowered by law`; and it leaves every other red at or above $F$ as `None`, which
-  `red_owners` raises on. S-k and S-k2 do not call `declared_route`. The function is run on
+  `red_owners` raises on (no S-k red reaches that branch as the floor rule stands; it guards a
+  later rule change). S-k and S-k2 do not call `declared_route`. The function is run on
   registered rows only after the diagnosis of every red at or above the default is recorded
   (5.4, last row); a recorded defect blocks registration of the affected cells rather than
-  feeding the function (review 4 m2). Tests on constructed summaries: a red at 10 only gives 15, reds at
+  feeding the function (review 4 m2). The recorded diagnoses are the `diagnosis` column of the
+  study's committed `reds.csv` (`no defect` or a defect description), which registration reads
+  before calling the function (review 5 N1). Tests on constructed summaries: a red at 10 only gives 15, reds at
   10 and 20 give 30, a red at 39 gives 40, reds only below 8 with every count from 8 passing give
   8 (or the contrast floor if higher); a mutation that restores the anchor cap turns the first
   case into 10 and fails. Owners: with reds at 10 and 20 and $F = 30$, both rows are owned by
-  `X54-estimand-floor` and a red placed at 30 is `None`; a mutation that holds reds only below
+  `X54-estimand-floor`; a control at 30 failing only clause 1 on an ATE law is held as `control
+  unpowered by law`, with a mutation that sends it to `None` and fails; a case where only `ey0`
+  is red at 10 gives 15; a mutation that holds reds only below
   the anchor leaves the 20 row unowned and fails. The post-run test compares `ARM_MEAN_INTERVAL_FLOORS` with this
   function's output on the committed rows, an entry being written whenever $F$ differs from the
   default.
@@ -528,7 +537,9 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   only when S-k's property cell for in-sample `LTMLE` `ey_regimen[never]` at J10 on
   `unequal_informative` (fresh draws, R at least 4,000) passes and agrees with S-a's primary by
   the two-sample 99% interval of the coverage difference holding 0; otherwise it is a defect
-  suspect and $F_m$ is not lowered to or below 10.
+  suspect and $F_m$ is not lowered to or below 10. This condition is an input to
+  `arm_mean_floor` for in-sample `LTMLE` (`contrast_floor` is passed as 15 when it fails), so the
+  post-run comparison with the function alone stays the one rule (review 5, outside scope).
 
 ### 5.6 Where the runs go
 
@@ -674,3 +685,13 @@ merges.
 | m1: `verdicts` argument and 5.2's `count_passes` sentence | `arm_mean_floor` takes `cells`; the `count_passes` mention is deleted (3.2, 5.2) |
 | m2: "defect diagnosed" branch has no input | the function runs only after every red at or above the default has a recorded diagnosis; a recorded defect blocks registration of those cells (3.2) |
 | N1 | this row names the owners loop and the replaced 5.2 sentence |
+
+### Rev 2.4: `plan-review-5.md` (0 blockers, 0 majors)
+
+| finding | fix |
+| --- | --- |
+| m1: the "red at 30 is `None`" test cannot be built | replaced by the clause-1-only ATE control at 30 with a mutation to `None` (3.2) |
+| m2: `cells` key lacks the estimand | key is `(configuration, law, estimand, count)`, with an `ey0`-only case (3.2) |
+| m3: owner prefix hard-coded | `prefix=` argument (3.2) |
+| N1: diagnoses have no structure | the `diagnosis` column of `reds.csv` (3.2) |
+| outside scope: 5.5's in-sample `LTMLE` condition vs the post-run test | the condition feeds `arm_mean_floor` as its contrast floor, so the function stays the one rule (5.5) |
