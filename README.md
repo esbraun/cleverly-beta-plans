@@ -10,10 +10,13 @@ instructions and the project topic); the files under `guide/`; everything else. 
 ## First steps of a session
 
 1. `git -C <plans clone> pull --rebase`. The container snapshot can be a week old.
-2. Read `TRACKER.md`: priority, what is in flight, the open rows, the queue and the next free IDs.
-3. Open the guide file your task needs (table below), and your row's files.
-4. In cleverly-tmle, read `CLAUDE.md`, then build the venv
-   ([guide/environment.md](guide/environment.md#cloud-sessions)).
+2. Read the parts of `TRACKER.md` your task needs: a row thread reads its row's line, its Study
+   queue items and the IDs line; the coordinator reads everything but the log.
+3. Open the guide file your task needs (table below), and your row's files, by section when they
+   are long ([guide/process.md](guide/process.md#reading-context)).
+4. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
+   Claude Code loads its `CLAUDE.md` into a cloud session on its own. Read the file only when it is
+   not already in your context, as in a local session started in the plans clone.
 5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
 
 Runner threads and subagents skip these steps and read only their brief, so they carry no context

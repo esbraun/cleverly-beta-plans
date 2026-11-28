@@ -42,7 +42,8 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
   jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
   polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
-  restart;
+  restart. Each check prints one short status line (process alive, done out of total, last log
+  line), not a log tail ([reading context](process.md#reading-context));
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
