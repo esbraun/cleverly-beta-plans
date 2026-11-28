@@ -24,6 +24,9 @@ implementation, reviews, study runs, exploration, rote work, and the Fable excep
 
 - Give paths, commits and file:line anchors, not descriptions of where to look.
 - `{ACCEPTED}` lists decisions and earlier findings that are settled, so the agent does not reopen them.
+- Delete a numbered check that the row's kind leaves nothing to check, and keep the numbers of
+  the rest, so the reviewer reads only what the row can get wrong. On a docs-only row, the
+  implementation review keeps checks 1, 4, 5, 6 and 8.
 - `{ROW_CHECKS}` holds the row's own pointed questions. Keep them concrete: name the claim and how to test it.
 - Keep the reason when you add a rule. A rule with its reason generalizes; a bare rule is read literally.
 - Write plain sentences. Do not add capitals or extra emphasis; current models follow normal wording.
@@ -38,8 +41,8 @@ When: Prepended to every subagent prompt below, with the braces filled in.
 <environment>
 Repo: /home/user/cleverly-tmle, branch {BRANCH}. It holds `cleverly`, a TMLE library.
 Venv: .venv/bin/python. Plans repo (private): /home/user/cleverly-beta-plans.
-Read the repo's CLAUDE.md and the plans repo's README.md first, then the guide/ file this step
-names. They hold the working rules; this prompt adds only the step.
+Read the repo's CLAUDE.md, then the guide/ file this step names. They hold the working rules;
+this prompt adds only the step.
 Machine: 4 vCPU and 16 GB RAM. A foreground command stops at 10 minutes, so run anything longer in
 the background with its output redirected to a file, then check its exit status. Do not pipe a run
 into tail or head: the pipe reports tail's exit status and hides a traceback.
@@ -539,7 +542,9 @@ Open the PR only when every item holds:
 1. Every study for the row has run, and its artifacts are committed and pushed. A PR opened earlier
    is closed with a one-line note and reopened once the results are in.
 2. The implementation review is remediated, and any re-review it triggered is done.
-3. Statistical claims in theory and method-property docs had a review on the review model of the project instructions.
+3. When the diff adds or changes a statistical claim in theory or method-property docs, those
+   claims had a review on the review model of the project instructions. Otherwise this item does
+   not apply.
 4. The targeted tests pass on the branch (CI runs the full suite), and GitHub shows no conflict
    with main.
 5. The docs review is done (guide/process.md step 6): `python -m tests.docs_impact` passes with

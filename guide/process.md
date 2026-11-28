@@ -24,6 +24,9 @@ the study-run, merge, PR and testing rules, and are not repeated here.
    estimator, engine, target or option answers for each plot and each refutation, validation
    and sensitivity operation (section 6 of the planning prompt, step-prompts.md section 1). `test_sweep_coverage.py` and the plot
    result matrix in cleverly-tmle enforce the coverage half of that answer.
+   A docs-only row (TRACKER kind `docs`) whose `rows/<ID>/scope.md` lists its findings skips the
+   plan and the plan review: the scope is the plan, and the implementation review still vets the
+   work. A docs row that adds code or a study takes the full path.
 3. **Plan review and remediation**, repeated until a review says implement and is clean of
    significant issues ([below](#repeating-a-review)).
 4. **Implementation** on the row's cleverly-tmle branch, then **implementation review and

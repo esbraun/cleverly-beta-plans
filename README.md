@@ -16,6 +16,9 @@ instructions and the project topic); the files under `guide/`; everything else. 
    ([guide/environment.md](guide/environment.md#cloud-sessions)).
 5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
 
+Runner threads and subagents skip these steps and read only their brief, so they carry no context
+their step does not use.
+
 ## Where to look
 
 | question | file |
