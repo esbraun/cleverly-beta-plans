@@ -346,7 +346,15 @@ def norm_id(row_id: str) -> str:
 
 
 def branch_row_ids(name: str) -> set[str]:
-    """Normalized row ids a branch name carries (``fix9`` and ``Fix-9`` are both ``fix9``)."""
+    """Normalized row ids a branch name carries (``fix9`` and ``Fix-9`` are both ``fix9``).
+
+    When the first segment is itself a row id (``fix9/declared-p1``), only it counts: the rest
+    names a part of that row, not another row.
+    """
+    head, sep, _ = name.partition("/")
+    first = {(m.group(1).replace("-", "") + m.group(2)).lower() for m in BRANCH_ID.finditer(head)}
+    if sep and first and re.fullmatch(r"(?i)(x|fix-?|p|r)\d+", head):
+        return first
     return {(m.group(1).replace("-", "") + m.group(2)).lower() for m in BRANCH_ID.finditer(name)}
 
 

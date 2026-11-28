@@ -308,7 +308,8 @@ class PlansGitTests(unittest.TestCase):
         self.assertIsNone(g.unlanded("missing", since))
 
     def test_closed_row_branch_names(self):
-        self.assertEqual(td.branch_row_ids("fix9/declared-p10"), {"fix9", "p10"})
+        self.assertEqual(td.branch_row_ids("fix9/declared-p1"), {"fix9"})
+        self.assertEqual(td.branch_row_ids("claude/p1-pr4b"), {"p1"})
         self.assertEqual(td.branch_row_ids("claude/x6-e2-shard-1"), {"x6"})
         self.assertEqual(td.branch_row_ids("claude/pgf-rule-rerun-hold"), set())
 
