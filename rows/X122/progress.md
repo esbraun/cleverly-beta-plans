@@ -20,3 +20,13 @@ One dated entry per step, newest last.
 - 2026-11-26: part (e) reader review, three rounds (`reader-review-e.md`, accuracy reviews 1 to 3): mechanical report passes (1,983 words), quiz correct every round, accuracy ends with no open finding; flags retained after three rounds are listed with reasons in the review record and the PR body.
 - 2026-11-26: part (e) PR cleverly-tmle #862 opened after #859 (index counts) merged.
 - 2026-11-26: part (e) cleverly-tmle #862 merged (19:06Z); main CI watched after the merge.
+- 2026-11-28: part (a) exact event times tutorial, thread "Write X122 exact-time tutorial". Plan
+  `plan-a.md` rev 2 after Opus medium review (`plan-a-review.md`, 2/5/9/4, all adopted).
+  Implemented: `docs/examples/exact-event-times.ipynb`, `cleverly.datasets.exact_times` (the
+  `plots` law moved into a generator with quadrature truths), callback, a 100-draw probe, and a fix
+  found on the way: continuous-time study fits now record provenance, the protocol fingerprint and
+  `run_id`. Implementation review (12 findings) and reader review (`answer-key-a.md`: two accuracy
+  rounds, three persona rounds, quiz correct in rounds 2 and 3; round 3's flags and the final
+  accuracy findings fixed in the final build, see the ledger notes). The bootstrap lesson waits on
+  the X6 (d) studies (hook in the callback and in roadmap X6 (d)). With (a) in, every part of X122
+  is delivered and X122 moves to the delivered roadmap. Code PR cleverly-tmle #879.
