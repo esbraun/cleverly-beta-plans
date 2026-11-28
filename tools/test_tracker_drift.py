@@ -131,6 +131,10 @@ class DriftTests(unittest.TestCase):
         (self.root / "rows" / "X6" / "progress.md").write_text(
             "Merged #11. Shards on `claude/x6-shard-1`.", encoding="utf-8")
         (self.root / "tools").mkdir()
+        (self.root / "archive").mkdir()
+        (self.root / "archive" / "INDEX.md").write_text(
+            "| date | id | title | PRs | commit |\n| --- | --- | --- | --- | --- |\n"
+            "| 2026-11-15 | X70 | Hazard targeting | #638 | ec9823b |\n", encoding="utf-8")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -159,10 +163,10 @@ class DriftTests(unittest.TestCase):
             td.TMLE,
             branches={"main": "0" * 40, "claude/x6-runs": "aaaaaaa9" + "0" * 32,
                       "claude/x6-shard-1": "1" * 40, "claude/loose": "2" * 40,
-                      "claude/old": "3" * 40},
+                      "claude/old": "3" * 40, "x70/closed-row-run": "4" * 40},
             dates={"aaaaaaa9" + "0" * 32: iso(30), "1" * 40: iso(30), "2" * 40: iso(30),
-                   "3" * 40: iso(24 * 30), "0" * 40: iso(1)},
-            ahead=["claude/x6-shard-1", "claude/loose", "claude/old", "claude/x6-runs"],
+                   "3" * 40: iso(24 * 30), "0" * 40: iso(1), "4" * 40: iso(30)},
+            ahead=["claude/x6-shard-1", "claude/loose", "claude/old", "claude/x6-runs", "x70/closed-row-run"],
             open_prs=[pr(12, "claude/x6-d"), pr(13, "claude/untracked"), pr(14, "claude/fresh", created=1)],
             closed_prs=[pr(10, "claude/x6-a", merged=iso(40), title="X6 part A"),
                         pr(11, "claude/x6-b", merged=iso(40)),
@@ -183,7 +187,8 @@ class DriftTests(unittest.TestCase):
         import branches
 
         branches.KEEP_FILE = self.root / "tools" / "branch-keep.txt"
-        args = argparse.Namespace(root=self.root, grace_hours=6.0, window_days=14, queue_days=4)
+        args = argparse.Namespace(root=self.root, grace_hours=6.0, window_days=14, queue_days=4,
+                                  local_git=False)
         found, _ = td.run(args, NOW, repos={"plans": td.Repo(plans), "tmle": td.Repo(tmle)})
         return {(f.check, f.subject) for f in found}
 
@@ -255,6 +260,58 @@ class DriftTests(unittest.TestCase):
         plans.call = limited
         with self.assertRaises(urllib.error.HTTPError):
             repo.state(5)
+
+
+class PlansGitTests(unittest.TestCase):
+    """PlansGit on a real throwaway repo: each way a branch can hold nothing new, and one that does."""
+
+    def git(self, *args):
+        import subprocess
+
+        subprocess.run(["git", "-C", str(self.root), *args], check=True, capture_output=True,
+                       env={"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+                            "GIT_COMMITTER_EMAIL": "t@t", "PATH": __import__("os").environ["PATH"],
+                            "HOME": str(self.root)})
+
+    def write(self, path, text):
+        p = self.root / path
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.git("init", "-q", "-b", "main")
+        self.write("TRACKER.md", "t")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "root")
+        self.git("checkout", "-q", "-b", "feat")
+        self.write("rows/X6/progress.md", "new work")       # unlanded: main never had it
+        self.write("rows/X70/old.md", "closed row")          # closed row: ignored
+        self.write("rows/X6/copied.md", "copied")            # landed at another path
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "work")
+        self.git("checkout", "-q", "main")
+        self.write("rows/X6/elsewhere.md", "copied")
+        self.git("add", "-A")
+        self.git("commit", "-q", "-m", "copy")
+        self.git("update-ref", "refs/remotes/origin/main", "main")
+        self.git("update-ref", "refs/remotes/origin/feat", "feat")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_only_new_content_counts(self):
+        g = td.PlansGit(self.root, {"X6"})
+        since = dt.datetime(2000, 1, 1, tzinfo=dt.timezone.utc)
+        self.assertEqual(g.unlanded("feat", since), ["rows/X6/progress.md"])
+        self.assertIsNone(g.unlanded("missing", since))
+
+    def test_closed_row_branch_names(self):
+        self.assertEqual(td.branch_row_ids("fix9/declared-p1"), {"fix9"})
+        self.assertEqual(td.branch_row_ids("claude/p1-pr4b"), {"p1"})
+        self.assertEqual(td.branch_row_ids("claude/x6-e2-shard-1"), {"x6"})
+        self.assertEqual(td.branch_row_ids("claude/pgf-rule-rerun-hold"), set())
 
 
 if __name__ == "__main__":

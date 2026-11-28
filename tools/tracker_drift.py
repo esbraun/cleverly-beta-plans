@@ -16,10 +16,13 @@ Each finding names the check, what is behind, and what to do:
 ``unlanded-plans-work``
     A plans branch has commits that are not in ``main``, no open plans PR, and no push for
     ``--grace-hours``. Plans work only counts once it is merged, so this is TRACKER or row state
-    that nobody else can see.
+    that nobody else can see. With ``--local-git`` (the workflow), only files whose content main
+    never held and has not changed since count, so copied or superseded work is not flagged.
 ``unrecorded-branch``
     A cleverly-tmle branch has commits not in ``main``, no open PR, no closed PR ending at its tip,
     and no live plans file names it. Results or code there are invisible to every other thread.
+    A branch whose name carries only closed rows' ids (``fix9/...``, ``x70/...``) is left to
+    ``branch-hygiene``.
 ``unrecorded-merge``
     A cleverly-tmle PR merged in the last ``--window-days`` names an open TRACKER row (in its
     title, body or branch), but neither TRACKER.md nor that row's files name the PR number.
@@ -47,6 +50,7 @@ import datetime as dt
 import fnmatch
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -333,8 +337,122 @@ class Repo:
         return "merged" if pr.get("merged_at") else "closed"
 
 
+#: A row id inside a branch name: ``x70/``, ``fix9/``, ``claude/x6-part-f``, ``p1-pr4b``.
+BRANCH_ID = re.compile(r"(?:^|[/_-])(x|fix-?|p|r)(\d+)(?=$|[/_.a-z-])", re.I)
+
+
+def norm_id(row_id: str) -> str:
+    return row_id.replace("-", "").lower()
+
+
+def branch_row_ids(name: str) -> set[str]:
+    """Normalized row ids a branch name carries (``fix9`` and ``Fix-9`` are both ``fix9``).
+
+    When the first segment is itself a row id (``fix9/declared-p1``), only it counts: the rest
+    names a part of that row, not another row.
+    """
+    head, sep, _ = name.partition("/")
+    first = {(m.group(1).replace("-", "") + m.group(2)).lower() for m in BRANCH_ID.finditer(head)}
+    if sep and first and re.fullmatch(r"(?i)(x|fix-?|p|r)\d+", head):
+        return first
+    return {(m.group(1).replace("-", "") + m.group(2)).lower() for m in BRANCH_ID.finditer(name)}
+
+
+def archived_ids(root: Path) -> set[str]:
+    """Normalized ids of closed rows, from archive/INDEX.md."""
+    path = root / "archive" / "INDEX.md"
+    ids = set()
+    if path.is_file():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if line.startswith("|") and len(cells) > 1 and DATE.fullmatch(cells[0]):
+                ids.add(norm_id(cells[1].split()[0]))
+    return ids
+
+
+class PlansGit:
+    """Judges a plans branch from a local clone with every branch fetched (``origin/<name>``).
+
+    A branch's commits can be "not in main" by ancestry and still hold nothing new: main's history
+    was rewritten once, and threads copy files into other PRs. So the branch counts as unlanded
+    only for a path its commits in the window touched where the branch's copy differs from main's
+    and main has not touched the path since, and the path does not belong to a closed row.
+    """
+
+    def __init__(self, root: Path, open_ids: set[str]) -> None:
+        self.root = root
+        self.open_ids = {norm_id(i) for i in open_ids}
+        self._main_blobs: set[str] | None = None
+
+    def main_blobs(self) -> set[str]:
+        """Every blob main ever held, so a file moved, then deleted by close-row, counts as landed."""
+        if self._main_blobs is None:
+            tree = self.git("ls-tree", "-r", "origin/main") or ""
+            blobs = {line.split()[2] for line in tree.splitlines() if len(line.split()) >= 3}
+            raw = self.git("log", "origin/main", "--raw", "--no-abbrev", "--format=") or ""
+            for line in raw.splitlines():
+                fields = line.split()
+                if line.startswith(":") and len(fields) >= 4:
+                    blobs.add(fields[3])
+            self._main_blobs = blobs
+        return self._main_blobs
+
+    def blobs(self, ref: str, paths: list[str]) -> dict[str, str]:
+        """``path -> blob`` at ``ref`` for the paths that exist there, in one call."""
+        if not paths:
+            return {}
+        try:
+            out = subprocess.run(["git", "-C", str(self.root), "cat-file", "--batch-check"],
+                                 input="".join(f"{ref}:{p}\n" for p in paths), capture_output=True,
+                                 text=True, timeout=60).stdout.splitlines()
+        except (OSError, subprocess.SubprocessError):
+            return {}
+        return {p: line.split()[0] for p, line in zip(paths, out) if not line.endswith("missing")}
+
+    def git(self, *args: str) -> str | None:
+        try:
+            out = subprocess.run(["git", "-C", str(self.root), *args], capture_output=True,
+                                 text=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return out.stdout.strip() if out.returncode == 0 else None
+
+    def unlanded(self, name: str, since: dt.datetime) -> list[str] | None:
+        """Paths holding work main lacks; None when the clone cannot judge (fall back to API)."""
+        ref = f"origin/{name}"
+        if self.git("rev-parse", "--verify", "-q", ref) is None or self.git(
+                "rev-parse", "--verify", "-q", "origin/main") is None:
+            return None
+        touched = self.git("log", f"--since={since.isoformat()}", "--name-only", "--format=", ref)
+        out = []
+        paths = sorted(set(filter(None, (touched or "").splitlines())))
+        mine_all, theirs_all = self.blobs(ref, paths), self.blobs("origin/main", paths)
+        for path in paths:
+            mine, theirs = mine_all.get(path), theirs_all.get(path)
+            if mine is None:
+                continue  # the branch itself deleted it
+            if mine == theirs or mine in self.main_blobs():
+                continue  # the same content is in main, here or at another path
+            if theirs is None:
+                m = re.match(r"rows/([^/]+)/", path)
+                if m and norm_id(m.group(1)) not in self.open_ids:
+                    continue  # its row closed; close-row deleted its files
+                if self.git("log", "-1", "--format=%H", "--diff-filter=D", "origin/main", "--", path):
+                    continue  # main deleted it on purpose
+            else:
+                b_time = int(self.git("log", "-1", "--format=%ct", ref, "--", path) or 0)
+                m_time = int(self.git("log", "-1", "--format=%ct", "origin/main", "--", path) or 0)
+                if m_time >= b_time:
+                    continue  # main changed it later: superseded
+            out.append(path)
+        return out
+
+
 def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelta,
-                    window: dt.timedelta, names: set[str], prefixes: set[str]) -> list[Finding]:
+                    window: dt.timedelta, names: set[str], prefixes: set[str],
+                    plans_git: PlansGit | None = None,
+                    closed_ids: frozenset[str] = frozenset(),
+                    open_norm: frozenset[str] = frozenset()) -> list[Finding]:
     findings = []
     rules = keep_rules(repo.gh.repo.split("/")[1])
 
@@ -346,11 +464,22 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
         if label == "tmle" and (name in names or any(name.startswith(p) for p in prefixes)):
             continue
         date = repo.tip_date(name)
-        if not (now - window < date < now - grace) or not repo.ahead(name):
+        if not (now - window < date < now - grace):
+            continue
+        if label == "tmle":
+            carried = branch_row_ids(name)
+            if carried & closed_ids and not carried & open_norm:
+                continue  # a closed row's leftover: branch-hygiene removes it
+        if not repo.ahead(name):
             continue
         if label == "plans":
+            paths = plans_git.unlanded(name, now - window) if plans_git else None
+            if paths == []:
+                continue
+            what = (f"{len(paths)} file(s) newer than main ({', '.join(paths[:4])}"
+                    f"{', ...' if len(paths) > 4 else ''})" if paths else "commits not in plans main")
             findings.append(Finding("unlanded-plans-work", f"`{name}`",
-                                    f"commits not in plans main and no open PR; last push {date:%Y-%m-%d %H:%MZ}. "
+                                    f"{what}, no open PR; last push {date:%Y-%m-%d %H:%MZ}. "
                                     "Open its plans PR and merge it, or fold what it holds into another "
                                     "PR and delete the branch"))
         else:
@@ -480,8 +609,13 @@ def run(args: argparse.Namespace, now: dt.datetime,
     live = live_text(root)
     row_ids = {r for r in open_row_ids(tracker) if re.fullmatch(r"[A-Za-z]+-?\d+[a-z]?", r)}
     findings: list[Finding] = []
-    findings += branch_findings(repos["plans"], "plans", now, grace, window, names, prefixes)
-    findings += branch_findings(repos["tmle"], "tmle", now, grace, window, names, prefixes)
+    plans_git = PlansGit(root, open_row_ids(tracker)) if args.local_git else None
+    closed = frozenset(archived_ids(root) - {norm_id(i) for i in open_row_ids(tracker)})
+    findings += branch_findings(repos["plans"], "plans", now, grace, window, names, prefixes,
+                                plans_git=plans_git)
+    findings += branch_findings(repos["tmle"], "tmle", now, grace, window, names, prefixes,
+                                closed_ids=closed,
+                                open_norm=frozenset(norm_id(i) for i in open_row_ids(tracker)))
     findings += merge_findings(repos["tmle"], root, tracker, row_ids, now, grace, window)
     findings += untracked_pr_findings(repos["tmle"], live, now, grace)
     findings += listed_open_findings(tracker, repos)
@@ -499,6 +633,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="look back this far; older idle branches are branch-hygiene's")
     parser.add_argument("--queue-days", type=int, default=4,
                         help="a queue status must be dated within this many days (half when running)")
+    parser.add_argument("--local-git", action="store_true",
+                        help="judge plans branches by content from origin/<branch> refs in --root")
     parser.add_argument("--summary", type=Path, help="append the report to this file")
     parser.add_argument("--issue", action="store_true",
                         help="open, update or close the TRACKER drift issue in the plans repo")
