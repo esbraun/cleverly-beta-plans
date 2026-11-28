@@ -1,6 +1,7 @@
 # X54 plan, parts (j) and (k): the stacked-family redeclaration and the arm-mean cells
 
-Rev 2, 2026-11-28, cleverly-tmle base `415fca9` (main). Rev 2 answers `plan-review.md` (section 10). The earlier X54 row (parts (a) to (i))
+Rev 2.1, 2026-11-28, cleverly-tmle base `415fca9` (main). Rev 2 answers `plan-review.md`, rev 2.1
+`plan-review-2.md` (section 10). The earlier X54 row (parts (a) to (i))
 closed on 2026-11-25; its plan is archived (`git show a591619:rows/X54/plan.md`), and this plan
 cites it as "plan A" with its section numbers. Roadmap: `docs/roadmap.md` X54, rows (j) and (k),
 and the owner rows `X54-cluster-floor` and `X54-stacked-d5-redeclaration`.
@@ -43,7 +44,7 @@ influence-curve references) covers the theory; this row adds measurements only. 
   replicate 4650 reads SE 83.8 (empirical SD 0.191) at `1e-9`, 2.56 at `(0.01, 0.99)` and 0.345
   at `"auto"`; J6 replicate 1193 reads 1.66e7, 1.83 and 0.256.
 - Committed `property-replicates.parquet`, `d5_estimated` `t_reference`: median SE/SD 1.03 at
-  J10 but maximum 438, and the mean-based SE ratio reads 472, 104, 11,393, 1.31, 1.22, 5.42, 1.16
+  J10 but maximum 438, and the mean-based SE ratio reads 472.6, 131.4, 11,377, 1.31, 1.22, 5.42, 1.16
   at J4 to J10. The tail drives both the J10 clause 2 red and the paired-ratio reds below 10.
 - Bounds pilot (`diag/bounds_pilot.py`, output `diag/bounds-pilot-output.txt`; 1,000
   `pilot`-stream draws per count, the three bounds on the same draws):
@@ -84,9 +85,9 @@ influence-curve references) covers the theory; this row adds measurements only. 
    or removed, and `SHIPPED_JACKKNIFE` and `JACKKNIFE_DEPARTURES`
    (`tests/studies/few_cluster_floor.py:1591-1609`) lose the deferral. (B) is not re-decided:
    the stacked part (c) result stands (P3).
-3. **Part (k), per-estimand floors.** A new mapping `ESTIMAND_INTERVAL_FLOORS:
-   Mapping[str, Mapping[str, int]]` in `_inference_status.py`: for each floor family, the
-   arm-mean estimands and their measured floor (`ey1`, `ey0` for the point families;
+3. **Part (k), per-estimand floors.** A new mapping `ARM_MEAN_INTERVAL_FLOORS:
+   Mapping[str, int]` in `_inference_status.py`: for each floor family, one measured floor for
+   its two arm means (`ey1`, `ey0` for the point families, `ARM_MEAN_POINT_ESTIMANDS`;
    `ey_regimen[always]`, `ey_regimen[never]` for the two `LTMLE` families, on the measured design
    only, `MEASURED_LONGITUDINAL_DESIGNS`). A family's arm-mean floor is one number for both arms
    (5.2). It may lie below the default (a lowered floor) or above it (a measured failure at the
@@ -99,7 +100,10 @@ influence-curve references) covers the theory; this row adds measurements only. 
    the default-truncation configurations pass, the lowered stacked floor holds only for a fit
    with a declared mechanism or `g_bounds="auto"`: `point_floor_family`
    (`_inference_status.py:224-265`) takes the resolved bound specification, and an estimated
-   stacked fit with user-set bounds keeps 10. If the arm passes, the floor holds for every bound.
+   stacked fit with user-set bounds keeps 10. If the arm passes, the floor holds for bounds at
+   least as wide as `(0.01, 0.99)` (the measured bound and, on the pilot's `1e-9` coverage, the
+   wider ones); an estimated stacked fit with a bound narrower than 0.01 keeps 10, because its
+   truncation bias is unmeasured (review 2 m3).
 5. **Status text, support labels.** `MEASURED_CONTRASTS` gains the arm-mean clause where a
    floor ships; the t-tier support rows that read `CLUSTER_INTERVAL_FLOORS` read the new map for
    arm means. The three new studies join `EXEMPT_STUDIES` (`src/cleverly/_support_rows.py`, as
@@ -158,8 +162,11 @@ influence-curve references) covers the theory; this row adds measurements only. 
 ### 3.1 Package (one cleverly-tmle PR at the end)
 
 - `src/cleverly/_inference_status.py`: `CLUSTER_INTERVAL_FLOORS["tmle_stacked"]` per 5.1;
-  new `ESTIMAND_INTERVAL_FLOORS` and a reader `estimand_interval_floor(family, estimand,
-  *, longitudinal)` returning the arm-mean floor or the default; `floor_table()` text.
+  new `ARM_MEAN_INTERVAL_FLOORS` (empty until registration) and a reader
+  `estimand_interval_floor(family, *, arm_mean, longitudinal)` returning the arm-mean floor or
+  the default; `floor_table()` text. This part, the per-name point status and the per-level
+  `LTMLE` status, began before plan review 2, on cleverly-tmle `claude/project-thread-9wjk78`
+  (commit `X54 (k): arm-mean floor map ...`), with the map empty so nothing changes.
 - `src/cleverly/inference/cluster.py:751` `unmeasured_estimand_status` takes the floor to read
   (the caller resolves it from family and estimand) and compares the positive-mass count, in
   total and per stratum, with it.
@@ -174,7 +181,7 @@ influence-curve references) covers the theory; this row adds measurements only. 
 - `src/cleverly/inference/results.py:1588-1633`: the bootstrap summary of a labelled estimate
   stamps `cluster_floor` with the estimate's own floor (arm-mean or default), not always the
   default. `sensitivity/marginal.py:544` and `assessment.py:6870` docstrings follow.
-- `tests/studies/few_cluster_floor.py:1664-1677` `estimand_floor` reads `ESTIMAND_INTERVAL_FLOORS`
+- `tests/studies/few_cluster_floor.py:1664-1677` `estimand_floor` reads `ARM_MEAN_INTERVAL_FLOORS`
   for arm means (it backs `primary_owners`; 5.5 says how S-a's committed primary row is held once
   it moves).
 - `src/cleverly/inference/cluster_jackknife.py:132-157`: the `tmle_stacked` entry per 1.2 item 2.
@@ -249,7 +256,7 @@ influence-curve references) covers the theory; this row adds measurements only. 
   arm-mean floor in `cluster_floor`, with a mutation that reads the default (review F5).
 - `floor_table()` text, `test_inference_status` pins, and the jackknife refusal or option text.
 - Post-run (after registration): `declared_outcome` recomputed from the committed rows of each
-  study equals the shipped `CLUSTER_INTERVAL_FLOORS["tmle_stacked"]`, `ESTIMAND_INTERVAL_FLOORS`
+  study equals the shipped `CLUSTER_INTERVAL_FLOORS["tmle_stacked"]`, `ARM_MEAN_INTERVAL_FLOORS`
   and the stacked jackknife status; every red is owned (5.5), any other red raises.
 - If the stacked jackknife ships: its sweep kind in `KINDS`
   (`tests/unit/_capability_sweep_support.py`) and the plot result matrix (section 6). If refused:
@@ -346,24 +353,38 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   (in-sample known TMLE, J6 and J10) must read each arm's paired ratio at most 0.70 on each law
   before the pilot; if not, $|c|$ rises by 1 and the probe repeats, each probe recorded in
   `diag/`. Truths exact from the same one-dimensional integrals as the ATE laws.
-- **Laws per cell**: positives are gated on all four laws (the two ATE laws and the two arm-mean
-  laws), because a floor must hold where the arm's cluster dependence is weak too. Controls are
-  gated on the arm-mean laws only; on the ATE laws the control rows are reported with their
-  computed clause-1 power, and their reading is `control unpowered by law`, not a red.
+- **Probe result** (`diag/review2/`): at
+  $c = -4, m = 8$ and $c = 3, m = 0$ each arm's paired ratio reads 0.51 to 0.58 at J4 to J30, so
+  no probe step is needed. The rule above stays declared for the pilot's own reading.
+- **Laws per cell** (review 2 major 1): positives are gated on all four laws (the two ATE laws
+  and the two arm-mean laws), because a floor must hold where the arm's cluster dependence is
+  weak too. The control's clause 2 (the positive's shown-only SE-ratio upper end at most 1.20)
+  reads the positive's calibration and is powered on every law, so it is gated on all four.
+  Clause 1 (paired IID-to-cluster ratio upper end below 0.80) is gated on the arm-mean laws only;
+  on the ATE laws it is reported with its computed power, read `control unpowered by law`. The
+  verdict composition is a keyword of `few_cluster_floor.count_passes` and `declared_route`,
+  `clause_one_laws` (the laws whose clause 1 gates; default every law, so S-a and S-b are
+  unchanged), with a constructed-summary test and two mutations: one that drops clause 2 on an
+  ATE law, one that gates clause 1 there (review 2 m2).
 - **Fits and counts** (contrast floor to the default, plus counts above it, review F2):
 
   | family | configurations | J |
   | --- | --- | --- |
-  | `tmle_in_sample` | known, estimated (`"auto"`) | 6 to 10, 15, 20 |
-  | `tmle_stacked` | known, estimated (`"auto"`); d5 known and estimated on the unequal laws | 4 to 10, 15, 20 |
-  | `tmle_fold_evaluated` | known, estimated; equal-size laws only (Fix-4 refusal) | 8 to 10, 15, 20 |
-  | `drtmle_known` | declared mechanism, `DRTMLE_G_BOUNDS` | 8 to 10, 15, 20 |
-  | `ltmle_in_sample` | the S-a construction (oracle mechanism, study GLM) | 6 to 20, 30 |
+  | `tmle_in_sample` | known, estimated (`"auto"`) | 6 to 10, 15, 20, 30, 39 |
+  | `tmle_stacked` | known, estimated (`"auto"`); d5 known and estimated on the unequal laws | 4 to 10, 15, 20, 30, 39 |
+  | `tmle_fold_evaluated` | known, estimated; equal-size laws only (Fix-4 refusal) | 8 to 10, 15, 20, 30, 39 |
+  | `drtmle_known` | declared mechanism, `DRTMLE_G_BOUNDS` | 8 to 10, 15, 20, 30, 39 |
+  | `ltmle_in_sample` | the S-a construction (oracle mechanism, study GLM) | 6 to 20, 30, 39 |
 
   The stacked ladder starts at 4 because S-j's floor is not known before the run; its arm-mean
   floor is read from $\max(F_{S\text{-}j}, 4)$. Counts above the default exist because no study
   has measured an arm mean at or above the default: the anchor is a first measurement, and an
-  anchor red needs a count above it to say where the arm mean is certified.
+  anchor red needs a count above it to say where the arm mean is certified. The ladders reach 39
+  (review 2 major 2): the probe reads in-sample known TMLE arm-mean t-coverage 0.903 to 0.93 at
+  J10 (`unequal_arms` `ey1` 0.903; the ATE law `unequal_informative` `ey1` 0.910) and 0.919 to
+  0.927 at J20 and J30 on `unequal_arms`, so a red at the default is the likelier outcome, and a
+  floor above it must be read from measured counts, not from "labelled below 40" with nothing
+  measured between 21 and 39.
 - **Arms**: per arm-mean estimand, `t_reference` (positive) and `iid_t_control` (control), plus
   S-a's reported arms. The ATE (point) and the always-versus-never contrast (`LTMLE`) of the same
   fit are reported rows; on the two ATE laws they are the transfer check of 1.4 for the
@@ -376,10 +397,12 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   default.
 - **Anchor and above (review F2)**: no committed cell measures an arm mean at the point anchor
   10, or at the `LTMLE` anchor 20 except in-sample `LTMLE` on `unequal_informative`
-  (`clustered_few_cluster_tmle.py`'s primary). `declared_route` runs with `redeclaration=False`.
+  (`clustered_few_cluster_tmle.py`'s primary). `declared_route` runs with `redeclaration=False`
+  and `counterparts={}`, so the chance reading is never available to an arm-mean cell, that J20
+  cell included (review 2 m1).
   A red at or above the default with no defect found is never read as chance: $F_m$ is set above
   the default to the smallest count above the red from which every count passes, and
-  `ESTIMAND_INTERVAL_FLOORS` ships it, so those arm means take `few_cluster_estimand_plugin` up to
+  `ARM_MEAN_INTERVAL_FLOORS` ships it, so those arm means take `few_cluster_estimand_plugin` up to
   it (1.2 item 3). A red at the top count leaves no certified count below 40: the arm mean is
   labelled below 40 and the docs say so.
 - **The known hard cell (review F3)**: S-a's in-sample `LTMLE` primary read `ey_regimen[never]`
@@ -388,13 +411,20 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   the property cell can pass while a 1,000-draw primary at the same cell fails. The design test
   computes that cell's G1 and G2 pass probabilities at the declared R from S-k's pilot and
   records the prediction. The primary moves to a cell expected to pass (below).
-- **Primary**: in-sample TMLE known, `ey1`, at 10 clusters on `equal10_arms`, 1,000 replicates,
-  `failure_bound=0.01`; its G1 pass probability from the pilot must reach 0.90. A primary red at
-  or above its estimand's floor is a defect suspect.
-- **Budget**: S-a measured DR-TMLE at about 20 CPU-h for 11 counts by 2 laws at R = 4,000, so 5
-  counts by 4 laws at R up to 6,000 is about 28; the other point families about 6 (stacked
-  includes d5); in-sample `LTMLE` 16 counts by 4 laws at about 0.03 s, about 3. Pilot about 3.
-  **Declared 45 CPU-h**, run as two shards (DR-TMLE; everything else) on two runners.
+- **Prediction**: the design test predicts $F_m$ per family from the pilot (each count's G1, G2
+  and clause pass probabilities at the declared R) and records it beside the predicted reds; the
+  expected outcome is an arm-mean floor above the default for at least the in-sample families.
+- **Primary** (declared rule, review 2 major 2): in-sample TMLE known on `equal10_arms`, the
+  first of `ey1` at J10, `ey1` at J20, `ey1` at J39 whose pilot-predicted G1 pass probability at
+  1,000 replicates reaches 0.90; if none does, the ATE of the same fit at J10 (the contrast whose
+  floor of 6 S-a registered). `failure_bound=0.01`. The design test applies the rule and pins the
+  chosen cell. A primary red at or above its estimand's floor is a defect suspect.
+- **Budget**: S-a measured DR-TMLE at about 20 CPU-h for 11 counts (4 to 39) by 2 laws at
+  R = 4,000, with the counts 15 to 39 about half of it; 7 counts (8 to 10, 15, 20, 30, 39) by 4
+  laws at R up to 6,000 is about 55; the other point families about 12 (stacked includes d5,
+  fold-evaluated on the equal laws only); in-sample `LTMLE` 18 counts by 4 laws about 4. Pilot
+  about 4. **Declared 80 CPU-h**, run as three shards (DR-TMLE J of 20 and above; DR-TMLE below
+  20; everything else) on three runners.
 
 ### 5.3 S-k2: `few-cluster-arm-means-cross-fitted-ltmle`
 
@@ -419,10 +449,10 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 | S-j | a red at or above 10, no defect found | floor stays 10; `support withdrawn` for that configuration and count | the page and F28 state the reading; no page calls the family certified there |
 | S-j | (C) admissible | stacked jackknife option, experimental label, refused below $\max(F, 10)$ | inference.md's jackknife paragraph gains the stacked row |
 | S-j | (C) not admissible | refused, 1.3's text | the same paragraph, as refused |
-| S-k, S-k2 | $F_m$ below the default for family $f$ | `ESTIMAND_INTERVAL_FLOORS[f] = F_m` | floor tables gain the arm-mean column; longitudinal-tmle.md "Clusters"; the evidence pages; roadmap (k) row deleted |
+| S-k, S-k2 | $F_m$ below the default for family $f$ | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` | floor tables gain the arm-mean column; longitudinal-tmle.md "Clusters"; the evidence pages; roadmap (k) row deleted |
 | S-k, S-k2 | $F_m$ equals the default | no entry | the pages record the failing counts and causes; F28's table gains the row |
-| S-k, S-k2 | a red at or above the default, no defect found | `ESTIMAND_INTERVAL_FLOORS[f] = F_m` above the default (5.2), or labelled below 40 | the pages and F28 state the measured failure at the default |
-| S-k | an ATE transfer-check row red at or above its shipped floor | defect suspect for that shipped floor; diagnose first; with no defect found the family's `CLUSTER_INTERVAL_FLOORS` entry returns to the default for estimated mechanisms | the family's evidence page and F28 |
+| S-k, S-k2 | a red at or above the default, no defect found | `ARM_MEAN_INTERVAL_FLOORS[f] = F_m` above the default (5.2), or labelled below 40 when 39 is red | the pages and F28 state the measured failure at the default |
+| S-k | an ATE transfer-check row red at or above its shipped floor | defect suspect for that shipped floor; diagnose first; with no defect found the family's `CLUSTER_INTERVAL_FLOORS` entry returns to the default (no mechanism-keyed floor exists for those families, review 2 m3) | the family's evidence page and F28 |
 | any | a defect found | fix it, redeclare the affected cells, rerun them only | per the fix |
 
 ### 5.5 Red readings and owners
@@ -432,7 +462,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
   `candidate not non-inferior`); its owner row gains S-j's slug. Reds at or above 10: 5.1.
 - S-k, S-k2: a new owner `X54-estimand-floor` with the same four readings, scoped to the cells
   of the two studies below each family's arm-mean floor (`RED_OWNER` in their modules, asserted
-  in `owner_ids()`), plus the reading `control unpowered by law` for a control row on an ATE law
+  in `owner_ids()`), plus the reading `control unpowered by law` for clause 1 of a control row on an ATE law
   (5.2), declared with its computed power. A red at or above the floor is not held (5.2, 5.4).
 - The committed S-a red that `X54-stacked-d5-redeclaration` holds stays in S-a's artifacts as a
   standing record. This plan declares now, before S-j runs, that on S-j's registration that
@@ -445,7 +475,7 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 - S-a's committed primary red `cleverly/floor_unequal_informative_j10/ey_regimen[never]`
   (`red_cells.py:632-636`) is held today as "below the arm-mean floor of 20". Once
   `estimand_floor` reads the new map: if in-sample `LTMLE`'s $F_m$ stays above 10 the reading
-  stands unchanged; if $F_m \le 10$, the row is held by `X54-estimand-floor` as `primary sizing`
+  stands, with the floor's value updated in its text (review 2 N1); if $F_m \le 10$, the row is held by `X54-estimand-floor` as `primary sizing`
   only when S-k's property cell for in-sample `LTMLE` `ey_regimen[never]` at J10 on
   `unequal_informative` (fresh draws, R at least 4,000) passes and agrees with S-a's primary by
   the two-sample 99% interval of the coverage difference holding 0; otherwise it is a defect
@@ -453,12 +483,13 @@ section. Primaries at 1,000 replications with `failure_bound=0.01`.
 
 ### 5.6 Where the runs go
 
-Estimates per `guide/studies.md` "Where a study runs", recorded again in each brief: about 80
-CPU-h declared. Cloud: S-j one runner (about 6 h), S-k two shards on two runners (about 7 h
+Estimates per `guide/studies.md` "Where a study runs", recorded again in each brief: about 115
+CPU-h declared. Cloud: S-j one runner (about 6 h), S-k three shards on three runners (about 7 h
 each), S-k2 one runner (about 2.5 h), each about 4 cores, plus about an hour each to set up and
-push; four runners in parallel, about 8 h to the last result. Local: the queue holds item 62 to
-about 19:00 to 21:00Z on 2026-11-28, then item 63 (446 CPU-h, about 28 h at the measured rate)
-starts by itself, so a local start waits about 40 h. Cloud.
+push; five runners in parallel (more than the default four, so the brief asks the coordinator),
+about 8 h to the last result; with four runners S-k2 follows S-j on its runner, about 10 h.
+Local: the queue holds item 62 to about 19:00 to 21:00Z on 2026-11-28, then item 63 (446 CPU-h,
+about 28 h at the measured rate) starts by itself, so a local start waits about 40 h. Cloud.
 
 ## 6. Plots and assessment
 
@@ -508,7 +539,7 @@ No new estimator, engine, target or estimand. Two things change what an operatio
 2. Implementation on `claude/x54-jk` in cleverly-tmle: the law keyword and its pin, the
    arm-mean law probes (recorded in `diag/`), the three study modules with pilots and design
    tests, the bounds witness, the `declared_route` mode, the owner rows, then the package
-   per-estimand floor machinery (with `ESTIMAND_INTERVAL_FLOORS` empty, so it lands with no
+   per-estimand floor machinery (with `ARM_MEAN_INTERVAL_FLOORS` empty, so it lands with no
    behaviour change until the floors are filled).
 3. Run the three pilots here in the cloud (about 5 CPU-h), copy their readings into the modules,
    design review (Opus medium) and remediation, smoke.
@@ -533,7 +564,9 @@ merges.
    G2 cannot resolve it (0.03 SD against a 0.25 SD margin), so it is reported, not claimed tested.
 2. **d5 inside the floor rule?** Yes (5.1).
 3. **One arm-mean floor per family, or one per arm?** One per family, now that each arm has a
-   powered control on the arm-mean laws (5.2).
+   powered control on the arm-mean laws (5.2). The probe points to arm-mean floors above the
+   default for the in-sample families, not below it: the study may label arm means that today
+   carry no label, which is the point of measuring them.
 4. **Rerun the other families' estimated cells at the corrected bounds?** No; S-k's ATE rows on
    the ATE laws are the transfer check (1.4, 5.4).
 5. **Owner of the superseded S-a red?** A `superseded (study defect)` reading under
@@ -545,7 +578,7 @@ merges.
 
 | finding | fix |
 | --- | --- |
-| F1 (blocker): `ey0`'s IID control cannot pass on the ATE laws | arm-mean laws with a cluster effect in each arm, probed before the pilot; positives gated on all laws, controls on the arm-mean laws, `control unpowered by law` declared for the rest (5.2, 5.3, 5.5) |
+| F1 (blocker): `ey0`'s IID control cannot pass on the ATE laws | arm-mean laws with a cluster effect in each arm, probed before the pilot; positives and clause 2 gated on all laws, clause 1 on the arm-mean laws, `control unpowered by law` declared for clause 1 on the rest (5.2, 5.3, 5.5; rev 2.1) |
 | F2: no committed arm-mean counterpart at the anchors | stated; counts above the default added; an anchor red sets $F_m$ above the default, shipped through the map; `redeclaration=False` route (5.2, 5.4, 3.2) |
 | F3: the `ey_regimen[never]` cell asserted, primary and property can disagree | pass probabilities stated and computed in the design test; the primary moves to a cell expected to pass; `estimand_floor` reads the map; S-a's primary row reading declared (3.1, 5.2, 5.5) |
 | F4: the fixed-bounds arm ungated | G1 and G2 gated on it; a red scopes the lowered floor to `"auto"` or a known mechanism (1.2 item 4, 5.1, 5.4); 9.1 rewritten |
@@ -559,3 +592,15 @@ merges.
 | m7 | the non-existent kind removed; refusal test named (6) |
 | m8 | S-k's ATE rows declared the transfer check, with a consequence (1.4, 5.4) |
 | N1, N2 | corrected |
+
+### Rev 2.1: `plan-review-2.md` (0 blockers, 2 majors)
+
+| finding | fix |
+| --- | --- |
+| major 1: gating controls only on the arm-mean laws dropped clause 2 on the ATE laws | clause 2 gated on every law, clause 1 on the arm-mean laws; `clause_one_laws` keyword with two mutations (5.2) |
+| major 2: arm-mean positives sit at G1's threshold at the default; primary at 0.925 | ladders to 30 and 39; declared primary rule with a fallback; $F_m$ predicted in the design test; 9.3 rewritten; budget 45 to 80 CPU-h and three shards (5.2, 5.6) |
+| m1: the one committed counterpart | `counterparts={}` for S-k, never chance (5.2) |
+| m2: per-law verdict code | `clause_one_laws` named and tested (5.2) |
+| m3: "every bound"; mechanism-keyed transfer consequence | scoped to bounds at least as wide as `(0.01, 0.99)`; the transfer consequence returns the family's entry to the default (1.2 item 4, 5.4) |
+| m4, N1 | corrected (1.1, 5.5) |
+| N2 | the plan names `ARM_MEAN_INTERVAL_FLOORS` and the reader's signature as the code does, and records the early start (1.2 item 3, 3.1) |

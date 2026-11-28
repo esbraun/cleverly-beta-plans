@@ -1,0 +1,12 @@
+unequal_arms truth {'ey0': 0.5104, 'ey1': 0.4382, 'ate': -0.0722}
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+unequal_arms J4 144 ey0 ratio 0.581 tcov 0.884 SE/SD 0.84 | ey1 ratio 0.551 tcov 0.854 SE/SD 0.85 | ate ratio 0.767 tcov 0.944 SE/SD 0.83 3s
+ERR CapabilityError(".std_error is not defined here. An estimate reports no confidence interval, no p-value and no standard error when a treatment arm it reads holds a single observed outcome value within
+unequal_arms J6 149 ey0 ratio 0.528 tcov 0.893 SE/SD 0.87 | ey1 ratio 0.521 tcov 0.899 SE/SD 0.90 | ate ratio 0.742 tcov 0.926 SE/SD 0.84 3s
+unequal_arms J10 150 ey0 ratio 0.534 tcov 0.960 SE/SD 1.04 | ey1 ratio 0.528 tcov 0.900 SE/SD 0.88 | ate ratio 0.703 tcov 0.927 SE/SD 0.89 2s
+unequal_arms J20 150 ey0 ratio 0.521 tcov 0.927 SE/SD 0.91 | ey1 ratio 0.520 tcov 0.913 SE/SD 0.98 | ate ratio 0.716 tcov 0.927 SE/SD 0.92 2s
