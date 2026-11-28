@@ -1,0 +1,46 @@
+draws 400 failed 0 fits 400
+                                         row    n  pct_cov  boot_ratio  wald_ratio  paired  se_paired  cov_diff    disc  se_diff  v4_ratio  v4_cov       z    anch  p_anch  p_anch_rowcov  se_paired_3200  se_diff_3200
+0   ate_regimen[treated vs control, cause1 @  400   0.9350      0.9586      0.9302  1.0305     0.0048    0.0100  0.0450   0.0106    0.9536  0.9372 -0.6007  0.9826  0.8309         0.9560          0.0017        0.0038
+1   ate_regimen[treated vs control, cause1 @  400   0.9300      0.9590      0.9438  1.0162     0.0034   -0.0150  0.0300   0.0086    0.9695  0.9407 -0.7686  0.9852  0.9475         0.0713          0.0012        0.0031
+2   ate_regimen[treated vs control, cause2 @  400   0.9250      0.9324      0.9268  1.0060     0.0049    0.0050  0.0400   0.0100    0.9800  0.9368 -1.6716  0.9859  0.8303         0.9630          0.0017        0.0035
+3   ate_regimen[treated vs control, cause2 @  400   0.9200      0.9390      0.9299  1.0099     0.0043   -0.0050  0.0250   0.0079    0.9771  0.9388 -1.2770  0.9867  0.9153         0.6223          0.0015        0.0028
+4      cif_regimen[control, cause1 @ t=1.12]  400   0.9325      0.9747      0.9521  1.0238     0.0053   -0.0075  0.0225   0.0075    0.9644  0.9370 -0.3343  0.9873  0.8439         0.2617          0.0019        0.0027
+5      cif_regimen[control, cause1 @ t=2.32]  400   0.9350      0.9668      0.9504  1.0173     0.0034    0.0050  0.0050   0.0035    0.9795  0.9442 -0.8016  0.9964  0.9944         0.9966          0.0012        0.0012
+6      cif_regimen[control, cause2 @ t=1.12]  400   0.9375      0.9639      0.9733  0.9904     0.0027   -0.0050  0.0150   0.0061    1.0026  0.9483 -0.8307  0.9929  0.9935         0.9892          0.0010        0.0022
+7      cif_regimen[control, cause2 @ t=2.32]  400   0.9400      1.0438      1.0436  1.0001     0.0025   -0.0125  0.0125   0.0056    1.0029  0.9513  1.0941  1.0031  0.9966         0.9323          0.0009        0.0020
+8      cif_regimen[treated, cause1 @ t=1.12]  400   0.9400      0.9912      0.9954  0.9958     0.0035   -0.0100  0.0200   0.0071    0.9830  0.9432  0.3695  0.9788  0.9167         0.5323          0.0012        0.0025
+9      cif_regimen[treated, cause1 @ t=2.32]  400   0.9375      0.9412      0.9391  1.0022     0.0036   -0.0050  0.0350   0.0094    0.9845  0.9460 -1.4463  0.9866  0.9776         0.9580          0.0013        0.0033
+10     cif_regimen[treated, cause2 @ t=1.12]  400   0.9175      0.9145      0.9230  0.9908     0.0056    0.0050  0.0600   0.0123    0.9811  0.9398 -1.9384  0.9721  0.7799         0.8107          0.0020        0.0043
+11     cif_regimen[treated, cause2 @ t=2.32]  400   0.9300      0.8970      0.9124  0.9831     0.0045    0.0025  0.0225   0.0075    0.9904  0.9378 -2.2684  0.9737  0.7601         0.8196          0.0016        0.0027
+                                            estimand  plug_in_pass
+0              cif_regimen[treated, cause1 @ t=1.12]         0.955
+1              cif_regimen[treated, cause1 @ t=2.32]         0.046
+2              cif_regimen[treated, cause2 @ t=1.12]         0.000
+3              cif_regimen[treated, cause2 @ t=2.32]         0.000
+4              cif_regimen[control, cause1 @ t=1.12]         0.447
+5              cif_regimen[control, cause1 @ t=2.32]         0.497
+6              cif_regimen[control, cause2 @ t=1.12]         0.526
+7              cif_regimen[control, cause2 @ t=2.32]         0.276
+8   ate_regimen[treated vs control, cause1 @ t=1.12]         0.311
+9   ate_regimen[treated vs control, cause1 @ t=2.32]         0.133
+10  ate_regimen[treated vs control, cause2 @ t=1.12]         0.000
+11  ate_regimen[treated vs control, cause2 @ t=2.32]         0.000
+family anchored 0.264059990050344 expected red 1.2134525516549366
+family anchored rowcov 0.003330754132719314 3.0869299121762275
+3200 anch 0.264 exp red 1.21 | ratio1 v4cov 0.484 | anch cov.95 0.53
+4000 anch 0.605 exp red 0.48 | ratio1 v4cov 0.778 | anch cov.95 0.775
+4800 anch 0.811 exp red 0.21 | ratio1 v4cov 0.9 | anch cov.95 0.9
+5600 anch 0.925 exp red 0.08 | ratio1 v4cov 0.967 | anch cov.95 0.957
+6400 anch 0.97 exp red 0.03 | ratio1 v4cov 0.987 | anch cov.95 0.982
+7200 anch 0.989 exp red 0.01 | ratio1 v4cov 0.996 | anch cov.95 0.993
+7600 anch 0.993 exp red 0.01 | ratio1 v4cov 0.997 | anch cov.95 0.995
+at_target 3200
+{'b1_in_sample': 580.0686216088634, 'b2_cross_fitted': 481.93727963875267} {'in_sample': 261.8124093040004, 'in_sample_per_fit': 1.3025493000199027, 'cross_fitted': 696.0674961010009, 'cross_fitted_per_fit': 3.463022368661696}
+chi2 14.551837342249314
+p 0.20394671977351353
+3200 rowdiff family 0.003 exp red 3.09
+5600 rowdiff family 0.065 exp red 1.55
+6400 rowdiff family 0.094 exp red 1.36
+7600 rowdiff family 0.147 exp red 1.14
+exclude1 at 3200: 10
+exclude1 at 6400: 10
