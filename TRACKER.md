@@ -76,7 +76,6 @@ order rows within a tier only.
 | ---: | ---: | --- | --- |
 | 5 | 2 | X91 survival targets across the estimators | delivered (Eric 2026-11-18: moves to roadmap-delivered); only the R `lmtp` comparator run is pending (row 40), queued behind the fix and X106 studies |
 | 7 | 2 | X6 continuous-time survival and competing risks | row 58, what X91 part G (merged #636) left open: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
-| 8 | 3 | X54 few-cluster intervals | parts (d), (f), (g) delivered by Fix-4 (#632) |
 | 14 | 3 | X11 remaining parts | |
 | 15 | 3 | X81, X80, X75 | |
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
@@ -93,10 +92,8 @@ references still resolve.
 
 ## In flight
 
-None outside the open rows below. The band-finite-sample wave 2 line closed: its `--decide` read
-**flip** under the paired rule on 2026-11-12 and was installed in cleverly-tmle 1fcb07ee (#629,
-record `tests/canonical/band-rerun-decision.json`); see `band-finite-sample-wave2-declaration.md`,
-"Result". Its legacy root files leave this repo in a later housekeeping PR.
+None outside the open rows below. Band-finite-sample wave 2 closed on 2026-11-28: it read flip
+under the paired rule and was installed with cleverly-tmle #629 (see `archive/INDEX.md`).
 
 ## Open rows
 
@@ -106,7 +103,6 @@ record `tests/canonical/band-rerun-decision.json`); see `band-finite-sample-wave
 | 43 | X94 PyTorch learners in the optional extra `cleverly[torch]`: MLP for any nuisance, a discrete-time cause-specific hazard network, the Deep LTMLE joint learner | reserved; Shirakawa et al. read (`X91-sources.md` 8.1); roadmap item X94, tier 5, rank 19c (Eric 2026-11-23) | none | plan |
 | 51 | Fix-7 study-design faults | waiting on each study's next regeneration; no standalone run | none | fold into the next regeneration of each study |
 | 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan `rows/X6/plan.md`; progress `rows/X6/progress.md` (copied 2026-11-28 from plans branch `claude/project-thread-jceyf4`). Merged: C (#664), assessment (#657), A (#723), B (#725), D (#730, bootstrap, every kind experimental), jump bound (#732), bootstrap declaration (#744), band-less bootstrap speedup (#746), in-sample supported from 1,000 units (#751), E1 and E2 continuous-time longitudinal TMLE with its study (#863, #871, #872; the one lost E2 fit accepted by exception, Eric 11-26). Open: the two bootstrap full runs on the local queue (items 62, 63), then their registration; F `concrete` R comparator (item 64, not blocking; code on `claude/x6-part-f` b2ff4a57); (a2) corrected first-quartile interval | cloud thread "Add continuous-time survival and competing risks" | register `continuous-survival-bootstrap` and `continuous-survival-bootstrap-cross-fitted` when items 62 and 63 land (this also frees X116 W1 and the X122 (a) bootstrap label); then PR F; then (a2) |
-| 60 | X54 Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | DONE: A (#658), B (#670, #675), C (#680, #690), D (#729, parts a, b, c), E (#749, part h). Residual (h) scope is a roadmap row. Progress copied 2026-11-28 from plans branch `claude/project-thread-49byk0` | none | `close-row X54` (next housekeeping PR) |
 | 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | PR 1 (#701), PR 2 (#738), PR 3 (#757) and PR 4a (#773: refusals recoded, F42, P1 leaves the roadmap) merged; `learned-rule-ep-declared` registered (#753). Open: PR 4b, the `ep-hte3` comparison artifact, declared on cleverly-tmle `claude/p1-pr4b` (2d5b4b49; R = 100 per cell, 20 for M1 and M2) | cloud thread "Extend EP learner compositions" | stage 2 run of `rows/P1/runner-brief-hte3.md` (queue item 65), then PR 4b and close-row |
 | 63 | X11 parts (j3), (k2), (f3): learned-rule TMLE value compositions (study estimand at an intermediate level; estimated observation weights; optimal-rule value with weights, strata, known regimes, in sample, intermediate). (b2) stays blocked | (j3), (k2), (f3) done: #654, #665 (rows T57); open only as the home of rows/X11/ for the remaining parts ((b2) blocked, (f4), (j4), (n2)) | unclaimed | claim a remaining X11 part, or close the row when X11 leaves the roadmap |
 | 73 | X106 Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | every part done (A, B, C1, C2, D #794 and #801, E, F, G, H #743, I, J1 to J3, K1 to K8, L); acceptance files under `rows/X106/<part>/`. Open: the part D follow-up, a learner memory allowance for the default library only, on cleverly-tmle `claude/x106-part-d` (559826fb, review REVISE answered) with held-out and resident-memory results on plans branch `claude/project-thread-o48jot` (3fd343f2, 2026-11-27) | cloud thread for the part D follow-up | review the follow-up's results, open its PR, merge on green; then close-row |
@@ -155,10 +151,8 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-19 07:4x: X6 PR A merged (cleverly-tmle #723): switched variance default, three continuous-time studies pass; next PRs B, D, F.
 - 2026-11-14 04:2x: P1 compositions opened (Eric's OK 04:14Z, via the coordinator) and claimed by cloud thread "Extend EP learner compositions" (p7j75p); first PR scoped to the natural-extension compositions.
 - 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
-- 2026-11-14 04:3x: X54 claimed by cloud thread "Add few-cluster intervals for TMLE" (49byk0), Eric's OK 04:14Z via the coordinator; remaining parts (a), (b), (c), (e), (h), (i); reading of Fang et al. (arXiv:2510.08438) requested.
 - 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
 - 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
-- 2026-11-14 05:2x: X54 plan rev 3 final after three review rounds (study design included); implementation of PR A starts.
 - 2026-11-14 06:0x: Fix-16 opened by the coordinator from the X11 PR 2 review finding (known treatment mechanism beside treatment- or outcome-dependent weights) and claimed by cloud thread "Fix weighted TMLE with known propensity" (jl10mo); rank 1d, a confirmed defect.
 - 2026-11-14 06:xx: P1 plan rev 2.1 final after three reviews; F42 reserved (cloud p7j75p): "EP learner theory", the theory-blocked EP claims (EP curve interval, CV sieve size, greedy final learner) and the repeated-row reporting owner, moved there in P1 PR 4.
 - 2026-11-14 08:1x: X11 PR 1 (j3, k2) merged as cleverly-tmle #654 (main cfe5678c); PR 2 (f3) implementation reviewed (no blockers), fixes applied; the known-g weighting defect went to Fix-16.
