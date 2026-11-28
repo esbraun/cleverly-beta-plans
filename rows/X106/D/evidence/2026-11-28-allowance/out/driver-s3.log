@@ -1,1 +1,6 @@
 c12-sdr1000-B40-traced ok 1331 s
+c7-mtp1000-R4-B40-traced ok 1220 s
+c10-mtp1000-split-B40-traced ok 543 s
+c12-sdr1000-B40-rss ok 642 s
+b1-sdr1250-B20-rss-r1 ok 483 s
+b1-sdr1250-B20-rss-r3 ok 468 s
