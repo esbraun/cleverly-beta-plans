@@ -266,7 +266,7 @@ the route's curve variance differs with and without the candidate; on `up` it st
 declared tolerance.
 
 **Rules.** No registered study, margin or default changes in Stage 4. Two Sonnet-medium cloud
-runners run the arms from `runner-brief-stage4.md` (runner 1: 4a, 4b, 4d, 4e, 4g; runner 2: 4c,
+runners run the arms from `runner-brief-stage4-r1.md` and `-r2.md` (runner 1: 4a, 4b, 4d, 4e, 4g; runner 2: 4c,
 4f) after the Opus re-review, with per-draw JSONL checkpoints and foreground polling. The docs PR
 (deliverable 1) goes now with the Stage 3 reading and does not wait for Stage 4.
 
