@@ -1,4 +1,4 @@
-# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 4)
+# X11 part (n2): the learned-rule omitted-variable bound in every setting, with limits and benchmark (plan, rev 5)
 
 Roadmap X11 in cleverly-tmle `docs/roadmap.md` ("### X11. Learned-policy follow-ups"; the
 omitted-variable paragraph at `:1086-1097` and the (n2) row at `:1102`). Base: cleverly-tmle
@@ -14,6 +14,19 @@ A parallel plan, `rows/X11/plan-f4-j4.md` rev 2, owns parts (f4) and (j4). It al
 the frozen `simulated_confounding` replay beside known regimes or a natural course. That refusal
 cites (n2) today, but it is replay work, so this plan does not touch it. Section 8 says how the
 two plans' PRs share lines.
+
+## Rev 5
+
+Rev 5 resolves the three minors and two nits of `plan-review-n2-r4.md`, all adopted. The edits
+touch only what the findings name.
+
+| finding | what changed | sections |
+| --- | --- | --- |
+| r4-1 (minor): the bracket proof assumes $\hat\lambda_{\rm hi} \ge 1$ | the bracket uses $\max(\hat\lambda_{\rm hi}, 1)$; the Jensen sentence is stated for the truth; W13 adds the review's `lowhi.py` law | 2.9, 4.5 |
+| r4-2 (minor): W17 (c) can go vacuous | (c) first asserts that O2's estimate reads experimental, and a registry-free check pins that the cap returns an `intermediate` reading unchanged | 4.6 |
+| r4-3 (minor): 3.2 says the OVB studies measured the estimate's interval | the rationale now says they measured coverage of the limits at cf_y 0.3, cf_d 0.2, and leaves the interval question to X82 | 3.2 |
+| r4-4 (nit): refusal wording and guard | "no defined treatment gain"; the guard is $\min_{i,a}\hat g_s = 0$, which covers $m = 1$ | 2.9, 4.5 |
+| r4-5 (nit): printed text changes | 3.4 says an in-sample learned-rule limit's text moves from `PLAIN_NONE` to the nearest-row text; no fixture at 415fca9 pins that text | 3.4 |
 
 ## Rev 4
 
@@ -560,21 +573,25 @@ regimes for which the short model is defined, those measurable in $W_{-j}$:
   $F(\lambda) = E[\max_a c_a(\lambda)] + \lambda - 1$, the per-row maximum over vertices plus the
   constant that the $-1$ terms leave. $F$ is nonincreasing because $E[1/g_s(d)] \ge 1$. Bisect on
   $F > \epsilon$ as above, but with its own upper bracket. The value's $\lambda_{\rm hi}$ is not a
-  bracket here. $\lambda_{\rm hi} \ge 1$ (Jensen gives $r_a g_s(a) \ge 1$), so the constant $\lambda - 1$
+  bracket here. In the population $\lambda_{\rm hi} \ge 1$ (Jensen gives $r_a g_s(a) \ge 1$), so the constant $\lambda - 1$
   keeps $F(\lambda_{\rm hi})$ positive on most laws: the review's `ncbracket.py` found
   $F(\lambda_{\rm hi}) > 0$ in 1,941 of 2,000. The bracket is
 
-  $$\lambda_{\rm hi}^{\rm nc} = \frac{\lambda_{\rm hi}m - 1}{m - 1}, \qquad m = P_n\big[1/\max_a\hat g_s(a \mid W_{-j})\big].$$
+  $$\lambda_{\rm hi}^{\rm nc} = \frac{\bar\lambda m - 1}{m - 1}, \qquad \bar\lambda = \max(\hat\lambda_{\rm hi}, 1), \qquad m = P_n\big[1/\max_a\hat g_s(a \mid W_{-j})\big].$$
 
-  It is valid for every deterministic $d$. $E\,r_d \le \lambda_{\rm hi}x$ with $x = E[1/g_s(d)] \ge m$, so the ratio
-  is at most $(\lambda_{\rm hi}x - 1)/(x - 1)$. That expression is nonincreasing in $x$ for
-  $\lambda_{\rm hi} \ge 1$, hence at most $\lambda_{\rm hi}^{\rm nc}$. `ncbracket.py` gives
-  $F(\lambda_{\rm hi}^{\rm nc}) > 0$ in 0 of 2,000 laws. When $m \le 1$ (one arm has short probability 1 at
-  every row), some rule has short $\nu^2_{s,d} - 1 = 0$, so the gain has no finite value, and the
-  benchmark refuses with INVALID_DECLARATION: "benchmark of the natural-course contrast has no
-  finite treatment gain here: without the named covariates the short mechanism gives one arm
-  probability 1 at every row, so the short contrast of some rule with the natural course
-  vanishes. Alternative: benchmark ey_optimal_rule[...] or a contrast with a known regime."
+  The estimate $\hat\lambda_{\rm hi}$ can fall below 1, since $\hat r_a$ and $\hat g_s$ come from separate
+  fits, so the bracket uses $\bar\lambda$. It is valid for every deterministic $d$.
+  $P_n r_d \le \hat\lambda_{\rm hi}x \le \bar\lambda x$ with $x = P_n[1/\hat g_s(d)] \ge m$, so the ratio
+  is at most $(\bar\lambda x - 1)/(x - 1)$. That expression is nonincreasing in $x$ because
+  $\bar\lambda \ge 1$, hence at most $\lambda_{\rm hi}^{\rm nc}$. `ncbracket.py` gives
+  $F(\lambda_{\rm hi}^{\rm nc}) > 0$ in 0 of 2,000 laws. When $\min_{i,a}\hat g_s(a \mid W_{-j,i}) = 0$, the gain
+  has no defined value: some $c_a$ is $\infty - \infty$, and at $m = 1$ (one arm has short probability 1
+  at every row) the rule equal to the natural course has ratio 0/0. This arises only with an
+  unbounded mechanism (`g_bounds` lower 0), since the short refit uses the fit's `g_bounds`. The
+  benchmark then refuses with INVALID_DECLARATION: "benchmark of the natural-course contrast has
+  no defined treatment gain here: without the named covariates the short mechanism gives some
+  arm probability 0 at some rows, so the short contrast of a rule with the natural course is
+  undefined. Alternative: benchmark ey_optimal_rule[...] or a contrast with a known regime."
 - $\text{gain}_D = \lambda^\star - 1$. This is CCNSS Remark 8's $G_{D,j} = \nu^2_s/\nu^2_{s,-j} - 1$ (v6,
   p. 28) taken at the worst regime of the class. The paper defines it for one functional, and the
   supremum over regimes is this plan's own step (`sources-n2.md` section 2).
@@ -649,8 +666,9 @@ sensitivity area of `tests/docs_map.py`.
   bias adjustment, given an estimate whose interval already reads supported.
 
   Every other reading is left as shipped, including the O1-O5 `ovb_limit` rows. Their own studies
-  measured the limit at the covered configuration, the estimate's interval included, so
-  capping them would withdraw direct evidence (`plan-review-n2-r3.md` finding 1). `evalue.py` is
+  measured coverage of these limits at the covered configuration (cf_y 0.3, cf_d 0.2), so
+  capping them would withdraw direct evidence (`plan-review-n2-r3.md` finding 1). Whether that
+  also speaks for the estimate's own interval is X82's question (section 9, question 8). `evalue.py` is
   not touched: the E-value refuses every learned-rule fit, so no E-value reading has these
   features.
 - `SensitivityElements` (`~:909-970`): new fields, documented under `Parameters`:
@@ -730,8 +748,12 @@ sensitivity area of `tests/docs_map.py`.
     Otherwise it returns `reading` unchanged. The sentence states what is known and claims
     nothing about other studies: "The estimate these limits adjust reads experimental, and a
     limit cannot read better than the estimate it adjusts, so these limits are descriptive."
-  - The shipped rows (O1-O5, E3, E4) and every shipped printed label are unchanged. No release
-    note is needed.
+  - The shipped rows (O1-O5, E3, E4) and every shipped label are unchanged. One printed text
+    changes: an in-sample learned-rule limit today finds no candidate row and prints
+    `PLAIN_NONE` (`_interpretation.py:1934`). Once S1's row exists, it takes the nearest-row
+    branch (`:1916-1932`) and prints "Covered: ... This fit differs on cross fitting". No
+    fixture at 415fca9 pins that text (`test_learned_rule_in_sample.py:195` asserts only
+    `limit_descriptive`, which stays true). No release note is needed.
 - `src/cleverly/_support_rows.py:1025`, `:1405`: drop the (n2) clauses.
 
 ### 3.5 Signatures that do not change
@@ -834,7 +856,9 @@ named minimum displacement.
   bound), and the shipped computation over deterministic rules matches a brute-force enumeration
   of rules to $10^{-6}$. $F(\lambda_{\rm hi}^{\rm nc}) \le 0$ holds on the W13 laws and on a law built so that
   $F(\lambda_{\rm hi}) > 0$ (one cell with $g_s = (0.5, 0.5)$ and $r = (2.2, 2.2)$, where $\lambda^\star = 1.2$ exceeds
-  $\lambda_{\rm hi} = 1.1$). The $m \le 1$ refusal is pinned. Mutation controls: (i) admitting stochastic regimes
+  $\lambda_{\rm hi} = 1.1$), and on the review's `lowhi.py` law ($\hat r_a\hat g_s = 0.9$ at every row, where
+  $\hat\lambda_{\rm hi} = 0.9$ and the bisection must return $\lambda^\star = 0.88$, not 0.72). The refusal at
+  $\min_{i,a}\hat g_s = 0$ is pinned, both at $m = 1$ and at $m > 1$. Mutation controls: (i) admitting stochastic regimes
   for this contrast, or using $\lambda_{\rm hi}$ as its bracket, makes the result differ from the
   brute-force enumeration, and the test must catch the mismatch; (ii) a
   sign-change root finder in place of the predicate bisection must fail on the contrast with
@@ -854,9 +878,12 @@ named minimum displacement.
   registered `ovb_limit` row covers the fit, and the bounded estimate reads `"experimental"`. The
   printed limit is unlicensed with `ESTIMATE_CAP_SENTENCE`, `limit_descriptive` is `True`, and
   the robustness value at the limit carries the same label. (b) The same with a supported
-  estimate: the limit is licensed. (c) Scoping: the shipped O2 row (`_SG_OVB_CELLS`, an
-  intermediate, whose estimate reads experimental at its covered configuration per the review's
-  `cap.py`) still prints licensed on its study's configuration. So do O4 and O5, and E3 and E4
+  estimate: the limit is licensed. (c) Scoping: the test first asserts that O2's estimate
+  (`_SG_OVB_CELLS`, an intermediate) reads `"experimental"` at its covered configuration, so a
+  later registry change fails loudly here rather than leaving the scope unpinned. The shipped O2
+  row then still prints licensed on its study's configuration. A registry-free check also pins
+  that `cap_by_estimate(licensed_reading, experimental_support, ("intermediate",))` returns the
+  reading unchanged. So do O4 and O5, and E3 and E4
   through `evalue.py`. (d) A sweep over every `_lr_rows` row, each with a synthetic experimental
   estimate: none prints licensed. Mutation controls: with the cap removed, (a) and (d) print
   licensed and the test must fail; with the feature scope removed (the cap applied to every

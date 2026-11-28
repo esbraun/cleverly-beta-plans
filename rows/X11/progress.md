@@ -15,3 +15,4 @@ One dated entry per step, newest last.
 - 2026-11-28 07:1x: plan-f4-j4 review (plan-review-f4-j4.md: 0 blockers, 2 major, 6 minor, 1 nit); rev 2 adopts all; repeat review next.
 - 2026-11-28 07:3x: plan-n2.md rev 1 written (study learned-rule-ovb-limits, about 16 CPU-h declared); plan review next. f4-j4 repeat review: 1 blocker, 1 major; rev 3 in progress.
 - 2026-11-28 07:4x: plan-f4-j4 reviews r3 (3 major), r4 (2 major), r5 (2 minor); rev 6 final. Implementation starts on cleverly-tmle claude/project-thread-wv3wzk.
+- 2026-11-28 08:1x: plan-n2 reviews r2 (1 major), r3 (1 blocker), r4 (minors only); rev 5 final. Implementation starts on cleverly-tmle claude/x11-n2 (worktree /home/user/cleverly-tmle-n2).
