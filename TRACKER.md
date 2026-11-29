@@ -203,4 +203,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 01:5x: Eric decided X81 Q1: parts (c) and (d) ship with unit tests only, no study (decision card).
 - 2026-11-29 04:1x: Fix-7 claimed by a cloud thread; standalone re-declarations planned instead of waiting for regenerations no row schedules.
 - 2026-11-29 04:1x: R1 claimed by cloud thread "Deliver R1 roadmap row" as row 103; source audit first.
+- 2026-11-29 04:3x: R1 source audit (`rows/R1/sources.md`): arXiv:2604.21721 has a v2 (2026-11-18) that the plan follows; 11 paper/code discrepancies recorded; Econometrica locator check sent to the local research thread.
 - 2026-11-29 04:1x: X2 claimed (row 104) by cloud thread "Deliver X2 roadmap row"; source audit next.
