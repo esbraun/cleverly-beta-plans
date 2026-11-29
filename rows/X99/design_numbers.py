@@ -1,6 +1,6 @@
 """X99 plan design numbers: laws P and Q at node 2, the exact EIF, and its Gateaux check.
 
-Run: python rows/X99/design_numbers.py  (numpy, scipy). Plan rev 1, sections 2.6 and 5.
+Run: python rows/X99/design_numbers.py  (numpy, scipy; about 3 s). Plan rev 2, sections 2.4 and 5.
 Part 1 prints the truths, the IC SDs, the later-node-drop SE ratio and the complete-case bias.
 Part 2 checks the derived EIF of section 2 against a complex-step Gateaux derivative of the
 functional computed from the trajectory table of law Q (pre-node censoring), at every point.
@@ -23,7 +23,7 @@ def make(pre_censor=False, linear=False, cens=True):
         # identity-scale outcome mean, blips linear in (1, L2, A1) at node 2 and (1,W) at node 1
         P['Y']=lambda w,a1,l2,a2,l3,a3: 0.2+0.1*w+0.15*l3+a1*(0.1+0.05*w)+a2*(0.12+0.1*l2-0.08*a1)+a3*(0.08+0.05*l3)
     else:
-        P['Y']=lambda w,a1,l2,a2,l3,a3: expit(-0.6+0.5*w+0.6*l3+0.4*a1+a2*(0.5+0.9*l2*a1-0.6*l2+1.5*w)+a3*(0.3+0.5*l3))
+        P['Y']=lambda w,a1,l2,a2,l3,a3: expit(-0.6+0.5*w+0.6*l3+a1*(0.4+1.2*w)+a2*(0.5+0.9*l2*a1-0.6*l2+1.5*w)+a3*(0.3+0.5*l3))
     return P
 def b(p,x): return p if x==1 else 1-p
 def mu2(P,w,a1,l2,a):  # E[Y(a1 natural, a, 0) | H2]
@@ -153,6 +153,43 @@ def beta_from_table(p, obs):
         f=phi2(h); M=M+pw*pa*pl*wt2(h)*np.outer(f,f); bb=bb+pw*pa*pl*wt2(h)*f*(mu(1)-mu(0))
     return np.linalg.solve(M,bb)
 
+def cv_bias(P):
+    """Node-2 bias of control C-V: stage-A regressions on (L2, A1) and later nodes, without W."""
+    T=list(trajectories(P))
+    def S(pred): return sum(p for p,o in T if pred(o))
+    beta,_=beta2(P)
+    def muV(l2,a1,a):
+        base=lambda o:o['c1']==1 and o.get('l2')==l2 and o['a1']==a1 and o.get('a2')==a and o.get('c2')==1
+        d=S(base); tot=0
+        for l3 in (0,1):
+            b3=lambda o:base(o) and o['l3']==l3
+            q3=lambda o:b3(o) and o['a3']==0 and o['c3']==1
+            tot+=S(b3)/d*S(lambda o:q3(o) and o['y']==1)/S(q3)
+        return tot
+    M=0;bb=0
+    for h,p in h2law(P):
+        f=phi2(h); g=muV(h[2],h[1],1)-muV(h[2],h[1],0)
+        M=M+p*wt2(h)*np.outer(f,f); bb=bb+p*wt2(h)*f*g
+    return np.linalg.solve(M,bb)-beta
+
+def pass_probabilities():
+    """SE-ratio row pass probability from each guide anchor, and the joint-Wald size rule."""
+    from scipy.stats import norm, beta as B
+    from scipy.optimize import brentq
+    z=norm.ppf(0.995)
+    def p(R,s): return 2*norm.cdf(0.07*np.sqrt(R)/s-z)-1
+    for anchor,(R0,p0) in (("0.80 at 1600",(1600,0.80)),("0.95 at 2400",(2400,0.95))):
+        s=brentq(lambda s:p(R0,s)-p0,0.1,3)
+        for R in (4000,4400):
+            print(f"  anchor {anchor}: R={R} row {p(R,s):.5f} family of 42 SE-ratio rows {p(R,s)**42:.3f}")
+    for R in (4000,4400):
+        from scipy.stats import binom
+        def inside(k):
+            lo=B.ppf(0.005,k,R-k+1) if k>0 else 0.0; hi=B.ppf(0.995,k+1,R-k)
+            return lo>=0.03 and hi<=0.07
+        pr=sum(binom.pmf(k,R,0.05) for k in range(R+1) if 0.02*R<k<0.08*R and inside(k))
+        print(f"  joint Wald size rule (99% Clopper-Pearson inside [0.03, 0.07]) R={R}: {pr:.4f}, 7 rows {pr**7:.3f}")
+
 if __name__=="__main__":
     for name,kw in [("P",dict()),("Q",dict(pre_censor=True))]:
         P=make(**kw); b2,_=beta2(P); _,m,v=eif2(P); _,_,v2=eif2(P,drop_later=True)
@@ -162,6 +199,9 @@ if __name__=="__main__":
         if kw:
             bcc,_=beta2(P,cond_c1=True)
             print("  complete-case bias",np.round(bcc-b2,4),"bias/SD n=4000",np.round((bcc-b2)/(sd/np.sqrt(4000)),2))
+    P=make(); print("P0 (no censoring) beta2",np.round(beta2(make(cens=False))[0],4),"(censoring does not move the truth)")
+    print("C-V node-2 bias",np.round(cv_bias(P),4),"bias/SD n=4000",np.round(cv_bias(P)/(np.sqrt(np.diag(eif2(P)[2]))/np.sqrt(4000)),2))
+    pass_probabilities()
     P=make(pre_censor=True); T=list(trajectories(P)); obs=[o for _,o in T]
     p0=np.array([p for p,_ in T],dtype=complex); eps=1e-20; gap=0.0
     for i in range(len(T)):
