@@ -1,0 +1,4 @@
+p1: 2 replicates need >= 500 passes: [148, 958]
+  rep 148 cap 2000: passes 2000 (cap reached)
+  rep 148 cap 10000: passes 10000 (cap reached)
+(run stopped by the reviewer during the 40,000-pass refit of replicate 148; h1+p1 not replayed)

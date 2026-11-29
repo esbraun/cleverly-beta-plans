@@ -27,8 +27,8 @@ for f in sys.argv[1:]:
         flag = np.any(np.abs(mo) - z * se > 0.123); flag_d = np.any(np.abs(mo - tr) - z * se > 0.123)
         lb = abs(mo[k]) - 1.645 * se
         passes = re.search(r"passes p50 (\d+) p90 (\d+) p99 (\d+)", l); mx = re.search(r"max passes (\d+)", l)
-        unc = re.search(r"unconverged (\d+)", l); nw = re.search(r"max Newton steps per tilt (\d+)", l)
-        extra = (f" passes p50/p90/p99/max {'/'.join(passes.groups())}/{mx.group(1)} unconverged {unc.group(1)}" if passes else "") + (f" Newton max {nw.group(1)}" if nw else "")
+        unc = re.search(r"at the cap of \d+ (\d+)", l) or re.search(r"unconverged (\d+)", l); nw = re.search(r"max Newton steps per tilt (\d+)", l)
+        extra = (f" passes p50/p90/p99/max {'/'.join(passes.groups())}/{mx.group(1)} at cap (or >= 499 in older files) {unc.group(1)}" if passes else "") + (f" Newton max {nw.group(1)}" if nw else "")
         print(f"  {cell:9s} largest {keys[k]} {mo[k]:+.3f} (minus truth {mo[k]-tr[k]:+.3f}); "
               f"consistent-rule flag {bool(flag)} / minus-truth flag {bool(flag_d)}; "
               f"must-fail P(disc) at 95% lower bound {lb:.3f}: {pdisc(lb, 2000):.4f};{extra}")

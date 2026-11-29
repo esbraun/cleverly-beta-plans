@@ -1,0 +1,17 @@
+162 rows (expect 162)
+rows whose 99% upper |bias| reaches 0.25 (unflagged by the plan's rule): [('S h1+r1 [4]', np.float64(0.266))]
+R=2000: family P plug-in 0.628  predictive 0.494  plug-in minus-truth 0.965
+R=4400: family P plug-in 0.959  predictive 0.758  plug-in minus-truth 1.000
+R=6000: family P plug-in 0.993  predictive 0.816  plug-in minus-truth 1.000
+R=8000: family P plug-in 0.999  predictive 0.856  plug-in minus-truth 1.000
+worst row S h1+r1 [4] mean -0.185 minus truth -0.152; 99% interval [-0.266, -0.104]
+  P(equiv) at R=4400 if true |b| = 0.185: 0.959
+  P(equiv) at R=4400 if true |b| = 0.2: 0.771
+  P(equiv) at R=4400 if true |b| = 0.217: 0.349
+  P(equiv) at R=4400 if true |b| = 0.23: 0.106
+  P(equiv) at R=4400 if true |b| = 0.25: 0.005
+rows with |mean| > 3 MC SE: [('S h1 [4]', np.float64(-0.106)), ('S q1+h1 [4]', np.float64(-0.125)), ('S h1+r1 [3]', np.float64(0.104)), ('S h1+r1 [4]', np.float64(-0.185)), ('S h1+p1 [4]', np.float64(-0.118)), ('S0 h1 [4]', np.float64(-0.102)), ('S0 h1+p1 [4]', np.float64(-0.115)), ('S0 b2+p2 [4]', np.float64(-0.097))]
+R=4400: plug-in for noise rows x predictive for the clear rows: 0.759
+R=6000: plug-in for noise rows x predictive for the clear rows: 0.817
+R=8000: plug-in for noise rows x predictive for the clear rows: 0.856
+R=13200: plug-in for noise rows x predictive for the clear rows: 0.901
