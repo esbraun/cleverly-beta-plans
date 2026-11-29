@@ -1,6 +1,6 @@
 # R1 plan: nested Riesz engine and initial catalog
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 cleverly-tmle base `305c37c` (main). Every `file:line` below is at that commit; `S` is
 `src/cleverly/`. Roadmap: `docs/roadmap.md` R1 (lines 1893-2058), R2 (2059-2065), "Eligibility"
@@ -20,7 +20,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | --- | --- | --- |
 | governing nested source | Balkus et al. v2: Theorem 2, Remark 1, Algorithm 1, Remark 2 | v2 fixes v1's Theorem 2 and Algorithm 1 (D1, D2) |
 | direct learner | CNS minimum-distance Lasso (3.7) with one scalar penalty of the printed Appendix A form times a slowly diverging factor, columns scaled to unit second moment, `c1` by CV **inside each outer training fold** from `{5/4, 1, 3/4, 1/2, 3/8, 1/4}`; the Appendix A loadings only as an experimental option | the only sourced learner with a rate theorem (CNS Theorems 1-2); the scalar penalty is the configuration the theorems analyse, and the factor meets their Assumption 5. Theory does not fix the scale, so the grid is an empirical choice that brackets the prototype's best penalties (2.4, D20-D22) |
-| default dictionary | a **dense, bounded** sieve: the full tensor product of cosine bases of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; `J(n) = max(4, floor(n_train^{1/5}))` terms per column; refused above 4,096 columns (R-D4); studied up to two continuous columns and four categorical levels | CNS Assumption 1 needs a span that becomes dense in `L2(X_j)`, which an additive one does not; Assumptions 4 and 8 need columns bounded uniformly in `p`, which a scaled local B-spline basis is not; bounded columns cost about 40% in fitted error against a fixed cubic tensor at n = 4,000 (2.4, 6.4) |
+| default dictionary | a **dense, bounded** sieve: the full tensor product of cosine bases of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; `J(n) = max(4, floor(n_train^{1/5}))` terms per column; refused above 4,096 columns (R-D4); studied with two continuous columns and two categorical levels, or one continuous column and four levels (`p <= 51`) | CNS Assumption 1 needs a span that becomes dense in `L2(X_j)`, which an additive one does not; Assumptions 4 and 8 need columns bounded uniformly in `p`, which a scaled local B-spline basis is not; bounded columns cost about 40% in fitted error against a fixed cubic tensor at n = 4,000 (2.4, 6.4) |
 | nested direct learning | each stage `alpha_t` (Theorem 2), never `omega_t` directly (Remark 1) | each stage is a single bounded linear functional with CNS's rate theorem; no rate theorem for direct `omega_t` was read (2.5) |
 | submodel | Algorithm 1 clever-covariate submodel by default; `submodel="weighted"` (sign regressor, magnitude in the loss weight) as an option | Algorithm 1 is the source and handles signed representers; the weighted form is exactly the shipped LTMLE update and makes LTMLE parity an identity (2.6, 4.2) |
 | fluctuation coefficient | one pooled `epsilon` per stage group on cross-fitted predictions | Algorithm 1 and the shipped convention; CNS (3.2)'s per-fold `epsilon` is not adopted (D9) |
@@ -28,7 +28,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | default representer | `DirectRiesz()` | `method="tmle"` already is the analytic estimator; analytic Riesz is the parity route (3.3, Q1) |
 | linear remainder | analytic: product at every stage. Direct with the default sieve: product, under CNS Assumptions 1-11 as its Theorems 1 and 3 list them, Remark 2 and an approximation-rate product (2.7). Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
 | catalog | ships the initial point and longitudinal cells for analytic and direct; every other estimand and design that reaches the availability hook has a named pre-fit record, and an unrecognized one is refused by default | 1.2, 1.3 |
-| studies | four Python studies on per-row pilots; provisional R = 3,200; about 323 CPU-hours estimated, **411 budgeted** (pilots included), plus a 48 CPU-hour contingency for pilot extensions; one RieszCML comparator phase, local and pending | 5 |
+| studies | four Python studies on per-row pilots; provisional R = 3,200; about 326 CPU-hours estimated, **414 budgeted** (pilots included), plus a 48 CPU-hour contingency for pilot extensions; one RieszCML comparator phase, local and pending | 5 |
 | PR | one cleverly-tmle PR, six gated commits; pilots and studies start on two frozen heads | 8 |
 
 ## 0. Sources read
@@ -169,7 +169,7 @@ reason, condition text, alternative, roadmap.
 | point `RiskRatio` (2630), `OddsRatio` (2658) | ships | ships | stack of means, shipped log-scale delta (`S inference/delta.py:684,701`); binary outcome only, the shipped refusal otherwise |
 | the point rows above with the outcome missing at random | ships | ships | one stage per arm with a composed representer (treatment and observation components); unobserved rows get the plug-in update |
 | point `ModifiedTreatmentPolicy`, `ModifiedTreatmentPolicyEffect` on a scalar continuous dose with `Shift` (`S interventions/policy.py:270`) or `Scale` (350), each uncapped or with a declared numeric cap, or `Piecewise` (588), whose pieces are `(lower, upper, map)` with an uncapped `Shift` or `Scale` map (`policy.py:620-627` enforces it) | ships | ships | one member per policy, moment map `m(W,f) = f(d(A,W),W)` |
-| point `ModifiedTreatmentPolicy`, `ModifiedTreatmentPolicyEffect` on a scalar continuous dose with a deterministic `ModifiedPolicy(pieces=...)` (692) of `Piece`s (428) without `to_atom`, each with its declared `inverse` and `derivative`, and no `randomizer` | ships | ships | as above; the ratio is Díaz et al. (2023) Equation (3) through `PolicySet`. P-smooth (5.3) is this row |
+| point `ModifiedTreatmentPolicy`, `ModifiedTreatmentPolicyEffect` on a scalar continuous dose with a deterministic `ModifiedPolicy(pieces=...)` (692) of `Piece`s (428) without `to_atom`, each either an identity piece (`map=None`, `Piece.is_identity`; inverse the identity, derivative 1) or a mapped piece with its declared `inverse` and `derivative`, and no `randomizer` | ships | ships | as above; the ratio is Díaz et al. (2023) Equation (3) through `PolicySet`. P-smooth (5.3) is this row; so is the class docstring's "halve above 4" (`policy.py:705-712`), an identity piece and one mapped piece |
 | longitudinal `RegimeMean`, `RegimeContrast` with static or deterministic dynamic regimens, end-of-study outcome, censoring | ships | ships | one stage per node, stored innermost first; cross-fitting required (R-L1) |
 | smooth contrasts of the shipping rows | ships | ships | existing delta method |
 | custom nonlinear functional | refused | refused | R-X6, at `NestedFunctional` construction |
@@ -353,7 +353,11 @@ On law DL the optimum sits higher on the control arm, between 1 and 3/4 (fixed 1
 treated arm (0.223, 0.177, 0.144), and the CV errors are 0.235, 0.181, 0.145 (treated) and 0.252, 0.194, 0.155 (control)
 (`napoint.py DL 200`). The lower edge does not bind: below 1/4 the error rises on both NA arms at
 n = 2,000 and on the control arm at 4,000, and is flat on the treated arm at 4,000 (fixed 1/4,
-3/16, 1/8: 0.124, 0.125, 0.130; `proto/rev3/gridedge.py 100`). The rev-2 grid
+3/16, 1/8: 0.124, 0.125, 0.130; `proto/rev3/gridedge.py 100`). The CV selections do pile up at
+that edge where the error curve is flat: 1/4 in 103 of 200 draws on NA's treated arm at
+n = 4,000, and in 193 to 200 of 200 at every rung for the additive control dictionary on DL's
+treated arm, whose error is floor-dominated. Neither costs error, so the pilots' selection counts
+(5.1) are expected to show the same pile-up. The rev-2 grid
 `{5/4, 1, 3/4, 1/2}` would have pinned NA's treated arm at its lower edge. T-PENSCALE pins the
 formula and the grid.
 
@@ -435,7 +439,8 @@ at the fit's largest training size, so the cap `min(size, basis.max_size)` of `S
 training fold (a nuisance construction, not an estimand basis, so `SAMPLE_BASIS_REFUSAL`,
 `S bases.py:73`, does not apply) and stored. When `p` would exceed 4,096 at the training size, the
 fit refuses before any learner (R-D4): at `J = 4` that is six continuous columns, or five with four
-joint categorical levels. The studies reach two continuous columns and four levels (6.4).
+joint categorical levels. The studies reach two continuous columns with two levels, or one with
+four levels (`p <= 51`; 6.4).
 
 **Why cosine and not B-splines.** CNS Assumption 4 (`sup_j |b_j(X)| <= C`) and Assumption 8
 (`max_j |m(W, b_j)| <= C`) hold `C` fixed as `p` grows, and Assumption 3 bounds the largest
@@ -664,12 +669,14 @@ The evidence sees `A_n` directly: on law NA (5.2) a main-terms logistic `Q` has 
 that does not vanish, so `A_n` is a nonvanishing bias whenever the dictionary misses `alpha_0`. The
 rev-1 additive dictionary there has limit ATE bias 2.41 SD at `n = 4,000` (`dense.py`), and the
 default cosine tensor 0.011 SD at `J = 4` and 0.013 at `J = 5` (`cosine2.py`). With an outcome
-fit whose population limit is `Q_0` (a correctly specified GLM, or `FLEX` as declared in 5.1 on
-the `riesz-direct` laws), the limit of `A_n` is zero up to that fit's own limit error, and its
+fit whose population limit is `Q_0` or converges to it (a correctly specified GLM, or `FLEX` as
+declared in 5.1), the limit of `A_n` is zero up to that fit's own limit error, and its
 leading term is the mean-zero root-n term `c'(beta_n - beta)` that the curve omits, so it moves the
 SE ratio, not the bias. With the declared `FLEX` (vanishing penalty) the additive dictionary on NA
-has a limit ATE bias of 0.0015-0.0017 SD and an SE ratio of 1.053 at every rung, and the fixed
-main-terms dictionary on DL-point 0.0005-0.0006 SD and 1.033-1.037 (`proto/rev3/flexvar3.py`). A
+has a limit ATE bias of 0.0015-0.0017 SD and an SE ratio of 1.053 at every rung
+(`proto/rev3/flexvar3.py`). On kinked DL-point (5.3), where `FLEX`'s limit misses `Q_0` by at most
+0.006, the fixed main-terms dictionary gives -0.0008 to +0.0031 SD and 1.030-1.033
+(`proto/rev4/kink.py`). A
 penalty that does not vanish breaks this: the rev-2 declaration (`1e-3` per observation) has a
 limit 0.05-0.11 away from `Q_0` per arm and a plug-in ATE bias of -1.3 to -5.1 SD
 (`proto/review2/flexridge.py`). The studies therefore detect a non-dense dictionary through the
@@ -898,7 +905,8 @@ association falls back to `rtol=1e-14` with the floor, recorded in the test.
   longitudinal, binned survival, continuous survival, trial; with and without `intermediate`,
   `msm=`, horizons, separable and stochastic regimens; on the continuous dose, one policy of each
   kind: `Shift` and `Scale` uncapped and capped, a tuned cap, `Piecewise`, a continuous
-  `ModifiedPolicy` of `Piece`s, one with a `to_atom` piece, one with a `randomizer`; on the
+  `ModifiedPolicy` of one mapped `Piece`, one of an identity piece and a mapped piece (the
+  `policy.py:705-712` example), one with a `to_atom` piece, one with a `randomizer`; on the
   categorical treatment, a label-map `ModifiedPolicy`). It
   asserts that the `riesz_tmle` record is available exactly for the shipping rows of 1.2 and
   otherwise equals the row's record; that a functional no row matches gets R-G0 (a synthetic
@@ -941,9 +949,13 @@ fixture laws have indicator stages (T-STAR-INERT).
   `gridedge.py R` (penalties below the grid), `flex.py R [rev2]` (`FLEX`'s population limit and
   finite-sample error and remainder), `flexvar3.py` (expected readings of C-fixed and R-additive
   with the declared `FLEX`), `cost6.py LEVELS` (default-tuning cost) and `flexcost.py` (`FLEX`
-  cost). The review's scripts in `rows/R1/proto/review2/` (`rate.py`, `qwarm.py`,
-  `qwarm_add.py`, `flexridge.py`, `flexrem.py`, `scoresd.py`, `cos_vs_bs.py`, `limitfluct.py`) are
-  cited where used. The rev-2 scripts `flexbias.py`, `flexvar.py`, `qwrong_cos.py`, `cost4.py`
+  cost). In `rows/R1/proto/rev4/`: `kink.py R` (the kinked DL-point outcome: `FLEX`'s limit
+  error per `k`, the finite-sample remainder, the outcome-limit check and its mutation witness,
+  and C-fixed's expected reading on DL-point; `flex.py` and `flexvar3.py` read DL-point without
+  the kink, so for DL-point they now serve only the DL-na and rev-2 comparisons). The review's
+  scripts in `rows/R1/proto/review2/` (`rate.py`, `qwarm.py`, `qwarm_add.py`, `flexridge.py`,
+  `flexrem.py`, `scoresd.py`, `cos_vs_bs.py`, `limitfluct.py`) and `rows/R1/proto/review3/`
+  (`fluct.py`, `flexmut.py`, `flexspan.py`) are cited where used. The rev-2 scripts `flexbias.py`, `flexvar.py`, `qwrong_cos.py`, `cost4.py`
   measure the rev-2 `FLEX` or the rev-2 grid and are superseded by `flex.py`, `flexvar3.py`,
   `napoint.py` and `flexcost.py`. Every design test recomputes its numbers from the law; the
   scripts are not inputs to any study.
@@ -986,31 +998,57 @@ fixture laws have indicator stages (T-STAR-INERT).
   ladder's 900, 1,800 and 3,600 training rows, and growing without bound), fitted by Newton's
   method on the **summed** loss plus `(1e-3/2) ||beta||^2`. The total penalty is fixed, so the
   per-observation penalty `5e-4/m` vanishes, and `FLEX` is a consistent sieve.
-  - On DL-point, DL-mar and DL-na each regression's logit is a polynomial of degree at most 2 in
-    the uniformly distributed covariates, so it lies in the span at every `k`. The population
-    limit (quadrature, `proto/rev3/flex.py`, part A) is within 0.0001 of `Q_0` per arm and rung,
-    and the remainder it implies with the projection `alpha-bar_p` is at most 0.0002 SD. On
-    DL-mtp `A = F_A^{-1}(u)` is not a cubic in `u`, so the span holds `Q_0` only approximately;
-    the computed limit error is below `1e-5` (outcome SD 1) and the implied remainder below
-    `1e-4` SD.
-  - Finite sample (`flex.py 20`, training fold 0.9 n, default representer fitted on the same rows):
-    `||Q-hat - Q_0||` is 0.084, 0.073, 0.064 (DL treated arm) and 0.091, 0.079, 0.070 (NA) at
-    n = 1,000, 2,000, 4,000, and the direct remainder `E[g_a (alpha-hat - alpha_0)(Q_0 - Q-hat)]`
-    of the ATE is -0.04, -0.03, -0.06 SD (DL; MC SE 0.09, 0.05, 0.05) and -0.01, -0.05, -0.02 SD
-    (NA; MC SE 0.06, 0.04, 0.03): no departure from zero, against the 0.25-SD bias gate.
-  - Why this basis and penalty. The rev-2 declaration (penalty `1e-3` per observation,
+  - **Where `FLEX` approximates.** DL-point and DL-mar carry an outcome term outside the span at
+    every finite `k`: the kink `1.6 max(0, W1 - 0.2)` (5.3), placed at `u = 0.6`, off every knot
+    of the rule at the ladder. `FLEX`'s population limit there (quadrature split at the kink,
+    `proto/rev4/kink.py 40`, part 2) is 0.0058, 0.0048 and 0.0026 from `Q_0` on the treated arm
+    and 0.0047, 0.0044, 0.0021 on the control arm at `k = 0, 1, 2`: nonzero, and falling across
+    the ladder. (It is not monotone in `k` beyond the ladder, 0.0033 at `k = 3`, because the knots
+    move relative to the kink; the design test reads only the declared rungs.) A threshold term
+    was rejected because its limit error does not fall across the ladder (0.0134, 0.0138 at
+    `k = 1, 2` for `0.6 1(W2 > 0.3)`, part 1), and a smooth `sin` term because it is approximated
+    too well (`proto/review3/flexspan.py`).
+  - **Where it holds `Q_0`.** On DL-na each logit is a polynomial of degree at most 2 in
+    `u = (W + 1)/2`, so it lies in the population span at every `k`; the limit is within 0.0001 of
+    `Q_0` per arm and rung (`proto/rev3/flex.py`, part A). On DL-mtp `A = F_A^{-1}(u)` is not a
+    cubic in `u`, so the span holds `Q_0` only approximately (limit error below `1e-5`, outcome SD
+    1). In both cases the span statement is about the population transform: the fitted basis reads
+    the training fold's empirical ECDF, so in finite samples it holds only up to the ECDF's
+    `O_P(m^{-1/2})` error.
+  - **Finite sample** (training fold 0.9 n, default representer fitted on the same rows):
+    `||Q-hat - Q_0||` is 0.074, 0.068, 0.058 (kinked DL-point, treated arm; `kink.py 40`) and
+    0.091, 0.079, 0.070 (NA; `flex.py 20`) at n = 1,000, 2,000, 4,000. The direct remainder
+    `E[g_a (alpha-hat - alpha_0)(Q_0 - Q-hat)]` of the ATE is +0.06, -0.04, -0.03 SD (DL-point;
+    MC SE 0.09, 0.03, 0.03) and -0.01, -0.05, -0.02 SD (NA; MC SE 0.06, 0.04, 0.03): no departure
+    from zero, against the 0.25-SD bias gate.
+  - **Why this basis and penalty.** The rev-2 declaration (penalty `1e-3` per observation,
     `k(n) = max(3, floor(n^{1/5}) + 1)`) is inconsistent: its limit is 0.05-0.11 from `Q_0` per
     arm, with plug-in ATE bias -1.3 to -5.1 SD (`flex.py` part A, as `proto/review2/flexridge.py`).
-    Keeping its knot rule with the vanishing penalty gives 128-200 columns per arm against 400-2,000
-    rows: `||Q-hat - Q_0||` 0.11-0.18 and an NA remainder of +0.29 SD (MC SE 0.05) at n = 1,000
-    (`flex.py 10 rev2`). The rev-3 rule keeps 32-72 columns per arm at the ladder.
-  - Every `riesz-direct` design test computes, per arm and rung, `FLEX`'s population limit by
-    quadrature at the declared penalty (`1e-3/m` per unit mass) and requires
-    `||Q-bar - Q_0|| <= 0.005` and an implied remainder
-    `|E[(alpha-bar_p - alpha_0)(Q_0 - Q-bar)]| <= 0.05` SD for every gated estimand; the rev-2
-    per-observation penalty fails it (mutation witness).
-  - `FLEX` tests the direct representer beside a consistent outcome fit of moderate dimension, not
-    beside a slow one. No default Super Learner (90 s per fit at n = 2,000, measured in rev 1).
+    Keeping its knot rule with the vanishing penalty gives 128-200 columns per arm against
+    400-2,000 rows: `||Q-hat - Q_0||` 0.11-0.18 and an NA remainder of +0.29 SD (MC SE 0.05) at
+    n = 1,000 (`flex.py 10 rev2`). The current rule keeps 32-72 columns per arm at the ladder.
+  - **Outcome-limit check** (every `riesz-direct` design test). It computes `FLEX`'s population
+    limit `Q-bar` per arm and rung by quadrature at the declared penalty (`1e-3/m` per unit mass)
+    and requires two things:
+    1. a rate check. On DL-point and DL-mar, `||Q-bar - Q_0||` is positive at every rung and falls
+       strictly across the three rungs, per arm. On DL-na and DL-mtp, where `Q_0` is in the span,
+       it is at most 0.005;
+    2. an outcome-limit remainder: for every gated estimand and rung, the mean over draws of
+       `E[(alpha-hat - alpha_0)(Q_0 - Q-bar)]` with the **fitted** default representers is at most
+       0.10 SD in absolute value. The fits come from the calibration pilot at n = 4,000 and from a
+       representer-only pilot of 200 draws at n = 1,000 and 2,000 (5.3), each of which stores
+       `rho`, scales and knots.
+
+    On kinked DL-point the statistic is +0.0022, +0.0113 and +0.0029 SD (MC SE at most 0.0024),
+    and its Cauchy-Schwarz cap `||alpha-hat - alpha_0|| ||Q-bar - Q_0||` is 0.158, 0.117 and
+    0.067 SD (`kink.py 40`). The rev-2 per-observation penalty at the current knots fails both
+    parts, so it is the mutation witness. Its limit error rises with `k` (0.052, 0.071, 0.085 on the
+    treated arm), and its statistic is +0.13, +0.32 and +0.31 SD (MC SE 0.14, 0.04, 0.04).
+  - **Scope.** `FLEX` tests the direct representer beside a consistent cubic-spline sieve of
+    moderate dimension. Its limit error is nonzero and falling on DL-point and DL-mar, but it is
+    small (at most 0.006). The studies do not cover a data-adaptive learner whose error converges
+    more slowly or carries a larger bias, such as Super Learner or boosting, and 6.4 says so. No
+    default Super Learner (90 s per fit at n = 2,000, measured in rev 1).
 - Red-cell reading, declared before each run: guide/studies.md "Red cells" verbatim. A calibration
   row is a finite-sample red only if its SE-ratio 99% interval contains 1, its coverage is
   consistent with 0.95, and the diagnosis finds no defect; it then goes to `reporting` with an owner
@@ -1107,14 +1145,18 @@ fixture laws have indicator stages (T-STAR-INERT).
   **67 CPU-h** at R = 3,200, **budget 85**, plus 8.4 CPU-h per further 400 draws. R phase: about
   1 CPU-h, local.
 
-### 5.3 `riesz-direct`: direct consistency and coverage beside a flexible outcome fit (gated)
+### 5.3 `riesz-direct`: direct consistency and coverage beside a sieve outcome fit (gated)
 
 - **Laws.**
   - DL-point: `W1, W2 ~ U(-1,1)`, `W3 ~ Bern(0.5)`;
     `g = expit(0.3 + 0.9 W1 - 0.7 W2 + 0.8 W1 W2 + 0.3 W3 + 0.6 sin(pi W1))`;
-    `Y ~ Bern(expit(-0.4 + 0.8 A + 0.7 W1 + 0.9 W2^2 - 0.7 A W2 + 0.4 W3 + 0.6 W1 W2))`. Dense
-    projection error 0.055 / 0.036 at `J = 4` / 5 (`cosine.py`); rev-1 additive floor 0.142
-    (`dense.py`).
+    `Y ~ Bern(expit(-0.4 + 0.8 A + 0.7 W1 + 0.9 W2^2 - 0.7 A W2 + 0.4 W3 + 0.6 W1 W2
+    + 1.6 max(0, W1 - 0.2)))`. The kink is outside `FLEX`'s span (5.1). ATE 0.1533, efficient
+    variance 1.099 (`proto/rev4/kink.py`). Truths integrate `W1` on `[-1, 0.2]` and `[0.2, 1]`
+    separately, so Gauss-Legendre stays exact to its order across the kink. The representer
+    depends only on `g`, so the dense projection error is 0.055 / 0.036 at `J = 4` / 5
+    (`cosine.py`), the rev-1 additive floor is 0.142 (`dense.py`), and the `napoint.py DL`
+    errors of 2.4 are unchanged.
   - DL-mar: DL-point plus `C ~ Bern(expit(1.2 - 0.6 A + 0.5 W2))`, outcome observed when `C = 1`.
   - DL-mtp (bounded density ratio): `W1 ~ U(-1,1)`, `W3 ~ Bern(0.5)`; `A | W` on `[0, 1]` with
     density `g(a | w) = 1 + theta(w)(a - 1/2)`, `theta(w) = 1.2 tanh(0.9 W1 + 0.6 W3 - 0.3)`, so
@@ -1144,7 +1186,7 @@ fixture laws have indicator stages (T-STAR-INERT).
   | DL-mtp P-smooth | D-sieve | default | calibration at n = 4,000; bias at every rung; representer error and its slope reported |
   | DL-mtp P-cap | D-sieve | default | `reporting`: "outside the approximation-rate condition: the ratio jumps at the cap, and its series approximation error falls slowly (0.17 at `J = 4, 5`)" |
   | DL-na | R-additive (same draws) | rev-1 additive dictionary as a fixed `Sieve` | must **fail** the representer level, with certainty (below); also reports bias, SE ratio and coverage of the would-be interval against its expected reading: limit ATE bias 0.0015-0.0017 SD and SE ratio 1.053 at every rung (`proto/rev3/flexvar3.py`) |
-  | DL-point | C-fixed (same draws, `reporting`) | fixed main-terms dictionary | expected reading, computed by the design test with the `flexvar3.py` method and the declared `FLEX`: limit ATE bias 0.0005-0.0006 SD and SE ratio 1.033-1.037, the ratio of the omitted term `c'(beta_n - beta)`. The driver reads the stored curve for the would-be interval (study-only access) |
+  | DL-point | C-fixed (same draws, `reporting`) | fixed main-terms dictionary | expected reading, computed by the design test with the `flexvar3.py` method and the declared `FLEX` at its limit on the kinked law: limit ATE bias -0.0008, +0.0031 and +0.0018 SD and SE ratio 1.030, 1.033, 1.033 at the three rungs (`kink.py`, part 3), the ratio of the omitted term `c'(beta_n - beta)`. The driver reads the stored curve for the would-be interval (study-only access) |
   | DL-point | D-appendix (same draws, `reporting`) | default dictionary, `tuning="appendix"` | the experimental A.1.1 tuning beside the default: bias, SE ratio, coverage and the representer error, read against D-sieve; no gate, because no theorem read covers it (D22) |
   | DL-point | C-invalid | default | plug-in-only SE must **fail** calibration |
 
@@ -1177,6 +1219,9 @@ fixture laws have indicator stages (T-STAR-INERT).
   check of 5.1 (below 0.10 at every rung) and D-Qwrong's paired gate (5.2) cover the rest. Its
   pass probability for D-sieve is computed from the DL-na calibration pilot at n = 4,000, which
   stores the same errors; the design test requires at least 0.95 for each arm.
+- **Representer-only pilot.** 200 draws at n = 1,000 and 2,000 per gated law, on the stream
+  `riesz-direct-rpilot`, fit the default representers only (no outcome, no targeting). With the
+  n = 4,000 calibration pilot they give the outcome-limit check of 5.1 its fitted representers.
 - **Calibration family** K = 4 rows (DL-point, DL-mar, DL-mtp P-smooth, DL-na), sized from pilots.
 - **Comparator:** none exists for a direct minimum-distance representer in a TMLE; the record
   states the absence and the instruments that replace it (4.3).
@@ -1184,7 +1229,8 @@ fixture laws have indicator stages (T-STAR-INERT).
   it): DL-point D-sieve 19.8 s, C-fixed 19.8 s, D-appendix 19.8 s, `FLEX` 3 s; DL-mar 22.8 s;
   DL-mtp (two members) 22.8 s; DL-na D-sieve and R-additive 42.6 s; C-invalid (n = 4,000) 9.8 s;
   total about 160 s, so **142 CPU-h** at R = 3,200, **budget 178**, plus 17.8 CPU-h per further
-  400 draws.
+  400 draws. The representer-only pilot costs 4 laws x 2 members x (2.1 + 3.4) s = 44 s per draw,
+  2.4 CPU-h for its 200 draws.
 
 ### 5.4 `riesz-regimen`: static and dynamic regimen means (gated)
 
@@ -1248,18 +1294,17 @@ Docker image tag `cleverly-rieszcml:892c9b0`.
 | study | gated rows | pilots (CPU-h, estimate) | run at R = 3,200 (CPU-h, estimate) | budget (CPU-h) |
 | --- | --- | --- | --- | --- |
 | `riesz-point` | 4 calibration; bias, coverage and paired-separation cells; 4 controls | 15.5 (calibration cells at n = 2,000; D-Qwrong and C-additive at three rungs) | 67 | 85 + 20 pilots |
-| `riesz-direct` | 4 calibration; bias, spread and representer-level cells; 2 controls; 4 reporting cells | 13.1 (calibration cells at n = 4,000, which also give the level gate's pilot) | 142 | 178 + 17 pilots |
+| `riesz-direct` | 4 calibration; bias, spread and representer-level cells; 2 controls; 4 reporting cells | 15.5 (calibration cells at n = 4,000, which also give the level gate's pilot, 13.1; representer-only pilot at n = 1,000 and 2,000, 2.4) | 142 | 178 + 20 pilots |
 | `riesz-regimen` | 6 calibration; bias; 1 control | 7.3 | 58 | 75 + 9 pilots |
 | `riesz-weak-overlap` | diagnostic response, coverage floor; reporting | 1.2 (threshold pilot) | 19 | 25 + 2 pilots |
 | contingency | pilot extensions (5.1): at most one further 1,200 draws per pilot, drawn only when an arm's plug-in pass probability is below 0.90 | 37 | none | 48 |
 | RieszCML phases | pending comparator | none | 4 | 4, local queue, after every merge-gating Python item |
 
-Python: about 37 CPU-h of pilots and 286 CPU-h of runs, **323 CPU-h estimated, 411 budgeted**
-(pilot budgets at the same 1.25 factor), plus the 48 CPU-h contingency (459 at most). The B-1 and
-B-2 changes are inside these figures: R-additive moved to DL-na, where it shares the fit of the
-former reporting cell, and its failure is certain, so it needs no pilot; the declared `FLEX` costs
-less than its rev-2 form (`flexcost.py`); the six-value grid stays within the per-fit bounds of
-5.1. If the pilots raise R, each further 400 draws adds about 36 CPU-h across the four studies.
+Python: about 40 CPU-h of pilots and 286 CPU-h of runs, **326 CPU-h estimated, 414 budgeted**
+(pilot budgets at the same 1.25 factor), plus the 48 CPU-h contingency for extensions of the
+calibration pilots (462 at most). R-additive shares DL-na's fits and its failure is certain, so
+it needs no pilot; `FLEX` costs at most 0.22 s per fit (`flexcost.py`) against the 1 s budgeted;
+the six-value grid stays within the per-fit bounds of 5.1; the DL-point kink changes no cost. If the pilots raise R, each further 400 draws adds about 36 CPU-h across the four studies.
 Cloud estimate: about 21 h wall on five 4-vCPU runners plus setup; drivers take `--shard` so no
 runner's share exceeds 24 h. The row thread re-estimates from the smoke rates and the queue backlog
 in each brief (guide/studies.md "Where a study runs").
@@ -1345,11 +1390,16 @@ refused.
 
 Supported: the cells each study gates (unweighted, unclustered, one draw, cross-fitted, default
 covariate submodel; analytic with correct parametric nuisances as studied; direct with the default
-dictionary and tuning and a consistent outcome fit) for the estimands of 5.2-5.5. The direct support
+dictionary and tuning and an outcome fit consistent at a rate) for the estimands of 5.2-5.5. The
+direct row's condition text also states the outcome-side evidence: "studied beside a correctly
+specified GLM and beside `FLEX`, a cubic-spline sieve whose limit error is nonzero and falling on
+one law; not studied beside a data-adaptive learner whose error converges more slowly or is
+biased, such as Super Learner or boosting". The direct support
 row's condition text is 2.7's support condition, naming each CNS assumption in 2.7's table, the
 approximation-rate product, and that both nuisances must be consistent, and it states the
-evidenced dimension: "studied with at most two continuous history columns and at most four joint
-categorical levels per stage (`p <= 101`); the default dictionary has `p = 1 + L J^{d_c}` columns
+evidenced dimension: "studied with two continuous history columns and two joint categorical levels
+(point, MTP and weak-overlap laws), or one continuous column and four levels (regimen node 2), so
+`p <= 51` per stage; the default dictionary has `p = 1 + L J^{d_c}` columns
 and refuses (R-D4) above 4,096, which at `J = 4` means six continuous columns, or five with four
 categorical levels, and at `J = 5` (3,125 to 7,775 training rows) five continuous columns with two
 levels, or four with seven". A direct fit
@@ -1361,9 +1411,14 @@ with a shipped engine is exact (point covariate = `TMLE` default; point weighted
 cases of T-PAR-L) take the shipped engine's row for the same key, because the fits are identical
 (T-PAR-*). Everything else that ships is experimental with its reason: provided, custom,
 saturated, weighted with a direct representer, clusters and weights on direct fits, repeats on
-direct fits, MTP with a missing outcome under direct, and under direct every MTP policy other than
-a smooth continuous `ModifiedPolicy` of `Piece`s (P-smooth): `Shift` and `Scale`, capped or not,
-and `Piecewise`, whose ratios jump at a cap or a breakpoint (P-cap is a reporting cell). `riesz_fixed_dictionary_plugin` and `riesz_score_unsolved` withhold.
+direct fits, MTP with a missing outcome under direct, and under direct every MTP policy that fails
+this predicate, which the engine evaluates on the policy object and the declared `Support`: a
+`ModifiedPolicy` whose `pieces` hold exactly one `Piece`, not an identity piece and without
+`to_atom`, with numeric `lower` and `upper` such that `lower <= Support.lower` and
+`upper >= Support.upper` (both `Support` bounds numeric). P-smooth satisfies it. Every other policy
+can jump in its ratio at a breakpoint or a cap: `Shift` and `Scale`, capped or not, `Piecewise`, a
+`ModifiedPolicy` with several pieces or with identity pieces, and any piece with callable bounds
+(P-cap is a reporting cell). `riesz_fixed_dictionary_plugin` and `riesz_score_unsolved` withhold.
 
 ### 6.5 Diagnostics
 
@@ -1398,7 +1453,7 @@ unpickler stays in the R2 list (7.2).
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c <= 2`, `L <= 4`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence |
+| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c = 2` with `L = 2`, or `d_c = 1` with `L = 4`; `p <= 51`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence, with the outcome-side scope of 6.4 (studied beside GLMs and the `FLEX` sieve, not beside a data-adaptive learner) |
 | `docs/api/riesz.md` (new) | API page for the `cleverly.riesz` namespace (contracts, representers, `RieszResult`), added to the `docs/api/index.md` toctree |
 | `docs/api/methods.md` | `cleverly.RieszTMLEMethod` in the autosummary list (from line 10) and a row in the engine table (from line 40) |
 | `docs/api/object-index.rst` | entries for `RieszTMLEMethod` and the `cleverly.riesz` public objects |
@@ -1457,7 +1512,7 @@ sensitivity bounds, the default-deny adapter gap, and a restricted unpickler. Th
 - **Freeze 1** after C4: tag the commit `r1-freeze-1`; branch `r1-studies/point` from it adds the
   drafts of `riesz-point`, `riesz-direct`, `riesz-weak-overlap` (records, laws, design tests).
   **Pilot step:** the pilots of 5.1 and the weak-overlap threshold pilot run on that branch
-  (about 30 CPU-h estimated, 39 budgeted, plus up to 30 estimated and 39 budgeted of extensions
+  (about 32 CPU-h estimated, 42 budgeted, plus up to 30 estimated and 39 budgeted of extensions
   from the 5.7 contingency), their results are committed, and the design tests read
   them to fix R, the power checks and the thresholds. Then design review, the declaration commit,
   smoke, and the runs; runners push results to `r1-studies/<slug>-results`.
