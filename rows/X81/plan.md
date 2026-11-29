@@ -1339,7 +1339,7 @@ evidence rows above.
    3's design (`rows/X81/design-review-pr3.md`, no blocker; its plan items are in this
    revision). The review's code fixes are on `claude/x81-pr3`: `declare()` raises on a partial
    set of stage-2 frames, with a test; the design test pins the first runs of the flat truth's
-   shard 0; `_would_build_band` follows the estimated-weights predicate; the sizing rows keep
+   shard 0; `_would_build_band` now reads the same `supplies_inference` predicate as the band's construction site (the reviewer's premise did not hold: `estimated_weight_plugin` supplies inference, so the hook was already right on that fit); the sizing rows keep
    the gate's convergence columns. After those fixes, sizing stage 1 runs on four cloud runners
    (5.1 "Where it runs").
 4. **PR 4, part (c).** After PR 3, so that its tests cover a repeated curve (4.4 item 1) in the PR
@@ -1392,4 +1392,6 @@ X82 part I is the arm-axis precedent for (d). If X106 (scaling) edits `_nuisance
   unchanged in this revision, since changing them after the flat truth failed at 8,000 frames
   would choose the criterion from the result. The question for the reviewer is whether
   [0.95, 1.05] is the right sizeable window, for this study's record and for later plans that
-  copy the criterion.
+  copy the criterion. *Resolved (2026-11-29):* the review raised no objection to the window,
+  and this study keeps [0.95, 1.05] as declared. Whether a later plan should narrow it is that
+  plan's question, decided before its own runs.

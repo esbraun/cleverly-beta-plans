@@ -49,10 +49,10 @@ after the declared criterion failed for the flat truth on the study's own seeds.
 | stage-2 counts tried | plan | adopted in rev 5.3 (same paragraph) |
 | stresses are the prototype's | plan | adopted in rev 5.3 (labelled as measured at 4,000 then 8,000 on the prototype's stream) |
 | duplicate check wording | plan | adopted in rev 5.3 (5.1 "The check") |
-| P95 budget at both stages | plan and code | adopted in rev 5.3 (5.1 "Budget": 120 and 192); assertion fixed on claude/x81-pr3 |
-| partial stage 2 in `declare()` | code | fixed on claude/x81-pr3 |
-| flat shard 0 pinned | code | fixed on claude/x81-pr3 |
-| `_would_build_band` predicate | code | fixed on claude/x81-pr3 |
-| convergence columns | code | fixed on claude/x81-pr3 |
+| P95 budget at both stages | plan and code | adopted in rev 5.3 (5.1 "Budget": 120 and 192); assertion fixed on claude/x81-pr3 (e739fdf6d) |
+| partial stage 2 in `declare()` | code | fixed on claude/x81-pr3 (e739fdf6d) |
+| flat shard 0 pinned | code | fixed on claude/x81-pr3 (e739fdf6d) |
+| `_would_build_band` predicate | code | premise did not hold (`estimated_weight_plugin` supplies inference); the hook now reads the construction site's `supplies_inference` predicate, pinned by a test (e739fdf6d) |
+| convergence columns | code | fixed on claude/x81-pr3 (e739fdf6d) |
 
 Next (plan section 8): sizing stage 1 on four cloud runners.
