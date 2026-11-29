@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.3, 2026-11-29
+Rev 8.4, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -983,13 +983,15 @@ design reviews static-1 to static-5):
 - At the run a row reads, in this order: calibrated when it passes the band rules; conservative
   (below); a finite-sample red only when the 99% interval of its SE ratio contains 1, the upper end
   of its coverage interval is at or above 0.95, and the diagnosis finds no defect; and otherwise a
-  defect suspect. At every R of 4,000 or more no anti-conservative failure meets that condition: an
-  SE ratio failing below 0.93 has an interval that cannot contain 1 (the band's half-width 0.07
-  exceeds twice the interval's, 0.062 at R = 4,000 and c = 0.572), and the exact coverage interval
-  just below the floor is [0.920, 0.941] at R = 4,000 and [0.9200, 0.9350] at 8,000 (15 thousandths
-  wide), so its upper end cannot reach 0.95 (`boundaries.txt` of review 10). Every SE-ratio failure
-  below 0.93 and every coverage failure below the floor is therefore a defect suspect, and the
-  finite-sample red exists only through over-coverage.
+  defect suspect. At every R that the rules of 5.1 and 5.4 pick, for every row c, no
+  anti-conservative failure meets that condition: an SE ratio failing below 0.93 has an interval
+  that cannot contain 1, because a 22- or 27-row pass of at least 0.95 forces twice the interval's
+  half-width to 0.064 or less (0.064, 0.063, 0.064 and 0.064 at c = 1.24, 2, 3 and 5, `check83.txt`
+  of review 11), below the band's half-width of 0.07, and the exact coverage interval just below the
+  floor is [0.920, 0.941] at R = 4,000 and [0.9200, 0.9350] at 8,000 (15 thousandths wide), so its
+  upper end cannot reach 0.95 (`boundaries.txt` of review 10). Every SE-ratio failure below 0.93 and
+  every coverage failure below the floor is therefore a defect suspect, and the finite-sample red
+  exists only through over-coverage.
 - `ready()` also refuses on a flagged consistent robustness row or a confirmed calibration
   departure without a diagnosis, an owed extended or follow-up pilot, any cell (truth cells
   included) refusing above 0.005, a missing calibration R, or an empty or stale diagnosis note.
@@ -1099,7 +1101,7 @@ The calibration cell and its learners, declared here before the fresh pilot (rev
   is 0.46 to 0.60, the fresh S iie c about 0.73, and each row's c is max(0.572, ĉᵢ)): at a true SE
   ratio of 1.00 a row reads calibrated with 1.000; at 1.03 with 0.984; at 1.05, calibrated 0.42 and
   conservative 0.58; at 1.07, 0.005 and 0.990; and a true ratio of 1.10 reads conservative with 0.17
-  and red with 0.83 (`ready_predict8.py --run-r 8000`, `ready_predict8_r8000.txt`).
+  and a defect suspect with 0.83 (`ready_predict8.py --run-r 8000`, `ready_predict8_r8000.txt`).
 
 What the evidence predicts, on review 9's pooled state (`review9_state.json`: 2,000 fresh weighted
 draws per law in both arms, with law S at 3,500): with correct h and r at R = 8,000 and the refusal
@@ -1575,19 +1577,27 @@ and q2.
   review 9), and each row's own c, max(0.572, ĉᵢ), in its region at IPSI's R. It refuses only a row
   confirmed in the run's defect-suspect region, and the conservative reading applies to every gated
   row. R is sized on IPSI's own figures, never copied from the static study (`guide/studies.md`,
-  "Sizing"): R = max(8,000, the need at the rows' c), the need being the smallest multiple of 400 at
-  which the 22-row family passes with at least 0.95 at each row's max(0.572, ĉᵢ), with ĉᵢ from the
-  screen's last stage on the row's law. The R rule never refuses. Its basis in IPSI's own terms
-  (`ipsi_r_size.py`, `ipsi_r_size.txt`, `ipsi_r83.py`, `ipsi_r83.txt`): at c = 0.572 the 22-row SE
-  leg passes with 1.000, 0.995 and 0.894 at R = 8,000 for a between-row spread of the true SE ratios
-  of τ = 0.005, 0.01 and 0.015, against 0.947, 0.768 and 0.398 at 4,000, and 8,000 covers every row
-  c up to 1.24. The coverage leg passes with at least 0.99 at 8,000 with six rows at 0.936, the
-  coverage of S iie at n = 2000, against 0.55 at 4,000 (`coverage_leg.txt` of review 10). The
+  "Sizing"): R is the need over both legs, the smallest multiple of 400, at least 8,000, at which
+  the 22 rows' SE and coverage legs together pass with at least 0.95, evaluated at each row's
+  max(0.572, ĉᵢ) and at each row's screened coverage, both from the screen's last stage on the
+  row's law. The coverage part is capped at 15,600, the R the budget covers, so a noisy screened
+  coverage near 0.928 cannot drive R past the budget; the SE part has no cap. The R rule never
+  refuses: for every true coverage above 0.92 the coverage leg only rises with R. Its basis in
+  IPSI's own terms (`ipsi_r_size.py`, `ipsi_r_size.txt`, `ipsi_r83.py`, `ipsi_r83.txt`): at c =
+  0.572 the 22-row SE leg passes with 1.000, 0.995 and 0.894 at R = 8,000 for a between-row spread
+  of the true SE ratios of τ = 0.005, 0.01 and 0.015, against 0.947, 0.768 and 0.398 at 4,000, and
+  8,000 covers every row c up to 1.24. The coverage leg is steep just below the 0.936 that S iie
+  covers at n = 2000 (standard error about 0.004): at R = 8,000 six rows at 0.936, 0.934, 0.932 and
+  0.930 pass it with 0.990, 0.920, 0.650 and 0.224 (`check83.txt` of review 11). With 22 rows at c =
+  0.572 the joint need is 8,000 for six rows screened at 0.936, 8,800 at 0.934, 12,000 at 0.932 and
+  the cap of 15,600 at 0.930; for two such rows it is 8,000, 8,000, 10,000 and 14,400
+  (`ipsi_r83.txt`). At the cap, the leg's family pass at the rows' screened coverage is the designed
+  chance of a coverage defect suspect, and the design test records it. The
   reading rules of 5.1 apply at IPSI's R. At 8,000 their regions and the conservative reading's
   designed chances are those of 5.1. At a larger R the design test computes and records them at the
   R used; at 12,000, for example, the regions are an SE ratio below 0.948 or above 1.088 and a
   coverage below 0.9264, and a row reads calibrated with 0.999 at a true SE ratio of 1.03,
-  conservative with 0.37 at 1.05, and conservative with 0.04 and red with 0.96 at 1.10
+  conservative with 0.37 at 1.05, and conservative with 0.04 and a defect suspect with 0.96 at 1.10
   (`boundaries.txt` of review 10). All of it is fixed now, before any IPSI pilot.
 - `mediation_robustness`, the versions of 5.3, under the rules of 5.1: R = 4,400 for the consistent
   family on the plan's pilots (at most R_max = 5,600, by the fixed path of 5.1) and 2,000 for every
@@ -1750,25 +1760,25 @@ Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
-Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 16,000 calibration fits
-(2 laws × 8,000, the rule's R when every row c is at most 1.24) and 8,000 spline-arm readings;
-154,800 robustness fits (27 consistent cells × 4,400, and S: 4 must-fail and 8 reading cells, S0: 2
-and 4, 18 cells × 2,000); 8,000 g_targeting fits (2 arms × 2 laws); 4,000 plug-in arms; 10,000
-g_slow fits at n = 500 to 8000 in the reporting study (about 20,500 n = 2000 equivalents); 2,000
-type-I fits (null-iie and null-ide, both δ in each fit) and 2,000 power fits; and the calibration
-screen's first stage, 8,000 fits (4,000 a law). That is about 223,300 n = 2000 equivalents, or 155
-CPU-hours, on the plan's pilots. That is the central case, not a bound. At R_max = 5,600 the study
-costs 255,700 equivalents (178 CPU-hours). The worst case adds an extended pilot of every one of
-the 27 consistent cells by the fixed path of 5.1 (108,000 fits at R_p = 4,000, `family7.py`) and
-both of the screen's follow-ups (24,000 fits), for 387,700 equivalents, or 269 CPU-hours, at R =
-8,000. A larger calibration R adds 2 × (R − 8,000) fits: the budget covers R up to 15,600 (402,900
-equivalents, 280 CPU-hours), which covers every row c up to 2.42, four times the floor
-(`ipsi_r83.txt`). A need above that still runs at the need; the design test states its cost, and
-the budget is restated at declaration with the cloud rate. The engine pilot (R_p = 1,000 per cell,
-about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8.
-A loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per
-fit at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case, replaced by a
-cloud smoke rate at declaration. Runs on cloud.
+Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 16,000 calibration fits (2
+laws × 8,000, the rule's R when every row c is at most 1.24 and at most six rows screen as low as
+0.936) and 8,000 spline-arm readings; 154,800 robustness fits (27 consistent cells × 4,400, and S: 4
+must-fail and 8 reading cells, S0: 2 and 4, 18 cells × 2,000); 8,000 g_targeting fits (2 arms × 2
+laws); 4,000 plug-in arms; 10,000 g_slow fits at n = 500 to 8000 in the reporting study (about
+20,500 n = 2000 equivalents); 2,000 type-I fits (null-iie and null-ide, both δ in each fit) and
+2,000 power fits; and the calibration screen's first stage, 8,000 fits (4,000 a law). That is about
+223,300 n = 2000 equivalents, or 155 CPU-hours, on the plan's pilots. That is the central case, not
+a bound. At R_max = 5,600 the study costs 255,700 equivalents (178 CPU-hours). The worst case adds
+an extended pilot of every one of the 27 consistent cells by the fixed path of 5.1 (108,000 fits at
+R_p = 4,000, `family7.py`) and both of the screen's follow-ups (24,000 fits), for 387,700
+equivalents, or 269 CPU-hours, at R = 8,000. A larger calibration R adds 2 × (R − 8,000) fits: the
+budget covers R up to 15,600 (402,900 equivalents, 280 CPU-hours), which covers every row c up to
+2.42, four times the floor (`ipsi_r83.txt`). A need above that still runs at the need; the design
+test states its cost, and the budget is restated at declaration with the cloud rate. The engine
+pilot (R_p = 1,000 per cell, about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8. A
+loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per fit
+at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case at any calibration
+R up to 15,600, replaced by a cloud smoke rate at declaration. Runs on cloud.
 
 ### 5.5 Comparator phases
 
@@ -2125,7 +2135,9 @@ on the calibration rows (`calib_correct_hr.txt`); the route of 5.1 and its predi
 on review 9's pooled state as `route_predict_review9.txt` (run from `scripts/route/` with
 `PYTHONPATH=../plan`), `screen_exact82.py` (review 9's
 `screen_recompute.py` with the exact refusal boundaries of 5.1, `screen_exact82.txt`),
-`ipsi_r_size.py` (the IPSI calibration R of 5.4 by spread τ and c, `ipsi_r_size.txt`), and
+`ipsi_r_size.py` (the 22-row SE-leg pass by spread τ, R and c, part of the basis of 5.4's
+calibration R, `ipsi_r_size.txt`), `ipsi_r83.py` (the row c each R covers, the worst-case cost by
+R, and the joint SE and coverage need of 5.4, `ipsi_r83.txt`), and
 `ready_predict8.py --run-r 8000` gives the conservative reading's designed chances at R = 8,000
 (`ready_predict8_r8000.txt`). Review 9's paired fits of law S and their readings (`paired_read.txt`,
 `tail_check.txt`, `pool_state.txt` with `review9_state.json`, and `r8000_c.txt`) are in
