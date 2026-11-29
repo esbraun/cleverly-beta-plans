@@ -193,3 +193,9 @@ One dated entry per step, newest last.
     registry tests. The 2-replicate primary smoke was OK. Not run: the fast or full suite,
     `nox -s docs`, the pilot and the run.
   - Open: the clause-binding rows at registration (plan 8).
+- 2026-11-29: design review 4 (`design-review-4.md`, narrow: the pilot cap) found nothing: queue
+  as is. Plan Rev 6 is final for the run.
+  - Placement: cloud (about 4.3 CPU-h, about 2 to 2.5 h to a pushed result on 4 cores; the local
+    queue holds items 62 to 66). Brief `runner-brief.md`: stage 1 pilot in 40 blocks of 25 draws,
+    summary committed, design test pre-read (stop on any failure); stage 2 the declared run at
+    f657097 plus the pilot commit.
