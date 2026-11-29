@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 | X54 | Few-cluster intervals: parts (j), the stacked-family redeclaration, and (k), the arm-mean cells below the default floors | none | 2e67dd2 |
 | 2026-11-29 | X75 | Data-tuned policies beyond the shipped tuned caps | #901 | 9665088 |
 | 2026-11-29 | Fix-7 | study-design faults | #890, #895, #896, #898, #899, #900 | ab0b570 |
 | 2026-11-29 | X80 | Ratio trimming on the hazard path | #892 | 819c094 |
