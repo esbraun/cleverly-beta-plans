@@ -122,8 +122,9 @@ An oracle classifier feeds the exact log ratio as `OracleLogOdds` does. Each dra
 `ratio_max` and the effective sample size of the node-2 ratio.
 
 **Pilot, declared.** 50 draws of H1 (correct outcomes, current default stack) and H3 (correct
-outcomes, oracle) at both 2,000 and 8,000. The law can see the defect if H1's median curve /
-var(D0) is at least 0.08 below H3's. The pilot sizes each arm pair's R reading by reading, and
+outcomes, oracle) at both 2,000 and 8,000. The law can see the defect if the old default would
+fail reading 3's curve at 8,000 with power at least 0.90 (`lawh-study.md`, "Pilot"); the 2,000
+gap (0.08 in earlier revisions) is reported. The pilot sizes each arm pair's R reading by reading, and
 margins never change (`lawh-study.md`, "Sizing the full run" and "Pilot", which replace this
 plan's earlier "raise R if the family is under 0.90"). If the law cannot see the defect, it is
 redesigned once and re-piloted. The law is then frozen.
@@ -165,8 +166,8 @@ run").
 
 **Decision.** On H2: readings 1, 3 and 4 at 8,000, reading 2, and reading 5 at both sizes; on
 H4: readings 1, 3 and 4 at 8,000. At 2,000, reading 1 stays a gate (a guard against a remedy that
-adds variance) on H2 only, H4's net at 2,000 is reported, and reading 3 is reported, not gated. All gated readings pass: the default change
-goes ahead to the regeneration. A failure is written up and returned to Eric, not rerun.
+adds variance) on H2 only; H4's net at 2,000 and reading 3 at 2,000 are reported, not gated.
+If all gated readings pass, the default change goes ahead to the regeneration. A failure is written up and returned to Eric, not rerun.
 
 **Why reading 3 is not gated at 2,000 (Eric, 2026-11-29 02:01Z, decision card).** The claim the
 default change makes to users is that it helps at large n and is no worse than today's default
