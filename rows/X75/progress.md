@@ -2,7 +2,7 @@
 
 ## Current state
 
-Plan rev 1 at `rows/X75/plan.md`; plan review of rev 1 next. No cleverly-tmle branch holds work yet.
+Plan rev 2 at `rows/X75/plan.md` (remediation of `plan-review.md`: 1 blocker, 6 major); repeat plan review of rev 2 next. No cleverly-tmle branch holds work yet.
 
 ## Entries
 
@@ -10,3 +10,4 @@ One dated entry per step, newest last.
 
 - 2026-11-29: row opened.
 - 2026-11-29: source audit and plan rev 1 (thread "Plan X75 data-tuned policy extensions"). Probes on cleverly-tmle `197a7f5c`: a missing continuous treatment is refused upstream as not identified, so part (c) narrows to the missing outcome; the point fold-average already accepts the targeting options; `repeats` above 1 on a longitudinal tuned fit names X75 and joins as part (g).
+- 2026-11-29: plan review of rev 1 (`plan-review.md`): amend then implement, 1 blocker (R-b3 hides the atom term on a one-atom law), 6 major. Rev 2 adopts every blocker and major.
