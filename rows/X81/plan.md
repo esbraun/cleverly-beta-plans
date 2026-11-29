@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 5.2, 2026-11-29
+Rev 5.3, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -461,11 +461,15 @@ The MSM half is moot (section 1).
   (`tmle.py:3919-3927`) stays as the backstop. A known, multi-estimand, repeated fit with
   `simultaneous=True` then refuses before any learner, and the spy learner of
   `test_adaptive_iptw_refusals.py` shows zero fits.
-- `src/cleverly/_support.py:1197-1200` adds `repeated` to the key. Add the rows
-  `AI.known_arms.targeted.repeated`, `AI.known_arms.one_step.repeated`,
-  `AI.known_regimes.targeted.repeated`, `AI.known_regimes.one_step.repeated` and
-  `AI.points.cross_fit.repeated`, all with `splitting=("stacked", "repeated")` and the slug
-  `adaptive-iptw-repeats`. Each carries `kinds` `point` and `wald` only: the single-draw
+- The support key needs no change: `src/cleverly/_support.py:1197-1200` appends `repeated` to
+  the splitting whenever `repeats != 1`, so a repeated `AdaptiveIPTW` fit already carries
+  `("stacked", "repeated")`. The rows `AI.known_arms.targeted.repeated`,
+  `AI.known_arms.one_step.repeated`, `AI.known_regimes.targeted.repeated`,
+  `AI.known_regimes.one_step.repeated` and `AI.points.cross_fit.repeated`, all with
+  `splitting=("stacked", "repeated")` and the slug `adaptive-iptw-repeats`, are added by the
+  commit that registers the study, not by PR 3's code commit: a row cites a registered record.
+  Until then a repeated fit matches no row and reads `experimental`, which the study module's
+  docstring states and 4.3 item 9 pins. Each row carries `kinds` `point` and `wald` only: the single-draw
   `AI.known_arms.targeted` row's `band` kind and band cell (`_support_rows.py:3290-3301`) do not
   carry over, because a repeated fit refuses the band (section 1). Their limits are those of the
   single-draw rows, plus "the coverage of the
@@ -598,8 +602,12 @@ $W$, so that each factor is nonzero.
 In `tests/unit/test_adaptive_iptw_repeats.py` (new). Its structure follows
 `tests/unit/test_longitudinal_repeats.py` and `test_repeated_crossfit.py`.
 
-1. **`repeats=1` is bit-identical** to a record captured at the PR's base commit (estimates,
-   curves, record and plan counts) for the nine fits of `test_adaptive_iptw_surface.py`.
+1. **`repeats=1` is bit-identical** to a record captured before `repeats` was admitted
+   (estimates, curves, record and plan counts; `tests/unit/_adaptive_iptw_repeats_golden.py`,
+   written at cleverly-tmle `331c033`) for the eleven single-draw fits of
+   `test_adaptive_iptw_surface.py`: the nine of this plan's base and PR 2's two cross-fitted
+   regime fits with missing data. A second test checks that the records cover every single-draw
+   fit of the surface test, which gains the two repeated sweep kinds of section 6.
 2. **Each draw is a single fit.** For R = 3, draw $r$ equals bit for bit a `repeats=1` fit built
    with that draw's split (the `SplitPlan` of `result.repeats[r]`), the draw seed for the
    treatment and missingness learners, and the estimator's base `random_state` for the reduced
@@ -634,8 +642,10 @@ In `tests/unit/test_adaptive_iptw_repeats.py` (new). Its structure follows
 7. **Record.** `extra["adaptive_iptw"]` is draw 0's record, and each `repeats[r]` record is its
    own (the epsilons differ).
 8. **In-sample.** `cross_fit=False, repeats=2` raises the inherited text before any learner.
-9. **Support.** The key's splitting is `("stacked", "repeated")`. A known-arms fit matches
-   `AI.known_arms.targeted.repeated` and is `supported`. A weighted repeated fit is `experimental`.
+9. **Support.** The key's splitting is `("stacked", "repeated")`. Until the study registers, a
+   repeated fit is `experimental`; the registration commit adds the rows (3.3) and changes this
+   test to a known-arms fit that matches `AI.known_arms.targeted.repeated` and is `supported`. A
+   weighted repeated fit is `experimental` either way.
 10. **Clusters.** A clustered repeated fit takes the status that `point_floor_family(repeated=True)`
     gives, and the test pins it.
 11. Delete `test_r16_repeats_are_an_implementation_gap` (`test_adaptive_iptw_refusals.py:278-283`).
@@ -729,8 +739,11 @@ gate. Every fit uses the gate study's construction (`canonical_adaptive_iptw.py:
 and `n_folds=10`. The design test of each study computes every R, every pass probability and every
 control power from the declared numbers. The figures below are planning values from
 `rows/X81/proto/sizing.py` (a normal approximation, for the bias and control rows) and
-`rows/X81/proto/rem3_sizing_design.py` (the sizing procedure of 5.1 over the calibration family,
-from the gate study's committed replicates, and its simulated operating characteristics). The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
+`rows/X81/proto/rem3_sizing_design.py` (the prototype of the sizing procedure of 5.1 over the
+calibration family, from the gate study's committed replicates). The operating characteristics
+of 5.1 at the declared frame counts are the sizing module's own
+(`tests/studies/adaptive_iptw_repeats_sizing.py`, `OPERATING_CHARACTERISTICS`), simulated on the
+study's seeds. The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
 needs the 99% interval of the standardized bias inside ±0.25. A control fails when its interval
 lies wholly outside the margin.
 
@@ -744,11 +757,12 @@ one-thread cost. Each budget below is 1.5 times that estimate.
 
 | scene | law, n | fits per draw | R | cells |
 | --- | --- | --- | --- | --- |
-| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`, `simultaneous=False`: arms targeted, arms one-step, regimes targeted, regimes one-step | the sizing rule's R (planning value 16,400, the simulated mean rounded up to a multiple of 400) | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
+| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`, `simultaneous=False`: arms targeted, arms one-step, regimes targeted, regimes one-step | the sizing rule's R (planning value 16,000, the mean R of the sizing module's simulated runs under the moment truth, rounded up to a multiple of 400) | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
 | `p_correct_repeats` | P, n = 3,000, correct logistic $g$ estimated | arms at `repeats=5` | 800 | `bias/{ey0,ey1,ate}__correct_repeated`, positive (point only) |
 | `vl1_repeats` | VL1 (non-H1), n = 2,000 | `ey1` at `repeats=5`, under `ValidityLogistic("lsb")` and `ValidityLogistic("glm")` | 800 | `bias/ey1__level_set_breaking_repeated` (**control**: must fail); `spread/parametric_q_ne_qr_repeated` (diagnostic) |
-| `repeat_stability` | PD known, one fixed draw at seed 0, n = 2,000 | `repeats=1` and `repeats=5` across 400 fold seeds | 400 seeds | `repeat_stability/{ate,ey1}`: the across-seed SD of the 5-draw report over the 1-draw report (diagnostic) |
-| sizing stage | PD with the declared known mechanism, n = 2,000, fresh frames on the study's own `stream_seed(STUDY, "pilot", "pd_repeats", r)` | the gate's four single-draw `pd_known` fits and the four `pd_repeats` fits, on the same frame | 4,000 frames; 8,000 more only if stage 1 gives no R | the sizing input of the calibration family, not published |
+| `repeat_stability` | PD known, one fixed sample at `stream_seed(STUDY, "repeat_stability", "sample")`, n = 2,000 | at each of 400 fold seeds, the `repeats=5` arm fit and draw 0 alone: a `repeats=1` fit at the first seed the five-draw plan spawns, which the trial checks equals the five-draw fit's draw 0 | 400 seeds | `repeat_stability/{ate,ey1}__{five_draws,one_draw}`: four diagnostic cells, the five-draw and the one-draw report of each key; the summary reads the across-seed SD of the first over the second |
+| primary | PD with the declared known mechanism, n = 2,000, on the study's own replicate seeds | the arms targeted fit at `repeats=5` (scenario `known_arms_repeated`), estimands `ey0`, `ey1`, `ate` | 1,000, the project's floor for a primary | the study's primary rows, which gate. No comparator (below) |
+| sizing stage | PD with the declared known mechanism, n = 2,000, fresh frames on the study's own `stream_seed(STUDY, "pilot", "pd_repeats", r)` | the gate's four single-draw `pd_known` fits and the four `pd_repeats` fits, on the same frame | 4,000 frames; 20,000 more only if stage 1 gives no R | the sizing input of the calibration family, not published |
 
 **Controls and the failures they target.**
 
@@ -793,12 +807,14 @@ sizing stage therefore adds fresh frames, and it publishes no row:
   (`canonical_adaptive_iptw.FITS["pd_arms"]`, `"pd_arms_one_step"`, `"pd_regimes"`,
   `"pd_regimes_one_step"`, the `pd_known` scene), and the four `pd_repeats` fits. Both fit the same
   frame with the same base seed.
-- *Stage 1* is frames $r = 0, \ldots, 3{,}999$. *Stage 2*, frames $4{,}000, \ldots, 11{,}999$, runs
+- *Stage 1* is frames $r = 0, \ldots, 3{,}999$. *Stage 2*, frames $4{,}000, \ldots, 23{,}999$, runs
   only when stage 1 ends with no R from `per_arm_replicates` and no other stop. The procedure
-  then reruns on all 12,000 frames. The frame counts are chosen below from the simulated chance
+  then reruns on all 24,000 frames. The frame counts are chosen below from the simulated chance
   of ending with no R.
-- *Readings.* $y_j$ is the SE ratio of single-draw cell $j$ over the gate's 2,000 replicates and
-  the stage's $F$ fresh replicates together (mean SE over the SD of the estimates), at pilot size
+- *Readings.* $y_j$ is the SE ratio of single-draw cell $j$ over the first 2,000 replicates of
+  the gate's `pd_known` scene (`GATE_PILOT`: the design was fixed on those 2,000, so the
+  procedure reads exactly them even where the gate commits more) and the stage's $F$ fresh
+  replicates together (mean SE over the SD of the estimates), at pilot size
   $P = 2{,}000 + F$. $d_j$ is the repeated cell's SE ratio minus the single-draw cell's SE ratio on
   the $F$ fresh frames, with a paired bootstrap 99% interval (frames resampled jointly, 4,000
   resamples). The replicates are committed as `tests/canonical/adaptive_iptw_repeats/
@@ -821,7 +837,7 @@ shift of +0.005 left it with no R) and is not the declared rule.
    the stage where it fires (step 5): no R is declared, and the plan returns to review with the
    readings and a diagnosis of the row. At stage 1 that means stage 2 does not run on the
    trigger's account: more frames would only sharpen an interval that already excludes the
-   band H2 predicts. At stage 2 it is read on all 12,000 frames, with the same consequence.
+   band H2 predicts. At stage 2 it is read on all 24,000 frames, with the same consequence.
 2. *Shift only where resolved.* $z_j = y_j + d_j$ where the paired 99% interval of $d_j$ excludes 0,
    and $z_j = y_j$ elsewhere.
 3. *R.* `per_arm_replicates` of `tests/studies/mtp_study_tools.py` over the 7 distinct cells at
@@ -891,10 +907,13 @@ No threshold, margin or verdict changes: the band, the family and per-cell targe
 the P(no R) figures and the red-row reading are those of the shared rule and of this section.
 The simulated operating characteristics below assume no diagnosis finds a defect, as they assume
 H2 for the defect trigger. A diagnosis is the expected case, not an alarm: among the simulated
-runs that end with an R, at least one cell triggers in 370 of 491 (75%) under the moment truth,
-411 of 461 (89%) under τ80 and 369 of 402 (92%) under flat, and the family trigger in 40, 19 and
-11 (`rem3_sizing_design.py`, `SIMS=500`). At 4,000 to 12,000 fresh frames the interval is
-narrow enough to confirm departures of 0.02 to 0.03 that the band still certifies.
+runs that end with an R, in the prototype's 500 runs per truth with a stage 2 of 8,000 frames,
+at least one cell triggers in 370 of 491 (75%) under the moment truth, 411 of 461 (89%) under τ80
+and 369 of 402 (92%) under flat, and the family trigger in 40, 19 and 11
+(`rem3_sizing_design.py`, `SIMS=500`). These shares were not re-simulated at the declared stage
+2 of 20,000 frames, which can only narrow the intervals of the runs that reach it. At 4,000 to
+24,000 fresh frames the interval is narrow enough to confirm departures of 0.012 to 0.03 that
+the band still certifies.
 
 *At today's readings.* `ey_s` (single-draw 0.9695, targeted and one-step) already triggers at
 stage 1: at $P = 6{,}000$, $\sigma_P = 0.0098$ and its interval is [0.944, 0.995]
@@ -905,9 +924,11 @@ the $P$ frames is consistent with an SE about 3% short. If they do and no defect
 declaration records `ey_s` as an inherited finite-sample departure of the gate's `ey_s` cells,
 for that gate's owner, and R stays at the rule's 13,200 (lowest cell pass 0.972). The repeated
 `ey_s` rows are then expected to read near 0.97, which passes the band at that R. If stage 2
-ran on readings like today's, the interval at $P = 14{,}000$ ($\sigma_P = 0.0064$) would also
-exclude 1 for four more distinct cells: `ey1`, `ate` (with `rr` and `or`) and `ate_s`, which
-read 1.018 to 1.025, and `ey_d`, which reads 0.976. Each would be diagnosed the same way. The
+ran on readings like today's, the interval at $P = 26{,}000$ ($\sigma_P = 0.0047$, half-width
+0.0121) would also exclude 1 for five more distinct cells: `ey1`, `ate` (with `rr` and `or`)
+and `ate_s`, which read 1.018 to 1.025, `ey_d`, which reads 0.976, and `ey0` with `ey_never`,
+which read 0.986 to 0.988; `ate_d` (0.988 to 0.990) would sit at the edge. Each would be
+diagnosed the same way. The
 family trigger does not fire at today's readings (mean 1.002).
 
 *The check* keeps the joint bootstrap covariance of the readings (scaled by $2{,}000/P$), gives
@@ -916,59 +937,88 @@ each distinct cell its own departure with $\tau$ at its 80% upper bound under th
 shrinks each reading toward the common mean, so it passes where the unshrunk rule passes, and it
 fails only when the duplicates' correlation makes the 7-cell product too optimistic.
 
-**Frame counts and operating characteristics.** `rows/X81/proto/rem3_sizing_design.py` simulates
-the whole procedure, 500 sizing runs per case. The cells' true single-draw ratios are drawn from
-three models fitted to the gate's readings: *moment* (a flat common mean plus one departure per
-distinct cell, $\tau = 0.016$ at its moment estimate, conditioned on the readings, the headline);
-*τ80* (the same at $\tau = 0.030$, the check's bound); *flat* ($N(x, S)$, each cell about its own
-reading, the most spread). The fresh readings are drawn about the truth with the gate's joint
-bootstrap covariance, and the paired $d_j$ with SD 0.0015 at 400 frames (review 3) scaled to the
-stage. CPU per sizing frame is 7.26 s (the repeated fits) plus 1.36 s (the gate's four single-draw
-fits, one thread, `rows/X81/proto/rem3_timing.py`), 8.62 s.
+**Frame counts and operating characteristics.** The procedure is simulated whole, sizing run by
+sizing run. The cells' true single-draw ratios are drawn from three models fitted to the gate's
+readings: *moment* (a flat common mean plus one departure per distinct cell, $\tau = 0.016$ at
+its moment estimate, conditioned on the readings, the headline); *τ80* (the same at
+$\tau = 0.030$, the check's bound); *flat* ($N(x, S)$, each cell about its own reading, the most
+spread). The fresh readings are drawn about the truth with the gate's joint bootstrap covariance,
+and the paired $d_j$ with SD 0.0015 at 400 frames (review 3) scaled to the stage. A run is
+*sizeable* when every true ratio lies in [0.95, 1.05]. CPU per sizing frame is 7.26 s (the
+repeated fits) plus 1.36 s (the gate's four single-draw fits, one thread,
+`rows/X81/proto/rem3_timing.py`), 8.62 s.
 
-| stages (frames) | truth | P(no R) | P(no R), every true ratio in [0.95, 1.05] | R mean (SD) | expected sizing CPU-h |
+**The declared criterion**, which the design test asserts before the declaration: P(no R) below
+0.05 under the moment truth, and P(no R) below 0.05 under every truth among the sizeable runs.
+The design test reads the second with Monte Carlo margin: the one-sided 95% upper bound of the
+conditional rate (rate + 1.645 SE) must lie below 0.05.
+
+*How the frame counts were chosen.* The prototype `rows/X81/proto/rem3_sizing_design.py` ran
+500 sizing runs per case on its own stream:
+
+| stages (frames) | truth | P(no R) | P(no R), sizeable | R mean (SD) | expected sizing CPU-h |
 | --- | --- | --- | --- | --- | --- |
 | 2,000 then 4,000 | moment | 0.028 | 0.024 | 19,529 (8,610) | 6.4 |
 | 2,000 then 4,000 | τ80 / flat | 0.116 / 0.290 | 0.071 / 0.161 | 22,663 / 24,736 | 8.0 / 9.4 |
 | 4,000 then 4,000 | moment | 0.030 | 0.022 | 16,289 (7,713) | 10.4 |
 | 4,000 then 4,000 | τ80 / flat | 0.094 / 0.216 | 0.044 / 0.062 | 19,963 / 21,890 | 11.4 / 12.8 |
-| **4,000 then 8,000** | moment | **0.018** | **0.010** | **16,165 (7,616)** | 11.1 |
-| **4,000 then 8,000** | τ80 / flat | 0.078 / 0.196 | 0.029 / 0.039 | 19,837 / 21,510 | 13.2 / 16.1 |
+| 4,000 then 8,000 | moment | 0.018 | 0.010 | 16,165 (7,616) | 11.1 |
+| 4,000 then 8,000 | τ80 / flat | 0.078 / 0.196 | 0.029 / 0.039 | 19,837 / 21,510 | 13.2 / 16.1 |
 
 A single stage of 1,000 to 6,000 frames that kept the screen and `OFF_MEAN` as stops, tried
 first with the same script, ended with no R in 0.12 to 0.65 of runs under every truth, and those
 two tests caused most of those stops once $F$ exceeded 2,000: with more frames they confirm
-departures that the band can still certify. The declared criterion, which the design test asserts before the declaration: P(no R) below 0.05
-under the moment truth, and P(no R) below 0.05 under every truth among the runs whose true
-ratios all lie inside [0.95, 1.05]. Only 4,000 then 8,000 meets both. The unconditional no-R rate
-under τ80 and flat (0.078, 0.196) comes from truths with a cell outside [0.95, 1.05] (8.8% and
-22.8% of draws): the band cannot certify such a cell at any R up to 40,000, so no R is then the
-correct outcome, not noise. Two stresses at τ80 with 4,000 then 8,000: twice the paired SD and a
-true shift of +0.0003 give 0.078 (0.029 conditional), so the paired noise does not matter at these
-frame counts; a real median shift of -0.005 in the lowest cell gives 0.130 (0.061 conditional),
+departures that the band can still certify. So the procedure has two stages and no screen stop.
+On the prototype's stream, 4,000 then 8,000 was the smallest pair that met the criterion (flat
+0.039 among the sizeable runs). On the same stream, two stresses at τ80 gave: twice the paired
+SD and a true shift of +0.0003, 0.078 (0.029 sizeable), so the paired noise does not matter at
+these frame counts; a real median shift of -0.005 in the lowest cell, 0.130 (0.061 sizeable),
 which is the procedure stopping on a cell pushed toward the band's edge.
 
-Under the moment truth the declared procedure gives R with mean 16,165, SD 7,616 and 5th, 50th and
-95th percentiles 7,200, 14,400 and 31,600. Stage 2 runs in 8.2% of runs. The realised family pass
-probability at the declared R, under the simulated truth, averages 0.991 (0.983 under τ80). At
-today's readings, if the stage reproduced them exactly, stage 1 would give R = 13,200 (family
-0.953, lowest cell 0.972) with `ey_s` diagnosed, the 20-row pooled rule would give no R, and the check would read 0.987. The
-coverage leg does not bind: the gate's single-draw coverage readings are 0.940 to 0.955, and the
-99% half-width of a coverage reading is 0.0066 at R = 7,200 (the 5th percentile), so each
+The study's sizing module reran the simulation on the study's own seeds, with 4,000 flat runs.
+At 4,000 then 8,000 the flat truth read 0.075 ± 0.0047 among the sizeable runs, so that pair
+fails the criterion. The same code reproduces 0.039 on the prototype's stream, so the gap is
+the noise of a 500-run stream; that stream's gate bootstrap covariance is also about 3% larger,
+which may carry part of it, and the two were not separated. The criterion and the sizeable
+window stay as declared: changing either after seeing the failure would choose the criterion
+from the result (Q9 asks the reviewer about the window for later plans). A paired sweep of stage
+2 on the same truths read, for the flat truth, 0.057 at 12,000 frames, 0.046 at 16,000 (below
+0.05 with no Monte Carlo margin) and 0.0345 ± 0.0033 at 20,000. **Stage 2 is therefore 20,000
+frames**, frames 4,000 to 23,999, and the rule rereads all 24,000.
+
+*Operating characteristics at 4,000 then 20,000* (`OPERATING_CHARACTERISTICS` in
+`tests/studies/adaptive_iptw_repeats_sizing.py`; each truth's runs come in shards of 1,000 at
+`operating_seed(truth, shard)` with the counts of `OPERATING_RUNS`, and
+`python -m tests.studies.adaptive_iptw_repeats_sizing --operating --jobs 4` rebuilds them in
+about 25 minutes on four cores):
+
+| truth | runs | P(no R) | P(no R), sizeable ± SE (upper 95%) | sizeable / events | P(stage 2) | R mean | R P95 | expected sizing CPU-h |
+| --- | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| moment | 2,000 | **0.0185** | **0.0072 ± 0.0019 (0.0103)** | 1,957 / 14 | 0.091 | **15,978** | 33,200 | 13.9 |
+| τ80 | 2,000 | 0.067 | 0.0133 ± 0.0027 (0.0177) | 1,805 / 24 | 0.202 | 19,585 | 36,000 | 19.3 |
+| flat | 4,000 | 0.175 | 0.0345 ± 0.0033 (0.0399) | 3,071 / 106 | 0.381 | 21,975 | 37,200 | 27.8 |
+
+The design test asserts the moment truth's P(no R) below 0.05 and each truth's upper bound below
+0.05, recomputes each rate and bound from the recorded counts, and checks the first runs of a
+recorded shard against the module's seed. Only the flat truth runs 4,000 times, because it is
+the binding one. The unconditional no-R rate under τ80 and flat (0.067, 0.175) comes from truths
+with a cell outside [0.95, 1.05] (9.8% and 23.2% of runs): the band cannot certify such a cell
+at any R up to 40,000, so no R is then the correct outcome, not noise.
+
+Under the moment truth the declared procedure gives R with mean 15,978 and 95th percentile
+33,200, and stage 2 runs in 9.1% of runs. At today's readings, if the stage reproduced them
+exactly, stage 1 would give R = 13,200 (family 0.953, lowest cell 0.972) with `ey_s` diagnosed,
+the 20-row pooled rule would give no R, and the check would read 0.987. The coverage leg does
+not bind: the gate's single-draw coverage readings are 0.940 to 0.955, and the 99% half-width of
+a coverage reading is at most 0.0094, at the smallest R the rule can return (3,600), so each
 interval lies inside [0.92, 0.98].
 
-Output (`SIMS=0` prints the first block; `SIMS=500 SCEN=<case>` the rest; abridged):
+The prototype's output at today's readings (`SIMS=0`):
 
 ```
 gate readings: min 0.9695 max 1.0246; groups 7; sims 0; tau moment estimate 0.0160
 per_arm_replicates at the 2,000-draw input alone: R None, family at R_MAX 0.8978
 the procedure at today's readings and a pilot of 6000: R 13200 (ok (diagnose ey_s__known_regimes, ey_s__one_step_known_regimes)); pooled 20-row rule R None; duplicate check at R 0.9874
---- taumom: H2, truth shrunk at the moment tau; stages (4000, 8000)
-P(no R) 0.018; P(no R | every true ratio in [0.95, 1.05]) 0.010 (P(sizeable) 0.984); P(second stage) 0.082; R mean 16165 sd 7616 q05/50/95 [7200, 14400, 31600]; expected sizing 11.1 CPU-h (stage 1 9.6); realised family pass mean 0.991
---- tau80: H2, truth shrunk at tau 0.030 (80% bound); stages (4000, 8000)
-P(no R) 0.078; P(no R | every true ratio in [0.95, 1.05]) 0.029 (P(sizeable) 0.912); R mean 19837 sd 8716; realised family pass mean 0.983
---- flat: H2, truth flat about each reading; stages (4000, 8000)
-P(no R) 0.196; P(no R | every true ratio in [0.95, 1.05]) 0.039 (P(sizeable) 0.772); R mean 21510 sd 8413; realised family pass mean 0.971
 ```
 
 The bias rows at b = 0 pass with probability 1.000 at R = 800, and 0.999 at b = 0.05.
@@ -991,14 +1041,14 @@ before the run:
   the procedure before any declaration. The 99% half-width of an SE ratio at R is $2.576 \times 0.0174
   \times \sqrt{2{,}000/R}$, below 0.035 for every R of 3,600 or more, and `per_arm_replicates`
   over 7 cells returns no R below that (a perfectly calibrated cell passes with 0.95 at 2,400,
-  and 7 such cells with 0.70). At the planning R of 16,400 it is 0.0157, so a red row reads above
+  and 7 such cells with 0.70). At the planning R of 16,000 it is 0.0158, so a red row reads above
   1.054 or below 0.946 and its interval cannot contain 1. Every red calibration row of this study
   is therefore a defect suspect, and it is diagnosed as one. The design test asserts this at the
   declared R;
 - *what the readings will look like*: the cells whose single-draw gate reading is 1.017 to 1.025
   (`ey1`, `ate`, `rr`, `or` and `ate_s`, in both forms) are expected to read about the same under
   the median. Such a row passes at the declared R, which admits a point reading up to 1.07 minus
-  the half-width (1.054 at R = 16,400). This bullet changes no verdict;
+  the half-width (1.054 at R = 16,000). This bullet changes no verdict;
 - *bias*: a red positive bias row is a finite-sample red only when the 99% interval of its
   standardized bias contains the design-predicted b (about 0), the other rows of its scene are
   consistent with their own b, and the diagnosis finds no defect; it then goes to `reporting`
@@ -1015,36 +1065,41 @@ before the run:
 `rows/X81/proto/review2_timing.py`): at `repeats=5` the arms fits take 1.63 s targeted and 1.44 s
 one-step, and the regimes fits 2.20 s and 1.99 s. A `pd_repeats` draw therefore costs 7.26 s. The
 other scenes were smoked with threads unpinned. They are scaled by the same factor, 7.26 / 6.6 =
-1.10: the P arms fit costs 3.48 s, the VL1 fit 2.93 s and a `repeat_stability` pair 4.18 s. The
+1.10: the P arms fit costs 3.48 s, the VL1 fit 2.93 s and a `repeat_stability` pair 4.18 s.
+The primary's fit is the `pd_repeats` targeted arms fit, 1.63 s. The
 gate's four single-draw `pd_known` fits take 1.36 s together with one thread
 (`rows/X81/proto/rem3_timing.py`), so a sizing frame costs 8.62 s. The work is:
 
 | scene | draws | s per draw | CPU-h |
 | --- | --- | --- | --- |
 | sizing stage 1 | 4,000 frames | 7.26 + 1.36 | 9.6 |
-| `pd_repeats` | 16,400 (planning) | 7.26 | 33.1 |
+| `pd_repeats` | 16,000 (planning) | 7.26 | 32.3 |
 | `p_correct_repeats` | 800 | 3.48 | 0.8 |
 | `vl1_repeats` | 800 | 2 × 2.93 | 1.3 |
 | `repeat_stability` | 400 | 4.18 | 0.5 |
-| total | | | 45.3 |
-| sizing stage 2, only if stage 1 gives no R (8.2% of simulated runs) | 8,000 frames | 8.62 | 19.2 |
+| primary | 1,000 | 1.63 | 0.5 |
+| total (the rows unrounded) | | | 44.8 |
+| sizing stage 2, only if stage 1 gives no R (9.1% of the simulated moment runs) | 20,000 frames | 8.62 | 47.9 |
 
 The declared budget is 1.5 times the work, rounded up. The sizing stage is declared on its own
-before it runs: **15 CPU-hours** for stage 1, and 29 more if stage 2 runs. The study's budget is
-fixed at the declaration commit from the R the rule returns, $1.5 \times (\text{the sizing CPU
-that ran} + 7.26\,\text{s} \times R + 2.6\ \text{CPU-h})$. The planning total, at stage 1 and
-R = 16,400, is **68 CPU-hours**. At the simulated 95th percentile of R (31,600) it is 114, and the
-ceiling, both stages and R = 40,000, is 168.
+before it runs: **15 CPU-hours** for stage 1, and 72 more if stage 2 runs. The expected sizing
+cost under the moment truth is 13.9 CPU-h. The study's budget is fixed at the declaration commit
+from the R the rule returns, $1.5 \times (\text{the sizing CPU that ran} + 7.26\,\text{s}
+\times R + 3.0\ \text{CPU-h})$ (`budget_cpu_hours`). The planning total, at stage 1 and
+R = 16,000, is **68 CPU-hours**. At the simulated 95th percentile of R under the moment truth
+(33,200) it is 120, and the ceiling, both stages and R = 40,000, is 212. The design test
+recomputes all three from the module's numbers.
 
 **Where it runs.** The study is Python only, with no R phase. The sizing stage runs first, on its
 own, because it sets R: stage 1 on four cloud runners of 4 cores, 1,000 frames each (2.4 CPU-h,
-about 0.6 h plus about 1 h of setup); stage 2, if it runs, on the same four runners, 2,000 frames
-each (4.8 CPU-h, about 1.2 h plus setup). The frame seed depends only on $r$, so the split changes
-no reading. Cloud estimate for the declared run at the planning R: 35.7 CPU-h on four runners of
-4 cores. `pd_repeats` splits into four shards of $R/4$ replicates (4,100 at the planning R, 8.3
-CPU-h each), and the three small scenes (2.6 CPU-h) join the fourth shard. The heaviest runner
-then takes 10.9 CPU-h, about 2.7 h, plus about 1 h of setup, so about 3.7 h. At the ceiling R =
-40,000 it takes 22.8 CPU-h, about 5.7 h, far below the guide's 24-hour limit. The seed of
+about 0.6 h plus about 1 h of setup); stage 2, if it runs, on the same four runners, 5,000 frames
+each (12.0 CPU-h, about 3.0 h on 4 cores plus about 1 h of setup, well inside the guide's
+24-hour limit for one runner's share). The frame seed depends only on $r$, so the split changes
+no reading. Cloud estimate for the declared run at the planning R: 35.3 CPU-h on four runners of
+4 cores. `pd_repeats` splits into four shards of $R/4$ replicates (4,000 at the planning R, 8.1
+CPU-h each), and the three small scenes and the primary (3.0 CPU-h) join the fourth shard. The
+heaviest runner then takes 11.1 CPU-h, about 2.8 h, plus about 1 h of setup, so about 3.8 h. At
+the ceiling R = 40,000 it takes 23.2 CPU-h, about 5.8 h, far below the guide's 24-hour limit. The seed of
 replicate $r$ depends only on the scene and $r$, so the split changes no row. Local estimate: the
 Study queue's wait plus the run's CPU-h at the queue thread's latest measured local rate for a
 comparable Python study. The row thread writes both numbers into the brief when it writes the
@@ -1185,7 +1240,7 @@ adds a result class, a fitted method, an engine, a target family or an estimand.
 | --- | --- | --- |
 | cache | unchanged: every plot reads estimates, curves and nuisances that are bit-identical | unchanged, for the same reason. `plan()` counts change (4.1 item 5) |
 | (b) | `forest`, `curve`, `influence` draw, with points only and plug-in spreads labelled as diagnostics. `overlap`, `weights` and `balance` draw the composite mechanism, as for the in-sample regime. `learners` and `calibration` draw the factor models. `repeats` refuses ("this fit has one cross-fitting draw"). `bootstrap` refuses (R10 / no replicates). Each is tested through the new sweep kind (below) and `test_no_plot_crashes_on_a_capability_sweep_kind` | `refute`: supported (the point tests); test in `test_adaptive_iptw_refute.py` on the new fit. `validate`: refused, `api_redirection`, unchanged. `evalue`: refused, no interval (`inference_gap`, X36), unchanged. Omitted-variable, marginal bounds, missingness, `tipping_gamma`: refused, `api_redirection`, unchanged (no outcome regression). `truncation_curve`: supported after PR 4 (4.4 item 1 covers a composite regime). `simulated_confounding`: the regime replay after PR 5, under the shared missing-data rules (`_simulated_confounding_request.py:164-190`); 4.5 tests a cross-fitted missing-outcome regime cell or pins its shared refusal |
-| (a) | `repeats` draws one point per draw and the median line. A new plot-matrix family pins this (below). `forest`, `curve`, `influence` draw the median report, with the central-draw curve labelled. The others are unchanged, because they read draw 0's nuisances, as for every repeated fit | `refute`: supported. The refit repeats R draws, and a test runs one. `evalue`: supported on a known repeated fit, reading the median estimate and interval (`base.py:1603`); test in 4.3. `truncation_curve`: supported (median of per-draw retargets, 4.4 item 1). `simulated_confounding`: supported, since the surface takes "one or more cross-fitting draws"; zero-strength test in 4.5. `covariance`, `contrast`, `ratio`, simultaneous bands: refused with inherited texts (`inference_gap` / `api_redirection`, no roadmap id, because no established joint rule exists and the code is the package-wide one). `validate`, the bounds and the tilts: unchanged refusals |
+| (a) | `repeats` draws one point per draw and the median line. A new plot-matrix family pins this (below). `forest`, `curve`, `influence` draw the median report, with the central-draw curve labelled. The others are unchanged, because they read draw 0's nuisances, as for every repeated fit | `refute`: supported through `cleverly.validation.refute`. The refit repeats R draws, and a test runs one (`test_a_random_common_cause_refit_repeats_every_draw`). `result.diagnostics.refute()` refuses it on every `AdaptiveIPTW` fit, single-draw and repeated, a gap that predates X81 (Q8). `evalue`: supported on a known repeated fit, reading the median estimate and interval (`base.py:1603`); test in 4.3. `truncation_curve`: supported (median of per-draw retargets, 4.4 item 1). `simulated_confounding`: supported, since the surface takes "one or more cross-fitting draws"; zero-strength test in 4.5. `covariance`, `contrast`, `ratio`, simultaneous bands: refused with inherited texts (`inference_gap` / `api_redirection`, no roadmap id, because no established joint rule exists and the code is the package-wide one). `validate`, the bounds and the tilts: unchanged refusals |
 | (c) | `plotting.sensitivity(curve)` draws an `AdaptiveIPTW` curve: estimated (plug-in band) and known (intervals). Test in `test_adaptive_iptw_truncation.py` | the operation itself; the capability row `truncation_curve` reads `truncation_refusal` and the refit price |
 | (d) | `plotting.confounding(surface)` draws an `AdaptiveIPTW` regime surface. Test in 4.5 | the operation itself. MSM: refused, `api_redirection`, R3 text |
 
@@ -1240,8 +1295,11 @@ lists, runs `python -m tests.prose`, `nox -s docs` and `ruff format` over the tr
 | `docs/roadmap.md` | each | each PR deletes its part's line from the X81 table (1535-1540). PR 1 deletes the cost paragraph (1542-1545). PR 5 deletes the whole X81 section and every link to `#x81-adaptiveiptw-follow-ups`. F21 (2446-2452) adds "and the regime keys" to the `AdaptiveIPTW` sentence in PR 2 |
 | `docs/development/release-notes-<next>.md` | each | one line per part |
 
-Each PR touches `tests/docs_map.py` only if it adds a new `src/` module, and none does. The new
-study modules join the evidence area that already lists `canonical_adaptive_iptw.py`.
+Each PR touches `tests/docs_map.py` only if it adds a new `src/` module, and none does. The map's
+scope is `src/` (`tests/unit/test_docs_map.py`, `test_every_file_in_scope_is_mapped`), and no
+area lists `canonical_adaptive_iptw.py` or any other `adaptive_iptw` study module, so the new
+study modules join no area. `docs_impact` routes the study through its generated page and the
+evidence rows above.
 
 ## 8. Order of work and dependencies
 
@@ -1255,13 +1313,17 @@ study modules join the evidence area that already lists `canonical_adaptive_iptw
 3. **PR 3, part (a).** Its implementation can proceed in parallel with PR 2's study. It merges after
    PR 2, because both edit `iptw.py`'s refusal block (243-258, 427-428), `_support_rows.py`
    `_adaptive_iptw_rows`, `test_adaptive_iptw_refusals.py`, `scope-and-refusals.md` and the X81
-   table. Run sizing stage 1 (and stage 2 only if stage 1 gives no R and the defect trigger did
-   not fire), apply the sizing rule of 5.1 with its duplicate check at the R it returns, diagnose
+   table. Run sizing stage 1 (and stage 2, 20,000 frames, only if stage 1 gives no R and the
+   defect trigger did not fire), apply the sizing rule of 5.1 with its duplicate check at the R it returns, diagnose
    each cell and the family that the diagnosis triggers of 5.1 name (`ey_s` at today's readings)
    and record the result, then the declaration commit at that R, with
    the design test's simulated no-R probability, then `adaptive-iptw-repeats`. A stop of the rule, or a
    defect the diagnosis traces to the repeat rule or the single-draw estimator, returns the plan
-   to review before any study replicate runs.
+   to review before any study replicate runs. The frame-count check of 5.1 failed at a stage 2
+   of 8,000 frames on the study's own seeds, before any sizing frame ran; stage 2 became 20,000
+   frames under the unchanged criterion, and that sizing change goes to a narrow plan review
+   (5.1 "Frame counts and operating characteristics", the budget, "Where it runs" and Q9) before
+   sizing stage 1 runs.
 4. **PR 4, part (c).** After PR 3, so that its tests cover a repeated curve (4.4 item 1) in the PR
    that adds the curve. It touches `positivity.py`, and so does nothing else in X81.
 5. **PR 5, part (d)**, the study-route fallthrough and the roadmap removal. Last, because it
@@ -1295,3 +1357,21 @@ X82 part I is the arm-axis precedent for (d). If X106 (scaling) edits `_nuisance
   over known regimes, which is a standard step? *Recommendation:* no. R3 is an API decision (TMLE
   estimates it), the row asks for the *replay* of an MSM fit, and no such fit exists. If it is
   wanted, it is a new capability with its own study, which the coordinator would open.
+- **Q8. `diagnostics.refute()` on `AdaptiveIPTW` (a gap to record).** On every `AdaptiveIPTW`
+  fit, single-draw or repeated, `result.diagnostics.capability("refute")` reads "does not apply"
+  and `result.diagnostics.refute()` raises `not_applicable` ("the fitted method 'adaptive_iptw'
+  does not support this operation", from `_method_gated` in `assessment.py`), while
+  `assessment_capabilities(result)` lists `refute` as available and `cleverly.validation.refute`
+  runs it (`test_adaptive_iptw_refute.py`, and the repeated refit test of 4.3). The surface test
+  passes because the facade's row and its call agree with each other. The gap predates X81 and
+  part (a) does not touch it. *Recommendation:* fix it in PR 5, which already edits the
+  `AdaptiveIPTW` refusal surface, by admitting `adaptive_iptw` to the facade's `refute` row, with
+  a surface-test leg that fails while the two views disagree.
+- **Q9. The sizeable window (for the narrow review of the sizing change).** The criterion of 5.1
+  conditions on runs whose true ratios all lie in [0.95, 1.05]. That window includes truths near
+  its edges, for example at 1.045 to 1.05, that the rule seldom certifies at any R, so they count
+  as sizeable runs whose no-R outcome is close to correct. The criterion and the window are
+  unchanged in this revision, since changing them after the flat truth failed at 8,000 frames
+  would choose the criterion from the result. The question for the reviewer is whether
+  [0.95, 1.05] is the right sizeable window, for this study's record and for later plans that
+  copy the criterion.

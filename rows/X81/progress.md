@@ -130,3 +130,24 @@ One dated entry per step, newest last.
   the gate at family-wise sizes: only R_CAL, R_BIAS, R_LADDER, R_RAISED and texts moved, none read
   by this study's run; the design test now pins the gate in-sample R = 800 it read. Opened as
   cleverly-tmle #902.
+
+## 2026-11-29 — plan rev 5.3: sizing stage 2 at 20,000 frames (PR 3)
+
+- While implementing PR 3 (cleverly-tmle `claude/x81-pr3` @ b51c69c97), the sizing module
+  reran the operating characteristics on the study's own seeds. At 4,000 then 8,000 frames the
+  flat truth read P(no R | sizeable) 0.075 ± 0.0047 on 4,000 runs, against the declared 0.05
+  (the plan's 500-run prototype stream read 0.039, which the same code reproduces on that
+  stream). Criterion and window kept. Paired sweep: stage 2 of 12,000 → 0.057, 16,000 → 0.046,
+  20,000 → 0.0345 ± 0.0033 (upper 95% 0.0399). Stage 2 is now 20,000 frames.
+- At (4,000, 20,000): moment P(no R) 0.0185, sizeable 0.0072 (upper 0.0103), mean R 15,978,
+  P95 33,200; τ80 0.067, 0.0133 (upper 0.0177); flat 0.175, 0.0345 (upper 0.0399). Planning R
+  16,000; budget stage 1 15 CPU-h, stage 2 72 more; planning 68, P95 120, ceiling 212 CPU-h.
+- Rev 5.3 folds these in (5.1, budget, "Where it runs", section 8) and records PR 3's
+  deviations as plan text: the primary (known arms, 1,000 replications), the stability cells
+  `repeat_stability/{ate,ey1}__{five_draws,one_draw}`, support rows at registration (the key
+  already carries `repeated`), the gate input as the first 2,000 gate replicates (`GATE_PILOT`),
+  eleven single-draw fits in the `repeats=1` record, no `tests/docs_map.py` area for the study
+  modules. New Q8: `result.diagnostics.refute()` reads not_applicable on every AdaptiveIPTW fit
+  while `cleverly.validation.refute` runs (a pre-X81 gap; recommend PR 5). New Q9: whether
+  [0.95, 1.05] is the right sizeable window (criterion unchanged).
+- Next: a narrow plan review of the sizing change, then sizing stage 1 on four cloud runners.
