@@ -1,0 +1,140 @@
+# X130 sources
+
+Read first-hand in the cloud on 2026-11-29 (arXiv and PMLR are reachable from this container;
+ScienceDirect and Project Euclid return 403). Each entry gives the version read, the locator, and
+what the plan takes from it.
+
+## [1] Schuler, Jung, Tibshirani, Hastie and Shah (2017), synth-validation
+
+"Synth-Validation: Selecting the Best Causal Inference Method for a Given Dataset", arXiv
+1711.00083v1 (31 Oct 2017). No published version found; cite the arXiv version.
+
+- Section 3.1: the generative law factors as `P(W, A) P(Y | W, A)`. `P(W, A)` is the empirical
+  law (bootstrap of rows), `Y = mu_A(W) + eps` with `eps` drawn from the empirical law of the
+  residuals `y_i - mu_{w_i}(x_i)`, a "semi-parametric bootstrap" (eq. 5). The residuals are
+  in-sample residuals, and one residual law serves every row (homoscedastic noise).
+- Eq. 4 and section 3.1.2: the outcome surfaces are fitted under a constraint that fixes the
+  synthetic ATE `tau~`; "fit-plus-constant" adds arm constants to an unconstrained fit (eq. 7),
+  constrained gradient boosting keeps the constraint at every stage (eqs. 8 to 10).
+- Section 3.1.1: synthetic effects span the median of the candidate methods' estimates plus or
+  minus `gamma` times their range, `Q` evenly spaced values.
+- Section 3.2: `K` bootstrap samples per synthetic law; method chosen by mean absolute error.
+- Section 6.1.1: the generator class biases the selection. FPC-linear favours covariate-adjusted
+  linear regression; FPC-treeboost favours boosting under randomized treatment; the authors posit
+  that the generator whose synthetic data best "looks like" the real data selects best.
+- Section 6.1.1 and figure 5: constrained boosting moves the potential outcomes most where
+  support for an arm is low.
+- Section 6.2: unmeasured confounding can be simulated by dropping covariates from the analysis.
+
+## [2] Athey, Imbens, Metzger and Munro, Wasserstein GANs for Monte Carlo design
+
+Read: arXiv 1909.02210v3 (22 Jul 2020). Published: *Journal of Econometrics* 240(2), 105076
+(2024), DOI 10.1016/j.jeconom.2020.09.013 (Crossref). The published text is behind ScienceDirect
+(403 here); its section numbering is not verified. Locators below are arXiv v3.
+
+- Introduction, paragraph 3: an applied researcher can use generated data that resembles the data
+  set to assess "the coverage rate of confidence intervals or the bias of an estimator" in that
+  finite-sample setting. This is the tool's use case.
+- Section 2.1: the bootstrap "cannot generate observations that differ from those seen in the
+  original sample", so a large generated sample holds many identical points, and the population
+  propensity is then 0 or 1 at each point, which breaks overlap. This is the case for drawing
+  covariates from a smoothed law rather than the empirical one.
+- Section 2.6 and Algorithm 2: conditional WGANs, conditioning by concatenating the labels to the
+  generator and critic inputs.
+- Section 3.1: critique of synth-validation: residual draws impose homoscedasticity, and the
+  empirical law of `(W, A)` can violate overlap with continuous covariates. Knaus et al. (2018)
+  use the empirical covariate law with a flexibly estimated propensity.
+- Section 3.3 ("A conditional WGAN for the LDW data"): generate `X | W` then `Y | X, W` with
+  separate generators; draw a population of `N = 10^6` units, draw both potential outcomes for
+  each, and take the population average as the truth; the bias, SD, RMSE and coverage are over
+  2,000 samples of the original size.
+- Section 3.3, Table 3: exact Wasserstein distances of generated against real data, with a
+  multivariate normal fit as a baseline.
+- Section 5: robustness of the metrics to the training subsample (5.1, ten 80% subsamples), to the
+  architecture (5.2) and to the training size (5.3, smaller training sets give smoother
+  generators). The ranking of estimator families holds while the metrics vary across generators.
+- Section 6 ("Imposing restrictions"): shape restrictions through a penalty in the generator loss.
+
+## [3] Neal, Huang and Raghupathi (2020), RealCause
+
+"RealCause: Realistic Causal Inference Benchmarking", arXiv 2011.15007v2 (29 Mar 2021). No
+published version found; cite the arXiv version.
+
+- Section 4, "Architecture": `W` is drawn from the real data; `P(T | W)` and `P(Y | T, W)` are
+  neural conditionals with a shared representation and separate heads for `Y | T = 0` and
+  `Y | T = 1` (TARNet structure), because concatenating `T` to `W` tends to underestimate the
+  effect. Outputs parameterize a Bernoulli, a Gaussian or a sigmoidal flow; mixed outcomes use a
+  mixture with atoms.
+- Section 4, "Optimization": 50/10/40 train, validation, test split; model selection by validation
+  likelihood with a two-sample-test p-value above 0.05.
+- Section 4, "Tunable knobs": an overlap knob `p'_i = beta p_i + (1 - beta) 1{p_i >= 0.5}`
+  (eq. 9), a heterogeneity knob that interpolates each CATE toward the ATE, and an effect scale
+  knob (eqs. 10, 11).
+- Section 5 and Tables 1 to 2: realism checked with univariate (KS, Epps-Singleton) and
+  multivariate permutation two-sample tests (Wasserstein-1 and -2, Friedman-Rafsky, kNN, energy)
+  on `(T, Y)` and on `(W, T, Y)`. Table 2 refits a linear Gaussian model to show the tests have
+  power; the `(W, T, Y)` tests lose power in high dimension.
+- Section 3 notes that ground truth comes from `mu` itself: the generated law gives the CATE
+  exactly, so the truth needs no draw of potential outcomes.
+
+## [4] Parikh, Varjao, Xu and Tchetgen Tchetgen (2022), Credence
+
+"Validating Causal Inference Methods", *Proceedings of the 39th International Conference on
+Machine Learning*, PMLR 162:17346-17358 (2022). Read the PMLR PDF
+(proceedings.mlr.press/v162/parikh22a) and arXiv 2202.04208v5; the section numbers below are the
+PMLR ones.
+
+- Section 2.1: the generator is chosen to minimize a distance to the empirical law plus penalties
+  `alpha` and `beta` that shrink the CATE toward a user function `f(x)` and the confounding bias
+  `E[Y(z) | X, Z = z] - E[Y(z) | X, Z = 1 - z]` toward a user function `g(x, z)` (eq. 1).
+- Section 2.2: conditional VAEs for `P(X | Z)` and `P(Y(1), Y(0) | X, Z)`; `P(Z)` is the sample
+  proportion. The `f` and `g` penalties are what tie the two potential outcomes together.
+- Section 3: the generator is trained on bootstrap resamples of the one observed sample. On
+  synthetic laws it reproduces the oracle ranking of estimators when its constraints broadly agree
+  with the true law (section 3.1). TMLE is one of the compared methods.
+- Section 4: choose `f` and `g` as a suite, or adversarially within a class (min-max); `g` can be
+  set to the largest omitted-variable bias seen when dropping one observed covariate.
+
+## [5] Cai and van der Laan (2020), bootstrap of the HAL-TMLE
+
+Read: arXiv 1905.10299v2 (7 Feb 2020), abstract and section 1. Published as *The International
+Journal of Biostatistics* 16(2), 2020 (locators there not verified).
+
+- Abstract: the nonparametric bootstrap of the HAL-TMLE, with the sectional variation norm fixed
+  at or above its cross-validated value, consistently estimates the normal limit. The result rests
+  on the HAL class (bounded sectional variation norm, a Donsker class), not on a general learner.
+  The plan uses it only to say that a refit bootstrap has a theorem for HAL-type fits and none for
+  a general adaptive learner, which is why the SE check uses subsampling.
+
+## [6] Lopez-Paz and Oquab (2017), classifier two-sample tests
+
+"Revisiting Classifier Two-Sample Tests", ICLR 2017; read arXiv 1610.06545v4 (13 Mar 2018), the
+version marked "Published as a conference paper at ICLR 2017".
+
+- Section 3: train a binary classifier to tell the two samples apart on a training split; the
+  statistic is its held-out accuracy. Section 3.1: under the null each held-out term is
+  Bernoulli(1/2), so `n_te t` is Binomial(`n_te`, 1/2), approximately `N(1/2, 1/(4 n_te))`.
+- Section 3.2, Theorem 1: approximate power as a function of `n_te`, the effect size and alpha.
+- The plan uses it for the realism check of a learned law: real rows against one generated draw
+  of the same size, a cross-fitted classifier, held-out accuracy against 1/2. RealCause [3]
+  section 5 is the motivation (two-sample tests falsify realism, and lose power in high
+  dimension).
+
+## Not read here (blocked, requested from the local research thread)
+
+- Politis and Romano (1994), "Large sample confidence regions based on subsamples under minimal
+  assumptions", *Annals of Statistics* 22(4):2031-2050, DOI 10.1214/aos/1176325770. Needed for the
+  conditions of subsampling validity (a limit law at a known rate, `m -> infinity`, `m/n -> 0`).
+- Bertail, Politis and Romano (1999), "On subsampling estimators with unknown rate of
+  convergence", *JASA* 94(446):569-579, DOI 10.1080/01621459.1999.10474151. Needed for estimating
+  the rate from the spread at several subsample sizes.
+- Silverman and Young (1987), "The bootstrap: to smooth or not to smooth?", *Biometrika*
+  74(3):469-479, DOI 10.1093/biomet/74.3.469; and the shrunk smoothed bootstrap that keeps the
+  covariance (Silverman 1986, *Density Estimation*, section 6.4.1). Needed for the covariate law.
+- Gneiting, Balabdaoui and Raftery (2007), "Probabilistic forecasts, calibration and sharpness",
+  *JRSSB* 69(2):243-268, DOI 10.1111/j.1467-9868.2007.00587.x. Needed for the PIT check of a
+  conditional density.
+- Franklin, Schneeweiss, Polinski and Rassen (2014), "Plasmode simulation for the evaluation of
+  pharmacoepidemiologic methods in complex healthcare databases", *Computational Statistics and
+  Data Analysis* 72:219-226, DOI 10.1016/j.csda.2013.10.018. The plasmode lineage [1] cites.
+- The published version of [2], for its section numbers.
