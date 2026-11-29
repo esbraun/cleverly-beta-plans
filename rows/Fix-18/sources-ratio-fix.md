@@ -23,6 +23,7 @@ Local research session on Eric's machine, 2026-11-29, for section 0 of `ratio-fi
 | Rotnitzky, Smucler and Robins, arXiv:1904.03725**v2** | Sections 1-3 (pp. 1-5) | proofs; the Biometrika version |
 | Tran, Petersen, Schwab and van der Laan, arXiv:1810.03030**v1** | Sections 3-4 | the journal version |
 | Chernozhukov, Newey and Singh, arXiv:1809.05224v5 | as in `rows/R1/sources-econometrica.md` | |
+| Robins, Li, Tchetgen Tchetgen and van der Vaart (2008), *IMS Collections* 2:335-421, doi:10.1214/193940307000000527 (arXiv:0805.3040v1, IMS typesetting) | parts of the introduction (pp. 335-338), the class, Theorem 3.2, Lemma 3.3, Examples 1a-2b (pp. 348-352) | the higher-order estimators and proofs |
 
 Not read: Stone (1990), univariate logspline asymptotics (the download failed); Kooperberg and
 Stone's logspline papers; Hansen's 1994 thesis; Stone (1991b), Berkeley Technical Report 320,
@@ -146,10 +147,38 @@ second-order term, absent from the plan because its derivation holds `e` at the 
 - A normal limit for `θ̂` itself would need each term `o(n^{−1/2})` and moments of `r⁴ e⁴`. The
   plan does not need one.
 
+### 2.3 Robins, Li, Tchetgen Tchetgen and van der Vaart (2008): the quadratic functional
+
+Their class (Section 3.1, p. 349) has first-order influence function `H(b,p) − ψ` with
+`H(b,p) = b p h1 + b h2 + p h3 + h4`, `h1..h4` known functions of `O`, and `b`, `p` functions of
+`X`.
+
+- **Theorem 3.2** (double robustness): `E H(b,p*) = E H(b*,p) = ψ`.
+- **Lemma 3.3**: `E H(b*,p*) − ψ = E[(B − B*)(P − P*) H1]`, and `ψ = E[−BPH1 + H4]`.
+- **Example 1a** (p. 351) includes the case `b = p`: `ψ = E[b²(X)]` with `b = E[Y | X]`, so
+  `H1 = −1` and `H2 = H3 = Y`.
+
+So the first-order one-step estimator of that quadratic functional is `P_n[2 b̂ Y − b̂²]`, with
+bias `−E(b̂ − b)²` when `b̂` comes from a training sample (**[derivation]** from the lemma and the
+example). It is the same plug-in-plus-twice-the-residual form as part B, with a regression in the
+place of the density ratio.
+
+- **The policy-dose term is outside their class** (**[derivation]**). Part B needs
+  `(rS)(d(A,H), H)`, which evaluates the unknown function at a different point from the observed
+  `(A,H)`. Their `H(b,p)` is a pointwise combination of `b(X)` and `p(X)`. The two-function form of
+  Rotnitzky et al. (section 2.1), with linear maps `m1`, `m2`, does cover it.
+- **Their rates** (introduction, pp. 337-338), with `β` the average Hölder exponent of `b` and `p`
+  and `d` the dimension: higher-order influence functions give `n^{−1/2}`-width intervals when
+  `β/d > 1/4`, which they say cannot be improved; for `β/d ≤ 1/4` and a known design density the
+  minimax rate is `n^{−4β/(4β+d)}`. A first-order estimator needs the squared error `E(b̂ − b)²`
+  to be `o(n^{−1/2})`; at the rate `n^{−2β/(2β+d)}` that is `β > d/2` (**[derivation]**).
+- Part B uses `θ̂` only inside a variance, so it needs `θ̂` consistent, not `√n`-normal. The
+  higher-order machinery is not needed for that claim (**[derivation]**).
+
 ## 3. For the plan owner
 
-1. **Part B** can cite Chernozhukov, Cinelli et al. for the `Ŝ ≡ 1` score and Rotnitzky et al. for
-   the mixed-bias form, and carry section 2.2 for the weighted case. It should not cite Tran et
+1. **Part B** can cite Chernozhukov, Cinelli et al. for the `Ŝ ≡ 1` score, Robins et al. (2008)
+   for the regression analogue `E[b²]` and its remainder, and Rotnitzky et al. for the mixed-bias form, and carry section 2.2 for the weighted case. It should not cite Tran et
    al. for the correction.
 2. **Part C** can cite Stone (1994) for what a growing, unpenalized conditional log-density spline
    sieve attains. It cannot cite it for the member as specified (section 1.3).
