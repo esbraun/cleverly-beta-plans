@@ -1,6 +1,6 @@
 # R1 sources
 
-Rev 1, 2026-11-29
+Rev 2, 2026-11-29
 
 First-hand reads made in the cloud on 2026-11-29 for roadmap R1 (nested Riesz engine and initial
 catalog). Each entry gives what was read, the locators the plan cites, and the findings the plan
@@ -102,10 +102,15 @@ Locators below are arXiv v5.
 - **Equation (3.2)**: **Auto-TML**, a cross-fit identity fluctuation
   $\tilde\gamma_\ell = \hat\gamma_\ell + \frac{\sum_{I_\ell}\hat\alpha_\ell(Y-\hat\gamma_\ell)}
   {\sum_{I_\ell}\hat\alpha_\ell^2}\hat\alpha_\ell$, fitted fold by fold on the held-out fold.
-- **Equations (3.3), (3.6), (3.7)**: the **minimum-distance Lasso** representer
-  $\hat\alpha(x) = b(x)'\hat\rho$, $\hat\rho = \arg\min_\rho\{-2\hat M'\rho+\rho'\hat G\rho+2r\|\rho\|_1\}$
+- **Equations (3.3), (3.6), (3.7)**: the **minimum-distance Lasso** representer. (3.3) writes the
+  fold-$\ell$ learner as $\hat\alpha_\ell(x) = (n-n_\ell)^{-1}\sum_{i\notin I_\ell} m(W_i,1) +
+  b(x)'\hat\rho_\ell$, with each $b_j$ standardized to mean 0 and sd 1: the first term is the
+  unpenalized constant beside the centered dictionary. After (3.3) the paper drops the
+  standardization and writes (3.4) $\hat\alpha = b'\hat\rho$, which (3.7) estimates by
+  $\hat\rho = \arg\min_\rho\{-2\hat M'\rho+\rho'\hat G\rho+2r\|\rho\|_1\}$
   with $\hat M = n^{-1}\sum m(W_i,b)$ and $\hat G = n^{-1}\sum b(X_i)b(X_i)'$, fitted on the training
-  folds. This is "an explicit empirical Riesz moment problem" in the roadmap's sense: its
+  folds. (Rev 1 of this note omitted the first term of (3.3); `sources-econometrica.md` section 2
+  records it.) This is "an explicit empirical Riesz moment problem" in the roadmap's sense: its
   unpenalized first-order condition is $\hat M = \hat G\rho$, the empirical Riesz identity on the
   dictionary. It never inverts a propensity estimate (text after (3.7)).
 - **Assumption 1**: each dictionary element must lie in the class of the regression learner's
@@ -188,6 +193,9 @@ their results. A neural or forest direct learner would need RieszNet read first-
 
 ## 6. Still to read first-hand
 
+- Answered in part by `sources-econometrica.md` (plans #996): the authors' 2021 manuscript and the
+  journal's replication code were read; the typeset article was not obtained, so the published
+  numbering stays unchecked and arXiv v5 locators stay in use.
 - The published *Econometrica* version of Chernozhukov, Newey and Singh (2022) at the locators in
   section 2 (equations (2.1)-(2.6), (3.1)-(3.3), (3.7), Assumptions 1, 7, 9, 11, Theorem 3,
   Corollary 4, Appendix A numbering). The cloud gets 403 from Wiley; this goes to the local

@@ -1,0 +1,8 @@
+|mean| 0.185: b_u 0.266, read; smallest R 4400; IPSI study 138 CPU-h
+|mean| 0.170: b_u 0.251, read; smallest R 4400; IPSI study 138 CPU-h
+|mean| 0.168: b_u 0.249, declared; smallest R 22000; IPSI study 468 CPU-h
+|mean| 0.165: b_u 0.246, declared; smallest R 17200; IPSI study 378 CPU-h
+|mean| 0.160: b_u 0.241, declared; smallest R 12400; IPSI study 288 CPU-h
+|mean| 0.150: b_u 0.231, declared; smallest R 8000; IPSI study 206 CPU-h
+|mean| 0.140: b_u 0.221, declared; smallest R 6000; IPSI study 168 CPU-h
+|mean| 0.130: b_u 0.211, declared; smallest R 5200; IPSI study 153 CPU-h

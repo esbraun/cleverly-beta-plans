@@ -1,0 +1,13 @@
+27 cells, 162 rows; largest |mean| 0.185
+largest cells: S h1+r1 0.185, S q1+h1 0.125, S h1+p1 0.118, S0 h1+p1 0.115, S h1 0.106
+R=2000: family P 0.6284
+R=2400: family P 0.7284
+R=2800: family P 0.8061
+R=3200: family P 0.8646
+R=3600: family P 0.9073
+R=4000: family P 0.9376
+R=4400: family P 0.9587
+R=4800: family P 0.9730
+R=5200: family P 0.9826
+R=6000: family P 0.9930
+smallest R (multiple of 400, >= 2000) with family P >= 0.95: 4400

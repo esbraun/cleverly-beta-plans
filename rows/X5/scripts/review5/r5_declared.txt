@@ -1,0 +1,27 @@
+IPSI cells with a collapsed row (R_p = 1,000, b_u half-width 0.081):
+  S h1     : 4 of 6 rows declared (de[0.5], te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.027, b_u 0.108
+  S h1+p1  : 4 of 6 rows declared (de[0.5], te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.035, b_u 0.116
+  S h1+r1  : 3 of 6 rows declared (te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.104, b_u 0.185
+  S q1+h1  : 4 of 6 rows declared (de[0.5], te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.034, b_u 0.115
+  S0 h1     : 4 of 6 rows declared (de[0.5], te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.072, b_u 0.153
+  S0 h1+p1  : 4 of 6 rows declared (de[0.5], te[0.5], de[2.0], te[2.0]); largest declared de[2.0] +0.069, b_u 0.150
+cells with no declared row: []
+collapse threshold 0.4: 152 declared rows, family P at R=2000 0.9054
+collapse threshold 0.5: 149 declared rows, family P at R=2000 0.9640
+collapse threshold 0.6: 145 declared rows, family P at R=2000 0.9858
+smallest R (multiple of 400, >= 2,000) with family P >= 0.95, by collapse threshold:
+  0.3: R = None; P there nan
+  0.35: R = 2800; P there 0.9560
+  0.4: R = 2800; P there 0.9560
+  0.45: R = 2000; P there 0.9640
+  0.5: R = 2000; P there 0.9640
+rows with own/eff in [0.40, 0.55): [('S', 'h1', 'de[0.5]', -0.001, 0.506), ('S', 'q1+h1', 'de[0.5]', 0.012, 0.515), ('S', 'h1+r1', 'de[0.5]', -0.053, 0.486), ('S', 'h1+p1', 'de[0.5]', -0.02, 0.507), ('S0', 'h1', 'ie[2.0]', -0.102, 0.425), ('S0', 'h1+p1', 'ie[2.0]', -0.115, 0.427)]
+no collapse rule, only the b_u >= 0.25 rule: 161 declared rows (read: [('S', 'h1+r1', 'ie[2.0]', -0.185)])
+  R=2000: family P 0.7796 (no failures 0.8750)
+  R=2400: family P 0.8383 (no failures 0.9203)
+  R=2800: family P 0.8858 (no failures 0.9458)
+  R=3200: family P 0.9158 (no failures 0.9613)
+  R=3600: family P 0.9357 (no failures 0.9711)
+  R=4000: family P 0.9494 (no failures 0.9777)
+  R=4400: family P 0.9565 (no failures 0.9823)
+  R=4800: family P 0.9642 (no failures 0.9856)

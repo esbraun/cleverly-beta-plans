@@ -1,0 +1,15 @@
+bias 0.14 SE ratio 1.00: coverage 0.9478  P(pass at R=2000) 1.0000  P(pilot R_p=1000 keeps the gate) 0.999  P(declared and red) 0.000
+bias 0.14 SE ratio 0.95: coverage 0.9348  P(pass at R=2000) 0.9990  P(pilot R_p=1000 keeps the gate) 0.905  P(declared and red) 0.001
+bias 0.14 SE ratio 0.93: coverage 0.9290  P(pass at R=2000) 0.9774  P(pilot R_p=1000 keeps the gate) 0.713  P(declared and red) 0.016
+bias 0.14 SE ratio 0.90: coverage 0.9194  P(pass at R=2000) 0.6391  P(pilot R_p=1000 keeps the gate) 0.279  P(declared and red) 0.101
+bias 0.14 SE ratio 0.88: coverage 0.9124  P(pass at R=2000) 0.2223  P(pilot R_p=1000 keeps the gate) 0.086  P(declared and red) 0.067
+bias 0.18 SE ratio 1.00: coverage 0.9463  P(pass at R=2000) 1.0000  P(pilot R_p=1000 keeps the gate) 0.998  P(declared and red) 0.000
+bias 0.18 SE ratio 0.95: coverage 0.9331  P(pass at R=2000) 0.9971  P(pilot R_p=1000 keeps the gate) 0.862  P(declared and red) 0.002
+bias 0.18 SE ratio 0.93: coverage 0.9272  P(pass at R=2000) 0.9544  P(pilot R_p=1000 keeps the gate) 0.634  P(declared and red) 0.029
+bias 0.18 SE ratio 0.90: coverage 0.9175  P(pass at R=2000) 0.5178  P(pilot R_p=1000 keeps the gate) 0.211  P(declared and red) 0.102
+bias 0.18 SE ratio 0.88: coverage 0.9104  P(pass at R=2000) 0.1413  P(pilot R_p=1000 keeps the gate) 0.056  P(declared and red) 0.048
+bias 0.23 SE ratio 1.00: coverage 0.9439  P(pass at R=2000) 1.0000  P(pilot R_p=1000 keeps the gate) 0.995  P(declared and red) 0.000
+bias 0.23 SE ratio 0.95: coverage 0.9304  P(pass at R=2000) 0.9883  P(pilot R_p=1000 keeps the gate) 0.772  P(declared and red) 0.009
+bias 0.23 SE ratio 0.93: coverage 0.9244  P(pass at R=2000) 0.8842  P(pilot R_p=1000 keeps the gate) 0.500  P(declared and red) 0.058
+bias 0.23 SE ratio 0.90: coverage 0.9144  P(pass at R=2000) 0.3280  P(pilot R_p=1000 keeps the gate) 0.126  P(declared and red) 0.085
+bias 0.23 SE ratio 0.88: coverage 0.9072  P(pass at R=2000) 0.0591  P(pilot R_p=1000 keeps the gate) 0.027  P(declared and red) 0.025

@@ -1,6 +1,6 @@
 # Fix-7 study-design faults: plan
 
-Rev 5, 2026-11-29. Code at cleverly-tmle main `305c37c`.
+Rev 6, 2026-11-29. Code at cleverly-tmle main `305c37c`.
 
 Fix-7 holds five red-cell owners whose cells are red because of how their study was sized or
 declared, not because of a defect in `cleverly`: `F1-power-design`, `RM18-ordinary-weighted`,
@@ -59,16 +59,21 @@ power 0.827 and pass probability 0.23 at R = 800. The law, R = 800 and the floor
 (`MINIMUM_POWER = 0.80`, `tests/studies/evidence/property_verdicts.py:94`) stay.
 
 The type-I cell keeps `NULL_N = 4_000`. It passes, its size is right, and the pair's purpose (an
-inert test cannot pass the type-I cell) holds at both sizes: the same Wald test rejects at 0.5575
-at n = 4,000 in the committed run, so it is not inert. The declaration says so.
+inert test cannot pass the type-I cell) holds at both sizes: the same Wald test rejected at 0.5575
+at n = 4,000 in the run the manifest baseline records (`cef2aa6`/`6016304`), so it is not inert. The declaration says so.
 
 Seeds: the power fit set gets a separate seed-suffix field, read only by `_seed`
 (`:548-549`), so its draws are fresh. The fit-set label stays `alternative`, because `_cells_of`
 builds the published cell from it (`:915-917`) and `FIT_SET_SIZES` and `FAILURE_PROBE_200` key on
 it; the published cell name `power/mix__alternative` is unchanged. Fresh seeds matter here:
 `law.sample` draws `rng.choice(size=n)`, so with the old seed the first 4,000 rows at n = 10,000
-would be the red run's sample. The failure probe (`failure_probe`, streams 0 to 199) is rerun on
-the new fit set before the declaration commit and its count recorded.
+would be the red run's sample. The failure probe (`failure_probe`, streams 0 to 199) was rerun on
+the new fit set before the run: 0 failures in 200 (`a-failure-probe.txt` beside this plan).
+
+Publication policy: the study stays `reporting` for this run, so the manifest's policy matches the
+record (`test_method_evidence.py:569`). Once `F1-power-design` closes it is listed under
+"reporting without red"; a return to `gated` waits for a later regeneration. The module's
+"Re-registration" docstring states this and the new `POWER_N`.
 
 The design test replaces the post-run reading test at `:320-344` with a pre-run sizing test:
 `POWER_N`, the exact power (at least 0.88) and the pass probability (at least 0.95), with the
@@ -78,7 +83,9 @@ Band-rerun bookkeeping: the committed manifest is a `targeted_band_rerun` compos
 is in `tests/canonical/band-rerun-plan.json`, so the slug joins `band_rerun.REGENERATED`
 (`tests/studies/evidence/band_rerun.py:202`) with its run commit and reason.
 
-Run: complete Python rerun with `--skip-reference`; the `lmtp` primary rows stay valid (the
+Run: complete Python rerun with `--skip-reference`, written to an empty scratch `--output` outside
+the repository from a clean pushed checkout with no symlinked `.venv`, then copied into the study
+directory, so the manifest records a clean tree and `band_rerun.REGENERATED` accepts it. The `lmtp` primary rows stay valid (the
 primary law, n, seeds and subject code are untouched, and the study has no `extra_artifacts` or
 `reference_artifacts` hook). Smoke at `305c37c` on one cloud core: 0.26 s per power fit at
 n = 10,000, 0.20 s per overfit fit, 0.06 s per calibration fit; the property phase is about
@@ -234,8 +241,16 @@ same study's 1,000 I2-F trials of the same configuration on other seeds (SE rati
 direction, is read against the I2-F trials' 99% SE-ratio interval (1.0152, about 0.958 to 1.082),
 computed from the committed `trials.csv` (`full_estimate`, `full_std_error`) by `se_ratio_interval`
 with the seed `stream_seed(STUDY, "fix7", "i2f-se-ratio")`, declared here: overlapping means the two agree, and disjoint is a defect suspect
-diagnosed before the owner closes. The other five rows have no independent evidence and take the
-"no independent evidence" row of the table.
+diagnosed before the owner closes. The I2-F interval is read from the `cell == "I2-F"` rows of
+`trials.csv` as committed at `305c37c`; the regenerated file must reproduce it, and a test checks
+that. The other five rows have no independent evidence and take the "no independent evidence" row
+of the table.
+
+The table is applied in code, not by eye: `se_ratio_reading` in `test_refuter_sanity_sizing.py`
+classifies an interval, a test feeds it one interval per table row and recomputes the I2-F
+interval, and the registration PR publishes the six readings it returns. Every defect suspect
+(below 1, disjoint from I2-F, or whole interval above 1.07) is diagnosed with paired fresh-seed
+arms ("Red cells").
 
 Run: complete reruns, no R reference in any of the four, cloud. Last wall times on 4 cores:
 682 s, 6,123 s (resumed), 393 s on 16 cores, 3,220 s. One runner runs all four in sequence; budget
@@ -392,7 +407,9 @@ Declared readings, before any run, for every cell red today in a regenerated stu
 | `weighted-ltmle-crossfit` | `double_robustness/static__both_wrong` (`RM18-boundary`) | unchanged: no SE convention enters it, same draws, reading `resolved: truth satisfies the gate` | stays with `RM18-boundary` |
 | `weighted-ltmle-crossfit` | paired `ey_regimen[never]` (`RM18-fixed-weights`) | equivalent: BD-P1 Hájek lower bound -0.01875 against -0.025 on the registered draws | leaves `RM18-fixed-weights`; its claim in `red_cells.py` and the roadmap row at line 588 change in part C |
 | `weighted-ltmle-crossfit` | `interval_calibration/static__correctly_specified` (`RM18-fixed-weights`) | unchanged: `cleverly`'s own calibration, same draws | stays with `RM18-fixed-weights` |
-| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the SE-ratio readings of Part D are read before the owner closes | owner closes if all six pass and no row is a defect suspect under the Part D table, or each suspect's diagnosis finds no defect. Every suspect is diagnosed after the run and before the part's registration PR opens |
+| `weighted-ltmle-crossfit` | the two ATE paired rows (green today) | stay `equivalent` under Hájek: lower bounds -0.01125 and -0.00875, calibration excess upper 0.0140 and 0.0168 | none |
+| `weighted-ltmle-crossfit` | the `lmtp` truth rows (green today, published comparator readings with no gate) | `[always]` coverage 0.9625 to 0.9300, SE ratio 1.0897 to 0.9226; `[never]` 0.94875 to 0.9400, 1.0316 to 0.9990; `[treat then continue]` 0.97125 to 0.94125, 1.1109 to 0.9604; ATE always 0.9375 to 0.9350, 0.9810 to 0.9756; ATE treat then continue 0.9475 to 0.9450, 0.9888 to 0.9832; all ten still pass. An `lmtp` SE ratio near 0.92 is a published comparator reading | none |
+| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the SE-ratio readings of Part D are read before the owner closes | owner closes if all six pass and no row is a defect suspect under the Part D table, or each suspect's diagnosis with paired fresh-seed arms ("Red cells") finds no defect. Every suspect is diagnosed after the run and before the part's registration PR opens |
 | `adaptive-iptw` | `bias/ey_low__composite_l3` (`adaptive-iptw-composite-l3`) | passes (prefix-conditional -0.058 SD) | owner closes |
 | `adaptive-iptw` | `bias/ate__rate` and the 14 `targeting_necessity` rows (`adaptive-iptw-finite-sample`) | pass (prefix-conditional 0.121 SD against design b 0.086) | leave `adaptive-iptw-finite-sample` |
 | `adaptive-iptw` | `interval_calibration/ey0__known_clustered__correctly_specified` (`adaptive-iptw-finite-sample`) | at R = 4,400 it passes the band [0.93, 1.07] with probability 0.93 given its prefix; a pass means equivalent within 7%, not calibrated at 1, and is published in those words | leaves the owner on a pass; stays with it on a red |
