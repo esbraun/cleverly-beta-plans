@@ -116,7 +116,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 102 | X75 Data-tuned policies beyond the shipped tuned caps | plan rev 5, plan review done (`rows/X75/plan.md`): parts (a) to (f) and (g), `repeats` on the longitudinal population target; studies S1 `mtp-tuning-extensions` and S2 `point-mtp-tuning`; reviews `plan-review.md` (1 blocker, 6 major) `plan-review-2.md` (1 blocker, 3 major) `plan-review-3.md` (2 major) and `plan-review-4.md` (minors only), adopted | cloud thread "Plan X75 data-tuned policy extensions" | implementation on cleverly-tmle `claude/project-thread-8g37jr`, then implementation review |
 | 103 | R1 Nested Riesz engine and initial catalog | claimed 2026-11-29; roadmap R1 (contracts, analytic and direct single-stage, nested and missingness composition, longitudinal adapters, persistence and assessment, initial catalog with named refusals). Progress `rows/R1/progress.md` | cloud thread "Deliver R1 roadmap row" | source audit (Balkus, Testa and Hejazi 2026, arXiv:2604.21721v1; Chernozhukov, Newey and Singh 2022; RieszCML), then plan |
 | 104 | X2 Replicate-weight designs | claimed 2026-11-29; roadmap X2 (BRR, jackknife or another replicate design, after a source audit of Rust and Rao 1996 against the weighted-law estimands); progress `rows/X2/progress.md` | cloud thread "Deliver X2 roadmap row" | source audit, then plan |
-| 105 | X7 Two-phase and outcome-dependent sampling | claimed 2026-11-29; roadmap X7 (two-phase correction of Hejazi et al. 2021 and `txshift`; case-control weighting under known prevalence, van der Laan 2008); progress `rows/X7/progress.md`; cleverly-tmle branch `claude/project-thread-w0dhq8` | cloud thread "Deliver X7 roadmap row" | source audit (first-hand), then plan |
+| 105 | X5 Natural and interventional mediation effects | claimed 2026-11-29; roadmap X5: interventional direct and indirect effects under an intermediate confounder (Díaz, Hejazi, Rudolph and van der Laan 2021; R `medoutcon`) and mediation under an incremental tilt (Hejazi, Rudolph, van der Laan and Díaz 2023). Progress `rows/X5/progress.md` | cloud thread "Deliver X5 roadmap row" | first-hand source read (`rows/X5/sources.md`), then plan |
+| 106 | X7 Two-phase and outcome-dependent sampling | claimed 2026-11-29; roadmap X7 (two-phase correction of Hejazi et al. 2021 and `txshift`; case-control weighting under known prevalence, van der Laan 2008); progress `rows/X7/progress.md`; cleverly-tmle branch `claude/project-thread-w0dhq8` | cloud thread "Deliver X7 roadmap row" | source audit (first-hand), then plan |
 
 ## Study queue
 
@@ -137,7 +138,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **106**. Take the next one and bump
+Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **107**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -206,4 +207,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 04:1x: R1 claimed by cloud thread "Deliver R1 roadmap row" as row 103; source audit first.
 - 2026-11-29 04:3x: R1 source audit (`rows/R1/sources.md`): arXiv:2604.21721 has a v2 (2026-11-18) that the plan follows; 11 paper/code discrepancies recorded; Econometrica locator check sent to the local research thread.
 - 2026-11-29 04:1x: X2 claimed (row 104) by cloud thread "Deliver X2 roadmap row"; source audit next.
-- 2026-11-29 04:1x: X7 claimed by cloud thread "Deliver X7 roadmap row" (row 105); source audit next.
+- 2026-11-29 04:1x: X7 claimed by cloud thread "Deliver X7 roadmap row" (row 106); source audit next.
