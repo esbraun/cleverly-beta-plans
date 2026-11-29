@@ -19,23 +19,26 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | decision | choice | reason (section) |
 | --- | --- | --- |
 | governing nested source | Balkus et al. v2: Theorem 2, Remark 1, Algorithm 1, Remark 2 | v2 fixes v1's Theorem 2 and Algorithm 1 (D1, D2) |
-| direct learner | CNS minimum-distance Lasso, eqs (3.3), (3.6), (3.7), Appendix A tuning, columns scaled to unit second moment, `c1` by CV **inside each outer training fold** | the only sourced learner with a rate theorem (CNS Theorems 1-2) (2.4) |
-| default dictionary | a **dense** sieve: the full tensor product of cubic B-splines of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; interior knots `k(n) = max(0, floor(n_train^{1/5}) - 4)` per column | CNS Assumption 1 needs a dictionary whose span becomes dense in `L2(X_j)`; an additive one does not (2.4) |
+| direct learner | CNS minimum-distance Lasso (3.7) with one scalar penalty at the printed Appendix A scale times a slowly diverging factor, columns scaled to unit second moment, `c1` by CV **inside each outer training fold**; the Appendix A loadings only as an experimental option | the only sourced learner with a rate theorem (CNS Theorems 1-2); the scalar penalty is the configuration the theorems analyse, and the factor meets their Assumption 5 (2.4, D20-D22) |
+| default dictionary | a **dense, bounded** sieve: the full tensor product of cosine bases of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; `J(n) = max(4, floor(n_train^{1/5}))` terms per column | CNS Assumption 1 needs a span that becomes dense in `L2(X_j)`, which an additive one does not; Assumptions 4 and 8 need columns bounded uniformly in `p`, which a scaled local B-spline basis is not (2.4) |
 | nested direct learning | each stage `alpha_t` (Theorem 2), never `omega_t` directly (Remark 1) | each stage is a single bounded linear functional with CNS's rate theorem; no rate theorem for direct `omega_t` was read (2.5) |
 | submodel | Algorithm 1 clever-covariate submodel by default; `submodel="weighted"` (sign regressor, magnitude in the loss weight) as an option | Algorithm 1 is the source and handles signed representers; the weighted form is exactly the shipped LTMLE update and makes LTMLE parity an identity (2.6, 4.2) |
 | fluctuation coefficient | one pooled `epsilon` per stage group on cross-fitted predictions | Algorithm 1 and the shipped convention; CNS (3.2)'s per-fold `epsilon` is not adopted (D9) |
 | standard error | the targeted influence curve, recomputed from stored arrays | Remark 2; RieszCML's untargeted curve is refused (D5) |
 | default representer | `DirectRiesz()` | `method="tmle"` already is the analytic estimator; analytic Riesz is the parity route (3.3, Q1) |
-| linear remainder | analytic: product at every stage. Direct with a dense sieve: product, under CNS Assumptions 1-2 relative to `alpha_0` and an approximation-rate product. Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
+| linear remainder | analytic: product at every stage. Direct with the default sieve: product, under CNS Assumptions 1-11 as its Theorems 1 and 3 list them, Remark 2 and an approximation-rate product (2.7). Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
 | catalog | ships the initial point and longitudinal cells for analytic and direct; every other estimand and design that reaches the availability hook has a named pre-fit record, and an unrecognized one is refused by default | 1.2, 1.3 |
-| studies | four Python studies on per-row pilots; provisional R = 3,200; about 345 CPU-hours estimated, **440 budgeted** (pilots included); one RieszCML comparator phase, local and pending | 5 |
+| studies | four Python studies on per-row pilots; provisional R = 3,200; about 362 CPU-hours estimated, **460 budgeted** (pilots included); one RieszCML comparator phase, local and pending | 5 |
 | PR | one cleverly-tmle PR, six gated commits; pilots and studies start on two frozen heads | 8 |
 
 ## 0. Sources read
 
 All read first-hand for `rows/R1/sources.md` on 2026-11-29; this session re-read the Algorithm 1
 and Remark 2 text of v2 (`b2.txt` lines 700-830), CNS section 3 (`cns.txt` lines 600-700) and
-CNS Appendix A (`cns.txt` lines 1749-1850), and diffed RieszCML `45e8d277..892c9b0`.
+CNS Appendix A (`cns.txt` lines 1749-1850), and diffed RieszCML `45e8d277..892c9b0`. The local
+research read of CNS's published materials (`rows/R1/sources-econometrica.md`, plans #996: the
+authors' 2021 manuscript and the journal's replication code; the typeset article was not obtained)
+settles D12, D13 and D20-D24.
 
 | source | locator | what it gives |
 | --- | --- | --- |
@@ -53,27 +56,29 @@ CNS Appendix A (`cns.txt` lines 1749-1850), and diffed RieszCML `45e8d277..892c9
 | Chernozhukov, Newey and Singh, arXiv:1809.05224**v5** (Econometrica 90(3), 967-1027) | eqs (2.1)-(2.6) | representer existence; projection `alpha-bar` onto the regression class `Gamma` (2.3); orthogonal moment (2.4); product-bias identity (2.5); double robustness (2.6) |
 | same | eq. (3.1), (3.2), Corollary 4 | cross-fit Auto-DML and variance; Auto-TML with per-fold `epsilon` (identity fluctuation) |
 | same | eqs (3.3), (3.6), (3.7), (3.8); section 3 text (cns.txt 614-617, 676-681) | minimum-distance Lasso `rho-hat = argmin{-2M'rho + rho'G rho + 2r||rho||_1}` on training folds, with "each `b_j(x)` standardized to have mean 0 and standard deviation 1"; ATE dictionary `(d q(z)', (1-d) q(z)')'`; for a learner that nonparametrically estimates `E[Y|X]` the dictionary must reach any function of `X` "with a full set of approximating functions included as p grows" |
-| same | Assumptions 1, 2, 7, 9, 11; Theorems 1-3 | dictionary in and spanning the regression class; approximate sparsity; rates; asymptotic normality (Assumption 9: `alpha-bar` bounded); `V-hat -> V` needs Assumption 7 (trimming route: proof omitted) |
+| same | Assumptions 1-11; Theorems 1-3 (pp. 20-23) | dictionary in and spanning the regression class (1); approximate sparsity (2); eigenvalues (3); bounded dictionary (4) and moments (8); penalty order `epsilon_n = o(r)`, `r = o(n^c epsilon_n)` (5); `M-hat` rate (6); absolutely summable coefficients (7); bounded variance and `alpha-bar` (9); outcome-learner conditions (10, 11). Theorem 1 needs 1-6, Theorem 2 needs 1, 5-7, Theorem 3 needs 1-5 and 8-11, with 7 for `V-hat -> V` (trimming route: proof omitted) |
 | same | Appendix A.1.1-A.1.2, A.2 | tuning: `b^low` initialisation, `D-hat` loadings, `r_L = c1 (n - n_l)^{-1/2} Phi^{-1}(1 - c2/2p)`, `(c1,c2,c3) = (1, 0.1, 0.1)`, `c3` on the intercept `b_1 = 1`, `D-hat + 0.2I`, at most 10 iterations, warm start, `dim(b^low) = dim(b)/40` "in practice"; CV of `c1 in {5/4, 1, 3/4, 1/2}` by held-out Riesz loss summed over the **outer** folds; coordinate descent with soft thresholding |
+| CNS replication code (journal supplement `18515_Data_and_Programs.zip`, read in `sources-econometrica.md` section 4, not run) | `stage0-2.R`, `cv.R`, `main_nsw.R` | penalty half the printed one (`c_vals = c(5/4,1,3/4,1/2)*0.5`); `p0 = ceiling(p/4)` raw covariates at `p <= 60`, `ceiling(p/40)` above; no warm start; `c1` picked once on the whole sample; the constant placed in the dictionary instead of (3.3)'s first term |
 | RieszCML (`nshlab/RieszCML`) | `R/riesz_tmle.R`, `R/ComposedRieszCurve.R`, `R/RieszCurve.R`, `R/catalog.R`, `tests/testthat/test-double-robustness.R` at **892c9b0** | analytic route only, no cross-fitting, innermost-first storage, suffix products, `omega_star_j = alpha*_j prod_{k>j} alpha_k`, missing `alpha_star` falls back with a warning, untargeted SE, default `fluctuation_method="weighted"`; its double-robustness test notes that indicator laws cannot tell `omega_star` from the all-starred product |
 
-All CNS locators are arXiv v5 locators. The published *Econometrica* locators are pending a
-first-hand read by the local research thread (sources.md section 6). Until it reports, every
-CNS citation in code, docs and this plan reads "arXiv:1809.05224v5, <locator>" and the references
-entry says the published numbering is unchecked. This does not block implementation.
+All CNS locators are arXiv v5 locators. The local read found no difference in text, formulas or
+numbers between the authors' 2021 manuscript and arXiv v5, but did not obtain the typeset article,
+so every CNS citation in code, docs and this plan reads "arXiv:1809.05224v5, <locator>" and the
+references entry says the published numbering is unchecked. This does not block implementation.
 
 Not read, not relied on (sources.md section 4): RieszNet/ForestRiesz (Chernozhukov, Newey,
 Quintas-Martinez and Syrgkanis 2022), Chernozhukov, Newey and Singh (2022c), Williams, Hines and
 Rudolph (2026), Luedtke et al. (2017). No neural, forest or sequential-loss direct learner ships.
 
-Used as standard approximation theory, not read first-hand for R1: tensor-product splines on a
-quasi-uniform mesh are dense in `L2` of a bounded density on the unit cube as the mesh shrinks,
-and approximate a function of Hölder smoothness `s <= 4` in `d` coordinates at rate `k^{-s}` in
-the knot count per coordinate. The plan states it as an assumption of the support condition
-(2.7), and every study's design test checks the approximation numerically, by exact projection of
-the true representer onto the declared dictionary at each rung (5.1).
+Used as standard approximation theory, not read first-hand for R1: the tensor cosine system
+`{prod_c sqrt(2) cos(pi j_c u_c)}` is an orthonormal basis of `L2` of the uniform law on the unit
+cube, so its span is dense in `L2` of any law with a bounded density there; its approximation rate
+depends on the smoothness of the target and, for a target that is not periodic, is limited by the
+boundary. The plan states density as part of the support condition (2.7), and every study's design
+test checks the approximation numerically, by exact projection of the true representer onto the
+declared dictionary at each rung (5.1).
 
-### 0.1 Discrepancies (carried from sources.md section 5, plus D12-D19 found here)
+### 0.1 Discrepancies (carried from sources.md section 5, plus D12-D24 found here)
 
 Each row has a test in section 4 where it is testable.
 
@@ -90,14 +95,19 @@ Each row has a test in section 4 where it is testable.
 | D9 | CNS (3.2) / Algorithm 1 | per-fold `epsilon` | pooled per stage group | T-D9 |
 | D10 | CNS Theorem 3 / roadmap | `V-hat -> V` needs Assumption 7 (or trimming, proof omitted) | the direct interval's support row states Assumption 7; no trimming option ships | T-D10 |
 | D11 | roadmap pin / arXiv | roadmap cites v1 | cite v2 at the locators above | docs review |
-| D12 | CNS A.1.2 / roadmap | CNS picks `c1` by held-out loss over the outer cross-fitting folds, so row `i` helps tune the model that predicts it; the roadmap keeps tuning inside the outer training fold | A.1.2 runs on 5 inner folds of each outer training fold, drawn over cluster units on the stage's moment rows `A_j`; `r_L` uses the inner training size (2.4) | T-LEAK |
-| D13 | CNS A.1.1 / R1 dictionary sizes | CNS takes `dim(b^low) = dim(b)/40` "in practice", which is at most 3 at R1's study sizes (`p` about 17-101) | `b^low` = the cell indicator, the analogue of CNS's `b_1 = 1` | T-DIRECT (init invertible) |
+| D12 | CNS A.1.2 / roadmap | CNS picks `c1` by held-out loss over the outer cross-fitting folds, so row `i` helps tune the model that predicts it; the roadmap keeps tuning inside the outer training fold | A.1.2 runs on 5 inner folds of each outer training fold, drawn over cluster units on the stage's moment rows `A_j`; `r` uses the inner training size (2.4). The replication code confirms the leak: it picks `c1` once on the whole sample before estimation (`cv.R`) | T-LEAK |
+| D13 | CNS A.1.1 / replication code | printed `dim(b^low) = dim(b)/40` "in practice" (at most 3 at R1's sizes, `p` about 17-101); the code uses `ceiling(p/4)` raw covariates at `p <= 60` and `ceiling(p/40)` above | only the appendix tuning has a `b^low`: the cell column and the cell times each history column's ECDF main term, truncated to `max(1, ceiling(p/4))` at `p <= 60` and `ceiling(p/40)` above (the code's rule), because a constant start misstates the first loadings (2.4) | T-APPENDIX (rule, Gram invertible) |
 | D14 | `docs/references.md:2073-2082` / sources.md | references pin RieszCML `45e8d277` (17 Aug 2026); sources read `892c9b0` (26 Oct 2026) | pin **892c9b0** (5.6) | fixture registry |
 | D15 | shipped LTMLE / Algorithm 1 | `_fluctuate_node` (`S longitudinal/sequential.py:4048-4207`) is an intercept logistic with the cumulative weight in the loss (`ltmle::UpdateQ`), not Algorithm 1's covariate regression | covariate default; `submodel="weighted"` reproduces LTMLE exactly | T-PAR-L |
 | D16 | Algorithm 1 line 6 / roadmap | v2 updates `Q_t` at the observed state only; the intervention-state update that the pseudo-outcome `h_{t+1}(.;Q*_{t+1})` needs is implicit | explicit `omega_plugin[j]` (roadmap; RieszCML `omega_star`) | T-STAR |
 | D17 | Algorithm 1 line 8 / shipped weighting | Algorithm 1 averages with `1/n` | declared mean-one Hájek weights through the shipped `w * (...)` curve (`S inference/influence.py:3348-3399`) | T-PAR-P (weighted fit) |
 | D18 | CNS section 3 / R1 dictionary | CNS standardizes each `b_j` to mean 0 and SD 1 and adds an intercept | R1 divides each column by its root mean square on `A_j` of the training fold and does **not** center, so a column stays zero off its cell; the cell indicator plays `b_1` (penalty times `c3`). The span is the same up to the off-cell constant, whose moment `m` is zero, so the population projection is unchanged | T-SCALE |
 | D19 | shipped engines / R1 | a shipped TMLE whose fluctuation does not converge keeps its interval and warns (`S fluctuation/iterative.py:721-733`) | the Riesz engine warns the same way and withholds the interval under `riesz_score_unsolved`, because the stored curve's mean is then not zero and `psi*` is not the solved estimate (2.6) | T-CONV |
+| D20 | CNS A.1.1 / replication code | the code penalizes half the printed `r` (`c_vals = c(5/4,1,3/4,1/2)*0.5`, "0.5 since objective has 2r x \|rho\|") | the printed scale: it puts the penalty at the maximal score's noise level; the halving double counts the factor 2 shared by the score and penalty terms; the printed grid still contains the code's operating point (2.4) | T-PENSCALE |
+| D21 | CNS Assumption 5 / A.1.1 | the tuned `r` is of the order `sqrt(ln p / n)`, exactly `epsilon_n`, so `epsilon_n = o(r)` fails | `r` times `l(n) = max(1, ln ln n / ln ln 1000)`, which diverges subpolynomially (2.4) | T-ELL |
+| D22 | CNS Theorems 1-3 / A.1.1 | the theorems analyse one scalar penalty; Appendix A adds data-driven loadings, `+0.2I`, `c3` and reweighting, justified by analogy only (A.1.3) | default: scalar penalty (the theorem configuration); `tuning="appendix"` experimental (2.4) | T-DIRECT, T-APPENDIX |
+| D23 | A.1.1 text / replication code | the text warm starts; the code restarts every pass at zero | warm start along the `c1` grid; the problem is convex, so the fitted `alpha` agrees with a cold start to solver tolerance | T-DIRECT |
+| D24 | CNS (3.3) / A.1.1, code | (3.3) adds the unpenalized constant `(n - n_l)^{-1} sum m(W_i, 1)` beside centered columns; A.1.1 and the code put the constant in the dictionary | no global constant: the cell column carries the constant within the cell, so off-cell rows carry no mass (2.4) | T-SCALE |
 
 ## 1. Scope
 
@@ -112,7 +122,7 @@ Each row has a test in section 4 where it is testable.
 3. **Analytic representers** for every catalog cell, built from the shipped mechanism code
    (`submodel_for`, `PolicySet`, `Mechanism.cumulative`), with identity to the shipped engine
    (4.2).
-4. **Direct representers** (CNS minimum-distance Lasso on the dense default dictionary) for every
+4. **Direct representers** (CNS minimum-distance Lasso on the default tensor cosine dictionary) for every
    catalog cell, stage by stage.
 5. **Provided representers** with row identity, fold, provenance and intervention checks;
    label experimental.
@@ -194,7 +204,7 @@ Condition texts are final wording for the code; each `IMPLEMENTATION_GAP` names 
 | R-D1 | INFERENCE_GAP | "a direct representer is a cross-fitted minimum-distance fit (Chernozhukov, Newey and Singh 2022, equation (3.7)); an in-sample fit has no rate or inference result." | "Keep cross-fitting on, or use representer=AnalyticRepresenter()." | R2 |
 | R-D2 | IMPLEMENTATION_GAP | "learning the cumulative representer directly (Balkus, Testa and Hejazi 2026, Remark 1) needs the dictionary pushed through the earlier stages or the estimated earlier representer inside the moment, and no rate result for either was reviewed." | "Use DirectRiesz(target='stage'), the default." | R2 |
 | R-D3 | INVALID_DECLARATION | "a direct representer fits no treatment, censoring or missingness model, so the declared learner would be ignored." | "Drop the mechanism learner, or use representer=AnalyticRepresenter()." | none |
-| R-D4 | IMPLEMENTATION_GAP | "the dense default dictionary for stage {stage} has {p} columns at this training size, above the 4,096 the minimum-distance solver accepts; a sparse-grid or interaction-order sieve that would scale has no reviewed rate." | "Declare a smaller history, pass DirectRiesz(dictionary=...) (a non-dense dictionary withholds the interval), or use representer=AnalyticRepresenter()." | R2 |
+| R-D4 | IMPLEMENTATION_GAP | "the default dictionary for stage {stage} has {p} columns at this training size, above the 4,096 the minimum-distance solver accepts; a sparse-grid or interaction-order sieve that would scale has no reviewed rate." | "Declare a smaller history, pass DirectRiesz(dictionary=...) (a non-dense dictionary withholds the interval), or use representer=AnalyticRepresenter()." | R2 |
 | R-O1 | IMPLEMENTATION_GAP | "the full-refit bootstrap is not evidenced for the Riesz engine." | "Use the influence-curve interval, the default." | R2 |
 | R-O2 | IMPLEMENTATION_GAP | "fold-evaluated and fold-targeted Riesz fits are not evidenced; the engine fits one pooled fluctuation per stage." | "Use the pooled fluctuation, the default." | R2 |
 | R-O3 | INFERENCE_GAP | "independent nuisance folds for the regression and the representer change the remainder's empirical-process term, and no derivation of its diagnostic and variance consequences is reviewed." | "Use one fold plan, the default." | R2 |
@@ -294,7 +304,9 @@ s_k   = sqrt( sum_{A_j} w_i b_k(X_ij)^2 / sum_{A_j} w_i )                  (scal
 bt_k  = b_k / s_k
 M_j   = sum_{A_j} w_i m_j(W_i, bt) / sum_{A_j} w_i,   m_j(W, b) = b(X*_j)   (CNS (3.3), (3.6))
 G_j   = sum_{A_j} w_i bt(X_ij) bt(X_ij)' / sum_{A_j} w_i
-rho_j = argmin { -2 M_j' rho + rho' G_j rho + 2 r_L sum_k Dhat_k |rho_k| }   (CNS (3.7), A.1.1)
+rho_j = argmin { rho' G_j rho - 2 M_j' rho + 2 r sum_k |rho_k| }           (CNS (3.7))
+r     = l(n_train) * c1 * Phi^{-1}(1 - c2/(2p)) / sqrt(n_train)            (printed A.1.1 scale, D20)
+l(n)  = max(1, ln ln n / ln ln 1000)                                       (Assumption 5, D21)
 alpha[j](x) = bt(x)' rho_j,   alpha_star[j] = bt(X*_j)' rho_j
 ```
 
@@ -304,63 +316,144 @@ condition is `M_j = G_j rho`, the empirical Riesz identity on the dictionary; th
 functional's intervention map `m_j` and never a propensity. This is why it is not the forbidden
 "regression of an estimated inverse propensity": no array `1/g-hat` exists in the fit, no
 mechanism learner runs (spy T-NOPROP), and replacing `m_j` by an observed-state evaluation changes
-the solution (T-DMAP).
+the solution (T-DMAP). The solver is the A.2 coordinate descent with soft thresholding, warm
+started along the `c1` grid from the largest penalty (D23).
 
-Tuning is CNS Appendix A.1.1 on `A_j` of `I_l^c`: `b^low` = the cell indicator (D13), whose
-penalty is multiplied by `c3`; `c2 = c3 = 0.1`; `Dhat + 0.2I`; at most 10 outer iterations; warm
-starts; coordinate descent with the A.2 soft-threshold update. `c1` is chosen from
-`{5/4, 1, 3/4, 1/2}` by the A.1.2 held-out Riesz loss `sum[-2 m(W,bt)'rho + (bt'rho)^2]` over **5
-inner folds of `I_l^c`** (D12). The inner folds partition the cluster units of `A_j` in
-`I_l^c` (each cluster in one inner fold), and each inner fit computes
-`r_L = c1 (n_inner)^{-1/2} Phi^{-1}(1 - c2/2p)` with `n_inner` its own training size and its own
-scales `s_k`. The final fit on `I_l^c` uses `n_train = |A_j cap I_l^c|`. `DirectRiesz(penalty=c1)`
-fixes `c1` instead.
+**Penalty scale (D20).** Halving the objective gives the equivalent problem
+`(1/2) rho'G rho - M'rho + r ||rho||_1`, whose KKT conditions are `|(G rho - M)_k| <= r` on every
+coordinate. At the population coefficient the score `(G rho-bar - M)_k` is a mean of `n_train`
+terms, so its maximum over `p` coordinates is of the order `Phi^{-1}(1 - c2/2p)/sqrt(n_train)`
+times their SD. The printed `r` (`c1 = 1`) puts the penalty at that level, the form A.1.3 cites
+from Belloni et al. (2012), which R1 did not read. The journal's replication code halves it
+(`c_vals = c(5/4,1,3/4,1/2)*0.5`, commented "0.5 since objective has 2r x |rho|";
+`sources-econometrica.md` section 4). That comment double counts: the printed objective's factor
+2 multiplies the score term `-2M'rho` as well as the penalty, so removing it from the penalty
+alone halves the penalty-to-noise ratio. R1 uses the printed scale, for three reasons. It is the
+scale at which the penalty dominates the maximal score coordinate. The theory does not decide
+between them, because both satisfy Assumption 5 once inflated by `l(n)`. And the printed grid
+still contains the code's default operating point: the code's `c = 0.5` is the printed
+`c1 = 1/2`. The prototype found `c1 = 1/2` the better of `{1, 1/2}` on law NA at n = 1,000 and
+4,000 (`scalarpen.py`), and the inner CV can pick it. T-PENSCALE pins the scale.
+
+**Assumption 5 (D21).** CNS Assumption 5 requires `epsilon_n = o(r)` and `r = o(n^c epsilon_n)`
+for every `c > 0`, with `p <= C n^C`. Here `epsilon_n` is the rate of `||M-hat - M||_inf`, which
+under Assumption 8 is `sqrt(ln p / n)` (`sources-econometrica.md` section 3). The printed `r` is of
+exactly that order, so it does not satisfy `epsilon_n = o(r)`. R1 multiplies it by `l(n)`, which
+diverges more slowly than any power of `n`, so both parts hold. The schedule and the 4,096-column
+limit keep `p` polynomial. `l` is 1 up to `n_train = 1,000`, 1.09 at 3,600, 1.17 at 16,000 and
+1.36 at `10^6`, so at the study sizes the inflation is within the resolution of the `c1` grid.
+T-ELL pins `l`.
+
+**Scalar penalty, no loadings (D22).** Theorems 1-3 analyse (3.7) with one scalar `r` on every
+coordinate. Appendix A.1.1 adds data-driven loadings `D-hat`, the offset `D-hat + 0.2I`, an
+intercept down-weighted by `c3 = 0.1`, and up to 10 reweighting passes. A.1.3 justifies these only
+by analogy with Belloni et al. (2012), and no source read gives the asymptotic argument for a
+data-driven loading in this problem. The **default tuning is therefore the theorem
+configuration**: unit-second-moment columns (D18), one scalar penalty, every column penalized
+alike, and one Lasso solve per `c1`. The prototype gives no statistical reason to prefer the
+loadings. On law NA's treated arm the relative `L2` error was 0.253 and 0.188 loaded against
+0.234 and 0.174 scalar at n = 1,000 (`c1 = 1` and `1/2`), and 0.197 and 0.148 against 0.185 and
+0.137 at n = 4,000 (`scalarpen.py`). `DirectRiesz(tuning="appendix")` keeps A.1.1 as printed
+(loadings, `+0.2I`, `c3 = 0.1` on the cell column, at most 10 passes, the `b^low` start) at the
+printed scale times `l(n)`. It is labelled experimental, because no theorem read covers it, and
+`riesz-direct` carries it as a reporting cell (5.3).
+
+**`b^low` (D13, appendix tuning only).** The replication code starts from
+`p0 = ceiling(p/4)` raw covariates when `p <= 60` and `ceiling(p/40)` above. R1 follows the code's
+rule, not the printed `dim(b)/40`. A start from the cell column alone computes the first-pass
+loadings from a constant representer, which misstates every loading on a law with nonconstant
+`alpha_0`. `b^low` is the cell column followed by the cell times the ECDF main term of each history
+column (level indicators for a categorical one), truncated to `max(1, ceiling(p/4))` columns at
+`p <= 60` and `ceiling(p/40)` above. The default tuning has no `b^low`.
+
+**(3.3)'s constant (D24).** CNS (3.3) writes
+`alpha-hat_l(x) = (n - n_l)^{-1} sum_{i not in I_l} m(W_i, 1) + b(x)'rho-hat_l` with centered
+`b_j`. The first term is the unpenalized coefficient of a global constant beside a centered
+dictionary. R1 does not add it. Its columns are uncentered and carry the cell factor, so the
+constant within the cell is the cell column, penalized like the others, as in (3.7) after the paper
+drops the standardization, and as in A.1.1 and the replication code. A global constant would be
+nonzero off the cell, where `alpha_0 = 0` and every element has `m = 0`. At an arm-mean stage
+`m(W, 1) = 1`, so the term would put the value 1 on every off-cell row and break the exact cell
+factor. T-SCALE pins that off-cell rows carry no mass.
+
+**Inner CV of `c1` (D12).** `c1` is chosen from `{5/4, 1, 3/4, 1/2}` by the A.1.2 held-out Riesz
+loss `sum[-2 m(W,bt)'rho + (bt'rho)^2]` over **5 inner folds of `I_l^c`**. The inner folds
+partition the cluster units of `A_j` in `I_l^c` (each cluster in one inner fold). Each inner fit
+computes its own scales and `r` with `n_inner`, its own training size; the final fit on `I_l^c`
+uses `n_train = |A_j cap I_l^c|`. CNS's A.1.2 sums the loss over the outer folds, and the
+replication code picks `c1` once on the whole sample before estimation (`cv.R`). Both let row `i`
+vote on the model that predicts it, which R1 avoids. Each of the four candidate penalty sequences
+satisfies Assumption 5, and the selected fit's error is at most the largest of the four candidate
+errors, so the selected fit inherits their common rate. This finite-grid step is a documented
+natural extension (7.1). `DirectRiesz(penalty=c1)` fixes `c1` instead.
 
 **Default dictionary** (`DirectRiesz(dictionary=None)`). `b_j(x) = cell_j(x) * q_j(h)`, where
 `cell_j` is the stage's intervention-cell indicator (`1(A=a)` for an arm mean, `1(C=1)1(A=a)` for
 MAR, `1(C_t=0)1(A_t=d_t(H_t))` for a regimen node, and 1 for an MTP stage). `q_j` is the cell
-column 1 followed by the **full tensor product** of cubic `cleverly.bases.BSpline` bases, one per
-continuous history column after its ECDF transform to `(0,1)`, fully crossed with the indicators
-of the joint levels of the categorical history columns. A column is categorical when it is
-declared categorical or has at most two distinct values in the training fold; every other column
-is continuous. For an MTP stage the treatment is a continuous history column. With `d_c`
-continuous columns, `L` joint categorical levels and `k` interior knots per column,
-`p = 1 + L (k + 4)^{d_c}`.
+column 1 followed by the **full tensor product** of cosine bases
+`{1, sqrt(2) cos(pi u), ..., sqrt(2) cos(pi (J-1) u)}`, one per continuous history column after
+its ECDF transform `u` to `(0,1)`, fully crossed with the indicators of the joint levels of the
+categorical history columns. A column is categorical when it is declared categorical or has at
+most two distinct values in the training fold; every other column is continuous. For an MTP stage
+the treatment is a continuous history column. With `d_c` continuous columns, `L` joint categorical
+levels and `J` terms per column, `p = 1 + L J^{d_c}`. Terms follow
+`J(n_train) = max(4, floor(n_train^{1/5}))`: 4 up to 3,124 training rows, 5 up to 7,775, 6 up to
+16,806, and growing without bound, so the span becomes dense (0, "Used as standard approximation
+theory"). The floor of 4 terms matches the size that did best in the prototype at n <= 4,000: a
+B-spline tensor with no interior knot (four functions per column) beat 1 and 2 knots
+(`tunecheck2.py`), and the cosine tensor gave nearly the same error at `J = 4` and 5 (0.205 and
+0.210 at n = 1,000, 0.157 and 0.155 at 4,000, appendix tuning; `cosine.py`).
 
-Interior knots follow `k(n_train) = max(0, floor(n_train^{1/5}) - 4)`: 0 up to 3,124 training
-rows, 1 up to 7,775, 2 up to 16,806, and growing without bound, so the mesh shrinks and the span
-becomes dense (0, "Used as standard approximation theory"). The schedule is slower than the
-`n^{1/5}` rule of rev 1 because, in the prototype, more knots raised the Lasso's error at the
-study sizes: on law NA (5.2) at `n = 1,000` the treated-arm relative `L2` error was 0.18 with
-`k = 0` and 0.40 with `k = 2`, and at `n = 16,000` it was 0.07 with `k = 0` (`c1 = 1/2`;
-`tunecheck2.py`, 5.1). The dictionary is declared through `cleverly.bases.Sieve` with that callable
-schedule (`S bases.py:1633-1700`) over a `Tensor` (`S bases.py:1222`) of `BSpline` factors
-(`S bases.py:850`). It is built per fit with each factor's `max_size` equal to the schedule's value
+The dictionary is declared through `cleverly.bases.Sieve` with that callable schedule
+(`S bases.py:1633-1700`) over a `Tensor` (`S bases.py:1222`) of `Cosine` factors
+(`S bases.py:739`). It is built per fit with each factor's `max_size` equal to the schedule's value
 at the fit's largest training size, so the cap `min(size, basis.max_size)` of `Sieve.at`
-(`S bases.py:1717-1719`) never binds; T-DICT asserts it. The ECDF transform is fitted on the
-outer training fold (a nuisance construction, not an estimand basis, so `SAMPLE_BASIS_REFUSAL`,
+(`S bases.py:1717-1719`) never binds; T-DICT asserts it. The ECDF transform is fitted on the outer
+training fold (a nuisance construction, not an estimand basis, so `SAMPLE_BASIS_REFUSAL`,
 `S bases.py:73`, does not apply) and stored. When `p` would exceed 4,096 at the training size, the
 fit refuses before any learner (R-D4).
+
+**Why cosine and not B-splines.** CNS Assumption 4 (`sup_j |b_j(X)| <= C`) and Assumption 8
+(`max_j |m(W, b_j)| <= C`) hold `C` fixed as `p` grows, and Assumption 3 bounds the largest
+eigenvalue of `E[bb']`. A local basis cannot meet Assumption 4 once its columns are normalized as
+the penalty needs. A cubic B-spline whose support has mass of order `k^{-d}`, scaled to unit
+second moment, has a supremum of order `k^{d/2}`, which grows with the knots. Left unscaled, its
+second moment is of order `k^{-d}` against a penalty set for unit columns: the rev-2 draft's first
+prototype did that, and its Lasso returned the `b^low` fit. Every tensor cosine column is bounded
+by `2^{d_c/2}` for every `J`. After the scaling of D18 the bound becomes
+`2^{d_c/2} / sqrt(eta f_min)`, a law constant, with `eta` the cell-probability floor (positivity)
+and `f_min` a lower bound on the density of the ECDF-transformed history (its copula density). The
+tensor cosine system is orthonormal under the uniform law on the cube, so the largest eigenvalue of
+`E[bb']` is at most the copula density's upper bound. The cosine tensor costs the same as the
+B-spline tensor: 33 and 51 columns at `J = 4, 5` for two continuous columns and two cells, and the
+same prototype cost (5.1). Its fitted error is no worse. On law NA's treated arm the default
+learner gave 0.170, 0.166 and 0.140 at n = 1,000, 2,000 and 4,000 (`qwrong_cos.py`), against
+0.195, 0.152 and 0.153 for the B-spline tensor with the appendix tuning (`qwrong.py`). Exact
+projection errors of the treated-arm `1/g` at `J = 4` and 5 are 0.046 and 0.034 on PL, 0.055 and
+0.036 on DL, and 0.051 and 0.038 on NA (`cosine.py`). A user `Sieve` over a full B-spline
+`Tensor` is dense but not uniformly bounded, so it is classified `sieve_unbounded` (below).
 
 The cell factor is exact, not a restriction: `alpha_0` vanishes off the cell, an element off the
 cell has `m = 0`, and cell and off-cell elements have disjoint supports, so `G` is block diagonal,
 the off-cell block of `M` is 0, and the Lasso puts zero on off-cell elements in sample as well as
-at the population optimum. The scaling of D18 keeps this, because it does not center.
+at the population optimum. The scaling of D18 keeps this, because it does not center, and so does
+D24.
 
 **Assumption 1** (dictionary in and spanning the regression class) is honoured and reported as
 follows. The fit records `dictionary_kind`:
 
 | kind | when | Assumption 1 | interval |
 | --- | --- | --- | --- |
-| `sieve` | the default; or a user `Sieve` whose largest member is a full `Tensor` of `BSpline` factors over every continuous history column crossed with `Indicators` of every joint categorical level, with a schedule that grows without bound | the span becomes dense in `L2(X_j)`; the support condition of 2.7 states the rate | shown |
+| `sieve` | the default; or a user `Sieve` whose largest member is a full `Tensor` of `Cosine` factors over every continuous history column crossed with `Indicators` of every joint categorical level, with a schedule that grows without bound | dense, with columns bounded uniformly in `p` (Assumptions 4, 8) | shown; the support condition of 2.7 states the rest |
+| `sieve_unbounded` | a user `Sieve` of the same full-tensor shape whose factors are not uniformly bounded after scaling (`BSpline`) | dense, but Assumption 4 fails as `p` grows | shown, **experimental**: the rate theorems read do not cover it |
 | `saturated` | a fixed dictionary equal to the full cell-indicator design of an all-categorical history with declared levels | holds exactly: `alpha_0` is in the span | shown |
 | `fixed` | any other fixed `Basis`; a `Sieve` with an integer size; a `Sieve` over `Additive` (`S bases.py:1111`), `Interactions` (1334), `UserBasis` (1475) or a partial `Tensor` | not established: the span is not dense, so `alpha-bar != alpha_0` in general | withheld, `riesz_fixed_dictionary_plugin` (2.7) |
 
 The rev-1 dictionary (main terms, univariate splines, pairwise products) is `fixed` under this
-table: its span is additive splines plus fixed bilinear terms, and its approximation error does not
-fall as its knots grow (relative `L2(g)` error of the treated-arm `1/g` at 2, 8 and 16 knots: 0.105
-on law PL, 0.142 on DL, 0.264 on NA; the dense tensor at `k = 0` and 1: 0.0060 and 0.0011 on PL,
-0.076 and 0.018 on DL, 0.0096 and 0.0019 on NA; `dense.py`, 5.1).
+table. Its span is additive splines plus fixed bilinear terms, and its approximation error does not
+fall as its knots grow. The relative `L2(g)` error of the treated-arm `1/g` at 2, 8 and 16 knots is
+0.105 on law PL, 0.142 on DL and 0.264 on NA (`dense.py`, 5.1), against the cosine tensor's
+0.034-0.055 at `J = 4, 5` above.
 
 **Variants.** No ridge or other variant is offered: none was read with a rate theorem. A user with
 another learner supplies a `ProvidedRepresenter` (experimental).
@@ -477,34 +570,58 @@ for an arbitrary learner (Q4). Otherwise Cauchy-Schwarz gives
 `|A_n| <= sum_j ||omega-bar_p[j] - omega_0[j]|| ||Qtilde_{n,j} - Q*_{n,j}||`, so `A_n` is a
 product of two errors only when the first factor falls with `p`, which needs a dense dictionary.
 
-**Support condition for a direct interval** (the text of the `sieve` support row):
+**Support condition for a direct interval** (the text of the `sieve` support row). The interval
+rests on Remark 2 (i)-(iii) of Balkus et al., with each stage representer's rate from CNS
+Theorem 1, and the variance as in D10. All CNS numbering is arXiv v5. As printed, CNS Theorem 1
+(the rate of `||alpha-hat - alpha-bar||`) needs Assumptions **1-6**. Theorem 2 (a slower rate)
+needs Assumptions 1, 5-7 and `||G-hat - G||_inf = O_p(epsilon_n)`. Theorem 3 (asymptotic normality
+of the one-step (3.1)) needs Assumptions **1-5 and 8-11**, and Assumption 7 for `V-hat -> V`
+(`sources-econometrica.md` sections 2-3). R1's estimator is the targeted one, so Theorem 3 is
+not applied as a theorem about it. Its outcome-side Assumptions 8-11 are the conditions R1 states
+for the outcome learner. Stage by stage, on the law of `A_j`:
 
-1. CNS Assumption 1 with `Gamma = L2(X_j)` on `A_j`: the dictionary is dense (the `sieve` kind),
-   and the outcome learner's limit lies in `L2(X_j)`.
-2. CNS Assumption 2 relative to `alpha_0`: `alpha_0` is approximately sparse in the sieve, and the
-   Lasso error `||alpha_n - alpha-bar_p||` has the Theorem 1-2 rate.
-3. Approximation-rate product: `||alpha-bar_p - alpha_0|| * ||Qtilde_n - Q*_n|| = o_P(n^{-1/2})`
-   at every stage. For an `alpha_0` of Hölder smoothness `s` in `d_c` continuous coordinates the
-   first factor is `O(k(n)^{-s})`.
-4. Remark 2 (i)-(iii): bounded representers (CNS Assumption 9), cross-fitting, and the stage rate
-   product `||alpha_n - alpha_0|| * ||Q_n - Q_0|| = o_P(n^{-1/2})`. This needs both nuisances
-   consistent: with an inconsistent regression the remainder is `O(||alpha_n - alpha_0||)`, slower
-   than `n^{-1/2}`, so the direct estimate is consistent but its interval is not supported
-   (D-Qwrong, 5.2).
-5. CNS Assumption 7 for the variance (D10).
+| CNS assumption | content | how R1 meets it |
+| --- | --- | --- |
+| 1 | `b_j` in `Gamma`; for every `alpha` in `Gamma` some `p`, `rho` approximate it | `Gamma = L2(X_j)`; the tensor cosine system is complete (`sieve` kind); the outcome learner's limit lies in `L2(X_j)` |
+| 2 | approximate sparsity: `s` terms approximate `alpha-bar = alpha_0` to `C s^{-xi}` | a smoothness condition on `alpha_0`, stated in the support row |
+| 3 | `E[bb']` has a bounded largest eigenvalue; sparse eigenvalue condition on `G-hat` | upper bound from a bounded copula density (2.4); the sparse-eigenvalue lower bound is a law condition, stated |
+| 4 | `sup_j |b_j(X)| <= C` | by construction: `2^{d_c/2}/sqrt(eta f_min)` (2.4) |
+| 5 | `epsilon_n = o(r)`, `r = o(n^c epsilon_n)` for all `c > 0`, `p <= C n^C` | the `l(n)` inflation (D21), the polynomial schedule and the 4,096-column limit |
+| 6 | `||M-hat - M||_inf = O_p(epsilon_n)` | follows from Assumption 8, with `epsilon_n = sqrt(ln p / n)` |
+| 7 | `alpha-bar = sum rho_j0 b_j` with `sum |rho_j0| < inf`, and the `C sqrt(n)` largest terms in `b` | a law condition; needed for the variance (D10) |
+| 8 | `max_j |m(W, b_j)| <= C` | `m(W, b_j) = b_j(X*_j)`, bounded as in 4 |
+| 9 | `E[(Y - gamma-bar)^2 | X]` and `alpha-bar` bounded | bounded scaled outcome; positivity, or a bounded density ratio for MTP (Remark 2 (i)) |
+| 10 | `E[m(W, gamma_0)^2] < inf` and `int [m(w, gamma-hat) - m(w, gamma-bar)]^2 dF -> 0` | the outcome learner is consistent at the intervention state, stated |
+| 11 | `gamma-hat` in `Gamma` w.p.a. 1; `||gamma-hat - gamma-bar|| = O_p(n^{-d_gamma})`; and either Assumptions 2-3 with `xi/(2 xi + 1) + d_gamma > 1/2`, or Assumption 7 with `d_gamma > 1/4` | the outcome learner's rate, stated |
+
+The R1 tuning that the theorems do not state as printed: the finite `c1` grid chosen by inner
+CV, covered by the finite-union step of 2.4 (a documented natural extension), and the column
+scaling of D18, which is CNS's own standardization without the centering. The appendix loadings
+are not in the default (D22).
+
+Beyond the CNS list, the support condition requires:
+
+1. the approximation-rate product
+   `||alpha-bar_p - alpha_0|| * ||Qtilde_n - Q*_n|| = o_P(n^{-1/2})` at every stage;
+2. Remark 2 (i)-(iii): bounded representers, cross-fitting, and the stage rate product
+   `||alpha_n - alpha_0|| * ||Q_n - Q_0|| = o_P(n^{-1/2})`. This needs both nuisances consistent.
+   With an inconsistent regression the remainder is `O(||alpha_n - alpha_0||)`, slower than
+   `n^{-1/2}`, so the direct estimate is consistent but its interval is not supported (D-Qwrong,
+   5.2).
 
 Verdict for direct fits:
 
 | dictionary | remainder | interval |
 | --- | --- | --- |
-| `sieve` (default) | product, under conditions 1-5 | shown; support from `riesz-direct` and `riesz-point` |
+| `sieve` (default) | product, under the support condition | shown; support from `riesz-direct` and `riesz-point` |
+| `sieve_unbounded` | product if the rates hold, but the rate theorems read do not cover an unbounded sieve | shown, experimental |
 | `saturated` | product; `A_n = 0` exactly (the analogue of a known mechanism) | shown; experimental until a study covers it |
 | `fixed` | contains `A_n`, linear in the regression error | **withheld**: new fit-level status `riesz_fixed_dictionary_plugin` in `STATUS_RECORDS` (`S _inference_status.py:525`), point estimate only |
 
 The evidence sees `A_n` directly: on law NA (5.2) a main-terms logistic `Q` has a regression error
 that does not vanish, so `A_n` is a nonvanishing bias whenever the dictionary misses `alpha_0`. The
-rev-1 additive dictionary there has limit ATE bias 2.41 SD at `n = 4,000` and the dense one 0.000
-(`dense.py`). With a correctly specified outcome fit (a GLM, or `FLEX` on the `riesz-direct`
+rev-1 additive dictionary there has limit ATE bias 2.41 SD at `n = 4,000` (`dense.py`), and the
+default cosine tensor 0.011 SD at `J = 4` and 0.013 at `J = 5` (`cosine2.py`). With a correctly specified outcome fit (a GLM, or `FLEX` on the `riesz-direct`
 laws), `A_n` is instead a mean-zero root-n term `c'(beta_n - beta)` that the curve omits, so it
 moves the SE ratio, not the bias. On NA that ratio is 1.053 for the additive dictionary with
 `FLEX` (and 1.004 on PL), while `FLEX` makes the limit bias exactly 0 (`flexbias.py`,
@@ -521,9 +638,9 @@ consistent at a rate, which the engine cannot check: label experimental, interva
 | module | contents |
 | --- | --- |
 | `contracts.py` | `FunctionalStage` (frozen: `name`, `regression` role/learner/rows, `moment_rows` (`A_j`) and `residual_rows` (`R_j`) builders, `plugin_map` as a finite linear combination `sum_s c_s(O) f(x_s(O))` with known weights, `intervention` state builder, `residual_source`, `representer` strategy, `identification` metadata, `targeting` map, `history`); `NestedFunctional` (stages innermost first, `evidence_id`, `output_shape=()`, `parameter_key`, causal metadata); internal `FunctionalStack` (members sharing data and the fold plan, stage groups); construction-time validation of roles, shapes, histories, row sets (`R_j` inside `A_j`), intervention evaluation, identification metadata, R-X6, R-P1 |
-| `representers.py` | `AnalyticRepresenter()`, `DirectRiesz(dictionary=None, penalty="cv", c2=0.1, c3=0.1, max_iter=10, inner_folds=5, target="stage")`, `ProvidedRepresenter(alpha, alpha_star, folds, row_index, provenance)` per stage, internal `ComposedRepresenter(components, cumulative=None)` |
-| `dictionary.py` | dense default sieve and its schedule, ECDF transform per training fold, column classification, cell indicators, scaling (D18), `dictionary_kind` classification of user dictionaries, the R-D4 size check |
-| `min_distance.py` | A.1.1 tuning, A.2 coordinate descent, inner-fold A.1.2 CV of `c1` over cluster units of `A_j` with inner-size `r_L`, held-out loss and moments |
+| `representers.py` | `AnalyticRepresenter()`, `DirectRiesz(dictionary=None, penalty="cv", tuning="theorem", c2=0.1, inner_folds=5, target="stage")` (with `tuning="appendix"` also `c3=0.1`, `max_iter=10`), `ProvidedRepresenter(alpha, alpha_star, folds, row_index, provenance)` per stage, internal `ComposedRepresenter(components, cumulative=None)` |
+| `dictionary.py` | tensor cosine default sieve and its schedule, ECDF transform per training fold, column classification, cell indicators, scaling (D18), `dictionary_kind` classification of user dictionaries, the R-D4 size check |
+| `min_distance.py` | the theorem tuning (scalar penalty `r` with `l(n)`, D20-D22), the experimental A.1.1 appendix tuning with its `b^low` rule, A.2 coordinate descent with warm starts, inner-fold A.1.2 CV of `c1` over cluster units of `A_j` with inner-size `r`, held-out loss and moments |
 | `targeting.py` | stage-group fluctuation (2.6) building a `Submodel` (`S fluctuation/submodel.py:197`) with `observed = omega_observed`, `arms = {member: omega_plugin}` and calling `solve_fluctuation`; clipped pre-solve guard; post-solve failure routing |
 | `engine.py` | `RieszTMLE`: regression phase through adapters, representer phase, targeting, curve, repeats (`median_estimates`, `S inference/influence.py:3133`) |
 | `adapters.py` | built-in estimand to `FunctionalStack` (3.4); the availability table of 1.2 |
@@ -541,8 +658,8 @@ and the new API page (7.1).
 targeted), residual source, `alpha`, `alpha_star`, components and their names, `omega_observed`,
 `omega_plugin`, `epsilon`, the `Fluctuation` (`S fluctuation/iterative.py:345`) with its
 `converged` and `failure`, fold ids, row fingerprint, training provenance (learner fingerprints;
-for direct: dictionary spec and kind, knot count, ECDF knots, column scales `s_k`, `rho` per fold,
-chosen `c1`, `r_L`, iterations, convergence; for provided: the declared provenance), losses,
+for direct: dictionary spec and kind, terms per column, ECDF knots, column scales `s_k`, `rho` per
+fold, tuning, chosen `c1`, `l(n)`, `r`, iterations, convergence; for provided: the declared provenance), losses,
 balance, clipping shares.
 
 `RieszResult` (frozen dataclass, `CausalResult`, `S study.py:276`): `estimates`
@@ -583,9 +700,9 @@ reported parameter is a scalar; a result holds a fixed finite set of them with t
   `result._validate_loaded()` for a `RieszResult` (6.6).
 - `S _support.py`, `S _support_rows.py`: engine value `riesz_tmle`; options `representer`
   (`analytic`, `direct`, `provided`, `custom`), `submodel` (`covariate`, `weighted`),
-  `dictionary` (`sieve`, `saturated`, `fixed`, `none`); rows per 6.4.
+  `dictionary` (`sieve`, `sieve_unbounded`, `saturated`, `fixed`, `none`), `tuning` (`theorem`, `appendix`); rows per 6.4.
 - `S _inference_status.py:525`: `riesz_fixed_dictionary_plugin` (withholds interval, p-value and
-  band; reason text names CNS Assumption 1 and the remedy "use the default dense dictionary") and
+  band; reason text names CNS Assumption 1 and the remedy "use the default dictionary") and
   `riesz_score_unsolved` (withholds the same; reason text names the stage and the solver failure).
 - `S assessment.py`: family `"riesz"` in `_FAMILY_METHODS` (`S assessment.py:351`) with
   `("riesz_tmle",)` and its rows in `ASSESSMENT_CAPABILITIES` (6.2). `Replayability`
@@ -681,17 +798,20 @@ association falls back to `rtol=1e-14` with the floor, recorded in the test.
 
 | test | what |
 | --- | --- |
-| T-DIRECT | coordinate descent matches a reference solve of the same penalized quadratic (`scipy.optimize` on the smooth reformulation) to `1e-8`; `b^low` Gram invertible (D13); KKT residual below tolerance |
-| T-SCALE | (D18) scaled and unscaled unpenalized solves give the same `alpha` to `1e-10`; scaled columns are zero off the cell; the penalty uses scaled loadings; mutation: centering the columns makes off-cell coefficients nonzero on a law with a nonzero penalty |
-| T-LOSS | held-out Riesz loss at `rho-hat` is below the loss at `rho = 0` and at the `b^low` initialisation on a law with nonconstant `alpha_0`; mutation: `M` from shuffled rows gives no improvement and the diagnostic flags it |
+| T-DIRECT | coordinate descent matches a reference solve of the same penalized quadratic (`scipy.optimize` on the smooth reformulation) to `1e-8`; KKT residual below tolerance; warm-started and cold-started fits give the same `alpha` to `1e-8` (D23) |
+| T-PENSCALE | (D20) on a fixed `(G, M)` the solution satisfies `|(G rho - M)_k| <= r` with equality on the active set, for `r = l(n) c1 Phi^{-1}(1 - c2/2p)/sqrt(n_train)` in the halved form; mutation: the replication code's half penalty gives a larger active set on the same `(G, M)` and fails the check |
+| T-ELL | (D21) `l(n)` is 1 at `n <= 1,000` and matches `ln ln n / ln ln 1000` at 3,600, 16,000 and `10^6` (1.088, 1.174, 1.359); the stored `r` of a fit equals the formula at its training size; mutation: dropping `l` fails at `n_train = 3,600` |
+| T-APPENDIX | (D13, D22) `tuning="appendix"` matches a longhand A.1.1 reference (loadings, `+0.2I`, `c3` on the cell column, at most 10 passes) to `1e-8`; `b^low` has `max(1, ceiling(p/4))` columns at `p <= 60` and `ceiling(p/40)` above, with an invertible Gram; the fit's support row reads experimental |
+| T-SCALE | (D18, D24) scaled and unscaled unpenalized solves give the same `alpha` to `1e-10`; scaled columns are zero off the cell; the fitted `alpha` is exactly zero on off-cell rows; mutations: centering the columns, or adding (3.3)'s global constant `mean m(W, 1)`, puts nonzero `alpha` on off-cell rows |
+| T-LOSS | held-out Riesz loss at `rho-hat` is below the loss at `rho = 0` and at the cell-column-only fit on a law with nonconstant `alpha_0`; mutation: `M` from shuffled rows gives no improvement and the diagnostic flags it |
 | T-HELD | held-out moment `max_k |mean_held (b_k(X*) - alpha-hat b_k(X))| / sd` below a declared bound; mutation: a representer of a different functional (wrong arm) fails |
 | T-SAMEFOLD | spy: row `i`'s `alpha` and `alpha_star` come from one `rho` and one set of scales, those of `fold(i)` |
-| T-LEAK | spies on regression, representer and `c1`-CV fits record training rows: no fit predicting row `i` saw row `i`; inner CV folds lie inside the outer training fold and inside `A_j`; no cluster is split across inner folds; each inner `r_L` reads its own inner training size (D12) |
+| T-LEAK | spies on regression, representer and `c1`-CV fits record training rows: no fit predicting row `i` saw row `i`; inner CV folds lie inside the outer training fold and inside `A_j`; no cluster is split across inner folds; each inner `r` reads its own inner training size (D12) |
 | T-NOPROP | a direct fit calls no treatment, censoring or missingness learner and builds no `Propensity` (spy on `fit_nuisances`' mechanism half; `UnfittedPropensity`, `S estimators/_nuisance.py:358`, is the precedent); declaring one raises R-D3 |
 | T-PROV | stored `rho`, scales, ECDF knots and dictionary reproduce `alpha`, `alpha_star` bit for bit after save/load, recorded under `summarize_existing_artifacts`; `evaluate_stored_representer` is false |
 | T-TAIL | extreme-representer diagnostic: on laws with shrinking overlap, max `|alpha|`, the 99th percentile, Kish ESS share of `omega` and leverage move monotonically and the declared flag fires at the severe law and not at the moderate one; mutation: diagnostic computed from `alpha_star` alone misses an observed-state tail |
-| T-DICT | the default schedule gives `k = 0, 1, 2` at 3,124, 7,775 and 16,806 training rows and `k = 1, 2, 3` at 3,125, 7,776 and 16,807 (exact integer fifth roots, so a floating-point root cannot drop a knot); `Sieve.at(n)` returns the schedule's full tensor for every `n` from 100 to `10^6` (the cap never binds); `p` follows `1 + L (k+4)^{d_c}`; a history with `p > 4,096` raises R-D4 before any learner; `dictionary_kind` is `sieve` for the default and a full-`Tensor` user `Sieve`, `saturated` per 2.4, and `fixed` for `Additive`, `Interactions`, `UserBasis`, partial `Tensor` and integer-size sieves; `riesz_fixed_dictionary_plugin` withholds the interval for `fixed` only; mutation: the rev-1 additive dictionary classifies as `fixed` |
-| T-DENSE | exact projection (quadrature, `dense.py` method) of a non-additive `alpha_0` (law NA's `1/g`) onto the default dictionary at `k = 0, 1` has relative error below 0.02, and onto the rev-1 additive dictionary above 0.2 at every knot count (the nonzero witness for density) |
+| T-DICT | the default schedule gives `J = 4, 5, 6` at 3,124, 7,775 and 16,806 training rows and `J = 5, 6, 7` at 3,125, 7,776 and 16,807 (exact integer fifth roots, so a floating-point root cannot drop a term); `Sieve.at(n)` returns the schedule's full tensor for every `n` from 100 to `10^6` (the cap never binds); `p` follows `1 + L J^{d_c}`; every scaled column is bounded by `2^{d_c/2}/sqrt(eta f_min)` on a law with known `eta`, `f_min`; a history with `p > 4,096` raises R-D4 before any learner; `dictionary_kind` is `sieve` for the default and a full-`Tensor` `Cosine` user `Sieve`, `sieve_unbounded` for a full `BSpline` tensor, `saturated` per 2.4, and `fixed` for `Additive`, `Interactions`, `UserBasis`, partial `Tensor` and integer-size sieves; `riesz_fixed_dictionary_plugin` withholds the interval for `fixed` only; mutation: the rev-1 additive dictionary classifies as `fixed` |
+| T-DENSE | exact projection (quadrature, `cosine.py` method) of a non-additive `alpha_0` (law NA's `1/g`) onto the default dictionary at `J = 4, 5` has relative error below 0.06, and onto the rev-1 additive dictionary above 0.2 at every knot count (the nonzero witness for density) |
 | T-RATE | on a smooth law, held-out `||alpha-hat - alpha_0||` falls with `n` across three sizes (unit-scale, seeded, deterministic) |
 
 ### 4.4 Discrepancy and solver tests
@@ -760,15 +880,18 @@ fixture laws have indicator stages (T-STAR-INERT).
   (exact projections and limit biases on PL, DL, NA), `mtp.py` (DL-mtp ratio bounds and
   projections), `nawrong.py` (NA analytic both-wrong bias, plug-in SE ratio), `flexbias.py` and
   `flexvar.py` (additive dictionary with `FLEX`), `riesz_proto.py` (numpy prototype of 2.4),
-  `qwrong.py` (D-Qwrong bias with the prototype), `tunecheck.py`, `tunecheck2.py` (knots and
-  `c1`), `cost5.py` (cost per fit), `cost4.py` (`FLEX` cost; it reads helpers from `cost2.py`). Every design test recomputes its
+  `qwrong.py` (D-Qwrong bias with the B-spline prototype), `tunecheck.py`, `tunecheck2.py` (knots
+  and `c1`), `cosine.py` and `cosine2.py` (the default cosine tensor: projections, limit bias,
+  DL-mtp), `scalarpen.py` (loaded against scalar penalty), `qwrong_cos.py` (D-Qwrong bias and
+  error with the default learner), `cost5.py` (cost per fit), `cost4.py` (`FLEX` cost; it reads
+  helpers from `cost2.py`). Every design test recomputes its
   numbers from the law; the scripts are not inputs to any study.
 - **Margins** defaults (`calibration_se_ratio = (0.93, 1.07)`, `calibration_coverage =
   (0.92, 0.98)`, 99% intervals; `tests/studies/evidence/registry.py:16-40`).
 - **Pilots and sizing** (guide/studies.md "Sizing"). Every calibration cell, and every power cell
   whose power is not exact from the law, gets a pilot of **1,200 draws** at its declared `n` on the
   seed stream `<slug>-pilot`, disjoint from the declared stream and never pooled into it. The
-  pilots run on the frozen head (8.2), after the dense dictionary has landed, and are committed
+  pilots run on the frozen head (8.2), after the default dictionary and tuning have landed, and are committed
   with the declaration. 1,200 is chosen so that each arm's predictive SD of the SE ratio is well
   inside the band: the guide's 0.95 pass probability at R = 2,400 implies a per-draw SD of the
   SE-ratio estimate of about 0.76 (`0.07 = 4.54 x 0.76 / sqrt(2400)`), so 1,200 pilot draws leave
@@ -790,7 +913,7 @@ fixture laws have indicator stages (T-STAR-INERT).
 - Controls are their own scenarios with distinct named seed streams. Truths are exact (finite
   enumeration times 64-point Gauss-Legendre quadrature in each continuous coordinate, two
   independent routes in the design test). For each direct cell the design test also computes the
-  exact projection of `alpha_0` onto the declared dictionary at each rung's `k(n)` and requires a
+  exact projection of `alpha_0` onto the declared dictionary at each rung's `J(n)` and requires a
   relative `L2` error below 0.10 for a gated dense arm (the values are in 5.2-5.5).
 - Learners are declared: correct and misspecified parametric GLMs, and `FLEX` = logistic (binary
   `Y`) or linear (continuous `Y`) regression on the tensor cubic B-spline basis of the
@@ -808,8 +931,10 @@ fixture laws have indicator stages (T-STAR-INERT).
 - Family placement: a new caption "Riesz TMLE" in `method-evidence/index.md`, by rule 4 (estimator
   family), with the rule's list extended in `method-benchmarking.md` (L688+).
 - **Per-fit costs** (single thread). Direct, per member and stage, from the prototype
-  (`cost5.py`: dense dictionary at the 2.4 schedule, 10 outer folds, `4 x 5` inner fits plus the
-  final fit, 10 tuning iterations, coordinate descent): two categorical cells (`p` 33-51): 1.1 s
+  (`cost5.py`: a B-spline tensor with the same column counts as the default cosine tensor, 10
+  outer folds, `4 x 5` inner fits plus the final fit, up to 10 appendix reweighting passes,
+  coordinate descent; the default tuning solves once per `c1`, so these are upper bounds): two
+  categorical cells (`p` 33-51): 1.1 s
   at n = 500, 2.1 s at 1,000, 3.4 s at 2,000, 4.4 s at 4,000; four cells (`p` 65-101): 2.0, 3.0,
   3.9 and 8.5 s. Smaller dictionaries (main terms, rev-1 additive, regimen nodes with `p <= 17`)
   are budgeted at the two-cell dense cost of the same `n`, an upper bound. `FLEX` 0.1-0.5 s per
@@ -825,7 +950,8 @@ fixture laws have indicator stages (T-STAR-INERT).
   ATE 0.1640, efficient variance 1.052 (`dense.py`). Correct GLMs: `g` on `(1, W1, W2, W1 W2 s)`,
   `Q` on `(1, A, W1, W2, W1 W2 s, A W1 W2 s)`. Main terms: `g` on `(1, W1, W2, W3)`, `Q` on
   `(1, A, W1, W2, W3)`. The treated-arm `1/g` is non-additive: the rev-1 additive dictionary
-  misses it by 0.264 (relative) at every knot count and the dense one by 0.0096 at `k = 0`.
+  misses it by 0.264 (relative) at every knot count and the default cosine tensor by 0.051 at
+  `J = 4` (`cosine.py`).
 - **Estimands:** `ey1, ey0, ate, rr, or`.
 - **Ladder:** n = 500, 1,000, 2,000, 4,000 (scenarios `na_n<size>`); the smallest rung has about
   225 treated rows in each training fold and a 33-column dictionary per arm.
@@ -837,21 +963,24 @@ fixture laws have indicator stages (T-STAR-INERT).
   | A-both | correct GLM | analytic, correct GLM `g` | calibration at n = 2,000 (`ate`, `rr`); bias at n >= 1,000 | wrong targeting or curve |
   | A-Qwrong | main terms | analytic, correct `g` | bias (n >= 1,000); coverage floor | union half 1 |
   | A-gwrong | correct | analytic, main-terms `g` | bias (n >= 1,000) | union half 2 |
-  | D-both | correct GLM | direct, dense default | calibration at n = 2,000 (`ate`, `rr`); bias at n >= 1,000 | direct representer or moment map |
-  | D-Qwrong | main terms | direct, dense default | **consistency**: slope of `log |raw bias|` against `log n` over n = 1,000, 2,000, 4,000, for `ey1`, `ey0` and `ate`, 99% upper bound below -0.125; coverage reported only | union half 1 with a direct representer; the detecting arm for a non-dense dictionary |
+  | D-both | correct GLM | direct, default | calibration at n = 2,000 (`ate`, `rr`); bias at n >= 1,000 | direct representer or moment map |
+  | D-Qwrong | main terms | direct, default | **consistency against the control**: at n = 1,000, 2,000 and 4,000, for `ey1`, `ey0` and `ate`, the 99% upper bound of `|raw bias|` below one quarter of C-additive's exact limit raw bias on that estimand (0.0098 on `ate`); coverage reported only | union half 1 with a direct representer; the detecting arm for a non-dense dictionary |
   | D-alphawrong | correct | direct, fixed main-terms dictionary (status withholds the interval) | bias only (n >= 1,000) | union half 2, direct (CNS (2.6)) |
-  | C-additive | main terms | direct, the rev-1 additive dictionary declared as a fixed `Sieve` | must **fail** D-Qwrong's consistency gate | a dictionary that does not span (the B1 mutation) |
+  | C-additive | main terms | direct, the rev-1 additive dictionary declared as a fixed `Sieve` | must **fail** D-Qwrong's gate | a dictionary that does not span (the B1 mutation) |
   | C-bothwrong-A | main terms | analytic, main-terms `g` | must **fail** bias at n = 4,000 on `ey1`, `ey0` and `ate` | an inert bias gate |
   | C-bothwrong-D | main terms | direct, fixed main-terms dictionary | must **fail** bias at n = 4,000 on `ey1`, `ey0` and `ate` | an inert bias gate, direct |
   | C-invalid | correct | analytic | plug-in-only SE (variance of `P*(1) - P*(0)`) must **fail** calibration | an inert calibration gate |
 
-- **Why D-Qwrong has a consistency gate, not a 0.25-SD bias gate.** With `Q` inconsistent the
-  remainder is `E[(alpha_n - alpha_0)(Q-bar - Q_0)]`, of the order of the representer's error,
-  which a nonparametric fit cannot make `o(n^{-1/2})` (2.7, condition 4). The prototype on NA
-  (`qwrong.py`, `c1 = 1/2`, one fold) gives a standardized ATE bias of 0.61, 0.64 and 0.74 SD at
-  n = 1,000, 2,000 and 4,000, a raw bias falling from 0.0197 to 0.0147 to 0.0120 (slope -0.36).
-  The additive control's limit bias is 0.039 raw at every n (2.41 SD at 4,000; arms 0.97 and 2.34
-  SD), so its slope tends to 0. The gate separates them; the pilot fixes the power (below).
+- **Why D-Qwrong is gated against the control, not on a 0.25-SD bias.** With `Q` inconsistent
+  the remainder is `E[(alpha_n - alpha_0)(Q-bar - Q_0)]`, of the order of the representer's error,
+  which a nonparametric fit cannot make `o(n^{-1/2})` (2.7, support condition 2). Its raw bias
+  tends to 0 but need not fall monotonically over three rungs, so a slope gate is not reliable
+  either. The default learner on NA (`qwrong_cos.py`, `c1 = 1/2`, one fold, 10 draws per rung)
+  gave raw ATE bias 0.0039, 0.0048 and 0.0058 (0.12, 0.21 and 0.35 SD) at n = 1,000, 2,000 and
+  4,000, flat within its Monte Carlo error; the projection's limit bias is 0.011 SD at `J = 4`
+  (`cosine2.py`). The additive control's limit raw bias is 0.039 at every n (2.41 SD at 4,000;
+  arms 0.97 and 2.34 SD, `dense.py`). The gate separates a spanning from a non-spanning dictionary
+  at every rung; the pilot fixes its power (below).
 - **Calibration family** K = 4 rows (A-both and D-both, `ate` and `rr`), sized from pilots (5.1).
 - **Control power.** Limit standardized bias at n = 4,000, computed exactly (`nawrong.py`,
   `dense.py`): C-bothwrong-A `ate` 2.37, `ey1` 0.94, `ey0` 2.31; C-bothwrong-D `ate` 2.33, `ey1`
@@ -877,7 +1006,8 @@ fixture laws have indicator stages (T-STAR-INERT).
   - DL-point: `W1, W2 ~ U(-1,1)`, `W3 ~ Bern(0.5)`;
     `g = expit(0.3 + 0.9 W1 - 0.7 W2 + 0.8 W1 W2 + 0.3 W3 + 0.6 sin(pi W1))`;
     `Y ~ Bern(expit(-0.4 + 0.8 A + 0.7 W1 + 0.9 W2^2 - 0.7 A W2 + 0.4 W3 + 0.6 W1 W2))`. Dense
-    projection error 0.076 / 0.018 at `k = 0` / 1; rev-1 additive floor 0.142 (`dense.py`).
+    projection error 0.055 / 0.036 at `J = 4` / 5 (`cosine.py`); rev-1 additive floor 0.142
+    (`dense.py`).
   - DL-mar: DL-point plus `C ~ Bern(expit(1.2 - 0.6 A + 0.5 W2))`, outcome observed when `C = 1`.
   - DL-mtp (bounded density ratio): `W1 ~ U(-1,1)`, `W3 ~ Bern(0.5)`; `A | W` on `[0, 1]` with
     density `g(a | w) = 1 + theta(w)(a - 1/2)`, `theta(w) = 1.2 tanh(0.9 W1 + 0.6 W3 - 0.3)`, so
@@ -886,10 +1016,10 @@ fixture laws have indicator stages (T-STAR-INERT).
     fluctuation. Two policy members in one fit: **P-smooth**, the smooth bijection of `[0,1]`
     `d(a) = a + 0.5 a (1 - a)` declared as one `Piece` with its inverse
     `a(b) = 1.5 - sqrt(2.25 - 2b)` and derivative `1/sqrt(2.25 - 2b)`, whose ratio
-    `g(a(b)|w) a'(b) / g(b|w)` is smooth with exact supremum 2.00 and dense projection error
-    0.022 / 0.011 at `k = 0` / 1; and **P-cap**, `Shift(0.2, cap=1.0)`, whose ratio is bounded
-    (supremum 2.40) but jumps at `a = 0.2` and `a = 0.8`, so its projection error stays near
-    0.21 at `k = 0, 1` and falls only to 0.12 at `k = 8` (`mtp.py`). Every shifted dose stays in
+    `g(a(b)|w) a'(b) / g(b|w)` is smooth with exact supremum 2.00 and projection error 0.063 /
+    0.049 at `J = 4` / 5; and **P-cap**, `Shift(0.2, cap=1.0)`, whose ratio is bounded (supremum
+    2.40) but jumps at `a = 0.2` and `a = 0.8`, so its projection error stays near 0.17 at
+    `J = 4, 5` and falls only to 0.13 at `J = 8` (`mtp.py`, `cosine2.py`). Every shifted dose stays in
     `[0, 1]`, inside the ECDF's support. The design test computes both suprema and both projection
     errors exactly. The rev-1 Gaussian law, whose ratio `exp(0.5 (A - mu(W)) - 0.125)` is
     unbounded, is dropped: it is outside Remark 2 (i) and CNS Assumption 9.
@@ -902,13 +1032,14 @@ fixture laws have indicator stages (T-STAR-INERT).
 
   | law | cell | representer | gate |
   | --- | --- | --- | --- |
-  | DL-point, DL-mar, DL-na | D-sieve | dense default | calibration at n = 4,000 (`ate`); bias at every rung; representer rate; root-n spread slope (existing harness statistic) |
-  | DL-mtp P-smooth | D-sieve | dense default | calibration at n = 4,000; bias at every rung; representer rate |
-  | DL-mtp P-cap | D-sieve | dense default | `reporting`: "outside the approximation-rate condition: the ratio jumps at the cap, and its spline approximation error falls like `k^{-1/2}`" |
+  | DL-point, DL-mar, DL-na | D-sieve | default | calibration at n = 4,000 (`ate`); bias at every rung; representer rate; root-n spread slope (existing harness statistic) |
+  | DL-mtp P-smooth | D-sieve | default | calibration at n = 4,000; bias at every rung; representer rate |
+  | DL-mtp P-cap | D-sieve | default | `reporting`: "outside the approximation-rate condition: the ratio jumps at the cap, and its series approximation error falls slowly (0.17 at `J = 4, 5`)" |
   | DL-point | R-additive (same draws) | rev-1 additive dictionary as a fixed `Sieve` | must **fail** the representer-rate gate |
   | DL-point | C-fixed (same draws, `reporting`) | fixed main-terms dictionary | expected reading, computed by the design test with the `flexvar.py` method: bias 0 and the SE ratio of the omitted term `c'(beta_n - beta)`. The driver reads the stored curve for the would-be interval (study-only access) |
   | DL-na | R-additive-flex (same draws, `reporting`) | rev-1 additive dictionary | expected reading: limit bias exactly 0 (`FLEX` is exact on NA), SE ratio 1.053 (`flexbias.py`, `flexvar.py`) |
-  | DL-point | C-invalid | dense default | plug-in-only SE must **fail** calibration |
+  | DL-point | D-appendix (same draws, `reporting`) | default dictionary, `tuning="appendix"` | the experimental A.1.1 tuning beside the default: bias, SE ratio, coverage and the representer error, read against D-sieve; no gate, because no theorem read covers it (D22) |
+  | DL-point | C-invalid | default | plug-in-only SE must **fail** calibration |
 
 - **Representer-rate gate:** slope of `log ||alpha-hat - alpha_0||_{L2}` against `log n` over the
   three rungs, with the norm computed exactly by quadrature from the stored `rho`, scales and ECDF
@@ -917,18 +1048,19 @@ fixture laws have indicator stages (T-STAR-INERT).
   `dense.py`): R-additive's error tends to that floor, so its slope tends to 0. The design test
   reads 1,200-draw pilots of D-sieve and R-additive at the three rungs and requires the gate's pass
   probability for each D-sieve row and its failure probability for R-additive to be at least 0.95.
-  The prototype on NA gives a treated-arm error of 0.195, 0.152 and 0.153 at the three rungs
-  (`qwrong.py`), a slope of about -0.17: the pilot, not the prototype, decides. If the pilots show
+  The default learner on NA gave a treated-arm error of 0.170, 0.166 and 0.140 at the three rungs
+  (`qwrong_cos.py`), a slope of about -0.14, close to the threshold: the pilot, not the prototype,
+  decides. If the pilots show
   the gate cannot reach that power, the dictionary schedule or the threshold is revised before the
   first declaration, and never after a run.
 - **Calibration family** K = 4 rows (DL-point, DL-mar, DL-mtp P-smooth, DL-na), sized from pilots.
 - **Comparator:** none exists for a direct minimum-distance representer in a TMLE; the record
   states the absence and the instruments that replace it (4.3).
 - **Budget** per replicate (one regression phase per law and draw, shared by the representers on
-  it): DL-point D-sieve 19.8 s, R-additive 19.8 s, C-fixed 19.8 s, `FLEX` 3 s; DL-mar 22.8 s;
-  DL-mtp (two members) 22.8 s; DL-na D-sieve and R-additive-flex 42.6 s; C-invalid (n = 4,000)
-  9.8 s; total about 160 s, so **143 CPU-h** at R = 3,200, **budget 180**, plus 17.8 CPU-h per
-  further 400 draws.
+  it): DL-point D-sieve 19.8 s, R-additive 19.8 s, C-fixed 19.8 s, D-appendix 19.8 s, `FLEX` 3 s;
+  DL-mar 22.8 s; DL-mtp (two members) 22.8 s; DL-na D-sieve and R-additive-flex 42.6 s; C-invalid
+  (n = 4,000) 9.8 s; total about 180 s, so **160 CPU-h** at R = 3,200, **budget 200**, plus 20.0
+  CPU-h per further 400 draws.
 
 ### 5.4 `riesz-regimen`: static and dynamic regimen means (gated)
 
@@ -937,9 +1069,9 @@ fixture laws have indicator stages (T-STAR-INERT).
   `A2 | ... ~ Bern(expit(-0.2 + 0.9 L1 + 0.5 A1 - 0.4 W))`;
   `Y ~ Bern(expit(-0.5 + 0.6 A1 + 0.8 A2 + 0.7 L1 + 0.5 W - 0.4 A2 L1))`. Truth by enumeration
   over `(A1, L1, C2, A2)` and quadrature over `W`. The node-2 stage representer `1/(g_2 c_2)` is a
-  non-additive function of `(W, A1, L1)`; the dense default dictionary at node 2 is the cubic
-  B-spline basis of `W` fully crossed with the four `(A1, L1)` cells (`p = 17` at `k = 0`), whose
-  span contains every function of `(A1, L1)` times a cubic in `W`. The design test computes the
+  non-additive function of `(W, A1, L1)`; the default dictionary at node 2 is the cosine basis of
+  `W` (`J = 4`) fully crossed with the four `(A1, L1)` cells (`p = 17`), whose span contains every
+  function of `(A1, L1)` times a four-term cosine series in `W`. The design test computes the
   exact projection error at each node and rung and requires it below 0.10.
 - **Regimens:** static `(1,1)`, `(0,0)`; dynamic `d1 = 1(W > 0)`, `d2 = L1`. Estimands: the three
   means and the contrast `(1,1) - (0,0)`.
@@ -992,14 +1124,14 @@ Docker image tag `cleverly-rieszcml:892c9b0`.
 | study | gated rows | pilots (CPU-h, estimate) | run at R = 3,200 (CPU-h, estimate) | budget (CPU-h) |
 | --- | --- | --- | --- | --- |
 | `riesz-point` | 4 calibration; bias, coverage and consistency cells; 4 controls | 15.5 (calibration cells at n = 2,000; D-Qwrong and C-additive at three rungs) | 67 | 85 + 20 pilots |
-| `riesz-direct` | 4 calibration; bias, rate and spread cells; 2 controls; 3 reporting cells | 34.4 (calibration cells at n = 4,000; rate cells at three rungs) | 143 | 180 + 43 pilots |
+| `riesz-direct` | 4 calibration; bias, rate and spread cells; 2 controls; 4 reporting cells | 34.4 (calibration cells at n = 4,000; rate cells at three rungs) | 160 | 200 + 43 pilots |
 | `riesz-regimen` | 6 calibration; bias; 1 control | 7.3 | 58 | 75 + 9 pilots |
 | `riesz-weak-overlap` | diagnostic response, coverage floor; reporting | 1.2 (threshold pilot) | 19 | 25 + 2 pilots |
 | RieszCML phases | pending comparator | none | 4 | 4, local queue, after every merge-gating Python item |
 
-Python: about 58 CPU-h of pilots and 287 CPU-h of runs, **345 CPU-h estimated, 440 budgeted**
+Python: about 58 CPU-h of pilots and 304 CPU-h of runs, **362 CPU-h estimated, 460 budgeted**
 (pilot budgets at the same 1.25 factor). If the pilots raise R, each further 400 draws adds about
-36 CPU-h across the four studies. Cloud estimate: about 22 h wall on five 4-vCPU runners plus
+38 CPU-h across the four studies. Cloud estimate: about 23 h wall on five 4-vCPU runners plus
 setup; drivers take `--shard` so no runner's share exceeds 24 h. The row thread re-estimates from
 the smoke rates and the queue backlog in each brief (guide/studies.md "Where a study runs").
 
@@ -1009,13 +1141,13 @@ the smoke rates and the queue backlog in each brief (guide/studies.md "Where a s
 
 - Result class `RieszResult`; fitted method `riesz/riesz_tmle`; engine `riesz_tmle`; target
   families: none new (the catalog's estimands are registered targets); estimands: none new; support
-  values: `representer` x4, `submodel` x2, `dictionary` x4; statuses
+  values: `representer` x4, `submodel` x2, `dictionary` x5, `tuning` x2; statuses
   `riesz_fixed_dictionary_plugin`, `riesz_score_unsolved`.
 - `KINDS` (`tests/unit/_capability_sweep_support.py:3199`), each with its `must_run` rows from 6.2:
   point `riesz:analytic-ate` (covariate), `riesz:analytic-ate-weighted`, `riesz:direct-ate`,
   `riesz:direct-rr`, `riesz:direct-or`, `riesz:analytic-mar`, `riesz:direct-mar`,
   `riesz:analytic-mtp`, `riesz:direct-mtp`, `riesz:direct-saturated`,
-  `riesz:direct-fixed-dictionary`, `riesz:provided-ate`, `riesz:direct-repeats`,
+  `riesz:direct-fixed-dictionary`, `riesz:direct-appendix-tuning`, `riesz:provided-ate`, `riesz:direct-repeats`,
   `riesz:analytic-clustered-point`; longitudinal `riesz:analytic-regimen` (covariate, the
   default), `riesz:analytic-regimen-weighted`, `riesz:direct-regimen-dynamic`,
   `riesz:direct-contrast`, `riesz:analytic-regimen-repeats`, `riesz:analytic-clustered-regimen`;
@@ -1041,7 +1173,7 @@ non-reconstructible callables), `evaluate_new_data=False`.
 | operation | analytic | direct | test |
 | --- | --- | --- | --- |
 | `score_equations` (`score_check`) | supported, from stored stage arrays; an unsolved stage is reported with its `failure` | supported | sweep must_run; T-D2; T-CONV |
-| `nuisance_models` / `nuisance_diagnostics` | supported: regression losses, mechanism report | supported: regression losses, representer loss, balance, tails, leverage, regularization path, `c1`, `r_L`, dictionary kind and size; no mechanism | sweep; T-NOPROP |
+| `nuisance_models` / `nuisance_diagnostics` | supported: regression losses, mechanism report | supported: regression losses, representer loss, balance, tails, leverage, regularization path, `c1`, `l(n)`, `r`, tuning, dictionary kind and size; no mechanism | sweep; T-NOPROP |
 | `corrections` (`correction_check`) | supported (curve mean, stage scores) | supported | sweep |
 | `support` | supported | supported | sweep |
 | `truncation_curve` | refused IMPLEMENTATION_GAP, R2: "a bound sweep through the Riesz contract needs the representer rebuilt at each bound and its own replay test." | refused INVALID_DECLARATION: "a direct representer has no mechanism bound to vary." | T-REF |
@@ -1083,9 +1215,9 @@ refused.
 ### 6.4 Support rows
 
 Supported: the cells each study gates (unweighted, unclustered, one draw, cross-fitted, default
-covariate submodel; analytic with correct parametric nuisances as studied; direct with the dense
-default dictionary and a consistent outcome fit) for the estimands of 5.2-5.5. The direct support
-row's condition text is 2.7's support condition, naming CNS Assumptions 1, 2, 7 and 9, the
+covariate submodel; analytic with correct parametric nuisances as studied; direct with the default
+dictionary and tuning and a consistent outcome fit) for the estimands of 5.2-5.5. The direct support
+row's condition text is 2.7's support condition, naming each CNS assumption in 2.7's table, the
 approximation-rate product, and that both nuisances must be consistent. Analytic fits whose parity
 with a shipped engine is exact (point covariate = `TMLE` default; point weighted =
 `TMLE(target_weights=True)`; longitudinal weighted = `LTMLE`, including the clustered and weighted
@@ -1102,7 +1234,7 @@ direct objective improvement and held-out moments, representer tails and leverag
 fold and provenance integrity, and **clipping**: per stage, the share of targeted observed and
 plug-in predictions at the solver's bounds `[1 - a, a]`, and the share of outcomes the
 `OutcomeScaler` maps to a bound. Analytic fits add mechanisms and truncation share; direct fits add
-representer loss, balance, tails, leverage, regularization (`c1`, `r_L`, active set), dictionary
+representer loss, balance, tails, leverage, regularization (tuning, `c1`, `l(n)`, `r`, active set), dictionary
 kind, knot count and size; composed fits add components and products. Direct fits never construct
 a `Propensity`; the diagnostic code has no path from a representer to a mechanism (T-NOPROP).
 
@@ -1128,7 +1260,7 @@ unpickler stays in the R2 list (7.2).
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, scaling and dense dictionary with its schedule, Assumption 1 table, support condition and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D19, evidence |
+| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale and `l(n)`, scaling and the tensor cosine dictionary with its schedule, Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence |
 | `docs/api/riesz.md` (new) | API page for the `cleverly.riesz` namespace (contracts, representers, `RieszResult`), added to the `docs/api/index.md` toctree |
 | `docs/api/methods.md` | `cleverly.RieszTMLEMethod` in the autosummary list (from line 10) and a row in the engine table (from line 40) |
 | `docs/api/object-index.rst` | entries for `RieszTMLEMethod` and the `cleverly.riesz` public objects |
@@ -1139,7 +1271,7 @@ unpickler stays in the R2 list (7.2).
 | `docs/technical-reference/scope-and-refusals.md` | line 790 and the refusal table: new records, including R-G0's default deny |
 | `docs/technical-reference/inference.md` | `riesz_fixed_dictionary_plugin`, `riesz_score_unsolved` |
 | `docs/technical-reference/validation-methods.md` | doubly robust `nu^2` on Riesz fits |
-| `docs/technical-reference/natural-extension-verdicts.md` | verdicts: direct MTP and MAR stages, nested direct stage-wise learning (chain rule over fixed stages), weighted submodel, dense-dictionary support condition |
+| `docs/technical-reference/natural-extension-verdicts.md` | verdicts: direct MTP and MAR stages, nested direct stage-wise learning (chain rule over fixed stages), weighted submodel, dense-dictionary support condition, the finite `c1` grid chosen by inner CV (the selected fit inherits the rate common to the candidates) |
 | `docs/technical-reference/conditional-effects.md:861` | unchanged: the `riesz_tmle` refusal it states stays true |
 | `docs/user-guide/capabilities.md:146-147` | `riesz_tmle` available for the catalog, with its plain-words purpose and a link |
 | `docs/workflow.md:312-313`, `docs/architecture-invariants.md:465-476` (persistence) | the Riesz post-load validity check, worded as in 6.6: it runs after cloudpickle has executed the stream, so loading stays limited to trusted files |
@@ -1176,7 +1308,7 @@ sensitivity bounds, the default-deny adapter gap, and a restricted unpickler. Th
 | --- | --- | --- |
 | C1 | contracts (with row sets), method class, the ordered availability table with default deny, every refusal of 1.3, support/status scaffolding | T-REF, T-REF-ALL, fast suite |
 | C2 | analytic single stage: mean, ATE, RR, OR, MTP; targeting with the clipped guard and failure routing; curve; stacking | T-PAR-P, T-PAR-PW, T-PAR-MTP, T-GATEAUX/T-REMAINDER single stage, T-D8, T-CONV |
-| C3 | direct single stage: dense dictionary and schedule, scaling, R-D4, minimum distance with inner-fold `c1`, diagnostics | 4.3 (T-DIRECT, T-SCALE, T-DICT, T-DENSE, T-LEAK and the rest), T-D7-T-D10 |
+| C3 | direct single stage: tensor cosine dictionary and schedule, scaling, R-D4, the theorem and appendix tunings, minimum distance with inner-fold `c1`, diagnostics | 4.3 (T-DIRECT, T-PENSCALE, T-ELL, T-APPENDIX, T-SCALE, T-DICT, T-DENSE, T-LEAK and the rest), T-D7-T-D10 |
 | C4 | nested and missingness composition: `ComposedRepresenter`, generic custom recursion, MAR, `SHIFT2` | T-PAR-MAR, `NESTED3` and `SHIFT2` exact laws, T-MASK, T-ORDER, T-STAR, T-STAR-INERT, T-DMAP-ROWS |
 | C5 | longitudinal adapters, repeats, folds | T-PAR-L (clustered and weighted cases), T-PAR-LC, T-CAT, T-CENS, T-FOLDS, T-UNEQUAL, T-REPEATS |
 | C6 | persistence, assessment, plots, docs, RieszCML fixture (pending), study records and results | T-PERSIST, sweep, plot matrix, `nox -s docs`, docs impact |
@@ -1225,7 +1357,7 @@ sensitivity bounds, the default-deny adapter gap, and a restricted unpickler. Th
 | --- | --- | --- |
 | Q1 | Default representer of `riesz_tmle`: direct or analytic? | Direct. The analytic estimator already is `method="tmle"`; a user choosing `riesz_tmle` wants the direct fit, and analytic is one argument away. A history whose dense dictionary exceeds 4,096 columns is refused with R-D4, which names both alternatives, and never falls back silently. If the pilots show the default direct learner cannot meet the rate or calibration gates at the study sizes, the default and the schedule are revisited before the first declaration |
 | Q2 | Should `submodel="weighted"` with a direct or provided representer be refused instead of experimental? | Experimental. It solves the same score and preserves bounds; only study coverage is missing |
-| Q3 | Dictionary and knot schedule: keep, or let the design review tune before declaration? | Keep the dense full tensor (B1) with `k(n) = max(0, floor(n_train^{1/5}) - 4)`, chosen from the prototype's errors (2.4); the design review may change the schedule before the first declaration only, never after a run, and never to a non-dense structure |
+| Q3 | Dictionary and schedule: keep, or let the design review tune before declaration? | Keep the full tensor cosine sieve with `J(n) = max(4, floor(n_train^{1/5}))`: dense (B1) and bounded uniformly in `p` (CNS Assumptions 4 and 8), with the B-spline tensor's prototype error and cost (2.4). The design review may change the schedule before the first declaration only, never after a run, and never to a non-dense or unbounded structure |
 | Q4 | Offer a route that ships intervals for a fixed dictionary when the outcome learner is a GLM on the same basis (Assumption 1 literally)? | No in R1. The engine cannot verify it for an arbitrary learner; leave it to R2 with a test of the orthogonality |
 | Q5 | "Unknown types fail allowlist decoding": is the post-load type walk enough, or does R1 owe a restricted unpickler? | The post-load validity check, described as such (6.6, 7.2), not as allowlist decoding. A restricted unpickler is a library-wide persistence change for every result class and stays in R2 |
 | Q6 | Does R1 add a tutorial? | No. The capabilities page and the technical reference carry it; a tutorial is a separate docs item once R2 widens the catalog |

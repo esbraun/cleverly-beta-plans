@@ -353,3 +353,19 @@ Revised study budgets (Python, provisional R = 3,200; estimate / budget in CPU-h
 67 / 85, `riesz-direct` 143 / 180, `riesz-regimen` 58 / 75, `riesz-weak-overlap` 19 / 25, pilots
 58 / 74; total 345 / 440 (rev 1: 103). Each further 400 draws adds about 36 CPU-h. RieszCML: 4,
 local.
+
+### Local Econometrica read (plans #996)
+
+`rows/R1/sources-econometrica.md` (the authors' 2021 manuscript and the journal's replication
+code; the typeset article was not obtained, so arXiv v5 locators stay). Plan still Rev 2,
+2026-11-29. New prototype scripts in `rows/R1/proto/rev2/`: `cosine.py`, `cosine2.py`,
+`scalarpen.py`, `qwrong_cos.py`.
+
+| point | decision | sections changed | reason |
+| --- | --- | --- | --- |
+| 1. penalty scale | printed scale kept; the code's halving not adopted (D20, T-PENSCALE) | 0, 0.1, 2.4, 4.3 | in the halved form the KKT bound is `|(G rho - M)_k| <= r`, and the printed `r` puts the penalty at the noise level of the maximal score coordinate; the code's comment double counts, because the printed factor 2 multiplies the score term as well as the penalty; theory does not choose between them (both meet Assumption 5 once inflated); the printed grid still contains the code's operating point (code `c = 0.5` = printed `c1 = 1/2`), which the inner CV can select |
+| 2. D13 | revised: the code's `ceiling(p/4)` rule at `p <= 60`, `ceiling(p/40)` above, for the appendix tuning only | 0.1 (D13), 2.4, 4.3 (T-APPENDIX) | a cell-only start computes the first loadings from a constant representer; the default tuning has no `b^low`, because it solves one scalar-penalty Lasso per `c1` |
+| 3. conditions | adopted: every CNS assumption restated with how R1 meets it; Theorem 1 (1-6), Theorem 2 (1, 5-7), Theorem 3 (1-5, 8-11, 7 for `V-hat`) | Summary, 0, 2.4, 2.7, 6.4 | three changes make the default meet the theorems as printed rather than rest on a stated gap or a study. **Assumption 5:** `r` is multiplied by `l(n) = max(1, ln ln n / ln ln 1000)`, which diverges subpolynomially, so `epsilon_n = o(r)` and `r = o(n^c epsilon_n)` hold; `l` is at most 1.09 at the study sizes (D21). **Loadings:** the theorems analyse one scalar penalty and no source read covers A.1.1's data-driven loadings, so the default is the scalar-penalty theorem configuration, which the prototype found as accurate (NA treated arm 0.174 / 0.137 scalar against 0.188 / 0.148 loaded at n = 1,000 / 4,000, `scalarpen.py`); A.1.1 stays as experimental `tuning="appendix"` with a `riesz-direct` reporting cell (D22). **Assumptions 4 and 8:** found while restating them; they need columns bounded uniformly in `p`, which a B-spline tensor scaled to unit second moment is not (supremum of order `k^{d/2}`). The default sieve becomes the tensor cosine sieve, bounded by `2^{d_c/2}` before scaling, with the same column counts and cost, no worse fitted error (0.170 / 0.166 / 0.140 at n = 1,000 / 2,000 / 4,000, `qwrong_cos.py`) and limit D-Qwrong bias 0.011 SD (`cosine2.py`). Consequences: D-Qwrong's slope gate became a gate against the additive control's limit bias, because the default's raw bias was flat within Monte Carlo error over the rungs; `riesz-direct` budget 180 -> 200 CPU-h (estimate 160); total 440 -> 460 (estimate 362) |
+| 4a. warm start | kept, recorded (D23, T-DIRECT) | 0.1, 2.4 | the problem is convex, so a warm start changes iterations only; the test pins equality with a cold start |
+| 4b. D12 | confirmed by the code (`c1` picked once on the whole sample) | 0.1 (D12), 2.4 | none needed |
+| 4c. (3.3) constant | not used (D24, T-SCALE) | 0.1, 2.4; `sources.md` section 2 (now Rev 2) | `(n - n_l)^{-1} sum m(W_i, 1)` is the unpenalized constant beside centered columns; R1's columns are uncentered and cell-restricted, so the cell column carries the constant, as in A.1.1 and the code; a global constant would put the value `m(W, 1) = 1` on off-cell rows, where `alpha_0 = 0` |
