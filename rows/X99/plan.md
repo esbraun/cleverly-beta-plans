@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -287,7 +287,7 @@ For each declared node $t$, with one outer split drawn on the full panel and sha
    evaluated once from the SNM feature evaluator (`structural.py:558-562`) on the full panel at the
    sub-panel rows. Its per-row cell weight is $h_i = w_t(H_{t,i})\,\kappa_i$, the same in every cell
    of the row. The shipped pass reads the MSM weight only in the fluctuation loss weight
-   (`msm.py:715`), in the rank check and in the stage-A projection (`msm.py:960-978`, `:1006-1057`),
+   (`src/cleverly/longitudinal/msm.py:706`), in the rank check and in the stage-A projection (`msm.py:960-978`, `:1006-1057`),
    never in a learner. So $\kappa$ reaches the loss weight $w^{\mathrm{obs}}\,w_t\,\kappa\,/\hat{\bar\lambda}$
    and nothing else. Stage A's own projection, now $\kappa$-weighted, is not reported (the next
    paragraph says why). The arrays are handed to `MSM(design=..., weights=..., design_kind="known",
@@ -321,7 +321,7 @@ $t-1, \dots, 1$ with the shipped two-step cross-fitted structure:
   when the law is Markov; the shipped outcome sequence is unwindowed for the same reason
   (`data.py:3223`, `sequential.py:3416`).
 - *Initial fits, above one fold.* In each outer fold $k$, form
-  $F^{(k)} = (w\varphi(\bar Q^{(k)a}_t - \bar Q^{(k)r_t}_t), \mathrm{vech}(w\varphi\varphi^\top))$ from
+  $F^{(k)} = (w\varphi(\bar Q^{(k)a}_t - \bar Q^{(k)r}_t), \mathrm{vech}(w\varphi\varphi^\top))$ from
   fold $k$'s untargeted stage-A models (from `fold_first`), on fold $k$'s training rows with
   $\bar C_{t-1} = 1$. Regress it down through $s = t-1, \dots, 1$ on fold $k$'s training rows, each
   node among rows with $\bar C_s = 1$ (learner `pseudo_learner`, weights $w^{\mathrm{obs}}$), and
@@ -335,8 +335,17 @@ $t-1, \dots, 1$ with the shipped two-step cross-fitted structure:
   initial is the stitched $R^{0}_s$; one stacked logistic fluctuation over the $q_t$ components on all
   rows with $\bar C_s = 1$, design the component indicators, loss weight
   $w^{\mathrm{obs}}/\hat{\bar\pi}_s$ (the product with the eliminated-cause factor on an
-  `eliminate=` fit), each component scaled to $[0,1]$ by its own observed range (the shipped
-  `OutcomeScaler` rule), solved by `solve_fluctuation` (`src/cleverly/fluctuation/iterative.py:558`).
+  `eliminate=` fit), solved by `solve_fluctuation` (`src/cleverly/fluctuation/iterative.py:558`).
+  Each component $j$ is scaled to $[0,1]$ by a fixed range $[l_j, u_j]$, the smallest and largest
+  value of component $j$ over $F_n$ and every fold's $F^{(k)}$ on the rows at risk at $t$ (the
+  `OutcomeScaler` rule applied to that union). A regression initial need not stay inside it: on Q
+  the main-terms linear initials of B11 (ii) and D-R leave it in 4 of the 9 components
+  (`design_numbers.m15_gap`). So the scaled $R^{0}_s$ is clipped into $[\delta, 1 - \delta]$ with
+  $\delta = 10^{-3}$ before the logit, and the clipped share per node and component is reported in
+  the diagnostics, as the hazard engine clips and reports its initial hazards (`clipped_shares`,
+  `src/cleverly/longitudinal/hazard.py:4003-4009`). The clip changes only the initial, so double
+  robustness survives it: with clipped main-terms initials and $\pi$ right the node-2 error on Q is
+  0 to $10^{-7}$ (`m15_gap`).
   The targeted $R^{*}_s$ is then evaluated on the rows at risk at $s$ and carried down.
 - *Estimate.* $b_n$ and $M_n$ are the $w^{\mathrm{obs}}$-weighted means of $R^{*}_1$ over the $n$
   rows, and $\beta_{t,n} = M_n^{-1}b_n$.
@@ -385,7 +394,13 @@ $\mathcal R_\times = E^\ast[(\bar\pi_{0,t-1}/\bar\pi_{n,t-1} - 1)\,w\varphi(\gam
 Every term is a product of a mechanism error and a regression error, so each vanishes when the
 mechanisms or the regressions are right (B11 checks all three, including a closed-form both-wrong
 remainder), and the interval needs the product rates of [DWHS] Theorem 3 with cross-fitting, bounded
-density ratios, a fixed number of cells and a full-rank realized $M_t$.
+density ratios, a fixed number of cells and a full-rank realized $M_t$. When $\hat\pi_{<t}$ is a
+correctly specified parametric model, $\|\hat\pi - \pi_0\| = O_p(n^{-1/2})$, so
+$\mathcal R_{\mathrm{pre}} = o_p(n^{-1/2})$ as soon as the stage-B regressions are $L_2$-consistent at
+any rate. A stage-B library whose limit $R_\infty$ misses $R_0$ leaves
+$\mathcal R_{\mathrm{pre}} = O_p(n^{-1/2})$: the point stays consistent, but the estimator then carries
+a $\hat\pi$-estimation term that the boxed curve omits. Section 5.3 (N-sl) bounds that miss for the
+one learned stage-B cell.
 
 The empirical-process term $(P_n - P_0)$ of the difference between the estimated and the limiting
 curve is controlled as in the shipped construction
@@ -396,7 +411,10 @@ premise holds:
   learners see $w^{\mathrm{obs}}$ only (step 3). The stage-B initial regressions regress fold $k$'s
   own untargeted $F^{(k)}$, built from fold $k$'s stage-A models on its training rows. The
   mechanisms $\hat\lambda$ and $\hat{\bar\pi}$ are out of fold. B13 checks fold purity for both
-  stages.
+  stages. One held-out quantity does reach the training fits: `subset` renormalises the
+  observation weights to mean one over the sub-panel rows (`data.py:2515-2580`), and which rows
+  enter depends on every row's censoring before $t$. That is one scalar per sub-panel, a
+  fixed-dimension index like the $\varepsilon$ below, so it leaves the argument intact.
 - The targeting adds a fixed-dimension index to those fixed functions: one $\varepsilon$ per term,
   cell and node in stage A; $q_t$ per node in stage B; and $\beta$. The stage-B pseudo-outcome
   $F_n$ is the targeted stage-A value, a fixed-dimension function of out-of-fold initial fits, and
@@ -576,10 +594,14 @@ does. Fits on an exact law lay the support out as rows with probability weights 
   order 1, so the windowed mechanism design is correct for $g$ and $\pi$; declared node 4 has
   features $(1, L_1)$, which the order-1 window at $s = 3$ does not hold. The law module prints the
   node-4 coefficients and asserts $|\beta_{4,L_1}| \ge 0.02$.
-- **El**: Q with a competing absorbing event at node 1, declared in `eliminate=`, whose hazard reads
-  $(W, A_1)$. The prevented law removes both the censoring and the eliminated cause before node 2,
-  so stage B's $\pi$ is the product of the two factors (`Mechanism.censoring_observed`,
-  `sequential.py:410-422`).
+- **El**: V (the survival law of section 5.2) with a second cause, an absorbing competing event at
+  node 1 whose hazard reads $(W, A_1)$, declared in `eliminate=`. `eliminate=` needs a competing-risk
+  outcome (`LongitudinalData.eliminating`, `data.py:2963-3005`), and with one cause left the data
+  are a single-cause survival fit (`data.py:3031-3050`), so El is built on V and not on an
+  end-of-study law. It reports the risk of the remaining cause at node 3, with declared nodes 1 and
+  2. The prevented law removes both the censoring and the eliminated cause before node 2, so stage
+  B's $\pi$ is the product of the two factors (`Mechanism.censoring_observed`,
+  `sequential.py:410-422`). The law module computes the truth and the M17 gaps.
 
 New modules: `tests/unit/test_blip_projection_exact.py` (B1-B11, B19, B20), `test_blip_projection_stack.py`
 (B12-B14), `test_blip_subpanel.py` (B15), `test_blip_projection_refusals.py` (B16),
@@ -598,15 +620,15 @@ list of `tests/tiers.py` that its subject requires and stays inside `tests/ci-bu
 | B8 | pre-node stage on Q: **M9** complete case (stage B replaced by the sub-panel means of $w\varphi\hat\gamma^{*}_t$ and $w\varphi\varphi^\top$ with weights $w^{\mathrm{obs}}$ only, no $1/\hat{\bar\pi}$, for both $b_n$ and $M_n$) fails B1 by the exact bias (intercept $-0.035$, $A_1$ $+0.035$ at node 2; `design_numbers.py`); **M10** $D_{\mathrm{pre}}$ dropped from the curve fails B2; **M11** $\bar\pi_{s-1}$ in place of $\bar\pi_s$ in the curve fails B2. Reductions: with no censoring before $t$, stage B run anyway equals the skipped path to `tol`, and the curve equals the shipped `_influence` $\beta$ block to `REDUCTION_TOL` (`rtol=1e-10`, `atol=1e-12`: $M_n^{-1}b_n$ and the shipped $2p$ solve, `msm.py:971-978`, agree in algebra, not in floating point) | the pre-node terms and their index |
 | B9 | node 1 equals `LTMLE({c: (c, r, ..., r)}, msm=MSM(<same design>))` to `REDUCTION_TOL`, estimate and curve, in sample and at five folds, on P with censoring | the reduction to the shipped estimator |
 | B10 | on S, every node's coefficients equal `StructuralNestedMean(blip_features=<same>)` to 1e-9 for $w = 1$ and $w = 1 + 0.5W$; on P0 (P without censoring; `StructuralNestedMean` refuses censored data, `structural.py:1645-1646`) the two fits differ by the law module's closed form to 1e-9; at the last node of P0, `BlipProjection` with $w = g_K(1 - g_K)$ (the law's known $g$, as a known weight) equals the law module's SNM limit to 1e-9 (at the last node the orthogonal moment of [LS] solves $E[g(1-g)\varphi(\gamma - \varphi^\top\psi)] = 0$) | the related comparison of part (b) on exact laws |
-| B11 | remainder. Post-node, on P: $g_0$ with a wrong $\bar Q$ (main-terms logistic) and $\bar Q_0$ with a wrong $g$ are each exact to 1e-9. Pre-node, on Q: (i) a wrong $\hat\pi_{<t}$ (main terms without $A_1$) with saturated stage-B regressions and (ii) wrong stage-B regressions (main terms) with $\pi$ right are each exact to 1e-9. With all wrong (fixed logit perturbations $\delta$), the error equals $M^{-1}(\mathcal R_{\mathrm{post}} + \mathcal R_{\mathrm{pre}} + \mathcal R_\times)$ from the law module to 1e-9 on Q, and halving $\delta$ divides it by $4 \pm 0.3$. Loss-weight mutations, which an oracle fit cannot see: **M14** stage A's loss weight without $\kappa$, under an initial $\bar Q$ off by `logit + 0.3` at node $t+1$ on Q, fails B1 by at least 1e-3; **M15** stage B's loss weight at $\hat{\bar\pi}_{s-1}$, under branch (ii), fails B1 by at least 1e-3; on El, **M17** the censoring factor alone (`censoring_factor_observed`) in place of the product fails B1 under branch (ii) and B2 at oracle nuisances | a first-order term hiding inside the remainder; a loss weight that only a wrong nuisance exposes |
+| B11 | remainder. Post-node, on P: $g_0$ with a wrong $\bar Q$ (main-terms logistic) and $\bar Q_0$ with a wrong $g$ are each exact to 1e-9. Pre-node, on Q: (i) a wrong $\hat\pi_{<t}$ (main terms without $A_1$) with saturated stage-B regressions and (ii) wrong stage-B regressions (main terms) with $\pi$ right are each exact to 1e-9. With all wrong (fixed logit perturbations $\delta$), the error equals $M^{-1}(\mathcal R_{\mathrm{post}} + \mathcal R_{\mathrm{pre}} + \mathcal R_\times)$ from the law module to 1e-9 on Q, and halving $\delta$ divides it by $4 \pm 0.3$. Loss-weight mutations, which an oracle fit cannot see: **M14** stage A's loss weight without $\kappa$, under a node-3 initial $\bar Q$ off by `logit + 0.3 + 0.4 W` on Q, fails B1 at node 2 by $-0.0070$ on the intercept (0.13 SD at $n = 4000$; `design_numbers.m14_gap`), while the $\kappa$-weighted fit stays exact. The shift must leave the fluctuation span: a constant shift is removed by the intercept of $\varphi_t$ whatever the loss weight (gap 0, `m14_gap(0)`), and $W$ is read by $\kappa$ and not by $\varphi_2$. **M15** stage B's loss weight at $\hat{\bar\pi}_{s-1}$, under branch (ii), fails B1 at node 2 by $-0.014$ on the intercept and $+0.015$ on $A_1$ (0.26 and 0.24 SD; `m15_gap`); on El, **M17** the censoring factor alone (`censoring_factor_observed`) in place of the product fails B1 under branch (ii) and B2 at oracle nuisances, by gaps the law module computes. Every mutation gap of this section is computed by the law module and asserted against its floor (1e-3) by the design test before the PR that ships the mutation's test; a missed floor redesigns the law, not the test | a first-order term hiding inside the remainder; a loss weight that only a wrong nuisance exposes |
 | B12 | stack: `covariance()` equals the empirical covariance of the stacked curves; the node-1/node-2 covariance on P is nonzero (at least 0.05 in correlation); a block-diagonal mutation fails | the joint covariance |
-| B13 | cross-fitting and fold purity: each sub-panel split is the full split restricted (a fresh draw fails); no fold solves a fluctuation (inherited, `tests/unit/test_cross_fitted_longitudinal_msm.py`). For each fold $k$, replacing the outcomes and censoring indicators of fold $k$'s held-out rows leaves `MSMRegimenFit.fold_first[k]` and stage B's stitched initial on those rows unchanged to 1e-12; **M18** $\kappa$ in the stage-A learners' observation weights (rev 1's construction) and **M19** stage B's initial fits regressed from the targeted stage-A values (also rev 1) each break it. Stage B's pooled score is solved on all rows, and a fold-local stage-B fluctuation leaves it unsolved by more than 1e-4 | the [DWHS] construction in both stages |
+| B13 | cross-fitting and fold purity: each sub-panel split is the full split restricted (a fresh draw fails); no fold solves a fluctuation (inherited, `tests/unit/test_cross_fitted_longitudinal_msm.py`). For each fold $k$, replacing the outcomes and censoring indicators (before $t$ included) of fold $k$'s held-out rows leaves `MSMRegimenFit.fold_first[k]` and stage B's fold-$k$ initial fits unchanged to 1e-12, compared on fold $k$'s training rows, which both sub-panels hold. The replacement changes which rows enter the sub-panel and so the scalar of `subset`'s weight renormalisation (`data.py:2515-2580`); the check therefore runs with uniform $w^{\mathrm{obs}}$, where the renormalisation leaves every weight at 1, and again with non-uniform $w^{\mathrm{obs}}$ and unpenalised `GLM` learners, which that scalar does not move; **M18** $\kappa$ in the stage-A learners' observation weights (rev 1's construction) and **M19** stage B's initial fits regressed from the targeted stage-A values (also rev 1) each break it. Stage B's pooled score is solved on all rows, and a fold-local stage-B fluctuation leaves it unsolved by more than 1e-4 | the [DWHS] construction in both stages |
 | B14 | weights and clusters: B1 under observation weights; with `id=` the variance sums the curve within clusters, and dropping the cluster changes it by more than 10% on a law with a shared cluster effect (the W8 pattern of `StructuralNestedMean`) | the curve's unit |
-| B15 | `from_node`: every field has a rule; known mechanisms re-indexed equal the declared node-$t$ factors; a repeated $Y_{t-1}$ sits in the sub-panel baseline; on V the rows with an event before $t$ are out, and **M12** keeping them with $H_t$ filled fails B1; the earlier-treatment encoding equals `full_history_design(t)` column for column, and under `markov_order=1` on Mk4 it differs from the windowed `history_design(4)` by the $L_1$ column | the container |
+| B15 | `from_node`: every field has a rule; known mechanisms re-indexed equal the declared node-$t$ factors; a repeated $Y_{t-1}$ sits in the sub-panel baseline; on V the rows with an event before $t$ are out, and **M12** keeping them with $H_t$ filled fails B1; the earlier-treatment encoding equals `full_history_design(t)` column for column, and under `markov_order=1` on Mk4 it differs from the windowed `history_design(4)`, which is $W, L_3, L_4, A_2, A_3$ (`window_arm_start`, `data.py:3244-3254`), by the $L_1$, $L_2$ and $A_1$ columns | the container |
 | B16 | each refusal of section 1.2 raises `CapabilityError` with its code and text (the rank refusal wraps the shipped `DataError`); every one but the pinned-cell refusal fires before any learner, checked with a learner that counts its fits | refusals |
 | B17 | support key, label and status per configuration; `save`/`load` round trip; summary and repr snapshot; `truncation_curve` at the fit's own bound reproduces the fit | the record |
 | B18 | on Q with observation weights, the curve's scaling back to $n$ rows: **M13** scaling stage A's curve by $n_t/n$ fails B2 | the sub-panel weight normalisation |
-| B19 | unwindowed stage B on Mk4 under `markov_order=1`: B1 and B2 pass at node 4; **M16** stage B on the windowed `history_design(s, include_current=True)` fails B2 at oracle $g$ and $\pi$ (the gap is printed by the law module, at least 1e-3) and fails B1 under a wrong $\hat\pi_{<4}$ (main terms without $A_{s-1}$). B1 alone at a right $\pi$ cannot fail: stage B is doubly robust in $(\pi, R)$, so the windowed regression is wrong but harmless to the point | the window dropping a column the target reads |
+| B19 | unwindowed stage B on Mk4 under `markov_order=1`: B1 and B2 pass at node 4; **M16** stage B on the windowed `history_design(s, include_current=True)` fails B2 at oracle $g$ and $\pi$ (the gap is printed by the law module, at least 1e-3) and fails B1 under a wrong $\hat\pi_{<4}$ (main terms without $A_s$, which Mk4's $C_s$ reads; dropping $A_{s-1}$ would leave the true model). B1 alone at a right $\pi$ cannot fail: stage B is doubly robust in $(\pi, R)$, so the windowed regression is wrong but harmless to the point | the window dropping a column the target reads |
 | B20 | the weight frame: the callable receives `policy_frame(t)` without $A_t$, and a recording callable sees no column of $A_t$ or later; on P a weight reading $A_1$ ($w = 1 + 0.5A_1$) equals the enumerated projection to 1e-9 | the frame of `weights(node, frame)` |
 
 e2e: a fit on `make_longitudinal` (with censoring) at two nodes, ten folds, a Super Learner; the
@@ -655,7 +677,7 @@ gated row (one $n$ per study record), ten folds.
 | K-cf | K; saturated `GLM`s, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
 | S-cf | S; identity-link linear `GLM`s for $Y$, logistic mechanisms | 7 + 1 | calibration; and the SNM comparison below |
 | V-cf | V; saturated `GLM`s | 5 + 1 | calibration (survival) |
-| N-sl | N; Super Learner (main-terms GLM, degree-2 logistic, shallow regularized booster: depth 2, 100 iterations, early stopping) for $\bar Q$; degree-2 logistic mechanisms, including $C_1$; stage-B `pseudo_learner` a Super Learner of main-terms and degree-2 linear regressions (`guide/studies.md`, Design rules) | 5 + 1 | calibration with learned nuisances, pre-node stage included |
+| N-sl | N; Super Learner (main-terms GLM, degree-2 logistic, shallow regularized booster: depth 2, 100 iterations, early stopping) for $\bar Q$; degree-2 logistic mechanisms, including $C_1$; stage-B `pseudo_learner` a Super Learner of main-terms and degree-2 linear regressions, a linear regression on a cubic B-spline basis in $W_1$ (interior knots $-0.5, 0, 0.5$) crossed with the cells of $(W_2, A_1)$, and the same shallow regularized booster (`guide/studies.md`, Design rules) | 5 + 1 | calibration with learned nuisances, pre-node stage included. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$; the best quadratic leaves 39% of the variance of $\sin(\pi W_1)$ on $U(-1,1)$ and the spline basis $1.3 \times 10^{-4}$ (`design_numbers.sine_miss`). Because N's $C_1$ model is inside the degree-2 logistic class, $\hat\pi$ is root-$n$ and the plug-in SE is justified once the stage-B library's limit is close to $R_0$ (section 2.6). The design test computes, by Gauss-Legendre on N, the $L_2$ miss of the spline member's limit for each stage-B component and the limiting SE ratio it implies (the boxed-curve variance at $R_\infty$ over the variance with the $\hat\pi$ term), and requires it within 0.01 of 1; by the Super Learner oracle inequality the library's limit misses by no more than that member's. A misspecified stage B is D-R's question, gated on bias |
 | D-Q | P; main-terms logistic $\bar Q$ (wrong), saturated $g$ | 5 | bias within $\pm 0.10$ SD (99% interval): double robustness, $g$ right |
 | D-g | P; saturated $\bar Q$, main-terms logistic $g$ without $L_2$ (wrong) | 5 | bias within $\pm 0.10$ SD: $\bar Q$ right |
 | D-$\pi$ | Q; saturated $\bar Q$, $g$ and stage-B regressions; main-terms logistic $\hat\pi_{<t}$ for $C_1$ without $A_1$ (wrong) | 5 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness, $R$ right |
@@ -674,17 +696,27 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
 ### 5.4 Replications and pass probabilities
 
 - **Calibration cells: R = 4,400.** There are 49 calibration rows: 42 coefficient rows read by the
-  SE-ratio rule (the 99% interval of the ratio inside [0.93, 1.07]) and 7 joint Wald rows read by
-  size (the 99% Clopper-Pearson interval of the rejection rate at level 0.05 inside [0.03, 0.07]).
-  With the guide's anchors (`guide/studies.md` "Sizing"; normal approximation fitted to an anchor,
+  SE-ratio rule (the 99% interval of the ratio inside [0.93, 1.07]) and 7 joint Wald rows, one per
+  cell over all its coefficients ($df = 5, 5, 7, 8, 7, 5, 5$), read by the shipped joint rule:
+  `simultaneous_coverage_verdicts` holds the exact 99% interval of the coverage inside
+  `Margins.calibration_coverage = (0.92, 0.98)` (`tests/studies/evidence/property_verdicts.py:872-935`,
+  `registry.py:59`), that is a rejection rate between 0.02 and 0.08. With the guide's anchors
+  (`guide/studies.md` "Sizing"; normal approximation fitted to an anchor,
   `design_numbers.pass_probabilities`), a calibrated SE-ratio row passes with probability 0.99987
   from the 1,600 anchor and 0.99964 from the 2,400 anchor, so the 42 rows pass together with
-  probability 0.994 to 0.985; a correctly sized Wald row passes with probability 0.9986, the 7
-  together 0.990. The family of 49 rows passes with probability 0.984 to 0.975 (rows treated as
-  independent). R = 4,000 gives 0.935 from the 2,400 anchor (0.957 for the SE-ratio rows times
-  0.977 for the Wald rows), below 0.95, so 4,400 is the smallest multiple of 400 that reaches 0.95
-  from both anchors. The design test recomputes the family figure by bootstrap of the pilot draws
-  and fails if it is below 0.95 at R = 4,400; the declaration then raises R.
+  probability 0.994 to 0.985, and the 7 Wald rows at nominal size pass together with probability
+  1.000: the family passes with probability 0.994 to 0.985. At nominal size R = 4,000 already meets
+  the 0.95 rule (0.982 to 0.957; 3,600 gives 0.886 from the 2,400 anchor). R is set by the Wald rows
+  instead, because a joint Wald test reads a uniform SE scale $r$ more sharply than the SE-ratio
+  band: at $r = 0.98$, well inside [0.93, 1.07], the 8-df size is 0.061, and the 7 rows pass
+  together with probability 0.937 at R = 4,000 and 0.962 at R = 4,400 (0.981 at 4,800, 0.990 at
+  5,200; at $r = 0.975$, 0.758 at 4,400 and 0.958 at 6,000). At the SE-ratio band edges no band of
+  the shipped rule can pass a joint row (the size at $r = 0.93$ is 0.088 to 0.098), so the edges set
+  no R. R = 4,400 is the smallest multiple of 400 at which the family passes with probability at
+  least 0.95 at nominal size and the Wald rows at $r = 0.98$. The design test estimates $r$ per cell
+  from the pilots (the ratio of the Monte Carlo SD to the mean SE), recomputes the family figure at
+  those $r$ with `pass_probabilities`, and fails if it is below 0.95; the declaration then raises R
+  to the first multiple of 400 that meets it.
 - **Controls: R = 1,000.** C-later: predicted SE ratio 0.10, the ratio interval's upper end is below
   0.93 with probability $> 1 - 10^{-12}$. C-pre: bias $-0.64$ SD on the intercept; the 99% bias
   interval excludes zero when $|z| > 2.58$ with mean $z = 0.64\sqrt{1000} = 20$: power $\approx 1$.
@@ -705,7 +737,9 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
 The finite-sample reading of `guide/studies.md` "Red cells" for every calibration row; no
 conservative reading is declared unless the pilots place a departure on the conservative side with
 no defect found, in which case it is declared for every calibration cell of the arm alike, with the
-designed chances the guide requires. A must-fail control that passes is a design defect: the
+designed chances the guide requires. A red joint Wald row whose cell's SE-ratio rows are green is
+read as a uniform SE understatement of that cell, smaller than the SE-ratio band resolves, and is
+reported with the cell's pooled SE ratio. A must-fail control that passes is a design defect: the
 study does not register until it is diagnosed. A red SNM-S row is a finding about
 `StructuralNestedMean`, routed to its owner and not a gate of this row.
 
@@ -714,8 +748,9 @@ study does not register until it is diagnosed. A red SNM-S row is a finding abou
 Rates measured in this cloud container (4 vCPU) on 2026-11-29: a two-node `LTMLE(msm=)` pass at
 $n = 4000$, ten folds, GLM learners: 0.17 s; the same with bare shallow boosters: 10.8 s. A
 `BlipProjection` fit at three nodes does about three node-passes plus stage B: budgeted at 2 s (GLM)
-and 70 s (law N: the Super Learner, whose booster sits on $\bar Q$ only, plus its learned stage B).
-The ladder fits are budgeted at 18 s ($n = 1000$) and 35 s ($n = 2000$).
+and 90 s (law N: the Super Learner, whose booster sits on $\bar Q$, plus its learned stage B, whose
+library adds a booster and a spline regression per component). The ladder fits are budgeted at 25 s
+($n = 1000$) and 45 s ($n = 2000$).
 
 | part | fits | CPU-h |
 | --- | --- | --- |
@@ -723,17 +758,19 @@ The ladder fits are budgeted at 18 s ($n = 1000$) and 35 s ($n = 2000$).
 | D-Q, D-g, D-$\pi$, D-R | 17,600 × 2 s | 9.8 |
 | four controls | 4,000 × 2 s | 2.2 |
 | SNM-S, SNM-P0 and its paired fits | 6,400 × 2 s | 3.6 |
-| N-sl | 4,400 × 70 s | 85.6 |
-| ladder | 1,000 × 18 s + 1,000 × 35 s | 14.7 |
-| pilots | 2,400 × 2 s + 400 × 70 s | 9.1 |
-| total | | 140 |
-| **budget with 25% contingency** | | **175** |
+| N-sl | 4,400 × 90 s | 110.0 |
+| ladder | 1,000 × 25 s + 1,000 × 45 s | 19.4 |
+| pilots | 2,400 × 2 s + 400 × 90 s | 11.3 |
+| total | | 171 |
+| **budget with 25% contingency** | | **214** |
 
 Placement (`guide/studies.md`, "Where a study runs"): cloud. The local slot is held by Study queue
 item 63 (X6 bootstrap, due about 2026-12-01 and slower if the laptop sleeps), so the local estimate
-is at least two days plus 140 CPU-h at the local rate. Cloud: four runners sharded by cell (N-sl
-split in two shards, the GLM cells and the ladder in the other two), about 44 CPU-h each, about 11 h
-wall each on 4 vCPU plus an hour of setup: about 12 h to a pushed result. A smoke of two replicates
+is at least two days plus 171 CPU-h at the local rate. Cloud: the pilots (11 CPU-h) run first,
+before the declaration, on four runners (about 3 h). The gated run is then sharded by replicate
+range over four runners: N-sl's 110 CPU-h and the GLM, control and SNM cells (30 CPU-h) over three,
+about 47 CPU-h each, and the ladder (19 CPU-h) on the fourth. That is about 12 h wall on 4 vCPU plus
+an hour of setup: about 16 h to a pushed result, pilots included. A smoke of two replicates
 per cell on the cloud replaces the per-fit rates above in the brief.
 
 ## 6 Plots and assessment
