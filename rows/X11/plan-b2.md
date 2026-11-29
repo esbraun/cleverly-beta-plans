@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -169,18 +169,35 @@ $j$ in the carried value below $j$. `None` is the estimator.
   (no backward compatibility). `learn_fold_rules` and `_learn_in_fold` gain
   `keep_branch_blips: bool = False`: the estimator never keeps them (the record reads only the
   `(n, K)` blips, `learned.py:1135-1202`), so `branch_blips` is empty on the estimator path and
-  filled only for witnesses and the study truth. Each fold job then holds, at its peak, the
-  per-prefix predictions of one node and the next: at most $3 \cdot 2^{K-1}$ arrays of $n$ floats
-  (node $K$'s two arms per prefix plus the carried values), released node by node.
+  filled only for witnesses and the study truth. The rules are assigned forward from node 1,
+  which is fitted last, so each fold job holds every prefix's rule and blip at nodes $2..K$ until
+  the fold ends ($2(2^K - 2)$ arrays of $n$ floats), plus one node's per-prefix predictions and
+  carried values at a time (up to $2^K + 2^{K-1}$ at the last node): about $2.5 \cdot 2^K$
+  arrays of $n$ per running fold job. After the jobs, the $V$ folds' `(n, K)` blips and codes are
+  held until the record is built.
 - **Memory guard** (`estimator.py:7331`, `_memory_guard.py:236-263`). Today a learned regimen
-  passes `plans=len(branch_plans)`, which is 4 at two nodes and would be $2^K$, each counted as a
-  full recursion, outside the guard's calibrated 1-to-4 range (`_memory_guard.py:115`). The fit
-  runs one recursion plus the Q-learning. The guard instead counts a learned regimen as
-  `plans=1` plus a Q-learning term of `min(n_jobs, V) * 3 * 2^(K-1) * n * 8` bytes (the peak above).
-  At $K = 2$ this is 12 n bytes per job, below the four-plan count it replaces, so no shipped
-  two-node fit newly refuses; a guard test at $K = 3$ and one at a $K$ large enough that the term
-  refuses pin it. `docs/technical-reference/longitudinal-tmle.md:3516, 3697` ("the four branch
-  plans of a learned regimen") say the new count.
+  passes `plans=len(branch_plans)`: 4 at two nodes, $2^K$ at K nodes, each counted as a full
+  recursion, outside the guard's calibrated 1-to-4 range (`_memory_guard.py:517`) from three
+  nodes. The plan review measured the shipped four-plan count at 2.4 to 3.1 times the traced peak
+  of two-node fits, and a "plans=1 plus the per-job working set" count at 0.91 to 1.26 after the
+  margin, below the guard's documented floor (1.35 for fitted cells, 1.22 for checked ones). So
+  the count is derived from traced peaks, not from a formula:
+  - Trace the peak of learned-regimen fits at $K = 2, 3, 4$, $n \in \{2{,}000, 20{,}000\}$,
+    $V \in \{3, 10\}$, `n_jobs` 1 and 4, with the guard's own tracing harness (the X106 J2d
+    calibration cells, `part_d/fit.out:154-155`).
+  - Count a learned regimen as `plans=1` plus a learned term in units of `8 n` bytes,
+    `c_L * min(n_jobs, V) * 2^K + V * K * 2` (the per-job working set above and the held fold
+    blips and codes), with `c_L` the smallest value, rounded up to a quarter, at which the margined
+    prediction is at least 1.35 times the traced peak in every traced cell. Report the largest
+    over-prediction; if it exceeds the shipped four-plan count's at $K = 2$, keep the shipped
+    count at $K = 2$ and use the derived one from three nodes.
+  - The learned term joins `TERMS` with its own range entry (`K` 2 to 4 traced); a fit outside
+    the traced range reads as an extrapolation through `outside_range`, as other terms do.
+  - W-K11 checks the guard's prediction against traced peaks, not against its own formula:
+    a committed table of the traced cells, each with prediction over peak at least 1.35 (fitted)
+    and the refusal message at a budget just below the prediction.
+  - `docs/technical-reference/longitudinal-tmle.md:3516, 3697` ("the four branch plans of a
+    learned regimen") and the guard's `FACTOR` justification state the new count and its cells.
 - **Callers of the changed internals** (none is result-moving; each is ported in this change):
   - `tests/studies/_learned_regimen_law.py:296-311`, the two-node study's `fold_locality` control
     `_validation_fold_rules`, unpacks `_learn_in_fold`'s three returns and builds
@@ -290,9 +307,10 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
 - **W-K10 (refusals).** One node refuses with the new text; three and four nodes fit; every other
   `TestDataRefusals` and `TestSettingRefusals` case runs on the three-node panel too
   (parametrized over K).
-- **W-K11 (memory guard).** At K = 3 the guard's estimate equals one recursion plus the
-  Q-learning term by hand; a `max_memory_bytes` just below it refuses with the guard's message and
-  just above it fits; `branch_blips` is empty on the estimator path.
+- **W-K11 (memory guard).** The guard's prediction is at least 1.35 times the traced peak in
+  every committed traced cell at $K = 2, 3, 4$ (3.2); a `max_memory_bytes` just below the
+  prediction refuses with the guard's message and just above it fits; `branch_blips` is empty on
+  the estimator path.
 - **Support.** A three-node fit reads experimental before registration and supported from `G66`
   after; a four-node fit reads experimental.
 - **Mutation controls run once on scratch copies** (recorded in the impl notes): wrong prefix
@@ -341,9 +359,13 @@ second sample of the same size whose limit codes must agree on at least 99.5% of
 evaluation sample at every node. For each cell and node it reports and gates: the treated share at
 risk in [0.25, 0.75]; the mass within 0.1 logit (node 3) or 0.01 value (nodes 1 and 2) of a tie at
 the limit rule, at most 6% (disclosed and gated, so a weak-margin limit cannot pass unseen); the
-limit value; and for `squared_w1` the plug-in limit bias, the difference between the untargeted
-estimator's limit and the limit triple's value, in units of the pilot's SE, which must be at least
-2 so that `targeting_necessity` has a limit bias to remove. The design test also asserts that the
+limit value; and for `squared_w1` the plug-in limit bias. The untargeted limit is the Q-learning
+plug-in at the limit learners: the mean, over the 100,000-row evaluation sample, of the limit
+node-1 regression at the limit node-1 rule (the same reading the two-node study pinned,
+`tests/studies/_learned_regimen_law.py:571`). Its difference from the limit triple's value, in
+units of $\sqrt{V_{\mathrm{eff}}/n}$ with $V_{\mathrm{eff}}$ the limit triple's efficiency bound
+(computed by the integrator) and $n$ the declared n, must be at least 2, so that
+`targeting_necessity` has a limit bias to remove. Both are fixed before the pilot. The design test also asserts that the
 law makes each earlier limit rule read the later learned ones: replacing the node-3 limit rule by
 treat-all changes the node-2 limit rule on at least 10% of the mass at risk, and replacing nodes 2
 and 3 by treat-all changes the node-1 limit rule on at least 10%. It further asserts that the
@@ -357,7 +379,7 @@ piecewise smooth, with breakpoints at the sign changes of every node rule active
 first two select, read along every path). The integrator locates the union of those breakpoints
 (bisection on a 4,001-point grid, then `brentq` to $10^{-12}$) and integrates each piece by 24-point
 Gauss-Legendre. The design test checks it three ways: against `scipy.integrate.quad` with the
-breakpoints passed, at two $W_1$-reading triples, to $10^{-8}$; against exact enumeration at a
+breakpoints passed (`epsabs=1e-11`, `epsrel=1e-11`), at two $W_1$-reading triples, to $10^{-8}$; against exact enumeration at a
 triple that does not read $W_1$; and against a Monte Carlo of the law at $n = 4\times10^6$ (within
 4 Monte Carlo SEs; a check of the law's coding, not of the integrator's accuracy).
 
@@ -407,9 +429,9 @@ TMLE. The docs say "no comparator".
 **Budget.** The two-node study ran about 17,600 fits in 54 minutes on 4 cores (0.74 s per fit at
 n = 2,000). Expected draws: primary 1,200, calibration near 9,200, coverage near 2,400, necessity
 2 x 1,200 (read off the primary and `squared_w1` fits where the labels share them, else their own),
-locality 1,200 plus its 1,200 control fits: about 17,600 draws and 18,800 fits. A three-node fit at
+locality 1,200, whose 1,200 control fits are the extra fits: about 16,400 draws and 17,600 fits. A three-node fit at
 n = 3,200 runs 14 Q-learning regressions per fold instead of 6, three targeting nodes, and the
-truth refits the longhand: expect 3 to 4 s per fit, so about 16 to 21 CPU-hours. The pilot's
+truth refits the longhand: expect 3 to 4 s per fit, so about 15 to 20 CPU-hours. The pilot's
 measured rate replaces this estimate in the brief, and placement follows guide/studies.md from the
 cloud smoke and the local queue's backlog (one cloud runner on 4 cores is 4 to 5.5 hours wall;
 two shards halve it).
