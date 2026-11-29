@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -39,7 +39,14 @@ anywhere (no access), so [1] keeps its arXiv locators.
   (sizing, design rules, red-cell reading), `guide/process.md`, `guide/decisions.md`,
   `guide/step-prompts.md`, the section 6 format of the X81 plan, and `TRACKER` (the next free ids
   are X128 and F43).
-- `rows/X5/plan-review.md` (review 1 of rev 1) and its scripts.
+- `rows/X5/plan-review.md` (review 1 of rev 1) and `rows/X5/plan-review-2.md` (review 2 of rev 2),
+  with their scripts (`rows/X5/scripts/review2/`).
+- The study harness rules that section 5 sizes against: `standardized_bias_verdict`
+  (`tests/studies/evidence/inference.py:168`, the scale is the cell's own empirical SD,
+  `np.std(errors, ddof=1)` at 188), `BiasVerdict.equivalent` and `.discriminated` (153-161), and
+  `bias_discriminated_probability` (`tests/studies/repeated_sizing.py:198`). Also the shipped
+  solver `_newton_logistic` (`fluctuation/iterative.py:1395`), whose Newton step backtracks on the
+  quasi-log-likelihood.
 - cleverly-tmle at 305c37ce: every anchor in section 3, and the CDE exact-law and study files that
   sections 4 and 5 copy (`tests/discrete_law_cde.py`, `tests/unit/test_influence_gateaux_cde.py`,
   `tests/unit/test_remainder_cde.py`, `tests/studies/canonical_cde_tmle.py`).
@@ -54,8 +61,8 @@ Three results come from computation, and appendix A says how each was obtained.
    Lemma 2(i) is not robust, and Theorem 2(ii) needs one more rate product.
 2. The S4 g-tilt covariates of [2] leave out the g-score of θ1,0 (2.5).
 3. The full robustness tables (2.4, 2.5) and every predicted study number of section 5 come
-   from exact enumeration on a finite law and from the large-n limit of the estimator on a
-   quadrature grid of law S.
+   from exact enumeration on a finite law, from the large-n limit of the estimator on a
+   quadrature grid of law S, and from a Monte Carlo pilot of each study cell's own SD.
 
 ## 1 Scope
 
@@ -198,20 +205,29 @@ For each fold j, with training set T_j and validation set V_j:
    weights, and is consistent when b is, so a wrong q alone does not bias the estimate (2.4).
 3. Tilt q: a logistic submodel for q(1 | A, W), offset logit q̂, no intercept, one column per
    building block, H_Z^(k) = 1{A = a'_k} / g(a'_k | W) Δû_k(W). H_Z reads g and û only, which do
-   not move, so one Newton solve solves every q-score exactly.
+   not move, so one solve, run to convergence, solves every q-score exactly. Every tilt in this
+   plan is solved by the shipped backtracking Newton of `_newton_logistic`
+   (`fluctuation/iterative.py:1395`), in the rank-revealed basis of step 9. An undamped Newton
+   step can diverge on a strong logit error (it does in the static q2+p2 cell of 5.3, leaving
+   the q-score at 2.9e-2), so the design test asserts that every tilt score of every predicted
+   cell is below 1e-10 before it reads a prediction.
 4. Tilt b: logistic, offset logit b̂, no intercept, one column H_Y^(k) per block, using the tilted
-   q̃. H_Y does not read b, so one solve again solves every b-score exactly. In the order q → b
-   no iteration is needed, and [1]'s Step 4 stopping rule is moot. The order b → q leaves the
-   b-score unsolved once q moves (mutation M8).
+   q̃. H_Y does not read b, so one converged solve again solves every b-score exactly. In the
+   order q → b no iteration is needed, and [1]'s Step 4 stopping rule is moot. The order b → q
+   leaves the b-score unsolved once q moves (mutation M8).
 5. û is not recomputed after b moves. It stays fixed, as in [1] and medoutcon, and D uses the same
    û. Using û rather than one recomputed from b̃ changes the remainder only by a term that is
    nonzero when b and q are both wrong, a pair that already fails.
 6. Fit ṽ_j by regressing Ỹ_{j,i} = Σ_z b̃_j(a'_k, z, M_i, W_i) q̃_j(z | a'_k, W_i) on (A_i, W_i)
    for i ∈ T_j, and predict on V_j. Here b̃_j and q̃_j are the fold-j initial models with the
-   pooled tilt coefficients. No validation-fold row enters fold j's pseudo-regression except
-   through the finite-dimensional pooled coefficients, which is the conditional argument of [1]
-   Theorem 3. Building Ỹ_i from each row's own out-of-fold models would let ṽ_j read V_j through
-   b̂_k, k ≠ j (mutation M10). The same rule fixes step 2.
+   pooled tilt coefficients β_q and β_b. Those coefficients are fitted on every validation row,
+   V_j included, so ṽ_j does depend on V_j, but only through β_q and β_b, a vector of fixed
+   dimension. The conditional argument of [1] Theorem 3 has exactly this form: given the pooled
+   coefficients, fold j's pseudo-regression is a function of T_j alone, and the empirical process
+   term is controlled over the finite-dimensional family indexed by them. The fold-dependency
+   test of 4.1 checks this form. Building Ỹ_i from each row's own out-of-fold models would let
+   ṽ_j read V_j through b̂_k, k ≠ j, at every row (mutation M10). The same rule fixes step 2,
+   where û_j reads only the initial fold-j models and so does not depend on V_j at all.
 7. Tilt each block's ṽ along H_M^(k) = 1{A = a*_k} / g(A | W), one logistic column per block on
    its own pseudo-outcome rescaled to [0, 1]. The estimate is θ_k = mean over i of ṽ(a*_k, W_i).
 8. All blocks share one fold draw and one set of initial nuisances. The q and b tilts are
@@ -232,8 +248,11 @@ For each fold j, with training set T_j and validation set V_j:
 The nuisances are g, h, q, r and b as above, plus the pseudo-regressions ū, Δv, Δs and q2 of 2.2.
 Each pseudo-regression follows step 2 and step 6's rule: fold j trains on its own models'
 pseudo-outcomes on T_j (Δv_j on b̂_j(A_i, z, M_i, W_i); Δs_j on b̂_j(a, z, M_i, W_i) for each a;
-q2_j on û_j(M_i, 1, W_i) − û_j(M_i, 0, W_i); ū_j on ũ_j(M_i, A_i, W_i)), and predicts on V_j.
-u itself needs no regression: u(M, a, W) = Σ_z b̃(a, z, M, W) q̃(z | a, W) is a plug-in.
+q2_j on û_j(M_i, 1, W_i) − û_j(M_i, 0, W_i); ū_j on û_j(M_i, A_i, W_i)), and predicts on V_j.
+Here û_j(M, a, W) = Σ_z b̂_j(a, z, M, W) q̂_j(z | a, W) is the plug-in u of fold j's initial
+models. The ū tilt then uses ũ(M, a, W) = Σ_z b̃(a, z, M, W) q̃(z | a, W), the plug-in at the
+current tilted b̃ and q̃, as its pseudo-outcome. ũ carries the pooled q and b coefficients, so,
+as for ṽ in step 6, the ū tilt reads V_j only through them.
 
 Fixed at their initial fold-j fits for the whole loop: h, r, Δv, Δs and q2. D uses those same
 fits, so the solved scores are the scores of D. The finite-law and law-S computations of 2.5
@@ -249,13 +268,22 @@ Tilt columns per block, with one θ1,δ and one θ2,δ block per declared δ:
 | q (logit q(1 &#124; A, W)) | Δv(A, W) | J̃_δ(A, W) Δv(A, W) | J̃_δ(A, W) Δs(A, W) |
 | b (logit b) | q̃(Z &#124; A, W) / r(Z &#124; A, M, W) | J̃_δ(A, W) q̃ / r | g̃δ(A &#124; W) / h(A &#124; M, W) · q̃ / r |
 
-The loop is: tilt g (one Newton step along the columns at the current g̃ and ū̃), tilt ū (one
-step, with ũ recomputed from the current b̃ and q̃), tilt q, tilt b, and repeat until every score
-column passes the package "relative" rule (`fluctuation/_score.py:158`) or `max_iter` is
-reached. An unconverged loop refuses the fit, as dose response refuses an unsolved pair
-(`estimators/dose_response.py:1696`). On law S the population loop converges in 0 to 27 passes for
-every declared cell; a logit error of 2 in q along (2A − 1) did not converge in 2,000 passes, which
-is why that perturbation is used only in a static cell (5.3).
+The loop is: tilt g (along its columns at the current g̃ and ū̃), tilt ū (with ũ recomputed
+from the current b̃ and q̃), tilt q, tilt b, and repeat until every score column passes the
+package "relative" rule (`fluctuation/_score.py:158`) or `max_iter` is reached. Each tilt within
+a pass is a full backtracking Newton solve with the other nuisances held at their current values:
+`_newton_logistic` for ū, q and b, and the line search of `solve_mechanism` for g. An
+unconverged loop refuses the fit, as dose response refuses an unsolved pair
+(`estimators/dose_response.py:1696`). On law S the population loop converges for every declared
+cell of 5.4 (in 0 to 218 passes), including the strong q error q2 (logit + 2(2A − 1)), which
+converges in one pass. With undamped steps the same loop stalls on q2 (max score 2.4e-2 after 199
+passes); that is a defect of the undamped step, not of the loop. A second solver hazard is
+rounding in the backtracking test itself: it compares quasi-log-likelihood sums whose terms can be
+large, and in the IPSI g1+b1 cell the plan's population solver rejected every halving and left the
+b-score at 3e-4. It now also accepts a step that lowers the largest score. The engine's
+`_newton_logistic` compares log-likelihoods with a relative slack in the same way, so the
+targeting unit test of 4.1 runs this cell's population nuisances and requires every score below
+1e-10.
 
 The estimates are the substitution eq. (4.21) of [2]: θ1,0 = mean of Σ_a ū̃(a, W_i) g̃(a | W_i);
 θ1,δ = mean of Σ_a ū̃(a, W_i) g̃δ(a | W_i); θ2,δ = mean of Σ_a ũ(M_i, a, W_i) g̃δ(a | W_i), at
@@ -364,15 +392,31 @@ This agrees with [2] Lemma 3.7 (every configuration needs g1 = g). The table is 
 columns as W has levels and fits g exactly, so the g cells read 0; the IPSI exact-law test uses
 at least 8 W levels.
 
-The g failure is small after targeting. On law S, a logit error of 2 · (−2 W1 W2) in g biases
-the one-step by up to 0.88 SD of θ1,δ, and the TMLE by 0.04 SD, because the g tilt removes the
-error along the directions D reads. The TMLE's g bias is second order: bias / t² is constant
-(−0.0019 for θ1,δ at δ = 0.5) as the logit error t falls from 0.4 to 0.025, while without the g
-tilt bias / t grows like 1/t (appendix A.3). Section 5.4 sizes the study around this.
+The g failure is small after targeting. On law S, the wrong propensity g1 of 5.3 (logit g −
+2 W1 W2, inside the truncation bound) biases the one-step estimate of the block θ1,δ by up to
+0.33 SD (δ = 2) and the TMLE estimate of the same block by 0.03 SD, because the g tilt removes
+the error along the directions D reads. At the effect level the TMLE bias is at most 0.08 SD
+(te[0.5], 5.4). The TMLE's g bias is second order as the error vanishes. Along
+g_t = expit(logit g − t · 2 W1 W2), bias / t² for θ1,δ at δ = 0.5 is −0.0019 for t ≤ 0.1; it is
+not constant beyond that range and falls in magnitude to −0.0010 at t = 0.4, so the bias grows
+more slowly than t² there. Without the g tilt, bias / t² grows like 1/t, that is, bias / t is
+about constant: first order (appendix A.3). Section 5.4 sizes the study around this.
 
 The interval needs [2] Theorem 4.1's conditions C1 (bounded EIF), C2 (the three product rates)
-and C4: P{∫(ĝ − g) dκ}² = o_P(n^{-1/2}). The contract states them, and the g_slow ladder of 5.4
-measures C4.
+and C4: P{∫(ĝ − g) dκ}² = o_P(n^{-1/2}). The contract states them. No study of section 5
+measures C4. The condition is carried by [2] Theorem 4.1, by the exact-law t² test of 4.1, which
+pins the second-order behaviour of the g-only TMLE bias as t → 0, and by the no-g-tilt control of
+5.4 (M12), which shows the g error entering at first order once the tilt is removed. The reason
+no study measures C4 is computed (appendix A.3): on law S, with the largest g error that stays
+inside the truncation bound at a ladder's smallest n (t = 0.85 at n = 500), the rate r = 1/5,
+which violates C4, predicts a largest bias of 0.11 SD at n = 8000 and reaches the detection
+threshold of 0.38 SD only between n = 512,000 (0.35) and n = 2,048,000 (0.44). The rate r = 1/3,
+which satisfies C4, stays at or below 0.09 SD at every n. A larger constant does not help:
+beyond t ≈ 0.4 the g-tilt bias saturates (0.084 SD at t = 1, n = 2000), and a larger t leaves the
+bound. So a ladder that separates the rates needs n near 10^6, more than a hundred times the
+largest n of any study here (8000), and its outcome is the population value that the exact
+computation already gives. The g_slow ladder of 5.4 is a slow-g robustness check and makes no
+claim about C4.
 
 ### 2.6 Linear-remainder verdict
 
@@ -381,8 +425,8 @@ remainder term when a nuisance is fitted on an estimated index, or a plug-in sta
 quantity whose own error enters at first order. Here:
 
 - Every term of the corrected R in 2.4 is a product of two nuisance errors.
-- The IPSI remainder is second order: the TMLE's g bias scales as t² (2.5), and every cell of the
-  2.5 table that is consistent reads below 1e-15.
+- The IPSI remainder is second order: the TMLE's g bias scales as t² as t → 0 (2.5), and every
+  cell of the 2.5 table that is consistent reads below 1e-15.
 - u, v, s, ū, q2 and h regress generated or observed outcomes on fixed covariates (A, W), W or
   (M, W). None regresses on an estimated index. The error of a generated outcome enters R
   multiplied by another error.
@@ -553,18 +597,36 @@ Every exact-law test uses a finite law whose probabilities are multiples of 1/N,
   - a pinned mismatch for the typeset Theorem 4;
   - the full static and IPSI robustness tables of 2.4 and 2.5, one-step and TMLE limit, every
     cell's signed per-block value, consistent cells below 1e-12 and failing cells above 1e-4;
-  - t² scaling: along η_t = η + t(η1 − η), R(t)/t² converges, for both families; for IPSI,
-    the g-only TMLE bias / t² converges while the untilted bias / t does;
+  - t² scaling: along η_t = η + t(η1 − η), R(t)/t² converges as t → 0, for both families; for
+    IPSI, the g-only TMLE bias / t² converges while the untilted bias / t does;
   - the plan-u against Lemma-1-u contrast for q alone (zero against nonzero).
-- `tests/unit/test_mediation_targeting.py`: one solve per step in the order q → b; the IPSI loop
+
+  These pins are the whole evidence for each pair that theory says fails but that no study cell
+  can detect after targeting at n = 2000 (5.3, 5.4): the static q+p pair, and the IPSI pairs g,
+  g+h, g+r, g+q, g+b and q+p. Each such pair has a failing cell above 1e-4 here, a reading cell
+  in its study, and a contract line "not robust in theory; the study cannot see the failure at n = 2000".
+- `tests/unit/test_mediation_targeting.py`: one converged solve per step in the order q → b; every
+  tilt uses the backtracking step, and a strong q error (logit + 2(2A − 1)) is solved to 1e-10 in
+  the static fit and converges in the IPSI loop, where an undamped step stalls (a nonzero
+  witness for the damping); the b tilt of the IPSI g1+b1 cell, where rounding in the
+  log-likelihood comparison can stall the line search (2.3), is solved below 1e-10; the IPSI loop
   converges under the relative rule; covariate scaling leaves the solved score unchanged; no
-  truncation at the truth; on the iie-null law the two H_Z columns coincide and the
-  rank-revealed solve returns the same scores as a solve with one of them dropped.
-- `tests/unit/test_mediation_crossfit.py`: the fold dependency test that witnesses M10. With a
-  deterministic GLM learner set and a fixed fold draw, perturb Y and M on V_j, refit, and assert
-  that fold j's û_j, ṽ_j, ū_j, Δv_j, Δs_j and q2_j predictions before the pooled tilt are
-  bitwise unchanged; under the M10 mutation (pseudo-outcomes on T_j built from each row's own
-  out-of-fold models) the same assertion must fail.
+  truncation at the truth; on the iie-null law the two H_Z columns coincide and the rank-revealed
+  solve returns the same scores as a solve with one of them dropped.
+- `tests/unit/test_mediation_crossfit.py`: the fold dependency test that witnesses M10, in the
+  form of the conditional argument of 2.3 step 6. Use a deterministic GLM learner set and a fixed
+  fold draw, perturb Y and M on V_j, and refit. Two assertions:
+  - û_j, Δv_j, Δs_j and q2_j, and the initial ū_j fitted on û_j, read only fold j's initial
+    models. Their predictions are bitwise unchanged.
+  - ṽ_j and the ū pseudo-outcome ũ read the pooled q and b coefficients, which a correct engine
+    refits on V_j too. Through a test-only hook, pin β_q and β_b (and, for IPSI, every pass's
+    pooled g, ū, q and b coefficients) to their values on the unperturbed data. Then ṽ_j and the
+    ũ-based ū_j fits are bitwise unchanged.
+
+  Under the M10 mutation (pseudo-outcomes on T_j built from each row's own out-of-fold models),
+  the second assertion must fail with the coefficients pinned, because ṽ_j then reads V_j's rows
+  through b̂_k and q̂_k, k ≠ j. A control without the pin, which must show ṽ_j moving, confirms
+  that the perturbation reaches the pooled coefficients, so the pinned check is not vacuous.
 - `tests/unit/test_mediation_refusals.py`: every row of 3.8.
 - `tests/unit/test_mediation_result.py`: the protocol members, save and load round trip, the
   joint covariance, contrast, and ratio.
@@ -609,10 +671,23 @@ uses perturbed nuisances (a nonzero witness), per CLAUDE.md.
 
 ## 5 Studies
 
-All predicted numbers below are large-n limits of the estimator (population TMLE on a quadrature
-grid of the law, appendix A.2), divided by the efficient SD at n = 2000. The design test
-recomputes every one of them from the same code before the declaration commit, and reads the
-declared margins from it.
+Every robustness and control prediction below is stated in the unit the harness judges: the
+cell's own empirical SD. `standardized_bias_verdict` (`tests/studies/evidence/inference.py:168`)
+divides the mean error by `np.std(errors, ddof=1)` of the cell's own estimates (188), not by the
+efficient SD at the truth. A prediction is built from two computations (appendix A.2, A.4):
+
+- the large-n limit of the estimator (population TMLE on a quadrature grid of the law, with the
+  shipped backtracking solver and the truncation bound 5/(√n log n) = 0.0147 at n = 2000), minus
+  the truth, in efficient SD at n = 2000. The tables print this as "limit";
+- the ratio of the cell's own SD to the efficient SD, from a Monte Carlo pilot of the cell
+  (`ownsd.py`, R = 300 or 400 at n = 2000, nuisances held at their declared limits, no
+  cross-fitting). The tables print it as "own/eff".
+
+The prediction is limit ÷ own/eff. The pilot's own finite-n mean error, also in own SD, is
+printed beside it as "pilot". The design test recomputes all three with the engine itself,
+cross-fitting included, before the declaration commit, and reclassifies any cell whose recomputed
+numbers cross a boundary of 5.1. Calibration, rate, efficiency, type-I and power numbers use the
+efficient SD at the truth, as before.
 
 ### 5.1 Sizing
 
@@ -632,18 +707,58 @@ The guide's rule is the smallest multiple of 400 with a family-wise pass of at l
 calibration families (27 static rows, 22 IPSI rows) need R = 4,000. At R = 4,000 the coverage rule
 (a 99% interval inside (0.92, 0.98)) passes with probability about 1.
 
-Robustness, type-I, ladder and control cells run at R = 1,000. The bias rule (a 99% bias interval
-inside ±0.25 SD) then passes with probability 1.0000 at a true bias of 0, 0.9999 at 0.05 SD,
-0.9966 at 0.083 SD, 0.985 at 0.10 SD, 0.72 at 0.15 SD and 0.017 at 0.236 SD. The plan therefore
-declares:
+Robustness cells, the control cells of 5.3 and 5.4, and the g_slow ladder run at R = 2,000. The
+two bias rules, both in own SD with margin 0.25 and z = 2.5758 (`sizing3.py`):
 
-- a consistent cell where the predicted bias is at most 0.10 SD on every effect;
-- a must-fail cell where the predicted bias is at least 0.27 SD on some effect (P(fail) ≥ 0.999);
-- a reading cell, with its prediction recorded and no gate, for a configuration that theory
-  says fails but whose predicted bias lies between the two.
+- equivalent (a consistent cell passes): the 99% bias interval lies inside ±0.25. Pass
+  probability Φ(√R(0.25 − b) − z) − Φ(−√R(0.25 + b) + z) at true bias b.
+- discriminated (a must-fail cell fails as it should): the 99% interval lies wholly outside
+  ±0.25 (`BiasVerdict.discriminated`, `inference.py:159`). Probability
+  Φ(√R(|b| − 0.25) − z) (`bias_discriminated_probability`, `repeated_sizing.py:198`).
 
-The type-I rule (the 99% upper bound of the rejection rate below 0.10) passes with probability
-about 1 at R = 1,000 and true size 0.05.
+| R | P(equivalent) at b = 0.05 / 0.10 / 0.15 | largest b with P(equivalent) ≥ 0.999 | smallest &#124;b&#124; with P(discriminated) ≥ 0.90 / ≥ 0.999 |
+| --- | --- | --- | --- |
+| 1,000 | 0.99991 / 0.985 / 0.72 | 0.071 | 0.372 / 0.429 |
+| 2,000 | 1.00000 / 0.99998 / 0.971 | 0.123 | 0.336 / 0.377 |
+
+R = 2,000 rather than 1,000, for two measured reasons. First, the pilot estimator has a finite-n
+bias of 0.1 to 0.2 own SD at the truth itself. On fresh draws the static truth cell reads
+(+0.09, −0.07, +0.06) at R = 800 and the IPSI truth cell up to 0.11 (de[2]) at R = 600, MC SE
+0.04. On the draws that every other pilot cell shares, the truth cell reads iie −0.11 (static)
+and ie[2] −0.18 (IPSI, law S), and every consistent cell inherits that offset (static iie −0.02
+to −0.13, IPSI up to 0.16). The
+engine's cross-fitted estimator may differ, and the design test measures it; but at R = 1,000 a
+row at 0.10 passes with probability 0.985, and a family of 100 or more such rows would likely
+fail for a reason that is not misspecification. At R = 2,000 a row at 0.10 passes with 0.99998.
+Second, some must-fail predictions lie between 0.377 and 0.43 (static h2+b3, 0.41 and pilot 0.39),
+detectable at R = 2,000 and not at R = 1,000.
+
+Each robustness cell is declared by these rules, at R = 2,000:
+
+- consistent: theory says the configuration is robust (2.4, 2.5) and the limit is 0 to 0.01. The
+  design test confirms it with its engine pilot: every effect's pilot mean must have
+  P(equivalent) ≥ 0.999 (|pilot| ≤ 0.123). A consistent cell that misses this is diagnosed
+  before declaration, against the remainder, and is not relabelled a reading. In this plan's
+  pilots every static consistent cell is within 0.13 and every IPSI one within 0.16, which is the
+  truth cell's own finite-n offset above, not misspecification. The design test therefore also
+  reads each cell's pilot minus the truth cell's pilot on the same draws;
+- must fail: P(discriminated) ≥ 0.999 on some effect at both the prediction and the pilot mean
+  (both |b| ≥ 0.377);
+- reading, with no gate: every other cell, including every configuration that theory says fails
+  but whose prediction or pilot lies below 0.377. Its prediction is recorded and its value read
+  against it (5.6). The reading band is (0.12, 0.377).
+
+Each pair that theory says fails has either a must-fail cell or, when no cell of the pair reaches
+0.377 after targeting, an exact-law pin (4.1) plus a reading cell, and the contract states the
+pair as "not robust in theory; the study cannot see the failure at n = 2000" (open question 13).
+No perturbation is enlarged until a cell fails; a larger perturbation is declared only when it
+stays inside the truncation bound and is checked once (5.4 records one such check, which did not
+reach detection).
+
+Type-I and power cells run at R = 1,000. The type-I rule (the 99% upper bound of the rejection
+rate below 0.10) passes with probability about 1 at true size 0.05. The power rule (the 99%
+lower bound of the rejection rate above 0.80) passes with probability 1.000000 at the smallest
+declared power, 0.912 (`sizing3.py`).
 
 ### 5.2 Laws
 
@@ -703,15 +818,20 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
 - `interval_calibration`, R = 4,000, n = 2000: S, Sv and S0 each give 6 rows (3 blocks, 3
   effects), S gives 3 ratio rows (ide_rr, iie_rr, ite_rr), and S-cont gives 6 rows: 27 rows,
   family pass 0.972. Plus a `shrunken_se_control` and a `noise_control`, which must fail.
-- `mediation_robustness`, R = 1,000, n = 2000. Each wrong version of a nuisance is either the
+- `mediation_robustness`, R = 2,000, n = 2000. Each wrong version of a nuisance is either the
   large-n limit of a declared wrong learner or an oracle with a fixed logit perturbation (a
-  perturbed oracle). The perturbed oracles exist because, with the dropped-covariate learners
-  alone, the targeting step removes most of the product terms and five of the seven failing
-  pairs predict below 0.27 SD. The versions:
+  perturbed oracle, open question 12). The perturbed oracles exist because, with the
+  dropped-covariate learners alone, the targeting step removes most of the product terms, and
+  most failing pairs predict below detection. Every perturbed g stays inside the truncation bound at
+  n = 2000: g1 ∈ [0.087, 0.972] against the bound 0.0147, with E_W[g/g1 + (1 − g)/(1 − g1)] =
+  2.25 against 2 at the truth, so the own SD of a g1 cell stays near the efficient SD (own/eff
+  0.82 to 1.18 in the pilots below). A perturbed oracle enters through the learner interface:
+  a declared learner that returns the perturbed truth at the rows it predicts, on every fold, so
+  the fold path and the cross-fitted targeting run as for any learner. The versions:
 
   | version | definition |
   | --- | --- |
-  | g1 | logit g − 2 · (2 W1 W2) |
+  | g1 | logit g − 2 W1 W2 |
   | g2 | logistic GLM without W1 |
   | q1 | logit q(1 &#124; a, W) − 1.5 (2a − 1) |
   | q2 | logit q(1 &#124; a, W) + 2 (2a − 1) |
@@ -726,48 +846,64 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
   | p1 | intercept-only pseudo-regressions |
   | p2 | main-effects pseudo-regressions (linear u, logistic ṽ on A, W1, W2, W3) |
 
-  Law S cells, with predicted bias in SD units for (ide, iie, ite):
+  Law S cells, for (ide, iie, ite): the limit in efficient SD, the prediction and the pilot mean
+  in own SD (5 intro), and the kind under the rules of 5.1. P is P(discriminated) at R = 2,000 on
+  the effect named, at the prediction and at the pilot.
 
-  | cell | prediction | kind |
-  | --- | --- | --- |
-  | g1, g2, q1, q2, q3, h1, h2, r1, b1, b2, b3, p1, p2 | 0.00 on every effect | consistent |
-  | g1+h1, g1+r1, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | 0.00 | consistent |
-  | g1+q1 | (−1.65, +0.17, −2.01) | must fail |
-  | g1+b1 | (−0.44, −0.19, −0.71) | must fail |
-  | g2+b3 | (+0.26, −0.72, −0.24) | must fail |
-  | g1+p1 | (+0.14, −4.44, −3.38) | must fail |
-  | q1+b1 | (−1.81, +0.17, −2.21) | must fail |
-  | q2+p2 | (−0.95, +0.12, −1.14) | must fail |
-  | h1+b2 | (+3.64, −5.91, −0.00) | must fail |
-  | h2+b3 | (−0.25, +0.40, −0.00) | must fail |
-  | r1+b1 | (−0.21, −0.32, −0.53) | must fail |
-  | q3 with the Lemma-1 u (M19 arm) | (+0.53, −0.01, +0.68) | must fail |
+  | cell | limit | prediction | pilot | kind |
+  | --- | --- | --- | --- | --- |
+  | g1+q1 | (−0.47, +0.04, −0.58) | (−0.46, +0.05, −0.52) | (−0.37, −0.02, −0.45) | must fail (ite; P 1.000, 1.000) |
+  | g2+b3 | (+0.26, −0.72, −0.24) | (+0.25, −0.72, −0.24) | (+0.23, −0.72, −0.28) | must fail (iie; 1.000, 1.000) |
+  | g1+p1 | (+0.03, −1.51, −1.17) | (+0.03, −1.48, −1.05) | (+0.07, −1.48, −1.00) | must fail (iie; 1.000, 1.000) |
+  | q1+b1 | (−1.81, +0.17, −2.21) | (−1.76, +0.18, −1.87) | (−1.87, +0.12, −2.03) | must fail (ite; 1.000, 1.000) |
+  | h1+b2 | (+3.64, −5.91, −0.00) | (+4.50, n/a, −0.00) | (+4.47, n/a, −0.03) | must fail (ide; 1.000, 1.000) |
+  | h2+b3 | (−0.25, +0.40, −0.00) | (−0.25, +0.41, −0.00) | (−0.27, +0.39, −0.04) | must fail (iie; 1.000, 0.9998) |
+  | r1+b1 | (−0.21, −0.32, −0.53) | (−0.22, −0.33, −0.58) | (−0.16, −0.42, −0.57) | must fail (ite; 1.000, 1.000) |
+  | q3 with the Lemma-1 u (M19 arm) | (+0.53, −0.01, +0.68) | (+0.46, −0.01, +0.64) | (+0.58, −0.21, +0.63) | must fail (ite; 1.000, 1.000) |
+  | g1+b1 | (−0.20, −0.11, −0.35) | (−0.20, −0.13, −0.35) | (−0.15, −0.16, −0.32) | reading (ite; 0.978, 0.63) |
+  | q3+p1 | (+0.12, +0.09, +0.23) | (+0.09, +0.07, +0.19) | (+0.18, −0.06, +0.20) | reading (q+p) |
+  | g1, g2, q1, q2, q3, h1, h2, r1, b1, b2, b3, p1, p2, g1+h1, g1+r1, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | 0.00 | 0.00 | within 0.13 (largest: h2, iie −0.13) | consistent |
 
-  The q3 cell runs twice on the same seeds: with the plan's u it is consistent (0.00), and with
-  the Lemma-1 u it must fail. That pair is the Python evidence for the documented difference
-  from medoutcon. For q fitted without A, an untargeted calculation gives a Lemma-1-u bias of
-  −1.51 SD, but the TMLE limit is −0.04 SD, because the q tilt absorbs most of it; that is why q3
-  is the control.
+  What carries each failing pair of 2.4: g+q, g+p, q+b, h+b and r+b each have a must-fail cell;
+  g+b has g2+b3 (g1+b1, at a predicted 0.35, reads). q+p has none. With every pseudo-regression
+  wrong, the u and v tilts absorb most of the q error: solved, q2+p2 is −0.01 and q1+p1 +0.06,
+  and the largest declared q+p cell, q3+p1, predicts 0.19. So q+p is carried by the exact-law
+  pin of 4.1 and the q3+p1 reading cell, and the contract states it as "not robust in theory; the
+  study cannot see the failure at n = 2000".
 
-  Law S0 cells (no q, r):
+  In h1+b2, h and b both ignore M, and at fixed nuisance limits the iie estimate barely varies
+  across draws (pilot own/eff 0.04 on S, 0.002 on S0), so its own-SD value says nothing. The
+  cell is declared on ide (nde on S0), whose own SD is near the efficient SD (own/eff 0.81 and
+  0.92).
 
-  | cell | prediction (nde, nie, nte) | kind |
-  | --- | --- | --- |
-  | g1, g2, h1, h2, b2, b3, b4, p1, p2, g1+h1, h1+p1, b2+p2, b4+p1 | 0.00 | consistent |
-  | g1+b4 | (−0.26, −0.89, −0.79) | must fail |
-  | g2+b3 | (+0.47, −1.64, −0.43) | must fail |
-  | g1+p1 | (+0.43, −6.49, −3.23) | must fail |
-  | h1+b2 | (+4.40, −8.33, −0.00) | must fail |
+  The q3 cell runs twice on the same draws: with the plan's u it is consistent, and with the
+  Lemma-1 u it must fail. That pair is the Python evidence for the documented difference from
+  medoutcon. For q fitted without A, an untargeted calculation gives a Lemma-1-u bias of −1.51 SD,
+  but the TMLE limit is −0.04 SD, because the q tilt absorbs most of it; that is why q3 is the
+  control.
 
-  The consistent cells form one family: 22 S cells and 13 S0 cells, 105 effect rows. At a true
-  finite-n bias of at most 0.05 SD on every row, the family passes with probability 0.99; the
-  design test reads the pilot finite-n bias of each consistent cell, which includes estimation
-  error that the limit does not show.
+  Law S0 cells (no q, r), for (nde, nie, nte):
+
+  | cell | limit | prediction | pilot | kind |
+  | --- | --- | --- | --- | --- |
+  | g1+b4 | (−0.14, −0.65, −0.52) | (−0.13, −0.66, −0.53) | (+0.01, −0.77, −0.43) | must fail (nie; 1.000, 1.000) |
+  | g2+b3 | (+0.47, −1.64, −0.43) | (+0.46, −1.74, −0.44) | (+0.50, −1.79, −0.43) | must fail (nie; 1.000, 1.000) |
+  | g1+p1 | (+0.16, −2.25, −1.11) | (+0.15, −1.91, −1.02) | (+0.23, −1.95, −0.96) | must fail (nie; 1.000, 1.000) |
+  | h1+b2 | (+4.40, −8.33, −0.00) | (+4.78, n/a, −0.00) | (+4.80, n/a, +0.02) | must fail (nde; 1.000, 1.000) |
+  | h2+b3 | (−0.22, +0.41, +0.00) | (−0.21, +0.41, +0.00) | (−0.17, +0.36, +0.02) | reading (nie; 1.000, 0.989) |
+  | g1, g2, h1, h2, b2, b3, b4, p1, p2, g1+h1, h1+p1, b2+p2, b4+p1 | 0.00 | 0.00 | within 0.12 (largest: g1, nie −0.11) | consistent |
+
+  On S0, g+b, g+p and h+b each have a must-fail cell; h2+b3 reads, because its pilot is 0.36.
+
+  The consistent cells form one family: 22 S cells and 13 S0 cells, 105 effect rows. At
+  R = 2,000 the family passes with probability 1.000 at a true finite-n bias of 0.05 own SD on
+  every row and 0.998 at 0.10. The design test reads the engine's pilot finite-n bias of each consistent
+  cell, which includes estimation error that the limit does not show.
 - `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, correct learners.
 - `root_n_and_efficiency`: the SE against the efficient SD of 5.2 at the truth.
 - `type_i_error`, R = 1,000: iie on null-iie and ide on null-ide.
-- `power`, n = 2000: ide and iie on law S, exact-law power 0.999 and 1.000 against a floor of
-  0.80; nde and nie on S0, 0.999 and 1.000.
+- `power`, R = 1,000, n = 2000: ide and iie on law S, exact-law power 0.999 and 1.000 against a
+  floor of 0.80; nde and nie on S0, 0.999 and 1.000.
 - `targeting_necessity`: b3 wrong, untargeted plug-in against TMLE. Predicted plug-in bias
   (+2.61, −4.38, −0.11) SD on S and (+3.05, −5.78, −0.00) on S0; the TMLE's is 0.00.
 
@@ -779,12 +915,13 @@ every other check or control cell has its own stream.
 
 Comparator: medoutcon at the pinned commit, on S and S0, in a later local phase (5.5).
 
-Cost: the review measured 1.27 s for one replicate's nuisance fits (10 folds, n = 2000) before
-targeting. The study runs about 16,000 calibration fits, 52,000 robustness fits (many with
-oracle nuisances, which cost little), 3,000 rate fits weighted toward n = 8000, and 4,000 type-I
-and control fits: about 31 CPU-hours at 1.5 s a fit. Budget: 60 CPU-hours. The declaration
-replaces this with a cloud smoke rate, as `guide/studies.md` ("Measure throughput") requires.
-Runs on cloud.
+Cost: one replicate's nuisance fits take 1.27 s (10 folds, n = 2000) before targeting, about
+1.5 s a fit with targeting. The study runs 100,000 robustness fits (50 cells × 2,000, the q3
+Lemma-1 arm included), 16,000 calibration fits, 3,000 rate fits (about 5,250 n = 2000
+equivalents, at cost linear in n), 2,000 type-I and 2,000 power fits, and 4,000 plug-in arms:
+about 129,000 n = 2000 equivalents, or 54 CPU-hours. Oracle cells cost less, which this count
+ignores. Budget: 80 CPU-hours. The declaration replaces this with a cloud smoke rate, as
+`guide/studies.md` ("Measure throughput") requires. Runs on cloud.
 
 ### 5.4 Study `mediation-incremental` (PR 2)
 
@@ -793,77 +930,113 @@ and q2.
 
 - `interval_calibration`, R = 4,000, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ)
   and 6 effects: 22 rows, family pass 0.977. Plus the shrunken-SE and noise controls.
-- `mediation_robustness`, R = 1,000, the versions of 5.3. Law S, predicted bias in SD units for
-  (de, ie, te) at δ = 0.5, then δ = 2:
+- `mediation_robustness`, R = 2,000, the versions of 5.3, under the rules of 5.1. For each cell
+  the table gives the effect with the largest prediction: its limit in efficient SD, its
+  prediction and pilot mean in own SD, and P(discriminated) at R = 2,000 at each.
 
-  | cell | prediction | kind |
-  | --- | --- | --- |
-  | q1, h1, h2, r1, b1, b2, b3, p1, p2 | 0.00 | consistent |
-  | q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | 0.00 | consistent |
-  | g1+p1 | (−0.12, −1.81, −3.03; +0.36, +1.23, +2.80) | must fail |
-  | q1+b1 | (+0.82, +0.06, +1.54; −0.94, +0.13, −1.68) | must fail |
-  | h1+b2 | (−1.78, +2.01, 0.00; +2.78, −3.32, 0.00) | must fail |
-  | r1+b1 | (+0.26, −0.04, +0.39; −0.10, −0.21, −0.56) | must fail |
-  | g1+b1 | (−0.114, −0.042, −0.266; +0.049, +0.106, +0.277) | must fail |
-  | g2+b3 | (−0.190, +0.046, −0.265; +0.003, +0.203, +0.349) | must fail |
-  | g1, g1+h1, g1+r1 | largest −0.12 (te[0.5]) | reading |
-  | g2 | largest −0.04 | reading |
-  | g1+q1 | largest −0.16 (te[0.5]) | reading |
-  | q1+p1 | largest 0.01 | reading |
+  Law S:
+
+  | cell | effect | limit | prediction | pilot | P | kind |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | q1+b1 | te[2] | −1.69 | −1.50 | −1.89 | 1.000, 1.000 | must fail |
+  | r1+b1 | te[2] | −0.56 | −0.66 | −0.67 | 1.000, 1.000 | must fail |
+  | g1+p1 | te[2] | +1.64 | +1.72 | +1.65 | 1.000, 1.000 | must fail |
+  | h1+b2 | de[2] | +2.78 | +5.76 | +5.67 | 1.000, 1.000 | must fail |
+  | g2+b3 | te[2] | +0.34 | +0.36 | +0.33 | 0.988, 0.78 | reading (g+b) |
+  | g1+b1 | te[2] | +0.27 | +0.27 | +0.21 | 0.05, 0.000 | reading (g+b) |
+  | g1+q1 | te[2] | +0.07 | +0.07 | +0.18 | 0.000, 0.000 | reading (g+q) |
+  | g1 | te[0.5] | −0.08 | −0.09 | −0.21 | 0.000, 0.000 | reading (g) |
+  | g1+h1, g1+r1 | te[0.5] | −0.08 | | | | reading (g+h, g+r); limits equal g1's |
+  | g2 | te[0.5] | −0.04 | | | | reading (g) |
+  | q1+p1 | ie[2] | +0.00 | +0.00 | −0.17 | 0.000, 0.000 | reading (q+p) |
+  | q1, q2, h1, h2, r1, b1, b2, b3, p1, p2, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | all | 0.00 | 0.00 | within 0.16 | | consistent |
 
   Law S0:
 
-  | cell | prediction | kind |
-  | --- | --- | --- |
-  | h1, h2, b2, b3, b4, p1, p2, h1+p1, b2+p2, b4+p1 | 0.00 | consistent |
-  | g1+p1 | (−0.44, −1.97, −2.79; +0.12, +2.26, +2.74) | must fail |
-  | h1+b2 | (−1.47, +1.94, 0.00; +4.27, −5.38, 0.00) | must fail |
-  | g1+b4 | (−0.086, −0.165, −0.305; +0.105, +0.135, +0.303) | must fail |
-  | g2+b3 | (−0.228, +0.057, −0.267; +0.002, +0.260, +0.299) | must fail |
-  | g1, g1+h1 | largest −0.10 | reading |
-
-  g alone is not a must-fail cell: theory says it fails (2.5) and the exact-law test pins it,
-  but after the g tilt its predicted bias is at most 0.12 SD. The g_slow ladder and the no-g-tilt
-  cell below measure what the study can see of g.
-- `g_targeting_necessity`: g1 with and without the g tilt (M12), same draws. Predicted, law S,
-  for (de, ie, te): with the tilt (−0.04, −0.03, −0.12; +0.03, +0.02, +0.09), a pass; without
-  it (+0.76, +0.43, +2.01; −0.55, −0.48, −1.91), a must fail. Law S0: without the tilt
-  (+0.97, +0.49, +1.95; −0.58, −0.81, −1.75). The control reads bias, not the SE ratio: with a
-  correct GLM for g the predicted SE ratio of the untilted fit is 1.0000 to 1.0006, so an SE-ratio
-  control could not fail.
-- `g_slow` ladder, law S, R = 1,000: ĝ = expit(logit g + t_n (−2 W1 W2)), t_n = C n^{−r}, with
-  C = 2 · 500^{1/5} = 6.93, so t = 2 at n = 500 for r = 1/5. C4 holds for r = 1/3 and fails for
-  r = 1/5. Predicted largest bias, in SD units at that n:
-
-  | r | n | t | ‖ĝ − g‖ | largest bias | P(bias rule passes) | kind |
+  | cell | effect | limit | prediction | pilot | P | kind |
   | --- | --- | --- | --- | --- | --- | --- |
-  | 1/3 | 500 | 0.873 | 0.122 | 0.045 | 1.000 | gate: calibrates |
-  | 1/3 | 2000 | 0.550 | 0.079 | 0.062 | 1.000 | gate: calibrates |
-  | 1/3 | 8000 | 0.347 | 0.050 | 0.083 | 0.997 | gate: calibrates |
-  | 1/5 | 500 | 2.000 | 0.239 | 0.062 | 1.000 | reading |
-  | 1/5 | 2000 | 1.516 | 0.196 | 0.124 | 0.92 | reading |
-  | 1/5 | 8000 | 1.149 | 0.156 | 0.236 | 0.017 | reading |
+  | g1+p1 | te[2] | +1.52 | +1.57 | +1.48 | 1.000, 1.000 | must fail |
+  | h1+b2 | de[2] | +4.27 | +6.30 | +6.28 | 1.000, 1.000 | must fail |
+  | g1+b4 | te[2] | +0.36 | +0.36 | +0.37 | 0.994, 0.996 | reading (g+b) |
+  | g2+b3 | te[2] | +0.30 | +0.30 | +0.32 | 0.39, 0.70 | reading (g+b) |
+  | g1, g1+h1 | te[0.5], te[2] | −0.08, +0.08 | −0.08, +0.08 | −0.19, +0.24 | 0.000, 0.000 | reading (g, g+h) |
+  | h1, h2, b2, b3, b4, p1, p2, h1+p1, b2+p2, b4+p1 | all | 0.00 | 0.00 | b4 within 0.03 | | consistent |
 
-  The r = 1/3 rows gate on the bias rule and the coverage floor of 0.90; their family passes with
-  probability about 0.99. The r = 1/5 rows show the bias growing in SD units as n rises, as C4's
-  failure predicts, but at n ≤ 8000 the predicted bias stays below the 0.25 SD margin, so they
-  read and do not gate. The SE-ratio rule is not used at R = 1,000.
+  The h1+b2 cells are declared on de, because ie's own SD collapses at fixed nuisance limits
+  (own/eff 0.06 to 0.10 on S, 0.04 on S0), as in 5.3.
+
+  What carries each failing pair of 2.5. g+p, q+b, h+b and r+b each have a must-fail cell. g
+  alone, g+h, g+r, g+q and g+b have none: the g tilt removes the g error along the directions D
+  reads, and after it no g cell short of g+p predicts more than 0.36 own SD (S g2+b3, S0 g1+b4).
+  q+p has none either: q1+p1's limit is 0.00 to two decimals, against 4.9e-3 on the finite law.
+  Each of these six pairs is carried by its exact-law pin (4.1), a reading cell here, and the
+  contract line "not robust in theory; the study cannot see the failure at n = 2000"
+  (open question 13). One larger declared perturbation was checked once for g+b, with g at
+  logit g − 1.35 · 2 W1 W2 (the largest t inside the bound at n = 2000, 5.4 ladder) and
+  b1x = logit b + 4 (Z − 0.5) W1. Its te[2] limit is +0.42 SD (prediction +0.40, P 0.99998),
+  but its pilot is +0.31 (P 0.51), and some of its pilot loops did not converge in 500 passes.
+  It fails the must-fail rule, so it is not declared, and g+b stays a reading.
+
+  The g pilots read a larger finite-n bias than their limits (S g1: te[2] +0.25 against +0.08,
+  where the truth cell on the same draws reads −0.06; S0 g1: +0.24 against +0.08, truth cell
+  −0.02; MC SE 0.06). A second-order
+  finite-n term of the tilted g is the likely source. These are reading cells, so nothing gates
+  on it, but the design test reports the gap and the ladder below takes it into account.
+
+  The consistent cells form one family: 27 cells, 162 effect rows. At R = 2,000 the family passes
+  with probability 1.000 at a true finite-n bias of 0.05 own SD on every row and 0.997 at 0.10
+  (`sizing3.py`).
+- `g_targeting_necessity`: g1 with and without the g tilt (M12). Both arms run on the same draws,
+  from the `x5i-gtilt` stream: the untilted arm reads a second estimator on the with-tilt arm's
+  data, which the comparison needs. With the tilt, the arm is the g1 configuration, a reading
+  (theory says g alone fails, 2.5): limit (−0.03, −0.02, −0.08; +0.03, +0.02, +0.08) for (de, ie,
+  te) at δ = 0.5, then δ = 2. Without the tilt, it must fail on te[0.5]: limit +0.71, own/eff
+  0.85, prediction +0.84, pilot +0.83, P(discriminated) 1.000 at both; the full limit is (+0.36,
+  +0.05, +0.71; −0.06, −0.20, −0.45). Law S0 without the tilt: te[0.5] limit +0.74, prediction
+  +0.87, pilot +0.86, must fail. The control reads bias, not the SE ratio: with a correct GLM for
+  g the predicted SE ratio of the untilted fit is 1.0000 to 1.0006, so an SE-ratio control could
+  not fail.
+- `g_slow` ladder, law S, R = 2,000: a slow-g robustness check. It makes no claim about C4
+  (2.5). ĝ = expit(logit g − t_n · 2 W1 W2), t_n = 0.85 (n / 500)^{−r}. The constant 0.85 is the
+  largest t whose g stays inside the bound 5/(√n log n) at the smallest rung (0.036 at n = 500;
+  g ∈ [0.116, 0.961]), and every later rung has a smaller t and a looser t limit (A.3). The
+  n = 500 rung is shared, since both rates give t = 0.85 there. Predicted largest bias, in
+  efficient SD at that n (12 × 16 grid):
+
+  | r | n | t | largest bias | kind |
+  | --- | --- | --- | --- | --- |
+  | both | 500 | 0.850 | −0.040 (te[0.5]) | gate (r = 1/3) |
+  | 1/3 | 2000 | 0.535 | +0.060 (te[2]) | gate |
+  | 1/3 | 8000 | 0.337 | +0.081 (te[2]) | gate |
+  | 1/5 | 2000 | 0.644 | +0.068 (te[2]) | reading |
+  | 1/5 | 8000 | 0.488 | +0.113 (te[2]) | reading |
+
+  The r = 1/3 rows gate on the coverage floor of 0.90 and on the bias rule of a consistent cell.
+  Because the g1 pilots read a finite-n bias above their limits, the bias gate of each r = 1/3
+  rung holds only if the design test's engine pilot of that rung meets the consistent rule of
+  5.1; a rung that misses it is diagnosed before declaration, as a consistent cell would be. The
+  r = 1/5 rows read: their bias rises with n, but at n ≤ 8000 it stays far below detection, and
+  the r = 1/3 rows are of similar size, so the ladder cannot tell the rates apart (2.5). The
+  SE-ratio rule is not used at R = 2,000.
 - `type_i_error`, R = 1,000: ie on null-iie and de on null-ide, both δ.
-- `power`, n = 2000: de[0.5] (0.996) and ie[2] (0.912) on S, and de[0.5] (1.000) and ie[2]
-  (1.000) on S0, against a floor of 0.80. The other effects' power is recorded and not declared:
-  ie[0.5] on S is 0.519.
-- `targeting_necessity`: b3 wrong, untargeted plug-in; predicted (−0.64, +0.81, +0.13; +2.28,
-  −2.77, −0.10) SD on S and up to −4.11 SD on S0.
+- `power`, R = 1,000, n = 2000: de[0.5] (0.996) and ie[2] (0.912) on S, and de[0.5] (1.000) and
+  ie[2] (1.000) on S0, against a floor of 0.80. The other effects' power is recorded and not
+  declared: ie[0.5] on S is 0.519.
+- `targeting_necessity`: b3 wrong, untargeted plug-in, on the b3 cell's draws; predicted (−0.64,
+  +0.81, +0.13; +2.28, −2.77, −0.10) SD on S and up to −4.11 SD on S0.
 
 Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5i-controls`,
 `x5i-typei`, `x5i-power`.
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
-Cost: about 8,000 calibration fits, 42,000 robustness and control fits, 6,000 g_slow fits
-weighted toward n = 8000, and 4,000 type-I fits, at about 2.5 s a fit (the extra
-pseudo-regressions and the loop): about 42 CPU-hours. Budget: 80 CPU-hours, replaced by a cloud
-smoke rate at declaration. Runs on cloud.
+Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 8,000 calibration fits;
+90,000 robustness fits (S: 4 must-fail, 8 reading and 17 consistent cells; S0: 2, 4 and 10;
+45 cells × 2,000); 8,000 g_targeting fits (2 arms × 2 laws); 4,000 plug-in arms; 10,000 g_slow
+fits at n = 500 to 8000 (about 20,500 n = 2000 equivalents); 2,000 type-I fits (null-iie and
+null-ide, both δ in each fit) and 2,000 power fits. That is about 134,500 n = 2000 equivalents,
+or 93 CPU-hours. Budget: 120 CPU-hours, replaced by a cloud smoke rate at
+declaration. Runs on cloud.
 
 ### 5.5 Comparator phases
 
@@ -885,6 +1058,9 @@ Per `guide/studies.md`:
   finite-n bias exceeds its prediction. The claim is withdrawn from the contract, not the cell.
 - A must-fail control that passes means the design cannot detect the failure. It is redesigned
   from a recomputed prediction; the study does not ship without it.
+- A pair that theory says fails and that no cell can detect is never made a must-fail cell by
+  enlarging its perturbation. It keeps its exact-law pin and its reading cell, and the contract
+  says the study cannot see it (open question 13).
 - A reading cell has no colour. Its value is recorded against its prediction.
 - The null-iie type-I cell for IPSI is read at pilot size first (its IC SD is 0.00066); a
   rejection rate above the floor there is diagnosed before declaration, not narrated.
@@ -921,10 +1097,10 @@ Assessment rows, each with one status and its refusal text:
 | score_equations | supported | (each tilt column's score against the package threshold; an unsolved loop refused the fit) |
 | nuisance_models | supported | (out-of-fold fits of g, h, q, r and b) |
 | corrections | NOT_APPLICABLE, INVALID_DECLARATION | "a mediation fit solves one logistic fluctuation per nuisance and building block, and no doubly-robust correction system." |
-| truncation_curve | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no truncation curve is derived for a mediation fit: the result keeps no estimator to refit at other bounds." |
+| truncation_curve | UNAVAILABLE, IMPLEMENTATION_GAP X5 | "the truncation curve is not built for a mediation fit yet: a static fit truncates g, h and r at one bound, and refitting it at other bounds needs the fit's configuration kept (X5)." |
 | refute | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no refutation test is derived for mediation effects: the placebo, common-cause and subset references of refute are written for a contrast of a point treatment, and the result keeps no estimator to refit." |
 | omitted_confounding, robustness_value, elements, benchmark, contour, evalue, marginal_bounds | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no sensitivity bound is derived for a mediation effect, whose identification has three no-confounding conditions (and a cross-world one for natural effects)." |
-| simulated_confounding | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | through `family_simulated_refusal`: "no simulated-confounding replay is derived for a mediation fit." |
+| simulated_confounding | UNAVAILABLE, IMPLEMENTATION_GAP X66 part (m) | through `family_simulated_refusal`: "no simulated-confounding replay is derived for a mediation fit: it needs a declared latent law for each of the three no-confounding conditions and a replay of the fit (X66 part (m))." |
 | missingness, tipping_gamma | NOT_APPLICABLE, INVALID_DECLARATION | "this fit has no missing outcome, so no observation mechanism exists to tilt; the estimator does not accept one (X5)." |
 
 validate runs support, score_equations and nuisance_models.
@@ -950,6 +1126,9 @@ New pages:
   supplement with the enumeration evidence, both robustness tables, the rate conditions, and the
   documented differences from medoutcon and medshift.
 - Two method-evidence pages, one per study, under `docs/technical-reference/method-evidence/`.
+  Each names its perturbed-oracle cells, says they test declared nuisance limits and claim nothing
+  about detecting realistic learner misspecification, and lists the pairs that are "not robust in
+  theory; the study cannot see the failure at n = 2000" with their exact-law pins.
 - A section of `docs/technical-reference/evidence.md`, "Mediation estimands outside the target
   registry", gated by `tests/unit/test_mediation_registry.py`. `TARGETS` is the Qbar/submodel
   registry, and mediation does not fit it.
@@ -971,9 +1150,13 @@ Edits:
 - `docs/development/method-benchmarking.md:381`: the medoutcon row, plus a medshift row.
 - `docs/references.md:2850-2854` and `2951-2955` (the published [2] citation), plus Tchetgen
   Tchetgen and Shpitser (2012).
-- `docs/roadmap.md`: lines 76, 156 and 757-769 (the X5 rewrite), a new F43 entry, and a new X82
-  part L, "refutation and sensitivity checks for mediation effects", which every X82 refusal of
-  section 6 names.
+- `docs/roadmap.md`: lines 76, 156 and 757-769 (the X5 rewrite, which keeps the mediation
+  truncation curve of section 6 as an X5 part), a new F43 entry, a new X82 part L, "refutation
+  and sensitivity checks for mediation effects", which the refute and sensitivity-bound refusals
+  of section 6 name, and a new X66 part (m), "a mediation fit", which the simulated-confounding
+  refusal names. Dose response routes its simulated confounder to X66 part (l) the same way
+  (`docs/development/example-notebooks.md:331`); (l) is X66's last part letter (`docs/roadmap.md`
+  X66 table).
 - `tests/docs_map.py`: the new modules.
 
 A tutorial is a separate, later thread (open question 10).
@@ -990,8 +1173,10 @@ PR 1, static and natural effects:
 3. Engine: nuisances with the fold rule, static targeting with the rank-revealed solve, summary,
    result (3.4).
 4. Methods, assessment, plots and sweep entries (3.2, 3.5, 3.6, 6).
-5. The design test of `mediation-static`: recompute every prediction of 5.2 and 5.3, run the
-   pilots (c, finite-n bias of consistent cells), and fix the declared margins. Then register
+5. The design test of `mediation-static`: recompute every prediction of 5.2 and 5.3 with the
+   shipped solver and bounds, asserting every tilt score below 1e-10; run the engine pilots (c,
+   each cell's own SD and finite-n bias, and the truth cell on the same draws); classify every
+   cell by the rules of 5.1; and fix the declared margins. Then register
    and run on cloud. The PR opens only after its Python studies pass.
 6. Docs (7) for static and natural effects.
 
@@ -999,11 +1184,12 @@ PR 2, IPSI:
 
 1. The IPSI exact-law tests, the IPSI robustness table, and M12-M15 and M18.
 2. The IPSI loop, keys and summary.
-3. The design test of `mediation-incremental` (5.4), then register and run on cloud. The PR
+3. The design test of `mediation-incremental` (5.4), with the same steps as PR 1 step 5 and the
+   engine pilot of each g_slow rung, then register and run on cloud. The PR
    opens only after its studies pass.
 4. Docs for IPSI.
-5. Roadmap: rewrite X5 to hold the remaining compositions (the X91 precedent), add F43 and X82
-   part L.
+5. Roadmap: rewrite X5 to hold the remaining compositions and the mediation truncation curve
+   (the X91 precedent), add F43, X82 part L and X66 part (m).
 
 Later PRs: the medoutcon and medshift comparator registrations, run locally and non-blocking.
 
@@ -1030,16 +1216,39 @@ Later PRs: the medoutcon and medshift comparator registrations, run locally and 
 9. Reserve F43 for non-binary Z. Recommendation: yes; it is the next free F id in TRACKER.
 10. Ship a tutorial with X5? Recommendation: no; a separate, later thread.
 11. Wait for R1? Recommendation: no; R1 refuses mediation.
-12. The study must-fail cells use perturbed oracles for most pairs. Recommendation: accept. The
-    dropped-covariate learners leave several failing pairs below detection after targeting
-    (5.3), and a perturbed oracle is a fixed, declared wrong nuisance whose limit the design test
-    computes exactly.
+12. The study robustness cells use perturbed oracles for most failing pairs. Recommendation:
+    accept, under four conditions, each of which the plan meets:
+    1. The oracle enters through the learner interface and the fold path, so the cell exercises
+       the cross-fitted targeting (a declared learner that returns the perturbed truth on each
+       fold).
+    2. Every prediction is computed with the shipped backtracking solver and the truncation
+       bound, in own-SD units under `bias_discriminated` (5 intro, 5.1).
+    3. Every perturbed g stays inside the truncation bound at the n where it runs: g1 at
+       n = 2000 (5.3), and the g_slow ladder at each rung (5.4), so the own SD does not swamp the
+       bias.
+    4. The evidence page names the perturbed-oracle cells and claims nothing about detecting
+       realistic learner misspecification.
+
+    A perturbed oracle is a fixed, declared wrong nuisance limit with no estimation error. That
+    makes it a legitimate wrong nuisance for both consistent and must-fail cells, declared before
+    any run, and not the "substituting an oracle" that `guide/studies.md` forbids.
+13. How is a pair handled that theory says fails but that no cell detects after targeting at
+    n = 2000 (static q+p; IPSI g, g+h, g+r, g+q, g+b and q+p)? Recommendation: an exact-law pin
+    (4.1) plus a reading cell, with the contract line "not robust in theory; the study cannot see
+    the failure at n = 2000". No perturbation is tuned until a cell fails. One larger declared perturbation,
+    inside the bound, was checked for IPSI g+b (5.4) and did not reach detection.
 
 ## Appendix A: how the numbers were computed
 
-The scripts are in `rows/X5/scripts/plan/` (`pop.py`, `disc.py`,
-`check_disc.py`, `robust_disc.py`, `lawS.py`, `final.py`, `nog.py`, `nog2.py`, `gslow.py`,
-`gscale.py`, `l1.py`, `sizing2.py`); the design tests re-implement them.
+The scripts are in `rows/X5/scripts/plan/`; the design tests re-implement them. The finite law:
+`disc.py`, `check_disc.py`, `robust_disc.py`. The law-S grid and population TMLE: `pop.py`,
+`lawS.py`, with the rev-3 predictions in `final3.py` (static and IPSI limits), `nog3.py` (the g
+tilt necessity and the block-level g bias), `gslow3.py` and `gslow4.py` (the g_slow ladder and
+the rate-separation calculation of 2.5), and `gscale.py` (A.3). The own-SD pilot: `ownsd.py`.
+Sizing and classification: `sizing2.py` (c), `sizing3.py` (the bias rules), `classify3.py` (the
+kinds of 5.3 and 5.4). Their outputs are kept beside them (`f3_*.txt`, `own_*.txt`, `gslow4.txt`,
+`nog3.txt`). Earlier scripts in the folder (`final.py`, `nog.py`, `nog2.py`, `gslow.py`) used an
+undamped tilt and no truncation, and are kept only for the record.
 
 ### A.1 Finite law
 
@@ -1068,20 +1277,45 @@ extra = sum(pw[w]*(g(as_,w)/G1(as_,w)-g(ap,w)/G1(ap,w))
 The grid of 5.2 is a weighted set of cells (w, a, z, m1, m2 node) with E[Y | cell] = b. A correct
 pseudo-regression is the exact weighted conditional mean over cells; a wrong learner's limit is
 its weighted fit over cells. The population TMLE runs the estimator of 2.3 on the grid without
-cross-fitting: each tilt solves its weighted score exactly (Newton in an lstsq basis), and the
-estimate is the substitution of 2.3. Its limit minus the truth, over the efficient SD at
-n = 2000, is each "prediction" of section 5. The SD is √(E[Dno² + H² Var(Y | ·)] / 2000) at the
-truth, where D = Dno + H (Y − b). Power is Φ(|ψ|/SD − 1.96) + Φ(−|ψ|/SD − 1.96).
+cross-fitting. Each tilt solves its weighted score by Newton in an lstsq basis with backtracking
+on the quasi-log-likelihood, as `_newton_logistic` does, and every reported cell has every tilt
+score below 1e-10. The static denominators g, h and r, and the IPSI denominators h and r, are
+truncated at 5/(√n log n) = 0.0147 (n = 2000). The IPSI loop runs full solves per pass until
+every score is below 1e-10. The estimate is the substitution of 2.3. Its limit minus the truth,
+over the efficient SD at n = 2000, is each "limit" of section 5. The SD is
+√(E[Dno² + H² Var(Y | ·)] / 2000) at the truth, where D = Dno + H (Y − b). Power is
+Φ(|ψ|/SD − 1.96) + Φ(−|ψ|/SD − 1.96). Every limit of 5.3 and 5.4 uses the 16 × 20 grid (W1, W2
+nodes × M2 nodes); the g cells' IPSI loops take up to 218 passes there. The g_slow ladder and the
+rate-separation table of A.3 use a 12 × 16 grid.
+
+The own-SD pilot (`ownsd.py`) draws R data sets of n = 2000 from the closed-form law, sets each
+nuisance to its declared limit (the truth, the perturbed truth, or the wrong GLM's grid limit),
+fits the pseudo-regressions in sample (a 22-column polynomial basis when correct, main effects
+for p2, an intercept for p1), and runs the same targeting with the same solver and bounds. It
+returns, per effect, the mean error over its own SD and the own SD over the efficient SD. Without
+cross-fitting and with fixed nuisance limits it leaves out learner estimation error, so the
+design test repeats it with the engine.
 
 ### A.3 IPSI g scaling
 
-With g = expit(logit g + t (−2 W1 W2)) on law S (grid 12 × 16): with the g tilt, bias / t² for
+With g = expit(logit g − t · 2 W1 W2) on law S (grid 12 × 16): with the g tilt, bias / t² for
 θ1,δ at δ = 0.5 is −0.00190, −0.00187, −0.00178, −0.00153 and −0.00099 at t = 0.025, 0.05, 0.1,
 0.2 and 0.4; without it, bias / t² is −0.119, −0.058, −0.027, −0.012 and −0.004, so bias / t is
 about constant (first order).
 
+Rate separation (`gslow4.py`). The largest t whose g stays inside the bound 5/(√n log n) is 0.85
+at n = 500 (bound 0.036), 1.35 at 2000, 1.80 at 8000 and 2.00 at 32,000. With
+t_n = 0.85 (n/500)^{−r}, the largest IPSI effect bias, in efficient SD at n:
+
+| n | 500 | 2,000 | 8,000 | 32,000 | 128,000 | 512,000 | 2,048,000 | 8,192,000 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| r = 1/5 | −0.040 | +0.068 | +0.113 | +0.179 | +0.261 | +0.348 | +0.435 | +0.520 |
+| r = 1/3 | −0.040 | +0.060 | +0.081 | +0.087 | +0.077 | +0.063 | +0.050 | +0.040 |
+
 ### A.4 Sizing
 
 p(R) = 2Φ(0.07 / √(c/R) − 2.5758) − 1. A family of k rows passes with probability p(R)^k. The bias
-rule's pass probability at true bias b (SD units) and R replications is
-Φ((0.25 − 2.5758/√R − b)√R) − Φ((−0.25 + 2.5758/√R − b)√R).
+rules at true bias b in own SD and R replications (`sizing3.py`): equivalent with probability
+Φ(√R(0.25 − b) − 2.5758) − Φ(−√R(0.25 + b) + 2.5758), and discriminated with probability
+Φ(√R(|b| − 0.25) − 2.5758), as `bias_discriminated_probability` computes. A family of k
+consistent rows passes with the product of its rows' probabilities.

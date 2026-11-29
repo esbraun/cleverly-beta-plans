@@ -1,0 +1,8 @@
+S g1 g tilt de[0.5]:-0.030 ie[0.5]:-0.020 te[0.5]:-0.084 de[2.0]:+0.025 ie[2.0]:+0.018 te[2.0]:+0.080 passes 126 sc 9e-13
+S g1 TMLE block bias/SD {'theta10': np.float64(0.0), 'theta1d[0.5]': np.float64(-0.024), 'theta2d[0.5]': np.float64(-0.013), 'theta1d[2.0]': np.float64(0.026), 'theta2d[2.0]': np.float64(0.013)}
+S g1 no g tilt de[0.5]:+0.363 ie[0.5]:+0.047 te[0.5]:+0.714 de[2.0]:-0.057 ie[2.0]:-0.196 te[2.0]:-0.446 passes 0 sc 7e-18
+S g1 one-step block bias/SD {'theta10': np.float64(0.0), 'theta1d[0.5]': np.float64(-0.225), 'theta2d[0.5]': np.float64(-0.122), 'theta1d[2.0]': np.float64(0.33), 'theta2d[2.0]': np.float64(0.164)}
+S0 g1 g tilt de[0.5]:-0.034 ie[0.5]:-0.030 te[0.5]:-0.082 de[2.0]:+0.033 ie[2.0]:+0.029 te[2.0]:+0.079 passes 218 sc 1e-12
+S0 g1 TMLE block bias/SD {'theta10': np.float64(0.0), 'theta1d[0.5]': np.float64(-0.025), 'theta2d[0.5]': np.float64(-0.014), 'theta1d[2.0]': np.float64(0.024), 'theta2d[2.0]': np.float64(0.013)}
+S0 g1 no g tilt de[0.5]:+0.481 ie[0.5]:+0.044 te[0.5]:+0.744 de[2.0]:-0.042 ie[2.0]:-0.347 te[2.0]:-0.453 passes 0 sc 5e-18
+S0 g1 one-step block bias/SD {'theta10': np.float64(0.0), 'theta1d[0.5]': np.float64(-0.21), 'theta2d[0.5]': np.float64(-0.116), 'theta1d[2.0]': np.float64(0.275), 'theta2d[2.0]': np.float64(0.151)}

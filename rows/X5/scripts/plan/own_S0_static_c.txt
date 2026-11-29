@@ -1,0 +1,12 @@
+S0 static g2         R=400 | ide: mean/ownSD +0.059 ownSD/effSD 1.002 | iie: mean/ownSD -0.102 ownSD/effSD 0.924 | ite: mean/ownSD +0.010 ownSD/effSD 0.968 | failed fits 0
+S0 static h1         R=400 | ide: mean/ownSD +0.047 ownSD/effSD 0.911 | iie: mean/ownSD -0.075 ownSD/effSD 0.632 | ite: mean/ownSD +0.020 ownSD/effSD 0.994 | failed fits 0
+S0 static h2         R=400 | ide: mean/ownSD +0.046 ownSD/effSD 1.007 | iie: mean/ownSD -0.057 ownSD/effSD 0.947 | ite: mean/ownSD +0.019 ownSD/effSD 0.994 | failed fits 0
+S0 static b2         R=400 | ide: mean/ownSD +0.048 ownSD/effSD 1.034 | iie: mean/ownSD -0.058 ownSD/effSD 1.070 | ite: mean/ownSD +0.018 ownSD/effSD 0.994 | failed fits 0
+S0 static b3         R=400 | ide: mean/ownSD +0.041 ownSD/effSD 1.037 | iie: mean/ownSD -0.045 ownSD/effSD 1.065 | ite: mean/ownSD +0.019 ownSD/effSD 0.994 | failed fits 0
+S0 static b4         R=400 | ide: mean/ownSD +0.071 ownSD/effSD 1.074 | iie: mean/ownSD -0.094 ownSD/effSD 1.157 | ite: mean/ownSD +0.020 ownSD/effSD 0.999 | failed fits 0
+S0 static p1         R=400 | ide: mean/ownSD +0.060 ownSD/effSD 1.022 | iie: mean/ownSD -0.074 ownSD/effSD 1.095 | ite: mean/ownSD +0.020 ownSD/effSD 1.011 | failed fits 0
+S0 static p2         R=400 | ide: mean/ownSD +0.060 ownSD/effSD 1.022 | iie: mean/ownSD -0.080 ownSD/effSD 1.020 | ite: mean/ownSD +0.020 ownSD/effSD 0.993 | failed fits 0
+S0 static g1+h1      R=400 | ide: mean/ownSD +0.082 ownSD/effSD 0.887 | iie: mean/ownSD -0.085 ownSD/effSD 0.637 | ite: mean/ownSD +0.048 ownSD/effSD 0.980 | failed fits 0
+S0 static h1+p1      R=400 | ide: mean/ownSD +0.048 ownSD/effSD 0.911 | iie: mean/ownSD -0.061 ownSD/effSD 0.766 | ite: mean/ownSD +0.020 ownSD/effSD 1.011 | failed fits 0
+S0 static b2+p2      R=400 | ide: mean/ownSD +0.049 ownSD/effSD 1.033 | iie: mean/ownSD -0.058 ownSD/effSD 1.066 | ite: mean/ownSD +0.019 ownSD/effSD 0.993 | failed fits 0
+S0 static b4+p1      R=400 | ide: mean/ownSD +0.072 ownSD/effSD 1.071 | iie: mean/ownSD -0.096 ownSD/effSD 1.167 | ite: mean/ownSD +0.019 ownSD/effSD 1.011 | failed fits 0
