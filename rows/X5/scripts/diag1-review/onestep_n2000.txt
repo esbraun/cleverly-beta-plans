@@ -1,0 +1,19 @@
+S n=2000 draws=2000
+ arm study (2000 fits; b-tilt max single-row leverage, block (1,0): median 0.091, 90% 0.170)
+  theta10  tmle: SD/eff 0.932±0.015 SE/eff 0.955 rms 0.960 ratio 1.025±0.017 cov 0.953 bias/SD -0.012 | 1step: SD/eff 0.947±0.014 SE/eff 0.971 rms 0.976 ratio 1.025±0.015 cov 0.957 bias/SD -0.020 | corr 0.992
+  ide      tmle: SD/eff 0.958±0.014 SE/eff 0.974 rms 0.976 ratio 1.017±0.015 cov 0.952 bias/SD -0.012 | 1step: SD/eff 0.970±0.015 SE/eff 0.985 rms 0.987 ratio 1.016±0.016 cov 0.956 bias/SD -0.018 | corr 0.995
+  iie      tmle: SD/eff 0.912±0.015 SE/eff 0.923 rms 0.931 ratio 1.011±0.017 cov 0.950 bias/SD -0.001 | 1step: SD/eff 0.945±0.014 SE/eff 0.942 rms 0.950 ratio 0.996±0.015 cov 0.952 bias/SD +0.008 | corr 0.990
+  theta11  tmle: SD/eff 0.999±0.014 SE/eff 1.021 rms 1.022 ratio 1.022±0.015 cov 0.951 bias/SD -0.020 | 1step: SD/eff 1.001±0.015 SE/eff 1.021 rms 1.022 ratio 1.019±0.016 cov 0.952 bias/SD -0.023 | corr 0.998
+  ite      tmle: SD/eff 1.011±0.017 SE/eff 1.018 rms 1.018 ratio 1.006±0.016 cov 0.950 bias/SD -0.015 | 1step: SD/eff 1.013±0.016 SE/eff 1.018 rms 1.018 ratio 1.005±0.016 cov 0.949 bias/SD -0.017 | corr 0.999
+ arm orhr (2000 fits; b-tilt max single-row leverage, block (1,0): median 0.131, 90% 0.297)
+  theta10  tmle: SD/eff 0.981±0.015 SE/eff 0.953 rms 0.963 ratio 0.972±0.016 cov 0.927 bias/SD -0.000 | 1step: SD/eff 0.975±0.016 SE/eff 0.990 rms 1.007 ratio 1.016±0.017 cov 0.952 bias/SD -0.028 | corr 0.969
+  ide      tmle: SD/eff 0.998±0.015 SE/eff 0.970 rms 0.975 ratio 0.972±0.015 cov 0.931 bias/SD +0.002 | 1step: SD/eff 0.994±0.016 SE/eff 0.997 rms 1.007 ratio 1.003±0.016 cov 0.949 bias/SD -0.021 | corr 0.979
+  iie      tmle: SD/eff 0.989±0.015 SE/eff 0.934 rms 0.949 ratio 0.945±0.016 cov 0.910 bias/SD -0.015 | 1step: SD/eff 0.990±0.018 SE/eff 0.981 rms 1.009 ratio 0.991±0.016 cov 0.951 bias/SD +0.017 | corr 0.956
+  theta11  tmle: SD/eff 0.998±0.016 SE/eff 1.007 rms 1.008 ratio 1.009±0.016 cov 0.946 bias/SD -0.019 | 1step: SD/eff 0.997±0.016 SE/eff 1.008 rms 1.009 ratio 1.011±0.016 cov 0.948 bias/SD -0.024 | corr 0.997
+  ite      tmle: SD/eff 1.014±0.016 SE/eff 1.007 rms 1.007 ratio 0.993±0.016 cov 0.947 bias/SD -0.009 | 1step: SD/eff 1.012±0.017 SE/eff 1.008 rms 1.008 ratio 0.996±0.016 cov 0.946 bias/SD -0.013 | corr 0.999
+ arm orall (2000 fits; b-tilt max single-row leverage, block (1,0): median 0.134, 90% 0.292)
+  theta10  tmle: SD/eff 0.995±0.016 SE/eff 0.950 rms 0.960 ratio 0.955±0.016 cov 0.917 bias/SD +0.002 | 1step: SD/eff 0.971±0.016 SE/eff 0.980 rms 0.995 ratio 1.009±0.016 cov 0.959 bias/SD -0.026 | corr 0.960
+  ide      tmle: SD/eff 1.005±0.015 SE/eff 0.966 rms 0.972 ratio 0.962±0.015 cov 0.925 bias/SD +0.004 | 1step: SD/eff 0.990±0.017 SE/eff 0.988 rms 0.996 ratio 0.998±0.016 cov 0.951 bias/SD -0.018 | corr 0.971
+  iie      tmle: SD/eff 1.007±0.017 SE/eff 0.927 rms 0.943 ratio 0.921±0.017 cov 0.896 bias/SD -0.019 | 1step: SD/eff 0.976±0.018 SE/eff 0.964 rms 0.990 ratio 0.987±0.017 cov 0.957 bias/SD +0.014 | corr 0.944
+  theta11  tmle: SD/eff 0.997±0.016 SE/eff 1.003 rms 1.003 ratio 1.006±0.016 cov 0.946 bias/SD -0.021 | 1step: SD/eff 0.996±0.016 SE/eff 1.001 rms 1.002 ratio 1.005±0.016 cov 0.946 bias/SD -0.026 | corr 0.994
+  ite      tmle: SD/eff 1.010±0.016 SE/eff 1.002 rms 1.002 ratio 0.992±0.015 cov 0.950 bias/SD -0.010 | 1step: SD/eff 1.011±0.016 SE/eff 1.001 rms 1.001 ratio 0.990±0.016 cov 0.946 bias/SD -0.013 | corr 0.997

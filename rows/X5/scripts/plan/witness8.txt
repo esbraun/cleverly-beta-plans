@@ -1,0 +1,2 @@
+R = 2000: shipped arm passes 0.9760; mutation arm fails 0.9986; both 0.9746
+R = 4000: shipped arm passes 0.9979; mutation arm fails 0.9977; both 0.9956
