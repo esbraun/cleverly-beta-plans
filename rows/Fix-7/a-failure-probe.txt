@@ -1,0 +1,4 @@
+Fix-7 part A failure probe, 2026-11-29T05:18Z
+fit set power/alternative, n=10000, streams 0-199, seed suffix n10000
+first seed 2952339716; failures 0 of 200
+script: failure_probe's payloads restricted to power/alternative, map_parallel n_jobs=4, at cleverly-tmle claude/fix7-a ca65d6d
