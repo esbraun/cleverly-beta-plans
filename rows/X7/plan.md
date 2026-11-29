@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 1, 2026-11-29
+Rev 2, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -8,24 +8,39 @@ that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
 
 ## 0. Sources read
 
-The published versions are blocked in the cloud (Wiley and OUP 403, PMC captcha, Europe PMC and De
-Gruyter refuse). The local research thread reads them first-hand into `rows/X7/sources.md`
-(request: `/mnt/project-files/x7/source-request.md`). Until that file lands, the locators below
-are those of the preprint this thread read, and the plan review waits for `sources.md` so that
-every published locator is checked against it. A theory statement here that `sources.md` does
-not confirm is reopened, not kept.
+The published sources were read first-hand by the local research thread: `rows/X7/sources.md`
+(plans #976). Hejazi et al. was read in the PMC author manuscript and its supplement, which carry
+section and equation numbers but no printed pages; the others in the published PDF, cited at
+printed pages. This thread also read the arXiv preprint of Hejazi et al. (v2), whose EIF is Eq.
+(4); the published numbering below is the manuscript's.
 
-| source | read | locator (preprint) | what it gives |
-| --- | --- | --- | --- |
-| Hejazi, van der Laan, Janes, Gilbert and Benkeser (2021), *Biometrics* 77(4), 1241-1253, doi 10.1111/biom.13375 | arXiv:2003.13771v2 in full by this thread; published version pending `sources.md` | Section 2.3, Eq. (4) | the two-phase EIF $D = \frac{C}{g_C} D^F - (\frac{C}{g_C} - 1) G$, with $G(y, w) = E[D^F \mid C = 1, Y = y, W = w]$; sampling may read the outcome |
-| same | same | Section 3.1, Eq. (5) | nuisance order: $g_C$ on all rows; $\bar Q$, $g_A$, $Q_{AW}$ on phase-2 rows with weights $C / g_{n,C}$; $G_n$ an unweighted regression of $D^F_n$ on $V$ among $C = 1$ |
-| same | same | Section 3.2.2, steps 1-2 | the TMLE: tilt $g_C$ by logistic submodel with covariate $G_n / g_{n,C}$ (solves $\sum G_n (C - g^*_C)/g^*_C = 0$ by the universal submodel or by iteration), then the weighted fluctuation of $\bar Q$ with weights $C / g^*_C$; without step 1 it is the reweighted estimator of Rose and van der Laan (2011), which needs $g_C$ known or estimated at a parametric rate |
-| same | same | Theorem 1, Lemma 1, Section 3.3 | asymptotic linearity with the EIF under C1-C6 (rates, Donsker or cross-fitting); multiple robustness: consistent if ($G$ or $g_C$) and ($\bar Q$ or $g_A$) are; the Wald interval needs every nuisance consistent |
-| same | same | Section 4.1, Figure 1 | the reweighted estimator's interval is conservative under a correct parametric $g_C$ and loses asymptotic linearity under a flexible $g_C$; the augmented TMLE is nominal in both |
-| `txshift` source (github.com/nhejazi/txshift @ f8055a8, v0.4.0; the roadmap's 0.3.8 is the comparator pin) | read by this thread | `R/eifs.R` `eif`, `ipcw_eif_update`; `R/tmle_txshift.R:93-151` | the implementation: Hájek-normalised IPC weights, $G$ by HAL or GLM on $V$ among $C = 1$, the $g_C$ fluctuation `C ~ -1 + offset(logit g) + G/g`, iterated until $|P_n D| < \hat\sigma / (\sqrt n \log n)$, at most 10 steps |
-| Rose and van der Laan (2011), *Int J Biostat* 7(1), Art. 17, doi 10.2202/1557-4679.1217 | pending `sources.md` | | the IPCW-TMLE for two-stage designs and its influence curve |
-| van der Laan (2008), *Int J Biostat* 4(1), Art. 17, doi 10.2202/1557-4679.1114 | pending `sources.md` | | case-control weighting under a known prevalence $q_0$: cases weighted $q_0$, controls $(1 - q_0)/J$, and the map from a cohort influence curve to the case-control curve |
-| Rose and van der Laan (2008), *Int J Biostat* 4(1), Art. 19, doi 10.2202/1557-4679.1115 | pending `sources.md` | | the case-control-weighted TMLE, its curve, $J$ controls per case |
+| source | locator | what it gives |
+| --- | --- | --- |
+| Hejazi, van der Laan, Janes, Gilbert and Benkeser (2021), *Biometrics* 77(4), 1241-1253, doi 10.1111/biom.13375 | Section 2.1 | $V = (Y, W)$; $g_{0,C}(y, w) = P(C = 1 \mid Y, W)$; outcome-dependent sampling allowed; i.i.d. units (sampling without replacement is not handled) |
+| same | Section 2.3, Eq. (3); supplement S4 | $D = \frac{C}{g_{0,C}} D^F - (\frac{C}{g_{0,C}} - 1) G_0$, $G_0 = E[D^F \mid C = 1, Y, W]$ |
+| same | Section 3.1 | $g_C$ on the full sample; $\bar Q$, $q_A$ weighted by $C/g_{n,C}$; the $(A, W)$ law the stabilised weighted empirical law; $G_n$ an unweighted regression of $D^F_n$ (initial nuisances) on $(Y, W)$ among $C = 1$ |
+| same | Section 3.2.2; supplement S2, Algorithm 1 | TMLE: fluctuate $g_C$ with covariate $G_n / g_{n,C}$, then $\bar Q$ with weights $C / g^*_C$; one step solves $\sum (G_n/g^*)(C - g^*) = 0$ only with a universal submodel, otherwise iterate locally least favorable steps; $G_n$ not refitted; without step 1 it is source 2's reweighted TMLE |
+| same | Section 3.2.3, Theorem 1; supplement S4, C1-C6 | asymptotic linearity with the EIF; C3 asks $o_P(n^{-1/4})$ of $G_n$ and of $g_{n,C}$; C4 the full-data remainder $o_P(n^{-1/2})$; C6 Donsker or cross-fitting; remainder $R_2 = R_2^F + E_0[(g_{n,C} - g_{0,C})/g_{n,C}\,(G_n - G_0)]$ |
+| same | Section 3.2.4, Lemma 1 | multiple robustness |
+| same | Section 3.3 | Wald interval from the empirical variance of the estimated EIF; needs every nuisance consistent |
+| same | Section 4 | the reweighted estimator over-covers under an estimated parametric $g_C$ and is not asymptotically linear under a highly adaptive lasso $g_C$ |
+| Rose and van der Laan (2011), *Int J Biostat* 7(1), Art. 17, doi 10.2202/1557-4679.1217 | Section 3, p. 3 | general $V \subseteq X$, $\Pi_0(V) = P(\Delta = 1 \mid V)$, MAR; $\Pi_0$ known, modelled or nonparametric |
+| same | Section 3.2, pp. 4-5 | IPCW-TMLE: observation weights $\Delta/\Pi_n(V)$ in every fit and fluctuation; curve $(\Delta/\Pi_0) D^F$ when $\Pi_0$ is known, minus its tangent-space projection when $\Pi_n$ is a maximum likelihood fit |
+| same | Section 3.2.1, p. 6 | the efficient curve $(\Delta/\Pi_0) D^F - (\Delta/\Pi_0 - 1) E_0(D^F \mid \Delta = 1, V)$ for general $V$; the augmented update of $\Pi$ with covariate $E_n(D^F \mid \Delta = 1, V)/\Pi_n$ and offset $\operatorname{logit} \Pi_n$, iterated to convergence; the plain IPCW-TMLE is efficient with discrete $V$ and nonparametric $\Pi_n$ (p. 5) |
+| van der Laan (2008), *Int J Biostat* 4(1), Art. 17, doi 10.2202/1557-4679.1114 | Section 1.1, pp. 1-5 | designs I (unmatched) and II (matched on $M$); sampling with replacement from a large population; $q_0$ must be known, and design II also needs $q_0(1 \mid m)$ for each $m$ |
+| same | Definition 1, p. 10; Theorem 1, p. 10 | $D_{q_0} = q_0 D^*(\text{case}) + \bar q_0(M_1) \frac1J \sum_j D^*(\text{control}_j)$, $\bar q_0(M) = q_0\, q_0(0 \mid M)/q_0(1 \mid M)$, $\bar q_0 = 1 - q_0$ in design I; uncoupled independent samples: cases $q_0$, controls $(1 - q_0)/\bar J$; $P_0 D_{q_0} = P^*_0 D^*$ |
+| same | Section 2.5, pp. 15-16; Theorems 5 and 6, pp. 26 and 29 | the case-control-weighted TMLE solves $P_n D_{q_0}(P^*_n) = 0$ and has curve $D_{q_0}$; $D_{q_0}$ is the canonical gradient in both designs |
+| same | Appendix, pp. 39-40 | $q_0$ estimated in an independent sample with standard error $\sigma$: variance $\Sigma + \sigma^2 a_0 a_0^\top$, $a_0 = -[\partial_\psi P_0 D_{q_0}]^{-1} P_0(D_1 - D_0)$ |
+| Rose and van der Laan (2008), *Int J Biostat* 4(1), Art. 19, doi 10.2202/1557-4679.1115 | Section 3.1, p. 6; Section 3.2.6, p. 9 | the weights in every fit, fluctuation and the average over $W$; the curve over case sets, $\hat\sigma^2 = n^{-1}\sum D_{q_0}^2$ |
+| `txshift` source (github.com/nhejazi/txshift @ f8055a8, v0.4.0; the comparator pin is CRAN 0.3.8) | `R/eifs.R` `eif`, `ipcw_eif_update`; `R/tmle_txshift.R:93-151` | Hájek-normalised IPC weights; $G$ by HAL or GLM on $V$ among $C = 1$; the $g_C$ fluctuation `C ~ -1 + offset(logit g) + G/g`; the loop iterated until $|P_n D| < \hat\sigma/(\sqrt n \log n)$, at most 10 steps |
+
+Hejazi et al. state the theory for $V = (Y, W)$ and a stochastic shift. The row applies it to a
+general $V \subseteq X$ and to the point `TMLE`'s other estimands. That is the setting of Rose and
+van der Laan (2011), Section 3.2.1, whose efficient curve and iterated augmented update are the
+same construction, and the remainder of supplement S4 depends on $D^F$ only through $R_2^F$ and
+through $G_0 = E[D^F \mid C = 1, V]$. Each step is standard (a full-data EIF mapped by the
+coarsening-at-random augmentation, a parametric submodel for $\Pi$), so it is a natural extension
+under `guide/science.md`.
 
 ## 1. Scope
 
@@ -44,13 +59,15 @@ weighted point `TMLE` reports, in sample and cross-fitted. The labels follow the
 
 **Part B, case-control sampling with a known prevalence.** Cases and controls are sampled
 separately, with counts fixed by design, from a population whose outcome prevalence $q_0$ is known.
-Unmatched designs ship: the weights of van der Laan (2008) and the case-control influence curve,
-whose variance is the within-outcome-stratum variance. The point estimate equals what the
+Both designs of van der Laan (2008) ship: unmatched cases and controls (design I) and controls
+matched to each case on a discrete $M$ (design II), with the weights of Definition 1 and the
+case-control influence curve. The unmatched variance is the within-outcome-stratum variance; the
+matched variance is the variance of the matched-set curve, the set being the independent unit. The point estimate equals what the
 library already reports with the same weights as fixed probability weights; what changes is the
 variance (the shipped i.i.d.-row variance treats the case count as random and is conservative) and
-the declaration (the weights are built from $q_0$ and the counts, so a user cannot get them
-wrong). Matched designs are open question Q4 until `sources.md` reports what van der Laan (2008)
-and Rose and van der Laan (2008) derive for them.
+the declaration (the weights are built from $q_0$, the counts and, when matched, $q_0(1 \mid m)$, so a
+user cannot get them wrong). A prevalence estimated in an independent sample, declared with its
+standard error, adds the variance term of the Appendix (pp. 39-40).
 
 **Refused, with text** (each raises `CapabilityError`; codes from `cleverly._refusal`):
 
@@ -59,7 +76,8 @@ and Rose and van der Laan (2008) derive for them.
 | two-phase or case-control with `id=` | `implementation_gap`, X7 | "Two-phase sampling of rows inside clusters is a different design: the sampling unit would have to be the cluster, with C constant within it and V a cluster-level record. Fit without id=, or sample whole clusters and declare the cluster-level design when X7 adds it." |
 | two-phase with `DRTMLE` (guard), `CTMLE`, `AdaptiveIPTW`, `EP`, `DoseResponseTMLE`, `LTMLE`, survival and continuous-time designs | `implementation_gap`, X7 | the augmentation needs the estimator's full-data influence curve as $w$ times the curve at the tilted law, and only the point `TMLE` has that identity tested under estimated sampling weights; each other estimator joins when its identity is tested and measured |
 | case-control with a non-binary outcome, or a `prevalence` outside (0, 1) | `invalid_declaration` | case-control sampling is defined by a binary outcome; the prevalence must be a known probability |
-| case-control with an estimated or sample-derived prevalence | `invalid_declaration` | "van der Laan (2008) needs the population prevalence known; the case-control sample cannot estimate it. A prevalence estimated from another sample needs its own variance term, which no read source derives." |
+| case-control with a prevalence estimated from the case-control rows themselves | `invalid_declaration` | "The case-control sample does not identify the prevalence (van der Laan 2008, pp. 4-5). Declare the known population prevalence, or one estimated in an independent sample with its standard error (prevalence_se=)." |
+| matched case-control without $q_0(1 \mid m)$ for every observed $m$, or with a continuous $M$ | `invalid_declaration` | "A matched design needs P(Y = 1 \| M = m) for each matching level (van der Laan 2008, pp. 4-5, Definition 1)." |
 | two-phase with `delta=` (missing outcome) | `invalid_declaration` | the phase-2 indicator already declares what is unrecorded; an outcome missing outside the design is a second coarsening the two-phase EIF does not cover. Put the outcome's recording in the phase-2 indicator only if it follows the same sampling law |
 | full-refit bootstrap on either design | `implementation_gap`, X7 | the shipped bootstrap resamples rows with their weights and never refits $\pi$ (`inference/bootstrap.py:30-37`); a two-phase replicate must redraw units and refit $\pi$, $G$ and both passes |
 | user `weights=` beside either design | see Q2 | |
@@ -82,7 +100,7 @@ $\Psi^F(P^X) = \Psi^F(P_{C/\pi_0})$, the tilted law the library already estimate
 EIF. With a nonparametric full-data model the observed-data model is locally saturated, so the EIF
 is unique and the same whether $\pi_0$ is known or not:
 $$D(O) = \frac{C}{\pi_0(V)} D^F(X) - \Big(\frac{C}{\pi_0(V)} - 1\Big) G_0(V), \qquad G_0(V) = E[D^F(X) \mid V, C = 1]$$
-(Hejazi et al., Eq. (4); the published locator from `sources.md`). It is nonzero on $C = 0$ rows,
+(Hejazi et al., Section 2.3, Eq. (3); Rose and van der Laan 2011, Section 3.2.1, p. 6). It is nonzero on $C = 0$ rows,
 where it equals $G_0(V)$.
 
 Estimator, as implemented (Section 3 gives the code). Let $\pi_n$ be the declared or fitted
@@ -100,8 +118,16 @@ at the full $n$).
    is below $\hat\sigma_k / (\sqrt n \log n)$, at most 25 steps; failing that, the fit refuses
    (no silent result). The constant direction makes $\sum_i C_i / \pi^*_i = n$, so the Hájek
    normalisation of pass 2 is exactly $C/\pi^*$ times $n_2/n$; the $G$ direction is Hejazi's step 1.
+   Iterating is required, not optional: one logistic step with $\pi_n$ in the covariate solves the
+   score with $\pi_n$, not $\pi^*$, in the denominator (`sources.md` section 1, the reader's
+   derivation; Rose and van der Laan 2011, p. 6, "iterate this updating process of the missingness
+   mechanism until convergence"; supplement S2 allows the iterative locally least favorable form).
 4. Pass 2: the point TMLE on the phase-2 rows with weights $1 / \pi^*$: estimate $\psi^*$ and
-   curve $D^{F*}_n$.
+   curve $D^{F*}_n$. Every part of pass 2 uses $\pi^*$: the nuisance fits, the fluctuation and the
+   plug-in average over $(A, W)$. Section 3.1 of Hejazi et al. defines the $(A, W)$ law with the
+   initial $g_{n,C}$; with $\pi^*$ in the plug-in as well as the fluctuation, the two parts of
+   condition C1 cancel exactly (`sources.md` section 1, second caution), which the initial weights
+   do not ensure.
 5. Reported curve on all $n$ rows: $\mathrm{IF}_i = \frac{C_i}{\pi^*_i} D^{F*}_{n,i} - (\frac{C_i}{\pi^*_i} - 1) G_n(V_i)$;
    variance $\operatorname{Var}_n(\mathrm{IF}) / n$ through `make_estimate`
    (`inference/influence.py:2752`). Then $P_n \mathrm{IF} = \frac{n_2}{n} P_{n_2} \mathrm{IC}^{(2)} - n^{-1}\sum (C/\pi^* - 1) G_n = 0$
@@ -113,7 +139,8 @@ than pass 2 changes the remainder only by a product of the $\pi$ error and the d
 consistent estimates of $D^F$ (below). `txshift` iterates the whole loop instead; the comparator
 reads both.
 
-Remainder. Writing $P^*$ for the pass-2 nuisances and $G^*_0 = E_0[D^F(P^*) \mid V]$,
+Remainder. Supplement S4 gives $R_2 = R_2^F + E_0[(g_{n,C} - g_{0,C})/g_{n,C}\,(G_n - G_0)]$.
+Writing $P^*$ for the pass-2 nuisances and $G^*_0 = E_0[D^F(P^*) \mid V]$,
 $$\psi^* - \psi_0 = (P_n - P_0) D(P^*) + R_F(P^*, P^X_0)\,\text{(weighted)} + E_0\Big[\frac{\pi_0 - \pi^*}{\pi^*} (G^*_0 - G_n)\Big],$$
 where $R_F$ is the full-data second-order remainder of the point TMLE (products of $g$ and
 $\bar Q$ errors) and the last term is a product of the sampling error and the error of $G_n$ as an
@@ -133,7 +160,8 @@ studies register; the weighted-fit cells keep their own rows. The key gets a new
 ### 2.2 Part B
 
 Case-control: $n_1$ cases i.i.d. from $P^X(\cdot \mid Y = 1)$ and $n_0$ controls i.i.d. from
-$P^X(\cdot \mid Y = 0)$, with $n_1, n_0$ fixed, and $q_0 = P^X(Y = 1)$ known. Then
+$P^X(\cdot \mid Y = 0)$, with $n_1, n_0$ fixed, and $q_0 = P^X(Y = 1)$ known (van der Laan 2008, design I; sampling with
+replacement from a large population, pp. 1-5). Then
 $P^X = q_0 P^X(\cdot \mid Y = 1) + (1 - q_0) P^X(\cdot \mid Y = 0)$ is identified, and the
 weighted empirical law with weights $q_0 / n_1$ on cases and $(1 - q_0)/n_0$ on controls estimates
 it. With mean-one weights $\tilde w_i = n q_0 / n_1$ (cases) and $n (1 - q_0) / n_0$ (controls),
@@ -147,11 +175,34 @@ $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$ with $m_y = E[D^F \mid Y = y]$, which is
 effect whose curve carries $Y - \bar Q$. The case-control variance centres the curve within each
 outcome stratum:
 $$\hat V = n^{-2} \sum_{y \in \{0,1\}} \frac{n_y}{n_y - 1} \sum_{i : Y_i = y} (\mathrm{IC}_i - \overline{\mathrm{IC}}_y)^2 .$$
-This equals the variance of van der Laan's unit curve $q_0 D^F(\text{case}) + \frac{1-q_0}{J}\sum_j D^F(\text{control}_j)$
-over $n_1$ units at $n_0 = J n_1$ (derivation in Section 4, test T-B2); the published form is checked
-against `sources.md`. Contrasts and ratios read the same stratified covariance of the stacked
-curves. The remainder is the full-data one; the weights are known constants, so there is no
-sampling term. Linear-remainder check: not of that form.
+Its expectation equals the variance of van der Laan's set curve
+$D_{q_0} = q_0 D^F(\text{case}) + \frac{1-q_0}{J}\sum_j D^F(\text{control}_j)$ (Definition 1, p. 10;
+Rose and van der Laan 2008, Section 3.2.6, p. 9, $\hat\sigma^2 = n^{-1}\sum D_{q_0}^2$ over sets)
+over $n_1$ sets at $n_0 = J n_1$: with $q_0 m_1 + (1 - q_0) m_0 = 0$ the cross terms cancel to
+$q_0^2 \operatorname{Var}(D^F \mid 1) + (1-q_0)^2 \operatorname{Var}(D^F \mid 0)/J$ per set. The
+stratified form is used for design I because it does not depend on an arbitrary coupling of
+controls to cases, and it also covers $n_0$ not a multiple of $n_1$ (the uncoupled form of
+Definition 1, controls weighted $(1 - q_0)/\bar J$). Test T-B2 checks the identity.
+
+Design II (matched on a discrete $M$, $J$ controls per case drawn given $M = M_1$, $Y = 0$):
+controls are weighted $\bar q_0(M_1)/J$ with $\bar q_0(m) = q_0 q_0(0 \mid m)/q_0(1 \mid m)$,
+cases $q_0$ (Definition 1). The matched sets are the i.i.d. units, so the variance is the empirical
+variance of the set curve $D_{q_0}$ over sets divided by the number of sets: the library's cluster
+variance with the matched set as the cluster (`inference/cluster.py:95, 161-165`). Theorems 5 and 6
+(pp. 26, 29) make $D_{q_0}$ the canonical gradient in both designs.
+
+Estimated prevalence (Appendix, pp. 39-40): with $\hat q$ from an independent sample and standard
+error $\sigma$, the variance adds $\sigma^2 a_0^2$ for each scalar parameter (and
+$\sigma^2 a_0 a_0^\top$ for the stacked covariance), with
+$a_0 = -[\partial_\psi P_0 D_{q_0}]^{-1} P_0(D_1 - D_0)$, $D_1$ the case term and $D_0$ the mean
+control term without the prevalence factors. For the point TMLE's mean-type parameters
+$\partial_\psi P_0 D_{q_0} = -1$, so $a_0$ is estimated by the mean of $D^F$ over cases minus its
+mean over controls (design II: per set). The plan checks that derivative per estimand in test T-B3
+rather than assuming it.
+
+Contrasts and ratios read the same covariance rule for the stacked curves. The remainder is the
+full-data one; the weights are known constants, so there is no sampling term. Linear-remainder
+check: not of that form.
 
 ## 3. Code
 
@@ -160,8 +211,11 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
 - **Declarations.** `PointTreatment` (`study.py:534`) gains `phase_two: str | None` (the 0/1
   indicator), `phase_one: Sequence[str] = ()` (the always-recorded columns $V$, which may name the
   outcome, the treatment and adjustment columns), `sampling_probability: str | None` (the column of
-  the known $\pi$), and `case_control: CaseControl | None`. `CaseControl(prevalence: float)` is a
-  frozen dataclass in `two_phase.py`, exported from `cleverly`. `TMLE.fit` (`tmle.py:1956`) gains
+  the known $\pi$), and `case_control: CaseControl | None`. `CaseControl(prevalence: float, prevalence_se: float = 0.0,
+  matched_set: str | None = None, matched_on: str | None = None, prevalence_given_match:
+  Mapping[Any, float] | None = None)` is a frozen dataclass in `two_phase.py`, exported from
+  `cleverly`; `matched_set` names the column identifying each case's set, `matched_on` the
+  discrete $M$ column. `TMLE.fit` (`tmle.py:1956`) gains
   the same keywords for frames. `__post_init__` checks the combinations (Section 1 refusals) before
   any learner.
 - **Data.** Phase-2-only columns are NaN where $C = 0$, and `check_covariates`
@@ -186,8 +240,10 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   `stamp_inference` (`influence.py:725`), as `embedded` does at `tmle.py:8148-8165`.
   `dataclasses.replace` is not used, because it leaves the variance stale.
 - **Case-control.** `fit_case_control` in `two_phase.py`: builds the mean-one weights from
-  $q_0$ and the counts, runs the weighted fit, then rebuilds each estimate with the stratified
-  variance through a new `covariance_rule` value `"outcome_stratified"` in `make_estimate`, so
+  $q_0$, the counts and (design II) $\bar q_0(M)$, runs the weighted fit, then rebuilds each
+  estimate with the stratified variance (design I) or the cluster variance over matched sets
+  (design II, the set column passed as the cluster), plus the prevalence term when
+  `prevalence_se > 0`. The stratified variance goes through a new `covariance_rule` value `"outcome_stratified"` in `make_estimate`, so
   `covariance()`, `contrast()` and `ratio()` (`estimators/base.py:853, 961, 1049`) read the same
   rule. `influence_variance` (`inference/cluster.py:135-165`) gains the stratified branch.
 - **Result.** `TMLEResult.extra["two_phase"]` records $n$, $n_2$, the sampling route
@@ -225,6 +281,11 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   phase-2 row with a NaN, is refused.
 - **T-B1 weights.** The case-control weights reproduce the population mean of any bounded function
   on an enumerable law.
+- **T-B3 prevalence term.** On an enumerable law, $\partial_\psi P_0 D_{q_0}$ by finite
+  difference equals $-1$ for each shipped estimand; the reported variance with `prevalence_se`
+  matches a delta-method Monte Carlo over $\hat q$ to tolerance. Mutation: dropping $a_0$ fails.
+- **T-B4 matched weights.** On an enumerable law with discrete $M$, the design II weights reproduce
+  the population mean of a bounded function; with $\bar q_0(M)$ replaced by $1 - q_0$ it fails.
 - **T-B2 stratified variance.** Exact identity: the stratified variance equals the variance of van
   der Laan's unit curve at $n_0 = J n_1$ on a constructed sample; and it is below the i.i.d.-row
   variance by $q_0^2 \bar m_1^2/n_1 + (1-q_0)^2 \bar m_0^2/n_0$ to 1e-12. Mutation: the i.i.d.-row
@@ -288,7 +349,9 @@ samples by rejection from the population: $n_1 \in \{500, 2{,}000\}$ cases with 
 controls per case (unmatched). Targets: ATE and the causal risk ratio (by `ratio()`).
 Arms: case-control TMLE with the stratified variance (primary); the same weights with the
 i.i.d.-row variance (control: SE ratio above 1, overcoverage); unweighted (control: bias, since the
-case share is not $q_0$). Gating cells: $n_1 = 2{,}000$ at both $J$. Replications sized from a
+case share is not $q_0$). A matched family (design II, $M$ = a three-level age band, controls
+matched on it, $J = 2$) with the matched weights (primary) and the unmatched weights $1 - q_0$
+(control: bias). Gating cells: $n_1 = 2{,}000$ at both $J$ unmatched and at $J = 2$ matched. Replications sized from a
 pilot as in S1, expected R = 2,400. Budget about 5 CPU-h (glm learners).
 
 ### S3 `txshift` comparator (R, local queue, non-blocking)
@@ -339,7 +402,7 @@ supported. Result classes: none new. Support-key values: `weighting="two_phase"`
 
 ## 8. Order of work
 
-1. `sources.md` lands (local research thread); the plan is checked against it; plan review.
+1. Plan review (sources read: `rows/X7/sources.md`, plans #976).
 2. PR 1 code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
 3. S1 and S2 declarations, design review, pilots, sizing, runs, registration on the same branch.
 4. Docs review, PR, merge.
@@ -361,9 +424,11 @@ No dependency on other open rows. Fix-7 is unrelated. X2 (replicate weights) tou
   case-control is a standard step) and keeping the cluster and other-estimator refusals as X7
   remaining parts, so X7 stays on the roadmap with those parts only. LTMLE would be the next
   estimator to join.
-- **Q4. Matched case-control.** Decide after `sources.md`: ship if van der Laan (2008) or Rose and
-  van der Laan (2008) derive the matched curve with the known-prevalence weights; otherwise refuse
-  with the reason they give.
+- **Q4. Sampling without replacement.** HVTN 505 sampled non-cases without replacement within
+  strata, and no read source adjusts for it. Recommend documenting that the i.i.d. variance treats
+  the second phase as Bernoulli sampling and is conservative under a fixed-size stratified second
+  phase (the finite-population factor it omits is below one), rather than adding a correction no
+  source derives.
 - **Q5. Default `phase_one_learner`.** $G$ is a regression of a curve, which is not bounded and can be
   heavy-tailed under small $\pi$. Recommend the library's default continuous regressor and a pilot
   check of $G_n$'s $R^2$; the declared-$\pi$ arms of S1 show whether a poor $G_n$ costs coverage
