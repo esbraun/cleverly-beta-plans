@@ -405,68 +405,116 @@ no package trims hazard weights, section 0).
   declared limit at $2 \times 10^{-7}$ (`DECLARED_TOLERANCE`), and a per-horizon value at
   $10^{-8}$.
 - **Cells** (n = 2,000, $q = 0.95$ gated, $q = 0.99$ reported), four fit settings: per-horizon in
-  sample, per-horizon cross-fitted, one-step in sample, one-step cross-fitted (5 folds).
-  - `trim_point`: correct learner trimmed at 0.95, every setting, always-treat and policy: 8 gated
-    bias positives.
-  - `trim_necessity`: W-blind learner trimmed at 0.95, every setting, always-treat: 4 gated
-    controls (bias beyond the margin); W-blind untrimmed, in sample, both algorithms, always-treat
-    and policy: 4 gated bias positives (double robustness).
-  - `trim_reported`: the 0.99 fits (correct and W-blind, in sample), the untrimmed correct fits
-    (in sample), never-treat everywhere, the policy's W-blind trimmed limits, and the observed
-    trimmed share per node and cell.
+  sample, per-horizon cross-fitted, one-step in sample, one-step cross-fitted (5 folds). 57
+  property cells in all (16 gated, 32 reported estimate cells, 9 share cells).
+  - `hazard_trim_point`: correct learner trimmed at 0.95, every setting, always-treat and policy:
+    8 gated bias positives.
+  - `hazard_trim_necessity`: W-blind learner trimmed at 0.95, every setting, always-treat: 4 gated
+    controls (bias beyond the margin, and the control-limit check below); W-blind untrimmed, in
+    sample, both algorithms, always-treat and policy: 4 gated bias positives (double robustness).
+  - `hazard_trim_reported`: the 0.99 fits (correct and W-blind, in sample), the untrimmed correct
+    fits (in sample), never-treat everywhere, the policy's W-blind trimmed limits (32 estimate
+    cells), and the observed trimmed share of each regimen's node-1 factors in the per-horizon
+    correct fits at 0.95 (in sample and cross-fitted) and 0.99 (9 cells).
 - **Trimmed share.** On a held design the pooled `n x T` matrix holds $T - 1$ censoring-only
   entries per unit (about $1/c = 1.06$ here), so at fixed $q$ the share of node-1 entries the trim
   moves grows with $T$: at T = 3, $q = 0.95$ moves half of the treated node-1 entries. That is the
-  `lmtp` rule, not reopened; the study reports the share per node and cell, and section 7 states
-  it in the docs.
+  `lmtp` rule, not reopened; the study reports the node-1 share per regimen and fit, and section 7
+  states it in the docs. **On law LH the study's trim binds at node 1 only.** A later factor is
+  $1/c \le 1.0821$, below the smallest threshold ($Q_{0.95} = 1.488$, the policy's), so its
+  population share is zero (the design test asserts it), a fitted $\hat c$ would have to fall below
+  0.67 to move one, and the design review's 100-draw probe never saw one. The node-2 and node-3
+  share cells would measure nothing, so they are not cells. The later-node cap is covered by the
+  fast-tier held-law hand check, `tests/unit/test_longitudinal_ratio_trim_hazard.py::
+  TestTheHandConstruction::test_the_held_weights_equal_the_hand_construction` (check 3, held law
+  at `QUANTILE = 0.45`, whose threshold lies below one and caps every later factor), and by its
+  `node_one_only` mutation control (`TestMutationControls::test_a_mutated_rule_fails_the_held_hand_check`),
+  which caps node 1 alone and fails the check for both algorithms (361 of 2,400 weights off in the
+  review's probe). The study's consistency claim holds for any weight function (the martingale
+  argument of 2.3), so the law need not change. The `G65` support row (section 3) states the same
+  scope: the study evidences the trimmed hazard point estimate with the trim binding at node 1,
+  and the later-node cap rests on the hand witness.
 - **Primary.** Per-horizon in sample, correct learner, trimmed at 0.95, always-treat. Point-only:
-  it passes on the bias leg alone; its plug-in coverage and SE ratio are published, not gated.
+  it passes on the bias leg alone, and its truth row gates beside the 16 gated property cells
+  (17 gated rows; the red-cell reading below names it). Its plug-in coverage and SE ratio are
+  published, not gated: the plug-in SE of a trimmed fit is its trimmed influence curve's, and the
+  design review's probe measured a ratio of 0.38 to the sampling SD, so the published SE ratio
+  reads about 0.4 and the plug-in coverage about 0.55. The method-evidence page (section 7)
+  states that beside the values so that they do not read as an interval failure.
 - **Replicates.** $R$ = the smallest multiple of 200, at least 1,000 (the primaries floor of
   `guide/studies.md` "Sizing"), at which (i) `repeated_sizing.property_bias_replicates` with the
-  200-replicate pilot biases and `family_pass = 0.95` is met for the 12 gated bias positives,
+  1,000-draw pilot biases and `family_pass = 0.95` is met for the 12 gated property positives,
   (ii) every gated positive passes with probability at least 0.90 at its pilot bias, and (iii)
   every gated control's `bias_discriminated_probability` at its exact limit exceeds 0.9999. The
-  design test computes all three, and the family probability, the product over the 12 positives,
-  is stated in the declaration. At design, from the review's measurement (margin 0.25 SD, 99%
-  level, `bias_equivalent_probability`): at a true bias of 0.05 SD, $R = 1{,}000$ gives 0.9999 per
-  cell and 0.9989 for the family of 12; at 0.08 SD, 0.9974 and 0.970. A control at 1.5 SD has
-  power 1.0 at $R = 400$. So the planning value is $R = 1{,}000$, set by the primaries floor, with a
-  designed chance of a red gated row near 0.001 at 0.05 SD and under 0.05 at 0.08 SD; the pilot
-  rule may only raise it.
-- **Red-cell reading**, declared in the study's `regenerate.py` before any run. A red gated cell
-  is diagnosed with three checks, and the outcome decides what follows:
-  - D1, exact limit: check 5's quadrature at the red cell's algorithm, regimen and quantile with
-    the correct hazard model (a positive) or the W-blind model (a control) reproduces the declared
-    limit at $10^{-8}$ per horizon and $2 \times 10^{-7}$ in one step (`DECLARED_TOLERANCE`),
-    and checks 3, 3b, 4 and 7 are green at the run's commit. A failure is a
-    defect.
-  - D2, scaling: 2,400 fresh-seed draws of the red cell at $4n = 8{,}000$. A cell is red at
-    $R = 1{,}000$ once $|\hat b| > 0.17$ SD; at 2,400 draws a pure $1/n$ bias of 0.17 SD gives the
-    finite-sample reading with probability 0.94 (0.79 at 1,600, 0.19 at 400), and a nonzero limit
-    is misread as finite-sample with probability below $10^{-27}$ (review 2, finding 2,
-    `x80_d2.py`). Cost for one red cell: about 2 to 5 CPU-h for an in-sample
-    setting and 8 to 18 CPU-h for a cross-fitted one, from the per-fit budget below. A
-    finite-sample bias of order $1/n$ halves in SD units at $4n$; a nonzero limit doubles. Both
-    readings are by magnitude in the direction of the run's sign: with $s = \mathrm{sign}(\hat b)$,
-    finite-sample reading when the 99% interval of $s$ times the standardized bias at $4n$ lies
-    below $|\hat b|$ and contains $|\hat b|/2$; defect suspect when that interval lies above
-    $|\hat b|$. Anything else is inconclusive and
-    is read as a defect suspect.
+  design test computes all three. At design (margin 0.25 SD, 99% level,
+  `bias_equivalent_probability`), at a true bias of 0.05 SD, $R = 1{,}000$ gives 0.9999 per cell
+  and 0.9988 for the 13 gated positives (the 12 property positives and the primary truth row);
+  at 0.08 SD, 0.9974 and 0.967. A control at 1.5 SD has power 1.0 at $R = 400$. The control-limit
+  check passes a control on its limit with probability $1 - 5.7 \times 10^{-7}$, keeps 0.9999 up to
+  an offset of 0.04 SD from it and 0.90 up to 0.118 SD (a positive keeps 0.90 up to 0.128 SD).
+  The design test's family chance of at least one red gated row, over the 13 positives and the 4
+  controls' discrimination and control-limit checks taken as independent (an upper bound, since
+  they share draws), is 0.0012 at 0.05 SD and 0.033 at 0.08 SD; the control-limit checks add about
+  $2 \times 10^{-6}$. So the planning value is $R = 1{,}000$, set by the primaries floor; the pilot
+  rule may only raise it. Raising $R$ tightens the control-limit check, so the pre-read re-reads
+  it at the chosen $R$ from each control's pilot offset, and a control whose pass probability
+  there falls below 0.90 is a finding before the run, never a reason to move the tolerance.
+- **Red-cell reading**, declared in the study's `regenerate.py` before any run. It gates 17 rows:
+  the 8 `hazard_trim_point` positives, the 4 `hazard_trim_necessity` controls, the 4
+  `hazard_trim_necessity` positives and the primary truth row
+  (`cleverly/LH/risk_regimen[always @ t=3]`, own seed stream, bias leg alone). A red gated row is
+  diagnosed with three checks, and the outcome decides what follows:
+  - Control-limit check (gated): each control's run bias has the sign of its exact limit
+    (`exact_bias`) and lies within 5 Monte Carlo SEs (`bias_se`) of it (`CONTROL_LIMIT_SE`). The
+    margin rule alone (`bias_discriminated`, $|\text{gap}| >$ margin) passes a control on any
+    large bias of either sign, so a broken trim giving $+0.04$ in place of $-0.0428$ would pass all
+    four controls. The design test reads the check from the committed table, and a failure makes
+    the control red. The probe has $-0.04303$ against $-0.04284$ with an SE at $R = 1{,}000$ of
+    0.00043.
+  - D1, exact limit: check 5's quadrature at the red row's algorithm, regimen and quantile with
+    the correct hazard model (a positive or the primary, limit zero) or the W-blind model (a
+    control) reproduces the declared limit at $10^{-8}$ per horizon and $2 \times 10^{-7}$ in one
+    step (`DECLARED_TOLERANCE`), and checks 3, 3b, 4 and 7 are green at the run's commit. A
+    failure is a defect. A limit is fixed by the package's walk, not by the trimmed score
+    equations alone: with W-blind hazards they have a set of solutions, and an independent
+    full-step walk lands within $1.1 \times 10^{-8}$ at 0.95 and up to $9.1 \times 10^{-6}$ away
+    at 0.99 (design review N3), so D1 compares the walk with itself.
+  - D2, scaling: 2,400 fresh-seed draws of the red row's fit at $4n = 8{,}000$. A row is red at
+    $R = 1{,}000$ once $|\hat b| > 0.1685$ SD. A finite-sample bias of order $1/n$ halves in SD
+    units at $4n$; a nonzero limit doubles; a chance red (true bias near zero) reads near zero.
+    All readings are by magnitude in the direction of the run's sign: with
+    $s = \mathrm{sign}(\hat b)$ and the 99% interval of $s$ times the standardized bias at $4n$,
+    D2 reads *shrinking* when the interval lies below $|\hat b|$ and contains $|\hat b|/2$; *no
+    bias at 4n* when it contains zero and lies below $|\hat b|/2$; *not shrinking* when it lies
+    above $|\hat b|$; *inconclusive* otherwise. At 2,400 draws and the smallest red value 0.1685,
+    a pure $1/n$ bias reads shrinking with probability 0.93 (0.79 at 1,600, 0.19 at 400) and no
+    bias at 4n with 0.005; a chance red reads no bias at 4n with 0.93 and shrinking with 0.06; and
+    a nonzero limit reads shrinking with probability $1.2 \times 10^{-27}$ (review 2, finding 2,
+    `x80_d2.py`; design review item 4). The design test recomputes each. D2 is a diagnosis: no
+    reading of it moves a row from red. Cost for one red row: about 2 to 5 CPU-h for an in-sample
+    setting and 8 to 18 CPU-h for a cross-fitted one, from the per-fit budget below.
   - D3, paired: on 400 fresh draws at $n$, the other algorithm and the untrimmed correct fit.
     If the untrimmed correct fit is also off, the fault is outside the trim (engine or study code);
     if only one algorithm is off and its paired difference from the other excludes zero at 99%,
     that algorithm's trimmed walk is inspected first. D3 locates; it does not decide.
 
-  A defect is fixed in this row with a witness that fails before the fix, and the affected cell is
-  rerun under a fresh declaration that records the change; it never ends as an owner row. A
-  finite-sample reading (D1 green, D2 shrinking) keeps the cell red, sends it to `reporting` with
-  an owner row in the roadmap's Red-cell owners table, and removes its composition from `G65`
-  (it reads experimental). A red control with D1 green is a defect suspect: the fit did not reach
-  its limit. A defect suspect (D2 not shrinking, or inconclusive) for which D1 is green and the
-  inspection D3 directs finds no defect ends this way: the composition leaves `G65` and reads
+  Every gated row is a bias row, so no red row of this study is a finite-sample red:
+  `guide/studies.md` ("Red cells") keeps that reading for calibration rows, and `gating_findings`
+  (`tests/studies/mtp_study_tools.py`) reports a red property row here as a defect suspect
+  whatever its owner. The primary truth row could pass the gate's finite-sample branch only with
+  a plug-in SE ratio near one, which a trimmed fit does not have (about 0.38), and the reading does
+  not use that branch. The design test asserts that no owner row names this study. A defect (D1
+  fails, or the inspection D3 directs finds one) is fixed in this row with a witness that fails
+  before the fix, and the affected row is rerun under a fresh declaration that records the change;
+  it never ends as an owner row. Every other red gated row, a control included, whatever D2
+  reads, is a defect suspect and ends this way: the composition leaves `G65` and reads
   experimental, and the row returns to plan review with the D1 to D3 readings, because an
   unexplained bias with a green exact limit means the plan's account of the estimator is
-  incomplete; it never ends as an owner row (`guide/studies.md`, "Red cells").
+  incomplete. A red control with D1 green means the fit did not reach its limit. D2's outcome
+  goes to plan review as the diagnosis: *no bias at 4n* points at a chance red, *shrinking* at a
+  finite-sample bias, *not shrinking* at a limit the plan does not account for. A rerun follows
+  "Red cells": at most the affected row, and only when the diagnosis points at a code defect, so
+  no D2 reading alone buys one. It never ends as an owner row.
 - **Budget.** Pilot-measured; estimate 5 to 12 CPU-h on 4 cloud cores (16 hazard fits per
   replicate at n = 2,000, T = 3, four of them cross-fitted over five folds, at $R = 1{,}000$).
   The per-regimen walks run inside one fit, so the fit count is unchanged and the learners are
