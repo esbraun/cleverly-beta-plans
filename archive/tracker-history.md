@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X75 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 102 | X75 Data-tuned policies beyond the shipped tuned caps | plan rev 5, plan review done (`rows/X75/plan.md`): parts (a) to (f) and (g), `repeats` on the longitudinal population target; studies S1 `mtp-tuning-extensions` and S2 `point-mtp-tuning`; reviews `plan-review.md` (1 blocker, 6 major) `plan-review-2.md` (1 blocker, 3 major) `plan-review-3.md` (2 major) and `plan-review-4.md` (minors only), adopted | cloud thread "Plan X75 data-tuned policy extensions" | implementation on cleverly-tmle `claude/project-thread-8g37jr`, then implementation review |
+
+- 2026-11-29 00:5x: X75 own thread takes row 102; source audit done (Hjort and Pollard arXiv:1107.3806 read first-hand, Hubbard et al. 2016 Section 2 re-read); plan rev 1 written, plan review next.
+- 2026-11-29 01:1x: X75 plan review 1: amend then implement (1 blocker, 6 major, 10 minor); plan rev 2 adopts them; repeat review next.
+- 2026-11-29 01:xx: X75 repeat review of rev 2: amend then implement (1 blocker, 3 major); plan rev 3 adopts them; repeat review of rev 3 next. Row 102's next step, which the X80 rev 4 merge (9d57ce77) set to X80's branch, is restored.
+- 2026-11-29 02:xx: X75 repeat review of rev 3: amend then implement (0 blocker, 2 major); plan rev 4 adopts them; repeat review of rev 4 next.
+- 2026-11-29 02:xx: X75 repeat review of rev 4: implement (minors only); plan rev 5 folds them in; plan review done, implementation next.
+- 2026-11-29 18:1x: X75 merged as cleverly-tmle #901: parts (a) to (g), FittedPolicy, studies `point-mtp-tuning` (42/42) and `mtp-tuning-extensions` (27/27) registered, no red cells; row 102 closed.
+
 ### Fix-7 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
