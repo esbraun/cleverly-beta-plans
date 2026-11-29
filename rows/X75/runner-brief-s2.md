@@ -3,7 +3,7 @@
 This is a run-only task. Do not change code, thresholds, seeds, tests or artifacts in
 cleverly-tmle beyond committing what the run writes, do not change the plan, and do not rerun
 anything to change a result. Do not read the results against the plan: report the numbers, and
-the owner thread ("Build MTP data-tuned caps and policy extensions", row X75) reads them.
+the X75 owner thread reads them.
 
 ## Placement
 
