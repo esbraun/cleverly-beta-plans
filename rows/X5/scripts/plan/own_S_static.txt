@@ -1,0 +1,15 @@
+S static g1+q1      R=400 | ide: mean/ownSD -0.367 ownSD/effSD 1.027 | iie: mean/ownSD -0.021 ownSD/effSD 0.823 | ite: mean/ownSD -0.452 ownSD/effSD 1.114
+S static g1+b1      R=400 | ide: mean/ownSD -0.151 ownSD/effSD 1.009 | iie: mean/ownSD -0.164 ownSD/effSD 0.879 | ite: mean/ownSD -0.315 ownSD/effSD 0.992
+S static g2+b3      R=400 | ide: mean/ownSD +0.227 ownSD/effSD 1.022 | iie: mean/ownSD -0.720 ownSD/effSD 1.006 | ite: mean/ownSD -0.279 ownSD/effSD 0.998
+S static g1+p1      R=400 | ide: mean/ownSD +0.072 ownSD/effSD 1.024 | iie: mean/ownSD -1.482 ownSD/effSD 1.018 | ite: mean/ownSD -0.999 ownSD/effSD 1.113
+S static q1+b1      R=400 | ide: mean/ownSD -1.867 ownSD/effSD 1.026 | iie: mean/ownSD +0.119 ownSD/effSD 0.940 | ite: mean/ownSD -2.033 ownSD/effSD 1.181
+S static q2+p2      R=400 | ide: mean/ownSD +0.042 ownSD/effSD 1.027 | iie: mean/ownSD -0.106 ownSD/effSD 1.005 | ite: mean/ownSD -0.029 ownSD/effSD 1.035
+S static q1+p1      R=400 | ide: mean/ownSD +0.071 ownSD/effSD 1.078 | iie: mean/ownSD -0.074 ownSD/effSD 1.077 | ite: mean/ownSD +0.033 ownSD/effSD 1.077
+S static q3+p1      R=400 | ide: mean/ownSD +0.180 ownSD/effSD 1.267 | iie: mean/ownSD -0.056 ownSD/effSD 1.245 | ite: mean/ownSD +0.203 ownSD/effSD 1.184
+S static h1+b2      R=400 | ide: mean/ownSD +4.468 ownSD/effSD 0.808 | iie: mean/ownSD -155.959 ownSD/effSD 0.038 | ite: mean/ownSD -0.025 ownSD/effSD 1.041
+S static h2+b3      R=400 | ide: mean/ownSD -0.265 ownSD/effSD 1.004 | iie: mean/ownSD +0.386 ownSD/effSD 0.973 | ite: mean/ownSD -0.043 ownSD/effSD 1.027
+S static r1+b1      R=400 | ide: mean/ownSD -0.157 ownSD/effSD 0.956 | iie: mean/ownSD -0.416 ownSD/effSD 0.975 | ite: mean/ownSD -0.569 ownSD/effSD 0.914
+S static q3+L1u     R=400 | ide: mean/ownSD +0.585 ownSD/effSD 1.141 | iie: mean/ownSD -0.208 ownSD/effSD 1.200 | ite: mean/ownSD +0.627 ownSD/effSD 1.065
+S static q3         R=400 | ide: mean/ownSD +0.056 ownSD/effSD 1.141 | iie: mean/ownSD -0.110 ownSD/effSD 1.106 | ite: mean/ownSD -0.012 ownSD/effSD 1.143
+S static g1         R=400 | ide: mean/ownSD +0.038 ownSD/effSD 0.980 | iie: mean/ownSD -0.065 ownSD/effSD 0.870 | ite: mean/ownSD +0.004 ownSD/effSD 0.968
+S static b1         R=400 | ide: mean/ownSD +0.017 ownSD/effSD 1.038 | iie: mean/ownSD -0.073 ownSD/effSD 1.008 | ite: mean/ownSD -0.034 ownSD/effSD 1.040

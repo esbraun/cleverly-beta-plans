@@ -1,0 +1,10 @@
+C = 3.466: t_n = C n^-r, t(500) = 1 at r = 1/5
+  r=0.200 n=   500 t=1.000 ||g1-g||=0.1382 sqrt(n)||g1-g||^2=0.427 largest te[0.5] -0.042  (passes 126)
+  r=0.200 n=  2000 t=0.758 ||g1-g||=0.1073 sqrt(n)||g1-g||^2=0.515 largest te[0.5] -0.075  (passes 56)
+  r=0.200 n=  8000 t=0.574 ||g1-g||=0.0825 sqrt(n)||g1-g||^2=0.609 largest te[2.0] +0.126  (passes 24)
+  r=0.200 n= 32000 t=0.435 ||g1-g||=0.0630 sqrt(n)||g1-g||^2=0.711 largest te[2.0] +0.207  (passes 15)
+  r=0.333 n=   500 t=0.437 ||g1-g||=0.0632 sqrt(n)||g1-g||^2=0.089 largest te[2.0] +0.026  (passes 15)
+  r=0.333 n=  2000 t=0.275 ||g1-g||=0.0401 sqrt(n)||g1-g||^2=0.072 largest te[2.0] +0.032  (passes 9)
+  r=0.333 n=  8000 t=0.173 ||g1-g||=0.0253 sqrt(n)||g1-g||^2=0.057 largest te[2.0] +0.031  (passes 6)
+  r=0.333 n= 32000 t=0.109 ||g1-g||=0.0160 sqrt(n)||g1-g||^2=0.046 largest te[2.0] +0.026  (passes 4)
+largest bias at the bound-respecting t = 1, n = 2000: 0.084 SD; n at which it would reach 0.43 SD with t held fixed: 52368
