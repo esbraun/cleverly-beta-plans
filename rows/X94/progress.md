@@ -8,6 +8,6 @@
   (PR A work in progress: torch core, MLP learners, CI job).
 - Open runs: none.
 - PR A: implementation reviews 1 to 3 in `impl-review-a.md`, clean after the third.
-- S-a declared at cleverly-tmle 70c035f93; design review 1 (`design-review-sa.md`) and 2 (`design-review-sa-2.md`, queue after fixes). Pilot at 1,600 draws: missing__mlp SE ratio 1.038 ± 0.019, diagnosed as the outcome network's finite-sample error, no defect. Fixes at ddb8c41c0 (R = 2,800, oracle 4,800); a conservative-SE reading at 6223c35ea awaits Eric's approval (`guide-proposal-conservative-se.md`).
+- S-a declared at cleverly-tmle 70c035f93; design reviews 1 and 2 (`design-review-sa*.md`). Pilot at the old ReLU defaults: missing__mlp SE ratio 1.038 ± 0.019 (outcome network error, no defect). Eric chose to retune the defaults rather than add a conservative reading (proposal in `guide-proposal-conservative-se.md`, not adopted). New defaults at d3582cc4f (review 4 in `impl-review-a.md`: fix then merge, minors only). S-a re-pilot at the new defaults running; design review 3 follows.
 - PR B (`HazardNetwork`): local branch `x94-part-b` from PR A's head. Reviews 1 and 2 in `impl-review-b.md`; review 2 clean, its minor and nits fixed at 5d5f04259. Next: declare S-b (T = 4) and its design review.
-- Next step: Eric's decision on the conservative-SE reading, then the S-a runner brief; S-b declaration and pilot.
+- Next step: S-a re-pilot and design review 3; S-b bias diagnosis (pilot: about 0.5 SD targeted bias on the arm-1 risks).

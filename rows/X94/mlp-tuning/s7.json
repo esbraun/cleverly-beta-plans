@@ -1,0 +1,2 @@
+{"laws": ["friedman","kang_schafer","sines"], "tasks": ["reg","clf"], "ns": [2000], "seeds": [0,1,2],
+ "configs": {"relu_p20": {"lr": 1e-3, "patience": 20}, "relu_p100": {"lr": 1e-3, "patience": 100}}}

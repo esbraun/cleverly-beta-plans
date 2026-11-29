@@ -1,0 +1,6 @@
+{"laws": ["friedman","kang_schafer","sines"], "tasks": ["reg","clf"], "ns": [500, 2000, 10000], "seeds": [6,7,8,9,10,11],
+ "configs": {
+  "base": {},
+  "silu_lr3e-3": {"act": "silu", "lr": 3e-3},
+  "silu_lr3e-3_p40": {"act": "silu", "lr": 3e-3, "patience": 40}
+ }}

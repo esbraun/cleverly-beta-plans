@@ -1,0 +1,17 @@
+{"laws": ["friedman","kang_schafer","sines"], "tasks": ["reg","clf"], "ns": [2000], "seeds": 2,
+ "configs": {
+  "base": {},
+  "wd1e-2": {"weight_decay": 1e-2},
+  "wd1e-1": {"weight_decay": 1e-1},
+  "h128x2": {"hidden": [128,128]},
+  "h256x2": {"hidden": [256,256]},
+  "h64x3": {"hidden": [64,64,64]},
+  "h128x3": {"hidden": [128,128,128]},
+  "b32": {"batch_size": 32},
+  "b64": {"batch_size": 64},
+  "b256": {"batch_size": 256},
+  "lr3e-4p50": {"lr": 3e-4, "patience": 50},
+  "lr3e-3": {"lr": 3e-3},
+  "p50": {"patience": 50},
+  "vf0.1": {"validation_fraction": 0.1}
+ }}

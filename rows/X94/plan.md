@@ -1,9 +1,9 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 2.3, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
+Rev 2.4, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
 `plan-review-3.md` with verdict "implement"; each review's remediation table says where its
 findings landed; rev 2.3 takes the refusal code `API_REDIRECTION` and the `learners` plot condition of section
-6.1 from PR B reviews 1 and 2, `impl-review-b.md`)
+6.1 from PR B reviews 1 and 2, `impl-review-b.md`; rev 2.4 the retuned MLP defaults of section 3.3)
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit. Row branch in
 both repos: `claude/project-thread-uaoq5d` (part branches named in `progress.md` as they open).
@@ -299,9 +299,9 @@ fit, and the studies need no estimated-index cell for this reason.
 
 ### 3.3 Part (a): `src/cleverly/learners/torch/mlp.py` (new)
 
-`TorchMLPRegressor(hidden=(64, 64), lr=1e-3, weight_decay=1e-4, batch_size=128,
-max_epochs=500, patience=20, validation_fraction=0.2, random_state=None)` and
-`TorchMLPClassifier(...)` with the same arguments. ReLU layers, no dropout or batch norm (they make
+`TorchMLPRegressor(hidden=(64, 64), activation="silu", lr=3e-3, weight_decay=1e-4, batch_size=128,
+max_epochs=500, patience=40, validation_fraction=0.2, random_state=None)` and
+`TorchMLPClassifier(...)` with the same arguments. SiLU layers (`activation="relu"` is available), no dropout or batch norm (they make
 the predictions depend on batch composition and mode). Regressor: squared-error loss on the
 standardized target. Classifier: softmax cross-entropy over `classes_` (binary uses one logit);
 `predict_proba`, `predict`, `classes_`; a single class predicts that class with probability one,
@@ -314,7 +314,13 @@ adaptive, which is right. The fitted learner records `n_epochs_`, `best_epoch_` 
 Why these defaults: two hidden layers of 64 units is the smallest standard MLP that represents the
 interaction laws of the study with room; early stopping on a held-out fifth of the training fold is
 the regularization Kvamme and Borgan use (Sec 2.2) and keeps every choice inside the training fold;
-weight decay `1e-4` and Adam's default rate are the common defaults. The study measures exactly
+weight decay `1e-4` is the common default. Rev 2.4: the first S-a pilot showed the ReLU net at
+Adam's default rate under-fitting the outcome (RMSE 0.26 against Q0 at n = 2,000, a reported SE
+about 4% conservative). Eric chose to retune before the run. SiLU, `lr=3e-3` and `patience=40` were
+chosen on three development laws that are not the S-a law (Friedman #1, Kang–Schafer, sines; n =
+500, 2,000, 10,000; evidence in `rows/X94/mlp-tuning/`, reviewed in `impl-review-a.md` review 4).
+SiLU is outside the ReLU class of Farrell, Liang and Misra, so their rate result does not cover the
+default; the docs say so. The study measures exactly
 these defaults (section 5), and the docs say a user who changes them leaves the measured
 configuration.
 
