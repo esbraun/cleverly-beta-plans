@@ -111,3 +111,14 @@ implementation.
 
 Sections the rev 8.3 diff leaves unchanged, the static family's sizing and screen, and Eric's
 calibration route.
+
+## Remediation (rev 8.4)
+
+| finding | decision | section changed | reason |
+| --- | --- | --- | --- |
+| Minor 1 | adopted (the first fix) | 5.4 `interval_calibration`, Cost; `scripts/plan/ipsi_r83.py` and `ipsi_r83.txt` | The need now spans both legs. It is the smallest multiple of 400, at least 8,000, at which the 22 rows' SE and coverage legs together pass with at least 0.95, at each row's max(0.572, ĉᵢ) and screened coverage. The coverage part is capped at 15,600, the R the budget covers; the SE part has no cap. The rule still never refuses. Joint needs from `ipsi_r83.txt`, for six rows (two rows) at 0.936, 0.934, 0.932 and 0.930: 8,000, 8,800, 12,000 and 15,600 (8,000, 8,000, 10,000 and 14,400). At the cap, the design test records the coverage leg's pass as the designed chance of a coverage defect suspect. The cost figures do not change: central R = 8,000, with a worst case of 269 h at 8,000 and 280 h at 15,600. |
+| Minor 2 | adopted | `plan-review-10.md` remediation, minor 4 row | The row now says rev 8.3 landed on plans `main` as merge `a2e9fbb0` (PR #1079). Rev 8.4 is committed on `claude/project-thread-6opwy9` and is not pushed. |
+| Nit 1 | adopted | 5.1 "At the run a row reads" | The text now reads "at every R that the rules of 5.1 and 5.4 pick, for every row c". The bound is now that twice the half-width is 0.064 or less (`check83.txt`). |
+| Nit 2 | adopted | 5.1 conservative-reading bullet; 5.4 | "Red with 0.83/0.96" now reads "a defect suspect with 0.83/0.96". |
+| Nit 3 | adopted | 5.4 Cost | The text now reads "covers the worst case at any calibration R up to 15,600". |
+| Nit 4 | adopted | Appendix A | `ipsi_r_size.py` is now described as the SE-leg pass by τ, R and c. `ipsi_r83.py` and `ipsi_r83.txt` are added to the list. |
