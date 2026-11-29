@@ -152,11 +152,36 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 
 - Commits 3df2691d8 (B1, B2), 990e57b6e (M1, M2), f48a0c4f5 (M3), a11b45e05 (minors 2, 4, 5),
   36d0caaf1 (minor 5 sibling), 30e6cdeca (M4, nits 2, 3), pushed. Table in impl-review.md.
-- Deviation (minor 6): `_support` reads the df of the design and of each declared baseline
-  stratum, not the smallest `estimate_df` (plan 3.4). The support key is built before the fit,
-  and each estimate's df is capped by those same counts; they agree on every shipped target.
+- ~~Deviation (minor 6): ... they agree on every shipped target.~~ Wrong (impl-review-2 M1): an
+  indicator projection over 6 PSUs reads df 3 on a df-32 design. Fixed in 1555ed665: the key
+  still reads the design and baseline strata, and `support_for` names the floor for any
+  estimate whose own `reference_df` is below it, which meets plan 3.4.
 - Validation: ruff and mypy clean; test_replicate_weights 114 passed; docs, prose, links, API,
   settings, docs_map, docs_impact, refusal codes, crossfit and fold, summary contract, status
   registry and cluster jackknife files passed; `python -m tests.prose` clean; docs_impact PASS;
   nox -s docs succeeded.
 - No study registered: S1 still gates the refit floor and every replicate row.
+
+## 2026-11-29: impl-review-2 remediation
+
+- Commits 1555ed665 (M1, minors 1-2) and ef42973a6 (minor 3, nits 1-4), pushed. Table in
+  impl-review-2.md. Each new witness was checked against its mutation (source copied with its
+  sha256, restored, hash checked).
+- Validation: ruff and mypy clean; test_replicate_weights 116 passed; links, prose, docs_map,
+  summary contract, status registry and refusal codes passed; tests.prose clean; docs_impact
+  PASS; nox -s docs succeeded.
+
+## 2026-11-29: impl-review-3 remediation
+
+- Commit 94e756ac5 (B1, nit 1), merged with origin (already up to date) and pushed. Table in
+  impl-review-3.md. Mutation check done with sha256 restore. Targeted tests (replicate, score
+  assessment, compositions design, docs API and links, summary contract, refusal codes): 9946
+  passed; docs_impact PASS.
+- Two untracked S1 files from the other agent (`tests/studies/replicate_weight_*.py`) sit in the
+  worktree. They were not committed. `ruff check` flags RUF022 in `replicate_weight_laws.py`.
+
+## 2026-11-29: impl-review-4 remediation
+
+- Commit 143c33e95 (m1, m2), merged with origin (already up to date) and pushed. Both mutations
+  fail the new L=6 case, and the source was restored and its hash checked. Targeted tests: 3674
+  passed. The untracked S1 files `tests/studies/replicate_weight_*.py` were left uncommitted.
