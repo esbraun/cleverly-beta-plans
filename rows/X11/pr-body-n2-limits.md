@@ -144,6 +144,16 @@ bound's strength fails 18, 19, 3, 2 and 3 tests.
 - `tests/unit/test_check_summaries.py` names the five new axes in its plain-phrase check and
   adds two cases that reach them. `tests/unit/test_sensitivity_limit_coverage_registry.py` passes
   the new strength argument of `_limit_reading`.
+- The study joins the screens that list every registered study: a `neutral` row in
+  `tests/canonical/interval-audit-screen.csv` (no flip), and in
+  `tests/studies/evidence/asymmetric_audit.py` the sets `BOUND_END_STUDIES` (its rows are ends
+  of a sensitivity bound) and `CURRENT` (run under the shipped intervals), with its `current`
+  row in `asymmetric-audit-screen.csv`. `_support_rows.EXEMPT_STUDIES` exempts it beside
+  `ovb-limit-coverage`, since its limits are read through `VERDICT_EVIDENCE`.
+- `tests/unit/test_refusal_codes.py` builds the study harness's `LimitRefused` with its own
+  arguments (it already pickles through `__reduce__`), and
+  `tests/unit/test_rule_widened_interval.py` points its margin mutation at `_clamped_limit`,
+  where PR 2 moved the margin; the mutated run still fails.
 - The pins of the removed refusals in the learned-rule test files now assert that the limits run,
   and the tutorial check pins the tutorial's limits as descriptive.
 

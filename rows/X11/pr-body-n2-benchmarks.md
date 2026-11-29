@@ -1,4 +1,10 @@
-## Benchmark learned-rule values and the value of the optimal rule (X11 part (n2), PR 3 of 3)
+<!-- claude-projects-attribution: {"github_login":"esbraun"} -->
+_Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_013CscbJrJhves7imeu355zq?thread=cmsg_013CscbJrJhves7imeu355zqCgia7Y3wny5shHjyvr3WED)_
+
+Row X11 (n2), PR 3 of 3: `benchmark()` on learned-rule values and a uniform benchmark of the value
+of the optimal rule. With it the (n2) row leaves the roadmap.
+
+## What this changes
 
 Claim: with every fold rule of every split held fixed, a learned-rule value is the regime
 functional of $g^\star = \sum_v \omega_v 1\{a = d_v\}$. When no rule reads a dropped covariate
@@ -42,6 +48,18 @@ gated on the default covariate, not the named one (`assessment._require_call`). 
 reads a positional argument as the keyword. `test_capability_row_predicates.py` pinned the old
 message and now pins the gated sentence on both routes.
 
+The uniform gain is biased upward in finite samples: the supremum turns estimation error into a
+gain, so an independent noise covariate read 0.060 at n = 400 against 0.052 for `W2`. The note
+and both docs pages say so.
+
+## Evidence
+
+No study is registered here, and no registered study's results move: no estimate, bound or limit
+changes, and the benchmark of every other fit is unchanged. The benchmark of a learned-rule value
+reads the shipped gains at the combined representer, so it borrows the bound's evidence; the
+limits of the bound it feeds read the `learned-rule-ovb-limits` rows of #894 as before. The
+uniform benchmark carries no study, and its gain is a point reading.
+
 Witnesses (CLAUDE.md "exact-law checks are blind"):
 
 - W12 (`test_learned_rule_bound.py`): on an EP rule of `W1`, with one split, two splits and in
@@ -74,38 +92,65 @@ Witnesses (CLAUDE.md "exact-law checks are blind"):
   M8 keeps `optimal_rule` (known $g$) and the learned-rule kinds whose rules read `W1`, under the
   signature "this fit's learned rules read".
 
-Deviation from plan rev 5, section 7: the plan removes the (n2) roadmap row in this PR, assuming
-PR 2 brought the limits' study. This branch is cut from `claude/x11-n2-limits` (1600256), which
-has no study, so the row keeps the limits' study and drops only the benchmark. The row leaves when
-the study PR merges. `roadmap-delivered.md` gains "X11 part (n2), the benchmark".
-
-Found on the base and fixed here: the treatment-rules tutorial's semantic check still expected
-`bound.ci_lower` to raise, which PR 2's limits ended, so the slow notebook test failed on
-1600256. The check now pins the limits as descriptive and the benchmark's refusal 2. The
-tutorial's main path stood at 2,018 words against the 2,000 budget on the base; moving the limits
-sentence into the Details dropdown brings it under with the new benchmark sentence.
-
 S5 note (diagnosis only, no code change): at the S5 study's $z = 0$ the fold-norm scale runs low
 by about 0.6% at n = 2,000, from the curvature of the square root and the doubly robust remainder
 of each fold's norm, both $O(1/n)$. That moves the necessity end about 0.05 SD toward the
 estimate, and the shift halves by n = 8,000 (`rows/X11/s5-bias-diagnosis.md`).
 
-No registered study's results move: no estimate, bound or limit changes, and the benchmark of
-every other fit is unchanged.
+## Shared tests edited
+
+- `tests/unit/_capability_sweep_support.py`: every estimated-$g$ optimal kind answers `benchmark`
+  with a `LinearRegression` `nu_regressor`; the new kinds `learned_rule_ep_benchmark` and
+  `optimal_rule+ep_sieve`; M8 keeps the known-$g$ optimal kind and the learned-rule kinds whose
+  rules read `W1`, under the signature "this fit's learned rules read".
+- `tests/unit/test_capability_row_predicates.py` pinned the old message of the positional
+  `benchmark` call and now pins the gated sentence on both routes.
+- `test_learned_rule_optimal.py`, `test_learned_rule_optimal_compositions.py` and
+  `test_learned_rule_refusals.py`: the pins of the removed benchmark refusals now assert that the
+  uniform benchmark runs, or that refusal 2 is the row's reason with no roadmap pointer.
+- `tests/unit/test_sensitivity_summaries.py` names the new `uniform_benchmark` note.
+- `tests/unit/tutorial_semantics/treatment_rules.py` pins refusal 2 on the tutorial's learned rule,
+  beside PR 2's pin of the limits as descriptive.
+
+## Docs
+
+Updated: `validation-methods.md` (the benchmarks of learned-rule values and the uniform
+benchmark), `point-treatment-tmle.md`, `scope-and-refusals.md`, `evidence.md`,
+`hard-stop-review.md`, `user-guide/learned-rules.md`, `development/example-notebooks.md`, and the
+markdown of `examples/treatment-rules.ipynb`. The tutorial keeps PR 2's sentence about the
+coverage study and states refusal 2; its main path stays under the 2,000-word budget because the
+limits sentence moved into the Details dropdown. `roadmap.md` drops the (n2) rows and the "part
+(n2) remains" sentences, since this PR ships the last part, and `roadmap-delivered.md` records
+X11 part (n2) whole: the limits, their study (#894) and the benchmark. Each other page
+`docs_impact` lists is waived below.
+
+## Checks
+
+- `ruff format --check .`, `ruff check .`: clean. `mypy` on `src/cleverly/sensitivity`,
+  `interventions/learned.py`, `assessment.py`, `plotting/_confounding.py` and
+  `_summary/vocabulary.py`: no issues.
+- Before the merge of main: the review fixes passed the targeted suites with the learned and
+  optimal sweep kinds and every mutation (5789 passed, 1 skipped), and the re-review fixes 1310
+  passed; the two M1 source mutations fail 8 and 2 tests, and the r2-m1 mutation fails 2.
+- After the merge of main (#894's registration; the conflicts in `example-notebooks.md`,
+  `roadmap.md` and `roadmap-delivered.md` kept both sides):
+  - this PR's test files, the capability predicates, the `learned-rule-ovb-limits` registry and
+    design tests, `test_check_summaries`, the limit-coverage registry, `test_rule_widened_interval`,
+    `test_refusal_codes`, `test_support_rows`, the asymmetric and interval audits,
+    `test_study_provenance`, the documentation tests and the tutorial semantics: 9093 passed;
+  - `test_capability_row_sweep.py -k "learned or optimal"`: 435 passed;
+  - `test_documentation_runtime.py -k treatment-rules -m slow`: passed.
+- `nox -s docs` on a clean `_build` (and fresh autosummary stubs) succeeded.
+  `python -m tests.prose` left no unjudged finding, and the ledger did not change.
+- `python -m tests.docs_impact --worktree --body-file` on this body: PASS.
+- The fast suite was not run in the cloud; CI runs it.
 
 Docs-waiver: docs/api/plotting.md: the API page names no learned-rule contour and the confounding plot's signature is unchanged
 Docs-waiver: docs/user-guide/assessment.md: the benchmark row still needs explicit covariates, and the guide names no positional call or learned-rule fit
 Docs-waiver: docs/user-guide/estimands.md: it names no benchmark of a learned rule
 Docs-waiver: docs/user-guide/plots.md: it describes benchmark marks on a contour in general, which stays true for the uniform record
 Docs-waiver: docs/user-guide/policies.md: it names no benchmark of a learned rule
-Docs-waiver: docs/user-guide/refutation.md: no refutation changes; the route is the shared learned.py module
 Docs-waiver: docs/user-guide/sensitivity.md: its benchmark text covers ordinary fits and stays true; learned-rules.md carries the learned-rule condition
-
-The uniform gain is biased upward in finite samples: the supremum turns estimation error into a
-gain, so an independent noise covariate read 0.060 at n = 400 against 0.052 for `W2`. The note
-and both docs pages say so.
-
-pytest (targeted): see the verification list in the progress entry.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
