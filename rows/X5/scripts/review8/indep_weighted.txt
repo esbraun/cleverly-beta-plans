@@ -1,0 +1,5 @@
+plan: max |P D(eta~)| over 17 configurations x 3 blocks = 2.12e-16
+      configurations with |theta~ - theta| < 1e-12: ['none', 'g', 'q', 'pm', 'r', 'b', 'g+pm', 'g+r', 'q+pm', 'q+r', 'pm+r']
+M6  : max |P D(eta~)| over 17 configurations x 3 blocks = 3.72e-02
+M8  : max |P D(eta~)| over 17 configurations x 3 blocks = 1.90e-02
+Mv  : max |P D(eta~)| over 17 configurations x 3 blocks = 2.29e-16

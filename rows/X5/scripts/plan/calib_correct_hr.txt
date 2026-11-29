@@ -1,0 +1,80 @@
+S n=2000 draws 1000
+ arm study: 1000 fits, 0 refused
+  theta11  SE ratio 0.977 (0.022)  cov 0.947 (0.007)  SD/eff 1.046 (0.023)  SE/eff 1.022  bias/SD +0.001
+  theta10  SE ratio 1.032 (0.026)  cov 0.953 (0.007)  SD/eff 0.943 (0.023)  SE/eff 0.973  bias/SD -0.010
+  theta00  SE ratio 1.071 (0.024)  cov 0.959 (0.006)  SD/eff 0.947 (0.021)  SE/eff 1.014  bias/SD +0.004
+  ide      SE ratio 1.052 (0.023)  cov 0.957 (0.006)  SD/eff 0.938 (0.020)  SE/eff 0.987  bias/SD -0.011
+  iie      SE ratio 1.032 (0.023)  cov 0.955 (0.007)  SD/eff 0.916 (0.020)  SE/eff 0.945  bias/SD +0.016
+  ite      SE ratio 1.017 (0.020)  cov 0.963 (0.006)  SD/eff 1.001 (0.019)  SE/eff 1.018  bias/SD -0.002
+  ide_rr   SE ratio 1.058 (0.021)  cov 0.958 (0.006)  SD/eff 0.940 (0.019)  SE/eff 0.994  bias/SD -0.013
+  iie_rr   SE ratio 1.036 (0.023)  cov 0.954 (0.007)  SD/eff 0.914 (0.020)  SE/eff 0.947  bias/SD +0.033
+  ite_rr   SE ratio 1.036 (0.022)  cov 0.967 (0.006)  SD/eff 0.983 (0.021)  SE/eff 1.018  bias/SD +0.006
+ arm param: 1000 fits, 0 refused
+  theta11  SE ratio 0.976 (0.023)  cov 0.945 (0.007)  SD/eff 1.034 (0.024)  SE/eff 1.010  bias/SD -0.004
+  theta10  SE ratio 1.010 (0.024)  cov 0.952 (0.007)  SD/eff 0.986 (0.023)  SE/eff 0.995  bias/SD -0.023
+  theta00  SE ratio 1.058 (0.024)  cov 0.961 (0.006)  SD/eff 0.954 (0.022)  SE/eff 1.009  bias/SD +0.008
+  ide      SE ratio 1.033 (0.022)  cov 0.958 (0.006)  SD/eff 0.970 (0.021)  SE/eff 1.002  bias/SD -0.024
+  iie      SE ratio 1.008 (0.023)  cov 0.944 (0.007)  SD/eff 0.979 (0.022)  SE/eff 0.987  bias/SD +0.028
+  ite      SE ratio 1.014 (0.020)  cov 0.963 (0.006)  SD/eff 0.996 (0.019)  SE/eff 1.010  bias/SD -0.009
+  ide_rr   SE ratio 1.038 (0.021)  cov 0.960 (0.006)  SD/eff 0.967 (0.019)  SE/eff 1.005  bias/SD -0.027
+  iie_rr   SE ratio 1.008 (0.022)  cov 0.947 (0.007)  SD/eff 0.978 (0.022)  SE/eff 0.986  bias/SD +0.047
+  ite_rr   SE ratio 1.029 (0.022)  cov 0.963 (0.006)  SD/eff 0.982 (0.021)  SE/eff 1.011  bias/SD +0.000
+S0 n=2000 draws 1000
+ arm study: 1000 fits, 0 refused
+  theta11  SE ratio 1.016 (0.023)  cov 0.948 (0.007)  SD/eff 0.990 (0.022)  SE/eff 1.006  bias/SD -0.049
+  theta10  SE ratio 1.007 (0.024)  cov 0.954 (0.007)  SD/eff 1.021 (0.024)  SE/eff 1.029  bias/SD -0.012
+  theta00  SE ratio 0.978 (0.021)  cov 0.944 (0.007)  SD/eff 1.027 (0.023)  SE/eff 1.005  bias/SD -0.012
+  nde      SE ratio 1.003 (0.022)  cov 0.955 (0.007)  SD/eff 1.018 (0.022)  SE/eff 1.021  bias/SD -0.002
+  nie      SE ratio 0.974 (0.022)  cov 0.939 (0.008)  SD/eff 1.066 (0.024)  SE/eff 1.038  bias/SD -0.040
+  nte      SE ratio 0.996 (0.022)  cov 0.948 (0.007)  SD/eff 1.009 (0.022)  SE/eff 1.006  bias/SD -0.026
+ arm param: 1000 fits, 0 refused
+  theta11  SE ratio 1.016 (0.022)  cov 0.948 (0.007)  SD/eff 0.990 (0.022)  SE/eff 1.006  bias/SD -0.049
+  theta10  SE ratio 0.988 (0.022)  cov 0.953 (0.007)  SD/eff 1.021 (0.023)  SE/eff 1.009  bias/SD -0.015
+  theta00  SE ratio 0.978 (0.023)  cov 0.944 (0.007)  SD/eff 1.027 (0.024)  SE/eff 1.005  bias/SD -0.012
+  nde      SE ratio 0.992 (0.024)  cov 0.949 (0.007)  SD/eff 1.017 (0.024)  SE/eff 1.008  bias/SD -0.004
+  nie      SE ratio 0.980 (0.023)  cov 0.942 (0.007)  SD/eff 1.039 (0.025)  SE/eff 1.018  bias/SD -0.036
+  nte      SE ratio 0.996 (0.021)  cov 0.948 (0.007)  SD/eff 1.009 (0.021)  SE/eff 1.006  bias/SD -0.026
+Sv n=2000 draws 1000
+ arm study: 1000 fits, 0 refused
+  theta11  SE ratio 0.970 (0.022)  cov 0.945 (0.007)  SD/eff 1.055 (0.023)  SE/eff 1.023  bias/SD -0.022
+  theta10  SE ratio 0.978 (0.021)  cov 0.952 (0.007)  SD/eff 1.072 (0.023)  SE/eff 1.049  bias/SD +0.005
+  theta00  SE ratio 1.065 (0.025)  cov 0.954 (0.007)  SD/eff 0.960 (0.022)  SE/eff 1.023  bias/SD -0.036
+  ide      SE ratio 1.027 (0.023)  cov 0.956 (0.006)  SD/eff 1.015 (0.023)  SE/eff 1.042  bias/SD +0.026
+  iie      SE ratio 1.003 (0.022)  cov 0.943 (0.007)  SD/eff 1.054 (0.024)  SE/eff 1.057  bias/SD -0.031
+  ite      SE ratio 1.044 (0.025)  cov 0.958 (0.006)  SD/eff 0.981 (0.023)  SE/eff 1.024  bias/SD +0.010
+ arm param: 1000 fits, 0 refused
+  theta11  SE ratio 0.960 (0.022)  cov 0.941 (0.007)  SD/eff 1.050 (0.024)  SE/eff 1.008  bias/SD -0.022
+  theta10  SE ratio 0.971 (0.022)  cov 0.948 (0.007)  SD/eff 1.045 (0.023)  SE/eff 1.015  bias/SD -0.001
+  theta00  SE ratio 1.057 (0.023)  cov 0.956 (0.006)  SD/eff 0.953 (0.021)  SE/eff 1.008  bias/SD -0.040
+  ide      SE ratio 1.023 (0.023)  cov 0.949 (0.007)  SD/eff 0.991 (0.022)  SE/eff 1.013  bias/SD +0.024
+  iie      SE ratio 1.003 (0.021)  cov 0.945 (0.007)  SD/eff 1.022 (0.021)  SE/eff 1.025  bias/SD -0.023
+  ite      SE ratio 1.030 (0.023)  cov 0.958 (0.006)  SD/eff 0.979 (0.022)  SE/eff 1.009  bias/SD +0.013
+S_cont n=2000 draws 1000
+ arm study: 1000 fits, 0 refused
+  theta11  SE ratio 0.940 (0.023)  cov 0.937 (0.008)  SD/eff 1.082 (0.026)  SE/eff 1.016  bias/SD +0.040
+  theta10  SE ratio 0.987 (0.022)  cov 0.951 (0.007)  SD/eff 0.989 (0.022)  SE/eff 0.975  bias/SD +0.059
+  theta00  SE ratio 0.981 (0.021)  cov 0.957 (0.006)  SD/eff 1.032 (0.022)  SE/eff 1.012  bias/SD +0.029
+  ide      SE ratio 0.975 (0.021)  cov 0.939 (0.008)  SD/eff 1.010 (0.022)  SE/eff 0.985  bias/SD +0.033
+  iie      SE ratio 1.002 (0.022)  cov 0.948 (0.007)  SD/eff 0.963 (0.021)  SE/eff 0.966  bias/SD -0.036
+  ite      SE ratio 0.977 (0.022)  cov 0.930 (0.008)  SD/eff 1.039 (0.023)  SE/eff 1.016  bias/SD +0.007
+ arm param: 1000 fits, 0 refused
+  theta11  SE ratio 0.934 (0.022)  cov 0.931 (0.008)  SD/eff 1.081 (0.025)  SE/eff 1.009  bias/SD +0.039
+  theta10  SE ratio 0.976 (0.024)  cov 0.948 (0.007)  SD/eff 1.030 (0.028)  SE/eff 1.005  bias/SD +0.049
+  theta00  SE ratio 0.973 (0.020)  cov 0.953 (0.007)  SD/eff 1.035 (0.021)  SE/eff 1.008  bias/SD +0.026
+  ide      SE ratio 0.965 (0.025)  cov 0.940 (0.008)  SD/eff 1.044 (0.029)  SE/eff 1.008  bias/SD +0.027
+  iie      SE ratio 0.995 (0.027)  cov 0.946 (0.007)  SD/eff 1.010 (0.031)  SE/eff 1.006  bias/SD -0.026
+  ite      SE ratio 0.970 (0.021)  cov 0.937 (0.008)  SD/eff 1.040 (0.023)  SE/eff 1.010  bias/SD +0.008
+study  27 rows: chi2 SE leg 59.7, coverage leg 40.6 (df 27); tau SE 0.0258, coverage 0.0047
+study  central  rho=0.0: P(ready passes, pre-route rule) 0.000; refused by law S 1.000, S0 0.939, S_cont 1.000, Sv 1.000
+study  central  rho=0.5: P(ready passes, pre-route rule) 0.000; refused by law S 1.000, S0 0.935, S_cont 1.000, Sv 1.000
+study  half     rho=0.0: P(ready passes, pre-route rule) 0.000; refused by law S 0.984, S0 0.263, S_cont 0.925, Sv 0.766
+study  half     rho=0.5: P(ready passes, pre-route rule) 0.002; refused by law S 0.928, S0 0.241, S_cont 0.877, Sv 0.746
+study  eb       rho=0.0: P(ready passes, pre-route rule) 0.000; refused by law S 0.992, S0 0.166, S_cont 0.834, Sv 0.785
+study  eb       rho=0.5: P(ready passes, pre-route rule) 0.002; refused by law S 0.954, S0 0.139, S_cont 0.762, Sv 0.780
+param  27 rows: chi2 SE leg 47.7, coverage leg 35.9 (df 27); tau SE 0.0195, coverage 0.0038
+param  central  rho=0.0: P(ready passes, pre-route rule) 0.000; refused by law S 1.000, S0 0.800, S_cont 1.000, Sv 1.000
+param  central  rho=0.5: P(ready passes, pre-route rule) 0.000; refused by law S 1.000, S0 0.749, S_cont 1.000, Sv 1.000
+param  half     rho=0.0: P(ready passes, pre-route rule) 0.001; refused by law S 0.888, S0 0.126, S_cont 0.944, Sv 0.761
+param  half     rho=0.5: P(ready passes, pre-route rule) 0.004; refused by law S 0.794, S0 0.102, S_cont 0.899, Sv 0.775
+param  eb       rho=0.0: P(ready passes, pre-route rule) 0.048; refused by law S 0.596, S0 0.035, S_cont 0.727, Sv 0.543
+param  eb       rho=0.5: P(ready passes, pre-route rule) 0.084; refused by law S 0.460, S0 0.032, S_cont 0.650, Sv 0.544

@@ -1,0 +1,8 @@
+conservative reading at R = 8,000, c = 0.572 (SE-ratio SD 0.0085), coverage at 0.95:
+  true SE ratio 1.00: calibrated 1.000, conservative 0.000, red 0.000
+  true SE ratio 1.02: calibrated 1.000, conservative 0.000, red 0.000
+  true SE ratio 1.03: calibrated 0.984, conservative 0.016, red 0.000
+  true SE ratio 1.05: calibrated 0.417, conservative 0.583, red 0.000
+  true SE ratio 1.07: calibrated 0.005, conservative 0.990, red 0.005
+  true SE ratio 1.10: calibrated 0.000, conservative 0.166, red 0.834
+  true SE ratio 1.12: calibrated 0.000, conservative 0.000, red 1.000
