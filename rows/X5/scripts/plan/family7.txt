@@ -26,5 +26,11 @@ pilot is assumed to read the same |mean| at R_p = 4,000:
 share 0.003: largest |mean| of the cliff row at R_p = 4,000 that stays declared within R_max: 0.164 (b_u at 4,000 reaches 0.25 at 0.209)
 share 0.005: largest |mean| of the cliff row at R_p = 4,000 that stays declared within R_max: 0.146 (b_u at 4,000 reaches 0.25 at 0.209)
 
+share update (drivers at s = 0.005; extended pilot assumed to read the same |mean|):
+  cliff 0.150, s 0.003 -> 0.005: drivers [('S', 'h1+r1', 4)]; family with every driver read at R_max 0.9556; read [('S', 'h1+r1', 4)]; R 5600
+  cliff 0.150 + 3 rows +0.03, s 0.003 -> 0.005: drivers [('S', 'q1+h1', 4), ('S', 'h1+r1', 4), ('S', 'h1+p1', 4), ('S0', 'h1+p1', 4)]; family with every driver read at R_max 0.9891; read [('S', 'q1+h1', 4)]; R 5200
+  cliff 0.150 + 3 rows +0.03, s 0.003 -> 0.004: drivers [('S', 'q1+h1', 4), ('S', 'h1+r1', 4), ('S', 'h1+p1', 4), ('S0', 'h1+p1', 4)]; family with every driver read at R_max 0.9918; read []; R 5200
+  cliff 0.160 + 3 rows +0.02, s 0.003 -> 0.004: drivers [('S', 'h1+r1', 4), ('S', 'q1+h1', 4), ('S', 'h1+p1', 4)]; family with every driver read at R_max 0.9651; read [('S', 'h1+r1', 4)]; R 5200
+
 IPSI cost: central 199300 equivalents, 138.4 CPU-h; at R_max 231700 (160.9 h); worst case with 27 extended pilots 339700 (235.9 h)
 static cost: central 129000 equivalents, 53.8 CPU-h; worst case at R_max with 35 extended pilots 339000 (141.2 h)
