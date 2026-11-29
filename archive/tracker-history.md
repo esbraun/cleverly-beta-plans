@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X116 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 86 | X116 Technical reference: method pages | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); plan `rows/X116/plan.md` | none | W1 delivered in cleverly-tmle #891 (X6 bootstrap registration); close-row X116 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D11 | X116 Technical reference: method pages | docs | all five PRs merged; W1 delivered in #891; close-row next |
+
 ### X128 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
