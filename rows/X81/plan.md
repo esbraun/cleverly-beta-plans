@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -291,27 +291,45 @@ Nothing in it concerns several bounds, choosing a bound, or a curve.
      $\lvert \operatorname{clip}(g) - g_0 \rvert \le \lvert g - g_0 \rvert$ row by row, for the
      clipped initial $g_n$ and for the final clip of the tilt alike (arm 0's factor moves by the
      same amount). The p. 6 positivity condition holds with $\delta = \min(l, 1 - u)$ for two arms and $\delta = l$ for more.
-  2. *The reduced regression.* At a bound the reduced regression is fitted on the clipped index,
-     so its target is $E_0(Y \mid A{=}1, g_0, \operatorname{clip} g_n)$. Because
-     $\sigma(g_0) \subset \sigma(g_0, \operatorname{clip} g_n) \subset \sigma(g_0, g_n)$, the
-     Pythagorean identity of conditional expectations gives $\lVert E_0(Y \mid A{=}1, g_0,
-     \operatorname{clip} g_n) - \bar Q^r_0 \rVert_2 \le \lVert \bar Q^r_{0,n} - \bar Q^r_0
-     \rVert_2$, so the $\bar Q^r$ factor keeps the unclipped fit's rate.
+  2. *The reduced regression.* At a bound the reduced regression is a regression of $Y$ on the
+     clipped index, so its target is $\bar Q^{r,b}_{0,n} = E_0(Y \mid A{=}1, g_0,
+     \operatorname{clip} g_n)$. Split the error in two:
+     $\bar Q^r_n - \bar Q^r_0 = (\bar Q^r_n - \bar Q^{r,b}_{0,n}) + (\bar Q^{r,b}_{0,n} - \bar
+     Q^r_0)$.
+     - *The target's distance.* Because $\sigma(g_0) \subset \sigma(g_0, \operatorname{clip} g_n)
+       \subset \sigma(g_0, g_n)$, the tower property and the $L_2$ contraction of conditional
+       expectation give $\lVert \bar Q^{r,b}_{0,n} - \bar Q^r_0 \rVert_2 \le \lVert \bar
+       Q^r_{0,n} - \bar Q^r_0 \rVert_2$ in $L_2(P_0 \mid A{=}1)$, and positivity carries it to
+       $L_2(P_0)$ at a constant. This term inherits the unclipped fit's rate.
+     - *The learner's error on the clipped index*, $\lVert \bar Q^r_n - \bar Q^{r,b}_{0,n}
+       \rVert_2$, is the learner's rate on a different covariate. It is not inherited from the
+       fit on $g_n$: a `DesignBasisGLM` polynomial on $\operatorname{clip} g_n$ has its own
+       approximation error, kinked where the clip binds on $g_n$. Its rate is an **assumption at
+       that bound**, stated as such.
   3. *The clever covariate.* $1/\operatorname{clip}(g)$ is Lipschitz with constant $1/\delta^2$ on
-     the clipped range, so $\lVert H^r_n - H^r_0 \rVert_2$ is bounded by a constant times
+     the clipped range, and $H^r_n - H^r_0 = (\bar Q^r_n - \bar Q^r_0)/g^*_n + \bar Q^r_0 (g_0 -
+     g^*_n)/(g^*_n g_0)$, so $\lVert H^r_n - H^r_0 \rVert_2$ is bounded by a constant times
      $\lVert \bar Q^r_n - \bar Q^r_0 \rVert_2 + \lVert \operatorname{clip} g_n - g_0 \rVert_2$.
-  4. *The remainders.* Steps 1-3 bound each factor in its $L_2$ norm, so $R_{1,n}$, $R_{2,n}$
-     and $R_{3,n}$ are $o_P(n^{-1/2})$ whenever the fit's conditions hold **in their
-     Cauchy-Schwarz (norm-product) form**: a product of the $L_2$ rates of the factors. A
-     product condition stated directly on the unclipped functions, such as a bound on
-     $P_0[(\bar Q^r_n - \bar Q^r_0)(g_n - g_0)]$, is not monotone under the clip and does not
-     transfer. The comparison also does not run through the final clip alone: the clipped fit
-     has its own $\epsilon$, so the chain is the clipped initial $g$, then the refit $Q_r$ on
+     The constant needs $\bar Q^r_0$ bounded, which a bounded $Y$ gives.
+  4. *The remainders.* $R_{1,n}$ and $R_{2,n}$ are products in $\bar g^*_n - \bar g_0$ and the
+     $\bar Q^r$ or $H^r$ errors. Steps 1-3 bound each factor in its $L_2$ norm, so they are
+     $o_P(n^{-1/2})$ whenever the conditions at that bound hold **in their Cauchy-Schwarz
+     (norm-product) form**: a product of the $L_2$ rates of the factors, with step 2's learner
+     rate on the clipped index in place of the unclipped one. A product condition stated
+     directly on the unclipped functions, such as a bound on $P_0[(\bar Q^r_n - \bar
+     Q^r_0)(g_n - g_0)]$, is not monotone under the clip and does not transfer. $R_{3,n} = (P_n -
+     P_0)\{D_{H^r_n}(\bar g^*_n) - D_{H^r_0}(\bar g_0)\}$ is an empirical-process term, not a
+     norm product. It needs $L_2$ consistency of $D_{H^r_n}(\bar g^*_n)$, which steps 1-3 give,
+     together with cross-fitting or a Donsker class. Clipping is 1-Lipschitz, so a Donsker class
+     of $g_n$ stays Donsker after the clip, and a cross-fitted fit stays cross-fitted. The
+     comparison also does not run through the final clip alone: the clipped fit has its own
+     $\epsilon$, so the chain is the clipped initial $g$, then the refit $Q_r$ on
      the clipped index (step 2), then $\epsilon = O_P(n^{-1/2})$ from the bounded score, then
      the final clip (step 1).
 
-  Lemma 2 then covers the point under the fit's own conditions in norm-product form. This
-  includes a bound that touches $g_0$ ($l = g_0(1 \mid W)$ on a set of positive mass). There the
+  Lemma 2 then covers the point under the conditions at that bound: the norm-product form for
+  $R_{1,n}$ and $R_{2,n}$, and $L_2$ consistency with cross-fitting or a Donsker class for
+  $R_{3,n}$. This includes a bound that touches $g_0$ ($l = g_0(1 \mid W)$ on a set of positive mass). There the
   bounded score is kinked at $\epsilon = 0$, and the rows of the touching set where $\epsilon H <
   0$ drop out of both the score's derivative and the estimator's; with $H = H^r_0$ the two
   drop by the same amount, so the influence curve is unchanged. 4.4 item 4 is an implementation
@@ -343,7 +361,7 @@ targeted tilt can cross the bound, so the bounded branch of `solve_bounded_mecha
 (`fluctuation/mechanism.py:644-685`). The interval there rests on the derivation above and on the
 4.4 item 4 identity, exactly as a direct fit at that `g_bounds` does today. No registered cell
 measured it: every cell runs `g_bounds=(0.01, 0.99)` on laws where the bound is inert, and the
-solver then returns the unconstrained root (`fluctuation/mechanism.py:677-682`). On an estimated mechanism the package cannot tell
+solver then returns the unconstrained root (the branch at `fluctuation/mechanism.py:730-737`). On an estimated mechanism the package cannot tell
 whether a bound clips $g_0$, so every point reports the plug-in columns (`spread_columns`) as a
 diagnostic, as a selector-path C-TMLE curve does, and the docs copy the descriptive replay's
 disclaimer (section 5.3). **No new interval claim is made**, so there is no study (section 5.3).
@@ -470,7 +488,7 @@ The MSM half is moot (section 1).
   item 6 pins all three.
 - `positivity.py:1535-1538`, the `truncation_curve` docstring. Add the `AdaptiveIPTW` paragraph of
   2.4: each point is the fit at that bound; at a bound that leaves $g_0$ unclipped WP302 Lemma 2
-  covers the point under the fit's own conditions, and at a bound that clips $g_0$ the point is a
+  covers the point under the conditions at that bound, and at a bound that clips $g_0$ the point is a
   truncated functional of the package's, with no limit claim and no source; the curve makes no
   joint statement across bounds and names no preferred bound; intervals appear only on a known
   complete-data mechanism, at the admitted pairs. The paragraph says what the evidence is: the
@@ -700,8 +718,8 @@ gate. Every fit uses the gate study's construction (`canonical_adaptive_iptw.py:
 and `n_folds=10`. The design test of each study computes every R, every pass probability and every
 control power from the declared numbers. The figures below are planning values from
 `rows/X81/proto/sizing.py` (a normal approximation, for the bias and control rows) and
-`rows/X81/proto/repeats_sizing.py` (the shared arm-pooled rule over the calibration family of
-5.1, from the gate study's committed replicates). The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
+`rows/X81/proto/rem3_sizing_design.py` (the sizing procedure of 5.1 over the calibration family,
+from the gate study's committed replicates, and its simulated operating characteristics). The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
 needs the 99% interval of the standardized bias inside ±0.25. A control fails when its interval
 lies wholly outside the margin.
 
@@ -715,11 +733,11 @@ one-thread cost. Each budget below is 1.5 times that estimate.
 
 | scene | law, n | fits per draw | R | cells |
 | --- | --- | --- | --- | --- |
-| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`, `simultaneous=False`: arms targeted, arms one-step, regimes targeted, regimes one-step | 29,200, or the pilot rerun's R if larger | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
+| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`, `simultaneous=False`: arms targeted, arms one-step, regimes targeted, regimes one-step | the sizing rule's R (planning value 16,400, the simulated mean rounded up to a multiple of 400) | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
 | `p_correct_repeats` | P, n = 3,000, correct logistic $g$ estimated | arms at `repeats=5` | 800 | `bias/{ey0,ey1,ate}__correct_repeated`, positive (point only) |
 | `vl1_repeats` | VL1 (non-H1), n = 2,000 | `ey1` at `repeats=5`, under `ValidityLogistic("lsb")` and `ValidityLogistic("glm")` | 800 | `bias/ey1__level_set_breaking_repeated` (**control**: must fail); `spread/parametric_q_ne_qr_repeated` (diagnostic) |
 | `repeat_stability` | PD known, one fixed draw at seed 0, n = 2,000 | `repeats=1` and `repeats=5` across 400 fold seeds | 400 seeds | `repeat_stability/{ate,ey1}`: the across-seed SD of the 5-draw report over the 1-draw report (diagnostic) |
-| pilot | the gate study's `pd_known` frames $r = 0, \ldots, 399$ (`draw_frame("pd", 2000, seed)` at the gate's `stream_seed(STUDY, "property_sample", "pd_known", r)`, with `STUDY` the gate's record in `canonical_adaptive_iptw.py`) | the four `pd_repeats` fits | 400 draws, paired with the gate's single-draw fits of the same frames | the check of the sizing input, not published |
+| sizing stage | PD with the declared known mechanism, n = 2,000, fresh frames on the study's own `stream_seed(STUDY, "pilot", "pd_repeats", r)` | the gate's four single-draw `pd_known` fits and the four `pd_repeats` fits, on the same frame | 4,000 frames; 8,000 more only if stage 1 gives no R | the sizing input of the calibration family, not published |
 
 **Controls and the failures they target.**
 
@@ -741,93 +759,140 @@ one-thread cost. Each budget below is 1.5 times that estimate.
 
 **Sizing input.** The 20 repeated cells mirror the gate study's 20 single-draw known-mechanism
 cells, which read SE ratios 0.9695 to 1.0246 at R = 2,000 (`properties.csv`). Under H2 the median
-of five draws differs from one draw by 2 to 5% of an SE (the smoke run of the last control bullet), which moves an SE ratio
-by well under 0.01, so the 2,000-draw readings are the predictive rule's input. A 400-draw
-repeated pilot would be the wrong input: its SE-ratio SD is about 0.038, half the 0.07 half-band,
-the case in which `guide/studies.md` ("Sizing") says the predictive rule cannot size the family.
+of five draws differs from one draw by 2 to 5% of an SE (the smoke run of the last control
+bullet), which moves an SE ratio by well under 0.01. So the input is the single-draw reading of
+each cell, corrected by the paired repeated-minus-single shift where that shift is resolved. A
+repeated reading on its own frames would be the wrong input: at 400 frames its SE-ratio SD is
+about 0.038, half the 0.07 half-band. The single-draw reading plus the paired shift has the
+precision of all the single-draw frames, because the paired difference is nearly free of data
+noise (`ate` and `ey1` estimates correlate 0.9995 across the two fits, and
+$\operatorname{sd}(se_5/se_1)$ is 0.004 to 0.005; `rows/X81/proto/review2_paired.py`).
 
-**Sizing rule (declared).** The shared arm-pooled rule, `replicates_from_pilot(readings, 2000)`
-of `tests/studies/mtp_study_tools.py`, over the 20 rows of the family. It is the rule of
-`guide/studies.md` "Sizing" as the module implements it: the per-arm screen
-($\lvert x_j - 1 \rvert \le 2.576\,\sigma_P + 0.01$, `screen_half_width`), the pooled mean of the
-screened arms, $\tau$ at the larger of the agreeing-arms bound `tau_upper` and the observed
-spread's 80% bound `tau_from_pilot`, the `OFF_MEAN` defect test ($\lvert \text{mean} - 1 \rvert <
-0.015$), and `smallest_replicates`: the smallest multiple of 400 with a family-wise pass
-probability of at least 0.95 and a per-cell probability of at least 0.90. The readings $x_j$ are
-the gate's 2,000-draw SE ratios, and the pilot size is 2,000. `rows/X81/proto/repeats_sizing.py`
-applies it, and the design test reproduces it from `tests/canonical/adaptive_iptw/property-
-replicates.parquet`.
+The gate's 2,000 draws alone are too coarse. They are 7 distinct estimands (below) with
+heterogeneous readings (GLS heterogeneity Q 12.84 on 6 df, p = 0.046; review 3,
+`review3_heterogeneity.py`), and the rule for distinct settings, `per_arm_replicates`, finds no R
+up to 40,000 at a 2,000-draw input (family 0.898 at 40,000): with $\sigma_P = 0.017$ a cell that
+reads 0.970 keeps a predictive probability of a few percent of a true ratio below 0.94, and no R
+passes such a cell. `guide/studies.md` "Sizing" prescribes extending the pilot of such a cell. The
+sizing stage therefore adds fresh frames, and it publishes no row:
 
-**The arm count is 20**, the rows whose verdicts the family-wise probability multiplies. The
-rule takes its arms' pilot errors as independent, and these rows are not: the 20 cells are read
-on the same 2,000 frames, and 26 pairs correlate above 0.98 (targeted with one-step; `ey0` of
-the arms with `ey_never` of the regimes, which is the same estimate; `ate`, `rr` and `or`, one
-estimate on three scales). They form 7 distinct cells, whose members read within 0.0024 of each
-other, and the largest correlation between distinct cells is 0.647. The rule cannot express that
-structure, so the plan applies it unchanged at 20 arms and measures what the duplicates do:
+- *Frames.* `draw_frame("pd", 2000, seed)` at `stream_seed(STUDY, "pilot", "pd_repeats", r)`,
+  with `STUDY` the new study's record, so no frame repeats a gate frame or a study frame.
+- *Fits per frame.* The gate's four single-draw fits, called as the gate calls them
+  (`canonical_adaptive_iptw.FITS["pd_arms"]`, `"pd_arms_one_step"`, `"pd_regimes"`,
+  `"pd_regimes_one_step"`, the `pd_known` scene), and the four `pd_repeats` fits. Both fit the same
+  frame with the same base seed.
+- *Stage 1* is frames $r = 0, \ldots, 3{,}999$. *Stage 2*, frames $4{,}000, \ldots, 11{,}999$, runs
+  only when stage 1 ends with no R from `per_arm_replicates` and no other stop. The procedure
+  then reruns on all 12,000 frames. The frame counts are chosen below from the simulated chance
+  of ending with no R.
+- *Readings.* $y_j$ is the SE ratio of single-draw cell $j$ over the gate's 2,000 replicates and
+  the stage's $F$ fresh replicates together (mean SE over the SD of the estimates), at pilot size
+  $P = 2{,}000 + F$. $d_j$ is the repeated cell's SE ratio minus the single-draw cell's SE ratio on
+  the $F$ fresh frames, with a paired bootstrap 99% interval (frames resampled jointly, 4,000
+  resamples). The replicates are committed as `tests/canonical/adaptive_iptw_repeats/
+  sizing-replicates.parquet`, and the design test reads them.
 
-- *Treating duplicates as independent arms* multiplies 20 pass probabilities where 7 distinct
-  events occur. That understates the family's pass probability.
-- *It also dilutes the spread*: the chi-square bound on $\tau$ reads duplicate readings as
-  agreeing arms, so `tau_from_pilot` gives 0.0184 where the 7 distinct cells alone give 0.0274
-  (0.0300 with their correlated noise kept). That overstates the family's pass probability.
-- *The check* computes the net. It keeps the joint bootstrap covariance of the readings (4,000
-  resamples), gives each distinct cell its own departure with $\tau = 0.0300$, conditions on each
-  cell's reading, and reads the family at the rule's R. The rule's R stands only if the check
-  reaches 0.95, and the design test asserts it.
+**The duplicate rows.** The 20 rows are read on the same frames, and 26 pairs correlate above 0.98
+(targeted with one-step; `ey0` of the arms with `ey_never` of the regimes, which is the same
+estimate; `ate`, `rr` and `or`, one estimate on three scales). They form 7 distinct cells, whose
+members read within 0.0024 of each other, and the largest correlation between distinct cells is
+0.647. An arm-pooled rule over the 20 rows reads the 13 duplicates as agreeing arms and dilutes
+the spread: `tau_from_pilot` gives 0.0184 where the 7 distinct cells give 0.0274. That is why the
+20-row `replicates_from_pilot` R (29,200 at the 2,000-draw input) sat at its edge (a uniform
+shift of +0.005 left it with no R) and is not the declared rule.
 
-The plan does not apply the rule at 7 arms. There its exchangeable-arm predictive draws each
-cell's true ratio afresh from $N(\text{mean}, \tau^2)$ and ignores the cell's own 2,000-draw
-reading. At $\tau = 0.0274$ it finds no R up to 40,000 (family 0.784 at 40,000), although the
-check shows that 7 conditioned cells pass at 16,800. That is the rule failing to fit
-heterogeneous estimands, not an answer about the family. The design test records the 7-arm
-reading and the shared function at the agreeing-arms $\tau$ (4 arms 17,600; 7 arms 8,400;
-9 arms 7,200; 20 arms 6,000) beside the declared R. The 20-arm R exceeds each of them.
+**Sizing rule (declared).** At the end of each stage, on the readings above:
 
-Output (`rows/X81/proto/repeats_sizing.py`, abridged):
-
-```
-readings: min 0.9695 max 1.0246; bootstrap SD 0.0149-0.0174 (model sigma_P 0.0169)
-per-arm screen: half-width 0.0535, max |x - 1| 0.0305, all inside: True
-OFF_MEAN: |mean - 1| = 0.0019 against 0.015; suspect: False
-tau used 0.0184 (tau_upper(2000, 20) 0.0098, tau_from_pilot 0.0184)
-shared rule over the 20 rows: R = 29200, per-cell 0.9975, family 0.9507
-pairs with correlation > 0.98: 26; distinct cells 7; largest spread inside one 0.0024; largest correlation across 0.647
-  the rule over the 7 distinct cells as exchangeable arms: R = None, tau 0.0274, family at R_MAX 0.7841
-check (correlation kept, 7 cells, tau 0.0300, readings conditioned on): family at R=29200 0.9766, min cell 0.9865; first reaches 0.95 at 16800; at 8400 0.8513
-expected red calibration rows at R=29200: 0.051; P(at least one) 0.049
-coverage leg at R=29200: min cell pass 0.9977
-99% half-width of an SE ratio at R=29200: 0.0117; a red row reads above 1.0583 or below 0.9417, so its interval cannot contain 1
-```
-
-**R = 29,200.** The screen passes (largest departure 0.0305 against 0.0535), and so does
-`OFF_MEAN` (0.0019 against 0.015). The rule returns 29,200, and the check reads 0.977 there.
-R = 8,400 would undersize the family: the check reads 0.851 at 8,400. A model with one
-departure per estimand and `ate`, `rr` and `or` as separate estimands estimates $\tau$ near 0,
-because those three readings agree to 0.002 with correlation above 0.98. Such a model is
-misspecified, and the plan does not use it. The binding rows of the check are `ey_s`, which
-reads 0.970, in both forms. The rule is sensitive to the location of the readings: a uniform
-shift of +0.005 already leaves it with no R (`SHIFT=0.005`), which is why the pilot below always
-reruns it.
-
-**The pilot is a check of the input, and it always reruns the rule.** The 400-draw pilot refits
-the gate study's own first 400 `pd_known` frames, so each repeated cell is paired with its
-single-draw cell on the same data, and data noise cancels in the difference. Review 2 measured
-the paired spread on 16 frames (`rows/X81/proto/review2_paired.py`): `ate` and `ey1` estimates
-correlate 0.9995 across the two fits, and $\operatorname{sd}(se_5/se_1)$ is 0.004 to 0.005, so
-400 paired frames resolve a shift of about 0.005. The pilot publishes no row, so the study's own
-rows keep their own seed stream. For each of the 20 rows the pilot gives the paired difference
-$d_j$ of SE ratios (repeated minus single-draw), with a paired bootstrap 99% interval. Then:
-
-1. *Always:* the design test reruns the declared rule on $x_j + d_j$, and the study's R is the
-   larger of 29,200 and the rerun's R. The budget and the shards follow that R.
-2. *Defect trigger:* a row whose paired interval lies wholly outside $[-0.01, 0.01]$ is a defect
+1. *Defect trigger.* A row whose paired interval lies wholly outside $[-0.01, 0.01]$ is a defect
    suspect of the repeat rule, and it is diagnosed before the declaration commit. Under H2 the
    median moves an SE ratio by well under 0.01 (2.3; review 2 read +0.0003 for `ate` and +0.0001
    for `ey1`).
-3. *No R:* if the rerun returns no R up to 40,000, or the screen or `OFF_MEAN` fails on the
-   shifted readings, the rule marks the family a suspect. The study is not declared, nobody
-   picks an R by hand, and the plan returns to review with the pilot's reading.
+2. *Shift only where resolved.* $z_j = y_j + d_j$ where the paired 99% interval of $d_j$ excludes 0,
+   and $z_j = y_j$ elsewhere.
+3. *R.* `per_arm_replicates` of `tests/studies/mtp_study_tools.py` over the 7 distinct cells at
+   pilot size $P$, each cell represented by its member whose $z_j$ lies farthest from 1. It is the
+   module's rule for distinct settings: it predicts each cell from its own reading with SD
+   $\sigma_P$, without shrinkage, and takes the smallest multiple of 400 whose product over the
+   cells reaches 0.95 with every cell at 0.90. The 7 cells are positively dependent, so the
+   product understates the family's pass probability and the rule errs toward more R. Beside it
+   the design test records the 20-row `replicates_from_pilot(z, P)`, and the declared R is the
+   larger of the two R values that exist.
+4. *Duplicate check.* At the declared R, on the readings $z_j$ and pilot size $P$, the check of
+   the next paragraph must reach 0.95.
+5. *Stops.* No R from step 3 after stage 1 runs stage 2. No R after stage 2, or a check below
+   0.95 at any stage, marks the family a suspect: the study is not declared, nobody picks an R by
+   hand, and the plan returns to review with the readings.
+
+The arm-pooled screen ($\lvert z_j - 1 \rvert \le 2.576\,\sigma_P + 0.01$) and `OFF_MEAN`
+($\lvert \text{mean} - 1 \rvert < 0.015$) are recorded beside R, and neither is a stop. Both test
+whether exchangeable arms agree on one ratio, which 7 distinct estimands need not do. At
+$P = 14{,}000$ the screen's half-width is 0.0265, so a cell whose true ratio is 0.970, which passes
+at a feasible R, would fail it. The failures a stop must catch are a cell that the band cannot
+certify, which step 3 reports as no R, and a defect of the repeat rule, which step 1 reports. The
+single-draw readings are the gate study's registered cells, which passed their own gate, and
+X81 does not re-gate them. No threshold, margin or verdict changes: the band, the family and
+per-cell targets and the red-row reading are those of the shared rule.
+
+*The check* keeps the joint bootstrap covariance of the readings (scaled by $2{,}000/P$), gives
+each distinct cell its own departure with $\tau$ at its 80% upper bound under the correlated noise
+(0.0300 at the gate's readings), conditions on each cell's reading, and reads the family at R. It
+shrinks each reading toward the common mean, so it passes where the unshrunk rule passes, and it
+fails only when the duplicates' correlation makes the 7-cell product too optimistic.
+
+**Frame counts and operating characteristics.** `rows/X81/proto/rem3_sizing_design.py` simulates
+the whole procedure, 500 sizing runs per case. The cells' true single-draw ratios are drawn from
+three models fitted to the gate's readings: *moment* (a flat common mean plus one departure per
+distinct cell, $\tau = 0.016$ at its moment estimate, conditioned on the readings, the headline);
+*τ80* (the same at $\tau = 0.030$, the check's bound); *flat* ($N(x, S)$, each cell about its own
+reading, the most spread). The fresh readings are drawn about the truth with the gate's joint
+bootstrap covariance, and the paired $d_j$ with SD 0.0015 at 400 frames (review 3) scaled to the
+stage. CPU per sizing frame is 7.26 s (the repeated fits) plus 1.36 s (the gate's four single-draw
+fits, one thread, `rows/X81/proto/rem3_timing.py`), 8.62 s.
+
+| stages (frames) | truth | P(no R) | P(no R), every true ratio in [0.95, 1.05] | R mean (SD) | expected sizing CPU-h |
+| --- | --- | --- | --- | --- | --- |
+| 2,000 then 4,000 | moment | 0.028 | 0.024 | 19,529 (8,610) | 6.4 |
+| 2,000 then 4,000 | τ80 / flat | 0.116 / 0.290 | 0.071 / 0.161 | 22,663 / 24,736 | 8.0 / 9.4 |
+| 4,000 then 4,000 | moment | 0.030 | 0.022 | 16,289 (7,713) | 10.4 |
+| 4,000 then 4,000 | τ80 / flat | 0.094 / 0.216 | 0.044 / 0.062 | 19,963 / 21,890 | 11.4 / 12.8 |
+| **4,000 then 8,000** | moment | **0.018** | **0.010** | **16,165 (7,616)** | 11.1 |
+| **4,000 then 8,000** | τ80 / flat | 0.078 / 0.196 | 0.029 / 0.039 | 19,837 / 21,510 | 13.2 / 16.1 |
+
+A single stage of 1,000 to 6,000 frames that kept the screen and `OFF_MEAN` as stops, tried
+first with the same script, ended with no R in 0.12 to 0.65 of runs under every truth, and the
+two pooled-arm tests caused most of those stops once $F$ exceeded 2,000. The declared criterion, which the design test asserts before the declaration: P(no R) below 0.05
+under the moment truth, and P(no R) below 0.05 under every truth among the runs whose true
+ratios all lie inside [0.95, 1.05]. Only 4,000 then 8,000 meets both. The unconditional no-R rate
+under τ80 and flat (0.078, 0.196) comes from truths with a cell outside [0.95, 1.05] (8.8% and
+22.8% of draws): the band cannot certify such a cell at any R up to 40,000, so no R is then the
+correct outcome, not noise. Two stresses at τ80 with 4,000 then 8,000: twice the paired SD and a
+true shift of +0.0003 give 0.078 (0.029 conditional), so the paired noise does not matter at these
+frame counts; a real median shift of -0.005 in the lowest cell gives 0.130 (0.061 conditional),
+which is the procedure stopping on a cell pushed toward the band's edge.
+
+Under the moment truth the declared procedure gives R with mean 16,165, SD 7,616 and 5th, 50th and
+95th percentiles 7,200, 14,400 and 31,600. Stage 2 runs in 8.2% of runs. The realised family pass
+probability at the declared R, under the simulated truth, averages 0.991 (0.983 under τ80). At
+today's readings, if the stage reproduced them exactly, stage 1 would give R = 13,200 (family
+0.953, lowest cell 0.972), the 20-row pooled rule would give no R, and the check would read 0.987. The
+coverage leg does not bind: the gate's single-draw coverage readings are 0.940 to 0.955, and the
+99% half-width of a coverage reading is 0.0066 at R = 7,200 (the 5th percentile), so each
+interval lies inside [0.92, 0.98].
+
+Output (`SIMS=0` prints the first block; `SIMS=500 SCEN=<case>` the rest; abridged):
+
+```
+gate readings: min 0.9695 max 1.0246; groups 7; sims 0; tau moment estimate 0.0160
+per_arm_replicates at the 2,000-draw input alone: R None, family at R_MAX 0.8978
+the procedure at today's readings and a pilot of 6000: R 13200 (ok); pooled 20-row rule R None; duplicate check at R 0.9874
+--- taumom: H2, truth shrunk at the moment tau; stages (4000, 8000)
+P(no R) 0.018; P(no R | every true ratio in [0.95, 1.05]) 0.010 (P(sizeable) 0.984); P(second stage) 0.082; R mean 16165 sd 7616 q05/50/95 [7200, 14400, 31600]; expected sizing 11.1 CPU-h (stage 1 9.6); realised family pass mean 0.991
+--- tau80: H2, truth shrunk at tau 0.030 (80% bound); stages (4000, 8000)
+P(no R) 0.078; P(no R | every true ratio in [0.95, 1.05]) 0.029 (P(sizeable) 0.912); R mean 19837 sd 8716; realised family pass mean 0.983
+--- flat: H2, truth flat about each reading; stages (4000, 8000)
+P(no R) 0.196; P(no R | every true ratio in [0.95, 1.05]) 0.039 (P(sizeable) 0.772); R mean 21510 sd 8413; realised family pass mean 0.971
+```
 
 The bias rows at b = 0 pass with probability 1.000 at R = 800, and 0.999 at b = 0.05.
 
@@ -845,56 +910,71 @@ before the run:
 - *calibration*: a red calibration row is a finite-sample red only when the 99% interval of its
   SE ratio contains 1, its coverage interval contains 0.95 or lies inside [0.92, 0.98], and the
   diagnosis finds no defect; it then goes to `reporting` with an owner. In addition, a red row
-  whose pilot paired interval lies wholly outside $[-0.01, 0.01]$ is a defect suspect, whatever
-  its other readings. At R = 29,200 the 99% half-width is 0.0117, so a red row reads above 1.058
-  or below 0.942 and its interval cannot contain 1. Every red calibration row of this study is
-  therefore a defect suspect, and it is diagnosed as one;
+  whose sizing-stage paired interval lies wholly outside $[-0.01, 0.01]$ is a defect suspect,
+  whatever its other readings. The 99% half-width of an SE ratio at R is $2.576 \times 0.0174
+  \times \sqrt{2{,}000/R}$, below 0.035 for every R of 3,600 or more, and `per_arm_replicates`
+  over 7 cells returns no R below that (a perfectly calibrated cell passes with 0.95 at 2,400,
+  and 7 such cells with 0.70). At the planning R of 16,400 it is 0.0157, so a red row reads above
+  1.054 or below 0.946 and its interval cannot contain 1. Every red calibration row of this study
+  is therefore a defect suspect, and it is diagnosed as one. The design test asserts this at the
+  declared R;
 - *what the readings will look like*: the cells whose single-draw gate reading is 1.017 to 1.025
   (`ey1`, `ate`, `rr`, `or` and `ate_s`, in both forms) are expected to read about the same under
-  the median. Such a row passes at R = 29,200, which admits a point reading up to 1.058. This
-  bullet changes no verdict;
+  the median. Such a row passes at the declared R, which admits a point reading up to 1.07 minus
+  the half-width (1.054 at R = 16,400). This bullet changes no verdict;
 - *bias*: a red positive bias row is a finite-sample red only when the 99% interval of its
   standardized bias contains the design-predicted b (about 0), the other rows of its scene are
   consistent with their own b, and the diagnosis finds no defect; it then goes to `reporting`
   with an owner;
 - *control*: a `level_set_breaking_repeated` row that does not fail is a defect suspect in the
   instrument, never a finite-sample red;
-- *expected reds*: the design test computes the expected number of red calibration rows from the
-  rule's per-cell probability (0.051 at R = 29,200; probability 0.049 of at least one), and the
-  declaration records it.
+- *expected reds*: the design test computes the expected number of red calibration rows from
+  `per_arm_replicates`' per-cell probabilities at the declared R, each weighted by the rows its
+  distinct cell holds, and the probability of at least one red (at today's readings and R =
+  13,200 the 7 cells' expected count is 0.048, and the probability of at least one is 0.047).
+  The declaration records both.
 
 **Budget.** CPU time is measured with one thread (`OMP_NUM_THREADS=1` and its BLAS siblings,
 `rows/X81/proto/review2_timing.py`): at `repeats=5` the arms fits take 1.63 s targeted and 1.44 s
 one-step, and the regimes fits 2.20 s and 1.99 s. A `pd_repeats` draw therefore costs 7.26 s. The
 other scenes were smoked with threads unpinned. They are scaled by the same factor, 7.26 / 6.6 =
 1.10: the P arms fit costs 3.48 s, the VL1 fit 2.93 s and a `repeat_stability` pair 4.18 s. The
-work is:
+gate's four single-draw `pd_known` fits take 1.36 s together with one thread
+(`rows/X81/proto/rem3_timing.py`), so a sizing frame costs 8.62 s. The work is:
 
 | scene | draws | s per draw | CPU-h |
 | --- | --- | --- | --- |
-| `pd_repeats` | 29,200 | 7.26 | 58.9 |
-| pilot | 400 | 7.26 | 0.8 |
+| sizing stage 1 | 4,000 frames | 7.26 + 1.36 | 9.6 |
+| `pd_repeats` | 16,400 (planning) | 7.26 | 33.1 |
 | `p_correct_repeats` | 800 | 3.48 | 0.8 |
 | `vl1_repeats` | 800 | 2 × 2.93 | 1.3 |
 | `repeat_stability` | 400 | 4.18 | 0.5 |
-| total | | | 62.2 |
+| total | | | 45.3 |
+| sizing stage 2, only if stage 1 gives no R (8.2% of simulated runs) | 8,000 frames | 8.62 | 19.2 |
 
-The declared budget is 1.5 times that, **94 CPU-hours**. If the pilot's rerun raises R, the
-budget becomes $1.5 \times (7.26\,\text{s} \times R + 3.3\ \text{CPU-h})$, rounded up.
+The declared budget is 1.5 times the work, rounded up. The sizing stage is declared on its own
+before it runs: **15 CPU-hours** for stage 1, and 29 more if stage 2 runs. The study's budget is
+fixed at the declaration commit from the R the rule returns, $1.5 \times (\text{the sizing CPU
+that ran} + 7.26\,\text{s} \times R + 2.6\ \text{CPU-h})$. The planning total, at stage 1 and
+R = 16,400, is **68 CPU-hours**. At the simulated 95th percentile of R (31,600) it is 114, and the
+ceiling, both stages and R = 40,000, is 168.
 
-**Where it runs.** The study is Python only, with no R phase. The pilot runs first, on its own
-(0.8 CPU-h, about 0.2 h on 4 cores plus setup), because its rerun sets R. Cloud estimate for the
-declared run: 61.4 CPU-h on four runners of 4 cores. `pd_repeats` splits into four shards of
-7,300 replicates (14.7 CPU-h each), and the three small scenes (2.6 CPU-h) join the fourth
-shard. The heaviest runner then takes 17.3 CPU-h, about 4.3 h, plus about 1 h of setup, so about
-5.3 h. Each runner's share is far below the guide's 24-hour limit. The seed of replicate $r$
-depends only on the scene and $r$, so the split changes no row. Local estimate: the Study queue's
-wait plus 61.4 CPU-h at the queue thread's latest measured local rate for a comparable Python
-study. The row thread writes both numbers into the brief when it writes the brief, and picks the
-smaller. If they are within 20%, it goes local only when the queue can start the job within an
-hour without Eric. The planning default is **cloud, four runners split as above**. A gate study
-blocks a merge, and the local slot is the scarcer resource. Check the rate at the first
-checkpoint.
+**Where it runs.** The study is Python only, with no R phase. The sizing stage runs first, on its
+own, because it sets R: stage 1 on four cloud runners of 4 cores, 1,000 frames each (2.4 CPU-h,
+about 0.6 h plus about 1 h of setup); stage 2, if it runs, on the same four runners, 2,000 frames
+each (4.8 CPU-h, about 1.2 h plus setup). The frame seed depends only on $r$, so the split changes
+no reading. Cloud estimate for the declared run at the planning R: 35.7 CPU-h on four runners of
+4 cores. `pd_repeats` splits into four shards of $R/4$ replicates (4,100 at the planning R, 8.3
+CPU-h each), and the three small scenes (2.6 CPU-h) join the fourth shard. The heaviest runner
+then takes 10.9 CPU-h, about 2.7 h, plus about 1 h of setup, so about 3.7 h. At the ceiling R =
+40,000 it takes 22.8 CPU-h, about 5.7 h, far below the guide's 24-hour limit. The seed of
+replicate $r$ depends only on the scene and $r$, so the split changes no row. Local estimate: the
+Study queue's wait plus the run's CPU-h at the queue thread's latest measured local rate for a
+comparable Python study. The row thread writes both numbers into the brief when it writes the
+brief, and picks the smaller. If they are within 20%, it goes local only when the queue can start
+the job within an hour without Eric. The planning default is **cloud, four runners, for the sizing
+stage and for the run**. A gate study blocks a merge, and the local slot is the scarcer resource.
+Check the rate at the first checkpoint.
 
 ### 5.2 `adaptive-iptw-regime-missing-crossfit` (PR 2)
 
@@ -953,13 +1033,14 @@ repeated-sampling claim, and the plan reads the line accordingly. PR 4 and PR 5 
 line; Eric accepted this reading (Q1).
 
 - **(c) is descriptive.** Each truncation point is the fit at that bound, bit for bit (4.4 item 1).
-  At a bound that leaves $g_0$ unclipped, WP302 Lemma 2 covers the point under the fit's own
-  conditions (2.4). At a bound that clips $g_0$, the point is the package's truncated functional,
+  At a bound that leaves $g_0$ unclipped, WP302 Lemma 2 covers the point under the
+  conditions at that bound (2.4). At a bound that clips $g_0$, the point is the package's truncated functional,
   with no limit claim and no source, and no registered cell measures it: every registered cell
   uses `g_bounds=(0.01, 0.99)`, which does not bind on those laws. The curve's only intervals are
   those of known complete-data mechanisms at admitted pairs, which leave the declared mechanism
   unclipped (2.4). The `AI.known_*` calibration cells measured such fits only at inert bounds,
-  where the bounded solver returns the unconstrained root (`fluctuation/mechanism.py:677-682`).
+  where the bounded solver returns the unconstrained root (the branch at
+  `fluctuation/mechanism.py:730-737`).
   At a pair that touches the declared mechanism the bounded branch runs (4.4 item 4), and
   touching pairs are common: a declared design probability of 0.05, 0.1 or 0.2 equals a canned
   grid value (`positivity.py:1610`). The interval there rests on the derivation of 2.4 and the
@@ -1035,7 +1116,7 @@ lists, runs `python -m tests.prose`, `nox -s docs` and `ruff format` over the tr
 | same | 2 | S9 and S11 rows (132, 134): "in sample and cross-fitted, also with missing data"; the evidence table row for `test_adaptive_iptw_regimes.py` (no longer "refused"); Validation names the new study |
 | same | 3 | a new subsection "Repeated splits" under Contract: the rule, the three-step argument of 2.3, the H2 statement, the band, and the refusals of joint objects; the S5 row's interval note; the result-surface table rows for `covariance`, `contrast` |
 | same | 3 | the `repeats` seed convention of 2.3 (the reduced regression takes the estimator's `random_state`) in the new subsection |
-| same | 4 | the targeting row (`adaptive-iptw.md:112`): Lemma 2's conclusion needs $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ to be $o_P(n^{-1/2})$, which needs $\bar g^*_n \to \bar g_0$, so "the converged loop is covered" becomes "the converged loop is covered under the fit's own conditions"; the base-result row's locators become Lemma 1, p. 27 and Lemma 2, p. 28, read first-hand. "Three defects of WP302" (284-290) adds the two print errors of `rows/X81/sources.md` (Lemma 1's proof sign; $\bar Q^r_n$ for $\bar Q^r_{0,n}$ in Lemma 2's $R_{1,n}$) as rows that change no formula, and becomes "Defects of WP302", with the one link to it (`adaptive-iptw.md:113`) updated. A truncation-curve paragraph: the curve is descriptive, Lemma 2 covers a point only at a bound that leaves $g_0$ unclipped, under the fit's rate conditions in norm-product form (the four steps of 2.4; the remark after Theorem 1, p. 6, is the paper's only bound), the calibration cells measured inert bounds only, so at a touching pair the interval rests on that derivation, and the disclaimer of 5.3 |
+| same | 4 | the targeting row (`adaptive-iptw.md:112`): Lemma 2's conclusion needs $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ to be $o_P(n^{-1/2})$, which needs $\bar g^*_n \to \bar g_0$, so "the converged loop is covered" becomes "the converged loop is covered under the conditions at the fitted bound"; the base-result row's locators become Lemma 1, p. 27 and Lemma 2, p. 28, read first-hand. "Three defects of WP302" (284-290) adds the two print errors of `rows/X81/sources.md` (Lemma 1's proof sign; $\bar Q^r_n$ for $\bar Q^r_{0,n}$ in Lemma 2's $R_{1,n}$) as rows that change no formula, and becomes "Defects of WP302", with the one link to it (`adaptive-iptw.md:113`) updated. A truncation-curve paragraph: the curve is descriptive, Lemma 2 covers a point only at a bound that leaves $g_0$ unclipped, under the conditions at that bound (the norm-product form for $R_{1,n}$ and $R_{2,n}$, with the learner's rate on the clipped index as an assumption; $L_2$ consistency with cross-fitting or a Donsker class for $R_{3,n}$; the four steps of 2.4; the remark after Theorem 1, p. 6, is the paper's only bound), the calibration cells measured inert bounds only, so at a touching pair the interval rests on that derivation, and the disclaimer of 5.3 |
 | same | 4, 5 | result-surface rows 312 and 315 |
 | `docs/technical-reference/scope-and-refusals.md` | 2, 3, 4, 5 | delete R17 (267), R16 (266), the `truncation_curve` row (279); fix the simulated-confounding row (282), which wrongly names X82 part F, to the R3 MSM redirect; add the band-preflight refusal. The natural-course axis needs no row: the shipped `_refuse_natural_course` covers it |
 | `docs/technical-reference/natural-extension-verdicts.md` | 2, 3 | (am) and (ao) (73, 75): cross-fitted with missing data; a new verdict for "the median over repeated splits under `AdaptiveIPTW`" with base, steps, conditions and status; the conditions table rows (120-122) |
@@ -1063,8 +1144,10 @@ study modules join the evidence area that already lists `canonical_adaptive_iptw
 3. **PR 3, part (a).** Its implementation can proceed in parallel with PR 2's study. It merges after
    PR 2, because both edit `iptw.py`'s refusal block (243-258, 427-428), `_support_rows.py`
    `_adaptive_iptw_rows`, `test_adaptive_iptw_refusals.py`, `scope-and-refusals.md` and the X81
-   table. Run the pilot, rerun the sizing rule on its shifted readings (5.1), then the declaration
-   at the R that rerun gives, then `adaptive-iptw-repeats`.
+   table. Run sizing stage 1 (and stage 2 only if stage 1 gives no R), apply the sizing rule of
+   5.1 with its duplicate check at the R it returns, then the declaration commit at that R, with
+   the design test's simulated no-R probability, then `adaptive-iptw-repeats`. A stop of the rule
+   returns the plan to review before any study replicate runs.
 4. **PR 4, part (c).** After PR 3, so that its tests cover a repeated curve (4.4 item 1) in the PR
    that adds the curve. It touches `positivity.py`, and so does nothing else in X81.
 5. **PR 5, part (d)**, the study-route fallthrough and the roadmap removal. Last, because it
