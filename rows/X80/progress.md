@@ -199,3 +199,13 @@ One dated entry per step, newest last.
     queue holds items 62 to 66). Brief `runner-brief.md`: stage 1 pilot in 40 blocks of 25 draws,
     summary committed, design test pre-read (stop on any failure); stage 2 the declared run at
     f657097 plus the pilot commit.
+- 2026-11-29: cloud runner ran the pilot (dc1e5cda, 1,000 draws, design pre-read passed, R stays
+  1,200) and the declared run (7a70fa58, exit 0, 37 min on 4 cores). All 57 cells and the primary
+  pass. The runner needed `PYTHONPATH` at the repo root for the pilot command (brief gap; nothing
+  else changed). Scratch: /root/.cache/cleverly/runs/option-ratio-trim-hazard/cb6cfaf73061.
+  - Registration and docs 194d132: record registered, G65 rows (no learner pin: the study's
+    learner is a test-only class; limit text states the scope, as G63), evidence page, grid row,
+    matrix link, clause bindings (4), stage C docs, X80 delivered.
+  - Implementation review 3 (`impl-review-3.md`): 2 blockers (evidence-test family sets; share
+    truth keys missing the quantile), 3 minors; fixed in be1e29a; review 4 (`impl-review-4.md`):
+    merge, 0 findings. Main merged (075e3e5). PR cleverly-tmle #892 opened, assigned to Eric.
