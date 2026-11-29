@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X128 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 107 | X128 Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | claimed 2026-11-29. Plan rev 4 `rows/X128/plan.md` (reviews `plan-review.md` 4 majors, `plan-review-2.md` 1 major, `plan-review-3.md` minors only; all adopted). Implementation on cleverly-tmle `claude/project-thread-4ap9ln` @ 827dc80: function, plan, result classes, module and assessment family renamed, no deprecated alias; the study `variable-importance` keeps its slug and artifacts; notebook re-executed. Reviews `impl-review.md` (2 majors) and `docs-review.md` (3 majors) remediated; `impl-review-2.md` verdict merge | cloud thread "Rename variable importance to rank_exposures" | cleverly-tmle PR #889 open: admin-merge on green CI; then close-row |
+
+- 2026-11-29 06:0x: X128 opened by the coordinator from Eric's request (rename `variable_importance` to `rank_exposures`, with a docs review); plan rev 1.
+- 2026-11-29 06:2x: X128 plan review 1 (amend then implement: 4 majors) adopted as plan rev 2; implementation started.
+- 2026-11-29 07:0x: X128 plan rev 4 (review 3 minors only); implementation, docs and repeat reviews done (verdict merge); cleverly-tmle PR next.
+
 ### X125 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
