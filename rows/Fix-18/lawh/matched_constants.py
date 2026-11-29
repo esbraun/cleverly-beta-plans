@@ -70,3 +70,23 @@ out["gap net H4"] = rd.stats_of(gc, 2000)["net"] - rd.stats_of(gb, 2000)["net"]
 out["sd net H4"] = float(np.nanstd(rd.bootstrap([gc, gb], diff("net", 2000), 24), ddof=1))
 for k, v in out.items():
     print(f"{k:24s} {v:+.5f}")
+
+# The remedy inflation (lawh-study.md, "Remedy pilot"; design review round 6, S1): on each size's
+# X-minus-O pair, each of the 8 disjoint 50-draw blocks' bootstrap SD times sqrt(50 / 400) over
+# the 400-draw SD. The reader's REMEDY_INFLATION is, per statistic and size, the larger of 1 over
+# the 20th percentile of all 48 ratios and 1 over that of the cell's 8.
+ratios_all = []
+for n, xf, of in ((2000, "stage4/4b.jsonl", "stage4/4g.jsonl"), (8000, "stage4/4a.jsonl", "stage4/4e.jsonl")):
+    x, o = load(xf), load(of)
+    reps = sorted(set(x) & set(o))
+    gx, go = fields(x, reps), fields(o, reps)
+    for key in ("net", "curve", "efficiency"):
+        full = float(np.nanstd(rd.bootstrap([gx, go], diff(key, n), 21), ddof=1))
+        cell = []
+        for start in range(0, 400, 50):
+            block = [r for r in reps if start <= r < start + 50]
+            sd = float(np.nanstd(rd.bootstrap([fields(x, block), fields(o, block)], diff(key, n), 41 + start), ddof=1))
+            cell.append(sd * np.sqrt(50 / 400) / full)
+        ratios_all += cell
+        print(f"remedy inflation {key} {n}: cell 1/q20 {1 / np.quantile(cell, 0.2):.3f}, block mean {np.mean(cell):.3f}")
+print(f"remedy inflation pooled 1/q20 {1 / np.quantile(ratios_all, 0.2):.3f}")
