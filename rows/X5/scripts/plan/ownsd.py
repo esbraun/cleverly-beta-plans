@@ -331,10 +331,20 @@ if __name__ == "__main__":
             out += f" | {k}: mean/ownSD {x.mean()/sd:+.3f} ownSD/effSD {sd/effsd[k]:.3f}"
         if its:
             ia = np.array(its)
-            out += (f" | max passes {max(its)} | unconverged {sum(i >= 499 for i in its)}"
+            cap = int(os.environ.get("OWN_MAXPASS", "500"))
+            out += (f" | max passes {max(its)} | at the cap of {cap} {sum(i >= cap - 1 for i in its)}"
+                    f" | >=500 passes {sum(i >= 499 for i in its)}"
                     f" | passes p50 {np.median(ia):.0f} p90 {np.quantile(ia, .9):.0f} p99 {np.quantile(ia, .99):.0f}"
                     f" share>=20 {np.mean(ia >= 20):.3f} >=100 {np.mean(ia >= 100):.3f}")
         out += f" | max Newton steps per tilt {max(pop.TILT_NEWTON) if pop.TILT_NEWTON else 0}"
+        if pop.TILT_MODE == "engine":
+            fl_ = pop.TILT_FAIL
+            out += (f" (engine solver, inner cap {pop.ENGINE_INNER}: {len(fl_)} solves,"
+                    f" at the cap {sum(f == 'max_iter_reached' for f in fl_)},"
+                    f" line search exhausted {sum(f == 'line_search_exhausted' for f in fl_)},"
+                    f" non-finite step {sum(f == 'nonfinite_step' for f in fl_)},"
+                    f" singular-Hessian notes {sum(f == 'singular_hessian' for f in fl_)})")
+            pop.TILT_FAIL.clear()
         pop.TILT_NEWTON.clear(); pop.TILT_SCORES.clear()
         out += f" | failed fits {nfail}"
         print(out, flush=True)

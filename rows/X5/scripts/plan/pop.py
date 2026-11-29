@@ -60,9 +60,12 @@ def tilt(off, C, y, w, iters=200, tol=1e-14):
     with backtracking on the quasi-binomial log-likelihood, as the shipped _newton_logistic
     (fluctuation/iterative.py:1395) does.  `iters` Newton steps at most."""
     if TILT_MODE == "engine":
-        beta, ok, det = _newton_logistic(C, y, off, w, max_iter=iters, tol=max(tol, 1e-13))
+        # The engine's own solver at the engine's inner cap (ENGINE_INNER, 50 by default).  The
+        # Newton steps used are counted through NewtonDetail.observe, which runs once per step.
+        _STEPS[0] = 0
+        beta, ok, det = _newton_logistic(C, y, off, w, max_iter=min(iters, ENGINE_INNER), tol=max(tol, 1e-13))
         TILT_SCORES.append(float(np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))) if iters > 1 else 0.0)
-        TILT_NEWTON.append(iters if det.failure == "max_iter_reached" else 0)
+        TILT_NEWTON.append(_STEPS[0])
         TILT_FAIL.append(det.failure)
         return beta
     beta = np.zeros(C.shape[1])
@@ -103,15 +106,25 @@ def tilt(off, C, y, w, iters=200, tol=1e-14):
 
 TILT_SCORES = []
 TILT_NEWTON = []
-# POP_TILT=engine: every tilt is the engine's own _newton_logistic (fluctuation/iterative.py);
-# TILT_NEWTON then records the cap when it was reached and 0 otherwise. The default keeps the
-# script's own solver with its score-lowering acceptance.
+# POP_TILT=engine: every tilt is the engine's own _newton_logistic (fluctuation/iterative.py) at
+# the engine's inner cap of 50 (POP_INNER overrides); TILT_NEWTON records the Newton steps each
+# solve used and TILT_FAIL its failure code. The default keeps the script's own solver with its
+# score-lowering acceptance.
 TILT_MODE = os.environ.get("POP_TILT", "score")
 TILT_FAIL = []
 if TILT_MODE == "engine":
     import sys as _sys
     _sys.path.insert(0, "/home/user/cleverly-tmle/src")
+    from cleverly.fluctuation import iterative as _it
     from cleverly.fluctuation.iterative import _newton_logistic
+    ENGINE_INNER = int(os.environ.get("POP_INNER", "50"))
+    _STEPS = [0]
+    _observe = _it.NewtonDetail.observe
+
+    def _counting_observe(self, hessian):
+        _STEPS[0] += 1
+        return _observe(self, hessian)
+    _it.NewtonDetail.observe = _counting_observe
 
 
 BOUND = None  # lower bound on the denominators g, h, r (static) and h, r (IPSI); None = off

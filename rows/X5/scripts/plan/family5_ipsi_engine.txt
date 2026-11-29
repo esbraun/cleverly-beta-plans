@@ -1,0 +1,23 @@
+162 rows
+collapsed rows (own/eff < 0.5):
+  S h1 ie[0.5]: mean +0.055 own SD, own/eff 0.206, so +0.011 efficient SD
+  S h1 ie[2.0]: mean -0.106 own SD, own/eff 0.316, so -0.033 efficient SD
+  S q1+h1 ie[0.5]: mean +0.030 own SD, own/eff 0.204, so +0.006 efficient SD
+  S q1+h1 ie[2.0]: mean -0.125 own SD, own/eff 0.330, so -0.041 efficient SD
+  S h1+r1 de[0.5]: mean -0.053 own SD, own/eff 0.486, so -0.026 efficient SD
+  S h1+r1 ie[0.5]: mean +0.078 own SD, own/eff 0.237, so +0.018 efficient SD
+  S h1+r1 ie[2.0]: mean -0.185 own SD, own/eff 0.343, so -0.063 efficient SD
+  S h1+p1 ie[0.5]: mean +0.089 own SD, own/eff 0.207, so +0.018 efficient SD
+  S h1+p1 ie[2.0]: mean -0.118 own SD, own/eff 0.315, so -0.037 efficient SD
+  S0 h1 ie[0.5]: mean +0.023 own SD, own/eff 0.181, so +0.004 efficient SD
+  S0 h1 ie[2.0]: mean -0.102 own SD, own/eff 0.425, so -0.043 efficient SD
+  S0 h1+p1 ie[0.5]: mean +0.085 own SD, own/eff 0.183, so +0.016 efficient SD
+  S0 h1+p1 ie[2.0]: mean -0.115 own SD, own/eff 0.427, so -0.049 efficient SD
+cells with a collapsed row: [('S', 'h1'), ('S', 'h1+p1'), ('S', 'h1+r1'), ('S', 'q1+h1'), ('S0', 'h1'), ('S0', 'h1+p1')]
+their other rows, largest |mean|: 0.104
+declared rows: 149; largest |mean| 0.104; rows > 3 MC SE: [('S', 'h1+r1', 'de[2.0]', 0.104), ('S0', 'b2+p2', 'ie[2.0]', -0.097)]
+R=2000: family P, all rows 0.365; collapsed rows read, not declared 0.9640 (no failures 0.9820; at the bound 0.01 0.8600)
+R=2400: family P, all rows 0.426; collapsed rows read, not declared 0.9760 (no failures 0.9897; at the bound 0.01 0.9008)
+R=2800: family P, all rows 0.491; collapsed rows read, not declared 0.9846 (no failures 0.9936; at the bound 0.01 0.9260)
+R=3200: family P, all rows 0.543; collapsed rows read, not declared 0.9894 (no failures 0.9957; at the bound 0.01 0.9427)
+R=4000: family P, all rows 0.619; collapsed rows read, not declared 0.9943 (no failures 0.9978; at the bound 0.01 0.9625)
