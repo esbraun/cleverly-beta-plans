@@ -160,3 +160,74 @@ should name its norm. The fit's own weight `E[1(A = a) C (.)^2]` is the natural 
   calibration pilot fixes it, as the remediation says.
 - **Budget arithmetic** (above).
 - **R-G6 text.** No shipped form now reaches R-G6 for a reason its text omits.
+
+## Remediation (plan rev 5)
+
+Plan `rows/R1/plan.md` rev 5, 2026-11-29. New prototype: `rows/R1/proto/rev5/ratecheck.py`
+(about 3 s; it loads `proto/rev4/kink.py`'s helpers). Adopted 5 of 5, rejected 0. The budget does
+not move: the new checks are quadrature in the design test, and no pilot or cell was added
+(326 CPU-h estimated, 414 budgeted, 48 contingency, 462 at most).
+
+| finding | decision | where |
+| --- | --- | --- |
+| M-1 | adopted as proposed. The rate check on DL-point and DL-mar is now bounded, per arm: (a) `||Q-bar - Q_0|| <= 0.01` at every rung, and (b) the rung-3 error at most 0.6 times the rung-1 error. On DL-na and DL-mtp the 0.005 bound stays. `Q-bar` is built with the driver's own `k(m)` and basis builder, fitted by Newton on the quadrature weights. Four mutation witnesses are declared, and each fails in `ratecheck.py`: knots frozen at `k = 0` (ratio 0.99, fails (b)); `W3` dropped (0.026-0.029, fails (a) and (b)); total penalty times 100 (0.0137, fails (a)); and the rev-2 penalty (fails (a), (b) and the statistic). Freezing at `k = 1` also fails (b), at ratio 1.00. The declared learner passes with maxima 0.0058 (DL-point) and 0.0047 (DL-mar, fit norm), and ratios 0.44 and 0.45 on both laws | 5.1 "Outcome-limit check" |
+| m1 | adopted. The label now requires a declared `Support` with finite numeric bounds; no `Support`, an infinite bound, callable piece bounds and a narrower piece read experimental with their own reason. The condition text states the smooth-map, support-onto-itself assumption. Uncapped `Shift`/`Scale` get the reason "the ratio is not shown bounded (Remark 2 (i), CNS Assumption 9)", and the jump reason is kept only for caps and breakpoints | 6.4 "The direct MTP label" |
+| m2 | adopted. The new support option `policy_form` (`single_covering_piece`, `other`) is set on point MTP keys beside the shipped `ratio` and `density_learner_family` options (`_support_rows.py:595-615`). It is computed at fit from the policy and `treatment_support=`, and the supported direct MTP row requires `single_covering_piece`. A new test, T-MTP-LABEL, asserts both `policy_form` and the label, with its reason, on nine fixtures, and that analytic labels are unchanged. It gates C3. The support values in 6.1 count it | 3.3; 4.5; 6.1; 6.4; 8.1 |
+| N1 | adopted. 5.1's truth rule now splits any coordinate at a kink or jump. Both design-test routes split (64 points, or 32 + 32; and 400, or 400 + 400). The rule cites your agreement figures and requires agreement to 1e-5 | 5.1 |
+| N2 | adopted. 6.4 says "on DL-point and DL-mar", with the bound and fall stated. The check names its norm: the fit's own weight, `E[1(A = a) C (.)^2]` on DL-mar. The arm-norm maximum (0.0058) is reported and also passes | 5.1, 6.4 |
+
+**To re-run:** `ratecheck.py`, which gives the declared and mutation limit errors, ratios and pass
+or fail on both laws. Every other number cited is yours (`check200.out`, `mut60.out`,
+`frozen.py`) or `kink.py 40`.
+
+## Verification of rev 5
+
+**Verdict: implement.** Rev 5 leaves 0 blockers and 0 majors, plus 1 minor and 2 nits. The
+minor and the nits are text fixes that need no further review
+([process](../../guide/process.md#repeating-a-review)).
+
+Read: `git diff HEAD -- rows/R1/plan.md` on the working tree (HEAD `bca33265`, which contains
+`d445fbc0`), the remediation table above, and `proto/rev5/ratecheck.py`. I re-ran
+`ratecheck.py`, and its table matches 5.1. Code read: `_support.py:395-470` (`SupportKey`,
+`is_covered_by`) and `_support_rows.py:595-615`.
+
+| finding | closed as meant? | note |
+| --- | --- | --- |
+| M-1 | yes | The rate check is now bounded: (a) at most 0.01 per rung, and (b) rung 3 at most 0.6 times rung 1. `Q-bar` is built with the driver's own `k(m)` and basis builder. All four witnesses fail on both laws: frozen knots at a ratio of 0.99-1.00, `W3` dropped at a maximum of 0.026-0.029, the penalty times 100 at 0.0137 and 0.0141, and the rev-2 penalty everywhere. The declared learner passes with maxima of 0.0058 and 0.0047 and ratios of 0.44 and 0.45. The DL-mar numbers match my `check.py` |
+| m1 | yes | The predicate requires a declared `Support` with finite bounds. No `Support`, an infinite bound, callable piece bounds and a narrower piece each read experimental with a reason. Uncapped `Shift` and `Scale` get the ratio-bound reason, and the smooth-map assumption is in the condition text. Each field it reads exists in `policy.py` (`Piece.is_identity`, `to_atom`, float bounds, `randomizer`, the `Support` bounds) |
+| m2 | yes, with new m1 below | `policy_form` is in 3.3, 6.1 and 6.4. T-MTP-LABEL asserts the option and the label on nine fixtures and gates C3 |
+| N1 | yes | Both truth routes split at the kink, with agreement to 1e-5 |
+| N2 | yes | 6.4 names DL-point and DL-mar, and the check states its norm |
+
+**Budget.** No pilot or cell was added, so the figures stay at 326 estimated, 414 budgeted and
+462 at most.
+
+### New findings
+
+- **m1 (minor). The plan does not say which keys carry `policy_form`.** 6.4 sets it "on every
+  point MTP key". `SupportKey.differing_axes` (`_support.py:441-470`) requires the `options`
+  tuples to be equal. Two cases go wrong:
+  - If the shipped `TMLE` MTP keys carry the option, rows T21 and T22, which declare only `ratio`
+    and `density_learner_family`, stop covering every existing MTP fit.
+  - If analytic Riesz keys carry it, the "same key" parity lookup to the shipped engine's row
+    (6.4, T-PAR-MTP) misses.
+
+  T-MTP-LABEL's analytic clause would catch the second case, but the plan should state the rule.
+  Set `policy_form` only on `riesz_tmle` keys with `representer="direct"`, or strip it in the
+  parity lookup.
+- **N1 (nit). The witness table mixes arms.** The `W3`-dropped row is labelled "limit errors
+  (treated)" but gives 0.026-0.029. The treated arm is 0.0257-0.0263, and 0.029 is the control
+  arm. The penalty-times-100 maximum of 0.0137 is also the control arm; the treated maximum is
+  0.0122. Label these "per arm", or give both arms.
+- **N2 (nit). The DL-mtp norm.** The check's norm is stated as `E[1(A = a)(.)^2]` on DL-mtp, but
+  DL-mtp's dose is continuous and has no arm. Its norm is `E[(.)^2]` over `(A, W)`.
+
+### Remediation of the rev-5 verification
+
+| finding | decision | where |
+| --- | --- | --- |
+| minor: which keys carry `policy_form` | adopted: only `riesz_tmle` point MTP keys with `representer="direct"` | plan 3.3 (`_support` bullet), 6.4 "The direct MTP label" |
+| nit: mutation table arm label | adopted: column reads "largest arm" | plan 5.1 witness table |
+| nit: DL-mtp norm | adopted: `E[(.)^2]` over `(A, W)` | plan 5.1 norm sentence |
+
+Verdict after these text fixes: implement.
