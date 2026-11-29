@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 6, 2026-11-29
+Rev 6.1, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -725,9 +725,10 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
   The pilots cannot apply the arm-pooled predictive rule (next bullet), so the guide's fallback
   sizes each cell at target with a family product of at least 0.95, and names no smallest R. Every
   calibration cell runs at R = 4,400, which the budget prices, rather than 4,000 with a raise: the
-  extra 400 keeps the product rule when a few rows are more dispersed than the pooled $\hat c$ shows
-  (five rows at $c = 0.75$ and 37 at 0.572 give 0.960 at 4,400; `dispersion_step`), so no raise
-  branch is needed. A cell whose SE is about 2% low can turn any of its rows red; that is what the
+  extra 400 keeps the product at or above 0.95 for up to five rows at $c \le 0.783$, three at
+  $c \le 0.835$, or one at $c \le 0.986$, with the rest at 0.572 (`design_numbers.tolerance_limits`),
+  so no raise branch is needed. Beyond those limits the family falls below 0.95 (three rows at 0.90
+  give 0.927); the per-row guard of step 4 is what reads that case. A cell whose SE is about 2% low can turn any of its rows red; that is what the
   bands are for, and R is not sized against it.
 - **The pilot path, fixed now.** The pilots (R_p = 400 per calibration cell) leave the SD of $\hat r$
   at 0.038, more than half the band's half-width, so the arm-pooled predictive rule cannot size the
@@ -757,26 +758,53 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
      SE-ratio row is confirmed with probability 0.026, 0.092 and 0.247, and a joint row with
      probability 0.14-0.32, 0.46-0.76 and 0.81-0.97 for $df = 5$ to 8
      (`design_numbers.confirmation_rates`).
-  4. *Dispersion stop.* R does not move. The study computes, for each row and extended-pilot
-     replicate $i$, the delta-method influence of $\hat r = \overline{SE}/s$,
-     $\psi_i = (SE_i - \overline{SE})/s - \hat r\,((\theta_i - \bar\theta)^2 - s^2)/(2s^2)$, and
-     $q_i$, the mean of $\psi_i^2$ over the 42 rows. Then $\hat c = \bar q$ with
-     $\mathrm{SE}(\hat c) = \mathrm{sd}(q)/\sqrt{R_x}$; averaging over rows within a replicate carries
-     their correlation, so none is assumed. The declaration stops when the one-sided 99% lower
-     bound $\hat c - 2.326\,\mathrm{SE}(\hat c)$ exceeds 0.6387 (the root of family pass 0.95 at
-     R = 4,400 is 0.63873). The per-row $\hat c_i$, the mean of $\psi_i^2$ over replicates, are
-     reported beside the pooled value. `design_numbers.dispersion_step` runs this rule end to end
-     on 1,000 simulated extended pilots per case, with log-normal reported SEs: at $c = 0.572$ with
-     all 42 rows perfectly correlated (the worst case for a pooled mean) and with independent rows,
-     at $c = 0.50$ perfectly correlated, and with five rows at $c = 0.75$ among 37 at 0.572. No case
-     stopped, so each stop rate is below 0.005 (Clopper-Pearson 99% upper bound 0.0046); the largest
-     lower bound seen was 0.60, against the threshold 0.6387. The design test reruns this simulation
-     and requires the upper bound at $c = 0.572$, rows perfectly correlated, to be at most 0.01.
+  4. *Dispersion stops.* R does not move. The 42 rows come from the 7 calibration cells, each on
+     its own seed stream, and are paired by replicate index $i = 1, \dots, R_x$; the cells are
+     independent, so the paired $q_i$ below are iid. For each row and replicate $i$ the study
+     computes the delta-method influence of $\hat r = \overline{SE}/s$,
+     $\psi_i = (SE_i - \overline{SE})/s - \hat r\,((\theta_i - \bar\theta)^2 - s^2)/(2s^2)$, with $s$
+     the row's empirical SD at ddof 1. Two stops read it:
+     - *Pooled.* $q_i$ is the mean of $\psi_i^2$ over the 42 rows, $\hat c = \bar q$, and
+       $\mathrm{SE}(\hat c) = \mathrm{sd}(q)/\sqrt{R_x}$ with $\mathrm{sd}$ at ddof 1; averaging over
+       rows within a replicate carries their correlation, so none is assumed. It stops when
+       $\hat c - 2.326\,\mathrm{SE}(\hat c) > 0.6387$ (the root of family pass 0.95 at R = 4,400 is
+       0.63873).
+     - *Per row.* Each row's $\hat c_j$ is the mean of its $\psi_i^2$ over replicates, and the
+       plug-in family $\prod_j$ `se_row_pass`$(4400, \max(0.572, \hat c_j))$ times the shipped
+       coverage and joint halves is formed, X5 5.1's per-row reading. It stops when that plug-in is
+       below 0.92. The threshold sits below 0.95 to absorb the pilot noise of $\hat c_j$: at 0.95 a
+       correlated null stops 0.025 of the time, at 0.92 0.004.
+     Step 3 does not guard dispersion: it reads each row's SE ratio and coverage, and a row with
+     high $c$ and $r = 1$ passes it. `design_numbers.dispersion_step` runs both stops end to end on
+     simulated extended pilots with log-normal reported SEs (rows perfectly correlated, the worst
+     case for a pooled mean, or independent), and gives each rate with its Clopper-Pearson 99% upper
+     bound:
+
+     | case | family at 4,400 | pooled stop | per-row stop | either |
+     | --- | --- | --- | --- | --- |
+     | $c = 0.572$, correlated (4,000 pilots) | 0.985 | 0 (< 0.0012) | 0.0037 (< 0.0067) | 0.0037 (< 0.0067) |
+     | $c = 0.572$, independent | 0.985 | 0 (< 0.0046) | 0 (< 0.0046) | 0 (< 0.0046) |
+     | $c = 0.50$, correlated | 0.997 | 0 (< 0.0046) | 0 (< 0.0046) | 0 (< 0.0046) |
+     | $c = 0.6387$, correlated (2,000 pilots) | 0.950 | 0 (< 0.0023) | 0.22 | 0.22 |
+     | $c = 0.70$, correlated | 0.884 | 0.08 | 0.76 | 0.76 |
+     | $c = 0.75$, correlated | 0.799 | 0.52 | 0.97 | 0.97 |
+     | five rows at 0.75, 37 at 0.572 | 0.960 | 0 | 0 | 0 |
+     | three rows at 0.90, 39 at 0.572 | 0.927 | 0 | 0.52 | 0.52 |
+     | one row at 1.20, 41 at 0.572 | 0.890 | 0 | 0.88 | 0.88 |
+
+     The pooled stop alone is conservative: at the boundary it stops less than 0.0023 of the time,
+     and it misses concentrated dispersion entirely. The per-row stop catches most of that, three
+     rows at 0.90 about half the time. Neither is a guarantee of the 0.95 product: a missed case
+     raises the gated run's false-fail chance and cannot make a gate pass wrongly. The per-row
+     $\hat c_j$ are reported beside the pooled value. The design test reruns the simulation and
+     requires, for the combined rule, a Clopper-Pearson 99% upper bound of at most 0.01 at
+     $c = 0.572$ with rows perfectly correlated (4,000 pilots), and for the pooled stop alone at
+     most 0.01 at the boundary $c = 0.6387$ (2,000 pilots); it prints the rates at 0.70 and 0.75.
   5. *Exits.* A stop at step 3 or step 4 has two exits: a code fix, after which the pilots and the
      extended pilots are rerun on fresh seed streams; or a design change (a learner, a law or a
      cell), under a fresh declaration that states it. A stop is never answered by raising R, and
      never routed to an owner row.
-  The rule, the threshold 0.90, R_x, the confirmation level, the stop threshold and R are fixed
+  The rule, the threshold 0.90, R_x, the confirmation level, the two stop thresholds and R are fixed
   now and do not change after a pilot is seen.
 - **Joint Wald rows.** Each replicate's statistic is $T = (\hat\beta - \beta)^\top \hat V^{-1}(\hat\beta -
   \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`. The study writes

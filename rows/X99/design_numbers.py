@@ -1,6 +1,6 @@
 """X99 plan design numbers: laws P and Q at node 2, the exact EIF, and its Gateaux check.
 
-Run: python rows/X99/design_numbers.py  (numpy, scipy; about 30 s). Plan rev 6, sections 2.4 and 5.
+Run: python rows/X99/design_numbers.py  (numpy, scipy; about 3 min). Plan rev 6.1, sections 2.4 and 5.
 Part 1 prints the truths, the IC SDs, the later-node-drop SE ratio and the complete-case bias.
 Part 2 checks the derived EIF of section 2 against a complex-step Gateaux derivative of the
 functional computed from the trajectory table of law Q (pre-node censoring), at every point.
@@ -236,8 +236,9 @@ def pass_probabilities():
               f"joint row {_cp_band_pass(R,0.95):.6f}, family of 49 {family_pass(R):.3f} "
               f"(shipped calibration_pass spread, c = R/(2(R-1)): {family_pass(R,R/(2.0*(R-1))):.3f})")
     print("  pilot SD of r-hat: R_p=400",round(np.sqrt(C_ANCHOR/400),4),"R_x=2000",round(np.sqrt(C_ANCHOR/2000),4))
-    for name,(k,ub,m,sd,lbmax,fam) in dispersion_step().items():
-        print(f"  step 4, {name}: stops {k}/1000 (99% upper bound {ub:.4f}); pooled c-hat mean {m:.3f} SD {sd:.4f}; largest lower bound {lbmax:.3f}; family at R=4400 {fam:.3f}")
+    print("  family >= 0.95 at R=4400 up to (k rows at c, rest at 0.572):",{k:round(v,3) for k,v in tolerance_limits().items()})
+    for name,(n,pp,upp,pr,upr,pa,upa,fam) in dispersion_step().items():
+        print(f"  step 4, {name} (family {fam:.3f}, {n} pilots): pooled stop {pp:.4f} (ub {upp:.4f}), per-row stop {pr:.4f} (ub {upr:.4f}), either {pa:.4f} (ub {upa:.4f})")
     for r,(p,pse,pcov,joint) in confirmation_rates().items():
         print(f"  step 3 per-row confirmation at uniform r={r}: SE-ratio row {p:.4f} (SE leg {pse:.4f}, coverage leg {pcov:.4f}); joint row df5 {joint[5]:.4f} df8 {joint[8]:.4f}")
     for k,(a,b_) in pilot_path().items():
@@ -245,6 +246,7 @@ def pass_probabilities():
 
 C_STOP=0.6387    # family_pass(4400, c) = 0.95 at this c (root 0.63873); R is fixed at 4,400
 R_CAL=4400
+PLUGIN_STOP=0.92  # per-row dispersion guard: stop when the per-row plug-in family is below this
 
 def _lognormal_v(c):
     """Spread of a lognormal reported SE (mean 1) that adds c - 0.5 to the normal-theory 0.5."""
@@ -252,21 +254,34 @@ def _lognormal_v(c):
 
 def stop_rule(theta,se,z=None):
     """Step 4 as the study runs it, on one extended pilot. theta, se: (R_x, rows) estimates and
-    reported SEs. psi = the delta-method influence of r-hat = mean(SE)/s per replicate and row;
-    q_i = mean over rows of psi^2; c-hat = mean(q); SE(c-hat) = sd(q)/sqrt(R_x). Returns
-    (c-hat, the one-sided 99% lower bound, the per-row c-hat_i, stop)."""
+    reported SEs, the 42 rows paired by replicate index across the cells (independent seed streams,
+    so q_i is iid). s uses ddof 1. psi = the delta-method influence of r-hat = mean(SE)/s per
+    replicate and row; q_i = mean over rows of psi^2; c-hat = mean(q); SE(c-hat) = sd(q, ddof 1)/
+    sqrt(R_x). Pooled stop: c-hat - z_0.99 SE > C_STOP. Per-row stop (X5 5.1's per-row reading):
+    the plug-in family prod_j row_pass(4400, max(0.572, c-hat_j)) times the joint rows is below
+    PLUGIN_STOP = 0.92 (below 0.95 to absorb the pilot noise of c-hat_j: with rows perfectly
+    correlated at c = 0.572 the plug-in is below 0.95 in about 0.025 of pilots, below 0.92 in 0.004).
+    Returns (c-hat, pooled lower bound, per-row c-hat_j, pooled stop, per-row stop)."""
     from scipy.stats import norm
     z=norm.ppf(0.99) if z is None else z
-    Rx=theta.shape[0]; s=theta.std(0,ddof=1); m=se.mean(0); r=m/s
+    Rx,rows=theta.shape; s=theta.std(0,ddof=1); m=se.mean(0); r=m/s
     psi=(se-m)/s-r*((theta-theta.mean(0))**2-s**2)/(2*s**2)
-    q=(psi**2).mean(1); ch=q.mean(); lb=ch-z*q.std(ddof=1)/np.sqrt(Rx)
-    return ch,lb,(psi**2).mean(0),bool(lb>C_STOP)
+    p2=psi**2; q=p2.mean(1); ch=q.mean(); lb=ch-z*q.std(ddof=1)/np.sqrt(Rx)
+    cj=p2.mean(0); cov=_cp_band_pass(R_CAL,2*norm.cdf(1.959964)-1)
+    fam=np.prod([se_row_pass(R_CAL,1.0,max(C_ANCHOR,float(c))) for c in cj])*cov**rows*_cp_band_pass(R_CAL,0.95)**7
+    return ch,lb,cj,bool(lb>C_STOP),bool(fam<PLUGIN_STOP)
 
-def dispersion_step(studies=1000,Rx=2000,rows=42,seed=11):
-    """End-to-end simulation of step 4: false-stop counts over `studies` simulated extended
-    pilots, with the Clopper-Pearson 99% upper bound of the stop rate. Cases: c = 0.572 and 0.50
-    with all rows perfectly correlated (one draw shared by every row: the worst case for a pooled
-    mean) and independent; and 5 rows at c = 0.75 with 37 at 0.572 (independent)."""
+def tolerance_limits():
+    """The largest c of k dispersed rows (the rest at 0.572) at which the family at R = 4,400 still
+    reaches 0.95."""
+    from scipy.optimize import brentq
+    f=lambda k,c: np.prod([row_pass(R_CAL,1.0,c)]*k+[row_pass(R_CAL,1.0,C_ANCHOR)]*(42-k))*_cp_band_pass(R_CAL,0.95)**7-0.95
+    return {k:brentq(lambda c:f(k,c),0.6,1.5) for k in (1,3,5)}
+
+def dispersion_step(Rx=2000,rows=42,seed=11):
+    """End-to-end simulation of step 4 (both stops), with the Clopper-Pearson 99% upper bound of
+    each stop rate. Correlated cases share one draw across all rows (the worst case for the pooled
+    mean); the boundary case c = 0.6387 runs 2,000 pilots, the others 1,000."""
     from scipy.stats import beta as B
     rng=np.random.default_rng(seed); out={}
     def draw(cs,shared):
@@ -275,16 +290,21 @@ def dispersion_step(studies=1000,Rx=2000,rows=42,seed=11):
             return np.repeat(th,rows,1),np.repeat(se,rows,1)
         v=np.array([_lognormal_v(c) for c in cs]); th=rng.normal(0,1,(Rx,rows))
         return th,np.exp(rng.normal(0,1,(Rx,rows))*v-v*v/2)
-    cases={"c=0.572, rows perfectly correlated":([0.572]*rows,True),
-           "c=0.572, rows independent":([0.572]*rows,False),
-           "c=0.50, rows perfectly correlated":([0.50]*rows,True),
-           "5 rows at c=0.75, 37 at 0.572":([0.75]*5+[0.572]*37,False)}
-    for name,(cs,shared) in cases.items():
-        res=[stop_rule(*draw(cs,shared)) for _ in range(studies)]
-        k=sum(r[3] for r in res); ub=B.ppf(0.99,k+1,studies-k)
-        chs=np.array([r[0] for r in res]); lbs=np.array([r[1] for r in res])
-        out[name]=(k,ub,chs.mean(),chs.std(ddof=1),lbs.max(),
-                   float(np.prod([row_pass(R_CAL,1.0,c) for c in cs])*_cp_band_pass(R_CAL,0.95)**7))
+    cases={"c=0.572, correlated":([0.572]*rows,True,4000),
+           "c=0.572, independent":([0.572]*rows,False,1000),
+           "c=0.50, correlated":([0.50]*rows,True,1000),
+           "c=0.6387 (boundary), correlated":([C_STOP]*rows,True,2000),
+           "c=0.70, correlated":([0.70]*rows,True,1000),
+           "c=0.75, correlated":([0.75]*rows,True,1000),
+           "5 rows at 0.75, 37 at 0.572":([0.75]*5+[0.572]*37,False,1000),
+           "3 rows at 0.90, 39 at 0.572":([0.90]*3+[0.572]*39,False,1000),
+           "1 row at 1.20, 41 at 0.572":([1.20]+[0.572]*41,False,1000)}
+    for name,(cs,shared,n) in cases.items():
+        res=[stop_rule(*draw(cs,shared)) for _ in range(n)]
+        kp=sum(r[3] for r in res); kr=sum(r[4] for r in res); ka=sum(r[3] or r[4] for r in res)
+        ub=lambda k: B.ppf(0.99,k+1,n-k) if k<n else 1.0
+        fam=float(np.prod([row_pass(R_CAL,1.0,c) for c in cs])*_cp_band_pass(R_CAL,0.95)**7)
+        out[name]=(n,kp/n,ub(kp),kr/n,ub(kr),ka/n,ub(ka),fam)
     return out
 
 def confirmation_rates(rs=(1.0,0.97,0.96,0.95),Rx=2000,c=C_ANCHOR,tests=91):
