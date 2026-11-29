@@ -1,6 +1,6 @@
 # X80 plan: ratio trimming on the hazard path
 
-Rev 6, 2026-11-29 (design review 2 resolved)
+Rev 6, 2026-11-29
 
 Roadmap X80 (cleverly-tmle `docs/roadmap.md:1524-1529`): `LTMLE` refuses `ratio_trim=` beside
 `survival_model="hazard"` (R-d1). This row builds the trim there and removes R-d1. Code is cited
