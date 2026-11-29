@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 5, 2026-11-29
+Rev 6, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -187,16 +187,26 @@ $j$ in the carried value below $j$. `None` is the estimator.
   process-tree RSS rise reads 1.72 to 2.19, mostly the loky worker baselines that the guard counts
   for every family. The Q-learning's own arrays (about $2.25 \cdot 2^K$ arrays of $n$ per job, plus
   the held $(V, n, K)$ fold results) grow at $2^K$ but do not set the peak at $K = 3$ and 4: the
-  traced peak grows 1.2 times from $K = 3$ to 4, the prediction 1.6 times. **The refusal from
-  three nodes.** `FitCounts` gains `learned_nodes` (0 except on a learned regimen, where it is
-  K), set where `check_fit` builds the counts (`estimator.py:7331`). From `learned_nodes >= 3`,
+  traced peak grows 1.2 times from $K = 3$ to 4, the prediction 1.6 times. **No band.** A learned
+  fit builds no simultaneous band (`longitudinal-tmle.md:2022`; plan review 5 traced the same peak
+  with the band on and off), yet the guard counts one. `fit_counts` (`_memory_guard.py:1675`)
+  counts no band for a learned regimen, so neither the prediction nor the "including the
+  simultaneous band" clause of the preview and the refusal names a band the fit never builds.
+  This moves the two-node prediction too (only downward, and the guard only refuses). **The
+  refusal for every learned regimen.** `FitCounts` gains `learned_nodes: int = 0` (K on a learned
+  regimen; the default keeps the six tests and `tests/diagnostics/x106_j2d_memory/generate.py:417`
+  that build `FitCounts` directly), set in `fit_counts`. When `learned_nodes` is nonzero,
   `refusal` (`_memory_guard.py:1517-1519`) drops the sentence "At one worker it can exceed the
   true peak by up to {factor} times, more on fits under about 20 MiB ...", which the shipped count
   breaks, and states instead: "For a learned regimen at {K} nodes the prediction counts each of
   its {2^K} branch plans as a full recursion, an upper bound that over-predicts by more as the
-  node count grows; no factor is stated." The preview note states no factor, so it is unchanged
-  apart from its `outside_range` clause. Two-node fits keep the factor sentence, since `FACTOR`
-  was calibrated with them. A stated learned-regimen factor (review 4's option (a)) was not
+  node count grows; no factor is stated." Its alternative drops "or fit fewer regimens", since a
+  learned regimen is fitted alone. This holds at two nodes as well: plan review 5 read the
+  two-node learned fit, in range and with the band off, at 3.54 to 3.86 times the traced peak
+  for $n = 20{,}000$ to $100{,}000$ (5.78 with the band on), above `FACTOR`, while a static
+  four-regimen fit at $n = 100{,}000$ reads 1.74, so the excess is the learned count's. The
+  preview note states no factor, so it changes only in its band and `outside_range` clauses.
+  A stated learned-regimen factor (review 4's option (a)) was not
   adopted: the factor grows with K, so any number would be true only up to the largest K
   measured, and an upper-side `tracemalloc` check would move with library versions. From three nodes the
   plan count (8 and up) is outside the calibrated 1-to-4 range (`_memory_guard.py:517`), so the
@@ -204,15 +214,20 @@ $j$ in the carried value below $j$. `None` is the estimator.
   A fitted learned-regimen term was considered and not adopted: plan review 3 showed that its
   four-job cells cannot be traced from the parent (the per-job set lives in the loky workers) and
   that a derived coefficient would need its own calibration cells, while the shipped count is
-  already a measured upper bound. Two-node fits are unchanged. Tests (W-K11): at $K = 3$ and
+  already a measured upper bound. Two-node fits keep the shipped count and lose only the band
+  term and the factor sentence. Tests (W-K11): at $K = 3$ and
   $K = 4$, one worker, $n = 2{,}000$ and $20{,}000$, the guard's prediction is at least 1.35 times
   the `tracemalloc` peak of the fit (a lower-side check: a measured bound, not a formula read
   back). The bound cannot see the plan count (with `plans` mutated to 1 it still reads 2.78 to
   6.93, and 5.84 at $K = 4$, $n = 20{,}000$, $V = 3$), so the test pins the counts the guard
   received directly: `plans == 2**K` and `learned_nodes == K`, which a one-plan mutation fails.
-  `docs/technical-reference/longitudinal-tmle.md:3516, 3697, 3711` say "the $2^K$ branch plans of
-  a learned regimen at $K$ nodes, an upper bound that over-predicts more as $K$ grows,
-  extrapolated from three nodes", and that the refusal states no factor for these fits.
+  `docs/technical-reference/longitudinal-tmle.md:3516` and a new sentence after `:3711` say "the
+  $2^K$ branch plans of a learned regimen at $K$ nodes, an upper bound that over-predicts more as
+  $K$ grows, extrapolated from three nodes, with no band", and that the refusal states no factor
+  for a learned regimen. `:3697` describes a two-node checked cell and its opening is pinned by
+  `tests/diagnostics/x106_j2d_memory/generate.py:653`, so it is left alone.
+  `docs/technical-reference/scope-and-refusals.md:742`, which quotes the refusal template with
+  the factor, adds the learned-regimen variant.
 - **Callers of the changed internals** (none is result-moving; each is ported in this change):
   - `tests/studies/_learned_regimen_law.py:296-311`, the two-node study's `fold_locality` control
     `_validation_fold_rules`, unpacks `_learn_in_fold`'s three returns and builds
@@ -280,7 +295,8 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
   (`np.array_equal`). The two-node test file passes with only the edits listed in 3.2 (the
   renamed field, `later_rules` for `second_rule`, the new return shape). The ported study control
   `_validation_fold_rules` returns the same codes as at `0950da67` on the two-node panel, and the
-  memory guard's estimate for the two-node test fit equals its value at `0950da67`.
+  memory guard's counts for the two-node test fit equal those at `0950da67` apart from the band
+  term, which is now absent.
 - **W-K-L4 (longhand Q-learning at K nodes).** A generic sklearn-only longhand
   (`_longhand_k(frame, train, K)`, recursive over prefixes) reproduces every fold's blip of every
   prefix at every node (`atol=1e-7`) and every rule code exactly, at $K = 3$ and $K = 4$.
@@ -324,8 +340,12 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
   (parametrized over K).
 - **W-K11 (memory guard).** As in 3.2: the prediction bounds the traced peak at three and four
   nodes by at least 1.35; the guard received `plans == 2**K` and `learned_nodes == K`; a
-  `max_memory_bytes` just below the prediction refuses with the learned-regimen sentence and
-  without "up to 3.5 times", while the two-node fit's refusal keeps the factor sentence; the
+  `max_memory_bytes` just below the prediction refuses, at $K = 2$, 3 and 4, with the
+  learned-regimen sentence naming that K and $2^K$ and without "up to 3.5 times" or "fit fewer
+  regimens", while a static-regimen fit's refusal keeps the factor sentence (so a threshold
+  mutation on `learned_nodes` fails at the smallest K it skips); the prediction and the refusal
+  text name no band for the learned fit, and the same fit's counts with the band forced on
+  differ (a mutation that keeps the band fails); the
   `outside_range` note names "8 regimens" at $K = 3$ and "16 regimens" at $K = 4$ (the test panel's
   censoring is out of range on its own, so finding the note alone would pass for the wrong
   reason); `branch_blips` is empty on the estimator path.
@@ -477,8 +497,9 @@ the new one beside `learned_regimen`).
 - `docs/technical-reference/longitudinal-tmle.md`: "Learned regimens" (K nodes, the per-prefix
   Q-learning, the regression count, the sparse-branch refusal) and its refusal table (`:2013`,
   the first row loses "more than two nodes"); also `:18`, `:2244`, and the memory-guard sentences
-  at `:3516` and `:3697` (the new learned-regimen count).
-- `docs/technical-reference/scope-and-refusals.md:1019`: "For two or more longitudinal nodes".
+  at `:3516` and after `:3711` (the learned-regimen count, no band, no factor; 3.2).
+- `docs/technical-reference/scope-and-refusals.md:1019`: "For two or more longitudinal nodes";
+  `:742`, the memory refusal template, gains the learned-regimen variant (3.2).
 - `docs/technical-reference/evidence.md:549` and the evidence anchor it reads
   (`src/cleverly/_support_rows.py:7782-7790`): the row covers K nodes; the oracle sentence is
   limited to two nodes, and the K = 3 evidence is W-K1, W-K1c and the long-horizon studies (section
