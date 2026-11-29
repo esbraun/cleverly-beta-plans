@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 5, 2026-11-29
+Rev 5.1, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -876,8 +876,9 @@ and the module says the same of its screen ("An arm outside the band is diagnose
   repeated cell on a defective base.
 - *Finite-sample (inherited) departure.* The departure sits in the single-draw reading, the fresh
   frames reproduce it within their interval, $d_j$ is unresolved or within $\pm 0.01$, and no
-  defect is found. The declaration records the cell, its readings and "no defect found" (or the
-  cause it names, such as a finite-sample SE bias of that estimand at n = 2,000), and states that
+  defect is found. The declaration records the cell, its readings and "no defect found; cause not
+  established", since no declared reading separates a finite-sample SE bias from a
+  variance-estimator defect, and states that
   this is a reading about the `adaptive-iptw` gate's cell for that gate's owner. It does not
   re-gate the cell or change its verdict. The cell stays in the family and in
   `per_arm_replicates` (`guide/studies.md` "Red cells": no dropping), the declaration proceeds
@@ -890,7 +891,7 @@ No threshold, margin or verdict changes: the band, the family and per-cell targe
 the P(no R) figures and the red-row reading are those of the shared rule and of this section.
 The simulated operating characteristics below assume no diagnosis finds a defect, as they assume
 H2 for the defect trigger. A diagnosis is the expected case, not an alarm: among the simulated
-runs that end with an R, at least one cell triggers in 371 of 491 (76%) under the moment truth,
+runs that end with an R, at least one cell triggers in 370 of 491 (75%) under the moment truth,
 411 of 461 (89%) under τ80 and 369 of 402 (92%) under flat, and the family trigger in 40, 19 and
 11 (`rem3_sizing_design.py`, `SIMS=500`). At 4,000 to 12,000 fresh frames the interval is
 narrow enough to confirm departures of 0.02 to 0.03 that the band still certifies.
