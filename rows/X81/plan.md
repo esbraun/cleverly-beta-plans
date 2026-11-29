@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 1, 2026-11-29
+Rev 2, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -15,28 +15,31 @@ X81 lifts four refusals of `AdaptiveIPTW` and makes one change that moves no res
 | cache | `fit_fold_mechanisms` fits `K(K-1)/2` leave-two-out models per mechanism, not `K^2` | ships. It is bit-identical, as section 4.1 proves | unchanged | PR 1 |
 | (b) | a regime with missing data and `cross_fit=True` | ships, point estimates only | none. The composite response factor is estimated | PR 2 |
 | (a) | `repeats > 1` | ships, with the package's median-over-draws rule | known complete-data mechanism only (H2), as for one draw | PR 3 |
-| (c) | `diagnostics.truncation_curve` | ships. Each point is the fit at that bound | at a bound pair that moves no declared value of a known mechanism | PR 4 |
+| (c) | `diagnostics.truncation_curve` | ships as a descriptive curve. Each point is the fit at that bound. WP302 Lemma 2 covers a point only at a bound that does not clip $g_0$; at a bound that clips $g_0$ the point is the package's truncated functional, with no limit claim | known complete-data mechanism only, at admitted pairs, which never clip the declared mechanism | PR 4 |
 | (d) | `simulated_confounding` of a regime | ships, through the frozen-regime replay of `TMLE` | as each cell's own fit | PR 5 |
 | (d) | `simulated_confounding` of an MSM | stays refused, as `api_redirection`. `AdaptiveIPTW` never fits an MSM (R3) | n/a | PR 5 |
 
 No part needs a new limit theorem, and no source records any step as open. The ε-path condition of
 S5 stays open. It was open before X81, and no part depends on it in a new way. Two new registered
 studies are needed: `adaptive-iptw-repeats` for (a) and `adaptive-iptw-regime-missing-crossfit`
-for (b). Parts (c) and (d) add no parameter and no repeated-sampling claim. Each truncation point and
-each confounding cell is bit-identical to a direct fit of a configuration that a registered study
-already covers, and a unit test proves that identity. Section 5.3 argues this reading of the row's
-acceptance clause, and open question Q1 asks the reviewer to confirm it.
+for (b). Parts (c) and (d) add no parameter and no repeated-sampling claim. Each confounding cell
+is bit-identical to a direct fit of a configuration that a registered study already covers. The
+truncation curve is descriptive, as the longitudinal truncation replay is: each point is
+bit-identical to the fit at that bound, and the only intervals it shows are those of
+known-mechanism fits at bounds that leave the declared mechanism unclipped. Unit tests prove
+both identities. Section 5.3 argues this reading of the row's acceptance clause, and Q1 puts it to
+Eric as a decision.
 
 ## 0. Sources read
 
 | source | locator | what it gives | how it was read |
 | --- | --- | --- | --- |
-| van der Laan (2012), *Statistical Inference when using Data Adaptive Estimators of Nuisance Parameters*, UCB Biostatistics WP302 | Theorem 1: the conditions "Empirical process condition", "Consistency conditions" and "Negligibility of second order terms" (three displays), the definition $\bar Q^r_{0,n} \equiv E_0(Y \mid A=1, \bar g_0(W), \bar g_n(W))$, the conclusion $\hat\Psi(P_n) - \psi_0 = (P_n - P_0) IC(P_0) + o_P(n^{-1/2})$, and the printed $IC = Y I(A=1)/g_0 - \psi_0 + H^r_0 (A - \bar g_0)$. Section 2.1: "The parametric IPTW-estimator is asymptotically linear with influence curve …" and the claim that super learning makes the IPTW estimator "as good as" a correct parametric model. No discussion of truncating $g$ (Theorem 1 assumes $\bar g^*_n$ bounded away from 0) and none of repeated splitting | The bepress PDF is behind a Cloudflare challenge for `curl` (403 "Just a moment…"). The WebFetch tool returned the text of the main body without page numbers or the appendix, so pp. 26-28 (proof preamble, Lemmas 1 and 2) **were not read** in this session. The printed plus sign confirms defect 1 of the contract page. The page numbers "pp. 5-6" and "p. 7" below come from the contract page (`docs/technical-reference/adaptive-iptw.md:110-118`), which records an earlier first-hand reading. Q6 asks the local research thread to re-read Lemma 2 |
+| van der Laan (2012), *Statistical Inference when using Data Adaptive Estimators of Nuisance Parameters*, UCB Biostatistics WP302 | Theorem 1 (pp. 5-6): the conditions "Empirical process condition", "Consistency conditions" and "Negligibility of second order terms" (three displays), the definition $\bar Q^r_{0,n} \equiv E_0(Y \mid A=1, \bar g_0(W), \bar g_n(W))$, the conclusion $\hat\Psi(P_n) - \psi_0 = (P_n - P_0) IC(P_0) + o_P(n^{-1/2})$, and the printed $IC = Y I(A=1)/g_0 - \psi_0 + H^r_0 (A - \bar g_0)$. The remark after Theorem 1 (p. 6), the paper's only bound: the first second-order condition holds if $\bar g^*_n - \bar g_0 = o_P(n^{-1/4})$ in $L_2$ **and** $\bar g^*_n > \delta > 0$ with probability tending to 1. That is a sufficient positivity condition for one term, not an assumption of the theorem and not a truncation rule. Lemma 1 (p. 27) and Lemma 2 (p. 28): Lemma 2 takes any $g^*_n$ with $P_n D_{H^r_n}(\bar g^*_n) = 0$ and concludes $\Psi_1(g^*_n) - \Psi_1(g_0) = (P_n - P_0) D_{H^r_0}(\bar g_0) + R_{1,n} + R_{2,n} + R_{3,n}$, which is an expansion only when $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ are $o_P(n^{-1/2})$. Each of them is a product with, or an empirical process in, $\bar g^*_n - \bar g_0$, so they need $\bar g^*_n \to \bar g_0$. Section 2.1: "The parametric IPTW-estimator is asymptotically linear with influence curve …" and the claim that super learning makes the IPTW estimator "as good as" a correct parametric model. No text on truncating $g$ (no "truncat" anywhere in the PDF), on several bounds or on repeated splitting. The sign chain of pp. 26-28 gives the minus sign of the influence curve's last term (Theorem 1 prints plus). Two further print errors that change no formula: Lemma 1's proof writes $(\bar g_0 - \bar g^*_n)$ where its statement needs $(\bar g^*_n - \bar g_0)$; Lemma 2's $R_{1,n}$ has the estimator $\bar Q^r_n$ where the identity needs $\bar Q^r_{0,n}$ | First-hand. Printed pp. 5-6 and 26-29 of the bepress PDF were rendered and read as images by the local research session on 2026-11-28, `rows/X81/sources.md` (plans #934); the page numbers here are the printed ones from that read. This cloud session read the main body through WebFetch (the PDF is behind a Cloudflare challenge for `curl`). The journal version (Int J Biostat 10(1), 2014) is closed and was not read |
 | Chernozhukov, Chetverikov, Demirer, Duflo, Hansen, Newey and Robins, *Double/debiased machine learning*, arXiv:1608.00060v6 (12 Dec 2017) | Section 3.4: Definition 3.3 (the coordinatewise median $\tilde\theta^{median}_0$), equations (3.13) and (3.14) (the median of $\hat\sigma^2_s + (\hat\theta_s - \tilde\theta^{median})^2$), the recommendation to use medians, and Corollary 3.3: "If S is fixed, as N → ∞ …, $\tilde\theta^{mean}_0$ and $\tilde\theta^{median}_0$ are first-order equivalent to $\tilde\theta_0$ … Moreover, $\hat\sigma^2_{median}$ … can replace $\hat\sigma$" | First-hand, arXiv v6 PDF, `pdftotext`. The published version (*Econometrics Journal* 21(1):C1-C68, DOI 10.1111/ectj.12097) was not read in this session. `docs/references.md:247-256` records a first-hand reading of it with the locators p. C29 (Section 3.4) and p. C30 (Definition 3.3, (3.13), (3.14), Corollary 3.3), and the arXiv text matches that record. The plan cites the published locators from that record |
 | Zheng and van der Laan (2011), CV-TMLE | Sections 2 and 2.1, pp. 2-6, as cited by the contract (S5) | not re-read. The plan cites it only as the contract already does, for S5, which X81 does not change | not read in this session |
 | `drtmle` 1.1.2 | `R/adaptive_iptw.R`. Neither repeated splits nor regimes | not re-read. `drtmle` has no regime or repeat aggregate, so it is no comparator for (a) or (b) | not read in this session. The statement relies on the contract table D1-D9 (`adaptive-iptw.md:318-330`) |
 
-Q6 lists the one source request: WP302 Lemma 2, pp. 27-28.
+No source request is open.
 
 ## 1. Scope
 
@@ -64,7 +67,9 @@ Q6 lists the one source request: WP302 Lemma 2, pp. 27-28.
    `sensitivity/positivity.py:1432-1433`). The curve calls the shipped `_retarget_detailed`
    (`iptw.py:1655-1802`) at each bound pair. That method already refits the reduced regression and
    reruns the whole targeting loop at the bounds it is given, also on the fold slabs. Repeats take
-   the median, as for every curve (`positivity.py:1647-1665`).
+   the median, as for every curve (`positivity.py:1647-1665`). The curve is descriptive
+   (section 2.4): it makes no limit claim at a bound that clips $g_0$ and no joint claim across
+   bounds.
 5. **(d) (PR 5).** Lift the `adaptive_iptw` branch of `fixed_replay_refusal`
    (`sensitivity/_simulated_confounding_fixed.py:55-71`) for `ey_regime` and `ate_regime`. The
    frozen-regime replay (`_freeze_regimes`, same file 237-289) copies the estimator, freezes each
@@ -79,7 +84,7 @@ Q6 lists the one source request: WP302 Lemma 2, pp. 27-28.
 | `simulated_confounding` of `msm` on an `AdaptiveIPTW` estimator | `CapabilityError`, `api_redirection`, no roadmap | the R3 record `target_refusal("an MSM")` (`iptw.py:340-358`): "AdaptiveIPTW reports arm means, the means of known regimes, the natural-course mean, and the targets built from them. For an MSM, use TMLE, which estimates it." with the alternative "Use TMLE, which estimates it." No `AdaptiveIPTW` result with an MSM can exist, because the constructor raises R3 (`iptw.py:409-410`). The branch is defensive, and it must not cite a roadmap item, because the row leaves the roadmap |
 | `repeats > 1` with `simultaneous=True`, two or more estimates, and every key's mechanism known | `CapabilityError`, `inference_gap` | the inherited `_REPEATED_BANDS_TEXT` (`tmle.py:697-701`): "The multiplier construction would use a central draw's curve rather than the split-adjusted median estimator." with the alternative "Set simultaneous=False, report one estimate, or fit one split." PR 3 raises it **before any learner** when the fit would build a band, that is under H2 with two or more estimates. A fit with an estimated mechanism builds no band (`adaptive-iptw.md:277-280`), so it is **not** refused. Section 3.3 gives the narrowing |
 | `covariance()`, `contrast()`, `ratio()` on a repeated fit | `CapabilityError`, `inference_gap` and `api_redirection` | inherited `refuse_after_repeats` texts (`estimators/base.py:899-910`, `1019-1027`, `1116-1124`) |
-| `truncation_curve(mechanism=False)` on an `AdaptiveIPTW` fit that reports `ey_obs` (or `par`, `paf`) alone with missing outcomes | `CapabilityError`, `invalid_declaration` | new: "an AdaptiveIPTW natural-course mean divides by P(Delta = 1 \| A, W) and reads no treatment mechanism, so a g(W) bound does not move it." with the alternative "Pass mechanism=True to sweep the bound on P(Delta = 1 \| A, W)." `truncation_axis` (`positivity.py:1234`) resolves `None` to `mechanism=True` on such a fit, as it does for TMLE's natural course. The fit still runs a treatment learner (`iptw.py:1224-1226`), so `_refuse_natural_course` (`positivity.py:1295-1314`) would not catch it |
+| `truncation_curve(mechanism=False)` on an `AdaptiveIPTW` fit that reports `ey_obs` alone with missing outcomes | `CapabilityError`, `api_redirection` | unchanged, the shipped `_refuse_natural_course` text (`positivity.py:1295-1314`): "NaturalCourseMean with missing outcomes fits no treatment propensity, so there is no g(W) bound to sweep." with the alternative "Pass mechanism=True to sweep the bound on P(Delta = 1 \| A, W), which is the only mechanism this fit truncates." Such a fit fits no treatment learner (`_is_natural_course`, `tmle.py:439-461`; `fit_treatment=not natural_course`, `iptw.py:1227-1235`), so the shipped rule already catches it, and `truncation_axis(None)` already resolves to the mechanism axis (`positivity.py:1234-1258`). X81 adds no rule |
 | an explicit `truncation_curve` bound pair that moves a declared value | `CapabilityError` | unchanged, the shipped text at `positivity.py:1594-1611` |
 
 **The study-route fallthrough is a mis-pointed refusal.** `CausalStudy._adaptive_iptw_refusal`
@@ -109,7 +114,8 @@ The base for every part is WP302 Theorem 1 as the contract states it (`adaptive-
 $\psi_0 = E_0 E_0(Y \mid A = 1, W)$, $\Psi(g) = P_n D(g)$ with $D(g) = Y I(A=1)/g(1 \mid W)$, the
 reduced regression $Q_{r,0} = E_0(Y \mid A = 1, g_0(W))$, and the influence curve
 $IC = D(g_0) - \psi_0 - H_0 (A - g_0)$ with $H_0 = Q_{r,0}/g_0$. The minus sign is the contract's
-correction of the printed plus. Each key kind is an indicator reduction of this result (S1, S3,
+correction of the printed plus, and the first-hand sign chain of pp. 26-28 confirms it
+(`rows/X81/sources.md`, "Sign chain"). Each key kind is an indicator reduction of this result (S1, S3,
 S9, S10, S11).
 
 ### 2.0 The linear-remainder verdict (all parts)
@@ -195,9 +201,15 @@ evidence the release lacked.
 
 **Estimand and identification.** Unchanged from the single-draw key of each kind.
 
-**Aggregate.** Draw $r$ redraws every split (outer folds, the inner Super Learner folds and the
-leave-two-out slabs, which follow the outer folds) from its own seed (`tmle.py:1179-1182`). It fits
-and targets the whole construction and gives $\hat\psi_r$, $\hat\sigma_r^2$. The report is
+**Aggregate.** Draw $r$ redraws the outer folds, and the leave-two-out slabs that follow them,
+from its own seed (`tmle.py:1179-1182`). The treatment and missingness learners are resolved with
+the draw seed (`iptw.py:1248-1257`), so their inner Super Learner folds and any stochastic fit
+vary with the draw too. The reduced regression does not: `_reduced_learner` resolves without a
+seed (`iptw.py:1520-1524`) and so takes the estimator's own `random_state`
+(`tmle.py:5952-5973`). That is the `DRTMLE` convention (`drtmle.py:733-740`, `1602-1607`), and it
+is deliberate: `retarget` and the truncation curve refit $Q_r$, and an unseeded reduced learner
+is what lets a refit reproduce its draw. Each draw fits and targets the whole construction and
+gives $\hat\psi_r$, $\hat\sigma_r^2$. The report is
 $\tilde\psi = \operatorname{median}_r \hat\psi_r$ on each estimate's inference scale (log for a
 ratio) and $\tilde\sigma^2 = \operatorname{median}_r\{\hat\sigma^2_r + (\hat\psi_r -
 \tilde\psi)^2\}$. This is Chernozhukov et al. (2018), Definition 3.3 and equation (3.14), p. C30
@@ -205,7 +217,8 @@ ratio) and $\tilde\sigma^2 = \operatorname{median}_r\{\hat\sigma^2_r + (\hat\psi
 
 **Why the median rule applies here (the part (a) decision).** The roadmap notes that no read source
 states a repeat aggregate *for this estimator*. Two options exist: refuse, or ship the median rule
-as a natural extension. The second is chosen, because every step is a standard result:
+as a natural extension. The second is chosen, because each step below follows from the
+single-draw result and elementary properties of the median:
 
 1. *Per draw.* Under H2, Theorem 1 with S4 and S5 gives, for each fixed draw $r$, $\hat\psi_r -
    \psi_0 = (P_n - P_0) IC + \rho_r$ with $\rho_r = o_P(n^{-1/2})$. The same open ε-path
@@ -214,20 +227,22 @@ as a natural extension. The second is chosen, because every step is a standard r
 2. *Median of a fixed number of draws.* The median is monotone and translation-equivariant, so
    $\lvert \operatorname{median}_r(a + \rho_r) - a \rvert \le \max_r \lvert \rho_r \rvert$ for any
    real $a$. With $R$ fixed, $\max_r \lvert \rho_r \rvert = o_P(n^{-1/2})$. So $\tilde\psi$ has
-   the same expansion and the same $IC$. This is the content of Corollary 3.3 of Chernozhukov et
-   al. (2018), p. C30, which the paper states under its DML assumptions. Its proof uses only the
-   first-order equivalence of each draw, which step 1 supplies here. Each ratio is a smooth
-   transform per draw (the delta method), and the median is taken on the log scale.
+   the same expansion and the same $IC$. This argument is complete in itself and carries the
+   claim. Corollary 3.3 of Chernozhukov et al. (2018), p. C30, is the published statement of the
+   same result under the DML assumptions; the paper prints it without a proof (arXiv v6), so the
+   plan cites it as a statement, not as a proof to reuse. Each ratio is a smooth transform per
+   draw (the delta method), and the median is taken on the log scale.
 3. *Variance.* $\hat\sigma^2_r \to \sigma^2 = \operatorname{Var}(IC)$ for each $r$ (C2), and
    $(\hat\psi_r - \tilde\psi)^2 \le 4 \max_s \rho_s^2 = o_P(n^{-1})$. So $n \tilde\sigma^2 \to
    \sigma^2$, and the Wald interval at $\tilde\sigma$ has the single-draw asymptotic coverage.
    In finite samples the displacement term only adds width.
 
-The repository already treats "the median over splits" as an established step
-(`docs/technical-reference/natural-extension-verdicts.md:45`, verdict (k)). It ships the rule for
-`TMLE`, `CTMLE`, `DRTMLE`, `LTMLE`, `SDR` and `IPSI`. `DRTMLE` has the same linear-remainder
-structure as `AdaptiveIPTW` (a reduced regression on an estimated index) and supports `repeats=`
-(`drtmle.py:733-746`). No source records the median over a fixed number of splits as open or as a
+The shipped interval precedents are TMLE's `repeats=` (the inherited loop, `tmle.py:3756-3793`)
+and `DRTMLE`, which has the same linear-remainder structure as `AdaptiveIPTW` (a reduced
+regression on an estimated index) and reports the median interval over draws
+(`drtmle.py:733-746`). The roadmap's standard-step table (`roadmap.md:270-282`) does not list a
+split median, so the plan rests the step on its own three-step argument rather than on a table
+entry. No source records the median over a fixed number of splits as open or as a
 defect. **Verdict: natural extension.** The median is preferred to the mean (3.13) for the reason
 the paper gives (robustness to an outlying split), and so that the package keeps one rule. Both
 are first-order equivalent. The repeat step adds no condition. The H2 rule and the ε-path limit
@@ -252,26 +267,52 @@ At each bound pair $b = (l, u)$ the curve reports the `AdaptiveIPTW` estimator w
 cached mechanism fits. For each key, `_retarget_detailed` clips the initial mechanism to $b$, refits
 $Q_r$ on the clipped design, and solves the bounded score $P_n[w H \{I - \bar g_\epsilon\}] = 0$ at
 the truncated tilt (`fluctuation/mechanism.py:644-685`) until the score rule is met. The cross-fit
-slabs are clipped and tilted at $b$ too (`iptw.py:1712-1740`). This is the estimator of Theorem 1
-at that bound. The loop's result is the one the contract takes from Lemma 2 (`adaptive-iptw.md:113`)
-for any $g^*_n$ that solves the score. The bounded solver solves the score at the truncated
-mechanism, so Lemma 2 covers each point. That is the step the roadmap names. Lemma 2 itself was
-not re-read here (Q6).
+slabs are clipped and tilted at $b$ too (`iptw.py:1712-1740`). So each point is the fitted
+estimator at that bound, bit for bit (4.4 item 1). What a point estimates depends on whether the
+bound clips $g_0$.
+
+**What WP302 covers.** Lemma 2 (p. 28) states no bound and no loop (`rows/X81/sources.md`). Its
+hypothesis is a $g^*_n$ that solves $P_n D_{H^r_n}(\bar g^*_n) = 0$, which the bounded solver
+supplies at the clipped mechanism (`fluctuation/mechanism.py:644-685`). Solving the score is only
+the hypothesis: the conclusion is an expansion only when $R_{1,n}$, $R_{2,n}$ and $R_{3,n}$ are
+$o_P(n^{-1/2})$, and those need $\bar g^*_n \to \bar g_0$. The paper's only bound is the
+positivity remark after Theorem 1 (p. 6), a sufficient condition for one second-order term.
+Nothing in it concerns several bounds, choosing a bound, or a curve.
+
+- *A bound that does not clip $g_0$*: $l \le g_0(a \mid W) \le u$ almost surely for the treatment
+  factor, and on the `mechanism=True` axis each observation factor at or above its floor.
+  **[derivation]** Clipping to $[l, u]$ is the projection onto an interval that contains
+  $g_0(W)$, and a projection onto a convex set is non-expansive: $\lvert \operatorname{clip}(g) -
+  g_0 \rvert \le \lvert g - g_0 \rvert$ row by row. So the clipped $\bar g^*_n$ converges to
+  $\bar g_0$ at least as fast as the unclipped tilt does, every rate condition that holds for the
+  fit holds at the bound, and the p. 6 positivity condition holds with $\delta = l$. Lemma 2
+  then covers the point under the same conditions as the fit. This includes a bound that touches
+  $g_0$ ($l = g_0$ on a set of positive mass), which 4.4 item 4 witnesses.
+- *A bound that clips $g_0$ on a set of positive mass*: $\bar g^*_n$ does not converge to
+  $\bar g_0$ there, $R_{1,n}$ to $R_{3,n}$ fail in general, and Lemma 2 gives nothing. No source
+  says what the point converges to. The point is the package's own descriptive step, a truncated
+  functional (next paragraph), with no limit claim.
+- *Across bounds*: the curve makes no joint statement, names no preferred bound, and does not
+  clear positivity.
 
 **What the curve shows differs from TMLE's.** The TMLE docstring says that truncation "cannot move
 the estimand: the plug-in is an average of targeted predictions and contains no mechanism at all"
 (`positivity.py:1535-1538`). That is false for a Horvitz-Thompson mean, which divides by the
-truncated targeted mechanism. A bound that binds on $g_0$ on a set of positive mass moves the
-estimator's limit to $E[I T / g^*_b]$. The drift is then first-order truncation bias as well as
-remainder. PR 4 adds a paragraph that says so for `AdaptiveIPTW`.
+truncated targeted mechanism. **[derivation]** A bound that clips $g_0$ on a set of positive mass
+moves the point toward $E[I T / \operatorname{clip}_b(g_0)]$, a truncated functional, and the drift
+along the curve is then first-order truncation bias as well as remainder. PR 4's docstring
+paragraph says so for `AdaptiveIPTW`, attributes the points at such bounds to the package rather
+than to WP302, and says that the curve is descriptive.
 
 **Intervals.** The curve rows take each point's own status. A known complete-data mechanism keeps
 `influence_curve`. The grid admits only pairs that move no declared value (`positivity.py:
-1573-1611`), so at every admitted pair $g_0$ is unclipped. The point is then the H2 estimator, and
-its interval has the single-fit justification. (If $g_0$ touches the bound exactly, the bounded
-solver still solves the score.) Every other fit reports the plug-in columns
-(`spread_columns`), as a selector-path C-TMLE curve does. **No new interval claim is made**, so
-there is no study (section 5.3).
+1573-1611`; `_moved_known_count`, 1727-1738, counts the units `Propensity.truncate` moves), so at
+every admitted pair the declared $g_0$ lies in $[l, u]$, touching pairs included. The first case
+above applies, the key's mechanism is $\operatorname{clip}_b(g_0) = g_0$, H2 holds, and the
+interval has the single-fit justification. On an estimated mechanism the package cannot tell
+whether a bound clips $g_0$, so every point reports the plug-in columns (`spread_columns`) as a
+diagnostic, as a selector-path C-TMLE curve does, and the docs copy the descriptive replay's
+disclaimer (section 5.3). **No new interval claim is made**, so there is no study (section 5.3).
 
 ### 2.5 Part (d): `simulated_confounding` of a regime
 
@@ -309,9 +350,14 @@ The MSM half is moot (section 1).
 - Rewrite the docstring paragraph "Cost is `K` times the mechanism fitting" (`_nuisance.py:
   3849-3854`) and the `FoldMechanisms` docstring (`_nuisance.py:606-613`). The diagonal is now
   the production array.
+- `src/cleverly/_planned_fits.py`. `FitCounter.cross(learner, target, folds, *, task, fit_mask,
+  constant_skip, stack)` (`868-878`) and `count_cross_fit` (`660`) count every fold of a
+  cross-fit and take no `only=`. Add a keyword `only: Sequence[int] | None = None` to both, which
+  counts the folds it names and defaults to all of them, so every existing caller is unchanged.
 - `src/cleverly/estimators/iptw.py:1273-1361` (`_plan_extras`). Count `K(K-1)/2` fits per
-  estimated mechanism, one `counter.cross` per $k$ with `only` set to the later folds, or the
-  counter's equivalent. Change the item texts "per outer fold" to "per pair of outer folds".
+  estimated mechanism: one `counter.cross(..., only=range(k + 1, K))` per $k < K - 1$, mirroring
+  the pair loop. Change the item texts "per outer fold" to "per pair of outer folds". 4.1 item 5
+  pins the plan to the spy count.
 - Parallelism. The pair pattern parallelises over `later` inside each $k$, as
   `fit_inner_designs` does. The results do not depend on `n_jobs` (section 4.1, check 4).
 
@@ -337,6 +383,11 @@ The MSM half is moot (section 1).
   as `DRTMLE` documents for its record (`drtmle.py:738-740`). Each draw's own record stays on
   `result.repeats[r].fluctuations[group].record`, which `_fluctuation` (2111-2160) already
   attaches. The record docstring (`AdaptiveIPTWFit`, `iptw.py:602-713`) and `summary()` say so.
+- **Seeds under repeats.** The `AdaptiveIPTW` class docstring gains a `repeats` paragraph that
+  states the convention of 2.3: a draw varies the outer split and the treatment and missingness learners,
+  which take the draw seed, and the reduced regression takes the estimator's `random_state`, so
+  that `retarget` and the truncation curve reproduce each draw. No code changes; 4.3 item 2 pins
+  it.
   The `summary()` line "Each estimate is the median of R cross-fitting repeats …" comes from
   `_method_summary.py:436`. Check that it prints for `adaptive_iptw`, and add it if it does not.
 - **Band preflight.** `TMLE._preflight_fit_configuration` refuses a repeated fit with
@@ -354,7 +405,10 @@ The MSM half is moot (section 1).
   `AI.known_arms.targeted.repeated`, `AI.known_arms.one_step.repeated`,
   `AI.known_regimes.targeted.repeated`, `AI.known_regimes.one_step.repeated` and
   `AI.points.cross_fit.repeated`, all with `splitting=("stacked", "repeated")` and the slug
-  `adaptive-iptw-repeats`. Their limits are those of the single-draw rows, plus "the coverage of the
+  `adaptive-iptw-repeats`. Each carries `kinds` `point` and `wald` only: the single-draw
+  `AI.known_arms.targeted` row's `band` kind and band cell (`_support_rows.py:3290-3301`) do not
+  carry over, because a repeated fit refuses the band (section 1). Their limits are those of the
+  single-draw rows, plus "the coverage of the
   median was measured at R = 5 draws". A repeated fit with weights, clusters, strata or missing
   data matches no row and carries `experimental`, as the TMLE repeated rows do
   (`_support_rows.py:776-777`).
@@ -371,10 +425,21 @@ The MSM half is moot (section 1).
   capability row (`assessment.py:1548-1560`) then prices the curve as refitting work, as for a
   guarded DR-TMLE. Check the guard at 1436: it applies to `DRTMLE` only, and `AdaptiveIPTW` must
   not reach `_reduction_configuration_refusal`.
-- `positivity.py:1369-1375` (`_TRUNCATION_RULES`). Add `("iptw_natural_course",
-  _refuse_iptw_natural_course_g_axis)` with the text of section 1. Make `truncation_axis` (1234)
-  resolve `None` to `True` on an `AdaptiveIPTW` result whose keys are only the natural-course key.
-- `positivity.py:1535-1538`. Add the `AdaptiveIPTW` paragraph of 2.4 to the docstring.
+- `positivity.py:1369-1375` (`_TRUNCATION_RULES`) and `truncation_axis` (1234) are unchanged. A
+  missing-outcome `ey_obs`-alone fit fits no treatment learner, so `_refuse_natural_course` and the
+  `None` resolution already handle it (section 1). A fit that also reports `par` or `paf` fits
+  $g$, and a $g(W)$ bound moves its reference-arm key, whose composite mechanism contains $g$, so
+  that curve runs. A complete-data `ey_obs`-alone fit reads no key (`_closed_form_only`,
+  `iptw.py:1056-1064`), and its curve runs flat: every point equals the fitted estimate, the
+  sample mean of $Y$. That answer is correct for the estimand, so it is not refused; if
+  `_retarget_detailed` does not already return the closed form at every pair, PR 4 makes it. 4.4
+  item 6 pins all three.
+- `positivity.py:1535-1538`, the `truncation_curve` docstring. Add the `AdaptiveIPTW` paragraph of
+  2.4: each point is the fit at that bound; at a bound that leaves $g_0$ unclipped WP302 Lemma 2
+  covers the point under the fit's own conditions, and at a bound that clips $g_0$ the point is a
+  truncated functional of the package's, with no limit claim and no source; the curve makes no
+  joint statement across bounds and names no preferred bound; intervals appear only on a known
+  complete-data mechanism, at the admitted pairs.
 - `_moved_factor` and `_clipped_fraction`. Confirm that they read the composite factors of an
   `AdaptiveIPTW` composite fit, through `nuisance.propensity`, `treatment_observation` and
   `missingness`. Test the `truncated_factor` column (section 4.4).
@@ -469,8 +534,15 @@ In `tests/unit/test_adaptive_iptw_repeats.py` (new). Its structure follows
 
 1. **`repeats=1` is bit-identical** to a record captured at the PR's base commit (estimates,
    curves, record and plan counts) for the nine fits of `test_adaptive_iptw_surface.py`.
-2. **Each draw is a single fit.** For R = 3, draw $r$ equals bit for bit a `repeats=1` fit at that
-   draw's seed (`result.repeats[r].seed`): known arms, known regimes, estimated arms, composite.
+2. **Each draw is a single fit.** For R = 3, draw $r$ equals bit for bit a `repeats=1` fit built
+   with that draw's split (the `SplitPlan` of `result.repeats[r]`), the draw seed for the
+   treatment and missingness learners, and the estimator's base `random_state` for the reduced
+   regression: known arms, known regimes, estimated arms, composite. One case uses a stochastic
+   reduced learner (a seeded `RandomForestRegressor` as `reduced_outcome_learner`) and pins the
+   convention of 2.3 both ways: the draw equals the fit whose reduced learner takes the base
+   `random_state`, and differs by more than `1e-8` from the fit whose reduced learner takes the
+   draw seed. A second check on the same fit: `retarget` at the fitted settings reproduces each
+   draw bit for bit.
 3. **Median rule, nonzero witnesses.** On a small-$n$ law where the draws differ by more than
    `1e-4`:
    - an odd R = 3, where the point is the middle draw and a mean-of-draws mutation fails;
@@ -517,11 +589,25 @@ In `tests/unit/test_adaptive_iptw_truncation.py` (new). Its structure follows
    value at the bound.
 4. **Known mechanism.** The default grid omits every pair that moves a declared value. An
    explicit pair raises the shipped text. The rows carry `treatment_mechanism="known"` and
-   intervals.
+   intervals. **Touching pair (witness for 2.4).** A declared mechanism whose value in one cell
+   equals a grid lower bound exactly, so `_moved_known_count` is 0 and the pair is admitted. The
+   law is chosen so that the targeting tilt pushes that cell below the bound: the test asserts
+   that at least one row of the targeted mechanism sits at the bound, so the bounded branch of
+   `solve_bounded_mechanism` runs. At that pair (i) the row equals the fresh fit with
+   `g_bounds=pair`, interval included; (ii) the bounded score is below `tol`; (iii) the standard
+   error equals a test-side longhand of the curve $D(g^*) - \psi - H(A - g^*)$ at the clipped
+   targeted mechanism, to `1e-10`. A mutation that builds the interval at the raw (unclipped)
+   tilt moves the standard error by more than `1e-8`.
 5. **Columns.** `truncated_factor` names the composite factors that a mechanism-axis bound
    clips. An estimated fit carries `plugin_std_err` and no `ci_lower`.
-6. **Natural course.** `mechanism=False` raises the new `invalid_declaration` text, and `None`
-   resolves to the mechanism axis.
+6. **Natural course.** (i) A missing-outcome `ey_obs`-alone fit: `mechanism=False` raises the
+   shipped `_refuse_natural_course` text (`api_redirection`), `None` resolves to the mechanism
+   axis, and the fit records `fits_treatment=False`. (ii) A missing-outcome fit of `ey_obs` and
+   `par` (and one of `ey_obs` and `paf`): the $g$-axis curve runs, and at a bound that clips the
+   fitted $g$ the `par` point differs from the fitted value by more than `1e-6` (nonzero
+   witness: the reference-arm key's composite mechanism contains $g$). (iii) A complete-data
+   `ey_obs`-alone fit: the curve runs, and every point equals the fitted estimate, the sample mean
+   of $Y$, to `1e-12`.
 7. **Persistence and cost.** `save` → `load` → curve equal. The capability row reports the
    refitting cost, because `refits_reduced_regressions` is True.
 8. Delete the refusal assertion for `truncation_curve` in `test_adaptive_iptw_surface.py`, and
@@ -570,8 +656,9 @@ gate. Every fit uses the gate study's construction (`canonical_adaptive_iptw.py:
 `DesignBasisGLM(degree)` reduced regression, `g_bounds=(0.01, 0.99)`, `tol=1e-8`, `max_iter=100`
 and `n_folds=10`. The design test of each study computes every R, every pass probability and every
 control power from the declared numbers. The figures below are planning values from
-`rows/X81/proto/sizing.py`, a
-normal approximation. The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
+`rows/X81/proto/sizing.py` (a normal approximation, for the bias and control rows) and
+`rows/X81/proto/repeats_sizing.py` (the calibration family of 5.1, from the gate study's
+committed replicates). The SE-ratio rule needs the 99% interval inside [0.93, 1.07]. The bias rule
 needs the 99% interval of the standardized bias inside ±0.25. A control fails when its interval
 lies wholly outside the margin.
 
@@ -583,11 +670,11 @@ is 1.5 times the smoke estimate.
 
 | scene | law, n | fits per draw | R | cells |
 | --- | --- | --- | --- | --- |
-| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`: arms targeted, arms one-step, regimes targeted, regimes one-step | 3,600 | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
+| `pd_repeats` | PD with the declared known mechanism, n = 2,000 | four fits at `repeats=5`, `simultaneous=False`: arms targeted, arms one-step, regimes targeted, regimes one-step | 8,400 | `interval_calibration/{ey0,ey1,ate,rr,or}__known_arms_repeated__correctly_specified`, the same for `one_step_known_arms_repeated`, and `{ey_never,ey_d,ey_s,ate_d,ate_s}` for `known_regimes_repeated` and `one_step_known_regimes_repeated`. That is 20 positive calibration cells |
 | `p_correct_repeats` | P, n = 3,000, correct logistic $g$ estimated | arms at `repeats=5` | 800 | `bias/{ey0,ey1,ate}__correct_repeated`, positive (point only) |
 | `vl1_repeats` | VL1 (non-H1), n = 2,000 | `ey1` at `repeats=5`, under `ValidityLogistic("lsb")` and `ValidityLogistic("glm")` | 800 | `bias/ey1__level_set_breaking_repeated` (**control**: must fail); `spread/parametric_q_ne_qr_repeated` (diagnostic) |
 | `repeat_stability` | PD known, one fixed draw at seed 0, n = 2,000 | `repeats=1` and `repeats=5` across 400 fold seeds | 400 seeds | `repeat_stability/{ate,ey1}`: the across-seed SD of the 5-draw report over the 1-draw report (diagnostic) |
-| pilot | `pd_repeats` | as above | 400 draws, separate seeds | sizing input only, not published |
+| pilot | the gate study's `pd_known` frames $r = 0, \ldots, 399$ (`draw_frame("pd", 2000, seed)` at the gate's `stream_seed(STUDY, "property_sample", "pd_known", r)`, with `STUDY` the gate's record in `canonical_adaptive_iptw.py`) | the four `pd_repeats` fits | 400 draws, paired with the gate's single-draw fits of the same frames | the check of the sizing input, not published |
 
 **Controls and the failures they target.**
 
@@ -607,17 +694,68 @@ is 1.5 times the smoke estimate.
   are caught exactly, by the unit mutations of 4.3. Declaring a repeated-sampling control that
   cannot fail would be gaming, so the plan declares none.
 
-**Sizing.** The planning pass probability of one calibration cell at SE ratio 1 is 0.9974 at
-R = 3,200 and 0.9992 at R = 3,600. The family of 20 cells, treated as independent (a lower bound,
-because the cells share draws), is 0.949 at 3,200 and **0.984 at 3,600**. The plan therefore
-declares R = 3,600, the smallest multiple of 400 with a family-wise pass probability of at least
-0.95 (`guide/studies.md`, "Sizing"). The gate study's single-draw known cells read SE ratios up to
-1.024. At 1.024 one cell's pass probability at R = 3,600 is about 0.86. So the arm-pooled predictive
-rule must run on the 400-draw pilot before the declaration commit, and the design test reads the
-pilot. If a pilot arm's pass probability is below 0.90, extend that arm's pilot, and diagnose a
-confirmed departure before the declaration, as the guide says. The bias rows at b = 0 pass with
-probability 1.000 at R = 800, and 0.999 at b = 0.05. Coverage at R = 3,600 has a 99% half-width of
-0.009, well inside [0.92, 0.98].
+**Sizing input.** The 20 repeated cells mirror the gate study's 20 single-draw known-mechanism
+cells, which read SE ratios 0.9695 to 1.0246 at R = 2,000 (`properties.csv`). Under H2 the median
+of five draws differs from one draw by 2 to 5% of an SE (the smoke run of the last control bullet), which moves an SE ratio
+by well under 0.01, so the 2,000-draw readings are the predictive rule's input. A 400-draw
+repeated pilot would be the wrong input: its SE-ratio SD is about 0.038, half the 0.07 half-band,
+the case in which `guide/studies.md` ("Sizing") says the predictive rule cannot size the family.
+
+**Sizing rule (declared).** `rows/X81/proto/repeats_sizing.py`, which the design test reproduces
+from `tests/canonical/adaptive_iptw/property-replicates.parquet`:
+
+1. The 20 cells are read on the same 2,000 frames, so a joint bootstrap of the replicates (4,000
+   resamples) gives the readings $x$ and their covariance $S$. The cells are far from
+   independent: 26 pairs correlate above 0.98 (targeted with one-step; `ey0` of the arms with
+   `ey_never` of the regimes, which is the same estimate; `ate`, `rr` and `or`, one estimate on
+   three scales), and the correlation matrix has an effective rank of 3.5 of 20.
+2. The arm-pooled model of `tests/studies/mtp_study_tools.py`, with that correlation kept:
+   $\rho_j = \mu + u_{g(j)}$ with $\mu$ flat and one departure $u_g \sim N(0, \tau^2)$ per
+   distinct estimand $g$ (9 of them; the targeted and one-step cells, and `ey0`/`ey_never`, share
+   theirs), and $x = \rho + \varepsilon$, $\varepsilon \sim N(0, S)$. $\tau$ is the larger of its
+   REML 80% upper bound (0.0002) and the shared rule's agreeing-arms floor at the effective
+   $k = 4$ (0.0185). The posterior of $\rho$ given $x$ is normal, and at $R$ draws the study's
+   reading is that posterior plus $N(0, S \cdot 2000 / R)$.
+3. A cell passes when its 99% SE-ratio interval, half-width $2.576\,\mathrm{sd}_j
+   \sqrt{2000/R}$ with $\mathrm{sd}_j$ the cell's bootstrap SD at 2,000 draws (0.0149 to 0.0174),
+   lies inside [0.93, 1.07]; the family passes when all 20 do (Monte Carlo,
+   400,000 joint draws). $R$ is the smallest multiple of 400 with a family-wise pass probability
+   of at least 0.95 and every cell at least 0.90.
+
+Output (abridged: selected rows of the table, and the cell lines shortened):
+
+```
+    R  pooled-family  min-cell | flat predictive | plug-in correlated | independent plug-in
+ 3600          0.668     0.879 |           0.282 |              0.596 | 0.229
+ 4800          0.819     0.931 |           0.437 |              0.846 | 0.649
+ 6400          0.906     0.962 |           0.580 |              0.965 | 0.923
+ 7600          0.938     0.974 |           0.652 |              0.989 | 0.978
+ 8000          0.945     0.977 |           0.672 |              0.993 | 0.986
+ 8400          0.951     0.979 |           0.689 |              0.995 | 0.991
+chosen R (arm-pooled predictive, family >= 0.95, cells >= 0.90): 8400
+expected red calibration rows at R=8400: 0.116; P(at least one) 0.049
+weakest cells: ey_s (both forms) reading 0.970, posterior 0.980, pass 0.979
+highest readings: or, ate one-step 1.025, posterior 1.004, pass 0.999
+coverage leg at R=8400: min cell pass 0.983
+99% half-width of an SE ratio at R=8400: 0.0218; a row passes up to a point reading of 1.048
+```
+
+**R = 8,400.** The other columns bracket it. The independent plug-in product (the review's
+reading) reaches 0.95 at 7,200; the plug-in with the correlation kept reaches it at 6,000; the
+flat predictive, which takes each 2,000-draw reading at face value with its own noise, never
+reaches it by 12,000, which is the "cannot size" case of the guide. The pooled rule sits between
+the plug-in readings and the flat predictive, and it is the guide's rule. The binding cells are `ey_s` at 0.970, not the 1.02 cells: pooling
+moves the 1.02 readings toward the pooled mean 0.996.
+
+**The pilot is a check, not the input.** The 400-draw pilot refits the gate study's own first 400
+`pd_known` frames, so each repeated cell is paired with its single-draw cell on the same data. It
+publishes no row, so the study's own rows keep their own seed stream. For
+each of the 9 distinct estimands (targeted form), the paired difference of SE ratios, with a paired
+bootstrap 99% interval, must lie inside $\pm 0.02$. If every interval does, $R = 8{,}400$ stands. If
+one does not, the design test reruns the rule with $x_j$ shifted by that estimand's paired
+difference, the budget follows the $R$ it returns, and a difference beyond $\pm 0.02$ is
+diagnosed before the declaration commit (the median should not move an SE ratio that far under
+H2). The bias rows at b = 0 pass with probability 1.000 at R = 800, and 0.999 at b = 0.05.
 
 **Comparator.** None. `drtmle` 1.1.2 has no repeat aggregate. zEpid at `16a0f96` implements the
 aggregation formula for a different estimator (`docs/technical-reference/method-evidence/repeated-
@@ -629,30 +767,39 @@ comparator".
 **Declared red-cell reading** (copied into the module's `RED_READING` before the run, as
 `canonical_adaptive_iptw.py:979-1000` does):
 
-- *calibration*: a red row is a finite-sample red only when the 99% interval of its SE ratio
-  contains 1, its coverage interval contains 0.95 or lies inside [0.92, 0.98], the same cell's
-  single-draw reading in the gate study is consistent, and the diagnosis finds no defect. It then
-  goes to `reporting` with an owner;
+- *calibration, the expected reading*: on the cells whose single-draw gate reading is 1.017 to
+  1.025 (`ey1`, `ate`, `rr`, `or` in both forms, and `ate_s` in both forms), an SE ratio of 1.00
+  to 1.04 is the expected reading. It is the gate's own measured departure at n = 2,000 carried by
+  the median, and it is no finding about the repeat rule. At R = 8,400 such a row passes: the 99%
+  half-width is 0.022, so a row passes up to a point reading of 1.048;
+- *calibration, a red row*: a red row is finite-sample only when (i) its point SE ratio lies
+  within 0.038 of its own single-draw gate reading (two SDs of the difference of the two readings,
+  $2\sqrt{0.017^2 + 0.008^2}$), (ii) its coverage interval contains 0.95 or lies inside [0.92,
+  0.98], (iii) the pilot's paired difference for that estimand lies inside $\pm 0.02$, and (iv)
+  the diagnosis finds no defect. It then goes to `reporting` with an owner. A red row that fails
+  (i) or (iii) is a defect suspect of the repeat rule, whatever its interval contains;
 - *bias*: a red positive row is finite-sample only when its interval contains the predicted b ≈ 0;
 - *control*: a `level_set_breaking_repeated` row that does not fail is a defect suspect;
-- *expected reds*: the design test computes the expected number of red rows from the pass
-  probabilities (about 0.05 at the declared R), and the declaration records it.
+- *expected reds*: the design test computes the expected number of red calibration rows from the
+  pass probabilities (0.116 at R = 8,400; probability 0.049 of at least one), and the declaration
+  records it.
 
 **Budget.** Smoke fits at `repeats=5`: arms 1.45 s and regimes 1.87 s. The one-step fits are
-assumed equal, so a `pd_repeats` draw costs 6.6 s. The P arms fit costs 3.16 s and the VL1 fit 2.66
-s. The work is 3,600 × 6.6 s (6.6 h) + 400 × 6.6 s (0.7 h, pilot) + 800 × 3.16 s (0.7 h) + 800 × 2 ×
-2.66 s (1.2 h) + 400 × (0.6 + 3.2) s (0.4 h), about 9.6 CPU-hours. The declared budget is
-**15 CPU-hours**.
+assumed equal, so a `pd_repeats` draw costs 6.6 s, and each 400 draws cost 0.73 CPU-h. The P arms
+fit costs 3.16 s and the VL1 fit 2.66 s. The work is 8,400 × 6.6 s (15.4 h) + 400 × 6.6 s (0.7 h,
+pilot) + 800 × 3.16 s (0.7 h) + 800 × 2 × 2.66 s (1.2 h) + 400 × (0.6 + 3.2) s (0.4 h), about
+18.4 CPU-hours. The declared budget is **28 CPU-hours**.
 
-**Where it runs.** The study is Python only, with no R phase. Cloud estimate: 9.6 CPU-h over 4
-cores is about 2.4 h, plus about 1 h of setup, so about 3.5 h with one runner, or about 2.2 h split
-by scene across two runners. Local estimate: the Study queue's wait plus 9.6 CPU-h at the queue
-thread's latest measured local rate for a comparable Python study. The row thread writes both
-numbers into the brief when it writes the brief, and picks the smaller. If they are within 20%, it
-goes local only when the queue can start the job within an hour without Eric. The planning default
-is **cloud, two runners split by scene** (`pd_repeats` on one, the other scenes on the second). A
-gate study blocks a merge, and the local slot is the scarcer resource. Check the rate at the first
-checkpoint.
+**Where it runs.** The study is Python only, with no R phase. Cloud estimate: 18.4 CPU-h over 4
+cores is about 4.6 h, plus about 1 h of setup, so about 5.6 h with one runner, or about 3.5 h on
+two runners: `pd_repeats` replicates 0-4,199 on one (7.7 CPU-h), replicates 4,200-8,399 and the
+other scenes on the second (10.0 CPU-h). The seed of replicate $r$ depends only on the scene and
+$r$, so the split changes no row. Local estimate: the Study queue's wait plus 18.4 CPU-h at the
+queue thread's latest measured local rate for a comparable Python study. The row thread writes
+both numbers into the brief when it writes the brief, and picks the smaller. If they are within
+20%, it goes local only when the queue can start the job within an hour without Eric. The planning
+default is **cloud, two runners split as above**. A gate study blocks a merge, and the local slot
+is the scarcer resource. Check the rate at the first checkpoint.
 
 ### 5.2 `adaptive-iptw-regime-missing-crossfit` (PR 2)
 
@@ -669,14 +816,25 @@ class of three factors, and is not copied as an R. The degrees are `DEGREE["rm"]
 
 **Controls.** `rm_cf_d__untargeted` targets the failure "the targeting does nothing on a
 cross-fitted composite regime". Under the rule-aligned perturbation the untargeted Horvitz-Thompson
-mean is biased. The gate study's in-sample reading is -1.24 SD (`rm_d__untargeted`), so the
-planning power to fail at R = 800 is 1.000. The targeted row must pass, and its in-sample reading
-is -0.04 SD. A control that does not fail is a defect suspect. No interval ships, so the study has
+mean is biased. Its power comes from the declared contrast on the exact law, not from the
+in-sample sibling's reading. The perturbation is `CellFrequency(shift=_rule_shift, size=2.0,
+n=n)`: the fitted logit moves by $2 n^{-1/3}(2 d(W) - 1)$ with the *declared* $n$
+(`adaptive_iptw_laws.py:453-488`), so a fold's learner, trained on the rows outside one or two
+folds, converges to the same perturbed mechanism as the in-sample learner, and cross-fitting
+changes neither the limit of the mechanism nor that of $Q_r$. The first-order untargeted
+displacement of fit (ii) is therefore the exact-law displacement of the in-sample `rm` spec. The
+gate's design machinery gives it (`tests/unit/test_adaptive_iptw_study_design.py`,
+`necessity_table()` on `specs()["rm"]`, run here at 197a7f5c): displacement 1.110 targeted SDs,
+untargeted-to-targeted SD ratio 1.235, so the untargeted arm's standardized bias is **0.899** of
+its own SD, and the targeted arm's is $1.8 \times 10^{-13}$. The planning power to fail at
+R = 800 is 1.000 (`sizing.control_fail_power(800, 0.899)`; also 1.000 at 400). The X81 design
+test computes the same quantities with a cross-fitted spec of the population model and gates the
+power at the declared floor. The targeted row must pass. A control that does not fail is a defect suspect. No interval ships, so the study has
 no calibration cell and needs no linear-remainder cell (`guide/science.md`).
 
 **Sizing.** Each bias row at b = 0 has a pass probability of 1.000 at R = 800. The 4 positive bias
 rows and 1 necessity row together have a family probability of 1.000. R = 400 would give 0.985 per
-row and 0.94 for the family, and the composite-l3 history
+row and 0.926 for the five rows ($0.9847^5$), and the composite-l3 history
 (`docs/roadmap.md:626`) shows what a 400-draw red costs. R = 800 costs 0.4 CPU-h more and is chosen.
 
 **Comparator.** None. `drtmle` 1.1.2 has no regime key.
@@ -696,21 +854,32 @@ otherwise cloud. The setup cost dominates, so local is the planning default when
 
 The roadmap's acceptance line reads "a registered study for each request that ships"
 (`roadmap.md:1547-1548`). Parts (c) and (d) add no parameter, no influence curve and no
-repeated-sampling claim.
+repeated-sampling claim, and the plan reads the line accordingly. PR 4 and PR 5 do not edit the
+line; Q1 puts the reading to Eric.
 
-- A truncation point is the fit at that bound, bit for bit (4.4 item 1). A known-mechanism point at
-  an admitted pair is an H2 fit that the registered `AI.known_*` calibration cells cover. The
-  support key does not read `g_bounds`, so the point carries the same row. Any other point is a
-  point-only fit that the `AI.points_*` rows cover.
-- A confounding cell is a direct fit on that cell's data (4.5 item 2), with a known density, and
-  with the exact flipped mechanism when the source mechanism is known.
+- **(c) is descriptive.** Each truncation point is the fit at that bound, bit for bit (4.4 item 1).
+  At a bound that leaves $g_0$ unclipped, WP302 Lemma 2 covers the point under the fit's own
+  conditions (2.4). At a bound that clips $g_0$, the point is the package's truncated functional,
+  with no limit claim and no source, and no registered cell measures it: every registered cell
+  uses `g_bounds=(0.01, 0.99)`, which does not bind on those laws. The curve's only intervals are
+  those of known complete-data mechanisms at admitted pairs, which leave the declared mechanism
+  unclipped (2.4), so each is the H2 fit at a bound that does not move it, the configuration the
+  `AI.known_*` calibration cells measure; the support key does not read `g_bounds`, so the point
+  carries the same row. This is the status of the descriptive longitudinal truncation replay
+  ("adds no new parameter or influence-curve claim, so it has no registry row or coverage study",
+  `docs/technical-reference/evidence.md:548-561`). PR 4 copies that page's disclaimer onto the
+  `AdaptiveIPTW` curve: the tests do not establish interval coverage, a preferred bound,
+  positivity clearance, or external implementation parity under active truncation, and the
+  registered rows remain evidence for their fixed-bound points only.
+- **(d) is a direct fit per cell.** A confounding cell is a direct fit on that cell's data (4.5
+  item 2), with a known density, and with the exact flipped mechanism when the source mechanism is
+  known (`simulated_confounding.py:2115-2135`). Each cell is a configuration that the registered
+  `AI.known_regimes.*` and `AI.points_regime` rows cover, on the cell's law. That is the reading
+  already applied to the arm-axis replay of the same estimator (X82 part I,
+  `validation-methods.md:1984-1990`, unit tests only).
 
-This is the reading the repository already applies to the descriptive longitudinal truncation
-replay ("adds no new parameter or influence-curve claim, so it has no registry row or coverage
-study", `docs/technical-reference/evidence.md:548-561`) and to the arm-axis replay of the same
-estimator (X82 part I, `validation-methods.md:1984-1990`, unit tests only). A study here would
-re-measure registered configurations under another name. Q1 asks the reviewer to confirm the
-reading.
+A study of either would re-measure registered configurations under another name, or, for (c) at a
+binding bound, measure a functional the package makes no claim about.
 
 ## 6. Plots and assessment
 
@@ -765,14 +934,16 @@ lists, runs `python -m tests.prose`, `nox -s docs` and `ruff format` over the tr
 | `docs/technical-reference/adaptive-iptw.md` | 1 | line 155-158: "$K(K-1)/2$ further fits of each estimated mechanism factor, one per unordered pair of folds"; the diagonal; the 45-at-10 figure |
 | same | 2 | S9 and S11 rows (132, 134): "in sample and cross-fitted, also with missing data"; the evidence table row for `test_adaptive_iptw_regimes.py` (no longer "refused"); Validation names the new study |
 | same | 3 | a new subsection "Repeated splits" under Contract: the rule, the three-step argument of 2.3, the H2 statement, the band, and the refusals of joint objects; the S5 row's interval note; the result-surface table rows for `covariance`, `contrast` |
+| same | 3 | the `repeats` seed convention of 2.3 (the reduced regression takes the estimator's `random_state`) in the new subsection |
+| same | 4 | the targeting row (`adaptive-iptw.md:112`): Lemma 2's conclusion needs $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ to be $o_P(n^{-1/2})$, which needs $\bar g^*_n \to \bar g_0$, so "the converged loop is covered" becomes "the converged loop is covered under the fit's own conditions"; the base-result row's locators become Lemma 1, p. 27 and Lemma 2, p. 28, read first-hand. "Three defects of WP302" (284-290) adds the two print errors of `rows/X81/sources.md` (Lemma 1's proof sign; $\bar Q^r_n$ for $\bar Q^r_{0,n}$ in Lemma 2's $R_{1,n}$) as rows that change no formula, and becomes "Defects of WP302", with the one link to it (`adaptive-iptw.md:113`) updated. A truncation-curve paragraph: the curve is descriptive, Lemma 2 covers a point only at a bound that leaves $g_0$ unclipped (the remark after Theorem 1, p. 6, is the paper's only bound), and the disclaimer of 5.3 |
 | same | 4, 5 | result-surface rows 312 and 315 |
-| `docs/technical-reference/scope-and-refusals.md` | 2, 3, 4, 5 | delete R17 (267), R16 (266), the `truncation_curve` row (279); fix the simulated-confounding row (282), which wrongly names X82 part F, to the R3 MSM redirect; add the band-preflight and natural-course-axis refusals |
+| `docs/technical-reference/scope-and-refusals.md` | 2, 3, 4, 5 | delete R17 (267), R16 (266), the `truncation_curve` row (279); fix the simulated-confounding row (282), which wrongly names X82 part F, to the R3 MSM redirect; add the band-preflight refusal. The natural-course axis needs no row: the shipped `_refuse_natural_course` covers it |
 | `docs/technical-reference/natural-extension-verdicts.md` | 2, 3 | (am) and (ao) (73, 75): cross-fitted with missing data; a new verdict for "the median over repeated splits under `AdaptiveIPTW`" with base, steps, conditions and status; the conditions table rows (120-122) |
 | `docs/technical-reference/method-evidence/adaptive-iptw-repeats.md`, `…/adaptive-iptw-regime-missing-crossfit.md` | 3, 2 | new generated study pages; `validation-grid.md`, `method-evidence/index.md`, `method-evidence/adaptive-iptw.md` "Support label" |
-| `docs/technical-reference/evidence.md` | 2, 3 | a row for each new study and its instruments, and what none can see (the ε-path condition) |
+| `docs/technical-reference/evidence.md` | 2, 3, 4 | PRs 2 and 3: a row for each new study and its instruments, and what none can see (the ε-path condition). PR 4: a "Descriptive `AdaptiveIPTW` truncation curve" paragraph next to the longitudinal one (548-561), naming `test_adaptive_iptw_truncation.py` as the instrument and copying its disclaimer |
 | `docs/technical-reference/validation-methods.md` | 4, 5 | the truncation section, with the `AdaptiveIPTW` paragraph of 2.4; 1984-1990 (regime replay, MSM redirect); the table row at 1974 ("binary … `ey_regime` … exact ordinary TMLE") adds `AdaptiveIPTW` |
 | `docs/technical-reference/index.md` | 2, 3 | the `AdaptiveIPTW` validation entry |
-| `docs/references.md` | 3 | the Chernozhukov et al. (2018) entry (247-256) records that `AdaptiveIPTW` uses the rule |
+| `docs/references.md` | 3, 4 | PR 3: the Chernozhukov et al. (2018) entry (247-256) records that `AdaptiveIPTW` uses the rule, and that Corollary 3.3 is printed without a proof. PR 4: the WP302 entry (2661-2672) adds the locator "the remark after Theorem 1, p. 6" (the positivity condition), corrects "Lemma 2, pp. 27-28" to "Lemma 2, p. 28", and records the two further print errors |
 | `docs/user-guide/refutation.md` (395-401), `docs/user-guide/settings.md` (`repeats`, if it lists estimators) | 3, 5 | the estimators that support the operation, borrowed from the owning page |
 | `docs/roadmap.md` | each | each PR deletes its part's line from the X81 table (1535-1540). PR 1 deletes the cost paragraph (1542-1545). PR 5 deletes the whole X81 section and every link to `#x81-adaptiveiptw-follow-ups`. F21 (2446-2452) adds "and the regime keys" to the `AdaptiveIPTW` sentence in PR 2 |
 | `docs/development/release-notes-<next>.md` | each | one line per part |
@@ -806,15 +977,18 @@ X82 part I is the arm-axis precedent for (d). If X106 (scaling) edits `_nuisance
 
 ## 9. Open questions
 
-- **Q1. Do (c) and (d) need a registered study?** The plan says no (5.3): each point and cell is
-  bit-identical to a fit that a registered row covers, and no new claim is made, as for the
-  longitudinal truncation replay and X82 part I. *Recommendation:* accept this, and reword the row's
-  acceptance line in PR 4's roadmap edit to "a registered study for each request that adds a
-  repeated-sampling claim".
-- **Q2. R for `adaptive-iptw-repeats`.** 3,600 is the independence lower bound for 20 cells. If the
-  400-draw pilot shows SE ratios near the gate study's 1.02, the predictive rule may ask for more.
-  *Recommendation:* follow the predictive rule on the pilot. Do not cut cells to save draws, since
-  each cell is a support row's evidence.
+- **Q1 (decision for Eric). Does X81's acceptance line, "a registered study for each request that
+  ships" (`roadmap.md:1547-1548`), let (c) and (d) ship with unit tests only, read as "a registered
+  study for each request that ships a new repeated-sampling claim"?** (i) Yes: (c) ships as a
+  descriptive curve and (d) as direct fits of registered configurations, with the line left as it
+  is. (ii) No: each of (c) and (d) gets a registered study before it ships.
+  *Recommendation:* (i). Neither part adds a parameter, an influence curve or an interval claim
+  (5.3): a (d) cell is a direct fit of a covered configuration on the cell's law, with the exact
+  flipped mechanism when the source is known, and (c) states no limit at a binding bound and no
+  joint claim, with intervals only where the declared mechanism is unclipped. The package already
+  ships the descriptive longitudinal replay and X82 part I on this reading. A study of (c) at a
+  binding bound would measure a functional the package does not claim. The row's own PRs do not
+  reword the acceptance line.
 - **Q3. The draw count in the study.** `repeats=5` matches TMLE's measured `repeats=5`
   (`_support_rows.py:776`), and an odd count makes the curve one draw's. *Recommendation:* 5. The
   support rows state "measured at R = 5", and other R values match the same row: the argument of 2.3
@@ -826,14 +1000,6 @@ X82 part I is the arm-axis precedent for (d). If X106 (scaling) edits `_nuisance
   the projection does, `tmle.py:3915-3919`) rather than refuse? *Recommendation:* refuse, as
   point-treatment TMLE does. The projection's band rests on P1's own argument, and no source gives
   one for a coordinatewise-median point report. Reconsider only with a package-wide rule.
-- **Q6. Source request (local research thread).** Re-read WP302 Lemma 2, pp. 27-28, and the proof
-  preamble, p. 26, first-hand. The bepress PDF is behind a Cloudflare challenge from the cloud.
-  Confirm that Lemma 2 holds for any $g^*_n$ that solves $P_n D_{H_n}(g^*_n) = 0$, including a
-  $g^*_n$ that is clipped at a bound (the contract's reading, `adaptive-iptw.md:113`). Part (c)
-  cites that reading. *Recommendation:* proceed on the contract's recorded reading. The bounded
-  solver solves the score at the clipped mechanism (`fluctuation/mechanism.py:655-672`), so the
-  lemma's hypothesis is met by construction. Record the re-read in `docs/references.md` when it
-  arrives.
 - **Q7. The MSM half of (d).** Should X81 add an MSM to `AdaptiveIPTW`, a fixed full-rank projection
   over known regimes, which is a standard step? *Recommendation:* no. R3 is an API decision (TMLE
   estimates it), the row asks for the *replay* of an MSM fit, and no such fit exists. If it is
