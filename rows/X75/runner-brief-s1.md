@@ -33,6 +33,7 @@ Confirm `git rev-parse --short=7 HEAD` prints `7f21017`, `git status -s` is empt
 ```bash
 cd <cleverly-tmle checkout>
 source .venv/bin/activate
+export PYTHONPATH=$PWD
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 L=$(nproc --all)
 ```

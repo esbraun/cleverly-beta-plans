@@ -19,20 +19,26 @@ Use a fresh clone of cleverly-tmle with its own `.venv` (`uv sync --extra dev`).
 `.venv` from another checkout: an untracked symlink makes the tree unclean, and the driver refuses
 to start.
 
-Create the run branch from the declaration commit and push it:
+Run 1 (at `d85344c`) fitted every replicate, then the manifest writer refused the
+configuration key `n`, which the record owns; nothing was published. `5d2b0b2` renames that key
+and changes nothing a fit reads. The run key hashes HEAD, so this run refits from the start.
+
+Move the run branch to the fixed commit (a fast-forward of `d85344c`) and push it, or create it
+there if it does not exist:
 
 ```bash
 git fetch origin claude/project-thread-8g37jr
-git checkout -b claude/x75-s2-run d85344c
+git checkout -B claude/x75-s2-run 5d2b0b2
 git push -u origin claude/x75-s2-run
 ```
 
-Confirm `git rev-parse --short=7 HEAD` prints `d85344c`, `git status -s` is empty, and HEAD equals
+Confirm `git rev-parse --short=7 HEAD` prints `5d2b0b2`, `git status -s` is empty, and HEAD equals
 `origin/claude/x75-s2-run`. Nobody else pushes to this branch during the run.
 
 ```bash
 cd <cleverly-tmle checkout>
 source .venv/bin/activate
+export PYTHONPATH=$PWD
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 L=$(nproc --all)
 ```
