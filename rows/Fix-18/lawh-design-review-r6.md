@@ -78,3 +78,33 @@ None.
   the same `check.log` (2>&1). Count lines that start with `{`. The `wait` loop has to run detached
   (`nohup bash -c '...' &`) while the foreground poll runs. The H1/H3 pilot did this, but the brief
   does not say so.
+
+## Verification (cleverly-tmle 198a570, plans 3f1e014c)
+
+**Verdict: queue as is.** The run does not depend on V1. V1 is a reader constant and has to be
+settled before the reader runs.
+
+- **Numbers check out.** Running `matched_constants.py` reproduces every `REMEDY_INFLATION` factor
+  (40 s): pooled 1/q20 is 1.147, and the cells are net 1.174 / 1.107, curve 1.066 / 1.319 and
+  efficiency 1.122 / 1.112. Each factor is the larger of the pooled and cell values, as declared.
+  The bias is now folded into the raw block ratios, so no separate correction is needed.
+- **Stop logic checks out.** `_remedy_stop` takes its readings from the gated keys of `SIZED_ON`.
+  That gives H2 readings 1 and 5 at both sizes and readings 3 and 4 at 8,000, and H4 readings 1, 3
+  and 4 at 8,000 (nothing at 2,000). Each reading's excess over its margin is bootstrapped from the
+  H1, X and O draws together. A stop needs both contrasts past 2 SDs. A working remedy will not
+  stop by chance: on reading 1 its excess is about -0.057 against a threshold near +0.14. Ladder
+  exhaustion runs at 1,600 and reports the predicted pass probabilities. The CLI takes the two
+  directories, and the declared command matches it. There are 29 tests, all passing. The new
+  inflation test fails if the factors are set to 1.
+- **V1 (S, open). H4-H5 uses the H2-H3 factors, but its own analogue is noisier.** On the
+  H4-like pair (4c against 1b at 2,000, the same 8-block method), the block SD of net needs a
+  factor of 1.410 (block mean 0.95), not 1.147, and efficiency needs 1.275. H4's net at 8,000 is
+  the reading that binds H45 n=8000, so the gap (x1.23) is about one ladder step. *Fix:* key the
+  inflation by pair, and give H45 at least the 4c-1b cell for net and efficiency at both sizes
+  (no 8,000 analogue exists). Add the 4c-1b cell to `matched_constants.py`.
+- **V2 (N). Two small fixes to the brief.** The code block runs `check` and then `nohup bash
+  run.sh` with no condition between them, so pasted whole it starts the run even when `check`
+  fails. Use `check ... && nohup bash $P/run.sh ...`, or split the block in two. Before restarting
+  `run.sh`, confirm with `pgrep -f mtp_ratio_second_order_run` that no lane is still alive.
+  Otherwise two lanes append the same replicate, and the reader then refuses it. `run.sh` uses
+  relative paths, so it has to start from the checkout, as the brief says.

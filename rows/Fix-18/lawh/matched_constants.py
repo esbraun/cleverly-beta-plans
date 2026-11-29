@@ -90,3 +90,15 @@ for n, xf, of in ((2000, "stage4/4b.jsonl", "stage4/4g.jsonl"), (8000, "stage4/4
         ratios_all += cell
         print(f"remedy inflation {key} {n}: cell 1/q20 {1 / np.quantile(cell, 0.2):.3f}, block mean {np.mean(cell):.3f}")
 print(f"remedy inflation pooled 1/q20 {1 / np.quantile(ratios_all, 0.2):.3f}")
+
+# H4-H5's own analogue (design review round 6, verification V1): 4c against 1b at 2,000. Its net
+# and efficiency factors (no 8,000 analogue exists) set H4-H5's at both sizes, where larger.
+gc, gb = fields(c, reps), fields(b, reps)
+for key in ("net", "efficiency"):
+    full = float(np.nanstd(rd.bootstrap([gc, gb], diff(key, 2000), 21), ddof=1))
+    cell = []
+    for start in range(0, 400, 50):
+        block = [r for r in reps if start <= r < start + 50]
+        sd = float(np.nanstd(rd.bootstrap([fields(c, block), fields(b, block)], diff(key, 2000), 41 + start), ddof=1))
+        cell.append(sd * np.sqrt(50 / 400) / full)
+    print(f"remedy inflation H45 {key}: cell 1/q20 {1 / np.quantile(cell, 0.2):.3f}, block mean {np.mean(cell):.3f}")
