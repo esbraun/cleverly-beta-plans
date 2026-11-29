@@ -327,3 +327,153 @@ Checks run:
 - `nox -s docs` was not run.
 
 The plan amendment (`API_REDIRECTION` in place of `UNSUPPORTED_COMPOSITION`, section 1 rows 79-90) is not made here and is left to the plan owner.
+
+# Review 2
+
+Reviewed: the remediation `git -C /home/user/x94-b diff a218cb75a 4d4d19d05`, each review-1
+finding against the code at 4d4d19d05, and the items review 1 left unchecked (`nox -s docs`, the
+plan section 7 pages, the reach of the m6 change). Plan rev 2.3.
+
+**Verdict: clean.** Counts: **0 B, 0 M, 1 m, 3 N.** Every review-1 finding is fixed, and each new
+test fails under the mutation it claims to catch.
+
+## What I ran
+
+Every mutation was made in a copy of `src` in the scratchpad and run with `PYTHONPATH` pointed at the
+copy. The worktree was not edited; `git status` shows only the untracked `.pr-b-body-waivers.txt`.
+
+- Baseline: `CLEVERLY_REQUIRE_TORCH=1 pytest -n 2` on `test_torch_hazard_network.py` and
+  `test_hazard_network_composition.py`: 52 passed. The composition file with `torch` blocked by a
+  `sys.meta_path` finder: 26 passed, and `torch` stayed out of `sys.modules`.
+- `-m torch -k "hazard_network or HazardNetwork"` on the sweep, the plot matrix and the planned
+  fits: 3 passed. `test_docs_map.py` and `test_docs_impact.py`: 44 passed. Ruff check on the
+  touched files and `ruff format --check src tests docs`: clean.
+- Mutations, each against both files:
+
+| mutation | where | result |
+| --- | --- | --- |
+| A: `train` gets `torch.ones(len(w))` in place of the weights | `learners/torch/hazard.py:315` | only `TestWeights::test_integer_weights_equal_duplicated_rows` fails |
+| B: `_fit_joint_hazards` passes `None` in place of `weights[train_rows]` | `longitudinal/hazard.py:1716` | only `test_each_fold_s_learner_receives_its_training_rows_weights` fails |
+| B2: it passes `np.ones(train_rows.size)` | same | only the spy test fails |
+| C: the weights are dropped from the standardisation, `standardize(matrix, np.ones(n))` | `learners/torch/hazard.py:285` | the duplication test fails. The duplication test therefore also covers the weighted centre and scale, not only the loss |
+| D: `import torch` at the top of `predict_hazards` | `learners/torch/hazard.py:355` | `test_a_fitted_network_unpickles_and_predicts_without_torch` fails |
+
+  No mutation can reach the weights of `validation_split`, because `TestWeights` uses
+  `validation_fraction=0`. That split only picks the stopping epoch, so this is acceptable.
+
+  One kind of mutation the duplication test cannot catch: normalising the loss by `n` in place of
+  `Σw`. Under duplication, `n_dup = Σw`, so the two losses differ only by a constant factor, and
+  AdamW is invariant to that up to its ε. The same invariance makes this mutation
+  result-neutral, so this is not a gap.
+- m6 reach: I listed every `resolve_learner(` caller in `src`.
+  - The longitudinal hazard learner is resolved in three places, and each passes `hazard_slot=True`:
+    - `_plan_learners`, `estimator.py:7339`;
+    - `_fit_draw`, `:8153`;
+    - `_pseudo_learner`, `:6319`, but only when it falls back to the outcome learner.
+  - `drift.py` and `collaborative.py` receive their learners from `_fit_draw`, and their
+    integration tests pass.
+  - No other caller can legitimately receive a joint hazard learner:
+    - `structural.py:629`: the estimator refuses the network at construction;
+    - `_rule_learners.py:425`: a `LearnedRegimen` with `survival_model="hazard"` is refused at
+      `learned.py:404`;
+    - the point estimators: they refuse the network at construction;
+    - `omitted_variable.py:1204`: its `mechanism_learner` is a treatment model;
+    - the tilt check at `estimator.py:6211`: treatment and censoring only.
+  - `hazard_slot=True` in `_plan_learners` and `_fit_draw` does not depend on the survival model.
+    This behaves as before the change, because the `_SequentialEstimator` preflight
+    (`estimator.py:7038`) refuses the network outside `survival_model="hazard"` before either one
+    runs. The change refuses nothing legitimate.
+- `sphinx-build -W --keep-going` with the docs configuration (the body of `nox -s docs`), with output
+  in the scratchpad: see the result at the end.
+
+## Review-1 findings
+
+| finding | status |
+| --- | --- |
+| M1 | **Fixed.** The duplication test catches a loss without the weights (A) and weights missing from the standardisation (C). The spy catches the fold weights replaced by `None` or by ones (B, B2). The two controls, a fit without the weights and a patched `train`, give power on this panel. The full-batch settings make the equality exact up to float32 rounding (1e-8 against `atol=1e-5`). |
+| m1 | **Fixed.** Bounds of 0.065 on the largest error and 0.025 on the mean. Each is under half the blind error, and the blind floors (0.1 and 0.04) sit between the two. |
+| m2 | **Fixed as review 1's minimum.** The docs are consistent and the mixed case is tested. The test's `fig.texts` clause is weak on its own, because it reads only the first text. The gid assertion carries the test, and the network-only test is its witness that the gid exists. See N2 for the plan text. |
+| m3 | **Fixed.** The pin uses `tol=1e-10`, `rtol=1e-8`. The smallest pinned cell is 0.0041, and the relative error of a probability is about the logit error, so the pin tolerates a solver change at the optimum. |
+| m4 | **Fixed.** Mutation D fails it. |
+| m5 | **Fixed.** The message is pinned and has a witness: without the window there is no reason. |
+| m6 | **Fixed (first option).** See "What I ran". `ContinuousSurvivalTMLE(treatment_learner=)` is now refused at construction. See m1 below for the remaining continuous-time slots. |
+| N1–N4 | **Fixed.** The parameters are gone and the one caller and the mutation helper are updated. The mask mutation still fails as intended. |
+
+## Findings
+
+### m1 (minor). The continuous-time hazard libraries still take a `HazardNetwork` at construction; H32 now reads as if every other slot refuses it early
+
+`survival/engine.py:621-624` (`hazard_library`, `censoring_library`) and
+`survival/longitudinal.py:608` (`hazard_library`, `visit_library`, `censoring_library`) are not
+checked. `docs/technical-reference/scope-and-refusals.md` H32, as amended, does two things:
+- it lists `ContinuousSurvivalTMLE`'s treatment learner as refused at construction;
+- it says "any other caller that resolves a learner … refuses it when it resolves the learner,
+  before that learner fits".
+
+These library members never go through `resolve_learner`.
+
+**Failure scenario.** `ContinuousSurvivalTMLE([1.0], n_folds=2,
+hazard_library=[HazardNetwork()]).fit(df, ...)` builds without error. It then raises `TypeError` with
+the H32 text from inside the fit, after the setup and any earlier nuisance work. A user reading H32
+expects a construction-time `CapabilityError`, as for `treatment_learner` beside it.
+
+**Fix.** Do one of these:
+- In both constructors, refuse any `JointHazardLearner` member of the libraries with
+  `misplaced_hazard_learner`, next to the new `treatment_learner` check, and add one line to
+  `test_the_continuous_time_treatment_learner`;
+- or add "a continuous-time hazard, visit or censoring library member, which raises `TypeError` when
+  fitted" to H32's trigger list.
+
+The first is three lines and matches the rest of the remediation.
+
+### N1 (nit). Plan 6.1 still says the `learners` plot draws the network losses
+
+Plan rev 2.3, section 6.1, says "the plot draws the training and validation loss per fold", with no
+condition. The code and both docs pages now say the plot draws them only when no other model is a
+Super Learner, and so not with the default treatment and censoring learners. This is for the plan
+owner: amend 6.1 to the condition, or open a follow-up to draw the network panel beside the Super
+Learner panels.
+
+### N2 (nit). The m2 test's title check is weak on its own
+
+`test_torch_hazard_network.py:659` reads only `fig.texts[0]`. A second figure-level text would slip
+past it. The gid assertion on the next lines carries the test, so this is cosmetic. It could check
+`all(t.get_text() != ... for t in fig.texts)`.
+
+### N3 (nit). `run-time-and-memory.md` does not say that the network's folds ignore `n_jobs`
+
+`docs/user-guide/run-time-and-memory.md:96-99` covers the thread limit and the cost of refits. It
+does not say that a `HazardNetwork` hazard fit runs its outer folds one after another whatever
+`n_jobs` is. The `fit_hazards` docstring and the deviation accepted in review 1 both say so. One
+sentence there would tell users why `n_jobs` does not speed up the hazard step.
+
+## Remediation diff: new defects
+
+None besides m1. Notes on the diff:
+- `resolve_learner`'s `hazard_slot` defaults to `False` and is keyword-only in use. Every caller
+  that relied on the old unconditional `True` is one of the three hazard resolutions above.
+- `_fold_empty_cells(events, weights, rows)`: dropping `at_risk` is sound, because
+  `event_indicators` zeroes events off the risk set, and the docstring now says so.
+- `fit_hazards`' `n_jobs` docstring and `_fit_joint_hazards`' docstring agree.
+- The `ContinuousSurvivalTMLE` check runs before `_gap`'s cross-fit check, so a network with
+  `cross_fit=False` gets the H32 text, not the cross-fit text. This is the better message.
+- The pseudo-learner comment at `estimator.py:6325` is accurate. An explicit network as
+  `pseudo_learner=` is refused at construction (`methods.py:600`), and also at resolution, because
+  `hazard_slot` is `False` for it.
+
+## Docs build
+
+`sphinx-build -W --keep-going -b html docs <scratchpad>`, which is `nox -s docs` without the
+install, run with `PYTHONPATH` set to the worktree's `src`: exit 0, no warnings. The worktree is
+unchanged.
+
+# Review 2 remediation
+
+| finding | change |
+| --- | --- |
+| m1 | `ContinuousSurvivalTMLE` (`survival/engine.py`) now checks `treatment_learner` and every member of `hazard_library` and `censoring_library` in one loop, and `ContinuousLongitudinalTMLE` (`survival/longitudinal.py`) every member of `hazard_library`, `visit_library` and `censoring_library`: a `JointHazardLearner` raises `CapabilityError.from_refusal(misplaced_hazard_learner(...))`, the H32 text, at construction. New tests in `test_hazard_network_composition.py` (`test_a_continuous_time_survival_library_member`, `test_a_continuous_time_longitudinal_library_member`, parametrized over the slots) put a network beside a `CoxHazard`, pin the text, check no network fit ran, and witness that the same library without the network constructs. H32 in `scope-and-refusals.md` now lists these library members; the parameter table of `continuous-time-survival.md` and the refusal table of `continuous-time-longitudinal.md` say the same. The `survival-exact-times.md` waiver is updated. |
+| N1 | Not touched: for the plan owner. |
+| N2 | The title check reads every figure text: `all(text.get_text() != "Hazard network training" for text in fig.texts)`. |
+| N3 | `run-time-and-memory.md` says a `HazardNetwork` hazard learner fits its outer folds one after another whatever `n_jobs` is. |
+
+Checks: `CLEVERLY_REQUIRE_TORCH=1 pytest -n 2` on the two hazard-network files, 57 passed; the composition file with `torch` blocked, 31 passed, `torch` absent from `sys.modules`; `test_docs_map.py` and `test_docs_impact.py`, 44 passed; `test_documentation_links.py`, passed; `ruff format --check` and `ruff check` over the tree, clean; mypy on the two touched modules, clean; `tests.docs_impact --worktree --body-file .pr-b-body-waivers.txt`, PASS.
