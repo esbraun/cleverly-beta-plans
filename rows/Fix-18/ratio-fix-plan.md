@@ -168,7 +168,11 @@ r_j r_l − r̂_j r̂_l = (r_j − r̂_j)(r_l − r̂_l) + r̂_l(r_j − r̂_j) 
                     + E[r̂_l (r_j − r̂_j)(S_jl − Ŝ_jl)] + E[r̂_j (r_l − r̂_l)(S_jl − Ŝ_jl)].
 
 T is built from residuals of the cross-fitted Q̂, so E[T_jl | A, H] = S_jl + (Q − Q̂)_j(Q − Q̂)_l
-and the plug-in and the first bracket carry one more second-order term, −E[r̂_j r̂_l (Q − Q̂)_j (Q − Q̂)_l]
+(the cross term vanishes only because Q̂ is fitted on other units; at node k, Q − Q̂ is Q̂_k's
+error against the regression of the estimated pseudo-outcome, and the same holds for the carried
+terms). The plug-in term P_n[r̂_j r̂_l T_jl] therefore carries one more second-order term; the
+brackets use Ŝ, which absorbs the same product through the (S − Ŝ) term at higher order. The
+term is −E[r̂_j r̂_l (Q − Q̂)_j (Q − Q̂)_l]
 (for a level, −E[r̂²(Q − Q̂)²]; `sources-ratio-fix.md`). It vanishes when Q̂ = Q, so S2's 4a
 arms with the correct outcome regression cannot see it; 4c with registered outcome learners
 can, and test 2 adds a Q̂ ≠ Q case with that term in the analytic remainder.
@@ -214,6 +218,8 @@ fold f's units; that departs from "held fixed" at second order and is measured i
 
 **Scope, with refusals.**
 
+- Requires `cross_fit=True`; without it the option is refused, since in-sample residuals
+  shrink T and push the variance low.
 - Offered for plans that move **one** continuous-dose node, and on the point-treatment
   classifier route. A fit with a plan that moves two or more nodes refuses the option: the
   product of cumulative ratios needs cross terms between nodes that are not derived here.
@@ -288,7 +294,8 @@ outside the package. Only on S1's go does the member enter the library:
 1. Part A's remaining tests (section 1).
 2. **One-step variance, exact law.** A shift policy on a truncated normal dose, analytic r,
    r̂ = r^0.8 renormalized, Ŝ = 0.5 S, so both remainder terms are nonzero, and a second case
-   with Q̂ = Q + 0.3 so the outcome-error term is nonzero too. Assert
+   with Q̂ = Q + 0.3·A, an error that depends on the dose, so the outcome-error term is nonzero
+   too. Assert
    |θ − θ̂ − remainder| ≤ 4 × the computed Monte Carlo SE of θ̂, for a level, a contrast with
    `natural` and a contrast of two moving plans, on a shift and on a `scale` plan. Mutations, each failing: one bracket in place
    of two; the single-level bracket reused on a two-plan contrast; r̂ in place of r̂_j r̂_l in the
@@ -302,7 +309,7 @@ outside the package. Only on S1's go does the member enter the library:
 5. **Member (only if built).** Equation (3) wiring with an oracle log density, including the
    held band and the band past the cap; mutations dropping the slope and the held indicator.
    Recovery on an in-model law. An **out-of-span witness**, fitting the member alone (no
-   Super Learner) against an analytic ratio on a law whose dose-by-history interaction is
+   Super Learner, with λ and the basis fixed so it fits the fast tier) against an analytic ratio on a law whose dose-by-history interaction is
    outside the model: its error at n = 32,000 is at least 0.5 × its error at 2,000. S1's law O
    is the fit-level witness.
 
@@ -393,8 +400,9 @@ returns to Eric.
   only evidence. A failure in S2 means the option is not shipped in this row, and part B's code
   leaves the branch.
 - **Cost.** About 44 CPU-h with the oracle arms refitted (4a 148 s, 4b 41 s, 4c 67 s per fit,
-  plus the variance regressions); the A/B base run adds about 30 CPU-h unless the branch
-  library is b28b848's, when the option's run is the base run with both variances recorded.
+  plus the variance regressions); the A/B base run adds about 30 CPU-h. When the branch
+  library is b28b848's, the option's run records both variances and the `--rtol 0` check still
+  needs a separate b28b848 run of at least the invariant's 20-replicate replay.
   Two cloud runners.
 
 ### S3. Law H on the fixed harness
