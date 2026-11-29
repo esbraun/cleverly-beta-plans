@@ -933,9 +933,12 @@ family trigger does not fire at today's readings (mean 1.002).
 
 *The check* keeps the joint bootstrap covariance of the readings (scaled by $2{,}000/P$), gives
 each distinct cell its own departure with $\tau$ at its 80% upper bound under the correlated noise
-(0.0300 at the gate's readings), conditions on each cell's reading, and reads the family at R. It
-shrinks each reading toward the common mean, so it passes where the unshrunk rule passes, and it
-fails only when the duplicates' correlation makes the 7-cell product too optimistic.
+(0.0300 at the gate's readings), conditions on each cell's reading, and reads the family at R.
+It reads only the seven representatives of step 3, one row per distinct cell, with their joint
+covariance, so it never sees the duplicate rows themselves. What it adds to `per_arm_replicates`
+is the correlation between distinct cells (at most 0.647 at the gate's readings) and a
+random-effects shrinkage of each reading toward the common mean: it is a second reading of the
+seven-cell family's pass probability under that model, not a test of the duplicates.
 
 **Frame counts and operating characteristics.** The procedure is simulated whole, sizing run by
 sizing run. The cells' true single-draw ratios are drawn from three models fitted to the gate's
@@ -969,22 +972,32 @@ A single stage of 1,000 to 6,000 frames that kept the screen and `OFF_MEAN` as s
 first with the same script, ended with no R in 0.12 to 0.65 of runs under every truth, and those
 two tests caused most of those stops once $F$ exceeded 2,000: with more frames they confirm
 departures that the band can still certify. So the procedure has two stages and no screen stop.
-On the prototype's stream, 4,000 then 8,000 was the smallest pair that met the criterion (flat
-0.039 among the sizeable runs). On the same stream, two stresses at τ80 gave: twice the paired
-SD and a true shift of +0.0003, 0.078 (0.029 sizeable), so the paired noise does not matter at
-these frame counts; a real median shift of -0.005 in the lowest cell, 0.130 (0.061 sizeable),
-which is the procedure stopping on a cell pushed toward the band's edge.
+On the prototype's stream, 4,000 then 8,000 was the only pair in the table that met the
+criterion (flat 0.039 among the sizeable runs), and it was chosen for that. Two stresses were
+measured only there, at 4,000 then 8,000 on the prototype's stream, and the sizing module does
+not implement them, so they say nothing direct about the declared 20,000: at τ80, twice the
+paired SD and a true shift of +0.0003 gave 0.078 (0.029 sizeable), so the paired noise did not
+matter at those frame counts; a real median shift of -0.005 in the lowest cell gave 0.130 (0.061
+sizeable), which is the procedure stopping on a cell pushed toward the band's edge.
 
 The study's sizing module reran the simulation on the study's own seeds, with 4,000 flat runs.
 At 4,000 then 8,000 the flat truth read 0.075 ± 0.0047 among the sizeable runs, so that pair
-fails the criterion. The same code reproduces 0.039 on the prototype's stream, so the gap is
-the noise of a 500-run stream; that stream's gate bootstrap covariance is also about 3% larger,
-which may carry part of it, and the two were not separated. The criterion and the sizeable
-window stay as declared: changing either after seeing the failure would choose the criterion
-from the result (Q9 asks the reviewer about the window for later plans). A paired sweep of stage
-2 on the same truths read, for the flat truth, 0.057 at 12,000 frames, 0.046 at 16,000 (below
-0.05 with no Monte Carlo margin) and 0.0345 ± 0.0033 at 20,000. **Stage 2 is therefore 20,000
-frames**, frames 4,000 to 23,999, and the rule rereads all 24,000.
+fails the criterion. The same code reproduces 0.039 on the prototype's stream. The PR 3 design
+review found no modelling difference between the module and `rem3_sizing_design.py`: the truth
+samplers, the stage noise, the paired noise, the duplicate check, the procedure and the sizeable
+flag agree. The prototype's 0.039 (about 15 events among about 386 sizeable runs, where 0.075
+expects about 29, some 2.7 SD low) was most likely a lucky draw, which the plan then selected by
+choosing the only pair of a table of 500-run estimates that met the criterion. That stream's gate
+bootstrap covariance is also about 3% larger, which may carry a small part of the gap. The
+criterion and the sizeable window stay as declared: changing either after seeing the failure
+would choose the criterion from the result (Q9 asks the reviewer about the window for later
+plans). Stage 2 counts of 12,000 and 16,000 frames were tried on the same truths, and no others:
+the flat truth read 0.057 at 12,000, 0.046 at 16,000 (below 0.05 with no Monte Carlo margin) and
+0.0345 ± 0.0033 at 20,000, the first count that passes with margin. **Stage 2 is therefore
+20,000 frames**, frames 4,000 to 23,999, and the rule rereads all 24,000. The figure is not tuned
+to its own seeds: the review reran the flat truth on unused seeds 9100 to 9103 (1,000 runs
+each), which read 58 of 775 sizeable runs (0.075) at 8,000 frames and 28 of 775 (0.036) at
+20,000.
 
 *Operating characteristics at 4,000 then 20,000* (`OPERATING_CHARACTERISTICS` in
 `tests/studies/adaptive_iptw_repeats_sizing.py`; each truth's runs come in shards of 1,000 at
@@ -1087,8 +1100,9 @@ cost under the moment truth is 13.9 CPU-h. The study's budget is fixed at the de
 from the R the rule returns, $1.5 \times (\text{the sizing CPU that ran} + 7.26\,\text{s}
 \times R + 3.0\ \text{CPU-h})$ (`budget_cpu_hours`). The planning total, at stage 1 and
 R = 16,000, is **68 CPU-hours**. At the simulated 95th percentile of R under the moment truth
-(33,200) it is 120, and the ceiling, both stages and R = 40,000, is 212. The design test
-recomputes all three from the module's numbers.
+(33,200) it is 120 at stage 1 alone and 192 with stage 2 ($1.5 \times (57.47 + 66.95 + 2.99)$
+CPU-h), and the ceiling, both stages and R = 40,000, is 212. The design test recomputes each of
+them from the module's numbers.
 
 **Where it runs.** The study is Python only, with no R phase. The sizing stage runs first, on its
 own, because it sets R: stage 1 on four cloud runners of 4 cores, 1,000 frames each (2.4 CPU-h,
@@ -1321,9 +1335,13 @@ evidence rows above.
    defect the diagnosis traces to the repeat rule or the single-draw estimator, returns the plan
    to review before any study replicate runs. The frame-count check of 5.1 failed at a stage 2
    of 8,000 frames on the study's own seeds, before any sizing frame ran; stage 2 became 20,000
-   frames under the unchanged criterion, and that sizing change goes to a narrow plan review
-   (5.1 "Frame counts and operating characteristics", the budget, "Where it runs" and Q9) before
-   sizing stage 1 runs.
+   frames under the unchanged criterion, and that sizing change went to a narrow review with PR
+   3's design (`rows/X81/design-review-pr3.md`, no blocker; its plan items are in this
+   revision). The review's code fixes are on `claude/x81-pr3`: `declare()` raises on a partial
+   set of stage-2 frames, with a test; the design test pins the first runs of the flat truth's
+   shard 0; `_would_build_band` follows the estimated-weights predicate; the sizing rows keep
+   the gate's convergence columns. After those fixes, sizing stage 1 runs on four cloud runners
+   (5.1 "Where it runs").
 4. **PR 4, part (c).** After PR 3, so that its tests cover a repeated curve (4.4 item 1) in the PR
    that adds the curve. It touches `positivity.py`, and so does nothing else in X81.
 5. **PR 5, part (d)**, the study-route fallthrough and the roadmap removal. Last, because it

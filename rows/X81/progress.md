@@ -151,3 +151,9 @@ One dated entry per step, newest last.
   while `cleverly.validation.refute` runs (a pre-X81 gap; recommend PR 5). New Q9: whether
   [0.95, 1.05] is the right sizeable window (criterion unchanged).
 - Next: a narrow plan review of the sizing change, then sizing stage 1 on four cloud runners.
+- 2026-11-29 PR 3 design review (`design-review-pr3.md`): no blockers. Plan items folded into
+  rev 5.3: the prototype's 0.039 was a selected lucky draw (no modelling difference; fresh flat
+  seeds 9100 to 9103 read 0.075 at 8,000 and 0.036 at 20,000); counts tried were 12,000, 16,000
+  and 20,000 only; the stresses labelled as the prototype's; the duplicate check reworded; the
+  P95 budget 120 at stage 1 alone and 192 with stage 2. Code fixes on `claude/x81-pr3`. Next:
+  sizing stage 1 on four cloud runners.
