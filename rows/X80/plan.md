@@ -398,9 +398,12 @@ no package trims hazard weights, section 0).
   declared limits are per regimen: D1 reads the limit of each regimen alone, which equals its
   limit in the joint fit at $10^{-8}$ (check 5). Never-treat's limits are declared as well.
   The declared limits are computed on the quadrature frame of the witness, cut at every
-  regimen's threshold; a one-step limit is fixed to its walk's tolerance, about $5 \times
-  10^{-8}$ (another frame of the same law moved it by up to that much), so D1 recomputes it on
-  that frame.
+  regimen's threshold. A one-step limit is fixed to the walk's step discretization
+  (`STEP_SIZE = 1e-2`), about $10^{-7}$: a smaller step moves it by up to $8.4 \times 10^{-8}$
+  and another frame cut moved it by $5.1 \times 10^{-8}$, while the tolerance and the quadrature
+  move it by under $10^{-9}$ (impl review 2, minor 1). So a one-step value is compared with its
+  declared limit at $2 \times 10^{-7}$ (`DECLARED_TOLERANCE`), and a per-horizon value at
+  $10^{-8}$.
 - **Cells** (n = 2,000, $q = 0.95$ gated, $q = 0.99$ reported), four fit settings: per-horizon in
   sample, per-horizon cross-fitted, one-step in sample, one-step cross-fitted (5 folds).
   - `trim_point`: correct learner trimmed at 0.95, every setting, always-treat and policy: 8 gated
@@ -434,7 +437,8 @@ no package trims hazard weights, section 0).
   is diagnosed with three checks, and the outcome decides what follows:
   - D1, exact limit: check 5's quadrature at the red cell's algorithm, regimen and quantile with
     the correct hazard model (a positive) or the W-blind model (a control) reproduces the declared
-    limit at $10^{-8}$, and checks 3, 3b, 4 and 7 are green at the run's commit. A failure is a
+    limit at $10^{-8}$ per horizon and $2 \times 10^{-7}$ in one step (`DECLARED_TOLERANCE`),
+    and checks 3, 3b, 4 and 7 are green at the run's commit. A failure is a
     defect.
   - D2, scaling: 2,400 fresh-seed draws of the red cell at $4n = 8{,}000$. A cell is red at
     $R = 1{,}000$ once $|\hat b| > 0.17$ SD; at 2,400 draws a pure $1/n$ bias of 0.17 SD gives the
