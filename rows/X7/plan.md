@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -128,11 +128,16 @@ It is the same whether $\pi_0$ is known or not, because it is orthogonal to the 
 the coarsening mechanism. It is nonzero on $C = 0$ rows, where it equals $G_0(V)$.
 
 **Certainty stratum.** Rows with $\pi_0(V) = 1$ by design (every case in a case-cohort study) are
-declared with `certain=` (a 0/1 column, or the declared $\pi$ equal to 1). On them $C = 1$,
+declared with `certain=` (a 0/1 column, which must be a function of $V$: the fit refuses a
+`certain` column that is not in `phase_one`, or the declared $\pi$ equal to 1). On them $C = 1$,
 $C/\pi - 1 = 0$, they carry no $G$ term, they are left out of the sampling model's likelihood and
 of `sampling_bounds`, and the fit refuses a declared-certain row with $C = 0$. The sampling model
 is fitted on the other rows only, so a correct parametric model is
-$\pi(V) = 1\{\text{certain}\} + 1\{\text{not certain}\}\operatorname{expit}(\alpha + \beta^\top V)$.
+$\pi(V) = 1\{\text{certain}\} + 1\{\text{not certain}\}\operatorname{expit}(\alpha + \beta^\top V)$,
+with columns of $V$ that are constant among those rows (in a case-cohort study, $Y$) dropped before
+the fit. On the rows that are not certain, $\pi_n$ and every iterate $\pi^*$ are bounded to
+$[\,$`sampling_bounds`$,\ 1 - 10^{-6}]$; a fitted value reaching the upper bound there is refused
+(Section 1), and the lower bound's share is reported.
 
 **User weights.** With user probability weights $w$ beside the design, the full-data target is
 $\Psi^F(P^X_w)$ with full-data curve $(w/E w)\,D^F_w$, a chain-rule step (`data/weighting.py`, "The
@@ -141,8 +146,20 @@ of the normalisation only, and $G$ regresses $(w / \bar w_n) D^F_w$. Experimenta
 
 **Estimator.** One cohort `CausalData` of $n$ rows (Section 3, "Data"), with $\pi_n$ declared or
 fitted and bounded below by `sampling_bounds` (default $5/(\sqrt n \log n)$ at the cohort $n$). One
-fold partition over the $n$ rows, stratified by $C$ and the treatment, is drawn once and passed as
+fold partition over the $n$ rows, stratified by $C$ alone (the treatment on $C = 0$ rows is a fill
+value; the shipped fits do not stratify by treatment, `tmle.py:7075`), is drawn once and passed as
 frozen folds to every nuisance below when `cross_fit=True`.
+
+**Learners see phase-2 rows only.** Every nuisance learner of both passes is fitted on the
+positive-weight rows of its training fold and predicts on all rows. Zero weights alone do not keep
+a row out of a fit: `fit_learner` hands every row to the learner (`learners/_fitting.py:266-279`),
+the default library scales before its penalised fits with no weights
+(`learners/library.py:76-79, 104-105`), boosters bin on all rows, and `SuperLearner` stratifies its
+inner folds on all rows (`super_learner.py:346-352`); filling the $C = 0$ rows two ways moved the
+default-library ATE by $6.3 \times 10^{-4}$ (review 2, N1). The restriction is a two-phase path in
+the nuisance fit (`_nuisance.py:1538`, `fit_on_rows`), so ordinary weighted fits do not change. The
+support checks and diagnostics count positive-weight rows on this path (`tmle.py:5345-5380`,
+`_check_training_support`; `sensitivity/positivity.py:683-700`).
 
 1. Pass 1: the point TMLE on the cohort data with weights $C/\pi_n$ (zero off phase 2). Its row
    curve is $\tilde w_i D^F_n(O_i)$ with mean-one weights $\tilde w$
@@ -153,9 +170,15 @@ frozen folds to every nuisance below when `cross_fit=True`.
    residual below $10^{-10}$ relative (the fit refuses otherwise). On the default binary report the
    seven curves have rank 4 (review M3). $G_{n,j}$ regresses each basis curve on $V$ among
    phase-2 rows that are not certain, unweighted (`phase_one_learner`), and predicts on all rows;
-   each reported $G_{n,k} = \sum_j c_{kj} G_{n,j}$.
-3. Sampling tilt on the rows not certain:
-   $\operatorname{logit} \pi_\epsilon = \operatorname{logit} \pi_n + \epsilon^\top (1, G_{n,1..J})/\pi_n$,
+   each reported $G_{n,k} = \sum_j c_{kj} G_{n,j}$. The map $c_{kj}$ used in the reported curve
+   (step 5) is recomputed on the pass-2 curves, so that a ratio's augmentation uses $\psi^*$ and the
+   reported `rr` equals `ratio("ey1", "ey0")` (review 2, minor 1); the span, and so the solved
+   equations, do not change.
+3. Sampling tilt on the rows not certain. The tilt columns are $(1, G_{n,1..J})/\pi_n$ evaluated
+   on those rows, selected by pivoted QR at the same relative tolerance, since independent basis
+   curves need not give independent $G$ functions of $V$ (a linear $G$ on $V = (W_1, Y)$ spans at
+   most three directions; review 2, N4). The submodel is
+   $\operatorname{logit} \pi_\epsilon = \operatorname{logit} \pi_n + \epsilon^\top x$ for the selected columns $x$,
    fitted by logistic MLE of $C$ and iterated (re-offset at the current $\pi$, covariate divided by
    the current $\pi$) until $\max_j |n^{-1}\sum_i (C_i - \pi^*_i)(1, G_{n,j,i})/\pi^*_i|$ is below
    $\hat\sigma_j / (\sqrt n \log n)$, at most 25 steps; failing that, the fit refuses. Iterating is
@@ -163,8 +186,9 @@ frozen folds to every nuisance below when `cross_fit=True`.
    the denominator (`sources.md` section 1, the reader's derivation; Rose and van der Laan 2011, p.
    6, "iterate this updating process of the missingness mechanism until convergence"; supplement S2
    allows the iterative locally least favorable form). The constant direction makes
-   $\sum_i C_i/\pi^*_i = n$, so the mean-one pass-2 weights are exactly $C/\pi^*$. Because every
-   reported $G_{n,k}$ is in the span of the basis, each reported parameter's equation
+   $\sum_i C_i/\pi^*_i = n$, so the mean-one pass-2 weights are exactly $C/\pi^*$. Because the
+   dropped columns and every reported $G_{n,k}$ are in the span of the selected columns, each
+   reported parameter's equation
    $\sum_i (C_i/\pi^*_i - 1) G_{n,k,i} = 0$ holds once the basis equations do.
 4. Pass 2: the point TMLE on the cohort data with weights $C/\pi^*$, refitting every nuisance,
    fluctuation and the plug-in average with $\pi^*$, on the same frozen folds. With $\pi^*$ in the
@@ -263,22 +287,36 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   categorical ones) and attaches a `TwoPhaseRecord` (the $C$ vector, the $V$ matrix with its
   encoding, the declared $\pi$ and certainty column, the fill mask) as `CausalData.two_phase`,
   carried through `subset` (`causal_data.py:1608-1645`) and `to_frame` (`causal_data.py:2235`) as
-  `source` is (`causal_data.py:432-436`). `CausalData.n` is the cohort $n$, so every reported curve
+  `source` is (`causal_data.py:432-436`). The record also stores the user `weights=`, so a refit
+  from `result.data`, whose weights are the final $C/\pi^*$, rebuilds $w/\pi$. `CausalData.n` is the cohort $n$, so every reported curve
   has `data.n` rows, and `result.data` is this cohort data with the final weights $C/\pi^*$ (B2 of
   the review). Rows off phase 2 carry weight zero, which the library already keeps, counting toward
   $n$ and contributing nothing (`data/weighting.py`, "Normalisation"). The new
   `CausalData.with_weights(weights, *, estimated: bool)` (internal; the record keeps
   `weights_estimated=False` for a declared $\pi$ and the support key's `two_phase` value, not
   `estimated`, for a fitted one) returns a copy with replaced weights.
-- **Readers of the filled rows.** Any reader that reduces a data column without the weights would
-  see the fill values. The implementation's first step greps every reader of `data.treatment`,
-  `data.covariates`, `data.outcome`, `arm_fractions`, `treated_fraction` and `n` in
-  `src/cleverly/` and lists them in the PR; each is weight-aware already, restricted to positive
-  weights, or changed to be. The guard is the fill-invariance test T-A7: changing the fill values
-  on $C = 0$ rows changes no reported number, no plot's data and no diagnostic, so a missed reader
-  fails loudly.
-- **Engine.** `fit_two_phase(estimator: TMLE, data: CausalData) -> TMLEResultSet` in `two_phase.py`,
-  called from `TMLE.fit` when `data.two_phase` is set, and from `_point_engine` (`study.py:7914`).
+- **Readers of the filled rows.** A reader that reduces a data column without the weights would see
+  the fill values, and one that counts rows would count rows the fit gives weight zero. The
+  implementation's first step greps every reader of `data.treatment`, `data.covariates`,
+  `data.outcome`, `arm_fractions`, `treated_fraction` and `n` in `src/cleverly/` and lists them in
+  the PR; each is weight-aware already, restricted to positive weights, or changed to be. Two tests
+  guard it: T-A7 (fill invariance) catches readers of the values, and T-A7b (deletion equivalence)
+  catches readers that count rows.
+- **Refute adapters** in `two_phase.py`, each reached through the dispatch above:
+  the placebo permutation (`_permuted_treatment`, `refute.py:888-905`, gains a two-phase branch that
+  permutes among phase-2 rows when the treatment is not in $V$ and among all rows when it is, and a
+  case-control branch that permutes within each outcome stratum, or within sets in design II); the
+  random common cause adds its column to the record's $V$ and to the adjustment set; the subset
+  draw (`_subset_draw`, `refute.py:5322-5340`) draws cohort units for two-phase, and cases and
+  controls at the same rate (whole sets in design II) for case-control.
+- **Engine.** `fit_two_phase(estimator: TMLE, data: CausalData) -> TMLEResultSet` in `two_phase.py`.
+  The dispatch sits in `TMLE._fit_single` and `_planned_fit_single`, the paths that `fit`,
+  `refit` (`tmle.py:3066-3070`), `_planned_refit` (`tmle.py:3092-3095`) and every refuter reach
+  (`validation/refute.py:3608, 5934, 6207-6227, 6420, 6466`), with an internal flag so that the two
+  passes do not recurse. `retarget`, which `truncation_curve` calls on cached nuisances
+  (`sensitivity/positivity.py:1474-1476, 1654`), is overridden on a two-phase result: it retargets
+  pass 2 at the new bound and re-augments with the held $G_n$ and $\pi^*$ (the sampling equation
+  does not read `g_bounds`, so both equations stay solved).
   It draws the cohort fold partition once (`learners/crossfit.py:1211`, stratified by $C$ and the
   treatment) and passes it as frozen folds (`_frozen_folds`, `tmle.py:1491, 2999-3091`) to pass 1,
   pass 2, `sampling_learner` and `phase_one_learner`. It runs steps 1-5 of Section 2.1; the sampling
@@ -289,13 +327,17 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   (`tmle.py:8148-8165`), and re-stamped by `stamp_inference` (`influence.py:725`).
   `dataclasses.replace` is not used, because it leaves the variance stale. The `simultaneous`
   bands are rebuilt from the rebuilt curves by the same builder (`tmle.py:3903-3958`).
-- **Case-control.** `fit_case_control` in `two_phase.py`: builds the mean-one weights from $q_0$,
+- **Case-control.** `fit_case_control` in `two_phase.py`, reached through the same dispatch:
+  builds the mean-one weights from $q_0$,
   the counts and (design II) $\bar q_0(M)$, runs the weighted fit, then rebuilds each estimate with
   the stratified variance (design I) or the cluster variance over matched sets (design II, the set
   column passed as the cluster), plus the prevalence term when `prevalence_se > 0`. The stratified
   variance is a new `covariance_rule` value `"outcome_stratified"` in `make_estimate` and
-  `influence_variance` (`inference/cluster.py:135-165`), so `covariance()`, `contrast()` and
-  `ratio()` (`estimators/base.py:853, 961, 1049`) and the bands read the same rule.
+  `influence_variance` (`inference/cluster.py:135-165`). The stratum codes live on
+  `CausalData.case_control` (the record of the design, carried like `two_phase`), and
+  `influence_variance`, `estimate_covariance` and `covariance()` (`base.py:910`, which today passes
+  `cluster=self.data.cluster`) gain a `strata=` argument read from it, so `covariance()`,
+  `contrast()`, `ratio()` (`estimators/base.py:853, 961, 1049`) and the bands read the same rule.
 - **Result.** `TMLEResult.extra["two_phase"]` records $n$, $n_2$, the certain count, the sampling
   route, the tilt's steps and final score, the $\pi^*$ range and bound share, the basis rank and
   $G_n$'s $R^2$ per basis curve; `extra["case_control"]` records the design, $q_0$, $n_1$, $n_0$,
@@ -317,7 +359,9 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   $C = 0$ rows) each fail the comparison by more than a named floor.
 - **T-A2 equations solved.** On a simulated fit, $|P_n \mathrm{IF}_k| \le$ tolerance for every
   reported $k$, $\sum C/\pi^* = n$ to $10^{-8}$, and each reported $\sum (C/\pi^* - 1) G_{n,k}$ below
-  tolerance when only the basis is tilted. A mutation that skips the tilt, and one that takes a
+  tolerance when only the selected tilt columns are tilted, including with a linear
+  `phase_one_learner` on the case-cohort family (tilt rank below the basis rank); reported `rr`
+  equals `ratio("ey1", "ey0")`. A mutation that skips the tilt, and one that takes a
   single tilt step, each leave the second sum above it.
 - **T-A3 reductions.** With $\pi$ declared constant and $V$ empty, $G_n$ is a constant and the
   estimate and SE match the complete-case unweighted fit on the phase-2 rows up to the finite-$n$
@@ -333,7 +377,18 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
 - **T-A6 data.** Phase-2-only columns NaN off phase 2 fit; NaN in a phase-1 column, NaN on a
   phase-2 row, and a declared-certain row with $C = 0$ are refused.
 - **T-A7 fill invariance.** Two fill values on $C = 0$ rows give identical estimates, curves,
-  bands, diagnostics, and plot data for every plot the matrix draws on the family.
+  bands, plot data for every plot the matrix draws on the family, and the diagnostics
+  `positivity_report`, `nuisance_models`, `score_equations`, the influence outliers, balance,
+  calibration, the learner risks and the fit warnings. Run on the default library, on the S1
+  booster and on GLM learners.
+- **T-A7b deletion equivalence.** Each pass's nuisance fits, fluctuation, plug-in, support checks
+  and the diagnostics of T-A7 on the cohort data agree with the same computations on the phase-2
+  rows alone, with the same weights and folds restricted, except the documented cohort-$n$ items
+  (the curve length, `sampling_bounds`, the $G$ term).
+- **T-A11 refits go through the design.** `result.estimator.refit(result.data, frozen_folds=<the
+  fit's folds>)` reproduces the reported estimates and curves; each supported refute row's refit
+  curve is nonzero on $C = 0$ rows; `truncation_curve` at the fit's own bound reproduces the fit. A
+  fixed-weight refit fails all three.
 - **T-A8 certainty stratum.** A case-cohort law with $\pi = 1$ on cases: the tilt excludes them,
   the fitted model is the stated mixture, and the reported curve has no $G$ term on them.
 - **T-A9 folds.** Every nuisance (both passes, $\pi_n$, $G_n$) assigns each row to the same fold.
@@ -374,8 +429,12 @@ declaration so that the stated shares hold, computed by Monte Carlo at $10^6$):
   $Y \mid A, W \sim \mathrm{Bern}(\operatorname{expit}((W_1+W_2+W_3)/3 - A))$. Its sampling law gives a
   phase-2 share of 0.69 with $\pi \ge 0.19$ (review M5), too weak a two-phase effect to separate
   the controls, so the study uses
-  $C \mid Y, W \sim \mathrm{Bern}(\operatorname{expit}(\alpha + (W_1+W_2+W_3)/3 - \beta Y))$ with
-  $(\alpha, \beta)$ set for a phase-2 share of 0.30 and $\min \pi \ge 0.04$. $V = (W, Y)$, $A$
+  $C \mid Y, W \sim \mathrm{Bern}(\operatorname{expit}(\alpha + (W_1+W_2+W_3)/3 + Y))$ ($\beta = -1$ in
+  the form $-\beta Y$: cases oversampled, as in case-cohort practice), with $\alpha = -2.63$ set in the
+  design test for a phase-2 share of 0.30; the Monte Carlo minimum of $\pi$ at $10^6$ draws is
+  0.041 (review 2, minor 4). With $W_1$ Gaussian, $\inf \pi = 0$, so $\pi_0 \ge \pi_{\min}$ holds
+  only in the Monte Carlo sense, but every moment of $1/\pi$ is finite, and `sampling_bounds` is
+  reported per draw. $V = (W, Y)$, $A$
   phase-2. Target: the additive shift by $\delta = 0.5$, truth by Monte Carlo at $10^7$.
 - **Case-cohort ATE family:** $W_1 \sim N(0,1)$ phase 1, $W_2 \sim \mathrm{Bern}(0.5)$ phase-2
   only, $A \mid W$ logistic in both, $Y \mid A, W$ logistic with prevalence 0.15; every case
@@ -392,8 +451,8 @@ route. Estimator arms, with the failure each control targets:
 | --- | --- | --- |
 | augmented two-phase TMLE | primary, gated calibration (SE ratio band, coverage, bias/SE) in each route | calibrated |
 | reweighted TMLE (pass 1 alone: weights $1/\pi_n$, no tilt, no augmentation; today's library) under declared $\pi$ | passing control, gated calibration; efficiency comparison | calibrated (Rose and van der Laan 2011, p. 5); MC SD above the primary's by the predicted efficiency ratio |
-| reweighted TMLE under the parametric fit | control | SE ratio above 1 (conservative), predicted magnitude computed in the design test from the exact law (the omitted tangent-space projection) |
-| reweighted TMLE under the booster | control | bias that does not shrink like $n^{-1/2}$ (Hejazi et al., Section 4); booster settings chosen in the design test so that the predicted $|\text{bias}|/\text{SE}$ at $n = 4{,}000$ is at least 0.5 and the control's power to read it at the declared R is at least 0.90 |
+| reweighted TMLE under the parametric fit | control | SE ratio above 1 (conservative), predicted magnitude computed in the design test from the exact law (the omitted tangent-space projection); gated as a control only if the predicted ratio lies above the band's upper edge 1.07, otherwise reporting-only |
+| reweighted TMLE under the booster | control | bias that does not shrink like $n^{-1/2}$ (Hejazi et al., Section 4); the $|\text{bias}|/\text{SE}$ is a pilot measurement, not an exact-law prediction, with the pilot's seeds outside the gated record's stream; booster settings chosen from the pilot so that it is at least 0.5 at $n = 4{,}000$ and the control's power at the declared R is at least 0.90, else reporting-only |
 | complete-case unweighted TMLE | control | bias from outcome-dependent sampling, predicted exactly from the law; power computed |
 
 The "augmented, sampling tilt removed" mutation of rev 2 is dropped from the study: it is the
@@ -422,7 +481,7 @@ means (the witnesses of the variance control), the ATE and the risk ratio.
 | arm | role | predicted reading |
 | --- | --- | --- |
 | case-control TMLE, stratified variance (I) or set variance (II) | primary, gated calibration on `ey1`, `ey0`, `ate`, `rr` | calibrated |
-| same weights, i.i.d.-row variance | control on `ey1` and `ey0` | SE ratio above the band by the predicted excess $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$, computed by quadrature in the design test (about 1.5 for `ey1` on a law of this shape, review M6); the ATE and log RR are reported, not used as witnesses, since their predicted ratios (1.04, 1.00) sit inside the band |
+| same weights, i.i.d.-row variance (design I only; design II's i.i.d.-row variance also differs by within-set covariances, so no witness is declared there) | control on `ey1` and `ey0` | SE ratio above the band by the predicted excess $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$, computed by quadrature in the design test (about 1.5 for `ey1` on a law of this shape, review M6); the ATE and log RR are reported, not used as witnesses, since their predicted ratios (1.04, 1.00) sit inside the band |
 | unweighted | control | bias, since the case share is not $q_0$; predicted exactly |
 | design II with design I weights $1 - q_0$ | control | bias, predicted exactly |
 
@@ -467,18 +526,19 @@ the fill values.
 | nuisance_models | supported: lists pass 2's nuisances plus the sampling model and $G_n$ | supported |
 | score_equations | supported: pass 2's equations plus the sampling-tilt equations of step 3 | supported |
 | support | supported: the `two_phase` key | supported: the `case_control` key |
-| refute: placebo treatment | supported: permutes the treatment among phase-2 rows when $A \notin V$, among all rows when $A \in V$, and reruns the whole two-phase fit | supported: permutes within each outcome stratum (or set) and reruns |
+| refute: placebo treatment | supported (adapter, Section 3): permutes the treatment among phase-2 rows when $A \notin V$, among all rows when $A \in V$, and reruns the whole two-phase fit | supported: permutes within each outcome stratum (or set) and reruns |
 | refute: random common cause | supported: the added column is phase 1 (in $V$ and the adjustment set); whole fit rerun | supported |
 | refute: subset | supported: drops cohort units at random (not only phase-2 rows, which would bias $\pi$); whole fit rerun | supported: drops cases and controls (design II: whole sets) at the same rate |
 | refute: dummy_outcome, simulated_outcome, plasmode, negative_control_outcome | refused, `implementation_gap` X7: when $Y \in V$ a generated outcome must be drawn on all $n$ rows while the sampling still read the original $Y$, which needs the original $Y$ kept as a sampling variable; no adapter does that | refused, `implementation_gap` X7: a generated outcome changes the case and control strata the design fixed |
 | refute: bootstrap_stability, bootstrap_measurement_error | refused, `implementation_gap` X7 (the bootstrap refusal) | refused, same |
-| truncation_curve | supported: reruns the whole fit at each `g_bounds` value | supported |
+| truncation_curve | supported: the overridden `retarget` retargets pass 2 at each bound and re-augments with the held $G_n$ and $\pi^*$ (T-A11) | supported: retargets with the design weights and the case-control variance |
 | evalue | supported: reads the estimate and interval | supported |
 | contour, elements, omitted_confounding, robustness_value, benchmark | refused, `implementation_gap` X7: the omitted-variable bounds read nuisance $R^2$ and the i.i.d.-row variance of an ordinary fit, not the augmented curve | refused, `implementation_gap` X7, same reason |
+| refute: future_treatment | unchanged: already refused for point fits (`refute.py:1375-1379`) | unchanged, same |
 | missingness, tipping_gamma | unchanged: refused already, since both read `delta=`, which these designs refuse | unchanged, same |
 | marginal_bounds | refused, `implementation_gap` X7: reads the ordinary curve | refused, same |
 | `validate()` items that read the fit | supported (score check, positivity, influence outliers) | supported |
-| `validate()` fold items | supported: rerun on the frozen cohort folds | supported |
+| `validate()` fold items | supported: rerun through the dispatch on the frozen cohort folds (T-A11) | supported |
 | `assess()` | runs the supported items above and lists the refused ones | same |
 
 Sweep kinds `tmle_two_phase` and `tmle_case_control` must-run the supported rows above. Result
@@ -514,7 +574,7 @@ names: `tmle` unchanged; `extra` keys `two_phase` and `case_control`.
 
 ## 8. Order of work
 
-1. Repeat plan review of rev 3.
+1. Repeat plan review of rev 4.
 2. PR code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
 3. S1 and S2 declarations, design review, pilots, sizing, runs, registration on the same branch.
 4. Docs review, PR, merge.
