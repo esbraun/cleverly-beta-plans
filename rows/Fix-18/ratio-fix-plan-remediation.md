@@ -36,3 +36,28 @@ rev 2 was written; the row's thread may fold it into the review file.
 Beyond the findings: part C is now built in the library only if S1 passes it, and rev 2 states
 before any run that it expects part C to fail S1's go (probe gains of 4 to 8% against a required
 25%) and no library here to pass law H's reading 3.
+
+## Rev 3: the re-review of rev 2 (`ratio-fix-plan-rereview.md`)
+
+| finding | outcome | where |
+| --- | --- | --- |
+| R2-M1 law O fourth moment | adopted | S1 laws: O truncated to [0, 6], with the reason |
+| R2-M2 no decision for the option | adopted | S2 "Decision for the option"; S3 claim 2; question 3 |
+| R2-M3 question 2(a) waives gated readings | adopted | question 2: pilot first, then an explicit waiver card; the ESS clause is dropped |
+| R2-M4 1e-8 reproduction | adopted | S2 arms: A/B replay with `--rtol 0`, drift against committed rows reported only |
+| R2-m1 oracle control wording | adopted | S1 controls: mean within MC error of 1 |
+| R2-m2 positive control, the 0.75 margin | adopted | S1 arms and controls; go for part C states the margin's reason |
+| R2-m3 lattice threshold | adopted | section 3 scope: spacing against a quarter of the median move; the default route warns |
+| R2-m4 test 2 tolerance | adopted | section 3 "Check"; section 5 test 2: 4 SE, mutations above 10 SE, a `scale` plan |
+| R2-m5 out-of-span witness cost | adopted | section 5 test 5: member alone, error floor; law O is the fit-level witness |
+| R2-m6 indefinite Σ̂_os | adopted | S2 readings: PSD check and refusal, rate recorded |
+| R2-m7 which sizing rule | adopted | S3 claim 1: rev 7's remedy-noise rule |
+| R2-m8 S1 sizing source | adopted | S1 seed blocks: 40 and 80 are floors, sized from the smoke |
+| R2-n1 contrast with `natural` | adopted | section 3 "The variance": explicit φ |
+| R2-n2 replicates 0 to 3 | adopted as a to-do | S3 pilot arms |
+| R2-n3 oracle arms in S2 | adopted | S2 arms and cost |
+| local readings (plans #1053) | adopted | section 0; section 3 the outcome-error term −E[r̂²(Q − Q̂)²] and test 2; section 4 Stone's theorem does not cover part C |
+
+Rev 3 check (Opus, PROCEED): the outcome-error term's placement (plug-in only), the longitudinal
+definition, the `cross_fit=True` requirement, a dose-dependent Q̂ error in test 2, the separate
+b28b848 replay in S2's cost, and a fixed λ and basis for test 5 are applied.

@@ -1,10 +1,11 @@
 # Fix-18 ratio-fix plan: a one-step variance and a screened density-linked ratio member
 
-Rev 2, 2026-11-29. Planning only, written under the project's Fable exception. The Fix-18 thread
+Rev 3, 2026-11-29. Planning only, written under the project's Fable exception. The Fix-18 thread
 ("Diagnose Fix-18 variance defect") reviews it on Opus, then implements it and runs its studies.
 Code base: cleverly-tmle `claude/fix18-lawh` at `19a0852` (the logger fix), on
-`claude/fix18-default` `b28b848`. Review of rev 1: `ratio-fix-plan-review.md`; what this revision
-did with each finding: `ratio-fix-plan-remediation.md`.
+`claude/fix18-default` `b28b848`. Review of rev 1: `ratio-fix-plan-review.md`; what rev 2 did with each finding:
+`ratio-fix-plan-remediation.md`. Re-review of rev 2: `ratio-fix-plan-rereview.md`; rev 3 applies
+every finding in it, and the table at the end of `ratio-fix-plan-remediation.md` maps each one.
 
 It stands beside `default-change-plan.md`. Law H, its readings and its margins
 (`lawh-study.md`) are unchanged.
@@ -41,8 +42,8 @@ It stands beside `default-change-plan.md`. Law H, its readings and its margins
 | Díaz, Williams, Hoffman and Schenck (2023), *JASA* 118(542) | Equation (3); Section 5.4; Theorem 3 | read by the row | the ratio of a piecewise smooth invertible policy; stacked classification; the product-rate condition |
 | Hines and Miles, arXiv:2510.16127v2 | Sections 2.2 to 2.5, Table 1 | read by the row's research memo | log loss weights a ratio error by 1/(r(1 + r)) |
 | cleverly-tmle `docs/technical-reference/longitudinal-tmle.md` | "`variance="policy_weighted"`" | read at `161647e` | the change-of-measure identity and the recursion for S_t that part B reuses |
-| Robins, Li, Tchetgen Tchetgen and van der Vaart (2008), higher-order influence functions; Chernozhukov, Newey and Singh, automatic debiased machine learning | not read | requested from the local research thread | a citation for the one-step estimator of a quadratic functional of a ratio (part B) |
-| Kooperberg and Stone, logspline density estimation; Stone, Hansen, Kooperberg and Truong (1997) | not read | requested from the local research thread | rates for a log-density sieve (part C; needed only if part C passes S1) |
+| Robins, Li, Tchetgen Tchetgen and van der Vaart (2008); Rotnitzky et al. (mixed bias); Chernozhukov, Cinelli et al. (the ν² score) | `sources-ratio-fix.md` (plans #1053) | read by the local research thread | part B is the one-step EIF estimator of E[r²S]; with S = 1 it is the published ν² score; Robins et al. give the E[b²] analogue and its remainder. No source covers the weighted form with an estimated S, which stays **[derivation]**. Tran et al. is not a source for the correction. |
+| Stone (1994), Theorem 2.2 and Corollary 2.1 | `sources-ratio-fix.md` (plans #1053) | read by the local research thread | log-spline rates need an unpenalized MLE with knot counts growing in the dose and every history column, density bounded below on a compact box. Part C (fixed knots and z(h), ridge, CV λ, quantile knots) is **not covered** by it. |
 
 No claim below cites an unread source. **[derivation]** marks this plan's own algebra, which the
 review checked for a single level and which `stage6/so_contrast_check.py` checks for contrasts.
@@ -166,6 +167,16 @@ r_j r_l − r̂_j r̂_l = (r_j − r̂_j)(r_l − r̂_l) + r̂_l(r_j − r̂_j) 
     θ_jl − E θ̂_jl = E[(r_j − r̂_j)(r_l − r̂_l) S_jl]
                     + E[r̂_l (r_j − r̂_j)(S_jl − Ŝ_jl)] + E[r̂_j (r_l − r̂_l)(S_jl − Ŝ_jl)].
 
+T is built from residuals of the cross-fitted Q̂, so E[T_jl | A, H] = S_jl + (Q − Q̂)_j(Q − Q̂)_l
+(the cross term vanishes only because Q̂ is fitted on other units; at node k, Q − Q̂ is Q̂_k's
+error against the regression of the estimated pseudo-outcome, and the same holds for the carried
+terms). The plug-in term P_n[r̂_j r̂_l T_jl] therefore carries one more second-order term; the
+brackets use Ŝ, which absorbs the same product through the (S − Ŝ) term at higher order. The
+term is −E[r̂_j r̂_l (Q − Q̂)_j (Q − Q̂)_l]
+(for a level, −E[r̂²(Q − Q̂)²]; `sources-ratio-fix.md`). It vanishes when Q̂ = Q, so S2's 4a
+arms with the correct outcome regression cannot see it; 4c with registered outcome learners
+can, and test 2 adds a Q̂ ≠ Q case with that term in the analytic remainder.
+
 Every term is a product of two errors. For j = l this is the single-level form the review
 verified. Each bracket needs plan l's fitted ratio at plan j's policy dose, with plan l's step
 columns evaluated at that dose, and the reverse. A plan whose ratio is known to be 1 (`natural`)
@@ -173,14 +184,16 @@ has r̂ = 1 exactly and its bracket is identically zero.
 
 **The variance.** Σ̂_os is the shipped covariance of the levels with the moving node's block
 replaced by θ̂. A linear functional λ reads λᵀ Σ̂_os λ, so contrasts and joint covariance are
-defined. A contrast with `natural` reduces to the single-level bracket on r̂_j with T and Ŝ
-built from the contrast's own residual.
+defined. For a contrast of plan j with `natural`, the total correction is
+2{P_n[φ(A^{d_j}, H)] − P_n[r̂_j φ]} with φ = r̂_j Ŝ_jj − Ŝ_jn. It is not φ = r̂_j Ŝ_c on the
+contrast's own residual, which drops the cross term.
 
 **Check.** `stage6/so_contrast_check.py` (4·10⁶ draws, bounded ratios, three plans with
 plan-specific correlated residuals, r̂ = r^0.8, Ŝ = S and Ŝ = 0.5 S). For a level, two contrasts
 with `natural` and a contrast of two moving plans, truth minus one-step equals the analytic
-remainder within 0.001 (for example +0.0211 against +0.0221, and +0.0809 against +0.0815),
-while the plug-in is 13 to 17% low.
+remainder to within about one Monte Carlo SE (gaps 0.0002 to 0.0016 over seeds 7 and 11; for
+example +0.0211 against +0.0221), while the plug-in is 13 to 17% low. The gap is noise, not a
+tolerance, so the fast test uses a computed SE.
 
 **What it is and is not.**
 
@@ -205,13 +218,18 @@ fold f's units; that departs from "held fixed" at second order and is measured i
 
 **Scope, with refusals.**
 
+- Requires `cross_fit=True`; without it the option is refused, since in-sample residuals
+  shrink T and push the variance low.
 - Offered for plans that move **one** continuous-dose node, and on the point-treatment
   classifier route. A fit with a plan that moves two or more nodes refuses the option: the
   product of cumulative ratios needs cross terms between nodes that are not derived here.
-- Refused when the moving dose sits on a lattice: if more than 5% of rows off the declared
-  atoms share their dose value with another row, the intervened law may be singular to the
-  observed one, the ratio and the change of measure do not exist, and the option is refused
-  with that reason.
+- Refused when the moving dose sits on a coarse lattice: when the modal spacing between
+  distinct off-atom dose values is at least a quarter of the median |d(a) − a| over moved rows,
+  the intervened law may be singular to the observed one, the ratio and the change of measure
+  do not exist, and the option is refused with that reason. A finer grid (a dose recorded to
+  0.01 on [0, 6]) is treated as continuous. The default classifier route on the same data
+  warns with the same reason text and is not refused, since refusing it would move every
+  registered study.
 - A non-positive λᵀ Σ̂_os λ reports the shipped variance with a warning, and
   `variance_source` records it. Studies record the fallback rate and stop above 1%. It is not
   combined with the shipped curve by a maximum, as `policy_weighted` is: a maximum would hide a
@@ -242,7 +260,10 @@ its square. Two settings go to the screen:
 - *growing*: ⌈n^{1/5}⌉ + 4 dose knots; z(h) = (1, additive cubic splines of each non-binary
   column with ⌈n^{1/5}⌉ knots, binary columns).
 
-**What is claimed.** Nothing about consistency across laws. Neither setting has interactions
+**What is claimed.** Nothing about consistency across laws. Stone (1994, Theorem 2.2) covers
+an unpenalized log-spline MLE whose knots grow in the dose and in every history column; this
+member fixes its knots and z(h) and adds ridge, a CV λ and data-quantile knots, so no theorem
+covers it and none is cited for it. Neither setting has interactions
 between history columns, and the *fixed* setting does not grow in h at all, so a
 heteroscedastic normal with a log-linear SD is already outside it. The member is a working
 model whose tails are parametric (linear spline extension plus a quadratic), which is where a
@@ -272,21 +293,25 @@ outside the package. Only on S1's go does the member enter the library:
 
 1. Part A's remaining tests (section 1).
 2. **One-step variance, exact law.** A shift policy on a truncated normal dose, analytic r,
-   r̂ = r^0.8 renormalized, Ŝ = 0.5 S, so both remainder terms are nonzero. Assert
-   θ − θ̂ equals the analytic remainder within Monte Carlo error, for a level, a contrast with
-   `natural` and a contrast of two moving plans. Mutations, each failing: one bracket in place
+   r̂ = r^0.8 renormalized, Ŝ = 0.5 S, so both remainder terms are nonzero, and a second case
+   with Q̂ = Q + 0.3·A, an error that depends on the dose, so the outcome-error term is nonzero
+   too. Assert
+   |θ − θ̂ − remainder| ≤ 4 × the computed Monte Carlo SE of θ̂, for a level, a contrast with
+   `natural` and a contrast of two moving plans, on a shift and on a `scale` plan. Mutations, each failing: one bracket in place
    of two; the single-level bracket reused on a two-plan contrast; r̂ in place of r̂_j r̂_l in the
    subtracted mean; the policy-dose mean taken at the observed dose; the carried term dropped.
-   With r̂ = r and Ŝ = 0.5 S the brackets are within Monte Carlo error of zero.
+   Each mutation moves θ̂ by more than 10 SE. With r̂ = r and Ŝ = 0.5 S the brackets are
+   within 4 SE of zero.
 3. **Carried term.** Two nodes, the moving node first and a nonzero residual variance at the
    second: θ̂ matches the analytic value only with the carried term.
 4. **Scope.** A plan moving two nodes, and a lattice dose, are refused with their reason texts;
    a single-moving-node cross-fitted fit reports both variances and `variance_source`.
 5. **Member (only if built).** Equation (3) wiring with an oracle log density, including the
    held band and the band past the cap; mutations dropping the slope and the held indicator.
-   Recovery on an in-model law. An **out-of-span witness**: on a law whose dose-by-history
-   interaction is outside the model, the member's ratio error does not fall from n = 2,000 to
-   32,000 while the ensemble's does.
+   Recovery on an in-model law. An **out-of-span witness**, fitting the member alone (no
+   Super Learner, with λ and the basis fixed so it fits the fast tier) against an analytic ratio on a law whose dose-by-history interaction is
+   outside the model: its error at n = 32,000 is at least 0.5 × its error at 2,000. S1's law O
+   is the fit-level witness.
 
 Each tolerance is measured on two seeds and two scikit-learn versions with at least twice the
 observed headroom.
@@ -300,18 +325,22 @@ returns to Eric.
 
 - **Purpose.** Decide whether part C is built, and whether part B is worth fit-level studies.
 - **Laws.** M (matched continuous law), P, B, G, K, J, L as in `stage6/probe.py`, and O, a new
-  out-of-span law: a normal dose whose mean reads the product of two history columns and whose
-  log SD reads the sine of a third. The driver calls the shipped `SuperLearner` with unit
+  out-of-span law: a normal dose truncated to [0, 6] like K, J and L, whose mean reads the
+  product of two history columns and whose log SD reads the sine of a third. Truncation keeps
+  E[r⁴S²] finite under × 1.25, which an unbounded normal dose does not (E[r^k] is finite only for
+  k < 2.78). The driver calls the shipped `SuperLearner` with unit
   groups.
 - **A synthetic residual variance.** Each law carries S(a, h) = 0.1 + 0.15 expit(a − 3 + w),
   with w the first history column, and T = S χ²₁ drawn per row. Ŝ is section 3's learner.
 - **Arms.** A0 b28b848's library; A1 and A2 with the *fixed* and *growing* member. Controls:
-  the oracle ratio; r^0.8; r^1.2 (each renormalized).
+  the oracle ratio; r^0.8; r^1.2 (each renormalized); and a positive control
+  r̂_A0 + ½(r − r̂_A0), whose relative-MSE ratio to A0 is 0.25 on every draw.
 - **Two seed blocks.** *Selection*: replicates 1,000 to 1,023 per law and size, used only to
   choose between A1 and A2. *Confirmation*: replicates from 2,000, where the go rules are read
-  on the chosen arm. R on the confirmation block is provisional at 40, and 80 on K: the design
-  review computes each go rule's pass probability from `stage6/perdraw.csv` and sizes R so an
-  arm that truly meets a rule passes it with probability at least 0.90.
+  on the chosen arm. R on the confirmation block is a floor of 40, and 80 on K. `perdraw.csv`
+  has 3 to 8 draws a cell, no M, P, B, G or O rows and only S ≡ 1, so the design review sizes R
+  from the cost smoke's draws on the synthetic S: an arm that truly meets a rule passes it with
+  probability at least 0.90, and R never falls below the floor.
 - **Readings**, per law and size, paired by draw with A0:
   - primary: the S-weighted relative MSE, E_n[(r̂ − r)²S] / E_n[r²S];
   - the same in the top 5% of true ratios;
@@ -321,15 +350,19 @@ returns to Eric.
   paired ratio of relative MSE to A0's, among settings whose median ratio is at most 1.10 on
   every law and size. If neither qualifies, part C stops.
 - **Go for part C** (confirmation block). The median paired ratio of relative MSE to A0's is at
-  most 0.75 on K and on J at 8,000, and at most 1.10 on every law and size.
+  most 0.75 on K and on J at 8,000, and at most 1.10 on every law and size. The 0.75 is a screen
+  margin chosen so a gain is unmistakable at this R; it does not claim that a 25% gain passes
+  law H's reading 3, which only S3 measures.
 - **Go for part B** (confirmation block, on A0, or on the chosen arm if part C passes). On K and
   on J at 8,000 the median one-step Q is within 0.10 of the oracle arm's median and closer to
   it than the plug-in Q; on every other law and size it is no further from the oracle's than
   the plug-in by more than 0.02; the fallback rate is at most 1%. The 0.10 is a screen margin;
   S3's margins bind.
-- **Controls.** The oracle arm's one-step Q is within Monte Carlo error of its own mean over
-  draws, and its relative MSE is zero. r^0.8 must read a plug-in Q below the oracle's by more
-  than 0.10 and a one-step Q closer. r^1.2 must fail part C's go.
+- **Controls.** The oracle arm's one-step Q has a mean over draws within Monte Carlo error of
+  1, and its relative MSE is zero; its median stays the reference for the readings. r^0.8 must
+  read a plug-in Q below the oracle's by more than 0.10 and a one-step Q closer. r^1.2 must
+  fail part C's go. The positive control must pass part C's go. A failed control stops S1
+  before any arm is read.
 - **Cost.** The probe's sieve costs 150 to 535 CPU-s per draw at 8,000. A smoke of two draws
   per law and size prices the screen first; above 40 CPU-h the *growing* setting is dropped
   and the selection block with it. Two cloud runners.
@@ -341,10 +374,12 @@ returns to Eric.
 - **Purpose.** Measure the one-step variance on real LTMLE fits, with correct and with learned
   outcome regressions, where Stage 4 gives a reference.
 - **Arms.** Stage 4's 4a (n = 8,000), 4b (2,000) and 4c (2,000, registered outcome learners)
-  with their oracle arms 4e, 4g and Stage 1b's, on the **same 400 seeds each**, at the branch's
-  library, recording both variances. If part C did not pass, the library is b28b848's and the
-  estimates and shipped standard errors must reproduce the committed 4a to 4c rows to 1e-8,
-  which is the run's determinism control.
+  with their oracle arms 4e, 4g and Stage 1b's, all refitted on the **same 400 seeds each**, at
+  the branch's library, recording both variances. The determinism control is an A/B replay in
+  one environment: b28b848 and the branch run side by side on the same seeds, and the shipped
+  estimates and standard errors must agree with `--rtol 0` when part C was not built (the
+  branch then differs only by the option). S2's readings pair with that base run. Drift
+  against the committed 4a to 4c rows is reported, not gated, since library versions float.
 - **Readings for the library** (only if part C is built): Stage 4's checks 1 to 4 and 6 as
   written, on the shipped curve.
 - **Readings for the one-step variance**, per arm, on `scale at 2`, and on `up` in 4c:
@@ -354,11 +389,21 @@ returns to Eric.
   3. coverage with its 99% binomial interval, reported;
   4. the fallback rate is at most 1%.
   An SE ratio whose interval lies above 1 fails reading 1 like one that lies below.
+  `covariance()` under the option checks that Σ̂_os is positive semidefinite and refuses with
+  reason text when it is not; S2 records that rate beside the fallback rate.
 - **Pass probability.** Stage 4's SE-ratio precision at R = 400 is 0.03, so a truly calibrated
   arm passes reading 1 with probability 0.99; the design review computes reading 2's from the
   first 50 draws' paired spread before the rest run.
-- **Cost.** About 44 CPU-h (4a 148 s, 4b 41 s, 4c 67 s per fit, plus the variance
-  regressions). Two cloud runners.
+- **Decision for the option.** It ships in this row only if readings 1, 2 and 4 pass on every
+  arm. It is then labelled `experimental` on this route unless S3's claim 2 also gates and
+  passes. If S3's full run does not happen, it stays `experimental` and the docs name S2 as its
+  only evidence. A failure in S2 means the option is not shipped in this row, and part B's code
+  leaves the branch.
+- **Cost.** About 44 CPU-h with the oracle arms refitted (4a 148 s, 4b 41 s, 4c 67 s per fit,
+  plus the variance regressions); the A/B base run adds about 30 CPU-h. When the branch
+  library is b28b848's, the option's run records both variances and the `--rtol 0` check still
+  needs a separate b28b848 run of at least the invariant's 20-replicate replay.
+  Two cloud runners.
 
 ### S3. Law H on the fixed harness
 
@@ -366,15 +411,17 @@ returns to Eric.
   the first fit.
 - **Pilot arms.** H1 (old default), H2 and H4 (the branch's library), 50 draws each at 2,000
   and 8,000 on pilot replicates 50 to 99, which no fit has read; H3 and H5 on the same
-  replicates. `lawh-study.md` records that replicates 0 to 3 were read under the grouped
-  harness.
-- **Claim 1, the library.** Readings 1 to 5 of `lawh-study.md` and its pilot, sizing and stop
-  rules, exactly as written, on the shipped curve. The one-step variance plays no part in
+  replicates. **To do before S3:** record in `lawh-study.md` that replicates 0 to 3 were read
+  under the grouped harness (`stage6/h`).
+- **Claim 1, the library.** Readings 1 to 5 of `lawh-study.md` and its pilot and stop rules,
+  exactly as written, on the shipped curve, with the full run sized by rev 7's remedy-noise rule
+  (Eric's choice, "Size from an H2/H4 pilot") on these pilot draws. The one-step variance plays no part in
   them.
 - **Claim 2, the interval option.** At 8,000 on H2 and H4, for `scale` and `up`: the one-step
   SE ratio's 99% bootstrap interval holds 1, and coverage is reported with its 99% binomial
   interval. An interval above 1 is a failure of the label "calibrated", not a pass. At pilot
-  size this is reported; it gates at the full run's R.
+  size this is reported; it gates at the full run's R. If the full run does not happen, claim 2
+  never gates and the option keeps S2's label (`experimental`).
 - **Cost.** About 15 CPU-h for the pilot. The full run and the `mtp-density-tails`
   regeneration follow `default-change-plan.md` only if the pilot does not stop.
 - **Expected outcome.** Claim 1's reading 3 probably fails for b28b848 (section 1's four fits),
@@ -415,17 +462,22 @@ docstrings, release notes, and `tests/docs_map.py` for any new module.
    studies. Revisit only after S2 and S3 show its SE ratio and coverage pass with learned
    outcome regressions and the moved studies are listed and costed.
 2. **If S1 stops part C, what happens to the default change and law H?** No library in this
-   plan is then expected to pass law H's reading 3. The choices: (a) run S3's pilot once on the
-   fixed harness with b28b848, to replace the void numbers and answer reading 5 (is the new
-   default no worse than the old one on law H), then ship b28b848 with scale-policy intervals
-   on this route labelled experimental where the fitted ratio's effective sample size is low;
-   (b) stop the default change. Recommended: (a). b28b848 fixes the matched law at 8,000, the
-   only law where a narrow interval is measured, and the decision should rest on valid law H
-   numbers, which do not exist yet. It costs about 15 CPU-h and its expected reading is stated
-   above, so it cannot fail in a way that is not already priced in.
+   plan is then expected to pass law H's reading 3. A pilot can size the full run and can stop
+   it; it cannot answer a gated reading. The choices:
+   (a) two steps. First run S3's pilot on the fixed harness (H1 to H5, replicates 50 to 99,
+   about 15 CPU-h) to replace the void numbers, re-read whether the readings see the defect,
+   and size the full run. Then put an explicit waiver card to Eric: ship b28b848 with reading 3
+   (and 4 if it fails) waived for a stated reason, still gated on readings 1, 2 and 5 at the
+   sized R; or stop the default change.
+   (b) stop the default change now, without the pilot.
+   Recommended: (a). b28b848 fixes the matched law at 8,000, the only law where a narrow
+   interval is measured, and any decision on law H should rest on valid numbers, which do not
+   exist yet. The waiver, if it comes, is Eric's and is asked separately with the pilot's
+   numbers in hand.
 3. **Do you accept the two-claim gating of S3** (the shipped curve gates the library; the
-   one-step variance gates only its own interval)? Recommended: yes. It is what keeps the
-   variance option from passing the ratio's detector.
+   one-step variance gates only its own interval, and S2's decision rule sets its label when
+   S3's full run does not happen)? Recommended: yes. It is what keeps the variance option from
+   passing the ratio's detector.
 
 ## Not in scope
 
