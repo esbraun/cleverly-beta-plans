@@ -291,3 +291,29 @@ replicates 0 to 49 at each size.
 - Per the rule ("if 1,600 is not enough, the pilot result goes to Eric"), the full run waits for
   Eric. The rule takes H1's noise as the remedy's. On this law that stand-in is H1's own
   first-order remainder, which a working remedy would not have.
+
+## Remedy pilot (rev 7, declared before any of its draws; Eric, 2026-11-29 02:30Z)
+
+Eric chose "Size from an H2/H4 pilot". The full run is sized on the remedy's own noise, not on
+H1's.
+
+- **Draws.** 50 each of H2, H4 and H5 at n = 2,000 and 8,000, phase `pilot`, replicates 0 to 49.
+  These are the frames of the H1 and H3 pilot (seeds are shared across arms). They are disjoint
+  from the full run's frames, and no full-run reading reads them. Code: cleverly-tmle
+  `claude/fix18-lawh` at `6b99917`. Its fits are those of `b87dbcd`; only the resume and the
+  reader changed. The law is frozen.
+- **Rule** (`python -m tests.studies.mtp_ratio_second_order_read remedy DIR b87dbcd 6b99917`).
+  For each pair (H2 against H3, H4 against H5), each statistic (net, curve, efficiency) and each
+  size, X's noise at R is the larger over `up` and `scale` of the 50-draw bootstrap SD of X
+  minus O. It is raised to its one-sided 80% chi-square upper bound (x 1.0995) and scaled by
+  sqrt(50 / R), and it is floored at the matched law's noise. The gaps stay the matched law's.
+  Reading 5's v and D stay H1's, from the H1 and H3 pilot. The target (0.95 per gated margin
+  reading), the ladder (400 to 1,600) and the sized readings are unchanged. If 1,600 is not
+  enough, the result goes to Eric.
+- **Reported, not used:** the pilot's X-minus-O gaps of net, curve, efficiency and var_R. No R
+  and no reading is chosen from them. They are on 50 draws and the full run's readings are not.
+  If they show H2 clearly failing, that goes to Eric before the full run, since he asked not to
+  run a long study only to see it fail. This is the one use of H2's pilot values, and it can
+  stop a run, not shape a reading.
+- **Cost.** About 11 CPU-h (H2 and H4 at about 85 s and 300 s a fit; H5 seconds), about 3 hours
+  on 4 cores.
