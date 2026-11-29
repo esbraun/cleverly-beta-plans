@@ -183,3 +183,23 @@ One dated entry per step, newest last.
   | N8 | launchers committed (a0e5c0479); S-k and S-k2 README/regenerate now name `X54-estimand-floor`, which is not yet in docs/roadmap.md (the text says registration adds it). |
   | N5, N6, N7 | left: N5 needs S-j's route at read time, N6/N7 are plan or evidence-page text. |
   - Validation: ruff clean over the tree; S-k design test, test_few_cluster_floor_design, test_study_provenance: 28 + 263 passed after one counterpart-attribute fix in the test.
+
+- 2026-11-29, registration of S-j, S-k and S-k2 (thread "Deliver X54 few-cluster parts").
+  - Reads: S-j floor 6 (lowered; fixed-bounds arm passes from 6; jackknife admissible from 10;
+    12 reds at J4/J5). S-k: 4,836 cells, 191 red, all owned, no defect suspect; arm-mean floors
+    in-sample 10 and stacked 10 (kept, no entry), fold-evaluated 8, DR-TMLE 15 (raised by the
+    `ey1` equal10_arms J10 control, positive SE-ratio upper end 1.816), in-sample LTMLE 12; six
+    transfer reds, all stacked J4/J5 below 6. S-k2 floor 9, 7 reds on unequal40 below 9.
+  - Shipped on cleverly-tmle `claude/project-thread-9wjk78`: `CLUSTER_INTERVAL_FLOORS
+    ["tmle_stacked"] = 6` with the bound class (`measured_truncation`, `STACKED_MEASURED_G_BOUNDS`,
+    soft qualifier `unmeasured_truncation`); `ARM_MEAN_INTERVAL_FLOORS` 8/15/12/9; stacked
+    jackknife an option from `STACKED_JACKKNIFE_CLUSTERS = 10`, refused below (`inference_gap`,
+    F28) after the fold refusal; the three studies registered, `X54-estimand-floor` owner,
+    evidence pages, grid rows, provenance rows, clause bindings on the committed subsets,
+    `tmle_stacked_jackknife` sweep kind; roadmap (j)/(k) delivered, remainder of (k) kept as (l).
+  - Departures from plan rev 2.6: the plan said the stacked jackknife would "mirror LTMLE"; it
+    ships as a count refusal below 10 instead, since no S-j cell measured it below 10. The S-k
+    pilot read the stacked contrast floor of 10, so `PILOT_STACKED_FLOOR = 10` pins the pilot
+    tests to the floor they ran under. The S-k and S-k2 routes take each cell's failure
+    accounting (`lost`); without it the stacked control's clauses and row disagreed.
+  - Main merged into the branch (320 commits). One cleverly-tmle PR next, admin merge on green.

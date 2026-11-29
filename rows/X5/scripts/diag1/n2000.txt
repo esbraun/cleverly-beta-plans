@@ -1,0 +1,23 @@
+S n=2000 draws=1016
+  theta11  study 1.014±0.023 sd/eff 1.005 cov 0.958 | oracle 0.999±0.022 sd/eff 1.007 cov 0.958 | glm 1.002±0.022 sd/eff 1.006 cov 0.959 | flex 1.013±0.023 sd/eff 1.009 cov 0.958 | glm_flex 1.000±0.022 sd/eff 1.009 cov 0.961
+  theta10  study 0.987±0.023 sd/eff 0.967 cov 0.938 | oracle 0.925±0.022 sd/eff 1.029 cov 0.912 | glm 0.933±0.022 sd/eff 1.028 cov 0.917 | flex 0.985±0.023 sd/eff 0.970 cov 0.936 | glm_flex 0.931±0.022 sd/eff 1.032 cov 0.918
+  theta00  study 1.050±0.027 sd/eff 0.966 cov 0.959 | oracle 1.034±0.026 sd/eff 0.973 cov 0.956 | glm 1.038±0.026 sd/eff 0.971 cov 0.952 | flex 1.052±0.027 sd/eff 0.965 cov 0.960 | glm_flex 1.040±0.026 sd/eff 0.969 cov 0.956
+  ide      study 0.982±0.024 sd/eff 0.992 cov 0.942 | oracle 0.931±0.022 sd/eff 1.041 cov 0.915 | glm 0.938±0.022 sd/eff 1.039 cov 0.922 | flex 0.981±0.024 sd/eff 0.992 cov 0.940 | glm_flex 0.938±0.023 sd/eff 1.040 cov 0.921
+  iie      study 0.965±0.023 sd/eff 0.957 cov 0.939 | oracle 0.892±0.022 sd/eff 1.049 cov 0.899 | glm 0.901±0.022 sd/eff 1.046 cov 0.902 | flex 0.962±0.023 sd/eff 0.963 cov 0.936 | glm_flex 0.900±0.022 sd/eff 1.051 cov 0.904
+  ite      study 1.013±0.025 sd/eff 1.005 cov 0.955 | oracle 0.997±0.024 sd/eff 1.010 cov 0.949 | glm 1.000±0.025 sd/eff 1.008 cov 0.950 | flex 1.014±0.026 sd/eff 1.005 cov 0.954 | glm_flex 1.001±0.025 sd/eff 1.008 cov 0.952
+S0 n=2000 draws=1016
+  theta11  study 0.995±0.023 sd/eff 1.012 cov 0.949 | oracle 0.995±0.023 sd/eff 1.011 cov 0.948 | glm 0.995±0.023 sd/eff 1.012 cov 0.949 | flex 0.994±0.023 sd/eff 1.014 cov 0.943 | glm_flex 0.994±0.023 sd/eff 1.014 cov 0.943
+  theta10  study 1.020±0.025 sd/eff 1.008 cov 0.952 | oracle 0.990±0.024 sd/eff 1.013 cov 0.942 | glm 0.993±0.023 sd/eff 1.016 cov 0.945 | flex 1.024±0.024 sd/eff 1.006 cov 0.951 | glm_flex 0.997±0.023 sd/eff 1.015 cov 0.945
+  theta00  study 1.006±0.023 sd/eff 1.000 cov 0.944 | oracle 1.006±0.023 sd/eff 1.000 cov 0.944 | glm 1.006±0.023 sd/eff 1.000 cov 0.944 | flex 1.005±0.023 sd/eff 1.002 cov 0.945 | glm_flex 1.005±0.023 sd/eff 1.002 cov 0.945
+  nde      study 1.051±0.025 sd/eff 0.971 cov 0.959 | oracle 1.030±0.024 sd/eff 0.976 cov 0.947 | glm 1.032±0.024 sd/eff 0.977 cov 0.954 | flex 1.053±0.025 sd/eff 0.970 cov 0.959 | glm_flex 1.033±0.024 sd/eff 0.976 cov 0.954
+  nie      study 1.053±0.021 sd/eff 0.987 cov 0.966 | oracle 1.024±0.021 sd/eff 0.991 cov 0.961 | glm 1.028±0.021 sd/eff 0.993 cov 0.960 | flex 1.059±0.021 sd/eff 0.987 cov 0.963 | glm_flex 1.035±0.021 sd/eff 0.993 cov 0.957
+  nte      study 1.043±0.022 sd/eff 0.965 cov 0.963 | oracle 1.043±0.022 sd/eff 0.965 cov 0.963 | glm 1.043±0.022 sd/eff 0.965 cov 0.963 | flex 1.042±0.022 sd/eff 0.967 cov 0.963 | glm_flex 1.043±0.022 sd/eff 0.967 cov 0.963
+Sv n=2000 draws=1016
+  theta11  study 1.028±0.022 sd/eff 0.997 cov 0.956 | oracle 1.017±0.022 sd/eff 0.993 cov 0.954 | glm 1.018±0.022 sd/eff 0.992 cov 0.956 | flex 1.024±0.023 sd/eff 1.003 cov 0.953 | glm_flex 1.013±0.022 sd/eff 0.998 cov 0.954
+  theta10  study 1.059±0.023 sd/eff 0.991 cov 0.962 | oracle 1.009±0.023 sd/eff 0.997 cov 0.953 | glm 1.014±0.023 sd/eff 0.997 cov 0.947 | flex 1.057±0.023 sd/eff 0.994 cov 0.962 | glm_flex 1.012±0.023 sd/eff 1.000 cov 0.945
+  theta00  study 1.013±0.020 sd/eff 1.010 cov 0.958 | oracle 1.009±0.020 sd/eff 1.000 cov 0.954 | glm 1.009±0.020 sd/eff 0.999 cov 0.955 | flex 1.011±0.020 sd/eff 1.012 cov 0.957 | glm_flex 1.008±0.020 sd/eff 1.001 cov 0.959
+  ide      study 1.032±0.021 sd/eff 1.009 cov 0.955 | oracle 1.000±0.020 sd/eff 1.008 cov 0.947 | glm 1.005±0.020 sd/eff 1.006 cov 0.947 | flex 1.032±0.021 sd/eff 1.010 cov 0.954 | glm_flex 1.004±0.020 sd/eff 1.007 cov 0.949
+  iie      study 1.104±0.026 sd/eff 0.957 cov 0.968 | oracle 1.039±0.023 sd/eff 0.976 cov 0.958 | glm 1.047±0.023 sd/eff 0.974 cov 0.960 | flex 1.102±0.026 sd/eff 0.963 cov 0.970 | glm_flex 1.047±0.023 sd/eff 0.979 cov 0.957
+  ite      study 1.000±0.020 sd/eff 1.025 cov 0.954 | oracle 0.994±0.019 sd/eff 1.015 cov 0.959 | glm 0.996±0.019 sd/eff 1.014 cov 0.958 | flex 0.997±0.020 sd/eff 1.029 cov 0.954 | glm_flex 0.993±0.019 sd/eff 1.018 cov 0.958
+
+[exited with code 0]

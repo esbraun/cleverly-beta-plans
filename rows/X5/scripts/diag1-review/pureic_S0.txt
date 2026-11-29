@@ -1,0 +1,16 @@
+S0 km=40 g: weight with some arm below BOUND 0.00e+00; min 1.70e-01
+S0 km=40 h: weight with some arm below BOUND 3.73e-08; min 4.05e-04
+S0 km=40 r: weight with some arm below BOUND 0.00e+00; min 1.00e+00
+S0 km=40 rows=163840
+  theta11  psi-truth -1.8e-15 E[D] -2.8e-17 sd 0.717509 (declared 0.717509) K       3.8 top-1/n share 0.008 / 0.002 / 0.001 / 0.000
+  theta10  psi-truth +2.8e-15 E[D] +2.8e-17 sd 0.877320 (declared 0.877320) K      19.0 top-1/n share 0.061 / 0.026 / 0.010 / 0.004
+    pure-IC n=2000 R=20000: SD/eff 1.001 meanSE/eff 0.999 rmsSE/eff 1.000 SEratio 0.998 cov 0.9502
+    pure-IC n=8000 R=8000: SD/eff 0.998 meanSE/eff 1.000 rmsSE/eff 1.000 SEratio 1.002 cov 0.9475
+    pure-IC n=32000 R=3000: SD/eff 1.005 meanSE/eff 1.000 rmsSE/eff 1.000 SEratio 0.995 cov 0.9497
+  theta00  psi-truth +0.0e+00 E[D] +2.8e-17 sd 0.728603 (declared 0.728603) K       3.4 top-1/n share 0.009 / 0.002 / 0.001 / 0.000
+  nde      psi-truth +2.8e-15 E[D] +0.0e+00 sd 1.095441 (declared 1.095441) K       8.9 top-1/n share 0.040 / 0.017 / 0.007 / 0.003
+  nie      psi-truth -4.6e-15 E[D] -3.5e-17 sd 0.578885 (declared 0.578885) K      48.8 top-1/n share 0.107 / 0.047 / 0.020 / 0.008
+    pure-IC n=2000 R=20000: SD/eff 1.005 meanSE/eff 0.997 rmsSE/eff 1.000 SEratio 0.993 cov 0.9471
+    pure-IC n=8000 R=8000: SD/eff 1.011 meanSE/eff 1.000 rmsSE/eff 1.001 SEratio 0.989 cov 0.9503
+    pure-IC n=32000 R=3000: SD/eff 1.030 meanSE/eff 1.000 rmsSE/eff 1.000 SEratio 0.971 cov 0.9397
+  nte      psi-truth -1.8e-15 E[D] -5.6e-17 sd 1.015419 (declared 1.015419) K       1.9 top-1/n share 0.005 / 0.001 / 0.000 / 0.000
