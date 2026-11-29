@@ -7,7 +7,7 @@ blip at node $t$ as a projection on declared history features. This file holds w
 thread read first-hand in the cloud on 2026-11-29, the route those readings point to, and what is
 still unread. From the cloud, bepress (`biostats.bepress.com` PDFs), PMC, Europe PMC, core.ac.uk
 search and De Gruyter return 403 or a challenge page. The six readings that decide the route went
-to the local research thread (request `/mnt/project-files/x99/source-request.md`). They land as
+to the local research thread (request `rows/X99/source-request.md`, copied to `/mnt/project-files/x99/`). They land as
 `rows/X99/sources-local.md`. Until then the route below is not sourced and the plan does not
 treat it as sourced.
 
