@@ -7,4 +7,7 @@
 - Branches: plans `claude/project-thread-uaoq5d`; cleverly-tmle `claude/project-thread-uaoq5d`
   (PR A work in progress: torch core, MLP learners, CI job).
 - Open runs: none.
-- Next step: PR A implementation review (Opus medium), then the S-a declaration and its design review.
+- PR A: implementation reviews 1 to 3 in `impl-review-a.md`, clean after the third.
+- S-a declared at cleverly-tmle 70c035f93; design review 1 (`design-review-sa.md`): queue after fixes (oracle gating, primary red reading, MLP pilot). Fixes and pilot in progress.
+- PR B (`HazardNetwork`) implementation in progress on a local branch from PR A's head.
+- Next step: S-a design fixes, repeat design review, runner brief.
