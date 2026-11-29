@@ -2,7 +2,7 @@
 that keeps g inside the truncation bound 5/(sqrt(n) log n) at n = 500 (the ladder's widest g).
 Predicted largest |bias| in efficient-SD units at n, both rates, n = 500 * 4^k up to 2,048,000,
 and the first n at which r = 1/5 reaches 0.43 (and 0.38) while r = 1/3 stays at or below 0.10."""
-import numpy as np, pop
+import os, numpy as np, pop
 from pop import ex, lg
 from lawS import ipsi_sd
 deltas = [0.5, 2.0]
@@ -20,7 +20,8 @@ def tbound(n):
     return tm
 for n in (500, 2000, 8000, 32000):
     print(f"largest t inside the bound {bnd(n):.4f} at n={n}: {tbound(n):.2f}")
-tmax = tbound(500)
+import os
+tmax = float(os.environ.get("GS_T0", tbound(500)))  # rev 4: 0.84, the limit on the continuous W support (r3_g1range.py)
 G = ex(lg(nu0["G"]) + tmax * phi)
 print(f"largest t0 inside the bound at n=500 ({bnd(500):.4f}): {tmax:.2f}, g in [{G.min():.4f}, {G.max():.4f}]")
 for r in (1 / 5, 1 / 3):

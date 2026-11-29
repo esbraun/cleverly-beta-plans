@@ -17,6 +17,34 @@ import os
 NOGTILT = os.environ.get("OWN_NOGTILT") == "1"  # M12 arm: skip the IPSI g tilt
 BOUND = 5 / (np.sqrt(N) * np.log(N))
 GK = float(os.environ.get("OWN_GK", "1.0"))  # g1 = logit g - GK * 2 W1 W2
+PSEUDO = os.environ.get("OWN_PSEUDO", "fit")  # "oracle": IPSI pseudo-regressions at their true values
+GH_X, GH_W = np.polynomial.hermite_e.hermegauss(20); GH_W = GH_W / GH_W.sum()
+
+
+def oracle_pseudo(F, d):
+    """True u-bar(a, W), Delta-v(a, W), Delta-s(a, W) and q2(W) under the closed-form law, for the
+    correct b and q: sums over Z and M1, 20-node Gauss-Hermite over M2."""
+    W1, W2, W3 = d["W1"], d["W2"], d["W3"]; n = len(W1)
+    zs = (0, 1) if F.hasZ else (0,)
+    qz = lambda z, a: (F.q(a, W1, W2, W3) if z else 1 - F.q(a, W1, W2, W3)) if F.hasZ else np.ones(n)
+    def given_a(a_m, f):  # E[f(M) | A = a_m, W]
+        tot = np.zeros(n)
+        for z in zs:
+            for m1 in (0, 1):
+                pm = F.pm1(a_m, z, W2); pm = pm if m1 else 1 - pm
+                mu = F.mu2(a_m, z, m1, W1)
+                for x, wt in zip(GH_X, GH_W):
+                    tot += qz(z, a_m) * pm * wt * f(m1, mu + x)
+        return tot
+    u = lambda a: (lambda m1, m2: sum(F.b(a, z, m1, m2, W1, W2, W3) * qz(z, a) for z in zs))
+    db = lambda a: (lambda m1, m2: F.b(a, 1, m1, m2, W1, W2, W3) - F.b(a, 0, m1, m2, W1, W2, W3))
+    G = F.g(W1, W2, W3)
+    UB = np.stack([given_a(a, u(a)) for a in (0, 1)], 1)
+    DV = np.stack([given_a(a, db(a)) for a in (0, 1)], 1)
+    DS = np.stack([G * given_a(1, db(a)) + (1 - G) * given_a(0, db(a)) for a in (0, 1)], 1)
+    du = lambda m1, m2: u(1)(m1, m2) - u(0)(m1, m2)
+    Q2 = G * given_a(1, du) + (1 - G) * given_a(0, du)
+    return UB, DV, DS, Q2
 
 
 class LawF:
@@ -197,7 +225,7 @@ def static_est(d, nu, pk, ustyle, hasZ):
     return np.array(th)
 
 
-def ipsi_est(d, nu, pk, hasZ, max_pass=500):
+def ipsi_est(d, nu, pk, hasZ, max_pass=int(os.environ.get("OWN_MAXPASS", "500"))):
     G, Q, B, H, R = (nu[k].copy() for k in "GQBHR")
     A, Z, Y = d["A"], d["Z"], d["Y"]; n = len(A); ii = np.arange(n); w = np.ones(n) / n
     Ai, Zi = A.astype(int), Z.astype(int)
@@ -209,6 +237,8 @@ def ipsi_est(d, nu, pk, hasZ, max_pass=500):
     DS = np.stack([XW @ ls(XW, B[:, a, 1] - B[:, a, 0]) for a in (0, 1)], 1)
     Q2 = XW @ ls(XW, U0[:, 1] - U0[:, 0])
     bt = wlogit(XA, U0[ii, Ai], w); UB = np.stack([ex(XAa(a) @ bt) for a in (0, 1)], 1)
+    if PSEUDO == "oracle":
+        UB, DV, DS, Q2 = oracle_pseudo(LawF("S" if hasZ else "S0"), d)
     if not hasZ:
         DV[:] = 0; DS[:] = 0
     gd = lambda GG, dl: dl * GG / (dl * GG + 1 - GG)
@@ -300,6 +330,11 @@ if __name__ == "__main__":
             x = np.array(errs[k]); sd = x.std(ddof=1)
             out += f" | {k}: mean/ownSD {x.mean()/sd:+.3f} ownSD/effSD {sd/effsd[k]:.3f}"
         if its:
-            out += f" | max passes {max(its)} | unconverged {sum(i >= 499 for i in its)}"
+            ia = np.array(its)
+            out += (f" | max passes {max(its)} | unconverged {sum(i >= 499 for i in its)}"
+                    f" | passes p50 {np.median(ia):.0f} p90 {np.quantile(ia, .9):.0f} p99 {np.quantile(ia, .99):.0f}"
+                    f" share>=20 {np.mean(ia >= 20):.3f} >=100 {np.mean(ia >= 100):.3f}")
+        out += f" | max Newton steps per tilt {max(pop.TILT_NEWTON) if pop.TILT_NEWTON else 0}"
+        pop.TILT_NEWTON.clear(); pop.TILT_SCORES.clear()
         out += f" | failed fits {nfail}"
         print(out, flush=True)
