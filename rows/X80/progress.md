@@ -100,3 +100,40 @@ One dated entry per step, newest last.
     `nox -s docs`.
   - Open for stage C: `docs/technical-reference/longitudinal-tmle.md:1678` (H17 row) does not yet
     name the trimmed term; the docs of plan section 7 also state the per-regimen walks.
+- 2026-11-29: impl review 2 remediated (table appended to `impl-review-2.md`) and stage B declared
+  on cleverly-tmle `claude/project-thread-0era73`, pushed, head c50e270: bbb4ed2 (one-step declared
+  limits at 2e-7, `DECLARED_TOLERANCE`; joint always + policy with the policy's threshold `inf`
+  equals each alone, and fails under `any` to `all` at `estimator.py:4184`, on disk, restored and
+  sha256-verified; never-treat with `inf` would not have pinned it, the two share no arm),
+  4fb6b21 (law LH: the 16 study settings, per-node trimmed shares, 0.99 W-blind limits,
+  `influence_sd`), c50e270 (record, properties, pilot script, `regenerate.py` with D1 to D3,
+  README, descriptions, design test). Plan rev 5 section 5 reworded in place (step size as the
+  cause; D1 at 2e-7 in one step), not committed.
+  - Declaration decisions: families renamed `hazard_trim_point`, `hazard_trim_necessity`,
+    `hazard_trim_reported`, because `descriptions.PROPERTIES` and `CELLS` are keyed by family
+    across studies and the sibling's texts name outcome regressions. Reported: never-treat
+    everywhere, the policy's W-blind trimmed fits, 0.99 and untrimmed-correct fits in sample, and
+    per-node shares of each regimen in the per-horizon correct fits at 0.95 (in sample and
+    cross-fitted) and 0.99 (75 cells in all). Not in `registered()`, not in
+    `UNCOMMITTED_MODULES` (verdicts written through the shared `reported_verdicts`, so the
+    verdict-writer check needs no listing).
+  - Pilot raised from the plan's 200 to 1,000 draws: with the cautious correlation one between
+    a family's cells, `property_bias_replicates` at 200 pilot draws gives 2,200 even at zero bias
+    and 4,600 at 0.05 SD; at 1,000 draws it keeps R = 1,000 at 0.05 SD. Design review to confirm.
+  - Design numbers: always-treat W-blind control at 0.95 is 5.55 SD of its trimmed curve and 1.80
+    SD of the untrimmed efficient curve (both above 1.5); at 0.99, 0.96 SD. Family of 12 at
+    R = 1,000: 0.9989 at 0.05 SD, 0.970 at 0.08 SD. D2: smallest red 0.1685, power 0.94 at 2,400
+    draws, false reading 1.2e-27 at that value (plan's 5.5e-28 was at 0.17).
+  - Smoke (2 replicates, 4-vCPU cloud, threads 1): primary phase through `regenerate.py
+    --replicates 2` 4.6 s wall; property fits 6.78 CPU-s per replicate for the 16 fits
+    (per horizon 0.11 to 0.14 s, one step 0.53 to 0.92 s; cross-fitting adds little with the
+    Newton logistic learners).
+  - Budget: property phase 1.9 CPU-h at R = 1,000, primary under 0.1, about 2 CPU-h (under 1 h
+    on 4 cores with the harness), below the plan's 5 to 12. Pilot (1,000 draws of 16 fits)
+    about 1.9 CPU-h. D2 for one red cell, from n = 2,000 timings scaled by 4: about 0.3 CPU-h per
+    horizon, about 2 CPU-h one step.
+  - Validation: ruff format and check over the tree clean; mypy clean (283 files); design,
+    witness, trim-hazard, study provenance, seed roots, sibling design, docs map: 472 passed,
+    19 skipped (the pilot readings); method evidence `-k "DeclaredRules or PropertyDifferential"`
+    10 passed; evidence property helpers, both limit-coverage registries, runner parity: 423
+    passed. Not run: full or fast suite, `nox -s docs`.
