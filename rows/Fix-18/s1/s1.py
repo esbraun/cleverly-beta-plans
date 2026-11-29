@@ -9,8 +9,10 @@ of the shipped inner cross-validated predictions that hold its members, so each 
 Super Learner fitted with that library on the same inner folds and seeds.
 
 Synthetic residual variance: S(a, h) = 0.1 + 0.15 expit(a - 3 + w), w the first history
-column, T = S chi^2_1 per row; S-hat is a depth-5 boosted regression of T on (A, H) per outer
-fold, predicted at the observed and the policy dose (floored at 0).
+column, T = S chi^2_1 per row; S-hat is the shipped policy-weighted recursion's variance
+regression (``_fit_variance_regression``, Poisson loss) of T on (A, H) per outer fold, predicted at
+the observed and the policy dose (floored at 0).  A fold where any member of an arm failed is
+refused, so an arm never silently drops its sieve.
 
 Readings per arm (relative to the sample truth E_n[r^2 S]):
   rel_mse      E_n[(r-hat - r)^2 S] / E_n[r^2 S]
@@ -36,7 +38,6 @@ import numpy as np
 from scipy.special import expit
 from scipy.stats import norm, truncnorm
 from sklearn.base import clone
-from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.model_selection import KFold
 
 HERE = Path(__file__).resolve().parent
@@ -47,7 +48,9 @@ from dens import DensitySieve  # noqa: E402
 
 from cleverly.learners._fitting import predict_mean  # noqa: E402
 from cleverly.learners.library import ratio_library  # noqa: E402
+from cleverly.exceptions import DataError  # noqa: E402
 from cleverly.learners.super_learner import resolve_learner  # noqa: E402
+from cleverly.longitudinal.policy_variance import _fit_variance_regression  # noqa: E402
 
 CAP, FACTOR = probe.CAP, probe.FACTOR
 ODDS_GUARD = 1.0 - 1e-12
@@ -155,22 +158,26 @@ def main():
             model.fit(xs, ys, np.ones(ys.size), groups=units)
         fit_secs.append(time.process_time() - f0)
         assert model.grouped_
+        failed = set(model.diagnostics_.failed)
+        if failed & {m for members in arms.values() for m in members}:
+            raise DataError(f"members failed in this fold: {sorted(failed)}")
         names = list(model.learner_names_)
         cols_obs = np.column_stack([model._clip(predict_mean(m, x[test], "classification"))
                                     for m in model.fitted_learners_])
         cols_pol = np.column_stack([model._clip(predict_mean(m, px[test], "classification"))
                                     for m in model.fitted_learners_])
         for arm, members in arms.items():
-            idx = [names.index(m) for m in members if m in names]
+            idx = [names.index(m) for m in members]
             w = model._combine(model.cv_predictions_[:, idx], ys, np.ones(ys.size),
                                model.cv_risk_[idx], "classification")
             weights[arm].append(dict(zip([names[i] for i in idx], np.round(w, 4).tolist())))
             r_obs[arm][test] = odds(model._clip(cols_obs[:, idx] @ w))
             r_pol[arm][test] = odds(model._clip(cols_pol[:, idx] @ w))
-        reg = HistGradientBoostingRegressor(max_depth=5, random_state=0)
-        reg.fit(np.column_stack([a[train], h[train]]), t[train])
-        s_obs[test] = np.maximum(reg.predict(np.column_stack([a[test], h[test]])), 0.0)
-        s_pol[test] = np.maximum(reg.predict(np.column_stack([pa[test], h[test]])), 0.0)
+        fitted_obs, fitted_pol = _fit_variance_regression(
+            np.column_stack([a[train], h[train]]), t[train],
+            [np.column_stack([a[test], h[test]]), np.column_stack([pa[test], h[test]])],
+            "poisson", seed=rep)
+        s_obs[test], s_pol[test] = np.maximum(fitted_obs, 0.0), np.maximum(fitted_pol, 0.0)
     c08, c12 = np.mean(truth**0.8), np.mean(truth**1.2)
     controls = {
         "oracle": (truth, truth_pol),
