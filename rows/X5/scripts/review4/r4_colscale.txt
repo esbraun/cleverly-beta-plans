@@ -1,0 +1,11 @@
+S g: q1              mean|h| 0.2654  -> relative/absolute factor 3.8
+S g: d q1/D2 [0.5]   mean|h| 0.2373  -> relative/absolute factor 4.2
+S g: d q2/D2 [0.5]   mean|h| 0.1462  -> relative/absolute factor 6.8
+S g: d q1/D2 [2.0]   mean|h| 0.2476  -> relative/absolute factor 4.0
+S g: d q2/D2 [2.0]   mean|h| 0.1505  -> relative/absolute factor 6.6
+S q: dv              mean|h| 0.1128  -> relative/absolute factor 8.9
+S0 g: q1              mean|h| 0.2300  -> relative/absolute factor 4.3
+S0 g: d q1/D2 [0.5]   mean|h| 0.2095  -> relative/absolute factor 4.8
+S0 g: d q2/D2 [0.5]   mean|h| 0.1249  -> relative/absolute factor 8.0
+S0 g: d q1/D2 [2.0]   mean|h| 0.2107  -> relative/absolute factor 4.7
+S0 g: d q2/D2 [2.0]   mean|h| 0.1235  -> relative/absolute factor 8.1

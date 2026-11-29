@@ -1,5 +1,0 @@
-[mem] fit_regimens_msm: before 658 peak 1726 after 1505 MiB
-/home/user/cleverly-tmle/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: start4 at t=6: 5.1%; start5 at t=6: 9.9%; start6 at t=6: 7.4%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
-  result = func(*args, **kwargs)
-elapsed 26.51342205800006
-maxrss MiB 2016.47265625 before 373.66015625

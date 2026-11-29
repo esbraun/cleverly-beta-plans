@@ -460,6 +460,92 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X75 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 102 | X75 Data-tuned policies beyond the shipped tuned caps | plan rev 5, plan review done (`rows/X75/plan.md`): parts (a) to (f) and (g), `repeats` on the longitudinal population target; studies S1 `mtp-tuning-extensions` and S2 `point-mtp-tuning`; reviews `plan-review.md` (1 blocker, 6 major) `plan-review-2.md` (1 blocker, 3 major) `plan-review-3.md` (2 major) and `plan-review-4.md` (minors only), adopted | cloud thread "Plan X75 data-tuned policy extensions" | implementation on cleverly-tmle `claude/project-thread-8g37jr`, then implementation review |
+
+- 2026-11-29 00:5x: X75 own thread takes row 102; source audit done (Hjort and Pollard arXiv:1107.3806 read first-hand, Hubbard et al. 2016 Section 2 re-read); plan rev 1 written, plan review next.
+- 2026-11-29 01:1x: X75 plan review 1: amend then implement (1 blocker, 6 major, 10 minor); plan rev 2 adopts them; repeat review next.
+- 2026-11-29 01:xx: X75 repeat review of rev 2: amend then implement (1 blocker, 3 major); plan rev 3 adopts them; repeat review of rev 3 next. Row 102's next step, which the X80 rev 4 merge (9d57ce77) set to X80's branch, is restored.
+- 2026-11-29 02:xx: X75 repeat review of rev 3: amend then implement (0 blocker, 2 major); plan rev 4 adopts them; repeat review of rev 4 next.
+- 2026-11-29 02:xx: X75 repeat review of rev 4: implement (minors only); plan rev 5 folds them in; plan review done, implementation next.
+- 2026-11-29 18:1x: X75 merged as cleverly-tmle #901: parts (a) to (g), FittedPolicy, studies `point-mtp-tuning` (42/42) and `mtp-tuning-extensions` (27/27) registered, no red cells; row 102 closed.
+
+### Fix-7 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 51 | Fix-7 study-design faults | claimed 2026-11-29. No open row regenerates any of the five owners' studies, so waiting would leave them red indefinitely; the thread plans standalone re-declarations and regenerations: `stochastic-categorical-ltmle` power cell (`F1-power-design`), `weighted-ltmle` control law (`RM18-ordinary-weighted`), the `weighted-ltmle-crossfit` `lmtp` SE convention (`RM18-boundary`), the four refuter studies' sanity phases (`X82-short-study-sanity`), `adaptive-iptw` (`adaptive-iptw-composite-l3`). Plan rev 6 `rows/Fix-7/plan.md`: five parts A to E, one cleverly-tmle PR each, complete reruns (A, B, D, E cloud; C local, R). Plan reviews 1 to 4 adopted, review 5 clean (`plan-review-5.md`). Design reviews: B and C (`design-review-bc.md`) and A and D (`design-review-ad.md`), should-fix items applied. Code on cleverly-tmle `claude/fix7-a` @ d54dd2e, `claude/fix7-b` @ 65f5cf4, `claude/fix7-c` @ ae1c857, `claude/fix7-d` @ 8090f1b; `claude/fix7-e` @ e4138ae (design reviews `design-review-e.md`, `-e-2.md`: queue). A ran green (218292b), B ran as declared (6e83e77) | cloud thread "Fix Fix-7 study-design faults" | registration PRs cleverly-tmle #895 (A), #890 (B), #896 (C) reviewed (`pr-review-a.md`, `-b.md`, `-c.md`), fixes pushed, merge on green CI; D and E running in the cloud |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 67 | Fix-7 part C / `weighted-ltmle-crossfit` (complete run with R; run ahead of 64 to 66) | `claude/fix7-c` @ ae1c857 | `rows/Fix-7/runner-brief-c.md` | under 2 h on the laptop (R part well under 1 h) | `rows/Fix-7/plan.md` section 5 | run complete 2026-11-29 06:35Z (618 s wall, 16 jobs, no restarts), driver exit 0; results 82c341cdf pushed to `claude/fix7-c`. The Fix-7 thread reads and registers |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| 7 | Fix-7 study-design faults | `F1-power-design` (power cell declared at n = 4,000; exact power 0.80 needs 7,460), the `RM18-ordinary-weighted` control law, the `RM18-boundary` `lmtp` SE convention, `X82-short-study-sanity` (200-replication sanity phases), `adaptive-iptw-composite-l3` | each is re-declared in the study's next regeneration. No standalone run | the next regeneration of each study |
+
+- 2026-11-29 04:1x: Fix-7 claimed by a cloud thread; standalone re-declarations planned instead of waiting for regenerations no row schedules.
+- 2026-11-29 04:4x: Fix-7 plan rev 1 (five parts, standalone re-declarations); plan review next.
+- 2026-11-29 05:1x: Fix-7 plan review 1 (1 blocker, 8 major) all adopted as plan rev 2; repeat review next.
+- 2026-11-29 05:4x: Fix-7 plan review 2 (3 major) adopted as plan rev 3; repeat review next. Parts A to D declarations started on their branches.
+- 2026-11-29 06:0x: Fix-7 plan review 3 (2 major) adopted as plan rev 4 (`R_CAL` = 4,400; SE-ratio readings that can fail); repeat review next.
+- 2026-11-29 06:2x: Fix-7 plan review 4 (1 major: owner-close condition) adopted as plan rev 5; narrow repeat review next.
+
+### X80 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 101 | X80 Ratio trimming on the hazard path | claimed 2026-11-29; roadmap X80, refusal R-d1. Plan rev 6 `rows/X80/plan.md` (each regimen its own walk under a trim; study R = 1,200) (lmtp per-node trim carried to the hazard clever covariate; study `option-ratio-trim-hazard`); reviews `plan-review.md` (1 blocker, 3 majors), `plan-review-2.md` (2 majors) and `plan-review-3.md` (minors only), resolved; sources `rows/X80/sources.md` (plans #932: no source trims hazard weights) | cloud thread "Plan X80 ratio trimming on hazard path" | cleverly-tmle PR #892 in CI, merges on green (study `option-ratio-trim-hazard` registered: 57/57 cells pass, support rows `G65`; implementation reviews 1 to 4 and design reviews 1 to 4 done) |
+
+### X116 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 86 | X116 Technical reference: method pages | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); plan `rows/X116/plan.md` | none | W1 delivered in cleverly-tmle #891 (X6 bootstrap registration); close-row X116 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D11 | X116 Technical reference: method pages | docs | all five PRs merged; W1 delivered in #891; close-row next |
+
+### X128 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 107 | X128 Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | claimed 2026-11-29. Plan rev 4 `rows/X128/plan.md` (reviews `plan-review.md` 4 majors, `plan-review-2.md` 1 major, `plan-review-3.md` minors only; all adopted). Implementation on cleverly-tmle `claude/project-thread-4ap9ln` @ 827dc80: function, plan, result classes, module and assessment family renamed, no deprecated alias; the study `variable-importance` keeps its slug and artifacts; notebook re-executed. Reviews `impl-review.md` (2 majors) and `docs-review.md` (3 majors) remediated; `impl-review-2.md` verdict merge | cloud thread "Rename variable importance to rank_exposures" | cleverly-tmle PR #889 open: admin-merge on green CI; then close-row |
+
+- 2026-11-29 06:0x: X128 opened by the coordinator from Eric's request (rename `variable_importance` to `rank_exposures`, with a docs review); plan rev 1.
+- 2026-11-29 06:2x: X128 plan review 1 (amend then implement: 4 majors) adopted as plan rev 2; implementation started.
+- 2026-11-29 07:0x: X128 plan rev 4 (review 3 minors only); implementation, docs and repeat reviews done (verdict merge); cleverly-tmle PR next.
+
+### X125 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 95 | X125 Registered study of variable importance | sources read (plans #862); design rev 2 (`rows/X125/design.md`): step-down max-T default, Benjamini-Hochberg experimental, n = 4,000, R = 3,200; code and declaration in draft cleverly-tmle #875 (`claude/x125-max-t`). The pilot (69e2ad30, 2026-11-27) found no R up to 4,800 that sizes the family (pass probability 0.834) | cloud thread for the design review | design review of the pilot result (Opus), redeclare, declared run, register, then X114 (a) reads the label |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D19 | X125 Registered study of variable importance | study | code and declaration in draft cleverly-tmle #875; the pilot found no R up to 4,800 that sizes the family, so the design goes back to review |
+
+- 2026-11-25 06:1x: docs review (thread "Audit docs and add priority roadmap rows", Eric 05:36Z): 35 review threads, 579 findings; rows X107 to X125 opened at the top of the priority order; Eric chose to keep the notebook word limit (`guide/decisions.md`).
+- 2026-11-26 19:0x: X125 claimed by cloud thread "Deliver next docs review rows"; reading brief sent to the local research thread.
+
+### X106 (closed 2026-11-28)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 73 | X106 Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | every part done (A, B, C1, C2, D #794, #801 and #823, E, F, G (G2 #740, G3 #741, G5 #742), H #743, I, J1 to J3, K1 to K8, L); acceptance files under `rows/X106/<part>/`. Open: the part D follow-up, a learner memory allowance for the default library only, on cleverly-tmle `claude/x106-part-d` (559826fb, review REVISE answered) with held-out and resident-memory results on plans branch `claude/project-thread-o48jot` (3fd343f2, 2026-11-27) | cloud thread for the part D follow-up (two runner threads) | the D follow-up is in recalibration with two runner threads in flight; then review, its PR and merge on green; then close-row |
+
+- 2026-11-14 19:1x: X106 opened and claimed by cloud thread "Implement plans PR 646 next" (s366xu): Eric 18:58Z made the plans #646 scaling work the top priority after the 0.2.6 release, ahead of every row not already in flight.
+- 2026-11-14 20:xx: X106 plan rev 3 final after two Opus medium reviews (all findings adopted); 12 parts in three waves; roadmap item (scale tier) committed on cleverly-tmle branch, PR after the 0.2.6 release.
+- 2026-11-14 21:47Z: X106 part A merged (cleverly-tmle #684, #685, by Eric ahead of CI to free runners); post-merge timing check on main passed, bitwise.
+- 2026-11-14 21:xx: X106 part A accepted under the review procedure (two design reviews, implementation review, acceptance review): A1, A2, A3a in one PR; A4 re-measured on its declared cell and split to its own PR. Plan 2.1 adds one shared facade-level memory override after the guards exist (C1 design review).
+- 2026-11-20 03:1x: X104 claimed by cloud thread "Deliver roadmap row X104" (X101 closed, plans #736); planning. X106 part G waits on it.
+- 2026-11-28 02:4x: local queue checked on the machine (read only): only item 62 runs (2,736 of 3,200, done about 11-28 evening UTC); items 63 to 66 not started; no finished local run is missing from GitHub. X106 is not ready for close-row: the D follow-up is in recalibration.
+
 ### X122 (closed 2026-11-28)
 
 | order | row | status | owner | next step |

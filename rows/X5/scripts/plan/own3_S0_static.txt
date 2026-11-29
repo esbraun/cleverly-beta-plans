@@ -1,0 +1,7 @@
+S0 static truth      R=400 | ide: mean/ownSD +0.060 ownSD/effSD 1.022 | iie: mean/ownSD -0.080 ownSD/effSD 1.025 | ite: mean/ownSD +0.019 ownSD/effSD 0.994 | failed fits 0
+S0 static g1+b4      R=400 | ide: mean/ownSD +0.007 ownSD/effSD 1.053 | iie: mean/ownSD -0.770 ownSD/effSD 0.978 | ite: mean/ownSD -0.428 ownSD/effSD 0.985 | failed fits 0
+S0 static g2+b3      R=400 | ide: mean/ownSD +0.497 ownSD/effSD 1.021 | iie: mean/ownSD -1.795 ownSD/effSD 0.941 | ite: mean/ownSD -0.427 ownSD/effSD 0.973 | failed fits 0
+S0 static g1+p1      R=400 | ide: mean/ownSD +0.227 ownSD/effSD 1.074 | iie: mean/ownSD -1.952 ownSD/effSD 1.180 | ite: mean/ownSD -0.963 ownSD/effSD 1.091 | failed fits 0
+S0 static h1+b2      R=400 | ide: mean/ownSD +4.800 ownSD/effSD 0.921 | iie: mean/ownSD -3934.279 ownSD/effSD 0.002 | ite: mean/ownSD +0.019 ownSD/effSD 0.993 | failed fits 0
+S0 static h2+b3      R=400 | ide: mean/ownSD -0.172 ownSD/effSD 1.015 | iie: mean/ownSD +0.359 ownSD/effSD 1.006 | ite: mean/ownSD +0.017 ownSD/effSD 0.993 | failed fits 0
+S0 static g1         R=400 | ide: mean/ownSD +0.084 ownSD/effSD 0.979 | iie: mean/ownSD -0.112 ownSD/effSD 0.851 | ite: mean/ownSD +0.035 ownSD/effSD 0.960 | failed fits 0

@@ -1,6 +1,0 @@
-rev11 est=hz_path T=4 R=4 folds=1 H=4 J=2 P=2 B=None k=0 ok 43.4 MiB 6.5 s 
-rev11 est=hz_path T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 ok 43.4 MiB 6.5 s 
-rev11 est=hz_path T=8 R=4 folds=1 H=8 J=2 P=2 B=None k=0 ok 84.8 MiB 24.2 s 
-rev11 est=hz_path T=8 R=4 folds=3 H=8 J=2 P=2 B=None k=0 ok 84.8 MiB 25.5 s 
-rev11 est=hz_path T=12 R=4 folds=1 H=12 J=2 P=2 B=None k=0 ok 126.2 MiB 66.1 s 
-rev11 est=hz_path T=12 R=4 folds=3 H=12 J=2 P=2 B=None k=0 refused 17.2 MiB 0.5 s LongitudinalError: no unit followed regimen 'first' through time 12 in outer training fold 3, so no 

@@ -1,2 +1,0 @@
-{"targeting": "one_step", "iterate": "best", "n_folds": 1, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "solve": "dd980c54959fe899", "walk": "f9854ae40a6ca33d", "head": "df9fef1", "dirty": false, "i": 7, "n": 1000, "T": 7, "J": 1, "p": 8, "U": 128, "recorded": 241.8, "peak_mb": 235.5, "wall": 1712.94}
-EXIT 0

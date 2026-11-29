@@ -1,0 +1,18 @@
+stage3   draws 400  Var(R)/V 0.0731  mean R/SD -0.0029  curve 0.8142  band None  upper None  SE ratio 0.8943 (99% 0.8212, 0.9787)  coverage 0.9275 (99% 0.888, 0.957)
+stage2   draws 400  Var(R)/V 0.1148  mean R/SD -0.0363  curve 0.7945  band None  upper None  SE ratio 0.9602 (99% 0.8811, 1.0683)  coverage 0.9350 (99% 0.897, 0.963)
+4e       draws 400  Var(R)/V 0.0046  mean R/SD -0.0035  curve 1.0080  band 0.9997  upper 1.0013  SE ratio 0.9837 (99% 0.9067, 1.0745)  coverage 0.9450 (99% 0.909, 0.970)
+4g       draws 400  Var(R)/V 0.0207  mean R/SD -0.0089  curve 1.0350  band 1.0047  upper 1.0087  SE ratio 1.0441 (99% 0.9597, 1.1585)  coverage 0.9425 (99% 0.906, 0.968)
+mutation control (Stage 3 as candidate vs 4e): checks 1,3,4 = False False False -> PASS
+4a       draws 400  Var(R)/V 0.0240  mean R/SD +0.0025  curve 1.0126  band 0.9833  upper 1.0175  SE ratio 0.9873 (99% 0.9110, 1.0854)  coverage 0.9575 (99% 0.924, 0.979)
+  4a vs 4e: checks (np.True_, True, True, np.True_)  branch A (this n)  SE ratio minus oracle's +0.0036 (99% -0.0134, +0.0219)
+4d       draws 400  Var(R)/V 0.0223  mean R/SD +0.0021  curve 1.0462  band 0.9971  upper 1.0225  SE ratio 1.0014 (99% 0.9224, 1.0926)  coverage 0.9550 (99% 0.921, 0.977)
+  4d vs 4e: checks (np.True_, True, True, np.True_)  branch A (this n)  SE ratio minus oracle's +0.0177 (99% +0.0022, +0.0349)
+4f       draws 400  Var(R)/V 0.0731  mean R/SD -0.0028  curve 0.8148  band 0.8836  upper 0.9921  SE ratio 0.8943 (99% 0.8138, 0.9846)  coverage 0.9275 (99% 0.888, 0.957)
+  4f vs 4e: checks (np.False_, False, False, np.False_)  branch D  SE ratio minus oracle's -0.0893 (99% -0.1206, -0.0569)
+4b       draws 400  Var(R)/V 0.0909  mean R/SD -0.0344  curve 1.0158  band 0.9659  upper 1.0248  SE ratio 1.0432 (99% 0.9603, 1.1606)  coverage 0.9400 (99% 0.903, 0.966)
+  4b vs 4g: checks (np.False_, True, True, np.True_)  branch D  SE ratio minus oracle's -0.0009 (99% -0.0325, +0.0312)
+4c scale draws 400  Var(R)/V 0.0726  mean R/SD +0.0099  curve 1.0137  band 0.9623  upper 1.0329  SE ratio 1.0228 (99% 0.9326, 1.1238)  coverage 0.9525 (99% 0.918, 0.976)
+4c up    draws 400  Var(R)/V 0.0761  mean R/SD -0.0284  curve 1.2024  band 0.9623  upper 1.0329  SE ratio 1.0454 (99% 0.9589, 1.1567)  coverage 0.9475 (99% 0.912, 0.972)
+  check 6: Var(R)/V 0.0726 vs Stage 1b 0.0195; paired curve diff -0.0138; up SE ratio 1.0454 -> fail
+TARGETED CANDIDATE: not A (4a A (this n), 4b D, check 6 False)
+FINE BOOSTING CANDIDATE (n = 8,000 only): D

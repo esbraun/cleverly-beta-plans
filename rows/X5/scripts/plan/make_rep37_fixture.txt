@@ -1,0 +1,4 @@
+s0_p1_rep37_gtilt.npz: n 2000, columns 5, sha256 d9b937f5f28d7563
+singular values / largest: [1.000e+00 1.453e-01 1.161e-02 2.915e-04 8.527e-07]
+rounding level: 5 directions, converged True, code singular_hessian, largest score 3.94e-13, below 1e-10: True
+relative 1e-6: 4 directions, converged True, code None, largest score 2.38e-09, below 1e-10: False

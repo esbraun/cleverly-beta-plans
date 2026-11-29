@@ -1,2 +1,0 @@
-rev10_big est=hz_separable T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 ok 1620.2 MiB 118.0 s 
-rev10_big est=hz_separable T=8 R=2 folds=3 H=8 J=2 P=2 B=None k=0 ok 2822.4 MiB 181.5 s 

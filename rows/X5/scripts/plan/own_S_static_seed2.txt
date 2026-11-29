@@ -1,0 +1,2 @@
+S static truth      R=800 | ide: mean/ownSD +0.091 ownSD/effSD 0.997 | iie: mean/ownSD -0.069 ownSD/effSD 1.030 | ite: mean/ownSD +0.062 ownSD/effSD 0.974 | failed fits 0
+S static q2         R=800 | ide: mean/ownSD +0.087 ownSD/effSD 1.004 | iie: mean/ownSD -0.065 ownSD/effSD 1.039 | ite: mean/ownSD +0.060 ownSD/effSD 0.991 | failed fits 0

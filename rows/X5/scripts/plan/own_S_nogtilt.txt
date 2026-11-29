@@ -1,0 +1,1 @@
+S ipsi g1         R=300 | de[0.5]: mean/ownSD +0.458 ownSD/effSD 1.028 | ie[0.5]: mean/ownSD -0.071 ownSD/effSD 1.084 | te[0.5]: mean/ownSD +0.831 ownSD/effSD 0.854 | de[2.0]: mean/ownSD +0.063 ownSD/effSD 1.064 | ie[2.0]: mean/ownSD -0.302 ownSD/effSD 1.123 | te[2.0]: mean/ownSD -0.513 ownSD/effSD 0.855 | max passes 1 | failed fits 0

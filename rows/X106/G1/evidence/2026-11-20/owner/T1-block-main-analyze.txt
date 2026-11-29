@@ -1,3 +1,0 @@
-pairs 28 values bitwise on every pair: True
-ratio 0.9967 upper95 1.0112 limit 1.05 -> PASS
-count rule n: 13

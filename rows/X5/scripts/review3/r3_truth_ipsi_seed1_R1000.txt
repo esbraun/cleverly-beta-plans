@@ -1,0 +1,1 @@
+S ipsi truth      R=1000 | de[0.5]: mean/ownSD +0.043 ownSD/effSD 1.013 | ie[0.5]: mean/ownSD -0.031 ownSD/effSD 1.002 | te[0.5]: mean/ownSD +0.027 ownSD/effSD 1.057 | de[2.0]: mean/ownSD +0.075 ownSD/effSD 1.017 | ie[2.0]: mean/ownSD -0.112 ownSD/effSD 0.996 | te[2.0]: mean/ownSD -0.035 ownSD/effSD 1.058 | max passes 67 | unconverged 0 | failed fits 0
