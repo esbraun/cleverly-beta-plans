@@ -1,6 +1,6 @@
 # Fix-18 default-change plan: a dose second-order candidate in the classifier ratio route's default
 
-Rev 2, 2026-11-28, answering `default-change-review.md` (revise: 2 blockers, 7 major, 3 minor, 1
+Rev 3, 2026-11-29: the decision rule is re-scoped (below, **Decision**). Rev 2, 2026-11-28, answering `default-change-review.md` (revise: 2 blockers, 7 major, 3 minor, 1
 nit) and its re-review (revise, minor: 3 major, 2 minor, 2 nits, answered in place). Eric's decision (thread, 2026-11-28 23:07Z): take the targeted second-order candidate
 forward as the default, with the n = 2,000 remainder check rewritten as a rate check declared
 before the registered study runs. Evidence so far: `plan.md` Stage 4 reading,
@@ -166,8 +166,21 @@ against H5 is the 4c case (+0.032, SE about 0.021), about 0.80. So the full fami
 working remedy is about 0.7 at R = 400 on the matched law. That is why the pilot predicts the
 family on law H and R is raised before the freeze if it is under 0.90.
 
-**Decision.** All of 1 to 5 on H2, and 1, 3 and 4 on H4: the default change goes ahead to the
-regeneration. A failure is written up and returned to Eric, not rerun.
+**Decision.** On H2: readings 1, 3 and 4 at 8,000, reading 2, and reading 5 at both sizes; on
+H4: readings 1, 3 and 4 at 8,000. At 2,000, reading 1 stays a gate (a guard against a remedy that
+adds variance) and reading 3 is reported, not gated. All gated readings pass: the default change
+goes ahead to the regeneration. A failure is written up and returned to Eric, not rerun.
+
+**Why reading 3 is not gated at 2,000 (Eric, 2026-11-29 02:01Z, decision card).** The claim the
+default change makes to users is that it helps at large n and is no worse than today's default
+at small n. Reading 5 tests the second at 2,000 and readings 1 to 4 test the first at 8,000.
+This scope was set **after** H2 draws were seen. The round-1 design review's probes (law H
+declaration, "Draws of H2 and H4 made before the freeze") found that at 2,000 the node-2 ensemble
+mostly picks the grouped lasso, so H2 sits within 0.01 of H1's curve. Two pre-freeze probes on
+the matched law and a lognormal proxy, neither of them law H (`stage5/cvread.log`,
+`stage5/calread.log`), found no change to the candidate or its weights that removes this. Under
+the declared readings, reading 3 at 2,000 would have failed, and it is reported with that
+disclosure. No margin changes.
 
 ## The regeneration (`mtp-density-tails`, local queue)
 
