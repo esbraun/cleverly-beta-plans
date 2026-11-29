@@ -342,3 +342,20 @@ H1's.
 | N4 brief | lanes run detached from `run.sh`; `check.log` counts only lines starting with `{` |
 | verification V1 H4-H5 inflation | its own analogue's factors, as above; test |
 | verification V2 brief | `run.sh` starts only if `check` succeeds; a restart first checks no lane is alive |
+
+## Remedy pilot reading (2026-11-29, plans #1007, reader at cleverly-tmle 161647e)
+
+`rows/Fix-18/lawh/remedy-pilot/reading.json` holds the reader's whole output. The lines are H2,
+H4 and H5 at 6b99917, on the H1 and H3 pilot's frames.
+
+- **Stopped: the remedy does not pass law H (a recorded result).** Reading 3's curve at 8,000 is
+  past its margin by more than 2 pilot SDs on both contrasts, for H2 and for H4. H2's excess over
+  the 0.05 margin is 0.146 (SD 0.010) on `up` and 0.319 (SD 0.017) on `scale`. H4's is 0.146 and
+  0.318.
+- **At 8,000 H2 is the old default.** Its median curve on `scale` is 0.615 against H1's 0.613 and
+  H3's 0.984, and its var_R is 0.82 against H1's 0.95. That holds even though the dose candidates
+  take a median 0.57 of the node-2 weight there (0.07 at 2,000). On a dose law whose log odds are
+  not quadratic, the second-order candidate does not remove the defect.
+- Reading 5 (no worse than the old default) is within its margin at every size and contrast.
+- Per the declaration, the law and the readings stay frozen and no full run is made. The sizing
+  output (1,600 everywhere it is gated, power reported) is recorded and not used.
