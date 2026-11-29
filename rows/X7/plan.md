@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 6.1, 2026-11-29
+Rev 6.2, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -197,7 +197,10 @@ support checks and diagnostics count positive-weight rows on this path (`tmle.py
    $\operatorname{logit} \pi_\epsilon = \operatorname{logit} \pi_n + \epsilon^\top x$ for the selected columns $x$,
    fitted by logistic MLE of $C$ and iterated (re-offset at the current $\pi$, covariate divided by
    the current $\pi$) until $\max_j |n^{-1}\sum_i (C_i - \pi^*_i)(1, G_{n,j,i})/\pi^*_i|$ is below
-   $\hat\sigma_j / (\sqrt n \log n)$, at most 25 steps; failing that, the fit refuses. Iterating is
+   $\hat\sigma_j / (\sqrt n \log n)$ ("solved"; $\hat\sigma$ is the std of $C/\pi_n$ for the
+   constant direction and of the pass-1 basis curve for direction $j$), and the tilt keeps stepping
+   until a step no longer moves the scores ("settled"), at most 25 steps; a fit not solved at the
+   end refuses (implementation review 1, deviation 1). Iterating is
    required: one step with $\pi_n$ in the covariate solves the score with $\pi_n$, not $\pi^*$, in
    the denominator (`sources.md` section 1, the reader's derivation; Rose and van der Laan 2011, p.
    6, "iterate this updating process of the missingness mechanism until convergence"; supplement S2
@@ -562,7 +565,8 @@ Replications sized from a pilot as in S1, expected R = 2,400. Budget about 5 CPU
 `txshift` 0.3.8 (CRAN pin) on S1's shift family, 200 shared draws at $n = 1{,}000$, GLM nuisances
 both sides, $g_C$ by GLM, `max_iter = 10`. It compares the package's one-pass estimator with
 `txshift`'s iterated loop, so its per-draw tolerance is set from that second-order gap and
-`txshift`'s stopping rule $\hat\sigma/(\sqrt n \max(10, \log n))$, measured on 20 pilot draws.
+`txshift`'s stopping rule $\hat\sigma/(\sqrt n \max(10, \log n))$ (cleverly's own rule is "solved and
+settled", Section 2.1 step 3), measured on 20 pilot draws.
 Until it lands the docs say "Python property evidence, comparator runs pending".
 
 ## 6. Plots and assessment
@@ -581,7 +585,7 @@ the fill values.
 | curve | draws: reads the reported curves | draws |
 | influence | draws: the $n$-row augmented curve; $C = 0$ rows show their $G$ term | draws |
 | overlap | draws on positive-weight rows (phase 2), weighted | draws, weighted |
-| weights | draws: the final weights $C/\pi^*$; the figure notes the zero-weight rows | draws: the design weights |
+| weights | refuses, as for every point fit: `weights()` is longitudinal-only (implementation review 1, nit 3) | refuses, same |
 | balance | draws, weighted, on phase-2 rows | draws, weighted |
 | learners | draws: pass 2's learners | draws |
 | calibration | draws on phase-2 rows | draws |
