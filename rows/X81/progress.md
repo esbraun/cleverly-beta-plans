@@ -59,3 +59,58 @@ One dated entry per step, newest last.
   pytest tests/unit -k "super_learner or resolve_learner or adaptive_iptw or SuperLearner or
   untasked" 743 passed; learner/preflight modules + sweep_coverage + plotting_result_matrix 1911
   passed; tests.prose no new finding; nox -s docs succeeded.
+
+## 2026-11-29 — PR 2, part (b): cross-fitted regime with missing data (branch claude/x81-pr2)
+
+- R17 deleted (`iptw.py` block and `_check_iptw` branch); the regime path already read fold-wise
+  slabs. R21 unchanged. The `iptw.py:1013` comment concerns part (d) and is left for PR 5.
+- Support row `AI.points_regime_missing` renamed `.in_sample` (owner map, row, support_cases,
+  support_dispositions, method-evidence page). The two cross-fitted rows, the method-evidence page
+  of the new study, `index.md` and the grid row are deferred to registration (P1 precedent: a
+  declared, unrun study is a module plus a design test, not in `registered()`); until then the
+  fit reads `experimental`.
+- Witness W20 (W18/W19 were taken) uses CellClassifier saturated factor learners, not oracle
+  learners: with oracle learners the pooled-design mutation M5 cannot move psi. Mutation sizes:
+  M1 0.0169, M2 0.186, M3 1.1e-4 (small because targeting rebalances the mechanism; clears the
+  plan's 1e-6), M4 0.00265, M5 9.2e-4. An oracle-law test shows M1-M4 at >= 1e-3.
+- Study `adaptive-iptw-regime-missing-crossfit` declared, not run: primary 1,000 replications
+  (the guide's floor) on law C at n = 3,000; scenes rm_crossfit (n = 3,000) and
+  ma_regime_crossfit (n = 7,000, reusing the gate's `N_MA_CF` identifiability size), 800
+  replications each (smallest multiple of 400 that the gate's sizing rule passes: at 400 the
+  five verdict rows pass together with 0.926). Necessity pair on the rule-aligned perturbed fit:
+  displacement 1.110 targeted SDs, SD ratio 1.235, control b 0.899. Cross-fitting does not move
+  the population limits (the perturbation reads the declared n), so the design test reads the
+  in-sample `rm` spec at the study's n. Budget 0.8 CPU-h (1.5x of 0.53 CPU-h measured). The
+  study module reuses `canonical_adaptive_iptw` for laws, fits and readers.
+- No release-notes line (as PR 1 decided).
+- Source mutations on a hashed copy of `iptw.py`, restored and verified: production mechanism in
+  place of the fold slab fails 10 tests; wrong mechanism column fails 6.
+- Found by test_method_evidence (verdict writer not read): the declared property module joins
+  `UNCOMMITTED_MODULES` and `property_differential.SYNTHETIC_MODULES`, with 4 clause-binding
+  witnesses in clause-bindings.csv (searched on synthetic rows, 4 of 4 bound); the design test
+  pins both lists. Registration removes it from both.
+  Commits 54f5c79 (fit, tests, docs), 9ff8f1f (declared study), 61a2c0d (differential binding),
+  pushed. Validation: ruff format/check clean; mypy clean (283 files); 21 named test files
+  (all test_adaptive_iptw_*, method_evidence, registry, study_drivers, study_provenance,
+  support_rows, support_dispositions, docs_map, sweep_coverage, plotting_result_matrix,
+  inference_status_registry) 13989 passed / 1 failed (the binding, fixed: rerun of the affected
+  classes 930 passed); capability_row_sweep -k iptw_regime_missing 45 passed; differential -k
+  the new subject 69 passed; tests.prose no new finding (one unjudged finding on an untouched
+  page, variable-importance.md:145); docs_impact PASS with two waivers (cv-tmle.md routed by
+  PR 1's _nuisance.py; index.md); nox -s docs succeeded.
+
+## 2026-11-29 — PR 2 review remediation (impl-review-pr2-1, design-review-pr2)
+
+- Commits daef9e12e (record modules + design-test corrections) and 67c4b98df (verdict labels,
+  driver budget, plan() variant), pushed to claude/x81-pr2.
+- M1: `adaptive_iptw_properties.py` joins the record's `modules`; TestTheRecord checks the
+  study-specific imports are a subset before the run (failed on 61a2c0d, passes now). m1, m2, n1
+  fixed (`iptw_regime_missing_cross_fit` plan() variant).
+- F1: measured cross-fitted displacement 1.073 recorded (P(floor) 0.997 at R = 800). Strict red
+  reading kept: the 99% interval of any red ends below 1.065, so a "contains 1.07" clause could
+  never fire. F2: model SD ratio 1.235 / paired V 0.473 stated as upper bounds; measured 0.947 /
+  0.0037 cited and tested as bounded. F3 sign test, F4 wording, F5 plan budget 0.8 CPU-h.
+- No R, n, threshold or cell changed. Validation: ruff format/check clean, mypy clean (283),
+  design test 18 passed, study_provenance + design + planned_fits 411 passed, differential -k
+  regime_missing_crossfit 69 passed, prose clean on the verdicts page, nox -s docs succeeded,
+  docs_impact PASS.
