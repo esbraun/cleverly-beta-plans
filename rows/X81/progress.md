@@ -114,3 +114,9 @@ One dated entry per step, newest last.
   design test 18 passed, study_provenance + design + planned_fits 411 passed, differential -k
   regime_missing_crossfit 69 passed, prose clean on the verdicts page, nox -s docs succeeded,
   docs_impact PASS.
+- 2026-11-29 PR 2 design review 3 (`design-review-pr2-3.md`): queue after fixes, 0 blockers,
+  1 should-fix, 3 nits. Remediated on `claude/x81-pr2` a65c5fac2: a design red with no defect
+  reruns with only the law's perturbation changed, the floor and R fixed (study text and
+  `RED_READING`, pinned in the test with "never an owner row" and the paired-arms clause);
+  "at most 0.028"; the consistent control bound 0.869 checked beside the declared 0.899. No R,
+  n, floor or cell moved. Design test 22 passed. Next: runner brief, then a cloud runner.
