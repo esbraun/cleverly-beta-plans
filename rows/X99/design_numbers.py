@@ -1,6 +1,6 @@
 """X99 plan design numbers: laws P and Q at node 2, the exact EIF, and its Gateaux check.
 
-Run: python rows/X99/design_numbers.py  (numpy, scipy; about 3 s). Plan rev 2, sections 2.4 and 5.
+Run: python rows/X99/design_numbers.py  (numpy, scipy; about 5 s). Plan rev 3, sections 2.4 and 5.
 Part 1 prints the truths, the IC SDs, the later-node-drop SE ratio and the complete-case bias.
 Part 2 checks the derived EIF of section 2 against a complex-step Gateaux derivative of the
 functional computed from the trajectory table of law Q (pre-node censoring), at every point.
@@ -172,23 +172,114 @@ def cv_bias(P):
         M=M+p*wt2(h)*np.outer(f,f); bb=bb+p*wt2(h)*f*g
     return np.linalg.solve(M,bb)-beta
 
+def _wald_band_pass(R,rate,lo_b=0.02,hi_b=0.08):
+    """Exact-binomial chance that the 99% Clopper-Pearson interval of the rejection rate lies in
+    [lo_b, hi_b]: the shipped joint rule, Margins.calibration_coverage = (0.92, 0.98) on coverage
+    (tests/studies/evidence/registry.py:59, property_verdicts.py:872-935)."""
+    from scipy.stats import beta as B, binom
+    k=np.arange(R+1)
+    lo=np.where(k>0,B.ppf(0.005,np.maximum(k,1),R-k+1),0.0)
+    hi=np.where(k<R,B.ppf(0.995,k+1,np.maximum(R-k,1)),1.0)
+    return float(binom.pmf(k,R,rate)[(lo>=lo_b)&(hi<=hi_b)].sum())
+
+WALD_DF=(5,5,7,8,7,5,5)   # joint Wald over each calibration cell's coefficients: P-cf P-is Q-cf K-cf S-cf V-cf N-sl
+
 def pass_probabilities():
-    """SE-ratio row pass probability from each guide anchor, and the joint-Wald size rule."""
-    from scipy.stats import norm, beta as B
+    """SE-ratio rows from each guide anchor; the 7 joint-Wald rows by the shipped coverage band,
+    at nominal size and at the size an SE understated (or overstated) by the factor r gives."""
+    from scipy.stats import norm, chi2
     from scipy.optimize import brentq
     z=norm.ppf(0.995)
     def p(R,s): return 2*norm.cdf(0.07*np.sqrt(R)/s-z)-1
-    for anchor,(R0,p0) in (("0.80 at 1600",(1600,0.80)),("0.95 at 2400",(2400,0.95))):
-        s=brentq(lambda s:p(R0,s)-p0,0.1,3)
-        for R in (4000,4400):
-            print(f"  anchor {anchor}: R={R} row {p(R,s):.5f} family of 42 SE-ratio rows {p(R,s)**42:.3f}")
-    for R in (4000,4400):
-        from scipy.stats import binom
-        def inside(k):
-            lo=B.ppf(0.005,k,R-k+1) if k>0 else 0.0; hi=B.ppf(0.995,k+1,R-k)
-            return lo>=0.03 and hi<=0.07
-        pr=sum(binom.pmf(k,R,0.05) for k in range(R+1) if 0.02*R<k<0.08*R and inside(k))
-        print(f"  joint Wald size rule (99% Clopper-Pearson inside [0.03, 0.07]) R={R}: {pr:.4f}, 7 rows {pr**7:.3f}")
+    def wald(R,r=1.0):
+        out=1.0
+        for df in WALD_DF: out*=_wald_band_pass(R,chi2.sf(r*r*chi2.ppf(0.95,df),df))
+        return out
+    sig={a:brentq(lambda s:p(R0,s)-p0,0.1,3) for a,(R0,p0) in (("1600",(1600,0.80)),("2400",(2400,0.95)))}
+    for R in (3600,4000,4400):
+        w=wald(R); parts=[]
+        for a,s in sig.items(): parts.append(f"anchor {a}: row {p(R,s):.5f}, 42 rows {p(R,s)**42:.3f}, family {p(R,s)**42*w:.3f}")
+        print(f"  R={R}: 7 Wald rows at nominal size {w:.4f}; "+"; ".join(parts))
+    R=4000
+    print("  R=4000, 7 Wald rows when every SE is scaled by r:",
+          ", ".join(f"r={r}: {wald(R,r):.3f}" for r in (0.93,0.96,0.97,0.98,1.02,1.03,1.04,1.07)))
+    print("  sizes at r=0.98 by df:",{df:round(chi2.sf(0.98**2*chi2.ppf(0.95,df),df),4) for df in sorted(set(WALD_DF))})
+
+def m14_gap(shift_w=0.4):
+    """M14 on law Q, node 2, exactly: node-3 initial = true Qbar3 on the logit scale + 0.3 + shift_w*W;
+    per-cell logistic fluctuation on phi2 with loss weight w*kappa (correct) or w (M14), solved on the
+    sub-panel law (C1 = 1), projected on the full law. Returns (correct error, M14 error).
+    (After plan review 2, command 2.)"""
+    from scipy.special import logit
+    from scipy.optimize import fsolve
+    P=make(pre_censor=True); beta,M=beta2(P)
+    full=dict(h2law(P)); sub=dict(h2law(P,cond_c1=True))
+    q3=lambda h,c,l3: P['Y'](h[0],h[1],h[2],c,l3,0)
+    q3s=lambda h,c,l3,e: expit(logit(q3(h,c,l3))+0.3+shift_w*h[0]+e@phi2(h))
+    pl3=lambda h,c,l3: b(P['L3'](h[0],h[1],h[2],c),l3)
+    def solve(c,W):
+        f=lambda e: sum(sub[h]*W(h)*phi2(h)*sum(pl3(h,c,l)*(q3(h,c,l)-q3s(h,c,l,e)) for l in (0,1)) for h in sub)
+        return fsolve(f,np.zeros(3),xtol=1e-14)
+    kappa=lambda h: 1/P['C1'](h[0],h[1])
+    out=[]
+    for W in (lambda h: wt2(h)*kappa(h), wt2):
+        e={c:solve(c,W) for c in (0,1)}
+        bb=sum(full[h]*wt2(h)*phi2(h)*sum(pl3(h,1,l)*q3s(h,1,l,e[1])-pl3(h,0,l)*q3s(h,0,l,e[0]) for l in (0,1)) for h in full)
+        out.append(np.linalg.solve(M,bb)-beta)
+    return out
+
+def m15_gap(margin=1e-3):
+    """M15 and branch (ii) on law Q, node 2, exactly: the 9 stage-B components of F with main-terms
+    linear initials on (1, W, A1) among C1 = 1, each scaled by the range of F, clipped into
+    [margin, 1 - margin] (the m5 rule), and an intercept logistic fluctuation with loss weight C1/pi1
+    (correct) or C1 (M15). Returns (correct error, M15 error, untargeted error, clipped components).
+    (After plan review 2, command 3.)"""
+    from scipy.special import logit
+    from scipy.optimize import brentq
+    P=make(pre_censor=True); beta,_=beta2(P)
+    full=dict(h2law(P)); sub=dict(h2law(P,cond_c1=True))
+    def F(h):
+        f=phi2(h); g=mu2(P,*h,1)-mu2(P,*h,0); w=wt2(h)
+        return np.concatenate([w*f*g,(w*np.outer(f,f))[np.triu_indices(3)]])
+    def pwa(law):
+        out={}
+        for h,pr in law.items(): out[h[:2]]=out.get(h[:2],0)+pr
+        return out
+    ps=pwa(sub); pf=pwa(full)
+    ER={wa:sum(b(P['L2'](*wa),l2)*F(wa+(l2,)) for l2 in (0,1)) for wa in ps}
+    X=np.array([[1,*wa] for wa in ps]); Wt=np.array([ps[wa] for wa in ps]); Yr=np.array([ER[wa] for wa in ps])
+    coef=np.linalg.solve(X.T@(Wt[:,None]*X),X.T@(Wt[:,None]*Yr)); R0={wa:np.array([1,*wa])@coef for wa in ps}
+    vals=np.array([F(h) for h in full]); lo=vals.min(0)-1e-9; hi=vals.max(0)+1e-9
+    clipped=set()
+    def target(L):
+        out={}
+        for j in range(9):
+            s0={wa:(R0[wa][j]-lo[j])/(hi[j]-lo[j]) for wa in ps}
+            if not all(0<v<1 for v in s0.values()): clipped.add(j)
+            s0={k:min(max(v,margin),1-margin) for k,v in s0.items()}
+            star=lambda e,wa: lo[j]+(hi[j]-lo[j])*expit(logit(s0[wa])+e)
+            e=brentq(lambda e: sum(ps[wa]*L(wa)*(ER[wa][j]-star(e,wa)) for wa in ps),-20,20,xtol=1e-15)
+            for wa in ps: out.setdefault(wa,np.zeros(9))[j]=star(e,wa)
+        return out
+    def beta_of(R):
+        m=sum(pf[wa]*R[wa] for wa in pf); Mv=np.zeros((3,3)); Mv[np.triu_indices(3)]=m[3:]
+        Mv=Mv+Mv.T-np.diag(np.diag(Mv)); return np.linalg.solve(Mv,m[:3])
+    kappa=lambda wa: 1/P['C1'](*wa)
+    return beta_of(target(kappa))-beta, beta_of(target(lambda wa:1.0))-beta, beta_of(R0)-beta, sorted(clipped)
+
+def sine_miss():
+    """Share of the variance of sin(pi W1), W1 ~ U(-1, 1), that a basis leaves (Gauss-Legendre, 200
+    points): the quadratic of rev 2's N-sl stage-B library, and a cubic B-spline basis with interior
+    knots at -0.5, 0, 0.5 (the spline member added in rev 3)."""
+    from scipy.interpolate import BSpline
+    x,wq=np.polynomial.legendre.leggauss(200); wq=wq/2; y=np.sin(np.pi*x)
+    def miss(B):
+        c=np.linalg.lstsq(B*np.sqrt(wq)[:,None],y*np.sqrt(wq),rcond=None)[0]; r=y-B@c
+        return float(wq@r**2/(wq@(y-wq@y)**2))
+    quad=np.column_stack([np.ones_like(x),x,x*x])
+    t=np.r_[[-1.0]*4,-0.5,0.0,0.5,[1.0]*4]; nb=len(t)-4
+    spl=np.column_stack([BSpline(t,np.eye(nb)[i],3)(x) for i in range(nb)])
+    return miss(quad), miss(spl)
 
 if __name__=="__main__":
     for name,kw in [("P",dict()),("Q",dict(pre_censor=True))]:
@@ -202,6 +293,13 @@ if __name__=="__main__":
     P=make(); print("P0 (no censoring) beta2",np.round(beta2(make(cens=False))[0],4),"(censoring does not move the truth)")
     print("C-V node-2 bias",np.round(cv_bias(P),4),"bias/SD n=4000",np.round(cv_bias(P)/(np.sqrt(np.diag(eif2(P)[2]))/np.sqrt(4000)),2))
     pass_probabilities()
+    P=make(pre_censor=True); sdQ=np.sqrt(np.diag(eif2(P)[2]))/np.sqrt(4000)
+    for sw in (0.0,0.4):
+        c,m=m14_gap(sw)
+        print(f"M14 on Q node 2, initial logit+0.3+{sw}W: correct error {np.round(c,7)}, M14 error {np.round(m,6)} ({np.round(m/sdQ,3)} SD)")
+    c,m,u,cl=m15_gap()
+    print(f"M15 on Q node 2 (branch ii): correct error {np.round(c,7)}, M15 error {np.round(m,6)} ({np.round(m/sdQ,3)} SD); untargeted {np.round(u,6)}; components clipped {cl}")
+    q,sp=sine_miss(); print(f"sin(pi W1) variance left: quadratic {q:.3f}, cubic B-spline (3 interior knots) {sp:.2e}")
     P=make(pre_censor=True); T=list(trajectories(P)); obs=[o for _,o in T]
     p0=np.array([p for p,_ in T],dtype=complex); eps=1e-20; gap=0.0
     for i in range(len(T)):
