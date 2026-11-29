@@ -12,8 +12,9 @@ rev 6; review 5 (`plan-review-5.md`: minors only, verdict implement) adopted in 
 Implementation on cleverly-tmle `claude/project-thread-w0dhq8` (Parts A and B, to 4361c87;
 preview labels df6185f); implementation reviews `impl-review-1.md` (4 majors), `impl-review-2.md`
 (1 major), `impl-review-3.md` (accept). Studies S1 `two-phase-tmle` (d52af06) and S2
-`case-control-known-prevalence` (d466e2a) declared, not run (`studies-design.md`). Next: study
-design review 1.
+`case-control-known-prevalence` (d466e2a) declared, not run (`studies-design.md`). Study design reviews 1 (1 blocker, 4 should-fix; fixed in f67cab91, e6a927a9) and 2
+(run pilots; nits fixed in 385d0baf); plan rev 6.3 folds the study changes in. Next: pilots on four
+cloud runners (`runner-brief-pilots.md`), then sizing and the declared runs.
 
 ## Log
 
@@ -27,3 +28,4 @@ design review 1.
 - 2026-11-29: plan review 5 (0 blockers, 0 majors, 4 minors) adopted as plan rev 6.1; plan done, implementation next.
 - 2026-11-29: implementation of Parts A and B pushed (cleverly-tmle 70b4918, 7b8426f); targeted tests pass; test gaps being filled before the implementation review.
 - 2026-11-29: implementation reviews 1 (4 majors) and 2 (1 major) remediated; review 3 accept. S1 and S2 declared; design review 1 next.
+- 2026-11-29: study design reviews 1 and 2 done (verdict run pilots); pilot brief written, four cloud runners requested.
