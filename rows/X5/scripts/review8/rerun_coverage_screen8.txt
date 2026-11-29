@@ -1,0 +1,6 @@
+true coverage 0.950: confirmed 0.000, follow-up owed 0.007, cleared 1.000
+true coverage 0.947: confirmed 0.014, follow-up owed 0.056, cleared 0.986
+true coverage 0.945: confirmed 0.083, follow-up owed 0.111, cleared 0.917
+true coverage 0.940: confirmed 0.586, follow-up owed 0.336, cleared 0.414
+true coverage 0.935: confirmed 0.940, follow-up owed 0.193, cleared 0.060
+true coverage 0.930: confirmed 0.996, follow-up owed 0.019, cleared 0.004

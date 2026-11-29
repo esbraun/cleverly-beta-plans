@@ -1,0 +1,46 @@
+conservative reading at R = 4,000, c = 0.572 (SE-ratio SD 0.0120), coverage at 0.95:
+  true SE ratio 1.00: calibrated 0.999, conservative 0.001, red 0.001
+  true SE ratio 1.02: calibrated 0.946, conservative 0.054, red 0.000
+  true SE ratio 1.03: calibrated 0.779, conservative 0.221, red 0.000
+  true SE ratio 1.05: calibrated 0.183, conservative 0.817, red 0.000
+  true SE ratio 1.07: calibrated 0.005, conservative 0.990, red 0.005
+  true SE ratio 1.10: calibrated 0.000, conservative 0.527, red 0.473
+  true SE ratio 1.12: calibrated 0.000, conservative 0.054, red 0.946
+revised truth state, rows off nominal (law, row, SE ratio, coverage, pilot SD at 4,000):
+  Sv     theta10  1.018 0.9560 0.0116
+  S0     theta10  1.015 0.9490 0.0117
+  S0     nde      1.026 0.9543 0.0121
+  S0     nie      1.033 0.9603 0.0116
+  S0     nte      1.017 0.9573 0.0107
+  S_cont theta11  1.009 0.9567 0.0110
+  S_cont theta10  0.994 0.9570 0.0114
+  S_cont ite      1.018 0.9603 0.0112
+  S8000  theta11  1.015 0.9570 0.0109
+  S8000  theta10  0.964 0.9370 0.0104
+  S8000  theta00  1.033 0.9510 0.0110
+  S8000  ide      0.982 0.9500 0.0105
+  S8000  iie      0.940 0.9300 0.0100
+  S8000  ite      1.022 0.9620 0.0103
+  S8000  iie_rr   0.939 0.9290 0.0105
+  S8000  ite_rr   1.025 0.9630 0.0115
+old rule, S at n = 2000
+  nominal  rho=0.0: P(ready passes) 0.975; refused by law S 0.009, S0 0.005, S_cont 0.005, Sv 0.005; given a pass: P(some red row at the run) 0.029, conservative rows 0.00
+  nominal  rho=0.5: P(ready passes) 0.976; refused by law S 0.008, S0 0.006, S_cont 0.006, Sv 0.006; given a pass: P(some red row at the run) 0.028, conservative rows 0.00
+  central  rho=0.0: P(ready passes) 0.000; refused by law S 0.965, S0 0.967, S_cont 0.877, Sv 0.433; given a pass: P(some red row at the run) 0.000, conservative rows 0.00
+  central  rho=0.5: P(ready passes) 0.000; refused by law S 0.937, S0 0.940, S_cont 0.841, Sv 0.363; given a pass: P(some red row at the run) 0.667, conservative rows 0.00
+  half     rho=0.0: P(ready passes) 0.361; refused by law S 0.347, S0 0.305, S_cont 0.170, Sv 0.038; given a pass: P(some red row at the run) 0.110, conservative rows 0.00
+  half     rho=0.5: P(ready passes) 0.448; refused by law S 0.281, S0 0.244, S_cont 0.146, Sv 0.036; given a pass: P(some red row at the run) 0.104, conservative rows 0.00
+revised rule, S at n = 8000
+  nominal  rho=0.0: P(ready passes) 0.988; refused by law S0 0.003, S8000 0.004, S_cont 0.003, Sv 0.003; given a pass: P(some red row at the run) 0.016, conservative rows 0.01
+  nominal  rho=0.5: P(ready passes) 0.988; refused by law S0 0.003, S8000 0.004, S_cont 0.003, Sv 0.002; given a pass: P(some red row at the run) 0.011, conservative rows 0.01
+  central  rho=0.0: P(ready passes) 0.000; refused by law S0 0.162, S8000 1.000, S_cont 0.100, Sv 0.015; given a pass: P(some red row at the run) nan, conservative rows nan
+  central  rho=0.5: P(ready passes) 0.000; refused by law S0 0.150, S8000 1.000, S_cont 0.092, Sv 0.011; given a pass: P(some red row at the run) nan, conservative rows nan
+  half     rho=0.0: P(ready passes) 0.004; refused by law S0 0.010, S8000 0.996, S_cont 0.008, Sv 0.003; given a pass: P(some red row at the run) 0.412, conservative rows 0.14
+  half     rho=0.5: P(ready passes) 0.007; refused by law S0 0.008, S8000 0.993, S_cont 0.009, Sv 0.002; given a pass: P(some red row at the run) 0.376, conservative rows 0.17
+revised rule, S at n = 8000 excluded
+  nominal  rho=0.0: P(ready passes) 0.992; refused by law S0 0.003, S_cont 0.003, Sv 0.002; given a pass: P(some red row at the run) 0.009, conservative rows 0.01
+  nominal  rho=0.5: P(ready passes) 0.992; refused by law S0 0.003, S_cont 0.003, Sv 0.002; given a pass: P(some red row at the run) 0.009, conservative rows 0.01
+  central  rho=0.0: P(ready passes) 0.747; refused by law S0 0.152, S_cont 0.102, Sv 0.017; given a pass: P(some red row at the run) 0.031, conservative rows 0.64
+  central  rho=0.5: P(ready passes) 0.759; refused by law S0 0.151, S_cont 0.095, Sv 0.013; given a pass: P(some red row at the run) 0.030, conservative rows 0.64
+  half     rho=0.0: P(ready passes) 0.979; refused by law S0 0.010, S_cont 0.009, Sv 0.002; given a pass: P(some red row at the run) 0.010, conservative rows 0.09
+  half     rho=0.5: P(ready passes) 0.981; refused by law S0 0.009, S_cont 0.008, Sv 0.002; given a pass: P(some red row at the run) 0.009, conservative rows 0.08

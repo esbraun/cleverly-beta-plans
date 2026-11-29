@@ -132,3 +132,14 @@ One dated entry per step, newest last.
   - **Finite-sample, not a defect.** With oracle h/r, S iie SE/eff goes 0.936 / 0.964 / 0.989 at n = 2000 / 8000 / 32000. The quadrature is converged.
   - **Sv and S0** SE is 3-5% too large at n = 2000 and reads about 1 by n = 8000.
   - **Recommendation: option 1.** Route the S rows as no-defect finite-sample reds with an owner row and a documented limitation. This needs a no-defect route that reverts static-4 S1. Do not switch to correct h/r. Option 2, a light-tailed law redesign, is the alternative.
+- 2026-11-29: plan rev 8 engine change implemented in cleverly-tmle 5c94c6990 (claude/project-thread-6opwy9).
+  - **Engine.** `target_static` now runs per-block single-column weighted q, b and v tilts (2.3 steps 3-9). Zero weighted columns are skipped. `pinned=` is the test-only β_q,k/β_b,k hook. `submodel="pooled"` keeps the old pooled tilts as the M20 arm. `solve_tilt` and `rank_revealed_basis` stay for PR 2, and so does the rep-37 fixture test.
+  - **Verified against the plan.** The design test reproduces every rev 8 limit of 5.3 under the new engine (S and S0 tables within 0.006 SD, every score below 1e-10), and the plug-in limits are unchanged.
+  - **Discrepancy: finite-law numbers.** The cleverly-tmle finite law (`tests/discrete_law_mediation.py`) is not the plan's `disc` law. On it, g+b reads 1.596e-3 weighted against 1.862e-3 pooled (plan: 4.73e-3 against 6.19e-3), and the M19 Lemma-1 limit is 7.88e-3 (plan: 4.98e-3). The pins use the repo's own values. All consistent cells read below 1e-12 under both submodels.
+  - **M6 witness.** It needs q perturbed as well as b (cell qb), because at the true q both scores vanish whatever the column. The test asserts that du takes both signs.
+  - **Study.**
+    - Rev 8 cell lists, with q3+h1 and q3+r1 added: 37 consistent cells and 111 rows; must-fail controls are now 9.
+    - The `submodel_witness` family: R = 4,000, stream x5s-witness, `WITNESS_CELL` "oracle_hr", cells S_iie__shipped and S_iie__pooled.
+    - The new verdict `coverage_witness_verdicts` and `coverage_witness_rule` in property_verdicts: shipped inside (0.92, 0.98) and mutation not inside, with a joint verdict. Its tests cover the readings, a directional mutation and a swapped-arm mutation, plus a one-draw end-to-end smoke.
+    - The calibration-route text is untouched.
+  - **Checks.** ruff (check and format) on the whole tree; mypy src; mediation unit, e2e and design tests; sweep coverage; plot matrix; study provenance; property_failures; evidence_framework. Result: 2274 passed, 3 skipped. The fast and full suites were not run.
