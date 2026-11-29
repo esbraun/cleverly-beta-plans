@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 6, 2026-11-29
+Rev 7, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -367,7 +367,7 @@ study's results do not move; its control code is ported (3.2) under a declared r
 revision.
 
 **Law.** A mixed law whose value under any fixed triple is an integral in one variable:
-$W_1 \sim U(-1,1)$, $W_2 \sim$ Bernoulli(0.5); $\text{logit } g_1 = 0.6W_1 - 0.3W_2$;
+$W_1 \sim U(-1,1)$, $W_2 \sim$ Bernoulli(0.5); $\text{logit } g_1 = 1.4W_1 - 0.3W_2$;
 $\text{logit } P(C_1=0) = 2.5 + 0.3W_1$; $L_2 \sim$ Bernoulli(expit$(0.4W_1 + 0.3W_2 - 0.6A_1)$);
 $\text{logit } g_2 = -0.2 + 0.5L_2 + 0.4A_1$; $\text{logit } P(C_2=0) = 2.5 - 0.3L_2$;
 $L_3 \sim$ Bernoulli(expit$(-0.2 + 0.5W_1 + 0.6L_2 + 0.3A_1 - 0.5A_2)$);
@@ -375,24 +375,42 @@ $\text{logit } g_3 = -0.1 + 0.4L_3 + 0.4A_2$; $\text{logit } P(C_3=0) = 2.5 - 0.
 $Y \sim$ Bernoulli(expit$(\eta)$) with $\eta$ linear in $(W_1, W_2, L_2, L_3)$ inside each arm
 stratum $(a_1,a_2,a_3)$: $\eta = \beta_0 + \beta_1W_1 + \beta_2W_2 + \beta_3L_2 + \beta_4L_3 +
 a_3(\gamma_0+\gamma_1L_3+\gamma_2W_1-\gamma_3a_2+\gamma_4a_1) + a_2(\delta_0+\delta_1L_2+\delta_2W_1-\delta_3a_1)
-+ a_1(\epsilon_0+\epsilon_1W_1)$, with $\gamma_4 \ne 0$ so the node-3 rule reads both bits of its
-prefix. The mechanism part above is fixed; the declaration fixes the outcome coefficients by the
-gates below, each read by the design test.
++ a_1(\epsilon_0+\epsilon_1W_1+\epsilon_2W_2)$, with $\gamma_4 \ne 0$ so the node-3 rule reads both bits of its
+prefix. The declared coefficients are $(\beta_0,\dots,\beta_4) = (-0.3, -0.3, -0.2, 0.3, 0.3)$,
+$(\gamma_0,\gamma_1,\gamma_2,-\gamma_3,\gamma_4) = (-0.6, 1.2, 1.9, -1.5, 1.5)$,
+$(\delta_0,\delta_1,\delta_2,-\delta_3) = (0.3, 1.2, -2.5, -0.9)$ and
+$(\epsilon_0,\epsilon_1,\epsilon_2) = (-1.4, 2.2, 1.7)$, chosen by the gates below, each read by the
+design test. Three features of the law follow from those gates. The node-2 effect falls in $W_1$
+while the node-1 and node-3 effects rise, so the effects of a rule sequence do not compound
+into an outcome probability near 0 or 1, where every blip on the value scale is close to 0 and
+the margin gate fails (the first coefficients tried read 10% to 15% near-tie mass at node 2 for
+that reason). The node-1 effect reads $W_2$ ($\epsilon_2$), so `squared_w1`, which cannot see the
+sign of $W_1$, still learns a node-1 rule with a margin, through $W_2$; without $\epsilon_2$ its
+node-1 blip is nearly constant, and its limit has either a near-tie mass near 50% or a treated
+share near 0 or 1. The treatment mechanism at node 1 reads $W_1$ at 1.4, not 0.6, so the arm-1
+rows of the node-1 regressions lean to high $W_1$; at 0.6 `squared_w1`'s plug-in bias reads 1.0
+to 1.4 units, under the gate's 2. With $g_1 \in [0.15, 0.80]$, positivity holds.
 
 **Sample size, computed.** The design test simulates the mechanism part (treatment, censoring,
 $L_2$, $L_3$; it does not depend on the outcome coefficients) with a ten-fold split per replicate,
 2,000 replicates, and reads the probability that some fold has a last-node stratum
 $(a_1,a_2,a_3)$ with fewer than 150 training rows uncensored through node 3. The declared n is the
-smallest multiple of 400 at or above 2,000 at which that probability is at most 0.01. The plan
-review's simulation gives 1.000 at n = 2,000 and 0.009 at n = 3,000 (smallest stratum
-$(1,0,0)$, probability 0.067), so the expected n is 3,200; the design test pins the value it
-computes. The two-node study's n (2,000) is not matched; the rows are compared by their own
+smallest multiple of 400 at or above 2,000 at which that probability is at most 0.01. At the declared law a 1,000-replicate run gives 0.846 at n = 2,400, 0.094 at 2,800 and 0.001 at
+3,200, so the expected n is 3,200; the design test pins the value it computes. The two-node study's n (2,000) is not matched; the rows are compared by their own
 limits, not side by side.
 
 **Limit rules of each cell, computed.** The cells run at the limit rule of their declared
-learners, not the optimal rule, and coverage rests on that rule's margin (condition (ii)). The
-design test computes each cell's limit triple by the Q-learning with the declared learners on an
-exact-law sample of $n = 400{,}000$ (seeded, recorded in the design test), cross-checked by a
+learners, not the optimal rule, and coverage rests on that rule's margin (condition (ii)). The design test computes each cell's limit triple by the Q-learning with the declared learners on an
+exact-law sample of $n = 400{,}000$ (seeded, recorded in the design test). In that sample the
+outcome is replaced by its exact mean $\bar Q_0(A, L, W)$, and node 3 is fitted by the same
+main-terms logistic model on each row entered twice, as an event weighted by $\bar Q_0$ and as a
+non-event weighted by $1 - \bar Q_0$. The model is correct in each stratum, so the law's
+coefficients solve its score equations on any sample, and the limit's node-3 regression is the
+law's own (to $10^{-7}$ in the coefficients at $n = 10^5$). Nodes 1 and 2 then regress exact
+functions of the history, and the sample enters only through its distribution of $(W, L)$. With
+a Bernoulli outcome instead, the node-3 boundary of `squared_w1`'s limit moved between two
+samples on 0.8% of the mass at $n = 400{,}000$ and 0.6% at $10^6$, under the agreement gate. The
+limit is cross-checked by a
 second sample of the same size whose limit codes must agree on at least 99.5% of a 100,000-row
 evaluation sample at every node. For each cell and node it reports and gates: the treated share at
 risk in [0.25, 0.75]; the mass within 0.1 logit (node 3) or 0.01 value (nodes 1 and 2) of a tie at
@@ -404,9 +422,24 @@ node-1 regression at the limit node-1 rule (the same reading the two-node study 
 units of $\sqrt{V_{\mathrm{eff}}/n}$ with $V_{\mathrm{eff}}$ the limit triple's efficiency bound
 (computed by the integrator) and $n$ the declared n, must be at least 2, so that
 `targeting_necessity` has a limit bias to remove. Both are fixed before the pilot. The design test also asserts that the
-law makes each earlier limit rule read the later learned ones: replacing the node-3 limit rule by
-treat-all changes the node-2 limit rule on at least 10% of the mass at risk, and replacing nodes 2
-and 3 by treat-all changes the node-1 limit rule on at least 10%. It further asserts that the
+law makes each earlier limit rule read the later learned ones: replacing the node-3 limit rule by treat-all changes the node-2 limit rule on at least 10% of the mass at risk, and replacing nodes 2
+and 3 by treat-all changes the node-1 limit rule on at least 10%. That gate reads the declared
+cell. `squared_w1`'s node-1 limit rule reads only $W_2$, so it cannot move with the later rules;
+its node-2 rule moves on 32%.
+
+At the declared law, the readings are as follows:
+
+| reading | `three_node` (declared) | `squared_w1` |
+| --- | --- | --- |
+| treated share at nodes 1, 2, 3 | 0.48, 0.50, 0.49 | 0.50, 0.50, 0.50 |
+| near-tie mass at nodes 1, 2, 3 | 0.014, 0.007, 0.000 | 0.000, 0.016, 0.025 |
+| limit agreement at nodes 1, 2, 3 | 0.999, 1.000, 1.000 | 1.000, 1.000, 1.000 |
+| limit value | 0.877 | 0.678 |
+| plug-in limit bias, in units | $-0.19$ | 3.52 |
+| node 2 (node 1) moves when later rules treat all | 0.156 (0.120) | 0.316 (0.000) |
+
+The optimal value is 0.878, the best static regimen is 0.248 below it, and the optimal node-3
+rule moves with $a_1$ on 12.8% of the mass and with $a_2$ on 12.6%. It further asserts that the
 optimal node-3 rule differs between the prefixes that differ only in $a_1$ on at least 10% of the
 mass, and the same for $a_2$; and that the best static regimen is at least 0.05 below the optimum.
 
