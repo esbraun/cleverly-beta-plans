@@ -2,7 +2,8 @@
 
 Rev 2.3, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
 `plan-review-3.md` with verdict "implement"; each review's remediation table says where its
-findings landed; rev 2.3 takes the refusal code `API_REDIRECTION` from PR B review 1, `impl-review-b.md`)
+findings landed; rev 2.3 takes the refusal code `API_REDIRECTION` and the `learners` plot condition of section
+6.1 from PR B reviews 1 and 2, `impl-review-b.md`)
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit. Row branch in
 both repos: `claude/project-thread-uaoq5d` (part branches named in `progress.md` as they open).
@@ -694,8 +695,10 @@ each is **unchanged**, with two exceptions the implementation handles:
 - `nuisance_models` and the `learners` plot read `SuperLearnerDiagnostics` per node. A bare MLP has
   none, like any bare learner (unchanged). A `HazardNetwork` fit leaves the per-(node, cause)
   diagnostics empty and fills `InitialHazards.network_diagnostics`; the report shows the per-fold
-  training record and the plot draws the training and validation loss per fold. Test: both on an
-  S-b-style fit.
+  training record, and the plot draws the training and validation loss per fold when no other
+  nuisance model of the fit is a Super Learner (a fit that keeps the default Super Learner treatment
+  and censoring learners draws their panels instead; the report holds the fold records either
+  way). Test: both on an S-b-style fit, and the mixed case.
 - Every operation with `execution="refit"` (`refute`, `truncation_curve` on the longitudinal
   family, `calibration`, `risk_comparison`, `stability`, `targeting_curve`) clones and refits the
   learners, so it runs with a torch learner. The torch sweep kinds of section 4 (`TORCH_KINDS`)
