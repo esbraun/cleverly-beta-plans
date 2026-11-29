@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X80 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 101 | X80 Ratio trimming on the hazard path | claimed 2026-11-29; roadmap X80, refusal R-d1. Plan rev 6 `rows/X80/plan.md` (each regimen its own walk under a trim; study R = 1,200) (lmtp per-node trim carried to the hazard clever covariate; study `option-ratio-trim-hazard`); reviews `plan-review.md` (1 blocker, 3 majors), `plan-review-2.md` (2 majors) and `plan-review-3.md` (minors only), resolved; sources `rows/X80/sources.md` (plans #932: no source trims hazard weights) | cloud thread "Plan X80 ratio trimming on hazard path" | cleverly-tmle PR #892 in CI, merges on green (study `option-ratio-trim-hazard` registered: 57/57 cells pass, support rows `G65`; implementation reviews 1 to 4 and design reviews 1 to 4 done) |
+
 ### X116 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
