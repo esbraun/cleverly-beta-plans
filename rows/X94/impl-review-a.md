@@ -575,3 +575,26 @@ ran at.
 6. The quantified tuning claims in the docstring and the page cite no artifact in the repository;
    the evidence is only in `rows/X94/mlp-tuning/`. Name that directory and the recomputation
    (`an3.py`) in the PR body, or waive it with a reason.
+
+## Remediation of review 4 (230e07b67)
+
+| finding | outcome | note |
+| --- | --- | --- |
+| R4-m1 | adopted | 13 of 18 in the module docstring and on `nuisance-learners.md`; the commit message of d3582cc4f is not rewritten |
+| R4-m2 | adopted | "about 1.5 times per network fit on average, up to about 2 at n = 10,000; about 1.4 per cross-fitted TMLE fit with three networks at n = 2,000", in both places |
+| R4-m3 | adopted | the claim names the geometric mean of paired ratios, 41% (Friedman) and 17% (sines), and the Kang and Schafer law as about level (0.97, 2-SE interval 0.91 to 1.03); the page's paragraph is split in two to keep six sentences |
+| R4-m4 | adopted | "up to about 40% larger" in both `patience` entries and in the page's table |
+| R4-m5 | adopted | full title; read first-hand in arXiv:0804.2958v1 (title page and Section 1.4: $z \sim N(0, I_4)$, $y = 210 + 27.4 z_1 + 13.7(z_2 + z_3 + z_4) + \varepsilon$, $\pi = \mathrm{expit}(-z_1 + 0.5 z_2 - 0.25 z_3 - 0.1 z_4)$ and the four transformed covariates); the entry cites Section 1.4 and "not read first-hand" is gone |
+| R4-m6 | adopted | `test_predictions_use_the_fitted_activation` (both learners): fit SiLU, `set_params(activation="relu")`, assert `activation_ == "silu"` and bit-identical predictions; mutant (3) fails both cases |
+| R4-m7 | not in this pass | handled separately (the S-a re-pilot at the new defaults) |
+| nit 1 | adopted | "a SiLU network at `1e-3` had 3.8 times the error of one at `3e-3` (both at a patience of 20)" |
+| nit 2 | adopted | the page names the Kang and Schafer regression at n = 10,000 |
+| nit 3 | adopted | "a wider (128, 128) SiLU network and a deeper (64, 64, 64) ReLU network did no better", in both docstrings and the table |
+| nit 4 | adopted | `_checked_parameters` runs before the one-class return; `test_one_class_checks_the_settings` (activation, hidden, patience); with the check removed the three cases fail |
+| nit 5 | adopted | Farrell et al.: "Its class is ReLU networks, so it does not cover the default SiLU activation of those perceptrons either." |
+| nit 6 | not in this pass | for the PR body: name `rows/X94/mlp-tuning/` and `an3.py` as the evidence of the tuning figures |
+
+Checks: `CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 2 tests/unit/test_torch_mlp.py
+tests/unit/test_documentation_api.py` 374 passed; `test_documentation_prose.py` 25 passed;
+`ruff format` and `ruff check` over the tree clean; `mypy src/cleverly/learners/torch/mlp.py`
+clean.
