@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 | X116 | Technical reference: method pages | #807, #808, #809, #810, #812, #891 | 0f8877e |
 | 2026-11-29 | X128 | Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | #889 | dff7833 |
 | 2026-11-29 | X125 | Registered study of variable importance | #875, #888 | b6a82ff |
 | 2026-11-28 | X106 | Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | #684, #685, #686, #689, #692, #703, #713, #715, #716, #717, #718, #719, #726, #737, #739, #743, #794, #887 | b0e199f |
