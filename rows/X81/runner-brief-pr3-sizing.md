@@ -29,13 +29,13 @@ depend only on its frame number, so the shards together equal one run of frames 
 git clone https://github.com/esbraun/cleverly-tmle cleverly-tmle
 cd cleverly-tmle
 git checkout claude/x81-pr3
-git rev-parse --short=9 HEAD     # must print 69db14fff
+git rev-parse --short=9 HEAD     # must print afdf5ddfc
 git status -s                    # must print nothing
 git switch -c claude/x81-sizing-s1-<k>
 ```
 
-If HEAD is not `69db14fff`, check out that commit (`git checkout -B claude/x81-sizing-s1-<k>
-69db14fff`). Never run against another commit.
+If HEAD is not `afdf5ddfc`, check out that commit (`git checkout -B claude/x81-sizing-s1-<k>
+afdf5ddfc`). Never run against another commit.
 
 Build the venv. The container has `uv` and Python 3.13 but no venv:
 
@@ -58,7 +58,7 @@ nproc --all                                # record it; stop and report if below
 Check the design before the run. If anything fails, stop and report:
 
 ```bash
-python -m pytest -q tests/unit/test_adaptive_iptw_repeats_design.py 2>&1 | tail -2   # 38 passed
+python -m pytest -q tests/unit/test_adaptive_iptw_repeats_design.py 2>&1 | tail -2   # 39 passed
 ```
 
 ## Pilot
@@ -112,21 +112,18 @@ git commit -m "Sizing stage 1, shard $K: partial checkpoint" -m "Co-Authored-By:
 git push -u origin claude/x81-sizing-s1-$K
 ```
 
-If the frame count does not read, the file is mid-write. Push it at the next check instead.
-
 **Resume.** If the process stops before `1000 frames`, run the run command again unchanged. It
 fits only the frames the shard file lacks, so at most one 20-frame chunk is lost. Use the same
 `START:STOP`. Never narrow the range to the missing frames.
 
 - **The container was replaced.** Redo Setup, but check out your runner branch:
   `git fetch origin claude/x81-sizing-s1-$K && git checkout claude/x81-sizing-s1-$K`. Its
-  parent must be `69db14fff`. Then run the run command.
-- **The shard file does not read.** A kill can cut a write short.
-  - If you made a checkpoint push, restore that copy with
-    `git checkout origin/claude/x81-sizing-s1-$K -- $SHARD`, then rerun.
-  - Otherwise, move the broken file to `$HOME/x81-broken-$K.parquet` and rerun. This starts the
-    shard over.
-  - Report it either way.
+  parent must be `afdf5ddfc`. Then run the run command.
+- **A leftover temporary file.** The shard is written to a temporary file beside it and renamed
+  over it, so the shard file is always whole. A hard kill can leave a
+  `.sizing-shard-$K.parquet.*.tmp` file in the same folder. Delete it before you rerun or commit.
+- **The shard file still does not read.** This should not happen. Stop and report it. Do not
+  delete the file.
 
 Count each restart and record it.
 
@@ -170,7 +167,7 @@ git push -u origin claude/x81-sizing-s1-$K
    - `nproc --all`;
    - the pilot's CPU seconds per frame;
    - the run's wall and CPU time;
-   - restarts, and what was restored;
+   - restarts, and what was reused;
    - the four lines of the shard check, as printed.
 
 ## Stops
