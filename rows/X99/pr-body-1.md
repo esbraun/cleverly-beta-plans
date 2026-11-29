@@ -19,7 +19,6 @@ declared node (X99, part 1).
 Exact-law checks on discrete laws (`tests/discrete_law_blip.py`) with mutation controls, the
 stack, the sub-panel, the refusals, the record and an end-to-end fit.
 
-Docs-waiver: docs/api/plotting.md: the plot signatures are unchanged; the redirect is described in the plots guide
 Docs-waiver: docs/technical-reference/longitudinal-tmle.md: from_node serves only BlipProjection, whose page describes it
 Docs-waiver: docs/user-guide/data-design.md: the known-mechanism slice is internal to the sub-panel and changes no declaration
 Docs-waiver: docs/user-guide/longitudinal-plans.md: no plan, regimen or LTMLE output changes
