@@ -471,11 +471,16 @@ no package trims hazard weights, section 0).
   design review 2's figures). The pre-read: each positive's pilot bias and each control's pilot
   offset must lie within 0.12 SD, and the declared $R$ must be the rule's at the pilot values,
   raised if the rule asks. The controls' joint floor is rule (iv), not 0.90 each. Below the
-  ceiling the rule only raises $R$, and raising $R$ loosens every equivalence check, so the rule
-  is always met: by $R = 4{,}600$ with every bias and offset at 0.12 SD. A bias or offset above
-  the ceiling is a finding before the run: it takes the end of a red gated row (D1 to D3, and
-  the row returns to plan review) without a run, and neither $R$ nor a tolerance moves to pass
-  it.
+  ceiling the rule only raises $R$, and raising $R$ loosens every equivalence check. The rule is
+  met by $R = 4{,}600$ when every bias and offset is 0.12 SD; a spread between cells inside the
+  ceiling can need more, or leave no count up to 50,000 (the pooled reading shares one
+  heterogeneity bound, and under correlation one a spread between cells is not pilot noise;
+  design review 3 S1), and the cap applies: **$R_{\max} = 4{,}600$**, declared as `R_MAX` in
+  `regenerate.py`. A bias or offset above the ceiling, a rule count above $R_{\max}$, or no
+  count, is a finding before the run: it takes the end of a red gated row (D1 to D3, and the row
+  returns to plan review) without a run, and neither $R$ nor a tolerance moves to pass it. The
+  design test asserts the cap in its pre-read and pins witnesses on synthetic pilot tables that
+  are never committed: alternating ±0.05 SD needs 18,400 and ±0.06 SD has no count.
 - **Red-cell reading**, declared in the study's `regenerate.py` before any run. It gates 17 rows:
   the 8 `hazard_trim_point` positives, the 4 `hazard_trim_necessity` controls, the 4
   `hazard_trim_necessity` positives and the primary truth row
@@ -617,7 +622,13 @@ The option adds no result class, target family, estimand or engine; it adds supp
 1. Plan review of rev 2 (repeat review, narrow) and remediation.
 2. Implementation on cleverly-tmle `claude/project-thread-0era73`, witnesses first.
 3. Implementation review and remediation.
-4. Study declaration, design review, pilot, declared run, registration.
+4. Study declaration, design review, pilot, declared run, registration. Registration runs the
+   binding search for the subject and commits its `tests/canonical/clause-bindings.csv` rows with
+   the registration: a witness or a stated reason for every clause the study uses, including
+   `hazard_trim_necessity`/`limit equivalent` and the bias role rule's `bias equivalent` and
+   `bias discriminated`. The rows cannot land earlier: the binding test requires a registered
+   subject with committed property replicates, and the witness is found on the run's rows
+   (design review 3 N1).
 5. Docs review, PR, merge.
 
 No dependency on X81 or X75. Fix-18 touches the classifier ratio route, not the hazard path.
