@@ -137,3 +137,23 @@ One dated entry per step, newest last.
     19 skipped (the pilot readings); method evidence `-k "DeclaredRules or PropertyDifferential"`
     10 passed; evidence property helpers, both limit-coverage registries, runner parity: 423
     passed. Not run: full or fast suite, `nox -s docs`.
+- 2026-11-29: design review remediated (table appended to `design-review.md`); cleverly-tmle
+  `claude/project-thread-0era73` pushed, head 8f1c709: c591c04 (`node_one_only` mutation control
+  of the held hand check), 8f1c709 (declaration: no finite-sample owner-row end, every red gated
+  row a defect suspect; D2 *no bias at 4n* reading; primary truth row gated and named, 17 gated
+  rows; control-limit check at 5 SE with sign, post-run and pre-read in the design test; node-2/3
+  share cells dropped, 57 property cells; per-horizon limit "fixed by the walk"; plug-in
+  diagnostics and the 3.2 SD probe gap stated). Plan rev 5 section 5 rewritten in place, not
+  committed.
+  - Numbers: 13 gated positives 0.9988 at 0.05 SD, 0.967 at 0.08; family false red (13 positives
+    + 4 controls with limit checks) 0.0012 and 0.033; limit check 1 - 5.7e-7 on its limit, 0.90 to
+    0.118 SD offset; D2 shrinking 0.935, no bias at 4n 0.935 for a chance red, false 1.2e-27.
+  - Validation: ruff format and check over the tree clean; mypy clean (283 files); design,
+    witness, trim-hazard, study provenance, seed roots, registry: 581 passed, 24 skipped (pilot
+    and post-run readings); method evidence `-k "DeclaredRules or PropertyDifferential"` 10
+    passed; S3 and pre-read exercised on temporary fake tables (on-limit passes, wrong sign and
+    far offset fail; files removed); 2-replicate primary smoke into scratch wrote 6 artefacts and
+    a manifest (truth row red at 2 replicates, as the README says). Not run: full or fast suite,
+    `nox -s docs`, pilot, declared run.
+  - Open: the sibling `option-ratio-trim` `regenerate.py` carries the same finite-sample
+    owner-row text (out of scope; ask for the coordinator).
