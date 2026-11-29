@@ -1,6 +1,6 @@
 """X99 plan design numbers: laws P and Q at node 2, the exact EIF, and its Gateaux check.
 
-Run: python rows/X99/design_numbers.py  (numpy, scipy; about 15 s). Plan rev 4, sections 2.4 and 5.
+Run: python rows/X99/design_numbers.py  (numpy, scipy; about 20 s). Plan rev 5, sections 2.4 and 5.
 Part 1 prints the truths, the IC SDs, the later-node-drop SE ratio and the complete-case bias.
 Part 2 checks the derived EIF of section 2 against a complex-step Gateaux derivative of the
 functional computed from the trajectory table of law Q (pre-node censoring), at every point.
@@ -236,8 +236,57 @@ def pass_probabilities():
               f"joint row {_cp_band_pass(R,0.95):.6f}, family of 49 {family_pass(R):.3f} "
               f"(shipped calibration_pass spread, c = R/(2(R-1)): {family_pass(R,R/(2.0*(R-1))):.3f})")
     print("  pilot SD of r-hat: R_p=400",round(np.sqrt(C_ANCHOR/400),4),"R_x=2000",round(np.sqrt(C_ANCHOR/2000),4))
+    for (c,rho),(m,sd,pr,ps) in dispersion_step().items():
+        print(f"  step 4 at c={c}, rho={rho}: row c-hat mean {m:.3f} SD {sd:.3f}; P(raise) {pr:.3f}, P(stop) {ps:.2e}")
+    for r,(p,pse,pcov,joint) in confirmation_rates().items():
+        print(f"  step 3 per-row confirmation at uniform r={r}: SE-ratio row {p:.4f} (SE leg {pse:.4f}, coverage leg {pcov:.4f}); joint row df5 {joint[5]:.4f} df8 {joint[8]:.4f}")
     for k,(a,b_) in pilot_path().items():
         print(f"  cell of {k} rows at r=1: P(plug-in<0.90 | pilot 400) {a:.3f}, P(<0.90 | extended 2000) {b_:.4f}")
+
+C_RAISE=0.5807   # family_pass(4000, c) = 0.95 at this c (root 0.58066)
+C_STOP=0.6387    # family_pass(4400, c) = 0.95 at this c (root 0.63873)
+
+def _chat_rows(c,Rx=2000,B=200,reps=200,seed=7):
+    """One row's c-hat = R_x times the bootstrap variance of its SE-ratio estimate, over simulated
+    extended pilots whose true c is about `c` (normal estimates, lognormal reported SE whose spread
+    adds c - 0.5 to the normal-theory 0.5). Returns the simulated c-hat values."""
+    rng=np.random.default_rng(seed); v=np.sqrt(max(c-0.5,0.0)); out=[]
+    for _ in range(reps):
+        th=rng.normal(0,1,Rx); se=np.exp(rng.normal(0,v,Rx)-v*v/2)
+        idx=rng.integers(0,Rx,(B,Rx)); r=se[idx].mean(1)/th[idx].std(1,ddof=1)
+        out.append(Rx*r.var(ddof=1))
+    return np.array(out)
+
+def dispersion_step(cs=(0.50,0.572),rows=42,rhos=(0.0,0.5,1.0)):
+    """Step 4: pooled c-hat (the mean of the 42 rows' c-hat). P(raise: c-hat > C_RAISE) and
+    P(stop: one-sided 99% lower bound c-hat - z_0.99 SD(c-hat) > C_STOP), normal approximation of
+    the pooled c-hat with the simulated row mean and SD and an inter-row correlation rho."""
+    from scipy.stats import norm
+    z=norm.ppf(0.99); out={}
+    for c in cs:
+        ch=_chat_rows(c); m,sd=ch.mean(),ch.std(ddof=1)
+        for rho in rhos:
+            sp=sd*np.sqrt((1+(rows-1)*rho)/rows)
+            out[(c,rho)]=(m,sd,norm.sf((C_RAISE-m)/sp),norm.sf((C_STOP+z*sp-m)/sp))
+    return out
+
+def confirmation_rates(rs=(1.0,0.97,0.96,0.95),Rx=2000,c=C_ANCHOR,tests=91):
+    """Step 3, per leg at level 1 - 0.01/91 (42 SE-ratio rows with two legs each, 7 joint rows): an
+    SE-ratio row is confirmed when its interval of the SE ratio excludes 1 or its exact coverage
+    interval excludes 0.95; a joint row when its exact coverage interval excludes 0.95. Rates at a
+    uniform true SE ratio r (legs independent)."""
+    from scipy.stats import norm, chi2, binom, beta as B
+    a=0.01/tests; z=norm.ppf(1-a/2); sd=np.sqrt(c/Rx)
+    k=np.arange(Rx+1)
+    lo=np.where(k>0,B.ppf(a/2,np.maximum(k,1),Rx-k+1),0.0); hi=np.where(k<Rx,B.ppf(1-a/2,k+1,np.maximum(Rx-k,1)),1.0)
+    excl=(lo>0.95)|(hi<0.95)
+    out={}
+    for r in rs:
+        pse=norm.cdf((1-r)/sd-z)+norm.sf((1-r)/sd+z)  # interval r-hat +- z sd excludes 1
+        cov=2*norm.cdf(1.959964*r)-1; pcov=float(binom.pmf(k,Rx,cov)[excl].sum())
+        joint={df:float(binom.pmf(k,Rx,1-chi2.sf(r*r*chi2.ppf(0.95,df),df))[excl].sum()) for df in (5,8)}
+        out[r]=(1-(1-pse)*(1-pcov),pse,pcov,joint)
+    return out
 
 def m14_gap(shift_w=0.4):
     """M14 on law Q, node 2, exactly: node-3 initial = true Qbar3 on the logit scale + 0.3 + shift_w*W;
