@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 4, 2026-11-29
+Rev 6.1, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -635,7 +635,7 @@ list of `tests/tiers.py` that its subject requires and stays inside `tests/ci-bu
 | B8 | pre-node stage on Q: **M9** complete case (stage B replaced by the sub-panel means of $w\varphi\hat\gamma^{*}_t$ and $w\varphi\varphi^\top$ with weights $w^{\mathrm{obs}}$ only, no $1/\hat{\bar\pi}$, for both $b_n$ and $M_n$) fails B1 by the exact bias (intercept $-0.035$, $A_1$ $+0.035$ at node 2; `design_numbers.py`); **M10** $D_{\mathrm{pre}}$ dropped from the curve fails B2; **M11** $\bar\pi_{s-1}$ in place of $\bar\pi_s$ in the curve fails B2. Reductions: with no censoring before $t$, stage B run anyway equals the skipped path to `tol`, and the curve equals the shipped `_influence` $\beta$ block to `REDUCTION_TOL` (`rtol=1e-10`, `atol=1e-12`: $M_n^{-1}b_n$ and the shipped $2p$ solve, `msm.py:971-978`, agree in algebra, not in floating point) | the pre-node terms and their index |
 | B9 | node 1 equals `LTMLE({c: (c, r, ..., r)}, msm=MSM(<same design>))` to `REDUCTION_TOL`, estimate and curve, in sample and at five folds, on P with censoring | the reduction to the shipped estimator |
 | B10 | on S, every node's coefficients equal `StructuralNestedMean(blip_features=<same>)` to 1e-9 for $w = 1$ and $w = 1 + 0.5W$; on P0 (P without censoring; `StructuralNestedMean` refuses censored data, `structural.py:1645-1646`) the two fits differ by the law module's closed form to 1e-9; at the last node of P0, `BlipProjection` with $w = g_K(1 - g_K)$ (the law's known $g$, as a known weight) equals the law module's SNM limit to 1e-9 (at the last node the orthogonal moment of [LS] solves $E[g(1-g)\varphi(\gamma - \varphi^\top\psi)] = 0$) | the related comparison of part (b) on exact laws |
-| B11 | remainder. Post-node, on P: $g_0$ with a wrong $\bar Q$ (main-terms logistic) and $\bar Q_0$ with a wrong $g$ are each exact to 1e-9. Pre-node, on Q: (i) a wrong $\hat\pi_{<t}$ (main terms without $A_1$) with saturated stage-B regressions and (ii) wrong stage-B regressions (main terms) with $\pi$ right are each exact to 1e-9. With all wrong (fixed logit perturbations $\delta$), the error equals $M^{-1}(\mathcal R_{\mathrm{post}} + \mathcal R_{\mathrm{pre}} + \mathcal R_\times)$ from the law module to 1e-9 on Q, and halving $\delta$ divides it by $4 \pm 0.3$. Loss-weight mutations, which an oracle fit cannot see: **M14** stage A's loss weight without $\kappa$, under a node-3 initial $\bar Q$ off by `logit + 0.3 + 0.4 W` on Q, fails B1 at node 2 by $-0.0070$ on the intercept (0.13 SD at $n = 4000$; `design_numbers.m14_gap`), while the $\kappa$-weighted fit stays exact. The shift must leave the fluctuation span: a constant shift is removed by the intercept of $\varphi_t$ whatever the loss weight (gap 0, `m14_gap(0)`), and $W$ is read by $\kappa$ and not by $\varphi_2$. **M15** stage B's loss weight at $\hat{\bar\pi}_{s-1}$, under branch (ii), fails B1 at node 2 by $-0.014$ on the intercept and $+0.015$ on $A_1$ (0.26 and 0.24 SD; `m15_gap`); on El at node 2, **M17** the censoring factor alone (`censoring_factor_observed`) in place of the product fails B1 under branch (ii) by $+0.0064$ on $A_1$ and B2 at oracle nuisances by 0.20, and **M20** the competing factor alone (`competing_observed`) fails B1 by $+0.016$ on $A_1$ and B2 by 0.33, while the product is exact (`design_numbers.el_numbers`). Branch (i) is checked under the padded clip of section 2.5 (`b11_i_clip`: 0; unpadded $3.7 \times 10^{-5}$). Each gap is computed by `tests/discrete_law_blip.py` and asserted against its floor (1e-3; the B2 gaps against 1e-3 at a support point) by the exact-law module of the PR that ships the mutation, before the mutation's own test: M14, M15 in PR 2, M17, M20 in PR 3. A missed floor redesigns the law, not the test | a first-order term hiding inside the remainder; a loss weight that only a wrong nuisance exposes |
+| B11 | remainder. Post-node, on P: $g_0$ with a wrong $\bar Q$ (main-terms logistic) and $\bar Q_0$ with a wrong $g$ are each exact to 1e-9. Pre-node, on Q: (i) a wrong $\hat\pi_{<t}$ (main terms without $A_1$) with saturated stage-B regressions and (ii) wrong stage-B regressions (main terms) with $\pi$ right are each exact to 1e-9. With all wrong (fixed logit perturbations $\delta$), the error equals $M^{-1}(\mathcal R_{\mathrm{post}} + \mathcal R_{\mathrm{pre}} + \mathcal R_\times)$ from the law module to 1e-9 on Q, and halving $\delta$ divides it by $4 \pm 0.3$. Loss-weight mutations, which an oracle fit cannot see: **M14** stage A's loss weight without $\kappa$, under a node-3 initial $\bar Q$ off by `logit + 0.3 + 0.4 W` on Q, fails B1 at node 2 by $-0.0070$ on the intercept (0.13 SD at $n = 4000$; `design_numbers.m14_gap`), while the $\kappa$-weighted fit stays exact. The shift must leave the fluctuation span: a constant shift is removed by the intercept of $\varphi_t$ whatever the loss weight (gap 0, `m14_gap(0)`), and $W$ is read by $\kappa$ and not by $\varphi_2$. **M15** stage B's loss weight at $\hat{\bar\pi}_{s-1}$, under branch (ii), fails B1 at node 2 by $-0.014$ on the intercept and $+0.0145$ on $A_1$ (0.26 and 0.24 SD; `m15_gap`); on El at node 2, **M17** the censoring factor alone (`censoring_factor_observed`) in place of the product fails B1 under branch (ii) by $+0.0064$ on $A_1$ and B2 at oracle nuisances by 0.20, and **M20** the competing factor alone (`competing_observed`) fails B1 by $+0.016$ on $A_1$ and B2 by 0.33, while the product is exact (`design_numbers.el_numbers`). Branch (i) is checked under the padded clip of section 2.5 (`b11_i_clip`: 0; unpadded $3.7 \times 10^{-5}$). Each gap is computed by `tests/discrete_law_blip.py` and asserted against its floor (1e-3; the B2 gaps against 1e-3 at a support point) by the exact-law module of the PR that ships the mutation, before the mutation's own test: M14, M15 in PR 2, M17, M20 in PR 3. A missed floor redesigns the law, not the test | a first-order term hiding inside the remainder; a loss weight that only a wrong nuisance exposes |
 | B12 | stack: `covariance()` equals the empirical covariance of the stacked curves; the node-1/node-2 covariance on P is nonzero (at least 0.05 in correlation); a block-diagonal mutation fails | the joint covariance |
 | B13 | cross-fitting and fold purity: each sub-panel split is the full split restricted (a fresh draw fails); no fold solves a fluctuation (inherited, `tests/unit/test_cross_fitted_longitudinal_msm.py`). For each fold $k$, replacing the outcomes and censoring indicators (before $t$ included) of fold $k$'s held-out rows leaves `MSMRegimenFit.fold_first[k]` and stage B's fold-$k$ initial fits unchanged to 1e-12, compared on fold $k$'s training rows, which both sub-panels hold. The replacement changes which rows enter the sub-panel and so the scalar of `subset`'s weight renormalisation (`data.py:2515-2580`); the check therefore runs with uniform $w^{\mathrm{obs}}$, where the renormalisation leaves every weight at 1, and again with non-uniform $w^{\mathrm{obs}}$ and unpenalised `GLM` learners, which that scalar does not move; **M18** $\kappa$ in the stage-A learners' observation weights (rev 1's construction) and **M19** stage B's initial fits regressed from the targeted stage-A values (also rev 1) each break it. Stage B's pooled score is solved on all rows, and a fold-local stage-B fluctuation leaves it unsolved by more than 1e-4 | the [DWHS] construction in both stages |
 | B14 | weights and clusters: B1 under observation weights; with `id=` the variance sums the curve within clusters, and dropping the cluster changes it by more than 10% on a law with a shared cluster effect (the W8 pattern of `StructuralNestedMean`) | the curve's unit |
@@ -692,7 +692,7 @@ gated row (one $n$ per study record), ten folds.
 | K-cf | K; saturated `GLM`s, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
 | S-cf | S; identity-link linear `GLM`s for $Y$, logistic mechanisms | 7 + 1 | calibration; and the SNM comparison below |
 | V-cf | V; saturated `GLM`s | 5 + 1 | calibration (survival) |
-| N-sl | N; Super Learner (main-terms GLM, degree-2 logistic, shallow regularized booster: depth 2, 100 iterations, early stopping) for $\bar Q$; degree-2 logistic mechanisms, including $C_1$; stage-B `pseudo_learner` a Super Learner of main-terms and degree-2 linear regressions, a spline member, and the same shallow regularized booster (`guide/studies.md`, Design rules). The spline member is study code, not a shipped learner: in `tests/studies/blip_projection.py`, an sklearn pipeline that selects the $W_1$ column of the stage-B design by position, expands it with a cubic `SplineTransformer` (knots $-1, -0.5, 0, 0.5, 1$), multiplies the expansion by the four $(W_2, A_1)$ indicators, and fits `LinearRegression` | 5 + 1 | calibration with learned nuisances, pre-node stage included. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$; the best quadratic leaves 39% of the variance of $\sin(\pi W_1)$ on $U(-1,1)$ and the spline basis $1.3 \times 10^{-4}$ (`design_numbers.sine_miss`). N's $C_1$ model is inside the degree-2 logistic class, so $\hat\pi$ is root-$n$; the library is not consistent, and the cell rests on a computed bound instead (section 2.6). The design test computes, by Gauss-Legendre on N, the miss $\|R_\infty - R_0\|_2$ of the spline member's limit for each stage-B component, and bounds the $\hat\pi$-estimation term the boxed curve omits by Cauchy-Schwarz, $|\Gamma| \le \|S\|\,\|R_\infty - R_0\|_2$ with $S$ the $\hat\pi$ score direction, at $(1 + \delta)$ times that member's miss for the library (the Super Learner oracle inequality bounds the library's $L_2$ miss, not its direction, so the bound goes through the norm). It requires the implied limiting SE ratio, a ratio of SDs as everywhere in section 5, within 0.01 of 1. A misspecified stage B is D-R's question, gated on bias |
+| N-sl | N; Super Learner (main-terms GLM, degree-2 logistic, shallow regularized booster: depth 2, 100 iterations, early stopping) for $\bar Q$; degree-2 logistic mechanisms, including $C_1$; stage-B `pseudo_learner` a Super Learner of main-terms and degree-2 linear regressions, a spline member, and the same shallow regularized booster (`guide/studies.md`, Design rules). The spline member is study code, not a shipped learner: in `tests/studies/blip_projection.py`, an sklearn pipeline that selects the $W_1$ column of the stage-B design by position, expands it with a cubic `SplineTransformer` (knots $-1, -0.5, 0, 0.5, 1$), multiplies the expansion by the four $(W_2, A_1)$ indicators, and fits `LinearRegression` | 5 + 1 | calibration with learned nuisances, pre-node stage included. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$; the best quadratic leaves 39% of the variance of $\sin(\pi W_1)$ on $U(-1,1)$ and the spline basis $1.3 \times 10^{-4}$ (`design_numbers.sine_miss`). N's $C_1$ model is inside the degree-2 logistic class, so $\hat\pi$ is root-$n$; the library is not consistent, and the cell rests on a computed bound instead (section 2.6). The omitted term is $\Gamma^\top\psi_\pi$, with $\psi_\pi$ the influence function of the $d$ parameters of the $C_1$ model and $\Gamma$ the $q \times d$ matrix $\Gamma_{jk} = E_{P_X}[S_k(X)(R_{0,j} - R_{\infty,j})(X)]$ over the full baseline law, $S$ the $\hat\pi$ score direction. The Super Learner oracle inequality controls the miss in the norm of the stage-B training loss, rows with $C_1 = 1$ under the observation weights, whose density relative to $P_X$ is $\pi(X)/P(C_1 = 1)$; so Cauchy-Schwarz is applied under that measure, $|\Gamma_{jk}| \le \|\tilde S_k\|_{\mathrm{tr}}\,\|R_{0,j} - R_{\infty,j}\|_{\mathrm{tr}}$ with $\tilde S = S\,P(C_1 = 1)/\pi$. In the $n \to \infty$ limit the library's limiting risk is at most the spline member's, so the member's miss in the training norm bounds the library's (no $\delta$ is needed). The design test computes, by Gauss-Legendre on N, each component's member miss and each $\|\tilde S_k\|_{\mathrm{tr}}$, hence a bound $\bar\Gamma$ on $|\Gamma|$ entrywise, carried to the coefficients as $|M^{-1}|\,\bar\Gamma$ with entrywise absolute values, so that the signs of $M^{-1}$ cannot cancel; for each coefficient, with $g$ its row of $|M^{-1}|\bar\Gamma$, $\mathrm{SD}(\Gamma^\top\psi_\pi) \le \bar\sigma = \sqrt{g^\top|\mathrm{Var}\,\psi_\pi|\,g}$. The spline member's limit $R_\infty$ is its weighted least-squares projection under the training measure; the $1.3 \times 10^{-4}$ of `sine_miss` is unweighted under $U(-1,1)$ and only shows the basis can fit $\sin(\pi W_1)$. By the triangle inequality the limiting SE ratio $\mathrm{SD}(\mathrm{IF}) / \mathrm{SD}(\mathrm{IF} + \Gamma^\top\psi_\pi)$, a ratio of SDs as everywhere in section 5, lies in $[\mathrm{SD}(\mathrm{IF})/(\mathrm{SD}(\mathrm{IF}) + \bar\sigma), \mathrm{SD}(\mathrm{IF})/(\mathrm{SD}(\mathrm{IF}) - \bar\sigma)]$, and the test requires both ends within 0.01 of 1 for every N-sl coefficient. A misspecified stage B is D-R's question, gated on bias |
 | D-Q | P; main-terms logistic $\bar Q$ (wrong), saturated $g$ | 5 | bias within $\pm 0.10$ SD (99% interval): double robustness, $g$ right |
 | D-g | P; saturated $\bar Q$, main-terms logistic $g$ without $L_2$ (wrong) | 5 | bias within $\pm 0.10$ SD: $\bar Q$ right |
 | D-$\pi$ | Q; saturated $\bar Q$, $g$ and stage-B regressions; main-terms logistic $\hat\pi_{<t}$ for $C_1$ without $A_1$ (wrong) | 5 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness, $R$ right |
@@ -710,7 +710,7 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
 
 ### 5.4 Replications and pass probabilities
 
-- **Calibration cells: R = 4,000, ceiling 4,400.** Sizing follows `guide/studies.md` "Sizing" at
+- **Calibration cells: R = 4,400, fixed.** Sizing follows `guide/studies.md` "Sizing" at
   SE ratio $r = 1$ and nominal coverage for every row, with $r$ the mean reported SE over the
   empirical SD (`tests/studies/evidence/performance.py:157`). There are 49 calibration rows: 42
   coefficient rows, each read by the SE-ratio rule (the 99% interval of the ratio inside [0.93, 1.07])
@@ -719,45 +719,107 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
   estimate is modelled as $\sqrt{c/R}$ with $c = 0.572$, the value that reproduces the guide's
   R = 2,400 point and the most conservative of its three, as `rows/X5/plan.md` 5.1 does; the
   coverage half and the joint rows are the shipped `calibration_pass` and
-  `joint_band_pass_probability` (`tests/studies/repeated_sizing.py:302`, `:411`). At $r = 1$ a row
-  passes with probability 0.99895 at R = 4,000, the 7 joint rows together with probability 1.000,
-  and the family of 49 with probability 0.957 (0.885 at 3,600; 0.990 with the shipped normal spread
-  $c = R/(2(R-1))$; `design_numbers.pass_probabilities`). R = 4,000 is the smallest multiple of 400
-  that reaches 0.95. A cell whose SE is about 2% low can turn any of its rows red; that is what the
+  `joint_band_pass_probability` (`tests/studies/repeated_sizing.py:302`, `:411`). At $r = 1$ the
+  family of 49 passes with probability 0.957 at R = 4,000 and 0.985 at R = 4,400 (0.885 at 3,600;
+  0.997 at 4,400 with the shipped normal spread $c = R/(2(R-1))$; `design_numbers.pass_probabilities`).
+  The pilots cannot apply the arm-pooled predictive rule (next bullet), so the guide's fallback
+  sizes each cell at target with a family product of at least 0.95, and names no smallest R. Every
+  calibration cell runs at R = 4,400, which the budget prices, rather than 4,000 with a raise: the
+  extra 400 keeps the product at or above 0.95 for up to five rows at $c \le 0.783$, three at
+  $c \le 0.835$, or one at $c \le 0.986$, with the rest at 0.572 (`design_numbers.tolerance_limits`),
+  so no raise branch is needed. Beyond those limits the family falls below 0.95 (three rows at 0.90
+  give 0.927); the per-row guard of step 4 is what reads that case. A cell whose SE is about 2% low can turn any of its rows red; that is what the
   bands are for, and R is not sized against it.
 - **The pilot path, fixed now.** The pilots (R_p = 400 per calibration cell) leave the SD of $\hat r$
   at 0.038, more than half the band's half-width, so the arm-pooled predictive rule cannot size the
   family, and the guide's fallback applies: size at target (above), extend the pilot of a cell whose
   plug-in pass probability is below 0.90, and diagnose a confirmed departure before the declaration.
   The steps:
-  1. *Plug-in.* Each cell's plug-in pass probability at R = 4,000 is the product over its rows of
-     `calibration_pass` at the row's pilot $\hat r$ (SE/SD), at $c = 0.572$. At $r = 1$ it falls
-     below 0.90 with probability 0.987 to 1.000 per cell, so every cell is in effect extended, and
-     the budget prices that.
-  2. *Extended pilot.* A cell below 0.90 is piloted once more at R_x = 2,000 on its own seed stream
-     (`x99-extpilot`), SD of $\hat r$ 0.017. There is no second extension.
-  3. *Confirmation and stop.* A departure is confirmed when the cell's pooled $\hat r$ (the mean
-     over its rows on the extended pilot) has a bootstrap interval at level $1 - 0.01/7$ that
-     excludes 1, the shipped 0.99 level split over the 7 cells by the union bound, as
-     `repeated_sizing.py` allocates family-wise failure. A confirmed departure stops the declaration
-     for diagnosis; R is never raised for it. An unconfirmed cell is declared at R. The plug-in
-     after the extension is reported, not read: at $r = 1$ it is still below 0.90 with probability
-     0.71 to 0.92, because 2,000 draws cannot resolve the plug-in, which is why the guide confirms a
-     departure rather than re-reading the plug-in.
-  4. *Dispersion and ceiling.* The design test re-estimates $c$ by bootstrap of the extended-pilot
-     SE-ratio estimates. If it exceeds 0.572, R is the smallest multiple of 400 at which the family
-     reaches 0.95 at that $c$, up to the ceiling R_max = 4,400 (reached at $c = 0.639$; R = 4,000
-     holds to $c = 0.581$). A $c$ that needs more than R_max stops the declaration for diagnosis.
-  The rule, the threshold 0.90, R_x, the confirmation level and R_max are fixed now and do not
-  change after a pilot is seen.
+  1. *Plug-in.* Each cell's plug-in pass probability at R = 4,400 is the product over its rows of
+     `design_numbers.se_row_pass` at the row's pilot $\hat r$ (SE/SD) and $c = 0.572$, times the
+     shipped coverage half of `calibration_pass`. At $r = 1$ it falls below 0.90 with probability
+     0.989 to 0.999 per cell (`design_numbers.pilot_path`, seed 99), so the extension is made
+     unconditional: every calibration cell gets it, which also gives every row a 2,000-draw
+     estimate for step 4. The plug-in is reported.
+  2. *Extended pilot.* Every calibration cell is piloted once more at R_x = 2,000 on its own seed
+     stream (`x99-extpilot`), SD of $\hat r$ 0.017. There is no second extension. The plug-in on the
+     extended pilot is reported, not read: at $r = 1$ it is still below 0.90 with probability 0.56
+     to 0.82, because 2,000 draws cannot resolve it.
+  3. *Confirmation, per row.* As `rows/X5/plan.md` 5.1 does, each row is read alone, never pooled,
+     with a Bonferroni bound over every leg: 91 legs (each of the 42 SE-ratio rows has an SE-ratio
+     leg and a coverage leg; each of the 7 joint rows a coverage leg), each at level $1 - 0.01/91$.
+     An SE-ratio row is confirmed departed when its normal interval $\hat r \pm 3.868\,\mathrm{SE}$
+     excludes 1, with SE the delta-method SE of step 4 ($\mathrm{sd}(\psi)/\sqrt{R_x}$ for the row; a
+     percentile bootstrap cannot reach a two-sided tail of $5.5 \times 10^{-5}$ without about 182,000
+     resamples, and X5 5.1 reads its leg in bootstrap SDs the same way), or
+     its exact coverage interval excludes 0.95; a joint row when its exact coverage interval (of
+     $1\{T \le \chi^2_{df,0.95}\}$ on the extended draws) excludes 0.95. At $r = 1$ the family
+     confirms falsely with probability at most 0.01. At a uniform true $r$ of 0.97, 0.96 and 0.95 an
+     SE-ratio row is confirmed with probability 0.026, 0.092 and 0.247, and a joint row with
+     probability 0.14-0.32, 0.46-0.76 and 0.81-0.97 for $df = 5$ to 8
+     (`design_numbers.confirmation_rates`).
+  4. *Dispersion stops.* R does not move. The 42 rows come from the 7 calibration cells, each on
+     its own seed stream, and are paired by replicate index $i = 1, \dots, R_x$; the cells are
+     independent, so the paired $q_i$ below are iid. For each row and replicate $i$ the study
+     computes the delta-method influence of $\hat r = \overline{SE}/s$,
+     $\psi_i = (SE_i - \overline{SE})/s - \hat r\,((\theta_i - \bar\theta)^2 - s^2)/(2s^2)$, with $s$
+     the row's empirical SD at ddof 1. Two stops read it:
+     - *Pooled.* $q_i$ is the mean of $\psi_i^2$ over the 42 rows, $\hat c = \bar q$, and
+       $\mathrm{SE}(\hat c) = \mathrm{sd}(q)/\sqrt{R_x}$ with $\mathrm{sd}$ at ddof 1; averaging over
+       rows within a replicate carries their correlation, so none is assumed. It stops when
+       $\hat c - 2.326\,\mathrm{SE}(\hat c) > 0.6387$ (the root of family pass 0.95 at R = 4,400 is
+       0.63873).
+     - *Per row.* Each row's $\hat c_j$ is the mean of its $\psi_i^2$ over replicates, and the
+       plug-in family $\prod_j$ `se_row_pass`$(4400, \max(0.572, \hat c_j))$ times the shipped
+       coverage and joint halves is formed, X5 5.1's per-row reading. It stops when that plug-in is
+       below 0.92. The threshold sits below 0.95 to absorb the pilot noise of $\hat c_j$: at 0.95 a
+       correlated null stops 0.025 of the time, at 0.92 0.004.
+     Step 3 does not guard dispersion: it reads each row's SE ratio and coverage, and a row with
+     high $c$ and $r = 1$ passes it. `design_numbers.dispersion_step` runs both stops end to end on
+     simulated extended pilots with log-normal reported SEs (rows perfectly correlated, the worst
+     case for a pooled mean, or independent), and gives each rate with its Clopper-Pearson 99% upper
+     bound:
+
+     | case | family at 4,400 | pooled stop | per-row stop | either |
+     | --- | --- | --- | --- | --- |
+     | $c = 0.572$, correlated (4,000 pilots) | 0.985 | 0 (< 0.0012) | 0.0037 (< 0.0067) | 0.0037 (< 0.0067) |
+     | $c = 0.572$, independent | 0.985 | 0 (< 0.0046) | 0 (< 0.0046) | 0 (< 0.0046) |
+     | $c = 0.50$, correlated | 0.997 | 0 (< 0.0046) | 0 (< 0.0046) | 0 (< 0.0046) |
+     | $c = 0.6387$, correlated (2,000 pilots) | 0.950 | 0 (< 0.0023) | 0.22 | 0.22 |
+     | $c = 0.70$, correlated | 0.884 | 0.08 | 0.76 | 0.76 |
+     | $c = 0.75$, correlated | 0.799 | 0.52 | 0.97 | 0.97 |
+     | five rows at 0.75, 37 at 0.572 | 0.960 | 0 | 0 | 0 |
+     | three rows at 0.90, 39 at 0.572 | 0.927 | 0 | 0.52 | 0.52 |
+     | one row at 1.20, 41 at 0.572 | 0.890 | 0 | 0.88 | 0.88 |
+
+     The pooled stop alone is conservative: at the boundary it stops less than 0.0023 of the time,
+     and it misses concentrated dispersion entirely. The per-row stop catches most of that, three
+     rows at 0.90 about half the time. Neither is a guarantee of the 0.95 product: a missed case
+     raises the gated run's false-fail chance and cannot make a gate pass wrongly. The per-row
+     $\hat c_j$ are reported beside the pooled value. The design test reruns the simulation and
+     requires, for the combined rule, a Clopper-Pearson 99% upper bound of at most 0.01 at
+     $c = 0.572$ with rows perfectly correlated (4,000 pilots), and for the pooled stop alone at
+     most 0.01 at the boundary $c = 0.6387$ (2,000 pilots); it prints the rates at 0.70 and 0.75.
+  5. *Exits.* A stop at step 3 or step 4 has two exits: a code fix, after which the pilots and the
+     extended pilots are rerun on fresh seed streams; or a design change (a learner, a law or a
+     cell), under a fresh declaration that states it. A stop is never answered by raising R, and
+     never routed to an owner row.
+  The rule, the threshold 0.90, R_x, the confirmation level, the two stop thresholds and R are fixed
+  now and do not change after a pilot is seen.
 - **Joint Wald rows.** Each replicate's statistic is $T = (\hat\beta - \beta)^\top \hat V^{-1}(\hat\beta -
-  \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`. The study writes a
-  row per cell with property `simultaneous_coverage` (`simultaneous.FAMILY`,
-  `tests/studies/evidence/simultaneous.py:60`), role `positive`, truth 0, and
-  `covered` $= 1\{T \le \chi^2_{df, 0.95}\}$. The performance summary gives its exact 99%
-  coverage interval (`coverage_ci_lower`, `coverage_ci_upper`; `clopper_pearson`,
-  `tests/studies/evidence/inference.py:67-80`), and `simultaneous_coverage_verdicts`
-  (`property_verdicts.py:872-935`) reads it against `Margins.calibration_coverage = (0.92, 0.98)`.
+  \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`. The study writes
+  each row through the shipped `_judged_row` (`tests/studies/evidence/simultaneous.py:257-279`)
+  with `statistic` $= T$, `critical` $= \chi^2_{df, 0.95}$ and `covered` $= 1\{T \le$ `critical`$\}$,
+  which it asserts; property `simultaneous_coverage` (`simultaneous.FAMILY`, `simultaneous.py:60`),
+  role `positive`, truth 0. Each Wald cell declares a law `WaldLaw(label)` in
+  `tests/studies/blip_projection.py`, the analogue of the shipped `JointLaw` (`simultaneous.py:88-111`):
+  its name is `{label}__joint_wald`, unique per cell, and `truth()` returns `{"wald": 0.0}` under the
+  declared estimand `wald`, so the truth-binding gate (`tests/unit/test_method_evidence.py:2975-3010`)
+  recomputes every Wald row's truth from its law and no `TRUTH_BOUND_ELSEWHERE` entry is needed. The
+  performance summary gives the exact 99% coverage interval (`coverage_ci_lower`,
+  `coverage_ci_upper`; `clopper_pearson`, `tests/studies/evidence/inference.py:67-80`), and
+  `simultaneous_coverage_verdicts` (`property_verdicts.py:872-935`) reads it against
+  `Margins.calibration_coverage = (0.92, 0.98)`.
 - **Controls: R = 1,000.** C-later: predicted SE ratio 0.10, the ratio interval's upper end is below
   0.93 with probability $> 1 - 10^{-12}$. C-pre: bias $-0.64$ SD on the intercept; the 99% bias
   interval excludes zero when $|z| > 2.58$ with mean $z = 0.64\sqrt{1000} = 20$: power $\approx 1$.
@@ -807,14 +869,14 @@ library adds a booster and a spline regression per component). The ladder fits a
 | N-sl | 4,400 × 90 s | 110.0 |
 | ladder | 1,000 × 25 s + 1,000 × 45 s | 19.4 |
 | pilots | 2,400 × 2 s + 400 × 90 s | 11.3 |
-| extended pilots, every cell (the worst case of 5.4) | 12,000 × 2 s + 2,000 × 90 s | 56.7 |
+| extended pilots, every cell (5.4, unconditional) | 12,000 × 2 s + 2,000 × 90 s | 56.7 |
 | total | | 228 |
 | **budget with 25% contingency** | | **285** |
 
 Placement (`guide/studies.md`, "Where a study runs"): cloud. The local slot is held by Study queue
 item 63 (X6 bootstrap, due about 2026-12-01 and slower if the laptop sleeps), so the local estimate
 is at least two days plus 228 CPU-h at the local rate. The table prices the calibration cells at
-the ceiling R_max = 4,400. Cloud: the pilots and the extended pilots (68 CPU-h) run first, before
+R = 4,400. Cloud: the pilots and the extended pilots (68 CPU-h) run first, before
 the declaration, on four runners (about 5 h). The gated run is then sharded by replicate range over
 four runners: N-sl's 110 CPU-h and the GLM, control and SNM cells (30 CPU-h) over three, about
 47 CPU-h each, and the ladder (19 CPU-h) on the fourth. That is about 12 h wall on 4 vCPU plus an
