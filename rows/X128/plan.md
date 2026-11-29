@@ -1,6 +1,6 @@
 # X128 plan: rename `variable_importance` to `rank_exposures`
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
 Base: cleverly-tmle `main` @ 3adb64f (after X125, #875 and #888). Branch
 `claude/project-thread-4ap9ln`. Not a roadmap item: a rename with a docs review, no new method,
@@ -16,9 +16,11 @@ no study, no rerun.
   tests, and docs in the same change." This settles the alias question (section 1).
 - cleverly-tmle `CLAUDE.md`, "Tests and tooling", and `tests/canonical/provenance-revisions.md`:
   never rewrite a recorded hash; a manifest records what ran.
-- No paper is cited anew. The framing sentence (section 7) states only what the method's own
-  docstring states (one causal parameter per candidate, each its own intervention), and contrasts
-  it with model-explanation measures without citing them.
+- No paper is cited anew. The framing sentence (section 7) states what the method's own
+  docstring states (one causal effect per candidate, each its own intervention), contrasts it
+  with model-explanation measures without citing them, and names the R functions `tmle3_vim` and
+  `varimpact` only as functions named for variable importance, as the evidence page already
+  cites them.
 
 ## 1. Scope
 
@@ -79,7 +81,8 @@ a new row. What does change on the study side, all result-neutral:
   "the `variable-importance` study", so a reader sees an identifier, not the old method name;
 - the evidence page's generated accuracy table is re-rendered with
   `python -m tests.studies.evidence.document --slug variable-importance` after the
-  `IMPLEMENTATIONS` text changes (a page render from committed artifacts, not a rerun);
+  `IMPLEMENTATIONS` text changes (a page render from committed artifacts, not a rerun), with its
+  `red_cells` and `navigation` side reports checked to change nothing;
 - the validation-grid row (`method-evidence/validation-grid.md`) takes the new record name
   exactly and moves to its case-folded place within "Intervals, bands and the bootstrap", after
   "default simultaneous bands ...".
@@ -114,14 +117,21 @@ None changes. The estimand, influence curves and the step-down max-T are untouch
    importance parameter per candidate exposure" becomes "Estimate one causal effect per
    candidate exposure, and rank the candidates by multiplicity-adjusted p-values."
 3. Order of mechanical replacement (so module paths do not become function names): module paths
-   first, only `cleverly.variable_importance` and the relative imports `from .variable_importance`
-   / `from ..variable_importance` in `src/`; then `variable_importance_plan`,
+   first, matched only in module forms: `cleverly.variable_importance.` (with the dot),
+   `from cleverly.variable_importance import`, `import_module("cleverly.variable_importance")`,
+   `` :mod:`cleverly.variable_importance` ``, `src/cleverly/variable_importance.py`, and the
+   relative imports `from .variable_importance` / `from ..variable_importance`. A bare
+   `cleverly.variable_importance` (a `:func:` reference, an API index entry) names the function
+   and goes to `cleverly.rank_exposures` with the function rule. Then `variable_importance_plan`,
    `variable_importance_support`, the classes, the bare function name with a negative lookbehind
-   for `studies.`, `studies/`, `canonical/` and `cleverly-`, then the family string. The kept keys
+   for `studies.`, `studies/`, `canonical/` and `cleverly-`, and with
+   `from tests.studies import variable_importance` and the file name
+   `test_variable_importance_design.py` protected, then the family string. The kept keys
    (slug, label, folder, study module paths, clause subjects, pilot CSVs, `regenerate.py`) are
    protected tokens during the pass, and `tests/canonical/**` is excluded from every pass except
    the comment in `tests/canonical/property_differential.py`. The residual check after the pass is
-   `grep -rIn -i "variable.importance\|\bimportance"`, each hit matched to the keep list.
+   `grep -rIn -i --exclude-dir=.git "variable.importance\|importance"`, each hit matched to the
+   keep list (this also catches the `_importance_*` and `read_importance` helpers).
 
 ## 4. Tests
 
@@ -162,9 +172,10 @@ Docs review of every page that names the method, fixing names, links and the fra
 - `docs/user-guide/rank-exposures.md` (renamed): new names in code and prose; the existing
   "not a predictive feature-importance score" paragraph (under "What each row estimates") is
   expanded rather than duplicated: permutation importance and SHAP values describe how much a
-  fitted prediction model relies on a column, and the R functions the evidence page already
-  cites (`tmle3_vim`, `varimpact`) call this causal target "variable importance", which is why
-  `cleverly` names it `rank_exposures`. No claim about the wider literature is made.
+  fitted prediction model relies on a column; R functions that estimate related causal targets,
+  `tmle3_vim` and `varimpact` (the evidence page cites both and says `varimpact` targets a
+  different, data-adaptive parameter), are named for "variable importance", and `cleverly` names
+  its function `rank_exposures` so it is not read as a predictive measure. No claim about the wider literature is made.
 - `docs/user-guide/index.md:45`, `capabilities.md`, `run-time-and-memory.md`,
   `topics/estimands.md` (link at :14 and the toctree entry at :24): names and links.
 - `docs/examples/ranking-exposures.ipynb`: code cells (`rank_exposures`, `rank_exposures_plan`),
