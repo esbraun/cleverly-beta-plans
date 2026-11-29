@@ -129,16 +129,17 @@ Budget: about 5.4 cloud vCPU-hours, about 70 minutes of wall time on 4 vCPUs (re
 ## Brief 2: the declared run
 
 Runs on branch `claude/x125-max-t` at the declaration commit
-`013b36b860e580819da540be3411c1b2eae1c8b9` (`<COMMIT>` below), which holds R = 12,000 computed
+`6ea56fa93f71fb4b681cce889298a7d43030172f` (`<COMMIT>` below; the first launch at `013b36b86` stopped before any fit on a missing `PRIMARY_N`), which holds R = 12,000 computed
 from the committed pilot and its extension, and passed the declaration re-review.
 
 Budget (rev 3.1, declared R = 12,000, R_primary = 1,600): about 48 cloud vCPU-hours (≈ 60 with
 overhead), about 15 hours of wall time on 4 vCPUs. CPU ceiling: 75 vCPU-hours. If the projected
-total passes it, stop and report.
+total passes it, stop and report. (Raised to 90 vCPU-hours after the runner's smoke measured
+1.87 s per fit, about 74 CPU-hours and 19 hours of wall time; use `~/x125-runs/vi-run-2`.)
 
 Before the run, at `<COMMIT>`: run the smoke of brief 1, step 1 (it projects file sizes at the
 declared R). If any file is projected over 90 MB, stop and report. Also read its "s per fit"
-line: if that number × 143,200 / 3,600 exceeds 75 (about 1.88 s per fit), stop and report.
+line: if that number × 143,200 / 3,600 exceeds 90 (about 2.26 s per fit), stop and report.
 
 ```
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \

@@ -1,6 +1,6 @@
 # X80 plan: ratio trimming on the hazard path
 
-Rev 4, 2026-11-29
+Rev 5, 2026-11-29
 
 Roadmap X80 (cleverly-tmle `docs/roadmap.md:1524-1529`): `LTMLE` refuses `ratio_trim=` beside
 `survival_model="hazard"` (R-d1). This row builds the trim there and removes R-d1. Code is cited
@@ -45,7 +45,8 @@ iterated-mean path unchanged:
 - the path engine of a treatment at several nodes (X70 (a), `is_multinode`);
 - the weighted walk of a first-node modified treatment policy (`target_mtp`);
 - the backward pass with covariates after baseline (`hazard_backward.py`, X70 (b1), (b2));
-- the hazard working model `msm=` (`target_hazard_msm`, one-step only).
+- the hazard working model `msm=` (`target_hazard_msm`, one-step only), which keeps one joint
+  walk over its coefficients (section 2.3).
 
 A fit whose trim moves a positive observed per-node ratio takes `"trimmed_ratio_plugin"` and
 reports the point estimate with the plug-in diagnostic, exactly as on the iterated-mean path. F30
@@ -198,13 +199,32 @@ observed-arm loss weight.
 their trimmed weight is the shipped iterated-mean one with no new rule. They still need the
 records of section 3.
 
+**One walk per regimen under the trim.** When the trim moves a weight, every regimen is
+targeted by its own walk on its own copy of the initial hazards, on both algorithms
+(per-horizon and one-step) and on both engines that otherwise share one walk across regimens
+(the shared walk of the baseline design and the path engine). On the path engine a regimen's
+walk reads its own slots (`PathSlots.owner`) and their initial hazards. This is the pattern the
+shipped MTP branch of `_run_hazard` already follows, where each policy has its own walk and the
+others share one. The reason is section 2.3: with a binding trim the remainder does not vanish,
+so a regimen's limit under one shared set of hazards depends on which other scores those hazards
+solve, and the trimmed static and policy targets are nearly collinear, which stalls the
+first-order one-step walk (implementation review, majors 1 and 2). With one walk per regimen a
+regimen's estimate is that regimen's fit alone, independent of the co-targeted set, as the
+iterated-mean trim's recursions are per regimen. A contrast between regimens is the difference
+of the per-regimen plug-ins, and its influence curve the difference of their trimmed curves; its
+status stays `trimmed_ratio_plugin`. Each regimen's curve is still monotone: one set of hazards
+per regimen. An untrimmed fit, and a trimmed fit whose trim moves no weight at any arm or slot,
+keep the shipped shared walk bit for bit: the separate walks run only where `trimmed_weights` is
+not `None`. A working model (`msm=`) targets its coefficients jointly, so it keeps one joint walk
+(section 2.3).
+
 ### 2.3 Remainder and the limit
 
 For any hazards $\lambda$ with the true mechanism,
 $\psi(\lambda) - \psi_0 = -P_0 D_{w_0}(\lambda)$ exactly (the hazard term of the EIF is unbiased
 for the plug-in error when $g$ and $G$ are true; this is the double-robust identity the shipped
 untrimmed fit rests on). The trimmed fit solves $P_n D_{\tilde w}(\lambda^*) = 0$ at the observed
-arm. In the limit $\bar\lambda$,
+arm, each regimen on its own hazards (2.2). In the limit $\bar\lambda$ of regimen $r$'s walk,
 
 $$\psi(\bar\lambda) - \psi_0 = P_0\big[D_{\tilde w}(\bar\lambda) - D_{w_0}(\bar\lambda)\big]
 = \sum_{k \le t} P_0\Big[(\tilde w_{r,k} - w_{r,k})(A, W)\, R_k
@@ -213,8 +233,14 @@ $$\psi(\bar\lambda) - \psi_0 = P_0\big[D_{\tilde w}(\bar\lambda) - D_{w_0}(\bar\
 the hazard analogue of the shipped iterated-mean remainder. With correct hazards
 $P_0 D_w(\lambda_0) = 0$ for every function $w(k, a, W)$, because each cause's martingale
 increment has conditional mean zero; so the trimmed fit is consistent when every hazard model is,
-for each horizon's equation and for the joint one-step equations, single cause and competing
-risks. Otherwise the term does not vanish on the trimmed share: double robustness is lost there.
+for each horizon's equation and for a regimen's one-step equations, single cause and competing
+risks. Otherwise the term does not vanish on the trimmed share: double robustness is lost there,
+and $\bar\lambda$, hence the limit, depends on every score the same hazards solve. That is why
+each regimen has its own walk under the trim (2.2): its limit is then a property of the regimen
+alone. On law LH with the W-blind hazards, one shared walk moved the policy's one-step limit from
+$-0.03297$ alone to $-0.02999$ beside always-treat (about 0.38 SD at n = 2,000), and the
+three-regimen one-step walk crawled for 20,000 steps without converging, on the law and on a
+sample of 2,000 with the correct hazards.
 With a correct parametric hazard model the extra term is $O_P(n^{-1/2})$ and omitted from the
 plug-in curve. The hazard claim rests on that martingale argument, which holds for any
 bounded weight function $w(k, a, W)$; the implied mechanism $\tilde c$ is not itself a
@@ -241,6 +267,16 @@ point-only status: a fixed-quantile truncation leaves an asymptotic bias that sw
 as $n$ grows unless the outcome model is correct. The one-step walk's
 $\Sigma = \mathrm{diag}(P_n D_m^2)$ reads the trimmed $D$, since that is the score it solves.
 
+**`msm=`.** The working-model walk targets the coefficient scores jointly, summed over the
+regimens, and those scores have no single-regimen form, so it keeps one joint walk on one set
+of hazards. Its limit therefore depends on the regimen set, which is the working model's
+estimand anyway. Checked at implementation: a trimmed one-step `msm=` fit (a three-term model in
+the regimen's treatment probability and the horizon, always-treat, the policy and never-treat)
+converges without a `ConvergenceWarning` on the quadrature law with the W-blind hazards and on a
+sample of 2,000 with the correct hazards, and on the hand law. So `msm=` beside `ratio_trim=` is
+not refused; it reads experimental. Had it stalled, the plan was an `INVALID_DECLARATION`
+refusal naming that reason.
+
 ## 3. Code
 
 | file | change |
@@ -249,7 +285,8 @@ $\Sigma = \mathrm{diag}(P_n D_m^2)$ reads the trimmed $D$, since that is the sco
 | `src/cleverly/longitudinal/ratio_trim.py` | new `trimmed_level_weights(data, plans, levels_or_slots, mechanism, g_bounds)`: the per-node factors $e_{r,s}$ at each level or slot from the unbounded mechanism (the per-node arrays `_cumulative_with_unbounded` multiplies, `sequential.py:518-536`), the per-node policy densities of a slot recomputed as in 2.2, the capped product, the future mass, and the composition with the bounds through one helper factored out of `Mechanism._trimmed_cumulative`, so the two paths cannot drift. It takes the owner regimen's `has_policy`, returns 0 where the mass is 0, and returns the shipped expression on untouched cells. Output: `(n, T, n_levels)` or `(n, T, U)` per regimen, the touched mask, and the implied cumulative at the observed arm or slot |
 | `src/cleverly/longitudinal/hazard.py:1686-1789` (`hazard_inputs`, `_path_inputs`), `HazardInputs`, `path_weight` (`:763-771`) | an optional per-regimen weight array that replaces `q * inverse` in the clever covariate, `path_weight`, score, influence, direction and walk terms where it is set; `None` keeps the shipped arithmetic byte for byte |
 | `src/cleverly/longitudinal/hazard.py:4245-4300` (`_cell_fits`) | on a trimmed fit, `hazard_clever` from the trimmed weight (so `max_weight` and `effective_n` describe it), and `cumulative_unbounded` and `cumulative` per regimen from the helper's implied cumulative at the observed arm or slot and its bound, as the `RegimenFit.ratio_trim` contract requires (`sequential.py:942-944`); untrimmed, the shared observed pair as now |
-| `src/cleverly/longitudinal/estimator.py:4084-4300` (`_run_hazard`) | when `mechanism.ratio_trims` is non-empty, build the trimmed weights for the shared walk, `target_regimens`, the path engine and `target_hazard_msm`, and the per-regimen observed cumulatives (`:4232-4237`); the MTP branch's weights need no change |
+| `src/cleverly/longitudinal/estimator.py:4084-4300` (`_run_hazard`) | when `mechanism.ratio_trims` is non-empty, build the trimmed weights for the shared walk, `target_regimens`, the path engine and `target_hazard_msm`, and the per-regimen observed cumulatives (`:4232-4237`); the MTP branch's weights need no change. With more than one regimen, no `msm=`, no separable or MTP regimen, and a trim that moves a weight of some regimen (`trimmed_weights` of that regimen alone is not `None`), recurse once per regimen on its own slots and its own copy of the initial hazards (on the path engine the regimen's slots by `PathSlots.owner`), as the MTP branch recurses for its shared regimens (2.2); otherwise the shipped shared walk. `msm=` keeps its joint walk |
+| `src/cleverly/longitudinal/hazard.py` (`path_peak`, `path_slots`, `_enumerate_paths`), `_memory_guard.py` (`FitCounts`, `fit_counts`, `draw_bytes`), the H17 call sites in `estimator.py` | H17 and the memory guard count the trim: `path_peak(..., trimmed=True)` adds `PATH_TRIM_BYTES` = 33 bytes per $nTU$ (the trimmed weight, implied cumulative and bound, the moved mask, the regimen's summed weight in the score) and `PATH_TRIM_STATE_BYTES` = 8 bytes per $nTUJ$ (the regimen's own copy of its initial hazards). Counted from the array sizes; the per-regimen walks hold one regimen's planes, at most $U$ slots, and the joint $(R, n, T, U)$ arrays are never built on a binding multi-regimen fit |
 | `src/cleverly/longitudinal/estimator.py` (hazard block after `_run_hazard` and the backward pass) | attach the trim to every hazard `RegimenFit` of every engine with `replace(fit, ratio_trim=mechanism.ratio_trims.get(fit.regimen.label))`, not `_with_node_ratio` (`:4601-4606`), which would overwrite the `node_ratio` that MTP-walk and backward-pass fits already carry (`hazard.py:4300`; `hazard_backward.py:1630, 1661`). Attach at `_run_hazard`'s returns and at the backward pass's return, so every caller (`_refit_bound`, the cross-fitted block, the replay) gets it; `trim_threshold` and `trimmed_share` (`sequential.py:943-955`) then read the trim |
 | `src/cleverly/longitudinal/estimator.py:7960-7966` | already attaches the trims in the hazard block; keep, and check that the cross-fitted hazard block and the replay path attach the same pooled trims |
 | `src/cleverly/validation/longitudinal.py:760-766, 858` | a hazard branch of `_share_trimmed`: on a fit with `hazard` set and no step, the share of the node's at-risk rows whose observed entry `trim.trimmed[:, t-1]` moved, so the `share_trimmed` column is filled on a hazard fit |
@@ -268,7 +305,9 @@ Exact-law and hand-construction witnesses, in `tests/unit/test_longitudinal_rati
 1. **Threshold and records.** On the same panel and mechanism, the hazard fit's `trim_threshold`,
    `trimmed_share` and trimmed cells equal the iterated-mean fit's exactly (same `trim_ratios`),
    on every engine's `RegimenFit` (shared walk, path engine, MTP walk, backward pass, `msm=`). On a
-   trimmed hazard fit, `cumulative_unbounded` is the implied cumulative at the observed arm,
+   trimmed hazard fit, `cumulative_unbounded` is the implied cumulative at the observed arm
+   (on the path engine both cumulatives equal the iterated-mean twin's on the at-risk followers,
+   with a mutation that drops the moved cells failing it),
    `hazard_clever` is the trimmed weight, and the support frame's `share_trimmed` column is filled
    per node (the hazard twin of `test_the_support_frame_reports_the_trimmed_share_per_node`).
    An MTP-walk and a backward-pass fit keep their `node_ratio` after the trim is attached.
@@ -294,15 +333,19 @@ Exact-law and hand-construction witnesses, in `tests/unit/test_longitudinal_rati
    or tilt nodes, with the same code for every unit (`hazard.py:2372-2373`), so a unit's slots
    with the observed prefix form one subtree whose future policy products sum to one.
 4. **No-op.** A quantile at which no factor at any arm or slot exceeds $Q$ returns the untrimmed
-   fit's estimates and influence curves bit for bit, on both algorithms and on the path engine
-   with a stochastic policy at node 2. A second test caps only a counterfactual factor (no observed
+   fit's estimates and influence curves bit for bit, on both algorithms, on the path engine with
+   a stochastic policy at node 2 on both algorithms, and through the MTP walk, the backward pass
+   and `msm=`. A second test caps only a counterfactual factor (no observed
    entry above $Q$, a discrete-$W$ law with tied top entries): the status is `influence_curve`,
    the trimmed share is 0, and $|P_n D_w(\lambda^*)|$ is within the walk's tolerance.
 5. **Limit.** Quadrature form of the study law (section 5): with correct hazards the trimmed fit
    returns the truth at $10^{-8}$; with the W-blind hazard learner the trimmed limit equals the
    remainder of 2.3 at $10^{-8}$ and the declared value of section 5; untrimmed, the W-blind
    limit returns the truth (double robustness). Both algorithms, both gated regimens, single cause
-   and two causes.
+   and two causes. Fitted together, always-treat, the policy and never-treat each reach the
+   declared limit of section 5 and their limit alone at $10^{-8}$, with the remainder of 2.3 at
+   $10^{-8}$; never-treat's limits are declared too. Every trimmed setting reads one quadrature
+   frame, cut at every regimen's threshold, so a regimen alone and together read the same rows.
 6. **Mutation controls**, each must fail check 3, 3b or 5: trim the cumulative product instead of
    the factors; cap only at the observed arm (counterfactual weight untrimmed); threshold from
    followers only or without zeros; drop the censoring factor from $e_{r,1}$; split $e_{r,1}$ into
@@ -318,6 +361,13 @@ Exact-law and hand-construction witnesses, in `tests/unit/test_longitudinal_rati
    `make_point_survival(n=300, seed=3)` moves the hazard curve and stamps the trimmed status, on
    both algorithms. `SurvivalCTMLE` and `SurvivalDRTMLE` refusals unchanged.
 9. **Operations** of section 6: one test per row.
+10. **One walk per regimen.** On the shared walk and the path engine, both algorithms, each
+    regimen of a joint trimmed fit equals that regimen fitted alone, bit for bit, and a contrast
+    is the difference of the two regimens' fits. A mutation that restores the shared walk under
+    the trim fails it. The joint always + policy + never one-step trimmed fit converges with no
+    `ConvergenceWarning` on the quadrature law (both hazard learners) and at n = 2,000 with the
+    correct hazards and the default tolerance; so does a trimmed `msm=` fit. H17 refuses a
+    trimmed path fit under a limit between the untrimmed and the trimmed prediction.
 
 ## 5. Studies
 
@@ -343,7 +393,14 @@ no package trims hazard weights, section 0).
   never binds on its touched cells ($Q_{0.95} > 1 > 0.7$), so this cell is evidence for the policy
   point, not for the lower-only bound branch; that branch's evidence is check 3 with the bound
   pair (0.01, 0.9) and its mutation. Estimand $F(3)$,
-  truth by quadrature. All three are targeted in one fit, so the policy adds no fit.
+  truth by quadrature. All three are targeted in one fit, so the policy adds no fit. Inside that
+  fit each regimen is targeted by its own walk (2.2), so its estimate is its fit alone and the
+  declared limits are per regimen: D1 reads the limit of each regimen alone, which equals its
+  limit in the joint fit at $10^{-8}$ (check 5). Never-treat's limits are declared as well.
+  The declared limits are computed on the quadrature frame of the witness, cut at every
+  regimen's threshold; a one-step limit is fixed to its walk's tolerance, about $5 \times
+  10^{-8}$ (another frame of the same law moved it by up to that much), so D1 recomputes it on
+  that frame.
 - **Cells** (n = 2,000, $q = 0.95$ gated, $q = 0.99$ reported), four fit settings: per-horizon in
   sample, per-horizon cross-fitted, one-step in sample, one-step cross-fitted (5 folds).
   - `trim_point`: correct learner trimmed at 0.95, every setting, always-treat and policy: 8 gated
@@ -408,6 +465,10 @@ no package trims hazard weights, section 0).
   incomplete; it never ends as an owner row (`guide/studies.md`, "Red cells").
 - **Budget.** Pilot-measured; estimate 5 to 12 CPU-h on 4 cloud cores (16 hazard fits per
   replicate at n = 2,000, T = 3, four of them cross-fitted over five folds, at $R = 1{,}000$).
+  The per-regimen walks run inside one fit, so the fit count is unchanged and the learners are
+  fitted once; a trimmed fit runs three walks instead of one, each of a few dozen one-step steps
+  at n = 2,000 (64 to 81 in the implementation check, under 1 s for the whole fit), so the
+  estimate stands.
   Placement per `guide/studies.md` ("Where a study runs"), likely cloud.
 - **Not studied, experimental.** Rule regimens, competing risks, `node_bounds=`, pooled hazards,
   the path engine, the MTP walk, the backward pass and `msm=` with a trim: exact-law and engine
@@ -423,7 +484,7 @@ The option adds no result class, target family, estimand or engine; it adds supp
 | operation | verdict | test |
 | --- | --- | --- |
 | survival curve plots, forest, estimate tables (`cleverly.plotting`) | supported, point only | a new hazard-trim fixture in `tests/unit/test_plotting_result_matrix.py`, which has no iterated-mean trim fixture to follow; the fixture itself asserts the point-only draw and the interval refusal |
-| plots that need an interval or band | refuse by the status's shipped reason (`"trimmed_ratio_plugin"` raises `CapabilityError`, `docs/technical-reference/inference.md:318`) | same fixture |
+| plots that need an interval or band | `cleverly.plotting.influence()` raises `ValueError` from the generic withheld-status guard (`supplies_inference`, `plotting/_diagnostics.py`, the documented `Raises ValueError` of `influence`), whose text is the status's plain reason, the same path every withheld status takes, an iterated-mean trimmed fit included; a multiplier band raises `ValueError` ("this fit holds no multiplier band") | same fixture, which pins the reason's text |
 | `longitudinal_truncation_curve()` | supported where the hazard replay is (static and rule regimens on a baseline design): it sweeps `g_bounds` at the fitted trim. The `ratio_trim` sweep never applies on the hazard path, because `hazard_replay` refuses a hazard MTP (H25) before the `_ratio_trim_curve` branch (`estimator.py:12769-12779`). H25 and H31 refusals unchanged | the curve of a trimmed hazard fit reproduces the fit at the fitted bounds and keeps the trim at every point |
 | `n_bootstrap=` (full-refit bootstrap) | computed, a diagnostic: each resample repeats the trim, and the status's `bootstrap_note` says no result validates its coverage | a trimmed hazard fit with `n_bootstrap=20` carries bootstrap summaries, every resample's trim is set, and the status stays trimmed |
 | `simultaneous=True` | no band: bands are built only over estimates that supply inference (`estimator.py:2246-2249, 8488-8499`), and trimmed estimates supply none | `bootstrap_band` and `simultaneous` are `None` on a trimmed hazard fit with `n_bootstrap > 0` |
@@ -443,7 +504,8 @@ The option adds no result class, target family, estimand or engine; it adds supp
   subsection with the rule of 2.2 (future mass on a slot, owner regimen's policy flag), the
   remainder of 2.3 labelled as the package's step, resting on the martingale argument for any
   bounded weight, with Petersen et al. (2012, Section 3.3) cited only for the point-treatment
-  consistency statement, the status reading observed entries, the share growing
+  consistency statement, one walk per regimen under a binding trim (2.2) and `msm=`'s joint walk,
+  the status reading observed entries, the share growing
   with $T$ at fixed $q$, Gruber et al. (2022) on the bias a fixed-quantile truncation leaves, and
   the evidence; the quantile rule attributed to `lmtp` software, not to Díaz et al. (2023); delete
   the R-d1 sentence (2230-2232). The options row at 2191 drops nothing but now covers hazard fits.
@@ -486,11 +548,10 @@ No dependency on X81 or X75. Fix-18 touches the classifier ratio route, not the 
    remainder of 2.3 and differ only along the path. On a baseline design the counterfactual-arm
    value is the function observed units with that arm read, so the clever-covariate form adds no
    value beyond capping the factor function. The loss-weight form needs a regimen-specific loss
-   weight ($e_{r,1}$ holds $q_r$ and $Q$ is per regimen), so it cannot share one fluctuation across
-   regimens that move the same level hazards; it would need one walk per regimen, as the MTP branch
-   has, which changes the shipped joint estimator. And it changes the estimator even at a
-   non-binding quantile, while the clever-covariate form returns the untrimmed fit bit for bit when
-   no factor at any arm exceeds $Q$ (check 4).
+   weight ($e_{r,1}$ holds $q_r$ and $Q$ is per regimen). One walk per regimen is now used under a
+   binding trim for another reason (2.2), so that is no longer a difference; but the loss-weight
+   form changes the estimator even at a non-binding quantile, while the clever-covariate form
+   returns the untrimmed fit bit for bit when no factor at any arm exceeds $Q$ (check 4).
 3. **Separable regimens.** Refused, as in section 1: no single ratio matrix sets a threshold, and
    no remainder argument covers a trimmed separable fit.
 4. **Support scope.** Point-only `G65` rows for the compositions section 5 gates: single cause,

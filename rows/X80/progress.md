@@ -25,3 +25,78 @@ One dated entry per step, newest last.
 - 2026-11-29: third review of rev 3 (`plan-review-3.md`): no blocker or major; two minors and two
   nits fixed in rev 4. The plan review loop is done; implementation starts on cleverly-tmle
   `claude/project-thread-0era73`.
+- 2026-11-29: stage A implemented on cleverly-tmle `claude/project-thread-0era73`, pushed:
+  d7cb18b (src), 308c40b (hand-construction tests, R-d1 pin, X33 hazard case), 2e462ec (law LH
+  quadrature witness), c027d16 (sweep kind `ltmle_hazard_ratio_trim`, plot family
+  `hazard_ratio_trim`). Every hazard trim composition reads experimental (support reason names
+  `ratio_trim=True`); no G65 rows.
+  - Decisions: checks 1-4, 6-9 in a new `tests/unit/test_longitudinal_ratio_trim_hazard.py` with
+    laws in `tests/unit/_hazard_ratio_trim_support.py` (not inside
+    test_longitudinal_ratio_trim.py, already long); moved = touched & capped product > 0,
+    mirroring implied_cumulative; `trimmed_weights` returns None when nothing moves, so the fit
+    is bit-identical to untrimmed (check 4); separable refusal raised right after
+    `_refuse_separable` at the `resolve_separable` call site, before any learner;
+    `ratio_trim.path_densities` exposed for the 1e-15 pin against `PathSlots.q`;
+    `_share_trimmed` reads the fit's scored nodes; check 5 fits each gated regimen alone,
+    because a joint one-step walk of always+policy+never on the trimmed W-blind law crawls
+    (relative score 3.6e-6 after 20000 steps: the untrimmed policy covariate is 0.7 always +
+    0.3 never, and the trim breaks that collinearity only on a thin band of W). Stage B's
+    study must fit the gated regimens separately or accept a slower one-step fit.
+  - Plan corrections: the interval refusal of a trimmed fit on the plots is a ValueError from
+    `influence()` naming ratio_trim=, not a CapabilityError (the forest and curve draw points;
+    `curve(band="multiplier")` says the fit holds no multiplier band). The backward-pass
+    `node_ratio` exists only for an MTP plan (`node_ratios` returns None otherwise), so the
+    backward engine fixture fits the static, policy and an MTP regimen together. Covariance
+    of a trimmed fit = `np.cov(curves, ddof=1) / n`.
+  - Mutations, all in memory (exec of edited source, or monkeypatch); no file mutated on disk,
+    so no copy/sha256 was needed. Each fails its check:
+    cumulative_trim, not_carried -> held hand check and the LH witness;
+    without_censoring, split_caps, full_bound_on_a_policy, policy_flag_of_the_slot -> held
+    hand check; threshold from followers only / without zeros -> held hand check;
+    observed arm only -> held hand check and LH witness (static and policy);
+    future mass dropped -> slot hand check (3b); trimmed_weights None -> LH witness and the
+    path/msm engine checks; MTP walk reads untrimmed `_cumulative_with_unbounded` -> mtp engine
+    check; backward `clever_weights` untrimmed -> backward engine check.
+  - Shared-test edits: `test_hazard_refusals.py` (R-d1 pin -> positive check);
+    `test_longitudinal_repeats.py` (X33_OPTIONS `ratio_trim_hazard`);
+    `_capability_sweep_support.py` (`fit_hazard_ratio_trim`, KINDS entry with *_READ, *_POINT);
+    `test_plotting_result_matrix.py` (family, EXPECTED row, one test). No allow-list edit.
+  - Validation: ruff format --check and ruff check over the tree clean; mypy clean (283 files);
+    new hazard file 49 passed, witness file 35 passed; capability sweep `-k
+    "ltmle_hazard_ratio_trim or fresh"` 16 passed; test_sweep_coverage.py 10 passed; related
+    run (plotting matrix, both ratio-trim test pairs, option design, hazard refusals/views/
+    cells/msm/mtp/multinode/node bounds/pooled/time-varying (+multinode)/targeting/law/
+    mutations, separable, longitudinal msm and policy msm, repeats, support rows, capability
+    predicates, documentation capability map, refusals, study provenance) with -n 4: 3555
+    passed. Not run: full/fast suite, `nox -s docs`, the sweep's mutation parametrizations
+    over every kind.
+  - Stale until stage C: `docs/technical-reference/scope-and-refusals.md:213,237` (the R-d1 row),
+    `docs/technical-reference/longitudinal-tmle.md:2230`, `docs/roadmap.md:1526`.
+- 2026-11-29: implementation review remediated (`impl-review.md` remediation table) and plan rev 5
+  written. Pushed to cleverly-tmle `claude/project-thread-0era73`: 63fd51d (under a binding trim
+  each regimen is targeted by its own walk on its own initial hazards, both algorithms, shared
+  walk and path engine; `msm=` keeps its joint walk), 225b7e1 (H17 and the memory guard count the
+  trimmed arrays, 33 bytes per nTU and 8 per nTUJ), 2989a38 (C0 characters in
+  `trimmed_level_weights`, plain reason names the hazard models, helper Parameters), 47dd31c
+  (path-engine records against the iterated-mean twin with its mutation; no-op on path one-step,
+  MTP, backward, `msm=`).
+  - `msm=` outcome: not refused. A trimmed one-step three-term working-model fit converges with no
+    ConvergenceWarning on the LH quadrature law (W-blind) and at n = 2,000 (correct hazards), and
+    on the hand law; pinned in the witness file.
+  - Joint always + policy + never one-step trimmed: converges without warning on the law (about
+    100 steps per walk) and at n = 2,000 seed 7 with correct hazards and default tol (64 to 81
+    steps, 0.6 s). Joint limits equal the alone limits and the declared ones at 1e-8 on one frame.
+  - Study helper: one quadrature frame per quantile and cause count, cut at every regimen's
+    threshold; one-step `DECLARED_LIMIT` moved by at most 5.1e-8 (frame-dependent at the walk's
+    tolerance), per-horizon by under 1e-15; never-treat limits declared; `sample(n, seed)` added.
+  - Validation: ruff format and check over the tree clean; mypy clean (283 files). Related run
+    with -n 4 (both trim-hazard files, test_sweep_coverage, test_plotting_result_matrix, the
+    iterated-mean trim test, witness and design files, every tests/unit/test_hazard_*.py,
+    longitudinal msm and policy msm, memory guard, repeats, study provenance, MTP targeting):
+    2810 passed, 4 skipped; 1 failure (memory-guard stub `lambda *args` lacked the new
+    `trimmed=` keyword, fixed in 225b7e1) and 4 collection errors from running with
+    `-p no:warnings` (rerun of test_longitudinal_ratio_trim.py and the guard test: 48 passed).
+    Capability sweep `-k ltmle_hazard_ratio_trim`: 15 passed. Not run: full or fast suite,
+    `nox -s docs`.
+  - Open for stage C: `docs/technical-reference/longitudinal-tmle.md:1678` (H17 row) does not yet
+    name the trimmed term; the docs of plan section 7 also state the per-regimen walks.

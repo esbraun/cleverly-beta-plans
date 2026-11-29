@@ -1,6 +1,6 @@
 # Fix-18 default-change plan: a dose second-order candidate in the classifier ratio route's default
 
-Rev 2, 2026-11-28, answering `default-change-review.md` (revise: 2 blockers, 7 major, 3 minor, 1
+Rev 3, 2026-11-29: the decision rule is re-scoped (below, **Decision**). Rev 2, 2026-11-28, answering `default-change-review.md` (revise: 2 blockers, 7 major, 3 minor, 1
 nit) and its re-review (revise, minor: 3 major, 2 minor, 2 nits, answered in place). Eric's decision (thread, 2026-11-28 23:07Z): take the targeted second-order candidate
 forward as the default, with the n = 2,000 remainder check rewritten as a rate check declared
 before the registered study runs. Evidence so far: `plan.md` Stage 4 reading,
@@ -121,13 +121,13 @@ ratio and exact regressions (one-dimensional quadrature in A2 per row for the fi
 An oracle classifier feeds the exact log ratio as `OracleLogOdds` does. Each draw records
 `ratio_max` and the effective sample size of the node-2 ratio.
 
-**Pilot, declared (review 9).** 50 draws at n = 2,000 of H1 (correct outcomes, current default
-stack) and H3 (correct outcomes, oracle). The law can see the defect if H1's median curve /
-var(D0) is at least 0.08 below H3's (the per-draw curve is precise; an SE ratio from 50 draws has
-an SD near 0.10, so it is reported, not used, re-review 1). The pilot also predicts the family
-pass probability below; if it is under 0.90, R is raised before the freeze. Margins never change. If neither, the law is
-redesigned once (a stronger scale or a sharper mixture) and re-piloted. The law is then frozen;
-no H2 or H4 draw is made before.
+**Pilot, declared.** 50 draws of H1 (correct outcomes, current default stack) and H3 (correct
+outcomes, oracle) at both 2,000 and 8,000. The law can see the defect if the old default would
+fail reading 3's curve at 8,000 with power at least 0.90 (`lawh-study.md`, "Pilot"); the 2,000
+gap (0.08 in earlier revisions) is reported. The pilot sizes each arm pair's R reading by reading, and
+margins never change (`lawh-study.md`, "Sizing the full run" and "Pilot", which replace this
+plan's earlier "raise R if the family is under 0.90"). If the law cannot see the defect, it is
+redesigned once and re-piloted. The law is then frozen.
 
 **Arms**, LTMLE, R = 400 each, own seed root, n = 2,000 and 8,000: H1 correct outcomes, current
 default; H2 correct outcomes, new default; H3 correct outcomes, oracle; H4 registered-style
@@ -147,8 +147,8 @@ not a blind test of it; law H is.
 2. *Rate:* Var(R_n)/V at 2,000 divided by that at 8,000 is at least 2, with the 99% bootstrap
    lower bound of the ratio above 1. If the share at 8,000 is within 0.005 of O's, the remainder is
    already negligible and the rate passes (re-review 5).
-3. *Curve and interval at both sizes:* median curve / var(D0) within 0.05 of O's; the SE ratio's
-   99% bootstrap interval holds 1.
+3. *Curve and interval:* median curve / var(D0) within 0.05 of O's; the SE ratio's
+   99% bootstrap interval holds 1. Gated at 8,000 only; at 2,000 the curve is reported (**Decision**).
 4. *Efficiency at 8,000:* n·V/var(D0) within 0.10 of O's.
 5. *Comparative (the default question):* H2 is non-inferior to H1, paired by draw: net remainder
    no larger by more than 0.02; the 99% bootstrap upper bound of |SE ratio(H2) - SE ratio(O)| -
@@ -160,14 +160,30 @@ not a blind test of it; law H is.
 
 **Pass probability on the matched law** (Stage 4's 4a, 4b, 4e, 4g, 2,000 bootstrap resamples of
 the draws): reading 1 at 2,000 0.99 and at 8,000 1.00; reading 2 1.00; the old check 1 at 8,000
-would have passed with probability 0.61, which is why it is now reported. The family is wider
-(re-review 4): reading 3 is eight intervals and curves, about 0.92 together; reading 1 on H4
-against H5 is the 4c case (+0.032, SE about 0.021), about 0.80. So the full family under a
-working remedy is about 0.7 at R = 400 on the matched law. That is why the pilot predicts the
-family on law H and R is raised before the freeze if it is under 0.90.
+would have passed with probability 0.61, which is why it is now reported. The gated family and
+its sizing, with four SE intervals gated at 8,000, are in `lawh-study.md` ("Sizing the full
+run").
 
-**Decision.** All of 1 to 5 on H2, and 1, 3 and 4 on H4: the default change goes ahead to the
-regeneration. A failure is written up and returned to Eric, not rerun.
+**Decision.** On H2: readings 1, 3 and 4 at 8,000, reading 2, and reading 5 at both sizes; on
+H4: readings 1, 3 and 4 at 8,000. At 2,000, reading 1 stays a gate (a guard against a remedy that
+adds variance) on H2 only; H4's net at 2,000 and reading 3 at 2,000 are reported, not gated.
+If all gated readings pass, the default change goes ahead to the regeneration. A failure is written up and returned to Eric, not rerun.
+
+**Why reading 3 is not gated at 2,000 (Eric, 2026-11-29 02:01Z, decision card).** The claim the
+default change makes to users is that it helps at large n and is no worse than today's default
+at small n. Reading 5 tests the second at 2,000 and readings 1 to 4 test the first at 8,000.
+This scope was set **after** H2 draws were seen. The round-1 design review's probes (law H
+declaration, "Draws of H2 and H4 made before the freeze") found that at 2,000 the node-2 ensemble
+mostly picks the grouped lasso, so H2 sits within 0.01 of H1's curve. Two pre-freeze probes on
+the matched law and a lognormal proxy, neither of them law H (`stage5/cvread.log`,
+`stage5/calread.log`), found no change to the candidate or its weights that removes this. Under
+the declared readings, reading 3 at 2,000 was expected to fail (an inference from about five
+draws), and it is reported with that disclosure. No margin changes.
+
+**What users are told.** A pass shows that the scale-policy interval is fixed at n = 8,000 and
+that the change is no worse than the old default at 2,000. It does not show a fix at 2,000: there
+the scale curve is expected to stay about 0.2 below the oracle's. The study page,
+`nuisance-learners.md` and the release notes say so.
 
 ## The regeneration (`mtp-density-tails`, local queue)
 
@@ -191,11 +207,12 @@ its band follows the red-cell procedure (`guide/studies.md`): diagnose, then dec
 5. If law H passes: the regeneration on the local queue; registration; docs; the cleverly-tmle PR
    once the Python studies pass; merge on green CI.
 
-**Docs:** `nuisance-learners.md` (the ratio-route default), `policies.md`,
+**Docs:** `nuisance-learners.md` (the ratio-route default, with the statement under **What users
+are told**), `policies.md`,
 `longitudinal-plans.md`, `longitudinal-tmle.md`, `point-treatment-tmle.md`,
-`scope-and-refusals.md`, `mtp-density-tails.md`, the new study's page, the validation grid,
+`scope-and-refusals.md`, `mtp-density-tails.md`, the new study's page (the same statement), the validation grid,
 `docs/api` learners, the `classifier_ratio`, `SuperLearner` and `resolve_learner` docstrings,
-release notes, and the `tests/docs_map.py` area for any new module.
+release notes (the same statement), and the `tests/docs_map.py` area for any new module.
 
 ## Rules
 
