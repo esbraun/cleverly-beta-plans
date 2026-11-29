@@ -1,0 +1,6 @@
+singular values / largest: [1.000e+00 1.453e-01 1.161e-02 2.915e-04 8.527e-07]
+full 5 columns: converged True, code singular_hessian, cond 1.53e+12, largest score on the 5 columns 3.49e-13
+SVD basis, rtol 1e-10: 5 directions: converged True, code singular_hessian, cond 1.52e+12, largest score on the 5 columns 3.94e-13
+SVD basis, rtol 1e-08: 5 directions: converged True, code singular_hessian, cond 1.52e+12, largest score on the 5 columns 3.94e-13
+SVD basis, rtol 1e-06: 4 directions: converged True, code None, cond 1.46e+07, largest score on the 5 columns 2.38e-09
+SVD basis, rtol 1e-05: 4 directions: converged True, code None, cond 1.46e+07, largest score on the 5 columns 2.38e-09
