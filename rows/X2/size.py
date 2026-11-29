@@ -1,4 +1,4 @@
-"""X2 plan rev 2 sizing (S1, S2). Run: /home/user/cleverly-tmle/.venv/bin/python size.py
+"""X2 plan rev 3 sizing (S1, S2). Run: /home/user/cleverly-tmle/.venv/bin/python size.py
 
 G0: the 99% bootstrap interval of the SE ratio inside [0.93, 1.07]. Under a calibrated variance
 at df nu the SE ratio centres at c4(nu); its SD is sqrt(((kurt-1)/4 + 1/(2 nu) + mc)/R), with
@@ -54,3 +54,21 @@ print("iid control (0.69 < 0.80):", round(ctrl_upper(5600, 0.69, 0.80), 6))
 print("cluster witness (1.5 >= 1.05):", round(ctrl_lower(5600, 1.5, 1.05), 6))
 print("p_not_recalibrated (1.6 > 1.20), SE ratio vs SD, unpaired:",
       round(norm.sf((1.20 + 2.576*0.02 - 1.6)/0.02), 6))
+
+# Rev 3 (review N2): G1 counts withheld refits as misses, so an (R) arm whose refits withhold on a
+# share s of draws has all-draw coverage about cov * (1 - s). The largest share at which G1 still
+# passes with probability 0.95, at R = 5,600:
+def g1_share(R, cov, share): return g1(R, cov*(1-share))
+for cov in (0.95, 0.94, 0.93):
+    ok = [s for s in np.arange(0, 0.06, 0.0025) if g1_share(5600, cov, s) >= 0.95]
+    print(f"G1 at R=5600, coverage {cov}: passes (>=0.95) up to withheld share {max(ok):.4f};"
+          f" at share 0.01: {g1_share(5600, cov, 0.01):.4f}")
+
+# Rev 3 (review N4): S2 controls on the rev-3 law (checks/r3_s2law.py, oracle, L=31:
+# IID/stratified 0.721, cluster/stratified 1.141), and pessimistic values for fitted nuisances.
+for ratio in (0.721, 0.76):
+    print(f"S2 iid control at {ratio} (< 0.80):", round(ctrl_upper(5600, ratio, 0.80), 6))
+for ratio in (1.141, 1.10):
+    print(f"S2 cluster witness at {ratio} (>= 1.05):", round(ctrl_lower(5600, ratio, 1.05), 6))
+r_jk = np.sqrt(2*61/62)
+print(f"S2 jkn_with_jk1_constants at {r_jk:.3f} (> 1.20):", round(ctrl_lower(5600, r_jk, 1.20), 6))
