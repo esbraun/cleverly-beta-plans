@@ -460,6 +460,27 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### Fix-7 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 51 | Fix-7 study-design faults | claimed 2026-11-29. No open row regenerates any of the five owners' studies, so waiting would leave them red indefinitely; the thread plans standalone re-declarations and regenerations: `stochastic-categorical-ltmle` power cell (`F1-power-design`), `weighted-ltmle` control law (`RM18-ordinary-weighted`), the `weighted-ltmle-crossfit` `lmtp` SE convention (`RM18-boundary`), the four refuter studies' sanity phases (`X82-short-study-sanity`), `adaptive-iptw` (`adaptive-iptw-composite-l3`). Plan rev 6 `rows/Fix-7/plan.md`: five parts A to E, one cleverly-tmle PR each, complete reruns (A, B, D, E cloud; C local, R). Plan reviews 1 to 4 adopted, review 5 clean (`plan-review-5.md`). Design reviews: B and C (`design-review-bc.md`) and A and D (`design-review-ad.md`), should-fix items applied. Code on cleverly-tmle `claude/fix7-a` @ d54dd2e, `claude/fix7-b` @ 65f5cf4, `claude/fix7-c` @ ae1c857, `claude/fix7-d` @ 8090f1b; `claude/fix7-e` @ e4138ae (design reviews `design-review-e.md`, `-e-2.md`: queue). A ran green (218292b), B ran as declared (6e83e77) | cloud thread "Fix Fix-7 study-design faults" | registration PRs cleverly-tmle #895 (A), #890 (B), #896 (C) reviewed (`pr-review-a.md`, `-b.md`, `-c.md`), fixes pushed, merge on green CI; D and E running in the cloud |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 67 | Fix-7 part C / `weighted-ltmle-crossfit` (complete run with R; run ahead of 64 to 66) | `claude/fix7-c` @ ae1c857 | `rows/Fix-7/runner-brief-c.md` | under 2 h on the laptop (R part well under 1 h) | `rows/Fix-7/plan.md` section 5 | run complete 2026-11-29 06:35Z (618 s wall, 16 jobs, no restarts), driver exit 0; results 82c341cdf pushed to `claude/fix7-c`. The Fix-7 thread reads and registers |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| 7 | Fix-7 study-design faults | `F1-power-design` (power cell declared at n = 4,000; exact power 0.80 needs 7,460), the `RM18-ordinary-weighted` control law, the `RM18-boundary` `lmtp` SE convention, `X82-short-study-sanity` (200-replication sanity phases), `adaptive-iptw-composite-l3` | each is re-declared in the study's next regeneration. No standalone run | the next regeneration of each study |
+
+- 2026-11-29 04:1x: Fix-7 claimed by a cloud thread; standalone re-declarations planned instead of waiting for regenerations no row schedules.
+- 2026-11-29 04:4x: Fix-7 plan rev 1 (five parts, standalone re-declarations); plan review next.
+- 2026-11-29 05:1x: Fix-7 plan review 1 (1 blocker, 8 major) all adopted as plan rev 2; repeat review next.
+- 2026-11-29 05:4x: Fix-7 plan review 2 (3 major) adopted as plan rev 3; repeat review next. Parts A to D declarations started on their branches.
+- 2026-11-29 06:0x: Fix-7 plan review 3 (2 major) adopted as plan rev 4 (`R_CAL` = 4,400; SE-ratio readings that can fail); repeat review next.
+- 2026-11-29 06:2x: Fix-7 plan review 4 (1 major: owner-close condition) adopted as plan rev 5; narrow repeat review next.
+
 ### X80 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
