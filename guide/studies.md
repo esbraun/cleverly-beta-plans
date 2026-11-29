@@ -116,10 +116,24 @@ in `docker system df` before it shows on the host disk.
   margins, buying replications, weakening the law, dropping or relabelling cells, substituting an
   oracle).
 - A red calibration row is a finite-sample red only when the 99% interval of its SE ratio
-  contains 1, its coverage is consistent with 0.95, and the diagnosis finds no defect. It then
-  goes to `reporting` with an owner in the roadmap's Red-cell owners table. Any other red row is a
-  defect suspect. An unfixed defect never ends as an owner row. Declare this reading before the
-  run.
+  contains 1, the upper end of its coverage interval is at or above 0.95 (over-coverage alone is
+  no defect), and the diagnosis finds no defect. It then goes to `reporting` with an owner in the
+  roadmap's Red-cell owners table. An unfixed defect never ends as an owner row. Declare this
+  reading before the run.
+- A declaration may also give its calibration cells a conservative reading, before the run and
+  only when a pilot diagnosis places a departure on the conservative side with no defect found.
+  A row reads *conservative* when the 99% interval of its SE ratio lies wholly above 1 with its
+  lower end at or below the band's upper edge (1.07), and the lower end of its exact 99% coverage
+  interval is at or above the band's coverage floor (0.92). The rule only fails to reject, so the
+  row publishes as "conservative, by up to about 10%", never as calibrated: it registers a
+  conservative-SE shortfall row with an owner in the Red-cell owners table and adds no green
+  calibration row. The declaration states the designed chance of each reading at its R and the
+  pilot's dispersion, how often its R reads a true ratio of 1.10 as conservative, and applies the
+  reading to every calibration cell of the arm alike (Eric, 2026-11-29, for X94 S-a; the rule is
+  Fix-7's, with the coverage clauses added).
+- Any other red row is a defect suspect: an SE-ratio interval wholly above 1.07, one wholly below
+  1 (the anti-conservative side keeps the full band test), or a conservative interval whose
+  coverage is below the floor.
 - Be choosy about reruns. Before rerunning, state the designed chance of a red row, run a cheap
   targeted diagnosis (paired arms on fresh seeds), and rerun at most the affected cell, only when
   the diagnosis points at a code defect.

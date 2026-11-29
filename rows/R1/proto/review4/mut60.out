@@ -1,0 +1,10 @@
+declared               limit error (treated/control) 0.0058/0.0047 0.0048/0.0044 0.0026/0.0021; rate check passes
+total penalty x100     limit error (treated/control) 0.0122/0.0137 0.0099/0.0109 0.0070/0.0079; rate check passes
+total penalty x1000    limit error (treated/control) 0.0561/0.0499 0.0493/0.0419 0.0393/0.0342; rate check passes
+W3 dropped             limit error (treated/control) 0.0263/0.0292 0.0261/0.0292 0.0257/0.0289; rate check passes
+W3 main effect only    limit error (treated/control) 0.0058/0.0047 0.0049/0.0044 0.0026/0.0021; rate check passes
+rev-2 knots k+4        limit error (treated/control) 0.0017/0.0016 0.0021/0.0017 0.0015/0.0013; rate check fails
+knots frozen k=0       limit error (treated/control) 0.0058/0.0047 0.0058/0.0047 0.0058/0.0047; rate check passes
+n=1000: statistic (SD) declared +0.0027 (0.0010); total penalty x100 +0.0336 (0.0120); total penalty x1000 +0.2288 (0.0451); W3 dropped +0.0199 (0.0119); W3 main effect only +0.0027 (0.0009); rev-2 knots k+4 +0.0014 (0.0006); knots frozen k=0 +0.0027 (0.0010)
+n=2000: statistic (SD) declared +0.0101 (0.0006); total penalty x100 +0.0569 (0.0058); total penalty x1000 +0.2517 (0.0247); W3 dropped +0.0425 (0.0126); W3 main effect only +0.0095 (0.0006); rev-2 knots k+4 +0.0021 (0.0002); knots frozen k=0 +0.0074 (0.0007)
+n=4000: statistic (SD) declared +0.0026 (0.0002); total penalty x100 +0.0372 (0.0040); total penalty x1000 +0.1967 (0.0193); W3 dropped +0.0337 (0.0128); W3 main effect only +0.0023 (0.0001); rev-2 knots k+4 +0.0008 (0.0001); knots frozen k=0 +0.0138 (0.0012)

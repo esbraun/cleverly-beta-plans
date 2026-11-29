@@ -120,3 +120,13 @@ One dated entry per step, newest last.
   `RED_READING`, pinned in the test with "never an owner row" and the paired-arms clause);
   "at most 0.028"; the consistent control bound 0.869 checked beside the declared 0.899. No R,
   n, floor or cell moved. Design test 22 passed. Next: runner brief, then a cloud runner.
+- 2026-11-29 PR 1 merged (cleverly-tmle #893, 9517ded). CI found the reference's diagonal refit
+  (old construction) a last digit off the production array for the screened learner with a
+  missing outcome, on 3.12 and 3.13 runners; the check now reads it to rounding (77e3eb12e). The
+  shipped slabs were exact throughout.
+- 2026-11-29 PR 2 study run by a cloud runner at 7b20379a3 (4 cores, 769 s): primary 3/3 and all
+  six property rows passed; displacement 1.049 (floor 1.0, prediction 1.073 +/- 0.027). Registered
+  (4acf3a86c, reviewed: merge; two doc fixes da69df8f6). Main merged in after Fix-7 part E re-ran
+  the gate at family-wise sizes: only R_CAL, R_BIAS, R_LADDER, R_RAISED and texts moved, none read
+  by this study's run; the design test now pins the gate in-sample R = 800 it read. Opened as
+  cleverly-tmle #902.

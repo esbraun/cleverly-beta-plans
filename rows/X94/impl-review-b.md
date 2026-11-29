@@ -477,3 +477,192 @@ unchanged.
 | N3 | `run-time-and-memory.md` says a `HazardNetwork` hazard learner fits its outer folds one after another whatever `n_jobs` is. |
 
 Checks: `CLEVERLY_REQUIRE_TORCH=1 pytest -n 2` on the two hazard-network files, 57 passed; the composition file with `torch` blocked, 31 passed, `torch` absent from `sys.modules`; `test_docs_map.py` and `test_docs_impact.py`, 44 passed; `test_documentation_links.py`, passed; `ruff format --check` and `ruff check` over the tree, clean; mypy on the two touched modules, clean; `tests.docs_impact --worktree --body-file .pr-b-body-waivers.txt`, PASS.
+
+# Review 3 (default retune)
+
+Scope: `git show d7e7e0fcb` (the `activation` parameter, the defaults `hidden=(64, 64, 64, 64)`,
+`activation="silu"`, `lr=1e-3`, `patience=20`, the docstrings, `longitudinal-tmle.md`,
+`nuisance-learners.md`, three tests), and the merge 814486688 of part A's head 230e07b67. The
+tuning evidence is `rows/X94/hazard-tuning/`.
+
+**Verdict: fix then merge.** Findings: 0 blockers, 1 major, 2 minors, 6 nits. The code is
+correct and the choice is sound. The major is a stale study record, not a code defect.
+
+## What I ran
+
+- `CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 0 tests/unit/test_torch_hazard_network.py
+  tests/unit/test_hazard_network_composition.py tests/unit/test_torch_mlp.py` (torch venv,
+  `PYTHONPATH=src`, one thread): 102 passed.
+- `python -m sphinx -W --keep-going -b html docs <scratch>` (the `nox -s docs` command, built
+  into a scratch directory): build succeeded, no warnings.
+- Mutants, each reverted with `git checkout`, and the file checked byte-identical with `cmp`
+  afterwards:
+  1. `predict_hazards` always ReLU (`np.maximum` in place of `_activate(..., self.activation_)`):
+     **survives `test_predictions_use_the_fitted_activation`**. Only
+     `test_the_fit_approaches_the_table` fails, through its accuracy bound (R3-m1).
+  2. `predict_hazards` reads `self.activation` instead of `self.activation_`: fails
+     `test_predictions_use_the_fitted_activation`.
+  3. The torch module always ReLU, with the numpy pass still SiLU: only the lookup-table
+     accuracy bound fails (R3-m1).
+- Tuning tables recomputed with the agent's `an.py` and `table.py`, plus a paired script of my own
+  for the single comparisons the prose quotes.
+
+## Checked and correct
+
+- **Activation.** `fit_hazards` checks `activation` with part A's `_check_activation`, builds
+  `torch.nn.SiLU` or `torch.nn.ReLU` between the linear blocks (none after the output layer), and
+  stores `activation_` after training. `predict_hazards` applies part A's `_activate` with
+  `activation_`, and part A's review 4 checked that function against `torch.nn.SiLU` and at
+  extreme values. `set_params(activation="relu")` after a SiLU fit leaves the predictions
+  bit-identical. `clone` carries `activation`. A pickled ReLU fit restores `activation_` and
+  predicts identically. The no-torch test passes at the SiLU default, so `_activate` and its
+  `expit` need no torch. `"tanh"`, `"SiLU"`, `" silu"`, `None`, `["silu"]` and `1` each raise
+  `ValueError`. Seeding is unchanged: the same seed gives bitwise-equal fits.
+- **Lookup-table bound at SiLU.** Over seeds 0 to 5, SiLU's largest error runs 0.016 to 0.046 and
+  ReLU's 0.024 to 0.047, both under 0.065. The mean error is at most 0.013, under 0.025. The
+  comment's figures (0.046 and 0.012, blind 0.154 and 0.067) match.
+- **Selection hygiene.** The screens s1 to s4 use seeds 0 to 5, and the confirmation uses seeds
+  6 to 13. `confirm.json` was written at 16:36:53, after s4 ended at 16:36:29, and it holds only
+  `old` and `new`. `sb_quick.jsonl` (S-b pilot draws 0 to 19) and `sb_cpu.jsonl` hold only
+  `old` and `new` and were written after `confirm.json`. `devlaws.py` imports nothing from the
+  S-b law. So neither the confirmation seeds nor S-b chose anything. For the record, on S-b the
+  new network lowers the arm-1 hazard RMSE by about 27% (ratio 0.73, better on 20 of 20 draws)
+  and the arm-0 RMSE by about 10% (0.90, 16 of 20). One five-fold network-arm LTMLE fit costs
+  about 1.24 times as much (three draws). These figures reached no doc.
+- **Old defaults.** Every `old` row has `epochs - best = 20`, and the most epochs any run took
+  is 95, so `max_epochs=500` never binds.
+- **Confirmation table, recomputed** (`table.py confirm.jsonl`, 8 paired seeds a cell):
+
+  | law | n = 500 | n = 2,000 | n = 10,000 | law |
+  | --- | --- | --- | --- | --- |
+  | RMSE, modifier | 0.971 | 0.781 | 0.948 | 0.896 |
+  | RMSE, smooth | 0.906 | 0.879 | 0.849 | 0.878 |
+  | RMSE, many nodes | 0.829 | 0.736 | 0.745 | 0.769 |
+  | excess NLL, overall | | | | 0.659 |
+  | CPU, overall | | | | 1.509 |
+
+  Every claim in the docs matches: 0.85 overall (0.846), 0.90, 0.88 and 0.77 by law, 0.66, no
+  cell worse (all RMSE and excess-NLL ratios below 1), 0.97 and 0.95 for the modifier law at
+  n = 500 and 10,000, CPU 1.5 on average, and about 2 in exactly two cells (2.04 and 2.04).
+- **Screening figures, recomputed** (`an.py s1..s4 old`, ratios against `old`, pooled seeds):
+  two SiLU layers 0.942, three 0.904, four 0.863, five 0.857, four ReLU layers 0.927, `2e-3` at
+  four layers 0.878, `1e-1` decay at four layers 0.854, (128, 128) at `3e-3` 1.058. On seeds 0 to
+  2, `silu_3e-3` (patience 40) is 1.006 and `silu_1e-3` 0.964. Patience 40 against 20 at `1e-3`
+  is 0.993. The treated-arm RMSE in the scarce region at n = 2,000 with the treatment products is
+  0.75 against `old` (0.72 at `3e-3`). The overall products ratios are 0.945 and 0.966. All match
+  the prose to its rounding.
+- **The choice.** Four layers beats three and two by more than two standard errors. Five layers,
+  a decay of `1e-1`, and four layers of 32 (`silu_1e-3_d4w32`: 0.98 of four of 64, at 1.10 times
+  its CPU) are within noise of the chosen network and cost no less. The choice is sound.
+- **lr and patience differ from part A.** The difference is justified. On the hazard laws, a
+  higher rate did not help: `relu_3e-3` scored 1.018, `silu_3e-3` 1.006 and `silu_1e-2` 1.029,
+  against 0.942 for SiLU at `1e-3`, and `2e-3` at four layers scored 1.017 of `1e-3`. A patience
+  of 40 at `1e-3` bought 0.7% at 1.54 times the CPU. The `lr` docstring and the table's
+  `lr` row both say "unlike the perceptrons", and `nuisance-learners.md:211-213` states the hazard
+  network's own defaults and links to the reasons.
+- **Merge.** 814486688 has parents 8fd9dcf2b and 230e07b67, and their merge base is 142443ccc.
+  `git diff 8fd9dcf2b 814486688` is byte-identical to `git diff 142443ccc 230e07b67` except for the
+  blob index line of `nuisance-learners.md`, the one file both sides touched. `git diff 230e07b67
+  814486688` is identical to `git diff 142443ccc 8fd9dcf2b` except for that index line and two
+  hunk offsets in the same file. So the merge is a clean union: it brought only part A's 11 files
+  and lost nothing of part B's 41.
+- **Docs.** `git grep` finds no page that still gives the hazard network ReLU or `(64, 64)`. The
+  Farrell sentence (`longitudinal-tmle.md:1556-1558`) now excludes SiLU. The development-law
+  descriptions match `devlaws.py`: P(A = 1 | W2 > 0.4) is 0.044 in the modifier law ("about 4%").
+
+## Findings
+
+**R3-M1 (major): the S-b declaration and pilot describe networks that no longer run.**
+`tests/studies/torch_hazard_network.py:146-152` (`CONFIGURATION["network"]`) says the network arm
+runs `HazardNetwork()` and `TorchMLPClassifier()` with "every other parameter at its default
+(hidden=(64, 64), lr=1e-3, ... patience=20, ...)". After this commit the hazard network is four
+SiLU layers. After the merge, both MLP slots are SiLU at `3e-3` with a patience of 40. The
+committed pilot (`torch_hazard_network_pilot.csv`, `_noise.csv`, last written at 8fd9dcf2b), the
+sizing pinned in `tests/unit/test_torch_hazard_network_design.py`, and its CPU projection were all
+measured at the old defaults of both learners. `sb_cpu.jsonl` puts a new network-arm fit at 1.24
+times the old cost, and `sb_quick.jsonl` shows the arm-1 hazard error moving by 27%, so the pilot's
+SE ratios and its targeted bias (`progress.md`: about 0.5 SD on the arm-1 risks) no longer describe
+the arm. The new test's comment ("the torch-hazard-network study measures it",
+`tests/unit/test_torch_hazard_network.py:353-355`) holds only after a re-pilot. This is part A's
+R4-m7 again, graded higher here because the `CONFIGURATION` string itself is now wrong.
+*Fix:*
+- Rewrite `CONFIGURATION["network"]` to name each learner's defaults, for example
+  `HazardNetwork: hidden=(64, 64, 64, 64), activation='silu', lr=1e-3, patience=20, ...;
+  TorchMLPClassifier: hidden=(64, 64), activation='silu', lr=3e-3, patience=40, ...`.
+- Until the re-pilot, add one sentence to `torch_hazard_network_pilot.py:1-20` naming the defaults
+  the pilot ran at.
+- Record the S-b re-pilot, then the design test's re-pinning, as the next step in `progress.md`,
+  before the S-b design review and the bias diagnosis.
+
+**R3-m1 (minor): no test ties the numpy forward pass to the trained module.** Part A has
+`test_the_numpy_forward_pass_is_the_trained_module` (`tests/unit/test_torch_mlp.py:368-390`). The
+hazard network has no counterpart. `test_predictions_use_the_fitted_activation`
+(`tests/unit/test_torch_hazard_network.py:369-384`) catches a predict that reads `activation`
+instead of `activation_` (mutant 2). It passes when predict is always ReLU (mutant 1), because
+its ReLU witness is predicted through the same path. A module that is always ReLU (mutant 3) also
+passes it. Both mutants are caught only by the lookup-table accuracy bound, which has a 30% margin
+at SiLU (0.046 against 0.065) and would miss a smaller mismatch. *Fix:* in `TestTheLearner`, port
+part A's test, parametrized over `("silu", "SiLU")` and `("relu", "ReLU")`. Monkeypatch
+`cleverly.learners.torch.hazard.train` to capture `args[1]` (the module) and assert its block
+types. Push `(design - x_centre_) / x_scale_` through the module in float32, reshape to
+`(n, T, J + 1)`, apply the `empty_cells_` mask and the softmax, drop column 0, and compare with
+`predict_hazards` at `rtol=1e-5, atol=1e-6`. Show that mutants 1 and 3 fail it.
+
+**R3-m2 (minor): the treatment-product figure "1.07 to 1.16" does not reproduce.**
+`src/cleverly/learners/torch/hazard.py:45` says the products "raised the error on the eight-node
+law at n = 500 (1.07 to 1.16)". The overall RMSE ratios of the two product arms at that cell are
+1.011 (`1e-3`) and 1.070 (`3e-3`) against `old`, or 1.113 and 1.077 against the same network
+without the products. Their treated-arm ratios are 1.153 and 1.139 against `old`, or 1.218 and
+1.060 against their counterparts. No pairing gives 1.07 to 1.16. The page
+(`longitudinal-tmle.md:1531-1533`) gives no figure and is right as written. *Fix:* "raised it on the
+eight-node law at n = 500 (1.08 to 1.11 against the same network without the products)", or drop
+the figure as the page does.
+
+**Nits.**
+1. The cost figures use the earlier network as their reference where the decision needs the
+   nearest alternative. Five layers is 1.78 times `old` but 1.17 times four layers
+   (`hazard.py:160`, `longitudinal-tmle.md:1521`). A patience of 40 is 1.66 times `old` but 1.54
+   times a patience of 20 (`hazard.py:179-181`, `longitudinal-tmle.md:1525`), so "about 1.6" should
+   be "about 1.5". Rates of `5e-4` and `3e-4` are 2.09 and 2.78 times `old` but 1.26 and 1.68
+   times `1e-3` at the same patience of 40 (`hazard.py:169-170`, `longitudinal-tmle.md:1523`).
+   *Fix:* quote the cost against the alternative compared, or say "against the earlier network".
+2. `hazard.py:175`: "256 units did no better (0.943 against 0.942)". `silu_1e-3_b256` ran at a
+   patience of 40, so the like-for-like reference is `silu_1e-3_p40` (0.936), with a paired ratio
+   of 1.008. The conclusion holds. *Fix:* "0.943 against 0.936 at the same patience of 40".
+3. `longitudinal-tmle.md:1523`: "`3e-3` gave 1.01 at two SiLU layers against 0.96 at `1e-3`"
+   omits that the `3e-3` arm ran at a patience of 40 and the `1e-3` one at 20, which the docstring
+   (`hazard.py:166-168`) states. *Fix:* add "with a patience of 40", or "(the `3e-3` arm at a
+   patience of 40)".
+4. "Rare events" for the eight-node law (`hazard.py:34`, `longitudinal-tmle.md:1517`): its
+   per-node event rate among those at risk is 0.11, against 0.14 and 0.15 for the other two laws.
+   The events are rarer, not rare. *Fix:* "eight nodes with fewer events per node", or give the
+   rate.
+5. A decay of `1e-1` at four layers moves the RMSE ratio by 0.989 (2 SE 0.012), so "less than its
+   noise" is right. It also lowers the excess NLL by 3.4% (0.966), which the docs leave out. *Fix
+   (optional):* add "and the held-out likelihood by about 3%" to the `weight_decay` entry, so the
+   reader sees what keeping the light decay gives up.
+6. `activation_` is set and read but is not listed under Attributes (`hazard.py:188-199`). Part
+   A's estimators also omit it. *Fix:* add `activation_ : str` ("the activation the fit used,
+   which prediction reads") in both modules.
+
+# Review 3 remediation
+
+Commits 3e2046010 (the fixes) and b0d2baa03 (the test tables of `longitudinal-tmle.md` and
+`nuisance-learners.md` name the new forward-pass test). Targeted tests (`test_torch_hazard_network.py`, `test_hazard_network_composition.py`,
+`test_torch_mlp.py`, one worker, `CLEVERLY_REQUIRE_TORCH=1`): 104 passed. Ruff format and check
+over the tree and mypy on both modules clean.
+
+| finding | change |
+| --- | --- |
+| R3-M1 | `CONFIGURATION["network"]` names each learner's defaults: `HazardNetwork` (64, 64, 64, 64), SiLU, `1e-3`, patience 20; `TorchMLPClassifier` (64, 64), SiLU, `3e-3`, patience 40; both with decay `1e-4`, batch 128, 500 epochs, validation 0.2. The pilot docstring says the committed summaries ran at the earlier defaults of both learners. `progress.md` records the S-b re-pilot and the design test's re-pinning as the next S-b step, before the design review and the bias diagnosis. |
+| R3-m1 | `TestTheLearner::test_the_numpy_forward_pass_is_the_trained_module`, parametrized over SiLU and ReLU: captures the module from `hazard.train`, checks its block types (two activations at `hidden=(8, 8)`), pushes the standardized design through it in float32, masks one empty cell, takes the softmax and drops the no-event column, and compares with `predict_hazards` at `rtol=1e-5, atol=1e-6`; the empty cell is exactly zero. Mutant 1 (predict always ReLU) and mutant 3 (module always ReLU) each fail its SiLU case; the file was restored and checked with `cmp`. |
+| R3-m2 | "1.08 to 1.11 against the same network without the products". |
+| nit 1 | Five layers "about 1.2 times the cost of four"; a patience of 40 "about 1.5 times as much"; rates of `5e-4` and `3e-4` "about 1.3 and 1.7 times as much as `1e-3`" at the same patience of 40, in the docstring and the page's table. |
+| nit 2 | "0.943 against 0.936 at the same patience of 40"; the page says "at the same patience of 40". |
+| nit 3 | The page's `lr` row says "`3e-3` with a patience of 40". |
+| nit 4 | "eight nodes with fewer events per node (0.11 among those at risk, against 0.14 and 0.15)" in the module docstring and the page. |
+| nit 5 | The `weight_decay` entry and the page's row add that `1e-1` lowered the excess held-out negative log-likelihood by about 3%. |
+| nit 6 | `activation_ : str` under Attributes in `HazardNetwork`, `TorchMLPRegressor` and `TorchMLPClassifier`. |
+
+The docs build (`python -m sphinx -W --keep-going -b html docs <scratch>`) at 3e2046010 succeeded with no
+warnings.
