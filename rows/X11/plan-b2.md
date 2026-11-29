@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 1, 2026-11-29
+Rev 2, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -20,9 +20,13 @@ first-hand by this project for the two-node fit (X11 part (b), `docs/roadmap.md:
 | Luedtke and van der Laan (2016), *Int. J. Biostat.*, Secs 2.2 and 3.2 | the rule nested inside each inner fold of a selector | the shipped selector refusal applies at every node below the last (Section 1) |
 
 The fixed-regime parts (sequential g-formula and influence function of a known dynamic regime at
-any node count) are the ones the shipped `LTMLE` already uses for `DynamicRegimen` at any K
-(`docs/technical-reference/longitudinal-tmle.md`, the dynamic-regime rows; the dynamic-rule
-oracle of `tests/unit/test_influence_gateaux_longitudinal.py`).
+any node count) are the ones the shipped `LTMLE` already uses for `DynamicRegimen` at any K. The
+evidence for a known dynamic regime at three or more decisions is the long-horizon studies
+(`docs/technical-reference/method-evidence/long-horizon-categorical-longitudinal-tmle.md:65-84`:
+covariate rules at three to five decisions, declared mechanism). The dynamic-rule oracle of
+`tests/unit/test_influence_gateaux_longitudinal.py` is a two-time-point law and is cited only for
+two nodes. At K = 3 the learned fit is tied to the known fit by W-K1 (bit for bit) and to a
+longhand of the pooled fluctuations by W-K1c.
 
 ## 1. Scope
 
@@ -46,9 +50,14 @@ node. A stratum with no training follower in some fold refuses through the shipp
 `_require_regimen_followers` (`src/cleverly/longitudinal/sequential.py:3330`), and the follower
 preflight runs on every static plan of the branch set before any learner
 (`estimator.py:7260`, `branch_plans`). The message already names the regimen, the node and the
-fold; the plan adds the branch's arm prefix to it through the plan label (`"learned regimen
-branch (1, 0, 1)"`) so the user can see which stratum is empty. No node cap: the theory has none,
-and the follower check refuses where the sample cannot support the strata.
+fold. `Plan.label` is `regimen.label`, so `branch_plans` alone relabels each static plan,
+`replace(plan, regimen=replace(plan.regimen, label=f"{label} branch (1, 0, 1)"))`, so the
+preflight's message names the empty stratum. The Q-learning's own plans keep the regimen's label,
+so its messages and the K = 2 numbers are untouched; the two-node refusal-text tests that read the
+preflight message change with it. No node cap: the theory has none, the follower check refuses
+where the sample cannot support the strata, and the memory guard counts the Q-learning's working
+set at K nodes (3.2), so a large K refuses on memory with the guard's own message rather than on
+an unstated cap.
 
 **Out of scope.** (b2)(2): a survival, competing or repeated outcome; a node that is not one
 binary treatment; `msm=`; `SDR`, `IPSI` or a baseline; another regimen beside it; `repeats` above
@@ -66,8 +75,9 @@ over the rows that followed $d$ through $k-1$.
 
 **Identification and influence function.** Conditional on fold $v$'s training rows, $d_v$ is a
 fixed function of the history, so $\Psi_{d_v}$ is identified under sequential randomization,
-positivity of $\prod_{j \le k} g_j(d_j \mid H_j)$ and coarsening at random, as for any known
-dynamic regime. Its efficient influence function is the standard
+positivity of $\prod_{j \le k} g_j$ and coarsening at random, as for any known dynamic regime,
+where $g_j = P(A_j = d_j \mid H_j, C_{j-1} = 0)\,P(C_j = 0 \mid H_j, A_j)$ includes the censoring
+factor. Its efficient influence function is the standard
 $D_d = \sum_{k=1}^K \frac{1\{A_{1:k} = d_{1:k}, C_{1:k} = 0\}}{\prod_{j\le k} g_j}
 (\bar Q^d_{k+1} - \bar Q^d_k) + \bar Q^d_1 - \Psi_d$, which the shipped LTMLE targets at any K.
 Nothing here uses $K = 2$.
@@ -77,10 +87,13 @@ training rows, held-out predictions stitched, one pooled logistic fluctuation pe
 down to 1 with the mechanism evaluated at each row's own rule (`fit_learned_regimen`,
 `learned.py:877-990`; the targeting code is K-generic, `sequential.py:5171-5640`). The
 estimator minus the target decomposes as
-$\sum_v (n_v/n)\{P_{n,v} - P_0\} D_{d_v}(\bar Q^*_v, g_v) + \sum_v (n_v/n) R_2(d_v)$, where
-$R_2(d) = \sum_{k=1}^K E_0[\prod_{j<k}\frac{g_{0,j}}{g_{j}}\,(\frac{g_{0,k}}{g_k} - 1)
-\cdot (\bar Q^d_{0,k+1}-\bar Q^d_{k+1}\text{ terms})]$, the usual sum over nodes of products of a
-mechanism error and an outcome-regression error. The empirical-process term needs no Donsker
+$\sum_v (n_v/n)\{P_{n,v} - P_0\} D_{d_v}(\bar Q^*_v, g_v) + \sum_v (n_v/n) R_2(d_v)$, where,
+evaluated on the $d$-path,
+$R_2(d) = \sum_{k=1}^K E_0\Big[\prod_{j<k}\tfrac{g_{0,j}}{g_j}\Big(\tfrac{g_{0,k}}{g_k} - 1\Big)
+\big(\bar Q^d_{0,k} - \bar Q^{d}_k\big)\Big]$ up to the reindexing of the telescoping sum: node
+$k$'s term multiplies a mechanism error at node $k$ with the outcome-regression error at the same
+node $k$ (not $k + 1$), so the last node's term is nonzero and $K = 1$ gives the
+point-treatment product. This is the remainder the shipped dynamic-regime LTMLE already rests on. The empirical-process term needs no Donsker
 condition because $D_{d_v}$ is evaluated on rows that trained neither its rule nor its
 nuisances (Thm 6). Asymptotic linearity with the stacked curve needs (i) $R_2(d_v) =
 o_P(n^{-1/2})$ in each fold, which holds under the usual product rates at each of the $K$ nodes,
@@ -138,8 +151,8 @@ regressions are stratified by the prefix through fit rows, because the outcome d
 deterministic node holds no arm block (the module docstring, `learned.py:22-26`).
 
 Regressions per fold: $2^K + \sum_{k=1}^{K-1} 2^k = 2^{K+1} - 2$ (6 at $K = 2$, as today; 14 at
-$K = 3$). Prefix index: $\sum_j a_j 2^{k-1-j}$ (big-endian, so at $K = 2$ column $a_1$, as
-today).
+$K = 3$). Prefix index: node $k$'s `(n, 2^{k-1})` arrays are indexed by the $(k-1)$-prefix as
+$\sum_{j=1}^{k-1} a_j 2^{k-1-j}$ (big-endian, so at $K = 2$ column $a_1$, as today).
 
 The witness hook `second_rule` (`learned.py:720`) becomes `later_rules: Mapping[int, FloatArray]
 | None`: for each node $j > 1$ an `(n,)` code array that replaces every prefix's learned rule at
@@ -153,7 +166,34 @@ $j$ in the carried value below $j$. `None` is the estimator.
 - `LearnedRules` (`learned.py:650`): `assignments` and `blips` become `(n, K)`;
   `second_node_blips` becomes `branch_blips: tuple[tuple[FloatArray, ...], ...]`, per fold the
   arrays of nodes $2..K$, node $k$'s of shape `(n, 2^{k-1})` in prefix-index order. No alias
-  (no backward compatibility).
+  (no backward compatibility). `learn_fold_rules` and `_learn_in_fold` gain
+  `keep_branch_blips: bool = False`: the estimator never keeps them (the record reads only the
+  `(n, K)` blips, `learned.py:1135-1202`), so `branch_blips` is empty on the estimator path and
+  filled only for witnesses and the study truth. Each fold job then holds, at its peak, the
+  per-prefix predictions of one node and the next: at most $3 \cdot 2^{K-1}$ arrays of $n$ floats
+  (node $K$'s two arms per prefix plus the carried values), released node by node.
+- **Memory guard** (`estimator.py:7331`, `_memory_guard.py:236-263`). Today a learned regimen
+  passes `plans=len(branch_plans)`, which is 4 at two nodes and would be $2^K$, each counted as a
+  full recursion, outside the guard's calibrated 1-to-4 range (`_memory_guard.py:115`). The fit
+  runs one recursion plus the Q-learning. The guard instead counts a learned regimen as
+  `plans=1` plus a Q-learning term of `min(n_jobs, V) * 3 * 2^(K-1) * n * 8` bytes (the peak above).
+  At $K = 2$ this is 12 n bytes per job, below the four-plan count it replaces, so no shipped
+  two-node fit newly refuses; a guard test at $K = 3$ and one at a $K$ large enough that the term
+  refuses pin it. `docs/technical-reference/longitudinal-tmle.md:3516, 3697` ("the four branch
+  plans of a learned regimen") say the new count.
+- **Callers of the changed internals** (none is result-moving; each is ported in this change):
+  - `tests/studies/_learned_regimen_law.py:296-311`, the two-node study's `fold_locality` control
+    `_validation_fold_rules`, unpacks `_learn_in_fold`'s three returns and builds
+    `LearnedRules(second_node_blips=...)`. Port it to the new returns and `branch_blips`. This is a
+    result-neutral edit of a registered study: declared in `tests/canonical/provenance-revisions.md`
+    with the reason, and W-K2 checks that the ported control returns the same codes as at
+    `0950da67` on the two-node panel.
+  - `tests/studies/learned_regimen_ltmle.py:145` says "more than two nodes ... stays refused":
+    reworded to "more than two nodes is keyed apart (`learned-regimen-ltmle-three-node`)", a docs
+    edit in a study module, also declared result-neutral.
+  - `tests/unit/test_learned_retention.py:75, 147, 180, 213` read `second_node_blips`.
+  - `tests/unit/test_longitudinal_learned_regimen.py:605-606, 654-655, 701-703, 1072` pass
+    `second_rule=` or read `second_node_blips` and the three-tuple.
 - `branch_plans` (`learned.py:619`) returns the $2^K$ static plans, each labelled with its prefix.
 - `learned_regimen_record` (`learned.py:1135`): node $k$'s at-risk rows in fold $v$ are its
   held-out rows uncensored through $k - 1$ whose observed codes at nodes $1..k-1$ equal the fold
@@ -162,9 +202,15 @@ $j$ in the carried value below $j$. `None` is the estimator.
 - Docstrings and `describe()` (`learned.py:1090`) say "rule sequence" for "rule pair", and the
   Q-learning sentence names the backward order from node K. `LearnedRegimenNode.rule_disagreement`
   says the code at node $k$ is the rule of the prefix the fold chose.
-- The estimator (`estimator.py:8311-8330, 8460-8490`) needs no change beyond the removed
-  constant. The preview refusal (`estimator.py:7566`) and `study.py:5874-5880` drop "two-node".
-- `_LONE_FIT` (`learned.py:124`) says "two or more binary treatment nodes".
+- The estimator's fit path (`estimator.py:8311-8330, 8460-8490`) needs no change beyond the
+  removed constant and the memory guard above. The preview refusal (`estimator.py:7566`) and
+  `study.py:5874-5880` drop "two-node".
+- Messages: `_LONE_FIT` (`learned.py:124`) says "two or more binary treatment nodes"; the
+  held-design refusal (`learned.py:494`) says "at each of its treatment nodes"; the selector
+  refusal (`learned.py:436-449`, table row 7 at `:376`) says "a pseudo-outcome regression below
+  the last node" and "the later-node rules learned on the fold's whole training set", since
+  `pseudo_learner` fits every node below the last. `interventions/base.py:855-857` ("For two
+  longitudinal nodes ... rule pairs") and the comments at `_support_rows.py:6415, 7383` follow.
 
 ### 3.3 Support rows
 
@@ -183,15 +229,26 @@ four-node smoke); the two-node file keeps its witnesses, and its `test_one_node_
 (`tests/unit/test_longitudinal_learned_regimen.py:918`) becomes a one-node refusal test. The
 three-node panel: $W_1 \sim N(0,1)$, $W_2$ binary, $L_2$ and $L_3$ continuous, a binary
 treatment and censoring after each node, the outcome effect at node 3 of sign
-$1.5 L_3 - 0.6 A_2$, at node 2 of sign $1.2 L_2 - 0.5 A_1$, at node 1 moving with $W_1$, so every
-node's rule treats a share inside (0.15, 0.85) and each earlier rule depends on the later ones.
-n = 1,500, three folds, `LogisticRegression` and `LinearRegression`, as the two-node file.
+$1.5 L_3 - 0.6 A_2 + 0.5 A_1$, at node 2 of sign $1.2 L_2 - 0.5 A_1$, at node 1 moving with $W_1$,
+so every node's rule treats a share inside (0.15, 0.85), each earlier rule depends on the later
+ones, and the node-3 rule depends on both bits of its prefix. n = 1,500, three folds,
+`LogisticRegression` and `LinearRegression`, as the two-node file.
+
+Placement: the generic K-node sklearn longhand of the Q-learning (`longhand_q_learning(frame,
+train, columns, outcome_model, pseudo_model)`) lives in `tests/studies/_learned_regimen_k.py`,
+shared by W-K-L4 and the study truth. Tiers (`tests/tiers.py`): the new unit file and the sweep
+kind are library tests (every interpreter); the study's design and harness tests are artifact
+tests (once on 3.13). The implementation measures each new module's time and states it against
+`tests/ci-budget.json` in the PR; the unit file is sized (n = 1,500, three folds; the K = 4 case
+at n = 1,200 on two folds) to stay under 60 s on CI.
 
 - **W-K2 (two nodes unchanged).** On the two-node panel the new `learn_fold_rules` returns the
   same assignments and blips as the shipped one, array for array, and every `branch_blips[fold][0]`
   equals the shipped `second_node_blips[fold]`. Pinned against values recorded from `0950da67`
-  (`np.array_equal`), and the whole two-node test file passes unchanged except for the renamed
-  field.
+  (`np.array_equal`). The two-node test file passes with only the edits listed in 3.2 (the
+  renamed field, `later_rules` for `second_rule`, the new return shape). The ported study control
+  `_validation_fold_rules` returns the same codes as at `0950da67` on the two-node panel, and the
+  memory guard's estimate for the two-node test fit is at most its value at `0950da67`.
 - **W-K-L4 (longhand Q-learning at K nodes).** A generic sklearn-only longhand
   (`_longhand_k(frame, train, K)`, recursive over prefixes) reproduces every fold's blip of every
   prefix at every node (`atol=1e-7`) and every rule code exactly, at $K = 3$ and $K = 4$.
@@ -215,8 +272,9 @@ n = 1,500, three folds, `LogisticRegression` and `LinearRegression`, as the two-
   $k = 1, 2$: `later_rules` setting every node above $k$ to treat-all changes node $k$'s learned
   rule on more than 10% of the rows in every fold. For node 3: reading the node-3 code at a
   prefix other than the assigned $(d_1, d_2)$ changes the stored node-3 code on more than 5% of
-  the rows at risk there, so a wrong-prefix index fails W-K-L4. Each of these is a mutation
-  control with a stated floor computed on the panel.
+  the rows at risk there, and this holds separately for the prefix that flips only $a_1$ and the
+  one that flips only $a_2$, so a wrong-prefix index in either bit fails W-K-L4 on rule codes, not
+  only on blips. Each of these is a mutation control with a stated floor computed on the panel.
 - **W-K5 (variance).** The variance is $\frac{1}{n(n-1)}\sum_i (Z_i-\hat\psi)^2$ with $Z$ rebuilt
   from the node steps; the fold-centred variance differs from it (control).
 - **W-K6 (validation rows move no rule).** Perturbing fold 0's validation outcomes changes no
@@ -232,6 +290,9 @@ n = 1,500, three folds, `LogisticRegression` and `LinearRegression`, as the two-
 - **W-K10 (refusals).** One node refuses with the new text; three and four nodes fit; every other
   `TestDataRefusals` and `TestSettingRefusals` case runs on the three-node panel too
   (parametrized over K).
+- **W-K11 (memory guard).** At K = 3 the guard's estimate equals one recursion plus the
+  Q-learning term by hand; a `max_memory_bytes` just below it refuses with the guard's message and
+  just above it fits; `branch_blips` is empty on the estimator path.
 - **Support.** A three-node fit reads experimental before registration and supported from `G66`
   after; a four-node fit reads experimental.
 - **Mutation controls run once on scratch copies** (recorded in the impl notes): wrong prefix
@@ -245,10 +306,11 @@ pattern, `_READ`), with every surface answering as `learned_regimen` does.
 ## 5. Study: `learned-regimen-ltmle-three-node`
 
 A new gated study, modelled on `learned-regimen-ltmle` (`tests/studies/learned_regimen_ltmle.py`,
-`tests/studies/_learned_regimen_law.py`, `tests/canonical/learned_regimen_ltmle/README.md`),
-which stays as it is.
+`tests/studies/_learned_regimen_law.py`, `tests/canonical/learned_regimen_ltmle/README.md`). That
+study's results do not move; its control code is ported (3.2) under a declared result-neutral
+revision.
 
-**Law.** A mixed law whose value under any learned triple is computable to $10^{-9}$:
+**Law.** A mixed law whose value under any fixed triple is an integral in one variable:
 $W_1 \sim U(-1,1)$, $W_2 \sim$ Bernoulli(0.5); $\text{logit } g_1 = 0.6W_1 - 0.3W_2$;
 $\text{logit } P(C_1=0) = 2.5 + 0.3W_1$; $L_2 \sim$ Bernoulli(expit$(0.4W_1 + 0.3W_2 - 0.6A_1)$);
 $\text{logit } g_2 = -0.2 + 0.5L_2 + 0.4A_1$; $\text{logit } P(C_2=0) = 2.5 - 0.3L_2$;
@@ -256,52 +318,82 @@ $L_3 \sim$ Bernoulli(expit$(-0.2 + 0.5W_1 + 0.6L_2 + 0.3A_1 - 0.5A_2)$);
 $\text{logit } g_3 = -0.1 + 0.4L_3 + 0.4A_2$; $\text{logit } P(C_3=0) = 2.5 - 0.2L_3$;
 $Y \sim$ Bernoulli(expit$(\eta)$) with $\eta$ linear in $(W_1, W_2, L_2, L_3)$ inside each arm
 stratum $(a_1,a_2,a_3)$: $\eta = \beta_0 + \beta_1W_1 + \beta_2W_2 + \beta_3L_2 + \beta_4L_3 +
-a_3(\gamma_0+\gamma_1L_3+\gamma_2W_1-\gamma_3a_2) + a_2(\delta_0+\delta_1L_2+\delta_2W_1-\delta_3a_1)
-+ a_1(\epsilon_0+\epsilon_1W_1)$. The declaration fixes the coefficients so that, by the design
-test: each node's optimal rule treats 25% to 75% of the rows at risk; the optimal rule at each
-node depends on the earlier arms (the optimal node-3 rule differs between at least two prefixes
-on at least 20% of $(W_1,W_2,L_2,L_3)$ mass); at most 6% of the mass lies within 0.1 logit of a
-node-3 tie and 5% within 0.01 of a node-1 or node-2 value tie (disclosed, not gated); and the
-best static regimen is at least 0.05 below the optimum. Because $L_2$, $L_3$ and $W_2$ are
-discrete, the value of any fixed triple is a sum over 16 discrete paths of an integral in $W_1$.
-The truth integrator locates each rule's sign changes in $W_1$ within each discrete cell (bisection
-on a 4,001-point grid, then `brentq` to $10^{-12}$) and integrates each piece by 24-point
-Gauss-Legendre. The design test checks it against a direct Monte Carlo of the law at
-$n = 4\times10^6$ under two fixed triples (within 4 Monte Carlo SEs) and against an exact
-enumeration at a triple that does not read $W_1$.
+a_3(\gamma_0+\gamma_1L_3+\gamma_2W_1-\gamma_3a_2+\gamma_4a_1) + a_2(\delta_0+\delta_1L_2+\delta_2W_1-\delta_3a_1)
++ a_1(\epsilon_0+\epsilon_1W_1)$, with $\gamma_4 \ne 0$ so the node-3 rule reads both bits of its
+prefix. The mechanism part above is fixed; the declaration fixes the outcome coefficients by the
+gates below, each read by the design test.
 
-**Learners.** Node 3 (`outcome_learner`): `LogisticRegression(C=1e6)` on
-$(W_1,W_2,L_2,L_3)$, a correct model of each stratum in the Q-learning. Nodes 1 and 2
-(`pseudo_learner`, declared): a cubic polynomial in every history column by least squares.
-Treatment and censoring: main-terms logistic, correct at every node. The estimator's own
-regressions pool the followers' strata with no treatment column, so they are approximations, as
-at two nodes; coverage rests on the correct $g$ (Cor 3).
+**Sample size, computed.** The design test simulates the mechanism part (treatment, censoring,
+$L_2$, $L_3$; it does not depend on the outcome coefficients) with a ten-fold split per replicate,
+2,000 replicates, and reads the probability that some fold has a last-node stratum
+$(a_1,a_2,a_3)$ with fewer than 150 training rows uncensored through node 3. The declared n is the
+smallest multiple of 400 at or above 2,000 at which that probability is at most 0.01. The plan
+review's simulation gives 1.000 at n = 2,000 and 0.009 at n = 3,000 (smallest stratum
+$(1,0,0)$, probability 0.067), so the expected n is 3,200; the design test pins the value it
+computes. The two-node study's n (2,000) is not matched; the rows are compared by their own
+limits, not side by side.
 
-**Truth per replicate.** Each fold's Q-learning is refit with scikit-learn alone (the generic
-longhand of W-K-L4); all three rule codes must equal the stored ones on every row (rule L4, a
-harness failure otherwise); each fold's triple is integrated as above; the replicate's truth is the
-fold-weighted sum (`truth_varies_by_replicate`). The exactness gate rebuilds the stacked
-variance from the stored node steps and raises above $10^{-8}$ relative.
+**Limit rules of each cell, computed.** The cells run at the limit rule of their declared
+learners, not the optimal rule, and coverage rests on that rule's margin (condition (ii)). The
+design test computes each cell's limit triple by the Q-learning with the declared learners on an
+exact-law sample of $n = 400{,}000$ (seeded, recorded in the design test), cross-checked by a
+second sample of the same size whose limit codes must agree on at least 99.5% of a 100,000-row
+evaluation sample at every node. For each cell and node it reports and gates: the treated share at
+risk in [0.25, 0.75]; the mass within 0.1 logit (node 3) or 0.01 value (nodes 1 and 2) of a tie at
+the limit rule, at most 6% (disclosed and gated, so a weak-margin limit cannot pass unseen); the
+limit value; and for `squared_w1` the plug-in limit bias, the difference between the untargeted
+estimator's limit and the limit triple's value, in units of the pilot's SE, which must be at least
+2 so that `targeting_necessity` has a limit bias to remove. The design test also asserts that the
+law makes each earlier limit rule read the later learned ones: replacing the node-3 limit rule by
+treat-all changes the node-2 limit rule on at least 10% of the mass at risk, and replacing nodes 2
+and 3 by treat-all changes the node-1 limit rule on at least 10%. It further asserts that the
+optimal node-3 rule differs between the prefixes that differ only in $a_1$ on at least 10% of the
+mass, and the same for $a_2$; and that the best static regimen is at least 0.05 below the optimum.
 
-**Cells, all at n = 2,000 with ten folds** (the two-node study's n and folds, so the two rows
-read side by side; three nodes with eight last-node strata leave about 200 training rows per
-stratum per fold, which the logistic fits on four columns support):
+**Truth integrator.** Under a fixed triple the discrete cells are $(W_2, L_2, L_3)$, 8 of them;
+$Y$ enters in closed form through expit$(\eta)$. In each cell the integrand in $W_1$ is
+piecewise smooth, with breakpoints at the sign changes of every node rule active in the cell
+(the node-1 rule, the node-2 rule of the prefix it selects, and the node-3 rule of the prefix the
+first two select, read along every path). The integrator locates the union of those breakpoints
+(bisection on a 4,001-point grid, then `brentq` to $10^{-12}$) and integrates each piece by 24-point
+Gauss-Legendre. The design test checks it three ways: against `scipy.integrate.quad` with the
+breakpoints passed, at two $W_1$-reading triples, to $10^{-8}$; against exact enumeration at a
+triple that does not read $W_1$; and against a Monte Carlo of the law at $n = 4\times10^6$ (within
+4 Monte Carlo SEs; a check of the law's coding, not of the integrator's accuracy).
+
+**Learners.** Node 3 (`outcome_learner`): `LogisticRegression(C=1e6)` on $(W_1,W_2,L_2,L_3)$, a
+correct model of each stratum in the Q-learning. Nodes 1 and 2 (`pseudo_learner`, declared): a
+cubic polynomial in every history column by least squares, stated as its de-duplicated basis
+(binary columns enter once, since $x^2 = x$; the fit is `lstsq`, as at two nodes). Treatment and
+censoring: main-terms logistic, correct at every node. The estimator's own regressions pool the
+followers' strata with no treatment column, so they are approximations, as at two nodes; coverage
+rests on the correct $g$ (Cor 3).
+
+**Truth per replicate.** Each fold's Q-learning is refit with the longhand of
+`tests/studies/_learned_regimen_k.py`; all three rule codes must equal the stored ones on every
+row (rule L4; a harness failure otherwise); each fold's triple is integrated as above; the
+replicate's truth is the fold-weighted sum (`truth_varies_by_replicate`). The exactness gate
+rebuilds the stacked variance from the stored node steps and raises above $10^{-8}$ relative.
+
+**Cells**, all at the declared n with ten folds:
 
 | cell | what | target failure |
 | --- | --- | --- |
 | primary `three_node` | the declared fit | bias leg, coverage floor, SE sanity |
 | `interval_calibration` on `three_node` | positive; SE x 0.80 control; one-bound-unit noise control | each control must fall below the SE-ratio band |
-| `conservative_coverage` on `squared_w1` | `pseudo_learner` a cubic in $(W_1^2, W_2, L_2)$, $g$ correct; coverage only, floor 0.92; control SE x 0.80 wholly below 0.92 | a misspecified pseudo-outcome regression at two nodes below the last |
-| `targeting_necessity` | targeted against the untargeted plug-in (mean of the stitched node-1 initial), labels `three_node` and `squared_w1` | targeting removes the plug-in's bias; the smaller displacement at least 0.5 positive-arm SDs |
+| `conservative_coverage` on `squared_w1` | `pseudo_learner` replaced by one that squares column 0 ($W_1$) and passes every other column through, then the same cubic basis: at node 1 on $(W_1^2, W_2)$, at node 2 on $(W_1^2, W_2, L_2)$; $g$ correct; coverage only, floor 0.92; control SE x 0.80 wholly below 0.92 | a misspecified pseudo-outcome regression at both nodes below the last |
+| `targeting_necessity` | targeted against the untargeted plug-in (mean of the stitched node-1 initial), labels `three_node` and `squared_w1` | targeting removes the plug-in's bias: `squared_w1`'s limit bias (gated above at 2 SEs) and `three_node`'s finite-sample bias; the smaller displacement at least 0.5 positive-arm SDs |
 | `fold_locality` | the declared fit against each fold's rules learned on its validation rows (`ValidationRowRule`), each read against its own triples' value | control bias clears the margin; displacement at least 0.5 |
-| `node_dependence` (new) | the declared fit against a fit whose node-1 and node-2 rules are learned under treat-all at the later nodes (`later_rules`), each read against its own triples' truth | both arms are valid estimators of their own targets, so this is a truth-separation check, not a coverage control: the two targets must differ by at least 3 Monte Carlo SEs of their mean difference, which shows the study's law makes each earlier rule read the later learned rules |
 
-**Sizing.** A pilot of 400 draws of `three_node` and 400 of `squared_w1` gives the SE-ratio
-dispersion and seconds per fit. Each count is the smallest multiple of 400, at least 1,200, whose
-predictive pass probability reaches 0.95 on the pilot (guide/studies.md, Sizing;
-`test_..._design` recomputes every count from the pinned pilot readings). Calibration is expected
-near the two-node study's 9,200; primary, necessity, locality and `node_dependence` at the 1,200
-floor; coverage at 2,400. Controls lie wholly below the band at their count with probability above
+**Pilot.** 400 draws each of `three_node` (the declared fit, which also gives the untargeted
+plug-in), `squared_w1`, and the `fold_locality` control fit, at the declared n. It gives each arm's
+SE-ratio dispersion, coverage, the necessity displacements, the locality control's bias and the
+seconds per fit.
+
+**Sizing.** Each count is the smallest multiple of 400, at least 1,200, whose predictive pass
+probability reaches 0.95 on the pilot (guide/studies.md, Sizing); the design test recomputes every
+count from the pinned pilot readings, including the necessity and locality counts from their own
+pilot displacements. Controls lie wholly below the band at their count with probability above
 0.999.
 
 **Red-cell reading** (declared before the run): a red calibration row is a finite-sample red only
@@ -312,11 +404,15 @@ the run). Every other red row is a defect suspect, diagnosed before any route.
 **Comparator.** None: no maintained package fits a learned multi-node regimen by cross-validated
 TMLE. The docs say "no comparator".
 
-**Budget.** The two-node study ran about 17,600 fits in 54 minutes on 4 cores (0.74 s per fit).
-A three-node fit runs 14 Q-learning regressions per fold instead of 6 and three targeting nodes,
-and the truth refits the longhand; expect 2 to 2.5 s per fit with truth, so about 19,000 fits
-cost 11 to 14 CPU-hours. Placement follows guide/studies.md from the cloud smoke and the local
-queue's backlog; with one cloud runner on 4 cores it is about 3.5 hours wall.
+**Budget.** The two-node study ran about 17,600 fits in 54 minutes on 4 cores (0.74 s per fit at
+n = 2,000). Expected draws: primary 1,200, calibration near 9,200, coverage near 2,400, necessity
+2 x 1,200 (read off the primary and `squared_w1` fits where the labels share them, else their own),
+locality 1,200 plus its 1,200 control fits: about 17,600 draws and 18,800 fits. A three-node fit at
+n = 3,200 runs 14 Q-learning regressions per fold instead of 6, three targeting nodes, and the
+truth refits the longhand: expect 3 to 4 s per fit, so about 16 to 21 CPU-hours. The pilot's
+measured rate replaces this estimate in the brief, and placement follows guide/studies.md from the
+cloud smoke and the local queue's backlog (one cloud runner on 4 cores is 4 to 5.5 hours wall;
+two shards halve it).
 
 ## 6. Plots and assessment
 
@@ -338,30 +434,37 @@ the new one beside `learned_regimen`).
 
 ## 7. Docs
 
-- `docs/technical-reference/longitudinal-tmle.md`, "Learned regimens" and its refusal table
-  (`:2013`): K nodes, the per-prefix Q-learning, the regression count, the sparse-branch refusal;
-  the first refusal row loses "more than two nodes".
+- `docs/technical-reference/longitudinal-tmle.md`: "Learned regimens" (K nodes, the per-prefix
+  Q-learning, the regression count, the sparse-branch refusal) and its refusal table (`:2013`,
+  the first row loses "more than two nodes"); also `:18`, `:2244`, and the memory-guard sentences
+  at `:3516` and `:3697` (the new learned-regimen count).
 - `docs/technical-reference/scope-and-refusals.md:1019`: "For two or more longitudinal nodes".
-- `docs/technical-reference/evidence.md:549`: the row covers K nodes; the oracle sentence and the
-  new witnesses; "More than two nodes ... are X11 (b2)" becomes the (b2)(2) list.
+- `docs/technical-reference/evidence.md:549` and the evidence anchor it reads
+  (`src/cleverly/_support_rows.py:7782-7790`): the row covers K nodes; the oracle sentence is
+  limited to two nodes, and the K = 3 evidence is W-K1, W-K1c and the long-horizon studies (section
+  0); "More than two nodes ... are X11 (b2)" becomes the (b2)(2) list.
+- `docs/api/interventions.md:29` ("a two-node longitudinal fit") and
+  `src/cleverly/interventions/base.py:855-857`: two or more nodes.
 - New method-evidence page `learned-regimen-ltmle-three-node.md`, validation grid rows, the
-  technical-reference index row.
+  technical-reference index row; `learned-regimen-ltmle.md` gains a line pointing at it.
 - User guide `longitudinal.md`, `longitudinal-plans.md`, `capabilities.md`: the node count.
 - `docs/roadmap.md`: part (b2)'s row (`:861`) drops "at more than two nodes" and its
-  natural-extension sentences; the summary table (`:111`) keeps "source audit for the other
-  compositions of part (b2)". `docs/roadmap-delivered.md` gains "X11 part (b2), the value of
-  learned rules at more than two nodes". `docs/references.md:706` if its sentence names the node
-  count.
-- `docs/development/example-notebooks.md:155` is unchanged (it is about `CausalStudy`).
+  natural-extension sentences; the summary table (`:111`) drops "and part (b2) beyond two nodes"
+  from its readiness cell and keeps "source audit for the other compositions of part (b2)".
+  `docs/roadmap-delivered.md` gains "X11 part (b2), the value of learned rules at more than two
+  nodes". `docs/references.md:706` if its sentence names the node count.
+- Waived with a reason: `docs/development/example-notebooks.md:154-155, 337` ("a learned two-node
+  regimen"): they describe the two-node tutorial and `CausalStudy`, which stay true.
 - Every page `tests.docs_impact` lists.
 
 ## 8. Order of work
 
 1. This plan, its Opus review, remediation until clean.
-2. Implementation (3.1, 3.2) with the witnesses of section 4 and the sweep kind; implementation
-   review until clean.
-3. Study declaration (law module, driver, design test, declaration commit), pilot, study design
-   review until clean, smoke, brief, runner thread through the coordinator.
+2. Implementation (3.1, 3.2) with the witnesses of section 4, the sweep kind and the memory guard;
+   implementation review until clean.
+3. Study declaration (law module, driver, design test with the n, limit-rule and integrator gates,
+   declaration commit), pilot, study design review until clean, smoke, brief, runner thread
+   through the coordinator.
 4. Registration: G66, the method-evidence page, docs; docs review; the PR, opened once the
    study's results are committed to the branch; merge on green.
 
@@ -369,11 +472,11 @@ No dependency on another open row. The two-node files are shared only with X11 i
 
 ## 9. Open questions
 
-1. **No cap on K.** Recommended: none; the follower check refuses sparse strata, and the record
-   shows weak margins. A cap would refuse a well-posed estimand on cost alone.
-2. **`node_dependence` cell.** Recommended: keep it, as a truth-separation check only, because
-   it is the one cell that shows the law exercises the K-node recursion rather than three
-   independent rules. The design review may drop it if the W-K4 unit witness is judged enough.
-3. **n.** Recommended: 2,000, as at two nodes. If the pilot shows a last-node stratum below 150
-   training rows in some fold with more than 1% probability, raise n to 3,000 before the
-   declaration.
+1. **No cap on K.** Settled: none. The follower check refuses sparse strata, the memory guard
+   counts the Q-learning's working set at K nodes, and the record shows weak margins. A cap would
+   refuse a well-posed estimand on cost alone.
+2. **A node-dependence study cell.** Settled: none. Both arms of such a cell are valid estimators
+   of their own targets, so it could not fail for a defect. The claim it was meant to carry, that
+   the law makes each earlier rule read the later learned ones, is a deterministic design-test
+   assertion on the limit rules (section 5), and W-K4 is the unit witness.
+3. **n.** Settled by computation in the design test (section 5); expected 3,200.
