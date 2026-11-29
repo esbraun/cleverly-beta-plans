@@ -1,0 +1,14 @@
+== S2000
+study theta10 drop 0: 0.995/0.941; drop 1: 0.998/0.941; drop 3: 1.004/0.943; drop 10: 1.022/0.947; max |err|/SD 3.4; halves 1.002 0.988
+study iie     drop 0: 0.951/0.932; drop 1: 0.955/0.933; drop 3: 0.962/0.934; drop 10: 0.978/0.938; max |err|/SD 3.7; halves 0.921 0.985
+study iie_rr  drop 0: 0.959/0.929; drop 1: 0.963/0.929; drop 3: 0.969/0.931; drop 10: 0.985/0.935; max |err|/SD 3.8; halves 0.932 0.989
+param theta10 drop 0: 0.966/0.940; drop 1: 0.974/0.940; drop 3: 0.984/0.941; drop 10: 1.000/0.944; max |err|/SD 6.3; halves 0.960 0.974
+param iie     drop 0: 0.930/0.929; drop 1: 0.944/0.929; drop 3: 0.952/0.929; drop 10: 0.971/0.933; max |err|/SD 7.9; halves 0.886 0.987
+param iie_rr  drop 0: 0.937/0.928; drop 1: 0.949/0.928; drop 3: 0.956/0.928; drop 10: 0.973/0.932; max |err|/SD 7.0; halves 0.899 0.985
+== S8000
+study theta10 drop 0: 1.009/0.945; drop 1: 1.019/0.947; drop 3: 1.035/0.950; drop 10: 1.073/0.961; max |err|/SD 3.7; halves 0.999 1.018
+study iie     drop 0: 1.024/0.952; drop 1: 1.035/0.953; drop 3: 1.048/0.956; drop 10: 1.086/0.968; max |err|/SD 3.8; halves 1.050 0.999
+study iie_rr  drop 0: 1.022/0.952; drop 1: 1.032/0.953; drop 3: 1.046/0.956; drop 10: 1.085/0.968; max |err|/SD 3.7; halves 1.045 1.000
+param theta10 drop 0: 1.004/0.935; drop 1: 1.014/0.937; drop 3: 1.027/0.940; drop 10: 1.061/0.951; max |err|/SD 3.5; halves 0.999 1.009
+param iie     drop 0: 1.020/0.953; drop 1: 1.032/0.955; drop 3: 1.046/0.958; drop 10: 1.077/0.966; max |err|/SD 3.8; halves 1.041 1.000
+param iie_rr  drop 0: 1.017/0.947; drop 1: 1.028/0.948; drop 3: 1.042/0.951; drop 10: 1.074/0.961; max |err|/SD 3.7; halves 1.036 0.998
