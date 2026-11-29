@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 | X125 | Registered study of variable importance | #875, #888 | b6a82ff |
 | 2026-11-28 | X106 | Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | #684, #685, #686, #689, #692, #703, #713, #715, #716, #717, #718, #719, #726, #737, #739, #743, #794, #887 | b0e199f |
 | 2026-11-28 | X122 | New tutorials for shipped methods that no example fits | #855, #856, #857, #861, #862, #879 | ff150d1 |
 | 2026-11-28 | X121 | Policy, rule and effect-curve example notebooks, one notebook per part | #840, #841, #842, #843, #844, #845, #851, #853, #878 | f380210 |
