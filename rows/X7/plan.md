@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -16,7 +16,7 @@ printed pages. This thread also read the arXiv preprint of Hejazi et al. (v2), w
 
 | source | locator | what it gives |
 | --- | --- | --- |
-| Hejazi, van der Laan, Janes, Gilbert and Benkeser (2021), *Biometrics* 77(4), 1241-1253, doi 10.1111/biom.13375 | Section 2.1 | $V = (Y, W)$; $g_{0,C}(y, w) = P(C = 1 \mid Y, W)$; outcome-dependent sampling allowed; i.i.d. units (sampling without replacement is not handled) |
+| Hejazi, van der Laan, Janes, Gilbert and Benkeser (2021), *Biometrics* 77(4), 1241-1253, doi 10.1111/biom.13375 | Section 2.1 | $V = (Y, W)$; $g_{0,C}(y, w) = P(C = 1 \mid Y, W)$; outcome-dependent sampling allowed; all cases sampled in HVTN 505 ($g_{0,C}(1, w) = 1$); i.i.d. units (sampling without replacement is not handled) |
 | same | Section 2.3, Eq. (3); supplement S4 | $D = \frac{C}{g_{0,C}} D^F - (\frac{C}{g_{0,C}} - 1) G_0$, $G_0 = E[D^F \mid C = 1, Y, W]$ |
 | same | Section 3.1 | $g_C$ on the full sample; $\bar Q$, $q_A$ weighted by $C/g_{n,C}$; the $(A, W)$ law the stabilised weighted empirical law; $G_n$ an unweighted regression of $D^F_n$ (initial nuisances) on $(Y, W)$ among $C = 1$ |
 | same | Section 3.2.2; supplement S2, Algorithm 1 | TMLE: fluctuate $g_C$ with covariate $G_n / g_{n,C}$, then $\bar Q$ with weights $C / g^*_C$; one step solves $\sum (G_n/g^*)(C - g^*) = 0$ only with a universal submodel, otherwise iterate locally least favorable steps; $G_n$ not refitted; without step 1 it is source 2's reweighted TMLE |
@@ -25,184 +25,222 @@ printed pages. This thread also read the arXiv preprint of Hejazi et al. (v2), w
 | same | Section 3.3 | Wald interval from the empirical variance of the estimated EIF; needs every nuisance consistent |
 | same | Section 4 | the reweighted estimator over-covers under an estimated parametric $g_C$ and is not asymptotically linear under a highly adaptive lasso $g_C$ |
 | Rose and van der Laan (2011), *Int J Biostat* 7(1), Art. 17, doi 10.2202/1557-4679.1217 | Section 3, p. 3 | general $V \subseteq X$, $\Pi_0(V) = P(\Delta = 1 \mid V)$, MAR; $\Pi_0$ known, modelled or nonparametric |
-| same | Section 3.2, pp. 4-5 | IPCW-TMLE: observation weights $\Delta/\Pi_n(V)$ in every fit and fluctuation; curve $(\Delta/\Pi_0) D^F$ when $\Pi_0$ is known, minus its tangent-space projection when $\Pi_n$ is a maximum likelihood fit |
+| same | Section 3.2, pp. 4-5 | IPCW-TMLE: observation weights $\Delta/\Pi_n(V)$ in every fit and fluctuation; curve $(\Delta/\Pi_0) D^F$ when $\Pi_0$ is known (a consistent variance), minus its tangent-space projection when $\Pi_n$ is a maximum likelihood fit |
 | same | Section 3.2.1, p. 6 | the efficient curve $(\Delta/\Pi_0) D^F - (\Delta/\Pi_0 - 1) E_0(D^F \mid \Delta = 1, V)$ for general $V$; the augmented update of $\Pi$ with covariate $E_n(D^F \mid \Delta = 1, V)/\Pi_n$ and offset $\operatorname{logit} \Pi_n$, iterated to convergence; the plain IPCW-TMLE is efficient with discrete $V$ and nonparametric $\Pi_n$ (p. 5) |
 | van der Laan (2008), *Int J Biostat* 4(1), Art. 17, doi 10.2202/1557-4679.1114 | Section 1.1, pp. 1-5 | designs I (unmatched) and II (matched on $M$); sampling with replacement from a large population; $q_0$ must be known, and design II also needs $q_0(1 \mid m)$ for each $m$ |
 | same | Definition 1, p. 10; Theorem 1, p. 10 | $D_{q_0} = q_0 D^*(\text{case}) + \bar q_0(M_1) \frac1J \sum_j D^*(\text{control}_j)$, $\bar q_0(M) = q_0\, q_0(0 \mid M)/q_0(1 \mid M)$, $\bar q_0 = 1 - q_0$ in design I; uncoupled independent samples: cases $q_0$, controls $(1 - q_0)/\bar J$; $P_0 D_{q_0} = P^*_0 D^*$ |
 | same | Section 2.5, pp. 15-16; Theorems 5 and 6, pp. 26 and 29 | the case-control-weighted TMLE solves $P_n D_{q_0}(P^*_n) = 0$ and has curve $D_{q_0}$; $D_{q_0}$ is the canonical gradient in both designs |
 | same | Appendix, pp. 39-40 | $q_0$ estimated in an independent sample with standard error $\sigma$: variance $\Sigma + \sigma^2 a_0 a_0^\top$, $a_0 = -[\partial_\psi P_0 D_{q_0}]^{-1} P_0(D_1 - D_0)$ |
 | Rose and van der Laan (2008), *Int J Biostat* 4(1), Art. 19, doi 10.2202/1557-4679.1115 | Section 3.1, p. 6; Section 3.2.6, p. 9 | the weights in every fit, fluctuation and the average over $W$; the curve over case sets, $\hat\sigma^2 = n^{-1}\sum D_{q_0}^2$ |
-| `txshift` source (github.com/nhejazi/txshift @ f8055a8, v0.4.0; the comparator pin is CRAN 0.3.8) | `R/eifs.R` `eif`, `ipcw_eif_update`; `R/tmle_txshift.R:93-151` | Hájek-normalised IPC weights; $G$ by HAL or GLM on $V$ among $C = 1$; the $g_C$ fluctuation `C ~ -1 + offset(logit g) + G/g`; the loop iterated until $|P_n D| < \hat\sigma/(\sqrt n \log n)$, at most 10 steps |
+| `txshift` source (github.com/nhejazi/txshift @ f8055a8, v0.4.0; the comparator pin is CRAN 0.3.8) | `R/eifs.R` `eif`, `ipcw_eif_update` (lines 57, 205-240); `R/tmle_txshift.R:77, 93-151` | Hájek-normalised IPC weights; $G$ by HAL or GLM on $V$ among $C = 1$; the $g_C$ fluctuation `C ~ -1 + offset(logit g) + G/g` with `bound_precision` clipping; the loop runs while $|P_n D| > \hat\sigma/(\sqrt n \max(10, \log n))$ and `n_steps <= max_iter` (10) |
 
 Hejazi et al. state the theory for $V = (Y, W)$ and a stochastic shift. The row applies it to a
-general $V \subseteq X$ and to the point `TMLE`'s other estimands. That is the setting of Rose and
-van der Laan (2011), Section 3.2.1, whose efficient curve and iterated augmented update are the
-same construction, and the remainder of supplement S4 depends on $D^F$ only through $R_2^F$ and
-through $G_0 = E[D^F \mid C = 1, V]$. Each step is standard (a full-data EIF mapped by the
+general $V \subseteq X$ and to the admitted estimands of Section 1. That is the setting of Rose and
+van der Laan (2011), Section 3.2.1, whose efficient curve and iterated augmented update are the same
+construction, and the remainder of supplement S4 depends on $D^F$ only through $R_2^F$ and through
+$G_0 = E[D^F \mid C = 1, V]$. Each step is standard (a full-data EIF mapped by the
 coarsening-at-random augmentation, a parametric submodel for $\Pi$), so it is a natural extension
-under `guide/science.md`.
+under `guide/science.md`. Sampling without replacement or other dependence among the phase-2
+indicators is not covered by any read source; the variance models phase 2 as independent
+(Bernoulli) sampling given $V$, and the docs say so.
 
 ## 1. Scope
 
-The row ships two designs. Both are point-treatment designs read by the point `TMLE`.
+Both designs are point-treatment designs read by the point `TMLE`.
 
-**Part A, two-phase sampling.** A cohort of $n$ units, phase-1 columns $V$ recorded on every
-unit, and a phase-2 indicator $C$ with $P(C = 1 \mid X) = \pi(V)$ (sampling on recorded columns).
-$V$ may contain the outcome, the treatment and any adjustment columns, so case-cohort and other
-outcome-dependent second phases are covered. The phase-2-only columns (any of the treatment, the
-adjustment columns, the outcome when it is not in $V$) may be missing where $C = 0$. The
-sampling probability is either declared (a column holding the design's known $\pi$) or estimated
-by `sampling_learner` on all $n$ rows. The estimator is the augmented two-phase TMLE of Hejazi et
-al. (2021), Section 3.2.2, with the interval from the two-phase EIF. It ships for every estimand the
-weighted point `TMLE` reports, in sample and cross-fitted. The labels follow the studies (Section
-5): the measured cells read supported, the rest experimental.
+**Part A, two-phase sampling.** A cohort of $n$ units, phase-1 columns $V$ recorded on every unit,
+and a phase-2 indicator $C$ with $P(C = 1 \mid X) = \pi(V)$ (sampling at random given $V$). $V$ may
+contain the outcome, the treatment and any adjustment columns, so case-cohort and other
+outcome-dependent second phases are covered. Phase-2-only columns (any of the treatment, the
+adjustment columns, the outcome when it is not in $V$) may be missing where $C = 0$. The sampling
+probability is declared (a column with the design's known $\pi$) or estimated by `sampling_learner`
+on all $n$ rows. Units sampled with certainty are a declared certainty stratum (Section 2.1). The
+estimator is the augmented two-phase TMLE (Hejazi et al., Section 3.2.2; Rose and van der Laan
+2011, Section 3.2.1), with the interval from the two-phase EIF.
 
-**Part B, case-control sampling with a known prevalence.** Cases and controls are sampled
-separately, with counts fixed by design, from a population whose outcome prevalence $q_0$ is known.
-Both designs of van der Laan (2008) ship: unmatched cases and controls (design I) and controls
-matched to each case on a discrete $M$ (design II), with the weights of Definition 1 and the
-case-control influence curve. The unmatched variance is the within-outcome-stratum variance; the
-matched variance is the variance of the matched-set curve, the set being the independent unit. The point estimate equals what the
-library already reports with the same weights as fixed probability weights; what changes is the
-variance (the shipped i.i.d.-row variance treats the case count as random and is conservative) and
-the declaration (the weights are built from $q_0$, the counts and, when matched, $q_0(1 \mid m)$, so a
-user cannot get them wrong). A prevalence estimated in an independent sample, declared with its
-standard error, adds the variance term of the Appendix (pp. 39-40).
+**Part B, case-control sampling.** Design I (unmatched cases and controls, counts fixed by
+design, known population prevalence $q_0$) and design II (each case with $J$ controls matched on a
+discrete $M$, known $q_0(1 \mid m)$ for every observed $m$), with the weights of van der Laan
+(2008), Definition 1, and the case-control influence curve. Design I's variance is the
+within-outcome-stratum variance; design II's is the variance over matched sets, the set being the
+independent unit. In design I a prevalence estimated in an independent sample, declared with its
+standard error, adds the Appendix term. The point estimate equals what the library reports today
+with the same weights as fixed probability weights. What changes is the variance (the shipped
+i.i.d.-row variance treats the case count as random and is conservative for the arm means) and the
+declaration (the weights are built from the design, so a user cannot get them wrong).
 
-**Refused, with text** (each raises `CapabilityError`; codes from `cleverly._refusal`):
+**Admitted configurations (both parts).** The curve recovery $D^F = \mathrm{IC}/\tilde w$ and the
+variance rule of Section 2 hold only where each reported curve is the globally normalised weight
+times a mean-zero curve at the tilted law. Admitted:
+
+- estimators: the point `TMLE`, in sample and cross-fitted (`cross_fit=True`), with
+  `cv_evaluation=False`, `repeats=1`, `n_bootstrap=0`;
+- a discrete treatment: the arm means `ey<a>` and the default contrasts built from them (`ate`,
+  `rr`, `or`), `att` and `atc`;
+- a continuous treatment: `policies=` of `ModifiedTreatmentPolicy` (additive and multiplicative
+  shifts and the other shipped MTP forms) on each `ratio` route that passes T-A4;
+- `simultaneous` bands, rebuilt from the reported curves (Section 3);
+- declared `treatment_probabilities=` with `mechanism_law="target"` (randomized before sampling, as
+  in a case-cohort subsample of a trial); experimental label;
+- Part A only: user `weights=` beside the design (the chain-rule composition of Section 2.1);
+  experimental label.
+
+Each admitted family has a parametrised oracle identity test (T-A4). A family in the list that
+fails it is moved to the refusals before the PR, not shipped.
+
+**Refused, with text.** Every refusal raises `CapabilityError` before any learner runs; codes from
+`cleverly._refusal`. An `implementation_gap` names X7, which stays on the roadmap with these as its
+named remaining parts.
 
 | composition | code | text (summary) |
 | --- | --- | --- |
-| two-phase or case-control with `id=` | `implementation_gap`, X7 | "Two-phase sampling of rows inside clusters is a different design: the sampling unit would have to be the cluster, with C constant within it and V a cluster-level record. Fit without id=, or sample whole clusters and declare the cluster-level design when X7 adds it." |
-| two-phase with `DRTMLE` (guard), `CTMLE`, `AdaptiveIPTW`, `EP`, `DoseResponseTMLE`, `LTMLE`, survival and continuous-time designs | `implementation_gap`, X7 | the augmentation needs the estimator's full-data influence curve as $w$ times the curve at the tilted law, and only the point `TMLE` has that identity tested under estimated sampling weights; each other estimator joins when its identity is tested and measured |
-| case-control with a non-binary outcome, or a `prevalence` outside (0, 1) | `invalid_declaration` | case-control sampling is defined by a binary outcome; the prevalence must be a known probability |
-| case-control with a prevalence estimated from the case-control rows themselves | `invalid_declaration` | "The case-control sample does not identify the prevalence (van der Laan 2008, pp. 4-5). Declare the known population prevalence, or one estimated in an independent sample with its standard error (prevalence_se=)." |
-| matched case-control without $q_0(1 \mid m)$ for every observed $m$, or with a continuous $M$ | `invalid_declaration` | "A matched design needs P(Y = 1 \| M = m) for each matching level (van der Laan 2008, pp. 4-5, Definition 1)." |
-| two-phase with `delta=` (missing outcome) | `invalid_declaration` | the phase-2 indicator already declares what is unrecorded; an outcome missing outside the design is a second coarsening the two-phase EIF does not cover. Put the outcome's recording in the phase-2 indicator only if it follows the same sampling law |
-| full-refit bootstrap on either design | `implementation_gap`, X7 | the shipped bootstrap resamples rows with their weights and never refits $\pi$ (`inference/bootstrap.py:30-37`); a two-phase replicate must redraw units and refit $\pi$, $G$ and both passes |
-| user `weights=` beside either design | see Q2 | |
+| either design with `id=` | `implementation_gap`, X7 | "Two-phase sampling of rows inside clusters is a different design: the sampling unit would be the cluster, with C constant within it and V a cluster-level record." |
+| either design with `DRTMLE`, `CTMLE`, `AdaptiveIPTW`, `EP`, `DoseResponseTMLE`, `LTMLE`, survival or continuous-time designs | `implementation_gap`, X7 | "The two-phase correction needs the estimator's full-data influence curve as the weight times the curve at the tilted law, which is tested for the point TMLE only." |
+| either design with `cv_evaluation=True`, `repeats` above 1, a learned rule, `msm=`, `incremental=`, effect modification or a `conditional_form`, `strata=`, `intermediate=` or a natural-course target | `implementation_gap`, X7 | "This option's curve is not the normalised weight times a curve at the tilted law (fold-normalised weights, a median or mean over splits, or a projection), so the two-phase augmentation cannot be read off it." |
+| either design with `n_bootstrap` above 0 or the full-refit bootstrap | `implementation_gap`, X7 | "The shipped bootstrap resamples rows with fixed weights; a two-phase replicate must redraw cohort units and refit the sampling model and both passes, and a case-control replicate must resample within the outcome strata or the matched sets." |
+| either design with `delta=` (missing outcome) or `treatment_delta=` | `invalid_declaration` | "The phase-2 indicator (or the case-control design) already declares what is unrecorded. A second coarsening is not covered by the two-phase influence curve." |
+| either design with `treatment_probabilities=` and `mechanism_law="sample"` | `invalid_declaration` | "A two-phase or case-control fit estimates the population effect, where the declared chances hold only under mechanism_law='target'." |
+| a learner without `sample_weight` support in any nuisance slot | `invalid_declaration` | "Rows outside phase 2 carry weight zero; a learner that ignores sample_weight would fit them." |
+| a fitted sampling probability at its upper bound on a row the user has not declared certain | `invalid_declaration` | "The fitted sampling probability reached 1 on rows not declared certain. Declare the certainty stratum (certain=), or check the sampling model." |
+| case-control with `weights=` | `invalid_declaration` | "A tilt of a case-control population needs the prevalence under the tilt, which the design does not give." |
+| case-control with a non-binary outcome, or a `prevalence` outside (0, 1) | `invalid_declaration` | "Case-control sampling is defined by a binary outcome; the prevalence must be a known probability." |
+| case-control with a prevalence estimated from the case-control rows themselves | `invalid_declaration` | "The case-control sample does not identify the prevalence (van der Laan 2008, pp. 4-5). Declare the known prevalence, or one estimated in an independent sample with its standard error (prevalence_se=)." |
+| design II without $q_0(1 \mid m)$ for every observed $m$, or with a continuous $M$ | `invalid_declaration` | "A matched design needs P(Y = 1 \| M = m) for each matching level (van der Laan 2008, pp. 4-5, Definition 1)." |
+| design II with `prevalence_se` above 0 | `invalid_declaration` | "In a matched design the weights depend on the prevalence only through a common factor that the normalisation removes, so its standard error has no first-order effect; the uncertainty that matters is in P(Y = 1 \| M = m), which no read source covers. Declare P(Y = 1 \| M = m) as known." |
 
-**Out of scope.** Designs whose second phase depends on unrecorded variables (not identified
-without further assumptions), multi-wave adaptive sampling, and survey designs with strata and
-PSUs (X2 and the survey rows).
+**Out of scope.** Designs whose second phase depends on unrecorded variables (not identified),
+multi-wave adaptive sampling, sampling without replacement (no read source), and survey designs
+with strata and PSUs (X2 and the survey rows).
 
 ## 2. Theory
 
 ### 2.1 Part A
 
-Full data $X = (W, A, Y)$ with law $P^X$ and a full-data parameter $\Psi^F$ whose nonparametric EIF
-is $D^F$. Observed data $O = (V, C, C X)$ with $V \subseteq X$ always recorded and
-$P(C = 1 \mid X) = \pi_0(V) \ge \pi_{\min} > 0$ (sampling at random given $V$). Identification:
-$P^X$ is identified from $P$ because $dP^X = \frac{C}{\pi_0(V)} dP$ restricted to phase 2, so
-$\Psi^F(P^X) = \Psi^F(P_{C/\pi_0})$, the tilted law the library already estimates
-(`data/weighting.py`, "The estimand"). The causal reading needs the usual assumptions on $P^X$.
+Full data $X = (W, A, Y)$ with law $P^X$ and a full-data parameter $\Psi^F$ with nonparametric EIF
+$D^F$. Observed data $O = (V, C, C X)$ with $V \subseteq X$ always recorded and
+$P(C = 1 \mid X) = \pi_0(V)$, with $\pi_0 \ge \pi_{\min} > 0$. Identification: on phase 2,
+$dP^X \propto \frac{C}{\pi_0(V)} dP$, so $\Psi^F(P^X) = \Psi^F(P_{C/\pi_0})$, the tilted law the
+library already estimates (`data/weighting.py`, "The estimand").
 
-EIF. With a nonparametric full-data model the observed-data model is locally saturated, so the EIF
-is unique and the same whether $\pi_0$ is known or not:
-$$D(O) = \frac{C}{\pi_0(V)} D^F(X) - \Big(\frac{C}{\pi_0(V)} - 1\Big) G_0(V), \qquad G_0(V) = E[D^F(X) \mid V, C = 1]$$
-(Hejazi et al., Section 2.3, Eq. (3); Rose and van der Laan 2011, Section 3.2.1, p. 6). It is nonzero on $C = 0$ rows,
-where it equals $G_0(V)$.
+EIF (Hejazi et al., Section 2.3, Eq. (3); Rose and van der Laan 2011, Section 3.2.1, p. 6):
+$$D(O) = \frac{C}{\pi_0(V)} D^F(X) - \Big(\frac{C}{\pi_0(V)} - 1\Big) G_0(V), \qquad G_0(V) = E[D^F(X) \mid V, C = 1].$$
+It is the same whether $\pi_0$ is known or not, because it is orthogonal to the tangent space of
+the coarsening mechanism. It is nonzero on $C = 0$ rows, where it equals $G_0(V)$.
 
-Estimator, as implemented (Section 3 gives the code). Let $\pi_n$ be the declared or fitted
-sampling probability, bounded below by `sampling_bounds` (default $5/(\sqrt n \log n)$ as for $g$,
-at the full $n$).
+**Certainty stratum.** Rows with $\pi_0(V) = 1$ by design (every case in a case-cohort study) are
+declared with `certain=` (a 0/1 column, or the declared $\pi$ equal to 1). On them $C = 1$,
+$C/\pi - 1 = 0$, they carry no $G$ term, they are left out of the sampling model's likelihood and
+of `sampling_bounds`, and the fit refuses a declared-certain row with $C = 0$. The sampling model
+is fitted on the other rows only, so a correct parametric model is
+$\pi(V) = 1\{\text{certain}\} + 1\{\text{not certain}\}\operatorname{expit}(\alpha + \beta^\top V)$.
 
-1. Pass 1: the point TMLE on the phase-2 rows with probability weights $1 / \pi_n$. Its row curve
-   is $\tilde w_i D^F_n(O_i)$ with mean-one weights $\tilde w$ (`inference/influence.py:3348-3406`),
-   so $D^F_{n,i} = \mathrm{IC}_i / \tilde w_i$ on each phase-2 row, for each reported parameter.
-2. $G_n$: regress each column of $D^F_n$ on $V$ among phase-2 rows, unweighted (`phase_one_learner`),
-   and predict on all $n$ rows.
-3. Sampling tilt: $\operatorname{logit} \pi_\epsilon = \operatorname{logit} \pi_n + \epsilon^\top (1, G_n)/\pi_n$,
-   fitted by logistic MLE of $C$ on all rows and iterated (re-offset at the current $\pi$, covariate
-   divided by the current $\pi$) until $\max_k |n^{-1}\sum_i (C_i - \pi^*_i)(1, G_{n,k,i})/\pi^*_i|$
-   is below $\hat\sigma_k / (\sqrt n \log n)$, at most 25 steps; failing that, the fit refuses
-   (no silent result). The constant direction makes $\sum_i C_i / \pi^*_i = n$, so the Hájek
-   normalisation of pass 2 is exactly $C/\pi^*$ times $n_2/n$; the $G$ direction is Hejazi's step 1.
-   Iterating is required, not optional: one logistic step with $\pi_n$ in the covariate solves the
-   score with $\pi_n$, not $\pi^*$, in the denominator (`sources.md` section 1, the reader's
-   derivation; Rose and van der Laan 2011, p. 6, "iterate this updating process of the missingness
-   mechanism until convergence"; supplement S2 allows the iterative locally least favorable form).
-4. Pass 2: the point TMLE on the phase-2 rows with weights $1 / \pi^*$: estimate $\psi^*$ and
-   curve $D^{F*}_n$. Every part of pass 2 uses $\pi^*$: the nuisance fits, the fluctuation and the
-   plug-in average over $(A, W)$. Section 3.1 of Hejazi et al. defines the $(A, W)$ law with the
-   initial $g_{n,C}$; with $\pi^*$ in the plug-in as well as the fluctuation, the two parts of
-   condition C1 cancel exactly (`sources.md` section 1, second caution), which the initial weights
-   do not ensure.
-5. Reported curve on all $n$ rows: $\mathrm{IF}_i = \frac{C_i}{\pi^*_i} D^{F*}_{n,i} - (\frac{C_i}{\pi^*_i} - 1) G_n(V_i)$;
-   variance $\operatorname{Var}_n(\mathrm{IF}) / n$ through `make_estimate`
-   (`inference/influence.py:2752`). Then $P_n \mathrm{IF} = \frac{n_2}{n} P_{n_2} \mathrm{IC}^{(2)} - n^{-1}\sum (C/\pi^* - 1) G_n = 0$
-   up to the targeting tolerances, because pass 2 solves its weighted equation and step 3 solves
-   the second.
+**User weights.** With user probability weights $w$ beside the design, the full-data target is
+$\Psi^F(P^X_w)$ with full-data curve $(w/E w)\,D^F_w$, a chain-rule step (`data/weighting.py`, "The
+influence curve"). The pass weights are $w/\pi$, the recovered curve is divided by the $\pi$ factor
+of the normalisation only, and $G$ regresses $(w / \bar w_n) D^F_w$. Experimental label.
+
+**Estimator.** One cohort `CausalData` of $n$ rows (Section 3, "Data"), with $\pi_n$ declared or
+fitted and bounded below by `sampling_bounds` (default $5/(\sqrt n \log n)$ at the cohort $n$). One
+fold partition over the $n$ rows, stratified by $C$ and the treatment, is drawn once and passed as
+frozen folds to every nuisance below when `cross_fit=True`.
+
+1. Pass 1: the point TMLE on the cohort data with weights $C/\pi_n$ (zero off phase 2). Its row
+   curve is $\tilde w_i D^F_n(O_i)$ with mean-one weights $\tilde w$
+   (`inference/influence.py:3395`), so $D^F_{n,i} = \mathrm{IC}_i / \tilde w_i$ on phase-2 rows.
+2. Basis curves: a rank-revealing (column-pivoted QR, relative tolerance $10^{-10}$) selection of
+   the reported pass-1 curves on phase-2 rows. Every reported curve is an exact linear combination
+   of the basis, with coefficients $c_{kj}$ found by least squares on phase-2 rows and checked to
+   residual below $10^{-10}$ relative (the fit refuses otherwise). On the default binary report the
+   seven curves have rank 4 (review M3). $G_{n,j}$ regresses each basis curve on $V$ among
+   phase-2 rows that are not certain, unweighted (`phase_one_learner`), and predicts on all rows;
+   each reported $G_{n,k} = \sum_j c_{kj} G_{n,j}$.
+3. Sampling tilt on the rows not certain:
+   $\operatorname{logit} \pi_\epsilon = \operatorname{logit} \pi_n + \epsilon^\top (1, G_{n,1..J})/\pi_n$,
+   fitted by logistic MLE of $C$ and iterated (re-offset at the current $\pi$, covariate divided by
+   the current $\pi$) until $\max_j |n^{-1}\sum_i (C_i - \pi^*_i)(1, G_{n,j,i})/\pi^*_i|$ is below
+   $\hat\sigma_j / (\sqrt n \log n)$, at most 25 steps; failing that, the fit refuses. Iterating is
+   required: one step with $\pi_n$ in the covariate solves the score with $\pi_n$, not $\pi^*$, in
+   the denominator (`sources.md` section 1, the reader's derivation; Rose and van der Laan 2011, p.
+   6, "iterate this updating process of the missingness mechanism until convergence"; supplement S2
+   allows the iterative locally least favorable form). The constant direction makes
+   $\sum_i C_i/\pi^*_i = n$, so the mean-one pass-2 weights are exactly $C/\pi^*$. Because every
+   reported $G_{n,k}$ is in the span of the basis, each reported parameter's equation
+   $\sum_i (C_i/\pi^*_i - 1) G_{n,k,i} = 0$ holds once the basis equations do.
+4. Pass 2: the point TMLE on the cohort data with weights $C/\pi^*$, refitting every nuisance,
+   fluctuation and the plug-in average with $\pi^*$, on the same frozen folds. With $\pi^*$ in the
+   plug-in as well as the fluctuation, the two parts of condition C1 cancel exactly (`sources.md`
+   section 1, second caution).
+5. Reported curve, for each reported parameter, on all $n$ rows:
+   $\mathrm{IF}_{k,i} = \frac{C_i}{\pi^*_i} D^{F*}_{k,i} - (\frac{C_i}{\pi^*_i} - 1) G_{n,k}(V_i)$,
+   where $\frac{C_i}{\pi^*_i} D^{F*}_{k,i}$ is pass 2's own curve. Then
+   $P_n \mathrm{IF}_k = P_n \mathrm{IC}^{(2)}_k - n^{-1}\sum_i (C_i/\pi^*_i - 1) G_{n,k,i} = 0$ up to
+   the targeting tolerances. The variance is $\operatorname{Var}_n(\mathrm{IF})/n$ through
+   `make_estimate` (`inference/influence.py:2752`).
 
 One pass of steps 2-4 suffices: both equations are solved at the end, and $G_n$ from pass 1 rather
-than pass 2 changes the remainder only by a product of the $\pi$ error and the difference of two
-consistent estimates of $D^F$ (below). `txshift` iterates the whole loop instead; the comparator
-reads both.
+than pass 2 changes the remainder only by a product of the sampling error and the difference of two
+consistent estimates of $D^F$. `txshift` iterates the whole loop instead; the comparator states
+which variant it compares.
 
-Remainder. Supplement S4 gives $R_2 = R_2^F + E_0[(g_{n,C} - g_{0,C})/g_{n,C}\,(G_n - G_0)]$.
-Writing $P^*$ for the pass-2 nuisances and $G^*_0 = E_0[D^F(P^*) \mid V]$,
-$$\psi^* - \psi_0 = (P_n - P_0) D(P^*) + R_F(P^*, P^X_0)\,\text{(weighted)} + E_0\Big[\frac{\pi_0 - \pi^*}{\pi^*} (G^*_0 - G_n)\Big],$$
-where $R_F$ is the full-data second-order remainder of the point TMLE (products of $g$ and
-$\bar Q$ errors) and the last term is a product of the sampling error and the error of $G_n$ as an
-estimate of $G^*_0$, which itself splits into the regression error and $E[D^F(P^*) - D^F(P^{(1)}) \mid V]$.
-With $\pi$ known, the last term is $E_0[\frac{\pi_0 - \pi^*}{\pi^*}(\cdot)]$ with $\pi^* - \pi_0 = O_P(n^{-1/2})$
-from the tilt, still second order.
+Remainder. Supplement S4 gives $R_2 = R_2^F + E_0[(g_{n,C} - g_{0,C})/g_{n,C}\,(G_n - G_0)]$. Writing
+$P^*$ for the pass-2 nuisances and $G^*_0 = E_0[D^F(P^*) \mid V]$,
+$$\psi^* - \psi_0 = (P_n - P_0) D(P^*) + R_F(P^*, P^X_0) + E_0\Big[\frac{\pi_0 - \pi^*}{\pi^*} (G^*_0 - G_n)\Big],$$
+a full-data second-order term and a product of the sampling error and the error of $G_n$ (which
+splits into the regression error and $E[D^F(P^*) - D^F(P^{(1)}) \mid V]$). With $\pi$ declared,
+$\pi^* - \pi_0 = O_P(n^{-1/2})$ from the tilt, still second order.
 
-**Linear-remainder check.** No nuisance is a reduced regression on an estimated index. $G_n$ is a
-regression of an estimated pseudo-outcome on the observed $V$, and its error enters only through
-the product with the sampling error. $\pi_n$ regresses $C$ on observed $V$. The remainder is not
-linear in one nuisance's error, so no withholding status is needed.
+**Linear-remainder check.** No nuisance is a reduced regression on an estimated index. $G_n$
+regresses an estimated pseudo-outcome on the observed $V$ and enters only through the product with
+the sampling error; $\pi_n$ regresses $C$ on observed $V$. Not of the linear form; no withholding
+status.
 
-Labels. A fit whose $\pi$ is declared, or fitted by a learner, reads the support rows that the
-studies register; the weighted-fit cells keep their own rows. The key gets a new `weighting` value,
-`two_phase` (Section 3).
+Labels. The support key gets `weighting="two_phase"` and records the `sampling_learner` and
+`phase_one_learner` classes (as `_support.py:1340-1345` records the other learners). The rows the
+studies register read supported; every other admitted configuration reads experimental.
 
 ### 2.2 Part B
 
-Case-control: $n_1$ cases i.i.d. from $P^X(\cdot \mid Y = 1)$ and $n_0$ controls i.i.d. from
-$P^X(\cdot \mid Y = 0)$, with $n_1, n_0$ fixed, and $q_0 = P^X(Y = 1)$ known (van der Laan 2008, design I; sampling with
-replacement from a large population, pp. 1-5). Then
-$P^X = q_0 P^X(\cdot \mid Y = 1) + (1 - q_0) P^X(\cdot \mid Y = 0)$ is identified, and the
-weighted empirical law with weights $q_0 / n_1$ on cases and $(1 - q_0)/n_0$ on controls estimates
-it. With mean-one weights $\tilde w_i = n q_0 / n_1$ (cases) and $n (1 - q_0) / n_0$ (controls),
-the weighted TMLE estimates $\Psi^F(P^X)$; its curve $\tilde w_i D^F_i$ is the library's.
+Design I: $n_1$ cases i.i.d. from $P^X(\cdot \mid Y = 1)$ and $n_0$ controls i.i.d. from
+$P^X(\cdot \mid Y = 0)$, $n_1, n_0$ fixed, $q_0 = P^X(Y = 1)$ known, sampling with replacement from
+a large population (van der Laan 2008, pp. 1-5). The weights $q_0/n_1$ on cases and $(1 - q_0)/n_0$
+on controls make the weighted empirical law estimate $P^X$ (Definition 1, uncoupled form); with
+mean-one weights $\tilde w_i = n q_0 / n_1$ and $n (1 - q_0)/n_0$ the weighted TMLE estimates
+$\Psi^F(P^X)$, with curve $\tilde w_i D^F_i$.
 
 Variance. With fixed counts the two samples are independent, so
 $\operatorname{Var}(\psi_n) \approx q_0^2 \operatorname{Var}(D^F \mid Y = 1)/n_1 + (1 - q_0)^2 \operatorname{Var}(D^F \mid Y = 0)/n_0$.
-The shipped variance $\operatorname{Var}_n(\tilde w D^F)/n$ estimates
-$q_0^2 E[(D^F)^2 \mid Y = 1]/n_1 + (1 - q_0)^2 E[(D^F)^2 \mid Y = 0]/n_0$, larger by
-$q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$ with $m_y = E[D^F \mid Y = y]$, which is not zero for an
-effect whose curve carries $Y - \bar Q$. The case-control variance centres the curve within each
-outcome stratum:
+The shipped variance estimates $q_0^2 E[(D^F)^2 \mid 1]/n_1 + (1 - q_0)^2 E[(D^F)^2 \mid 0]/n_0$,
+larger by $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$ with $m_y = E[D^F \mid Y = y]$. The case-control
+variance centres within each outcome stratum:
 $$\hat V = n^{-2} \sum_{y \in \{0,1\}} \frac{n_y}{n_y - 1} \sum_{i : Y_i = y} (\mathrm{IC}_i - \overline{\mathrm{IC}}_y)^2 .$$
-Its expectation equals the variance of van der Laan's set curve
-$D_{q_0} = q_0 D^F(\text{case}) + \frac{1-q_0}{J}\sum_j D^F(\text{control}_j)$ (Definition 1, p. 10;
-Rose and van der Laan 2008, Section 3.2.6, p. 9, $\hat\sigma^2 = n^{-1}\sum D_{q_0}^2$ over sets)
-over $n_1$ sets at $n_0 = J n_1$: with $q_0 m_1 + (1 - q_0) m_0 = 0$ the cross terms cancel to
+In expectation it equals the variance of the set curve $D_{q_0}$ (Definition 1, p. 10; Rose and van
+der Laan 2008, Section 3.2.6, p. 9) over $n_1$ sets at $n_0 = J n_1$: with
+$q_0 m_1 + (1 - q_0) m_0 = 0$ the cross terms cancel to
 $q_0^2 \operatorname{Var}(D^F \mid 1) + (1-q_0)^2 \operatorname{Var}(D^F \mid 0)/J$ per set. The
-stratified form is used for design I because it does not depend on an arbitrary coupling of
-controls to cases, and it also covers $n_0$ not a multiple of $n_1$ (the uncoupled form of
-Definition 1, controls weighted $(1 - q_0)/\bar J$). Test T-B2 checks the identity.
+stratified form is used because it does not depend on an arbitrary coupling of controls to cases
+and covers $n_0$ not a multiple of $n_1$. It is an identity in expectation, not in sample; T-B2
+tests it that way.
 
 Design II (matched on a discrete $M$, $J$ controls per case drawn given $M = M_1$, $Y = 0$):
-controls are weighted $\bar q_0(M_1)/J$ with $\bar q_0(m) = q_0 q_0(0 \mid m)/q_0(1 \mid m)$,
-cases $q_0$ (Definition 1). The matched sets are the i.i.d. units, so the variance is the empirical
-variance of the set curve $D_{q_0}$ over sets divided by the number of sets: the library's cluster
-variance with the matched set as the cluster (`inference/cluster.py:95, 161-165`). Theorems 5 and 6
+controls are weighted $\bar q_0(M_1)/J$ with $\bar q_0(m) = q_0 q_0(0 \mid m)/q_0(1 \mid m)$ and cases
+$q_0$ (Definition 1), so that $P(m \mid 1)\bar q_0(m) = (1 - q_0) P(m \mid 0)$. The common factor
+$q_0$ cancels under mean-one normalisation, so the estimate depends only on $\{q_0(1 \mid m)\}$;
+`prevalence` is not required in design II. The matched sets are the i.i.d. units, so the variance is
+the empirical variance of the set curve over sets divided by the number of sets: the library's
+cluster variance with the set as the cluster (`inference/cluster.py:95, 161-165`). Theorems 5 and 6
 (pp. 26, 29) make $D_{q_0}$ the canonical gradient in both designs.
 
-Estimated prevalence (Appendix, pp. 39-40): with $\hat q$ from an independent sample and standard
-error $\sigma$, the variance adds $\sigma^2 a_0^2$ for each scalar parameter (and
-$\sigma^2 a_0 a_0^\top$ for the stacked covariance), with
+Estimated prevalence, design I (Appendix, pp. 39-40): with $\hat q$ from an independent sample and
+standard error $\sigma$, the variance adds $\sigma^2 a_0 a_0^\top$ with
 $a_0 = -[\partial_\psi P_0 D_{q_0}]^{-1} P_0(D_1 - D_0)$, $D_1$ the case term and $D_0$ the mean
-control term without the prevalence factors. For the point TMLE's mean-type parameters
-$\partial_\psi P_0 D_{q_0} = -1$, so $a_0$ is estimated by the mean of $D^F$ over cases minus its
-mean over controls (design II: per set). The plan checks that derivative per estimand in test T-B3
-rather than assuming it.
+control term without the prevalence factors. For the admitted mean-type parameters (arm means and
+their linear contrasts, `att`, `atc`, MTP means) $\partial_\psi P_0 D_{q_0} = -1$, so $a_0$ is the mean
+of $D^F$ over cases minus its mean over controls; ratios take $a_0$ through the delta method of
+their arm means. T-B3 checks the derivative per admitted family by finite difference.
 
 Contrasts and ratios read the same covariance rule for the stacked curves. The remainder is the
 full-data one; the weights are known constants, so there is no sampling term. Linear-remainder
-check: not of that form.
+check: not of that form. Label: `weighting="case_control"`.
 
 ## 3. Code
 
@@ -210,226 +248,290 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
 
 - **Declarations.** `PointTreatment` (`study.py:534`) gains `phase_two: str | None` (the 0/1
   indicator), `phase_one: Sequence[str] = ()` (the always-recorded columns $V$, which may name the
-  outcome, the treatment and adjustment columns), `sampling_probability: str | None` (the column of
-  the known $\pi$), and `case_control: CaseControl | None`. `CaseControl(prevalence: float, prevalence_se: float = 0.0,
-  matched_set: str | None = None, matched_on: str | None = None, prevalence_given_match:
-  Mapping[Any, float] | None = None)` is a frozen dataclass in `two_phase.py`, exported from
-  `cleverly`; `matched_set` names the column identifying each case's set, `matched_on` the
-  discrete $M$ column. `TMLE.fit` (`tmle.py:1956`) gains
-  the same keywords for frames. `__post_init__` checks the combinations (Section 1 refusals) before
-  any learner.
-- **Data.** Phase-2-only columns are NaN where $C = 0$, and `check_covariates`
-  (`data/validate.py:616`) and `encode_treatment` (`validate.py:138`) refuse NaN. So
-  `PointTreatment.prepare` (`study.py:772`) builds a `TwoPhaseFrame` record (all $n$ rows: $C$, the
-  $V$ matrix with its encoding, the declared $\pi$ if any, the row index of phase 2) and a
-  `CausalData` of the phase-2 rows only, with the record attached as `CausalData.two_phase`
-  (carried through `subset`, `causal_data.py:1608-1645`, and `to_frame`, `causal_data.py:2259`, as
-  `source` is at `causal_data.py:432-436`). The phase-2 `CausalData` is complete, so every
-  existing validation runs unchanged. `CausalData.n` stays the phase-2 count; the result reports
-  the cohort $n$ through the two-phase record.
-- **Engine.** `fit_two_phase(estimator: TMLE, data: CausalData) -> TMLEResultSet` in
-  `two_phase.py`, called from `TMLE.fit` when `data.two_phase` is set, and from `_point_engine`
-  (`study.py:7914`). It runs steps 1-5 of Section 2.1: `sampling_learner` (a classifier; default
-  the logistic default of `treatment_learner`), cross-fitted on folds over all $n$ rows stratified
-  by $C$ when `cross_fit=True`; pass 1 and pass 2 call the estimator's own fit on
-  `data.with_weights(1 / pi)` with the same `random_state`, so both draw the same folds;
-  `phase_one_learner` (a regressor; default the library's default outcome regressor), one fit per
-  reported parameter, cross-fitted the same way; the sampling tilt in a small helper beside the
-  logistic Newton loop of `fluctuation/iterative.py:660-720`. Each reported `ParameterEstimate` is
-  rebuilt by `make_estimate(name, psi, curve, n=n, ...)` (`influence.py:2752`) and re-stamped by
-  `stamp_inference` (`influence.py:725`), as `embedded` does at `tmle.py:8148-8165`.
-  `dataclasses.replace` is not used, because it leaves the variance stale.
-- **Case-control.** `fit_case_control` in `two_phase.py`: builds the mean-one weights from
-  $q_0$, the counts and (design II) $\bar q_0(M)$, runs the weighted fit, then rebuilds each
-  estimate with the stratified variance (design I) or the cluster variance over matched sets
-  (design II, the set column passed as the cluster), plus the prevalence term when
-  `prevalence_se > 0`. The stratified variance goes through a new `covariance_rule` value `"outcome_stratified"` in `make_estimate`, so
-  `covariance()`, `contrast()` and `ratio()` (`estimators/base.py:853, 961, 1049`) read the same
-  rule. `influence_variance` (`inference/cluster.py:135-165`) gains the stratified branch.
-- **Result.** `TMLEResult.extra["two_phase"]` records $n$, $n_2$, the sampling route
-  (declared or learner), the tilt's steps and final score, the $\pi^*$ range and the bound share;
-  `extra["case_control"]` records $q_0$, $n_1$, $n_0$. The summary prints the design line
-  (`_summary/_data.py:187` area) and the support key reads `weighting="two_phase"` or
-  `"case_control"` (`_support.py:568`, `_weighting`).
-- **Refusals** at `fit_two_phase` entry and in `PointTreatment.__post_init__`, with the texts of
-  Section 1, each in `docs/technical-reference/scope-and-refusals.md`.
-- **Fold-evaluated validation.** `_validation_weights` (`tmle.py:7316`) renormalises weights per
-  fold; a two-phase fit's `validate()` items that refit on folds run pass 2 only, with $\pi^*$
-  held, and say so.
+  outcome, the treatment and adjustment columns), `sampling_probability: str | None` (the column
+  of the declared $\pi$), `certain: str | None` (the 0/1 certainty column) and
+  `case_control: CaseControl | None`. `CaseControl(prevalence: float | None = None,
+  prevalence_se: float = 0.0, matched_set: str | None = None, matched_on: str | None = None,
+  prevalence_given_match: Mapping[Any, float] | None = None)` is a frozen dataclass in
+  `two_phase.py`, exported from `cleverly`. `TMLE.fit` (`tmle.py:1956`) gains the same keywords for
+  frames; `TMLE` gains `sampling_learner`, `phase_one_learner` and `sampling_bounds`.
+  `__post_init__` and the fit entry check every Section 1 refusal before any learner.
+- **Data: one cohort `CausalData` of $n$ rows.** Phase-2-only columns are NaN where $C = 0$, and
+  `check_covariates` (`data/validate.py:616`) and `encode_treatment` (`validate.py:138`) refuse NaN.
+  `PointTreatment.prepare` (`study.py:772`) therefore fills each phase-2-only column on $C = 0$
+  rows with a fixed fill value (the column's phase-2 median for numeric columns, its first level for
+  categorical ones) and attaches a `TwoPhaseRecord` (the $C$ vector, the $V$ matrix with its
+  encoding, the declared $\pi$ and certainty column, the fill mask) as `CausalData.two_phase`,
+  carried through `subset` (`causal_data.py:1608-1645`) and `to_frame` (`causal_data.py:2235`) as
+  `source` is (`causal_data.py:432-436`). `CausalData.n` is the cohort $n$, so every reported curve
+  has `data.n` rows, and `result.data` is this cohort data with the final weights $C/\pi^*$ (B2 of
+  the review). Rows off phase 2 carry weight zero, which the library already keeps, counting toward
+  $n$ and contributing nothing (`data/weighting.py`, "Normalisation"). The new
+  `CausalData.with_weights(weights, *, estimated: bool)` (internal; the record keeps
+  `weights_estimated=False` for a declared $\pi$ and the support key's `two_phase` value, not
+  `estimated`, for a fitted one) returns a copy with replaced weights.
+- **Readers of the filled rows.** Any reader that reduces a data column without the weights would
+  see the fill values. The implementation's first step greps every reader of `data.treatment`,
+  `data.covariates`, `data.outcome`, `arm_fractions`, `treated_fraction` and `n` in
+  `src/cleverly/` and lists them in the PR; each is weight-aware already, restricted to positive
+  weights, or changed to be. The guard is the fill-invariance test T-A7: changing the fill values
+  on $C = 0$ rows changes no reported number, no plot's data and no diagnostic, so a missed reader
+  fails loudly.
+- **Engine.** `fit_two_phase(estimator: TMLE, data: CausalData) -> TMLEResultSet` in `two_phase.py`,
+  called from `TMLE.fit` when `data.two_phase` is set, and from `_point_engine` (`study.py:7914`).
+  It draws the cohort fold partition once (`learners/crossfit.py:1211`, stratified by $C$ and the
+  treatment) and passes it as frozen folds (`_frozen_folds`, `tmle.py:1491, 2999-3091`) to pass 1,
+  pass 2, `sampling_learner` and `phase_one_learner`. It runs steps 1-5 of Section 2.1; the sampling
+  tilt is a small helper beside the logistic Newton loop of `fluctuation/iterative.py:660-720`,
+  with a rank check on its covariate matrix. Each reported `ParameterEstimate` is rebuilt by
+  `make_estimate(name, psi, curve, n=n, ...)` (`influence.py:2752`) carrying `covariance_rule`,
+  `scale`, `log_psi`, `bounds` and `rule_widened` from pass 2, as `embedded` does
+  (`tmle.py:8148-8165`), and re-stamped by `stamp_inference` (`influence.py:725`).
+  `dataclasses.replace` is not used, because it leaves the variance stale. The `simultaneous`
+  bands are rebuilt from the rebuilt curves by the same builder (`tmle.py:3903-3958`).
+- **Case-control.** `fit_case_control` in `two_phase.py`: builds the mean-one weights from $q_0$,
+  the counts and (design II) $\bar q_0(M)$, runs the weighted fit, then rebuilds each estimate with
+  the stratified variance (design I) or the cluster variance over matched sets (design II, the set
+  column passed as the cluster), plus the prevalence term when `prevalence_se > 0`. The stratified
+  variance is a new `covariance_rule` value `"outcome_stratified"` in `make_estimate` and
+  `influence_variance` (`inference/cluster.py:135-165`), so `covariance()`, `contrast()` and
+  `ratio()` (`estimators/base.py:853, 961, 1049`) and the bands read the same rule.
+- **Result.** `TMLEResult.extra["two_phase"]` records $n$, $n_2$, the certain count, the sampling
+  route, the tilt's steps and final score, the $\pi^*$ range and bound share, the basis rank and
+  $G_n$'s $R^2$ per basis curve; `extra["case_control"]` records the design, $q_0$, $n_1$, $n_0$,
+  the set count. The summary prints the design line (`_summary/_data.py:187` area); the support key
+  reads `weighting="two_phase"` or `"case_control"` (`_support.py:568`, `_weighting`).
+- **Refusals** at `fit_two_phase` / `fit_case_control` entry and in `PointTreatment.__post_init__`,
+  with the texts of Section 1, each in `docs/technical-reference/scope-and-refusals.md`.
 
 ## 4. Tests
 
 Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.py`.
 
-- **T-A1 exact-law EIF witness (augmentation sign and mask).** A discrete law with $V = (Y, W_1)$
-  and phase-2 $A$, $W_2$, small enough to enumerate. Compute $\Psi^F$ and $D$ by Gateaux derivative
-  of the observed-data functional numerically and compare with the reported curve formula at the
-  true nuisances; nonzero $G_0$ on $C = 0$ rows is the witness. Mutation controls: flipping the sign
-  of the augmentation, dropping it, or zeroing the curve on $C = 0$ rows each fails the comparison
-  by more than a named floor.
-- **T-A2 equations solved.** On a simulated fit, $|P_n \mathrm{IF}| \le$ the declared tolerance,
-  $\sum C/\pi^* = n$ to 1e-8, and $\sum (C/\pi^* - 1) G_n$ below tolerance; a mutation that skips
-  the sampling tilt leaves the second sum above it.
-- **T-A3 known-$\pi$ reduction.** With $\pi$ declared constant ($C$ independent of $X$), $G_n$
-  regresses a mean-zero curve and the estimate and SE match the complete-case unweighted fit on the
-  phase-2 rows to Monte Carlo tolerance; with $V$ empty, $G_n$ is a constant, a direct check of
-  the constant direction.
-- **T-A4 D^F recovery.** $\mathrm{IC}_i / \tilde w_i$ equals the unweighted curve at the tilted law
-  on a law with outcome-dependent $\pi$ (extends `tests/unit/test_weighted_estimand.py`).
-- **T-A5 refusals.** Each Section 1 refusal, with its code.
-- **T-A6 NaN handling.** Phase-2-only columns NaN off phase 2 fit; NaN in a phase-1 column, or a
-  phase-2 row with a NaN, is refused.
-- **T-B1 weights.** The case-control weights reproduce the population mean of any bounded function
-  on an enumerable law.
-- **T-B3 prevalence term.** On an enumerable law, $\partial_\psi P_0 D_{q_0}$ by finite
-  difference equals $-1$ for each shipped estimand; the reported variance with `prevalence_se`
-  matches a delta-method Monte Carlo over $\hat q$ to tolerance. Mutation: dropping $a_0$ fails.
+- **T-A1 exact-law EIF on the code path.** A discrete law with $V = (Y, W_1)$ and phase-2 $A$,
+  $W_2$, small enough to enumerate. Run `fit_two_phase` with oracle $\bar Q$, $g$
+  (`tests/conftest.py` oracles), an oracle sampling learner and an oracle `phase_one_learner`, and
+  compare the reported curve row by row with the Gateaux derivative of the observed-data functional
+  computed numerically. Nonzero $G_0$ on $C = 0$ rows is the witness. Mutation controls on the code
+  path (monkeypatched sign of the augmentation, the augmentation dropped, the curve zeroed on
+  $C = 0$ rows) each fail the comparison by more than a named floor.
+- **T-A2 equations solved.** On a simulated fit, $|P_n \mathrm{IF}_k| \le$ tolerance for every
+  reported $k$, $\sum C/\pi^* = n$ to $10^{-8}$, and each reported $\sum (C/\pi^* - 1) G_{n,k}$ below
+  tolerance when only the basis is tilted. A mutation that skips the tilt, and one that takes a
+  single tilt step, each leave the second sum above it.
+- **T-A3 reductions.** With $\pi$ declared constant and $V$ empty, $G_n$ is a constant and the
+  estimate and SE match the complete-case unweighted fit on the phase-2 rows up to the finite-$n$
+  factor; with every row certain, the fit equals the ordinary TMLE.
+- **T-A4 curve identity per admitted family.** A parametrised oracle-nuisance test of
+  $\mathrm{IC}/\tilde w$ against the longhand tilted-law curve, for each admitted estimand family and
+  MTP route, in sample and cross-fitted, on a law with outcome-dependent weights, modelled on
+  `tests/unit/test_weighted_estimand.py` and the Gateaux files
+  `test_influence_gateaux_shift.py`, `test_influence_gateaux_learned_rule_weighted.py`. It also
+  covers user weights beside the design and `treatment_probabilities=` with
+  `mechanism_law="target"`.
+- **T-A5 refusals.** Each Section 1 refusal, with its code, raised before any learner.
+- **T-A6 data.** Phase-2-only columns NaN off phase 2 fit; NaN in a phase-1 column, NaN on a
+  phase-2 row, and a declared-certain row with $C = 0$ are refused.
+- **T-A7 fill invariance.** Two fill values on $C = 0$ rows give identical estimates, curves,
+  bands, diagnostics, and plot data for every plot the matrix draws on the family.
+- **T-A8 certainty stratum.** A case-cohort law with $\pi = 1$ on cases: the tilt excludes them,
+  the fitted model is the stated mixture, and the reported curve has no $G$ term on them.
+- **T-A9 folds.** Every nuisance (both passes, $\pi_n$, $G_n$) assigns each row to the same fold.
+- **T-A10 bands.** The two-phase result's simultaneous band reads the augmented covariance (a
+  mutation that keeps pass 2's band fails).
+- **T-B1 weights.** Design I weights reproduce the population mean of any bounded function on an
+  enumerable law.
+- **T-B2 stratified variance.** On an enumerable law, the expectation of the stratified variance
+  equals the set-curve variance, and the i.i.d.-row variance exceeds it by
+  $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$. In sample, the decomposition
+  $\sum (\mathrm{IC} - \overline{\mathrm{IC}})^2 = \sum_y SS_y + \sum_y n_y (\overline{\mathrm{IC}}_y - \overline{\mathrm{IC}})^2$
+  holds with matching denominators. Mutation: the i.i.d.-row rule fails the expectation identity.
+- **T-B3 prevalence term.** On an enumerable law, $\partial_\psi P_0 D_{q_0}$ by finite difference
+  equals $-1$ for each admitted mean-type family; the reported variance with `prevalence_se`
+  matches a delta-method Monte Carlo over $\hat q$. Mutation: dropping $a_0$ fails.
 - **T-B4 matched weights.** On an enumerable law with discrete $M$, the design II weights reproduce
-  the population mean of a bounded function; with $\bar q_0(M)$ replaced by $1 - q_0$ it fails.
-- **T-B2 stratified variance.** Exact identity: the stratified variance equals the variance of van
-  der Laan's unit curve at $n_0 = J n_1$ on a constructed sample; and it is below the i.i.d.-row
-  variance by $q_0^2 \bar m_1^2/n_1 + (1-q_0)^2 \bar m_0^2/n_0$ to 1e-12. Mutation: the i.i.d.-row
-  variance fails the identity.
+  the population mean of a bounded function; replacing $\bar q_0(M)$ by $1 - q_0$ fails; the
+  variance equals the cluster variance over sets.
 - **Capability sweep and plot matrix.** `fit_tmle_two_phase` and `fit_tmle_case_control` in
-  `tests/unit/_capability_sweep_support.py` with `KINDS` entries; families
-  `point_tmle_two_phase` and `point_tmle_case_control` in `tests/unit/test_plotting_result_matrix.py`
-  `FAMILIES` with full `EXPECTED` rows (Section 6).
+  `tests/unit/_capability_sweep_support.py` with `KINDS` entries and the must-run rows of Section 6;
+  families `point_tmle_two_phase` and `point_tmle_case_control` in
+  `tests/unit/test_plotting_result_matrix.py` `FAMILIES` with full `EXPECTED` rows.
 
 ## 5. Studies
 
 Two Python studies gate the merge; one R comparator phase follows. Each goes through the Opus
-design review before any run. R values below are provisional: they are sized by the rule of
-`guide/studies.md` ("Sizing") from a pilot, in the design test.
+design review before any run. Replication counts are sized in each study's design test from a
+pilot, by the rules of `guide/studies.md` ("Sizing"); each study record holds one $n$ (the gating
+$n$), and the smaller $n$ is a separate reporting-only record.
 
 ### S1 `two-phase-tmle` (Python, gating)
 
-Laws (two families, distinct seed streams):
+Laws (two families, distinct seed streams; constants fixed in the design test before the
+declaration so that the stated shares hold, computed by Monte Carlo at $10^6$):
 
-- **Shift family:** Hejazi et al. Section 4.1's law: $W_1 \sim N(3, 1)$, $W_2 \sim \mathrm{Bern}(0.6)$,
-  $W_3 \sim \mathrm{Bern}(0.3)$, $A \mid W \sim N(2(W_2 + W_3), 1)$,
-  $Y \mid A, W \sim \mathrm{Bern}(\operatorname{expit}((W_1+W_2+W_3)/3 - A))$,
-  $C \mid Y, W \sim \mathrm{Bern}(\operatorname{expit}((W_1+W_2+W_3)/3 - Y))$; $V = (W, Y)$, $A$
-  phase-2. Target: the additive shift by $\delta = 0.5$ (a `ModifiedTreatmentPolicy`), truth by
-  Monte Carlo at $10^7$. Kept because it is the comparator's law.
-- **ATE family (case-cohort):** $W_1 \sim N(0,1)$, $W_2 \sim \mathrm{Bern}(0.5)$ phase-2 only,
-  $A \mid W$ logistic in both, $Y \mid A, W$ logistic with prevalence about 0.15; $C = 1$ for
-  every case and $\mathrm{Bern}(\operatorname{expit}(\alpha + \beta W_1))$ for controls, with about
-  25% of controls sampled; $V = (W_1, Y)$. Target: ATE.
+- **Shift family:** Hejazi et al. Section 4.1's $W$, $A$ and $Y$: $W_1 \sim N(3, 1)$,
+  $W_2 \sim \mathrm{Bern}(0.6)$, $W_3 \sim \mathrm{Bern}(0.3)$, $A \mid W \sim N(2(W_2 + W_3), 1)$,
+  $Y \mid A, W \sim \mathrm{Bern}(\operatorname{expit}((W_1+W_2+W_3)/3 - A))$. Its sampling law gives a
+  phase-2 share of 0.69 with $\pi \ge 0.19$ (review M5), too weak a two-phase effect to separate
+  the controls, so the study uses
+  $C \mid Y, W \sim \mathrm{Bern}(\operatorname{expit}(\alpha + (W_1+W_2+W_3)/3 - \beta Y))$ with
+  $(\alpha, \beta)$ set for a phase-2 share of 0.30 and $\min \pi \ge 0.04$. $V = (W, Y)$, $A$
+  phase-2. Target: the additive shift by $\delta = 0.5$, truth by Monte Carlo at $10^7$.
+- **Case-cohort ATE family:** $W_1 \sim N(0,1)$ phase 1, $W_2 \sim \mathrm{Bern}(0.5)$ phase-2
+  only, $A \mid W$ logistic in both, $Y \mid A, W$ logistic with prevalence 0.15; every case
+  sampled (certain), controls sampled with $\operatorname{expit}(\alpha + \beta W_1)$ at an
+  average of 0.25, so the phase-2 share is $0.15 + 0.85 \times 0.25 = 0.36$. $V = (W_1, Y)$. Target:
+  ATE.
 
-Arms per family: sampling probability declared (true $\pi$), fitted by a correct logistic, fitted
-by a shallow regularized booster (the flexible route; `guide/studies.md` design rule on boosters).
-Estimator arms:
+Sampling routes per family: declared (true $\pi$); fitted by the correct parametric model (the
+mixture of Section 2.1 on the case-cohort family, a logistic on $(W, Y)$ on the shift family); and
+fitted by a shallow regularized booster (`guide/studies.md` design rule on boosters), the flexible
+route. Estimator arms, with the failure each control targets:
 
-| arm | role | target failure it can show |
+| arm | role | predicted reading |
 | --- | --- | --- |
-| augmented two-phase TMLE | primary, calibration (SE ratio, coverage, bias/SE) | |
-| reweighted TMLE (weights $1/\pi_n$ fixed, no tilt, no augmentation: today's library) | control | conservative interval under declared and logistic $\pi$ (SE ratio above 1); under the booster, $\sqrt n$-bias that does not shrink (Hejazi Figure 1) |
-| complete-case unweighted TMLE | control | bias from ignoring outcome-dependent sampling |
-| augmented, sampling tilt removed | mutation control | the second equation unsolved: bias of order the booster's error at $n = 4{,}000$ |
+| augmented two-phase TMLE | primary, gated calibration (SE ratio band, coverage, bias/SE) in each route | calibrated |
+| reweighted TMLE (pass 1 alone: weights $1/\pi_n$, no tilt, no augmentation; today's library) under declared $\pi$ | passing control, gated calibration; efficiency comparison | calibrated (Rose and van der Laan 2011, p. 5); MC SD above the primary's by the predicted efficiency ratio |
+| reweighted TMLE under the parametric fit | control | SE ratio above 1 (conservative), predicted magnitude computed in the design test from the exact law (the omitted tangent-space projection) |
+| reweighted TMLE under the booster | control | bias that does not shrink like $n^{-1/2}$ (Hejazi et al., Section 4); booster settings chosen in the design test so that the predicted $|\text{bias}|/\text{SE}$ at $n = 4{,}000$ is at least 0.5 and the control's power to read it at the declared R is at least 0.90 |
+| complete-case unweighted TMLE | control | bias from outcome-dependent sampling, predicted exactly from the law; power computed |
 
-Ladder $n \in \{1{,}000, 4{,}000\}$ (cohort size; phase-2 counts about 45% and 40%).
-Calibration cells at the larger $n$ gate; the smaller $n$ is reported. Efficiency: the ratio of the
-primary's Monte Carlo SD to the reweighted arm's under the declared $\pi$ is reported with its
-interval (Hejazi's efficiency claim), not gated.
+The "augmented, sampling tilt removed" mutation of rev 2 is dropped from the study: it is the
+reweighted estimator's point estimate, and T-A2 already carries the mutation at the unit level.
 
-Replications: sized from a 400-draw pilot per cell by the arm-pooled rule; the plan expects about
-R = 2,400 to 3,200 per gating cell (6 gating cells). Budget: unknown until the pilot's per-fit
-time; at an expected 1.5 s per two-pass fit with a booster on 4 cores, about 6 cells x 3,200 x 2
-families-share x 1.5 s plus controls, roughly 40 to 60 CPU-h. Placement by "Where a study runs" at
-brief time (cloud expected).
+Gating $n = 4{,}000$ (cohort); $n = 1{,}000$ reporting-only. Gating cells: the primary in three
+routes times two families (6), plus the declared-$\pi$ reweighted control (2). Replications: a
+400-draw pilot per cell; then the arm-pooled predictive rule, or, if the pilot's predictive SD is
+near half the band, each arm sized at target with the family product of pass probabilities at least
+0.95 ("Calibration budgets across arms"); expected R = 2,400 to 3,200. Budget: pass 1 is the
+reweighted control, so the controls cost only the complete-case fit; at an expected 2 s per two-pass
+booster fit on one core, about 8 cells x 3,200 x 2 s, plus the reporting record, roughly 20 to 40
+CPU-h. Placement by "Where a study runs" at brief time (cloud expected).
 
 Declared red-cell reading: a primary cell outside the band is diagnosed for a code defect first
 (T-A2 on the failing draws); no band, law or R changes.
 
 ### S2 `case-control-known-prevalence` (Python, gating)
 
-Law: population $W_1 \sim N(0,1)$, $W_2 \sim \mathrm{Bern}(0.4)$, $A \mid W$ logistic,
-$Y \mid A, W$ logistic with $q_0 \approx 0.08$, computed exactly by quadrature. Case-control
-samples by rejection from the population: $n_1 \in \{500, 2{,}000\}$ cases with $J \in \{1, 3\}$
-controls per case (unmatched). Targets: ATE and the causal risk ratio (by `ratio()`).
-Arms: case-control TMLE with the stratified variance (primary); the same weights with the
-i.i.d.-row variance (control: SE ratio above 1, overcoverage); unweighted (control: bias, since the
-case share is not $q_0$). A matched family (design II, $M$ = a three-level age band, controls
-matched on it, $J = 2$) with the matched weights (primary) and the unmatched weights $1 - q_0$
-(control: bias). Gating cells: $n_1 = 2{,}000$ at both $J$ unmatched and at $J = 2$ matched. Replications sized from a
-pilot as in S1, expected R = 2,400. Budget about 5 CPU-h (glm learners).
+Law: population $W_1 \sim N(0,1)$, $W_2 \sim \mathrm{Bern}(0.4)$, $M$ a three-level band of $W_1$,
+$A \mid W$ logistic, $Y \mid A, W$ logistic with $q_0 \approx 0.10$ and $q_0(1 \mid m)$ computed
+exactly by quadrature. Samples by rejection from the population. Design I: $n_1 = 2{,}000$ cases
+with $J \in \{1, 3\}$ controls per case. Design II: $J = 2$ controls matched on $M$. Targets: the arm
+means (the witnesses of the variance control), the ATE and the risk ratio.
+
+| arm | role | predicted reading |
+| --- | --- | --- |
+| case-control TMLE, stratified variance (I) or set variance (II) | primary, gated calibration on `ey1`, `ey0`, `ate`, `rr` | calibrated |
+| same weights, i.i.d.-row variance | control on `ey1` and `ey0` | SE ratio above the band by the predicted excess $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$, computed by quadrature in the design test (about 1.5 for `ey1` on a law of this shape, review M6); the ATE and log RR are reported, not used as witnesses, since their predicted ratios (1.04, 1.00) sit inside the band |
+| unweighted | control | bias, since the case share is not $q_0$; predicted exactly |
+| design II with design I weights $1 - q_0$ | control | bias, predicted exactly |
+
+Gating cells: design I at both $J$ and design II, $n_1 = 2{,}000$; $n_1 = 500$ reporting-only.
+Replications sized from a pilot as in S1, expected R = 2,400. Budget about 5 CPU-h (GLM learners).
 
 ### S3 `txshift` comparator (R, local queue, non-blocking)
 
 `txshift` 0.3.8 (CRAN pin) on S1's shift family, 200 shared draws at $n = 1{,}000$, GLM nuisances
-both sides, $g_C$ by GLM; reads the per-draw estimate and SE agreement to a declared tolerance.
+both sides, $g_C$ by GLM, `max_iter = 10`. It compares the package's one-pass estimator with
+`txshift`'s iterated loop, so its per-draw tolerance is set from that second-order gap and
+`txshift`'s stopping rule $\hat\sigma/(\sqrt n \max(10, \log n))$, measured on 20 pilot draws.
 Until it lands the docs say "Python property evidence, comparator runs pending".
 
 ## 6. Plots and assessment
 
-Both designs return an ordinary `TMLEResult`, so every plot and operation that reads one runs on
-the reported estimates. The marks below are per design; "refits" means the operation refits the
-estimator on modified data.
+Both designs return an ordinary `TMLEResult` whose `data` is the cohort (Part A) or case-control
+(Part B) `CausalData` with the design weights, so curves and data share $n$. Each answer is tested
+in the plot matrix (`tests/unit/test_plotting_result_matrix.py`, `PLOTS` at line 79) or the sweep
+(`tests/unit/_capability_sweep_support.py`, rows at 3158-3175), and T-A7 checks that no plot reads
+the fill values.
 
-| operation | two-phase | case-control |
+**Plots** (`PLOTS`):
+
+| plot | two-phase | case-control |
 | --- | --- | --- |
-| every `cleverly.plotting` plot that reads estimates, intervals or the curve (forest, effect, influence, weights, support) | supported; drawn in the plot matrix family | supported; same |
-| plots that read nuisance predictions on all rows (propensity overlap, residuals) | supported on phase-2 rows; the figure says "phase-2 rows" | supported |
-| `validate()` items that read the fit only (score check, positivity, influence outliers) | supported | supported |
-| `validate()` items that refit on folds or replicates (fold stability, bootstrap) | fold items run pass 2 with $\pi^*$ held; the full-refit bootstrap is refused (Section 1) | fold items supported; bootstrap refused, `implementation_gap` X7 (a replicate must resample within the outcome strata) |
-| refutations that refit (placebo treatment, random common cause, subset, dummy outcome) | supported when the refit reruns the whole two-phase fit on the modified phase-2 data with the record attached; each in the sweep | supported, rerun with the same $q_0$ |
-| sensitivity (E-value, marginal bounds, simulated confounding, missingness tilt) | E-value supported (reads the estimate); the others refuse with `implementation_gap` X7 until each reads the augmented curve | E-value supported; the others as for two-phase |
+| forest | draws: reads estimates and intervals | draws |
+| curve | draws: reads the reported curves | draws |
+| influence | draws: the $n$-row augmented curve; $C = 0$ rows show their $G$ term | draws |
+| overlap | draws on positive-weight rows (phase 2), weighted | draws, weighted |
+| weights | draws: the final weights $C/\pi^*$; the figure notes the zero-weight rows | draws: the design weights |
+| balance | draws, weighted, on phase-2 rows | draws, weighted |
+| learners | draws: pass 2's learners | draws |
+| calibration | draws on phase-2 rows | draws |
+| repeats | refuses: `repeats` above 1 is refused (Section 1), so no draws exist | refuses, same |
+| bootstrap | refuses: `n_bootstrap` is refused (Section 1) | refuses, same |
+
+**Sweep rows and operations:**
+
+| row or operation | two-phase | case-control |
+| --- | --- | --- |
+| nuisance_models | supported: lists pass 2's nuisances plus the sampling model and $G_n$ | supported |
+| score_equations | supported: pass 2's equations plus the sampling-tilt equations of step 3 | supported |
+| support | supported: the `two_phase` key | supported: the `case_control` key |
+| refute: placebo treatment | supported: permutes the treatment among phase-2 rows when $A \notin V$, among all rows when $A \in V$, and reruns the whole two-phase fit | supported: permutes within each outcome stratum (or set) and reruns |
+| refute: random common cause | supported: the added column is phase 1 (in $V$ and the adjustment set); whole fit rerun | supported |
+| refute: subset | supported: drops cohort units at random (not only phase-2 rows, which would bias $\pi$); whole fit rerun | supported: drops cases and controls (design II: whole sets) at the same rate |
+| refute: dummy_outcome, simulated_outcome, plasmode, negative_control_outcome | refused, `implementation_gap` X7: when $Y \in V$ a generated outcome must be drawn on all $n$ rows while the sampling still read the original $Y$, which needs the original $Y$ kept as a sampling variable; no adapter does that | refused, `implementation_gap` X7: a generated outcome changes the case and control strata the design fixed |
+| refute: bootstrap_stability, bootstrap_measurement_error | refused, `implementation_gap` X7 (the bootstrap refusal) | refused, same |
+| truncation_curve | supported: reruns the whole fit at each `g_bounds` value | supported |
+| evalue | supported: reads the estimate and interval | supported |
+| contour, elements, omitted_confounding, robustness_value, benchmark | refused, `implementation_gap` X7: the omitted-variable bounds read nuisance $R^2$ and the i.i.d.-row variance of an ordinary fit, not the augmented curve | refused, `implementation_gap` X7, same reason |
+| missingness, tipping_gamma | unchanged: refused already, since both read `delta=`, which these designs refuse | unchanged, same |
+| marginal_bounds | refused, `implementation_gap` X7: reads the ordinary curve | refused, same |
+| `validate()` items that read the fit | supported (score check, positivity, influence outliers) | supported |
+| `validate()` fold items | supported: rerun on the frozen cohort folds | supported |
 | `assess()` | runs the supported items above and lists the refused ones | same |
 
-The sweep kinds `tmle_two_phase` and `tmle_case_control` must-run the rows above that read
-supported. Result classes: none new. Support-key values: `weighting="two_phase"` and
-`"case_control"`. Fitted method names: `tmle` unchanged; `extra` keys `two_phase` and
-`case_control`.
+Sweep kinds `tmle_two_phase` and `tmle_case_control` must-run the supported rows above. Result
+classes: none new. Support-key values: `weighting="two_phase"` and `"case_control"`. Fitted method
+names: `tmle` unchanged; `extra` keys `two_phase` and `case_control`.
 
 ## 7. Docs
 
-- `src/cleverly/data/weighting.py`: the "Estimated weights" section states the two-phase EIF and
-  now points to the design instead of calling it unshipped; the "Which weighting problem is which"
-  list updates case-control.
-- `docs/user-guide/data-design.md`: a section "Two-phase and case-control samples" with the
-  declarations and one runnable example each.
-- `docs/technical-reference/point-treatment-tmle.md`, "Weights, strata, and clusters": the
-  algorithm of Section 2.1, the variance of Section 2.2, and the refusals.
+- `src/cleverly/data/weighting.py`: "Estimated weights" states the two-phase EIF and points to the
+  design; "Which weighting problem is which" updates case-control.
+- `src/cleverly/data/known_mechanism.py:28, 266`: the case-cohort reading points to the two-phase
+  design for a cohort with a measured subsample.
+- `docs/user-guide/data-design.md`: "Two-phase and case-control samples", with one runnable example
+  each.
+- `docs/technical-reference/point-treatment-tmle.md`: "Weights, strata, and clusters" (line 512)
+  gains the algorithm of Section 2 and the refusals; lines 1435-1468 (case-cohort reading) and
+  1678-1683 ("that is two-phase estimation (X7)") point to it.
 - `docs/technical-reference/scope-and-refusals.md`: the Section 1 rows.
 - `docs/technical-reference/method-evidence/two-phase-tmle.md` and
-  `case-control-known-prevalence.md`: the study pages.
-- `docs/references.md`: the four sources at their published locators.
-- `docs/roadmap.md`: X7 leaves the roadmap for `roadmap-delivered.md` if Section 1's refusals that
-  name X7 are resolved inside the row; otherwise X7 stays with only the named remaining parts.
-  Open question Q3.
-- `docs/examples/sampling-weights.ipynb` keeps its fixed-weight story and gains a short "Go deeper"
-  pointer; no new notebook in this row.
+  `case-control-known-prevalence.md`: the study pages; rows in
+  `docs/technical-reference/method-evidence/validation-grid.md`,
+  `docs/technical-reference/evidence.md` and `docs/technical-reference/index.md`.
+- `docs/references.md`: Hejazi et al. and van der Laan (2008) are already there (lines 2875-2880);
+  add the two Rose and van der Laan papers at their published locators.
+- `docs/roadmap.md`: X7 (line 816) keeps only its named remaining parts (clusters, the other
+  estimators, the bootstrap, the generated-outcome and omitted-variable operations); its status row
+  (line 158) and the step list (line 76) update; line 1052 ("which X7 holds") points to the shipped
+  design for selection weights.
+- `docs/examples/sampling-weights.ipynb` keeps its fixed-weight story and gains a "Go deeper"
+  pointer.
+- Before the docs review, `python -m tests.docs_impact --worktree --body-file <draft>` on the
+  branch.
 
 ## 8. Order of work
 
-1. Plan review (sources read: `rows/X7/sources.md`, plans #976).
-2. PR 1 code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
+1. Repeat plan review of rev 3.
+2. PR code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
 3. S1 and S2 declarations, design review, pilots, sizing, runs, registration on the same branch.
 4. Docs review, PR, merge.
 5. S3 on the local queue; a later PR registers it.
 
-No dependency on other open rows. Fix-7 is unrelated. X2 (replicate weights) touches
-`data/weighting.py` docs; each row edits its own section.
+No dependency on other open rows. X2 (replicate weights) touches `data/weighting.py` docs; each row
+edits its own section.
 
 ## 9. Open questions
 
-- **Q1. One pass or the `txshift` loop?** Recommend one pass (Section 2.1): both equations are
-  solved at the end and the difference is second order; the comparator measures agreement.
-- **Q2. User `weights=` beside a two-phase design.** The composition is a chain-rule step: the
-  full-data curve becomes $(w / E w) D^F$ and the base weights $w / \pi$. Recommend supporting it
-  in this row with a T-A4-style witness for a non-constant $w$, rather than refusing; refuse it for
-  case-control (a tilt of a case-control population needs $q_0$ under the tilt).
-- **Q3. Which of the X7 refusals to lift inside the row.** Recommend lifting the bootstrap refusal
-  for both designs (a resampling of cohort units for two-phase and a within-stratum resampling for
-  case-control is a standard step) and keeping the cluster and other-estimator refusals as X7
-  remaining parts, so X7 stays on the roadmap with those parts only. LTMLE would be the next
-  estimator to join.
-- **Q4. Sampling without replacement.** HVTN 505 sampled non-cases without replacement within
-  strata, and no read source adjusts for it. Recommend documenting that the i.i.d. variance treats
-  the second phase as Bernoulli sampling and is conservative under a fixed-size stratified second
-  phase (the finite-population factor it omits is below one), rather than adding a correction no
-  source derives.
-- **Q5. Default `phase_one_learner`.** $G$ is a regression of a curve, which is not bounded and can be
-  heavy-tailed under small $\pi$. Recommend the library's default continuous regressor and a pilot
-  check of $G_n$'s $R^2$; the declared-$\pi$ arms of S1 show whether a poor $G_n$ costs coverage
-  (it should cost only efficiency).
+- **Q1. One pass or the `txshift` loop?** One pass (Section 2.1); the reviewer agreed. S3 states the
+  variant and sets its tolerance accordingly.
+- **Q2. User `weights=` beside a two-phase design.** Supported, experimental, with the T-A4 witness;
+  refused for case-control (Section 1).
+- **Q3. Bootstrap.** Refused for both designs in this row, including `n_bootstrap`; it stays an X7
+  remaining part, since no cell would measure a cohort-level, within-stratum or set bootstrap.
+- **Q4. Sampling without replacement.** Documented as not covered by the read sources; the variance
+  models phase 2 as independent sampling given $V$. No claim about its direction.
+- **Q5. `phase_one_learner` default.** The library's default continuous regressor; $G_n$'s $R^2$ per
+  basis curve is recorded in `extra["two_phase"]`.
