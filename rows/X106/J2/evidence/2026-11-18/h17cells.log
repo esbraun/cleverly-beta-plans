@@ -1,6 +1,0 @@
-{"label": "base", "study_n": 2000, "status": "ok", "calls": 21, "n": 2000, "T": 3, "U": 13, "J": 1, "p": 5, "bytes": 25610000.0, "mib": 24.42, "limit_mib": 2048, "jobs": 2, "per_worker_mib_at_jobs": 24.42}
-{"label": "four", "study_n": 2000, "status": "ok", "calls": 15, "n": 2000, "T": 4, "U": 18, "J": 1, "p": 6, "bytes": 47088000.0, "mib": 44.91, "limit_mib": 2048, "jobs": 2, "per_worker_mib_at_jobs": 44.91}
-{"label": "msm", "study_n": 2000, "status": "ok", "calls": 0}
-{"label": "onestep", "study_n": 2000, "status": "ok", "calls": 12, "n": 2000, "T": 3, "U": 10, "J": 1, "p": 5, "bytes": 19700000.0, "mib": 18.79, "limit_mib": 2048, "jobs": 2, "per_worker_mib_at_jobs": 18.79}
-{"label": "base", "study_n": 1600, "status": "ok", "calls": 21, "n": 1600, "T": 3, "U": 13, "J": 1, "p": 5, "bytes": 20488000.0, "mib": 19.54, "limit_mib": 2048, "jobs": 2, "per_worker_mib_at_jobs": 19.54}
-{"label": "base", "study_n": 8000, "status": "ok", "calls": 21, "n": 8000, "T": 3, "U": 13, "J": 1, "p": 5, "bytes": 102440000.0, "mib": 97.69, "limit_mib": 2048, "jobs": 2, "per_worker_mib_at_jobs": 97.69}

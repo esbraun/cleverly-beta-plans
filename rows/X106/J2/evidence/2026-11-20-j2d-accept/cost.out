@@ -1,9 +1,0 @@
-ltmle_surv    n 100000 median 0.192 ms  laps [0.924, 0.24, 0.192, 0.191, 0.176]
-sdr           n 100000 median 0.231 ms  laps [0.624, 0.371, 0.231, 0.212, 0.207]
-ipsi          n 100000 median 0.197 ms  laps [0.768, 0.224, 0.166, 0.197, 0.163]
-mtp           n 100000 median 0.191 ms  laps [0.427, 0.196, 0.157, 0.152, 0.191]
-hz_point      n 100000 median 0.143 ms  laps [0.431, 0.208, 0.14, 0.143, 0.132]
-hz_back       n 100000 median 0.135 ms  laps [0.349, 0.209, 0.135, 0.125, 0.121]
-hz_path       n 100000 median 0.183 ms  laps [0.506, 0.246, 0.176, 0.163, 0.183]
-hz_separable  n 100000 median 0.226 ms  laps [0.581, 0.255, 0.207, 0.199, 0.226]
-worst median 0.231 ms; bound 1 ms: pass

@@ -1,3 +1,0 @@
-{"targeting": "one_step", "iterate": "best", "n_folds": 1, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 0, "n": 20000, "T": 4, "J": 1, "p": 5, "U": 16, "recorded": 367.7, "peak_mb": 346.2, "wall": 71.7}
-{"targeting": "one_step", "iterate": "best", "n_folds": 1, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 1, "n": 20000, "T": 5, "J": 1, "p": 6, "U": 32, "recorded": 874.0, "peak_mb": 848.9, "wall": 631.54}
-EXIT 0

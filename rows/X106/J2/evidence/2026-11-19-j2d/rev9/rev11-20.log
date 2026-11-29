@@ -1,6 +1,0 @@
-rev11 est=hz_path T=4 R=4 folds=1 H=4 J=2 P=2 B=None k=0 ok 172.9 MiB 24.3 s 
-rev11 est=hz_path T=4 R=4 folds=3 H=4 J=2 P=2 B=None k=0 ok 172.9 MiB 21.8 s 
-rev11 est=hz_path T=8 R=4 folds=1 H=8 J=2 P=2 B=None k=0 ok 338.4 MiB 83.9 s 
-rev11 est=hz_path T=8 R=4 folds=3 H=8 J=2 P=2 B=None k=0 ok 338.4 MiB 86.7 s 
-rev11 est=hz_path T=12 R=4 folds=1 H=12 J=2 P=2 B=None k=0 ok 504.0 MiB 198.0 s 
-rev11 est=hz_path T=12 R=4 folds=3 H=12 J=2 P=2 B=None k=0 ok 504.0 MiB 207.5 s 

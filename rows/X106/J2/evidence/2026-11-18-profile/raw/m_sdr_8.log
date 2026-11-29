@@ -1,4 +1,0 @@
-/home/user/cleverly-tmle/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: never at t=6: 7.3%; never at t=7: 14.2%; never at t=8: 22.6%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
-  result = func(*args, **kwargs)
-sdr n=100000 T=8 surv=False wall=12.06s targets=3
-  fit_peak=405.1MiB retained=278.6MiB

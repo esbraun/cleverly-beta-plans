@@ -1,9 +1,0 @@
-ltmle_surv    n 100000 calls 1000 median 0.129 ms  max 0.755 ms
-sdr           n 100000 calls 1000 median 0.152 ms  max 0.534 ms
-ipsi          n 100000 calls 1000 median 0.118 ms  max 0.419 ms
-mtp           n 100000 calls 1000 median 0.113 ms  max 0.402 ms
-hz_point      n 100000 calls 1000 median 0.130 ms  max 0.460 ms
-hz_back       n 100000 calls 1000 median 0.118 ms  max 0.649 ms
-hz_path       n 100000 calls 1000 median 0.128 ms  max 0.455 ms
-hz_separable  n 100000 calls 1000 median 0.150 ms  max 0.639 ms
-worst median 0.152 ms; bound 1 ms: pass
