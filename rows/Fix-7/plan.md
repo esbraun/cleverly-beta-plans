@@ -1,14 +1,15 @@
 # Fix-7 study-design faults: plan
 
-Rev 2, 2026-11-29. Code at cleverly-tmle main `305c37c`.
+Rev 3, 2026-11-29. Code at cleverly-tmle main `305c37c`.
 
 Fix-7 holds five red-cell owners whose cells are red because of how their study was sized or
 declared, not because of a defect in `cleverly`: `F1-power-design`, `RM18-ordinary-weighted`,
 `RM18-boundary` (the `lmtp` SE convention only), `X82-short-study-sanity` and
 `adaptive-iptw-composite-l3`. The TRACKER said each would be re-declared "at the study's next
 regeneration". No open row regenerates any of these studies (checked 2026-11-29: X81's plan
-section 5 leaves `adaptive-iptw` alone; no other row names them), so waiting leaves the 15 red
-cells Fix-7 addresses published with no end date. This plan re-declares each design and
+section 5 leaves `adaptive-iptw` alone; no other row names them), so waiting leaves the 14 red
+cells Fix-7 re-declares (15 with the ordinary-weighted calibration cell, which regenerates with
+them) published with no end date. This plan re-declares each design and
 regenerates each study on its own, one cleverly-tmle PR per part.
 
 The row closes when its five parts merge: three owners close (`F1-power-design`,
@@ -129,7 +130,12 @@ The design test computes `b_inf` on the exact selected frame (`rm18_shared.exact
 and the OW-C formula, `tests/diagnostics/rm18_ordinary_weighted/run.py:160-200`), asserts the
 conditional probability at the declared R over the SD interval, and carries a partner mutation:
 with the weights dropped from the untargeted plug-in `b_inf` moves (the diagnostic's nonzero
-witness), and at R = 1,200 the probability is below 0.80.
+witness), and the registered design's unconditional `p_1200` = 0.719 is below 0.80 (at R = 1,200
+the conditional probability is not defined: the run is the prefix).
+
+Second look: the registered 1,200 draws are read again inside the 3,600. At the margin a two-look
+test at most about doubles the per-look 0.005 false-discrimination rate, to about 0.01, which the
+declaration states.
 
 Code care: `NECESSITY_REPLICATES` lives in `tests/studies/weighted_longitudinal_properties_common.py:42`
 and `_payloads(record)` is its only reader for both studies. The override is keyed by the record
@@ -196,7 +202,9 @@ not meet.
 The fix: `PRIMARY_REPLICATES = 1_000` in each. At perfect calibration the coverage leg (the binding
 one) passes with probability above 0.997 per row and the six-row family above 0.99, also
 conditional on the registered prefixes (family 0.997); at a true coverage of 0.94 the family passes
-with probability 0.91. 800 meets neither the primaries rule nor the 0.94 case as well. Each study's
+with probability 0.911 given the prefixes (0.873 unconditionally). The 200 registered draws are
+read again inside the 1,000; the two-look bound of Part E (at most about 0.01 per row at the floor)
+applies and is stated. 800 meets neither the primaries rule nor the 0.94 case as well. Each study's
 design test asserts the truth-gate pass probability at the declared count, with the mutation that
 200 gives a family probability below 0.05. The sanity phase shares no fits with the property cells
 (`draw_and_fit` builds only primary rows; property trials use their own streams), and
@@ -204,13 +212,25 @@ design test asserts the truth-gate pass probability at the declared count, with 
 ones and the property cells do not move. `tests/canonical/declared_run.py:214-229` refuses
 `--replicates`, so the count changes in the module.
 
-The SDR recheck the owner asks for: `refuter-calibration-longitudinal`'s `end_of_study/ate` row
-read an SE ratio of 0.9271. The truth gate's SE screen [0.80, 1.20] cannot see a 7% shortfall, so
-the declaration adds a published diagnostic read before the run: that row's SE-ratio 99% bootstrap
-interval against 1 and against the calibration band [0.93, 1.07]. If the interval excludes 1, the
-row is a defect suspect and is diagnosed (paired fresh-seed arms, as "Red cells" says) before the
-owner closes, even when the truth gate is green. The other five rows' SE-ratio intervals are
-published beside it as descriptive.
+The SE-ratio recheck the owner asks for. The truth gate's SE screen [0.80, 1.20] cannot see a 7%
+departure, so the declaration adds a published SE-ratio reading of every one of the six rows,
+declared before the run, by the direction of the 99% bootstrap interval:
+
+| interval | reading | consequence |
+| --- | --- | --- |
+| entirely below 1 | anti-conservative SE | defect suspect: diagnosed with paired fresh-seed arms ("Red cells") before the owner closes, whatever the truth gate reads |
+| entirely above 1 | conservative SE | not a defect by itself; read against the row's independent evidence where it has one, and published as conservative. A coverage above 0.99 with it is a defect suspect |
+| contains 1, inside [0.93, 1.07] | calibrated within the band | none |
+| contains 1, leaves [0.93, 1.07] | under-resolved | published as such; no consequence for the owner, since the truth gate is unchanged |
+
+Two rows carry a signal today. `refuter-calibration-longitudinal`'s `end_of_study/ate` (the SDR
+fit) read 0.9271; its interval excludes 1 at 1,000 draws with probability 0.017 at a true ratio of
+1 and 0.78 at 0.93 (plan review 2, finding 3). `refuter-sampled`'s `gaussian/ate` (the T1 Gaussian
+fit) read 1.197 (99% 1.066 to 1.373), above 1; given that prefix its interval still excludes 1 with
+probability 0.14 at a true ratio of 1 and 0.31 at 1.015. That row's independent evidence is the
+same study's 1,000 I2-F trials of the same configuration on other seeds (SE ratio 1.015, coverage
+0.950), so an interval above 1 there reads as conservative and confirmed by I2-F, not as a
+defect.
 
 Run: complete reruns, no R reference in any of the four, cloud. Last wall times on 4 cores:
 682 s, 6,123 s (resumed), 393 s on 16 cores, 3,220 s. One runner runs all four in sequence; budget
@@ -239,7 +259,8 @@ for this study, and is defended on these grounds:
 - An independent diagnostic on 4,000 disjoint draws reads composite-l3 at -0.011 SD (99% -0.052 to
   0.030), so the prefix's -0.153 SD is not the population value.
 - Conditional on the prefixes, at the declared sizes, composite-l3 combines to about -0.058 SD
-  (± 0.075) and `ate__rate` to about 0.109 SD (± 0.075), both inside 0.25.
+  (± 0.075) and `ate__rate`, whose prefix is its 600 raised draws, to about 0.121 SD, both inside
+0.25 (`ate__rate` passes with probability about 0.996 given its prefix).
 
 The rule is declared for this study's family, and proposed for `guide/studies.md` "Sizing" in a
 separate plans PR once the part merges, so the guide change is reviewed on its own.
@@ -253,22 +274,45 @@ stream that hosts a member is sized:
 | --- | ---: | ---: | --- |
 | `R_BIAS` | 400 | 1,200 | the smallest multiple of 400 with the 77 non-ladder bias rows at 0.997 (1,000 gives 0.984) |
 | `R_LADDER` | 1,000 | 1,400 | the ladder rungs run on `R_LADDER` (`canonical_adaptive_iptw.py:92`, scenes `p_ladder_*` at `:714`), and the n = 500 rung alone passes with 0.912 at 1,000; the 80-row family reads 0.951 at 1,200 and 0.977 at 1,400 (review appendix A5), and 1,400 leaves room for the displacement and slope terms |
-| `R_RAISED` | `p_rate` 600, `rm` 800 | `max(value, R_BIAS)` | raised scenes keep at least their size |
-| `R_CAL` | 2,000 | 3,600 | the smallest multiple of 400 with the 31-cell family at 0.95 or more (0.977), by the per-arm-at-target fallback rule of "Calibration budgets across arms" with the study's `SE_NOISE` (the pilots are too small for the arm-pooled predictive rule) |
+| `R_RAISED` | `p_rate` 600, `rm` 800 | `{}` | both raised scenes are below the new `R_BIAS`, and the design test's per-scene smallest count starts at `R_BIAS` |
+| `R_CAL` | 2,000 | 3,600 or more, set by the rule below | the per-arm-at-target fallback rule of "Calibration budgets across arms" with the study's `SE_NOISE`, both clauses |
+
+`R_CAL`, by both clauses of the fallback rule (`guide/studies.md:136-139`). First clause: at
+target, the 31-cell family passes with probability 0.977 at 3,600, the smallest multiple of 400 at
+0.95 or more. Second clause: the committed 2,000-draw reading is each cell's plug-in pilot, and at
+3,600 seven cells have an unconditional plug-in pass probability below 0.90 (review 2, finding 2:
+six green today at 0.81 to 0.89, with SE ratios 0.970 to 1.025, and the clustered cell at 0.76).
+The design test computes each cell's plug-in pass probability conditional on its 2,000-draw prefix
+and takes `R_CAL` as the smallest multiple of 400, from 3,600, at which every cell is at 0.90 or
+more. If that exceeds 6,000, the cells holding it up are diagnosed before the declaration with a
+paired fresh-seed pilot on disjoint seeds (their SE ratio against the in-sample and one-step fits of
+the same draws), and a confirmed departure is routed to `adaptive-iptw-finite-sample` with its
+reading declared before the run instead of being sized past. The implementer reports the computed
+`R_CAL` and its cost back to the plan before the declaration commit; it is result-determining.
 
 The design test asserts the family probability over exactly these members at the declared counts,
 with the old counts as the mutation, and recomputes `expected_chance_reds`
 (`test_the_declared_expected_counts_are_the_computed_ones`, `:794-797`; the manifest records it).
+The existing per-row smallest-R tests (`test_r_cal_is_the_smallest_multiple_of_200...` `:624-630`,
+`test_r_bias_is_the_smallest_multiple_of_200...` `:649-654`, `test_r_ladder_is_the_smallest...`
+`:684-703`) and `test_each_bias_scene_runs_the_smallest_count_that_passes_its_rows` (`:656-670`)
+are replaced by the family-wise assertions, keeping each per-row floor (0.90) as a separate check
+at the new counts. These are gate rewrites; the PR body names them. The declared family as a whole,
+displacements and slope included, reads 0.962 at `R_BIAS` 1,200 and `R_LADDER` 1,400 (review 2,
+finding 4), and those are the smallest sizes at which it reaches 0.95.
 
 `PRIMARY_REPLICATES = R_CAL` (`canonical_adaptive_iptw.py:1025`), so the primary truth rows rise to
 3,600 too; that is declared, and the README's "2,000" (`README.md:90`) changes with it.
 
 Comparator: `canonical_adaptive_iptw.py:60-64` says the next result-determining regeneration clears
-`pending_reference` and sets `comparison`, now that `adaptive-iptw-pairing` has run. Part E is that
-regeneration, so it does what the comment says: clears `pending_reference` and `PENDING_REASON`,
-sets `comparison` to the pairing study, and updates the page and the validation grid row. If the
-implementation finds a reason the comment's obligation cannot be met, the comment is rewritten with
-that reason in the same PR and the implementation review judges it.
+`pending_reference` and `comparison`. Clearing them is the wrong record, and Part E keeps both.
+`pending_reference="drtmle"` with `PAIRED_ELSEWHERE = {"adaptive-iptw": "adaptive-iptw-pairing"}`
+(`tests/studies/evidence/navigation.py:56`) is how the registry says this study's comparator ran in
+another study: the pending-comparators table built from it (`navigation.py:180-200`) is the reader's
+pointer to the pairing evidence, `test_method_evidence.py:4450-4462` pins it, and
+`registry.py:359-365` and `:443-447` would force `comparison=None` and refuse the `drtmle`
+`failure_bound`. Part E rewrites the module comment to say so, and leaves the record, the page's
+comparator state and the grid row unchanged.
 
 Band-rerun bookkeeping: `adaptive-iptw` is a `targeted_band_rerun` composite in
 `band-rerun-plan.json`, so it joins `band_rerun.REGENERATED`, and
@@ -293,7 +337,7 @@ centred form is the one whose estimand matches `cleverly`'s influence-curve vari
 | B | `tests/studies/weighted_longitudinal_properties_common.py` (per-record override), `tests/studies/canonical_weighted_ltmle.py`, a design test (the study's own, or a new `tests/unit/test_weighted_ltmle_design.py`), `tests/canonical/weighted_ltmle/*` |
 | C | `tests/canonical/weighted_lmtp_ltmle/run_study.R`, `tests/studies/canonical_weighted_ltmle_crossfit.py` (hook checks and declaration text), a hook mutation test, `tests/canonical/weighted_lmtp_ltmle/*` |
 | D | the four study modules, four design tests, the four artifact directories |
-| E | `tests/studies/canonical_adaptive_iptw.py`, `tests/unit/test_adaptive_iptw_study_design.py`, `tests/studies/evidence/band_rerun.py`, `tests/unit/test_band_rerun.py`, `tests/canonical/adaptive_iptw/*` (README too) |
+| E | `tests/studies/canonical_adaptive_iptw.py` (constants; the comparator comment), `tests/unit/test_adaptive_iptw_study_design.py` (family-wise tests replacing the per-row smallest-R tests), `tests/studies/evidence/band_rerun.py`, `tests/unit/test_band_rerun.py`, `tests/canonical/adaptive_iptw/*` (README too) |
 | every part | `tests/studies/evidence/red_cells.py`, `tests/studies/evidence/support_dispositions.py`, `src/cleverly/_support_rows.py`, any `EXPECTED_RED`/`PRE_ROUTED` sets, for every owner section 5 routes |
 
 Tests that rebuild a reading from committed artifacts a part moves are rewritten in the same PR,
@@ -320,7 +364,7 @@ Targeted test runs only, per the project instructions.
 | B | `weighted-ltmle` | targeting family R | 3,600 at 2,000 | control discriminated with 0.960 to 0.995, given the prefix | cloud | smoke |
 | C | `weighted-ltmle-crossfit` | comparator SE convention | 800 at 2,000 (unchanged) | BD-P1 reads equivalent on these draws | local (R) | < 2 h |
 | D | four refuter studies | sanity R | 1,000 | family 0.997 given the prefixes | cloud | smoke |
-| E | `adaptive-iptw` | bias, ladder and calibration family R | 1,200; 1,400; 3,600 | bias family 0.977, calibration 0.977 | cloud | ~10 CPU-h |
+| E | `adaptive-iptw` | bias, ladder and calibration family R | 1,200; 1,400; `R_CAL` from 3,600 by both clauses | bias family 0.962, calibration 0.977 at target, every cell at 0.90 or more given its prefix | cloud | ~10 CPU-h at 3,600, more if `R_CAL` rises |
 
 Declared readings, before any run, for every cell red today in a regenerated study:
 
@@ -333,10 +377,11 @@ Declared readings, before any run, for every cell red today in a regenerated stu
 | `weighted-ltmle-crossfit` | `double_robustness/static__both_wrong` (`RM18-boundary`) | unchanged: no SE convention enters it, same draws, reading `resolved: truth satisfies the gate` | stays with `RM18-boundary` |
 | `weighted-ltmle-crossfit` | paired `ey_regimen[never]` (`RM18-fixed-weights`) | equivalent: BD-P1 Hájek lower bound -0.01875 against -0.025 on the registered draws | leaves `RM18-fixed-weights`; its claim in `red_cells.py` and the roadmap row at line 588 change in part C |
 | `weighted-ltmle-crossfit` | `interval_calibration/static__correctly_specified` (`RM18-fixed-weights`) | unchanged: `cleverly`'s own calibration, same draws | stays with `RM18-fixed-weights` |
-| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the S1 SE-ratio diagnostic above is read before the owner closes | owner closes if all pass and S1's interval contains 1 |
+| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the SE-ratio readings of Part D are read before the owner closes | owner closes if all six pass and no row's SE-ratio interval lies below 1 (or a diagnosis of one finds no defect) |
 | `adaptive-iptw` | `bias/ey_low__composite_l3` (`adaptive-iptw-composite-l3`) | passes (prefix-conditional -0.058 SD) | owner closes |
-| `adaptive-iptw` | `bias/ate__rate` and the 14 `targeting_necessity` rows (`adaptive-iptw-finite-sample`) | pass (prefix-conditional 0.109 SD against design b 0.086) | leave `adaptive-iptw-finite-sample` |
-| `adaptive-iptw` | `interval_calibration/ey0__known_clustered__correctly_specified` (`adaptive-iptw-finite-sample`) | at R = 3,600 a true ratio of 1.03 can pass the band [0.93, 1.07]; a pass means equivalent within 7%, not calibrated at 1, and is published in those words | leaves the owner on a pass; stays with it on a red |
+| `adaptive-iptw` | `bias/ate__rate` and the 14 `targeting_necessity` rows (`adaptive-iptw-finite-sample`) | pass (prefix-conditional 0.121 SD against design b 0.086) | leave `adaptive-iptw-finite-sample` |
+| `adaptive-iptw` | `interval_calibration/ey0__known_clustered__correctly_specified` (`adaptive-iptw-finite-sample`) | at R = 3,600 a true ratio of 1.031 passes the band [0.93, 1.07] with probability about 0.74 (the `R_CAL` rule above may raise it); a pass means equivalent within 7%, not calibrated at 1, and is published in those words | leaves the owner on a pass; stays with it on a red |
+| `adaptive-iptw` | the six calibration cells green today whose plug-in pass probability is below 0.90 at 3,600 | pass, at the `R_CAL` the second clause sets | a red is read by "Red cells": a finite-sample red (SE-ratio interval contains its plug-in value and coverage is consistent with 0.95) joins `adaptive-iptw-finite-sample`; any other red is a defect suspect |
 | `adaptive-iptw` | the three flexible-learner rows (`adaptive-iptw-flexible-learner`) | red at any R (standardized bias +1.18, -0.72, +0.83) | stay |
 
 Any other change of verdict in a regenerated study is a defect suspect until explained; the stack
