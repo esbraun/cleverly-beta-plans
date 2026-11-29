@@ -137,3 +137,45 @@ One dated entry per step, newest last.
     19 skipped (the pilot readings); method evidence `-k "DeclaredRules or PropertyDifferential"`
     10 passed; evidence property helpers, both limit-coverage registries, runner parity: 423
     passed. Not run: full or fast suite, `nox -s docs`.
+- 2026-11-29: design review remediated (table appended to `design-review.md`); cleverly-tmle
+  `claude/project-thread-0era73` pushed, head 8f1c709: c591c04 (`node_one_only` mutation control
+  of the held hand check), 8f1c709 (declaration: no finite-sample owner-row end, every red gated
+  row a defect suspect; D2 *no bias at 4n* reading; primary truth row gated and named, 17 gated
+  rows; control-limit check at 5 SE with sign, post-run and pre-read in the design test; node-2/3
+  share cells dropped, 57 property cells; per-horizon limit "fixed by the walk"; plug-in
+  diagnostics and the 3.2 SD probe gap stated). Plan rev 5 section 5 rewritten in place, not
+  committed.
+  - Numbers: 13 gated positives 0.9988 at 0.05 SD, 0.967 at 0.08; family false red (13 positives
+    + 4 controls with limit checks) 0.0012 and 0.033; limit check 1 - 5.7e-7 on its limit, 0.90 to
+    0.118 SD offset; D2 shrinking 0.935, no bias at 4n 0.935 for a chance red, false 1.2e-27.
+  - Validation: ruff format and check over the tree clean; mypy clean (283 files); design,
+    witness, trim-hazard, study provenance, seed roots, registry: 581 passed, 24 skipped (pilot
+    and post-run readings); method evidence `-k "DeclaredRules or PropertyDifferential"` 10
+    passed; S3 and pre-read exercised on temporary fake tables (on-limit passes, wrong sign and
+    far offset fail; files removed); 2-replicate primary smoke into scratch wrote 6 artefacts and
+    a manifest (truth row red at 2 replicates, as the README says). Not run: full or fast suite,
+    `nox -s docs`, pilot, declared run.
+  - Open: the sibling `option-ratio-trim` `regenerate.py` carries the same finite-sample
+    owner-row text (out of scope; ask for the coordinator).
+- 2026-11-29: design review 2 remediated (table appended to `design-review-2.md`). cleverly-tmle
+  `claude/project-thread-0era73` was pushed; the head is 9e604b0.
+  - The control-limit check is now the positives' equivalence about each control's exact limit
+    (0.25 SD margin, 99%). It is a conjunct of the control's `passed` and the `limit equivalent`
+    clause of `PROPERTY_RULES`. A fake-table test shows that a control off its limit is red in
+    `passed` and in `gating_findings`.
+  - Rule (i) sizes 17 checks: the 12 positives, the primary and the 4 controls as their own
+    group. Rule (iv) puts a joint 0.95 floor over the controls. At 0.05 SD the rule gives
+    R = 1,200, up from 1,000, for every cell and the primary.
+  - Family false red: 1.1e-4 at 0.05 SD and 0.0078 at 0.08 SD (0.0015 and 0.043 at
+    R = 1,000).
+  - Pre-read: a 0.12 SD ceiling on each control's offset. Below it the rule only raises R, and it
+    is met by 4,600.
+  - D2 reads a red control's offset; its numbers are restated at R = 1,200.
+  - `node_one_only` now runs on both algorithms, and the node-1 scope is in plan sections 1 and
+    3.
+  - Plan rev 6 rewritten in place, not committed.
+  - Validation: ruff and mypy clean. 603 passed, 21 skipped across the design, witness,
+    trim-hazard, provenance, seed-roots, registry and docs-map tests. Method evidence
+    DeclaredRules/PropertyDifferential: 10 passed. 2-replicate primary smoke OK. Not run: the
+    fast or full suite, `nox -s docs`, the pilot and the run.
+  - Open: a clause-binding row for `limit equivalent` at registration.
