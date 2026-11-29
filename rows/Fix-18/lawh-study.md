@@ -268,3 +268,26 @@ Cost: about 5.4 CPU-h (H1 50 x 85 s and 50 x 297 s; H3 seconds), about 1.5 hours
 | --- | --- |
 | S1 reading 5's sizing | the folded statistic is simulated at the pilot's lower bound D (the smaller of the two contrasts'); step 4 corrected; tests of `size` at a matched-like D and at D = 0, and of `pilot()` on a synthetic pilot |
 | nits | the reader refuses lines whose commit is `unknown`; a lane drops a cut last line on resume (test); tests that an SE-only miss does not stop an oracle and that a lane refuses another run's file; the foreground sleep-and-check loop is the keepalive rule of guide/studies.md, kept; the width filter is checked live (5 width-6, 10 width-8 node-2 fits) |
+
+## Pilot reading (2026-11-29, plans #953, read at cleverly-tmle 572bb65)
+
+`rows/Fix-18/lawh/pilot/reading.json` is the reader's whole output. Lines at b87dbcd, H1 and H3
+replicates 0 to 49 at each size.
+
+- **Sees the defect: yes.** The 8,000 detector's margin is +0.109 on `up` and +0.300 on `scale`
+  (H1's curve 0.82 and 0.61 against H3's 0.99 and 0.98). Rev 5's 2,000 check also passes
+  (`scale` gap 0.32). The law is not redesigned and is frozen as is.
+- **H3's check 0 passes** at both sizes and contrasts (var_R at most 0.020, |mean R| / sqrt(V) at
+  most 0.011).
+- **On law H the old default is worse than on the matched law.** H1's remainder does not shrink:
+  var_R is 0.59 at 2,000 and 0.95 at 8,000 on `scale`, a rate ratio of 0.62. Its efficiency is
+  0.48 at 8,000.
+- **Sizing: no R up to 1,600 meets the target for H1-H3 at either size, or for H4-H5 at 8,000.**
+  H4-H5 at 2,000 gets 400. The binding readings are the net readings (1 and 5). Their noise
+  ratio is the pilot's H1-minus-H3 SD over the matched law's: 2.3 at 2,000 and 5.9 at 8,000.
+  The old default's distance from the oracle's net has a lower bound of 0.029 at 2,000 and 0 at
+  8,000. Predicted pass probabilities at 1,600 are reading 1 on H2 0.98 / 0.93, reading 5 0.88 /
+  0.85, and H4's net at 8,000 0.67.
+- Per the rule ("if 1,600 is not enough, the pilot result goes to Eric"), the full run waits for
+  Eric. The rule takes H1's noise as the remedy's. On this law that stand-in is H1's own
+  first-order remainder, which a working remedy would not have.
