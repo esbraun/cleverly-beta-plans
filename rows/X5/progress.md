@@ -79,3 +79,50 @@ One dated entry per step, newest last.
     - The `x5s-controls` stream draws nothing. The derived calibration controls use the harness's noise stream, and the second arms reuse their parent's draws.
     - Calibration has no efficiency band, and must-fail L1u rows are bias-only rows carrying q3's SE.
   - **Next.** A runner brief for the pilot, then `summarize` / `classify`, then the declaration commit, which sets CONSISTENT_REPLICATES, PILOT_READINGS and PILOT_DEMOTED.
+- 2026-11-29: design review static-1 (2 blockers, 5 should-fix, 4 nits) remediated in eab8eed; the remediation table is in `design-review-static-1.md`.
+  - **B2 rule.** h and r use additive cubic splines with M1 interactions under a fixed ridge penalty, C = 1, fixed before any pilot. C = 1 matched internal CV at a seventh of the cost, and C = 0.3 undershot S iie.
+  - **Truth-cell check, about 0.8 CPU-h.** S and S0 at 400 draws, S_cont at 200, n = 500/2000/8000. SE ratios are 0.94-1.08, every one within 2.1 MC SE of 1. SD slopes are −0.48 to −0.55, with no refusals.
+  - **Limits.** The population limits and the design test are unchanged (86 passed). The learner's population limit does not move, because the penalty vanishes relative to n, and the grid uses the truth for h and r.
+  - **S2 departures from the review.**
+    - Per-row tests are Bonferroni over the 27 rows.
+    - The predictive pass is read on the law-pooled SE ratio. Per row, a perfect ratio predicts only 0.856.
+    - A flagged consistent row does not block `ready()`.
+  - **Plan 5.6.** It needs S5's red-cell readings on the next revision. They are already in the module docstring.
+  - **Watch.** S iie runs at SE/eff about 0.93 at every n.
+  - **Pilot.** About 5.6 CPU-h for 56,000 fits; not started.
+- 2026-11-29: design review static-2 (1 blocker, 3 should-fix, 4 nits) remediated in 6dd2ec9, from the worktree /home/user/x5wt (branch x5-design2, fast-forwarded onto claude/project-thread-6opwy9); the engine pilot's tree at eab8eed was untouched. The remediation table is in `design-review-static-2.md`.
+  - **Next steps after the engine pilot.** Run `summarize`, then `classify`. Next run the extended truth-cell pilot, which will almost surely be owed:
+    `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -m tests.studies.mediation_static_pilot calibration --raw <cal dir> --jobs <cores> [--shard i --shards k]`
+    Then `python -m tests.studies.mediation_static_pilot summarize-calibration --raw <cal dir>`, and `classify` again.
+  - **Cost of the extended truth-cell pilot.** 16,000 fits, about 7,700 CPU-s.
+  - **Set at the declaration commit.** CONSISTENT_REPLICATES, PILOT_READINGS, PILOT_DEMOTED, DIAGNOSED (one sentence per flagged consistent row) and CALIBRATION_REPORTED (each row still below 0.90 → its red probability).
+  - **Plan text for the coordinator to fold in (N3).**
+    - **5.1, the S2 screen.**
+      - Calibration R is the smallest multiple of 400 with ∏ᵢ row pass at ratio 1, at max(0.572, ĉᵢ), of at least 0.95.
+      - The guide's family-wise predictive pass cannot size the family at R_p = 1,000, because per-row SD 0.024 caps it at about 0.91. So the guide's fallback applies: each row is sized at target (4,000).
+      - A row with plug-in pass below 0.90 owes the extended truth-cell pilot: 4 laws × 4,000 on `x5s-calpilot`, about 2 CPU-h.
+      - On that pilot, a row with |ρ̂ − 1| > 3.56 SD (about 0.043), or with coverage off beyond its Bonferroni band, is diagnosed before declaration. A row still below 0.90 is declared with its red probability.
+      - Rows are never pooled.
+      - `ready()` refuses on a row to diagnose, an owed extension, any cell (truth cells included) refusing above 0.005, an owed robustness extension, or a flagged consistent row without a diagnosis.
+    - **5.1, the designed red probability of calibration.**
+      - Per row at R = 4,000: 0.999, 0.993, 0.946, 0.882, 0.779, 0.473, 0.183 and 0.041 at ρ = 1, 0.99, 0.98, 0.975, 0.97, 0.96, 0.95 and 0.94.
+      - Family: 0.972, 0.723, 0.323, 0.073 and 0.001 at τ = 0, 0.01, 0.015, 0.02 and 0.03.
+    - **5.3, the learner.** Add the h/r learner rule (`SPLINE_C = 1`, ridge on the summed log-loss). Its limit is the additive-class projection, and the declared limits shift by at most 0.025 efficient SD.
+    - **5.6, the red-cell readings.** Add the S5 readings from design review static-1. Add that `root_n_and_efficiency` claims root-n behaviour and SE calibration, not the bound. S iie reads SE/eff about 0.92 to 0.94 by the learner class (correct parametric g, q and b; inconsistent additive h and r).
+- 2026-11-29: design review static-3 (2 blockers, 1 should-fix, 6 nits) remediated in 9058ca0 (x5wt worktree, fast-forwarded). The table is in `design-review-static-3.md`.
+  - **Calibration rule, declared before any pilot reading.**
+    - The extended truth-cell pilot always runs: 4 × 4,000 draws, about 10,600 CPU-s.
+    - A row beyond 3.56 SD is confirmed. A row between 2.576 and 3.56 SD sends its law to a 12,000-draw follow-up, where all the law's rows are re-read at 16,000 and either confirmed or cleared.
+    - A confirmed row needs a DIAGNOSED note. Its exit is a code fix or a learner change under a fresh pilot, never an owner row.
+    - A cleared row below the plug-in bar has no gate and is read at the run by "Red cells".
+  - **Removed.** CALIBRATION_REPORTED is dropped.
+  - **ready() also refuses** when there is no calibration R, and on empty or stale DIAGNOSED entries. A stage clears only at full counts.
+  - **Simulated ready() pass** with the real layout and correlation 0.5: 0.989 clean, and 0.506 / 0.200 / 0.044 with one row at 0.97 / 0.96 / 0.95.
+  - **Commands, after the engine pilot.**
+    - `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 python -m tests.studies.mediation_static_pilot calibration --raw <cal dir> --jobs <cores> [--shard i --shards k]`
+    - `python -m tests.studies.mediation_static_pilot summarize-calibration --raw <cal dir>`
+    - `python -m tests.studies.mediation_static_pilot classify`; its `calibration_followup` names the laws for the next command.
+    - If any law is named, run the same thread variables with `python -m tests.studies.mediation_static_pilot calibration-followup --raw <cal dir> --jobs <cores> --laws S[,Sv,S0,S_cont] [--shard i --shards k]`, then `summarize-calibration` and `classify` again.
+  - **Plan 5.1 text for the coordinator.** Replace the static-2 screen text with the two-stage rule above, including its cost and the pass table. Drop "reported with red probability".
+- 2026-11-29: design review static-4 (0 blockers, 2 should-fix, 3 nits) remediated in 11e45e9. Confirmed calibration departures now refuse outright, with the diagnosis going in the declaration commit message. DIAGNOSED covers consistent rows only. The full Red-cells condition is declared, coverage has a follow-up zone, and uncalled follow-ups warn.
+- 2026-11-29: design review static-5 (1 should-fix, 3 nits) remediated in 875a173. The pass simulation now models coverage; declared ready() pass at rho 0.5 is 0.978 / 0.388 / 0.120 / 0.018 (clean / iie 0.97 / 0.96 / 0.95), with the bracket over rho 0 to 0.7 in the docstring. A clean family owes a follow-up about 0.33 of the time (budget: about 0.33 × up to 2-3 CPU-h a law). Plan 5.1 should carry these rates.
