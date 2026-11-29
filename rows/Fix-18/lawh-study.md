@@ -291,3 +291,54 @@ replicates 0 to 49 at each size.
 - Per the rule ("if 1,600 is not enough, the pilot result goes to Eric"), the full run waits for
   Eric. The rule takes H1's noise as the remedy's. On this law that stand-in is H1's own
   first-order remainder, which a working remedy would not have.
+
+## Remedy pilot (rev 7, declared before any of its draws; Eric, 2026-11-29 02:30Z)
+
+Eric chose "Size from an H2/H4 pilot". The full run is sized on the remedy's own noise, not on
+H1's.
+
+- **Draws.** 50 each of H2, H4 and H5 at n = 2,000 and 8,000, phase `pilot`, replicates 0 to 49.
+  These are the frames of the H1 and H3 pilot (seeds are shared across arms). They are disjoint
+  from the full run's frames, and no full-run reading reads them. Code: cleverly-tmle
+  `claude/fix18-lawh` at `6b99917`. Its fits are those of `b87dbcd`; only the resume and the
+  reader changed. The law is frozen.
+- **Rule** (reader at `161647e`: `python -m tests.studies.mtp_ratio_second_order_read remedy
+  rows/Fix-18/lawh/pilot rows/Fix-18/lawh/remedy-pilot b87dbcd 6b99917`). For each pair (H2
+  against H3, H4 against H5), statistic (net, curve, efficiency) and size, X's noise at R is the
+  larger over `up` and `scale` of the 50-draw bootstrap SD of X minus O, times an empirical
+  inflation, times sqrt(50 / R), floored at the matched law's noise. The inflation
+  (`REMEDY_INFLATION`, from `lawh/matched_constants.py`) is the larger of 1 over the 20th
+  percentile of the matched law's 48 block ratios (each 50-draw block's SD, rescaled to 400, over
+  the 400-draw SD; 1.147) and 1 over that of the cell's 8. That gives net 1.174 / 1.147, curve
+  1.147 / 1.319 (the median-based curve reads low at 8,000) and efficiency 1.147 / 1.147, at
+  2,000 / 8,000. H4-H5 takes its own analogue's (4c against 1b at 2,000) net 1.410 and
+  efficiency 1.275 at both sizes (round 6 verification V1). The gaps stay the matched law's: a 50-draw net gap has an SD near 0.07, so
+  reading them would add a fork. Reading 5's v and D stay H1's, from the H1 and H3 pilot. The
+  target (0.95 per gated margin reading), the ladder (400 to 1,600) and the sized readings are
+  unchanged.
+- **Ladder exhausted (round 6 S3).** A pair and size that 1,600 does not meet runs at 1,600. Its
+  readings and decision are unchanged, and its predicted pass probabilities are reported with
+  the result.
+- **Stop (round 6 S2).** This is the one use of H2's and H4's pilot values. If a gated margin
+  reading (1, 3's curve, 4, 5's net, at the sizes where it gates) has a pilot value past its
+  margin by more than 2 pilot bootstrap SDs on both contrasts, the study stops. A stop is a
+  recorded result: the remedy does not pass law H. The law and the readings stay frozen, so a stop
+  never leads to a redesign. A pilot that looks good never shortens the run. The X-minus-O gaps
+  are otherwise reported, and no R and no reading is chosen from them.
+- **Cost.** About 11 CPU-h (H2 and H4 at about 85 s and 300 s a fit; H5 seconds), about 3 hours
+  on 4 cores.
+
+## Round 6 answers (rev 7, before any remedy-pilot line is read)
+
+| finding | answer |
+| --- | --- |
+| S1 the x1.0995 inflation is too small | empirical per-cell inflation from the matched law's blocks, as above; a test that the declared factors raise R where none would not |
+| S2 the stop has no threshold | 2 pilot SDs past the margin on both contrasts; a stop is a recorded fail; test |
+| S3 nothing declared past 1,600 | runs at 1,600 with predicted power reported |
+| S4 one directory | the reader takes the pilot and remedy directories separately |
+| N1 prediction mislabelled | reported per pair for its sized readings at its chosen R |
+| N2 reading 5's v | kept H1's (small effect, round 6 probe: 0.940 against 0.929 at 2,000); stated |
+| N3 tests | the inflation witness, H4-only noise moves only H4-H5, H1's noise stays out of readings 1, 3 and 4, refusals of another commit and frame, the stop |
+| N4 brief | lanes run detached from `run.sh`; `check.log` counts only lines starting with `{` |
+| verification V1 H4-H5 inflation | its own analogue's factors, as above; test |
+| verification V2 brief | `run.sh` starts only if `check` succeeds; a restart first checks no lane is alive |
