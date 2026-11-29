@@ -5,6 +5,7 @@ Nuisances are arrays: G[w] = P(A=1|w); Q[w,a] = P(Z=1|a,w); B[i,a,z] = b(a,z,M_i
 H[i,a] = h(a|M_i,W_i); R[i,a,z] = r(z|a,M_i,W_i).  Conditional expectations are p-weighted
 group means over cells, so a 'correct' pseudo-regression is the exact conditional mean.
 """
+import os
 import numpy as np
 from numpy.polynomial.hermite_e import hermegauss
 from numpy.polynomial.legendre import leggauss
@@ -58,13 +59,20 @@ def tilt(off, C, y, w, iters=200, tol=1e-14):
     """Solve sum w C_k (y - expit(off + C beta)) = 0: Newton in a rank-revealed (lstsq) basis,
     with backtracking on the quasi-binomial log-likelihood, as the shipped _newton_logistic
     (fluctuation/iterative.py:1395) does.  `iters` Newton steps at most."""
+    if TILT_MODE == "engine":
+        beta, ok, det = _newton_logistic(C, y, off, w, max_iter=iters, tol=max(tol, 1e-13))
+        TILT_SCORES.append(float(np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))) if iters > 1 else 0.0)
+        TILT_NEWTON.append(iters if det.failure == "max_iter_reached" else 0)
+        TILT_FAIL.append(det.failure)
+        return beta
     beta = np.zeros(C.shape[1])
 
     def loglik(b):
         eta = off + C @ b
         return np.sum(w * (y * eta - np.logaddexp(0, eta)))
     ll = loglik(beta)
-    for _ in range(iters):
+    used = 0
+    for used in range(1, iters + 1):
         mu = ex(off + C @ beta)
         sc = C.T @ (w * (y - mu))
         if np.max(np.abs(sc)) < tol:
@@ -89,10 +97,21 @@ def tilt(off, C, y, w, iters=200, tol=1e-14):
         if stalled:  # converged to machine precision: no further Newton step changes beta
             break
     TILT_SCORES.append(float(np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))) if iters > 1 else 0.0)
+    TILT_NEWTON.append(used)  # Newton steps this solve took (the step that found the score solved counts)
     return beta
 
 
 TILT_SCORES = []
+TILT_NEWTON = []
+# POP_TILT=engine: every tilt is the engine's own _newton_logistic (fluctuation/iterative.py);
+# TILT_NEWTON then records the cap when it was reached and 0 otherwise. The default keeps the
+# script's own solver with its score-lowering acceptance.
+TILT_MODE = os.environ.get("POP_TILT", "score")
+TILT_FAIL = []
+if TILT_MODE == "engine":
+    import sys as _sys
+    _sys.path.insert(0, "/home/user/cleverly-tmle/src")
+    from cleverly.fluctuation.iterative import _newton_logistic
 
 
 BOUND = None  # lower bound on the denominators g, h, r (static) and h, r (IPSI); None = off
