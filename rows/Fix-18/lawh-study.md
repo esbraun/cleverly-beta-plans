@@ -1,14 +1,15 @@
 # Fix-18 law H: the `mtp-ratio-second-order` study declaration
 
-Rev 6, 2026-11-29: the decision is re-scoped to the plan's rev 3 (Eric, 02:01Z; below,
-**Decision (rev 6)**). Rev 5 answered `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
-4 should-fix, 2 nits, 1 decision finding), `lawh-design-review-r2.md` (round 2: 1 blocker,
-6 should-fix, 6 nits), `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits) and
-`lawh-design-review-r4.md` (round 4: queue as is; 1 should-fix, 5 nits) and
-`lawh-design-review-r5.md` (round 5, on rev 6: queue after fixes; 5 should-fix, 5 nits). The pilot runs at
-`b87dbcd`; the reader and the sizing rule below are at `a290d47`, which changes nothing the
-pilot's fits compute. Implements `default-change-plan.md` (rev 3), "Law H". Code:
-cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `a290d47` (pilot fits at `b87dbcd`):
+Rev 6, 2026-11-29: the decision is re-scoped to the plan's rev 3 (Eric, 02:01Z; below, **Decision
+(rev 6)**). Rev 5 answered `lawh-design-review.md` (round 1: queue after fixes; 2 blockers, 4
+should-fix, 2 nits, 1 decision finding), `lawh-design-review-r2.md` (round 2: 1 blocker, 6
+should-fix, 6 nits), `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits) and
+`lawh-design-review-r4.md` (round 4: queue as is; 1 should-fix, 5 nits). Rev 6 answers
+`lawh-design-review-r5.md` (round 5, on rev 6: queue after fixes; 5 should-fix, 5 nits). The pilot
+runs at `b87dbcd`; the reader and the sizing rule below are at `572bb65`, which changes nothing the
+pilot's fits compute. Implements `default-change-plan.md` (rev 3), "Law H". Code: cleverly-tmle
+branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `572bb65` (pilot fits at
+`b87dbcd`):
 
 | file | what |
 | --- | --- |
@@ -137,16 +138,16 @@ with these changes:
 All gated readings pass: the default change goes ahead. A failure is written up and returned to
 Eric, not rerun.
 
-**Disclosure.** This scope was set after H2 draws were seen. At 2,000 the round-1 review's
-probes found that the new default's node-2 ensemble mostly picks the grouped lasso (weight 1.0 in
-7 of 10 fits), so H2 sits within 0.01 of H1's curve; under rev 5, reading 3 at 2,000 was expected
-to fail (an inference from about five draws). At 8,000 the one H2 probe showed the dose candidates
-taking 0.34 to 0.77 of the weight: the gate is kept where the remedy was seen to switch on. The
-timing check's H2 fit at 8,000 was read for its time only; whatever else the probe printed at
-8,000 is in the round-1 review, and no H2 reading at 8,000 has been computed. No draw
-of the full run exists. Of the pilot, only replicate 0 at 2,000 has been seen (the timing check's
-curves above); the pilot as a whole has not been read. The plan's rev 3 gives the reason: the default change claims help at large n and no harm at
-small n, and reading 5 tests the second at 2,000.
+**Disclosure.** This scope was set after H2 draws were seen. At 2,000 the round-1 review's probes
+found that the new default's node-2 ensemble mostly picks the grouped lasso (weight 1.0 in 7 of 10
+fits), so H2 sits within 0.01 of H1's curve; under rev 5, reading 3 at 2,000 was expected to fail
+(an inference from about five draws). At 8,000 the one H2 probe showed the dose candidates taking
+0.34 to 0.77 of the weight: the gate is kept where the remedy was seen to switch on. The timing
+check's H2 fit at 8,000 was read for its time only. No H2 curve or SE at 8,000 was printed or read,
+and no H2 reading at 8,000 has been computed. No draw of the full run exists. Of the pilot, only
+replicate 0 at 2,000 has been seen (the timing check's curves above); the pilot as a whole has not
+been read. The plan's rev 3 gives the reason: the default change claims help at large n and no harm
+at small n, and reading 5 tests the second at 2,000.
 
 ## Records and refusals (round 2 S4 to S6)
 
@@ -180,13 +181,14 @@ Rev 5's family product could never reach 0.90: its eight SE-ratio intervals alon
    bootstrap SD, at least 0, the smaller of the two contrasts' (round 3 S1). The pass
    probability rises with D, so D = 0 sizes as if the old default sat at the oracle's net
    (1,600 at 2,000 at the matched noise).
-3. **Target.** Every margin reading of an arm pair (H1-H3, H4-H5) and size passes with
-   probability at least 0.95. Sized readings (rev 6): H1-H3 at 2,000, reading 1's net and
-   reading 5's net; at 8,000, readings 1, 3's curve, 4 and 5's net; H4-H5 at 8,000, readings 1, 3's
-   curve and 4. H4-H5 at 2,000 has no gated reading and runs at 400. The fixed-level parts are not sized, since their false-fail
-   rate does not move with R: the four gated SE-ratio intervals (H2 and H4 at 8,000, two
-   contrasts each; together at most about 4%), and reading 5's SE-distance bound and coverage
-   part (both sizes; at a working remedy both sit near the margin's far side). Reading 2 is not sized (matched-law ratio 3.8 against a floor of 2).
+3. **Target.** Every margin reading of an arm pair (H1-H3, H4-H5) and size passes with probability
+   at least 0.95. Sized readings (rev 6): H1-H3 at 2,000, reading 1's net and reading 5's net; at
+   8,000, readings 1, 3's curve, 4 and 5's net; H4-H5 at 8,000, readings 1, 3's curve and 4. H4-H5
+   at 2,000 has no gated reading and runs at 400. The fixed-level parts are not sized, since their
+   false-fail rate does not move with R: the four gated SE-ratio intervals (H2 and H4 at 8,000, two
+   contrasts each; together at most about 4%), and reading 5's SE-distance bound and coverage part
+   (both sizes). Reading 2 is not sized
+   (matched-law ratio 3.8 against a floor of 2).
 4. **R** per arm pair and size is the smallest of 400, 800, 1,200 and 1,600 that meets the
    target. At the matched law's own noise, with D = 0.08 at 2,000 and 0.02 at 8,000 (below the
    matched law's own distances, 0.10 and 0.03), it gives H1-H3 400 at both sizes, and
@@ -258,6 +260,7 @@ Cost: about 5.4 CPU-h (H1 50 x 85 s and 50 x 297 s; H3 seconds), about 1.5 hours
 | S4 one pilot draw was seen | stated |
 | N1 tests | added: an H2 equal to a defective H1 fails through gated 8,000 readings only and passes when the defect is at 2,000 only (SE and curve); H4's net reported at 2,000 and failing at 8,000; the detector's false branch |
 | N2 (here), N3, N5 | stale rev 5 text fixed; reading 5's unsized parts listed; docstring rewrapped |
+| verification: S (plan), V-N1 to V-N3 | the plan's redesign trigger is the 8,000 detector (plans #951); a test with noisy curves whose point gaps pass 0.05 but whose noise allowance does not; the 8,000 disclosure made exact; long lines rewrapped |
 
 ## Round 4 answers
 

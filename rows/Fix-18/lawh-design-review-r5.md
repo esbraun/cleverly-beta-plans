@@ -83,3 +83,37 @@ N4. "Under the declared readings, reading 3 at 2,000 would have failed" (`defaul
 fail".
 
 N5. `read.py:64` is 140 characters, over the 100-character line length. Rewrap the docstring paragraph.
+
+## Verification (code a290d47, declaration 7e864724, plan 208b47d1)
+
+**Final verdict: queue after fixes.** One should-fix remains, a single sentence in the plan. The rest are
+nits that can be fixed in passing.
+
+- **S1, verified.** The detector in `pilot()` (`read.py:565-604`) matches the declaration (`lawh-study.md:202-212`).
+  - Each contrast at 8,000 gets its own seeded bootstrap of curve(H1) - curve(H3).
+  - Each contrast's margin is |gap| - SD - 0.05 - 1.28 * SD * sqrt(50 / R). R is `size()`'s H123 8,000 pick, or 1,600 when that pick is None.
+  - "Sees the defect" is true when the larger margin is above 0.
+  - The 2,000 rev 5 check, H1's SE interval and H1's rate ratio are reported only. A failed detector means a redesign, which Eric can override.
+  - The SD is the raw pilot SD, not floored. That is right for a power estimate.
+  - Taking 1,600 when no R suffices is optimistic, but in that case the pilot goes to Eric anyway.
+- **S2, partly fixed.** Reading 1's scope (plan:168) and the pilot's sizes are fixed. Still open: plan:125-126
+  says "the law can see the defect if H1's median curve / var(D0) is at least 0.08 below H3's". That is the
+  2,000 rule, which is now only reported, and it contradicts the declaration's redesign trigger.
+  **Fix:** "...if the old default would fail reading 3's curve at 8,000 with power at least 0.90
+  (`lawh-study.md`, Pilot)".
+- **S3, S4, S5, N2 to N5: verified.** The disclosure (`lawh-study.md:140-149`) now covers 8,000 and replicate 0.
+  The plan has "What users are told" and lists it under Docs. The stale text is gone, reading 5's unsized
+  parts are listed, and the docstring is rewrapped. All lines are 100 characters or fewer.
+- **N1, verified.** Tests added: H2 equal to a defective H1 (passes at 2,000, fails only on `3 H2/H3 ... n=8000`),
+  H4's net at 2,000 and at 8,000, and the detector's False branch. 25 pass. Ruff check and format are clean.
+
+Remaining nits:
+
+- V-N1. The synthetic pilot's curves are constant, so the bootstrap SD is 0 and the power allowance is never
+  exercised. The False branch is a gap of 0.033 against 0.05.
+  **Fix:** add per-draw noise to `curve_var`, and a case with a gap of about 0.06 and an SD of 0.014. It
+  must fail, though the old point rule (gap above 0.05) would have passed it.
+- V-N2. `lawh-study.md:145-146`: "whatever else the probe printed at 8,000 is in the round-1 review" is vague.
+  The round-1 review (`lawh-design-review.md:199-205`) reports curves at 2,000 only.
+  **Fix:** "no H2 curve or SE at 8,000 was printed or read".
+- V-N3. plan:168 and `lawh-study.md:148` are over 100 characters (Markdown, cosmetic). Rewrap them.
