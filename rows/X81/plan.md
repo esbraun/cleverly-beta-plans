@@ -27,8 +27,7 @@ is bit-identical to a direct fit of a configuration that a registered study alre
 truncation curve is descriptive, as the longitudinal truncation replay is: each point is
 bit-identical to the fit at that bound, and the only intervals it shows are those of
 known-mechanism fits at bounds that leave the declared mechanism unclipped. Unit tests prove
-both identities. Section 5.3 argues this reading of the row's acceptance clause, and Q1 puts it to
-Eric as a decision.
+both identities. Section 5.3 gives this reading of the row's acceptance clause, which Eric accepted (Q1).
 
 ## 0. Sources read
 
@@ -951,7 +950,7 @@ otherwise cloud. The setup cost dominates, so local is the planning default when
 The roadmap's acceptance line reads "a registered study for each request that ships"
 (`roadmap.md:1547-1548`). Parts (c) and (d) add no parameter, no influence curve and no
 repeated-sampling claim, and the plan reads the line accordingly. PR 4 and PR 5 do not edit the
-line; Q1 puts the reading to Eric.
+line; Eric accepted this reading (Q1).
 
 - **(c) is descriptive.** Each truncation point is the fit at that bound, bit for bit (4.4 item 1).
   At a bound that leaves $g_0$ unclipped, WP302 Lemma 2 covers the point under the fit's own
@@ -1079,41 +1078,11 @@ X82 part I is the arm-axis precedent for (d). If X106 (scaling) edits `_nuisance
 
 ## 9. Open questions
 
-- **Q1 (decision for Eric). Does X81's acceptance line, "a registered study for each request that
-  ships" (`roadmap.md:1547-1548`), let (c) and (d) ship with unit tests only, read as "a registered
-  study for each request that ships a new repeated-sampling claim"?** (i) Yes: (c) ships as a
-  descriptive curve and (d) as direct fits of registered configurations, with the line left as it
-  is. (ii) No: each of (c) and (d) gets a registered study before it ships. Each would need:
-  - *(c), a truncation study, blocking PR 4.* Calibration rows `{ey0, ey1, ate, rr, or}` of the
-    known-arms targeted curve point at a pair that touches the declared mechanism, the only
-    interval no cell has measured (5.3). The law is PD-like, n = 2,000, with its smallest
-    declared design probability set to a grid lower bound (for example 0.05) and a tilt that
-    crosses it in most draws, so that the bounded branch runs; the design test asserts that
-    fraction. R comes from the 5.1 rule on the study's own 2,000-draw pilot: 11,200 if the pilot
-    agrees at 1 (`smallest_replicates(1.0, 2000, 5)`). If the pilot spreads as the gate's
-    readings do, the rule finds no R for five rows (`replicates_from_pilot` on the gate's five
-    targeted arm readings returns none), and the study takes the diagnosis of 5.1 step 3. Cost
-    at 0.28 s per one-draw known-arms fit (one thread): (2,000 + 11,200) × 0.28 s, about 1.0
-    CPU-h, budget 1.6 CPU-h, plus the new law and its design test.
-  - *(d), a regime-confounding study, blocking PR 5.* One nonzero confounding cell per regime
-    key (`ey_regime[d]` for S9, `ey_regime[s]` for S11, and `ate_regime[d vs never]`) on PD at
-    n = 2,000, with each cell's truth computed exactly from the perturbed law. Bias rows from
-    estimated-mechanism fits at R = 800 (pass probability 1.000 at b = 0, as in 5.2), and
-    calibration rows `{ey_never, ey_d, ey_s, ate_d, ate_s}` from the known-mechanism cell with
-    the flipped mechanism, R from the 5.1 rule on a 2,000-draw pilot (11,200 if it agrees at 1,
-    with the same no-R case). Cost at 0.37 s per one-draw known regime fit and about 0.7 s per
-    estimated one (the P arms fit per draw at the one-thread factor; to be smoked):
-    (2,000 + 11,200) × 0.37 s + 800 × 0.7 s, about 1.5 CPU-h, budget 2.3 CPU-h, plus the
-    perturbed-law truth.
-  *Recommendation:* (i). Neither part adds a parameter, an influence curve or an interval claim
-  (5.3): a (d) cell is a direct fit of a covered configuration on the cell's law, with the exact
-  flipped mechanism when the source is known, and (c) states no limit at a binding bound and no
-  joint claim, with intervals only where the declared mechanism is unclipped. At a touching pair
-  that interval rests on the 2.4 derivation, as a direct fit at that bound already does. The
-  reason for (i) is not cost: (ii) costs under 4 CPU-h for both. The package already
-  ships the descriptive longitudinal replay and X82 part I on this reading. A study of (c) at a
-  binding bound would measure a functional the package does not claim. The row's own PRs do not
-  reword the acceptance line.
+- **Q1 (decided by Eric, 2026-11-29, decision card in this row's thread).** Parts (c) and (d)
+  ship with unit tests only: (c) as a descriptive curve and (d) as direct fits of registered
+  configurations. The acceptance line "a registered study for each request that ships"
+  (`roadmap.md:1547-1548`) stays as written and is read as covering requests that add a
+  repeated-sampling claim. Neither part gets a study.
 - **Q3. The draw count in the study.** `repeats=5` matches TMLE's measured `repeats=5`
   (`_support_rows.py:776`), and an odd count makes the curve one draw's. *Recommendation:* 5. The
   support rows state "measured at R = 5", and other R values match the same row: the argument of 2.3
