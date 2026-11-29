@@ -1,0 +1,4 @@
+S static r1+b1      R=400 | ide: mean/ownSD -0.006 ownSD/effSD 1.551 | iie: mean/ownSD -0.305 ownSD/effSD 1.567 | ite: mean/ownSD -0.276 ownSD/effSD 1.431 | max Newton steps per tilt 5 | failed fits 0
+S static q3+L1u     R=400 | ide: mean/ownSD -0.025 ownSD/effSD 1.041 | iie: mean/ownSD +0.005 ownSD/effSD 0.993 | ite: mean/ownSD -0.028 ownSD/effSD 1.099 | max Newton steps per tilt 6 | failed fits 0
+S static g1+b1      R=400 | ide: mean/ownSD -0.064 ownSD/effSD 1.222 | iie: mean/ownSD -0.026 ownSD/effSD 1.276 | ite: mean/ownSD -0.107 ownSD/effSD 1.201 | max Newton steps per tilt 5 | failed fits 0
+S static q3+p1      R=400 | ide: mean/ownSD +0.137 ownSD/effSD 1.246 | iie: mean/ownSD +0.000 ownSD/effSD 1.190 | ite: mean/ownSD +0.189 ownSD/effSD 1.176 | max Newton steps per tilt 5 | failed fits 0

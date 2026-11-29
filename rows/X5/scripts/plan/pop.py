@@ -173,6 +173,8 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
                 u.append(cm(L, B[:, ap, z] * c1, "waz")[:, ap, z])
             du.append(u[1] - u[0])
     K = len(blocks)
+    if STATIC_TILT == "weighted":
+        return _static_weighted(L, nu, blocks, du, pwrong, target, return_parts)
     Qt = Q.copy()
     if L.hasZ and target:
         HZ = np.zeros((K, L.nw, 2))
@@ -220,6 +222,52 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
         parts.append((Yt, V))
     if return_parts:
         return np.array(th), du, parts, Qt, Bt
+    return np.array(th)
+
+
+# POP_STATIC_TILT=weighted (plan rev 8, 2.3 steps 3, 4 and 7): per-block single-column tilts with
+# the clever covariate's magnitude moved into the regression weight.  q: column 1{A=a'} sign(du),
+# weight |H_Z|; b: column 1{A=a'}, weight H_Y read at that block's q~; v: column 1{A=a*}, weight
+# 1/g(a*|W).  Each block has its own q~_k and b~_k.  The solved scores equal the pooled ones.
+STATIC_TILT = os.environ.get("POP_STATIC_TILT", "pooled")
+
+
+def _static_weighted(L, nu, blocks, du, pwrong, target, return_parts):
+    G, Q, B, H, R = (nu[k] for k in "GQBHR")
+    w, A, Z, p = L.widx, L.A, L.Z, L.p
+    th, parts, Qts, Bts = [], [], [], []
+    for k, (ap, as_) in enumerate(blocks):
+        Qt = Q.copy()
+        if L.hasZ and target:
+            sg = np.sign(du[k])
+            col = ((A == ap) * sg[w]).astype(float)
+            wt = p * (A == ap) * np.abs(du[k][w]) / fl(gA(G, ap))[w]
+            if np.any(wt * col != 0):
+                e = tilt(lg(Q[w, A]), col[:, None], Z.astype(float), wt)[0]
+                Qt[:, ap] = ex(lg(Q[:, ap]) + e * sg)
+        Bt = B.copy()
+        if target:
+            ratio = (np.where(Z == 1, Qt[w, ap], 1 - Qt[w, ap]) / fl(R[np.arange(len(p)), ap, Z])) if L.hasZ else 1.0
+            hy = (A == ap) * ratio * H[:, as_] / fl(H[:, ap]) / fl(gA(G, as_))[w]
+            col = (A == ap).astype(float)
+            e = tilt(lg(Bobs(L, B)), col[:, None], L.by, p * hy)[0]
+            for z in (0, 1):
+                Bt[:, ap, z] = ex(lg(B[:, ap, z]) + e)
+        Yt = sum(Bt[:, ap, z] * qz(Qt, z, ap)[w] for z in (0, 1))
+        if pwrong:
+            bt = wlogit(L.Xwa(A), Yt, p)
+            V = np.stack([ex(L.Xw_a(a) @ bt) for a in (0, 1)], 1)
+        else:
+            V = cm(L, Yt, "wa")
+        Vs = V[:, as_]
+        if target:
+            col = (A == as_).astype(float)
+            e = tilt(lg(V[w, A]), col[:, None], Yt, p * col / fl(gA(G, as_))[w])[0]
+            Vs = ex(lg(V[:, as_]) + e)
+        th.append(np.sum(L.pw * Vs))
+        parts.append((Yt, V)); Qts.append(Qt); Bts.append(Bt)
+    if return_parts:
+        return np.array(th), du, parts, Qts, Bts
     return np.array(th)
 
 

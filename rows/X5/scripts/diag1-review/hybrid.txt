@@ -1,0 +1,17 @@
+S n=2000 draws=2000: TMLE estimate with the one-step IC's SE
+  study  theta10  ratio 1.042 cov 0.958   (TMLE SE: ratio 1.025 cov 0.953)
+  study  ide      ratio 1.028 cov 0.954   (TMLE SE: ratio 1.017 cov 0.952)
+  study  iie      ratio 1.032 cov 0.953   (TMLE SE: ratio 1.011 cov 0.950)
+  orhr   theta10  ratio 1.010 cov 0.935   (TMLE SE: ratio 0.972 cov 0.927)
+  orhr   ide      ratio 0.999 cov 0.940   (TMLE SE: ratio 0.972 cov 0.931)
+  orhr   iie      ratio 0.992 cov 0.926   (TMLE SE: ratio 0.945 cov 0.910)
+  orall  theta10  ratio 0.985 cov 0.935   (TMLE SE: ratio 0.955 cov 0.917)
+  orall  ide      ratio 0.983 cov 0.941   (TMLE SE: ratio 0.962 cov 0.925)
+  orall  iie      ratio 0.957 cov 0.915   (TMLE SE: ratio 0.921 cov 0.896)
+S n=8000 draws=400: TMLE estimate with the one-step IC's SE
+  study  theta10  ratio 1.007 cov 0.935   (TMLE SE: ratio 1.003 cov 0.932)
+  study  ide      ratio 1.006 cov 0.948   (TMLE SE: ratio 1.003 cov 0.945)
+  study  iie      ratio 0.980 cov 0.932   (TMLE SE: ratio 0.974 cov 0.932)
+  orhr   theta10  ratio 1.001 cov 0.932   (TMLE SE: ratio 0.986 cov 0.930)
+  orhr   ide      ratio 1.001 cov 0.932   (TMLE SE: ratio 0.991 cov 0.932)
+  orhr   iie      ratio 0.972 cov 0.938   (TMLE SE: ratio 0.953 cov 0.922)
