@@ -1,0 +1,17 @@
+param: 27 rows, mean SE ratio 0.9953, rms |r - 1| 0.0168, mean sd 0.0115, c range 0.57-0.61; tau_hat 0.0122; rule R 7200
+   S       9 rows: SE ratios [1.001, 0.991, 0.998, 0.995, 0.974, 0.994, 0.995, 0.975, 0.993] tau_hat 0.0057, rule R over these rows 4000
+   Sv      6 rows: SE ratios [0.983, 0.998, 1.024, 1.023, 0.995, 1.022] tau_hat 0.0135, rule R over these rows 6000
+   S0      6 rows: SE ratios [1.015, 0.999, 0.996, 1.014, 1.001, 1.018] tau_hat 0.0018, rule R over these rows 4000
+   S_cont  6 rows: SE ratios [0.969, 0.986, 0.985, 0.965, 0.99, 0.974] tau_hat 0.0207, rule R over these rows 20800
+study: 27 rows, mean SE ratio 1.0043, rms |r - 1| 0.0151, mean sd 0.0115, c range 0.57-0.61; tau_hat 0.0097; rule R 5600
+   S       9 rows: SE ratios [1.009, 1.013, 1.006, 1.007, 0.99, 0.998, 1.006, 0.995, 0.998] tau_hat 0.0000, rule R over these rows 4000
+   Sv      6 rows: SE ratios [0.994, 1.007, 1.034, 1.029, 0.995, 1.034] tau_hat 0.0205, rule R over these rows 19200
+   S0      6 rows: SE ratios [1.015, 1.008, 0.996, 1.019, 0.993, 1.018] tau_hat 0.0062, rule R over these rows 4000
+   S_cont  6 rows: SE ratios [0.976, 1.007, 0.991, 0.986, 1.007, 0.982] tau_hat 0.0092, rule R over these rows 4400
+two-law 22-row families from the gated (param) readings (as truth, and halfway to 1), stage 1 at 4,000 a law:
+  S      + Sv    : readings as truth: P(rule refuses) 0.381, median R when not 8400; halfway to 1: 0.002, 4800
+  S      + S0    : readings as truth: P(rule refuses) 0.058, median R when not 6000; halfway to 1: 0.000, 4400
+  S      + S_cont: readings as truth: P(rule refuses) 0.850, median R when not 10000; halfway to 1: 0.014, 5200
+  Sv     + S0    : readings as truth: P(rule refuses) 0.311, median R when not 8000; halfway to 1: 0.002, 4800
+  Sv     + S_cont: readings as truth: P(rule refuses) 0.962, median R when not 10400; halfway to 1: 0.030, 5600
+  S0     + S_cont: readings as truth: P(rule refuses) 0.813, median R when not 9600; halfway to 1: 0.010, 5200

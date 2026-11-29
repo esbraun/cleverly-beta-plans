@@ -1,0 +1,8 @@
+R =  4,000: first k/R with CP lower >= 0.92: 0.9310; p with P(suspect) = 0.5: 0.9308; interval just below the floor: [0.9198, 0.9407], width 0.0209; upper SE bound 1.07 + z sqrt(0.572/R) = 1.1008; lower 0.93 + ... = 0.9608
+R =  8,000: first k/R with CP lower >= 0.92: 0.9279; p with P(suspect) = 0.5: 0.9278; interval just below the floor: [0.9200, 0.9350], width 0.0150; upper SE bound 1.07 + z sqrt(0.572/R) = 1.0918; lower 0.93 + ... = 0.9518
+R = 12,000: first k/R with CP lower >= 0.92: 0.9264; p with P(suspect) = 0.5: 0.9264; interval just below the floor: [0.9200, 0.9323], width 0.0124; upper SE bound 1.07 + z sqrt(0.572/R) = 1.0878; lower 0.93 + ... = 0.9478
+conservative reading, one row at c = 0.572 (calibrated / conservative / suspect):
+  R =  4,000: t 1.03: 0.779/0.221/0.000; t 1.05: 0.183/0.817/0.000; t 1.07: 0.005/0.990/0.005; t 1.10: 0.000/0.527/0.473
+  R =  5,600: t 1.03: 0.917/0.083/0.000; t 1.05: 0.275/0.725/0.000; t 1.07: 0.005/0.990/0.005; t 1.10: 0.000/0.347/0.653
+  R =  8,000: t 1.03: 0.984/0.016/0.000; t 1.05: 0.417/0.583/0.000; t 1.07: 0.005/0.990/0.005; t 1.10: 0.000/0.166/0.834
+  R = 12,000: t 1.03: 0.999/0.001/0.000; t 1.05: 0.626/0.374/0.000; t 1.07: 0.005/0.990/0.005; t 1.10: 0.000/0.038/0.962
