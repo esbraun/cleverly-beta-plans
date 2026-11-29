@@ -1,4 +1,4 @@
-"""X81 plan rev 4, section 5.1: the sizing procedure of `adaptive-iptw-repeats` and its operating
+"""X81 plan rev 5, section 5.1: the sizing procedure of `adaptive-iptw-repeats` and its operating
 characteristics, by frame count F of the extended sizing input.
 
 Run from the cleverly-tmle checkout:  .venv/bin/python <this file>
@@ -14,10 +14,13 @@ The procedure (declared in 5.1):
   stages stage 1 adds 4,000 frames. Only if `per_arm_replicates` then finds no R (and nothing
          else stopped), stage 2 adds 8,000 more and the procedure reruns on all of them.
   shift  y_j + d_j where that interval excludes 0, y_j elsewhere.
-  stops  a row whose interval lies wholly outside [-0.01, 0.01] (defect suspect);
+  stops  a row whose interval lies wholly outside [-0.01, 0.01] (defect trigger: the procedure
+         stops at that stage, stage 2 does not run on its account, and no R is declared);
          `per_arm_replicates` over the 7 distinct cells returning no R after the last stage; the
-         duplicate check below 0.95 at the declared R. The arm-pooled screen and OFF_MEAN are
-         recorded, not stops: they test exchangeable arms, which the 7 distinct cells are not.
+         duplicate check below 0.95 at the declared R.
+  diagnosis triggers, not stops (reported beside an R): a row whose 99% interval
+         z_j +/- 2.576 sigma_P excludes 1 (a confirmed departure, diagnosed before the
+         declaration), and the family when |mean z - 1| >= OFF_MEAN. Neither changes R.
   R      the larger of `per_arm_replicates` (7 distinct cells, each represented by its member
          farthest from 1) and `replicates_from_pilot` (20 rows), counting only the R that exist.
 
@@ -57,7 +60,9 @@ rng = np.random.default_rng(20261129)
 
 d = pd.read_parquet("tests/canonical/adaptive_iptw/property-replicates.parquet")
 d = d[d.cell.str.contains("known_arms|known_regimes") & (d.property == "interval_calibration")]
-E = d.pivot(index="replicate", columns="cell", values="estimate").to_numpy()
+E = d.pivot(index="replicate", columns="cell", values="estimate")
+NAMES = [str(c).split("/")[-1].removesuffix("__correctly_specified") for c in E.columns]
+E = E.to_numpy()
 SE = d.pivot(index="replicate", columns="cell", values="std_error").to_numpy()
 assert E.shape == (GATE, 20)
 
@@ -132,9 +137,11 @@ def procedure(y: np.ndarray, d_lo: np.ndarray, d_hi: np.ndarray, d: np.ndarray, 
     R = max(r for r in (per["R"], pooled["R"]) if r is not None)
     if dup_check(z, pilot, R) < 0.95:
         return None, "duplicate check"
-    flags = [] if all(pooled["screened"]) else ["screen"]
-    flags += ["OFF_MEAN"] if abs(float(z.mean()) - 1) >= tools.OFF_MEAN else []
-    return R, "ok" + (" (" + "+".join(flags) + " recorded)" if flags else "")
+    departed = np.abs(z - 1) > tools.Z * tools.pilot_sigma(pilot)
+    named = ", ".join(NAMES[i] for i in np.flatnonzero(departed))
+    flags = ["diagnose " + named] if departed.any() else []
+    flags += ["diagnose family"] if abs(float(z.mean()) - 1) >= tools.OFF_MEAN else []
+    return R, "ok" + (" (" + "; ".join(flags) + ")" if flags else "")
 
 
 def realised(true: np.ndarray, R: int) -> float:
@@ -228,7 +235,10 @@ for key in [k for k in os.environ.get("SCEN", ",".join(SCENARIOS)).split(",") if
             R, why = procedure(y, dd - tools.Z * d_sd, dd + tools.Z * d_sd, dd, pilot)
             if why != "per_arm no R":
                 break
-        reasons[why] = reasons.get(why, 0) + 1
+        key = why if not why.startswith("ok") else "ok" + (
+            " (diagnose cell)" if "diagnose " in why.replace("diagnose family", "") else "") + (
+            " (diagnose family)" if "diagnose family" in why else "")
+        reasons[key] = reasons.get(key, 0) + 1
         frames_used.append(F)
         ok = bool(np.all(np.abs(true + shift - 1) <= 0.05))
         sizeable += ok
