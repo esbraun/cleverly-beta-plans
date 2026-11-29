@@ -114,7 +114,8 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 100 | X81 AdaptiveIPTW follow-ups | claimed 2026-11-29; roadmap X81 (a) to (d) and the fold-mechanism cache. Plan rev 3 `rows/X81/plan.md` (five PRs: cache, (b), (a), (c), (d); studies `adaptive-iptw-repeats` at R = 29,200 by the shared sizing rule (94 CPU-h declared, four cloud runners, after a paired pilot) and `adaptive-iptw-regime-missing-crossfit` (1 CPU-h), cloud); reviews 1 and 2 (`plan-review.md`, `plan-review-2.md`) all adopted; WP302 read first-hand (`sources.md`, plans #934); Eric decided Q1 (2026-11-29): (c) and (d) ship with unit tests, no study | cloud thread "Plan rank 15 rows X81, X80, X75" | plan review (Opus medium) |
 | 101 | X80 Ratio trimming on the hazard path | claimed 2026-11-29; roadmap X80, refusal R-d1. Plan rev 6 `rows/X80/plan.md` (each regimen its own walk under a trim; study R = 1,200) (lmtp per-node trim carried to the hazard clever covariate; study `option-ratio-trim-hazard`); reviews `plan-review.md` (1 blocker, 3 majors), `plan-review-2.md` (2 majors) and `plan-review-3.md` (minors only), resolved; sources `rows/X80/sources.md` (plans #932: no source trims hazard weights) | cloud thread "Plan X80 ratio trimming on hazard path" | design review 4 of `option-ratio-trim-hazard` (declared on cleverly-tmle `claude/project-thread-0era73` @ f657097; design reviews 1 to 3 (`design-review*.md`: 4, 2 and 1 should-fix), fixed; about 2 CPU-h run, 1.9 pilot, cloud); implementation reviews done (`impl-review.md`, `impl-review-2.md`) |
 | 102 | X75 Data-tuned policies beyond the shipped tuned caps | plan rev 5, plan review done (`rows/X75/plan.md`): parts (a) to (f) and (g), `repeats` on the longitudinal population target; studies S1 `mtp-tuning-extensions` and S2 `point-mtp-tuning`; reviews `plan-review.md` (1 blocker, 6 major) `plan-review-2.md` (1 blocker, 3 major) `plan-review-3.md` (2 major) and `plan-review-4.md` (minors only), adopted | cloud thread "Plan X75 data-tuned policy extensions" | implementation on cleverly-tmle `claude/project-thread-8g37jr`, then implementation review |
-| 103 | R1 Nested Riesz engine and initial catalog | claimed 2026-11-29; roadmap R1 (contracts, analytic and direct single-stage, nested and missingness composition, longitudinal adapters, persistence and assessment, initial catalog with named refusals). Progress `rows/R1/progress.md` | cloud thread "Deliver R1 roadmap row" | plan (`rows/R1/plan.md`); sources read (`rows/R1/sources.md`: Balkus et al. arXiv v2, which corrects v1's Theorem 2 and Algorithm 1 indexing; Chernozhukov, Newey and Singh arXiv v5; RieszCML 892c9b0), published Econometrica locators pending at the local research thread |
+| 103 | R1 Nested Riesz engine and initial catalog | claimed 2026-11-29; roadmap R1 (contracts, analytic and direct single-stage, nested and missingness composition, longitudinal adapters, persistence and assessment, initial catalog with named refusals). Progress `rows/R1/progress.md` | cloud thread "Deliver R1 roadmap row" | source audit (Balkus, Testa and Hejazi 2026, arXiv:2604.21721v1; Chernozhukov, Newey and Singh 2022; RieszCML), then plan |
+| 104 | X2 Replicate-weight designs | claimed 2026-11-29; roadmap X2 (BRR, jackknife or another replicate design, after a source audit of Rust and Rao 1996 against the weighted-law estimands); progress `rows/X2/progress.md` | cloud thread "Deliver X2 roadmap row" | source audit, then plan |
 
 ## Study queue
 
@@ -135,7 +136,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **104**. Take the next one and bump
+Next free: **X128**, **F43**, **Fix-21**, queue **67**, row order **105**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -203,3 +204,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 04:1x: Fix-7 claimed by a cloud thread; standalone re-declarations planned instead of waiting for regenerations no row schedules.
 - 2026-11-29 04:1x: R1 claimed by cloud thread "Deliver R1 roadmap row" as row 103; source audit first.
 - 2026-11-29 04:3x: R1 source audit (`rows/R1/sources.md`): arXiv:2604.21721 has a v2 (2026-11-18) that the plan follows; 11 paper/code discrepancies recorded; Econometrica locator check sent to the local research thread.
+- 2026-11-29 04:1x: X2 claimed (row 104) by cloud thread "Deliver X2 roadmap row"; source audit next.
