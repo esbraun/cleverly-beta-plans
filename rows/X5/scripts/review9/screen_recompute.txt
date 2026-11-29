@@ -1,0 +1,43 @@
+z_B = 3.5603; SE refusal bound at c = 0.572: 0.9518; coverage refusal bound 0.9263
+arm param: 27 rows
+  nominal  rho=0.0: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.024; some row conservative | ready 0.000; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+  nominal  rho=0.5: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.023; some row conservative | ready 0.000; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+  central  rho=0.0: ready 1.000; ready and no defect suspect 0.930; some row confirmed (diagnosis owed) 1.000; some row conservative | ready 0.010; likeliest suspects S_cont ide 0.055, S_cont theta11 0.016, S_cont ite 0.000
+  central  rho=0.5: ready 1.000; ready and no defect suspect 0.930; some row confirmed (diagnosis owed) 1.000; some row conservative | ready 0.010; likeliest suspects S_cont ide 0.055, S_cont theta11 0.015, S_cont ite 0.000
+  half     rho=0.0: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.686; some row conservative | ready 0.000; likeliest suspects S_cont ide 0.000, S theta11 0.000, S theta00 0.000
+  half     rho=0.5: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.576; some row conservative | ready 0.000; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+arm study: 27 rows
+  nominal  rho=0.0: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.025; some row conservative | ready 0.000; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+  nominal  rho=0.5: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.024; some row conservative | ready 0.000; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+  central  rho=0.0: ready 1.000; ready and no defect suspect 0.998; some row confirmed (diagnosis owed) 1.000; some row conservative | ready 0.217; likeliest suspects S_cont theta11 0.001, S_cont ite 0.000, S theta00 0.000
+  central  rho=0.5: ready 1.000; ready and no defect suspect 0.998; some row confirmed (diagnosis owed) 1.000; some row conservative | ready 0.218; likeliest suspects S_cont theta11 0.002, S_cont ite 0.000, S theta00 0.000
+  half     rho=0.0: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.747; some row conservative | ready 0.001; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+  half     rho=0.5: ready 1.000; ready and no defect suspect 1.000; some row confirmed (diagnosis owed) 0.620; some row conservative | ready 0.001; likeliest suspects S theta11 0.000, S theta10 0.000, S theta00 0.000
+single row at c = 0.572 (anti side: coverage 2 Phi(1.96 r) - 1; conservative side: 0.95):
+  true r  P(refused)  P(confirmed, sent to run)  P(run: suspect)  P(run: conservative)  P(sent to run and suspect)
+  0.90  0.786  0.214  1.000  0.000  0.214
+  0.92  0.183  0.817  1.000  0.000  0.817
+  0.93  0.041  0.959  0.995  0.000  0.954
+  0.94  0.006  0.994  0.917  0.000  0.912
+  0.95  0.000  0.991  0.581  0.000  0.576
+  0.96  0.000  0.911  0.167  0.000  0.152
+  0.97  0.000  0.643  0.016  0.000  0.010
+  1.00  0.000  0.001  0.000  0.000  0.000
+  1.06  0.000  0.993  0.000  0.919  0.000
+  1.07  0.000  1.000  0.005  0.989  0.005
+  1.08  0.004  0.996  0.085  0.915  0.085
+  1.09  0.030  0.970  0.409  0.591  0.397
+  1.10  0.147  0.853  0.834  0.167  0.711
+  1.12  0.733  0.267  0.999  0.001  0.267
+single row, SE ratio 1, coverage p:
+  p 0.940: refused 0.000, sent to run 0.619, run suspect 0.000
+  p 0.935: refused 0.000, sent to run 0.943, run suspect 0.005
+  p 0.930: refused 0.000, sent to run 0.998, run suspect 0.223
+  p 0.927: refused 0.001, sent to run 0.999, run suspect 0.605
+  p 0.925: refused 0.005, sent to run 0.995, run suspect 0.829
+  p 0.920: refused 0.082, sent to run 0.918, run suspect 0.994
+run at R = 8,000: exact 99% lower end reaches 0.92 at coverage 0.9279
+  iid spread tau 0.000: 27-row SE-leg pass 0.972 at R = 4,000, 1.000 at 8,000
+  iid spread tau 0.005: 27-row SE-leg pass 0.935 at R = 4,000, 1.000 at 8,000
+  iid spread tau 0.010: 27-row SE-leg pass 0.723 at R = 4,000, 0.994 at 8,000
+  iid spread tau 0.015: 27-row SE-leg pass 0.323 at R = 4,000, 0.871 at 8,000

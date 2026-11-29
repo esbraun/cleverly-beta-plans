@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.1, 2026-11-29
+Rev 8.2, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -72,9 +72,13 @@ Five results come from computation, and appendix A says how each was obtained.
 4. The full robustness tables (2.4, 2.5) and every predicted study number of section 5 come
    from exact enumeration on a finite law, from the large-n limit of the estimator on a
    quadrature grid of law S, and from a Monte Carlo pilot of each study cell's own SD.
-5. With the study's additive-spline h and r, whose class excludes the true h and r, the IC-based SE
-   is not consistent on law S: SE/eff 0.94 at n = 2000 and 8000, against 0.99 with correctly
-   specified h and r, under the weighted submodel (5.1).
+5. On law S, the IC-based SE under the study's additive-spline h and r, whose class excludes the
+   true h and r, tracks the estimator's SD about as well as under correctly specified h and r: on
+   paired draws the two arms' SE ratios differ by 0.02 to 0.03 at n = 2000 and by 0.005 at n =
+   8000, while the spline's SE and SD both sit 4 to 9% below the efficient SD on the rows through
+   θ(1,0). Theory does not promise this calibration (5.1). Under the weighted submodel, S iie and
+   iie_rr cover about 0.94 at n = 2000 in both arms (3,500 draws), with a heavy-tailed IC in the
+   correctly specified arm (5.1).
 
 ## 1 Scope
 
@@ -917,8 +921,8 @@ From `guide/studies.md`, the SE-ratio rule passes when the 99% interval of the S
 inside (0.93, 1.07). Model the SD of the SE-ratio estimate as √(c / R). The guide's three points
 are not reproduced by one c: c = 0.508, 0.527 and 0.572 reproduce R = 800, 1,600 and 2,400. The
 plan uses c = 0.572, which reproduces the guide's R = 2,400 point (0.95) and is the most
-conservative of the three; the design test re-estimates c from pilot SE-ratio dispersion and
-re-sizes if the pilot c exceeds 0.572. At c = 0.572:
+conservative of the three; each row's c is max(0.572, ĉᵢ), where ĉᵢ is the dispersion of the row's
+own pilot SE ratio, which the design test estimates. At c = 0.572:
 
 | R | one row | 12 rows | 22 rows | 27 rows |
 | --- | --- | --- | --- | --- |
@@ -928,7 +932,10 @@ re-sizes if the pilot c exceeds 0.572. At c = 0.572:
 The guide's rule is the smallest multiple of 400 with a family-wise pass of at least 0.95. At SE
 ratio 1 exactly, both calibration families (27 static rows, 22 IPSI rows) need R = 4,000, and at R
 = 4,000 the coverage rule (a 99% interval inside (0.92, 0.98)) passes with probability about 1.
-Both run at R = 8,000 (below).
+Neither family runs at that R. The static family runs at R = 8,000 (below), which keeps a 27-row
+pass of at least 0.95 for every row c up to 1.21 (`r8000_c.txt` of review 9); a pilot ĉᵢ above 1.21
+raises R to the smallest multiple of 400 at which the family passes at the rows' c. The IPSI family
+is sized on its own terms, by the rule of 5.4.
 
 The static calibration family is screened, row by row, before its declaration, by a rule fixed
 before any pilot is read (`tests/studies/mediation_static_sizing.py`, `calibration_decision`, and
@@ -943,9 +950,11 @@ design reviews static-1 to static-5):
   (`screen_vs_gate.txt`). R is set prospectively, before the fresh pilot, and a larger R narrows
   every interval, so the gate is stricter on a row outside the band, not looser (a row at 0.92 is
   caught more often). Rows are never pooled.
-- Stage 1. An extended truth-cell pilot always runs, 4,000 draws per law at n = 2000 on its own
-  stream (the static-1 pilot's was `x5s-calpilot`), 16,000 fits, about 4.1 CPU-hours at 5.3's
-  rate. A row whose SE ratio lies beyond 3.56 bootstrap SD of 1 (the Bonferroni bound over the 27
+- Stage 1. An extended truth-cell pilot of the gated arm, with the correctly specified h and r
+  below, always runs, 4,000 draws per law at n = 2000 on its own stream (the static-1 pilot's was
+  `x5s-calpilot`), 16,000 fits, about 4.1 CPU-hours at 5.3's rate. (The engine pilot's truth cell,
+  the reference of the robustness flags, keeps the study's spline h and r, as the robustness cells
+  do.) A row whose SE ratio lies beyond 3.56 bootstrap SD of 1 (the Bonferroni bound over the 27
   rows), or whose coverage lies beyond 3.56 binomial SD of 0.95 (0.0123 at 4,000), is a confirmed
   departure. A row between 2.576 and 3.56 SD on either leg (0.0089 to 0.0123 for coverage) sends its
   law to stage 2.
@@ -955,96 +964,146 @@ design reviews static-1 to static-5):
   A follow-up costs about 3.1 CPU-hours a law at 5.3's rate.
 - Refusal. A confirmed departure refuses the declaration (`ready()`) only when its confirming
   stage places it, with its family-wise interval (the reading ± 3.56 SD), wholly in the region
-  where the run more likely than not reads the row a defect suspect: an SE ratio below 0.93 +
-  2.576 √(c / R) = 0.952 at R = 8,000, a coverage below 0.92 + 2.576 √(0.95 · 0.05 / R) = 0.926,
-  or an SE ratio above 1.07. Its exits are a code fix, with the pilots re-run, or a learner change
-  under a fresh declaration and a fresh pilot. It never becomes an owner row; the diagnosis goes in
-  the declaration commit message. Every other confirmed departure is diagnosed before declaration
-  (`guide/studies.md`, "Sizing": diagnose a confirmed departure), the note goes in the declaration
-  commit message, and the row goes to the run, which reads it by the rules below. This moves only
-  a stop rule before the run, to the run's own boundary; the run's band and coverage rules are
-  unchanged.
+  where the run more likely than not reads the row a defect suspect. With the row's c and the run's
+  R, that region is an SE ratio below 0.93 + 2.576 √(c / R) (0.952 at c = 0.572 and R = 8,000), an
+  SE ratio above 1.07 + 2.576 √(c / R) (1.092), or a coverage below the value at which the run's
+  exact 99% Clopper-Pearson lower end reaches 0.92 (0.9279 at R = 8,000). Its exits are a code fix,
+  with the pilots re-run, or a learner change under a fresh declaration and a fresh pilot. It never
+  becomes an owner row. Every other confirmed departure is diagnosed before declaration
+  (`guide/studies.md`, "Sizing": diagnose a confirmed departure) and goes to the run, which reads
+  it by the rules below. Each diagnosis, of a refusing departure or not, is an entry of `DIAGNOSED`
+  keyed by law, calibration cell and row, and `ready()` refuses while a confirmed calibration
+  departure has no entry, or an entry is empty or names a row the screen did not confirm, as it
+  already does for flagged robustness rows (`mediation_static_pilot.py:693-719` and
+  `mediation_static.py:312` at 3dbe7311b, where a calibration key is today always stale). The
+  declaration commit message repeats the notes. The screen stops before the run only a row whose
+  family-wise interval lies wholly past the run's own boundary, and the run's band and coverage
+  rules are unchanged.
 - At the run a row reads, in this order: calibrated when it passes the band rules; conservative
   (below); a finite-sample red only when the 99% interval of its SE ratio contains 1, the upper end
   of its coverage interval is at or above 0.95, and the diagnosis finds no defect; and otherwise a
-  defect suspect. At R = 8,000 an anti-conservative SE-band failure cannot contain 1 (the band's
-  half-width 0.07 exceeds twice the interval's), so the finite-sample red exists only through
-  coverage, and every anti-conservative SE red is a defect suspect.
-- `ready()` also refuses on a flagged consistent robustness row without a diagnosis, an owed
-  extended or follow-up pilot, any cell (truth cells included) refusing above 0.005, a missing
-  calibration R, or an empty or stale diagnosis note.
+  defect suspect. At R = 8,000 no anti-conservative failure meets that condition: an SE ratio
+  failing below 0.93 has an interval that cannot contain 1 (the band's half-width 0.07 exceeds twice
+  the interval's), and a coverage interval whose lower end is below 0.92 is about 0.013 wide, so its
+  upper end cannot reach 0.95. Every SE-ratio failure below 0.93 and every coverage failure below
+  the floor is therefore a defect suspect, and the finite-sample red exists only through
+  over-coverage.
+- `ready()` also refuses on a flagged consistent robustness row or a confirmed calibration
+  departure without a diagnosis, an owed extended or follow-up pilot, any cell (truth cells
+  included) refusing above 0.005, a missing calibration R, or an empty or stale diagnosis note.
 
-The designed rates of the screen as it stood at 875a173, where every confirmed departure refuses,
-simulated through `calibration_decision` with within-law correlation 0.5 and a within-row
-correlation of 0.5 between the SE-ratio and coverage legs: `ready()` passes a clean family with
-0.978, and with 0.388, 0.120 and 0.018 when S iie's true SE ratio is 0.97, 0.96 and 0.95. One row at
-SE ratio 1 and true coverage p is confirmed with probability 0.000, 0.083, 0.586, 0.940 and 0.996 at
-p = 0.95, 0.945, 0.94, 0.935 and 0.93 (`coverage_screen8.py`), while the run's gate passes the same
-rows with 0.999 to 0.897 (`screen_vs_gate.txt`): that screen tested exact calibration with 16,000
-draws of power, stricter than the gate it guarded. Under the refusal above a clean family passes
-the screen with 1.000, and the design test recomputes every designed rate through the changed
-`calibration_decision` at R = 8,000 (8 PR 1 step 5).
+The screen's operating characteristic, for one row at c = 0.572 with coverage 2Φ(1.96 r) − 1 on
+the anti-conservative side and 0.95 on the conservative side (`screen_exact82.py`, review 9's
+independent recompute with the boundaries above, `screen_exact82.txt`):
+
+| true SE ratio | refused | confirmed, sent to the run | the run reads it a defect suspect |
+| --- | --- | --- | --- |
+| 0.90 | 0.79 | 0.21 | 1.00 |
+| 0.92 | 0.18 | 0.82 | 1.00 |
+| 0.93 | 0.04 | 0.96 | 0.995 |
+| 0.94 | 0.005 | 0.99 | 0.92 |
+| 0.96 | 0.000 | 0.91 | 0.17 |
+| 1.00 | 0.000 | 0.001 | 0.000 |
+| 1.09 | 0.000 | 1.00 | 0.41 |
+| 1.12 | 0.12 | 0.88 | 1.00 |
+
+A row confirmed at stage 1 never reaches stage 2, and its 4,000-draw family-wise interval (±0.043)
+lies wholly below 0.952 only when it reads below about 0.909. So the screen refuses only rows far
+outside the band, and a clean family passing `ready()` with 1.000 follows from the rule; it is not
+evidence of calibration. The run decides every other row: it reads a row at a true SE ratio of 0.93
+or below a defect suspect with at least 0.995. A confirmed departure that does not refuse is
+predicted in almost every family (1.000 with the readings taken as the truth, 0.57 to 0.84 halfway
+to nominal), and each owes the diagnosis that `ready()` reads. The design test recomputes these
+rates through the changed `calibration_decision` at R = 8,000 (8 PR 1 step 5).
 
 The calibration cell and its learners, declared here before the fresh pilot (review 8, major 1;
 `pilots/static-1/route.md`):
 
-- The 27 rows gate at n = 2000 on S, Sv, S0 and S-cont with correctly specified h and r: logistic
-  regression on the true logit, expit(a + b · logit h), and the same for r, two parameters fitted
-  by maximum likelihood on each fold. g, q and b are the correct GLMs they already are, and u and ṽ
-  stay the declared spline least squares. This is the `correctly_specified` convention of the CDE
-  study (`canonical_cde_tmle.py`, whose calibration cell uses exact oracle nuisances, a stronger
-  choice) and its siblings. It is not "substituting an oracle" (`guide/studies.md`, "Never
-  game"): h and r are estimated, held to the standard of correctness the cell already applies to
-  g, q and b. [1] Theorem 3's Wald interval is calibrated under consistent nuisances, so a cell
-  whose h/r class excludes the truth measures something the theory does not promise, which "Red
-  cells" calls a design bug that makes the cell measure the wrong thing; the fix goes under a fresh
-  declaration that records why. The choice was made after pilots were seen, and the declaration
-  says so; the spline arm stays in the record on the same draws.
-- Why the spline h/r cannot be the gated arm. The additive spline class does not contain the true
-  h and r (`mediation_static.py` docstring). When h and r are not consistent, the EIF-based
-  variance leaves out the first-order contribution of the (b̂ − b)(h_lim − h) term of the
-  remainder, so the IC-based SE is not consistent for the estimator's SD. On law S the spline arm's
-  SE/eff sits at 0.94 at both n = 2000 and n = 8000, against 0.99 with correct h/r (`route.md`
-  section 2, `route_read.txt`, `pool8000.txt`, and `n8000_8.txt` here), so a larger n is no exit.
-  At n = 2000 the spline's interval looks calibrated (S iie SE ratio 1.020, coverage 0.946) only
-  because it also shrinks the spread (SD/eff 0.924); at n = 8000 the spread catches up and the
-  interval under-covers (pooled S iie 0.955 and 0.938).
+- The 27 rows gate at n = 2000 on S, Sv, S0 and S-cont with correctly specified h and r: a
+  logistic regression whose one feature is the true logit, expit(a + b · logit h), and the same for
+  r, with the two parameters fitted by maximum likelihood on each fold (`calib_correct_hr.py`,
+  `TrueLogit`). It is an oracle-feature parametric h and r: the oracle up to a fitted
+  two-parameter recalibration, whose estimation error is O_p(n^-1/2), so the arm is asymptotically
+  equivalent to oracle h and r. g, q and b are the correct GLMs on observed covariates that they
+  already are, and u and ṽ stay the declared spline least squares. The claim it supports is that the
+  Wald interval is calibrated when h and r are consistent at a parametric rate. That is [1] Theorem
+  3's condition: its interval is calibrated under consistent nuisances, and with h̃ → h_lim ≠ h the
+  remainder keeps a term ∫(b̃ − b)(h_lim − h), of order n^-1/2 and linear in b̃ − b, that the
+  IC-based SE leaves out, so the theorem does not cover a class that excludes the true h and r. A
+  cell that gates such a class measures something the theory does not promise, which "Red cells"
+  calls a design bug; the fix goes under a fresh declaration that records why. The precedent is the
+  CDE study's calibration cell (`canonical_cde_tmle.py:100, 146-150` at 3dbe7311b: the
+  `correctly_specified` row, with exact oracle nuisances and no cross-fitting, a stronger choice);
+  the same row name is used in `canonical_cvtmle.py:71`, `canonical_ctmle_oat.py:47` and
+  `canonical_categorical_incremental.py:154`. The choice was made after pilots were seen, and the
+  declaration says so. It does not make the gate easier (`guide/studies.md`, "Never game"): at
+  equal R the spline arm passes more often on the same readings (no defect suspect with 0.80 to
+  0.82 for the spline arm against 0.25 to 0.34 at R = 4,000, routes C and B of
+  `route_predict_review9.txt`; 0.999 against 0.92 at R = 8,000, `screen_exact82.txt`), and on paired
+  draws at n = 2000 correct h and r read the lower SE ratio. The spline arm stays in the record on
+  the same draws, as readings.
+- What is known of the spline arm, in three parts. Theory: the additive spline class does not
+  contain the true h and r (`mediation_static.py` docstring), so the term above can enter at first
+  order and the IC-based SE carries no guarantee; that is the reason for the gated arm. Measured, on
+  law S with paired fits (the same draws and fit seeds; `route_read.txt` and review 9's
+  `paired_read.txt`): the spline's SE ratio is within 0.03 of the correct arm's at n = 2000 (S iie
+  1.020 against 0.995 on route's 2,000 draws, and 0.951 against 0.930 on 1,500 fresh draws, a
+  paired difference of −0.022 with SD 0.018) and within 0.005 at n = 8000 (600 draws: S iie 1.024
+  against 1.020, θ(1,0) 1.009 against 1.004, iie_rr 1.022 against 1.017, coverage 0.935 to 0.953 in
+  both arms). The spline's SE and SD both sit 4 to 9% below the efficient SD on the rows through
+  θ(1,0) (S iie SD/eff 0.91 against 0.97 at n = 8000). That is the efficiency cost of a
+  misspecified h and r, not an SE defect, since calibration compares the SE with the SD, and the
+  code already records S iie's SE/eff of 0.92 to 0.94 as no defect (`mediation_static.py:147-153`).
+  Not established: whether the spline's SE ratio stays near 1 beyond n = 8000.
 - Readings, with no colour and each with a prediction (5.6): the spline arm on the first 4,000
-  draws of the calibration cell, all 27 rows, predicted from `route_read.txt` ("study"); and law S
-  at n = 8000 under both arms on the 1,000 n = 8000 draws of `root_n_and_efficiency`, predicted at
-  SE ratio about 0.96 and coverage about 0.94 for the density-ratio rows with the spline, and 0.98
-  and 0.95 with correct h/r. The evidence page states the limitation: with density-ratio learners
-  whose class does not contain the true h and r, the influence-curve SE is not consistent; under
-  strong mediator shift (law S) the SE of the effects through θ(1,0) runs about 6% below the
-  efficient SD at n = 2000 to 8000 with the study's additive spline, and the interval looks
-  calibrated at n = 2000 only because the spline also shrinks the spread, under-covering mildly
-  (about 0.94) by n = 8000. The earlier statement that the Wald interval under-covers at n = 2000
-  because of the heavy-tailed density ratio is withdrawn: the pure-IC Wald interval covers
-  (`diagnosis-review.md` section 1), and under the weighted tilts the fresh S rows cover 0.941 to
-  0.958 in both arms; the static-1 readings of 0.931 to 0.934 came from the `x5s-calpilot` draws
-  under the pooled tilts, which read low by about 3 MC SE against every fresh set.
-- Conservative reading, declared under `guide/studies.md` (Red cells, the conservative reading)
-  for every gated row alike. The diagnosis places the S0 and Sv departures on the conservative
-  side with no defect found (spline h/r noise entering the IC variance, SE/eff 1.02 to 1.06,
+  draws of the calibration cell, all 27 rows, predicted from the "study" arm of review 9's pooled
+  state (`review9_state.json`); and law S at n = 8000 under both arms on the 1,000 n = 8000 draws of
+  `root_n_and_efficiency`, predicted from the paired draws at an SE ratio of about 1.00 to 1.02 and
+  coverage about 0.95 in both arms on iie, θ(1,0) and iie_rr.
+- S under-covers at n = 2000, a documented finite-sample limitation. Under the weighted tilts S iie
+  covers 0.936 with correctly specified h and r, 3.4 binomial SD below 0.95, and 0.940 with the
+  spline; iie_rr covers 0.937 and 0.940 (3,500 disjoint fresh draws, route's 2,000 and review 9's
+  1,500, `pool_state.txt`; the pooled S iie SE ratio is 0.974 with correct h and r and 0.990 with
+  the spline). The correctly specified arm carries a heavy-tailed IC (`tail_check.txt`): one draw
+  at 7.9 SD (the spline arm's largest is 3.7), its S iie SE ratio reads 0.886 and 0.987 on the two
+  halves of the 1,500 fresh draws, and dropping its single largest draw moves that SE ratio from
+  0.930 to 0.944. It is the heavy-tailed IC that `diagnosis.md` found on law S: oracle-like h and r
+  keep the extreme density ratios that the ridge spline shrinks. The pure-IC Wald interval covers
+  (`diagnosis-review.md` section 1), so no defect is known behind the shortfall. It lies inside the
+  band, not at nominal: the run's rules pass a row at 0.974 and 0.936 at R = 8,000, and S iie is
+  the third likeliest defect suspect below (0.005 to 0.007). It is a reading: the run's S iie and
+  iie_rr coverage is read against the prediction of 0.936 to 0.940 beside the gate, which is
+  unchanged. S's stage-1 reading of its gated rows is volatile: the fresh S iie c is about 0.73,
+  above the floor, and one draw moves its SE ratio by about 0.015, so a confirmed departure on S is
+  likely; it is diagnosed, not refused, unless its interval lies wholly in the region above.
+- The evidence page states both limitations. Of the spline arm, the three parts above: theory gives
+  no guarantee when the h and r class excludes the truth; on law S, paired fits put the spline's SE
+  ratio within 0.03 of the correctly specified arm's at n = 2000 and within 0.005 at n = 8000, with
+  the SE and SD both 4 to 9% below the efficient SD on the rows through θ(1,0); behaviour beyond n
+  = 8000 is not established. Of law S, that S iie and iie_rr cover about 0.94 at n = 2000 under
+  either arm, inside the band and below nominal, with the heavy-tailed IC as its cause; the
+  calibrated claim is published with that coverage, not as nominal.
+- Conservative reading, declared under `guide/studies.md` (Red cells, the conservative reading) for
+  every gated row alike. The diagnosis places the S0 and Sv departures on the conservative side with
+  no defect found (spline h/r noise entering the IC variance, SE/eff 1.02 to 1.06,
   `diagnosis-review.md` section 2, `route.md` section 2), and correct h/r halves it. A row that
-  fails the band rules reads conservative when the 99% interval of its SE ratio lies wholly above
-  1 with its lower end at or below 1.07 and the lower end of its exact 99% coverage interval is at
-  or above 0.92. It publishes as "conservative, by up to about 10%", never as calibrated (5.6).
+  fails the band rules reads conservative when the 99% interval of its SE ratio lies wholly above 1
+  with its lower end at or below 1.07 and the lower end of its exact 99% coverage interval is at or
+  above 0.92. It publishes as "conservative, by up to about 10%", never as calibrated (5.6).
   Designed chances at R = 8,000 and c = 0.572 (SE-ratio SD 0.0085; the static-1 extended pilot's c
-  is 0.46 to 0.60, and R reads max(0.572, ĉ)): at a true SE ratio of 1.00 a row reads calibrated
-  with 1.000; at 1.03 with 0.984; at 1.05, calibrated 0.42 and conservative 0.58; at 1.07, 0.005
-  and 0.990; and a true ratio of 1.10 reads conservative with 0.17 and red with 0.83
-  (`ready_predict8.py --run-r 8000`, `ready_predict8_r8000.txt`).
+  is 0.46 to 0.60, the fresh S iie c about 0.73, and each row's c is max(0.572, ĉᵢ)): at a true SE
+  ratio of 1.00 a row reads calibrated with 1.000; at 1.03 with 0.984; at 1.05, calibrated 0.42 and
+  conservative 0.58; at 1.07, 0.005 and 0.990; and a true ratio of 1.10 reads conservative with 0.17
+  and red with 0.83 (`ready_predict8.py --run-r 8000`, `ready_predict8_r8000.txt`).
 
-What the evidence predicts (`route_predict.py`, re-run as `rerun_route_predict.txt`; the state is
-2,000 fresh weighted draws per law, both arms, `route_state_pooled.json`): with correct h/r at R =
-8,000 and the refusal above (route B8), `ready()` passes with 1.000 in every state, and the run
-ends with no defect suspect with 0.92 to 0.93 when the readings are taken as the truth (which
-counts MC noise as departure), and 1.000 shrunk toward nominal or halfway to nominal. Under rev
-8's screen with every row gated with the spline h/r and S at n = 8000, the same states give 0.000,
-0.29 to 0.37 and 0.09 to 0.13. With the spline h/r gated at R = 4,000 under the new refusal (route
-C, the fallback if the learner change is rejected) they give 0.82 to 0.84, 0.98 and 0.97, but that
-gate certifies an SE known to be inconsistent on S.
+What the evidence predicts, on review 9's pooled state (`review9_state.json`: 2,000 fresh weighted
+draws per law in both arms, with law S at 3,500): with correct h and r at R = 8,000 and the refusal
+above (route B8), `ready()` passes with 1.000 in every state. The run ends with no defect suspect
+with 0.91 to 0.92 when the readings are taken as the truth, which counts Monte Carlo noise as
+departure (`route_predict.py`, `route_predict_review9.txt`; 0.922 to 0.923 in the independent
+recompute, `screen_exact82.txt`), and with 1.000 when they are shrunk toward nominal by empirical
+Bayes or halfway to nominal. The likeliest defect suspects are S-cont ide (0.054), S-cont θ(1,1)
+(0.016) and S iie (0.005 to 0.007).
 
 The fresh pilot of 8 PR 1 runs on fresh seed roots, recorded in its declaration, and applies these
 rules as declared; if `ready()` refuses, the cycle of 8 PR 1 step 7 follows. No threshold, stage,
@@ -1099,11 +1158,14 @@ and fixed or redesigned before declaration. So s is at most 0.005. R is the smal
 family-wise rule for the calibration families).
 
 Each family has a ceiling, declared here, before any engine pilot: R_max = 5,600 for the IPSI family
-and 4,000 for the static family. 5,600 is what the IPSI family needs on the plan's pilots at
-s = 0.005, the most the declaration limit admits, so a family whose rows read as the plan's pilots
-do never exceeds the ceiling. 4,000 is the static study's calibration R, the largest R it declares
-for any cell; on the plan's pilots the static family needs 2,000 at s = 0.003 and 2,400 at 0.005
-(`family7.py`). When no R up to R_max passes, the design test takes one fixed path:
+and 4,000 for the static family. Both follow one rule: R_max is the larger of the R that the family
+needs on the plan's pilots at s = 0.005, the most the declaration limit admits, and 4,000, the R_p
+of the fixed path's extended pilots. The first part means a family whose rows read as the plan's
+pilots do never exceeds its ceiling. The floor of 4,000 means no ceiling sits below the finest bias
+reading the path takes: with a lower ceiling, the path would read a row whose bias its extended
+pilot resolves more finely than any run the family may declare. The IPSI family needs 5,600 at s =
+0.005. The static family needs 2,000 at s = 0.003 and 2,400 at 0.005 (`family7.py`), so its ceiling
+is 4,000. When no R up to R_max passes, the design test takes one fixed path:
 
 1. Drivers, at s = 0.005, the declaration limit, whatever the engine pilot's s. The declared row
    with the smallest P(equivalent) at R_max is a driver, ties broken by law, cell and effect-row
@@ -1250,17 +1312,23 @@ type-I cell there is read at pilot size before the declaration (5.6).
 
 ### 5.3 Study `mediation-static` (PR 1)
 
-Learners for the rate, efficiency, type-I and power families, and the readings arm of the
-calibration cell: correct GLMs for g, q and b, fitted by exact IRLS; additive cubic-spline logistic
-regressions for h and r, with M1
-interactions, under a ridge penalty on the summed log-loss with C = 1 (`SPLINE_C`), fixed before any
-pilot; per-arm spline least squares for u and ṽ, the engine's one pseudo-learner. The unpenalized
-spline (C = 1e4) inflated the reported SE by 10 to 20% at n = 2000, through the noise of its
-density-ratio weights (`design-review-static-1.md`, B2). C = 1 matched internal cross-validation at
-a seventh of its cost. The spline's limit is its additive class's projection, and the declared
-limits shift by at most 0.025 efficient SD. The gated calibration arm replaces the spline h and r
-by correctly specified ones, the logistic regression on the true logit (5.1): the spline class
-excludes the true h and r, and its IC-based SE is then not consistent. No bare gradient boosting.
+Learners for the type-I and power families, and for the spline arms (readings) of the calibration,
+rate and efficiency families: correct GLMs for g, q and b, fitted by exact IRLS; additive
+cubic-spline logistic regressions for h and r, with M1 interactions, under a ridge penalty on the
+summed log-loss with C = 1 (`SPLINE_C`), fixed before any pilot; per-arm spline least squares for u
+and ṽ, the engine's one pseudo-learner. The unpenalized spline (C = 1e4) inflated the reported SE by
+10 to 20% at n = 2000, through the noise of its density-ratio weights (`design-review-static-1.md`,
+B2). C = 1 matched internal cross-validation at a seventh of its cost. The spline's limit is its
+additive class's projection, and the declared limits shift by at most 0.025 efficient SD. The gated
+arms of the calibration, rate and efficiency families replace the spline h and r by the
+oracle-feature parametric h and r of 5.1, because [1] Theorem 3 covers h and r consistent at a
+parametric rate and the spline class excludes the true h and r. The type-I and power families keep
+the spline h and r, and their claims are stated "with the study's spline h and r", which theory does
+not guarantee either. They stay on the spline because their gates are loose against the measured
+difference: the paired draws put the spline's SE ratio within 0.03 of the correctly specified arm's
+at n = 2000 on law S, while the type-I rule asks only for a 99% rejection bound below 0.10 and
+coverage at or above 0.90, and the power rule for a bound above 0.80 at a power of 0.999 or more. No
+bare gradient boosting.
 
 Families, following `tests/studies/canonical_cde_tmle.py`:
 
@@ -1440,12 +1508,18 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
   b2+p2, S0 b4, b2+p2 and b4+p1) and the q and h rows were not re-checked. The fresh pilot re-reads
   every row under the rules of 5.1 as they stand: flag, diagnosis against the remainder, then a
   reading by b_u or the fixed path. No rule changes after it.
-- `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, the study's learners (as calibration).
+- `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, gated on the correctly specified h and
+  r of 5.1: the code derives the rate rows from the `root_n_and_efficiency` ladder
+  (`property_verdicts.py:453`), whose gated arm that is. The spline arm runs on the same draws as a
+  reading.
 - `root_n_and_efficiency`: the SE against the efficient SD of 5.2 at the truth. It claims root-n
   behaviour and SE calibration, not the bound, and its law S fits run under both arms on the same
-  draws: correct h and r gated (SE/eff about 0.99, `route.md`), and the spline h and r as readings,
-  S iie SE/eff about 0.94 at n = 2000 and 8000, the inconsistency that 5.1 states. Its 1,000 n =
-  8000 draws are also the S-at-n = 8000 readings of the calibration cell (5.1).
+  draws: correct h and r gated (SE/eff about 0.97 to 0.99, `route.md`, review 9's
+  `paired_read.txt`), and the spline h and r as readings, S iie SE/eff about 0.92 to 0.94 at n =
+  2000 and 8000, the efficiency cost that 5.1 describes, with the SE tracking the SD. Its gate (the
+  coverage lower end at or above 0.90, the SE ratio in (0.8, 1.2), and bias equivalence;
+  `property_verdicts.py:378-382`) would pass either arm. Its 1,000 n = 8000 draws are also the
+  S-at-n = 8000 readings of the calibration cell (5.1).
 - `type_i_error`, R = 1,000: iie on null-iie and ide on null-ide.
 - `power`, R = 1,000, n = 2000: ide and iie on law S, exact-law power 0.999 and 1.000 against a
   floor of 0.80; nde and nie on S0, 0.999 and 1.000.
@@ -1488,13 +1562,26 @@ refused declaration are budgeted in 8. The declaration replaces the rate with a 
 Laws S and S0, δ ∈ {0.5, 2} in one fit, learners as in 5.3 plus spline regressions for ū, Δv, Δs
 and q2.
 
-- `interval_calibration`, R = 4,000, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ)
-  and 6 effects: 22 rows, family pass 0.977. Plus the shrunken-SE and noise controls. The IPSI
-  calibration family follows the static route of 5.1 alike: its rows gate with correctly specified
-  h and r at R = 8,000, the spline arm refits the first 4,000 draws as readings, the screen of 5.1
-  runs with the same stages and counts and the Bonferroni bound over its 22 rows, it refuses only a
-  row confirmed in the run's defect-suspect region, and the conservative reading applies to every
-  gated row. All of it is fixed now, before any IPSI pilot.
+- `interval_calibration`, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ) and 6
+  effects: 22 rows. Plus the shrunken-SE and noise controls. The rows gate with the correctly
+  specified h and r of 5.1, and the spline arm refits the first 4,000 draws as readings. The screen
+  of 5.1 runs with the same stages and counts, the Bonferroni bound over its 22 rows (z = 3.506,
+  `r8000_c.txt` of review 9), and each row's own c, max(0.572, ĉᵢ), in its region at IPSI's R. It
+  refuses only a row confirmed in the run's defect-suspect region, and the conservative reading
+  applies to every gated row. R is sized on IPSI's own terms, never copied from the static study
+  (`guide/studies.md`, "Sizing"; `ipsi_r_size.py`, `ipsi_r_size.txt`). At SE ratio 1 the 22-row
+  family passes with 0.977 at R = 4,000, but with a between-row spread τ of the true SE ratios it
+  passes with 0.947, 0.768 and 0.398 at τ = 0.005, 0.01 and 0.015. The smallest R with a pass of at
+  least 0.95 is 4,000, 4,400, 5,600 and 10,800 at τ = 0, 0.005, 0.01 and 0.015 when c = 0.572, and
+  6,800, 7,200, 9,600 and 18,400 when c = 1.0. The rule: the screen's stages are IPSI's extended
+  calibration pilot. From each row's reading on its law's last stage the design test takes ĉᵢ and
+  the spread τ̂, with τ̂² = max(0, the mean over rows of (r̂ᵢ − 1)² minus the mean of their squared
+  bootstrap SDs). R is the smallest multiple of 400, at least 4,000, at which the 22-row family
+  passes with at least 0.95 at each row's max(0.572, ĉᵢ) and spread τ̂. A family that needs more
+  than 12,000 refuses the declaration: a spread that wide among the rows of one estimator is
+  diagnosed under the exits of 5.1, and a diagnosis that finds no defect goes back to the
+  coordinator, as a second refusal does (8 PR 1 step 7). All of it is fixed now, before any IPSI
+  pilot.
 - `mediation_robustness`, the versions of 5.3, under the rules of 5.1: R = 4,400 for the consistent
   family on the plan's pilots (at most R_max = 5,600, by the fixed path of 5.1) and 2,000 for every
   other cell. For each cell the table gives the effect with the
@@ -1656,18 +1743,19 @@ Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
-Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 16,000 calibration fits
-(2 laws × 8,000) and 8,000 spline-arm readings;
+Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 8,000 calibration fits
+(2 laws × 4,000, the rule's R at τ̂ = 0 and c = 0.572) and 8,000 spline-arm readings;
 154,800 robustness fits (27 consistent cells × 4,400, and S: 4 must-fail and 8 reading cells, S0: 2
 and 4, 18 cells × 2,000); 8,000 g_targeting fits (2 arms × 2 laws); 4,000 plug-in arms; 10,000
 g_slow fits at n = 500 to 8000 in the reporting study (about 20,500 n = 2000 equivalents); 2,000
 type-I fits (null-iie and null-ide, both δ in each fit) and 2,000 power fits; and the calibration
-screen's first stage, 8,000 fits (4,000 a law). That is about 223,300 n = 2000 equivalents, or 155
+screen's first stage, 8,000 fits (4,000 a law). That is about 215,300 n = 2000 equivalents, or 150
 CPU-hours, on the plan's pilots. That is the central case, not a bound. At R_max = 5,600 the study
-costs 255,700 equivalents (178 CPU-hours); the worst case of 5.1's fixed path adds an extended pilot
-of every one of the 27 consistent cells (108,000 fits at R_p = 4,000, `family7.py`), and the
-screen's worst case adds both follow-ups (24,000 fits), for 387,700 equivalents, or 269 CPU-hours.
-The engine pilot (R_p = 1,000 per cell) is budgeted separately, in 8.
+costs 247,700 equivalents (172 CPU-hours). The worst case adds the calibration rule's ceiling of
+12,000 (16,000 more gated fits), an extended pilot of every one of the 27 consistent cells by the
+fixed path of 5.1 (108,000 fits at R_p = 4,000, `family7.py`), and both of the screen's follow-ups
+(24,000 fits), for 395,700 equivalents, or 275 CPU-hours. The engine pilot (R_p = 1,000 per cell,
+about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8.
 A loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per
 fit at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case, replaced by a
 cloud smoke rate at declaration. Runs on cloud.
@@ -1801,14 +1889,18 @@ New pages:
   supplement with the enumeration evidence, both robustness tables, the rate conditions, the
   weighted per-block static submodel (why, with the static-1 evidence, and its efficiency cost
   when g or r is wrong), and the documented differences from medoutcon and medshift.
-- Two method-evidence pages, one per study, under `docs/technical-reference/method-evidence/`.
-  Each names its perturbed-oracle cells, says they test declared nuisance limits and claim nothing
-  about detecting realistic learner misspecification, and lists the pairs that are "not robust in
-  theory; the study cannot see the failure at n = 2000" with their exact-law pins. The static page
-  also states the calibration claim and limitation of 5.1 (gated with correctly specified h and r;
-  with the spline h and r the IC-based SE is not consistent, read on all 27 rows and on law S at n =
-  8000; any row read conservative, as "conservative, by up to about 10%"), names q1, q2, q1+h1 and
-  q1+r1 as duplicates of the truth, h1 and r1 cells, and gives the efficiency-cost sentence of 5.3.
+- Two method-evidence pages, one per study, under `docs/technical-reference/method-evidence/`. Each
+  names its perturbed-oracle cells, says they test declared nuisance limits and claim nothing about
+  detecting realistic learner misspecification, and lists the pairs that are "not robust in theory;
+  the study cannot see the failure at n = 2000" with their exact-law pins. The static page also
+  states the calibration claim and the limitations of 5.1: gated with the oracle-feature parametric
+  h and r, calibrated when h and r are consistent at a parametric rate; S iie and iie_rr covering
+  about 0.94 at n = 2000, inside the band and below nominal, with the heavy-tailed IC as its cause;
+  the spline arm, which theory does not cover, read on all 27 rows and on law S at n = 8000, its SE
+  ratio within 0.03 of the correct arm's at n = 2000 and 0.005 at n = 8000, and nothing established
+  beyond n = 8000; the type-I and power claims "with the study's spline h and r"; and any row read
+  conservative, as "conservative, by up to about 10%". The page also names q1, q2, q1+h1 and q1+r1
+  as duplicates of the truth, h1 and r1 cells, and gives the efficiency-cost sentence of 5.3.
 - A section of `docs/technical-reference/evidence.md`, "Mediation estimands outside the target
   registry", gated by `tests/unit/test_mediation_registry.py`. `TARGETS` is the Qbar/submodel
   registry, and mediation does not fit it.
@@ -1852,23 +1944,29 @@ PR 1, static and natural effects:
 2. Design, estimands, data container, and refusals (3.1, 3.3, 3.8).
 3. Engine: nuisances with the fold rule, static targeting, summary, result (3.4).
 4. Methods, assessment, plots and sweep entries (3.2, 3.5, 3.6, 6).
-5. Engine change: the per-block single-column weighted static tilts of 2.3 steps 3, 4 and 7 to 9
-   in `_mediation_targeting.py`, replacing the pooled multi-column q and b tilts. The same commit
+5. Engine change: the per-block single-column weighted static tilts of 2.3 steps 3, 4 and 7 to 9 in
+   `_mediation_targeting.py`, replacing the pooled multi-column q and b tilts. The same commit
    updates the tests of 4.1 and 4.2: the weighted-score identity, M5, M6 and M8 re-pointed, M20
    added, the fold-dependency test pinning each block's coefficients, and the exact-law pins re-run
    (consistent cells stay below 1e-12; failing cells move to the weighted values of 2.4). The design
    test recomputes every limit of 5.3 under the weighted submodel, with every tilt score below
-   1e-10, and the `submodel_witness` cell is added to the study module with its two-arm verdict
-   and that verdict's unit tests (5.3). The same step changes the calibration route of 5.1 in
-   `_mediation_static_law.py`, `mediation_static.py`, `mediation_static_sizing.py` and
-   `mediation_static_pilot.py`: the correctly specified h and r learners (the true-logit logistic
-   regression) for the gated calibration arm, R = 8,000, the spline arm on the first 4,000 draws
-   and law S at n = 8000 under both arms as readings, the screen's refusal regions (with
-   `departures` kept as the diagnosis trigger), and the conservative reading as a verdict with unit
-   tests at the band edges (a row inside the band reads calibrated, not conservative; an SE-ratio
-   interval wholly above 1.07, or a coverage interval reaching below 0.92, never reads
-   conservative; an interval wholly below 1 keeps the band test), with the designed rates of 5.1
-   recomputed through the changed `calibration_decision` at R = 8,000.
+   1e-10, and the `submodel_witness` cell is added to the study module with its two-arm verdict and
+   that verdict's unit tests (5.3). The same step changes the calibration route of 5.1 in
+   `_mediation_static_law.py`, `mediation_static.py`, `mediation_static_sizing.py`,
+   `mediation_static_pilot.py` and `mediation_static_properties.py` (which builds the families, the
+   readings arm and the two-arm rate fits), with the conservative-reading verdict in
+   `tests/studies/evidence/property_verdicts.py` and its reading in
+   `tests/studies/evidence/red_cells.py` (the `X5-conservative-se` claim itself lands only when a
+   row reads conservative, 5.6): the correctly specified h and r learners (the true-logit logistic
+   regression) for the gated arms of the calibration, rate and efficiency families, R = 8,000, the
+   spline arm on the first 4,000 draws and law S at n = 8000 under both arms as readings, the
+   screen's refusal regions with their exact boundaries (with `departures` kept as the diagnosis
+   trigger), `ready()` reading a `DIAGNOSED` entry for every confirmed calibration departure, and
+   the conservative reading as a verdict with unit tests at the band edges (a row inside the band
+   reads calibrated, not conservative; an SE-ratio interval wholly above 1.07, or a coverage
+   interval reaching below 0.92, never reads conservative; an interval wholly below 1 keeps the band
+   test), with the designed rates of 5.1 recomputed through the changed `calibration_decision` at R
+   = 8,000.
 6. Implementation review of step 5, and its remediation, before any pilot runs.
 7. Fresh pilots, under a fresh declaration that records the change and its evidence
    (`pilots/static-1/`): the engine pilot of every cell at R_p = 1,000 (c, each cell's own SD and
@@ -1898,11 +1996,12 @@ PR 2, IPSI:
    under it, with the cells re-chosen by the rules of 5.1.
 4. The design test of `mediation-incremental` (5.4): the limits of 5.4 recomputed by the design test
    under the b-tilt form that step 3 settled, with every tilt score below 1e-10; the engine pilot of
-   every cell at R_p = 1,000 on fresh seed roots (c, own SD and finite-n bias with its 99% interval,
-   and the truth cell on the same draws); the calibration screen of 5.1 on the IPSI calibration
-   family (5.4); `classify` and `ready()` by the rules of 5.1; plus: each cell's pass distribution
-   (median, p90, p99, maximum), its inner Newton steps and failure codes, and its refused share at
-   the resolved `max_iter` of 2,000, with a cell above 0.005 handled as 2.3 says; the inner codes
+   every cell at R_p = 1,000 on fresh seed roots (about 47 cells, 47,000 fits or 33 CPU-hours at
+   5.4's rate; c, own SD and finite-n bias with its 99% interval, and the truth cell on the same
+   draws); the calibration screen of 5.1 on the IPSI calibration family and its R by the rule of
+   5.4; `classify` and `ready()` by the rules of 5.1; plus: each cell's pass distribution (median,
+   p90, p99, maximum), its inner Newton steps and failure codes, and its refused share at the
+   resolved `max_iter` of 2,000, with a cell above 0.005 handled as 2.3 says; the inner codes
    recorded per 3.4; the consistent family sized within its R_max of 5,600 by 5.1's fixed path; and
    the g cells classified by their engine pilot (5.4). The `slow_g_coverage` property family and the
    reporting study `mediation-incremental-slow-g`, with the engine pilot of each g_slow rung
@@ -1964,18 +2063,10 @@ Later PRs: the medoutcon and medshift comparator registrations, run locally and 
     the failure at n = 2000". No perturbation is tuned until a cell fails. One larger declared
     perturbation, inside the bound, was checked for IPSI g+b (5.4) and did not reach detection.
 14. Which route takes the static calibration family past a departure with no code defect (5.1)?
-    Recommendation: the route 5.1 declares, which `pilots/static-1/route.md` recommends: the 27
-    rows gated at n = 2000 with correctly specified h and r at R = 8,000, a screen that refuses
-    only a row confirmed in the run's defect-suspect region, the conservative reading, and the
-    spline arm and law S at n = 8000 as readings with the stated limitation. It is predicted to
-    pass `ready()` with 1.000 and end with no defect suspect with 0.92 to 1.00. The earlier route
-    (spline h/r, S gated at n = 8000, any confirmed anti-conservative departure refusing) is
-    predicted to refuse: 0.000 to 0.37. If a reviewer rejects the learner change, the fallback is
-    route C of `route.md` (spline h/r gated at R = 4,000 under the new refusal, 0.82 to 0.98), which
-    certifies an SE known to be inconsistent on S and so needs that stated. A swap touches only the
-    calibration paragraphs of 5.1, the learner and calibration bullets and cost of 5.3, the
-    calibration sentence and cost of 5.4, the first bullet of 5.6, the docs line of 7, steps 5 and
-    7 of 8 PR 1, results item 5 of the header and this question.
+    Decided: the route 5.1 declares, which `pilots/static-1/route.md` recommends and Eric picked.
+    The 27 rows gate at n = 2000 with correctly specified h and r at R = 8,000, a screen refuses
+    only a row confirmed in the run's defect-suspect region, the conservative reading applies, and
+    the spline arm and law S at n = 8000 are readings with the stated limitations.
 
 ## Appendix A: how the numbers were computed
 
@@ -2008,20 +2099,26 @@ of 2.3; the limits of 5.3 come from `final3.py` in that mode (`f8_S_static_w*.tx
 M19 values, `family8_static.py` the static family pass of 5.3, `witness8.py` the `submodel_witness`
 sizing and `coverage_screen8.py` the coverage leg of 5.1's calibration screen. `bcell8.py` is the
 paired weighted-against-pooled check of the static-1 b-cell flags (5.3, `bcell8.txt`), `n8000_8.py`
-the same pairing on law S's calibration rows at n = 8000 (5.1, `n8000_8.txt`, writing
-`s8000_state.json`), `ready_predict8.py` the predicted `ready()` pass and run reading under the
-earlier route (spline h/r, law S gated at n = 8000; `ready_predict8.txt`; built on review 8's
-`ready_predict.py`), and `fittime8.py` the CPU time of an engine fit at n = 2000 and 8000
-(`fittime8.txt`). These four run the engine and the study modules of cleverly-tmle at 875a173 from a
-clean export of that commit (`git archive`), on `PYTHONPATH`; `bcell8.py` and `n8000_8.py` take the
-weighted tilts from `scripts/diag1-review/remedy.py`. `f8_S_static_w_q3hr.txt` and
-`own8_S_static_c4.txt` are `final3.py` and `ownsd.py` in weighted mode on q3+h1 and q3+r1 (5.3).
-`calib_correct_hr.py` compares correctly specified against spline h and r on the calibration rows
-(`calib_correct_hr.txt`); the route of 5.1 and its prediction come from `scripts/route/`
-(`route_read.py`, `pool8000.py`, `screen_vs_gate.py`, `route_predict.py`, with
-`pilots/static-1/route.md`), `route_predict.py` re-run as `rerun_route_predict.txt` (identical), and
+the same pairing on law S's calibration rows at n = 8000 (`n8000_8.txt`, writing
+`s8000_state.json`; those draws have no correctly specified arm, so 5.1 does not compare arms on
+them), `ready_predict8.py` the predicted `ready()` pass and run reading
+(`ready_predict8.txt`; built on review 8's `ready_predict.py`), and `fittime8.py` the CPU time of an
+engine fit at n = 2000 and 8000 (`fittime8.txt`). These four run the engine and the study modules of
+cleverly-tmle at 875a173 from a clean export of that commit (`git archive`), on `PYTHONPATH`;
+`bcell8.py` and `n8000_8.py` take the weighted tilts from `scripts/diag1-review/remedy.py`.
+`f8_S_static_w_q3hr.txt` and `own8_S_static_c4.txt` are `final3.py` and `ownsd.py` in weighted mode
+on q3+h1 and q3+r1 (5.3). `calib_correct_hr.py` compares correctly specified against spline h and r
+on the calibration rows (`calib_correct_hr.txt`); the route of 5.1 and its prediction come from
+`scripts/route/` (`route_read.py`, `pool8000.py`, `screen_vs_gate.py`, `route_predict.py`, with
+`pilots/static-1/route.md`), `route_predict.py` re-run as `rerun_route_predict.txt` (identical) and
+on review 9's pooled state as `route_predict_review9.txt` (run from `scripts/route/` with
+`PYTHONPATH=../plan`), `screen_exact82.py` (review 9's
+`screen_recompute.py` with the exact refusal boundaries of 5.1, `screen_exact82.txt`),
+`ipsi_r_size.py` (the IPSI calibration R of 5.4 by spread τ and c, `ipsi_r_size.txt`), and
 `ready_predict8.py --run-r 8000` gives the conservative reading's designed chances at R = 8,000
-(`ready_predict8_r8000.txt`). `make_rep37_fixture.py` writes the 4.1 tolerance fixture
+(`ready_predict8_r8000.txt`). Review 9's paired fits of law S and their readings (`paired_read.txt`,
+`tail_check.txt`, `pool_state.txt` with `review9_state.json`, and `r8000_c.txt`) are in
+`rows/X5/scripts/review9/`. `make_rep37_fixture.py` writes the 4.1 tolerance fixture
 (`s0_p1_rep37_gtilt.npz`) and checks it at both tolerances (`make_rep37_fixture.txt`). `family5.py`
 and `family5_static.py` read an own-SD collapse rule that the plan does not use, and are kept only
 for the record. Outputs are kept beside them (`f3_*.txt`, `own_*.txt`, `own3_*.txt` to `own6_*.txt`,
