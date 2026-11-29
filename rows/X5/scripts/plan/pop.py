@@ -5,11 +5,13 @@ Nuisances are arrays: G[w] = P(A=1|w); Q[w,a] = P(Z=1|a,w); B[i,a,z] = b(a,z,M_i
 H[i,a] = h(a|M_i,W_i); R[i,a,z] = r(z|a,M_i,W_i).  Conditional expectations are p-weighted
 group means over cells, so a 'correct' pseudo-regression is the exact conditional mean.
 """
+import os
 import numpy as np
 from numpy.polynomial.hermite_e import hermegauss
 from numpy.polynomial.legendre import leggauss
 
-GITER = 1
+GITER = 200
+PITER = 200  # Newton steps per tilt per pass (full backtracking solve)
 ex = lambda x: 1 / (1 + np.exp(-x))
 lg = lambda p: np.log(p / (1 - p))
 
@@ -54,16 +56,86 @@ def wls(X, y, w):
 
 
 def tilt(off, C, y, w, iters=200, tol=1e-14):
-    """Solve sum w C_k (y - expit(off + C beta)) = 0 by Newton in a rank-revealed (lstsq) basis."""
+    """Solve sum w C_k (y - expit(off + C beta)) = 0: Newton in a rank-revealed (lstsq) basis,
+    with backtracking on the quasi-binomial log-likelihood, as the shipped _newton_logistic
+    (fluctuation/iterative.py:1395) does.  `iters` Newton steps at most."""
+    if TILT_MODE == "engine":
+        # The engine's own solver at the engine's inner cap (ENGINE_INNER, 50 by default).  The
+        # Newton steps used are counted through NewtonDetail.observe, which runs once per step.
+        _STEPS[0] = 0
+        beta, ok, det = _newton_logistic(C, y, off, w, max_iter=min(iters, ENGINE_INNER), tol=max(tol, 1e-13))
+        TILT_SCORES.append(float(np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))) if iters > 1 else 0.0)
+        TILT_NEWTON.append(_STEPS[0])
+        TILT_FAIL.append(det.failure)
+        return beta
     beta = np.zeros(C.shape[1])
-    for _ in range(iters):
+
+    def loglik(b):
+        eta = off + C @ b
+        return np.sum(w * (y * eta - np.logaddexp(0, eta)))
+    ll = loglik(beta)
+    used = 0
+    for used in range(1, iters + 1):
         mu = ex(off + C @ beta)
         sc = C.T @ (w * (y - mu))
         if np.max(np.abs(sc)) < tol:
             break
         J = (C * (w * mu * (1 - mu))[:, None]).T @ C
-        beta += np.linalg.lstsq(J, sc, rcond=1e-12)[0]
+        step = np.linalg.lstsq(J, sc, rcond=1e-12)[0]
+        s = 1.0
+        scn = np.max(np.abs(sc))
+        for _ in range(60):
+            cand = loglik(beta + s * step)
+            if cand >= ll - 1e-15 * max(1.0, abs(ll)):
+                break
+            # The log-likelihood sum can lose the improvement to rounding when its terms are large;
+            # a step that lowers the score is then accepted on the score instead.
+            if np.max(np.abs(C.T @ (w * (y - ex(off + C @ (beta + s * step)))))) < scn:
+                break
+            s *= 0.5
+        beta = beta + s * step
+        llnew = loglik(beta)
+        stalled = llnew - ll <= 1e-16 * max(1.0, abs(ll)) and np.max(np.abs(s * step)) < 1e-12 * (1 + np.max(np.abs(beta)))
+        ll = llnew
+        if stalled:  # converged to machine precision: no further Newton step changes beta
+            break
+    TILT_SCORES.append(float(np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))) if iters > 1 else 0.0)
+    TILT_NEWTON.append(used)  # Newton steps this solve took (the step that found the score solved counts)
     return beta
+
+
+TILT_SCORES = []
+TILT_NEWTON = []
+# POP_TILT=engine: every tilt is the engine's own _newton_logistic (fluctuation/iterative.py) at
+# the engine's inner cap of 50 (POP_INNER overrides); TILT_NEWTON records the Newton steps each
+# solve used and TILT_FAIL its failure code. The default keeps the script's own solver with its
+# score-lowering acceptance.
+TILT_MODE = os.environ.get("POP_TILT", "score")
+TILT_FAIL = []
+if TILT_MODE == "engine":
+    import sys as _sys
+    _sys.path.insert(0, "/home/user/cleverly-tmle/src")
+    from cleverly.fluctuation import iterative as _it
+    from cleverly.fluctuation.iterative import _newton_logistic
+    ENGINE_INNER = int(os.environ.get("POP_INNER", "50"))
+    _STEPS = [0]
+    _observe = _it.NewtonDetail.observe
+
+    def _counting_observe(self, hessian):
+        _STEPS[0] += 1
+        return _observe(self, hessian)
+    _it.NewtonDetail.observe = _counting_observe
+
+
+BOUND = None  # lower bound on the denominators g, h, r (static) and h, r (IPSI); None = off
+
+
+def fl(x):
+    return x if BOUND is None else np.maximum(x, BOUND)
+
+
+def last_tilt_score(off, C, y, w, beta):
+    return np.max(np.abs(C.T @ (w * (y - ex(off + C @ beta)))))
 
 
 def gA(G, a):
@@ -97,7 +169,7 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
         else:  # Lemma 1: E[b c | Z=z, A=a', W]
             u = []
             for z in (0, 1):
-                c1 = gA(G, ap)[w] * qz(Q, z, ap)[w] * H[:, as_] / (gA(G, as_)[w] * R[:, ap, z] * H[:, ap])
+                c1 = gA(G, ap)[w] * qz(Q, z, ap)[w] * H[:, as_] / (fl(gA(G, as_))[w] * fl(R[:, ap, z]) * fl(H[:, ap]))
                 u.append(cm(L, B[:, ap, z] * c1, "waz")[:, ap, z])
             du.append(u[1] - u[0])
     K = len(blocks)
@@ -105,7 +177,7 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
     if L.hasZ and target:
         HZ = np.zeros((K, L.nw, 2))
         for k, (ap, as_) in enumerate(blocks):
-            HZ[k, :, ap] = du[k] / gA(G, ap)
+            HZ[k, :, ap] = du[k] / fl(gA(G, ap))
         C = HZ[:, w, A].T
         eps = tilt(lg(Q[w, A]), C, Z.astype(float), p)
         Qt = ex(lg(Q) + np.einsum("k,kwa->wa", eps, HZ))
@@ -116,8 +188,8 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
             if a != ap:
                 cols.append(np.zeros(len(p)))
                 continue
-            ratio = qz(QQ, z, ap)[w] / R[:, ap, z] if L.hasZ else 1.0
-            cols.append(ratio * H[:, as_] / H[:, ap] / gA(G, as_)[w])
+            ratio = qz(QQ, z, ap)[w] / fl(R[:, ap, z]) if L.hasZ else 1.0
+            cols.append(ratio * H[:, as_] / fl(H[:, ap]) / fl(gA(G, as_))[w])
         return np.stack(cols, 1)
 
     Bt = B.copy()
@@ -141,9 +213,9 @@ def static_fit(L, nu, blocks, pwrong=False, ustyle="plan", target=True, return_p
             V = cm(L, Yt, "wa")
         Vs = V[:, as_]
         if target:
-            HM = (A == as_) / gA(G, as_)[w]
+            HM = (A == as_) / fl(gA(G, as_))[w]
             e = tilt(lg(V[w, A]), HM[:, None], Yt, p)[0]
-            Vs = ex(lg(V[:, as_]) + e / gA(G, as_))
+            Vs = ex(lg(V[:, as_]) + e / fl(gA(G, as_)))
         th.append(np.sum(L.pw * Vs))
         parts.append((Yt, V))
     if return_parts:
@@ -228,10 +300,10 @@ def ipsi_fit(L, nu, deltas, pwrong=False, target=True, tilt_g=True, max_iter=200
         return np.stack(c, 0)
 
     def bcols(GG, QQ, a, z):
-        rat = (qz(QQ, z, a)[w] / R[:, a, z]) if L.hasZ else np.ones(n)
+        rat = (qz(QQ, z, a)[w] / fl(R[:, a, z])) if L.hasZ else np.ones(n)
         c = [rat]
         for d in deltas:
-            c += [Jd(GG, d)[w, a] * rat, gA(gd(GG, d), a)[w] / H[:, a] * rat]
+            c += [Jd(GG, d)[w, a] * rat, gA(gd(GG, d), a)[w] / fl(H[:, a]) * rat]
         return np.stack(c, 1)
 
     def scores(GG, QQ, BB, UBB):
@@ -257,18 +329,18 @@ def ipsi_fit(L, nu, deltas, pwrong=False, target=True, tilt_g=True, max_iter=200
                 G = ex(lg(GG0) + gcols(G, UB) @ gam)
             Ucur = ut(B, Q)
             uc = ucols(G)
-            kap = tilt(lg(UB[w, A]), uc[:, w, A].T, Ucur[np.arange(n), A], p, iters=1)
+            kap = tilt(lg(UB[w, A]), uc[:, w, A].T, Ucur[np.arange(n), A], p, iters=PITER)
             UB = ex(lg(UB) + np.einsum("k,kwa->wa", kap, uc))
             if L.hasZ:
                 qc = qcols(G)
-                al = tilt(lg(Q[w, A]), qc[:, w, A].T, Z.astype(float), p, iters=1)
+                al = tilt(lg(Q[w, A]), qc[:, w, A].T, Z.astype(float), p, iters=PITER)
                 Q = ex(lg(Q) + np.einsum("k,kwa->wa", al, qc))
             Cb = np.zeros((n, 1 + 2 * len(deltas)))
             for a in (0, 1):
                 for z in zs:
                     m = (A == a) & (Z == z)
                     Cb[m] = bcols(G, Q, a, z)[m]
-            be = tilt(lg(Bobs(L, B)), Cb, L.by, p, iters=1)
+            be = tilt(lg(Bobs(L, B)), Cb, L.by, p, iters=PITER)
             Bn = B.copy()
             for a in (0, 1):
                 for z in (0, 1):

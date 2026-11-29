@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 4, 2026-11-29
+Rev 5.2, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -319,16 +319,24 @@ Nothing in it concerns several bounds, choosing a bound, or a curve.
      directly on the unclipped functions, such as a bound on $P_0[(\bar Q^r_n - \bar
      Q^r_0)(g_n - g_0)]$, is not monotone under the clip and does not transfer. $R_{3,n} = (P_n -
      P_0)\{D_{H^r_n}(\bar g^*_n) - D_{H^r_0}(\bar g_0)\}$ is an empirical-process term, not a
-     norm product. It needs $L_2$ consistency of $D_{H^r_n}(\bar g^*_n)$, which steps 1-3 give,
-     together with cross-fitting or a Donsker class. Clipping is 1-Lipschitz, so a Donsker class
-     of $g_n$ stays Donsker after the clip, and a cross-fitted fit stays cross-fitted. The
+     norm product. It needs $L_2$ consistency of $D_{H^r_n}(\bar g^*_n)$, which steps 1-3 give
+     under step 2's assumed rate of the learner on the clipped index, together with
+     cross-fitting or a Donsker class that covers both nuisances in $D_{H^r_n}$: $g_n$ and the
+     reduced learner $\bar Q^r_n$ fitted on the clipped index. For $g_n$ the clip preserves
+     either: clipping is 1-Lipschitz, so a Donsker class of $g_n$ stays Donsker after the clip,
+     and a cross-fitted fit stays cross-fitted. The clip says nothing about $\bar Q^r_n$, whose
+     class (or cross-fitting) on the clipped index is an **assumption at that bound**, like
+     step 2's rate. Given both, $1/x$ is Lipschitz on $[\delta, 1]$ and products and sums of
+     uniformly bounded Donsker classes are Donsker, so the class of $D_{H^r_n}(\bar g^*_n)$ is
+     Donsker (with $\epsilon$ in a bounded interval). The
      comparison also does not run through the final clip alone: the clipped fit has its own
      $\epsilon$, so the chain is the clipped initial $g$, then the refit $Q_r$ on
      the clipped index (step 2), then $\epsilon = O_P(n^{-1/2})$ from the bounded score, then
      the final clip (step 1).
 
   Lemma 2 then covers the point under the conditions at that bound: the norm-product form for
-  $R_{1,n}$ and $R_{2,n}$, and $L_2$ consistency with cross-fitting or a Donsker class for
+  $R_{1,n}$ and $R_{2,n}$, and $L_2$ consistency with cross-fitting or a Donsker class of $g_n$
+  and of the reduced learner on the clipped index (the latter an assumption at that bound) for
   $R_{3,n}$. This includes a bound that touches $g_0$ ($l = g_0(1 \mid W)$ on a set of positive mass). There the
   bounded score is kinked at $\epsilon = 0$, and the rows of the touching set where $\epsilon H <
   0$ drop out of both the score's derivative and the estimator's; with $H = H^r_0$ the two
@@ -488,7 +496,10 @@ The MSM half is moot (section 1).
   item 6 pins all three.
 - `positivity.py:1535-1538`, the `truncation_curve` docstring. Add the `AdaptiveIPTW` paragraph of
   2.4: each point is the fit at that bound; at a bound that leaves $g_0$ unclipped WP302 Lemma 2
-  covers the point under the conditions at that bound, and at a bound that clips $g_0$ the point is a
+  covers the point under the conditions at that bound (the norm-product form for $R_{1,n}$ and
+  $R_{2,n}$, with the learner's rate on the clipped index as an assumption; for $R_{3,n}$,
+  cross-fitting or a Donsker class of $g_n$ and of the reduced learner on the clipped index, the
+  latter an assumption at that bound), and at a bound that clips $g_0$ the point is a
   truncated functional of the package's, with no limit claim and no source; the curve makes no
   joint statement across bounds and names no preferred bound; intervals appear only on a known
   complete-data mechanism, at the admitted pairs. The paragraph says what the evidence is: the
@@ -805,9 +816,12 @@ shift of +0.005 left it with no R) and is not the declared rule.
 **Sizing rule (declared).** At the end of each stage, on the readings above:
 
 1. *Defect trigger.* A row whose paired interval lies wholly outside $[-0.01, 0.01]$ is a defect
-   suspect of the repeat rule, and it is diagnosed before the declaration commit. Under H2 the
-   median moves an SE ratio by well under 0.01 (2.3; review 2 read +0.0003 for `ate` and +0.0001
-   for `ey1`).
+   suspect of the repeat rule. Under H2 the median moves an SE ratio by well under 0.01 (2.3;
+   review 2 read +0.0003 for `ate` and +0.0001 for `ey1`), so the trigger stops the procedure at
+   the stage where it fires (step 5): no R is declared, and the plan returns to review with the
+   readings and a diagnosis of the row. At stage 1 that means stage 2 does not run on the
+   trigger's account: more frames would only sharpen an interval that already excludes the
+   band H2 predicts. At stage 2 it is read on all 12,000 frames, with the same consequence.
 2. *Shift only where resolved.* $z_j = y_j + d_j$ where the paired 99% interval of $d_j$ excludes 0,
    and $z_j = y_j$ elsewhere.
 3. *R.* `per_arm_replicates` of `tests/studies/mtp_study_tools.py` over the 7 distinct cells at
@@ -820,19 +834,81 @@ shift of +0.005 left it with no R) and is not the declared rule.
    larger of the two R values that exist.
 4. *Duplicate check.* At the declared R, on the readings $z_j$ and pilot size $P$, the check of
    the next paragraph must reach 0.95.
-5. *Stops.* No R from step 3 after stage 1 runs stage 2. No R after stage 2, or a check below
-   0.95 at any stage, marks the family a suspect: the study is not declared, nobody picks an R by
-   hand, and the plan returns to review with the readings.
+5. *Stops.* No R from step 3 after stage 1 runs stage 2, unless step 1 fired. The defect
+   trigger at either stage, no R after stage 2, or a check below 0.95 at any stage marks the
+   family a suspect: the study is not declared, nobody picks an R by hand, and the plan returns
+   to review with the readings.
+6. *Diagnosis triggers.* When step 5 does not stop, the stage that ends the procedure has
+   declared an R, and two readings are then diagnosed before the declaration commit (below).
+   Neither is a stop, and neither changes R.
 
-The arm-pooled screen ($\lvert z_j - 1 \rvert \le 2.576\,\sigma_P + 0.01$) and `OFF_MEAN`
-($\lvert \text{mean} - 1 \rvert < 0.015$) are recorded beside R, and neither is a stop. Both test
-whether exchangeable arms agree on one ratio, which 7 distinct estimands need not do. At
-$P = 14{,}000$ the screen's half-width is 0.0265, so a cell whose true ratio is 0.970, which passes
-at a feasible R, would fail it. The failures a stop must catch are a cell that the band cannot
-certify, which step 3 reports as no R, and a defect of the repeat rule, which step 1 reports. The
-single-draw readings are the gate study's registered cells, which passed their own gate, and
-X81 does not re-gate them. No threshold, margin or verdict changes: the band, the family and
-per-cell targets and the red-row reading are those of the shared rule.
+**Diagnosis of a confirmed departure (declared).** `guide/studies.md` "Sizing" requires, for the
+per-arm fallback this rule uses, that a confirmed departure be diagnosed before the declaration,
+and the module says the same of its screen ("An arm outside the band is diagnosed alone",
+`mtp_study_tools.py`, module docstring). The plan declares the guide's reading of "confirmed":
+
+- *Cell trigger.* A distinct cell is diagnosed when the 99% interval of the reading of any of its
+  rows, $z_j \pm 2.576\,\sigma_P$ with $\sigma_P$ the module's `pilot_sigma(P)`, excludes 1.
+  This is stricter than the module's screen ($\lvert z_j - 1 \rvert \le 2.576\,\sigma_P +
+  0.01$, `screen_half_width`), which tests the same thing with 0.01 of slack. Both test each
+  cell against 1, not the cells against each other: neither is an exchangeability test, and the
+  exchangeability assumption sits only in the pooled rule (`tau_from_pilot`), which no longer
+  sizes R.
+- *Family trigger.* The family is diagnosed when the mean of the 20 readings $z_j$ departs from 1
+  by `OFF_MEAN` (0.015) or more.
+- *Why neither is a stop.* Both protected the pooled rule from a mis-sized family: an outlying
+  cell drags the pooled predictive. `per_arm_replicates` predicts each cell from its own reading,
+  so a departed cell is sized for its own reading and that protection is moot. What remains is
+  the guide's requirement that nobody size a cell confirmed off 1 without looking at why.
+- *What the diagnosis reads*, per triggered cell and from the committed sizing replicates: the
+  cell's single-draw SE ratio and its 99% interval on the gate's 2,000 frames and on the $F$ fresh
+  frames separately, and on all $P$; its coverage reading on the $P$ frames; the paired $d_j$
+  and its interval; and, for the family trigger, whether the mean departure is shared by every
+  distinct cell or carried by one. It then checks that the sizing stage's single-draw fits are
+  called as the gate calls them (the same `FITS` entries, keys and base seed) and that no fresh
+  frame repeats a gate frame.
+- *Defect.* A defect is a cause the diagnosis names in code or design: the sizing fits or
+  readings do not reproduce the gate's (fix the sizing code and rerun the stage that ran, on
+  the same frames and under this same declared procedure); a departure carried by $d_j$, which beyond $\pm 0.01$ is
+  already the defect trigger and within it is a defect only if the diagnosis traces it to the
+  repeat rule; or a defect of the single-draw estimator. The last two return the plan to review,
+  and a single-draw defect goes to the `adaptive-iptw` gate's owner, since X81 cannot size a
+  repeated cell on a defective base.
+- *Finite-sample (inherited) departure.* The departure sits in the single-draw reading, the fresh
+  frames reproduce it within their interval, $d_j$ is unresolved or within $\pm 0.01$, and no
+  defect is found. The declaration records the cell, its readings and "no defect found; cause not
+  established", since no declared reading separates a finite-sample SE bias from a
+  variance-estimator defect, and states that
+  this is a reading about the `adaptive-iptw` gate's cell for that gate's owner. It does not
+  re-gate the cell or change its verdict. The cell stays in the family and in
+  `per_arm_replicates` (`guide/studies.md` "Red cells": no dropping), the declaration proceeds
+  at the R of step 3, and the study's row is read under the declared red-row reading below.
+- *A departure the fresh frames do not reproduce* (the gate's reading lies outside the fresh
+  frames' 99% interval, or the reverse) is recorded with both readings. With no defect found it
+  is treated as the finite-sample case, since the pooled $z_j$ already weights both.
+
+No threshold, margin or verdict changes: the band, the family and per-cell targets, the R rule,
+the P(no R) figures and the red-row reading are those of the shared rule and of this section.
+The simulated operating characteristics below assume no diagnosis finds a defect, as they assume
+H2 for the defect trigger. A diagnosis is the expected case, not an alarm: among the simulated
+runs that end with an R, at least one cell triggers in 370 of 491 (75%) under the moment truth,
+411 of 461 (89%) under τ80 and 369 of 402 (92%) under flat, and the family trigger in 40, 19 and
+11 (`rem3_sizing_design.py`, `SIMS=500`). At 4,000 to 12,000 fresh frames the interval is
+narrow enough to confirm departures of 0.02 to 0.03 that the band still certifies.
+
+*At today's readings.* `ey_s` (single-draw 0.9695, targeted and one-step) already triggers at
+stage 1: at $P = 6{,}000$, $\sigma_P = 0.0098$ and its interval is [0.944, 0.995]
+(`review4_checks.py`; `rem3_sizing_design.py` prints the triggered rows). Its diagnosis reads
+whether the 4,000 fresh frames reproduce a ratio near 0.97, whether $d_j$ for the two
+`ey_s` rows is resolved (H2 predicts not), and whether the `ey_s` coverage reading on
+the $P$ frames is consistent with an SE about 3% short. If they do and no defect is found, the
+declaration records `ey_s` as an inherited finite-sample departure of the gate's `ey_s` cells,
+for that gate's owner, and R stays at the rule's 13,200 (lowest cell pass 0.972). The repeated
+`ey_s` rows are then expected to read near 0.97, which passes the band at that R. If stage 2
+ran on readings like today's, the interval at $P = 14{,}000$ ($\sigma_P = 0.0064$) would also
+exclude 1 for four more distinct cells: `ey1`, `ate` (with `rr` and `or`) and `ate_s`, which
+read 1.018 to 1.025, and `ey_d`, which reads 0.976. Each would be diagnosed the same way. The
+family trigger does not fire at today's readings (mean 1.002).
 
 *The check* keeps the joint bootstrap covariance of the readings (scaled by $2{,}000/P$), gives
 each distinct cell its own departure with $\tau$ at its 80% upper bound under the correlated noise
@@ -860,8 +936,9 @@ fits, one thread, `rows/X81/proto/rem3_timing.py`), 8.62 s.
 | **4,000 then 8,000** | τ80 / flat | 0.078 / 0.196 | 0.029 / 0.039 | 19,837 / 21,510 | 13.2 / 16.1 |
 
 A single stage of 1,000 to 6,000 frames that kept the screen and `OFF_MEAN` as stops, tried
-first with the same script, ended with no R in 0.12 to 0.65 of runs under every truth, and the
-two pooled-arm tests caused most of those stops once $F$ exceeded 2,000. The declared criterion, which the design test asserts before the declaration: P(no R) below 0.05
+first with the same script, ended with no R in 0.12 to 0.65 of runs under every truth, and those
+two tests caused most of those stops once $F$ exceeded 2,000: with more frames they confirm
+departures that the band can still certify. The declared criterion, which the design test asserts before the declaration: P(no R) below 0.05
 under the moment truth, and P(no R) below 0.05 under every truth among the runs whose true
 ratios all lie inside [0.95, 1.05]. Only 4,000 then 8,000 meets both. The unconditional no-R rate
 under τ80 and flat (0.078, 0.196) comes from truths with a cell outside [0.95, 1.05] (8.8% and
@@ -875,7 +952,7 @@ Under the moment truth the declared procedure gives R with mean 16,165, SD 7,616
 95th percentiles 7,200, 14,400 and 31,600. Stage 2 runs in 8.2% of runs. The realised family pass
 probability at the declared R, under the simulated truth, averages 0.991 (0.983 under τ80). At
 today's readings, if the stage reproduced them exactly, stage 1 would give R = 13,200 (family
-0.953, lowest cell 0.972), the 20-row pooled rule would give no R, and the check would read 0.987. The
+0.953, lowest cell 0.972) with `ey_s` diagnosed, the 20-row pooled rule would give no R, and the check would read 0.987. The
 coverage leg does not bind: the gate's single-draw coverage readings are 0.940 to 0.955, and the
 99% half-width of a coverage reading is 0.0066 at R = 7,200 (the 5th percentile), so each
 interval lies inside [0.92, 0.98].
@@ -885,7 +962,7 @@ Output (`SIMS=0` prints the first block; `SIMS=500 SCEN=<case>` the rest; abridg
 ```
 gate readings: min 0.9695 max 1.0246; groups 7; sims 0; tau moment estimate 0.0160
 per_arm_replicates at the 2,000-draw input alone: R None, family at R_MAX 0.8978
-the procedure at today's readings and a pilot of 6000: R 13200 (ok); pooled 20-row rule R None; duplicate check at R 0.9874
+the procedure at today's readings and a pilot of 6000: R 13200 (ok (diagnose ey_s__known_regimes, ey_s__one_step_known_regimes)); pooled 20-row rule R None; duplicate check at R 0.9874
 --- taumom: H2, truth shrunk at the moment tau; stages (4000, 8000)
 P(no R) 0.018; P(no R | every true ratio in [0.95, 1.05]) 0.010 (P(sizeable) 0.984); P(second stage) 0.082; R mean 16165 sd 7616 q05/50/95 [7200, 14400, 31600]; expected sizing 11.1 CPU-h (stage 1 9.6); realised family pass mean 0.991
 --- tau80: H2, truth shrunk at tau 0.030 (80% bound); stages (4000, 8000)
@@ -909,9 +986,9 @@ before the run:
 
 - *calibration*: a red calibration row is a finite-sample red only when the 99% interval of its
   SE ratio contains 1, its coverage interval contains 0.95 or lies inside [0.92, 0.98], and the
-  diagnosis finds no defect; it then goes to `reporting` with an owner. In addition, a red row
-  whose sizing-stage paired interval lies wholly outside $[-0.01, 0.01]$ is a defect suspect,
-  whatever its other readings. The 99% half-width of an SE ratio at R is $2.576 \times 0.0174
+  diagnosis finds no defect; it then goes to `reporting` with an owner. No declared row has a
+  sizing-stage paired interval wholly outside $[-0.01, 0.01]$, because the defect trigger stops
+  the procedure before any declaration. The 99% half-width of an SE ratio at R is $2.576 \times 0.0174
   \times \sqrt{2{,}000/R}$, below 0.035 for every R of 3,600 or more, and `per_arm_replicates`
   over 7 cells returns no R below that (a perfectly calibrated cell passes with 0.95 at 2,400,
   and 7 such cells with 0.70). At the planning R of 16,400 it is 0.0157, so a red row reads above
@@ -984,7 +1061,10 @@ Check the rate at the first checkpoint.
 | `ma_regime_crossfit` | MA (missing treatment and outcome), n = 7,000 | regime `d`, saturated factor learners, ten folds | 800 | `bias/ey_d__regime_missing_treatment_crossfit` (positive) |
 
 Each n matches the gate study's sibling in-sample or cross-fitted scene (`N_RM = 3,000`,
-`N_MA_CF = 7,000`, `canonical_adaptive_iptw.py:108-110`), so that the readings are comparable. The
+`N_MA_CF = 7,000`, `canonical_adaptive_iptw.py:108-110`). The necessity row reads the same
+perturbed fit as the gate's in-sample `rm_d` necessity row, so those readings are comparable. The
+bias rows read the saturated fit (i), while the gate's `ey_d__insample_regime_missing` reads the
+perturbed fit, so those are not. The
 size of MA comes from its own design argument, that the leave-two-out complements must hold every
 class of three factors, and is not copied as an R. The degrees are `DEGREE["rm"] = 2` and
 `DEGREE["ma"] = 2`.
@@ -1004,8 +1084,37 @@ untargeted-to-targeted SD ratio 1.235, so the untargeted arm's standardized bias
 its own SD, and the targeted arm's is $1.8 \times 10^{-13}$. The planning power to fail at
 R = 800 is 1.000 (`sizing.control_fail_power(800, 0.899)`; also 1.000 at 400). The X81 design
 test computes the same quantities with a cross-fitted spec of the population model and gates the
-power at the declared floor. The targeted row must pass. A control that does not fail is a defect suspect. No interval ships, so the study has
-no calibration cell and needs no linear-remainder cell (`guide/science.md`).
+power at the declared floor. The targeted row must pass. A control that does not fail is a defect suspect.
+
+*Measured (design review of PR 2, 2026-11-29).* The first-order argument is not exact. On 40 paired
+draws the cross-fitted mean(U − T) is −0.0206 and the in-sample one −0.0217 on the same frames
+and seeds (each ± 0.0002), the Jensen term of the held-out 1/ĝ; their ratio is 0.9475 ± 0.0038.
+Scaled by the gate's committed in-sample reading (1.132 at R = 800, SE 0.028), the expected
+cross-fitted displacement is **1.073 ± 0.027** (`MEASURED_DISPLACEMENT`,
+`MEASURED_DISPLACEMENT_SE`), a margin of 0.07 SD over the 1.0 floor with a one-sided 95% lower
+bound of 1.03: the prediction's uncertainty is the size of the study's own estimation SD. The
+population model's SD ratio (1.235) and paired variance (0.473) treat ĝ as fixed and are
+conservative upper bounds: the committed in-sample `rm_d` rows give 0.943 and 0.0042, the
+cross-fitted probe 0.947 and 0.0037, so the declared control b of 0.899 is a lower bound
+(measured about 1.13). The design test asserts the model values as the model's, checks that they
+bound the measured ones, and asserts the untargeted error is negative. The sizing rule reads the
+measured displacement beside the model's paired variance (a bound): the floor holds with 0.978 at
+R = 800 and 0.923 at 400, so the floor needs 800 too. At the measured paired variance the point
+value gives 0.997, and the predictive probability with the 0.027 SE gives 0.972. The first-order
+1.110 is kept only where the design test reproduces this plan's reading.
+**A red displacement stays a defect suspect, never a finite-sample red.** With no defect, a red
+has predictive probability **about 0.03** (0.028; 0.003 at the point value). Near the floor the
+estimate's SD is 0.025, so the 99% interval of any red ends below 1.065: it excludes the point
+prediction, not its lower bound 1.03, so a diagnose-first clause ("a red whose 99% interval
+reaches the prediction's lower bound") would fire. It is rejected on merit. It would excuse every
+red reading in about [0.97, 1.0), which is where a defect that removes a tenth of the displacement
+(one of ten folds without the perturbation) reads: it would excuse that defect's red with
+probability about 0.41, some fifteen times the 0.028 false-suspect rate it saves. A defect suspect
+is diagnosed anyway (paired arms on fresh seeds); one whose diagnosis finds no defect is a design
+red, rerun under a fresh declaration that records the corrected prediction, never an owner row.
+The strict reading costs a cheap diagnosis 3% of the time.
+`test_a_red_displacement_stays_a_defect_suspect` pins the choice. R, n, the floor and the cells
+are unchanged. No interval ships, so the study has no calibration cell and needs no linear-remainder cell (`guide/science.md`).
 
 **Sizing.** Each bias row at b = 0 has a pass probability of 1.000 at R = 800. The 4 positive bias
 rows and 1 necessity row together have a family probability of 1.000. R = 400 would give 0.985 per
@@ -1017,9 +1126,11 @@ row and 0.926 for the five rows ($0.9847^5$), and the composite-l3 history
 **Red-cell reading.** The bias and necessity readings of 5.1, with the predicted b computed by the
 design test from the exact law (b ≈ 0 for fit i).
 
-**Budget.** The smoke `rm` cross-fit costs 0.68 s per fit, two fits per draw. The `ma` cross-fit
-at n = 7,000 costs 1.57 s. The work is 800 × (1.36 + 1.57) s, about 0.65 CPU-h, or 0.72 CPU-h at
-the one-thread factor 1.10. The declared budget is 1.5 times that, **1.1 CPU-hours**.
+**Budget.** Measured at the declaration (single thread, median of five draws): `rm_cf` 0.44 s,
+`rm_cf_perturbed` 0.51 s, `ma_regime_cf` 0.89 s per fit; the design review reproduced them. The
+work is 800 × (0.44 + 0.51 + 0.89) s plus the primary's 1,000 × 0.44 s, about 0.53 CPU-h. The
+declared budget is 1.5 times that, rounded up to a tenth, **0.8 CPU-hours** (`BUDGET_CPU_HOURS`;
+plan rev 5.1 declared 1.1 from smoke timings of 0.68 s and 1.57 s).
 
 **Where it runs.** Python only. Cloud: about 0.2 h of work plus 1 h of setup. Local: the queue wait
 plus about 0.2 h. Go local if the local Study queue can start it within an hour without Eric,
@@ -1116,7 +1227,7 @@ lists, runs `python -m tests.prose`, `nox -s docs` and `ruff format` over the tr
 | same | 2 | S9 and S11 rows (132, 134): "in sample and cross-fitted, also with missing data"; the evidence table row for `test_adaptive_iptw_regimes.py` (no longer "refused"); Validation names the new study |
 | same | 3 | a new subsection "Repeated splits" under Contract: the rule, the three-step argument of 2.3, the H2 statement, the band, and the refusals of joint objects; the S5 row's interval note; the result-surface table rows for `covariance`, `contrast` |
 | same | 3 | the `repeats` seed convention of 2.3 (the reduced regression takes the estimator's `random_state`) in the new subsection |
-| same | 4 | the targeting row (`adaptive-iptw.md:112`): Lemma 2's conclusion needs $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ to be $o_P(n^{-1/2})$, which needs $\bar g^*_n \to \bar g_0$, so "the converged loop is covered" becomes "the converged loop is covered under the conditions at the fitted bound"; the base-result row's locators become Lemma 1, p. 27 and Lemma 2, p. 28, read first-hand. "Three defects of WP302" (284-290) adds the two print errors of `rows/X81/sources.md` (Lemma 1's proof sign; $\bar Q^r_n$ for $\bar Q^r_{0,n}$ in Lemma 2's $R_{1,n}$) as rows that change no formula, and becomes "Defects of WP302", with the one link to it (`adaptive-iptw.md:113`) updated. A truncation-curve paragraph: the curve is descriptive, Lemma 2 covers a point only at a bound that leaves $g_0$ unclipped, under the conditions at that bound (the norm-product form for $R_{1,n}$ and $R_{2,n}$, with the learner's rate on the clipped index as an assumption; $L_2$ consistency with cross-fitting or a Donsker class for $R_{3,n}$; the four steps of 2.4; the remark after Theorem 1, p. 6, is the paper's only bound), the calibration cells measured inert bounds only, so at a touching pair the interval rests on that derivation, and the disclaimer of 5.3 |
+| same | 4 | the targeting row (`adaptive-iptw.md:112`): Lemma 2's conclusion needs $R_{1,n}$, $R_{2,n}$, $R_{3,n}$ to be $o_P(n^{-1/2})$, which needs $\bar g^*_n \to \bar g_0$, so "the converged loop is covered" becomes "the converged loop is covered under the conditions at the fitted bound"; the base-result row's locators become Lemma 1, p. 27 and Lemma 2, p. 28, read first-hand. "Three defects of WP302" (284-290) adds the two print errors of `rows/X81/sources.md` (Lemma 1's proof sign; $\bar Q^r_n$ for $\bar Q^r_{0,n}$ in Lemma 2's $R_{1,n}$) as rows that change no formula, and becomes "Defects of WP302", with the one link to it (`adaptive-iptw.md:113`) updated. A truncation-curve paragraph: the curve is descriptive, Lemma 2 covers a point only at a bound that leaves $g_0$ unclipped, under the conditions at that bound (the norm-product form for $R_{1,n}$ and $R_{2,n}$, with the learner's rate on the clipped index as an assumption; $L_2$ consistency with cross-fitting or a Donsker class of $g_n$ and of the reduced learner on the clipped index for $R_{3,n}$, the latter an assumption at that bound; the four steps of 2.4; the remark after Theorem 1, p. 6, is the paper's only bound), the calibration cells measured inert bounds only, so at a touching pair the interval rests on that derivation, and the disclaimer of 5.3 |
 | same | 4, 5 | result-surface rows 312 and 315 |
 | `docs/technical-reference/scope-and-refusals.md` | 2, 3, 4, 5 | delete R17 (267), R16 (266), the `truncation_curve` row (279); fix the simulated-confounding row (282), which wrongly names X82 part F, to the R3 MSM redirect; add the band-preflight refusal. The natural-course axis needs no row: the shipped `_refuse_natural_course` covers it |
 | `docs/technical-reference/natural-extension-verdicts.md` | 2, 3 | (am) and (ao) (73, 75): cross-fitted with missing data; a new verdict for "the median over repeated splits under `AdaptiveIPTW`" with base, steps, conditions and status; the conditions table rows (120-122) |
@@ -1144,10 +1255,13 @@ study modules join the evidence area that already lists `canonical_adaptive_iptw
 3. **PR 3, part (a).** Its implementation can proceed in parallel with PR 2's study. It merges after
    PR 2, because both edit `iptw.py`'s refusal block (243-258, 427-428), `_support_rows.py`
    `_adaptive_iptw_rows`, `test_adaptive_iptw_refusals.py`, `scope-and-refusals.md` and the X81
-   table. Run sizing stage 1 (and stage 2 only if stage 1 gives no R), apply the sizing rule of
-   5.1 with its duplicate check at the R it returns, then the declaration commit at that R, with
-   the design test's simulated no-R probability, then `adaptive-iptw-repeats`. A stop of the rule
-   returns the plan to review before any study replicate runs.
+   table. Run sizing stage 1 (and stage 2 only if stage 1 gives no R and the defect trigger did
+   not fire), apply the sizing rule of 5.1 with its duplicate check at the R it returns, diagnose
+   each cell and the family that the diagnosis triggers of 5.1 name (`ey_s` at today's readings)
+   and record the result, then the declaration commit at that R, with
+   the design test's simulated no-R probability, then `adaptive-iptw-repeats`. A stop of the rule, or a
+   defect the diagnosis traces to the repeat rule or the single-draw estimator, returns the plan
+   to review before any study replicate runs.
 4. **PR 4, part (c).** After PR 3, so that its tests cover a repeated curve (4.4 item 1) in the PR
    that adds the curve. It touches `positivity.py`, and so does nothing else in X81.
 5. **PR 5, part (d)**, the study-route fallthrough and the roadmap removal. Last, because it

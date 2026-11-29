@@ -1,0 +1,4 @@
+replicate 37 pass 0: s/s_max [1.000e+00 1.908e-01 4.139e-17 0.000e+00 0.000e+00], keep 2, converged True, code None, largest score 1.31e-16
+replicate 37 pass 1: s/s_max [1.000e+00 1.453e-01 1.161e-02 2.915e-04 8.527e-07], keep 5, converged True, code singular_hessian, largest score 3.94e-13
+S0 p1 pass 0, 1000 fits: directions kept [2]; smallest kept s/s_max 1.85e-01; largest dropped 4.98e-17; largest score 1.11e-12; converged 1000; codes {None: 1000}
+S0 p1 pass 1, 1000 fits: directions kept [5]; smallest kept s/s_max 3.13e-07; largest dropped 0.00e+00; largest score 9.34e-13; converged 1000; codes {None: 987, 'singular_hessian': 13}

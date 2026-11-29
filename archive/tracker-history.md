@@ -460,6 +460,32 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X80 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 101 | X80 Ratio trimming on the hazard path | claimed 2026-11-29; roadmap X80, refusal R-d1. Plan rev 6 `rows/X80/plan.md` (each regimen its own walk under a trim; study R = 1,200) (lmtp per-node trim carried to the hazard clever covariate; study `option-ratio-trim-hazard`); reviews `plan-review.md` (1 blocker, 3 majors), `plan-review-2.md` (2 majors) and `plan-review-3.md` (minors only), resolved; sources `rows/X80/sources.md` (plans #932: no source trims hazard weights) | cloud thread "Plan X80 ratio trimming on hazard path" | cleverly-tmle PR #892 in CI, merges on green (study `option-ratio-trim-hazard` registered: 57/57 cells pass, support rows `G65`; implementation reviews 1 to 4 and design reviews 1 to 4 done) |
+
+### X116 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 86 | X116 Technical reference: method pages | all five PRs merged (cleverly-tmle #807, #808, #809, #810, #812); plan `rows/X116/plan.md` | none | W1 delivered in cleverly-tmle #891 (X6 bootstrap registration); close-row X116 |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D11 | X116 Technical reference: method pages | docs | all five PRs merged; W1 delivered in #891; close-row next |
+
+### X128 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 107 | X128 Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | claimed 2026-11-29. Plan rev 4 `rows/X128/plan.md` (reviews `plan-review.md` 4 majors, `plan-review-2.md` 1 major, `plan-review-3.md` minors only; all adopted). Implementation on cleverly-tmle `claude/project-thread-4ap9ln` @ 827dc80: function, plan, result classes, module and assessment family renamed, no deprecated alias; the study `variable-importance` keeps its slug and artifacts; notebook re-executed. Reviews `impl-review.md` (2 majors) and `docs-review.md` (3 majors) remediated; `impl-review-2.md` verdict merge | cloud thread "Rename variable importance to rank_exposures" | cleverly-tmle PR #889 open: admin-merge on green CI; then close-row |
+
+- 2026-11-29 06:0x: X128 opened by the coordinator from Eric's request (rename `variable_importance` to `rank_exposures`, with a docs review); plan rev 1.
+- 2026-11-29 06:2x: X128 plan review 1 (amend then implement: 4 majors) adopted as plan rev 2; implementation started.
+- 2026-11-29 07:0x: X128 plan rev 4 (review 3 minors only); implementation, docs and repeat reviews done (verdict merge); cleverly-tmle PR next.
+
 ### X125 (closed 2026-11-29)
 
 | order | row | status | owner | next step |

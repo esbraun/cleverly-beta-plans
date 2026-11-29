@@ -1,8 +1,9 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 2.2, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
+Rev 2.4, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
 `plan-review-3.md` with verdict "implement"; each review's remediation table says where its
-findings landed)
+findings landed; rev 2.3 takes the refusal code `API_REDIRECTION` and the `learners` plot condition of section
+6.1 from PR B reviews 1 and 2, `impl-review-b.md`; rev 2.4 the retuned MLP defaults of section 3.3)
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit. Row branch in
 both repos: `claude/project-thread-uaoq5d` (part branches named in `progress.md` as they open).
@@ -76,18 +77,18 @@ roadmap id; each says what is missing.
 | request | reason code | text |
 | --- | --- | --- |
 | any `cleverly.learners.torch` learner without PyTorch installed | `ImportError` at `fit` (construction must work without torch so a pickled template can be inspected) | "`{cls}` needs PyTorch. Install it with `pip install cleverly[torch]`, or install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then `pip install cleverly[torch]`." |
-| `HazardNetwork` outside `survival_model="hazard"` (as a treatment, censoring or point learner, or with the iterated-mean model) | `UNSUPPORTED_COMPOSITION` at the preflight; a direct `fit` or `predict_proba` call raises `TypeError` with the same text | "`HazardNetwork` gives every node's cause-specific hazards from one fit, so it is a hazard learner only: pass it as `outcome_learner=` with `survival_model=\"hazard\"`. For a classifier in another slot use `TorchMLPClassifier`." |
-| `HazardNetwork` on a design with a covariate measured after baseline, or a treatment at several nodes | `UNSUPPORTED_COMPOSITION` | "`HazardNetwork` maps the baseline covariates and the baseline treatment to every node's hazards, so it needs one baseline treatment and no covariate measured after baseline. This design has {what}. Use a classifier hazard learner, such as `TorchMLPClassifier`, which fits each node's design." |
-| `HazardNetwork` with `hazard_pooling="pooled"` | `UNSUPPORTED_COMPOSITION` | "`hazard_pooling=\"pooled\"` pools one classifier over the nodes. `HazardNetwork` already fits every node at once; leave `hazard_pooling` at `\"node\"`." |
-| `HazardNetwork` where a caller passes `fit_rows=` or `current_levels=True` to `fit_hazards` (a fold's untargeted backward pass, `hazard_backward.py:1243`, `:1406`) | `UNSUPPORTED_COMPOSITION` at the preflight of the option that makes the call | "{option} refits the hazards on each fold's rows at each node's own design, which `HazardNetwork`'s one baseline fit does not provide. Use a classifier hazard learner." |
+| `HazardNetwork` outside `survival_model="hazard"` (as a treatment, censoring or point learner, or with the iterated-mean model) | `API_REDIRECTION` at the preflight; a direct `fit` or `predict_proba` call raises `TypeError` with the same text, and a caller outside the estimators' hazard slot refuses it with that text when it resolves the learner, before any fit | "`HazardNetwork` gives every node's cause-specific hazards from one fit, so it is a hazard learner only: pass it as `outcome_learner=` with `survival_model=\"hazard\"`. For a classifier in another slot use `TorchMLPClassifier`." |
+| `HazardNetwork` on a design with a covariate measured after baseline, or a treatment at several nodes | `API_REDIRECTION` | "`HazardNetwork` maps the baseline covariates and the baseline treatment to every node's hazards, so it needs one baseline treatment and no covariate measured after baseline. This design has {what}. Use a classifier hazard learner, such as `TorchMLPClassifier`, which fits each node's design." |
+| `HazardNetwork` with `hazard_pooling="pooled"` | `API_REDIRECTION` | "`hazard_pooling=\"pooled\"` pools one classifier over the nodes. `HazardNetwork` already fits every node at once. Leave `hazard_pooling` at `\"node\"`." |
+| `HazardNetwork` where a caller passes `fit_rows=` or `current_levels=True` to `fit_hazards` (a fold's untargeted backward pass, `hazard_backward.py:1243`, `:1406`) | `API_REDIRECTION` at the preflight of the option that makes the call | "{option} refits the hazards on each fold's rows at each node's own design, which `HazardNetwork`'s one baseline fit does not provide. Use a classifier hazard learner." |
 | `joint_learner=` beside `outcome_learner=` or `pseudo_learner=` | configuration | "`joint_learner` fits every node's sequential mean, so `outcome_learner` and `pseudo_learner` have nothing to fit. Pass one or the other." |
-| `joint_learner=` with competing risks, `eliminate=`, separable effects, more than one cause | `UNSUPPORTED_COMPOSITION` | "The Deep LTMLE joint learner is defined for one cause (Shirakawa et al. 2024, Section 6). This fit has {n} causes. Use `outcome_learner=` with the shipped recursion." |
-| `joint_learner=` with a repeated outcome (`Repeated`, where `Y_s` enters the history of later nodes) | `UNSUPPORTED_COMPOSITION` | "The joint learner's tokens carry a survival or end-of-follow-up outcome. A repeated outcome is part of the history of later nodes, which its layout does not encode. Use `outcome_learner=`." |
-| `joint_learner=` with `survival_model="hazard"`, `msm=`, `node_bounds=`, `ratio_trim=`, a `markov_order`, a learned regimen, `SDR`, `IPSI` or a baseline estimator | `UNSUPPORTED_COMPOSITION` | "`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. {option} changes {what it changes}, which the joint learner does not fit." |
-| `joint_learner=` with a known stochastic policy or a modified treatment policy at a node | `UNSUPPORTED_COMPOSITION` | "The joint learner is trained on the units that follow each regimen, with one counterfactual pass that sets every treatment to the regimen's arm and every censoring indicator to observed. Under a stochastic policy every unit follows, so the target of node t needs the observed earlier treatments with only node t+1 moved, one pass per node, which is not built. Static arms and deterministic rules are supported." |
-| `joint_learner=` with a treatment node that is not binary (several levels, continuous or mixed) | `UNSUPPORTED_COMPOSITION` | "The joint learner's treatment heads are binary, as in the source's code and simulations. Node {t} is {kind: 'categorical with k levels' / 'continuous' / 'mixed'}." |
-| `joint_learner=` where a declared factor is read in the weighted sample and estimated as a tilt (`tilts_node_declarations(data)`: `mechanism_law="sample"` with non-constant weights and a declaration that is not 0/1, `data.py:631-640`) | `UNSUPPORTED_COMPOSITION` | "These declared probabilities are read in the weighted sample, so the fit estimates a tilt of each with that node's learner, which the joint learner's heads do not fit. Declare them for the target population (`mechanism_law=\"target\"`), or use `outcome_learner=`." |
-| `joint_learner=` with a time-varying covariate that is not numeric | `UNSUPPORTED_COMPOSITION` | "The joint learner embeds each node's covariates as numbers. {column} is {dtype}; encode it before the fit." |
+| `joint_learner=` with competing risks, `eliminate=`, separable effects, more than one cause | `API_REDIRECTION` | "The Deep LTMLE joint learner is defined for one cause (Shirakawa et al. 2024, Section 6). This fit has {n} causes. Use `outcome_learner=` with the shipped recursion." |
+| `joint_learner=` with a repeated outcome (`Repeated`, where `Y_s` enters the history of later nodes) | `API_REDIRECTION` | "The joint learner's tokens carry a survival or end-of-follow-up outcome. A repeated outcome is part of the history of later nodes, which its layout does not encode. Use `outcome_learner=`." |
+| `joint_learner=` with `survival_model="hazard"`, `msm=`, `node_bounds=`, `ratio_trim=`, a `markov_order`, a learned regimen, `SDR`, `IPSI` or a baseline estimator | `API_REDIRECTION` | "`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. {option} changes {what it changes}, which the joint learner does not fit." |
+| `joint_learner=` with a known stochastic policy or a modified treatment policy at a node | `API_REDIRECTION` | "The joint learner is trained on the units that follow each regimen, with one counterfactual pass that sets every treatment to the regimen's arm and every censoring indicator to observed. Under a stochastic policy every unit follows, so the target of node t needs the observed earlier treatments with only node t+1 moved, one pass per node, which is not built. Static arms and deterministic rules are supported." |
+| `joint_learner=` with a treatment node that is not binary (several levels, continuous or mixed) | `API_REDIRECTION` | "The joint learner's treatment heads are binary, as in the source's code and simulations. Node {t} is {kind: 'categorical with k levels' / 'continuous' / 'mixed'}." |
+| `joint_learner=` where a declared factor is read in the weighted sample and estimated as a tilt (`tilts_node_declarations(data)`: `mechanism_law="sample"` with non-constant weights and a declaration that is not 0/1, `data.py:631-640`) | `API_REDIRECTION` | "These declared probabilities are read in the weighted sample, so the fit estimates a tilt of each with that node's learner, which the joint learner's heads do not fit. Declare them for the target population (`mechanism_law=\"target\"`), or use `outcome_learner=`." |
+| `joint_learner=` with a time-varying covariate that is not numeric | `API_REDIRECTION` | "The joint learner embeds each node's covariates as numbers. {column} is {dtype}; encode it before the fit." |
 
 `joint_learner=` with `n_folds=1` is allowed. The point estimate is reported and its interval is
 labelled by the support rows; no row covers an in-sample network fit (section 3.6), so it reads
@@ -298,9 +299,9 @@ fit, and the studies need no estimated-index cell for this reason.
 
 ### 3.3 Part (a): `src/cleverly/learners/torch/mlp.py` (new)
 
-`TorchMLPRegressor(hidden=(64, 64), lr=1e-3, weight_decay=1e-4, batch_size=128,
-max_epochs=500, patience=20, validation_fraction=0.2, random_state=None)` and
-`TorchMLPClassifier(...)` with the same arguments. ReLU layers, no dropout or batch norm (they make
+`TorchMLPRegressor(hidden=(64, 64), activation="silu", lr=3e-3, weight_decay=1e-4, batch_size=128,
+max_epochs=500, patience=40, validation_fraction=0.2, random_state=None)` and
+`TorchMLPClassifier(...)` with the same arguments. SiLU layers (`activation="relu"` is available), no dropout or batch norm (they make
 the predictions depend on batch composition and mode). Regressor: squared-error loss on the
 standardized target. Classifier: softmax cross-entropy over `classes_` (binary uses one logit);
 `predict_proba`, `predict`, `classes_`; a single class predicts that class with probability one,
@@ -313,7 +314,13 @@ adaptive, which is right. The fitted learner records `n_epochs_`, `best_epoch_` 
 Why these defaults: two hidden layers of 64 units is the smallest standard MLP that represents the
 interaction laws of the study with room; early stopping on a held-out fifth of the training fold is
 the regularization Kvamme and Borgan use (Sec 2.2) and keeps every choice inside the training fold;
-weight decay `1e-4` and Adam's default rate are the common defaults. The study measures exactly
+weight decay `1e-4` is the common default. Rev 2.4: the first S-a pilot showed the ReLU net at
+Adam's default rate under-fitting the outcome (RMSE 0.26 against Q0 at n = 2,000, a reported SE
+about 4% conservative). Eric chose to retune before the run. SiLU, `lr=3e-3` and `patience=40` were
+chosen on three development laws that are not the S-a law (Friedman #1, Kang–Schafer, sines; n =
+500, 2,000, 10,000; evidence in `rows/X94/mlp-tuning/`, reviewed in `impl-review-a.md` review 4).
+SiLU is outside the ReLU class of Farrell, Liang and Misra, so their rate result does not cover the
+default; the docs say so. The study measures exactly
 these defaults (section 5), and the docs say a user who changes them leaves the measured
 configuration.
 
@@ -694,8 +701,10 @@ each is **unchanged**, with two exceptions the implementation handles:
 - `nuisance_models` and the `learners` plot read `SuperLearnerDiagnostics` per node. A bare MLP has
   none, like any bare learner (unchanged). A `HazardNetwork` fit leaves the per-(node, cause)
   diagnostics empty and fills `InitialHazards.network_diagnostics`; the report shows the per-fold
-  training record and the plot draws the training and validation loss per fold. Test: both on an
-  S-b-style fit.
+  training record, and the plot draws the training and validation loss per fold when no other
+  nuisance model of the fit is a Super Learner (a fit that keeps the default Super Learner treatment
+  and censoring learners draws their panels instead; the report holds the fold records either
+  way). Test: both on an S-b-style fit, and the mixed case.
 - Every operation with `execution="refit"` (`refute`, `truncation_curve` on the longitudinal
   family, `calibration`, `risk_comparison`, `stability`, `targeting_curve`) clones and refits the
   learners, so it runs with a torch learner. The torch sweep kinds of section 4 (`TORCH_KINDS`)

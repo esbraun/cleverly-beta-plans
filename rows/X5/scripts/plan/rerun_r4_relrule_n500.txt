@@ -1,0 +1,2 @@
+relative rule n=500 t=0.0 R=1000 seed=31: passes median 16 p90 34 p99 93 max 318 >=20 0.328 at cap(2000) 0 failed 0
+relative rule n=500 t=0.84 R=1000 seed=31: passes median 22 p90 62 p99 196 max 978 >=20 0.595 at cap(2000) 0 failed 0

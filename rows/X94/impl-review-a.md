@@ -415,3 +415,163 @@ nothing. Add one two-line test.
 | nits | not adopted | the guard comment stands; the short stratified split predates this row |
 
 Implementation review of part (a) is clean: no blocker or major remains.
+
+## Review 4 (default retune)
+
+Scope: `git diff 6223c35ea~1 d3582cc4f`. 4214a84c7 reverts 6223c35ea exactly (the diff from
+`6223c35ea~1` to `4214a84c7` is empty), so the range is d3582cc4f: `activation={"silu","relu"}`
+(default `"silu"`), `lr=3e-3`, `patience=40`, the docstrings, `nuisance-learners.md`,
+`references.md`, the study's recorded configuration, and two tests. The tuning evidence is
+`rows/X94/mlp-tuning/`.
+
+**Verdict: fix then merge.** Findings: 0 blockers, 0 majors, 7 minors, 6 nits. The code is
+correct, and the evidence supports the choice. Every minor is a wrong or loose number in the
+prose, a missing witness, or a stale record. None of them changes the defaults.
+
+Checks run:
+- `CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 2 tests/unit/test_torch_mlp.py
+  tests/unit/test_torch_support_labels.py tests/unit/test_documentation_api.py`: 381 passed.
+  `tests/unit/test_documentation_prose.py`: 25 passed.
+- `sphinx-build -W --keep-going -b html docs <scratch>` (the `nox -s docs` command, built into
+  a scratch directory): build succeeded with no warnings.
+- Mutants, each reverted with `git checkout` (the file is byte-identical afterwards):
+  (1) numpy SiLU `x * expit(1.05 x)` fails `test_the_numpy_forward_pass_is_the_trained_module[silu-SiLU]`;
+  (2) the torch module always ReLU fails that test and `test_it_learns_an_interaction_a_linear_model_misses`;
+  (3) `_forward` reading `self.activation` instead of `self.activation_` survives (R4-m6).
+
+### Checked and correct
+
+- **Activation.** `torch.nn.SiLU` and `_activate`'s `x * expit(x)` agree to 3.6e-15 in float64
+  on [-20, 20]. At ±1e308, ±1000, ±50 and ±1e-10 the numpy form raises no floating-point error
+  under `np.errstate(all="raise")` and matches torch: `expit` is stable, and x * 0 gives -0.
+  The forward test compares the fitted float32 module with the numpy pass for both
+  activations, and it asserts the module's block types.
+- **Fitted state.** `activation_` is set after training and is the only thing `_forward` reads.
+  `set_params(activation="relu")` after a SiLU fit leaves the predictions bit-identical.
+  `get_params` and `clone` carry `activation`, and a pickle round trip predicts identically.
+  The same seed gives bitwise-equal fits, and ReLU and SiLU fits on one seed differ. The 12
+  duplicated tuning rows (s1/s3 `base`, s2/s3 `silu`) give identical errors on rerun.
+- **Refusal.** `"tanh"`, `"SiLU"`, `" silu"`, `None`, `["silu"]` and `1` each raise
+  `ValueError: activation must be one of ('silu', 'relu'); got ...` at `fit`, including after
+  `set_params`. `np.str_("silu")` is accepted, which is right.
+- **Tuning table, recomputed** from `s*.jsonl`. It is the paired geometric mean of
+  err(`silu_lr3e-3_p40`) / err(`base`) on seeds 3 to 11, 9 per cell. `base` has 12 seeds per
+  cell, so "9 to 12 seeds" is right. Every `base` row has `epochs − best = 20`, so it is the old
+  defaults. The `base` rows equal `relu_p20` on seeds 0 to 2.
+
+  | law | clf 500 | clf 2,000 | clf 10,000 | reg 500 | reg 2,000 | reg 10,000 | law (2-SE interval) |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | Friedman | 0.815 | 0.830 | 0.813 | 0.459 | 0.391 | 0.429 | 0.590 (0.530, 0.657) |
+  | Kang–Schafer | 0.997 | **1.136** | 0.908 | **1.106** | 0.784 | 0.915 | 0.967 (0.911, 1.026) |
+  | sines | **1.131** | 0.699 | 0.840 | 0.778 | 0.949 | 0.653 | 0.827 (0.772, 0.887) |
+
+  The 41%, 17% and 3% figures and the three worse cells (+10.6%, +13.6%, +13.1%, so "11% to
+  14%") match. The docstring names the worse cells correctly. Among the configurations compared
+  with `base`, the chosen one has the lowest overall ratio (0.779) and the fewest worse cells
+  (3). `silu` at `1e-3`: 0.855 and 8 cells. `silu_lr3e-3`: 0.810 and 6. `silu_wd1e-1`: 0.835
+  and 7. `silu_b256`: 0.879 and 12.
+- **S-a was not used to choose.** `saq.jsonl` holds only `old` and `new` on pilot draws 0 to 49
+  of the missing law. The outcome RMSE is 0.260 old and 0.214 new, and it is lower on all 50
+  draws. `check.jsonl` holds two `old` draws, and `cpu.jsonl` holds old and new TMLE costs (1.37
+  on the complete law, 1.45 on the missing law). No alternative configuration was run on the S-a
+  law.
+- **The patience-100 claim, apart from the count (R4-m1).** No error falls by more than 0.26%,
+  and the six fits whose epoch moved are no better or are worse.
+- **References.**
+  - Elfwing, Uchibe and Doya: the authors, title, *Neural Networks* 107:3–11 (2018) and DOI
+    10.1016/j.neunet.2017.12.012 are right. Sources: the arXiv abstract (1702.03118v3, "the
+    sigmoid function multiplied by its input"), a library record giving 107, 3–11 and the DOI,
+    and the DOI itself, which resolves to Elsevier PII S0893608017302976.
+  - Kang and Schafer: the authors, *Statistical Science* 22(4):523–539 and DOI 10.1214/07-STS227
+    are right. Sources: arXiv:0804.2958 and the journal PDF's title page. The title is cut short
+    (R4-m5). The PDF's Section 1.4 confirms the transformed covariates the development law uses:
+    $x_1 = e^{z_1/2}$, $x_2 = z_2/(1+e^{z_1}) + 10$, $x_3 = (z_1 z_3/25 + 0.6)^3$,
+    $x_4 = (z_2 + z_4 + 20)^2$. It also confirms the propensity and the outcome's linear
+    coefficients. The development law changes the noise SD from 1 to 10 and adds a treatment
+    term; the docs claim only "transformed covariates", which is accurate.
+  - Farrell, Liang and Misra: Theorem 1 is for "the deep MLP-ReLU network estimator"
+    (`sources-farrell.md:43`, `:90`), so "the default SiLU activation is outside that class" is
+    right.
+- **Docs.** The defaults table in `nuisance-learners.md` states every default the code has.
+  `tests/studies/torch_mlp_learners.py:124-128` records the new defaults. No other page states
+  the old ones (`git grep`).
+
+### Findings
+
+**R4-m1 (minor): "14 of 18" is 13 of 18.** In `s7.jsonl`, `relu_p100` keeps the same
+`best_epoch` as `relu_p20` in 13 fits. The other five are Kang–Schafer regression seeds 0, 1 and
+2 and sines regression seeds 1 and 2. The count appears at `src/cleverly/learners/torch/mlp.py:21`,
+at `docs/technical-reference/nuisance-learners.md:180` and in the commit message.
+*Fix:* write 13 of 18 in all three places.
+
+**R4-m2 (minor): the cost claim is too low.** `mlp.py:26-27` says "the cost per fit stays within
+about 1.5 times". `nuisance-learners.md:184-185` says "a fit costs up to about 1.5 times as much".
+On the development laws the paired CPU ratio is 1.53 overall, and per cell it ranges from 0.47 to
+1.94: 1.94 for the Kang–Schafer classifier at n = 2,000, 1.84 for the Friedman classifier at
+n = 10,000, and 1.6 to 1.8 for most cells at n = 10,000. The figure of about 1.4 is the
+cross-fitted TMLE on S-a (`cpu.jsonl`: 1.37 and 1.45). *Fix:* "a single network fit costs about
+1.5 times as much on average and up to about 2 times at n = 10,000; a cross-fitted TMLE fit with
+three networks at n = 2,000 costs about 1.4 times as much."
+
+**R4-m3 (minor): "lowered the mean held-out error on every development law" overstates the
+Kang–Schafer result.** The law's ratio is 0.967, and its 2-SE interval (0.911, 1.026) contains
+1. The page also says "mean" where the figure is a geometric mean of paired ratios; the module
+docstring says so, but the page does not. The claim is at `mlp.py:24` and
+`nuisance-learners.md:182`. *Fix:* "lowered the geometric-mean error ratio by about 41% on the
+Friedman law and 17% on the law of sines, and left the Kang and Schafer law about level (0.97,
+2-SE interval 0.91 to 1.03)."
+
+**R4-m4 (minor): "a patience of 20 left errors up to 30% larger at n = 500" is 41%.** For
+`silu_lr3e-3` against `silu_lr3e-3_p40` at n = 500, the ratio is 1.41 on the sines regression,
+1.19 on the Kang–Schafer regression and 1.16 on the Friedman classifier (9 paired seeds). The
+sentence is at `mlp.py:263-264` and `mlp.py:373-374`. *Fix:* write "up to about 40%".
+
+**R4-m5 (minor): the Kang and Schafer title is cut short.** At `docs/references.md:2399`, the
+title is *Demystifying Double Robustness: A Comparison of Alternative Strategies for Estimating a
+Population Mean from Incomplete Data*. The other details are right. *Fix:* give the full title.
+The agent can also read the open PDF (title page and Section 1.4), cite Section 1.4 for the
+transformed covariates, and replace "not read first-hand". The Elfwing entry is right as written.
+
+**R4-m6 (minor): no test witnesses that `predict` uses the fitted activation.** Mutant (3) above
+survives: `_forward` reading `self.activation` passes all 37 tests. *Fix:* in `TestContract` (near
+`tests/unit/test_torch_mlp.py:107`), fit with `activation="silu"`, call
+`set_params(activation="relu")`, and assert the predictions are bit-identical and
+`activation_ == "silu"`. Show that the test fails under the mutant.
+
+**R4-m7 (minor): the committed S-a pilot and the plan describe the old defaults.**
+- `tests/studies/torch_mlp_learners_pilot.csv`, its draws, and the R = 2,800 sizing pinned in
+  `tests/unit/test_torch_mlp_learners_design.py` were measured with ReLU, `lr=1e-3` and
+  `patience=20`. The study's `CONFIGURATION` now says SiLU, `3e-3` and 40, and nothing in
+  `tests/studies/torch_mlp_learners_pilot.py:1-30` says that the pilot predates the change.
+- Plan section 3.3 (`plan.md:302-317`) still gives the old signature, "ReLU layers" and
+  "Adam's default rate".
+- The commit says the pilot is re-run after review; `progress.md` does not record that.
+
+*Fix:* revise the plan (section 3.3 and its rationale) and record the re-run as the next step in
+`progress.md`. Re-run the pilot at the new defaults before the runner brief and re-check the
+design test's pins. Until then, add one sentence to the pilot docstring naming the defaults it
+ran at.
+
+**Nits.**
+1. `mlp.py:253`, `:363`: "With SiLU, `1e-3` doubled the error of the Friedman regression at
+   n = 500". Against SiLU at `3e-3` (both at patience 20, 3 seeds), `1e-3` has 3.8 times the
+   error; against the old ReLU defaults it has 2.1 times. Say which comparison is meant.
+2. `nuisance-learners.md:172`: "a decay of `1e-1` nearly doubled the error on one development
+   law". The doubling (1.87, 3 seeds) is the Kang–Schafer regression at n = 10,000. Across that
+   law at n = 10,000 the ratio is 1.37. Name the cell, as the docstring does.
+3. `mlp.py:246-247`, `:356-357` and the table's `hidden` row: (128, 128) was worse with SiLU at
+   `3e-3` on every law (1.06 to 1.13, 9 seeds a cell). With ReLU it was 6.5% better on Friedman
+   (2 seeds). (64, 64, 64) was tried only with ReLU. "Did no better" holds, but saying "with SiLU"
+   for the wider network, and "with ReLU" for the deeper one, would be exact.
+4. `mlp.py:424`: a one-class `TorchMLPClassifier` returns before any parameter check, so
+   `activation="tanh"` is accepted silently there, as are a bad `hidden` and other bad
+   parameters. This predates the change. *Fix (optional):* check the parameters before the
+   one-class return.
+5. `docs/references.md:2392-2394`: "The proof uses the minimizer's optimality, so it does not
+   cover … nor the SiLU activation" gives the wrong reason for the SiLU case. SiLU is outside
+   because Theorem 1's class is ReLU networks. *Fix:* split it, for example "…which is what
+   `cleverly.learners.torch` fits. Its class is ReLU networks, so it does not cover the default
+   SiLU activation either."
+6. The quantified tuning claims in the docstring and the page cite no artifact in the repository;
+   the evidence is only in `rows/X94/mlp-tuning/`. Name that directory and the recomputation
+   (`an3.py`) in the PR body, or waive it with a reason.
