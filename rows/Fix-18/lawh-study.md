@@ -1,9 +1,12 @@
 # Fix-18 law H: the `mtp-ratio-second-order` study declaration
 
-Rev 4, 2026-11-29, answering `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
+Rev 5, 2026-11-29, answering `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
 4 should-fix, 2 nits, 1 decision finding), `lawh-design-review-r2.md` (round 2: 1 blocker,
-6 should-fix, 6 nits) and `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits). Implements `default-change-plan.md`, "Law H". Code:
-cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `b87dbcd`:
+6 should-fix, 6 nits), `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits) and
+`lawh-design-review-r4.md` (round 4: queue as is; 1 should-fix, 5 nits). The pilot runs at
+`b87dbcd`; the reader and the sizing rule below are at `0c170da`, which changes nothing the
+pilot's fits compute. Implements `default-change-plan.md`, "Law H". Code:
+cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `0c170da` (pilot fits at `b87dbcd`):
 
 | file | what |
 | --- | --- |
@@ -148,18 +151,21 @@ The family product could never reach 0.90: the eight SE-ratio intervals alone ca
    mean, so a single block as the denominator misses the target in 6 of 8 cases; the floor keeps
    a pilot that happens to look quiet from shrinking R. `up` is predicted as `scale`.
 2. **Gaps.** The matched law's Stage 4 gaps (net -0.0067 / -0.0085, curve -0.019 / +0.005,
-   efficiency -0.009, H4 net +0.0325). Reading 5's gap depends on how far law H's old default
-   sits from its oracle, so it is |matched net gap| minus the pilot's lower bound on
-   |net(H1) - net(H3)| (the estimate less one bootstrap SD, at least 0) at each size (round 3
-   S1). If H1 sits at the oracle's net, reading 5 has no slack and R rises, possibly past 1,600,
-   which goes to Eric.
+   efficiency -0.009, H4 net +0.0325). Reading 5's statistic |u| - |v| (u = net(X) - net(O),
+   v = net(H1) - net(O)) is folded, so its pass probability is simulated (200,000 draws), not
+   read off a normal (round 4 S1): u is normal at the matched gap with the matched noise, v
+   normal at D with the pilot analogue's H1-minus-O noise rescaled from 50 draws to R, the two
+   independent. D is the pilot's lower bound on |net(H1) - net(H3)|: the estimate less one
+   bootstrap SD, at least 0, the smaller of the two contrasts' (round 3 S1). The pass
+   probability rises with D, so D = 0 sizes as if the old default sat at the oracle's net
+   (1,600 at 2,000 at the matched noise).
 3. **Target.** Every margin reading of an arm pair (H1-H3, H4-H5) and size passes with
    probability at least 0.95. The SE-ratio intervals are fixed-level 99% tests whose false-fail
    rate does not move with R, so they are not sized; together they false-fail at most about 4%
    on H2. Reading 2 is not sized (matched-law ratio 3.8 against a floor of 2).
 4. **R** per arm pair and size is the smallest of 400, 800, 1,200 and 1,600 that meets the
-   target. At the matched law's own noise and old-default distance it gives H1-H3 400 at both
-   sizes, and
+   target. At the matched law's own noise, with D = 0.08 at 2,000 and 0.02 at 8,000 (below the
+   matched law's own distances, 0.10 and 0.03), it gives H1-H3 400 at both sizes, and
    H4-H5 400 at 2,000 (its net reported) and 800 at 8,000 (H4's net 0.905 at 400, with 4c's
    +0.0325 gap carried to 8,000). If 1,600 is not enough, the pilot result goes to Eric.
 
@@ -211,3 +217,10 @@ Cost: about 5.4 CPU-h (H1 50 x 85 s and 50 x 297 s; H3 seconds), about 1.5 hours
 | S1 reading 5's predicted gap is the matched law's | taken from the pilot's own lower bound on |net(H1) - net(H3)|; test that no distance raises R |
 | S2 lanes depend on `nproc` | the brief fixes L = 4 |
 | nits | the block spread is stated as 15 to 30%; the reader refuses a commit prefix under 7 characters; stale cost text fixed. Checked by hand: `diagnostics_.failed` holds member names (`super_learner.py:374`), the brief's commands match the CLI, `DOSE_SECOND_ORDER_C` exists (`library.py:117`), 19 fast tests, ruff and mypy pass |
+
+## Round 4 answers
+
+| finding | answer |
+| --- | --- |
+| S1 reading 5's sizing | the folded statistic is simulated at the pilot's lower bound D (the smaller of the two contrasts'); step 4 corrected; tests of `size` at a matched-like D and at D = 0, and of `pilot()` on a synthetic pilot |
+| nits | the reader refuses lines whose commit is `unknown`; a lane drops a cut last line on resume (test); tests that an SE-only miss does not stop an oracle and that a lane refuses another run's file; the foreground sleep-and-check loop is the keepalive rule of guide/studies.md, kept; the width filter is checked live (5 width-6, 10 width-8 node-2 fits) |
