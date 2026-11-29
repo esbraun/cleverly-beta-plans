@@ -1,0 +1,2 @@
+S truth n=2000: 6 fits, CPU s per fit mean 0.57 (min 0.54, max 0.60)
+S truth n=8000: 6 fits, CPU s per fit mean 1.64 (min 1.25, max 1.96)

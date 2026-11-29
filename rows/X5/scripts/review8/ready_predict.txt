@@ -1,0 +1,21 @@
+truth state (law, row, SE ratio, coverage):
+  S      theta10  1.005 0.9443
+  S      theta00  1.024 0.9523
+  S      iie      0.981 0.9405
+  S      ide_rr   0.993 0.9447
+  S      iie_rr   0.990 0.9390
+  S      ite_rr   1.012 0.9540
+  Sv     theta10  1.018 0.9560
+  S0     theta10  1.015 0.9490
+  S0     nde      1.026 0.9543
+  S0     nie      1.033 0.9603
+  S0     nte      1.017 0.9573
+  S_cont theta11  1.009 0.9567
+  S_cont theta10  0.994 0.9570
+  S_cont ite      1.018 0.9603
+nominal  rho=0.0: P(no confirmed departure) 0.976; confirmed by law S 0.009, S0 0.005, S_cont 0.005, Sv 0.006
+nominal  rho=0.5: P(no confirmed departure) 0.976; confirmed by law S 0.008, S0 0.005, S_cont 0.006, Sv 0.005
+central  rho=0.0: P(no confirmed departure) 0.000; confirmed by law S 0.966, S0 0.969, S_cont 0.884, Sv 0.439
+central  rho=0.5: P(no confirmed departure) 0.001; confirmed by law S 0.940, S0 0.939, S_cont 0.829, Sv 0.368
+half     rho=0.0: P(no confirmed departure) 0.365; confirmed by law S 0.351, S0 0.303, S_cont 0.169, Sv 0.043
+half     rho=0.5: P(no confirmed departure) 0.450; confirmed by law S 0.275, S0 0.257, S_cont 0.141, Sv 0.033

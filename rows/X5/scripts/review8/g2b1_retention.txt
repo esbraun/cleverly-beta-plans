@@ -1,0 +1,3 @@
+prediction 0.41                   : P(|mean| >= 0.429) = 0.274
+script pilot 0.468                : P(|mean| >= 0.429) = 0.891
+predictive over the script pilot  : P(|mean| >= 0.429) = 0.745

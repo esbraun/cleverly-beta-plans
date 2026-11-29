@@ -1,0 +1,6 @@
+q     pooled  : plan u 1.11e-16, Lemma-1 u 4.27e-03
+q     weighted: plan u 2.22e-16, Lemma-1 u 4.98e-03
+g     pooled  : plan u 5.55e-17, Lemma-1 u 5.55e-17
+g     weighted: plan u 5.55e-17, Lemma-1 u 5.55e-17
+none  pooled  : plan u 5.55e-17, Lemma-1 u 5.55e-17
+none  weighted: plan u 5.55e-17, Lemma-1 u 5.55e-17

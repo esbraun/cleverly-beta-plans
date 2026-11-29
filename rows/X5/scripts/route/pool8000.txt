@@ -1,0 +1,9 @@
+theta11  fresh 1.035/0.966  earlier 1.015/0.957  pooled 1.024/0.962
+theta10  fresh 1.005/0.958  earlier 0.964/0.937  pooled 0.981/0.948
+theta00  fresh 1.005/0.959  earlier 1.033/0.951  pooled 1.019/0.955
+ide      fresh 1.007/0.956  earlier 0.982/0.950  pooled 0.994/0.953
+iie      fresh 0.976/0.945  earlier 0.940/0.930  pooled 0.955/0.938
+ite      fresh 1.034/0.959  earlier 1.022/0.962  pooled 1.028/0.961
+ide_rr   fresh 1.008/0.961  earlier 0.990/0.947  pooled 0.999/0.954
+iie_rr   fresh 0.979/0.946  earlier 0.939/0.929  pooled 0.957/0.938
+ite_rr   fresh 1.026/0.961  earlier 1.025/0.963  pooled 1.026/0.962

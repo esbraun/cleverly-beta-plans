@@ -1,0 +1,7 @@
+grid 16x20 mode both
+law S bound 0.01471 g1 kappa 1.0  static: ide iie ite | ipsi: de[0.5] ie[0.5] te[0.5] de[2.0] ie[2.0] te[2.0]
+  g2+b1        |  +0.327  -0.456  +0.059 (static max tilt score 2e-17) |  -0.010  +0.011  -0.000  -0.005  +0.011  +0.009 (passes 8, score 6e-13)
+  r1+b2        |  -0.546  +1.591  +0.564 (static max tilt score 1e-16) |  -0.497  +0.375  -0.292  +1.042  -1.052  +0.319 (passes 1, score 9e-16)
+  g1+q1        |  +0.000  +0.000  +0.000 (static max tilt score 5e-17) |  -0.030  -0.001  -0.053  +0.004  +0.036  +0.069 (passes 14, score 1e-12)
+  q1+h1        |  +0.000  +0.000  +0.000 (static max tilt score 5e-17) |  +0.000  +0.000  +0.000  +0.000  +0.000  +0.000 (passes 1, score 4e-17)
+  h1           |  +0.000  +0.000  +0.000 (static max tilt score 4e-17) |  +0.000  +0.000  +0.000  +0.000  +0.000  +0.000 (passes 0, score 7e-18)

@@ -1,0 +1,102 @@
+S n=2000 draws 2000
+ arm study: refused 0
+  theta11  SE ratio 0.992 (0.016)  cov 0.949 (0.005)  SD/eff 1.030  SE/eff 1.022  bias/SD -0.019
+  theta10  SE ratio 1.029 (0.018)  cov 0.953 (0.005)  SD/eff 0.945  SE/eff 0.972  bias/SD -0.010
+  theta00  SE ratio 1.033 (0.016)  cov 0.955 (0.005)  SD/eff 0.982  SE/eff 1.014  bias/SD +0.010
+  ide      SE ratio 1.033 (0.017)  cov 0.952 (0.005)  SD/eff 0.954  SE/eff 0.985  bias/SD -0.015
+  iie      SE ratio 1.020 (0.016)  cov 0.946 (0.005)  SD/eff 0.924  SE/eff 0.942  bias/SD -0.004
+  ite      SE ratio 1.003 (0.016)  cov 0.953 (0.005)  SD/eff 1.015  SE/eff 1.019  bias/SD -0.021
+  ide_rr   SE ratio 1.034 (0.017)  cov 0.952 (0.005)  SD/eff 0.960  SE/eff 0.993  bias/SD -0.017
+  iie_rr   SE ratio 1.023 (0.017)  cov 0.949 (0.005)  SD/eff 0.923  SE/eff 0.944  bias/SD +0.016
+  ite_rr   SE ratio 1.012 (0.016)  cov 0.958 (0.005)  SD/eff 1.006  SE/eff 1.018  bias/SD -0.009
+  joint SE-ratio test against 1 (6 independent directions of 9 rows): chi2 12.5, p 0.052; naive sum of squares 19.2
+ arm param: refused 0
+  theta11  SE ratio 0.987 (0.016)  cov 0.947 (0.005)  SD/eff 1.024  SE/eff 1.010  bias/SD -0.024
+  theta10  SE ratio 1.009 (0.016)  cov 0.949 (0.005)  SD/eff 0.985  SE/eff 0.994  bias/SD -0.027
+  theta00  SE ratio 1.024 (0.018)  cov 0.952 (0.005)  SD/eff 0.985  SE/eff 1.008  bias/SD +0.013
+  ide      SE ratio 1.017 (0.016)  cov 0.950 (0.005)  SD/eff 0.984  SE/eff 1.001  bias/SD -0.030
+  iie      SE ratio 0.995 (0.015)  cov 0.941 (0.005)  SD/eff 0.990  SE/eff 0.986  bias/SD +0.016
+  ite      SE ratio 0.997 (0.015)  cov 0.954 (0.005)  SD/eff 1.012  SE/eff 1.010  bias/SD -0.026
+  ide_rr   SE ratio 1.019 (0.017)  cov 0.950 (0.005)  SD/eff 0.985  SE/eff 1.004  bias/SD -0.032
+  iie_rr   SE ratio 0.997 (0.015)  cov 0.945 (0.005)  SD/eff 0.988  SE/eff 0.984  bias/SD +0.037
+  ite_rr   SE ratio 1.005 (0.016)  cov 0.954 (0.005)  SD/eff 1.006  SE/eff 1.011  bias/SD -0.013
+  joint SE-ratio test against 1 (6 independent directions of 9 rows): chi2 8.1, p 0.231; naive sum of squares 5.4
+  paired param - study coverage: theta11 -0.002, theta10 -0.004, theta00 -0.003, ide -0.002, iie -0.004, ite +0.001, ide_rr -0.002, iie_rr -0.004, ite_rr -0.004
+S n=8000 draws 1000
+ arm study: refused 0
+  theta11  SE ratio 1.035 (0.024)  cov 0.966 (0.006)  SD/eff 0.971  SE/eff 1.005  bias/SD +0.000
+  theta10  SE ratio 1.005 (0.025)  cov 0.958 (0.006)  SD/eff 0.959  SE/eff 0.964  bias/SD -0.015
+  theta00  SE ratio 1.005 (0.022)  cov 0.959 (0.006)  SD/eff 0.997  SE/eff 1.002  bias/SD +0.012
+  ide      SE ratio 1.007 (0.022)  cov 0.956 (0.006)  SD/eff 0.968  SE/eff 0.975  bias/SD -0.020
+  iie      SE ratio 0.976 (0.023)  cov 0.945 (0.007)  SD/eff 0.962  SE/eff 0.939  bias/SD +0.021
+  ite      SE ratio 1.034 (0.022)  cov 0.959 (0.006)  SD/eff 0.970  SE/eff 1.003  bias/SD -0.009
+  ide_rr   SE ratio 1.008 (0.022)  cov 0.961 (0.006)  SD/eff 0.973  SE/eff 0.981  bias/SD -0.021
+  iie_rr   SE ratio 0.979 (0.023)  cov 0.946 (0.007)  SD/eff 0.960  SE/eff 0.940  bias/SD +0.030
+  ite_rr   SE ratio 1.026 (0.022)  cov 0.961 (0.006)  SD/eff 0.978  SE/eff 1.003  bias/SD -0.005
+  joint SE-ratio test against 1 (6 independent directions of 9 rows): chi2 6.0, p 0.419; naive sum of squares 8.3
+ arm param: refused 0
+  theta11  SE ratio 1.033 (0.023)  cov 0.966 (0.006)  SD/eff 0.969  SE/eff 1.002  bias/SD -0.000
+  theta10  SE ratio 1.006 (0.023)  cov 0.951 (0.007)  SD/eff 0.989  SE/eff 0.996  bias/SD -0.015
+  theta00  SE ratio 1.003 (0.023)  cov 0.953 (0.007)  SD/eff 0.999  SE/eff 1.002  bias/SD +0.018
+  ide      SE ratio 1.012 (0.023)  cov 0.953 (0.007)  SD/eff 0.987  SE/eff 0.999  bias/SD -0.023
+  iie      SE ratio 0.978 (0.022)  cov 0.943 (0.007)  SD/eff 1.014  SE/eff 0.992  bias/SD +0.020
+  ite      SE ratio 1.036 (0.023)  cov 0.956 (0.006)  SD/eff 0.968  SE/eff 1.002  bias/SD -0.014
+  ide_rr   SE ratio 1.012 (0.023)  cov 0.961 (0.006)  SD/eff 0.988  SE/eff 1.000  bias/SD -0.025
+  iie_rr   SE ratio 0.982 (0.022)  cov 0.949 (0.007)  SD/eff 1.010  SE/eff 0.991  bias/SD +0.029
+  ite_rr   SE ratio 1.027 (0.023)  cov 0.959 (0.006)  SD/eff 0.976  SE/eff 1.002  bias/SD -0.011
+  joint SE-ratio test against 1 (6 independent directions of 9 rows): chi2 5.4, p 0.494; naive sum of squares 8.3
+  paired param - study coverage: theta11 +0.000, theta10 -0.007, theta00 -0.006, ide -0.003, iie -0.002, ite -0.003, ide_rr +0.000, iie_rr +0.003, ite_rr -0.002
+S0 n=2000 draws 2000
+ arm study: refused 0
+  theta11  SE ratio 1.015 (0.016)  cov 0.950 (0.005)  SD/eff 0.991  SE/eff 1.006  bias/SD +0.007
+  theta10  SE ratio 1.008 (0.017)  cov 0.949 (0.005)  SD/eff 1.022  SE/eff 1.031  bias/SD +0.023
+  theta00  SE ratio 0.996 (0.016)  cov 0.949 (0.005)  SD/eff 1.009  SE/eff 1.005  bias/SD -0.002
+  nde      SE ratio 1.019 (0.017)  cov 0.957 (0.005)  SD/eff 1.003  SE/eff 1.022  bias/SD +0.020
+  nie      SE ratio 0.993 (0.017)  cov 0.943 (0.005)  SD/eff 1.048  SE/eff 1.041  bias/SD -0.027
+  nte      SE ratio 1.018 (0.016)  cov 0.950 (0.005)  SD/eff 0.988  SE/eff 1.006  bias/SD +0.006
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 2.6, p 0.862; naive sum of squares 3.8
+ arm param: refused 0
+  theta11  SE ratio 1.015 (0.017)  cov 0.950 (0.005)  SD/eff 0.991  SE/eff 1.006  bias/SD +0.007
+  theta10  SE ratio 0.999 (0.016)  cov 0.950 (0.005)  SD/eff 1.013  SE/eff 1.011  bias/SD +0.027
+  theta00  SE ratio 0.996 (0.016)  cov 0.949 (0.005)  SD/eff 1.009  SE/eff 1.005  bias/SD -0.002
+  nde      SE ratio 1.014 (0.016)  cov 0.953 (0.005)  SD/eff 0.996  SE/eff 1.010  bias/SD +0.023
+  nie      SE ratio 1.001 (0.016)  cov 0.943 (0.005)  SD/eff 1.021  SE/eff 1.021  bias/SD -0.032
+  nte      SE ratio 1.018 (0.016)  cov 0.950 (0.005)  SD/eff 0.988  SE/eff 1.006  bias/SD +0.006
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 3.4, p 0.752; naive sum of squares 3.1
+  paired param - study coverage: theta11 +0.000, theta10 +0.002, theta00 +0.000, nde -0.004, nie +0.000, nte +0.000
+S_cont n=2000 draws 2000
+ arm study: refused 0
+  theta11  SE ratio 0.976 (0.016)  cov 0.945 (0.005)  SD/eff 1.041  SE/eff 1.016  bias/SD +0.013
+  theta10  SE ratio 1.007 (0.016)  cov 0.950 (0.005)  SD/eff 0.968  SE/eff 0.975  bias/SD +0.043
+  theta00  SE ratio 0.991 (0.015)  cov 0.954 (0.005)  SD/eff 1.021  SE/eff 1.012  bias/SD +0.018
+  ide      SE ratio 0.986 (0.015)  cov 0.946 (0.005)  SD/eff 0.998  SE/eff 0.984  bias/SD +0.026
+  iie      SE ratio 1.007 (0.016)  cov 0.951 (0.005)  SD/eff 0.959  SE/eff 0.965  bias/SD -0.041
+  ite      SE ratio 0.982 (0.015)  cov 0.938 (0.005)  SD/eff 1.033  SE/eff 1.015  bias/SD -0.005
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 5.2, p 0.520; naive sum of squares 4.9
+ arm param: refused 0
+  theta11  SE ratio 0.969 (0.017)  cov 0.941 (0.005)  SD/eff 1.042  SE/eff 1.009  bias/SD +0.012
+  theta10  SE ratio 0.986 (0.017)  cov 0.947 (0.005)  SD/eff 1.020  SE/eff 1.005  bias/SD +0.036
+  theta00  SE ratio 0.985 (0.015)  cov 0.950 (0.005)  SD/eff 1.023  SE/eff 1.008  bias/SD +0.015
+  ide      SE ratio 0.965 (0.017)  cov 0.938 (0.005)  SD/eff 1.044  SE/eff 1.008  bias/SD +0.022
+  iie      SE ratio 0.990 (0.017)  cov 0.951 (0.005)  SD/eff 1.016  SE/eff 1.006  bias/SD -0.034
+  ite      SE ratio 0.974 (0.014)  cov 0.942 (0.005)  SD/eff 1.036  SE/eff 1.009  bias/SD -0.003
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 8.1, p 0.231; naive sum of squares 13.0
+  paired param - study coverage: theta11 -0.004, theta10 -0.003, theta00 -0.004, ide -0.009, iie -0.001, ite +0.004
+Sv n=2000 draws 2000
+ arm study: refused 0
+  theta11  SE ratio 0.994 (0.015)  cov 0.953 (0.005)  SD/eff 1.028  SE/eff 1.022  bias/SD +0.025
+  theta10  SE ratio 1.007 (0.016)  cov 0.953 (0.005)  SD/eff 1.042  SE/eff 1.049  bias/SD +0.027
+  theta00  SE ratio 1.034 (0.017)  cov 0.950 (0.005)  SD/eff 0.989  SE/eff 1.023  bias/SD -0.015
+  ide      SE ratio 1.029 (0.017)  cov 0.956 (0.005)  SD/eff 1.012  SE/eff 1.042  bias/SD +0.032
+  iie      SE ratio 0.995 (0.017)  cov 0.948 (0.005)  SD/eff 1.063  SE/eff 1.058  bias/SD -0.014
+  ite      SE ratio 1.034 (0.016)  cov 0.956 (0.005)  SD/eff 0.989  SE/eff 1.023  bias/SD +0.029
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 8.2, p 0.223; naive sum of squares 11.6
+ arm param: refused 0
+  theta11  SE ratio 0.983 (0.016)  cov 0.950 (0.005)  SD/eff 1.025  SE/eff 1.007  bias/SD +0.025
+  theta10  SE ratio 0.998 (0.016)  cov 0.950 (0.005)  SD/eff 1.017  SE/eff 1.015  bias/SD +0.022
+  theta00  SE ratio 1.024 (0.017)  cov 0.951 (0.005)  SD/eff 0.984  SE/eff 1.007  bias/SD -0.019
+  ide      SE ratio 1.023 (0.018)  cov 0.950 (0.005)  SD/eff 0.990  SE/eff 1.013  bias/SD +0.031
+  iie      SE ratio 0.995 (0.016)  cov 0.943 (0.005)  SD/eff 1.030  SE/eff 1.025  bias/SD -0.006
+  ite      SE ratio 1.022 (0.016)  cov 0.954 (0.005)  SD/eff 0.986  SE/eff 1.008  bias/SD +0.032
+  joint SE-ratio test against 1 (6 independent directions of 6 rows): chi2 6.9, p 0.332; naive sum of squares 6.8
+  paired param - study coverage: theta11 -0.004, theta10 -0.003, theta00 +0.001, ide -0.006, iie -0.004, ite -0.003
