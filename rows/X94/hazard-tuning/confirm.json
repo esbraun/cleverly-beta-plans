@@ -1,0 +1,5 @@
+{"laws": ["modifier", "smooth", "many_nodes"], "ns": [500, 2000, 10000], "seeds": [6, 7, 8, 9, 10, 11, 12, 13],
+ "configs": {
+  "old": {"activation": "relu", "lr": 0.001, "patience": 20, "hidden": [64, 64]},
+  "new": {"activation": "silu", "lr": 0.001, "patience": 20, "hidden": [64, 64, 64, 64]}
+ }}
