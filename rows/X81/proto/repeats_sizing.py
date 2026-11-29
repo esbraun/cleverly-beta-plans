@@ -1,39 +1,38 @@
-"""X81 plan rev 2, section 5.1: R for `adaptive-iptw-repeats` from the gate study's 2,000-draw readings.
+"""X81 plan rev 3, section 5.1: R for `adaptive-iptw-repeats` by the shared arm-pooled rule.
 
 Run from the cleverly-tmle checkout:  .venv/bin/python <this file>
+Optional: SHIFT=<float> adds one shift to every reading (the pilot rerun of 5.1, uniform case).
 
 Input: the 20 single-draw known-mechanism calibration cells of the `adaptive-iptw` gate study
-(`tests/canonical/adaptive_iptw/property-replicates.parquet`, cells `*known_arms*` and
-`*known_regimes*`). All 20 cells are read on the same 2,000 data frames (replicate-aligned), so
-their SE-ratio estimates are correlated: targeted vs one-step correlate about 1.0, `ey0` arms and
-`ey_never` regimes are the same estimate, and `ate`/`rr`/`or` are one estimate on three scales.
+(`tests/canonical/adaptive_iptw/property-replicates.parquet`), each read on the same 2,000 frames.
 
-Model.
-- The SE ratio of cell j is rho_j = mean(se_j) / sd(est_j). A joint bootstrap of the 2,000
-  replicates (rows resampled together across cells) gives the readings x and their covariance S.
-- Declared rule (the arm-pooled model of guide/studies.md "Sizing", correlation kept):
-  rho_j = mu + u_g(j), mu flat, one u_g ~ N(0, tau^2) per distinct estimand (9), x = rho + eps,
-  eps ~ N(0, S). tau = max(REML 80% upper bound, the shared rule's agreeing-arms floor at the
-  effective k = 4). At R draws the study's reading is the posterior of rho plus N(0, S 2000 / R).
-  Cell j passes when its 99% interval, half-width Z sd_j sqrt(2000 / R), lies inside
-  [0.93, 1.07]; the family passes when all 20 do (Monte Carlo over the joint law).
-- For comparison: the flat predictive (rho ~ N(x, S)), the plug-in with correlated noise
-  (rho = x), and the review's independent plug-in product.
-- Rule: the smallest multiple of 400 with family >= 0.95 and every cell >= 0.90.
-- The coverage leg (99% interval inside [0.92, 0.98]) is checked per cell at the chosen R.
+Rule (declared): `tests.studies.mtp_study_tools.replicates_from_pilot(readings, 2000)` over the
+20 rows of the family. That is the shared arm-pooled rule with its per-arm screen
+(`screen_half_width`), the pooled mean, tau = max(`tau_upper`, `tau_from_pilot`), the `OFF_MEAN`
+defect test, and `smallest_replicates` (family >= 0.95, every cell >= 0.90, multiples of 400).
+
+Duplicate rows. The rule takes its arms' pilot errors as independent; here 26 pairs of rows
+correlate above 0.98, forming 7 distinct cells. The script measures what that does: it recomputes
+the family-wise pass probability at the rule's R with the joint bootstrap covariance kept, one
+departure per distinct cell (tau at its 80% upper bound under the correlated noise), and each
+cell's own reading conditioned on. The rule's R stands only if that check is >= 0.95.
 """
 
 from __future__ import annotations
+
+import os
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-Z = float(norm.ppf(0.995))
-LO, HI = 0.93, 1.07
+sys.path.insert(0, ".")
+from tests.studies import mtp_study_tools as tools  # noqa: E402
+
 PILOT = 2000
 BOOT = 4000
-MC = 400_000
+MC = 200_000
 rng = np.random.default_rng(20261129)
 
 d = pd.read_parquet("tests/canonical/adaptive_iptw/property-replicates.parquet")
@@ -50,126 +49,97 @@ def ratio(idx: np.ndarray) -> np.ndarray:
     return S_[idx].mean(axis=0) / E[idx].std(axis=0, ddof=1)
 
 
-x = ratio(np.arange(PILOT))
+x = ratio(np.arange(PILOT)) + float(os.environ.get("SHIFT", "0"))
 boot = np.array([ratio(rng.integers(0, PILOT, PILOT)) for _ in range(BOOT)])
 S = np.cov(boot, rowvar=False)
 sd = np.sqrt(np.diag(S))
 corr = S / np.outer(sd, sd)
-model_sd = 1.0692 / np.sqrt(2 * PILOT)
-
 print(f"readings: min {x.min():.4f} max {x.max():.4f}; bootstrap SD {sd.min():.4f}-{sd.max():.4f} "
-      f"(model c/sqrt(2P) = {model_sd:.4f})")
-# effective number of independent cells: eigenvalue participation of the correlation matrix
-ev = np.linalg.eigvalsh(corr)
-print(f"effective independent cells (sum ev)^2 / sum ev^2 = {ev.sum() ** 2 / (ev ** 2).sum():.1f} of 20")
-dup = [(a, b, corr[i, j]) for i, a in enumerate(cells) for j, b in enumerate(cells) if j > i and corr[i, j] > 0.98]
-print(f"pairs with ratio-estimate correlation > 0.98: {len(dup)}")
+      f"(model sigma_P {tools.pilot_sigma(PILOT):.4f})")
 
-L = np.linalg.cholesky(S + 1e-14 * np.eye(20))
-noise = rng.standard_normal((MC, 20)) @ L.T
+# ---- the declared rule ------------------------------------------------------------------------
+rule = tools.replicates_from_pilot(x.tolist(), PILOT)
+half = tools.screen_half_width(PILOT)
+print(f"per-arm screen: half-width {half:.4f}, max |x - 1| {np.abs(x - 1).max():.4f}, "
+      f"all inside: {all(rule['screened'])}")
+print(f"OFF_MEAN: |mean - 1| = {abs(rule['mean'] - 1):.4f} against {tools.OFF_MEAN}; "
+      f"suspect: {rule['suspect']}")
+print(f"tau used {rule['tau']:.4f} (tau_upper(2000, 20) {tools.tau_upper(PILOT, 20):.4f}, "
+      f"tau_from_pilot {tools.tau_from_pilot(x, PILOT):.4f})")
+R = rule["R"]
+print(f"shared rule over the 20 rows: R = {R}, per-cell {rule['per_cell']:.4f}, "
+      f"family {rule['family_wise']:.4f}")
+if R is None:
+    sys.exit("no R up to R_MAX: the rule marks the family a defect suspect (5.1, the pilot)")
+
+# ---- the shared function at other arm counts, recorded beside it ------------------------------
+for arms in (4, 7, 9, 20):
+    print(f"  smallest_replicates(mean, 2000, {arms:2d}) at the agreeing-arms tau: "
+          f"{tools.smallest_replicates(rule['mean'], PILOT, arms)[0]}")
+
+# ---- the duplicate rows -----------------------------------------------------------------------
+parent = list(range(20))
 
 
-def passes(R: int, predictive: bool) -> tuple[float, np.ndarray]:
-    k = np.sqrt((1 + PILOT / R) if predictive else PILOT / R)
-    rho_hat = x + k * noise
-    half = Z * sd * np.sqrt(PILOT / R)
-    ok = (rho_hat - half > LO) & (rho_hat + half < HI)
-    return float(ok.all(axis=1).mean()), ok.mean(axis=0)
+def root(i: int) -> int:
+    while parent[i] != i:
+        i = parent[i]
+    return i
 
 
-def indep_plugin(R: int) -> float:
-    s = sd * np.sqrt(PILOT / R)
-    p = norm.cdf((HI - Z * s - x) / s) - norm.cdf((LO + Z * s - x) / s)
-    return float(np.prod(np.clip(p, 0, 1)))
+for i in range(20):
+    for j in range(i + 1, 20):
+        if corr[i, j] > 0.98:
+            parent[root(j)] = root(i)
+groups = sorted({root(i) for i in range(20)})
+rep = [max((i for i in range(20) if root(i) == g), key=lambda i: abs(x[i] - 1)) for g in groups]
+cross = max(corr[i, j] for i in range(20) for j in range(20) if root(i) != root(j))
+spread = max(np.ptp(x[[i for i in range(20) if root(i) == g]]) for g in groups)
+print(f"pairs with correlation > 0.98: "
+      f"{sum(corr[i, j] > 0.98 for i in range(20) for j in range(i + 1, 20))}; distinct cells "
+      f"{len(groups)}; largest spread inside one {spread:.4f}; largest correlation across {cross:.3f}")
+x7, S7, sd7 = x[rep], S[np.ix_(rep, rep)], sd[rep]
+seven = tools.replicates_from_pilot(x7.tolist(), PILOT)
+print(f"  the rule over the 7 distinct cells as exchangeable arms: R = {seven['R']}, "
+      f"tau {seven['tau']:.4f}, family at R_MAX {seven['family_wise']:.4f}")
 
-
-
-# ---- arm-pooled reading (guide/studies.md "Sizing"), correlated version ----------------------
-# rho_j = mu + u_{g(j)}: one departure u_g ~ N(0, tau^2) per distinct estimand g (targeted and
-# one-step share it; ey0 arms and ey_never regimes share it), mu flat. x = rho + eps, eps ~ N(0, S).
-# tau is taken at its 80% one-sided upper bound from the REML profile likelihood.
-from scipy.stats import chi2
-
-def group(c: str) -> str:
-    g = c.split("__")[0]
-    return "ey0" if g == "ey_never" else g
-
-groups = sorted({group(c) for c in cells})
-A = np.array([[1.0 if group(c) == g else 0.0 for g in groups] for c in cells])
-one = np.ones(20)
-# S is singular (ey0 arms and ey_never regimes are the same estimate); a ridge of 1e-7, 0.04% of
-# a cell's variance, makes it invertible without moving any reading.
-Sr = S + 1e-7 * np.eye(20)
-
-def reml(tau: float) -> float:
-    V = tau**2 * A @ A.T + Sr
-    Vi = np.linalg.inv(V)
-    mu = (one @ Vi @ x) / (one @ Vi @ one)
-    r = x - mu
-    return -0.5 * (np.linalg.slogdet(V)[1] + np.log(one @ Vi @ one) + r @ Vi @ r)
-
-grid = np.linspace(0, 0.06, 601)
-ll = np.array([reml(t) for t in grid])
-tau_hat = grid[ll.argmax()]
-tau_reml_up = grid[(ll >= ll.max() - chi2.ppf(0.6, 1) / 2)].max()
-# The floor of the shared rule (tests/studies/mtp_study_tools.py tau_upper): the 80% upper bound of
-# tau when the arms agree, sigma_P sqrt(chi2.median(k-1) / chi2.ppf(0.2, k-1) - 1). It is read at
-# k = 4, the effective number of independent cells (3.5, rounded up), not at the 9 distinct
-# estimands, because the estimands' noise is correlated; fewer arms give the larger floor.
-K_EFF = 4
-sigma_P = float(np.sqrt(np.mean(np.diag(S))))
-tau_floor = sigma_P * np.sqrt(chi2.median(K_EFF - 1) / chi2.ppf(0.2, K_EFF - 1) - 1)
-tau_up = max(tau_reml_up, tau_floor)
-print(f"distinct estimands: {len(groups)}; tau REML {tau_hat:.4f}, REML 80% upper {tau_reml_up:.4f}, "
-      f"floor at k={K_EFF} {tau_floor:.4f}; tau used {tau_up:.4f}")
-
-def posterior(tau: float) -> tuple[np.ndarray, np.ndarray]:
-    P = 1.0 * np.outer(one, one) + tau**2 * A @ A.T  # v0 = 1 is flat on the SE-ratio scale
-    G = P @ np.linalg.inv(P + Sr)
-    return G @ x, P - G @ P
-
-m_post, V_post = posterior(tau_up)
-print(f"posterior means: min {m_post.min():.4f} max {m_post.max():.4f}; pooled mu "
-      f"{(one @ np.linalg.inv(tau_up**2 * A @ A.T + Sr) @ x) / (one @ np.linalg.inv(tau_up**2 * A @ A.T + Sr) @ one):.4f}")
+L7 = np.linalg.cholesky(S7)
+e7 = rng.standard_normal((MC, 7)) @ L7.T
+u7 = rng.standard_normal((MC, 7))
+ss7 = float(((x7 - x7.mean()) ** 2).sum())
+tau_c = next(t for t in np.arange(0, 0.1, 0.0025)
+             if (((v := e7 + t * u7) - v.mean(1, keepdims=True)) ** 2).sum(1).__le__(ss7).mean() <= 0.2)
+one = np.ones(7)
+P = np.outer(one, one) + tau_c**2 * np.eye(7)  # flat mean, one departure per distinct cell
+G = P @ np.linalg.inv(P + S7)
+m_post, V_post = G @ x7, P - G @ P
 w, Q = np.linalg.eigh((V_post + V_post.T) / 2)
-Lp = Q * np.sqrt(np.clip(w, 0, None))
-z_post = rng.standard_normal((MC, 20)) @ Lp.T
+z_post = rng.standard_normal((MC, 7)) @ (Q * np.sqrt(np.clip(w, 0, None))).T
+noise = rng.standard_normal((MC, 7)) @ L7.T
 
-def pooled(R: int) -> tuple[float, np.ndarray]:
-    rho_hat = m_post + z_post + np.sqrt(PILOT / R) * noise
-    half = Z * sd * np.sqrt(PILOT / R)
-    ok = (rho_hat - half > LO) & (rho_hat + half < HI)
-    return float(ok.all(axis=1).mean()), ok.mean(axis=0)
 
-print("\n    R  pooled-family  min-cell | flat predictive  | plug-in correlated | independent plug-in")
-chosen = None
-for R in range(2400, 12001, 400):
-    fam_q, cell_q = pooled(R)
-    fam, _ = passes(R, True)
-    fam_p, _ = passes(R, False)
-    print(f"{R:5d}  {fam_q:13.3f}  {cell_q.min():8.3f} | {fam:15.3f}  | {fam_p:18.3f} | {indep_plugin(R):.3f}")
-    if chosen is None and fam_q >= 0.95 and cell_q.min() >= 0.90:
-        chosen = R
-print(f"\nchosen R (arm-pooled predictive, family >= 0.95, cells >= 0.90): {chosen}")
+def check(r: int) -> tuple[float, float]:
+    reading = m_post + z_post + np.sqrt(PILOT / r) * noise
+    h = tools.Z * sd7 * np.sqrt(PILOT / r)
+    ok = (reading - h > 0.93) & (reading + h < 1.07)
+    return float(ok.all(axis=1).mean()), float(ok.mean(axis=0).min())
 
-fam, cell = pooled(chosen)
-order = np.argsort(cell)
-print(f"expected red calibration rows at R={chosen}: {np.sum(1 - cell):.3f}; "
-      f"P(at least one) {1 - fam:.3f}")
-print("weakest cells at chosen R:")
-for i in order[:4]:
-    print(f"  {cells[i]:55s} reading {x[i]:.4f}  posterior {m_post[i]:.4f}  pass {cell[i]:.3f}")
-hi = np.argsort(-x)[:2]
-for i in hi:
-    print(f"  highest reading {cells[i]:47s} reading {x[i]:.4f}  posterior {m_post[i]:.4f}  pass {cell[i]:.3f}")
-# coverage leg at the chosen R: 99% normal interval inside [0.92, 0.98], predictive over the reading
+
+first = next(r for r in range(400, 40_001, 400) if check(r)[0] >= 0.95)
+print(f"check (correlation kept, 7 cells, tau {tau_c:.4f}, readings conditioned on): "
+      f"family at R={R} {check(R)[0]:.4f}, min cell {check(R)[1]:.4f}; first reaches 0.95 at {first}; "
+      f"at 8400 {check(8400)[0]:.4f}")
+assert check(R)[0] >= 0.95
+
+# ---- what the declaration records -------------------------------------------------------------
+print(f"expected red calibration rows at R={R}: {20 * (1 - rule['per_cell']):.3f}; "
+      f"P(at least one) {1 - rule['family_wise']:.3f}")
 cov_read = C.mean(axis=0)
 s_pilot = np.sqrt(cov_read * (1 - cov_read) / PILOT)
 p_true = cov_read + s_pilot * rng.standard_normal((20000, 20))
-p_hat = p_true + np.sqrt(p_true * (1 - p_true) / chosen) * rng.standard_normal((20000, 20))
-h = Z * np.sqrt(p_hat * (1 - p_hat) / chosen)
-cov_ok = ((p_hat - h > 0.92) & (p_hat + h < 0.98)).mean(axis=0)
-print(f"coverage leg at R={chosen}: min cell pass {cov_ok.min():.4f}")
-# where a 1.02-1.03 row lands at the chosen R
-half = Z * sd.max() * np.sqrt(PILOT / chosen)
-print(f"99% half-width of an SE ratio at R={chosen}: {half:.4f}; a row passes up to a point reading of {HI - half:.4f}")
+p_hat = p_true + np.sqrt(p_true * (1 - p_true) / R) * rng.standard_normal((20000, 20))
+h = tools.Z * np.sqrt(p_hat * (1 - p_hat) / R)
+print(f"coverage leg at R={R}: min cell pass {((p_hat - h > 0.92) & (p_hat + h < 0.98)).mean(0).min():.4f}")
+hw = tools.Z * sd.max() * np.sqrt(PILOT / R)
+print(f"99% half-width of an SE ratio at R={R}: {hw:.4f}; a red row reads above {1.07 - hw:.4f} "
+      f"or below {0.93 + hw:.4f}, so its interval cannot contain 1")
