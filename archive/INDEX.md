@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-29 | X75 | Data-tuned policies beyond the shipped tuned caps | #901 | 9665088 |
 | 2026-11-29 | Fix-7 | study-design faults | #890, #895, #896, #898, #899, #900 | ab0b570 |
 | 2026-11-29 | X80 | Ratio trimming on the hazard path | #892 | 819c094 |
 | 2026-11-29 | X116 | Technical reference: method pages | #807, #808, #809, #810, #812, #891 | 0f8877e |
