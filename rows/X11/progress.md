@@ -77,3 +77,7 @@ One dated entry per step, newest last.
 ## 2026-11-29: (n2) closed
 
 PR 2 (#894) merged with the registered `learned-rule-ovb-limits` study, after three registration review rounds and five CI fixes from the registration. PR 3 (#904) merged after a merge of main; it also fixed two failures that were red on main (the `shift+tuned+missing` tilt table entry and the CI tier list). (b2) stays blocked.
+
+## 2026-11-29: (b2)(1) claimed
+
+- 2026-11-29 18:5x: (b2)(1), the value of learned rules at more than two nodes, claimed by cloud thread "Extend learned rules past two nodes". (b2)(2), the other compositions of (b2), stays blocked on a source audit. Plan `rows/X11/plan-b2.md` next.
