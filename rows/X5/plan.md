@@ -1,0 +1,1087 @@
+# X5 plan: natural and interventional mediation effects
+
+Rev 2, 2026-11-29
+
+This plan is meant to stand alone. A reviewer and then an implementer read it with no other
+context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
+Hejazi, Rudolph and van der Laan (2021), cited as [1]. Hejazi, van der Laan, Rudolph and Díaz
+(2023), on stochastic interventional effects, is cited as [2]. `rows/X5/sources.md` lists the
+sources. [1] locators are arXiv:1912.09936v2 locators, marked "(arXiv)".
+`rows/X5/sources-published.md` maps every [2] locator to the published *Biostatistics* 24(3)
+text (for example arXiv Theorem 2 is published Theorem 3.1, arXiv Lemma 3 is Lemma 3.4, arXiv
+Theorems 3 and 4 are Theorems 4.1 and 4.2) and found no difference of substance; the code and
+docs cite the published numbers. The published *Biometrika* text of [1] could not be read
+anywhere (no access), so [1] keeps its arXiv locators.
+
+## 0 Sources read
+
+- `rows/X5/sources.md`: the source list, locators, and sources.md's own concerns about [1] and [2].
+- `rows/X5/sources-published.md`: the published locators of [2] that this plan cites.
+- [1] (arXiv), including the main text: section 2 (the parameter and identification), section 3
+  (the EIF, terms (5)-(7), and the binary-Z form (12)-(14)), section 4.1 (the one-step), and
+  section 4.2 (the cross-fitted TMLE, Steps 1-6, p.10-11). The last paragraph of section 4.2
+  (p.11) is the remark on a non-binary Z. Also the supplement: Lemma 1 (the u regression), Lemma
+  2 (robustness configurations), Theorem 2 (asymptotics), Theorem 3 (the TMLE, with its proof),
+  and Theorem 4 (the second-order remainder).
+- [2], published numbering: Section 2.3 (Assumptions A2-A6, including A3, mediator positivity),
+  Theorem 2.1 (identification), Theorem 3.1 (the EIF, eqs. (3.9)-(3.12)), Lemma 3.3 (the
+  exponential-tilt score), Lemma 3.4 (the binary-A IPSI score, eq. (3.17)), Lemma 3.7 (multiple
+  robustness under tilting), Theorem 4.1 (one-step, conditions C1-C4), Theorem 4.2 (TMLE),
+  eq. (4.21) (the substitution estimator), supplement S4 (the TMLE algorithm with its g-tilt
+  covariates M_D and M_I), and supplement Lemma S2 (the remainder).
+- Avin, Shpitser and Pearl (2005), as [1] cites it: natural effects are not identified when a
+  mediator-outcome confounder Z is itself affected by treatment.
+- `rows/R1/sources.md` D4: the R1 (Riesz) row refuses mediation; `docs/roadmap.md:2010` lists it.
+- `docs/references.md:2850-2854` (Díaz et al.) and `:2951-2955` (Hejazi et al.). The first lists
+  a Biometrika correction, 111(2):723-726, doi 10.1093/biomet/asae009. That correction is not in
+  sources.md and was not read (open question 1).
+- Plans repo guides: `guide/science.md`, `guide/linear-remainder-audit.md`, `guide/studies.md`
+  (sizing, design rules, red-cell reading), `guide/process.md`, `guide/decisions.md`,
+  `guide/step-prompts.md`, the section 6 format of the X81 plan, and `TRACKER` (the next free ids
+  are X128 and F43).
+- `rows/X5/plan-review.md` (review 1 of rev 1) and its scripts.
+- cleverly-tmle at 305c37ce: every anchor in section 3, and the CDE exact-law and study files that
+  sections 4 and 5 copy (`tests/discrete_law_cde.py`, `tests/unit/test_influence_gateaux_cde.py`,
+  `tests/unit/test_remainder_cde.py`, `tests/studies/canonical_cde_tmle.py`).
+- Comparators, pinned as decided: medoutcon `307b576790e52c70d05fef8af00e9a88a2147e06` (static
+  effects; `fit_nuisance_u` at `R/fit_mechanisms.R:596`, EIF re-centred at the TML estimate at
+  `R/estimators.R:996-998`) and medshift `0ae0572fc5e37a8595b798909057afbc48304236` (IPSI without
+  Z only).
+
+Three results come from computation, and appendix A says how each was obtained.
+
+1. The typeset Theorem 4 remainder of [1]'s supplement is wrong (2.4). One configuration of
+   Lemma 2(i) is not robust, and Theorem 2(ii) needs one more rate product.
+2. The S4 g-tilt covariates of [2] leave out the g-score of θ1,0 (2.5).
+3. The full robustness tables (2.4, 2.5) and every predicted study number of section 5 come
+   from exact enumeration on a finite law and from the large-n limit of the estimator on a
+   quadrature grid of law S.
+
+## 1 Scope
+
+X5 ships cross-fitted TMLE for three families of mediation effects, with intervals backed by
+registered studies. The families are interventional (stochastic) direct and indirect effects with
+an optional binary mediator-outcome confounder Z affected by treatment ([1]), natural direct and
+indirect effects as the no-Z case of the same functional, and incremental propensity score
+interventional (IPSI) direct and indirect effects for binary treatment ([2]).
+
+In scope:
+
+- Data O = (W, A, Z, M, Y). W is the baseline covariates. A is treatment: discrete for static
+  effects (levels a' and a*), binary for IPSI. Z is an optional, binary intermediate confounder.
+  M is the mediator, possibly multivariate, of any type. Y is the outcome: binary, or bounded and
+  rescaled to [0, 1].
+- Static effects: the building blocks θ(a', a*) = E[ Σ_z ∫ b(a', z, m, W) q(z | a', W)
+  p(m | a*, W) dm ] for (a', a*) ∈ {(1,1), (1,0), (0,0)}, generalised to (treated, control). Their
+  contrasts, on the difference scale, and on the ratio scale when Y is binary.
+- Natural effects: the same functional with no Z, under cross-world sequential ignorability.
+- IPSI effects: θ1,0, θ1,δ and θ2,δ of [2], for each Incremental(δ) in a list, and their
+  contrasts.
+- Influence-curve intervals; a joint covariance across blocks and effects; ratio intervals by the
+  delta method; summaries, plots, assessment and saving, all through the common result protocol.
+- Shipping intervals: binary and bounded continuous Y for two-level static, natural and IPSI
+  effects, each measured in section 5. Three-arm static effects and `cross_fit=False` read
+  experimental (open question 5).
+
+Out of scope, and refused with a named reason (section 3.8):
+
+- Non-binary Z. This is a different algorithm (the closing remark of [1] section 4.2, p.11
+  (arXiv)), held in a new roadmap entry F43.
+- A natural effect with Z declared. It is not identified (Avin, Shpitser and Pearl 2005, as cited
+  in [1]).
+- Every other engine (one-step as a public method, C-TMLE, DR-TMLE, SDR, g-computation, IPW,
+  Riesz). The one-step appears only inside the TMLE, as an internal auxiliary for checks.
+- Missing outcomes, weights, clusters, strata, repeated cross-fitting, bootstrap, simultaneous
+  bands, linear fluctuation, other stopping rules, and multi-level IPSI. Each refuses with
+  IMPLEMENTATION_GAP X5 or the shared refusal named in section 3.8.
+- A proportion-mediated estimand (open question 6).
+
+## 2 Theory
+
+### 2.1 Identification
+
+Static (interventional) effects, from [1] section 2 (arXiv). Write g(a | w) = P(A = a | W = w),
+q(z | a, w) = P(Z = z | A = a, W = w), and b(a, z, m, w) = E(Y | A = a, Z = z, M = m, W = w). The
+building block θ(a', a*) is identified under the following conditions:
+
+- No unmeasured confounding of A with (Z, M, Y), given W.
+- No unmeasured confounding of M with Y, given (A, Z, W).
+- No unmeasured confounding of A with M, given W.
+- Positivity: g(a' | w) > 0 and g(a* | w) > 0, and p(m | a*, w) > 0 implies p(m | a', z, w) > 0.
+
+The effects are:
+
+- ide = θ(a', a*) − θ(a*, a*), the interventional direct effect.
+- iie = θ(a', a') − θ(a', a*), the interventional indirect effect.
+- ite = ide + iie = θ(a', a') − θ(a*, a*).
+
+ite is not the ATE when Z is present, because the draw of M from p(m | a, W) breaks the
+dependence of M on Z. The contract states this.
+
+Natural effects (no Z) take the same formula. With the same three no-confounding conditions plus
+the cross-world condition Y(a, m) ⟂ M(a*) | W, the natural direct effect is nde = θ(a', a*) −
+θ(a*, a*), the indirect effect is nie = θ(a', a') − θ(a', a*), and nte = nde + nie is the ATE. The
+cross-world condition cannot be checked in data and cannot be ensured by randomization. The
+contract names it. When Z is declared, the natural effect is not identified, and the request
+refuses with INVALID_DECLARATION naming InterventionalMediation as the alternative.
+
+IPSI effects, from [2] Theorem 2.1, for binary A. Let gδ(1 | w) = δ g(1 | w) / D_δ(w), with
+D_δ(w) = δ g(1 | w) + 1 − g(1 | w), be the shifted propensity with odds multiplier δ. This
+matches `Incremental(delta)` in cleverly (`interventions/incremental.py:161`), and δ / D_δ² is
+`IPSISet.binary_derivative` (`interventions/incremental.py:548`). Mapping [2]'s letters to [1]'s:
+m → b, b(l | a, w) → q, d → r, e → h, [2]'s z → M, and l → Z. Then:
+
+- θ1,δ: treatment drawn from gδ, with both Z and M following it: Σ_a ∫ b q p(m | a, w) gδ(a | w).
+- θ2,δ: treatment drawn from gδ, but M drawn from its natural marginal p(m | w).
+- θ1,0: the same functional at δ = 1. It equals E[Y] only when there is no Z, and the plan does
+  not use E[Y] as its estimate (mutation M16).
+
+[2] reports ψ_D = θ1,0 − θ2,δ and ψ_I = θ2,δ − θ1,δ. cleverly reports the
+intervention-minus-natural sign, consistent with its other incremental effects:
+
+- de_ipsi = θ2,δ − θ1,0
+- ie_ipsi = θ1,δ − θ2,δ
+- te_ipsi = θ1,δ − θ1,0 = de_ipsi + ie_ipsi
+
+These are the negatives of [2]'s ψ, and a polarity witness pins the sign (M15). With no Z, θ1,δ
+equals Kennedy's IPSI mean, an identity witness against the existing `ey_ipsi`; on law S0 the two
+agree to 1e-10 (appendix A). The identification needs the no-confounding conditions above and
+[2]'s Assumption A3 (published Section 2.3): 0 < g(1 | w) < 1, p(m | a, w) > 0 and
+p(m | a, z, w) > 0 wherever p(m | w) > 0. The odds shift keeps the intervention inside the
+treatment support, so δ itself adds no positivity condition, but the mediator part of A3 is what
+bounds H2 = (gδ / h)(q / r) below. `_mediation_identification` lists A3 for IPSI and the
+positivity condition above for static effects.
+
+### 2.2 Efficient influence functions
+
+Static. [1] gives the EIF as terms (5) to (7), using h(a | m, w) = P(A = a | M = m, W = w) and
+r(z | a, m, w) = P(Z = z | A = a, M = m, W = w). For binary Z, (12) to (14) give
+
+```
+D_θ(a',a*)(O) = H_Y {Y − b(a', Z, M, W)}
+              + 1{A = a'} / g(a' | W) · Δu(W) · {Z − q(1 | a', W)}
+              + 1{A = a*} / g(a* | W) · {Ỹ − v(a*, W)}
+              + v(a*, W) − θ(a', a*)
+H_Y  = 1{A = a'} / g(a* | W) · q(Z | a', W) h(a* | M, W) / {r(Z | a', M, W) h(a' | M, W)}
+Δu(W) = E[b(a', 1, M, W) − b(a', 0, M, W) | A = a*, W]
+Ỹ    = Σ_z b(a', z, M, W) q(z | a', W),   v(a, W) = E[Ỹ | A = a, W]
+```
+
+IPSI. [2] Theorem 3.1 with Lemma 3.4 gives the EIF. In [1]'s letters, write u(m, a, w) =
+Σ_z b(a, z, m, w) q(z | a, w); ū(a, w) = E[u(M, a, W) | A = a, W]; Δv(a, w) = E[b(a, 1, M, W) −
+b(a, 0, M, W) | A = a, W]; Δs(a, w) = E[b(a, 1, M, W) − b(a, 0, M, W) | W]; q1(w) = ū(1, w) −
+ū(0, w); q2(w) = E[u(M, 1, W) − u(M, 0, W) | W]; and J_δ(a, w) = gδ(a | w) / g(a | w). Then
+
+```
+D_θ1,δ = J_δ(A,W) q(Z|A,W)/r(Z|A,M,W) {Y − b(A,Z,M,W)} + J_δ(A,W) Δv(A,W) {Z − q(1|A,W)}
+       + J_δ(A,W) {u(M,A,W) − ū(A,W)} + δ q1(W) {A − g(1|W)} / D_δ(W)²
+       + Σ_a ū(a,W) gδ(a|W) − θ1,δ
+D_θ2,δ = gδ(A|W)/h(A|M,W) · q(Z|A,W)/r(Z|A,M,W) {Y − b(A,Z,M,W)} + J_δ(A,W) Δs(A,W) {Z − q(1|A,W)}
+       + δ q2(W) {A − g(1|W)} / D_δ(W)² + Σ_a u(M,a,W) gδ(a|W) − θ2,δ
+D_θ1,0 = D_θ1,δ at δ = 1 (J = 1, δ / D² = 1)
+```
+
+Both families were checked against a numerical Gateaux derivative on a finite law (appendix A.1):
+the largest gap over the three static and five IPSI blocks is 1.8e-10.
+
+### 2.3 The estimators
+
+#### Static: [1] section 4.2 (arXiv p.10-11), cross-fitted
+
+For each fold j, with training set T_j and validation set V_j:
+
+1. Fit g, h, q, r and b on T_j. These are the fold-j initial models.
+2. Fit u_j by regressing the fold-j plugged difference b̂_j(a', 1, M_i, W_i) − b̂_j(a', 0, M_i,
+   W_i) on (A_i, W_i) for i ∈ T_j, and evaluate it at A = a*. At the truth this is [1]'s u
+   ((9) of [1]): E[b(a', z, M, W) | A = a*, W] = ∫ b(a', z, m, w) p(m | a*, w) dm. Unlike [1]'s
+   Lemma 1 construction (a c-weighted regression on (Z, A, W)), it is bounded, has no inverse
+   weights, and is consistent when b is, so a wrong q alone does not bias the estimate (2.4).
+3. Tilt q: a logistic submodel for q(1 | A, W), offset logit q̂, no intercept, one column per
+   building block, H_Z^(k) = 1{A = a'_k} / g(a'_k | W) Δû_k(W). H_Z reads g and û only, which do
+   not move, so one Newton solve solves every q-score exactly.
+4. Tilt b: logistic, offset logit b̂, no intercept, one column H_Y^(k) per block, using the tilted
+   q̃. H_Y does not read b, so one solve again solves every b-score exactly. In the order q → b
+   no iteration is needed, and [1]'s Step 4 stopping rule is moot. The order b → q leaves the
+   b-score unsolved once q moves (mutation M8).
+5. û is not recomputed after b moves. It stays fixed, as in [1] and medoutcon, and D uses the same
+   û. Using û rather than one recomputed from b̃ changes the remainder only by a term that is
+   nonzero when b and q are both wrong, a pair that already fails.
+6. Fit ṽ_j by regressing Ỹ_{j,i} = Σ_z b̃_j(a'_k, z, M_i, W_i) q̃_j(z | a'_k, W_i) on (A_i, W_i)
+   for i ∈ T_j, and predict on V_j. Here b̃_j and q̃_j are the fold-j initial models with the
+   pooled tilt coefficients. No validation-fold row enters fold j's pseudo-regression except
+   through the finite-dimensional pooled coefficients, which is the conditional argument of [1]
+   Theorem 3. Building Ỹ_i from each row's own out-of-fold models would let ṽ_j read V_j through
+   b̂_k, k ≠ j (mutation M10). The same rule fixes step 2.
+7. Tilt each block's ṽ along H_M^(k) = 1{A = a*_k} / g(A | W), one logistic column per block on
+   its own pseudo-outcome rescaled to [0, 1]. The estimate is θ_k = mean over i of ṽ(a*_k, W_i).
+8. All blocks share one fold draw and one set of initial nuisances. The q and b tilts are
+   multi-column, one column per block; the v tilts are one column per block. That gives a stack
+   of fixed dimension, makes ide + iie = ite hold exactly, and gives a valid joint covariance.
+   medoutcon cross-fits each contrast separately (a documented difference).
+9. Each multi-column tilt is solved in a rank-revealed basis (SVD with a relative tolerance, or
+   QR with column pivoting). When two columns coincide in the limit, as the two H_Z columns of
+   θ(1,1) and θ(1,0) do when p(m | 1, w) = p(m | 0, w) (the iie-null law of 5.2), the solve
+   stays well posed, and the solved scores are unchanged because the dropped direction is a
+   linear combination of solved ones (unit test in 4.1).
+10. The reported influence curve is D at the targeted nuisances. medoutcon re-centres the
+    initial EIF at the TML estimate (a documented difference, read in the comparator phase,
+    5.5). Contrasts take differences of the same rows' ICs.
+
+#### IPSI: [2] supplement S4, with the completed g covariates
+
+The nuisances are g, h, q, r and b as above, plus the pseudo-regressions ū, Δv, Δs and q2 of 2.2.
+Each pseudo-regression follows step 2 and step 6's rule: fold j trains on its own models'
+pseudo-outcomes on T_j (Δv_j on b̂_j(A_i, z, M_i, W_i); Δs_j on b̂_j(a, z, M_i, W_i) for each a;
+q2_j on û_j(M_i, 1, W_i) − û_j(M_i, 0, W_i); ū_j on ũ_j(M_i, A_i, W_i)), and predicts on V_j.
+u itself needs no regression: u(M, a, W) = Σ_z b̃(a, z, M, W) q̃(z | a, W) is a plug-in.
+
+Fixed at their initial fold-j fits for the whole loop: h, r, Δv, Δs and q2. D uses those same
+fits, so the solved scores are the scores of D. The finite-law and law-S computations of 2.5
+use exactly this construction. The objects that move are g̃, q̃, b̃, ū̃, and everything computed
+from them: ũ, J̃_δ, D̃_δ and q̃1 = ū̃(1) − ū̃(0).
+
+Tilt columns per block, with one θ1,δ and one θ2,δ block per declared δ:
+
+| nuisance | θ1,0 | θ1,δ | θ2,δ |
+| --- | --- | --- | --- |
+| g (logit g(1 &#124; W)) | q̃1(W) | δ q̃1(W) / D̃_δ(W)² | δ q2(W) / D̃_δ(W)² |
+| ū (logit ū(A, W), pseudo-outcome ũ(M, A, W)) | intercept | J̃_δ(A, W) | none |
+| q (logit q(1 &#124; A, W)) | Δv(A, W) | J̃_δ(A, W) Δv(A, W) | J̃_δ(A, W) Δs(A, W) |
+| b (logit b) | q̃(Z &#124; A, W) / r(Z &#124; A, M, W) | J̃_δ(A, W) q̃ / r | g̃δ(A &#124; W) / h(A &#124; M, W) · q̃ / r |
+
+The loop is: tilt g (one Newton step along the columns at the current g̃ and ū̃), tilt ū (one
+step, with ũ recomputed from the current b̃ and q̃), tilt q, tilt b, and repeat until every score
+column passes the package "relative" rule (`fluctuation/_score.py:158`) or `max_iter` is
+reached. An unconverged loop refuses the fit, as dose response refuses an unsolved pair
+(`estimators/dose_response.py:1696`). On law S the population loop converges in 0 to 27 passes for
+every declared cell; a logit error of 2 in q along (2A − 1) did not converge in 2,000 passes, which
+is why that perturbation is used only in a static cell (5.3).
+
+The estimates are the substitution eq. (4.21) of [2]: θ1,0 = mean of Σ_a ū̃(a, W_i) g̃(a | W_i);
+θ1,δ = mean of Σ_a ū̃(a, W_i) g̃δ(a | W_i); θ2,δ = mean of Σ_a ũ(M_i, a, W_i) g̃δ(a | W_i), at
+the observed M_i.
+
+#### Bounds
+
+- Static: every denominator, g, h and r, is truncated at the lower bound that `resolve_g_bounds`
+  resolves (`utils/bounds.py:123`; auto = 5 / (√n log n)).
+- IPSI: g is not truncated. J_δ lies in [min(1, δ), max(1, δ)] for a = 1 and is 1/D_δ for a = 0,
+  and the g columns δq/D² are bounded. h and r are truncated, which bounds H1 and H2.
+- q and gδ are never truncated.
+- Offsets pass through `shrink_probabilities` (`utils/bounds.py:89`) with `submodel_alpha`.
+
+There is no weight stabilization. Scaling a covariate by a constant leaves the solved score
+unchanged, and an identity test pins that. A stabilized-EIF mutation (M11) is witnessed off the
+truth, because at the truth the stabilization factor is 1.
+
+### 2.4 Static remainder and robustness
+
+Write g' = g(a' | W), g* = g(a* | W), use the subscript 1 for limits, and let κ = q h* / (r h').
+Checking the typeset supplement Theorem 4 of [1] (arXiv) by enumeration gives this corrected
+second-order remainder R = P D(η1) − θ:
+
+```
+R =  (v1 − v)(1 − g*/g1*)
+   + (g'/g1*) ∫ (κ1 − κ)(b − b1) q p(m | z, a')
+   + (g*/g1*) ∫ (u − u1)(q1 − q)
+   + (g'/g1*) ∫ κ (b1 − b)(q1 − q) p(m | z, a')
+   + (g*/g1* − g'/g1') ∫ u1 (q1 − q)
+```
+
+The integrals run over (z, m) given W, and P averages over W. On two independent finite laws the
+enumeration equals the corrected form and not the typeset one (this plan's law: 0.0025665558
+against typeset 0.0029731969; the reviewer's law: 0.0630590199 against 0.0646775446). The two
+differences are:
+
+- The third term's weight is g*/g1*, not the typeset g'/g1*. The supplement's (S4) already
+  writes g(a')/g1(a*) for the mean of term (6), which should be g(a')/g1(a'); the error enters
+  there.
+- The last term is missing from the typeset theorem. It is a product of the g error and the q
+  error, and it vanishes for natural effects, which have no q.
+
+The docs call this a defect of the arXiv supplement and do not cite the Biometrika correction
+unread. sources.md doubts the second term's weight g(a') / g1(a*); that weight is correct
+((1/g1') c1 = κ1 / g1*).
+
+With the plan's u, terms 3 and 4 cancel to (g*/g1*) ∫ (∫ b1 p* − u1)(q1 − q), a pseudo-error times
+a q-error, so q alone is not a problem. With b right, R = ∫ u (q1 − q)(1 − g'/g1'), so g with q
+fails. The full table, every single and pairwise misspecification, comes from the finite law of
+appendix A.1 (W with 8 levels, M with 6). "p" means every pseudo-regression wrong at once (u and
+v). Values are max over blocks of |bias|: the one-step limit P D(η1) − θ and the TMLE limit.
+
+| wrong | one-step | TMLE | verdict |
+| --- | --- | --- | --- |
+| none, g, q, h, r, b, p (each alone) | ≤ 1e-16 | ≤ 4e-15 | consistent |
+| g+h, g+r, q+h, q+r, h+r, h+p, r+p, b+p | ≤ 1e-16 | ≤ 4e-15 | consistent |
+| g+q | 1.38e-3 | 1.73e-3 | fails |
+| g+b | 5.16e-3 | 6.19e-3 | fails |
+| g+p | 2.40e-2 | 1.38e-2 | fails |
+| q+b | 7.78e-3 | 3.13e-3 | fails |
+| q+p | 9.79e-3 | 8.89e-3 | fails |
+| h+b | 1.26e-2 | 1.06e-3 | fails |
+| r+b | 5.48e-3 | 6.79e-3 | fails |
+
+The reviewer's independent enumeration reproduces the same seven failing pairs with the plan's
+u. Lemma 2(i)'s typeset configuration "(b, u, v) right" fails when g and q are both wrong
+(−0.01250 on the reviewer's law, 0.00964 on this plan's).
+
+`tests/unit/test_remainder_mediation.py` pins the corrected closed form, the typeset mismatch,
+and this whole table: every cell's per-block signed value, with each consistent cell below a
+named absolute floor of 1e-12 and each failing cell above 1e-4.
+
+Rate conditions for root-n inference (static): each product in R is o_P(n^{-1/2}):
+||v̂ − v|| ||ĝ − g||, ||κ̂ − κ|| ||b̂ − b||, ||û − u|| ||q̂ − q||, ||b̂ − b|| ||q̂ − q||, and the new
+||ĝ − g|| ||q̂ − q||. Positivity bounds every ratio.
+
+### 2.5 IPSI: covariates, remainder, robustness
+
+S4 of [2] gives the g-tilt covariates M_D = −[gδ(1 − gδ) / (g(1 − g))] q2 and M_I = [·](q2 − q1),
+where [·] = δ / D². They span {δq1/D², δq2/D²}. θ1,0 has the g-score q1(W)(A − g(1 | W)), and its
+q1 part lies outside that span. The plan tilts g along one column per block (2.3 table). On a
+finite law at δ = 2, after the S4 tilt E[q1(A − g̃)] = −1.12e-3, and after the plan's tilt it is
+0 (`ipsi_span.py` of the review). Mutation M13 pins this.
+
+The remainder is [2]'s Lemma S2. Its typeset form is not trusted, given 2.4; the table below
+comes from enumeration on the same finite law (W 8 levels, δ ∈ {0.5, 2}), with "p" meaning ū,
+Δv, Δs and q2 all wrong.
+
+| wrong | one-step | TMLE | verdict |
+| --- | --- | --- | --- |
+| none, q, h, r, b, p (each alone) | ≤ 2e-16 | ≤ 1e-16 | consistent |
+| q+h, q+r, h+r, h+p, r+p, b+p | ≤ 2e-16 | ≤ 1e-16 | consistent |
+| g | 3.79e-4 | 1.51e-4 | fails |
+| g+h, g+r | 3.79e-4 | 1.51e-4 | fails |
+| g+q | 6.39e-4 | 1.03e-3 | fails |
+| g+b | 6.55e-4 | 2.97e-4 | fails |
+| g+p | 3.70e-3 | 5.24e-4 | fails |
+| q+b | 4.29e-3 | 1.69e-3 | fails |
+| q+p | 7.85e-3 | 4.91e-3 | fails |
+| h+b | 7.82e-3 | 2.27e-3 | fails |
+| r+b | 2.40e-3 | 2.67e-3 | fails |
+
+This agrees with [2] Lemma 3.7 (every configuration needs g1 = g). The table is pinned in
+`test_remainder_mediation.py` like the static one. With W at 3 levels the g tilt has as many
+columns as W has levels and fits g exactly, so the g cells read 0; the IPSI exact-law test uses
+at least 8 W levels.
+
+The g failure is small after targeting. On law S, a logit error of 2 · (−2 W1 W2) in g biases
+the one-step by up to 0.88 SD of θ1,δ, and the TMLE by 0.04 SD, because the g tilt removes the
+error along the directions D reads. The TMLE's g bias is second order: bias / t² is constant
+(−0.0019 for θ1,δ at δ = 0.5) as the logit error t falls from 0.4 to 0.025, while without the g
+tilt bias / t grows like 1/t (appendix A.3). Section 5.4 sizes the study around this.
+
+The interval needs [2] Theorem 4.1's conditions C1 (bounded EIF), C2 (the three product rates)
+and C4: P{∫(ĝ − g) dκ}² = o_P(n^{-1/2}). The contract states them, and the g_slow ladder of 5.4
+measures C4.
+
+### 2.6 Linear-remainder verdict
+
+**No linear remainder.** Per `guide/linear-remainder-audit.md`, an estimator has a linear
+remainder term when a nuisance is fitted on an estimated index, or a plug-in stage regresses on a
+quantity whose own error enters at first order. Here:
+
+- Every term of the corrected R in 2.4 is a product of two nuisance errors.
+- The IPSI remainder is second order: the TMLE's g bias scales as t² (2.5), and every cell of the
+  2.5 table that is consistent reads below 1e-15.
+- u, v, s, ū, q2 and h regress generated or observed outcomes on fixed covariates (A, W), W or
+  (M, W). None regresses on an estimated index. The error of a generated outcome enters R
+  multiplied by another error.
+
+The intervals ship under the product-rate conditions of 2.4 and C1, C2 and C4 of 2.5, stated in
+the contract.
+
+## 3 Code
+
+Anchors are at 305c37ce.
+
+### 3.1 Design and estimands (`src/cleverly/study.py`)
+
+- New design class `MediatedTreatment`, beside `PointTreatment` (534). Fields: `outcome`,
+  `treatment`, `mediators` (a non-empty tuple), `adjustment=()`, `intermediate_confounder=None`,
+  `randomized=False`, `outcome_family="auto"`. Also missingness, weights, cluster and strata
+  fields that refuse any non-None value with IMPLEMENTATION_GAP X5. A separate class avoids
+  colliding with `PointTreatment(intermediate=)` (674), which is the CDE mediator held fixed.
+- Cross-redirections, all API_REDIRECTION:
+  - a non-mediation estimand on `MediatedTreatment` → `PointTreatment`;
+  - a mediation estimand on `PointTreatment` → `MediatedTreatment`;
+  - `ControlledDirectEffect` (3471) on `MediatedTreatment` → `PointTreatment(intermediate=)`.
+  The CDE refusals at 5809-5842 show the pattern.
+- New estimands beside `IncrementalMean` (3326), `IncrementalEffect` (3351) and
+  `DoseResponseCurve` (3418), in the `PointEstimand` union (3522):
+  - `InterventionalMediation(treated=1, control=0, scale="difference" | "ratio")`
+  - `NaturalMediation(treated=1, control=0, scale=...)`
+  - `IncrementalMediation(interventions: Sequence[Incremental])`
+- Parameter keys, `ParameterKey` (4053), with `axis="mediation"`:
+  - blocks: `ey_med[a=<a>,m=<m>]` for θ(1,1), θ(1,0) and θ(0,0);
+  - static effects: `ide`, `iie`, `ite`, and `ide_rr`, `iie_rr`, `ite_rr` on the ratio scale;
+  - natural effects: `nde`, `nie`, `nte` (and `_rr`);
+  - IPSI blocks: `ey_med_ipsi[natural]` (θ1,0), `ey_med_ipsi[<L>]` (θ1,δ), `ey_med_ipsi[<L>|natural
+    mediator]` (θ2,δ), where L is the Incremental label;
+  - IPSI effects: `de_ipsi[<L>]`, `ie_ipsi[<L>]`, `te_ipsi[<L>]`.
+  The ratio scale needs a binary outcome. Odds ratios through `result.ratio(kind="or")` read
+  experimental.
+- New record `MediationFunctional`, modelled on `BackdoorMeanContrast` (3782), with fields for
+  outcome, treatment, mediators, confounder, levels, interventions and the family.
+- New `_mediation_identification` modelled on `_dose_response_identification` (5457). It returns
+  an `Identification` with the assumptions of 2.1 (the cross-world condition for natural
+  effects; A3 and C4 for IPSI), required nuisances (g, h, q, r, b and the pseudo-regressions),
+  the `dr_condition` from the tables of 2.4 and 2.5, references, and model restrictions.
+- `ExplicitAdjustmentProvider.identify` (5530) gains a mediation branch at its dispatch (5546),
+  beside `_identify_dose_response` (5558).
+- `StudyDesign` (5983) and the design union of `CausalStudy.__init__` (6031) take
+  `MediatedTreatment`. `identify` (6095) routes it.
+- `IdentifiedEffect` (6255):
+  - `assess_score` (6374) and `targeting_curve` (6581) refuse on a mediation identification
+    (NOT_APPLICABLE);
+  - `available_methods` (6759, dispatch 6783) gains `_mediation_methods`, modelled on
+    `_dose_response_methods` (6972). tmle is available. collaborative_tmle, drtmle, sdr, ipsi,
+    gcomp, ipw, parametric_gformula, ep, atmle and adaptive_iptw are refused with reasons.
+    riesz_tmle is refused because R1 refuses mediation (`rows/R1/sources.md` D4).
+- Estimation dispatch (7548), `planned_fits` (7624), and `_checked_method` (7642) gain a
+  mediation branch: `_mediation_estimator` and `_estimate_mediation`, modelled on 7728 and 7745.
+
+### 3.2 Methods (`src/cleverly/methods.py`)
+
+- `ModelSpec` (457) gains `mediated_treatment_learner` (h, defaulting to `treatment_learner`)
+  and `mediated_intermediate_learner` (r, defaulting to `intermediate_learner`).
+  `intermediate_learner` fits q, and `pseudo_learner` fits u, v, ū, Δv, Δs and q2. Every other
+  engine refuses the two new fields when they are set.
+- New `mediation_estimator_kwargs(method)` beside `dose_response_estimator_kwargs` (2777). It
+  accepts only `TMLEMethod` (1463).
+- Accepted settings: `CrossFitting` (607) with enabled, n_folds and learner_folds. `Targeting`
+  (692) with fluctuation="logistic", g_bounds, submodel_alpha, max_iter, tol, and
+  stopping="relative".
+- Refused, IMPLEMENTATION_GAP X5: linear fluctuation, one_step, other stopping rules,
+  step_bound, iterate, targeting_scheme="fold", fold_evaluation, repeats > 1, simultaneous=True.
+  `n_bootstrap` refuses with INFERENCE_GAP F2. A non-default `stratify_by` takes the shared F32
+  refusal.
+- `cross_fit=False` reads experimental.
+
+### 3.3 Data (`src/cleverly/data/mediation_data.py`, new)
+
+`MediationData`: the base `CausalData` plus mediators (n, p), with the same encodings as the
+covariates, plus the confounder, encoded with `encode_binary` (`data/validate.py:102`). A
+non-binary Z refuses here, pre-fit, with IMPLEMENTATION_GAP F43.
+
+### 3.4 Engine (`src/cleverly/estimators/`)
+
+- `mediation.py` (new): `MediationTMLE`, exported like `DoseResponseTMLE`. Its docstring follows
+  `direct_effect.py`'s pattern and evidence list.
+- `_mediation_nuisance.py`: folds from `make_folds` (`learners/crossfit.py:1211`), fits with
+  `cross_fit_predictions(..., models=)` (`estimators/_nuisance.py:1139`), and the pseudo-outcome
+  fits on T_j with `fit_on_rows` (1538), following the fold rule of 2.3 step 6.
+- `_mediation_targeting.py`: the static q → b → v solves, using `_newton_logistic`
+  (`fluctuation/iterative.py:1395`) behind a rank-revealed multi-column step (2.3 step 9), and
+  the IPSI loop, using `solve_mechanism` (`fluctuation/mechanism.py:438`) for the g tilt. Score
+  checks use `score_columns` (`_score.py:123`), `score_scale` (147) and `relative_score` (158).
+  IPSI levels come from `IPSISet` (311), `evaluate` (400), `at()` (462) and `binary_derivative`
+  (548).
+- `_mediation_summary.py`: estimates via `make_estimate` (`inference/influence.py:2752`), ratios
+  via `ratio_estimates` (4568), contrasts via `smooth_contrast` (`inference/results.py:457`).
+- `MediationResult`, with `assessment_family="mediation"` and `fitted_method="tmle"`. It
+  satisfies the `CausalResult` protocol: estimates, identified_effect, method, parameter_keys,
+  provenance, assessment_cache, psi, influence_curves, covariance, contrast, ratio, summary,
+  to_frame, save, diagnostics, validate, assess, sensitivity and replayability. `contrast` and
+  `ratio` follow `TMLEResult.contrast` (`base.py:961`) and `ratio` (1049).
+- `serialize.py`: `_check_result` (53-71) accepts `MediationResult`.
+- Support labels follow the dose-response pattern: `MEDIATION_MEASURED` and `mediation_support()`
+  in `mediation.py`, modelled on `DOSE_RESPONSE_MEASURED` (`dose_response.py:1071`) and
+  `dose_response_support` (1089). There is no `SupportKey`. The studies get entries in
+  `EXEMPT_STUDIES` (`src/cleverly/_support_rows.py:7201`, with the dose-response entry at 7307).
+  There is no `FAMILY_THEORY` entry, as dose response has none:
+  `tests/unit/test_sweep_coverage.py:132` adds every FAMILY_THEORY key to the sweep universe,
+  `covered()` (162-180) finds a family only through `config.support_key`, which mediation does not
+  have, and `tests/unit/test_support_rows.py:703-706` pins the anchors without an evidence row.
+  No new `_inference_status` record is needed.
+
+### 3.5 Assessment (`src/cleverly/assessment.py`)
+
+- `_FAMILY_METHODS` (351) gains `"mediation": ("tmle",)`.
+- `ASSESSMENT_CAPABILITIES` (542) gains the mediation rows of section 6, beside the dose-response
+  rows (about 1031-1110).
+- `DiagnosticsFacade` (3599) and `SensitivityFacade` (6315; its rows at 7021-7246) gain a
+  mediation branch, modelled on `_dose_response_sensitivity_rows` (6255) and
+  `family_simulated_refusal` (6286).
+- `VALIDATION_OPERATIONS` = (score_equations, support, nuisance_models) is unchanged; validate
+  runs all three.
+
+### 3.6 Plotting
+
+`plot` gains a mediation branch for overlap draws (g, and gδ for IPSI). Section 6 lists every
+plot.
+
+### 3.7 Docs map
+
+`tests/docs_map.py`: the new modules join the estimators area (section 7).
+
+### 3.8 Refusal table
+
+| request | reason code | names |
+| --- | --- | --- |
+| Z not binary | IMPLEMENTATION_GAP | F43 |
+| NaturalMediation with Z | INVALID_DECLARATION | InterventionalMediation |
+| IPSI with non-binary A | INVALID_DECLARATION | binary treatment |
+| static effect with continuous A | INVALID_DECLARATION | discrete levels |
+| ratio scale, non-binary Y | INVALID_DECLARATION | difference scale |
+| Y outside [0, 1] after the declared rescaling | INVALID_DECLARATION | bounds |
+| missingness, weights, cluster, strata | IMPLEMENTATION_GAP | X5 |
+| linear fluctuation, one_step, other stopping, step_bound, iterate, fold targeting, fold_evaluation, repeats > 1, simultaneous, multi-level IPSI | IMPLEMENTATION_GAP | X5 |
+| n_bootstrap | INFERENCE_GAP | F2 |
+| non-default stratify_by | shared F32 refusal | F32 |
+| any method other than tmle | per `_mediation_methods` | reason per method |
+| mediation estimand on PointTreatment, or the reverse; CDE on MediatedTreatment | API_REDIRECTION | the other design |
+| IPSI targeting loop unconverged at max_iter | the dose-response unsolved-score refusal | the unsolved columns |
+
+## 4 Tests
+
+Every exact-law test uses a finite law whose probabilities are multiples of 1/N, as
+`tests/discrete_law_cde.py` does (N = 1024).
+
+### 4.1 New modules
+
+- `tests/discrete_law_mediation.py`: the finite law over (W, A, Z, M, Y), with W at 8 levels and
+  M two-dimensional (one binary, one three-level). It also has a no-Z variant, a three-arm
+  variant, and an iie-null variant (p(m | a, w) = p(m | w)). It provides θ(a', a*), θ1,δ, θ2,δ
+  and θ1,0 by enumeration, the EIFs of 2.2, and Gateaux derivatives.
+- `tests/unit/test_mediation_exact.py`: the estimator on the law's exact nuisances returns the
+  enumerated truth; the targeted scores are zero to tolerance; ide + iie = ite holds exactly.
+- `tests/unit/test_influence_gateaux_mediation.py`: the EIF equals the Gateaux derivative along
+  three random paths, for every block. The binary-Z form (12)-(14) equals the general form.
+  With no Z, θ1,δ equals `ey_ipsi`, and θ(a, a) equals `ey_a`.
+- `tests/unit/test_remainder_mediation.py`:
+  - the corrected closed form of 2.4 equals P D(η1) − θ;
+  - a pinned mismatch for the typeset Theorem 4;
+  - the full static and IPSI robustness tables of 2.4 and 2.5, one-step and TMLE limit, every
+    cell's signed per-block value, consistent cells below 1e-12 and failing cells above 1e-4;
+  - t² scaling: along η_t = η + t(η1 − η), R(t)/t² converges, for both families; for IPSI,
+    the g-only TMLE bias / t² converges while the untilted bias / t does;
+  - the plan-u against Lemma-1-u contrast for q alone (zero against nonzero).
+- `tests/unit/test_mediation_targeting.py`: one solve per step in the order q → b; the IPSI loop
+  converges under the relative rule; covariate scaling leaves the solved score unchanged; no
+  truncation at the truth; on the iie-null law the two H_Z columns coincide and the
+  rank-revealed solve returns the same scores as a solve with one of them dropped.
+- `tests/unit/test_mediation_crossfit.py`: the fold dependency test that witnesses M10. With a
+  deterministic GLM learner set and a fixed fold draw, perturb Y and M on V_j, refit, and assert
+  that fold j's û_j, ṽ_j, ū_j, Δv_j, Δs_j and q2_j predictions before the pooled tilt are
+  bitwise unchanged; under the M10 mutation (pseudo-outcomes on T_j built from each row's own
+  out-of-fold models) the same assertion must fail.
+- `tests/unit/test_mediation_refusals.py`: every row of 3.8.
+- `tests/unit/test_mediation_result.py`: the protocol members, save and load round trip, the
+  joint covariance, contrast, and ratio.
+- `tests/unit/test_mediation_registry.py`: the bidirectional gate of section 7, between the
+  evidence.md section, `MEDIATION_PARAMETERS`, and the law's functional branches.
+- `tests/e2e/test_mediation.py`: the public path from CausalStudy to the summary, for each
+  family.
+
+Existing modules to extend: `tests/unit/_capability_sweep_support.py` (`_kind` 3130, `_READ`
+3160, `KINDS` 3199, the dose kinds at 3644 show the pattern), `tests/unit/test_sweep_coverage.py`
+(`UNSWEPT` 75, universe 116), `tests/unit/test_plotting_result_matrix.py` (`PLOTS` 77,
+`FAMILIES` 419, `EXPECTED` 593, the dose rows at 1016), and `tests/unit/test_registry.py`
+(`EVIDENCE` 569, `TestEvidenceManifest` 605).
+
+### 4.2 Mutation controls
+
+Each mutation is a deliberate change to the engine, applied through a test-only hook or a
+monkeypatch. Each must fail its named witness. Where the term vanishes at the truth, the witness
+uses perturbed nuisances (a nonzero witness), per CLAUDE.md.
+
+| id | mutation | witness |
+| --- | --- | --- |
+| M1 | drop term (13) | Gateaux identity fails; q-error slope nonzero in the remainder at perturbed q |
+| M2 | drop the q/r factor of c | remainder at perturbed r and b is first order |
+| M3 | drop the h factors of c | same, at perturbed h and b |
+| M4 | swap the a' / a* polarity | θ(1, 0) ≠ the enumerated truth on the asymmetric law |
+| M5 | covariates at the counterfactual z, not the observed Z | q-score unsolved |
+| M6 | the 1{A = a'} mask applied to counterfactual columns | b-score unsolved |
+| M7 | the u in D differs from the u in H_Z | IC mean nonzero after targeting |
+| M8 | tilt order b → q | b-score unsolved after one pass |
+| M9 | fluctuation fitted on the training fold | cross-fitted score unsolved on V_j |
+| M10 | pseudo-outcomes on T_j from each row's own out-of-fold models | the fold dependency test of 4.1 fails |
+| M11 | stabilized IC | SE differs at perturbed g (off the truth) |
+| M12 | no g tilt (IPSI) | g-score unsolved; on law S the bias of 5.4's no-g-tilt cell |
+| M13 | the S4 typeset M_D | θ1,0 g-score unsolved |
+| M14 | ū tilt without an intercept | ū-score of θ1,0 unsolved |
+| M15 | IPSI sign of [2] | de_ipsi has the wrong sign on a law where it is positive |
+| M16 | θ1,0 taken as E[Y] | wrong with Z; equal without Z (both asserted) |
+| M17 | natural taken as interventional with Z | refusal asserted; the two functionals differ on the law with Z |
+| M18 | ũ held at its initial value û in the ū tilt | the θ1,δ ū-score P_n J̃(ũ − ū̃) and the substitution identity P_n D(η̃) = 0 both fail at perturbed b |
+| M19 | Lemma-1 u in place of the plan's u | the q-only TMLE limit is nonzero on the finite law (it is zero under the plan's u) |
+
+## 5 Studies
+
+All predicted numbers below are large-n limits of the estimator (population TMLE on a quadrature
+grid of the law, appendix A.2), divided by the efficient SD at n = 2000. The design test
+recomputes every one of them from the same code before the declaration commit, and reads the
+declared margins from it.
+
+### 5.1 Sizing
+
+From `guide/studies.md`, the SE-ratio rule passes when the 99% interval of the SE ratio lies
+inside (0.93, 1.07). Model the SD of the SE-ratio estimate as √(c / R). The guide's three points
+are not reproduced by one c: c = 0.508, 0.527 and 0.572 reproduce R = 800, 1,600 and 2,400. The
+plan uses c = 0.572, which reproduces the guide's R = 2,400 point (0.95) and is the most
+conservative of the three; the design test re-estimates c from pilot SE-ratio dispersion and
+re-sizes if the pilot c exceeds 0.572. At c = 0.572:
+
+| R | one row | 12 rows | 22 rows | 27 rows |
+| --- | --- | --- | --- | --- |
+| 3,600 | 0.9971 | 0.966 | 0.938 | 0.924 |
+| 4,000 | 0.9990 | 0.988 | 0.977 | 0.972 |
+
+The guide's rule is the smallest multiple of 400 with a family-wise pass of at least 0.95. Both
+calibration families (27 static rows, 22 IPSI rows) need R = 4,000. At R = 4,000 the coverage rule
+(a 99% interval inside (0.92, 0.98)) passes with probability about 1.
+
+Robustness, type-I, ladder and control cells run at R = 1,000. The bias rule (a 99% bias interval
+inside ±0.25 SD) then passes with probability 1.0000 at a true bias of 0, 0.9999 at 0.05 SD,
+0.9966 at 0.083 SD, 0.985 at 0.10 SD, 0.72 at 0.15 SD and 0.017 at 0.236 SD. The plan therefore
+declares:
+
+- a consistent cell where the predicted bias is at most 0.10 SD on every effect;
+- a must-fail cell where the predicted bias is at least 0.27 SD on some effect (P(fail) ≥ 0.999);
+- a reading cell, with its prediction recorded and no gate, for a configuration that theory
+  says fails but whose predicted bias lies between the two.
+
+The type-I rule (the 99% upper bound of the rejection rate below 0.10) passes with probability
+about 1 at R = 1,000 and true size 0.05.
+
+### 5.2 Laws
+
+Law S, confounded:
+
+| component | specification |
+| --- | --- |
+| W | W1, W2 ~ U(−1, 1); W3 ~ Bern(0.5) |
+| A | logit = −0.2 + 0.8 W1 − 0.6 W2 + 0.4 W3 |
+| Z | logit = −0.4 + 1.0 A + 0.6 W1 + 0.3 W3 |
+| M1 | logit = −0.3 + 0.9 A + 0.8 Z − 0.5 W2 |
+| M2 | N(0.5 A + 0.6 Z + 0.4 M1 + 0.3 W1, 1) |
+| Y | logit = −0.8 + 0.5 A + 0.6 Z + 0.5 M1 + 0.4 M2 + 0.3 A·M2 + 0.4 W1 − 0.3 W2 + 0.2 W3 |
+
+Variants:
+
+- Sv: S with no Z term in M2 (Z acts on M2 only through M1).
+- S0: S with every Z term removed (natural effects).
+- S-cont: S with Y | · ~ Beta with mean b and precision 4 (variance b(1 − b)/5), a bounded
+  continuous outcome.
+- null-iie: S with A removed from Z, M1 and M2, so p(m | a, w) = p(m | w), and iie = ie_ipsi = 0.
+- null-ide: S with A and A·M2 removed from Y and A removed from Z, so ide = de_ipsi = 0.
+
+Truths come from Gauss–Legendre quadrature (16 × 16 nodes) over W1 and W2, exact sums over the
+binary variables, and 20-node Gauss–Hermite quadrature over M2: 81,920 weighted cells. On that
+grid:
+
+| law | θ(1,1) | θ(1,0) | θ(0,0) | ide (SD) | iie (SD) | ite (SD) |
+| --- | --- | --- | --- | --- | --- | --- |
+| S | 0.76679 | 0.65659 | 0.50148 | 0.15511 (0.03030) | 0.11020 (0.01867) | 0.26531 (0.02332) |
+| Sv | 0.72369 | 0.62347 | 0.47807 | 0.14540 (0.02602) | 0.10022 (0.01412) | 0.24562 (0.02259) |
+| S0 | 0.63577 | 0.52797 | 0.40548 | 0.12248 (0.02449) | 0.10780 (0.01294) | 0.23028 (0.02271) |
+| S-cont | as S | | | 0.15511 (0.01383) | 0.11020 (0.01041) | 0.26531 (0.01241) |
+| null-iie | 0.62936 | 0.62936 | 0.50148 | 0.12788 (0.02332) | 0 (0.00775) | 0.12788 (0.02456) |
+| null-ide | 0.57494 | 0.50148 | 0.50148 | 0 (0.02835) | 0.07346 (0.01480) | 0.07346 (0.02480) |
+
+SDs are efficient SDs at n = 2000. For IPSI, with SD in brackets:
+
+| law | θ1,0 | de[0.5] | ie[0.5] | te[0.5] | de[2] | ie[2] | te[2] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| S | 0.63063 | −0.02944 (0.00639) | −0.01133 (0.00565) | −0.04077 (0.00362) | 0.02100 (0.00734) | 0.02043 (0.00616) | 0.04142 (0.00365) |
+| S0 | 0.52062 | −0.02817 (0.00511) | −0.00749 (0.00387) | −0.03566 (0.00353) | 0.01410 (0.00506) | 0.02156 (0.00401) | 0.03566 (0.00354) |
+| null-iie | 0.56517 | −0.01980 (0.00367) | 0 (0.00066) | −0.01980 (0.00379) | 0.01984 (0.00365) | 0 (0.00160) | 0.01984 (0.00382) |
+| null-ide | 0.53777 | 0 (0.00559) | −0.01135 (0.00442) | −0.01135 (0.00383) | 0 (0.00614) | 0.01143 (0.00479) | 0.01143 (0.00385) |
+
+On the null-iie law the ie influence curve is nearly degenerate (SD 0.00066 at δ = 0.5), so the
+type-I cell there is read at pilot size before the declaration (5.6).
+
+### 5.3 Study `mediation-static` (PR 1)
+
+Learners for the calibration, rate, efficiency, type-I and power families: correct GLMs for g, q
+and b; additive cubic-spline logistic regressions for h and r, with M1 interactions; spline least
+squares for u and spline logistic regression for ṽ. No bare gradient boosting.
+
+Families, following `tests/studies/canonical_cde_tmle.py`:
+
+- `interval_calibration`, R = 4,000, n = 2000: S, Sv and S0 each give 6 rows (3 blocks, 3
+  effects), S gives 3 ratio rows (ide_rr, iie_rr, ite_rr), and S-cont gives 6 rows: 27 rows,
+  family pass 0.972. Plus a `shrunken_se_control` and a `noise_control`, which must fail.
+- `mediation_robustness`, R = 1,000, n = 2000. Each wrong version of a nuisance is either the
+  large-n limit of a declared wrong learner or an oracle with a fixed logit perturbation (a
+  perturbed oracle). The perturbed oracles exist because, with the dropped-covariate learners
+  alone, the targeting step removes most of the product terms and five of the seven failing
+  pairs predict below 0.27 SD. The versions:
+
+  | version | definition |
+  | --- | --- |
+  | g1 | logit g − 2 · (2 W1 W2) |
+  | g2 | logistic GLM without W1 |
+  | q1 | logit q(1 &#124; a, W) − 1.5 (2a − 1) |
+  | q2 | logit q(1 &#124; a, W) + 2 (2a − 1) |
+  | q3 | logit q(1 &#124; a, W) − 3 (2a − 1) W1 |
+  | h1 | logistic GLM of A on W only |
+  | h2 | logistic GLM without M1 |
+  | r1 | logit r(1 &#124; a, M, W) + 1.5 (2 M1 − 1) |
+  | b1 | logit b + 2 (Z − 0.5) W1 |
+  | b2 | logistic GLM on (A, Z, W) only |
+  | b3 | logistic GLM without M2 and A·M2 |
+  | b4 (S0) | logit b + (M2 − 0.7) W1 |
+  | p1 | intercept-only pseudo-regressions |
+  | p2 | main-effects pseudo-regressions (linear u, logistic ṽ on A, W1, W2, W3) |
+
+  Law S cells, with predicted bias in SD units for (ide, iie, ite):
+
+  | cell | prediction | kind |
+  | --- | --- | --- |
+  | g1, g2, q1, q2, q3, h1, h2, r1, b1, b2, b3, p1, p2 | 0.00 on every effect | consistent |
+  | g1+h1, g1+r1, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | 0.00 | consistent |
+  | g1+q1 | (−1.65, +0.17, −2.01) | must fail |
+  | g1+b1 | (−0.44, −0.19, −0.71) | must fail |
+  | g2+b3 | (+0.26, −0.72, −0.24) | must fail |
+  | g1+p1 | (+0.14, −4.44, −3.38) | must fail |
+  | q1+b1 | (−1.81, +0.17, −2.21) | must fail |
+  | q2+p2 | (−0.95, +0.12, −1.14) | must fail |
+  | h1+b2 | (+3.64, −5.91, −0.00) | must fail |
+  | h2+b3 | (−0.25, +0.40, −0.00) | must fail |
+  | r1+b1 | (−0.21, −0.32, −0.53) | must fail |
+  | q3 with the Lemma-1 u (M19 arm) | (+0.53, −0.01, +0.68) | must fail |
+
+  The q3 cell runs twice on the same seeds: with the plan's u it is consistent (0.00), and with
+  the Lemma-1 u it must fail. That pair is the Python evidence for the documented difference
+  from medoutcon. For q fitted without A, an untargeted calculation gives a Lemma-1-u bias of
+  −1.51 SD, but the TMLE limit is −0.04 SD, because the q tilt absorbs most of it; that is why q3
+  is the control.
+
+  Law S0 cells (no q, r):
+
+  | cell | prediction (nde, nie, nte) | kind |
+  | --- | --- | --- |
+  | g1, g2, h1, h2, b2, b3, b4, p1, p2, g1+h1, h1+p1, b2+p2, b4+p1 | 0.00 | consistent |
+  | g1+b4 | (−0.26, −0.89, −0.79) | must fail |
+  | g2+b3 | (+0.47, −1.64, −0.43) | must fail |
+  | g1+p1 | (+0.43, −6.49, −3.23) | must fail |
+  | h1+b2 | (+4.40, −8.33, −0.00) | must fail |
+
+  The consistent cells form one family: 22 S cells and 13 S0 cells, 105 effect rows. At a true
+  finite-n bias of at most 0.05 SD on every row, the family passes with probability 0.99; the
+  design test reads the pilot finite-n bias of each consistent cell, which includes estimation
+  error that the limit does not show.
+- `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, correct learners.
+- `root_n_and_efficiency`: the SE against the efficient SD of 5.2 at the truth.
+- `type_i_error`, R = 1,000: iie on null-iie and ide on null-ide.
+- `power`, n = 2000: ide and iie on law S, exact-law power 0.999 and 1.000 against a floor of
+  0.80; nde and nie on S0, 0.999 and 1.000.
+- `targeting_necessity`: b3 wrong, untargeted plug-in against TMLE. Predicted plug-in bias
+  (+2.61, −4.38, −0.11) SD on S and (+3.05, −5.78, −0.00) on S0; the TMLE's is 0.00.
+
+Seed streams (`guide/studies.md`, "Design rules"): `x5s-calibration`, `x5s-robustness`,
+`x5s-controls` (shrunken-SE, noise, Lemma-1 u, plug-in arms), `x5s-rate`, `x5s-typei`,
+`x5s-power`. A control arm that shares its parent cell's draws (q3 with the Lemma-1 u, the
+untargeted plug-in) reads a second estimator on the same data, which the comparison needs;
+every other check or control cell has its own stream.
+
+Comparator: medoutcon at the pinned commit, on S and S0, in a later local phase (5.5).
+
+Cost: the review measured 1.27 s for one replicate's nuisance fits (10 folds, n = 2000) before
+targeting. The study runs about 16,000 calibration fits, 52,000 robustness fits (many with
+oracle nuisances, which cost little), 3,000 rate fits weighted toward n = 8000, and 4,000 type-I
+and control fits: about 31 CPU-hours at 1.5 s a fit. Budget: 60 CPU-hours. The declaration
+replaces this with a cloud smoke rate, as `guide/studies.md` ("Measure throughput") requires.
+Runs on cloud.
+
+### 5.4 Study `mediation-incremental` (PR 2)
+
+Laws S and S0, δ ∈ {0.5, 2} in one fit, learners as in 5.3 plus spline regressions for ū, Δv, Δs
+and q2.
+
+- `interval_calibration`, R = 4,000, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ)
+  and 6 effects: 22 rows, family pass 0.977. Plus the shrunken-SE and noise controls.
+- `mediation_robustness`, R = 1,000, the versions of 5.3. Law S, predicted bias in SD units for
+  (de, ie, te) at δ = 0.5, then δ = 2:
+
+  | cell | prediction | kind |
+  | --- | --- | --- |
+  | q1, h1, h2, r1, b1, b2, b3, p1, p2 | 0.00 | consistent |
+  | q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | 0.00 | consistent |
+  | g1+p1 | (−0.12, −1.81, −3.03; +0.36, +1.23, +2.80) | must fail |
+  | q1+b1 | (+0.82, +0.06, +1.54; −0.94, +0.13, −1.68) | must fail |
+  | h1+b2 | (−1.78, +2.01, 0.00; +2.78, −3.32, 0.00) | must fail |
+  | r1+b1 | (+0.26, −0.04, +0.39; −0.10, −0.21, −0.56) | must fail |
+  | g1+b1 | (−0.114, −0.042, −0.266; +0.049, +0.106, +0.277) | must fail |
+  | g2+b3 | (−0.190, +0.046, −0.265; +0.003, +0.203, +0.349) | must fail |
+  | g1, g1+h1, g1+r1 | largest −0.12 (te[0.5]) | reading |
+  | g2 | largest −0.04 | reading |
+  | g1+q1 | largest −0.16 (te[0.5]) | reading |
+  | q1+p1 | largest 0.01 | reading |
+
+  Law S0:
+
+  | cell | prediction | kind |
+  | --- | --- | --- |
+  | h1, h2, b2, b3, b4, p1, p2, h1+p1, b2+p2, b4+p1 | 0.00 | consistent |
+  | g1+p1 | (−0.44, −1.97, −2.79; +0.12, +2.26, +2.74) | must fail |
+  | h1+b2 | (−1.47, +1.94, 0.00; +4.27, −5.38, 0.00) | must fail |
+  | g1+b4 | (−0.086, −0.165, −0.305; +0.105, +0.135, +0.303) | must fail |
+  | g2+b3 | (−0.228, +0.057, −0.267; +0.002, +0.260, +0.299) | must fail |
+  | g1, g1+h1 | largest −0.10 | reading |
+
+  g alone is not a must-fail cell: theory says it fails (2.5) and the exact-law test pins it,
+  but after the g tilt its predicted bias is at most 0.12 SD. The g_slow ladder and the no-g-tilt
+  cell below measure what the study can see of g.
+- `g_targeting_necessity`: g1 with and without the g tilt (M12), same draws. Predicted, law S,
+  for (de, ie, te): with the tilt (−0.04, −0.03, −0.12; +0.03, +0.02, +0.09), a pass; without
+  it (+0.76, +0.43, +2.01; −0.55, −0.48, −1.91), a must fail. Law S0: without the tilt
+  (+0.97, +0.49, +1.95; −0.58, −0.81, −1.75). The control reads bias, not the SE ratio: with a
+  correct GLM for g the predicted SE ratio of the untilted fit is 1.0000 to 1.0006, so an SE-ratio
+  control could not fail.
+- `g_slow` ladder, law S, R = 1,000: ĝ = expit(logit g + t_n (−2 W1 W2)), t_n = C n^{−r}, with
+  C = 2 · 500^{1/5} = 6.93, so t = 2 at n = 500 for r = 1/5. C4 holds for r = 1/3 and fails for
+  r = 1/5. Predicted largest bias, in SD units at that n:
+
+  | r | n | t | ‖ĝ − g‖ | largest bias | P(bias rule passes) | kind |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | 1/3 | 500 | 0.873 | 0.122 | 0.045 | 1.000 | gate: calibrates |
+  | 1/3 | 2000 | 0.550 | 0.079 | 0.062 | 1.000 | gate: calibrates |
+  | 1/3 | 8000 | 0.347 | 0.050 | 0.083 | 0.997 | gate: calibrates |
+  | 1/5 | 500 | 2.000 | 0.239 | 0.062 | 1.000 | reading |
+  | 1/5 | 2000 | 1.516 | 0.196 | 0.124 | 0.92 | reading |
+  | 1/5 | 8000 | 1.149 | 0.156 | 0.236 | 0.017 | reading |
+
+  The r = 1/3 rows gate on the bias rule and the coverage floor of 0.90; their family passes with
+  probability about 0.99. The r = 1/5 rows show the bias growing in SD units as n rises, as C4's
+  failure predicts, but at n ≤ 8000 the predicted bias stays below the 0.25 SD margin, so they
+  read and do not gate. The SE-ratio rule is not used at R = 1,000.
+- `type_i_error`, R = 1,000: ie on null-iie and de on null-ide, both δ.
+- `power`, n = 2000: de[0.5] (0.996) and ie[2] (0.912) on S, and de[0.5] (1.000) and ie[2]
+  (1.000) on S0, against a floor of 0.80. The other effects' power is recorded and not declared:
+  ie[0.5] on S is 0.519.
+- `targeting_necessity`: b3 wrong, untargeted plug-in; predicted (−0.64, +0.81, +0.13; +2.28,
+  −2.77, −0.10) SD on S and up to −4.11 SD on S0.
+
+Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5i-controls`,
+`x5i-typei`, `x5i-power`.
+
+Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
+
+Cost: about 8,000 calibration fits, 42,000 robustness and control fits, 6,000 g_slow fits
+weighted toward n = 8000, and 4,000 type-I fits, at about 2.5 s a fit (the extra
+pseudo-regressions and the loop): about 42 CPU-hours. Budget: 80 CPU-hours, replaced by a cloud
+smoke rate at declaration. Runs on cloud.
+
+### 5.5 Comparator phases
+
+Both comparator phases run later, locally, and do not block. Until they land, the evidence reads
+"Python property evidence, comparator runs pending". The phases compare point estimates, and
+compare SEs with cleverly's IC re-centred the way medoutcon centres its EIF (initial EIF at the
+TML estimate), per the guide's centring rule. medoutcon's u is Lemma 1's, so its q-only cell is
+expected to differ from cleverly's; that and the separate per-contrast cross-fitting are
+documented differences, not disagreements. medshift's sign is [2]'s, the negative of cleverly's.
+
+### 5.6 Red-cell reading and placement
+
+Per `guide/studies.md`:
+
+- A red calibration cell blocks the shipping interval for its family and scenario. The
+  implementer reads the failing rule (SE ratio, coverage, or bias) against the remainder of 2.4
+  or 2.5 before changing anything. A wider band is never the fix.
+- A red consistent robustness cell means the claimed configuration is wrong, or the pilot
+  finite-n bias exceeds its prediction. The claim is withdrawn from the contract, not the cell.
+- A must-fail control that passes means the design cannot detect the failure. It is redesigned
+  from a recomputed prediction; the study does not ship without it.
+- A reading cell has no colour. Its value is recorded against its prediction.
+- The null-iie type-I cell for IPSI is read at pilot size first (its IC SD is 0.00066); a
+  rejection rate above the floor there is diagnosed before declaration, not narrated.
+- A red comparator cell is read against the documented differences of 5.5. Only an unexplained
+  difference blocks.
+- Study cost and rerun time never justify a weaker option or a new roadmap row.
+
+The Python studies run on cloud. The R comparator phases run locally later.
+
+## 6 Plots and assessment
+
+Every plot and every assessment row gets a mediation entry. Plots, matching `PLOTS` and
+`OTHER_INPUTS` (`test_plotting_result_matrix.py:79-100`):
+
+| plot | mediation behaviour |
+| --- | --- |
+| forest | draws, one row per block and effect |
+| influence | draws |
+| overlap | draws g, a new branch; for IPSI, g and gδ |
+| calibration | draws |
+| learners | draws, or the generic ValueError when no learner record is kept |
+| curve | CapabilityError (no curve) |
+| weights | existing refusal message |
+| balance | existing refusal message |
+| repeats | existing refusal message |
+| bootstrap | refuses: "this fit holds no bootstrap" |
+| sensitivity, confounding, targeting, zipper | unchanged behaviour for an unsupported family |
+
+Assessment rows, each with one status and its refusal text:
+
+| row | status | refusal |
+| --- | --- | --- |
+| support | supported | (the A3 / positivity floors of each block's clever covariates) |
+| score_equations | supported | (each tilt column's score against the package threshold; an unsolved loop refused the fit) |
+| nuisance_models | supported | (out-of-fold fits of g, h, q, r and b) |
+| corrections | NOT_APPLICABLE, INVALID_DECLARATION | "a mediation fit solves one logistic fluctuation per nuisance and building block, and no doubly-robust correction system." |
+| truncation_curve | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no truncation curve is derived for a mediation fit: the result keeps no estimator to refit at other bounds." |
+| refute | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no refutation test is derived for mediation effects: the placebo, common-cause and subset references of refute are written for a contrast of a point treatment, and the result keeps no estimator to refit." |
+| omitted_confounding, robustness_value, elements, benchmark, contour, evalue, marginal_bounds | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no sensitivity bound is derived for a mediation effect, whose identification has three no-confounding conditions (and a cross-world one for natural effects)." |
+| simulated_confounding | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | through `family_simulated_refusal`: "no simulated-confounding replay is derived for a mediation fit." |
+| missingness, tipping_gamma | NOT_APPLICABLE, INVALID_DECLARATION | "this fit has no missing outcome, so no observation mechanism exists to tilt; the estimator does not accept one (X5)." |
+
+validate runs support, score_equations and nuisance_models.
+
+Sweep kinds in `KINDS` (`_capability_sweep_support.py:3199`), each `_kind(fit, *_READ)`:
+mediation_interventional, mediation_natural, mediation_three_arm, mediation_continuous_outcome,
+mediation_incremental, mediation_incremental_natural.
+
+Plot-matrix families (`test_plotting_result_matrix.py:419`): mediation_interventional and
+mediation_incremental. The matrix adds the result class `MediationResult`, the method
+mediation/tmle, and the family "mediation" in `_FAMILY_METHODS`.
+
+## 7 Docs
+
+Per `.claude/rules/documentation.md`, each page is written for its reader. Run
+`python -m tests.prose` and `python -m tests.docs_impact --worktree --body-file <draft>` before
+each PR.
+
+New pages:
+
+- `docs/technical-reference/mediation.md` (statistician): estimands, identification with A3 and
+  the cross-world condition, the EIFs, the corrected remainder as a defect of the arXiv
+  supplement with the enumeration evidence, both robustness tables, the rate conditions, and the
+  documented differences from medoutcon and medshift.
+- Two method-evidence pages, one per study, under `docs/technical-reference/method-evidence/`.
+- A section of `docs/technical-reference/evidence.md`, "Mediation estimands outside the target
+  registry", gated by `tests/unit/test_mediation_registry.py`. `TARGETS` is the Qbar/submodel
+  registry, and mediation does not fit it.
+- Rows in the `docs/technical-reference/index.md` matrix and in
+  `docs/technical-reference/method-evidence/validation-grid.md` (gated by
+  `test_method_evidence.py:3273`), where a shipped method is validated.
+- A user-guide mediation page (data scientist), plus entries in `docs/user-guide/estimands.md`
+  and `docs/user-guide/data-design.md`.
+
+Edits:
+
+- `docs/technical-reference/natural-extension-verdicts.md`: the mediation verdicts.
+- `docs/technical-reference/scope-and-refusals.md`: the refusals of 3.8.
+- `docs/user-guide/plots.md`, `assessment.md`, `sensitivity.md` and `refutation.md`: the
+  mediation rows of section 6.
+- `docs/architecture-invariants.md:209`: remove mediation from the placeholder list.
+- `docs/user-guide/capabilities.md:145`.
+- `docs/technical-reference/hard-stop-review.md:144`: the F6 mediation-under-a-tilt row.
+- `docs/development/method-benchmarking.md:381`: the medoutcon row, plus a medshift row.
+- `docs/references.md:2850-2854` and `2951-2955` (the published [2] citation), plus Tchetgen
+  Tchetgen and Shpitser (2012).
+- `docs/roadmap.md`: lines 76, 156 and 757-769 (the X5 rewrite), a new F43 entry, and a new X82
+  part L, "refutation and sensitivity checks for mediation effects", which every X82 refusal of
+  section 6 names.
+- `tests/docs_map.py`: the new modules.
+
+A tutorial is a separate, later thread (open question 10).
+
+## 8 Order of work and dependencies
+
+R1 (Riesz) refuses mediation, so X5 does not wait for it.
+
+PR 1, static and natural effects:
+
+1. The exact-law law and tests of 4.1, with the mutation hooks M1-M11, M16, M17 and M19, before
+   any engine code.
+2. Design, estimands, data container, and refusals (3.1, 3.3, 3.8).
+3. Engine: nuisances with the fold rule, static targeting with the rank-revealed solve, summary,
+   result (3.4).
+4. Methods, assessment, plots and sweep entries (3.2, 3.5, 3.6, 6).
+5. The design test of `mediation-static`: recompute every prediction of 5.2 and 5.3, run the
+   pilots (c, finite-n bias of consistent cells), and fix the declared margins. Then register
+   and run on cloud. The PR opens only after its Python studies pass.
+6. Docs (7) for static and natural effects.
+
+PR 2, IPSI:
+
+1. The IPSI exact-law tests, the IPSI robustness table, and M12-M15 and M18.
+2. The IPSI loop, keys and summary.
+3. The design test of `mediation-incremental` (5.4), then register and run on cloud. The PR
+   opens only after its studies pass.
+4. Docs for IPSI.
+5. Roadmap: rewrite X5 to hold the remaining compositions (the X91 precedent), add F43 and X82
+   part L.
+
+Later PRs: the medoutcon and medshift comparator registrations, run locally and non-blocking.
+
+## 9 Open questions
+
+1. Read the Biometrika correction (asae009) through the local research thread and reconcile it
+   with 2.4. Recommendation: proceed meanwhile; two independent enumerations agree with the
+   corrected form, and the docs call the defect one of the arXiv supplement and do not cite the
+   correction unread.
+2. Confirm the counterfactual-regression u of 2.3 step 2. Recommendation: yes. It is [1]'s u, it
+   removes the q-alone failure, and the q3 Lemma-1 arm (+0.68 SD) shows the difference.
+3. Confirm the completed IPSI g covariates of 2.5. Recommendation: yes, with M13 as the witness.
+4. Should stopping rules other than "relative" be refused? Recommendation: yes; the static solve
+   is exact and the IPSI loop needs one rule.
+5. Three-arm static effects and in-sample fits (cross_fit=False). Recommendation: they stay
+   experimental. Three arms use the same functional with a level selection, and Theorem 3 of [1]
+   needs cross-fitting or a Donsker class. Bounded continuous Y is now measured (S-cont).
+6. Add a proportion-mediated estimand? Recommendation: no. Its denominator can be near zero, and
+   no source in sources.md gives its inference.
+7. Confirm the class names (MediatedTreatment, InterventionalMediation, NaturalMediation,
+   IncrementalMediation) and the parameter keys. Recommendation: accept them as given.
+8. Rewrite X5 for the remaining parts, or open a new row? Recommendation: rewrite X5 (the X91
+   precedent).
+9. Reserve F43 for non-binary Z. Recommendation: yes; it is the next free F id in TRACKER.
+10. Ship a tutorial with X5? Recommendation: no; a separate, later thread.
+11. Wait for R1? Recommendation: no; R1 refuses mediation.
+12. The study must-fail cells use perturbed oracles for most pairs. Recommendation: accept. The
+    dropped-covariate learners leave several failing pairs below detection after targeting
+    (5.3), and a perturbed oracle is a fixed, declared wrong nuisance whose limit the design test
+    computes exactly.
+
+## Appendix A: how the numbers were computed
+
+The scripts are in `rows/X5/scripts/plan/` (`pop.py`, `disc.py`,
+`check_disc.py`, `robust_disc.py`, `lawS.py`, `final.py`, `nog.py`, `nog2.py`, `gslow.py`,
+`gscale.py`, `l1.py`, `sizing2.py`); the design tests re-implement them.
+
+### A.1 Finite law
+
+W has 3 or 8 levels, M = (M1 binary, M2 three levels) has 6, and Z, A and Y are binary; the law
+is drawn with seed 20261129. Wrong nuisances are random perturbations of each table on
+(−0.15, 0.15), clipped to [0.03, 0.97]; a wrong pseudo-regression is the main-effects projection
+on (A, a W code). The functionals are enumerated from the joint table. The Gateaux check perturbs
+the joint along a random mean-zero score and E(Y | ·) along a random direction, and compares the
+central difference (step 1e-6) with E[D · score].
+
+The static check of the typeset Theorem 4 on the first law gives: enumeration 0.0025665558,
+typeset 0.0029731969, corrected 0.0025665558. Its core:
+
+```python
+c = G(ap,w)*Q(z,ap,w)*H(as_,m,w)/(G(as_,w)*R(z,ap,m,w)*H(ap,m,w))
+t5 = (a==ap)/G(ap,w)*c*(y-B(ap,z,m,w))
+t6 = (a==ap)/G(ap,w)*(U(z,ap,w)-sum(U(zz,ap,w)*Q(zz,ap,w) for zz in (0,1)))
+t7 = (a==as_)/G(as_,w)*(sum(B(ap,zz,m,w)*Q(zz,ap,w) for zz in (0,1))-V(as_,w))
+D = t5+t6+t7+V(as_,w)
+extra = sum(pw[w]*(g(as_,w)/G1(as_,w)-g(ap,w)/G1(ap,w))
+            *sum(U1(z,ap,w)*(Q1(z,ap,w)-q(z,ap,w)) for z in (0,1)) for w in (0,1))
+```
+
+### A.2 Law S grid and the population TMLE
+
+The grid of 5.2 is a weighted set of cells (w, a, z, m1, m2 node) with E[Y | cell] = b. A correct
+pseudo-regression is the exact weighted conditional mean over cells; a wrong learner's limit is
+its weighted fit over cells. The population TMLE runs the estimator of 2.3 on the grid without
+cross-fitting: each tilt solves its weighted score exactly (Newton in an lstsq basis), and the
+estimate is the substitution of 2.3. Its limit minus the truth, over the efficient SD at
+n = 2000, is each "prediction" of section 5. The SD is √(E[Dno² + H² Var(Y | ·)] / 2000) at the
+truth, where D = Dno + H (Y − b). Power is Φ(|ψ|/SD − 1.96) + Φ(−|ψ|/SD − 1.96).
+
+### A.3 IPSI g scaling
+
+With g = expit(logit g + t (−2 W1 W2)) on law S (grid 12 × 16): with the g tilt, bias / t² for
+θ1,δ at δ = 0.5 is −0.00190, −0.00187, −0.00178, −0.00153 and −0.00099 at t = 0.025, 0.05, 0.1,
+0.2 and 0.4; without it, bias / t² is −0.119, −0.058, −0.027, −0.012 and −0.004, so bias / t is
+about constant (first order).
+
+### A.4 Sizing
+
+p(R) = 2Φ(0.07 / √(c/R) − 2.5758) − 1. A family of k rows passes with probability p(R)^k. The bias
+rule's pass probability at true bias b (SD units) and R replications is
+Φ((0.25 − 2.5758/√R − b)√R) − Φ((−0.25 + 2.5758/√R − b)√R).

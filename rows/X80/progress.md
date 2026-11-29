@@ -179,3 +179,23 @@ One dated entry per step, newest last.
     DeclaredRules/PropertyDifferential: 10 passed. 2-replicate primary smoke OK. Not run: the
     fast or full suite, `nox -s docs`, the pilot and the run.
   - Open: a clause-binding row for `limit equivalent` at registration.
+- 2026-11-29: design review 3 remediated (table appended to `design-review-3.md`). cleverly-tmle
+  `claude/project-thread-0era73` was pushed; the head is f657097.
+  - S1: the pre-read caps the pilot rule at `R_MAX` = 4,600, declared in `regenerate.py`. A
+    count above it, or no count, is a finding before the run with the ceiling's end. "Always
+    met" is reworded in the declaration, the README and plan 5. The design test asserts the cap
+    and pins synthetic, uncommitted pilot tables: ±0.04 SD gives 3,000, ±0.05 SD 18,400 (a
+    finding) and ±0.06 SD no count. R = 1,200 and the gated figures are unchanged.
+  - N1: plan section 8 registers the `clause-bindings.csv` rows for every clause used,
+    `limit equivalent` included, at registration.
+  - Plan Rev 6 rewritten in place, not committed.
+  - Validation: ruff and mypy clean. 452 passed and 21 skipped across the design, provenance and
+    registry tests. The 2-replicate primary smoke was OK. Not run: the fast or full suite,
+    `nox -s docs`, the pilot and the run.
+  - Open: the clause-binding rows at registration (plan 8).
+- 2026-11-29: design review 4 (`design-review-4.md`, narrow: the pilot cap) found nothing: queue
+  as is. Plan Rev 6 is final for the run.
+  - Placement: cloud (about 4.3 CPU-h, about 2 to 2.5 h to a pushed result on 4 cores; the local
+    queue holds items 62 to 66). Brief `runner-brief.md`: stage 1 pilot in 40 blocks of 25 draws,
+    summary committed, design test pre-read (stop on any failure); stage 2 the declared run at
+    f657097 plus the pilot commit.
