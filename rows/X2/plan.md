@@ -1,6 +1,6 @@
 # X2 plan: replicate-weight designs
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 Code read at cleverly-tmle `main` = `305c37ce3` (branch `claude/project-thread-xe2yph`). Every
 `file:line` below is at that commit. Sources: `rows/X2/sources.md` (cloud reading: Kolenikov 2010,
@@ -31,7 +31,8 @@ The row ships two replicate-weight variances.
   `TMLE` it is refused by measurement: at 6 clusters of 10 rows, refits withheld the interval on
   about one draw in ten (`cluster_jackknife.py:134-153`, F28). That failure is a property of
   50-row refits at 6 clusters, and it does not bind at S1's sizes, where a plan-time measurement
-  withholds no refit (2.3). (R) captures the nuisance-estimation term that the efficient-curve
+  withholds no refit (2.3). Below the df S1 measures, (R) on in-sample `TMLE` refuses with that
+  registered measurement, because (R) on JK1 columns is the same jackknife. (R) captures the nuisance-estimation term that the efficient-curve
   variance misses when a parametric nuisance is misspecified.
 
 Two cleverly-tmle PRs, each gated by its own Python study. **PR 1** covers the data layer, both
@@ -121,8 +122,8 @@ and the split check. They are resolved once, in this order.
    multiplier, grouped by their zero pattern (the set of replicates in which $m_{ri}=0$). If any
    positive-weight row is never zeroed (a certainty PSU, a JK2-shaped design), the units of
    those rows cannot be told apart, and `id=` is required (1.2).
-3. For unadjusted Fay (every multiplier of a positive-weight row is $\rho$ or $2-\rho$, to
-   `1e-9` relative): rows grouped by the pattern of $m_{ri}>1$ across replicates. Fay's factors
+3. For unadjusted Fay (every multiplier of a positive-weight row is $\rho$ or $2-\rho$ to
+   `1e-4` relative, the rounding of published weights, review M6): rows grouped by the pattern of $m_{ri}>1$ across replicates. Fay's factors
    straddle 1 by $1-\rho$, so the pattern identifies each PSU exactly as BRR's zero pattern does.
    An **adjusted** Fay design (any other multiplier value: recalibration, post-stratification,
    non-response adjustment) needs `id=`. A replicate adjustment factor below
@@ -176,13 +177,43 @@ parametric class, or a Super Learner of those, or a declared mechanism). The dis
 `repeats=1`, and none of the constructions `_jackknife_configuration_refusal` refuses
 (`src/cleverly/estimators/tmle.py:1653-1701`: fold evaluation, fold targeting, a learned rule, an
 incremental intervention, an effect-modification projection, an engine other than `"tmle"`).
-(R) applies those construction checks and the learner rule. It does **not** apply the measured
-family refusal `jackknife_family_refusal` (`tmle.py:1687-1691`), which refuses every point-TMLE
-jackknife: that refusal is a measurement of the delete-one-cluster interval at 6 clusters, and
-(R) carries its own measurement (2.3, S1). `_jackknife_configuration_refusal` therefore gains a
-keyword `measured: bool = True`, and (R) calls it with `measured=False`, which runs the learner
-and construction checks and skips the family table. All of BRR, Fay, JK1, JKn, bootstrap and other are admitted. S1 and S2 register
-rows for BRR, Fay and JKn.
+**How (R) reuses the jackknife's checks (review J1).** Both jackknife refusal functions return
+`None` first unless `cluster_variance == "jackknife"` (`tmle.py:1664`, `:1721`;
+`longitudinal/estimator.py:5856`, `:5894`), and every text they return names
+`cluster_variance='jackknife'`. A (R) fit keeps `cluster_variance="influence_curve"`, so a skip
+flag would return before any check (`checks/r3rev_gate.py`). The reuse is therefore a route:
+- `_jackknife_configuration_refusal(route)` and `_jackknife_data_refusal(data, route)` take
+  `route: Literal["jackknife", "refit"] | None`, which the callers resolve from
+  `cluster_variance == "jackknife"` or `replicate_variance == "refit"`. With `None` they return
+  `None`, as today.
+- The configuration checks (fold evaluation, fold targeting, repeats, a learned rule, the
+  incremental intervention, effect modification, the engine, `n_bootstrap`) and the data checks
+  (the learner rule `jackknife_learner`, a discrete treatment, every nuisance role) run for both
+  routes. The cluster check reads the replicate groups under `"refit"`.
+- Every text is formatted from the route: `cluster_variance='jackknife'` or
+  `replicate_variance='refit'`, with the alternative "use the default
+  replicate_variance='linearized'" under `"refit"`. `JACKKNIFE_LEARNER_REFUSAL` and the
+  `n_bootstrap` text (`tmle.py:1693-1700`) become route templates.
+- The longitudinal pair (`longitudinal/estimator.py:5847-5927`) takes the same `route` in PR 2.
+
+**The measured family refusal, conditional on the floor (review B1).** For the point TMLE the
+family table (`jackknife_family_refusal`, `tmle.py:1687-1691`) refuses the jackknife on every
+fit, from a measurement at 6 clusters. (R) with JK1 columns is that jackknife (T18), so (R) must
+not reopen it below the size where S1 measures it. Under `route="refit"`, in-sample `TMLE` applies
+the family refusal unless the resolved design df is at least `REPLICATE_DF_FLOOR` (3.4: 15 when
+S1's df-15 cells pass, else 31). The df is known only after `resolve_replicates`, so this part
+runs in the data preflight, `_refit_floor_refusal(data)`, after the configuration checks and
+before any learner. Below the floor the fit refuses with the registered text adapted: "replicate_
+variance='refit' is refused for an in-sample TMLE on a design with {df} degrees of freedom. It is
+the delete-one-PSU jackknife refit when the replicates are JK1 deletions, and the registered
+few-cluster-floor-tmle study finds that jackknife not non-inferior at 6 clusters. The registered
+replicate-weight-tmle study measures the refit at {floor} or more degrees of freedom." Code
+`inference_gap`, roadmap F28. Alternative: "Use the default replicate_variance='linearized'."
+`LTMLE` has no family entry, so the floor does not apply there. Cross-fitted TMLE is refused
+under (R) anyway (1.2).
+
+All of BRR, Fay, JK1, JKn, bootstrap and other are admitted at or above the floor. S1 and S2
+register rows for BRR, Fay and JKn.
 
 ### 1.2 Refused, with text
 
@@ -196,6 +227,7 @@ a missing first-hand source names no roadmap id, as the omitted-variable refusal
 | `replicate_variance="refit"` with a nuisance learner that is not parametric | `inference_gap`, roadmap F28 | `jackknife_learner_refusal(what)` with the sentence adapted: "replicate_variance='refit' refits every nuisance under each replicate weight column and redoes the targeting. Its variance agrees with the linearized replicate variance to first order when each nuisance is a finite-dimensional model fitted by smooth estimating equations: a GLM, a Super Learner of GLMs, or a declared known mechanism. {what} is not, and no published result read here shows that refits of {what} under replicate weights linearize." Alternative: "Use the default replicate_variance='linearized', or pass GLM learners." |
 | `replicate_variance="refit"` on a construction the jackknife refuses (the list above), on SDR or IPSI (`SDR_JACKKNIFE_CONSTRUCTION`, `IPSI_JACKKNIFE_CONSTRUCTION`, `cluster_jackknife.py:91-95`), or on DR-TMLE, C-TMLE or AdaptiveIPTW (`tmle.py:1643-1651`) | `inference_gap`, F28 | the same refusal, naming the construction. The measured family refusal (`tmle.py:1687-1691`) is not among them (1.1) |
 | `replicate_variance="refit"` with `cross_fit=True` | `inference_gap`, no roadmap | "replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on changes the estimator it is meant to resample. GLM nuisances need no cross-fitting." Alternative: "Fit in sample (cross_fit=False), or use the default replicate_variance='linearized'." |
+| `replicate_variance="refit"` on an in-sample `TMLE` whose resolved design df is below `REPLICATE_DF_FLOOR` | `inference_gap`, F28 | the floor text of 1.1, raised in the data preflight before any learner |
 | successive-difference or ACS (`type="successive-difference"`, `"ACS"`) | `inference_gap`, no roadmap | "Successive-difference replication is built for systematic samples. Ash (2014, Theorem 1) gives the form of its variance and no consistency result, and this package has read none for a smooth function of totals, so no interval is claimed for it." Alternative: "If the agency publishes the constants of a design that BRR, Fay, JK1, JKn or bootstrap covers, declare that type, or declare type='other' with scale= and rscales= and read the experimental label." |
 | `type="JK2"` | `invalid_declaration` | "type='JK2' is the paired-PSU jackknife of some agency files, and its constants differ by agency. Declare type='JKn' with rscales= from the agency's documentation, or type='other' with scale= and rscales=." |
 | `fpc=` | `different_estimand` | "A finite-population correction targets the finite-population parameter. This package estimates the super-population parameter Psi(P_w) of the tilted law (cleverly.data.weighting), whose with-replacement variance carries no correction (Krewski and Rao 1981 assume with-replacement PSUs; Rao 1994 p. 36 notes that the uncorrected form over-estimates the finite-population variance)." Alternative: "Drop fpc=." |
@@ -210,7 +242,7 @@ a missing first-hand source names no roadmap id, as the omitted-variable refusal
 | adjusted Fay (a multiplier other than rho and 2 - rho) without `id=` or without `degf=` | `invalid_declaration` | "The Fay replicate weights of column {col} were adjusted within the replicate (calibration, post-stratification or non-response), so a row's factor can cross 1 and the up-weighting pattern no longer identifies its PSU or the design degrees of freedom. Pass id= with the PSU or variance pseudo-PSU, and degf= from the agency's documentation." |
 | rows of one group zeroed in different replicates (with `id=`, or from a pattern that splits) | `invalid_declaration` | "Rows of PSU {g} are set to zero in different replicates ({col} zeroes {a} of its {k} rows), so the replicates do not delete whole PSUs and their degrees of freedom cannot be counted. Check id=, or declare type='other' with scale=, rscales= and degf=." |
 | `n_bootstrap>0` beside `replicates=` | `invalid_declaration` | "n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, and the fit would report two variances for one interval." Alternative: "Use the replicate variance alone (n_bootstrap=0)." |
-| `cluster_variance="jackknife"` beside `replicates=` | `invalid_declaration` | "cluster_variance='jackknife' and replicates= both replace the influence-curve variance, so the fit would report two variances for one interval. A JK1 or JKn replicate design with replicate_variance='refit' is the delete-one-PSU jackknife refit, with the design's stratum rescaling." |
+| `cluster_variance="jackknife"` beside `replicates=` | `invalid_declaration` | "cluster_variance='jackknife' and replicates= both replace the influence-curve variance, so the fit would report two variances for one interval. For a JK1 or JKn replicate design, replicate_variance='refit' refits once per deleted PSU with the design's stratum rescaling; for an in-sample TMLE it needs a design df of at least {floor}." |
 | `cv_evaluation=True` (`CrossFitting(fold_evaluation=True)`) beside `replicates=` | `inference_gap`, no roadmap | "The fold-evaluated estimate averages fold plug-ins whose curves are uncentred within each fold (cluster.cross_validated_variance), and no replicate form of that variance is derived here." Alternative: "Use the default stacked report, cv_evaluation=False, which the replicate variance covers." This runs before the unequal-mass cluster refusal (`scope-and-refusals.md:165`), so a replicate fit always meets this text |
 | `variance="policy_weighted"` (LTMLE, SDR) | `inference_gap`, no roadmap | "variance='policy_weighted' raises the curve variance to a policy-weighted second moment that is not a total of the curve, and no replicate form of it is derived here." Alternative: "Use variance='influence_curve'." |
 | the stacked cross-fitted natural-course mean (`covariance_rule="second_moment"`) | `inference_gap`, no roadmap | "This estimate reports the uncentred second moment of its curve, which has no replicate form here." Alternative: "Fit it in sample (cross_fit=False)." |
@@ -327,12 +359,16 @@ coefficient of variation of the replicate masses.
 - The one estimate whose curve is not mean-zero by construction, the fold-evaluated average, is
   refused (1.2).
 
-At stamping the operator checks $|t_0|\le\tau$, with $\tau=\max(\mathrm{sd}(\mathrm{IC})/
-(\sqrt{n_u}\min(\log n_u,10)),\,1/n_u)$ the looser of the two declared-rule thresholds on the
-stored curve. Any converged fit under any rule meets it, so a failure means the stamped curve is
-not the estimate's (a wiring defect). It records a fit warning naming the estimate. T13 asserts
-that no sweep kind raises it, including a `stopping="scaled_var"` fit, and T2b that a shifted
-curve does.
+At stamping the operator checks $|t_0|\le1.01\,\tau$ (review M3). The bound comes from the fit's
+own per-column thresholds: `rule_thresholds` (`fluctuation/_score.py:430-449`) bounds each score
+column $j$ separately by $\tau_j$, and an estimate built from the columns with contrast weights
+$\lambda$ (an ATE has $\lambda=(1,-1)$) has $t_0=\sum_j\lambda_j\bar\epsilon_j$, so
+$\tau=\sum_j|\lambda_j|\tau_j$. Under the default `stopping="relative"`, $\tau_j$ is the relative
+tolerance times the column's score scale, as the stopping test reads it. A converged fit under
+any rule meets the bound, so a failure means the stamped curve is not the estimate's (a wiring
+defect). It records a fit warning naming the estimate. T13 asserts that no sweep kind raises it,
+including a `stopping="scaled_var"` fit whose two arm residuals sit near their thresholds with
+opposite signs, and T2b that a shifted curve does.
 
 **The linear identity.** For BRR with full balance, Fay at any $\rho$, JK1 and JKn (under
 `mse=True`, and under `mse=False`, because the deviations of a linear statistic sum to zero
@@ -416,10 +452,14 @@ withheld either. The (R) ratios were 1.012, 0.986 and 0.987, while (L) BRR gave 
 draws. At 200 draws a ratio carries about ±0.05 of noise. So (R) reads the nuisance-estimation
 term that (L) misses, as 2.3 argues.
 
-S1 still measures the withheld share per type and cell, and G1 counts every withheld refit as a
-miss (5.1). The method page and `inference.md` "Cluster jackknife" say in one sentence why (R)
-ships for in-sample TMLE while the jackknife is refused: the refusal is a measurement at 6
-clusters, and (R)'s rows rest on S1's measurement at 15 or more strata.
+This supports (R) only at the sizes S1 measures. Below them the registered measurement stands,
+because (R) on JK1 columns is the refused jackknife: so on in-sample TMLE, (R) refuses below
+`REPLICATE_DF_FLOOR` with the family text adapted (1.1). S1 still measures the share of draws
+with a withheld refit per type and cell, and G1 counts every such draw as a miss (5.1). The
+method page and `inference.md` "Cluster jackknife" say in one sentence why (R) ships for
+in-sample TMLE at or above the floor while the jackknife is refused: the refusal is a measurement
+at 6 clusters, (R)'s rows rest on S1's measurement at df 15 or more, and below that floor (R)
+refuses too.
 
 **(R) against (L), on merits.** When every nuisance is consistent, the stack's curve
 $\tilde\psi$ and the efficient curve coincide in their linear term, and (L) and (R) agree to
@@ -488,7 +528,11 @@ The derived groups and fold rule read only the design. They add no index.
   - `check_groups(cluster, m, type)`, 1.1's split check: one zero pattern per group on a
     zero-deleting type, and no `id=` that splits a non-empty pattern.
   - `fay_adjusted(m, rho)`: whether some positive-weight multiplier is neither $\rho$ nor
-    $2-\rho$, beyond `1e-9` relative.
+    $2-\rho$ within `1e-4` relative. Agency weights are rounded to the integer or to two
+    decimals on values in the thousands, which leaves relative errors near `1e-5`; an
+    adjustment moves a multiplier by a factor, typically by more than `1e-3`. A multiplier that an
+    adjustment moves across 1 is flagged as well: it can match neither value, since a value within
+    `1e-4` of $\rho$ lies below 1 and one within `1e-4` of $2-\rho$ lies above it.
   - `jkn_rscales(m, groups, strata)`, with 1.2's completeness condition.
 - `src/cleverly/inference/replicate.py`
   - The operator: `replicate_statistics`, `replicate_variance`, `replicate_covariance`,
@@ -707,8 +751,8 @@ identity breaks by more than `MUTATION_FLOOR = 1e-6` relative (never `atol=0`).
 | T4 | bootstrap: all $2^4$ half-samples of a 4-stratum design as replicates: MSE gives $\frac{R}{R-1}\times$ T2's value, and so does non-MSE, because the enumeration mean equals $t_0=0$. **Non-enumerated witness (review N6):** $R=10$ seeded Rao-Wu replicates on the same design, where $\bar t\ne t_0$: the default equals the hand-computed non-MSE value, differs from the MSE value by more than `MUTATION_FLOOR`, and `rw.mse is False` | the expectation identity and the bootstrap default | default `mse=True` for bootstrap (fails on the $R=10$ witness); `bootstrap_average` ignored at $K=2$ |
 | T5 | a positive replicate weight where $w_i=0$ refuses | the zero-mass guard | skip the guard: a finite variance must not come back |
 | T6 | `combined=False` with $m$ equals `combined=True` with $mw$; scaling the weights and every column by 7.3 changes nothing | multiplier recovery; scale invariance | read multipliers as analysis weights |
-| T7 | df on uncalibrated designs: BRR $L=4$, $R=8$ gives 4; Fay gives 4; JKn gives $L$; JK1 gives $J-1$; bootstrap $R=50$ gives 4 and its arm $\nu_{\rm eff}=1/(1/4+1/49)$, unrounded; a domain on 2 strata gives 2; `degf=3` caps; each equals `survey`'s rank-based `degf` on the same columns. **Calibrated, unit level:** BRR on $L=4$ with all 16 rows of `hadamard(16)`, each replicate post-stratified on a unit-level variable (`checks/calib_rank.py`): df 4 with no `degf=`. **Calibrated, PSU level (review N1):** BRR $L=4$, $R=8$ and $L=8$, $R=16$, and JKn $L=15$, $R=30$ with `strata=`, each replicate post-stratified on a PSU-level binary (`checks/r2_psucal.py`, `r2_psucal_jkn.py`, where every PSU stays internally constant): df 4, 8 and 15. JKn without `strata=` refuses | 3.3's structural df | the multiplier-rank rule: it gives 6, 11 and 22, so the test fails |
-| T8 | groups: `derive_groups` recovers every PSU for BRR, JKn and bootstrap (zero pattern) and for Fay ($m>1$ pattern); zero-weight rows are singletons | 1.1, *Groups* | pool every never-zeroed row into one group |
+| T7 | df on uncalibrated designs (the JKn and bootstrap entries pass `strata=`): BRR $L=4$, $R=8$ gives 4; Fay gives 4; JKn gives $L$; JK1 gives $J-1$; bootstrap $R=50$ gives 4 and its arm $\nu_{\rm eff}=1/(1/4+1/49)$, unrounded; a domain on 2 strata gives 2; `degf=3` caps; each equals `survey`'s rank-based `degf` on the same columns. **Calibrated, unit level:** BRR on $L=4$ with all 16 rows of `hadamard(16)`, each replicate post-stratified on a unit-level variable (`checks/calib_rank.py`): df 4 with no `degf=`. **Calibrated, PSU level (review N1):** BRR $L=4$, $R=8$ and $L=8$, $R=16$, and JKn $L=15$, $R=30$ with `strata=`, each replicate post-stratified on a PSU-level binary (`checks/r2_psucal.py`, `r2_psucal_jkn.py`, where every PSU stays internally constant): df 4, 8 and 15. JKn without `strata=` refuses | 3.3's structural df | the multiplier-rank rule: it gives 6, 11 and 22, so the test fails |
+| T8 | groups: `derive_groups` recovers every PSU for BRR, JKn and bootstrap (zero pattern) and for Fay ($m>1$ pattern), including Fay columns built from weights rounded to the integer (reads as unadjusted, groups recovered) and Fay columns with one PSU scaled by 0.6 in one replicate (reads as adjusted); zero-weight rows are singletons | 1.1, *Groups* | pool every never-zeroed row into one group; match Fay multipliers to `1e-9` (the rounded file then reads as adjusted) |
 | T8b | **JK2-shaped columns** declared JKn with `strata=` **and `id=`** (`checks/jk2.py`: one replicate per stratum; without `id=` the never-zeroed refusal fires first, review N7) refuse rscale derivation with the JKn-derivation text and code; with `rscales=1` the variance equals Karim eq. (3) (`jk2.py`: ratio 1.0) | F2's rscale case | derive $(n_h-1)/n_h$ anyway: the variance halves (`jk2.py`: 0.5), so the refusal must fire, and the test asserts its text is the JKn one, not the never-zeroed one |
 | T8c | **certainty stratum** (one stratum never zeroed) without `id=` refuses; with `id=` it resolves, and `check_groups` does not refuse the correct `id=` | F2's never-zeroed case | compare `id=` across the empty pattern too: the correct `id=` would be refused |
 | T8d | an `id=` finer than the PSU refuses; a coarser one passes | the split check | allow the finer `id=` |
@@ -716,13 +760,13 @@ identity breaks by more than `MUTATION_FLOOR = 1e-6` relative (never `atol=0`).
 | T10 | end to end, `TMLE` ATE on a small clustered frame whose replicates are the JK1 deletions of each PSU: the (L) SE equals the `id=` cluster-IC SE to `rtol=1e-10`; the point estimate is unchanged bit for bit; `variance_source == "replicate"`, `reference_df == J-1`, `interval_scale == "identity"` | the stamping reads the estimate's own curve | stamp `ey1`'s curve onto `ate` |
 | T11 | `contrast(ey1 - ey0)` (L) variance equals `ate`'s; `covariance()` equals $\lambda^\top\hat\Sigma\lambda$; $B^\top B=\hat\Sigma_{\text{rep}}$ exactly; an `rr` estimate's variance is its log-curve's; the band's critical value with Gaussian $\xi$ matches a direct `multivariate_normal` max-t quantile to Monte Carlo tolerance | linearity, the delta method, the band | the ratio route uses the level curve; Rademacher $\xi$ at $R=4$ gives a visibly different quantile (asserted) |
 | T12 | `subset(rows)` keeps the replicate rows, and a domain estimate's variance equals the replicate variance of the zero-padded curve; repeated indices refuse | domains; the bootstrap refusal | drop the replicate subset |
-| T13 | statuses: a replicate fit with 8 PSU groups takes no `few_cluster_plugin`; a constant arm cell keeps its status; a guarded DR-TMLE with an estimated mechanism takes `reduced_regression_plugin`, and with a declared one shows an interval; no sweep kind of 6.2 raises the $t_0$ warning. **Stopping rule (review N5):** a BRR fit with `stopping="scaled_var"` raises no $t_0$ warning, and its half-width equals the t half-width of the replicate SE plus the rule widening | 3.4, 2.2, 2.5 | map every status to `influence_curve`; scale the check to $0.01\sqrt{\hat v}$ (the `scaled_var` fit then warns); drop the widening under replicates |
+| T13 | statuses: a replicate fit with 8 PSU groups takes no `few_cluster_plugin`; a constant arm cell keeps its status; a guarded DR-TMLE with an estimated mechanism takes `reduced_regression_plugin`, and with a declared one shows an interval; no sweep kind of 6.2 raises the $t_0$ warning. **Stopping rule (review N5):** a BRR ATE fit with `stopping="scaled_var"`, whose arm residuals $\bar\epsilon_1$ and $\bar\epsilon_0$ sit within 10% of their thresholds with opposite signs (a seeded frame searched in the test's fixture), raises no $t_0$ warning, and its half-width equals the t half-width of the replicate SE plus the rule widening | 3.4, 2.2, 2.5 | map every status to `influence_curve`; scale the check to $0.01\sqrt{\hat v}$, or to $\mathrm{sd}(\mathrm{IC}_{\text{ate}})$ alone (the opposite-sign `scaled_var` fit then warns); drop the widening under replicates |
 | T14 | every refusal of 1.2 (both tables) by text, code and roadmap, including the inherited X6, X62, X51 and F40 rows and the interim X2 row | the refusal surface | none |
 | T15 | the defaults and a fit without `replicates=` replay byte for byte (the A/B replay of `docs/architecture-invariants.md` "Option defaults keep the shipped code path") | defaults keep the shipped path | none |
 | T16 | `result.save()` / `cleverly.load()` round-trips a replicate fit with both routes' records | serialization | none |
 | T17 | **repeats** (review F6): on a `repeats=2` (L) fit, every estimate keeps `replicate`; `contrast`, `covariance` and the band use the replicate operator, so the contrast's variance differs from the cluster-IC one by the witness's design ratio | the median rule carries the record | drop `replicate` in `median_estimates`: the contrast must raise the mix refusal or move, and the test asserts it does not silently fall back |
 | T18 | (R) end to end. **Reduction to deletion (review N2, N3):** on a $J=7$ frame, the JK1 refit replicates equal direct `refit(data.subset(keep))` calls on the kept rows, the delete-one-cluster refits X54's jackknife makes (`tests/unit/test_cluster_jackknife.py:63` empties `JACKKNIFE_FAMILY_REFUSALS` to reach that path; this test calls the refits directly instead), to `rtol=1e-10` with unpenalized learners (`LogisticRegression(C=np.inf)`, `LinearRegression`, the package `GLM`); `checks/r2_t18.py` gives 2.4e-15. With the default penalized `LogisticRegression()` the two differ by the penalty's $O(1/n)$ weight scale (2.6e-5 relative in `r2_t18.py`), asserted at `rtol=1e-3`. The variances agree after the constants. **Failure path:** a BRR refit on a frame where one half-sample holds no treated row takes `replicate_refit_plugin` | 2.3's reduction to the jackknife expansion; the failure path | drop failed replicates as `svrVar` does: the status must still be withheld; refit with the full-sample weights in place of replicate $r$'s (the equality to deletion then fails) |
-| T19 | (R) refusals: a non-parametric learner, `cross_fit=True`, SDR, IPSI, DR-TMLE, EP and a continuous treatment each refuse with the 1.2 texts | the learner and construction rules | none |
+| T19 | (R) refusals: a non-parametric learner, `cross_fit=True`, `repeats=2`, SDR, IPSI, DR-TMLE, EP and a continuous treatment each refuse with the 1.2 texts, and each text names `replicate_variance='refit'`, not `cluster_variance`. **Floor (review B1):** JK1 columns of 6 PSUs of 10 rows under `replicate_variance="refit"` refuse with `inference_gap`, F28 and the floor text; the same construction at 16 PSUs (df 15) runs. `cluster_variance="jackknife"` keeps its own texts (`tests/unit/test_cluster_jackknife.py:683-690`, `:731-738`) | the route gate, the learner and construction rules, the floor | gate on `cluster_variance` alone (`checks/r3rev_gate.py`: the `repeats=2` fit then runs); drop the floor check (the 6-PSU fit then runs) |
 | T20 | the four support-key readers of 3.4 on a `"replicate"` and a `"replicate_below_floor"` key | review F11 | none |
 
 The capability sweep and plot-matrix tests of 6.2 are also fast tier.
@@ -799,9 +843,9 @@ The targets, recomputed by the design test from the pilot before the declaration
 | A31m | as A31 | 1,240 | 31 | A-mis | (R) BRR, Fay, JKn | 5,600 |
 | B15, B31, B63 | as A | same | same | B ($V=2$) | (L) BRR, Fay, JKn, bootstrap | 5,600 |
 | S3 | $L=10$, $n_h=3$ | 600 | 20 | B ($V=3$) | (L) JKn (rscales 2/3), bootstrap ($m_h=2$) | 5,600 |
-| U | one stratum, $J=31$ PSUs, $Z$ drawn per PSU | 620 | 30 | B ($V=5$, unstratified, so balanced) | (L) JK1, bootstrap ($m=J-1$) | 5,600 |
+| U | one stratum, $J=31$ PSUs, $Z$ drawn per PSU; a constant `strata=` column, so the bootstrap df is $J-1=30$ | 620 | 30 | B ($V=5$, unstratified, so balanced) | (L) JK1, bootstrap ($m=J-1$) | 5,600 |
 | P | as B31, with full weights post-stratified to the known population shares (1/3 each) of the tertiles of $W_1$, and BRR re-post-stratified within every replicate (Rao 1994 Sec. 3); `weights_estimated=True`, no `degf=`, so the structural df (31) is what the arm reads | 1,240 | 31 | B | (L) BRR | 5,600 |
-| R0 (reporting) | as B31, no `strata=`, $V=5$ (`unbalanced_psu_folds`) | 1,240 | 31 | B | (L) BRR, JKn | 3,200 |
+| R0 (reporting) | as B31, no `strata=`, $V=5$ (`unbalanced_psu_folds`); the JKn arm declares `rscales=` (1/2) and `degf=31`, so only the folds lack strata | 1,240 | 31 | B | (L) BRR, JKn | 3,200 |
 | UW (control) | as A31, own stream | 1,240 | — | A without weights | — | 2,000 |
 
 **Paired arms (controls and witnesses).**
@@ -856,7 +900,7 @@ G1 passes with probability above 0.9999 at coverage 0.93 with no withheld refit.
 refits (review N2).** G1 counts them as misses, so an (R) arm with withheld share $s$ has
 all-draw coverage about $(1-s)$ times its coverage. At R = 5,600, G1 still passes with
 probability 0.95 up to $s=0.035$ at coverage 0.95, 0.025 at 0.94 and 0.015 at 0.93 (`size.py`).
-The pilot counts withheld refits per type and cell. An (R) type whose pilot share has a 99% upper
+The pilot counts the draws with at least one withheld refit, per type and cell (a per-refit share is up to $R$ times smaller and is not the share G1 reads). An (R) type whose pilot share of such draws has a 99% upper
 end above 0.015 in a cell is not declared a positive arm there: it stays experimental, and the
 evidence page reports the share. The plan-time measurement (2.3) found none. **Control power** (`size.py`): the IID
 control at 0.69, the cluster witness at 1.5, the two mutations and `p_not_recalibrated` at 1.6
@@ -933,16 +977,21 @@ always-treat versus never-treat contrast. Its truth comes from exact enumeration
 cells, computed in the design test.
 
 **Fit.** In sample, with one test-side declared-parametric learner, `BinaryCellLogistic`, for
-every node. It fits a saturated logistic regression over its binary columns when they define at
-most 16 cells, and otherwise a logistic regression with every main effect and every two-way
-interaction. Each node is then correctly specified:
+every node. It builds a design over its binary columns: the saturated cell indicators when they
+define at most 16 cells, and otherwise every main effect and every two-way interaction. It fits
+that design with the package `GLM(family="binomial")` (`learners/glm.py:12-14`), which takes a 0/1
+label or a fraction in $[0,1]$ as R's `quasibinomial()` does (review M5). LTMLE fits every node
+before the horizon as a `"regression"` task on the targeted next-node value, a fraction in
+$(0,1)$ (`longitudinal/baselines.py:315-317`), so a classifier-style logistic would refuse that
+target. Each node is then correctly specified:
 - $g_1$ on $(W,V,S)$ and the first sequential regression on $(W,V,S,A_1)$ are saturated (8 and
   16 cells); the first sequential regression is a mixture over $L_1$ and needs it.
 - $g_2$ and the outcome regression are logistic in the law's own terms, all of which are main
   effects or two-way interactions.
 
 The design test checks the specification: at a 200,000-row fit, each fitted node matches its true
-probability to $10^{-2}$ on every cell.
+value to $10^{-2}$ on every cell, with the first sequential regression compared against the true
+$Q_1=\sum_lp(L_1=l\mid\cdot)\,q_2(\cdot,l,A_2=a)$.
 
 **Arms.** Positive: (L) BRR, (L) JKn, (R) BRR, (R) JKn. Controls, paired on the same draws:
 `iid_control` and `cluster_ic_witness`, as in S1, and the mutation `jkn_with_jk1_constants`,
@@ -1053,7 +1102,7 @@ plot as in 6.1.
 | `src/cleverly/data/weighting.py` docstring (`:202-203`, `:251-252`, `:262-267`) | replace "Rejected" with the replicate contract: the estimand is unchanged; both routes; 2.4's claim table in brief |
 | `src/cleverly/data/causal_data.py:18-35` | the `replicates=` row |
 | new `docs/technical-reference/replicate-weights.md` | the method page: 2.1-2.5 (with 2.3's sentence on the X54 measurement), constants, groups, centring, the structural df under adjusted replicates, folds and (C2), when to choose (R), refusals, (C4) |
-| `docs/technical-reference/inference.md` | a "Replicate weights" section after "Cluster jackknife" (`:711`); one sentence in "Cluster jackknife" on why `replicate_variance="refit"` ships for in-sample `TMLE` while the jackknife is refused (2.3); the band paragraph; the new status in "Inference status" (`:301`) |
+| `docs/technical-reference/inference.md` | a "Replicate weights" section after "Cluster jackknife" (`:711`); one sentence in "Cluster jackknife" on why `replicate_variance="refit"` ships for in-sample `TMLE` at or above `REPLICATE_DF_FLOOR` while the jackknife is refused, and refuses below it (2.3, 1.1); the band paragraph; the new status in "Inference status" (`:301`) |
 | `docs/technical-reference/point-treatment-tmle.md` "Weights, strata and clusters" and `longitudinal-tmle.md` | the replicate paragraph and links |
 | `docs/user-guide/settings.md` | `Inference.replicate_variance`, beside `cluster_variance` |
 | `docs/user-guide/data-design.md` "Observation weights are not estimand weights" (`:430-`) | a "Replicate-weight designs" subsection with a NHANES-style example (BRR, `id=` pseudo-PSU, `strata=`, declared `degf=`) |
@@ -1061,7 +1110,7 @@ plot as in 6.1.
 | `docs/technical-reference/scope-and-refusals.md:170` | replace the row with 1.2's rows; add `replicates` to the X6 (`study.py` continuous), X62, X51 and F40 rows (`:330`, `:848`) |
 | `docs/technical-reference/method-evidence/replicate-weight-tmle.md`, and `replicate-weight-ltmle.md` (PR 2) | the evidence pages, quoting `tests/studies/evidence/claims.py`, with 5.3's non-coverage |
 | `docs/technical-reference/evidence.md`, `index.md` | manifest and validation-grid rows |
-| `docs/technical-reference/natural-extension-verdicts.md` | an X2 entry: (L)'s base result (Karim Theorems 1-2 plus the linear identity); (R)'s base result (X54's expansion plus Krewski-Rao Theorems 3.3-3.5 as read), and why it ships for in-sample TMLE where the jackknife is refused (2.3) |
+| `docs/technical-reference/natural-extension-verdicts.md` | an X2 entry: (L)'s base result (Karim Theorems 1-2 plus the linear identity); (R)'s base result (X54's expansion plus Krewski-Rao Theorems 3.3-3.5 as read), and why it ships for in-sample TMLE at or above the df floor where the jackknife is refused, and refuses below it (2.3) |
 | `docs/technical-reference/validation-methods.md` | the bootstrap-refutation refusals; the (R) limit refusals |
 | `docs/references.md` | add Kolenikov 2010, Krewski and Rao 1981, Judkins 1990, Fay 1989, Rao 1994, Ash 2014, Karim 2026 and R `survey` 4.5. Remove the unread Rust and Rao (1996) entry (`:2845-2848`), whose only citation is roadmap X2 |
 | the four `method-evidence/*weighted*` pages ("replicate weights remain outside this row": `learned-weighted-point-treatment-tmle.md:147`, `weighted-point-treatment-tmle.md:165`, the two longitudinal pages `:201`, `:244`) | point to the replicate pages |
@@ -1082,9 +1131,9 @@ handoff.
 4. **Comparator PR** (later, local, non-blocking): the `survey` 4.5 runner.
 
 No other row must land first. X54 owns the jackknife. (R) reuses its learner rule, construction
-checks, refit helpers and failure semantics, and adds one keyword to
-`_jackknife_configuration_refusal` (`measured=False`, 1.1) so that the measured point-TMLE refusal,
-which stays in force for `cluster_variance="jackknife"`, does not reach (R). F22, X51, X62, X6 and F40 own the inherited
+checks, refit helpers and failure semantics through the `route` argument of 1.1, which keeps
+every jackknife text and the family refusal for `cluster_variance="jackknife"` unchanged, and
+applies the family refusal to (R) on in-sample TMLE below `REPLICATE_DF_FLOOR`. F22, X51, X62, X6 and F40 own the inherited
 refusals. The `reduced_regression_plugin` extension (2.5) is this row's.
 
 ## 9. Open questions, with recommended answers
@@ -1101,7 +1150,8 @@ refusals. The `reduced_regression_plugin` extension (2.5) is this row's.
    cross-fitting, for SDR and IPSI, and for adaptive learners stays refused with X54's F28 texts.
    Widening it would need the stability bound X54 also lacks.
 5. **Fay groups from the $m>1$ pattern.** *Recommend* yes for unadjusted Fay, where every
-   multiplier is $\rho$ or $2-\rho$ and the pattern is exact. An adjusted Fay design needs `id=`
+   multiplier is $\rho$ or $2-\rho$ to the `1e-4` rounding tolerance and the pattern is exact,
+   including rounded agency files. An adjusted Fay design needs `id=`
    and `degf=` at every $\rho$: a replicate adjustment factor below $1/(2-\rho)$ (0.67 at
    $\rho=0.5$) flips a row across 1, so neither the groups nor the df can be read from the pattern
    (review N10).
