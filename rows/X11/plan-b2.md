@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -55,9 +55,9 @@ fold. `Plan.label` is `regimen.label`, so `branch_plans` alone relabels each sta
 preflight's message names the empty stratum. The Q-learning's own plans keep the regimen's label,
 so its messages and the K = 2 numbers are untouched; the two-node refusal-text tests that read the
 preflight message change with it. No node cap: the theory has none, the follower check refuses
-where the sample cannot support the strata, and the memory guard counts the Q-learning's working
-set at K nodes (3.2), so a large K refuses on memory with the guard's own message rather than on
-an unstated cap.
+where the sample cannot support the strata, and the memory guard's shipped $2^K$-plan count
+bounds the fit's memory (3.2), so a large K refuses on memory with the guard's own message
+rather than on an unstated cap.
 
 **Out of scope.** (b2)(2): a survival, competing or repeated outcome; a node that is not one
 binary treatment; `msm=`; `SDR`, `IPSI` or a baseline; another regimen beside it; `repeats` above
@@ -175,29 +175,25 @@ $j$ in the carried value below $j$. `None` is the estimator.
   carried values at a time (up to $2^K + 2^{K-1}$ at the last node): about $2.5 \cdot 2^K$
   arrays of $n$ per running fold job. After the jobs, the $V$ folds' `(n, K)` blips and codes are
   held until the record is built.
-- **Memory guard** (`estimator.py:7331`, `_memory_guard.py:236-263`). Today a learned regimen
-  passes `plans=len(branch_plans)`: 4 at two nodes, $2^K$ at K nodes, each counted as a full
-  recursion, outside the guard's calibrated 1-to-4 range (`_memory_guard.py:517`) from three
-  nodes. The plan review measured the shipped four-plan count at 2.4 to 3.1 times the traced peak
-  of two-node fits, and a "plans=1 plus the per-job working set" count at 0.91 to 1.26 after the
-  margin, below the guard's documented floor (1.35 for fitted cells, 1.22 for checked ones). So
-  the count is derived from traced peaks, not from a formula:
-  - Trace the peak of learned-regimen fits at $K = 2, 3, 4$, $n \in \{2{,}000, 20{,}000\}$,
-    $V \in \{3, 10\}$, `n_jobs` 1 and 4, with the guard's own tracing harness (the X106 J2d
-    calibration cells, `part_d/fit.out:154-155`).
-  - Count a learned regimen as `plans=1` plus a learned term in units of `8 n` bytes,
-    `c_L * min(n_jobs, V) * 2^K + V * K * 2` (the per-job working set above and the held fold
-    blips and codes), with `c_L` the smallest value, rounded up to a quarter, at which the margined
-    prediction is at least 1.35 times the traced peak in every traced cell. Report the largest
-    over-prediction; if it exceeds the shipped four-plan count's at $K = 2$, keep the shipped
-    count at $K = 2$ and use the derived one from three nodes.
-  - The learned term joins `TERMS` with its own range entry (`K` 2 to 4 traced); a fit outside
-    the traced range reads as an extrapolation through `outside_range`, as other terms do.
-  - W-K11 checks the guard's prediction against traced peaks, not against its own formula:
-    a committed table of the traced cells, each with prediction over peak at least 1.35 (fitted)
-    and the refusal message at a budget just below the prediction.
-  - `docs/technical-reference/longitudinal-tmle.md:3516, 3697` ("the four branch plans of a
-    learned regimen") and the guard's `FACTOR` justification state the new count and its cells.
+- **Memory guard** (`estimator.py:7331`, `_memory_guard.py:236-263`). A learned regimen keeps
+  the shipped count, `plans=len(branch_plans)`: $2^K$ plans, each counted as a full recursion.
+  The guard only refuses; it never caps by itself, and an over-prediction only refuses earlier.
+  The count is an upper bound: plan review 2 traced it at 2.4 to 3.1 times the peak of two-node
+  fits, and per plan the recursion's arrays (`R*T`, `F*R*T`, `R*p` terms) exceed the
+  Q-learning's per-prefix arrays (about $2.25 \cdot 2^K$ arrays of $n$ per job at its peak, plus
+  the held $(V, n, K)$ fold results), which grow at the same $2^K$ rate. From three nodes the
+  plan count (8 and up) is outside the calibrated 1-to-4 range (`_memory_guard.py:517`), so the
+  guard's `outside_range` note names the extrapolation, as it does for any fit outside its range.
+  A fitted learned-regimen term was considered and not adopted: plan review 3 showed that its
+  four-job cells cannot be traced from the parent (the per-job set lives in the loky workers) and
+  that a derived coefficient would need its own calibration cells, while the shipped count is
+  already a measured upper bound. Two-node fits are unchanged. Tests (W-K11): at $K = 3$ and
+  $K = 4$, one worker, $n = 2{,}000$ and $20{,}000$, the guard's prediction is at least 1.35 times
+  the `tracemalloc` peak of the fit (a measured bound, not a formula read back), and the fit's
+  `plans` count is $2^K$ (a mutation counting one plan fails the bound at $K = 4$, $n = 20{,}000$,
+  or the test states the measured ratio that shows it would not, and then pins the count
+  directly). `docs/technical-reference/longitudinal-tmle.md:3516, 3697` say "the $2^K$ branch
+  plans of a learned regimen at $K$ nodes, an upper bound, extrapolated from three nodes".
 - **Callers of the changed internals** (none is result-moving; each is ported in this change):
   - `tests/studies/_learned_regimen_law.py:296-311`, the two-node study's `fold_locality` control
     `_validation_fold_rules`, unpacks `_learn_in_fold`'s three returns and builds
@@ -220,7 +216,7 @@ $j$ in the carried value below $j$. `None` is the estimator.
   Q-learning sentence names the backward order from node K. `LearnedRegimenNode.rule_disagreement`
   says the code at node $k$ is the rule of the prefix the fold chose.
 - The estimator's fit path (`estimator.py:8311-8330, 8460-8490`) needs no change beyond the
-  removed constant and the memory guard above. The preview refusal (`estimator.py:7566`) and
+  removed constant; the memory guard keeps its count (above). The preview refusal (`estimator.py:7566`) and
   `study.py:5874-5880` drop "two-node".
 - Messages: `_LONE_FIT` (`learned.py:124`) says "two or more binary treatment nodes"; the
   held-design refusal (`learned.py:494`) says "at each of its treatment nodes"; the selector
@@ -265,7 +261,7 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
   (`np.array_equal`). The two-node test file passes with only the edits listed in 3.2 (the
   renamed field, `later_rules` for `second_rule`, the new return shape). The ported study control
   `_validation_fold_rules` returns the same codes as at `0950da67` on the two-node panel, and the
-  memory guard's estimate for the two-node test fit is at most its value at `0950da67`.
+  memory guard's estimate for the two-node test fit equals its value at `0950da67`.
 - **W-K-L4 (longhand Q-learning at K nodes).** A generic sklearn-only longhand
   (`_longhand_k(frame, train, K)`, recursive over prefixes) reproduces every fold's blip of every
   prefix at every node (`atol=1e-7`) and every rule code exactly, at $K = 3$ and $K = 4$.
@@ -307,10 +303,9 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
 - **W-K10 (refusals).** One node refuses with the new text; three and four nodes fit; every other
   `TestDataRefusals` and `TestSettingRefusals` case runs on the three-node panel too
   (parametrized over K).
-- **W-K11 (memory guard).** The guard's prediction is at least 1.35 times the traced peak in
-  every committed traced cell at $K = 2, 3, 4$ (3.2); a `max_memory_bytes` just below the
-  prediction refuses with the guard's message and just above it fits; `branch_blips` is empty on
-  the estimator path.
+- **W-K11 (memory guard).** As in 3.2: the prediction bounds the traced peak at three and four
+  nodes by at least 1.35; a `max_memory_bytes` just below the prediction refuses with the guard's
+  message and its `outside_range` note; `branch_blips` is empty on the estimator path.
 - **Support.** A three-node fit reads experimental before registration and supported from `G66`
   after; a four-node fit reads experimental.
 - **Mutation controls run once on scratch copies** (recorded in the impl notes): wrong prefix
@@ -482,7 +477,8 @@ the new one beside `learned_regimen`).
 ## 8. Order of work
 
 1. This plan, its Opus review, remediation until clean.
-2. Implementation (3.1, 3.2) with the witnesses of section 4, the sweep kind and the memory guard;
+2. Implementation (3.1, 3.2) with the witnesses of section 4, the sweep kind and the memory-guard
+   bound;
    implementation review until clean.
 3. Study declaration (law module, driver, design test with the n, limit-rule and integrator gates,
    declaration commit), pilot, study design review until clean, smoke, brief, runner thread
@@ -495,8 +491,8 @@ No dependency on another open row. The two-node files are shared only with X11 i
 ## 9. Open questions
 
 1. **No cap on K.** Settled: none. The follower check refuses sparse strata, the memory guard
-   counts the Q-learning's working set at K nodes, and the record shows weak margins. A cap would
-   refuse a well-posed estimand on cost alone.
+   bounds the fit's memory with its shipped $2^K$-plan count, and the record shows weak
+   margins. A cap would refuse a well-posed estimand on cost alone.
 2. **A node-dependence study cell.** Settled: none. Both arms of such a cell are valid estimators
    of their own targets, so it could not fail for a defect. The claim it was meant to carry, that
    the law makes each earlier rule read the later learned ones, is a deterministic design-test

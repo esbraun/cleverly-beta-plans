@@ -84,3 +84,4 @@ PR 2 (#894) merged with the registered `learned-rule-ovb-limits` study, after th
 - 2026-11-29 19:0x: (b2)(1) plan rev 1 written (`rows/X11/plan-b2.md`); Opus plan review next.
 - 2026-11-29 19:2x: (b2)(1) plan review 1 (amend: 0 blockers, 5 major, 9 minor, 4 nits); plan rev 2 adopts all; narrow repeat review next.
 - 2026-11-29 19:5x: (b2)(1) plan review 2 (1 blocker: memory-guard count; 1 minor, 3 nits); plan rev 3 adopts all; narrow review 3 next.
+- 2026-11-29 20:2x: (b2)(1) plan review 3 (1 blocker, 1 major on the fitted memory-guard term); plan rev 4 keeps the shipped 2^K-plan count as a measured upper bound; narrow review 4 next.
