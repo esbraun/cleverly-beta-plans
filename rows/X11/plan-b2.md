@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 4, 2026-11-29
+Rev 5, 2026-11-29
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -56,8 +56,10 @@ preflight's message names the empty stratum. The Q-learning's own plans keep the
 so its messages and the K = 2 numbers are untouched; the two-node refusal-text tests that read the
 preflight message change with it. No node cap: the theory has none, the follower check refuses
 where the sample cannot support the strata, and the memory guard's shipped $2^K$-plan count
-bounds the fit's memory (3.2), so a large K refuses on memory with the guard's own message
-rather than on an unstated cap.
+bounds the fit's memory (3.2). That bound over-predicts by a factor that grows with K (plan
+review 4 read 4.5 to 14.8 times the traced peak at three and four nodes), so a large K refuses on
+memory earlier than it needs to. The refusal says so for these fits instead of stating the
+guard's usual factor, so the limit on K is stated, not hidden.
 
 **Out of scope.** (b2)(2): a survival, competing or repeated outcome; a node that is not one
 binary treatment; `msm=`; `SDR`, `IPSI` or a baseline; another regimen beside it; `repeats` above
@@ -178,10 +180,25 @@ $j$ in the carried value below $j$. `None` is the estimator.
 - **Memory guard** (`estimator.py:7331`, `_memory_guard.py:236-263`). A learned regimen keeps
   the shipped count, `plans=len(branch_plans)`: $2^K$ plans, each counted as a full recursion.
   The guard only refuses; it never caps by itself, and an over-prediction only refuses earlier.
-  The count is an upper bound: plan review 2 traced it at 2.4 to 3.1 times the peak of two-node
-  fits, and per plan the recursion's arrays (`R*T`, `F*R*T`, `R*p` terms) exceed the
-  Q-learning's per-prefix arrays (about $2.25 \cdot 2^K$ arrays of $n$ per job at its peak, plus
-  the held $(V, n, K)$ fold results), which grow at the same $2^K$ rate. From three nodes the
+  The count is an upper bound, and a loose one. Plan review 4 traced the guard's full
+  prediction against the fit's `tracemalloc` peak at one worker: 4.48 to 14.79 at $K = 3$ and 4,
+  $n = 2{,}000$ and $20{,}000$, $V = 3$ and 10; at $K = 2$ the same ratio is 5.66 and 11.74 (plan
+  review 2's 2.4 to 3.1 was `MARGIN * draw / peak`, without the band). At four workers the
+  process-tree RSS rise reads 1.72 to 2.19, mostly the loky worker baselines that the guard counts
+  for every family. The Q-learning's own arrays (about $2.25 \cdot 2^K$ arrays of $n$ per job, plus
+  the held $(V, n, K)$ fold results) grow at $2^K$ but do not set the peak at $K = 3$ and 4: the
+  traced peak grows 1.2 times from $K = 3$ to 4, the prediction 1.6 times. **The refusal from
+  three nodes.** `FitCounts` gains `learned_nodes` (0 except on a learned regimen, where it is
+  K), set where `check_fit` builds the counts (`estimator.py:7331`). From `learned_nodes >= 3`,
+  `refusal` (`_memory_guard.py:1517-1519`) drops the sentence "At one worker it can exceed the
+  true peak by up to {factor} times, more on fits under about 20 MiB ...", which the shipped count
+  breaks, and states instead: "For a learned regimen at {K} nodes the prediction counts each of
+  its {2^K} branch plans as a full recursion, an upper bound that over-predicts by more as the
+  node count grows; no factor is stated." The preview note states no factor, so it is unchanged
+  apart from its `outside_range` clause. Two-node fits keep the factor sentence, since `FACTOR`
+  was calibrated with them. A stated learned-regimen factor (review 4's option (a)) was not
+  adopted: the factor grows with K, so any number would be true only up to the largest K
+  measured, and an upper-side `tracemalloc` check would move with library versions. From three nodes the
   plan count (8 and up) is outside the calibrated 1-to-4 range (`_memory_guard.py:517`), so the
   guard's `outside_range` note names the extrapolation, as it does for any fit outside its range.
   A fitted learned-regimen term was considered and not adopted: plan review 3 showed that its
@@ -189,11 +206,13 @@ $j$ in the carried value below $j$. `None` is the estimator.
   that a derived coefficient would need its own calibration cells, while the shipped count is
   already a measured upper bound. Two-node fits are unchanged. Tests (W-K11): at $K = 3$ and
   $K = 4$, one worker, $n = 2{,}000$ and $20{,}000$, the guard's prediction is at least 1.35 times
-  the `tracemalloc` peak of the fit (a measured bound, not a formula read back), and the fit's
-  `plans` count is $2^K$ (a mutation counting one plan fails the bound at $K = 4$, $n = 20{,}000$,
-  or the test states the measured ratio that shows it would not, and then pins the count
-  directly). `docs/technical-reference/longitudinal-tmle.md:3516, 3697` say "the $2^K$ branch
-  plans of a learned regimen at $K$ nodes, an upper bound, extrapolated from three nodes".
+  the `tracemalloc` peak of the fit (a lower-side check: a measured bound, not a formula read
+  back). The bound cannot see the plan count (with `plans` mutated to 1 it still reads 2.78 to
+  6.93, and 5.84 at $K = 4$, $n = 20{,}000$, $V = 3$), so the test pins the counts the guard
+  received directly: `plans == 2**K` and `learned_nodes == K`, which a one-plan mutation fails.
+  `docs/technical-reference/longitudinal-tmle.md:3516, 3697, 3711` say "the $2^K$ branch plans of
+  a learned regimen at $K$ nodes, an upper bound that over-predicts more as $K$ grows,
+  extrapolated from three nodes", and that the refusal states no factor for these fits.
 - **Callers of the changed internals** (none is result-moving; each is ported in this change):
   - `tests/studies/_learned_regimen_law.py:296-311`, the two-node study's `fold_locality` control
     `_validation_fold_rules`, unpacks `_learn_in_fold`'s three returns and builds
@@ -304,8 +323,12 @@ at n = 1,200 on two folds) to stay under 60 s on CI.
   `TestDataRefusals` and `TestSettingRefusals` case runs on the three-node panel too
   (parametrized over K).
 - **W-K11 (memory guard).** As in 3.2: the prediction bounds the traced peak at three and four
-  nodes by at least 1.35; a `max_memory_bytes` just below the prediction refuses with the guard's
-  message and its `outside_range` note; `branch_blips` is empty on the estimator path.
+  nodes by at least 1.35; the guard received `plans == 2**K` and `learned_nodes == K`; a
+  `max_memory_bytes` just below the prediction refuses with the learned-regimen sentence and
+  without "up to 3.5 times", while the two-node fit's refusal keeps the factor sentence; the
+  `outside_range` note names "8 regimens" at $K = 3$ and "16 regimens" at $K = 4$ (the test panel's
+  censoring is out of range on its own, so finding the note alone would pass for the wrong
+  reason); `branch_blips` is empty on the estimator path.
 - **Support.** A three-node fit reads experimental before registration and supported from `G66`
   after; a four-node fit reads experimental.
 - **Mutation controls run once on scratch copies** (recorded in the impl notes): wrong prefix
@@ -490,9 +513,14 @@ No dependency on another open row. The two-node files are shared only with X11 i
 
 ## 9. Open questions
 
-1. **No cap on K.** Settled: none. The follower check refuses sparse strata, the memory guard
-   bounds the fit's memory with its shipped $2^K$-plan count, and the record shows weak
-   margins. A cap would refuse a well-posed estimand on cost alone.
+1. **No cap on K.** Settled: no node cap in code. The follower check refuses sparse strata, the
+   memory guard bounds the fit's memory with its shipped $2^K$-plan count, and the record shows
+   weak margins. The guard's count over-predicts by more as K grows (review 4 extrapolates
+   9.7 GiB at $K = 7$ and 21.2 GiB at $K = 8$, $n = 100{,}000$, for a working set well under
+   2 GB), so in practice it limits K earlier than memory does. The refusal says this for a
+   learned regimen from three nodes (3.2) rather than stating a factor the count breaks, and the
+   user can raise `max_memory_bytes`. A cap would refuse a well-posed estimand on cost alone, and
+   a tighter count is out of scope here.
 2. **A node-dependence study cell.** Settled: none. Both arms of such a cell are valid estimators
    of their own targets, so it could not fail for a defect. The claim it was meant to carry, that
    the law makes each earlier rule read the later learned ones, is a deterministic design-test
