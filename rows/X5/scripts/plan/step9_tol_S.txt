@@ -1,0 +1,2 @@
+S p1 pass 0, 1000 fits: directions kept [2]; smallest kept s/s_max 1.85e-01; largest dropped 6.58e-17; largest score 7.64e-13; converged 1000; codes {None: 1000}
+S p1 pass 1, 1000 fits: directions kept [5]; smallest kept s/s_max 3.36e-06; largest dropped 0.00e+00; largest score 8.92e-13; converged 1000; codes {None: 1000}

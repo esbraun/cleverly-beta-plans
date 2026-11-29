@@ -1,3 +1,0 @@
-{"glmstar": "0.7.1", "module": "/tmp/claude-0/k2c-survey/glmstar/glmnet/__init__.py"}
-{"p": 4, "ours_s": 2.803, "glmstar_total_s": 0.888, "path_ratio": 3.155, "prepolish_max_kkt": 5.32e-10, "prepolish_median_kkt": 8.2e-14, "polished": 11, "penalties_below_null": 99, "polish_worst_kkt": 2.22e-17, "warnings": 0, "glmstar_bitwise_5_runs": true}
-{"p": 20, "ours_s": 5.858, "glmstar_total_s": 1.675, "path_ratio": 3.498, "prepolish_max_kkt": 4.42e-10, "prepolish_median_kkt": 8.89e-14, "polished": 12, "penalties_below_null": 99, "polish_worst_kkt": 1.56e-17, "warnings": 0, "glmstar_bitwise_5_runs": true}

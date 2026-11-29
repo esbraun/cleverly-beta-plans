@@ -355,3 +355,28 @@ runners run the arms from `runner-brief-stage4-r1.md` and `-r2.md` (runner 1: 4a
     off, and the curve's variance, which weights rows by the squared ratio, loses most where the
     ratio is largest. On `up` the log ratio is linear in the dose, which the main-terms lasso can
     represent, and the curve reads 1.17 (too wide), not low.
+- **Stage 4, read 2026-11-28** (plans #914 and #925, `stage4/summary.log`, 400 draws per arm,
+  cleverly-tmle `1b3fc2f`). Check 0 passed on both oracle arms (4e: Var(R_n)/V 0.005, curve
+  1.008, SE ratio 0.984; 4g: 0.021, 1.035, 1.044), and the mutation control failed Stage 3's
+  rows on checks 1, 3 and 4, as declared.
+  - *Targeted second-order candidate: not branch A.* At n = 8,000 (4a) every check passes:
+    Var(R_n)/V 0.024, band 0.983 and upper band 1.018 (oracle 1.000, 1.001), curve 1.013 (oracle
+    1.008), SE ratio 0.987, coverage 0.958. The candidate alone (4d) also passes. At n = 2,000 (4b)
+    checks 2 to 4 pass (band 0.966, curve 1.016 against 1.035, SE ratio 1.043, coverage 0.940),
+    but check 1 fails: Var(R_n)/V 0.091 against the oracle's 0.021 + 0.02. It also misses the
+    halfway mark (0.068) of branch C, so the declared branch at 2,000 is D. Check 6 (4c,
+    registered outcome learners) fails the same way: Var(R_n)/V 0.073 against Stage 1b's 0.020,
+    with the curve paired within 0.014 of Stage 1b's, SE ratio 1.023, coverage 0.953, and `up`
+    SE ratio 1.045 (curve 1.20, wide as before). So the interval is calibrated at both sizes and
+    in the user-facing configuration, but at 2,000 the remainder stays near Stage 2's (0.115 to
+    0.091). The ratio's median squared error is 0.047 at 2,000 and 0.016 at 8,000 (oracle 0.004
+    and 0.001): the ratio converges, though slowly at 2,000 outside the band, where the check
+    can see it.
+  - *Fine boosting candidate (4f): branch D.* Every figure matches Stage 3 to the third decimal
+    (curve 0.815, SE ratio 0.894, band 0.884); per draw the estimates differ from Stage 3's by at
+    most 0.0002 (0.04 SD) and the SEs by a median 0.002%, so the Super Learner gave the candidate
+    almost no weight. The run was a second pass: runner 2's merge script deleted the first pass's
+    lane files before they were merged, and 4f was rerun from scratch with the same script, code
+    and seeds (`stage4/run.log`); no first-pass result was read.
+  - Next by the declared table: the next candidate (Riesz-loss direct ratio estimation) after an
+    Opus review, and Eric's call on the direction.

@@ -1,0 +1,5 @@
+largest |mean| rows: [(('S', 'h1+r1', 4), -0.185), (('S', 'q1+h1', 4), -0.125), (('S', 'h1+p1', 4), -0.118), (('S0', 'h1+p1', 4), -0.115), (('S', 'h1', 4), -0.106), (('S', 'h1+r1', 3), 0.104)]
+cliff 0.150: s0=0.003 drivers [('S', 'h1+r1', 4)]; family without every driver at R_max: 0.9745 at s0, 0.9556 at s1=0.005; smallest R at s1 without every driver: 5600
+cliff 0.150 + 3 rows +0.03: s0=0.003 drivers [('S', 'q1+h1', 4), ('S', 'h1+r1', 4), ('S', 'h1+p1', 4)]; family without every driver at R_max: 0.9541 at s0, 0.9287 at s1=0.005; smallest R at s1 without every driver: 7600
+cliff 0.150 + 3 rows +0.03: s0=0.003 drivers [('S', 'q1+h1', 4), ('S', 'h1+r1', 4), ('S', 'h1+p1', 4)]; family without every driver at R_max: 0.9541 at s0, 0.9414 at s1=0.004; smallest R at s1 without every driver: 6400
+cliff 0.160 + 3 rows +0.02: s0=0.003 drivers [('S', 'h1+r1', 4), ('S', 'q1+h1', 4), ('S', 'h1+p1', 4)]; family without every driver at R_max: 0.9735 at s0, 0.9651 at s1=0.004; smallest R at s1 without every driver: 4800

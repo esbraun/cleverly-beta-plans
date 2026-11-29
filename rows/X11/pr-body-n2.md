@@ -55,6 +55,7 @@ Docs-waiver: docs/technical-reference/index.md: it quotes neither support senten
 Docs-waiver: docs/user-guide/estimands.md: it names no omitted-variable bound of a rule
 Docs-waiver: docs/user-guide/policies.md: it names no omitted-variable bound of a rule
 Docs-waiver: docs/user-guide/sensitivity.md: the guide states no learned-rule setting and stays true
+Docs-waiver: nu2_upper_estimator: a field of the bound and its elements, documented in their docstrings; the summary prints the estimator it names
 
 pytest (targeted): see the verification list in the progress entry.
 

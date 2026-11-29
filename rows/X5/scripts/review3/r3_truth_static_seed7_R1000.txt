@@ -1,0 +1,1 @@
+S static truth      R=1000 | ide: mean/ownSD +0.047 ownSD/effSD 1.008 | iie: mean/ownSD +0.005 ownSD/effSD 1.031 | ite: mean/ownSD +0.065 ownSD/effSD 1.017 | failed fits 0

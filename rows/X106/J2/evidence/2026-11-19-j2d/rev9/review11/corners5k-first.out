@@ -1,3 +1,0 @@
-{"est": "hz_point", "T": 8, "R": 2, "folds": 10, "H": 8, "J": 2, "P": 126, "levels": 2} n=5000 fam=hazard_one_node width=127 peak=41.5MiB margined/peak=2.416 pred/peak=2.416 ok 9s
-
-[exited with code 144]

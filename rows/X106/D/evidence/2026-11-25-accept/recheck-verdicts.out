@@ -1,9 +1,0 @@
-M1    section_peak_bytes  lower    n 7 mean ratio 21.9255 bound 21.9255 thr 5.0 PASS
-M2T2 peak_rss_mib no file
-M2T2 wall_s no file
-M3 section_peak_bytes no file
-M4 peak_rss_mib no file
-M5 section_peak_bytes no file
-S1 wall_s no file
-S1 incremental_rss no file
-J1 wall_s no file

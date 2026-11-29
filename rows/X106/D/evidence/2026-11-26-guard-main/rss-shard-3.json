@@ -1,1 +1,0 @@
-[{"R": 2, "H": 1, "default": true, "est": "mtp", "n": 2000, "T": 2, "folds": 3, "B": 80, "jobs": 1}, {"R": 2, "H": 1, "default": true, "est": "sdr_mtp", "n": 5000, "T": 2, "folds": 3, "B": 20, "jobs": 1}, {"R": 2, "H": 1, "default": true, "est": "mtp", "n": 1000, "T": 2, "folds": 1, "B": 80, "jobs": 1}]

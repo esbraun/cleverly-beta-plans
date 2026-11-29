@@ -1,0 +1,2 @@
+grid 16x20 mode ipsi
+law S bound 0.01471 g1 kappa 1.0  static: ide iie ite | ipsi: de[0.5] ie[0.5] te[0.5] de[2.0] ie[2.0] te[2.0]

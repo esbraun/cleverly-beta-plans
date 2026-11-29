@@ -1,0 +1,7 @@
+S      theta10  ratio 0.986 99% [0.957,1.014] contains1=True cov 0.9333 z -4.9 consistent=False | would pass the run's bands at this reading=True
+S      iie      ratio 0.975 99% [0.946,1.003] contains1=True cov 0.9313 z -5.4 consistent=False | would pass the run's bands at this reading=True
+S      iie_rr   ratio 0.974 99% [0.945,1.003] contains1=True cov 0.9305 z -5.7 consistent=False | would pass the run's bands at this reading=True
+Sv     theta10  ratio 1.043 99% [1.013,1.073] contains1=False cov 0.9585 z +2.5 consistent=True | would pass the run's bands at this reading=False
+Sv     iie      ratio 1.052 99% [1.020,1.083] contains1=False cov 0.9573 z +2.1 consistent=True | would pass the run's bands at this reading=False
+S0     nde      ratio 1.031 99% [1.000,1.063] contains1=False cov 0.9567 z +2.0 consistent=True | would pass the run's bands at this reading=True
+S0     nie      ratio 1.053 99% [1.023,1.083] contains1=False cov 0.9603 z +3.0 consistent=False | would pass the run's bands at this reading=False

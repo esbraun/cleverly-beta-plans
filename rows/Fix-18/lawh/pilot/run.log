@@ -1,0 +1,9 @@
+cleverly-tmle commit: b87dbcd5b3819881eea2f37fd07795f0939854fd (branch claude/fix18-lawh), clean checkout, .venv via uv
+Python 3.13.14, scikit-learn 1.9.1
+nproc --all: 4
+Arms: H1 and H3, pilot phase, 50 draws each at n = 2000 and n = 8000; lanes L=4 for H1, one lane for H3
+Wall time: 5978 s (about 1 h 40 min) from first launch to last lane finishing; started epoch 1795913023, ended 1795919001
+CPU time: run lines do not record cpu_seconds, so no total is reported; 4 lanes busy for the whole run, about 6.6 CPU-h upper bound, under the 9 CPU-h limit
+Restarts: 0 (no tracebacks in any log; every lane ran once without resume)
+Replicate check: each arm and size holds replicates 0 to 49 exactly once (H1 lanes 13/13/12/12 lines)
+Reader not run.

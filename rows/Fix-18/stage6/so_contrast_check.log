@@ -1,0 +1,10 @@
+fitted S = 1.0 S
+  level up1      truth 0.7301  plug-in/truth 0.875  one-step/truth 0.987  truth - one-step +0.0095  analytic remainder +0.0100
+  up1 - natural  truth 0.5824  plug-in/truth 0.862  one-step/truth 0.984  truth - one-step +0.0093  analytic remainder +0.0100
+  up2 - up1      truth 0.8312  plug-in/truth 0.831  one-step/truth 0.975  truth - one-step +0.0211  analytic remainder +0.0221
+  up2 - natural  truth 1.0128  plug-in/truth 0.840  one-step/truth 0.973  truth - one-step +0.0269  analytic remainder +0.0271
+fitted S = 0.5 S
+  level up1      truth 0.7301  plug-in/truth 0.875  one-step/truth 0.931  truth - one-step +0.0503  analytic remainder +0.0503
+  up1 - natural  truth 0.5824  plug-in/truth 0.862  one-step/truth 0.923  truth - one-step +0.0450  analytic remainder +0.0452
+  up2 - up1      truth 0.8312  plug-in/truth 0.831  one-step/truth 0.903  truth - one-step +0.0809  analytic remainder +0.0815
+  up2 - natural  truth 1.0128  plug-in/truth 0.840  one-step/truth 0.906  truth - one-step +0.0947  analytic remainder +0.0946

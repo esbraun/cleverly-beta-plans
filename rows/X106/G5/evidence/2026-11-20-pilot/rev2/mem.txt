@@ -1,2 +1,0 @@
-p=6 covariates=4.6 MiB noise_draw_peak=6.1 MiB negctl_peak=4.7 MiB negctl_shares_covariates=True
-p=200 covariates=152.6 MiB noise_draw_peak=154.1 MiB negctl_peak=4.7 MiB negctl_shares_covariates=True

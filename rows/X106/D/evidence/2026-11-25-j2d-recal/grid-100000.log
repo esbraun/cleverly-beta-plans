@@ -1,6 +1,0 @@
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=80 k=0 ok 1943.8 MiB 199.6 s 
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=sdr_mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=80 k=0 ok 6136.1 MiB 528.9 s 
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 ok 1235.4 MiB 341.3 s 
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=0 k=0 ok 172.2 MiB 4.8 s 
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=sdr_mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=20 k=0 ok 2624.7 MiB 787.7 s 
-@/home/user/cleverly-beta-plans/rows/X106/D/evidence/2026-11-25-j2d-recal/cases-100000.json est=sdr_mtp T=4 R=2 folds=3 H=1 J=1 P=2 B=0 k=0 ok 255.2 MiB 6.8 s 

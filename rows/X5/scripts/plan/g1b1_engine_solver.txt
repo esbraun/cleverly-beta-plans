@@ -1,0 +1,4 @@
+captured tilt: rows (81920, 5) weight sum 1.0 likelihood-only score 0.0003043300785404745
+singular values of sqrt(w) C: [2.49009133 0.74768279 0.64453073 0.20259208 0.02242159]
+engine _newton_logistic max_iter=50: converged True, failure None, score 5.55e-17
+engine _newton_logistic max_iter=2000: converged True, failure None, score 5.55e-17

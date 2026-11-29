@@ -1,8 +1,0 @@
-est n bins family seconds peak_MiB predicted_MiB predicted/peak uncounted_bytes_per_(n*bins*T)
-mtp 1000 28 ltmle_continuous 734.307 12.5 9.2 0.735 106.4
-mtp 1000 80 ltmle_continuous 3571.17 70.2 42.0 0.599 255.9
-sdr_mtp 1250 30 sdr_continuous 1253.735 22.5 19.9 0.886 108.3
-mtp 2000 31 ltmle_continuous 1031.097 26.1 20.5 0.786 92.3
-mtp 2000 80 ltmle_continuous 4464.925 138.6 84.0 0.606 250.3
-mtp 5000 35 ltmle_continuous 2085.727 80.3 59.5 0.74 108.8
-sdr_mtp 5000 35 sdr_continuous 3560.159 105.6 94.3 0.893 107.2

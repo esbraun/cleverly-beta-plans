@@ -1,4 +1,0 @@
-probe100k cand exit=0
-probe100k base exit=0
-probe10k base exit=0
-probe10k cand exit=0

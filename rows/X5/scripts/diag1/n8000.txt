@@ -1,0 +1,21 @@
+S n=8000 draws=600
+  theta11  study 0.988±0.029 sd/eff 1.017 cov 0.952 | oracle 0.985±0.029 sd/eff 1.016 cov 0.957
+  theta10  study 0.918±0.024 sd/eff 1.044 cov 0.935 | oracle 0.907±0.024 sd/eff 1.074 cov 0.932
+  theta00  study 1.058±0.030 sd/eff 0.946 cov 0.967 | oracle 1.048±0.029 sd/eff 0.955 cov 0.962
+  ide      study 0.953±0.024 sd/eff 1.019 cov 0.947 | oracle 0.941±0.024 sd/eff 1.044 cov 0.937
+  iie      study 0.888±0.023 sd/eff 1.050 cov 0.918 | oracle 0.888±0.025 sd/eff 1.086 cov 0.907
+  ite      study 1.023±0.027 sd/eff 0.980 cov 0.968 | oracle 1.018±0.027 sd/eff 0.983 cov 0.968
+S0 n=8000 draws=600
+  theta11  study 1.004±0.028 sd/eff 0.997 cov 0.945 | oracle 1.004±0.028 sd/eff 0.997 cov 0.947
+  theta10  study 0.989±0.029 sd/eff 1.019 cov 0.948 | oracle 0.985±0.029 sd/eff 1.015 cov 0.943
+  theta00  study 0.980±0.028 sd/eff 1.022 cov 0.942 | oracle 0.980±0.028 sd/eff 1.022 cov 0.942
+  nde      study 1.000±0.031 sd/eff 1.005 cov 0.940 | oracle 0.997±0.030 sd/eff 1.004 cov 0.942
+  nie      study 0.959±0.030 sd/eff 1.054 cov 0.930 | oracle 0.963±0.031 sd/eff 1.042 cov 0.928
+  nte      study 0.990±0.029 sd/eff 1.012 cov 0.947 | oracle 0.990±0.029 sd/eff 1.012 cov 0.947
+Sv n=8000 draws=600
+  theta11  study 1.014±0.026 sd/eff 0.993 cov 0.950 | oracle 1.012±0.026 sd/eff 0.990 cov 0.945
+  theta10  study 1.002±0.030 sd/eff 1.011 cov 0.947 | oracle 0.986±0.028 sd/eff 1.014 cov 0.945
+  theta00  study 0.971±0.027 sd/eff 1.036 cov 0.942 | oracle 0.970±0.027 sd/eff 1.032 cov 0.940
+  ide      study 0.965±0.025 sd/eff 1.047 cov 0.933 | oracle 0.955±0.025 sd/eff 1.048 cov 0.932
+  iie      study 0.996±0.029 sd/eff 1.016 cov 0.952 | oracle 0.975±0.028 sd/eff 1.025 cov 0.948
+  ite      study 0.962±0.029 sd/eff 1.046 cov 0.942 | oracle 0.963±0.028 sd/eff 1.040 cov 0.942

@@ -1,5 +1,0 @@
-{"targeting": "iterative", "iterate": "last", "n_folds": 10, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 0, "n": 20000, "T": 4, "J": 1, "p": 5, "U": 16, "recorded": 367.7, "peak_mb": 331.1, "wall": 13.09}
-{"targeting": "iterative", "iterate": "last", "n_folds": 10, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 6, "n": 10000, "T": 4, "J": 2, "p": 5, "U": 16, "recorded": 261.4, "peak_mb": 243.0, "wall": 15.17}
-{"targeting": "iterative", "iterate": "best", "n_folds": 10, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 0, "n": 20000, "T": 4, "J": 1, "p": 5, "U": 16, "recorded": 367.7, "peak_mb": 331.1, "wall": 13.37}
-{"targeting": "iterative", "iterate": "best", "n_folds": 10, "path": "/tmp/claude-0/wt_j2c/src/cleverly/__init__.py", "slot": 165.0, "state": 150.0, "target": "64e312622b9bb824", "i": 6, "n": 10000, "T": 4, "J": 2, "p": 5, "U": 16, "recorded": 261.4, "peak_mb": 243.0, "wall": 15.93}
-EXIT 0

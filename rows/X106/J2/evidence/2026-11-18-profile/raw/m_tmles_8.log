@@ -1,6 +1,0 @@
-/tmp/claude-0/j2/tprof.py:22: SparseInfluenceWarning: 1 estimate(s) read their influence curve from few rows, so the variance estimate's relative SD is above 0.125: risk_regimen[never @ t=2] (Kish 61, relative SD 0.126, Edgeworth coverage loss 0.003). The Wald interval may under-cover. No validated interval exists for a cross-fitted fit in this regime: its full-refit bootstrap over-covers and is a diagnostic only (roadmap X20). Read the Wald interval with care, and see result.diagnostics.influence().
-  T0=T; T=2; eng, f, fk = go(2000); eng.fit(f, **fk); T=T0
-/home/user/cleverly-tmle/src/cleverly/_warnings.py:351: PositivityWarning: Cumulative mechanism truncation exceeded 5% of scored rows: always at t=8: 5.7%; never at t=6: 7.1%; never at t=7: 11.1%; never at t=8: 18.0%. The fit divides by the truncated weights; material truncation can trade reduced weight extremes for truncation bias and can make plug-in influence-curve inference unreliable. Inspect res.diagnostics.support().to_frame(), report the configured bounds, and refit the full backward recursion under substantively justified alternatives.
-  result = func(*args, **kwargs)
-tmle n=100000 T=8 surv=True wall=12.71s targets=24
-  fit_peak=670.8MiB retained=658.5MiB

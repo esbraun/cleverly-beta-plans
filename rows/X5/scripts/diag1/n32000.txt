@@ -1,0 +1,7 @@
+S n=32000 draws=300
+  theta11  study 0.974±0.038 sd/eff 1.028 cov 0.943 | oracle 0.976±0.038 sd/eff 1.024 cov 0.943
+  theta10  study 0.971±0.044 sd/eff 0.997 cov 0.940 | oracle 0.969±0.043 sd/eff 1.025 cov 0.940
+  theta00  study 1.042±0.040 sd/eff 0.958 cov 0.973 | oracle 1.045±0.040 sd/eff 0.958 cov 0.970
+  ide      study 0.995±0.042 sd/eff 0.982 cov 0.967 | oracle 1.000±0.042 sd/eff 0.996 cov 0.970
+  iie      study 0.928±0.041 sd/eff 1.020 cov 0.943 | oracle 0.926±0.040 sd/eff 1.068 cov 0.950
+  ite      study 0.958±0.038 sd/eff 1.044 cov 0.947 | oracle 0.962±0.038 sd/eff 1.040 cov 0.943
