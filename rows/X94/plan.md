@@ -1,9 +1,10 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 2.4, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
+Rev 2.5, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
 `plan-review-3.md` with verdict "implement"; each review's remediation table says where its
 findings landed; rev 2.3 takes the refusal code `API_REDIRECTION` and the `learners` plot condition of section
-6.1 from PR B reviews 1 and 2, `impl-review-b.md`; rev 2.4 the retuned MLP defaults of section 3.3)
+6.1 from PR B reviews 1 and 2, `impl-review-b.md`; rev 2.4 the retuned MLP defaults of section 3.3; rev 2.5 the guide's red-cell reading and the S-a
+size, from S-a design review 3)
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit. Row branch in
 both repos: `claude/project-thread-uaoq5d` (part branches named in `progress.md` as they open).
@@ -555,12 +556,17 @@ Common rules:
   limit bias is at least 2.5 SD at the declared n: "G's 95% coverage is below 0.85", with the power
   of that gate computed in the design test (at least 0.99 at the declared R). Targets where G's
   bias is smaller are reported, not gated.
-- **Red-cell reading (declared before the run).** A red gated M, H or J row is a finite-sample red
-  only when the 99% interval of its SE ratio contains 1, its coverage is consistent with 0.95, and
-  the diagnosis (the oracle arm on fresh seeds, then the network's L2 error on the same draws)
-  finds no defect; it then registers a learner-named shortfall row for the measured configuration
-  (section 3.6, Q2) and an owner in the Red-cell owners table. Otherwise it is a defect suspect and
-  the row does not merge.
+- **Red-cell reading (declared before the run).** The reading is guide/studies.md "Red cells". A
+  red gated M, H or J row is a finite-sample red only when the 99% interval of its SE ratio
+  contains 1, the upper end of its coverage interval is at or above 0.95 (over-coverage alone is
+  no defect), and the diagnosis (the oracle arm on fresh seeds, then the network's L2 error on the
+  same draws) finds no defect; it then registers a learner-named shortfall row for the measured
+  configuration (section 3.6, Q2) and an owner in the Red-cell owners table. S-a also declares the
+  guide's conservative reading (Eric, 2026-11-29): an SE-ratio interval wholly above 1 with its
+  lower end at or below 1.07, and an exact 99% coverage lower end at or above 0.92, publishes as
+  "conservative, by up to about 10%", a shortfall row owned by X94 and no green row. S-b and S-c
+  keep the rule without a conservative branch unless their declarations add one. Any other red
+  row is a defect suspect and the row does not merge.
 
 ### 5.1 S-a `torch-mlp-learners` (gated)
 
@@ -583,12 +589,15 @@ Common rules:
   the same TMLE with correctly specified parametric learners (a logistic `g` and a linear `Q` on
   the law's own basis terms), which must be calibrated before any M reading.
 - **Size.** n = 2,000. Gated rows: M and M-miss, each with the SE-ratio band rule and the coverage
-  rule. R by the arm-pooled sizing rule; at perfect calibration a single cell passes with
-  probability about 0.95 at R = 2,400, so the family of two needs about R = 3,200 (computed in the
-  design test).
-- **Cost.** Smoke on this machine (1 thread): one MLP fit of 1,600 rows, 200 epochs, about 1.7 s;
-  early stopping usually ends earlier. Per replicate about 3 × 10 fits ≈ 40 s worst case, so
-  about 36 CPU-h at R = 3,200, plus the GLM and oracle arms (negligible).
+  rule. The arm-pooled rule cannot size the family, so R = 2,800 per law by the guide's at-target
+  fallback at the pilot's dispersion (factors 1.091 and 1.074; the family passes at target with
+  probability 0.953). The oracle arm has its own count, 4,800 (precondition probability 0.997).
+  The primary is 1,200 complete-law M fits. All are computed in the design test.
+- **Pilot (rev 2.4 defaults).** 1,600 draws per law: complete M SE ratio 1.001 ± 0.019, missing M
+  1.032 ± 0.020; the swap diagnosis puts the excess on the outcome and treatment fits and finds no
+  defect (`design-review-sa-3.md`).
+- **Cost.** From the declaration's smoke: 17.8 CPU-h for the properties and 3.3 CPU-h for the
+  primary, about 21 CPU-h in all.
 - **Registration.** The point rows that cover a cross-fitted `TMLE` ATE name no learner:
   `T02.continuous` covers M and `T26.continuous` covers M-miss (checked in review 1). S-a adds no
   support row when green; it joins the validation grid as the learner evidence of
