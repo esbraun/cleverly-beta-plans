@@ -1,7 +1,8 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 2.1, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`; each
-review's remediation table says where its findings landed)
+Rev 2.2, 2026-11-29 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`, rev 2.1 in
+`plan-review-3.md` with verdict "implement"; each review's remediation table says where its
+findings landed)
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit. Row branch in
 both repos: `claude/project-thread-uaoq5d` (part branches named in `progress.md` as they open).
@@ -61,7 +62,7 @@ three PRs that merge in order (section 8).
 | `HazardNetwork` in `SurvivalDRTMLE` (`drift.py:1986`) and `SurvivalCTMLE` (`collaborative.py:2021`) | supported | both call `fit_hazards` with a baseline-only design and no `fit_rows`, so they reach the branch of section 3.4 unchanged; one integration test each (the fit runs and its `InitialHazards` equals the `LTMLE` fit's on the same panel and folds) |
 | `HazardNetwork` with separable regimens (`cause_order`, `estimator.py:8023`) | supported | `cause_order` orders the sequential pseudo-hazards of the classifier path. A joint multinomial gives the same `λ` in any order, so the network ignores it; test: a separable fit runs and two cause orders give equal initial hazards |
 | `HazardNetwork` with a modified treatment policy or level plan at a continuous baseline node (`slots`, level plans) | supported | the network predicts at each plan's and slot's design as the classifier path does; test in section 4 |
-| joint learner with declared known mechanisms (`treatment_probabilities=`, `censoring_probabilities=` under the default `mechanism_law="target"`; `Mechanism.known_treatment_nodes`, `sequential.py:390-396`) | supported | a declared factor is kept as declared; the corresponding head is trained (it shapes the shared representation) and not read. Test: a fit with a declared treatment factor at every node gives a `Mechanism` whose treatment factor equals the declaration bitwise |
+| joint learner with declared known mechanisms (`treatment_probabilities=`, `censoring_probabilities=` whenever the declarations are not tilted (`mechanism_law` left at `None` or `"target"`, or `"sample"` with constant weights or 0/1 declarations); `Mechanism.known_treatment_nodes`, `sequential.py:390-396`) | supported | a declared factor is kept as declared; the corresponding head is trained (it shapes the shared representation) and not read. Test: a fit with a declared treatment factor at every node gives a `Mechanism` whose treatment factor equals the declaration bitwise |
 | joint learner at nodes with no censored unit (`Mechanism.no_censoring_nodes` / `no_censoring_folds`, `sequential.py:379-389`) | supported | the factor at such a node is exactly 1, as the shipped path sets it; the head's prediction there is not read. Test: on a panel with no censoring at node 2, the factor at node 2 is 1.0 exactly |
 | joint learner with an explicit `treatment_learner=` or `censoring_learner=` | supported | the shipped `fit_mechanism` fits that factor and the network's heads for it are not read (section 2.3) |
 | joint learner with clusters and observation weights | supported | the loss is weighted, folds carry the cluster groups, the pooled fluctuation reads `data.weights` (`sequential.py:5938`) |
@@ -85,7 +86,7 @@ roadmap id; each says what is missing.
 | `joint_learner=` with `survival_model="hazard"`, `msm=`, `node_bounds=`, `ratio_trim=`, a `markov_order`, a learned regimen, `SDR`, `IPSI` or a baseline estimator | `UNSUPPORTED_COMPOSITION` | "`joint_learner` replaces the untargeted iterated-mean recursion of `LTMLE` and nothing else. {option} changes {what it changes}, which the joint learner does not fit." |
 | `joint_learner=` with a known stochastic policy or a modified treatment policy at a node | `UNSUPPORTED_COMPOSITION` | "The joint learner is trained on the units that follow each regimen, with one counterfactual pass that sets every treatment to the regimen's arm and every censoring indicator to observed. Under a stochastic policy every unit follows, so the target of node t needs the observed earlier treatments with only node t+1 moved, one pass per node, which is not built. Static arms and deterministic rules are supported." |
 | `joint_learner=` with a treatment node that is not binary (several levels, continuous or mixed) | `UNSUPPORTED_COMPOSITION` | "The joint learner's treatment heads are binary, as in the source's code and simulations. Node {t} is {kind: 'categorical with k levels' / 'continuous' / 'mixed'}." |
-| `joint_learner=` with `mechanism_law="sample"` | `UNSUPPORTED_COMPOSITION` | "`mechanism_law=\"sample\"` estimates a tilt of each declared factor with that node's learner (`data.py:631-640`), which the joint learner's heads do not fit. Use the default `mechanism_law=\"target\"`, or `outcome_learner=`." |
+| `joint_learner=` where a declared factor is read in the weighted sample and estimated as a tilt (`tilts_node_declarations(data)`: `mechanism_law="sample"` with non-constant weights and a declaration that is not 0/1, `data.py:631-640`) | `UNSUPPORTED_COMPOSITION` | "These declared probabilities are read in the weighted sample, so the fit estimates a tilt of each with that node's learner, which the joint learner's heads do not fit. Declare them for the target population (`mechanism_law=\"target\"`), or use `outcome_learner=`." |
 | `joint_learner=` with a time-varying covariate that is not numeric | `UNSUPPORTED_COMPOSITION` | "The joint learner embeds each node's covariates as numbers. {column} is {dtype}; encode it before the fit." |
 
 `joint_learner=` with `n_folds=1` is allowed. The point estimate is reported and its interval is
@@ -145,9 +146,10 @@ convention (`C_t = 1` means still observed after `t`, so a unit with `C_t = 0` i
 censoring (Shirakawa et al. App I). Tokens: one `W` token, then `L_t`, `A_t`, `C_t`, `Y_t` per
 node, each a linear embedding of its block padded to a common width, plus a learned type embedding
 and a learned node embedding (15). A causal mask makes each output depend only on earlier tokens.
-Freezing starts at the node after an event or censoring: a unit censored at `t` keeps its `L_t`,
-`A_t` and `C_t` tokens visible (they are observed, and the regimen pass reads `Q̂_t` at the `C_t`
-token), and its tokens from `Y_t` on are masked out of the attention and out of every loss term.
+A unit censored at `t` keeps its `L_t`, `A_t` and `C_t` tokens visible (they are observed, and
+the regimen pass reads `Q̂_t` at the `C_t` token), and every token from its `Y_t` on is masked out
+of the attention and out of every loss term. A unit with an event at `t` keeps its tokens through
+`Y_t` and is masked from node `t + 1` on.
 
 Heads, read at the token *before* the quantity they predict, so no head sees its own target:
 
@@ -413,7 +415,11 @@ PR A.
   `_adaptive_qualifiers` at both call sites (`_support.py:1340`, `:1553`; not inside it, since it
   returns nothing off the `t` tier), adds the qualifier `in_sample_network` to a key whose
   splitting is `in_sample` and whose learners include one from `cleverly.learners.torch`, read
-  through `SuperLearner` candidates and pipeline steps (`is_network_learner`). No row carries it, so `T01.continuous`,
+  through the learner's parameters (`get_params(deep=False)`) and any `library` or `steps` list,
+  so a network inside a Super Learner, pipeline, search, calibration, stacking or voting ensemble
+  counts (`is_network_learner`). The qualifier is not soft (not in `SOFT_QUALIFIERS`), so a row
+  that does not declare it does not cover the fit. The competing learner is read only when a
+  cause is eliminated. No row carries it, so `T01.continuous`,
   `G30.*`, `G31.*` and `G63.held.in_sample` stop covering such fits and their intervals read
   experimental with the nearest-row reason plus `IN_SAMPLE_NETWORK_REASON`. Pinned test: an in-sample MLP point fit and an in-sample `HazardNetwork` fit read
   experimental; the same fits with a `LogisticRegression` keep their rows; a cross-fitted MLP fit
@@ -508,7 +514,7 @@ Part (c), `tests/unit/test_torch_joint_learner.py`:
   double, not shipped);
 - a node whose training targets are constant in a fold gets the shipped constant prediction and
   the same boundary reading (`constant_nodes`, `boundary_cells`) as the shipped fit (pinned);
-- declared known factors kept bitwise under `mechanism_law="target"`; `"sample"` refused; a no-censoring node's factor is 1.0 exactly;
+- declared known factors kept bitwise when not tilted; a tilted declaration refused, and `"sample"` with constant weights accepted (witness); a no-censoring node's factor is 1.0 exactly;
 - after targeting, `|P_n D*| ≤` the shipped stopping bound at every node (score check);
 - the refusals of section 1, before any learner;
 - truncation replay re-targets the retained initials (no network fit counted) and matches a
@@ -556,7 +562,7 @@ Common rules:
   clipped at `±1.5` (symmetric, so its mean stays zero), `Q_0(a, W) = W_1 W_2 + cos(π W_3) +
   a (0.5 + 2.0 f(W) − W_5 W_6)`. Truth `ψ_0 = 0.5` exactly (`E f = 0`, `E W_5 W_6 = 0`). Declared
   outcome bounds `q_bounds = (−5, 6.5)`, which contain the support of `Y`, `[−4.67, 6.33]`. Propensity in
-  `[0.128, 0.908]` (1% and 99% quantiles 0.163 and 0.852). The shared `f` puts one direction in
+  `[0.128, 0.909]` (1% and 99% quantiles 0.163 and 0.853). The shared `f` puts one direction in
   both the `g` residual and the effect modifier, so the main-terms fit is biased.
 - **Check done.** Cleverly `TMLE(n_folds=5, LinearRegression, LogisticRegression)` at n = 200,000:
   bias `+0.220`, SD at n = 2,000 about 0.0485, so bias / SD = **+4.5** at the declared n.
