@@ -356,6 +356,7 @@ H4 and H5 at 6b99917, on the H1 and H3 pilot's frames.
   H3's 0.984, and its var_R is 0.82 against H1's 0.95. That holds even though the dose candidates
   take a median 0.57 of the node-2 weight there (0.07 at 2,000). On a dose law whose log odds are
   not quadratic, the second-order candidate does not remove the defect.
-- Reading 5 (no worse than the old default) is within its margin at every size and contrast.
+- Reading 5's net part (no farther from the oracle than the old default) is within its margin
+  except on `scale` at 2,000, where it is 0.009 past it with an SD of 0.027, well inside the noise.
 - Per the declaration, the law and the readings stay frozen and no full run is made. The sizing
   output (1,600 everywhere it is gated, power reported) is recorded and not used.
