@@ -26,6 +26,16 @@ training rows. No result moves, so no study regenerates.
   Learner for the treatment raised `ValueError: cannot convert float NaN to integer` while it
   labelled the NaN class. No other fit reaches that path (only this engine cross-fits a missing
   treatment), and no fit that ran before changes.
+  `TestSuperLearnerPreflightReadsRecordedTreatments` in `test_adaptive_iptw_refusals.py` pins it:
+  the fit runs, and a recorded arm with two rows is still refused with its label. Both tests fail
+  with the fix reverted.
+- `resolve_learner` gives a classification role's task to an explicit `SuperLearner(task=None)`,
+  on a clone. Left to infer, it read only a 0/1 target as classification, so on three or more arms
+  it fitted a regression ensemble and `predict_proba` raised (cross-fitted and in-sample
+  `AdaptiveIPTW`, cross-fitted `TMLE`; pre-existing at 3adb64f). A 0/1 target already inferred
+  classification and every other classification target crashed, so no result that ran before
+  moves. `tests/unit/test_untasked_super_learner_roles.py` checks that the three fits run and equal
+  the tasked learner's bit for bit, with a binary control; removing the line fails 4 of 8 tests.
 
 **Evidence** (`tests/unit/test_adaptive_iptw_fold_mechanism_cache.py`, new, 52 tests, about 9 s on
 4 workers).
@@ -56,16 +66,18 @@ its manifest's Python module hashes record the run, as `tests/canonical/provenan
 allows for a result-neutral edit. No container or R-runner hash moves.
 
 **Docs.** `docs/technical-reference/adaptive-iptw.md` gives the new cost and names the test. The
-roadmap's X81 cost paragraph is deleted.
+roadmap's X81 cost paragraph is deleted. `point-treatment-tmle.md`, `nuisance-learners.md` and
+`docs/user-guide/methods-learners.md` say that a classification role passes its task to an
+untasked Super Learner.
 
 **Checks run.** `ruff format` and `ruff check` over the tree, `mypy`, the new module, every
 `tests/unit/test_adaptive_iptw_*.py`, `test_counterfactual_row_designs.py`,
 `test_sweep_coverage.py`, `test_plotting_result_matrix.py`, the `AdaptiveIPTW` routes of
-`test_planned_fits.py` and `test_planned_fits_refit.py`, `python -m tests.prose`,
+`test_planned_fits.py` and `test_planned_fits_refit.py`, `tests/unit -k "super_learner or
+resolve_learner or adaptive_iptw"`, `python -m tests.prose`, `nox -s docs`,
 `python -m tests.docs_impact --worktree`.
 
 Docs-waiver: docs/technical-reference/cv-tmle.md: the page describes one nuisance fit per outer fold and never the AdaptiveIPTW leave-two-folds-out slabs, whose cost the AdaptiveIPTW page owns
-Docs-waiver: docs/technical-reference/point-treatment-tmle.md: the Super Learner preflight text names no row set for the treatment role, and the fix only stops a crash on unrecorded treatments
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
