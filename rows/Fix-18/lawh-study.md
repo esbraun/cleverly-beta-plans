@@ -360,3 +360,12 @@ H4 and H5 at 6b99917, on the H1 and H3 pilot's frames.
   except on `scale` at 2,000, where it is 0.009 past it with an SD of 0.027, well inside the noise.
 - Per the declaration, the law and the readings stay frozen and no full run is made. The sizing
   output (1,600 everywhere it is gated, power reported) is recorded and not used.
+
+## Void numbers and the replicates already read (2026-11-29)
+
+The law H runner's ensemble logger hid the unit groups from the Super Learner, so every H1, H2
+and H4 number in `lawh/pilot` and `lawh/remedy-pilot` is void (`lawh/pilot/VOID.md`,
+`ratio-fix-plan.md` section 1). H3 and H5 stand. Pilot replicates 0 to 3 were refitted and read
+for H2 under the grouped harness (`stage6/h/`, scale curve 0.58 to 0.71 at 8,000 against the
+oracle's 0.88 to 1.06). The re-run pilot on the fixed harness (`ratio-fix-plan.md` S3) therefore
+uses replicates 50 to 99, which no fit has read.
