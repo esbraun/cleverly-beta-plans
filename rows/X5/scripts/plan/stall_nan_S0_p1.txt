@@ -1,0 +1,12 @@
+S0 p1 seed 21 rep 148: 40 passes, 120 solves, 3 per pass
+  pass 16 g: score 1.60e-16, Newton steps 4, failure None
+  pass 16 ubar: score 5.86e-16, Newton steps 2, failure None
+  pass 16 b: score 2.74e-17, Newton steps 3, failure None
+  pass 17 g: score 5.07e-15, Newton steps 3, failure None
+  pass 17 ubar: score 6.89e-16, Newton steps 2, failure None
+  pass 17 b: score 1.32e-17, Newton steps 3, failure None
+  pass 18 g: score nan, Newton steps 1, failure nonfinite_step
+  pass 18 ubar: score nan, Newton steps 1, failure nonfinite_step
+  pass 18 b: score nan, Newton steps 1, failure nonfinite_step
+S0 p1 seed 21 rep 958: 1170 passes, 3510 solves, 3 per pass
+  every solved score finite; largest over the last pass 9.64939933512099e-18

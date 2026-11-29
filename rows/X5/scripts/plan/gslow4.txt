@@ -1,0 +1,21 @@
+largest t inside the bound 0.0360 at n=500: 0.85
+largest t inside the bound 0.0147 at n=2000: 1.35
+largest t inside the bound 0.0062 at n=8000: 1.80
+largest t inside the bound 0.0027 at n=32000: 2.00
+largest t0 inside the bound at n=500 (0.0360): 0.85, g in [0.1157, 0.9613]
+  r=0.200 n=     500 t=0.850 largest te[0.5] -0.040 (passes 96, score 9e-13)
+  r=0.200 n=    2000 t=0.644 largest te[2.0] +0.068 (passes 30, score 6e-13)
+  r=0.200 n=    8000 t=0.488 largest te[2.0] +0.113 (passes 18, score 1e-12)
+  r=0.200 n=   32000 t=0.370 largest te[2.0] +0.179 (passes 12, score 8e-13)
+  r=0.200 n=  128000 t=0.280 largest te[2.0] +0.261 (passes 9, score 6e-13)
+  r=0.200 n=  512000 t=0.212 largest te[2.0] +0.348 (passes 7, score 2e-13)
+  r=0.200 n= 2048000 t=0.161 largest te[2.0] +0.435 (passes 5, score 5e-13)
+  r=0.200 n= 8192000 t=0.122 largest te[2.0] +0.520 (passes 4, score 5e-13)
+  r=0.333 n=     500 t=0.850 largest te[0.5] -0.040 (passes 96, score 9e-13)
+  r=0.333 n=    2000 t=0.535 largest te[2.0] +0.060 (passes 22, score 5e-13)
+  r=0.333 n=    8000 t=0.337 largest te[2.0] +0.081 (passes 11, score 8e-13)
+  r=0.333 n=   32000 t=0.213 largest te[2.0] +0.087 (passes 7, score 2e-13)
+  r=0.333 n=  128000 t=0.134 largest te[2.0] +0.077 (passes 5, score 4e-14)
+  r=0.333 n=  512000 t=0.084 largest te[2.0] +0.063 (passes 4, score 1e-14)
+  r=0.333 n= 2048000 t=0.053 largest te[2.0] +0.050 (passes 3, score 3e-14)
+  r=0.333 n= 8192000 t=0.033 largest te[2.0] +0.040 (passes 3, score 2e-15)

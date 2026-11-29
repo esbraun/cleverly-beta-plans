@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/user/cleverly-beta-plans/rows/X5/scripts/plan/gap_pilot.py", line 23, in <module>
+    e, it = ownsd.ipsi_est(d, nu, "pc", True)
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-beta-plans/rows/X5/scripts/plan/ownsd.py", line 271, in ipsi_est
+    Mc = gcols(G, UB); gam = pop.tilt(lg(G), Mc, A, w, iters=200); G = ex(lg(G) + Mc @ gam)
+                             ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-beta-plans/rows/X5/scripts/plan/pop.py", line 73, in tilt
+    step = np.linalg.lstsq(J, sc, rcond=1e-12)[0]
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+                                             signature=signature)
+                                             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+pseudo=oracle n=2000 t=0.0 R=1000 seed=11 | de[0.5] +0.015±0.032 | ie[0.5] +0.027±0.032 | te[0.5] +0.068±0.032 | de[2.0] +0.016±0.032 | ie[2.0] -0.046±0.032 | te[2.0] -0.047±0.032 | passes median 13 p90 32 p99 99 max 259 >=20 0.240 >=100 0.010 >=200 0.0020 unconverged(500) 0
+pseudo=oracle n=2000 t=1.0 R=1000 seed=11 | de[0.5] -0.010±0.032 | ie[0.5] +0.015±0.032 | te[0.5] +0.006±0.032 | de[2.0] +0.034±0.032 | ie[2.0] -0.032±0.032 | te[2.0] +0.015±0.032 | minus truth: de[0.5] -0.024 ie[0.5] -0.012 te[0.5] -0.061 de[2.0] +0.019 ie[2.0] +0.012 te[2.0] +0.061 | passes median 15 p90 33 p99 126 max 230 >=20 0.304 >=100 0.014 >=200 0.0020 unconverged(500) 0
+pseudo=oracle n=8000 t=0.0 R=1000 seed=11 | de[0.5] +0.005±0.032 | ie[0.5] -0.006±0.032 | te[0.5] +0.000±0.032 | de[2.0] +0.016±0.032 | ie[2.0] -0.026±0.032 | te[2.0] -0.012±0.032 | passes median 7 p90 12 p99 32 max 177 >=20 0.034 >=100 0.001 >=200 0.0000 unconverged(500) 0
+pseudo=oracle n=8000 t=1.0 R=1000 seed=11 | de[0.5] -0.052±0.032 | ie[0.5] -0.028±0.032 | te[0.5] -0.143±0.032 | de[2.0] +0.054±0.032 | ie[2.0] +0.015±0.032 | te[2.0] +0.129±0.032 | minus truth: de[0.5] -0.056 ie[0.5] -0.023 te[0.5] -0.143 de[2.0] +0.038 ie[2.0] +0.041 te[2.0] +0.140 | passes median 17 p90 48 p99 182 max 499 >=20 0.407 >=100 0.028 >=200 0.0070 unconverged(500) 2

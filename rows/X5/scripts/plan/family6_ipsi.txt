@@ -1,0 +1,18 @@
+27 cells, 162 rows; read by b_u >= 0.25: [('S', 'h1+r1', 4, -0.185)]; refused share 0.003
+R=2000: rows 0.7796 x within-allowance 0.999963 = family P 0.7795
+R=2400: rows 0.8383 x within-allowance 0.999995 = family P 0.8383
+R=2800: rows 0.8858 x within-allowance 0.999999 = family P 0.8858
+R=3200: rows 0.9158 x within-allowance 1.000000 = family P 0.9158
+R=3600: rows 0.9357 x within-allowance 1.000000 = family P 0.9357
+R=4000: rows 0.9494 x within-allowance 1.000000 = family P 0.9494
+R=4400: rows 0.9565 x within-allowance 1.000000 = family P 0.9565
+R=4800: rows 0.9642 x within-allowance 1.000000 = family P 0.9642
+R=5200: rows 0.9700 x within-allowance 1.000000 = family P 0.9700
+R=5600: rows 0.9745 x within-allowance 1.000000 = family P 0.9745
+R=6000: rows 0.9780 x within-allowance 1.000000 = family P 0.9780
+R=6400: rows 0.9798 x within-allowance 1.000000 = family P 0.9798
+R=6800: rows 0.9822 x within-allowance 1.000000 = family P 0.9822
+R=7200: rows 0.9842 x within-allowance 1.000000 = family P 0.9842
+R=7600: rows 0.9858 x within-allowance 1.000000 = family P 0.9858
+R=8000: rows 0.9872 x within-allowance 1.000000 = family P 0.9872
+smallest R (multiple of 400, >= 2000) with family P >= 0.95: 4400
