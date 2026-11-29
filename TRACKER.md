@@ -224,3 +224,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 17:5x: X2 repeat review 3: amend then implement (1 blocker: refit route must keep the measured small-J jackknife refusal; 1 major: refusal gate); plan rev 4 adopts all; narrow review 4 next.
 - 2026-11-29 18:1x: X2 review 4: amend then implement (1 major: refit floor must read each estimate's df); plan rev 5 adopts all; narrow review 5 next.
 - 2026-11-29 18:xx: R1 plan review 3 (amend: 0 blockers, 1 major, 3 minor) remediated as plan rev 4; repeat review next.
+- 2026-11-29 18:1x: X75 merged as cleverly-tmle #901: parts (a) to (g), FittedPolicy, studies `point-mtp-tuning` (42/42) and `mtp-tuning-extensions` (27/27) registered, no red cells; row 102 closed.
