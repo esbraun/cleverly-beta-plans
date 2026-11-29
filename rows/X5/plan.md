@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 6, 2026-11-29
+Rev 7, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -39,8 +39,8 @@ anywhere (no access), so [1] keeps its arXiv locators.
   (sizing, design rules, red-cell reading), `guide/process.md`, `guide/decisions.md`,
   `guide/step-prompts.md`, the section 6 format of the X81 plan, and `TRACKER` (the next free ids
   are X128 and F43).
-- `rows/X5/plan-review.md` and `rows/X5/plan-review-2.md` to `rows/X5/plan-review-5.md` (reviews
-  of revs 1 to 5), with their scripts (`rows/X5/scripts/review2/` to `rows/X5/scripts/review5/`).
+- `rows/X5/plan-review.md` and `rows/X5/plan-review-2.md` to `rows/X5/plan-review-6.md` (reviews
+  of revs 1 to 6), with their scripts (`rows/X5/scripts/review2/` to `rows/X5/scripts/review6/`).
 - The study harness rules that section 5 sizes against: `standardized_bias_verdict`
   (`tests/studies/evidence/inference.py:168`, the scale is the cell's own empirical SD,
   `np.std(errors, ddof=1)` at 188), `BiasVerdict.equivalent` and `.discriminated` (153-161), and
@@ -234,13 +234,24 @@ For each fold j, with training set T_j and validation set V_j:
    multi-column, one column per block; the v tilts are one column per block. That gives a stack
    of fixed dimension, makes ide + iie = ite hold exactly, and gives a valid joint covariance.
    medoutcon cross-fits each contrast separately (a documented difference).
-9. Each multi-column tilt is solved in a rank-revealed basis (SVD with a relative tolerance, or
-   QR with column pivoting). When two columns coincide in the limit, as the two H_Z columns of
-   θ(1,1) and θ(1,0) do when p(m | 1, w) = p(m | 0, w) (the iie-null law of 5.2), the solve
-   stays well posed, and the solved scores are unchanged because the dropped direction is a
-   linear combination of solved ones (unit test in 4.1). The same holds for the IPSI g tilt: with
-   intercept-only pseudo-regressions (p1), ū(1, W) = ū(0, W) at the first pass, so q1 and both
-   δ q1 / D² columns are exactly zero, and the basis drops them before the solve.
+9. Each multi-column tilt is solved in a rank-revealed basis: an SVD of the columns that keeps the
+   directions whose singular value exceeds max(n, k) · ε · s_max, with ε the machine epsilon and k
+   the column count (numpy's `matrix_rank` default, about 4e-13 of the largest at n = 2000). The
+   tolerance is at rounding level, so it drops exactly zero and exactly coincident columns only.
+   When two columns coincide, as the two H_Z columns of θ(1,1) and θ(1,0) do when p(m | 1, w) = p(m
+   | 0, w) (the iie-null law of 5.2), the solve stays well posed, and the solved scores are
+   unchanged because the dropped direction is a linear combination of solved ones (unit test in
+   4.1). The same holds for the IPSI g tilt: with intercept-only pseudo-regressions (p1), ū(1,
+   W) = ū(0, W) at the first pass, so q1 and both δ q1 / D² columns are exactly zero, and the basis
+   drops them before the solve (the largest dropped singular value is 7e-17 of the largest over
+   2,000 p1 fits, `step9_tol.py`). A looser tolerance would also drop near-collinear directions that
+   are not dependent, and leave their score unsolved: on S0 p1 replicate 37's second-pass g tilt
+   (smallest singular value 8.5e-7 of the largest) a tolerance of 1e-6 drops one direction and
+   leaves a score of 2.4e-9 on the original columns, above the 1e-10 assertions of 8 PR 1 step 5,
+   while the rounding-level basis keeps all five and solves them to 3.9e-13 (`r6_drop37.py` of
+   review 6, re-run). Over 1,000 fits each of S p1 and S0 p1, the rounding-level basis solves the
+   first two g tilts with every score on the original columns below 1e-12 (`step9_tol_S.txt`,
+   `step9_tol_S0.txt`).
 10. The reported influence curve is D at the targeted nuisances. medoutcon re-centres the
     initial EIF at the TML estimate (a documented difference, read in the comparator phase,
     5.5). Contrasts take differences of the same rows' ICs.
@@ -332,12 +343,21 @@ The engine-solver pilots also record each inner solve and its failure code (`eng
 `engine_diag.txt`): over 1.5 million inner solves in the IPSI and static pilots at R = 1,000, at the
 engine's inner cap of 50, the largest Newton step count is 9, no solve reaches the cap, and no line
 search is exhausted. Non-finite steps occur only in the two refused fits above. `singular_hessian`
-is returned 7,026 times, once per fit in every cell with p1 (S p1, h1+p1, r1+p1, b1+p1; S0 p1,
-h1+p1, b4+p1) and 13 more in the two refused fits: it is the first-pass g tilt, whose q1 and δ q1 /
-D² columns are exactly zero under p1 (column RMS 0, 0, 0.15, 0, 0.15; `r5_singular.py` of review 5,
-re-run). The pilots solved it through `_solve_step`'s `pinv` fallback, and it converged; the engine
-solves it in the reduced basis of step 9 instead (4.1 tests it). So the inner cap of 50 is kept, and
-the design test reports all four codes for the engine with its learners.
+is returned 7,026 times, in two groups. 7,000 are the first-pass g tilt, once per fit in every cell
+with p1 (S p1, h1+p1, r1+p1, b1+p1; S0 p1, h1+p1, b4+p1): with p1 its q1 and δ q1 / D² columns are
+exactly zero (column RMS on S p1 0, 0, 0.15, 0, 0.15; `r5_singular.py` of review 5, re-run), and the
+pilots solved it through `_solve_step`'s `pinv` fallback. The other 26 are 13 converged fits in each
+of S0 p1 and S0 h1+p1, the same 13 replicates in both (37, 151, 219, 289, 470, 519, 539, 604, 658,
+763, 953, 961, 995), all at the second-pass g tilt. Its five columns are nonzero but near-collinear
+in every S0 p1 fit: the smallest singular value is 3e-7 to 1.4e-6 of the largest in the 13 fits that
+carry the code, and the Hessian condition at the solved coefficient has a median of 2.3e10 over
+1,000 fits and exceeds the engine's 1e12 threshold in 12 of the 13 (the code is set at any Newton
+iteration whose condition exceeds it) (`r6_pass1_cond.py` and `r6_sing_all.py` of review 6;
+`step9_tol_S0.txt`, and for S0 h1+p1 `rerun_r6_sing_S0_h1p1.txt`). The two refused fits carry one
+code each, at the first pass. The basis of step 9 drops the exactly zero columns and keeps the
+near-collinear ones, so the second group still returns `singular_hessian` on a converged solve with
+every score below 1e-12; 3.4 says how that code is recorded. So the inner cap of 50 is kept, and the
+design test reports all four codes for the engine with its learners.
 
 On law S the population loop converges for every declared cell of 5.4 (in 0 to 218 passes),
 including the strong q error q2 (logit + 2(2A − 1)), which converges in one pass. With undamped
@@ -595,16 +615,21 @@ non-binary Z refuses here, pre-fit, with IMPLEMENTATION_GAP F43.
   `cross_fit_predictions(..., models=)` (`estimators/_nuisance.py:1139`), and the pseudo-outcome
   fits on T_j with `fit_on_rows` (1538), following the fold rule of 2.3 step 6.
 - `_mediation_targeting.py`: the static q → b → v solves, using `_newton_logistic`
-  (`fluctuation/iterative.py:1395`) behind a rank-revealed multi-column step (2.3 step 9), and
-  the IPSI loop, using `solve_mechanism` (`fluctuation/mechanism.py:438`) for the g tilt, with
-  its columns passed in the rank-revealed basis of step 9. `solve_mechanism` copies
-  `detail.failure` into its result even when the solve converged (`mechanism.py:471-476`), so a
-  converged solve on a rank-deficient basis would carry `singular_hessian`; the reduced basis
-  removes that case, and the loop refuses only on a non-converged solve or a non-finite step,
-  never on `singular_hessian` from a converged one. Score
-  checks use `score_columns` (`_score.py:123`), `score_scale` (147) and `relative_score` (158).
-  IPSI levels come from `IPSISet` (311), `evaluate` (400), `at()` (462) and `binary_derivative`
-  (548).
+  (`fluctuation/iterative.py:1395`) behind a rank-revealed multi-column step (2.3 step 9), and the
+  IPSI loop, using `solve_mechanism` (`fluctuation/mechanism.py:438`) for the g tilt, with its
+  columns passed in the rank-revealed basis of step 9. `solve_mechanism` copies `detail.failure`
+  into its result even when the solve converged (`mechanism.py:471-476`), and `NewtonDetail.observe`
+  sets `singular_hessian` at any iteration whose Hessian condition exceeds 1e12. The reduced basis
+  removes the rank-deficient case; a converged solve that is full rank but ill-conditioned (the 26
+  S0 second-pass g tilts of 2.3) still carries the code. The loop refuses only a non-converged
+  solve, a non-finite step or an unconverged loop. Every inner code is recorded, as a count per code
+  and per tilt, in the fit's targeting diagnostics (`MediationResult.diagnostics()`), and the design
+  test totals them. The fit's `failure` holds only the refusal that ended it, so a converged fit
+  reports no failure. That differs on purpose from the shipped IPSI loop, which reports the last
+  mechanism solve's code as the fit's failure (`estimators/targeting.py:1141`), so that there a
+  converged fit whose last solve was ill-conditioned reports `singular_hessian`. Score checks use
+  `score_columns` (`_score.py:123`), `score_scale` (147) and `relative_score` (158). IPSI levels
+  come from `IPSISet` (311), `evaluate` (400), `at()` (462) and `binary_derivative` (548).
 - `_mediation_summary.py`: estimates via `make_estimate` (`inference/influence.py:2752`), ratios
   via `ratio_estimates` (4568), contrasts via `smooth_contrast` (`inference/results.py:457`).
 - `MediationResult`, with `assessment_family="mediation"` and `fitted_method="tmle"`. It
@@ -702,9 +727,13 @@ Every exact-law test uses a finite law whose probabilities are multiples of 1/N,
   `max_iter=5` refuses with the 3.8 text, which witnesses that an explicit cap is read; covariate
   scaling leaves the solved score unchanged; no truncation at the truth; on the iie-null law the two
   H_Z columns coincide and the rank-revealed solve returns the same scores as a solve with one of
-  them dropped; and on a fixed S p1 draw, whose first-pass g tilt has three exactly zero columns,
-  the g tilt converges with no failure code (a nonzero witness for a basis that drops zero
-  columns: without the reduction the same solve returns `singular_hessian`).
+  them dropped; on a fixed S p1 draw, whose first-pass g tilt has three exactly zero columns, the g
+  tilt converges with no failure code (a nonzero witness for a basis that drops zero columns:
+  without the reduction the same solve returns `singular_hessian`); and on S0 p1 replicate 37 (seed
+  21), whose second-pass g tilt is full rank with a smallest singular value of 8.5e-7 of the
+  largest, the basis keeps all five directions, every score on the original columns is below 1e-10,
+  the diagnostics record `singular_hessian`, and the fit reports no failure (a witness for the
+  tolerance: at 1e-6 the same solve leaves a score of 2.4e-9, 2.3 step 9).
 - `tests/unit/test_mediation_crossfit.py`: the fold dependency test that witnesses M10, in the
   form of the conditional argument of 2.3 step 6. Use a deterministic GLM learner set and a fixed
   fold draw, perturb Y and M on V_j, and refit. Every comparison evaluates fold j's fitted
@@ -841,20 +870,67 @@ declared rows of each row's P(equivalent), with a row whose pilot mean is more t
 from zero taken predictively (its true bias integrated over N(mean, 1/R_p)) and every other row at
 its mean. Each row's bias is shifted by the harness's failure leg: with k refused fits, every
 verdict leg must still pass when the failed values take any split of the surviving range
-(`failures.py`), which moves the mean by up to k × 3.5 / R own SD; k = ⌈0.003 R⌉, at the largest
-refused share measured (2.3). The second is the probability that every cell's refusals stay within
-the harness allowance floor(0.01 R), with refusals Binomial(R, 0.003). R is the smallest multiple of
-400, at least 2,000, at which the family pass is at least 0.95 (the guide's family-wise rule for the
-calibration families).
+(`failures.py`), which moves the mean by up to k × 3.5 / R own SD, with k = ⌈s R⌉. The second is
+the probability that every cell's refusals stay within the harness allowance floor(0.01 R), with
+refusals Binomial(R, s). Both factors use one share, s = max(0.003, the largest per-cell refused
+share in the design test's pilots, the extended pilots below included). The floor 0.003 is three
+times the largest share in the plan's pilots (one fit of 1,000); no cell is declared above 0.005,
+so s is at most 0.005. R is the smallest multiple of 400, at least 2,000 and at most R_max, at
+which the family pass is at least 0.95 (the guide's family-wise rule for the calibration families).
+
+Each family has a ceiling, declared here, before any engine pilot: R_max = 5,600 for the IPSI
+family and 4,000 for the static family. 5,600 is what the IPSI family needs on the plan's pilots at
+s = 0.005, the most the declaration limit admits, so a family whose rows read as the plan's pilots
+do never reaches the ceiling. 4,000 is the static study's calibration R, the largest R it declares
+for any cell; on the plan's pilots the static family needs 2,000 at s = 0.003 and 2,400 at 0.005
+(`family7.py`). When no R up to R_max passes, the design test takes one fixed path:
+
+1. Drivers. The declared row with the smallest P(equivalent) at R_max is a driver; drivers are
+   added in that order until the family without them passes at R_max.
+2. Extended pilot. Each driver's cell is piloted again at R_p = 4,000 with the study's learners, on
+   its own seed stream (`x5s-extpilot`, `x5i-extpilot`), and the driver rows are re-read on it
+   (b_u = |mean| + 2.5758/√4,000, the 3 MC SE test and the predictive integral at R_p = 4,000). The
+   cell's other rows keep their engine-pilot values. A driver whose b_u now reaches 0.25 is
+   diagnosed and read as above.
+3. Readings. If the family still fails at R_max, the re-read drivers still declared are read, in
+   the order of step 1, until it passes. Each such row is diagnosed against the remainder (5.6)
+   before it is read, and the contract states the reason: its declared reading needs R above
+   R_max. Its cell stays declared on its other rows.
+
+The family then runs at the smallest R of the rule. The threshold 0.25, the rule, R_max and this
+path are fixed now. None of them changes after an engine pilot or an extended pilot is seen; a
+change would be the relabelling that `guide/studies.md` (Red cells, "Never game") forbids, and
+would need a fresh declaration that states it. The extended pilot follows the guide's path for
+calibration arms ("Calibration budgets across arms": extend the pilot of an arm whose pass
+probability is low, then decide), applied to a bias row.
 
 On this plan's pilots the static family declares all 105 rows and passes with 0.989 at R = 2,000
 (`family6_static.py`). The R = 400 static pilots cannot apply the b_u rule (their half-width is
 0.13), so the engine pilot decides it there. The IPSI family has one row with b_u ≥ 0.25, S h1+r1
 ie[2] (−0.185 ± 0.032, b_u 0.266), read after diagnosis; on its other 161 rows it passes with 0.78
-at R = 2,000, 0.949 at 4,000 and 0.957 at 4,400 (`family6.py`, `family6_ipsi.txt`), so it runs at
-R = 4,400. At the declaration limit on the refused share, 0.005 (2.3), the same family would need
-5,600. The design test re-sizes both families from its engine pilot by the same rule. Must-fail and
-reading cells run at 2,000.
+at R = 2,000, 0.949 at 4,000 and 0.957 at 4,400 at s = 0.003 (`family6.py`, `family6_ipsi.txt`),
+so it runs at R = 4,400; at s = 0.004 it needs 4,800 and at 0.005, 5,600 (`family7.py`). The
+design test re-sizes both families from its engine pilot by the same rule, within R_max. Must-fail
+and reading cells run at 2,000.
+
+The rule without a ceiling has a cliff below b_u = 0.25: a row just under it is declared, read
+predictively, and needs a large R. With S h1+r1 ie[2] set to an engine-pilot |mean| b and the other
+161 rows as piloted (s = 0.003; `r6_threshold.py` of review 6, re-run, and `family7.py`), the
+unbounded R and the fixed path's outcome, with the extended pilot assumed to read the same b, are:
+
+| b (b_u at R_p = 1,000) | R without a ceiling | fixed path |
+| --- | --- | --- |
+| 0.185 (0.266), 0.170 (0.251) | 4,400 | read by b_u; R = 4,400 |
+| 0.168 (0.249) | 22,000 | driver, still forces R > 5,600 at R_p = 4,000, read; R = 4,400 |
+| 0.165 (0.246) | 17,200 | the same |
+| 0.160 (0.241) | 12,400 | driver, declared after the extended pilot; R = 5,200 |
+| 0.150 (0.231) | 8,000 | the same; R = 4,800 |
+| 0.140 (0.221) | 6,000 | the same; R = 4,400 |
+| 0.130 (0.211) | 5,200 | no driver; R = 5,200 |
+
+At R_p = 4,000 the row stays declared within R_max up to |mean| 0.164 at s = 0.003 and 0.146 at
+0.005. The extended pilot cannot be run before the engine exists, so the table only shows where
+the path lands. The path ends within R_max by construction, and 5.4 budgets its worst case.
 
 Each robustness cell is declared by these rules, whose thresholds are taken at R = 2,000. The design
 test applies them to its engine pilot, R_p = 1,000 per cell, whose Monte Carlo SE is 1/√R_p = 0.032
@@ -871,9 +947,10 @@ own SD:
   declared and the family's R is re-sized by the rule above. If b_u ≥ 0.25, the bias may exceed the
   margin itself, so no R makes the equivalence rule a test of robustness; the row becomes a reading,
   the cell stays declared on its other rows, and the contract records the row's finite-n bias at n =
-  2000. An unflagged row whose b_u reaches 0.25 takes the same path: diagnosis, then a reading. No
-        other number moves a consistent row. On this plan's R = 1,000 pilots no row is flagged, and
-        one, S h1+r1 ie[2] (b_u 0.266), reaches 0.25 (5.4);
+  2000. An unflagged row whose b_u reaches 0.25 takes the same path: diagnosis, then a reading. A
+  row that the fixed path above reads, because its declared reading needs R above R_max, is the
+  only other move. On this plan's R = 1,000 pilots no row is flagged, and one, S h1+r1 ie[2] (b_u
+  0.266), reaches 0.25 (5.4);
 - must fail: P(discriminated) ≥ 0.999 on some effect at both the prediction and the one-sided 95%
   lower bound of the pilot mean, |mean| − 1.645/√R (both ≥ 0.377). For an IPSI g cell, whose limit
   is not a prediction (5.4), the pilot bound alone decides. A must-fail cell whose engine pilot
@@ -886,12 +963,11 @@ own SD:
   prediction or pilot bound below the threshold.
 
 Each pair that theory says fails has either a must-fail cell or, when no cell of the pair reaches
-0.377 after targeting, an exact-law pin (4.1) plus a reading cell, and the contract states the
-pair as "not robust in theory; the study cannot see the failure at n = 2000" (open question 13).
-No perturbation is enlarged until a cell fails; a larger perturbation is declared only when it
-stays inside the truncation bound (for IPSI, the positivity limit borrowed from it, 2.5) and is
-checked once (5.4 records one such check, which did not
-reach detection).
+0.377 after targeting, an exact-law pin (4.1) plus a reading cell, and the contract states the pair
+as "not robust in theory; the study cannot see the failure at n = 2000" (open question 13). No
+perturbation is enlarged until a cell fails; a larger perturbation is declared only when it stays
+inside the truncation bound (for IPSI, the positivity limit borrowed from it, 2.5) and is checked
+once (5.4 records one such check, which did not reach detection).
 
 Type-I and power cells run at R = 1,000. The type-I rule (the 99% upper bound of the rejection
 rate below 0.10) passes with probability about 1 at true size 0.05. The power rule (the 99%
@@ -960,12 +1036,12 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
   large-n limit of a declared wrong learner or an oracle with a fixed logit perturbation (a
   perturbed oracle, open question 12). The perturbed oracles exist because, with the
   dropped-covariate learners alone, the targeting step removes most of the product terms, and most
-  failing pairs predict below detection. Every perturbed g stays inside the truncation bound at n =
-  2000: on the continuous W support g1 ∈ [0.083, 0.973] against the bound 0.0147, with E_W[g/g1 + (1
-  − g)/(1 − g1)] = 2.25 against 2 at the truth, so the own SD of a g1 cell stays near the efficient
-  SD (own/eff 0.82 to 1.18 in the pilots below). A perturbed oracle enters through the learner
-  interface: a declared learner that returns the perturbed truth at the rows it predicts, on every
-  fold, so the fold path and the cross-fitted targeting run as for any learner. The versions:
+  failing pairs predict below detection. Every perturbed g stays inside the truncation bound at
+  n = 2000: on the continuous W support g1 ∈ [0.083, 0.973] against the bound 0.0147, with E_W[g/g1
+  + (1 − g)/(1 − g1)] = 2.25 against 2 at the truth, so the own SD of a g1 cell stays near the
+  efficient SD (own/eff 0.82 to 1.18 in the pilots below). A perturbed oracle enters through the
+  learner interface: a declared learner that returns the perturbed truth at the rows it predicts, on
+  every fold, so the fold path and the cross-fitted targeting run as for any learner. The versions:
 
   | version | definition |
   | --- | --- |
@@ -1039,12 +1115,13 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
   The consistent cells form one family: 22 S cells and 13 S0 cells, 105 effect rows, all declared.
   No pilot flags a row (at R = 400 the 99% interval half-width is 0.13, and the largest |mean| is
   0.13), and no row is more than 3 MC SE from zero. With the failure leg and the allowance factor at
-  a refused share of 0.003, the family passes with 0.989 at R = 2,000 (`family6_static.py`; 0.997
-  without refusals, as review 3's `r3_family.py` found). The iie rows of the h cells (h1, g1+h1,
-  q1+h1, h1+r1; own/eff 0.45 to 0.47) stay declared: they are the study's gated finite-sample
-  evidence that iie is robust to h error. The static pilots used the script's own solver (appendix
-  A). The design test's engine pilot, at R_p = 1,000, includes the learner estimation error that
-  these pilots leave out, and its flags, b_u values and sizing decide.
+  s = 0.003 (5.1), the family passes with 0.989 at R = 2,000 (`family6_static.py`; 0.997 without
+  refusals, as review 3's `r3_family.py` found). The iie rows of the h cells (h1, g1+h1, q1+h1,
+  h1+r1; own/eff 0.45 to 0.47) stay declared: they are the study's gated finite-sample evidence that
+  iie is robust to h error. The static pilots used the script's own solver (appendix A). The design
+  test's engine pilot, at R_p = 1,000, includes the learner estimation error that these pilots leave
+  out, and its flags, b_u values and sizing decide, within the family's R_max of 4,000 and by the
+  fixed path of 5.1.
 - `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, correct learners.
 - `root_n_and_efficiency`: the SE against the efficient SD of 5.2 at the truth.
 - `type_i_error`, R = 1,000: iie on null-iie and ide on null-ide.
@@ -1061,13 +1138,15 @@ every other check or control cell has its own stream.
 
 Comparator: medoutcon at the pinned commit, on S and S0, in a later local phase (5.5).
 
-Cost: one replicate's nuisance fits take 1.27 s (10 folds, n = 2000) before targeting, about
-1.5 s a fit with targeting. The study runs 100,000 robustness fits (50 cells × 2,000, the q3
-Lemma-1 arm included), 16,000 calibration fits, 3,000 rate fits (about 5,250 n = 2000
-equivalents, at cost linear in n), 2,000 type-I and 2,000 power fits, and 4,000 plug-in arms:
-about 129,000 n = 2000 equivalents, or 54 CPU-hours. Oracle cells cost less, which this count
-ignores. Budget: 80 CPU-hours. The declaration replaces this with a cloud smoke rate, as
-`guide/studies.md` ("Measure throughput") requires. Runs on cloud.
+Cost: one replicate's nuisance fits take 1.27 s (10 folds, n = 2000) before targeting, about 1.5 s a
+fit with targeting. The study runs 100,000 robustness fits (50 cells × 2,000, the q3 Lemma-1 arm
+included), 16,000 calibration fits, 3,000 rate fits (about 5,250 n = 2000 equivalents, at cost
+linear in n), 2,000 type-I and 2,000 power fits, and 4,000 plug-in arms: about 129,000 n = 2000
+equivalents, or 54 CPU-hours. Oracle cells cost less, which this count ignores. The worst case of
+5.1's fixed path runs the 35 consistent cells at R_max = 4,000 (70,000 more fits) after an extended
+pilot of every one of them (140,000 fits at R_p = 4,000): 339,000 equivalents, or 141 CPU-hours
+(`family7.py`). Budget: 150 CPU-hours, which covers that worst case. The declaration replaces this
+with a cloud smoke rate, as `guide/studies.md` ("Measure throughput") requires. Runs on cloud.
 
 ### 5.4 Study `mediation-incremental` (PR 2)
 
@@ -1077,7 +1156,8 @@ and q2.
 - `interval_calibration`, R = 4,000, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ)
   and 6 effects: 22 rows, family pass 0.977. Plus the shrunken-SE and noise controls.
 - `mediation_robustness`, the versions of 5.3, under the rules of 5.1: R = 4,400 for the consistent
-  family and 2,000 for every other cell (5.1). For each cell the table gives the effect with the
+  family on the plan's pilots (at most R_max = 5,600, by the fixed path of 5.1) and 2,000 for every
+  other cell. For each cell the table gives the effect with the
   largest prediction: its limit in efficient SD, its prediction and pilot mean in own SD, and
   P(discriminated) at R = 2,000 at the prediction and at the pilot's one-sided 95% lower bound
   (5.1). Pilots marked * ran at R = 1,000 on seed 21 (bound: mean − 0.052); the others at R = 300
@@ -1157,9 +1237,12 @@ and q2.
   small in efficient SD and large in own SD because ie's own SD at fixed h and r limits is 0.34 of
   efficient. It is diagnosed against the remainder before declaration (5.1, 5.6) and, with no defect
   found, read; the cell stays declared on its other five rows. On the other 161 rows, with the
-  failure leg and the allowance factor at a refused share of 0.003, the family passes with 0.78 at
-  R = 2,000, 0.949 at 4,000 and 0.957 at 4,400 (`family6.py`, `family6_ipsi.txt`), so it runs at
-  R = 4,400.
+  failure leg and the allowance factor at s = 0.003, the family passes with 0.78 at R = 2,000, 0.949
+  at 4,000 and 0.957 at 4,400 (`family6.py`, `family6_ipsi.txt`), so it runs at R = 4,400. The row
+  sits 0.016 above the cliff of 5.1: an engine pilot that read it at |mean| 0.168 or less would
+  declare it, and without a ceiling the family would need up to 22,000. The fixed path of 5.1 caps
+  that at R_max = 5,600 and decides the row by an extended pilot. The other h-cell ie rows (q1+h1
+  −0.125, h1+p1 −0.118, S0 h1+p1 −0.115) take the same path if their engine pilots read them higher.
 - `g_targeting_necessity`: g1 with and without the g tilt (M12). Both arms run on the same draws,
   from the `x5i-gtilt` stream: the untilted arm reads a second estimator on the with-tilt arm's
   data, which the comparison needs. With the tilt, the arm is the g1 configuration, a reading
@@ -1238,9 +1321,13 @@ Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 8,000 ca
 and 4, 18 cells × 2,000); 8,000 g_targeting fits (2 arms × 2 laws); 4,000 plug-in arms; 10,000
 g_slow fits at n = 500 to 8000 in the reporting study (about 20,500 n = 2000 equivalents); 2,000
 type-I fits (null-iie and null-ide, both δ in each fit) and 2,000 power fits. That is about 199,300
-n = 2000 equivalents, or 138 CPU-hours. A loop that needs hundreds of passes costs more than 2.5 s;
-the design test measures the cost per fit at the resolved cap of 2,000. Budget: 180 CPU-hours,
-replaced by a cloud smoke rate at declaration. Runs on cloud.
+n = 2000 equivalents, or 138 CPU-hours, on the plan's pilots. That is the central case, not a bound.
+At R_max = 5,600 the study costs 231,700 equivalents (161 CPU-hours); the worst case of 5.1's fixed
+path adds an extended pilot of every one of the 27 consistent cells (108,000 fits at R_p = 4,000),
+for 339,700 equivalents, or 236 CPU-hours (`family7.py`). A loop that needs hundreds of passes costs
+more than 2.5 s; the design test measures the cost per fit at the resolved cap of 2,000. Budget: 250
+CPU-hours, which covers the worst case, replaced by a cloud smoke rate at declaration. Runs on
+cloud.
 
 ### 5.5 Comparator phases
 
@@ -1262,6 +1349,10 @@ Per `guide/studies.md`:
   against the remainder as 5.1 requires; an engine defect is fixed first, and otherwise the row
   becomes a reading before declaration, the contract records its finite-n bias at n = 2000, and
   the cell stays declared on its other rows.
+- A consistent row that 5.1's fixed path reads, because after its extended pilot its declared
+  reading still needs R above R_max, is diagnosed the same way before it is read. The contract
+  records its finite-n bias and the reason (its reading would need R above R_max), and the cell
+  stays declared on its other rows.
 - A red consistent robustness cell means the claimed configuration is wrong, or the pilot
   finite-n bias exceeds its prediction. The claim is withdrawn from the contract, not the cell.
 - A must-fail control that passes means the design cannot detect the failure. It is redesigned
@@ -1271,17 +1362,23 @@ Per `guide/studies.md`:
   says the study cannot see it (open question 13).
 - A reading cell has no colour. Its value is recorded against its prediction.
 - A g_slow rung below its coverage floor is published red by its reporting study
-  (`mediation-incremental-slow-g`, 5.4), and the contract's slow-g sentence is then not stated.
-  The red rung is diagnosed first, as `docs/roadmap.md` ("Red-cell owners") requires of every red
+  (`mediation-incremental-slow-g`, 5.4), and the contract's slow-g sentence is then not stated. The
+  red rung is diagnosed first, as `docs/roadmap.md` ("Red-cell owners") requires of every red
   verdict: a defect (in the engine, the estimator or the design) is fixed and the study re-runs
   under a fresh declaration. A red rung with no defect stays red under `reporting` and gets an
-  owner: a claim in `red_cells.CLAIMS` (`tests/studies/evidence/red_cells.py:255`, flattened into
-  `OWNERS`) naming an id of the roadmap's Red-cell owners table, the X5 remainder row that PR 2
-  step 5 rewrites, with a row added to that table and the ledger page
-  (`docs/technical-reference/method-evidence/red-cells.md`). These are added in the PR that
-  registers the result, not in advance: `tests/unit/test_red_cell_ledger.py` fails on a red row
-  with no owner and on an owner whose row is not red (`red_cells.py:1488-1489`). The bias of
-  every rung is a reading.
+  owner, `X5-slow-g`, named like the dedicated owner rows `X13-finite-sample` and
+  `X54-cluster-floor`. Its row in the roadmap's Red-cell owners table gives the work (the red
+  `slow_g_coverage` rungs of `mediation-incremental-slow-g`) and the acceptance: the owner closes
+  when a rung is re-declared with its n and R chosen before its run by a stated rule, and that rung
+  passes its coverage floor; a larger run that happens to pass does not close it, and until then
+  each rung stays published red under `reporting`. The claim goes in `red_cells.CLAIMS`
+  (`tests/studies/evidence/red_cells.py:255`, flattened into `OWNERS`), and the ledger page
+  (`docs/technical-reference/method-evidence/red-cells.md`) is regenerated with `python -m
+  tests.studies.evidence.red_cells`, never edited by hand (`tests/unit/test_red_cell_ledger.py:281`
+  checks it). These are added in the PR that registers the result, not in advance:
+  `test_red_cell_ledger.py` fails on a red row with no owner, on an owner whose row is not red, and
+  on an owner id that the roadmap table does not list (`red_cells.py:1488-1495`). The bias of every
+  rung is a reading.
 - The null-iie type-I cell for IPSI is read at pilot size first (its IC SD is 0.00066); a
   rejection rate above the floor there is diagnosed before declaration, not narrated.
 - A red comparator cell is read against the documented differences of 5.5. Only an unexplained
@@ -1393,27 +1490,30 @@ PR 1, static and natural effects:
 3. Engine: nuisances with the fold rule, static targeting with the rank-revealed solve, summary,
    result (3.4).
 4. Methods, assessment, plots and sweep entries (3.2, 3.5, 3.6, 6).
-5. The design test of `mediation-static`: recompute every prediction of 5.2 and 5.3 with the
-   shipped solver and bounds, asserting every tilt score below 1e-10; run the engine pilots at
-   R_p = 1,000 per cell (c, each cell's own SD and finite-n bias with its 99% interval, and the
-   truth cell on the same draws); classify every cell by the rules of 5.1, which move a cell only
-   in the directions they name; and fix the declared margins. Then register
-   and run on cloud. The PR opens only after its Python studies pass.
+5. The design test of `mediation-static`: recompute every prediction of 5.2 and 5.3 with the shipped
+   solver and bounds, asserting every tilt score below 1e-10; run the engine pilots at R_p = 1,000
+   per cell (c, each cell's own SD and finite-n bias with its 99% interval, and the truth cell on
+   the same draws); classify every cell by the rules of 5.1, which move a cell only in the
+   directions they name; size the consistent family within its R_max of 4,000, running the extended
+   pilots of 5.1's fixed path when it needs them; and fix the declared margins. Then register and
+   run on cloud. The PR opens only after its Python studies pass.
 6. Docs (7) for static and natural effects.
 
 PR 2, IPSI:
 
 1. The IPSI exact-law tests, the IPSI robustness table, and M12-M15 and M18.
 2. The IPSI loop, keys and summary.
-3. The design test of `mediation-incremental` (5.4), with the same steps as PR 1 step 5, plus:
-   each cell's pass distribution (median, p90, p99, maximum), its inner Newton steps and failure
-   codes, and its refused share at the resolved `max_iter` of 2,000, with a cell above 0.005
-   handled as 2.3 says; and the g cells classified by their engine pilot (5.4). The
-   `slow_g_coverage` property family and the reporting study `mediation-incremental-slow-g`, with
-   the engine pilot of each g_slow rung (coverage, SE ratio, predicted pass at R = 2,000). Then
-   register and run on cloud. The PR opens only after its gated studies pass. If a slow-g rung is
-   red and its diagnosis finds no defect, the same PR adds its owner (5.6): the claim in
-   `red_cells.CLAIMS`, the row in the roadmap's Red-cell owners table, and the ledger page.
+3. The design test of `mediation-incremental` (5.4), with the same steps as PR 1 step 5, plus: each
+   cell's pass distribution (median, p90, p99, maximum), its inner Newton steps and failure codes,
+   and its refused share at the resolved `max_iter` of 2,000, with a cell above 0.005 handled as 2.3
+   says; the inner codes recorded per 3.4; the consistent family sized within its R_max of 5,600 by
+   5.1's fixed path; and the g cells classified by their engine pilot (5.4). The `slow_g_coverage`
+   property family and the reporting study `mediation-incremental-slow-g`, with the engine pilot of
+   each g_slow rung (coverage, SE ratio, predicted pass at R = 2,000). Then register and run on
+   cloud. The PR opens only after its gated studies pass. If a slow-g rung is red and its diagnosis
+   finds no defect, the same PR adds its owner (5.6): the claim in `red_cells.CLAIMS`, the
+   `X5-slow-g` row in the roadmap's Red-cell owners table, and the ledger page regenerated with
+   `python -m tests.studies.evidence.red_cells`.
 4. Docs for IPSI.
 5. Roadmap: rewrite X5 to hold the remaining compositions and the mediation truncation curve
    (the X91 precedent), add F43, X82 part L and X66 part (m).
@@ -1485,13 +1585,17 @@ likelihood-only line search and solved by the engine, `g1b1_engine_solver.txt`),
 search exhausted, non-finite step, singular Hessian). Sizing and classification: `sizing2.py` (c),
 `sizing3.py` (the bias rules), `classify3.py` (the kinds from the R = 300 and 400 pilots),
 `consist4.py` (the interval rule and pilot-bound rule of 5.1), `family4.py` (plug-in family pass),
-and `family6.py` and `family6_static.py` (the family sizing of 5.1: the b_u rule, predictive rows,
-the failure leg and the allowance factor). `family5.py` and `family5_static.py` read an own-SD
-collapse rule that the plan does not use, and are kept only for the record. Outputs are kept beside
-them (`f3_*.txt`, `own_*.txt`, `own3_*.txt` to `own6_*.txt`, `gap_*.txt`, `gap5_*.txt`,
-`gslow4*.txt`, `nog3.txt`, `family6_*.txt`, `engine_diag.txt`, `rerun_r4_*.txt`,
-`rerun_r5_nan148.txt`). Earlier scripts in the folder (`final.py`, `nog.py`, `nog2.py`, `gslow.py`)
-used an undamped tilt and no truncation, and are kept only for the record.
+`family6.py` and `family6_static.py` (the family sizing of 5.1: the b_u rule, predictive rows, the
+failure leg and the allowance factor), and `family7.py` (the share s, the ceilings R_max, the fixed
+path, the cliff sweep of 5.1 and the worst-case costs of 5.3 and 5.4). `step9_tol.py <law> [R]`
+solves the first two g tilts of a p1 cell on the rounding-level basis of 2.3 step 9. `family5.py`
+and `family5_static.py` read an own-SD collapse rule that the plan does not use, and are kept only
+for the record. Outputs are kept beside them (`f3_*.txt`, `own_*.txt`, `own3_*.txt` to `own6_*.txt`,
+`gap_*.txt`, `gap5_*.txt`, `gslow4*.txt`, `nog3.txt`, `family6_*.txt`, `family7.txt`,
+`step9_tol_S.txt`, `step9_tol_S0.txt`, `engine_diag.txt`, `rerun_r4_*.txt`, `rerun_r5_nan148.txt`
+(both replays of review 5's `r5_nan148.py 25`, unclipped and clipped) and
+`rerun_r6_sing_S0_h1p1.txt`). Earlier scripts in the folder (`final.py`, `nog.py`, `nog2.py`,
+`gslow.py`) used an undamped tilt and no truncation, and are kept only for the record.
 
 Two solvers produced the pilots, and they are not to be read as one. `pop.py`'s default solver has
 the score-based acceptance that 2.3 calls unsafe; `POP_TILT=engine` routes every tilt through the
