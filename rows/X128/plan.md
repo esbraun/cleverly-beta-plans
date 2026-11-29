@@ -1,6 +1,6 @@
 # X128 plan: rename `variable_importance` to `rank_exposures`
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 Base: cleverly-tmle `main` @ 3adb64f (after X125, #875 and #888). Branch
 `claude/project-thread-4ap9ln`. Not a roadmap item: a rename with a docs review, no new method,
@@ -128,10 +128,11 @@ None changes. The estimand, influence curves and the step-down max-T are untouch
    `from tests.studies import variable_importance` and the file name
    `test_variable_importance_design.py` protected, then the family string. The kept keys
    (slug, label, folder, study module paths, clause subjects, pilot CSVs, `regenerate.py`) are
-   protected tokens during the pass, and `tests/canonical/**` is excluded from every pass except
-   the comment in `tests/canonical/property_differential.py`. The residual check after the pass is
+   protected tokens during the pass, and `tests/canonical/**`, `docs/development/release-notes-*`
+   and `reviews/notebook-review/` (except `probes/ranking-exposures/sweep.py`) are excluded from
+   every pass. The residual check after the pass is
    `grep -rIn -i --exclude-dir=.git "variable.importance\|importance"`, each hit matched to the
-   keep list (this also catches the `_importance_*` and `read_importance` helpers).
+   keep list (this also catches the `_importance_*` and `read_importance` helpers), run outside the kept paths, which `git diff --stat` checks separately.
 
 ## 4. Tests
 
