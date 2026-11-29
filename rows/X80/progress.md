@@ -18,3 +18,7 @@ One dated entry per step, newest last.
   quantile trim of the hazard weight. Plan review of rev 1 (`plan-review.md`): amend then
   implement, 1 blocker (path-engine slot weight dropped the future policy mass), 3 majors.
   Rev 2 resolves them and folds the read in; a narrow repeat review follows.
+- 2026-11-29: repeat review of rev 2 (`plan-review-2.md`): amend then implement, 0 blockers,
+  2 majors (path-engine identity stated for the slot instead of the prefix-class sum; D2
+  underpowered with no exit for a suspect). Rev 3 resolves all seven findings; a narrow third
+  review follows.
