@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.2, 2026-11-29
+Rev 8.3, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -74,11 +74,12 @@ Five results come from computation, and appendix A says how each was obtained.
    quadrature grid of law S, and from a Monte Carlo pilot of each study cell's own SD.
 5. On law S, the IC-based SE under the study's additive-spline h and r, whose class excludes the
    true h and r, tracks the estimator's SD about as well as under correctly specified h and r: on
-   paired draws the two arms' SE ratios differ by 0.02 to 0.03 at n = 2000 and by 0.005 at n =
-   8000, while the spline's SE and SD both sit 4 to 9% below the efficient SD on the rows through
-   θ(1,0). Theory does not promise this calibration (5.1). Under the weighted submodel, S iie and
-   iie_rr cover about 0.94 at n = 2000 in both arms (3,500 draws), with a heavy-tailed IC in the
-   correctly specified arm (5.1).
+   paired draws the correctly specified arm's S iie SE ratio minus the spline's is −0.022 (paired SD
+   0.018) at n = 2000 and −0.004 (0.011) at n = 8000, so no difference is resolved at that
+   precision, while the spline's SE and SD both sit 4 to 9% below the efficient SD on the rows
+   through θ(1,0). Theory does not promise this calibration (5.1). Under the weighted submodel, S
+   iie and iie_rr cover about 0.94 at n = 2000 in both arms (3,500 draws), with a heavy-tailed IC in
+   the correctly specified arm (5.1).
 
 ## 1 Scope
 
@@ -932,10 +933,10 @@ own pilot SE ratio, which the design test estimates. At c = 0.572:
 The guide's rule is the smallest multiple of 400 with a family-wise pass of at least 0.95. At SE
 ratio 1 exactly, both calibration families (27 static rows, 22 IPSI rows) need R = 4,000, and at R
 = 4,000 the coverage rule (a 99% interval inside (0.92, 0.98)) passes with probability about 1.
-Neither family runs at that R. The static family runs at R = 8,000 (below), which keeps a 27-row
-pass of at least 0.95 for every row c up to 1.21 (`r8000_c.txt` of review 9); a pilot ĉᵢ above 1.21
-raises R to the smallest multiple of 400 at which the family passes at the rows' c. The IPSI family
-is sized on its own terms, by the rule of 5.4.
+Neither family runs at that R. The static family runs at R = max(8,000, the need at the rows' c),
+the need being the smallest multiple of 400 at which the 27-row family passes at each row's c;
+8,000 covers every row c up to 1.21 (`r8000_c.txt` of review 9). The IPSI family is sized on its
+own figures by the same form of rule (5.4).
 
 The static calibration family is screened, row by row, before its declaration, by a rule fixed
 before any pilot is read (`tests/studies/mediation_static_sizing.py`, `calibration_decision`, and
@@ -982,12 +983,13 @@ design reviews static-1 to static-5):
 - At the run a row reads, in this order: calibrated when it passes the band rules; conservative
   (below); a finite-sample red only when the 99% interval of its SE ratio contains 1, the upper end
   of its coverage interval is at or above 0.95, and the diagnosis finds no defect; and otherwise a
-  defect suspect. At R = 8,000 no anti-conservative failure meets that condition: an SE ratio
-  failing below 0.93 has an interval that cannot contain 1 (the band's half-width 0.07 exceeds twice
-  the interval's), and a coverage interval whose lower end is below 0.92 is about 0.013 wide, so its
-  upper end cannot reach 0.95. Every SE-ratio failure below 0.93 and every coverage failure below
-  the floor is therefore a defect suspect, and the finite-sample red exists only through
-  over-coverage.
+  defect suspect. At every R of 4,000 or more no anti-conservative failure meets that condition: an
+  SE ratio failing below 0.93 has an interval that cannot contain 1 (the band's half-width 0.07
+  exceeds twice the interval's, 0.062 at R = 4,000 and c = 0.572), and the exact coverage interval
+  just below the floor is [0.920, 0.941] at R = 4,000 and [0.9200, 0.9350] at 8,000 (15 thousandths
+  wide), so its upper end cannot reach 0.95 (`boundaries.txt` of review 10). Every SE-ratio failure
+  below 0.93 and every coverage failure below the floor is therefore a defect suspect, and the
+  finite-sample red exists only through over-coverage.
 - `ready()` also refuses on a flagged consistent robustness row or a confirmed calibration
   departure without a diagnosis, an owed extended or follow-up pilot, any cell (truth cells
   included) refusing above 0.005, a missing calibration R, or an empty or stale diagnosis note.
@@ -1012,9 +1014,9 @@ lies wholly below 0.952 only when it reads below about 0.909. So the screen refu
 outside the band, and a clean family passing `ready()` with 1.000 follows from the rule; it is not
 evidence of calibration. The run decides every other row: it reads a row at a true SE ratio of 0.93
 or below a defect suspect with at least 0.995. A confirmed departure that does not refuse is
-predicted in almost every family (1.000 with the readings taken as the truth, 0.57 to 0.84 halfway
-to nominal), and each owes the diagnosis that `ready()` reads. The design test recomputes these
-rates through the changed `calibration_decision` at R = 8,000 (8 PR 1 step 5).
+predicted in almost every family (1.000 with the readings taken as the truth, 0.75 to 0.84 halfway
+to nominal, gated arm), and each owes the diagnosis that `ready()` reads. The design test recomputes
+these rates through the changed `calibration_decision` at R = 8,000 (8 PR 1 step 5).
 
 The calibration cell and its learners, declared here before the fresh pilot (review 8, major 1;
 `pilots/static-1/route.md`):
@@ -1046,11 +1048,13 @@ The calibration cell and its learners, declared here before the fresh pilot (rev
   contain the true h and r (`mediation_static.py` docstring), so the term above can enter at first
   order and the IC-based SE carries no guarantee; that is the reason for the gated arm. Measured, on
   law S with paired fits (the same draws and fit seeds; `route_read.txt` and review 9's
-  `paired_read.txt`): the spline's SE ratio is within 0.03 of the correct arm's at n = 2000 (S iie
-  1.020 against 0.995 on route's 2,000 draws, and 0.951 against 0.930 on 1,500 fresh draws, a
-  paired difference of −0.022 with SD 0.018) and within 0.005 at n = 8000 (600 draws: S iie 1.024
-  against 1.020, θ(1,0) 1.009 against 1.004, iie_rr 1.022 against 1.017, coverage 0.935 to 0.953 in
-  both arms). The spline's SE and SD both sit 4 to 9% below the efficient SD on the rows through
+  `paired_read.txt`), the paired difference of the SE ratio, correct arm minus spline, with its
+  paired bootstrap SD: at n = 2000, S iie −0.022 (0.018) and θ(1,0) −0.029 (0.014) on 1,500 fresh
+  draws (0.930 against 0.951 on S iie), and S iie 0.995 against 1.020 on route's 2,000 draws; at n =
+  8000, on 600 draws, S iie −0.004 (0.011), θ(1,0) −0.004 (0.009) and iie_rr −0.005 (0.011), with
+  coverage 0.935 to 0.953 in both arms. No difference is resolved at this precision: the n = 2000
+  figures are consistent with differences up to about 0.07, and the n = 8000 ones with up to about
+  0.03. The spline's SE and SD both sit 4 to 9% below the efficient SD on the rows through
   θ(1,0) (S iie SD/eff 0.91 against 0.97 at n = 8000). That is the efficiency cost of a
   misspecified h and r, not an SE defect, since calibration compares the SE with the SD, and the
   code already records S iie's SE/eff of 0.92 to 0.94 as no defect (`mediation_static.py:147-153`).
@@ -1077,12 +1081,13 @@ The calibration cell and its learners, declared here before the fresh pilot (rev
   above the floor, and one draw moves its SE ratio by about 0.015, so a confirmed departure on S is
   likely; it is diagnosed, not refused, unless its interval lies wholly in the region above.
 - The evidence page states both limitations. Of the spline arm, the three parts above: theory gives
-  no guarantee when the h and r class excludes the truth; on law S, paired fits put the spline's SE
-  ratio within 0.03 of the correctly specified arm's at n = 2000 and within 0.005 at n = 8000, with
-  the SE and SD both 4 to 9% below the efficient SD on the rows through θ(1,0); behaviour beyond n
-  = 8000 is not established. Of law S, that S iie and iie_rr cover about 0.94 at n = 2000 under
-  either arm, inside the band and below nominal, with the heavy-tailed IC as its cause; the
-  calibrated claim is published with that coverage, not as nominal.
+  no guarantee when the h and r class excludes the truth; on law S, paired fits measure the
+  correctly specified arm's S iie SE ratio minus the spline's at −0.022 (paired SD 0.018) at n =
+  2000 and −0.004 (0.011) at n = 8000, so no difference is resolved at that precision, with the SE
+  and SD both 4 to 9% below the efficient SD on the rows through θ(1,0); behaviour beyond n = 8000
+  is not established. Of law S, that S iie and iie_rr cover about 0.94 at n = 2000 under either arm,
+  inside the band and below nominal, with the heavy-tailed IC as its cause; the calibrated claim is
+  published with that coverage, not as nominal.
 - Conservative reading, declared under `guide/studies.md` (Red cells, the conservative reading) for
   every gated row alike. The diagnosis places the S0 and Sv departures on the conservative side with
   no defect found (spline h/r noise entering the IC variance, SE/eff 1.02 to 1.06,
@@ -1161,9 +1166,8 @@ Each family has a ceiling, declared here, before any engine pilot: R_max = 5,600
 and 4,000 for the static family. Both follow one rule: R_max is the larger of the R that the family
 needs on the plan's pilots at s = 0.005, the most the declaration limit admits, and 4,000, the R_p
 of the fixed path's extended pilots. The first part means a family whose rows read as the plan's
-pilots do never exceeds its ceiling. The floor of 4,000 means no ceiling sits below the finest bias
-reading the path takes: with a lower ceiling, the path would read a row whose bias its extended
-pilot resolves more finely than any run the family may declare. The IPSI family needs 5,600 at s =
+pilots do never exceeds its ceiling. The floor of 4,000 is a declared floor, set equal to the
+extended pilots' R_p; the fixed path does not depend on it. The IPSI family needs 5,600 at s =
 0.005. The static family needs 2,000 at s = 0.003 and 2,400 at 0.005 (`family7.py`), so its ceiling
 is 4,000. When no R up to R_max passes, the design test takes one fixed path:
 
@@ -1325,10 +1329,10 @@ oracle-feature parametric h and r of 5.1, because [1] Theorem 3 covers h and r c
 parametric rate and the spline class excludes the true h and r. The type-I and power families keep
 the spline h and r, and their claims are stated "with the study's spline h and r", which theory does
 not guarantee either. They stay on the spline because their gates are loose against the measured
-difference: the paired draws put the spline's SE ratio within 0.03 of the correctly specified arm's
-at n = 2000 on law S, while the type-I rule asks only for a 99% rejection bound below 0.10 and
-coverage at or above 0.90, and the power rule for a bound above 0.80 at a power of 0.999 or more. No
-bare gradient boosting.
+difference: on law S the paired S iie difference of the SE ratio at n = 2000 is −0.022 (paired SD
+0.018), consistent with differences up to about 0.07, while the type-I rule asks only for a 99%
+rejection bound below 0.10 and coverage at or above 0.90, and the power rule for a bound above 0.80
+at a power of 0.999 or more. No bare gradient boosting.
 
 Families, following `tests/studies/canonical_cde_tmle.py`:
 
@@ -1511,7 +1515,9 @@ Families, following `tests/studies/canonical_cde_tmle.py`:
 - `root_n_rate`: n ∈ {500, 2000, 8000}, R = 1,000, law S, gated on the correctly specified h and
   r of 5.1: the code derives the rate rows from the `root_n_and_efficiency` ladder
   (`property_verdicts.py:453`), whose gated arm that is. The spline arm runs on the same draws as a
-  reading.
+  reading. Paired draws of the gated arm exist only at n = 2000 and 8000, and its heavy tail may be
+  worse at n = 500, so the engine pilot's reading of the n = 500 rung gives that rung's prediction;
+  a lone red n = 500 rung reads as a finite-sample limit (`mediation_static.py:155`).
 - `root_n_and_efficiency`: the SE against the efficient SD of 5.2 at the truth. It claims root-n
   behaviour and SE calibration, not the bound, and its law S fits run under both arms on the same
   draws: correct h and r gated (SE/eff about 0.97 to 0.99, `route.md`, review 9's
@@ -1562,26 +1568,27 @@ refused declaration are budgeted in 8. The declaration replaces the rate with a 
 Laws S and S0, δ ∈ {0.5, 2} in one fit, learners as in 5.3 plus spline regressions for ū, Δv, Δs
 and q2.
 
-- `interval_calibration`, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ) and 6
-  effects: 22 rows. Plus the shrunken-SE and noise controls. The rows gate with the correctly
-  specified h and r of 5.1, and the spline arm refits the first 4,000 draws as readings. The screen
-  of 5.1 runs with the same stages and counts, the Bonferroni bound over its 22 rows (z = 3.506,
-  `r8000_c.txt` of review 9), and each row's own c, max(0.572, ĉᵢ), in its region at IPSI's R. It
-  refuses only a row confirmed in the run's defect-suspect region, and the conservative reading
-  applies to every gated row. R is sized on IPSI's own terms, never copied from the static study
-  (`guide/studies.md`, "Sizing"; `ipsi_r_size.py`, `ipsi_r_size.txt`). At SE ratio 1 the 22-row
-  family passes with 0.977 at R = 4,000, but with a between-row spread τ of the true SE ratios it
-  passes with 0.947, 0.768 and 0.398 at τ = 0.005, 0.01 and 0.015. The smallest R with a pass of at
-  least 0.95 is 4,000, 4,400, 5,600 and 10,800 at τ = 0, 0.005, 0.01 and 0.015 when c = 0.572, and
-  6,800, 7,200, 9,600 and 18,400 when c = 1.0. The rule: the screen's stages are IPSI's extended
-  calibration pilot. From each row's reading on its law's last stage the design test takes ĉᵢ and
-  the spread τ̂, with τ̂² = max(0, the mean over rows of (r̂ᵢ − 1)² minus the mean of their squared
-  bootstrap SDs). R is the smallest multiple of 400, at least 4,000, at which the 22-row family
-  passes with at least 0.95 at each row's max(0.572, ĉᵢ) and spread τ̂. A family that needs more
-  than 12,000 refuses the declaration: a spread that wide among the rows of one estimator is
-  diagnosed under the exits of 5.1, and a diagnosis that finds no defect goes back to the
-  coordinator, as a second refusal does (8 PR 1 step 7). All of it is fixed now, before any IPSI
-  pilot.
+- `interval_calibration`, n = 2000: per law, 5 blocks (θ1,0 and θ1,δ, θ2,δ at each δ) and 6 effects:
+  22 rows. Plus the shrunken-SE and noise controls. The rows gate with the correctly specified h and
+  r of 5.1, and the spline arm refits the first 4,000 draws as readings. The screen of 5.1 runs with
+  the same stages and counts, the Bonferroni bound over its 22 rows (z = 3.506, `r8000_c.txt` of
+  review 9), and each row's own c, max(0.572, ĉᵢ), in its region at IPSI's R. It refuses only a row
+  confirmed in the run's defect-suspect region, and the conservative reading applies to every gated
+  row. R is sized on IPSI's own figures, never copied from the static study (`guide/studies.md`,
+  "Sizing"): R = max(8,000, the need at the rows' c), the need being the smallest multiple of 400 at
+  which the 22-row family passes with at least 0.95 at each row's max(0.572, ĉᵢ), with ĉᵢ from the
+  screen's last stage on the row's law. The R rule never refuses. Its basis in IPSI's own terms
+  (`ipsi_r_size.py`, `ipsi_r_size.txt`, `ipsi_r83.py`, `ipsi_r83.txt`): at c = 0.572 the 22-row SE
+  leg passes with 1.000, 0.995 and 0.894 at R = 8,000 for a between-row spread of the true SE ratios
+  of τ = 0.005, 0.01 and 0.015, against 0.947, 0.768 and 0.398 at 4,000, and 8,000 covers every row
+  c up to 1.24. The coverage leg passes with at least 0.99 at 8,000 with six rows at 0.936, the
+  coverage of S iie at n = 2000, against 0.55 at 4,000 (`coverage_leg.txt` of review 10). The
+  reading rules of 5.1 apply at IPSI's R. At 8,000 their regions and the conservative reading's
+  designed chances are those of 5.1. At a larger R the design test computes and records them at the
+  R used; at 12,000, for example, the regions are an SE ratio below 0.948 or above 1.088 and a
+  coverage below 0.9264, and a row reads calibrated with 0.999 at a true SE ratio of 1.03,
+  conservative with 0.37 at 1.05, and conservative with 0.04 and red with 0.96 at 1.10
+  (`boundaries.txt` of review 10). All of it is fixed now, before any IPSI pilot.
 - `mediation_robustness`, the versions of 5.3, under the rules of 5.1: R = 4,400 for the consistent
   family on the plan's pilots (at most R_max = 5,600, by the fixed path of 5.1) and 2,000 for every
   other cell. For each cell the table gives the effect with the
@@ -1743,18 +1750,21 @@ Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
-Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 8,000 calibration fits
-(2 laws × 4,000, the rule's R at τ̂ = 0 and c = 0.572) and 8,000 spline-arm readings;
+Cost, at about 2.5 s a fit (the extra pseudo-regressions and the loop): 16,000 calibration fits
+(2 laws × 8,000, the rule's R when every row c is at most 1.24) and 8,000 spline-arm readings;
 154,800 robustness fits (27 consistent cells × 4,400, and S: 4 must-fail and 8 reading cells, S0: 2
 and 4, 18 cells × 2,000); 8,000 g_targeting fits (2 arms × 2 laws); 4,000 plug-in arms; 10,000
 g_slow fits at n = 500 to 8000 in the reporting study (about 20,500 n = 2000 equivalents); 2,000
 type-I fits (null-iie and null-ide, both δ in each fit) and 2,000 power fits; and the calibration
-screen's first stage, 8,000 fits (4,000 a law). That is about 215,300 n = 2000 equivalents, or 150
+screen's first stage, 8,000 fits (4,000 a law). That is about 223,300 n = 2000 equivalents, or 155
 CPU-hours, on the plan's pilots. That is the central case, not a bound. At R_max = 5,600 the study
-costs 247,700 equivalents (172 CPU-hours). The worst case adds the calibration rule's ceiling of
-12,000 (16,000 more gated fits), an extended pilot of every one of the 27 consistent cells by the
-fixed path of 5.1 (108,000 fits at R_p = 4,000, `family7.py`), and both of the screen's follow-ups
-(24,000 fits), for 395,700 equivalents, or 275 CPU-hours. The engine pilot (R_p = 1,000 per cell,
+costs 255,700 equivalents (178 CPU-hours). The worst case adds an extended pilot of every one of
+the 27 consistent cells by the fixed path of 5.1 (108,000 fits at R_p = 4,000, `family7.py`) and
+both of the screen's follow-ups (24,000 fits), for 387,700 equivalents, or 269 CPU-hours, at R =
+8,000. A larger calibration R adds 2 × (R − 8,000) fits: the budget covers R up to 15,600 (402,900
+equivalents, 280 CPU-hours), which covers every row c up to 2.42, four times the floor
+(`ipsi_r83.txt`). A need above that still runs at the need; the design test states its cost, and
+the budget is restated at declaration with the cloud rate. The engine pilot (R_p = 1,000 per cell,
 about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8.
 A loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per
 fit at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case, replaced by a
@@ -1896,11 +1906,12 @@ New pages:
   states the calibration claim and the limitations of 5.1: gated with the oracle-feature parametric
   h and r, calibrated when h and r are consistent at a parametric rate; S iie and iie_rr covering
   about 0.94 at n = 2000, inside the band and below nominal, with the heavy-tailed IC as its cause;
-  the spline arm, which theory does not cover, read on all 27 rows and on law S at n = 8000, its SE
-  ratio within 0.03 of the correct arm's at n = 2000 and 0.005 at n = 8000, and nothing established
-  beyond n = 8000; the type-I and power claims "with the study's spline h and r"; and any row read
-  conservative, as "conservative, by up to about 10%". The page also names q1, q2, q1+h1 and q1+r1
-  as duplicates of the truth, h1 and r1 cells, and gives the efficiency-cost sentence of 5.3.
+  the spline arm, which theory does not cover, read on all 27 rows and on law S at n = 8000, its
+  paired SE-ratio difference from the correct arm −0.022 (SD 0.018) at n = 2000 and −0.004 (0.011)
+  at n = 8000, no difference resolved at that precision, and nothing established beyond n = 8000;
+  the type-I and power claims "with the study's spline h and r"; and any row read conservative, as
+  "conservative, by up to about 10%". The page also names q1, q2, q1+h1 and q1+r1 as duplicates of
+  the truth, h1 and r1 cells, and gives the efficiency-cost sentence of 5.3.
 - A section of `docs/technical-reference/evidence.md`, "Mediation estimands outside the target
   registry", gated by `tests/unit/test_mediation_registry.py`. `TARGETS` is the Qbar/submodel
   registry, and mediation does not fit it.
