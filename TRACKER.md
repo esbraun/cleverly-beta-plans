@@ -225,9 +225,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 22:0x: X7 implemented on cleverly-tmle `claude/project-thread-w0dhq8` (implementation reviews 1-3, majors fixed, review 3 accept); S1 and S2 declared; study design review next.
 - 2026-11-29 22:4x: X99 PR 1 code (BlipProjection core) pushed to cleverly-tmle `claude/project-thread-dg0dco` @ 59028907; implementation review next.
 - 2026-11-29 23:0x: X54 reopened as row 109 for part (l) (parts (j), (k) closed: cleverly-tmle #921, plans #1077); plan next.
-<<<<<<< HEAD
-- 2026-11-29 23:4x: X129 (nuisance-learner support policy) opened as row 110 for Eric's assessment request; assessment `rows/X129/assessment.md` awaits his decision.
-=======
 - 2026-11-29 23:1x: X7 study design reviews 1 (1 blocker) and 2 (run pilots) done; S1 and S2 pilots briefed for four cloud runners.
->>>>>>> origin/main
+- 2026-11-29 23:4x: X129 (nuisance-learner support policy) opened as row 110 for Eric's assessment request; assessment `rows/X129/assessment.md` awaits his decision.
 - 2026-11-29 23:3x: X129: Eric chose Path B with B2 (no learner certificates; Donsker gate on every in-sample fit; tools row next). X94's S-a and S-b runs stop.
