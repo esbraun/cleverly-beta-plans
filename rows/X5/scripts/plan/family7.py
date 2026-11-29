@@ -7,10 +7,12 @@ Rule, per family, with margin 0.25, z = 2.5758, refused share s and ceiling R_ma
   * the family pass is the product over declared rows times, per cell,
     P(Binomial(R, s) <= floor(0.01 R));
   * R is the smallest multiple of 400 in [2,000, R_max] with family pass >= 0.95.
-If none exists: drivers are taken greedily (the declared row with the smallest P(equivalent) at
-R_max, until the family without the drivers passes at R_max); each driver gets an extended pilot at
-R_p = 4,000 and the rule is applied again; then extended rows are read greedily, the same way,
-until the family passes at R_max.
+If none exists: drivers are taken greedily at s = 0.005, the declaration limit (the declared row
+with the smallest P(equivalent) at R_max, ties broken by (law, cell, row), until the family without
+the drivers passes at R_max); each driver gets an extended pilot at R_p = 4,000 and the rule is
+applied again at the updated share s1 (<= 0.005); then the drivers still declared are read in
+step 1's order until the family passes at R_max.  The family pass falls as s rises, so reading
+every driver always passes at s1 <= 0.005: the path ends within R_max.
 
 The extended pilot cannot be run here.  The sweep assumes it reads the same |mean| as the engine
 pilot, at R_p = 4,000, and also prints the largest |mean| at R_p = 4,000 that stays declared.
@@ -19,7 +21,7 @@ import math, re
 import numpy as np
 from scipy.stats import norm, binom
 
-z, m, TAIL, RP_EXT = 2.5758, 0.25, 3.5, 4000
+z, m, TAIL, RP_EXT, S_STEP1 = 2.5758, 0.25, 3.5, 4000, 0.005
 X, W = np.polynomial.hermite_e.hermegauss(60); W = W / W.sum()
 pequ = lambda b, R: norm.cdf(np.sqrt(R) * (m - np.abs(b)) - z) - norm.cdf(-np.sqrt(R) * (m + np.abs(b)) + z)
 
@@ -55,19 +57,29 @@ def greedy(rows, pool, ncells, rmax, s):
     return out, True
 
 
-def path(rows, ncells, rmax, s, ext_mean=None):
-    """rows: list of (key, mean, R_p).  ext_mean: key -> |mean| read by the extended pilot."""
+def path(rows, ncells, rmax, s, ext_mean=None, s1=None):
+    """rows: list of (key, mean, R_p).  ext_mean: key -> |mean| read by the extended pilot.
+    s: the share of the engine pilot; s1: the share after the extended pilots (default s)."""
+    s1 = s if s1 is None else s1
     d = declared(rows)
     R = smallest_R([(b, rp) for _, b, rp in d], ncells, s, rmax)
     if R is not None:
         return dict(R=R, drivers=[], read_after=[], read_bu=[k for k, *_ in rows if k not in {x[0] for x in d}])
-    drivers, _ = greedy(d, {k for k, *_ in d}, ncells, rmax, s)
+    drivers, ok = greedy(d, {k for k, *_ in d}, ncells, rmax, S_STEP1)
+    assert ok
     ext = [(k, (ext_mean or {}).get(k, b) if k in drivers else b, RP_EXT if k in drivers else rp) for k, b, rp in rows]
     d2 = declared(ext)
     read_bu = [k for k, *_ in ext if k not in {x[0] for x in d2}]
-    reads, ok = greedy(d2, set(drivers), ncells, rmax, s)
+    still = [k for k in drivers if k in {x[0] for x in d2}]
+    reads = []
+    for k in still:  # step 3: in step 1's order, at the updated share
+        if family([(b, rp) for kk, b, rp in d2 if kk not in reads], ncells, rmax, s1) >= 0.95:
+            break
+        reads.append(k)
     final = [(b, rp) for k, b, rp in d2 if k not in reads]
-    return dict(R=smallest_R(final, ncells, s, rmax), drivers=drivers, read_bu=read_bu, read_after=reads)
+    R = smallest_R(final, ncells, s1, rmax)
+    assert R is not None, "path did not end within R_max"
+    return dict(R=R, drivers=drivers, read_bu=read_bu, read_after=reads)
 
 
 def ipsi_rows():
@@ -130,6 +142,22 @@ for s in (0.003, 0.005):
         lo, hi = (mid, hi) if ok else (lo, mid)
     print(f"share {s}: largest |mean| of the cliff row at R_p = 4,000 that stays declared within R_max: {lo:.3f}"
           f" (b_u at 4,000 reaches 0.25 at {0.25 - z / math.sqrt(RP_EXT):.3f})")
+
+# Review 7's share-update scenarios (r7_share_update.py): the cliff row at 0.150 or 0.160 and the
+# next three h-cell ie rows read higher; the extended pilot moves s from 0.003 to s1.
+vals = dict((k, b) for k, b, _ in ipsi)
+top = [k for _, k in sorted(((abs(b), k) for k, b, _ in ipsi), reverse=True) if k != CLIFF][:3]
+print("\nshare update (drivers at s = 0.005; extended pilot assumed to read the same |mean|):")
+for name, shift, s1 in (("cliff 0.150", {CLIFF: -0.035}, 0.005),
+                        ("cliff 0.150 + 3 rows +0.03", {CLIFF: -0.035, **{k: 0.03 for k in top}}, 0.005),
+                        ("cliff 0.150 + 3 rows +0.03", {CLIFF: -0.035, **{k: 0.03 for k in top}}, 0.004),
+                        ("cliff 0.160 + 3 rows +0.02", {CLIFF: -0.025, **{k: 0.02 for k in top}}, 0.004)):
+    # r7_share_update.py's convention: |mean| moves up by the shift (down for a negative shift)
+    rows = [(k, (b - shift[k] if b < 0 else b + shift[k]) if k in shift else b, rp) for k, b, rp in ipsi]
+    p = path(rows, nc_i, IPSI_RMAX, 0.003, s1=s1)
+    every = family([(b, rp) for k, b, rp in declared(rows) if k not in p["drivers"]], nc_i, IPSI_RMAX, s1)
+    print(f"  {name}, s 0.003 -> {s1}: drivers {p['drivers']}; family with every driver read at R_max {every:.4f};"
+          f" read {p['read_after']}; R {p['R']}")
 
 # Worst case, at R_max, with an extended pilot of every consistent cell (4,000 fits each).
 ipsi_other = 18 * 2000 + 8000 + 4000 + 8000 + 20500 + 2000 + 2000

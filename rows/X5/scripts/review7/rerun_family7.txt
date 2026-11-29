@@ -1,0 +1,30 @@
+IPSI: 27 cells, 162 rows, R_max 5600; static: 35 cells, 105 rows, R_max 4000 (static pilots are at R_p = 400; the rule needs the engine pilot there)
+share 0.003: IPSI R 4400 (read by b_u: [('S', 'h1+r1', 4)], drivers []); static, every row declared, R 2000
+share 0.004: IPSI R 4800 (read by b_u: [('S', 'h1+r1', 4)], drivers []); static, every row declared, R 2000
+share 0.005: IPSI R 5600 (read by b_u: [('S', 'h1+r1', 4)], drivers []); static, every row declared, R 2400
+
+IPSI cliff sweep, S h1+r1 ie[2] at engine-pilot |mean| b (share 0.003 and 0.005); the extended
+pilot is assumed to read the same |mean| at R_p = 4,000:
+  s 0.003 b 0.185: unbounded R 4400; fixed path R 4400, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.170: unbounded R 4400; fixed path R 4400, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.168: unbounded R 22000; fixed path R 4400, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.003 b 0.165: unbounded R 17200; fixed path R 4400, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.003 b 0.160: unbounded R 12400; fixed path R 5200, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.150: unbounded R 8000; fixed path R 4800, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.140: unbounded R 6000; fixed path R 4400, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.130: unbounded R 5200; fixed path R 5200, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.003 b 0.120: unbounded R 4800; fixed path R 4800, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.005 b 0.185: unbounded R 5600; fixed path R 5600, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.005 b 0.170: unbounded R 5600; fixed path R 5600, drivers [], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.005 b 0.168: unbounded R None; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.005 b 0.165: unbounded R 36400; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.005 b 0.160: unbounded R 22000; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.005 b 0.150: unbounded R 12000; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max [('S', 'h1+r1', 4)]
+  s 0.005 b 0.140: unbounded R 8400; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.005 b 0.130: unbounded R 6800; fixed path R 5600, drivers [('S', 'h1+r1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+  s 0.005 b 0.120: unbounded R 6000; fixed path R 5200, drivers [('S', 'q1+h1', 4)], read after extension (b_u at 4,000) [], read as still forcing R > R_max []
+share 0.003: largest |mean| of the cliff row at R_p = 4,000 that stays declared within R_max: 0.164 (b_u at 4,000 reaches 0.25 at 0.209)
+share 0.005: largest |mean| of the cliff row at R_p = 4,000 that stays declared within R_max: 0.146 (b_u at 4,000 reaches 0.25 at 0.209)
+
+IPSI cost: central 199300 equivalents, 138.4 CPU-h; at R_max 231700 (160.9 h); worst case with 27 extended pilots 339700 (235.9 h)
+static cost: central 129000 equivalents, 53.8 CPU-h; worst case at R_max with 35 extended pilots 339000 (141.2 h)

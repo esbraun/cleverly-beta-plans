@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 7, 2026-11-29
+Rev 7.1, 2026-11-29
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -39,8 +39,8 @@ anywhere (no access), so [1] keeps its arXiv locators.
   (sizing, design rules, red-cell reading), `guide/process.md`, `guide/decisions.md`,
   `guide/step-prompts.md`, the section 6 format of the X81 plan, and `TRACKER` (the next free ids
   are X128 and F43).
-- `rows/X5/plan-review.md` and `rows/X5/plan-review-2.md` to `rows/X5/plan-review-6.md` (reviews
-  of revs 1 to 6), with their scripts (`rows/X5/scripts/review2/` to `rows/X5/scripts/review6/`).
+- `rows/X5/plan-review.md` and `rows/X5/plan-review-2.md` to `rows/X5/plan-review-7.md` (reviews
+  of revs 1 to 7), with their scripts (`rows/X5/scripts/review2/` to `rows/X5/scripts/review7/`).
 - The study harness rules that section 5 sizes against: `standardized_bias_verdict`
   (`tests/studies/evidence/inference.py:168`, the scale is the cell's own empirical SD,
   `np.std(errors, ddof=1)` at 188), `BiasVerdict.equivalent` and `.discriminated` (153-161), and
@@ -250,7 +250,7 @@ For each fold j, with training set T_j and validation set V_j:
    leaves a score of 2.4e-9 on the original columns, above the 1e-10 assertions of 8 PR 1 step 5,
    while the rounding-level basis keeps all five and solves them to 3.9e-13 (`r6_drop37.py` of
    review 6, re-run). Over 1,000 fits each of S p1 and S0 p1, the rounding-level basis solves the
-   first two g tilts with every score on the original columns below 1e-12 (`step9_tol_S.txt`,
+   first two g tilts with every score on the original columns below 1.2e-12 (`step9_tol_S.txt`,
    `step9_tol_S0.txt`).
 10. The reported influence curve is D at the targeted nuisances. medoutcon re-centres the
     initial EIF at the TML estimate (a documented difference, read in the comparator phase,
@@ -316,13 +316,14 @@ and its module docstring). The consistent family's pass probability includes bot
 chance that a cell's refusals exceed floor(0.01 R) (5.1).
 
 The design test's engine pilot reports each cell's pass distribution and refused share, and no cell
-is declared with a refused share above 0.005 in that pilot. A cell above it has its refused fits
-replayed at a larger cap. If the fits that converge there bring the share to 0.005 or less, the
-study declares an explicit `Targeting(max_iter=N)` for that cell's family at the cap they needed;
-the engine's resolved default stays 2,000, and changing it is an engine change with its own
-evidence, not a study setting. If the share stays above 0.005, the stalled fits are diagnosed, and
-the cell is fixed or redesigned before declaration, not declared with them. On the plan's pilots
-with the engine solver (`own6_*.txt`) every cell refuses at most one fit of 1,000.
+is declared with a refused share above 0.005 in that pilot or in an extended pilot of 5.1. A cell
+above it has its refused fits replayed at a larger cap. If the fits that converge there bring the
+share to 0.005 or less, the study declares an explicit `Targeting(max_iter=N)` for that cell's
+family at the cap they needed; the engine's resolved default stays 2,000, and changing it is an
+engine change with its own evidence, not a study setting. If the share stays above 0.005, the
+stalled fits are diagnosed, and the cell is fixed or redesigned before declaration, not declared
+with them. On the plan's pilots with the engine solver (`own6_*.txt`) every cell refuses at most one
+fit of 1,000.
 
 The one refused fit of S0 p1 (replicate 148) is a drift of g̃ toward 1 across passes, not a failure
 of one inner solve. Every g score is below 1e-13 through pass 17, while the largest logit g̃ climbs
@@ -729,11 +730,17 @@ Every exact-law test uses a finite law whose probabilities are multiples of 1/N,
   H_Z columns coincide and the rank-revealed solve returns the same scores as a solve with one of
   them dropped; on a fixed S p1 draw, whose first-pass g tilt has three exactly zero columns, the g
   tilt converges with no failure code (a nonzero witness for a basis that drops zero columns:
-  without the reduction the same solve returns `singular_hessian`); and on S0 p1 replicate 37 (seed
-  21), whose second-pass g tilt is full rank with a smallest singular value of 8.5e-7 of the
-  largest, the basis keeps all five directions, every score on the original columns is below 1e-10,
-  the diagnostics record `singular_hessian`, and the fit reports no failure (a witness for the
-  tolerance: at 1e-6 the same solve leaves a score of 2.4e-9, 2.3 step 9).
+  without the reduction the same solve returns `singular_hessian`); and a tolerance witness on a
+  committed fixture, `tests/unit/mediation_fixtures/s0_p1_rep37_gtilt.npz` in cleverly-tmle (the
+  offset, the five columns, A and the weights of the second-pass g tilt of the plan's S0 p1
+  replicate 37, 92 kB, written by `make_rep37_fixture.py`). The tilt is full rank with a smallest
+  singular value of 8.5e-7 of the largest. The test runs the step-9 basis and the solve on the
+  arrays directly: five directions are kept, every score on the original columns is below 1e-10, and
+  the inner code recorded is `singular_hessian`. A mutation of the tolerance to a relative 1e-6
+  drops one direction and leaves a score of 2.4e-9, above 1e-10, which the test also asserts
+  (`make_rep37_fixture.txt`). A cleverly draw would not reproduce that tilt, and only about 1.3% of
+  S0 p1 draws carry the code, so the fit-level rule (the code goes to `diagnostics()`, never to the
+  fit's `failure`) is asserted on the loop's recording step, fed the fixture's converged solve.
 - `tests/unit/test_mediation_crossfit.py`: the fold dependency test that witnesses M10, in the
   form of the conditional argument of 2.3 step 6. Use a deterministic GLM learner set and a fixed
   fold draw, perturb Y and M on V_j, and refit. Every comparison evaluates fold j's fitted
@@ -870,39 +877,50 @@ declared rows of each row's P(equivalent), with a row whose pilot mean is more t
 from zero taken predictively (its true bias integrated over N(mean, 1/R_p)) and every other row at
 its mean. Each row's bias is shifted by the harness's failure leg: with k refused fits, every
 verdict leg must still pass when the failed values take any split of the surviving range
-(`failures.py`), which moves the mean by up to k × 3.5 / R own SD, with k = ⌈s R⌉. The second is
-the probability that every cell's refusals stay within the harness allowance floor(0.01 R), with
+(`failures.py`), which moves the mean by up to k × 3.5 / R own SD, with k = ⌈s R⌉. The second is the
+probability that every cell's refusals stay within the harness allowance floor(0.01 R), with
 refusals Binomial(R, s). Both factors use one share, s = max(0.003, the largest per-cell refused
-share in the design test's pilots, the extended pilots below included). The floor 0.003 is three
-times the largest share in the plan's pilots (one fit of 1,000); no cell is declared above 0.005,
-so s is at most 0.005. R is the smallest multiple of 400, at least 2,000 and at most R_max, at
-which the family pass is at least 0.95 (the guide's family-wise rule for the calibration families).
+share in the design test's pilots). Each pilot's share is read alone, never pooled: an engine pilot
+contributes its refused fits over its 1,000, and an extended pilot (below) its refused fits over its
+4,000. The floor 0.003 is three times the largest share in the plan's pilots (one fit of 1,000). The
+limit of 2.3 applies to every pilot, the extended ones included: a pilot above 0.005 has its refused
+fits replayed at a larger cap, and if that does not bring it to 0.005 or less, the cell is diagnosed
+and fixed or redesigned before declaration. So s is at most 0.005. R is the smallest multiple of
+400, at least 2,000 and at most R_max, at which the family pass is at least 0.95 (the guide's
+family-wise rule for the calibration families).
 
-Each family has a ceiling, declared here, before any engine pilot: R_max = 5,600 for the IPSI
-family and 4,000 for the static family. 5,600 is what the IPSI family needs on the plan's pilots at
+Each family has a ceiling, declared here, before any engine pilot: R_max = 5,600 for the IPSI family
+and 4,000 for the static family. 5,600 is what the IPSI family needs on the plan's pilots at
 s = 0.005, the most the declaration limit admits, so a family whose rows read as the plan's pilots
-do never reaches the ceiling. 4,000 is the static study's calibration R, the largest R it declares
+do never exceeds the ceiling. 4,000 is the static study's calibration R, the largest R it declares
 for any cell; on the plan's pilots the static family needs 2,000 at s = 0.003 and 2,400 at 0.005
 (`family7.py`). When no R up to R_max passes, the design test takes one fixed path:
 
-1. Drivers. The declared row with the smallest P(equivalent) at R_max is a driver; drivers are
-   added in that order until the family without them passes at R_max.
+1. Drivers, at s = 0.005, the declaration limit, whatever the engine pilot's s. The declared row
+   with the smallest P(equivalent) at R_max is a driver, ties broken by law, cell and effect-row
+   order; drivers are added in that order until the family without them passes at R_max.
 2. Extended pilot. Each driver's cell is piloted again at R_p = 4,000 with the study's learners, on
    its own seed stream (`x5s-extpilot`, `x5i-extpilot`), and the driver rows are re-read on it
    (b_u = |mean| + 2.5758/√4,000, the 3 MC SE test and the predictive integral at R_p = 4,000). The
    cell's other rows keep their engine-pilot values. A driver whose b_u now reaches 0.25 is
    diagnosed and read as above.
-3. Readings. If the family still fails at R_max, the re-read drivers still declared are read, in
-   the order of step 1, until it passes. Each such row is diagnosed against the remainder (5.6)
-   before it is read, and the contract states the reason: its declared reading needs R above
-   R_max. Its cell stays declared on its other rows.
+3. Readings. If the family still fails at R_max at the share s after the extended pilots, the
+   re-read drivers still declared are read in the order of step 1, not re-ranked, until it passes.
+   Each such row is diagnosed against the remainder (5.6) before it is read, and the contract states
+   the reason: its declared reading needs R above R_max. Its cell stays declared on its other rows.
 
-The family then runs at the smallest R of the rule. The threshold 0.25, the rule, R_max and this
-path are fixed now. None of them changes after an engine pilot or an extended pilot is seen; a
-change would be the relabelling that `guide/studies.md` (Red cells, "Never game") forbids, and
-would need a fresh declaration that states it. The extended pilot follows the guide's path for
-calibration arms ("Calibration budgets across arms": extend the pilot of an arm whose pass
-probability is low, then decide), applied to a bias row.
+The family pass falls as s rises (the failure-leg shift ⌈s R⌉ · 3.5 / R grows and the allowance
+factor shrinks), so a family that passes at s = 0.005 without the drivers passes at every s up to
+0.005. Reading every driver therefore always passes at R_max, and the path ends within R_max by
+construction, whatever share the extended pilots bring. Review 7's case (the cliff row at 0.150 and
+three h-cell ie rows read 0.03 higher, with s moving from 0.003 to 0.005) fails at R_max when step 1
+runs at 0.003 (0.929, `r7_share_update.py` of review 7, re-run); with step 1 at 0.005 it takes four
+drivers, reads one, and runs at 5,200 (`family7.py`). The family then runs at the smallest R of the
+rule. The threshold 0.25, the rule, R_max and this path are fixed now. None of them changes after an
+engine pilot or an extended pilot is seen; a change would be the relabelling that `guide/studies.md`
+(Red cells, "Never game") forbids, and would need a fresh declaration that states it. The extended
+pilot follows the guide's path for calibration arms ("Calibration budgets across arms": extend the
+pilot of an arm whose pass probability is low, then decide), applied to a bias row.
 
 On this plan's pilots the static family declares all 105 rows and passes with 0.989 at R = 2,000
 (`family6_static.py`). The R = 400 static pilots cannot apply the b_u rule (their half-width is
@@ -1588,14 +1606,16 @@ search exhausted, non-finite step, singular Hessian). Sizing and classification:
 `family6.py` and `family6_static.py` (the family sizing of 5.1: the b_u rule, predictive rows, the
 failure leg and the allowance factor), and `family7.py` (the share s, the ceilings R_max, the fixed
 path, the cliff sweep of 5.1 and the worst-case costs of 5.3 and 5.4). `step9_tol.py <law> [R]`
-solves the first two g tilts of a p1 cell on the rounding-level basis of 2.3 step 9. `family5.py`
-and `family5_static.py` read an own-SD collapse rule that the plan does not use, and are kept only
-for the record. Outputs are kept beside them (`f3_*.txt`, `own_*.txt`, `own3_*.txt` to `own6_*.txt`,
-`gap_*.txt`, `gap5_*.txt`, `gslow4*.txt`, `nog3.txt`, `family6_*.txt`, `family7.txt`,
-`step9_tol_S.txt`, `step9_tol_S0.txt`, `engine_diag.txt`, `rerun_r4_*.txt`, `rerun_r5_nan148.txt`
-(both replays of review 5's `r5_nan148.py 25`, unclipped and clipped) and
-`rerun_r6_sing_S0_h1p1.txt`). Earlier scripts in the folder (`final.py`, `nog.py`, `nog2.py`,
-`gslow.py`) used an undamped tilt and no truncation, and are kept only for the record.
+solves the first two g tilts of a p1 cell on the rounding-level basis of 2.3 step 9.
+`make_rep37_fixture.py` writes the 4.1 tolerance fixture (`s0_p1_rep37_gtilt.npz`) and checks it at
+both tolerances (`make_rep37_fixture.txt`). `family5.py` and `family5_static.py` read an own-SD
+collapse rule that the plan does not use, and are kept only for the record. Outputs are kept beside
+them (`f3_*.txt`, `own_*.txt`, `own3_*.txt` to `own6_*.txt`, `gap_*.txt`, `gap5_*.txt`,
+`gslow4*.txt`, `nog3.txt`, `family6_*.txt`, `family7.txt`, `step9_tol_S.txt`, `step9_tol_S0.txt`,
+`engine_diag.txt`, `rerun_r4_*.txt`, `rerun_r5_nan148.txt` (both replays of review 5's `r5_nan148.py
+25`, unclipped and clipped) and `rerun_r6_sing_S0_h1p1.txt`). Earlier scripts in the folder
+(`final.py`, `nog.py`, `nog2.py`, `gslow.py`) used an undamped tilt and no truncation, and are kept
+only for the record.
 
 Two solvers produced the pilots, and they are not to be read as one. `pop.py`'s default solver has
 the score-based acceptance that 2.3 calls unsafe; `POP_TILT=engine` routes every tilt through the
