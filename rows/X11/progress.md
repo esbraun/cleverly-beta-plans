@@ -81,3 +81,4 @@ PR 2 (#894) merged with the registered `learned-rule-ovb-limits` study, after th
 ## 2026-11-29: (b2)(1) claimed
 
 - 2026-11-29 18:5x: (b2)(1), the value of learned rules at more than two nodes, claimed by cloud thread "Extend learned rules past two nodes". (b2)(2), the other compositions of (b2), stays blocked on a source audit. Plan `rows/X11/plan-b2.md` next.
+- 2026-11-29 19:0x: (b2)(1) plan rev 1 written (`rows/X11/plan-b2.md`); Opus plan review next.
