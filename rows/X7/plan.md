@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 6, 2026-11-29
+Rev 6.1, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -94,6 +94,7 @@ named remaining parts.
 
 | composition | code | text (summary) |
 | --- | --- | --- |
+| two-phase with `policy_ratio="classifier"` on a discrete treatment (`_nuisance.py:2796-2804`), or the vector-treatment classifier route (`policy.py:4490, 4668`, `_nuisance.py:2628`) | `implementation_gap`, X7 | "This density-ratio route fits its classifier on every row and has no phase-2 restriction yet." (review 5, minor 4; the continuous-dose classifier route through `evaluate_by_classifier` is masked, Section 2.1) |
 | either design with `id=` | `implementation_gap`, X7 | "Two-phase sampling of rows inside clusters is a different design: the sampling unit would be the cluster, with C constant within it and V a cluster-level record." |
 | either design with `DRTMLE`, `CTMLE`, `AdaptiveIPTW`, `EP`, `DoseResponseTMLE`, `LTMLE`, survival or continuous-time designs | `implementation_gap`, X7 | "The two-phase correction needs the estimator's full-data influence curve as the weight times the curve at the tilted law, which is tested for the point TMLE only." |
 | either design with `cv_evaluation=True`, `repeats` above 1, a learned rule, `msm=`, `incremental=`, effect modification or a `conditional_form`, `strata=`, `intermediate=` or a natural-course target | `implementation_gap`, X7 | "This option's curve is not the normalised weight times a curve at the tilted law (fold-normalised weights, a median or mean over splits, or a projection), so the two-phase augmentation cannot be read off it." |
@@ -176,7 +177,11 @@ support checks and diagnostics count positive-weight rows on this path (`tmle.py
    curve is $\tilde w_i D^F_n(O_i)$ with mean-one weights $\tilde w$
    (`inference/influence.py:3395`), so $D^F_{n,i} = \mathrm{IC}_i / \tilde w_i$ on phase-2 rows.
 2. Basis curves: a rank-revealing (column-pivoted QR, relative tolerance $10^{-10}$) selection of
-   the reported pass-1 curves on phase-2 rows. Every reported curve is an exact linear combination
+   the reported pass-1 curves on phase-2 rows, together with the arm curves of every reported
+   estimate that carries `components` (the arms of `ate`, `tmle.py:8538-8556`), so that each arm's
+   augmented curve is the same linear map of the basis and the rebuilt difference still equals the
+   difference of its rebuilt arms to the 1e-9 that `with_components` checks
+   (`influence.py:2398-2404`; review 5, minor 1). Every reported curve is an exact linear combination
    of the basis, with coefficients $c_{kj}$ found by least squares on phase-2 rows and checked to
    residual below $10^{-10}$ relative (the fit refuses otherwise). On the default binary report the
    seven curves have rank 4 (review M3). $G_{n,j}$ regresses each basis curve on $V$ among
@@ -330,8 +335,11 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   `sampling_learner` and `phase_one_learner`. The retarget dispatch sits inside `TMLE.retarget` /
   `_retarget_detailed` (`tmle.py:6520`), keyed on `data.two_phase` or `data.case_control`; it serves `truncation_curve`
   (`sensitivity/positivity.py:1474-1476, 1654`) and the `evalue` derived risk ratio
-  (`sensitivity/_derived.py:50`). It retargets pass 2 at the new bound, recomputes $c_{kj}$ from the
-  retargeted curves, and re-augments with the held $G_{n,j}$ and $\pi^*$, which pass 2's
+  (`sensitivity/_derived.py:50`). It retargets pass 2 at the new bound for the full basis set,
+  whatever `estimands=` the caller asked for (the derived `rr` asks for `("rr",)`,
+  `_derived.py:53`, and `_in_report_order` returns only the names requested, `tmle.py:8484-8505`),
+  recomputes $c_{kj}$ from the retargeted basis curves, returns the requested names (review 5,
+  minor 2), and re-augments with the held $G_{n,j}$ and $\pi^*$, which pass 2's
   `NuisanceEstimates` carry (one set per fit); the sampling equation does not read `g_bounds`, so
   both equations stay solved. On a case-control fit it retargets with the design weights and
   applies the same curve construction as the fit (stratum centring and the prevalence component,
@@ -367,7 +375,9 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   minor 4). The map is linear, so a contrast of mapped curves is the mapped contrast. The
   prevalence term $\sigma^2 a_0 a_0^\top$ enters the same curves as one shared component: the
   centred case indicator $u_i = 1\{Y_i = 1\} - n_1/n$, scaled so that its ddof-1 variance is 1,
-  added to estimate $j$'s curve times $\sqrt{n}\,\sigma a_{0,j}$. It is the direction of an error
+  added to estimate $j$'s curve times $\sqrt{n}\,\sigma a_{0,j}$, where $a_{0,j}$ is read linearly
+  off estimate $j$'s uncentred curve as its mean over cases minus its mean over controls (Section
+  2.2), so the contrast, ratio and MOVER identities hold exactly (review 5, nit 2). It is the direction of an error
   in $\hat q$, has mean zero, is orthogonal to every stratum-centred curve by construction (also to
   curves built later, such as a contrast), and needs no seed (review 4, minor 1). Because $u$ is
   orthogonal to the curves, each variance gains
@@ -428,8 +438,13 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   curve is nonzero on $C = 0$ rows; `truncation_curve` at the fit's own bound reproduces the fit,
   and at a second bound equals a refit whose pass 2 uses that bound with $G_n$ and $\pi^*$ held; the
   `evalue` derived risk ratio reads the augmented curves. A fixed-weight refit fails each.
-- **T-A12 preview parity.** Every X7 refusal, including the placebo refusal when $A \in V$, is raised by the planner preview as by the fit, and
+- **T-A12 preview parity.** Every X7 refusal, including the placebo refusal when $A \in V$ and the
+  classifier-route refusals, is raised by the planner preview as by the fit, and
   `planned_fits` counts both passes and the two design learners.
+- **T-A13 arms and derived ratio.** A two-phase `ate` fit reports `interval_scale == "mover"` and
+  its rebuilt arms difference to the rebuilt `ate` curve within 1e-9; `evalue`'s derived `rr`
+  on a two-phase fit equals `ratio("ey1", "ey0")` of a full retarget at the same bound. Mutation:
+  leaving the arm curves out of the basis fails the first (review 5, minors 1 and 2).
 - **T-A8 certainty stratum.** A case-cohort law with $\pi = 1$ on cases: the tilt excludes them,
   the fitted model is the stated mixture, and the reported curve has no $G$ term on them.
 - **T-A9 folds.** Every nuisance (both passes, $\pi_n$, $G_n$) assigns each row to the same fold.
@@ -452,7 +467,12 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   case-control `truncation_curve` at the fit's own bound reproduces the fit's interval with the
   prevalence term. Mutations: dropping $a_0$ fails; a $u$ not orthogonal to the curves fails the
   in-sample identity; sending case-control through the shipped retarget fails the
-  `truncation_curve` check (review 4, M2).
+  `truncation_curve` check (review 4, M2). Also: `truncation_curve` at a second bound equals a
+  direct rebuild of the retargeted curves with the same map; the `evalue` derived `rr` reads the
+  rebuilt curves and the prevalence term; on design I a binary `ate` reports
+  `interval_scale == "mover"` (design II uses the set as the cluster, where MOVER is off,
+  `influence.py:1418, 1439`). The score check of T-B2 is also run with `prevalence_se > 0`, with an
+  uncentred-$u$ mutation that moves the score (review 5, minor 3 and nit 1).
 - **T-B4 matched weights.** On an enumerable law with discrete $M$, the design II weights reproduce
   the population mean of a bounded function; replacing $\bar q_0(M)$ by $1 - q_0$ fails; the
   variance equals the cluster variance over sets.
@@ -623,7 +643,7 @@ names: `tmle` unchanged; `extra` keys `two_phase` and `case_control`.
 
 ## 8. Order of work
 
-1. Repeat plan review of rev 6.
+1. Implementation (review 5: implement after the minors).
 2. PR code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
 3. S1 and S2 declarations, design review, pilots, sizing, runs, registration on the same branch.
 4. Docs review, PR, merge.
