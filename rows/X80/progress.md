@@ -14,3 +14,7 @@ One dated entry per step, newest last.
   clever covariate as a capped-factor function of the arm; new study `option-ratio-trim-hazard`;
   separable regimens refused. Plan review starts on rev 1 while the paper read runs; the read is
   folded in rev 2.
+- 2026-11-29: local paper read merged (plans #932, `rows/X80/sources.md`): no source defines a
+  quantile trim of the hazard weight. Plan review of rev 1 (`plan-review.md`): amend then
+  implement, 1 blocker (path-engine slot weight dropped the future policy mass), 3 majors.
+  Rev 2 resolves them and folds the read in; a narrow repeat review follows.
