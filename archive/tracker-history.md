@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X125 (closed 2026-11-29)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 95 | X125 Registered study of variable importance | sources read (plans #862); design rev 2 (`rows/X125/design.md`): step-down max-T default, Benjamini-Hochberg experimental, n = 4,000, R = 3,200; code and declaration in draft cleverly-tmle #875 (`claude/x125-max-t`). The pilot (69e2ad30, 2026-11-27) found no R up to 4,800 that sizes the family (pass probability 0.834) | cloud thread for the design review | design review of the pilot result (Opus), redeclare, declared run, register, then X114 (a) reads the label |
+
+| rank | row | kind | note |
+| ---: | --- | --- | --- |
+| D19 | X125 Registered study of variable importance | study | code and declaration in draft cleverly-tmle #875; the pilot found no R up to 4,800 that sizes the family, so the design goes back to review |
+
+- 2026-11-25 06:1x: docs review (thread "Audit docs and add priority roadmap rows", Eric 05:36Z): 35 review threads, 579 findings; rows X107 to X125 opened at the top of the priority order; Eric chose to keep the notebook word limit (`guide/decisions.md`).
+- 2026-11-26 19:0x: X125 claimed by cloud thread "Deliver next docs review rows"; reading brief sent to the local research thread.
+
 ### X106 (closed 2026-11-28)
 
 | order | row | status | owner | next step |
