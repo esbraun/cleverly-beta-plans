@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 6.2, 2026-11-29
+Rev 6.3, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -507,7 +507,8 @@ declaration so that the stated shares hold, computed by Monte Carlo at $10^6$):
   0.041 (review 2, minor 4). With $W_1$ Gaussian, $\inf \pi = 0$, so $\pi_0 \ge \pi_{\min}$ holds
   only in the Monte Carlo sense, but every moment of $1/\pi$ is finite, and `sampling_bounds` is
   reported per draw. $V = (W, Y)$, $A$
-  phase-2. Target: the additive shift by $\delta = 0.5$, truth by Monte Carlo at $10^7$.
+  phase-2. Target: the additive shift by $\delta = 0.5$. Truths and intercepts are exact quadrature
+  (Gauss-Hermite), each checked in the design test against a Monte Carlo at $10^6$.
 - **Case-cohort ATE family:** $W_1 \sim N(0,1)$ phase 1, $W_2 \sim \mathrm{Bern}(0.5)$ phase-2
   only, $A \mid W$ logistic in both, $Y \mid A, W$ logistic with prevalence 0.15; every case
   sampled (certain), controls sampled with $\operatorname{expit}(\alpha + \beta W_1)$ at an
@@ -524,7 +525,7 @@ route. Estimator arms, with the failure each control targets:
 | augmented two-phase TMLE | primary, gated calibration (SE ratio band, coverage, bias/SE) in each route | calibrated |
 | reweighted TMLE (pass 1 alone: weights $1/\pi_n$, no tilt, no augmentation; today's library) under declared $\pi$ | passing control, gated calibration; efficiency comparison | calibrated (Rose and van der Laan 2011, p. 5); MC SD above the primary's by the predicted efficiency ratio |
 | reweighted TMLE under the parametric fit | control | SE ratio above 1 (conservative), predicted magnitude computed in the design test from the exact law (the omitted tangent-space projection); gated as a control only if the predicted ratio lies above the band's upper edge 1.07, otherwise reporting-only |
-| reweighted TMLE under the booster | control | bias that does not shrink like $n^{-1/2}$ (Hejazi et al., Section 4); the $|\text{bias}|/\text{SE}$ is a pilot measurement, not an exact-law prediction, with the pilot's seeds outside the gated record's stream; booster settings chosen from the pilot so that it is at least 0.5 at $n = 4{,}000$ and the control's power at the declared R is at least 0.90, else reporting-only |
+| reweighted TMLE under the booster | control | bias that does not shrink like $n^{-1/2}$ (Hejazi et al., Section 4); the $|\text{bias}|/\text{SE}$ is a pilot measurement, not an exact-law prediction, with the pilot's seeds outside the gated record's stream; the booster is fixed (max_depth 2, learning rate 0.05, 200 iterations, l2 1.0), the same one the augmented booster route uses, since tuning it on the pilot would move a gated cell (design review 1, decision 3); the control is gated only if the pilot gives $|b|/\mathrm{SD} \ge 0.5$ at $n = 4{,}000$ and power at least 0.90 at the declared R, else reporting-only |
 | complete-case unweighted TMLE | control | bias from outcome-dependent sampling, predicted exactly from the law; power computed |
 
 The "augmented, sampling tilt removed" mutation of rev 2 is dropped from the study: it is the
@@ -532,12 +533,16 @@ reweighted estimator's point estimate, and T-A2 already carries the mutation at 
 
 Gating $n = 4{,}000$ (cohort); $n = 1{,}000$ reporting-only. Gating cells: the primary in three
 routes times two families (6), plus the declared-$\pi$ reweighted control (2). Replications: a
-400-draw pilot per cell; then the arm-pooled predictive rule, or, if the pilot's predictive SD is
-near half the band, each arm sized at target with the family product of pass probabilities at least
-0.95 ("Calibration budgets across arms"); expected R = 2,400 to 3,200. Budget: pass 1 is the
-reweighted control, so the controls cost only the complete-case fit; at an expected 2 s per two-pass
-booster fit on one core, about 8 cells x 3,200 x 2 s, plus the reporting record, roughly 20 to 40
-CPU-h. Placement by "Where a study runs" at brief time (cloud expected).
+400-draw pilot cannot size 8 cells by either predictive rule, so each arm is sized at target with
+the family product of pass probabilities at least 0.95 ("Calibration budgets across arms"):
+R = 3,600, ceiling 6,000. The pilot runs 2,000 draws unconditionally on its own stream (the X99
+form), with no second extension; a departure is confirmed per cell with a Bonferroni bound over the
+SE-ratio and coverage legs, and a primary bias leg above 0.128 is diagnosed only if the 2,000 draws
+confirm it (design review 1, S-2). Support rows: one per family and sampling route (six), each
+pinning the sampling learner class and the `Pipeline` phase-one class (decision 4). The harness
+records the tilt's bound share, the sampled rows at the bound, its steps and its final score, and
+the pilot counts fit failures per arm against the 1% bound (S-4). Budget about 46 CPU-h at
+R = 3,600, dominated by the shift family's 320-bin known density. Placement by "Where a study runs" at brief time (cloud expected).
 
 Declared red-cell reading: a primary cell outside the band is diagnosed for a code defect first
 (T-A2 on the failing draws); no band, law or R changes.
@@ -545,7 +550,10 @@ Declared red-cell reading: a primary cell outside the band is diagnosed for a co
 ### S2 `case-control-known-prevalence` (Python, gating)
 
 Law: population $W_1 \sim N(0,1)$, $W_2 \sim \mathrm{Bern}(0.4)$, $M$ a three-level band of $W_1$,
-$A \mid W$ logistic, $Y \mid A, W$ logistic with $q_0 \approx 0.10$ and $q_0(1 \mid m)$ computed
+$A \mid W$ logistic, $Y \mid A, W$ logistic with coefficients $(1.2, 1.2, 0.6)$ on $(A, W_1, W_2)$ and
+intercept $\gamma = -3.7774692177$ for $q_0 = 0.10$ (strengthened at design review 1, decision 1,
+because the design-II-with-design-I-weights bias is second order in the risk and was 0.2 to 0.5 SD
+on a weaker law) and $q_0(1 \mid m)$ computed
 exactly by quadrature. Samples by rejection from the population. Design I: $n_1 = 2{,}000$ cases
 with $J \in \{1, 3\}$ controls per case. Design II: $J = 2$ controls matched on $M$. Targets: the arm
 means (the witnesses of the variance control), the ATE and the risk ratio.
@@ -553,17 +561,22 @@ means (the witnesses of the variance control), the ATE and the risk ratio.
 | arm | role | predicted reading |
 | --- | --- | --- |
 | case-control TMLE, stratified variance (I) or set variance (II) | primary, gated calibration on `ey1`, `ey0`, `ate`, `rr` | calibrated |
-| same weights, i.i.d.-row variance (design I only; design II's i.i.d.-row variance also differs by within-set covariances, so no witness is declared there) | control on `ey1` and `ey0` | SE ratio above the band by the predicted excess $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$, computed by quadrature in the design test (about 1.5 for `ey1` on a law of this shape, review M6); the ATE and log RR are reported, not used as witnesses, since their predicted ratios (1.04, 1.00) sit inside the band |
+| same weights, i.i.d.-row variance, design I | control on `ey1` and `ey0` | SE ratio above the band by the predicted excess $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$, computed by quadrature in the design test (1.56 to 1.73 for `ey1`, 1.14 for `ey0`); the ATE (1.06, at the band edge) and log RR (1.00) are reported, not used as witnesses |
+| design II at its own weights, read as independent rows | reported only | exact ratios 1.126 (`ey1`), 1.060, 1.037, 1.005; `ey1` is not gated because its power at R = 3,600 has 0.002 of slack above 0.90 and falls to 0.74 if the primary sits at 0.99, while the gated design II positive already catches dropped within-set covariances (design review 2) |
 | unweighted | control | bias, since the case share is not $q_0$; predicted exactly |
-| design II with design I weights $1 - q_0$ | control | bias, predicted exactly |
+| design II with design I weights $1 - q_0$ | control, gated on all four targets | bias predicted exactly; 1.47 to 1.56 of the arm's SD on this law, and the pilot must measure at least 0.45 |
 
 Gating cells: design I at both $J$ and design II, $n_1 = 2{,}000$; $n_1 = 500$ reporting-only.
-Replications sized from a pilot as in S1, expected R = 2,400. Budget about 5 CPU-h (GLM learners).
+Replications sized as in S1 (R = 3,600, ceiling 6,000, 2,000-draw pilot). Budget about 2 CPU-h (GLM
+learners).
 
 ### S3 `txshift` comparator (R, local queue, non-blocking)
 
-`txshift` 0.3.8 (CRAN pin) on S1's shift family, 200 shared draws at $n = 1{,}000$, GLM nuisances
-both sides, $g_C$ by GLM, `max_iter = 10`. It compares the package's one-pass estimator with
+Its own pairing study (the `adaptive-iptw-pairing` precedent; design review 1, decision 5): `txshift`
+0.3.8 (CRAN pin) on S1's shift family, 200 shared draws at $n = 1{,}000$, GLM nuisances on both
+sides and its own cleverly fits (neither S1 record serves, since both use the known dose density).
+The gated S1 record keeps `pending_reference="txshift"` with the declared placeholder Reference;
+the $n = 1{,}000$ reporting record names no comparator. $g_C$ by GLM, `max_iter = 10`. It compares the package's one-pass estimator with
 `txshift`'s iterated loop, so its per-draw tolerance is set from that second-order gap and
 `txshift`'s stopping rule $\hat\sigma/(\sqrt n \max(10, \log n))$ (cleverly's own rule is "solved and
 settled", Section 2.1 step 3), measured on 20 pilot draws.
