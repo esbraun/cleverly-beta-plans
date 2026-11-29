@@ -2,8 +2,9 @@
 
 Rev 1, 2026-11-29
 
-Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`;
-claims that rest on a source still being read locally are marked "pending [n]".
+Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
+(cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
+be read anywhere; the plan designs around them and says where.
 
 Eric chose Path B with B2 for X129 (`guide/decisions.md`, 2026-11-29): no support row or study
 certifies a nuisance learner. Users pick their own learners, and the library gives them tools to
@@ -18,14 +19,16 @@ assess the user's TMLE fit, and add no estimator.
 | source | locator | what it gives |
 | --- | --- | --- |
 | [1] Schuler et al. 2017, synth-validation (arXiv v1) | sec. 3.1, eqs. 4 to 7, sec. 3.1.1, 3.2, 6.1.1 | data-anchored laws with a set effect; residual bootstrap noise; generator class biases the selection |
-| [2] Athey, Imbens, Metzger, Munro (arXiv v3; *J. Econometrics* 240(2) 2024, published numbering pending) | sec. 2.1, 2.6, 3.1, 3.3, 5 | the bootstrap's duplicates break overlap; critique of homoscedastic residual noise; population truth from a large draw; robustness across generators |
+| [2] Athey, Imbens, Metzger, Munro (arXiv v3; *J. Econometrics* 240(2) 2024, published numbering not verified, cite arXiv v3) | sec. 2.1, 2.6, 3.1, 3.3, 5 | the bootstrap's duplicates break overlap; critique of homoscedastic residual noise; population truth from a large draw; robustness across generators |
 | [3] Neal, Huang, Raghupathi 2020, RealCause (arXiv v2) | sec. 4 (architecture, knobs), sec. 5, Tables 1 to 2 | per-arm outcome heads; overlap and effect knobs; two-sample tests of realism, with a weak baseline to show power |
 | [4] Parikh et al. 2022, Credence (PMLR 162) | sec. 2.1 eq. 1, 2.2, 3, 4 | user-set CATE `f(x)`; a suite of laws rather than one |
 | [5] Cai and van der Laan 2020 (arXiv v2) | abstract, sec. 1 | the refit bootstrap of a TMLE has a theorem for HAL, a Donsker class, and none for a general learner |
 | [6] Lopez-Paz and Oquab 2017, C2ST (ICLR) | sec. 3, 3.1, Thm. 1 | classifier two-sample test; held-out accuracy is `N(1/2, 1/(4 n_te))` under the null |
-| pending [7] Politis and Romano 1994; [8] Bertail, Politis, Romano 1999 | local read requested | conditions of subsampling validity; rate estimation from several subsample sizes |
-| pending [9] Silverman and Young 1987; Silverman 1986 sec. 6.4.1 | local read requested | the smoothed bootstrap and its covariance-preserving (shrunk) form |
-| pending [10] Gneiting, Balabdaoui, Raftery 2007 | local read requested | PIT uniformity as probabilistic calibration (Part B) |
+| [7] Politis and Romano 1994, *Ann. Statist.* 22(4) (published) | Thm. 2.1 pp. 2033-2034, Remark 2.1 p. 2035, Cor. 2.1 p. 2037, sec. 2.4 | subsampling is valid given a limit law at a known rate with `b -> inf`, `b/n -> 0`; `b` of order `n` does not work in general; random subsamples suffice |
+| [8] Bertail, Politis, Romano 1999 | not read (closed) | not used: the ladder computes no rate estimate |
+| [9] De Angelis and Young 1992, *Int. Statist. Rev.* 60(1) (published); Silverman and Young 1987 and Silverman 1986 not read | sec. 2 eq. 2.4 to 2.5 pp. 46-48, sec. 3 p. 49 | smoothing a bootstrap gains only at second order for smooth functionals, sometimes at first order for local ones; not a source for the plan's reason to smooth, which is stated as the plan's own (section 2.1) |
+| [10] Gneiting, Balabdaoui, Raftery 2007, *JRSSB* 69(2) (published) | Def. 1(a), sec. 3.1, Thm. 2 | the PIT is uniform iff the forecast is probabilistically calibrated; uniformity is necessary, not sufficient; checked on held-out rows (Part B) |
+| [11] Franklin et al. 2014, *CSDA* 72 (author manuscript, PMC3935334) | sec. 2 to 2.6, 4 | the plasmode keeps covariates and exposure, simulates outcomes with a set effect; conclusions are specific to the source cohort |
 
 ## 1. Scope
 
@@ -76,8 +79,8 @@ operation reads what it needs; section 6 lists each):
 gains a conditional-density generator for a continuous dose (modified treatment policies and
 point shifts), the frozen observation models of the existing plasmode (missing outcome, missing
 treatment, intermediate), and clustered resampling with a learned random intercept; the
-calibration check gains the probability integral transform of a fitted dose density (pending
-[10]) and the balance check of a density ratio (section 2.5.2). Part B's design is stated here at
+calibration check gains the probability integral transform of a fitted dose density
+[10] and the balance check of a density ratio (section 2.5.2). Part B's design is stated here at
 the level of its laws and readings; it gets a plan revision with its own review before its
 implementation starts, because its density generator is a design fork of its own.
 
@@ -134,20 +137,27 @@ reference holds are stated instead.
 outcome learner `q` and a treatment learner `e`, both distinct objects from the analysis
 learners), freeze a law `P~` once:
 
-- **Covariates.** `W~` is drawn from a smoothed empirical law (pending [9]). Columns are split by
+- **Covariates.** `W~` is drawn from a smoothed empirical law. Columns are split by
   type: a column with at most 20 distinct values, or one the data declares categorical, is
   discrete; the rest are continuous. A draw picks a row `i` uniformly, keeps its discrete columns,
   and replaces its continuous part `x_i` with
   `xbar + (x_i - xbar + h L z) / sqrt(1 + h^2)`, `z ~ N(0, I)`, `L L' = Sigma` the sample covariance
   of the continuous columns within the row's discrete cell pooled across cells, and
   `h = n^{-1/(d+4)}` (Scott's factor). The shrink by `sqrt(1 + h^2)` keeps the mean and covariance
-  of the continuous columns. A value of a continuous column that holds an atom (one value on at
+  of the continuous columns: the jittered value has covariance `(1 + h^2) Sigma`, and dividing the
+  centred value by `sqrt(1 + h^2)` returns it to `Sigma`. That is a derivation of this plan (also in
+  `sources-local.md` sec. 3); Silverman (1986, sec. 6.4.1) is the usual citation and was not read,
+  so the docs cite the derivation, not the book. A value of a continuous column that holds an atom (one value on at
   least 5% of rows, such as zero earnings) keeps the atom with its empirical probability: a draw
   whose source value is the atom is not jittered in that column. Jittered values are reflected
   into the column's observed range. Reason: plain resampling puts exact duplicates of a unit into a
   draw, and with cross-fitting those copies land in different folds, so a learner that memorizes
   (a forest, nearest neighbours) predicts held-out copies from their own training copies and looks
-  better than it is; and at a duplicated point the population propensity degenerates [2] sec. 2.1.
+  better than it is; and at a duplicated point the population propensity degenerates [2] sec. 2.1. The smoothing
+  literature studies a different gain, the accuracy of a bootstrap functional, which is only second
+  order for smooth functionals [9]; the plan's reason is the fold leak and the overlap, so the
+  study tests it directly (section 5, the `covariates="empirical"` control) rather than resting it
+  on [9].
   `covariates="empirical"` keeps the plain bootstrap as a declared option (used by the study's
   mutation control), and a callable `(n, rng) -> frame` lets a user supply any sampler, such as a
   GAN or a flow trained elsewhere [2].
@@ -244,19 +254,31 @@ Why subsampling and not an n-out-of-n refit bootstrap: a bootstrap draw holds du
 cross-fitting splits across folds, so the existing `bootstrap_stability` test has to carry fold
 labels (`refute.py:3896-3931`) and its own docstring says no theorem covers it (`refute.py:3969`).
 The refit bootstrap of a TMLE has a theorem for HAL-type fits ([5] abstract) and none for a
-general learner. Subsampling without replacement needs only a limit law at a known rate (pending
-[7]); it has no duplicates, so cross-fitting needs no special folds. So the SE check is the
-subset test, given the power it lacks today.
+general learner. Subsampling needs only a limit law at a known rate ([7] Thm. 2.1, Assumption A,
+with `b -> inf`, `b/n -> 0`; Cor. 2.1 covers random subsamples); it has no duplicates, so
+cross-fitting needs no special folds. So the SE check is the subset test, given the power it lacks
+today.
+
+Two regimes are read, and the report keeps them apart. At a fraction such as 1/2, `b/n` does not
+go to zero, which [7] Remark 2.1 says does not work in general; the reference there is exact only
+for the linear term. So the verdict at that fraction tests one hypothesis: that the estimator is
+asymptotically linear with the influence curve whose SE the fit reports. A departure is evidence
+against that hypothesis, not an estimate of the right SE. A small fraction (the ladder's lowest,
+with `b` near `n^{2/3}`, the size [7] sec. 2.4 suggests in regular cases, and at least 200 units)
+is the theorem's regime, where the scatter estimates the sampling spread of a root-n estimator
+whatever its limit law; its finite-sample error is larger and the report prints it as a reading.
+The rate is taken as root-n, as [7] assumes known; no rate is estimated, because the estimator of
+[8] was not read and its restatement leaves a step open (`sources-local.md` sec. 2).
 
 Changes:
 
 - `subset_fraction` accepts a tuple. The reading prints `rho` at each fraction with its interval
   (`(R - 1) rho^2 ~ chi^2_{R-1}`, already the statistic, `_readings.py:220-229`) and the p-value.
   The verdict, where the support rule licenses one, reads the fraction closest to 1 among those
-  at most 0.5. The other fractions are descriptive: `rho` that grows as `m` falls says the
-  pipeline's variance or remainder at smaller sizes exceeds the reference, and the report says so
-  with the direction. A rate estimate from the ladder (pending [8]) is added only if [8] gives a
-  usable estimator at two or three sizes; otherwise the ladder stays descriptive.
+  at most 0.5, under the linear-term hypothesis above. The other fractions are readings: `rho` that
+  grows as `m` falls says the pipeline's variance or remainder at smaller sizes exceeds the
+  reference, and the report says so with the direction. `learners()` uses the ladder
+  `(0.5, max(200/n, n^{-1/3}))` when that second fraction is below 0.5, and `(0.5,)` otherwise.
 - Power. `log rho_hat` has standard deviation about `1/sqrt(2(R - 1))`. To detect `rho = 1.25` (a
   reported SE at 0.80 of the true spread) with a two-sided 5% test at power 0.90 needs
   `log 1.25 sqrt(2(R - 1)) >= 1.96 + 1.28`, so `R >= 106`; `learners()` uses `R = 120` per
@@ -330,8 +352,11 @@ in-sample fit's calibration is printed with the existing in-sample note (`evalua
 #### 2.5.2 Density PIT and ratio balance (Part B)
 
 For a continuous dose, the probability integral transform `u_i = F_hat(A_i | W_i)` of the
-out-of-fold fitted density, tested for uniformity (pending [10]); uniformity is necessary for a
-calibrated density and not sufficient. For a density ratio, the balance identity
+out-of-fold fitted density, with its histogram (10 or 20 bins, read by its shape as in [10] sec.
+3.1) and a uniformity test. A uniform PIT is the empirical form of probabilistic calibration ([10]
+Def. 1(a), Thm. 2), which is necessary for a correct density and not sufficient; [10]'s theorems
+take each forecast as stated before the observation, which out-of-fold predictions honor and
+in-sample ones do not, so an in-sample density gets no PIT test. For a density ratio, the balance identity
 `E[r(A, W) h(A, W)] = E[h(d(A, W), W)]` for a declared set of `h` (by default `A`, `A^2`, each
 `W_j` times `A`), each standardized by its sandwich SE, Bonferroni across `h`; a function of `W`
 alone checks nothing beyond the mean of `r`, so the default set always involves `A`. Fix-18
@@ -509,7 +534,7 @@ unchanged.
 - Technical reference `nuisance-learners.md`, "The checks that exist" and "What the checks do not
   establish": point to the new tools. X129's rewrite of the second section owns its framing; this
   row adds the tool list only.
-- `docs/references.md`: sources [1] to [6], and [7] to [10] once read.
+- `docs/references.md`: sources [1] to [7], [9] to [11].
 - `docs/roadmap.md`: an X130 entry opens with Part A's PR and leaves with Part D's.
 
 ## 8. Order of work and dependencies
