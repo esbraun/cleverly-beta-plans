@@ -250,3 +250,27 @@ Remediation. Give each missing operation a status and a test. Fix the replicate 
 - The S1 super-population design and its estimand: fresh PSUs, a with-replacement first stage, bounded PSU size, truth $\tau_0$.
 - The UW power: bias ≈ βγ = 0.8 against SD ≈ 0.16 (`law_check.py`).
 - The S1 and S2 G0 and G1 sizing, recomputed.
+
+## Remediation (plan rev 2, 2026-11-29)
+
+| finding | outcome | sections changed | reason for any rejection |
+| --- | --- | --- | --- |
+| F1 | adopted | 1.1 (df rule, row-adjustment check), 1.2 (row-adjusted replicates without `degf=` refused), 3.3, T7 (calibrated R=16 mutation), 5.1 cell P (post-stratified on W1 tertiles, `degf=31`, control `p_not_recalibrated`) | none |
+| F2 | adopted | 1.1 (groups from `id=`, from the zero pattern only for rows zeroed at least once, or from the Fay m>1 pattern; JKn rscales derived only when deletions are complete), 1.2 (never-zeroed rows without `id=`, incomplete JKn deletions refused), T8b (JK2), T8c (certainty stratum) | none |
+| F3 | adopted | 1.2 (inherited refusals: continuous `TimeToEvent` and continuous longitudinal X6, `SurvivalDRTMLE` X62, `SurvivalCTMLE` X51, C-TMLE F22), 1.3 (engine table scoped to what the code admits), 3.6 | none |
+| F4 | adopted | Summary, 1.1 (route R scope: GLM nuisances, in sample, TMLE and LTMLE), 1.2 (R refusals naming F28), 1.3 (R column), 2.3 (R theory on X54's one-step stacked estimating-equation expansion), 2.4, 3.4, T18 (JK1 refit equals X54), 5.2 (R arm), 6, 7, 9 | none |
+| F5 | adopted | 1.1 (folds V = min(n_folds, min n_h); `unbalanced_psu_folds` qualifier otherwise), 2.4, 5.1 configs B and S3 | none |
+| F6 | adopted | 3.4 (stamping after `_combine_repeats`, `tmle.py:3793-3801`; `median_estimates` and the constructors at `tmle.py:8916`, `_strata.py:910`, `atmle_result.py:1069` carry `replicate`), T17 | none |
+| F7 | adopted | 5.1 law (covariates W1, W2, W3, Z_h; levers alpha=2.0, sigma_c=1.2, gamma=0.8; b and kappa dropped; oracle grid `rows/X2/checks/grid2.py` meets IID <= 0.72 and cluster >= 1.15) | none |
+| F8 | adopted | 5.2 (all-binary saturated-GLM in-sample LTMLE, so the GLMs are correctly specified) | none |
+| F9 | adopted (second remedy) | 2.2 (centring paragraph: stated assumption sum IC = 0, stamping check abs(t_0) <= 0.01 sqrt(v) with a fit warning), 1.2 (fold-evaluated estimate refused), T2b, T3 | The first remedy, re-centring in the operator at IC_i - w~_i mean(IC), is rejected: one marginal-mass centring is wrong for domain and ATT curves, whose Hajek denominators are the domain and treated masses. Every admitted curve sums to 0 to targeting tolerance, and the only curve that does not (the fold-evaluated average) is refused |
+| F10 | adopted | 1.2 (`TrialWithExternalData` and `AdaptiveTMLEMethod` inherit the F40 refusal), 1.3 | none |
+| F11 | adopted | 3.5 (the four `_support.py` readers at 838-850, 1965-1975, 2025-2032, 2288-2293 and the X54 part (h) qualifier), 3.4 (20 out-of-builder calls listed) | none |
+| F12 | adopted | 1.1, 3.3 (bootstrap defaults to `mse=False`; nu_eff = 1/(1/df + 1/(R-1))), T4, 5.1 sizing, `size.py` | none |
+| F13 | adopted | 7 (settings.md, point-treatment-tmle.md, longitudinal-tmle.md, API reference, removal of the Rust and Rao entry at references.md:2845-2848, roadmap :76, :157, :720-724) | none |
+| F14 | adopted | 1.2 (`cv_evaluation=True` with `replicates=` refused as `inference_gap`, with an alternative) | none |
+| F15 | adopted | Summary row decision and 5.1 (red-cell reading against the c4(nu) SE-ratio expectation); the coordinator copies the decision to decisions.md | none |
+| F16 | adopted | 6.1 (operations table with L and R columns, new sweep kinds), 6.2 (plot families `point_tmle_replicate`, `point_tmle_replicate_refit`, `ltmle_replicate`), 3.5 (Gaussian band xi ~ N(0, I_R) over B_r = sqrt(scale rscale_r)(t_r - c)) | none |
+| F17 | adopted | 0 and 3 (line anchors rechecked: `make_estimate` at `influence.py:2752-2983`, `median_estimates` at 3133-3283), wording throughout | none |
+
+Sizing changed (bootstrap arms, ten-cell family, R = 5600): `rows/X2/size.py` updated in place. Family pass probability at kurtosis 3.5 is 0.965 (0.899 at kurtosis 4). S2 is 0.9993.
