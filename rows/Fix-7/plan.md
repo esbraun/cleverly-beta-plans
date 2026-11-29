@@ -1,6 +1,6 @@
 # Fix-7 study-design faults: plan
 
-Rev 4, 2026-11-29. Code at cleverly-tmle main `305c37c`.
+Rev 5, 2026-11-29. Code at cleverly-tmle main `305c37c`.
 
 Fix-7 holds five red-cell owners whose cells are red because of how their study was sized or
 declared, not because of a defect in `cleverly`: `F1-power-design`, `RM18-ordinary-weighted`,
@@ -218,11 +218,11 @@ declared before the run, by the direction of the 99% bootstrap interval:
 
 | interval | reading | consequence |
 | --- | --- | --- |
-| entirely below 1 | anti-conservative SE | defect suspect: diagnosed with paired fresh-seed arms ("Red cells") before the owner closes, whatever the truth gate reads |
-| entirely above 1, with independent evidence | read against that evidence | consistent when this interval overlaps the evidence's 99% SE-ratio interval; a defect suspect when the two are disjoint |
+| entirely below 1, no independent evidence | anti-conservative SE | defect suspect: diagnosed with paired fresh-seed arms ("Red cells") before the owner closes, whatever the truth gate reads |
+| any interval, on a row with independent evidence (this row comes first) | read against that evidence | consistent when this interval overlaps the evidence's 99% SE-ratio interval; a defect suspect when the two are disjoint |
 | entirely above 1, no independent evidence | conservative SE | published as conservative when the lower end is at or below 1.07; a defect suspect when the whole interval lies above 1.07 (the SE is more than 7% too large, outside the calibration band) |
-| contains 1, inside [0.93, 1.07] | calibrated within the band | none |
-| contains 1, leaves [0.93, 1.07] | under-resolved | published as such; no consequence for the owner, since the truth gate is unchanged |
+| contains 1, inside [0.93, 1.07], no independent evidence | calibrated within the band | none |
+| contains 1, leaves [0.93, 1.07], no independent evidence | under-resolved | published as such; no consequence for the owner, since the truth gate is unchanged |
 
 Two rows carry a signal today. `refuter-calibration-longitudinal`'s `end_of_study/ate` (the SDR
 fit) read 0.9271; its interval excludes 1 at 1,000 draws with probability 0.017 at a true ratio of
@@ -230,9 +230,10 @@ fit) read 0.9271; its interval excludes 1 at 1,000 draws with probability 0.017 
 fit) read 1.197 (99% 1.066 to 1.373), above 1; given that prefix its interval still excludes 1 with
 probability 0.14 at a true ratio of 1 and 0.31 at 1.015. That row's independent evidence is the
 same study's 1,000 I2-F trials of the same configuration on other seeds (SE ratio 1.015, coverage
-0.950), which read calibration, not conservativeness. So the sampled row's interval, above 1 or
-not, is read against the I2-F trials' 99% SE-ratio interval, computed by the same bootstrap from
-the committed `trials.csv`: overlapping means the two agree, and disjoint is a defect suspect
+0.950), which read calibration, not conservativeness. So the sampled row's interval, in any
+direction, is read against the I2-F trials' 99% SE-ratio interval (1.0152, about 0.958 to 1.082),
+computed from the committed `trials.csv` (`full_estimate`, `full_std_error`) by `se_ratio_interval`
+with the seed `stream_seed(STUDY, "fix7", "i2f-se-ratio")`, declared here: overlapping means the two agree, and disjoint is a defect suspect
 diagnosed before the owner closes. The other five rows have no independent evidence and take the
 "no independent evidence" row of the table.
 
@@ -284,8 +285,9 @@ stream that hosts a member is sized:
 `R_CAL`, by both clauses of the fallback rule (`guide/studies.md:136-139`). First clause: at
 target, the 31-cell family passes with probability 0.977 at 3,600, the smallest multiple of 400 at
 0.95 or more. Second clause: the committed 2,000-draw reading is each cell's plug-in pilot. A
-confirmed departure is a cell whose 2,000-draw SE-ratio interval excludes 1; there is none (the
-clustered cell, the furthest, reads 1.031 with 0.990 to 1.072), so no cell is diagnosed before the
+confirmed departure is a cell whose 2,000-draw SE-ratio interval excludes 1 or whose coverage
+interval excludes 0.95; there is none (the clustered cell, the furthest, reads 1.031 with 0.990 to
+1.072, and no coverage interval excludes 0.95; plan review 4), so no cell is diagnosed before the
 declaration. Each cell's plug-in pass probability is then computed conditional on its 2,000-draw
 prefix, with the spread of `calibration_pass_probability` (`tests/studies/canonical_full_refit_bootstrap.py`)
 and the study's `SE_NOISE` = 0.03: the mean of the combined run is `(2,000 * prefix + m * plug-in)
@@ -333,7 +335,7 @@ Band-rerun bookkeeping: `adaptive-iptw` is a `targeted_band_rerun` composite in
 is not regenerated, switches to another composite study that stays (or to a mutant manifest).
 
 Run: complete Python rerun, no R reference. Budget: a fit-volume proxy scales the 4 CPU-h full run
-by about 2.14 at these sizes (review appendix A9), so about 9 to 10 CPU-h. Cloud, one runner, or
+by about 2.14 at these sizes (review appendix A9), and `R_CAL` = 4,400 adds about 22% to the calibration scenes and the primaries, so about 11 CPU-h. Cloud, one runner, or
 two if the driver shards. Smoke first.
 
 ## 2. Theory
@@ -390,7 +392,7 @@ Declared readings, before any run, for every cell red today in a regenerated stu
 | `weighted-ltmle-crossfit` | `double_robustness/static__both_wrong` (`RM18-boundary`) | unchanged: no SE convention enters it, same draws, reading `resolved: truth satisfies the gate` | stays with `RM18-boundary` |
 | `weighted-ltmle-crossfit` | paired `ey_regimen[never]` (`RM18-fixed-weights`) | equivalent: BD-P1 Hájek lower bound -0.01875 against -0.025 on the registered draws | leaves `RM18-fixed-weights`; its claim in `red_cells.py` and the roadmap row at line 588 change in part C |
 | `weighted-ltmle-crossfit` | `interval_calibration/static__correctly_specified` (`RM18-fixed-weights`) | unchanged: `cleverly`'s own calibration, same draws | stays with `RM18-fixed-weights` |
-| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the SE-ratio readings of Part D are read before the owner closes | owner closes if all six pass and no row's SE-ratio interval lies below 1 (or a diagnosis of one finds no defect) |
+| refuter studies | the six truth rows (`X82-short-study-sanity`) | pass; the SE-ratio readings of Part D are read before the owner closes | owner closes if all six pass and no row is a defect suspect under the Part D table, or each suspect's diagnosis finds no defect. Every suspect is diagnosed after the run and before the part's registration PR opens |
 | `adaptive-iptw` | `bias/ey_low__composite_l3` (`adaptive-iptw-composite-l3`) | passes (prefix-conditional -0.058 SD) | owner closes |
 | `adaptive-iptw` | `bias/ate__rate` and the 14 `targeting_necessity` rows (`adaptive-iptw-finite-sample`) | pass (prefix-conditional 0.121 SD against design b 0.086) | leave `adaptive-iptw-finite-sample` |
 | `adaptive-iptw` | `interval_calibration/ey0__known_clustered__correctly_specified` (`adaptive-iptw-finite-sample`) | at R = 4,400 it passes the band [0.93, 1.07] with probability 0.93 given its prefix; a pass means equivalent within 7%, not calibrated at 1, and is published in those words | leaves the owner on a pass; stays with it on a red |
