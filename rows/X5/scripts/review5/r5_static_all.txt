@@ -1,0 +1,2 @@
+collapse rule (own/eff >= 0.5): 101 rows, family P at R=2000 0.9889
+every row declared: 105 rows, family P at R=2000 0.9887

@@ -1,0 +1,5 @@
+105 rows; b_u >= 0.25 at R_p = 400: [(('S', 'h2', 'iie'), -0.128)]
+b_u rule at R_p = 400: R=2000: 104 declared rows, family P 0.9966 (no failures 0.9994)
+b_u rule at R_p = 400: R=2400: 104 declared rows, family P 0.9995 (no failures 1.0000)
+every row declared: R=2000: 105 declared rows, family P 0.9886 (no failures 0.9974)
+every row declared: R=2400: 105 declared rows, family P 0.9972 (no failures 0.9996)
