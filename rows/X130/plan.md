@@ -51,7 +51,7 @@ What one data set can support is evidence of three kinds, and the tools are orga
 
 ### What ships
 
-The row ships in three parts, one cleverly-tmle PR each, in order. Each part merges only after its
+The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
 Python studies pass and are committed (project rule).
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For `TMLEResult` fits of the
@@ -86,6 +86,14 @@ implementation starts, because its density generator is a design fork of its own
 `learners()` runs per node on `LongitudinalTMLEResult` fits. Same rule: a plan revision and review
 before implementation.
 
+**Part D, the remaining result families** (PR 4): dose-response and effect curves, continuous-time
+survival, structural (SNMM) fits, ATMLE, exposure ranking and `CausalStudy`. Each family needs its
+own law builder for the learned plasmode, and its own refit hook for drift, gap and swaps; the
+subset ladder already runs wherever `subset` does. Coordinator decision 2026-11-29: these stay in
+this row rather than a new roadmap item, because Path B leaves users of every family needing the
+tools. Part D gets a plan revision and review before implementation, and a family whose law has no
+standard construction is refused there with its reason, not deferred silently.
+
 ### What is refused, with text
 
 - `learned_plasmode` on a weighted fit: `IMPLEMENTATION_GAP`, the same reason as the existing
@@ -95,8 +103,8 @@ before implementation.
   fit: `IMPLEMENTATION_GAP`, roadmap `X130`, text "the learned law for <this structure> is Part B
   of X130; until it ships, the declared-process plasmode (`tests=("plasmode",)`) runs on this
   fit." These refusals exist only between the Part A and Part B merges; Part B removes them.
-- Result families outside point treatment and longitudinal (section 6): `IMPLEMENTATION_GAP` with
-  a new roadmap item (open question Q1), since the operations need per-family law builders.
+- Result families of Part D (section 6) before Part D merges: `IMPLEMENTATION_GAP`, roadmap
+  `X130`, text "the learner tools for <family> are Part D of X130". Part D removes them.
 - `LearnedLaw(effect=...)` on a categorical treatment without one function per non-reference arm:
   `INVALID_DECLARATION`, "an effect function must be given for each non-reference arm".
 - A generator whose learner cannot predict probabilities for a binary node: `INVALID_DECLARATION`.
@@ -469,7 +477,7 @@ The design review checks whether 400 draws per generator are needed for the stud
 whether the study can read the tool at 200 draws with its `L1` reading and still test agreement;
 the user default stays 400.
 
-Parts B and C each declare a study of the same shape on their laws at their plan revision.
+Parts B, C and D each declare a study of the same shape on their laws at their plan revision.
 
 ## 6. Plots and assessment
 
@@ -482,7 +490,7 @@ refutation test and one diagnostics operation; their answers per result family:
 | point (`TMLE`, presets, `CTMLE`, `DRTMLE`) | supported (Part A; tests 9 to 13) | supported, binary or categorical arms (Part A; tests 1 to 8); continuous dose, observation process, clusters refused until Part B | supported (test 8) |
 | point `AdaptiveIPTW` | supported except drift's targeting reading, which uses its own estimator refit; swaps and gap supported | supported (refits through its estimator, as `refute` does) | supported |
 | longitudinal | refused `IMPLEMENTATION_GAP` X130 until Part C | refused `IMPLEMENTATION_GAP` X130 until Part C | supported where `subset` is today |
-| dose-response curves, effect curves, continuous-time survival, structural, ATMLE, exposure ranking, `CausalStudy` | refused `IMPLEMENTATION_GAP`, roadmap per Q1 | refused, same | unchanged from `subset` today |
+| dose-response curves, effect curves, continuous-time survival, structural, ATMLE, exposure ranking, `CausalStudy` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | unchanged from `subset` today |
 
 Plots: `LearnerAssessment.plot()` is new and tested in its unit test; the refutation plots read
 `RefutationTest` and draw the new test with no change (checked by an existing refutation plot test
@@ -502,7 +510,7 @@ unchanged.
   establish": point to the new tools. X129's rewrite of the second section owns its framing; this
   row adds the tool list only.
 - `docs/references.md`: sources [1] to [6], and [7] to [10] once read.
-- `docs/roadmap.md`: an X130 entry opens with Part A's PR and leaves with Part C's.
+- `docs/roadmap.md`: an X130 entry opens with Part A's PR and leaves with Part D's.
 
 ## 8. Order of work and dependencies
 
@@ -510,7 +518,7 @@ unchanged.
 2. Part A implementation on `claude/project-thread-2q1eja`, implementation review, study pilot,
    study declaration and design review, runs (cloud or local per `guide/studies.md`), registration,
    docs review, PR 1, merge on green.
-3. Part B plan revision and review, then the same steps; Part C likewise.
+3. Part B plan revision and review, then the same steps; Parts C and D likewise, in that order.
 
 Dependencies: X129's Path B plan (the Donsker marker the overfit gap names, and the docs framing of
 `nuisance-learners.md`). Part A does not wait for it: the gap prints without the marker until it
@@ -519,10 +527,8 @@ case of Part B's balance check and does not block it.
 
 ## 9. Open questions
 
-- **Q1. Families beyond point and longitudinal.** Recommend a new roadmap item for the learner
-  tools on the remaining result families, named in their refusals, because each needs its own law
-  builder and the families are separately used. The alternative is a Part D of this row. Ask Eric
-  only if the coordinator thinks it changes his goal.
+- **Q1. Families beyond point and longitudinal.** Settled (coordinator, 2026-11-29): Part D of
+  this row.
 - **Q2. Default draws.** Recommend 400 per generator for users (the generated tests' calibrated
   minimum), with the cost shown first by `plan_only`.
 - **Q3. Two generators by default.** Recommend yes: a single generator's reading is known to
