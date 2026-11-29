@@ -35,11 +35,14 @@ was invalidated by the drift.
   text prints an int when whole, otherwise one decimal.
 - A design df below 1 is a fit status (`no_cluster_variance_plugin`), not a construction
   refusal, so the point estimate still reports.
-- JKn without `strata=` derives its rscales over one stratum, (n-1)/n.
+- ~~JKn without `strata=` derives its rscales over one stratum, (n-1)/n.~~ Superseded (impl-review B1):
+  JKn with neither `strata=` nor `rscales=` now refuses.
 - T8d: the plan's finer-id/coarser-id cases disagree with its own 3.2 grouping rule. The rule
   was followed: an `id=` finer than the replicate pattern is refused (it splits rows every
   replicate treats identically), and a coarser `id=` (a union of whole PSUs) is accepted and
-  becomes the groups.
+  becomes the groups on Fay only. On the deleting types (BRR, JK1, JKn, bootstrap) a coarser
+  `id=` splits a zero pattern and the split check refuses it, which is correct for
+  NHANES-style `SDMVPSU` codes (impl-review nit 1).
 - The `t0` stopping-rule check of T2b/T13 is deferred and listed as open in the PR body.
 - The default simultaneous band is skipped under a t reference; `simultaneous_bands()` on
   request draws the Gaussian band with a t reference on the design df.
@@ -144,3 +147,16 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
   Those were the 7 KeyErrors above and the qualifier words, now fixed (3575 passed on rerun
   with test_summary_contract). nox -s docs succeeded and docs_impact passed.
 - Commits 287192cfa and 65fd7a8dc are pushed.
+
+## 2026-11-29: impl-review remediation
+
+- Commits 3df2691d8 (B1, B2), 990e57b6e (M1, M2), f48a0c4f5 (M3), a11b45e05 (minors 2, 4, 5),
+  36d0caaf1 (minor 5 sibling), 30e6cdeca (M4, nits 2, 3), pushed. Table in impl-review.md.
+- Deviation (minor 6): `_support` reads the df of the design and of each declared baseline
+  stratum, not the smallest `estimate_df` (plan 3.4). The support key is built before the fit,
+  and each estimate's df is capped by those same counts; they agree on every shipped target.
+- Validation: ruff and mypy clean; test_replicate_weights 114 passed; docs, prose, links, API,
+  settings, docs_map, docs_impact, refusal codes, crossfit and fold, summary contract, status
+  registry and cluster jackknife files passed; `python -m tests.prose` clean; docs_impact PASS;
+  nox -s docs succeeded.
+- No study registered: S1 still gates the refit floor and every replicate row.
