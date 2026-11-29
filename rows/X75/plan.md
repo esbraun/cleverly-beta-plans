@@ -1,8 +1,8 @@
 # X75 plan: data-tuned policies beyond the shipped tuned caps
 
-Rev 2, 2026-11-29
+Rev 3, 2026-11-29
 
-Code is cited at cleverly-tmle main `197a7f5c` (merge of #887). Plans at `5e83bb71`.
+Code is cited at cleverly-tmle main `197a7f5c` (merge of #887). Plans at `8cb5c45c`.
 
 ## 0. Sources read
 
@@ -27,6 +27,16 @@ tuned cap + strata / delta / intermediate   CapabilityError ... X75
 tuned cap + treatment_delta=          the same DataError, raised before the X75 check
 probe2.py (point TMLE, law_q_point n=1500, 3 folds, fold_average DoseQuantile(0.5))
 default 0.721699; stopping="sample_size" 0.721695; step_bound=0.5 0.718106; iterate="best" 0.721699  (all accepted)
+probe3.py (law_q_point n=800, 3 folds, both targets of DoseQuantile(0.5), simultaneous=True)
+result.simultaneous   SimultaneousBands on both targets
+probe4.py (the same fits)
+covariate_balance     DataError "A is continuous, so there are no treatment groups to compare" (balance.py:520)
+variable_importance   fits each candidate as treatment_kind="discrete" (variable_importance.py:588)
+probe5.py (_fit_shift_policies of tests/unit/_simulated_confounding_support.py, means=True)
+declared cap          simulated_confounding OK
+tuned cap, population CapabilityError, no reason: "policy 'a' reads its cap from the treatment law
+                      (DoseQuantile), so it has no map until a fit resolves the tuner ..."
+tuned cap, fold_average (cross-fitted, binomial)   the same error
 ```
 
 ## 1. Scope
@@ -126,18 +136,42 @@ only term 1 below enters.
    `E[W_{1:t-1} 1{A_t = a_k} {m_t(a_j, H_t) − m_t(a_k, H_t)} ∂c_t/∂θ_t | c_t(H_t) = b_k] f_{c(H)}(b_k)`,
    a surface integral over `{c_t(H) = b_k}`. It is estimated by
    `P_n[w W_{1:t-1} 1{A_t = a_k} {m_t(a_j) − m_t(a_k)} K_h(c_t(H_t) − b_k) ∂c_t/∂θ_t]`, a normal
-   kernel at Silverman's bandwidth of the at-risk `c_t(H_t) − b_k`. The mixed-law ratio of the map
-   at `θ_n` carries the mass from `a_k` to `a_j` (`mixed_ratio`, `policy.py:1707-1774`).
+   kernel at Silverman's bandwidth of the at-risk `c_t(H_t)`, computed only for a boundary
+   whose `c_t(H)` has a density at `b_k` (below). The mixed-law ratio of the map at `θ_n`
+   carries the mass from `a_k` to `a_j` (`mixed_ratio`, `policy.py:1707-1774`).
 
-For `DoseQuantile` the boundary is a constant, so term 2 is a point mass at `θ = b_k`: when an atom
-can move onto an atom, `Φ` jumps at `θ = b_k` and is differentiable at `θ0` only if `θ0 ≠ b_k`
-(condition A4); then term 2 is zero at the truth and its kernel estimate vanishes. For a
-`LinearQuantileRegression` boundary `c(H) = β'H̃` with a continuous feature whose range crosses
-`b_k`, `c(H)` has a density at `b_k` and term 2 is nonzero at the truth. This is the "derivative
-term of the tuned cap at an atom" the roadmap names. Its laws (4.1, 5.1) declare atoms at 0 and 1
-with `Shift(1.0)`, a boundary whose range crosses `b_0 = 1` and stays below `b_1 = 2`, so atom 0
-moves onto atom 1 where `c(H) ≥ 1` and atom 1 is held everywhere: R-b3 holds on every row. In case
-A2 the tuner's influence function is zero, so neither term enters the curve.
+For `DoseQuantile` the boundary is a constant `θ`, so `{c = b_k}` is either empty or every row, and
+`Φ` restricted to the atom part is a step function of `θ` with its one jump at `θ = b_k`. Under
+condition A4 (`θ0 ≠ b_k`) `Φ`'s atom part is flat in a neighbourhood of `θ0`, so term 2 is
+identically zero there. The code does not estimate it: no kernel is formed, and the reported term 2
+is exactly 0 (a kernel at any bandwidth `h` would add `K_h(θ_n − b_k)/h`, which grows like
+`n^{1/5}` at `θ_n − b_k = O(n^{-1/2})`, and `kernel_bandwidth` raises on the zero spread of a
+constant boundary, `tuning.py:343-350`). The diagnostic below reports `|θ_n − b_k|` in tuner SEs,
+and A4 is a condition of the contract. For a `LinearQuantileRegression` boundary `c(H) = β'H̃` with a
+continuous feature whose range crosses `b_k`, `c(H)` has a density at `b_k` and term 2 is nonzero
+at the truth. This is the "derivative term of the tuned cap at an atom" the roadmap names.
+
+**Law Q2A.** The laws of 4.1 and 5.1 that exercise term 2 declare atoms at 0 and 1 (mass 0.15 each)
+with `Shift(1.0)`, `W ~ Uniform(0, 1)`, and a continuous part whose conditional law moves with `W`.
+The declared requirement: the population boundary `c0(W) = β0'(1, W)` crosses `b_0 = 1` at an
+interior `W` and satisfies `max_W c0(W) ≤ 1.5`, a margin of 0.5 below `b_1 = 2`. Atom 0 moves onto
+atom 1 where `c ≥ 1`, and atom 1 is held everywhere, so R-b3 holds while `max_i c_n(W_i) < 2`.
+A trial law (continuous part `N(0.35 + 0.8 W, 0.4²)`, `q = 0.6`; scratch `q2a.py`, LP fits) gives
+`c0` from 0.56 to 1.14 and a sup-error of the sample boundary over `[0, 1]` at n = 2,000 with mean
+0.031 and 99th percentile 0.093 over 100 draws, so the margin is more than five times the 99th
+percentile. The design test computes the per-fit refusal probability of each cell (a Gaussian
+bound on the sup-error from the Hjort and Pollard covariance, checked on pilot draws) and requires
+it below `1/(10 ×` the cell's total fits`)`. A replicate whose fit refuses
+counts as a failure of the cell (non-coverage and a missing SE ratio entry that fails the row), and
+is never dropped, because dropping it would condition on a selection of draws. The DoseQuantile
+laws of P1, P2, P4 and Q5 (one atom at 0, held) need `θ_n < b_0 = 1` on every fold; the design
+test declares `θ0` at least 8 tuner SEs below 1 on each such law and applies the same rule.
+
+When `θ_n` crosses an A0 edge on a draw, the map moves an atom onto an undeclared dose, the
+assigned law has no density ratio, and no estimator exists on that draw. The contract therefore
+states that coverage near an A0 edge is conditional on the fit not refusing.
+
+In case A2 the tuner's influence function is zero, so neither term enters the curve.
 
 **The quantile regression at a dose with atoms.** `β(P) = argmin_β E[ρ_q(A − β'H̃) | r]`. Hjort
 and Pollard Theorem 2.1 applies with `g = ρ_q(A − β'H̃)`, convex in `β`, once
@@ -166,11 +200,13 @@ atom whose continuous coefficient is zero at `P0` has no sample signature; the c
 **Dose components.** At a `JointPolicy` component of a point vector treatment, and at a dose
 component of a mixed longitudinal node, the shipped construction adds one derivative term per
 branch that applies the tuned map, weighted by the branch probability and read at the vector the
-branch assigns (`_tuned_policies.py:466-481`, `regimen.py:1640-1662`). With atoms on the component,
-each slot's term is the two-term formula above with `g_c`, `p_k` and `m` conditional on the other
-components and the history, and R-b3's joint form (`interventions/joint_density.py:1178-1210`) is the atom-image
-rule. The tuner reads the component's marginal at-risk law, so its influence function is the
-scalar one. Witnesses T75-a6 (point vector) and T75-a7 (mixed node) check it.
+branch assigns (`_tuned_policies.py:466-481`; the longitudinal slot sum at
+`sequential.py:4821-4830`). With atoms on the component, each slot's term is the two-term formula
+above with `g_c`, `p_k` and `m` conditional on the other components and the history, and R-b3's
+joint form (`interventions/joint_density.py:1178-1210`) is the atom-image rule. The tuner reads the
+component's marginal at-risk law, so its influence function is the scalar one (with `f_c` the
+component's marginal sub-density). Witnesses T75-a6 (point vector, one held atom) and T75-a7 (mixed
+node, the Q2A pattern on the component, where term 2 is nonzero) check it.
 
 **Diagnostics.** The fit reports on `diagnostics.tuning()` (new; the tuned-cap record of each
 policy) the case it read (`"continuous"` or `"atom"` for a dose quantile), `F_n(a_k−)` and
@@ -188,7 +224,8 @@ Hubbard et al.'s Theorem 1 needs each fold's TMLE asymptotically linear given th
 converges, so the fold curve converges to the curve at `θ0`. Under A3 the fold cap alternates
 between the atom and the continuous side across draws, and condition (ii) needs a split-indexed
 limit; the contract states it. The study's fold-average cell at atoms (S1 P4) is an A1 law, where
-the fold caps differ from `θ0` at order `n^{-1/2}` and the population-truth control can fail.
+the fold caps differ from `θ0` at order `n^{-1/2}`. Its population-truth control reads coverage
+`2Φ(1.96 σ_Φ/σ_Ψ) − 1` (section 5), which leaves the band only when the tuning term is large.
 `SupportBoundary` with a non-parametric learner ships on the fold-average target at atoms by the
 same argument; no study cell measures it, so it reads experimental.
 
@@ -331,13 +368,14 @@ withholding status is needed.
 | `interventions/tuning.py` | `tuner_influence` (539-593): `atoms=` argument; for a dose quantile, case A2 when `θ_n` equals an atom (influence zero), else the sub-density `f̂_c` of 2.1 (non-atom rows, all at-risk weight, Silverman scale on non-atom doses); for a boundary, Powell's `J` unchanged (it already includes atom rows) plus the R75-3 count. `cap_derivative` (632-686): `atoms=` and `atom_slots=`, which drop atom rows from the continuous kernel (keeping the all-rows normalisation) and add term 2 of 2.1 with the probes at `a_j = d(a_k)` and `a_k`. `tuned_cap_at_atoms` (804-838) is deleted with its imports in `test_point_tuned_components.py:48, 463` and `test_mtp_tuned_components.py:669-673`. New `TuningRecord` (the 2.1 diagnostics) and `TuningEdgeWarning` (exported from `cleverly.exceptions`). |
 | `interventions/fitted.py` (new; joins the policies area of `tests/docs_map.py`) | `FittedPolicy(name, fit, target)`, frozen dataclass; `fit_policy(fitted, frame, rows) -> policy` with the declaration checks; R75-1 at construction for `target="population"`, and R-e1's pattern for `target=None` |
 | `interventions/policy.py` | `_POLICY_DECLARATION.estimated` (215-238) becomes R75-2, `api_redirection`, no roadmap. `declares_tuned` gains a sibling `declares_fitted` and a helper `declares_data_dependent = declares_tuned or declares_fitted`. The outcome refusal R-e3 (`tuning.py:769-802`) names `FittedPolicy` in its alternative |
-| callers of `declares_tuned` | each site at `197a7f5c`, with its decision. `declares_data_dependent` (a fitted policy behaves as a fold-average tuned map): `validation/refute.py:2390, 5246, 5279`; `_support.py:1319` (the support key: the `fitted_policy` option value); `longitudinal/hazard.py:4853` (H16); `longitudinal/estimator.py:2000, 6359, 7062`; `estimators/tmle.py:2781, 2798` (the preview's policy list) and `5674` (the gate of `refuse_tuned_compositions`, so R75-5's point refusals apply); `estimators/_tuned_policies.py:767` (`resolve_point_policies`). `declares_tuned` kept, because they count tuner fits: `estimators/tmle.py:2258, 2413, 2466, 2766` (the learner-backed tuner preview and counts; a fitted policy adds its own count, `plan_fitted_policies`, beside them) and `estimators/_tuned_policies.py:153, 241, 272, 643, 698, 729, 731, 787, 884, 929`, `longitudinal/regimen.py:1379, 1383, 1486, 1541` (`tuned_maps` over a policy's tuned caps) |
+| callers of `declares_tuned` and `tuned_maps(` | each site of `grep -rn "declares_tuned\|tuned_maps(" src/cleverly` at `197a7f5c`, with its decision. **`declares_data_dependent`** (a fitted policy behaves as a fold-average tuned map): `validation/refute.py:2390, 5279`; `_support.py:1319` (the support key: the `fitted_policy` option value); `longitudinal/hazard.py:4853` (H16); `longitudinal/estimator.py:2000, 6359, 7062`; `estimators/tmle.py:2781, 2798` (the preview's policy list) and `5674` (the gate of `refuse_tuned_compositions`, so R75-5's point refusals apply); `estimators/_tuned_policies.py:767` (`resolve_point_policies`). **Target sites, given a `FittedPolicy` branch**: `_policy_target` (`_tuned_policies.py:270-280`) and `_regimen_target` (`regimen.py:1383-1391`) return `"fold_average"` for a `FittedPolicy` (or a regimen with a fitted node) and include it in the one-target rule, so a regimen that mixes a fitted node with a population-target tuned node raises the shipped `invalid_declaration` text, and every reader of the target (the bootstrap and `repeats` refusals at `_tuned_policies.py:216`, R-e4 at 702, the fold-average plan at `regimen.py:1482, 1533`) sees the fitted policy. **The classifier-route preview**: `expanded_branches` (`_tuned_policies.py:706-733`) cannot count a fitted policy's branches before `fit` runs, because each fold's returned policy has its own. A fitted policy marks the preview `PlannedFits.unpreviewed`, as a learner-backed tuner does (`tmle.py:5677-5679`), and the fit counts the expanded branches after the per-fold `fit` calls. **The in-sample map**: a `FittedPolicy` has none. At `tmle.py:5687` and `5711` a fitted policy sets `deferred`, and the fit runs `preflight_vector_policies` or `preflight_point_policies` on each fold's returned policy after the per-fold `fit` calls and before the first nuisance learner. At `refute.py:5246` the support check reads the fit's fold policies (each row's map from `PointTunedPolicies.expanded`), not `in_sample_policies`. **Kept as `declares_tuned` or `tuned_maps`**, because they read tuner caps that a fitted policy does not have: `estimators/tmle.py:2258, 2413, 2466, 2766` (the learner-backed tuner preview and counts; a fitted policy adds its own count, `plan_fitted_policies`, beside them), `estimators/_tuned_policies.py:153, 241, 643, 698, 787, 884, 929`, `longitudinal/regimen.py:1379, 1486, 1541`, and the tuner-label sites `longitudinal/estimator.py:2017` (`_tuner_label` of a regimen) and `estimators/tmle.py:2405` (`_plan_tuner_label`), where a fitted policy adds the label `"fitted policy <name>"` beside the tuner labels |
 | `estimators/_tuned_policies.py` | `refuse_tuned_compositions` (130-233): drop the strata, missing-outcome and intermediate refusals and the atom refusal (215, 263-267); delete the unreachable `has_missing_treatment` clause. `resolve_point_policies` (736-862): stratum tuners per stratum (each stratum's `FittedTuner`, influence and kernel term over its rows), one tuning slot per intermediate level, fitted policies per fold, atoms passed to the tuner and the kernel. `PointTunedPolicies.finish` (442-493): stratum and level curve terms; the marginal mixture label |
 | `estimators/tmle.py` | the policy target group's stratum blocks read the stratum tuned maps; the probe doses at each intermediate level (`probe_doses`, `_tuned_policies.py:405-413`, gains the level). The point declared-rule solve is unchanged (2.6) |
 | `longitudinal/regimen.py` | `_tuner_source` atom refusals (1650-1654 at a mixed-node component, 1674-1676 at a continuous node) removed, with the derivation and witnesses of 2.1 ("Dose components", T75-a6, T75-a7); atoms passed to `fit_tuner`, `tuner_influence` and `tuned_cap_parts`; `FittedPolicy` nodes resolve one plan per fold (`_resolve_tuned_plan` 1530-1600 grows a fitted branch; `fold_average=True` plans as now) |
 | `longitudinal/sequential.py` | `_fold_fluctuations` (5972-6035) takes `stopping`, `stop`, `step_bound`, `step_search`, `iterate` and passes them, with the shipped all-rows `stop` of `node_stop_context` (4470-4490), to each fold's `_fluctuate_node`; the caller (5925-5937) passes them; the atom term in the node's derivative |
 | `longitudinal/sdr.py` | `_fold_average_sdr` (921-) reads a fitted plan; the atom term in the SDR curve |
 | `longitudinal/estimator.py` | the `repeats` refusal (7062-7071) narrows to fold-average plans and becomes R75-4; `_refuse_fold_average_compositions` (9527-9580) drops the options refusal (9559-9575) |
+| `sensitivity/_simulated_confounding_request.py` | `_validate_continuous_policy_state` (827-960): the expected assignment of a data-dependent policy reads the fit's resolved maps (in-sample for a population target, each row's fold map for a fold-average or fitted policy) in place of `branch.assign` on the declared policy (section 6) |
 | `_support_rows.py` | new rows for the S1 and S2 cells (section 5) with the `tuned_cap` option axis and new option values `fitted_policy`, `tuned_atoms`; the point rows add `strata`, `missing` and `intermediate` values on their axes |
 
 ## 4. Tests
@@ -353,20 +391,21 @@ monkeypatches the one component and must move the checked quantity by more than 
 | T75-a1 | point and two-node law Q with an atom of mass 0.25 at dose 0 at the tuned node (`tests/law_q_atoms.py`, new, quadrature for `f_c` and the atom masses, no `cleverly` import), `DoseQuantile(0.6)` with `θ0` in the continuous part (A1): pathwise derivative along three exponential tilts equals `E[D_Ψ s]` to 1e-6 | M75-a1: the density in `IF_θ` read over every at-risk row, atoms included; M75-a1b: `f̂_c` normalised by the non-atom weight |
 | T75-a2 | the same law, `DoseQuantile(q)` with `q` inside the atom's jump (A2): `θ_n = 0` and the curve equals the declared-cap curve at cap 0 | M75-a2: the A1 form at `θ_n = 0` |
 | T75-a3 | law Q2A (`tests/law_q_atoms.py`): declared atoms at 0 and 1 of masses 0.15 each at the tuned node, `Shift(1.0)`, `LinearQuantileRegression(["W"])` with `W` bounded so that `c(H)` crosses `b_0 = 1` and stays below `b_1 = 2` (atom 0 moves onto atom 1 where `c ≥ 1`; R-b3 holds on every row): the identity of T75-a1 with term 2 nonzero (its SD at least 0.1 of `SD(D_Φ)`, checked), and Powell's `J`, evaluated at the quadrature `β0` on a sample of 200,000 without the LP, against the quadrature `J` within 4 Monte Carlo SDs of the atom block (about 5% relative, computed in the test) | M75-a3: term 2 dropped; M75-a3b: the atom rows dropped from Powell's `J` |
-| T75-a4 | law Q2A with `DoseQuantile` at `θ0 = b_0 + 2` tuner SEs: the reported term 2 on a sample equals the longhand kernel sum, and `TuningEdgeWarning` is raised at `θ0 = b_0 + 1` SE | the warning test fails if the distance is computed in dose units |
+| T75-a4 | law Q2A with `DoseQuantile(q)` at the `q` that puts `θ0 = b_0 + 2` tuner SEs (atom 0 moves onto atom 1 on every row, atom 1 held): (i) the pathwise identity of T75-a1 along three tilts to 1e-6; (ii) the reported term 2 is exactly 0 and the fit forms no kernel at `b_k` (no `DataError` from `kernel_bandwidth`); (iii) `TuningEdgeWarning` is raised at `θ0 = b_0 + 1` SE | M75-a4: a kernel term 2 at the tuner's dose bandwidth added, which must break (i) by more than `CAUGHT` (the added term is `K_h(θ0 − b_0)/h` times a nonzero atom contrast); the warning check fails if the distance is computed in dose units |
 | T75-a5 | R75-3 on a law with a binary boundary feature whose cell quantile is the atom | none (a refusal test) |
-| T75-a6 | point vector treatment `(A, B)` with an atom at 0 on dose component `A` (`tests/law_q_atoms.py`), a `JointPolicy` with two branches that apply the tuned map with probabilities 0.3 and 0.7: the curve is the pathwise derivative, each slot's term read at its branch's vector | M75-a6: the slot terms with branch probability one |
-| T75-a7 | a two-node law with a mixed node (categorical `B_2`, dose `A_2` with an atom at 0) and a tuned cap on `A_2`: the identity of T75-a1 for `LTMLE` and `SDR` | M75-a7: the component's conditional sub-density read without the other component |
-| T75-a8 | law Q with one atom at 0 and `DoseQuantile(q)` at a `q` where `θ_n ≥ b_0 = 1` on a draw: the fit raises R-b3 on that draw before any learner | none (a refusal test) |
+| T75-a6 | point vector treatment `(A, B)` with an atom at 0 on dose component `A` (`tests/law_q_atoms.py`), a `JointPolicy` with two branches that apply the tuned map with probabilities 0.3 and 0.7: the curve is the pathwise derivative, each slot's term read at its branch's vector | M75-a6: atom rows kept in the component's continuous kernel (term 1); M75-a6b: the component's `f̂_c` normalised by the non-atom weight |
+| T75-a7 | a two-node law with a mixed node (categorical `B_2`, dose `A_2` with the Q2A pattern: atoms at 0 and 1, `Shift(1.0)`, `LinearQuantileRegression(["W"])` on `A_2` with `c(H)` crossing `b_0 = 1` and staying below 2): the identity of T75-a1 for `LTMLE` and `SDR`, with term 2 at the component nonzero (its SD at least 0.1 of `SD(D_Φ)`, checked as in T75-a3) | M75-a7: term 2 dropped at the component; M75-a7b: atom rows kept in the component's continuous kernel |
+| T75-a8 | law Q with one atom at 0, `target="population"`, a fixed seed, and `DoseQuantile(q)` at a `q` where `θ_n ≥ b_0 = 1` on that draw (asserted in the test): the fit raises R-b3 before any learner. The fold-average target's fold maps are checked when the fit evaluates them (`tmle.py:5671-5672`), so the test covers the population target only | none (a refusal test) |
 | T75-b1 | point law Q with `S` in three strata and a stratum-dependent dose law (`tests/law_q_point.py` extended): each stratum row's curve is the pathwise derivative of `Φ_s(θ_s)`; the marginal mixture equals the unstratified fit's population target with `SupportBoundary(LinearQuantileRegression(stratum indicators))` to 1e-6 by quadrature (a nonzero cross-check: it differs from the pooled `DoseQuantile` target by more than 0.01 on this law) | M75-b1: the pooled tuner in every stratum; M75-b2: the stratum `IF_θ` divided by `P_n(S = s)` twice (2.2) |
 | T75-b2 | the fold-average target with strata: each fold's stratum maps read that fold's training rows of the stratum (as T-e2, `test_point_tuned_caps.py:339`) | M75-b3: a full-sample stratum tuner |
 | T75-c1 | point law Q with response depending on `A` and `W`: the curve is the pathwise derivative; the tuner reads all rows | M75-c1: the tuner fitted on respondents only (moves the target by more than `CAUGHT` because response depends on `A`) |
 | T75-d1 | point law Q with a binary `Z` after `A`: each level's curve is the pathwise derivative of `Φ_z(θ)`; the level terms differ | M75-d1: the probes at the observed `Z` in place of the level |
 | T75-e1 | fold-average `FittedPolicy` on two copies of the exact grid law (as T-e1, `test_point_tuned_caps.py:485`): the estimate is the average of the exact fold functionals; the fitter reads the outcome and picks `δ` from a grid | M75-e1: `fit` called on every row; M75-e2: one fold's policy used everywhere |
 | T75-e2 | longitudinal fitted node: each fold's plan reads its training rows (as T-e7) | M75-e3: the classifier stacks the full-sample policy |
-| T75-e3 | R75-5 and R75-6 for a point and a longitudinal `FittedPolicy`, before any learner | none (refusal tests) |
-| T75-f1 | `LTMLE` fold-average under `sample_size` and `scaled_var`: each fold's statistic `|P_{n,v} S_v|` is at most `1/n_v` (and the `scaled_var` threshold) longhand; the reported widening equals `|V⁻¹ Σ_v P_{n,v} S_v|`; under `step_bound` and `iterate="best"` each fold's walk matches a SciPy walk from its pseudo-outcome (as `test_step_bound.py`) | M75-f1: a fold-rows `StopContext` paired with the all-rows scores (loosens the rule; the fold statistic exceeds `1/n_v` on a law where the rule binds, as `test_stopping_rule_longitudinal.py` builds) |
+| T75-e3 | R75-5 and R75-6 for a point and a longitudinal `FittedPolicy`, before any learner; a regimen mixing a fitted node with a population-target tuned node raises the one-target refusal of `_regimen_target`; a point `FittedPolicy` with `n_bootstrap=50` and with `repeats=2` raises the fold-average refusals through `_policy_target`; the classifier-route preview of a fitted policy is `unpreviewed`, and the fitted run's branch count equals `V ×` the returned policies' branches | none (refusal and preview tests) |
+| T75-f1 | `LTMLE` fold-average under `sample_size` and `scaled_var`: each fold's statistic `|P_{n,v} S_v|` is at most `1/n_v` longhand; under `scaled_var` each fold's all-rows score is at most the shipped threshold, the SD over all `n` units of the fold-masked score column divided by `√n · min(log n, 10)` (`_score.py:441-445`), longhand; the reported widening equals `|V⁻¹ Σ_v P_{n,v} S_v|`; under `step_bound` and `iterate="best"` each fold's walk matches a SciPy walk from its pseudo-outcome (as `test_step_bound.py`) | M75-f1: `rule_thresholds` monkeypatched to `1/n_v` in place of `1/n` per fold (the all-rows scores against the fold-rows count, which loosens the rule `V`-fold); the ruled walk must differ from the shipped one on the crafted node of `test_stopping_rule_longitudinal.py:497-516` |
 | T75-g1 | `LTMLE` population target with `repeats=3`: the estimate is the median of three single-split fits with the three seeds, refitted longhand | M75-g1: the tuner fitted once and reused across splits on the classifier route |
+| T75-s1 | `simulated_confounding` on `shift+tuned`, `shift+tuned+atoms`, `shift+fitted` (point) and `ltmle_tuned_atoms`, `ltmle_fitted` (fixed panel): each cell equals an independent complete refit of the declared estimator on that cell's perturbed data | M75-s1: the metadata check reads the declared tuned policy at the full-sample cap for a fold-average fit (must raise the inconsistency error); M75-s1b: the replay reuses the fitted tuner across cells (a cell then differs from its complete refit) |
 
 ### 4.2 Refusal tests
 
@@ -395,10 +434,10 @@ SE ratio 1 is `2Φ((0.07√R/c) − 2.576) − 1`. Every gated calibration row c
 family. S1 gates 7 rows (one per cell): the per-row target `0.95^{1/7} = 0.9927` needs `R ≥ 3,226`,
 so R = 3,600 (P = 0.9971 per row, family 0.980). S2 gates 10 rows: Q1, Q3, Q5 and Q6 one each, Q2
 its three stratum rows and the marginal mixture, Q4 both levels; the per-row target
-`0.95^{1/10} = 0.9949` needs `R ≈ 3,420`, so R = 3,600 (family `0.9971^{10} = 0.971`). The stratum
+`0.95^{1/10} = 0.9949` needs `R ≥ 3,371`, so R = 3,600 (family `0.9971^{10} = 0.971`). The stratum
 rows rest on about 667 rows each at n = 2,000, so the design test estimates `c` per row from pilots
 of 800 per arm and sizes with the arm-pooled predictive rule; it may raise or lower R and never
-copies these numbers. Primaries at 1,000 replications, n = 2,000.
+copies these numbers. Primaries at 1,000 replications, n = 2,000. A replicate whose fit refuses counts as a failure (2.1, law Q2A).
 
 **Control power.** The design test measures each targeted control's expected reading on the exact
 law (as X40's `lawQ.log`) and keeps a control only above a declared floor; a control below its floor
@@ -408,7 +447,8 @@ has its law changed before the declaration, never its margin.
 | --- | --- | --- |
 | below-band SE ratio (term-dropped, atom-term-dropped, density-with-atoms) | `se_ratio_leaves_band(..., "below")` | expected ratio at most 0.85, so its 99% interval at R = 3,600 (half-width about 0.032) lies below 0.93 with power above 0.99 |
 | above-band SE ratio (P2's A1-form term added) | `se_ratio_leaves_band(..., "above")` | expected ratio at least 1.15 (the plan review's rough one-node reading on law Q with the atom is 1.14 to 1.45; the design test computes it) |
-| truth substitution (population-truth, pooled-tuner truth, respondent-tuner truth) | coverage of the substituted truth | expected coverage at most 0.88, computed from the expected bias in SEs `b` as `Φ(1.96 − b) − Φ(−1.96 − b)` (`b ≥ 1.0`), so that its 99% interval at R = 3,600 lies below 0.92 with power above 0.99. For a fold-average cell `b` is the SD across replications of `(fold-average truth − population truth)` over the SE, measured by quadrature on pilot replications |
+| fixed-bias truth substitution (Q2's pooled-tuner truth, Q3's respondent-tuner truth) | coverage of the substituted truth | expected coverage at most 0.88, the one declared floor, computed from the fixed bias in SEs `b` as `Φ(1.96 − b) − Φ(−1.96 − b)` (so `b ≥ 0.77`); at R = 3,600 the coverage's 99% interval has half-width about 0.014, so it lies below 0.92 with power above 0.99 |
+| fold-average population-truth substitution (P4) | coverage of the population truth `Φ(θ0)` by the fold-average interval | expected coverage at most 0.88, computed as `2Φ(1.96 σ_Φ/σ_Ψ) − 1`, where `σ_Φ` is the SD of the reported fold-average curve and `σ_Ψ` that of the population curve `D_Φ + Φ' IF_θ`, both by quadrature, and checked against pilot replicates scored at `Φ(θ0)`. To first order `V⁻¹ Σ_v Φ(θ_{n,v}) − Φ(θ0) ≈ Φ' P_n IF_θ`, because each row lies in `V − 1` of the `V` training sets, so the fold-average estimate is centred on `Φ(θ0)` with spread `σ_Ψ/√n` while its interval is built from `σ_Φ`. The control reads below the band only when `σ_Φ/σ_Ψ ≤ 0.79`; the design test sets P4's law so that it is, or drops the control with its reading recorded |
 
 ### 5.1 S1 `mtp-tuning-extensions` (longitudinal)
 
@@ -422,8 +462,8 @@ nodes.
 | P1 `population_quantile_atoms` | law QA, `LTMLE`, one fold, `DoseQuantile(0.6)` (A1, the atom held) | term-dropped; atom-rows-in-density (M75-a1 as a derived SE) |
 | P2 `population_quantile_in_jump` | law QA, `LTMLE`, one fold, `DoseQuantile(q)` inside the jump (A2) | A1-form term added (above the band) |
 | P3 `population_regression_atoms` | law Q2A, `LTMLE`, one fold, `LinearQuantileRegression(["W"])`, `c(H)` crossing `b_0 = 1` | term-dropped; atom-term-dropped |
-| P4 `fold_average_quantile_atoms` | law QA, `LTMLE`, five folds, `DoseQuantile(0.6)` (A1) | population-truth |
-| P5 `fold_average_fitted` | law Q, `LTMLE`, five folds, a `FittedPolicy` that reads the outcome: `δ_v` solves the training rows' plug-in equation `mean Q_v(min(A + δ, cap), H) = τ` for a declared `τ`, a root rather than an optimum, so the fold policies differ at order `n^{-1/2}` and the value moves at first order | population-truth (scored at `δ0` that solves the equation under `P0`) |
+| P4 `fold_average_quantile_atoms` | law QA, `LTMLE`, five folds, `DoseQuantile(0.6)` (A1) | population-truth (the fold-average row of the floor table) |
+| P5 `fold_average_fitted` | law Q, `LTMLE`, five folds, a `FittedPolicy` that reads the outcome: `δ_v` solves the training rows' plug-in equation `mean Q_v(min(A + δ, cap), H) = τ` for a declared `τ`, a root rather than an optimum, so the fold policies differ at order `n^{-1/2}` | fold-map substitution: coverage of the mean under the full-sample fitted policy `Φ(δ_n)` with `δ_n` refitted on all rows, read as a fixed-bias control only if the pilots show expected coverage at most 0.88; otherwise none beyond the two standard ones. No population-truth control: the population target `Φ(δ(P)) = τ` is constant in `P`, so its curve is zero and the estimate is within `o_P(SE)` of `τ` (a toy check: with OLS `Q_v` and `δ_v = τ − mean_{−v}(Y)`, equal folds give `ψ̂ = τ` exactly). Scored at `τ` the control over-covers and cannot fail |
 | P6 `fold_average_stopping` | law Q, `LTMLE`, five folds, `DoseQuantile(0.5)`, `stopping="sample_size"`, `step_bound=0.1` | none beyond the two standard ones (the rule moves no limit) |
 | P7 `population_quantile_repeats` | law Q, `LTMLE`, five folds, classifier route, `DoseQuantile(0.5)`, `repeats=3` | none beyond the two standard ones |
 
@@ -455,7 +495,7 @@ law. Q5's atom law keeps `θ0 < b_0`, so the atom is held (R-b3).
 | Q3 `population_quantile_missing` | 1 | `delta=` with response depending on `A` | term-dropped; respondent-tuner truth |
 | Q4 `population_quantile_intermediate` | 2 | `intermediate=Z`, both levels | term-dropped (each level) |
 | Q5 `population_quantile_atoms` | 1 | an atom at the dose, A1 | term-dropped |
-| Q6 `fold_average_fitted` | 1 | five folds, `FittedPolicy` with P5's root-finding fitter | population-truth |
+| Q6 `fold_average_fitted` | 1 | five folds, `FittedPolicy` with P5's root-finding fitter | none beyond the two standard ones, for P5's reason (the population target is the constant `τ`); the fold-map substitution of P5 only if its pilot reading meets the floor |
 
 Red-cell reading, declared before the run: as S1's, and a stratum row failing alone points to the
 stratum normalisation (M75-b2) or a thin stratum, read against its pilot `c`.
@@ -484,12 +524,14 @@ shipped tuned fit, through `declares_data_dependent` (section 3):
 | `validation` on the fold-average target | unchanged (the shipped fold-average refusals) |
 | `evalue` | as on the same composition with a declared cap: it reads the reported estimate and interval, which have the shipped shapes. Each new kind's row in the capability sweep pins its outcome |
 | `marginal_sensitivity_bounds` | refused, `different_estimand`, no roadmap, by the shipped dose and policy refusal (`sensitivity/marginal.py:420-425`), unchanged |
-| `simulated_confounding` | as the shipped tuned fit: the replay refits the declared estimator, so the tuner or fitter is refitted in each cell; the sweep pins each new kind's outcome (supported, or the shipped refusal it meets) |
+| `simulated_confounding` (point) | supported, after a fix this row makes. At `197a7f5c` the shipped tuned fit meets an unplanned error on both targets (probe5): the metadata check `_validate_continuous_policy_state` (`sensitivity/_simulated_confounding_request.py:886-905`) re-derives the stored assignment with `branch.assign` on the declared policies, and an unresolved tuned cap raises. The check reads the in-sample map for a population target (`in_sample_policies`) and, for a fold-average tuned or fitted policy, each row's fold map from the fit's expanded policies. Each cell's replay refits the declared estimator, so the tuner or `fit` is refitted on the perturbed data, with the same split, and the cell estimates the same kind of parameter on the perturbed law. Test T75-s1: the cells equal independent complete refits (as `test_simulated_confounding_policies.py:66`) for `shift+tuned`, `shift+tuned+atoms` and `shift+fitted`. The kinds the replay refuses for another reason keep that refusal: `shift+tuned+missing` meets `_MISSING_OUTCOME_REFUSAL` (F12) without `observation_reads=`, and `cde+tuned` meets `_INTERMEDIATE_REFUSAL` (F15) on a treatment strength |
+| `simulated_confounding` (longitudinal) | the longitudinal rules (`_simulated_confounding_longitudinal.py:261`) read no regimen plan, and the replay refits the declared estimator with its regimen, so a tuned or fitted node is refitted per cell. The shipped panel refusals apply unchanged (a later covariate, `_LATER_COVARIATE_REFUSAL`; a mixed node, `_NODE_LAW_REFUSAL`, X66). T75-s1 runs `ltmle_tuned_atoms` and `ltmle_fitted` on the fixed panel the MTP sweep already replays (`tests/unit/_mtp_route_kinds.py:135`); a failure there is a defect fixed in this row |
 | `missingness_tilt` (newly reachable by part (c)) | refused, `implementation_gap`, X57, by the shipped dose refusal (`sensitivity/missingness.py:205-229`), unchanged |
 | `positivity_report` and the truncation curves | the shipped dose answer: the curve refuses a policy fit whose ratio no `g(W)` bound reaches (`sensitivity/positivity.py:1347-1356`, `invalid_declaration`), unchanged; `positivity_report` reads the fitted ratio as now |
-| balance (`sensitivity/balance.py`) and `variable_importance` | as on the same composition with a declared cap; the sweep pins each kind |
+| `covariate_balance` | refused by the shipped continuous-treatment `DataError` (`sensitivity/balance.py:520`, "no treatment groups to compare"), unchanged, for every new kind (probe4) |
+| `variable_importance` | not reachable: it fits each candidate as `treatment_kind="discrete"` (`variable_importance.py:588`), so no dose policy enters it. Its fold-policy refusals run first (`_refuse_fold_policy`, 546), unchanged |
 | the full-refit bootstrap | population target: refits the tuner on each resample (shipped T-e8, `test_point_tuned_caps.py:563`), extended to strata, `delta=`, `intermediate=` and atoms by the sweep kinds; fold-average target and `FittedPolicy`: refused (R75-5, the shipped `inference_gap`) |
-| `simultaneous_bands` | as on the same composition with a declared cap: the band reads the joint curve, which carries the tuning terms; the sweep pins each kind |
+| `simultaneous=True` bands | supported: the shipped tuned fit returns `SimultaneousBands` on both targets (probe3), because the band reads the joint curve, which carries the tuning terms. The new kinds' curves carry their terms in the same matrix, and the sweep pins each kind |
 | `diagnostics.tuning()` | new, supported; `tests/unit/test_tuning_diagnostics.py` |
 
 Where a row says "the sweep pins", `tests/unit/test_capability_sweep.py` runs the operation on each
