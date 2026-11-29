@@ -8,6 +8,6 @@
   (PR A work in progress: torch core, MLP learners, CI job).
 - Open runs: none.
 - PR A: implementation reviews 1 to 3 in `impl-review-a.md`, clean after the third.
-- S-a declared at cleverly-tmle 70c035f93; design review 1 (`design-review-sa.md`): queue after fixes (oracle gating, primary red reading, MLP pilot). Fixes done (cleverly-tmle 1177ff8a5, local); the pilot at n = 2,000 holds the study: missing-law MLP SE ratio 1.094 ± 0.042 (reported SE about 10% above an empirical SD at the efficiency bound), complete-law 0.970 ± 0.034. Pilot extension to 1,600 draws per MLP cell and a paired SE diagnosis are running.
+- S-a declared at cleverly-tmle 70c035f93; design review 1 (`design-review-sa.md`) and 2 (`design-review-sa-2.md`, queue after fixes). Pilot at 1,600 draws: missing__mlp SE ratio 1.038 ± 0.019, diagnosed as the outcome network's finite-sample error, no defect. Fixes at ddb8c41c0 (R = 2,800, oracle 4,800); a conservative-SE reading at 6223c35ea awaits Eric's approval (`guide-proposal-conservative-se.md`).
 - PR B (`HazardNetwork`): local branch `x94-part-b` from PR A's head. Reviews 1 and 2 in `impl-review-b.md`; review 2 clean, its minor and nits fixed at 5d5f04259. Next: declare S-b (T = 4) and its design review.
-- Next step: read the S-a pilot extension, repeat S-a design review, runner brief; S-b declaration.
+- Next step: Eric's decision on the conservative-SE reading, then the S-a runner brief; S-b declaration and pilot.
