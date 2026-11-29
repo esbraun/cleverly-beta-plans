@@ -1,6 +1,6 @@
 # X80 plan: ratio trimming on the hazard path
 
-Rev 3, 2026-11-29
+Rev 4, 2026-11-29
 
 Roadmap X80 (cleverly-tmle `docs/roadmap.md:1524-1529`): `LTMLE` refuses `ratio_trim=` beside
 `survival_model="hazard"` (R-d1). This row builds the trim there and removes R-d1. Code is cited
@@ -253,7 +253,7 @@ $\Sigma = \mathrm{diag}(P_n D_m^2)$ reads the trimmed $D$, since that is the sco
 | `src/cleverly/longitudinal/estimator.py` (hazard block after `_run_hazard` and the backward pass) | attach the trim to every hazard `RegimenFit` of every engine with `replace(fit, ratio_trim=mechanism.ratio_trims.get(fit.regimen.label))`, not `_with_node_ratio` (`:4601-4606`), which would overwrite the `node_ratio` that MTP-walk and backward-pass fits already carry (`hazard.py:4300`; `hazard_backward.py:1630, 1661`). Attach at `_run_hazard`'s returns and at the backward pass's return, so every caller (`_refit_bound`, the cross-fitted block, the replay) gets it; `trim_threshold` and `trimmed_share` (`sequential.py:943-955`) then read the trim |
 | `src/cleverly/longitudinal/estimator.py:7960-7966` | already attaches the trims in the hazard block; keep, and check that the cross-fitted hazard block and the replay path attach the same pooled trims |
 | `src/cleverly/validation/longitudinal.py:760-766, 858` | a hazard branch of `_share_trimmed`: on a fit with `hazard` set and no step, the share of the node's at-risk rows whose observed entry `trim.trimmed[:, t-1]` moved, so the `share_trimmed` column is filled on a hazard fit |
-| `src/cleverly/longitudinal/separable.py:324` (`resolve_separable`) | the separable refusal of section 1 |
+| `src/cleverly/longitudinal/estimator.py:7000` (the `resolve_separable` call site) | the separable refusal of section 1 |
 | `src/cleverly/longitudinal/estimator.py:12143-12205` (truncation replay) | the replay re-enters `_run_hazard` with the draw's mechanism, so it rebuilds the trimmed weights with no extra code; the replay at the fitted bounds must reproduce the fit (the shipped check). H25 and H31 refusals stay |
 | `src/cleverly/_inference_status.py:727-743`, `ratio_trim.py:33-35` | the `trimmed_ratio_plugin` reason names the outcome model as "the outcome regressions or, on a hazard fit, the hazard models", in place of "outcome-regression error" |
 | `src/cleverly/_support_rows.py` | the `G65` rows of section 1, learner pinned to the study's node-wise logistic hazard learner; every other hazard composition with `ratio_trim=` reads experimental |
@@ -289,8 +289,10 @@ Exact-law and hand-construction witnesses, in `tests/unit/test_longitudinal_rati
    a binding trim at node 1. Every slot weight by hand, including the future mass
    $q_{r,2}(u_2)$ on a touched node-1 cell, and the recomputed per-node densities' product
    against `PathSlots.q` at $10^{-15}$. The trimmed `path_weight()` equals the iterated-mean
-   weight of the same plan at $10^{-15}$, while the observed slot's own weight differs from it by
-   $q_{r,2}(A_2)$.
+   weight of the same plan at $10^{-15}$, while at node 1 the observed slot's own weight is that
+   weight times $q_{r,2}(A_2)$. The identity rests on one owner's paths splitting only at policy
+   or tilt nodes, with the same code for every unit (`hazard.py:2372-2373`), so a unit's slots
+   with the observed prefix form one subtree whose future policy products sum to one.
 4. **No-op.** A quantile at which no factor at any arm or slot exceeds $Q$ returns the untrimmed
    fit's estimates and influence curves bit for bit, on both algorithms and on the path engine
    with a stochastic policy at node 2. A second test caps only a counterfactual factor (no observed
@@ -381,10 +383,13 @@ no package trims hazard weights, section 0).
     $R = 1{,}000$ once $|\hat b| > 0.17$ SD; at 2,400 draws a pure $1/n$ bias of 0.17 SD gives the
     finite-sample reading with probability 0.94 (0.79 at 1,600, 0.19 at 400), and a nonzero limit
     is misread as finite-sample with probability below $10^{-27}$ (review 2, finding 2,
-    `x80_d2.py`). About 2 to 5 CPU-h for one red cell. A finite-sample bias of
-    order $1/n$ halves in SD units at $4n$; a nonzero limit doubles. Finite-sample reading: the 99%
-    interval of the standardized bias at $4n$ lies below the run's value and contains half of it.
-    Defect suspect: that interval lies above the run's value. Anything else is inconclusive and
+    `x80_d2.py`). Cost for one red cell: about 2 to 5 CPU-h for an in-sample
+    setting and 8 to 18 CPU-h for a cross-fitted one, from the per-fit budget below. A
+    finite-sample bias of order $1/n$ halves in SD units at $4n$; a nonzero limit doubles. Both
+    readings are by magnitude in the direction of the run's sign: with $s = \mathrm{sign}(\hat b)$,
+    finite-sample reading when the 99% interval of $s$ times the standardized bias at $4n$ lies
+    below $|\hat b|$ and contains $|\hat b|/2$; defect suspect when that interval lies above
+    $|\hat b|$. Anything else is inconclusive and
     is read as a defect suspect.
   - D3, paired: on 400 fresh draws at $n$, the other algorithm and the untrimmed correct fit.
     If the untrimmed correct fit is also off, the fault is outside the trim (engine or study code);

@@ -22,3 +22,6 @@ One dated entry per step, newest last.
   2 majors (path-engine identity stated for the slot instead of the prefix-class sum; D2
   underpowered with no exit for a suspect). Rev 3 resolves all seven findings; a narrow third
   review follows.
+- 2026-11-29: third review of rev 3 (`plan-review-3.md`): no blocker or major; two minors and two
+  nits fixed in rev 4. The plan review loop is done; implementation starts on cleverly-tmle
+  `claude/project-thread-0era73`.
