@@ -22,6 +22,9 @@ From the cleverly-tmle checkout, with `P` a directory outside the checkout:
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 P=/home/user/lawh-remedy; mkdir -p $P
 .venv/bin/python -m tests.studies.mtp_ratio_second_order_run check H2 H4 H5 > $P/check.log 2>&1
+cat > $P/run.sh <<'SH'
+set -u
+P=/home/user/lawh-remedy
 L=4  # fixed: the lanes' replicate split must survive a restart on a machine of another size
 for N in 2000 8000; do
   for ARM in H2 H4; do
@@ -32,16 +35,19 @@ for N in 2000 8000; do
   done
   .venv/bin/python -m tests.studies.mtp_ratio_second_order_run run H5 pilot $N 0 1 50 $P/H5_n$N.jsonl > $P/H5_n$N.log 2>&1
 done
+SH
+nohup bash $P/run.sh > $P/run_sh.log 2>&1 &   # detached: the foreground is the poll below
 ```
 
-The `check` must print three JSON lines and exit 0. If it, or any lane, raises, stop and report
+The `check` must exit 0 and print three JSON lines (count only the lines of `check.log` that
+start with `{`; warnings go there too). Start `run.sh` only after it does. If it, or any lane, raises, stop and report
 the traceback to the law H thread without changing anything.
 
 **Keep the session active for the whole run.** A cloud runner restarts when its session sits
 idle, which kills background jobs. Never end your turn mid-run. Poll in the foreground with a
 sleep-and-check loop every 3 minutes, and print one short status line each time: lanes alive,
-lines written out of 50 per arm and size, and the last log line. After any restart, rerun the same
-lane commands. Each one skips the replicates its file already holds, so it resumes from the
+lines written out of 50 per arm and size, and the last log line. After any restart, export the same
+thread variables and start `run.sh` again from the checkout. Each lane skips the replicates its file already holds, so it resumes from the
 per-draw checkpoints. Never print or head a `.jsonl` file; count lines with `wc -l`.
 
 ## Budget
