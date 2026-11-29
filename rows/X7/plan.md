@@ -1,6 +1,6 @@
 # X7 plan: two-phase and outcome-dependent sampling
 
-Rev 5, 2026-11-29
+Rev 6, 2026-11-29
 
 Base: cleverly-tmle `main` @ 305c37c. Roadmap: `docs/roadmap.md:816` (X7). Code anchors are at
 that commit. Plans branch `claude/project-thread-w0dhq8`; cleverly-tmle branch
@@ -158,7 +158,9 @@ positive-weight rows of its training fold and predicts on all rows. On two-phase
 `fit_nuisances` passes its `fit_mask` (the current mask and weights above 0) to every cross-fit call
 and to the density routes `fit_conditional_density` / `fit_mixed_density`
 (`_nuisance.py:2665-2687`), which call `fit_learner` directly and take their bin edges from the rows
-they are given; the dose-atom preflights read the same restricted rows. Ordinary fits keep their
+they are given, and to the classifier density-ratio route (`classifier_ratio`, reached from
+`evaluate_by_classifier`, `interventions/policy.py:4428, 4574`, which today passes no mask); the
+dose-atom preflights read the same restricted rows. Ordinary fits keep their
 rows, since zero user weights are legal there and an unconditional filter would change them
 (review 3, M1). Zero weights alone do not keep
 a row out of a fit: `fit_learner` hands every row to the learner (`learners/_fitting.py:266-279`),
@@ -326,12 +328,15 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   both previews reach, so the X7 refusals are raised in the preview too
   (`tests/unit/_declaration_support.py:77-93`) and `planned_fits` counts both passes,
   `sampling_learner` and `phase_one_learner`. The retarget dispatch sits inside `TMLE.retarget` /
-  `_retarget_detailed` (`tmle.py:6520`), keyed on `data.two_phase`; it serves `truncation_curve`
+  `_retarget_detailed` (`tmle.py:6520`), keyed on `data.two_phase` or `data.case_control`; it serves `truncation_curve`
   (`sensitivity/positivity.py:1474-1476, 1654`) and the `evalue` derived risk ratio
   (`sensitivity/_derived.py:50`). It retargets pass 2 at the new bound, recomputes $c_{kj}$ from the
   retargeted curves, and re-augments with the held $G_{n,j}$ and $\pi^*$, which pass 2's
   `NuisanceEstimates` carry (one set per fit); the sampling equation does not read `g_bounds`, so
-  both equations stay solved.
+  both equations stay solved. On a case-control fit it retargets with the design weights and
+  applies the same curve construction as the fit (stratum centring and the prevalence component,
+  below) to the retargeted curves, so a retargeted interval keeps the case-control variance
+  (review 4, M2).
   It draws the cohort fold partition once (`learners/crossfit.py:1211`, stratified by $C$ alone) and passes it as frozen folds (`_frozen_folds`, `tmle.py:1491, 2999-3091`) to pass 1,
   pass 2, `sampling_learner` and `phase_one_learner`. It runs steps 1-5 of Section 2.1; the sampling
   tilt is a small helper beside the logistic Newton loop of `fluctuation/iterative.py:660-720`,
@@ -339,7 +344,10 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   `make_estimate(name, psi, curve, n=n, ...)` (`influence.py:2752`) carrying `covariance_rule`,
   `scale`, `log_psi`, `bounds` and `rule_widened` from pass 2, as `embedded` does
   (`tmle.py:8148-8165`), and re-stamped by `stamp_inference` (`influence.py:725`).
-  `dataclasses.replace` is not used, because it leaves the variance stale. The `simultaneous`
+  `dataclasses.replace` is not used, because it leaves the variance stale. An estimate with
+  `components` (the arms of a binary `ate`, read by the MOVER interval) gets its rebuilt arms
+  re-attached with `with_components`, as `embedded` does (`tmle.py:8170-8178`), in both parts
+  (review 4, minor 4). The `simultaneous`
   bands are rebuilt from the rebuilt curves by the same builder (`tmle.py:3903-3958`).
 - **Case-control.** `fit_case_control` in `two_phase.py`, reached through the same dispatch:
   builds the mean-one weights from $q_0$,
@@ -347,17 +355,22 @@ New module `src/cleverly/estimators/two_phase.py` (joins an area of `tests/docs_
   the stratified variance (design I) or the cluster variance over matched sets (design II, the set
   column passed as the cluster), plus the prevalence term when `prevalence_se > 0`. The stratified
   variance is obtained by centring each reported design I curve within its outcome stratum before
-  the estimate is stamped (`IC_i - mean of IC over the rows with the same Y`, scaled by
-  $\sqrt{n_y/(n_y - 1)} \cdot \sqrt{(n-1)/n}$ so that the library's ddof-1 variance of the centred
-  curve equals $\hat V$ of Section 2.2). The i.i.d. variance, the joint covariance
+  the estimate is stamped and adding the overall mean back:
+  $c_i = s_{y_i}(\mathrm{IC}_i - \overline{\mathrm{IC}}_{y_i}) + \overline{\mathrm{IC}}$ with
+  $s_y = \sqrt{n_y/(n_y - 1)} \cdot \sqrt{(n-1)/n}$, so that the library's ddof-1 variance of $c$
+  equals $\hat V$ of Section 2.2 and the curve's mean, which `score_check` and the
+  `rule_widened` margin read (`validation/score.py:777-794`, `influence.py:1662-1678`), is kept
+  (review 4, M1). The i.i.d. variance, the joint covariance
   (`influence_covariance`, `inference/cluster.py:360`), `contrast()` and `ratio()` through
   `smooth_contrast` / `ratio_contrast` (`inference/results.py:463, 534`), and the multiplier bands
   (`tmle.py:3933-3945`) all read the centred curves, so none needs a new argument (review 3,
-  minor 4). Centring is linear, so a contrast of centred curves is the centred contrast. The
-  prevalence term $\sigma^2 a_0 a_0^\top$ enters the same curves as one shared component: a fixed
-  vector $u$ on the $n$ rows (a seeded draw with the stratum indicators and every reported centred
-  curve projected out, scaled so that its ddof-1 variance is 1) is added to estimate $j$'s curve
-  times $\sqrt{n}\,\sigma a_{0,j}$. Because $u$ is orthogonal to the curves, each variance gains
+  minor 4). The map is linear, so a contrast of mapped curves is the mapped contrast. The
+  prevalence term $\sigma^2 a_0 a_0^\top$ enters the same curves as one shared component: the
+  centred case indicator $u_i = 1\{Y_i = 1\} - n_1/n$, scaled so that its ddof-1 variance is 1,
+  added to estimate $j$'s curve times $\sqrt{n}\,\sigma a_{0,j}$. It is the direction of an error
+  in $\hat q$, has mean zero, is orthogonal to every stratum-centred curve by construction (also to
+  curves built later, such as a contrast), and needs no seed (review 4, minor 1). Because $u$ is
+  orthogonal to the curves, each variance gains
   exactly $\sigma^2 a_{0,j}^2$ and each covariance $\sigma^2 a_{0,j} a_{0,l}$, and contrasts, ratios
   (through `ratio_contrast`'s delta method) and the bands read the term with no new argument; T-B3
   checks it. The design record is `CausalData.case_control`, carried like `two_phase`.
@@ -404,7 +417,8 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   bands, plot data for every plot the matrix draws on the family, and the diagnostics
   `positivity_report`, `nuisance_models`, `score_equations`, the influence outliers, balance,
   calibration, the learner risks and the fit warnings. Run on the default library, on the S1
-  booster and on GLM learners, and on the S1 shift family's continuous-dose density route.
+  booster and on GLM learners, on the S1 shift family's continuous-dose density route, and on the
+  classifier density-ratio route.
 - **T-A7b deletion equivalence.** Each pass's nuisance fits, fluctuation, plug-in, support checks
   and the diagnostics of T-A7 on the cohort data agree with the same computations on the phase-2
   rows alone, with the same weights and folds restricted, except the documented cohort-$n$ items
@@ -414,7 +428,7 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   curve is nonzero on $C = 0$ rows; `truncation_curve` at the fit's own bound reproduces the fit,
   and at a second bound equals a refit whose pass 2 uses that bound with $G_n$ and $\pi^*$ held; the
   `evalue` derived risk ratio reads the augmented curves. A fixed-weight refit fails each.
-- **T-A12 preview parity.** Every X7 refusal is raised by the planner preview as by the fit, and
+- **T-A12 preview parity.** Every X7 refusal, including the placebo refusal when $A \in V$, is raised by the planner preview as by the fit, and
   `planned_fits` counts both passes and the two design learners.
 - **T-A8 certainty stratum.** A case-cohort law with $\pi = 1$ on cases: the tilt excludes them,
   the fitted model is the stated mixture, and the reported curve has no $G$ term on them.
@@ -427,10 +441,18 @@ Unit tests in `tests/unit/test_two_phase.py` and `tests/unit/test_case_control.p
   equals the set-curve variance, and the i.i.d.-row variance exceeds it by
   $q_0^2 m_1^2/n_1 + (1-q_0)^2 m_0^2/n_0$. In sample, the decomposition
   $\sum (\mathrm{IC} - \overline{\mathrm{IC}})^2 = \sum_y SS_y + \sum_y n_y (\overline{\mathrm{IC}}_y - \overline{\mathrm{IC}})^2$
-  holds with matching denominators. Mutation: the i.i.d.-row rule fails the expectation identity.
+  holds with matching denominators. Exact in sample: the reported design I variance equals
+  $\hat V$ of Section 2.2 computed directly from the stratum sums to $10^{-12}$, and the reported
+  score equals the uncentred curve's mean (review 4, M1 and minor 3). Mutations: the i.i.d.-row rule
+  fails the expectation identity; dropping $\sqrt{(n-1)/n}$ fails the in-sample identity.
 - **T-B3 prevalence term.** On an enumerable law, $\partial_\psi P_0 D_{q_0}$ by finite difference
   equals $-1$ for each admitted mean-type family; the reported variance with `prevalence_se`
-  matches a delta-method Monte Carlo over $\hat q$. Mutation: dropping $a_0$ fails.
+  matches a delta-method Monte Carlo over $\hat q$; in sample, the reported covariance matrix
+  equals the stratified one plus $\sigma^2 a_0 a_0^\top$ to $10^{-12}$, also for a contrast. A
+  case-control `truncation_curve` at the fit's own bound reproduces the fit's interval with the
+  prevalence term. Mutations: dropping $a_0$ fails; a $u$ not orthogonal to the curves fails the
+  in-sample identity; sending case-control through the shipped retarget fails the
+  `truncation_curve` check (review 4, M2).
 - **T-B4 matched weights.** On an enumerable law with discrete $M$, the design II weights reproduce
   the population mean of a bounded function; replacing $\bar q_0(M)$ by $1 - q_0$ fails; the
   variance equals the cluster variance over sets.
@@ -553,12 +575,12 @@ the fill values.
 | nuisance_models | supported: lists pass 2's nuisances plus the sampling model and $G_n$ | supported |
 | score_equations | supported: pass 2's equations plus the sampling-tilt equations of step 3 | supported |
 | support | supported: the `two_phase` key | supported: the `case_control` key |
-| refute: placebo treatment | supported (adapter, Section 3) when $A \notin V$: permutes the treatment among phase-2 rows and reruns the whole two-phase fit. Refused, `implementation_gap` X7, when $A \in V$: the permuted treatment would no longer explain the sampling, so the refitted sampling model would bias the weights unless the original treatment were kept as a sampling variable, as for generated outcomes | supported: permutes within each outcome stratum (or set) and reruns |
+| refute: placebo treatment | supported (adapter, Section 3) when $A \notin V$: permutes the treatment among phase-2 rows and reruns the whole two-phase fit. Refused, `implementation_gap` X7, when $A \in V$: the permuted treatment would no longer explain the sampling, so the declared or refitted $\pi$ would no longer match the sampling unless the original treatment were kept as a sampling variable, as for generated outcomes (T-A12 checks the refusal) | supported: permutes within each outcome stratum (or set) and reruns |
 | refute: random common cause | supported: the added column is phase 1 (in $V$ and the adjustment set); whole fit rerun | supported |
 | refute: subset | supported: drops cohort units at random (not only phase-2 rows, which would bias $\pi$); whole fit rerun | supported: drops cases and controls (design II: whole sets) at the same rate |
 | refute: dummy_outcome, simulated_outcome, plasmode, negative_control_outcome | refused, `implementation_gap` X7: when $Y \in V$ a generated outcome must be drawn on all $n$ rows while the sampling still read the original $Y$, which needs the original $Y$ kept as a sampling variable; no adapter does that | refused, `implementation_gap` X7: a generated outcome changes the case and control strata the design fixed |
 | refute: bootstrap_stability, bootstrap_measurement_error | refused, `implementation_gap` X7 (the bootstrap refusal) | refused, same |
-| truncation_curve | supported: the overridden `retarget` retargets pass 2 at each bound and re-augments with the held $G_n$ and $\pi^*$ (T-A11) | supported: retargets with the design weights and the case-control variance |
+| truncation_curve | supported: the two-phase `retarget` dispatch retargets pass 2 at each bound and re-augments with the held $G_n$ and $\pi^*$ (T-A11) | supported: the same dispatch retargets with the design weights and rebuilds the case-control curves, prevalence term included (T-B3) |
 | evalue | supported: reads the estimate and interval | supported |
 | contour, elements, omitted_confounding, robustness_value, benchmark | refused, `implementation_gap` X7: the omitted-variable bounds read nuisance $R^2$ and the i.i.d.-row variance of an ordinary fit, not the augmented curve | refused, `implementation_gap` X7, same reason |
 | refute: future_treatment | unchanged: already refused for point fits (`refute.py:1375-1379`) | unchanged, same |
@@ -601,7 +623,7 @@ names: `tmle` unchanged; `extra` keys `two_phase` and `case_control`.
 
 ## 8. Order of work
 
-1. Repeat plan review of rev 5.
+1. Repeat plan review of rev 6.
 2. PR code: Part A and Part B with unit tests, sweep and plot matrix; implementation review.
 3. S1 and S2 declarations, design review, pilots, sizing, runs, registration on the same branch.
 4. Docs review, PR, merge.
