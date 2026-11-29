@@ -1,6 +1,6 @@
 # X81 plan: AdaptiveIPTW follow-ups
 
-Rev 5.1, 2026-11-29
+Rev 5.2, 2026-11-29
 
 cleverly-tmle base `197a7f5c` (detached `origin/main`). Every `file:line` below is at that commit.
 Roadmap: `docs/roadmap.md` X81 (lines 1531-1548), with "Eligibility" (234-371), "Definition of
@@ -1061,7 +1061,10 @@ Check the rate at the first checkpoint.
 | `ma_regime_crossfit` | MA (missing treatment and outcome), n = 7,000 | regime `d`, saturated factor learners, ten folds | 800 | `bias/ey_d__regime_missing_treatment_crossfit` (positive) |
 
 Each n matches the gate study's sibling in-sample or cross-fitted scene (`N_RM = 3,000`,
-`N_MA_CF = 7,000`, `canonical_adaptive_iptw.py:108-110`), so that the readings are comparable. The
+`N_MA_CF = 7,000`, `canonical_adaptive_iptw.py:108-110`). The necessity row reads the same
+perturbed fit as the gate's in-sample `rm_d` necessity row, so those readings are comparable. The
+bias rows read the saturated fit (i), while the gate's `ey_d__insample_regime_missing` reads the
+perturbed fit, so those are not. The
 size of MA comes from its own design argument, that the leave-two-out complements must hold every
 class of three factors, and is not copied as an R. The degrees are `DEGREE["rm"] = 2` and
 `DEGREE["ma"] = 2`.
@@ -1081,8 +1084,37 @@ untargeted-to-targeted SD ratio 1.235, so the untargeted arm's standardized bias
 its own SD, and the targeted arm's is $1.8 \times 10^{-13}$. The planning power to fail at
 R = 800 is 1.000 (`sizing.control_fail_power(800, 0.899)`; also 1.000 at 400). The X81 design
 test computes the same quantities with a cross-fitted spec of the population model and gates the
-power at the declared floor. The targeted row must pass. A control that does not fail is a defect suspect. No interval ships, so the study has
-no calibration cell and needs no linear-remainder cell (`guide/science.md`).
+power at the declared floor. The targeted row must pass. A control that does not fail is a defect suspect.
+
+*Measured (design review of PR 2, 2026-11-29).* The first-order argument is not exact. On 40 paired
+draws the cross-fitted mean(U − T) is −0.0206 and the in-sample one −0.0217 on the same frames
+and seeds (each ± 0.0002), the Jensen term of the held-out 1/ĝ; their ratio is 0.9475 ± 0.0038.
+Scaled by the gate's committed in-sample reading (1.132 at R = 800, SE 0.028), the expected
+cross-fitted displacement is **1.073 ± 0.027** (`MEASURED_DISPLACEMENT`,
+`MEASURED_DISPLACEMENT_SE`), a margin of 0.07 SD over the 1.0 floor with a one-sided 95% lower
+bound of 1.03: the prediction's uncertainty is the size of the study's own estimation SD. The
+population model's SD ratio (1.235) and paired variance (0.473) treat ĝ as fixed and are
+conservative upper bounds: the committed in-sample `rm_d` rows give 0.943 and 0.0042, the
+cross-fitted probe 0.947 and 0.0037, so the declared control b of 0.899 is a lower bound
+(measured about 1.13). The design test asserts the model values as the model's, checks that they
+bound the measured ones, and asserts the untargeted error is negative. The sizing rule reads the
+measured displacement beside the model's paired variance (a bound): the floor holds with 0.978 at
+R = 800 and 0.923 at 400, so the floor needs 800 too. At the measured paired variance the point
+value gives 0.997, and the predictive probability with the 0.027 SE gives 0.972. The first-order
+1.110 is kept only where the design test reproduces this plan's reading.
+**A red displacement stays a defect suspect, never a finite-sample red.** With no defect, a red
+has predictive probability **about 0.03** (0.028; 0.003 at the point value). Near the floor the
+estimate's SD is 0.025, so the 99% interval of any red ends below 1.065: it excludes the point
+prediction, not its lower bound 1.03, so a diagnose-first clause ("a red whose 99% interval
+reaches the prediction's lower bound") would fire. It is rejected on merit. It would excuse every
+red reading in about [0.97, 1.0), which is where a defect that removes a tenth of the displacement
+(one of ten folds without the perturbation) reads: it would excuse that defect's red with
+probability about 0.41, some fifteen times the 0.028 false-suspect rate it saves. A defect suspect
+is diagnosed anyway (paired arms on fresh seeds); one whose diagnosis finds no defect is a design
+red, rerun under a fresh declaration that records the corrected prediction, never an owner row.
+The strict reading costs a cheap diagnosis 3% of the time.
+`test_a_red_displacement_stays_a_defect_suspect` pins the choice. R, n, the floor and the cells
+are unchanged. No interval ships, so the study has no calibration cell and needs no linear-remainder cell (`guide/science.md`).
 
 **Sizing.** Each bias row at b = 0 has a pass probability of 1.000 at R = 800. The 4 positive bias
 rows and 1 necessity row together have a family probability of 1.000. R = 400 would give 0.985 per
@@ -1094,9 +1126,11 @@ row and 0.926 for the five rows ($0.9847^5$), and the composite-l3 history
 **Red-cell reading.** The bias and necessity readings of 5.1, with the predicted b computed by the
 design test from the exact law (b ≈ 0 for fit i).
 
-**Budget.** The smoke `rm` cross-fit costs 0.68 s per fit, two fits per draw. The `ma` cross-fit
-at n = 7,000 costs 1.57 s. The work is 800 × (1.36 + 1.57) s, about 0.65 CPU-h, or 0.72 CPU-h at
-the one-thread factor 1.10. The declared budget is 1.5 times that, **1.1 CPU-hours**.
+**Budget.** Measured at the declaration (single thread, median of five draws): `rm_cf` 0.44 s,
+`rm_cf_perturbed` 0.51 s, `ma_regime_cf` 0.89 s per fit; the design review reproduced them. The
+work is 800 × (0.44 + 0.51 + 0.89) s plus the primary's 1,000 × 0.44 s, about 0.53 CPU-h. The
+declared budget is 1.5 times that, rounded up to a tenth, **0.8 CPU-hours** (`BUDGET_CPU_HOURS`;
+plan rev 5.1 declared 1.1 from smoke timings of 0.68 s and 1.57 s).
 
 **Where it runs.** Python only. Cloud: about 0.2 h of work plus 1 h of setup. Local: the queue wait
 plus about 0.2 h. Go local if the local Study queue can start it within an hour without Eric,
