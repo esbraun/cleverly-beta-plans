@@ -194,13 +194,10 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-28 19:2x: X54 S-j relaunched at 68f6b12f3 after a primary-size crash fix. S-k design reviews 2 and 3 done (B2 fixed in fbe60eab3; review 3 queue as is); plan rev 2.6; S-k brief `rows/X54/runner-brief-sk.md`.
 - 2026-11-29 00:1x: feature rank 15 claimed: rows 100 (X81), 101 (X80), 102 (X75) opened; the three touch separate estimators, so they plan in parallel threads.
 - 2026-11-29 00:5x: X75 own thread takes row 102; source audit done (Hjort and Pollard arXiv:1107.3806 read first-hand, Hubbard et al. 2016 Section 2 re-read); plan rev 1 written, plan review next.
-- 2026-11-29 00:3x: X81 plan rev 1 written; plan review next.
 - 2026-11-29 01:1x: X75 plan review 1: amend then implement (1 blocker, 6 major, 10 minor); plan rev 2 adopts them; repeat review next.
-- 2026-11-29 01:xx: X81 plan review 1 (amend then implement; 3 majors) remediated as plan rev 2; repeat review next.
 - 2026-11-29 01:xx: X75 repeat review of rev 2: amend then implement (1 blocker, 3 major); plan rev 3 adopts them; repeat review of rev 3 next. Row 102's next step, which the X80 rev 4 merge (9d57ce77) set to X80's branch, is restored.
 - 2026-11-29 02:xx: X75 repeat review of rev 3: amend then implement (0 blocker, 2 major); plan rev 4 adopts them; repeat review of rev 4 next.
 - 2026-11-29 02:xx: X75 repeat review of rev 4: implement (minors only); plan rev 5 folds them in; plan review done, implementation next.
-- 2026-11-29 01:5x: X81 repeat review 2 (1 major: red-row reading) remediated as plan rev 3; `adaptive-iptw-repeats` resized to R = 29,200 under the shared rule; review 3 next.
 - 2026-11-29 01:5x: Eric decided X81 Q1: parts (c) and (d) ship with unit tests only, no study (decision card).
 - 2026-11-29 04:1x: Fix-7 claimed by a cloud thread; standalone re-declarations planned instead of waiting for regenerations no row schedules.
 - 2026-11-29 04:1x: R1 claimed by cloud thread "Deliver R1 roadmap row" as row 103; source audit first.
@@ -227,9 +224,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 05:4x: X2 plan review 1: amend then implement (2 blockers: df rule under recalibrated replicates, PSU groups from zero patterns; 6 majors incl. ship the GLM full-refit route per the X54 jackknife precedent); remediation next.
 - 2026-11-29 06:xx: X2 plan rev 2 adopts all 17 review-1 findings (full GLM refit now ships opt-in; new S1 and S2 laws); repeat review next.
 - 2026-11-29 05:1x: X125 closed: cleverly-tmle #875 (step-down max-T by default; `variable-importance` registered, 144/144 primary and 73/73 gated property cells pass) and #888 (its clause-binding witnesses) merged; the max-T claim reads supported on the measured configurations, Benjamini-Hochberg stays experimental.
-- 2026-11-29 04:xx: X81 repeat review 3 (1 major: repeats sizing fragile, about 1 in 4 chance of no R) remediated as plan rev 4 with a two-stage sizing input; review 4 next.
 - 2026-11-29 06:0x: X128 opened by the coordinator from Eric's request (rename `variable_importance` to `rank_exposures`, with a docs review); plan rev 1.
 - 2026-11-29 06:2x: X128 plan review 1 (amend then implement: 4 majors) adopted as plan rev 2; implementation started.
-- 2026-11-29 06:xx: X81 repeat review 4 (1 major: the per-arm screen must trigger a declared diagnosis) remediated as plan rev 5; narrow review 5 next.
-- 2026-11-29 06:3x: X81 repeat review 5: implement (minor and nit fixed as plan rev 5.1); plan review done, implementation of PR 1 (cache) next.
+- 2026-11-29 06:3x: X81 plan done: rev 1 to 5.1 through five reviews (majors in reviews 1 to 4, all adopted; review 5 implement); implementation of PR 1 (cache) next.
 - 2026-11-29 06:5x: X81 PR 1 (cache) implemented on cleverly-tmle `claude/project-thread-ej9y71` @ 9633cb2 (plus 432070a, a Super Learner NaN-treatment pre-fit fix); implementation review started.
