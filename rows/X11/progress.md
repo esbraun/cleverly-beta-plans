@@ -77,3 +77,13 @@ One dated entry per step, newest last.
 ## 2026-11-29: (n2) closed
 
 PR 2 (#894) merged with the registered `learned-rule-ovb-limits` study, after three registration review rounds and five CI fixes from the registration. PR 3 (#904) merged after a merge of main; it also fixed two failures that were red on main (the `shift+tuned+missing` tilt table entry and the CI tier list). (b2) stays blocked.
+
+## 2026-11-29: (b2)(1) claimed
+
+- 2026-11-29 18:5x: (b2)(1), the value of learned rules at more than two nodes, claimed by cloud thread "Extend learned rules past two nodes". (b2)(2), the other compositions of (b2), stays blocked on a source audit. Plan `rows/X11/plan-b2.md` next.
+- 2026-11-29 19:0x: (b2)(1) plan rev 1 written (`rows/X11/plan-b2.md`); Opus plan review next.
+- 2026-11-29 19:2x: (b2)(1) plan review 1 (amend: 0 blockers, 5 major, 9 minor, 4 nits); plan rev 2 adopts all; narrow repeat review next.
+- 2026-11-29 19:5x: (b2)(1) plan review 2 (1 blocker: memory-guard count; 1 minor, 3 nits); plan rev 3 adopts all; narrow review 3 next.
+- 2026-11-29 20:2x: (b2)(1) plan review 3 (1 blocker, 1 major on the fitted memory-guard term); plan rev 4 keeps the shipped 2^K-plan count as a measured upper bound; narrow review 4 next.
+- 2026-11-29 19:3x: (b2)(1) plan review 4 (1 blocker: the refusal's 3.5-times factor is false from three nodes; 3 minor); plan rev 5 drops the factor for learned regimens from three nodes and pins the plan count in W-K11; narrow review 5 next. Main fix: uniform_benchmark summary fixture, cleverly-tmle #909.
+- 2026-11-29 19:4x: (b2)(1) plan review 5 (1 major: the factor sentence is false for two-node learned fits too, and the guard counts a band the learned fit never builds; 3 minor, 2 nits); plan rev 6 adopts all. Plan settled (review 5's major was a full, narrow fix); implementation continues.
