@@ -1,19 +1,20 @@
 # Fix-18 law H: the `mtp-ratio-second-order` study declaration
 
-Rev 5, 2026-11-29, answering `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
+Rev 6, 2026-11-29: the decision is re-scoped to the plan's rev 3 (Eric, 02:01Z; below,
+**Decision (rev 6)**). Rev 5 answered `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
 4 should-fix, 2 nits, 1 decision finding), `lawh-design-review-r2.md` (round 2: 1 blocker,
 6 should-fix, 6 nits), `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits) and
 `lawh-design-review-r4.md` (round 4: queue as is; 1 should-fix, 5 nits). The pilot runs at
-`b87dbcd`; the reader and the sizing rule below are at `0c170da`, which changes nothing the
-pilot's fits compute. Implements `default-change-plan.md`, "Law H". Code:
-cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `0c170da` (pilot fits at `b87dbcd`):
+`b87dbcd`; the reader and the sizing rule below are at `484eab0`, which changes nothing the
+pilot's fits compute. Implements `default-change-plan.md` (rev 3), "Law H". Code:
+cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `484eab0` (pilot fits at `b87dbcd`):
 
 | file | what |
 | --- | --- |
 | `tests/studies/mtp_ratio_second_order_law.py` | the law, truth, exact EIF, oracle learners |
 | `tests/studies/mtp_ratio_second_order_run.py` | the arms H1 to H5, one LTMLE fit per draw, resumable lanes |
 | `tests/studies/mtp_ratio_second_order_read.py` | the declared readings, the decision, the pilot rule |
-| `tests/unit/test_mtp_ratio_second_order_law.py` | 19 fast tests (about 30 s on 4 cores) |
+| `tests/unit/test_mtp_ratio_second_order_law.py` | 23 fast tests (about 30 s on 4 cores) |
 
 `lawh/matched_constants.py` computes the sizing rule's matched-law constants from the Stage 2, 3
 and 4 artifacts; the reader holds them as `MATCHED`.
@@ -117,15 +118,29 @@ with these changes:
   (Cov(P_n D0, R) < 0): on the matched law net(H1) = -0.075 at 2,000 against the oracle's 0.025
   (pass probability 0.001). Rev 2's `net(H2) - max(net(H1), net(H3))` was reading 1 again with a
   0.02 margin and alone set R = 1,200 at 2,000 (about +38 CPU-h); an excess over the oracle is
-  reading 1's job. A run where H2 equals H1 still fails the decision through reading 3.
+  reading 1's job. A run where H2 equals H1 still fails the decision through reading 3 at 8,000
+  (if the old default misses it there; the pilot checks this, below), not at 2,000.
 - **Guards and detectors (round 1 S4).** Readings 1 and 4 have no power against the old default
   on either law; they guard against a remedy that adds variance. Reading 1 stays one-sided.
-  Readings 3 (the curve at both sizes, the SE interval at 8,000) and 2 detect the defect.
-- **H4's net at 2,000** gates or is reported per Eric's choice (decision card in the law H
-  thread); until he answers, `H4_NET_SMALL_GATED = False` (reported).
+  Reading 3 at 8,000 (curve and SE interval) and reading 2 are the gated detectors.
+- **Scope (plan rev 3).** Reading 3 at 2,000, curve and SE interval, is reported on H2 and H4.
+  Reading 1 gates H2 at both sizes and H4 at 8,000; H4's net at 2,000 is reported (this settles
+  the earlier H4 card). Readings 2 and 5 are unchanged. No margin changes.
 - **Reported:** the median dose-candidate weight in the moving plans' node-2 ensembles of H1, H2
   and H4 (the natural plan's ensemble, which has nothing to learn, is left out).
 - Every bootstrap has its own seed offset (round 1 N2).
+
+**Decision (rev 6).** Gated: on H2, reading 1 at both sizes, reading 2, readings 3 and 4 at
+8,000, reading 5 at both sizes; on H4, readings 1, 3 and 4 at 8,000. Everything else is reported.
+All gated readings pass: the default change goes ahead. A failure is written up and returned to
+Eric, not rerun.
+
+**Disclosure.** This scope was set after H2 draws were seen: the round-1 review's probes found
+that at 2,000 the new default's node-2 ensemble mostly picks the grouped lasso (weight 1.0 in 7
+of 10 fits), so H2 sits within 0.01 of H1's curve. Under rev 5, reading 3 at 2,000 would have
+failed. No law H draw of the full run exists yet, and the pilot (H1 and H3 only) has not been
+read. The plan's rev 3 gives the reason: the default change claims help at large n and no harm at
+small n, and reading 5 tests the second at 2,000.
 
 ## Records and refusals (round 2 S4 to S6)
 
@@ -160,13 +175,15 @@ The family product could never reach 0.90: the eight SE-ratio intervals alone ca
    probability rises with D, so D = 0 sizes as if the old default sat at the oracle's net
    (1,600 at 2,000 at the matched noise).
 3. **Target.** Every margin reading of an arm pair (H1-H3, H4-H5) and size passes with
-   probability at least 0.95. The SE-ratio intervals are fixed-level 99% tests whose false-fail
+   probability at least 0.95. Sized readings (rev 6): H1-H3 at 2,000, reading 1's net and
+   reading 5's net; at 8,000, readings 1, 3's curve, 4 and 5's net; H4-H5 at 8,000, readings 1, 3's
+   curve and 4. H4-H5 at 2,000 has no gated reading and runs at 400. The SE-ratio intervals are fixed-level 99% tests whose false-fail
    rate does not move with R, so they are not sized; together they false-fail at most about 4%
    on H2. Reading 2 is not sized (matched-law ratio 3.8 against a floor of 2).
 4. **R** per arm pair and size is the smallest of 400, 800, 1,200 and 1,600 that meets the
    target. At the matched law's own noise, with D = 0.08 at 2,000 and 0.02 at 8,000 (below the
    matched law's own distances, 0.10 and 0.03), it gives H1-H3 400 at both sizes, and
-   H4-H5 400 at 2,000 (its net reported) and 800 at 8,000 (H4's net 0.905 at 400, with 4c's
+   H4-H5 400 at 2,000 (nothing gated) and 800 at 8,000 (H4's net 0.905 at 400, with 4c's
    +0.0325 gap carried to 8,000). If 1,600 is not enough, the pilot result goes to Eric.
 
 ## Pilot (declared)
@@ -177,6 +194,10 @@ the noise ratio there, round 2 S2). Read by
 
 - **Sees the defect** when H3's median curve / var(D0) on `scale` at 2,000 minus H1's is at
   least 0.08 (`up` and 8,000 reported, with H3's check 0).
+- **The 8,000 detector (rev 6).** Since reading 3 gates at 8,000 only, the pilot reports whether
+  H1's median curve on `scale` at 8,000 is more than 0.05 from H3's, so that the old default would
+  fail reading 3 there. If it is not, no gated curve reading detects the defect on this law, and
+  the pilot result goes to Eric before the freeze.
 - **Size** the full run by the rule above.
 - If the law does not see the defect, it is redesigned once (a stronger scale or a sharper
   mixture) and re-piloted. The law is then frozen; no H2 or H4 draw comes before.
