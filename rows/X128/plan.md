@@ -1,6 +1,6 @@
 # X128 plan: rename `variable_importance` to `rank_exposures`
 
-Rev 1, 2026-11-29
+Rev 2, 2026-11-29
 
 Base: cleverly-tmle `main` @ 3adb64f (after X125, #875 and #888). Branch
 `claude/project-thread-4ap9ln`. Not a roadmap item: a rename with a docs review, no new method,
@@ -38,8 +38,9 @@ Ships, in one cleverly-tmle PR:
 | `VARIABLE_IMPORTANCE_STUDY` (value `"variable-importance"`) | `EXPOSURE_RANKING_STUDY`, value unchanged | constant names the claim's owner; the value is the study slug (below) |
 | summary title `IMPORTANCE_TITLE = "Variable importance"` (`_summary/vocabulary.py:3711`) | `EXPOSURE_RANKING_TITLE = "Exposure ranking"` | user-visible heading |
 | prose "a variable-importance run" in docstrings and refusal messages (`assessment.py`, `plotting/_diagnostics.py:1040`, `plotting/_confounding.py:1415`, `_importance_assessment.py:517`, `validation/_refute_checkpoint.py`, `estimators/tmle.py`, `datasets/discharge_practices.py`) | "an exposure ranking" / "a `rank_exposures` run" | user-visible text |
-| unit test files `tests/unit/test_variable_importance*.py` and test names | `test_rank_exposures*.py`, names to match | |
+| unit test files `tests/unit/test_variable_importance.py`, `_max_t`, `_plan`, `_retention` and test names | `test_rank_exposures*.py`, names to match, every docs citation of their paths updated | `test_variable_importance_design.py` keeps its name: it tests the kept study's design, as `test_option_stopping_*_design.py` do |
 | user guide `docs/user-guide/variable-importance.md` | `docs/user-guide/rank-exposures.md` | page name follows the function; its title is already "Rank candidate exposures" |
+| private helpers `_importance_summary`, `_importance_replayability`, the sweep helpers `fit_variable_importance*`, the summary-fixture cases `"importance*"` and `read_importance` | `exposure_ranking` forms | no confusable word left in the tree outside the kept study keys |
 | `docs/technical-reference/validation-methods.md#variable-importance` section | heading "Exposure ranking" (anchor `#exposure-ranking`) | |
 
 **No deprecated alias.** The package is beta (0.2.9 on PyPI), and `CLAUDE.md` forbids deprecated
@@ -56,8 +57,8 @@ written at release time, `docs/development/releases.md`).
 `tests/studies/variable_importance*.py` (named in the manifest's `study_module_sha256` and gated
 for completeness by `tests/unit/test_study_provenance.py`), its clause-binding keys
 (`tests/canonical/clause-bindings.csv:2142-2159`), and its evidence page file
-`docs/technical-reference/method-evidence/variable-importance.md` (every evidence page is named by
-its slug). Renaming any of these rewrites committed artifact bytes or the hashes of what ran,
+`docs/technical-reference/method-evidence/variable-importance.md` (kept beside the slug so its
+links stay stable; no test requires the stem to equal the slug). Renaming any of these rewrites committed artifact bytes or the hashes of what ran,
 which `CLAUDE.md` forbids, or needs a regeneration, which a rename must not trigger. They take the
 new name at the study's next regeneration for another reason; the plan records that here, not as
 a new row. What does change on the study side, all result-neutral:
@@ -73,7 +74,15 @@ a new row. What does change on the study side, all result-neutral:
   entry is needed; the study module list is unchanged, so `test_study_provenance.py` is unaffected;
 - the `IMPLEMENTATIONS["cleverly-variable-importance"]` display text and the
   `descriptions.py:13114` comment;
-- `src/cleverly/_support_rows.py:7405` exemption text (the key stays the slug).
+- `src/cleverly/_support_rows.py:7405` exemption text (the key stays the slug);
+- the support notes that name the study (`exposure_ranking_support`) print the slug as a code id,
+  "the `variable-importance` study", so a reader sees an identifier, not the old method name;
+- the evidence page's generated accuracy table is re-rendered with
+  `python -m tests.studies.evidence.document --slug variable-importance` after the
+  `IMPLEMENTATIONS` text changes (a page render from committed artifacts, not a rerun);
+- the validation-grid row (`method-evidence/validation-grid.md`) takes the new record name
+  exactly and moves to its case-folded place within "Intervals, bands and the bootstrap", after
+  "default simultaneous bands ...".
 
 Other studies' manifests record `src/cleverly/variable_importance.py` among the package sources
 that ran (`tests/canonical/tmle3/manifest.json:629` and about 30 others, plus
@@ -105,32 +114,34 @@ None changes. The estimand, influence curves and the step-down max-T are untouch
    importance parameter per candidate exposure" becomes "Estimate one causal effect per
    candidate exposure, and rank the candidates by multiplicity-adjusted p-values."
 3. Order of mechanical replacement (so module paths do not become function names): module paths
-   first (`cleverly.variable_importance.` / `.variable_importance import` / `..variable_importance`
-   to `exposure_ranking`), then `variable_importance_plan`, `variable_importance_support`, then the
-   classes, then the bare function name, then the family string. Skip the study slug, the
-   implementation label, the artifact folder, the study module paths and the clause-binding keys
-   (section 1). Every remaining `variable_importance` / `variable-importance` hit after the pass is
-   listed and checked against that keep list.
+   first, only `cleverly.variable_importance` and the relative imports `from .variable_importance`
+   / `from ..variable_importance` in `src/`; then `variable_importance_plan`,
+   `variable_importance_support`, the classes, the bare function name with a negative lookbehind
+   for `studies.`, `studies/`, `canonical/` and `cleverly-`, then the family string. The kept keys
+   (slug, label, folder, study module paths, clause subjects, pilot CSVs, `regenerate.py`) are
+   protected tokens during the pass, and `tests/canonical/**` is excluded from every pass except
+   the comment in `tests/canonical/property_differential.py`. The residual check after the pass is
+   `grep -rIn -i "variable.importance\|\bimportance"`, each hit matched to the keep list.
 
 ## 4. Tests
 
-Renames only, plus two guards:
+Renames only. No new test: `test_every_root_export_is_in_the_python_api` and
+`test_the_object_index_is_an_importable_documented_public_contract`
+(`tests/unit/test_documentation_api.py`) already require each root export to be documented and
+importable, and a list of removed names would keep them in the tree. The implementation review
+greps the tree (section 3, step 3).
 
-- A test that `cleverly` exports `rank_exposures`, `rank_exposures_plan`, `ExposureRankingResult`,
-  `ExposureRankingEntry`, `ExposureRankingFacts` and none of the old names (`hasattr(cleverly,
-  old)` false for each). This is a test of the rename, not a refusal that names the removed
-  keyword, so `CLAUDE.md` allows it. It fails if an alias is reintroduced.
-- A repo-wide scan test is not added (it would have to whitelist the kept study keys and history);
-  instead the implementation review greps the tree (section 3, step 3).
-
-Targeted runs (cloud: targeted only): every renamed `tests/unit/test_rank_exposures*.py`,
-`test_capability_row_sweep.py`, `test_sweep_coverage.py`, `test_plotting_result_matrix.py -k
-exposure`, `test_planned_refits.py`, `test_refute_checkpoint.py`, `test_estimator_contract.py`,
-`test_summary_coverage.py`, `test_support_surfaces.py`, `test_method_evidence.py -k
-variable-importance or title`, `test_study_provenance.py -k variable-importance`,
-`test_documentation_*.py` for the renamed pages and notebook, `test_documentation_prose.py`, the
-files of `tests/unit` that import any renamed name (from the grep), plus ruff and mypy on `src`,
-and `nox -s docs` (the docs CI job builds with `-W`).
+Targeted runs (cloud: targeted only): every `tests/unit/test_*.py` the diff touches (the
+renamed method tests, `test_variable_importance_design.py`, and the 18 importer files the grep
+finds, among them `test_capability_row_sweep`, `test_sweep_coverage`,
+`test_plotting_result_matrix`, `test_planned_refits`, `test_refute_checkpoint`,
+`test_estimator_contract`, `test_summary_coverage`, `test_support_surfaces`), all of
+`test_method_evidence.py`, `test_study_provenance.py`, `test_documentation_links.py`,
+`test_documentation_api.py`, `test_docs_map.py`, `test_docs_impact.py`,
+`test_documentation_prose.py`, `test_documentation_capability_map.py`,
+`test_documentation_runtime.py` (with `-k ranking -m slow` too), ruff over the tree, mypy on
+`src`, and `nox -s docs` (the docs CI job builds with `-W`). The `property-differential` CI job
+runs on any `src/cleverly/` change and should stay neutral.
 
 ## 5. Studies
 
@@ -148,29 +159,31 @@ result class and family are renamed.
 
 Docs review of every page that names the method, fixing names, links and the framing:
 
-- `docs/user-guide/rank-exposures.md` (renamed): new names in code and prose; one added
-  paragraph near the top: each row estimates the effect of intervening on that candidate while
-  holding the adjustment set, which is a causal question; it is not a measure of how much a
-  prediction model relies on a feature (permutation importance, SHAP values and similar answer
-  that question, and a feature can matter to a prediction without any effect of intervening on
-  it). Older TMLE literature calls this target "variable importance"; `cleverly` names it by what
-  it does. No citation is added (no new source read; section 0).
+- `docs/user-guide/rank-exposures.md` (renamed): new names in code and prose; the existing
+  "not a predictive feature-importance score" paragraph (under "What each row estimates") is
+  expanded rather than duplicated: permutation importance and SHAP values describe how much a
+  fitted prediction model relies on a column, and the R functions the evidence page already
+  cites (`tmle3_vim`, `varimpact`) call this causal target "variable importance", which is why
+  `cleverly` names it `rank_exposures`. No claim about the wider literature is made.
 - `docs/user-guide/index.md:45`, `capabilities.md`, `run-time-and-memory.md`,
-  `topics/estimands.md`: names and links.
+  `topics/estimands.md` (link at :14 and the toctree entry at :24): names and links.
 - `docs/examples/ranking-exposures.ipynb`: code cells (`rank_exposures`, `rank_exposures_plan`),
-  markdown links to the renamed page and anchor, and the stored output of the summary cell (its
-  title line, re-centred as the renderer centres it). The notebook is re-executed only if the
-  documentation runtime test compares outputs it cannot match by the edit; its refit cells run
-  under `pytest -q tests/unit/test_documentation_runtime.py -k ranking -m slow` (CLAUDE.md), and
-  `tests/unit/tutorial_semantics/ranking_exposures.py` is updated.
+  markdown links to the renamed page and anchor, and the evidence-table link text (the new record
+  name). The execution stamp hashes every code cell and output
+  (`tests/unit/test_documentation_runtime.py:454-489`, `tests/notebooks.py:222-282`), so the
+  notebook is re-executed with `python scripts/execute_notebook.py` on a committed tree (a
+  hand-edited output or stamp would be a forbidden re-stamp); then
+  `pytest -q tests/unit/test_documentation_runtime.py -k ranking`, with and without `-m slow`.
 - `docs/examples/index.md:275`: link text and anchor.
 - `docs/api/object-index.rst`, `docs/api/results-assessment.md`: the API entries.
-- `docs/technical-reference/validation-methods.md` (section renamed), `scope-and-refusals.md`,
-  `inference.md`, `point-treatment-tmle.md`, `collaborative-tmle.md`, `dr-tmle/theorem.md`,
+- `docs/technical-reference/validation-methods.md` (section renamed, and its internal link at
+  :856), `scope-and-refusals.md`, `inference.md` (:986 link and text), `point-treatment-tmle.md`, `collaborative-tmle.md`, `dr-tmle/theorem.md`,
   `evidence.md`, `index.md`, `method-evidence/index.md`, `method-evidence/validation-grid.md`,
   `method-evidence/variable-importance.md` (title and prose; file name kept, section 1),
-  `references.md:2435, 2440`, `architecture-invariants.md`, `roadmap-delivered.md` (the X125
-  entry keeps its history but names the method by its current name).
+  `references.md:2435, 2440`, `architecture-invariants.md`, `roadmap-delivered.md` (the X125,
+  X114 and X104 entries keep their history but name the method and link the page by their current
+  names). Every `#variable-importance` fragment and every `variable-importance.md` link outside
+  `method-evidence/` is rewritten.
 - `README.md` if it names the method (grep finds none today).
 - `tests/docs_map.py:123, 614-620`: the area's names and paths; `tests/prose-report.md`
   regenerated with `python -m tests.prose --update`, dispositions carried to the renamed page's
@@ -194,7 +207,5 @@ the new names from main.
 
 ## 9. Open questions
 
-1. Name the result `ExposureRanking` rather than `ExposureRankingResult`? Recommended:
-   `ExposureRankingResult`, matching every other result class.
-2. Rename the study slug now by rewriting artifacts? Recommended: no (section 1); it waits for
-   the next regeneration.
+None. Review 1 confirmed `ExposureRankingResult` (every result class carries the suffix) and
+keeping the slug until the study's next regeneration (section 1).
