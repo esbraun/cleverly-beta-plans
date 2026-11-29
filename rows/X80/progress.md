@@ -14,3 +14,14 @@ One dated entry per step, newest last.
   clever covariate as a capped-factor function of the arm; new study `option-ratio-trim-hazard`;
   separable regimens refused. Plan review starts on rev 1 while the paper read runs; the read is
   folded in rev 2.
+- 2026-11-29: local paper read merged (plans #932, `rows/X80/sources.md`): no source defines a
+  quantile trim of the hazard weight. Plan review of rev 1 (`plan-review.md`): amend then
+  implement, 1 blocker (path-engine slot weight dropped the future policy mass), 3 majors.
+  Rev 2 resolves them and folds the read in; a narrow repeat review follows.
+- 2026-11-29: repeat review of rev 2 (`plan-review-2.md`): amend then implement, 0 blockers,
+  2 majors (path-engine identity stated for the slot instead of the prefix-class sum; D2
+  underpowered with no exit for a suspect). Rev 3 resolves all seven findings; a narrow third
+  review follows.
+- 2026-11-29: third review of rev 3 (`plan-review-3.md`): no blocker or major; two minors and two
+  nits fixed in rev 4. The plan review loop is done; implementation starts on cleverly-tmle
+  `claude/project-thread-0era73`.

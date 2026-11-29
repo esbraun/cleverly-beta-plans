@@ -1,0 +1,226 @@
+# Fix-18 law H: the `mtp-ratio-second-order` study declaration
+
+Rev 5, 2026-11-29, answering `lawh-design-review.md` (round 1: queue after fixes; 2 blockers,
+4 should-fix, 2 nits, 1 decision finding), `lawh-design-review-r2.md` (round 2: 1 blocker,
+6 should-fix, 6 nits), `lawh-design-review-r3.md` (round 3, partial: 2 should-fix, 5 nits) and
+`lawh-design-review-r4.md` (round 4: queue as is; 1 should-fix, 5 nits). The pilot runs at
+`b87dbcd`; the reader and the sizing rule below are at `0c170da`, which changes nothing the
+pilot's fits compute. Implements `default-change-plan.md`, "Law H". Code:
+cleverly-tmle branch `claude/fix18-lawh` (on `claude/fix18-default` b28b848), commit `0c170da` (pilot fits at `b87dbcd`):
+
+| file | what |
+| --- | --- |
+| `tests/studies/mtp_ratio_second_order_law.py` | the law, truth, exact EIF, oracle learners |
+| `tests/studies/mtp_ratio_second_order_run.py` | the arms H1 to H5, one LTMLE fit per draw, resumable lanes |
+| `tests/studies/mtp_ratio_second_order_read.py` | the declared readings, the decision, the pilot rule |
+| `tests/unit/test_mtp_ratio_second_order_law.py` | 19 fast tests (about 30 s on 4 cores) |
+
+`lawh/matched_constants.py` computes the sizing rule's matched-law constants from the Stage 2, 3
+and 4 artifacts; the reader holds them as `MATCHED`.
+
+## Law
+
+As the plan states. W1 ~ Bernoulli(1/2), W2 ~ N(0, 1), W3 ~ U(0, 1). At node t the dose is the
+mixture pi N(mu1, sd1²) + (1 - pi) N(mu2, 0.6²), truncated as a whole to [0, 6], with
+pi = expit(0.5 W1 - 0.8 W3), mu1 = 2.0 + 0.8 sin(W2) (+ 0.5 A1 at node 2),
+sd1 = exp(-0.2 + 0.3 W3), mu2 = 3.5 + 0.3 W2² (+ 0.3 A1 at node 2). L2 and Y are the continuous
+law's forms plus 0.3 W2 - 0.4 W3. The node-2 dose does not read L2. Plans act at node 2 only:
+`natural`, `up` (+0.5, held past 5.5), `scale` (x 1.25, held past 5.5).
+
+Node-2 dose: 57% of the mass at or below 4.4 (where `scale` moves), 21% above 5.0 (where `up`
+holds), 7% above 5.5. The true node-2 ratio reaches 10.1 (`up`) and 45 (`scale`) on 10⁶ draws.
+
+**Truths** (`TRUTH`): E[Y] = 0.502351200636 (natural), 0.521168747630 (up), 0.524790518979
+(scale); contrasts +0.01882 and +0.02244. Doubling every order moves them by 5e-12. W2 uses a
+composite Gauss-Legendre rule on the normal density over [-8.5, 8.5], not Gauss-Hermite:
+Hermite at 80 nodes was still 1.4e-8 off, since mu2 = 3.5 + 0.3 W2² leaves [0, 6] near |W2| = 2.9.
+A 10⁷-draw simulation (the sampler's inverse CDFs, independent of the quadrature's density)
+agrees within 4 SE.
+
+**Witnesses.** On the moving region of `scale`, the best per-history quadratic in the dose leaves
+an RMS residual of 0.036 to 0.136 in the true log ratio (0 on the continuous law). The ratio
+satisfies E[r f(A) | h] = E[f(d(A)) | h] to 1e-10 at four histories, and dropping the Jacobian
+(scale) or the hold (up) breaks it by more than 1e-3.
+
+**EIF.** Theorem 2 of Díaz et al. (2023) on the exact nuisances; r1 = 1, so
+D = m2(d(A2), H2) - psi + r2 (Y - m2(A2, H2)). var(D0) per draw is the row variance of the exact
+contrast EIF on the draw's frame; efficiency uses its mean over draws.
+
+## Arms and settings
+
+LTMLE, all three plans in one fit, five outer folds, two learner folds,
+g_bounds (0.001, 1), simultaneous=False, random_state=0, max_iter 100, tol 1e-10.
+
+| arm | outcome regressions | treatment learner |
+| --- | --- | --- |
+| H1 | `CorrectOutcomeH`, `OraclePseudoH` | explicit `SuperLearner(default_library("classification"), n_folds=2, clip (0, 1), n_jobs=1)`, ratio="classifier"; refuses to run if the library names change |
+| H2 | same | None, ratio=None (the new default; the run asserts the classifier route) |
+| H3 | same | `OracleLogOddsH`, ratio="classifier" |
+| H4 | `QuasiBinomialGLM`, `LinearRegression` | None, ratio=None |
+| H5 | same | `OracleLogOddsH` |
+
+Departures from the plan's wording, for the review to accept or reject:
+
+- **Oracles serve all plans in one fit.** `OracleLogOddsH` is a logistic regression on the exact
+  log ratios of both `up` and `scale` (truth: intercept 0, own coefficient 1, other 0), and
+  `OraclePseudoH` least squares on the exact first regressions of all three plans. Each holds the
+  truth in a 3- or 4-parameter model, so the oracle arms' remainder stays O(1/n).
+- **"Correct outcomes"** are `CorrectOutcomeH` (the outcome's exact log-odds terms) and
+  `OraclePseudoH`; law H's first regression has no polynomial form like `RichPseudo`'s.
+
+**Seeds.** `SeedSequence([2026112823, phase, n, replicate])`, phase 1 = pilot and 2 = full, so
+every arm at a given phase, n and replicate fits the same frame (the readings pair by draw), and
+no full-run draw is seen before the freeze.
+
+**Ensembles.** Every fit records each node-2 ratio ensemble's members, weights and CV risks
+(`node2_ensembles`), and refuses to record an H2 or H4 fit whose node-2 ensembles lack the
+`dose_second_order` candidates, or an H1 fit whose ensembles hold them (review S3).
+
+**Cost** (one draw, 1 core). n = 2,000: H1 85 s, H2 86 s, H4 85 s, H3 1 s, H5 0.2 s.
+n = 8,000: H1 297 s, H2 303 s. At R = 400 per size, H1, H2 and H4 cost about 128 CPU-h; each extra
+400 draws of H1 and H2 at 2,000 adds about 19 CPU-h. The pilot (both sizes) costs about 5.4 CPU-h.
+
+## Draws of H2 and H4 made before the freeze (review D1)
+
+The plan says no H2 or H4 draw comes before the freeze. These were made, all on frames the full
+run never sees (pilot replicate 0, or probe seeds outside the `SeedSequence` tree):
+
+- the rev-1 timing check: H2 and H4 on pilot replicate 0 at 2,000, and H2 on pilot replicate 0
+  at 8,000 (timing only). curve / var(D0) on `scale`: H1 0.896, H2 0.922, H3 1.136, H4 0.922;
+- the round-1 design review's probes: 4 H2 draws at 2,000 and 1 at 8,000 on seeds
+  `7_770_000 + ...`. At 2,000 the node-2 ensemble gave the grouped lasso weight 1.0 in 7 of 10
+  fits, the dose candidates' CV log loss sat 0.002 to 0.005 above the lasso's, and H2's curves
+  sat within 0.01 of H1's. At 8,000 the candidates took 0.34 to 0.77 of the weight.
+
+So at 2,000 the new default (b28b848) is close to the old one on law H. The law is not redesigned
+for this: the pilot's only redesign trigger is that H1 fails to show the defect. The Fix-18 thread
+is deciding with Eric whether to change the candidate, tuned on the matched law only; no further
+H2 or H4 draw is made on law H until it sends the commit to freeze.
+
+## Oracle stop (round 1 S1, round 2 S3)
+
+Stage 4's check 0 on H3 and H5 at each size and contrast: Var(R)/V <= 0.03 and |mean R| / sqrt(V)
+<= 0.05. Their SE-ratio 99% interval is reported, not gated: H3 and H5 correlate at 0.999, so it
+would stop a correct oracle 3 to 6% of the time. If the stop fires, nothing is read; the oracle
+is diagnosed and the finding goes to Eric before any rerun. The review's probes put H3 at
+0.013 / 0.003 and |mean R| / sqrt(V) at most 0.022.
+
+## Readings (changes to the plan's list)
+
+The reader (`mtp_ratio_second_order_read.py`, docstring) implements the plan's readings 1 to 6
+with these changes:
+
+- **Reading 5, net (round 1 B1, round 2 S1).** `|net(H2) - net(H3)| - |net(H1) - net(H3)| <= 0.02`,
+  margin unchanged: H2 no farther from the oracle's `net` than the old default, the form the
+  plan already uses for the SE-ratio part of reading 5. The plan's `net(H2) - net(H1) <= 0.02`
+  fails the remedy Stage 4 accepted, because the old default's `net` sits below the oracle's
+  (Cov(P_n D0, R) < 0): on the matched law net(H1) = -0.075 at 2,000 against the oracle's 0.025
+  (pass probability 0.001). Rev 2's `net(H2) - max(net(H1), net(H3))` was reading 1 again with a
+  0.02 margin and alone set R = 1,200 at 2,000 (about +38 CPU-h); an excess over the oracle is
+  reading 1's job. A run where H2 equals H1 still fails the decision through reading 3.
+- **Guards and detectors (round 1 S4).** Readings 1 and 4 have no power against the old default
+  on either law; they guard against a remedy that adds variance. Reading 1 stays one-sided.
+  Readings 3 (the curve at both sizes, the SE interval at 8,000) and 2 detect the defect.
+- **H4's net at 2,000** gates or is reported per Eric's choice (decision card in the law H
+  thread); until he answers, `H4_NET_SMALL_GATED = False` (reported).
+- **Reported:** the median dose-candidate weight in the moving plans' node-2 ensembles of H1, H2
+  and H4 (the natural plan's ensemble, which has nothing to learn, is left out).
+- Every bootstrap has its own seed offset (round 1 N2).
+
+## Records and refusals (round 2 S4 to S6)
+
+Each line records the cleverly-tmle commit and the candidate levels (`DOSE_SECOND_ORDER_C`, or
+null if the constant is gone). The reader takes the commit on its command line and refuses a line
+written at another; it also refuses two paired arms whose replicate was fitted on different
+frames (their `P_n D0` and var(D0) differ). The candidate check reads the library the route
+resolved, members whose fit raised included (`failed` is recorded), so one failed candidate fit
+does not stop a lane on every resume.
+
+## Sizing the full run (round 1 B2, round 2 B1 and S2; replaces the plan's "raise R if the family is under 0.90")
+
+The family product could never reach 0.90: the eight SE-ratio intervals alone cap it at
+0.99⁸ = 0.92. The rule now, read by `size()` from the pilot:
+
+1. **Noise.** Each margin reading's X-minus-O SD at R = 400 is the matched law's, from its 400
+   pairs (`MATCHED`: net 0.0242 / 0.0133, curve 0.0121 / 0.0077 at 2,000 / 8,000, efficiency
+   0.0138 at 8,000, reading 5's net 0.0294 / 0.0197, H4's net 0.0224). Each is multiplied by
+   law H's noise ratio at that size, floored at 1: the pilot's bootstrap SD of H1 minus H3 over
+   its 50 pairs, divided by the mean of the same SD over the matched law's 8 disjoint 50-draw
+   blocks (Stage 2 against 4g at 2,000: net 0.0909, curve 0.0322, efficiency 0.0727; Stage 3
+   against 4e at 8,000: 0.0780, 0.0138, 0.0728). One block's SD varies by 15 to 30% around the
+   mean, so a single block as the denominator misses the target in 6 of 8 cases; the floor keeps
+   a pilot that happens to look quiet from shrinking R. `up` is predicted as `scale`.
+2. **Gaps.** The matched law's Stage 4 gaps (net -0.0067 / -0.0085, curve -0.019 / +0.005,
+   efficiency -0.009, H4 net +0.0325). Reading 5's statistic |u| - |v| (u = net(X) - net(O),
+   v = net(H1) - net(O)) is folded, so its pass probability is simulated (200,000 draws), not
+   read off a normal (round 4 S1): u is normal at the matched gap with the matched noise, v
+   normal at D with the pilot analogue's H1-minus-O noise rescaled from 50 draws to R, the two
+   independent. D is the pilot's lower bound on |net(H1) - net(H3)|: the estimate less one
+   bootstrap SD, at least 0, the smaller of the two contrasts' (round 3 S1). The pass
+   probability rises with D, so D = 0 sizes as if the old default sat at the oracle's net
+   (1,600 at 2,000 at the matched noise).
+3. **Target.** Every margin reading of an arm pair (H1-H3, H4-H5) and size passes with
+   probability at least 0.95. The SE-ratio intervals are fixed-level 99% tests whose false-fail
+   rate does not move with R, so they are not sized; together they false-fail at most about 4%
+   on H2. Reading 2 is not sized (matched-law ratio 3.8 against a floor of 2).
+4. **R** per arm pair and size is the smallest of 400, 800, 1,200 and 1,600 that meets the
+   target. At the matched law's own noise, with D = 0.08 at 2,000 and 0.02 at 8,000 (below the
+   matched law's own distances, 0.10 and 0.03), it gives H1-H3 400 at both sizes, and
+   H4-H5 400 at 2,000 (its net reported) and 800 at 8,000 (H4's net 0.905 at 400, with 4c's
+   +0.0325 gap carried to 8,000). If 1,600 is not enough, the pilot result goes to Eric.
+
+## Pilot (declared)
+
+50 draws each of H1 and H3 at n = 2,000 and at n = 8,000, phase `pilot` (the 8,000 draws measure
+the noise ratio there, round 2 S2). Read by
+`python -m tests.studies.mtp_ratio_second_order_read pilot DIR COMMIT`:
+
+- **Sees the defect** when H3's median curve / var(D0) on `scale` at 2,000 minus H1's is at
+  least 0.08 (`up` and 8,000 reported, with H3's check 0).
+- **Size** the full run by the rule above.
+- If the law does not see the defect, it is redesigned once (a stronger scale or a sharper
+  mixture) and re-piloted. The law is then frozen; no H2 or H4 draw comes before.
+
+Cost: about 5.4 CPU-h (H1 50 x 85 s and 50 x 297 s; H3 seconds), about 1.5 hours on 4 cores.
+
+## Round 1 answers
+
+| finding | answer |
+| --- | --- |
+| B1 reading 5's net fails a working remedy | fixed as above; synthetic test with H1's net below the oracle's |
+| B2 the sizing rule cannot pass | replaced by the per-reading rule above; test that it sizes the matched law at its own noise |
+| D1 the new default is the old one at 2,000 | recorded above; sent to the Fix-18 thread, which owns the candidate |
+| S1 oracle stop | added, with a test |
+| S2 phase and completeness | the reader refuses another phase, arm or size, a duplicate and a set other than 0..R-1; the driver refuses to resume into a file of another arm, phase or size; tests |
+| S3 candidates unchecked | recorded per draw and asserted in `fit` |
+| S4 reading 1 one-sided | kept one-sided; declared as a guard |
+| N1 cost placeholders | filled |
+| N2 shared bootstrap seeds | each reading has its own offset |
+
+## Round 2 answers
+
+| finding | answer |
+| --- | --- |
+| B1 the noise-ratio denominator is one block | mean over the 8 blocks, at each size, floored at 1; test that a quieter law cannot lower R and a louder one raises it |
+| S1 reading 5 is reading 1 with a 0.02 margin | distance form, as above; synthetic tests that it passes a remedy when H1 sits below the oracle and fails one farther from the oracle than H1 |
+| S2 the 8,000 rows reuse the 2,000 ratio | 50 draws of H1 and H3 at 8,000 added to the pilot |
+| S3 the oracle stop's SE part false-stops | gated on the remainder only, the SE interval reported; what follows a stop is stated |
+| S4 the candidate check misses failed fits | reads the resolved library (`attempted`, `failed` recorded); unit test of `check_ensembles` |
+| S5 the natural plan dilutes the candidate weight | left out of the reported median |
+| S6 no commit in the rows | commit and candidate levels in every line; the reader requires one commit |
+| nits | tests for the fit refusals and for readings 2 and 5 failing; the seed test covers 1,600 replicates; the pilot reports H3's check 0; the reader checks paired frames. The full run's R comes from the pilot's `size` output, written into the full-run brief |
+
+## Round 3 answers
+
+| finding | answer |
+| --- | --- |
+| S1 reading 5's predicted gap is the matched law's | taken from the pilot's own lower bound on |net(H1) - net(H3)|; test that no distance raises R |
+| S2 lanes depend on `nproc` | the brief fixes L = 4 |
+| nits | the block spread is stated as 15 to 30%; the reader refuses a commit prefix under 7 characters; stale cost text fixed. Checked by hand: `diagnostics_.failed` holds member names (`super_learner.py:374`), the brief's commands match the CLI, `DOSE_SECOND_ORDER_C` exists (`library.py:117`), 19 fast tests, ruff and mypy pass |
+
+## Round 4 answers
+
+| finding | answer |
+| --- | --- |
+| S1 reading 5's sizing | the folded statistic is simulated at the pilot's lower bound D (the smaller of the two contrasts'); step 4 corrected; tests of `size` at a matched-like D and at D = 0, and of `pilot()` on a synthetic pilot |
+| nits | the reader refuses lines whose commit is `unknown`; a lane drops a cut last line on resume (test); tests that an SE-only miss does not stop an oracle and that a lane refuses another run's file; the foreground sleep-and-check loop is the keepalive rule of guide/studies.md, kept; the width filter is checked live (5 width-6, 10 width-8 node-2 fits) |
