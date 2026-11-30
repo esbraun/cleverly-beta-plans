@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 12, 2026-11-30
+Rev 13, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -496,9 +496,15 @@ restatement leaves a step open (`sources-local.md` sec. 2).
     option recommended to Eric; a later rev records a different choice): the point `subset`
     verdict becomes a reading. `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1, so the
     scalar test on a point fit prints `rho`, its interval and p-value with `passed` `None` and a
-    `withheld` that names the pilot. The longitudinal and continuous-survival `subset` rows keep
-    their verdicts until a pilot of the same kind measures them; that pilot is a follow-up
-    reported to the coordinator, not part of this row. The refuter-calibration study's artifacts
+    `withheld` that names the pilot. A pilot of the same kind on the longitudinal rows (rev 13,
+    at the coordinator's request) used a two-node law with nonlinear outcome regressions and
+    treatment models made correct by basis columns, at `n = 2500` so covariates per row stay
+    under the rows' 0.003 cap: SDR (cell S1) was valid (bias 0.04 SD, SE ratio 0.964, coverage
+    0.946) and its licensed verdict rejected 76 of 600 data sets (0.127) against 0.045 on law E,
+    so `_LONGITUDINAL_READINGS` drops `subset` too. SequentialIPW (cell B2) rejected 0.085, but
+    its SE ran 11% short there, so it is not a clean case. `_subset_record` takes
+    `reading_only`, which `refute.py`'s point and longitudinal path always sets; only the
+    continuous-time survival path keeps a subset verdict, until its pilot (running) reads it. The refuter-calibration study's artifacts
     are not regenerated: its subset size and power cells stay registered as readings of that
     law.
 - The `refute` default stays 20 refits at one fraction. The subsample is of units, or of clusters
@@ -667,7 +673,7 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
 | `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
 | `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`), which also raises the non-TMLE `API_REDIRECTION` for `learned_plasmode` and the tuple `subset_fraction`; the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
-| `src/cleverly/validation/_interpretation.py:1191-1197` | `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1 (section 2.2, the scalar default), so no point row licenses a subset verdict; `refute.py`'s `_subset_record` then names the pilot in `withheld` for a point fit |
+| `src/cleverly/validation/_interpretation.py` | `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1, and `_LONGITUDINAL_READINGS` drops it (section 2.2, the scalar default), so no point or longitudinal row licenses a subset verdict; `refute.py`'s `_subset_record(reading_only=True)` names the pilots in `withheld` and its scope sentence |
 | `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
 | `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode`. The ladder's `subset` checkpoint is roadmap item X130 (A2): `subset` draws from the call's shared generator and keeps estimate and SE pairs rather than stored refit records, so a resumable ladder needs its own seeds and records. Part A ships the ladder without it, and the roadmap row names the resume test |
 | `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
@@ -745,9 +751,10 @@ vanish at the truth.
     The interval is the chi-square interval. The small rung is skipped below `n = 800`. The default
     call (0.7, 20 refits) keeps its refits; on a point fit it gives no verdict (section 2.2). A
     tuple `subset_fraction`, the one-rung `(0.7,)` included, gives no verdict: the ladder's record
-    has `passed` `None` and its `withheld` says the ladder is a reading. The scalar `subset` on a T1-configured point fit has `passed` `None`
-    and a `withheld` naming the pilot; a scalar `subset` on a fit a longitudinal row covers keeps
-    its pass or fail. A tuple `subset_fraction` on an `LTMLE` fit and on a Part D
+    has `passed` `None` and its `withheld` says the ladder is a reading. The scalar `subset` on a T1-configured point fit, and on a longitudinal fit
+    that a row covers, has `passed` `None` and a `withheld` naming the reading. A mutation
+    control calls `_subset_record` with the same licensed resolution with and without
+    `reading_only` and sees the verdict only without it. A tuple `subset_fraction` on an `LTMLE` fit and on a Part D
     family raises the X130 `IMPLEMENTATION_GAP`, and the scalar `subset` still runs on both. The
     small rung is labelled nearer `b/n -> 0` only when `b <= 0.1 n`.
 14. **Drift mechanism.** `_TrainingShare` fits on the declared share, stratifies every class,
