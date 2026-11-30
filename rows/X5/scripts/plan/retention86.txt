@@ -1,0 +1,1 @@
+g2+b1 iie prediction 0.396; kept must fail at the engine pilot 0.15; P(discriminated) at R = 2,000 1.0000

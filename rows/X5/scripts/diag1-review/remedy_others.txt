@@ -1,0 +1,18 @@
+S0 n=2000 draws=400; MC SE in brackets (bootstrap for the SE ratio, binomial for coverage, 1/sqrt(R) for bias/SD)
+ arm study: 400 fits, 0 errors; re-implementation vs engine max |diff| 0.0e+00; max |mean IC| tmle 8.9e-13 wtd 1.4e-12
+  theta10  tmle 1.007(0.036) cov 0.955(0.010) b/SD -0.044(0.050) | a_untIC 1.008(0.035) cov 0.955(0.010) b/SD -0.044(0.050) | wtd 0.999(0.033) cov 0.953(0.011) b/SD -0.044(0.050) | onestep 0.997(0.034) cov 0.953(0.011) b/SD -0.044(0.050)
+  nde      tmle 0.960(0.043) cov 0.938(0.012) b/SD +0.024(0.050) | a_untIC 0.961(0.041) cov 0.938(0.012) b/SD +0.024(0.050) | wtd 0.955(0.037) cov 0.935(0.012) b/SD +0.023(0.050) | onestep 0.954(0.038) cov 0.935(0.012) b/SD +0.023(0.050)
+  nie      tmle 0.970(0.036) cov 0.932(0.013) b/SD -0.031(0.050) | a_untIC 0.971(0.034) cov 0.935(0.012) b/SD -0.031(0.050) | wtd 0.950(0.036) cov 0.932(0.013) b/SD -0.030(0.050) | onestep 0.946(0.034) cov 0.932(0.013) b/SD -0.029(0.050)
+  nte      tmle 0.941(0.037) cov 0.935(0.012) b/SD +0.008(0.050) | a_untIC 0.941(0.038) cov 0.935(0.012) b/SD +0.008(0.050) | wtd 0.941(0.037) cov 0.935(0.012) b/SD +0.008(0.050) | onestep 0.941(0.038) cov 0.935(0.012) b/SD +0.008(0.050)
+Sv n=2000 draws=400; MC SE in brackets (bootstrap for the SE ratio, binomial for coverage, 1/sqrt(R) for bias/SD)
+ arm study: 400 fits, 0 errors; re-implementation vs engine max |diff| 0.0e+00; max |mean IC| tmle 1.1e-12 wtd 1.7e-12
+  theta10  tmle 1.031(0.036) cov 0.965(0.009) b/SD +0.044(0.050) | a_untIC 1.034(0.032) cov 0.973(0.008) b/SD +0.044(0.050) | wtd 1.006(0.033) cov 0.963(0.009) b/SD +0.042(0.050) | onestep 0.998(0.032) cov 0.958(0.010) b/SD +0.042(0.050)
+  ide      tmle 0.993(0.034) cov 0.948(0.011) b/SD +0.030(0.050) | a_untIC 0.995(0.034) cov 0.950(0.011) b/SD +0.030(0.050) | wtd 0.978(0.034) cov 0.945(0.011) b/SD +0.030(0.050) | onestep 0.972(0.033) cov 0.943(0.012) b/SD +0.030(0.050)
+  iie      tmle 1.032(0.036) cov 0.955(0.010) b/SD -0.046(0.050) | a_untIC 1.037(0.033) cov 0.950(0.011) b/SD -0.046(0.050) | wtd 0.987(0.033) cov 0.948(0.011) b/SD -0.045(0.050) | onestep 0.975(0.033) cov 0.948(0.011) b/SD -0.046(0.050)
+  ite      tmle 0.997(0.035) cov 0.945(0.011) b/SD +0.007(0.050) | a_untIC 0.996(0.035) cov 0.943(0.012) b/SD +0.007(0.050) | wtd 0.996(0.035) cov 0.943(0.012) b/SD +0.006(0.050) | onestep 0.995(0.035) cov 0.943(0.012) b/SD +0.005(0.050)
+S_cont n=2000 draws=400; MC SE in brackets (bootstrap for the SE ratio, binomial for coverage, 1/sqrt(R) for bias/SD)
+ arm study: 400 fits, 0 errors; re-implementation vs engine max |diff| 0.0e+00; max |mean IC| tmle 1.0e-12 wtd 1.5e-12
+  theta10  tmle 1.018(0.036) cov 0.950(0.011) b/SD +0.042(0.050) | a_untIC 1.032(0.035) cov 0.953(0.011) b/SD +0.042(0.050) | wtd 1.028(0.035) cov 0.963(0.009) b/SD +0.031(0.050) | onestep 1.022(0.034) cov 0.960(0.010) b/SD +0.030(0.050)
+  ide      tmle 0.975(0.038) cov 0.943(0.012) b/SD +0.039(0.050) | a_untIC 0.985(0.038) cov 0.950(0.011) b/SD +0.039(0.050) | wtd 0.985(0.033) cov 0.945(0.011) b/SD +0.030(0.050) | onestep 0.982(0.037) cov 0.943(0.012) b/SD +0.029(0.050)
+  iie      tmle 1.018(0.044) cov 0.958(0.010) b/SD -0.052(0.050) | a_untIC 1.034(0.045) cov 0.955(0.010) b/SD -0.052(0.050) | wtd 1.024(0.039) cov 0.960(0.010) b/SD -0.041(0.050) | onestep 1.020(0.042) cov 0.958(0.010) b/SD -0.040(0.050)
+  ite      tmle 0.960(0.032) cov 0.945(0.011) b/SD +0.003(0.050) | a_untIC 0.961(0.032) cov 0.945(0.011) b/SD +0.003(0.050) | wtd 0.961(0.034) cov 0.950(0.011) b/SD +0.001(0.050) | onestep 0.960(0.032) cov 0.948(0.011) b/SD +0.001(0.050)

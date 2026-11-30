@@ -1,6 +1,6 @@
 # X2 plan: replicate-weight designs
 
-Rev 6, 2026-11-29
+Rev 6.1, 2026-11-30 (X129 learner policy, plans #1107: no support row names a learner class; config B keeps its ensemble, which certifies nothing)
 
 Code read at cleverly-tmle `main` = `305c37ce3` (branch `claude/project-thread-xe2yph`). Every
 `file:line` below is at that commit. Sources: `rows/X2/sources.md` (cloud reading: Kolenikov 2010,
@@ -754,8 +754,9 @@ The derived groups and fold rule read only the design. They add no index.
     or unbalanced within strata. A fit whose `n_folds` was reduced to $\min_hn_h$ takes none.
   - The four readers of the dependence tier (review F11), each with a test in T17:
     - `_adaptive_qualifiers` (`:838-850`) keeps `dependence == "t"`, so the X54 (h)
-      `adaptive_nuisance` qualifier does not attach to replicate fits. The replicate rows name
-      their learner classes directly: S1 config B registers the adaptive Super Learner.
+      `adaptive_nuisance` qualifier does not attach to replicate fits. The replicate rows key the
+      configuration only and name no learner class (X129, `guide/decisions.md` 2026-11-29): S1
+      config B is the adaptive arm and certifies no learner.
     - The shown-reason builder (`:1965-1975`) maps `replicate_below_floor` to a new sentence:
       "This fit's design has {df} degrees of freedom, below the {floor} the registered replicate
       study measures."
@@ -897,8 +898,9 @@ The targets, recomputed by the design test from the pilot before the declaration
   learner rule. The treatment learner stays correct.
 - **B**: cross-fitted with PSU-balanced folds, `strata=` declared, `n_folds=5`, which gives
   $V=n_h$. The outcome learner is `SuperLearner([LinearRegression(),
-  HistGradientBoostingRegressor(max_depth=2, max_iter=50)])` per arm, the treatment learner is
-  logistic, and `q_bounds` is declared from the law (the 1e-7 quantile of $|Y|$, computed in the
+  HistGradientBoostingRegressor(max_depth=2, max_iter=50)])` per arm (the adaptive arm; it
+  certifies no learner, and the default library, allowed but not required by plans #1107, measured
+  5 to 15 times slower per fit), the treatment learner is logistic, and `q_bounds` is declared from the law (the 1e-7 quantile of $|Y|$, computed in the
   design test).
 
 **Cells** ($m=20$ units per PSU).
@@ -1153,12 +1155,15 @@ plot as in 6.1.
   - qualifier `unbalanced_psu_folds`.
 - **Support rows** (`src/cleverly/_support_rows.py`), registered by S1 for the point TMLE ATE
   with weighting `"fixed"` and dependence `"replicate"`:
-  - (L), `in_sample`, GLM learners: BRR, Fay, JKn, bootstrap;
-  - (L), `stacked` with the adaptive Super Learner: BRR, Fay, JKn, bootstrap, JK1;
+  - (L), `in_sample`: BRR, Fay, JKn, bootstrap (measured with correctly specified GLMs; in-sample
+    fits whose nuisances are not Donsker read experimental under X129's B2 gate, not under a
+    learner pin);
+  - (L), `stacked` (measured with an adaptive ensemble): BRR, Fay, JKn, bootstrap, JK1;
   - (L), `"estimated"` weighting: BRR, stacked (cell P);
-  - (R), `in_sample`, GLM learners: BRR, Fay, JKn.
+  - (R), `in_sample`: BRR, Fay, JKn, under (R)'s theory gate (every nuisance parametric by
+    `learner_family` or a declared marker, a kind-1 gate X129 keeps).
 
-  S2 registers LTMLE, in sample, GLM: (L) BRR and JKn, and (R) BRR and JKn. Every other
+  S2 registers LTMLE, in sample (measured with GLMs): (L) BRR and JKn, and (R) BRR and JKn. Every other
   composition reads experimental.
 
 ## 7. Docs

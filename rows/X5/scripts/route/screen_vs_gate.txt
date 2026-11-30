@@ -1,0 +1,19 @@
+true SE ratio, implied coverage: P(screen confirms) | P(run gate passes, R 4,000 / 8,000)
+  1.000  0.9500: confirms 0.001 (stage 2 entered 0.019) | gate 0.999 / 1.000
+  0.990  0.9477: confirms 0.016 (stage 2 entered 0.068) | gate 0.993 / 1.000
+  0.985  0.9465: confirms 0.073 (stage 2 entered 0.136) | gate 0.978 / 1.000
+  0.980  0.9452: confirms 0.221 (stage 2 entered 0.241) | gate 0.946 / 1.000
+  0.975  0.9440: confirms 0.436 (stage 2 entered 0.352) | gate 0.882 / 0.997
+  0.970  0.9427: confirms 0.643 (stage 2 entered 0.430) | gate 0.779 / 0.984
+  0.965  0.9414: confirms 0.805 (stage 2 entered 0.429) | gate 0.637 / 0.941
+  0.960  0.9401: confirms 0.913 (stage 2 entered 0.350) | gate 0.472 / 0.834
+  0.950  0.9374: confirms 0.991 (stage 2 entered 0.120) | gate 0.179 / 0.417
+  0.940  0.9346: confirms 1.000 (stage 2 entered 0.016) | gate 0.036 / 0.081
+SE ratio 1, true coverage: P(screen confirms) | P(run gate passes, R 4,000)
+  0.950: confirms 0.001 | gate 0.999
+  0.947: confirms 0.014 | gate 0.999
+  0.945: confirms 0.088 | gate 0.999
+  0.943: confirms 0.273 | gate 0.999
+  0.940: confirms 0.615 | gate 0.996
+  0.935: confirms 0.944 | gate 0.897
+  0.930: confirms 0.998 | gate 0.461

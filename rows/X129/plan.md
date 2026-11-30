@@ -1,0 +1,368 @@
+# X129 plan: Path B with B2
+
+Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
+minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
+minors; verdict amend then implement). Eric decided on
+2026-11-29 (`guide/decisions.md`) that no support row or study certifies a nuisance learner. The
+theory gates stay, and the Donsker gate covers every in-sample fit. The few-cluster regime gate
+stays, and the library's own constructions stay validated. Assessment: `assessment.md` (rev 2).
+The tools are row X130, outside this plan's scope. Everything here is checked against cleverly-tmle
+main `69f2ff1e7`.
+
+No study reruns. Each change re-keys rows or labels on evidence already committed. Three
+cleverly-tmle PRs merge in order.
+
+**Owner rule (Eric, 2026-11-30, card 2).** The library does not track nuisance estimators:
+"only fundamental parts of estimators or estimators that dont accept arbitrary nuisances should be
+tracked". So there is no measured-failures list and no gate on the library's default learner. The
+two measured learner failures are stated as information. The first is a default-settings
+`HistGradientBoostingClassifier` density, cross-fitted on 40 bins, whose SE was about 4 times the
+empirical SD in the committed probe `reviews/notebook-review/probes/iv-n3/probe_ic.log`. It goes in
+the learned-density row's `limits` and in `point-treatment-tmle.md`. The second is the SNMM
+fixed-size booster from an earlier study draft. It goes in G42's `limits`. The default treatment
+learner (`None`) reads `learned` like any other learned density.
+
+## PR 1: one four-valued learner reading, no learner certificates
+
+### 1.1 The reader
+
+Add `nuisance_class(learner) -> "parametric" | "donsker" | "known" | "adaptive"` to
+`_support.py`.
+
+- `known`: the learner's class declares `cleverly_density = "known"` (the existing marker), or a
+  new `cleverly_learner_family = "known"`. That means it returns the law's exact function.
+- `parametric`: exactly today's `learner_family` set. That is the exact classes
+  `LogisticRegression`, `LinearRegression` and `GLM`, plus the marker `"parametric"`. These are
+  the fits with a regular M-estimator score that a stacked variance can use. `ParametricOutcome`
+  and `ParametricMechanism` join only if the implementation confirms that their stacked score is
+  the one `GLM`'s sites use. Otherwise they read `donsker`.
+- `donsker`: a fit in a class that is Donsker but has no stacked score. It covers the
+  scikit-learn `linear_model` estimators that select a penalty or fit penalized (`Ridge`,
+  `RidgeCV`, `Lasso`, `LassoCV`, `ElasticNet`, `ElasticNetCV`, `LogisticRegressionCV`, `Huber`,
+  `Poisson`, `Gamma`, `Tweedie`), the library's L1 path, and the marker `"donsker"` (HAL under a
+  sectional-variation bound, a monotone fit). It also covers a `Pipeline` of fixed-basis transforms
+  before a `parametric` or `donsker` step. `nuisance_class` has its own tuple of basis
+  transforms, `_DONSKER_BASIS`: `_fixed_basis_transforms` plus `SplineTransformer`, whose knots
+  are read from X only, so the class stays fixed-dimension. `_fixed_basis_transforms` is left
+  unchanged, so the frozen `t`-tier reader does not move. A `SuperLearner` whose
+  explicit library is all `parametric`, `donsker` or `known` reads `donsker`, with a fixed candidate count, recursing into
+  nested learners rather than calling the reader once per candidate.
+- `adaptive`: everything else, including the default library, forests, boosting, networks and any
+  y-dependent transform (`SelectKBest`, a search wrapper).
+
+The conditions go in the docstring. A linear or GLM-link class of fixed dimension p is
+VC-subgraph. With bounded covariates and coefficients bounded with probability tending to 1, it
+has a square-integrable envelope and is Donsker (van der Vaart and Wellner 1996, Sections 2.6 and
+2.10). A finite convex hull of Donsker classes is Donsker. Penalty selection keeps the fit inside
+the class but destroys the regular score, which is why selecting fits read `donsker`, not
+`parametric`.
+
+**Which site reads what.** Each site keeps today's behavior unless its theorem is Donsker.
+
+| site | reads | change |
+| --- | --- | --- |
+| B2 (PR 2), in-sample learned rule C5a (`in_sample_learned_rule_learners`), in-sample density key | `donsker` or better | widens: `donsker` passes |
+| G29 pins, cluster jackknife (`cluster_jackknife.py:323-331`), AdaptiveIPTW `mechanism_learner` and `reduced_learner` (`_support.py:939-944`), X2 replicate refit | `parametric` | none: `learner_family` keeps today's set and stays these sites' reader |
+| `t` tier (`_adaptive_qualifiers`, `nuisance_family`) | today's `nuisance_family` | frozen: `nuisance_family` keeps its current rule, so X54 (l) builds on an unchanged reader |
+| sequential baselines and SNMM `isinstance(GLM)` (`structural.py:1574`, `longitudinal/estimator.py:11438-11515`), OVB limits (`omitted_variable.py:53`), exposure ranking (`exposure_ranking.py:1321-1325`) | their own rules | none, stated in the PR |
+
+`learner_family(x)` becomes `nuisance_class(x) == "parametric"` (mapped back to its two values),
+so one set exists. `nuisance_family` keeps its current rule on top of it. The Donsker argument
+needs a fixed number of candidates in a Super Learner. The influence-curve class needs g bounded
+away from 0, which the fit's `g_bounds` give. Both go in the docstring.
+
+**Study learner classes.** The studies fit their own classes: `QuasiBinomialGLM`, `CellMeans`,
+`CellProbabilities`, `CellMeansBackoff`, `AdditiveLogistic`, `Logistic`, `InteractionLogistic`,
+`HistoryLogistic`, `LastL`, `Oracle*`, `Known*`, `LawResponse`, `LawTreatment`, `SplineHazard`,
+`SplinePseudo`, `FinalOutcome`, and Pipelines. A class with no marker today declares only `"donsker"` or
+`"known"` (an oracle), never a new `"parametric"`. No frozen site reads those values, so the
+`t`-tier qualifiers, the jackknife and AdaptiveIPTW do not move. C5a and the in-sample density
+key do read `donsker`, so a study class newly marked `donsker` can move one of those fits onto a
+row. The churn table (2.3) lists every such fit. A class that already declares `"parametric"` keeps it.
+The PR body lists each class with its value. A class that is truly adaptive gets no marker.
+
+### 1.2 Density route keys
+
+- **In sample**, point (`_support.py:1346`) and longitudinal (`:1582`): `density_learner_family`
+  reads `known` (the law's exact density), `donsker` (a learned density that is `parametric` or
+  `donsker` by 1.1) or `adaptive`. The 17 `known` rows keep `known`, and the 4 `parametric` rows
+  (G40, G61) declare `donsker`. Implementation finding: merging `known` into `donsker` makes
+  `G10.continuous` and `G40.tau2` cover one key, and a fit cannot match two rows. Knowing the
+  density and estimating it are different fits of the estimator, not a learner certificate, so
+  the split stays. The theory claim is that a covered
+  learned density is valid under the product-rate condition. Its SE is conservative only when it is
+  a parametric MLE and Q is misspecified: then the influence function is D minus its projection on
+  g's tangent space. A penalized or tuned density with a misspecified Q leaves
+  P₀(Q − Q₀)(g − g₀)/g first order, so it rests on the rate condition like any other fit. The
+  docstring states both. Witness: on the G40 law, `SplineHazard` and a `LogisticRegressionCV` hazard
+  both land on G40, and a forest leaves it.
+- **Out of fold** (`:1356`, `:1578`): remove `density_learner_signature`. `density_learner` reads
+  `known` or `learned`. `density_bins` reads `rule` (`density_bins=None`) or the declared count.
+  The seven cross-fitted `known` rows keep 320, the count their studies declared
+  (`_support_rows.py:713-714, 4763-4765, 5241-5242, 5801-5803, 5864-5866`), so no row uses
+  `rule` yet. The value exists so that a future default-rule study has a key. The learned-density row declares `learned` with 40
+  bins, as its study declared. The default treatment learner (`None`) reads `learned`.
+
+- **Learned rule in sample (C5a).** `in_sample_learned_rule_learners` (`_support.py:975-988`)
+  emits coarse values for `outcome_learner_family`, `treatment_learner_family` and
+  `rule_learner_family`. A learner whose `nuisance_class` is `parametric`, `donsker` or `known`
+  reads `donsker`. Anything else reads `adaptive`. The `known` treatment value (a declared
+  mechanism) stays where a row declares it. C5a is a Donsker condition, so its rows
+  (`_support_rows.py:1182`, `:1632`) declare `donsker`. The docstring's Returns
+  (`_support.py:970-973`) changes, and so does T43's limits sentence "another parametric learner
+  reads supported" (`_support_rows.py:1190-1192`). The committed study code and tests that hold
+  the old value change with it:
+  - `law.FAMILIES` in `tests/studies/_learned_rule_in_sample_law.py:225-235`;
+  - `learned_rule_in_sample.py:132-135, 193` and `learned_rule_optimal_compositions.py:209`;
+  - `test_learned_rule_in_sample_harness.py:99-119`, `test_learned_rule_in_sample_design.py:241-248`,
+    `test_learned_rule_in_sample.py:616, 655, 664` and `test_learned_rule_ep.py:1038`.
+
+  The fixed or scheduled EP sieve, which `_support.py:983-985` sets to `"parametric"` itself,
+  reads `donsker`. A CV-chosen sieve reads `adaptive`. `test_learned_rule_ep.py:1038` takes the
+  value as a parameter.
+
+  The shared outcome learner `Pipeline(PolynomialFeatures(2, interaction_only),
+  LogisticRegression)` (`tests/unit/_learned_rule_support.py:64-71`) is fixed-dimension, so it
+  reads `donsker`, and T43 now covers it. Three negative witnesses rely on it reading adaptive:
+  `test_learned_rule_ep.py:1041-1045`, `test_learned_rule_contrast.py:481` and
+  `test_learned_rule_refusals.py:262-271`. They switch to a truly adaptive outcome learner, a
+  `DecisionTreeClassifier`, so they keep their adaptive witness instead of flipping their
+  assertions. One new case pins the polynomial pipeline reading `donsker` and matching T43. The
+  docs that state the old value change too: `method-evidence/learned-rule-in-sample.md`,
+  `point-treatment-tmle.md`, `tests/canonical/learned_rule_in_sample/README.md:28` and
+  `tests/canonical/learned_rule_optimal_compositions/README.md:70`.
+
+  The edit renames a label and changes no fit, so it is declared result-neutral in
+  `tests/canonical/provenance-revisions.md`. The committed `manifest.json` stays as recorded. An EP sieve whose size is chosen by cross-validation grows with n, so
+  it stays `adaptive`. The remedy text at `learned.py:2973-2978` names the Donsker classes.
+
+### 1.3 Class pins
+
+- Remove `SupportRow.learners` from `G42.*` (the `GLM` pins and the `regression: None` pin),
+  `G56.*` and `T-point-shift-learned-density`. Each row's `limits` names the learner it measured
+  and the condition the user must meet. For `G56`, every iterated outcome regression must be
+  consistent, because the trim removes double robustness (1.90 SD and 2.43 SD bias otherwise).
+  For `G42`, the linear SNMM with the declared blip features, and nuisance rates. For the
+  learned-density row, one regularized booster on 40 bins.
+- Keep the field on `G29.*` only, renamed `stacked_score_learners`. A pinned test asserts that no
+  other row sets it.
+
+### 1.4 Continuous-time survival and continuous-time longitudinal survival
+
+- `survival/result.py:475-479` marks a fit experimental whenever it replaces a default library
+  ("the registered study measures the defaults only"). That is a learner certificate, and it is
+  removed. The `MEASURED_DEFAULTS` settings check (`:480-485`) reads estimator settings, so it
+  stays. Removing the gate lets user libraries read `supported`, including the study's
+  `treated_c1__both_wrong` control (`tests/studies/continuous_survival.py:205-212`), whose
+  measured bias of 0.0158 to 0.0173 exceeds the 0.0040 margin
+  (`method-evidence/continuous-time-survival.md:69`). That control is a deliberate double
+  misspecification, so it gets no learner-specific label. Instead, `CONTINUOUS_LIMITS` gains the
+  double-robustness condition and this measured bias. The point estimate is consistent when the
+  event hazards are consistent, or when the treatment model and the censoring hazard together
+  are; the interval needs the product rate (`method-evidence/continuous-time-survival.md:69-71`).
+  Two controls that pass, `treated_c1__mechanism_correct` and `treated_c1__outcome_correct`, also
+  move from experimental to supported, which is correct. The churn table lists all three.
+- The hazard members are `CoxHazard` and `StratifiedNelsonAalen` (`cox.py:223, 522`). Neither is
+  a scikit-learn estimator, and a library is a plain tuple (`engine.py:617-620`).
+  `default_library()` is three unstratified Cox models (`survival/cox.py:796-804`). Cox with a
+  Breslow baseline is Donsker under bounded β and a bounded cumulative hazard. A stratified
+  Nelson–Aalen estimator is monotone in time within finitely many strata. Selection among a finite
+  set keeps the class Donsker. Both classes therefore declare `cleverly_learner_family =
+  "donsker"`, and `nuisance_class` reads a tuple library by its members: `donsker` when all of
+  them are. The in-sample supported cell (`:497-505`) stays supported. Survival labels come from
+  `survival/result.py`, not from `adaptive_nuisance_shortfall`, so B2's survival shortfall is
+  written there. It reads the hazard and `censoring_library` members.
+- `survival/longitudinal_result.py:100-103, 298-299` (`USER_LEARNER_REASON`) is the same
+  defaults-only certificate on continuous-time longitudinal survival. It is removed for all fits.
+  In sample, C13 (`longitudinal.py:129-132, 634-642`) already admits only the shipped classes, so
+  keeping the reason there would only penalize a library of shipped classes that differs from the
+  default. C13 stays as a theory gate. Removing the reason relabels the longitudinal study's
+  `both_wrong` control (`continuous_time_longitudinal_law.py:976-997`), which is a deliberate
+  misspecification. Its limits gain the same double-robustness condition
+  and its measured bias, and `test_continuous_longitudinal.py:297, 372` changes with it.
+- Removing `default_nuisances` from `survival/result.py` touches
+  `test_continuous_survival_variance.py:407`, `test_continuous_survival_settings_table.py:81,
+  150-158`, and the `default_nuisances=True` fixtures of the causes and functionals tests.
+
+### 1.5 Tests
+
+- `test_support_rows.py`: every case still lands on its row. The density swaps become Donsker
+  swaps: an adaptive density leaves an in-sample row, and a parametric one stays. Out of fold, a
+  swap from known to learned. A pin: no row except `G29` sets learners.
+- `test_tuned_support_keys.py`: the new key values.
+- New `tests/unit/test_learner_reading.py`, joining `tests/tiers.py` and a docs-map area:
+  - One case for each allow-list class and each marker value.
+  - Nonzero witnesses: `RandomForestRegressor`, `HistGradientBoostingClassifier` and
+    `MLPRegressor` read `adaptive`. A `Pipeline(SplineTransformer, LinearRegression)` reads
+    `donsker`. A `Pipeline(SelectKBest, LinearRegression)` reads `adaptive`. A `SuperLearner` of
+    two `GLM`s reads `donsker`. Adding a forest makes it `adaptive`. A `SuperLearner` nested inside
+    a `SuperLearner` reads correctly, which needs the recursion.
+  - Site controls: `LassoCV` and a `"donsker"` marker read `parametric` at none of the stacked
+    sites (with `learner_family` defined on `nuisance_class`, mapping `donsker` to `parametric`
+    then fails them). Each case checks G29 matching, the jackknife, AdaptiveIPTW's `reduced_learner` and the
+    `t`-tier qualifier.
+  - Mutation controls: dropping the Pipeline rule fails the spline case. Mapping `donsker` to
+    `parametric` fails the site controls.
+
+## PR 2: B2, the Donsker gate on every in-sample fit
+
+### 2.1 The rule
+
+On every dependence tier, an in-sample fit reads `experimental` when a nuisance learner it uses
+reads `adaptive` by 1.1. This extends `adaptive_nuisance_shortfall` (today `t` tier only) with the
+same mechanism: the row matches, and its reason names the row, the Donsker argument and the
+remedy (cross-fit, declaring `q_bounds` for a continuous outcome). The in-sample learned rule's
+existing `in_sample_learner_condition` (`learned.py:2938-2981`) already gives that reason, so B2
+does not add a second copy there. B2 reads its own list, `_in_sample_learners`, which includes
+every fitted learner, DRTMLE's explicitly set reduced regressions (`_support.py:877-881`) among
+them. `_point_nuisance_learners` is unchanged, so the `t`-tier `_adaptive_qualifiers`
+(`_support.py:1395`) and X54 (l) do not move. B2 cites no study as evidence, unlike the `t`-tier shortfall, which
+cites F28. On the `t` tier the frozen `ADAPTIVE_IN_SAMPLE_REASON` (`_support.py:713-721`) takes
+precedence, wording unchanged, and B2 adds nothing there. A `t`-tier in-sample `LassoCV` fit
+therefore keeps that reason. This is a known conservative inconsistency of the frozen reader,
+named in the docs and left to X54. B2 has its own soft qualifier,
+`in_sample_adaptive`, so `adaptive_nuisance` keeps its `t`-tier meaning and its reader.
+
+Families:
+
+| family | today's in-sample label path | B2 |
+| --- | --- | --- |
+| point `TMLE`, `DRTMLE` | key and row | the shortfall, with DRTMLE's reduced regressions read |
+| C-TMLE | selector strategies supply no inference (`ctmle.py:83-86`); the OAT per-arm interval requires exact `ParametricOutcome` and `ParametricMechanism` (`ctmle.py:712-718`) | no change: neither path can show an adaptive in-sample interval |
+| `LTMLE`, `SDR`, `IPSI` | key and row | the shortfall |
+| continuous-time survival | `survival/result.py` (an in-sample user treatment learner is already refused, `engine.py:601-608`) | the shortfall on the hazard and `censoring_library` learners (1.4) |
+| continuous-time longitudinal survival | `survival/longitudinal_result.py`; in-sample refused by C13 | no change in sample |
+| dose response | never supported in sample (`dose_response.py:1103-1106`) | no change |
+| sequential baselines, SNMM at `n_folds=1` | `adaptive_baseline_plugin` status (the interval is diagnostic) | no change |
+
+The point estimate is never withheld. Only the label changes. B2 adds no refusal.
+
+### 2.2 The q_bounds interaction
+
+`TMLE` refuses a cross-fitted continuous outcome without `q_bounds` (`tmle.py:4518`). A user with
+an unbounded outcome and an adaptive learner therefore gets an experimental in-sample fit, or must
+declare bounds. The reason names the remedy, and the user guide says so in plain words. Lifting
+the refusal is out of scope, because it guards a real leak.
+
+### 2.3 Cases that copy their studies, and the churn table
+
+The sweep cannot measure churn as it stands. 65 in-sample cases pass no learners (T01, T06 to
+T31, C01 to C06, D06 to D10, and others), while their studies fit named learners. For example,
+`support_cases.py:431-438` builds T01 with defaults, and `canonical_tmle.py:241-246` fits
+`LogisticRegression` and `LinearRegression`. The first step is therefore to make every case carry
+its study's learners: either copy them, or capture the study fit as the longitudinal cases
+already do. A new test asserts that each case's learner readings equal its study runner's. Then
+`test_support_rows.py` pins each case's label, not only its row, under PR 2.
+
+The churn table lists every case whose label changes.
+
+- (a) Expected: in-sample cases whose studies fit an adaptive learner. Each row's in-sample label
+  becomes experimental for its own study fit. Each entry names the study and its learner.
+- (b) None: changes from a missing marker. These are PR 1 bugs, fixed there.
+- (c) User-facing paths, each listed: tutorials and docstring examples that fit in sample with an
+  adaptive learner.
+
+Notebooks whose printed label changes are re-executed, then
+`pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow` runs for each one.
+
+### 2.4 Tests
+
+One pinned case per family that B2 changes:
+
+- point `TMLE`, `DRTMLE` with an explicit reduced regression, `LTMLE`, `SDR` and `IPSI` each read
+  experimental in sample with a `RandomForest`. Continuous-time survival reads experimental in
+  sample with an unmarked hazard class (a test subclass of the hazard protocol without the
+  marker), and stays supported with the default Cox library;
+- each reads supported in sample with `LogisticRegression` or a spline `Pipeline`;
+- each keeps its row cross-fitted;
+- the learned rule shows one Donsker reason, not two.
+
+Mutation controls: restricting the shortfall to the `t` tier again fails the forest cases, and
+dropping DRTMLE's reduced regressions from the learner list fails the DRTMLE case.
+
+## PR 3: learner-contract guard, label text, docs
+
+### 3.1 Guard
+
+A fit that routes unit or cluster groups (stacked ratio rows, clustered fits) warns with
+`UngroupedResamplingWarning` where the path to a learner that resamples internally stops passing
+`groups`. It names the learner and the role. A learner resamples internally when it has a `cv`
+parameter at any depth. The depth search shares `nuisance_class`'s recursion, which enters a
+`SuperLearner`'s `library` and `meta_learner` (its `get_params(deep=True)` lists neither). A
+`SuperLearner` takes `groups` but `accepts_groups` withholds them from a `LassoCV` candidate, so
+that candidate warns. A learner also resamples internally when it is a `GridSearchCV` or `RandomizedSearchCV`
+(their `fit` never names `groups` in scikit-learn 1.9), or early-stops on an internal validation
+split (`HistGradientBoosting*` with `early_stopping` on, SGD or MLP with `early_stopping=True`). A
+nested `SuperLearner` warns only when a wrapper between it and the fit drops `groups`. An opaque
+wrapper, one with no `get_params` whose `fit` does not name `groups`, also warns, because its
+contents cannot be read. That is the Fix-18 shape. The warning appears in `nuisance_models()`.
+
+It warns rather than refuses. The outer folds stay grouped, so the interval's splitting holds.
+What degrades is the learner's own selection: Fix-18 measured ratio MSE of 0.25 against 0.15. The
+docs say that `RidgeCV` and `LassoCV` in a clustered fit will warn. A grouped `cv` cannot help,
+because their `fit` cannot receive the groups, so the docs recommend a fixed penalty or the
+library's `SuperLearner`. Tests: a wrapper whose `fit(X, y, **kw)` hides `groups` warns, and the same wrapper
+naming `groups` does not. Mutation control: dropping the depth search fails the nested case.
+
+PR 3 follows Fix-18's merge to `_fitting.py` and the ratio stack, so the two do not touch the same
+lines in parallel.
+
+### 3.2 Label text
+
+The `supported` reason becomes: "Row {id} covers this configuration. The interval assumes nuisance
+fits that meet the rate condition; check them with result.assess()." The rewrite in
+`_summary/_estimates.py:131` and the qualifier wording in `_summary/vocabulary.py` change with it.
+The vocabulary also gains `in_sample_adaptive`. Every test that reads the
+sentence changes too.
+
+### 3.3 Docs
+
+- `technical-reference/nuisance-learners.md`: rewrite "What the checks do not establish" around
+  the four readings and four kinds. Also the density keys and the pins.
+- `docs/architecture-invariants.md`: no support row certifies a nuisance learner class or its
+  settings. A learner read is a theorem condition, a regime without theory, a library construction
+  or default.
+- `technical-reference/inference.md` ("Few clusters": reader frozen), `point-treatment-tmle.md`
+  ("Modified treatment policies"), `longitudinal-tmle.md` ("The density route"), `cv-tmle.md`
+  (the Donsker rule everywhere), `continuous-time-survival.md` (support), and the support-label
+  section of `technical-reference/index.md`.
+- User guide `methods-learners.md`: a "Choosing and checking learners" section. It explains why
+  cross-fitting is the default, what `supported` means, what an in-sample adaptive fit reads,
+  today's checks, and that X130 follows.
+- `roadmap.md`: X94's open-limits entry.
+- `python -m tests.docs_impact --worktree` decides the rest.
+
+## Plans-side changes
+
+- `guide/studies.md`: an estimator study fits a correctly specified arm and, where its claim
+  covers adaptive fits, a default-library arm. No study certifies a learner class.
+- Close X129 when PR 3 merges.
+
+## Order, coordination and checks
+
+1. PR 1 first. It freezes the `t`-tier reader, so X54 (l) is unaffected. Any new X75 or X121
+   density row uses the new key values. A row branched earlier rebases on PR 1.
+2. PR 2 builds on PR 1's branch.
+3. PR 3 follows Fix-18's merge.
+
+X94 drops its planned in-sample network qualifier and `excluded_learners`. Its learners carry no
+marker, so they read `adaptive`, which is correct. X94 C keeps its `joint_learner` key option.
+
+Each PR runs only what it changes:
+
+- `test_support_rows.py`, `test_tuned_support_keys.py`, `test_learner_reading.py`, and the
+  shortfall, guard, summary and documentation tests;
+- `ruff` over the tree, `mypy`, and `nox -s docs`;
+- CI runs the fast suite.
+
+The study learner classes gain only a class attribute, and the C5a values are renamed (1.2). Both
+edits are result-neutral, and if a gated
+hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
+
+## Risks
+
+- B2's churn: the churn table comes before the PR opens, and every change must be explained by the
+  Donsker rule.
+- The allow-list: Donsker needs bounded covariates and bounded coefficients. A data-chosen basis
+  reads `adaptive`.

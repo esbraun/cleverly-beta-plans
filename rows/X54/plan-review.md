@@ -1,312 +1,477 @@
-# X54 (j) and (k) plan review, rev 1
+# X54 plan rev 1 (part (l)): review 1
 
-**Verdict: amend then implement.** Part (j) is sound in diagnosis and fix, with gaps that are cheap
-to close. Part (k) cannot answer roadmap (k) on the declared laws: the IID control of `ey0` cannot
-pass at any count or R, so the per-family arm-mean floor is fixed at the default before any run.
+**Verdict: amend then implement.** Plans commit read: `aa45a198` (`rows/X54/plan.md` rev 1, pilots
+`rows/X54/diag/l-pilot/`). Code read at cleverly-tmle `69f2ff1e7`.
 
-Counts: 1 blocker, 4 major, 8 minor, 2 nit.
+Counts: **2 blockers, 8 majors, 10 minors, 4 nits.**
 
-Reviewer: plan-review subagent, 2026-11-28, code at `415fca9`. Scratch kept for F1:
-`/tmp/claude-0/x54-review/armiid.py` and `armiid.txt`.
+Two notes on the environment, which do not affect the findings. (1) During the review another session
+committed to the cleverly-tmle branch (HEAD moved to `2fd18c464`, adding `_plan_jackknife` to
+`tmle.py`), and the working tree also showed an uncommitted edit to `tests/unit/test_method_evidence.py`.
+I re-read every `tmle.py` cite from `git show 69f2ff1e7:src/cleverly/estimators/tmle.py`. Every
+other file I cite has no diff against `69f2ff1e7`. (2) My first check script wrote two CSVs into the
+cleverly-tmle root because of the shell's working directory. I moved them to scratch at once, and
+neither is tracked.
+
+Scratch checks (kept, cited below): `/tmp/claude-0/-home-user/d6768e48-deb6-5aeb-8415-45262193202c/scratchpad/x54l-review/`
+(`ate_check.py`, `ate_check2.py`, `ref_check.py`, `scope_probe.py` and their CSVs).
 
 ## Verified plan claims
 
 | claim (plan section) | verdict |
 | --- | --- |
-| `G_BOUNDS = (1e-9, 1 - 1e-9)` at `few_cluster_floor_tmle.py:150`, comment at 148 cites `clustered-unequal-cvtmle` (1.1) | true |
-| `fit_point` (518-569) passes `G_BOUNDS` to estimated configurations with `GLM(family="binomial")` (1.1) | true (`"g_bounds": G_BOUNDS` at 536; DR-TMLE overrides with `DRTMLE_G_BOUNDS`) |
-| `clustered_unequal_cvtmle.py` docstring calls the 1e-9 + fitted-regression pairing a study defect (1.1) | true (lines 24-28) |
-| tail_repro: rep 4650 J10 SE 83.8 / 2.56 / 0.345; rep 1193 J6 1.66e7 / 1.83 / 0.256 (1.1) | true (rerun below) |
-| committed d5 estimated J10 median SE/SD 1.03, max 438 (1.1) | true (1.029, 437.9) |
-| committed mean SE ratios 472, 104, 11,393, 1.31, 1.22, 5.42, 1.16 at J4-J10 (1.1) | J5 and J6 wrong: 131.4 and 11,377 (N1) |
-| bounds pilot table (1.1) | true (`diag/bounds-pilot-output.txt`) |
-| `"auto"` binds 5.0% / 0.66% / 0.13% / none of true-propensity rows at J4 / J6 / J10 / J20 (1.1) | understated: 6.8% / 1.5% / 0.19% / 0.008% at the realized row count (m1) |
-| "coverage does not move: the tail is conservative" (1.1) | true for coverage; the excess under `(0.01, 0.99)` is in the bulk, not the tail (M3) |
-| `CLUSTER_INTERVAL_FLOORS` at `_inference_status.py:173-182`, comment 169-171 | true |
-| `floor_table()` at 322-350 | starts at 318 (N2) |
-| `JACKKNIFE_FAMILY_REFUSALS` at `cluster_jackknife.py:132-157` | true |
-| `SHIPPED_JACKKNIFE`, `JACKKNIFE_DEPARTURES` at `few_cluster_floor.py:1591-1609`; owner and `REDECLARED_REDS` at 1610-1625 | true |
-| `unmeasured_estimand_status` at `cluster.py:751` takes only status, labels, strata, weights | true |
-| `measured_contrast` / `measured_design` at `estimator.py:5087-5140` | true (5087, 5111) |
-| callers to update: `results.py:1566`, `sensitivity/marginal.py:544`, `assessment.py:6870` docstrings | incomplete: `results.py:1592` needs a code change (M4) |
-| `resolve_g_bounds` at `bounds.py:123`, `5/(sqrt(n) log n)` | true |
-| `"auto"` is the TMLE default | true (`tmle.py:1500`) |
-| a known mechanism with `"auto"` raises the bound refusal (4, guard test) | only when a known value falls outside the bound: 17% of J10 draws (m6) |
-| the arm-mean anchor counterpart is `clustered-few-cluster-tmle`, "it fits `ey0`, `ey1` and the ATE, `clustered_unequal_cvtmle.py:86`" (5.2) | false: line 86 is a different study at 200 clusters; `clustered-few-cluster-tmle`'s property cells read the ATE only (M1) |
-| budget: 0.03 CPU-s per stacked fit, 36,000 fits in 263 s on 4 processes (5.1) | true (`pilot1.log`: 262.8 s); DR-TMLE about 0.75 s per fit (`pilot-timing.csv`), so about 8 CPU-h for S-k's DR-TMLE (5.2) holds |
-| `tmle_jackknife_refit_withheld` kind exists (6) | false: `_capability_sweep_support.py` has only `ltmle_jackknife*` kinds (m7) |
-| `docs/examples/cross-fitting.ipynb:1146` links the floor page (7) | true |
-| truncation bias is charged to the estimator by the bias gate (2) | true in total, below the gate's resolution: paired shift 0.03 SD at J6 against a margin of 0.25 (m1) |
-
-Commands behind the numbers:
-
-```
-$ PYTHONPATH=. .venv/bin/python rows/X54/diag/tail_repro.py
-10 4650 (1e-09, 0.999999999) 0.3403 83.7786
-10 4650 (0.01, 0.99) 0.2887 2.5577
-10 4650 auto 0.3899 0.3449
-6 1193 (1e-09, 0.999999999) -0.1303 16600763.35
-6 1193 (0.01, 0.99) -0.2429 1.8264
-6 1193 auto -0.3877 0.2564
-```
-
-```
-# committed property-replicates.parquet, d5 estimated unequal_informative t_reference: mean SE / SD(estimate)
-j4 472.577  j5 131.377  j6 11377.353  j7 1.311  j8 1.217  j9 5.416  j10 1.158 (median 1.029, max 437.9)
-```
+| Shipped floors `CLUSTER_INTERVAL_FLOORS` 6/6/8/8/6/4 and `ARM_MEAN_INTERVAL_FLOORS` 8/15/12/9, `MEASURED_LONGITUDINAL_DESIGNS` (1,False)/(2,True) (`_inference_status.py:179-249`) | verified |
+| `estimand_interval_floor` (381-414), `floor_table` (417-455), the two status records (940-1030), `FEW_CLUSTER_ESTIMAND_STATUS` (1380-1383) | verified |
+| `few_cluster_estimand_plugin` is assigned in one place, `unmeasured_estimand_status` (`cluster.py:751-815`, return at 815), called from `tmle.py:7023-7034`, `estimator.py:5038-5060` and `5703-5708` | verified. The replay path `estimator.py:12449-12479` also calls `_estimates` with `measured_design`, and the plan does not name it (m6) |
+| Fold-evaluated refusal of `rr`, `or`, `msm` (X61), `tmle.py:3470-3493` | verified |
+| Fold-evaluated clustered ATT/ATC need equal treated (control) mass per cluster, `fold_evaluated_cluster_refusal` 844-972, raised 3553-3560 | verified. The same function also refuses *every* estimand at unequal total mass (n2) |
+| `DRTMLE` refuses ATT/ATC (`drtmle.py:1818-1831`, F5) and `msm=` (`1049-1051` via `drtmle_axis_refusal` 478-500, X50) | verified. `DRTMLE` computes `ey_obs`, `par` and `paf` (`MEAN_GROUP_ESTIMANDS`) |
+| Bootstrap `estimand_floors` stamp `tmle.py:4019-4027`, read at `results.py:1622-1645` | verified |
+| MSM link read at `tmle.py:7985`; `msm=`/`reference=` refusal `estimator.py:5970-5978` | verified |
+| `has_censoring` at 2393 | in `longitudinal/data.py:2393`, which the plan does not name (n1) |
+| `EXEMPT_STUDIES` at `_support_rows.py:7491`, with the arm-mean reasons at 7533-7548 | verified |
+| `arm_mean_floor` rule (`few_cluster_floor.py:1968-2045`): smallest count above every red, a red at 39 gives 40, never chance | verified |
+| G1 plug-in probabilities in 5.0 (1.000 ... 0.061/0.096), G2 0.889/0.981 at 0.19 SD | verified (command C1) |
+| "ATC near the edge (0.870)", "0.928 at 10 gives about 0.99 at 3,000" | verified (C1: 0.870; 0.998) |
+| "Stacked ATC at 6 ... clause 2 passes with plug-in probability 0.40 at 6,000" | **not reproducible** (m1) |
+| Pilot summaries (coverage, SE ratios, paired ratios) quoted in 5.1 | match `share-c-4-m8-summary.txt` and `share-c3-m0-summary.txt` |
+| Pilot law = declared `unequal_share` | **no**: the pilot omits the outcome term $0.8aV$ (m2) |
+| Committed arm-mean medians and minima, control upper ends 0.59/0.68 (5.0) | verified (C6: all-draw medians 0.929-0.940, minima 0.801-0.915, the 0.801 at `tmle_stacked_d5_estimated-ey0__unequal_arms__j4`; controls 0.594, 0.681) |
+| Per-fit CPU s in-sample 0.012, stacked 0.025, fold 0.027, `DRTMLE` 0.77 | verified to rounding (C7: 0.011, 0.023, 0.027, 0.769) |
+| S-l1 budget 104 CPU-h property; S-l2 380 + 180; S-l3 1,690 + 800 | arithmetic verified (254 node-regimens over the 28 designs, x2 references, x0.012 s = 6.1 s per draw). The MSM in-sample 0.0185 s is extrapolated, not measured (m9) |
+| 1.1 statuses of ATT, `rr`, `or` "established by the probes" | **not by `probe.py`**: its loop is `for fit in ():` (m3). Code reading supports the table |
+| Theory table (ATT/ATC, `rr`/`or`, MSM, LTMLE curves), linear-remainder verdict | verified against `guide/linear-remainder-audit.md` (TMLE ATT/ATC, RR/OR, MSM and LTMLE rows: product remainders; `DRTMLE` H2 under a declared mechanism) |
+| "laws keep every arm mean in [0.2, 0.8]" | **false for the panel law's curves** (M7) |
+| §6 "their fixtures are not clustered at few clusters" | **false** (m5) |
 
 ## Findings
 
-### F1 (blocker): the IID control of `ey0` cannot pass on either law, so no point-family arm-mean floor can move
+### B1 (blocker). The S-l1 share law makes the measured ATE fail at 10 clusters, and S-l1 does not read the ATE
 
-Evidence. In both laws the cluster latent `w3` enters the outcome logit as `0.6 * w3 +
-effect_modifier * a * w3` (`clustered_unequal_laws.py:110-111`). `equal10` sets
-`effect_modifier = 8` with no size terms (`clustered_few_cluster_properties.py:129-130`), so the
-untreated arm carries almost no cluster dependence. I measured the paired IID-to-cluster mean SE
-ratio (clause 1 needs its 99% upper end below 0.80) on 150 `pilot`-stream draws per cell, using
-in-sample TMLE with `estimands=("ey0", "ey1", "ate")` (`/tmp/claude-0/x54-review/armiid.py 150`):
+The plan reads the in-sample ATT's 0.905 at 10 clusters as a property of the ATT ("its floor is
+predicted to rise"). S-l1 fits `estimands=("ey0", "ey1", "ate", ...)` but gates no ATE or arm-mean
+cell on the new laws. On the plan's own share law, the measured contrast fails in the same way:
 
-```
-equal10 6 known   ey0 0.897 ey1 0.477 ate 0.761
-equal10 6 est     ey0 0.903 ey1 0.484 ate 0.769
-equal10 10 known  ey0 0.939 ey1 0.480 ate 0.733
-equal10 10 est    ey0 0.947 ey1 0.486 ate 0.744
-unequal_informative 6 known  ey0 0.796 ey1 0.651 ate 0.620
-unequal_informative 6 est    ey0 0.802 ey1 0.655 ate 0.631
-unequal_informative 10 known ey0 0.799 ey1 0.625 ate 0.605
-unequal_informative 10 est   ey0 0.796 ey1 0.632 ate 0.609
-```
+- C2: `ate_check.py` (pilot_m8 law, unequal sizes, $c=-4$, $m=8$, $V$), 2 x 500 draws, $J = 10$:
 
-On `equal10` the `ey0` point ratio is 0.90 to 0.95. On `unequal_informative` it is at the
-threshold, so the upper end exceeds 0.80 at any R. `count_passes` needs the positive *and* the
-control (`few_cluster_floor.py:620-640`, `declared_route` 1806-1809), and 5.2 sets one floor for
-both arms. Every count therefore fails for every point family, and S-j's stacked arm means use the
-same laws. At the anchor (10) a red control is not held under `control power`. The reading holds
-only below the floor (`declared_route` 1834-1845), so an `ey0` anchor red becomes a defect suspect.
-Under 5.2 the default floor would then "lose its support" for an interval that is not wrong: the
-law gives the control nothing to detect. In-sample `LTMLE` reads the same draws, and its
-`ey_regimen[never]` is `ey0`. The plan's "power ... is unknown" (5.2, Controls) defers this to a
-pilot, but the law decides it already.
+  ```
+  in_sample_known ate 1000 0.909 99% CP lower 0.883 SEratio 0.907
+  in_sample_known att 1000 0.895 99% CP lower 0.868 SEratio 0.899
+  stacked_estimated ate 1000 0.935 99% CP lower 0.912 SEratio 1.008
+  stacked_estimated att 1000 0.922 99% CP lower 0.898 SEratio 1.028
+  ```
+- C3: `ate_check2.py`, 2 x 400 draws:
 
-Remediation. Declare, before any pilot, an arm-mean law in which each arm carries a cluster effect
-of the size the ATE cells have. For example, add a declared main-latent coefficient so that the
-untreated arm's ICC matches the treated arm's on `equal10`, with exact truths from the same
-`logistic_normal_mean` integral. Keep the current laws as reported cells. Compute clause-1 and
-clause-2 power per arm and per law in the design test from the pilot, and reach 0.90 before the
-declaration. Do the same for S-k2's `equal40`/`unequal40` law, which I did not measure. If no such
-law is wanted, the only consistent alternative is per-arm floors (open question 3) with `ey0`
-declared "not measurable on this law". That ships nothing for `ey0`. It must not withdraw the
-default floor's support for it.
+  ```
+  10 in_sample_estimated ate 800 0.918 99% CP lower 0.889 SEratio 0.912
+  10 in_sample_estimated att 800 0.915 99% CP lower 0.886 SEratio 0.905
+  15 in_sample_known ate 800 0.93 99% CP lower 0.903 SEratio 0.971
+  15 in_sample_known att 800 0.935 99% CP lower 0.909 SEratio 0.97
+  ```
 
-### F2 (major): the arm-mean anchor-hold route cites a counterpart that does not exist, and S-k has no declared consequence for an anchor red
+The in-sample ATE, whose shipped floor is 6, covers 0.909 (SE ratio 0.907) at 10 clusters. That is
+the ATT's shortfall, on the same draws. At 0.909, G1 passes with probability 0.41 at R = 6,000
+(C1). So the shortfall belongs to in-sample `TMLE` on this law, not to the ATT. Run as written,
+S-l1 would raise the ATT floor above 10 while the ATE on the same draws stays unlabelled from 6.
+That claim would be both unsupported and inconsistent.
 
-Evidence. 5.2 holds an anchor red as `finite-sample (plug-in sizing)` only on agreement with "the
-committed arm-mean cell of `clustered-few-cluster-tmle` ... (it fits `ey0`, `ey1` and the ATE,
-`clustered_unequal_cvtmle.py:86`)". `clustered_unequal_cvtmle.py:86` is `ESTIMANDS` of
-`clustered-unequal-cvtmle`, a 200-cluster study. `clustered-few-cluster-tmle`'s property cells
-read the ATE only (`clustered_few_cluster_properties.py:113-118`, `TARGET`; fits at 219-240 pass
-`estimands=("ate",)`). Its arm means exist only on its primary: in-sample `LTMLE`,
-`unequal_informative`, J20 (`clustered_few_cluster_tmle.py:11-14, 84-88`). So no point-family
-arm-mean anchor at 10 has a counterpart, and only the `ltmle_in_sample` `unequal_informative`
-J20 anchor does. `declared_route` sends an uncompared red at or above the anchor to
-`redeclaration` (1810-1823), the route 5.1 rules out for S-j. Table 5.4 gives no S-k row for an
-anchor red. Arm means at 10 to 19 (point) and 20 or more (`LTMLE`) carry no label today, although
-no study has measured them there. S-k's anchor is their first measurement.
+This is also new evidence against the accepted "shipped contrast floors stand". The accepted
+decision was made on laws whose contrast carried latent 0.6, or whose ATE was read only through
+stacked transfer checks. On this law the in-sample ATE fails at 10. It is what check 6 asks about:
+the predicted fail at the default is not a bug in the ATT's label alone, but a gap in the in-sample
+family's labels on this law, for the ATE from 6 and for every estimate from 10. C2 and C3 are 1,000
+and 800 draws. `guide/studies.md` (Sizing, "Coverage readings") requires 3,000 disjoint draws
+before an under-coverage is narrated, which binds the plan's 0.905 (800 draws) too.
 
-Remediation. State in 5.2 that the point anchors and the `equal10` `LTMLE` anchor have no
-counterpart, so a red there can never read as chance. Add a 5.4 row for "S-k anchor red, no defect
-found" that names what ships. The consistent answer with 5.1 and plan A 5.8 is that the arm mean of
-that family takes `few_cluster_estimand_plugin` up to the next passing count, through
-`ESTIMAND_INTERVAL_FLOORS` set above the default. Alternatively, docs alone may state the
-withdrawal, but then say why a measured failure ships no label. Also say how S-k/S-k2 call
-`declared_route` (a variant with no `redeclaration` branch).
+**Remediation.**
+1. Gate the ATE and `ey0`/`ey1` of every S-l1 configuration as transfer checks on every new law
+   (`equal10_share`, `unequal_share`, `equal10_crd`), as S-l2 does for the LTMLE measured design.
+2. Declare the consequence before the run. A transfer red at or above the shipped floor is
+   diagnosed. If no defect is found, the family's entry becomes max(shipped, measured), by the
+   plan's own Q6 logic.
+3. Take this to the coordinator now, because it can move a shipped contrast floor (an accepted
+   item).
+4. In the pilot, confirm the in-sample shortfall on at least 3,000 disjoint draws, and diagnose
+   it: in-sample overfit of the outcome fit at about 100 rows, or the known-g IC variance. Do not
+   weaken the law, which `guide/studies.md` calls gaming.
+5. Read every kind's floor against the ATE's cell on the same law and count.
 
-### F3 (major): the `ey_regimen[never]` hard cell is asserted, not computed, and the primary and property readings can disagree with no declared reading
+### B2 (blocker). The refactor PR lowers the labels of unmeasured `LTMLE` estimates on the cross-fitted measured design
 
-Evidence. 5.2 says "the design expects a red there, and the floor ... may stay 20". G1 pass
-probabilities at the S-a reading of 0.914 (`few_cluster_floor.g1_pass_probability`):
+1.2 item 1 moves the shipped `LTMLE` contrast floors (6, 4) and arm-mean floors (12, 9) into
+`LONGITUDINAL_ESTIMAND_FLOORS[(family, design, kind)]`. 1.2 item 3 defines `contrast` as *any*
+static plan against the reference static plan, and `arm_mean` as *any* static plan's mean. Under
+`regimen_kind`, `first` (top level at node 1, then 0) is `"static"`.
 
-```
-0.914 [(1000, 0.117), (4000, 0.666), (6000, 0.87)]
-0.92  [(1000, 0.304), (4000, 0.965), (6000, 0.998)]
-```
+Today `_static_arm(first)` is `None` (`estimator.py:5282-5292`), so the mean of `first` reads the
+default 20 (`estimator.py:5131-5133`), and `first vs never` is not `measured_contrast`, so it reads
+20 (`5175-5187`). After PR 1 they would read entries 9 and 4 on (2, 2, every_node, end). Those are
+unmeasured estimates, unlabelled from 9 and 4: an anticonservative label change in a PR declared
+"no behaviour change". The converse problem comes with S-l2. A red of `first vs never` raises the
+shared `contrast` entry, and so labels the measured always-versus-never contrast, which S-b certified
+at 4. A red of `first`'s mean likewise raises part (k)'s 9. Either way one estimate moves another's
+shipped claim.
 
-At R = 6,000 the property cell passes with probability 0.87. The 1,000-draw primary at the same
-cell (5.2 Primary) fails with probability 0.88. The likely outcome is a passing property ladder
-with a red primary at the same count. If the floor comes out at or below 10, that primary red sits
-at or above its estimand's floor, which `primary_owners` reads as a defect suspect.
-`few_cluster_floor.estimand_floor` (1664-1677) hard-codes the default for every estimate except
-the measured contrast. The plan does not update it. If it is updated to read
-`ESTIMAND_INTERVAL_FLOORS`, S-a's committed red primary row
-`cleverly/floor_unequal_informative_j10/ey_regimen[never]` (`red_cells.py:632-636`, held as
-"below the arm-mean floor of 20") loses its reading and the S-a post-run test raises.
+**Remediation.** Give the measured estimates their own kinds: `contrast_always_never` and
+`arm_mean_always_never`, or key the entries by the regimen pair. Then "other static pair" and
+"other static plan mean" are separate kinds with no entry until S-l2 registers. Add the
+old-against-new status equivalence test of M3, with `first` on the cross-fitted measured design as
+its witness.
 
-Remediation. Compute the cell's G1 and G2 pass probabilities at the declared R from S-k's pilot,
-and record the prediction (red or not) in the design test. Declare the reading for a primary red
-at or above a property-set floor: the primary is the 1,000-draw cell, sized by the primaries rule,
-not the floor. Either hold it under a named reading with its pass probability, or move the primary
-to a cell that is expected to pass. Make `estimand_floor` read the new map, and declare in 5.5 how
-S-a's committed primary row is held once the map moves (for example under the same
-`superseded` mechanism as F-d, naming S-k).
+### M1 (major). The estimates kept at the default floor (open question 2): scope and honesty
 
-### F4 (major): the fixed-bounds arm is ungated, though the stacked floor ships for every `g_bounds`
+1.3 keeps multi-arm names, `ey_obs`, `par`, `paf`, policies, IPSI, projections and stratum estimates
+at the default. It omits the point regime targets that floor-family `TMLE` fits also compute:
+`ey_regime`, `ate_regime`, `ey_known_regime`, the learned and optimal rules, `ey_natural_course`
+and `ey_rr_tilt` (`TARGETS` groups `regime`/`mtp`/`ipsi`, C4).
 
-Evidence. The floor (`CLUSTER_INTERVAL_FLOORS["tmle_stacked"]`) is read by
-`point_interval_floor` (`_support.py:1134-1164`) whatever `g_bounds` the user passes. 5.1 justifies
-putting d5 in the rule because "the floor is a claim about every stacked fit". By the same
-argument, a user who passes `(0.01, 0.99)` falls under the floor, but that arm is "reported, not
-gated". The pilot also shows that the excess under `(0.01, 0.99)` is in the bulk, not a tail.
-Medians of SE/SD for d5 estimated are 1.109, 1.124, 1.083, 1.082 at J6 to J9 under
-`(0.01, 0.99)`, against 1.041, 1.068, 1.050, 1.064 under `"auto"`. Max SE/SD is 24.6, 18.3, 8.9,
-10.6 (`diag/bounds-pilot-output.txt`). So Q1's "a conservative tail at J6 to J8" mis-states it.
-`"auto"` changes the estimator's bulk variance, not just its tail. That is legitimate, because
-`"auto"` ships (`tmle.py:1500`), but it should be stated as such. Under `(0.01, 0.99)` clause 2
-would fail J6 to J9 (upper ends 1.53, 1.45, 1.26, 1.22), so the bound choice decides a floor of 10
-against about 7. Coverage under `(0.01, 0.99)` is 0.955 to 0.968, so G1 would pass.
-
-Remediation. Gate G1 and G2 on the fixed-bounds arm (`stacked_estimated_fixed_bounds`,
-`stacked_d5_estimated_fixed_bounds`) at every count. Clause 2 does not apply there, because it
-reads the instrument, not the interval. Declare that a G1 or G2 red there withdraws the lowered
-floor for user-set bounds, or that the floor docs scope the claim to the default truncation.
-Rewrite 9.1 to say the difference is bulk slack that `"auto"` reduces, with the medians above. Under
-the never-game rule the justification is "measure the shipped default", not "remove a defect",
-because below 10 clusters `(0.01, 0.99)` has no defect.
-
-### F5 (major): the per-estimand floor touches code the plan lists as docstring-only, and the LTMLE path needs a per-level status
-
-Evidence. `results.py:1588-1594` sets `default_floor = cluster_interval_floor(None, ...)`, and
-1615-1633 stamps `cluster_floor=default_floor` on the bootstrap summary of any estimate that
-carries `few_cluster_estimand_plugin`. With arm-mean floors, an arm mean labelled below an
-arm-mean floor of 7 would report a floor of 10, so the code must read the per-estimand floor. In
-point TMLE, `tmle.py:6821-6830` computes one `general` status for all non-ATE names. That needs the
-family (computed today only inside `point_interval_floor`) and the name. In LTMLE,
-`estimator.py:4931-4936` computes one `general` per fit, used for every level (5006-5008). The
-measured contrast reads its levels at `inference` (5039-5052). The `_policy_estimates` branch
-(4937-4947) takes `general`, and the plan's exclusions list curves but not the policy-weighted
-variance. `few_cluster_floor.estimand_floor` (F3) is a fourth reader. The change is feasible:
-each site has the family or `measured` in hand.
-
-Remediation. List as code changes in 3.1: `results.py:1588-1633` (per-estimand
-`cluster_floor`), `tmle.py:6821` (per-name status from family and name), `estimator.py:4931-5008`
-(a per-level status for the always and never static levels when `measured` and not `curve`), and
-`few_cluster_floor.estimand_floor`. State that the policy-weighted branch keeps the default. Add a
-test that a bootstrap summary of a labelled arm mean names the arm-mean floor, with a mutation
-reading the default.
-
-### m1 (minor): the binding shares are understated, and the bias gate cannot resolve truncation bias
-
-Evidence. I drew 3,000 draws per J at the realized row count of each draw
-(`5/(sqrt(n) log n)` with n per draw):
+C5 (`scope_probe.py`) gives in-sample `TMLE` at 8 clusters:
 
 ```
-4 rows-share 0.06759 draws with a bound true g 0.845
-6 rows-share 0.01474 draws with a bound true g 0.54
-10 rows-share 0.00191 draws with a bound true g 0.171
-20 rows-share 8e-05 draws with a bound true g 0.016
+{'ate': 'influence_curve', 'ey_obs': 'few_cluster_estimand_plugin', 'par': 'few_cluster_estimand_plugin', 'paf': 'few_cluster_estimand_plugin'}
 ```
 
-The plan gives 5.0%, 0.66%, 0.13% and none. Paired on the pilot draws, the shift of `"auto"` from
-`(0.01, 0.99)` is -0.030 SD (se 0.006) at J6 and -0.019 SD at J7 for d5, against G2's margin of
-0.25. The total standardized bias is 0.15 to 0.21 SD at every bound (pilot1.csv against
-`law_truth`). The gate sees total bias, not the truncation part.
+From 10 clusters these estimates are unlabelled, a supported claim that no study measured. The
+registered evidence says the default is not safe: the `DRTMLE` arm means fail up to 14 (floor 15),
+and B1 shows in-sample `TMLE` failing at 10 on the share law. A docs sentence such as "not a measured
+regimen kind" beside an unlabelled interval is therefore not honest. The plan's part (m) defers the
+gap, which conflicts with Eric's fix-in-row rule. "Each needs its own law" is a cost reason, and
+the rules exclude cost.
 
-Remediation. Correct 1.1 and 9.1. Add a reported column, the paired `"auto"` minus fixed-bounds
-estimate in SD units per cell, so the truncation part is published. Note in the design test that
-the stacked bias of about 0.2 SD sits near G2's margin at small J.
+**Remediation.**
+- Bring into S-l1, on its existing laws: `ey_obs`, `par` and `paf` (no new law), and a known
+  deterministic point rule ($1\{W_1>0\}$).
+- Add a three-arm variant of the share law for the multi-arm names.
+- Bring into S-l2: known stochastic regimens.
+- For the rest (learned rules, MTP policies, IPSI, projections, stratum estimates,
+  `policy_weighted`): measure them in this row, or, if the coordinator rules they need another
+  study, label them below `FEW_CLUSTER_THRESHOLD` (40) until measured, with that reason in the docs.
+- In either case, complete the 1.3 list.
 
-### m2 (minor): S-j needs a `declared_route` variant
+### M2 (major). Derived estimates go around the per-kind floors
 
-`declared_route` routes an uncompared red at or above the anchor to `redeclaration`
-(`few_cluster_floor.py:1810-1823`). 5.1 says S-j has no such route and withdraws support instead.
-Name the code change (a flag or a new route string) in 3.2, with a constructed-summary test.
+`result.contrast(...)` takes its inputs' status (`inference/results.py:133-157`, `smooth_contrast`
+457-545; `estimator.py:2483-2545`). On a fold-evaluated fit at 8 clusters, `ey0` and `ey1` read
+`influence_curve` (arm-mean floor 8). So
+`result.contrast(lambda x: np.log(x[0] / x[1]), ["ey1", "ey0"])` shows an unlabelled log-ratio
+interval at 8 clusters. The fit itself refuses `rr` (X61), and no study measured a ratio there.
+The same holds for a cross-fitted `LTMLE` arm-mean ratio from 9. `inference.md` (Clusters, "A
+contrast built after the fit ...") documents only the conservative direction. Derived estimates
+are "other estimates" of part (l).
 
-### m3 (minor): rule 4 is cited without rule 2
+**Remediation.** On a clustered floor-family fit, a derived estimate takes
+`few_cluster_estimand_plugin` below the default floor of its kind. Exempt it only when it equals a
+reported kind, such as the difference of the two arm means. Add a test with the log-ratio witness,
+and state the rule in Clusters.
 
-5.1 applies plan A 5.7 "rules 1, 4 and 5" but says "Admissible: option". Rule 4 needs rule 2's
-winner. State that rule 2 is not re-run, so S-a's stacked winner (A) stands, and that rule 4 thus
-reduces to "option".
+### M3 (major). No test proves that PR 1 changes no shipped floor or label
 
-### m4 (minor): the stacked jackknife under `"auto"` re-resolves the bound in every refit
+The plan asserts "no behaviour change" but tests only the new behaviour (tests 1-6). Beyond B2,
+the redesign changes other inputs of the status:
+- `panel_design` reads censoring per node, where `measured_design` reads `has_censoring`
+  (`estimator.py:5271`, `data.py:2393`). A 2-node panel censored at node 2 only is "measured"
+  today and `None` after PR 1, and the label of its contrast changes. So does a panel that declares
+  censoring columns with no events.
+- The `not data.reports_curve` guard goes (5048).
+- A constant node whose observed level set is `{0}` passes `measured_design` today and may fail
+  the new `{0, ..., L-1}` rule.
 
-`TMLE._jackknife` refits a copy of the estimator on `data.subset(keep)` (`tmle.py:3910-3923`). The
-bound is resolved from the subset's row count (`resolve_g_bounds(self.g_bounds,
-self._bounds_n(data))`), so each pseudo-value reads a different δ (at J10, n 100 to 90 moves δ from
-0.109 to 0.117). S-a's (C) ran at a fixed bound. Say so in section 2. Then either freeze the full
-fit's resolved bound in refits, a package change with its own test, or report (C) as measured with
-re-resolved bounds.
+**Remediation.** Add a fast test that computes every estimate's status under the old rule
+(`_inference_status.py:381-414`, `estimator.py:5038-5060`, `5131-5133`, `5175-5187`, frozen in the
+test) and under the new tables. Run it on a grid: each family; point names; `LTMLE` designs at 1-3
+nodes, 2-3 levels, every censoring pattern incl. partial and no events, end/survival/competing;
+regimens never/always/first/middle/rule; counts on both sides of each floor. Assert equality,
+except a declared list of intended changes, each with its reason. Define censoring as the declared
+censoring columns, not the realized events, and test both cases.
 
-### m5 (minor): the docs and registry list is incomplete
+### M4 (major). The chance of a red raising a floor is not computed for keys with hundreds of cells
 
-Not in section 7 or 3:
+`kind_floor` raises a key above any red and never reads chance. S-l2 and S-l3 keys hold many cells.
+For example, `arm_mean` on a three-level three-node survival design has 3 static plans x 3 horizons
+x 2 size laws, at every count from the floor to 39.
 
-- `tests/studies/evidence/red_cells.py:626-636, 714-719` (owner keys)
-- `docs/technical-reference/method-evidence/red-cells.md:144-145`
-- `docs/technical-reference/method-evidence/few-cluster-floor-tmle.md:15, 1556`
-- `tests/canonical/few_cluster_floor_tmle/README.md:25`
-- `src/cleverly/_support_rows.py:7218-7225` (the S-a `EXEMPT_STUDIES` text names
-  `X54-stacked-d5-redeclaration`)
-- `docs/user-guide/data-design.md:65-70` and `docs/user-guide/longitudinal.md:371-383` (both state
-  floors)
-- the roadmap F28 measured-limit row (`roadmap.md:224`)
-- the owner prose at `roadmap.md:501-523`
+At a true all-draw coverage of 0.92, each cell passes G1 with 0.998 at R = 6,000 (C1). So a key
+with about 180 cells above its floor passes them all with about $0.998^{180} \approx 0.70$, before
+G2 (0.981 at 0.19 SD). Across about 400 keys, several floors would rise on a calibrated interval.
+That error is conservative, but the study then reports a floor its data do not support. The
+plan's M5 rule targets 0.95 family-wise yet caps R at 6,000, and it does not say over which cells
+it is computed.
 
-`docs/user-guide/inference.md` has no "Few clusters" heading. Its floor text is at 190-200. Add them.
+**Remediation.**
+1. In the design tests, compute from the pilots each key's probability that every cell above the
+   predicted floor passes. Report the expected number of keys raised by chance.
+2. Where a key falls below 0.95 at R = 6,000, declare more replications for that key's cells, or
+   declare before the run that the key's floor is read from the counts and the cell union it was
+   sized for.
 
-### m6 (minor): the known-mechanism guard test is draw-dependent
+### M5 (major). S-l2 and S-l3 measure only known mechanisms, but the floors ship for estimated ones
 
-`_refuse_moved_known_values` raises only when a known value lies outside the bound
-(`tmle.py:3553-3573`). Under `"auto"` that holds on 17% of J10 draws and 1.6% of J20 draws (m1).
-Pin a draw on which it binds, or construct one, and assert the refusal there.
+The `LTMLE` cells fit `ParametricKnownMechanism` (`few_cluster_floor_ltmle.py:274-275`), which the
+package reads as a parametric learner, so the entry applies to fits that estimate their mechanism.
+The point families gate known and estimated configurations together ("a count passes only when
+both do", `_support.py:1150-1152`). The new designs are where estimation matters most. A
+three-level three-node design gives about 2 always-followers per cluster of 40 (plan 5.2), and at
+4 to 6 clusters a fitted multinomial GLM is far noisier than the oracle.
 
-### m7 (minor): section 6 names a sweep kind that does not exist
+**Remediation.** Add an estimated-mechanism configuration (binomial or multinomial GLM treatment
+and censoring learners) to S-l2 and S-l3, at least on the three-level and three-node designs, and
+gate it beside the known one. Otherwise restrict the entries to declared mechanisms, by splitting
+the family on the axis as `DRTMLE`'s family is split, and state that.
 
-There is no `tmle_jackknife_refit_withheld`. `_capability_sweep_support.py:3275-3288` has only
-`ltmle_jackknife*` kinds. If (C) is refused, name the test that covers the stacked refusal
-(`tests/unit/test_cluster_jackknife.py`) rather than a kind.
+### M6 (major). The known mechanism of the new panel law is not planned, and has no column-order witness
 
-### m8 (minor): the transfer of the other families' floors to the default truncation is unread
+`KnownLongitudinalMechanism` (`tests/studies/canonical_ltmle.py:181-221`) is keyed by design width,
+hard-codes binary classes (`classes_ = [0, 1]`), and its docstring warns that "a reordering within
+a width would not [raise]". The 28-design law needs three-level multinomial probabilities, one to
+three nodes, and survival and competing panels, and some of those designs share a width. Section
+3.2 does not list the class. A mechanism read off the wrong columns, beside the study's
+misspecified outcome GLM, biases cells, so a floor can rise or a cell pass for the wrong reason.
 
-1.4 keeps the shipped in-sample (6) and fold-evaluated (8) floors, which were measured with
-estimated mechanisms at 1e-9, not at the shipped `"auto"`. S-k refits those families with
-`"auto"` and reports their ATE rows. Declare those rows as the transfer check. If one is red at or
-above the shipped floor, that is a defect suspect for the shipped floor, read as 5.1 reads one.
+**Remediation.** Add a known mechanism to `clustered_panel_laws` with the design shape passed
+explicitly, not inferred from the width. Add a test against the generating probabilities on every
+design and node, as `test_ltmle_crossfit_method_study.py` does, with a column-swap mutation that
+fails.
 
-### N1 (nit)
+### M7 (major). The panel law's curves sit in the rare-event regime at early horizons
 
-1.1's committed mean SE ratios at J5 and J6 are 131.4 and 11,377, not 104 and 11,393.
+Sections 2 and 4.7 state that every arm mean lies in [0.2, 0.8]. The declared survival and competing
+hazards do not keep that. C8:
 
-### N2 (nit)
+```
+a 0 risk h1 0.129 cause-1 incidence h1 0.074 other cause 0.055
+a 1 risk h1 0.091 cause-1 incidence h1 0.046 other cause 0.045
+```
 
-`floor_table()` starts at `_inference_status.py:318`, not 322.
+At 4 to 10 clusters of 40 rows, with about 5% of rows following `always` on three-level designs,
+early-horizon cells will see few events among followers. They will withhold under
+`constant_node_plugin`, or sit in F31's rare-event regime, so availability rather than the cluster
+interval would set the curve floors. Test 7 as written would also fail on the declared law.
 
-## Checks with no finding
+**Remediation.** Raise the hazard intercepts, for example $-1$, so that every reported horizon's
+risk and incidence lies in [0.2, 0.8]. Or restrict the gated horizons and declare the rest
+reported. Put the range check per outcome type in the design test, and pilot the lost and
+withheld shares per design.
 
-- **Check 2, theory.** Estimands, identification and the cluster IC are those of the shipped
-  estimators. The slack remark (an IC variance with g treated as known is conservative under an
-  estimated g and a misspecified Q̄) is right. The arm-mean remainder is the arm's term of the ATE
-  remainder.
-- **Check a, diagnosis.** At J10 the red is the 1e-9 tail. The pilot reads 1e-9 equal to
-  `(0.01, 0.99)` (SE ratio 1.104 [1.042, 1.175], max SE/SD 3.9), while the committed 6,000 draws
-  read max 438 and upper end 1.390. Below 10 see F4.
-- **Check b, d5 inside the floor rule.** Right: it is the harder case and the package reads a d5
-  fit as `tmle_stacked`. The cost is that a d5 red at or above 10 has no counterpart, which 5.1
-  handles (subject to m2).
-- **Check d, S-a red handling.** Keeping the cell as a standing record and replacing
-  `REDECLARED_REDS` with `SUPERSEDED_REDS` under `X54-cluster-floor` fits `red_owners`
-  (1626-1661), which still raises on any other unowned red. The new reading must be written into
-  the roadmap owner row and `red_cells.py` before S-j runs (m5), and F3 adds S-a's primary row.
-- **Check 6, plots and assessment.** Covered, apart from m7.
-- **Budgets.** Recomputed. They hold.
+### M8 (major). The clause-1 licensing rule has no terminal case
+
+Section 5.0 requires, for every kind, a licensed law of each size type, and otherwise raises the
+latent "by the declared step" and repeats the pilot. Two cases cannot terminate:
+- (a) Fold-evaluated ATT and ATC run only on `equal10_crd`. The fold-evaluated fit refuses every
+  estimand at unequal sizes (`tmle.py:916-920`), so no unequal law can exist.
+- (b) S-l2 declares one step ($v \sim U[0.75, 1]$) at $\delta = 0.95$, close to the cap of
+  $p + \delta u \min(p, 1-p)$. S-k2's probe read 0.64 to 0.81, and per-node independent latents on
+  curves dilute the cluster effect further.
+
+The previous review found that a control on an arm with no cluster latent cannot be licensed. A
+kind with no licensed law has no informative control.
+
+**Remediation.** Exempt fold-evaluated ATT/ATC from the unequal requirement, and say so. Declare
+the terminal rule before the pilot: after the last step, clause 1 is reported only for that kind,
+its reds read `control unpowered by law`, and the docs state that the kind's floor rests on
+positives and clause 2. Or declare a stronger latent construction, such as a shared component
+across nodes, with exact truths preserved.
+
+### m1 (minor). The "0.40" clause-2 pass probability does not reproduce
+
+C9 runs `control_pass_probability` for stacked ATC at $J = 6$ (SE ratio 1.121 [1.006, 1.249]; paired
+0.574, upper end 0.619). Rescaled from 797 to 6,000 draws, the result is 0.978. Not rescaled, it is
+0.184. Neither is 0.40. Compute the predicted reds in the design test.
+
+### m2 (minor). The pilot's law is not the declared law
+
+`pilot_m8.py:13,28` has $0.5V$ but no $0.8aV$, which 5.1 adds so that ATT and ATC differ. The
+pilot truths differ by $|{-0.0601} + 0.0567| = 0.0034$, below test 7's 0.02. Label the quoted
+coverages as from the law without $aV$, and re-pilot on the declared law before the declaration.
+
+### m3 (minor). The pilot scripts do not reproduce what the plan cites
+
+- `probe.py:23` loops `for fit in ():`, so it probes no ATT, `rr` or `or` status.
+- `read_pilot.py:4` globs only `pilot_point_[12].csv`, so it cannot regenerate the m8 summary.
+- The pilot CSVs lived in a scratch path that no longer exists.
+
+Fix the loop and the glob, and keep the per-draw CSVs in `diag/` (summarized, not printed).
+
+### m4 (minor). Test 2 is wrong at the family floor and too costly as specified
+
+For an entry equal to its family floor (the moved `LTMLE` contrast entries 6 and 4), the estimate at
+entry - 1 reads `few_cluster_plugin`, not `few_cluster_estimand_plugin`, so the test as written
+fails. One constructed fit per key and count for about 400 `LTMLE` keys is also a CI budget risk
+(`tests/ci-budget.json`).
+
+**Remediation.** Fit once per (family, design) at a count c, and patch every kind's entry to c and
+c + 1 on that fit. Assert `few_cluster_plugin` below a floor-equal entry.
+
+### m5 (minor). Section 6 misdescribes some status readers
+
+- `sensitivity/marginal.py:556` *refuses* the marginal bound for `few_cluster_estimand_plugin`; it
+  does not "treat it as labelled". A new floor therefore changes which estimates
+  `marginal_bounds` answers (`assessment.py:6921`).
+- The capability sweep has clustered few-cluster kinds: `floor_mixed_tmle` and `floor_mixed_ltmle`
+  (`_capability_sweep_support.py:1793-1810`, `3662-3666`), read by
+  `test_capability_row_sweep.py:169-176` and `test_plotting_result_matrix.py:520-524`.
+- `test_cross_fitted_longitudinal_msm.py:904` asserts the MSM status at 19 clusters, which flips
+  in PR 3.
+
+Name these in 6 and extend `floor_mixed_*` with one new kind on each side of its floor.
+
+### m6 (minor). The docs and test list is incomplete
+
+Command C10 (`git grep` for the three names and the status in `docs/` and `tests/`) also finds:
+
+- `docs/technical-reference/scope-and-refusals.md:152` ("lower or higher for their arm means")
+- `method-evidence/few-cluster-floor-tmle.md:1563`
+- `few-cluster-floor-cross-fitted-ltmle.md:399`
+- `tests/canonical/few_cluster_arm_means{,_ltmle}/README.md:16` and `regenerate.py:11`
+- `tests/unit/test_longitudinal_mixed_node.py:550` (a registry that names `measured_design`)
+- `test_cluster_interval_floors.py:115`, `test_cluster_status.py:679-748`,
+  `test_few_cluster_floor_design.py:1323-1859`, `test_few_cluster_reference.py:767`,
+  `test_support_review_fixes.py:20,156`, `test_inference_status_registry.py`,
+  `test_longitudinal_cluster_status.py`
+- `tests/e2e/test_ltmle_multivalue.py:205`
+- the replay call `estimator.py:12478`
+
+`few_cluster_estimand_plugin` itself appears in `cv-tmle.md`, `longitudinal-tmle.md`,
+`inference.md` and the roadmap, all of which the plan lists.
+
+### m7 (minor). S-l2's second fit duplicates the first (equal merit, fewer fits)
+
+C11 (`ref_check.py`, one cross-fitted draw, `reference="never"` against `"always"`):
+
+```
+max |dpsi| on common names 0.0
+max |dse| 0.0
+```
+
+The level fits do not depend on `reference=`. The contrasts against `always` are differences of the
+first fit's level curves, composed as `_estimates` composes them (`with_components`, MOVER). So
+compute them from the first fit, or with one smoke check that the package's second-fit rows agree,
+and halve S-l2's property work (about 280 of 560 CPU-h) with no claim lost. A contrast's status
+under the new tables is then read in the fast test (M3), not the study.
+
+### m8 (minor). The design key's censoring is underspecified
+
+"Read from the data's censoring columns per node" does not say whether a declared column with no
+events counts. Fix it to declared columns (M3), and record it in `PanelDesign`'s docstring and the
+docs claim of 1.3.
+
+### m9 (minor). The MSM timing is partly extrapolated
+
+The in-sample MSM cost (0.0185 s per node and regimen) is scaled from the plain fit's ratio, not
+measured, and `msm1.py` times only $J = 10$. Measure both families across counts in the pilot
+before the brief.
+
+### m10 (minor). The shipped entries omit two measured keys
+
+Section 3.1 requires an entry for every measured key, including those equal to the default. 1.2
+item 1 moves only 8/15/12/9 and omits in-sample and stacked `arm_mean` = 10, which part (k)
+measured. Add them in PR 1.
+
+### n1 (nit). Name the file of the `has_censoring` locator
+
+"has_censoring, 2393" is `longitudinal/data.py:2393`.
+
+### n2 (nit). The fold-evaluated admission also needs equal total mass
+
+1.1's admission for fold-evaluated ATT/ATC also requires equal total mass per cluster
+(`tmle.py:916-920`).
+
+### n3 (nit). The S-l3 design does not separate `middle` from `never`
+
+In S-l3's design $s$ (share of nodes at the top level) is 0 for both `middle` and `never`.
+$s = $ mean level / $(\ell - 1)$ separates them.
+
+### n4 (nit). The node-1 treatment probability reads an undefined $L_1$
+
+5.2's treatment probability reads $L_k$ at node 1, where no $L_1$ exists. Say $L_1 \equiv 0$.
 
 ## Open questions
 
-1. Recommend `"auto"` gated, as the plan does. Gate G1 and G2 on the fixed-bounds arm too (F4), and
-   correct the characterization and numbers (F4, m1).
-2. d5 inside the rule: yes.
-3. One floor per family is defensible only once each arm has a powered control (F1). On the
-   current laws it locks every family at the default, and per-arm floors would at least let `ey1`
-   ship.
-4. Do not rerun the other families, but read S-k's `"auto"` ATE rows as the transfer check (m8).
-5. A `superseded (study defect)` reading under `X54-cluster-floor`: yes. Declare it before the S-j
-   run, and extend it to S-a's primary row if F3's map change lands.
-6. One PR: yes.
+1. **S-l3's size.** Keep the full cross. Each link needs its own fit, because the targeting solves
+   that link's score. Each design is its own claim. The roadmap's acceptance needs every count from
+   the contrast floor. R comes from the M5 rule. I found no S-l3 design of equal merit with fewer
+   cells. A top-down stopping design would give the same floors but drop the below-floor counts
+   that acceptance requires. The equal-merit saving is in S-l2 (m7).
+2. **Estimates outside (l)'s list.** They should join this row (M1). The fix-in-row rule and the
+   rule that cost never decides both apply, and `ey_obs`, `par`, `paf`, the point rules and the
+   multi-arm names need at most one new law. The plan's handling is not honest as written: an
+   unlabelled interval from 10 or 20 is a supported claim, and registered evidence shows the
+   default failing. At minimum, label anything left unmeasured below 40, with the reason.
+3. **Status text length.** Agree. Also expose each estimate's own floor, in the summary or on the
+   estimate. The static status text will no longer say which floor applied, and today only the
+   bootstrap stamps it.
+4. **Fold-evaluated ATT/ATC on one admitted law.** Agree. It is the only admitted design, since
+   equal sizes and equal treated counts make the cluster treated share constant. Apply the M8(a)
+   exemption.
+5. **One floor per kind.** Agree for horizons, links and coefficients, which is conservative.
+   Disagree where a kind would merge a measured estimate with unmeasured ones (B2).
+6. **Transfer checks on a second law.** Agree with max(shipped, F) for the measured estimate's own
+   cell. Apply the same rule to the point ATE and arm means on S-l1's new laws (B1).
+
+## Commands
+
+All are run from `/home/user/cleverly-tmle` with `PYTHONPATH=.` and `.venv/bin/python`, unless noted.
+Scratch dir: `S=/tmp/claude-0/-home-user/d6768e48-deb6-5aeb-8415-45262193202c/scratchpad/x54l-review`.
+
+- **C1:** `g1_pass_probability(c, R)` from `tests.studies.few_cluster_floor`, for c in
+  (0.95 ... 0.928) and R in (3000, 4000, 6000). Selected results: 0.92 gives 0.88/0.965/0.998;
+  0.915 gives 0.568/0.744/0.92; 0.905 gives 0.042/0.061/0.096; 0.914 gives 0.870 at 6,000; 0.909
+  gives 0.405 at 6,000; 0.928 gives 0.998 at 3,000. `bias_pass_probability(.19)` is 0.889 at 4,000
+  and 0.981 at 6,000.
+- **C2:** `$S/ate_check.py 1 500 10` and `... 2 500 10`, two processes. Output as in B1.
+- **C3:** `$S/ate_check2.py {1,2} 400 $S`. Output as in B1.
+- **C4:** `MEAN_GROUP_ESTIMANDS` gives `['ate','ey','ey0','ey1','ey_obs','or','paf','par','rr']`.
+  `TARGETS` groups: regime (`ey_regime`, `ate_regime`, `ey_learned_rule`, `ey_optimal_rule`,
+  `ey_known_regime`, `ey_natural_course`, ...), ipsi, mtp (`ey_policy`, `ey_rr_tilt`, ...),
+  effect_modification, msm.
+- **C5:** `$S/scope_probe.py`. Output as in M1.
+- **C6:** summary of `tests/canonical/few_cluster_arm_means{,_ltmle}/properties.csv`, positive
+  rows, `all_draw_coverage` by family. Medians: `drtmle` 0.937, `ltmle_in_sample` 0.930,
+  `tmle_fold_evaluated` 0.940, `tmle_in_sample` 0.930, `tmle_stacked` 0.934, `ltmle_cross_fitted`
+  0.929. Minima: 0.915, 0.888, 0.915, 0.893, 0.801, 0.902. Control `paired_se_ratio_ci_upper`
+  medians: 0.594 and 0.681.
+- **C7:** `pilot-timing.csv` mean `main_seconds`: `drtmle` 0.769, `tmle_in_sample` 0.0111,
+  `tmle_stacked` 0.0234, `tmle_fold_evaluated` 0.0267, `ltmle_in_sample` 0.0081,
+  `ltmle_cross_fitted` 0.0465.
+- **C8:** Monte Carlo over 2e6 normal draws of the declared node-1 hazard and cause share. Output as
+  in M7.
+- **C9:** `control_pass_probability(0.574, 0.0175*sqrt(797/6000), (1.121, 0.0472*sqrt(797/6000)), 6000)`
+  gives 0.978; with the SDs not rescaled it gives 0.184.
+- **C10:** `git grep -n "ARM_MEAN_INTERVAL_FLOORS\|MEASURED_LONGITUDINAL_DESIGNS\|ARM_MEAN_POINT_ESTIMANDS\|estimand_interval_floor\|measured_design\b\|measured_contrast\b" 69f2ff1e7 -- src tests docs`
+  and `git grep -n few_cluster_estimand_plugin 69f2ff1e7 -- docs tests`. Files as in m6.
+- **C11:** `$S/ref_check.py`. Output as in m7.
+
+## Remediation (plan rev 2, 2026-11-30)
+
+24 findings: 24 adopted, 0 rejected. The coordinator ruled B1 and M1 adopt and open question 1
+(full S-l3 cross, with the m7 saving) before the revision.
+
+| finding | verdict | sections changed | note |
+| --- | --- | --- | --- |
+| B1 | adopted | Summary, 1.4, 2 ("What the label can key on"), 5.1 (confirmation, transfer checks, pilot narrative), 5.4, 5.5, 8, 9 | Confirmation on 3,000 disjoint draws per cell with a four-part diagnosis is step 2, first; ATE and arm means of every S-l1 configuration gated on every new law; a confirmed red raises the family floor family-wide, because the tables cannot key on a law; open question 9.1 only if the row-level arm shows a readable feature |
+| B2 | adopted | 1.2 items 1-3, 3.1 (`regimen_kind`, kinds), 4 tests 1 and 7 | Separate kinds `contrast_always_never`, `arm_mean_always_never` from `contrast_static`, `arm_mean_static`; `first` is the witness |
+| M1 | adopted | Summary, 1.1, 1.2, 1.3, 2, 3.1, 5.1, 5.2, 7 | Measured: ey_obs, par, paf, regimes (static, known rule, known stochastic), IPSI, tilt, shift and modified policies, known-regime and natural-course values, projections, three-arm names, strata (row and cluster level), LTMLE stochastic and node policies. Labelled below 40 under a new `unmeasured_estimand_plugin`, each with its reason: learned and optimal rules and data-tuned policies (data-adaptive; the limiting-rule condition is not written for clusters, audit row 71), four or more arms, designs outside the grid, contrasts of two non-static regimens. `policy_weighted` is refused for every clustered fit (`estimator.py:556`), so it moved to the refused list |
+| M2 | adopted | 1.2 item 5, 1.3, 3.1, 4 test 8, 7 | Stronger than the remediation: a derived estimate is labelled below 40, not below the default, to match M1's rule for unmeasured estimates; no exemption, because a callable cannot be matched to a reported kind |
+| M3 | adopted | 4 test 7, 3.1 | Asserts no floor falls and lists the intended changes with reasons |
+| M4 | adopted | 5.0 (Sizing), 3.2 (`key_pass_probability`), 4 test 13, budgets | Per-key R by family-wise pass probability 0.95, steps of 2,000, no cap; planning R 10,000 (`key_power.txt`) |
+| M5 | adopted | 5.2, 5.3, budgets | Estimated-mechanism configuration on every design, gated with the known one (not only the three-level and three-node designs: the entry applies to estimated fits on every design); its cost ratio measured at 1.0 to 1.2 |
+| M6 | adopted | 3.2, 4 test 11 | `PanelKnownMechanism` with the design passed explicitly; column-swap mutation |
+| M7 | adopted | 5.2, 4 test 10, 2 | Hazard intercepts $b_1 = 0.2$, $b_k = -1.5$; cause share intercept 0.15; every gated point in [0.217, 0.703] (`hazard_range.txt`); lost and withheld shares piloted per design |
+| M8 | adopted | 5.0, 5.1, 5.2 | Fold-evaluated family exempt from the unequal requirement; terminal rule declared |
+| m1 | adopted | 5.1 | 0.40 replaced by C9's 0.978; predicted reds computed in the design test |
+| m2 | adopted | 5.1, 4 test 10 | Pilot readings labelled as from the law without $aV$; re-pilot on the declared law before the declaration |
+| m3 | adopted | 5.0, diag README | `probe.py` loop and `read_pilot.py` glob fixed, `probe.txt` regenerated; per-draw CSVs kept in `diag/` from the step-3 pilots (the rev 1 CSVs cannot be recovered) |
+| m4 | adopted | 4 test 2 | One fit per (family, design), entries patched to c and c+1; `few_cluster_plugin` below a floor-equal entry |
+| m5 | adopted | 6, 3.1 | Marginal refusal, the `floor_mixed_*` sweep kinds and their readers, the MSM test at 19 clusters |
+| m6 | adopted | 7 | Every listed page, README, test and the replay call; a `git grep` gate in PR 1 |
+| m7 | adopted | 5.2, 4 test 14, budget | One `reference="never"` fit per draw, contrasts against `always` composed and checked |
+| m8 | adopted | 1.2 item 3, 3.1, 4 tests 3 and 7 | Censoring is the declared columns; declared for every node or none (`data.py:701-704`), so the rev 1 "some nodes" case does not exist |
+| m9 | adopted | 5.3, diag `time_rev2*` | Measured: with one BLAS thread an MSM fit costs about the plain fit (0.059 against 0.077 s cross-fitted, 0.038 against 0.038 in sample), flat across 4 to 39 clusters; S-l3 is priced at the plain rates; the pilot measures both families across counts again |
+| m10 | adopted | 1.2 item 1 | In-sample and stacked `arm_mean` = 10 move into the table |
+| n1 | adopted | 0, 3.1 | `longitudinal/data.py:2392-2394` |
+| n2 | adopted | 1.1 | Equal total mass (`tmle.py:916-920`) |
+| n3 | adopted | 5.3 | $s$ = mean level / $(\ell - 1)$ |
+| n4 | adopted | 5.2 | $L_1 \equiv 0$ |
+
+Review open question 3 (expose each estimate's floor) is adopted too: 1.2 item 6, 3.1. Budgets
+(declared, CPU-h): confirmation 2; S-l1 750 (return above 940); S-l2 1,360 (above 1,700); S-l3
+3,860 (above 4,830).

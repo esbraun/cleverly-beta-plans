@@ -1,0 +1,37 @@
+rule R at tau_hat = 0: c 0.572 -> 4000 ; c 0.73 -> 4800 ; c 1.0 -> 6800
+largest tau_hat with R <= 12,000 at c = 0.572: 0.0156
+largest tau_hat with R <= 12,000 at c = 0.73: 0.0144
+largest tau_hat with R <= 12,000 at c = 1.0: 0.0121
+-- every row's c = 0.572
+all rows at 1.00                                   P(refuse) 0.000  median R 4000  | if not refused: band pass 0.982, no suspect 0.991  | at R = 8,000: no suspect 1.000
+all rows at 0.985 (common offset)                  P(refuse) 0.391  median R 8000  | if not refused: band pass 0.985, no suspect 0.985  | at R = 8,000: no suspect 0.999
+all rows at 0.98 (common offset)                   P(refuse) 0.931  median R 10000  | if not refused: band pass 0.991, no suspect 0.991  | at R = 8,000: no suspect 0.991
+all rows at 1.02 (common conservative offset)      P(refuse) 0.927  median R 10000  | if not refused: band pass 0.991, no suspect 1.000  | at R = 8,000: no suspect 1.000
+all rows at 1.03 (common conservative offset)      P(refuse) 1.000  median R None  | if not refused: band pass nan, no suspect nan  | at R = 8,000: no suspect 1.000
+4 rows at 1.04, rest 1.00                          P(refuse) 0.671  median R 9200  | if not refused: band pass 0.583, no suspect 1.000  | at R = 8,000: no suspect 1.000
+6 rows at 1.05, rest 1.00                          P(refuse) 1.000  median R 10800  | if not refused: band pass 0.033, no suspect 1.000  | at R = 8,000: no suspect 1.000
+1 row at 1.075, rest 1.00                          P(refuse) 0.524  median R 8800  | if not refused: band pass 0.001, no suspect 0.975  | at R = 8,000: no suspect 0.976
+1 row at 0.95, rest 1.00                           P(refuse) 0.041  median R 5600  | if not refused: band pass 0.308, no suspect 0.308  | at R = 8,000: no suspect 0.417
+1 row at 0.93, rest 1.00                           P(refuse) 0.378  median R 8000  | if not refused: band pass 0.005, no suspect 0.005  | at R = 8,000: no suspect 0.005
+-- every row's c = 0.73
+all rows at 1.00                                   P(refuse) 0.001  median R 4800  | if not refused: band pass 0.972, no suspect 0.986  | at R = 8,000: no suspect 1.000
+all rows at 0.985 (common offset)                  P(refuse) 0.543  median R 8800  | if not refused: band pass 0.961, no suspect 0.961  | at R = 8,000: no suspect 0.984
+all rows at 0.98 (common offset)                   P(refuse) 0.948  median R 10400  | if not refused: band pass 0.963, no suspect 0.963  | at R = 8,000: no suspect 0.917
+all rows at 1.02 (common conservative offset)      P(refuse) 0.945  median R 10400  | if not refused: band pass 0.964, no suspect 1.000  | at R = 8,000: no suspect 1.000
+all rows at 1.03 (common conservative offset)      P(refuse) 1.000  median R None  | if not refused: band pass nan, no suspect nan  | at R = 8,000: no suspect 1.000
+4 rows at 1.04, rest 1.00                          P(refuse) 0.766  median R 9600  | if not refused: band pass 0.406, no suspect 1.000  | at R = 8,000: no suspect 1.000
+6 rows at 1.05, rest 1.00                          P(refuse) 1.000  median R 10000  | if not refused: band pass 0.006, no suspect 1.000  | at R = 8,000: no suspect 1.000
+1 row at 1.075, rest 1.00                          P(refuse) 0.653  median R 9200  | if not refused: band pass 0.001, no suspect 0.978  | at R = 8,000: no suspect 0.980
+1 row at 0.95, rest 1.00                           P(refuse) 0.129  median R 6800  | if not refused: band pass 0.283, no suspect 0.283  | at R = 8,000: no suspect 0.315
+1 row at 0.93, rest 1.00                           P(refuse) 0.531  median R 8800  | if not refused: band pass 0.005, no suspect 0.005  | at R = 8,000: no suspect 0.005
+-- every row's c = 1.0
+all rows at 1.00                                   P(refuse) 0.038  median R 6800  | if not refused: band pass 0.978, no suspect 0.989  | at R = 8,000: no suspect 0.997
+all rows at 0.985 (common offset)                  P(refuse) 0.715  median R 9600  | if not refused: band pass 0.880, no suspect 0.880  | at R = 8,000: no suspect 0.810
+all rows at 0.98 (common offset)                   P(refuse) 0.965  median R 10400  | if not refused: band pass 0.804, no suspect 0.804  | at R = 8,000: no suspect 0.524
+all rows at 1.02 (common conservative offset)      P(refuse) 0.962  median R 10400  | if not refused: band pass 0.811, no suspect 1.000  | at R = 8,000: no suspect 1.000
+all rows at 1.03 (common conservative offset)      P(refuse) 1.000  median R None  | if not refused: band pass nan, no suspect nan  | at R = 8,000: no suspect 1.000
+4 rows at 1.04, rest 1.00                          P(refuse) 0.861  median R 10000  | if not refused: band pass 0.185, no suspect 0.998  | at R = 8,000: no suspect 0.998
+6 rows at 1.05, rest 1.00                          P(refuse) 1.000  median R 10800  | if not refused: band pass 0.001, no suspect 1.000  | at R = 8,000: no suspect 0.998
+1 row at 1.075, rest 1.00                          P(refuse) 0.789  median R 9600  | if not refused: band pass 0.001, no suspect 0.979  | at R = 8,000: no suspect 0.981
+1 row at 0.95, rest 1.00                           P(refuse) 0.341  median R 8400  | if not refused: band pass 0.234, no suspect 0.235  | at R = 8,000: no suspect 0.215
+1 row at 0.93, rest 1.00                           P(refuse) 0.707  median R 9600  | if not refused: band pass 0.005, no suspect 0.005  | at R = 8,000: no suspect 0.005

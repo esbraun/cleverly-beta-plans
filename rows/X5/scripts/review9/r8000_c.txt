@@ -1,0 +1,3 @@
+27 rows: family pass >= 0.95 at R = 8,000 for c up to 1.21; pass at c = 0.572: 1.0000
+22 rows: family pass >= 0.95 at R = 8,000 for c up to 1.24; pass at c = 0.572: 1.0000
+bonferroni z over 22 rows: 3.5062; over 27: 3.5603

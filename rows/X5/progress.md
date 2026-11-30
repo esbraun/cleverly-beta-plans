@@ -126,3 +126,49 @@ One dated entry per step, newest last.
   - **Plan 5.1 text for the coordinator.** Replace the static-2 screen text with the two-stage rule above, including its cost and the pass table. Drop "reported with red probability".
 - 2026-11-29: design review static-4 (0 blockers, 2 should-fix, 3 nits) remediated in 11e45e9. Confirmed calibration departures now refuse outright, with the diagnosis going in the declaration commit message. DIAGNOSED covers consistent rows only. The full Red-cells condition is declared, coverage has a follow-up zone, and uncalled follow-ups warn.
 - 2026-11-29: design review static-5 (1 should-fix, 3 nits) remediated in 875a173. The pass simulation now models coverage; declared ready() pass at rho 0.5 is 0.978 / 0.388 / 0.120 / 0.018 (clean / iie 0.97 / 0.96 / 0.95), with the bracket over rho 0 to 0.7 in the docstring. A clean family owes a follow-up about 0.33 of the time (budget: about 0.33 × up to 2-3 CPU-h a law). Plan 5.1 should carry these rates.
+- 2026-11-29: static-1 pilot calibration departures diagnosed (`pilots/static-1/diagnosis.md`, scripts in `scripts/diag1/`); no code change.
+  - **The learner-class hypothesis is refuted.** On the pilot's own draws, oracle h/r and a correctly specified h/r GLM move S iie from 0.965 to 0.89 (coverage 0.90). Flexible u/v change nothing.
+  - **Cause: a heavy-tailed IC in law S.** The tail comes from the mediator density ratio, with Z→M2 0.6 on top of A→M2 0.5. On the grid, iie kurtosis is 2,751, and 33% of its variance sits in cells rarer than 1/2000, so samples underestimate the SE.
+  - **Finite-sample, not a defect.** With oracle h/r, S iie SE/eff goes 0.936 / 0.964 / 0.989 at n = 2000 / 8000 / 32000. The quadrature is converged.
+  - **Sv and S0** SE is 3-5% too large at n = 2000 and reads about 1 by n = 8000.
+  - **Recommendation: option 1.** Route the S rows as no-defect finite-sample reds with an owner row and a documented limitation. This needs a no-defect route that reverts static-4 S1. Do not switch to correct h/r. Option 2, a light-tailed law redesign, is the alternative.
+- 2026-11-29: plan rev 8 engine change implemented in cleverly-tmle 5c94c6990 (claude/project-thread-6opwy9).
+  - **Engine.** `target_static` now runs per-block single-column weighted q, b and v tilts (2.3 steps 3-9). Zero weighted columns are skipped. `pinned=` is the test-only β_q,k/β_b,k hook. `submodel="pooled"` keeps the old pooled tilts as the M20 arm. `solve_tilt` and `rank_revealed_basis` stay for PR 2, and so does the rep-37 fixture test.
+  - **Verified against the plan.** The design test reproduces every rev 8 limit of 5.3 under the new engine (S and S0 tables within 0.006 SD, every score below 1e-10), and the plug-in limits are unchanged.
+  - **Discrepancy: finite-law numbers.** The cleverly-tmle finite law (`tests/discrete_law_mediation.py`) is not the plan's `disc` law. On it, g+b reads 1.596e-3 weighted against 1.862e-3 pooled (plan: 4.73e-3 against 6.19e-3), and the M19 Lemma-1 limit is 7.88e-3 (plan: 4.98e-3). The pins use the repo's own values. All consistent cells read below 1e-12 under both submodels.
+  - **M6 witness.** It needs q perturbed as well as b (cell qb), because at the true q both scores vanish whatever the column. The test asserts that du takes both signs.
+  - **Study.**
+    - Rev 8 cell lists, with q3+h1 and q3+r1 added: 37 consistent cells and 111 rows; must-fail controls are now 9.
+    - The `submodel_witness` family: R = 4,000, stream x5s-witness, `WITNESS_CELL` "oracle_hr", cells S_iie__shipped and S_iie__pooled.
+    - The new verdict `coverage_witness_verdicts` and `coverage_witness_rule` in property_verdicts: shipped inside (0.92, 0.98) and mutation not inside, with a joint verdict. Its tests cover the readings, a directional mutation and a swapped-arm mutation, plus a one-draw end-to-end smoke.
+    - The calibration-route text is untouched.
+  - **Checks.** ruff (check and format) on the whole tree; mypy src; mediation unit, e2e and design tests; sweep coverage; plot matrix; study provenance; property_failures; evidence_framework. Result: 2274 passed, 3 skipped. The fast and full suites were not run.
+- 2026-11-29: calibration route decided by Eric: correctly specified h/r gates the calibration, root-n rate and efficiency rows at n = 2000 (R = 8,000); the spline arm and law S at n = 8000 are readings. Plan review 9 of rev 8.1: amend then implement (0 blockers, 2 majors). Its paired fits withdrew the claim of an inconsistent spline SE and restored S iie under-coverage at n = 2000 (0.936 on 3,500 draws) as a documented limitation. Plan rev 8.2 remediates every finding, and IPSI calibration R is now sized on its own.
+- 2026-11-29: plan review 10 of rev 8.2: amend then implement (0 blockers, 1 major: the IPSI calibration R rule could refuse for no defect). Rev 8.3 sets IPSI R = max(8,000, the need at the rows' c) with no refusal from the rule; the static family is unchanged.
+- 2026-11-29: narrow review 11 of rev 8.3: implement after minor fixes (0 blockers, 0 majors). Rev 8.4 fixes them (IPSI calibration R set by both the SE and coverage legs). The plan review loop is closed.
+- 2026-11-30: route implemented in cleverly-tmle ef6cd823d, with impl-review-5's fixes in 979564446 (failing evidence-writer test fixed, cell grouping speed restored, n = 500 rung added to the engine pilot). Impl review 6 passed. Next: fresh static pilot.
+- 2026-11-30: Rev 8.5 (learner policy). Eric's nuisance-learner policy (`guide/decisions.md`, 2026-11-29, X129 Path B with B2) is applied to the plan, and the study reads no learner class.
+  - **Learners.** Every cell, including the truth cell, the robustness cells' correct versions, type-I and power, uses correctly specified nuisances. These are GLMs for g, q and b, true-logit h and r, and, new, oracle-feature pseudo-regressions for u and ṽ (per-arm least squares on the law's true pseudo-regressions).
+  - **Removed.** The spline h/r arm, its 27-row readings and its limitation text. The `static-2` seed root declared at c139caff0 was never drawn, so the fresh pilot keeps it (corrected in rev 8.6).
+  - **No default-library arm.** The claim does not cover adaptive fits. One default fit measured 395 CPU-s against 0.37, so a 1,000-draw law-S arm would be about 110 CPU-h.
+  - **Cost.** Static central 50 → 44 CPU-h and worst 119 → 113 CPU-h. IPSI central 155 → 150 CPU-h and worst 269 → 264 CPU-h at R = 8,000.
+- 2026-11-30: plan review 12 of rev 8.5: amend (0 blockers, 3 majors). Rev 8.6 remediates it.
+  - **Limits.** The limits are recomputed under the correctly specified pseudo-regression class, fitted on the grid. Only b-wrong and q-wrong cells move, and no cell changes kind.
+    - S g2+b1 iie −0.46 → −0.44 (prediction −0.40). Its retention at the engine pilot falls from 0.27 to 0.15.
+    - S0 g2+b4 nie +1.48 → +1.22 (prediction 1.21 → 1.00).
+    - S0 g1+b4 nie −0.57 → +0.28 (prediction −0.37 → +0.18).
+    - IPSI S q1+b1 te[2] −1.69 → −2.17.
+  - **IPSI pseudo-regressions.** IPSI Δs and q2 now have a pooled W-only class.
+  - **Label.** The label is learner-independent: any cross-fitted fit reads `supported`, and the limit text states the Theorem 3 rate conditions.
+  - **Code.** The population mode must fit the class on the grid (step 5).
+  - **Code-side limits.** The limits from cleverly-tmle 4f325646d match the grid recompute, including the S0 b3 plug-in (3.067, −5.785, 0.011).
+  - **Lemma-1 arm.** The Lemma-1 arm (`lemma1_blocks`) gets its own Z-conditional correctly specified class, which keeps it at (−0.02, +0.03, −0.00).
+  - **Readings and rate.** The readings are `S_<label>__n_8000`. The 5.3 learner set runs at about 0.2 to 0.27 CPU-s on S and 0.1 on S0.
+- 2026-11-30: plan review 13 of rev 8.6 (0 blockers, 1 major). Rev 8.7 fixes it.
+  - **Lemma-1 arm.** Its feature is now taken at the cell's nuisance limits (q3), which keeps its limit at the exact (−0.02, +0.03, −0.00). The design-test control is added.
+  - **Validation tools.** The pointer is now X130's tools, and the docs lead with the three principles.
+  - **Spline-era figures.** The g2+b1 pilot figures are marked as spline-era.
+  - **Loop.** The plan loop is closed.
+- 2026-11-30: rev 8.8.
+  - **`learners` row.** 3.5 and step 5 add the mediation `learners` assessment row when X5 merges after X130 Part A (X130 Part D covers mediation). The row is refused `IMPLEMENTATION_GAP` X130. If X5 merges first, X130 Part A adds it. X132 Part C covers mediation's g and gδ.
+  - **Lemma-1 class.** The class is per block (a', a*) and z, because c(z) depends on a* through h(a*)/g(a*).

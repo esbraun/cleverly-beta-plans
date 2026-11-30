@@ -1,0 +1,56 @@
+{
+ "theta11": {
+  "se_ratio": 1.0151581804198,
+  "bootstrap_sd": 0.021892377245405003,
+  "coverage": 0.957,
+  "draws": 1000
+ },
+ "theta10": {
+  "se_ratio": 0.9644268075692018,
+  "bootstrap_sd": 0.02078036127194586,
+  "coverage": 0.937,
+  "draws": 1000
+ },
+ "theta00": {
+  "se_ratio": 1.0331116220385101,
+  "bootstrap_sd": 0.02199280601781175,
+  "coverage": 0.951,
+  "draws": 1000
+ },
+ "ide": {
+  "se_ratio": 0.9819668453586972,
+  "bootstrap_sd": 0.021088570587067586,
+  "coverage": 0.95,
+  "draws": 1000
+ },
+ "iie": {
+  "se_ratio": 0.9396359994509801,
+  "bootstrap_sd": 0.02007228714590763,
+  "coverage": 0.93,
+  "draws": 1000
+ },
+ "ite": {
+  "se_ratio": 1.0221621653851156,
+  "bootstrap_sd": 0.02068018641749747,
+  "coverage": 0.962,
+  "draws": 1000
+ },
+ "ide_rr": {
+  "se_ratio": 0.9900313170504281,
+  "bootstrap_sd": 0.022108635807891065,
+  "coverage": 0.947,
+  "draws": 1000
+ },
+ "iie_rr": {
+  "se_ratio": 0.9394013846877165,
+  "bootstrap_sd": 0.02107825519847556,
+  "coverage": 0.929,
+  "draws": 1000
+ },
+ "ite_rr": {
+  "se_ratio": 1.0252058067871426,
+  "bootstrap_sd": 0.022920021794608468,
+  "coverage": 0.963,
+  "draws": 1000
+ }
+}

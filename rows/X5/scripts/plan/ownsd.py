@@ -191,6 +191,28 @@ def static_est(d, nu, pk, ustyle, hasZ):
                 u.append(X @ ls(X[m], (B[:, ap, z] * c1)[m]) if m.sum() > X.shape[1] else np.zeros(n))
             du.append(u[1] - u[0])
     K = len(blocks)
+    if pop.STATIC_TILT == "weighted":  # plan rev 8: per-block single-column weighted tilts
+        th = []
+        wn = np.ones(n) / n
+        for k, (ap, as_) in enumerate(blocks):
+            Qk = Q.copy()
+            if hasZ:
+                sg = np.sign(du[k]); col = (A == ap) * sg
+                wt = wn * (A == ap) * np.abs(du[k]) / fl(gA(G, ap))
+                if np.any(wt * col != 0):
+                    e = pop.tilt(lg(Q[ii, Ai]), col[:, None].astype(float), Z, wt, iters=200, tol=1e-13)[0]
+                    Qk[:, ap] = ex(lg(Q[:, ap]) + e * sg)
+            ratio = (np.where(Zi == 1, Qk[:, ap], 1 - Qk[:, ap]) / fl(R[ii, ap, Zi])) if hasZ else 1.0
+            hy = (A == ap) * ratio * H[:, as_] / fl(H[:, ap]) / fl(gA(G, as_))
+            e = pop.tilt(lg(B[ii, Ai, Zi]), (A == ap).astype(float)[:, None], Y, wn * hy, iters=200, tol=1e-13)[0]
+            Bk = B.copy(); Bk[:, ap, 0] = ex(lg(B[:, ap, 0]) + e); Bk[:, ap, 1] = ex(lg(B[:, ap, 1]) + e)
+            Yt = sum(Bk[:, ap, z] * (Qk[:, ap] if z else 1 - Qk[:, ap]) for z in (0, 1))
+            bt = wlogit(XA, Yt, wn)
+            V = np.stack([ex(XAa(a) @ bt) for a in (0, 1)], 1)
+            col = (A == as_).astype(float)
+            e = pop.tilt(lg(V[ii, Ai]), col[:, None], Yt, wn * col / fl(gA(G, as_)), iters=200, tol=1e-13)[0]
+            th.append(np.mean(ex(lg(V[:, as_]) + e)))
+        return np.array(th)
     Qt = Q.copy()
     if hasZ:
         HZ = np.zeros((K, n, 2))

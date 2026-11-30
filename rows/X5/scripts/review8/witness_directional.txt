@@ -1,0 +1,5 @@
+R =   2000: mutation arm fails, not-inside rule 0.9987; wholly-below rule 0.2358 (at exactly 0.910: 0.1642)
+R =   4000: mutation arm fails, not-inside rule 0.9978; wholly-below rule 0.4235 (at exactly 0.910: 0.3780)
+R =   6000: mutation arm fails, not-inside rule 0.9969; wholly-below rule 0.5393 (at exactly 0.910: 0.5781)
+R =   8000: mutation arm fails, not-inside rule 0.9961; wholly-below rule 0.6169 (at exactly 0.910: 0.7394)
+R =  12000: mutation arm fails, not-inside rule 0.9943; wholly-below rule 0.7047 (at exactly 0.910: 0.9130)

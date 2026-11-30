@@ -4,7 +4,8 @@
 
 Claimed 2026-11-29 as row 104. Sources `sources.md`, `sources-local.md`. Plan rev 6 `plan.md`
 (sizing `size.py`, checks in `checks/`); reviews 1 to 5 all adopted; plan review done (review 5 minors only). Implementation of PR 1 next.
-cleverly-tmle branch `claude/project-thread-xe2yph` (base main 305c37ce3) holds no commits yet.
+PR 1 code is on cleverly-tmle branch `claude/project-thread-xe2yph` (base main 4dbcb8919), with no PR
+opened. The PR body is `pr-body.md`. PR 2 (LTMLE, SDR, IPSI, binned survival) and the S1 study come next.
 Related row: X7 (two-phase sampling, row 106) also touches the weighting contract.
 
 ## Log
@@ -17,3 +18,357 @@ Related row: X7 (two-phase sampling, row 106) also touches the weighting contrac
 - 2026-11-29: repeat review 3 (amend then implement); plan rev 4 adopts all findings.
 - 2026-11-29: review 4 (amend then implement, 1 major); plan rev 5 adopts all findings.
 - 2026-11-29: review 5 (minors only); plan rev 6 folds them in; plan review loop ended.
+- 2026-11-29: PR 1 implemented (plan rev 6 section 8 step 1). Detail below.
+
+## 2026-11-29: PR 1 implementation
+
+Drift: the plan read main 305c37ce3, and the branch starts from main 4dbcb8919, which is 194
+commits later (41 src files). Every cited site was re-read before it was edited; no plan step
+was invalidated by the drift.
+
+### Decisions where the plan was silent or wrong
+
+- `REPLICATE_DF_FLOOR = 15` ships as the plan's provisional value until S1 sizes it.
+- `from_arrays` takes the replicate columns as a `replicate_data` mapping (it has no frame).
+- `reference_df` widens from int to float throughout (`_summaries.reference_text`, `WaldTest`,
+  msm, `_support`, marginal, effect_curves). The bootstrap's `nu_eff` is not whole, and the
+  text prints an int when whole, otherwise one decimal.
+- A design df below 1 is a fit status (`no_cluster_variance_plugin`), not a construction
+  refusal, so the point estimate still reports.
+- ~~JKn without `strata=` derives its rscales over one stratum, (n-1)/n.~~ Superseded (impl-review B1):
+  JKn with neither `strata=` nor `rscales=` now refuses.
+- T8d: the plan's finer-id/coarser-id cases disagree with its own 3.2 grouping rule. The rule
+  was followed: an `id=` finer than the replicate pattern is refused (it splits rows every
+  replicate treats identically), and a coarser `id=` (a union of whole PSUs) is accepted and
+  becomes the groups on Fay only. On the deleting types (BRR, JK1, JKn, bootstrap) a coarser
+  `id=` splits a zero pattern and the split check refuses it, which is correct for
+  NHANES-style `SDMVPSU` codes (impl-review nit 1).
+- The `t0` stopping-rule check of T2b/T13 is deferred and listed as open in the PR body.
+- The default simultaneous band is skipped under a t reference; `simultaneous_bands()` on
+  request draws the Gaussian band with a t reference on the design df.
+- The fold-evaluated constructors are never stamped; they refuse beside replicates.
+- `TMLE.fit` kwargs do not take `replicates=`; the design or the data declares them.
+- The longitudinal containers (LongitudinalTreatment, binned TimeToEvent, LongPanel) take the
+  field and refuse at construction with the interim X2 text.
+- The floor status's plain_reason is static text (the registry pins static reasons).
+- Bootstrap zero-pattern collisions between PSUs are negligible at realistic R; the derived
+  grouping refuses a split rather than guessing.
+- EP: the curve has no interval, so the (L) operator has nothing to act on there.
+- Dose-response is refused under X95 rather than shipped as plan 1.3 listed it: its curve is
+  read through a kernel projection whose replicate variance needs its own witness.
+- The plan's continuous-time refusal constant was removed: X6 already refuses
+  `TimeToEvent(grid="continuous")` with replicates in the declared list, so no entry point
+  reached it.
+- SurvivalDRTMLE and CTMLE survival (X62, X51) are unreachable in PR 1 because their designs
+  refuse with the interim X2 text.
+- `replicate_variance="refit"` on data without replicates is refused
+  (`REFIT_WITHOUT_REPLICATES_REFUSAL`) rather than left idle, so every setting is read or refused.
+- The jackknife-beside-replicates text is reachable only once the family refusals are lifted;
+  T14 lifts them by monkeypatch.
+- The replicate refit tilt rule runs after the adaptive_iptw rule in missingness.
+- A replicate that gives one arm no weight makes `with_replicate_weights` raise DataError, so
+  the refit withholds (`replicate_refit_plugin`) instead of fitting an empty arm.
+
+### Shared test and allow-list edits (for review)
+
+- `tests/unit/test_capability_row_predicates.py`: two pinned rule orders gain `replicate_refit`
+  and `replicate_rows`.
+- `tests/unit/test_inference_status_registry.py`: PRECEDENCE takes the two refit statuses after
+  `jackknife_refit_plugin`.
+- `tests/unit/test_documentation_settings.py`: SAMPLE sets `replicate_variance: "refit"`.
+- `tests/unit/_capability_sweep_support.py`: six replicate KINDS.
+- `tests/unit/test_plotting_result_matrix.py`: two families, EXPECTED shares the ordinary point
+  outcomes (`_POINT_OUTCOMES`).
+- `tests/docs_map.py`: the observation-weights area adds the two new modules.
+
+### Still open
+
+- No study is registered, so every replicate fit reads experimental until S1.
+
+### Validation
+
+Commands run on the branch (base main 4dbcb8919 for the A side):
+
+- `ruff format --check .` (2904 files formatted) and `ruff check src tests`: clean. `mypy`: no
+  issues in 286 source files.
+- `pytest -n 4 tests/unit/test_replicate_weights.py test_documentation_settings.py
+  test_inference_status_registry.py test_plotting_result_matrix.py`: 1613 passed.
+- `pytest -n 2 tests/unit/test_capability_row_sweep.py -k replicate`: 88 passed and 2 failed,
+  M1 and M2 on `replicate_brr_refit`. Both mutations do expose the refit kind, so the kind was
+  added to their `fails_on` sets and the signatures take the F28 refusal text. A rerun of those
+  cases and of `test_each_mutation_names_its_kinds_and_patches_a_seam`: 17 passed.
+- 22 targeted files (sweep coverage, cluster jackknife, serialization, bands, marginal, omitted
+  variable, missingness, DR-TMLE projection and routing, design replace, causal data, support
+  key, options, documentation API, refutation gate, capability row predicates, study provenance,
+  docs map): 2006 passed and 7 failed. All 7 are `shift+tuned+missing` KeyErrors in
+  test_capability_row_predicates, and they fail the same way on base main 4dbcb8919 (pre-existing).
+- 10 further files (band defaults, conditional contrast, projection compositions, score
+  assessment, contrast conveniences, dose response, DR-TMLE fit, MSM submodel, access summaries,
+  EP contract): 572 passed.
+- `test_documentation_runtime.py -k "data-design or inference or settings"`: 13 passed.
+- `python -m tests.prose`: no new gated findings against base. There are 8 more advisory
+  sentences over 30 words, in inference.md, point-treatment-tmle.md, sensitivity.md and
+  data-design.md; I left them.
+- `nox -s docs`: build succeeded.
+- `python -m tests.docs_impact --worktree --body-file pr-body.md`: PASS.
+- A/B replay (T15): `replay --all` on base was stopped after 75 of 184 studies. It took 1.4 h
+  and then hung for about 55 min on continuous-survival-bootstrap. The replay therefore ran on
+  28 studies that read the changed point, band, DR-TMLE, sensitivity and dose-response paths,
+  on both sides with `--replicates 20` and single-threaded BLAS. `compare --rtol 0`: equal on
+  all 28. The full 184-study A/B replay has not been run.
+- Branch pushed: 5 commits 69ee2bed1..37cfda044 on `claude/project-thread-xe2yph`.
+
+## 2026-11-29: follow-up (coordinator)
+
+- The t0 stopping-rule check is built (`replicate_centring_warning`, `uncentred_estimates`,
+  `centring_bound`, `STOPPING_SLACK = 1.01`), and the fit warns from `TMLE.fit`. Decisions:
+  - λ comes from `validation.score._column_weights` for arm means, differences, att and atc.
+    Other estimates (rr, or, derived contrasts) take λ by least squares onto those curves, and
+    only when the fit is exact to a relative residual of 1e-8; otherwise they go unchecked.
+  - Under `"relative"`, τ_j is tol·span·score_scale_j.
+  - The check skips repeats above 1, unconverged groups, DR-TMLE reductions and declared-rule
+    fold targeting.
+  - The check runs on the fit only, not on `retarget` or the score assessment.
+- T13 (b) uses fixture seed 1 of `_brr_frame(L=31, per=10)` with `LogisticRegression(C=0.05)`,
+  `stopping="scaled_var"` and `step_bound=0.01`; the column ratios are -0.980 and 0.989.
+  Searching seeds 0..599 found 10 hits; seeds 0..999 with the default C=1 found none.
+  The mutation control scales the bound to sd(IC_ate) alone (0.0108 < t0 0.0135), and the
+  fit then warns.
+- T2b reproduces identity.py (0.0227416, then 0.0221074 after the shift), and the check
+  flags a shifted ATE curve.
+- Footnote [3]: `replicate_reference_note` names the design type and its design df.
+  T13 has a control: a fit clustered by `id=` keeps the "fewer than 40 clusters" note.
+- The `unbalanced_psu_folds` qualifier lacked summary words, a PR-1 gap that
+  test_summary_contract caught. Words were added in `SUPPORT_QUALIFIERS`.
+- The `shift+tuned+missing` KeyErrors are already fixed on main by 77da68792 (PR #908), so
+  no fix commit is needed. The branch merges cleanly with origin/main (git merge-tree).
+- Validation: ruff and mypy clean. test_replicate_weights: 91 passed. A batch of 12 files
+  (summaries, docs API, prose, predicates, registry, plot matrix): 6083 passed, 8 failed.
+  Those were the 7 KeyErrors above and the qualifier words, now fixed (3575 passed on rerun
+  with test_summary_contract). nox -s docs succeeded and docs_impact passed.
+- Commits 287192cfa and 65fd7a8dc are pushed.
+
+## 2026-11-29: impl-review remediation
+
+- Commits 3df2691d8 (B1, B2), 990e57b6e (M1, M2), f48a0c4f5 (M3), a11b45e05 (minors 2, 4, 5),
+  36d0caaf1 (minor 5 sibling), 30e6cdeca (M4, nits 2, 3), pushed. Table in impl-review.md.
+- ~~Deviation (minor 6): ... they agree on every shipped target.~~ Wrong (impl-review-2 M1): an
+  indicator projection over 6 PSUs reads df 3 on a df-32 design. Fixed in 1555ed665: the key
+  still reads the design and baseline strata, and `support_for` names the floor for any
+  estimate whose own `reference_df` is below it, which meets plan 3.4.
+- Validation: ruff and mypy clean; test_replicate_weights 114 passed; docs, prose, links, API,
+  settings, docs_map, docs_impact, refusal codes, crossfit and fold, summary contract, status
+  registry and cluster jackknife files passed; `python -m tests.prose` clean; docs_impact PASS;
+  nox -s docs succeeded.
+- No study registered: S1 still gates the refit floor and every replicate row.
+
+## 2026-11-29: impl-review-2 remediation
+
+- Commits 1555ed665 (M1, minors 1-2) and ef42973a6 (minor 3, nits 1-4), pushed. Table in
+  impl-review-2.md. Each new witness was checked against its mutation (source copied with its
+  sha256, restored, hash checked).
+- Validation: ruff and mypy clean; test_replicate_weights 116 passed; links, prose, docs_map,
+  summary contract, status registry and refusal codes passed; tests.prose clean; docs_impact
+  PASS; nox -s docs succeeded.
+
+## 2026-11-29: impl-review-3 remediation
+
+- Commit 94e756ac5 (B1, nit 1), merged with origin (already up to date) and pushed. Table in
+  impl-review-3.md. Mutation check done with sha256 restore. Targeted tests (replicate, score
+  assessment, compositions design, docs API and links, summary contract, refusal codes): 9946
+  passed; docs_impact PASS.
+- Two untracked S1 files from the other agent (`tests/studies/replicate_weight_*.py`) sit in the
+  worktree. They were not committed. `ruff check` flags RUF022 in `replicate_weight_laws.py`.
+
+## 2026-11-29: impl-review-4 remediation
+
+- Commit 143c33e95 (m1, m2), merged with origin (already up to date) and pushed. Both mutations
+  fail the new L=6 case, and the source was restored and its hash checked. Targeted tests: 3674
+  passed. The untracked S1 files `tests/studies/replicate_weight_*.py` were left uncommitted.
+
+## 2026-11-29: S1 declaration
+
+- S1 `replicate-weight-tmle` declared in commit 88c9bd767 (pushed); `s1-declaration.md` holds cells,
+  R, gates, red reading, pilot plan, timings, budget and placement (cloud, one runner). Not run;
+  `PILOT_READ = False` refuses a declared run. Design test 34 passed; subject differential 74
+  passed with 9 of 9 clauses bound; smoke of the pilot (2 draws) and primary driver (2
+  replicates) ran. No src/ defect found.
+- Deviations from plan rev 6 section 5.1, each with its reason:
+  1. Primary phase: the plan is silent. Chose (L) BRR on A31, 1,000 replicates, (EY0, EY1, ATE):
+     the study's lead arm on its middle cell.
+  2. No pending comparator on the record: a pending Reference needs its runner files, which
+     belong to the later comparator PR; the 200-draw comparator inputs regenerate from seeds.
+  3. B cells' (L) arms are stamped from one fit through the package's replicate operator, since
+     fold allocation follows each type's group codes; a design test checks the stamp equals the
+     type's own fit in sample and cross-fitted with `id=psu`.
+  4. IID and cluster-IC controls come from `influence_variance` on the fitted curve; the Fay and
+     JKn mutations are type "other" declarations with the wrong constants (Fay needs `id=psu`).
+  5. `p_not_recalibrated` is read as a paired ratio against (L) BRR, like the other controls.
+  6. G1 and the withheld share read the two-sided exact 99% interval: G1 passes 0.94 at coverage
+     0.93 with a 0.015 share, so one withheld pilot draw in 400 withdraws that (R) type.
+  7. The red reading's "coverage consistent with 0.95" is read as the coverage interval's upper
+     end at or above 0.95.
+  8. Measured timings are far below the plan (refit 0.015 s, not 0.1 s; config-B fit 0.75 to
+     3.9 s, not 10 s): budget 56 CPU-h, not 260.
+  9. Kurtosis for sizing is the maximum over a cell's positive arms.
+  10. `Q_BOUND` = 26.4 from a conservative normal-tail bound on the outcome.
+  11. Shared edits: the properties module joins `UNCOMMITTED_MODULES` and `SYNTHETIC_MODULES`,
+      with nine witness rows in `clause-bindings.csv`; the binding search needed a 2,000-draw
+      synthetic budget on A31, P and UW (at 200 draws G0 always fails, so G2 never decides alone).
+  12. Bootstrap replicate columns draw from their own stream seed, so the bootstrap does not move
+      the other arms' draws.
+  13. Band coverage is reported, a t-referenced replicate band, not gated.
+  14. Levers change only by a declaration edit plus a re-pilot, before any verdict.
+  15. No `--shard`: one runner's share (about 12 h) is under 24 h.
+
+## 2026-11-30: S1 design-review remediation
+
+- Commit cf83f210d (pushed) resolves design-review.md: 8 of 8 findings fixed, none
+  rejected. The resolution table is appended to design-review.md, and s1-declaration.md is
+  updated. Not run; `PILOT_READ = False`.
+- Further deviations, each with its reason:
+  16. Per-cell R. `SIZED_REPLICATES` replaces the single `PROPERTY_REPLICATES`, which is now
+      the floor, and `R_CAP` rises to 40,000. Reason: B1. A correct arm centres below c4
+      (oracle 0.972 at df 15; A15 (L) 0.957; A31m (R) JKn 0.952), so a family R sized at c4
+      false-reds about 0.9 of the time.
+  17. The sizing rule is each cell ≥ 0.90 at the plug-in centres, then the weakest cell steps
+      until the family false-red chance is ≤ 0.25 (declared `FAMILY_FALSE_RED_CEILING`). This
+      replaces the family-pass ≥ 0.95 rule at c4 and follows the guide's "Calibration budgets
+      across arms" route for small pilots. At the planned centres the false-red chance is
+      0.245.
+  18. The red reading's reference is the arm's pilot plug-in centre, not 1 (the guide) and not
+      c4 (rev 6). Reason: S1. The law's oracle ratio and the in-sample fit effect both sit
+      below 1 for a correct variance. It is read per arm, not per layout and type, because the
+      layout oracle (0.972 at L15) would still send A15 (L) reds to defect suspect.
+  19. The df-floor move fires only on a calibration failure. A new A31m (R) clause reads A31's
+      (L) arms. Reason: S1.
+  20. The withheld rule is the one-sided 99% binomial quantile at rate 0.015 (12 of 400), not a
+      zero-tolerance upper end. Reason: S3.
+  21. (L) Fay and JKn on two-PSU-per-stratum cells are declared identities of (L) BRR, published
+      but not counted in the sizing. Reason: N1.
+  22. The declared primary refuses before the pilot is read. Reason: N2.
+  23. The budget excludes the pilot (`BUDGET_CPU_HOURS` 79 for 62.6 CPU-h of work;
+      `PILOT_CPU_HOURS` 5.3). Reason: N3.
+  24. The SE-ratio SD is the larger of the formula's and the oracle influence SD. Reason: N4.
+- Validation: the design test 43 passed; the design, driver and line-ending tests 1,241 passed; the property differential slice 74 passed (9 of 9 clauses still bound); TestDeclaredRules, TestPropertyDifferential, provenance, docs_map and property_loops 225 passed; ruff (whole tree) and mypy on the S1 files clean. The revised pilot was smoked at 2 draws on all cells (200 oracle draws), 4 draws on 5 cells and 80 draws on A15 and A31m (4,000 oracle draws); all ran. The primary smoke ran through `regenerate.py --replicates 2` and failed only the expected gates.
+
+## 2026-11-30: S1 design-review-2 remediation
+
+- Commit e24432a2b (pushed) resolves design-review-2.md: 7 of 7 findings fixed (B1, S1 to
+  S3, N1 to N3), none rejected. The resolution table is appended to design-review-2.md, and
+  s1-declaration.md is updated. Not run; `PILOT_READ = False`. No estimator code under `src/`
+  changed, and no defect was found there.
+- Further deviations, each with its reason:
+  25. Sizing on the predictive pass, Phi((1.07 - h - c)/tau) - Phi((0.93 + h - c)/tau) with
+      tau = hypot(sd, se_c). Reason: B1. The plug-in pass treated the pilot's centre as exact.
+      A centre near a band edge with SE 0.007 to 0.017 overstated the pass.
+  26. Extended pilot (`PILOT_PLAN`): the A cells read their variance factor from 4,000 shared-point
+      (L) draws, A31m from 40,000 (L) draws plus 2,000 per (R) type, the single-part cells from
+      1,600, and the oracle from 160,000 draws per layout. Reason: B1. This brings the binding
+      centre SEs to about 0.004 (`CENTRE_SE_TARGET`). The shared point is checked to 1e-8.
+  27. `FAMILY_FALSE_RED_CEILING` is 0.10, reached by a greedy step (the largest gain in log pass per
+      CPU second, stopping when nothing gains). The family step runs only when every cell is sized.
+      Reason: S3. At the planned values the false red is 0.0997.
+  28. The red reading's reference is the layout and type's oracle ratio with a per-class fit
+      allowance (in_sample 0.025, misspecified_refit 0.04, cross_fit 0.025; sources in
+      `FIT_ALLOWANCES`). This replaces deviation 18. Reason: S1. The arm's own plug-in centre
+      contained the arm's own fit factor, so a defect moved its own reference. The pilot's
+      stop rule fires when a fit factor's 99% interval lies wholly outside 1 ± a, not when its
+      point does. Reason: a point rule would stop on pilot noise alone.
+  29. The df-floor clause compares with the reference's lower 99% bound,
+      oracle (1 - a) - 2.576 se_oracle, and reads red rows only (a green row is never a
+      calibration failure). Reason: B1.
+  30. Two new mutation controls, each with its power checked. The first is
+      `fay_with_one_minus_rho` (a real design, expected ratio sqrt(1 - rho), below 0.8). The
+      second is the A31m (L) arm under misspecification, promoted from a diagnostic to a control
+      for the (R) refit path (paired with (R) BRR, above 1.2). `DIAGNOSTIC_PAIRS` and
+      `DIAGNOSTIC_GROUPS` are removed. Reason: S1 and N3. Clause binding is 11 of 11.
+  31. `PILOT_ROUTE` declares the statuses sized, extend and diagnose. It declares the extension
+      (`--extend DIR --cells CELL`, doubling, capped at `EXTENSION_FACTOR_CAP` = 4 times the
+      plan), the diagnosis outcomes and the merge rule. Reason: S2. `extend` had no exit.
+  32. The summary column `expected_se_ratio` (c4) is replaced by `reference_se_ratio` and
+      `reference_allowance`. Reason: N1.
+  33. The oracle Monte Carlo writes its chunk raw moments (`pilot-oracle-moments.csv`), and the
+      post-pilot test rebuilds the summary from them and recomputes chunk 0. Reason: N2.
+  34. A31m joins `DIFFERENTIAL_DESIGN_CELLS`, and `_aligned` cuts paired cells to the shorter
+      requested range before pairing. Reason: the A31m control needs a binding witness. The
+      extended plan gives A31m's parts unequal counts, which broke the pairing on the pilot
+      smoke ("20 of 400 replications").
+  35. No `--shard`. The run is 88.3 CPU-h of work (budget 111 with margin), under the declared
+      `ONE_RUNNER_WORK_CEILING` of 90, so it fits one 4-vCPU runner in about 23 h. That is tight.
+      The post-pilot test fails if the re-sized work exceeds 90 without a shard. The pilot is
+      13.8 CPU-h of work (`PILOT_CPU_HOURS` 17.4).
+- Validation:
+  - The design test passed 51.
+  - The design, driver and line-ending tests passed 1,250.
+  - The property differential slice passed 76, with 11 of 11 clauses bound.
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map and property_loops passed
+    225.
+  - Ruff (whole tree, check and format) and mypy on the S1 files are clean.
+  - The extended pilot was smoked at 4 draws on every cell with 2,000 oracle draws, and an A31m
+    extension doubled its counts. Both exited 0.
+  - The primary smoke (`regenerate.py --replicates 2`) failed only the gates expected at 2
+    replicates.
+
+## 2026-11-30: S1 design-review-3 remediation and the X129 default library
+
+- Commit f38af531a (pushed) resolves design-review-3.md: 7 of 7 findings fixed (S1 to S3,
+  N1 to N4), none rejected. The same commit applies the X129 learner policy to config B, which
+  keeps its ensemble. The resolution table is appended to design-review-3.md, and
+  s1-declaration.md is updated. Not run; `PILOT_READ = False`. No estimator code under `src/`
+  changed.
+- Further deviations, each with its reason:
+  36. `R_CAP` is 60,000. Reason: S1. A15 and A31m sat at the 40,000 cap with no headroom.
+  37. New `power_fallback` status and red-reading clause. A cell that misses the sizing rule
+      on power alone runs at its count and keeps its gate. Its designed pass and the family
+      false red are stated (`POWER_FALLBACK_PASSES`, `STATED_FAMILY_FALSE_RED`). Its red row is
+      a power-shortfall red: not a defect suspect, and it moves no df floor. `diagnose` now
+      means only a fit factor outside its allowance. Reason: S1 and the coordinator's decision.
+      The fallback also covers a cell whose extension is exhausted with its SE still above
+      tolerance, because the predictive pass already carries that SE.
+  38. The family step takes no step that would carry a shard past 90 CPU-h. Reason: with a
+      family-only miss, the greedy step could otherwise push every cell to the cap.
+  39. `--shard i/2` and `--merge`, partitioned by cell (`SHARD_PLAN`: 45.4 and 42.8 CPU-h of
+      work). Reason: S2. The "disjoint, declared seed streams" are each shard's (stream, cell,
+      replicate) labels. Seeds stay functions of the key, so the merge is byte-identical to an
+      unsharded run; a per-shard stream would have made the results depend on the shard
+      count. The merge fits only the primary. The 90 CPU-h ceiling is checked per shard.
+  40. The extension trigger is the SE alone: above 1.25 times the cell's planned SE, whether or
+      not the cell is sized. `CENTRE_SE_TARGET` is removed. Reason: N2. A trigger that depends
+      on the centre's value is optional stopping.
+  41. The fit factor's SE is a joint bootstrap over the shared-point draws (N3); the
+      allowances' sources are stated with their SEs and limits (N1); the committed pilot
+      files' hashes enter `CONFIGURATION` and so the manifest (N4).
+  42. Config B keeps its ensemble, and the arm certifies no learner. No registration string
+      names a learner class: the config descriptions key the configuration, and config A is
+      described as the correctly specified arm. Reason: the X129 decision (plans
+      guide/decisions.md, X129 Path B, 2026-11-29; rows/X129/assessment.md) and guide/studies.md
+      #1107, which allows the default library but requires it only at no more cost. Seconds per
+      fit, same cells, same machine, single-threaded:
+
+      | cell | B15 | B31 | B63 | S3 | U | P | R0 |
+      | --- | --- | --- | --- | --- | --- | --- | --- |
+      | default library | 10.12 | 12.99 | 17.63 | 16.39 | 29.19 | 13.02 | 37.92 |
+      | ensemble | 0.70 | 2.31 | 3.90 | 0.89 | 1.74 | 1.80 | 7.30 |
+
+      The default library would have made the run 347.6 CPU-h (budget 435) on five shards and
+      the pilot 56.2 CPU-h (budget 70.3). A first pass switched config B to it; the switch is
+      reverted, and `FIT_SECONDS` keeps its committed values, which the re-timing matches.
+  43. The refit-path control has a deliberate-mutation witness: the refit's learners are frozen
+      to the full-sample fits on 12 A31m draws. The ratio reads 0.94 mutated and 1.39
+      unmutated. Reason: S3.
+- Budgets: the run is 88.4 CPU-h of work (`BUDGET_CPU_HOURS` 111); the shards are 45.4 and
+  42.8 CPU-h; the pilot is 13.8 CPU-h of work (`PILOT_CPU_HOURS` 17.4). The family false-red
+  chance at the plan is 0.0987, with no fallback cell.
+- Validation:
+  - The design test passed 54 and the shard test 6; with the driver and line-ending tests, 1,259
+    passed.
+  - The property differential slice passed 76, with 11 of 11 clauses still bound.
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map, property_loops and the
+    continuous_time_longitudinal shard tests passed 231.
+  - Ruff (whole tree, check and format) and mypy on the S1 files are clean.
+  - A real 2-shard smoke (`--replicates 2`, 20 and 28 keys) merged with exit 0, reusing all 48
+    checkpoints. An earlier 5-shard smoke under the default library also merged. Its first
+    merge was correctly refused: the tree had changed under two shards, and the resume key
+    holds the git state.
+  - The primary smoke failed only the gates expected at 2 replicates.

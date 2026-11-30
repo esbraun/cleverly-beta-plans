@@ -1,0 +1,20 @@
+S b2 n=2000 draws 400 errors 0 max |std - engine| 0.0e+00
+  theta10  mean/ownSD pooled +0.384 weighted +0.351 paired -0.033 (0.035) (MC SE 0.050) own/eff 1.025->1.005 | SE ratio 1.023->1.026 cov 0.948->0.945
+  ide      mean/ownSD pooled +0.342 weighted +0.305 paired -0.037 (0.027) (MC SE 0.050) own/eff 1.034->1.042 | SE ratio 1.009->1.015 cov 0.940->0.930
+  iie      mean/ownSD pooled -0.618 weighted -0.546 paired +0.072 (0.045) (MC SE 0.050) own/eff 1.003->0.962 | SE ratio 1.040->0.981 cov 0.922->0.880
+  ite      mean/ownSD pooled -0.035 weighted -0.008 paired +0.027 (0.010) (MC SE 0.050) own/eff 1.054->1.061 | SE ratio 0.985->0.973 cov 0.943->0.943
+S b3 n=2000 draws 400 errors 0 max |std - engine| 0.0e+00
+  theta10  mean/ownSD pooled +0.351 weighted +0.337 paired -0.013 (0.029) (MC SE 0.050) own/eff 1.006->0.994 | SE ratio 1.017->1.012 cov 0.950->0.948
+  ide      mean/ownSD pooled +0.318 weighted +0.301 paired -0.018 (0.023) (MC SE 0.050) own/eff 1.023->1.031 | SE ratio 1.001->0.999 cov 0.925->0.927
+  iie      mean/ownSD pooled -0.571 weighted -0.531 paired +0.040 (0.039) (MC SE 0.050) own/eff 0.979->0.951 | SE ratio 1.032->0.975 cov 0.922->0.880
+  ite      mean/ownSD pooled -0.024 weighted -0.001 paired +0.022 (0.008) (MC SE 0.050) own/eff 1.050->1.055 | SE ratio 0.980->0.971 cov 0.943->0.945
+S0 b2 n=2000 draws 400 errors 0 max |std - engine| 0.0e+00
+  theta10  mean/ownSD pooled +0.636 weighted +0.235 paired -0.400 (0.019) (MC SE 0.050) own/eff 1.008->1.007 | SE ratio 1.033->1.048 cov 0.910->0.953
+  nde      mean/ownSD pooled +0.475 weighted +0.148 paired -0.327 (0.014) (MC SE 0.050) own/eff 0.990->0.990 | SE ratio 1.044->1.083 cov 0.940->0.975
+  nie      mean/ownSD pooled -0.981 weighted -0.371 paired +0.610 (0.035) (MC SE 0.050) own/eff 1.000->0.982 | SE ratio 1.070->0.925 cov 0.858->0.907
+  nte      mean/ownSD pooled -0.053 weighted -0.051 paired +0.002 (0.002) (MC SE 0.050) own/eff 0.983->0.981 | SE ratio 1.023->1.024 cov 0.955->0.953
+S0 b3 n=2000 draws 400 errors 0 max |std - engine| 0.0e+00
+  theta10  mean/ownSD pooled +0.509 weighted +0.229 paired -0.280 (0.014) (MC SE 0.050) own/eff 1.001->1.007 | SE ratio 1.049->1.039 cov 0.927->0.953
+  nde      mean/ownSD pooled +0.370 weighted +0.143 paired -0.227 (0.010) (MC SE 0.050) own/eff 0.984->0.988 | SE ratio 1.054->1.068 cov 0.955->0.973
+  nie      mean/ownSD pooled -0.795 weighted -0.360 paired +0.434 (0.026) (MC SE 0.050) own/eff 0.981->0.983 | SE ratio 1.091->0.944 cov 0.897->0.915
+  nte      mean/ownSD pooled -0.052 weighted -0.051 paired +0.002 (0.001) (MC SE 0.050) own/eff 0.982->0.980 | SE ratio 1.024->1.025 cov 0.955->0.955
