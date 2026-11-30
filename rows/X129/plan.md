@@ -1,6 +1,6 @@
 # X129 plan: Path B with B2
 
-Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+Rev 7 adds Eric's 2026-11-30 decisions to PR 2: the few-cluster default-library exception goes (2.5), and the AdaptiveIPTW mechanism key reads known or estimated (2.6). PR 1 merged as cleverly-tmle #933 and its review follow-up as #938. Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
 review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
 minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
 minors; verdict amend then implement). Eric decided on
@@ -280,6 +280,36 @@ One pinned case per family that B2 changes:
 
 Mutation controls: restricting the shortfall to the `t` tier again fails the forest cases, and
 dropping DRTMLE's reduced regressions from the learner list fails the DRTMLE case.
+
+### 2.5 Few clusters: no default-library exception
+
+Eric answered the few-cluster card "Apply to both" (2026-11-30). The `t`-tier reader keeps its
+regime gate: below 40 positive-mass clusters, a fit whose `nuisance_family` reads `adaptive` is
+experimental. PR 2 removes the exception that kept `T11.stacked` and `G07` supported for the
+default library inside the measured ground. `ADAPTIVE_MEASURED`, `ADAPTIVE_LEARNER_CELLS` and the
+default-library branch of `_adaptive_qualifiers` go, and `SOFT_QUALIFIERS` loses
+`adaptive_nuisance_measured`. The study `few-cluster-adaptive-learners` stops licensing a row and
+joins `EXEMPT_STUDIES` with its reason. Its measured numbers go into the limits of `T11.stacked`
+and `G07` as information: stacked `TMLE` with the default library at 10 to 40 clusters covered
+0.927 to 0.961, cross-fitted `LTMLE` at 20 clusters 0.931 to 0.950, and the in-sample cells fell
+below nominal. The cross-fitted reason (`ADAPTIVE_UNMEASURED_REASON`) is rewritten to say that
+below 40 clusters the label does not cover an adaptive learner, and to state those numbers.
+`default_library_learner` stays: the memory guard reads it, not the label.
+`inference.md` ("Few clusters") and `nuisance-learners.md` change with it. The docs thread's
+commit `874efc82d` (X54 (h) in the roadmap, the study page) is cherry-picked if it still applies.
+Tests: the default library at 20 clusters now reads experimental on `T11.stacked` and `G07`, and
+a GLM fit keeps its label.
+
+### 2.6 AdaptiveIPTW: the mechanism key reads known or estimated
+
+`mechanism_learner` "parametric" was a learner certificate. The key now reads `known` (every
+key's whole mechanism declared) or `estimated`, in both splittings. An estimated mechanism
+licenses the point only, as before, and every `AI.*` estimated row declares `estimated`. B2
+gives an in-sample fit with an adaptive mechanism learner its reason through the shared
+qualifier, so no second Donsker value is keyed. `reduced_learner` keeps `fixed_basis` or
+`selecting`: the reduced regression's score is stacked, a fundamental part of the estimator.
+The row limits name the learner each cell fitted and the rate condition. The X81 thread is
+told, because its repeats rows use the same key.
 
 ## PR 3: learner-contract guard, label text, docs
 
