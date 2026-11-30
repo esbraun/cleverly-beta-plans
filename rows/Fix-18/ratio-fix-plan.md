@@ -33,6 +33,11 @@ arbitrary nuisances should be tracked". This overrides the sections below wherev
   default change moves no committed row and nothing is regenerated.
 - **Already shelved or stopped.** Part B, the one-step variance (Eric, 2026-11-29), and part C,
   the density-linked member (its pilot stopped it). Both stay recorded in `s1/`.
+- **Eric, 2026-11-30 ("Apply to both").** Law H claim 1, "the shipped curve gates the
+  library", is dropped: the default ratio stack can still be improved, but nothing gates or labels
+  it. The classifier route's scale-policy shortfall (SE ratio 0.955 to 0.972 at n = 2,000) is
+  recorded as a limit of the route in `mtp-density-tails.md` and `longitudinal-tmle.md`. Claim 2,
+  the one-step variance, keeps its gate if part B is ever taken up again.
 - **Docs.** The law H paragraphs of `mtp-density-tails.md` and `longitudinal-tmle.md` (#903,
   #907) read a learner's accuracy as evidence about the default. They are cut back to the
   route's construction and its guard, in the same cleverly-tmle PR.
