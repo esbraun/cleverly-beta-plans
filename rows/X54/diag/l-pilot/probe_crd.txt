@@ -1,0 +1,2 @@
+tmle_fold_evaluated_known {'ate': 'influence_curve', 'att': 'few_cluster_estimand_plugin', 'atc': 'few_cluster_estimand_plugin'}
+tmle_fold_evaluated_estimated {'ate': 'influence_curve', 'att': 'few_cluster_estimand_plugin', 'atc': 'few_cluster_estimand_plugin'}
