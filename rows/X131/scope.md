@@ -37,7 +37,7 @@ validated. Measured learner failures stay, as information.
 | `user-guide/learned-rules.md` (OVB limits paragraph), `trial-with-external-data.md` | learner lists become information about what the study fitted, not label conditions |
 | `technical-reference/index.md`, `evidence.md`, `validation-methods.md` | where they describe what a label or row covers, say it covers the estimator; "Nuisance model quality" points to the assessment tools |
 | `README.md`, `getting-started/quickstart.md`, `workflow.md` | one plain sentence where learners are chosen, if docs_impact or the review finds a claim to fix |
-| `roadmap.md` | limits text that names learner certificates (X94 open limits, X54 (h) wording) |
+| `roadmap.md` | limits text that names learner certificates, if any remains after X129. X94's entry is not this row's: cleverly-tmle #927 (X94 part (a)) rewrites it. The X54 (h) few-cluster wording follows X129's frozen `t`-tier reader |
 
 `python -m tests.docs_impact --worktree` and a grep for "supported learner", "certif", "pinned",
 "learners the study used" decide the rest. Pages with docstring-generated content follow the code.
