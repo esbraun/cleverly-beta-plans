@@ -65,7 +65,7 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
 SNMM, sequential g-computation, IPW and the parametric g-formula); Eric confirmed on 2026-11-30
-that it covers validation tools (`guide/decisions.md`). So the new readings refuse on
+that it covers validation tools (`guide/decisions.md`, 2026-11-30). So the new readings refuse on
 `AdaptiveIPTW`, `SequentialIPW`, sequential g-computation and the SNMM with `API_REDIRECTION`, and
 `parametric_gformula` is excluded in any case (fixed nuisances only).
 

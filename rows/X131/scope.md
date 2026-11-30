@@ -10,7 +10,7 @@ split review is `rows/X130/split-review.md`.
 Eric's principles (`guide/decisions.md`, 2026-11-29 and 2026-11-30 lines): bring your own
 nuisance estimator; own its validation; the library provides the tools. This row is a tool of the
 third kind. It prints what it found and what it cannot show, never that a learner is adequate. It
-covers TMLE estimators only (`guide/decisions.md`, 2026-11-14 line; see "Scope of estimators").
+covers TMLE estimators only (`guide/decisions.md`, the 2026-11-30 TMLE-only line; see "Scope of estimators").
 
 ## Why
 
@@ -80,7 +80,7 @@ censoring law); if none holds, it is refused with that reason.
 TMLE estimators only (`LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI` for the
 censoring model, and the continuous-time TMLEs). Sequential g-computation and IPW refuse with
 `API_REDIRECTION`. The 2026-11-14 decision says no
-new work extends a non-TMLE estimator; Eric confirmed on 2026-11-30 that it covers validation tools (`guide/decisions.md`).
+new work extends a non-TMLE estimator; Eric confirmed on 2026-11-30 that it covers validation tools (`guide/decisions.md`, 2026-11-30).
 The parametric g-formula takes only fixed nuisances, so a learner tool has nothing to read there.
 
 ## What it cannot show

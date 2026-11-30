@@ -181,4 +181,5 @@ cleverly-tmle @ 69f2ff1e:
 | m2 | X133: level verdict at most `alpha`, `alpha/2` expected at the boundary; mutation near 1/2 |
 | m3 | X131: indicators read the observed status on step curves |
 | m4 | TRACKER rows 112 to 114 state the decision once each |
-| N1, N2 | see the review; wording only, folded in where they touch the edited lines |
+| N1 | X131 cites the 2026-11-30 TMLE-only line, dated |
+| N2 | not taken: the header names each withdrawn claim, and the reviews hold the detail |
