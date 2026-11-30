@@ -18,6 +18,13 @@ X129 PR 1 already edits (nuisance-learners.md's learner-reading paragraphs and t
 the continuous-time survival label sentences, survival-exact-times.md, roadmap-delivered.md X75)
 are read after it merges and changed only where the narrative needs it.
 
+## Framing (Eric, 2026-11-30 01:07Z)
+
+"emphasis should be on the principles of: bring your own nuisance estimator, own the validation of
+your nuisance estimator, and provide the user tools needed for validation". Every rewritten page
+leads with these three: the user brings the learner, the user owns its validation, and the library
+provides the tools (and validates the estimators and their own parts).
+
 ## What changes
 
 The message on every page: a support label speaks to the estimator, its configuration and its
