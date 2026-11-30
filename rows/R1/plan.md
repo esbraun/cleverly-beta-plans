@@ -28,7 +28,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | default representer | `DirectRiesz()` | `method="tmle"` already is the analytic estimator; analytic Riesz is the parity route (3.3, Q1) |
 | linear remainder | analytic: product at every stage. Direct with the default sieve: product, under CNS Assumptions 1-11 as its Theorems 1 and 3 list them, Remark 2 and an approximation-rate product (2.7). Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
 | catalog | ships the initial point and longitudinal cells for analytic and direct; every other estimand and design that reaches the availability hook has a named pre-fit record, and an unrecognized one is refused by default | 1.2, 1.3 |
-| studies | four Python studies sized from their pilots (R = 3,200, 4,800, 3,200 provisional, 3,200), calibration read with the control-variate SE ratio (5.1, pending the owner's decision); about 143 CPU-hours still to run, **182 budgeted**, plus a 21 CPU-hour contingency; one RieszCML comparator phase, local and pending | 5 |
+| studies | four Python studies sized from their pilots (R = 3,200, 4,800, 3,200 provisional, 3,200), calibration read with the control-variate SE ratio (5.1, adopted by Eric 2026-11-30); about 143 CPU-hours still to run, **182 budgeted**, plus a 21 CPU-hour contingency; one RieszCML comparator phase, local and pending | 5 |
 | PR | one cleverly-tmle PR, six gated commits; pilots and studies start on two frozen heads | 8 |
 
 ## 0. Sources read
@@ -1017,11 +1017,12 @@ fixture laws have indicator stages (T-STAR-INERT).
   SE-ratio leg of every R1 calibration row, controls included, reads the **control-variate SE
   ratio** `mean(SE) / SD_cv` in place of `mean(SE) / SD-hat`. This is an R1-only variant of the
   shared rule of guide/studies.md "Sizing" and method-benchmarking S5, which stay unchanged for
-  every other study. It waits on the owner's decision (proposed for guide/decisions.md,
-  2026-11-30), and the declarations wait with it. A decline is not a re-size: on the empirical leg
+  every other study. Eric adopted it for R1 on 2026-11-30 (decision card in the row thread);
+  as a one-row decision it lives here, not in guide/decisions.md. Had it been declined, that would
+  not have been a re-size: on the empirical leg
   the calibration families reach 0.405 at R = 3,200, 0.689 at 12,000 and 0.804 at 40,000
   (`riesz-point`), and 0.110 at 4,800, 0.292 at 12,000 and 0.501 at 40,000 (`riesz-direct`), so no
-  R up to the 40,000 ceiling sizes either study. A decline therefore sends those calibration rows
+  R up to the 40,000 ceiling sizes either study. A decline would have sent those calibration rows
   back to design (for example the conservative reading of guide/studies.md "Red cells", or a
   different instrument), with the owner, before any declaration. The design tests pin these
   empirical-leg probabilities.
