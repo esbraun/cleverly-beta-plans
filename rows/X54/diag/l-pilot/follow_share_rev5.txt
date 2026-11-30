@@ -1,0 +1,126 @@
+point, V law population (treated share, follow share, E[1/g(d|W)]):
+  Static(1)                              treated 1.000  follow 0.500  E[1/g] 2.726
+  rule W1>0                              treated 0.500  follow 0.549  E[1/g] 2.318
+  rule W1<0                              treated 0.500  follow 0.451  E[1/g] 3.130
+  rule index<0                           treated 0.500  follow 0.319  E[1/g] 3.937
+  witness 1{2 index<0} on doubled law    treated 0.500  follow 0.216  E[1/g] 18.385
+  rule index<0 on the laws without V     treated 0.500  follow 0.375
+
+point 5th percentiles by count (pooled over regimes and laws | smallest per (regime, law)):
+  J=6  pooled 0.333 | per-key 0.212 (rule index<0, V_unequal)
+  J=7  pooled 0.343 | per-key 0.220 (rule index<0, V_unequal)
+  J=8  pooled 0.339 | per-key 0.225 (rule index<0, V_equal)
+  J=9  pooled 0.344 | per-key 0.228 (rule index<0, V_unequal)
+  J=10 pooled 0.345 | per-key 0.236 (rule index<0, V_unequal)
+  J=15 pooled 0.347 | per-key 0.253 (rule index<0, V_equal)
+  J=20 pooled 0.347 | per-key 0.260 (rule index<0, V_equal)
+  J=30 pooled 0.347 | per-key 0.270 (rule index<0, V_equal)
+  J=39 pooled 0.348 | per-key 0.277 (rule index<0, V_equal)
+point f_min: rev 4 pooled definition 0.348; rev 5 per-key definition 0.277 (in-sample, stacked ladder), 0.277 (fold-evaluated ladder; the same draws)
+share of the rule index<0 draws on the V laws below the pooled bound 0.348: J6 0.66, J10 0.71, J39 0.87
+
+point noise at the rev 5 bound f_min = 0.277:
+  J=6  measured draws below f_min: favourable six 0.0001, rule W1<0 0.0029, rule index<0 0.130, largest (regime, law) 0.283; neutral rule below f_min 0.0003
+  J=7  measured draws below f_min: favourable six 0.0001, rule W1<0 0.0015, rule index<0 0.117, largest (regime, law) 0.251; neutral rule below f_min 0.0002
+  J=8  measured draws below f_min: favourable six 0.0000, rule W1<0 0.0008, rule index<0 0.111, largest (regime, law) 0.257; neutral rule below f_min 0.0000
+  J=9  measured draws below f_min: favourable six 0.0000, rule W1<0 0.0006, rule index<0 0.096, largest (regime, law) 0.230; neutral rule below f_min 0.0000
+  J=10 measured draws below f_min: favourable six 0.0000, rule W1<0 0.0003, rule index<0 0.089, largest (regime, law) 0.208; neutral rule below f_min 0.0000
+  J=15 measured draws below f_min: favourable six 0.0000, rule W1<0 0.0000, rule index<0 0.063, largest (regime, law) 0.150; neutral rule below f_min 0.0000
+  J=20 measured draws below f_min: favourable six 0.0000, rule W1<0 0.0000, rule index<0 0.049, largest (regime, law) 0.121; neutral rule below f_min 0.0000
+  J=30 measured draws below f_min: favourable six 0.0000, rule W1<0 0.0000, rule index<0 0.031, largest (regime, law) 0.077; neutral rule below f_min 0.0000
+  J=39 measured draws below f_min: favourable six 0.0000, rule W1<0 0.0000, rule index<0 0.019, largest (regime, law) 0.048; neutral rule below f_min 0.0000
+  J=6  constructed witness (doubled index) at or above f_min: equal 0.1455, unequal 0.1690
+  J=7  constructed witness (doubled index) at or above f_min: equal 0.1168, unequal 0.1430
+  J=8  constructed witness (doubled index) at or above f_min: equal 0.0998, unequal 0.1250
+  J=9  constructed witness (doubled index) at or above f_min: equal 0.1150, unequal 0.1105
+  J=10 constructed witness (doubled index) at or above f_min: equal 0.1020, unequal 0.1123
+  J=15 constructed witness (doubled index) at or above f_min: equal 0.0580, unequal 0.0580
+  J=20 constructed witness (doubled index) at or above f_min: equal 0.0335, unequal 0.0413
+  J=30 constructed witness (doubled index) at or above f_min: equal 0.0105, unequal 0.0155
+  J=39 constructed witness (doubled index) at or above f_min: equal 0.0060, unequal 0.0053
+
+LTMLE follow shares: per design, population (equal40, 39 clusters, mean over draws) and the rev 5 bound
+  f_min(key) = largest over the family's ladder of the smallest, over the kind's measured regimens and size laws,
+  of the 5th percentile; rule key over {rule, adverse}, stochastic key over {stochastic}.
+  (1, 2, none, end)            pop rule 0.500 adverse 0.422 stoch 0.500 neutral 0.499 witness 0.422 | f_min rule (cross-fitted, in-sample) 0.401, 0.401 [rev 4 rule only 0.479]; stochastic 0.496
+      J=4  below rule f_min: rule 0.010 adverse 0.322 neutral 0.006 (rev 4 bound 0.304); witness at or above 0.678
+      J=10 below rule f_min: rule 0.000 adverse 0.225 neutral 0.000 (rev 4 bound 0.175); witness at or above 0.775
+      J=39 below rule f_min: rule 0.000 adverse 0.036 neutral 0.000 (rev 4 bound 0.037); witness at or above 0.964
+  (1, 2, censored, end)        pop rule 0.460 adverse 0.390 stoch 0.461 neutral 0.460 witness 0.390 | f_min rule (cross-fitted, in-sample) 0.369, 0.369 [rev 4 rule only 0.439]; stochastic 0.454
+      J=4  below rule f_min: rule 0.010 adverse 0.309 neutral 0.007 (rev 4 bound 0.286); witness at or above 0.691
+      J=10 below rule f_min: rule 0.000 adverse 0.198 neutral 0.000 (rev 4 bound 0.179); witness at or above 0.802
+      J=39 below rule f_min: rule 0.000 adverse 0.051 neutral 0.000 (rev 4 bound 0.040); witness at or above 0.949
+  (1, 3, none, end)            pop rule 0.341 adverse 0.240 stoch 0.341 neutral 0.334 witness 0.240 | f_min rule (cross-fitted, in-sample) 0.222, 0.222 [rev 4 rule only 0.321]; stochastic 0.331
+      J=4  below rule f_min: rule 0.001 adverse 0.304 neutral 0.002 (rev 4 bound 0.399); witness at or above 0.696
+      J=10 below rule f_min: rule 0.000 adverse 0.206 neutral 0.000 (rev 4 bound 0.288); witness at or above 0.794
+      J=39 below rule f_min: rule 0.000 adverse 0.051 neutral 0.000 (rev 4 bound 0.144); witness at or above 0.949
+  (1, 3, censored, end)        pop rule 0.315 adverse 0.221 stoch 0.314 neutral 0.306 witness 0.221 | f_min rule (cross-fitted, in-sample) 0.203, 0.203 [rev 4 rule only 0.295]; stochastic 0.303
+      J=4  below rule f_min: rule 0.000 adverse 0.317 neutral 0.000 (rev 4 bound 0.372); witness at or above 0.683
+      J=10 below rule f_min: rule 0.000 adverse 0.197 neutral 0.000 (rev 4 bound 0.302); witness at or above 0.803
+      J=39 below rule f_min: rule 0.000 adverse 0.031 neutral 0.000 (rev 4 bound 0.132); witness at or above 0.969
+  (2, 2, none, end)            pop rule 0.284 adverse 0.190 stoch 0.267 neutral 0.250 witness 0.172 | f_min rule (cross-fitted, in-sample) 0.175, 0.175 [rev 4 rule only 0.265]; stochastic 0.262
+      J=4  below rule f_min: rule 0.001 adverse 0.302 neutral 0.019 (rev 4 bound 0.702); witness at or above 0.453
+      J=10 below rule f_min: rule 0.000 adverse 0.200 neutral 0.000 (rev 4 bound 0.760); witness at or above 0.455
+      J=39 below rule f_min: rule 0.000 adverse 0.062 neutral 0.000 (rev 4 bound 0.919); witness at or above 0.358
+  (2, 2, censored, end)        pop rule 0.238 adverse 0.160 stoch 0.223 neutral 0.210 witness 0.144 | f_min rule (cross-fitted, in-sample) 0.144, 0.144 [rev 4 rule only 0.218]; stochastic 0.217
+      J=4  below rule f_min: rule 0.004 adverse 0.285 neutral 0.017 (rev 4 bound 0.597); witness at or above 0.496
+      J=10 below rule f_min: rule 0.000 adverse 0.187 neutral 0.000 (rev 4 bound 0.695); witness at or above 0.490
+      J=39 below rule f_min: rule 0.000 adverse 0.034 neutral 0.000 (rev 4 bound 0.810); witness at or above 0.547
+  (2, 3, none, end)            pop rule 0.150 adverse 0.067 stoch 0.134 neutral 0.111 witness 0.055 | f_min rule (cross-fitted, in-sample) 0.056, 0.056 [rev 4 rule only 0.135]; stochastic 0.127
+      J=4  below rule f_min: rule 0.000 adverse 0.277 neutral 0.008 (rev 4 bound 0.827); witness at or above 0.481
+      J=10 below rule f_min: rule 0.000 adverse 0.188 neutral 0.000 (rev 4 bound 0.947); witness at or above 0.464
+      J=39 below rule f_min: rule 0.000 adverse 0.060 neutral 0.000 (rev 4 bound 0.999); witness at or above 0.365
+  (2, 3, censored, end)        pop rule 0.125 adverse 0.056 stoch 0.112 neutral 0.093 witness 0.046 | f_min rule (cross-fitted, in-sample) 0.047, 0.047 [rev 4 rule only 0.111]; stochastic 0.105
+      J=4  below rule f_min: rule 0.001 adverse 0.336 neutral 0.013 (rev 4 bound 0.777); witness at or above 0.444
+      J=10 below rule f_min: rule 0.000 adverse 0.208 neutral 0.001 (rev 4 bound 0.888); witness at or above 0.452
+      J=39 below rule f_min: rule 0.000 adverse 0.059 neutral 0.000 (rev 4 bound 0.985); witness at or above 0.441
+  (3, 2, none, end)            pop rule 0.161 adverse 0.083 stoch 0.144 neutral 0.125 witness 0.070 | f_min rule (cross-fitted, in-sample) 0.072, 0.072 [rev 4 rule only 0.146]; stochastic 0.140
+      J=4  below rule f_min: rule 0.000 adverse 0.313 neutral 0.021 (rev 4 bound 0.786); witness at or above 0.437
+      J=10 below rule f_min: rule 0.000 adverse 0.218 neutral 0.000 (rev 4 bound 0.909); witness at or above 0.452
+      J=39 below rule f_min: rule 0.000 adverse 0.049 neutral 0.000 (rev 4 bound 0.997); witness at or above 0.406
+  (3, 2, censored, end)        pop rule 0.122 adverse 0.064 stoch 0.109 neutral 0.096 witness 0.055 | f_min rule (cross-fitted, in-sample) 0.053, 0.053 [rev 4 rule only 0.108]; stochastic 0.105
+      J=4  below rule f_min: rule 0.003 adverse 0.294 neutral 0.025 (rev 4 bound 0.711); witness at or above 0.499
+      J=10 below rule f_min: rule 0.000 adverse 0.202 neutral 0.001 (rev 4 bound 0.819); witness at or above 0.514
+      J=39 below rule f_min: rule 0.000 adverse 0.046 neutral 0.000 (rev 4 bound 0.950); witness at or above 0.557
+  (3, 3, none, end)            pop rule 0.066 adverse 0.018 stoch 0.054 neutral 0.037 witness 0.013 | f_min rule (cross-fitted, in-sample) 0.012, 0.012 [rev 4 rule only 0.056]; stochastic 0.050
+      J=4  below rule f_min: rule 0.000 adverse 0.300 neutral 0.033 (rev 4 bound 0.884); witness at or above 0.536
+      J=10 below rule f_min: rule 0.000 adverse 0.202 neutral 0.000 (rev 4 bound 0.972); witness at or above 0.549
+      J=39 below rule f_min: rule 0.000 adverse 0.033 neutral 0.000 (rev 4 bound 1.000); witness at or above 0.583
+  (3, 3, censored, end)        pop rule 0.049 adverse 0.014 stoch 0.041 neutral 0.028 witness 0.010 | f_min rule (cross-fitted, in-sample) 0.009, 0.009 [rev 4 rule only 0.040]; stochastic 0.037
+      J=4  below rule f_min: rule 0.006 adverse 0.361 neutral 0.069 (rev 4 bound 0.820); witness at or above 0.453
+      J=10 below rule f_min: rule 0.000 adverse 0.197 neutral 0.006 (rev 4 bound 0.916); witness at or above 0.593
+      J=39 below rule f_min: rule 0.000 adverse 0.041 neutral 0.000 (rev 4 bound 0.999); witness at or above 0.645
+  (2, 2, none, curve)          pop rule 0.382 adverse 0.305 stoch 0.380 neutral 0.373 witness 0.298 | f_min rule (cross-fitted, in-sample) 0.283, 0.283 [rev 4 rule only 0.355]; stochastic 0.365
+      J=4  below rule f_min: rule 0.024 adverse 0.316 neutral 0.027 (rev 4 bound 0.343); witness at or above 0.596
+      J=10 below rule f_min: rule 0.000 adverse 0.189 neutral 0.001 (rev 4 bound 0.268); witness at or above 0.709
+      J=39 below rule f_min: rule 0.000 adverse 0.050 neutral 0.000 (rev 4 bound 0.078); witness at or above 0.875
+  (2, 2, censored, curve)      pop rule 0.340 adverse 0.275 stoch 0.340 neutral 0.335 witness 0.268 | f_min rule (cross-fitted, in-sample) 0.251, 0.251 [rev 4 rule only 0.314]; stochastic 0.322
+      J=4  below rule f_min: rule 0.038 adverse 0.302 neutral 0.045 (rev 4 bound 0.344); witness at or above 0.638
+      J=10 below rule f_min: rule 0.001 adverse 0.186 neutral 0.004 (rev 4 bound 0.240); witness at or above 0.726
+      J=39 below rule f_min: rule 0.000 adverse 0.038 neutral 0.000 (rev 4 bound 0.073); witness at or above 0.898
+  (2, 3, none, curve)          pop rule 0.242 adverse 0.153 stoch 0.236 neutral 0.222 witness 0.148 | f_min rule (cross-fitted, in-sample) 0.136, 0.136 [rev 4 rule only 0.218]; stochastic 0.219
+      J=4  below rule f_min: rule 0.010 adverse 0.319 neutral 0.009 (rev 4 bound 0.468); witness at or above 0.617
+      J=10 below rule f_min: rule 0.000 adverse 0.222 neutral 0.000 (rev 4 bound 0.439); witness at or above 0.693
+      J=39 below rule f_min: rule 0.000 adverse 0.054 neutral 0.000 (rev 4 bound 0.369); witness at or above 0.867
+  (2, 3, censored, curve)      pop rule 0.215 adverse 0.139 stoch 0.211 neutral 0.200 witness 0.134 | f_min rule (cross-fitted, in-sample) 0.122, 0.122 [rev 4 rule only 0.190]; stochastic 0.195
+      J=4  below rule f_min: rule 0.010 adverse 0.314 neutral 0.017 (rev 4 bound 0.402); witness at or above 0.626
+      J=10 below rule f_min: rule 0.000 adverse 0.220 neutral 0.000 (rev 4 bound 0.363); witness at or above 0.719
+      J=39 below rule f_min: rule 0.000 adverse 0.071 neutral 0.000 (rev 4 bound 0.229); witness at or above 0.862
+  (3, 2, none, curve)          pop rule 0.330 adverse 0.261 stoch 0.328 neutral 0.323 witness 0.256 | f_min rule (cross-fitted, in-sample) 0.236, 0.236 [rev 4 rule only 0.296]; stochastic 0.308
+      J=4  below rule f_min: rule 0.065 adverse 0.296 neutral 0.044 (rev 4 bound 0.330); witness at or above 0.654
+      J=10 below rule f_min: rule 0.011 adverse 0.215 neutral 0.003 (rev 4 bound 0.194); witness at or above 0.721
+      J=39 below rule f_min: rule 0.000 adverse 0.044 neutral 0.000 (rev 4 bound 0.046); witness at or above 0.902
+  (3, 2, censored, curve)      pop rule 0.289 adverse 0.234 stoch 0.290 neutral 0.286 witness 0.230 | f_min rule (cross-fitted, in-sample) 0.211, 0.211 [rev 4 rule only 0.258]; stochastic 0.269
+      J=4  below rule f_min: rule 0.094 adverse 0.287 neutral 0.081 (rev 4 bound 0.307); witness at or above 0.669
+      J=10 below rule f_min: rule 0.022 adverse 0.228 neutral 0.006 (rev 4 bound 0.185); witness at or above 0.729
+      J=39 below rule f_min: rule 0.000 adverse 0.054 neutral 0.000 (rev 4 bound 0.038); witness at or above 0.882
+  (3, 3, none, curve)          pop rule 0.204 adverse 0.132 stoch 0.202 neutral 0.192 witness 0.130 | f_min rule (cross-fitted, in-sample) 0.114, 0.114 [rev 4 rule only 0.178]; stochastic 0.184
+      J=4  below rule f_min: rule 0.031 adverse 0.287 neutral 0.014 (rev 4 bound 0.379); witness at or above 0.677
+      J=10 below rule f_min: rule 0.000 adverse 0.187 neutral 0.000 (rev 4 bound 0.294); witness at or above 0.789
+      J=39 below rule f_min: rule 0.000 adverse 0.034 neutral 0.000 (rev 4 bound 0.140); witness at or above 0.940
+  (3, 3, censored, curve)      pop rule 0.183 adverse 0.121 stoch 0.181 neutral 0.173 witness 0.119 | f_min rule (cross-fitted, in-sample) 0.103, 0.103 [rev 4 rule only 0.156]; stochastic 0.163
+      J=4  below rule f_min: rule 0.049 adverse 0.323 neutral 0.030 (rev 4 bound 0.312); witness at or above 0.663
+      J=10 below rule f_min: rule 0.003 adverse 0.225 neutral 0.000 (rev 4 bound 0.254); witness at or above 0.746
+      J=39 below rule f_min: rule 0.000 adverse 0.052 neutral 0.000 (rev 4 bound 0.079); witness at or above 0.921
+LTMLE worst over designs: J=4: rule below 0.094, adverse below 0.361, neutral below 0.081 (rev 4 bound 0.884), witness at or above 0.696; J=10: rule below 0.022, adverse below 0.228, neutral below 0.006 (rev 4 bound 0.972), witness at or above 0.803; J=39: rule below 0.000, adverse below 0.071, neutral below 0.000 (rev 4 bound 1.000), witness at or above 0.969
+cpu 239 s

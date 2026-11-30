@@ -1,0 +1,42 @@
+1. exact half-space value against Monte Carlo (1e7 rows), strong latent c = -4, m = 8
+  1(W1>0)                          exact 0.577662  MC 0.577620 (se 0.000061)  +0.69 se  [0.08 CPU s]  review MC 0.57761: +1.3 se; tensor GH20/40/60 +72.6/+36.2/+24.3 se
+  1(W1+0.5V>0)                     exact 0.562727  MC 0.562677 (se 0.000063)  +0.78 se  [0.08 CPU s]  review MC 0.56268: +1.2 se; tensor GH20/40/60 +14.6/+7.5/+5.3 se
+  1(W2>1)                          exact 0.463885  MC 0.463913 (se 0.000042)  -0.68 se  [0.08 CPU s]  review MC 0.46386: +0.8 se; tensor GH20/40/60 +9.5/+0.1/+5.9 se
+  1(0.3+W1-0.4W2+0.6V>0)           exact 0.549772  MC 0.549751 (se 0.000068)  +0.30 se  [0.06 CPU s]  review MC 0.54975: +0.4 se; tensor GH20/40/60 -19.5/-21.9/+7.5 se
+  1(-0.5+0.6W1+0.8V>0)             exact 0.516974  MC 0.516983 (se 0.000058)  -0.15 se  [0.08 CPU s]
+  anti 1(W1<0)                     exact 0.592114  MC 0.592095 (se 0.000046)  +0.40 se  [0.08 CPU s]
+  unequal 1(W1>0)                  exact 0.561493  MC 0.561456 (se 0.000060)  +0.62 se  [1.39 CPU s]
+  unequal 1(0.3+W1-0.4W2+0.6V>0)   exact 0.525110  MC 0.525085 (se 0.000069)  +0.37 se  [1.42 CPU s]
+  witness: u = 0 in place of the latent integral moves the value of 1(W1>0) from 0.57766 to 0.58380, +25 MC SEs at 4e6 rows (SE 0.00025)
+
+2. SD over clusters of each estimand's value given u (equal sizes; 400,000 rows, 40 latent nodes)
+  strong rule law (t=4, c=-4, m=8); limit rule 1{W1>0}, follow share 0.549
+    Static(1) mean                   mean 0.475  sd over clusters 0.256
+    learned-rule mean                mean 0.578  sd over clusters 0.068
+    natural course E[Y]              mean 0.481  sd over clusters 0.076
+    learned rule vs Static(1)        mean 0.103  sd over clusters 0.310
+    learned rule vs natural course   mean 0.097  sd over clusters 0.042
+  weak rule law (t=4, c=3, m=0); limit rule 1{W1>0}, follow share 0.549
+    Static(1) mean                   mean 0.473  sd over clusters 0.210
+    learned-rule mean                mean 0.585  sd over clusters 0.285
+    natural course E[Y]              mean 0.475  sd over clusters 0.280
+    learned rule vs Static(1)        mean 0.113  sd over clusters 0.085
+    learned rule vs natural course   mean 0.110  sd over clusters 0.034
+  anti-aligned strong law (t=-4, c=-4, m=8); limit rule 1{W1<0}, follow share 0.451
+    Static(1) mean                   mean 0.471  sd over clusters 0.289
+    learned-rule mean                mean 0.592  sd over clusters 0.072
+    natural course E[Y]              mean 0.448  sd over clusters 0.067
+    learned rule vs Static(1)        mean 0.121  sd over clusters 0.336
+    learned rule vs natural course   mean 0.144  sd over clusters 0.082
+
+3. declared implementation (tabulated h_a, Gauss-Legendre in z, Gauss-Hermite in x given z)
+  1(W1>0)                          |fast - adaptive| 3.33e-16
+  1(W1+0.5V>0)                     |fast - adaptive| 9.33e-13
+  1(W2>1)                          |fast - adaptive| 3.58e-09
+  1(0.3+W1-0.4W2+0.6V>0)           |fast - adaptive| 1.02e-09
+  1(-0.5+0.6W1+0.8V>0)             |fast - adaptive| 8.01e-08
+  anti 1(W1<0)                     |fast - adaptive| 1.31e-14
+  unequal 1(W1>0)                  |fast - adaptive| 4.55e-15
+  unequal 1(0.3+W1-0.4W2+0.6V>0)   |fast - adaptive| 5.97e-11
+  largest difference 8.01e-08; CPU per stacked draw on the unequal law (five fold rules, 17 sizes) 38.8 ms
+cpu 157 s

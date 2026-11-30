@@ -8,7 +8,7 @@ not give. **[derivation]** marks this session's own reasoning.
 | id | published source | read? |
 | --- | --- | --- |
 | [1] | Díaz, Hejazi, Rudolph and van der Laan, Biometrika 108(3):627-641 (2021), doi:10.1093/biomet/asaa085 | **no**. Oxford Academic answers "You do not currently have access to this article" (HTTP 403). No PMC copy and no open published copy exists (OpenAlex lists only the arXiv preprint) |
-| [2] | Hejazi, van der Laan, Rudolph and Díaz, Biostatistics 24(3):686-707 (2023), doi:10.1093/biostatistics/kxac002 | **yes**: published PDF and supplement `kxac002_supplementary_data.pdf` (dated 7 Jan 2022), via PMC10345989 |
+| [2] | Hejazi, Rudolph, van der Laan and Díaz, Biostatistics 24(3):686-707 (2023), doi:10.1093/biostatistics/kxac002 | **yes**: published PDF and supplement `kxac002_supplementary_data.pdf` (dated 7 Jan 2022), via PMC10345989 |
 
 **So every [1] locator stays an arXiv:1912.09936v2 locator.** Nothing here says whether the
 published Biometrika text differs. Eric, or anyone with Oxford access, would have to supply the

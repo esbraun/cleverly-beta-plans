@@ -443,3 +443,113 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
     branch `claude/x2-s1-pilot`.
 - Validation: the design, shard, provenance, docs_map and driver tests passed 279. Ruff (whole
   tree) is clean, and mypy reports no errors in the S1 files.
+
+## Pilot read and the run brief
+
+- The pilot artifacts (`claude/x2-s1-pilot`, `e863c1025`) are merged into the row branch. Commit
+  9e1de8e96 (pushed) reads them. The reading is clean: no diagnose, no extend, no withheld refit, no
+  fallback or reporting-only arm, every lever met, every control's power at 1, and a family false
+  red of 0.0984. The note is `s1-pilot-reading.md`.
+- `SIZED_REPLICATES`:
+
+  | A15 | A31 | A63 | B15 | B31 | B63 | A31m | S3 | U | P |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 12,000 | 6,000 | 5,600 | 11,200 | 5,600 | 5,600 | 11,600 | 8,000 | 5,600 | 5,600 |
+
+  `PILOT_READ` is True.
+- Further deviations, each with its reason:
+  55. `SHARD_PLAN` is rebalanced by cell on the pilot's measured seconds: shard 1 holds A63, B63, U
+      and R0 (24.6 CPU-h), and shard 2 the rest (24.4). Reason: the old split was 16.1 and 32.0. No
+      count or seed moved, and the recomputed sizing is unchanged.
+  56. `BUDGET_CPU_HOURS` is 62, the larger of the smoke-priced and the pilot-measured work with the
+      margin. Reason: the pilot-measured work with its margin was 61.5, which exceeded the
+      smoke-priced budget's upper bound of 61.43 by 0.07. The budget test now reads both.
+  57. `PILOT_FILES` adds `pilot-run.json` and `pilot-failures.csv`, so the manifest's pilot hashes
+      match the committed files. Reason: the hash check failed on `pilot-run.json`.
+  58. The pre-pilot tests are adjusted:
+      - the planned-sizing tests read the plan, not `SIZED_REPLICATES`;
+      - the shard pre-pilot refusal test is removed;
+      - the oracle-chunk check compares only that chunk's own columns.
+
+      Reason: these tests assumed `PILOT_READ` False, or that the union moments table never
+      carried missing columns.
+- Run brief: `s1-run-brief.md`.
+  - Two cloud shards, each with its own run branch and data branch, both at `9e1de8e96`, with
+    `uv sync --locked` and Python 3.13.14 so the resume keys match.
+  - The shard tarballs are pushed to the data branches in 40 MB parts: a partial push at half, and
+    a complete push at the end.
+  - The coordinator then runs the merge on `claude/x2-s1-results`.
+  - Smoke under the new plan, at 2 draws per cell: shard 1 had 14 keys and shard 2 had 34, and the
+    smoke merge completed.
+- Validation:
+  - the design, shard, driver and line-ending tests passed 1,271;
+  - the differential slice passed 76;
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map, property_loops and the
+    continuous-longitudinal shard tests passed 231;
+  - ruff (whole tree) is clean, and mypy reports no errors in the S1 files.
+
+## 2026-11-30: S1 merge, reading and registration
+
+- Merge: both shard data branches (shard 1 at `44a9927fc`, shard 2 at `bbc1292f2`) were
+  reassembled and merged under the locked environment on Python 3.13.14. The merge reused
+  187,600 checkpoints and fitted only the primary. The artifacts were committed at `99a003563`
+  on `claude/project-thread-xe2yph`.
+- Reading (`s1-reading.md`):
+  - the primary passed 3/3;
+  - all 56 property rows passed (41 positives, 13 controls, 2 diagnostics), so there is no red
+    cell and nothing to classify;
+  - the df-floor clause does not fire, so `REPLICATE_DF_FLOOR` stays 15.
+- Registration deviations:
+  59. The rows are `T59`, not `T57`, because `T57` and `T58` were already taken.
+  60. The rows key `outcome_by_arm=True` beside `replicate_type` and `replicate_variance`.
+      The support cases set `estimands=("ey0", "ey1", "ate")` to match family `P1`. Reason: a
+      default fit also reports ATT and ATC, which take another family and read experimental.
+  61. The bootstrap at 15 strata (A15 and B15) is left out of the bootstrap rows. Reason: its
+      effective design df (about 13.95) keys `replicate_below_floor`, even though its cells
+      passed. The page and `replicate-weights.md#validation` state this.
+  62. `declared_cells` takes `dgp=CellLaw(name)`, whose `truth()` returns `study.TRUTHS`.
+      Reason: `dgp=None` broke the shared truth and law-reuse checks. The change is result
+      neutral, and Python module hashes are not gated.
+  63. `test_method_evidence` gains a per-row rule for `replicate_variance` (in
+      `ENDPOINT_GATED_PROPERTIES`). Each positive is read on its SE-ratio band, the lower end of
+      its coverage CI and its bias equivalence. Each control is read on its declared side of the
+      paired SE ratio. The UW control is read on a bias CI beyond twice the margin.
+  64. Defect fixed: the F28 refit-floor refusal in `src/cleverly/inference/replicate.py` was
+      not an f-string, so it printed a literal `{floor}`. The message now formats the floor.
+  65. Stale "provisional / not yet registered" wording was updated in several places:
+      - the messages `_support.REPLICATE_BELOW_FLOOR_REASON` and `replicate_refit_floor_plugin`;
+      - the comment on `REPLICATE_DF_FLOOR`;
+      - the `weighting.py` docstring;
+      - scope-and-refusals, roadmap X2 (both places), the natural-extension verdict,
+        inference.md, data-design.md, replicate-weights.md (new Validation section),
+        evidence.md, the technical-reference matrix (new family row), capabilities.md (new map
+        row, plus a `MAP_ROWS` entry), and the learned-weighted page's pointer.
+  66. `test_the_record_declares_every_arm_and_its_own_seeds` now expects the slug to be
+      registered exactly once. Reason: it had assumed the study was unregistered.
+- Validation (targeted only):
+  - replicate weights, design, shards, support rows, provenance, docs_map and line endings:
+    2,205 passed, after the design-test fix;
+  - test_method_evidence -k replicate: 59 passed, 12 skipped;
+  - declared run, design and capability map: 135 passed;
+  - inference-status registry, capability map and links: passed;
+  - the differential slice for `replicate_weight_tmle`;
+  - `nox -s docs` passed, ruff over the whole tree is clean, `mypy` (src) reports no issues,
+    and the touched test files have no new mypy errors against a HEAD baseline;
+  - prose: the ledger is unchanged, and docs_impact passes.
+
+## 2026-11-30: post-run review remediation
+
+`post-run-review.md` holds the resolution table.
+
+- M1: `T59.linearized_stacked_brr_estimated` was dropped. The key records only the
+  `weights_estimated` flag, so the row cannot be narrowed to post-stratification. The sources
+  (Rao 1994, Section 3; Judkins 1990, p. 224) cover recalibrating post-stratification and GREG
+  calibration per replicate, but give no result for raking or nonresponse models. A fit with
+  estimated weights now reads experimental, naming the nearest row and the `weighting` axis. A
+  witness test pins this, and the condition is stated in the docs, the row limit and the
+  `weighting.py` docstring.
+- m1: the refusal tests assert the rendered floor, and the pre-fix string fails both.
+- m2: the in-sample JKn rows carry a limit for two PSUs per stratum.
+- m3: the data-design.md sentence is qualified by type, route, splitting and df.
+- n1: the locator is computed.
+- n2: `CellLaw` is declared in `provenance-revisions.md`.

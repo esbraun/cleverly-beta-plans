@@ -51,3 +51,51 @@ Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYT
   (`sizing_rev3_c092.txt` is the run at 0.92, kept for the comparison in the plan's remediation
   table).
 - `confirm_power.py`: the confirmation's Holm readings and their power (review 2 M1).
+
+## Rev 4 additions (2026-11-30, same base)
+
+Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYTHONPATH=src:.`,
+`OMP_NUM_THREADS=1`, one process at a time, under 2 GB. Each script's output is the `.txt` beside it.
+
+- `probe_learned_rule.py` (review 3 B1; about 2 CPU minutes, 100 draws per cell, 50 at 39
+  clusters): the learned rule's treated share and the `ate_learned_rule` SEs on rev 3's share law
+  and on rev 4's rule laws (`4 a W1` in place of `0.8 a + 0.8 a V`, with the share law's latent
+  `c = -4, m = 8` and with the ATE laws' `c = 3, m = 0`), in-sample known and stacked estimated,
+  with the declared interacted outcome learner and with the main-terms learner (the mutation).
+  Each line gives the declared pilot witness of plan test 13 and the stricter every-draw version.
+  The interacted learner passes the declared witness in every rule-law cell and fails it in two
+  share-law cells; the main-terms learner fails it in every cell. Last lines: the rule laws'
+  population means by Monte Carlo.
+- `time_learned_rule.py`: CPU seconds of the learned-rule fit with the interacted learner and of
+  its truth refits, as multiples of the plain fit, at 10 and 39 clusters (largest sum 2.20,
+  stacked at 10).
+- `sizing_rev4.py` (run as `sizing_rev4.py <cleverly-tmle checkout> 2.20`): the key enumeration
+  with the learned-rule kinds on the four rule laws, the boundary pass probability of each study's
+  largest key at 6,000 and 8,000, the worst-case expected chance raises, and the budgets at the
+  study R of 8,000 (review 3 m1, m2).
+
+## Rev 5 additions (2026-11-30, same base)
+
+Run as for rev 4: from a `git archive` of cleverly-tmle `69f2ff1e7` where a script imports the
+package, `OMP_NUM_THREADS=1`, one process at a time, under 2 GB. Each script's output is the `.txt`
+beside it.
+
+- `follow_share_rev5.py` (review 4 M1, m5; numpy only, about 4 CPU minutes): the follow shares of
+  the rev 5 point regimes (the six favourable ones and the two adverse rules) on the seven binary
+  laws, the bound by the pooled and by the per-(regime, law) 5th percentile, and the noise at the
+  rev 5 bound (measured regimes, a neutral rule, the doubled-index witness); for every
+  categorical panel design, the follow shares (censored rows at 0, rows counted through their
+  event) of the favourable rule, the adverse rule, the stochastic regimen, a neutral rule and the
+  least-likely-level witness, the rule and stochastic bounds, and the noise at 4, 10 and 39
+  clusters.
+- `rule_laws_rev5.py` (review 4 m2, m3; numpy and scipy, about 3 CPU minutes): the exact
+  half-space value of a rule on the rule laws against a Monte Carlo of 1e7 rows, the declared
+  tabulated implementation against an adaptive one and its cost per draw, and the SD over clusters
+  of each learned-rule-fit estimand on the strong, weak and anti-aligned laws.
+- `probe_learned_rule_rev5.py` (review 4 M2, m1; imports `probe_learned_rule.py`): the learned
+  rule on the anti-aligned laws with the declared interacted learner and the main-terms mutation,
+  the witness of plan test 13 as rev 5 declares it, the SE-0 share, and the follow share of the
+  realized rule, beside the aligned strong law.
+- `sizing_rev5.py` (run as `sizing_rev5.py <cleverly-tmle checkout> 2.20`): the rev 4 sizing with
+  ten point regimes, six rule laws, the split learned-rule contrast kinds, one adverse `LTMLE`
+  rule per categorical design in S-l2, and the value integral priced per draw.

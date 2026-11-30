@@ -1,0 +1,14 @@
+na A-flex  R=384 bias/sd +0.070 sd/eff 1.000 se/eff 1.031 se/sd 1.031 cov 0.945 | oracle sd/eff 0.974 resid sd/eff 0.255 corr(resid,oracle) -0.027
+na A-glm   R=384 bias/sd +0.076 sd/eff 0.976 se/eff 1.005 se/sd 1.030 cov 0.956 | oracle sd/eff 0.974 resid sd/eff 0.056 corr(resid,oracle) +0.008
+na D-flex  R=384 bias/sd +0.077 sd/eff 0.996 se/eff 1.009 se/sd 1.014 cov 0.943 | oracle sd/eff 0.974 resid sd/eff 0.261 corr(resid,oracle) -0.049
+na D-glm   R=384 bias/sd +0.075 sd/eff 0.978 se/eff 0.988 se/sd 1.010 cov 0.951 | oracle sd/eff 0.974 resid sd/eff 0.149 corr(resid,oracle) -0.045
+na SD(A-flex)/SD(A-glm) 1.025 boot SD 0.013
+na SD(A-flex)/SD(D-flex) 1.004 boot SD 0.004
+na SD(A-flex)/SD(D-glm) 1.022 boot SD 0.013
+na SD(A-glm)/SD(D-flex) 0.980 boot SD 0.013
+na SD(A-glm)/SD(D-glm) 0.997 boot SD 0.007
+na SD(D-flex)/SD(D-glm) 1.018 boot SD 0.012
+diag_na.jsonl A-flex         empirical ratio 1.0306 (boot SD 0.0401)  control-variate ratio 1.0049 (boot SD 0.0116)  SD/eff 0.9999
+diag_na.jsonl A-glm          empirical ratio 1.0294 (boot SD 0.0386)  control-variate ratio 1.0025 (boot SD 0.0026)  SD/eff 0.9758
+diag_na.jsonl D-flex         empirical ratio 1.0134 (boot SD 0.0392)  control-variate ratio 0.9879 (boot SD 0.0119)  SD/eff 0.9957
+diag_na.jsonl D-glm          empirical ratio 1.0101 (boot SD 0.0366)  control-variate ratio 0.9838 (boot SD 0.0067)  SD/eff 0.9784

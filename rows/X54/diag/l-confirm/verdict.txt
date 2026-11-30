@@ -1,0 +1,1 @@
+not confirmed; readings {'adequate': 98, 'inconclusive': 14}; gating cells 112; defect rows 0 (max sandwich gap 4.81e-16); lost fits 26

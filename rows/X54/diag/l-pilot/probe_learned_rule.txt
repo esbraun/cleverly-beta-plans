@@ -1,0 +1,55 @@
+declared witness per cell: treated share in (0.05, 0.95) on at least 0.90 of draws, median in [0.25, 0.75], constant rules on at most 0.05 and an ate_learned_rule SE of 0 on at most 0.02 of draws
+-- share law (0.8 a + 0.8 aV); c=-4.0 m=8.0; V in the propensity (0.8) and outcome (0.5 V); 100 draws per cell
+equal10_share  J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.89  quantiles [0.0, 0.218, 0.525, 0.902, 1.0]  constant 0.07  SE 0 0.04  every-draw FAIL  declared FAIL
+equal10_share  J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.56  every-draw FAIL  declared FAIL
+equal10_share  J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 0.95  quantiles [0.0, 0.218, 0.525, 0.801, 1.0]  constant 0.02  SE 0 0.01  every-draw FAIL  declared pass
+equal10_share  J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.48  quantiles [0.0, 0.0, 0.6, 1.0, 1.0]  constant 0.52  SE 0 0.31  every-draw FAIL  declared FAIL
+unequal_share  J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.84  quantiles [0.0, 0.039, 0.423, 0.854, 1.0]  constant 0.04  SE 0 0.01  every-draw FAIL  declared FAIL
+unequal_share  J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.44  every-draw FAIL  declared FAIL
+unequal_share  J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 0.95  quantiles [0.0, 0.148, 0.512, 0.799, 0.961]  constant 0.01  SE 0 0.00  every-draw FAIL  declared pass
+unequal_share  J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.53  quantiles [0.0, 0.0, 0.43, 1.0, 1.0]  constant 0.47  SE 0 0.20  every-draw FAIL  declared FAIL
+-- rule law (4 a W1); c=-4.0 m=8.0; V in the propensity (0.8) and outcome (0.5 V); 100 draws per cell
+equal10_rule   J=6   in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.96  quantiles [0.017, 0.198, 0.525, 0.852, 1.0]  constant 0.01  SE 0 0.01  every-draw FAIL  declared pass
+equal10_rule   J=6   in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.57  every-draw FAIL  declared FAIL
+equal10_rule   J=6   stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 0.97  quantiles [0.167, 0.282, 0.533, 0.785, 1.0]  constant 0.01  SE 0 0.01  every-draw FAIL  declared pass
+equal10_rule   J=6   stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.47  quantiles [0.0, 0.0, 0.667, 1.0, 1.0]  constant 0.52  SE 0 0.32  every-draw FAIL  declared FAIL
+unequal_rule   J=6   in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.98  quantiles [0.044, 0.138, 0.373, 0.761, 0.972]  constant 0.00  SE 0 0.00  every-draw FAIL  declared pass
+unequal_rule   J=6   in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.34  every-draw FAIL  declared FAIL
+unequal_rule   J=6   stacked_estimated  interacted draws 99 lost 1  in (0.05, 0.95) 1.00  quantiles [0.1, 0.224, 0.434, 0.771, 0.944]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_rule   J=6   stacked_estimated  main       draws 99 lost 1  in (0.05, 0.95) 0.48  quantiles [0.0, 0.0, 0.409, 1.0, 1.0]  constant 0.52  SE 0 0.18  every-draw FAIL  declared FAIL
+equal10_rule   J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.99  quantiles [0.01, 0.237, 0.48, 0.751, 0.84]  constant 0.00  SE 0 0.00  every-draw FAIL  declared pass
+equal10_rule   J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.52  every-draw FAIL  declared FAIL
+equal10_rule   J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.07, 0.229, 0.47, 0.7, 0.86]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_rule   J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.41  quantiles [0.0, 0.0, 0.6, 1.0, 1.0]  constant 0.59  SE 0 0.30  every-draw FAIL  declared FAIL
+unequal_rule   J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.97  quantiles [0.0, 0.13, 0.395, 0.687, 0.825]  constant 0.02  SE 0 0.00  every-draw FAIL  declared pass
+unequal_rule   J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.36  every-draw FAIL  declared FAIL
+unequal_rule   J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 0.98  quantiles [0.0, 0.2, 0.433, 0.716, 0.833]  constant 0.01  SE 0 0.00  every-draw FAIL  declared pass
+unequal_rule   J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.52  quantiles [0.0, 0.0, 0.336, 1.0, 1.0]  constant 0.48  SE 0 0.16  every-draw FAIL  declared FAIL
+equal10_rule   J=39  in_sample_known    interacted draws 50 lost 0  in (0.05, 0.95) 1.00  quantiles [0.256, 0.327, 0.521, 0.687, 0.741]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_rule   J=39  in_sample_known    main       draws 50 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.58  every-draw FAIL  declared FAIL
+equal10_rule   J=39  stacked_estimated  interacted draws 50 lost 0  in (0.05, 0.95) 1.00  quantiles [0.277, 0.33, 0.518, 0.679, 0.728]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_rule   J=39  stacked_estimated  main       draws 50 lost 0  in (0.05, 0.95) 0.44  quantiles [0.0, 0.0, 0.615, 1.0, 1.0]  constant 0.56  SE 0 0.28  every-draw FAIL  declared FAIL
+unequal_rule   J=39  in_sample_known    interacted draws 50 lost 0  in (0.05, 0.95) 1.00  quantiles [0.094, 0.224, 0.382, 0.579, 0.861]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_rule   J=39  in_sample_known    main       draws 50 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.24  every-draw FAIL  declared FAIL
+unequal_rule   J=39  stacked_estimated  interacted draws 50 lost 0  in (0.05, 0.95) 1.00  quantiles [0.092, 0.246, 0.393, 0.599, 0.85]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_rule   J=39  stacked_estimated  main       draws 50 lost 0  in (0.05, 0.95) 0.40  quantiles [0.0, 0.0, 0.094, 0.849, 1.0]  constant 0.60  SE 0 0.10  every-draw FAIL  declared FAIL
+-- ruleweak law (4 a W1, c = 3, m = 0); c=3.0 m=0.0; V in the propensity (0.8) and outcome (0.5 V); 100 draws per cell
+equal10_ruleweak J=6   in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.99  quantiles [0.033, 0.283, 0.508, 0.7, 0.883]  constant 0.00  SE 0 0.00  every-draw FAIL  declared pass
+equal10_ruleweak J=6   in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.55  every-draw FAIL  declared FAIL
+equal10_ruleweak J=6   stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.083, 0.333, 0.533, 0.683, 0.85]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_ruleweak J=6   stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.46  quantiles [0.0, 0.0, 0.667, 1.0, 1.0]  constant 0.54  SE 0 0.30  every-draw FAIL  declared FAIL
+unequal_ruleweak J=6   in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 0.99  quantiles [0.0, 0.212, 0.417, 0.628, 0.889]  constant 0.01  SE 0 0.00  every-draw FAIL  declared pass
+unequal_ruleweak J=6   in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.31  every-draw FAIL  declared FAIL
+unequal_ruleweak J=6   stacked_estimated  interacted draws 99 lost 1  in (0.05, 0.95) 1.00  quantiles [0.106, 0.244, 0.444, 0.657, 0.852]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_ruleweak J=6   stacked_estimated  main       draws 99 lost 1  in (0.05, 0.95) 0.40  quantiles [0.0, 0.0, 0.321, 1.0, 1.0]  constant 0.60  SE 0 0.20  every-draw FAIL  declared FAIL
+equal10_ruleweak J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.23, 0.36, 0.505, 0.64, 0.87]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_ruleweak J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 1.0, 1.0, 1.0]  constant 1.00  SE 0 0.60  every-draw FAIL  declared FAIL
+equal10_ruleweak J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.25, 0.37, 0.505, 0.65, 0.82]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+equal10_ruleweak J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.53  quantiles [0.0, 0.0, 0.6, 1.0, 1.0]  constant 0.47  SE 0 0.34  every-draw FAIL  declared FAIL
+unequal_ruleweak J=10  in_sample_known    interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.102, 0.212, 0.368, 0.571, 0.851]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_ruleweak J=10  in_sample_known    main       draws 100 lost 0  in (0.05, 0.95) 0.00  quantiles [0.0, 0.0, 0.0, 1.0, 1.0]  constant 1.00  SE 0 0.15  every-draw FAIL  declared FAIL
+unequal_ruleweak J=10  stacked_estimated  interacted draws 100 lost 0  in (0.05, 0.95) 1.00  quantiles [0.142, 0.221, 0.412, 0.615, 0.759]  constant 0.00  SE 0 0.00  every-draw pass  declared pass
+unequal_ruleweak J=10  stacked_estimated  main       draws 100 lost 0  in (0.05, 0.95) 0.39  quantiles [0.0, 0.0, 0.0, 0.789, 1.0]  constant 0.60  SE 0 0.09  every-draw FAIL  declared FAIL
+rule law, equal sizes: E Y^1 0.474  E Y^0 0.464  value of 1(W1 > 0) 0.577
+ruleweak law, equal sizes: E Y^1 0.472  E Y^0 0.455  value of 1(W1 > 0) 0.585
+cpu 124.6 s
