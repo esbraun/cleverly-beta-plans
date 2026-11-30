@@ -267,3 +267,85 @@ after plans #1107, and no prototype of them remains. The budget is rev 5's: 326 
 `test_the_direct_condition_names_assumption_7` (`tests/unit/test_riesz_direct.py`) gains the T-D10
 assertions. C1 and C2 key nothing on a learner class, and `riesz_options`, `riesz_policy_form`,
 `DIRECT_POLICY_CONDITION` and R-D3 are unchanged.
+
+### Pilot remediation (rev 7)
+
+Rev 7 answers the freeze-1 pilots: code at eca484fd/1ebf76f6, study drafts r1-studies 8f2ac426,
+62 design tests passing and 4 failing. Diagnosis came first, on paired arms and fresh seeds
+(`rows/R1/proto/rev7/`). **No defect was found.**
+
+**What the diagnosis found**
+
+- Standardized bias is at most 0.05 SD in every calibration row, so bias is not the cause.
+- The reported SE is within 1.4% of the exact efficient SD on every `riesz-direct` law. A wrong
+  curve, wrong residual rows or wrong fold handling would move that ratio.
+- The low pilot readings have three sources, each measured:
+  1. **Monte Carlo noise in the empirical SD.** Its relative SD is about 0.02 at 1,200 draws:
+     - `riesz-point` A-both read 1.033 and 1.043 because its SD fell 2.5% below the efficient SD;
+     - with the control-variate statistic below, A-both reads 1.004 and D-both 0.985;
+     - on DL-point the empirical ratio was 0.952 and the control-variate ratio is 0.971.
+  2. **`FLEX`'s second-order noise**, which any estimator using the same fit shares. The analytic
+     and direct arms differ in SD by 0.4% on 384 NA draws.
+  3. **The Lasso representer's shrinkage.** The fitted norm is 1.5-3.5% low, so the direct SE runs
+     1-3% below the estimator's SD.
+- The weak-overlap moderate rung covers 0.943 (analytic) and 0.939 (direct) on 1,200 fresh draws.
+  The 200-draw pilot's 0.915 and 0.905 were one low block on shared draws.
+- Widening the `c1` grid moves no reading: at most 0.014 SD in the estimate and 0.4% in the SE.
+
+**Changes to the plan**
+
+| change | where in the plan |
+| --- | --- |
+| The calibration SE-ratio leg reads the control-variate ratio `mean(SE)/SD_cv`, with `SD_cv^2 = var_eff/n + Var(psi-hat - L) + 2 Cov(psi-hat - L, L)` and `L` the exact oracle linear term. The band, coverage leg and red-cell reading are unchanged, and the empirical ratio is reported. Two witnesses guard it: empirical agreement, and two mutated oracles that must fail | 5.1 "Calibration statistic", "Sizing with the control-variate ratio" |
+| The pilot diagnosis, with numbers and scripts | 5.1 "Pilot diagnosis (rev 7)", prototype list |
+| Coverage-floor cells are sized from pilots of at least 1,200 draws | 5.1 bias and coverage bullet |
+| `riesz-point`: R = 12,000, which the paired gate's (`ey1`, n = 1,000) cell sets (0.958 at R = 12,000, 0.81 at 3,200). The cell stays gated. The n = 1,000 pilot is extended by 1,200 draws and R is re-sized from it. The calibration family passes with probability 0.999. The D/A paired mean-SE ratio is reported per rung, and the claim is stated | 5.2 "Pilot reading (rev 7)", calibration family, "What the study will claim", budget |
+| `riesz-direct`: R = 4,000, where the family's probability is 0.968 (DL-mar binds). The control-variate ratio is reported at n = 1,000 and 2,000. The claim is stated: coverage about 0.94 and SE about 3% short, inside the band | 5.3 calibration family, claim, budget |
+| `riesz-regimen`: calibration reads the control-variate ratio, with `phi_0` of RL by enumeration. The direct/analytic mean-SE ratio is reported | 5.4 cells |
+| `riesz-weak-overlap`: the moderate pilot is extended to 1,200 draws, and the floor then passes with probability 0.999. The thresholds are unchanged. The severe direct SE ratio of 1.45 and the claim are stated | 5.5 |
+| Budget re-based on the smoke rates: 179 CPU-h still to run, 227 budgeted, plus 24 contingency (251 at most). About 11 h wall on five runners | summary row, 5.2-5.5 budgets, 5.7 |
+| The `c1` grid is unchanged, and edge shares are reported | 5.1 "Pilot diagnosis" |
+| Text corrections from progress.md and impl reviews 2, 3 and 5, listed below | 1.2, 1.3, 3.5, 4.5, 5.5, 6.2, 6.5, 7.1 |
+
+The text corrections in the last row:
+
+- X53(d) in 1.2;
+- R-L2, the `split_plan` and `stratify_folds` refusal on regimen fits, in 1.3, 3.5 and 4.5;
+- regimen `covariance()` keeps the shipped matrix rule (3.5, T-REPEATS);
+- T-FOLDS and T-UNEQUAL are point-only;
+- WO true `g` 0.109, 0.022 and 0.0042;
+- 6.2 `support` = `positivity_report`;
+- 6.5 as delivered, with the analytic truncation share and the tailored support reason waiting;
+- evidence-manifest rows land with the study PR.
+
+**Kept.** Every witness from reviews 1-4 is kept: the outcome-limit check and its four mutations,
+the representer level gate, R-additive, C-fixed, the paired gate and its detection check, the
+union-model controls and C-invalid.
+
+**Design-test changes for the study implementer**
+
+1. `riesz_sizing`:
+   - the control-variate ratio and its bootstrap;
+   - an oracle `L` per law (NA, DL, DL-mar, DL-mtp P-smooth, WO, RL), computed from a draw's rows;
+   - the coverage leg's normal-theory predictive centre, with a check that the pilot coverage is
+     consistent with it;
+   - a joint family probability for rows that share draws;
+   - the two witnesses.
+2. Drivers write `L` per draw for every calibration row. Each study's `*_properties.py` reads the
+   control-variate leg as its own calibration rule, as the paired gate does, and reports the
+   empirical ratio. If the evidence harness requires the shared rule for a grid calibration row,
+   that is a harness item to raise before the declaration.
+3. Replicate counts:
+   - `riesz-point`: `PROPERTY_REPLICATES = 12,000`, a pilot extension at n = 1,000 of draws
+     1,200-2,399, and the paired gate sized from 2,400 draws;
+   - `riesz-direct`: 4,000;
+   - `riesz-weak-overlap`: moderate-rung pilot draws 200-1,199, with the floor's pass probability
+     read from them.
+4. Reported readings:
+   - the D/A mean-SE ratio per rung (`riesz-point`, `riesz-regimen`);
+   - the control-variate ratio at the representer-only pilot's rungs (`riesz-direct`);
+   - the `c1` edge shares.
+
+No engine code changes.
+
+**Review.** A review is needed, because gate statistics and R changed.
