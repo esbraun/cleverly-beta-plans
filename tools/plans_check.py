@@ -87,8 +87,8 @@ FINISHED = re.compile(r"^\s*\**\s*(DONE|MERGED|FOLDED|WITHDRAWN|REGISTERED|done|
 #: Superseded rules that must not come back into the forward-looking files. Each pattern names
 #: why it is wrong. Lines of the TRACKER log are exempt (they record history).
 BANNED = (
-    (re.compile(r"gh api -X (PUT|POST) repos/"), "cloud sessions use the GitHub MCP tools; `gh` is for search only"),
-    (re.compile(r"gh pr (merge|create|view)"), "cloud sessions use the GitHub MCP tools; `gh` is for search only"),
+    (re.compile(r"gh pr (merge|create|view)"), "GraphQL porcelain is refused; use `gh api` REST (guide/environment.md)"),
+    (re.compile(r"GitHub MCP tools for|`(push_files|get_job_logs)` tool"), "the GitHub MCP tools are retired (2026-11-30); use `gh api` REST (guide/environment.md)"),
     (re.compile(r"agent/beta-"), "branches are the harness branches, not agent/beta-<id>"),
     (re.compile(r"never Fable", re.I), "the project instructions allow Fable at medium for a problem two fixes failed on"),
     (re.compile(r"Opus,? high", re.I), "the project instructions put reviews on Opus medium; never name an effort here"),

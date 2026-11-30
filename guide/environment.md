@@ -13,10 +13,18 @@ with its reason; the incident that taught it is in git history.
 - **Layout.** Both repos are cloned under `/home/user`. The session starts there, above both
   clones, so project hooks come from `/home/user/.claude/settings.json`, which the environment's
   setup script writes.
-- **GitHub.** Use the GitHub MCP tools for PRs, CI, merges and comments, and `gh api` only for
-  search. Cloud sessions cannot push tags, create releases or delete remote branches (the git proxy
+- **GitHub.** The built-in GitHub MCP tools are retired (2026-11-30), apart from
+  `subscribe_pr_activity` to watch a PR. Use `gh api` REST for everything else: open a PR with
+  `gh api -X POST repos/<owner>/<repo>/pulls -f title=... -f head=<branch> -f base=main -F
+  body=@<file>`, merge with `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge -f
+  merge_method=merge -f sha=<head>`, read checks with `gh api
+  repos/<owner>/<repo>/commits/<sha>/check-runs`, and job logs with `gh api
+  repos/<owner>/<repo>/actions/jobs/<id>/logs`. GraphQL and the `gh pr` and `gh issue` porcelain
+  are refused. Page with `per_page=100&page=N`, because `--paginate` can stop after one page.
+  Cloud sessions cannot push tags, create releases or delete remote branches (the git proxy
   returns 403); the repos delete merged branches automatically. When a push fails server-side
-  ("commit_refs"), push the files with the `push_files` tool.
+  ("commit_refs"), push the files through the REST git data API: `git/blobs`, then `git/trees`,
+  then `git/commits`, then `-X PATCH git/refs/heads/<branch>`.
 - **Limits.** About 4 cores and 16 GB. A foreground command stops at 10 minutes. Never run the full
   test suite in the cloud (about 6 hours on 4 cores); run the targeted tests and let CI run the
   rest. A container restarts after its session sits idle; see the keepalive rule in

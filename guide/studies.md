@@ -54,8 +54,8 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
   cached phase;
-- the push fallback: when `git push` fails server-side ("commit_refs"), push the files with the
-  GitHub `push_files` tool.
+- the push fallback: when `git push` fails server-side ("commit_refs"), push the files through
+  the REST git data API ([environment](environment.md#cloud-sessions)).
 
 ## Where a study runs
 
