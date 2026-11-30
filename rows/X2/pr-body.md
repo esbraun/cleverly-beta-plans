@@ -19,7 +19,7 @@ stratification or ignored the replicates and reported the PSU cluster variance.
 - `replicate_variance="refit"` (TMLE and `Inference`) refits the in-sample TMLE once per
   column, reusing the jackknife's learner rule and construction refusals through a `route`
   argument. It refuses cross-fitting and `n_bootstrap`, and refuses a design or baseline stratum
-  below `REPLICATE_DF_FLOOR = 15` (provisional until S1). New withheld statuses
+  below `REPLICATE_DF_FLOOR = 15`, which S1 kept. New withheld statuses
   `replicate_refit_plugin` and `replicate_refit_floor_plugin`.
 - Contrasts, `covariance()`, transforms, the heterogeneity test, the score assessment,
   `retarget`, the tilt readers, the omitted-variable and marginal-bound limits read the replicate
@@ -60,25 +60,46 @@ survival excluded, since they refuse first):
 | `exposure_ranking` | takes no `replicates=` | unchanged |
 | EP | no band (`no_interval`) | unchanged |
 
-**What it does not do.** No study is registered, so every replicate fit reads experimental.
-LTMLE, SDR, IPSI and binned survival wiring is PR 2.
+**Validation study S1 (`replicate-weight-tmle`, gated).** The point `TMLE` arm means and ATE
+were fitted on one two-stage survey law at 15, 31 and 63 strata, in sample and cross-fitted,
+linearized and refit, under BRR, Fay, JKn, JK1 and bootstrap replicates, with estimated weights in
+cell P. There were 1,000 replications per cell at n = 1,240 over two shards, with no failed
+replicate. The primary passed 3/3. All 54 gated property rows passed: the SE ratios run from 0.956
+to 1.017, and the lowest lower end of a coverage CI is 0.933. Every mutation and witness control
+failed its positive, for example the IID control at 0.68 and the refit-path witness at 1.38. No
+cell was red, so the df-floor clause did not fire and `REPLICATE_DF_FLOOR` stays 15. The 12 support
+rows `T59` are keyed on route, splitting, type and fixed weighting, with `outcome_by_arm=True`.
+The bootstrap at 15 strata passed but is below the df floor, so no row covers it. The
+estimated-weights cell P (post-stratification, every replicate recalibrated) passed, but no row
+covers `weights_estimated=True`. The flag does not say which weighting made the weights or
+whether each replicate repeated it, and the sources give no result for raking or
+nonresponse-model weights. The non-recalibrated control measured a paired SE ratio of 1.61. The
+in-sample JKn rows state that they were measured at two PSUs per stratum only. The fix of the F28 refusal message, which printed a literal
+`{floor}`, rides along with a test that fails on the old string.
+
+**What it does not do.** Compositions outside `T59` read experimental. There is no comparator,
+since the R `survey` comparison of the variance arithmetic is pending. LTMLE, SDR, IPSI and
+binned survival wiring is PR 2.
 
 **Docs.** A method page, `technical-reference/replicate-weights.md`: the super-population
 estimand with with-replacement PSUs and no FPC, the two variances and when to choose the refit,
 (C2) folds and the `unbalanced_psu_folds` qualifier, (C4), the claim table and the remainders.
 The X2 natural-extension verdict, six references (Rust and Rao 1996, unread, removed), the
-validation-methods refusals, and the weighted evidence pages' pointers.
+validation-methods refusals, and the weighted evidence pages' pointers. With S1: the study page,
+its validation-grid row, a Validation section on `replicate-weights.md`, an evidence.md
+paragraph, a technical-reference matrix row and a capability-map row, and the pending wording
+removed from inference.md, data-design.md, scope-and-refusals.md, the roadmap and the X2 verdict.
 
 **Gate.** `tests/unit/test_replicate_weights.py` (114 tests, witnesses and mutation controls),
 the replicate kinds of the capability sweep, the plot result matrix, the A/B replay of the
-defaults.
+defaults. S1: `test_method_evidence` recomputes the 54 gated verdicts from the committed
+artifacts, and `test_support_rows` checks each `T59` case.
 
 Docs-waiver: README.md: the overview lists no individual design field, and ReplicateDesign is in the API reference
 Docs-waiver: docs/getting-started/quickstart.md: the quickstart fits no survey design and its output is unchanged
 Docs-waiver: docs/technical-reference/conditional-effects.md: the projection reads the replicate variance through estimate_covariance, documented in inference.md
 Docs-waiver: docs/technical-reference/cv-tmle.md: the PSU-balanced folds apply only to replicate designs, described in inference.md and point-treatment-tmle.md
 Docs-waiver: docs/technical-reference/dr-tmle/index.md: the replicate status is stated on supported-estimands.md, which this change edits
-Docs-waiver: docs/technical-reference/index.md: the toctree gains the method page; no validation-grid row is added until the replicate study registers
 Docs-waiver: docs/technical-reference/msm-projections.md: only the reference_df type widened to float; no MSM output changes
 Docs-waiver: docs/technical-reference/nuisance-learners.md: no learner behaviour changes; the folds of replicate designs are documented in inference.md
 Docs-waiver: docs/user-guide/conditional-effects.md: no conditional-effect output changes without replicates, and replicate fits are covered in data-design.md
