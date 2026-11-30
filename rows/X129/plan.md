@@ -460,6 +460,11 @@ tutorial and test fit whose verdict moves, and why.
 pages whose limits name a pinned learner set as a coverage condition, `scope-and-refusals.md`, and
 `longitudinal-tmle.md`. Let `python -m tests.docs_impact` decide the rest. Tell the X134 docs thread
 when the PR merges.
+Two edits the X134 docs thread handed over (cleverly-tmle #956 merged): delete the "open
+exception" sentence under "Support labels do not track nuisance learners" in
+`docs/architecture-invariants.md`, which points at `validation-methods.md#refutation-operations`. In
+`docs/user-guide/learned-rules.md`, write the OVB limits condition without naming the study's logistic
+models.
 
 ## Plans-side changes
 
