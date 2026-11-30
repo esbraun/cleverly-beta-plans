@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 25, 2026-11-30
+Rev 26, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -822,7 +822,8 @@ computation, and the declaration recomputes them.
   direct-simulation draws of P-ok, P-mis and P-ins at `n = 1000` on point values, since 300 draws
   cannot carry the full-`R` interval test: P-ok's three readings inside their bands with its
   witness's point value at least `1.5 delta`, and P-mis and P-ins with their failing reading
-  outside its band by at least twice its 300-draw half-width. The first screened pair goes to the
+  outside its band by at least twice its 300-draw half-width. (The screen ran this way in phase 0
+  and chose 0.5; its witness part is withdrawn in True status and is not used again.) The first screened pair goes to the
   full-`R` direct simulations at both `n`; if it fails its entry there, the next screened pair is
   confirmed, up to two confirmations. No pair confirmed is a finding reported before the run, and
   L2 then leaves the study rather than its rules changing. The search and two confirmations are in
@@ -958,43 +959,58 @@ computation, and the declaration recomputes them.
     and 2.3's "Flag" heading.
   - P-mis and P-ins: the 5% lower bound of the fail probability (from the expected readings,
     above) is at least 0.95.
-  - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
-    witness against a tool that reports nominal readings (bias 0, SE ratio 1, coverage 0.95)
-    whatever the law: at each law and `n`, at least one reading's true value is at least `1.5 delta_k`
-    from its nominal value (cell 1 defines `delta`). On the tuning runs the SE ratio (1.09 to 1.11
-    at `n = 1000`, against 0.075) and the bias (-0.12 SD at `n = 4000`, against 0.11) carry it.
-    The witness was declared as part of P-ok's entry condition at `n = 1000` on each law. At
-    `n = 4000` it was close (1.07 times `1.5 delta`, from a bias with SE 0.058 SD at 300 draws), so
-    it is checked on the `R = 20,000` run and is not an entry condition there: where it falls
-    short, the nominal control in that cell is printed and not read, and the declaration says so.
+  - P-ok: each direct-simulation reading's 95% interval lies inside its band.
   - Phase 0 results (2026-11-30, `R = 20,000` for P-ok and 2000 for the others, no failed draws;
-    `/mnt/project-files/x130/phase0/`). L2's screen failed at slope 0.4 (P-ok) and passed at 0.5,
-    and every pipeline's entry holds on L2 at slope 0.5. P-ok holds its bands on both laws at both
-    `n`. Its witness holds on L2 at `n = 1000` (SE ratio 1.077 against 1.075, interval 1.066 to
-    1.088) and falls short on L1 at `n = 1000`: bias 0.013 SD, SE ratio 1.044 (1.034 to 1.055),
-    coverage 0.949, each closer to nominal than `1.5 delta`. The tuning figures quoted above (1.09
-    to 1.11) were 300-draw readings, whose interval is about +-0.08; they did not measure the true
-    value. At `n = 4000` the witness falls short on both laws (SE ratio 0.977 and 0.990).
-  - Retuning P-ok for L1 was piloted (L1, `n = 1000`): two TMLE folds instead of five read an SE
-    ratio of 1.146 (1.125 to 1.168, 6000 draws), whose interval would cross the band's 1.15 edge;
-    three folds read 1.075 (1.042 to 1.110, 2000 draws), at the witness's edge. Neither gives a P-ok
-    that both holds its bands and carries the witness, and a law change would rerun every
-    pipeline. Rev 25 therefore applies the `n = 4000` treatment to L1 at `n = 1000`, stated
-    plainly as a change made after phase 0: on L1, control (a) is printed against P-ok's fidelity
-    rule and not read, and the declaration says why. The witness is read where it holds, L2 at
-    `n = 1000`, and control (a) must fail P-ok's fidelity rule there. What this loses: on L1, a
-    tool that reports nominal readings would pass P-ok's fidelity rule, so P-ok's fidelity on L1
-    shows the tool raises no false alarm on an adequate pipeline, not that it tracks that
-    pipeline's departures from nominal. Control (a) must still fail the P-mis and P-ins agreement
-    rules and the separation rule on every law and `n`, so the nominal tool is caught on L1 by
-    those.
+    `/mnt/project-files/x130/phase0/`). L2's screen failed at slope 0.4 and passed at 0.5. At 0.4
+    every band held and the screen's `1.5 delta` point check on P-ok failed (that check is
+    withdrawn below); the 300 screen draws are the first 300 of the 20,000-draw run, and the
+    fresh 19,700 alone read the same SE ratio (1.077). P-ok holds its bands on both laws at both
+    `n`: SE ratio 1.044 (1.034 to 1.055) and 0.977 on L1, 1.077 (1.066 to 1.088) and 0.990 on L2;
+    bias within 0.03 SD and coverage 0.936 to 0.949 everywhere. P-mis and P-ins fail their bands on
+    both laws: P-mis's bias is 1.62 and 2.80 SD on L1 and 0.68 and 1.19 SD on L2; P-ins's SE ratio
+    is 0.577 and 0.606 on L1 and 0.569 and 0.582 on L2. Their entry rule (5% lower bound of the fail
+    probability at least 0.95) was computed by review 19: 400 pairs per generator resampled from
+    each direct simulation, 1,000 repeats, read by `band_readings` at the stopping truth variance;
+    both generators fail, and fail confidently, in 1.000 of repeats in all eight cells. The
+    declaration repeats that computation. The 29-draw slope-0.6 file in the L2 output is an
+    unused remnant of the screen and is not read.
+  - Control (a) against P-ok's fidelity (review 19, M1, replacing the `1.5 delta` witness of reviews
+    8 to 10). The nominal tool reports the same reading on every sample, so its fidelity interval
+    is `e_k +- t(0.975, 79) tau_k`, with `e_k` the nominal value less P-ok's true value and `tau_k`
+    the true value's Monte Carlo SD; its verdict is fixed by P-ok's direct simulation and computed
+    now. It fails P-ok's fidelity rule in all four law-and-`n` cells: on L1 at `n = 1000` through
+    the SE ratio (`e = -0.044`, interval -0.055 to -0.033), on L1 and L2 at `n = 4000` through
+    coverage (`e = +0.014`, upper ends 0.017 and 0.018 against 0.016), and on L2 at `n = 1000`
+    through the SE ratio (`e = -0.077`, interval -0.088 to -0.066). The declaration recomputes the
+    four verdicts and labels each fail: a departure where `|e_k| - t tau_k > delta_k` (L2 at
+    `n = 1000` only), and otherwise a fail that rests on the truth's Monte Carlo term, which a
+    larger `R` would remove. What this means: on L1 at both `n` and on L2 at `n = 4000`, P-ok's
+    true readings lie within `delta` of nominal, so there the fidelity rule cannot tell a tool
+    that tracks P-ok's departures from one that reports nominal readings, beyond that margin. It
+    is a property of P-ok on those laws, and the docs say so. A free control (a') adds `1.5 delta_k`
+    to the real tool's readings on P-ok's samples, keeping its own scatter, and must fail P-ok's
+    fidelity rule in every cell; it reads the rule's power independently of P-ok's distance
+    from nominal.
+  - Retuning P-ok was piloted before review 19 (L1, `n = 1000`): two TMLE folds instead of five
+    read an SE ratio of 1.146 (1.125 to 1.168, 6000 draws), whose interval crosses 1.15; three
+    folds read 1.075 (1.042 to 1.110, 2000 draws). P-ok is not retuned: control (a) fails on every
+    cell as it stands. The tuning figures earlier revisions quoted for P-ok (SE ratio 1.09 to 1.11
+    at `n = 1000`) were 300-draw readings with an interval of about +-0.08.
+  - P-mem on L2 is an adequate pipeline: bias 0.122 (0.078 to 0.166) and 0.143 (0.099 to 0.187) SD,
+    SE ratio 0.947 and 0.916, coverage 0.919 and 0.911, all inside their bands. With a perfect
+    generator it passes both generators 0.05 and 0.007 of the time and never fails confidently
+    (review 19, M2). The smoothing control is therefore read on L1 only, where P-mem fails on bias
+    (0.387 and 0.536 SD, wholly outside). On L2, P-mem's cell 1 samples are kept and printed as an
+    adequate pipeline's readings, with no rule. On L1, P-mem's true coverage (0.882 and 0.879) sits
+    at the band's edge, so the control's claim rests on the bias reading and the agreement drop;
+    the coverage reading is printed.
   - Why P-ok's entry is not a tighter margin or `p_hat_ok`. Rev 7.1 asked for a 5% lower bound of
     `p_hat_ok`, the both-generator pass probability, of at least 0.7: about 0.84 per generator,
     against 0.904 per generator (0.818 for both) for an ideal pipeline. Tuning found no pipeline
     near it. P-ok's one-generator pass probability was 0.23 to 0.26 at `n = 1000` and 0.29 to 0.32
     at `n = 4000`. A pipeline with the true outcome basis and the propensity's own form (P-par
     below) had an SE ratio of 1.07 to 1.08 at `n = 1000` at every overlap scale tried (0.6, 0.8
-    and 1.1, 1500 draws each from two seed blocks), so a conservative cross-fitted influence-curve SE at this `n` is a property
+    and 1.1, 1500 draws each from two seed blocks; 1.048 at 2000 draws in phase 0), so a conservative cross-fitted influence-curve SE at this `n` is a property
     of the estimator on L1, not of misfit or truncation. A tighter margin on P-ok's readings would
     exclude every pipeline the study can build. `p_hat_ok` is computed and printed.
   - P-par: P-ok with its outcome learner replaced by least squares on L1's own basis
@@ -1033,15 +1049,19 @@ computation, and the declaration recomputes them.
      0.042 at `n = 1000` and 0.045 at `n = 4000`. At the point `q_delta` the 95% binomial point is 7
      of 80 at an SE ratio of 1.089 and 13 of 80 at 1.11; at the bootstrap upper bound, from 2,000
      resamples of P-ok's pairs, the cap at 1.089 is about 10. The declaration states both, and the
-     cap rises as P-ok's ratio nears the band edge) and the rate at which the rule
+     cap rises as P-ok's ratio nears the band edge; phase 0 put P-ok's ratio at 1.044 on L1 and
+     1.077 on L2 at `n = 1000`, so the declaration recomputes the caps from those) and the rate at which the rule
      fails a tool with probability 0.9. The rule bounds only false alarms of about `delta`'s size,
      and bounds nothing useful where the shifted reading crosses the band edge. A tool that is off by `delta` on every sample sits at the cap; one
      that also scatters between samples exceeds it, which is a finding about the tool. A perfect
      generator's own rate (about 0.0015) is printed beside it.
    - Mutation controls, from the cell's own runs with no new fits. (a) Nominal tool: every reading
      replaced by its nominal value with the sample's own interval width. It must fail P-ok's
-     fidelity rule where P-ok's witness holds (L2 at `n = 1000`, True status) and the P-mis and
-     P-ins agreement rules on every law and `n`; against P-ok's fidelity elsewhere it is printed.
+     fidelity rule in every law-and-`n` cell (its verdicts are computed in True status, each
+     labelled a departure or a Monte Carlo fail) and the P-ins agreement rule. Its P-mis agreement
+     verdict is printed only: the real tool's P-mis agreement cells are expected red, so a fail
+     there separates nothing (review 19, m1). (a') Real readings shifted by `1.5 delta_k` on P-ok's
+     samples: it must fail P-ok's fidelity rule in every cell.
      (b) Truth replaced by the mean of the plasmode's own refits, so bias reads 0: it must fail the
      P-mis agreement rule. That holds while P-mis's fail share with its bias at zero stays below
      about 0.7 (at 0.85 the control would pass about half the time; on L1 the share is 0.31 at
@@ -1066,14 +1086,16 @@ computation, and the declaration recomputes them.
      of the count, binomial at `p` with `p` drawn from the fail probability's bootstrap
      distribution (at least 0.95 by the margin; review 4, M2). The margin's lower limit, 0.95,
      would give 26 of 30, but the floor the declaration computes is from the measured `p`: P-mis
-     (1.66 and 2.78 SD) and P-ins (SE ratio 0.49) fail every resample under a perfect generator, so
+     (1.62 and 2.80 SD on L1, 0.68 and 1.19 on L2, phase 0) and P-ins (SE ratio 0.57 to 0.61)
+     fail every resample under a perfect generator, so
      `p` is 1.000 and the floor is 30 of 30 (29 where `p` is 0.99 to 0.998). A single sample of
      either that passes both generators turns its cell red. The declaration states the computed
      floor per pipeline, law and `n`. In the tuning runs on the revised L1 at `n = 1000` (the thread's tuning notes,
      `x130/study-tuning.md` in the project files), P-mis had bias 1.8 to 1.95 SD and P-ins an SE
      ratio of 0.49; at the declared overlap scale 1.1 review 9 measured P-mis at 1.66 SD (coverage
      0.54) at `n = 1000` and 2.78 SD (0.19) at `n = 4000`. All are far outside their bands, and the
-     direct simulations restate them.
+     direct simulations restate them (phase 0, True status; P-ins's SE ratio there is 0.57 to
+     0.61, not 0.49).
    - The pilot checks the timing and that the computation runs; it cannot measure an agreement
      rate, so no rule is set from it. The rev 12 pilot (project files `x130/study-pilot/`, one
      sample per pipeline on L1 at `n = 1000`, plus six more of P-mis) found the plasmode
@@ -1138,6 +1160,17 @@ computation, and the declaration recomputes them.
      (b) is not read against the separation rule: its readability condition was set for the
      agreement floor, and P-mis's confident-fail share with its bias at zero is not measured, so
      its separation verdict is printed only.
+   - Prediction from phase 0 (review 19, M3). P-mis's true bias on L2 is 0.68 SD at `n = 1000`
+     and 1.19 SD at `n = 4000`, under half of L1's. The rev 12 pilot's design was run on L2 at
+     slope 0.5 (`/mnt/project-files/x130/l2-pmis-pilot/`, seeds 301 to 308 at `n = 1000` and 301
+     to 304 at `n = 4000`, 400 draws per generator): P-mis failed confidently on 1 of 8 samples at
+     `n = 1000` (and that one through a negative bias reading) and 1 of 4 at `n = 4000`. The
+     plasmode's bias readings for P-mis on L2 sat between -0.31 and 0.38 SD, with SE ratio and
+     coverage readings inside their bands. At rates like these, L2's two cells give a handful of
+     confident fails of 60, and the pooled level part (105 of 120) fails whatever L1 gives: the
+     separation rule, the merge condition, is predicted to fail. Under the rule's terms neither L2
+     nor `L` changes; the prediction goes to Eric before the declaration (2026-11-30), with the
+     fail branch below as the outcome it leads to.
    - Scope and fail branch: the rule reads the learned plasmode only. If it holds and no defect is
      found, Part A merges with the agreement cells published red if they are, and the docs state
      each cell's confident-fail and agreement rates. If it fails, Part A does not merge with the
@@ -1151,7 +1184,7 @@ computation, and the declaration recomputes them.
      pipeline's true value from its direct simulation. The bias is printed three ways, since part
      of the understatement can come from the two SDs: in SD of the plasmode's draws, on the effect
      scale, and the two SDs themselves (the plasmode's mean draw SD and the direct simulation's).
-     The pilot read P-ins's SE ratio at 0.67 to 0.71 against a true 0.49, also understated. Also
+     The pilot read P-ins's SE ratio at 0.67 to 0.71 against a true 0.577 (phase 0), also understated. Also
      printed: each pipeline's share of samples with a confident fail and its share passing each
      generator, beside P-ok's, so the docs can say how far the verdict separates them.
    - Control, the smoothing reason: P-mem with `covariates="empirical"` against the default
@@ -1175,7 +1208,7 @@ computation, and the declaration recomputes them.
      The geometric mean of `rho_hat_D` is printed beside each pipeline's directly simulated
      `sd(psi_n)/E[SE]`.
    - Real failure: P-ins (in-sample random-forest outcome on L1), whose direct simulation puts its
-     SE ratio far below the band (0.49 in tuning), on `O = 200` data sets. Rule: its rejection rate
+     SE ratio far below the band (0.57 to 0.61 in phase 0), on `O = 200` data sets. Rule: its rejection rate
      at the 0.7 rung exceeds P-ok's, with the two rates' 95% intervals disjoint, and is at
      least 0.80. The pilot measures P-ins's `rho_hat`, and the declaration retunes P-ins if its
      rate would fall short.
