@@ -79,7 +79,7 @@ order rows within a tier only.
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
-| 19 | 5 | X7 two-phase sampling | |
+| 19 | 5 | X7 two-phase sampling | studies pass and registered; cleverly-tmle PR #952 open, merge on green CI; S3 txshift pending (local) |
 | 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
 | 19c | 5 | X94 PyTorch nuisance learners (`cleverly[torch]`) | Eric 2026-11-23 asked for a roadmap tier; roadmap item X94 added at tier 5, after X99 |
 | 20 | 6 | on demand: X10, X28, X36, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X92 remaining requests, X95, X98, X105 | start when a user or a higher row needs one |
