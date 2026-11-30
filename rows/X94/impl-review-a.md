@@ -706,3 +706,130 @@ Checks (in `/home/user/x94/.venv`, all thread variables set to 1):
 `test_study_provenance`, `test_support_rows`, `test_torch_support_labels` and
 `test_documentation_capability_map`: 6,737 passed. `test_test_tiers.py` and `test_docs_map.py`: 17
 passed.
+
+## Review 6 (roadmap acceptance and the MLP access hooks, 3e31e7524..1de876d5a)
+
+Scope: d563795f8 (the roadmap acceptance wording for parts (a) and (b)) and 1de876d5a (the
+PyTorch access hooks for `TorchMLPRegressor` and `TorchMLPClassifier`), against plan rev 3.3
+section 3.7, Eric's access requirement of 2026-11-29 and the owner policy that the library tracks
+no nuisance learner.
+
+**Verdict: ready to merge after the three minors below.** No blocker or major. With no hook set
+the fit is the shipped fit, bitwise. The factories, refusals, seeding, accessors and pickling do
+what section 3.7 asks, and nothing labels or tracks a learner.
+
+### Minors
+
+**R6-m1 (minor): the neutrality proof of plan 3.7.9 is not recorded.** Part 1 is the A/B
+`replay_committed --rtol 0` for the shared edit to `_validate_learner`, run once without torch
+and once with `import torch` in every process through `sitecustomize`. No output of it appears in
+the commit, `progress.md` or a PR body. Part 4 says `rows/X94/neutrality.py` is kept in the plans
+repo, but it is not there. The commit message reports equal digests and gives no SHAs, no
+`cleverly.__file__`, and no `git diff HEAD` hash. The code is neutral by construction, because the
+walk only calls `_check_torch_hooks`, which raises or returns. Even so, the plan makes this record
+a condition of merge. *Fix:* commit the script to the plans repo. Run both replay pairs. Put the
+outputs and both SHAs in the #927 body and in `progress.md`.
+
+**R6-m2 (minor): users cannot yet reach the networks of a cross-fitted fit, and no row tracks
+it.** `build_module()` with `to_tensor` and `from_outputs` meets Eric's requirement for a
+learner fitted directly. The tests confirm two points: `from_outputs(build_module()(to_tensor(X)))`
+equals `predict` to float32 rounding on both paths, and each call returns a new module. Choosing
+`build_module()` over `module_` is plan 3.7.7's own decision, and its reasons hold. The gap is in
+estimators. They keep no fold learner, and the docs say so: "No estimator keeps its fitted fold
+learners". Yet the estimator is where a network is meant to be used. Plan 3.7.12 sends
+`keep_learners=` to a separate row, and `docs/roadmap.md` has no such row. *Fix:* open that row,
+and link it from the sentence in "Reaching the network".
+
+**R6-m3 (minor): one planned pickling control is missing.** Plan 3.7.10 lists "`cleverly.load()`
+of a saved result with a hooked learner, with torch hidden, raises an `ImportError` that names
+torch". `TestPickling` covers only a bare learner whose module class is pickled by reference.
+*Fix:* add the result-level case with a factory whose `nn.Module` subclass cloudpickle stores by
+value, or record in the plan why PR A's results hold no learner to load.
+
+### Nits
+
+1. Tolerances. The row-independence check moved from 1e-6 to 1e-5 of the output scale, and the
+   `predict_batch_size` test moved from `rtol=1e-12` to `rtol=1e-5, atol=1e-6`. Both are
+   justified. The outputs are float32. Measured gaps between a batched and a one-row forward pass
+   were 6e-8 to 1.2e-7 at widths 8, 256 and 1024, and chunking at 7 rows gave relative gaps up to
+   3.3e-7. 1e-12 cannot hold for float32. A batch-mixing module moves outputs by O(1), so 1e-5
+   still refuses it. Amend plan 3.4 and 3.7.10 to the shipped values.
+2. `_torch_reference.py` copies the shipped loop body and `_fit_network` verbatim; I compared them
+   with `git show 3e31e7524`. It still imports `linear_layer`, `standardize`, `validation_split`,
+   `mini_batch_loss`, `generator_for` and `resolve_seed` from the package. These are unchanged
+   today, but a later edit to them would move both sides and pass. Pin them in the reference too,
+   or state the limit in its docstring.
+3. When `train_step` skips `optimizer.step()` under a per-step scheduler, PyTorch warns
+   "Detected call of `lr_scheduler.step()` before `optimizer.step()`" (seen in a probe). The docs
+   could say this.
+4. `TrainingData.tensors` says "class codes for a classifier". For two classes the codes are a
+   float `(n, 1)` tensor, and for more classes a long `(n,)` tensor. Say so.
+5. `TestPredictBatchSize` refits the learner. It could set `predict_batch_size` on the fitted
+   learner, so that the test compares prediction alone.
+6. `_validate_learner` runs `_check_torch_hooks` only when torch is imported. A non-callable hook
+   such as `optimizer="sgd"` is then refused only at fit time. That is acceptable, because no fit
+   can succeed with it.
+7. "The label rule ... Its label follows the same rows" in `nuisance-learners.md`: say "support
+   row" rather than "label", so that the text never implies a learner label.
+
+### Checked and correct
+
+- Neutrality: the default branch keeps `AdamW(module.parameters())`, `randperm(generator=)`,
+  `zero_grad(set_to_none=True)`, `backward` and `step` in order. The scheduler, `train_step` and
+  snapshot branches are off by default. `TestNeutrality` uses `np.array_equal` on `coefs_` and
+  `intercepts_` across six fixtures. It also covers the defaults written out, `get_params`, the
+  `repr`, `keep_optimizer_state` and the support key.
+- Refusals: live module, optimizer and scheduler objects (including `ReduceLROnPlateau`) raise a
+  `TypeError` with the reason and an example. This happens from `_validate_learner` with zero
+  fits, at the top level, in a `SuperLearner` and in a `Pipeline` (probe). A class passes. The
+  factory is called once per fold (3 in a 3-fold `TMLE`) and 4 + 1 times in a `SuperLearner`. The
+  fresh-tensor registry refuses a caching closure and a shared train-mode `BatchNorm`, and it
+  allows a shared frozen layer. `restore_changed` leaves that layer unwritten.
+- Seeding: the user factory, `train_step` and `train_fn` run in
+  `fork_rng(devices=[])`, seeded from `SeedSequence(seed)`. The caller's state is restored. Two
+  global seeds give equal fits and two fit seeds differ. The mutation control without the fork
+  fails. `train_fn` receives the generator after the initialization's draws, and the package's
+  split. `_rebuild` reseeds the same way.
+- Contract: `train_fn(module, data, *, generator)`. The return is a `TrainingRecord` or `None`;
+  anything else is refused. The module moves back to CPU float32. Non-finite state is refused. On
+  the default network the NumPy-forward check catches a forward hook and a patched `forward`.
+  `ModuleSpec`, `TrainStep` and `TrainingData` are frozen, exported and documented. `state_`,
+  `spec_` and opt-in `optimizer_state_` work: the step count at the kept epoch is not the last
+  epoch's, and the state loads into AdamW.
+- Pickling and clone: the NumPy path unpickles and predicts without torch. On the torch path the
+  cached module is dropped, a cloudpickled lambda round-trips bitwise, and prediction without torch
+  raises an `ImportError` that names torch. Plain `pickle` of a lambda fails, as the docs say.
+  `clone` deep-copies a `functools.partial`, and `get_params(deep=True)` works.
+- `# Needs PyTorch` fences: the fast tier skips them. `test_the_pytorch_examples_run` runs each
+  page whole, and `test_the_pytorch_fences_are_found` is the negative control. A fence that
+  imports torch without the marker fails the fast tier, so the gate fails closed. Both pages' examples ran.
+- No learner tracking: nothing in `src/` labels a torch learner. The hooked and default support
+  keys equal those of a `LinearRegression`, alone and in a library. d563795f8 accepts (a) and (b)
+  on tests and measured limits. It registers no learner study and keeps S-c for (c) only.
+
+Checks (in `/home/user/x94/.venv`, all thread variables 1): `CLEVERLY_REQUIRE_TORCH=1 pytest -q
+-n 4 tests/unit/test_torch_hooks.py tests/unit/test_torch_mlp.py`: 105 passed.
+`test_documentation_runtime.py -k "pytorch or nuisance_learners or methods_learners"` with torch:
+3 passed. Probes of the tolerances, clone, the `Pipeline` refusal and the scheduler warning are in
+the scratchpad (`probe.py`, `probe2.py`).
+
+## Remediation of review 6 (dc31df5d7)
+
+| finding | outcome | note |
+| --- | --- | --- |
+| R6-m1 | not in this pass | the neutrality records come from a separate run after this commit |
+| R6-m2 | not in this pass | the `keep_learners=` row is routed elsewhere |
+| R6-m3 | adopted | the probe showed a bare `ModuleNotFoundError` ("import of torch.nn.modules.module halted") with the "truncated or corrupt" note, not plan 3.7.4's text. The learner now packs its set hooks into their own cloudpickle bytes on pickling (`_core.PackedHooks`), and a load without torch raises "TorchMLPRegressor was saved with `module=`, which builds PyTorch objects, so loading it needs PyTorch" with the install line. `test_a_saved_result_with_a_hooked_learner_needs_torch_to_load` saves a cross-fitted `TMLE` result whose factory's `nn.Module` subclass is defined in the test (stored by value), loads it with torch (control) and with every `torch*` module hidden; with the packing removed it fails. A deep copy does not pack (`test_a_deep_copy_keeps_the_hook_objects`); plain `pickle` of a lambda factory now round-trips, so the lambda test runs under both picklers and the docs and plan 3.7.2 say so. `__getstate__` now copies the inherited state, which on Python 3.11+ is the live `__dict__` |
+| nit 1 | adopted | plan 3.7.4 reads `1e-5` and 3.7.10 `rtol=1e-5, atol=1e-6`, each with the reason; the review's "3.4" is read as 3.7.4, and the `1e-6` of part C's probe (3.7.8) is left |
+| nit 2 | adopted | `_torch_reference.py` copies `resolve_seed`, `fit_threads`, `generator_for`, `linear_layer`, `standardize`, `validation_split` and `mini_batch_loss` from 3e31e7524 and returns the record as a tuple; its one package import is `get_thread_limit`, the setting both sides read, which the docstring states |
+| nit 3 | adopted | the `train_step` row of "Reaching the network" names the warning and why it appears |
+| nit 4 | adopted | `TrainingData.tensors`: `float32` `(n, 1)` for a regressor and for two classes, `long` `(n,)` for more |
+| nit 5 | adopted | the test sets `predict_batch_size=7` on the fitted learner and compares the two predictions of one network |
+| nit 6 | not adopted | no change asked: the review finds fit-time refusal of a non-callable hook acceptable, and an eager check would be another edit to the shared `_validate_learner` |
+| nit 7 | adopted | "The support-row rule ... Its fit reads the same support rows" |
+
+Checks: `CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 4 tests/unit/test_torch_*.py` 114 passed;
+`test_torch_hooks.py`, `test_torch_mlp.py`, `test_documentation_api.py` and
+`test_documentation_prose.py` together 473 passed; `test_documentation_runtime.py -k "pytorch or
+nuisance_learners or methods_learners"` 3 passed; `ruff format` and `ruff check` over the tree
+clean; `mypy` clean (287 files); `nox -s docs` succeeded.
