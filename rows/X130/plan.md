@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 5, 2026-11-30
+Rev 6, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -202,10 +202,12 @@ outcome model `q` and a treatment learner `e`), freeze a law `P~` once:
     most `epsilon = 0.10`, a declared constant, found by bisection on `[0, 2 h_Scott]`
     (`h_Scott = n^{-1/(d_c+4)}`). The upper end is twice Scott's because the sibling is sought
     within a cell, and cells of `n/4` rows (two binary covariates, as in the study's L1) need about
-    1.3 to 1.5 `h_Scott` to reach 0.10 (review 4, M1). If the share at `2 h_Scott` is still above
-    `epsilon`, `h = 2 h_Scott` and the report says the near-copies were not reduced to `epsilon`.
-    This happens for many continuous covariates (one cell: share at `h_Scott` 0.15 at `d_c = 8`,
-    0.22 at 12, 0.32 at 20), and the docs say so (review 4, m3). The report prints `h`,
+    1.12 to 1.28 `h_Scott` at `n = 1000` and about 1.0 at `n = 4000` to reach 0.10 (review 4, M1;
+    review 5). If the share at `2 h_Scott` is still above `epsilon`, `h = 2 h_Scott` and the report
+    says the near-copies were not reduced to `epsilon`. That cap almost never binds (share at it at
+    most 0.056 up to 30 continuous covariates with four cells, review 5 m2). The cost that does
+    arise is realism: at `h` near or above `h_Scott` the smoothing visibly widens the covariate
+    law, which the two-sample test on `W` reads, and the docs say so. The report prints `h`,
     `h/h_Scott` and the sibling share at `h`. Review 3 (M1) showed that matching median
     nearest-neighbour distances, rev 3's rule, is set by seed noise on Gaussian-like data and stops
     early on skewed data, so it is not used.
@@ -337,8 +339,9 @@ that it prints at `L1` with no verdict, as the generated tests do today. When th
 leaves a reading without a verdict (section 2.1, "Population size" and "Coverage"), the test passes
 when every remaining reading of every generator passes, the report names the dropped readings, and
 the ideal pass rate it prints is the one for the remaining readings (computed the same way; one
-generator 0.967 without the bias reading). If all three are dropped for a generator, the test has
-no verdict. Test 4 pins each case (review 3, m2). The default is 400 draws
+generator 0.967 without the bias reading, 0.963 with the SE ratio alone). The SE ratio does not
+read the truth, so the ceiling never drops all three; a generator with fewer than `minimum_draws`
+successful fits has no verdict, as today. Test 4 pins each case (review 3, m2; review 5, N3). The default is 400 draws
 per generator, opt-in like every check above 20 refits.
 
 **Generators.** The default is two generators of different smoothness, because the reading
@@ -652,8 +655,8 @@ vanish at the truth.
    equal a one-shot computation on the same points to `1e-10`. A ceiling set low leaves the bias
    reading without a verdict and prints the reached `V_T/s^2`; the test then passes on the
    remaining readings, names the dropped one, and prints the ideal rate for the remaining
-   readings. With `V_T > 0.01 s^2` at the ceiling, coverage is dropped too; with all three dropped
-   for a generator, the test has no verdict (review 4, m2). An ideal pipeline (normal
+   readings (0.967 for SE ratio and coverage). With `V_T > 0.01 s^2` at the ceiling, coverage is
+   dropped too and the printed rate is the SE ratio's alone (0.963) (review 4, m2; review 5, N3). An ideal pipeline (normal
    estimates, exact SE, the truth's error drawn) passes the bias reading at the stopping `V_T`
    over 2000 replications at the rate `band_readings` gives (0.93), within its binomial interval.
 5. **Readings and the truth variance.** With the new keyword, `V_T` widens the bias interval and
@@ -670,8 +673,9 @@ vanish at the truth.
 8. **Smoothing.** Within each cell, the continuous mean matches the cell mean and the covariance
    matches `(S_c + h^2 Sigma)/(1 + h^2)` within sampling error, on unbounded columns. A draw of `n`
    holds no exact duplicate rows, and the sibling share at the chosen `h` is at most `epsilon`
-   (or `h = 2 h_Scott` and the report says so) on a Gaussian and a log-normal law at
-   `d_c = 2, 4, 8`, each with one cell and with four cells (two binary columns). A separate test checks the atom's share and the reflection into
+   on a Gaussian and a log-normal law at `d_c = 2, 4, 8`, each with one cell and with four cells
+   (two binary columns). A test-only `epsilon = 0.01` reaches the cap, and the report's sentence
+   for it is checked. A separate test checks the atom's share and the reflection into
    range. Mutations: `h = 0` gives duplicates; centring at the global mean moves the cell means.
 9. **Known mechanism.** A constant known mechanism is carried under smoothing. One that depends on
    a continuous covariate refuses, and passes under `covariates="empirical"`.
@@ -695,7 +699,8 @@ vanish at the truth.
     predictor gives `Delta = 0`. An outcome learner whose error halves when its training data
     double gives `Delta(1/2)` of the known sign and size. A learner consistent for a wrong function
     gives `Delta` near 0, and the report prints the blind-spot sentence. The stopping rule stops at
-    the declared width.
+    the declared width. Mutation: `Delta_hat` scaled by 2 fails the known-size check, so a
+    tool that inflates drift cannot pass (review 5, m4).
 15. **Overfit gap and swaps.** On a GLM fit the in-sample and cross-fitted estimates differ by
     Monte Carlo error. With a 1-nearest-neighbour outcome learner the gap is large. A swap to the
     same learner gives a shift equal to the seed baseline.
@@ -735,13 +740,15 @@ computation, and the declaration recomputes them.
   P-slow, and 50 of P-mis, also run the drift tool itself; this is cell 3 (review 4, m1 and N3).
 - **Expected readings from the direct simulation.** For each pipeline, the tool's expected
   agreement under a perfect generator is computed from its own direct simulation, not from an ideal
-  pipeline (review 3, M2): resample `R = 400` of its 2000 `(psi, SE)` pairs, apply `band_readings`
+  pipeline (review 3, M2): resample `R = 400` of its direct simulation's pairs (2000; 20,000 for
+  P-ok), apply `band_readings`
   at the stopping `V_T`, repeat 10^4 times, and take the both-generator product. This gives
   `p_hat_ok`, P-ok's pass probability, and the fail probabilities of P-mis and P-ins. `p_hat_ok`
   carries the Monte Carlo error of the direct simulation's bias and SE estimates, which at
   `R = 2000` (bias SD 0.022 s) made it run 0.05 to 0.08 low with SD up to 0.16; at `R = 20000` its
   SD is 0.016 to 0.049 (review 4, M2). Its sampling distribution is measured by repeating the
-  computation on bootstrap resamples of the 20000 pairs.
+  computation on bootstrap resamples of the 20000 pairs. The fail probabilities of P-mis and P-ins
+  get the same bootstrap, and their margin is judged on its 5% lower bound (review 5, N4).
   - P-ok: a cross-fitted TMLE whose Super Learner holds members of classes the default generators
     do not use (`GLM` with pairwise interactions, a random forest and extremely randomized trees),
     so it is not correctly specified on the generated laws.
@@ -751,17 +758,20 @@ computation, and the declaration recomputes them.
     smoothing control.
   - P-slow: a cross-fitted TMLE whose nuisances are consistent but slow (a `k`-nearest-neighbour
     outcome with `k` growing slowly with `n`, and an undersmoothed propensity), the positive
-    control for drift. Its true status is a vanishing remainder: a direct-simulation bias that
-    shrinks from `n = 1000` to `n = 4000`, and a mean `Delta(1/2)` over the 200 cell-3 data sets of
-    at least 0.2 SE. The declaration tunes it on 40 data sets until the tool flags at least 0.85 of
-    them, so the 200-data-set cell has margin above its 0.8 floor. A mean of 0.2 SE gives 0.975 with
-    no scatter and 0.69 at a scatter of 0.1 SE, so the tuning target is the flag rate, not the mean.
+    control for drift. Its true status rests on the direct simulation alone: a bias that shrinks
+    from `n = 1000` to `n = 4000` (review 5, m4). The mean `Delta(1/2)` is printed as a reading,
+    computed in study code that refits at share 1/2 without `_TrainingShare`, so it does not read
+    the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for
+    P-slow and P-ok, disjoint from the cell's: P-slow is tuned until the tool flags at least 174 of
+    its 200, and `tau` until it flags at most 10 of P-ok's 200. At those targets the cell goes red
+    about 2% (P-slow) and 4% (P-ok) of the time (review 5, M1). Each retune of P-slow reruns its
+    direct simulation and its tuning set. A mean `Delta(1/2)` of 0.2 SE is the starting point.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
-  `EquivalenceBands` readings at `R = 2000`. A pipeline enters the study only when it sits inside
+  `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only when it sits inside
   (P-ok) or outside (the others) its band by a declared margin at both `n`, and the laws are
   retuned until each one does. The margin is stated on the expected readings: the 5% lower bound
-  of `p_hat_ok` is at least 0.7 for P-ok, and a fail probability of at least 0.95 for P-mis and
-  P-ins.
+  of `p_hat_ok` is at least 0.7 for P-ok, and the 5% lower bound of the fail probability is at
+  least 0.95 for P-mis and P-ins.
 - `n` in {1000, 4000}.
 
 ### Cells
@@ -773,11 +783,13 @@ computation, and the declaration recomputes them.
      0.05 s, 0.50 with an SE ratio of 0.95 as well; review 3, M2). Rule: the agreement count is at
      least the 5% point of the predictive distribution of the count: binomial at `p`, with `p`
      drawn from `p_hat_ok`'s sampling distribution (review 4, M2). At `p_hat_ok`'s SD of 0.05 or
-     less this is within two counts of the binomial point. `O` is chosen so that the rule also has power 0.8
-     against a fidelity loss of 0.15 (agreement `p_ok - 0.15`). `O = 50` falls short (at
-     `p_ok = 0.8` the point is 35, passing with probability 0.28 at 0.65). `O = 80` meets it: at
-     `p_ok = 0.8` the point is 58, passing with 0.96 at 0.80 and 0.10 at 0.65; at `p_ok = 0.7` it
-     is 49, with 0.96 and 0.16. The declaration recomputes `O` from the computed `p_ok`.
+     less this is within three counts of the binomial point (review 5, m1). `O` is chosen so that
+     the rule also has power 0.8 against a fidelity loss of 0.15 (agreement `p_ok - 0.15`). On the
+     binomial point alone, `O = 50` falls short (point 35 at `p_ok = 0.8`, passing with 0.28 at
+     0.65) and `O = 80` meets it (point 58, 0.96 at 0.80 and 0.10 at 0.65). Under the predictive
+     rule, `O = 80` gives power 0.84 or more well inside the admitted region and just 0.80 at its
+     edge (`p_hat_ok` lower bound 0.7). The declaration recomputes `O` from the computed
+     `p_hat_ok` and its spread.
    - P-mis and P-ins: the same rule at their computed fail probability (at least 0.95 by the
      margin). At 0.95, `O = 30` gives the point 26.
    - The pilot checks the timing and that the computation runs; it cannot measure an agreement
@@ -822,12 +834,12 @@ computation, and the declaration recomputes them.
    observed (estimating it from each data set's `Delta_hat_D` counts the share-draw noise twice;
    review 4, m1), so the cell reads the share of data sets the tool flags, against each
    pipeline's true status from the direct simulation.
-   - P-slow, positive control (status: vanishing remainder): flag rate at least 0.8, a floor
-     declared now, judged on the observed rate's binomial 95% lower bound being at least 0.74
-     (the bound at an observed 0.80 over 200). So the control cannot pass by never flagging
-     (review 2, M2).
-   - P-ok (status: inside its bands): flag rate at most 0.10, judged on the observed rate's 95%
-     upper bound being at most 0.15. With the floor above, the 40-data-set tuning fixes `tau`.
+   - P-slow, positive control (status: vanishing remainder): at least 161 of 200 flagged, so the
+     two-sided 95% Clopper-Pearson lower bound is at least 0.74 (review 5, N2). The control cannot
+     pass by never flagging (review 2, M2).
+   - P-ok (status: inside its bands): at most 19 of 200 flagged, so the two-sided 95%
+     Clopper-Pearson upper bound is at most 0.15.
+   - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
    - P-mis, declared blind spot: drift is expected not to flag it, and the reading must print the
      blind-spot sentence on every sample. A flag rate near zero here is the declared reading, not a
      red cell.
@@ -840,10 +852,10 @@ Super Learner:
 | --- | --- | --- |
 | cell 1: per law and `n`, (80 P-ok + 30 P-mis + 30 P-ins + 2 x 30 P-mem, both covariate modes) x 2 generators x 400 | 640,000 | about 222 |
 | direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell | 112,000 | about 39 |
-| cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus 40 tuning data sets, at `n = 1000` | up to 39,200 | under 6 |
+| cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
 | cell 2: 2 pipelines x 200 x 240 subsample refits at `n = 1000` | 96,000 | about 13 |
 | smoothed-law truths: (80 + 30 + 30 + 30) x 2 generators x 4 law-and-`n` cells = 1360 populations of up to `4000 n` points | none | timed in the pilot, added here |
-| total | about 887,000 | about 280 plus the truths |
+| total | about 916,000 | about 284 plus the truths and any P-slow retunes (about 8,000 fits and 3 CPU-h each) |
 
 `O` for P-ok may rise (cell 1); the declaration recomputes the table. The `N_max` ceiling binds
 once `n Var(contribution)/Var(IF)` exceeds about 12,500, and the docs state that bound (review 3,
@@ -878,9 +890,12 @@ change, so they are unchanged.
 
 ## 7. Docs
 
-Every page below states the three principles of the header before it describes a tool, in the
-same words, and presents the tools as the third. The docs review checks that every listed page
-does, `methods-learners.md` and `nuisance-learners.md` first.
+The three principles of the header are stated in full once, in the new `methods-learners.md`
+section "Choosing and checking learners", which presents the tools as the third. Every other
+page below that describes learners says in a sentence that the user picks and validates them and
+links there (the decision's "a page that describes learners says that the user picks and validates
+them, and points to the tools"); the references, roadmap and API pages do not repeat it. X129 owns
+the framing of `nuisance-learners.md` (review 5, m3).
 
 - User guide `refutation.md`: "Check against a known answer" gains the learned plasmode. "Every
   test and argument" (`:516`) and the per-family table (`:395-398`) gain `learned_plasmode`,
@@ -929,5 +944,6 @@ motivating case of Part B's balance check and does not block it.
 - **Q3. Two generators by default.** Yes. A single generator's reading is known to depend on its
   class ([1] sec. 6.1.1), and the study's P-ok avoids both classes. Agreed in review 1.
 - **Q4. Drift flag threshold.** Open until the pilot: `tau` on `Delta(1/2)` starts at 0.1 SE and is
-  fixed in the declaration from P-slow's flag rate on 40 tuning data sets (floor 0.8) and P-ok's (ceiling 0.10),
+  fixed in the declaration on P-ok's tuning set (at most 10 of 200 flagged), with P-slow tuned on
+  its own (at least 174 of 200),
   section 5, cell 3.
