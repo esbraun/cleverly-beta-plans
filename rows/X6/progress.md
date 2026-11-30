@@ -1,5 +1,29 @@
 # X6 progress
 
+## Current state (2026-11-30 20:1x)
+
+- **Status.** Plan rev 8 (`plan.md`; 1.4 applies the 2026-11-30 nuisance rule). Merged: PRs A to E2,
+  the bootstrap registration (#891) and the exact-event-times bootstrap lesson (#897). Roadmap X6
+  (d) is delivered except the cross-fitted record.
+- **Running.** Local queue item 63, `continuous-survival-bootstrap-cross-fitted` (reported only,
+  R = 1,000), on the laptop from cleverly-tmle `claude/x6-bootstrap-runs` @ f43bf6af; its
+  `run.sh.fixed` pushes the record to that branch when it finishes (about 2026-12-01). Do not push
+  to that branch yourself.
+- **Next step 1, when item 63 lands.** Register it as #891 did for item 62 (record, descriptions,
+  `GATED_OFF_GRID`, `EXEMPT_STUDIES`, screens, a method-evidence page, provenance witnesses if
+  main merged into the record). Reported only: no gated row, every cross-fitted bootstrap label
+  stays experimental, and no learner condition (plan 1.4). Then update TRACKER row 58 and queue
+  row 63, and the roadmap X6 (d) text.
+- **Next step 2.** Queue item 64 (PR F, `concrete` comparator, local R, not blocking): code on
+  `claude/x6-part-f` @ b2ff4a57, with main merged in at 9e9f99b9d (cleverly-tmle
+  `claude/project-thread-jw42il`); `runner-brief-f.md` step 0 fast-forwards to it. Register when
+  its record lands.
+- **Then.** (a2), a corrected first-quartile interval, has no candidate yet (plan 2.1.4, 6). The
+  refusals that cite roadmap X6 retarget when the row closes (plan 8.6).
+- **Open decisions.** None.
+
+## Log
+
 One dated entry per step, newest last.
 
 - 2026-11-13: row opened.

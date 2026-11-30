@@ -16,6 +16,17 @@ preview labels df6185f); implementation reviews `impl-review-1.md` (4 majors), `
 (run pilots; nits fixed in 385d0baf); plan rev 6.3 folds the study changes in. Next: pilots on four
 cloud runners (`runner-brief-pilots.md`), then sizing and the declared runs.
 
+**State 2026-11-30 (for a successor).** Declared runs done (S2 914d8b49, S2 small 0fba614d, S1 small
+40dab1b5, S1 a59318f5): S1 8/8 primary and 28/28 gated cells, S2 12/12 and 52/52, 0 failed fits.
+Registered in 61f554ab; case-control support keyed on a declared prevalence (e35e4851: an
+estimated-prevalence fit reads experimental). Docs and study-route keyword fix merged in (bd5a068f).
+main merged in twice (52ddace6, 0883e214; X7 fits bit-identical across the first merge, the second
+touched only `roadmap-delivered.md`). cleverly-tmle PR #952 is open at 0883e214, assigned to esbraun,
+body in `rows/X7/pr-body.md`. Next: when CI is green, merge #952 with merge_method "merge" (Eric
+approved opening and merging on 2026-11-30); if main moves and conflicts, merge main into the branch.
+After the merge: TRACKER rank 19 to delivered, then S3 (`txshift` pairing, local queue) stays open
+under X7.
+
 ## Log
 
 - 2026-11-29: row opened and claimed.
@@ -31,3 +42,4 @@ cloud runners (`runner-brief-pilots.md`), then sizing and the declared runs.
 - 2026-11-29: study design reviews 1 and 2 done (verdict run pilots); pilot brief written, four cloud runners requested.
 - 2026-11-30: pilots read (R = 3,600 both); fixes before the declared runs: tilt non-solve now DataError (c56b23e6), step cap 25 to 200 (0bbdd182), support rows unpinned from learners under the nuisance policy (001b5fff); design reviews 3 and 4 (run); case-cohort re-pilot briefed.
 - 2026-11-30: case-cohort re-pilot at the 200-step cap (0 failures, R stays 3,600); nuisance-error reading added; design review 5: run. Declared runs briefed at cf4e6f22.
+- 2026-11-30: declared runs pass (S1 30/30, S2 60/60 property rows); registered; PR #952 opened, CI running.

@@ -258,3 +258,15 @@ Mutation controls (sha256 restore checked): dropping `refuse_propensity` in `ove
   - S1: the representer pilot now has 1,200 draws per rung. Direct joint ladder 0.967, calibration 0.969, study 0.937 at R=4,000 and 0.965 at 4,800.
   - S2: DL-point fresh coverage reads 0.941 (1,129/1,200), which is consistent with the normal-theory centre 0.943.
   - The empirical-leg readings are pinned in the design tests. Pilots used about 3.3 CPU-h.
+
+### Handoff state, 2026-11-30 20:10 UTC (for a successor)
+- Code branch `claude/project-thread-c70nc9` in cleverly-tmle, head 7fe87b32, pushed. It holds C1-C6, the CI fixes (57602760; CI green on that head), all four study drivers and their declarations (weak-overlap 1d61f727, direct a262556e, point 1c9b0202, regimen a6f56b3a), and the merged results of riesz-weak-overlap (a2765be3) and riesz-point (b06f7637).
+- Decisions: Eric adopted the control-variate calibration leg for R1 (2026-11-30, plan 5.1). RieszCML is not a pending reference; its later change regenerates riesz-point and riesz-regimen. D-Qwrong in riesz-regimen is reported only.
+- Results so far:
+  - riesz-weak-overlap: 12/12 property rows pass, primary coverage 0.9525, se_ratio 1.001; 7.9 CPU-h.
+  - riesz-point: primary 5/5, 242/242 property rows pass (the one empirical_passed False is the C-invalid control, as designed); 14.7 CPU-h, over the 11.3 estimate.
+- Running (cloud runner threads, each reports to the R1 thread):
+  - riesz-direct: thread "Run R1 riesz-direct study", code 20e63ff9, started 16:01 UTC, about 13 h, results to `r1-studies/riesz-direct-results`.
+  - riesz-regimen: thread "Run R1 riesz-regimen study", code a6f56b3a, started about 17:40 UTC, about 2 h, results to `r1-studies/riesz-regimen-results`.
+  - Briefs: project files `R1/brief-riesz-*.md`.
+- Next steps: merge each results branch into the code branch (`git fetch origin <branch> && git merge FETCH_HEAD`); read the gates (a red is a defect suspect; DL-point coverage and D-both `d` are the declared most likely reds); register: evidence-manifest rows per (estimand, riesz_tmle), method-evidence links in docs/technical-reference/evidence.md and riesz-tmle.md (which still says "drafted, not run"); `python -m tests.docs_impact --worktree --body-file <body>` (PASS on 2026-11-30 with rows/R1/pr-body.md), `nox -s docs`; open the cleverly-tmle PR from the branch, admin-merge as a merge commit on green; close row 103.
