@@ -1,8 +1,10 @@
 # X6 plan: continuous-time survival and competing risks, parts (a) to (f)
 
-Rev 7.1, 2026-11-25 (revs 1 to 3 on 2026-11-13, rev 4 the same day, rev 5 on 2026-11-14, revs 6 and 7 earlier on 2026-11-25). Planner: cloud thread "Add continuous-time survival and
+Rev 8, 2026-11-30.
+
+Planner: cloud thread "Add continuous-time survival and
 competing risks" (jceyf4). Code cited at cleverly-tmle `d25c4631` (main after X91 part G, #636), except the part (e)
-sections of revs 6 to 7.1 (3.5, 4.5, 5.7, 7.5), which cite `a5d13ce6` (main after X70 (b2), #694, and PR D). The
+sections (3.5, 4.5, 5.7, 7.5), which cite `a5d13ce6` (main after X70 (b2), #694, and PR D). The
 roadmap row is `docs/roadmap.md:799-819`. This plan stands alone: a reviewer or implementer needs no
 other file, but every claim names the file it rests on.
 
@@ -22,186 +24,6 @@ cloud container; the first-hand reading of R0 to R5 is `rows/X6/sources.md` (sec
 | (e) time-varying treatment and covariates | the continuous-time TMLE of Rytgaard, Gerds and van der Laan (2022), with competing causes as a natural extension (R1 read): static regimes and deterministic rules (8.10, decided by the planner); visit-indexed nodes targeted backward, every row tilted with the slot weight (3.5) | new `continuous-time-longitudinal` | local (about 80 CPU-h, 120 with margin, 5.7) | E1 (engine, experimental) then E2 (study), 7.5; X70 (b2) merged (#694) |
 
 Linear-remainder verdict: **not exposed** in any part (2.7).
-
-## Rev 7.1 changes
-
-The reviewer's re-check of rev 7 (`plan-review-e.md`, "Re-check of rev 7", plans `5c423b1`)
-confirmed B1, B2, B3 and S1 and found one blocking item, R7-1, in rev 7's visit bound, plus two small
-points. Rev 7.1 changes only those places. Code is still cited at `a5d13ce6`.
-
-| finding | change | where |
-| --- | --- | --- |
-| R7-1: $K_r$, read from the data, is a truncation of the estimator rather than a model restriction; C15 would fire in the fold that holds out the one unit with the most visits, so most default cross-fitted fits would refuse | the cap $K^*_r$ is the largest $K$ at which every outer training fold holds at least $m = 5$ units that followed $r$ through visit $K - 1$ and visit a $K$-th time before $\tau_K$. Visits after $K^*_r$ are ignored: their rows merge into segment $K^*_r$, whose only exits are deaths, so no exit gets probability zero. The fit targets $\psi^{(K^*)}_r$ (the regime at baseline and the first $K^*_r$ visits, natural treatment after them), and $\lvert\psi^{(K^*)}_r - \psi_r\rvert \le P^{G_r}(N^v(\tau) > K^*_r)$. The record keeps $K^*_r$ and the estimated weighted share past it. W2 warns above 0.05, and the label is experimental above E2's measured share. C15 now fires only when $K^*_r < 1$. New T-e23 (one unit holds the maximum) and T-e24 (the target statement checked exactly on PL2) | 3.5.2, 3.5.3, 3.5.9, 3.5.10, 3.5.12, 4.5 |
-| re-check 2: at node 0, T-e9 (b) evaluates $\nu_0$ at $s_0 = 0$, an empty saturated cell, so it fails by an error rather than by a numeric miss | (b) also runs at node 1, where $s_1 = 1$ against $u = 2$ is a numeric miss | 4.5 |
-| re-check 4: under cross-fitting a stitched held-out visit jump can reach one where the fold's training rows all visited | "every row at risk visits" is judged on the pooled pass's full-sample rows, per fitted row and time | 3.5.4, 4.5 |
-
-## Rev 7 changes
-
-The independent review of rev 6 (`plan-review-e.md`, plans `bcbeeda`, "implement after fixes")
-found three blocking and nine should-fix findings, plus nine notes. Rev 7 applies all of them. B1
-and B2 had to be fixed before E1's code starts, and B3 before E2's declaration. The coordinator took
-the planner's recommendations on 8.10 to 8.12 as planner decisions on 2026-11-25, and they are
-recorded as such, not as the owner's. Code is still cited at `a5d13ce6`.
-
-| finding | change | where |
-| --- | --- | --- |
-| B1: the written weight gives the factual tilt | node $k$ tilts every row's slot curve with the slot weight $\tilde h_k$ (the earlier indicators, $1/\pi$ of the regime's level at visit $k$, censoring at the slot history); the visit-$k$ indicator enters only the score, as X70's weighted walk keeps its ratio in the loss weight (`hazard.py:3030-3031`). New T-e16b: the factual direction must miss the truth by more than 1e-3 | 3.5.3, 3.5.6, 4.5 |
-| B2: no exact law has random visits at two nodes or two visit times | law PL2: random visits possible at times 1 and 2, deaths at 1, 2 and 3, targets 2 and 3, $2^{17}$ rows, with a test-only weight seam as the declared fallback. T-e1, T-e2a/b, T-e9 and T-e16b run on it. New mutations: the continuation at $s_k$ for $u$, the first bin started at $s_k$ (T-e9); node $k - 1$'s soft outcome from node $k$'s initial curve (T-e9b); the pass stopped at node 1 (T-e9c) | 4.5 |
-| B3: `outcome_correct` is gated though its continuation is approximate | reported, with the pilot's bias stated; the repair of slot values rests on T-e8. No law with time-dependent confounding keeps the continuation exactly in a main-terms library. Gated primary rows: 60 (were 72) | 5.7 |
-| S1: the $S_k = 0$ guard and visit-jump clipping | guard $Z_k(u) = v^p_v(u)$, which makes the per-term reductions and T-e2a's control hold. A visit jump of exactly one only where every at-risk row visits; elsewhere bounded at $1 - $ `JUMP_BOUND` with the death-jump warning and label. New T-e2d and T-e22 | 3.5.4, 3.5.5, 4.5 |
-| S2: the history window is an unstated model restriction | stated on the fit and in the docs, in the words of X70's `markov_restriction` (`longitudinal/data.py:248-269`); `time_varying` may carry user-built summaries; the treatment design excludes $A(s_k)$. T-e3 runs X70 with `markov_order=0`, a floor that binds in neither engine and the same held-cell handling | 3.5.3, 4.5 |
-| S3: T-e5 cannot hold to 1e-10 as written | saturated learners and `variance="influence_curve"` for 1e-10; with Cox learners, the plug-in and the IC at fixed hazards to 1e-10 and the targeted estimates within $2 s_n$ | 4.5 |
-| S4: folds by unit | outer and inner folds assigned per unit; new T-e21 with a row-level-fold mutation | 3.5.3, 4.5 |
-| S5: the family is sized at coverage 0.94 | per-row $R$ from the pilot's plug-in coverage and SE ratio (pass probabilities recomputed: 0.786 at 0.92, 0.958 at 0.925 at $R = 2{,}400$), a declared response for rows below 0.925, and a reported calibration reading at the sparsest gated row | 5.7 |
-| S6: (a1)'s floors do not transfer | part (e)'s own `LONGITUDINAL_REL_SD` and share window from E2's floors file, valid only over the range E2's rows reach; a high SE ratio at a calibration row under the approximated continuation is declared the expected direction | 3.5.7, 3.5.9, 5.7 |
-| S7: gaps in the refusals | C14 (more than two treatment levels), C15 (a node with rows but no follower's next visit, per fold), W1 (few full-regime followers at the last target) and a support condition on them; the visit bound $K_r$ | 3.5.2, 3.5.3, 3.5.9, 4.5 |
-| S8: `plug_in_control` may be unable to fail | the omit-$L$ plug-in limit is computed on one large draw before the declaration, and $L$'s coefficients are tuned until the day-30 bias is at least 0.5 SD; the control then fires with probability above 0.999 | 5.7 |
-| S9: the stopping tolerance in the exact tests | `tol=1e-10`, below the 1e-6 detection margin | 4.5 |
-| N1 | $G$ held fixed during the pass, $N$ counted per regime before it, $\hat\sigma$ from the initial pass; the running-total rule named as an alternative | 3.5.6 |
-| N2 | none needed (the IC-only variance is confirmed) | |
-| N3 | rules are read at decision visits only (`decision=`) | 3.5.1, 3.5.2 |
-| N4, N5 | X70 gets the visit × previous-treatment column in `ltmle_daily`; E1's smoke measures the `cont_cf` and 30-node X70 fit times and the peak memory, and E2 waits for it | 5.7, 7.5, 8.12 |
-| N6 | T-e12 also runs on a stub node problem | 4.5 |
-| N7 | one sentence: the order of $A$ and $N^c$ agrees with X70's `include_current` | 3.5.4 |
-| N8 | C7 is an implementation gap, citing X70's known policies | 3.5.2, 8.10 |
-| N9 | the section 5 preface: coverage above 0.99 is reported, not failed (`registry.py:42-43`, `performance.py:225`) | 5 preface, 5.7 |
-| 8.10 to 8.12 | decided by the planner (2026-11-25): rules in scope, and a red rule row keeps only rules experimental; E1 merges first; E2 runs locally ahead of the bootstrap runs once E1's smoke has measured the fit times. The conditionals on them are removed. The local run estimate moves to 15 to 23 hours at the local machine's measured speed (progress, 2026-11-24) | 1.1, 1.2, 3.5.2, 4.5, 5.7, 7.5, 8 |
-
-## Rev 6 changes
-
-X70 (b2) merged (cleverly-tmle #694), so rev 6 writes part (e)'s detailed plan, as rev 5's 3.5
-promised. Code is cited at cleverly-tmle `a5d13ce6` (main on 2026-11-23) in the rewritten sections.
-Nothing outside part (e) changes, except the cross-references listed.
-
-| change | where |
-| --- | --- |
-| the code plan: counting-process long format and its relation to `ContinuousSurvivalData`; static regimes and (if 8.10) deterministic rules; the refusal table; the nuisances (cause, visit and censoring intensities with delayed entry, treatment at every visit, the binned continuation $Z_{t,L(t)}$; the law of $L$ never modelled); the order within a time, with X70 (b2)'s order verified at file:line and the shift map; the clever covariates and the EIF as one multinomial cell per time; the backward walk and its stopping rule against §7.3; the IC variance; the block walk; support labels; modules; the coverage table | 3.5 |
-| three design choices with reasons: visit-indexed nuisances (supplement display (17)), the binned continuation (X70 2.5.3), one backward pass (node-specific fluctuations make §7.3's iteration unnecessary) | 3.5 preface |
-| the switched variance does not carry over: the covariate term's predictable variation needs the law of $L(s)$, which the method avoids; estimates report the IC variance and take (a1)'s `variance_rel_sd` floor | 3.5.7 |
-| tests T-e1 to T-e20: point law PL with a random visit, X70 agreement on law (M), the reduction to the baseline engine, a mutation or a control for every term that vanishes somewhere | 4.5 |
-| the study: laws CT and CT-day, cells, 72 gated primary rows (60 without rules) and two calibration rows at $R = 2{,}400$, double-robustness cells, an X70 paired reading, no R comparator, about 80 CPU-h (120 with margin), local, red-cell readings declared | 5.7 |
-| PR E splits into E1 (engine, experimental) and E2 (study) | 7.5 |
-| owner questions 8.10 (rules), 8.11 (merge E1 first), 8.12 (where E2 runs) | 8 |
-| cross-references: Summary row (e); 1.1 (e); C7 in 1.2 points at 3.5.2; 2.5's "not verified here" now cites 3.5.4; 7.1 row E; 7.2 X70 | those places |
-
-## Rev 5 changes
-
-Review 4 (`plan-review-4.md`, "amend then implement") found R4-1: the implementable choice is S
-against the IC, not S against IC × $k$, and 8.1 left out the supported median and upper-quartile
-rows, where S helps. The coordinator has put S against the IC to Eric, recommending S. Rev 5 writes
-both paths so that either answer can be implemented without another revision.
-
-| finding | fix | where |
-| --- | --- | --- |
-| R4-1: the comparison and the rows 8.1 left out | 2.1.4 and 8.1 compare S with the IC on the same 1,637 fits at every row. Treated cause 2 at 1.12 rises from 0.916 to 0.930 (paired SE 0.0029, about 4.8 SEs) at +4.7% width; RD cause 2 at 1.12 from 0.926 to 0.933 (+2.6%); treated cause 2 at 2.32 from 0.935 to 0.944 (+2.7%). The other nine gated rows move by +0.000 to +0.003 at +0.1% to +1.0% width. Caveat: the registered run reads the IC at 0.923 at treated cause 2 at 1.12. The width-matched reading is relabeled as the mechanism (S gains through row-adaptive width), not the comparison | 2.1.4, 8.1 |
-| R4-1: implementable either way | **if S**: rev 3's machinery is restored as the S path. That is `variance=` with default `"switched"`, the PV covariance on the result, S on contrasts (3.1), T-a7 to T-a14 (4.1), the regeneration (5.2), and rev 3's ship rule with its stated power plus the near-band control PV × 1.15 (fires with 0.908) and the width-matched readings (5.1). **If IC**: rev 4's IC-plus-floors path. (a1) is common to both | 1.1, 2.1.5, 3.1, 4.1, 5.1, 5.2, 7.1 |
-| m9: what the floor labels | the `variance_rel_sd` floor labels risks and RDs only, the kinds 5.1 measures; PR C's RR, RMTL and RMST keep the functionals study's labels | 3.1, 5.1 |
-| m10: V6 and the sizing | V6 moves to (a2), to run when a candidate exists. If IC: V1 to V4 and V7 are sized by the primary rule ($R = 1{,}200$: the coverage clause of 60 primary rows passes with 0.9989 at coverage 0.95). If S: $R = 3{,}600$, because the ship rule's power is stated there | 5.1 |
-| m11: stale S text | 3.3's `MEASURED_DEFAULTS` sentence is now conditional on the S path; V6's "why" and 2.1.6's "(V6 reads it)" are removed | 2.1.6, 3.3, 5.1 |
-| m12: roadmap evidence and the skewness shift | the (a2) roadmap entry cites 5.1's committed declared readings, not a plans file; the skewness-shift lead is stated as a derivation, with no source cited | 2.1.4, 6 |
-
-## Rev 4 changes
-
-Review 3 (`plan-review-3.md`, "amend then implement", checks in `exploratory/review3/`) found N5: the
-two clauses of rev 3's ship rule would ship a flat IC × 1.05 as readily as S. Before declaring
-anything, I regenerated the 1,637 B1 fits (the same seeds and configuration, so the same fits;
-`exploratory/r4_draws.py`) with per-draw IC and PV variances, `variance_rel_sd` and skewness, and
-compared each candidate with a width-matched IC × $k$ on the same fits, adding review 1's 193 draws
-where they carry the needed columns (`r4_read.py`, `r4_read.out`).
-
-**The check.** At treated cause 2 by the first quartile, S covers 0.927, IC × 1.081 covers 0.917 and
-IC 0.898 (1,637 fits): of S's gain of 0.029, 0.019 is width and 0.010 is per-draw information
-(paired 99% lower bound 0.001). Across the six first-quartile targets S's gain over the width-matched
-IC is 0.001 to 0.010, and its lower bounds run from -0.003 to 0.001. With the review's draws pooled,
-treated cause 2 reads 0.009 (lower bound 0.000). PV alone carries more per-draw information: 0.020 at
-treated cause 2 (lower bound 0.008, $k = 1.021$) and 0.016 at control cause 1 ($k = 0.977$). Its level
-is biased low by the hazard fit (B1), though, and it loses S ≥ IC. A skewness shift of the IC
-interval (first-order Edgeworth, same width) gains nothing (-0.002 at treated cause 2).
-
-**Decision on merits.** S buys its coverage mostly through width. Every first-quartile estimate reads
-experimental on either path (the share floor), so no `supported` label depends on the choice. Rev 4
-therefore ships the IC with honest sparse-cell labels and keeps the correction open. No rule ships S,
-and S, PV and PV-switched are reported against their width-matched controls in the study.
-
-| finding | fix | where |
-| --- | --- | --- |
-| N5 (1): the rule cannot tell S from a blanket inflation | checked on 1,637 + 193 draws: S beats IC × $k$ by at most 0.010. The ship rule is withdrawn, and the default stays the IC. The study reports S, MAX, PV and PV-switched beside IC × $k$, each with its paired coverage difference, as declared readings with no ship decision attached | 2.1.4, 2.1.6, 5.1, 8.1 |
-| N5 (2): the harm clause's power | moot, because no ship rule remains. For a future rule: the clause fires at $R = 3{,}600$ with 0.04 at a true SE ratio of 1.08, 0.40 at 1.10 and 0.89 at 1.12, and it ships an over-wide S with about 0.87 (review 3, `harm_oc.out`); the near-band mutation PV × 1.15 (S ratios 1.065 to 1.112) fires it with 0.908 in one base cell (`r4_harm_pv115.py`, `.out`). So a future rule must read the point ratio, or carry that control with its power stated | 8.1 |
-| m8: where the first-quartile shortfall lives | X6 (a) splits. (a1), the diagnosis and the floors, ships in PR A. (a2), the corrected interval, stays in the X6 table with the measured leads (PV's per-draw information, its biased level, the null skewness shift). (d)'s BCa reading at the first quartile is its next evidence. If X6 otherwise closes first, (a2) becomes its own main-roadmap row. It never becomes a red-cell owner row, because no gated cell is red | 1.1, 6, 7.1 |
-| consequences | 3.1 shrinks to the floors and a private diagonal `predictable_variance` that the study reads. N4's covariance and S-on-contrast work is not built (kept in 3.1 as the design if a later decision ships a PV-based variance). T-a7, T-a8 and T-a10 to T-a14 drop. 5.2's regeneration does not happen. The band is unchanged | 2.1.5, 3.1, 4.1, 5.2, 7.1 |
-
-**Part (c)**: unchanged by rev 4.
-
-## Rev 3 changes
-
-Review 2 (`plan-review-2.md`, "amend then implement", checks in `exploratory/review2/`) is folded in.
-The new sizing is `exploratory/rev3_sizing.py` and its output `rev3_sizing.out`.
-
-| finding | fix | where |
-| --- | --- | --- |
-| N1.1: `size_s` treated predictions as exact | redone predictively: registered IC ratio SD 0.008, S/IC SD 0.0043, coverage pooled over both runs with its SE, and a law-to-law SD $L$ for the held-out cells. Rev 2's rule (S passes every row IC passes) then passes six cells with probability 0.003 at $R = 4{,}000$, 0.46 at 14,400 and 0.83 at 50,000 with $L = 0$, and 0.21 at 50,000 with $L = 0.015$. It cannot reach the guide's 0.90 at any feasible $R$, so it is replaced, not resized: S ships iff it is nowhere demonstrably above the band where IC is not (harm), and demonstrably reduces coverage error at one row at least (benefit). For correct code (every true S row inside the band) the harm clause passes with 0.997 or more at $R = 3{,}600$ for $L$ up to 0.025. The benefit clause passes with 1.000. Both can fail: PV × 1.3 fires the harm clause with 1.000, and a switch that never fires fails the benefit clause with certainty. Supported labels stay with the absolute rules, applied to the default's rows | 2.1.4, 5.1, 8.1 |
-| N1.2: pilot resizing cannot work | $R = 3{,}600$ per cell by the guide's at-target branch (row 0.99923, cell 0.9954, 36 rows 0.973), pilot extension where the plug-in pass is below 0.90, cap 7,200 per cell | 5.1 |
-| N1.3: S's coverage quoted from the favourable run | settled from all 1,637 draws: at treated cause 2, S covers 0.927 (99% interval 0.911 to 0.943) against IC's 0.898. S reduces the under-coverage, does not repair it, and "repairs treated cause 2" is withdrawn | 2.1.4, 2.1.6 |
-| N1.4: IC's rows at the declared $R$ | recomputed at 3,600 (IC / S pass: treated cause 1 0.993 / 0.619, treated cause 2 0.000 / 0.309, control cause 1 0.234 / 0.949, control cause 2 0.981 / 0.533, RD cause 1 0.422 / 0.926, RD cause 2 0.031 / 0.841). The ship rule no longer binds S to IC's passing set | 5.1 |
-| N1.5: regenerations keep their sizes | checked: the registered calibration cell `both_rd` under S (predicted 1.008) passes with 0.999 at 7,586, and every other regenerated row takes the primary rule (5.4 now says so, m4) | 5.2, 5.4 |
-| N2: V6 at 60 s and 3.2 GB per fit | per-fit times from `X91-G-design.md` §15 and the registered run's 9 s average; V6 in seed-range shards of 900 fits with `--jobs` = min(cores, ⌊RAM / 3.5 GB⌋); about 133 CPU-h, 175 with margin, 265 at the caps; no job over about 20 h | 5.1, Summary |
-| N3: the fallback's floors | each floor is computed from the default's rows, and both paths are declared. $r^*$ is set per rule: $r^*_{\mathrm{prim}}$ from the primary rows, and $r^*_{\mathrm{cal}}$ only if the share floor falls. V7 enters $r^*$. Rule 2 reads V1, V2, V3, V4, V6 and V7, without the base. `MEASURED_N` reads V3's primary rows | 5.1 |
-| N4: S and the result methods | PR A computes the full PV covariance over the targeted vector and stores it on the result. Every stored derived estimate and `contrast()`, `ratio()`, `rmtl()`, `rmst()` take S from $g^\top \hat\Sigma_{pv} g$, with the switch read on the functional's own curve. A generic contrast of S inputs without that covariance refuses. Tests T-a12 to T-a14 | 3.1, 4.1 |
-| m1: V7 | halving reads the cause-1 targets at the median and upper quartile only; non-null witness: the untargeted plug-in's standardized bias above 0.2 SD on the pilot, else V7 is reported; S can fail V7 only upward | 5.1 |
-| m2: J-cause coefficient on a grid | the coefficient conditions on no death of any cause at $t$ ($S(t)$, not $S(t^-)(1 - d\Lambda_l)$), and T-e1's exact law has large jumps so that the wrong conditioning fails | 2.5, 4.5 |
-| m3: RMTL and RMST labels | supported only for an event share at $\tau$ from the measured share (about 0.75 at 2.32) up to 0.85; a smaller share reads experimental (change to (c); in PR C if not yet merged, else in PR A) | 3.3 |
-| m4: 5.4's row rules | every gated row of the functionals study takes the primary rule; the band takes the joint-band rule; the family is sized by `FAMILY_WISE_PASS` | 5.4 |
-| m5: regeneration seeds | the regenerated early rows describe and do not decide; part (a)'s decisions read only 5.1's fresh cells | 5.2 |
-| m6: the bootstrap pilot | 5.5 names the at-target branch for its 400-replicate pilot | 5.5 |
-| m7: 0.125's provenance; stale section 6; 8.2 | 0.125 was chosen after the X39 pilots were read (a disclosed post-reading choice, `sparse.py` docstring), and here it selects an estimator; section 6 rewritten; 8.2 reads 1.7% to 3.2% at the median and upper-quartile rows where the IC is fine, which agrees with 2.1.4's 1.7% to 4.7% over every such row | 2.1.4, 6, 8.2 |
-
-**What changed for part (c)**: m3 (the RMTL and RMST support window) and m4 (5.4 names its row rules
-and family sizing). N4's work is PR A's. PR C's IC-based contrasts are correct for the current
-default.
-
-## Rev 2 changes
-
-Review 1 (`plan-review.md`, "amend then implement") and the first-hand reading (`sources.md`) are
-folded in. Each finding and its fix:
-
-| finding | fix | where |
-| --- | --- | --- |
-| B1: PV below IC at the gated times; part (a)'s default | diagnosed on 1,040 fresh draws (fitted against true hazards) plus 600 more (fitted against true weights): PV's formula is exact at the true nuisances, and its martingale term runs 4% to 11% low at the fitted hazards in the sparse cells, from the hazard fit, under the true Cox model as under selection; true weights remove a sixth of it. The IC shares the deficit and offsets it with a noisier plug-in part. PV alone is rejected. The default becomes S (the IC variance raised to PV where the IC is sparse), shipped only by the paired rule, with $R = 14{,}400$ per gated cell at S's predicted ratios; fallback IC with three floors | 2.1.4, 2.1.6, 5.1, 8.1 |
-| M1: no gated cell exercises PV's model dependence | V7: a gated cell with $0.3(X_3^2 - 1)$ in the cause-1 log hazard, outside every default Cox member, propensity and censoring right, read paired against IC | 5.1 |
-| M2: the events-per-cell floor | withdrawn; three explicit floors: the IC's `variance_rel_sd` with a monotone rule (every row at or below the floor passes), the share floor kept at 0.40 unless the first quartile passes at 500, 1,000 and 4,000 (then 0.25, the lowest measured share, no lower), `MEASURED_N` at 1,000 unless V3 passes. `variance_rel_sd` rises with few events and with heavy weights, so it covers the weight-driven shortfall; V2 and the new 4,000-unit cell V6 measure it. Rungs are observed values in a fit, which the support function can read | 5.1, 3.1 |
-| M3: no paired ship rule | S ships only if it passes every gated row IC passes on the same fits and repairs at least one | 5.1 |
-| M4: 5.3's wrong-hazard control could not fail | replaced by targeting necessity (initial plug-in biased, TMLE not) and the factual-tilt mutation, both under the wrong hazard with the right propensity | 5.3 |
-| M5: bootstrap label, warp speed, budget | cross-fitted bootstrap stays experimental (no theorem; Cai and van der Laan warn against exactly this design), its cell reported only; in-sample cell gated, its label waits on R3(i); copies share the selectors' folds too; warp speed a screen only; $R$ by the family rule; $B = 500$ measured | 2.4, 3.4, 4.4, 5.5, 8.4, 8.9 |
-| minor: C1's "60%" | "only about 40%" (the share where the score holds, `targeting-readings.csv`) | 1.2 |
-| minor: drop-cross-term prediction | predicted to read as PV ($O(1/n)$ on a Breslow grid); T-a2 checks the term on the `PointLaw` | 5.1, 4.1 |
-| minor: fits with `restricted_horizons=` | the functionals study gates the pointwise risks and RDs of such a fit; RMTL and RMST are labeled by the event share at $\tau$; a separate support check, not a `MEASURED_DEFAULTS` entry | 5.4, 3.3 |
-| minor: C5 | dropped | 1.2 |
-| minor: BCa at $B = 200$ | the study measures $B = 500$, the value the docs recommend | 5.5 |
-| minor: C8 stricter than `science.md` | competing causes ship as a natural extension; R1 found no open step, so C8 is withdrawn | 1.2, 2.5 |
-| minor: T-e3 tie order; Summary vs 7.1 | the paper's within-time order (S3.2) is the tie rule and is stated in T-e3 and T-e4; (e) starts after X70 (b2) merges in both places | 2.5, 4.5, 7.1 |
-| minor: prototype weights | stated in 4.7: the prototypes used $\hat S \hat w \hat v$, equal to the floored form where the floor does not bind (mean `bounded_share` 4.6e-5) | 4.7 |
-| nits: "for $l \ne j$"; T-a2's "zero" | fixed | 2.5, 4.1 |
-| not a finding: row rules | rev 1 and review 1 both applied the calibration band to the registered study's twelve primary rows, which take the primary rule (coverage above 0.90, SE ratio in (0.8, 1.2)); only the `both_rd` calibration cell takes the band. Rev 2 names each row's rule | section 5 preface |
-| new fact: Fix-3 PR 2 (#637) | the engine's risks already take the range-logit interval, differences stay identity until Fix-3 PR 3; every study reads the shipped interval; PR A's variance composes through `std_error` | 5.1, 5.4, 7.2 |
-| new fact: PR order | C first, then A, B, D, F; E after X70 (b2) | 7.1 |
-| `sources.md` | R0 (arXiv v2 locators only; Remark 5 refers the remainder to the *Biometrics* paper), R1 (generic lemmas S4, S7; Donsker Lemma S8; S3.2 = App C.2 and its within-time order), R3 (Cai and van der Laan is *Int J Biostat* 16(2); vdVW Section 3.9), R4 (warp speed a screen), R5 (no commit matches; the pin is the archive tarball) folded in; R2 and R3(i) remain and decide no design call | 0.3, 0.4, 2.1.1, 2.4, 2.5, 5.6, 6 |
-
-**What changed for part (c)**, which is being implemented from rev 1 sections 2.3, 3.3 and 4.3:
-
-1. Refusal C1's text: "held at only about 40% of random times" (was "about 60%").
-2. The functionals study (5.4) gates the pointwise risks and RDs of the restricted-horizon fit at the
-   median and upper quartile, and reads the shipped interval (influence-curve variance; range-logit
-   levels with bounds $(0, 1)$, and $(0, \tau)$ for RMTL and RMST; identity differences until Fix-3
-   PR 3). The RR rows are at the median and upper quartile only.
-3. Support (3.3): an RMTL or RMST at $\tau$ is labeled by the event share at $\tau$; a fit with one
-   restricted horizon labels its pointwise risks by the functionals study; more than one restricted
-   horizon reads experimental. This is a separate check in `continuous_survival_support`, not a
-   `MEASURED_DEFAULTS` entry.
-4. PR C goes first and depends on nothing open; its band row waits for the band thread's PR 2 and may
-   run as a second phase. If PR A later changes the default variance, PR A regenerates C's study.
-5. Shared-test edit: `tests/unit/test_continuous_survival.py:717` reads restricted-horizon fits (7.3).
-
-Nothing else in 2.3, 3.3 or 4.3 changed.
 
 ## 0. Sources read
 
@@ -339,6 +161,27 @@ when the row closes (8.6).
 HAL (decision). Clusters, observation weights, a dose, more than two arms, rules and stochastic
 policies, eliminated causes, known mechanisms, mixed hazard libraries (`cox.py:470-478`), delayed
 entry, interval censoring. None is in the X6 table, though several refusals cite X6 (8.6).
+
+### 1.4 Nuisance learners
+
+The library does not track nuisance estimators (Eric, 2026-11-30, roadmap X129): only an
+estimator's fundamental parts, or an estimator that accepts no arbitrary nuisance, are tracked. So
+no X6 support label, study row, failure list or registration names, pins or certifies a nuisance
+learner class or its settings, the default libraries included. A study's libraries are part of its
+design, and its page says which learners it fitted, as information. The estimator's theory
+conditions stay: an in-sample fit refuses a user learner (C13), because Lemma S8 needs nuisances of
+bounded sectional variation and nothing checks that for an arbitrary learner.
+
+The open X6 work follows this rule:
+
+- `continuous-survival-bootstrap-cross-fitted` (local queue item 63) registers as reported, with no
+  learner condition on any label.
+- PR F's `concrete` phase (5.6) registers no learner condition.
+- (a2)'s corrected interval, once a candidate exists, takes support conditions on the fit's own
+  parts only (cross-fitting, causes, $n$, event share, `variance_rel_sd`).
+
+Removing the shipped defaults-only gate (`default_nuisances` and `USER_LEARNER_REASON` in
+`src/cleverly/survival/result.py`) is X129 PR 1's change. X6 code that lands after it follows it.
 
 ## 2. Theory
 
@@ -490,7 +333,7 @@ binds, the floored weight enters squared, as it does in $P_n \hat D^2$ (test T-a
 - **Its weakness.** Under a wrong hazard model with a right propensity, the TMLE stays consistent,
   $P_n \hat D^2$ estimates $\operatorname{Var} D(\Lambda_1, g_0)$ including the drift
   $\int w c\, Y (d\Lambda_0 - d\Lambda_1)$, and $\hat\sigma^2_{\mathrm{pv}}$ omits that drift. Neither
-  is claimed calibrated there today (a non-default library reads experimental, `result.py:65-171`).
+  is claimed calibrated there: no study measures a wrong hazard model with a right propensity.
   S never goes below the IC variance, so S keeps the IC's behaviour here; the gated cell V7 (a mild
   misspecification inside the default library) reads it paired (5.1).
 - **Its finite-sample bias (B1).** At the fitted nuisances the PV martingale term runs below its
@@ -1356,7 +1199,7 @@ holds:
 
 | condition | value from E2 | why |
 | --- | --- | --- |
-| cross-fitted, default libraries | as measured | the study measures that configuration |
+| cross-fitted | as measured | the study measures that configuration; which learners fill the nuisances is not a condition (1.4) |
 | regime kind | static; rules only if the rule rows pass | each kind has its own rows |
 | causes | the study's count (two) | (b) labels cause counts the same way |
 | $n$ | at least the study's 1,000 | `MEASURED_N` pattern |
@@ -1367,10 +1210,9 @@ holds:
 | weight-floor share and jump bound | at most the measured share; no jump bound acted | as the baseline engine |
 
 The ratio and the band stay experimental (`RATIO_REASON`, `BAND_SUPPORT`) until evidence of their
-own exists. **Never supported:** a fit with a user learner for any nuisance. A study measures fixed
-libraries and can never measure an arbitrary learner, which is the baseline engine's rule
-(`default_nuisances`, `result.py:259`). In sample such a fit is refused outright (C13), because
-Lemma S8 holds only for nuisances of bounded sectional variation and nothing checks that for an
+own exists. No label reads which learners fill the nuisances (1.4). In sample a fit with a user
+learner for any nuisance is refused outright (C13), because Lemma S8 holds only for nuisances of
+bounded sectional variation and nothing checks that for an
 arbitrary learner. Every other experimental label can move with a study.
 
 #### 3.5.10 Modules and files
