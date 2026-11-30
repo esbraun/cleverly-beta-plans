@@ -1,6 +1,6 @@
 # X129 plan: Path B with B2
 
-Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+Rev 8 sets PR 3 against cleverly-tmle main `6fa71f100`, after PR 2 merged as #941: the guard lives in `fit_learner`, so every route that passes groups is covered (3.1), and the supported reason avoids the summary's internal terms and leaves a point-only estimate alone (3.2). Rev 7 adds Eric's 2026-11-30 decisions to PR 2: the few-cluster default-library exception goes (2.5), and the AdaptiveIPTW mechanism key reads known or estimated (2.6). PR 1 merged as cleverly-tmle #933 and its review follow-up as #938. Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
 review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
 minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
 minors; verdict amend then implement). Eric decided on
@@ -281,40 +281,93 @@ One pinned case per family that B2 changes:
 Mutation controls: restricting the shortfall to the `t` tier again fails the forest cases, and
 dropping DRTMLE's reduced regressions from the learner list fails the DRTMLE case.
 
+### 2.5 Few clusters: no default-library exception
+
+Eric answered the few-cluster card "Apply to both" (2026-11-30). The `t`-tier reader keeps its
+regime gate: below 40 positive-mass clusters, a fit whose `nuisance_family` reads `adaptive` is
+experimental. PR 2 removes the exception that kept `T11.stacked` and `G07` supported for the
+default library inside the measured ground. `ADAPTIVE_MEASURED`, `ADAPTIVE_LEARNER_CELLS` and the
+default-library branch of `_adaptive_qualifiers` go, and `SOFT_QUALIFIERS` loses
+`adaptive_nuisance_measured`. The study `few-cluster-adaptive-learners` stops licensing a row and
+joins `EXEMPT_STUDIES` with its reason. Its measured numbers go into the limits of `T11.stacked`
+and `G07` as information: stacked `TMLE` with the default library at 10 to 40 clusters covered
+0.927 to 0.961, cross-fitted `LTMLE` at 20 clusters 0.931 to 0.950, and the in-sample cells fell
+below nominal. The cross-fitted reason (`ADAPTIVE_UNMEASURED_REASON`) is rewritten to say that
+below 40 clusters the label does not cover an adaptive learner, and to state those numbers.
+`default_library_learner` stays: the memory guard reads it, not the label.
+`inference.md` ("Few clusters") and `nuisance-learners.md` change with it. The docs thread's
+commit `874efc82d` (X54 (h) in the roadmap, the study page) is cherry-picked if it still applies.
+Tests: the default library at 20 clusters now reads experimental on `T11.stacked` and `G07`, and
+a GLM fit keeps its label.
+
+### 2.6 AdaptiveIPTW: the mechanism key reads known or estimated
+
+`mechanism_learner` "parametric" was a learner certificate. The key now reads `known` (every
+key's whole mechanism declared) or `estimated`, in both splittings. An estimated mechanism
+licenses the point only, as before, and every `AI.*` estimated row declares `estimated`. B2
+gives an in-sample fit with an adaptive mechanism learner its reason through the shared
+qualifier, so no second Donsker value is keyed. `reduced_learner` keeps `fixed_basis` or
+`selecting`: the reduced regression's score is stacked, a fundamental part of the estimator.
+The row limits name the learner each cell fitted and the rate condition. The X81 thread is
+told, because its repeats rows use the same key.
+
 ## PR 3: learner-contract guard, label text, docs
 
 ### 3.1 Guard
 
-A fit that routes unit or cluster groups (stacked ratio rows, clustered fits) warns with
-`UngroupedResamplingWarning` where the path to a learner that resamples internally stops passing
-`groups`. It names the learner and the role. A learner resamples internally when it has a `cv`
-parameter at any depth. The depth search shares `nuisance_class`'s recursion, which enters a
-`SuperLearner`'s `library` and `meta_learner` (its `get_params(deep=True)` lists neither). A
-`SuperLearner` takes `groups` but `accepts_groups` withholds them from a `LassoCV` candidate, so
-that candidate warns. A learner also resamples internally when it is a `GridSearchCV` or `RandomizedSearchCV`
-(their `fit` never names `groups` in scikit-learn 1.9), or early-stops on an internal validation
-split (`HistGradientBoosting*` with `early_stopping` on, SGD or MLP with `early_stopping=True`). A
-nested `SuperLearner` warns only when a wrapper between it and the fit drops `groups`. An opaque
-wrapper, one with no `get_params` whose `fit` does not name `groups`, also warns, because its
-contents cannot be read. That is the Fix-18 shape. The warning appears in `nuisance_models()`.
+`fit_learner` is the one place every route passes `groups` (the clustered fits, the stacked ratio
+route, the EP and rule learners), so the guard lives there. With `groups`, before the fit, it walks
+the learner (`ungrouped_resamplers` in `learners/_fitting.py`) and warns with
+`UngroupedResamplingWarning` when a part of it resamples internally and the groups do not reach
+it. The warning names the learner and the path to it ("LassoCV (candidate 'lasso' of a Super
+Learner)"). `fit_learner` does not know the role, so the role is not named. The warning is a
+recorded fit warning, so the summary prints it as a note. `nuisance_models()` has no warnings
+field, and adding one is not needed.
+
+A part resamples internally when it has a `cv` parameter, is a `GridSearchCV` or
+`RandomizedSearchCV` (their `fit` never names `groups` in scikit-learn 1.9), or holds out an
+early-stopping split (`early_stopping=True`; a `HistGradientBoosting*` with `"auto"` above 10,000
+rows; a `GradientBoosting*` with `n_iter_no_change`). A Super Learner resamples too.
+
+The walk enters a pipeline's steps (only the final step receives the groups), a `ScreenedLearner`,
+a `SuperLearner`'s `library` and `meta_learner` (which its `get_params(deep=True)` does not list),
+and the learner-valued parameters of any other wrapper. A wrapper whose `fit` names `groups` is
+trusted, and what it holds is not read. A Super Learner is the exception, because its fit is
+known: it withholds the groups from a candidate whose `fit` does not name them, so a `LassoCV`
+candidate warns. The Super Learner then fits its candidates with `check_groups=False`, so the
+walk runs once per outer fit. A nested Super Learner warns only when a wrapper between it and the
+fit drops `groups`. An object with no `get_params` whose `fit` does not name `groups` warns as
+opaque. The package default library (`library=None`) is not read.
+
+After the fit, when the walk found nothing, a fitted Super Learner inside the model with
+`grouped_` false warns too: a `*args, **kwargs` wrapper can hold one the walk cannot see. That is
+the Fix-18 shape. Fix-18's ratio-only `_warn_ungrouped_cv` and `_warn_ungrouped_ensemble` are
+removed, because the guard covers both on every route.
 
 It warns rather than refuses. The outer folds stay grouped, so the interval's splitting holds.
 What degrades is the learner's own selection: Fix-18 measured ratio MSE of 0.25 against 0.15. The
 docs say that `RidgeCV` and `LassoCV` in a clustered fit will warn. A grouped `cv` cannot help,
 because their `fit` cannot receive the groups, so the docs recommend a fixed penalty or the
-library's `SuperLearner`. Tests: a wrapper whose `fit(X, y, **kw)` hides `groups` warns, and the same wrapper
-naming `groups` does not. Mutation control: dropping the depth search fails the nested case.
+library's `SuperLearner`.
 
-PR 3 follows Fix-18's merge to `_fitting.py` and the ratio stack, so the two do not touch the same
-lines in parallel.
+Tests (`tests/unit/test_ungrouped_resampling.py`): each resampling kind warns, a fixed-form learner
+is silent, and nothing is read without groups. A wrapper whose `fit(X, y, **kw)` hides `groups`
+warns, and the same wrapper naming `groups` does not. A `LassoCV` candidate warns, and the default
+library is not read. The hidden fitted ensemble warns after the fit. Mutation control: dropping
+the walk into learner-valued parameters fails the nested case.
 
 ### 3.2 Label text
 
-The `supported` reason becomes: "Row {id} covers this configuration. The interval assumes nuisance
-fits that meet the rate condition; check them with result.assess()." The rewrite in
-`_summary/_estimates.py:131` and the qualifier wording in `_summary/vocabulary.py` change with it.
-The vocabulary also gains `in_sample_adaptive`. Every test that reads the
-sentence changes too.
+The `supported` reason of an interval kind becomes "Row {id} covers this configuration. The
+interval assumes learner fits that converge fast enough (the rate condition); check them with
+result.assess()." (`RATE_CONDITION_SENTENCE`). The plan's earlier wording said "nuisance fits",
+but `nuisance` is one of the summary's internal terms, so the sentence says "learner fits". A
+supported point-only estimate has no interval and keeps the row sentence alone. The summary's
+rewrite in `_summary/_estimates.py` needs no change, because it reads "covers this configuration",
+which stays. The summary vocabulary gains `in_sample_adaptive` and `adaptive_nuisance`. Tests
+that read the sentence change too. `ADAPTIVE_IN_SAMPLE_REASON` drops its sentence about the
+few-cluster study's default-library in-sample cells: the library tracks no learner, and the
+cross-fitted readings stay in the limits as information.
 
 ### 3.3 Docs
 
@@ -366,3 +419,22 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
   Donsker rule.
 - The allow-list: Donsker needs bounded covariates and bounded coefficients. A data-chosen basis
   reads `adaptive`.
+
+## Status and handoff
+
+As of 2026-11-30 20:10 UTC:
+
+- PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941.
+- PR 3 is cleverly-tmle #954, branch `claude/project-thread-fkq1le`. An Opus review found no
+  must-fix items, and its should-fix items are applied. `origin/main` was merged in at `3e14fe937`
+  (one conflict in `learners/_fitting.py`, with X94's `file_fit`, resolved by keeping both). Next:
+  merge on green CI as a merge commit, then tell the X134 docs thread that PR 3 landed.
+- PR 4, decided by Eric on 2026-11-30 (decision card): validation verdicts stop pinning the learners
+  their studies used. The pins are `CalibrationScope.learners` in
+  `src/cleverly/validation/_interpretation.py` (about 12 rows: `ovb_limit`, `evalue_limit`,
+  `msm_bound_limit`, `missingness_tilt_interval`, the refutation rows and others). The scope check
+  is near line 2393, and the coverage audit near line 2524 counts "axis learners is unrestricted" as
+  a problem. Also see the `custom_learners` feature at `marginal.py:1366` and
+  `validation-methods.md:4232`. Not yet planned. A plan section, an Opus review, a PR, and a
+  message to the X134 docs thread when the pins are gone.
+- Close X129 when PR 4 merges.
