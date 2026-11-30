@@ -253,7 +253,9 @@ Existing code to follow as a pattern: {EXAMPLE_FILES}
 </context>
 
 <task>
-Implement {STAGE} as the plan specifies. Commit to {BRANCH} and push.
+Implement {STAGE} as the plan specifies. Commit to {BRANCH} and push after each meaningful step
+(a passing test, a finished piece of the stage), not only at the end: the session can stop without
+warning, and the parent must be able to resume from the pushed branch.
 End each commit message with these trailers: {TRAILERS}
 </task>
 
@@ -592,4 +594,6 @@ subagent step, and Eric's project instructions for gates and merges.
 Where it stands: {STATE}  (plan revision and review files, branch, which dependencies are merged)
 Default I'm picking: {FORK_AND_CHOICE}
 Shared files: {OWNERSHIP}  (who owns any TRACKER queue item or plans file this row touches)
+Stay handoff-ready: push after each meaningful step, and keep the plan, the TRACKER row and
+progress.md "Current state" current through plans PRs (guide/process.md, "Handoffs").
 ```

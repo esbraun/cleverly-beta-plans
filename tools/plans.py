@@ -76,8 +76,16 @@ def new_row(row_id: str, title: str) -> None:
     folder.mkdir(parents=True, exist_ok=True)
     progress = folder / "progress.md"
     if not progress.exists():
-        progress.write_text(f"# {row_id} progress\n\nOne dated entry per step, newest last.\n\n"
-                            f"- {dt.date.today()}: row opened.\n", encoding="utf-8")
+        # The "Current state" section is the row's standing handoff note (guide/process.md,
+        # "Handoffs"): the thread keeps it current at every step.
+        progress.write_text(
+            f"# {row_id} progress\n\n## Current state\n\n"
+            "- State: plan not started.\n- Branches: none.\n- Open PRs: none.\n"
+            "- Running jobs: none.\n- Open decisions: none.\n- Next step: write the plan.\n\n"
+            "## Log\n\nOne dated entry per step, newest last.\n\n"
+            f"- {dt.date.today()}: row opened.\n",
+            encoding="utf-8",
+        )
     print(f"added row {order} ({row_id}) to TRACKER.md and made rows/{row_id}/")
 
 

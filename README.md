@@ -17,7 +17,8 @@ instructions and the project topic); the files under `guide/`; everything else. 
 4. In cleverly-tmle, build the venv ([guide/environment.md](guide/environment.md#cloud-sessions)).
    Claude Code loads its `CLAUDE.md` into a cloud session on its own. Read the file only when it is
    not already in your context, as in a local session started in the plans clone.
-5. When resuming from a handoff, follow [guide/process.md](guide/process.md#handoffs).
+5. When resuming a row, start from its `progress.md` "Current state" and any handoff file, and
+   follow [guide/process.md](guide/process.md#handoffs).
 
 Runner threads and subagents skip these steps and read only their brief, so they carry no context
 their step does not use.
