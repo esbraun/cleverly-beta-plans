@@ -116,7 +116,7 @@ Docs-waiver: docs/user-guide/estimands.md: no estimand changes; replicate weight
 Docs-waiver: docs/user-guide/methods-learners.md: the new Inference field is listed on settings.md, which this change edits
 Docs-waiver: docs/user-guide/results-assessment.md: the result objects keep their methods; the replicate record is described in inference.md
 Docs-waiver: docs/user-guide/assessment.md: the truncation curve of a refit fit refuses with its reason, which scope-and-refusals.md lists
-Docs-waiver: docs/development/pull-requests.md: tests/tiers.py only lists the two new replicate study test modules in the once tier; the CI procedure is unchanged
+Docs-waiver: docs/development/pull-requests.md: tests/tiers.py only lists the two new replicate study test modules in the once tier; the CI procedure it documents is unchanged
 Docs-waiver: docs/development/testing-strategy.md: the tier rules are unchanged; tests/tiers.py only places the two new replicate study test modules in the once tier as the rules require
 Docs-waiver: docs/technical-reference/collaborative-tmle.md: the per-arm stack admits only the default replicate_variance='linearized', the same as its cluster_variance entry, and replicate designs are already refused there as clustered data
 
