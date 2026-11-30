@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 19, 2026-11-30
+Rev 20, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -873,7 +873,9 @@ computation, and the declaration recomputes them.
     SD and SE ratio 1.11 at `n = 1000`, -0.12 SD and 0.96 at `n = 4000`, 300 draws each), so the
     bound is not what sets P-ok's readings. The mean `Delta(1/2)` is printed as a reading, computed in study code that
     builds P-slow's learners at the full `n`, as the tool does, and trains them on a half share in
-    study code, not through `_TrainingShare`, so `k` is the full-`n` value ("`k` grows with `n`"
+    study code, not through `_TrainingShare`, drawing each share by the same scheme as
+    `_TrainingShare` (its stratification, per-fold draws and share-size rounding, called as a
+    function with the study's own seeds) at a fixed 20 draws per share, so `k` is the full-`n` value ("`k` grows with `n`"
     describes the direct simulation's two `n`, not the tool's shares) and the reading does not
     read the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for P-slow
     and P-ok, disjoint from the cell's: P-slow is tuned on the flag count itself, the quantity
@@ -910,11 +912,16 @@ computation, and the declaration recomputes them.
     code's own refits (above), not by the tool, has a 95% interval that excludes 0 on the side the
     bias change predicts. A fail of either is the fallback below. The tool's own `Delta` is
     compared with the study code's on the same data sets, so a sign defect in the tool shows as a
-    disagreement and is diagnosed as a red cell, not absorbed by the fallback. Rule (a cell 3
-    rule, run on the P-slow and P-ok tuning sets and the cell's data sets whether or not P-slow
-    qualifies): the 95% interval of the mean paired difference, tool `Delta(1/2)` less study-code
-    `Delta(1/2)`, over each set's data sets contains 0. A difference outside it turns cell 3 red
-    and is diagnosed before anything else in cell 3 is read.
+    disagreement and is diagnosed as a red cell, not absorbed by the fallback. Rule (one cell 3
+    test at the 5% level, read first, whether or not P-slow qualifies): over the 400 data sets of
+    the P-slow and P-ok tuning sets pooled, the least-squares slope of the tool's `Delta(1/2)` on
+    the study code's has a 95% interval above 0. It reads agreement data set by data set, which
+    the between-data-set spread (SD 0.41 on P-slow, 0.15 on P-ok, against each reading's noise of
+    about 0.05) makes strong, so a sign-flipped tool gives a negative slope whatever P-slow's mean
+    `Delta`; a mean paired difference would not see a flip when the mean is near zero (review 17).
+    Mutation control: the tool's `Delta` negated must fail the rule. A fail turns cell 3 red and
+    is diagnosed before anything else in cell 3 is read. Test 14 checks the sign on an exact law;
+    this rule is the in-situ backstop.
   - P-slow's SE must not hide drift. The condition's purpose was recorded in rev 14's propensity
     note: the small-`k` propensity's SE ratio of 3.3 to 3.6 shrinks every `Delta` read in SE
     units. The condition is therefore the point SE ratio at `n = 1000`, cell 3's only `n`, at
@@ -1166,7 +1173,8 @@ computation, and the declaration recomputes them.
      drift ships as a flag (True status, P-slow's fallback).
    - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
    - If P-slow did not qualify (True status, above), its rule is not read: its flag rate is
-     printed with its interval, and the cell reads P-ok's ceiling and P-mis's blind spot. How the
+     printed with its interval, and the cell reads P-mis's blind spot and, while drift ships as a
+     flag, P-ok's ceiling. How the
      check ships is Eric's decision (True status).
    - Printed beside each count: the mean signed `Delta(1/2)` with its 95% interval, the mean
      `|Delta|`, the between-data-set SD, the share of flags on each sign, and the pipeline's
@@ -1184,6 +1192,7 @@ Budget (review 2, m7), at the tuned P-ok's 0.8 s per fit at `n = 1000` and 1.7 s
 | cell 1: per law and `n`, (80 P-ok + 30 P-mis + 30 P-ins + 2 x 30 P-mem, both covariate modes) x 2 generators x 400 | 640,000 | about 222 |
 | direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell, plus P-par's 2000 at `n = 1000` | 114,000 | about 39 |
 | cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
+| cell 3, the study code's `Delta(1/2)` for the slope rule: 400 tuning data sets x 20 share refits | 8,000 | about 1 |
 | cell 2: (200 P-ok + 200 P-ins + 100 P-par) x 240 subsample refits at `n = 1000` (the scaled-SE check reuses P-ok's refits) | 120,000 | about 14 |
 | L2 search: up to 7 values of `c1` x 3 pipelines (P-ok, P-mis, P-ins) x 300 draws at `n = 1000`; a second full-`R` confirmation if the first fails (P-ok at `R = 20,000`, P-mis and P-ins at 2000, both `n`, and P-mem's direct simulation again at negligible cost; the first is the L2 direct simulation itself) | up to 6,300 plus 48,000 | about 18 |
 | smoke: 5 P-ok samples x 2 generators x 400 at `n = 1000` | 4,000 | about 1 |
