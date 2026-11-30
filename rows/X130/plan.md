@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 16, 2026-11-30
+Rev 17, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -73,7 +73,9 @@ What one data set can support is evidence of three kinds, and the tools are orga
 ### What ships
 
 The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
-Python studies pass and are committed (project rule).
+Python studies pass and are committed (project rule). A cell declared in advance as able to go
+red without blocking its part (section 5, cell 1's P-mis claim rule, if Eric adopts it) is the
+one exception, and only on the terms declared there.
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
 family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, with the per-method answers of section 6;
@@ -565,6 +567,10 @@ Design:
   means the vanishing part of the remainder is at least 0.1 SE at this `n` for any power-law rate
   up to `n^{-1}`, without choosing `b` (review 3, N3). The extrapolation depends on `b` (it is 2.41, 3.85 and 5.29 times `Delta(1/2)` at
   `b = 1/2, 1/3, 1/4`), so it is printed as a reading only and never sets the flag (review 2, M2).
+  The power law describes the remainder's trend across data sets; the interval is conditional on
+  the data and folds, so a flag reads this data set's drift, whose sign can differ from the trend
+  (review 13 found a third of a slow pipeline's flags on the opposite sign), and a fit with a short
+  SE flags more readily. The tool's reading and the docs say so (cleverly-tmle `b876ece8`).
   - **The flag's own power** at `hw = 0.05 SE` is about `Phi((|Delta(1/2)| - 0.15)/0.0255)`,
     using the normal critical value; with the `t` interval the estimate's SD is
     `0.05/t_{0.975, r-1}` (0.018 at `r = 5`, 0.025 at `r = 40`), so the normal curve is slightly
@@ -865,10 +871,10 @@ computation, and the declaration recomputes them.
     simulation prints its truncated share. A fixed bound of 0.01 left P-ok where it was (bias -0.075
     SD and SE ratio 1.11 at `n = 1000`, -0.12 SD and 0.96 at `n = 4000`, 300 draws each), so the
     bound is not what sets P-ok's readings. The mean `Delta(1/2)` is printed as a reading, computed in study code that
-    builds P-slow's learners at the full `n` and trains them on a half share without
-    `_TrainingShare` (as the tool does, so `k` is the full-`n` value; "`k` grows with `n`"
-    describes the direct simulation's two `n`, not the tool's shares), so it does not read the tool
-    under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for P-slow
+    builds P-slow's learners at the full `n`, as the tool does, and trains them on a half share in
+    study code, not through `_TrainingShare`, so `k` is the full-`n` value ("`k` grows with `n`"
+    describes the direct simulation's two `n`, not the tool's shares) and the reading does not
+    read the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for P-slow
     and P-ok, disjoint from the cell's: P-slow is tuned on the flag count itself, the quantity
     cell 3 reads, until the tool flags at least 174 of its 200, and `tau` until it flags at most
     10 of P-ok's 200. At those targets the cell goes red about 2% (P-slow, with tuning steps of
@@ -895,21 +901,36 @@ computation, and the declaration recomputes them.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
   when its status is clear at both `n`, and the laws are retuned until each one's is.
-  - P-slow: its true status is a vanishing remainder, the effect-scale bias falling from
-    `n = 1000` to `n = 4000` in its direct simulation. Its SE must not hide drift: the condition's
-    purpose was to exclude the inflated SE of a small-`k` propensity, which shrinks every `Delta`
-    read in SE units. Review 13 measured the corrected P-slow's SE ratio below the band (0.82 to
-    0.90 at `n = 1000`, 0.77 to 0.83 at `n = 4000` over `b` from 0.2 to 0.5): a short SE is the
-    usual companion of a remainder that is not negligible. Two conditions fit the purpose, and
-    the choice is Eric's (put to him with rev 16; the recommendation is recorded as taken from the
-    purpose, not from these numbers): (a, recommended) the point SE ratio at `n = 1000`, cell 3's
-    only `n`, is at most the band's upper edge 1.15, which excludes inflation and accepts the
-    short SE a real slow pipeline shows; (b) the point SE ratio at `n = 1000` lies inside 0.85 to
-    1.15, which review 13's numbers suggest only `b >= 0.4` meets. Until he answers, tuning
-    follows (a). The ratio is printed at both `n` either way.
-  - If no admissible `b` reaches 174 of 200 on the tuning set, that is reported before the run:
-    P-slow leaves cell 3, P-ok's false-flag ceiling and P-mis's blind-spot reading still run and
-    are read, and the docs state that the flag's sensitivity has no measured positive control.
+  - P-slow: its true status is a vanishing remainder that matters at `n = 1000`. Entry, with
+    levels fixed now: (i) its direct-simulation bias at `n = 1000` lies outside the bias band, and
+    its effect-scale bias falls from `n = 1000` to `n = 4000` with a 95% interval above 0; (ii) the
+    tuning set's mean signed `Delta(1/2)` has a 95% interval that excludes 0 on the side the bias
+    change predicts. A fail of either is the fallback below.
+  - P-slow's SE must not hide drift. The condition's purpose was recorded in rev 14's propensity
+    note: the small-`k` propensity's SE ratio of 3.3 to 3.6 shrinks every `Delta` read in SE
+    units. The condition is therefore the point SE ratio at `n = 1000`, cell 3's only `n`, at
+    most the band's upper edge 1.15. It is the more permissive of the two readings of "usable"
+    (the other, inside 0.85 to 1.15, was put to Eric with rev 16 and withdrawn with rev 17 as moot,
+    below): it accepts a short SE, which raises `Delta` in SE units and so helps the positive
+    control, and a real slow pipeline shows one too. Cell 3 prints P-slow's and P-ok's SE ratios
+    beside their flag counts, and the docs say a short SE flags more readily.
+  - Non-levers, pinned now: the drift tool's shares (1/2 and 1/4), its draw rule (5 to 40 draws,
+    `DRIFT_MAX_DRAWS`, target half-width 0.05 SE), the propensity's `k = round(n^0.5)`, and `b`'s
+    range `[0.2, 0.5]` in steps of 0.03. Only `b` and `tau` (on P-ok's set) are tuned.
+  - The likely outcome is recorded before tuning. Review 14 ran the shipped tool on 60 data sets of
+    P-slow at each of `b = 0.2, 0.3, 0.4` and 24 of P-ok: P-slow's flag rate was 0.60 to 0.68 at
+    every `b`, each 95% upper bound at or below 0.80 against the 0.87 target, and P-ok flagged 3 of
+    24, so `tau` must rise, which lowers P-slow's rate further. About a third of P-slow's flags
+    were on the opposite sign to the trend. P-slow is therefore expected not to qualify.
+  - If no admissible `b` reaches 174 of 200 on the tuning set, or entry (i) or (ii) fails, that is
+    reported before the run: P-slow leaves cell 3's rules, its flag rate is printed with its
+    interval, and P-ok's false-flag ceiling and P-mis's blind-spot reading still run and are read.
+    How the drift check then ships is Eric's decision, put to him now (rev 17), because the
+    outcome is expected: (recommended) drift ships as a reading, `Delta(1/2)` and `Delta(1/4)` with
+    their intervals and the extrapolation and no flag, since the study could not show the flag
+    finds a slow pipeline at the declared rate; or it keeps the flag with its measured rates
+    quoted and no sensitivity rule. Until he answers, the code keeps the flag and the tuning runs
+    as declared.
   - P-mis and P-ins: the 5% lower bound of the fail probability (from the expected readings,
     above) is at least 0.95.
   - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
@@ -1023,17 +1044,27 @@ computation, and the declaration recomputes them.
      be green with probability about 0.03 to 0.3, so a red P-mis result is the expected outcome.
      That is a prediction from 7 samples, not a rule, and the agreement rule is kept as declared.
    - A red P-mis cell follows the red-cell procedure of method-benchmarking ("Red cells"):
-     diagnose it first. A genuine defect (in the learned law, a generator, or the study code) is
-     fixed and the cell re-runs under a fresh declaration that says what changed. With no defect,
-     the expected diagnosis if the understatement is the learned law's smoothness, the cell is
-     published red under `reporting` with an owner row; the docs state P-mis's measured agreement
-     rate with its 95% interval beside the understatement, and section 1's claim is worded to
-     that rate. Section 1's "What ships" merges a part only after its studies pass, so whether
-     Part A merges with a published red cell is Eric's decision (put to him with rev 16;
-     recommended: merge, with the red cell published and the claim worded to it). Whether the docs
-     also make a claim-level statement (a stated share of clearly misspecified pipelines flagged)
-     is his too; any such rule takes its level from the claim the docs make and is recorded as not
-     chosen from this pilot.
+     diagnose it first. Two diagnoses are open now and neither is presumed: the understatement is
+     a limit of any law learned from one sample (no defect), or the generators are too smooth to
+     carry L1's interactions (a design defect). A defect is fixed and the cell re-runs under a
+     fresh declaration that says what changed. A richer generator chosen for realism reasons, with
+     its realism check, is allowed; one chosen because P-mis then fails is not ("Never game a
+     test"). With no defect found, the cell is published red with an owner row, and the docs state
+     P-mis's measured agreement rate with its 95% interval beside the understatement; section 1's
+     claim is worded to that rate.
+   - Publication policy, declared before the first run: the study declares
+     `publication_policy="reporting"` (method-benchmarking: a red scientific result is part of the
+     declared evidence), since a red P-mis cell is the expected outcome.
+   - Claim rule and merge condition (put to Eric with rev 17, replacing rev 16's unconditional
+     question). The docs' claim about P-mis is "the plasmode usually fails a clearly misspecified
+     pipeline", where "usually" means at least 4 in 5, a level taken from the word the docs use,
+     not from the pilot. Rule: the two-sided 95% Clopper-Pearson lower bound of P-mis's agreement,
+     pooled over its four cells (120 samples), is at least 0.8, which needs at least 105 of 120. Recommended: Part A merges when no
+     defect is found and the claim rule holds, with the agreement cells published red if they are;
+     if the claim rule fails, Part A waits and the claim is withdrawn or the tool redesigned.
+     Alternatives offered: a weaker claim ("more often than not", lower bound at least 0.5), or
+     holding Part A until every cell is green. Until he answers, the declaration carries the
+     recommended rule.
    - When the agreement rule is red, mutation control (b), which must fail that rule, cannot
      separate the real tool from the mutated one; its verdict is printed and is not read as
      support. The printed confident-fail shares below then carry the comparison.
@@ -1078,17 +1109,19 @@ computation, and the declaration recomputes them.
    observed (estimating it from each data set's `Delta_hat_D` counts the share-draw noise twice;
    review 4, m1), so the cell reads the share of data sets the tool flags, against each
    pipeline's true status from the direct simulation.
-   - P-slow, positive control (status: vanishing remainder): at least 161 of 200 flagged, so the
+   - P-slow, positive control (status: a vanishing remainder that matters at `n = 1000`, True
+     status (i) and (ii); the flag reads each data set's drift): at least 161 of 200 flagged, so the
      two-sided 95% Clopper-Pearson lower bound is at least 0.74 (review 5, N2). The control cannot
      pass by never flagging (review 2, M2).
    - P-ok (status: inside its bands): at most 19 of 200 flagged, so the two-sided 95%
      Clopper-Pearson upper bound is at most 0.15.
    - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
-   - If P-slow did not qualify (True status, above), this cell runs P-ok and P-mis only and reads
-     P-ok's ceiling and P-mis's blind spot. Whether the flag then ships as a flag or as a reading
-     is Eric's decision, put to him if it happens.
+   - If P-slow did not qualify (True status, above), its rule is not read: its flag rate is
+     printed with its interval, and the cell reads P-ok's ceiling and P-mis's blind spot. How the
+     check ships is Eric's decision (True status).
    - Printed beside each count: the mean signed `Delta(1/2)` with its 95% interval, the mean
-     `|Delta|` and the between-data-set SD.
+     `|Delta|`, the between-data-set SD, the share of flags on each sign, and the pipeline's
+     direct-simulation SE ratio.
    - P-mis, declared blind spot: drift is expected not to flag it, and the reading must print the
      blind-spot sentence on every sample. A flag rate near zero here is the declared reading, not a
      red cell.
