@@ -144,8 +144,13 @@ the only guard.
 
 - If the permission check denies a command, stop and report it. Never retry a variant, and never
   run the denied action for another agent or session.
-- Commit and push before going idle: cloud containers are reclaimed. Plans commits also need
-  their PR ([Keeping TRACKER current](#keeping-tracker-current)).
+- **Always handoff-ready.** Any session can stop without warning: usage runs out, a container is
+  reclaimed, an account pauses. Commit and push to your branch after each meaningful step (a
+  passing test, a finished stage or fix, a review remediated, a part or checkpoint written), not
+  only before going idle, and never hold uncommitted or unpushed work across a wait. A fresh agent
+  must be able to resume from the pushed branch and the plans files alone
+  ([Handoffs](#handoffs)). Plans commits also need their PR
+  ([Keeping TRACKER current](#keeping-tracker-current)).
 - No loose ends: finish, hand off in writing, or file a TRACKER item for what remains.
 - Put no model identifiers in code, docs, commit text or PR text beyond the trailers the harness
   requires.
@@ -161,10 +166,9 @@ loses detail a later step may need. Read what the step uses, and leave the rest 
   350 KB. List the headings (`grep -n '^#' <file>`), then read the sections the step needs with
   a line range. A review still reads every section it judges.
 - **Current state, not history.** A plan holds its current revision
-  ([Revising a plan](#revising-a-plan)). A `progress.md` opens with a short "Current state"
-  section (status, branches with commits, open runs, next step) that the row's thread rewrites at
-  each step; dated entries follow it, and a resuming session reads them only when the current
-  state points to one.
+  ([Revising a plan](#revising-a-plan)). A `progress.md` opens with the row's "Current state"
+  section ([Handoffs](#handoffs)); dated entries follow it, and a resuming session reads them
+  only when the current state points to one.
 - **Data files.** Never print an evidence or canonical data file (`.jsonl`, `.csv`, `.parquet`,
   `.gz`, a large `.json`): several are 30 MB to 90 MB with one record per line. Read them with a
   script that prints the counts or rows the step needs. Search with `grep -l` or a path filter
@@ -226,8 +230,24 @@ this project.
 
 ## Handoffs
 
-When a thread or the coordinator restarts a session (at a merge, a long wait or a finished
-phase), the thread first pushes every branch, copies `handoffs/TEMPLATE.md` to
+Every row is handoff-ready at all times, not only at a planned restart. The "Current state" section
+at the top of `rows/<ID>/progress.md` is the standing handoff note. The row's thread rewrites it
+and lands it through a plans PR in the same step that changes any of its lines
+([Keeping TRACKER current](#keeping-tracker-current)). It holds:
+
+- **State:** the phase and what the row waits on, in two to four sentences;
+- **Branches:** each branch with commits, as `` `branch` @ <sha> ``, all pushed;
+- **Open PRs:** each one with its CI state;
+- **Running jobs:** where each one runs, its command or queue row, and where its output and
+  checkpoints are pushed;
+- **Open decisions:** cards or questions waiting on Eric, and the default being worked on;
+- **Next step:** the first concrete action a fresh agent takes.
+
+The plan and the TRACKER row stay current in the same way. A session that stops between steps
+therefore leaves nothing a successor has to ask for.
+
+When a thread or the coordinator restarts a session on purpose (at a merge, a long wait or a
+finished phase), the thread first pushes every branch, copies `handoffs/TEMPLATE.md` to
 `handoffs/<ID>.md`, fills every section ("none" where empty), and lands it through a plans PR. The
 fresh session reads `README.md`, `TRACKER.md` and the handoff, verifies the recorded state against
 git and GitHub (they win), restores PR subscriptions and timers, relaunches resumable runs, and

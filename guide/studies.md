@@ -44,6 +44,12 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   polling every few minutes, never ends its turn mid-run, and resumes from checkpoints after a
   restart. Each check prints one short status line (process alive, done out of total, last log
   line), not a log tail ([reading context](process.md#reading-context));
+- checkpoint pushes: the runner pushes the driver's checkpoints and each finished part or cell's
+  files as the run goes, at least hourly and after each finished part, so a successor can resume
+  from them if the runner's session stops. It pushes them to the checkpoint branch the brief names
+  (`<run branch>-ckpt`), from a second worktree, never into the running tree, whose hash the run
+  key reads. The brief says where each checkpoint file is and how a successor restores it before
+  relaunching. The runner also posts each push's commit to the row thread;
 - the relaunch trap: a regenerate run writes primary artifacts into `tests/canonical/<study>/`
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the

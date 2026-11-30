@@ -94,6 +94,7 @@ BANNED = (
     (re.compile(r"Opus,? high", re.I), "the project instructions put reviews on Opus medium; never name an effort here"),
     (re.compile(r"\b(AGENT-BRIEF|HANDOFF|STEP-PROMPTS|PRIORITIES)\.md\b"), "replaced on 2026-11-11; link README.md or guide/ instead"),
     (re.compile(r"fast suite[^.]*in the background", re.I), "never the full or fast suite in a cloud session; CI runs it (project instructions)"),
+    (re.compile(r"push before going idle", re.I), "push after each meaningful step, not only before idling (Eric, 2026-11-30; guide/process.md \"Handoffs\")"),
     (re.compile(r"\bbeta milestone|\bB0 to B5\b|first beta", re.I), "no beta framing (Eric, 2026-11-04)"),
 )
 
