@@ -157,3 +157,12 @@ One dated entry per step, newest last.
   and 20,000 only; the stresses labelled as the prototype's; the duplicate check reworded; the
   P95 budget 120 at stage 1 alone and 192 with stage 2. Code fixes on `claude/x81-pr3`. Next:
   sizing stage 1 on four cloud runners.
+- 2026-11-30 PR 3 sizing stage 1 done: four cloud runners at `afdf5ddfc` fitted frames 0 to
+  3,999 (`runner-brief-pr3-sizing.md`). Frames 0 to 507 and 3,500 to 3,999 were each fitted by
+  two runners and agree row for row. `declare()` gave stage 1, R = 6,400 (ok): `per_arm` 6,400,
+  pooled 20-row 4,400, duplicate check 0.9936, no row diagnosed, family not diagnosed, so stage
+  2 does not run. Measured cloud cost 11.2 to 12.75 CPU-s per frame (8.62 planned, about 1.4×),
+  about 13.4 CPU-h for the stage, duplicate work not counted. Budget at R = 6,400: 39 CPU-h by
+  the declared formula, 54 with every per-draw cost scaled by 1.4; the larger, 54, is declared.
+  Next: the declaration commit on `claude/x81-pr3`, then the declared run on four cloud runners
+  (`runner-brief-pr3-run.md`).
