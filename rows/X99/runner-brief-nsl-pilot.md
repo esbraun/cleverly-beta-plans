@@ -33,7 +33,8 @@ Then steps 3 and 4 are read over all 37 gated rows, and the study can be declare
 - **Runner number.** Each runner is told its number `K`, which is 1, 2 or 3. The table below
   gives its replicate ranges.
 - **Repository.** cleverly-tmle, branch `claude/x99-study-wt`, commit
-  `COMMIT_SHA_PLACEHOLDER`.
+  `e4f05a6559c428bbeaf93944e96613a8411b7473`, or the later commit the X99 thread names when it
+  hands over this brief. Later commits add only local pilot outputs, not code.
   - Check that `git rev-parse HEAD` prints that commit and that `git status -s` is empty.
   - **Do not push to this branch.** Results go to a results branch (see "When it finishes").
 - **Python environment.** CatBoost is in the `study` extra, which is not in `dev`. Build the venv
@@ -62,7 +63,7 @@ L=$(nproc --all); echo "nproc --all = $L"
 
 ```bash
 python -m pytest -q -n 2 tests/unit/test_blip_projection_design.py tests/unit/test_blip_projection_run.py -p no:cacheprovider 2>&1 | tail -1
-# TESTS_PLACEHOLDER passed
+# 83 passed
 ```
 
 ## Step 1: the cloud timing smoke (two fits)

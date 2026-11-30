@@ -243,3 +243,72 @@ Commits a2458b49 (the size-diagnostic driver, `--size-diagnostic SCENE N DRAWS`,
    No stop fires. Pooled over the two independent 2,000-draw runs at n = 16,000, joint coverage is 0.9415, where the joint row passes R = 4,400 with 0.999. At 0.937 alone it passes with 0.959.
 
 Plan amendment (j): V-cf runs at n = 16,000 for the finite-sample reason above, with the cost in the 5.6 table.
+
+## 2026-11-30 PR 4d
+
+Re-review 2 (`study-design-review-2.md`: fix first, 0 blockers, 3 majors, 7 minors, 3 nits) is being fixed on `claude/x99-study-wt`. Every step is pushed as it lands. This entry is kept current so that a successor can resume from the branch and the plans alone. The plans repo is not committed.
+
+**Done (pushed):**
+
+- **Major 1** (2c42102f). `NUISANCE_COLUMNS` are named by node and arm:
+  - node 1: `rmse_g1_n1`, `rmse_g2_n1`, `rmse_retention_n1`, `rmse_outcome_n1_a0`;
+  - node 2's own fit: `rmse_g2_n2`, `rmse_outcome_n2_a1`, `rmse_outcome_n2_a0`;
+  - stage B at node 2, against the closed-form `stage_b_target`: `rmse_stage_b_n2_b`, `rmse_stage_b_n2_m`.
+
+  `learned_bound` reads each node's own errors. Design tests check two things:
+  - the stage-B target's moments equal node 2's Gram matrix and truth (1e-12);
+  - each column moves with its own nuisance only, on cheap GLM law-N fits with one nuisance swapped for `Constant`.
+
+  On the shared folds, node 1's and node 2's g2 coincide for deterministic learners and for CatBoost alike. I reran the N-sl smoke locally (2 fits, 59 s each) and regenerated `learned-smoke.csv` and `learned-bound.json`. The bound is 43-47 SD at node 1 and 70-77 SD at node 2, and still does not hold.
+- **Nit 3** (2c42102f, test in 6357883e). `EarlyStoppedCatBoost` falls back to an unstratified split when a class has one member, and keeps that class in training.
+- **Minor 4 code** (6357883e). The extended pilot accepts the D-* scenes.
+- **Minor 3** (37924ed5, 39463cf9). catboost is in the `study` extra outside `dev`. It has a `study` marker, `tests/unit/_study_support.py`, `CLEVERLY_REQUIRE_STUDY`, and a `study-tests` CI job that the tests verdict waits for. A design test pins this arrangement. The extra is documented in installation.md, contributing.md, testing-strategy.md and pull-requests.md. `uv.lock` drops catboost from `dev` only. The smoke, the pilot driver and both regenerate scripts stop at once without the extra. The regenerate docstring now gives the primary's 4,400 replicates.
+- **Minor 2** (baee30fd). Every both-wrong gap must clear a 1e-3 SD floor, and the recorded gaps are checked at 5e-4. Node 3 now has its own pre-node witness: with every retention intercept-only, the node-3 gaps are 0.021 and 0.075 SD under a wrong stage B, and node 3 is exact under a right one.
+- **Pilot split** (fb559b83). `--pilot STAGE --replicates FIRST STOP` (`pilot_keys`) lets the N-sl cloud pilot run on three runners. `--read` merges the parts.
+- **Minor 4 run** (4d51e11f, `dstar-extpilot-*`). 8,000 fits with no failure, 2,957 s at -n 2; it ran beside the Q-cf diagnostic, so not at -n 3. The run started at 6357883e, and its run.json records 39463cf9. No bias is confirmed:
+  - the largest are D-pi's node-2 intercept at -0.050 SD and D-R's at +0.043 SD, with SE 0.022;
+  - D-pi `a3_1_intercept` reads +0.033 (+0.098 at M4's 400 draws), and D-Q `a2_1_l2` reads -0.017 (+0.073).
+
+  D-pi's SE ratios are 0.88-0.92, as expected under a misspecified pi. The reported plug-ins at the point readings are 0.877 for the 14 positive rows and 0.646 for the 6 robustness rows. Most of that loss is D-pi's node-2 intercept, with a designed pass of 0.77 at -0.050 SD, which is not confirmed.
+- **Major 2, decision** (700999f2). `size_rule` (in `blip_projection_properties`) is the one written rule:
+  - a row is flagged when its empirical SD exceeds the exact efficient SD by more than 3 Monte Carlo SEs while its SE ratio is below 0.98;
+  - a cell with a flagged row runs at the smallest n at which a 2,000-draw `vdiag` diagnostic flags none.
+
+  On the extended pilot it flags Q-cf's `a2_1_intercept` (4.2 MC SE, SE ratio 0.964) and V-cf's `a1_1_w_t3` and `a2_1_intercept_t3`. The maximum excess elsewhere is 2.46 MC SE for P-cf, 1.87 for K-cf and 1.70 for S-cf, none flagged. P-is is reporting. V-cf's 16,000 diagnostic and its extended pilot flag nothing. `N_V` became `N_LARGE = 16_000` with `LARGE_SCENES = ("q_cf", "v_cf")`.
+
+
+
+- **Q-cf plain pilot at 16,000** (4fa6f104, `qcf16k-pilot-*`). 400 draws in 1,257 s at -n 2, with no failure. SE ratios are 0.947-1.035, the largest bias is 0.059 SD, and the joint coverage is 0.945. No leg is confirmed.
+
+- **Q-cf size diagnostic** (1e329bae, `q_cf-n16000-*`). 2,000 draws on `vdiag`, 6,737 s at -n 2, which is 6.7 CPU-s a fit, with no failure. The size rule flags no row:
+  - SE/EIF is 1.006-1.009 and SD/EIF is 0.992-1.022;
+  - the largest SD excess is 1.35 MC SE;
+  - SE ratios are 0.987-1.015 and the joint coverage is 0.9385, with no leg confirmed;
+  - the plug-in with the joint row is 0.941, against 0.343 at 4,000.
+
+  The decision of 700999f2 stands, and the size-rule test passes (design and run tests: 83 passed). The run started at 8f109395, and its run.json records 4fa6f104.
+
+- **Q-cf extended pilot at 16,000** (e4f05a65, `qcf16k-extpilot-*`). 2,000 draws in three replicate ranges, merged, with no failure. SE ratios are 0.992-1.031, the largest bias is 0.028 SD, and the joint coverage is 0.9505. No leg is confirmed, and the size rule flags nothing. Step 4 over its 7 rows gives c-hat 0.510 and max c_j 0.561, so no stop fires.
+
+Nothing is running locally.
+
+**Next** (the remaining PR 4d steps, plan section 8):
+
+1. (done) Q-cf diagnostic committed.
+2. (done) Q-cf pilots at 16,000.
+3. (done) Plan rev 6.6.
+4. (done) Runner brief `runner-brief-nsl-pilot.md` at e4f05a65 (code unchanged since 1e329bae; design and run tests: 83 passed).
+5. (done) Remediation appended to `study-design-review-2.md`; plan rev 6.6 is fully edited (5.3 size rule and Q-cf, 5.6 at 206 CPU-h with contingency).
+6. The coordinator launches the N-sl cloud brief on three runners. Then:
+   - merge the three runners' rows with `--read`;
+   - read steps 3 and 4 over all 37 gated rows, using the extended-pilot rows of P-cf, K-cf and S-cf, `vcf16k-extpilot-*`, `qcf16k-extpilot-*` and N-sl's;
+   - run the paired oracle diagnostic locally;
+   - declare, then run the sharded gated run and the ladder.
+
+**Follow-up candidate for the roadmap (minor 7, for the coordinator to route): P-is in-sample variance.** The in-sample cell-means curve under-reads its SE by 3.0-3.5% at n = 4,000. A degrees-of-freedom or leverage correction, with its own theory, tests and fresh pilot streams, is the exit from G66.end_of_study's `experimental` in-sample configuration.
+
+**Notes:**
+
+- Nit 1: the `vcf16k-*` pilots, and now Q-cf's, reuse the `pilot` and `extpilot` labels. Each 16,000-draw begins with the 4,000 rows of the same label's earlier draw, so the PR 4c addendum's "two independent 2,000-draw runs" is true only of `vdiag` against `vcf16k-extpilot`. The declared run is on the unseen `property` stream.
+- Nit 2 (C-untargeted's degenerate rows) is left as the review says.
+- Minor 6: plan 5.4 now reads "one n per record" as the primary's. A `guide/decisions.md` line is proposed to the coordinator: "a property cell may declare its own n; the record n is the primary's".
