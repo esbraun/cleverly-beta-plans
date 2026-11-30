@@ -1,6 +1,9 @@
 # X130 survey: nuisance-validation tools beyond the X130 plan
 
-2026-11-30. Research only; no code changed. cleverly-tmle cited at main `69f2ff1e`. X130 plan cited
+2026-11-30. Research only; no code changed. **Where they differ, the scope files
+`rows/X131/scope.md` to `rows/X133/scope.md` and `rows/X130/progress.md` supersede sections 2 to 4
+here; the reviews `split-review.md` and `split-review-2.md` withdrew several claims below (competing
+risks, the attribution of the slope's insensitivity, SNMM coverage, test (3.2), the IF33 mutation).** cleverly-tmle cited at main `69f2ff1e`. X130 plan cited
 at Rev 5 (`rows/X130/plan.md`). Scratch downloads in `/tmp/claude-0/x130-survey/dl/` (not kept).
 
 Frame (Eric, 2026-11-29 and 2026-11-30, `guide/decisions.md`): (1) bring your own nuisance

@@ -383,7 +383,7 @@ All findings adopted in the three scope files, `progress.md` and TRACKER.
 | M1 | X131 Part A limited to `continuous_survival`, where Thm. B.2 holds; Part C plans a randomized PIT (discrete hazards) and the time-rescaling form (continuous-longitudinal intensities), gated on sources the local research thread reads, or refuses; the recurrent visit intensity is refused unless covered |
 | M2 | all-cause and censoring curves kept under competing risks; only the per-cause check refused |
 | M3 | X132's motivation is the row's own argument; the remark after eq. (2) is attributed to the `l2` error; the null equals ordinary propensity calibration, stated; the study law is the row's own design |
-| M4 | X133 adds a null-boundary law and mutations that bite there (`Sigma_hat` from the estimation fold; third-order term dropped on the boundary law) |
+| M4 | X133 adds a null-boundary law; the mutation that fails by construction is dropping the `z * se_hat` term of (3.7) (split review 2, M1); `Sigma_hat` from the estimation fold and the third-order drop are descriptive cells |
 | M5 | `continuous_longitudinal` added to X132 Part C with its storage check; the local density check carried to X130 Parts C and D in `progress.md` |
 | M6 | TMLE estimators only in X131 and X132, with `structural` and the non-TMLE longitudinal methods refused pending Eric's confirmation that the 2026-11-14 decision covers validation tools; `parametric_gformula` excluded; X130 Part D's SNMM item waits on the same answer |
 | M7 | X131 split into Parts A (global), B (local, gated on a null derivation), C (longitudinal forms, gated on sources); X132 split into Parts A to C; X133 has an exit if its derivation fails |

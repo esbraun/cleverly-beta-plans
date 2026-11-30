@@ -58,10 +58,14 @@ functional is a later extension (the paper's sec. 1 class (i)).
 - Power: a law with deliberately slow learners (`k`-NN with a large neighbourhood in moderate
   dimension, so the rate sum falls below 1/2).
 - Each at `n = 5,000` and `50,000`.
-- Mutation controls that bite at the boundary: `Sigma_hat` estimated on the estimation fold
-  instead of the training fold, and the third-order correction dropped, each read on the boundary
-  law. On the parametric law the third-order term has no effect (Thm. 3.1), so a control there could
-  not fail.
+- The boundary law reaches the test's threshold only when the nuisance errors lie in the span of
+  `z_k` and are proportional (the paper's eq. (1.5)); the law is built that way and the plan shows
+  it, or the level cell reads near 0 again (split review 2, m1).
+- A mutation that fails by construction: drop the `z * se_hat(...)` term of (3.7), so the mutated
+  test rejects about half the time at the boundary (split review 2, M1).
+- Descriptive cells, not controls: `Sigma_hat` from the estimation fold (an alternative estimator
+  the paper points to, Remark 5.1) and the third-order term dropped (its bias is only bounded, Thm.
+  3.1, and the paper's sec. 5 found little difference), both read on the boundary law.
 - The verdict cells register rows in the implementation validation grid.
 
 ## Dependencies

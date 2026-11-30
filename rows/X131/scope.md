@@ -28,11 +28,17 @@ One cleverly-tmle PR per part, in order. Each part's plan settles its own deriva
 (D-calibration) of the fitted conditional survival curve, from out-of-fold curves at each row's own
 time: bin masses with censored rows spread over the bins above their censoring PIT (Haider et al.,
 arXiv 1811.11347v1, sec. 3.5 eqs. (9)-(11), App. B.5 eqs. (24)-(26)). Their Thm. B.2 gives equal
-expected bin mass for a continuous, strictly decreasing curve given baseline covariates, with
-`C` independent of `T` given `x`; that is this family's setting and no other's (split review M1).
+expected bin mass for a continuous, strictly decreasing curve with `C` independent of `T`; this row
+extends that to independence given baseline covariates `x`, its own (straightforward) extension,
+which the plan states. That is this family's setting and no other's (split review M1). The fitted
+curves are step curves (Breslow-type), so they meet the theorem only approximately; the plan
+states how ties and steps are handled (a randomized PIT within a step is one option) and the study
+reads the false-alarm rate on the correct law (split review 2, m2).
 - Run for the all-cause survival curve and, with the roles of event and censoring swapped, for the
   censoring curve. Both stay well defined under competing risks; only a per-cause check is refused,
-  until a source defines a cause-specific censored PIT (split review M2).
+  until a source defines a cause-specific censored PIT (split review M2). Ties follow Haider et
+  al.'s convention (a row with `d = c` counts as an event), so in the swapped run for the censoring
+  curve such a row counts as uncensored for censoring, and the plan states it (split review 2, m3).
 - A Wald test of the vector of per-row bin contributions against `1/B`, with its empirical
   covariance (and the fit's clusters), on `B - 1` df. Haider et al.'s Pearson df does not hold once
   censored rows contribute fractions; the Wald form is this row's own proposal, derived and
@@ -59,8 +65,8 @@ censoring law); if none holds, it is refused with that reason.
   Gneiting and Held 2009, *Biometrics*, not yet read) is the candidate.
 - `continuous_longitudinal` event and censoring intensities given a time-varying history: the
   time-rescaling (compensator) form (Brown et al. 2002, *Neural Computation*, not yet read) is the
-  candidate. The visit intensity is a recurrent process; it is refused unless the same source
-  covers it.
+  candidate. Recurrent processes are that theorem's home case, so the visit intensity may be
+  covered once the source is read; the plan decides (split review 2, N2).
 - Both sources go to the local research thread before Part C's plan. If neither is readable, the
   part is refused with its reason.
 

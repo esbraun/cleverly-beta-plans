@@ -73,7 +73,9 @@ a calibrated weight can still be the wrong function of `W`.
 
 ## Validation study
 
-Per part, the row's own design: a correct logistic law; a law with an omitted interaction and weak
+Per part, the row's own design. A pilot first checks that the second law below does what it is
+built to do (slope near 1, weights miscalibrated in the low-score strata) before the study is
+declared (split review 2, m5): a correct logistic law; a law with an omitted interaction and weak
 overlap built so that the logit slope stays near 1 while the inverse weights in the low-score
 strata are miscalibrated; a mutation control that swaps the weight for `1/(1 - pi_hat)` in one
 arm. Cells: false-alarm rate at 5%, detection, the mutation, and the existing slope's reading on
