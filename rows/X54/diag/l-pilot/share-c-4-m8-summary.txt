@@ -1,0 +1,19 @@
+             kind est  J   n   cov  se_ratio  se_lo  se_hi  paired  paired_hi  std_bias  shown
+  in_sample_known atc  6 800 0.881     0.840  0.779  0.908   0.440      0.452     0.071  0.991
+  in_sample_known atc 10 800 0.914     0.923  0.862  0.992   0.417      0.424     0.023  1.000
+  in_sample_known att  6 800 0.862     0.785  0.728  0.845   0.444      0.458     0.092  0.991
+  in_sample_known att 10 800 0.905     0.921  0.861  0.990   0.420      0.427     0.007  1.000
+  in_sample_known  or  6 800 0.935     0.721  0.621  0.825   0.434      0.444     0.065  0.991
+  in_sample_known  or 10 800 0.971     0.944  0.887  1.011   0.400      0.406    -0.007  1.000
+  in_sample_known  rr  6 800 0.945     0.711  0.603  0.848   0.457      0.471     0.070  0.991
+  in_sample_known  rr 10 800 0.968     0.930  0.870  1.003   0.414      0.421    -0.009  1.000
+stacked_estimated atc  6 797 0.895     1.121  1.006  1.249   0.574      0.619     0.073  0.991
+stacked_estimated atc 10 800 0.932     1.033  0.968  1.112   0.483      0.501     0.041  1.000
+stacked_estimated att  6 797 0.905     1.071  0.984  1.176   0.598      0.646     0.116  0.991
+stacked_estimated att 10 800 0.928     1.050  0.976  1.133   0.487      0.506     0.019  1.000
+stacked_estimated  or  6 797 0.962     0.873  0.755  0.985   0.471      0.484     0.072  0.991
+stacked_estimated  or 10 800 0.979     1.053  0.986  1.126   0.429      0.436     0.006  1.000
+stacked_estimated  rr  6 797 0.971     0.847  0.718  0.998   0.494      0.510     0.069  0.991
+stacked_estimated  rr 10 800 0.978     1.034  0.966  1.114   0.443      0.451     0.004  1.000
+lost {('stacked_estimated', 6): 3}
+truth {'att': np.float64(-0.0601), 'atc': np.float64(-0.0567), 'rr': np.float64(0.8851), 'or': np.float64(0.7913), 'ey1': np.float64(0.4498), 'ey0': np.float64(0.5082)}
