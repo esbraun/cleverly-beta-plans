@@ -1,0 +1,13 @@
+{'share': 0.003, 'extended_share': None, 'over_limit': [], 'flagged': [], 'demoted': [('S', 'g2+b1')], 'family': FamilySize(replicates=2000, read_by_bound=[], drivers=[], read_by_path=[], extended=[]), 'rung_owed': [], 'calibration_replicates': 8000, 'calibration_flags': [('S', 'truth', 'iie'), ('S', 'truth', 'iie_rr'), ('S', 'truth', 'theta10')], 'calibration_refused': [], 'calibration_owed': [], 'calibration_followup': ['S', 'S0']}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/cleverly-tmle/tests/studies/mediation_static_pilot.py", line 929, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/cleverly-tmle/tests/studies/mediation_static_pilot.py", line 923, in main
+    ready(outcome)
+    ~~~~~^^^^^^^^^
+  File "/home/user/cleverly-tmle/tests/studies/mediation_static_pilot.py", line 828, in ready
+    raise RuntimeError("the declaration is refused: " + "; ".join(problems))
+RuntimeError: the declaration is refused: rows with no recorded diagnosis: [('S', 'truth', 'iie'), ('S', 'truth', 'iie_rr'), ('S', 'truth', 'theta10')]
