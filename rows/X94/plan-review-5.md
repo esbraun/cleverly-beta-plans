@@ -470,9 +470,26 @@ says it is rebased onto `main`. Make them agree, and add the pushed branch names
 
 | finding | outcome | plan section | note |
 | --- | --- | --- | --- |
-| B1 | | | |
-| B2 | | | |
-| M1 | | | |
-| M2 | | | |
-| m1 to m13 | | | |
-| N1 to N8 | | | |
+| B1 | adopted, one detail corrected | 2.2, 4 (part c), 5.3 | Checked: `_pooled_targeting` builds the fluctuation outcome from the carried targeted prediction (`sequential.py:5964`, `pooled_node_inputs` → `_pseudo_outcome`); `regression_target` is only stored. Arm M and X1′/X2′ on the stitched initial, gated on the paired shift X − M (power cell) then coverage. Correction: `constant_target` reads only a 0/1 target, which on the joint path is the horizon node, and X1/X2 leave that target alone, so they cannot test the boundary reading. They become unit controls of the nuisance-loss diagnostic at interior nodes, and a new X0 (horizon target from `Q̂_k`) is the boundary-reading control. `validation/longitudinal.py:900` is the SDR transform row, not this path. |
+| B2 | adopted | 0 header, 5.0, 5.2, 8 | `claude/x94-sb-pilot` @ 70ab4d766 is the intended keep branch (push pending Eric); bundle named meanwhile. 12 commits are on no remote (27 since the base; 15 are part A's). PR B rebased on the row branch; PR-body draft moves to the plans row. |
+| M1 | adopted | 5.3 (K, seam evidence), 4 | The stub returns heads in their own convention and passes through `joint_fold_fits`, with a flip-dropping mutation. |
+| M2 | adopted | 3.5, 3.7.6, 3.7.12, 4 | The validator also requires the package's `predict_panel`. The stub reaches the estimator by monkeypatching the per-fold network call inside `joint_fold_fits`, not `joint_fold_fits` itself, so that M1's flip and positions still run. Key value `deep_ltmle`. |
+| m1 | adopted | 3.4 | |
+| m2 | adopted | 5.0, 5.1 | plans `tools/branch-keep.txt`; tags noted as the alternative. |
+| m3 | adopted | 3.1, 3.7.8, 3.7.11 | |
+| m4 | adopted | 3.7.8, 3.7.10 | |
+| m5 | adopted | 3.7.9 | The torch-imported pair uses a `sitecustomize.py` on `PYTHONPATH`, because an import in the parent does not reach the loky workers of `--jobs 4`. |
+| m6 | adopted | 3.7.9 | |
+| m7 | adopted (both halves) | 1, 5.3 | The axes are listed, and `k = 3` was added to J and K as gated rows, because the key does not read horizons. Cost: about 110 CPU-h at the planning R. |
+| m8 | adopted | 1, 4, 8 | |
+| m9 | adopted | 5.3 | |
+| m10 | adopted | 3.6 | A hand-over message only. After Eric's 2026-11-30 restatement, PR A ships no network qualifier, so the message says just that. |
+| m11 | adopted | 3.6 | The whole "network support labels" docs row goes with the qualifier. |
+| m12 | adopted | 5, 5.3 | K0 is a reporting arm and the first step of the diagnosis. |
+| m13 | adopted (header) | header | The rev 3.1 plans PR must land on `main` before the re-review. |
+| N1 to N7 | adopted | 3.7.1, 3.7.7, 5.3, 5.1, 3.7.11, 5.3, 8 | N7: PR A starts from 0e49aed29. |
+| N8 | adopted in the plan | 8 | `progress.md` still needs the matching edit and the branch names. |
+
+Also folded in, from Eric's restatement of 2026-11-30 ("we just dont want to have the library
+track nuisance estimators"): sections 0, 1, 3.6, 3.7.2, 3.7.6, 4, 6.1, 7, 8 and 9 drop the
+`in_sample_network` qualifier and its code from PR A and B.
