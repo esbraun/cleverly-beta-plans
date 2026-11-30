@@ -113,6 +113,9 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 109 | X54 Few-cluster intervals: part (l), cells for the other estimates below the default floors | claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan rev 1 `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands` 140 CPU-h, S-l2 `few-cluster-longitudinal-designs` 720, S-l3 `few-cluster-longitudinal-msm` 3,100; three PRs). Progress `rows/X54/progress.md` | cloud thread "Measure few-cluster floors for other estimates" | plan rev 2 (all 24 findings of review 1 adopted; scope widened to every estimate below the default floors; studies S-l1 750, S-l2 1,360, S-l3 3,860 CPU-h after a 2 CPU-h B1 confirmation); plan review 2 next |
 | 110 | X129 Nuisance-learner policy: labels and studies stop certifying nuisance learners; users judge theirs with library tools (Eric 11-29) | assessment and Opus review (`rows/X129/assessment.md`, `review.md`). Eric chose Path B with B2 (11-29), then no learner tracking at all (11-30, `guide/decisions.md`): X94 S-a and S-b stop, S-c is reduced. Plan rev 6 `rows/X129/plan.md` (three cleverly-tmle PRs: learner reading and certificates; B2; guard, label text, docs), reviews 1 to 4 adopted | thread "Assess dropping nuisance-learner support studies" | PR 1 implementation (four-valued learner reading, density keys, pins, survival gates) |
 | 111 | X130 Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `rows/X129/assessment.md` section 4 | plan rev 5 (`rows/X130/plan.md`: Part A point, Part B continuous dose, observation processes and clusters, Part C longitudinal, Part D the remaining result families; one PR each); sources read first-hand (`sources.md`), local reads in `sources-local.md`; reviews 1 to 4 remediated (`plan-review*.md`) | thread "Plan and build nuisance validation tools" | Opus plan review 5 of rev 5 |
+| 112 | X131 Survival nuisance calibration: censored PIT (D-calibration) of the fitted survival and censoring curves, global then local, then longitudinal and continuous-longitudinal forms; TMLE estimators; scope `rows/X131/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed (`rows/X130/split-review.md`) | none | Eric looks at the proposed split; then claim and plan Part A |
+| 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators; scope `rows/X132/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed | none | Eric looks at the proposed split; then claim and plan Part A |
+| 114 | X133 Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits; pilot and derivation gates; scope `rows/X133/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed | none | Eric looks at the proposed split; then claim and run the pilot |
 
 ## Study queue
 
@@ -132,7 +135,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X131**, **F43**, **Fix-21**, queue **67**, row order **112**. Take the next one and bump
+Next free: **X134**, **F43**, **Fix-21**, queue **67**, row order **115**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -225,6 +228,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-30 00:3x: X130 plan rev 3 remediates Opus plan review 2.
 - 2026-11-30 00:5x: X130 plan rev 4 remediates Opus plan review 3.
 - 2026-11-30 01:0x: X130 plan rev 5 remediates Opus plan review 4.
+- 2026-11-30 01:3x: X131, X132 and X133 opened as rows 112 to 114 from the X130 survey (`rows/X130/survey.md`), at Eric's ask for rows of nuisance-validation tools.
 - 2026-11-29 23:5x: X99 re-review 1b (1 major, doc wording) remediated @ 38180c13; PR 1 review closed; PR 2 (pre-node stage) started.
 - 2026-11-30 01:1x: X99 plan rev 6.2 for the X129 nuisance policy: learned cell N-sl (bespoke Super Learner, spline member, computed bound) becomes N-dl (default library); `G66.learned` dropped; in-sample rows read the shared Donsker gate; N-dl and ladder repriced by the PR 4 smoke.
 - 2026-11-30 00:xx: X129 plan rev 5 after four Opus reviews; PR 1 implementation next.
