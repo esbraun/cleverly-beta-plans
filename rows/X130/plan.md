@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 18, 2026-11-30
+Rev 19, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -75,7 +75,7 @@ What one data set can support is evidence of three kinds, and the tools are orga
 The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
 Python studies pass and are committed (project rule). The one exception is declared in advance:
 cell 1's P-mis agreement cells may be published red without blocking Part A when the separation
-rule beside them holds (section 5, cell 1, if Eric adopts it), and only on the terms declared
+rule beside them (both its parts) holds (section 5, cell 1, if Eric adopts it), and only on the terms declared
 there.
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
@@ -910,15 +910,18 @@ computation, and the declaration recomputes them.
     code's own refits (above), not by the tool, has a 95% interval that excludes 0 on the side the
     bias change predicts. A fail of either is the fallback below. The tool's own `Delta` is
     compared with the study code's on the same data sets, so a sign defect in the tool shows as a
-    disagreement and is diagnosed as a red cell, not absorbed by the fallback.
+    disagreement and is diagnosed as a red cell, not absorbed by the fallback. Rule (a cell 3
+    rule, run on the P-slow and P-ok tuning sets and the cell's data sets whether or not P-slow
+    qualifies): the 95% interval of the mean paired difference, tool `Delta(1/2)` less study-code
+    `Delta(1/2)`, over each set's data sets contains 0. A difference outside it turns cell 3 red
+    and is diagnosed before anything else in cell 3 is read.
   - P-slow's SE must not hide drift. The condition's purpose was recorded in rev 14's propensity
     note: the small-`k` propensity's SE ratio of 3.3 to 3.6 shrinks every `Delta` read in SE
     units. The condition is therefore the point SE ratio at `n = 1000`, cell 3's only `n`, at
     most the band's upper edge 1.15. It is the more permissive of the two readings of "usable"
     (the other, inside 0.85 to 1.15, was put to Eric with rev 16 and withdrawn with rev 17 as moot
-    on review 14's prediction; if P-slow qualifies only at an SE ratio below 0.85, that goes back
-    to him before the run,
-    below): it accepts a short SE, which raises `Delta` in SE units and so helps the positive
+    on review 14's prediction, below; if P-slow qualifies only at an SE ratio below 0.85, that goes
+    back to him before the run). It accepts a short SE, which raises `Delta` in SE units and so helps the positive
     control, and a real slow pipeline shows one too. Cell 3 prints P-slow's and P-ok's SE ratios
     beside their flag counts, and the docs say a short SE flags more readily.
   - Non-levers, pinned now: the drift tool's shares (1/2 and 1/4), its draw rule (5 to 40 draws,
@@ -939,8 +942,13 @@ computation, and the declaration recomputes them.
     quoted and no sensitivity rule. Until he answers, the code keeps the flag and the tuning runs
     as declared, and if the fallback triggers before he answers, Part A does not merge until he
     has. If drift ships as a reading, cell 3's counts at `tau` are printed as a description of the
-    reading's spread on P-slow and P-ok and gate nothing; the P-mis blind-spot sentence stays a
-    rule.
+    reading's spread on P-slow and P-ok and gate nothing; the P-mis blind-spot sentence and the
+    `Delta` comparison above stay rules. The text that changes if drift ships as a reading:
+    `_learner_assessment.py`'s drift `reading` (the "Flagged" and "Not flagged" clauses go) and
+    `would_show` (says what a `Delta(1/2)` interval beyond 0.1 SE suggests, with no verdict),
+    `LearnerCheck.flagged` (always `None` for drift), the `drift` row of `nuisance-learners.md`'s
+    table (its rule column reads "none; a reading"), the drift paragraph of `validation-methods.md`,
+    and 2.3's "Flag" heading.
   - P-mis and P-ins: the 5% lower bound of the fail probability (from the expected readings,
     above) is at least 0.95.
   - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
@@ -1065,38 +1073,49 @@ computation, and the declaration recomputes them.
    - Publication policy, declared before the first run: the study declares
      `publication_policy="reporting"` (method-benchmarking: a red scientific result is part of the
      declared evidence), since a red P-mis cell is the expected outcome.
-   - Separation rule and merge condition (put to Eric with rev 18, replacing rev 17's rule).
+   - Separation rule and merge condition (put to Eric with rev 18, revised in rev 19).
      Provenance, stated plainly: no doc makes a claim about how often the plasmode catches a
      misspecified pipeline (`nuisance-learners.md` says no theorem gives it). Rev 17 wrote a claim
-     and its level together after the pilot; review 15 found its stated source did not exist and
-     that it counted any non-pass, which a valid pipeline also shows. Rev 18 replaces it. The
-     event counted is the one the scope sentence calls evidence of a problem: a confident fail, a
-     licensed reading of either generator whose interval lies wholly outside its band. Rule, on
-     each of P-mis's four cells (L1 and L2 at `n = 1000` and 4000, 30 samples each) and pooled
-     over them (120 samples): (a) separation, P-mis's confident-fail share's two-sided 95%
+     and its level (0.8) together after the pilot; review 15 found its stated source did not exist
+     and that it counted any non-pass, which a valid pipeline also shows. Rev 18 changed the event
+     to confident fails and, in the same revision, lowered the recommended level to 0.5 without
+     saying so; review 16 found that the pilot's confident-fail figure was already known then
+     (about 6 of 7 samples, 95% interval 0.42 to 0.996), so the lower level offset the stricter
+     event. Rev 19 recommends no level from that history: it puts the stricter 0.8 first, as the
+     level first proposed, and shows both power curves below so the choice is made on them.
+   - The rule counts the event the scope sentence calls evidence of a problem: a confident fail,
+     a licensed reading of either generator whose interval lies wholly outside its band. On each
+     of P-mis's four cells (L1 and L2 at `n = 1000` and 4000, 30 samples each) and pooled over them
+     (120 samples), two parts: the separation part, P-mis's confident-fail share's two-sided 95%
      Clopper-Pearson lower bound lies above P-ok's upper bound in the same cell (80 samples; 320
-     pooled); and (b) a level, the pooled lower bound is at least `L`. `L` is Eric's to set, from
-     the tool's purpose: the docs will tell a user that a confident fail is strong evidence of a
-     problem, and `L` says how often a clearly misspecified pipeline must produce one for the check
-     to be worth running. The recommendation offered is `L = 0.5`, "catches a clearly misspecified
-     pipeline more often than it misses it", the least a check worth running must do; 0.8 is
-     offered as the stronger alternative, and holding Part A until every cell is green as the
-     third. The pilot's model (agreement 0.97 to 0.99) is not used to set `L`; the declaration
-     prints the rule's pass probability at true confident-fail rates of 0.5 to 0.95 so the
-     reader sees its power. Mutation control (c): every P-mis and P-ok interval widened to three
-     times its half-width, from the cell's own runs, must fail (a) or (b), since a tool that
-     never fails confidently separates nothing; and the nominal-tool control (a) above must fail
-     (a). Scope and fail branch: the rule reads the learned plasmode only. If it holds and no
-     defect is found, Part A merges with the agreement cells published red if they are, and the
-     docs state each cell's confident-fail and agreement rates. If it fails, Part A does not merge
-     with the learned plasmode's docs claim: either the plasmode is withdrawn from Part A (the
-     other tools merge, if Eric agrees) or the tool is redesigned under a fresh declaration. Until
-     he answers, the declaration carries the recommended rule.
+     pooled); and the level part, the pooled lower bound is at least `L`. Per cell, P-ok's upper
+     bound is 0.045 at 0 confident fails of 80 and 0.262 at 13, so P-mis needs 5 to 14 of 30. The
+     level part needs 105 of 120 at `L = 0.8` and 72 of 120 at `L = 0.5`. The level part's pass
+     probability against P-mis's true confident-fail rate (review 16):
+
+     | true rate | 0.5 | 0.55 | 0.6 | 0.65 | 0.7 | 0.75 | 0.8 | 0.85 | 0.875 | 0.9 | 0.95 |
+     | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+     | `L = 0.5` | 0.02 | 0.16 | 0.54 | 0.89 | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+     | `L = 0.8` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.02 | 0.27 | 0.57 | 0.86 | 1.00 |
+
+     `L` is Eric's to set, from the tool's purpose: how often a clearly misspecified pipeline must
+     produce a confident fail for the check to be worth running. Options: 0.8, 0.5, or holding
+     Part A until every cell is green. Until he answers, the declaration carries 0.8.
+   - Mutation control (c), built to fail the separation part with certainty: every P-mis and P-ok
+     interval is replaced by one that contains its whole band (from the cell's own readings), so
+     no reading fails confidently, P-mis's share is 0 and the separation part fails. The nominal
+     tool, control (a), has no confident fails either and must fail the separation part. Control
+     (b) is not read against the separation rule: its readability condition was set for the
+     agreement floor, and P-mis's confident-fail share with its bias at zero is not measured, so
+     its separation verdict is printed only.
+   - Scope and fail branch: the rule reads the learned plasmode only. If it holds and no defect is
+     found, Part A merges with the agreement cells published red if they are, and the docs state
+     each cell's confident-fail and agreement rates. If it fails, Part A does not merge with the
+     learned plasmode's docs claim: either the plasmode is withdrawn from Part A (the other tools
+     merge, if Eric agrees) or the tool is redesigned under a fresh declaration.
    - When the agreement rule is red, mutation control (b), which must fail that rule, cannot
      separate the real tool from the mutated one; its verdict is printed and is not read as
-     support. The separation rule above then carries the comparison, and control (b) is also read
-     against it: with bias read as 0, P-mis's confident fails must drop enough that (a) fails, where
-     control (b)'s readability condition holds.
+     support. The separation rule above then carries the comparison.
    - Printed with no rule, per law, `n` and generator: the mean reading of P-mis's failing reading
      (bias) and of P-ins's (SE ratio) over their samples, each with its 95% t-interval, beside the
      pipeline's true value from its direct simulation. The bias is printed three ways, since part
@@ -1143,7 +1162,8 @@ computation, and the declaration recomputes them.
      two-sided 95% Clopper-Pearson lower bound is at least 0.74 (review 5, N2). The control cannot
      pass by never flagging (review 2, M2).
    - P-ok (status: inside its bands): at most 19 of 200 flagged, so the two-sided 95%
-     Clopper-Pearson upper bound is at most 0.15.
+     Clopper-Pearson upper bound is at most 0.15. This and the P-slow rule are read only while
+     drift ships as a flag (True status, P-slow's fallback).
    - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
    - If P-slow did not qualify (True status, above), its rule is not read: its flag rate is
      printed with its interval, and the cell reads P-ok's ceiling and P-mis's blind spot. How the
