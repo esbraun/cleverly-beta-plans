@@ -166,3 +166,4 @@ One dated entry per step, newest last.
   the declared formula, 54 with every per-draw cost scaled by 1.4; the larger, 54, is declared.
   Next: the declaration commit on `claude/x81-pr3`, then the declared run on four cloud runners
   (`runner-brief-pr3-run.md`).
+- 2026-11-30 01:1x: Path B (X129) check: the repeats study run and PR 4 need no change. Every AI support row reads `mechanism_learner` ("parametric" or "known") and `reduced_learner = "fixed_basis"`. The fixed basis is the library construction the interval theory needs. The parametric pin is a learner certificate on cross-fit rows and the Donsker condition on in-sample rows. X129's re-key covers all AI rows, including PR 2's two and PR 3's repeats rows, which are keyed like the existing ones until then.
