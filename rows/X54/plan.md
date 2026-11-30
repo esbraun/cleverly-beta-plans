@@ -302,8 +302,9 @@ known mechanisms, the `GLM` classifier of the ratio route) are the estimator-iso
 parametric arm that X129 keeps for validating an estimator; they certify the estimator at those
 counts, not the learner, and a fit with any other learner reads the same floor. The one learner
 read on these fits stays the existing few-cluster regime gate (`adaptive_nuisance`, X54 (h)),
-which X129 keeps as an estimator condition; this row neither widens nor narrows it, and its
-re-keying (the default-library cells) belongs to X129's Path B plan, not here.
+which X129 keeps as an estimator condition without its default-library exception (Eric
+2026-11-30: X129 removes `adaptive_nuisance_shortfall` and the default-library cells). No part of
+this row reads that exception, so the removal changes no floor, study or test here.
 
 Finite-sample behaviour of the $t_{J-2}$ interval is what differs by kind: a contrast cancels part
 of a cluster effect, an arm mean carries it in full (plan JK 2; inference.md 674-680), an ATT
@@ -902,7 +903,7 @@ clustered floor-family fits, and changes the floor a summary names.
   updates every hit.
 - `docs/roadmap.md`: X54 row (l)'s request becomes "cells for the estimates of the floor families
   below 40 clusters", and it is deleted when S-l3 registers (it narrows as S-l1 and S-l2 register);
-  X54 keeps part (h), so it stays in the roadmap; its wording on the default library is re-keyed by X129's Path B plan, not this row. The 1.3 items without theory join F28's prose as
+  X54 keeps part (h), so it stays in the roadmap; its default-library exception is removed by X129, not this row. The 1.3 items without theory join F28's prose as
   named gaps (the cluster-level limiting-rule condition). The owner rows and prose (616-617,
   493-531); F28's floor prose (2540-2556) and measured-limit table gain the raised floors;
   `roadmap-delivered.md` gains (l).
