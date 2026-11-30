@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 21, 2026-11-30
+Rev 22, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -514,7 +514,7 @@ restatement leaves a step open (`sources-local.md` sec. 2).
     so `_LONGITUDINAL_READINGS` drops `subset` too. SequentialIPW (cell B2) rejected 0.085, but
     its SE ran 11% short there, so it is not a clean case. `_subset_record` takes
     `reading_only`, which `refute.py`'s point and longitudinal path always sets; only the
-    continuous-time survival path keeps a subset verdict, until its pilot (running) reads it. The refuter-calibration study's artifacts
+    continuous-time survival path keeps a subset verdict: its pilot (rev 22; a variant law whose cause hazards gain `0.3 X3^2` and `0.5 |X3|`, the default `ContinuousSurvivalTMLE` valid there over 400 fits) rejected 22 of 200 data sets, 0.11 with a 95% interval of 0.070 to 0.162, which contains the row's stated 0.080 to 0.095, so no excess is confirmed and the verdict stays. The refuter-calibration study's artifacts
     are not regenerated: its subset size and power cells stay registered as readings of that
     law.
 - The `refute` default stays 20 refits at one fraction. The subsample is of units, or of clusters
@@ -1254,8 +1254,8 @@ the framing of `nuisance-learners.md` (review 5, m3).
   `learned_law` and the tuple `subset_fraction`. The subset sentence (`:72-75`, "the pass or fail
   still reads the largest share") says instead that a tuple prints a reading at each fraction with
   no pass or fail, and that the scalar gives a pass or fail only on the fits whose rows still
-  license it (point and longitudinal fits get a reading, section 2.2; the continuous-survival rows
-  are read by their running pilot, and the sentence follows its result).
+  license it (point and longitudinal fits get a reading, section 2.2; the continuous-survival rows keep
+  their verdict, since their pilot confirmed no excess).
 - User guide `methods-learners.md`: a new section "Choosing and checking learners", which X129
   asked for. It leads with `learners()` and says what each check can and cannot show, including
   drift's blind spot and the plasmode's limit. The limit is stated with cell 1's printed readings
