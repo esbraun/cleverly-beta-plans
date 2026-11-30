@@ -49,3 +49,4 @@ One dated entry per step, newest last.
 - 2026-11-30: rev 6 merged (#1111); Opus plan review 6 (`plan-review-6.md`: 0 blocking, 1 major); plan rev 7 adopts every finding.
 - 2026-11-30: Eric adopted the P-mis separation rule with `L = 0.8` (at least 105 of 120 confident fails pooled); plan rev 23 records it. The drift flag-or-reading question is still open.
 - 2026-11-30: Eric chose that drift ships as a reading, no flag, if P-slow cannot reach its flag target (the expected outcome); plan rev 24 records it.
+- 2026-11-30: phase 0 done on both laws (no failed draws). L2 takes slope 0.5. P-ok holds its bands everywhere; its nominal-tool witness holds on L2 at `n = 1000` (1.077) and falls short on L1 (1.044). Retuning P-ok's folds was piloted and gives no P-ok that does both; rev 25 reads control (a) against P-ok's fidelity on L2 only and keeps it against the agreement and separation rules everywhere.

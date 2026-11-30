@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 24, 2026-11-30
+Rev 25, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -963,10 +963,31 @@ computation, and the declaration recomputes them.
     whatever the law: at each law and `n`, at least one reading's true value is at least `1.5 delta_k`
     from its nominal value (cell 1 defines `delta`). On the tuning runs the SE ratio (1.09 to 1.11
     at `n = 1000`, against 0.075) and the bias (-0.12 SD at `n = 4000`, against 0.11) carry it.
-    The witness is part of P-ok's entry condition at `n = 1000` on each law. At `n = 4000` it is
-    close (1.07 times `1.5 delta`, from a bias with SE 0.058 SD at 300 draws), so it is checked on
-    the `R = 20,000` run and is not an entry condition there: where it falls short, the nominal
-    control in that cell is printed and not read, and the declaration says so.
+    The witness was declared as part of P-ok's entry condition at `n = 1000` on each law. At
+    `n = 4000` it was close (1.07 times `1.5 delta`, from a bias with SE 0.058 SD at 300 draws), so
+    it is checked on the `R = 20,000` run and is not an entry condition there: where it falls
+    short, the nominal control in that cell is printed and not read, and the declaration says so.
+  - Phase 0 results (2026-11-30, `R = 20,000` for P-ok and 2000 for the others, no failed draws;
+    `/mnt/project-files/x130/phase0/`). L2's screen failed at slope 0.4 (P-ok) and passed at 0.5,
+    and every pipeline's entry holds on L2 at slope 0.5. P-ok holds its bands on both laws at both
+    `n`. Its witness holds on L2 at `n = 1000` (SE ratio 1.077 against 1.075, interval 1.066 to
+    1.088) and falls short on L1 at `n = 1000`: bias 0.013 SD, SE ratio 1.044 (1.034 to 1.055),
+    coverage 0.949, each closer to nominal than `1.5 delta`. The tuning figures quoted above (1.09
+    to 1.11) were 300-draw readings, whose interval is about +-0.08; they did not measure the true
+    value. At `n = 4000` the witness falls short on both laws (SE ratio 0.977 and 0.990).
+  - Retuning P-ok for L1 was piloted (L1, `n = 1000`): two TMLE folds instead of five read an SE
+    ratio of 1.146 (1.125 to 1.168, 6000 draws), whose interval would cross the band's 1.15 edge;
+    three folds read 1.075 (1.042 to 1.110, 2000 draws), at the witness's edge. Neither gives a P-ok
+    that both holds its bands and carries the witness, and a law change would rerun every
+    pipeline. Rev 25 therefore applies the `n = 4000` treatment to L1 at `n = 1000`, stated
+    plainly as a change made after phase 0: on L1, control (a) is printed against P-ok's fidelity
+    rule and not read, and the declaration says why. The witness is read where it holds, L2 at
+    `n = 1000`, and control (a) must fail P-ok's fidelity rule there. What this loses: on L1, a
+    tool that reports nominal readings would pass P-ok's fidelity rule, so P-ok's fidelity on L1
+    shows the tool raises no false alarm on an adequate pipeline, not that it tracks that
+    pipeline's departures from nominal. Control (a) must still fail the P-mis and P-ins agreement
+    rules and the separation rule on every law and `n`, so the nominal tool is caught on L1 by
+    those.
   - Why P-ok's entry is not a tighter margin or `p_hat_ok`. Rev 7.1 asked for a 5% lower bound of
     `p_hat_ok`, the both-generator pass probability, of at least 0.7: about 0.84 per generator,
     against 0.904 per generator (0.818 for both) for an ideal pipeline. Tuning found no pipeline
@@ -1019,7 +1040,8 @@ computation, and the declaration recomputes them.
      generator's own rate (about 0.0015) is printed beside it.
    - Mutation controls, from the cell's own runs with no new fits. (a) Nominal tool: every reading
      replaced by its nominal value with the sample's own interval width. It must fail P-ok's
-     fidelity rule at each `n` (P-ok's witness, above) and the P-mis and P-ins agreement rules.
+     fidelity rule where P-ok's witness holds (L2 at `n = 1000`, True status) and the P-mis and
+     P-ins agreement rules on every law and `n`; against P-ok's fidelity elsewhere it is printed.
      (b) Truth replaced by the mean of the plasmode's own refits, so bias reads 0: it must fail the
      P-mis agreement rule. That holds while P-mis's fail share with its bias at zero stays below
      about 0.7 (at 0.85 the control would pass about half the time; on L1 the share is 0.31 at
