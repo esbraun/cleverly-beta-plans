@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X134 (closed 2026-11-30)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 115 | X134 Docs for the nuisance-learner policy (Eric 2026-11-30) | claimed; docs-only, `rows/X134/scope.md`; cleverly-tmle #956 open (reviewed, no blockers or majors); state in `rows/X134/progress.md` | thread "Rewrite docs for nuisance policy" | merge #956 on green, close row; drop the verdict-exception sentence after X129 PR 4 |
+
 ### X11 (b2)(1) (closed 2026-11-30)
 
 | order | row | status | owner | next step |

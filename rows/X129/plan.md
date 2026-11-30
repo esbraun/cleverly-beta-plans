@@ -1,6 +1,6 @@
 # X129 plan: Path B with B2
 
-Rev 8 sets PR 3 against cleverly-tmle main `6fa71f100`, after PR 2 merged as #941: the guard lives in `fit_learner`, so every route that passes groups is covered (3.1), and the supported reason avoids the summary's internal terms and leaves a point-only estimate alone (3.2). Rev 7 adds Eric's 2026-11-30 decisions to PR 2: the few-cluster default-library exception goes (2.5), and the AdaptiveIPTW mechanism key reads known or estimated (2.6). PR 1 merged as cleverly-tmle #933 and its review follow-up as #938. Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+Rev 9.1 adopts plan review 5 (`plan-review-5.md`). Rev 9 adds PR 4: validation verdicts stop pinning their studies' learners, and keep the in-sample Donsker gate (Eric, 2026-11-30). Rev 8 sets PR 3 against cleverly-tmle main `6fa71f100`, after PR 2 merged as #941: the guard lives in `fit_learner`, so every route that passes groups is covered (3.1), and the supported reason avoids the summary's internal terms and leaves a point-only estimate alone (3.2). Rev 7 adds Eric's 2026-11-30 decisions to PR 2: the few-cluster default-library exception goes (2.5), and the AdaptiveIPTW mechanism key reads known or estimated (2.6). PR 1 merged as cleverly-tmle #933 and its review follow-up as #938. Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
 review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
 minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
 minors; verdict amend then implement). Eric decided on
@@ -386,6 +386,132 @@ cross-fitted readings stay in the limits as information.
 - `roadmap.md`: X94's open-limits entry.
 - `python -m tests.docs_impact --worktree` decides the rest.
 
+## PR 4: validation verdicts stop pinning their studies' learners
+
+Eric chose this on 2026-11-30 ("Yes, as X129 PR 4", decision card). Checked against cleverly-tmle
+main `4c88b248f`.
+
+### 4.1 What pins learners today
+
+`VERDICT_EVIDENCE` (`src/cleverly/validation/_interpretation.py`) has 76 rows. The 6 exact
+`generated_outcome` and `plasmode` rows pin nothing. The other 70 restrict
+`CalibrationScope.learners` to the fingerprints of their study's learners:
+
+| rows | instrument | learners pinned |
+| --- | --- | --- |
+| `_point_rows` (12) | placebo, subset, negative-control outcome | `LinearRegression()`, `LogisticRegression(C=inf)`; the T3 placebo row pins a `HistGradientBoostingClassifier`, the one measured adaptive-learner cell (placebo only) |
+| `_longitudinal_rows` (20) | placebo, subset, negative-control outcome | `GLM()`, `GLM(family='gaussian')` |
+| `_band_rows` (2) | placebo | `LinearRegression()`, `QuadraticLogistic()`, `GLM()` |
+| `_continuous_survival_rows` (2) | placebo, subset | the Cox hazard libraries and `treatment=default` |
+| `_sg_rows` (7) | `evalue_limit`, `ovb_limit` | parametric logistic fits |
+| `_lr_rows` (8) | learned-rule `ovb_limit` | parametric logistic fits, plus `rule_learners` and `intermediate_learners` |
+| `_sh_rows` (2) | `msm_bound_limit` | `LinearRegression()`, `LogisticRegression(C=1e6)` |
+| `_tilt_rows` (17) | `missingness_tilt_interval` | parametric logistic fits |
+
+The axis is read in `CalibrationScope.mismatches` ("a learner outside those studied"),
+`CalibrationScope.describe`, `plain_scope` ("the learners studied") and `plain_mismatches`. The
+coverage audit counts "axis learners is unrestricted" as a problem and puts
+`configuration.learners` in the combinations each row must cover. `marginal_sensitivity_bounds`
+adds a `custom_learners` feature (`sensitivity/marginal.py:1367`) for a caller's quantile or tail
+learner, which no row covers. `omitted_variable.py:1247` and `_structural_refute.py:260` only record
+fingerprints.
+
+### 4.2 The change
+
+- **Bug first.** `_point_nuisance_learners` appends the raw `intermediate_learner`
+  (`_support.py:1097`), so an unset one reads as the default library and therefore adaptive, while
+  the fit falls back to the treatment learner (`tmle.py:2442-2446`). Resolve the fallback as the fit
+  does, with a nonzero witness: an unset intermediate beside a parametric treatment learner reads
+  parametric.
+- Remove the `learners` axis from `CalibrationScope` and its four readers, and its term in the
+  coverage audit. Remove `intermediate_learners`: its `{None}` pin is redundant, because an
+  intermediate is a feature and already sits in the rule name (`omitted_variable.py:1685,1727`).
+- **Rule learners.** Keep `rule_learners` for a rule learner other than `plug_in`: such a learner
+  picks the rule whose value is the estimand. The `plug_in` rule is the argmax of the fit's own
+  outcome regression (`interventions/learned.py:382,999-1006`), so with the outcome pin gone it is
+  unpinned. That is right for the fold-evaluated value targets, which are data-adaptive. For
+  `learned_rule+optimal_rule`, coverage also needs the rule to converge and a margin condition. The
+  row's sentence states both as the analyst's conditions, as the support labels state the rate
+  condition. No learner is pinned.
+- Remove the `custom_learners` feature from `marginal.py`, so the SH rows cover any quantile and
+  tail learner.
+- Keep `FitConfiguration.learners` and `learner_fingerprint` as a record. Study artifacts store it,
+  and `omitted_variable.py` uses the fingerprint as provenance. A record is not a gate.
+- **The theory gate stays, as in B2.** Add `FitConfiguration.in_sample_adaptive`, read from what
+  the fit's own label reads, so the verdict and the label share one source. Each family adapter
+  supplies it:
+  - point and mediation fits: `IN_SAMPLE_ADAPTIVE` in the qualifiers of the recorded support key;
+  - longitudinal fits: the same qualifier, which the longitudinal key reads through
+    `_longitudinal_nuisance_learners(..., known_factors)`;
+  - continuous-time survival fits: `donsker()` over the hazard and censoring libraries, as the
+    engine reads it (`survival/engine.py:1785`);
+  - structural fits: no flag; their in-sample guard is the `adaptive_baseline_plugin` inference
+    status (`longitudinal/structural.py:2205-2210`), which the rows' inference axis already reads.
+
+  A row whose cells ran in sample gains the mismatch "an in-sample fit with a learner outside the
+  Donsker classes". A cross-fitted fit reads a row's verdict with any learner.
+- **Plug-in baselines.** On the 9 in-sample longitudinal rows of SequentialGComputation,
+  SequentialIPW and ParametricGFormula, a Donsker but misspecified learner (`LassoCV`) passes the
+  new gate. These estimators need a correct specification, and the inference axis catches it:
+  `adaptive_baseline_plugin` (`longitudinal/estimator.py:4938`) is outside every row. A test pins
+  this backstop.
+- **Row sentences.** 34 row sentences say "Another law or learner is not covered" or the like
+  (`ovb_limit` 13, `evalue_limit` 2, `msm_bound_limit` 2, `missingness_tilt_interval` 17). Each
+  becomes "Measured with parametric nuisance fits. Another learner is covered under the rate
+  condition, which no cell measured." Subset and negative-control-outcome rows say the same: their
+  size can move with the second-order remainder, and no adaptive-learner cell measured it. The
+  placebo rows need no such sentence, because the placebo null uses the empirical marginal
+  (`refute.py:5767`).
+- **Overlapping point rows.** Without learners, the T2 and T3 placebo rows overlap: T3 differs
+  only by `min_event_count_min` (51 against 54), and `resolve` takes the first covering row. Fold
+  T3 into T2 as a second piece of evidence, the booster cell, and keep T2's bound of 54.
+
+### 4.3 What moves
+
+No study reruns, and no threshold changes. The study CSVs keep their `learners` column. A
+cross-fitted fit with a learner outside a row's study, or an in-sample fit with Donsker learners,
+gains the row's verdict where it read descriptive before. Point rows pin 5 folds, so an in-sample
+point fit still mismatches on cross-fitting. The tutorial asserts at `collaborative_tmle.py:317` and
+`survey_nonresponse.py:404` lose the learner phrase and keep "no out-of-fold predictions". No
+notebook quotes the learner phrases. The churn is counted before the PR opens.
+
+### 4.4 Tests
+
+- A cross-fitted fit with a random forest reads a row's verdict.
+- An in-sample fit with a forest gets the Donsker mismatch, and the same fit with `LassoCV` does
+  not. The mutation control patches `donsker`.
+- An in-sample `SequentialGComputation` fit with `LassoCV` stays descriptive through the inference
+  axis.
+- The intermediate fallback witness from 4.2.
+- A cross-fitted fit with a learner that has no `get_params` reads the verdict.
+- The coverage audit passes with no learners axis, and the T2 row covers a fit at 54 events.
+- `marginal_sensitivity_bounds` with a caller quantile learner matches its row.
+- Rewrite the tests that read the axis: `test_refutation_gate.py`,
+  `test_marginal_bound_limit_registry.py:141`, `test_sensitivity_limit_coverage_registry.py:175`,
+  `test_learned_rule_ovb_limits_registry.py:225,253,296`,
+  `test_refuter_calibration_continuous_survival_registry.py:109,216`,
+  `test_refuter_calibration_longitudinal_registry.py:135`,
+  `test_longitudinal_fit_configuration.py:123`, `test_continuous_survival_refute.py:602`,
+  `test_check_summaries.py:251`, the refuter and mediation design tests, and the two tutorial
+  asserts. A new test module joins `tests/tiers.py`.
+
+### 4.5 Docs
+
+`validation-methods.md` (the axis list near line 4232, and "the learners studied"),
+`method-evidence/marginal-bound-limit-coverage.md` (the `custom_learners` limit), the method-evidence
+pages whose limits name a pinned learner set as a coverage condition, `scope-and-refusals.md`, and
+`longitudinal-tmle.md`. Let `python -m tests.docs_impact` decide the rest, and run `nox -s docs`.
+Tell the X134 docs thread when the PR merges.
+
+Two edits the X134 docs thread handed over (cleverly-tmle #956 merged): delete the "open
+exception" sentence under "Support labels do not track nuisance learners" in
+`docs/architecture-invariants.md`, which points at `validation-methods.md#refutation-operations`. In
+`docs/user-guide/learned-rules.md`, write the OVB limits condition without naming the study's
+logistic models.
+
+Plan review 5 (`plan-review-5.md`, Opus, on the first draft of this section): amend, then
+implement. Its 6 majors and 10 minors are folded in above.
+
 ## Plans-side changes
 
 - `guide/studies.md`: an estimator study fits a correctly specified arm and, where its claim
@@ -425,10 +551,9 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
 As of 2026-11-30 20:10 UTC:
 
 - PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941.
-- PR 3 is cleverly-tmle #954, branch `claude/project-thread-fkq1le`. An Opus review found no
-  must-fix items, and its should-fix items are applied. `origin/main` was merged in at `3e14fe937`
-  (one conflict in `learners/_fitting.py`, with X94's `file_fit`, resolved by keeping both). Next:
-  merge on green CI as a merge commit, then tell the X134 docs thread that PR 3 landed.
+- PR 3 merged as cleverly-tmle #954 (merge commit `4c88b248f`, 2026-11-30). A CI fix carried the
+  support record in the RW3 restamp mutant of `tests/unit/test_oat_repeated_stack.py`. The X134
+  docs thread was told it landed.
 - PR 4, decided by Eric on 2026-11-30 (decision card): validation verdicts stop pinning the learners
   their studies used. The pins are `CalibrationScope.learners` in
   `src/cleverly/validation/_interpretation.py` (about 12 rows: `ovb_limit`, `evalue_limit`,
@@ -437,4 +562,6 @@ As of 2026-11-30 20:10 UTC:
   a problem. Also see the `custom_learners` feature at `marginal.py:1366` and
   `validation-methods.md:4232`. Not yet planned. A plan section, an Opus review, a PR, and a
   message to the X134 docs thread when the pins are gone.
+- PR 4 is planned in its section above (plan rev 9.1, review 5 adopted). Next: the
+  implementation on a fresh branch from main, starting with the intermediate fallback bug.
 - Close X129 when PR 4 merges.
