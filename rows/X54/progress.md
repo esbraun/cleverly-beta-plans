@@ -30,3 +30,5 @@ One dated entry per step, newest last.
     - make the `few-cluster-arm-means` verdict and interval-screen recomputation fast enough to drop the two ci-budget allowances;
     - add a VerificationBudget for `few-cluster-floor-tmle`.
   - Next: step 5 (S-l1).
+- 2026-11-30 21:3x: PR 1 merged (cleverly-tmle #949). Next: step 5, S-l1 (check the two items in the previous entry first).
+- 2026-11-30 22:1x: S-l1 started. The two hand-off items are checked (`diag/l-step3/`): every "probe in step 3" composition computes with clusters and reads `unmeasured_estimand_plugin` at floor 40, so 1.1's refused list is unchanged. The dose-law pilot must check the package GLM classifier (refused as singular on the probe's law). Review 5's m2 is in the code but lacks its test-1 witness; m1 and m3 land in S-l1 and S-l2 code. S-l1's first commit on cleverly-tmle `claude/project-thread-9wjk78` adds `kind_floor`, `transfer_floor` and the sizing helpers with their tests. Next: the remaining point laws and pins (test 10), then the module.

@@ -1,0 +1,36 @@
+point classifier xfit=False        ey_policy[+0.5]                          unmeasured_estimand_plugin     floor=40 reason=no study
+point classifier xfit=False        ey_policy[up]                            unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point classifier xfit=False        ate_policy[up vs +0.5]                   unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point classifier xfit=True         ey_policy[+0.5]                          unmeasured_estimand_plugin     floor=40 reason=no study
+point classifier xfit=True         ey_policy[up]                            unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point classifier xfit=True         ate_policy[up vs +0.5]                   unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=False           ey_policy[+0.5]                          unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=False           ey_policy[up]                            unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=False           ate_policy[up vs +0.5]                   unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=True            ey_policy[+0.5]                          unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=True            ey_policy[up]                            unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+point density xfit=True            ate_policy[up vs +0.5]                   unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle classifier folds=1           ey_regimen[natural]                      unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=1           ey_regimen[shift]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=1           ey_regimen[half]                         unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle classifier folds=1           ate_regimen[shift vs natural]            unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=1           ate_regimen[half vs natural]             unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle density folds=1              ey_regimen[natural]                      unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=1              ey_regimen[shift]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=1              ey_regimen[half]                         unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle density folds=1              ate_regimen[shift vs natural]            unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=1              ate_regimen[half vs natural]             unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle msm node policy folds=1      msm_regimen[(intercept)]                 unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle msm node policy folds=1      msm_regimen[dose]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle classifier folds=4           ey_regimen[natural]                      unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=4           ey_regimen[shift]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=4           ey_regimen[half]                         unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle classifier folds=4           ate_regimen[shift vs natural]            unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle classifier folds=4           ate_regimen[half vs natural]             unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle density folds=4              ey_regimen[natural]                      unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=4              ey_regimen[shift]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=4              ey_regimen[half]                         unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle density folds=4              ate_regimen[shift vs natural]            unmeasured_estimand_plugin     floor=40 reason=outside the measured designs
+ltmle density folds=4              ate_regimen[half vs natural]             unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle msm node policy folds=4      msm_regimen[(intercept)]                 unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
+ltmle msm node policy folds=4      msm_regimen[dose]                        unmeasured_estimand_plugin     floor=40 reason=outside the measured magnitudes
