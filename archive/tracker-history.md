@@ -460,6 +460,19 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X81 (closed 2026-11-30)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 100 | X81 AdaptiveIPTW follow-ups | claimed 2026-11-29; roadmap X81 (a) to (d) and the fold-mechanism cache. Plan rev 5.3 `rows/X81/plan.md`, plan review done (five PRs: cache, (b), (a), (c), (d); studies `adaptive-iptw-repeats`, sized by `per_arm_replicates` over 7 cells from a two-stage sizing input of 4,000 (+20,000 if needed, rev 5.3) fresh paired frames, expected R about 16,000, about 68 CPU-h total at planning, ceiling 212, four cloud runners and `adaptive-iptw-regime-missing-crossfit` (1 CPU-h), cloud); reviews 1 to 5 (`plan-review.md`, `-2.md` to `-5.md`) all adopted, review 5 implement; WP302 read first-hand (`sources.md`, plans #934); Eric decided Q1 (2026-11-29): (c) and (d) ship with unit tests, no study | cloud thread "Plan rank 15 rows X81, X80, X75" | PRs 1, 2, 5 merged (cleverly-tmle #893, #902, #910). PR 3 (a) on `claude/x81-pr3`: code and declared study pushed; sizing stage 2 raised to 20,000 frames (plan rev 5.3) and under review; then sizing on cloud runners. Then PR 4 (c), cleanup, close-row |
+
+- 2026-11-29 00:1x: feature rank 15 claimed: rows 100 (X81), 101 (X80), 102 (X75) opened; the three touch separate estimators, so they plan in parallel threads.
+- 2026-11-29 01:5x: Eric decided X81 Q1: parts (c) and (d) ship with unit tests only, no study (decision card).
+- 2026-11-29 06:3x: X81 plan done: rev 1 to 5.1 through five reviews (majors in reviews 1 to 4, all adopted; review 5 implement); implementation of PR 1 (cache) next.
+- 2026-11-29 06:5x: X81 PR 1 (cache) implemented on cleverly-tmle `claude/project-thread-ej9y71` @ 9633cb2 (plus 432070a, a Super Learner NaN-treatment pre-fit fix); implementation review started.
+- 2026-11-29 07:xx: X81 PR 1 implementation reviewed twice (review 1: 1 major, the untasked SuperLearner three-arm crash, fixed; review 2: merge); opened as cleverly-tmle #893.
+- 2026-11-29 09:xx: X81 PR 2 (b) implemented on `claude/x81-pr2` with its study declared; implementation and design reviews remediated (b3505bc4e); design review 3 running.
+
 ### X54 (closed 2026-11-29)
 
 | order | row | status | owner | next step |
