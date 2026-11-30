@@ -446,7 +446,7 @@ tutorial and test fit whose verdict moves, and why.
 - A cross-fitted fit with a random forest reads a row's verdict.
 - An in-sample fit with a forest gets the Donsker mismatch, and the same fit with `LassoCV` does
   not. The mutation control patches `donsker`.
-- A cross-fitted fit with a learner whose `fit` names no `get_params` reads the verdict: the gate
+- A cross-fitted fit with a learner that has no `get_params` reads the verdict: the gate
   never reads a fingerprint.
 - The coverage audit passes with no learners axis, and a row that restricts `rule_learners` keeps it.
 - `marginal_sensitivity_bounds` with a caller quantile learner matches its row.
