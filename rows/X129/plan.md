@@ -548,20 +548,24 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
 
 ## Status and handoff
 
-As of 2026-11-30 20:10 UTC:
+As of 2026-11-30 (evening UTC):
 
-- PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941.
-- PR 3 merged as cleverly-tmle #954 (merge commit `4c88b248f`, 2026-11-30). A CI fix carried the
-  support record in the RW3 restamp mutant of `tests/unit/test_oat_repeated_stack.py`. The X134
-  docs thread was told it landed.
-- PR 4, decided by Eric on 2026-11-30 (decision card): validation verdicts stop pinning the learners
-  their studies used. The pins are `CalibrationScope.learners` in
-  `src/cleverly/validation/_interpretation.py` (about 12 rows: `ovb_limit`, `evalue_limit`,
-  `msm_bound_limit`, `missingness_tilt_interval`, the refutation rows and others). The scope check
-  is near line 2393, and the coverage audit near line 2524 counts "axis learners is unrestricted" as
-  a problem. Also see the `custom_learners` feature at `marginal.py:1366` and
-  `validation-methods.md:4232`. Not yet planned. A plan section, an Opus review, a PR, and a
-  message to the X134 docs thread when the pins are gone.
-- PR 4 is planned in its section above (plan rev 9.1, review 5 adopted). Next: the
-  implementation on a fresh branch from main, starting with the intermediate fallback bug.
-- Close X129 when PR 4 merges.
+- PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941. PR 3 merged as #954 (merge
+  commit `4c88b248f`).
+- PR 4 is implemented on cleverly-tmle branch `claude/project-thread-fkq1le` (pushed, main merged
+  in). It does section 4.2 and adds one change the plan did not foresee: a `coarsened` flag on
+  `FitConfiguration` and `CalibrationScope` (missing outcome on a point fit, censoring on a
+  longitudinal or structural fit). The learner fingerprints were the only thing that kept a
+  missing-outcome fit off rows whose cells recorded every outcome. An all-logistic
+  missing-outcome fit was already covered on main, and the survey-nonresponse tutorial exposed
+  it. Rows set `coarsened=False` except the tilt rows, the SG `O1` response row and the
+  longitudinal `L1` survival rows. The audit checks it like `in_sample_adaptive`.
+- The T3 placebo row folds into T2 (point registry: 8 rows after main withdrew the point subset
+  rows). The section 4.4 tests are in `tests/unit/test_in_sample_donsker_gate.py`. A learner with
+  no `get_params` is refused at fit by the PR 3 guard, so a spline pipeline stands in for it.
+  The section 4.5 docs and the two X134 edits are done. Checks passed: ruff, mypy, prose,
+  `docs_impact`, the slow refits of three tutorials.
+- Next: the fast suite and `nox -s docs`, the Opus code review, the PR (body draft in the PR),
+  merge on green as a merge commit, and a message to the X134 docs thread. Then close X129.
+- Follow-up outside X129: the point and band refuter rows leave `weighted` unrestricted. That was
+  true on main too, so whether weighted fits belong in those rows is a separate scope question.
