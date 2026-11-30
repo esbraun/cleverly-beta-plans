@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 28, 2026-11-30
+Rev 29, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -162,7 +162,8 @@ gains a conditional-density generator for a continuous dose (modified treatment 
 point shifts), the frozen observation models of the existing plasmode (missing outcome, missing
 treatment, intermediate), and clustered resampling with a learned random intercept; the
 calibration check gains the probability integral transform of a fitted dose density [10] and the
-balance check of a density ratio (section 2.5.2). Part B's design is stated here at the level of
+balance check of a density ratio (section 2.5.2). Part B also lifts Part A's continuous-dose
+refusal (rev 28), so `learners()` and the ladder run on a dose with these checks. Part B's design is stated here at the level of
 its laws and readings; it gets a plan revision with its own review before its implementation
 starts, because its density generator is a design fork of its own.
 
@@ -202,22 +203,22 @@ law has no standard construction is refused there with its reason.
   `assessment.py:1416`, not `_method_gated`'s `INVALID_DECLARATION` (review 6, M1, m1, N5). The EP
   learner of `effect_modification` is assigned in Part D's plan, which states whether it is a TMLE
   under the decision.
+- In Part A, on a continuous dose, alone or as a component of a vector treatment (rev 28):
+  `learners()` and the tuple `subset_fraction` refuse with `IMPLEMENTATION_GAP`, roadmap X130, text
+  "<request> refuses a fit with a continuous dose: the learner tools for a continuous dose are Part B of X130"; the `learners` capability row
+  carries the same record. A dose's mechanism is a density or a ratio, whose checks are Part B's.
+- On an `LTMLE`, `SDR` or `IPSI` fit (its survival variants included) before Part C, and on a Part D family before Part D: `IMPLEMENTATION_GAP`,
+  roadmap X130, text "the learner tools for <family> are Part <C or D> of X130". Each part removes
+  its refusals.
 - The bullets on `learned_plasmode` and `LearnedLaw` below are A3's record (rev 27); Part A ships
   none of them, and `refute` rejects `learned_plasmode` as an unknown test.
 - `learned_plasmode` and `LearnedLaw.fit` on a weighted fit: `IMPLEMENTATION_GAP`, roadmap X82, the
   reason of the existing plasmode (`refute.py:2200-2201`): "rows drawn from the unweighted
   empirical law that keep their weights describe a mixed law." A learned law does not change it.
-- In Part A, on a continuous dose, alone or as a component of a vector treatment (rev 28):
-  `learners()` and the tuple `subset_fraction` refuse with `IMPLEMENTATION_GAP`, roadmap X130, text
-  "the learner tools for continuous-treatment are Part B of X130"; the `learners` capability row
-  carries the same record. A dose's mechanism is a density or a ratio, whose checks are Part B's.
 - (A3's record.) In Part A, on a continuous treatment, an observation process or a clustered fit:
   `IMPLEMENTATION_GAP`, roadmap X130, text "the learned law for <this structure> is Part B of X130;
   until it ships, the declared-process plasmode (`tests=("plasmode",)`) runs on this fit." Part B
   removes these.
-- On an `LTMLE`, `SDR` or `IPSI` fit (its survival variants included) before Part C, and on a Part D family before Part D: `IMPLEMENTATION_GAP`,
-  roadmap X130, text "the learner tools for <family> are Part <C or D> of X130". Each part removes
-  its refusals.
 - With smoothed covariates, a known treatment mechanism that varies with a continuous covariate,
   and a `known_score` ATT or ATC with such a mechanism: `INVALID_DECLARATION`, text "a known
   mechanism is recorded per row of the data, and a smoothed covariate is a new point where that
@@ -606,8 +607,8 @@ What it reads and what it cannot:
 - It is blind to `R_inf`. A nuisance that settles on the wrong function moves little when its
   training data halve: a doubly misspecified cross-fitted AIPW with bias 13 SE and coverage 0
   showed `Delta(1/2)` of 0.05 SE (review simulation, `plan-review.md` B1). The report says so in
-  every reading: "drift does not see a learner that converges to the wrong function; the learned
-  plasmode and the swaps are the checks for that".
+  every reading: "drift does not see a learner that converges to the wrong function; the swaps are
+  the check for that" (rev 29: the learned plasmode left the sentence with the tool).
 - It is printed as an extrapolation, not a bound. If `V(m) ~ C m^{-b}`, then
   `V(n) = Delta(1/2)/(2^b - 1)`. The report prints the value at `b = 1/2`,
   `Delta(1/2)/(sqrt 2 - 1)`, about `2.41 Delta(1/2)`, and says it overstates `V(n)` for a faster
@@ -755,7 +756,9 @@ A3's record too. The three-place band reading and the ladder stay.
 | --- | --- |
 | `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
 | `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
-| `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`), which also raises the non-TMLE `API_REDIRECTION` for `learned_plasmode` and the tuple `subset_fraction`; the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
+| `src/cleverly/validation/refute.py` | Part A (rev 29): `subset_fraction` accepts a tuple, `subset_fractions` validates it, `_subset_record` prints one reading per rung, and the request rule `_refuse_learner_tools` refuses the tuple where `learner_tools_refusal` does. A3's record: `"learned_plasmode"` in `_KNOWN_TESTS` and `_GENERATED_TESTS`, the `learned_law=` keyword, eligibility beside `_validate_plasmode_eligibility`, and the target builders on the population `CausalData` |
+| `src/cleverly/validation/_learner_refusals.py` (new) | `learner_tools_refusal` and `family_refusal`: the non-TMLE redirect, the later parts' gaps, and the continuous-dose gap (rev 28), shared by `learners()`, the ladder and the `learners` capability row |
+| `src/cleverly/validation/_subsample_ladder.py` (new) | `ladder_fractions(units)` and `LADDER_DRAWS`: 0.7 and `(b + 0.5) / n` with `b = max(200, ceil(n^(2/3)))` when `4b <= n` |
 | `src/cleverly/validation/_interpretation.py` | `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1, and `_LONGITUDINAL_READINGS` drops it (section 2.2, the scalar default), so no point or longitudinal row licenses a subset verdict; `refute.py`'s `_subset_record(reading_only=True)` names the pilots in `withheld` and its scope sentence |
 | `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
 | `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode`. The ladder's `subset` checkpoint is roadmap item X130 (A2): `subset` draws from the call's shared generator and keeps estimate and SE pairs rather than stored refit records, so a resumable ladder needs its own seeds and records. Part A ships the ladder without it, and the roadmap row names the resume test |
@@ -892,7 +895,7 @@ Part A's pipeline entry rules, one line each (rev 28):
   (phase 0: met on L1 at `n = 1000`).
 - P-ins (cell 2): its direct-simulation SE ratio's 95% interval lies wholly below its band
   (phase 0: 0.577 on L1 at `n = 1000`).
-- P-par (cell 2): its bullet below.
+- P-par (cell 2): each direct-simulation reading's 95% interval lies inside its band, as for P-ok.
 - P-mis (cell 3, the declared blind spot): its direct-simulation bias interval lies wholly outside
   its band (phase 0: 1.62 SD on L1 at `n = 1000`).
 - P-slow (cell 3): entries (i) and (ii) under True status, from its own direct simulation.
@@ -995,7 +998,9 @@ Part A's pipeline entry rules, one line each (rev 28):
     - SE condition: in "True status" below.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
-  when its status is clear at both `n`, and the laws are retuned until each one's is.
+  when its status is clear at both `n`, and the laws are retuned until each one's is. (Rev 29: in
+  Part A, the entry rules after the "Laws and pipelines" note govern, at `n = 1000`; P-slow alone
+  reads `n = 4000`, for its entry (i).)
   - P-slow: its true status is a vanishing remainder that matters at `n = 1000`. Entry, with
     levels fixed now: (i) its direct-simulation bias interval at `n = 1000` lies wholly outside
     the bias band, and the magnitude of its effect-scale bias falls from `n = 1000` to `n = 4000`
@@ -1104,7 +1109,8 @@ Part A's pipeline entry rules, one line each (rev 28):
     exclude every pipeline the study can build. `p_hat_ok` is computed and printed.
   - P-par: P-ok with its outcome learner replaced by least squares on L1's own basis
     (`W1^2, W2 W3, W3 B2, 1(W4 > 0.3), B1, A, A B2, A W1`). It is the reference for cell 2 and is
-    not read in cell 1.
+    not read in cell 1. Entry (rev 29): each direct-simulation reading's 95% interval lies inside
+    its band at `n = 1000`, as for P-ok.
 - `n` in {1000, 4000}.
 
 ### Cells
@@ -1362,7 +1368,8 @@ left with the learned plasmode; their column below is A3's record). Their answer
 
 | family | `learners` | `learned_plasmode` (A3's record) | subset ladder |
 | --- | --- | --- | --- |
-| `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
+| `point`: `TMLE`, presets, `CTMLE`, `DRTMLE`, binary or categorical treatment | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
+| `point`: `TMLE`, presets, `CTMLE`, `DRTMLE`, a continuous dose (alone or in a vector treatment) | refused `IMPLEMENTATION_GAP` X130 until Part B (rev 28) | refused until Part B | scalar `subset` as today; ladder refused, same |
 | `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
 | `longitudinal`: `LTMLE` and its survival variants, `SDR`, `IPSI` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | scalar `subset` as today; ladder refused, same |
 | `longitudinal`: `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
@@ -1387,7 +1394,7 @@ change, so they are unchanged.
 Rev 27: the docs carry no learned plasmode. `nuisance-learners.md` says it was withdrawn after a
 pilot and that A3 plans its redesign, and the roadmap entry lists A3. The bullets below on the
 learned plasmode, the learned law, the drawn copy in `learner-choice.ipynb`, and sources [1] to
-[6] and [9] to [10] are A3's record. `references.md` keeps [7] (Politis and Romano) and [11]
+[6] and [9] are A3's record, and [10] is Part B's. `references.md` keeps [7] (Politis and Romano) and [11]
 (Franklin et al.), whose entry now names the existing `plasmode` only (rev 28, review 21 m2).
 
 The three principles of the header are stated in full once, in the new `methods-learners.md`
