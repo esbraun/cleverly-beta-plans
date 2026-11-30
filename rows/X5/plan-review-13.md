@@ -152,3 +152,15 @@ read +0.26. The rev 8.5 value was +0.265. Only the reference limit changes; the 
 - The restored disclosure is accurate to the cited files, and the `static-2` root is unused.
 - The cost figures are unchanged, apart from the fit-rate relabel. The Lemma-1 class's one-column
   least squares adds nothing measurable.
+
+## Remediation (rev 8.7)
+
+| finding | decision | section changed | reason |
+| --- | --- | --- | --- |
+| Major 1 | adopted | 5.3 Learners; A.2; 8 PR 1 step 5; `plan-review-12.md` code-side row | The Lemma-1 feature is now E[b c \| A = a', Z = z, W] at the cell's nuisance limits: the true g, h, r and b, with the declared q version (q3). One sentence says why it differs from the static class: that class is fixed at the truth, while this arm contrasts two u constructions, each of which must be a consistent regression of its own target. Its limit is the exact (−0.02, +0.03, −0.00) (`lemma1_class.txt`). A.2 now names the arm. Step 5 adds the control that the q3+L1u pin fails with the true-nuisance feature (+0.43 and +0.57). |
+| Minor 1 | adopted | 5.3; 7 (static evidence page, user-guide mediation page) | The tools are now X130's. The user-guide page opens with the three principles of the 2026-11-30 row: the user picks the six learners, `pseudo_learner` included, owns their validation, and uses X130's planned tools. The evidence page says the same, and the 5.3 sentence follows. |
+| Minor 2 | adopted | 5.1 R-floor paragraph; 5.3 g2+b1 paragraph | The pilot figures (0.39, 0.468, 0.89, 0.75) are marked as drawn with the spline pseudo-regressions, and 0.15 is the chance at the prediction under the 5.3 class. The engine pilot decides, and no rule changes. |
+| Nit 1 | adopted | 5.4 law S table | g1+b1 te[2] is now +0.26. |
+| Nit 2 | adopted | 5.1 calibration bullet; 5.3 Learners and label paragraph | The citation is now `guide/decisions.md`, 2026-11-30 (decided 2026-11-29). |
+
+No new majors were introduced; with these fixes the plan loop closes.

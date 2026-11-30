@@ -164,3 +164,8 @@ One dated entry per step, newest last.
   - **Code-side limits.** The limits from cleverly-tmle 4f325646d match the grid recompute, including the S0 b3 plug-in (3.067, −5.785, 0.011).
   - **Lemma-1 arm.** The Lemma-1 arm (`lemma1_blocks`) gets its own Z-conditional correctly specified class, which keeps it at (−0.02, +0.03, −0.00).
   - **Readings and rate.** The readings are `S_<label>__n_8000`. The 5.3 learner set runs at about 0.2 to 0.27 CPU-s on S and 0.1 on S0.
+- 2026-11-30: plan review 13 of rev 8.6 (0 blockers, 1 major). Rev 8.7 fixes it.
+  - **Lemma-1 arm.** Its feature is now taken at the cell's nuisance limits (q3), which keeps its limit at the exact (−0.02, +0.03, −0.00). The design-test control is added.
+  - **Validation tools.** The pointer is now X130's tools, and the docs lead with the three principles.
+  - **Spline-era figures.** The g2+b1 pilot figures are marked as spline-era.
+  - **Loop.** The plan loop is closed.
