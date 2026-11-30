@@ -1,0 +1,6 @@
+# First run, against the checkout's earlier uncommitted state (lemma1_features at the true nuisances):
+S q3+L1u, Lemma1Regression (true-nuisance feature): +0.425 +0.027 +0.573 (relative score 3e-13)
+S q3+L1u, pseudo-learner class: +0.243 +0.004 +0.318 (relative score 4e-14)
+# Second run, after that thread moved the feature to the cell's q version (lemma1_q_version):
+S q3+L1u, Lemma1Regression (cell-q feature): -0.021 +0.033 -0.001 (relative score 8e-17)
+S q3+L1u, pseudo-learner class: +0.243 +0.004 +0.318 (relative score 4e-14)

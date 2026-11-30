@@ -32,3 +32,22 @@ Run as above, with `OMP_NUM_THREADS=1` for the timings. Each script's output is 
 - `budget_rev2.py`: the CPU-h projections of plan 5.1 to 5.3.
 - `read_pilot.py` takes the CSV glob as its second argument (default `pilot_*.csv`). The rev 1 pilot
   CSVs are gone; the step-3 pilots on the declared laws keep theirs here.
+
+## Rev 3 additions (2026-11-30, same base)
+
+Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYTHONPATH=src:.`,
+`OMP_NUM_THREADS=1`, one process at a time. Each script's output is the `.txt` beside it.
+
+- `probe_l2.txt`, `probe_l4.txt`, `probe_crd.txt`: the outputs of the three rev 1 probes (review 2
+  m6). `probe_l2.py` takes about 2 minutes; its competing and repeated refusals are GLM separation
+  on the package's generic panels at 8 clusters, not package refusals.
+- `range_rev3.py`: every declared regimen of the panel law (the stochastic regimen at its declared
+  `expit(0.4 + 0.8 L_k)`, every static plan, the rule, the continuous designs' three shifts) and
+  the point share and dose laws' gated means (review 2 m7, M4, M7, m8). numpy only, 13 s.
+- `sizing_rev3.py`: the key enumeration, the per-key target, the boundary cap, a simulation of the
+  declared sizing rule with planning truths from the committed arm-mean coverage, and the budgets
+  from per-count and per-option rates (review 2 B2, m5). Reads committed files at `69f2ff1e7`
+  through `git show`; takes the cleverly-tmle checkout and an optional adequacy coverage
+  (`sizing_rev3_c092.txt` is the run at 0.92, kept for the comparison in the plan's remediation
+  table).
+- `confirm_power.py`: the confirmation's Holm readings and their power (review 2 M1).

@@ -1,0 +1,21 @@
+insample msm           msm_regimen[(intercept)]                                     few_cluster_estimand_plugin    df=6
+insample msm           msm_regimen[a]                                               few_cluster_estimand_plugin    df=6
+xfit msm               msm_regimen[(intercept)]                                     few_cluster_estimand_plugin    df=6
+xfit msm               msm_regimen[duration]                                        few_cluster_estimand_plugin    df=6
+xfit rule              ey_regimen[never]                                            few_cluster_estimand_plugin    df=6
+xfit rule              ey_regimen[always]                                           few_cluster_estimand_plugin    df=6
+xfit rule              ey_regimen[treat then continue if l2 positive]               few_cluster_estimand_plugin    df=6
+xfit rule              ate_regimen[always vs never]                                 influence_curve                df=6
+xfit rule              ate_regimen[treat then continue if l2 positive vs never]     few_cluster_estimand_plugin    df=6
+xfit competing         REFUSED DataError: GLM: the information matrix is singular, so the Newton step is undefined. The usual cause is separation or a design cell with no row
+xfit repeated          REFUSED DataError: GLM: the binomial fit did not converge in 100 Newton steps. The usual cause is separation: a design cell whose rows all hold one label, where no maximum-likelihood estimate exists. Pool sparse covariate levels or lower interactions=
+xfit nocens            ey_regimen[never]                                            few_cluster_estimand_plugin    df=6
+xfit nocens            ey_regimen[always]                                           few_cluster_estimand_plugin    df=6
+xfit nocens            ey_regimen[treat then continue if l2 positive]               few_cluster_estimand_plugin    df=6
+xfit nocens            ate_regimen[always vs never]                                 few_cluster_estimand_plugin    df=6
+xfit nocens            ate_regimen[treat then continue if l2 positive vs never]     few_cluster_estimand_plugin    df=6
+insample 2node         ey_regimen[never]                                            few_cluster_estimand_plugin    df=6
+insample 2node         ey_regimen[always]                                           few_cluster_estimand_plugin    df=6
+insample 2node         ey_regimen[treat then continue if l2 positive]               few_cluster_estimand_plugin    df=6
+insample 2node         ate_regimen[always vs never]                                 few_cluster_estimand_plugin    df=6
+insample 2node         ate_regimen[treat then continue if l2 positive vs never]     few_cluster_estimand_plugin    df=6

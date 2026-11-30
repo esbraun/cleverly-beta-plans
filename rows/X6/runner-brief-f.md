@@ -44,6 +44,8 @@ Nothing blocks a merge.
 
 ```bash
 git fetch origin && git checkout claude/x6-part-f   # or the local worktree
+# 0. bring the branch to main of 2026-11-30 (a fast-forward; the merge passed the phase's 215 unit tests)
+git merge --ff-only 9e9f99b9d && git push origin HEAD:claude/x6-part-f
 # 1. smoke: 5 replicates, its own scratch directory; does not publish
 python -m tests.canonical.continuous_survival_concrete.run_phase --output ~/scratch/concrete-smoke \
     --replicates 5 --jobs 8 --r-cores 8

@@ -1,0 +1,10 @@
+1 ey_regimen[zero] few_cluster_estimand_plugin 6
+1 ey_regimen[two] few_cluster_estimand_plugin 6
+1 ey_regimen[one] few_cluster_estimand_plugin 6
+1 ate_regimen[two vs zero] few_cluster_estimand_plugin 6
+1 ate_regimen[one vs zero] few_cluster_estimand_plugin 6
+5 ey_regimen[zero] few_cluster_estimand_plugin 6
+5 ey_regimen[two] few_cluster_estimand_plugin 6
+5 ey_regimen[one] few_cluster_estimand_plugin 6
+5 ate_regimen[two vs zero] few_cluster_estimand_plugin 6
+5 ate_regimen[one vs zero] few_cluster_estimand_plugin 6

@@ -188,6 +188,8 @@ claim unsupported. Do not edit repository files. Write the review to
    and support-key values against the code it changes.
 8. Docs: the page list is complete. Grep docs/ and tests/ for references to the row.
 9. Open questions: answer each.
+10. Nuisances: the plan meets the four points of "The nuisance standard" in
+   guide/science.md. Name each learner the plan ships or reads, and why the standard allows it.
 {ROW_CHECKS}
 You may run small checks to settle a claim: under 5 minutes, at most 2 processes, scratch only.
 Give the command and its output for every number you report.
@@ -328,6 +330,9 @@ Write the review to {OUTPUT_FILE}.
    edited page now says what the code does. Each waiver's reason is true: read the page. An `all`
    waiver over more than three pages: read at least the first three. Any map change (an area
    narrowed, a module moved to INTERNAL) is justified.
+9. Nuisances: the diff meets the four points of "The nuisance standard" in guide/science.md.
+   Grep the diff for learner classes, `learner_family`, `nuisance_class`, `learners=` and
+   `default_library`, and check each read against point 2.
 {ROW_CHECKS}
 </checks>
 
@@ -419,6 +424,8 @@ For every cell of the study:
 6. Comparator: same estimand, learners, bounds and tolerances. The paired rows can fail for a
    cleverly that skips targeting or misorders a node.
 7. Declaration: the red-cell reading and the publication policy are declared before the run.
+8. Nuisances: the arms follow "Nuisances in estimator studies" in guide/studies.md, and no
+   cell gates or labels a learner (guide/science.md, "The nuisance standard").
 </checks>
 
 <severity>

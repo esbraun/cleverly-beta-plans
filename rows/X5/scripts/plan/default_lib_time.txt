@@ -1,0 +1,6 @@
+draw 0 correct :    0.37 CPU-s
+draw 0 spline  :    0.49 CPU-s
+draw 0 default :  395.02 CPU-s
+draw 1 correct :    0.37 CPU-s
+draw 1 spline  :    0.55 CPU-s
+(the second default-library fit was stopped by the 590 s time limit; one default fit was timed)

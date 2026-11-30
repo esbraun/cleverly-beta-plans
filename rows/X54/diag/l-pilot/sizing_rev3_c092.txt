@@ -1,0 +1,24 @@
+keys: S-l1 121, S-l2 448, S-l3 168; total K 737; per-key target 0.99932
+S-l1: cells per key median 126, max 1440 (('stacked', 'regime_mean')), total cells 23615
+S-l2: cells per key median 204, max 912 (('ltmle_cross_fitted', (3, 2, 'none', 'competing'), 'arm_mean_always_never')), total cells 124992
+S-l3: cells per key median 408, max 456 (('ltmle_cross_fitted', (2, 2, 'none', 'survival'), 'msm_identity')), total cells 67392
+calibration: SE-ratio per-draw SD (q90) 0.84, paired-ratio per-draw SD (q90) 0.22
+S-l1: R_cap (largest key, 1440 cells, every cell on the boundary) 12000
+S-l2: R_cap (largest key, 912 cells, every cell on the boundary) 12000
+S-l3: R_cap (largest key, 456 cells, every cell on the boundary) 12000
+boundary cell pass at R 4000: G1 0.96542784, all four 0.96542755
+boundary cell pass at R 6000: G1 0.99769480, all four 0.99769480
+boundary cell pass at R 8000: G1 0.99989180, all four 0.99989180
+boundary cell pass at R 10000: G1 0.99999510, all four 0.99999510
+boundary cell pass at R 12000: G1 0.99999984, all four 0.99999984
+S-l1: simulated study R over 5 pilots [10000, 10000, 10000, 10000, 10000]; median 10000; cap 12000
+S-l2: simulated study R over 5 pilots [10000, 10000, 10000, 10000, 10000]; median 10000; cap 12000
+S-l3: simulated study R over 5 pilots [10000, 10000, 10000, 10000, 10000]; median 10000; cap 12000
+S-l2 node-regimen units 345; S-l3 link-node-regimen units 954
+S-l1: CPU s per replicate over the ladders 259.7; property at R 10000: 722 CPU-h; at R_cap 12000: 866; pilot (400 draws, every count): 29
+S-l2: CPU s per replicate over the ladders 544.2; property at R 10000: 1512 CPU-h; at R_cap 12000: 1814; pilot (400 draws, every count): 60
+S-l3: CPU s per replicate over the ladders 1504.9; property at R 10000: 4180 CPU-h; at R_cap 12000: 5016; pilot (400 draws, every count): 167
+  S-l2 ltmle_in_sample: 481 CPU-h
+  S-l2 ltmle_cross_fitted: 1030 CPU-h
+  S-l3 ltmle_in_sample: 1331 CPU-h
+  S-l3 ltmle_cross_fitted: 2849 CPU-h

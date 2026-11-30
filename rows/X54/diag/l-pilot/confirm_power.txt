@@ -1,0 +1,15 @@
+a cell fails (Holm, first step) at 2633 covered draws or fewer of 3000 (0.8777)
+unadjusted 99% upper end below 0.90 at 2656 or fewer (0.8853)
+all 112 cells at 0.925: P(confirmed) 0.00000
+all 112 cells at 0.92: P(confirmed) 0.00000
+all 112 cells at 0.91: P(confirmed) 0.00000
+all 112 cells at 0.9: P(confirmed) 0.00468
+one cell at 0.89, the rest at 0.925: P(confirmed) 0.018; the 48 ATE cells at 0.89: 0.575; the 12 ATE cells of one configuration and law at 0.89: 0.193
+one cell at 0.88, the rest at 0.925: P(confirmed) 0.355; the 48 ATE cells at 0.88: 1.000; the 12 ATE cells of one configuration and law at 0.88: 0.995
+one cell at 0.875, the rest at 0.925: P(confirmed) 0.679; the 48 ATE cells at 0.875: 1.000; the 12 ATE cells of one configuration and law at 0.875: 1.000
+one cell at 0.87, the rest at 0.925: P(confirmed) 0.900; the 48 ATE cells at 0.87: 1.000; the 12 ATE cells of one configuration and law at 0.87: 1.000
+one cell at 0.86, the rest at 0.925: P(confirmed) 0.998; the 48 ATE cells at 0.86: 1.000; the 12 ATE cells of one configuration and law at 0.86: 1.000
+one cell at 0.85, the rest at 0.925: P(confirmed) 1.000; the 48 ATE cells at 0.85: 1.000; the 12 ATE cells of one configuration and law at 0.85: 1.000
+a cell at 0.909: P(adequate) 0.163, P(fail) 6.87e-09, P(inconclusive) 0.837
+a cell at 0.92: P(adequate) 0.880, P(fail) 8.66e-16, P(inconclusive) 0.120
+a cell at 0.93: P(adequate) 1.000, P(fail) 8.54e-25, P(inconclusive) 0.000
