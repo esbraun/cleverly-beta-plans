@@ -1,9 +1,9 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 3.4, 2026-11-30
+Rev 3.5, 2026-11-30
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit, except in
-sections 3.7 and 3.8 and where a line names its own commit. cleverly-tmle `main` has since moved (bee56c35e
+sections 3.7 (bee56c35e) and 3.8 (5f1555d56) and where a line names its own commit. cleverly-tmle `main` has since moved (bee56c35e
 is 290 commits on, with X80), so part B's references move at its rebase (section 8). Row branch in
 both repos: `claude/project-thread-uaoq5d`. In cleverly-tmle it carries PR A, open as cleverly-tmle
 PR #927, and then PR B; PR B′ and PR C each get their own branch, named in `progress.md` as it
@@ -89,7 +89,8 @@ S-a ran and is cited in the limits, S-b stopped.
   `TDTransformer` with them.
 - **Fold learners on the result (section 3.8, PR K)**: `keep_learners=True` on every estimator
   that fits nuisance learners keeps each fold's fitted learner, for any learner, including the
-  networks of parts B and C.
+  networks of parts B and C. C-TMLE, EP with `size="cv"` and the continuous-time engines refuse
+  it by name (section 3.8).
 - The optional extra `torch = ["torch>=2.2"]` in `pyproject.toml`, a lazy import, and a CI job
   that installs it (section 3.1).
 
@@ -128,6 +129,7 @@ roadmap id; each says what is missing.
 | `joint_learner=` where a declared factor is read in the weighted sample and estimated as a tilt (`tilts_node_declarations(data)`: `mechanism_law="sample"` with non-constant weights and a declaration that is not 0/1, `data.py:631-640`) | `API_REDIRECTION` | "These declared probabilities are read in the weighted sample, so the fit estimates a tilt of each with that node's learner, which the joint learner's heads do not fit. Declare them for the target population (`mechanism_law=\"target\"`), or use `outcome_learner=`." |
 | `joint_learner=` with a time-varying covariate that is not numeric | `API_REDIRECTION` | "The joint learner embeds each node's covariates as numbers. {column} is {dtype}; encode it before the fit." |
 | a misused access hook (a live module, optimizer or scheduler; a module that reuses another fold's trained tensors, mixes rows, or reads a later token; a bad output shape; a bad `train_fn` return) | `TypeError` or `ValueError` from the learner, and from `_validate_learner` when the estimator resolves its learners; not a `CapabilityError` | the texts of sections 3.7.2, 3.7.4, 3.7.5 and 3.7.8 |
+| `keep_learners=True` on `CTMLE`, `SurvivalCTMLE`, `EPEstimator(size="cv")`, or (through `Runtime` and the method route) the continuous-time engines | `MethodConfigurationError` before any learner, not a `CapabilityError` | the texts of section 3.8 |
 
 `joint_learner=` with `n_folds=1` is allowed. The point estimate is reported and its interval is
 labelled by the support rows. The S-c row is keyed on cross-fitted splitting, so no row covers an
@@ -922,9 +924,9 @@ gets the right loss without rebuilding the regimen pass.
 | PR | ships | when |
 | --- | --- | --- |
 | **PR A (hooks)** | `_core.py`: the hook-aware `train` (with the default branch kept as the current code, line for line), `TrainingData`, `TrainStep`, `ModuleSpec`, `live_torch_object`, the fresh-tensor registry, the `fork_rng` wrapper, the optimizer, group and scheduler checks, the row-independence check; `mlp.py`: every parameter of section 3.7.1, the two prediction paths, the accessors; `_validate_learner` walks nested torch learners for live objects; the exports; the tests of section 3.7.10 (part A rows) and the docs of section 3.7.11 | in PR A (cleverly-tmle #927) before it merges, as commits on top of its reviewed head 3e31e7524, with their own implementation review in `impl-review-a.md`. The commits up to 3e31e7524 are not rewritten |
-| **PR B** | none of this section; under `keep_learners=True` the hazard fit site files its fold networks in section 3.8's store | with part (b), section 3.4, on top of PR K |
-| **PR B′** | `HazardNetwork`'s access parameters, `HazardSpec`, the two prediction paths, the accessors and their tests (section 3.7.10, part B rows) | from main after A and B merge, with its own implementation review (`impl-review-b-prime.md`) |
-| **PR C** | `TDTransformer` built with the hooks from the start; `TDTransformerModule`, `JointSpec`, `JointHeads`, `predict_heads`, a public `panel_tokens`, the causality probe, the joint fit site's key in section 3.8's store | with section 3.5, from main after A and B merge; it does not wait for B′ |
+| **PR B** | none of this section; under `keep_learners=True` the hazard fit site files its fold networks in section 3.8's store | with part (b), section 3.4, after PR A merges; it does not wait for PR K, and whichever of B and K merges second adds the hazard site's filing (section 3.8) |
+| **PR B′** | `HazardNetwork`'s access parameters, `HazardSpec`, the two prediction paths, the accessors and their tests (section 3.7.10, part B rows) | from main after A and B merge (not K), with its own implementation review (`impl-review-b-prime.md`) |
+| **PR C** | `TDTransformer` built with the hooks from the start; `TDTransformerModule`, `JointSpec`, `JointHeads`, `predict_heads`, a public `panel_tokens`, the causality probe, the joint fit site's filing in section 3.8's store | with section 3.5, from main after A and B merge; it waits for neither B′ nor K, and whichever of C and K merges second adds the joint site's filing |
 
 **Why PR A's hooks and B′ must leave the defaults bitwise unchanged.** The architecture invariant
 "Option defaults keep the shipped code path" requires it of any new parameter, and PR A's hooks
@@ -1073,108 +1075,249 @@ witness and a control.
 
 ### 3.8 Fold learners on the result: `keep_learners=` (PR K)
 
-Code read for this section: cleverly-tmle `main` @ bee56c35e; a bare `file:line` here is at that
-commit. Today no estimator keeps a fitted fold learner (R6-m2, `impl-review-a.md`). The one fold
-loop of the point and longitudinal paths, `cross_fit_companion` (`estimators/_nuisance.py:1247`),
-fits each fold in `run_fold` (`:1431`) under `map_parallel` (`:1452`) and hands back predictions,
-companion values, Super Learner diagnostics and a `MechanismFit`, never the model, "which a
-process pool does not hand back" (`:1466`). Its `models=` keeps only the in-sample fit of a
-stacked equation (`:1328`), and the longitudinal `keep_models=` (`longitudinal/sequential.py:1376`)
-keeps in-sample mechanism models for the baselines. Both stay as they are. So a user cannot reach
-the trained network, or any learner, of a cross-fitted fit, which is where Eric's requirement
-(section 3.7) is meant to be met.
+Code read for this section: cleverly-tmle `main` @ 5f1555d56 (no file under `src/` differs from
+bee56c35e); a bare `file:line` here is at that commit. Today no estimator keeps a fitted fold
+learner (R6-m2, `impl-review-a.md`). `cross_fit_companion` (`estimators/_nuisance.py:1247`) fits
+each fold in `run_fold` (`:1431`) under `map_parallel` and hands back predictions, companion
+values, Super Learner diagnostics and a `MechanismFit`, never the model, "which a process pool
+does not hand back" (`:1466`). Its `models=` keeps only the in-sample fit of a stacked equation
+(`:1328`), and the longitudinal `keep_models=` (`longitudinal/sequential.py:1376`) keeps
+in-sample mechanism models for the baselines. Both stay as they are. So a user cannot reach the
+trained network, or any learner, of a cross-fitted fit, which is where Eric's requirement
+(section 3.7) is met.
+
+**Decided (Eric, 2026-11-30).** Learners are kept only under `keep_learners=True`, for every
+learner, networks included. The default fit's memory, pickled size and code path then do not
+depend on the learner's class, and a user who wants the networks passes one keyword. The library
+tracks no nuisance learner (section 0), so the option adds no label.
 
 **The option.** Every estimator that fits nuisance learners gains `keep_learners: bool = False`,
 and `Runtime` gains `keep_learners: bool = False`, which the method API passes on as it passes
-`n_jobs`. `TMLE.__init__` (`tmle.py:1520`) carries it to `DRTMLE`, `AdaptiveIPTW`, CV-TMLE
-(`targeting_scheme="fold"`, `fold_evaluation=True`) and A-TMLE; `_SequentialEstimator.__init__`
-(`longitudinal/estimator.py:5799`) carries it to `LTMLE`, `SDR`, `IPSI`, `SurvivalDRTMLE` and the
-baselines (`SequentialGComputation`, `SequentialIPW`, `ParametricGFormula`). `DoseResponseTMLE`,
-`EPEstimator` and `StructuralNestedMean` take it directly. It is off by default: a kept learner
-costs memory, pickled size and `save()` time, and the default must leave every fit bitwise as it is.
-With it on, each fold's fitted learner of every nuisance is kept, whatever the learner: a
-scikit-learn estimator, a pipeline, a `SuperLearner`, a `ConstantFit` (the one-class fold,
-`_nuisance.py:1496`), a torch learner. The package never reads a kept learner after the fit, so
-keeping cannot change a result, and editing a kept learner changes nothing the result reports.
+`n_jobs`. The constructors that declare it, each with its numpydoc entry: `TMLE.__init__`
+(`tmle.py:1520`) and the subclasses that override `__init__` (`DRTMLE`, `drtmle.py:775`;
+`AdaptiveIPTW`, `iptw.py`; the collaborative and drift constructors, `collaborative.py`,
+`drift.py`; `CTMLE`, `ctmle.py`), A-TMLE, `_SequentialEstimator.__init__`
+(`longitudinal/estimator.py:5799`) for `LTMLE`, `SDR`, `IPSI`, `SurvivalDRTMLE` and the
+baselines (`SequentialGComputation`, `SequentialIPW`, `ParametricGFormula`), and
+`DoseResponseTMLE`, `EPEstimator` and `StructuralNestedMean`, which take it directly. That is
+about 18 constructors; the implementation lists them in the PR body from a grep of `__init__`
+signatures. With the option on, each fold's fitted learner of every nuisance is kept, whatever the
+learner: a scikit-learn estimator, a pipeline, a `SuperLearner`, a `ConstantFit` (the one-class
+fold, `_nuisance.py:1496`), a torch learner. The package never reads a kept learner after the
+fit, so keeping cannot change a result, and editing a kept learner changes nothing the result
+reports. `ContinuousSurvivalTMLE` and `ContinuousLongitudinalTMLE` are not `TMLE` or
+`_SequentialEstimator` subclasses and do not gain the parameter: their constructors raise
+`TypeError` for it, and only the `Runtime` and method route refuses it (below).
+
+**What is kept.** Every fit, on the analysis data or a fold of it, of a learner the estimator
+resolves for a nuisance role: a configured learner field or an engine role that no field names
+(the boundary tuner, `interventions/tuning.py:598-608`; a rule learner,
+`interventions/_rule_learners.py:427`, `:445`). Not kept, and listed in the docs beside supplied
+nuisances: the fits inside a learner's own `fit` (a Super Learner's candidates, `super_learner.py:409`
+and `:518`; `ConstantDesignGuard`'s inner learner, `iptw.py:426`; a screener's internal fit), whose
+kept outer learner holds them; package-internal smoothers and regressions that no learner field
+configures (SurvivalDRTMLE's drift kernel smoother, `drift.py:369-392`; the policy-variance
+regression, `longitudinal/policy_variance.py:395`); and every fit of a refit, replicate or copy
+(see "Nesting").
 
 **Where they live and how they are indexed.** A new public module `cleverly/learners/kept.py`
-(in the "nuisance learners" area of `tests/docs_map.py` by its `learners/*` glob):
+(in the "nuisance learners" area of `tests/docs_map.py` by its `learners/*` glob), and an internal
+`cleverly/learners/_keeping.py` that holds the filing machinery:
 
 | name | what it is |
 | --- | --- |
-| `LearnerKey(nuisance, *, node=None, arm=None, level=None, regimen=None, cause=None, horizon=None)` | frozen dataclass. `nuisance` is the name the fit's own diagnostics already use for that nuisance (`"propensity"`, `"outcome"`, `"missingness"`, `"treatment_observation"`, `"intermediate"`, `"density"`, DRTMLE's reduced regressions; longitudinally `"outcome"`, `"pseudo_outcome"`, `"treatment"`, `"censoring"`, `"competing"`, `"hazard"`, `"joint"`, and on `ParametricGFormula` the modelled variable). The other fields are exactly the indices those diagnostics use for it, and the rest stay `None` |
-| `FoldFits` | a read-only mapping from fold label to fitted learner: `0, …, K − 1` for a fit that held out fold `k` (one entry, `0`, in sample), and `(k, m)` with `k < m` for a leave-two-folds-out fit (`fit_inner_designs`, `fit_fold_mechanisms`). `fits.folds` is the draw's `Folds`, so `folds[k]` gives the rows fold `k`'s learner never saw |
-| `FittedLearners` | a read-only `Mapping[LearnerKey, FoldFits]` for one draw. A string is accepted for a key when exactly one key has that `nuisance`, else `KeyError` lists the matching keys. `select(**fields)` filters; `candidates(key, fold)` returns a kept `SuperLearner`'s refitted candidates as `{name: learner}` from its own `learner_names_` and `fitted_learners_` (`learners/super_learner.py:402-417`), by class for a one-vs-rest multiclass ensemble, unwrapping a screening pipeline; `nbytes()` is the pickled size, computed on call |
+| `LearnerKey(nuisance, *, node=None, arm=None, level=None, regimen=None, cause=None, horizon=None, component=None, scope=None)` | frozen dataclass. `nuisance` is the name the fit's own diagnostics use for that nuisance (`"propensity"`, `"outcome"`, `"missingness"`, `"treatment_observation"`, `"intermediate"`, `"density"`, `"ratio"`, `"tuner"`, `"rule"`, DRTMLE's reduced regressions; A-TMLE's `"g"`, `"pi"`, `"pibar"`, `"theta"`, `"qt"`, `"q"`, `"delta"` (`atmle.py:1641-1681`); EP's `"ratio"` and `"final"` (`ep.py:524`, `:594`); longitudinally `"outcome"`, `"pseudo_outcome"`, `"treatment"`, `"censoring"`, `"competing"`, `"hazard"`, `"joint"`, and on `ParametricGFormula` the modelled variable). `node` to `horizon` are exactly the indices those diagnostics use, and the rest stay `None`. `component` names a dose component of a vector treatment, or `"cells"` for its cell classifier (`interventions/joint_density.py:1662`, `:1693`). `scope` tells apart two fits of one nuisance on the same rows, with the wording of the matching `planned_fits` scope (`"training-fold"` for the SDR and IPSI mechanisms fit on a fold's training rows, `estimator.py:7834-7848`; `"nonparametric"` for StructuralNestedMean's comparison LTMLE) |
+| `FoldFits` | a read-only mapping from fold label to fitted learner. Label `k` (`0, …, K − 1`): the learner was trained without fold `k` of the draw's `Folds` (on a subset of the other folds' rows for a nuisance fit on at-risk or observed rows). Label `(k, m)` with `k < m`: trained without folds `k` and `m` (`fit_inner_designs`, `fit_fold_mechanisms`, A-TMLE's fold pairs). With one fold (an in-sample fit) the only label is `0`. `fits.folds` is the draw's `Folds`, and `fits.role` is the method field the learner came from (`"outcome_learner"`), or the engine role (`"tuner"`) |
+| `FittedLearners` | a read-only `Mapping[LearnerKey, FoldFits]` for one draw. A string is accepted for a key when exactly one key has that `nuisance`, else `KeyError` lists the matching keys. `select(**fields)` filters; `candidates(key, fold)` returns a kept `SuperLearner`'s refitted candidates as `{name: learner}` from its own `learner_names_` and `fitted_learners_` (`learners/super_learner.py:402-417`), by class for a one-vs-rest multiclass ensemble, unwrapping a screening pipeline; `pickled_size()` is the gzip-free pickled size in bytes, computed on call (a saved artifact is compressed, `serialize.py:50`, and is usually smaller) |
 
-The inner-fold candidate fits a Super Learner scores (`super_learner.py:518`) are not kept: they
-predict nothing the estimator uses, and the kept ensemble's `cv_predictions_` already holds their
-out-of-fold predictions. On the result: `NuisanceEstimates.fitted_learners` (point, per draw, so
+`ConstantFit` gains `predict` and `predict_proba`, so a kept one-class fold predicts like any
+other kept learner. The inner-fold candidate fits a Super Learner scores (`super_learner.py:518`)
+are not kept: they predict nothing the estimator uses, and the kept ensemble's `cv_predictions_`
+holds their out-of-fold predictions.
+
+On the result: `NuisanceEstimates.fitted_learners` (point, per draw, so
 `result.repeats[r].nuisance.fitted_learners`) and `LongitudinalRepeat.fitted_learners`
-(`estimator.py:1918`), each `None` when nothing was kept; `TMLEResult.fitted_learners` and
-`LongitudinalResult.fitted_learners` read repeat 0, as `fluctuations` and `initial_hazards` do, and
-`CausalResult` reads through. The name is not `learners`, which `cleverly.plotting.learners` and
-the config's learner fields already use.
+(`estimator.py:1918`), each `None` when nothing was kept. The reported fit's attribute
+`fitted_learners` reads draw 0, as `fluctuations` and `initial_hazards` do, on each of
+`TMLEResult`, `LongitudinalResult`, `AdaptiveTMLEResult` (`atmle_result.py:266`; A-TMLE's own
+`Nuisances`, `atmle.py:770`, gains the per-draw field), `DoseResponseResult`
+(`dose_response.py:404`), `EPFit` (`ep.py:1381`) and `StructuralNestedMeanResult`
+(`structural.py:2305`). `CausalResult` (`study.py:276`) is a `Protocol`, so it gains the attribute
+and every conforming class carries it; the continuous-time results return `None`. The name is not
+`learners`, which `cleverly.plotting.learners` and the config's learner fields already use.
 
-**Mechanism.** `cross_fit_companion` gains a required keyword `keep: LearnerKey | None`. Every
-caller (about 45 sites in `_nuisance.py`, `reduced.py`, `iptw.py`, `ep.py`, `atmle.py`,
-`dose_response.py`, `sequential.py`, `hazard.py`, `pooled_hazards.py`, `hazard_backward.py`,
-`frequency.py`, `structural.py`, `gformula.py`, and the direct `fit_on_rows` and `fit_learner`
-calls of an estimator's own nuisance path) states its key, or `None` for a fit that is not a
-nuisance of the reported estimate; being required, a new site cannot forget it. The store reaches
-the sites through a `ContextVar` (`LEARNER_SINK`, after `READS_SINK`, `targets/base.py:84`), which
-the estimator's `fit` sets around each draw, so no intermediate signature changes. The parent reads
-it before dispatch; `run_fold` then returns its model as a sixth element when a store is set and
-`None` otherwise, and the parent files the models by fold label. Workers never read the
-`ContextVar`. A site that fits under a set store with `keep=None` while the estimate depends on
-it is a defect, which the completeness test below catches.
+**Mechanism: two choke points, and no silent miss.** Two functions already sit on every path a
+nuisance fit takes. `fit_learner` (`learners/_fitting.py:238`) fits every learner of the point,
+longitudinal, density, ratio and rule paths: `fit_on_rows` (`_nuisance.py:1572`) calls it for
+`cross_fit_companion`, `cross_fit_predictions` and DRTMLE's reduced loops, and
+`fit_conditional_density` (`density.py:2105`), `classifier_ratio` (`density_ratio.py:213`),
+A-TMLE's `_fit` (`atmle.py:1610`), EP (`ep.py:524`, `:594`), `ParametricGFormula`
+(`gformula.py:926`, `:954`) and the rule learners call it directly. `map_parallel`
+(`utils/parallel.py:130`) is the package's only route to a worker: no other module builds a
+joblib `Parallel` or a thread or process pool (`survival/_chunked.py:124` goes through it too).
+PR K files learners at the first and carries the filing state across the second, so a fit site
+needs no return route of its own:
 
-**Repeats, bootstrap and replays.** Each draw of `repeats=R` keeps its own store, so memory is `R`
-times one draw's. Full-refit bootstrap replicates (`run_bootstrap`, `inference/bootstrap.py:744`,
-and the longitudinal bootstrap) and every post-fit tool that refits (`refute`, simulated
-confounding, plasmode, `stability`, `targeting_curve`) run under a cleared store and keep nothing,
-so `n_bootstrap=199` with `keep_learners=True` keeps the reported fit's learners only. A replay
-that reuses a draw (`truncation_curve`) shares the draw's store by reference.
+1. *Filing.* After `model.fit`, `fit_learner` calls `_keeping.file_fit(model)`. With no keeping
+   frame (the default) that is one `ContextVar.get` returning `None`, and nothing else runs. Under
+   a keeping frame, `file_fit` files the model under the frame's `LearnerKey` and fold label, and
+   **raises** an internal `KeepingError` (a defect, not a refusal) when the frame has no
+   `nuisance`, no role or no fold label, or when that key and label already hold a model. So
+   under `keep_learners=True` a fit either is filed under a unique key and label or stops the fit;
+   it cannot be dropped. `fit_learner` runs `model.fit` itself inside an "inside a learner" frame,
+   so the fits a learner makes inside its own `fit` file nothing.
+2. *Keys.* Each nuisance call site, in the estimator that knows the nuisance, wraps its call to a
+   shared fitter in `kept_as(nuisance=…, role=…, node=…, …)`. Frames nest and merge (a vector
+   density adds `component=` per dose inside the treatment's frame); a field set twice to
+   different values raises `KeepingError`. About 60 sites, each one `with` line.
+3. *Fold labels.* Each fold loop wraps a fold's fit in `held_out(k, folds)`. A loop over the
+   draw's `Folds` (equal assignment) appends `k` to the label; a loop over `Folds.single(n)` on
+   one fold's training rows appends nothing, so its fit takes the outer loop's label; any other
+   partition raises `KeepingError`. The loops: `cross_fit_companion`'s `run_fold`;
+   `fit_conditional_density` (`density.py:2168`, and its single-fold branch); `classifier_ratio`
+   (`density_ratio.py:236`); DRTMLE's two reduced loops (`reduced.py:1195`, `:1329`); A-TMLE's
+   fold loop and fold-pair loops (`atmle.py:2073-2110`); the outer-fold loops of SDR and IPSI
+   (`sdr.py:501`, `:726`; `ipsi.py:569`), of `untargeted_fold_recursions`
+   (`sequential.py:5662`, which serves SDR, the MSM, `msm.py:790`, and learned rules,
+   `learned.py:951`) and of the hazard-backward path (`hazard_backward.py:1239`, `:1554`); the
+   leave-two-out loops over `k` (`_nuisance.py:3774`, `:3816`, `:3945`), which append `k` around
+   an inner call that appends `m`; and the direct fold fits of EP, `ParametricGFormula`, the tuner
+   and the rule learners. A loop that labels nothing makes its fits raise (no label), and one
+   that labels twice where it should label once makes K fits collide (same label), so both
+   defects stop the fixture fit in CI rather than drop or overwrite a learner.
+4. *Workers.* `map_parallel` already runs every task, serial or parallel, through `run_recorded`
+   (`_warnings.py:189`), which returns the task's warnings with its value for the parent to merge
+   in task order. PR K extends that route. When the parent has a keeping frame, `map_parallel`
+   passes a picklable copy of it (the key fields, the label so far, the draw's `Folds`, the mode,
+   the parent's process id) to each task; `run_recorded` opens it in the worker over a local
+   collector and returns the collector's entries with the value; the parent merges them in task
+   order, with the same collision check. The serial path takes the same route, so the kept
+   learners do not depend on `n_jobs` or on a backend set with `joblib.parallel_config`
+   (`parallel.py:141-143`). No worker reads the parent's `ContextVar`: it reads the frame it was
+   handed. With no frame the task gets `None` and the call is unchanged.
+5. *Fits outside `fit_learner`.* Three nuisance fits call `.fit` on a learner directly:
+   `ParametricGFormula`'s GLM fits (`gformula.py:924`, `:933`, `:952`), the boundary tuner
+   (`tuning.py:600`, `:608`) and the one-class fold, which fits nothing and returns a
+   `ConstantFit` (`_nuisance.py:1353`). Each calls `file_fit` itself. They do not move into
+   `fit_learner`, whose `note_learner_fit()` mark (`utils/random.py:44`) they do not make today.
+   Parts B and C add two more, `_fit_joint_hazards` and the joint fit site, whose learners fit
+   through `fit_hazards` and the joint learner's own method; each calls `file_fit` per fold.
+
+**Coverage tests** (the gate that a new fit site cannot keep nothing):
+
+- *Static fit sites.* `tests/unit/test_keep_learners_sites.py` walks the AST of `src/cleverly`
+  and lists every call of a learner fit method: `fit`, `partial_fit`, `fit_transform`,
+  `fit_predict`, and the fit methods of the learner protocols in `learners/_fitting.py`, read from
+  the protocols (so PR B's `JointHazardLearner.fit_hazards` joins when PR B adds the protocol). A
+  call passes when it is in `fit_learner`, or in a function that also calls `file_fit`, or in a
+  committed allowlist of `(module, function)` with a reason (inside a learner's own `fit`; an
+  estimator's `fit`, which is not a learner fit; a refused engine, `survival/engine.py`,
+  `cox.py:754`, `_longitudinal_nuisance.py:657`; a post-fit tool; a data generator in
+  `validation/`). A new direct fit fails the test until it is filed or allowlisted with a reason.
+- *Static workers.* The same file fails when any module other than `utils/parallel.py` imports
+  `joblib.Parallel`, `concurrent.futures` or `multiprocessing`, or constructs a
+  `threading.Thread` (today `threading` serves only locks and `utils/phases.py`'s
+  `threading.local`), so no task can leave the parent except through `map_parallel`.
+- *Every estimator, every nuisance, every fold.* `tests/unit/test_keep_learners.py` parametrizes
+  over every estimator class that takes `keep_learners` (the list in the test; a meta-check reads
+  the public `__all__` of `cleverly.estimators`, `cleverly.longitudinal` and `cleverly.survival`
+  and fails when a class with a learner field is neither listed nor in the refused set). Each
+  fits on a small fixture (`n ≤ 400`, `n_folds=3`, `repeats=2`) with `keep_learners=True` at
+  `n_jobs=1` and `n_jobs=2`, and asserts: (a) every nuisance row of
+  `study.diagnostics.nuisance_models()` has a kept `FoldFits` under its key, with every label of
+  the draw's `Folds` (and every `(k, m)` pair for a leave-two-out nuisance), in every draw; (b)
+  per role, the kept fits over all draws equal the exact rows of `planned_fits()`
+  (`_planned_fits.py:65`, `n_bootstrap=0`), lie between `min_fits` and `fits` for an upper row,
+  and a `ConstantFit` fold counts as one kept fit, as `planned_fits` counts it as one attempted
+  fit; (c) the `n_jobs=1` and `n_jobs=2` stores have the same keys and labels. The fixtures that
+  need it include `outcome_by_arm=True`, missingness, a one-class fold, a vector treatment, an SDR
+  and IPSI fit (cross-fitted and training-fold mechanisms), the MSM and learned-rule paths and the
+  hazard-backward path.
+
+**Nesting.** One rule: only the outermost fit creates a store, and every fit inside it says how it
+relates to it.
+
+- The outermost public `fit` (or the method API's) with `keep_learners=True` opens a store, and a
+  draw frame per draw that records the draw's `Folds`. With `keep_learners=False` it opens
+  nothing, so the default fit is unchanged.
+- An *engine* fit, whose nuisances are the outer estimator's, runs under `engine_fit(scope)`.
+  It writes into the outer store's draw, under `scope` (none when its nuisances are the outer
+  estimator's own), and ignores its own `keep_learners`; its `Folds` must equal the draw's, else
+  `KeepingError`. These are EP's inner TMLE (`ep.py:1580-1583`), `DoseResponseTMLE._engine`
+  (`dose_response.py:1363-1376`; neither forwards the option, and neither needs to), and
+  StructuralNestedMean's nonparametric LTMLE (`structural.py:2789-2805`, scope
+  `"nonparametric"`, which already shares the structural fit's folds).
+- A *refit, replicate or copy* runs under `not_kept(reason)` and is built with
+  `keep_learners=False`: the cluster jackknife's `copy.copy(self)` (`tmle.py:4091`, and
+  `longitudinal/estimator.py:6117`), `_replicate_estimator()` (`estimator.py:8870`) and the point
+  bootstrap's replicates (`inference/bootstrap.py:744`), and every post-fit tool that refits
+  (`refute`, simulated confounding, plasmode, `stability`, `targeting_curve`). The frame reaches
+  their workers through `map_parallel` like any other. A fit under `not_kept` keeps nothing and
+  allocates no store, so the jackknife at `n_jobs=1` holds one store, not one per cluster, and
+  `n_bootstrap=199` keeps the reported fit's learners only. A replay that reuses a draw
+  (`truncation_curve`) shares the draw's store by reference.
+- An estimator `fit` that starts under a store with neither frame raises `KeepingError`, so an
+  unmarked nested fit fails the fixture fit rather than open a store of its own or write into the
+  outer one unscoped. A fit inside a learner's own `fit` (a user learner that runs an estimator)
+  is under the "inside a learner" frame and keeps nothing.
+- *Refused, because the labels are ill-posed:* `EPEstimator(size="cv")`. Its size selection fits
+  an inner TMLE per outer fold on that fold's training rows with its own inner folds
+  (`ep.py:1779-1800`), and a fold label of the draw's `Folds` cannot name an inner fold. Text:
+  "`keep_learners=True` is not available with `size=\"cv\"`: the size selection fits an inner TMLE
+  on each outer fold's training rows with folds of its own, which the kept fold labels cannot
+  name. Fit with a fixed size or `size=\"schedule\"`, or without `keep_learners`."
 
 **Save, load and pickling.** The store pickles with the result (cloudpickle,
-`estimators/serialize.py:40`); the version contract is `VersionMismatchWarning` only, and an
-artifact from before the field reads `None` through the dataclass default, which is no
-compatibility code (CLAUDE.md). At `n_jobs > 1` each model is pickled back from its worker, so a fitted learner
-that cannot be pickled is refused there: "`keep_learners=True` returns each fold's fitted learner
-from its worker process, and the fitted {cls} cannot be pickled: {exc}. Fit with `n_jobs=1`, or
-without `keep_learners`." (`save()` of such a result fails too, and the docs say so).
-`cleverly.load()` and `loads()` turn a `ModuleNotFoundError` raised while unpickling into an
-`ImportError` that names the missing module and says the result kept its fitted learners. This
-replaces section 3.7.4's torch-specific text with one rule for every library.
+`estimators/serialize.py:40`); the version contract is `VersionMismatchWarning` only. When a
+worker runs in another process than its parent (step 4 compares process ids), it pickles each
+kept learner before returning it, and a learner that cannot be pickled is refused there:
+"`keep_learners=True` returns each fold's fitted learner from its worker process, and the fitted
+{cls} cannot be pickled: {exc}. Fit with `n_jobs=1`, or without `keep_learners`." (`save()` of
+such a result fails too, and the docs say so). `cleverly.load()` and `loads()` turn a
+`ModuleNotFoundError` raised while unpickling into an `ImportError` that names the missing module
+and says that a learner the result holds needs it; when the result's store is non-empty the text
+adds that its fitted learners are kept. Results already pickle the config's unfitted learners, so
+the translation serves results without the option too. This replaces section 3.7.4's
+torch-specific text with one rule for every library.
 
-**Memory.** Point estimators run no guard. The longitudinal guard (`_memory_guard.py`) predicts
-before any learner and counts no learner state except the binned density route (`:16-20`). With
-`keep_learners=True` it adds one exact term, not calibrated, for what a kept `SuperLearner` holds
-in proportion to `n`: `8 · n_train · L` bytes of `cv_predictions_` per kept fit, from the counts
-it already resolves (rows, folds, nodes, library size `L`). Other learner state stays uncounted, as
-today, and the docs give the rule of thumb (folds × kept nuisances × one fitted learner) and
-`nbytes()`. `tests/memory_budget.py`: the PR K tests fit at `n ≤ 2,000` and stay under `LIMIT_MIB`,
-so `HEAVY` gains no entry.
+**Memory.** No memory guard counts kept learners, and PR K adds no term. The longitudinal guard
+(`_memory_guard.py`) holds no library size and no per-node training rows in `FitCounts`
+(`:143-200`), and the dominant kept state (forests, `fitted_learners_`, a KNN's training rows) is
+not a function of counts, so a term would be neither exact nor a useful bound. The guards that
+exist are unchanged: the longitudinal guard, `DoseResponseTMLE`'s `max_memory_bytes`, and
+`fit_conditional_density`'s refusal of an oversized long table. The docs give the rule of thumb
+(draws × folds × kept nuisances × one fitted learner, a Super Learner holding its library and
+`cv_predictions_`) and `pickled_size()`. `tests/memory_budget.py`: the PR K tests fit at
+`n ≤ 2,000` and stay under `LIMIT_MIB`, so `HEAVY` gains no entry.
 
 **Refusals** (`MethodConfigurationError` before any learner, counted fits zero), for compositions
-that are well posed but not built:
+that are well posed but not built, besides `size="cv"` above:
 
-- `CTMLE` and `SurvivalCTMLE`: "`keep_learners=True` is not available on {cls}: its collaborative
-  search fits a sequence of treatment mechanisms on every fold and selects one by cross-validated
-  risk, and the package does not yet record which of those fits produced the reported estimate.
-  Fit without `keep_learners`, and refit the selected learner on `result.nuisance.folds`."
-- `ContinuousSurvivalTMLE` and `ContinuousLongitudinalTMLE`: "{cls} fits its nuisances in the
-  continuous-time survival engine, which does not keep fold learners yet. Fit without
-  `keep_learners`."
+- `CTMLE` and `SurvivalCTMLE`: "`keep_learners=True` is not available on {cls}: its
+  collaborative search fits its treatment mechanisms outside the fitted-learner store. Fit
+  without `keep_learners`; `result.ctmle_selection` records the candidate the search chose, and
+  the selected mechanism is fit on the analysis sample." (`CTMLESelection.selected`,
+  `ctmle.py:1289-1340`, records the choice; what is missing is the filing of the candidate fits.)
+- `ContinuousSurvivalTMLE` and `ContinuousLongitudinalTMLE`, through `Runtime(keep_learners=True)`
+  and the method route: "{cls} fits its nuisances in the continuous-time survival engine, which
+  does not keep fold learners yet. Fit without `keep_learners`." The engine fits outside every
+  shared loop (`survival/engine.py:390-404`, `cox.py:754`, `_longitudinal_nuisance.py:452`).
+  Their constructors raise `TypeError` for the keyword, as for any keyword they do not take.
 
 A nuisance the user supplies (a known propensity, a fitted array) has no key, which is not a
-refusal; the docs say so.
+refusal; the docs say so. If an estimator's coverage row cannot be made green within PR K, it
+joins this list by name with its own text, and lifting it is a later row; PR K never ships an
+estimator that keeps some of its learners.
 
-**Parts B and C use the same store.** Under `keep_learners=True`, `_fit_joint_hazards` files
-each fold's network under `LearnerKey("hazard")` (one network for every node and cause; the
-classifier path keys `("hazard", node=t, cause=j)`), and the joint path files each fold's
-`TDTransformer` under `LearnerKey("joint")`. Neither part adds a field of its own for them. So a
-network is kept only when asked, like every other learner, and a 5-fold default `HazardNetwork`
-result pays its about 0.5 MB (about 100 KB per fold network as NumPy) only then.
+**Parts B and C use the same store.** Under `keep_learners=True`, `_fit_joint_hazards` files each
+fold's network with `file_fit` under `LearnerKey("hazard")` (one network for every node and
+cause; the classifier path keys `("hazard", node=t, cause=j)` through `fit_learner`), and the
+joint path files each fold's `TDTransformer` under `LearnerKey("joint")`. Neither part adds a field
+of its own. So a network is kept only when asked, like every other learner, and a 5-fold default
+`HazardNetwork` result pays its about 0.5 MB (about 100 KB per fold network as NumPy) only then.
+Neither part waits for PR K: whichever of B and K merges second adds the hazard site's `file_fit`
+and its label, and whichever of C and K merges second adds the joint site's; the static test of
+PR K then fails a merged B or C site that files nothing.
 
 **Labels.** None. The option is not in any support key or `options` tuple, and no label reads it:
 the library tracks no nuisance learner (section 0). It enters provenance and the assessment cache
@@ -1184,51 +1327,64 @@ not the store, and are unchanged.
 
 **Neutrality** (the invariant "Option defaults keep the shipped code path"):
 
-1. *A/B replay.* PR K changes shared code that every fit calls (`cross_fit_companion` and its
-   callers), so it runs the invariant's exact command, `replay --all --replicates 20 --jobs 4`
-   under one thread per BLAS, at its `main` base and at its head, and `compare A B --rtol 0`. No
-   registered study sets the option, so this proves the default path. No torch import is needed:
-   PR K touches no torch module. The output goes into the PR body and `progress.md`. PR K edits
-   no container or R runner, so `tests/canonical/provenance-revisions.md` gains no row.
-2. *Plumbing (CI).* `keep_learners=False` written out gives estimates, SEs, influence curves and
-   diagnostics `np.array_equal` to the omitted form, and the same support key, provenance record
-   and cache key, on a TMLE, DRTMLE, CV-TMLE, LTMLE hazard and SDR fixture, through the estimator
-   and through `Runtime`.
-3. *Opt-in neutrality (CI).* `keep_learners=True` against `False` on the same fixtures, at
-   `n_jobs=1` and `n_jobs=2`: every reported number `np.array_equal`, since the store is write-only.
+1. *A/B replay.* PR K changes shared code that every fit calls (`fit_learner`, `map_parallel`,
+   `run_recorded` and the fold loops), so it runs the invariant's exact command,
+   `replay --all --replicates 20 --jobs 4` under one thread per BLAS, at its `main` base and at
+   its head, and `compare A B --rtol 0`. No registered study sets the option, so this proves the
+   default path. No torch import is needed: PR K touches no torch module. The output goes into
+   the PR body and `progress.md`. PR K edits no container or R runner, so
+   `tests/canonical/provenance-revisions.md` gains no row.
+2. *Plumbing (CI).* For every estimator in the coverage list, `keep_learners=False` written out
+   gives estimates, SEs, influence curves and diagnostics `np.array_equal` to the omitted form, and
+   the same support key, provenance record and cache key, through the estimator and through
+   `Runtime` (small `n`, fast suite).
+3. *Opt-in neutrality (CI).* `keep_learners=True` against `False` for every estimator in the
+   coverage list, at `n_jobs=1` and `n_jobs=2`: every reported number `np.array_equal`, since the
+   store is write-only and keeping draws no random numbers (`fit_learner` already returns a fresh
+   clone per fold, `_fitting.py:261`).
 
-**Tests** (`tests/unit/test_keep_learners.py`, fast suite; the torch rows in the torch files):
+**Tests** (`tests/unit/test_keep_learners.py` and `test_keep_learners_sites.py`, fast suite;
+the coverage tests above, and):
 
 | claim | witness | control |
 | --- | --- | --- |
-| right model per fold | for every key of a cross-fitted TMLE (with `outcome_by_arm=True`, missingness and a Super Learner), a DRTMLE with inner designs, an `AdaptiveIPTW` with leave-two-folds-out mechanisms, an LTMLE with censoring and an SDR, fold `k`'s learner predicts fold `k`'s held-out rows equal to the stitched nuisance (`np.array_equal` at `n_jobs=1` under `thread_limit`, `rtol=1e-12` at `n_jobs=2`) | deliberate mutation: filing fold `k`'s model under `k + 1` fails it |
-| completeness | per role, the kept fits over all draws equal the exact rows of `planned_fits()` (`_planned_fits.py:65`, `n_bootstrap=0`), with `repeats=2` | deliberate mutation: one site passing `keep=None` fails it |
+| right model per fold | for every key of a cross-fitted TMLE (with `outcome_by_arm=True`, missingness and a Super Learner), a DRTMLE with inner designs, an `AdaptiveIPTW` with leave-two-folds-out mechanisms, an A-TMLE, an LTMLE with censoring, an SDR and an IPSI (both mechanism scopes), the hazard-backward path and a vector treatment, fold `k`'s learner predicts fold `k`'s held-out rows equal to the stitched nuisance (`np.array_equal` at `n_jobs=1` under `thread_limit`, `rtol=1e-12` at `n_jobs=2`) | deliberate mutation: filing fold `k`'s model under `k + 1` fails it |
+| no silent miss | a fit under a keeping frame with no key, or with no label, raises `KeepingError`; two fits under one key and label raise it | mutations: a site with its `kept_as` removed, an outer-fold loop with its `held_out` removed, and the SDR training-fold site without its `scope`, each fail the fixture fit |
+| workers | the store is the same at `n_jobs=1`, `n_jobs=2` under loky and under `joblib.parallel_config("threading")` | a `map_parallel` that drops the frame (mutation) fails the `n_jobs=2` rows |
 | fold isolation | flipping a held-out row's target leaves that fold's kept learner's coefficients bitwise equal | the same flip on a training row moves them |
-| Super Learner | `candidates(key, k)` names equal `learner_names_`, and each candidate's prediction combined by `coef_` gives the ensemble's | a one-class fold keeps a `ConstantFit` |
-| bootstrap and refits | `n_bootstrap=5` keeps one store; `refute` on a keeping result keeps none | without the cleared store a replicate's store appears (mutation) |
-| save and load | `save()`/`load()` round-trip predicts bitwise; a kept learner from a test module removed from `sys.modules` raises the `ImportError` naming it | the default result's artifact holds no store |
-| refusals | each text above, with zero counted fits; an unpicklable fitted learner at `n_jobs=2` raises the text above | the same learner at `n_jobs=1` keeps |
-| memory guard | the kept term equals the summed `cv_predictions_.nbytes` of a kept LTMLE Super Learner fit | the term is zero with the option off |
-| B (torch) | `result.fitted_learners["hazard"][k].predict_hazards` on fold `k`'s held-out rows equals the stitched hazards bitwise, `K` of them and one for `n_folds=1` | the classifier path keys `("hazard", node, cause)` and has no `("hazard")` key |
-| C (torch) | `result.fitted_learners["joint"][k]` predicts fold `k`'s held-out rows as stitched | the seam stub test of section 4 is unchanged |
+| Super Learner | `candidates(key, k)` names equal `learner_names_`, and each candidate's prediction combined by `coef_` gives the ensemble's | a one-class fold keeps a `ConstantFit`, whose `predict_proba` gives the stitched constant |
+| nesting | EP and `DoseResponseTMLE` keep their engine's nuisances under the outer key; StructuralNestedMean keeps the comparison LTMLE's under `scope="nonparametric"`; an unmarked nested `fit` raises `KeepingError` | the jackknife at `n_jobs=1`, `n_bootstrap=5` and `refute` on a keeping result open no store beyond the reported fit's (a store counter in `_keeping`); without `not_kept` a replicate's store appears (mutation) |
+| save and load | `save()`/`load()` round-trip predicts bitwise; a kept learner from a test module removed from `sys.modules` raises the `ImportError` naming it, with the "fitted learners are kept" clause | a default result whose config learner's module is removed raises the text without that clause |
+| refusals | each text above, with zero counted fits; an unpicklable fitted learner at `n_jobs=2` (loky) raises the text above | the same learner at `n_jobs=1` and under the threading backend keeps |
+| B (torch), in PR B or PR K, whichever merges second | `result.fitted_learners["hazard"][k].predict_hazards` on fold `k`'s held-out rows equals the stitched hazards bitwise, `K` of them and one for `n_folds=1` | the classifier path keys `("hazard", node, cause)` and has no `("hazard")` key |
+| C (torch), in PR C or PR K, whichever merges second | `result.fitted_learners["joint"][k]` predicts fold `k`'s held-out rows as stitched | the seam stub test of section 4 is unchanged |
 
 The result-level control of R6-m3 (`load()` of a result holding a hooked torch learner, torch
 hidden) lands with whichever of PR A and PR K merges second.
 
 **Docs.** `docs/technical-reference/nuisance-learners.md`: a section "Fitted learners on the
-result" (the option, the keys and fold labels, the Super Learner candidates, repeats, bootstrap,
-save and load, the refusals), and "Reaching the network" (section 3.7.11) points to it in place of
-"No estimator keeps its fitted fold learners"; `docs/user-guide/methods-learners.md`: one worked
-example (a cross-fitted TMLE, then `fitted_learners["outcome"][0]`, and `build_module()` on a torch
-learner); `docs/user-guide/settings.md`: the option and `Runtime(keep_learners=)`;
-`docs/user-guide/run-time-and-memory.md`: the cost and the guard's term;
-`docs/technical-reference/scope-and-refusals.md`: the refusals; `docs/api/learners.md` and
-`docs/api/results-assessment.md`: the new names and attributes. The X94 roadmap section names the
-option.
+result" (the option, the keys, fold labels and scopes, the Super Learner candidates, what is not
+kept: supplied nuisances, fits inside a learner, SurvivalDRTMLE's drift kernel smoother and the
+policy-variance regression; repeats, bootstrap and refits, save and load, the refusals), and
+"Reaching the network" (section 3.7.11) points to it in place of "No estimator keeps its fitted
+fold learners"; `docs/user-guide/methods-learners.md`: one worked example on a named fixture (a
+cross-fitted binary-treatment TMLE with `outcome_by_arm=False` and no intermediate levels, so
+`fitted_learners["outcome"][0]` names one key), then `build_module()` on a torch learner;
+`docs/user-guide/settings.md`: the option and `Runtime(keep_learners=)`;
+`docs/user-guide/run-time-and-memory.md`: the cost, the rule of thumb and `pickled_size()`, and
+that no guard counts kept learners; `docs/technical-reference/scope-and-refusals.md`: the
+refusals; `docs/api/learners.md` and `docs/api/results-assessment.md`: the new names and
+attributes. The X94 roadmap section names the option.
 
-**Size.** About 1,800 changed lines: 900 in `src/` (the module 300, the sites and estimator
-parameters 450, the guard, load and refusals 150), 700 of tests, 200 of docs. One implementation
-review (`impl-review-k.md`); no study.
+**Size.** About 2,500 changed lines: 1,300 to 1,600 in `src/` (`kept.py` 300; `_keeping.py`, the
+`fit_learner`, `map_parallel` and `run_recorded` changes and `ConstantFit`'s methods 250; the
+`kept_as` frames at about 60 sites and the `held_out` frames in about 20 loops 350; the nesting
+frames and the replica constructors 120; about 18 constructors with their numpydoc entries and
+`Runtime` 220; the attribute on six result classes and `CausalResult` 80; load, the pickling
+check and the refusals 120), about 900 of tests (the two static tests 120, the parametrized
+coverage, plumbing and opt-in tests 350, the rest of the table 430) and 250 of docs. One
+implementation review (`impl-review-k.md`), which reads the static allowlist line by line; no
+study.
 
 ## 4. Tests
 
@@ -1749,7 +1905,10 @@ branch from `main`, named in `progress.md` when it opens, so that no two PRs sha
    section 3.8, implementation review (`impl-review-k.md`); PR, merge. If K merges first, PR A
    merges that `main` before its hook proof, whose A side is then 3e31e7524 merged with the same
    `main` commit (section 3.7.9). Whichever of A and K merges second rewrites the "Reaching the
-   network" sentence to point to `keep_learners=` and adds the R6-m3 load control.
+   network" sentence to point to `keep_learners=` and adds the R6-m3 load control. PR B and
+   PR C do not wait for K: whichever of B and K merges second adds the hazard site's filing and
+   the B torch test rows, and whichever of C and K merges second adds the joint site's (section
+   3.8).
 1. **PR A** (part (a) + extra + CI job + core + the MLP and core access hooks of section 3.7):
    open as cleverly-tmle PR #927 from the row branch, started from 0e49aed29; cab70c7e1 stays on
    `claude/x94-sa-run` only (section 5.0), and the squash makes the result the same either way.
@@ -1763,7 +1922,7 @@ branch from `main`, named in `progress.md` when it opens, so that no two PRs sha
    section 7 says, and an implementation review of that diff; then merge on green CI.
    The plans PR that lands with it adds the keep-list lines of section 5.0. When it merges, the
    X129 thread gets the hand-over message of section 3.6.
-2. **PR B** (part (b), with its fold networks in PR K's store): after A and K merge, part B's commits are
+2. **PR B** (part (b); its fold networks join PR K's store when both have merged): after A merges, part B's commits are
    rebased onto main on the row branch `claude/project-thread-uaoq5d` (pushed at once), never on
    `claude/x94-sb-pilot`, which keeps the cited commits unchanged (section 5.0). The PR-body draft
    is in the plans row (`rows/X94/pr-b-body-waivers.txt`, copied from the container's untracked
@@ -1772,9 +1931,9 @@ branch from `main`, named in `progress.md` when it opens, so that no two PRs sha
    the PR: drop the S-b apparatus and the in-sample label test and docs sentence (sections 3.6,
    5.2), add the limits of section 5.2 and the `ratio_trim=` composition (section 1);
    implementation review of the rebase, the removal and the new field; PR, merge.
-3. **PR B′** (hazard access hooks), on its own branch from main after A, K and B merge: code, tests,
+3. **PR B′** (hazard access hooks), on its own branch from main after A and B merge: code, tests,
    implementation review (`impl-review-b-prime.md`), the neutrality proof; PR, merge.
-4. **PR C** (part (c), built with the hooks), on its own branch from main after A, K and B merge:
+4. **PR C** (part (c), built with the hooks), on its own branch from main after A and B merge:
    code, tests, implementation review, S-c declared, design reviewed, piloted, run and registered
    (section 5.3); then the PR, merge. C does not wait for B′.
 
@@ -1814,9 +1973,7 @@ the existing `refute` and `nuisance_models` checks.
   none; the library tracks no nuisance learner, and X129's B2 gate covers in-sample adaptive fits.
 - **Q6. The S-a and S-b artifacts.** Decided in sections 5.1 and 5.2: not committed; the numbers
   are in the documented limits, with the commits.
-- **Q7. Should fold networks be kept by default?** Recommendation: no. `keep_learners=False`
-  for every learner, networks included, so the default fit's memory, pickled size and code path do
-  not depend on the learner class, and a user who wants the networks passes one keyword
-  (section 3.8). The alternative, keeping torch learners' fold fits always as PR B and PR C once
-  planned, would make the result's contents depend on the learner's type. Eric chose off by default (2026-11-30).
+- **Q7. Should fold networks be kept by default?** Decided (Eric, 2026-11-30): no. Learners are
+  kept only under `keep_learners=True`, for every learner, networks included, so the default
+  fit's memory, pickled size and code path do not depend on the learner class (section 3.8).
 - The access decisions are in section 3.7.12.
