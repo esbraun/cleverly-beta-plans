@@ -75,8 +75,8 @@ The row ships in four parts, one cleverly-tmle PR each, in order. Each part merg
 Python studies pass and are committed (project rule).
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
-family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, `AdaptiveIPTW`, with the per-method answers of
-section 6):
+family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, with the per-method answers of section 6;
+TMLE estimators only, `guide/decisions.md` 2026-11-30, so `AdaptiveIPTW` is refused):
 
 1. `LearnedLaw` and `Generator`, a public semi-synthetic law learned from the data
    (section 2.1). `LearnedLaw(...).fit(result)` returns a frozen `FrozenLearnedLaw` with
@@ -112,7 +112,7 @@ starts, because its density generator is a design fork of its own.
 `learners()` runs per node on longitudinal fits. Same rule: a plan revision and review before
 implementation.
 
-**Part D, the remaining result families** (PR 4): `structural`, `augmented_trial`,
+**Part D, the remaining result families** (PR 4): `augmented_trial`,
 `effect_modification`, `continuous_survival`, `continuous_longitudinal` and `dose_response`, the
 remaining families of `ASSESSMENT_CAPABILITIES` (`tests/unit/test_assessment_contract.py:272-281`).
 Each needs its own law builder for the learned plasmode and its own refit hook for drift, gap and
@@ -123,6 +123,12 @@ law has no standard construction is refused there with its reason.
 
 ### What is refused, with text
 
+- On a non-TMLE fit (`AdaptiveIPTW` in Part A; the SNMM of the `structural` family in Part D; the
+  sequential g-computation and IPW methods of the `longitudinal` family in Part C): `API_REDIRECTION`,
+  text "the learner tools cover TMLE estimators only; refit with `TMLE` (or `LTMLE`, `SDR` or
+  `IPSI` over time) and run them there" (`guide/decisions.md`, 2026-11-30, applying the 2026-11-14
+  line). The existing `subset` test keeps running where it runs today. The parametric g-formula
+  takes only fixed nuisances.
 - `learned_plasmode` and `LearnedLaw.fit` on a weighted fit: `IMPLEMENTATION_GAP`, roadmap X82, the
   reason of the existing plasmode (`refute.py:2200-2201`): "rows drawn from the unweighted
   empirical law that keep their weights describe a mixed law." A learned law does not change it.
@@ -536,9 +542,6 @@ Design:
     worse nuisances, and the report says so.
   - `DRTMLE`: the share applies to the outcome and treatment learners; the secondary regressions
     rerun on all rows as part of the targeting.
-  - `AdaptiveIPTW`: no outcome regression, so the remainder is not a product. Drift is reported as
-    the movement of an IPW estimate when its propensity training data shrink, a first-order
-    quantity in the propensity error, with no extrapolation and no flag.
 - An in-sample fit (`n_folds=1`) has no evaluation rows apart from its training rows, so its drift
   mixes the remainder with the change of the in-sample empirical-process term. The report says so
   and points to the overfit gap.
@@ -876,9 +879,10 @@ one refutation test, one diagnostics operation and one public law. Their answers
 | family | `learners` | `learned_plasmode` | subset ladder |
 | --- | --- | --- | --- |
 | `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
-| `point`: `AdaptiveIPTW` | supported: gap, swaps and calibration; drift with the IPW reading of section 2.3 | supported (refits through its estimator, as `refute` does) | supported |
+| `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | supported where `subset` is today |
 | `longitudinal` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
-| `structural`, `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
+| `structural` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | supported where `subset` is today |
+| `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
 
 `exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
 the candidate (point) results they hold, so they route to the point rows and need nothing new.

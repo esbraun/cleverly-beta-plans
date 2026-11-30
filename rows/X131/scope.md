@@ -73,7 +73,7 @@ censoring law); if none holds, it is refused with that reason.
 ## Scope of estimators
 
 TMLE estimators only (LTMLE, SDR and the continuous-time TMLEs). The 2026-11-14 decision says no
-new work extends a non-TMLE estimator; Eric is asked to confirm that this covers validation tools.
+new work extends a non-TMLE estimator; Eric confirmed on 2026-11-30 that it covers validation tools (`guide/decisions.md`).
 The parametric g-formula takes only fixed nuisances, so a learner tool has nothing to read there.
 
 ## What it cannot show

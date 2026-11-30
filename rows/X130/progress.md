@@ -21,8 +21,8 @@ those revisions, not in the rev 5 body:
 - **Part D gaps, plan or refuse with the reason:** ATMLE refit semantics (a refit selects its own
   working model, `adaptive-tmle.md:433`); `dose_response` storage (the result keeps no data,
   `dose-response.md:327`, and reports only the outcome regression, `:313`); `continuous_longitudinal`
-  refit tools wait on X105 part (d); `structural` (SNMM) waits on Eric's answer on whether the
-  2026-11-14 decision (no new work on non-TMLE estimators) covers validation tools.
+  refit tools wait on X105 part (d). `structural` (SNMM) is refused: Eric chose TMLE estimators only
+  for the validation tools (2026-11-30).
 - **Part D citation:** the R `Plasmode` package's `PlasmodeSur` (survey P13) as prior art for the
   survival law.
 - **Docs sentence:** a user who wants to know whether calibrating their weights would move the
@@ -41,3 +41,4 @@ One dated entry per step, newest last.
 - 2026-11-30: rev 4 merged (#1100); Opus plan review 4 (`plan-review-4.md`: 0 blocking, 2 major); plan rev 5 adopts every finding.
 - 2026-11-30: survey of further nuisance-validation tools (`survey.md`) and its Opus review (`split-review.md`); rows X131 to X133 proposed.
 - 2026-11-30: rev 5 merged (#1102); Opus plan review 5 (`plan-review-5.md`: 0 blocking, 1 major); plan rev 6 adopts every finding.
+- 2026-11-30: Eric chose TMLE estimators only for the validation tools; rev 6 refuses `AdaptiveIPTW`, the SNMM and the non-TMLE longitudinal methods.

@@ -62,9 +62,9 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 ## Scope of estimators
 
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
-SNMM, sequential g-computation, IPW and the parametric g-formula); Eric is asked to confirm that
-this covers validation tools. Until then `structural` and the non-TMLE longitudinal methods are
-refused with that reason, and `parametric_gformula` is excluded in any case (fixed nuisances only).
+SNMM, sequential g-computation, IPW and the parametric g-formula); Eric confirmed on 2026-11-30
+that it covers validation tools (`guide/decisions.md`). So `structural` and the non-TMLE longitudinal methods are
+refused with `API_REDIRECTION`, and `parametric_gformula` is excluded in any case (fixed nuisances only).
 
 ## What it cannot show
 
