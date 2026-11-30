@@ -568,3 +568,16 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
   Also run every unit test module main changed since the merge base, before pushing.
 - **docs-impact:** the PR body (copy in `rows/X2/pr1-body-final.md`) carries waivers for pull-requests.md, testing-strategy.md and collaborative-tmle.md. Body edits from this session do not start a docs-impact run, so the next push clears it.
 - **After green CI:** admin-merge #951 as a merge commit, tell the coordinator, update TRACKER row 104, then plan PR 2 (LTMLE, SDR, IPSI, binned survival, study S2) per plan.md rev 6.1.
+
+## 2026-11-30 22:50Z paused by Eric (release and studies only)
+
+- **PR #951 head is 53ae35e96** on `claude/project-thread-xe2yph`: the fourth main sync plus every CI fix found so far.
+  - Main took natural-extension parts (aw) and (ax), so X2's part is now (ay). The support rows stay T59.
+  - CI on 75e4400f0 failed only `test_omitted_variable_plugin_design`, which is fixed in 53ae35e96.
+- **Not yet verified on 53ae35e96:**
+  - one unknown failure, at 96% of the run of test_method_evidence, test_interval_audit and test_asymmetric_audit (few-cluster cases excluded); identify it first;
+  - the `-k replicate` sweeps (capability row sweep, refute sampled, planned fits refit);
+  - the property-differential replicate slice;
+  - docs_impact against `rows/X2/pr1-body-final.md`, and `nox -s docs`.
+- **PR body:** the GitHub body equals `rows/X2/pr1-body-final.md`. Its waivers clear docs-impact on the next push.
+- **On resume:** read CI on 53ae35e96 and fix any reds. If main moved again, merge it and run the targeted modules. Then admin-merge #951 as a merge commit and update TRACKER row 104. Then plan PR 2 (LTMLE, SDR, IPSI, binned survival, with study S2) per plan.md rev 6.1.
