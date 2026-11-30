@@ -4,7 +4,7 @@ Rev 8.9, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
-Hejazi, Rudolph and van der Laan (2021), cited as [1]. Hejazi, van der Laan, Rudolph and Díaz
+Hejazi, Rudolph and van der Laan (2021), cited as [1]. Hejazi, Rudolph, van der Laan and Díaz
 (2023), on stochastic interventional effects, is cited as [2]. `rows/X5/sources.md` lists the
 sources. [1] locators are arXiv:1912.09936v2 locators, marked "(arXiv)".
 `rows/X5/sources-published.md` maps every [2] locator to the published *Biostatistics* 24(3)
