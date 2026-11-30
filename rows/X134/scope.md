@@ -55,6 +55,36 @@ default-library exception.
 `python -m tests.docs_impact --worktree` and a grep for "supported learner", "certif", "pinned",
 "learners the study used" decide the rest. Pages with docstring-generated content follow the code.
 
+## Library-maintained learners (Eric 2026-11-30, X94)
+
+The library maintains no nuisance learner code: a learner is deleted unless an estimator, study or
+validation method needs it. X94 drops its MLP layer (`TorchMLPRegressor`, `TorchMLPClassifier`)
+and `HazardNetwork`; the shared torch core, `keep_learners=` and the Deep LTMLE joint learner (an
+estimator part) stay. So the docs present no library-maintained nuisance learner: if #927's MLP
+pages reach main, this row removes them (or X94 does in its own PR), and no page offers a shipped
+learner as a recommended nuisance model. The default library stays, described as a starting point
+built from scikit-learn estimators, not as a validated learner.
+
+## Docs review checks
+
+The Opus docs review checks, beside the usual doc rules:
+
+1. Every rewritten page teaches the three principles (bring your own nuisance estimator, own its
+   validation, use the library's tools) and no page calls a learner supported, certified,
+   validated or recommended by the library.
+2. No page presents a library-maintained nuisance learner (above).
+3. The nuisance code standard is kept (Eric 2026-11-30 02:23Z: "make sure we maintain the code
+   standard for nuisances"). Not tracking learners does not loosen what the library enforces on
+   every learner it fits. The docs must state that contract accurately and completely, and the
+   review checks each claim against the code: an estimator object, never a string; `fit` with
+   `predict` or `predict_proba` on the slot's task; observation weights passed when `fit` takes
+   them, with the warning when it does not; cluster groups passed when `fit` names them, and the
+   learner-contract guard (X129 PR 3) when a path drops them; seeding of unset `random_state` on a
+   clone, the caller's object never mutated; refusal of a learner that cannot be cloned; grouped
+   inner folds; and the estimator-side theory gates (Donsker marker, stacked parametric scores,
+   few-cluster regime). Any gap between the docs and the code is a finding, and any code that no
+   longer meets the contract is reported to the X129 thread as a bug.
+
 ## Checks
 
 `python -m tests.prose` with every finding judged and the ledger refreshed; `nox -s docs` (`-W`);
