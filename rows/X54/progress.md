@@ -5,3 +5,4 @@ One dated entry per step, newest last.
 - 2026-11-29: row opened for part (l), after parts (j) and (k) closed (archive `afa6e13`). Plan rev 1 next.
 - 2026-11-29 23:3x: plan rev 1 written (pilots `diag/l-pilot/`); plan review 1 next.
 - 2026-11-29 23:5x: plan review 1 (`plan-review.md`): amend then implement, 2 blockers (B1 the share law fails the in-sample ATE at 10 clusters too; B2 the refactor loosens unmeasured LTMLE labels), 8 majors, 10 minors, 4 nits. Remediation next, after the #921 main fixes in cleverly-tmle #924.
+- 2026-11-30 01:0x: plan rev 2 (all 24 review-1 findings adopted, remediation table in `plan-review.md`): B1 confirmation first; M1 scope adds every other estimate, with `unmeasured_estimand_plugin` below 40 for the unmeasurable ones; budgets S-l1 750, S-l2 1,360, S-l3 3,860 CPU-h. Plan review 2 next.
