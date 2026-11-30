@@ -209,3 +209,7 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   estimators; X129 policy audit row X6): new 1.4, the 3.5.9 support table and paragraph, and 2.1.3
   no longer read the default library; item 63, PR F and (a2) register with no learner condition.
   The Rev N changes sections are removed (guide/process.md, "Revising a plan").
+- 2026-11-30: PR F's branch was 1,418 commits behind main. Main merged into it at 9e9f99b9d
+  (no conflicts; `test_continuous_survival_concrete.py` and `test_study_provenance.py` pass, 215
+  tests), pushed to cleverly-tmle `claude/project-thread-jw42il`. The runner brief's step 0
+  fast-forwards `claude/x6-part-f` to it before the local run (queue item 64).
