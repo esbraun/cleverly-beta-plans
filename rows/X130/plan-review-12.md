@@ -221,3 +221,17 @@ cd /home/user/cleverly-tmle
 .venv/bin/python -I /tmp/claude-0/x130-review12/floor.py   # M1: floor at O = 30 against p; rule pass probability; P-mis agreement model from the pilot summary
 diff -q tests/studies/_learner_assessment_laws.py /mnt/project-files/x130/study-code/_learner_assessment_laws.py   # M3: the pilot ran this code
 ```
+
+## Remediation (rev 15)
+
+| finding | decision | section changed | note |
+| --- | --- | --- | --- |
+| M1 | adopted | 5, cell 1 | Computed floor stated (30 of 30, 29 at `p` 0.99 to 0.998); the review's prediction recorded as a prediction; a red P-mis cell's meaning fixed in advance (docs state the measured rate, section 1 worded to it, blocks only that claim). Rule not loosened. A claim-level statement is put to Eric. |
+| M2 | adopted | 1, 2.1, 3, 5 cell 1, 7 | Scope sentence separates a reading wholly outside its band from one not shown inside, and says neither a pass nor a bias reading's size bounds the bias; `SCOPE_SENTENCE` joins section 3's table; section 1 says "may understate"; cell 1 prints confident-fail and pass shares beside P-ok's. |
+| M3 | adopted | 5, pipelines; progress.md | Note rewritten to the configuration that ran; sign not treated as an error; study code corrected before tuning (propensity `k = round(n^0.5)`, outcome `k = round(n^b)` from `b = 0.3`, no floor); tuning reads mean `|Delta(1/2)|` with the sign checked against the direct simulation. |
+| m1 | adopted | 5, cell 1 | Seeds 201 to 206 written to `x130/study-pilot/pmis-extra.jsonl`; all 7 failed the band rule (pilot-summary's "most" referred to the rough generator carrying the failure). |
+| m2 | adopted | 5, cell 1 | The printed reading is each pipeline's failing reading in its own units (P-mis bias, P-ins SE ratio) with a t-interval beside its true value; no ratio. P-ins's understatement (0.67 to 0.71 read, 0.49 true) noted. |
+| m3 | adopted | 5, cell 1; 7 | Docs quote cell 1's printed readings, not the pilot; the mechanism is marked a hypothesis from one law. |
+| N1 | adopted | 7 | The `refutation.md` sentence follows the survival pilot's result rather than presuming it. |
+| N2 | adopted | 5, pipelines | The band is `EquivalenceBands().se_ratio`; if tuning fails, cell 3 is not run and the docs state drift's reading without a measured positive control. |
+| N3 | adopted | none | Rev 14 and this review are committed and merge with rev 15 in one plans PR; review 13 reads rev 15 on main. |

@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 14, 2026-11-30
+Rev 15, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -60,7 +60,8 @@ What one data set can support is evidence of three kinds, and the tools are orga
    transfers to the real law only as far as the generated law resembles it, which is why the tool
    runs two generators of different smoothness, prints a realism check, and states the limit in
    every report. It is also the only tool that can see a nuisance that converges to the wrong
-   function.
+   function, and it may understate that bias: a misspecified pipeline can read much less biased
+   on a learned law than on the real one (section 5, cell 1).
 2. **Resampling the data itself** (tools 2 and 3). Subsampling measures the actual variability of
    the whole pipeline, nuisance fitting included, against the reported standard error. Shrinking
    the nuisances' training data measures how far the estimate moves as nuisance quality changes:
@@ -407,8 +408,12 @@ never change the plasmode verdict.
 **What it cannot show** (printed as the scope sentence): the reading is the pipeline's behavior on
 a law built from the data, not on the law that produced the data. The truth is the generated law's
 truth, not the real effect ([11] sec. 4: conclusions are specific to the source data). No
-unmeasured confounding is generated. A pipeline that fails on the generated law has a demonstrated
-problem on a realistic law. One that passes has evidence, not proof, that it works on the real one.
+unmeasured confounding is generated. A reading whose interval lies wholly outside its band shows a
+problem on a law like the data. A reading not shown inside its band is common even for a valid
+pipeline (the ideal-rate sentence gives how common), so it is not by itself a problem. A
+misspecified pipeline can read much less biased on a learned law than on the real one, so neither
+a pass nor the size of a bias reading bounds the pipeline's bias. `SCOPE_SENTENCE`
+(`_learned_plasmode.py`) prints this text (section 3).
 
 ### 2.2 The subsample ladder
 
@@ -682,6 +687,7 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
 | `src/cleverly/validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `RealismTest`, `LearnerAssessment`, `LearnerCheck`. They stay out of the top-level `cleverly` namespace, as `CoverageStudy` and `refute` do: they are validation tools, and the top level holds the analysis path |
+| `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band shows a problem, a reading not shown inside does not by itself, and neither a pass nor a bias reading's size bounds the bias |
 | `tests/docs_map.py` | the two new modules join the validation area |
 
 The refit path is the one `refute` already uses (`_run_empirical_refits`, `refute.py:3463`). Its
@@ -863,12 +869,21 @@ computation, and the declaration recomputes them.
     about 2% (P-slow, with tuning steps of 0.03; 5% at steps of 0.01) and 4% (P-ok, with `tau`
     chosen continuously on the same refits) of the time (review 5, M1; review 6, N2). Each retune of P-slow reruns its
     direct simulation and its tuning set. A mean `Delta(1/2)` of 0.2 SE is the starting point.
-    The rev 12 pilot's P-slow (outcome `k = n^0.5`) was not flagged on its one data set: its
-    `Delta(1/2)` was -0.139 SE (half-width 0.063), the wrong sign for a bias that shrinks with `n`.
-    Tuning therefore starts by measuring the mean `Delta(1/2)` on the tuning set and slowing the
-    outcome (smaller `k` exponent) until the mean is positive and the flag target is met. If no
-    setting in the declared steps reaches 174 of 200 with P-slow's SE ratio inside its band, that
-    is reported as a finding before the run, and the drift claim in the docs waits on it.
+    The rev 12 pilot ran a P-slow that is not this one: `k = max(5, round(n^0.2))` for both
+    nuisances, which is 5 at both `n`, so it did not grow with `n` and its propensity was the
+    small-`k` one this paragraph rules out. Its SE was 0.297 against P-ok's 0.094 on the same data
+    set, the extreme-weight inflation above, and the flag reads `Delta` in SE units, so it was not
+    flagged (`Delta(1/2)` -0.139 SE, half-width 0.063; `Delta(1/4)` -0.311). The flag is
+    two-sided and `Delta` takes the sign of the remainder, so the negative sign is not an error.
+    The study code is corrected before tuning: the propensity is a `k`-nearest-neighbour fit at
+    `k = round(n^0.5)` (32 and 63), and the outcome's `k = round(n^b)` with no floor, starting at
+    `b = 0.3` (8 and 12) so that `k` grows with `n`. Tuning moves `b` in the declared steps and
+    reads the tuning set's mean `|Delta(1/2)|`, with the sign checked against the change in
+    P-slow's direct-simulation bias from `n = 1000` to `n = 4000`. P-slow's SE must be usable:
+    its direct-simulation SE ratio lies in `EquivalenceBands().se_ratio` (0.85 to 1.15). If no
+    setting in the declared steps reaches 174 of 200 with that SE ratio, it is reported as a
+    finding before the run: cell 3 is then not run, and the docs state drift's reading without a
+    measured positive control.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
   when its status is clear at both `n`, and the laws are retuned until each one's is.
@@ -958,8 +973,12 @@ computation, and the declaration recomputes them.
      exceeds `delta_k`, that is reported as a finding before the run, and `delta` is not widened.
    - P-mis and P-ins: the agreement count is at least the 5% point of the predictive distribution
      of the count, binomial at `p` with `p` drawn from the fail probability's bootstrap
-     distribution (at least 0.95 by the margin; review 4, M2). At 0.95, `O = 30` gives the point
-     26. In the tuning runs on the revised L1 at `n = 1000` (the thread's tuning notes,
+     distribution (at least 0.95 by the margin; review 4, M2). The margin's lower limit, 0.95,
+     would give 26 of 30, but the floor the declaration computes is from the measured `p`: P-mis
+     (1.66 and 2.78 SD) and P-ins (SE ratio 0.49) fail every resample under a perfect generator, so
+     `p` is 1.000 and the floor is 30 of 30 (29 where `p` is 0.99 to 0.998). A single sample of
+     either that passes both generators turns its cell red. The declaration states the computed
+     floor per pipeline, law and `n`. In the tuning runs on the revised L1 at `n = 1000` (the thread's tuning notes,
      `x130/study-tuning.md` in the project files), P-mis had bias 1.8 to 1.95 SD and P-ins an SE
      ratio of 0.49; at the declared overlap scale 1.1 review 9 measured P-mis at 1.66 SD (coverage
      0.54) at `n = 1000` and 2.78 SD (0.19) at `n = 4000`. All are far outside their bands, and the
@@ -970,12 +989,24 @@ computation, and the declaration recomputes them.
      understates P-mis's bias: against its true 1.66 SD, the bias reading over 7 samples was -0.04
      to 0.56 SD on the smooth generator (mean about 0.24) and 0.13 to 1.32 SD on the rough one
      (mean about 0.58). Main-terms `GLM` is far less biased on a law the generators learned than
-     on the true law. Every one of the 7 samples still failed the band rule, mostly through the
-     rough generator's bias, so the agreement rule is kept as declared: if the understatement
-     drops P-mis's agreement below its floor, that is a finding about the tool, and the rule is not
-     relaxed. Cell 1 also prints, per law, `n` and generator, the mean bias reading of P-mis and
-     of P-ins over their samples with its 95% t-interval beside the true bias from the direct
-     simulation, and their ratio. No rule reads it; the docs quote it (section 7).
+     on the true law (a hypothesis from one law). Every one of the 7 samples failed the band rule
+     (seed 101 in `pilot.jsonl`, seeds 201 to 206 in `pmis-extra.jsonl`; seed 101's rough bias
+     interval was [0.024, 0.229], about 0.03 SD from passing). Plan review 12 modelled those
+     samples: per-sample agreement about 0.97 to 0.99, so at a floor of 30 the rule passes about
+     0.4 to 0.75 of the time per law and `n`. That is a prediction from 7 samples, not a rule. The
+     agreement rule is kept as declared and is not loosened on this pilot. What a red P-mis cell
+     means is fixed now: cell 1 is red for P-mis; the docs state P-mis's measured agreement rate
+     with its 95% interval beside the understatement; section 1's claim is worded to that rate; and
+     under the theory-and-comparators rule the red cell blocks only the claim it reads, so Part A's
+     tools still ship. Whether the docs also make a claim-level statement (for example, a stated
+     share of clearly misspecified pipelines flagged) is Eric's decision; any such rule must take
+     its level from the claim the docs make and be recorded as not chosen from this pilot.
+   - Printed with no rule, per law, `n` and generator: the mean reading of P-mis's failing reading
+     (bias, in SD of its draws) and of P-ins's (SE ratio) over their samples, each with its 95%
+     t-interval, beside the pipeline's true value from its direct simulation (in the same units).
+     The pilot read P-ins's SE ratio at 0.67 to 0.71 against a true 0.49, also understated. Also
+     printed: each pipeline's share of samples with a confident fail and its share passing each
+     generator, beside P-ok's, so the docs can say how far the verdict separates them.
    - Control, the smoothing reason: P-mem with `covariates="empirical"` against the default
      smoothing at the `h` the rule chose, with the sibling share at that `h` recorded. The claim
      tested is that exact copies flatter a memorizer under cross-fitting: the tool's coverage
@@ -1087,16 +1118,17 @@ the framing of `nuisance-learners.md` (review 5, m3).
   test and argument" (`:516`) and the per-family table (`:395-398`) gain `learned_plasmode`,
   `learned_law` and the tuple `subset_fraction`. The subset sentence (`:72-75`, "the pass or fail
   still reads the largest share") says instead that a tuple prints a reading at each fraction with
-  no pass or fail, and that the scalar gives a pass or fail only on the continuous-survival fits
-  its rows cover (point and longitudinal fits get a reading, section 2.2).
+  no pass or fail, and that the scalar gives a pass or fail only on the fits whose rows still
+  license it (point and longitudinal fits get a reading, section 2.2; the continuous-survival rows
+  are read by their running pilot, and the sentence follows its result).
 - User guide `methods-learners.md`: a new section "Choosing and checking learners", which X129
   asked for. It leads with `learners()` and says what each check can and cannot show, including
-  drift's blind spot and the plasmode's limit. The limit is stated with the pilot's numbers and,
-  after the run, cell 1's printed ratio: the plasmode reads a pipeline on a law learned from the
-  data, so a misspecified pipeline can look much less biased there than on the true law (main-terms
-  `GLM` on L1: about 0.24 to 0.58 SD read against 1.66 SD true). A failing plasmode reading is
-  evidence of a problem; the size of its bias reading is not the size of the pipeline's bias, and a
-  passing one does not show the bias is small.
+  drift's blind spot and the plasmode's limit. The limit is stated with cell 1's printed readings
+  (not the pilot's): the plasmode reads a pipeline on a law learned from the data, so a
+  misspecified pipeline can look much less biased there than on the true law, and an SE that is
+  too small can look less short. A reading wholly outside its band shows a problem; a reading not
+  shown inside its band is common for a valid pipeline; neither a pass nor the size of a bias
+  reading bounds the pipeline's bias (2.1).
 - User guide `assessment.md`, `results-assessment.md` and `run-time-and-memory.md` (the refit
   costs). `run-time-and-memory.md` says that `refute`'s checkpoint covers the learned plasmode but
   not the 240-refit subsample ladder until roadmap X130 (A2), and that `learners()` takes no
