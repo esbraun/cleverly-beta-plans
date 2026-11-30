@@ -176,8 +176,8 @@ loses detail a later step may need. Read what the step uses, and leave the rest 
 - **Command output.** Redirect a long command to a file, check `$?`, then read only the failing
   part (`grep -n -m 40 -E 'FAILED|ERROR|Traceback' <log>` and the lines around it). For targeted
   pytest runs add `--tb=short -rfE`: the repo's `-ra` default also lists every skipped test.
-- **CI logs.** Read a failed job with the GitHub `get_job_logs` tool's `failed_only` and
-  `tail_lines` options (start near 150 lines), not the whole log.
+- **CI logs.** Read a failed job with `gh api repos/<owner>/<repo>/actions/jobs/<id>/logs`
+  piped through `grep -E 'FAILED|ERROR|Error'` or `tail -150`, not the whole log.
 - **Polling.** A runner's check prints one short status line: whether the process is alive,
   replicates or checkpoints done out of the total, and the last line of the log. A full log tail
   every few minutes over a long run fills the context with repeats.
