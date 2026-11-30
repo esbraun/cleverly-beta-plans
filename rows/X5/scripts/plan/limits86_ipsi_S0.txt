@@ -1,0 +1,22 @@
+law S0 pseudo oracle: truth blocks 0.635767 0.527967 0.405482
+cell       |  de[0.5]  ie[0.5]  te[0.5]  de[2.0]  ie[2.0]  te[2.0]
+  g1+p1    |   -0.259   -0.909   -1.372   +0.020   +1.311   +1.515  (passes 23, score 7e-13)
+  h1+b2    |   -1.466   +1.936   +0.000   +4.265   -5.378   +0.000  (passes 1, score 1e-17)
+  g1+b4    |   -0.064   -0.091   -0.192   +0.059   +0.117   +0.217  (passes 21, score 5e-13)
+  g2+b3    |   -0.113   +0.049   -0.110   -0.014   +0.182   +0.186  (passes 20, score 7e-13)
+  g1       |   -0.034   -0.030   -0.082   +0.033   +0.029   +0.079  (passes 218, score 1e-12)
+  g1+h1    |   -0.034   -0.030   -0.082   +0.033   +0.029   +0.079  (passes 218, score 1e-12)
+  h1       |   +0.000   +0.000   +0.000   +0.000   +0.000   +0.000  (passes 0, score 2e-16)
+  h2       |   +0.000   +0.000   +0.000   +0.000   +0.000   +0.000  (passes 0, score 2e-16)
+/home/user/cleverly-beta-plans-x5r85/rows/X5/scripts/plan/pop.py:16: RuntimeWarning: divide by zero encountered in divide
+  lg = lambda p: np.log(p / (1 - p))
+/home/user/cleverly-beta-plans-x5r85/rows/X5/scripts/plan/pop.py:75: RuntimeWarning: invalid value encountered in subtract
+  return np.sum(w * (y * eta - np.logaddexp(0, eta)))
+  b2       |   -0.000   +0.000   +0.000   -0.000   +0.000   +0.000  (passes 1, score 2e-17)
+  b3       |   +0.000   -0.000   +0.000   +0.000   -0.000   +0.000  (passes 1, score 3e-17)
+  b4       |   +0.000   -0.000   +0.000   +0.000   -0.000   -0.000  (passes 1, score 4e-16)
+  p1       |   +0.000   -0.000   -0.000   +0.000   -0.000   -0.000  (passes 0, score 3e-16)
+  p2       |   +0.000   -0.000   +0.000   +0.000   -0.000   +0.000  (passes 0, score 8e-18)
+  h1+p1    |   +0.000   -0.000   -0.000   +0.000   -0.000   -0.000  (passes 0, score 3e-16)
+  b2+p2    |   -0.000   +0.000   +0.000   -0.000   +0.000   +0.000  (passes 1, score 2e-17)
+  b4+p1    |   +0.000   -0.000   +0.000   +0.000   -0.000   -0.000  (passes 1, score 1e-15)
