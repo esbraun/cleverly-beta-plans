@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 23, 2026-11-30
+Rev 24, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -943,13 +943,12 @@ computation, and the declaration recomputes them.
   - If no admissible `b` reaches 174 of 200 on the tuning set, or entry (i) or (ii) fails, that is
     reported before the run: P-slow leaves cell 3's rules, its flag rate is printed with its
     interval, and P-ok's false-flag ceiling and P-mis's blind-spot reading still run and are read.
-    How the drift check then ships is Eric's decision, put to him now (rev 17), because the
-    outcome is expected: (recommended) drift ships as a reading, `Delta(1/2)` and `Delta(1/4)` with
-    their intervals and the extrapolation and no flag, since the study could not show the flag
-    finds a slow pipeline at the declared rate; or it keeps the flag with its measured rates
-    quoted and no sensitivity rule. Until he answers, the code keeps the flag and the tuning runs
-    as declared, and if the fallback triggers before he answers, Part A does not merge until he
-    has. If drift ships as a reading, cell 3's counts at `tau` are printed as a description of the
+    How the drift check then ships was put to Eric with rev 17, because the outcome is expected,
+    and he chose on 2026-11-30: drift ships as a reading, `Delta(1/2)` and `Delta(1/4)` with their
+    intervals and the extrapolation and no flag, since the study could not show the flag finds a
+    slow pipeline at the declared rate (the alternative offered kept the flag with its measured
+    rates quoted). The code keeps the flag until tuning reports; if the fallback triggers, the
+    reading change below lands in Part A before it merges. If drift ships as a reading, cell 3's counts at `tau` are printed as a description of the
     reading's spread on P-slow and P-ok and gate nothing; the P-mis blind-spot sentence and the
     `Delta` comparison above stay rules. The text that changes if drift ships as a reading:
     `_learner_assessment.py`'s drift `reading` (the "Flagged" and "Not flagged" clauses go) and
@@ -1176,8 +1175,8 @@ computation, and the declaration recomputes them.
    - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
    - If P-slow did not qualify (True status, above), its rule is not read: its flag rate is
      printed with its interval, and the cell reads P-mis's blind spot and, while drift ships as a
-     flag, P-ok's ceiling. How the
-     check ships is Eric's decision (True status).
+     flag, P-ok's ceiling. The check then ships as a reading (Eric, 2026-11-30;
+     True status).
    - Printed beside each count: the mean signed `Delta(1/2)` with its 95% interval, the mean
      `|Delta|`, the between-data-set SD, the share of flags on each sign, and the pipeline's
      direct-simulation SE ratio.
