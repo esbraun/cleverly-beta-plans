@@ -7,7 +7,9 @@ refused on the Part C and D families until those parts; the names exported from
 `cleverly.validation` only; the ladder's checkpoint deferred to roadmap X130 (A2)) and redesigns the
 Part A study from the tuning runs: law L1 with a propensity a pairwise logistic model represents,
 P-ok's margin on its true readings, cell 1's P-ok rule on per-reading fidelity and confident false
-fails, and a smoother P-slow propensity. Awaiting plan review 8 of section 5 and the amendments.
+fails, and a smoother P-slow propensity. Plan review 8 (amend then implement, 4 majors) is remediated in rev 9: P-ok's entry and cell 1's
+fidelity rule rebuilt around the reading noise, a nominal-tool witness and mutation controls, cell 2
+centred at P-ok's own SE ratio, L2's search stated. Awaiting plan review 9.
 cleverly-tmle branch `claude/project-thread-2q1eja`: Part A implemented, implementation review 7
 running, study code (`tests/studies/_learner_assessment_laws.py`) uncommitted while tuning. Sources:
 `sources.md` and `sources-local.md` (plans #1089).
