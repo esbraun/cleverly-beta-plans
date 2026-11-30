@@ -859,8 +859,13 @@ $n = 4000$, ten folds, GLM learners: 0.17 s; the same with bare shallow boosters
 `BlipProjection` fit at three nodes does about three node-passes plus stage B: budgeted at 2 s (GLM)
 and 90 s (law N). The 90 s was priced for the bespoke Super Learner of rev 6.1; the default library
 (N-dl, rev 6.2) costs more per fit, so the PR 4 timing smoke prices N-dl and the ladder before the
-declaration. If the total then passes the 285 CPU-h budget, the plan is revised on cost (a shard
-count or the ladder's $R$, never the gated cells' $R$) before any run. The ladder fits are budgeted
+declaration. If N-dl is noticeably costlier than the 90 s priced here, the cell falls back to rev 6.1's
+study Super Learner (main-terms GLM, degree-2 logistic and a shallow regularized booster for
+$\bar Q$; for stage B, main-terms and degree-2 regressions, the study's spline member and the same
+booster; `guide/studies.md` allows either since plans #1107). Neither choice certifies a learner,
+and the fallback restores rev 6.1's computed bound as a design check, not a claim. If the total
+still passes the 285 CPU-h budget, the plan is revised on cost (a shard count or the ladder's $R$,
+never the gated cells' $R$) before any run. The ladder fits are budgeted
 at 25 s ($n = 1000$) and 45 s ($n = 2000$), subject to the same smoke.
 
 | part | fits | CPU-h |
