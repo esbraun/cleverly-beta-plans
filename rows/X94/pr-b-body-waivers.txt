@@ -1,0 +1,11 @@
+X94 part (b): HazardNetwork.
+
+Docs-waiver: docs/user-guide/assessment.md: the change adds a hazard learner and a nuisance-report field; no assessment workflow or output on this page changes.
+Docs-waiver: docs/user-guide/longitudinal-estimators.md: the estimators and their defaults are unchanged; the new learner is an optional hazard learner described in methods-learners.md and the technical reference.
+Docs-waiver: docs/user-guide/longitudinal-plans.md: plans and regimes are unchanged; the hazard network adds no plan type.
+Docs-waiver: docs/user-guide/longitudinal.md: the overview's workflow and options are unchanged; the network refuses treatment at several time points, which this page covers.
+Docs-waiver: docs/user-guide/plots.md: the `learners` row already covers fitted results; the network's loss figure is documented in docs/api/plotting.md.
+Docs-waiver: docs/user-guide/survival-competing-events.md: the competing-events workflow is unchanged with the default learners; the joint learner is described in methods-learners.md and the technical reference.
+Docs-waiver: docs/user-guide/survival-fitting.md: the fitting walkthrough uses classifier learners, whose behaviour is unchanged; the network is an optional learner described in methods-learners.md.
+Docs-waiver: docs/user-guide/survival.md: the survival overview's steps and defaults are unchanged.
+Docs-waiver: docs/user-guide/survival-exact-times.md: the continuous-time engines gain only the refusal of a hazard network as a treatment learner or library member, which continuous-time-survival.md, continuous-time-longitudinal.md and scope-and-refusals.md (H32) state; the walkthrough and its learners are unchanged.

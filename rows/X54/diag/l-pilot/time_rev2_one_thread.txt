@@ -1,0 +1,6 @@
+J10 xfit known                           0.077 s/fit ok=12/12
+J10 xfit estimated                       0.068 s/fit ok=12/12
+J10 insample known                       0.038 s/fit ok=12/12
+J10 insample estimated                   0.040 s/fit ok=12/12
+J10 xfit msm known                       0.059 s/fit ok=12/12
+J10 insample msm known                   0.038 s/fit ok=12/12

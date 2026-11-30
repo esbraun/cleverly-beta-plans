@@ -13,3 +13,22 @@ Run from the cleverly-tmle root with `PYTHONPATH=. .venv/bin/python <script>`, t
 - `time_l.py`, `msm1.py`: CPU seconds per LTMLE fit at 10 clusters of 40 rows, one process:
   cross-fitted end-of-study 0.071, in-sample two-node 0.038, cross-fitted survival 0.061,
   cross-fitted competing 0.080, cross-fitted MSM over three regimens 0.210.
+
+## Rev 2 additions (2026-11-30, same base)
+
+Run as above, with `OMP_NUM_THREADS=1` for the timings. Each script's output is the `.txt` beside it.
+
+- `probe.py`: its point loop now runs (it was `for fit in ():`, review 1 m3); `probe.txt`.
+- `probe_scope.py`: every other point target of the four point families at 8 clusters (ey_obs, par,
+  paf, regimes, IPSI, tilt, learned rule, projections, three arms, strata), with status or refusal
+  (plan 1.1).
+- `probe_ltmle_stochastic.py`: a known stochastic node regimen on both clustered `LTMLE` families.
+- `time_rev2.py`: known against estimated mechanisms and MSM fits, cross-fitted and in sample, at
+  4, 10 and 39 clusters (`time_rev2_threads.txt`, multithreaded BLAS) and at 10 with one thread
+  (`time_rev2_one_thread.txt`).
+- `hazard_range.py`, `end_range.py`: the rev 2 panel law's risks, cause incidences and end-of-study
+  means by regimen and horizon (2e6 draws), plan 5.2.
+- `key_power.py`: per-cell and per-key G1 and G2 pass probabilities by R (plan 5.0, M4).
+- `budget_rev2.py`: the CPU-h projections of plan 5.1 to 5.3.
+- `read_pilot.py` takes the CSV glob as its second argument (default `pilot_*.csv`). The rev 1 pilot
+  CSVs are gone; the step-3 pilots on the declared laws keep theirs here.

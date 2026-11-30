@@ -20,7 +20,7 @@ def show(tag, fn):
 J = 8
 frame = src.draw("unequal_informative", J, 11)
 eframe = src.draw("equal10", J, 11)
-for fit in ():
+for fit in ("tmle_in_sample_known", "tmle_stacked_estimated", "tmle_fold_evaluated_known", "drtmle_known"):
     f = eframe if "fold" in fit else frame
     for est in (("att", "atc", "ate"), ("rr", "or", "ate")):
         show(f"{fit} {est}", lambda: dict(src.point_result(fit, f, J, estimands=est).estimates))
