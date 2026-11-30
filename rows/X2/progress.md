@@ -553,3 +553,18 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - m3: the data-design.md sentence is qualified by type, route, splitting and df.
 - n1: the locator is computed.
 - n2: `CellLaw` is declared in `provenance-revisions.md`.
+
+## 2026-11-30 20:10Z handoff state (for a successor)
+
+- **cleverly-tmle PR 1 is #951**, from branch `claude/project-thread-xe2yph`. It holds the code, the S1 artifacts, the T59 registration and the docs, and it was merged with main at 748d3ebf4. CI fix round 1 is f6408f147.
+- **CI fix round 2 is in progress, not yet pushed.** These failures on f6408f147 are being fixed:
+  - the property-differential binding witnesses for replicate-weight-tmle, lost in the merge;
+  - the `test_t20_the_dependence_readers` call to `_adaptive_qualifiers`, whose signature main changed (X129 Donsker gate);
+  - the asymmetric-audit and interval-audit screens, which lack the replicate-weight-tmle row (regenerate with the tooling);
+  - the `test_estimator_contract` root-export pin, which lacks ReplicateDesign;
+  - the dose_response_study method-field classification of `inference.replicate_variance`;
+  - two OVB tests that monkeypatch `omitted_variable.influence_variance`, which X2 replaced with the replicate operator, so they must patch the real seam and keep their witnesses;
+  - `tests (3.13 once, shard 1/5)`, whose runner was lost (likely memory or time): check the X2 once-tier modules against tests/memory_budget.py and ci-budget.json.
+  Also run every unit test module main changed since the merge base, before pushing.
+- **docs-impact:** the PR body (copy in `rows/X2/pr1-body-final.md`) carries waivers for pull-requests.md, testing-strategy.md and collaborative-tmle.md. Body edits from this session do not start a docs-impact run, so the next push clears it.
+- **After green CI:** admin-merge #951 as a merge commit, tell the coordinator, update TRACKER row 104, then plan PR 2 (LTMLE, SDR, IPSI, binned survival, study S2) per plan.md rev 6.1.
