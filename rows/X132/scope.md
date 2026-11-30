@@ -1,0 +1,88 @@
+# X132 Inverse-weight calibration and tested balance: scope
+
+Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
+`rows/X130/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
+review is `rows/X130/split-review.md`.
+
+## Frame
+
+Eric's principles (`guide/decisions.md`, 2026-11-29 and 2026-11-30 lines): bring your own
+nuisance estimator; own its validation; the library provides the tools. A tool of the third kind:
+it reports what it found and what it cannot show, never adequacy, and it never recalibrates the
+user's weights (that would be an estimator change, survey sec. 4.3). TMLE estimators only (see
+"Scope of estimators").
+
+## Why
+
+This is the row's own argument. The inverse weight, not the propensity, is what the clever
+covariate divides by. The existing check is a calibration slope of the propensity on the logit
+scale; a propensity can be well calibrated on that scale in aggregate while its inverse is
+miscalibrated in the strata of small fitted scores, which carry most of the weight. Van der Laan,
+Lin, Carone and Luedtke (arXiv 2411.06342v3, sec. 2.2) define calibration of the inverse weight as
+balance within strata of the fitted score, the identity tested here; they show this null equals
+ordinary propensity calibration, so the test adds power where the weights are large rather than a
+new null. Their remark after eq. (2) concerns the `l2` calibration error, not the library's slope
+(split review M3). The existing balance tables (`covariate_balance`, `balance_over_time`) print
+SMDs with no interval.
+
+## What ships
+
+- **Inverse-weight calibration.** For bins of the out-of-fold fitted score `pi_hat`,
+  `m_j = P_n[(1{A = a}/pi_hat - 1) 1{pi_hat in bin j}]`, zero in expectation for every bin when
+  the inverse weight is calibrated on those strata (arXiv 2411.06342v3 sec. 2.2). A Wald
+  chi-square with the sandwich covariance and the fit's clusters; the paper's chi-square
+  calibration error (eq. (1)) as a descriptive size. On a clipped fit the test reads the unclipped
+  weight and names the clip.
+- **Tested balance.** `P_n[(1{A = a}/pi_hat - 1) h(W)]` for declared functions `h`, with
+  intervals and a Bonferroni family, giving `covariate_balance` and `balance_over_time` an interval.
+- **Rules stated in the plan:** repeated cross-fitting (all repeats pooled, or the first, as
+  `covariate_balance` reads today), and fits with declared `treatment_probabilities` (no learner, so
+  the test reads the declaration and says so).
+- Joins `nuisance_models()` and, in the matching X130 part, `learners()`. With X130 Part A's outcome
+  calibration slope it forms one Bonferroni family, so existing critical values change and the
+  release notes say so.
+- Not carried: risk against baselines (X130's swaps already include a `GLM` alternative) and the
+  held-out Riesz loss (R1 owns it for its route), survey Row 5.
+
+## Parts
+
+Each part starts with a storage check: the record must keep the unclipped out-of-fold score for
+every row and mechanism; the part adds what is missing or refuses with that reason.
+
+- **Part A, `point`** (propensity, missingness, intermediate) for TMLE, CV-TMLE, CTMLE and DRTMLE.
+- **Part B, `longitudinal`** (per node treatment, censoring and competing mechanisms, and the
+  cumulative product) for LTMLE, SDR and IPSI. The cumulative-product identity is not the
+  single-score binned identity of sec. 2.2 and is derived in Part B's plan (split review m2).
+- **Part C, the rest:** `continuous_survival` (treatment and censoring survival),
+  `continuous_longitudinal` (treatment at each visit and censoring; its record keeps no per-row
+  probability or weight today, `continuous-time-longitudinal.md` refusal table), and
+  `augmented_trial` (participation and arm mechanisms; the plan states what a refit-free check of
+  ATMLE's mechanisms reads, given `adaptive-tmle.md:433`).
+
+## Scope of estimators
+
+TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
+SNMM, sequential g-computation, IPW and the parametric g-formula); Eric confirmed on 2026-11-30
+that it covers validation tools (`guide/decisions.md`). So `structural` and the non-TMLE longitudinal methods are
+refused with `API_REDIRECTION`, and `parametric_gformula` is excluded in any case (fixed nuisances only).
+
+## What it cannot show
+
+Printed with every reading: balance on finitely many functions is a necessary condition only, and
+a calibrated weight can still be the wrong function of `W`.
+
+## Validation study
+
+Per part, the row's own design. A pilot first checks that the second law below does what it is
+built to do (slope near 1, weights miscalibrated in the low-score strata) before the study is
+declared (split review 2, m5): a correct logistic law; a law with an omitted interaction and weak
+overlap built so that the logit slope stays near 1 while the inverse weights in the low-score
+strata are miscalibrated; a mutation control that swaps the weight for `1/(1 - pi_hat)` in one
+arm. Cells: false-alarm rate at 5%, detection, the mutation, and the existing slope's reading on
+the same laws as a comparison. The verdict cells register rows in the implementation validation
+grid.
+
+## Next step
+
+Eric looks at the proposed split. Then a thread claims the row, opens its `docs/roadmap.md`
+section in cleverly-tmle with the first PR, and writes Part A's plan.
