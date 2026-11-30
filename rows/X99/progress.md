@@ -102,3 +102,99 @@ PR 4 second half on `claude/x99-study-wt`, after merging `origin/claude/project-
    Every plug-in is below 0.90, so every cell is extended (the plan makes it unconditional, and predicted this at r = 1 with probability 0.99). No step-3 leg is confirmed (SE of r-hat about 0.032-0.039; the widest row, P-is `a2_1_l2` at 0.920, is 2.4 SE low against a 3.87 SE leg). Step 4 over the 37 rows present (partial; N-sl's 5 missing): c-hat 0.480 (lower bound 0.441, stop at 0.6387), max c_j 0.615; neither stop fires. Read, not acted on: **P-is sits low** (r-hat 0.920, 0.928, 0.949, 0.963, 1.002, mean 0.952; joint 0.9225), the in-sample direction; the extended pilot will say whether it is confirmed, which would be a step-3 stop and a diagnosis before the declaration. K-cf's node-2 `a2_1_a1` bias of -0.13 SD is 2.6 Monte Carlo SE at R = 400.
 
 Plan amendments needed: (a) N-dl becomes N-sl, the study Super Learner at five folds for N-sl and the ladder (item 1; pending Eric's choice); (b) the family names and C-later as `term_dropped_control` in `interval_calibration`, SNM-P0's paired rows under `bias` (item 2); (c) SNM-S's paired row and its scale (item 3); (d) the ladder as one reporting record with L-1000 primary and L-2000 property cell, its own seed (item 4); (e) the shard layout of 5.6: every shard holds a block of every scene, the ladder on its own record and runner (item 8); (f) the pilot output and the partial reading of step 4 when cells are piloted in parts (item 7); (g) budget 5.6 at the Super Learner on five folds: N-sl 4,400 x 117 s = 143 CPU-h, ladder 1,000 x 81 s + 1,000 x 90 s = 48, its pilot 400 x 117 s = 13 and extended pilot 2,000 x 117 s = 65, fixed cells about 16 measured locally for their pilots.
+
+## 2026-11-30 PR 4c: extended pilot, design-review remediation, P-is decision
+
+These commits are on `claude/x99-study-wt`, pushed with no PR:
+
+- b0c17d64: the remediation code.
+- cbab186b: the extended pilot and the M1 paired diagnostic.
+- 4fd37dea: the M4 pilot.
+- 88c582e4: P-is as a reporting cell.
+- 1e08d31c: the stream-test docstring. Pushed; head 1e08d31c.
+
+`study-design-review.md` "## Remediation" holds the table of findings.
+
+1. **Extended pilot, six fixed-learner cells.** 2,000 draws each on the `extpilot` stream, run locally at -n 3 from 435da125 in 3,400 s, with no failed fit.
+
+   | cell | r-hat min-max | max abs std bias | min coef coverage | joint | plug-in | with joint | confirmed legs |
+   | --- | --- | --- | --- | --- | --- | --- | --- |
+   | P-cf | 0.985-1.028 | 0.021 | 0.9455 | 0.9435 | 0.789 | 0.789 | 0 |
+   | P-is | 0.948-0.962 | 0.031 | 0.9335 | 0.9245 | 0.0097 | 0.0006 | 1 (joint) |
+   | Q-cf | 0.964-1.032 | 0.024 | 0.934 | 0.9325 | 0.492 | 0.343 | 0 |
+   | K-cf | 0.996-1.048 | 0.046 | 0.944 | 0.9505 | 0.228 | 0.228 | 0 |
+   | S-cf | 0.991-1.039 | 0.037 | 0.943 | 0.9465 | 0.370 | 0.370 | 0 |
+   | V-cf | 0.968-1.012 | 0.032 | 0.9375 | 0.927 | 0.591 | 0.108 | 1 (joint) |
+
+   - Step 1: every cell's plug-in is below 0.90. Extension was unconditional anyway.
+   - Step 3: the SE of r-hat is 0.015-0.017, so a leg needs r-hat outside about 1 ± 0.06. No SE-ratio leg is confirmed. Two joint legs are: P-is (0.9245) and V-cf (0.927).
+   - Step 4, over the 37 rows (N-sl absent): c-hat 0.500 (lower bound 0.482), max c_j 0.584. Neither stop fires.
+   - K-cf's plain-pilot `a2_1_a1` bias of -0.13 SD reads -0.007 SD here, so it was noise.
+2. **P-is (review M1): confirmed low.** The diagnosis is in-sample residual shrinkage. P-cf's fit on P-is's 2,000 draws (587 s) gives these readings:
+   - SE_is/SE_cf is 0.965-0.970 on every row, and below 1 on every draw (5th to 95th percentiles 0.951-0.977).
+   - The SD ratio is 0.993-0.998 and the correlation is 0.997.
+   - The cross-fitted SE on the in-sample draws reads 0.982-0.995 of P-is's own SD.
+   - Against the efficient SD, P-is's SE is 0.989-0.991, P-cf's SE on the same draws 1.022-1.025, and the SD of either estimator 1.022-1.043.
+
+   So the two estimators have the same sampling law. Only the variance estimate differs. The in-sample curve's residuals are shrunk by each observation's own weight in its `CellMeans` cell, and the cross-fitted residual variance closes most of the gap. This is not a finite-sample term of the estimator, which both curves share, and not a defect of the cross-fitted machinery.
+
+   **Decision (coordinator, recorded):** P-is becomes a reporting cell. Its 5 coefficient rows and its joint row are `diagnostic`, published with no verdict (`REPORTING_CALIBRATION["p_is"]` holds the reason, and `RED_READING["in_sample"]` says the same). G66.end_of_study's in-sample configuration reads experimental with that reason. The library's in-sample curve is unchanged. The gated calibration family is 37 rows and 6 joint rows. The sizing keeps 42 and 7, which is conservative.
+3. **V-cf's joint row is a confirmed step-3 leg. This is a new finding and needs a decision.** The red-reading diagnosis, on 150 refits of the extended-pilot draws:
+   - The mean reported correlations match the empirical ones to 0.029, which is within Monte Carlo error.
+   - The Wald size with the empirical SDs and the reported correlations is 0.9435.
+   - The Wald size with the empirical covariance is 0.9425.
+
+   This is the uniform-scale case: the shortfall comes from the SE scale (rows 0.984, 0.968, 0.986, 0.969, 1.012), not from the covariance. At a true 0.927 the joint row passes R = 4,400 with about 0.18. Plan 5.4 makes this a stop, so it is not handled by raising R. I left it open. The options are a diagnosis of V-cf's node-3 SE at a larger n, or a design change, such as treating the risk-at-node-3 joint row as reporting.
+4. **Review B1, M2, M3, minors 3-6, nits 1, 2, 5: fixed.** The table is in the review. Notes:
+   - The whole-study design test multiplies every gated reading's pass probability and asserts at least 0.95.
+   - The robustness family keeps the 6 rows that a both-wrong limit moves by 0.3 SD or more. The other 14 D-* rows are bias positives.
+   - The new learners are intercept-only (`Constant`).
+   - C-untargeted declares 3 rows, which miss by -0.79, +0.71 and +1.04 SD.
+   - `DIFFERENTIAL_SCENES` reads `p0_paired` in place of `snm_p0`. The clause binding `double_robustness / bias equivalent` changes from `none` to `bias` after re-search: 8 of 8 bound, and the differential passes 73.
+5. **Study Super Learner (M3, Eric's CatBoost guidance).**
+   - Squared terms: `SquaresOfContinuous` ahead of `GLM(interactions=2)`.
+   - Booster: `EarlyStoppedCatBoost`, with depth 3, at most 300 trees, learning rate 0.08, a weighted stratified 20% held-out split, 30-round patience, `use_best_model`, and `thread_count=1`. `BOOSTER = "catboost"`, and `"hist"` keeps the HistGB member.
+   - A design test fits the member and checks that it stops early.
+
+   N-sl re-timed at 5 outer folds, 2 replicates, n = 4,000, -n 1, with the extended pilot's 3 workers on the other cores:
+
+   | booster | s/fit | nuisance RMSE: g1, g2, retention, outcome |
+   | --- | --- | --- |
+   | CatBoost | 60.6 | 0.015, 0.031, 0.022, 0.050 |
+   | HistGB | 108.6 | 0.019, 0.032, 0.022, 0.051 |
+
+   The 117 s figure was an estimate. Every law-N row records these four RMSEs against law N's exact conditionals.
+
+   **The computed bound does not hold.** The restored rev 6.1 product-remainder bound (`learned_bound`, committed `learned-bound.json` and its fits, recomputed by a design test) is 43-87 SD at these errors, with the law's positivity floor min(g1·pi·g2) = 0.020. The bound is far too loose to vouch for the rate regime. N-sl therefore rests on its pilot's measured bias and the nuisance columns. The worst |z| over the four smoke fits was 1.55.
+6. **CatBoost as study-only tooling** (contributing.md, "Add an optional dependency"):
+   - It is a new extra `study = ["catboost>=1.2"]`, inside `dev` (`cleverly[all,study]`). Every session and CI job that installs `dev` has it, so its test never skips.
+   - Cost: about 270 MB installed (with plotly and graphviz) in every `dev` install. If that is too heavy, the alternative is the torch route: its own CI job and a require-env variable.
+   - `uv.lock` gains catboost 1.2.10, graphviz 0.21, plotly 7.2.0 and six 1.17.0, with no other version moved.
+   - No gated container or runner hash moves. The Dockerfiles install their own `requirements.txt`, and the R runners are untouched.
+   - `uv.lock` is only *recorded* (`dependency_lock_sha256` in study manifests and the notebook stamp's recorded half). `pyproject.toml` and `uv.lock` are in `SHARED_PATHS`, so a PR touching them runs the verification and property-differential jobs.
+7. **M4 pilot.** 400 draws each of D-Q, D-g, D-pi, D-R, the four controls, SNM-S, SNM-P0 and SNM-P0's paired fit (822 s), committed as `m4-*`:
+   - No positive bias row's bias is confirmed. The largest is D-pi's `a3_1_intercept` at +0.098 SD, 2.0 Monte Carlo SE.
+   - The plug-in products at R = 4,400 are 0.78 for robustness and 1.3e-4 for the bias positives. Both are noise-dominated: a 400-draw bias has an SE of 0.05 SD, half the margin.
+   - Every control is discriminated. C-pre reads -0.70 and +0.64 SD (design -0.64 and +0.59). C-V reads -0.42 (design -0.45). C-later's SE ratios are 0.13-0.14. C-untargeted's intercept reads -1.27, and its L2 and A1 rows are degenerate (a constant untargeted blip).
+   - D-pi's SE ratios are 0.88-0.94, because a wrong pi leaves the variance inconsistent. Only the union band reads them.
+   - The primary is P-cf's configuration. At the extended pilot's P-cf biases its 5 rows pass with 0.989.
+8. **Not done:**
+   - Nit 3 (`CellMeans` fallback): it would change the calibration cells after their extended pilot.
+   - Minor 1 (law N pre-node share): the law module lacks law N's curve.
+   - N-sl was not run in its pilot form. M5's 5-fold cloud smoke goes into the cloud runner brief.
+
+Plan amendments needed:
+
+- (a) Learned cells: the study Super Learner at 5 outer folds, Eric 2026-11-30 15:28Z, with squared terms and the early-stopped CatBoost booster.
+- (b) The primary and SNM-P0 run at R = 4,400 (5.4 said 1,000), plus the whole-study pass test.
+- (c) The D-* wrong nuisances become intercept-only. Robustness rows are the 6 witnessed ones; the other 14 are bias positives. C-untargeted's limit and its 3 rows.
+- (d) SNM-S and SNM-P0-paired are scenes of their own on their source's stream.
+- (e) P-is is a reporting cell, and G66.end_of_study's in-sample configuration ships experimental with the reason.
+- (f) The gated calibration family is 37 + 6 rows.
+- (g) The M4 pilot is part of the pilot path. Its reading is reported, like the calibration plug-in.
+- (h) The computed bound is restored and recorded as not holding.
+- (i) Budget 5.6: N-sl at about 61 s a fit with CatBoost (to be re-measured on the cloud runner), plus 25%.
+- (j) V-cf's joint stop and its resolution.
+- (k) Minor 2's adaptive-arm statements.
+- (l) Minor 7's Donsker-marker note for `CellMeans`.
+- (m) Quote `plug_in_with_joint` in step 1 (nit 4).

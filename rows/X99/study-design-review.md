@@ -261,3 +261,34 @@ plan amendment (g).
    robustness, control, SNM-P0 and primary fits (local, about 5 CPU-h). Decide P-is (M1).
 4. Then the N-sl pilot and extended pilot in the cloud, step 3 and 4 over all 42 rows, and the
    declaration.
+
+## Remediation
+
+Done on `claude/x99-study-wt` (2026-11-30): b0c17d64 (code), cbab186b (extended pilot and the M1
+paired diagnostic), 4fd37dea (the M4 pilot), 88c582e4 (the P-is decision) and 1e08d31c (a docstring
+follow-up); pushed, head 1e08d31c. The design and run tests pass (78, about 75 s at `-n 1`), as does the property
+differential for this subject (73) with all 8 clauses bound.
+
+| finding | status | what changed |
+| --- | --- | --- |
+| B1 | fixed | `PRIMARY_REPLICATES` and `R_SNM_P0` are 4,400. `test_the_whole_study_passes_at_its_design_values` multiplies the designed pass probability of every gated reading: the calibration and joint rows, the robustness rows, the positive bias rows (14 unwitnessed D-* rows and 3 paired SNM-P0 rows), the 6 bias controls at their exact gaps, C-later's 3 controls and the primary's 5 estimands. It asserts the product is at least 0.95 and that a row at R = 1,000 passes with 0.442. |
+| M1 | fixed, decided | The paired diagnostic (`--paired-is`, P-cf's fit on P-is's 2,000 extended-pilot draws with P-is's folds seed) gives SE_is/SE_cf 0.965-0.970 on every row. The draw-level 5th to 95th percentiles are 0.951-0.977. The SD ratio is 0.993-0.998 and the correlation 0.997. P-cf's SE on the same draws reads 0.982-0.995 of P-is's SD: the cross-fitted residual variance closes the gap. P-is's SE is 0.989-0.991 of the efficient SD, while its SD is 1.022-1.043. The confirmed cause is the in-sample curve's own-observation shrinkage. It is not a bug and not a finite-sample variance term of the estimator. Decision: P-is is a reporting cell (`REPORTING_CALIBRATION`, `RED_READING["in_sample"]`), and G66.end_of_study's in-sample configuration reads experimental with that reason. The library's curve is unchanged. |
+| M2 | fixed | The wrong nuisances are intercept-only: the outcome for D-Q (and C-untargeted), treatment for D-g, node-1 retention for D-pi, and stage B for D-R. Single-wrong limits reach the truth to 2e-12 or better. With both wrong, Q and g move node 2's intercept by -0.67 SD (the other rows 0.27, 0.18, 0.11 and 0.01). With both wrong, pi and R move node 2's intercept and A1 rows by -0.64 and +0.59 SD (the other rows 0.05, 0.03 and 0.00). Only those six rows are robustness rows (`WITNESSED`). Each is tested per row at 0.3 SD or more, and the set is tested equal to the witnessed rows. The other 14 D-* rows are positive bias checks in `bias`. |
+| M3 | fixed | The parametric members are `SquaresOfContinuous` + `GLM(interactions=2)`. The booster is an early-stopped CatBoost (depth 3, at most 300 trees, learning rate 0.08, 30-round patience on a weighted 20% held-out split, one thread), per Eric's guidance. Every law-N row records `rmse_g1`, `rmse_g2`, `rmse_retention` and `rmse_outcome` against law N's exact conditionals, and the summary publishes cell means. The restored computed bound (`learned_bound`, `learned-bound.json`, recomputed by a design test) **does not hold**. The Cauchy-Schwarz product bound is 43-87 SD at the measured errors (RMSE 0.015, 0.031, 0.022, 0.050) and the law's positivity floor 0.020. It cannot vouch for the rate regime, so N-sl's reading rests on its pilot's measured bias and the per-replicate nuisance columns. |
+| M4 | fixed, run | The plain pilot reads any declared scene, with every row and each gated row's designed pass probability at its declared R. Results (400 draws, `m4-*`): no positive bias row is distinguishable from zero (the largest is D-pi's `a3_1_intercept` at +0.098 SD, 2.0 Monte Carlo SE). Every control is discriminated, and the primary passes with 0.989 at the extended pilot's P-cf biases. D-pi's SE ratios are 0.88-0.94 (a misspecified pi leaves the variance estimator inconsistent). That is read only by the union band. |
+| M5 | to the cloud brief | Measured locally at 5 folds, 2 replicates, with 3 other study workers on the 4 vCPUs: CatBoost 60.6 s a fit, HistGB 108.6 s (against the 117 s estimate). The cloud 5-fold smoke and the budget restatement go in the runner brief. |
+| minor 1 | deferred | Law N's pre-node share needs its node-2 curve, which the law module has only for finite laws. This is recorded for G66.pre_node_censoring's limits. |
+| minor 2 | plan text | Amendment (k). |
+| minor 3 | fixed | SNM-S (`snm_s`) and SNM-P0's paired fit (`p0_paired`) are keys of their own that read their source's stream (`Scene.stream`). |
+| minor 4 | fixed | Pilot rows carry `stage`. `pilot_readings` refuses a repeated `(cell, replicate)`. |
+| minor 5 | fixed | The ladder record has `reported_scenarios={"l_1000"}`. |
+| minor 6 | fixed | With D-Q's intercept-only outcome, C-untargeted misses by -0.79, +0.71 and +1.04 SD. All three rows are declared, with power asserted at the efficient SD and at 1.10 times it. R stays 2,000. In the pilot the L2 and A1 rows are degenerate (a constant blip, own SD near 0), so they are discriminated trivially. The intercept row reads -1.27 SD. |
+| minor 7 | plan text | Amendment (l). |
+| minor 8 | recorded | The study docstring and amendment (a) record Eric's choice (2026-11-30 15:28Z): the study Super Learner at 5 outer folds. |
+| nit 1 | fixed | The docstrings cite rev 6.4. |
+| nit 2 | fixed | The stream test covers both records' sources and the primaries' `replicate_seed`, and states the hashing caveat. |
+| nit 3 | not done | Changing `CellMeans` would change the six calibration cells' fit after their extended pilot. |
+| nit 4 | plan text | Quote `plug_in_with_joint`. |
+| nit 5 | fixed | The pilot docstring is fixed. |
+
+**New from the extended pilot: V-cf's joint row is a confirmed step-3 leg.** Its coverage is 0.927, with a 1 - 0.01/91 interval wholly below 0.95. The red-reading diagnosis was run on 150 refits of the extended-pilot draws. The mean reported correlation matrix matches the empirical one to 0.029, within Monte Carlo error. The Wald size recomputed with the empirical SDs and the reported correlations is 0.9435 (0.9425 with the empirical covariance). This is the uniform-scale reading: two of V-cf's five SE ratios sit at 0.968 and 0.969, the other three at 0.984, 0.986 and 1.012, and the joint row's half passes with about 0.18 at R = 4,400. Under plan 5.4 this is a stop: a code fix or a design change, not R. It needs a decision before the declaration.
