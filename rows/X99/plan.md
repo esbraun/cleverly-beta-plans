@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 6.3, 2026-11-30
+Rev 6.4, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -191,7 +191,8 @@ $s < t$; (I4) $M_t$ invertible; (I5) $w_t$, $\varphi_t$ known and bounded.
   uses the design $\varphi_t \otimes 1\{\text{horizon} = h\}$ in both blocks, so $\alpha$ and each
   $\beta_a$ have one block per declared horizon $h \ge t$. The normal equations then split by
   horizon, and each horizon decouples as above: $\beta_{t,a,h}$ is the projection of the blip on the
-  outcome at $h$. No coefficient pools horizons.
+  outcome at $h$. No coefficient pools horizons. When `horizons=None`, each node declares every
+  horizon from that node on, counted in nodes from one.
 
 ### 2.3 The parameter as a fixed-dimension stack
 
@@ -339,7 +340,11 @@ $t-1, \dots, 1$ with the shipped two-step cross-fitted structure:
   Each component $j$ is scaled to $[0,1]$ by a fixed range: $[l_j, u_j]$, the smallest and largest
   value of component $j$ over $F_n$ and every fold's $F^{(k)}$ on the rows at risk at $t$ (the
   `OutcomeScaler` rule applied to that union), padded by $10\delta(u_j - l_j)$ on each side, with
-  $\delta = 10^{-3}$. The scaled $R^{0}_s$ is clipped into $[\delta, 1 - \delta]$ before the logit,
+  $\delta = 10^{-3}$. On a survival or competing-risk outcome a unit whose event fell at any node
+  $s < t$ stays in the stage-B regression at every later step before $t$ with target zero and is
+  fitted only where still at risk, so the range and the constant-component rule include zero
+  whenever any unit observed before $t$ had an event before $t$ (not only at $t - 1$; an
+  implementation that looked only at $t - 1$ was wrong at $t \ge 3$, caught by law El3). The scaled $R^{0}_s$ is clipped into $[\delta, 1 - \delta]$ before the logit,
   and the clipped share per node and component is reported in the diagnostics, as the hazard engine
   clips and reports its initial hazards (`clipped_shares`, `src/cleverly/longitudinal/hazard.py:4003-4009`).
   The padding matters. Several components have conditional means exactly at an end of their data
@@ -525,7 +530,8 @@ and no committed study moves (no declaration; a refactor).
 
 - `BlipProjection.__init__(nodes=None, *, features=None, weights=None, weights_kind=None,
   reference=None, horizons=None, outcome_learner=None, pseudo_learner=None, treatment_learner=None,
-  censoring_learner=None, competing_learner=None, n_folds=10, learner_folds=5,
+  censoring_learner=None, competing_learner=None (falls back to `censoring_learner`, then
+  `treatment_learner`), n_folds=10, learner_folds=5,
   g_bounds=DEFAULT_LTMLE_G_BOUNDS, q_bounds=None, alpha=0.9995, max_iter=20, tol=1e-10,
   alpha_sig=0.05, simultaneous=True, n_multiplier=DEFAULT_N_REPLICATES,
   multiplier_kind=DEFAULT_KIND, band_scale=DEFAULT_BAND_SCALE,
@@ -681,6 +687,7 @@ $w = 1 + 0.5W$ at every node.
 | K | P with $A_2$ three-level (multinomial logistic), reference level 0 | 1, 2 | two level blocks, from the law module |
 | S | linear-probability conditionals for $L_2, L_3, Y$ chosen so every blip is exactly linear in its features; no censoring (SNM refuses censoring) | 1, 2, 3 | the SNM coefficients; the design test asserts that changing $w$ moves no coefficient beyond 1e-12 |
 | V | survival version of P: $Y_s$ absorbing after $C_s$, report the risk at node 3 | 1, 2 | from the law module |
+| R, Rq, Ec, El3 | specified in `tests/discrete_law_blip.py` (PR 3; `progress.md` 2026-11-30 PR 3): R a repeated outcome whose features read $Y_1$; Rq R with censoring at node 1; Ec El with a competing cause; El3 El declared at node 3 with $A_3$ reaching $Y_3$, with and without events at node 2 | 1-3 | from the law module |
 | N | $W_1 \sim U(-1, 1)$ continuous with $W_2$ binary, $K = 2$, $\sin(\pi W_1)$ and $W_1^2$ terms in $Y$ and $A_2$; informative censoring at node 1, $\mathrm{logit}\,P(C_1 = 1) = 2 - 1.5W_2 + 1.5A_1 - W_1^2$, so stage B runs at node 2 with learned regressions; features node 1 $(1, W_2)$, node 2 $(1, L_2, A_1)$ | 1, 2 | Gauss-Legendre over $W_1$ (200 points, exact to 1e-12) |
 
 ### 5.3 Cells, controls and the failures they target
@@ -1003,7 +1010,9 @@ Preconditions: this plan reviewed (`rows/X99/sources-local.md` merged as plans #
 2. **PR 2**: stage B (`_prefix.py`), the curve's pre-node part, B8, B11's pre-node branches and
    M14-M15, B13's stage-B part, B18, B19, the PR 1 refusal removed.
 3. **PR 3**: survival, competing risks, repeated outcomes, `eliminate=`, horizons; B1-B2 on V (two
-   horizons), R and El, and M17 and M20.
+   horizons), R, Rq, El, Ec and El3, and M17 and M20 (their B2 half reads "the mutation moves the
+   curve", since the package mutation also moves $\kappa$). Tests live in
+   `test_blip_projection_curve.py`, with B15 on El in `test_blip_subpanel.py`.
 4. **PR 4**: the study declaration, laws module, design test, pilots, then the cloud run, the
    registered artifacts, `G66` rows, the evidence page, the roadmap edit.
 
