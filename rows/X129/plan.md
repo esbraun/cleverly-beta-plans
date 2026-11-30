@@ -1,7 +1,8 @@
 # X129 plan: Path B with B2
 
-Rev 4. It adopts plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+Rev 5. It adopts plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
 review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
+minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
 minors; verdict amend then implement). Eric decided on
 2026-11-29 (`guide/decisions.md`) that no support row or study certifies a nuisance learner. The
 theory gates stay, and the Donsker gate covers every in-sample fit. The few-cluster regime gate
@@ -126,6 +127,21 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   - `test_learned_rule_in_sample_harness.py:99-119`, `test_learned_rule_in_sample_design.py:241-248`,
     `test_learned_rule_in_sample.py:616, 655, 664` and `test_learned_rule_ep.py:1038`.
 
+  The fixed or scheduled EP sieve, which `_support.py:983-985` sets to `"parametric"` itself,
+  reads `donsker`. A CV-chosen sieve reads `adaptive`. `test_learned_rule_ep.py:1038` takes the
+  value as a parameter.
+
+  The shared outcome learner `Pipeline(PolynomialFeatures(2, interaction_only),
+  LogisticRegression)` (`tests/unit/_learned_rule_support.py:64-71`) is fixed-dimension, so it
+  reads `donsker`, and T43 now covers it. Three negative witnesses rely on it reading adaptive:
+  `test_learned_rule_ep.py:1041-1045`, `test_learned_rule_contrast.py:481` and
+  `test_learned_rule_refusals.py:262-271`. They switch to a truly adaptive outcome learner, a
+  `DecisionTreeClassifier`, so they keep their adaptive witness instead of flipping their
+  assertions. One new case pins the polynomial pipeline reading `donsker` and matching T43. The
+  docs that state the old value change too: `method-evidence/learned-rule-in-sample.md`,
+  `point-treatment-tmle.md`, `tests/canonical/learned_rule_in_sample/README.md:28` and
+  `tests/canonical/learned_rule_optimal_compositions/README.md:70`.
+
   The edit renames a label and changes no fit, so it is declared result-neutral in
   `tests/canonical/provenance-revisions.md`. The committed `manifest.json` stays as recorded. An EP sieve whose size is chosen by cross-validation grows with n, so
   it stays `adaptive`. The remedy text at `learned.py:2973-2978` names the Donsker classes.
@@ -181,6 +197,9 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   `both_wrong` control (`continuous_time_longitudinal_law.py:976-997`), which is a deliberate
   misspecification and not a record entry. Its limits gain the same double-robustness condition
   and its measured bias, and `test_continuous_longitudinal.py:297, 372` changes with it.
+- Removing `default_nuisances` from `survival/result.py` touches
+  `test_continuous_survival_variance.py:407`, `test_continuous_survival_settings_table.py:81,
+  150-158`, and the `default_nuisances=True` fixtures of the causes and functionals tests.
 
 ### 1.5 Tests
 
@@ -214,7 +233,11 @@ existing `in_sample_learner_condition` (`learned.py:2938-2981`) already gives th
 does not add a second copy there. B2 reads its own list, `_in_sample_learners`, which includes
 every fitted learner, DRTMLE's explicitly set reduced regressions (`_support.py:877-881`) among
 them. `_point_nuisance_learners` is unchanged, so the `t`-tier `_adaptive_qualifiers`
-(`_support.py:1395`) and X54 (l) do not move. B2 has its own soft qualifier,
+(`_support.py:1395`) and X54 (l) do not move. B2 cites no study as evidence, unlike the `t`-tier shortfall, which
+cites F28. On the `t` tier the frozen `ADAPTIVE_IN_SAMPLE_REASON` (`_support.py:713-721`) takes
+precedence, wording unchanged, and B2 adds nothing there. A `t`-tier in-sample `LassoCV` fit
+therefore keeps that reason. This is a known conservative inconsistency of the frozen reader,
+named in the docs and left to X54. B2 has its own soft qualifier,
 `in_sample_adaptive`, so `adaptive_nuisance` keeps its `t`-tier meaning and its reader.
 
 Families:
@@ -263,7 +286,7 @@ Notebooks whose printed label changes are re-executed, then
 
 One pinned case per family that B2 changes:
 
-- point `TMLE`, `DRTMLE` with an explicit reduced regression, `LTMLE` and `SDR` each read
+- point `TMLE`, `DRTMLE` with an explicit reduced regression, `LTMLE`, `SDR` and `IPSI` each read
   experimental in sample with a `RandomForest`. Continuous-time survival reads experimental in
   sample with an unmarked hazard class (a test subclass of the hazard protocol without the
   marker), and stays supported with the default Cox library;
