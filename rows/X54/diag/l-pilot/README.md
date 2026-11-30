@@ -51,3 +51,25 @@ Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYT
   (`sizing_rev3_c092.txt` is the run at 0.92, kept for the comparison in the plan's remediation
   table).
 - `confirm_power.py`: the confirmation's Holm readings and their power (review 2 M1).
+
+## Rev 4 additions (2026-11-30, same base)
+
+Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYTHONPATH=src:.`,
+`OMP_NUM_THREADS=1`, one process at a time, under 2 GB. Each script's output is the `.txt` beside it.
+
+- `probe_learned_rule.py` (review 3 B1; about 2 CPU minutes, 100 draws per cell, 50 at 39
+  clusters): the learned rule's treated share and the `ate_learned_rule` SEs on rev 3's share law
+  and on rev 4's rule laws (`4 a W1` in place of `0.8 a + 0.8 a V`, with the share law's latent
+  `c = -4, m = 8` and with the ATE laws' `c = 3, m = 0`), in-sample known and stacked estimated,
+  with the declared interacted outcome learner and with the main-terms learner (the mutation).
+  Each line gives the declared pilot witness of plan test 13 and the stricter every-draw version.
+  The interacted learner passes the declared witness in every rule-law cell and fails it in two
+  share-law cells; the main-terms learner fails it in every cell. Last lines: the rule laws'
+  population means by Monte Carlo.
+- `time_learned_rule.py`: CPU seconds of the learned-rule fit with the interacted learner and of
+  its truth refits, as multiples of the plain fit, at 10 and 39 clusters (largest sum 2.20,
+  stacked at 10).
+- `sizing_rev4.py` (run as `sizing_rev4.py <cleverly-tmle checkout> 2.20`): the key enumeration
+  with the learned-rule kinds on the four rule laws, the boundary pass probability of each study's
+  largest key at 6,000 and 8,000, the worst-case expected chance raises, and the budgets at the
+  study R of 8,000 (review 3 m1, m2).
