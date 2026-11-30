@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 29, 2026-11-30
+Rev 30, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -765,12 +765,12 @@ A3's record too. The three-place band reading and the ladder stay.
 | `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
 | `src/cleverly/validation/_learner_assessment.py` (new) | `learners()` body: drift with `_TrainingShare`, overfit gap, swaps, `LearnerAssessment` and its rows |
 | `src/cleverly/validation/nuisance.py:329-394, 1325-1420` | the outcome calibration slope test in the Bonferroni family |
-| `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
+| `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, resolved per fit by `learner_tools_refusal` (the non-TMLE `API_REDIRECTION`, the later parts' gaps and the continuous-dose gap) before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`). (A3's record: the `refute` interpretation text that names `learned_plasmode`.) |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
 | `src/cleverly/validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `RealismTest`, `LearnerAssessment`, `LearnerCheck`. They stay out of the top-level `cleverly` namespace, as `CoverageStudy` and `refute` do: they are validation tools, and the top level holds the analysis path |
 | `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band is strong evidence of a problem, a reading not shown inside is not by itself, and since a misspecified pipeline can read less biased and a too-small SE less short, neither a pass nor a reading's size bounds the pipeline's error |
 | `src/cleverly/validation/refute.py` (`_band_place`, `_band_sentence`) | each band reading of `generated_outcome`, `plasmode` and `learned_plasmode` states one of three places, inside, not shown inside or outside, in its detail line and its licence sentence, so a reading whose interval crosses an edge is never reported as outside (review 13, M2) |
-| `tests/docs_map.py` | the two new modules join the validation area |
+| `tests/docs_map.py` | the three new modules (`_learner_assessment.py`, `_learner_refusals.py`, `_subsample_ladder.py`) and `learners/_training_share.py` form the learner-assessment area |
 
 The refit path is the one `refute` already uses (`_run_empirical_refits`, `refute.py:3463`). Its
 `refit_estimator` hook (`:3472`) lets drift and swaps refit with wrapped or swapped learners, so
@@ -999,7 +999,7 @@ Part A's pipeline entry rules, one line each (rev 28):
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
   when its status is clear at both `n`, and the laws are retuned until each one's is. (Rev 29: in
-  Part A, the entry rules after the "Laws and pipelines" note govern, at `n = 1000`; P-slow alone
+  Part A, the entry rules in the rev 27 note at the head of this section (before "Laws and pipelines") govern, at `n = 1000`; P-slow alone
   reads `n = 4000`, for its entry (i).)
   - P-slow: its true status is a vanishing remainder that matters at `n = 1000`. Entry, with
     levels fixed now: (i) its direct-simulation bias interval at `n = 1000` lies wholly outside

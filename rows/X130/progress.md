@@ -54,3 +54,4 @@ One dated entry per step, newest last.
 - 2026-11-30: Opus plan review 20 (rev 26: 0 blocking, 1 major): the L2 pilot shows the plasmode reads P-mis as adequate. Eric withdrew the learned plasmode from Part A; rev 27 records it, keeps section 2.1 and cell 1 as Part A3's record (the redesign), and narrows Part A's study to cells 2 and 3 (about 25 CPU-h). The plasmode code is removed from cleverly-tmle #950 (commit 4959e7ad).
 - 2026-11-30: Opus plan review 21 (rev 27: 0 blocking, 1 major: P-slow's direct simulation had not run and needs `n = 4000`) is remediated in rev 28, which also refuses a continuous dose in Part A (until Part B) after CI on #950 found a vector fit and its scalar reading drawing different share subsamples.
 - 2026-11-30: Opus plan review 22 (rev 28: 0 blocking, 0 major, 2 minor) is remediated in rev 29.
+- 2026-11-30: Opus plan review 23 (rev 29: 1 minor) is remediated in rev 30; the review says no further review is needed. Plan clean for Part A.
