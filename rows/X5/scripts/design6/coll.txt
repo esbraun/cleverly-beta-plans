@@ -1,0 +1,4 @@
+696277383 [('calibration', 'Sv', 'truth', 286, 2000), ('robustness', 'S', 'g1', 595, 2000)]
+1546757535 [('calibration', 'S0', 'truth', 3168, 2000), ('robustness', 'S', 'p1', 1035, 2000)]
+fit collisions 5
+pilot-study overlap 1 pilot seeds 68000

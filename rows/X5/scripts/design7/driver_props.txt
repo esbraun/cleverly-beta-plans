@@ -1,0 +1,5 @@
+comparator medoutcon is pending (medoutcon runs locally in a later phase (plan X5 5.5); R package downloads are blocked on the cloud runners): no reference process runs
+run scratch: /tmp/claude-0/-home-user/4a7edf3f-3d3c-5cc4-85ed-186e0aa72b03/scratchpad/design7/drvcache
+regenerating Static and natural mediation effects: 2 x n=2000
+wrote 6 artefacts and a manifest to /tmp/claude-0/-home-user/4a7edf3f-3d3c-5cc4-85ed-186e0aa72b03/scratchpad/design7/drvout
+files ['equivalence.csv', 'manifest.json', 'performance-tests.csv', 'properties.csv', 'property-replicates.parquet', 'replicates.parquet', 'summary.csv']

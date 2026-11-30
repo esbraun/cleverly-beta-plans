@@ -1,0 +1,6 @@
+calibration draws  32000 cpu-s/fit 0.179 group CPU-h 1.59
+robustness  draws 102000 cpu-s/fit 0.162 group CPU-h 4.58
+witness     draws   4000 cpu-s/fit 0.304 group CPU-h 0.34
+rate        draws   3000 cpu-s/fit 0.349 group CPU-h 0.29
+type_i      draws   2000 cpu-s/fit 0.225 group CPU-h 0.13
+power       draws   2000 cpu-s/fit 0.175 group CPU-h 0.10
