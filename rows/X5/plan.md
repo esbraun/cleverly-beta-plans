@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.7, 2026-11-30
+Rev 8.8, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -733,7 +733,11 @@ non-binary Z refuses here, pre-fit, with IMPLEMENTATION_GAP F43.
 
 - `_FAMILY_METHODS` (351) gains `"mediation": ("tmle",)`.
 - `ASSESSMENT_CAPABILITIES` (542) gains the mediation rows of section 6, beside the dose-response
-  rows (about 1031-1110).
+  rows (about 1031-1110). X130 covers `MediationTMLE` as its own `mediation` result family (X130
+  Part D), and X130's contract test requires every family to declare a `learners` row. If X5 merges
+  after X130 Part A, the mediation rows include `learners`, refused `IMPLEMENTATION_GAP` with
+  roadmap X130 and the text "the learner tools for mediation are Part D of X130"; if X5 merges
+  first, X130 Part A adds that row. X132 Part C covers mediation's g and gδ.
 - `DiagnosticsFacade` (3599) and `SensitivityFacade` (6315; its rows at 7021-7246) gain a
   mediation branch, modelled on `_dose_response_sensitivity_rows` (6255) and
   `family_simulated_refusal` (6286).
@@ -1312,7 +1316,8 @@ parametric rate the fit is consistent at that rate, and its error enters the rem
 products of order 1/n. The q3 Lemma-1 arm (M19, `lemma1_blocks`) regresses b(a', z, M, W) c(z)
 within the rows with A = a' and Z = z, where c is built from the fit's own g, q, h and r, so in the
 q3 cell it carries q3(z | a', W) / q(z | a', W). That target is outside the span above, so the arm
-has its own class: per (a', z), least squares on 1 and E[b(a', z, M, W) c(z) | A = a', Z = z, W]
+has its own class: per block (a', a*) and z, since c(z) depends on a* through h(a*)/g(a*), least
+squares on 1 and E[b(a', z, M, W) c(z) | A = a', Z = z, W]
 taken at the cell's nuisance limits (the true g, h, r and b, and the cell's declared q version, q3,
 a fixed perturbed oracle), computed by the law's mediator quadrature. The static class is fixed at
 the truth because its cells' pseudo-outcomes converge to the true pseudo-regressions; this arm's
@@ -1905,6 +1910,7 @@ Assessment rows, each with one status and its refusal text:
 | support | supported | (the A3 / positivity floors of each block's clever covariates) |
 | score_equations | supported | (each tilt column's score against the package threshold; an unsolved loop refused the fit) |
 | nuisance_models | supported | (out-of-fold fits of g, h, q, r and b) |
+| learners (only if X5 merges after X130 Part A; otherwise X130 Part A adds it, 3.5) | UNAVAILABLE, IMPLEMENTATION_GAP X130 | "the learner tools for mediation are Part D of X130" |
 | corrections | NOT_APPLICABLE, INVALID_DECLARATION | "a mediation fit solves one logistic fluctuation per nuisance and building block, and no doubly-robust correction system." |
 | truncation_curve | UNAVAILABLE, IMPLEMENTATION_GAP X5 | "the truncation curve is not built for a mediation fit yet: a static fit truncates g, h and r at one bound, and refitting it at other bounds needs the fit's configuration kept (X5)." |
 | refute | UNAVAILABLE, IMPLEMENTATION_GAP X82 part L | "no refutation test is derived for mediation effects: the placebo, common-cause and subset references of refute are written for a contrast of a point treatment, and the result keeps no estimator to refit." |
@@ -2018,10 +2024,11 @@ PR 1, static and natural effects:
    `TruePseudoRegression` reproduces the true u and v on the grid and that a spline or `GroupMean`
    swap fails it; p2 maps to linear u and ṽ, as 5.3's table says; the spline h and r arm and its
    readings are removed), R = 8,000, law S at n = 8000 as a reading (rows `S_<label>__n_8000`),
-   `lemma1_blocks` fitting its own Z-conditional class at the cell's nuisance limits (5.3), with a
-   design-test control that the q3+L1u limit pin fails when the true-nuisance feature is swapped in
-   (it then reads +0.43 and +0.57 against −0.02 and −0.00), the screen's refusal regions with
-   their exact boundaries (with `departures` kept as the diagnosis trigger), `ready()` reading a
+   `lemma1_blocks` fitting its own class per block (a', a*) and z at the cell's nuisance limits
+   (5.3), with a design-test control that the q3+L1u limit pin fails when the true-nuisance feature
+   is swapped in (it then reads +0.43 and +0.57 against −0.02 and −0.00), the mediation `learners`
+   assessment row of 3.5 when X5 merges after X130 Part A, the screen's refusal regions with their
+   exact boundaries (with `departures` kept as the diagnosis trigger), `ready()` reading a
    `DIAGNOSED` entry for every confirmed calibration departure, and the conservative reading as a
    verdict with unit tests at the band edges (a row inside the band reads calibrated, not
    conservative; an SE-ratio interval wholly above 1.07, or a coverage interval reaching below 0.92,
@@ -2239,7 +2246,8 @@ pseudo-regression is the weighted least-squares fit over cells, with cell masses
 correctly specified class of 5.3 (per-arm on the true features; for IPSI Δs and q2, pooled on the
 W-only features of 5.4): its limit is the projection onto the true-feature span, which equals the
 exact conditional mean whenever the cell is consistent (`limits86.py`, `limits86_ipsi.py`). The
-q3 Lemma-1 arm's u is the one-feature fit of 5.3 at the cell's nuisance limits, whose limit is the
+q3 Lemma-1 arm's u is the one-feature fit of 5.3, per block (a', a*) and z, at the cell's nuisance
+limits, whose limit is the
 exact conditional mean of its target; a wrong
 learner's limit is its weighted fit over cells. The population TMLE runs the estimator of 2.3 on the
 grid without cross-fitting. Each tilt solves its weighted score by Newton in an lstsq basis with
