@@ -205,3 +205,50 @@ Validation:
 - Design tests, test_study_provenance, test_registry and test_study_seed_roots: 445 passed, 10 skipped (the skips are the pilot-dependent checks).
 - `test_method_evidence -k riesz` selects nothing (exit 5), because the drafts are not registered.
 - tests/docs_map.py needs no entry, because tests/studies is outside IN_SCOPE.
+
+## C6: persistence, assessment, plots, docs (2026-11-30)
+
+Done (one commit on `claude/project-thread-c70nc9`; study records and results excluded):
+- Assessment (6.2): `riesz/assessment.py` reads each operation's Riesz record; direct fits refuse every propensity reader (`DIRECT_NO_PROPENSITY`), the plug-in nu2 (`DIRECT_PLUGIN_NU2`), the tilt and marginal bounds; analytic fits refuse truncation, tilt, marginal bounds (R2); simulated confounding refused on every Riesz fit (R2). Bootstrap plot refuses with R-O1.
+- Bugs fixed first: `summary()` of a direct MAR fit crashed in `_clipping` and named a missingness model and probability bounds the fit never fitted; `benchmark` on a declared dictionary crashed in the short refit (now an `invalid_declaration` refusal naming the dictionary's columns).
+- Plots (6.3): `plotting.weights()` on a Riesz fit draws |omega_observed| per stage on R_j where omega != 0, with Kish ESS of w*|omega| and rows read; `overlap()` refuses direct fits; dead ATT branch of representer balance removed (the engine refuses ATT/ATC, R-G1).
+- Carry-overs: `Component` exported; planned fits count the direct solves (representer row = sum horizons x (plans + unresolved) x n_folds x (inner_folds*|grid| + |grid|), skipped under `replicates`); LTMLE no-follower message on a Riesz fit no longer advises an in-sample fit; `nuisance_models().representer_frame()` and `weights` on Riesz fits; `FunctionalStack` covered by the sweep kinds.
+- Sweep: 20 `riesz:*` kinds (`tests/unit/_riesz_kinds.py`), `UNSWEPT` now empty; plot matrix gains 10 Riesz families. Mutations M1, M3, M8, M10 now name the Riesz kinds they reach (M1 and M8 signatures extended for the Riesz texts).
+- Docs (7.1, 7.2): new `technical-reference/riesz-tmle.md`; Riesz sections in scope-and-refusals and validation-methods; implementation-matrix row + capability-map row; capabilities, methods-learners, assessment, sensitivity, results-assessment, plots, api/plotting, api/methods (+Component), architecture-invariants; roadmap R1 -> delivered, R2 lists the deferred items; references pinned to Balkus et al. v2, CNS arXiv v5 (published numbering unchecked), RieszCML 892c9b0. Two tutorials re-executed (`sequential-offers`, `model-based-over-time`): their identify tables now list `riesz_tmle` (only text change).
+
+Decisions:
+- D-C6-1 Generated-outcome refutations run on point Riesz fits (tested); on regimen fits with a binary outcome they refuse through the generic X82 rule, as LTMLE does, so they are not an R2 deferral (claim removed from the roadmap draft).
+- D-C6-2 Kinds `provided-ate` and `custom-two-stage` are not in the sweep: a provided representer is refused at fit (`strategy_pending_refusal`, R2), and a custom functional has no estimate() route to sweep.
+- D-C6-3 Direct regimen balance over time is refused (`DIRECT_REGIMEN_BALANCE`, implementation_gap, R2) rather than computed with a reconstructed propensity.
+- D-C6-4 `ENGINE_PENDING` and `strategy_pending_refusal` now name R2 (R1 is delivered); no record names R1.
+- D-C6-5 The E-value of an ATE stays refused, as on TMLE.
+- D-C6-6 A tailored support reason and the remaining 6.5 diagnostics are only partly covered (representer tails, ESS share, leverage, held-out balance are reported; no new support label).
+- D-C6-7 Study-dependent docs text (evidence links, support rows) waits for the r1-studies records; riesz-tmle.md states support is conditional on the registered studies.
+- D-C6-8 Provenance: no committed manifest hashes a riesz module yet; the edits to `riesz/_refusals.py` and `riesz/longitudinal.py` change texts, a message and the planned-fit preview only (result-neutral). Python hashes are not gated, so no provenance-revisions row.
+
+Mutation controls (sha256 restore checked): dropping `refuse_propensity` in `overlap` fails the direct-contrast propensity test (the point path is also guarded in positivity); dropping `omega != 0` in `stage_weights` fails 4 weights tests.
+
+### C6 follow-up: CI failures from C5 (945429b5)
+- `test_every_one_column_treatment_read_...`: `_followed_at` read the raw treatment column; replaced by `masks.followed[:, t]` (identical rows on the at-risk set, checked on 12 node fits). `analytic_regimen_representer`'s `mechanism.treatment[...]` read added to the allow-list as fitted factors, after the regimen row refuses continuous and mixed nodes.
+- `test_repeated_outcome_subclasses[RieszLTMLE]`: the code was wrong. With cross-fitting, RieszLTMLE fitted a repeated outcome that the catalog refuses (R-X4), and it raised R-L1 only after fitting the mechanism. Its preflight now raises R-X4 (survival, competing or repeated panel) and then R-L1, before any learner. The test sets RieszLTMLE aside in `_OWN_REFUSAL`, with an asserted refusal at one fold and at two folds. Mutation control: removing R-X4 fails it, and the file restores by sha256.
+- The meta-test sweep found `test_summary_coverage` failing: C6's representer note codes were not fired. Added the fixtures `models_riesz_direct` and `models_riesz_flagged`, and a fidelity check of the note's numbers.
+
+### C6 follow-up: implementation review 5 (1ebf76f6)
+- 0 blockers, 2 majors, 4 minors, 3 nits fixed; table in impl-review-5.md.
+- The point post-load check now rebuilds estimates and curves from the stage arrays alone (tamper tests); the Kish ESS data weight has a witness; Riesz refusal texts advise tools that answer.
+- Docs: verdict rows (av)-(az), invariants, workflow, benchmarking rule 4, evidence.md instrument table. riesz-tmle.md says the four studies are drafted, not run.
+- Waiting for the studies (plan 7.1): evidence-manifest rows per (estimand, riesz_tmle) and the method-evidence links in evidence.md and riesz-tmle.md.
+- Plan amendments: 6.2 table (support = positivity_report, refused on direct fits); the Riesz API stays in api/methods.md.
+- Checks: ruff, mypy, targeted tests (-n 2, 474 passed), prose, nox -s docs, docs_impact PASS; mutation controls restored by sha256.
+- 2026-11-30: pilots summarized and committed (r1-studies 8f2ac426, after merging 1ebf76f6 as 99f43ee2; the freeze-1 module diff from eca484fd was empty). WO THRESHOLDS fixed (max/median 12.08, share>20 0.00084, Kish 0.615).
+  - Design tests: none skip; 4 red.
+    - Calibration sizing finds no R up to 40,000 for riesz-point (A-both rr ratio 1.043, ate 1.033) or for riesz-direct (dl_point 0.952, dl_na 0.951; cov 0.932 / 0.939).
+    - riesz-point paired gate: probability 0.81 at R = 3,200 (bound: ey1 at n = 1,000; D-Qwrong +0.0037 vs plan +0.0024; UB/tau 0.88 vs plan 0.72). It reaches about 0.95 only at R ≈ 10,000; with that one cell removed it is 1.0.
+    - WO moderate coverage 0.915 / 0.905 (200 draws): floor probability 0.51 / 0.33.
+  - Passing:
+    - level gate (dl_na 0.128 / 0.158; probability 1.0);
+    - FLEX statistic: max |mean| 0.011 SD; the rev-2 witness gives 0.29-0.40 on the kinked laws;
+    - response gates (probability 1.0).
+  - The c1 grid's upper edge 1.25 is chosen in 20-37% of DL-mar fits.
+
+- 2026-11-30, rev 8 study changes (r1-studies dec58808, local): the CV calibration leg is built, with the empirical leg kept beside it. Point ey1 n=1000 at 2,400 draws reads +0.0028; the paired gate is 0.995 at 3,200, and R is held at the 3,200 floor (computed 2,000; plan 12,000). Weak-overlap moderate at 1,200: coverage A 0.958, D 0.951; CV A 1.005, D 0.973. Direct R stays 4,000 (sized 3,600). 85 design tests pass. Fixed a cv_verdicts groupby bug.
