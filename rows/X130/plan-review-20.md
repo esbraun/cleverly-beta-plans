@@ -257,3 +257,20 @@ cat /mnt/project-files/x130/phase0/out-L1/summary.txt /mnt/project-files/x130/ph
 # predictive: p1 ~ Beta(1+a, 7+a), p2 ~ Beta(1+a, 3+a), a in {0.5, 1}; X_i ~ Bin(30, p_i); P(X1+X2 >= 45), P(X1 >= 5)
 grep -n "witness" /home/user/cleverly-tmle/tests/studies/_learner_assessment_rules.py
 ```
+
+## Remediation (rev 27)
+
+Eric withdrew the learned plasmode from Part A on 2026-11-30, after M1's reading went to him with
+the decision card. Rev 27 records the decision, keeps section 2.1 and cell 1 unedited as A3's
+record, and narrows Part A's study to cells 2 and 3. Findings on cell 1 are therefore moot for
+Part A; A3's plan revision starts from them.
+
+| finding | action |
+| --- | --- |
+| M1 | Adopted. The mean-reading table (bias, SE ratio and coverage per `n` and generator) and the finding that the plasmode reads P-mis as adequate on L2 are in the rev 27 paragraph under the principles, and went to Eric before his decision. |
+| m1 | Moot for Part A (control (a) belongs to cell 1). Kept in A3's record for its revision. |
+| m2 | Moot for Part A (control (a') belongs to cell 1). A3's revision drops or redefines it. |
+| m3 | Moot for Part A (the smoothing control and P-mem belong to cell 1). |
+| m4 | Moot for Part A (the L1 pilot paragraph belongs to cell 1). |
+| N1, N2, N3, N5 | Moot for Part A (cell 1 and the L2 search). |
+| N4 | Adopted for Part A: the study code is rewritten for cells 2 and 3, and `witness()` goes with cell 1's rules. |

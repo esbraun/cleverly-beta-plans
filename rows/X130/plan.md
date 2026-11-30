@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 26, 2026-11-30
+Rev 27, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -29,6 +29,46 @@ principles, in this order:
    tool reads the user's own pipeline, says what it can and cannot show, and never prints a verdict
    that a learner is adequate.
 
+**Rev 27: the learned plasmode leaves Part A (Eric, 2026-11-30, decision card).** This paragraph
+governs wherever the text below disagrees with it. Eric chose "Withdraw it from Part A now" after
+the L2 P-mis pilot (project files `x130/l2-pmis-pilot/`, 8 samples at `n = 1000` and 4 at
+`n = 4000`, both generators at 400 draws). The pilot did not show a tool that detects P-mis too
+rarely; it showed a tool that reads P-mis as adequate on the binary-outcome law (review 20, M1):
+
+| `n` | P-mis truth (direct simulation) | generator | mean bias reading | mean SE ratio reading | mean coverage reading |
+| --- | --- | --- | --- | --- | --- |
+| 1000 | bias +0.68 SD, coverage 0.872 | smooth | -0.07 | 1.02 | 0.947 |
+| 1000 | | rough | -0.02 | 1.04 | 0.952 |
+| 4000 | bias +1.19 SD | smooth | -0.04 | 0.99 | 0.943 |
+| 4000 | | rough | +0.20 | 1.04 | 0.949 |
+
+The one confident fail at `n = 1000` was a negative bias, the wrong sign, so it reads as a false
+alarm rather than a detection. The likely cause, not yet tested: from 1000 binary outcomes both
+generators learn a smoother outcome law than the true one and lose much of the structure P-mis
+misses, so P-mis is close to correct on the law it is read against. Cell 1's
+separation rule could not hold on L2 (review 20 puts its level part at about 0.0001), and a tool
+that marks a broken pipeline as fine is worse than one that is only underpowered.
+
+So, from rev 27:
+
+- **Part A ships** the subsample ladder and `result.diagnostics.learners()` with calibration, the
+  overfit gap, drift, the swaps and the opt-in subsample check. `LearnedLaw`, `Generator`,
+  `FrozenLearnedLaw`, `LawTruth`, `RealismTest`, the `learned_plasmode` test and the `plasmode`
+  check of `learners()` are removed from the Part A PR (cleverly-tmle #950, commit 4959e7ad); the
+  last head that held them is 283903c6.
+- **Part A's study** is cells 2 and 3 on L1 at `n = 1000`. Cell 1, law L2, `n = 4000`, P-mem, the
+  generators and the smoothed-law truths served cell 1 only. Phase 0's direct simulations, which
+  cells 2 and 3 read, have run.
+- **Part A3 (new)** is the redesign of the learned plasmode. Section 2.1, cell 1 and the L2 and
+  P-mem text are kept unedited below as A3's record, each marked so; they are not Part A's design.
+  A3 opens with a plan revision and review of its own, and starts from this pilot: a design must
+  keep the pipeline's error on the generated law, and must pass a pilot that separates an adequate
+  from a misspecified pipeline on each declared law before any study is declared.
+- Parts B, C and D drop their learned-law pieces until A3 lands, and keep the other tools.
+- Review 20's findings on cell 1 (M1, m1 to m4, N1 to N3, N5) are moot for Part A; their
+  remediation table says so. N4, the `witness()` left in the study code, is fixed when the study
+  code is rewritten for cells 2 and 3.
+
 ## 0. Sources read
 
 | source | locator | what it gives |
@@ -54,7 +94,8 @@ The interval of a TMLE fit is valid when the nuisance fits meet the rate conditi
 be verified from one data set: both are statements about repeated sampling from an unknown law.
 What one data set can support is evidence of three kinds, and the tools are organized by them.
 
-1. **Simulation from a law like the data** (tool 1). Coverage, bias and the standard-error ratio
+1. **Simulation from a law like the data** (tool 1; withdrawn from Part A in rev 27, A3's
+   record). Coverage, bias and the standard-error ratio
    are repeated-sampling properties, so the only way to measure them for the user's pipeline is to
    draw many data sets from a law that resembles the user's, with a known truth. The reading
    transfers to the real law only as far as the generated law resembles it, which is why the tool
@@ -73,14 +114,16 @@ What one data set can support is evidence of three kinds, and the tools are orga
 ### What ships
 
 The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
-Python studies pass and are committed (project rule). The one exception is declared in advance:
-cell 1's P-mis agreement cells may be published red without blocking Part A when the separation
-rule beside them (both its parts) holds (section 5, cell 1, adopted by Eric on 2026-11-30), and only on the terms declared
-there.
+Python studies pass and are committed (project rule). Rev 27 withdrew the learned plasmode from
+Part A (the paragraph under the principles), so the cell 1 exception declared here before is
+A3's record.
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
 family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, with the per-method answers of section 6;
 TMLE estimators only, `guide/decisions.md` 2026-11-30, so `AdaptiveIPTW` is refused):
+
+Items 1 and 2 and the plasmode check are withdrawn in rev 27 and are A3's record; Part A ships
+items 3 and 4 without them.
 
 1. `LearnedLaw` and `Generator`, a public semi-synthetic law learned from the data
    (section 2.1). `LearnedLaw(...).fit(result)` returns a frozen `FrozenLearnedLaw` with
@@ -101,6 +144,11 @@ TMLE estimators only, `guide/decisions.md` 2026-11-30, so `AdaptiveIPTW` is refu
      continuous and bounded outcome regressions;
    - **learner swaps** (section 2.5.3);
    - the plasmode and subsample checks of items 2 and 3, opt-in, with `planned_refits` counts.
+
+**Part A3, the learned plasmode redesign** (rev 27). Items 1 and 2 above and the `plasmode` check
+of `learners()`, redesigned so that a misspecified pipeline keeps its error on the generated law.
+Its own plan revision and review, then a separating pilot, then its study. Parts B to D add their
+learned-law pieces only after it.
 
 **Part B, continuous treatments, observation processes and clusters** (PR 2). The learned law
 gains a conditional-density generator for a continuous dose (modified treatment policies and
@@ -147,6 +195,8 @@ law has no standard construction is refused there with its reason.
   `assessment.py:1416`, not `_method_gated`'s `INVALID_DECLARATION` (review 6, M1, m1, N5). The EP
   learner of `effect_modification` is assigned in Part D's plan, which states whether it is a TMLE
   under the decision.
+- The bullets on `learned_plasmode` and `LearnedLaw` below are A3's record (rev 27); Part A ships
+  none of them, and `refute` rejects `learned_plasmode` as an unknown test.
 - `learned_plasmode` and `LearnedLaw.fit` on a weighted fit: `IMPLEMENTATION_GAP`, roadmap X82, the
   reason of the existing plasmode (`refute.py:2200-2201`): "rows drawn from the unweighted
   empirical law that keep their weights describe a mixed law." A learned law does not change it.
@@ -177,8 +227,7 @@ law has no standard construction is refused there with its reason.
 ### Out of scope
 
 - Learner certification of any kind (Eric's decision). No tool prints a verdict that a learner is
-  adequate. The plasmode prints a verdict on the user's pipeline on the generated laws, worded as
-  such.
+  adequate.
 - Unmeasured confounding in the generated law (Credence's `g` [4] sec. 2.1). The sensitivity
   facade covers omitted confounding; a learned law with injected confounding is a different
   question.
@@ -197,7 +246,10 @@ None of the tools is an estimator, so there is no new influence curve and the li
 check does not apply. Each tool's statistic, its reference and the condition under which the
 reference holds are stated instead.
 
-### 2.1 The learned law and the learned plasmode
+### 2.1 The learned law and the learned plasmode (withdrawn from Part A; A3's record)
+
+Rev 27 withdrew this tool from Part A (the paragraph under the principles). The section is kept as
+it stood in rev 26, as the starting point of A3's redesign; nothing in it is Part A's design.
 
 **Law.** From the fitted data `O_i = (W_i, A_i, Y_i)`, `i = 1..n`, and a generator `G = (q, e)` (an
 outcome model `q` and a treatment learner `e`), freeze a law `P~` once:
@@ -682,6 +734,12 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 
 ## 3. Code
 
+Rev 27: the rows for `_learned_law.py`, `_learned_plasmode.py`, `_point_generated.py`'s
+population path, and the `learned_plasmode` parts of `refute.py`, `_refute_checkpoint.py`,
+`_planned_refits.py`, `_readings.py` (`label`, `truth_in_coverage`), `_interpretation.py` (its
+rows), `vocabulary.py` and `__init__.py` were implemented and then removed from the Part A PR; they
+are A3's record. The three-place band reading and the ladder stay.
+
 | file | change |
 | --- | --- |
 | `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
@@ -707,7 +765,8 @@ progress, failures and the frozen-rule replay come with it.
 ## 4. Tests
 
 Fast-tier unit tests, each with an exact-law witness or a mutation control where a component can
-vanish at the truth.
+vanish at the truth. Rev 27: tests 1 to 12, of the learned law and the learned plasmode, left
+Part A with the tool (`tests/unit/test_learned_law.py` was removed) and are A3's record.
 
 1. **Empirical truth.** A known `m~` with a heterogeneous effect and a nonuniform `g~`,
    `covariates="empirical"`: the learned-law truth equals the finite-sum truth of the existing
@@ -807,6 +866,10 @@ study is `learner-assessment-point`, following the refuter-calibration pattern
 (`tests/studies/refuter_calibration_point.py` with its design and registry tests). It gets the
 pre-run design review of `guide/studies.md` before it runs. The sizes below are the plan's first
 computation, and the declaration recomputes them.
+
+Rev 27: Part A's study is cells 2 and 3, on L1 at `n = 1000`. Law L2, `n = 4000`, P-mem, the
+generators, cell 1 and its budget lines are A3's record and are not declared or run for Part A.
+The text below keeps them as they stood in rev 26.
 
 ### Laws and pipelines (Part A)
 
@@ -1020,7 +1083,7 @@ computation, and the declaration recomputes them.
 
 ### Cells
 
-1. **Plasmode fidelity.** Real samples per law and `n`: `O = 80` for P-ok and `O = 30` each for
+1. **Plasmode fidelity (withdrawn from Part A in rev 27; A3's record).** Real samples per law and `n`: `O = 80` for P-ok and `O = 30` each for
    P-mis and P-ins, with the learned plasmode on each, both generators at 400 draws.
    - Terms. A reading is licensed when the learned plasmode gives it a verdict (its draw count and
      truth variance meet `EquivalenceBands`, as `_learned_plasmode` decides; an unlicensed reading
@@ -1240,28 +1303,23 @@ computation, and the declaration recomputes them.
      red cell.
 4. **Calibration slope.** Exact-law unit tests cover it (section 4, test 16). No study cell.
 
-Budget (review 2, m7), at the tuned P-ok's 0.8 s per fit at `n = 1000` and 1.7 s at `n = 4000`
-(the other pipelines are faster, P-par 0.05 s), which leaves the totals as rev 7.1 computed them:
+Budget, rev 27 (Part A: cells 2 and 3 only), at the tuned P-ok's 0.8 s per fit at `n = 1000`
+(the other pipelines are faster, P-par 0.05 s). Phase 0's direct simulations have run and are
+read, not rerun.
 
 | part | fits | CPU-h |
 | --- | --- | --- |
-| cell 1: per law and `n`, (80 P-ok + 30 P-mis + 30 P-ins + 2 x 30 P-mem, both covariate modes) x 2 generators x 400 | 640,000 | about 222 |
-| direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell, plus P-par's 2000 at `n = 1000` | 114,000 | about 39 |
 | cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
 | cell 3, the study code's `Delta(1/2)` for the slope rule: 400 tuning data sets x 20 share refits | 8,000 | about 1 |
 | cell 2: (200 P-ok + 200 P-ins + 100 P-par) x 240 subsample refits at `n = 1000` (the scaled-SE check reuses P-ok's refits) | 120,000 | about 14 |
-| L2 search: up to 7 values of `c1` x 3 pipelines (P-ok, P-mis, P-ins) x 300 draws at `n = 1000`; a second full-`R` confirmation if the first fails (P-ok at `R = 20,000`, P-mis and P-ins at 2000, both `n`, and P-mem's direct simulation again at negligible cost; the first is the L2 direct simulation itself) | up to 6,300 plus 48,000 | about 18 |
-| smoke: 5 P-ok samples x 2 generators x 400 at `n = 1000` | 4,000 | about 1 |
-| smoothed-law truths: (80 + 30 + 30 + 30) x 2 generators x 4 law-and-`n` cells = 1360 populations of up to `4000 n` points | none | timed in the pilot, added here |
-| total | about 1,000,000 | about 304 plus the truths and any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
+| total | about 196,000 | about 25, plus any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
 
-`O` for P-ok may rise (cell 1); the declaration recomputes the table. The `N_max` ceiling binds
-once `n Var(contribution)/Var(IF)` exceeds about 12,500, and the docs state that bound (review 3,
-m4). Pilot first (Eric, 11-29): one sample
-per pipeline at `n = 1000` with timing, before any brief. The design review checks whether the
-study can read the tool at 200 draws at its `L1` license level and still test P-mis and P-ins
-agreement and P-ok fidelity; the user
-default stays 400.
+Rev 26's budget, A3's record: cell 1 at about 222 CPU-h, the direct simulations at about 39
+(run in phase 0), the L2 search at about 18, the smoke at about 1 and the smoothed-law truths, for
+about 304 CPU-h in all.
+
+The declaration recomputes the table. Pilot first (Eric, 11-29): the drift and ladder tools on one
+sample per pipeline at `n = 1000` with timing, before any brief.
 
 Parts B, C and D each declare a study of the same shape on their laws at their plan revision.
 
@@ -1269,10 +1327,11 @@ Parts B, C and D each declare a study of the same shape on their laws at their p
 
 No estimator, engine, target, estimand or support-key value is added, so `KINDS` in
 `tests/unit/_capability_sweep_support.py` and the plot result matrix gain nothing. The row adds
-one refutation test, one diagnostics operation and one public law. Their answers per family of
+one diagnostics operation and the subset ladder (rev 27: the refutation test and the public law
+left with the learned plasmode; their column below is A3's record). Their answers per family of
 `ASSESSMENT_CAPABILITIES` (`test_assessment_contract.py:272-281`):
 
-| family | `learners` | `learned_plasmode` | subset ladder |
+| family | `learners` | `learned_plasmode` (A3's record) | subset ladder |
 | --- | --- | --- | --- |
 | `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
 | `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
@@ -1290,12 +1349,16 @@ or study checks that on those families; each part adds the ladder with its own t
 `exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
 the candidate (point) results they hold, so they route to the point rows and need nothing new.
 
-Plots: `LearnerAssessment.plot()` is new and tested in its unit test. The refutation plots read
-`RefutationTest` and draw the new test with no change, which an existing refutation plot test
-checks when run on a `learned_plasmode` result. Sensitivity operations read nothing the new tools
+Plots: `LearnerAssessment.plot()` is new and draws the drift ladder; its unit test checks it. Rev 27
+removed its plasmode panel. Sensitivity operations read nothing the new tools
 change, so they are unchanged.
 
 ## 7. Docs
+
+Rev 27: the docs carry no learned plasmode. `nuisance-learners.md` says it was withdrawn after a
+pilot and that A3 plans its redesign, and the roadmap entry lists A3. The bullets below on the
+learned plasmode, the learned law, the drawn copy in `learner-choice.ipynb`, and sources [1] to
+[6] and [9] to [11] are A3's record; `references.md` keeps [7] (Politis and Romano) only.
 
 The three principles of the header are stated in full once, in the new `methods-learners.md`
 section "Choosing and checking learners", which presents the tools as the third. Every other
@@ -1348,7 +1411,9 @@ the framing of `nuisance-learners.md` (review 5, m3).
 2. Part A implementation on `claude/project-thread-2q1eja`, implementation review, study pilot,
    study declaration and design review, runs (cloud or local per `guide/studies.md`),
    registration, docs review, PR 1, merge on green.
-3. Part B plan revision and review, then the same steps. Parts C and D likewise, in that order.
+3. Part A3 (the learned plasmode redesign): plan revision and review, a separating pilot, then
+   the same steps. Part B plan revision and review, then the same steps. Parts C and D likewise,
+   in that order; their learned-law pieces wait for A3.
 
 Dependencies: X129's Path B plan supplies the Donsker marker the overfit gap names and the docs
 framing of `nuisance-learners.md`. Part A does not wait for it: the gap prints without the marker
@@ -1360,9 +1425,9 @@ motivating case of Part B's balance check and does not block it.
 
 - **Q1. Families beyond point and longitudinal.** Settled (coordinator, 2026-11-29): Part D of
   this row.
-- **Q2. Default draws.** 400 per generator for users (the generated tests' calibrated minimum,
+- **Q2. Default draws** (A3's record). 400 per generator for users (the generated tests' calibrated minimum,
   `DEFAULT_BAND_REPLICATES`), with the cost shown first by `plan_only`. Agreed in review 1.
-- **Q3. Two generators by default.** Yes. A single generator's reading is known to depend on its
+- **Q3. Two generators by default** (A3's record). Yes. A single generator's reading is known to depend on its
   class ([1] sec. 6.1.1), and the study's P-ok avoids both classes. Agreed in review 1.
 - **Q4. Drift flag threshold.** Open until the pilot: `tau` on `Delta(1/2)` starts at 0.1 SE and is
   fixed in the declaration on P-ok's tuning set (at most 10 of 200 flagged), with P-slow tuned on
