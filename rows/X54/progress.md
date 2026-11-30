@@ -15,3 +15,18 @@ One dated entry per step, newest last.
 - 2026-11-30 05:4x: plan rev 5 (review 4 remediated, table in `plan-review-4.md`, none declined): point regime fit adds `1{W1 < 0}` and the propensity-index rule, follow-share bound per (regime, law), planning 0.277; one adverse `LTMLE` rule per categorical design in S-l2, stochastic kinds narrow; two anti-aligned rule laws and learned-rule kinds keyed on the learned rule's follow share (owner-accepted under X129), planning 0.354; exact half-space value integral; derived-status precedence and `ParameterEstimate` floor fields; budgets S-l1 640, S-l2 1,520, S-l3 3,520 CPU-h. Plan review 5 next.
 - 2026-11-30 06:0x: plan review 5 (`plan-review-5.md`) of rev 5: implement, 0 blockers, 0 majors, 3 minors (fold into the implementation PRs: m1 coefficient check with a Monte Carlo fallback, m2 observation indicator in the point follow share, m3 pilot-based LTMLE fallback), 3 nits. Plan approved; implementation next.
 - 2026-11-30 06:5x: confirmation (5.1) run on the PR 0 branch (cleverly-tmle #942 at `80ba97d3f`). It reads **not confirmed**: 98 of 112 gating cells adequate and 14 inconclusive, no fail and no defect (sandwich gap 4.8e-16). The lowest cell is the in-sample ATE on `unequal_share` at 6 clusters, at 0.881 (Holm p 0.054). The row-level arm shows no need for a cluster-constant covariate. Outcome table: nothing; S-l1's transfer cells decide. Files are in `diag/l-confirm/`. PR 0 is in CI; PR 1 (floor tables, `unmeasured_estimand_plugin`) is written and opens after PR 0 merges.
+- 2026-11-30 13:2x: PR 0 merged (cleverly-tmle #942, merge commit `e138ed38a`). It also carried the fixes for main's red tests (memory HEAVY entries, the cache-budget entry, the row-fold control, the property-loop declaration, the mtp-density-tails limit count). It added two `tests/ci-budget.json` allowances owned by this row: the `few-cluster-arm-means` verdict group at 1,700 s and its interval-audit screen node at 1,600 s. Main CI was green on the merge.
+- 2026-11-30 20:2x: PR 1 (step 3/4) is cleverly-tmle #949, branch `claude/project-thread-9wjk78`, with main merged in at `b25c54009`. Its CI is running; merge it as a merge commit when green.
+  - Scope: the floor tables, the kinds and `panel_design`, `unmeasured_estimand_plugin`, the derived-estimate rule, the floor fields and accessors, tests 1 to 9, and the docs. CI found 12 tests pinning the old statuses below 40, now updated.
+  - Eric's decision (card, 15:28Z): the learned-rule value at 30 clusters (`T37.few_cluster`) reads experimental until S-l1's learned-rule cells set its floor. Recorded in the row's limits, `learned-rule-compositions.md` and `point-treatment-tmle.md`.
+  - Deviations, stated in the #949 body:
+    - the snapshot was generated at `80ba97d3f` (src equal to main then), not at `69f2ff1e7`;
+    - the snapshot omits `first`, the RMST and the stored restricted mean;
+    - some mutation witnesses patch the status set.
+  - Not yet confirmed done (a successor checks these before S-l1):
+    - the step-3 probes of every composition 1.1 marks "probe in step 3";
+    - whether review 5's minors m1 to m3 were folded in.
+  - Open follow-ups owned by this row:
+    - make the `few-cluster-arm-means` verdict and interval-screen recomputation fast enough to drop the two ci-budget allowances;
+    - add a VerificationBudget for `few-cluster-floor-tmle`.
+  - Next: step 5 (S-l1).
