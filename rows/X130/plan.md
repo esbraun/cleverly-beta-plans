@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 15, 2026-11-30
+Rev 16, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -408,12 +408,14 @@ never change the plasmode verdict.
 **What it cannot show** (printed as the scope sentence): the reading is the pipeline's behavior on
 a law built from the data, not on the law that produced the data. The truth is the generated law's
 truth, not the real effect ([11] sec. 4: conclusions are specific to the source data). No
-unmeasured confounding is generated. A reading whose interval lies wholly outside its band shows a
-problem on a law like the data. A reading not shown inside its band is common even for a valid
+unmeasured confounding is generated. A reading whose interval lies wholly outside its band is
+strong evidence, not proof, of a problem on a law like the data. A reading not shown inside its band is common even for a valid
 pipeline (the ideal-rate sentence gives how common), so it is not by itself a problem. A
 misspecified pipeline can read much less biased on a learned law than on the real one, so neither
 a pass nor the size of a bias reading bounds the pipeline's bias. `SCOPE_SENTENCE`
-(`_learned_plasmode.py`) prints this text (section 3).
+(`_learned_plasmode.py`) prints this text (section 3). Each reading in the report states its
+place: inside its band, not shown inside (its interval crosses an edge), or outside (its interval
+lies wholly beyond the band).
 
 ### 2.2 The subsample ladder
 
@@ -687,7 +689,8 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
 | `src/cleverly/validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `RealismTest`, `LearnerAssessment`, `LearnerCheck`. They stay out of the top-level `cleverly` namespace, as `CoverageStudy` and `refute` do: they are validation tools, and the top level holds the analysis path |
-| `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band shows a problem, a reading not shown inside does not by itself, and neither a pass nor a bias reading's size bounds the bias |
+| `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band is strong evidence of a problem, a reading not shown inside is not by itself, and neither a pass nor a bias reading's size bounds the bias |
+| `src/cleverly/validation/refute.py` (`_band_place`, `_band_sentence`) | each band reading of `generated_outcome`, `plasmode` and `learned_plasmode` states one of three places, inside, not shown inside or outside, in its detail line and its licence sentence, so a reading whose interval crosses an edge is never reported as outside (review 13, M2) |
 | `tests/docs_map.py` | the two new modules join the validation area |
 
 The refit path is the one `refute` already uses (`_run_empirical_refits`, `refute.py:3463`). Its
@@ -861,32 +864,52 @@ computation, and the declaration recomputes them.
     `n = 1000`, 0.0095 at `n = 4000`), which truncates 4.8% and 1.4% of L1's units. Each direct
     simulation prints its truncated share. A fixed bound of 0.01 left P-ok where it was (bias -0.075
     SD and SE ratio 1.11 at `n = 1000`, -0.12 SD and 0.96 at `n = 4000`, 300 draws each), so the
-    bound is not what sets P-ok's readings. The mean `Delta(1/2)` is printed as a reading,
-    computed in study code that refits at share 1/2 without `_TrainingShare`, so it does not read
-    the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for
-    P-slow and P-ok, disjoint from the cell's: P-slow is tuned until the tool flags at least 174 of
-    its 200, and `tau` until it flags at most 10 of P-ok's 200. At those targets the cell goes red
-    about 2% (P-slow, with tuning steps of 0.03; 5% at steps of 0.01) and 4% (P-ok, with `tau`
-    chosen continuously on the same refits) of the time (review 5, M1; review 6, N2). Each retune of P-slow reruns its
-    direct simulation and its tuning set. A mean `Delta(1/2)` of 0.2 SE is the starting point.
-    The rev 12 pilot ran a P-slow that is not this one: `k = max(5, round(n^0.2))` for both
-    nuisances, which is 5 at both `n`, so it did not grow with `n` and its propensity was the
-    small-`k` one this paragraph rules out. Its SE was 0.297 against P-ok's 0.094 on the same data
-    set, the extreme-weight inflation above, and the flag reads `Delta` in SE units, so it was not
-    flagged (`Delta(1/2)` -0.139 SE, half-width 0.063; `Delta(1/4)` -0.311). The flag is
-    two-sided and `Delta` takes the sign of the remainder, so the negative sign is not an error.
-    The study code is corrected before tuning: the propensity is a `k`-nearest-neighbour fit at
-    `k = round(n^0.5)` (32 and 63), and the outcome's `k = round(n^b)` with no floor, starting at
-    `b = 0.3` (8 and 12) so that `k` grows with `n`. Tuning moves `b` in the declared steps and
-    reads the tuning set's mean `|Delta(1/2)|`, with the sign checked against the change in
-    P-slow's direct-simulation bias from `n = 1000` to `n = 4000`. P-slow's SE must be usable:
-    its direct-simulation SE ratio lies in `EquivalenceBands().se_ratio` (0.85 to 1.15). If no
-    setting in the declared steps reaches 174 of 200 with that SE ratio, it is reported as a
-    finding before the run: cell 3 is then not run, and the docs state drift's reading without a
-    measured positive control.
+    bound is not what sets P-ok's readings. The mean `Delta(1/2)` is printed as a reading, computed in study code that
+    builds P-slow's learners at the full `n` and trains them on a half share without
+    `_TrainingShare` (as the tool does, so `k` is the full-`n` value; "`k` grows with `n`"
+    describes the direct simulation's two `n`, not the tool's shares), so it does not read the tool
+    under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for P-slow
+    and P-ok, disjoint from the cell's: P-slow is tuned on the flag count itself, the quantity
+    cell 3 reads, until the tool flags at least 174 of its 200, and `tau` until it flags at most
+    10 of P-ok's 200. At those targets the cell goes red about 2% (P-slow, with tuning steps of
+    0.03; 5% at steps of 0.01) and 4% (P-ok, with `tau` chosen continuously on the same refits) of
+    the time (review 5, M1; review 6, N2). Each retune of P-slow reruns its direct simulation and
+    its tuning set.
+    - Configuration. The rev 12 pilot ran a P-slow that is not this one: `k = max(5, round(n^0.2))`
+      for both nuisances, 5 at both `n`, with the small-`k` propensity this paragraph rules out;
+      its SE was 0.297 against P-ok's 0.094 on the same data set, so it was not flagged. The study
+      code now fixes the propensity at a `k`-nearest-neighbour fit with `k = round(n^0.5)` (32 and
+      63; not a tuning lever) and sets the outcome's `k = round(n^b)` with no floor, from
+      `b = 0.3` (8 and 12). The declared lever is `b`, in steps of 0.03 over `[0.2, 0.5]`.
+    - What the flag reads. `Delta` is in units of one fit's SE and takes the sign of that data
+      set's remainder change; the flag is two-sided. Review 13 ran the tool on 40 data sets at
+      `b = 0.3`: 24 flagged, mean signed `Delta(1/2)` +0.088 SE (SE 0.065), between-data-set SD
+      0.41, 16 of 40 negative, with flags on both signs; P-ok flagged 2 of 16 (SD 0.15). A single
+      data set's flag reads that data set's drift, whose sign can differ from the population
+      trend, so the docs do not describe the flag as measuring how the bias shrinks with `n`.
+      Beside the flag count, the tuning set prints the mean signed `Delta(1/2)` with its 95%
+      interval, the mean `|Delta|` and the between-data-set SD. The sign check is on the mean
+      signed `Delta` against P-ok's, compared with the change in P-slow's direct-simulation bias
+      on the effect scale (not in each `n`'s own SD, in which a rate slower than `n^-1/2` grows).
+    - SE condition: in "True status" below.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
   when its status is clear at both `n`, and the laws are retuned until each one's is.
+  - P-slow: its true status is a vanishing remainder, the effect-scale bias falling from
+    `n = 1000` to `n = 4000` in its direct simulation. Its SE must not hide drift: the condition's
+    purpose was to exclude the inflated SE of a small-`k` propensity, which shrinks every `Delta`
+    read in SE units. Review 13 measured the corrected P-slow's SE ratio below the band (0.82 to
+    0.90 at `n = 1000`, 0.77 to 0.83 at `n = 4000` over `b` from 0.2 to 0.5): a short SE is the
+    usual companion of a remainder that is not negligible. Two conditions fit the purpose, and
+    the choice is Eric's (put to him with rev 16; the recommendation is recorded as taken from the
+    purpose, not from these numbers): (a, recommended) the point SE ratio at `n = 1000`, cell 3's
+    only `n`, is at most the band's upper edge 1.15, which excludes inflation and accepts the
+    short SE a real slow pipeline shows; (b) the point SE ratio at `n = 1000` lies inside 0.85 to
+    1.15, which review 13's numbers suggest only `b >= 0.4` meets. Until he answers, tuning
+    follows (a). The ratio is printed at both `n` either way.
+  - If no admissible `b` reaches 174 of 200 on the tuning set, that is reported before the run:
+    P-slow leaves cell 3, P-ok's false-flag ceiling and P-mis's blind-spot reading still run and
+    are read, and the docs state that the flag's sensitivity has no measured positive control.
   - P-mis and P-ins: the 5% lower bound of the fail probability (from the expected readings,
     above) is at least 0.95.
   - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
@@ -991,19 +1014,34 @@ computation, and the declaration recomputes them.
      (mean about 0.58). Main-terms `GLM` is far less biased on a law the generators learned than
      on the true law (a hypothesis from one law). Every one of the 7 samples failed the band rule
      (seed 101 in `pilot.jsonl`, seeds 201 to 206 in `pmis-extra.jsonl`; seed 101's rough bias
-     interval was [0.024, 0.229], about 0.03 SD from passing). Plan review 12 modelled those
-     samples: per-sample agreement about 0.97 to 0.99, so at a floor of 30 the rule passes about
-     0.4 to 0.75 of the time per law and `n`. That is a prediction from 7 samples, not a rule. The
-     agreement rule is kept as declared and is not loosened on this pilot. What a red P-mis cell
-     means is fixed now: cell 1 is red for P-mis; the docs state P-mis's measured agreement rate
-     with its 95% interval beside the understatement; section 1's claim is worded to that rate; and
-     under the theory-and-comparators rule the red cell blocks only the claim it reads, so Part A's
-     tools still ship. Whether the docs also make a claim-level statement (for example, a stated
-     share of clearly misspecified pipelines flagged) is Eric's decision; any such rule must take
-     its level from the claim the docs make and be recorded as not chosen from this pilot.
+     interval was [0.024, 0.229], about 0.03 SD from passing; the verdicts of seeds 201 to 206
+     are inferred from their rough bias readings, 0.46 to 1.32 SD, against a nominal half-width
+     of about 0.10 SD, since `pmis-extra.jsonl` keeps point readings only). Plan review 12
+     modelled those samples: per-sample agreement about 0.97 to 0.99, so at a floor of 30 the rule
+     passes about 0.4 to 0.75 of the time on L1 at `n = 1000`. L2 and `n = 4000` (true bias 2.78
+     SD) are not measured. If the four P-mis cells were independent at those rates, all four would
+     be green with probability about 0.03 to 0.3, so a red P-mis result is the expected outcome.
+     That is a prediction from 7 samples, not a rule, and the agreement rule is kept as declared.
+   - A red P-mis cell follows the red-cell procedure of method-benchmarking ("Red cells"):
+     diagnose it first. A genuine defect (in the learned law, a generator, or the study code) is
+     fixed and the cell re-runs under a fresh declaration that says what changed. With no defect,
+     the expected diagnosis if the understatement is the learned law's smoothness, the cell is
+     published red under `reporting` with an owner row; the docs state P-mis's measured agreement
+     rate with its 95% interval beside the understatement, and section 1's claim is worded to
+     that rate. Section 1's "What ships" merges a part only after its studies pass, so whether
+     Part A merges with a published red cell is Eric's decision (put to him with rev 16;
+     recommended: merge, with the red cell published and the claim worded to it). Whether the docs
+     also make a claim-level statement (a stated share of clearly misspecified pipelines flagged)
+     is his too; any such rule takes its level from the claim the docs make and is recorded as not
+     chosen from this pilot.
+   - When the agreement rule is red, mutation control (b), which must fail that rule, cannot
+     separate the real tool from the mutated one; its verdict is printed and is not read as
+     support. The printed confident-fail shares below then carry the comparison.
    - Printed with no rule, per law, `n` and generator: the mean reading of P-mis's failing reading
-     (bias, in SD of its draws) and of P-ins's (SE ratio) over their samples, each with its 95%
-     t-interval, beside the pipeline's true value from its direct simulation (in the same units).
+     (bias) and of P-ins's (SE ratio) over their samples, each with its 95% t-interval, beside the
+     pipeline's true value from its direct simulation. The bias is printed three ways, since part
+     of the understatement can come from the two SDs: in SD of the plasmode's draws, on the effect
+     scale, and the two SDs themselves (the plasmode's mean draw SD and the direct simulation's).
      The pilot read P-ins's SE ratio at 0.67 to 0.71 against a true 0.49, also understated. Also
      printed: each pipeline's share of samples with a confident fail and its share passing each
      generator, beside P-ok's, so the docs can say how far the verdict separates them.
@@ -1046,6 +1084,11 @@ computation, and the declaration recomputes them.
    - P-ok (status: inside its bands): at most 19 of 200 flagged, so the two-sided 95%
      Clopper-Pearson upper bound is at most 0.15.
    - The tuning targets (174 and 10 of 200 on the disjoint tuning sets) give these rules margin.
+   - If P-slow did not qualify (True status, above), this cell runs P-ok and P-mis only and reads
+     P-ok's ceiling and P-mis's blind spot. Whether the flag then ships as a flag or as a reading
+     is Eric's decision, put to him if it happens.
+   - Printed beside each count: the mean signed `Delta(1/2)` with its 95% interval, the mean
+     `|Delta|` and the between-data-set SD.
    - P-mis, declared blind spot: drift is expected not to flag it, and the reading must print the
      blind-spot sentence on every sample. A flag rate near zero here is the declared reading, not a
      red cell.
@@ -1126,7 +1169,8 @@ the framing of `nuisance-learners.md` (review 5, m3).
   drift's blind spot and the plasmode's limit. The limit is stated with cell 1's printed readings
   (not the pilot's): the plasmode reads a pipeline on a law learned from the data, so a
   misspecified pipeline can look much less biased there than on the true law, and an SE that is
-  too small can look less short. A reading wholly outside its band shows a problem; a reading not
+  too small can look less short. A reading wholly outside its band is strong evidence of a
+  problem; a reading not
   shown inside its band is common for a valid pipeline; neither a pass nor the size of a bias
   reading bounds the pipeline's bias (2.1).
 - User guide `assessment.md`, `results-assessment.md` and `run-time-and-memory.md` (the refit
