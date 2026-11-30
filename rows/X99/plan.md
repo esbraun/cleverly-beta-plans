@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 6.5, 2026-11-30
+Rev 6.6, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -720,17 +720,25 @@ The features are $(1, W_2)$ at node 1 and $(1, L_2, A_1)$ at node 2, with weight
 - For $\bar Q$ and the mechanisms: a main-terms logistic `GLM`; a degree-2 logistic `GLM` on the design with the square of every continuous column appended (`SquaresOfContinuous`, since `GLM(interactions=2)` forms products of distinct columns only, and law N carries $W_1^2$); and an early-stopped CatBoost.
 - For stage B (`pseudo_learner`, which also fits stage A's sequential regressions): the main-terms and degree-2 linear regressions, a cubic spline (`SplineTransformer`, knots $(-1, -0.5, 0, 0.5, 1)$, then `LinearRegression`), and the same booster as a regressor.
 - The booster is depth 3 with at most 300 trees at learning rate 0.08. It stops after 30 rounds without gain on a weighted 20% held-out split (stratified for a classifier), keeps its best iteration, and runs on one thread.
-- CatBoost comes from the `study` extra (`catboost>=1.2`, inside `dev`). No method imports it.
+- CatBoost comes from the `study` extra (`catboost>=1.2`). No method imports it. The extra stays out of `dev`, because catboost caps numpy and pandas below their next major versions and would hold back the `latest` CI jobs. It takes the `torch` route of `docs/development/contributing.md`: a `study` marker, `CLEVERLY_REQUIRE_STUDY=1`, and a `study-tests` CI job that installs it. A study runner installs it with `uv sync --extra dev --extra study`, and the study's drivers refuse to start without it.
 
 The default library was priced at about 1,070 s a fit at $n = 4000$ (section 5.6), so the learned cell takes this library. It is the adaptive arm of an estimator study: it shows the estimator in the rate regime of section 2.6 and certifies no learner. N-sl is the adaptive arm of both G66.end_of_study and G66.pre_node_censoring. It runs stage A at node 1 with no pre-node stage, and stage B at node 2. G66.survival makes no adaptive claim.
 
-**What N-sl records.** Every N-sl and ladder row records its fit's nuisance RMSE against law N's exact conditionals: $g_1$; $g_2$ on the retained rows; the node-1 retention; and the node-2 outcome regression at the regimen's values. The summary publishes each cell's means, so a red row reads against its own nuisance errors.
+**What N-sl records.** Every N-sl and ladder row records its fit's nuisance RMSEs against law N's exact conditionals, each named by the node whose fit holds it (`NUISANCE_COLUMNS`):
+
+- node 1's fit: $g_1$, $g_2$ on the retained rows, the node-1 retention, and the time-2 outcome regression of node 1's regimens (which hold $A_2 = 0$) on the rows following them;
+- node 2's fit, on its sub-panel: its own $g_2$, and its outcome regression at $A_2 = 1$ (the arm that carries $\sin(\pi W_1)$) and at $A_2 = 0$;
+- stage B at node 2: the initial regression of the components of $F$, against the closed-form target $\sum_l P(L_2 = l \mid W, A_1) F(W, A_1, l)$ (`stage_b_target`). The $b$ part and the $M$ part are each pooled over their components. The $b$ part carries stage A's error in $F$ as well as the regression's.
+
+The summary publishes each cell's means, so a red row reads against its own node's errors. The fitted nuisances are not saved, so these columns are fixed before the cloud pilot. A design test fits cheap law-N fits with one nuisance swapped for an intercept-only fit, and shows that each column moves with its own nuisance only.
 
 **The restored bound is a design check, not a claim.** It is rev 6.1's product-remainder bound, recomputed from committed 5-fold timing fits (`tests/studies/blip_projection_pilot/learned-bound.json`). By Cauchy-Schwarz,
 
-$B_k = 2\lVert e_k^\top M_t^{-1}\rVert\sqrt{p_t}\max w\,\lVert\hat Q - Q\rVert(\lVert\hat g_1 - g_1\rVert + \lVert\hat g_2 - g_2\rVert + \lVert\hat\pi - \pi\rVert)/(\min g_1\pi g_2 \cdot \overline{SE}_k)$.
+$B_k = 2\lVert e_k^\top M_t^{-1}\rVert\sqrt{p_t}\max w\,E_t/(\min g_1\pi g_2 \cdot \overline{SE}_k)$,
 
-At the measured errors (0.015, 0.031, 0.022 and 0.050) and the law's positivity floor of 0.020, $B_k$ is 43-87 SD. **The bound does not hold**: it is too loose to vouch for the rate regime. N-sl's reading therefore rests on its pilot's measured bias and on the nuisance columns.
+with $E_1 = \lVert\hat Q_1 - Q_1\rVert(\lVert\hat g_1 - g_1\rVert + \lVert\hat g_2 - g_2\rVert + \lVert\hat\pi - \pi\rVert)$ from node 1's fit, and $E_2 = \lVert\hat Q_2 - Q_2\rVert\,\lVert\hat g_2 - g_2\rVert + \lVert\hat R_b - R_b\rVert\,\lVert\hat\pi - \pi\rVert$ from node 2's fit and its stage B.
+
+At the measured errors and the law's positivity floor of 0.020, $B_k$ is 43-47 SD at node 1 and 70-77 SD at node 2. The errors are: node 1's $g_1$ 0.015, $g_2$ 0.031, retention 0.022 and outcome 0.050; node 2's $g_2$ 0.031 and outcome 0.049 ($A_2 = 1$) and 0.055 ($A_2 = 0$); stage B's $b$ part 0.063. **The bound does not hold**: it divides by the worst-case positivity product, so its size is a property of the Cauchy-Schwarz form and says nothing about N-sl. N-sl's reading therefore rests on its pilot's measured bias, the nuisance columns, and the paired oracle diagnostic of section 5.5.
 
 | cell | law, learners | rows | reading |
 | --- | --- | --- | --- |
@@ -776,7 +784,7 @@ The cause is that the in-sample curve's residuals are shrunk by each observation
 **V-cf at n = 16,000, decided 2026-11-30 on the extended pilot.** At $n = 4000$ V-cf's joint row covered 0.927 on 2,000 draws, which is a confirmed step-3 leg.
 
 - **No defect.** Against law V's exact efficient influence curve, the mean reported SE is 1.031-1.044 of the efficient SD, never below it. The empirical SD is 1.032-1.078 of it. The exact, empirical and reported correlations agree to 0.03.
-- **Cause.** The shortfall is a finite-sample term from node-3 sparsity. About 8 of the 64 node-3 history cells hold fewer than 10 followers at $n = 4000$, and a fold often misses one.
+- **Cause.** The shortfall is a finite-sample variance term of the saturated fits in small cells under large inverse weights, which the first-order variance does not carry. About 8 of the 64 node-3 history cells hold fewer than 10 followers at $n = 4000$ (about 1,700 units at risk at node 3). The `CellMeans` fallback, a cell a fold never saw, is at most a contributor: re-review 2 counted about 20 fallback predictions per V-cf fit at $n = 4000$, of about 370,000, and none at 16,000. Q-cf shows the same SD excess with no fallback at all.
 - **At n = 16,000** (2,000 draws on the `vdiag` stream), the SE is 1.007-1.010 of the efficient SD, the SE ratio 0.980-1.031, and the joint coverage 0.946.
 
 So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which step 5 of section 5.4 allows; raising R is not.
@@ -874,7 +882,9 @@ So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which st
      The pooled stop alone is conservative: at the boundary it stops less than 0.0023 of the time, and it misses concentrated dispersion entirely. The per-row stop catches most of that, catching three rows at 0.90 about half the time. Neither is a guarantee of the 0.95 product: a missed case raises the gated run's false-fail chance and cannot make a gate pass wrongly. The per-row $\hat c_j$ are reported beside the pooled value.
 
      The design test reruns the simulation. For the combined rule it requires a Clopper-Pearson 99% upper bound of at most 0.01 at $c = 0.572$ with rows perfectly correlated (4,000 pilots). For the pooled stop alone it requires at most 0.01 at the boundary $c = 0.6387$ (2,000 pilots). It prints the rates at 0.70 and 0.75.
-  5. *Exits.* A stop at step 3 or step 4 has two exits. One is a code fix, after which the pilots and the extended pilots are rerun on fresh seed streams. The other is a design change (a learner, a law, a size or a cell), under a fresh declaration that states it. A stop is never answered by raising R, and never routed to an owner row. Both decisions of section 5.3, P-is reported and V-cf at $n = 16{,}000$, are design changes of this kind.
+  5. *Exits.* A stop at step 3 or step 4 has two exits. One is a code fix, after which the pilots and the extended pilots are rerun on fresh seed streams. The other is a design change (a learner, a law, a size or a cell), under a fresh declaration that states it. A stop is never answered by raising R, and never routed to an owner row. Both decisions of section 5.3, P-is reported and the size rule, are design changes of this kind.
+
+     "A size" joined this list on 2026-11-30, when V-cf's joint stop was diagnosed: it was added after that pilot was seen. Every size change is made before the declaration, by the one written rule of section 5.3, and is read on the `property` stream, which no pilot has drawn. A moved cell's pilots are rerun at its new size. Those reruns use the cell's `pilot` and `extpilot` labels, so each larger draw begins with the rows of the same label's earlier draw at $n = 4000$; the `vdiag` size diagnostic is the independent check.
 
   The rule, the threshold 0.90, R_x, the confirmation level, the two stop thresholds and R are fixed now and do not change after a pilot is seen.
 - **Joint Wald rows.** Each replicate's statistic is $T = (\hat\beta - \beta)^\top \hat V^{-1}(\hat\beta - \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`.
@@ -889,6 +899,7 @@ So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which st
 - **Robustness and positive bias rows: R = 4,400**, fixed and not sized from the pilots. This covers the 6 robustness rows, the 14 unwitnessed D-\* rows and SNM-P0's 3 paired rows. R = 4,400 reads a bias to $\pm 0.04$ SD (99%), so a consistent row passes with probability above 0.9999.
 - **SNM-S** runs at R as S-cf (4,400) on its draws. **SNM-P0** and its paired fit also run at R = 4,400.
 - **Primary.** `p_crossfit` is P-cf's fit on law P at $n = 4000$ with R = 4,400. Its five estimands are each gated on bias equivalence inside 0.10 SD.
+- **One n per record.** The record's n is its primary's, 4,000. A property cell declares its own n, as V-cf and Q-cf do at 16,000; `canonical_adaptive_iptw.py`'s `N_VL` is the precedent. `guide/studies.md` "Sizing" ("A study record holds one n for all rows") is read as the primary's n; a `guide/decisions.md` line saying so is proposed to the coordinator.
 - **The ladder** is its own `reporting` record, `blip-projection-ladder`, with seed 20269902:
   - L-1000 is its primary, 1,000 replicates at $n = 1000$, declared in `reported_scenarios` because a 0.10 SD verdict at R = 1,000 means nothing;
   - L-2000 is its property cell: five diagnostic `interval_calibration` rows at R = 1,000.
@@ -917,9 +928,11 @@ So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which st
 
 **Controls.** A must-fail control that passes is a design defect: the study does not register until it is diagnosed.
 
-**Learned rows.** A red N-sl row is read as every calibration row is. Its nuisance columns are read beside it, so a learner miss can be told apart from an estimator defect. While a miss is unresolved, the adaptive claim reads `experimental`.
+**Learned rows.** A red N-sl row is read as every calibration row is. Its node's nuisance columns are read beside it, so a learner miss can be told apart from an estimator defect. While a miss is unresolved, the adaptive claim reads `experimental`.
 
-**Reported cells.** P-is's rows publish with no verdict and carry the reason of section 5.3. A red SNM-S row is a finding about `StructuralNestedMean`, routed to its owner and not a gate of this row. The SNM-P0 structural rows are descriptive.
+**The paired oracle diagnostic of N-sl** is a local step after N-sl's extended pilot. It refits N-sl's 2,000 extended-pilot draws, reproduced from their seeds, on the same folds seed, with law N's exact $g$, $\pi$ and $Q$ and the closed-form stage-B target as fixed learners. It reports the paired SE ratio, SD ratio and bias against N-sl's own fits. A red learned row beside a green oracle row reads as a learner miss, and a red oracle row as an estimator question. The oracle is a diagnostic, not a gated cell, so the guide's rule against substituting an oracle does not apply. It runs at about GLM cost, about 1 CPU-h.
+
+**Reported cells.** P-is's rows publish with no verdict and carry the reason of section 5.3. The in-sample variance correction that would give the configuration an exit is recorded as a roadmap follow-up candidate (`progress.md`, 2026-11-30); G66.end_of_study's limits name it. A red SNM-S row is a finding about `StructuralNestedMean`, routed to its owner and not a gate of this row. The SNM-P0 structural rows are descriptive.
 
 ### 5.6 Budget and where it runs
 
@@ -982,11 +995,24 @@ estimator of $b$ and $M$ (stage B rather than the sample mean), which `missing` 
 censored only at or after every declared node has `missing=("censoring",)` and no stage B. The
 shipped `splitting`, `weighting`, `dependence` and `qualifiers` (`known_mechanism`, `markov`) values
 complete it. Estimand prefix `blip_projection`. Support rows `G66.end_of_study` (P-cf, K-cf, S-cf,
-with N-sl as its adaptive arm), `G66.pre_node_censoring` (Q-cf, with N-sl as its adaptive arm) and
-`G66.survival` (V-cf at $n = 16{,}000$, with no adaptive claim). The in-sample configuration of
-`G66.end_of_study` reads `experimental`: P-is is a reporting cell (section 5.3), because the
-in-sample cell-means curve under-reads the sandwich SE by about 3% at $n = 4000$, so no gated row
-covers it. No row keys or pins a learner class (X129): a cross-fitted row covers any learner under
+with N-sl as its adaptive arm), `G66.pre_node_censoring` (Q-cf at $n = 16{,}000$, with N-sl as its
+adaptive arm at $n = 4000$) and `G66.survival` (V-cf at $n = 16{,}000$, with no adaptive claim).
+Each row's `limits` carries what the study found, so a moved size never hides a reading:
+
+- `G66.survival`: the interval evidence is at $n = 16{,}000$. At $n = 4000$, with about 1,700
+  units at risk at node 3 over 64 saturated history cells, the joint Wald coverage was 0.927 and
+  the SE ratios 0.968-1.012, on 2,000 draws. The shortfall is a finite-sample variance term of
+  small cells under large inverse weights, and it closes with $n$.
+- `G66.pre_node_censoring`: the same sentence for Q-cf. The interval evidence is at
+  $n = 16{,}000$; at $n = 4000$, with about 80% of units retained at node 1, the joint Wald
+  coverage was 0.9325 and the SE ratios 0.964-1.032, on 2,000 draws, the node-2 intercept's
+  empirical SD 7% above the exact efficient SD. The shortfall closes with $n$.
+- `G66.end_of_study`: the in-sample configuration reads `experimental`. P-is is a reporting cell
+  (section 5.3), because the in-sample cell-means curve under-reads its SE by 3.0-3.5% at
+  $n = 4000$, so no gated row covers it. Its exit is an in-sample variance correction, a roadmap
+  follow-up candidate (`progress.md`, 2026-11-30), which the limits name.
+
+No row keys or pins a learner class (X129): a cross-fitted row covers any learner under
 the stated rate condition. An in-sample fit could read `supported` only through the shared Donsker
 gate that X129 adds; the saturated `CellMeans` learner carries the Donsker marker and passes that
 gate, so the in-sample label here comes from P-is's reading, not from the gate. X99 reads the gate
@@ -1043,6 +1069,9 @@ and `KINDS["blip_projection_censored"]` (law-Q-like fit, stage B), beside `"snmm
   registry" (`:517`).
 - `docs/technical-reference/natural-extension-verdicts.md`: the record of section 2.7.
 - `docs/technical-reference/scope-and-refusals.md`: the refusals of sections 1.2 and 6.
+- `docs/technical-reference/blip-projections.md`'s status section and the generated evidence page
+  carry the three `limits` texts of section 6: the $n = 4000$ readings of V-cf and Q-cf beside their
+  $n = 16{,}000$ evidence, and P-is's in-sample shortfall with its follow-up.
 - `docs/technical-reference/method-evidence/blip-projection.md` (new, generated) and the validation
   grid (`method-evidence/validation-grid.md`, `docs/technical-reference/index.md`).
 - `docs/references.md`: [VJ]; [HA1] with the locators of section 0; [P14] additions (Sections 2.3,
