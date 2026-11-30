@@ -231,3 +231,39 @@ Read: `git diff HEAD -- rows/R1/plan.md` on the working tree (HEAD `bca33265`, w
 | nit: DL-mtp norm | adopted: `E[(.)^2]` over `(A, W)` | plan 5.1 norm sentence |
 
 Verdict after these text fixes: implement.
+
+### Policy revision (rev 6)
+
+Rev 6 applies X129 (`guide/decisions.md` 2026-11-29, Path B with B2) and the rule in
+`guide/studies.md`, "Nuisances in estimator studies" (plans #1107; decision of 2026-11-30). This is
+a policy change, not a remediation of a finding. No study arm, law, gate or budget changed, so the
+change is text and needs no review.
+
+| change | where in the plan |
+| --- | --- |
+| No support row keys, gates or certifies a nuisance learner class. The sentences "analytic with correct parametric nuisances as studied" and "studied beside a correctly specified GLM and beside `FLEX` ... Super Learner or boosting" are removed | 6.4, first paragraph |
+| Condition text opens with the X129 label text and points to the checking tools | 6.4, first paragraph |
+| The direct row's `limits` name the fitted learners (GLMs and `FLEX`) as information only, as `guide/studies.md` requires | 6.4, first paragraph |
+| The direct Riesz learner, its dictionary, its tuning and `riesz_fixed_dictionary_plugin` stay tracked as the estimator's own construction | 6.4, first paragraph |
+| Inherited analytic rows are the shipped rows as X129 re-keys them, including B2 for in-sample analytic point fits. B2 reaches no other R1 key (R-D1, R-L1) | 6.4; Q7 |
+| Arms are cited to the new rule. `FLEX` is R1's adaptive arm: it reaches the rate on the study laws and its nuisance error is reported exactly (outcome-limit check). No default-library arm is run, because none tests an estimator property `FLEX` cannot | 5.1 "Arms and learners", "What the arms show"; 5.3 outcome-learner line |
+| `riesz-regimen` runs correctly specified arms only. Its claim is stated for those arms, and its `limits` name its GLMs as information | 5.1 "What the arms show"; 5.4 cells |
+| The technical-reference evidence text carries the label text and what each arm shows | 7.1 `riesz-tmle.md` row |
+| T-D10 also asserts the label text, and that learners are named only in the informational sentence | 4.4 T-D10 |
+| Q4 now rules out a learner-keyed fixed-dictionary route | 9, Q4 |
+
+**Arms.** An intermediate rev-6 draft added two default-library arms, D-flex in `riesz-direct` and a
+flexible arm in `riesz-regimen`, at about 143 CPU-h estimated and 179 budgeted. Both were removed
+after plans #1107, and no prototype of them remains. The budget is rev 5's: 326 CPU-h estimated,
+414 budgeted, plus the 48 CPU-h contingency (462 at most), with about 21 h wall on five runners.
+
+**Code items.** C3 changes `DIRECT_SUPPORT_CONDITION` (`src/cleverly/riesz/_refusals.py`):
+
+- It drops the sentence "Studied beside a correctly specified GLM and beside FLEX ... Super Learner
+  or boosting".
+- It opens with the label text.
+- It names the fitted learners in one informational sentence.
+
+`test_the_direct_condition_names_assumption_7` (`tests/unit/test_riesz_direct.py`) gains the T-D10
+assertions. C1 and C2 key nothing on a learner class, and `riesz_options`, `riesz_policy_form`,
+`DIRECT_POLICY_CONDITION` and R-D3 are unchanged.

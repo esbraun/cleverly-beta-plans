@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 6.1, 2026-11-29
+Rev 6.2, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -403,9 +403,10 @@ correctly specified parametric model, $\|\hat\pi - \pi_0\| = O_p(n^{-1/2})$, so
 $\mathcal R_{\mathrm{pre}} = o_p(n^{-1/2})$ as soon as the stage-B regressions are $L_2$-consistent at
 any rate. A stage-B library whose limit $R_\infty$ misses $R_0$ leaves
 $\mathcal R_{\mathrm{pre}} = O_p(n^{-1/2})$: the point stays consistent, but the estimator then carries
-a $\hat\pi$-estimation term that the boxed curve omits. A fixed-knot basis or a fixed-iteration
-booster is not consistent, so the one learned stage-B cell (N-sl) rests on a computed bound on that
-term, not on this consistency clause (section 5.3).
+a $\hat\pi$-estimation term that the boxed curve omits. Under the X129 policy (`guide/decisions.md`, 2026-11-29)
+the support label states this rate condition as an assumption that the user checks with the
+library's learner-assessment tools; no study certifies a learner. The learned cell (N-dl) fits the
+default library and measures whether that default meets it on law N (section 5.3).
 
 The empirical-process term $(P_n - P_0)$ of the difference between the estimated and the limiting
 curve is controlled as in the shipped construction
@@ -692,7 +693,7 @@ gated row (one $n$ per study record), ten folds.
 | K-cf | K; saturated `GLM`s, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
 | S-cf | S; identity-link linear `GLM`s for $Y$, logistic mechanisms | 7 + 1 | calibration; and the SNM comparison below |
 | V-cf | V; saturated `GLM`s | 5 + 1 | calibration (survival) |
-| N-sl | N; Super Learner (main-terms GLM, degree-2 logistic, shallow regularized booster: depth 2, 100 iterations, early stopping) for $\bar Q$; degree-2 logistic mechanisms, including $C_1$; stage-B `pseudo_learner` a Super Learner of main-terms and degree-2 linear regressions, a spline member, and the same shallow regularized booster (`guide/studies.md`, Design rules). The spline member is study code, not a shipped learner: in `tests/studies/blip_projection.py`, an sklearn pipeline that selects the $W_1$ column of the stage-B design by position, expands it with a cubic `SplineTransformer` (knots $-1, -0.5, 0, 0.5, 1$), multiplies the expansion by the four $(W_2, A_1)$ indicators, and fits `LinearRegression` | 5 + 1 | calibration with learned nuisances, pre-node stage included. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$; the best quadratic leaves 39% of the variance of $\sin(\pi W_1)$ on $U(-1,1)$ and the spline basis $1.3 \times 10^{-4}$ (`design_numbers.sine_miss`). N's $C_1$ model is inside the degree-2 logistic class, so $\hat\pi$ is root-$n$; the library is not consistent, and the cell rests on a computed bound instead (section 2.6). The omitted term is $\Gamma^\top\psi_\pi$, with $\psi_\pi$ the influence function of the $d$ parameters of the $C_1$ model and $\Gamma$ the $q \times d$ matrix $\Gamma_{jk} = E_{P_X}[S_k(X)(R_{0,j} - R_{\infty,j})(X)]$ over the full baseline law, $S$ the $\hat\pi$ score direction. The Super Learner oracle inequality controls the miss in the norm of the stage-B training loss, rows with $C_1 = 1$ under the observation weights, whose density relative to $P_X$ is $\pi(X)/P(C_1 = 1)$; so Cauchy-Schwarz is applied under that measure, $|\Gamma_{jk}| \le \|\tilde S_k\|_{\mathrm{tr}}\,\|R_{0,j} - R_{\infty,j}\|_{\mathrm{tr}}$ with $\tilde S = S\,P(C_1 = 1)/\pi$. In the $n \to \infty$ limit the library's limiting risk is at most the spline member's, so the member's miss in the training norm bounds the library's (no $\delta$ is needed). The design test computes, by Gauss-Legendre on N, each component's member miss and each $\|\tilde S_k\|_{\mathrm{tr}}$, hence a bound $\bar\Gamma$ on $|\Gamma|$ entrywise, carried to the coefficients as $|M^{-1}|\,\bar\Gamma$ with entrywise absolute values, so that the signs of $M^{-1}$ cannot cancel; for each coefficient, with $g$ its row of $|M^{-1}|\bar\Gamma$, $\mathrm{SD}(\Gamma^\top\psi_\pi) \le \bar\sigma = \sqrt{g^\top|\mathrm{Var}\,\psi_\pi|\,g}$. The spline member's limit $R_\infty$ is its weighted least-squares projection under the training measure; the $1.3 \times 10^{-4}$ of `sine_miss` is unweighted under $U(-1,1)$ and only shows the basis can fit $\sin(\pi W_1)$. By the triangle inequality the limiting SE ratio $\mathrm{SD}(\mathrm{IF}) / \mathrm{SD}(\mathrm{IF} + \Gamma^\top\psi_\pi)$, a ratio of SDs as everywhere in section 5, lies in $[\mathrm{SD}(\mathrm{IF})/(\mathrm{SD}(\mathrm{IF}) + \bar\sigma), \mathrm{SD}(\mathrm{IF})/(\mathrm{SD}(\mathrm{IF}) - \bar\sigma)]$, and the test requires both ends within 0.01 of 1 for every N-sl coefficient. A misspecified stage B is D-R's question, gated on bias |
+| N-dl | N; the default library for every nuisance: `outcome_learner`, `treatment_learner`, `censoring_learner` and `pseudo_learner` all `None` | 5 + 1 | calibration with learned nuisances, pre-node stage included: the default-library arm that the X129 policy asks for where the claim covers adaptive fits (`guide/decisions.md`, 2026-11-29). It is not a learner study and certifies no learner. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$, which the best quadratic misses by 39% of its variance on $U(-1,1)$ (`design_numbers.sine_miss`), so the cell exercises a learned stage B. The interval assumes the rate condition of section 2.6; whether the default library meets it on N is what this cell measures. A miss is a defect of a library default (the library's own burden under X129), reported as a bug, and the adaptive claim then reads `experimental` until the default is fixed. A misspecified stage B is D-R's question, gated on bias |
 | D-Q | P; main-terms logistic $\bar Q$ (wrong), saturated $g$ | 5 | bias within $\pm 0.10$ SD (99% interval): double robustness, $g$ right |
 | D-g | P; saturated $\bar Q$, main-terms logistic $g$ without $L_2$ (wrong) | 5 | bias within $\pm 0.10$ SD: $\bar Q$ right |
 | D-$\pi$ | Q; saturated $\bar Q$, $g$ and stage-B regressions; main-terms logistic $\hat\pi_{<t}$ for $C_1$ without $A_1$ (wrong) | 5 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness, $R$ right |
@@ -856,9 +857,16 @@ study does not register until it is diagnosed. A red SNM-S row is a finding abou
 Rates measured in this cloud container (4 vCPU) on 2026-11-29: a two-node `LTMLE(msm=)` pass at
 $n = 4000$, ten folds, GLM learners: 0.17 s; the same with bare shallow boosters: 10.8 s. A
 `BlipProjection` fit at three nodes does about three node-passes plus stage B: budgeted at 2 s (GLM)
-and 90 s (law N: the Super Learner, whose booster sits on $\bar Q$, plus its learned stage B, whose
-library adds a booster and a spline regression per component). The ladder fits are budgeted at 25 s
-($n = 1000$) and 45 s ($n = 2000$).
+and 90 s (law N). The 90 s was priced for the bespoke Super Learner of rev 6.1; the default library
+(N-dl, rev 6.2) costs more per fit, so the PR 4 timing smoke prices N-dl and the ladder before the
+declaration. If N-dl is noticeably costlier than the 90 s priced here, the cell falls back to rev 6.1's
+study Super Learner (main-terms GLM, degree-2 logistic and a shallow regularized booster for
+$\bar Q$; for stage B, main-terms and degree-2 regressions, the study's spline member and the same
+booster; `guide/studies.md` allows either since plans #1107). Neither choice certifies a learner,
+and the fallback restores rev 6.1's computed bound as a design check, not a claim. If the total
+still passes the 285 CPU-h budget, the plan is revised on cost (a shard count or the ladder's $R$,
+never the gated cells' $R$) before any run. The ladder fits are budgeted
+at 25 s ($n = 1000$) and 45 s ($n = 2000$), subject to the same smoke.
 
 | part | fits | CPU-h |
 | --- | --- | --- |
@@ -866,7 +874,7 @@ library adds a booster and a spline regression per component). The ladder fits a
 | D-Q, D-g, D-$\pi$, D-R | 17,600 × 2 s | 9.8 |
 | four controls | 4,000 × 2 s | 2.2 |
 | SNM-S, SNM-P0 and its paired fits | 6,400 × 2 s | 3.6 |
-| N-sl | 4,400 × 90 s | 110.0 |
+| N-dl | 4,400 × 90 s (repriced by the smoke) | 110.0 |
 | ladder | 1,000 × 25 s + 1,000 × 45 s | 19.4 |
 | pilots | 2,400 × 2 s + 400 × 90 s | 11.3 |
 | extended pilots, every cell (5.4, unconditional) | 12,000 × 2 s + 2,000 × 90 s | 56.7 |
@@ -878,7 +886,7 @@ item 63 (X6 bootstrap, due about 2026-12-01 and slower if the laptop sleeps), so
 is at least two days plus 228 CPU-h at the local rate. The table prices the calibration cells at
 R = 4,400. Cloud: the pilots and the extended pilots (68 CPU-h) run first, before
 the declaration, on four runners (about 5 h). The gated run is then sharded by replicate range over
-four runners: N-sl's 110 CPU-h and the GLM, control and SNM cells (30 CPU-h) over three, about
+four runners: N-dl's 110 CPU-h and the GLM, control and SNM cells (30 CPU-h) over three, about
 47 CPU-h each, and the ladder (19 CPU-h) on the fourth. That is about 12 h wall on 4 vCPU plus an
 hour of setup each time: about 19 h to a pushed result, pilots included. A smoke of two replicates
 per cell on the cloud replaces the per-fit rates above in the brief.
@@ -897,7 +905,11 @@ estimator of $b$ and $M$ (stage B rather than the sample mean), which `missing` 
 censored only at or after every declared node has `missing=("censoring",)` and no stage B. The
 shipped `splitting`, `weighting`, `dependence` and `qualifiers` (`known_mechanism`, `markov`) values
 complete it. Estimand prefix `blip_projection`. Support rows `G66.end_of_study` (P-cf, P-is, K-cf,
-S-cf), `G66.pre_node_censoring` (Q-cf, N-sl), `G66.survival` (V-cf), `G66.learned` (N-sl).
+S-cf), `G66.pre_node_censoring` (Q-cf, with N-dl as its default-library arm), `G66.survival` (V-cf).
+No row keys or pins a learner class (X129): a cross-fitted row covers any learner under the stated
+rate condition, and an in-sample fit reads `supported` only when its nuisances pass the shared
+Donsker gate that X129 adds (P-is uses saturated GLMs, which pass it); X99 reads that gate through
+the shared LTMLE support path and adds no learner rule of its own.
 Competing risks, repeated outcomes, `eliminate=`, clusters and observation weights have exact-law
 evidence only and read `experimental`.
 
@@ -1004,8 +1016,8 @@ shares no code with them.
 3. *Name.* Recommend `BlipProjection` (the target) over `HistoryAdjustedMSM` (one route to it).
 4. *[RHR] unread.* Recommend proceeding: it bears only on a model common over nodes, which is not
    offered; keep the request open for the docs' background paragraph.
-5. *Learned-law size.* Recommend $n = 4000$ with degree-2 logistic mechanisms, per the guide's
-   booster rule, and informative node-1 censoring so that stage B is learned in the study (N-sl);
+5. *Learned-law size.* Recommend $n = 4000$ with the default library for every nuisance (X129),
+   and informative node-1 censoring so that stage B is learned in the study (N-dl);
    raise to 10,000 only if the pilots show a mechanism-driven or stage-B-driven departure.
 6. *A public comparison method against `StructuralNestedMean` (like `check_model`)?* Recommend not in
    this row: the study and B10 carry the comparison, and a test statistic needs its own size
