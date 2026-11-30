@@ -1,0 +1,18 @@
+# oracle arm only (r-hat = r), replicates 1000-1007, mean ± SD over the 8 draws; law O with SD 1.2 exp(0.3 sin)
+O 2000 plug 1.03±0.13 one 1.02±0.31 rmax 28
+O 8000 plug 1.00±0.05 one 1.00±0.08 rmax 24
+K 2000 plug 1.01±0.19 one 1.67±0.87 rmax 60
+K 8000 plug 1.00±0.25 one 1.31±0.63 rmax 82
+J 2000 plug 1.16±0.28 one 1.37±0.55 rmax 29
+J 8000 plug 1.07±0.23 one 1.13±0.34 rmax 51
+L 2000 plug 1.02±0.03 one 1.04±0.10 rmax 8
+L 8000 plug 1.01±0.03 one 1.00±0.07 rmax 17
+P 2000 plug 1.01±0.06 one 0.98±0.10 rmax 9
+P 8000 plug 0.99±0.03 one 0.99±0.03 rmax 9
+B 2000 plug 1.00±0.11 one 0.98±0.16 rmax 18
+B 8000 plug 1.00±0.04 one 1.03±0.10 rmax 32
+G 2000 plug 1.04±0.07 one 1.08±0.07 rmax 5
+G 8000 plug 1.00±0.03 one 1.01±0.04 rmax 8
+M 2000 plug 0.94±0.13 one 0.84±0.18 rmax 20
+M 8000 plug 0.98±0.07 one 1.07±0.13 rmax 20
+# first law O (SD 0.8 exp(0.4 sin)), A0-only draw 1000 at 2000: ratio max 51, oracle plug-in 0.65, one-step 1.58; widened before any arm was read

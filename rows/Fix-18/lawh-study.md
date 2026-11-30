@@ -360,3 +360,32 @@ H4 and H5 at 6b99917, on the H1 and H3 pilot's frames.
   except on `scale` at 2,000, where it is 0.009 past it with an SD of 0.027, well inside the noise.
 - Per the declaration, the law and the readings stay frozen and no full run is made. The sizing
   output (1,600 everywhere it is gated, power reported) is recorded and not used.
+
+## Void numbers and the replicates already read (2026-11-29)
+
+The law H runner's ensemble logger hid the unit groups from the Super Learner, so every H1, H2
+and H4 number in `lawh/pilot` and `lawh/remedy-pilot` is void (`lawh/pilot/VOID.md`,
+`ratio-fix-plan.md` section 1). H3 and H5 stand. Pilot replicates 0 to 3 were refitted and read
+for H2 under the grouped harness (`stage6/h/`, scale curve 0.58 to 0.71 at 8,000 against the
+oracle's 0.88 to 1.06). The re-run pilot on the fixed harness (`ratio-fix-plan.md` S3) therefore
+uses replicates 50 to 99, which no fit has read.
+
+## Re-run pilot on the grouped harness (declared before any of its draws, 2026-11-29 21:40Z)
+
+Eric chose "Pilot first, then a waiver card" (`ratio-fix-plan.md` question 2) and, after S1,
+"Drop variance part; pilot member". Part C stopped at its pilot (`s1/pilot_reading.log`). So the
+library under test is b28b848's, and S3's pilot runs before any waiver question.
+
+- **Draws.** H1 to H5, 50 each at n = 2,000 and 8,000, phase `repilot`, replicates 0 to 49. The
+  phase is new, so its frames are fresh. The plan named replicates 50 to 99 of `pilot`, and a new
+  phase gives the same property (no fit has read these frames) without changing the reader's
+  replicate check. Code: cleverly-tmle `claude/fix18-lawh` at `afa87bdbd`, which adds the logger
+  fix, the route guard and the phase. Its fits are otherwise those of `b87dbcd`.
+- **Reading.** `python -m tests.studies.mtp_ratio_second_order_read remedy rows/Fix-18/lawh/repilot
+  rows/Fix-18/lawh/repilot afa87bdbd afa87bdbd repilot` applies rev 7's remedy-pilot rules,
+  sizing and stop exactly as written, including "sees the defect" re-read on H1 and H3.
+- **What follows.** If the stop fires, it is a recorded result: b28b848 does not pass law H.
+  Either way, the waiver card goes to Eric with these numbers. It asks him to ship with reading 3
+  (and 4 if it fails) waived for a stated reason, gated on readings 1, 2 and 5 at the sized R, or
+  to stop the default change.
+- **Cost.** About 16 CPU-h, run in four lanes in the Fix-18 thread's container.

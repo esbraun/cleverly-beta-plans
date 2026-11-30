@@ -147,3 +147,28 @@ One dated entry per step, newest last.
 - 2026-11-29: plan review 10 of rev 8.2: amend then implement (0 blockers, 1 major: the IPSI calibration R rule could refuse for no defect). Rev 8.3 sets IPSI R = max(8,000, the need at the rows' c) with no refusal from the rule; the static family is unchanged.
 - 2026-11-29: narrow review 11 of rev 8.3: implement after minor fixes (0 blockers, 0 majors). Rev 8.4 fixes them (IPSI calibration R set by both the SE and coverage legs). The plan review loop is closed.
 - 2026-11-30: route implemented in cleverly-tmle ef6cd823d, with impl-review-5's fixes in 979564446 (failing evidence-writer test fixed, cell grouping speed restored, n = 500 rung added to the engine pilot). Impl review 6 passed. Next: fresh static pilot.
+- 2026-11-30: Rev 8.5 (learner policy). Eric's nuisance-learner policy (`guide/decisions.md`, 2026-11-29, X129 Path B with B2) is applied to the plan, and the study reads no learner class.
+  - **Learners.** Every cell, including the truth cell, the robustness cells' correct versions, type-I and power, uses correctly specified nuisances. These are GLMs for g, q and b, true-logit h and r, and, new, oracle-feature pseudo-regressions for u and ṽ (per-arm least squares on the law's true pseudo-regressions).
+  - **Removed.** The spline h/r arm, its 27-row readings and its limitation text. The `static-2` seed root declared at c139caff0 was never drawn, so the fresh pilot keeps it (corrected in rev 8.6).
+  - **No default-library arm.** The claim does not cover adaptive fits. One default fit measured 395 CPU-s against 0.37, so a 1,000-draw law-S arm would be about 110 CPU-h.
+  - **Cost.** Static central 50 → 44 CPU-h and worst 119 → 113 CPU-h. IPSI central 155 → 150 CPU-h and worst 269 → 264 CPU-h at R = 8,000.
+- 2026-11-30: plan review 12 of rev 8.5: amend (0 blockers, 3 majors). Rev 8.6 remediates it.
+  - **Limits.** The limits are recomputed under the correctly specified pseudo-regression class, fitted on the grid. Only b-wrong and q-wrong cells move, and no cell changes kind.
+    - S g2+b1 iie −0.46 → −0.44 (prediction −0.40). Its retention at the engine pilot falls from 0.27 to 0.15.
+    - S0 g2+b4 nie +1.48 → +1.22 (prediction 1.21 → 1.00).
+    - S0 g1+b4 nie −0.57 → +0.28 (prediction −0.37 → +0.18).
+    - IPSI S q1+b1 te[2] −1.69 → −2.17.
+  - **IPSI pseudo-regressions.** IPSI Δs and q2 now have a pooled W-only class.
+  - **Label.** The label is learner-independent: any cross-fitted fit reads `supported`, and the limit text states the Theorem 3 rate conditions.
+  - **Code.** The population mode must fit the class on the grid (step 5).
+  - **Code-side limits.** The limits from cleverly-tmle 4f325646d match the grid recompute, including the S0 b3 plug-in (3.067, −5.785, 0.011).
+  - **Lemma-1 arm.** The Lemma-1 arm (`lemma1_blocks`) gets its own Z-conditional correctly specified class, which keeps it at (−0.02, +0.03, −0.00).
+  - **Readings and rate.** The readings are `S_<label>__n_8000`. The 5.3 learner set runs at about 0.2 to 0.27 CPU-s on S and 0.1 on S0.
+- 2026-11-30: plan review 13 of rev 8.6 (0 blockers, 1 major). Rev 8.7 fixes it.
+  - **Lemma-1 arm.** Its feature is now taken at the cell's nuisance limits (q3), which keeps its limit at the exact (−0.02, +0.03, −0.00). The design-test control is added.
+  - **Validation tools.** The pointer is now X130's tools, and the docs lead with the three principles.
+  - **Spline-era figures.** The g2+b1 pilot figures are marked as spline-era.
+  - **Loop.** The plan loop is closed.
+- 2026-11-30: rev 8.8.
+  - **`learners` row.** 3.5 and step 5 add the mediation `learners` assessment row when X5 merges after X130 Part A (X130 Part D covers mediation). The row is refused `IMPLEMENTATION_GAP` X130. If X5 merges first, X130 Part A adds it. X132 Part C covers mediation's g and gδ.
+  - **Lemma-1 class.** The class is per block (a', a*) and z, because c(z) depends on a* through h(a*)/g(a*).

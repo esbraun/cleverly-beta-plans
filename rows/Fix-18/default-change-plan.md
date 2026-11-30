@@ -6,6 +6,33 @@ forward as the default, with the n = 2,000 remainder check rewritten as a rate c
 before the registered study runs. Evidence so far: `plan.md` Stage 4 reading,
 `stage4-feasibility-review.md`. Code base: cleverly-tmle main.
 
+## Policy of 2026-11-30: the library does not track nuisance estimators
+
+Eric (2026-11-30): "we just dont want to have the library track nuisance estimators- its not a
+library functionality. only fundamental parts of estimators or estimators that dont accept
+arbitrary nuisances should be tracked". This overrides the sections below wherever they differ.
+
+- **Kept, an estimator part.** Part A. The stacked observed and policy rows and the
+  unit-grouped inner folds are part of the classifier ratio construction, so the route's refusal
+  of an ungrouped Super Learner and its warning for ungrouped inner cross-validation ship, with
+  their fast tests (cleverly-tmle `claude/fix18-lawh`).
+- **Kept, untracked.** b28b848's default library: the dose second-order candidates and the
+  unit-grouped lasso. It is a learner choice, so it ships as the default with unit tests of its
+  code. No registered study gates it, no support row names it, and no doc cites a study as
+  validating it.
+- **Dropped.** S3 and the law H study as a gate on the library. The re-run pilot is stopped and
+  its partial lines stay as recorded. The waiver card is moot. `default-change-plan.md`'s law H
+  section and its `mtp-density-tails` regeneration are dropped too: the regeneration existed
+  only to measure the new default.
+- **Registered studies stay put.** A registered study that fits the classifier route with the
+  default learner declares the pre-change library explicitly, a result-neutral edit, so the
+  default change moves no committed row and nothing is regenerated.
+- **Already shelved or stopped.** Part B, the one-step variance (Eric, 2026-11-29), and part C,
+  the density-linked member (its pilot stopped it). Both stay recorded in `s1/`.
+- **Docs.** The law H paragraphs of `mtp-density-tails.md` and `longitudinal-tmle.md` (#903,
+  #907) read a learner's accuracy as evidence about the default. They are cut back to the
+  route's construction and its guard, in the same cleverly-tmle PR.
+
 ## The change
 
 **What.** When the classifier ratio route at a continuous, vector or mixed node resolves its
