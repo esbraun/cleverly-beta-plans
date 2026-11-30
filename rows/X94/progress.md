@@ -8,3 +8,11 @@
 - PR A: merged as cleverly-tmle #927 (ddb1189d0).
 - #934 (drop the MLP learners, keep the core; tests drive the core through the test-only `CoreRegressor`): open. When it merges, send X129 the hand-over of plan section 3.4.
 - Next step: PR #934 merge; K1; then C.
+
+## 2026-11-30 (evening)
+
+- K1 merged as cleverly-tmle #943 (merge eff19268a); review `impl-review-k1.md` (two blocking, fixed; re-review R1 fixed).
+- K2 merged as #953 (merge 712852681); review `impl-review-k2.md` (no blocking; S1 constant-target filing and S2 widened 43-study replay done).
+- C built on branch `claude/x94-c` (Eric approved the branch, card 17:53Z); review `impl-review-c.md` (two blocking test-strength gaps, fixed; re-review clean). Fold networks are not filed under `keep_learners` yet: C and K2 merged second adds the joint site's `file_fit` (plan 3.6), so PR C now owns it.
+- S-c declared and design-reviewed (`design-review-sc.md`): at-target sizing R = 3,600, pilot 400 extended to 1,600 if the screen asks, primary 1,000, sharded driver. Measured 200 s per replicate; about 344 CPU-h in all. Eric chose to size the run after the pilot (card 15:27Z). Pilot brief: project files `x94/sc-pilot-brief.md`.
+- Plan amendments to fold in at the next revision: the non-numeric covariate refusal is unreachable (drop the row); the module factory runs twice per fold; S-c cost and sizing as above.
