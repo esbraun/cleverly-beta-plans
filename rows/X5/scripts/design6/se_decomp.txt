@@ -1,0 +1,17 @@
+S 16000
+theta11  sd/eff=1.0026(+-0.0058) meanSE/eff=1.0080 rmsSE/eff=1.0088 meanSE/sd=1.0054 rms/sd=1.0062 cov=0.9498 bias/sd=-0.0033 kurt=3.0 sd(z)=0.9988 cvSE=0.040
+theta10  sd/eff=1.0132(+-0.0060) meanSE/eff=0.9922 rmsSE/eff=1.0102 meanSE/sd=0.9793 rms/sd=0.9971 cov=0.9423 bias/sd=-0.0071 kurt=3.3 sd(z)=1.0315 cvSE=0.192
+theta00  sd/eff=0.9908(+-0.0058) meanSE/eff=1.0081 rmsSE/eff=1.0086 meanSE/sd=1.0175 rms/sd=1.0180 cov=0.9523 bias/sd=+0.0151 kurt=3.0 sd(z)=0.9852 cvSE=0.031
+ide      sd/eff=1.0198(+-0.0061) meanSE/eff=0.9997 rmsSE/eff=1.0101 meanSE/sd=0.9803 rms/sd=0.9905 cov=0.9457 bias/sd=-0.0146 kurt=3.2 sd(z)=1.0235 cvSE=0.145
+iie      sd/eff=1.0161(+-0.0063) meanSE/eff=0.9835 rmsSE/eff=1.0158 meanSE/sd=0.9679 rms/sd=0.9997 cov=0.9373 bias/sd=+0.0071 kurt=3.4 sd(z)=1.0459 cvSE=0.259
+ite      sd/eff=1.0079(+-0.0058) meanSE/eff=1.0087 rmsSE/eff=1.0090 meanSE/sd=1.0008 rms/sd=1.0011 cov=0.9479 bias/sd=-0.0134 kurt=3.0 sd(z)=1.0000 cvSE=0.024
+ide_rr   sd/eff=1.0178(+-0.0061) meanSE/eff=1.0023 rmsSE/eff=1.0087 meanSE/sd=0.9848 rms/sd=0.9910 cov=0.9464 bias/sd=-0.0189 kurt=3.1 sd(z)=1.0165 cvSE=0.113
+iie_rr   sd/eff=1.0155(+-0.0062) meanSE/eff=0.9816 rmsSE/eff=1.0091 meanSE/sd=0.9666 rms/sd=0.9936 cov=0.9377 bias/sd=+0.0271 kurt=3.3 sd(z)=1.0451 cvSE=0.238
+ite_rr   sd/eff=1.0054(+-0.0060) meanSE/eff=1.0098 rmsSE/eff=1.0106 meanSE/sd=1.0043 rms/sd=1.0051 cov=0.9484 bias/sd=-0.0045 kurt=3.1 sd(z)=0.9949 cvSE=0.040
+S0 16000
+theta11  sd/eff=0.9880(+-0.0054) meanSE/eff=1.0051 rmsSE/eff=1.0053 meanSE/sd=1.0173 rms/sd=1.0175 cov=0.9531 bias/sd=+0.0074 kurt=3.0 sd(z)=0.9846 cvSE=0.019
+theta10  sd/eff=0.9987(+-0.0055) meanSE/eff=1.0102 rmsSE/eff=1.0113 meanSE/sd=1.0115 rms/sd=1.0126 cov=0.9526 bias/sd=+0.0075 kurt=3.0 sd(z)=0.9917 cvSE=0.048
+theta00  sd/eff=1.0027(+-0.0054) meanSE/eff=1.0050 rmsSE/eff=1.0052 meanSE/sd=1.0023 rms/sd=1.0025 cov=0.9505 bias/sd=+0.0027 kurt=3.0 sd(z)=0.9989 cvSE=0.018
+nde      sd/eff=0.9988(+-0.0055) meanSE/eff=1.0087 rmsSE/eff=1.0092 meanSE/sd=1.0099 rms/sd=1.0105 cov=0.9514 bias/sd=+0.0042 kurt=3.0 sd(z)=0.9914 cvSE=0.034
+nie      sd/eff=1.0113(+-0.0056) meanSE/eff=1.0196 rmsSE/eff=1.0230 meanSE/sd=1.0082 rms/sd=1.0115 cov=0.9495 bias/sd=-0.0023 kurt=3.0 sd(z)=0.9972 cvSE=0.081
+nte      sd/eff=0.9911(+-0.0053) meanSE/eff=1.0055 rmsSE/eff=1.0055 meanSE/sd=1.0145 rms/sd=1.0146 cov=0.9527 bias/sd=+0.0033 kurt=3.0 sd(z)=0.9863 cvSE=0.011

@@ -1,0 +1,4 @@
+theta10 corr(|err|,se)=0.177 cov(own SE)=0.9423 cov(const RMS SE)=0.9494 cov(const mean SE)=0.9464 cov low-SE half=0.9180 high half=0.9665 SE quantiles/eff [0.814 0.952 1.296 2.886]
+iie corr(|err|,se)=0.242 cov(own SE)=0.9373 cov(const RMS SE)=0.9507 cov(const mean SE)=0.9429 cov low-SE half=0.9100 high half=0.9645 SE quantiles/eff [0.752 0.928 1.391 3.471]
+iie_rr corr(|err|,se)=0.219 cov(own SE)=0.9377 cov(const RMS SE)=0.9476 cov(const mean SE)=0.9421 cov low-SE half=0.9230 high half=0.9524 SE quantiles/eff [0.746 0.935 1.362 3.072]
+ite corr(|err|,se)=0.002 cov(own SE)=0.9479 cov(const RMS SE)=0.9485 cov(const mean SE)=0.9485 cov low-SE half=0.9420 high half=0.9539 SE quantiles/eff [0.973 1.007 1.049 1.123]
