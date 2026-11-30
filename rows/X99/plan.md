@@ -744,7 +744,7 @@ At the measured errors and the law's positivity floor of 0.020, $B_k$ is 43-47 S
 | --- | --- | --- | --- |
 | P-cf | P; exact-model-class learners | 5 coefficients + 1 joint Wald | calibration. Also the primary's configuration |
 | P-is | P; same, `n_folds=1` | 5 + 1 | **reported, no verdict**. The in-sample SE is confirmed 3.0-3.5% low (see below) |
-| Q-cf | Q; exact-model-class learners | 7 + 1 | calibration (pre-node censoring) |
+| Q-cf | Q at $n = 16{,}000$; exact-model-class learners | 7 + 1 | calibration (pre-node censoring) |
 | K-cf | K; the same, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
 | S-cf | S; the same | 7 + 1 | calibration |
 | V-cf | V at $n = 16{,}000$; the same | 5 + 1 | calibration (survival) |
@@ -787,7 +787,27 @@ The cause is that the in-sample curve's residuals are shrunk by each observation
 - **Cause.** The shortfall is a finite-sample variance term of the saturated fits in small cells under large inverse weights, which the first-order variance does not carry. About 8 of the 64 node-3 history cells hold fewer than 10 followers at $n = 4000$ (about 1,700 units at risk at node 3). The `CellMeans` fallback, a cell a fold never saw, is at most a contributor: re-review 2 counted about 20 fallback predictions per V-cf fit at $n = 4000$, of about 370,000, and none at 16,000. Q-cf shows the same SD excess with no fallback at all.
 - **At n = 16,000** (2,000 draws on the `vdiag` stream), the SE is 1.007-1.010 of the efficient SD, the SE ratio 0.980-1.031, and the joint coverage 0.946.
 
-So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which step 5 of section 5.4 allows; raising R is not.
+So V-cf is declared at $n = 16{,}000$. This is a design change, which step 5 of section 5.4 allows; raising R is not.
+
+**One size rule for every calibration cell** (re-review 2 major 2; fixed 2026-11-30, before the declaration). V-cf's diagnosis is written once and applied to every finite-law calibration cell (`size_rule`, `N_LARGE`, `LARGE_SCENES`).
+
+- **The signature.** Each row of a cell's 2,000-draw extended pilot is read against the law's exact efficient influence curve. A row is flagged when its empirical SD exceeds the exact efficient SD by more than three Monte Carlo SEs, $(s/\sigma_n - 1)\sqrt{2(R-1)}\,\sigma_n/s > 3$ (about 4.8% at 2,000 draws), while its SE ratio is below 0.98. That is an excess the reported SE does not carry.
+- **The rule.** A cell with a flagged row is declared at the smallest size at which a 2,000-draw size diagnostic on the `vdiag` stream flags none. Its pilot and extended pilot are rerun at that size. The candidate sizes are 8,000 and 16,000; 16,000 was the first diagnosed and closed both cells.
+- **Applied:**
+
+  | cell | largest SD excess at $n = 4000$ (MC SEs), its row's SE ratio | flagged | declared $n$ |
+  | --- | --- | --- | --- |
+  | P-cf | 2.46 (node-1 intercept), 0.985 | no | 4,000 |
+  | K-cf | 1.87, 0.996 | no | 4,000 |
+  | S-cf | 1.70, 0.992 | no | 4,000 |
+  | Q-cf | 4.18 (node-2 intercept, SD 7.1% above), 0.964 | yes | 16,000 |
+  | V-cf | 4.59 and 3.89 (node-2 intercept, node-1 $W$), 0.969 and 0.968 | yes | 16,000 |
+
+  P-is is a reporting cell and N-sl's law has no finite exact curve, so neither is read by the rule. N-sl's size question is carried by its own step-3 reading.
+- **Q-cf at 16,000** (2,000 draws on `vdiag`): the SE is 1.006-1.009 of the efficient SD and the SD 0.992-1.022, so no row is flagged (largest excess 1.35 MC SE). The SE ratios are 0.987-1.015 and the joint coverage 0.9385, with no leg confirmed; the plug-in with the joint row is 0.941, against 0.343 at 4,000. Its plain pilot at 16,000 reads SE ratios 0.947-1.035 and joint coverage 0.945. Its extended pilot reads SE ratios 0.992-1.031 and joint coverage 0.9505, with no leg confirmed, and step 4 over its rows does not stop ($\hat c$ 0.510). Q-cf's version of the signature comes from about 80% node-1 retention and stage B: the same small-cell variance under large inverse weights, with no `CellMeans` fallback at all.
+- **Price.** Q-cf costs 6.7 CPU-s a fit at 16,000, against 1.96 at 4,000: 8.2 CPU-h at R = 4,400 (+5.8). Its pilots at 16,000 ran locally (4.5 CPU-h).
+
+The rule's design test recomputes the flags from the committed extended pilot and from each moved cell's 16,000 diagnostic, and asserts that the moved set is exactly `LARGE_SCENES`. A cell's record n stays the primary's (section 5.4).
 
 **Learned-law size.** N-sl stays at $n = 4000$ and the ladder at 1,000 and 2,000.
 
@@ -840,6 +860,8 @@ So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which st
 
      The plain pilot also reads every row of every other gated scene: D-Q, D-g, D-$\pi$, D-R, the four controls, SNM-S, SNM-P0 and its paired fit. For each it gives the standardized bias, the own-SD gap of a control, and the designed pass probability at the declared R at the pilot's reading, with each family's product. Those plug-ins are reported, as the calibration plug-in is: a 400-draw bias has an SE of 0.05 SD, half the margin. A positive row's bias is read as departed only when its interval at the step-3 level excludes zero. The primary is P-cf's configuration, so P-cf's pilots are its pilots.
   2. *Extended pilot.* Every calibration cell is piloted once more at R_x = 2,000 on the `extpilot` stream, which gives an SD of $\hat r$ of 0.017. There is no second extension. The plug-in on the extended pilot is reported, not read: at $r = 1$ it is still below 0.90 with probability 0.56 to 0.82, because 2,000 draws cannot resolve it. The paired diagnostic of P-is ran beside it: P-cf's fit on P-is's draws, with P-is's folds seed.
+
+     The robustness cells D-Q, D-g, D-$\pi$ and D-R were also piloted at 2,000 draws on `extpilot`, reported only (re-review 2 minor 4). With intercept-only wrong nuisances a finite-sample remainder is more plausible than under main terms, and the plain pilot's 0.05 SD bias SE could not resolve one. No positive or robustness row's bias is confirmed (SE 0.022 SD). The largest are D-$\pi$'s node-2 intercept at $-0.050$ SD and D-R's at $+0.043$ SD. The plain pilot's two largest, D-$\pi$'s node-3 intercept (+0.098) and D-Q's node-2 $L_2$ (+0.073), read +0.033 and $-0.017$. At those point readings the 14 positive rows pass together with 0.877 and the 6 robustness rows with 0.646, almost all of the loss being D-$\pi$'s node-2 intercept, which is not confirmed. R is not sized from these readings, and the declaration states them.
   3. *Confirmation, per row.* As `rows/X5/plan.md` 5.1 does, each row is read alone, never pooled, with a Bonferroni bound over every leg. There are 91 legs: each of the 42 SE-ratio rows has an SE-ratio leg and a coverage leg, and each of the 7 joint rows has a coverage leg. Each leg is at level $1 - 0.01/91$.
 
      An SE-ratio row is confirmed departed in either of two cases:
@@ -940,7 +962,8 @@ So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which st
 
 | cells | rate (CPU-s per fit) |
 | --- | --- |
-| P-cf, P-is, Q-cf, K-cf, S-cf | 0.81, 0.13, 1.96, 0.86, 0.86 |
+| P-cf, P-is, K-cf, S-cf | 0.81, 0.13, 0.86, 0.86 |
+| Q-cf at $n = 16{,}000$ | 6.7 |
 | V-cf at $n = 16{,}000$ | 1.9-2.0 |
 | SNM-S key (SNM plus S-cf's refit) | 1.17 |
 | D-Q, D-g, D-$\pi$, D-R | 0.48, 0.74, 1.62, 0.79 |
@@ -957,7 +980,8 @@ The default library was priced at about 1,070 s a fit (ladder 688 s and 800 s), 
 
 | part | fits | CPU-h |
 | --- | --- | --- |
-| P-cf, P-is, Q-cf, K-cf, S-cf | 22,000 at 0.13-1.96 s | 5.6 |
+| P-cf, P-is, K-cf, S-cf | 17,600 at 0.13-0.86 s | 3.2 |
+| Q-cf ($n = 16{,}000$) | 4,400 × 6.7 s | 8.2 |
 | V-cf ($n = 16{,}000$) | 4,400 × 2.0 s | 2.4 |
 | SNM-S | 4,400 × 1.17 s | 1.4 |
 | D-Q, D-g, D-$\pi$, D-R | 17,600 at 0.48-1.62 s | 4.4 |
@@ -967,19 +991,22 @@ The default library was priced at about 1,070 s a fit (ladder 688 s and 800 s), 
 | N-sl | 4,400 × 61 s | 74.6 |
 | ladder | 1,000 × 46 s + 1,000 × 51 s | 26.9 |
 | N-sl pilot and extended pilot | 2,400 × 61 s | 40.7 |
-| total still to run | | 158 |
-| **budget with 25% contingency** | | **198** |
+| N-sl's paired oracle diagnostic (local) | 2,000 at about 2 s | 1.1 |
+| total still to run | | 165 |
+| **budget with 25% contingency** | | **206** |
 
-The fixed cells' pilots have already run locally, about 7 CPU-h, and are not in the total. They comprise:
+The fixed cells' pilots have already run locally, about 15 CPU-h, and are not in the total. They comprise:
 
 - the plain pilot (0.6 CPU-h) and the six-cell extended pilot (2.8);
 - the P-is paired diagnostic (0.5);
 - the non-calibration pilot (0.7);
-- V-cf's size diagnostic (1.3) and its pilots at $n = 16{,}000$ (1.3).
+- V-cf's size diagnostic (1.3) and its pilots at $n = 16{,}000$ (1.3);
+- the D-\* extended pilot (1.6);
+- Q-cf's size diagnostic (3.7) and its pilots at $n = 16{,}000$ (4.5).
 
-**Placement** (`guide/studies.md`, "Where a study runs"): cloud. The cloud timing smoke runs first. N-sl's pilot and extended pilot (41 CPU-h) follow on three 4-vCPU runners, about 4 h wall. Step 3 and step 4 are then read over all 37 gated rows, and the study is declared.
+**Placement** (`guide/studies.md`, "Where a study runs"): cloud. `rows/X99/runner-brief-nsl-pilot.md` is the brief. Each runner's two-fit timing smoke runs first. N-sl's pilot and extended pilot (41 CPU-h) follow on three 4-vCPU runners, split by replicate range (`--replicates`), about 3.4 h of fitting and 4.5 h wall each. The local slot is held until at least 2026-12-01 08:00Z. Step 3 and step 4 are then read over all 37 gated rows, the paired oracle diagnostic runs locally, and the study is declared.
 
-**Sharding the gated run.** A shard holds the $i$-th contiguous replicate block of *every* scene, so each shard carries its share of N-sl's cost, and the primary sits in the last shard. The driver is `tests/canonical/sharded_run.py`, called through `tests/canonical/blip_projection/regenerate.py --shard i/k` and `--merge`. The ladder runs on its own record and runner (`tests/canonical/blip_projection_ladder/regenerate.py`). The main record's 91 CPU-h go over three runners, about 8 h wall each, and the ladder's 27 CPU-h over a fourth, about 7 h. With setup this is about 14 h to a pushed result after the pilots.
+**Sharding the gated run.** A shard holds the $i$-th contiguous replicate block of *every* scene, so each shard carries its share of N-sl's cost, and the primary sits in the last shard. The driver is `tests/canonical/sharded_run.py`, called through `tests/canonical/blip_projection/regenerate.py --shard i/k` and `--merge`. The ladder runs on its own record and runner (`tests/canonical/blip_projection_ladder/regenerate.py`). The main record's about 97 CPU-h go over three runners, about 8 h wall each, and the ladder's 27 CPU-h over a fourth, about 7 h. With setup this is about 14 h to a pushed result after the pilots.
 
 ## 6 Plots and assessment
 
@@ -1121,8 +1148,12 @@ Preconditions: this plan reviewed (`rows/X99/sources-local.md` merged as plans #
 6. **PR 4c** (done): the extended pilot, the CatBoost booster (`study` extra), the learned-bound and
    nuisance-error records, the witnesses, the P-is paired diagnostic and its reporting decision, the
    non-calibration pilot, and V-cf's size diagnostic and move to $n = 16{,}000$ with its pilots.
-7. **PR 4d**: the cloud timing smoke (section 5.6), N-sl's pilot and extended pilot, steps 3-4 over
-   the 37 gated rows, the declaration, the sharded gated run and the ladder run, registration,
+   Then re-review 2's fixes: N-sl's per-node, per-arm and stage-B nuisance columns; the size rule
+   with Q-cf at $n = 16{,}000$, its diagnostic and pilots; the D-\* extended pilot; node 3's
+   pre-node witness; the `study` extra on the `torch` route; the pilot split by replicate range.
+7. **PR 4d**: the cloud timing smoke (section 5.6), N-sl's pilot and extended pilot
+   (`runner-brief-nsl-pilot.md`), steps 3-4 over the 37 gated rows, N-sl's paired oracle
+   diagnostic (local), the declaration, the sharded gated run and the ladder run, registration,
    `G66` rows, the evidence page and the roadmap edit.
 
 No dependency on another open row. X82 gains part L. Tier order puts X5, X2 and X7 ahead; this row
