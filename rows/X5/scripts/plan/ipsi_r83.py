@@ -2,7 +2,7 @@
 R = the need over both legs, at least 8,000.
 
 For each R, the largest common row c at which the 22-row SE leg (5.1's band rule, true SE ratio
-1) passes with at least 0.95, and the IPSI worst-case cost at that R (5.4: 387,700 n = 2000
+1) passes with at least 0.95, and the IPSI worst-case cost at that R (5.4, rev 8.5: 379,700 n = 2000
 equivalents at R = 8,000, plus 2 laws x (R - 8,000) gated fits, at 2.5 s a fit), against the
 280 CPU-hour budget.
 Rev 8.4 adds the coverage leg (a 99% Clopper-Pearson interval inside (0.92, 0.98)) and the joint
@@ -28,10 +28,10 @@ def cmax(R):
 
 
 for R in (8000, 10000, 12000, 14000, 15600, 16000):
-    worst = 387_700 + 2 * (R - 8000)
+    worst = 379_700 + 2 * (R - 8000)
     print(f"R = {R:6,}: 22 rows covered up to c = {cmax(R):.2f}; worst case {worst:,} "
           f"equivalents = {worst * 2.5 / 3600:.1f} CPU-h")
-Rb = max(R for R in range(8000, 40001, 400) if (387_700 + 2 * (R - 8000)) * 2.5 / 3600 <= 280)
+Rb = max(R for R in range(8000, 40001, 400) if (379_700 + 2 * (R - 8000)) * 2.5 / 3600 <= 280)
 print(f"largest R within 280 CPU-h: {Rb:,} (covers c up to {cmax(Rb):.2f})")
 
 
