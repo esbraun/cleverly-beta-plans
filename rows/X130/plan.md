@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 7, 2026-11-30
+Rev 7.1, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -109,12 +109,17 @@ starts, because its density generator is a design fork of its own.
 
 **Part C, longitudinal** (PR 3). `LongitudinalPlasmodeLaw`
 (`src/cleverly/validation/_longitudinal_plasmode.py:106`) gains learned node models, and
-`learners()` runs per node on longitudinal fits. Same rule: a plan revision and review before
+`learners()` runs per node on `LTMLE` (its survival variants included), `SDR` and `IPSI` fits
+(review 7, N2). Same rule: a plan revision and review before
 implementation.
 
 **Part D, the remaining result families** (PR 4): `augmented_trial`,
 `effect_modification`, `continuous_survival`, `continuous_longitudinal` and `dose_response`, the
-remaining families of `ASSESSMENT_CAPABILITIES` (`tests/unit/test_assessment_contract.py:272-281`).
+remaining families of `ASSESSMENT_CAPABILITIES` (`tests/unit/test_assessment_contract.py:272-281`),
+and `mediation` (`MediationTMLE`, row X5), a TMLE under the 2026-11-30 decision. If X5 merges
+before Part A, Part A adds its `learners` row refused `IMPLEMENTATION_GAP` X130 until Part D; if
+after, X5's capability rows include that `learners` row, as the contract test requires every
+family to declare it.
 Each needs its own law builder for the learned plasmode and its own refit hook for drift, gap and
 swaps; the subset ladder already runs wherever `subset` does. Coordinator decision 2026-11-29:
 these stay in this row rather than a new roadmap item, because Path B leaves users of every family
@@ -128,9 +133,12 @@ law has no standard construction is refused there with its reason.
   (`guide/decisions.md`, 2026-11-30, applying the 2026-11-14 line), built as a `Refusal` whose
   condition is "the learner tools cover TMLE estimators only" and whose alternative names the
   method's TMLE counterpart (`TMLE` for `AdaptiveIPTW`; `LTMLE`, `SDR` or `IPSI` for the sequential
-  methods and the g-formula; no alternative for the SNMM). It refuses `learners()`,
+  methods and the g-formula; `LTMLE` or `SDR` for the SNMM's static levels and contrasts, as the
+  SNMM's own refusals already redirect, review 7 m1). It refuses `learners()`,
   `learned_plasmode` and the tuple `subset_fraction`; the scalar `subset` test keeps running where it
-  runs today. The capability row carries the same reason, copied as `OPERATION_REFUSALS` is at
+  runs today. Only the `learners` capability row carries the redirect: the `refute` row stays open,
+  and `learned_plasmode` and the tuple `subset_fraction` are refused when `refute` is called, in the
+  eligibility check beside `_validate_plasmode_eligibility` (review 7, N1). The `learners` row carries the reason, copied as `OPERATION_REFUSALS` is at
   `assessment.py:1416`, not `_method_gated`'s `INVALID_DECLARATION` (review 6, M1, m1, N5). The EP
   learner of `effect_modification` is assigned in Part D's plan, which states whether it is a TMLE
   under the decision.
@@ -141,7 +149,7 @@ law has no standard construction is refused there with its reason.
   `IMPLEMENTATION_GAP`, roadmap X130, text "the learned law for <this structure> is Part B of X130;
   until it ships, the declared-process plasmode (`tests=("plasmode",)`) runs on this fit." Part B
   removes these.
-- On a longitudinal fit before Part C, and on a Part D family before Part D: `IMPLEMENTATION_GAP`,
+- On an `LTMLE`, `SDR` or `IPSI` fit (its survival variants included) before Part C, and on a Part D family before Part D: `IMPLEMENTATION_GAP`,
   roadmap X130, text "the learner tools for <family> are Part <C or D> of X130". Each part removes
   its refusals.
 - With smoothed covariates, a known treatment mechanism that varies with a continuous covariate,
@@ -217,7 +225,7 @@ outcome model `q` and a treatment learner `e`), freeze a law `P~` once:
     review 5). If the share at `2 h_Scott` is still above `epsilon`, `h = 2 h_Scott` and the report
     says the near-copies were not reduced to `epsilon`. That cap almost never binds (share at it at
     most 0.056 up to 30 continuous covariates with four cells, review 5 m2). The cost that does
-    arise is realism: the construction keeps each cell's mean and covariance, but a jitter share
+    arise is realism: the construction keeps each cell's mean (and its covariance when the cell covariances are equal, above; review 7, N3), but a jitter share
     `h^2/(1 + h^2)` of each point's within-cell deviation is Gaussian noise, which blurs the
     covariate law's shape (skew, clusters, edges). The report prints that share, the two-sample
     test on `W` reads the blur, and the docs say so (review 6, m2). The report prints `h`,
@@ -626,13 +634,13 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | --- | --- |
 | `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
 | `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
-| `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`); the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
+| `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`), which also raises the non-TMLE `API_REDIRECTION` for `learned_plasmode` and the tuple `subset_fraction`; the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
 | `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
 | `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode` and `subset` (the 240-refit ladder needs it) |
 | `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
 | `src/cleverly/validation/_learner_assessment.py` (new) | `learners()` body: drift with `_TrainingShare`, overfit gap, swaps, `LearnerAssessment` and its rows |
 | `src/cleverly/validation/nuisance.py:329-394, 1325-1420` | the outcome calibration slope test in the Bonferroni family |
-| `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families; `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
+| `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
 | `src/cleverly/__init__.py`, `validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `LearnerAssessment` |
 | `tests/docs_map.py` | the two new modules join the validation area |
@@ -891,7 +899,7 @@ one refutation test, one diagnostics operation and one public law. Their answers
 | `longitudinal`: `LTMLE` and its survival variants, `SDR`, `IPSI` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
 | `longitudinal`: `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
 | `structural` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
-| `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
+| `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response`, and `mediation` once X5 merges | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
 
 `exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
 the candidate (point) results they hold, so they route to the point rows and need nothing new.

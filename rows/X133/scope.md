@@ -2,7 +2,7 @@
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
 `rows/X130/survey.md` (tool T1). Kind: code and statistical, research-heavy. Priority: medium,
-gated by a pilot and a derivation. Unclaimed. The split review is `rows/X130/split-review.md`.
+gated by a pilot and a derivation. Unclaimed. The split reviews are `rows/X130/split-review*.md`.
 
 ## Frame
 
@@ -34,7 +34,11 @@ user's own data.
 ## Refused or out of scope
 
 TMLE estimators only (`guide/decisions.md`, 2026-11-30): `AdaptiveIPTW` refuses with
-`API_REDIRECTION` (split review 3, m1). In-sample fits (the test is conditional on out-of-fold nuisances); non-linear or sequential
+`API_REDIRECTION` (split review 3, m1). Covered: `TMLE` and its cross-fitted presets. `CTMLE` and
+`DRTMLE` refuse with `IMPLEMENTATION_GAP`, naming the missing derivation (CTMLE's collaborative
+propensity selection and DRTMLE's extra targeting are outside gate 2), unless gate 2 extends to them
+(split review 4, m2). ATT and ATC are out of scope beside non-linear targets. `MediationTMLE` (X5)
+is a sequential product target, out of scope for the same reason. In-sample fits (the test is conditional on out-of-fold nuisances); non-linear or sequential
 targets (no read source covers sequential products); weighted fits, until derived. An MTP shift
 functional is a later extension (the paper's sec. 1 class (i)).
 
