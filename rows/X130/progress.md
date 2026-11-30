@@ -2,12 +2,15 @@
 
 ## Current state
 
-Plan rev 7 (`plan.md`) remediates Opus plan review 6 (`plan-review-6.md`, all findings adopted); awaiting review 7. Sources: `sources.md` (synth-validation,
-Athey et al. arXiv v3, RealCause, Credence PMLR, Cai and van der Laan, Lopez-Paz and Oquab, all read
-first-hand in the cloud). Local reads in `sources-local.md` (plans #1089): Politis and Romano 1994 and
-Gneiting et al. 2007 as published, Franklin et al. 2014 as manuscript; Bertail et al. 1999 and
-Silverman (and Young) not readable, so the plan designs around them. cleverly-tmle
-branch `claude/project-thread-2q1eja`, no commits yet.
+Plan rev 8 (`plan.md`) folds three implementation amendments into sections 3 and 6 (the ladder
+refused on the Part C and D families until those parts; the names exported from
+`cleverly.validation` only; the ladder's checkpoint deferred to roadmap X130 (A2)) and redesigns the
+Part A study from the tuning runs: law L1 with a propensity a pairwise logistic model represents,
+P-ok's margin on its true readings, cell 1's P-ok rule on per-reading fidelity and confident false
+fails, and a smoother P-slow propensity. Awaiting plan review 8 of section 5 and the amendments.
+cleverly-tmle branch `claude/project-thread-2q1eja`: Part A implemented, implementation review 7
+running, study code (`tests/studies/_learner_assessment_laws.py`) uncommitted while tuning. Sources:
+`sources.md` and `sources-local.md` (plans #1089).
 
 ## For the Part B, C and D plan revisions
 

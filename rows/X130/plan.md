@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 7.1, 2026-11-30
+Rev 8, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -636,13 +636,13 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
 | `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`), which also raises the non-TMLE `API_REDIRECTION` for `learned_plasmode` and the tuple `subset_fraction`; the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
 | `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
-| `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode` and `subset` (the 240-refit ladder needs it) |
+| `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode`. The ladder's `subset` checkpoint is roadmap item X130 (A2): `subset` draws from the call's shared generator and keeps estimate and SE pairs rather than stored refit records, so a resumable ladder needs its own seeds and records. Part A ships the ladder without it, and the roadmap row names the resume test |
 | `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
 | `src/cleverly/validation/_learner_assessment.py` (new) | `learners()` body: drift with `_TrainingShare`, overfit gap, swaps, `LearnerAssessment` and its rows |
 | `src/cleverly/validation/nuisance.py:329-394, 1325-1420` | the outcome calibration slope test in the Bonferroni family |
 | `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
-| `src/cleverly/__init__.py`, `validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `LearnerAssessment` |
+| `src/cleverly/validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `LearnerAssessment`. They stay out of the top-level `cleverly` namespace, as `CoverageStudy` and `refute` do: they are validation tools, and the top level holds the analysis path |
 | `tests/docs_map.py` | the two new modules join the validation area |
 
 The refit path is the one `refute` already uses (`_run_empirical_refits`, `refute.py:3463`). Its
@@ -748,9 +748,19 @@ computation, and the declaration recomputes them.
 
 ### Laws and pipelines (Part A)
 
-- Law L1: `W` of dimension 6 (four continuous, two binary), a nonlinear outcome surface with an
-  interaction and a threshold, a propensity with limited overlap (5th percentile near 0.05),
-  continuous `Y` with heteroscedastic noise, and a fixed ATE. Law L2: the same with a binary `Y`.
+- Law L1: `W = (W1, ..., W4, B1, B2)`, four standard normal and two fair coins, independent.
+  Propensity `g(W) = expit(-0.3 + 1.1 (1.2 W1 - 1.0 W2 + 0.8 B1 + 1.2 W3 B2 - 0.6 W3))`, with no
+  threshold and no clip: its 5th and 95th percentiles are 0.049 and 0.963 (6.9% above 0.95).
+  Outcome mean `0.5 W1^2 + 0.8 W2 W3 + 0.9 W3 B2 + 1(W4 > 0.3) + 0.5 B1 + A (1 + 0.5 B2 + 0.4 W1)`,
+  so the ATE is exactly 1.25, with noise `(0.6 + 0.4 |W1|) N(0, 1)`. Law L2: binary `Y` with the
+  logit of its mean an affine function of L1's mean, and its ATE by Gauss-Hermite quadrature; the
+  declaration fixes its two constants so that the pipelines below sit where L1's do.
+  - Why this propensity. Rev 7.1's thresholded and clipped propensity (`1(W4 > 0.5)`, clipped to
+    [0.03, 0.97]) made every adaptive P-ok biased by 0.5 to 0.6 SD at `n = 1000`: with the true
+    propensity and a learned outcome the bias was still -0.24 SD, and with oracle outcome and
+    propensity it was 0.04 SD. The bias came from limited overlap meeting outcome misfit, a law on
+    which no realistic adequate pipeline exists. The propensity above is one a pairwise-interaction
+    logistic model represents, and the overlap stays limited.
 - Pipelines. Each is measured once by direct simulation from the true law (`R = 2000` per law and
   `n`), which fixes its true bias, SE ratio and coverage before any tool runs. P-ok's direct
   simulation uses `R = 20000` per law and `n`, because its `p_ok` (below) is estimated from it
@@ -767,9 +777,11 @@ computation, and the declaration recomputes them.
   SD is 0.016 to 0.049 (review 4, M2). Its sampling distribution is measured by repeating the
   computation on bootstrap resamples of the 20000 pairs. The fail probabilities of P-mis and P-ins
   get the same bootstrap, and their margin is judged on its 5% lower bound (review 5, N4).
-  - P-ok: a cross-fitted TMLE whose Super Learner holds members of classes the default generators
-    do not use (`GLM` with pairwise interactions, a random forest and extremely randomized trees),
-    so it is not correctly specified on the generated laws.
+  - P-ok: a cross-fitted TMLE whose outcome Super Learner holds a degree-2 polynomial `GLM` (every
+    square and pairwise product of `A` and `W`) and extremely randomized trees (40 trees, leaf
+    size 10), with a degree-2 logistic model at `C = 100` for the propensity. Neither class is a
+    default generator's (additive splines, boosting), so P-ok is not correctly specified on the
+    generated laws. On L1 the polynomial misses only the threshold.
   - P-mis: a TMLE with main-terms `GLM` for both nuisances, biased on these laws.
   - P-ins: an in-sample TMLE with a random-forest outcome, whose SE falls short of its spread.
   - P-mem: a cross-fitted TMLE with a 1-nearest-neighbour outcome, the memorizing pipeline for the
@@ -777,7 +789,11 @@ computation, and the declaration recomputes them.
   - P-slow: a cross-fitted TMLE whose nuisances are consistent but slow (a `k`-nearest-neighbour
     outcome with `k` growing slowly with `n`, and an undersmoothed propensity), the positive
     control for drift. Its true status rests on the direct simulation alone: a bias that shrinks
-    from `n = 1000` to `n = 4000` (review 5, m4). The mean `Delta(1/2)` is printed as a reading,
+    from `n = 1000` to `n = 4000` (review 5, m4). Its propensity must be smooth enough for its SE
+    to be usable: a `k`-nearest-neighbour propensity at `k = n^0.2` gave an SE ratio of 3.3 to 3.6
+    from extreme weights, so the declaration starts from a `k`-nearest-neighbour propensity at
+    `k = n^0.5`, bounded to [0.01, 0.99] as every fit's propensity is, and keeps the slow part in
+    the outcome. The mean `Delta(1/2)` is printed as a reading,
     computed in study code that refits at share 1/2 without `_TrainingShare`, so it does not read
     the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for
     P-slow and P-ok, disjoint from the cell's: P-slow is tuned until the tool flags at least 174 of
@@ -786,31 +802,56 @@ computation, and the declaration recomputes them.
     chosen continuously on the same refits) of the time (review 5, M1; review 6, N2). Each retune of P-slow reruns its
     direct simulation and its tuning set. A mean `Delta(1/2)` of 0.2 SE is the starting point.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
-  `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only when it sits inside
-  (P-ok) or outside (the others) its band by a declared margin at both `n`, and the laws are
-  retuned until each one does. The margin is stated on the expected readings: the 5% lower bound
-  of `p_hat_ok` is at least 0.7 for P-ok, and the 5% lower bound of the fail probability is at
-  least 0.95 for P-mis and P-ins.
+  `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
+  when it sits inside (P-ok) or outside (the others) its band by a declared margin at both `n`, and
+  the laws are retuned until each one does. For P-mis and P-ins the margin is on the expected
+  readings: the 5% lower bound of the fail probability is at least 0.95. For P-ok it is on the
+  true values: `|bias| <= 0.10` SD, SE ratio in [0.92, 1.08], and coverage in [0.92, 0.97], each
+  with its direct-simulation interval inside.
+  - Why P-ok's margin is not on `p_hat_ok`. Rev 7.1 asked for a 5% lower bound of `p_hat_ok`, the
+    both-generator pass probability, of at least 0.7. That needs a one-generator pass probability of
+    about 0.84, above the 0.818 of an ideal pipeline's both-generator product and reached only by
+    a pipeline with bias near 0 and SE ratio near 1 to within the R = 400 interval widths (0.10 SD
+    and about 0.07). Tuning on the revised L1 found no adaptive pipeline there: P-ok had bias
+    -0.03 SD and SE ratio 1.09 at `n = 1000` (one-generator pass probability 0.22 to 0.27), and
+    -0.12 SD and 0.96 at `n = 4000` (0.34); better overlap moved it to 1.07 (0.42). A conservative
+    influence-curve SE is the expected result of a misfit outcome with an estimated propensity. A
+    pass probability this low leaves cell 1's agreement count with almost no room between a
+    faithful and an unfaithful generator, so P-ok's cell reads the readings themselves (cell 1).
+    `p_hat_ok` is still computed and printed.
 - `n` in {1000, 4000}.
 
 ### Cells
 
 1. **Plasmode fidelity.** Real samples per law and `n`: `O = 80` for P-ok and `O = 30` each for
    P-mis and P-ins, with the learned plasmode on each, both generators at 400 draws.
-   - P-ok's agreement has a ceiling below 1 even for a perfect generator: its own `p_ok`, from its
-     direct simulation (above). An ideal pipeline has 0.818, and a real P-ok less (0.63 at a bias of
-     0.05 s, 0.50 with an SE ratio of 0.95 as well; review 3, M2). Rule: the agreement count is at
-     least the 5% point of the predictive distribution of the count: binomial at `p`, with `p`
-     drawn from `p_hat_ok`'s sampling distribution (review 4, M2). At `p_hat_ok`'s SD of 0.05 or
-     less this is within three counts of the binomial point (review 5, m1). `O` is chosen so that
-     the rule also has power 0.8 against a fidelity loss of 0.15 (agreement `p_ok - 0.15`). On the
-     binomial point alone, `O = 50` falls short (point 35 at `p_ok = 0.8`, passing with 0.28 at
-     0.65) and `O = 80` meets it (point 58, 0.96 at 0.80 and 0.10 at 0.65). Under the predictive
-     rule, `O = 80` gives power 0.84 or more well inside the admitted region and just 0.80 at its
-     edge (`p_hat_ok` lower bound 0.7). The declaration recomputes `O` from the computed
-     `p_hat_ok` and its spread.
-   - P-mis and P-ins: the same rule at their computed fail probability (at least 0.95 by the
-     margin). At 0.95, `O = 30` gives the point 26.
+   - P-ok, the readings. For each sample `o`, generator `j` and reading `k` (bias in SD, SE ratio,
+     coverage), the fidelity error is the plasmode's point reading less P-ok's true value from its
+     direct simulation. Rule: for each generator and reading, the 95% t-interval of the mean error
+     over the `O` samples lies inside `+-delta_k`, with `delta = (0.10 SD, 0.07, 0.02)`: the
+     distance from the margin's edge to the band's edge on each reading (the smaller side for
+     coverage), so a reading that is off by less than `delta` keeps a P-ok inside its margin
+     inside its band. The interval's variance adds the true value's own Monte Carlo variance
+     (0.007 SD for bias at `R = 20,000`, which is why P-ok keeps its larger direct simulation). The
+     tolerance is a declared value, not a theorem. This tests what the tool claims for an adequate pipeline: that its
+     readings reproduce the pipeline's behaviour, to within the declared tolerance, on a law
+     learned from one sample.
+   - P-ok, false alarms. The tool's costly error on an adequate pipeline is a confident fail: a
+     licensed reading whose interval lies wholly outside its band. Rule: the count of samples with
+     a confident fail on either generator is at most the 95% point of the binomial at `q`, the
+     rate that resampling P-ok's direct simulation predicts (computed as `p_hat_ok` is), taken at
+     its bootstrap 95% upper bound. The agreement count and `p_hat_ok` are printed as readings.
+   - At an assumed between-sample SD of the error of 0.10 SD for bias and 0.05 for the SE ratio,
+     `O = 80` gives the mean error a standard error of 0.011 and 0.006, an interval half-width of
+     0.022 and 0.011. The rule then passes a mean error of `delta_k / 2` and fails one of
+     `1.5 delta_k` with probability above 0.99. The declaration recomputes `O` from the pilot's
+     between-sample SDs; the pilot's single sample per pipeline gives the within-sample part only,
+     so the smoke run of the declaration adds five samples of P-ok for it.
+   - P-mis and P-ins: the agreement count is at least the 5% point of the predictive distribution
+     of the count, binomial at `p` with `p` drawn from the fail probability's bootstrap
+     distribution (at least 0.95 by the margin; review 4, M2). At 0.95, `O = 30` gives the point
+     26. On the revised L1 at `n = 1000`, P-mis has bias 1.8 to 1.95 SD and P-ins an SE ratio of
+     0.49, both far outside their bands.
    - The pilot checks the timing and that the computation runs; it cannot measure an agreement
      rate, so no rule is set from it.
    - Control, the smoothing reason: P-mem with `covariates="empirical"` against the default
@@ -896,10 +937,16 @@ one refutation test, one diagnostics operation and one public law. Their answers
 | --- | --- | --- | --- |
 | `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
 | `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
-| `longitudinal`: `LTMLE` and its survival variants, `SDR`, `IPSI` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
+| `longitudinal`: `LTMLE` and its survival variants, `SDR`, `IPSI` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | scalar `subset` as today; ladder refused, same |
 | `longitudinal`: `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
 | `structural` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
-| `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response`, and `mediation` once X5 merges | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
+| `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response`, and `mediation` once X5 merges | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | scalar `subset` as today; ladder refused, same |
+
+The ladder follows the other learner tools on the Part C and Part D families. Its small rung
+reads a root-n scatter only where the family's subsample keeps the unit of independence and the
+target's own row structure (whole trajectories, whole clusters of follow-up), and no Part A test
+or study checks that on those families; each part adds the ladder with its own tests. The scalar
+`subset` test is unchanged there.
 
 `exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
 the candidate (point) results they hold, so they route to the point rows and need nothing new.
