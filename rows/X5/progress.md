@@ -147,3 +147,8 @@ One dated entry per step, newest last.
 - 2026-11-29: plan review 10 of rev 8.2: amend then implement (0 blockers, 1 major: the IPSI calibration R rule could refuse for no defect). Rev 8.3 sets IPSI R = max(8,000, the need at the rows' c) with no refusal from the rule; the static family is unchanged.
 - 2026-11-29: narrow review 11 of rev 8.3: implement after minor fixes (0 blockers, 0 majors). Rev 8.4 fixes them (IPSI calibration R set by both the SE and coverage legs). The plan review loop is closed.
 - 2026-11-30: route implemented in cleverly-tmle ef6cd823d, with impl-review-5's fixes in 979564446 (failing evidence-writer test fixed, cell grouping speed restored, n = 500 rung added to the engine pilot). Impl review 6 passed. Next: fresh static pilot.
+- 2026-11-30: Rev 8.5 (learner policy). Eric's nuisance-learner policy (`guide/decisions.md`, 2026-11-29, X129 Path B with B2) is applied to the plan, and the study reads no learner class.
+  - **Learners.** Every cell, including the truth cell, the robustness cells' correct versions, type-I and power, uses correctly specified nuisances. These are GLMs for g, q and b, true-logit h and r, and, new, oracle-feature pseudo-regressions for u and ṽ (per-arm least squares on the law's true pseudo-regressions).
+  - **Removed.** The spline h/r arm, its 27-row readings and its limitation text. The spline-learner (`static-2`) pilot is not read, and the fresh pilot takes a new seed root.
+  - **No default-library arm.** The claim does not cover adaptive fits. One default fit measured 395 CPU-s against 0.37, so a 1,000-draw law-S arm would be about 110 CPU-h.
+  - **Cost.** Static central 50 → 44 CPU-h and worst 119 → 113 CPU-h. IPSI central 155 → 150 CPU-h and worst 269 → 264 CPU-h at R = 8,000.
