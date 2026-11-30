@@ -2,7 +2,7 @@
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
 `rows/X130/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
-review is `rows/X130/split-review.md`.
+reviews are `rows/X130/split-review*.md`.
 
 ## Frame
 
@@ -36,7 +36,9 @@ SMDs with no interval.
 - **Tested balance.** `P_n[(1{A = a}/pi_hat - 1) h(W)]` for declared functions `h`, with
   intervals and a Bonferroni family, giving `covariate_balance` and `balance_over_time` an interval
   on TMLE fits. The shipped SMD tables keep their reach (`sensitivity/balance.py:649-679`); only
-  the new intervals, the family and the inverse-weight test are TMLE-only (split review 3, M1).
+  the new intervals, the family and the inverse-weight test are TMLE-only (split review 3, M1). On a
+  non-TMLE fit the table prints its SMDs, leaves the interval columns empty and carries the
+  `API_REDIRECTION` record as a note; the standalone inverse-weight test raises (split review 4, m1).
 - **Rules stated in the plan:** repeated cross-fitting (all repeats pooled, or the first, as
   `covariate_balance` reads today), and fits with declared `treatment_probabilities` (no learner, so
   the test reads the declaration and says so).
@@ -55,7 +57,7 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 - **Part B, `longitudinal`** (per node treatment, censoring and competing mechanisms, and the
   cumulative product) for `LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI`. The cumulative-product identity is not the
   single-score binned identity of sec. 2.2 and is derived in Part B's plan (split review m2).
-- **Part C, the rest:** `continuous_survival` (treatment and censoring survival),
+- **Part C, the rest:** `mediation` (once X5 merges; see "Scope of estimators"), `continuous_survival` (treatment and censoring survival),
   `continuous_longitudinal` (treatment at each visit and censoring; its record keeps no per-row
   probability or weight today, `continuous-time-longitudinal.md` refusal table), and
   `augmented_trial` (participation and arm mechanisms; the plan states what a refit-free check of
@@ -66,8 +68,14 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
 SNMM, sequential g-computation, IPW and the parametric g-formula); Eric confirmed on 2026-11-30
 that it covers validation tools (`guide/decisions.md`, 2026-11-30). So the new readings refuse on
-`AdaptiveIPTW`, `SequentialIPW`, sequential g-computation and the SNMM with `API_REDIRECTION`, and
-`parametric_gformula` is excluded in any case (fixed nuisances only).
+`AdaptiveIPTW`, `SequentialIPW` and the SNMM with `API_REDIRECTION`. Sequential g-computation keeps
+the existing `INVALID_DECLARATION` refusal of `_refuse_sequential`, which fires first because the
+fit has no treatment model (split review 4, N2), and `parametric_gformula` is excluded in any case
+(fixed nuisances only). Part C's plan places `EPMethod` (`methods.py:1786`, the EP learner of the
+`effect_modification` family, a `TMLEMethod` subclass with an out-of-fold treatment model): covered, or refused with its reason, and relayed to Eric if the call
+is not clear-cut (split review 4, m3). `MediationTMLE` (row X5, its own `mediation` result family
+once X5 merges) is a TMLE and in scope; Part C's plan covers its treatment mechanism `g` and the
+IPSI `g_delta`, or refuses with the reason.
 
 ## What it cannot show
 

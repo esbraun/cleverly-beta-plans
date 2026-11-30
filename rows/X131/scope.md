@@ -3,7 +3,7 @@
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
 `rows/X130/survey.md` (tool T3), at Eric's ask for rows that give users the tools to validate their
 own nuisance estimators. Kind: code and statistical. Priority: high for part A. Unclaimed. The
-split review is `rows/X130/split-review.md`.
+split reviews are `rows/X130/split-review*.md`.
 
 ## Frame
 
@@ -63,7 +63,7 @@ censoring law); if none holds, it is refused with that reason.
 
 **Part C, longitudinal and `continuous_longitudinal` (medium, gated on sources).**
 - `longitudinal` fits: the event model where a hazard is fitted (hazard `LTMLE`, `SurvivalCTMLE`
-  and `SurvivalDRTMLE`; SDR, IPSI and iterated-mean `LTMLE` fit no hazard, refusal H12), and the
+  and `SurvivalDRTMLE`; SDR and IPSI fit no hazard, refusal H12; iterated-mean `LTMLE` fits none either), and the
   censoring model for every TMLE in the family. The plan settles the conditioning set when
   covariates are measured after baseline (split review 3, M2). Discrete hazards give a PIT with
   atoms, so the plain test would reject a correct model. A randomized PIT for discrete forecasts (Czado,
@@ -77,8 +77,9 @@ censoring law); if none holds, it is refused with that reason.
 
 ## Scope of estimators
 
-TMLE estimators only (`LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI` for the
-censoring model, and the continuous-time TMLEs). Sequential g-computation and IPW refuse with
+TMLE estimators only: the event model on hazard `LTMLE`, `SurvivalCTMLE` and `SurvivalDRTMLE`; the
+censoring model on those three, `SDR` and `IPSI`; and the continuous-time TMLEs (split review 4, N3).
+`MediationTMLE` (X5) has no survival or censoring curve, so this row has nothing to read there. Sequential g-computation and IPW refuse with
 `API_REDIRECTION`. The 2026-11-14 decision says no
 new work extends a non-TMLE estimator; Eric confirmed on 2026-11-30 that it covers validation tools (`guide/decisions.md`, 2026-11-30).
 The parametric g-formula takes only fixed nuisances, so a learner tool has nothing to read there.
