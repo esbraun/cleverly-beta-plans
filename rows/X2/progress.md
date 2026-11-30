@@ -443,3 +443,47 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
     branch `claude/x2-s1-pilot`.
 - Validation: the design, shard, provenance, docs_map and driver tests passed 279. Ruff (whole
   tree) is clean, and mypy reports no errors in the S1 files.
+
+## Pilot read and the run brief
+
+- The pilot artifacts (`claude/x2-s1-pilot`, `e863c1025`) are merged into the row branch. Commit
+  9e1de8e96 (pushed) reads them. The reading is clean: no diagnose, no extend, no withheld refit, no
+  fallback or reporting-only arm, every lever met, every control's power at 1, and a family false
+  red of 0.0984. The note is `s1-pilot-reading.md`.
+- `SIZED_REPLICATES`:
+
+  | A15 | A31 | A63 | B15 | B31 | B63 | A31m | S3 | U | P |
+  | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+  | 12,000 | 6,000 | 5,600 | 11,200 | 5,600 | 5,600 | 11,600 | 8,000 | 5,600 | 5,600 |
+
+  `PILOT_READ` is True.
+- Further deviations, each with its reason:
+  55. `SHARD_PLAN` is rebalanced by cell on the pilot's measured seconds: shard 1 holds A63, B63, U
+      and R0 (24.6 CPU-h), and shard 2 the rest (24.4). Reason: the old split was 16.1 and 32.0. No
+      count or seed moved, and the recomputed sizing is unchanged.
+  56. `BUDGET_CPU_HOURS` is 62, the larger of the smoke-priced and the pilot-measured work with the
+      margin. Reason: the pilot-measured work with its margin was 61.5, which exceeded the
+      smoke-priced budget's upper bound of 61.43 by 0.07. The budget test now reads both.
+  57. `PILOT_FILES` adds `pilot-run.json` and `pilot-failures.csv`, so the manifest's pilot hashes
+      match the committed files. Reason: the hash check failed on `pilot-run.json`.
+  58. The pre-pilot tests are adjusted:
+      - the planned-sizing tests read the plan, not `SIZED_REPLICATES`;
+      - the shard pre-pilot refusal test is removed;
+      - the oracle-chunk check compares only that chunk's own columns.
+
+      Reason: these tests assumed `PILOT_READ` False, or that the union moments table never
+      carried missing columns.
+- Run brief: `s1-run-brief.md`.
+  - Two cloud shards, each with its own run branch and data branch, both at `9e1de8e96`, with
+    `uv sync --locked` and Python 3.13.14 so the resume keys match.
+  - The shard tarballs are pushed to the data branches in 40 MB parts: a partial push at half, and
+    a complete push at the end.
+  - The coordinator then runs the merge on `claude/x2-s1-results`.
+  - Smoke under the new plan, at 2 draws per cell: shard 1 had 14 keys and shard 2 had 34, and the
+    smoke merge completed.
+- Validation:
+  - the design, shard, driver and line-ending tests passed 1,271;
+  - the differential slice passed 76;
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map, property_loops and the
+    continuous-longitudinal shard tests passed 231;
+  - ruff (whole tree) is clean, and mypy reports no errors in the S1 files.
