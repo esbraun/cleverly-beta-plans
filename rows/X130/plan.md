@@ -1,0 +1,858 @@
+# X130 Learner-assessment tools: plan
+
+Rev 3, 2026-11-30
+
+Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
+(cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
+be read anywhere; the plan designs around them and says where.
+
+Eric chose Path B with B2 for X129 (`guide/decisions.md`, 2026-11-29): no support row or study
+certifies a nuisance learner. Users pick their own learners, and the library gives them tools to
+judge those learners on their own data or on a synthetic or semi-synthetic copy of it. Eric added:
+consider what tools users need to assess validity adequately, and run them on the user's data or
+on a synthetic or semi-synthetic copy. This row builds those tools. The X129 assessment, section 4,
+is its scope; this plan settles the design forks it left open. Estimators stay TMLE: the tools
+assess the user's TMLE fit, and add no estimator.
+
+## 0. Sources read
+
+| source | locator | what it gives |
+| --- | --- | --- |
+| [1] Schuler et al. 2017, synth-validation (arXiv v1) | sec. 3.1, eqs. 4 to 7, sec. 3.1.1, 3.2, 6.1.1 | data-anchored laws with a set effect; residual bootstrap noise; generator class biases the selection |
+| [2] Athey, Imbens, Metzger, Munro (arXiv v3; *J. Econometrics* 240(2) 2024, published numbering not verified, cite arXiv v3) | sec. 2.1, 2.6, 3.1, 3.3, 5 | critique of homoscedastic residual noise; population truth from a large draw; robustness across generators |
+| [3] Neal, Huang, Raghupathi 2020, RealCause (arXiv v2) | sec. 4 (architecture, knobs), sec. 5, Tables 1 to 2 | per-arm outcome heads; overlap and effect knobs; two-sample tests of realism, with a weak baseline to show power |
+| [4] Parikh et al. 2022, Credence (PMLR 162) | sec. 2.1 eq. 1, 2.2, 3, 4 | user-set CATE `f(x)`; a suite of laws rather than one |
+| [5] Cai and van der Laan 2020 (arXiv v2) | abstract, sec. 1 | the refit bootstrap of a TMLE has a theorem for HAL, a Donsker class, and none for a general learner |
+| [6] Lopez-Paz and Oquab 2017, C2ST (ICLR; arXiv v4) | sec. 3, 3.1 (p. 3), Thm. 1 | classifier two-sample test on one train/test split; held-out accuracy is `N(1/2, 1/(4 n_te))` under the null |
+| [7] Politis and Romano 1994, *Ann. Statist.* 22(4) (published) | Thm. 2.1 pp. 2033-2034, Remark 2.1 p. 2035, Cor. 2.1 p. 2037, sec. 2.4 | subsampling is valid given a limit law at a known rate with `b -> inf`, `b/n -> 0`; `b` of order `n` does not work in general; random subsamples suffice |
+| [8] Bertail, Politis, Romano 1999 | not read (closed) | not used: the ladder computes no rate estimate |
+| [9] De Angelis and Young 1992, *Int. Statist. Rev.* 60(1) (published); Silverman and Young 1987 and Silverman 1986 not read | sec. 2 eq. 2.4 to 2.5 pp. 46-48, sec. 3 p. 49 | smoothing a bootstrap gains only at second order for smooth functionals; not a source for this plan's reason to smooth, which is stated as the plan's own (section 2.1) |
+| [10] Gneiting, Balabdaoui, Raftery 2007, *JRSSB* 69(2) (published) | Def. 1(a), sec. 3.1, Thm. 2 | the PIT is uniform iff the forecast is probabilistically calibrated; uniformity is necessary, not sufficient; checked on held-out rows (Part B) |
+| [11] Franklin et al. 2014, *CSDA* 72 (author manuscript, PMC3935334) | sec. 2 to 2.6, 4 | the plasmode keeps covariates and exposure, simulates outcomes with a set effect; conclusions are specific to the source cohort |
+
+## 1. Scope
+
+### What a user can and cannot learn about a learner
+
+The interval of a TMLE fit is valid when the nuisance fits meet the rate condition (a product of
+`L2` errors of order `o_P(n^{-1/2})`) and, for an in-sample fit, a Donsker condition. Neither can
+be verified from one data set: both are statements about repeated sampling from an unknown law.
+What one data set can support is evidence of three kinds, and the tools are organized by them.
+
+1. **Simulation from a law like the data** (tool 1). Coverage, bias and the standard-error ratio
+   are repeated-sampling properties, so the only way to measure them for the user's pipeline is to
+   draw many data sets from a law that resembles the user's, with a known truth. The reading
+   transfers to the real law only as far as the generated law resembles it, which is why the tool
+   runs two generators of different smoothness, prints a realism check, and states the limit in
+   every report. It is also the only tool that can see a nuisance that converges to the wrong
+   function.
+2. **Resampling the data itself** (tools 2 and 3). Subsampling measures the actual variability of
+   the whole pipeline, nuisance fitting included, against the reported standard error. Shrinking
+   the nuisances' training data measures how far the estimate moves as nuisance quality changes:
+   the part of the second-order remainder that still shrinks with more data. It is blind to the
+   part that does not shrink, an inconsistent nuisance, and says so.
+3. **Single-fit diagnostics** (tools 4 to 6). Calibration, the in-sample against cross-fitted gap
+   and learner swaps. They detect some failures and certify nothing.
+
+### What ships
+
+The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
+Python studies pass and are committed (project rule).
+
+**Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
+family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, `AdaptiveIPTW`, with the per-method answers of
+section 6):
+
+1. `LearnedLaw` and `Generator`, a public semi-synthetic law learned from the data
+   (section 2.1). `LearnedLaw(...).fit(result)` returns a frozen `FrozenLearnedLaw` with
+   `draw(n, seed) -> CausalData`, `truth(estimand) -> LawTruth` (value and Monte Carlo variance)
+   and `as_dgp(estimand)`, a `(n, seed) -> (frame, truth)` callable that `CoverageStudy`
+   (`validation/simulation.py:679`) accepts. So a user can take the copy away: run their own
+   analysis, a second estimator, or `learners()` on a drawn copy, with a known truth.
+2. `refute(..., tests=("learned_plasmode",), learned_law=LearnedLaw(...))`: the user's stored
+   pipeline refit on draws of that law, with bias, SE ratio and coverage per generator, and the
+   realism check (section 2.1).
+3. `refute(..., tests=("subset",), subset_fraction=(0.7, 0.1))`: the existing subset test takes a
+   ladder of fractions and reports the scatter ratio at each, with its interval (section 2.2).
+4. `result.diagnostics.learners(...)`: one call that runs the cheap checks, plans the costly ones
+   and, when asked, runs them (section 2.6). It holds:
+   - **training-size drift** (section 2.3);
+   - **overfit gap** (section 2.4);
+   - **outcome calibration** (section 2.5.1), extending `nuisance_models()` to a tested slope for
+     continuous and bounded outcome regressions;
+   - **learner swaps** (section 2.5.3);
+   - the plasmode and subsample checks of items 2 and 3, opt-in, with `planned_refits` counts.
+
+**Part B, continuous treatments, observation processes and clusters** (PR 2). The learned law
+gains a conditional-density generator for a continuous dose (modified treatment policies and
+point shifts), the frozen observation models of the existing plasmode (missing outcome, missing
+treatment, intermediate), and clustered resampling with a learned random intercept; the
+calibration check gains the probability integral transform of a fitted dose density [10] and the
+balance check of a density ratio (section 2.5.2). Part B's design is stated here at the level of
+its laws and readings; it gets a plan revision with its own review before its implementation
+starts, because its density generator is a design fork of its own.
+
+**Part C, longitudinal** (PR 3). `LongitudinalPlasmodeLaw`
+(`src/cleverly/validation/_longitudinal_plasmode.py:106`) gains learned node models, and
+`learners()` runs per node on longitudinal fits. Same rule: a plan revision and review before
+implementation.
+
+**Part D, the remaining result families** (PR 4): `structural`, `augmented_trial`,
+`effect_modification`, `continuous_survival`, `continuous_longitudinal` and `dose_response`, the
+remaining families of `ASSESSMENT_CAPABILITIES` (`tests/unit/test_assessment_contract.py:272-281`).
+Each needs its own law builder for the learned plasmode and its own refit hook for drift, gap and
+swaps; the subset ladder already runs wherever `subset` does. Coordinator decision 2026-11-29:
+these stay in this row rather than a new roadmap item, because Path B leaves users of every family
+needing the tools. Part D gets a plan revision and review before implementation, and a family whose
+law has no standard construction is refused there with its reason.
+
+### What is refused, with text
+
+- `learned_plasmode` and `LearnedLaw.fit` on a weighted fit: `IMPLEMENTATION_GAP`, roadmap X82, the
+  reason of the existing plasmode (`refute.py:2200-2201`): "rows drawn from the unweighted
+  empirical law that keep their weights describe a mixed law." A learned law does not change it.
+- In Part A, on a continuous treatment, an observation process or a clustered fit:
+  `IMPLEMENTATION_GAP`, roadmap X130, text "the learned law for <this structure> is Part B of X130;
+  until it ships, the declared-process plasmode (`tests=("plasmode",)`) runs on this fit." Part B
+  removes these.
+- On a longitudinal fit before Part C, and on a Part D family before Part D: `IMPLEMENTATION_GAP`,
+  roadmap X130, text "the learner tools for <family> are Part <C or D> of X130". Each part removes
+  its refusals.
+- With smoothed covariates, a known treatment mechanism that varies with a continuous covariate,
+  and a `known_score` ATT or ATC with such a mechanism: `INVALID_DECLARATION`, text "a known
+  mechanism is recorded per row of the data, and a smoothed covariate is a new point where that
+  row's probability is not the mechanism; declare `covariates="empirical"`, where the known
+  mechanism holds exactly." A known mechanism that is constant, or a function of discrete columns
+  only, is carried (section 2.1).
+- With smoothed covariates, a target whose per-row law cannot be evaluated at a new covariate
+  value (a regime or a stochastic intervention given as a per-row array rather than a function of
+  `W`, or a policy built from frame columns that are not covariates): `INVALID_DECLARATION`, text
+  "this target is defined row by row on the fitted data, so it has no value at a smoothed
+  covariate; declare `covariates="empirical"`, where the target is the exact finite sum over the
+  rows." The list of such targets is built from the target builders in section 2.1 and pinned by a
+  test.
+- `LearnedLaw(effect=...)` on a categorical treatment without one function per non-reference arm:
+  `INVALID_DECLARATION`, "an effect function must be given for each non-reference arm".
+- A generator whose learner cannot predict probabilities for a binary node: `INVALID_DECLARATION`.
+
+### Out of scope
+
+- Learner certification of any kind (Eric's decision). No tool prints a verdict that a learner is
+  adequate. The plasmode prints a verdict on the user's pipeline on the generated laws, worded as
+  such.
+- Unmeasured confounding in the generated law (Credence's `g` [4] sec. 2.1). The sensitivity
+  facade covers omitted confounding; a learned law with injected confounding is a different
+  question.
+- The X129 Path B relabeling, the B2 Donsker marker and the learner-contract guard. The X129 thread
+  plans those. This row reads the Donsker marker once it exists (section 2.4) and does not depend
+  on it before then.
+- An n-out-of-n refit bootstrap SE (section 2.2 gives the reason).
+- A per-nuisance learning curve with a fitted rate and a product-of-exponents flag (X129 sec. 4
+  item 3). Narrowed deliberately: successive differences of a learner's predictions measure how
+  fast it settles, not how close it settles to the truth, so a fitted exponent would invite exactly
+  the certification Path B removes. The drift reading (section 2.3) keeps what is measurable.
+
+## 2. Theory
+
+None of the tools is an estimator, so there is no new influence curve and the linear-remainder
+check does not apply. Each tool's statistic, its reference and the condition under which the
+reference holds are stated instead.
+
+### 2.1 The learned law and the learned plasmode
+
+**Law.** From the fitted data `O_i = (W_i, A_i, Y_i)`, `i = 1..n`, and a generator `G = (q, e)` (an
+outcome model `q` and a treatment learner `e`), freeze a law `P~` once:
+
+- **Covariates.** By default `W~` is drawn from a smoothed empirical law. Columns are split by
+  type: a column with at most 20 distinct values, or one the data declares categorical, is
+  discrete; the rest are continuous. Let a cell be one combination of the discrete columns. A draw
+  picks a row `i` uniformly and keeps its discrete columns. Its continuous part `x_i` becomes
+  `xbar_c + (x_i - xbar_c + h L z) / sqrt(1 + h^2)`, `z ~ N(0, I)`, where `c` is row `i`'s cell,
+  `xbar_c` the cell mean, and `L L' = Sigma` the within-cell covariance pooled across cells. Cells
+  with fewer than `2(d_c + 1)` rows (`d_c` the number of continuous columns) are merged for the
+  centring into one remainder cell with its own mean. Centring within the cell keeps the dependence
+  between discrete and continuous covariates. Before reflection and atoms, the continuous columns
+  keep each cell's mean, and their within-cell covariance becomes `(S_c + h^2 Sigma)/(1 + h^2)`,
+  which equals `S_c` when the cell covariances are equal. That is this plan's derivation; the usual
+  citation, Silverman (1986, sec. 6.4.1), was not read, so the docs cite the derivation.
+  - **Atoms.** A value of a continuous column that holds an atom (one value on at least 5% of
+    rows, such as zero earnings) keeps the atom: a draw whose source value is the atom is not
+    jittered in that column.
+  - **Range.** Jittered values are reflected into the column's observed range.
+  - **Bandwidth.** The jitter exists to remove the near-copies a bootstrap makes (the reason
+    below), so `h` is chosen to do exactly that: a smoothed draw of `n` should be no closer to
+    itself than the data are. Let `D_data` be the median nearest-neighbour distance among the `n`
+    rows' continuous parts in the Mahalanobis metric of `Sigma`, and `D_draw(h)` the same median
+    within one smoothed draw of `n` (fixed seed). `h` is the smallest value with
+    `D_draw(h) >= D_data`, found by bisection on `[0, h_Scott]` (a few draws; `D_draw` rises with
+    `h`). Two draws from one source point then sit about as far apart as real neighbours, rather
+    than at 0.56 to 0.72 of that distance, which a half-nearest-neighbour bandwidth leaves (review 2,
+    M3). It stays far below a density-estimation bandwidth (Scott's `n^{-1/(d+4)}`, 0.75 at
+    `d = 20`, `n = 1000`). If `D_draw(h_Scott) < D_data`, `h = h_Scott` and the report says the
+    near-copies were not fully removed. The report prints `h`, `D_data` and `D_draw(h)`.
+  - **Reason.** Under a plain bootstrap, a draw of `n` from `n` points holds each point a
+    Binomial(`n`, `1/n`) number of times. About 26% of the source points (`1 - 2e^{-1}`) are drawn
+    at least twice, so about 63% of the drawn units (`1 - e^{-1}`) share their exact covariates
+    with another drawn unit, and 55% have a copy in a different one of 5 folds (review 2, m1). Under cross-fitting those copies can land in
+    different folds. A learner that memorizes (a deep forest, nearest neighbours) then predicts a
+    held-out unit from its own copy's outcome, with an accuracy the real data would not give it. A
+    continuous covariate law has no exact copies. This is the plan's own reason. The smoothing
+    literature studies a different gain, the accuracy of a bootstrap functional, which is second
+    order for smooth functionals [9]. The study tests the reason directly (section 5, cell 1's
+    control). `covariates="empirical"` keeps the plain bootstrap as a declared option, and a
+    callable `(n, rng) -> frame` lets a user supply any sampler, such as a GAN or a flow trained
+    elsewhere [2].
+- **Treatment.** `e` is fitted on `(W_i, A_i)` and frozen. `g~(a | w)` is its prediction, clipped
+  to the fit's `g` bounds, or to `PLASMODE_G_BOUNDS` (`_point_generated.py:22`) when the fit
+  records none, with the categorical floor-and-renormalize rule of `PlasmodeLaw.fit`
+  (`_point_generated.py:932-945`). An overlap knob `overlap = kappa > 0` replaces `logit g~` by
+  `kappa logit g~` before the clip (binary), or the multinomial logits likewise. [3] sec. 4 uses a
+  linear interpolation toward the deterministic arm. The logit scale keeps every probability inside
+  (0, 1) before the clip, so the clip rather than the knob sets the floor.
+  - **Known mechanism.** A fit with a declared known mechanism draws `A~` from it, as the existing
+    plasmode does (`_point_generated.py:1129-1138`), and each refit carries it. Under
+    `covariates="empirical"` the mechanism is the source row's. With smoothing, a mechanism that is
+    constant, or a function of the discrete columns only, is carried per source row. Any other
+    known mechanism is refused (section 1). The `known_score` ATT and ATC follow the same rule,
+    since `held_weights` reads the mechanism (`_point_generated.py:731-745`).
+- **Outcome mean.** `q` is fitted per arm, on the rows of that arm, as in RealCause's per-arm heads
+  [3] sec. 4, because a pooled fit with `A` as one feature among many can shrink the effect toward
+  zero. `m~(a, w)` is the frozen prediction. A user can pass a callable `m(a, W) -> array` as the
+  outcome model instead (X129 sec. 4 item 1). Its residual pool then uses the callable's residuals
+  on the fit's rows. Those are out of sample only if the callable was not fit on these rows; if it
+  was, they shrink the noise. The report says so beside the per-arm ratio of generated to real
+  `Var(Y | A)`, which shows the shrinkage, and `LearnedLaw(residuals=...)` accepts a user's own
+  out-of-sample residual vector.
+  - **Effect knob.** It replaces the contrast. For a binary arm, `m~(1, w) = m~(0, w) + f(w)`, on
+    the identity scale for a continuous or bounded outcome and on the logit scale for a binary one,
+    with `f` a constant or a callable of `W`. [1] eq. 4 sets the ATE and [4] sec. 2.1 sets the
+    CATE; this knob does the second, which contains the first.
+- **Noise.** A binary outcome is `Y~ ~ Bernoulli(m~(A~, W~))`, with `m~` clipped to
+  `[1e-6, 1 - 1e-6]`, and the truth uses the same clipped `m~`. A continuous outcome is
+  `Y~ = m~(A~, W~) + eps`, where `eps` comes from a local residual pool.
+  - The residuals are out of fold, `r_j = Y_j - m^{(-k(j))}(A_j, W_j)` from a 5-fold cross-fit of
+    the same generator, so an overfit generator does not shrink the noise.
+  - For a draw whose pre-knob mean is `mu` in arm `a`, the pool is the `k` rows of arm `a` nearest
+    `mu` by frozen pre-knob mean, `k = max(20, ceil(sqrt(n_a)))`. Ties are broken by
+    `|m_j - mu|`, then by row index, and the truth uses the same rule. Indexing by the pre-knob
+    mean keeps the noise structure of the fitted surface when the effect knob moves the mean.
+  - One residual is drawn uniformly from the pool, and the pool's mean residual is subtracted. The
+    pool is a function of `(A, W)` alone and the residuals are frozen, so `E[eps | A~, W~] = 0`
+    exactly, and the conditional variance follows the local spread. This keeps
+    heteroscedasticity, which [2] sec. 3.1 notes the residual bootstrap of [1] loses.
+  - An outcome with declared bounds (`q_bounds`, or a bounded outcome family) is clipped to the
+    bounds after the noise is added.
+  - Out-of-fold residuals around the in-sample frozen mean carry the generator's out-of-fold
+    error, so the generated noise variance is about `sigma^2` plus that error. The report prints,
+    per arm, the ratio of generated to real `Var(Y | A)` as a realism reading.
+- **Draws.** `draw(n, seed)` draws `n` i.i.d. units from `P~` and returns a `CausalData` with the
+  fit's column names, roles and declarations. The `learned_plasmode` test draws at the fit's `n`,
+  refits the stored pipeline on each draw as `refute` does, and records the estimate and its
+  standard error.
+
+**Truth.** The target is the fit's estimand on `P~`.
+
+- **Empirical covariates.** With `covariates="empirical"` the support is the fit's rows, and the
+  truth is the exact finite sum of the existing plasmode (`PlasmodeLaw.means`,
+  `_point_generated.py:992-1042`, and `PointTarget`), with `g~` in place of the frozen logistic `g`
+  and `m~` in place of the declared process mean. `V_T = 0`.
+- **Smoothed covariates.** The truth is an integral, computed on a population of `N` covariate
+  draws independent of the replicate draws. The population is built as a `CausalData` of `W~` with
+  the fit's column names, each point's source-row stratum, and a treatment column drawn from `g~`.
+  The `PointTarget` is rebuilt on that population with the same builders `refute` uses for the fit
+  (`_policy_laws`, `_intervention_laws`, `_msm_projection`, `refute.py:3200-3360`). So regimes,
+  rules, policy transitions and working-model bases are evaluated at `W~`, not looked up at the
+  source row, which would give a different estimand. The weights and the mixture that
+  `PlasmodeLaw.means` reads from `self.probabilities` (`_point_generated.py:1031-1042`) are the
+  population's knobbed and clipped `g~(a | W~_j)`: the ATT and ATC weights, the natural-course
+  mixture, and the mechanism of tilts and policies. The strata mask reads the population's strata.
+  `means` gains this population path; the declared-process path is unchanged. A target whose
+  builder reads a per-row array of the fitted data is refused (section 1).
+- **Conditional means.** At each population point the outcome mean is exact: the clipped `m~` for
+  a binary outcome, `m~` for an unbounded continuous outcome, and for a bounded one the average of
+  `clip(m~ + r - rbar)` over the point's residual pool, the exact conditional mean of the clipped
+  noise. So the only Monte Carlo error in the truth is over `W~`, and over the population treatment
+  draw for a target that averages over the natural arm.
+- **Truth variance.** The population draws are i.i.d., so `V_T` is the i.i.d. variance of the
+  target's per-point contributions over `N`. A mean of arm means uses the contributions directly.
+  An ATT or ATC is a ratio of means and uses its delta-method contributions. A risk or odds ratio
+  reads on the log scale (`refute.py:4292-4310`), so `V_T` is that of the log truth by the delta
+  method. A projection uses the estimating-equation contributions of its coefficient.
+- **Population size.** The truth is computed after the `R` replicate draws, so the SD `s` of
+  their estimates is known. The bias interval's half-width is `1.96 sqrt(s^2/R + V_T)` against a
+  band of `0.20 s` (`_readings.py:379,386`), so any `V_T` above `(0.2/1.96)^2 - 1/R`
+  (0.0079 `s^2` at `R = 400`) makes the bias reading unpassable (review 2, B1). `N` grows in
+  chunks of `20n` until `V_T <= kappa s^2/R`, `kappa = 0.1`, a declared constant. Evaluating the
+  frozen law is cheap, and the truth, its i.i.d. variance and, for a projection, its estimating
+  equation are sums, so the chunks are accumulated in a stream and the population is never held
+  whole (review 2, m6). `N` is then about `R n Var(contribution)/(kappa Var(IF))`, of order `4000 n`
+  for an arm mean. The stream stops at a declared ceiling (`N_max = 5 x 10^7` points or 10 minutes,
+  whichever comes first). If the ceiling is reached first, the bias reading prints with its
+  `V_T/s^2` and no verdict, the test's verdict rests on the SE ratio and coverage, and the text
+  says the truth was not precise enough for a bias verdict.
+  - **Pass probability.** Computed with `band_readings` on an ideal pipeline (unbiased, exact SE,
+    `R = 400`, the truth's error drawn): all three readings of one generator pass with probability
+    0.936 at `V_T = 0` and 0.895 at the stopping `V_T = 0.1 s^2/R`; both generators pass with
+    0.876 and 0.80. So a valid pipeline fails the two-generator test about one time in five, from
+    the bands alone. The report prints this rate beside the verdict, and the docs say so. Raising
+    it would need a wider bias band or more draws, which are the bands' calibration and not this
+    row's to change.
+  - **Coverage.** At the stop `V_T <= 0.1 s^2/R`, the truth's error has SD at most `0.016 s`.
+    A pipeline that covers at 95% around the exact truth covers at least 94.99% around one
+    shifted by that, so the coverage reading is taken at the point truth. At the ceiling the same
+    holds while `V_T <= 0.01 s^2` (at least 94.8%, `P(|Z + 0.1| <= 1.96)`); above that the coverage
+    reading also prints without a verdict.
+- **Readings and the truth variance.** `V_T` widens the bias interval, because the truth's error
+  is one shift shared by all draws (`band_readings(..., truth_variance=)`, `_readings.py:330-386`).
+  It does not enter the SE ratio, which does not read the truth. It does not enter the coverage
+  reading: `band_readings` today adds it to each draw's interval (`_readings.py:405-406`), which
+  measures a wider interval rather than a shifted truth. `band_readings` gains a keyword that keeps
+  `V_T` out of the coverage count. The learned law passes it, and the existing longitudinal Monte
+  Carlo path keeps today's behavior.
+
+**Readings.** Per generator, the three band readings of the existing generated tests: bias in SD
+of the draws, SE ratio, and coverage of the nominal 95% interval (`EquivalenceBands`,
+`_readings.py:269-292`, defaults 0.20, (0.85, 1.15), (0.88, 0.99)), and the count of failed fits.
+The test passes when every generator's three readings pass at `minimum_draws` (400) or more. Below
+that it prints at `L1` with no verdict, as the generated tests do today. The default is 400 draws
+per generator, opt-in like every check above 20 refits.
+
+**Generators.** The default is two generators of different smoothness, because the reading
+depends on the generator. A smooth law flatters any flexible learner, and a rough law can defeat
+one that would do well on the real law ([1] sec. 6.1.1; [2] sec. 5).
+
+- `smooth`: an additive spline model per arm (scikit-learn `SplineTransformer(n_knots=5,
+  degree=3)` into `RidgeCV`, or into `LogisticRegressionCV` for a binary node), no interactions.
+- `rough`: `HistGradientBoostingRegressor` / `HistGradientBoostingClassifier` per arm, library
+  defaults with early stopping.
+
+Both are scikit-learn, so no extra is needed. A user can pass any `Generator(name, outcome=,
+treatment=)`, where `outcome` is a learner or a callable. When a generator's learner is the same
+class with the same parameters as an analysis learner (or a Super Learner member), the report
+warns that the analysis is correctly specified on that law and its reading flatters the pipeline
+([1] sec. 3.1, the paragraph after eq. 4). The check reads the learner inside the drift wrapper of
+section 2.3, so it sees the real class.
+
+**Realism.** Three classifier two-sample tests per generator, on the design of [6] sec. 3: one
+stratified split of the `2n` pooled rows (real labelled 1, one generated data set of size `n`
+labelled 0) into halves, a `HistGradientBoostingClassifier` trained on one half, and its accuracy
+`t` on the other half, `n_te = n`. [6] sec. 3.1 (p. 3) takes `n_te t` as Binomial(`n_te`, 1/2)
+under the null. The stratified split keeps both labels at exactly half of the test half, so the
+null mean is exactly 1/2 and the null variance is at most the Binomial one (given the number of
+points predicted as label 1, the count correct is hypergeometric), so the test is conservative.
+Test 12 measures its realised null rate. The three tests are:
+
+- on `(W, A, Y)`, real against generated;
+- on `(W_real, A~, Y~)`, the real covariates with a generated treatment and outcome, which
+  separates the treatment and outcome models from the covariate smoothing;
+- on `W` alone, which reads the smoothing.
+
+Beside each generator the report prints the same tests for a deliberately weak generator
+(main-term Gaussian or logistic per arm), as [3] Table 2 does, so a pass reads against a test that
+is shown to reject on this data. The report states what the test cannot see. A classifier on `n`
+rows detects gross departures: a wrong noise law, wrong support, heavy smoothing. A departure in
+`E[Y | A, W]` of the size that moves the estimate by a fraction of its SE is of order
+`sigma/sqrt(n)`, far below what a two-sample test of `n` rows can detect. The two-sample results
+never change the plasmode verdict.
+
+**What it cannot show** (printed as the scope sentence): the reading is the pipeline's behavior on
+a law built from the data, not on the law that produced the data. The truth is the generated law's
+truth, not the real effect ([11] sec. 4: conclusions are specific to the source data). No
+unmeasured confounding is generated. A pipeline that fails on the generated law has a demonstrated
+problem on a realistic law. One that passes has evidence, not proof, that it works on the real one.
+
+### 2.2 The subsample ladder
+
+The subset test refits on random subsamples of `m` of the `n` units without replacement. It
+compares the scatter with `SE sqrt((n/m - 1) n/(n - 1))` (`_readings.py:166-195`), the standard
+deviation of the linear term `(P_S - P_n) D` over random subsets. So the reference holds at any
+fraction for an asymptotically linear estimator whose reported SE estimates `sd(D)/sqrt(n)`.
+Because each refit reruns the whole pipeline, nuisance fitting included, the scatter measures the
+pipeline's actual variability. When the reported SE misses a term, the scatter ratio `rho` departs
+from 1. Examples are an in-sample adaptive fit whose empirical-process term is not negligible, or a
+ratio fit whose variance the influence curve understates, as Fix-18's classifier ratio did at about
+0.80 of the variance.
+
+Why subsampling and not an n-out-of-n refit bootstrap:
+
+- A bootstrap draw holds duplicates, which cross-fitting splits across folds. The existing
+  `bootstrap_stability` test has to carry fold labels (`refute.py:3896-3931`), and its own
+  docstring says no theorem covers it (`refute.py:3969-3970`).
+- The refit bootstrap of a TMLE has a theorem for HAL-type fits ([5] abstract) and none for a
+  general learner.
+- Subsampling needs only a limit law at a known rate ([7] Thm. 2.1, Assumption A, with
+  `b -> inf`, `b/n -> 0`; Cor. 2.1 covers random subsamples). It has no duplicates, so
+  cross-fitting needs no special folds.
+
+So the SE check is the subset test, given the power it lacks today. Two regimes are read, and the
+report keeps them apart.
+
+- **The verdict rung** is the largest fraction in the ladder: 0.7 by default, so `refute`'s
+  default `subset_fraction=0.7` (`refute.py:5692`) keeps its verdict and existing callers see no
+  change. At such a fraction `b/n` does not go to zero, which [7] Remark 2.1 says does not work in
+  general, and the reference there is exact only for the linear term. So the verdict tests one
+  hypothesis: that the estimator is asymptotically linear with the influence curve whose SE the fit
+  reports. A departure is evidence against that hypothesis, not an estimate of the right SE.
+- **The small rung** runs only when `b = max(200, ceil(n^{2/3}))` is at most `n/4`, so at
+  `n >= 800`. Its fraction is `b/n`: 0.25 at `n = 800`, 0.20 at `n = 1000`, 0.046 at `n = 10^4`,
+  0.01 at `n = 10^6`. It is labelled "nearer the `b/n -> 0` regime of [7]" only when
+  `b/n <= 0.1`. There the scatter estimates the sampling spread of a root-n estimator whatever its
+  limit law, with a larger finite-sample error, and the report prints it as a reading. Below
+  `n = 800` the report says the data are too small for a `b/n -> 0` reading. `n^{2/3}` is the size
+  [7] sec. 2.4 suggests in regular cases, and 200 units is a floor below which most learners fail.
+
+`learners()` runs the ladder `(0.7, b/n)` with `R = 120` per rung. The rate is taken as root-n, as
+[7] assumes known. No rate is estimated, because the estimator of [8] was not read and its
+restatement leaves a step open (`sources-local.md` sec. 2).
+
+- The reading prints `rho` at each rung with its interval (`(R - 1) rho^2 ~ chi^2_{R-1}`, already
+  the statistic, `_readings.py:220-229`) and the p-value. The interval is conditional on the
+  data: given `O_1..O_n`, the `R` refits are i.i.d. and the reference is exact for the linear term.
+- **Power.** `log rho_hat` has standard deviation about `1/sqrt(2(R - 1))`. To detect
+  `rho = 1.25` (a reported SE at 0.80 of the true spread) with a two-sided 5% test at power 0.90
+  needs `R >= 107` (`((1.96 + 1.2816)/log 1.25)^2/2 + 1 = 106.5`). At `R = 120` the exact
+  chi-square power is 0.934 at `rho = 1.25` and 0.924 at `rho = 0.80`. The test also rejects a
+  small excess spread: 0.128 at `rho = 1.05` and 0.339 at `rho = 1.10`. That is the test working,
+  since the reported SE is then smaller than the pipeline's spread, and the report prints `rho`
+  with its interval so a user sees the size of the excess as well as the p-value.
+- **Data-to-data scatter.** `rho` is conditional on the data set, and nuisance refitting makes it
+  vary from one data set to the next even for a valid pipeline. Over data sets the rejection rate
+  is the average power at each data set's own `rho_D`, which exceeds 5% when `rho_D` scatters
+  around 1: 0.121 at `sd(log rho_D) = 0.05` and 0.285 at 0.10 (exact chi-square, `R = 120`;
+  review 2, M1). The report says so: a rejection at a `rho` near 1 is a small excess on this data
+  set, read with its interval, not a demonstration that the SE is wrong.
+- The `refute` default stays 20 refits at one fraction. The subsample is of units, or of clusters
+  on a clustered fit, as today.
+
+### 2.3 Training-size drift
+
+For TMLE, `psi_hat - psi_0 = (P_n - P_0) D(P_hat*) + R_2(P_hat, P_0)`, with `R_2` of the order of
+the product of the nuisance errors. Write `R_2(m) = R_inf + V(m)`, where `V(m) -> 0` with
+training size `m`, and `R_inf` is the limit, nonzero when a nuisance converges to the wrong
+function.
+
+- Refit the nuisances on a random share `f` of each training split, keeping the evaluation rows,
+  folds and seeds of the original fit, and run the same targeting on all rows.
+- The first-order term is evaluated on the same data. The change of `D` with the nuisances enters
+  only through `(P_n - P_0)(D_f - D_1)`, which on a cross-fitted fit is
+  `O_P(n^{-1/2} ||D_f - D_1||)`, of smaller order than a remainder that matters.
+- So the mean change of the estimate `Delta(f) = E[psi(f)] - psi(1)` is, to that order,
+  `V(nf) - V(n)`: the change of the vanishing part of the remainder when the nuisances lose a share
+  `1 - f` of their training data.
+
+What it reads and what it cannot:
+
+- It reads the sensitivity of the estimate to nuisance training size. A pipeline whose nuisances
+  are consistent but slow has `V(n)` that is not small against the SE, and drift shows it.
+- It is blind to `R_inf`. A nuisance that settles on the wrong function moves little when its
+  training data halve: a doubly misspecified cross-fitted AIPW with bias 13 SE and coverage 0
+  showed `Delta(1/2)` of 0.05 SE (review simulation, `plan-review.md` B1). The report says so in
+  every reading: "drift does not see a learner that converges to the wrong function; the learned
+  plasmode and the swaps are the checks for that".
+- It is printed as an extrapolation, not a bound. If `V(m) ~ C m^{-b}`, then
+  `V(n) = Delta(1/2)/(2^b - 1)`. The report prints the value at `b = 1/2`,
+  `Delta(1/2)/(sqrt 2 - 1)`, about `2.41 Delta(1/2)`, and says it overstates `V(n)` for a faster
+  rate and understates it for a slower one (by 2.2 times at `b = 1/4`). When both drifts differ
+  from zero at the 5% level, it also prints the rate implied by `Delta(1/4)/Delta(1/2) = 2^b + 1`.
+- Its interval is conditional on the data. The term `(P_n - P_0)(D_f - D_1)` and the fold draw are
+  shared by all share draws, so the interval covers `E[psi(f) | data] - psi(1)`, and the report
+  says so.
+
+Design:
+
+- Fractions `f = 1/2` and `1/4`. The number of share draws is set by the precision it buys, not
+  fixed: start at `r = 5` per fraction and add draws, up to `r = 40`, until the half-width `hw` of
+  the `Delta(1/2)` interval is at most 0.05 SE. The stopping rule reads only the spread of the
+  draws, not their mean. The cap is reached with `hw > 0.05 SE` when the share-draw SD exceeds
+  `0.05 sqrt(40)/t_{0.975,39} = 0.156 SE`; the report then prints the width reached and the flag's
+  power at that width. Cost: 10 to 80 refits.
+- **Flag, read on `Delta(1/2)` directly.** The fit is flagged when the `Delta(1/2)` interval
+  excludes `tau = 0.1 SE` in the direction of `Delta(1/2)`: `|Delta_hat(1/2)| - hw > 0.1 SE`. For
+  any rate `b <= 1`, `V(n) = Delta(1/2)/(2^b - 1) >= Delta(1/2)`, so a flag means the vanishing
+  part of the remainder is at least 0.1 SE at this `n` for every rate up to `n^{-1}`, with no
+  assumed `b`. The extrapolation depends on `b` (it is 2.41, 3.85 and 5.29 times `Delta(1/2)` at
+  `b = 1/2, 1/3, 1/4`), so it is printed as a reading only and never sets the flag (review 2, M2).
+  - **The flag's own power** at `hw = 0.05 SE` (the estimate's SD `0.0255 SE`) is
+    `Phi((|Delta(1/2)| - 0.15)/0.0255)`: 0.50 at `Delta(1/2) = 0.15 SE`, 0.975 at 0.20 and above
+    0.9999 at 0.25. In terms of the remainder, power 0.975 needs `V(n)` of 0.48 SE at `b = 1/2`,
+    0.77 at `b = 1/3` and 1.06 at `b = 1/4`. So the flag sees a slow remainder only when it is
+    large, and a slower rate needs a larger one. The report prints this curve with the reading.
+  - `tau` is a declared constant, not a theorem. The study (section 5, cell 3) fixes it with a
+    floor on the positive control's expected flag rate and a ceiling on P-ok's.
+- Per-nuisance movement, from the same refits at no extra cost: for each nuisance, the root mean
+  square change of the out-of-fold predictions between `f = 1/4`, `1/2` and 1. Printed under the
+  drift as how much each nuisance's fit still moves with more data, with no fitted exponent and
+  never as a verdict (section 1, out of scope).
+- **The wrapper** `_TrainingShare(learner, share, seed)` (private):
+  - It wraps the whole role learner (a Super Learner as one unit, not its members), so the inner
+    folds and the meta-learner see only the share.
+  - It fits the inner learner on a seeded random share of the rows it is given. Every class of a
+    classification target is sampled within class (binary or categorical), so a rare class keeps
+    its share. On a grouped fit the share is drawn by group.
+  - At share 1 it passes the rows through in order and consumes no random draws, so a refit at
+    share 1 reproduces the original fit exactly.
+  - It declares `sample_weight` and `groups` in `fit` and forwards `groups` only when
+    `accepts_groups(inner)`, because `accepts_groups` (`learners/_fitting.py:216-235`) inspects
+    the wrapper's own signature.
+  - It forwards `predict`, `predict_proba`, `classes_` and scikit-learn tags, and is cloneable.
+  - Library code that reads a learner's identity (X129's Donsker marker, the generator warning,
+    planned-fit counting) unwraps it.
+- **Per method.**
+  - `TMLE` and the CV-TMLE presets: the argument above.
+  - `CTMLE`: the share applies to the initial outcome fit and the propensity candidates. The
+    collaborative selection reruns on all rows, so the drift includes the selection's response to
+    worse nuisances, and the report says so.
+  - `DRTMLE`: the share applies to the outcome and treatment learners; the secondary regressions
+    rerun on all rows as part of the targeting.
+  - `AdaptiveIPTW`: no outcome regression, so the remainder is not a product. Drift is reported as
+    the movement of an IPW estimate when its propensity training data shrink, a first-order
+    quantity in the propensity error, with no extrapolation and no flag.
+- An in-sample fit (`n_folds=1`) has no evaluation rows apart from its training rows, so its drift
+  mixes the remainder with the change of the in-sample empirical-process term. The report says so
+  and points to the overfit gap.
+
+### 2.4 Overfit gap
+
+- Cross-fitted fit: one refit with `n_folds=1` and the same learners. Report the in-sample against
+  out-of-fold risk ratio for each nuisance, and the estimate gap `(psi_in - psi_cf)/SE`.
+- In-sample fit: one refit cross-fitted with the library's resolved fold count
+  (`resolve_n_folds`, `learners/crossfit.py:1135`), and the same two readings.
+- Reading: a large estimate gap says the in-sample version of this pipeline depends on how the
+  learners fit their own training rows, the Donsker failure that B2 gates. Once X129's Donsker
+  marker exists, the report names whether each learner declares it. No verdict.
+
+### 2.5 Single-fit checks
+
+#### 2.5.1 Outcome calibration
+
+`nuisance_models()` reports an untested regression slope and a binned table for a continuous
+outcome (`validation/nuisance.py:1325-1358`), and a tested calibration slope for a propensity
+(`nuisance.py:339-394`, Bonferroni over the eligible models). This row adds a tested slope for the
+outcome regression, built as the propensity's is (`_recalibration`, `nuisance.py:1391-1420`), with
+per-fold intercepts and a cluster-aware sandwich: a least-squares recalibration of `Y` on the
+out-of-fold `Q_hat(A, W)` for a continuous or bounded outcome, and the logistic recalibration for a
+binary one. The outcome slope joins the same Bonferroni family. That changes the critical value of
+the existing propensity findings (`_critical_value(eligible)`, `nuisance.py:329-331`); the docs and
+the changelog say so, and the tests that pin the propensity's level label are updated. An in-sample
+fit's calibration is printed with the existing in-sample note.
+
+#### 2.5.2 Density PIT and ratio balance (Part B)
+
+For a continuous dose, Part B adds the probability integral transform `u_i = F_hat(A_i | W_i)` of
+the out-of-fold fitted density, with its histogram (10 or 20 bins, read by its shape as in [10]
+sec. 3.1) and a uniformity test. A uniform PIT is the empirical form of probabilistic calibration
+([10] Def. 1(a), Thm. 2), which is necessary for a correct density and not sufficient. [10]'s
+theorems take each forecast as stated before the observation, which out-of-fold predictions honor
+and in-sample ones do not, so an in-sample density gets no PIT test.
+
+For a density ratio, Part B adds the balance identity `E[r(A, W) h(A, W)] = E[h(d(A, W), W)]` for a
+declared set of `h` (by default `A`, `A^2`, and each `W_j` times `A`), each standardized by its
+sandwich SE, with Bonferroni across `h`. A function of `W` alone checks nothing beyond the mean of
+`r`, so the default set always involves `A`. Fix-18 located its shortfall in this ratio term.
+
+#### 2.5.3 Learner swaps
+
+Refit with each alternative learner set, `r = 3` seeds each, and the fit's own learners at the
+same 3 seeds as the fold-noise baseline. Report, per alternative, the mean shift of the estimate in
+units of the fit's SE, the SE ratio, and the baseline's seed spread. Default alternatives: the
+library default learner and `GLM`, each only when it differs from what the fit used. Descriptive:
+a large shift says the answer depends on the learner choice, which is the one single-data check
+that can point at an inconsistent learner. It does not say which learner is right.
+
+### 2.6 The summary call
+
+`result.diagnostics.learners(checks=None, *, n_replicates=None, learned_law=None,
+alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
+
+- `checks=None` runs the cheap and moderate checks: calibration (no refit), overfit gap (1 refit),
+  training-size drift (10 to 80 refits) and swaps (3 refits per alternative plus 3 baseline
+  refits). `checks=("plasmode", "subsample")` or `"all"` adds the costly ones: 800 refits for the
+  plasmode, plus the generator fits and the realism checks, and 240 for the subsample ladder.
+- `plan_only=True` returns the planned refits and learner fits of the request without fitting
+  (reusing `planned_refits`, `validation/_planned_refits.py:351`), so a user sees the cost first.
+  Drift reports its 40-refit ceiling.
+- `LearnerAssessment.summary()` gives a plain-language reading per check: what it measured, the
+  number, what it would show if the learners were inadequate, and what it cannot show.
+  `to_frame()` gives one row per check, and `plot()` draws the drift ladder and the plasmode
+  readings per generator.
+- `assess()` runs `learners` only through `include_refits=True`, as it treats every refit
+  operation today (`assessment.py:5772-5831`).
+
+## 3. Code
+
+| file | change |
+| --- | --- |
+| `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
+| `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
+| `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`); the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
+| `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
+| `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode` and `subset` (the 240-refit ladder needs it) |
+| `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
+| `src/cleverly/validation/_learner_assessment.py` (new) | `learners()` body: drift with `_TrainingShare`, overfit gap, swaps, `LearnerAssessment` and its rows |
+| `src/cleverly/validation/nuisance.py:329-394, 1325-1420` | the outcome calibration slope test in the Bonferroni family |
+| `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families; `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
+| `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
+| `src/cleverly/__init__.py`, `validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `LearnerAssessment` |
+| `tests/docs_map.py` | the two new modules join the validation area |
+
+The refit path is the one `refute` already uses (`_run_empirical_refits`, `refute.py:3463`). Its
+`refit_estimator` hook (`:3472`) lets drift and swaps refit with wrapped or swapped learners, so
+progress, failures and the frozen-rule replay come with it.
+
+## 4. Tests
+
+Fast-tier unit tests, each with an exact-law witness or a mutation control where a component can
+vanish at the truth.
+
+1. **Empirical truth.** A known `m~` with a heterogeneous effect and a nonuniform `g~`,
+   `covariates="empirical"`: the learned-law truth equals the finite-sum truth of the existing
+   plasmode to `1e-12`, for the ATE, the ATT, a risk ratio and a stratum.
+2. **Smoothed truth, by target kind.** On unbounded continuous covariates with no atoms, each with
+   a closed-form truth under the smoothed law: an ATE with a linear `m~`; an ATT with a
+   heterogeneous effect and nonuniform `g~`; a static rule of a continuous covariate; a
+   working-model projection on a continuous modifier; a risk ratio, read on the log scale. Each
+   matches within 4 of its `V_T`-based SEs. Mutation control for each: look the target up at the
+   source row instead of evaluating it at `W~`, and the test fails. The test sets a large `h`
+   explicitly (test-only), computes the mutation's shift of the truth in closed form, and asserts
+   that the shift exceeds the tolerance by a factor of at least 3 before it checks that the
+   mutation fails, so the witness cannot be blind at a small `h` (review 2, m2).
+3. **Truth variance.** `V_T` from the i.i.d. contributions matches the variance of the truth over
+   200 independent populations, within the tolerance the ratio of the two variance estimates has,
+   computed in the test. Ratio targets use the delta-method form.
+4. **Adaptive `N`.** `N` stops at the first chunk with `V_T <= 0.1 s^2/R`. The streamed sums
+   equal a one-shot computation on the same points to `1e-10`. A ceiling set low leaves the bias
+   reading without a verdict and prints the reached `V_T/s^2`. An ideal pipeline (normal
+   estimates, exact SE, the truth's error drawn) passes the bias reading at the stopping `V_T`
+   over 2000 replications at the rate `band_readings` gives (0.93), within its binomial interval.
+5. **Readings and the truth variance.** With the new keyword, `V_T` widens the bias interval and
+   leaves the coverage count alone. Mutation: adding it to the coverage count changes the count on
+   a constructed set of draws. The longitudinal path's behavior is unchanged.
+6. **Noise centring.** Mutation control: remove the pool-mean subtraction. On a pool with a nonzero
+   mean the generated mean departs from `m~` by the pool mean, and the test fails. With the
+   subtraction the mean matches to Monte Carlo error. A bounded outcome: the exact clipped mean
+   over the pool equals a 10^6-draw average. Ties: a piecewise-constant `m~` gives the same pool in
+   the draw and in the truth.
+7. **Heteroscedasticity kept.** A law whose residual SD doubles across `m~`: the generated
+   conditional SD tracks it within 10% in the top and bottom deciles. The mutation (one global
+   pool) fails.
+8. **Smoothing.** Within each cell, the continuous mean matches the cell mean and the covariance
+   matches `(S_c + h^2 Sigma)/(1 + h^2)` within sampling error, on unbounded columns. A draw of `n`
+   holds no exact duplicate rows. A separate test checks the atom's share and the reflection into
+   range. Mutations: `h = 0` gives duplicates; centring at the global mean moves the cell means.
+9. **Known mechanism.** A constant known mechanism is carried under smoothing. One that depends on
+   a continuous covariate refuses, and passes under `covariates="empirical"`.
+10. **Knobs.** `overlap=1` reproduces the frozen `g~`; `overlap=2` doubles the logit before the
+    clip. `effect=c` gives truth `c` exactly for a continuous outcome. A logit-scale effect on a
+    binary outcome gives the closed-form truth. The effect knob leaves the pool indexed by the
+    pre-knob mean.
+11. **Callable outcome and export.** A callable `m(a, W)` gives its own truth. `draw` returns a
+    `CausalData` that refits. `as_dgp` runs in `CoverageStudy` and reports the same truth.
+12. **Two-sample tests.** Null: real against a draw from the true law with a fast classifier
+    (logistic regression) at small `n`; the 5% rejection rate over 400 seeds lies in its binomial
+    99% range, and one gradient-boosting case confirms the split design. Power: a mean-shifted law
+    is rejected, and the weak baseline rejects on a nonlinear law.
+13. **Subset ladder.** The reference at each rung is `subset_reference_sd`. With the stored SE
+    scaled by 0.8 (mutation), `rho` is near 1.25 at both rungs on a linear estimator at large `R`.
+    The interval is the chi-square interval. The small rung is skipped below `n = 800`. The default
+    call (0.7, 20 refits) is unchanged.
+14. **Drift mechanism.** `_TrainingShare` fits on the declared share, stratifies every class,
+    draws by group, forwards `groups` and `sample_weight` only as declared, and clones. At share 1
+    the refit reproduces the original estimate exactly (frozen folds and seeds). A constant
+    predictor gives `Delta = 0`. An outcome learner whose error halves when its training data
+    double gives `Delta(1/2)` of the known sign and size. A learner consistent for a wrong function
+    gives `Delta` near 0, and the report prints the blind-spot sentence. The stopping rule stops at
+    the declared width.
+15. **Overfit gap and swaps.** On a GLM fit the in-sample and cross-fitted estimates differ by
+    Monte Carlo error. With a 1-nearest-neighbour outcome learner the gap is large. A swap to the
+    same learner gives a shift equal to the seed baseline.
+16. **Outcome calibration slope.** Slope 1 on a well-specified model. A learner whose predictions
+    are scaled by 0.5 gives slope 2 and a finding. A clustered fit uses the cluster sandwich. The
+    propensity's critical value changes with the family size as documented.
+17. **Refusals.** Each refusal of section 1 raises the stated reason and text, and
+    `planned_refits` raises the same record. The list of targets refused under smoothing is
+    pinned.
+18. **Capability rows.** `tests/unit/test_assessment_contract.py:263-292` adds `learners` to
+    `expected` for every family. `tests/unit/_capability_sweep_support.py` `sweep_arguments`
+    (`:3934-3953`) gives `learners` cheap arguments (calibration plus one swap), so the sweep's
+    group stays within `tests/ci-budget.json`.
+19. **Registry tables.** `tests/unit/test_refusal_test_names.py:34-46` finds the
+    `validation-methods.md` refuter-table row for `learned_plasmode`.
+20. **Docs runtime.** The new user-guide example runs in the fast tier with explicit cheap
+    learners.
+
+## 5. Studies
+
+The tools are validated, not the learners. On laws where a pipeline is known to fail, the tool
+must say so, and where it is known to work, the tool must not. One Python study per part. Part A's
+study is `learner-assessment-point`, following the refuter-calibration pattern
+(`tests/studies/refuter_calibration_point.py` with its design and registry tests). It gets the
+pre-run design review of `guide/studies.md` before it runs. The sizes below are the plan's first
+computation, and the declaration recomputes them.
+
+### Laws and pipelines (Part A)
+
+- Law L1: `W` of dimension 6 (four continuous, two binary), a nonlinear outcome surface with an
+  interaction and a threshold, a propensity with limited overlap (5th percentile near 0.05),
+  continuous `Y` with heteroscedastic noise, and a fixed ATE. Law L2: the same with a binary `Y`.
+- Pipelines. Each is measured once by direct simulation from the true law (`R = 2000` per law and
+  `n`), which fixes its true bias, SE ratio and coverage before any tool runs. P-ok and P-slow
+  are also refit at training share 1/2 on each of the 2000 data sets at `n = 1000`, which fixes
+  their `Delta(1/2)`.
+  - P-ok: a cross-fitted TMLE whose Super Learner holds members of classes the default generators
+    do not use (`GLM` with pairwise interactions, a random forest and extremely randomized trees),
+    so it is not correctly specified on the generated laws.
+  - P-mis: a TMLE with main-terms `GLM` for both nuisances, biased on these laws.
+  - P-ins: an in-sample TMLE with a random-forest outcome, whose SE falls short of its spread.
+  - P-mem: a cross-fitted TMLE with a 1-nearest-neighbour outcome, the memorizing pipeline for the
+    smoothing control.
+  - P-slow: a cross-fitted TMLE whose nuisances are consistent but slow (a `k`-nearest-neighbour
+    outcome with `k` growing slowly with `n`, and an undersmoothed propensity), the positive
+    control for drift. The declaration tunes it until its direct simulation shows
+    `Delta(1/2) >= 0.2 SE` at `n = 1000` (flag power at least 0.975 at the target width) and a
+    bias that shrinks at `n = 4000`.
+- True status. Each pipeline's status is the band rule applied to its direct simulation: the three
+  `EquivalenceBands` readings at `R = 2000`. A pipeline enters the study only when it sits inside
+  (P-ok) or outside (the others) its band by a declared margin at both `n`, and the laws are
+  retuned until each one does.
+- `n` in {1000, 4000}.
+
+### Cells
+
+1. **Plasmode fidelity.** Real samples per law and `n`: `O = 50` for P-ok and `O = 30` each for
+   P-mis and P-ins, with the learned plasmode on each, both generators at 400 draws.
+   - P-ok's agreement has a ceiling below 1 from the bands alone: an ideal pipeline passes both
+     generators with probability 0.80 at the stopping `V_T` (section 2.1, "Pass probability";
+     review 2, m4). Rule: at least 35 of 50 agree, the binomial 5% point at 0.80. That rule passes
+     with probability 0.97 when the tool behaves ideally and 0.28 when agreement is 0.65.
+   - P-mis and P-ins sit outside their bands by the declared margin, so their expected agreement
+     (the tool fails them) is near 1. Rule: at least 25 of 30 (pass probability 0.997 at 0.95,
+     0.927 at 0.90).
+   - The declaration recomputes both rules from the bands at the chosen `V_T` rule and
+     `minimum_draws`, then checks them against the pilot, and moves `O` or the rule before the run
+     if the pilot falls short.
+   - Control, the smoothing reason: P-mem with `covariates="empirical"` against the default
+     smoothing. The claim tested is that exact copies flatter a memorizer under cross-fitting: the
+     tool's coverage reading for P-mem rises toward its band without smoothing, and its agreement
+     with P-mem's true status drops by at least 0.2. Red-cell reading declared now: if it does not
+     drop, the docs drop the memorization claim, keep smoothing as the default only for realism,
+     and state no reason beyond what the two-sample test on `W` reads.
+2. **Subsample size and power.** Law L1, `n = 1000`, `O = 200` samples each for P-ok and P-ins,
+   `R = 120` per rung (the verdict rung 0.7 and the small rung `b = 200`, fraction 0.2). The direct
+   simulation cannot measure a conditional `rho` (review 2, M1), so no cell rests on one. The
+   cell's own `O` runs give the spread of `log rho_D` across data sets: the variance of
+   `log rho_hat_D` less the chi-square part `1/(2(R - 1))`. That spread is reported, with the
+   expected false rejection rate it implies.
+   - P-ok, size: rejection rate at the verdict rung at most 0.20, the rate a valid pipeline reaches
+     at `sd(log rho_D) = 0.075`. The reading prints the measured spread and the rate it implies.
+   - Power, mutation: P-ok with the stored SE scaled by 0.8. Rejection at least 0.85 (0.93 at
+     `rho = 1.25` with no spread; spread raises it).
+   - Real failure: P-ins (in-sample random-forest outcome on L1), whose direct simulation puts its
+     SE ratio below the band by the declared margin. Rejection at the verdict rung at least 0.80.
+     The plan does not assume that `rho` at a rung equals the inverse of the SE ratio at `n`; the
+     pilot measures P-ins's `rho_hat` and the declaration retunes P-ins if its rate would fall
+     short.
+   - The geometric mean of `rho_hat_D` for each pipeline is printed beside its directly simulated
+     `sd(psi_n)/E[SE]`, as a reading.
+3. **Drift.** Law L1, `n = 1000`, `O = 50` samples each for P-slow, P-ok and P-mis.
+   - P-slow, positive control: its expected flag rate is computed from its directly simulated
+     `Delta(1/2)` and the width reached (the pilot measures the share-draw SD, so the width is
+     known). The expected rate must be at least 0.8, a floor declared now; if it is not, P-slow or
+     `tau` is retuned before the run, so the control cannot pass by never flagging (review 2, M2).
+     The observed rate must lie in the binomial interval of the expected rate.
+   - P-ok: flag rate at most 0.10. With the floor above, this fixes `tau`.
+   - P-mis, declared blind spot: drift is expected not to flag it, and the reading must print the
+     blind-spot sentence on every sample. A flag rate near zero here is the declared reading, not a
+     red cell.
+4. **Calibration slope.** Exact-law unit tests cover it (section 4, test 16). No study cell.
+
+Budget (review 2, m7), at about 0.5 s per fit at `n = 1000` and 2 s at `n = 4000` with the small
+Super Learner:
+
+| part | fits | CPU-h |
+| --- | --- | --- |
+| cell 1: per law and `n`, (50 P-ok + 30 P-mis + 30 P-ins + 2 x 30 P-mem, both covariate modes) x 2 generators x 400 | 544,000 | about 189 |
+| direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 2 x 2000 share-1/2 refits | 44,000 | about 16 |
+| cell 2: 2 pipelines x 200 x 240 subsample refits at `n = 1000` | 96,000 | under 13 |
+| cell 3: 3 pipelines x 50 x up to 80 share refits at `n = 1000` | 12,000 | under 2 |
+| total | about 696,000 | about 220 |
+
+The truths' streamed populations add minutes per law, not hours. Pilot first (Eric, 11-29): one sample
+per pipeline at `n = 1000` with timing, before any brief. The design review checks whether the
+study can read the tool at 200 draws with its `L1` reading and still test agreement; the user
+default stays 400.
+
+Parts B, C and D each declare a study of the same shape on their laws at their plan revision.
+
+## 6. Plots and assessment
+
+No estimator, engine, target, estimand or support-key value is added, so `KINDS` in
+`tests/unit/_capability_sweep_support.py` and the plot result matrix gain nothing. The row adds
+one refutation test, one diagnostics operation and one public law. Their answers per family of
+`ASSESSMENT_CAPABILITIES` (`test_assessment_contract.py:272-281`):
+
+| family | `learners` | `learned_plasmode` | subset ladder |
+| --- | --- | --- | --- |
+| `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
+| `point`: `AdaptiveIPTW` | supported: gap, swaps and calibration; drift with the IPW reading of section 2.3 | supported (refits through its estimator, as `refute` does) | supported |
+| `longitudinal` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
+| `structural`, `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
+
+`exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
+the candidate (point) results they hold, so they route to the point rows and need nothing new.
+
+Plots: `LearnerAssessment.plot()` is new and tested in its unit test. The refutation plots read
+`RefutationTest` and draw the new test with no change, which an existing refutation plot test
+checks when run on a `learned_plasmode` result. Sensitivity operations read nothing the new tools
+change, so they are unchanged.
+
+## 7. Docs
+
+- User guide `refutation.md`: "Check against a known answer" gains the learned plasmode. "Every
+  test and argument" (`:516`) and the per-family table (`:395-398`) gain `learned_plasmode`,
+  `learned_law` and the tuple `subset_fraction`. The subset sentence (`:72`) names the ladder.
+- User guide `methods-learners.md`: a new section "Choosing and checking learners", which X129
+  asked for. It leads with `learners()` and says what each check can and cannot show, including
+  drift's blind spot and the plasmode's limit.
+- User guide `assessment.md`, `results-assessment.md` and `run-time-and-memory.md` (the refit
+  costs).
+- Technical reference `validation-methods.md`: the learned law, its truth and variance, the
+  subsample ladder and its power, the drift reading and its extrapolation, each with its limit, and
+  the refuter-table row a test enforces.
+- Technical reference `nuisance-learners.md`, "The checks that exist" and "What the checks do not
+  establish": point to the new tools. X129's rewrite of the second section owns its framing; this
+  row adds the tool list only.
+- Technical reference `scope-and-refusals.md`: the new refusals.
+- Technical reference `evidence.md`: the new study's instrument.
+- API: `docs/api/sensitivity-validation.md` and `docs/api/object-index.rst` (`LearnedLaw`,
+  `Generator`, `FrozenLearnedLaw`, `LawTruth`, `LearnerAssessment`);
+  `docs/api/results-assessment.md` (`DiagnosticsFacade.learners`).
+- Example: `docs/examples/learner-choice.ipynb` gains a short `learners()` section and a drawn copy
+  run through `CoverageStudy`.
+- `docs/references.md`: sources [1] to [7] and [9] to [11].
+- `docs/roadmap.md`: an X130 entry opens with Part A's PR and leaves with Part D's.
+- The handoff runs `python -m tests.docs_impact --worktree` and fixes what it lists.
+
+## 8. Order of work and dependencies
+
+1. Plans PR: this revision. A repeat plan review, then remediation until clean.
+2. Part A implementation on `claude/project-thread-2q1eja`, implementation review, study pilot,
+   study declaration and design review, runs (cloud or local per `guide/studies.md`),
+   registration, docs review, PR 1, merge on green.
+3. Part B plan revision and review, then the same steps. Parts C and D likewise, in that order.
+
+Dependencies: X129's Path B plan supplies the Donsker marker the overfit gap names and the docs
+framing of `nuisance-learners.md`. Part A does not wait for it: the gap prints without the marker
+until it exists, and the docs edits are to different sections. Fix-18 (classifier ratio) is the
+motivating case of Part B's balance check and does not block it.
+
+## 9. Open questions
+
+- **Q1. Families beyond point and longitudinal.** Settled (coordinator, 2026-11-29): Part D of
+  this row.
+- **Q2. Default draws.** 400 per generator for users (the generated tests' calibrated minimum,
+  `DEFAULT_BAND_REPLICATES`), with the cost shown first by `plan_only`. Agreed in review 1.
+- **Q3. Two generators by default.** Yes. A single generator's reading is known to depend on its
+  class ([1] sec. 6.1.1), and the study's P-ok avoids both classes. Agreed in review 1.
+- **Q4. Drift flag threshold.** Open until the pilot: `tau` on `Delta(1/2)` starts at 0.1 SE and is
+  fixed in the declaration from P-slow's computed flag rate (floor 0.8) and P-ok's (ceiling 0.10),
+  section 5, cell 3.

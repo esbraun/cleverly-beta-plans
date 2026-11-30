@@ -21,7 +21,8 @@ with its reason; the incident that taught it is in git history.
   test suite in the cloud (about 6 hours on 4 cores); run the targeted tests and let CI run the
   rest. A container restarts after its session sits idle; see the keepalive rule in
   [studies](studies.md#runner-briefs).
-- **Network.** arXiv, journals and PMC are blocked; first-hand reads go to the local research
+- **Network.** Journals and PMC are blocked. arXiv is reachable on some days and not others, so
+  try it first; when it or a journal is blocked, first-hand reads go to the local research
   thread. R package downloads are blocked.
 - **Docker** works: start `dockerd` by hand with `--registry-mirror https://mirror.gcr.io`, and
   build with `--secret pip_cert=/root/.ccr/ca-bundle.crt`.
