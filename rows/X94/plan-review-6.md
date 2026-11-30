@@ -297,7 +297,7 @@ Location: 8 steps 2 and 3. PR B takes the row branch after A merges, and A′ al
 | m4 | adopted | 5.3 paired shift | `\|mean(X − M)\| > c · MCSE`, `c` declared. |
 | m5 | adopted | 4 (boundary reading) | Panel with `Y_k ≡ 0` on `trained_on`; the unmutated fit flags node `k`, X0 loses the flag. |
 | m6 | adopted | 3.5, 3.7.6, 4 (validator) | `type(x) is TDTransformer`; the test adds a subclass that overrides only the probe. |
-| m7 | adopted | 8 step 2 | Copied to `rows/X94/pr-b-body-waivers.txt` (uncommitted, with this revision). |
+| m7 | adopted | 8 step 2 | Copied to `rows/X94/pr-b-body-waivers.txt` (committed in ea1a2f26). |
 | N1 | adopted | `progress.md` | Current state: rev 3.2, about 110 CPU-h, PR #927, next step review 7. |
 | N2 | adopted | 5.3 positivity | "About" figures; the design test's values stand. |
 | N3 | adopted | header, 8 | PR A then PR B use the row branch in turn; B′ and C get their own branches, named in `progress.md`. A′ no longer exists (below). |

@@ -1,6 +1,6 @@
 # X94 plan: PyTorch nuisance learners
 
-Rev 3.2, 2026-11-30
+Rev 3.3, 2026-11-30
 
 Base: cleverly-tmle `main` @ 305c37ce3. Every `file:line` below is at that commit, except in
 section 3.7 and where a line names its own commit. cleverly-tmle `main` has since moved (bee56c35e
@@ -938,10 +938,14 @@ gets the right loss without rebuilding the regimen pass.
 | **PR C** | `TDTransformer` built with the hooks from the start; `TDTransformerModule`, `JointSpec`, `JointHeads`, `predict_heads`, a public `panel_tokens`, the causality probe, the per-fold learners on the joint record | with section 3.5, from main after A and B merge; it does not wait for B′ |
 
 **Why PR A's hooks and B′ must leave the defaults bitwise unchanged.** The architecture invariant
-"Option defaults keep the shipped code path" requires it of any new parameter, and the documented
-limits (section 5) quote the S-a run and the S-b pilot, both measured at the shipped defaults: if
-the hooks moved a default fit, those numbers would describe a learner that no longer ships. Every new
-parameter defaults to the shipped behaviour, and the default branch of `train` is the current loop
+"Option defaults keep the shipped code path" requires it of any new parameter, and PR A's hooks
+touch shipped code that every fit calls (`_validate_learner`). The bitwise default also keeps the
+documented limits' undated sentence "At the defaults" (sections 5.1, 5.2) true without an edit. A
+moved default fit would only date that sentence (section 3.3) and would trigger no measurement.
+Within PR A the MLP defaults have not shipped yet, so the torch-default parts 2 and 4 below
+protect that docs sentence, not shipped behaviour. 3e31e7524 stands in for the commit S-a
+measured because `git diff cab70c7e1 3e31e7524 -- src/cleverly/learners/torch
+src/cleverly/learners/library.py` is empty. Every new parameter defaults to the shipped behaviour, and the default branch of `train` is the current loop
 with the same torch calls in the same order: `AdamW(...)`, `randperm(generator=)`,
 `zero_grad(set_to_none=True)`, `backward`, `step`. It is not refactored into
 `optimizer.step(closure)`, even though that should be numerically identical.
@@ -949,7 +953,11 @@ with the same torch calls in the same order: `AdamW(...)`, `randperm(generator=)
 **How it is proved.** No registered study fits an MLP or a hazard network (section 5; S-c fits
 only the transformer, and comes after PR A), so the invariant's A/B replay of a torch study is not
 available for PR A's hooks or B′. PR A's proof is against its own head before the hooks,
-3e31e7524, within the same PR. The proof has four parts:
+3e31e7524, within the same PR. The A side is the last pre-hook tree on the same `main` base as
+the B side. 3e31e7524 already holds a merge of `origin/main` (0834ed8ce); if `main` is merged into
+PR A again after 3e31e7524, the A side is 3e31e7524 merged with that same `main` commit (a scratch
+merge in a worktree, never pushed), so that the `--rtol 0` replay compares the hooks alone, and
+the PR body records both SHAs. Below, "3e31e7524" means that A side. The proof has four parts:
 
 1. *The A/B replay for the shared edit.* PR A's hook commits change
    `learners/library.py:_validate_learner`, which
@@ -1181,6 +1189,15 @@ Part (c), `tests/unit/test_torch_joint_learner.py`:
   influence curves to `rtol=1e-12` (the stub is a test double, not shipped). Mutation control:
   dropping the `1 − ĉ` flip, or reading the treatment head one token late, breaks the
   reproduction;
+- stub witness of the X mutations (S-c's design test, section 5.3): the seam stub above gains an
+  observed-pass model, so that each mutation has something to read. For X1′ it is a fold
+  regression over every at-risk observed row with `A_t` and `C_t` as covariates; for X2′ it is
+  node `t + 1`'s regression evaluated at the regimen on every at-risk row at `t`. On one fixed
+  n = 50,000, T = 5 panel under M's treatment factor, the mutated and unmutated fits are
+  deterministic, and the witness passes when each mutation moves every target's estimate by more
+  than `1e-8`. It is a fast-suite test (the `slow` marker holds only the notebooks' refit
+  cells), so the declaration records its measured seconds for the cross-fitted n = 50,000,
+  T = 5 fits, and they must stay inside the `tests/ci-budget.json` cap of one unit;
 - validator: `joint_learner=` refuses a non-`TDTransformer` object with `fit_panel` and
   `predict_panel`, a `TDTransformer` subclass that overrides either, and a subclass that overrides
   only the causality probe (mutation control: a method-identity check passes it), each with the
@@ -1419,26 +1436,39 @@ condition on yours."
   coverage rule). K0 and M: the same rows, reporting. X: per mutation and target, two
   gates.
   - **Paired shift (power cell, the first gate), two-sided.** `|mean(X − M)| > c · MCSE` over the
-    declared R on the same draws, with `c` declared. The sign depends on the regimen (X1′ moves
-    the always-treat risk up and the never-treat risk down). X1′ reads the observed-pass head at
-    deviators, which is the network's extrapolation off its training support, and X2′ reads node
-    `t + 1`'s head on rows not at risk there, so each shift is set by the network and no stub
-    gives it. Each mutation's shift, its sign and its paired SD come from the pilot's paired
-    X − M draws (400 draws, "Size" below). The power at the declared R is computed from that paired
-    SD and the lower 99% bound of the pilot's `|mean shift|` (guide "Power cells"), and must reach
-    0.99 before the declaration. Review 6's simulation, with the observed-pass head modelled as the
-    regimen value shifted by the arm's immediate log-odds effect, gave shifts of 0.36 to 2.9 SD(M),
-    80 to 440 paired Monte Carlo SEs at R = 3,200, so the power is about 1 wherever a shift exists.
-  - **Coverage (the second gate).** X's 95% coverage is below 0.85, only on the targets where the
-    lower 99% bound of the pilot's `|mean shift| / SD(M)` reaches 2.5. This gate depends on the
-    network's error, which is why it is second.
-  - **Stub witness (selects no gate).** The design test also runs the section 4 seam stub at
-    n = 50,000, mutated and unmutated under M's treatment factor, with a defined observed-pass
-    model: for X1′, a fold regression over every at-risk observed row with `A_t` and `C_t` as
-    covariates; for X2′, node `t + 1`'s regression evaluated at the regimen on every at-risk row
-    at `t`. The stub alone has neither: it holds regimen-design predictions on at-risk rows and
-    the `0.5` filler elsewhere (`StitchedInitial.initial`). The witness checks that each mutation
-    moves the estimate through the code path; its limit selects no gate.
+    declared R on the same draws, with `c` declared. The sign depends on the regimen (in review
+    6's simulation, X1′ moved the always-treat risk up and the never-treat risk down). X1′ reads
+    the observed-pass head at deviators, which is the network's extrapolation off its training
+    support, and X2′ reads node `t + 1`'s head on rows not at risk there, so each shift is set by
+    the network and no stub gives it. Each mutation's shift, its sign and its paired SD come from
+    the pilot's paired X − M draws (400 draws, "Size" below). The bound of `|mean shift|` is the
+    lower 99% bound of the mean in the pilot's sign, floored at 0, so an interval that straddles
+    zero gives 0 and not a folded value. The guide's "Power cells" rule asks for exact-law power
+    from a declared contrast. No exact law gives this shift, so the declared contrast is that
+    lower bound and the declared SD is the pilot's paired SD, and the power at the declared R is
+    computed from them. A target is gated only where that power reaches 0.99. Review 6's
+    simulation, with the observed-pass head modelled as the regimen value shifted by the arm's
+    immediate log-odds effect, gave shifts of 0.36 to 2.9 SD(M), 80 to 440 paired Monte Carlo SEs
+    at R = 3,200, so the power is about 1 wherever a shift exists.
+  - **Coverage (the second gate).** X's 95% coverage is below 0.85. X's coverage depends on X's
+    own bias against the truth (M's unknown bias plus the shift, which can carry opposite signs)
+    and on X's SE, which need not equal M's, since the mutation changes the influence curve. So
+    the gate is selected from the pilot's X arm directly: a target is gated where the upper 99%
+    Clopper-Pearson bound of the pilot's X coverage against the committed truth is below 0.75.
+    The gate's pass probability at the declared R is computed from the pilot's X coverage, as
+    for the shift gate. This gate depends on the network's error, which is why it is second.
+  - **Pilot and run draws.** The pilot selects which X gates exist, so under the architecture
+    invariant "Keep feature selection separate from statistical certification" the declared run
+    uses seeds disjoint from the pilot's, and the declaration says so. The pilot's per-draw
+    X − M values and X's estimates and interval endpoints go into the declaration's committed
+    artifacts, so the fast suite's design test recomputes the selection and the power
+    from them.
+  - **Stub witness (selects no gate).** The design test also runs the section 4 stub witness:
+    the seam stub at n = 50,000, mutated and unmutated under M's treatment factor, with the
+    observed-pass model and the `1e-8` pass condition that section 4 defines. The stub alone has
+    neither model: it holds regimen-design predictions on at-risk rows and the `0.5` filler
+    elsewhere (`StitchedInitial.initial`). The witness checks that each mutation moves the
+    estimate through the code path; its limit selects no gate.
   - The design test **fails if neither X1′ nor X2′ reaches the paired-shift floor on any target**,
     and gates each mutation only on the targets where it does. A green X does not exist: an X that
     shows no shift, or covers where gated, is a failed control, and the study does not register.
@@ -1452,7 +1482,11 @@ condition on yours."
   probability is below 0.90. A 400-draw pilot is likely the second case (S-b's could not tell
   1.05 from 1.10). The design test computes which rule applies and the R it gives (planning
   figure R = 3,200; the twelve rows may raise it, and the guide forbids copying R from a sibling
-  study). Primary: planning figure 1,200 draws of J.
+  study). A failed X gate blocks registration as a red calibration row does, so under either
+  rule the pass probabilities of the X gates at the declared R (up to two mutations times six
+  targets for the shift, plus the coverage gates) enter the family product, which must reach 0.95
+  over the gated calibration rows and the X gates together. Primary: planning figure 1,200 draws
+  of J.
 - **Cost.** Planning, from the rev 2.5 smoke (about 30 s per fold fit at T = 10, half at T = 5):
   about 75 s of network fitting per replicate (five fold fits), plus a few seconds each for the
   targetings of K, M and the two X mutations and for K0's fit, so about 85 s per replicate.
@@ -1550,7 +1584,12 @@ not require the new option; the torch kinds are what ask it.
   the new modules.
 - `docs/roadmap.md`: X94 (`:76`, `:165`, `:1497`) leaves the roadmap in PR C and joins the
   delivered page; PRs A, B and B′ edit the X94 section to say which parts shipped, and its
-  open-limits entry carries the measured limits (as X129's assessment lists).
+  open-limits entry carries the measured limits (as X129's assessment lists). PR A also rewrites
+  the acceptance cells of parts (a) and (b) as "unit and integration tests and fixed-seed
+  reproducibility on CPU; no study certifies a nuisance learner (X129)", and confines the
+  readiness cell's "and a registered study" to part (c), so that the entry asks for no study of
+  the MLPs or `HazardNetwork` (section 0). Part (c)'s acceptance cell keeps its registered study:
+  that cell is the joint path. PR B then only marks (b) as shipped.
 
 ## 8. Order of work and dependencies
 
@@ -1568,7 +1607,8 @@ branch from `main`, named in `progress.md` when it opens, so that no two PRs sha
    cross-fitting as `cross_fit=True` on point estimators and `n_folds` of 2 or more on `LTMLE`
    (section 3.6). Before merge: the access hooks for the MLPs and the shared core (section 3.7.9)
    go on top of 3e31e7524, with their tests (3.7.10), their docs (3.7.11), the neutrality proof
-   against 3e31e7524 (3.7.9) and an implementation review of that diff; then merge on green CI.
+   against 3e31e7524 (3.7.9), the roadmap's X94 acceptance and readiness cells rewritten as
+   section 7 says, and an implementation review of that diff; then merge on green CI.
    The plans PR that lands with it adds the keep-list lines of section 5.0. When it merges, the
    X129 thread gets the hand-over message of section 3.6.
 2. **PR B** (part (b) + `InitialHazards.network_learners`): after A merges, part B's commits are
@@ -1608,8 +1648,11 @@ the existing `refute` and `nuisance_models` checks.
   3.4 and 3.5. The regression target is standardized inside `fit`, and the epochs used per fold are
   recorded. A later change of an MLP or hazard default only keeps the dated limits of sections 5.1
   and 5.2 true (they say the measurement was at the then-defaults, or are deleted), with no study,
-  gate or fresh measurement (section 0). A later change of a transformer default regenerates S-c,
-  because the joint path's row is tracked.
+  gate or fresh measurement (section 0). A later change of a transformer default regenerates S-c
+  by CLAUDE.md's rule that a result-determining change regenerates the studies whose results it
+  can move: S-c's J arm fits at those defaults. The transformer's defaults are not themselves
+  tracked: `TDTransformer` accepts any `module=`, and a hooked or non-default joint fit keeps the
+  row (sections 3.7.6, 5.3).
 
 - **Q4. Node counts other than T = 5 for the joint learner.** Not in this row: joint fits at
   T ≠ 5 read experimental, and the docs say so. A T = 10 record (the rev 2.5 design's second
