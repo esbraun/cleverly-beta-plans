@@ -1,0 +1,4 @@
+law S pseudo oracle: b3 plug-in  +2.610  -4.377  -0.113
+law S0 pseudo oracle: b3 plug-in  +3.067  -5.785  +0.011
+law S pseudo exact: b3 plug-in  +2.611  -4.379  -0.113
+law S0 pseudo exact: b3 plug-in  +3.052  -5.778  -0.002

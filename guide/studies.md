@@ -179,6 +179,23 @@ in `docker system df` before it shows on the host disk.
 - A bare `HistGradientBoostingClassifier` propensity or density is miscalibrated below 10,000
   rows. Use a shallow regularized booster or a degree-2 logistic mechanism.
 
+## Nuisances in estimator studies
+
+A study validates an estimator, never a nuisance learner ([decisions](decisions.md), 2026-11-30:
+users bring their own nuisance estimator, own its validation, and use the library's tools).
+
+- Fit a correctly specified arm. It isolates the estimator, and its cells gate.
+- Where the claim covers adaptive fits, add an adaptive arm. Its job is to show the estimator in
+  the rate regime, so declare a learner that reaches the rate on the study's law, and report its
+  nuisance error there (as R1 does), so a learner miss can be told apart from an estimator defect.
+  The default library is one such choice, not a requirement. A row that already declared a
+  default-library arm keeps it.
+- No arm's learner reaches a support key, a row's learner fields or a label. A row's `limits` name
+  the learners its study fitted, as information.
+- A learner's own defaults, a learner study or a learner-pinned row are out of scope. A tool that
+  helps users validate their learners (X130) is validated like an estimator: on a law where a
+  learner is known to fail, the tool must flag it, with a mutation control.
+
 ## Comparator notes
 
 - R `ltmle`: use `gcomp=TRUE` as the reference. `stremr`: interact the node Qform with `Aprev`.

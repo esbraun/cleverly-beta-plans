@@ -1,0 +1,6 @@
+S draw 0:   0.22 CPU-s
+S draw 1:   0.20 CPU-s
+S draw 2:   0.19 CPU-s
+S0 draw 0:   0.09 CPU-s
+S0 draw 1:   0.09 CPU-s
+S0 draw 2:   0.09 CPU-s
