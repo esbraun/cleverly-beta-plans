@@ -9,7 +9,7 @@ included, so about 21 CPU-h, about 5.5 hours wall on 4 cores, plus setup and pus
 
 ## What to run
 
-- Code: cleverly-tmle branch `claude/project-thread-kw0z0u`, commit `ef8f2ea1` exactly, in a fresh
+- Code: cleverly-tmle branch `claude/project-thread-kw0z0u`, commit `ef8f2ea129a1f13d672d71bba8fcc84ce4052326` exactly, in a fresh
   checkout with its `.venv` (`uv venv --python 3.13 && uv pip install -e ".[dev]"`). Check that
   `git rev-parse HEAD` equals that commit, that it equals `git rev-parse @{u}`, and that
   `git status -s` is empty.
