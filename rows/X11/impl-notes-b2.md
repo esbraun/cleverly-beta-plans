@@ -14,7 +14,8 @@ The study is `learned-regimen-ltmle-three-node`. It is specified by plan section
 
 Scripts are in `rows/X11/scripts/b2-pilot/`. Every fit is at n = 3,200 with ten folds. Labels
 20271961 to 20271963 ran on cleverly-tmle `aee21388`, before `OutcomeLogistic`; the 9 refits and
-label 20271966 ran on `a663c2e3` and later commits of the same law and learners.
+label 20271966 ran on `a663c2e3`, the latter with uncommitted edits to two test files only
+(committed as `e2d3d54c`).
 
 | label | draws | arms |
 | --- | --- | --- |
@@ -42,7 +43,7 @@ control's reads the symmetric Wald interval at SE x 0.80, as the study builds it
 - Untargeted controls: `three_node` bias 1.06 in its own SD, displacement 0.90 positive-arm SDs;
   `squared_w1_three_node` bias 4.59, displacement 3.24.
 - `fold_locality` control (400 paired draws): bias 4.84, displacement 6.28.
-- Seconds per fit, harness included: 4.27 for label 20271966 (4 processes on 4 cores); the earlier
+- Seconds per fit, harness included (`readings.py`, `seconds_by_label`): 4.27 for label 20271966 (4 processes on 4 cores); the earlier
   labels ran 5 processes on 4 cores at 5.2 to 6.4.
 
 `readings.py` gives every pinned reading. The SparseInfluenceWarning reads a Kish size of about 25

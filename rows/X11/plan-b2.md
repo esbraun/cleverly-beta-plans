@@ -505,7 +505,8 @@ extended by 1,600 when its first 400 could not size its cell (guide/studies.md, 
 gives each arm's SE-ratio dispersion, coverage on the reported interval, the necessity
 displacements, the locality control's bias and the seconds per fit. It ran on cleverly-tmle
 `aee21388`, before the one-class fallback of the node-3 learner; the 9 locality fits that met a
-one-class stratum were refit on `a663c2e3` (`rows/X11/impl-notes-b2.md`).
+one-class stratum were refit on `a663c2e3`, and the `squared_w1` extension (label 20271966) ran on
+`a663c2e3` with uncommitted edits to two test files only (`rows/X11/impl-notes-b2.md`).
 
 **Sizing.** Each count is the smallest multiple of 400, at least 1,200, whose predictive pass
 probability reaches 0.95 on the pilot (guide/studies.md, Sizing); the design test recomputes every
@@ -521,7 +522,10 @@ at their count with probability above 0.999. The declared counts:
 | `targeting_necessity` | 1,200 per label (the floor) | above 0.999 for each label |
 | `fold_locality` | 1,200 (the floor; 2,400 fits) | 0.997 |
 
-All gated cells pass together with probability 0.907. The record seeds are 20271989 and 20271990:
+All gated cells pass together with probability 0.907, so the designed chance of at least one red
+cell is 0.093. By cell: primary below 0.001, `interval_calibration` 0.050 (0.048 of it on the high
+side), `conservative_coverage` 0.042 (almost all on the positive's floor), `targeting_necessity`
+below 0.001, `fold_locality` 0.003. Any red cell keeps G66 unregistered until its route ends. The record seeds are 20271989 and 20271990:
 the nine pairs from 20271971 on, in steps of two, that the design test refuses would each draw at least one sample
 seed of another X11 study at these counts.
 
@@ -535,15 +539,20 @@ reads the replicates' SEs against the oracle SE and the influence-curve term the
 ($D_g$; JCI Cor 3 predicts that direction under a correct $g$). If it finds a defect, the defect is
 fixed and the cell rerun under a fresh declaration. If it finds none, the row publishes red under
 `reporting` with an owner row in the Red-cell owners table, adds no green calibration row, and is
-narrated as an SE that reads high by the measured ratio. Every other red row is a defect suspect,
-diagnosed before any route.
+narrated as an SE that reads high by the measured ratio. A red `conservative_coverage` row (designed chance 0.042, almost all of
+it on the positive's floor of 0.92) is a defect suspect. Its diagnosis reads the misspecified
+fits' SEs against their empirical SD and the oracle SE, and the per-side misses. A defect is fixed
+and the cell rerun under a fresh declaration. If none is found, the row publishes red under
+`reporting` with an owner row, G66 carries no conservative-coverage claim for a misspecified
+learner, and the limits say so. Every other red row is a defect suspect, diagnosed before any
+route. While any red row's route is open, G66 is not registered.
 
 **Intervals the cells read.** The primary and every positive read the reported interval, which is
 range-logit on the scaler's [0, 1] range: $\operatorname{expit}(\operatorname{logit}\psi \pm z\,
 \mathrm{se}/(\psi(1-\psi)))$. The pilot's coverage readings are read on that interval. The SE x
 0.80 controls of `interval_calibration` and `conservative_coverage` read the symmetric Wald interval
-at the shrunken SE, as in the two-node study. On the pilot the two agree for both controls (0.8845
-and 0.890 either way), so the control shows that the gate detects a 20% SE shortfall, and the page
+at the shrunken SE, as in the two-node study. On the 2,000 draws of each arm the two agree (0.8845
+either way for `three_node`; 0.8725 Wald against 0.873 range-logit for `squared_w1`), so the control shows that the gate detects a 20% SE shortfall, and the page
 and G66's limits say that it reads the Wald interval.
 
 **Comparator.** None: no maintained package fits a learned multi-node regimen by cross-validated

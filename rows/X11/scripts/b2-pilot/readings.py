@@ -73,4 +73,6 @@ out["squared_w1_control_range_logit"] = calib(serr, 0.8 * sse, PSI, TRUTH)["cove
 out["squared_w1_misses"] = misses(PSI, sse, TRUTH)
 out["necessity_squared_w1"] = {"positive": float(serr.mean() / ssd), "control": float(sunt.mean() / sunt.std(ddof=1)), "displacement": float((sunt.mean() - serr.mean()) / ssd)}
 out["seconds"] = float(np.mean([r["seconds"] for r in rows if not r.get("refit")]))
+# The pinned rate is label 20271966's (4 processes on 4 cores, so CPU-seconds per fit).
+out["seconds_by_label"] = {str(label): float(np.mean([r["seconds"] for r in rows if r["label"] == label and not r.get("refit")])) for label in sorted({r["label"] for r in rows})}
 print(json.dumps({k: ({kk: round(vv, 6) for kk, vv in v.items()} if isinstance(v, dict) else round(v, 4)) for k, v in out.items()}, indent=1))
