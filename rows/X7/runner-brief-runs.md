@@ -1,18 +1,15 @@
 # Runner brief: X7 declared runs, `two-phase-tmle` (S1) and `case-control-known-prevalence` (S2), with their small records
 
-**Status: waits on the case-cohort re-pilot.** Do not launch until the X7 thread names the
-commit.
+**Status: ready, at cleverly-tmle `cf4e6f223448b1fdfc03bb251db8bc9d715c4bf1`.** That commit holds:
 
-- **The fix.** At cleverly-tmle 0bbdd182 the sampling tilt's step cap is 200 (design review 3,
-  M1). That moves the case-cohort augmented fits that reached the old cap of 25.
-- **The re-pilot.** The case-cohort pilot family is re-run at that commit
-  (`runner-brief-cc-repilot.md`).
-- **The run commit.** The X7 thread then commits the new `tests/studies/two_phase_tmle_pilot.csv`
-  and re-reads the pilot exit. The run's commit is the one that holds that CSV, and it comes
-  after 0bbdd182.
-- **Failures.** A tilt that still does not solve raises a recorded `DataError`, which costs its
-  replicate under `failure_bound`.
-- **S2.** The `ey0` control question is settled: the controls stay as declared.
+- the 200-step tilt cap (design review 3, M1);
+- the sampling-fit error reading on the fitted-route arms (design review 4, M1);
+- the clipped-row message fix (design review 4, m1);
+- the re-piloted case-cohort pilot CSV.
+
+The re-read of the pilot changes nothing in the declaration: c = 1.0692, and R = 3,600 for S1 and
+for S2. A tilt that still does not solve raises a recorded `DataError`, which costs its replicate
+under `failure_bound`. The S2 `ey0` controls stay as declared.
 
 All rates below are from the pilot.
 
@@ -65,8 +62,7 @@ outcome-dependent sampling") reads them.
 ## Setup
 
 - **Repository.** cleverly-tmle, branch `claude/project-thread-w0dhq8`, at the commit the X7
-  thread names: the commit holding the re-piloted `tests/studies/two_phase_tmle_pilot.csv`
-  (after `0bbdd1826bb0eb8175b8ce438acedeef6292d5a9`).
+  thread names: `cf4e6f223448b1fdfc03bb251db8bc9d715c4bf1`.
   - Check that `git rev-parse HEAD` prints that commit and that `git status -s` is empty.
   - Nobody else pushes to this branch during the run. You push only the artifact commits below.
 - **Python environment.** Build the venv if it is missing: `uv sync --extra dev`. Record the
@@ -83,10 +79,10 @@ L=$(nproc --all); echo "nproc --all = $L"
 
   The driver refuses to start unless all five variables are 1.
 - **Check the design before the run.** Stop and report if either count differs. These are the
-  counts at 0bbdd182; the X7 thread restates them with the run commit.
+  counts at cf4e6f22.
 
 ```bash
-python -m pytest -q tests/unit/test_two_phase_tmle_design.py 2>&1 | tail -1                 # 39 passed
+python -m pytest -q tests/unit/test_two_phase_tmle_design.py 2>&1 | tail -1                 # 42 passed
 python -m pytest -q tests/unit/test_case_control_known_prevalence_design.py 2>&1 | tail -1  # 28 passed
 ```
 
@@ -100,7 +96,8 @@ Cloud runner machines restart when a session sits idle, which kills background j
   minutes, as a single `sleep 180; <check>` command per call.
 - Never end your turn mid-run, and resume from checkpoints after a restart.
 - Each check prints one short line: whether the process is alive, the last log line, and the
-  count of files under `$O`. Never print a log tail.
+  count of files under `$O` (the stand-in for done out of total: the driver logs no progress
+  counter). Never print a log tail.
 
 ## The runs
 
@@ -148,11 +145,12 @@ copies its artifacts into the study directory and then exits with its error. A r
 failure is counted against the record's `failure_bound`, not raised. Neither one is a crash, so
 do not rerun either.
 
-**Expected failures.** A tilt that does not solve now raises a recorded `DataError`. Expect a
-few such failures on the case-cohort augmented arms:
+**Expected failures.** A tilt that does not solve now raises a recorded `DataError`. On the
+case-cohort augmented arms:
 
-- **Expect none, or very few.** At the 200-step cap, the pilot's one non-solve (1 in 2,000
-  booster fits at the old cap) solves.
+- **Expect none, or very few.** At the 200-step cap, the re-pilot had 0 failures in 2,000
+  case-cohort draws on every arm. At most 0.55% of booster draws used every step, and all of them
+  solved.
 - **The small record.** At 200 steps, 0 of the first 400 case-cohort draws of
   `two_phase_tmle_small` failed, against 7 at the old cap.
 - **Draws that use every step.** 2.5% to 5% of the small record's draws use all 200 steps and
