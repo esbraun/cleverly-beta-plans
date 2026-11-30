@@ -73,3 +73,29 @@ Run from a `git archive` of cleverly-tmle `69f2ff1e7` (`src`, `tests`) with `PYT
   with the learned-rule kinds on the four rule laws, the boundary pass probability of each study's
   largest key at 6,000 and 8,000, the worst-case expected chance raises, and the budgets at the
   study R of 8,000 (review 3 m1, m2).
+
+## Rev 5 additions (2026-11-30, same base)
+
+Run as for rev 4: from a `git archive` of cleverly-tmle `69f2ff1e7` where a script imports the
+package, `OMP_NUM_THREADS=1`, one process at a time, under 2 GB. Each script's output is the `.txt`
+beside it.
+
+- `follow_share_rev5.py` (review 4 M1, m5; numpy only, about 4 CPU minutes): the follow shares of
+  the rev 5 point regimes (the six favourable ones and the two adverse rules) on the seven binary
+  laws, the bound by the pooled and by the per-(regime, law) 5th percentile, and the noise at the
+  rev 5 bound (measured regimes, a neutral rule, the doubled-index witness); for every
+  categorical panel design, the follow shares (censored rows at 0, rows counted through their
+  event) of the favourable rule, the adverse rule, the stochastic regimen, a neutral rule and the
+  least-likely-level witness, the rule and stochastic bounds, and the noise at 4, 10 and 39
+  clusters.
+- `rule_laws_rev5.py` (review 4 m2, m3; numpy and scipy, about 3 CPU minutes): the exact
+  half-space value of a rule on the rule laws against a Monte Carlo of 1e7 rows, the declared
+  tabulated implementation against an adaptive one and its cost per draw, and the SD over clusters
+  of each learned-rule-fit estimand on the strong, weak and anti-aligned laws.
+- `probe_learned_rule_rev5.py` (review 4 M2, m1; imports `probe_learned_rule.py`): the learned
+  rule on the anti-aligned laws with the declared interacted learner and the main-terms mutation,
+  the witness of plan test 13 as rev 5 declares it, the SE-0 share, and the follow share of the
+  realized rule, beside the aligned strong law.
+- `sizing_rev5.py` (run as `sizing_rev5.py <cleverly-tmle checkout> 2.20`): the rev 4 sizing with
+  ten point regimes, six rule laws, the split learned-rule contrast kinds, one adverse `LTMLE`
+  rule per categorical design in S-l2, and the value integral priced per draw.
