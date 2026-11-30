@@ -176,7 +176,7 @@ def cv_bias(P):
 # Convention of guide/studies.md "Sizing": every calibration row is sized at SE ratio r = 1 (r is the
 # mean reported SE over the empirical SD, the orientation of the shipped performance.py:157) and nominal
 # coverage; the family product must reach 0.95 at the smallest multiple of 400.
-WALD_DF=(5,5,7,8,7,5,5)   # joint Wald over each calibration cell's coefficients: P-cf P-is Q-cf K-cf S-cf V-cf N-sl
+WALD_DF=(5,5,7,8,7,5,5)   # joint Wald over each calibration cell's coefficients: P-cf P-is Q-cf K-cf S-cf V-cf N-dl (N-sl before rev 6.2)
 CELL_ROWS=WALD_DF         # SE-ratio rows per cell (42 in all)
 C_ANCHOR=0.572            # var of the SE-ratio estimate = c/R; c reproduces the guide's R = 2,400 point (as X5 5.1)
 
