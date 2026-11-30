@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 31, 2026-11-30
+Rev 32, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -121,6 +121,23 @@ counts, the budget table, the seeds, each rule with a failing witness and the su
 synthetic rows. Next: the design review, a property smoke (`tests/canonical/property_smoke.py`),
 a `regenerate.py` under `tests/canonical/learner_assessment_point/`, the runner brief, and
 registration (registry, descriptions, evidence page).
+
+**Rev 32: the study's rules after its design reviews (2026-11-30, `study-review.md`,
+`study-review-2.md`).** This paragraph governs cell 2's and cell 3's rules wherever rev 31 or the
+text below differs. The primary phase is P-ok's ATE on 1,000 draws. Separation counts upward
+rejections only (`rho > 1` and the test rejects). The slope rule is the within-pipeline slope of
+the tool's `Delta(1/2)` on the study code's over the 400 tuning data sets (both demeaned by
+pipeline, an HC1 standard error on `N - G - 1` degrees of freedom), whose 95% interval must lie
+above 0; its mutation control replaces the negation: the rule may pass at most 10% of 200
+within-pipeline permutations of the tool's readings. P-mis's blind-spot row is a recorded
+declaration check (the tool sets the sentence on every path; a unit test pins it), not a rule.
+The gated rows' failure accounting is declared as not accountable, reading every cell each rule
+uses (`FAILURE_BOUND = 0`). Seeds carry a stream label, so a smoke never fits a declared data
+set. If P-slow fails entry (i) or (ii), that is printed and its readings are described as those
+of a pipeline of unestablished status. The smoke (scale 0.01, `x130/partA-smoke/`) ran end to
+end; re-review 2 projects about 21.5 CPU-h. Brief: `runner-brief-partA.md` (cleverly-tmle
+`5a646ef0`). Registration (registry, descriptions, evidence page, grid row, registry test, the
+one-lost-key test and `NOT_ACCOUNTABLE_CLAUSES`) follows the run.
 
 ## 0. Sources read
 
