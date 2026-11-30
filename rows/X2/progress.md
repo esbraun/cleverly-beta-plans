@@ -185,3 +185,190 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - Commit 143c33e95 (m1, m2), merged with origin (already up to date) and pushed. Both mutations
   fail the new L=6 case, and the source was restored and its hash checked. Targeted tests: 3674
   passed. The untracked S1 files `tests/studies/replicate_weight_*.py` were left uncommitted.
+
+## 2026-11-29: S1 declaration
+
+- S1 `replicate-weight-tmle` declared in commit 88c9bd767 (pushed); `s1-declaration.md` holds cells,
+  R, gates, red reading, pilot plan, timings, budget and placement (cloud, one runner). Not run;
+  `PILOT_READ = False` refuses a declared run. Design test 34 passed; subject differential 74
+  passed with 9 of 9 clauses bound; smoke of the pilot (2 draws) and primary driver (2
+  replicates) ran. No src/ defect found.
+- Deviations from plan rev 6 section 5.1, each with its reason:
+  1. Primary phase: the plan is silent. Chose (L) BRR on A31, 1,000 replicates, (EY0, EY1, ATE):
+     the study's lead arm on its middle cell.
+  2. No pending comparator on the record: a pending Reference needs its runner files, which
+     belong to the later comparator PR; the 200-draw comparator inputs regenerate from seeds.
+  3. B cells' (L) arms are stamped from one fit through the package's replicate operator, since
+     fold allocation follows each type's group codes; a design test checks the stamp equals the
+     type's own fit in sample and cross-fitted with `id=psu`.
+  4. IID and cluster-IC controls come from `influence_variance` on the fitted curve; the Fay and
+     JKn mutations are type "other" declarations with the wrong constants (Fay needs `id=psu`).
+  5. `p_not_recalibrated` is read as a paired ratio against (L) BRR, like the other controls.
+  6. G1 and the withheld share read the two-sided exact 99% interval: G1 passes 0.94 at coverage
+     0.93 with a 0.015 share, so one withheld pilot draw in 400 withdraws that (R) type.
+  7. The red reading's "coverage consistent with 0.95" is read as the coverage interval's upper
+     end at or above 0.95.
+  8. Measured timings are far below the plan (refit 0.015 s, not 0.1 s; config-B fit 0.75 to
+     3.9 s, not 10 s): budget 56 CPU-h, not 260.
+  9. Kurtosis for sizing is the maximum over a cell's positive arms.
+  10. `Q_BOUND` = 26.4 from a conservative normal-tail bound on the outcome.
+  11. Shared edits: the properties module joins `UNCOMMITTED_MODULES` and `SYNTHETIC_MODULES`,
+      with nine witness rows in `clause-bindings.csv`; the binding search needed a 2,000-draw
+      synthetic budget on A31, P and UW (at 200 draws G0 always fails, so G2 never decides alone).
+  12. Bootstrap replicate columns draw from their own stream seed, so the bootstrap does not move
+      the other arms' draws.
+  13. Band coverage is reported, a t-referenced replicate band, not gated.
+  14. Levers change only by a declaration edit plus a re-pilot, before any verdict.
+  15. No `--shard`: one runner's share (about 12 h) is under 24 h.
+
+## 2026-11-30: S1 design-review remediation
+
+- Commit cf83f210d (pushed) resolves design-review.md: 8 of 8 findings fixed, none
+  rejected. The resolution table is appended to design-review.md, and s1-declaration.md is
+  updated. Not run; `PILOT_READ = False`.
+- Further deviations, each with its reason:
+  16. Per-cell R. `SIZED_REPLICATES` replaces the single `PROPERTY_REPLICATES`, which is now
+      the floor, and `R_CAP` rises to 40,000. Reason: B1. A correct arm centres below c4
+      (oracle 0.972 at df 15; A15 (L) 0.957; A31m (R) JKn 0.952), so a family R sized at c4
+      false-reds about 0.9 of the time.
+  17. The sizing rule is each cell ≥ 0.90 at the plug-in centres, then the weakest cell steps
+      until the family false-red chance is ≤ 0.25 (declared `FAMILY_FALSE_RED_CEILING`). This
+      replaces the family-pass ≥ 0.95 rule at c4 and follows the guide's "Calibration budgets
+      across arms" route for small pilots. At the planned centres the false-red chance is
+      0.245.
+  18. The red reading's reference is the arm's pilot plug-in centre, not 1 (the guide) and not
+      c4 (rev 6). Reason: S1. The law's oracle ratio and the in-sample fit effect both sit
+      below 1 for a correct variance. It is read per arm, not per layout and type, because the
+      layout oracle (0.972 at L15) would still send A15 (L) reds to defect suspect.
+  19. The df-floor move fires only on a calibration failure. A new A31m (R) clause reads A31's
+      (L) arms. Reason: S1.
+  20. The withheld rule is the one-sided 99% binomial quantile at rate 0.015 (12 of 400), not a
+      zero-tolerance upper end. Reason: S3.
+  21. (L) Fay and JKn on two-PSU-per-stratum cells are declared identities of (L) BRR, published
+      but not counted in the sizing. Reason: N1.
+  22. The declared primary refuses before the pilot is read. Reason: N2.
+  23. The budget excludes the pilot (`BUDGET_CPU_HOURS` 79 for 62.6 CPU-h of work;
+      `PILOT_CPU_HOURS` 5.3). Reason: N3.
+  24. The SE-ratio SD is the larger of the formula's and the oracle influence SD. Reason: N4.
+- Validation: the design test 43 passed; the design, driver and line-ending tests 1,241 passed; the property differential slice 74 passed (9 of 9 clauses still bound); TestDeclaredRules, TestPropertyDifferential, provenance, docs_map and property_loops 225 passed; ruff (whole tree) and mypy on the S1 files clean. The revised pilot was smoked at 2 draws on all cells (200 oracle draws), 4 draws on 5 cells and 80 draws on A15 and A31m (4,000 oracle draws); all ran. The primary smoke ran through `regenerate.py --replicates 2` and failed only the expected gates.
+
+## 2026-11-30: S1 design-review-2 remediation
+
+- Commit e24432a2b (pushed) resolves design-review-2.md: 7 of 7 findings fixed (B1, S1 to
+  S3, N1 to N3), none rejected. The resolution table is appended to design-review-2.md, and
+  s1-declaration.md is updated. Not run; `PILOT_READ = False`. No estimator code under `src/`
+  changed, and no defect was found there.
+- Further deviations, each with its reason:
+  25. Sizing on the predictive pass, Phi((1.07 - h - c)/tau) - Phi((0.93 + h - c)/tau) with
+      tau = hypot(sd, se_c). Reason: B1. The plug-in pass treated the pilot's centre as exact.
+      A centre near a band edge with SE 0.007 to 0.017 overstated the pass.
+  26. Extended pilot (`PILOT_PLAN`): the A cells read their variance factor from 4,000 shared-point
+      (L) draws, A31m from 40,000 (L) draws plus 2,000 per (R) type, the single-part cells from
+      1,600, and the oracle from 160,000 draws per layout. Reason: B1. This brings the binding
+      centre SEs to about 0.004 (`CENTRE_SE_TARGET`). The shared point is checked to 1e-8.
+  27. `FAMILY_FALSE_RED_CEILING` is 0.10, reached by a greedy step (the largest gain in log pass per
+      CPU second, stopping when nothing gains). The family step runs only when every cell is sized.
+      Reason: S3. At the planned values the false red is 0.0997.
+  28. The red reading's reference is the layout and type's oracle ratio with a per-class fit
+      allowance (in_sample 0.025, misspecified_refit 0.04, cross_fit 0.025; sources in
+      `FIT_ALLOWANCES`). This replaces deviation 18. Reason: S1. The arm's own plug-in centre
+      contained the arm's own fit factor, so a defect moved its own reference. The pilot's
+      stop rule fires when a fit factor's 99% interval lies wholly outside 1 ± a, not when its
+      point does. Reason: a point rule would stop on pilot noise alone.
+  29. The df-floor clause compares with the reference's lower 99% bound,
+      oracle (1 - a) - 2.576 se_oracle, and reads red rows only (a green row is never a
+      calibration failure). Reason: B1.
+  30. Two new mutation controls, each with its power checked. The first is
+      `fay_with_one_minus_rho` (a real design, expected ratio sqrt(1 - rho), below 0.8). The
+      second is the A31m (L) arm under misspecification, promoted from a diagnostic to a control
+      for the (R) refit path (paired with (R) BRR, above 1.2). `DIAGNOSTIC_PAIRS` and
+      `DIAGNOSTIC_GROUPS` are removed. Reason: S1 and N3. Clause binding is 11 of 11.
+  31. `PILOT_ROUTE` declares the statuses sized, extend and diagnose. It declares the extension
+      (`--extend DIR --cells CELL`, doubling, capped at `EXTENSION_FACTOR_CAP` = 4 times the
+      plan), the diagnosis outcomes and the merge rule. Reason: S2. `extend` had no exit.
+  32. The summary column `expected_se_ratio` (c4) is replaced by `reference_se_ratio` and
+      `reference_allowance`. Reason: N1.
+  33. The oracle Monte Carlo writes its chunk raw moments (`pilot-oracle-moments.csv`), and the
+      post-pilot test rebuilds the summary from them and recomputes chunk 0. Reason: N2.
+  34. A31m joins `DIFFERENTIAL_DESIGN_CELLS`, and `_aligned` cuts paired cells to the shorter
+      requested range before pairing. Reason: the A31m control needs a binding witness. The
+      extended plan gives A31m's parts unequal counts, which broke the pairing on the pilot
+      smoke ("20 of 400 replications").
+  35. No `--shard`. The run is 88.3 CPU-h of work (budget 111 with margin), under the declared
+      `ONE_RUNNER_WORK_CEILING` of 90, so it fits one 4-vCPU runner in about 23 h. That is tight.
+      The post-pilot test fails if the re-sized work exceeds 90 without a shard. The pilot is
+      13.8 CPU-h of work (`PILOT_CPU_HOURS` 17.4).
+- Validation:
+  - The design test passed 51.
+  - The design, driver and line-ending tests passed 1,250.
+  - The property differential slice passed 76, with 11 of 11 clauses bound.
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map and property_loops passed
+    225.
+  - Ruff (whole tree, check and format) and mypy on the S1 files are clean.
+  - The extended pilot was smoked at 4 draws on every cell with 2,000 oracle draws, and an A31m
+    extension doubled its counts. Both exited 0.
+  - The primary smoke (`regenerate.py --replicates 2`) failed only the gates expected at 2
+    replicates.
+
+## 2026-11-30: S1 design-review-3 remediation and the X129 default library
+
+- Commit f38af531a (pushed) resolves design-review-3.md: 7 of 7 findings fixed (S1 to S3,
+  N1 to N4), none rejected. The same commit applies the X129 learner policy to config B, which
+  keeps its ensemble. The resolution table is appended to design-review-3.md, and
+  s1-declaration.md is updated. Not run; `PILOT_READ = False`. No estimator code under `src/`
+  changed.
+- Further deviations, each with its reason:
+  36. `R_CAP` is 60,000. Reason: S1. A15 and A31m sat at the 40,000 cap with no headroom.
+  37. New `power_fallback` status and red-reading clause. A cell that misses the sizing rule
+      on power alone runs at its count and keeps its gate. Its designed pass and the family
+      false red are stated (`POWER_FALLBACK_PASSES`, `STATED_FAMILY_FALSE_RED`). Its red row is
+      a power-shortfall red: not a defect suspect, and it moves no df floor. `diagnose` now
+      means only a fit factor outside its allowance. Reason: S1 and the coordinator's decision.
+      The fallback also covers a cell whose extension is exhausted with its SE still above
+      tolerance, because the predictive pass already carries that SE.
+  38. The family step takes no step that would carry a shard past 90 CPU-h. Reason: with a
+      family-only miss, the greedy step could otherwise push every cell to the cap.
+  39. `--shard i/2` and `--merge`, partitioned by cell (`SHARD_PLAN`: 45.4 and 42.8 CPU-h of
+      work). Reason: S2. The "disjoint, declared seed streams" are each shard's (stream, cell,
+      replicate) labels. Seeds stay functions of the key, so the merge is byte-identical to an
+      unsharded run; a per-shard stream would have made the results depend on the shard
+      count. The merge fits only the primary. The 90 CPU-h ceiling is checked per shard.
+  40. The extension trigger is the SE alone: above 1.25 times the cell's planned SE, whether or
+      not the cell is sized. `CENTRE_SE_TARGET` is removed. Reason: N2. A trigger that depends
+      on the centre's value is optional stopping.
+  41. The fit factor's SE is a joint bootstrap over the shared-point draws (N3); the
+      allowances' sources are stated with their SEs and limits (N1); the committed pilot
+      files' hashes enter `CONFIGURATION` and so the manifest (N4).
+  42. Config B keeps its ensemble, and the arm certifies no learner. No registration string
+      names a learner class: the config descriptions key the configuration, and config A is
+      described as the correctly specified arm. Reason: the X129 decision (plans
+      guide/decisions.md, X129 Path B, 2026-11-29; rows/X129/assessment.md) and guide/studies.md
+      #1107, which allows the default library but requires it only at no more cost. Seconds per
+      fit, same cells, same machine, single-threaded:
+
+      | cell | B15 | B31 | B63 | S3 | U | P | R0 |
+      | --- | --- | --- | --- | --- | --- | --- | --- |
+      | default library | 10.12 | 12.99 | 17.63 | 16.39 | 29.19 | 13.02 | 37.92 |
+      | ensemble | 0.70 | 2.31 | 3.90 | 0.89 | 1.74 | 1.80 | 7.30 |
+
+      The default library would have made the run 347.6 CPU-h (budget 435) on five shards and
+      the pilot 56.2 CPU-h (budget 70.3). A first pass switched config B to it; the switch is
+      reverted, and `FIT_SECONDS` keeps its committed values, which the re-timing matches.
+  43. The refit-path control has a deliberate-mutation witness: the refit's learners are frozen
+      to the full-sample fits on 12 A31m draws. The ratio reads 0.94 mutated and 1.39
+      unmutated. Reason: S3.
+- Budgets: the run is 88.4 CPU-h of work (`BUDGET_CPU_HOURS` 111); the shards are 45.4 and
+  42.8 CPU-h; the pilot is 13.8 CPU-h of work (`PILOT_CPU_HOURS` 17.4). The family false-red
+  chance at the plan is 0.0987, with no fallback cell.
+- Validation:
+  - The design test passed 54 and the shard test 6; with the driver and line-ending tests, 1,259
+    passed.
+  - The property differential slice passed 76, with 11 of 11 clauses still bound.
+  - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map, property_loops and the
+    continuous_time_longitudinal shard tests passed 231.
+  - Ruff (whole tree, check and format) and mypy on the S1 files are clean.
+  - A real 2-shard smoke (`--replicates 2`, 20 and 28 keys) merged with exit 0, reusing all 48
+    checkpoints. An earlier 5-shard smoke under the default library also merged. Its first
+    merge was correctly refused: the tree had changed under two shards, and the resume key
+    holds the git state.
+  - The primary smoke failed only the gates expected at 2 replicates.
