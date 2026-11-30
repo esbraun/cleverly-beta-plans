@@ -198,3 +198,48 @@ Plan amendments needed:
 - (k) Minor 2's adaptive-arm statements.
 - (l) Minor 7's Donsker-marker note for `CellMeans`.
 - (m) Quote `plug_in_with_joint` in step 1 (nit 4).
+
+## 2026-11-30 PR 4c addendum: V-cf's joint stop diagnosed; V-cf moves to n = 16,000
+
+Commits a2458b49 (the size-diagnostic driver, `--size-diagnostic SCENE N DRAWS`, on its own `vdiag` stream), 425cba27 (the declaration change and the n = 16,000 diagnostic rows `v_cf-n16000-*`) and 8f109395 (V-cf's pilots at the new n, `vcf16k-*`). Pushed; head 8f109395.
+
+1. **Exact check.** I compared V-cf's 2,000 extended-pilot draws at n = 4,000 against law V's exact efficient-influence-curve SD (`laws.efficient_sd("V", node)` / sqrt(n), the same curve the design test uses):
+
+   | coefficient | mean SE / EIF SD | empirical SD / EIF SD | SE / SD |
+   | --- | --- | --- | --- |
+   | a1 intercept | 1.031 | 1.048 | 0.984 |
+   | a1 W | 1.031 | 1.066 | 0.968 |
+   | a2 intercept | 1.044 | 1.078 | 0.969 |
+   | a2 L2 | 1.044 | 1.032 | 1.012 |
+   | a2 A1 | 1.040 | 1.055 | 0.986 |
+
+   The reported SE is above the exact EIF SD on every row, never below it. So the curve and its variance are not wrong, and there is no bug to find. The exact EIF correlation matrix matches the empirical one to 0.03, and the mean reported one (150 refits) to 0.03.
+
+   The shortfall is finite sample: the estimator's SD exceeds the EIF SD by 3-8%, and the variance estimate carries only part of that.
+2. **Node-3 sparsity explains it.** Over 50 draws at n = 4,000:
+   - About 1,714 units are at risk at node 3.
+   - About 8 of the 64 (W, A1, L2, A2, L3, A3) history cells hold fewer than 10 of them. The smallest holds 2.7 on average, and is sometimes empty.
+
+   With ten folds, a fold's training rows often miss such a cell, and `CellMeans` then falls back to the overall mean (review nit 3). That is the second-order term. At n = 16,000 the cells are four times fuller.
+3. **n = 16,000.** 2,000 draws on the `vdiag` stream, 1,254 s at -n 3:
+   - SE / EIF SD is 1.007-1.010 and SD / EIF SD is 0.977-1.030.
+   - The SE ratio is 0.980-1.031 and the joint coverage 0.946.
+   - The Wald coverage with the empirical covariance is 0.945.
+   - The 400-draw first cut read SE ratio 0.958-1.045 and joint coverage 0.9425.
+
+   The shortfall closes with n, as a second-order term should.
+4. **Decision: V-cf is declared at n = 16,000** (`N_V`). This is a design change, which plan 5.4 allows; raising R is not.
+   - Cost: about 1.9 CPU-s a fit against 0.72. At R = 4,400 that is 2.3 CPU-h (+1.4). The pilot costs 0.2 CPU-h and the extended pilot 1.1.
+   - The design test now asserts that V-cf alone has n = N_V = 16,000.
+   - The n = 4,000 V-cf rows in `extpilot-*` are kept as history and superseded by `vcf16k-*`.
+5. **V-cf pilots at n = 16,000.**
+   - Plain, 400 draws, 279 s: SE ratio 0.957-1.036, joint 0.955. The cell extends, as every cell does.
+   - Extended, 2,000 draws, 1,347 s, no failed fit:
+     - SE ratios 0.984-1.001; largest bias 0.038 SD; minimum coefficient coverage 0.943.
+     - Joint coverage 0.937. Its confirmation-level interval is 0.922-0.950, so it is not confirmed.
+     - The plug-in with the joint row is 0.942, against 0.108 at n = 4,000.
+     - Step 4 over V-cf's rows: c-hat 0.514, max c_j 0.533.
+
+   No stop fires. Pooled over the two independent 2,000-draw runs at n = 16,000, joint coverage is 0.9415, where the joint row passes R = 4,400 with 0.999. At 0.937 alone it passes with 0.959.
+
+Plan amendment (j): V-cf runs at n = 16,000 for the finite-sample reason above, with the cost in the 5.6 table.
