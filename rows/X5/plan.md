@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.8, 2026-11-30
+Rev 8.9, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -1331,7 +1331,7 @@ wrong versions. Theory conditions stay: every study fit is cross-fitted, the des
 analyses, and the in-sample and three-arm fits stay experimental (open question 5).
 
 The label does not depend on the learners. A cross-fitted fit reads `supported` whatever learners
-fill its slots, the default Super Learner included (3.3), because the library tracks only the
+fill its slots, the default Super Learner included (3.4), because the library tracks only the
 fundamental parts of an estimator and not its nuisance estimators (`guide/decisions.md`, 2026-11-30,
 decided 2026-11-29). The claim is conditional on the nuisances: the interval is validated with
 correctly specified nuisances and holds under [1] Theorem 3's rate conditions, which a user checks
@@ -2245,20 +2245,22 @@ The grid of 5.2 is a weighted set of cells (w, a, z, m1, m2 node) with E[Y | cel
 pseudo-regression is the weighted least-squares fit over cells, with cell masses as weights, of the
 correctly specified class of 5.3 (per-arm on the true features; for IPSI Δs and q2, pooled on the
 W-only features of 5.4): its limit is the projection onto the true-feature span, which equals the
-exact conditional mean whenever the cell is consistent (`limits86.py`, `limits86_ipsi.py`). The
-q3 Lemma-1 arm's u is the one-feature fit of 5.3, per block (a', a*) and z, at the cell's nuisance
-limits, whose limit is the
-exact conditional mean of its target; a wrong
-learner's limit is its weighted fit over cells. The population TMLE runs the estimator of 2.3 on the
-grid without cross-fitting. Each tilt solves its weighted score by Newton in an lstsq basis with
-backtracking on the quasi-log-likelihood, as `_newton_logistic` does, and every reported cell has
-every tilt score below 1e-10. The static denominators g, h and r, and the IPSI denominators h and r,
-are truncated at 5/(√n log n) = 0.0147 (n = 2000). The IPSI loop runs full solves per pass until
-every score is below 1e-10. The estimate is the substitution of 2.3. Its limit minus the truth, over
-the efficient SD at n = 2000, is each "limit" of section 5. The SD is √(E[Dno² + H² Var(Y | ·)] /
-2000) at the truth, where D = Dno + H (Y − b). Power is Φ(|ψ|/SD − 1.96) + Φ(−|ψ|/SD − 1.96). Every
-limit of 5.3 and 5.4 uses the 16 × 20 grid (W1, W2 nodes × M2 nodes); the g cells' IPSI loops take
-up to 218 passes there. The g_slow ladder and the rate-separation table of A.3 use a 12 × 16 grid.
+exact conditional mean wherever b and q are correct, since the pseudo-outcomes' conditional means
+are then the true pseudo-regressions. Where b or q is wrong (the b-wrong and q3 cells, consistent or
+not) the limit is the projection, not the conditional mean, and the limits of 5.3 and 5.4 are taken
+there (`limits86.py`, `limits86_ipsi.py`). The q3 Lemma-1 arm's u is the one-feature fit of 5.3, per
+block (a', a*) and z, at the cell's nuisance limits, whose limit is the exact conditional mean of
+its target; a wrong learner's limit is its weighted fit over cells. The population TMLE runs the
+estimator of 2.3 on the grid without cross-fitting. Each tilt solves its weighted score by Newton in
+an lstsq basis with backtracking on the quasi-log-likelihood, as `_newton_logistic` does, and every
+reported cell has every tilt score below 1e-10. The static denominators g, h and r, and the IPSI
+denominators h and r, are truncated at 5/(√n log n) = 0.0147 (n = 2000). The IPSI loop runs full
+solves per pass until every score is below 1e-10. The estimate is the substitution of 2.3. Its limit
+minus the truth, over the efficient SD at n = 2000, is each "limit" of section 5. The SD is √(E[Dno²
++ H² Var(Y | ·)] / 2000) at the truth, where D = Dno + H (Y − b). Power is Φ(|ψ|/SD − 1.96) +
+Φ(−|ψ|/SD − 1.96). Every limit of 5.3 and 5.4 uses the 16 × 20 grid (W1, W2 nodes × M2 nodes); the g
+cells' IPSI loops take up to 218 passes there. The g_slow ladder and the rate-separation table of
+A.3 use a 12 × 16 grid.
 
 The own-SD pilot (`ownsd.py`) draws R data sets of n = 2000 from the closed-form law, sets each
 nuisance to its declared limit (the truth, the perturbed truth, or the wrong GLM's grid limit),
