@@ -37,8 +37,10 @@ reads the false-alarm rate on the correct law (split review 2, m2).
 - Run for the all-cause survival curve and, with the roles of event and censoring swapped, for the
   censoring curve. Both stay well defined under competing risks; only a per-cause check is refused,
   until a source defines a cause-specific censored PIT (split review M2). Ties follow Haider et
-  al.'s convention (a row with `d = c` counts as an event), so in the swapped run for the censoring
-  curve such a row counts as uncensored for censoring, and the plan states it (split review 2, m3).
+  al.'s convention (a row with `d = c` counts as an event). On step curves the event and
+  censoring indicators read the row's observed status, not a comparison of `S(d)` with `S(c)`; in
+  the swapped run a row observed as an event is a censored observation of the censoring time, and
+  the plan states it (split review 2, m3; split review 3, m3).
 - A Wald test of the vector of per-row bin contributions against `1/B`, with its empirical
   covariance (and the fit's clusters), on `B - 1` df. Haider et al.'s Pearson df does not hold once
   censored rows contribute fractions; the Wald form is this row's own proposal, derived and
@@ -60,8 +62,11 @@ The part starts with a derivation of a valid null (possibly a parametric bootstr
 censoring law); if none holds, it is refused with that reason.
 
 **Part C, longitudinal and `continuous_longitudinal` (medium, gated on sources).**
-- `longitudinal` survival and hazard fits (LTMLE and SDR): discrete hazards give a PIT with atoms,
-  so the plain test would reject a correct model. A randomized PIT for discrete forecasts (Czado,
+- `longitudinal` fits: the event model where a hazard is fitted (hazard `LTMLE`, `SurvivalCTMLE`
+  and `SurvivalDRTMLE`; SDR, IPSI and iterated-mean `LTMLE` fit no hazard, refusal H12), and the
+  censoring model for every TMLE in the family. The plan settles the conditioning set when
+  covariates are measured after baseline (split review 3, M2). Discrete hazards give a PIT with
+  atoms, so the plain test would reject a correct model. A randomized PIT for discrete forecasts (Czado,
   Gneiting and Held 2009, *Biometrics*, not yet read) is the candidate.
 - `continuous_longitudinal` event and censoring intensities given a time-varying history: the
   time-rescaling (compensator) form (Brown et al. 2002, *Neural Computation*, not yet read) is the
@@ -72,7 +77,9 @@ censoring law); if none holds, it is refused with that reason.
 
 ## Scope of estimators
 
-TMLE estimators only (LTMLE, SDR and the continuous-time TMLEs). The 2026-11-14 decision says no
+TMLE estimators only (`LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI` for the
+censoring model, and the continuous-time TMLEs). Sequential g-computation and IPW refuse with
+`API_REDIRECTION`. The 2026-11-14 decision says no
 new work extends a non-TMLE estimator; Eric confirmed on 2026-11-30 that it covers validation tools (`guide/decisions.md`).
 The parametric g-formula takes only fixed nuisances, so a learner tool has nothing to read there.
 

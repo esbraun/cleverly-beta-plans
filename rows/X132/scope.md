@@ -34,7 +34,9 @@ SMDs with no interval.
   calibration error (eq. (1)) as a descriptive size. On a clipped fit the test reads the unclipped
   weight and names the clip.
 - **Tested balance.** `P_n[(1{A = a}/pi_hat - 1) h(W)]` for declared functions `h`, with
-  intervals and a Bonferroni family, giving `covariate_balance` and `balance_over_time` an interval.
+  intervals and a Bonferroni family, giving `covariate_balance` and `balance_over_time` an interval
+  on TMLE fits. The shipped SMD tables keep their reach (`sensitivity/balance.py:649-679`); only
+  the new intervals, the family and the inverse-weight test are TMLE-only (split review 3, M1).
 - **Rules stated in the plan:** repeated cross-fitting (all repeats pooled, or the first, as
   `covariate_balance` reads today), and fits with declared `treatment_probabilities` (no learner, so
   the test reads the declaration and says so).
@@ -51,7 +53,7 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 
 - **Part A, `point`** (propensity, missingness, intermediate) for TMLE, CV-TMLE, CTMLE and DRTMLE.
 - **Part B, `longitudinal`** (per node treatment, censoring and competing mechanisms, and the
-  cumulative product) for LTMLE, SDR and IPSI. The cumulative-product identity is not the
+  cumulative product) for `LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI`. The cumulative-product identity is not the
   single-score binned identity of sec. 2.2 and is derived in Part B's plan (split review m2).
 - **Part C, the rest:** `continuous_survival` (treatment and censoring survival),
   `continuous_longitudinal` (treatment at each visit and censoring; its record keeps no per-row
@@ -63,8 +65,9 @@ every row and mechanism; the part adds what is missing or refuses with that reas
 
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
 SNMM, sequential g-computation, IPW and the parametric g-formula); Eric confirmed on 2026-11-30
-that it covers validation tools (`guide/decisions.md`). So `structural` and the non-TMLE longitudinal methods are
-refused with `API_REDIRECTION`, and `parametric_gformula` is excluded in any case (fixed nuisances only).
+that it covers validation tools (`guide/decisions.md`). So the new readings refuse on
+`AdaptiveIPTW`, `SequentialIPW`, sequential g-computation and the SNMM with `API_REDIRECTION`, and
+`parametric_gformula` is excluded in any case (fixed nuisances only).
 
 ## What it cannot show
 

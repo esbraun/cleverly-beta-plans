@@ -33,7 +33,8 @@ user's own data.
 
 ## Refused or out of scope
 
-In-sample fits (the test is conditional on out-of-fold nuisances); non-linear or sequential
+TMLE estimators only (`guide/decisions.md`, 2026-11-30): `AdaptiveIPTW` refuses with
+`API_REDIRECTION` (split review 3, m1). In-sample fits (the test is conditional on out-of-fold nuisances); non-linear or sequential
 targets (no read source covers sequential products); weighted fits, until derived. An MTP shift
 functional is a later extension (the paper's sec. 1 class (i)).
 
@@ -47,14 +48,17 @@ functional is a later extension (the paper's sec. 1 class (i)).
    inherits the paper's conditional-bias statement (the targeting step changes the remainder by
    `O_P(n^{-1/2}) ||g_hat - g||`, to be shown); that the `K` per-fold statistics of a cross-fitted
    fit combine, given the paper's single split; and that the two arms' `Bias_k` combine for a
-   contrast. **Exit:** if the derivation fails, the row is parked with the reason, or ships for the
-   one-step form only if Eric asks for that.
+   contrast. **Exit:** if the derivation fails, the row is parked with the reason. A one-step form
+   would describe an estimator the fit does not report, so it does not ship (split review 3, m1).
 
 ## Validation study
 
 - Level at the null boundary: a law built so that `CSBias = delta * SE` at the declared `delta`,
   because a parametric law sits deep inside the null and never tests the level Thm. 3.2 promises
-  (split review M4).
+  (split review M4). At the boundary only the upper tail of (3.7) is reachable, so the correct test
+  rejects at about `alpha/2`; the level verdict is a rejection rate at most `alpha`, with `alpha/2`
+  expected, and the mutation's cell is a rate near 1/2, distinguishable from `alpha/2` (split
+  review 3, m2).
 - Power: a law with deliberately slow learners (`k`-NN with a large neighbourhood in moderate
   dimension, so the rate sum falls below 1/2).
 - Each at `n = 5,000` and `50,000`.
