@@ -273,4 +273,4 @@ Part A; A3's plan revision starts from them.
 | m3 | Moot for Part A (the smoothing control and P-mem belong to cell 1). |
 | m4 | Moot for Part A (the L1 pilot paragraph belongs to cell 1). |
 | N1, N2, N3, N5 | Moot for Part A (cell 1 and the L2 search). |
-| N4 | Adopted for Part A: the study code is rewritten for cells 2 and 3, and `witness()` goes with cell 1's rules. |
+| N4 | Deferred to the cells 2 and 3 rewrite of the study code (corrected in rev 28, review 21 m3): `witness()` and the other cell 1 functions (`plasmode_sample`, `fidelity`, `q_delta`, `false_alarm_cap`, `agreement_floor`, `nominal_control`, `control_b_readable`) leave with it. |
