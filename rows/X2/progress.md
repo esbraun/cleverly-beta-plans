@@ -581,3 +581,8 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
   - docs_impact against `rows/X2/pr1-body-final.md`, and `nox -s docs`.
 - **PR body:** the GitHub body equals `rows/X2/pr1-body-final.md`. Its waivers clear docs-impact on the next push.
 - **On resume:** read CI on 53ae35e96 and fix any reds. If main moved again, merge it and run the targeted modules. Then admin-merge #951 as a merge commit and update TRACKER row 104. Then plan PR 2 (LTMLE, SDR, IPSI, binned survival, with study S2) per plan.md rev 6.1.
+
+## 2026-11-30 23:05Z PR 1 merged
+
+- Eric merged cleverly-tmle #951 at head 800f96338 (merge commit 54ff6300c) after the fifth main sync.
+- PR 2 (LTMLE, SDR, IPSI, binned survival, study S2) stays paused under Eric's 11-30 pause (release and studies only). On resume, plan PR 2 per plan.md rev 6.1 on a fresh `claude/project-thread-xe2yph` from main.
