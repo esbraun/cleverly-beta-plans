@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-11-30 | X11 (b2)(1) | the value of learned rules at more than two nodes (row 63; `rows/X11/` stays for row 63b) | #947 | 0116d85 |
 | 2026-11-30 | X81 | AdaptiveIPTW follow-ups | #893, #902, #910, #917, #919, #925, #936, #939, #940 | 74813d6 |
 | 2026-11-29 | X54 | Few-cluster intervals: parts (j), the stacked-family redeclaration, and (k), the arm-mean cells below the default floors | none | 2e67dd2 |
 | 2026-11-29 | X75 | Data-tuned policies beyond the shipped tuned caps | #901 | 9665088 |

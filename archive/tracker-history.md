@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X11 (b2)(1) (closed 2026-11-30)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 63 | X11 (b2)(1), the value of learned rules at more than two nodes (`LTMLE(regimens=LearnedRegimen())` at K nodes; studies `learned-regimen-ltmle-three-node` and `learned-regimen-ltmle-three-node-adaptive`, support row G66) | done 2026-11-30: cleverly-tmle #947 merged (main d298e201). Plan rev 10 `rows/X11/plan-b2.md` (plans #1098, #1147). Both studies passed every declared verdict; the adaptive study (every nuisance a data-adaptive sieve) reads calibration SE ratio 0.966 (99% 0.947 to 0.986), coverage 0.946, and joins G66's evidence with its limits as information | none | none |
+
+- 2026-11-30 19:3x: X11 (b2)(1) done: cleverly-tmle #947 merged (main d298e201) with `learned-regimen-ltmle-three-node` and its adaptive arm `learned-regimen-ltmle-three-node-adaptive` registered on G66. Row 63 archived on its own; `rows/X11/` stays for row 63b.
+
 ### X81 (closed 2026-11-30)
 
 | order | row | status | owner | next step |
