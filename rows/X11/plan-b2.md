@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 10, 2026-11-30
+Rev 10, 2026-11-30 (declaration commit cleverly-tmle `13038353`)
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part

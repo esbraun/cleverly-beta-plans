@@ -217,3 +217,28 @@ None of these changes a count, a seed, the law or a gate, so the sizing stands a
 Also changed after the review: the record seeds moved to 20272021 and 20272022, because 20272007
 draws a seed of `learned-rule-optimal-value`'s pilot label 20269193 (caught by that study's design
 test); the design test pins the refusal.
+
+## Re-review (2026-11-30, plan rev 10 as remediated)
+
+Scope: the remediation table above, the revised section 5b, the new design tests, `reference.{py,jsonl}`
+and the seed move to 20272021. The design test passes in full: 26 tests in 112 s.
+
+| # | resolved? | check |
+| --- | --- | --- |
+| 1 | yes | "What the arm tests, and what it does not" states the sieve class, the projection argument, the near-parametric error and the follow-up for a non-likelihood learner, and keeps the sieves out of any validation claim. |
+| 2 | yes | "Rates, per nuisance" matches my reading. The estimator's node-3 regression is inconsistent, the node-1 and node-2 targeting regressions are slow, and coverage rests on g and c. The `_Sieve` docstring agrees and no longer says B-spline. |
+| 3 | yes | `reference.jsonl` holds 200 rows, replicates 0 to 199. Recomputed medians: 0.0244, 0.0515, 0.0765. The pilot's medians are 1.639, 1.708 and 1.850 times these, as pinned. Label 20271997 is in `PILOT_LABELS`, so its seeds are checked against the declared ones. |
+| 4 | yes | `test_a_finer_scan_finds_the_same_breakpoints_and_value` uses a scan ten times finer, compares breakpoints at 1e-12 and the value at 1e-12, and requires more than 10 breakpoints, so it cannot pass vacuously. `test_rule_l4_catches_a_sieve_with_another_knot_rule` first shows the harness accepts the fit, then raises under `rate=0.25`. Both pass. The `config_context` is gone, which changes no result. |
+| 5 | yes | The family product 0.9496 and the about-0.05, all-low-side red chance are stated. |
+| 6 | yes | The tertile signature is recorded, with Wald coverage 0.938, 0.938 and 0.926; my 0.9385, 0.9385 and 0.926 agree. G66 keeps `point`, the owner row's content is named, and the threshold now reads "lower end below 0.93". |
+| 7 | yes | The registration paragraph requires the expected below-1 ratio, both coverages, the learner facts and the reference, and forbids "calibrated for adaptive learners in general". |
+
+**Seeds:**
+- 20272021 and 20272022 follow the declared rule.
+- `test_the_first_seed_candidates_were_refused` checks that every odd candidate from 20272001 up to the seed is refused: nine for clashing with another X11 study's seeds, and 20272007 for drawing a seed of label 20269193 of `learned-rule-optimal-value`'s pilot, regenerated the way that study draws it.
+- `RESAMPLING_SEED = SEED + 1` is pinned.
+- No count changes, and the seed move cannot move any reading.
+
+**New issues:** none that block. One information-only nit: a design-test fit emits the library's `SparseInfluenceWarning` (Kish 41). That is a diagnostic warning, not a solver warning, so it does not enter `solver_warnings`. No action is needed.
+
+**Re-review verdict: clean.**
