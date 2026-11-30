@@ -1,6 +1,6 @@
 # X99 plan: history-dependent treatment effects by targeted estimation
 
-Rev 6.4, 2026-11-30
+Rev 6.5, 2026-11-30
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit `0950da67`. Paths under `src/` and
@@ -410,8 +410,9 @@ any rate. A stage-B library whose limit $R_\infty$ misses $R_0$ leaves
 $\mathcal R_{\mathrm{pre}} = O_p(n^{-1/2})$: the point stays consistent, but the estimator then carries
 a $\hat\pi$-estimation term that the boxed curve omits. Under the X129 policy (`guide/decisions.md`, 2026-11-29)
 the support label states this rate condition as an assumption that the user checks with the
-library's learner-assessment tools; no study certifies a learner. The learned cell (N-dl) fits the
-default library and measures whether that default meets it on law N (section 5.3).
+library's learner-assessment tools; no study certifies a learner. The learned cell (N-sl) fits the
+study Super Learner to every nuisance on law N, stage B included, and is the adaptive arm of the
+claim; it certifies no learner (section 5.3).
 
 The empirical-process term $(P_n - P_0)$ of the difference between the estimated and the limiting
 curve is controlled as in the shipped construction
@@ -590,7 +591,7 @@ values, no interval), `provenance`, `simultaneous`, `estimator` (the template, f
 - `src/cleverly/_support.py`: `blip_key` and `classify_blip_fit`, modelled on `structural_key` and
   `classify_structural_fit` (`_support.py:1625-1690`, `:2537-2585`).
 - `src/cleverly/_support_rows.py`: rows `G66.*` (next free id after G65; check at implementation),
-  modelled on `G42` (`_support_rows.py:5954-6008`), added with the registered study (PR 4).
+  modelled on `G42` (`_support_rows.py:5954-6008`), added with the registered study (PR 4d).
 - `src/cleverly/assessment.py`: family `"blip"` in `_FAMILY_METHODS` (`assessment.py:350-363`) with
   method `"tmle"`, and its capability rows (section 6), modelled on the structural rows
   (`assessment.py:668-760`).
@@ -672,124 +673,191 @@ comparator-backed against EconML `DynamicDML`
 
 ### 5.2 Laws
 
-All are exact finite laws except N. Binary nodes unless stated; $W \sim$ Bernoulli(0.5); logistic
-conditionals as in `rows/X99/design_numbers.py` (`make`): $A_1 \mid W$; $C_1$; $L_2 \mid W, A_1$;
-$A_2 \mid W, A_1, L_2$; $C_2$; $L_3 \mid L_2, A_2, A_1$; $A_3 \mid L_3, A_2$; $C_3$; and
-$\mathrm{logit}\,P(Y = 1) = -0.6 + 0.5W + 0.6L_3 + A_1(0.4 + 1.2W) + A_2(0.5 + 0.9L_2A_1 - 0.6L_2 + 1.5W)
-+ A_3(0.3 + 0.5L_3)$. Features: node 1 $(1, W)$; node 2 $(1, L_2, A_1)$; node 3 $(1, L_3)$. Weight
-$w = 1 + 0.5W$ at every node.
+Every law is an exact finite law except N. Nodes are binary unless stated, and $W \sim$ Bernoulli(0.5). The logistic conditionals are those of `rows/X99/design_numbers.py` (`make`): $A_1 \mid W$; $C_1$; $L_2 \mid W, A_1$; $A_2 \mid W, A_1, L_2$; $C_2$; $L_3 \mid L_2, A_2, A_1$; $A_3 \mid L_3, A_2$; $C_3$. The outcome is
+
+$\mathrm{logit}\,P(Y = 1) = -0.6 + 0.5W + 0.6L_3 + A_1(0.4 + 1.2W) + A_2(0.5 + 0.9L_2A_1 - 0.6L_2 + 1.5W) + A_3(0.3 + 0.5L_3)$.
+
+The features are $(1, W)$ at node 1, $(1, L_2, A_1)$ at node 2 and $(1, L_3)$ at node 3. The weight is $w = 1 + 0.5W$ at every node. `tests/studies/blip_projection_laws.py` holds every law, truth and sampler. The design test recomputes each number this section quotes from it.
 
 | law | what differs | declared nodes | truth (node 2) |
 | --- | --- | --- | --- |
-| P | no censoring at node 1; censoring at nodes 2 and 3 (after or at $t$ for $t \le 2$) | 1, 2 | $\beta_2 = (0.2200, -0.0355, -0.0513)$, $\beta_1 = (0.0903, 0.2071)$; at $w = 1$, $\beta_2 = (0.1968, -0.0381, -0.0222)$; the blip is not in the span ($W$ drives it) |
-| P0 | P without censoring (`make(cens=False)`), for `StructuralNestedMean`, which refuses censored data | 1, 2, 3 | $\beta_2$ as P (censoring at or after $t$ moves no truth); the SNM limit from the law module |
-| Q | P plus informative censoring at node 1, $P(C_1 = 1) = \mathrm{expit}(2 - 2W + 1.5A_1)$ (80% retained) | 1, 2, 3 | $\beta_2$ as P; the complete-case $\beta_2$ (weights $w^{\mathrm{obs}}$ only) is biased by $(-0.035, 0.002, 0.035)$, $(-0.64, 0.03, 0.59)$ SD at $n = 4000$ |
+| P | no censoring at node 1; censoring at nodes 2 and 3 (after or at $t$ for $t \le 2$) | 1, 2 | $\beta_2 = (0.2200, -0.0355, -0.0513)$ and $\beta_1 = (0.0903, 0.2071)$. At $w = 1$, $\beta_2 = (0.1968, -0.0381, -0.0222)$. The blip is not in the span, because $W$ drives it |
+| P0 | P without censoring (`make(cens=False)`), for `StructuralNestedMean`, which refuses censored data | 1, 2, 3 | $\beta_2$ as for P, since censoring at or after $t$ moves no truth; the SNM limit comes from the law module |
+| Q | P plus informative censoring at node 1, $P(C_1 = 1) = \mathrm{expit}(2 - 2W + 1.5A_1)$ (80% retained) | 1, 2, 3 | $\beta_2$ as for P. The complete-case $\beta_2$ (weights $w^{\mathrm{obs}}$ only) is biased by $(-0.035, 0.002, 0.035)$, which is $(-0.64, 0.03, 0.59)$ SD at $n = 4000$ |
 | K | P with $A_2$ three-level (multinomial logistic), reference level 0 | 1, 2 | two level blocks, from the law module |
-| S | linear-probability conditionals for $L_2, L_3, Y$ chosen so every blip is exactly linear in its features; no censoring (SNM refuses censoring) | 1, 2, 3 | the SNM coefficients; the design test asserts that changing $w$ moves no coefficient beyond 1e-12 |
-| V | survival version of P: $Y_s$ absorbing after $C_s$, report the risk at node 3 | 1, 2 | from the law module |
-| R, Rq, Ec, El3 | specified in `tests/discrete_law_blip.py` (PR 3; `progress.md` 2026-11-30 PR 3): R a repeated outcome whose features read $Y_1$; Rq R with censoring at node 1; Ec El with a competing cause; El3 El declared at node 3 with $A_3$ reaching $Y_3$, with and without events at node 2 | 1-3 | from the law module |
-| N | $W_1 \sim U(-1, 1)$ continuous with $W_2$ binary, $K = 2$, $\sin(\pi W_1)$ and $W_1^2$ terms in $Y$ and $A_2$; informative censoring at node 1, $\mathrm{logit}\,P(C_1 = 1) = 2 - 1.5W_2 + 1.5A_1 - W_1^2$, so stage B runs at node 2 with learned regressions; features node 1 $(1, W_2)$, node 2 $(1, L_2, A_1)$ | 1, 2 | Gauss-Legendre over $W_1$ (200 points, exact to 1e-12) |
+| S | linear-probability conditionals for $L_2, L_3, Y$, chosen so every blip is exactly linear in its features; no censoring (SNM refuses censoring) | 1, 2, 3 | the SNM coefficients. The design test asserts that changing $w$ moves no coefficient beyond 1e-12 |
+| V | the survival version of P: $Y_s$ is absorbing after $C_s$. The fit reports the risk at node 3 only (`horizons=[3]`); the law module keeps horizons 2 and 3 for PR 3's tests | 1, 2 | from the law module |
+| R, Rq, Ec, El3 | specified in `tests/discrete_law_blip.py` (PR 3). R has a repeated outcome whose features read $Y_1$. Rq is R with censoring at node 1. Ec is El with a competing cause. El3 is El declared at node 3, with $A_3$ reaching $Y_3$, with and without events at node 2 | 1-3 | from the law module |
+| N | $W_1 \sim U(-1, 1)$ and $W_2 \sim$ Bernoulli(0.5), $K = 2$, with the conditionals below; informative censoring at node 1, so stage B runs at node 2 with learned regressions | 1, 2 | Gauss-Legendre over $W_1$: $\beta_1 = (0.0976, 0.1678)$, $\beta_2 = (0.1283, -0.0188, 0.0459)$; 200 and 400 points agree to 7e-16 |
+
+Law N's conditionals (all logistic):
+
+- $A_1$: $-0.3 + 0.6W_2 + 0.5W_1$.
+- $C_1$: $2 - 1.5W_2 + 1.5A_1 - W_1^2$, which retains about 81%.
+- $L_2$: $-0.2 + 0.5W_2 + 0.7A_1 + 0.4W_1$.
+- $A_2$: $-0.4 + 0.8L_2 + 0.5A_1 - 0.3W_2 + 0.5\sin(\pi W_1) + 0.6W_1^2$.
+- $C_2$: $2.2 - 0.6L_2 - 0.4A_2 + 0.3W_1$. This is censoring at the last node, which moves no truth.
+- $Y$: $-0.6 + 0.5W_2 + 0.4W_1^2 + A_1(0.4 + 0.8W_2) + A_2(0.5 - 0.6L_2 + 0.9L_2A_1 + 0.8W_2 + \sin(\pi W_1))$.
+
+The features are $(1, W_2)$ at node 1 and $(1, L_2, A_1)$ at node 2, with weight $w = 1 + 0.5W_2$. The node-2 blip reads $\sin(\pi W_1)$, which no feature holds. The stage-B target therefore reads it too, and the best quadratic misses it by 39% of its variance (`design_numbers.sine_miss`).
 
 ### 5.3 Cells, controls and the failures they target
 
-Every cell has its own named seed stream (`tests/studies/evidence/seeds.py`). $n = 4000$ for every
-gated row (one $n$ per study record), ten folds.
+**Common settings.** Every gated cell has $n = 4000$, except V-cf at $n = 16{,}000$ (below). All cells use ten folds except the learned cells, which use five.
+
+**Seed streams.** A cell is a *scene*: one sample stream of one law at one size, with the fits it runs on each draw. Each scene draws `stream_seed(STUDY, f"{stage}_sample", scene, r)` and folds on `stream_seed(STUDY, f"{stage}_fit", scene, r)`. The stage is `property` for the declared run, `pilot` or `extpilot` for the pilots, `vdiag` for a size diagnostic and `smoke` for the timing smoke, so no two stages share a draw. A paired scene reads its source's stream on purpose. SNM-S reads S-cf's draws, and SNM-P0's paired fit reads SNM-P0's. Each is a key of its own, so a failed `StructuralNestedMean` fit costs no gated row. The primary draws on `replicate_seed(STUDY, "p_crossfit", r)` under the record's publication seed. The ladder record has seeds of its own.
+
+**Exact-model-class learners.** Unpenalized saturated logistic GLMs separate at $n = 4000$ in rare regimen-follower cells of a fold, on every finite law. So:
+
+- The outcome and stage-B regressions use `CellMeans`, the weighted mean in each cell of the design. This is the saturated NPMLE. A cell of one label gives 0 or 1, which the targeting's shrink takes, and a cell a fold never saw predicts the overall mean.
+- The treatment and censoring mechanisms use main-terms `GLM()` (binomial, or multinomial on K). This is the exact model class of every mechanism of P, Q, K, S, V and P0.
+- S-cf uses the same learners. A binary outcome refuses an identity-link GLM, and a saturated fit contains the linear-probability regressions.
+- `StructuralNestedMean` takes `CellMeans` for its outcome and regression nuisances, and the main-terms GLM for treatment.
+- `CellMeans` is study code in `tests/studies/blip_projection.py`, not a library learner.
+
+**The learned cells.** N-sl and the ladder fit the study Super Learner with five outer folds; Eric chose this on 2026-11-30. Its members are:
+
+- For $\bar Q$ and the mechanisms: a main-terms logistic `GLM`; a degree-2 logistic `GLM` on the design with the square of every continuous column appended (`SquaresOfContinuous`, since `GLM(interactions=2)` forms products of distinct columns only, and law N carries $W_1^2$); and an early-stopped CatBoost.
+- For stage B (`pseudo_learner`, which also fits stage A's sequential regressions): the main-terms and degree-2 linear regressions, a cubic spline (`SplineTransformer`, knots $(-1, -0.5, 0, 0.5, 1)$, then `LinearRegression`), and the same booster as a regressor.
+- The booster is depth 3 with at most 300 trees at learning rate 0.08. It stops after 30 rounds without gain on a weighted 20% held-out split (stratified for a classifier), keeps its best iteration, and runs on one thread.
+- CatBoost comes from the `study` extra (`catboost>=1.2`, inside `dev`). No method imports it.
+
+The default library was priced at about 1,070 s a fit at $n = 4000$ (section 5.6), so the learned cell takes this library. It is the adaptive arm of an estimator study: it shows the estimator in the rate regime of section 2.6 and certifies no learner. N-sl is the adaptive arm of both G66.end_of_study and G66.pre_node_censoring. It runs stage A at node 1 with no pre-node stage, and stage B at node 2. G66.survival makes no adaptive claim.
+
+**What N-sl records.** Every N-sl and ladder row records its fit's nuisance RMSE against law N's exact conditionals: $g_1$; $g_2$ on the retained rows; the node-1 retention; and the node-2 outcome regression at the regimen's values. The summary publishes each cell's means, so a red row reads against its own nuisance errors.
+
+**The restored bound is a design check, not a claim.** It is rev 6.1's product-remainder bound, recomputed from committed 5-fold timing fits (`tests/studies/blip_projection_pilot/learned-bound.json`). By Cauchy-Schwarz,
+
+$B_k = 2\lVert e_k^\top M_t^{-1}\rVert\sqrt{p_t}\max w\,\lVert\hat Q - Q\rVert(\lVert\hat g_1 - g_1\rVert + \lVert\hat g_2 - g_2\rVert + \lVert\hat\pi - \pi\rVert)/(\min g_1\pi g_2 \cdot \overline{SE}_k)$.
+
+At the measured errors (0.015, 0.031, 0.022 and 0.050) and the law's positivity floor of 0.020, $B_k$ is 43-87 SD. **The bound does not hold**: it is too loose to vouch for the rate regime. N-sl's reading therefore rests on its pilot's measured bias and on the nuisance columns.
 
 | cell | law, learners | rows | reading |
 | --- | --- | --- | --- |
-| P-cf | P; saturated logistic `GLM`s (exact model class) | 5 coefficients + 1 joint Wald | calibration |
-| P-is | P; same, `n_folds=1` | 5 + 1 | calibration (the in-sample configuration needs its own row) |
-| Q-cf | Q; saturated `GLM`s | 7 + 1 | calibration (pre-node censoring) |
-| K-cf | K; saturated `GLM`s, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
-| S-cf | S; identity-link linear `GLM`s for $Y$, logistic mechanisms | 7 + 1 | calibration; and the SNM comparison below |
-| V-cf | V; saturated `GLM`s | 5 + 1 | calibration (survival) |
-| N-dl | N; the default library for every nuisance: `outcome_learner`, `treatment_learner`, `censoring_learner` and `pseudo_learner` all `None` | 5 + 1 | calibration with learned nuisances, pre-node stage included: the default-library arm that the X129 policy asks for where the claim covers adaptive fits (`guide/decisions.md`, 2026-11-29). It is not a learner study and certifies no learner. The stage-B target reads $\sin(\pi W_1)$ through $\gamma_2$, which the best quadratic misses by 39% of its variance on $U(-1,1)$ (`design_numbers.sine_miss`), so the cell exercises a learned stage B. The interval assumes the rate condition of section 2.6; whether the default library meets it on N is what this cell measures. A miss is a defect of a library default (the library's own burden under X129), reported as a bug, and the adaptive claim then reads `experimental` until the default is fixed. A misspecified stage B is D-R's question, gated on bias |
-| D-Q | P; main-terms logistic $\bar Q$ (wrong), saturated $g$ | 5 | bias within $\pm 0.10$ SD (99% interval): double robustness, $g$ right |
-| D-g | P; saturated $\bar Q$, main-terms logistic $g$ without $L_2$ (wrong) | 5 | bias within $\pm 0.10$ SD: $\bar Q$ right |
-| D-$\pi$ | Q; saturated $\bar Q$, $g$ and stage-B regressions; main-terms logistic $\hat\pi_{<t}$ for $C_1$ without $A_1$ (wrong) | 5 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness, $R$ right |
-| D-R | Q; saturated $\bar Q$, $g$ and $\pi$; main-terms linear stage-B regressions (wrong) | 5 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness, $\pi$ right |
-| C-later | P; P-cf learners; curve with later-node terms dropped (M4, a study-only variant) | 3 (node 2) | must fail: predicted SE ratio 0.10-0.11 |
-| C-pre | Q; complete-case stage B (M9: sub-panel means with weights $w^{\mathrm{obs}}$ only, no $1/\hat{\bar\pi}$, for both $b_n$ and $M_n$) | 2 (node 2 intercept, $A_1$) | must fail: bias $-0.64$ and $+0.59$ SD |
-| C-V | P; stage-A regressions on $\varphi_t$ only (M3) | 3 (node 2) | must fail: bias $(-0.96, 0.00, +0.52)$ SD (`design_numbers.cv_bias`; the design test asserts at least 0.3 SD on one row) |
-| C-untargeted | P; D-Q learners, initial plug-in $\varphi$-projection of $\bar Q_n$ without fluctuation | 3 (node 2) | must fail: bias from the main-terms limit (design test asserts at least 0.3 SD) |
-| SNM-S | S; `StructuralNestedMean` on the S-cf draws, its declared GLMs | 7 | related comparison: calibration of SNM on its own model, and paired difference to `BlipProjection` within $\pm 0.05$ SD |
-| SNM-P0 | P0, its own seed stream; `StructuralNestedMean` and a paired `BlipProjection` (P-cf learners) on the same draws | 6 (node 2: 3 SNM, 3 paired) | the paired `BlipProjection` rows are primaries (bias test against the projection truth); the SNM rows are descriptive: their mean against the law module's SNM limit, and the gap to the projection truth reported, not gated |
-| L-1000, L-2000 | N at $n = 1000$ and $2000$ | 5 each | reporting (separate records): bias $\times\sqrt n$ and SE ratio across the ladder |
+| P-cf | P; exact-model-class learners | 5 coefficients + 1 joint Wald | calibration. Also the primary's configuration |
+| P-is | P; same, `n_folds=1` | 5 + 1 | **reported, no verdict**. The in-sample SE is confirmed 3.0-3.5% low (see below) |
+| Q-cf | Q; exact-model-class learners | 7 + 1 | calibration (pre-node censoring) |
+| K-cf | K; the same, multinomial at node 2 | 8 + 1 (node 1: 2; node 2: 2 levels × 3) | calibration (categorical) |
+| S-cf | S; the same | 7 + 1 | calibration |
+| V-cf | V at $n = 16{,}000$; the same | 5 + 1 | calibration (survival) |
+| N-sl | N; the study Super Learner, five folds | 5 + 1 | calibration with learned nuisances, pre-node stage included |
+| D-Q | P; intercept-only $\bar Q$ and sequential regressions, right mechanisms | 1 robustness (node-2 intercept) + 4 bias | bias within $\pm 0.10$ SD (99% interval) |
+| D-g | P; right $\bar Q$, intercept-only treatment at every node | 1 + 4 | bias within $\pm 0.10$ SD |
+| D-$\pi$ | Q; intercept-only node-1 retention, the rest right | 2 (node-2 intercept, $A_1$) + 3 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness |
+| D-R | Q; intercept-only stage-B regressions (stage B alone, through a subclass hook), the rest right | 2 + 3 (nodes 2, 3) | bias within $\pm 0.10$ SD: pre-node double robustness |
+| C-later | P; P-cf's learners; the curve with later-node terms dropped (M4, a study-only variant) | 3 (node 2) | must fail as a `term_dropped_control`: SE ratio 0.10-0.11 (exact law: 0.105, 0.100, 0.100) |
+| C-pre | Q; complete-case stage B (M9) | 2 (node-2 intercept, $A_1$) | must fail: bias $-0.64$ and $+0.59$ SD |
+| C-V | P; stage-A regressions on $\varphi_t$ only (M3) | 1 (node-2 intercept) | must fail: the declared fit's exact limit is $(-0.45, +0.06, -0.04)$ SD, so only the intercept is declared |
+| C-untargeted | P; D-Q's learners; every node's initial regression carried forward with no fluctuation (a variant of `msm.fit_regimens_msm`) | 3 (node 2) | must fail: the exact limit is $(-0.79, +0.71, +1.04)$ SD |
+| SNM-S | S-cf's draws: `StructuralNestedMean` and S-cf's fit | 7 + 7 | reported: SNM's calibration on its own model, and the paired difference to `BlipProjection` |
+| SNM-P0 | P0: `StructuralNestedMean` | 3 (node 2) | reported against the law module's SNM limit |
+| SNM-P0 paired | SNM-P0's draws: `BlipProjection` with P-cf's learners | 3 (node 2) | bias within $\pm 0.10$ SD of the projection truth |
+| L-1000, L-2000 | N at $n = 1000$ and $2000$, N-sl's fit | 5 each | the separate `reporting` record `blip-projection-ladder` |
 
-The ladder is two-dimensional: of nuisances (exact model class P/Q/K/S/V, misspecified D-Q/D-g/D-$\pi$/D-R, learned
-N) and of $n$ for the learned law (1,000, 2,000, 4,000).
+The ladder is two-dimensional. One axis is the nuisances: exact model class (P, Q, K, S, V); misspecified (D-Q, D-g, D-$\pi$, D-R); and learned (N). The other is $n$ for the learned law: 1,000, 2,000 and 4,000.
+
+**Which D-\* rows are robustness evidence.** Exact-law consistency is blind to a nuisance that does not enter a row: the row reaches its truth whichever nuisance is wrong. So a D-\* row is a robustness row only where the limit with *both* nuisances wrong misses the truth by at least 0.3 SD at $n = 4000$.
+
+- With Q and g both wrong, node 2's intercept moves by $-0.67$ SD. Its L2 and $A_1$ rows move by 0.27 and 0.18 SD, and node 1's by 0.11 and 0.01 SD.
+- With $\pi$ and R both wrong, node 2's intercept and $A_1$ rows move by $-0.64$ and $+0.59$ SD. Its L2 row moves by 0.03 SD, and node 3's by 0.05 and 0.00 SD.
+
+Six rows are therefore in `double_robustness`. The other 14 are positive rows of `bias`, the same equivalence without the union band. Every single-wrong limit reaches the truth to 2e-12 or better. The design test computes each gap and asserts that the set of robustness rows is exactly the witnessed set.
+
+**C-untargeted against D-Q.** C-untargeted pairs with D-Q: the same intercept-only outcome, untargeted against targeted. That pairing is the witness of the targeting step. With an intercept-only outcome the untargeted node-2 blip is constant, so the L2 and $A_1$ rows read 0 with no spread and fail trivially. The intercept row reads $-1.27$ SD in the pilot.
+
+**P-is, decided 2026-11-30 on the extended pilot.** On the same 2,000 draws, P-is's reported SE is 0.965-0.970 of the cross-fitted fit's on every row. It is below 1 on every draw: the 5th to 95th percentiles are 0.951-0.977. Yet the two estimates have the same SD (ratio 0.993-0.998, correlation 0.997). The cross-fitted SE on P-is's draws reads 0.982-0.995 of P-is's own SD.
+
+The cause is that the in-sample curve's residuals are shrunk by each observation's own weight in its `CellMeans` cell. It is not a finite-sample term of the estimator, which both curves share, and not a defect.
+
+- P-is's rows publish their intervals with no verdict (`REPORTING_CALIBRATION`).
+- G66.end_of_study's in-sample configuration ships `experimental` with this reason.
+- The library's in-sample curve is unchanged. A degrees-of-freedom-corrected curve would need its own theory, tests and fresh pilot streams.
+
+**V-cf at n = 16,000, decided 2026-11-30 on the extended pilot.** At $n = 4000$ V-cf's joint row covered 0.927 on 2,000 draws, which is a confirmed step-3 leg.
+
+- **No defect.** Against law V's exact efficient influence curve, the mean reported SE is 1.031-1.044 of the efficient SD, never below it. The empirical SD is 1.032-1.078 of it. The exact, empirical and reported correlations agree to 0.03.
+- **Cause.** The shortfall is a finite-sample term from node-3 sparsity. About 8 of the 64 node-3 history cells hold fewer than 10 followers at $n = 4000$, and a fold often misses one.
+- **At n = 16,000** (2,000 draws on the `vdiag` stream), the SE is 1.007-1.010 of the efficient SD, the SE ratio 0.980-1.031, and the joint coverage 0.946.
+
+So V-cf is declared at $n = 16{,}000$ (`N_V`). This is a design change, which step 5 of section 5.4 allows; raising R is not.
+
+**Learned-law size.** N-sl stays at $n = 4000$ and the ladder at 1,000 and 2,000.
 
 ### 5.4 Replications and pass probabilities
 
-- **Calibration cells: R = 4,400, fixed.** Sizing follows `guide/studies.md` "Sizing" at
-  SE ratio $r = 1$ and nominal coverage for every row, with $r$ the mean reported SE over the
-  empirical SD (`tests/studies/evidence/performance.py:157`). There are 49 calibration rows: 42
-  coefficient rows, each read by the SE-ratio rule (the 99% interval of the ratio inside [0.93, 1.07])
-  and the coverage band, and 7 joint Wald rows, one per cell over all its coefficients
-  ($df = 5, 5, 7, 8, 7, 5, 5$), read by the shipped joint rule (below). The SD of the SE-ratio
-  estimate is modelled as $\sqrt{c/R}$ with $c = 0.572$, the value that reproduces the guide's
-  R = 2,400 point and the most conservative of its three, as `rows/X5/plan.md` 5.1 does; the
-  coverage half and the joint rows are the shipped `calibration_pass` and
-  `joint_band_pass_probability` (`tests/studies/repeated_sizing.py:302`, `:411`). At $r = 1$ the
-  family of 49 passes with probability 0.957 at R = 4,000 and 0.985 at R = 4,400 (0.885 at 3,600;
-  0.997 at 4,400 with the shipped normal spread $c = R/(2(R-1))$; `design_numbers.pass_probabilities`).
-  The pilots cannot apply the arm-pooled predictive rule (next bullet), so the guide's fallback
-  sizes each cell at target with a family product of at least 0.95, and names no smallest R. Every
-  calibration cell runs at R = 4,400, which the budget prices, rather than 4,000 with a raise: the
-  extra 400 keeps the product at or above 0.95 for up to five rows at $c \le 0.783$, three at
-  $c \le 0.835$, or one at $c \le 0.986$, with the rest at 0.572 (`design_numbers.tolerance_limits`),
-  so no raise branch is needed. Beyond those limits the family falls below 0.95 (three rows at 0.90
-  give 0.927); the per-row guard of step 4 is what reads that case. A cell whose SE is about 2% low can turn any of its rows red; that is what the
-  bands are for, and R is not sized against it.
-- **The pilot path, fixed now.** The pilots (R_p = 400 per calibration cell) leave the SD of $\hat r$
-  at 0.038, more than half the band's half-width, so the arm-pooled predictive rule cannot size the
-  family, and the guide's fallback applies: size at target (above), extend the pilot of a cell whose
-  plug-in pass probability is below 0.90, and diagnose a confirmed departure before the declaration.
-  The steps:
-  1. *Plug-in.* Each cell's plug-in pass probability at R = 4,400 is the product over its rows of
-     `design_numbers.se_row_pass` at the row's pilot $\hat r$ (SE/SD) and $c = 0.572$, times the
-     shipped coverage half of `calibration_pass`. At $r = 1$ it falls below 0.90 with probability
-     0.989 to 0.999 per cell (`design_numbers.pilot_path`, seed 99), so the extension is made
-     unconditional: every calibration cell gets it, which also gives every row a 2,000-draw
-     estimate for step 4. The plug-in is reported.
-  2. *Extended pilot.* Every calibration cell is piloted once more at R_x = 2,000 on its own seed
-     stream (`x99-extpilot`), SD of $\hat r$ 0.017. There is no second extension. The plug-in on the
-     extended pilot is reported, not read: at $r = 1$ it is still below 0.90 with probability 0.56
-     to 0.82, because 2,000 draws cannot resolve it.
-  3. *Confirmation, per row.* As `rows/X5/plan.md` 5.1 does, each row is read alone, never pooled,
-     with a Bonferroni bound over every leg: 91 legs (each of the 42 SE-ratio rows has an SE-ratio
-     leg and a coverage leg; each of the 7 joint rows a coverage leg), each at level $1 - 0.01/91$.
-     An SE-ratio row is confirmed departed when its normal interval $\hat r \pm 3.868\,\mathrm{SE}$
-     excludes 1, with SE the delta-method SE of step 4 ($\mathrm{sd}(\psi)/\sqrt{R_x}$ for the row; a
-     percentile bootstrap cannot reach a two-sided tail of $5.5 \times 10^{-5}$ without about 182,000
-     resamples, and X5 5.1 reads its leg in bootstrap SDs the same way), or
-     its exact coverage interval excludes 0.95; a joint row when its exact coverage interval (of
-     $1\{T \le \chi^2_{df,0.95}\}$ on the extended draws) excludes 0.95. At $r = 1$ the family
-     confirms falsely with probability at most 0.01. At a uniform true $r$ of 0.97, 0.96 and 0.95 an
-     SE-ratio row is confirmed with probability 0.026, 0.092 and 0.247, and a joint row with
-     probability 0.14-0.32, 0.46-0.76 and 0.81-0.97 for $df = 5$ to 8
-     (`design_numbers.confirmation_rates`).
-  4. *Dispersion stops.* R does not move. The 42 rows come from the 7 calibration cells, each on
-     its own seed stream, and are paired by replicate index $i = 1, \dots, R_x$; the cells are
-     independent, so the paired $q_i$ below are iid. For each row and replicate $i$ the study
-     computes the delta-method influence of $\hat r = \overline{SE}/s$,
-     $\psi_i = (SE_i - \overline{SE})/s - \hat r\,((\theta_i - \bar\theta)^2 - s^2)/(2s^2)$, with $s$
-     the row's empirical SD at ddof 1. Two stops read it:
-     - *Pooled.* $q_i$ is the mean of $\psi_i^2$ over the 42 rows, $\hat c = \bar q$, and
-       $\mathrm{SE}(\hat c) = \mathrm{sd}(q)/\sqrt{R_x}$ with $\mathrm{sd}$ at ddof 1; averaging over
-       rows within a replicate carries their correlation, so none is assumed. It stops when
-       $\hat c - 2.326\,\mathrm{SE}(\hat c) > 0.6387$ (the root of family pass 0.95 at R = 4,400 is
-       0.63873).
-     - *Per row.* Each row's $\hat c_j$ is the mean of its $\psi_i^2$ over replicates, and the
-       plug-in family $\prod_j$ `se_row_pass`$(4400, \max(0.572, \hat c_j))$ times the shipped
-       coverage and joint halves is formed, X5 5.1's per-row reading. It stops when that plug-in is
-       below 0.92. The threshold sits below 0.95 to absorb the pilot noise of $\hat c_j$: at 0.95 a
-       correlated null stops 0.025 of the time, at 0.92 0.004.
-     Step 3 does not guard dispersion: it reads each row's SE ratio and coverage, and a row with
-     high $c$ and $r = 1$ passes it. `design_numbers.dispersion_step` runs both stops end to end on
-     simulated extended pilots with log-normal reported SEs (rows perfectly correlated, the worst
-     case for a pooled mean, or independent), and gives each rate with its Clopper-Pearson 99% upper
-     bound:
+**The families.** All of them are the shipped rules, so no study-specific verdict code exists.
+
+- `interval_calibration`: the gated coefficient rows of P-cf, Q-cf, K-cf, S-cf, V-cf and N-sl (37), read by `calibration_verdicts`. The same family carries C-later's three `term_dropped_control` rows, P-is's five rows and SNM-S's seven, the last two `diagnostic`.
+- `simultaneous_coverage`: one joint Wald row per calibration cell, P-is's `diagnostic`.
+- `double_robustness`: the 6 witnessed rows, under the shared union rule. The bias is equivalent within 0.10 SD, and the SE ratio lies in (0.1, 10).
+- `bias`, read by `bias_role_verdicts`: the 14 unwitnessed D-\* rows and the 3 SNM-P0 paired rows as positives, and C-pre (2), C-V (1) and C-untargeted (3) as controls.
+- `structural_comparison`: SNM-S's paired differences and the SNM-P0 structural rows, reported.
+
+`Margins(standardized_bias=0.10)` carries the $\pm 0.10$ SD band for every bias reading.
+
+- **Calibration cells: R = 4,400, fixed.** Sizing follows `guide/studies.md` "Sizing" at SE ratio $r = 1$ and nominal coverage for every row, with $r$ the mean reported SE over the empirical SD (`tests/studies/evidence/performance.py:157`).
+
+  The sizing was made for 49 rows: 42 coefficient rows and 7 joint Wald rows. P-is's six are now reported, so 43 rows are gated, and the 49-row sizing is conservative for them.
+
+  - Each coefficient row is read by the SE-ratio rule (the 99% interval of the ratio inside [0.93, 1.07]) and by the coverage band.
+  - Each joint row covers all its cell's coefficients ($df = 5, 7, 8, 7, 5, 5$ gated) and is read by the shipped joint rule (below).
+  - The SD of the SE-ratio estimate is modelled as $\sqrt{c/R}$ with $c = 0.572$. That value reproduces the guide's R = 2,400 point and is the most conservative of its three, as `rows/X5/plan.md` 5.1 does.
+  - The coverage half and the joint rows are the shipped `calibration_pass` and `joint_band_pass_probability` (`tests/studies/repeated_sizing.py:302`, `:411`).
+
+  Pass probabilities at $r = 1$ (`design_numbers.pass_probabilities`; the design test recomputes both):
+
+  | rows | R = 3,600 | R = 4,000 | R = 4,400 |
+  | --- | --- | --- | --- |
+  | all 49 | 0.885 | 0.957 | 0.985 |
+  | 43 gated | | 0.962 | 0.987 |
+
+  With the shipped normal spread $c = R/(2(R-1))$, the 49 pass with 0.997 at R = 4,400.
+
+  The pilots cannot apply the arm-pooled predictive rule (next bullet). The guide's fallback therefore sizes each cell at target with a family product of at least 0.95, and names no smallest R. Every calibration cell runs at R = 4,400. The extra 400 keeps the product at or above 0.95 with the rest of the rows at $c = 0.572$ and up to:
+
+  - five rows at $c \le 0.783$;
+  - three rows at $c \le 0.835$;
+  - one row at $c \le 0.986$.
+
+  These limits come from `design_numbers.tolerance_limits`. Beyond them the family falls below 0.95 (three rows at 0.90 give 0.927), and step 4's per-row guard reads that case.
+- **The whole study.** The design test multiplies the designed pass probability of every gated reading at its declared R:
+  - calibration and joint rows at $r = 1$;
+  - robustness rows, positive bias rows and the primary's five estimands at zero bias (each limit is the truth);
+  - every bias control at its exact gap;
+  - C-later's three rows at their exact SE ratios.
+
+  The product is 0.985, and the test asserts at least 0.95. An unbiased row at R = 1,000 would pass a 99% interval inside 0.10 SD with only 0.442, so no gated bias reading runs below R = 4,400.
+- **The pilot path, fixed now.** The pilots (R_p = 400 per cell) leave the SD of $\hat r$ at 0.038, more than half the band's half-width. The arm-pooled predictive rule cannot size the family, so the guide's fallback applies: size at target (above), extend the pilot of a cell whose plug-in pass probability is below 0.90, and diagnose a confirmed departure before the declaration. The steps:
+  1. *Plug-in.* Each calibration cell's plug-in pass probability at R = 4,400 is the product over its rows of `design_numbers.se_row_pass` at the row's pilot $\hat r$ (SE/SD) and $c = 0.572$, times the shipped coverage half of `calibration_pass`. It is reported with and without the joint row's half at the pilot's joint coverage (`plug_in_with_joint`), and the joint form is the one quoted. At $r = 1$ the plug-in falls below 0.90 with probability 0.989 to 0.999 per cell (`design_numbers.pilot_path`, seed 99). The extension is therefore unconditional: every calibration cell gets it, which also gives every row a 2,000-draw estimate for step 4.
+
+     The plain pilot also reads every row of every other gated scene: D-Q, D-g, D-$\pi$, D-R, the four controls, SNM-S, SNM-P0 and its paired fit. For each it gives the standardized bias, the own-SD gap of a control, and the designed pass probability at the declared R at the pilot's reading, with each family's product. Those plug-ins are reported, as the calibration plug-in is: a 400-draw bias has an SE of 0.05 SD, half the margin. A positive row's bias is read as departed only when its interval at the step-3 level excludes zero. The primary is P-cf's configuration, so P-cf's pilots are its pilots.
+  2. *Extended pilot.* Every calibration cell is piloted once more at R_x = 2,000 on the `extpilot` stream, which gives an SD of $\hat r$ of 0.017. There is no second extension. The plug-in on the extended pilot is reported, not read: at $r = 1$ it is still below 0.90 with probability 0.56 to 0.82, because 2,000 draws cannot resolve it. The paired diagnostic of P-is ran beside it: P-cf's fit on P-is's draws, with P-is's folds seed.
+  3. *Confirmation, per row.* As `rows/X5/plan.md` 5.1 does, each row is read alone, never pooled, with a Bonferroni bound over every leg. There are 91 legs: each of the 42 SE-ratio rows has an SE-ratio leg and a coverage leg, and each of the 7 joint rows has a coverage leg. Each leg is at level $1 - 0.01/91$.
+
+     An SE-ratio row is confirmed departed in either of two cases:
+     - its normal interval $\hat r \pm 3.868\,\mathrm{SE}$ excludes 1. The SE is the delta-method SE of step 4, $\mathrm{sd}(\psi)/\sqrt{R_x}$ for the row. A percentile bootstrap cannot reach a two-sided tail of $5.5 \times 10^{-5}$ without about 182,000 resamples, and X5 5.1 reads its leg in bootstrap SDs the same way;
+     - its exact coverage interval excludes 0.95.
+
+     A joint row is confirmed departed when its exact coverage interval, of $1\{T \le \chi^2_{df,0.95}\}$ on the extended draws, excludes 0.95.
+
+     At $r = 1$ the family confirms falsely with probability at most 0.01. At a uniform true $r$ (`design_numbers.confirmation_rates`):
+
+     | true $r$ | SE-ratio row confirmed | joint row confirmed ($df = 5$ to 8) |
+     | --- | --- | --- |
+     | 0.97 | 0.026 | 0.14-0.32 |
+     | 0.96 | 0.092 | 0.46-0.76 |
+     | 0.95 | 0.247 | 0.81-0.97 |
+  4. *Dispersion stops.* R does not move. The gated rows come from the calibration cells, each on its own seed stream, and are paired by replicate index $i = 1, \dots, R_x$. The cells are independent, so the paired $q_i$ below are iid. For each row and replicate $i$ the study computes the delta-method influence of $\hat r = \overline{SE}/s$,
+
+     $\psi_i = (SE_i - \overline{SE})/s - \hat r\,((\theta_i - \bar\theta)^2 - s^2)/(2s^2)$,
+
+     with $s$ the row's empirical SD at ddof 1. Two stops read it:
+     - *Pooled.* $q_i$ is the mean of $\psi_i^2$ over the rows, $\hat c = \bar q$, and $\mathrm{SE}(\hat c) = \mathrm{sd}(q)/\sqrt{R_x}$ with $\mathrm{sd}$ at ddof 1. Averaging over rows within a replicate carries their correlation, so none is assumed. It stops when $\hat c - 2.326\,\mathrm{SE}(\hat c) > 0.6387$; the root of a family pass of 0.95 at R = 4,400 with 42 rows is 0.63873.
+     - *Per row.* Each row's $\hat c_j$ is the mean of its $\psi_i^2$ over replicates. The study forms the plug-in family $\prod_j$ `se_row_pass`$(4400, \max(0.572, \hat c_j))$ times the shipped coverage and joint halves, which is X5 5.1's per-row reading. It stops when that plug-in is below 0.92. The threshold sits below 0.95 to absorb the pilot noise of $\hat c_j$: at 0.95 a correlated null stops 0.025 of the time, at 0.92 0.004.
+
+     Both thresholds were fixed for 42 rows and are kept at 37 gated rows, where they are conservative. When cells are piloted in parts, the stops read the rows present and are flagged `partial`.
+
+     Step 3 does not guard dispersion. It reads each row's SE ratio and coverage, and a row with high $c$ and $r = 1$ passes it. `design_numbers.dispersion_step` runs both stops end to end on simulated extended pilots with log-normal reported SEs. The rows are either perfectly correlated, the worst case for a pooled mean, or independent. Each rate is given with its Clopper-Pearson 99% upper bound:
 
      | case | family at 4,400 | pooled stop | per-row stop | either |
      | --- | --- | --- | --- | --- |
@@ -803,103 +871,102 @@ N) and of $n$ for the learned law (1,000, 2,000, 4,000).
      | three rows at 0.90, 39 at 0.572 | 0.927 | 0 | 0.52 | 0.52 |
      | one row at 1.20, 41 at 0.572 | 0.890 | 0 | 0.88 | 0.88 |
 
-     The pooled stop alone is conservative: at the boundary it stops less than 0.0023 of the time,
-     and it misses concentrated dispersion entirely. The per-row stop catches most of that, three
-     rows at 0.90 about half the time. Neither is a guarantee of the 0.95 product: a missed case
-     raises the gated run's false-fail chance and cannot make a gate pass wrongly. The per-row
-     $\hat c_j$ are reported beside the pooled value. The design test reruns the simulation and
-     requires, for the combined rule, a Clopper-Pearson 99% upper bound of at most 0.01 at
-     $c = 0.572$ with rows perfectly correlated (4,000 pilots), and for the pooled stop alone at
-     most 0.01 at the boundary $c = 0.6387$ (2,000 pilots); it prints the rates at 0.70 and 0.75.
-  5. *Exits.* A stop at step 3 or step 4 has two exits: a code fix, after which the pilots and the
-     extended pilots are rerun on fresh seed streams; or a design change (a learner, a law or a
-     cell), under a fresh declaration that states it. A stop is never answered by raising R, and
-     never routed to an owner row.
-  The rule, the threshold 0.90, R_x, the confirmation level, the two stop thresholds and R are fixed
-  now and do not change after a pilot is seen.
-- **Joint Wald rows.** Each replicate's statistic is $T = (\hat\beta - \beta)^\top \hat V^{-1}(\hat\beta -
-  \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`. The study writes
-  each row through the shipped `_judged_row` (`tests/studies/evidence/simultaneous.py:257-279`)
-  with `statistic` $= T$, `critical` $= \chi^2_{df, 0.95}$ and `covered` $= 1\{T \le$ `critical`$\}$,
-  which it asserts; property `simultaneous_coverage` (`simultaneous.FAMILY`, `simultaneous.py:60`),
-  role `positive`, truth 0. Each Wald cell declares a law `WaldLaw(label)` in
-  `tests/studies/blip_projection.py`, the analogue of the shipped `JointLaw` (`simultaneous.py:88-111`):
-  its name is `{label}__joint_wald`, unique per cell, and `truth()` returns `{"wald": 0.0}` under the
-  declared estimand `wald`, so the truth-binding gate (`tests/unit/test_method_evidence.py:2975-3010`)
-  recomputes every Wald row's truth from its law and no `TRUTH_BOUND_ELSEWHERE` entry is needed. The
-  performance summary gives the exact 99% coverage interval (`coverage_ci_lower`,
-  `coverage_ci_upper`; `clopper_pearson`, `tests/studies/evidence/inference.py:67-80`), and
-  `simultaneous_coverage_verdicts` (`property_verdicts.py:872-935`) reads it against
-  `Margins.calibration_coverage = (0.92, 0.98)`.
-- **Controls: R = 1,000.** C-later: predicted SE ratio 0.10, the ratio interval's upper end is below
-  0.93 with probability $> 1 - 10^{-12}$. C-pre: bias $-0.64$ SD on the intercept; the 99% bias
-  interval excludes zero when $|z| > 2.58$ with mean $z = 0.64\sqrt{1000} = 20$: power $\approx 1$.
-  C-V: bias $-0.96$ SD on the intercept, mean $z = 30$. C-untargeted: the design test computes power
-  from the exact bias and the efficient SD and requires at least 0.99.
-- **Robustness cells (D-Q, D-g, D-$\pi$, D-R): R = 4,400**, fixed and not sized from the pilots. It reads a bias to $\pm 0.04$ SD
-  (99%); the declared band is $\pm 0.10$ SD, so a consistent estimator passes with probability
-  $> 0.999$ per row.
-- **SNM-S** on the S-cf draws (R as S-cf); **SNM-P0: R = 1,000**, the guide's floor for its paired
-  primaries.
-- **Primaries** (truth tests): every gated row's bias test at its cell's R (the guide's floor is
-  1,000).
-- **Pilots**: R = 400 per calibration cell at $n = 4000$ before the declaration, to read dispersion,
-  the per-fit rate and the plug-in of the pilot path; the extended pilots as above.
+     The pooled stop alone is conservative: at the boundary it stops less than 0.0023 of the time, and it misses concentrated dispersion entirely. The per-row stop catches most of that, catching three rows at 0.90 about half the time. Neither is a guarantee of the 0.95 product: a missed case raises the gated run's false-fail chance and cannot make a gate pass wrongly. The per-row $\hat c_j$ are reported beside the pooled value.
+
+     The design test reruns the simulation. For the combined rule it requires a Clopper-Pearson 99% upper bound of at most 0.01 at $c = 0.572$ with rows perfectly correlated (4,000 pilots). For the pooled stop alone it requires at most 0.01 at the boundary $c = 0.6387$ (2,000 pilots). It prints the rates at 0.70 and 0.75.
+  5. *Exits.* A stop at step 3 or step 4 has two exits. One is a code fix, after which the pilots and the extended pilots are rerun on fresh seed streams. The other is a design change (a learner, a law, a size or a cell), under a fresh declaration that states it. A stop is never answered by raising R, and never routed to an owner row. Both decisions of section 5.3, P-is reported and V-cf at $n = 16{,}000$, are design changes of this kind.
+
+  The rule, the threshold 0.90, R_x, the confirmation level, the two stop thresholds and R are fixed now and do not change after a pilot is seen.
+- **Joint Wald rows.** Each replicate's statistic is $T = (\hat\beta - \beta)^\top \hat V^{-1}(\hat\beta - \beta)$ over the cell's coefficients, with $\hat V$ the reported `covariance()`.
+  - **How a row is written.** The study writes each row through the shipped `_judged_row` (`tests/studies/evidence/simultaneous.py:257-279`), with `statistic` $= T$, `critical` $= \chi^2_{df, 0.95}$ and `covered` $= 1\{T \le$ `critical`$\}$, which it asserts. The row has property `simultaneous_coverage` (`simultaneous.FAMILY`, `simultaneous.py:60`), role `positive` and truth 0.
+  - **Truth binding.** Each Wald cell declares a law `WaldLaw(label)` in `tests/studies/blip_projection.py`, the analogue of the shipped `JointLaw` (`simultaneous.py:88-111`). Its name is `{label}__joint_wald`, unique per cell, and `truth()` returns `{"wald": 0.0}` under the declared estimand `wald`. The truth-binding gate (`tests/unit/test_method_evidence.py:2975-3010`) therefore recomputes every Wald row's truth from its law, and no `TRUTH_BOUND_ELSEWHERE` entry is needed.
+  - **Verdict.** The performance summary gives the exact 99% coverage interval (`coverage_ci_lower`, `coverage_ci_upper`; `clopper_pearson`, `tests/studies/evidence/inference.py:67-80`). `simultaneous_coverage_verdicts` (`property_verdicts.py:872-935`) reads it against `Margins.calibration_coverage = (0.92, 0.98)`.
+- **Controls.** Each control row is read alone, so a bias control declares only the rows whose exact limit clears the margin with power at least 0.99 at its R.
+  - **C-later** (R = 1,000): at SE ratio 0.10, the ratio interval's upper end is below 0.93 with probability $> 1 - 10^{-12}$.
+  - **C-pre** (R = 1,000): bias $-0.64$ and $+0.59$ SD.
+  - **C-V** (R = 1,000): the intercept at $-0.45$ SD.
+  - **C-untargeted** (R = 2,000): all three rows. The design test asserts power at least 0.99 at the efficient SD, and also at an own SD 10% above it.
+- **Robustness and positive bias rows: R = 4,400**, fixed and not sized from the pilots. This covers the 6 robustness rows, the 14 unwitnessed D-\* rows and SNM-P0's 3 paired rows. R = 4,400 reads a bias to $\pm 0.04$ SD (99%), so a consistent row passes with probability above 0.9999.
+- **SNM-S** runs at R as S-cf (4,400) on its draws. **SNM-P0** and its paired fit also run at R = 4,400.
+- **Primary.** `p_crossfit` is P-cf's fit on law P at $n = 4000$ with R = 4,400. Its five estimands are each gated on bias equivalence inside 0.10 SD.
+- **The ladder** is its own `reporting` record, `blip-projection-ladder`, with seed 20269902:
+  - L-1000 is its primary, 1,000 replicates at $n = 1000$, declared in `reported_scenarios` because a 0.10 SD verdict at R = 1,000 means nothing;
+  - L-2000 is its property cell: five diagnostic `interval_calibration` rows at R = 1,000.
+- **Pilots**: R = 400 per scene and 2,000 per calibration cell, as above.
+- **Pilot outputs.** The driver is `python -m tests.studies.blip_projection_properties --pilot pilot|extpilot --scenes ... --output DIR`, plus `--paired-is` and `--size-diagnostic SCENE N DRAWS`. It checkpoints every key under `DIR/checkpoints` and resumes.
+
+  It writes:
+  - `<stage>-rows.csv.gz`, with a `stage` column;
+  - `<stage>-failures.csv`;
+  - `<stage>-rows-read.csv`, which holds per-row $\hat r$, bias, coverage, $\hat c_j$, the step-3 legs and the designed pass;
+  - `<stage>-cells.csv`, with the step-1 plug-ins;
+  - `<stage>-run.json`, with the head, the seconds and the step-4 stops.
+
+  `--read` recomputes the readings from written rows and refuses a `(cell, replicate)` read twice. The local pilots are committed in `tests/studies/blip_projection_pilot/`.
 
 ### 5.5 Red-cell reading (declared before the run)
 
-The finite-sample reading of `guide/studies.md` "Red cells" for every calibration row; no
-conservative reading is declared unless the pilots place a departure on the conservative side with
-no defect found, in which case it is declared for every calibration cell of the arm alike, with the
-designed chances the guide requires. A red joint Wald row stays red and gating, whatever the
-cell's SE-ratio rows read. It is the study's only test of the off-diagonal covariance (across nodes,
-the stack of section 2.3, and between a node's own coefficients), and a wrong correlation with right
-diagonals gives exactly green SE-ratio rows and a red Wald row. It is routed to diagnosis with the
-cell's empirical and mean reported correlation matrices of the coefficients, and with the Wald size
-recomputed with the empirical SDs on the diagonal of $\hat V$ and the reported correlations. A
-uniform-scale reading is allowed only when the two correlation matrices agree within Monte Carlo
-error and the recomputed size is nominal. A must-fail control that passes is a design defect: the
-study does not register until it is diagnosed. A red SNM-S row is a finding about
-`StructuralNestedMean`, routed to its owner and not a gate of this row.
+**Calibration rows** follow the finite-sample reading of `guide/studies.md` "Red cells". No conservative reading is declared unless the pilots place a departure on the conservative side with no defect found. In that case it is declared for every calibration cell of the arm alike, with the designed chances the guide requires.
+
+**Joint Wald rows.** A red joint Wald row stays red and gating, whatever the cell's SE-ratio rows read. It is the study's only test of the off-diagonal covariance, both across nodes (the stack of section 2.3) and between a node's own coefficients. A wrong correlation with right diagonals gives exactly green SE-ratio rows and a red Wald row.
+
+- **Diagnosis.** The row is routed to diagnosis with the cell's empirical and mean reported correlation matrices of the coefficients, and with the Wald size recomputed from the empirical SDs on the diagonal of $\hat V$ and the reported correlations.
+- **Uniform-scale reading.** It is allowed only when the two correlation matrices agree within Monte Carlo error and the recomputed size is nominal.
+
+**Robustness and positive bias rows.** A red robustness row, or a red positive bias row, is a defect suspect.
+
+**Controls.** A must-fail control that passes is a design defect: the study does not register until it is diagnosed.
+
+**Learned rows.** A red N-sl row is read as every calibration row is. Its nuisance columns are read beside it, so a learner miss can be told apart from an estimator defect. While a miss is unresolved, the adaptive claim reads `experimental`.
+
+**Reported cells.** P-is's rows publish with no verdict and carry the reason of section 5.3. A red SNM-S row is a finding about `StructuralNestedMean`, routed to its owner and not a gate of this row. The SNM-P0 structural rows are descriptive.
 
 ### 5.6 Budget and where it runs
 
-Rates measured in this cloud container (4 vCPU) on 2026-11-29: a two-node `LTMLE(msm=)` pass at
-$n = 4000$, ten folds, GLM learners: 0.17 s; the same with bare shallow boosters: 10.8 s. A
-`BlipProjection` fit at three nodes does about three node-passes plus stage B: budgeted at 2 s (GLM)
-and 90 s (law N). The 90 s was priced for the bespoke Super Learner of rev 6.1; the default library
-(N-dl, rev 6.2) costs more per fit, so the PR 4 timing smoke prices N-dl and the ladder before the
-declaration. If N-dl is noticeably costlier than the 90 s priced here, the cell falls back to rev 6.1's
-study Super Learner (main-terms GLM, degree-2 logistic and a shallow regularized booster for
-$\bar Q$; for stage B, main-terms and degree-2 regressions, the study's spline member and the same
-booster; `guide/studies.md` allows either since plans #1107). Neither choice certifies a learner,
-and the fallback restores rev 6.1's computed bound as a design check, not a claim. If the total
-still passes the 285 CPU-h budget, the plan is revised on cost (a shard count or the ladder's $R$,
-never the gated cells' $R$) before any run. The ladder fits are budgeted
-at 25 s ($n = 1000$) and 45 s ($n = 2000$), subject to the same smoke.
+**Measured rates.** Rates are CPU-seconds per fit, measured locally on 4 vCPU with every thread variable at 1 (2026-11-30):
+
+| cells | rate (CPU-s per fit) |
+| --- | --- |
+| P-cf, P-is, Q-cf, K-cf, S-cf | 0.81, 0.13, 1.96, 0.86, 0.86 |
+| V-cf at $n = 16{,}000$ | 1.9-2.0 |
+| SNM-S key (SNM plus S-cf's refit) | 1.17 |
+| D-Q, D-g, D-$\pi$, D-R | 0.48, 0.74, 1.62, 0.79 |
+| C-later, C-pre, C-V, C-untargeted | 0.72, 0.34, 0.33, 0.27 |
+| SNM-P0, its paired fit | 0.26, 0.31 |
+
+The fixed-cell pilots confirm these rates: the six-cell extended pilot averaged 0.85 CPU-s a fit.
+
+**The learned fit.** N-sl measured 60.6 s a fit at five folds with the CatBoost booster, while three other study workers shared the machine. HistGradientBoosting took 108.6 s. The ladder's fits are estimated at 46 s ($n = 1000$) and 51 s ($n = 2000$), scaled from the 10-fold smoke by the same ratio.
+
+The cloud timing smoke of two replicates per cell, at five folds on the runner that will run the pilots, replaces every rate in the brief. A smoke rate above 1.25 times this table's sends the plan back for revision on cost before any run. Such a revision moves a shard count or the ladder's R, never a gated cell's R.
+
+The default library was priced at about 1,070 s a fit (ladder 688 s and 800 s), which put the study at about 2,450 CPU-h. That is why the learned cells fit the study Super Learner.
 
 | part | fits | CPU-h |
 | --- | --- | --- |
-| six GLM calibration cells | 26,400 × 2 s | 14.7 |
-| D-Q, D-g, D-$\pi$, D-R | 17,600 × 2 s | 9.8 |
-| four controls | 4,000 × 2 s | 2.2 |
-| SNM-S, SNM-P0 and its paired fits | 6,400 × 2 s | 3.6 |
-| N-dl | 4,400 × 90 s (repriced by the smoke) | 110.0 |
-| ladder | 1,000 × 25 s + 1,000 × 45 s | 19.4 |
-| pilots | 2,400 × 2 s + 400 × 90 s | 11.3 |
-| extended pilots, every cell (5.4, unconditional) | 12,000 × 2 s + 2,000 × 90 s | 56.7 |
-| total | | 228 |
-| **budget with 25% contingency** | | **285** |
+| P-cf, P-is, Q-cf, K-cf, S-cf | 22,000 at 0.13-1.96 s | 5.6 |
+| V-cf ($n = 16{,}000$) | 4,400 × 2.0 s | 2.4 |
+| SNM-S | 4,400 × 1.17 s | 1.4 |
+| D-Q, D-g, D-$\pi$, D-R | 17,600 at 0.48-1.62 s | 4.4 |
+| four controls | 3,000 + 2,000 | 0.5 |
+| SNM-P0 and its paired fit | 8,800 at 0.26-0.31 s | 0.7 |
+| primary (P-cf's configuration) | 4,400 × 0.81 s | 1.0 |
+| N-sl | 4,400 × 61 s | 74.6 |
+| ladder | 1,000 × 46 s + 1,000 × 51 s | 26.9 |
+| N-sl pilot and extended pilot | 2,400 × 61 s | 40.7 |
+| total still to run | | 158 |
+| **budget with 25% contingency** | | **198** |
 
-Placement (`guide/studies.md`, "Where a study runs"): cloud. The local slot is held by Study queue
-item 63 (X6 bootstrap, due about 2026-12-01 and slower if the laptop sleeps), so the local estimate
-is at least two days plus 228 CPU-h at the local rate. The table prices the calibration cells at
-R = 4,400. Cloud: the pilots and the extended pilots (68 CPU-h) run first, before
-the declaration, on four runners (about 5 h). The gated run is then sharded by replicate range over
-four runners: N-dl's 110 CPU-h and the GLM, control and SNM cells (30 CPU-h) over three, about
-47 CPU-h each, and the ladder (19 CPU-h) on the fourth. That is about 12 h wall on 4 vCPU plus an
-hour of setup each time: about 19 h to a pushed result, pilots included. A smoke of two replicates
-per cell on the cloud replaces the per-fit rates above in the brief.
+The fixed cells' pilots have already run locally, about 7 CPU-h, and are not in the total. They comprise:
+
+- the plain pilot (0.6 CPU-h) and the six-cell extended pilot (2.8);
+- the P-is paired diagnostic (0.5);
+- the non-calibration pilot (0.7);
+- V-cf's size diagnostic (1.3) and its pilots at $n = 16{,}000$ (1.3).
+
+**Placement** (`guide/studies.md`, "Where a study runs"): cloud. The cloud timing smoke runs first. N-sl's pilot and extended pilot (41 CPU-h) follow on three 4-vCPU runners, about 4 h wall. Step 3 and step 4 are then read over all 37 gated rows, and the study is declared.
+
+**Sharding the gated run.** A shard holds the $i$-th contiguous replicate block of *every* scene, so each shard carries its share of N-sl's cost, and the primary sits in the last shard. The driver is `tests/canonical/sharded_run.py`, called through `tests/canonical/blip_projection/regenerate.py --shard i/k` and `--merge`. The ladder runs on its own record and runner (`tests/canonical/blip_projection_ladder/regenerate.py`). The main record's 91 CPU-h go over three runners, about 8 h wall each, and the ladder's 27 CPU-h over a fourth, about 7 h. With setup this is about 14 h to a pushed result after the pilots.
 
 ## 6 Plots and assessment
 
@@ -914,12 +981,16 @@ or `("censoring", "eliminated")` on an `eliminate=` fit; `treatment` the level c
 estimator of $b$ and $M$ (stage B rather than the sample mean), which `missing` does not say: a fit
 censored only at or after every declared node has `missing=("censoring",)` and no stage B. The
 shipped `splitting`, `weighting`, `dependence` and `qualifiers` (`known_mechanism`, `markov`) values
-complete it. Estimand prefix `blip_projection`. Support rows `G66.end_of_study` (P-cf, P-is, K-cf,
-S-cf), `G66.pre_node_censoring` (Q-cf, with N-dl as its default-library arm), `G66.survival` (V-cf).
-No row keys or pins a learner class (X129): a cross-fitted row covers any learner under the stated
-rate condition, and an in-sample fit reads `supported` only when its nuisances pass the shared
-Donsker gate that X129 adds (P-is uses saturated GLMs, which pass it); X99 reads that gate through
-the shared LTMLE support path and adds no learner rule of its own.
+complete it. Estimand prefix `blip_projection`. Support rows `G66.end_of_study` (P-cf, K-cf, S-cf,
+with N-sl as its adaptive arm), `G66.pre_node_censoring` (Q-cf, with N-sl as its adaptive arm) and
+`G66.survival` (V-cf at $n = 16{,}000$, with no adaptive claim). The in-sample configuration of
+`G66.end_of_study` reads `experimental`: P-is is a reporting cell (section 5.3), because the
+in-sample cell-means curve under-reads the sandwich SE by about 3% at $n = 4000$, so no gated row
+covers it. No row keys or pins a learner class (X129): a cross-fitted row covers any learner under
+the stated rate condition. An in-sample fit could read `supported` only through the shared Donsker
+gate that X129 adds; the saturated `CellMeans` learner carries the Donsker marker and passes that
+gate, so the in-sample label here comes from P-is's reading, not from the gate. X99 reads the gate
+through the shared LTMLE support path and adds no learner rule of its own.
 Competing risks, repeated outcomes, `eliminate=`, clusters and observation weights have exact-law
 evidence only and read `experimental`.
 
@@ -1013,8 +1084,17 @@ Preconditions: this plan reviewed (`rows/X99/sources-local.md` merged as plans #
    horizons), R, Rq, El, Ec and El3, and M17 and M20 (their B2 half reads "the mutation moves the
    curve", since the package mutation also moves $\kappa$). Tests live in
    `test_blip_projection_curve.py`, with B15 on El in `test_blip_subpanel.py`.
-4. **PR 4**: the study declaration, laws module, design test, pilots, then the cloud run, the
-   registered artifacts, `G66` rows, the evidence page, the roadmap edit.
+4. **PR 4a** (done): the laws module (law N included), the sizing module, the declaration (scenes,
+   fits, readers, record, red reading), the design test and the local timing smoke.
+5. **PR 4b** (done): N-sl on the study Super Learner, the families on the shipped rules, the property
+   loop, the pilot driver, the ladder record, the sharded driver, the clause bindings, the run test
+   and the plain pilot of the fixed-learner cells.
+6. **PR 4c** (done): the extended pilot, the CatBoost booster (`study` extra), the learned-bound and
+   nuisance-error records, the witnesses, the P-is paired diagnostic and its reporting decision, the
+   non-calibration pilot, and V-cf's size diagnostic and move to $n = 16{,}000$ with its pilots.
+7. **PR 4d**: the cloud timing smoke (section 5.6), N-sl's pilot and extended pilot, steps 3-4 over
+   the 37 gated rows, the declaration, the sharded gated run and the ladder run, registration,
+   `G66` rows, the evidence page and the roadmap edit.
 
 No dependency on another open row. X82 gains part L. Tier order puts X5, X2 and X7 ahead; this row
 shares no code with them.
@@ -1028,9 +1108,9 @@ shares no code with them.
 3. *Name.* Recommend `BlipProjection` (the target) over `HistoryAdjustedMSM` (one route to it).
 4. *[RHR] unread.* Recommend proceeding: it bears only on a model common over nodes, which is not
    offered; keep the request open for the docs' background paragraph.
-5. *Learned-law size.* Recommend $n = 4000$ with the default library for every nuisance (X129),
-   and informative node-1 censoring so that stage B is learned in the study (N-dl);
-   raise to 10,000 only if the pilots show a mechanism-driven or stage-B-driven departure.
+5. *Learned-law size.* Resolved: N-sl at $n = 4000$ with the study Super Learner for every
+   nuisance and five folds, and informative node-1 censoring so that stage B is learned in the
+   study. A departure in N-sl's pilots exits by section 5.4 step 5, not by raising $n$ alone.
 6. *A public comparison method against `StructuralNestedMean` (like `check_model`)?* Recommend not in
    this row: the study and B10 carry the comparison, and a test statistic needs its own size
    evidence.
