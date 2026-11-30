@@ -180,3 +180,15 @@ Fix M1 to M3 and m1 to m4 in one docs commit (M1 also touches `study.py`'s refus
 tests that quote it, if any: `grep -rn "van der Laan, Rudolph" tests`). None of them changes a
 verdict, a gate or an artefact, so no study reruns. Then run `python -m tests.prose`,
 `python -m tests.docs_impact --worktree --body-file <body>` and `nox -s docs`, and open the PR.
+
+## Addendum: CI tiers after the merge of `main`
+
+Found after the report was sent. `origin/main` (7ed98ccdb) adds `tests/tiers.py` and
+`tests/ci-budget.json`, and `tests/unit/test_test_tiers.py` requires every test module that imports
+`tests.studies` or `tests.canonical` to be listed in `ONCE` or `EVERY_WITH_STUDY_IMPORTS`. The
+cleverly-tmle worktree is in the middle of merging `main` (staged, not committed). The two branch
+modules that import study code, `tests/unit/test_mediation_static_design.py` and
+`tests/unit/test_mediation_registry.py`, are listed in neither, so CI will fail on the merged branch
+(**major M4**). Fix: add both to `ONCE`, because their subject is a declaration and a committed
+artifact. Check every new mediation module against the rule, and keep each group inside
+`tests/ci-budget.json`. Then run `pytest -q tests/unit/test_test_tiers.py`.
