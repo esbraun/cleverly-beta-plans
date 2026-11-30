@@ -425,10 +425,9 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
 As of 2026-11-30 20:10 UTC:
 
 - PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941.
-- PR 3 is cleverly-tmle #954, branch `claude/project-thread-fkq1le`. An Opus review found no
-  must-fix items, and its should-fix items are applied. `origin/main` was merged in at `3e14fe937`
-  (one conflict in `learners/_fitting.py`, with X94's `file_fit`, resolved by keeping both). Next:
-  merge on green CI as a merge commit, then tell the X134 docs thread that PR 3 landed.
+- PR 3 merged as cleverly-tmle #954 (merge commit `4c88b248f`, 2026-11-30). A CI fix carried the
+  support record in the RW3 restamp mutant of `tests/unit/test_oat_repeated_stack.py`. The X134
+  docs thread was told it landed.
 - PR 4, decided by Eric on 2026-11-30 (decision card): validation verdicts stop pinning the learners
   their studies used. The pins are `CalibrationScope.learners` in
   `src/cleverly/validation/_interpretation.py` (about 12 rows: `ovb_limit`, `evalue_limit`,
