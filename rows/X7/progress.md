@@ -43,3 +43,4 @@ under X7.
 - 2026-11-30: pilots read (R = 3,600 both); fixes before the declared runs: tilt non-solve now DataError (c56b23e6), step cap 25 to 200 (0bbdd182), support rows unpinned from learners under the nuisance policy (001b5fff); design reviews 3 and 4 (run); case-cohort re-pilot briefed.
 - 2026-11-30: case-cohort re-pilot at the 200-step cap (0 failures, R stays 3,600); nuisance-error reading added; design review 5: run. Declared runs briefed at cf4e6f22.
 - 2026-11-30: declared runs pass (S1 30/30, S2 60/60 property rows); registered; PR #952 opened, CI running.
+- 2026-11-30: cleverly-tmle #952 merged (cccc14bb, merge commit). X7 delivered; S3 (`txshift` pairing, local queue) remains open under X7.
