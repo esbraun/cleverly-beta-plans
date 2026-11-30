@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 9, 2026-11-30
+Rev 10, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -470,6 +470,13 @@ restatement leaves a step open (`sources-local.md` sec. 2).
   around 1: 0.121 at `sd(log rho_D) = 0.05` and 0.285 at 0.10 (exact chi-square, `R = 120`;
   review 2, M1). The report says so: a rejection at a `rho` near 1 is a small excess on this data
   set, read with its interval, not a demonstration that the SE is wrong.
+- **Measured scatter on L1.** Review 9 ran the verdict rung (`m = 700`, `R = 120`) on fresh L1
+  data sets at `n = 1000`: the geometric mean of `rho_hat` was 1.03 for P-par (107 data sets) and
+  1.11 for P-ok (16), with `sd(log rho_D)` 0.135 to 0.154, and the test rejected in 43% to 50% of
+  data sets. If cell 2 confirms a spread that large, a rejection is not a rare event for a valid
+  pipeline at this `n`, and the ladder keeps no verdict: the report prints `rho`, its interval and
+  the measured rejection rate of a valid pipeline, and the docs say the ladder is a reading. The
+  sentence above holds only for a spread within cell 2's cap.
 - The `refute` default stays 20 refits at one fraction. The subsample is of units, or of clusters
   on a clustered fit, as today.
 
@@ -758,10 +765,12 @@ computation, and the declaration recomputes them.
   so the ATE is exactly 1.25, with noise `(0.6 + 0.4 |W1|) N(0, 1)`. Law L2: binary `Y` with
   `logit P(Y = 1 | A, W) = c0 + c1 m(A, W)`, `m` L1's outcome mean, and its ATE by Gauss-Hermite
   quadrature over `(W1, W2, W3)` with the threshold and coins summed exactly. The declaration
-  searches `c1` over {0.4, 0.5, ..., 1.0} and, for each, `c0` so that `P(Y = 1)` lies in
-  [0.3, 0.5], and takes the first pair, in that order, at which P-ok meets its entry condition and
-  P-mis and P-ins meet theirs at both `n` (below). No pair meeting them is a finding reported before
-  the run, and L2 then leaves the study rather than its rules changing.
+  searches `c1` over the seven values {0.4, 0.5, ..., 1.0}, in that order; for each, `c0` is the
+  one value, found by quadrature, that sets `P(Y = 1) = 0.4`. Each pair is screened with 300
+  direct-simulation draws of P-ok, P-mis and P-ins at `n = 1000`; the first pair at which all
+  three meet their entry conditions (P-ok's witness included) is confirmed at `n = 4000` and at the
+  full `R`. No pair meeting them is a finding reported before the run, and L2 then leaves the
+  study rather than its rules changing. The search is in the budget.
   - Why this propensity. Rev 7.1's thresholded and clipped propensity (`1(W4 > 0.5)`, clipped to
     [0.03, 0.97]) made every adaptive P-ok biased by 0.5 to 0.6 SD at `n = 1000`: with the true
     propensity and a learned outcome the bias was still -0.24 SD, and with oracle outcome and
@@ -821,18 +830,19 @@ computation, and the declaration recomputes them.
     above) is at least 0.95.
   - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
     witness against a tool that reports nominal readings (bias 0, SE ratio 1, coverage 0.95)
-    whatever the law: at each `n`, at least one reading's true value is at least `1.5 delta_k`
+    whatever the law: at each law and `n`, at least one reading's true value is at least `1.5 delta_k`
     from its nominal value (cell 1 defines `delta`). On the tuning runs the SE ratio (1.09 to 1.11
     at `n = 1000`, against 0.075) and the bias (-0.12 SD at `n = 4000`, against 0.11) carry it.
-    The `n = 4000` witness is close, so the `R = 20,000` run confirms it; where it falls short, the
-    nominal control at that `n` is printed and not read, and the declaration says so.
+    The `n = 4000` witness is close (1.07 times `1.5 delta`), so the `R = 20,000` run confirms it;
+    where it falls short, the nominal control in that cell is printed and not read, and the
+    declaration says so. The witness is part of P-ok's entry condition.
   - Why P-ok's entry is not a tighter margin or `p_hat_ok`. Rev 7.1 asked for a 5% lower bound of
     `p_hat_ok`, the both-generator pass probability, of at least 0.7: about 0.84 per generator,
     against 0.904 per generator (0.818 for both) for an ideal pipeline. Tuning found no pipeline
     near it. P-ok's one-generator pass probability was 0.23 to 0.26 at `n = 1000` and 0.29 to 0.32
     at `n = 4000`. A pipeline with the true outcome basis and the propensity's own form (P-par
-    below) had an SE ratio of 1.07 at `n = 1000` at every overlap scale tried (0.6, 0.8 and 1.1,
-    1500 draws each), so a conservative cross-fitted influence-curve SE at this `n` is a property
+    below) had an SE ratio of 1.07 to 1.08 at `n = 1000` at every overlap scale tried (0.6, 0.8
+    and 1.1, 1500 draws each from two seed blocks), so a conservative cross-fitted influence-curve SE at this `n` is a property
     of the estimator on L1, not of misfit or truncation. A tighter margin on P-ok's readings would
     exclude every pipeline the study can build. `p_hat_ok` is computed and printed.
   - P-par: P-ok with its outcome learner replaced by least squares on L1's own basis
@@ -861,36 +871,46 @@ computation, and the declaration recomputes them.
      its readings reproduce the pipeline's behaviour, to within its own noise, on a law learned
      from one sample.
    - P-ok, false alarms. The tool's costly error on an adequate pipeline is a confident fail. The
-     predicted rate `q_delta` is computed per sample by simulation: shift each reading's true value
-     by `delta_k` toward its nearer band edge, add a between-sample shift drawn from the smoke run's
-     measured between-sample spread, resample 400 of P-ok's direct-simulation pairs at those
-     values (estimates shifted for bias, SEs scaled for the ratio), apply `band_readings`, and
-     record whether any licensed reading of either generator fails confidently; `10^4` repeats.
-     Rule: the count of samples with a confident fail is at most the 95% point of the binomial at
-     `q_delta`'s bootstrap 95% upper bound over P-ok's pairs. A tool within its tolerance therefore
-     passes; a perfect generator's own rate (about 0.0015) is printed beside it.
+     predicted rate `q_delta` is fixed before any plasmode runs, from P-ok's direct simulation
+     alone: move P-ok's bias by `delta_bias` and its SE ratio by `delta_ratio`, each toward its
+     nearer band edge (estimates shifted; SEs scaled), so coverage moves with them; resample 400
+     pairs per generator, independently for the two generators; apply `band_readings` with
+     `V_T = 0.1 s^2 / 400`, the stopping value; and record whether any licensed reading of either
+     generator fails confidently, over `10^4` repeats. The resampling carries the reading's own
+     noise once, and no spread is taken from the tool under test. Rule: the count of samples with
+     a confident fail is at most the 95% point of the binomial at `q_delta`'s bootstrap 95% upper
+     bound over P-ok's pairs. A tool that is off by `delta` on every sample sits at the cap; one
+     that also scatters between samples exceeds it, which is a finding about the tool. A perfect
+     generator's own rate (about 0.0015) is printed beside it.
    - Mutation controls, from the cell's own runs with no new fits. (a) Nominal tool: every reading
      replaced by its nominal value with the sample's own interval width. It must fail P-ok's
      fidelity rule at each `n` (P-ok's witness, above) and the P-mis and P-ins agreement rules.
      (b) Truth replaced by the mean of the plasmode's own refits, so bias reads 0: it must fail the
-     P-mis agreement rule. Each control prints its verdict; a control that passes is a red cell.
-   - `O`. With the true value's Monte Carlo term (0.007 SD for bias at `R = 20,000`, the reason
-     P-ok keeps its larger direct simulation) and the between-sample SDs of the error from the
-     smoke run, the declaration sets `O` so that each of the 24 fidelity intervals (3 readings, 2
-     generators, 2 laws, 2 `n`) passes a mean error of `delta_k / 2` with probability at least
-     0.998, a family-wise false red rate of at most 0.05, and fails `1.5 delta_k` with probability
-     at least 0.9. That needs `delta_k / 2 >= (t_0.975 + z_0.998) sigma_k / sqrt(O)`, so `O = 80`
-     meets it at between-sample SDs up to 0.069 SD for bias, 0.046 for the SE ratio and 0.015 for
-     coverage (the reading's own noise alone is 0.052, 0.035 and 0.011). The smoke run adds five samples of P-ok on L1 at
-     `n = 1000` to measure those SDs and the mean errors. If a smoke mean error already exceeds
-     `delta_k` on any reading, that is reported as a finding before the run, and `delta` is not
-     widened.
+     P-mis agreement rule. That holds while P-mis's fail share with its bias at zero stays below
+     about 0.85 (on L1 it is 0.31 at `n = 1000` and 0.48 at `n = 4000`; review 9, m2), and the
+     declaration checks it on each law from P-mis's direct simulation. Each control prints its
+     verdict; a control that passes is a red cell.
+   - `O = 80`. Each interval's standard error is `s = sqrt(sigma_k^2 / O + tau_k^2)`, with
+     `sigma_k` the between-sample SD of the error and `tau_k` the true value's Monte Carlo SD
+     (0.007 SD for bias, 0.0061 for the SE ratio and 0.0015 for coverage at `R = 20,000`, the
+     reason P-ok keeps its larger direct simulation). The truth term does not shrink with `O`, so
+     the rule tests a tolerance a little inside `delta`. At `sigma` equal to the reading's own noise
+     (0.052 SD, 0.035, 0.011) and up to 1.3 times it, a mean error of 0 passes each of the 24
+     intervals (3 readings, 2 generators, 2 laws, 2 `n`) with probability above 0.9999; the rule
+     passes half the time at a mean error of 0.055 to 0.057 SD, 0.034 to 0.036 and 0.012, and fails
+     with probability 0.9 at 0.068, 0.045 and 0.015. Those are the tolerances the study actually
+     tests, and the docs state them. The smoke run adds five samples of P-ok on L1 at
+     `n = 1000` to measure `sigma_k` and the mean errors. If `sigma_k` exceeds 1.3 times the
+     reading's own noise, the declaration recomputes these figures; if a smoke mean error already
+     exceeds `delta_k`, that is reported as a finding before the run, and `delta` is not widened.
    - P-mis and P-ins: the agreement count is at least the 5% point of the predictive distribution
      of the count, binomial at `p` with `p` drawn from the fail probability's bootstrap
      distribution (at least 0.95 by the margin; review 4, M2). At 0.95, `O = 30` gives the point
      26. In the tuning runs on the revised L1 at `n = 1000` (the thread's tuning notes,
      `x130/study-tuning.md` in the project files), P-mis had bias 1.8 to 1.95 SD and P-ins an SE
-     ratio of 0.49, both far outside their bands; the direct simulations restate them.
+     ratio of 0.49; at the declared overlap scale 1.1 review 9 measured P-mis at 1.66 SD (coverage
+     0.54) at `n = 1000` and 2.78 SD (0.19) at `n = 4000`. All are far outside their bands, and the
+     direct simulations restate them.
    - The pilot checks the timing and that the computation runs; it cannot measure an agreement
      rate, so no rule is set from it.
    - Control, the smoothing reason: P-mem with `covariates="empirical"` against the default
@@ -904,41 +924,33 @@ computation, and the declaration recomputes them.
      review 4's computation), the cell is read at that share, a non-drop is reported as
      inconclusive for the claim, and the declaration changes L1's covariates before the run rather
      than after.
-2. **Subsample size and power.** Law L1, `n = 1000`, `O = 200` samples each for P-ok and P-ins,
-   `R = 120` per rung (the verdict rung 0.7 and the small rung `b = 200`, fraction 0.2), and
-   `O = 50` for P-par as a reading. The direct
-   simulation cannot measure a conditional `rho` (review 2, M1), so no cell rests on one. The
-   cell's own `O` runs give the spread of `log rho_D` across data sets: the variance of
-   `log rho_hat_D` less the chi-square part `1/(2(R - 1))`. That spread is reported, with the
-   expected false rejection rate it implies.
-   - Centre. P-ok's SE is conservative at `n = 1000` (direct-simulation SE ratio 1.09 to 1.11 in
-     tuning; P-par's 1.07), so `rho` is not near 1 and a two-sided test at `log rho = 0` rejects
-     it far more than 5% (0.20 to 0.31 at an SE ratio of 1.08; review 8, M2). The size and power
-     rules are centred at `log rho_0 = -log r`, `r` P-ok's direct-simulation SE ratio at
-     `n = 1000` with its interval from the `R = 20,000` run, read as the scatter-to-SE ratio at the
-     verdict rung. That reading is an approximation (the rung's reference scales the variance by
-     `1/m`); the cell also prints the geometric mean of `rho_hat_D` beside `1/r`, and a gap of
-     more than 0.05 on the log scale is reported as a finding about the approximation, not
-     retuned away.
-   - P-ok, size: two parts (review 3, m3). The measured spread must be at most 0.075, the spread
-     at which a valid pipeline rejects at 0.20, the most at which section 2.2's sentence ("a
-     rejection at `rho` near 1 is a small excess") stays true of most rejections; it is a declared
-     value, not a theorem. And the observed rate must lie in the binomial interval of `E_D[power]`
-     at `log rho_0` with the measured spread, with the spread's and `r`'s own estimation error
-     carried into that interval.
-   - Power, mutation: P-ok with the stored SE scaled by 0.8, so the centre moves to
-     `log rho_0 + log 1.25`. The observed rate must lie in the binomial interval of `E_D[power]`
-     there with the measured spread, and be at least the floor the declaration computes at the
-     largest admitted spread less its sampling margin. At `r = 1.10` the scaled SE gives an SE
-     ratio of 0.88 (`rho` about 1.14), so the floor falls below rev 7.1's 0.80; the declaration
-     raises `O` above 200 until the rule has power 0.8 against a scaling of 0.8, or reports that
-     the cell cannot reach it at this `n`.
-   - Reference: P-par runs the same size rule as a reading. Its SE ratio (1.07) shows the
-     conservative SE is the estimator's at this `n`, not P-ok's learners.
+2. **Subsample size and power.** Law L1, `n = 1000`, `R = 120` per rung (the verdict rung 0.7 and
+   the small rung `b = 200`, fraction 0.2). The direct simulation cannot measure a conditional
+   `rho` (review 2, M1), and the direct-simulation SE ratio does not predict the verdict rung's
+   `rho` (review 9, M3: P-par's `1/r` is 0.94 against a measured 1.03), so the cell measures its
+   own centre.
+   - Calibration set: 100 data sets each of P-ok and P-par, disjoint from the cell's, run at the
+     verdict rung. They give each pipeline's centre `log rho_0` (the mean of `log rho_hat_D`) and
+     its spread (the variance of `log rho_hat_D` less the chi-square part `1/(2(R - 1))`), with
+     bootstrap intervals. This is the decision point for the ladder's verdict: if P-ok's or
+     P-par's spread has a 5% lower bound above 0.075, the ladder keeps no verdict (section 2.2),
+     the size rule is not run, and the cell's `O = 200` runs report rates as readings. Otherwise
+     the rules below run.
+   - Cell: `O = 200` data sets each for P-ok and P-ins, and 50 for P-par as a reading.
+   - P-ok, size: two parts (review 3, m3). The spread measured on the cell must be at most 0.075,
+     the spread at which a valid pipeline rejects at 0.20, the most at which section 2.2's sentence
+     ("a rejection at `rho` near 1 is a small excess") stays true of most rejections; it is a
+     declared value, not a theorem. And the observed rate must lie in the binomial interval of
+     `E_D[power]` at the calibration set's `log rho_0` with the cell's spread, with both
+     estimation errors carried into that interval.
+   - Power, mutation: P-ok with the stored SE scaled by 0.8, which moves every data set's `rho`
+     by exactly 1.25. It checks the reading's arithmetic, not a new behaviour, and its power is
+     set by `R = 120`, not by `O`: the declaration computes the expected rate at
+     `log rho_0 + log 1.25` with the measured spread and prints it with the observed rate, which
+     must lie in that rate's binomial interval. No fixed floor applies.
    - Real failure: P-ins (in-sample random-forest outcome on L1), whose direct simulation puts its
-     SE ratio below the band by the declared margin. Rejection at the verdict rung at least 0.80.
-     The plan does not assume that `rho` at a rung equals the inverse of the SE ratio at `n`; the
-     pilot measures P-ins's `rho_hat` and the declaration retunes P-ins if its rate would fall
+     SE ratio far below the band (0.49 in tuning). Rejection at the verdict rung at least 0.80.
+     The pilot measures P-ins's `rho_hat`, and the declaration retunes P-ins if its rate would fall
      short.
    - The geometric mean of `rho_hat_D` for each pipeline is printed beside its directly simulated
      `sd(psi_n)/E[SE]`, as a reading.
@@ -964,12 +976,13 @@ Budget (review 2, m7), at the tuned P-ok's 0.8 s per fit at `n = 1000` and 1.7 s
 | part | fits | CPU-h |
 | --- | --- | --- |
 | cell 1: per law and `n`, (80 P-ok + 30 P-mis + 30 P-ins + 2 x 30 P-mem, both covariate modes) x 2 generators x 400 | 640,000 | about 222 |
-| direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell | 112,000 | about 39 |
+| direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell, plus P-par's 2000 at `n = 1000` | 114,000 | about 39 |
 | cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
-| cell 2: 2 pipelines x 200 x 240 subsample refits at `n = 1000`, plus P-par 50 x 240 | 108,000 | about 13 (P-par adds under 0.2); more if `O` rises for the power rule |
+| cell 2: 2 pipelines x 200 x 240 subsample refits at `n = 1000`, plus P-par 50 x 240, plus the calibration set (100 P-ok and 100 P-par x 120 verdict-rung refits) | 132,000 | about 16 |
+| L2 search: up to 7 values of `c1` x 3 pipelines (P-ok, P-mis, P-ins) x 300 draws at `n = 1000`, then the chosen pair at `n = 4000` | up to 9,000 | about 3 |
 | smoke: 5 P-ok samples x 2 generators x 400 at `n = 1000` | 4,000 | about 1 |
 | smoothed-law truths: (80 + 30 + 30 + 30) x 2 generators x 4 law-and-`n` cells = 1360 populations of up to `4000 n` points | none | timed in the pilot, added here |
-| total | about 932,000 | about 284 plus the truths and any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
+| total | about 965,000 | about 290 plus the truths and any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
 
 `O` for P-ok may rise (cell 1); the declaration recomputes the table. The `N_max` ceiling binds
 once `n Var(contribution)/Var(IF)` exceeds about 12,500, and the docs state that bound (review 3,
