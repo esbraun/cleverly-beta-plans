@@ -30,3 +30,4 @@ cloud runners (`runner-brief-pilots.md`), then sizing and the declared runs.
 - 2026-11-29: implementation reviews 1 (4 majors) and 2 (1 major) remediated; review 3 accept. S1 and S2 declared; design review 1 next.
 - 2026-11-29: study design reviews 1 and 2 done (verdict run pilots); pilot brief written, four cloud runners requested.
 - 2026-11-30: pilots read (R = 3,600 both); fixes before the declared runs: tilt non-solve now DataError (c56b23e6), step cap 25 to 200 (0bbdd182), support rows unpinned from learners under the nuisance policy (001b5fff); design reviews 3 and 4 (run); case-cohort re-pilot briefed.
+- 2026-11-30: case-cohort re-pilot at the 200-step cap (0 failures, R stays 3,600); nuisance-error reading added; design review 5: run. Declared runs briefed at cf4e6f22.
