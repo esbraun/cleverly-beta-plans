@@ -30,3 +30,4 @@ One dated entry per step, newest last.
     - make the `few-cluster-arm-means` verdict and interval-screen recomputation fast enough to drop the two ci-budget allowances;
     - add a VerificationBudget for `few-cluster-floor-tmle`.
   - Next: step 5 (S-l1).
+- 2026-11-30 21:3x: PR 1 merged (cleverly-tmle #949). Next: step 5, S-l1 (check the two items in the previous entry first).
