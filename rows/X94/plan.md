@@ -1818,5 +1818,5 @@ the existing `refute` and `nuisance_models` checks.
   for every learner, networks included, so the default fit's memory, pickled size and code path do
   not depend on the learner class, and a user who wants the networks passes one keyword
   (section 3.8). The alternative, keeping torch learners' fold fits always as PR B and PR C once
-  planned, would make the result's contents depend on the learner's type. Eric to confirm.
+  planned, would make the result's contents depend on the learner's type. Eric chose off by default (2026-11-30).
 - The access decisions are in section 3.7.12.
