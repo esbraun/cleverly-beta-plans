@@ -116,6 +116,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 112 | X131 Survival nuisance calibration: censored PIT (D-calibration) of the fitted survival and censoring curves, global then local, then longitudinal and continuous-longitudinal forms; TMLE estimators only (Eric 2026-11-30); scope `rows/X131/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed (`rows/X130/split-review*.md`) | none | Eric looks at the proposed split; then claim and plan Part A |
 | 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed | none | Eric looks at the proposed split; then claim and plan Part A |
 | 114 | X133 Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md` | proposed 2026-11-30 from the X130 survey; split reviewed | none | Eric looks at the proposed split; then claim and run the pilot |
+| 115 | X134 Docs for the nuisance-learner policy (Eric 2026-11-30) | claimed; docs-only, `rows/X134/scope.md`; lands after X129 PR 3 | thread "Rewrite docs for nuisance policy" | draft rewrite |
 
 ## Study queue
 
@@ -135,7 +136,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X134**, **F43**, **Fix-21**, queue **67**, row order **115**. Take the next one and bump
+Next free: **X134**, **F43**, **Fix-21**, queue **67**, row order **116**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -145,7 +146,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
 - 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
 - 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
-- 2026-11-14 06:0x: Fix-16 opened by the coordinator from the X11 PR 2 review finding (known treatment mechanism beside treatment- or outcome-dependent weights) and claimed by cloud thread "Fix weighted TMLE with known propensity" (jl10mo); rank 1d, a confirmed defect.
 - 2026-11-14 06:xx: P1 plan rev 2.1 final after three reviews; F42 reserved (cloud p7j75p): "EP learner theory", the theory-blocked EP claims (EP curve interval, CV sieve size, greedy final learner) and the repeated-row reporting owner, moved there in P1 PR 4.
 - 2026-11-14 08:1x: X11 PR 1 (j3, k2) merged as cleverly-tmle #654 (main cfe5678c); PR 2 (f3) implementation reviewed (no blockers), fixes applied; the known-g weighting defect went to Fix-16.
 - 2026-11-14 10:3x: P1 PR 1 implemented and reviewed (impl review merge after fixes, re-review merge; design review queue after fixes, review 2 queue after pilots); projection-compositions pilot queued locally (queue 59); F42 re-applied to the IDs line after a concurrent merge reset it.
@@ -156,8 +156,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 
 - 2026-11-18 11:5x: P1 PR 1 merged as cleverly-tmle #701 (main a8a1162b) after implementation review of the registration and three main merges (each result-neutral at seed 0 across all 13 groups); `projection-compositions` registered (queue items 59, 60 done and archived); `learned-rule-ep-declared` declared, waits for Fix-3's interval-default PR.
 - 2026-11-18 21:xx: P1 learned-rule-ep-declared unblocked (Fix-3 PR 3 on main); design review 3 fixes applied (fe674c96); pilot queued as item 61.
-- 2026-11-20 04:3x: Fix-19 opened by the coordinator from P1's report (calibration sizing silently returns R = 400 when the pooled pass probability is NaN at large tau); claimed by cloud thread "Fix silent undersizing in study calibration".
-- 2026-11-20 07:0x: Fix-19 closed: cleverly-tmle #731 merged (zero pass probability at SE ratio <= 0, non-finite guards on every sizing rule, grid integral for the pooled reading); audit of all 143 study and design test files found no study sized by a NaN, so no rerun.
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
 - 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".
@@ -185,14 +183,12 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 05:3x: R1 plan review 1 (amend then implement: 1 blocker, the default dictionary did not span the outcome class; 4 majors) remediated as plan rev 2; repeat review next.
 - 2026-11-29 05:4x: X2 plan review 1: amend then implement (2 blockers: df rule under recalibrated replicates, PSU groups from zero patterns; 6 majors incl. ship the GLM full-refit route per the X54 jackknife precedent); remediation next.
 - 2026-11-29 06:xx: X2 plan rev 2 adopts all 17 review-1 findings (full GLM refit now ships opt-in; new S1 and S2 laws); repeat review next.
-- 2026-11-29 05:1x: X125 closed: cleverly-tmle #875 (step-down max-T by default; `variable-importance` registered, 144/144 primary and 73/73 gated property cells pass) and #888 (its clause-binding witnesses) merged; the max-T claim reads supported on the measured configurations, Benjamini-Hochberg stays experimental.
 - 2026-11-29 06:3x: X81 plan done: rev 1 to 5.1 through five reviews (majors in reviews 1 to 4, all adopted; review 5 implement); implementation of PR 1 (cache) next.
 - 2026-11-29 06:5x: X81 PR 1 (cache) implemented on cleverly-tmle `claude/project-thread-ej9y71` @ 9633cb2 (plus 432070a, a Super Learner NaN-treatment pre-fit fix); implementation review started.
 - 2026-11-29 07:0x: X6 item 62 passed (12/12 gated rows); its red accounting row was a harness defect. Registration in review.
 - 2026-11-29 07:xx: X81 PR 1 implementation reviewed twice (review 1: 1 major, the untasked SuperLearner three-arm crash, fixed; review 2: merge); opened as cleverly-tmle #893.
 - 2026-11-29 09:2x: X6 bootstrap registration merged as cleverly-tmle #891 (main 8e7ce69d): `continuous-survival-bootstrap` registered, queue item 62 done; X116 W1 delivered.
 - 2026-11-29 09:xx: X81 PR 2 (b) implemented on `claude/x81-pr2` with its study declared; implementation and design reviews remediated (b3505bc4e); design review 3 running.
-- 2026-11-29 11:2x: X80 merged as cleverly-tmle #892 (main d942eeea): hazard-path ratio trim, study `option-ratio-trim-hazard` registered (57/57 cells), support rows `G65`; row 101 closed.
 - 2026-11-29 06:xx: X2 repeat review 2: amend then implement (1 blocker: df under PSU-level calibration; 3 majors); plan rev 3 adopts all; repeat review 3 next.
 - 2026-11-29 05:0x: X7 plan review 3 (2 majors, 5 minors) adopted as plan rev 5; narrow repeat review next.
 - 2026-11-29 05:1x: X7 plan review 4 (2 majors: case-control score kept, case-control retarget) adopted as plan rev 6; narrow repeat review next.
