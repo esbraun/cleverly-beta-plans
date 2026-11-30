@@ -270,3 +270,17 @@ Mutation controls (sha256 restore checked): dropping `refuse_propensity` in `ove
   - riesz-regimen: thread "Run R1 riesz-regimen study", code a6f56b3a, started about 17:40 UTC, about 2 h, results to `r1-studies/riesz-regimen-results`.
   - Briefs: project files `R1/brief-riesz-*.md`.
 - Next steps: merge each results branch into the code branch (`git fetch origin <branch> && git merge FETCH_HEAD`); read the gates (a red is a defect suspect; DL-point coverage and D-both `d` are the declared most likely reds); register: evidence-manifest rows per (estimand, riesz_tmle), method-evidence links in docs/technical-reference/evidence.md and riesz-tmle.md (which still says "drafted, not run"); `python -m tests.docs_impact --worktree --body-file <body>` (PASS on 2026-11-30 with rows/R1/pr-body.md), `nox -s docs`; open the cleverly-tmle PR from the branch, admin-merge as a merge commit on green; close row 103.
+
+### Registration, 2026-11-30 21:xx UTC
+- riesz-point (124/124 gated cells), riesz-regimen (53/53, primary coverage 0.939-0.953) and riesz-weak-overlap (8/8) are registered on the code branch (commits 4f2c69ea..e1a78850, pushed): registry records, study pages, grid rows, evidence.md and riesz-tmle.md verdicts, audit screens, and a 1,600-replicate differential subset for riesz-point. No support rows yet: plan 6.4's supported rows need riesz-direct, so the three studies sit in `EXEMPT_STUDIES` in `src/cleverly/_support_rows.py`.
+- Known red until riesz-direct registers: `test_study_provenance.py::TestDeclaredRules::test_every_verdict_writer_is_read_by_a_property_module` (names `riesz_direct_properties`).
+- To do once `r1-studies/riesz-direct-results` lands (merge it into the code branch first):
+  1. `tests/studies/evidence/registry.py`: import and list `RIESZ_DIRECT`.
+  2. `tests/studies/evidence/descriptions.py`: implementation, scenarios, estimands, new families; add its cells to `_rz_cells`.
+  3. `tests/studies/evidence/document.py` `_riesz_measured`; family classification and row checks in `tests/unit/test_method_evidence.py`.
+  4. New page `docs/technical-reference/method-evidence/riesz-direct.md` (toctree entry, grid row, link in `technical-reference/index.md`), then `python -m tests.studies.evidence.document --slug riesz-direct`.
+  5. Replace the "declared and running" rows in `evidence.md` and `riesz-tmle.md`; update `capabilities.md` and verdicts (av), (aw), (ax), (az) in `natural-extension-verdicts.md`.
+  6. `_support_rows.py`: remove the three exemptions; add the direct rows of plan 6.4 (`DIRECT_SUPPORT_CONDITION`, `policy_form`) and `support_cases`.
+  7. `asymmetric_audit.CURRENT` entry and screen row; interval-screen row; `property_differential --bindings` (a subset if slow).
+  8. `test_riesz_direct_design.py` seed test in the "own seeds" form used by the other three; update the `riesz_direct.py` docstring status.
+  Then docs_impact, `nox -s docs`, open the cleverly-tmle PR from `claude/project-thread-c70nc9` with rows/R1/pr-body.md, admin-merge as a merge commit on green, close row 103.
