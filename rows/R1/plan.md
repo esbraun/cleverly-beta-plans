@@ -1,6 +1,6 @@
 # R1 plan: nested Riesz engine and initial catalog
 
-Rev 5, 2026-11-29
+Rev 6, 2026-11-30
 
 cleverly-tmle base `305c37c` (main). Every `file:line` below is at that commit; `S` is
 `src/cleverly/`. Roadmap: `docs/roadmap.md` R1 (lines 1893-2058), R2 (2059-2065), "Eligibility"
@@ -881,7 +881,7 @@ association falls back to `rtol=1e-14` with the floor, recorded in the test.
 | T-D7 | `ProvidedRepresenter` without `alpha_star` raises R-P1 before any learner |
 | T-D8 | zero, non-finite and rootless directions raise `CleverlyError` naming member and stage; the rootless case `Z = 1` on every `omega > 0` row raises under the clipped guard (mutation: the unclipped guard lets it through) |
 | T-D9 | one `eps` per stage group on unequal folds (sizes 50, 150, 300); a per-fold `eps` mutation differs |
-| T-D10 | the direct support row's condition text names CNS Assumption 7 |
+| T-D10 | the direct support row's condition text names CNS Assumption 7, opens with the label text of 6.4, names the fitted learners only in the informational sentence of 6.4, and carries no outcome-side scope or certification sentence (no "studied beside", Super Learner or boosting; X129) |
 | T-CONV | (D19) for each `failure` value of the shipped classification (`singular_hessian`, `nonfinite_step`, `line_search_exhausted`, `separation_suspected`, `bounds_pinned`, `max_iter_reached`), produced by a crafted stage where one exists and by a stubbed `solve_fluctuation` returning the shipped `Fluctuation` otherwise, the engine raises `CleverlyError` for the first group and warns and sets `riesz_score_unsolved` for the second, with the stage and failure in the text; the classification is read from the shipped `_classify`, not copied |
 
 ### 4.5 Folds, repeats, persistence, refusals
@@ -1004,7 +1004,25 @@ fixture laws have indicator stages (T-STAR-INERT).
   agreement to 1e-5. For each direct cell the design test also computes the
   exact projection of `alpha_0` onto the declared dictionary at each rung's `J(n)` and requires a
   relative `L2` error below 0.10 for a gated dense arm (the values are in 5.2-5.5).
-- Learners are declared: correct and misspecified parametric GLMs, and `FLEX` = logistic (binary
+- **Arms and learners** (`guide/studies.md`, "Nuisances in estimator studies"; `guide/decisions.md`
+  2026-11-30). A study validates the estimator, never a nuisance learner. Each study fits a
+  correctly specified arm, which isolates the estimator and whose cells gate, and, where the claim
+  covers adaptive fits, an adaptive arm with a declared learner that reaches the rate on the
+  study's law, whose nuisance error is reported. No arm's learner reaches a support key, a row's
+  learner fields or a label (6.4); the rows' `limits` name the learners each study fitted, as
+  information. The study learners are:
+  - correct and misspecified parametric GLMs. The misspecified GLMs of `riesz-point` are
+    union-model and control arms, not learner evidence;
+  - `FLEX`, R1's adaptive arm: the outcome fit of every `riesz-direct` cell, a study instrument the
+    library does not ship. It reaches the rate on the study's laws (correctly specified on DL-na and
+    DL-mtp; a consistent sieve with a computed limit error of at most 0.006, falling across the
+    ladder, on DL-point and DL-mar), and its nuisance error is reported exactly: its population
+    limit is computable by quadrature, so the outcome-limit check below bounds the outcome side of
+    the product remainder and its mutation witnesses tell a learner miss from an estimator defect.
+    The library's default learner library is allowed but not required by the rule, and no estimator
+    property is left that a default-library arm would test and `FLEX` cannot, so R1 runs none.
+
+  `FLEX` = logistic (binary
   `Y`) or linear (continuous `Y`) regression on the tensor cubic B-spline basis of the
   ECDF-transformed continuous covariates (a continuous treatment is one of them), crossed with the
   cells of a discrete treatment (arm-specific coefficients) and the categorical cells, with
@@ -1081,11 +1099,13 @@ fixture laws have indicator stages (T-STAR-INERT).
     Freezing at `k = 1` also fails 1(b), with a ratio of 1.00. A rule that asked only for a strict
     fall would pass both the frozen and the `W3`-dropped variants, because the vanishing penalty
     alone makes the error fall (`proto/review4/frozen.py`, `mut.py`).
-  - **Scope.** `FLEX` tests the direct representer beside a consistent cubic-spline sieve of
-    moderate dimension. Its limit error is nonzero and falling on DL-point and DL-mar, but it is
-    small (at most 0.006). The studies do not cover a data-adaptive learner whose error converges
-    more slowly or carries a larger bias, such as Super Learner or boosting, and 6.4 says so. No
-    default Super Learner (90 s per fit at n = 2,000, measured in rev 1).
+  - **What the arms show.** The correctly specified arms isolate the estimator. The `FLEX` cells
+    show the direct estimator in the rate regime beside an outcome fit whose limit error is known
+    and small. `riesz-regimen` runs correctly specified arms only (5.4), so its claim, the nested
+    composition and the node-wise representers of Algorithm 1, is stated for the arms it runs; the
+    outcome side in the rate regime is shown by `riesz-direct`'s `FLEX` arm. No arm certifies
+    `FLEX`, a GLM or any other learner; the user validates a learner of their own with the
+    library's tools (6.4).
 - Red-cell reading, declared before each run: guide/studies.md "Red cells" verbatim. A calibration
   row is a finite-sample red only if its SE-ratio 99% interval contains 1, its coverage is
   consistent with 0.95, and the diagnosis finds no defect; it then goes to `reporting` with an owner
@@ -1210,7 +1230,7 @@ fixture laws have indicator stages (T-STAR-INERT).
     errors exactly. The rev-1 Gaussian law, whose ratio `exp(0.5 (A - mu(W)) - 0.125)` is
     unbounded, is dropped: it is outside Remark 2 (i) and CNS Assumption 9.
   - DL-na: law NA of 5.2 with `FLEX`.
-- Outcome learner `FLEX` throughout.
+- Outcome learner `FLEX` throughout (R1's adaptive arm, 5.1).
 - **Estimands:** DL-point `ate`; DL-mar `ate`; DL-mtp P-smooth and P-cap policy means; DL-na
   `ate`.
 - **Ladder:** n = 1,000, 2,000, 4,000.
@@ -1287,7 +1307,8 @@ fixture laws have indicator stages (T-STAR-INERT).
 - **Cells:** analytic covariate (correct GLMs) and direct dense (correct `Q` GLMs, one regression
   phase shared): calibration at n = 2,000 on the `(1,1)` mean, the dynamic mean and the contrast
   for each strategy, K = 6, sized from pilots; bias at every rung. C-invalid: plug-in-only SE must
-  fail calibration.
+  fail calibration. The arms are correctly specified only, and the study's claim is stated for
+  them (5.1, "What the arms show"); its `limits` name the GLMs it fitted, as information.
 - **Comparator:** RieszCML 892c9b0 two-stage composed curve on the analytic static `(1,1)` cell,
   pending, local. The shipped LTMLE parity is exact (T-PAR-L) and not repeated here.
 - **Budget** per replicate: direct 3 regimens x 2 nodes x 9.9 s over the three rungs = 59.4 s;
@@ -1426,12 +1447,22 @@ refused.
 ### 6.4 Support rows
 
 Supported: the cells each study gates (unweighted, unclustered, one draw, cross-fitted, default
-covariate submodel; analytic with correct parametric nuisances as studied; direct with the default
-dictionary and tuning and an outcome fit consistent at a rate) for the estimands of 5.2-5.5. The
-direct row's condition text also states the outcome-side evidence: "studied beside a correctly
-specified GLM and beside `FLEX`, a cubic-spline sieve whose limit error is nonzero, at most 0.01,
-and falls by more than 40% across the ladder on DL-point and DL-mar; not studied beside a data-adaptive learner whose error converges more slowly or is
-biased, such as Super Learner or boosting". The direct support
+covariate submodel; direct with the default dictionary and tuning) for the estimands of 5.2-5.5.
+Under X129 (`guide/decisions.md` 2026-11-29, Path B with B2; `rows/X129/assessment.md`, "Label
+text"), no R1 support row keys, gates or certifies an outcome, propensity, censoring or
+missingness learner class or its settings, and no condition text certifies one (`guide/studies.md`,
+"Nuisances in estimator studies": a row's `limits` name the learners its study fitted, as
+information, so the direct row adds "the studies fitted correctly specified GLMs and `FLEX`, a
+cubic-spline sieve; this records what ran and validates no learner"). Each supported row's
+condition text opens with the policy's label text: "supported means the estimator and this
+configuration passed a registered study (`riesz-point`, `riesz-direct`, `riesz-regimen` or
+`riesz-weak-overlap`); the interval assumes nuisance fits that meet the rate and product condition
+of the method page, which you check for your learner with `result.diagnostics.nuisance_models()`,
+the `refute` simulated-outcome and plasmode checks, and `CoverageStudy`". The support record
+points to those tools. The direct Riesz learner, its dictionary, its tuning and the
+`riesz_fixed_dictionary_plugin` status are the estimator's own construction and theory conditions,
+not a nuisance the user supplies, so they stay tracked (X129: only fundamental parts of an
+estimator, or estimators that do not accept arbitrary nuisances, are tracked). The direct support
 row's condition text is 2.7's support condition, naming each CNS assumption in 2.7's table, the
 approximation-rate product, and that both nuisances must be consistent, and it states the
 evidenced dimension: "studied with two continuous history columns and two joint categorical levels
@@ -1446,7 +1477,10 @@ tells the reader the studies did not reach it. Analytic fits whose parity
 with a shipped engine is exact (point covariate = `TMLE` default; point weighted =
 `TMLE(target_weights=True)`; longitudinal weighted = `LTMLE`, including the clustered and weighted
 cases of T-PAR-L) take the shipped engine's row for the same key, because the fits are identical
-(T-PAR-*). Everything else that ships is experimental with its reason: provided, custom,
+(T-PAR-*). That row is the shipped one as X129 re-keys it, so an in-sample analytic point fit whose
+nuisances are not Donsker reads experimental with the Donsker reason (B2), exactly as the `TMLE`
+fit does; R1 adds no learner key of its own. Direct in-sample fits are refused (R-D1) and
+longitudinal Riesz fits require cross-fitting (R-L1), so B2 has no other R1 key to reach. Everything else that ships is experimental with its reason: provided, custom,
 saturated, weighted with a direct representer, clusters and weights on direct fits, repeats on
 direct fits, MTP with a missing outcome under direct, and under direct every MTP policy whose
 support option `policy_form` is not `single_covering_piece`.
@@ -1516,7 +1550,7 @@ unpickler stays in the R2 list (7.2).
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c = 2` with `L = 2`, or `d_c = 1` with `L = 4`; `p <= 51`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence, with the outcome-side scope of 6.4 (studied beside GLMs and the `FLEX` sieve, not beside a data-adaptive learner) |
+| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c = 2` with `L = 2`, or `d_c = 1` with `L = 4`; `p <= 51`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence, with the label text of 6.4 (supported means the estimator and configuration passed a registered study; the interval assumes nuisance fits that meet 2.7's rate and product condition, which the user checks with the library's tools, linked from `nuisance-learners.md`), and what each study arm shows: the correctly specified arms isolate the estimator, the `FLEX` arm (R1's adaptive arm) shows it in the rate regime with its nuisance error reported, `riesz-regimen`'s claim is stated for its correctly specified arms, and none certifies a learner (`guide/studies.md`, "Nuisances in estimator studies") |
 | `docs/api/riesz.md` (new) | API page for the `cleverly.riesz` namespace (contracts, representers, `RieszResult`), added to the `docs/api/index.md` toctree |
 | `docs/api/methods.md` | `cleverly.RieszTMLEMethod` in the autosummary list (from line 10) and a row in the engine table (from line 40) |
 | `docs/api/object-index.rst` | entries for `RieszTMLEMethod` and the `cleverly.riesz` public objects |
@@ -1616,7 +1650,7 @@ sensitivity bounds, the default-deny adapter gap, and a restricted unpickler. Th
 | Q1 | Default representer of `riesz_tmle`: direct or analytic? | Direct. The analytic estimator already is `method="tmle"`; a user choosing `riesz_tmle` wants the direct fit, and analytic is one argument away. A history whose dense dictionary exceeds 4,096 columns is refused with R-D4, which names both alternatives, and never falls back silently; the studies evidence at most two continuous columns, and the support row says so (6.4). If the pilots show the default direct learner cannot meet the representer-level, separation or calibration gates at the study sizes, the default and the schedule are revisited before the first declaration |
 | Q2 | Should `submodel="weighted"` with a direct or provided representer be refused instead of experimental? | Experimental. It solves the same score and preserves bounds; only study coverage is missing |
 | Q3 | Dictionary and schedule: keep, or let the design review tune before declaration? | Keep the full tensor cosine sieve with `J(n) = max(4, floor(n_train^{1/5}))`: dense (B1) and bounded uniformly in `p` (CNS Assumptions 4 and 8), at the B-spline tensor's cost and about 40% above the fixed cubic tensor's fitted error at n = 4,000 on NA, the price of bounded columns (2.4). The design review may change the schedule before the first declaration only, never after a run, and never to a non-dense or unbounded structure |
-| Q4 | Offer a route that ships intervals for a fixed dictionary when the outcome learner is a GLM on the same basis (Assumption 1 literally)? | No in R1. The engine cannot verify it for an arbitrary learner; leave it to R2 with a test of the orthogonality |
+| Q4 | Offer a route that ships intervals for a fixed dictionary when the outcome learner is a GLM on the same basis (Assumption 1 literally)? | No. The route would key an interval on the outcome learner's class, which X129 rules out (`guide/decisions.md` 2026-11-29). `riesz_fixed_dictionary_plugin` stays a property of the dictionary, the estimator's own construction, whatever the learner |
 | Q5 | "Unknown types fail allowlist decoding": is the post-load type walk enough, or does R1 owe a restricted unpickler? | The post-load validity check, described as such (6.6, 7.2), not as allowlist decoding. A restricted unpickler is a library-wide persistence change for every result class and stays in R2 |
 | Q6 | Does R1 add a tutorial? | No. The capabilities page and the technical reference carry it; a tutorial is a separate docs item once R2 widens the catalog |
-| Q7 | Should analytic fits inherit the shipped support row when parity is exact? | Yes, for keys whose T-PAR-* identity is exact, including the weighted and clustered variants. The arrays are identical, so separate evidence would measure the same numbers twice |
+| Q7 | Should analytic fits inherit the shipped support row when parity is exact? | Yes, for keys whose T-PAR-* identity is exact, including the weighted and clustered variants. The arrays are identical, so separate evidence would measure the same numbers twice. The inherited row is the shipped one as X129 re-keys it (6.4) |
