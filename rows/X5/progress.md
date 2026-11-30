@@ -169,3 +169,6 @@ One dated entry per step, newest last.
   - **Validation tools.** The pointer is now X130's tools, and the docs lead with the three principles.
   - **Spline-era figures.** The g2+b1 pilot figures are marked as spline-era.
   - **Loop.** The plan loop is closed.
+- 2026-11-30: rev 8.8.
+  - **`learners` row.** 3.5 and step 5 add the mediation `learners` assessment row when X5 merges after X130 Part A (X130 Part D covers mediation). The row is refused `IMPLEMENTATION_GAP` X130. If X5 merges first, X130 Part A adds it. X132 Part C covers mediation's g and gδ.
+  - **Lemma-1 class.** The class is per block (a', a*) and z, because c(z) depends on a* through h(a*)/g(a*).
