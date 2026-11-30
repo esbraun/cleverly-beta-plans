@@ -321,3 +321,13 @@ table says "linear u, logistic ṽ". Align the table or the code during step 5.
 | Nit 2 | adopted | 5.1 conservative reading | "an excess of about 0.01 to 0.03". |
 | Nit 3 | adopted | 5.3 Learners | The feature sets are stated: (1, u_1, v_1, u_0, v_0) with Z, (1, v_1, v_0) on S0, and minimum-norm least squares on null-ide. |
 | Nit 4 | adopted (the table follows the code) | 5.3 p2 row; step 5 | One pseudo-learner slot fits both u and ṽ, so p2 is linear for both. p2 cells are consistent or removed by the tilt, so their limits stay 0.00. |
+
+### Code-side input (cleverly-tmle 4f325646d)
+
+| item | decision | section changed | reason |
+| --- | --- | --- | --- |
+| Recomputed limits | adopted, they match | 5.3 moved-cells paragraph and tables; `targeting_necessity` | S g2+b1, g1+b1, g1+q3, q1+b1 and S0 g2+b4, g1+b4 agree with `limits86_*.txt` to three decimals. The S0 b3 plug-in (3.067, −5.785, 0.011) matches `plugin86.txt`, so the plan now reads (+3.07, −5.79, +0.01). S is unchanged at (+2.61, −4.38, −0.11). |
+| Lemma-1 arm | its own correctly specified class | 5.3 Learners; 8 PR 1 step 5 | Per (a', z), least squares on 1 and the true E[b(a', z, M, W) c(z) \| A = a', Z = z, W]. The arm is a contrast of u constructions (M19), so the move to (+0.24, +0.00, +0.32) is a class error and not acceptable. With the class, the limit stays at the exact (−0.02, +0.03, −0.00). |
+| `static-2` root | kept | 8 PR 1 step 7 | Already stated: never drawn, used by the fresh pilot. |
+| Reading suffix | adopted | 8 PR 1 step 5 | The rows are `S_<label>__n_8000`. |
+| Fit-rate figure | relabelled | 5.3 cost; appendix | The 0.37 CPU-s was true-logit h/r with spline u/ṽ. The 5.3 set runs at about 0.2 to 0.27 CPU-s on S and 0.1 on S0. |

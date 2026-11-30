@@ -161,3 +161,6 @@ One dated entry per step, newest last.
   - **IPSI pseudo-regressions.** IPSI Δs and q2 now have a pooled W-only class.
   - **Label.** The label is learner-independent: any cross-fitted fit reads `supported`, and the limit text states the Theorem 3 rate conditions.
   - **Code.** The population mode must fit the class on the grid (step 5).
+  - **Code-side limits.** The limits from cleverly-tmle 4f325646d match the grid recompute, including the S0 b3 plug-in (3.067, −5.785, 0.011).
+  - **Lemma-1 arm.** The Lemma-1 arm (`lemma1_blocks`) gets its own Z-conditional correctly specified class, which keeps it at (−0.02, +0.03, −0.00).
+  - **Readings and rate.** The readings are `S_<label>__n_8000`. The 5.3 learner set runs at about 0.2 to 0.27 CPU-s on S and 0.1 on S0.
