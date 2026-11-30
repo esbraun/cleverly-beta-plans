@@ -1,7 +1,7 @@
 import pandas as pd, numpy as np, glob, sys
 from scipy import stats
 D = sys.argv[1]
-d = pd.concat([pd.read_csv(f) for f in glob.glob(f"{D}/pilot_point_[12].csv")])
+d = pd.concat([pd.read_csv(f) for f in glob.glob(sys.argv[2] if len(sys.argv) > 2 else f"{D}/pilot_*.csv")])
 lost = d[d.est=="lost"].groupby(["kind","J"]).size()
 d = d[d.est!="lost"]
 rng = np.random.default_rng(0)

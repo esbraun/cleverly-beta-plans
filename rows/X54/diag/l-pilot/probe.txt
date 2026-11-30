@@ -1,0 +1,25 @@
+tmle_in_sample_known ('att', 'atc', 'ate')    ate                                           influence_curve                  df=6
+tmle_in_sample_known ('att', 'atc', 'ate')    att                                           few_cluster_estimand_plugin      df=6
+tmle_in_sample_known ('att', 'atc', 'ate')    atc                                           few_cluster_estimand_plugin      df=6
+tmle_in_sample_known ('rr', 'or', 'ate')      ate                                           influence_curve                  df=6
+tmle_in_sample_known ('rr', 'or', 'ate')      rr                                            few_cluster_estimand_plugin      df=6
+tmle_in_sample_known ('rr', 'or', 'ate')      or                                            few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated ('att', 'atc', 'ate')  ate                                           influence_curve                  df=6
+tmle_stacked_estimated ('att', 'atc', 'ate')  att                                           few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated ('att', 'atc', 'ate')  atc                                           few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated ('rr', 'or', 'ate')    ate                                           influence_curve                  df=6
+tmle_stacked_estimated ('rr', 'or', 'ate')    rr                                            few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated ('rr', 'or', 'ate')    or                                            few_cluster_estimand_plugin      df=6
+tmle_fold_evaluated_known ('att', 'atc', 'ate') REFUSED CapabilityError: cv_evaluation=True cannot be used with these clusters for att: the number of treated rows per cluster differs (from 4 to 8 across 8 clusters). With clusters that differ in their number of treated rows, giving every fold the same weight can bias the estimate, and the bias is largest when clusters wit
+tmle_fold_evaluated_known ('rr', 'or', 'ate') REFUSED CapabilityError: cv_evaluation=True does not yet support ['rr', 'or']: averaging a nonlinear parameter over folds changes its gradient fold by fold, so the ordinary mean/MSM fluctuation no longer solves that cross-validated score. X61 in docs/roadmap.md tracks this. The stacked-validation report (cv_evaluation=False
+drtmle_known ('att', 'atc', 'ate')            REFUSED CapabilityError: DRTMLE does not support estimand(s) ['att', 'atc']: the reduced-dimension regressions are derived for the counterfactual means, and the ATT and ATC clever covariates are a propensity odds conditioning on a random event, a different score equation with its own reductions to derive. F5 in docs/roadmap
+drtmle_known ('rr', 'or', 'ate')              ate                                           influence_curve                  df=6
+drtmle_known ('rr', 'or', 'ate')              rr                                            few_cluster_estimand_plugin      df=6
+drtmle_known ('rr', 'or', 'ate')              or                                            few_cluster_estimand_plugin      df=6
+---- msm point
+tmle_in_sample_known msm                      msm[(intercept)]                              few_cluster_estimand_plugin      df=6
+tmle_in_sample_known msm                      msm[a]                                        few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated msm                    msm[(intercept)]                              few_cluster_estimand_plugin      df=6
+tmle_stacked_estimated msm                    msm[a]                                        few_cluster_estimand_plugin      df=6
+drtmle_known msm                              REFUSED CapabilityError: DRTMLE and msm= are not combined. The reduced-dimension regressions are derived for counterfactual means under a static treatment, and msm= is a different score equation. The indicator reduction for a regime and the projection of the arm or regime means follow from that theorem, but they are not imp
+fold msm                                      REFUSED CapabilityError: cv_evaluation=True does not yet support ['msm']: averaging a nonlinear parameter over folds changes its gradient fold by fold, so the ordinary mean/MSM fluctuation no longer solves that cross-validated score. X61 in docs/roadmap.md tracks this. The stacked-validation report (cv_evaluation=False) rem

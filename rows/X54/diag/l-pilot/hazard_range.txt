@@ -1,0 +1,12 @@
+2 never      h1 risk 0.547 c1 0.300 c2 0.247 | h2 risk 0.635 c1 0.348 c2 0.287 | h3 risk 0.703 c1 0.385 c2 0.318
+2 always     h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.534 c1 0.255 c2 0.279 | h3 risk 0.601 c1 0.287 c2 0.314
+2 first      h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.565 c1 0.278 c2 0.287 | h3 risk 0.647 c1 0.322 c2 0.325
+2 rule       h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.546 c1 0.263 c2 0.282 | h3 risk 0.621 c1 0.301 c2 0.319
+2 stochastic h1 risk 0.481 c1 0.242 c2 0.239 | h2 risk 0.566 c1 0.284 c2 0.282 | h3 risk 0.634 c1 0.318 c2 0.316
+3 never      h1 risk 0.547 c1 0.300 c2 0.247 | h2 risk 0.635 c1 0.348 c2 0.287 | h3 risk 0.703 c1 0.385 c2 0.318
+3 always     h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.534 c1 0.255 c2 0.279 | h3 risk 0.601 c1 0.287 c2 0.314
+3 first      h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.565 c1 0.278 c2 0.287 | h3 risk 0.647 c1 0.322 c2 0.325
+3 middle     h1 risk 0.500 c1 0.257 c2 0.243 | h2 risk 0.585 c1 0.300 c2 0.285 | h3 risk 0.653 c1 0.335 c2 0.318
+3 rule       h1 risk 0.453 c1 0.217 c2 0.236 | h2 risk 0.546 c1 0.263 c2 0.282 | h3 risk 0.621 c1 0.301 c2 0.319
+3 stochastic h1 risk 0.481 c1 0.242 c2 0.239 | h2 risk 0.566 c1 0.284 c2 0.282 | h3 risk 0.634 c1 0.318 c2 0.316
+min 0.217 max 0.703
