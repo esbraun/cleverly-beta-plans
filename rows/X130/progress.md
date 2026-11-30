@@ -2,7 +2,7 @@
 
 ## Current state
 
-Plan rev 6 (`plan.md`) remediates Opus plan review 5 (`plan-review-5.md`, all findings adopted); awaiting review 6. Sources: `sources.md` (synth-validation,
+Plan rev 7 (`plan.md`) remediates Opus plan review 6 (`plan-review-6.md`, all findings adopted); awaiting review 7. Sources: `sources.md` (synth-validation,
 Athey et al. arXiv v3, RealCause, Credence PMLR, Cai and van der Laan, Lopez-Paz and Oquab, all read
 first-hand in the cloud). Local reads in `sources-local.md` (plans #1089): Politis and Romano 1994 and
 Gneiting et al. 2007 as published, Franklin et al. 2014 as manuscript; Bertail et al. 1999 and
@@ -42,3 +42,4 @@ One dated entry per step, newest last.
 - 2026-11-30: survey of further nuisance-validation tools (`survey.md`) and its Opus review (`split-review.md`); rows X131 to X133 proposed.
 - 2026-11-30: rev 5 merged (#1102); Opus plan review 5 (`plan-review-5.md`: 0 blocking, 1 major); plan rev 6 adopts every finding.
 - 2026-11-30: Eric chose TMLE estimators only for the validation tools; rev 6 refuses `AdaptiveIPTW`, the SNMM and the non-TMLE longitudinal methods.
+- 2026-11-30: rev 6 merged (#1111); Opus plan review 6 (`plan-review-6.md`: 0 blocking, 1 major); plan rev 7 adopts every finding.

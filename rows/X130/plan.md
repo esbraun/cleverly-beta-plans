@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 6, 2026-11-30
+Rev 7, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -123,12 +123,17 @@ law has no standard construction is refused there with its reason.
 
 ### What is refused, with text
 
-- On a non-TMLE fit (`AdaptiveIPTW` in Part A; the SNMM of the `structural` family in Part D; the
-  sequential g-computation and IPW methods of the `longitudinal` family in Part C): `API_REDIRECTION`,
-  text "the learner tools cover TMLE estimators only; refit with `TMLE` (or `LTMLE`, `SDR` or
-  `IPSI` over time) and run them there" (`guide/decisions.md`, 2026-11-30, applying the 2026-11-14
-  line). The existing `subset` test keeps running where it runs today. The parametric g-formula
-  takes only fixed nuisances.
+- On a non-TMLE fit, from Part A on: `AdaptiveIPTW`, the SNMM (`structural`),
+  `SequentialGComputation`, `SequentialIPW` and `ParametricGFormula`. `API_REDIRECTION`
+  (`guide/decisions.md`, 2026-11-30, applying the 2026-11-14 line), built as a `Refusal` whose
+  condition is "the learner tools cover TMLE estimators only" and whose alternative names the
+  method's TMLE counterpart (`TMLE` for `AdaptiveIPTW`; `LTMLE`, `SDR` or `IPSI` for the sequential
+  methods and the g-formula; no alternative for the SNMM). It refuses `learners()`,
+  `learned_plasmode` and the tuple `subset_fraction`; the scalar `subset` test keeps running where it
+  runs today. The capability row carries the same reason, copied as `OPERATION_REFUSALS` is at
+  `assessment.py:1416`, not `_method_gated`'s `INVALID_DECLARATION` (review 6, M1, m1, N5). The EP
+  learner of `effect_modification` is assigned in Part D's plan, which states whether it is a TMLE
+  under the decision.
 - `learned_plasmode` and `LearnedLaw.fit` on a weighted fit: `IMPLEMENTATION_GAP`, roadmap X82, the
   reason of the existing plasmode (`refute.py:2200-2201`): "rows drawn from the unweighted
   empirical law that keep their weights describe a mixed law." A learned law does not change it.
@@ -212,8 +217,10 @@ outcome model `q` and a treatment learner `e`), freeze a law `P~` once:
     review 5). If the share at `2 h_Scott` is still above `epsilon`, `h = 2 h_Scott` and the report
     says the near-copies were not reduced to `epsilon`. That cap almost never binds (share at it at
     most 0.056 up to 30 continuous covariates with four cells, review 5 m2). The cost that does
-    arise is realism: at `h` near or above `h_Scott` the smoothing visibly widens the covariate
-    law, which the two-sample test on `W` reads, and the docs say so. The report prints `h`,
+    arise is realism: the construction keeps each cell's mean and covariance, but a jitter share
+    `h^2/(1 + h^2)` of each point's within-cell deviation is Gaussian noise, which blurs the
+    covariate law's shape (skew, clusters, edges). The report prints that share, the two-sample
+    test on `W` reads the blur, and the docs say so (review 6, m2). The report prints `h`,
     `h/h_Scott` and the sibling share at `h`. Review 3 (M1) showed that matching median
     nearest-neighbour distances, rev 3's rule, is set by seed noise on Gaussian-like data and stops
     early on skewed data, so it is not used.
@@ -345,7 +352,7 @@ that it prints at `L1` with no verdict, as the generated tests do today. When th
 leaves a reading without a verdict (section 2.1, "Population size" and "Coverage"), the test passes
 when every remaining reading of every generator passes, the report names the dropped readings, and
 the ideal pass rate it prints is the one for the remaining readings (computed the same way; one
-generator 0.967 without the bias reading, 0.963 with the SE ratio alone). The SE ratio does not
+generator 0.967 without the bias reading, 0.968 with the SE ratio alone). The SE ratio does not
 read the truth, so the ceiling never drops all three; a generator with fewer than `minimum_draws`
 successful fits has no verdict, as today. Test 4 pins each case (review 3, m2; review 5, N3). The default is 400 draws
 per generator, opt-in like every check above 20 refits.
@@ -659,7 +666,7 @@ vanish at the truth.
    reading without a verdict and prints the reached `V_T/s^2`; the test then passes on the
    remaining readings, names the dropped one, and prints the ideal rate for the remaining
    readings (0.967 for SE ratio and coverage). With `V_T > 0.01 s^2` at the ceiling, coverage is
-   dropped too and the printed rate is the SE ratio's alone (0.963) (review 4, m2; review 5, N3). An ideal pipeline (normal
+   dropped too and the printed rate is the SE ratio's alone (0.968; review 6, m3) (review 4, m2; review 5, N3). An ideal pipeline (normal
    estimates, exact SE, the truth's error drawn) passes the bias reading at the stopping `V_T`
    over 2000 replications at the rate `band_readings` gives (0.93), within its binomial interval.
 5. **Readings and the truth variance.** With the new keyword, `V_T` widens the bias interval and
@@ -677,8 +684,8 @@ vanish at the truth.
    matches `(S_c + h^2 Sigma)/(1 + h^2)` within sampling error, on unbounded columns. A draw of `n`
    holds no exact duplicate rows, and the sibling share at the chosen `h` is at most `epsilon`
    on a Gaussian and a log-normal law at `d_c = 2, 4, 8`, each with one cell and with four cells
-   (two binary columns). A test-only `epsilon = 0.01` reaches the cap, and the report's sentence
-   for it is checked. A separate test checks the atom's share and the reflection into
+   (two binary columns). A test-only `epsilon = 0.01` on a four-cell law at `d_c = 8` reaches the
+   cap, and the report's sentence for it is checked (review 6, N3). A separate test checks the atom's share and the reflection into
    range. Mutations: `h = 0` gives duplicates; centring at the global mean moves the cell means.
 9. **Known mechanism.** A constant known mechanism is carried under smoothing. One that depends on
    a continuous covariate refuses, and passes under `covariates="empirical"`.
@@ -767,7 +774,8 @@ computation, and the declaration recomputes them.
     the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for
     P-slow and P-ok, disjoint from the cell's: P-slow is tuned until the tool flags at least 174 of
     its 200, and `tau` until it flags at most 10 of P-ok's 200. At those targets the cell goes red
-    about 2% (P-slow) and 4% (P-ok) of the time (review 5, M1). Each retune of P-slow reruns its
+    about 2% (P-slow, with tuning steps of 0.03; 5% at steps of 0.01) and 4% (P-ok, with `tau`
+    chosen continuously on the same refits) of the time (review 5, M1; review 6, N2). Each retune of P-slow reruns its
     direct simulation and its tuning set. A mean `Delta(1/2)` of 0.2 SE is the starting point.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only when it sits inside
@@ -858,7 +866,7 @@ Super Learner:
 | cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
 | cell 2: 2 pipelines x 200 x 240 subsample refits at `n = 1000` | 96,000 | about 13 |
 | smoothed-law truths: (80 + 30 + 30 + 30) x 2 generators x 4 law-and-`n` cells = 1360 populations of up to `4000 n` points | none | timed in the pilot, added here |
-| total | about 916,000 | about 284 plus the truths and any P-slow retunes (about 8,000 fits and 3 CPU-h each) |
+| total | about 916,000 | about 284 plus the truths and any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
 
 `O` for P-ok may rise (cell 1); the declaration recomputes the table. The `N_max` ceiling binds
 once `n Var(contribution)/Var(IF)` exceeds about 12,500, and the docs state that bound (review 3,
@@ -879,9 +887,10 @@ one refutation test, one diagnostics operation and one public law. Their answers
 | family | `learners` | `learned_plasmode` | subset ladder |
 | --- | --- | --- | --- |
 | `point`: `TMLE`, presets, `CTMLE`, `DRTMLE` | supported (Part A; tests 14 to 16) | supported, binary or categorical arms (Part A; tests 1 to 12); continuous dose, observation process, clusters refused until Part B | supported (test 13) |
-| `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | supported where `subset` is today |
-| `longitudinal` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
-| `structural` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | supported where `subset` is today |
+| `point`: `AdaptiveIPTW` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
+| `longitudinal`: `LTMLE` and its survival variants, `SDR`, `IPSI` | refused `IMPLEMENTATION_GAP` X130 until Part C | refused, same | supported where `subset` is today |
+| `longitudinal`: `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
+| `structural` | refused `API_REDIRECTION` (TMLE estimators only) | refused, same | scalar `subset` as today; ladder refused, same |
 | `augmented_trial`, `effect_modification`, `continuous_survival`, `continuous_longitudinal`, `dose_response` | refused `IMPLEMENTATION_GAP` X130 until Part D | refused, same | supported where `subset` is today |
 
 `exposure_ranking` and `CausalStudy` results have no static capability rows: they answer through
@@ -936,7 +945,8 @@ the framing of `nuisance-learners.md` (review 5, m3).
 
 Dependencies: X129's Path B plan supplies the Donsker marker the overfit gap names and the docs
 framing of `nuisance-learners.md`. Part A does not wait for it: the gap prints without the marker
-until it exists, and the docs edits are to different sections. Fix-18 (classifier ratio) is the
+until it exists. Both rows write the new `methods-learners.md` section, so whichever lands second
+merges into the other's text (review 6, N4). Fix-18 (classifier ratio) is the
 motivating case of Part B's balance check and does not block it.
 
 ## 9. Open questions
