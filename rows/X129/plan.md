@@ -1,6 +1,6 @@
 # X129 plan: Path B with B2
 
-Rev 5. It adopts plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
+Rev 6 applies Eric's rule on nuisance estimators (below). Rev 5 adopted plan review 1 (`plan-review.md`: 2 blockers, 5 majors, 2 minors) and plan
 review 2 (`plan-review-2.md`: 1 blocker, 5 majors, 4 minors; verdict amend then implement) and plan review 3 (`plan-review-3.md`: 6 majors, 3
 minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 major, 4
 minors; verdict amend then implement). Eric decided on
@@ -13,26 +13,15 @@ main `69f2ff1e7`.
 No study reruns. Each change re-keys rows or labels on evidence already committed. Three
 cleverly-tmle PRs merge in order.
 
-**Open owner question (card posted 2026-11-29).** One learner configuration has a committed
-measured failure: a cross-fitted density-route fit whose treatment learner is a
-`HistGradientBoostingClassifier` at default settings (except the seed) on 40 bins. Its SE was about
-4 times the empirical SD in the committed probe `reviews/notebook-review/probes/iv-n3/`
-(`probe_ic.log`; `point-treatment-tmle.md:2931-2944, 2982`). The recommended answer is a short
-`MEASURED_FAILURES` record that keeps such a fit `experimental`, with the measurement as the
-reason. Its admission rule: an entry needs a committed artifact, and it covers a learner a user
-could reasonably take as consistent. Deliberate misspecification controls of a study (for example
-`treated_c1__both_wrong` of `continuous-time-survival`) are excluded, because they show the
-estimator's conditions and not a learner defect. No study is run to grow the record. If Eric
-chooses otherwise, the entry goes, and the fit reads `supported` with the probe named in the
-learned-density row's `limits`. The SNMM fixed-size booster is not an entry. No committed artifact
-records it (the study's own booster, law N's early-stopped one, passed;
-`tests/canonical/structural_nested_mean_study/README.md:31-36`), so G42's `limits` states it as a
-reported draft finding.
-
-The default treatment learner (`None`, the default Super Learner, `tmle.py:6024`) on the
-cross-fitted density route was never measured. As an unvalidated library default (kind 3), it
-reads `experimental` whatever Eric answers, with the reason "the library's default density
-learner has no registered study on this route".
+**Owner rule (Eric, 2026-11-30, card 2).** The library does not track nuisance estimators:
+"only fundamental parts of estimators or estimators that dont accept arbitrary nuisances should be
+tracked". So there is no measured-failures list and no gate on the library's default learner. The
+two measured learner failures are stated as information. The first is a default-settings
+`HistGradientBoostingClassifier` density, cross-fitted on 40 bins, whose SE was about 4 times the
+empirical SD in the committed probe `reviews/notebook-review/probes/iv-n3/probe_ic.log`. It goes in
+the learned-density row's `limits` and in `point-treatment-tmle.md`. The second is the SNMM
+fixed-size booster from an earlier study draft. It goes in G42's `limits`. The default treatment
+learner (`None`) reads `learned` like any other learned density.
 
 ## PR 1: one four-valued learner reading, no learner certificates
 
@@ -96,22 +85,24 @@ The PR body lists each class with its value. A class that is truly adaptive gets
 ### 1.2 Density route keys
 
 - **In sample**, point (`_support.py:1346`) and longitudinal (`:1582`): `density_learner_family`
-  reads `donsker` (`known`, `parametric` or `donsker` by 1.1) or `adaptive`. The 17 `known` rows
-  and the 4 `parametric` rows (G40, G61) declare `donsker`. The theory claim is that a covered
+  reads `known` (the law's exact density), `donsker` (a learned density that is `parametric` or
+  `donsker` by 1.1) or `adaptive`. The 17 `known` rows keep `known`, and the 4 `parametric` rows
+  (G40, G61) declare `donsker`. Implementation finding: merging `known` into `donsker` makes
+  `G10.continuous` and `G40.tau2` cover one key, and a fit cannot match two rows. Knowing the
+  density and estimating it are different fits of the estimator, not a learner certificate, so
+  the split stays. The theory claim is that a covered
   learned density is valid under the product-rate condition. Its SE is conservative only when it is
   a parametric MLE and Q is misspecified: then the influence function is D minus its projection on
   g's tangent space. A penalized or tuned density with a misspecified Q leaves
   P₀(Q − Q₀)(g − g₀)/g first order, so it rests on the rate condition like any other fit. The
-  docstring states both. Witness: on the G61 law, the exact density and `GaussianDoseHazard` land
-  on the same row.
+  docstring states both. Witness: on the G40 law, `SplineHazard` and a `LogisticRegressionCV` hazard
+  both land on G40, and a forest leaves it.
 - **Out of fold** (`:1356`, `:1578`): remove `density_learner_signature`. `density_learner` reads
   `known` or `learned`. `density_bins` reads `rule` (`density_bins=None`) or the declared count.
   The seven cross-fitted `known` rows keep 320, the count their studies declared
   (`_support_rows.py:713-714, 4763-4765, 5241-5242, 5801-5803, 5864-5866`), so no row uses
   `rule` yet. The value exists so that a future default-rule study has a key. The learned-density row declares `learned` with 40
-  bins, as its study declared. The default treatment learner (`None`) reads `experimental` as an unvalidated default,
-  and a default-settings `HistGradientBoostingClassifier` matches the record entry (see the open
-  question above).
+  bins, as its study declared. The default treatment learner (`None`) reads `learned`.
 
 - **Learned rule in sample (C5a).** `in_sample_learned_rule_learners` (`_support.py:975-988`)
   emits coarse values for `outcome_learner_family`, `treatment_learner_family` and
@@ -146,7 +137,7 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   `tests/canonical/provenance-revisions.md`. The committed `manifest.json` stays as recorded. An EP sieve whose size is chosen by cross-validation grows with n, so
   it stays `adaptive`. The remedy text at `learned.py:2973-2978` names the Donsker classes.
 
-### 1.3 Class pins and the failure record
+### 1.3 Class pins
 
 - Remove `SupportRow.learners` from `G42.*` (the `GLM` pins and the `regression: None` pin),
   `G56.*` and `T-point-shift-learned-density`. Each row's `limits` names the learner it measured
@@ -156,13 +147,6 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   learned-density row, one regularized booster on 40 bins.
 - Keep the field on `G29.*` only, renamed `stacked_score_learners`. A pinned test asserts that no
   other row sets it.
-- Add `MEASURED_FAILURES` to `_support_rows.py`, pending Eric's answer, with the one entry
-  above. Its predicate requires 40 bins, the only count measured, and its reason names the probe's
-  `HistGradientBoostingRegressor` outcome learner. Each entry holds a predicate on the key and the learners, its artifact and measurement,
-  and a reason. `support_for` appends the reason as a shortfall, and the row still matches. A test
-  reads the entry's figure from its committed artifact. Mutation control: an empty record makes the
-  fit read `supported`, and the test fails. The `None` default gate is a separate kind-3
-  shortfall with its own pinned test.
 
 ### 1.4 Continuous-time survival and continuous-time longitudinal survival
 
@@ -173,7 +157,7 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   `treated_c1__both_wrong` control (`tests/studies/continuous_survival.py:205-212`), whose
   measured bias of 0.0158 to 0.0173 exceeds the 0.0040 margin
   (`method-evidence/continuous-time-survival.md:69`). That control is a deliberate double
-  misspecification, so it is not a record entry. Instead, `CONTINUOUS_LIMITS` gains the
+  misspecification, so it gets no learner-specific label. Instead, `CONTINUOUS_LIMITS` gains the
   double-robustness condition and this measured bias. The point estimate is consistent when the
   event hazards are consistent, or when the treatment model and the censoring hazard together
   are; the interval needs the product rate (`method-evidence/continuous-time-survival.md:69-71`).
@@ -195,7 +179,7 @@ The PR body lists each class with its value. A class that is truly adaptive gets
   keeping the reason there would only penalize a library of shipped classes that differs from the
   default. C13 stays as a theory gate. Removing the reason relabels the longitudinal study's
   `both_wrong` control (`continuous_time_longitudinal_law.py:976-997`), which is a deliberate
-  misspecification and not a record entry. Its limits gain the same double-robustness condition
+  misspecification. Its limits gain the same double-robustness condition
   and its measured bias, and `test_continuous_longitudinal.py:297, 372` changes with it.
 - Removing `default_nuisances` from `survival/result.py` touches
   `test_continuous_survival_variance.py:407`, `test_continuous_survival_settings_table.py:81,
@@ -205,7 +189,7 @@ The PR body lists each class with its value. A class that is truly adaptive gets
 
 - `test_support_rows.py`: every case still lands on its row. The density swaps become Donsker
   swaps: an adaptive density leaves an in-sample row, and a parametric one stays. Out of fold, a
-  swap from learned to the failure record. A pin: no row except `G29` sets learners.
+  swap from known to learned. A pin: no row except `G29` sets learners.
 - `test_tuned_support_keys.py`: the new key values.
 - New `tests/unit/test_learner_reading.py`, joining `tests/tiers.py` and a docs-map area:
   - One case for each allow-list class and each marker value.
@@ -335,10 +319,10 @@ sentence changes too.
 ### 3.3 Docs
 
 - `technical-reference/nuisance-learners.md`: rewrite "What the checks do not establish" around
-  the four readings and four kinds. Also the density keys, the pins and the failure record.
+  the four readings and four kinds. Also the density keys and the pins.
 - `docs/architecture-invariants.md`: no support row certifies a nuisance learner class or its
   settings. A learner read is a theorem condition, a regime without theory, a library construction
-  or default, or a recorded measured failure.
+  or default.
 - `technical-reference/inference.md` ("Few clusters": reader frozen), `point-treatment-tmle.md`
   ("Modified treatment policies"), `longitudinal-tmle.md` ("The density route"), `cv-tmle.md`
   (the Donsker rule everywhere), `continuous-time-survival.md` (support), and the support-label
@@ -382,5 +366,3 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
   Donsker rule.
 - The allow-list: Donsker needs bounded covariates and bounded coefficients. A data-chosen basis
   reads `adaptive`.
-- The failure record must stay a record of committed measurements. Its test ties each entry to an
-  artifact, so it cannot grow into a certificate list.
