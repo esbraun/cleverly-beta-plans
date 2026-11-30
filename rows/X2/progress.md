@@ -372,3 +372,74 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
     merge was correctly refused: the tree had changed under two shards, and the resume key
     holds the git state.
   - The primary smoke failed only the gates expected at 2 replicates.
+
+## 2026-11-30: S1 design-review-4 remediation
+
+- Commit 82446c9cc (pushed) resolves design-review-4.md: 5 of 5 fixed (S1, N1 to N4), none
+  rejected. The resolution table is appended to design-review-4.md, and s1-declaration.md is
+  updated. Not run; `PILOT_READ = False`. No estimator code under `src/` changed.
+- Further deviations, each with its reason:
+  44. A power-shortfall red needs the finite-sample interval condition. Reason: S1. A fallback
+      cell's interval wholly outside the allowance band stays a defect suspect, as
+      guide/studies.md "Red cells" requires. This replaces the coverage-only reading of
+      deviation 37.
+  45. `calibration_failure` reads a fallback cell's rows like any other, so the df floor can fire
+      on a fallback A15 row. Reason: S1. Each of its conditions lies beyond any power shortfall
+      inside the allowance.
+  46. `POWER_FALLBACK_FLOOR` = 0.5 and a `reporting_only` status (`G0_REPORTING_ONLY`): the
+      positives gate on G1 and G2 alone, the summary carries `g0_gated`, and the family false
+      red is stated without the cell. Reason: N2. A gate whose red is more likely than not
+      carries no evidence.
+  47. `PILOT_ROUTE["shards"]`: rebalance `SHARD_PLAN` by cell, or add a shard, when the sized
+      counts carry a shard past 90 CPU-h. Reason: N3.
+  48. The declared merge path is tested with stand-in fits. Reason: N4. design-review-3.md's
+      family false red is corrected to 0.0987 (N1).
+- Validation: the design test passed 55 and the shard test 7; with the driver and line-ending
+  tests, 1,261 passed. The differential slice passed 76. TestDeclaredRules,
+  TestPropertyDifferential, provenance, docs_map, property_loops and the
+  continuous-longitudinal shard tests passed 231. Ruff (whole tree) and mypy on the S1 files are
+  clean.
+
+## Design review 5
+
+- Commit e259c9fb1 (pushed) resolves design-review-5.md: 2 of 2 fixed (S1, N1), none rejected.
+  The resolution table is appended to design-review-5.md, and s1-declaration.md is updated. Not
+  run; `PILOT_READ = False`. No estimator code under `src/` changed.
+- Further deviations, each with its reason:
+  49. The 0.5 floor applies per counted arm, and `G0_REPORTING_ONLY` is keyed `cell__arm`.
+      Reason: S1. A cell's pass multiplies its arms, so a cell-level floor dropped the gate of
+      well-powered arms. This replaces the cell-level reading of deviation 46, and a fallback
+      cell is always `power_fallback`, never a `reporting_only` status.
+  50. A reporting-only row keeps G0's defect clause (`g0_defect`): red, and a defect suspect,
+      when the interval lies wholly outside the allowance band or wholly outside [0.93, 1.07].
+      Reason: S1, guide/studies.md "Red cells".
+  51. `calibration_failure` reads the intervals, not `passed`. Reason: S1. This replaces the
+      "green row is never a calibration failure" reading of deviation 45.
+  52. The declaration states a reporting-only cell's cost at its capped count. Reason: N1.
+- Validation (project venv): the design, shard, driver and line-ending tests passed 1,261. The
+  differential slice passed 76. TestDeclaredRules, TestPropertyDifferential, provenance,
+  docs_map, property_loops and the continuous-longitudinal shard tests passed 231. Ruff (whole
+  tree) is clean, and mypy reports no errors in the S1 files.
+
+## Design review 6 and the pilot brief
+
+- Verdict: queue as is. Commit da16ef672 (pushed) fixes both nits: N1 adds an in-band guard to
+  `calibration_failure` with a test that pins it, and N2 corrects the witness comment. The
+  resolution table is appended to design-review-6.md.
+- Commit 283db93a3 (pushed) makes the pilot resumable, a test-code change outside `src/`.
+  - Outside the driver the pilot kept no checkpoints. It now keeps each finished key under
+    `<output>/checkpoints` and each oracle chunk under `<output>/oracle-chunks`.
+  - `pilot-run.json` pins the arguments and the commit, so a resume that differs is refused.
+  - Smoke on A15 at 2 draws with 2,000 oracle draws: a run killed with SIGKILL resumed, reused its
+    26 keys, and wrote the same pilot files as an uninterrupted run. A changed `--draws` was
+    refused.
+- Further deviations, each with its reason:
+  53. `calibration_failure` has an in-band guard. Reason: design review 6, N1.
+  54. The pilot is resumable. Reason: the runner brief needs a relaunch to keep its draws.
+- Runner brief: `s1-pilot-brief.md`.
+  - It runs on the cloud with one runner: 13.8 CPU-h, about 5 hours to a pushed result. The
+    local queue is busy with item 63.
+  - The runner commits the pilot files to `tests/canonical/replicate_weight_tmle/` on a new
+    branch `claude/x2-s1-pilot`.
+- Validation: the design, shard, provenance, docs_map and driver tests passed 279. Ruff (whole
+  tree) is clean, and mypy reports no errors in the S1 files.

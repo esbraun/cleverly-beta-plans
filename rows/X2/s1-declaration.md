@@ -9,8 +9,16 @@ Plan rev 6, section 5.1. This is the declaration for the design review. No runne
   design-review-2.md: B1, S1 to S3, and N1 to N3.
 - **Design-review-3 revision:** `f38af531a` (2026-11-30). It resolves every finding of
   design-review-3.md (S1 to S3, N1 to N4). Config B keeps its fixed ensemble: the package
-  default library cost 7 to 17 times as much per fit (X129; plans guide/studies.md, #1107). The
-  sections below describe this revision.
+  default library cost 7 to 17 times as much per fit (X129; plans guide/studies.md, #1107).
+- **Design-review-4 revision:** `82446c9cc` (2026-11-30). It resolves design-review-4.md:
+  S1 and N1 to N4.
+- **Design-review-5 revision:** `e259c9fb1` (2026-11-30). It resolves design-review-5.md: S1
+  and N1.
+- **Design-review-6 revision:** `da16ef672` (2026-11-30). Verdict: queue as is. It fixes N1
+  (an in-band guard in `calibration_failure`) and N2 (the witness comment).
+- **Pilot commit:** `283db93a3` (2026-11-30). The pilot keeps its finished keys and oracle chunks
+  in its `--output` and resumes into it; `pilot-run.json` pins the arguments and the commit. The
+  runner brief is `s1-pilot-brief.md`. The sections below describe this revision.
 - **State:** declared, not sized. `PILOT_READ = False`, so a declared run refuses with "declared
   and not sized" until the pilot is read and the sizing is recomputed. Both
   `generate_property_rows` and the declared primary (`draw_and_fit` at 1,000) refuse.
@@ -28,8 +36,8 @@ Plan rev 6, section 5.1. This is the declaration for the design review. No runne
 | `tests/studies/replicate_weight_tmle_properties.py` | property rows, the `replicate_variance` rule, verdicts, differential hooks |
 | `tests/studies/replicate_weight_tmle_pilot.py` | the pilot driver: levers, withheld rule, oracle Monte Carlo, plug-in centres, per-cell sizing, control power, timing |
 | `tests/canonical/replicate_weight_tmle/regenerate.py` | declared-run driver with `--shard` and `--merge`; its docstring holds the red-cell reading |
-| `tests/unit/test_replicate_weight_design.py` | fast-tier design test, 54 tests |
-| `tests/unit/test_replicate_weight_shards.py` | fast-tier shard and merge test (stand-in fits), 6 tests |
+| `tests/unit/test_replicate_weight_design.py` | fast-tier design test, 55 tests |
+| `tests/unit/test_replicate_weight_shards.py` | fast-tier shard and merge test (stand-in fits, smoke and declared merges), 7 tests |
 | shared | `UNCOMMITTED_MODULES` (test_method_evidence), `SYNTHETIC_MODULES` (property_differential), eleven witness rows in `clause-bindings.csv` |
 
 ## Law
@@ -144,6 +152,19 @@ There are ten gated cells, and R is sized per cell at each arm's SE-ratio centre
   its count with its G0 gate kept as a gate. The commit that reads the pilot states its designed
   predictive pass (`POWER_FALLBACK_PASSES`) and the family false red with it
   (`STATED_FAMILY_FALSE_RED`). The design test recomputes both.
+- **Floor on a fallback arm's designed pass** (design reviews 4 and 5). In a `power_fallback`
+  cell, each counted arm whose own designed pass (`g0_pass_at`) is below 0.5
+  (`POWER_FALLBACK_FLOOR`) is reporting-only, together with that arm's identity rows.
+  `G0_REPORTING_ONLY` is keyed `cell__arm` and holds each such arm's designed pass. The floor
+  reads the arm, not the cell, so a well-powered arm keeps its gate beside weak siblings. Only
+  G0's "inside the band" requirement is waived. A reporting-only row is still red, and a defect
+  suspect, when its SE-ratio interval lies wholly outside [oracle (1 - a), oracle (1 + a)] or
+  wholly outside [0.93, 1.07] (`g0_defect`), or when G1 or G2 fails. The summary marks it
+  `g0_gated = 0`, and the family false red is stated without its G0.
+- **Cost of a reporting-only arm** (design review 5, N1). Its cell still runs at its count,
+  since the cell's other arms gate and G1, G2 and the defect clause still gate the arm. At the
+  60,000 cap that is about 19.8 CPU-h for A15 (1.19 s a draw) and 28.7 CPU-h for A31m
+  (1.72 s a draw), against 13.4 and 19.9 CPU-h at their planned counts.
 
 ## Gates
 
@@ -224,9 +245,12 @@ rounds):
 The reading:
 
 - **power fallback:** a red G0 row of a cell the pilot routed to `power_fallback` is a
-  power-shortfall red when the upper end of its exact coverage interval is at or above 0.95 and
-  the diagnosis finds no defect. It goes to reporting with its designed predictive pass, it is
-  not a defect suspect, and it moves no `REPLICATE_DF_FLOOR` (design review 3, S1).
+  power-shortfall red only when it is a finite-sample red by the G0 clause below: its SE-ratio
+  interval meets [oracle (1 - a), oracle (1 + a)], the upper end of its exact coverage interval
+  is at or above 0.95, and the diagnosis finds no defect. It goes to reporting with its designed
+  predictive pass and is not a defect suspect. The status adds only the statement of the
+  designed pass. An interval wholly above or below that band stays a defect suspect, as
+  guide/studies.md "Red cells" requires (design review 4, S1).
 - **G0:** a red G0 row is a finite-sample red only when all three of these hold:
   - the 99% interval of its SE ratio meets [oracle (1 - a), oracle (1 + a)];
   - the upper end of its exact coverage interval is at or above 0.95;
@@ -241,8 +265,10 @@ The reading:
     oracle (1 - a) - 2.576 se_oracle;
   - the coverage lower end is below 0.90.
 
-  A green row never counts as a calibration failure, nor does a row of a `power_fallback` cell.
-  A red df-15 row that is not one moves no floor (design review 2, B1; design review 3, S1).
+  The clause reads the row's intervals directly, not its verdict (design review 5, S1), so it
+  fires on a `power_fallback` or reporting-only A15 row as on any other: each of its conditions
+  lies beyond any power shortfall inside the allowance (design review 4, S1). A red df-15 row that is not a
+  calibration failure moves no floor (design review 2, B1).
 - **(R) arms:** a red (R) arm with green (L) arms on the same cell, and no defect found,
   withdraws that type's (R) row and keeps the route experimental for it.
 - **(R) on A31m:** A31m has no (L) positive. A red (R) arm there, with green (L) arms on A31
@@ -301,7 +327,8 @@ python -m tests.studies.replicate_weight_tmle_pilot --output <new dir> --extend 
   - `sized`: it meets the sizing rule.
   - `power_fallback`: it misses the rule at the cap or at its shard's ceiling with every fit
     factor inside its allowance. It runs at its count with its gate kept, and its designed pass
-    and the family false red are stated.
+    and the family false red are stated. Each of its arms whose own designed pass is below 0.5
+    is reporting-only, as stated under the floor above (design reviews 4 and 5).
   - **merge:** every extension is fitted and merged before `SIZED_REPLICATES` is set. The
     sizing is then fixed before the primary or the property phase starts, no pilot row is read
     after a declared row is, and the property stream is never a pilot's.
@@ -383,3 +410,12 @@ only the primary (0.2 CPU-h).
 Wall-clock is work / 4 plus 1 h of setup. Each shard has about 45 CPU-h of headroom under the
 90 CPU-h per-shard ceiling, which the design test checks at the plan now and on the committed
 pilot later. Re-estimate from `pilot-timing.csv` before the brief.
+
+**A shard past the ceiling** (`PILOT_ROUTE["shards"]`, design review 4, N3). The family step
+cannot push a shard past 90 CPU-h, but the first sizing stage alone can. If the pilot-sized
+counts do that, `SHARD_PLAN` is rebalanced by cell before the brief, or `SHARDS` grows by one
+when no rebalance fits. Neither moves a count or a seed, and no cell falls back for it.
+
+The declared merge path is tested with stand-in fits (design review 4, N4). The declared shards
+join in the driver's resume-key scratch, and the declared run inside `merged_shards` reads every
+property key from it without fitting.
