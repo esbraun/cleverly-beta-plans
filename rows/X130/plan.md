@@ -14,6 +14,17 @@ on a synthetic or semi-synthetic copy. This row builds those tools. The X129 ass
 is its scope; this plan settles the design forks it left open. Estimators stay TMLE: the tools
 assess the user's TMLE fit, and add no estimator.
 
+**Principles (Eric, 2026-11-30).** The plan and every doc it touches are framed by three
+principles, in this order:
+
+1. **Bring your own nuisance estimator.** The user picks the learners; the library does not rank,
+   certify or default-select them for adequacy.
+2. **Own the validation of your nuisance estimator.** Whether a learner is adequate for this data
+   and target is the user's judgment, made with evidence on their own data.
+3. **The library provides the tools for that validation.** This row is the third principle: each
+   tool reads the user's own pipeline, says what it can and cannot show, and never prints a verdict
+   that a learner is adequate.
+
 ## 0. Sources read
 
 | source | locator | what it gives |
@@ -862,6 +873,10 @@ checks when run on a `learned_plasmode` result. Sensitivity operations read noth
 change, so they are unchanged.
 
 ## 7. Docs
+
+Every page below states the three principles of the header before it describes a tool, in the
+same words, and presents the tools as the third. The docs review checks that every listed page
+does, `methods-learners.md` and `nuisance-learners.md` first.
 
 - User guide `refutation.md`: "Check against a known answer" gains the learned plasmode. "Every
   test and argument" (`:516`) and the per-family table (`:395-398`) gain `learned_plasmode`,
