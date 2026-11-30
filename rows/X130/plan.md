@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 17, 2026-11-30
+Rev 18, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -73,9 +73,10 @@ What one data set can support is evidence of three kinds, and the tools are orga
 ### What ships
 
 The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
-Python studies pass and are committed (project rule). A cell declared in advance as able to go
-red without blocking its part (section 5, cell 1's P-mis claim rule, if Eric adopts it) is the
-one exception, and only on the terms declared there.
+Python studies pass and are committed (project rule). The one exception is declared in advance:
+cell 1's P-mis agreement cells may be published red without blocking Part A when the separation
+rule beside them holds (section 5, cell 1, if Eric adopts it), and only on the terms declared
+there.
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
 family (`TMLE` and its presets, `CTMLE`, `DRTMLE`, with the per-method answers of section 6;
@@ -569,7 +570,7 @@ Design:
   `b = 1/2, 1/3, 1/4`), so it is printed as a reading only and never sets the flag (review 2, M2).
   The power law describes the remainder's trend across data sets; the interval is conditional on
   the data and folds, so a flag reads this data set's drift, whose sign can differ from the trend
-  (review 13 found a third of a slow pipeline's flags on the opposite sign), and a fit with a short
+  (review 14 found a third of a slow pipeline's flags on the opposite sign), and a fit with a short
   SE flags more readily. The tool's reading and the docs say so (cleverly-tmle `b876ece8`).
   - **The flag's own power** at `hw = 0.05 SE` is about `Phi((|Delta(1/2)| - 0.15)/0.0255)`,
     using the normal critical value; with the `t` interval the estimate's SD is
@@ -695,7 +696,7 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/assessment.py:542` | a `learners` capability row for each of the eight families, unavailable with the non-TMLE `API_REDIRECTION` before the method gate as `OPERATION_REFUSALS` is (`:1416`); `DiagnosticsFacade.learners` (class at `:3602`); the `refute` interpretation text names the new test |
 | `src/cleverly/_summary/vocabulary.py:893-1010` | labels and descriptions of `learned_plasmode`, the ladder and `learners` |
 | `src/cleverly/validation/__init__.py` | export `LearnedLaw`, `Generator`, `FrozenLearnedLaw`, `LawTruth`, `RealismTest`, `LearnerAssessment`, `LearnerCheck`. They stay out of the top-level `cleverly` namespace, as `CoverageStudy` and `refute` do: they are validation tools, and the top level holds the analysis path |
-| `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band is strong evidence of a problem, a reading not shown inside is not by itself, and neither a pass nor a bias reading's size bounds the bias |
+| `src/cleverly/validation/_learned_plasmode.py` | `SCOPE_SENTENCE` says what 2.1's "What it cannot show" says: a reading wholly outside its band is strong evidence of a problem, a reading not shown inside is not by itself, and since a misspecified pipeline can read less biased and a too-small SE less short, neither a pass nor a reading's size bounds the pipeline's error |
 | `src/cleverly/validation/refute.py` (`_band_place`, `_band_sentence`) | each band reading of `generated_outcome`, `plasmode` and `learned_plasmode` states one of three places, inside, not shown inside or outside, in its detail line and its licence sentence, so a reading whose interval crosses an edge is never reported as outside (review 13, M2) |
 | `tests/docs_map.py` | the two new modules join the validation area |
 
@@ -886,7 +887,8 @@ computation, and the declaration recomputes them.
       its SE was 0.297 against P-ok's 0.094 on the same data set, so it was not flagged. The study
       code now fixes the propensity at a `k`-nearest-neighbour fit with `k = round(n^0.5)` (32 and
       63; not a tuning lever) and sets the outcome's `k = round(n^b)` with no floor, from
-      `b = 0.3` (8 and 12). The declared lever is `b`, in steps of 0.03 over `[0.2, 0.5]`.
+      `b = 0.3` (8 and 12). The declared lever is `b`, on the grid 0.2, 0.23, ..., 0.5 (0.29 and
+      0.32 are the grid points beside the starting value, which tuning reads first).
     - What the flag reads. `Delta` is in units of one fit's SE and takes the sign of that data
       set's remainder change; the flag is two-sided. Review 13 ran the tool on 40 data sets at
       `b = 0.3`: 24 flagged, mean signed `Delta(1/2)` +0.088 SE (SE 0.065), between-data-set SD
@@ -894,23 +896,28 @@ computation, and the declaration recomputes them.
       data set's flag reads that data set's drift, whose sign can differ from the population
       trend, so the docs do not describe the flag as measuring how the bias shrinks with `n`.
       Beside the flag count, the tuning set prints the mean signed `Delta(1/2)` with its 95%
-      interval, the mean `|Delta|` and the between-data-set SD. The sign check is on the mean
-      signed `Delta` against P-ok's, compared with the change in P-slow's direct-simulation bias
-      on the effect scale (not in each `n`'s own SD, in which a rate slower than `n^-1/2` grows).
+      interval, the mean `|Delta|` and the between-data-set SD. The sign check is entry
+      condition (ii) under True status, compared with the effect-scale bias change (not each
+      `n`'s own SD, in which a rate slower than `n^-1/2` grows).
     - SE condition: in "True status" below.
 - True status. Each pipeline's status is the band rule applied to its direct simulation: the three
   `EquivalenceBands` readings at its `R` (2000; 20,000 for P-ok). A pipeline enters the study only
   when its status is clear at both `n`, and the laws are retuned until each one's is.
   - P-slow: its true status is a vanishing remainder that matters at `n = 1000`. Entry, with
-    levels fixed now: (i) its direct-simulation bias at `n = 1000` lies outside the bias band, and
-    its effect-scale bias falls from `n = 1000` to `n = 4000` with a 95% interval above 0; (ii) the
-    tuning set's mean signed `Delta(1/2)` has a 95% interval that excludes 0 on the side the bias
-    change predicts. A fail of either is the fallback below.
+    levels fixed now: (i) its direct-simulation bias interval at `n = 1000` lies wholly outside
+    the bias band, and the magnitude of its effect-scale bias falls from `n = 1000` to `n = 4000`
+    with a 95% interval above 0; (ii) the tuning set's mean signed `Delta(1/2)`, read by the study
+    code's own refits (above), not by the tool, has a 95% interval that excludes 0 on the side the
+    bias change predicts. A fail of either is the fallback below. The tool's own `Delta` is
+    compared with the study code's on the same data sets, so a sign defect in the tool shows as a
+    disagreement and is diagnosed as a red cell, not absorbed by the fallback.
   - P-slow's SE must not hide drift. The condition's purpose was recorded in rev 14's propensity
     note: the small-`k` propensity's SE ratio of 3.3 to 3.6 shrinks every `Delta` read in SE
     units. The condition is therefore the point SE ratio at `n = 1000`, cell 3's only `n`, at
     most the band's upper edge 1.15. It is the more permissive of the two readings of "usable"
-    (the other, inside 0.85 to 1.15, was put to Eric with rev 16 and withdrawn with rev 17 as moot,
+    (the other, inside 0.85 to 1.15, was put to Eric with rev 16 and withdrawn with rev 17 as moot
+    on review 14's prediction; if P-slow qualifies only at an SE ratio below 0.85, that goes back
+    to him before the run,
     below): it accepts a short SE, which raises `Delta` in SE units and so helps the positive
     control, and a real slow pipeline shows one too. Cell 3 prints P-slow's and P-ok's SE ratios
     beside their flag counts, and the docs say a short SE flags more readily.
@@ -930,7 +937,10 @@ computation, and the declaration recomputes them.
     their intervals and the extrapolation and no flag, since the study could not show the flag
     finds a slow pipeline at the declared rate; or it keeps the flag with its measured rates
     quoted and no sensitivity rule. Until he answers, the code keeps the flag and the tuning runs
-    as declared.
+    as declared, and if the fallback triggers before he answers, Part A does not merge until he
+    has. If drift ships as a reading, cell 3's counts at `tau` are printed as a description of the
+    reading's spread on P-slow and P-ok and gate nothing; the P-mis blind-spot sentence stays a
+    rule.
   - P-mis and P-ins: the 5% lower bound of the fail probability (from the expected readings,
     above) is at least 0.95.
   - P-ok: each direct-simulation reading's 95% interval lies inside its band. And P-ok carries a
@@ -1055,19 +1065,38 @@ computation, and the declaration recomputes them.
    - Publication policy, declared before the first run: the study declares
      `publication_policy="reporting"` (method-benchmarking: a red scientific result is part of the
      declared evidence), since a red P-mis cell is the expected outcome.
-   - Claim rule and merge condition (put to Eric with rev 17, replacing rev 16's unconditional
-     question). The docs' claim about P-mis is "the plasmode usually fails a clearly misspecified
-     pipeline", where "usually" means at least 4 in 5, a level taken from the word the docs use,
-     not from the pilot. Rule: the two-sided 95% Clopper-Pearson lower bound of P-mis's agreement,
-     pooled over its four cells (120 samples), is at least 0.8, which needs at least 105 of 120. Recommended: Part A merges when no
-     defect is found and the claim rule holds, with the agreement cells published red if they are;
-     if the claim rule fails, Part A waits and the claim is withdrawn or the tool redesigned.
-     Alternatives offered: a weaker claim ("more often than not", lower bound at least 0.5), or
-     holding Part A until every cell is green. Until he answers, the declaration carries the
-     recommended rule.
+   - Separation rule and merge condition (put to Eric with rev 18, replacing rev 17's rule).
+     Provenance, stated plainly: no doc makes a claim about how often the plasmode catches a
+     misspecified pipeline (`nuisance-learners.md` says no theorem gives it). Rev 17 wrote a claim
+     and its level together after the pilot; review 15 found its stated source did not exist and
+     that it counted any non-pass, which a valid pipeline also shows. Rev 18 replaces it. The
+     event counted is the one the scope sentence calls evidence of a problem: a confident fail, a
+     licensed reading of either generator whose interval lies wholly outside its band. Rule, on
+     each of P-mis's four cells (L1 and L2 at `n = 1000` and 4000, 30 samples each) and pooled
+     over them (120 samples): (a) separation, P-mis's confident-fail share's two-sided 95%
+     Clopper-Pearson lower bound lies above P-ok's upper bound in the same cell (80 samples; 320
+     pooled); and (b) a level, the pooled lower bound is at least `L`. `L` is Eric's to set, from
+     the tool's purpose: the docs will tell a user that a confident fail is strong evidence of a
+     problem, and `L` says how often a clearly misspecified pipeline must produce one for the check
+     to be worth running. The recommendation offered is `L = 0.5`, "catches a clearly misspecified
+     pipeline more often than it misses it", the least a check worth running must do; 0.8 is
+     offered as the stronger alternative, and holding Part A until every cell is green as the
+     third. The pilot's model (agreement 0.97 to 0.99) is not used to set `L`; the declaration
+     prints the rule's pass probability at true confident-fail rates of 0.5 to 0.95 so the
+     reader sees its power. Mutation control (c): every P-mis and P-ok interval widened to three
+     times its half-width, from the cell's own runs, must fail (a) or (b), since a tool that
+     never fails confidently separates nothing; and the nominal-tool control (a) above must fail
+     (a). Scope and fail branch: the rule reads the learned plasmode only. If it holds and no
+     defect is found, Part A merges with the agreement cells published red if they are, and the
+     docs state each cell's confident-fail and agreement rates. If it fails, Part A does not merge
+     with the learned plasmode's docs claim: either the plasmode is withdrawn from Part A (the
+     other tools merge, if Eric agrees) or the tool is redesigned under a fresh declaration. Until
+     he answers, the declaration carries the recommended rule.
    - When the agreement rule is red, mutation control (b), which must fail that rule, cannot
      separate the real tool from the mutated one; its verdict is printed and is not read as
-     support. The printed confident-fail shares below then carry the comparison.
+     support. The separation rule above then carries the comparison, and control (b) is also read
+     against it: with bias read as 0, P-mis's confident fails must drop enough that (a) fails, where
+     control (b)'s readability condition holds.
    - Printed with no rule, per law, `n` and generator: the mean reading of P-mis's failing reading
      (bias) and of P-ins's (SE ratio) over their samples, each with its 95% t-interval, beside the
      pipeline's true value from its direct simulation. The bias is printed three ways, since part
