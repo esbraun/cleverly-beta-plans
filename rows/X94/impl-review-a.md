@@ -598,3 +598,111 @@ Checks: `CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 2 tests/unit/test_torch_mlp.py
 tests/unit/test_documentation_api.py` 374 passed; `test_documentation_prose.py` 25 passed;
 `ruff format` and `ruff check` over the tree clean; `mypy src/cleverly/learners/torch/mlp.py`
 clean.
+
+## Review 5 (merge of main and the policy removals, 0e49aed29..ad8376de2)
+
+Scope: the merge 0834ed8ce (its resolutions in `.github/workflows/ci.yml`,
+`docs/development/pull-requests.md`, `docs/development/testing-strategy.md` and the
+`pyproject.toml` markers) and the five later commits 629b14a41, d8f5358cc, 13fe6743a, a8a6e229e
+and ad8376de2, against the owner policy (Eric, 2026-11-30), `guide/decisions.md` Path B with B2,
+and plan rev 3.1 sections 3.6, 5.1 and 8 item 1.
+
+**Verdict: ready for the PR after the three minors below.** No blocker or major. The removals
+are complete, `_support.py` is main's, the torch job runs and gates the verdict, and the torch
+learners still pass every torch test against main's code.
+
+### Minors
+
+**R5-m1 (minor): the "Measured limits" paragraph drops two parts of the plan's text.**
+- `nuisance-learners.md:220-225` omits the bias clause that section 5.1 quotes, "with a bias of
+  0.0020 (95% interval 0.0003 to 0.0036, 0.06 SD)". At cab70c7e1, `properties.csv` row
+  `interval_calibration,missing__mlp` gives bias 0.00196, interval 0.00033 to 0.00359 and
+  standardized bias 0.0586, so the plan's figures are right. This is the only interval in the run
+  that excludes zero, and the page leaves it out.
+- "The extra spread came from the outcome and treatment fits, and no defect was found" drops the
+  plan's "In the pilot diagnosis". As written, the page attributes the diagnosis to the declared
+  run, and no artifact or commit is cited for it. The pilot ran at the old defaults (R4-m7).
+
+*Fix:* use the plan's sentence with the bias clause. Name the pilot diagnosis and the defaults
+it ran at, or drop the attribution sentence.
+
+**R5-m2 (minor): "`n_folds` of 2 or more" is not the cross-fitting switch for `TMLE`.**
+`nuisance-learners.md:214-215` and `methods-learners.md:376` call cross-fitting "`n_folds` of 2
+or more". For `LTMLE` that is right. For `TMLE` and the other point estimators the switch is
+`cross_fit=True` (the default), and `n_folds` defaults to 10 either way.
+`TMLE(cross_fit=False)` fits in sample at `n_folds=10`: the probe key reads
+`splitting=('in_sample',)`, row `T01.binary`. A reader who follows the parenthesis can fit in
+sample while believing the fit is cross-fitted. Plan section 3.6 has the same wording.
+
+*Fix:* "cross-fitting (`cross_fit=True`, the default, for point estimators; `n_folds` of 2 or more
+for `LTMLE`)", or link the CV-TMLE page's statement, and correct section 3.6 of the plan to match.
+
+**R5-m3 (minor): `pull-requests.md:162-163` no longer counts right after the merge.** "`nox` ...
+runs the `lint`, `typecheck`, `docs`, `tests`, and `slow` sessions, which mirror the first five
+jobs". The merge put `torch-tests` fifth in the table, so the first five jobs now include
+`torch-tests`, which has no session, and leave out `slow-tests`, which has one. *Fix:* "which
+mirror the `lint`, `typecheck`, `docs`, `tests` and `slow-tests` jobs".
+
+### Nits
+
+1. The job is named `torch-tests`, but `pyproject.toml:52-54` ("The `torch` CI job"), the marker
+   text ("the CI torch job"), `tests/unit/test_documentation_api.py:383` and the checks table of
+   `nuisance-learners.md` ("run by the CI torch job") use other names. Use the job's name.
+2. `testing-strategy.md` "## The torch tier": since the merge, "tier" on that page means `every`
+   or `once` ("CI tiers and the time budget"). The same page also says "Do not add another
+   expensive pytest marker". Retitle the section "The torch tests". Add one clause saying the
+   marker selects an optional-dependency job rather than an expensive tier.
+3. "2,800 draws per law" (`nuisance-learners.md:221`) describes one law in two variants. "Per
+   cell" is exact. The plan has the same wording.
+4. `torch-tests` uploads no timings, so `tests/ci-budget.json` does not cover the torch tests. Its
+   60-minute `timeout-minutes` is the only bound. This is acceptable, but the
+   `testing-strategy.md` section could say so.
+5. `tests/unit/test_torch_support_labels.py:30` calls the private `support_cases._build`. Other
+   modules borrow it too, so this is optional.
+
+### Checked and correct
+
+- `git diff origin/main HEAD -- src/cleverly/_support.py` is empty (origin/main bee56c35e, which is
+  the merge's second parent).
+- A grep of `src`, `tests`, `docs`, `.github`, `pyproject.toml`, `README.md` and `noxfile.py` for
+  `IN_SAMPLE_NETWORK`, `in_sample_network`, `is_network_learner`, `excluded_learners`,
+  `torch_mlp_learners`, `_torch_mlp_law` and `torch-mlp-learners` finds nothing. Nothing is
+  orphaned. The branch adds nothing under `tests/studies`, `tests/canonical` or `tests/conftest.py`
+  relative to main. The only new marker, `torch`, has 47 users. `tests/docs_map.py` and
+  `tests/ci-budget.json` name none of the deleted files. The four new references are each cited by
+  the MLP docstrings or the page.
+- Docs claim no label. The page says that the package labels no nuisance learner by name, that an
+  in-sample adaptive fit has no Donsker argument, and that cross-fitting is the supported route
+  (plan 3.6). The torch learners leave `cleverly_learner_family` unset. The SE ratios, their 99%
+  intervals and the coverages match plan 5.1 and cab70c7e1's `properties.csv`. "Up to about 8%"
+  is the upper end, 1.080.
+- Merge resolutions. `ci.yml` keeps main's tiered shards, timing upload, partition and budget
+  checks, and adds `torch-tests` to `needs` and the final step. A failed or skipped torch job
+  fails the `tests` check. `pull-requests.md` keeps main's rows, and "nine jobs" counts the table.
+  `testing-strategy.md` keeps main's sections around the new one. `pyproject.toml` keeps main's
+  `verification` marker beside `torch`. `-m torch` on the job's command line replaces the addopts
+  `-m "not slow"`. The job sets no `CLEVERLY_TEST_TIER`, so it runs both tiers.
+- Interpreter 3.13 is right. `tests/tiers.py` names the newest interpreter as the default. The
+  `once` row, `docs`, `slow-tests` and `property-differential` all run on 3.13, and the locked
+  environment syncs there (`tests-once@3.13`). The local check ran on 3.13.14 with torch
+  2.15.0+cpu, so the CPU index serves a cp313 wheel.
+- Tier rules. `test_torch_support_labels` imports `tests.studies.support_cases`, checks library
+  behavior and needs no torch, so `EVERY_WITH_STUDY_IMPORTS` is the right list. No other torch
+  module imports study code. `learners/torch/*` falls under the "nuisance learners" area of
+  `docs_map.py` (`S + "learners/*"`). `test_test_tiers.py` and `test_docs_map.py` pass.
+- The new label tests have a nonzero witness. Every compared row is non-None: `T01.binary` and
+  `T02.binary` (TMLE in sample and cross-fitted), `D07.estimated_g` (DR-TMLE reduced regression),
+  and `G11` and `G12` (LTMLE censoring, `n_folds` 1 and 2). A reintroduced learner qualifier
+  changes the key and fails them.
+- Against main: `LTMLE(n_folds=2, treatment_learner=TorchMLPClassifier(...),
+  censoring_learner=TorchMLPClassifier(...), ratio_trim=0.6)` fits. It withholds the interval with
+  X80's trim note, and `ratio_trim=0.01` gives X80's refusal for zero ratios. The keys carry main's
+  new options (`ratio_trim`, `density_learner_*`).
+
+Checks (in `/home/user/x94/.venv`, all thread variables set to 1):
+`CLEVERLY_REQUIRE_TORCH=1 pytest -q -n 4 -m torch tests/unit` 47 passed. These are `test_torch_mlp`
+(42), the capability sweep, planned-fits refit, plot matrix and documentation-API cases.
+`pytest -q -n 4` over `test_documentation_prose`, `test_documentation_links`,
+`test_study_provenance`, `test_support_rows`, `test_torch_support_labels` and
+`test_documentation_capability_map`: 6,737 passed. `test_test_tiers.py` and `test_docs_map.py`: 17
+passed.

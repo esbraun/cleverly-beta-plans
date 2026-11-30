@@ -1,6 +1,6 @@
 # X11 (b2)(1) plan: the value of learned rules at more than two nodes
 
-Rev 8, 2026-11-29
+Rev 9, 2026-11-30
 
 Code anchors are `file:line` at cleverly-tmle `0950da67` (main). The row thread works on
 cleverly-tmle `claude/project-thread-kw0z0u`. (b2)(2), the other compositions of roadmap part
@@ -498,34 +498,70 @@ rebuilds the stacked variance from the stored node steps and raises above $10^{-
 | `targeting_necessity` | targeted against the untargeted plug-in (mean of the stitched node-1 initial), labels `three_node` and `squared_w1` | targeting removes the plug-in's bias: `squared_w1`'s limit bias (gated above at 2 SEs) and `three_node`'s finite-sample bias; the smaller displacement at least 0.5 positive-arm SDs |
 | `fold_locality` | the declared fit against each fold's rules learned on its validation rows (`ValidationRowRule`), each read against its own triples' value | control bias clears the margin; displacement at least 0.5 |
 
-**Pilot.** 400 draws each of `three_node` (the declared fit, which also gives the untargeted
-plug-in), `squared_w1`, and the `fold_locality` control fit, at the declared n. It gives each arm's
-SE-ratio dispersion, coverage, the necessity displacements, the locality control's bias and the
-seconds per fit.
+**Pilot.** At the declared n, under throwaway labels: 2,000 draws of `three_node` (the declared fit,
+which also gives the untargeted plug-in), 2,000 of `squared_w1`, and 400 of the `fold_locality`
+control fit paired with the first 400 `three_node` draws. Each arm began at 400 draws and was
+extended by 1,600 when its first 400 could not size its cell (guide/studies.md, Sizing). The pilot
+gives each arm's SE-ratio dispersion, coverage on the reported interval, the necessity
+displacements, the locality control's bias and the seconds per fit. It ran on cleverly-tmle
+`aee21388`, before the one-class fallback of the node-3 learner; the 9 locality fits that met a
+one-class stratum were refit on `a663c2e3`, and the `squared_w1` extension (label 20271966) ran on
+`a663c2e3` with uncommitted edits to two test files only (`rows/X11/impl-notes-b2.md`).
 
 **Sizing.** Each count is the smallest multiple of 400, at least 1,200, whose predictive pass
 probability reaches 0.95 on the pilot (guide/studies.md, Sizing); the design test recomputes every
 count from the pinned pilot readings, including the necessity and locality counts from their own
-pilot displacements. Controls lie wholly below the band at their count with probability above
-0.999.
+pilot displacements, and the product of the gated cells' passes. Controls lie wholly below the band
+at their count with probability above 0.999. The declared counts:
+
+| cell | draws | predictive pass |
+| --- | --- | --- |
+| primary `three_node` | 1,200 (the floor) | above 0.999 |
+| `interval_calibration` | 7,200 | 0.950; each control falls below the band with probability above 0.999 |
+| `conservative_coverage` | 4,800 | 0.958; the binding leg is the positive's floor (pilot coverage 0.941) |
+| `targeting_necessity` | 1,200 per label (the floor) | above 0.999 for each label |
+| `fold_locality` | 1,200 (the floor; 2,400 fits) | 0.997 |
+
+All gated cells pass together with probability 0.907, so the designed chance of at least one red
+cell is 0.093. By cell: primary below 0.001, `interval_calibration` 0.050 (0.048 of it on the high
+side), `conservative_coverage` 0.042 (almost all on the positive's floor), `targeting_necessity`
+below 0.001, `fold_locality` 0.003. Any red cell keeps G66 unregistered until its route ends. The record seeds are 20271989 and 20271990:
+the nine pairs from 20271971 on, in steps of two, that the design test refuses would each draw at least one sample
+seed of another X11 study at these counts.
 
 **Red-cell reading** (declared before the run): a red calibration row is a finite-sample red only
-under guide/studies.md's three conditions; a conservative reading is not declared (no pilot places
-a departure on the conservative side yet; if the pilot does, a revised declaration adds it before
-the run). Every other red row is a defect suspect, diagnosed before any route.
+under guide/studies.md's three conditions. A conservative reading is not declared: the pilot reads
+an SE ratio of 1.015 on 2,000 draws, whose 99% interval (about 0.973 to 1.057) contains 1, so no
+pilot diagnosis places a departure on the conservative side. At 7,200 draws the predictive law of
+the ratio is about N(1.015, 0.019²): the row leaves the band below with probability 0.0006 and
+above with probability 0.048. A high-side red excludes 1, so it is a defect suspect. Its diagnosis
+reads the replicates' SEs against the oracle SE and the influence-curve term the curve omits
+($D_g$; JCI Cor 3 predicts that direction under a correct $g$). If it finds a defect, the defect is
+fixed and the cell rerun under a fresh declaration. If it finds none, the row publishes red under
+`reporting` with an owner row in the Red-cell owners table, adds no green calibration row, and is
+narrated as an SE that reads high by the measured ratio. A red `conservative_coverage` row (designed chance 0.042, almost all of
+it on the positive's floor of 0.92) is a defect suspect. Its diagnosis reads the misspecified
+fits' SEs against their empirical SD and the oracle SE, and the per-side misses. A defect is fixed
+and the cell rerun under a fresh declaration. If none is found, the row publishes red under
+`reporting` with an owner row, G66 carries no conservative-coverage claim for a misspecified
+learner, and the limits say so. Every other red row is a defect suspect, diagnosed before any
+route. While any red row's route is open, G66 is not registered.
+
+**Intervals the cells read.** The primary and every positive read the reported interval, which is
+range-logit on the scaler's [0, 1] range: $\operatorname{expit}(\operatorname{logit}\psi \pm z\,
+\mathrm{se}/(\psi(1-\psi)))$. The pilot's coverage readings are read on that interval. The SE x
+0.80 controls of `interval_calibration` and `conservative_coverage` read the symmetric Wald interval
+at the shrunken SE, as in the two-node study. On the 2,000 draws of each arm the two agree (0.8845
+either way for `three_node`; 0.8725 Wald against 0.873 range-logit for `squared_w1`), so the control shows that the gate detects a 20% SE shortfall, and the page
+and G66's limits say that it reads the Wald interval.
 
 **Comparator.** None: no maintained package fits a learned multi-node regimen by cross-validated
 TMLE. The docs say "no comparator".
 
-**Budget.** The two-node study ran about 17,600 fits in 54 minutes on 4 cores (0.74 s per fit at
-n = 2,000). Expected draws: primary 1,200, calibration near 9,200, coverage near 2,400, necessity
-2 x 1,200 (read off the primary and `squared_w1` fits where the labels share them, else their own),
-locality 1,200, whose 1,200 control fits are the extra fits: about 16,400 draws and 17,600 fits. A three-node fit at
-n = 3,200 runs 14 Q-learning regressions per fold instead of 6, three targeting nodes, and the
-truth refits the longhand: expect 3 to 4 s per fit, so about 15 to 20 CPU-hours. The pilot's
-measured rate replaces this estimate in the brief, and placement follows guide/studies.md from the
-cloud smoke and the local queue's backlog (one cloud runner on 4 cores is 4 to 5.5 hours wall;
-two shards halve it).
+**Budget.** 18,000 fits: 1,200 + 7,200 + 4,800 + 2 x 1,200 + 2 x 1,200 (the locality cell fits
+twice per draw). The pilot's extension ran 4.27 s per fit, harness included, with 4 processes on
+4 cores, so about 21 CPU-hours. The brief uses that rate. One cloud runner on 4 cores takes about
+5.5 hours wall; placement follows guide/studies.md, and the first-checkpoint rate check applies.
 
 ## 6. Plots and assessment
 
@@ -561,6 +597,12 @@ the new one beside `learned_regimen`).
   `src/cleverly/interventions/base.py:855-857`: two or more nodes.
 - New method-evidence page `learned-regimen-ltmle-three-node.md`, validation grid rows, the
   technical-reference index row; `learned-regimen-ltmle.md` gains a line pointing at it.
+- G66's limits and the method-evidence page state the regime the pass was measured in: every fit
+  raises `SparseInfluenceWarning` (Kish size about 25 to 60 at n = 3,200; influence-curve
+  kurtosis about 90, skewness about -8); the validated interval is the reported range-logit one,
+  and an identity-scale or one-sided use of the SE is not covered; the per-side miss rates of the
+  primary and the calibration positive, on the reported and the Wald interval, are published as
+  readings (reported, not gated); and the SE x 0.80 controls read the symmetric Wald interval.
 - User guide `longitudinal.md`, `longitudinal-plans.md`, `capabilities.md`: the node count.
 - `docs/roadmap.md`: part (b2)'s row (`:861`) drops "at more than two nodes" and its
   natural-extension sentences; the summary table (`:111`) drops "and part (b2) beyond two nodes"

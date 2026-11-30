@@ -439,3 +439,39 @@ Scratch dir: `S=/tmp/claude-0/-home-user/d6768e48-deb6-5aeb-8415-45262193202c/sc
 - **C10:** `git grep -n "ARM_MEAN_INTERVAL_FLOORS\|MEASURED_LONGITUDINAL_DESIGNS\|ARM_MEAN_POINT_ESTIMANDS\|estimand_interval_floor\|measured_design\b\|measured_contrast\b" 69f2ff1e7 -- src tests docs`
   and `git grep -n few_cluster_estimand_plugin 69f2ff1e7 -- docs tests`. Files as in m6.
 - **C11:** `$S/ref_check.py`. Output as in m7.
+
+## Remediation (plan rev 2, 2026-11-30)
+
+24 findings: 24 adopted, 0 rejected. The coordinator ruled B1 and M1 adopt and open question 1
+(full S-l3 cross, with the m7 saving) before the revision.
+
+| finding | verdict | sections changed | note |
+| --- | --- | --- | --- |
+| B1 | adopted | Summary, 1.4, 2 ("What the label can key on"), 5.1 (confirmation, transfer checks, pilot narrative), 5.4, 5.5, 8, 9 | Confirmation on 3,000 disjoint draws per cell with a four-part diagnosis is step 2, first; ATE and arm means of every S-l1 configuration gated on every new law; a confirmed red raises the family floor family-wide, because the tables cannot key on a law; open question 9.1 only if the row-level arm shows a readable feature |
+| B2 | adopted | 1.2 items 1-3, 3.1 (`regimen_kind`, kinds), 4 tests 1 and 7 | Separate kinds `contrast_always_never`, `arm_mean_always_never` from `contrast_static`, `arm_mean_static`; `first` is the witness |
+| M1 | adopted | Summary, 1.1, 1.2, 1.3, 2, 3.1, 5.1, 5.2, 7 | Measured: ey_obs, par, paf, regimes (static, known rule, known stochastic), IPSI, tilt, shift and modified policies, known-regime and natural-course values, projections, three-arm names, strata (row and cluster level), LTMLE stochastic and node policies. Labelled below 40 under a new `unmeasured_estimand_plugin`, each with its reason: learned and optimal rules and data-tuned policies (data-adaptive; the limiting-rule condition is not written for clusters, audit row 71), four or more arms, designs outside the grid, contrasts of two non-static regimens. `policy_weighted` is refused for every clustered fit (`estimator.py:556`), so it moved to the refused list |
+| M2 | adopted | 1.2 item 5, 1.3, 3.1, 4 test 8, 7 | Stronger than the remediation: a derived estimate is labelled below 40, not below the default, to match M1's rule for unmeasured estimates; no exemption, because a callable cannot be matched to a reported kind |
+| M3 | adopted | 4 test 7, 3.1 | Asserts no floor falls and lists the intended changes with reasons |
+| M4 | adopted | 5.0 (Sizing), 3.2 (`key_pass_probability`), 4 test 13, budgets | Per-key R by family-wise pass probability 0.95, steps of 2,000, no cap; planning R 10,000 (`key_power.txt`) |
+| M5 | adopted | 5.2, 5.3, budgets | Estimated-mechanism configuration on every design, gated with the known one (not only the three-level and three-node designs: the entry applies to estimated fits on every design); its cost ratio measured at 1.0 to 1.2 |
+| M6 | adopted | 3.2, 4 test 11 | `PanelKnownMechanism` with the design passed explicitly; column-swap mutation |
+| M7 | adopted | 5.2, 4 test 10, 2 | Hazard intercepts $b_1 = 0.2$, $b_k = -1.5$; cause share intercept 0.15; every gated point in [0.217, 0.703] (`hazard_range.txt`); lost and withheld shares piloted per design |
+| M8 | adopted | 5.0, 5.1, 5.2 | Fold-evaluated family exempt from the unequal requirement; terminal rule declared |
+| m1 | adopted | 5.1 | 0.40 replaced by C9's 0.978; predicted reds computed in the design test |
+| m2 | adopted | 5.1, 4 test 10 | Pilot readings labelled as from the law without $aV$; re-pilot on the declared law before the declaration |
+| m3 | adopted | 5.0, diag README | `probe.py` loop and `read_pilot.py` glob fixed, `probe.txt` regenerated; per-draw CSVs kept in `diag/` from the step-3 pilots (the rev 1 CSVs cannot be recovered) |
+| m4 | adopted | 4 test 2 | One fit per (family, design), entries patched to c and c+1; `few_cluster_plugin` below a floor-equal entry |
+| m5 | adopted | 6, 3.1 | Marginal refusal, the `floor_mixed_*` sweep kinds and their readers, the MSM test at 19 clusters |
+| m6 | adopted | 7 | Every listed page, README, test and the replay call; a `git grep` gate in PR 1 |
+| m7 | adopted | 5.2, 4 test 14, budget | One `reference="never"` fit per draw, contrasts against `always` composed and checked |
+| m8 | adopted | 1.2 item 3, 3.1, 4 tests 3 and 7 | Censoring is the declared columns; declared for every node or none (`data.py:701-704`), so the rev 1 "some nodes" case does not exist |
+| m9 | adopted | 5.3, diag `time_rev2*` | Measured: with one BLAS thread an MSM fit costs about the plain fit (0.059 against 0.077 s cross-fitted, 0.038 against 0.038 in sample), flat across 4 to 39 clusters; S-l3 is priced at the plain rates; the pilot measures both families across counts again |
+| m10 | adopted | 1.2 item 1 | In-sample and stacked `arm_mean` = 10 move into the table |
+| n1 | adopted | 0, 3.1 | `longitudinal/data.py:2392-2394` |
+| n2 | adopted | 1.1 | Equal total mass (`tmle.py:916-920`) |
+| n3 | adopted | 5.3 | $s$ = mean level / $(\ell - 1)$ |
+| n4 | adopted | 5.2 | $L_1 \equiv 0$ |
+
+Review open question 3 (expose each estimate's floor) is adopted too: 1.2 item 6, 3.1. Budgets
+(declared, CPU-h): confirmation 2; S-l1 750 (return above 940); S-l2 1,360 (above 1,700); S-l3
+3,860 (above 4,830).

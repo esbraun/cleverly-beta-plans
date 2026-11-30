@@ -2,7 +2,7 @@
 
 ## Current state
 
-Plan rev 3 (`plan.md`) remediates Opus plan review 2 (`plan-review-2.md`, all findings adopted); awaiting review 3. Sources: `sources.md` (synth-validation,
+Plan rev 4 (`plan.md`) remediates Opus plan review 3 (`plan-review-3.md`, all findings adopted); awaiting review 4. Sources: `sources.md` (synth-validation,
 Athey et al. arXiv v3, RealCause, Credence PMLR, Cai and van der Laan, Lopez-Paz and Oquab, all read
 first-hand in the cloud). Local reads in `sources-local.md` (plans #1089): Politis and Romano 1994 and
 Gneiting et al. 2007 as published, Franklin et al. 2014 as manuscript; Bertail et al. 1999 and
@@ -18,3 +18,4 @@ One dated entry per step, newest last.
 - 2026-11-29: local reads landed (plans #1089); plan rev 1 updated to them before review (no rate estimate; smoothing reason stated as the plan's own and tested by the study).
 - 2026-11-30: Opus plan review 1 (`plan-review.md`: 3 blocking, 7 major); plan rev 2 adopts every finding.
 - 2026-11-30: rev 2 merged (#1094); Opus plan review 2 (`plan-review-2.md`: 1 blocking, 3 major); plan rev 3 adopts every finding.
+- 2026-11-30: rev 3 merged (#1096); Opus plan review 3 (`plan-review-3.md`: 0 blocking, 4 major); plan rev 4 adopts every finding.
