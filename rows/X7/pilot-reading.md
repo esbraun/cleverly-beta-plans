@@ -20,6 +20,52 @@ and `tests/studies/case_control_known_prevalence_pilot.csv`). That commit also s
 pilot check now runs, and none failed. The wider targeted run passed 1,851, with 1 skip (the
 unrun txshift runner).
 
+## Case-cohort re-pilot at the 200-step cap (supersedes the case-cohort rows below)
+
+**Run.** The re-pilot ran at cleverly-tmle 0bbdd182, on plans branch `claude/x7-cc-repilot`
+(ce57ad71): 2,000 draws on the declared stream, 0 failed arms, 4.7 min on 4 cores. It used NumPy
+2.5.4; the original pilot used 2.5.5.
+
+**Summary.** It was built from a fresh raw directory holding only the runner A to D shift files
+and the re-pilot's case-cohort file (N3). The new CSV is committed at **cf4e6f22**. The shift
+rows are byte-for-byte the same as before. Only the case-cohort augmented rows moved in their readings; the other four case-cohort rows changed in `mean_seconds` (fit timing) only.
+
+| cell | SE ratio (25 → 200) | plug-in at 3,600 | coverage | standardized bias | failures | at the cap (200) | largest tilt score / tolerance |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| augmented_declared_case_cohort | 0.99787 (+3e-6) | 0.997 | 0.9500 | 0.0077 | 0 | 0.0000 | 1.4e-5 |
+| augmented_parametric_case_cohort | 0.99795 (+7e-6) | 0.997 | 0.9510 | 0.0078 | 0 | 0.0005 | 0.0025 |
+| augmented_booster_case_cohort | 0.99940 (+3.9e-4) | 0.997 | 0.9465 | 0.0127 | **0** (was 1) | 0.0055 | 0.00024 |
+
+**The re-read against the declared rules.** Nothing changes a rule or a threshold.
+
+- **The spread constant c.** The booster's implied c falls from 1.0777 to 1.0574. The largest
+  implied c over the eight gated cells is now 1.0574, below C_FIT, so c = **C_FIT = 1.0692**
+  (it was 1.0777).
+- **Plug-ins at 3,600.** The shift cells move only because c moved:
+  - augmented shift cells: 0.970, 0.971 and 0.983;
+  - `reweighted_declared_shift`: 0.888;
+  - case-cohort augmented cells: 0.997;
+  - `reweighted_declared_case_cohort`: 0.930.
+
+  The product is 0.757, reported only. The family pass at r = 1 is 0.977.
+- **Confirmations.** There are none on either leg. The largest |z| is still 1.52
+  (`reweighted_declared_shift`), against 3.42.
+- **Bias legs.** None is flagged. The largest |b| is 0.0127, against 0.128.
+- **Booster rule.** Shift reads 0.959, so it is gated. Case-cohort reads 0.228, so it is
+  reported. Both are unchanged: the reweighted arms have no tilt.
+- **Failure rates.** Every arm has 0 failures, against the 1% bound.
+- **Step-cap share at 200.** It is 0 on shift, and 0, 0.0005 and 0.0055 on the case-cohort
+  augmented arms. These are draws that used every step, and all of them solved. Per N3, they
+  are not compared with the 0.31 to 0.37 measured at 25.
+- **Sampled rows at the bound.** On the case-cohort augmented arms, sampled rows sit at the
+  bound in 0.2%, 0.25% and 1.75% of draws.
+- **Declared R.** `at_target(1.0692, 8)` is **3,600**, unchanged, and S2 is unchanged at 3,600.
+- **Design tests at cf4e6f22.** Both pass: 42 and 28, 70 in all, with 0 skipped.
+
+The case-cohort rows in the tables below are from the 25-step cap. They are kept as the record
+of 385d0baf. The c, plug-in and family-pass lines in the S1 section below are superseded by this
+section.
+
 ## Calibration cells: plug-in (reported), confirmation (read)
 
 Each row gives:
@@ -133,7 +179,7 @@ on the conservative side, as review 2's Monte Carlo found.
 
 ## Failures, bound hits and the tilt cap
 
-| arm (S1) | failures / 2,000 | \|draws with any free row at the bound\| | mean / max share of free rows at the bound | draws with a **sampled** row at the bound | most sampled rows at the bound | draws at the 25-step cap | largest tilt score / tolerance |
+| arm (S1) | failures / 2,000 | \|draws with any free row at the bound\| | mean / max share of free rows at the bound | draws with a **sampled** row at the bound | most sampled rows at the bound | draws at the cap (`step_cap_share`; cap 25 at 385d0baf) | largest tilt score / tolerance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | augmented_declared_shift | 0 | 0 | 0 / 0 | 0 | 0 | 0 | 0.000 |
 | augmented_parametric_shift | 0 | 0 | 0 / 0 | 0 | 0 | 0 | 0.000 |
@@ -158,6 +204,17 @@ on the conservative side, as review 2's Monte Carlo found.
     bit-identically.
   - The case-cohort family is re-piloted at 0bbdd182 (`runner-brief-cc-repilot.md`). Its rows in
     this reading are from the 25-step cap until that re-pilot is read.
+  - **The cap column changes meaning (review 4, N3).** `step_cap_share` counts the draws at
+    `MAX_TILT_STEPS`, whatever it is when the pilot runs. Above it reads against 25. After the
+    re-pilot it reads against 200: the draws that use every step, solved or not. The old and the
+    new case-cohort shares are not the same quantity, so they are not compared.
+  - **Summarizing the re-pilot (N3).** `read_raw` lets a file that sorts later overwrite a key.
+    So summarize from a fresh raw directory holding only two things: the runner A to D shift
+    files, and the re-pilot's case-cohort file. No old case-cohort file goes in.
+  - **The SEs move too (review 4, N4).** The cap moves the standard errors of the capped
+    case-cohort fits, not only their estimates. On draw 743 the declared arm's SE moves by
+    +0.11% and the parametric arm's by +0.09%. The re-read of c, which comes from
+    `augmented_booster_case_cohort`, covers this.
 
 ### Blocker for the declared run: the one failure's class stops the run (resolved)
 
