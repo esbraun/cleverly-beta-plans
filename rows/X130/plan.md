@@ -6,7 +6,11 @@ Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
 be read anywhere; the plan designs around them and says where.
 
-Eric chose Path B with B2 for X129 (`guide/decisions.md`, 2026-11-29): no support row or study
+Eric chose Path B with B2 for X129 (`guide/decisions.md`, 2026-11-29), and decided on 2026-11-30
+(`guide/decisions.md`, the 2026-11-30 line) that the library does not track nuisance estimators at all: no
+support row, study, label rule or failure list certifies, pins or singles out a learner class, the
+default library included, and a measured learner failure is information in docs, not a tracked
+item. Only theory conditions and parts of an estimator itself stay tracked. So no support row or study
 certifies a nuisance learner. Users pick their own learners, and the library gives them tools to
 judge those learners on their own data or on a synthetic or semi-synthetic copy of it. Eric added:
 consider what tools users need to assess validity adequately, and run them on the user's data or
