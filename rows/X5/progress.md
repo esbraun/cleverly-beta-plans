@@ -172,3 +172,10 @@ One dated entry per step, newest last.
 - 2026-11-30: rev 8.8.
   - **`learners` row.** 3.5 and step 5 add the mediation `learners` assessment row when X5 merges after X130 Part A (X130 Part D covers mediation). The row is refused `IMPLEMENTATION_GAP` X130. If X5 merges first, X130 Part A adds it. X132 Part C covers mediation's g and gδ.
   - **Lemma-1 class.** The class is per block (a', a*) and z, because c(z) depends on a* through h(a*)/g(a*).
+- 2026-11-30: static-2 pilot, declaration and study.
+  - **Pilot.** The static-2 pilot (`pilots/static-2/`) refused no row. Its confirmed departures (S iie, iie_rr, θ(1,0)) have DIAGNOSED entries.
+  - **Design reviews.** Design reviews static-6 and static-7 found the declared run could not start (no medoutcon Reference, no PRIMARY_N) and fixed the DIAGNOSED wording. Both are fixed.
+  - **Study.** `mediation-static` passed: all 12 primary rows and all 277 property rows. S iie reads 0.968 / 0.940 at n = 2000 and 0.999 / 0.954 at n = 8000.
+  - **Implementation reviews 8 and 9.** Review 8 found the natural ratios (nde_rr, nie_rr, nte_rr) labelled supported without a measured row; they now read experimental. Review 9 corrected the wrong-h coverage range. The author order of Hejazi et al. (2023) is Hejazi, Rudolph, van der Laan and Díaz (Crossref).
+  - **PR.** cleverly-tmle #948 opened, then merged with main: the mediation parts are X66 part (n) and natural-extension parts (aw) and (ax), because main took (m) and (av).
+  - **`learners` row.** X130 Part A has not merged, so X130 Part A adds the mediation `learners` row (3.5).

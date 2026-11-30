@@ -1,0 +1,39 @@
+S 16000 ['theta11', 'theta10', 'theta00', 'ide', 'iie', 'ite', 'ide_rr', 'iie_rr', 'ite_rr']
+S0 16000 ['theta11', 'theta10', 'theta00', 'nde', 'nie', 'nte']
+primary S theta11  P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.955 q99.5%=1.062
+primary S theta10  P(cov)=0.9981 P(bias)=1.0000 ratio q0.5%=0.929 q99.5%=1.035
+primary S theta00  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.966 q99.5%=1.073
+primary S ide      P(cov)=0.9997 P(bias)=1.0000 ratio q0.5%=0.930 q99.5%=1.036
+primary S iie      P(cov)=0.9840 P(bias)=1.0000 ratio q0.5%=0.918 q99.5%=1.023
+primary S ite      P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.951 q99.5%=1.058
+primary S ide_rr   P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.935 q99.5%=1.041
+primary S iie_rr   P(cov)=0.9854 P(bias)=1.0000 ratio q0.5%=0.917 q99.5%=1.022
+primary S ite_rr   P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.954 q99.5%=1.061
+primary S all rows P=0.9754
+primary S0 theta11  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.967 q99.5%=1.072
+primary S0 theta10  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.962 q99.5%=1.066
+primary S0 theta00  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.953 q99.5%=1.058
+primary S0 nde      P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.961 q99.5%=1.066
+primary S0 nie      P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.957 q99.5%=1.063
+primary S0 nte      P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.966 q99.5%=1.070
+primary S0 all rows P=1.0000
+rung n=2000 S theta11  P(cov)=0.9998 P(bias)=1.0000 ratio q0.5%=0.949 q99.5%=1.067
+rung n=2000 S theta10  P(cov)=0.9900 P(bias)=1.0000 ratio q0.5%=0.924 q99.5%=1.042
+rung n=2000 S theta00  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.961 q99.5%=1.080
+rung n=2000 S ide      P(cov)=0.9985 P(bias)=1.0000 ratio q0.5%=0.926 q99.5%=1.042
+rung n=2000 S iie      P(cov)=0.9483 P(bias)=1.0000 ratio q0.5%=0.913 q99.5%=1.030
+rung n=2000 S ite      P(cov)=0.9989 P(bias)=1.0000 ratio q0.5%=0.945 q99.5%=1.063
+rung n=2000 S ide_rr   P(cov)=0.9990 P(bias)=1.0000 ratio q0.5%=0.930 q99.5%=1.048
+rung n=2000 S iie_rr   P(cov)=0.9526 P(bias)=1.0000 ratio q0.5%=0.912 q99.5%=1.029
+rung n=2000 S ite_rr   P(cov)=0.9990 P(bias)=1.0000 ratio q0.5%=0.948 q99.5%=1.067
+rung n=2000 S all rows P=0.9213
+rung n=2000 S0 theta11  P(cov)=1.0000 P(bias)=1.0000 ratio q0.5%=0.963 q99.5%=1.078
+rung n=2000 S0 theta10  P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.957 q99.5%=1.073
+rung n=2000 S0 theta00  P(cov)=0.9998 P(bias)=1.0000 ratio q0.5%=0.948 q99.5%=1.063
+rung n=2000 S0 nde      P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.954 q99.5%=1.072
+rung n=2000 S0 nie      P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.955 q99.5%=1.071
+rung n=2000 S0 nte      P(cov)=0.9999 P(bias)=1.0000 ratio q0.5%=0.961 q99.5%=1.077
+rung n=2000 S0 all rows P=0.9993
+rung n=2000 S ide,iie,ite joint P=0.9460
+primary S identity rows joint P=0.9797
+primary S theta10 red and iie green P=0.0014

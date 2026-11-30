@@ -11,7 +11,7 @@ is an arXiv locator and says so. [3] is the published Annals text (the IMS repri
 | id | source | version read |
 | --- | --- | --- |
 | [1] | Díaz, Hejazi, Rudolph and van der Laan, "Non-parametric efficient causal mediation with intermediate confounders", *Biometrika* 108(3), 627-641 (2021), doi 10.1093/biomet/asaa085 | arXiv:1912.09936v2 (29 May 2020), main text and supplement S1-S8 |
-| [2] | Hejazi, van der Laan, Rudolph and Díaz, "Nonparametric causal mediation analysis for stochastic interventional (in)direct effects", *Biostatistics* 24(3) (2023), doi 10.1093/biostatistics/kxac002 | arXiv:2009.06203v4 (11 Jan 2022), main text and supplement S1-S7 |
+| [2] | Hejazi, Rudolph, van der Laan and Díaz, "Nonparametric causal mediation analysis for stochastic interventional (in)direct effects", *Biostatistics* 24(3) (2023), doi 10.1093/biostatistics/kxac002 | arXiv:2009.06203v4 (11 Jan 2022), main text and supplement S1-S7 |
 | [3] | Tchetgen Tchetgen and Shpitser, "Semiparametric theory for causal mediation analysis: efficiency bounds, multiple robustness and sensitivity analysis", *Annals of Statistics* 40(3), 1816-1845 (2012), doi 10.1214/12-AOS990 | arXiv:1210.4654v1, the published typesetting |
 | [C1] | R `medoutcon`, github.com/nhejazi/medoutcon | commit `307b576790e52c70d05fef8af00e9a88a2147e06` (2026-10-20), version 0.2.5 |
 | [C2] | R `medshift`, github.com/nhejazi/medshift | commit `0ae0572fc5e37a8595b798909057afbc48304236` (2022-02-01), version 0.1.4 |

@@ -1,0 +1,6 @@
+draws 145000
+rows 1067000 frame MB 149
+as dicts maxrss MB 1451
+parquet MB 16.4 s 11.1
+maxrss MB 1762
+summary rows 277 s 56.9 maxrss MB 1762
