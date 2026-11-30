@@ -1454,6 +1454,21 @@ that no guard counts kept learners; `docs/technical-reference/scope-and-refusals
 refusals; `docs/api/learners.md` and `docs/api/results-assessment.md`: the new names and
 attributes. The X94 roadmap section names the option.
 
+**What is kept, and the split into K1 and K2 (2026-11-30, from the implementation).** The store keeps
+only the fits whose predictions enter the estimator. Fits that exist only to select run under
+`not_kept(reason)`: the learned rule's inner cross-fit, the EP-loss rule's per-size fits (the final
+learner at the selected size is kept), the tuned cap's preflight, bootstrap and jackknife refits, and
+Super Learner's internal CV. The per-stratum tuners are filed with a `stratum` field on `LearnerKey`.
+Coverage test (b) excludes exactly the `not_kept` frames, and a static check requires each to carry a
+reason string. The longitudinal family has about 200 fit sites, which puts the whole of PR K near
+4,300 lines. PR K therefore ships as two PRs:
+- **K1**, the point family: TMLE and its variants, A-TMLE, EP, DoseResponse, SNM, and `Runtime`.
+  Every other estimator refuses `keep_learners=True` with an IMPLEMENTATION_GAP message that names
+  the later release. K1 goes on the row branch after PR A merged, before PR B.
+- **K2**, the longitudinal family, follows K1 on its own PR.
+
+The size estimate below is for the whole option.
+
 **Size.** About 2,700 changed lines: 1,400 to 1,800 in `src/` (`kept.py` 300; `_keeping.py`, the
 `fit_learner`, `map_parallel` and `run_recorded` changes and `ConstantFit`'s methods 280, with the
 tiled-fold test and `in_sample`; the `kept_as` frames at about 60 sites, the `held_out` frames in
