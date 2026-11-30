@@ -73,17 +73,16 @@ The Opus docs review checks, beside the usual doc rules:
    validation, use the library's tools) and no page calls a learner supported, certified,
    validated or recommended by the library.
 2. No page presents a library-maintained nuisance learner (above).
-3. The nuisance code standard is kept (Eric 2026-11-30 02:23Z: "make sure we maintain the code
-   standard for nuisances"). Not tracking learners does not loosen what the library enforces on
-   every learner it fits. The docs must state that contract accurately and completely, and the
-   review checks each claim against the code: an estimator object, never a string; `fit` with
-   `predict` or `predict_proba` on the slot's task; observation weights passed when `fit` takes
-   them, with the warning when it does not; cluster groups passed when `fit` names them, and the
-   learner-contract guard (X129 PR 3) when a path drops them; seeding of unset `random_state` on a
-   clone, the caller's object never mutated; refusal of a learner that cannot be cloned; grouped
-   inner folds; and the estimator-side theory gates (Donsker marker, stacked parametric scores,
-   few-cluster regime). Any gap between the docs and the code is a finding, and any code that no
-   longer meets the contract is reported to the X129 thread as a bug.
+3. The nuisance code standard is kept (Eric 2026-11-30 02:26Z: "the standard i meant was not
+   maintaining nuisance code for estimators that we expect the user to bring"). The library ships
+   no learner code for a nuisance the user is expected to bring; a learner stays only when an
+   estimator, a study or a validation method needs it. The review lists every learner class the
+   docs (and the API pages generated from `src/cleverly/learners/`) present, and for each one names
+   the estimator, study or validation method that needs it. A learner with no such need is a
+   finding: the docs stop presenting it, and the code deletion goes to the thread that owns it
+   (X94 for its torch learners, X129 otherwise). The default library is checked the same way: it
+   stays because an empty slot needs a fit, and the docs present it as a starting point built from
+   scikit-learn models.
 
 ## Checks
 
