@@ -1,6 +1,6 @@
 # R1 plan: nested Riesz engine and initial catalog
 
-Rev 8, 2026-11-30
+Rev 9, 2026-11-30
 
 cleverly-tmle base `305c37c` (main). Every `file:line` below is at that commit; `S` is
 `src/cleverly/`. Roadmap: `docs/roadmap.md` R1 (lines 1893-2058), R2 (2059-2065), "Eligibility"
@@ -28,7 +28,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | default representer | `DirectRiesz()` | `method="tmle"` already is the analytic estimator; analytic Riesz is the parity route (3.3, Q1) |
 | linear remainder | analytic: product at every stage. Direct with the default sieve: product, under CNS Assumptions 1-11 as its Theorems 1 and 3 list them, Remark 2 and an approximation-rate product (2.7). Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
 | catalog | ships the initial point and longitudinal cells for analytic and direct; every other estimand and design that reaches the availability hook has a named pre-fit record, and an unrecognized one is refused by default | 1.2, 1.3 |
-| studies | four Python studies sized from their pilots (R = 12,000, 4,000, 3,200, 3,200), calibration read with the control-variate SE ratio (5.1); about 180 CPU-hours still to run, **228 budgeted**, plus a 24 CPU-hour contingency; one RieszCML comparator phase, local and pending | 5 |
+| studies | four Python studies sized from their pilots (R = 3,200, 4,800, 3,200 provisional, 3,200), calibration read with the control-variate SE ratio (5.1, pending the owner's decision); about 143 CPU-hours still to run, **182 budgeted**, plus a 21 CPU-hour contingency; one RieszCML comparator phase, local and pending | 5 |
 | PR | one cleverly-tmle PR, six gated commits; pilots and studies start on two frozen heads | 8 |
 
 ## 0. Sources read
@@ -1007,16 +1007,24 @@ fixture laws have indicator stages (T-STAR-INERT).
   below 0.90 is extended by 1,200 draws, and a confirmed departure is diagnosed before the
   declaration. The design test fails when the computed R exceeds the declared R. Every pilot of a
   direct cell also stores the `c1` the inner CV selected per draw, fold and member, and the design
-  test reports the selection counts over the grid. Each study's R is the one its pilots size
-  (5.7): `riesz-point` 12,000 (the paired gate binds, 5.2), `riesz-direct` 4,000 (5.3),
-  `riesz-regimen` and `riesz-weak-overlap` 3,200, the last two provisional until their design
-  tests size them.
-- **Calibration statistic (rev 7; rev 8 adds the guard and both sides of the change).** The
+  test reports the selection counts over the grid. Each study's R is the one its pilots size,
+  with a floor of 3,200 (5.7): `riesz-point` 3,200 (sized at 2,000, held at the floor, 5.2),
+  `riesz-direct` 4,800 (5.3), `riesz-weak-overlap` 3,200, and `riesz-regimen` 3,200, provisional
+  until its design test sizes it. The floor keeps the unpiloted bias cells' 99% half-width at
+  0.046 SD; the union arms that no pilot reads (A-gwrong, D-alphawrong) show at most 0.04 SD of
+  bias in the design review's probe.
+- **Calibration statistic.** The
   SE-ratio leg of every R1 calibration row, controls included, reads the **control-variate SE
   ratio** `mean(SE) / SD_cv` in place of `mean(SE) / SD-hat`. This is an R1-only variant of the
   shared rule of guide/studies.md "Sizing" and method-benchmarking S5, which stay unchanged for
   every other study. It waits on the owner's decision (proposed for guide/decisions.md,
-  2026-11-30); if it is declined, R1 keeps the empirical leg and the R of 5.7 is re-sized for it.
+  2026-11-30), and the declarations wait with it. A decline is not a re-size: on the empirical leg
+  the calibration families reach 0.405 at R = 3,200, 0.689 at 12,000 and 0.804 at 40,000
+  (`riesz-point`), and 0.110 at 4,800, 0.292 at 12,000 and 0.501 at 40,000 (`riesz-direct`), so no
+  R up to the 40,000 ceiling sizes either study. A decline therefore sends those calibration rows
+  back to design (for example the conservative reading of guide/studies.md "Red cells", or a
+  different instrument), with the owner, before any declaration. The design tests pin these
+  empirical-leg probabilities.
   - **Method** (reusable by any study whose law has an exact efficient influence curve).
     - Per draw, the oracle linear term `L = psi_0 + P_n phi_0` is computed from the drawn rows
       alone, with no fit. `phi_0` is the exact efficient influence curve from the law's quadrature
@@ -1032,7 +1040,7 @@ fixture laws have indicator stages (T-STAR-INERT).
       0.93.
     - The interval is the 99% bootstrap interval over draws, as for the empirical ratio. Its
       half-width at R = 3,200 is about 0.01 with a GLM outcome and 0.015 with `FLEX`.
-  - **Its condition, checked directly** (review 5, M1). The statistic depends on one fact,
+  - **Its condition, checked directly.** The statistic depends on one fact,
     `n Var(L_coded) = var_eff`. Per law (NA, DL-point, DL-mar, DL-mtp P-smooth, WO, RL) and per
     estimand scale, the design test pools the coded `phi_0` over the rows of every pilot draw
     (2.4-4.8 million rows) and asserts two things:
@@ -1050,30 +1058,50 @@ fixture laws have indicator stages (T-STAR-INERT).
     the variance, leaves the statistic unbiased and only widens its interval, so it is harmless.
     The empirical-vs-control-variate agreement check (within 3.5 bootstrap SDs) stays only as a
     coarse cross-check: at a 1,200-draw pilot it sees variance errors above about 14% (7% in SD).
+    At the runs' sizes the `oracle_condition` rows' tolerance is 7.6-14 SEs, so their chance of a
+    false fail is below 1e-13, while the mutations miss by about 40 SEs.
   - **What changes, both ways** (`proto/review5/check.py power`). The control-variate leg is
     sharper at the band edges and easier to pass inside the band, because it removes the Monte
     Carlo noise of `SD-hat`.
 
-    | probability the SE leg passes | riesz-direct, R = 4,000 | riesz-point, R = 12,000 |
+    | probability the SE leg passes | riesz-direct, R = 4,800 | riesz-point, R = 3,200 |
     | --- | --- | --- |
-    | true ratio 0.95, control-variate leg | 0.90 | 1.0 |
-    | true ratio 0.95, empirical leg | 0.24 | 0.75 |
-    | true ratio 0.94, control-variate leg | 0.26 | 1.0 |
-    | true ratio 0.94, empirical leg | 0.05 | 0.17 |
+    | true ratio 0.95, control-variate leg | 0.95 | 1.0 |
+    | true ratio 0.95, empirical leg | 0.30 | 0.18 |
+    | true ratio 0.94, control-variate leg | 0.32 | 0.76 |
+    | true ratio 0.94, empirical leg | 0.06 | 0.04 |
     | true ratio 0.92, either leg | about 0 | about 0 |
 
+    (Normal approximation with the pilots' bootstrap SDs, as `proto/review5/check.py power`.)
     A row whose true ratio is inside the declared band therefore now passes as the band intends.
     Under the empirical leg it passed only when the Monte Carlo noise happened to favour it.
     Ratios outside the band still fail. The band, the coverage leg and the red-cell reading are
     unchanged, and the empirical ratio is reported beside every row.
-  - **Harness work** (review 5, m2), done in the R1 study modules without touching the shared
-    rule:
+  - **Failure accounting and harness work**, done in the R1 study modules without touching the
+    shared rule:
     1. `L` as an extra replicate column in each driver's rows;
     2. a module `PROPERTY_RULES` entry for the control-variate clause;
     3. that clause's lost-value candidate set. The S5 enumeration covers only the empirical ratio.
        A lost draw's `L` is computable from its seed, so only its estimate needs fills;
     4. the property differential's perturbations of the `L` column;
     5. the clause's binding, decided by a `std_error` scale as for the empirical clause.
+
+    Every family these studies compute declares its lost-replicate rule in `PROPERTY_RULES`, so a
+    lost replicate never falls through to a shared rule that reads another statistic. A
+    synthetic lost draw per family checks that its rule accounts for it and leaves passing rows
+    green, and removing a rule fails that test.
+    - `riesz-point`: `bias_role_rule(["union_bias"])`;
+      `sizing.cv_calibration_rule(var_eff=..., oracle_of=...)`, for `interval_calibration`, which
+      regenerates a lost draw's `L` from its seed; `sizing.coverage_floor_rule()`, the exact
+      floor; `separation_rule()`, which fills both arms of a `paired_separation` pair.
+    - `riesz-direct`: `bias_role_rule(["ladder_bias"])`; `sizing.cv_calibration_rule(...)`;
+      `sizing.bias_only_rule("root_n_and_efficiency")`, the bias clause alone;
+      `level_rule()`, for `representer_level`. `root_n_rate` keeps the shared rate rule.
+    - `riesz-weak-overlap`: `sizing.coverage_floor_rule()`; `response_rule()`, the exact firing
+      interval of `diagnostic_response`.
+    - In every study, `oracle_condition` has its own rule: it pools the surviving draws' rows with
+      the lost draws' moments, regenerated from their seeds, so a lost draw never changes the law
+      check it reads.
 
     The general harness change (the variant in guide/studies.md "Sizing" and S5 for every study)
     is proposed as a separate backlog item, not done here.
@@ -1085,7 +1113,7 @@ fixture laws have indicator stages (T-STAR-INERT).
   multiple of 400 with family-wise probability at least 0.95). The rows of a study share draws, so
   the family probability is simulated jointly from the pilot's paired bootstrap, not taken as a
   product.
-- **Pilot diagnosis (rev 7)**, run before any gate was changed (`proto/rev7/diag.py`,
+- **Pilot diagnosis**, run before any gate was changed (`proto/rev7/diag.py`,
   `cvratio.py`, `shrink.py`, `c1grid.py`; paired arms on fresh seeds). No defect was found.
   - Bias is not the cause of the low readings: every calibration row's standardized bias is
     within 0.05 SD.
@@ -1111,16 +1139,14 @@ fixture laws have indicator stages (T-STAR-INERT).
        moderate 0.968 and 0.965, n = 2,000), so the residual part of the direct curve's variance
        is 3-7% low. On shared draws the direct mean SE is 2.4% below the analytic twin's on NA
        (`riesz-point`, n = 2,000) and 3.8% below on WO moderate, with SDs within 1%.
-    Sizing with the control-variate ratio (`proto/rev7/sizecv.py`) gives family pass
-    probabilities of 0.999 for `riesz-point` at R = 3,200 and 0.968 for `riesz-direct` at
-    R = 4,000. `sizecv.py` multiplies the rows. The design test simulates shared-draw rows
-    jointly, as planned.
-    The direct shortfall shrinks with n (`proto/review5/trend.py`, control-variate ratio at
-    n = 1,000 / 2,000 / 4,000):
-    - DL-point 0.917 / 0.957 / 0.971;
-    - DL-na 0.957 / 0.966 / 0.972;
-    - DL-mtp 0.973 / 0.986 / 0.983;
-    - DL-mar 0.947 / 0.932 / 0.966, noisy at 200 draws.
+    The calibration families' pass probabilities are in 5.2 and 5.3; the design tests simulate
+    shared-draw rows jointly (`proto/rev7/sizecv.py` only multiplies them).
+    The direct shortfall shrinks with n (control-variate ratio at n = 1,000 / 2,000 / 4,000;
+    1,200 draws per rung from the representer and calibration pilots, as the design test pins):
+    - DL-point 0.916 / 0.967 / 0.971;
+    - DL-mar 0.934 / 0.950 / 0.966;
+    - DL-mtp 0.978 / 0.984 / 0.983;
+    - DL-na 0.963 / 0.966 / 0.972.
     Both are second-order terms of 2.7's expansion that vanish with n. They put the direct
     control-variate ratio at 0.966-0.986, inside the band, against 1.00 for the analytic arms
     (`riesz-point` A-both 1.004 and 1.005, WO analytic 1.003).
@@ -1131,7 +1157,8 @@ fixture laws have indicator stages (T-STAR-INERT).
     100) moves the estimate by at most 0.014 SD per draw, the mean SE by at most 0.4%, and the
     representer error by at most 1.2%. The selections spread to the new neighbours, so the
     held-out loss is flat across the edge. The grid stays as shipped; the selection counts stay a
-    reported reading, and the record states the edge shares.
+    reported reading (`c1_edges`), and the record states the edge shares, including that DL-mtp
+    P-smooth picks the lower edge in every fit.
   - The weak-overlap moderate rung is not under-covered. On 1,200 fresh draws coverage is 0.943
     (analytic) and 0.939 (direct), with control-variate ratios 1.003 and 0.975. The 200-draw
     pilot's 0.915 and 0.905 were one low block on shared draws (correlation 0.99 between the
@@ -1220,7 +1247,7 @@ fixture laws have indicator stages (T-STAR-INERT).
     2. an outcome-limit remainder: for every gated estimand and rung, the mean over draws of
        `E[(alpha-hat - alpha_0)(Q_0 - Q-bar)]` with the **fitted** default representers is at most
        0.10 SD in absolute value. The fits come from the calibration pilot at n = 4,000 and from a
-       representer-only pilot of 200 draws at n = 1,000 and 2,000 (5.3), each of which stores
+       representer pilot of 1,200 draws at n = 1,000 and 2,000 (5.3), each of which stores
        `rho`, scales and knots.
 
     The declared learner passes with margin (`proto/rev5/ratecheck.py`). On DL-point the errors
@@ -1252,10 +1279,16 @@ fixture laws have indicator stages (T-STAR-INERT).
     outcome side in the rate regime is shown by `riesz-direct`'s `FLEX` arm. No arm certifies
     `FLEX`, a GLM or any other learner; the user validates a learner of their own with the
     library's tools (6.4).
-- Red-cell reading, declared before each run: guide/studies.md "Red cells" verbatim. A calibration
-  row is a finite-sample red only if its SE-ratio 99% interval contains 1, its coverage is
-  consistent with 0.95, and the diagnosis finds no defect; it then goes to `reporting` with an owner
-  row. Any other red is a defect suspect. A control that passes is a defect in the study.
+- Red-cell reading, declared before each run: the text of guide/studies.md "Red cells" pasted
+  verbatim into each declaration, including the clause that a finite-sample red needs the upper
+  end of the coverage interval at or above 0.95. No study declares the optional conservative
+  reading, so every red other than a finite-sample calibration red is a defect suspect;
+  `riesz-weak-overlap`'s declaration carries the same verbatim text (its coverage-floor reds fall
+  under "Any other red row"). A control that passes is a defect in the study. For the owner, each declaration states that a direct
+  calibration row's control-variate interval (about [0.958, 0.982] at a ratio of 0.97) cannot
+  contain 1. A direct calibration red is therefore a defect suspect by rule, and the diagnosis
+  that closes it is named in advance: the paired analytic twin on fresh draws (`proto/rev7/diag.py`)
+  and the representer's shrinkage (`shrink.py`).
 - Family placement: a new caption "Riesz TMLE" in `method-evidence/index.md`, by rule 4 (estimator
   family), with the rule's list extended in `method-benchmarking.md` (L688+).
 - **Per-fit costs** (single thread). Direct, per member and stage, budgeted at the rev-2 upper
@@ -1321,30 +1354,19 @@ fixture laws have indicator stages (T-STAR-INERT).
   (`ey1`, n = 1,000); every other cell is at most 0.55. The rev-2 threshold, a quarter of `L_e`,
   failed by design on `ey1` at fixed `c1 = 1/2` and on every estimand at fixed `c1 = 1`
   (`proto/review2/qwarm.py`).
-- **Pilot reading (rev 7).** The 1,200-draw pilot (ten folds, CV `c1`) reads D-Qwrong's `ey1`
-  remainder at n = 1,000 as +0.0037 against the one-fold, 200-draw prototype's +0.0024, so its
-  upper bound is 0.88 of `tau` at R = 3,200 and the gate's predictive pass probability is 0.81.
-  Every other cell is at most 0.56 of `tau` (0.35 or less from n = 2,000), and with that one cell
-  left out the probability is 1.0. The cell stays gated: it asks the same question at the
-  smallest treated sample, and the dense remainder there (0.70 of `tau` at the pilot mean) does
-  separate from the control, but only at more draws. R is sized from the pilot: 0.95 at
-  R = 10,000 and 0.958 at R = 12,000 (`riesz_sizing.paired_separation`), so **R = 12,000** for
-  `riesz-point`. The n = 1,000 pilot is extended by 1,200 draws on the same stream before the
-  declaration, and the design test re-sizes R from the 2,400 draws. The detection check passes
-  with probability 1.0 at every R.
-- **A-Qwrong coverage-floor pilot** (review 5, m1). A-Qwrong's 15 coverage-floor cells (five
-  estimands at n = 1,000, 2,000 and 4,000) are fitted on the existing pilot draws, 1,200 per
-  rung, about 0.5 CPU-h. This keeps the 5.1 rule that every coverage-floor cell reads a 1,200-draw
-  pilot. The risk is low (at R = 12,000 the floor fails only below a true coverage of about
-  0.906), but the pilot is cheaper than an exemption argued without data.
-- **If the extension sizes no R within budget** (review 5, M3). The paired gate's probability is
-  dominated by the pilot's own uncertainty and rises slowly with R: 0.958 at 12,000, 0.963 at
-  14,000, 0.967 at 16,000. Simulating the extension (`proto/review5/extension.py`), the 2,400-draw
-  pilot leaves the (`ey1`, n = 1,000) cell below 0.95 with probability 0.19 at R = 12,000 and
-  0.22 at the ceiling the budget and contingency allow (about 15,000 draws: 79 CPU-h at 19 s plus
-  the contingency). This is pre-declared: if no R up to that ceiling reaches 0.95, the declaration
-  waits for a diagnosis of the n = 1,000 `ey1` remainder. The diagnosis asks whether it is the
-  expected rate or a defect, using:
+- **Pilot reading and R.** The first 1,200-draw pilot (ten folds, CV `c1`) read D-Qwrong's `ey1`
+  remainder at n = 1,000 as +0.0037 against the one-fold, 200-draw prototype's +0.0024, so the
+  gate's predictive pass probability was 0.81 at R = 3,200, with every other cell at most 0.56 of
+  `tau`. The cell stays gated: it asks the same question at the smallest treated sample. The
+  n = 1,000 pilot was extended by 1,200 draws on the same stream; the new draws read +0.0020,
+  about one SE from the first block. From the 2,400 draws the binding cell's upper bound is 0.75
+  of `tau`, the joint paired gate passes with probability 0.968 at R = 2,000 and **0.995 at
+  R = 3,200**, and the calibration family 0.966 and 0.999. The design test sizes R at 2,000;
+  R is held at the 3,200 floor (5.1). Lowering R from the earlier sizing makes no positive easier
+  to pass, and the controls keep power about 1. The detection check passes with probability 1.0.
+- **If a re-size ever finds no R within budget** (pre-declared). If a later pilot leaves no R up
+  to the ceiling the budget and contingency allow reaching 0.95 for the paired gate, the
+  declaration waits for a diagnosis of the n = 1,000 `ey1` remainder, rate or defect, using:
   - D-Qwrong's `ey1` remainder at n = 500, 1,000 and 2,000 on fresh paired draws, against the
     rate the representer error predicts;
   - the exact first-order remainder `E[(alpha-hat - alpha_0)(Q-bar - Q_0)]` from the stored
@@ -1354,6 +1376,9 @@ fixture laws have indicator stages (T-STAR-INERT).
   A defect is fixed first. If the remainder is the expected rate, the finding and the R it would
   need go to the coordinator and the owner before any run. The cell is not dropped or relabelled,
   `tau` does not move, and R does not rise past the ceiling without a budget decision.
+- **A-Qwrong coverage-floor pilot.** A-Qwrong's 15 coverage-floor cells (five estimands at
+  n = 1,000, 2,000 and 4,000) are fitted on the pilot draws, 1,200 per rung, as the 5.1 rule asks;
+  every cell passes with probability at least 0.9996 (lowest `ey1` at n = 2,000, pilot 0.941).
 - **Can the gate pass or fail for the wrong reason?** `tau_e` takes the smaller of the control's
   realized lower bound and its exact limit, so an inflated control realization cannot loosen it.
   A harness that returned no bias for either cell fails C-additive's detection check. A D-Qwrong
@@ -1365,15 +1390,20 @@ fixture laws have indicator stages (T-STAR-INERT).
 - **Calibration family** K = 4 rows (A-both and D-both, `ate` and `rr`), read with the
   control-variate ratio (5.1). Pilot control-variate ratios: A-both 1.004 (`ate`) and 1.005
   (`rr`), bootstrap SD 0.0025; D-both 0.985 and 0.986, SD 0.005; empirical 1.033, 1.043, 1.014,
-  1.023. The family passes with probability 0.999 at R = 3,200 (`proto/rev7/sizecv.py`), so the
-  paired gate, not calibration, sets R. Reported beside them: the
+  1.023. The family passes with probability 0.999 at R = 3,200. Reported beside them: the
   empirical ratio, and the paired ratio of D-both's mean SE to A-both's per rung (0.976 at
   n = 2,000 on the pilot, bootstrap SD 0.0005), which shows the direct representer's shrinkage
   (5.1) and is expected to rise toward 1 along the ladder.
 - **What the study will claim.** The analytic arms' intervals are calibrated (A-both is the
   `TMLE` default by T-PAR-P). The direct interval is calibrated inside the declared band, with an
   SE about 1.5% below the estimator's SD at n = 2,000 on NA; the record states the shortfall and
-  its source.
+  its source. The union-half-2 cells (A-gwrong, D-alphawrong) pass on the correct parametric `Q`
+  alone (their bias equals A-both's to four decimals), so they show only that a wrong
+  representer does not damage a correct `Q`, not that the representer or targeting is right; the
+  record says so. D-both and D-Qwrong refit the same representer on each draw (a CPU cost only:
+  the representer reads no `Q`).
+- **Designed chance.** With the estimator correct, every gate passes with probability about 0.99
+  (paired gate 0.995, calibration 0.999, coverage floors and bias cells about 1).
 - **Control power.** Limit standardized bias at n = 4,000, computed exactly (`nawrong.py`,
   `dense.py`): C-bothwrong-A `ate` 2.37, `ey1` 0.94, `ey0` 2.31; C-bothwrong-D `ate` 2.33, `ey1`
   0.92, `ey0` 2.26; each at least 0.6 SD on every gated estimand, so the 99% CI lower bound is
@@ -1388,11 +1418,9 @@ fixture laws have indicator stages (T-STAR-INERT).
   run.
 - **Budget** per replicate: D-both/D-Qwrong representer 2 members x 11.0 s over the four rungs =
   22.0 s; D-alphawrong 22.0 s; analytic arms 2.4 s; C-additive (n = 1,000-4,000) 19.8 s;
-  C-bothwrong-D (n = 4,000) 8.8 s; C-bothwrong-A and C-invalid 0.4 s; total about 75 s, so
-  **67 CPU-h** at R = 3,200 (rev-5 estimate). The smoke run measured about 19 s per replicate for
-  every cell (progress, freeze 1), so at **R = 12,000** the run is about **63 CPU-h**, **budget
-  79**. The n = 1,000 pilot extension costs about 1.4 CPU-h (4.1 s per draw), budget 2. R phase:
-  about 1 CPU-h, local.
+  C-bothwrong-D (n = 4,000) 8.8 s; C-bothwrong-A and C-invalid 0.4 s; total about 75 s as upper
+  bounds. The smoke run measured about 19 s per replicate for every cell, so at **R = 3,200** the
+  run is about **17 CPU-h**, **budget 21**. R phase: about 1 CPU-h, local.
 
 ### 5.3 `riesz-direct`: direct consistency and coverage beside a sieve outcome fit (gated)
 
@@ -1430,7 +1458,7 @@ fixture laws have indicator stages (T-STAR-INERT).
 
   | law | cell | representer | gate |
   | --- | --- | --- | --- |
-  | DL-point, DL-mar, DL-na | D-sieve | default | calibration at n = 4,000 (`ate`); bias at every rung; root-n spread slope (existing harness statistic); representer error and its slope reported |
+  | DL-point, DL-mar, DL-na | D-sieve | default | calibration at n = 4,000 (`ate`); bias at every rung; root-n slopes of the spread and of the reported SE over the ladder, each 99% interval inside [-0.625, -0.375] (existing harness statistic; 6 rate rows); representer error and its slope reported |
   | DL-na | D-sieve | default | **representer level**: at n = 4,000, for each arm representer, the 99% upper bound of the mean per-draw relative error below 0.20 |
   | DL-mtp P-smooth | D-sieve | default | calibration at n = 4,000; bias at every rung; representer error and its slope reported |
   | DL-mtp P-cap | D-sieve | default | `reporting`: "outside the approximation-rate condition: the ratio jumps at the cap, and its series approximation error falls slowly (0.17 at `J = 4, 5`)" |
@@ -1468,22 +1496,33 @@ fixture laws have indicator stages (T-STAR-INERT).
   check of 5.1 (below 0.10 at every rung) and D-Qwrong's paired gate (5.2) cover the rest. Its
   pass probability for D-sieve is computed from the DL-na calibration pilot at n = 4,000, which
   stores the same errors; the design test requires at least 0.95 for each arm.
-- **Representer-only pilot.** 200 draws at n = 1,000 and 2,000 per gated law, on the stream
-  `riesz-direct-rpilot`, fit the default representers only (no outcome, no targeting). With the
-  n = 4,000 calibration pilot they give the outcome-limit check of 5.1 its fitted representers.
+- **Representer pilot.** 1,200 draws at n = 1,000 and 2,000 per gated law, on the stream
+  `riesz-direct-rpilot`, fit the whole D-sieve (the representer reads no outcome, so it is the
+  same representer; `FLEX` and the targeting add tenths of a second). With the n = 4,000
+  calibration pilot they give the outcome-limit check of 5.1 its fitted representers, and they
+  size the 12 bias cells and 6 rate rows; at 1,200 draws every bias cell is about 1.0 and the
+  DL-mar spread slope binds.
 - **Calibration family** K = 4 rows (DL-point, DL-mar, DL-mtp P-smooth, DL-na), read with the
   control-variate ratio (5.1; DL-mtp's `phi_0` uses the exact ratio and `Q` of 5.3's law, and
   DL-mar's carries `P(C = 1 | A, W)`). Pilot at n = 4,000: control-variate ratios 0.971
   (DL-point), 0.966 (DL-mar), 0.983 (DL-mtp P-smooth) and 0.972 (DL-na), bootstrap SD 0.002-0.010;
   empirical 0.952, 0.970, 0.977 and 0.951; coverage 0.932, 0.949, 0.938 and 0.939, each within its
-  exact 99% interval of the normal-theory value at its ratio (about 0.94). The family's predictive
-  pass probability (laws on separate draws, so a product) is 0.92 at R = 3,200 and **0.968 at
-  R = 4,000** (`proto/rev7/sizecv.py`; DL-mar binds at 0.974), so `riesz-direct` declares
-  R = 4,000. Reported beside each row: the empirical ratio, and the control-variate ratio at
-  n = 1,000 and 2,000 from the representer-only pilot's estimates (200 draws; it fits the whole
-  D-sieve, so it has them). Those smaller-rung readings are reporting cells, not gates, and are
-  narrated as the n trend even when below the band: DL-point reads 0.917 at n = 1,000, 0.957 at
-  2,000 and 0.971 at 4,000.
+  exact 99% interval of the normal-theory value at its ratio (about 0.94). Reported beside each
+  row: the empirical ratio, and the control-variate ratio at n = 1,000 and 2,000 from the
+  representer pilot. Those smaller-rung readings are reporting cells, not gates, and are narrated
+  as the n trend even when below the band (DL-point reads 0.916 at n = 1,000; 5.1).
+- **R = 4,800.** The study's designed chance is the joint ladder reading (12 bias cells and 6 rate
+  rows, simulated together from the 1,200-draw representer pilots and the calibration pilot)
+  times the calibration family, averaged over 8 bootstrap seeds: bias and rate 0.971 times
+  calibration 0.984, **0.955 at R = 4,800**, the first step of 400 that reaches 0.95 (4,400 gives
+  0.945, short by more than two seed SEs; 5,200 gives 0.963). The DL-mar spread slope binds. The reported-SE slope rows pass with probability about 1.
+- **The most likely single red: DL-point's coverage leg at n = 4,000.** The leg's predictive
+  centre is the normal-theory coverage (5.1), about 0.943. The pilot read 0.932, and 1,200 fresh
+  draws on the same calibration stream read 0.941 (99% interval 0.921-0.957). Those draws are a
+  check only and size nothing. Had the leg been sized on the pilot's own coverage, the
+  calibration family would read 0.413 (the first 1,200 DL-point draws) or 0.603 (pooled with the
+  fresh draws). The declaration states this risk. A coverage red there
+  is diagnosed under "Red cells" with the named twin and shrinkage checks before any rerun.
 - **What the study will claim.** With the `FLEX` outcome at n = 4,000 the direct interval covers
   about 0.94 and its SE is about 3% below the estimator's SD: inside the declared calibration
   band, with the two second-order sources of 5.1 named in the record:
@@ -1499,9 +1538,8 @@ fixture laws have indicator stages (T-STAR-INERT).
   it): DL-point D-sieve 19.8 s, C-fixed 19.8 s, D-appendix 19.8 s, `FLEX` 3 s; DL-mar 22.8 s;
   DL-mtp (two members) 22.8 s; DL-na D-sieve and R-additive 42.6 s; C-invalid (n = 4,000) 9.8 s;
   total about 160 s, so **142 CPU-h** at R = 3,200, **budget 178**, plus 17.8 CPU-h per further
-  400 draws (rev-5 upper bounds). The smoke run measured about 41 s per replicate, so at
-  **R = 4,000** the run is about **46 CPU-h**, **budget 57** (5.7). The representer-only pilot ran
-  in 0.44 CPU-h against 2.4 estimated.
+  400 draws, as upper bounds. The smoke run measured about 41 s per replicate, so at
+  **R = 4,800** the run is about **55 CPU-h**, **budget 69** (5.7).
 
 ### 5.4 `riesz-regimen`: static and dynamic regimen means (gated)
 
@@ -1538,31 +1576,37 @@ fixture laws have indicator stages (T-STAR-INERT).
   `Y ~ Bern(expit(-0.4 + 0.8 A + 0.7 W1 + 0.9 W2^2 - 0.7 A W2 + 0.4 W3))`, with the scale
   `s in {1, 1.8, 2.6}` (moderate, weak, severe; true `g` reaches 0.109, 0.022 and 0.0042, `expit(-2.1 s)`). n = 2,000.
 - **Arms:** analytic (shipped default `g` bounds), direct dense.
-- **Threshold pilot:** 200 draws per rung on the seed stream `riesz-weak-overlap-pilot`, disjoint
-  from the declared stream, fixes the extreme-representer thresholds (max `|alpha|` relative to its
-  median, share of `|alpha| > 20`, Kish ESS share of `omega`) and is committed with the
-  declaration. The thresholds and margins are frozen in the declaration commit before the final
-  run.
-- **Gates:** diagnostic response: firing rate's exact 99% lower bound >= 0.80 at severe and upper
-  bound <= 0.10 at moderate, both arms; coverage floor at moderate, both arms. The threshold pilot
-  is extended at the moderate rung to 1,200 draws (1,000 more on the same stream, about
-  0.4 CPU-h) before the declaration, because a 200-draw pilot cannot size a coverage floor (5.1):
-  its 0.915 and 0.905 gave pass probabilities of 0.51 and 0.33, while 1,200 fresh draws read 0.943
-  and 0.939 (`proto/rev7/diag.py wo`), which pass with probability 0.999 at R = 3,200. The
-  thresholds stay those fixed from the first 200 draws (max/median 12.08, share above 20 0.00084,
-  Kish share 0.615); the extension only sizes the floor. Weak and severe
-  rungs report bias, coverage and SE ratio under `reporting` cells (red allowed and narrated only
-  after 3,200 draws). The pilot already shows what severe will report for the direct arm: an SE
-  ratio of 1.45 (mean SE 1.66 efficient SDs, median 1.05), a conservative interval driven by a few
-  draws whose fitted representer has extreme values, the case the response gate flags.
-- **What the study will claim.** At moderate overlap both arms cover at least 0.90 (pilot about
-  0.94; the direct SE about 2.5% below the estimator's SD, control-variate ratio 0.975), and the
-  extreme-representer diagnostic fires at severe overlap and stays quiet at moderate. Weak and
-  severe overlap are described, not validated. Pass probability of the gates: about 1 when the pilot rates are at least
-  0.95 and at most 0.02 (design test computes it from the pilot).
-- **Budget** per replicate: 3 rungs x (0.2 + 2 x 3.4) s = 21 s, so **19 CPU-h** at R = 3,200
-  (rev-5 upper bound). The smoke run measured about 3.7 s, so the run is about **3.3 CPU-h**,
-  **budget 4**, plus 0.5 for the moderate pilot extension (5.7).
+- **Pilot:** on the seed stream `riesz-weak-overlap-pilot`, disjoint from the declared stream,
+  200 draws per rung, and 1,200 at the moderate rung. A 200-draw pilot cannot size a coverage
+  floor (5.1): the first 200 moderate draws read 0.915 and 0.905, one low block on shared draws.
+- **Gates:**
+  - **Diagnostic response**, on the flag the library ships: `Tails.extreme`
+    (`riesz/diagnostics.py`: the Kish share of `w|omega|` below 0.1, or one row's leverage above
+    0.05), the flag a user reads in `nuisance_models().representer_frame()`. Each row records
+    `any(stage.diagnostics.tails.extreme)`. The gate is the firing rate's exact 99% lower bound at
+    least 0.80 at severe and upper bound at most 0.10 at moderate, both arms. The study's own tail
+    statistics (max `|alpha|` over its median, share of `|alpha| > 20`, Kish share of `|alpha|`)
+    are a reported column, `study_firing_rate`, with the thresholds fixed from the first 200 draws
+    (12.08, 0.00084, 0.615). They are not gated, because their thresholds were fitted on the same
+    law. Refitting the committed pilot draws, the shipped flag fires on 200 of 200 severe draws on
+    both arms and on 0 of 1,200 (analytic) and 14 of 1,200 (direct) moderate draws, so both gates
+    pass with probability 1.0.
+  - **Coverage floor** at moderate, both arms: the 1,200-draw pilot reads 0.958 and 0.951 (1,200
+    fresh draws in `proto/rev7/diag.py wo` read 0.943 and 0.939), so the floor passes with
+    probability about 1 at R = 3,200.
+
+  Weak and severe rungs report bias, coverage and SE ratio under `reporting` cells (red allowed
+  and narrated only after 3,200 draws). The pilot already shows what severe will report for the
+  direct arm: an SE ratio of 1.45 (mean SE 1.66 efficient SDs, median 1.05), a conservative
+  interval driven by a few draws whose fitted representer has extreme values, the case the flag
+  marks.
+- **What the study will claim.** At moderate overlap both arms cover at least 0.90 (about 0.94-0.96;
+  the direct SE about 2.5% below the estimator's SD, control-variate ratio 0.975), and the
+  library's extreme-representer flag fires at severe overlap and stays quiet at moderate. Weak and
+  severe overlap are described, not validated. The study's designed chance is about 1.
+- **Budget:** the pilot measured 6.86 CPU-s per replicate (moderate about 1, weak 1.3, severe 4.7;
+  severe direct fits are heavy-tailed, p99 27.6 s), so the run is about **6.1 CPU-h**, **budget 8**.
+  Drivers shard so the severe draws spread across runners.
 
 ### 5.6 Comparator pin
 
@@ -1578,38 +1622,38 @@ Docker image tag `cleverly-rieszcml:892c9b0`.
 
 ### 5.7 Totals and placement
 
-Rev 7 re-bases the runs on the freeze-1 smoke rates (progress, freeze 1: one process, every cell,
-per replicate), which measured 74-83% below the rev-5 estimates, and on the R each pilot sizes.
-`riesz-regimen` has no smoke rate yet and keeps its rev-5 estimate.
+Runs are costed at the measured per-replicate rates (one process, every cell): `riesz-point` and
+`riesz-direct` from the freeze-1 smoke run, `riesz-weak-overlap` from its pilot. `riesz-regimen`
+has no measured rate yet and keeps its upper-bound estimate.
 
-| study | R | gated rows | pilots (CPU-h) | run (CPU-h, estimate) | budget (CPU-h) |
-| --- | --- | --- | --- | --- | --- |
-| `riesz-point` | 12,000 | 4 calibration; bias, coverage and paired-separation cells; 4 controls | 2.4 spent; extension at n = 1,000, 1.4; A-Qwrong on the pilot draws, 0.5 | 63 (19 s per replicate) | 79 + 2.6 extensions |
-| `riesz-direct` | 4,000 | 4 calibration; bias, spread and representer-level cells; 2 controls; 4 reporting cells | 3.1 spent (calibration 2.7, representer-only 0.44) | 46 (41 s) | 57 |
-| `riesz-regimen` | 3,200, provisional | 6 calibration; bias; 1 control | 7.3 (estimate) | 58 (rev-5 estimate) | 75 + 9 pilots |
-| `riesz-weak-overlap` | 3,200 | diagnostic response, coverage floor; reporting | 0.2 spent; moderate extension, 0.4 | 3.3 (3.7 s) | 4 + 0.5 extension |
-| contingency | | further pilot extensions or R steps of 400 that a design test asks for | | none | 24 |
-| RieszCML phases | | pending comparator | none | 4 | 4, local queue, after every merge-gating Python item |
+| study | R | gated rows | run (CPU-h, estimate) | budget (CPU-h) |
+| --- | --- | --- | --- | --- |
+| `riesz-point` | 3,200 (sized 2,000, floor 3,200) | 4 calibration; bias, coverage-floor and paired-separation cells; detection; 4 controls; `oracle_condition` | 17 (19 s per replicate) | 21 |
+| `riesz-direct` | 4,800 | 4 calibration; 12 bias cells; 6 rate rows (spread and reported-SE slopes); representer level; 2 controls; `oracle_condition`; reporting cells | 55 (41 s) | 69 |
+| `riesz-regimen` | 3,200, provisional | 6 calibration; bias; 1 control | 58 (upper bound) + 7.3 pilots | 75 + 9 pilots |
+| `riesz-weak-overlap` | 3,200 | diagnostic response (shipped flag), coverage floor; `oracle_condition`; reporting | 6.1 (6.86 s) | 8 |
+| contingency | | pilot extensions or R steps of 400 that a design test asks for | none | 21 (24, less about 3.3 the design-review pilots used) |
+| RieszCML phases | | pending comparator | 4 | 4, local queue, after every merge-gating Python item |
 
-Python still to run: about 9.6 CPU-h of pilots and extensions and 170 CPU-h of runs, **180 CPU-h
-estimated, 228 budgeted** (budgets at 1.25 times the estimate), plus the 24 CPU-h contingency
-(252 at most); 5.7 CPU-h of pilots are spent.
+The three drafted studies come to about **78 CPU-h** to run (98 budgeted). Python still to run in
+all: about 136 CPU-h of runs and 7.3 of `riesz-regimen` pilots, **143 CPU-h estimated, 182
+budgeted** (1.25 times the estimate), plus the 21 CPU-h contingency (**203 at most**). The pilots
+of the three drafted studies are done, including the extensions and the design-review checks.
+Each further 400 draws adds about 2.1 CPU-h (`riesz-point`), 4.6 (`riesz-direct`), 7.3
+(`riesz-regimen`) and 0.8 (`riesz-weak-overlap`). R-additive shares DL-na's fits and its failure
+is certain, so it needs no pilot. The control-variate ratio adds no fit: `L` is a mean over the
+drawn rows.
 
-**Designed false-red chance, for the runner brief.** Each study's gates pass with probability at
-least 0.95 when the estimator is correct:
-- `riesz-point` about 0.957, set by the paired gate;
-- `riesz-direct` 0.968;
-- `riesz-weak-overlap` 0.999;
-- `riesz-regimen` at the 0.95 floor until its pilots size it.
+**Designed false-red chance, for the runner brief.** With the estimator correct, the gates pass
+with probability about 0.99 (`riesz-point`), 0.955 (`riesz-direct`) and about 1
+(`riesz-weak-overlap`), so the chance that at least one of the three shows a designed false red
+is about 5%; DL-point's coverage leg (5.3) is the most likely single one. With `riesz-regimen`
+at the 0.95 floor until its pilots size it, the chance across four studies is about 10%. A red is
+diagnosed under guide/studies.md "Red cells" before any rerun.
 
-So the chance that at least one study shows a designed false red is about 12% (about 7% across
-the three sized studies). A red is diagnosed under guide/studies.md "Red cells" before any rerun. Each further 400 draws adds about 2.1 CPU-h
-(`riesz-point`), 4.6 (`riesz-direct`), 7.3 (`riesz-regimen`) and 0.4 (`riesz-weak-overlap`).
-R-additive shares DL-na's fits and its failure is certain, so it needs no pilot. The control-variate
-ratio adds no fit: `L` is a mean over the drawn rows. Cloud estimate: about 11 h wall on five
-4-vCPU runners plus setup; drivers take `--shard` so no runner's share exceeds 24 h. The row
-thread re-estimates from the smoke rates and the queue backlog in each brief (guide/studies.md
-"Where a study runs").
+Cloud estimate: about 9 h wall on five 4-vCPU runners plus setup; drivers take `--shard` so no
+runner's share exceeds 24 h. The row thread re-estimates from the measured rates and the queue
+backlog in each brief (guide/studies.md "Where a study runs").
 
 ## 6. Plots and assessment
 

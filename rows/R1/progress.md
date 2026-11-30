@@ -252,3 +252,9 @@ Mutation controls (sha256 restore checked): dropping `refuse_propensity` in `ove
   - The c1 grid's upper edge 1.25 is chosen in 20-37% of DL-mar fits.
 
 - 2026-11-30, rev 8 study changes (r1-studies dec58808, local): the CV calibration leg is built, with the empirical leg kept beside it. Point ey1 n=1000 at 2,400 draws reads +0.0028; the paired gate is 0.995 at 3,200, and R is held at the 3,200 floor (computed 2,000; plan 12,000). Weak-overlap moderate at 1,200: coverage A 0.958, D 0.951; CV A 1.005, D 0.973. Direct R stays 4,000 (sized 3,600). 85 design tests pass. Fixed a cv_verdicts groupby bug.
+- 2026-11-30, design-review fixes (r1-studies 0a160bf9, local only):
+  - B1: every computed family declares its PROPERTY_RULES, with synthetic lost-draw tests.
+  - B2: the weak-overlap response gate reads Tails.extreme; the 1,600-draw refit fires on 200/200 severe draws and 0 and 14 of 1,200 moderate.
+  - S1: the representer pilot now has 1,200 draws per rung. Direct joint ladder 0.967, calibration 0.969, study 0.937 at R=4,000 and 0.965 at 4,800.
+  - S2: DL-point fresh coverage reads 0.941 (1,129/1,200), which is consistent with the normal-theory centre 0.943.
+  - The empirical-leg readings are pinned in the design tests. Pilots used about 3.3 CPU-h.
