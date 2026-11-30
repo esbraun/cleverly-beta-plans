@@ -238,4 +238,3 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 23:5x: X99 re-review 1b (1 major, doc wording) remediated @ 38180c13; PR 1 review closed; PR 2 (pre-node stage) started.
 - 2026-11-30 00:xx: X129 plan rev 5 after four Opus reviews; PR 1 implementation next.
 - 2026-11-30 01:2x: X6 plan rev 8 (nuisance rule); #897 merged.
-- 2026-11-30 01:1x: X131 opened as row 112.
