@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 20, 2026-11-30
+Rev 21, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -873,9 +873,10 @@ computation, and the declaration recomputes them.
     SD and SE ratio 1.11 at `n = 1000`, -0.12 SD and 0.96 at `n = 4000`, 300 draws each), so the
     bound is not what sets P-ok's readings. The mean `Delta(1/2)` is printed as a reading, computed in study code that
     builds P-slow's learners at the full `n`, as the tool does, and trains them on a half share in
-    study code, not through `_TrainingShare`, drawing each share by the same scheme as
-    `_TrainingShare` (its stratification, per-fold draws and share-size rounding, called as a
-    function with the study's own seeds) at a fixed 20 draws per share, so `k` is the full-`n` value ("`k` grows with `n`"
+    study code rather than through the tool's refit path: each share's rows are drawn by calling
+    `_TrainingShare(learner, share=0.5, seed=s, classification=...)._rows(y, None)` with the
+    study's own seeds, one seed shared by every role's learner on a refit as `_shared_estimator`
+    does, at a fixed 20 draws per share, so `k` is the full-`n` value ("`k` grows with `n`"
     describes the direct simulation's two `n`, not the tool's shares) and the reading does not
     read the tool under test. Tuning uses separate tuning sets of 200 direct-simulation data sets each for P-slow
     and P-ok, disjoint from the cell's: P-slow is tuned on the flag count itself, the quantity
@@ -914,7 +915,7 @@ computation, and the declaration recomputes them.
     compared with the study code's on the same data sets, so a sign defect in the tool shows as a
     disagreement and is diagnosed as a red cell, not absorbed by the fallback. Rule (one cell 3
     test at the 5% level, read first, whether or not P-slow qualifies): over the 400 data sets of
-    the P-slow and P-ok tuning sets pooled, the least-squares slope of the tool's `Delta(1/2)` on
+    the P-slow tuning set at the final `b` and the P-ok tuning set, pooled, the least-squares slope of the tool's `Delta(1/2)` on
     the study code's has a 95% interval above 0. It reads agreement data set by data set, which
     the between-data-set spread (SD 0.41 on P-slow, 0.15 on P-ok, against each reading's noise of
     about 0.05) makes strong, so a sign-flipped tool gives a negative slope whatever P-slow's mean
