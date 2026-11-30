@@ -1,0 +1,4 @@
+J=10  in_sample_known    plain 0.0147 s; learned main 0.0107 s (0.72x); learned interacted 0.0129 s (0.87x); truth refits 0.0029 s (0.19x)
+J=10  stacked_estimated  plain 0.0263 s; learned main 0.0357 s (1.36x); learned interacted 0.0415 s (1.58x); truth refits 0.0163 s (0.62x)
+J=39  in_sample_known    plain 0.0143 s; learned main 0.0126 s (0.88x); learned interacted 0.0152 s (1.06x); truth refits 0.0034 s (0.24x)
+J=39  stacked_estimated  plain 0.0312 s; learned main 0.0324 s (1.04x); learned interacted 0.0457 s (1.46x); truth refits 0.0161 s (0.52x)
