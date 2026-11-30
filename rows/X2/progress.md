@@ -487,3 +487,69 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
   - TestDeclaredRules, TestPropertyDifferential, provenance, docs_map, property_loops and the
     continuous-longitudinal shard tests passed 231;
   - ruff (whole tree) is clean, and mypy reports no errors in the S1 files.
+
+## 2026-11-30: S1 merge, reading and registration
+
+- Merge: both shard data branches (shard 1 at `44a9927fc`, shard 2 at `bbc1292f2`) were
+  reassembled and merged under the locked environment on Python 3.13.14. The merge reused
+  187,600 checkpoints and fitted only the primary. The artifacts were committed at `99a003563`
+  on `claude/project-thread-xe2yph`.
+- Reading (`s1-reading.md`):
+  - the primary passed 3/3;
+  - all 56 property rows passed (41 positives, 13 controls, 2 diagnostics), so there is no red
+    cell and nothing to classify;
+  - the df-floor clause does not fire, so `REPLICATE_DF_FLOOR` stays 15.
+- Registration deviations:
+  59. The rows are `T59`, not `T57`, because `T57` and `T58` were already taken.
+  60. The rows key `outcome_by_arm=True` beside `replicate_type` and `replicate_variance`.
+      The support cases set `estimands=("ey0", "ey1", "ate")` to match family `P1`. Reason: a
+      default fit also reports ATT and ATC, which take another family and read experimental.
+  61. The bootstrap at 15 strata (A15 and B15) is left out of the bootstrap rows. Reason: its
+      effective design df (about 13.95) keys `replicate_below_floor`, even though its cells
+      passed. The page and `replicate-weights.md#validation` state this.
+  62. `declared_cells` takes `dgp=CellLaw(name)`, whose `truth()` returns `study.TRUTHS`.
+      Reason: `dgp=None` broke the shared truth and law-reuse checks. The change is result
+      neutral, and Python module hashes are not gated.
+  63. `test_method_evidence` gains a per-row rule for `replicate_variance` (in
+      `ENDPOINT_GATED_PROPERTIES`). Each positive is read on its SE-ratio band, the lower end of
+      its coverage CI and its bias equivalence. Each control is read on its declared side of the
+      paired SE ratio. The UW control is read on a bias CI beyond twice the margin.
+  64. Defect fixed: the F28 refit-floor refusal in `src/cleverly/inference/replicate.py` was
+      not an f-string, so it printed a literal `{floor}`. The message now formats the floor.
+  65. Stale "provisional / not yet registered" wording was updated in several places:
+      - the messages `_support.REPLICATE_BELOW_FLOOR_REASON` and `replicate_refit_floor_plugin`;
+      - the comment on `REPLICATE_DF_FLOOR`;
+      - the `weighting.py` docstring;
+      - scope-and-refusals, roadmap X2 (both places), the natural-extension verdict,
+        inference.md, data-design.md, replicate-weights.md (new Validation section),
+        evidence.md, the technical-reference matrix (new family row), capabilities.md (new map
+        row, plus a `MAP_ROWS` entry), and the learned-weighted page's pointer.
+  66. `test_the_record_declares_every_arm_and_its_own_seeds` now expects the slug to be
+      registered exactly once. Reason: it had assumed the study was unregistered.
+- Validation (targeted only):
+  - replicate weights, design, shards, support rows, provenance, docs_map and line endings:
+    2,205 passed, after the design-test fix;
+  - test_method_evidence -k replicate: 59 passed, 12 skipped;
+  - declared run, design and capability map: 135 passed;
+  - inference-status registry, capability map and links: passed;
+  - the differential slice for `replicate_weight_tmle`;
+  - `nox -s docs` passed, ruff over the whole tree is clean, `mypy` (src) reports no issues,
+    and the touched test files have no new mypy errors against a HEAD baseline;
+  - prose: the ledger is unchanged, and docs_impact passes.
+
+## 2026-11-30: post-run review remediation
+
+`post-run-review.md` holds the resolution table.
+
+- M1: `T59.linearized_stacked_brr_estimated` was dropped. The key records only the
+  `weights_estimated` flag, so the row cannot be narrowed to post-stratification. The sources
+  (Rao 1994, Section 3; Judkins 1990, p. 224) cover recalibrating post-stratification and GREG
+  calibration per replicate, but give no result for raking or nonresponse models. A fit with
+  estimated weights now reads experimental, naming the nearest row and the `weighting` axis. A
+  witness test pins this, and the condition is stated in the docs, the row limit and the
+  `weighting.py` docstring.
+- m1: the refusal tests assert the rendered floor, and the pre-fix string fails both.
+- m2: the in-sample JKn rows carry a limit for two PSUs per stratum.
+- m3: the data-design.md sentence is qualified by type, route, splitting and df.
+- n1: the locator is computed.
+- n2: `CellLaw` is declared in `provenance-revisions.md`.
