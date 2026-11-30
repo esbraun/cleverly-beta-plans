@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 11, 2026-11-30
+Rev 12, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -436,13 +436,14 @@ Why subsampling and not an n-out-of-n refit bootstrap:
 So the SE check is the subset test, given the power it lacks today. Two regimes are read, and the
 report keeps them apart.
 
-- **The verdict rung** is the largest fraction in the ladder: 0.7 by default. `refute`'s scalar
-  default `subset_fraction=0.7` with 20 refits (`refute.py:5692`) keeps the verdict its own
-  registered study licenses, and existing callers see no change. A ladder (a tuple
-  `subset_fraction`) gives no verdict at any rung: see "Measured scatter on L1" below. At such a fraction `b/n` does not go to zero, which [7] Remark 2.1 says does not work in
-  general, and the reference there is exact only for the linear term. So the verdict tests one
-  hypothesis: that the estimator is asymptotically linear with the influence curve whose SE the fit
-  reports. A departure is evidence against that hypothesis, not an estimate of the right SE.
+- **The top rung** is the largest fraction in the ladder: 0.7 by default. A ladder (a tuple
+  `subset_fraction`, the one-rung `(0.7,)` included) gives no verdict at any rung: see "Measured
+  scatter on L1" below. The scalar default `subset_fraction=0.7` with 20 refits
+  (`refute.py:5692`) is covered by the last bullet of this section. At such a fraction `b/n` does
+  not go to zero, which [7] Remark 2.1 says does not work in general, and the reference there is
+  exact only for the linear term. So `rho` at the top rung reads one hypothesis: that the estimator
+  is asymptotically linear with the influence curve whose SE the fit reports. A departure is
+  evidence against that hypothesis, not an estimate of the right SE.
 - **The small rung** runs only when `b = max(200, ceil(n^{2/3}))` is at most `n/4`, so at
   `n >= 800`. Its fraction is `b/n`: 0.25 at `n = 800`, 0.20 at `n = 1000`, 0.046 at `n = 10^4`,
   0.01 at `n = 10^6`. It is labelled "nearer the `b/n -> 0` regime of [7]" only when
@@ -469,24 +470,37 @@ restatement leaves a step open (`sources-local.md` sec. 2).
   vary from one data set to the next even for a valid pipeline. Over data sets the rejection rate
   is the average power at each data set's own `rho_D`, which exceeds 5% when `rho_D` scatters
   around 1: 0.121 at `sd(log rho_D) = 0.05` and 0.285 at 0.10 (exact chi-square, `R = 120`;
-  review 2, M1). The report says so: a rejection at a `rho` near 1 is a small excess on this data
-  set, read with its interval, not a demonstration that the SE is wrong.
-- **Measured scatter on L1.** Review 9 ran the verdict rung (`m = 700`, `R = 120`) on fresh L1
+  review 2, M1). A rejection is therefore not a demonstration that the SE is wrong.
+- **Measured scatter on L1.** Review 9 ran the top rung (`m = 700`, `R = 120`) on fresh L1
   data sets at `n = 1000`: the geometric mean of `rho_hat` was 1.03 for P-par (107 data sets) and
   1.11 for P-ok (16), with `sd(log rho_D)` 0.135 to 0.154 (5% lower bound for P-par 0.116), and the
   test rejected in 43% to 50% of data sets. At that spread a rejection is common for a valid
-  pipeline, so the "small excess" reading above does not hold on a realistic law, and the ladder
-  gives no verdict. Decision (rev 11): the ladder is a reading. The report prints each rung's
+  pipeline, and the ladder gives no verdict. Decision (rev 11): the ladder is a reading. The report prints each rung's
   `rho`, interval and p-value, says that the ladder gives no verdict, and, once cell 2 registers,
   states the rejection rate cell 2 measured for valid pipelines on L1. Code: `_LADDER_SENTENCE`
   (`refute.py`) drops "The verdict reads the largest fraction" and the "small excess" sentence for
   that statement, and the tuple path never sets `passed`; test 13 pins both. Docs:
   `nuisance-learners.md` ("none until the X130 study registers" becomes "none; a reading"),
-  `validation-methods.md` and `methods-learners.md` say the same.
-  - The scalar default, 20 refits at 0.7, keeps its licensed verdict, which the
-    refuter-calibration study registered on its own laws. On L1's spread it would reject a valid
-    pipeline in about 14% to 22% of data sets (review 10). That is outside this row's scope and is
-    reported to the coordinator as a finding for the row that owns that study.
+  `validation-methods.md`, `methods-learners.md` and `refutation.md` say the same.
+  - The scalar default, 20 refits at 0.7, prints a pass or fail only where a `subset` row of
+    `refuter_calibration_point` (cells T1, T2, D1: GLM nuisances, five folds, `n >= 2000`) or of
+    the longitudinal and continuous-survival refuter studies covers the fit. A pilot measured that
+    verdict on L1 inside T1's scope (`x130/scalar-subset-pilot.md` in the project files): TMLE
+    with `LinearRegression()` and `LogisticRegression(C=inf, max_iter=2000)`, five folds, on L1's
+    covariates plus the basis columns `W1^2`, `W2 W3`, `W3 B2` and `1(W4 > 0.3)`, so the propensity
+    is correctly specified. That pipeline is valid (bias 0.008 SD, SE ratio 0.973, coverage 0.939
+    over 1,000 fits at `n = 2000`), yet the licensed verdict rejected it in 165 of 1,200 data sets
+    (0.14; 0.143 at `n = 2000`, 0.128 at `n = 4000`). The study law's size cells reject 0.025 to
+    0.045, and the row's sentence claims only that true size is below 0.15. No scope axis separates
+    L1 from the study law, so the scope cannot be narrowed to exclude it. Decision (rev 12, the
+    option recommended to Eric; a later rev records a different choice): the point `subset`
+    verdict becomes a reading. `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1, so the
+    scalar test on a point fit prints `rho`, its interval and p-value with `passed` `None` and a
+    `withheld` that names the pilot. The longitudinal and continuous-survival `subset` rows keep
+    their verdicts until a pilot of the same kind measures them; that pilot is a follow-up
+    reported to the coordinator, not part of this row. The refuter-calibration study's artifacts
+    are not regenerated: its subset size and power cells stay registered as readings of that
+    law.
 - The `refute` default stays 20 refits at one fraction. The subsample is of units, or of clusters
   on a clustered fit, as today.
 
@@ -653,6 +667,7 @@ alternatives=None, random_state=None, plan_only=False) -> LearnerAssessment`.
 | `src/cleverly/validation/_learned_law.py` (new) | `LearnedLaw`, `Generator`, `FrozenLearnedLaw` (`draw`, `truth`, `as_dgp`), `LawTruth`, the smoothed covariate sampler, the local residual pool, the population truth and its variance, the two-sample tests |
 | `src/cleverly/validation/_point_generated.py:798-1143` | `PlasmodeLaw.means` gains a population path: external population arrays of `g~` for weights and the mixture, population strata, and per-point arm means; the declared-process path is unchanged |
 | `src/cleverly/validation/refute.py` | `"learned_plasmode"` in `_KNOWN_TESTS` (`:851`) and `_GENERATED_TESTS` (`:866`); `learned_law=` keyword on `refute` (`:5686`); eligibility next to `_validate_plasmode_eligibility` (`:2196`), which also raises the non-TMLE `API_REDIRECTION` for `learned_plasmode` and the tuple `subset_fraction`; the target builders (`:3200-3360`) callable on the population `CausalData`; the test runs through `_generated_outcome_test` (`:4211`); `subset_fraction` accepts a tuple, and `_subset_record` (`:4731`) prints one reading per rung |
+| `src/cleverly/validation/_interpretation.py:1191-1197` | `_POINT_CELL_READINGS` drops `subset` from T1, T2 and D1 (section 2.2, the scalar default), so no point row licenses a subset verdict; `refute.py`'s `_subset_record` then names the pilot in `withheld` for a point fit |
 | `src/cleverly/validation/_readings.py:140-229, 330-410` | `SubsetReading` gains the interval of `rho`; `band_readings` gains the keyword that keeps `V_T` out of the coverage count |
 | `src/cleverly/validation/_refute_checkpoint.py:38-44` | `CHECKPOINTED_TESTS` adds `learned_plasmode`. The ladder's `subset` checkpoint is roadmap item X130 (A2): `subset` draws from the call's shared generator and keeps estimate and SE pairs rather than stored refit records, so a resumable ladder needs its own seeds and records. Part A ships the ladder without it, and the roadmap row names the resume test |
 | `src/cleverly/validation/_planned_refits.py:351` | counts for `learned_plasmode` (draws times generators, plus the generator fits and the two-sample tests) and for a subset ladder |
@@ -728,8 +743,11 @@ vanish at the truth.
 13. **Subset ladder.** The reference at each rung is `subset_reference_sd`. With the stored SE
     scaled by 0.8 (mutation), `rho` is near 1.25 at both rungs on a linear estimator at large `R`.
     The interval is the chi-square interval. The small rung is skipped below `n = 800`. The default
-    call (0.7, 20 refits) is unchanged. A tuple `subset_fraction` gives no verdict (`passed` is
-    `None` at every rung) and its scope sentence says so. A tuple `subset_fraction` on an `LTMLE` fit and on a Part D
+    call (0.7, 20 refits) keeps its refits; on a point fit it gives no verdict (section 2.2). A
+    tuple `subset_fraction`, the one-rung `(0.7,)` included, gives no verdict: the ladder's record
+    has `passed` `None` and its `withheld` says the ladder is a reading. The scalar `subset` on a T1-configured point fit has `passed` `None`
+    and a `withheld` naming the pilot; a scalar `subset` on a fit a longitudinal row covers keeps
+    its pass or fail. A tuple `subset_fraction` on an `LTMLE` fit and on a Part D
     family raises the X130 `IMPLEMENTATION_GAP`, and the scalar `subset` still runs on both. The
     small rung is labelled nearer `b/n -> 0` only when `b <= 0.1 n`.
 14. **Drift mechanism.** `_TrainingShare` fits on the declared share, stratifies every class,
@@ -894,9 +912,12 @@ computation, and the declaration recomputes them.
      noise once, and no spread is taken from the tool under test. Rule: the count of samples with
      a confident fail is at most the 95% point of the binomial at `q_delta`'s bootstrap 95% upper
      bound over P-ok's pairs. The declaration states the cap per law and `n` (on L1, `q_delta` is
-     0.042 at `n = 1000` and 0.045 at `n = 4000`; the cap is 7 of 80 at an SE ratio of 1.089 and 13
-     of 80 at 1.11, so it rises as P-ok's ratio nears the band edge) and the rate at which the rule
-     fails a tool with probability 0.9. A tool that is off by `delta` on every sample sits at the cap; one
+     0.042 at `n = 1000` and 0.045 at `n = 4000`. At the point `q_delta` the 95% binomial point is 7
+     of 80 at an SE ratio of 1.089 and 13 of 80 at 1.11; at the bootstrap upper bound, from 2,000
+     resamples of P-ok's pairs, the cap at 1.089 is about 10. The declaration states both, and the
+     cap rises as P-ok's ratio nears the band edge) and the rate at which the rule
+     fails a tool with probability 0.9. The rule bounds only false alarms of about `delta`'s size,
+     and bounds nothing useful where the shifted reading crosses the band edge. A tool that is off by `delta` on every sample sits at the cap; one
      that also scatters between samples exceeds it, which is a finding about the tool. A perfect
      generator's own rate (about 0.0015) is printed beside it.
    - Mutation controls, from the cell's own runs with no new fits. (a) Nominal tool: every reading
@@ -904,8 +925,10 @@ computation, and the declaration recomputes them.
      fidelity rule at each `n` (P-ok's witness, above) and the P-mis and P-ins agreement rules.
      (b) Truth replaced by the mean of the plasmode's own refits, so bias reads 0: it must fail the
      P-mis agreement rule. That holds while P-mis's fail share with its bias at zero stays below
-     about 0.7 (at 0.85 the control would pass about half the time) (on L1 it is 0.31 at `n = 1000` and 0.48 at `n = 4000`; review 9, m2), and the
-     declaration checks it on each law from P-mis's direct simulation. Each control prints its
+     about 0.7 (at 0.85 the control would pass about half the time; on L1 the share is 0.31 at
+     `n = 1000` and 0.48 at `n = 4000`, review 9, m2). The declaration checks it on each law from
+     P-mis's direct simulation, and where the share's bootstrap upper bound exceeds 0.7, control
+     (b) is printed and not read. Each control prints its
      verdict; a control that passes is a red cell.
    - `O = 80`. Each interval's standard error is `s = sqrt(sigma_k^2 / O + tau_k^2)`, with
      `sigma_k` the between-sample SD of the error and `tau_k` the true value's Monte Carlo SD
@@ -941,18 +964,18 @@ computation, and the declaration recomputes them.
      review 4's computation), the cell is read at that share, a non-drop is reported as
      inconclusive for the claim, and the declaration changes L1's covariates before the run rather
      than after.
-2. **Subsample readings.** Law L1, `n = 1000`, `R = 120` per rung (the verdict rung 0.7 and the
+2. **Subsample readings.** Law L1, `n = 1000`, `R = 120` per rung (the top rung 0.7 and the
    small rung `b = 200`, fraction 0.2). The ladder gives no verdict (section 2.2), so this cell
    measures what the reading shows and checks that it still separates a real failure.
    - Readings: `O = 200` data sets of P-ok and 100 of P-par. For each, the centre (mean of
      `log rho_hat_D`) and the spread (its variance less the chi-square part `1/(2(R - 1))`), with
-     bootstrap intervals, and the rejection rate at the verdict rung with its binomial interval.
+     bootstrap intervals, and the rejection rate at the 0.7 rung with its binomial interval.
      The docs quote these rates as the rate at which the reading rejects a valid pipeline on L1.
      The geometric mean of `rho_hat_D` is printed beside each pipeline's directly simulated
      `sd(psi_n)/E[SE]`.
    - Real failure: P-ins (in-sample random-forest outcome on L1), whose direct simulation puts its
      SE ratio far below the band (0.49 in tuning), on `O = 200` data sets. Rule: its rejection rate
-     at the verdict rung exceeds P-ok's, with the two rates' 95% intervals disjoint, and is at
+     at the 0.7 rung exceeds P-ok's, with the two rates' 95% intervals disjoint, and is at
      least 0.80. The pilot measures P-ins's `rho_hat`, and the declaration retunes P-ins if its
      rate would fall short.
    - Arithmetic check: P-ok with the stored SE scaled by 0.8, which moves every data set's `rho` by
@@ -983,7 +1006,7 @@ Budget (review 2, m7), at the tuned P-ok's 0.8 s per fit at `n = 1000` and 1.7 s
 | direct simulations: 5 pipelines x 4 law-and-`n` cells x 2000, plus 18,000 more for P-ok in each cell, plus P-par's 2000 at `n = 1000` | 114,000 | about 39 |
 | cell 3: (200 P-slow + 200 P-ok + 50 P-mis) x up to 80 share refits, plus two tuning sets of 200, at `n = 1000` | up to 68,000 | about 10 |
 | cell 2: (200 P-ok + 200 P-ins + 100 P-par) x 240 subsample refits at `n = 1000` (the scaled-SE check reuses P-ok's refits) | 120,000 | about 14 |
-| L2 search: up to 7 values of `c1` x 3 pipelines (P-ok, P-mis, P-ins) x 300 draws at `n = 1000`; a second full-`R` confirmation if the first fails (P-ok at `R = 20,000`, P-mis and P-ins at 2000, both `n`; the first is the L2 direct simulation itself) | up to 6,300 plus 48,000 | about 18 |
+| L2 search: up to 7 values of `c1` x 3 pipelines (P-ok, P-mis, P-ins) x 300 draws at `n = 1000`; a second full-`R` confirmation if the first fails (P-ok at `R = 20,000`, P-mis and P-ins at 2000, both `n`, and P-mem's direct simulation again at negligible cost; the first is the L2 direct simulation itself) | up to 6,300 plus 48,000 | about 18 |
 | smoke: 5 P-ok samples x 2 generators x 400 at `n = 1000` | 4,000 | about 1 |
 | smoothed-law truths: (80 + 30 + 30 + 30) x 2 generators x 4 law-and-`n` cells = 1360 populations of up to `4000 n` points | none | timed in the pilot, added here |
 | total | about 1,000,000 | about 304 plus the truths and any P-slow retunes (about 24,000 fits and 5 CPU-h each; review 6, N1) |
@@ -1039,7 +1062,10 @@ the framing of `nuisance-learners.md` (review 5, m3).
 
 - User guide `refutation.md`: "Check against a known answer" gains the learned plasmode. "Every
   test and argument" (`:516`) and the per-family table (`:395-398`) gain `learned_plasmode`,
-  `learned_law` and the tuple `subset_fraction`. The subset sentence (`:72`) names the ladder.
+  `learned_law` and the tuple `subset_fraction`. The subset sentence (`:72-75`, "the pass or fail
+  still reads the largest share") says instead that a tuple prints a reading at each fraction with
+  no pass or fail, and that the scalar gives a pass or fail only on the longitudinal and
+  continuous-survival fits its rows cover.
 - User guide `methods-learners.md`: a new section "Choosing and checking learners", which X129
   asked for. It leads with `learners()` and says what each check can and cannot show, including
   drift's blind spot and the plasmode's limit.
@@ -1048,7 +1074,8 @@ the framing of `nuisance-learners.md` (review 5, m3).
   not the 240-refit subsample ladder until roadmap X130 (A2), and that `learners()` takes no
   checkpoint, so a long plasmode or ladder run that must resume goes through `refute`.
 - Technical reference `validation-methods.md`: the learned law, its truth and variance, the
-  subsample ladder and its power, the drift reading and its extrapolation, each with its limit, and
+  subsample ladder (a reading) and the separation cell 2 measures, the point `subset` test as a
+  reading with the pilot's rate, the drift reading and its extrapolation, each with its limit, and
   the refuter-table row a test enforces.
 - Technical reference `nuisance-learners.md`, "The checks that exist" and "What the checks do not
   establish": point to the new tools. X129's rewrite of the second section owns its framing; this
