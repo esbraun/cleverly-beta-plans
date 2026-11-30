@@ -47,3 +47,4 @@ One dated entry per step, newest last.
 - 2026-11-30: rev 5 merged (#1102); Opus plan review 5 (`plan-review-5.md`: 0 blocking, 1 major); plan rev 6 adopts every finding.
 - 2026-11-30: Eric chose TMLE estimators only for the validation tools; rev 6 refuses `AdaptiveIPTW`, the SNMM and the non-TMLE longitudinal methods.
 - 2026-11-30: rev 6 merged (#1111); Opus plan review 6 (`plan-review-6.md`: 0 blocking, 1 major); plan rev 7 adopts every finding.
+- 2026-11-30: Eric adopted the P-mis separation rule with `L = 0.8` (at least 105 of 120 confident fails pooled); plan rev 23 records it. The drift flag-or-reading question is still open.

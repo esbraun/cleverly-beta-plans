@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 22, 2026-11-30
+Rev 23, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -75,7 +75,7 @@ What one data set can support is evidence of three kinds, and the tools are orga
 The row ships in four parts, one cleverly-tmle PR each, in order. Each part merges only after its
 Python studies pass and are committed (project rule). The one exception is declared in advance:
 cell 1's P-mis agreement cells may be published red without blocking Part A when the separation
-rule beside them (both its parts) holds (section 5, cell 1, if Eric adopts it), and only on the terms declared
+rule beside them (both its parts) holds (section 5, cell 1, adopted by Eric on 2026-11-30), and only on the terms declared
 there.
 
 **Part A, point treatment, binary or categorical arms** (PR 1). For fits of the `point` result
@@ -1081,7 +1081,8 @@ computation, and the declaration recomputes them.
    - Publication policy, declared before the first run: the study declares
      `publication_policy="reporting"` (method-benchmarking: a red scientific result is part of the
      declared evidence), since a red P-mis cell is the expected outcome.
-   - Separation rule and merge condition (put to Eric with rev 18, revised in rev 19).
+   - Separation rule and merge condition (put to Eric with rev 18, revised in rev 19, adopted by
+     him on 2026-11-30 with `L = 0.8`).
      Provenance, stated plainly: no doc makes a claim about how often the plasmode catches a
      misspecified pipeline (`nuisance-learners.md` says no theorem gives it). Rev 17 wrote a claim
      and its level (0.8) together after the pilot; review 15 found its stated source did not exist
@@ -1106,9 +1107,9 @@ computation, and the declaration recomputes them.
      | `L = 0.5` | 0.02 | 0.16 | 0.54 | 0.89 | 0.99 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
      | `L = 0.8` | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.02 | 0.27 | 0.57 | 0.86 | 1.00 |
 
-     `L` is Eric's to set, from the tool's purpose: how often a clearly misspecified pipeline must
-     produce a confident fail for the check to be worth running. Options: 0.8, 0.5, or holding
-     Part A until every cell is green. Until he answers, the declaration carries 0.8.
+     `L` was Eric's to set, from the tool's purpose: how often a clearly misspecified pipeline must
+     produce a confident fail for the check to be worth running. Offered 0.8, 0.5, or holding Part
+     A until every cell is green, he chose 0.8 on 2026-11-30 ("usually": at least 105 of 120).
    - Mutation control (c), built to fail the separation part with certainty: every P-mis and P-ok
      interval is replaced by one that contains its whole band (from the cell's own readings), so
      no reading fails confidently, P-mis's share is 0 and the separation part fails. The nominal
