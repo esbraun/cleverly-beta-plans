@@ -1,6 +1,6 @@
 # X130 Learner-assessment tools: plan
 
-Rev 30, 2026-11-30
+Rev 31, 2026-11-30
 
 Code is cited at cleverly-tmle main `69f2ff1e` (merge of #921). Sources are in `sources.md`
 (cloud reads) and `sources-local.md` (local reads, plans #1089). Two requested sources could not
@@ -75,6 +75,52 @@ So, from rev 27:
 - Review 20's findings on cell 1 (M1, m1 to m4, N1 to N3, N5) are moot for Part A; their
   remediation table says so. N4, the `witness()` left in the study code, is fixed when the study
   code is rewritten for cells 2 and 3.
+
+**Rev 31: P-slow's tuning reported, and drift ships as a reading (2026-11-30).** The Part A
+pilot (project files `x130/partA-pilot/`, one data set per pipeline at `n = 1000`) timed the
+tools: drift 2.5 to 44 s per data set, the ladder 10 to 140 s, P-slow's direct simulation 0.08 s
+per fit at `n = 1000` and 0.33 s at `n = 4000`, so Part A's study costs about 16 CPU-h. P-slow's
+tuning then ran the shipped drift tool on its 200 tuning data sets (seeds 610000 to 610199) at
+every `b` of the declared grid (`x130/partA-tuning/`):
+
+| b | k at n = 1000 | flagged of 200 (tau 0.1) | flags on the negative side | mean signed Delta(1/2) (95% CI) | between-set SD |
+| --- | --- | --- | --- | --- | --- |
+| 0.2 | 4 | 122 | 33 | +0.216 (+0.148, +0.285) | 0.492 |
+| 0.23 | 5 | 137 | 40 | +0.187 (+0.122, +0.252) | 0.469 |
+| 0.26 | 6 | 132 | 40 | +0.168 (+0.102, +0.234) | 0.475 |
+| 0.29 | 7 | 132 | 46 | +0.132 (+0.068, +0.196) | 0.456 |
+| 0.32 | 9 | 127 | 44 | +0.147 (+0.086, +0.207) | 0.434 |
+| 0.35 | 11 | 126 | 44 | +0.139 (+0.079, +0.200) | 0.435 |
+| 0.38 | 14 | 126 | 38 | +0.146 (+0.087, +0.204) | 0.420 |
+| 0.41 | 17 | 121 | 38 | +0.162 (+0.106, +0.219) | 0.407 |
+| 0.44 | 21 | 125 | 25 | +0.221 (+0.165, +0.276) | 0.397 |
+| 0.47 | 26 | 133 | 23 | +0.286 (+0.232, +0.339) | 0.386 |
+| 0.5 | 32 | 150 | 10 | +0.400 (+0.349, +0.452) | 0.370 |
+No admissible `b` reaches 174 of 200, even before `tau` rises for P-ok, so P-slow leaves cell 3's
+rules and the fallback Eric chose applies: drift ships as a reading. cleverly-tmle #950 carries the
+change (commit 8a471a4d): `LearnerCheck.flagged` is `None` for drift, the reading has no
+"Flagged" or "Not flagged" clause, `would_show` gives no verdict, `DRIFT_FLAG_TAU` is renamed
+`DRIFT_TAU` (the reference threshold the reading names), and `nuisance-learners.md`'s drift row
+reads "none; a reading". Wherever section 2.3 or cell 3 below says "flag", read "the interval
+lies beyond `tau`", a description that gates nothing.
+
+For the study run P-slow keeps the starting value `b = 0.3` (`SLOW_B`): no `b` qualified, so none
+is preferred, and the start is what reviews 13 and 14 read. Cell 3's counts at `tau` are printed
+for P-slow and P-ok; the rules still read are P-mis's blind-spot sentence and the slope rule on
+the tuning sets (the tool's `Delta(1/2)` against the study code's, with its negated mutation
+control). Entry (i) and (ii) are printed from P-slow's direct simulation and tuning set.
+
+Study code (cleverly-tmle commit 466c61ba, not registered or run): `tests/studies/learner_assessment_point.py`
+(the `StudyRecord`, seeds and one data set of each family), `learner_assessment_point_properties.py`
+(the four property families `learner_ladder`, `learner_drift`, `learner_drift_tuning`,
+`learner_slow_status`, and `summarize_properties`), `_learner_assessment_rules.py` (the rules,
+cell 1's removed) and `_learner_assessment_cells.py` (`study_delta`, the study code's own
+`Delta(1/2)` through `_TrainingShare` and the public fitting path; its share-1 refit reproduces
+the base estimate exactly). `tests/unit/test_learner_assessment_point_design.py` checks the
+counts, the budget table, the seeds, each rule with a failing witness and the summary on
+synthetic rows. Next: the design review, a property smoke (`tests/canonical/property_smoke.py`),
+a `regenerate.py` under `tests/canonical/learner_assessment_point/`, the runner brief, and
+registration (registry, descriptions, evidence page).
 
 ## 0. Sources read
 
@@ -626,7 +672,7 @@ Design:
   draws, not their mean. The cap is reached with `hw > 0.05 SE` when the share-draw SD exceeds
   `0.05 sqrt(40)/t_{0.975,39} = 0.156 SE`; the report then prints the width reached and the flag's
   power at that width. Cost: 10 to 80 refits.
-- **Flag, read on `Delta(1/2)` directly.** The fit is flagged when the `Delta(1/2)` interval
+- **Reading at `tau`, read on `Delta(1/2)` directly (rev 31: no flag; it gates nothing).** The fit was to be flagged when the `Delta(1/2)` interval
   excludes `tau = 0.1 SE` in the direction of `Delta(1/2)`: `|Delta_hat(1/2)| - hw > 0.1 SE`. If
   `V(m) = C m^{-b}` with `0 < b <= 1`, then `V(n) = Delta(1/2)/(2^b - 1) >= Delta(1/2)`, so a flag
   means the vanishing part of the remainder is at least 0.1 SE at this `n` for any power-law rate

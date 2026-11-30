@@ -55,3 +55,10 @@ One dated entry per step, newest last.
 - 2026-11-30: Opus plan review 21 (rev 27: 0 blocking, 1 major: P-slow's direct simulation had not run and needs `n = 4000`) is remediated in rev 28, which also refuses a continuous dose in Part A (until Part B) after CI on #950 found a vector fit and its scalar reading drawing different share subsamples.
 - 2026-11-30: Opus plan review 22 (rev 28: 0 blocking, 0 major, 2 minor) is remediated in rev 29.
 - 2026-11-30: Opus plan review 23 (rev 29: 1 minor) is remediated in rev 30; the review says no further review is needed. Plan clean for Part A.
+- 2026-11-30: Part A pilot (one data set per pipeline) timed the tools; study about 16 CPU-h. P-slow's tuning grid flagged 121 to 150 of 200 at every `b` (target 174), so drift ships as a reading (Eric's fallback). cleverly-tmle #950 gains the reading change (8a471a4d) and the unregistered study code (466c61ba). Plan rev 31 records it.
+
+## Handoff (2026-11-30, for a successor)
+
+- Branch `claude/project-thread-2q1eja` in cleverly-tmle holds PR #950 (Part A tools, drift as a reading, study code). Merge it as a merge commit once CI is green on its head.
+- Then: Opus design review of the study code against plan rev 31 (`guide/studies.md` step 2), a property smoke, `tests/canonical/learner_assessment_point/regenerate.py`, the runner brief (cloud, Sonnet 5.5 medium, about 16 CPU-h), registration and the evidence page.
+- Data: `/mnt/project-files/x130/partA-pilot/` and `/mnt/project-files/x130/partA-tuning/` (script `tune_slow.py`, rows `slow_grid.jsonl`; the five largest `b` were run after the library stopped flagging, so their flags are recomputed from `delta` and `halfwidth` in `slow_grid_table.md`).
