@@ -1089,3 +1089,4 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-11-12 05:1x: X97 implementation review 2 fixed (cleverly-tmle c449be6); conditional-projection full rerun queued as item 56 on run branch `claude/x97-conditional-projection-run`.
 - 2026-11-12 16:4x: X97 conditional-projection rerun passed (local, 44a4b6d: 3 of 3 primary, 64 of 64 property cells); queue item 56 done. PR cleverly-tmle #627 opened.
 - 2026-11-12 16:5x: X97 closed: cleverly-tmle #627 merged (main dde1dc4); row files archived at plans 0cf9781.
+- 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.

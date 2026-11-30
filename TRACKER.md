@@ -113,6 +113,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 109 | X54 Few-cluster intervals: part (l), cells for the other estimates below the default floors | claimed 2026-11-29 after parts (j) and (k) closed (cleverly-tmle #921, plans #1077); roadmap X54 part (l): ATT, ATC, `rr`/`or`, a second `LTMLE` contrast, dynamic regime mean, survival and competing-risk curves, working-model coefficients, other panel designs. Plan rev 1 `rows/X54/plan.md` (studies S-l1 `few-cluster-point-estimands` 140 CPU-h, S-l2 `few-cluster-longitudinal-designs` 720, S-l3 `few-cluster-longitudinal-msm` 3,100; three PRs). Progress `rows/X54/progress.md` | cloud thread "Measure few-cluster floors for other estimates" | plan rev 2 (all 24 findings of review 1 adopted; scope widened to every estimate below the default floors; studies S-l1 750, S-l2 1,360, S-l3 3,860 CPU-h after a 2 CPU-h B1 confirmation); plan review 2 next |
 | 110 | X129 Nuisance-learner support policy: whether labels and studies stop certifying nuisance learners, and which tools users get to judge their learners (Eric 2026-11-29) | assessment `rows/X129/assessment.md` (three paths, recommends B: certify estimators only, keep theory gates, add a learner-assessment tool row); Opus review done (`review.md`). Eric chose Path B with B2 (2026-11-29, `guide/decisions.md`): X94 S-a and S-b stop, S-c is reduced | thread "Assess dropping nuisance-learner support studies" | plan for Path B (re-keying, B2 Donsker marker, learner-contract guard) and a plan for the learner-assessment tools row |
 | 111 | X130 Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, full-refit bootstrap SE against the influence-curve SE, learning curves, overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `rows/X129/assessment.md` section 4 | plan rev 4 (`rows/X130/plan.md`: Part A point, Part B continuous dose, observation processes and clusters, Part C longitudinal, Part D the remaining result families; one PR each); sources read first-hand (`sources.md`), local reads in `sources-local.md`; reviews 1 to 3 remediated (`plan-review*.md`) | thread "Build learner-assessment tools for users" | Opus plan review 4 of rev 4 |
+| 112 | X131 Docs for the nuisance-learner policy (Eric 2026-11-30) | claimed; docs-only, `rows/X131/scope.md`; lands after X129 PR 3 | thread "Rewrite docs for nuisance policy" | draft rewrite |
 
 ## Study queue
 
@@ -132,7 +133,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X131**, **F43**, **Fix-21**, queue **67**, row order **112**. Take the next one and bump
+Next free: **X131**, **F43**, **Fix-21**, queue **67**, row order **113**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -142,7 +143,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-07 04:30: X91 claimed by cloud 9h4v0k; plan rev 2.1 merged via plans PR (two Opus medium reviews, all findings adopted). Sources `X91-sources.md` (#493).
 - 2026-11-07 05:0x: ID reservation (cloud 9h4v0k): X94 (PyTorch learners, optional extra `cleverly[torch]`). X91 plan rev 2.2 adds part G (continuous-time survival and competing-risks TMLE).
 - 2026-11-11 12:36: X91 part F merged as cleverly-tmle #618 (main f22208d8).
-- 2026-11-11: plans repo reorganized (thread "Reorganize plans repo and roadmap"): `README.md` and `guide/` replace HANDOFF, AGENT-BRIEF, STEP-PROMPTS and PRIORITIES; finished rows moved to `archive/`.
 - 2026-11-12 16:0x: X91 part D stall fix merged as cleverly-tmle #626 (main 621294cf): iterative TMLE and full-Jacobian fallbacks, `cell_separated`; declared `separable-effects` rerun at 31f57eb (99.28% of cross-fitted fits converge); three near-tol `newton_stalled` fits investigated and recorded (Eric). Plans `X91-D-stall-*.md` (#543, #545, #552, #553).
 - 2026-11-12 17:2x: X98 reserved (cloud guuuq5): roadmap item "Score assessment compositions" in cleverly-tmle #628, the roadmap id the X97 score-assessment refusals name (main CI fix after #627). Roadmap only, no row.
 - 2026-11-13 18:04: X91 part G merged as cleverly-tmle #636 (d4da13c0; main CI green at d25c4631). Row 40 stays open for the R `lmtp` comparator runs of part A.
@@ -236,3 +236,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-30 00:3x: X130 plan rev 3 remediates Opus plan review 2.
 - 2026-11-30 00:5x: X130 plan rev 4 remediates Opus plan review 3.
 - 2026-11-29 23:5x: X99 re-review 1b (1 major, doc wording) remediated @ 38180c13; PR 1 review closed; PR 2 (pre-node stage) started.
+- 2026-11-30 01:1x: X131 opened as row 112.
