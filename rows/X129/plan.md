@@ -548,24 +548,10 @@ hash moves, it is declared in `tests/canonical/provenance-revisions.md`.
 
 ## Status and handoff
 
-As of 2026-11-30 (evening UTC):
-
-- PR 1 merged as cleverly-tmle #933 and #938. PR 2 merged as #941. PR 3 merged as #954 (merge
-  commit `4c88b248f`).
-- PR 4 is implemented on cleverly-tmle branch `claude/project-thread-fkq1le` (pushed, main merged
-  in). It does section 4.2 and adds one change the plan did not foresee: a `coarsened` flag on
-  `FitConfiguration` and `CalibrationScope` (missing outcome on a point fit, censoring on a
-  longitudinal or structural fit). The learner fingerprints were the only thing that kept a
-  missing-outcome fit off rows whose cells recorded every outcome. An all-logistic
-  missing-outcome fit was already covered on main, and the survey-nonresponse tutorial exposed
-  it. Rows set `coarsened=False` except the tilt rows, the SG `O1` response row and the
-  longitudinal `L1` survival rows. The audit checks it like `in_sample_adaptive`.
-- The T3 placebo row folds into T2 (point registry: 8 rows after main withdrew the point subset
-  rows). The section 4.4 tests are in `tests/unit/test_in_sample_donsker_gate.py`. A learner with
-  no `get_params` is refused at fit by the PR 3 guard, so a spline pipeline stands in for it.
-  The section 4.5 docs and the two X134 edits are done. Checks passed: ruff, mypy, prose,
-  `docs_impact`, the slow refits of three tutorials.
-- Next: the fast suite and `nox -s docs`, the Opus code review, the PR (body draft in the PR),
-  merge on green as a merge commit, and a message to the X134 docs thread. Then close X129.
-- Follow-up outside X129: the point and band refuter rows leave `weighted` unrestricted. That was
-  true on main too, so whether weighted fits belong in those rows is a separate scope question.
+Closed 2026-11-30. PR 1 merged as cleverly-tmle #933 and #938, PR 2 as #941, PR 3 as #954, and
+PR 4 as #958 with its code-review follow-up #959 (merge commit `925658b61`). Eric merged #958 and
+#959 before their CI finished. The follow-up fixed one regression from #958: the E4 time-to-event
+E-value row now covers censored data. It also counts a missing treatment as coarsened. Not done,
+outside X129: the point and band refuter rows leave `weighted` unrestricted (true on main before
+PR 4 too). `_longitudinal_learners` and `_support._longitudinal_nuisance_learners` differ on
+held-decision handling; no row is affected today.
