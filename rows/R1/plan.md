@@ -20,7 +20,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | --- | --- | --- |
 | governing nested source | Balkus et al. v2: Theorem 2, Remark 1, Algorithm 1, Remark 2 | v2 fixes v1's Theorem 2 and Algorithm 1 (D1, D2) |
 | direct learner | CNS minimum-distance Lasso (3.7) with one scalar penalty of the printed Appendix A form times a slowly diverging factor, columns scaled to unit second moment, `c1` by CV **inside each outer training fold** from `{5/4, 1, 3/4, 1/2, 3/8, 1/4}`; the Appendix A loadings only as an experimental option | the only sourced learner with a rate theorem (CNS Theorems 1-2); the scalar penalty is the configuration the theorems analyse, and the factor meets their Assumption 5. Theory does not fix the scale, so the grid is an empirical choice that brackets the prototype's best penalties (2.4, D20-D22) |
-| default dictionary | a **dense, bounded** sieve: the full tensor product of cosine bases of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; `J(n) = max(4, floor(n_train^{1/5}))` terms per column; refused above 4,096 columns (R-D4); studied with two continuous columns and two categorical levels, or one continuous column and four levels (`p <= 51`) | CNS Assumption 1 needs a span that becomes dense in `L2(X_j)`, which an additive one does not; Assumptions 4 and 8 need columns bounded uniformly in `p`, which a scaled local B-spline basis is not; bounded columns cost about 40% in fitted error against a fixed cubic tensor at n = 4,000 (2.4, 6.4) |
+| default dictionary | a **dense, bounded** sieve: the full tensor product of cosine bases of the ECDF-transformed continuous history columns, fully crossed with the joint categorical cells, times the intervention-cell indicator; `J(n) = max(4, floor(n_train^{1/5}))` terms per column; refused above 4,096 columns (R-D4); studied with two continuous columns and two categorical levels (`p <= 51`), and with one continuous column and two levels at regimen node 2 (`p = 9`) | CNS Assumption 1 needs a span that becomes dense in `L2(X_j)`, which an additive one does not; Assumptions 4 and 8 need columns bounded uniformly in `p`, which a scaled local B-spline basis is not; bounded columns cost about 40% in fitted error against a fixed cubic tensor at n = 4,000 (2.4, 6.4) |
 | nested direct learning | each stage `alpha_t` (Theorem 2), never `omega_t` directly (Remark 1) | each stage is a single bounded linear functional with CNS's rate theorem; no rate theorem for direct `omega_t` was read (2.5) |
 | submodel | Algorithm 1 clever-covariate submodel by default; `submodel="weighted"` (sign regressor, magnitude in the loss weight) as an option | Algorithm 1 is the source and handles signed representers; the weighted form is exactly the shipped LTMLE update and makes LTMLE parity an identity (2.6, 4.2) |
 | fluctuation coefficient | one pooled `epsilon` per stage group on cross-fitted predictions | Algorithm 1 and the shipped convention; CNS (3.2)'s per-fold `epsilon` is not adopted (D9) |
@@ -28,7 +28,7 @@ fluctuation, the targeted influence curve, persistence and diagnostics.
 | default representer | `DirectRiesz()` | `method="tmle"` already is the analytic estimator; analytic Riesz is the parity route (3.3, Q1) |
 | linear remainder | analytic: product at every stage. Direct with the default sieve: product, under CNS Assumptions 1-11 as its Theorems 1 and 3 list them, Remark 2 and an approximation-rate product (2.7). Direct with any other dictionary (fixed, additive, interaction-limited): a term linear in the regression error, so the interval is withheld (`riesz_fixed_dictionary_plugin`) | 2.7 |
 | catalog | ships the initial point and longitudinal cells for analytic and direct; every other estimand and design that reaches the availability hook has a named pre-fit record, and an unrecognized one is refused by default | 1.2, 1.3 |
-| studies | four Python studies sized from their pilots (R = 3,200, 4,800, 3,200 provisional, 3,200), calibration read with the control-variate SE ratio (5.1, adopted by Eric 2026-11-30); about 143 CPU-hours still to run, **182 budgeted**, plus a 21 CPU-hour contingency; one RieszCML comparator phase, local and pending | 5 |
+| studies | four Python studies sized from their pilots (R = 3,200, 4,800, 3,200, 3,200), calibration read with the control-variate SE ratio (5.1, adopted by Eric 2026-11-30); about 86 CPU-hours still to run, **107 budgeted**, plus a 21 CPU-hour contingency; no pending comparator: RieszCML joins `riesz-point` and `riesz-regimen` in its own later change, which regenerates both (5.6) | 5 |
 | PR | one cleverly-tmle PR, six gated commits; pilots and studies start on two frozen heads | 8 |
 
 ## 0. Sources read
@@ -444,8 +444,8 @@ at the fit's largest training size, so the cap `min(size, basis.max_size)` of `S
 training fold (a nuisance construction, not an estimand basis, so `SAMPLE_BASIS_REFUSAL`,
 `S bases.py:73`, does not apply) and stored. When `p` would exceed 4,096 at the training size, the
 fit refuses before any learner (R-D4): at `J = 4` that is six continuous columns, or five with four
-joint categorical levels. The studies reach two continuous columns with two levels, or one with
-four levels (`p <= 51`; 6.4).
+joint categorical levels. The studies reach two continuous columns with two levels (`p <= 51`), and one with two
+levels at regimen node 2 (`p = 9`; 6.4).
 
 **Why cosine and not B-splines.** CNS Assumption 4 (`sup_j |b_j(X)| <= C`) and Assumption 8
 (`max_j |m(W, b_j)| <= C`) hold `C` fixed as `p` grows, and Assumption 3 bounds the largest
@@ -954,7 +954,9 @@ fixture laws have indicator stages (T-STAR-INERT).
 
 ### 5.1 Shared design
 
-- Python studies gate the PR; the RieszCML phase is `pending_reference` and never blocks.
+- Python studies gate the PR. No study declares a pending comparator: RieszCML joins `riesz-point`
+  and `riesz-regimen` in its own later change, which adds the reference with its Dockerfile and
+  runner and regenerates both studies (5.6).
 - **Prototype measurements** behind the numbers below, runnable with
   `/home/user/cleverly-tmle/.venv/bin/python <script> [args]`. In `rows/R1/proto/rev2/` (run from
   that directory): `dense.py` (exact projections and limit biases on PL, DL, NA), `mtp.py` (DL-mtp
@@ -1009,8 +1011,7 @@ fixture laws have indicator stages (T-STAR-INERT).
   direct cell also stores the `c1` the inner CV selected per draw, fold and member, and the design
   test reports the selection counts over the grid. Each study's R is the one its pilots size,
   with a floor of 3,200 (5.7): `riesz-point` 3,200 (sized at 2,000, held at the floor, 5.2),
-  `riesz-direct` 4,800 (5.3), `riesz-weak-overlap` 3,200, and `riesz-regimen` 3,200, provisional
-  until its design test sizes it. The floor keeps the unpiloted bias cells' 99% half-width at
+  `riesz-direct` 4,800 (5.3), `riesz-weak-overlap` 3,200, and `riesz-regimen` 3,200 (sized at 3,200, 5.4). The floor keeps the unpiloted bias cells' 99% half-width at
   0.046 SD; the union arms that no pilot reads (A-gwrong, D-alphawrong) show at most 0.04 SD of
   bias in the design review's probe.
 - **Calibration statistic.** The
@@ -1275,9 +1276,13 @@ fixture laws have indicator stages (T-STAR-INERT).
     alone makes the error fall (`proto/review4/frozen.py`, `mut.py`).
   - **What the arms show.** The correctly specified arms isolate the estimator. The `FLEX` cells
     show the direct estimator in the rate regime beside an outcome fit whose limit error is known
-    and small. `riesz-regimen` runs correctly specified arms only (5.4), so its claim, the nested
-    composition and the node-wise representers of Algorithm 1, is stated for the arms it runs; the
-    outcome side in the rate regime is shown by `riesz-direct`'s `FLEX` arm. No arm certifies
+    and small. `riesz-regimen` (5.4) states its claim, the nested composition and the node-wise
+    representers of Algorithm 1, for its correctly specified arms. Its A-Qwrong positive adds the
+    analytic representer half of the union model. Its D-Qwrong cells are reported, with no
+    verdict, so it makes no outcome-misspecification robustness claim for the direct arm: with a
+    sieve representer the remainder is a product of rates, and the pilot shows 0.34-0.44 SD of
+    bias up to n = 4,000. The outcome side in the rate regime is shown by `riesz-direct`'s
+    `FLEX` arm. No arm certifies
     `FLEX`, a GLM or any other learner; the user validates a learner of their own with the
     library's tools (6.4).
 - Red-cell reading, declared before each run: the text of guide/studies.md "Red cells" pasted
@@ -1299,7 +1304,7 @@ fixture laws have indicator stages (T-STAR-INERT).
   and 8.5 s. The default tuning with the six-value grid measures below them at every size
   (`proto/rev3/cost6.py`: 0.48, 0.34, 0.39, 0.79 s with two cells; 2.15, 1.98, 0.78, 1.69 s with
   four), and `tuning="appendix"` keeps the four-value grid, so the bounds hold for both. Smaller
-  dictionaries (main terms, rev-1 additive, regimen nodes with `p <= 17`) are budgeted at the
+  dictionaries (main terms, rev-1 additive, regimen nodes with `p <= 9`) are budgeted at the
   two-cell dense cost of the same `n`. `FLEX` as declared 0.03, 0.07 and 0.22 s per fit at
   n = 1,000, 2,000, 4,000 (both arms, 10 folds; `flexcost.py`), budgeted at 1 s. Analytic point
   0.2 s (measured in rev 1, n = 2,000-4,000, GLMs, 10 folds); longitudinal analytic 1.5 s. Budgets
@@ -1415,8 +1420,9 @@ fixture laws have indicator stages (T-STAR-INERT).
   pilot draws, as the paired gate requires; the design test requires each to be at least 0.95.
 - **Comparator:** RieszCML 892c9b0 on A-both at n = 2,000, same realized rows, supplied
   out-of-fold predictions and folds, `fluctuation_method="covariate"`, logistic, bounds matched;
-  kind "matching implementation" for point estimates; SE excluded (D5). Pending until the local R
-  run.
+  kind "matching implementation" for point estimates; SE excluded (D5). The record declares no
+  comparator: RieszCML joins in its own later change, which adds the reference with its
+  Dockerfile and runner and regenerates `riesz-point` (about 11 CPU-h; 5.6, 5.7).
 - **Budget** per replicate: D-both/D-Qwrong representer 2 members x 11.0 s over the four rungs =
   22.0 s; D-alphawrong 22.0 s; analytic arms 2.4 s; C-additive (n = 1,000-4,000) 19.8 s;
   C-bothwrong-D (n = 4,000) 8.8 s; C-bothwrong-A and C-invalid 0.4 s; total about 75 s as upper
@@ -1545,30 +1551,137 @@ fixture laws have indicator stages (T-STAR-INERT).
 ### 5.4 `riesz-regimen`: static and dynamic regimen means (gated)
 
 - **Law RL** (two nodes, censoring): `W ~ U(-1,1)`; `A1 | W ~ Bern(expit(0.2 + 0.8 W))`;
-  `L1 | A1, W ~ Bern(expit(-0.3 + 0.7 A1 + 0.6 W))`; `C2 | ... ~ Bern(expit(-2.2 + 0.4 L1 - 0.3 A1))`;
+  `L1 | A1, W ~ Bern(expit(-0.3 + 2.5 A1 + 1.5 W))`; `C2 | ... ~ Bern(expit(-2.2 + 0.4 L1 - 0.3 A1))`;
   `A2 | ... ~ Bern(expit(-0.2 + 0.9 L1 + 0.5 A1 - 0.4 W))`;
-  `Y ~ Bern(expit(-0.5 + 0.6 A1 + 0.8 A2 + 0.7 L1 + 0.5 W - 0.4 A2 L1))`. Truth by enumeration
-  over `(A1, L1, C2, A2)` and quadrature over `W`. The node-2 stage representer `1/(g_2 c_2)` is a
-  non-additive function of `(W, A1, L1)`; the default dictionary at node 2 is the cosine basis of
-  `W` (`J = 4`) fully crossed with the four `(A1, L1)` cells (`p = 17`), whose span contains every
-  function of `(A1, L1)` times a four-term cosine series in `W`. The design test computes the
-  exact projection error at each node and rung and requires it below 0.10.
-- **Regimens:** static `(1,1)`, `(0,0)`; dynamic `d1 = 1(W > 0)`, `d2 = L1`. Estimands: the three
-  means and the contrast `(1,1) - (0,0)`.
-- **Ladder:** n = 1,000, 2,000, 4,000; at n = 1,000 the `(0,0)` followers at node 2 number about
-  150 uncensored, enough for per-fold GLMs.
-- **Cells:** analytic covariate (correct GLMs) and direct dense (correct `Q` GLMs, one regression
-  phase shared): calibration at n = 2,000 on the `(1,1)` mean, the dynamic mean and the contrast
-  for each strategy, K = 6, read with the control-variate ratio of 5.1 (`phi_0` of law RL by
-  enumeration over `(A1, L1, C2, A2)` and quadrature in `W`) and sized from pilots; the paired
-  ratio of the direct to the analytic mean SE reported per rung; bias at every rung. C-invalid:
-  plug-in-only SE must fail calibration on the same control-variate leg. The arms are correctly specified only, and the study's claim is stated for
-  them (5.1, "What the arms show"); its `limits` name the GLMs it fitted, as information.
-- **Comparator:** RieszCML 892c9b0 two-stage composed curve on the analytic static `(1,1)` cell,
-  pending, local. The shipped LTMLE parity is exact (T-PAR-L) and not repeated here.
-- **Budget** per replicate: direct 3 regimens x 2 nodes x 9.9 s over the three rungs = 59.4 s;
-  analytic 4.5 s; C-invalid 1.5 s; total about 65 s, so **58 CPU-h** at R = 3,200, **budget 75**,
-  plus 7.3 CPU-h per further 400 draws.
+  `Y ~ Bern(expit(-1.5 + 0.6 A1 + 0.8 A2 + 4 L1 + 2 W - 0.4 A2 L1))`. Truth by enumeration
+  over `(A1, L1, C2, A2)` and quadrature over `W`:
+
+  | estimand | truth | efficient variance |
+  | --- | --- | --- |
+  | `s11` | 0.87508 | 0.29607 |
+  | `s00` | 0.50370 | 0.80910 |
+  | `d` | 0.62664 | 0.42662 |
+  | contrast | 0.37139 | 1.05000 |
+
+  The `L1` and `Y` rows are tuned so that node 1 shows. Node 1's curve term
+  `alpha_1 (Q_2^d - Q_1^d)` holds 25-29% of each estimand's efficient variance, so the SE ratio
+  with it dropped is 0.840-0.864. The design test's witness requires at most 0.90 on every
+  calibration estimand. The largest weight is 10.2. Per n = 1,000 training fold:
+  - `s00` has 163 uncensored followers through node 2, 47 of them with `L1 = 1`;
+  - `d` has 305;
+  - `s11` has 325, 31 of them with `Y = 0`.
+- **Node histories and dictionaries.** The engine's history at node `t` is the covariate history
+  `[W, L_1, ..., L_t]`, without past treatments (`cleverly.riesz.longitudinal._stage_history`).
+  - Node 1 reads `W`, so `p = 1 + J`.
+  - Node 2 reads `(W, L1)` on node 1's followers. Its default dictionary crosses the cosine basis
+    of `W` (`J = 4`) with the two levels of `L1`, so `p = 9`.
+
+  Nothing is lost by leaving out `A1`. On a static regimen's followers `A1` is constant, and on
+  `d`'s followers it equals `1(W > 0)`, a function of `W`. The design test computes the exact
+  projection error at each node and rung and requires it below 0.10. The worst is 0.037, at node 1
+  of `d`. Without the `L1` crossing, node 2 misses `s00` and `d` by more than 0.10.
+- **Nuisance fits.** The node-2 outcome GLM on `(1, W, L1, 1(W > 0))` and the mechanism GLMs are
+  exact. Node 1 has no exact GLM: `Q_1^d(W)` is a mixture of two logistic curves. Its
+  pseudo-outcome learner is therefore a fixed sieve, a quasi-binomial logistic fit on a sextic in
+  `W` on each side of `W = 0`, with population error under 1e-6. The witness is a single sextic,
+  which misses `d` by over 0.05. In this study, "correctly specified" means correct node-2 and
+  mechanism GLMs with that node-1 sieve. The record's `limits` name these fits, as information.
+- **Regimens:** static `s11 = (1,1)` and `s00 = (0,0)`; dynamic `d = (1(W > 0), L1)`. The
+  estimands are the three means and the contrast `s11 - s00`.
+- **Ladder:** n = 1,000, 2,000, 4,000.
+- **Arms.** The arms of one draw share the fit seed, and so the outer folds.
+
+  | arm | node-2 outcome | representer | cells |
+  | --- | --- | --- | --- |
+  | A-both | correct GLM | analytic, correct mechanisms | calibration (n = 2,000); bias at every rung |
+  | D-both | correct GLM | direct, default dictionary | calibration (n = 2,000); bias at every rung |
+  | A-Qwrong | GLM without `L1` | analytic, correct mechanisms | bias positive at every rung |
+  | D-Qwrong | GLM without `L1` | direct, default dictionary | reported at every rung: bias, coverage and SE ratio, no verdict |
+  | C-bothwrong | GLM without `L1` | analytic, intercept-only mechanisms | control: must fail bias at n = 4,000 on `s00`, `d` and the contrast |
+  | C-invalid | correct GLM | A-both with the plug-in-only SE | control: must fail calibration |
+
+- **Cells.**
+  - 7 `interval_calibration` cells. Six are A-both and D-both on `s11`, `d` and the contrast at
+    n = 2,000 (K = 6), read with the control-variate ratio of 5.1; `phi_0` of law RL comes from
+    enumeration over `(A1, L1, C2, A2)` and quadrature in `W`. The seventh is C-invalid on the
+    same leg. Its plug-in-only ratio is 0.145 at the law and 0.152 in the pilot.
+  - 39 `regimen_bias` cells: 36 positives (A-both, D-both and A-Qwrong, times four estimands,
+    times three rungs) and C-bothwrong's three control rows.
+  - 7 `oracle_condition` cells.
+  - Reported, with no verdict: D-Qwrong's cells, and D-both's mean SE over A-both's per rung and
+    estimand.
+- **Mutation witnesses** from the pilot:
+  - Dropping node 1's term from the fitted curve reads control-variate ratios of 0.82-0.85. Every
+    one of those intervals lies wholly below 0.93 at R.
+  - On A-Qwrong at n = 4,000, two mutations move `s00`, `d` and the contrast by -4.2, +2.3 and
+    +4.4 SD, and both fail the bias gate. The mutations are a skipped node-1 fluctuation, and node
+    1 targeted toward node 2's untargeted fit.
+  - C-bothwrong's pilot standardized bias is -4.15, -2.08 and +4.36 SD, so its power is 1.
+- **D-Qwrong is a reporting cell.** The study makes no outcome-misspecification robustness claim
+  for the direct arm. With a sieve representer the remainder is a product of rates. On D-Qwrong
+  that product is an order-1 outcome error times the learned representer's shrinkage. The pilot
+  shows the standardized bias does not vanish: 0.44, 0.42 and 0.34 SD on the contrast across the
+  ladder, and -0.38 to -0.32 SD on `s00`.
+  - On the contrast and the static means the bias is finite-sample: the raw bias falls, and the
+    population limit is under 0.04 SD.
+  - On `d` it does not fall. The node-2 dictionary stays at `J = 4` at every rung, and its cosine
+    span misses the jump of `d`'s representer at `W = 0`. That leaves a population limit of
+    -0.0014, which is -0.13 SD at n = 4,000.
+  - The pilot reads `d` at -0.0016, -0.0023 and -0.0021 raw, which is -0.08 to -0.20 SD. A bias gate would fail it
+  with certainty. Gating it would need a paired separation from a both-wrong control on the same
+  draws, as `riesz-point` does (5.2), and that is not part of this study.
+- **What the study will claim.** On A-both and D-both: the nested composition and the node-wise
+  representers of Algorithm 1, through calibration at n = 2,000 and bias at every rung. On
+  A-Qwrong: the analytic representer half of the union model, which stays unbiased when the
+  node-2 outcome omits `L1`. It claims nothing about the direct arm under outcome
+  misspecification, which matches 6.4's condition that both nuisances be consistent.
+- **Pilot and sizing.** The pilot is committed (cleverly-tmle 5ed1cb3c, re-piloted on the retuned
+  law) and cost about 3.4 CPU-h. It ran 1,200 draws per rung with every arm, plus 2,000 fresh
+  draws at n = 2,000 for A-both and D-both.
+  - Control-variate ratios at n = 2,000 (`s11`, `d`, contrast): A-both 1.004, 1.002 and 1.001;
+    D-both 0.969, 0.964 and 0.975.
+  - Every positive's pilot bias is within 0.06 SD.
+  - One direct solve met no stopping rule: draw 685 at n = 1,000, `s11` node 2, with `c1` at the
+    grid edge. An unsolved direct fit is kept, not withheld. It carries its estimate and an
+    inflated SE: 0.0317, against A-both's 0.0161. The driver records `solved` in every row and
+    reports the count per cell. This happens on about 1 in 1,200 draws at n = 1,000 and on none
+    at the calibration rung.
+  - About 7% of n = 1,000 draws have at most one `Y = 0` among `s00`'s `L1 = 1` followers. In
+    those draws some training fold has none, so only the GLM's 1e-8 ridge holds the `L1`
+    coefficient. Every positive's pilot bias at n = 1,000 is at most 0.046 SD, so this does no
+    harm.
+
+  The seed-averaged pass probability at **R = 3,200 is 0.963**, the product of four factors:
+  - the 36 bias positives jointly: 1.0;
+  - the calibration family: 0.964, where D-both `d` binds at 0.978;
+  - control power: 1.0;
+  - the oracle condition: 0.999.
+
+  At 2,800 it reads 0.929, so R = 3,200 is both the floor and the smallest step of 400 that
+  reaches 0.95. The empirical leg reads 0.038, 0.224 and 0.385 at 3,200, 12,000 and 40,000.
+- **Oracle condition.** At 6.4M pooled rows, `phi_0`'s kurtosis is 14.9 (`s11`), 9.2 (contrast)
+  and 5.7 (`d`). The 0.005 tolerance is therefore 3.4, 4.4 and 5.9 SEs. The condition's false
+  fail over the seven rows is about 1e-3, and the 0.963 includes it.
+- **The most likely single red is D-both on `d`.** Its ratio of 0.964 puts its normal-theory
+  coverage at 0.941, near the pass edge of 0.9325 at R. Read from the pilot's own coverage:
+  - on the 1,200 sizing draws the family reads 0.48 (D-both `d` 0.936, `s11` 0.941);
+  - on the 2,000 fresh draws it reads 0.82 (D-both `s11` 0.947, `d` 0.940, contrast 0.951;
+    A-both 0.948-0.960), which confirms D-both `s11`'s coverage.
+
+  The declaration's owner note (5.1) covers the D-both rows:
+  - At R the D-both intervals are 0.969 ± 0.007, 0.964 ± 0.005 and 0.975 ± 0.007, so none can
+    contain 1, and any D-both red is a defect suspect.
+  - The diagnosis is the paired A-both twin on the same draws and a shrinkage reading of the node
+    representers.
+  - The pilot shows the second-order trend: D-both `d`'s ratio is 0.960, 0.964 and 0.971 across
+    the ladder, and D-both's mean SE over A-both's on the contrast is 1.002, 0.979 and 0.987.
+- **Comparator:** none in the record. RieszCML 892c9b0's two-stage composed curve on A-both's
+  static `s11` mean at n = 2,000 joins in its own later change (5.6). That change adds the
+  reference with its Dockerfile and runner, states its learners, bounds and paired tolerance, and
+  regenerates `riesz-regimen`. The shipped LTMLE parity is exact (T-PAR-L) and is not repeated
+  here.
+- **Budget:** about 7.5 CPU-h at R = 3,200, which includes D-Qwrong's reported fits, so the
+  **budget is about 9.4** (cleverly-tmle 67a093b2). Each further 400 draws adds about 0.94 CPU-h.
 
 ### 5.5 `riesz-weak-overlap`: weak overlap with thresholds fixed before the final run (gated)
 
@@ -1621,27 +1734,37 @@ form explicitly; the fixture passes `fluctuation_method="covariate"` because the
 The implementation PR moves `docs/references.md:2073-2082` to 892c9b0 and updates its locator text.
 Docker image tag `cleverly-rieszcml:892c9b0`.
 
+No R1 study declares RieszCML as a pending reference. `riesz-point` and `riesz-regimen` are
+declared without a comparator, because the driver refuses a pending comparator without the runner
+bytes. A missing comparator blocks no study (CLAUDE.md, "Theory and comparators"). RieszCML joins
+in its own later change, after every merge-gating Python item. That change:
+- adds the reference with its Dockerfile and runner;
+- states the comparisons' learners, bounds and paired tolerance. For `riesz-regimen` this means
+  the node-2 GLM and the node-1 fit; one cubic misses `s11` by under 1e-3, per the design test;
+- regenerates `riesz-point` (about 11 CPU-h) and `riesz-regimen` (about 7.5 CPU-h) with the
+  comparison rows (5.7).
+
 ### 5.7 Totals and placement
 
 Runs are costed at the measured per-replicate rates (one process, every cell): `riesz-point` and
-`riesz-direct` from the freeze-1 smoke run, `riesz-weak-overlap` from its pilot. `riesz-regimen`
-has no measured rate yet and keeps its upper-bound estimate.
+`riesz-direct` from the freeze-1 smoke run, and `riesz-weak-overlap` and `riesz-regimen` from
+their pilots.
 
 | study | R | gated rows | run (CPU-h, estimate) | budget (CPU-h) |
 | --- | --- | --- | --- | --- |
 | `riesz-point` | 3,200 (sized 2,000, floor 3,200) | 4 calibration; bias, coverage-floor and paired-separation cells; detection; 4 controls; `oracle_condition` | 17 (19 s per replicate) | 21 |
 | `riesz-direct` | 4,800 | 4 calibration; 12 bias cells; 6 rate rows (spread and reported-SE slopes); representer level; 2 controls; `oracle_condition`; reporting cells | 55 (41 s) | 69 |
-| `riesz-regimen` | 3,200, provisional | 6 calibration; bias; 1 control | 58 (upper bound) + 7.3 pilots | 75 + 9 pilots |
+| `riesz-regimen` | 3,200 | 6 calibration; 36 bias positives; 2 controls (C-bothwrong on 3 rows, C-invalid); `oracle_condition`; D-Qwrong reporting cells | 7.5 (8.4 s) | 9.4 |
 | `riesz-weak-overlap` | 3,200 | diagnostic response (shipped flag), coverage floor; `oracle_condition`; reporting | 6.1 (6.86 s) | 8 |
 | contingency | | pilot extensions or R steps of 400 that a design test asks for | none | 21 (24, less about 3.3 the design-review pilots used) |
-| RieszCML phases | | pending comparator | 4 | 4, local queue, after every merge-gating Python item |
+| RieszCML, its own later change | | comparator rows added to `riesz-point` and `riesz-regimen` | 4 R phases, plus about 18.5 to regenerate both studies (11 and 7.5) | 4 local, plus 23, after every merge-gating Python item |
 
-The three drafted studies come to about **78 CPU-h** to run (98 budgeted). Python still to run in
-all: about 136 CPU-h of runs and 7.3 of `riesz-regimen` pilots, **143 CPU-h estimated, 182
-budgeted** (1.25 times the estimate), plus the 21 CPU-h contingency (**203 at most**). The pilots
-of the three drafted studies are done, including the extensions and the design-review checks.
-Each further 400 draws adds about 2.1 CPU-h (`riesz-point`), 4.6 (`riesz-direct`), 7.3
-(`riesz-regimen`) and 0.8 (`riesz-weak-overlap`). R-additive shares DL-na's fits and its failure
+Python still to run in this row: the four studies, about **86 CPU-h estimated, 107 budgeted**
+(1.25 times each estimate), plus the 21 CPU-h contingency (**128 at most**). Every pilot is done,
+including the extensions, the design-review checks and `riesz-regimen`'s re-pilot on the retuned
+law. Each further 400 draws adds about 2.1 CPU-h (`riesz-point`), 4.6 (`riesz-direct`), 0.94
+(`riesz-regimen`) and 0.8 (`riesz-weak-overlap`). The RieszCML change's reruns, about 18.5 CPU-h,
+fall outside this row's total. R-additive shares DL-na's fits and its failure
 is certain, so it needs no pilot. The control-variate ratio adds no fit: `L` is a mean over the
 drawn rows.
 
@@ -1649,10 +1772,11 @@ drawn rows.
 with probability about 0.99 (`riesz-point`), 0.955 (`riesz-direct`) and about 1
 (`riesz-weak-overlap`), so the chance that at least one of the three shows a designed false red
 is about 5%; DL-point's coverage leg (5.3) is the most likely single one. With `riesz-regimen`
-at the 0.95 floor until its pilots size it, the chance across four studies is about 10%. A red is
+at 0.963, the chance across all four is 1 - 0.99 x 0.955 x 1 x 0.963, about 9%. In
+`riesz-regimen` the most likely single red is D-both's calibration row on `d` (5.4). A red is
 diagnosed under guide/studies.md "Red cells" before any rerun.
 
-Cloud estimate: about 9 h wall on five 4-vCPU runners plus setup; drivers take `--shard` so no
+Cloud estimate: about 5 h wall on five 4-vCPU runners plus setup; drivers take `--shard` so no
 runner's share exceeds 24 h. The row thread re-estimates from the measured rates and the queue
 backlog in each brief (guide/studies.md "Where a study runs").
 
@@ -1752,9 +1876,11 @@ points to those tools. The direct Riesz learner, its dictionary, its tuning and 
 not a nuisance the user supplies, so they stay tracked (X129: only fundamental parts of an
 estimator, or estimators that do not accept arbitrary nuisances, are tracked). The direct support
 row's condition text is 2.7's support condition, naming each CNS assumption in 2.7's table, the
-approximation-rate product, and that both nuisances must be consistent, and it states the
+approximation-rate product, and that both nuisances must be consistent (no study claims that a
+direct fit survives a misspecified outcome: `riesz-regimen`'s D-Qwrong cells are reported, 5.4),
+and it states the
 evidenced dimension: "studied with two continuous history columns and two joint categorical levels
-(point, MTP and weak-overlap laws), or one continuous column and four levels (regimen node 2), so
+(point, MTP and weak-overlap laws), and one continuous column and two levels (regimen node 2), so
 `p <= 51` per stage; the default dictionary has `p = 1 + L J^{d_c}` columns
 and refuses (R-D4) above 4,096, which at `J = 4` means six continuous columns, or five with four
 categorical levels, and at `J = 5` (3,125 to 7,775 training rows) five continuous columns with two
@@ -1848,7 +1974,7 @@ unpickler stays in the R2 list (7.2).
 
 | page | change |
 | --- | --- |
-| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c = 2` with `L = 2`, or `d_c = 1` with `L = 4`; `p <= 51`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence, with the label text of 6.4 (supported means the estimator and configuration passed a registered study; the interval assumes nuisance fits that meet 2.7's rate and product condition, which the user checks with the library's tools, linked from `nuisance-learners.md`), and what each study arm shows: the correctly specified arms isolate the estimator, the `FLEX` arm (R1's adaptive arm) shows it in the rate regime with its nuisance error reported, `riesz-regimen`'s claim is stated for its correctly specified arms, and none certifies a learner (`guide/studies.md`, "Nuisances in estimator studies") |
+| `docs/technical-reference/riesz-tmle.md` (new) | estimand table, storage order and row sets, Algorithm 1 in storage order, direct learner, penalty scale (an empirical choice, with the grid) and `l(n)`, scaling and the tensor cosine dictionary with its schedule, its column count `1 + L J^{d_c}` with a table of when R-D4 refuses by `d_c`, `L` and training size, and the evidenced dimension (`d_c = 2` with `L = 2`, `p <= 51`; at regimen node 2 `d_c = 1` with `L = 2`, `p = 9`), Assumption 1 table, support condition (the CNS assumption table) and linear-remainder verdict, catalog and refusals (linking `scope-and-refusals.md`), discrepancy table D1-D24, evidence, with the label text of 6.4 (supported means the estimator and configuration passed a registered study; the interval assumes nuisance fits that meet 2.7's rate and product condition, which the user checks with the library's tools, linked from `nuisance-learners.md`), and what each study arm shows: the correctly specified arms isolate the estimator, the `FLEX` arm (R1's adaptive arm) shows it in the rate regime with its nuisance error reported, `riesz-regimen`'s claim is stated for its correctly specified arms and its analytic A-Qwrong arm, with no outcome-misspecification robustness claim for the direct arm, and none certifies a learner (`guide/studies.md`, "Nuisances in estimator studies") |
 | `docs/api/riesz.md` (new) | API page for the `cleverly.riesz` namespace (contracts, representers, `RieszResult`), added to the `docs/api/index.md` toctree |
 | `docs/api/methods.md` | `cleverly.RieszTMLEMethod` in the autosummary list (from line 10) and a row in the engine table (from line 40) |
 | `docs/api/object-index.rst` | entries for `RieszTMLEMethod` and the `cleverly.riesz` public objects |
@@ -1911,22 +2037,23 @@ sensitivity bounds, the default-deny adapter gap, and a restricted unpickler. Th
   from the 5.7 contingency), their results are committed, and the design tests read
   them to fix R, the power checks and the thresholds. Then design review, the declaration commit,
   smoke, and the runs; runners push results to `r1-studies/<slug>-results`.
-- **Freeze 2** after C5: `r1-studies/regimen` for `riesz-regimen`, with its own pilot step (about
-  7 CPU-h estimated, 9 budgeted, plus up to the same again of extensions) before its
-  declaration.
+- **Freeze 2** after C5: `r1-studies/regimen` for `riesz-regimen`. Its pilot step, including the
+  re-pilot on the retuned law, is done and committed (about 3.4 CPU-h; cleverly-tmle 5ed1cb3c,
+  67a093b2), and the design test sizes R at 3,200 (5.4). Then the declaration commit, smoke and
+  the run.
 - C5 and C6 must not change a module that freeze-1 studies hash (checked with
   `git diff r1-freeze-1 -- <manifest module list>` and the engine modules on the point path); if
   one does with a result-determining change, the affected pilots and study rerun. C6 is
   result-neutral by construction (persistence, assessment, docs); a result-neutral edit to a hashed
   module is declared in `tests/canonical/provenance-revisions.md`.
 - Results branches merge into the row branch; the PR opens once the four Python studies are
-  committed there and C6 is done (guide/process.md, "A row's path", step 7). The RieszCML phase
-  follows in a later PR.
+  committed there and C6 is done (guide/process.md, "A row's path", step 7). RieszCML follows in a
+  later change, which adds the reference and regenerates `riesz-point` and `riesz-regimen` (5.6).
 - **Handoff** (with the pull-request checklist of `docs/development/pull-requests.md`): the
   study list with each study's verdicts; a path-based reason for every validation study the
   change could touch and does not rerun (each shipped engine's studies: the R1 diff touches no
   module their manifests hash, shown by `git diff main -- <manifest module list>` per study); the
-  pending RieszCML phase and the CNS published-locator read as open items.
+  later RieszCML change and the CNS published-locator read as open items.
 
 ### 8.3 Dependencies
 
