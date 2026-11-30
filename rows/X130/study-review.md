@@ -285,3 +285,17 @@ an unnamed pipeline. Declare that reading before the run, in the module docstrin
   `MAXIMUM_BOUND` is 0.05), and the diagnostic role used as the framework intends.
 
 Verdict: fix first (B1, B2; then M1 to M4 before the smoke).
+
+## Remediation
+
+| finding | status | where |
+| --- | --- | --- |
+| B1 `PROPERTY_RULES` | open: declare one `FamilyRule` per gated family (`learner_ladder`: separation on `P-ins__top` with `sources` naming `P-ok__top`, the scaled check; `learner_drift_tuning`: the slope rule with `sources` naming both `__tool` and `__study` cells), following `refuter_calibration_point_properties.py`, and add an accounting test with one lost key | next commit on cleverly-tmle `claude/project-thread-2q1eja` |
+| B2 primary phase 200 | fixed: `PRIMARY_REPLICATES = 1_000`, pinned by the design test | cleverly-tmle a3d0fe32 |
+| M1 blind spot cannot fail | fixed: `P-mis__blind_spot` is a recorded declaration check (role `diagnostic`); a unit test pins `cannot_show=DRIFT_BLIND_SPOT` on every return of `_drift_check` | a3d0fe32 |
+| M2 pooled slope | fixed: the slope is within pipelines (both readings demeaned, `df = N - G - 1`); the control is the share of 200 within-pipeline permutations the rule passes, at most 0.10 (a correct rule passes about 2.5%); design tests show a means-only tool fails and the negation fails | a3d0fe32 |
+| M3 smoke | (a) fixed: seeds and keys carry a stream label (`declared`, `smoke`), tested disjoint; (b) fixed: `separation`, `scaled_holds` and `slope_readings` read an empty or set-aside cell as not passed instead of dividing by zero. The smoke entry point in `regenerate.py` is open with M4 | a3d0fe32 |
+| M4 registration pieces | open: `tests/canonical/learner_assessment_point/regenerate.py` (red-cell reading, smoke entry), README, registry import, `descriptions.py`, evidence page and index, validation-grid row, docs_map, registry test | next |
+| minor and nits | open; to be taken with B1 and M4 (budget text to about 16.8 CPU-h, docstrings to rev 31, the ladder's refute seed to a `stream_seed`, failed-key handling, the separation rule's direction) | next |
+
+Plan text: rev 31's slope-rule sentence ("its negated mutation control") is superseded by the within-pipeline rule and permutation control above; rev 32 records it.
