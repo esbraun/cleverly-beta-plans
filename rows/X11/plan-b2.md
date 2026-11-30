@@ -567,14 +567,25 @@ twice per draw). The pilot's extension ran 4.27 s per fit, harness included, wit
 
 **Why.** G66 keys no learner (guide/science.md, The nuisance standard), so it covers fits with
 any treatment, censoring and outcome learner. Section 5's study fits correct parametric $g$ and
-$c$, and its coverage rests on them (JCI Cor 3: the curve omits $D_g$, and with $g$ correct and
-parametric that omission is conservative). An adaptive $g$ is estimated at a nonparametric rate,
-and the estimator's own outcome regressions are approximations here (they pool the followers'
-strata, and the followers' outcome regression jumps at the rule boundaries in $W_1$), so the
-omitted term is not guaranteed to be conservative. guide/studies.md (Nuisances in estimator
-studies) asks for an adaptive arm with a learner that reaches the rate on the study's law and a
-report of its nuisance error. Narrowing G66 to the parametric case would key a learner, which
-the standard forbids, so the row either carries an adaptive arm or loses `wald`.
+$c$, and its coverage rests on them (JCI Cor 3: the curve omits $D_g$, and with $g$ fitted by
+maximum likelihood in a model that contains it, that omission is conservative). guide/studies.md
+(Nuisances in estimator studies) asks for an adaptive arm with a learner that reaches the rate
+on the study's law and a report of its nuisance error. Narrowing G66 to the parametric case
+would key a learner, which the standard forbids, so the row either carries an adaptive arm or
+loses `wald`.
+
+**What the arm tests, and what it does not** (study design review, findings 1 and 2). The arm's
+treatment and censoring learner is a sieve logistic whose class contains every $g_k$ and $c_k$ of
+the law, with its basis read off the data. At the declared n its weight error is 1.6 to 1.9 times
+the correct parametric fit's (table below): a near-parametric rate with a larger constant. The
+projection argument behind Cor 3 still applies to a sieve MLE asymptotically, so the arm measures
+data-adaptive sieve fits of $g$ and $c$ with more variance at finite n. It does not measure a
+non-likelihood learner (a forest or a booster), whose error is slower and whose omitted term is
+not a projection. The estimator's own outcome regressions are approximations in this arm, as in
+section 5: their targets jump where the fold rules switch in $W_1$. The interval's validity rests
+on the $g$ and $c$ fits. G66's limits and the evidence page say all of this as information, and
+the page does not present the sieves as validated learners. A non-likelihood $g$ arm is a
+follow-up, not part of this row.
 
 **A study of its own.** The arm is a separate gated study, not a new cell of section 5's, so
 section 5's committed run and verdicts stand and no passed cell is re-run. It joins G66's
@@ -595,15 +606,23 @@ quantiles of the $m$ fitting rows; columns are standardized.
   (one spline per cell of the binary history), ridge $\alpha = 10^{-3}$. Those regressions are
   not additive, so the sieve is a tensor one.
 
-For a target with two bounded derivatives in $W_1$, a cubic spline sieve with $K \asymp m^{1/5}$
-knots has $L_2$ error $O_p(m^{-2/5})$, faster than the $m^{-1/4}$ each nuisance needs for the
-product remainder of cross-fitted targeting to be $o_p(n^{-1/2})$; with $K$ knots chosen by a
-fixed rule the learner is adaptive in its basis and not tuned to the law. The nuisance error is
-reported, not gated: each row carries `weight_log_rmse_k`, the root mean square over the rows
-that followed their fold's rules and stayed observed through node $k$ of
+Rates, per nuisance. A cubic spline sieve with $K \asymp m^{1/5}$ knots has $L_2$ error
+$O_p(m^{-2/5})$ on a target with two bounded derivatives in $W_1$. That covers the treatment and
+censoring models and the Q-learning node-3 strata, whose logits are linear in $W_1$ (their
+classes contain them, so the error is near-parametric). The Q-learning node-1 and node-2 targets
+are expectations of a maximum, kinked in $W_1$, and the sieve reaches about $m^{-3/10}$ there,
+which changes the learned rules, not the target's validity (the target is the value of the rules
+the fit learned). The estimator's own node-3 regression is `SieveLogistic` on
+$(W_1, W_2, L_2, L_3)$ over the followers; its target jumps at the rule boundaries and its
+$W_1$ slope differs by arm, so it is inconsistent, and the node-1 and node-2 targeting
+regressions are consistent only slowly. As in section 5, coverage rests on $g$ and $c$. The
+nuisance error is reported, not gated: each row carries `weight_log_rmse_k`, the root mean square
+over the rows that followed their fold's rules and stayed observed through node $k$ of
 $\log(\hat\pi_k / \pi_k)$, where $\pi_k = \prod_{j \le k} g_j(A_j \mid H_j)\,c_j(H_j)$ and
-$\hat\pi_k$ is the inverse of the fit's own clever covariate there (the product that enters the
-remainder).
+$\hat\pi_k$ is the inverse of the fit's own clever covariate there (the $g$ side of the product
+remainder; the outcome side is not reported). Its parametric reference is the same reading on
+section 5's learners, 200 fits under throwaway label 20271997 (`reference.py`,
+`reference.jsonl`).
 
 **Cells.**
 
@@ -635,42 +654,53 @@ law module's sieve edits uncommitted; they were committed unchanged at `50803396
 | SE x 0.80 control: ratio, Wald coverage | 0.780, 0.868 |
 | noise control: ratio, Wald coverage | 0.719, 0.835 |
 | median `weight_log_rmse` at nodes 1, 2, 3 (10th to 90th percentile) | 0.040 (0.029 to 0.053), 0.088 (0.069 to 0.111), 0.142 (0.114 to 0.176) |
+| the same on section 5's parametric learners (200 fits) | 0.024, 0.052, 0.077: the sieve's is 1.64, 1.71 and 1.85 times it |
 | seconds per fit, harness included (4 processes on 4 cores) | 5.29 |
 | failed fits, solver warnings, rule L4 mismatches | 0, 0, 0 |
 
 The empirical SD is 10% above the oracle SD: at n = 3,200 the adaptive nuisances add variance
 that the efficient curve does not carry. The reported SE tracks most of it (ratio 0.975). Read
 by label the ratios are 0.918 (400), 0.977 (1,600) and 0.987 (2,000), so the first block's low
-reading was noise.
+reading was noise. By tertile of `weight_log_rmse_3` the SE ratio reads 0.993, 0.986 and 0.949
+(Wald coverage 0.938, 0.938, 0.926): the shortfall sits where the nuisance error is largest.
 
 **Sizing.** The predictive per-cell rule on the 4,000 pooled draws (guide/studies.md, Sizing),
 as section 5's design test computes it: `interval_calibration` 8,400 draws (predictive pass
 0.951; 0.998 with the readings as known); primary 1,200, the floor (above 0.998). Both controls
 fall below the band with probability above 0.999. All gated cells pass together with probability
-about 0.95. The design test recomputes every count from the pinned readings.
+0.950 (0.9496). The designed chance of a red cell, about 0.05, is all on the low side: the
+calibration ratio's lower end below 0.93. The design test recomputes every count from the pinned readings.
 
-**Seeds.** The record seeds are the first pair from 20272001 on, in steps of two, whose declared
-sample seeds are no other X11 study's; the design test refuses the earlier candidates with their
-clash counts, and checks the pilot seeds against every declared seed.
+**Seeds.** The record seeds are 20272021 and 20272022, the first pair from 20272001 on, in steps
+of two, whose declared sample seeds are no other X11 study's and no other study's pilot seed. The
+design test refuses the nine earlier candidates that draw another X11 study's seed, with their
+clash counts, and 20272007, which draws a seed of `learned-rule-optimal-value`'s pilot label
+20269193; it checks this pilot's and the reference's seeds against every declared seed.
 
 **Red-cell reading** (declared before the run). The pilot's 99% SE-ratio interval (0.949 to 1.004)
 contains 1 and lies above the band's lower end, so no conservative reading is declared. A low-side
-calibration red (ratio interval below 0.93 or coverage below 0.92) is a defect suspect only if
+calibration red (the ratio interval's lower end below 0.93, or coverage below 0.92) is a defect suspect only if
 the diagnosis finds an error in the curve or the harness; the expected cause is the omitted
 nuisance-estimation term, which is a property of the method, not a defect. Its diagnosis reads the
 replicates' SEs against the oracle SE and the empirical SD, by `weight_log_rmse` tertile. With no
 defect, the row publishes red under `reporting` with an owner row, and G66 loses `wald`: a row
 may not key a learner, so the interval would read experimental for every three-node learned fit,
 and the limits would say that coverage held with correct parametric $g$ and $c$ and fell short
-with adaptive ones by the measured ratio. A high-side red is a defect suspect, diagnosed before
+with adaptive ones by the measured ratio. G66 keeps `point`. The owner row's content is a
+variance that carries the mechanism-estimation term for learned three-node regimens. A high-side red is a defect suspect, diagnosed before
 any route. Every other red row is a defect suspect. While any red route is open, the adaptive
 study is not added to G66 and PR #947 does not merge.
 
 **Registration.** If every verdict passes, G66's evidence gains this study and its cells gain
-`adaptive_three_node`; its limits name both studies' learners as information (guide/studies.md:
-"A row's limits name the learners its study fitted, as information"), give the adaptive arm's
-primary and calibration readings, and the median nuisance errors. The method-evidence page
-`learned-regimen-ltmle-three-node-adaptive.md` and a validation-grid row follow the parent's.
+`adaptive_three_node`. At the pilot's ratio the run's 99% interval is expected near 0.954 to
+0.996: inside the band and below 1. So G66's limits and the evidence page
+`learned-regimen-ltmle-three-node-adaptive.md` state, as information and with no learner in a key:
+the measured SE ratio and its interval; the reported-interval coverage against the Wald
+coverage; that the sieve classes contained the law's treatment and censoring mechanisms; that
+the estimator's own outcome regressions were approximations; and the median weight errors
+against the parametric reference. They do not call the interval calibrated for adaptive learners
+in general, and they say a non-likelihood treatment learner was not measured. A validation-grid
+row follows the parent's.
 
 **Budget.** 9,600 fits (1,200 + 8,400) at 5.29 s: about 14.1 CPU-hours, one cloud runner on 4
 cores for about 3.5 to 4 hours wall. The runner is Sonnet 5.5 at medium effort; a smoke and the
