@@ -37,7 +37,8 @@ the study-run, merge, PR and testing rules, and are not repeated here.
    <draft body>` in cleverly-tmle and follow "Bring the docs up to date" in its
    `docs/development/pull-requests.md`: read each page it lists against the diff, fix what the
    change made stale, and put a `Docs-waiver:` line with a true reason in the PR body for each
-   finding that needs nothing. A new module joins an area of `tests/docs_map.py`. Run it again
+   finding that needs nothing. Check every page the diff touches that describes learners against
+   point 4 of [the nuisance standard](science.md#the-nuisance-standard). A new module joins an area of `tests/docs_map.py`. Run it again
    after any later push. The `docs-impact` CI check must be green like every other job.
 7. **PR.** Open it when the work is ready to merge and its Python studies' results are committed.
    Follow `docs/development/pull-requests.md` in cleverly-tmle. Admin-merge it yourself once every

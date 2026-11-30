@@ -31,6 +31,30 @@ evidence for the claims it covers, labelled comparator-backed, but it never repl
 theory and never lifts a hard stop. Each changed term keeps its own independent check
 (`docs/architecture-invariants.md#theory-and-comparators`).
 
+## The nuisance standard
+
+Users bring their own nuisance estimators, own their validation, and use the library's tools to
+validate them ([decisions](decisions.md), 2026-11-30). Every plan, implementation, study design
+and docs review checks a row against these four points, and a breach is at least a major finding.
+
+1. **No nuisance learner code without a need.** The library ships a nuisance learner only when an
+   estimator, a study or a validation method needs it: a default an estimator fills a slot with,
+   a part of an estimator (the binned density, the classifier ratio route, X94 C's joint path and
+   the torch core it runs on), a study's declared learner, or a learner a validation tool fits. A
+   general-purpose learner offered for users to pick (for example a stand-alone MLP or hazard
+   network) does not pass. Users plug in their own.
+2. **No nuisance tracking.** No support key, row, label, qualifier, reason, failure list or
+   exemption reads a nuisance learner's class or settings, the default library included. What
+   may read a learner: a theory condition of the estimator (the Donsker marker, a stacked
+   parametric score), the few-cluster regime gate, which treats every adaptive learner alike, and
+   an estimator part.
+3. **No learner certification in studies.** Studies follow "Nuisances in estimator studies" in
+   [studies](studies.md). A learner's measured behavior goes into `limits` or docs as
+   information, never into a gate.
+4. **Docs teach the three principles.** A page that describes learners says that the user picks
+   and validates them, and points to the validation tools (X130 to X133). No page implies that a
+   label vouches for a learner, or recommends a shipped learner as validated.
+
 ## The linear-remainder check
 
 Every plan and implementation that ships an interval says whether its remainder is linear in one
