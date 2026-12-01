@@ -38,6 +38,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
 - `OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `MKL_NUM_THREADS`, `VECLIB_MAXIMUM_THREADS` and
   `NUMEXPR_NUM_THREADS` set to 1;
 - checkpoints, how to relaunch after a stop, and where results go;
+- the output directory: a declared or sharded run refuses an `--output` that is not empty, so
+  the brief sends stdout and any `nohup` log outside it (for example to `$O.stdout.log` beside it),
+  never into `$O`; every runner of the X99 declared run hit this;
 - the header "PRIORITY: fix study" when it is a fix row's study;
 - the keepalive rule: cloud runner machines restart when a session sits idle, killing background
   jobs, so the runner keeps its session active for the whole run with foreground sleep-and-check
