@@ -1,23 +1,21 @@
 # X6 progress
 
-## Current state (2026-11-30 20:1x)
+## Current state (2026-12-01 10:xx UTC)
 
 - **Status.** Plan rev 8 (`plan.md`; 1.4 applies the 2026-11-30 nuisance rule). Merged: PRs A to E2,
-  the bootstrap registration (#891) and the exact-event-times bootstrap lesson (#897). Roadmap X6
-  (d) is delivered except the cross-fitted record.
-- **Running.** Local queue item 63, `continuous-survival-bootstrap-cross-fitted` (reported only,
-  R = 1,000), on the laptop from cleverly-tmle `claude/x6-bootstrap-runs` @ f43bf6af; its
-  `run.sh.fixed` pushes the record to that branch when it finishes (about 2026-12-01). Do not push
-  to that branch yourself.
-- **Next step 1, when item 63 lands.** Register it as #891 did for item 62 (record, descriptions,
-  `GATED_OFF_GRID`, `EXEMPT_STUDIES`, screens, a method-evidence page, provenance witnesses if
-  main merged into the record). Reported only: no gated row, every cross-fitted bootstrap label
-  stays experimental, and no learner condition (plan 1.4). Then update TRACKER row 58 and queue
-  row 63, and the roadmap X6 (d) text.
+  the bootstrap registration (#891) and the exact-event-times bootstrap lesson (#897).
+- **In flight: item 63 registration.** The record landed (cleverly-tmle `claude/x6-bootstrap-runs`
+  @ 046a25ee, run at 9a480a64: 998 of 1,000 fits, 2 withheld inside the bound of 10, coverage
+  0.927 to 0.960, every row meets the primary rule as a reading). Registration is committed on
+  cleverly-tmle `claude/project-thread-jw42il` (record, registry, descriptions, `EXEMPT_STUDIES`,
+  screens, its own page `continuous-survival-bootstrap-cross-fitted.md`, docs, six provenance
+  rows, and a shared negative-control edit in `test_method_evidence.py` that reads reported
+  scenarios in gated form). Left: the "Main merged into `continuous-survival-bootstrap-cross-fitted`
+  after its run" witness section in `tests/canonical/provenance-revisions.md` (refit replicates 0
+  and 171 at 9a480a64 and at main with the cleverly `fit.py` witness pattern of #891; each refit
+  takes about 45 min), then review, PR, merge, TRACKER row 58 and queue row 63.
 - **Next step 2.** Queue item 64 (PR F, `concrete` comparator, local R, not blocking): code on
-  `claude/x6-part-f` @ b2ff4a57, with main merged in at 9e9f99b9d (cleverly-tmle
-  `claude/project-thread-jw42il`); `runner-brief-f.md` step 0 fast-forwards to it. Register when
-  its record lands.
+  `claude/x6-part-f` @ 9e9f99b9d, running on the laptop. Register when its record lands.
 - **Then.** (a2), a corrected first-quartile interval, has no candidate yet (plan 2.1.4, 6). The
   refusals that cite roadmap X6 retarget when the row closes (plan 8.6).
 - **Open decisions.** None.
@@ -237,3 +235,5 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   (no conflicts; `test_continuous_survival_concrete.py` and `test_study_provenance.py` pass, 215
   tests), pushed to cleverly-tmle `claude/project-thread-jw42il`. The runner brief's step 0
   fast-forwards `claude/x6-part-f` to it before the local run (queue item 64).
+- 2026-12-01: item 63 record landed (046a25ee); registration in progress on cleverly-tmle
+  `claude/project-thread-jw42il`.
