@@ -1,11 +1,11 @@
 # X99 handoff state
 
-Kept current by the X99 row thread so a successor can resume from git alone. Updated 2026-12-01 01:30 UTC.
+Kept current by the X99 row thread so a successor can resume from git alone. Updated 2026-12-01 (after the declared run).
 
 ## Branches
 
 - cleverly-tmle `claude/project-thread-dg0dco` @ 0956b2b2: estimator PRs 1-3 (BlipProjection core, pre-node targeting, survival/competing/repeated/eliminate=/horizons), each with an implementation review and a clean re-review (`impl-review-1*.md`, `-2*.md`, `-3*.md`). Draft PR bodies `pr-body-1.md` to `pr-body-3.md`. No cleverly-tmle PR is open yet: the project rule is that the PR opens once the study passes and is committed.
-- cleverly-tmle `claude/x99-study-wt` @ 08459dcf (from 699cbf61, merged with 0956b2b2): study `blip-projection` and its ladder record `blip-projection-ladder` (declaration, laws, sizing, properties, drivers, sharded run, design and run tests, committed local pilots under `tests/studies/blip_projection_pilot/`). This branch merges into `claude/project-thread-dg0dco` before the PR.
+- cleverly-tmle `claude/x99-study-wt` (declared at 08459dcf; run brought in at 2eb5a552) (from 699cbf61, merged with 0956b2b2): study `blip-projection` and its ladder record `blip-projection-ladder` (declaration, laws, sizing, properties, drivers, sharded run, design and run tests, committed local pilots under `tests/studies/blip_projection_pilot/`). This branch merges into `claude/project-thread-dg0dco` before the PR.
 
 ## Decisions on record
 
@@ -15,15 +15,16 @@ Kept current by the X99 row thread so a successor can resume from git alone. Upd
 
 ## In flight (as of this update)
 
-- N-sl cloud pilots done (three runners, 2,400 fits, 0 failed, 48-66 s a fit). Plan 5.4 steps 3-4 pass over all 37 gated rows (no leg confirmed; c-hat 0.505, lower bound 0.485 against the 0.6387 stop); the oracle-nuisance N-sl run (plan 5.5) reads as N-sl does. Readings under `tests/studies/blip_projection_pilot/declaration-reading/` and `nsl-cloud/`.
-- `blip-projection` declared at cleverly-tmle 08459dcf (status "declared 2026-12-01, not run").
-- Declared run: `runner-brief-declared-run.md`, four Sonnet 5.5 medium cloud runners (A1-A3 main shards, B the ladder), about 124 CPU-h. Requested from the coordinator 2026-12-01.
+- Declared run done at 08459dcf: main `claude/x99-declared-main` @ c620cfac, ladder `claude/x99-declared-ladder` @ 2a678f0f, shard branches `claude/x99-main-shard-{1,2,3}` and `claude/x99-ladder-checkpoint` kept until the registration PR merges. 0 failed fits; every gate passes (75/75 gated property cells, 5/5 primary rows; the ladder reports). Gate readings and cloud rates against budget: `progress.md`, 2026-11-30 PR 4d, step 9.
+- Registration on `claude/x99-study-wt` (see progress.md step 10 for the commits): registry, descriptions, support rows `G66.*` with support cases, the evidence pages `method-evidence/blip-projection.md` and `blip-projection-ladder.md`, the grid, matrix and index rows, the technical page's status, evidence.md, the roadmap edit (X99 to delivered; X82 part L already present).
+- Tests at c68c67e1: full `test_method_evidence`, support rows, provenance, links, prose, comparator-pending, both audits, red-cell ledger, design and run modules pass; `sphinx-build -W` clean.
+- Still on synthetic rows: the property differential (`SYNTHETIC_MODULES`/`UNCOMMITTED_MODULES`); a `--bindings` search and a `clause-bindings.csv` splice move it to the committed rows (CI `property-differential` job).
+- The record names became "Longitudinal blip projection" and "Longitudinal blip projection: the learned cell's size ladder" (grid rule: a method cell of at least 20 characters), and the ladder got its own page (the title rule reads a page's first heading). The manifests keep the run-time names.
 - Eric 2026-11-30 22:39Z paused all work except the release and studies, so the cleverly-tmle PRs wait.
-- Not yet run on the study branch: `nox -s docs` (four edited docs pages).
 
-## Next after the declared run
+## Next (PR stage, after Eric lifts the pause)
 
-Read every gate (reds against `RED_READING`), register, evidence page, `G66` rows, roadmap edit, merge `claude/x99-study-wt` into `claude/project-thread-dg0dco`, docs review (`tests.docs_impact`), open the cleverly-tmle PRs, merge on green CI (merge commits). The last four wait until Eric lifts the pause.
+Merge `claude/x99-study-wt` into `claude/project-thread-dg0dco`; run the full fast suite and `nox -s docs`; `python -m tests.docs_impact --worktree --body-file <draft>` and `python -m tests.prose`; open the cleverly-tmle PRs (bodies `pr-body-1.md` to `-3.md` plus a study PR body); merge on green CI.
 
 ## Open items routed elsewhere
 

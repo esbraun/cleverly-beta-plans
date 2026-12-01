@@ -79,9 +79,9 @@ effects") reads every gate.
 Runner A*i* runs shard *i*:
 
 ```bash
-O=$HOME/x99-main-<i>; mkdir -p $O
+O=$HOME/x99-main-<i>; mkdir -p $O   # $O stays empty: the run guard refuses a non-empty --output
 nohup python tests/canonical/blip_projection/regenerate.py --shard <i>/3 --jobs $L --output $O \
-  > $O/stdout.log 2>&1 &
+  > $O.stdout.log 2>&1 &
 ```
 
 - **Keys.** The first line of `$O/run.log` names the shard's keys. One checkpoint is written per
@@ -152,13 +152,15 @@ Run the two shards one after the other, then merge them on the same runner:
 for i in 1 2; do
   O=$HOME/x99-ladder-$i; mkdir -p $O
   python tests/canonical/blip_projection_ladder/regenerate.py --shard $i/2 --jobs $L --output $O \
-    > $O/stdout.log 2>&1 || break
+    > $O.stdout.log 2>&1 || break
 done
 python tests/canonical/blip_projection_ladder/regenerate.py \
   --merge $HOME/x99-ladder-1 $HOME/x99-ladder-2 --jobs $L --output $HOME/x99-ladder-merged
 ```
 
-Start the whole block under `nohup sh -c '...' &`. The shards expect these checkpoints:
+Start the whole block under `nohup sh -c '...' > $HOME/x99-ladder.nohup.log 2>&1 &`. Keep every
+log outside the output directories: the run guard refuses a non-empty `--output`, and every runner
+of this run hit that with the first version of this brief. The shards expect these checkpoints:
 
 | shard | checkpoints |
 | --- | --- |
