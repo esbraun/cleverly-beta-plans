@@ -41,9 +41,26 @@ No defect is indicated:
 
 The joint learner's interval is therefore conservative by design of its own g heads, not anti-conservative. The supportable claim is "conservative (coverage 0.954 to 0.964 at n = 2000, T = 5)", not "calibrated".
 
-## Confirming test (needs compute, not run)
+## Confirming run (Eric approved 120 draws, 12-01; done 08:12 UTC)
 
-Add one arm, J with K's separately fitted treatment and censoring learners (`LTMLE(joint_learner=..., treatment_learner=..., censoring_learner=...)`, which the joint path already supports). If its SE ratio returns to about 1, the cause is the g heads. At 1,600 draws this costs about 20 CPU-h; 400 draws (about 5 CPU-h) would show a shift of this size.
+The run used 120 draws of the pilot's own seeds (`tests/studies/deep_ltmle_crossfit_confirm.py`, parts on `claude/x94-c` at 0e2c6f01, report in project files `x94/sc-confirm-result/confirm-report.json`). J reproduces the committed pilot rows exactly (max gap 0.0), and no fit failed.
+
+| target | J SE ratio (median) | JG SE ratio (median) | J coverage | JG coverage |
+| --- | --- | --- | --- | --- |
+| risk_always_t3 | 1.187 (1.161) | 1.213 (1.198) | 0.983 | 0.983 |
+| risk_never_t3 | 1.065 (1.024) | 1.001 (0.976) | 0.942 | 0.933 |
+| ate_t3 | 1.036 (0.994) | 1.043 (1.016) | 0.958 | 0.942 |
+| risk_always_t5 | 1.205 (1.128) | 1.100 (0.983) | 0.975 | 0.992 |
+| risk_never_t5 | 1.057 (1.014) | 1.096 (1.015) | 0.933 | 0.983 |
+| ate_t5 | 1.079 (1.036) | 1.105 (1.009) | 0.950 | 0.958 |
+
+Averaged over the six targets, J's SE ratio is 1.105 and JG's is 1.093. Each row's SE ratio carries about ±0.065 of noise at 120 draws.
+
+**Reading:** the network-heads hypothesis is **not confirmed**. Replacing the heads with a smooth, near-correctly specified fitted g leaves the interval about as conservative. The heads explain which draws carry large SEs, but not the excess on average.
+
+The remaining explanation is the standard one. When the initial sequential means are inconsistent (the network's q_error is 0.08 to 0.15) and g is estimated, the plug-in influence-curve variance omits the projection that estimating g removes, so it overstates the variance. K, which declares the true g, is calibrated, as this explanation predicts.
+
+**Conclusion for S-c:** no defect. J's Wald interval is conservative, with coverage 0.954 to 0.964 over 1,600 draws at n = 2000, T = 5. The declared claim is "conservative", not "calibrated". K is calibrated.
 
 ## Open
 
@@ -52,4 +69,4 @@ Eric chose option 1 (05:47 UTC 12-01). The card offered:
 2. Run the primary (about 210 CPU-h).
 3. Stop and keep J's interval experimental, with the measured result recorded.
 
-The declaration stays `diagnose`. Next: Eric decides whether to run the confirming arm, or to declare J's interval conservative on this evidence.
+Done: the diagnosis closes with the conclusion above. Declaring and registering S-c is a cleverly-tmle PR, which waits on Eric's pause.
