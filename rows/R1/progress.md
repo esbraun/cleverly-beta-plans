@@ -284,3 +284,9 @@ Mutation controls (sha256 restore checked): dropping `refuse_propensity` in `ove
   7. `asymmetric_audit.CURRENT` entry and screen row; interval-screen row; `property_differential --bindings` (a subset if slow).
   8. `test_riesz_direct_design.py` seed test in the "own seeds" form used by the other three; update the `riesz_direct.py` docstring status.
   Then docs_impact, `nox -s docs`, open the cleverly-tmle PR from `claude/project-thread-c70nc9` with rows/R1/pr-body.md, admin-merge as a merge commit on green, close row 103.
+
+### All four studies registered, 2026-12-01
+- riesz-direct finished (93/93 property rows pass, 0 failed of 139,200 replicates; 13.7 h wall with one restart) and is registered on the code branch (commits b496b1e8..086f51c4, pushed; head 086f51c4).
+- Support rows RZ01 (binary arm means, ATE, RR, OR), RZ02 (arm mean, outcome MAR) and RZ03 (one covering MTP piece) are added; exemptions removed for riesz-point and riesz-weak-overlap.
+- Open: riesz-regimen keeps its `EXEMPT_STUDIES` entry. A longitudinal support key holds only `engine=('riesz_tmle',)`, so a regimen row would also cover analytic fits and other dictionaries the study did not license. Fix: a `support_options` on RieszLTMLE and the Riesz options in `longitudinal_key` (`src/cleverly/_support.py`), then the regimen row of plan 6.4.
+- Code PR on hold: Eric paused non-release, non-study work (2026-11-30 22:39 UTC). When resumed: fix the regimen support key (above) or ship without it and say so, run docs_impact and `nox -s docs`, open the cleverly-tmle PR from `claude/project-thread-c70nc9` with rows/R1/pr-body.md (update its study list), admin-merge as a merge commit on green, close row 103.
