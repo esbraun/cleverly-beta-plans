@@ -1,21 +1,16 @@
 # X6 progress
 
-## Current state (2026-12-01 10:xx UTC)
+## Current state (2026-12-01 13:5x UTC)
 
-- **Status.** Plan rev 8 (`plan.md`; 1.4 applies the 2026-11-30 nuisance rule). Merged: PRs A to E2,
-  the bootstrap registration (#891) and the exact-event-times bootstrap lesson (#897).
-- **In flight: item 63 registration.** The record landed (cleverly-tmle `claude/x6-bootstrap-runs`
-  @ 046a25ee, run at 9a480a64: 998 of 1,000 fits, 2 withheld inside the bound of 10, coverage
-  0.927 to 0.960, every row meets the primary rule as a reading). Registration is committed on
-  cleverly-tmle `claude/project-thread-jw42il` (record, registry, descriptions, `EXEMPT_STUDIES`,
-  screens, its own page `continuous-survival-bootstrap-cross-fitted.md`, docs, six provenance
-  rows, and a shared negative-control edit in `test_method_evidence.py` that reads reported
-  scenarios in gated form). Left: the "Main merged into `continuous-survival-bootstrap-cross-fitted`
-  after its run" witness section in `tests/canonical/provenance-revisions.md` (refit replicates 0
-  and 171 at 9a480a64 and at main with the cleverly `fit.py` witness pattern of #891; each refit
-  takes about 45 min), then review, PR, merge, TRACKER row 58 and queue row 63.
-- **Next step 2.** Queue item 64 (PR F, `concrete` comparator, local R, not blocking): code on
-  `claude/x6-part-f` @ 9e9f99b9d, running on the laptop. Register when its record lands.
+- **Status.** Plan rev 8. Merged: PRs A to E2, #891 and #897, and #966, the cross-fitted bootstrap
+  record (item 63; reported only; percentile coverage 0.927 to 0.960 on 998 fits; mild cause-2
+  undercoverage shared with Wald).
+- **In flight: PR F, #967** (cleverly-tmle `claude/project-thread-jw42il`; worktree
+  `/home/user/x6-f-reg`, local branch `x6-f-reg`): the `concrete` phase code and its record
+  (128452e39, run at 9e9f99b9d) merged with main, plus the readings on the
+  `continuous-time-survival` evidence page, the index and the roadmap (row (f) leaves the table).
+  P1a and both P3 readings pass; review applied. Left: green CI, merge, then TRACKER row 58 and
+  queue row 64.
 - **Then.** (a2), a corrected first-quartile interval, has no candidate yet (plan 2.1.4, 6). The
   refusals that cite roadmap X6 retarget when the row closes (plan 8.6).
 - **Open decisions.** None.
@@ -237,3 +232,4 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   fast-forwards `claude/x6-part-f` to it before the local run (queue item 64).
 - 2026-12-01: item 63 record landed (046a25ee); registration in progress on cleverly-tmle
   `claude/project-thread-jw42il`.
+- 2026-12-01: #966 merged (item 63 registered). PR F opened as #967 with item 64's record.
