@@ -290,7 +290,31 @@ Re-review 2 (`study-design-review-2.md`: fix first, 0 blockers, 3 majors, 7 mino
 
 - **Q-cf extended pilot at 16,000** (e4f05a65, `qcf16k-extpilot-*`). 2,000 draws in three replicate ranges, merged, with no failure. SE ratios are 0.992-1.031, the largest bias is 0.028 SD, and the joint coverage is 0.9505. No leg is confirmed, and the size rule flags nothing. Step 4 over its 7 rows gives c-hat 0.510 and max c_j 0.561, so no stop fires.
 
-Nothing is running locally.
+- **N-sl cloud pilots** (841cc48c, `nsl-cloud/`). The three runners finished with 0 failed fits:
+  - runner 1: `claude/x99-nsl-pilot-1` @ 1a1d37f7;
+  - runner 2: `claude/x99-nsl-pilot-2` @ f794ec3d;
+  - runner 3: `claude/x99-nsl-pilot-3` @ 17330a0d.
+
+  I copied their outputs in and merged them with `pilot_readings`, which refused nothing. The merge covers 400 and 2,000 replicates, each exactly once. The extended pilot reads:
+  - SE ratios 0.976-1.031 and largest bias 0.041 SD;
+  - joint coverage 0.9455, with no leg confirmed;
+  - mean nuisance RMSEs: node-2 outcome 0.052 ($A_2 = 1$) and 0.055 ($A_2 = 0$), stage-B $b$ part 0.065.
+
+  **Cloud rate:** the smokes ran 48.3-60.8 s a fit. In-run rates were 58-59 s a fit on runner 1 and 63-66 s on runner 2. Runner 3 restarted once, so its stage seconds are not true stage times. All of these are against the 61 s priced, and inside the 76 s gate.
+- **Steps 3 and 4 over all 37 gated rows** (f90e4f32, `declaration-reading/`). The inputs are:
+  - P-cf, K-cf and S-cf at 4,000;
+  - Q-cf and V-cf at 16,000;
+  - N-sl.
+
+  Each has 2,000 paired replicates. No leg of the 80 is confirmed at 1 - 0.01/91: SE ratios are 0.976-1.048 and joint coverages 0.937-0.9505. Step 4 gives c-hat 0.505 (lower bound 0.485, against the 0.6387 stop) and max c_j 0.584, so neither stop fires. **Steps 3 and 4 pass.**
+
+- **N-sl paired oracle diagnostic** (98a79ce4 code, 053db6d9 outputs `nsl-cloud/oracle*`). `LawNOracle` holds law N's exact nuisances as fixed learners, and a design test shows every nuisance column reads 0 under it. It refitted the 2,000 extended-pilot draws on N-sl's fold seeds in 227 s at -n 3. The oracle reads as N-sl does:
+  - SE ratios: oracle 0.975-1.025, N-sl 0.976-1.030;
+  - joint coverage: 0.9455 for both;
+  - SD, oracle over N-sl: 0.985-0.995;
+  - N-sl's SE sits 1.1-1.6% above the oracle's, and the correlation is 0.987.
+
+  N-sl's node-2 intercept bias is +0.035 SD above the oracle's (paired SE 0.0035). That is a learner contribution well inside the 0.10 margin. No row is red, so nothing reads as a learner miss.
 
 **Next** (the remaining PR 4d steps, plan section 8):
 
@@ -299,11 +323,12 @@ Nothing is running locally.
 3. (done) Plan rev 6.6.
 4. (done) Runner brief `runner-brief-nsl-pilot.md` at e4f05a65 (code unchanged since 1e329bae; design and run tests: 83 passed).
 5. (done) Remediation appended to `study-design-review-2.md`; plan rev 6.6 is fully edited (5.3 size rule and Q-cf, 5.6 at 206 CPU-h with contingency).
-6. The coordinator launches the N-sl cloud brief on three runners. Then:
-   - merge the three runners' rows with `--read`;
-   - read steps 3 and 4 over all 37 gated rows, using the extended-pilot rows of P-cf, K-cf and S-cf, `vcf16k-extpilot-*`, `qcf16k-extpilot-*` and N-sl's;
-   - run the paired oracle diagnostic locally;
-   - declare, then run the sharded gated run and the ladder.
+6. (done) N-sl cloud pilots merged; steps 3 and 4 pass.
+7. (done) N-sl's paired oracle diagnostic.
+8. (done) Declared at 08459dcf ("Declare blip-projection (X99 plan rev 6.6)"): the docstring status reads "declared 2026-12-01, not run", and the rev citations read 6.6. A sharded-driver smoke at 08459dcf works structurally: the main merge fails the primary gate at R = 2, as it must; the ladder refuses `--shard 1/1`, so it runs as 2 shards on one runner; the tree stays clean. Runner brief `runner-brief-declared-run.md`: four Sonnet 5.5 medium cloud runners, A1-A3 on `blip-projection` shards 1-3/3 (about 32 CPU-h each, 8-9 h wall) and B on the ladder (about 27 CPU-h, about 7 h).
+9. Next: the coordinator requests the four runners. Then read every gate from `claude/x99-declared-main` and `claude/x99-declared-ladder` (reds against `RED_READING`), and register (plan section 8).
+
+Nothing is running locally.
 
 **Follow-up candidate for the roadmap (minor 7, for the coordinator to route): P-is in-sample variance.** The in-sample cell-means curve under-reads its SE by 3.0-3.5% at n = 4,000. A degrees-of-freedom or leverage correction, with its own theory, tests and fresh pilot streams, is the exit from G66.end_of_study's `experimental` in-sample configuration.
 
