@@ -1,0 +1,36 @@
+X130 A3 pilot: gates (cells B; decisions {'C': 'not summarized', 'B': 'GO', 'B_witnesses': {'P-ok3': 'GO', 'P-ok4': 'GO'}})
+
+B1: {'samples': 30, 'right_signed_fails': 28, 'mean_bias': 0.9798809713020792, 't_interval': [0.8779255737865662, 1.081836368817592], 'cp': (0.7792645984770381, 0.9918218655393437), 'passed': True}
+B4: {'samples': 30, 'right_signed_fails': 28, 'mean_bias': 0.9798809713020792, 't_interval': [0.8779255737865662, 1.081836368817592], 'cp': (0.7792645984770381, 0.9918218655393437), 'passed': True}
+B2_P-ok3: {'samples': 30, 'fails': 0, 'cp': (0.0, 0.11570330822202778), 'se_ratio_fails': 0, 'blind_note': 0, 'sl_weights': {'glm2': 0.085, 'et': 0.03, 'basis': 0.884}, 'passed': True}
+B2_P-ok4: {'samples': 30, 'fails': 0, 'cp': (0.0, 0.11570330822202778), 'se_ratio_fails': 0, 'blind_note': 0, 'sl_weights': {'glm2': 0.823, 'et': 0.177}, 'passed': True}
+B2: {'witnesses': ['P-ok3', 'P-ok4'], 'stopped': [], 'claim': 'flexible-outcome and class-holding witnesses', 'passed': True}
+B3: {'samples': 60, 'fails': 0, 'cp': (0.0, 0.05962949228616691), 'se_ratio_fails': 0, 'blind_note': 0, 'passed': True}
+B5: {'samples': 30, 'fails': 0, 'cp': (0.0, 0.11570330822202778), 'se_ratio_fails': 0, 'blind_note': 1, 'passed': True}
+S6 (SE-ratio verdict): {'passed': None, 'note': "no P-ins reading: S6 needs cell C GO and both cells' results (run.py combine)", 'counted': {'B-P-ok3': {'se_ratio_fails': 0, 'samples': 30, 'cap': 2, 'within_cap': True, 'entry': 'entry0b-B-P-ok3', 'entry_se_ratio': [0.9132033267446812, 0.8851232400609311, 0.9421742399624997]}, 'B-P-ok4': {'se_ratio_fails': 0, 'samples': 30, 'cap': 2, 'within_cap': True, 'entry': 'entry0b-B-P-ok4', 'entry_se_ratio': [0.9767341186070564, 0.9460793904569863, 1.0083821168435838]}, 'B-P-qg': {'se_ratio_fails': 0, 'samples': 60, 'cap': 4, 'within_cap': True, 'entry': 'entry-B-P-qg', 'entry_se_ratio': [0.9351430423355716, 0.9071847367239728, 0.9639629881633563]}}, 'printed_only': {}}
+control c1_B: {'samples': 30, 'right_signed_fails': 0, 'cp': (0.0, 0.11570330822202778), 'detect_pass': False, 'mean_bias': 0.01395570193370601, 't_interval': [-0.006492143331018892, 0.03440354719843091], 'keep_pass': False, 'mean_fraction': 0.011727480616559672, 'shows_effect': True}
+TYPE binary: SHIP confident-fail verdicts
+
+records per arm (total, ok, not ok, failed refits):
+  B-P-mis: 30, 30, {}, 0
+  B-P-mis-main: 30, 30, {}, 0
+  B-P-mis-nopair: 10, 10, {}, 0
+  B-P-ok3: 30, 30, {}, 0
+  B-P-ok4: 30, 30, {}, 0
+  B-P-qg: 60, 60, {}, 0
+  B-P-qg-nopair: 10, 10, {}, 0
+  L2s-P-mis: 30, 30, {}, 0
+  L2s-P-qg: 30, 30, {}, 0
+
+printed:
+  c2_B_plain_fails: 8
+  B-P-mis-nopair: {'samples': 10, 'mean_bias': [0.1302982408451106, -0.08822310894282553, 0.34881959063304674], 'fails': 1, 'right_signed': 1, 'blind_note': 9}
+  B-P-qg-nopair: {'samples': 10, 'mean_bias': [-0.06485623896371034, -0.16755026115272603, 0.03783778322530536], 'fails': 0, 'right_signed': 0, 'blind_note': 9}
+  L2s-P-mis: {'samples': 30, 'mean_bias': [0.5474585456722842, 0.45848655901544016, 0.6364305323291284], 'fails': 5, 'right_signed': 5, 'blind_note': 1}
+  binary_detection_L2s: {'n': 1000, 'samples': 30, 'detected': 5, 'cp': (0.056421696468071485, 0.34721169883414377), 'mean_fraction': (0.8050860965768883, 0.6742449397285882, 0.9359272534251885)}
+  binary_detection_B: {'n': 4000, 'samples': 30, 'detected': 28, 'cp': (0.7792645984770381, 0.9918218655393437), 'mean_fraction': (0.823429387648806, 0.7377525830139212, 0.9091061922836908)}
+  reference_correlation_L2s-P-mis: -0.4075122204735921
+  reference_correlation_L2s-P-qg: -0.5020362759276342
+  reference_correlation_B-P-mis: -0.3183098163220744
+  reference_correlation_B-P-qg: -0.39555294880313774
+  P-qg_drift_L2: {'n1000': (-0.0028204072959554347, -0.08027635091813537, 0.0746355363262245), 'n4000': (-0.10708674372675574, -0.1519718947641414, -0.06220159268937006), 'difference': [-0.1042663364308003, -0.1905379539745296, -0.017994718887070993]}
