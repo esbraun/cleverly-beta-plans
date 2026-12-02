@@ -1,0 +1,2 @@
+cell C and stage 0: /tmp/claude-0/a3c/C/rows/X130/a3-pilot/results
+cell B and stage 0b: /tmp/claude-0/a3c/B/rows/X130/a3-pilot/results
