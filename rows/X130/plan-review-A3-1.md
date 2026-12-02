@@ -557,3 +557,5 @@ new checks behind it are in `a3-sketch/rev2/` (plan section 7.2, about 34 CPU-mi
 | N4 | Adopted | The ideal pass rate is recomputed at the measured `U_n`. 0.927 holds at `U_n = 0`, and the rate is 0 once `U_n/s^2 >= 0.0079` (2.4). |
 | N5 | Adopted | The bootstrap row now says the frozen term is scale-free in SD units, so subsampling changes neither ratio (section 3). |
 | Q1 to Q9 | As the thread decided, or as review 1 advised | Q4: readings only for binary outcomes (Eric, option A), with binary detection measured at `n = 1000` and `4000`. Q2: levels, ATE, ATT, ATC, RR and OR. Q6: `passed` only where a verdict exists. Q9: point binary treatments only. Q1, Q3, Q5, Q7 and Q8 follow this review's table (plan section 11). |
+
+| M3 (rev A3-3 update) | Withholding rule replaced by a note: with `passed` never True, withholding no longer prevents a false certification and would only hide a real fail | plan-A3.md rev A3-3 changelog |

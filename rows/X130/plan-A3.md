@@ -1,6 +1,6 @@
 # X130 Part A3: the reassignment plasmode (plan)
 
-Rev A3-2, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
+Rev A3-3, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
 docs-only change; the cited lines are unchanged). The withdrawn shapes are at `283903c6`
 (`_learned_law.py`, `_learned_plasmode.py`). This file plans A3 only. It does not edit `plan.md`,
 whose rev 27 paragraph withdrew the learned plasmode and asked for this redesign. A3's rule from
@@ -13,7 +13,30 @@ The three principles in `plan.md`'s header frame everything below: users bring a
 own learners, and this tool reads their pipeline without a verdict that a learner is adequate.
 Estimators stay TMLE.
 
-## Changes from A3-1
+## Changelog
+
+- **A3-3** (this revision). It follows the binary-detection research (`a3-binary/report.md`,
+  section 7.3) and the thread's decisions.
+  - `passed` is `False` or `None`, never `True`, for every outcome type. The only verdict is a
+    confident fail (2.4).
+  - Yes/no outcomes report confident fails like continuous ones, on the recommended option of
+    Eric's open card. The earlier readings-only rule is kept as a switch (section 11).
+  - L2's gated cell moves to `n = 4000` (cell B), and L2 at `n = 1000` becomes a printed arm with
+    one false-alarm gate (B5).
+  - `U_n` is documented as conservative by about 22% in SD, with the frozen-outcome parametric
+    bootstrap named as the exact alternative (2.3).
+  - A per-sample resolution sentence of about one estimate-SD is added to the scope sentence and
+    the docs.
+  - Section 3 gains three rejected rows: the paired contrast, log-scale targets and arm levels, and
+    half-sample copies. `cate` stays refused for binary outcomes.
+  - The reference-effect correlation and P-qg's drift with `n` are printed.
+  - M3's withholding becomes a note, a design call that follows from never passing.
+  - The pilot is re-sized to about 26 CPU-h, with the family pass probability recomputed (section 6).
+- **A3-2.** Remediates review 1. Details are in the next section, which is kept as written then.
+  Its binary readings-only rule and its `passed = True` are superseded by A3-3.
+- **A3-1.** The first draft.
+
+## Changes from A3-1 (rev A3-2)
 
 Review 1 (`plan-review-A3-1.md`: amend, then implement; 1 blocker, 5 majors, 7 minors, 5 nits) and
 the thread's decisions on the open questions drive this revision. Its remediation table records
@@ -53,8 +76,9 @@ out-of-fold log loss. The other arm's outcome is imputed by a one-parameter shif
 reference effect for a continuous outcome, and a constant-ratio flip for a binary one. So the
 outcome surface, its noise and the covariate law are the data's own. The truth is an exact finite
 sum over the rows, and every row-indexed declaration stays valid. All three readings add back the
-sample-level variance `U_n` that a conditional design withholds. Continuous outcomes get bias and
-coverage verdicts, subject to the pilot. Binary outcomes get readings only.
+sample-level variance `U_n` that a conditional design withholds. `U_n` is conservative, by about 22%
+in SD on L2. A reading wholly outside its band is reported as a confident fail, on any outcome type,
+subject to the pilot. No reading is ever reported as a pass.
 
 Evidence on the shipped construction (imputed other arm, cross-fitted selected `e`, `R = 400`,
 `n = 1000`):
@@ -64,12 +88,23 @@ Evidence on the shipped construction (imputed other arm, cross-fitted selected `
 | mean bias reading, 12 samples (review 1) | 1.37 (SD 0.46) | 0.42 (SD 0.27) | 0.01 (L1), -0.08 (L2) |
 | confident fails, plain interval | 12 of 12 | 8 of 12 | 5 of 24 (false alarms) |
 | confident fails, with `U_n` | 11 of 12 | 2 of 12 | 0 of 24 (limit-based); 0 of 12 (refit-based, section 7.2) |
+| L2 at `n = 4000` (true 1.22 SD), 20 refits, `R = 200` (section 7.3) | | 1.00 (SD 0.17); 20 of 20 with `U_n` | 0 of 20 with `U_n` (2 of 20 plain) |
 
-`U_n` removes P-qg's false alarms and keeps L1 detection. On L2 at `n = 1000`, detection falls to
-2 of 12, which is why binary outcomes print readings only. Detection also depends on the library
-holding the real propensity's class. Without the pairwise member, selection lands on main terms
-and P-mis reads about 0 (section 7.2, stress arm). The pilot (section 6, about 19.5 CPU-h) decides
-the continuous verdicts and measures binary separation by sample size.
+At `n = 4000` on L2 the binary-detection research's refits (`R = 200`, 20 samples) read P-mis at
+1.00 SD (SD 0.17) against a population-limit truth of 1.22. All 20 were confidently outside with
+`U_n`. P-qg had 0 of 20 false alarms with `U_n`, and 2 of 20 without (section 7.3).
+
+`U_n` removes P-qg's false alarms and keeps detection wherever the misspecification exceeds about
+one estimate-SD. That is the design's per-sample resolution, for any outcome type, because the
+frozen sample error does not shrink in SD units as `n` grows (2.3, item 2). On L2 at `n = 1000`,
+P-mis's true bias is only 0.65 SD, and even an oracle construction detects about half the samples.
+The law limits detection there, not the method.
+
+The tool's only verdict is a confident fail, for every outcome type, and it never reports a pass
+(2.4). Detection also depends on the library holding the real propensity's class: without the
+pairwise member, selection lands on main terms and P-mis reads about 0 (section 7.2, stress arm).
+The pilot (section 6, about 26 CPU-h) gates continuous verdicts on L1 at `n = 1000` and binary
+verdicts on L2 at `n = 4000`.
 
 ## 1. Why the learned plasmode failed, and the constraint every redesign faces
 
@@ -155,7 +190,7 @@ recorded `g` bounds.
 
    A fit that declares a known mechanism uses the mechanism itself, and no selection runs. A user
    may pass one learner, which is cross-fitted the same way, or a library. "Yours" is always
-   cross-fitted and scored, even then, so M3's rule (2.4) can apply. An array of probabilities is
+   cross-fitted and scored, even then, so the blind note (2.4) can apply. An array of probabilities is
    not accepted, because the tool cannot check that it is out of sample (2.5).
 3. **Reference effect.** This is a scalar that sets the size of the imputed shift. It comes from a
    cross-fitted AIPW of the two arm means, `P0_hat` and `P1_hat`, using `e` and a reference outcome
@@ -265,6 +300,15 @@ fit. Review 1 re-derived both identities and confirmed the sign.
    0.20 band, and five times the plain bias interval's half-width (±0.098 SD at `R = 400`). It is
    not a rare false-alarm channel: it is the conditional design's withheld variance, and 2.3's
    next item restores it.
+
+   **Per-sample resolution.** Both `F_n` and the draws' SD scale as `n^{-1/2}`, so in SD units of
+   the estimate the frozen term's SD does not shrink with `n`. A fixed misspecification's signal
+   grows like `sqrt(n)` in the same units. The binary research measured the frozen SD at 0.19
+   (exact) to 0.24 (`U_n`) on L2, and 0.25 for P-mis on L1. A reading is therefore confidently
+   outside the 0.20 band only beyond about 0.6 to 0.7 SD. The design resolves a misspecification
+   of about one estimate-SD per sample, for any outcome type (section 7.3). On L2 at `n = 1000`,
+   P-mis's true bias is 0.65 SD, and even an oracle construction detects 0.49 of samples. At
+   `n = 4000` it is 1.22 SD, and the shipped construction detects 20 of 20 refits.
 3. **The withheld variance `U_n`.** Over draws, `Var(psi_hat | S) ≈ V_c = (1/n^2) sum Var(D*_i | S)`.
    The influence-curve SE squared, `(1/n^2) sum D*_i^2`, has expectation
    `V_c + (1/n^2) sum (E[D*_i | S])^2`. A TMLE solves its estimating equation, so
@@ -298,6 +342,19 @@ fit. Review 1 re-derived both identities and confirmed the sign.
    Section 7.2 checks the result empirically. P-qg's confident fails fell from 4 of 12 to 0 of 12
    (refit-based). P-qg's coverage with the `U_n` jitter was 0.921 (L1) and 0.925 (L2), against its
    real-law 0.925 and 0.919. A unit test checks the identity exactly (T4).
+
+   **`U_n` is conservative, and the exact alternative.** `U_n` treats each row's whole outcome
+   deviation as sample error. But the pipeline's refit absorbs part of it: the outcome learner fits
+   some of the row's own noise, and that part cancels from `b`. On L2 at `n = 1000` the exact
+   frozen SD was 0.181, against 0.243 from `U_n`, so `U_n` overstates by about 22% in SD (section
+   7.3). An attribute-residualized `U_n`, after Abadie et al.'s Lemma 3, did not shrink it.
+
+   The exact alternative is a **frozen-outcome parametric bootstrap**. It redraws the observed
+   outcomes from a fitted outcome law given `(W, A)`, rebuilds the construction on each redraw,
+   refits the pipeline, and takes the spread of the bias reading over redraws as the frozen
+   variance. It costs about 5 times the refits. In the research's engine it lifted L2's detection
+   at `n = 1000` from 0.17 to 0.28. A3 does not build it. The docs name it, and section 11 leaves a
+   later row open. Its conservatism costs detection power, not false alarms.
 4. **What each reading uses `U_n` for.**
    - **Bias.** The half-width is `1.96 sqrt(s^2/R + U_n)`. The bias reading asks about the
      pipeline's systematic error on laws like this sample, the signal. The sample's `bbar` holds
@@ -305,7 +362,10 @@ fit. Review 1 re-derived both identities and confirmed the sign.
      `Delta_n` and covariance parts do not enter `psi_hat - psi_n`, so the interval is
      conservative by `Delta_n + 2 Cov_n(taubar, b)/n`. That is 0 for a continuous unclipped
      outcome. Review 1 asked for `U_n` in all three readings, and the plan keeps one quantity for
-     simplicity, at that stated cost on binary outcomes, which carry no verdict anyway.
+     simplicity, at that stated cost on binary outcomes. On L2, `Delta_n/s^2` was 0.002 to 0.020
+     (review 1), small beside the `b`-spread. Binary outcomes now carry a one-sided verdict, and
+     extra conservatism costs them only detection power. Separately, `U_n` overstates the frozen
+     variance itself (item 3).
    - **SE ratio.** The ratio is `mean SE / sqrt(s^2 + U_n)`.
    - **Coverage.** On draw `r` the truth is jittered as `psi_n + sqrt(U_n) Z_r`, with `Z_r` from the
      test's own seed stream. A draw counts as covered when
@@ -361,53 +421,61 @@ These are per test, with no generators.
 
 Each reading states one of three places: inside, not shown inside, or outside (`_band_place`).
 
-**Which readings carry a verdict.**
+**The verdict is one-sided: a confident fail, never a pass** (decided in the thread, 2026-12-02,
+from Eric's standing principle that no tool prints a verdict that a learner is adequate). It
+applies to every outcome type. The thread's recommended option on Eric's open card is that
+yes/no outcomes report a confident fail whenever the data support one, so there is no
+binary-specific readings-only rule. Section 11 gives the switch back.
 
-- **Binary outcomes:** none. All three readings print with their places described as readings, and
-  `passed` is `None`. Eric chose this (option A, 2026-12-02). The pilot measures how detection grows
-  from `n = 1000` to `4000` (section 6), so the docs can say at what size binary readings start to
-  separate.
-- **Continuous outcomes:**
-  - **Bias and coverage carry a verdict unless the reading is structurally blind (M3).** It is blind
-    when the chosen learner is "yours", or "yours" lies within one paired SE of the chosen log loss.
-    In that case `b ≈ 0` for every outcome model, and an inside place would amount to a verdict on
-    the outcome learner. The readings print with the text: "the generated propensity is one your
-    propensity model already fits, so this reading cannot see your outcome model; read the
-    outcome-only line."
-  - **The SE ratio carries a verdict only if the pilot's S6 holds** (section 6). Otherwise it is a
-    reading, and the summary points to the X129 full-refit bootstrap for the SE question.
-- **`passed`** is set only when the bias reading carries a verdict. It is then true when every
-  verdict-carrying reading lies inside its band, and false otherwise. Elsewhere it is `None` (the
-  thread's decision on Q6).
+- A reading that carries a verdict and lies wholly **outside** its band is a confident fail. Its
+  text says what kind: bias above or below the band, the SE short or long, coverage low or high.
+- **Inside** and **not shown inside** are printed as places, and they are never called a pass. An
+  inside bias reading needs `U_n/s^2 < 0.0079` at `R = 400` (from `1.96 sqrt(1/R + U_n/s^2) <
+  0.20`). That needs `b` to be nearly constant, which in practice means a propensity that nearly
+  reproduces `e`. That is exactly when the bias reading cannot see the outcome model, so an inside
+  place carries no information about the outcome learner.
+- **`passed`** is `False` when any verdict-carrying reading is confidently outside its band, and
+  `None` otherwise. It is never `True`, for any outcome type.
+- **Bias and coverage** carry a verdict on every outcome type, subject to the pilot's gates for that
+  type (section 6). If a type's gates fail, its readings print with no verdict, and `passed` is
+  `None` for it.
+- **The SE ratio** carries a verdict only if the pilot's S6 holds. Otherwise it is a reading, and
+  the summary points to the X129 full-refit bootstrap for the SE question.
 
-  The thread decided Q6 without one consequence of `U_n`, which section 11 raises for Eric. The
-  bias interval can be shown inside the ±0.20 band only when `1.96 sqrt(1/R + U_n/s^2) < 0.20`,
-  that is, when `U_n/s^2 < 0.0079` at `R = 400`. That needs `b` to be nearly constant, which in
-  practice means a propensity that nearly reproduces `e`: the blind case. M3's tie rule catches
-  the usual form of it, "yours" in or close to the chosen class. A pipeline whose propensity
-  recovers `e` closely while scoring more than one paired SE worse can still pass blind.
+**When your own propensity learner is selected (M3, now a note).** In A3-2, bias and coverage
+carried no verdict when the chosen learner was "yours", or "yours" lay within one paired SE of the
+chosen log loss. The reason was that a guaranteed inside place would read as a pass. With no pass
+in the vocabulary, that reason is gone. A confident fail in the blind case is still evidence of a
+problem, for example a coverage fail from a short SE. So A3-3 keeps the readings' verdicts there.
+It replaces the withholding with a note printed on the bias and coverage readings: "the generated
+propensity is one your propensity model already fits (`yours_tied`), so the bias reading cannot
+see your outcome model; read the outcome-only line, and do not read the absence of a fail as
+reassurance." The selection table still prints the paired SEs. This is a design call made here,
+and section 11 lists it for the thread.
 
-**The ideal pass rate** (N4) is recomputed with `U_n`. A3-1's 0.927 was rev 26's figure at
-`V_T = 0`, `R = 400`. That is the continuous case with `g_hat = e`, where `U_n = 0`, and it still
-holds there. The implementation computes it at the test's measured `U_n/s^2` and prints its own
-figure. It falls to 0 once `U_n/s^2 >= 0.0079`, because the bias reading can then never be shown
-inside.
+**The ideal false-fail rate** (replacing A3-2's ideal pass rate, N4). The implementation computes,
+from the bands alone, the probability that a pipeline with `g_hat = e`, no bias and a calibrated SE
+shows a confident fail on any verdict-carrying reading, at the test's `R` and measured `U_n/s^2`,
+and it prints that figure. At `R = 400` it is below 0.001: each reading would have to sit about 6
+of its own SDs beyond its band edge.
 
 **Descriptive lines**, which carry no verdict:
 
 - *Outcome-only bias.* The mean over draws of the refit's untargeted plug-in
   `(1/n) sum (Q_hat_1 - Q_hat_0)`, less `psi_n`, in SD units with its interval. It reads what the
   outcome learner leaves for targeting to correct, and it is not blind when the propensity learner
-  recovers `e`. A flexible learner's plug-in is biased at first order, so it has no band. In
-  section 7.2's stress arm it read -0.33 to -0.06 SD for P-mis on L1, so it does not reliably
-  flag a misspecified outcome model either.
+  recovers `e`. A flexible learner's plug-in is biased at first order, so it has no band. It does
+  not reliably flag a misspecified outcome model either. In section 7.2's stress arm it read -0.33
+  to -0.06 SD for P-mis on L1. In the binary research's engine stress arm it read -0.19 SD against
+  a real-law +0.47 (section 7.3).
 - *Propensity recovery.* The mean over draws of the root mean square of `g_hat - e`, and
   `1 - mean (g_hat - e)^2 / Var_n(e)`, the share of `e`'s variation the pipeline recovered.
-- *Withheld variance.* `U_n / s^2`, split into its `Delta_n` and `b`-spread parts.
+- *Withheld variance.* `U_n / s^2`, split into its `Delta_n` and `b`-spread parts, with the note
+  that `U_n` is conservative (2.3, item 3).
 - *The propensity selection table:* each learner's out-of-fold log loss on the real treatment,
-  its paired SE against the chosen learner, the chosen one, the "yours" row, and the share of `e`
-  at the clip.
-- The reference effect, and the count of failed refits.
+  its paired SE against the chosen learner, the chosen one, the "yours" row and `yours_tied`, and
+  the share of `e` at the clip.
+- *The reference effect* (`tau_hat`, or `P0_hat` and `P1_hat`), and the count of failed refits.
 
 ### 2.5 Why each construction choice (and the alternatives inside the design)
 
@@ -435,7 +503,7 @@ inside.
   claimed honestly is "the structure your data show". Out-of-fold log loss is the proper scoring
   rule for that claim. At `n = 1000` the differences between members are close to their noise:
   paired SEs are 0.007 to 0.015 against gaps of 0.007 to 0.08 (section 7.2), so the table prints
-  them. If "yours" wins or ties, M3 withholds the verdict. A convex Super Learner combination was
+  them. If "yours" wins or ties, the readings carry the blind note (2.4). A convex Super Learner combination was
   considered and rejected: it averages members and smooths `e`, which weakens detection (review 1,
   Q8), and its weights are less readable. Discrete selection keeps the winner's structure.
 - **Impute the other arm, rather than keep `Y` as `Y~(0)`.** Keeping `Y_i` as both potential
@@ -459,7 +527,17 @@ inside.
     a noisy fitted shape and `Delta_n > 0`.
 
   The pilot runs `effect="cate"` as a printed arm under a declared switch rule (section 6,
-  Q1 in section 11).
+  Q1 in section 11). For binary outcomes `cate` stays refused. The binary research found that
+  fitted latent couplings detect P-mis on L2 at `n = 1000` in 0.05 of samples, against 0.17 for
+  the thin and flip (section 7.3). A coupling built on the true surfaces reached 0.25, but those
+  surfaces are unavailable.
+- **The binary imputation's residue follows the reference effect.** On L2 the bias reading
+  correlates with the cross-fitted reference effect `P1_hat - P0_hat` at -0.55 for P-mis and -0.47
+  for P-qg (section 7.3). The imputation's residue moves with the reference's own estimation
+  error. That error shrinks with `n`, but in SD units a fixed residue grows like `sqrt(n)`. The
+  engine put P-qg's mean at -0.06, -0.05 and -0.10 SD at `n = 1000`, 2000 and 4000. The pilot and
+  the study print both quantities (section 6). The thin and flip still keeps 69% of P-mis's true
+  bias at `n = 1000`, and 81% at `n = 4000`.
 - **Arm-specific noise is not kept (m5).** For a continuous outcome both potential outcomes share
   one deviation, `nu_0i = nu_1i`, so `Var(Y~(1) | W) = Var(Y~(0) | W)`. The two potential outcomes
   are perfectly correlated within a unit, and arm-specific noise is averaged across the arms. That
@@ -488,10 +566,12 @@ inside.
 > law. The generated law has no unmeasured confounding; its effect heterogeneity is the reference
 > effect's, and for a binary outcome it follows the propensity; the two potential outcomes share
 > one noise term, so arm-specific noise is not kept. The intervals include the variation that comes
-> from this sample's own outcomes. A reading whose interval lies wholly outside its band is strong
-> evidence of a problem on a law like your data; a reading not shown inside its band is common
-> even for a valid pipeline. Neither a pass nor the size of a reading bounds your pipeline's error
-> on the real law.
+> from this sample's own outcomes, so a misspecification smaller than about one standard deviation
+> of your estimate is usually not shown confidently, which is typical of binary outcomes at
+> moderate sample sizes. A reading whose interval lies wholly outside its band is reported as a
+> confident fail and is strong evidence of a problem on a law like your data. The check never
+> reports a pass: a reading inside or near its band says nothing about whether your learners are
+> adequate, and the size of a reading does not bound your pipeline's error on the real law.
 
 What it cannot show, item by item, for `methods-learners.md` and `validation-methods.md`:
 
@@ -507,9 +587,12 @@ What it cannot show, item by item, for `methods-learners.md` and `validation-met
 5. Unmeasured confounding, positivity worse than the clip, and the real effect.
 6. The readings are conditional on the fitted rows. `U_n` restores the variation between samples
    to first order (2.3).
-7. Bias smaller than the band plus the interval's half-width. On L1 with P-mis's propensity, the
-   half-width with `U_n` was 0.41 to 0.78 SD (review 1). So a bias is shown confidently only beyond
-   about 0.6 to 1.0 SD for such a pipeline.
+7. **Resolution.** Bias smaller than the band plus the interval's half-width, about one
+   estimate-SD per sample, for any outcome type (2.3, item 2). On L1 with P-mis's propensity, the
+   half-width with `U_n` was 0.41 to 0.78 SD (review 1). On L2 it was 0.39 to 0.48 SD at
+   `n = 4000` (section 7.3). So a bias is shown confidently only beyond about 0.6 to 1.0 SD for such
+   a pipeline. Binary outcomes at moderate `n` often fall below that.
+8. **A pass.** The check reports confident fails only (2.4).
 
 ## 3. Rejected alternatives
 
@@ -522,8 +605,11 @@ What it cannot show, item by item, for `methods-learners.md` and `validation-met
 | Bootstrap or `m`-out-of-`n` resampling of rows, to get superpopulation draws | A bootstrap duplicates rows across folds, and with the real outcome kept, a copy carries the row's own noise: memorizing learners are flattered (`plan.md` 2.1's reason). Subsamples of `m < n` change the pipeline's `n`. In SD units the frozen term is scale-free (2.3, item 2), and so is the signal-to-noise ratio of the bias reading, so subsampling changes neither ratio and gains nothing. |
 | Worst case over propensities in a likelihood confidence set | The adversarial direction is the outcome residual itself, an overfit. A smoothness ball makes it a residual test. It is not a reading of the pipeline's error, and its size has no calibration. |
 | Negative-control outcomes or exposures | They need a variable the user knows to be unaffected, so they cannot be a default. They could be a later, separate check. |
-| (c) Readings only, with no bands | Adopted for binary outcomes (Eric's choice), for blind cases (M3), and for the SE ratio if S6 fails. Continuous bias and coverage keep their bands only if the pilot passes. |
-| Widen only by the frozen scale, `b`-spread alone, in the bias interval | It is exact for the bias reading. The thread asked for one `U_n` in all three readings, so the plan uses `U_n`, which equals it for continuous outcomes, the only ones with verdicts. On binary outcomes `U_n` is conservative by `Delta_n + 2 Cov_n/n` (2.3, item 4), and they carry no verdict. |
+| (c) Readings only, with no bands | Adopted for the descriptive lines, and for the SE ratio if S6 fails. The banded readings keep a one-sided verdict, a confident fail, where the pilot's gates for the outcome type hold. A3-2's binary readings-only rule is now a switch (section 11). |
+| Paired contrast with a reference pipeline: read the user's estimate minus a reference pipeline's on the same draws (binary research, option b) | It cancels no frozen error: the contrast's SD was 0.16 to 0.19, the same as a single reading's. What it identifies is a disagreement between two outcome learners, which is a ranking of learners, against principle 3. The reference's own error shifts the valid P-qg by -0.18 SD, and the shift grows with `n` (section 7.3). |
+| Read log-RR, log-OR or the arm levels instead of the ATE, or add a sign test or a one-sided test, to gain power on binary outcomes (option c) | No gain. The log scales read 0.44 and 0.45, against 0.45 for the ATE, with the same frozen term. The arm levels carry `sqrt(U_n)` of 0.5 to 0.6. A sign test has nothing to work with, because one sample shares one frozen term. A one-sided test detects only 0.17 to 0.23 at `n = 1000`. The shipped targets are still read on their own scales (2.3); they are not used as a power device. |
+| Half-sample copies, cross-fitting the construction, or a jackknife, to remove the frozen term (option a) | With continuous `W`, `sum c_i Y_i` is the only estimator unbiased for every outcome surface, and its variance is the frozen term. So no rearrangement of the rows removes it. Half-sample copies also halve the pipeline's `n`. The frozen term can only be measured, by `U_n` (conservative) or by the frozen-outcome bootstrap (exact, about 5 times the refits; 2.3, item 3). |
+| Widen only by the frozen scale, `b`-spread alone, in the bias interval | It is exact for the bias reading's target. The thread asked for one `U_n` in all three readings. For continuous outcomes `U_n` equals the `b`-spread. On binary outcomes `U_n` is conservative by `Delta_n + 2 Cov_n/n` (2.3, item 4). On L2, `Delta_n/s^2` was 0.002 to 0.020, small beside the 22% overstatement that both share (2.3, item 3). The exact fix for both is the frozen-outcome bootstrap, not the `b`-spread alone. |
 
 ## 4. Public API (relative to `283903c6`)
 
@@ -568,7 +654,7 @@ class PropensitySelection:
     log_loss: tuple[float, ...]
     paired_se: tuple[float, ...]  # SE of each member's log-loss difference from `chosen`
     chosen: str
-    yours_tied: bool  # "yours" chosen, or within one paired SE of the chosen loss (M3)
+    yours_tied: bool  # "yours" chosen, or within one paired SE of the chosen loss (blind note)
     clipped_share: float
 ```
 
@@ -577,10 +663,10 @@ class PropensitySelection:
   `CHECKPOINTED_TESTS`, `_planned_refits`, and the vocabulary. The planned refits are `R`, plus the
   selection's `5 K` fits and the reference's `2 K`.
 - It returns one `RefutationTest` whose readings carry no generator label. Its `extras` hold the
-  descriptive lines of 2.4, and `scope_sentence` holds 2.6. Its `passed` follows 2.4: a bool only
-  when the bias reading carries a verdict, and `None` otherwise. That includes every binary outcome
-  and every case where `yours_tied` holds. Each reading records whether it carries a verdict, and
-  why not when it does not.
+  descriptive lines of 2.4, and `scope_sentence` holds 2.6. Its `passed` follows 2.4. It is `False`
+  when a verdict-carrying reading is confidently outside its band, and `None` otherwise. It is
+  never `True`. Each reading records whether it carries a verdict, and why not when it does not.
+  Readings record the blind note when `yours_tied` holds.
 - `result.diagnostics.learners(checks=(..., "reassignment"), n_replicates=400)`: an opt-in check
   that replaces the withdrawn `plasmode` check, with `planned_fits` shown first.
 - `band_readings(..., withheld_variance: float = 0.0, jitter_seed: int | None = None)`, replacing
@@ -620,216 +706,262 @@ class PropensitySelection:
   none. It has `INVALID_DECLARATION`, `DIFFERENT_ESTIMAND`, `IMPLEMENTATION_GAP`, `INFERENCE_GAP`
   and `API_REDIRECTION`. `INVALID_DECLARATION`'s enum text covers a fit that "cannot run on the
   declared sample or design", which is this case. Adding a reason is outside A3.
-- **`effect` other than "constant", "cate" or 0.0, or "cate" on a binary outcome:**
-  `INVALID_DECLARATION`.
+- **`effect` other than "constant", "cate" or 0.0:** `INVALID_DECLARATION`.
+- **`effect="cate"` on a binary outcome:** `IMPLEMENTATION_GAP`, X130. Text: "a fitted effect for a
+  binary outcome needs a coupling of the two potential outcomes; the fitted couplings tried lost
+  most of the reading's sensitivity, so A3 imputes binary outcomes with the constant-ratio flip
+  only." A3-2 used `INVALID_DECLARATION`. This is a well-posed request that A3 does not build, so
+  the gap reason fits.
 - **A library member without `predict_proba`:** `INVALID_DECLARATION`, the withdrawn code's text.
 - **Fewer than `_MINIMUM_BAND_DRAWS` replicates:** refused. Between that and `minimum_draws`, the
   readings print at `L1`, as today.
 
 ## 6. The separating pilot (declared before any study)
 
-**Purpose.** On the continuous law, decide whether the bias and coverage verdicts ship. They ship
-if the readings separate P-mis from valid pipelines and keep a substantial part of P-mis's error.
-The pilot also decides whether the SE ratio gets a verdict (S6). On the binary law, it measures
-readings only, with no gate, at `n = 1000` and `n = 4000`.
+**Purpose.** For each outcome type, decide whether the bias and coverage verdicts ship. A verdict
+here is a confident fail, never a pass (2.4). The verdicts ship if the readings separate P-mis from
+valid pipelines, keep a substantial part of P-mis's error, and rarely fail a valid pipeline. The
+pilot also decides whether the SE ratio gets a verdict (S6).
+
+**Cells.**
+
+- **Cell C (continuous):** L1 at `n = 1000`, gated.
+- **Cell B (binary):** L2 at `n = 4000`, gated. The binary research (section 7.3) shows that on L2
+  at `n = 1000` the law limits detection, not the method: P-mis's true bias is 0.65 SD, and even an
+  oracle construction detects 0.49 of samples. At `n = 4000` the true bias is 1.22 SD, comparable
+  to L1's 1.62 at `n = 1000`.
+- **L2 at `n = 1000`:** a readings arm. It is printed, except for one false-alarm gate (B5).
+  Confident fails are reported at every `n`, so a binary false-alarm rate at the smaller size is
+  worth gating, and P-qg makes that cheap.
 
 **Laws.** L1 (continuous) and L2 (binary, `c1 = 0.5` as phase 0 chose), from
-`tests/studies/_learner_assessment_laws.py`, unchanged. Verdict cells are on L1 at `n = 1000`.
-L2 is read at `n = 1000` and `4000`.
+`tests/studies/_learner_assessment_laws.py`, unchanged.
 
 **Pipelines.**
 
-- **P-ok, P-mis and P-ins:** as declared (`PIPELINES`). True values come from phase 0: P-mis's bias
-  is 1.62 SD on L1 and 0.68 SD on L2, and P-ins's SE ratio is 0.577 and 0.569.
+- **P-ok, P-mis and P-ins:** as declared (`PIPELINES`). True values from phase 0: P-mis's bias is
+  1.62 SD on L1 and 0.68 SD on L2 at `n = 1000`, and P-ins's SE ratio is 0.577 on L1. P-mis's true
+  bias on L2 at `n = 4000` is 1.22 SD as a population limit (`a3-binary/truth_L2.txt`). The entry
+  step measures it by direct simulation, and B4 uses the measured value.
 - **P-qg:** P-par's outcome learner on L1's own basis (least squares on L1, logistic on L2), with
-  P-mis's main-terms logistic propensity. Review 1's direct simulation (1000 draws) puts every
-  reading inside its band on both laws: bias -0.009 and -0.013, SE ratio 0.935 and 0.905,
-  coverage 0.925 and 0.919. The pilot re-runs entry at `R = 2000` per law.
-- **P-ok2 (new, M1):** P-ok's outcome Super Learner with
+  P-mis's main-terms logistic propensity. Review 1's direct simulation (1000 draws, `n = 1000`)
+  puts every reading inside its band on both laws: bias -0.009 and -0.013, SE ratio 0.935 and
+  0.905, coverage 0.925 and 0.919.
+- **P-ok2 (M1):** P-ok's outcome Super Learner with
   `HistGradientBoostingClassifier(max_depth=2, max_iter=100, learning_rate=0.1, min_samples_leaf=40,
-  early_stopping=False)` as its propensity. That is a flexible propensity outside the library's
-  selected class: in section 7.2 the shallow booster was never within one paired SE of the
-  pairwise member (z 1.8 to 4.9). So M3 never withholds its verdict.
-  - Entry: its direct simulation (`R = 2000` per law at `n = 1000`) puts the bias and coverage
-    readings' 95% intervals inside their bands. Its SE ratio is recorded.
-  - If it fails entry on L1, the pilot stops before any reassignment fit, and the result goes to the
-    thread. A3 has no other flexible valid witness.
+  early_stopping=False)` as its propensity. That is a flexible propensity outside the selected
+  class: in section 7.2 it was never within one paired SE of the pairwise member (z 1.8 to 4.9).
+- **Entry** (direct simulation, `R = 2000` per cell, before any reassignment fit):
+  - P-ok2 and P-qg on L1 at `n = 1000`, and on L2 at `n = 4000`;
+  - P-qg on L2 at `n = 1000`;
+  - P-mis on L2 at `n = 4000`, for B4's truth.
 
-**M3 in the pilot.** P-ok's "yours" is the library's pairwise member, which is always chosen, so P-ok
-never carries a bias or coverage verdict. It runs as a printed check that M3 withholds every
-verdict. P-ok2 is the false-alarm witness. P-mis's and P-qg's "yours" is main terms. It tied the
-chosen learner in 1 of 20 selection checks (section 7.2). Such samples carry no verdict, and
-section 6's events count them as described below.
+  P-ok2 and P-qg enter a cell if their bias and coverage readings' 95% intervals lie inside the
+  bands there. Their SE ratios are recorded. If P-ok2 fails entry in a cell, that cell stops and the
+  result goes to the thread. A3 has no other flexible valid witness.
+
+**P-ok** is printed on L1. Its "yours" is the always-chosen pairwise member, so it carries the
+blind note on every sample (2.4). It is a structurally easy false-alarm case, and a check that
+the note is wired.
 
 **Samples.** The real samples are `draw_law(law, n, seed)`, with fresh seeds under the stream label
-`a3-pilot`, disjoint from phase 0, Part A, review 1 and this plan's checks. A smoke never touches
-them. `draw_law` draws `(W, A)` before the outcome, so L1 and L2 share `(W, A)` for a seed. The two
-laws therefore get disjoint seed blocks. Each gated pipeline also gets its own block, so the gates
-are independent given their rates and the family probability is a product:
+`a3-pilot`. They are disjoint from phase 0, Part A, review 1, this plan's checks and the binary
+research, and a smoke never touches them. `draw_law` draws `(W, A)` before the outcome, so L1 and L2
+share `(W, A)` for a seed. Each cell, and each gated pipeline within a cell, therefore gets its own
+seed block. The gates are then independent given their rates, and each family probability is a
+product.
 
-- L1: block P-mis (30 samples), block P-ok2 (30), block P-qg (60).
-- L2: one block of 30 samples at `n = 1000` and one of 30 at `n = 4000`.
+On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip `5/(sqrt(n) log n)`
+(the fits' recorded `g` bounds), and `R = 400`.
 
-On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip
-`5/(sqrt(n) log n)` (the fits' recorded `g` bounds), and `R = 400`.
+**Arms.**
 
-**Arms (L1, `n = 1000`).**
+| cell | arm | pipeline and samples | role |
+| --- | --- | --- | --- |
+| C | G1, G4 | P-mis, its block of 30 | gates |
+| C | G2 | P-ok2, its 30 | gate |
+| C | G3 | P-qg, its 60 | gate |
+| C | S6 | P-ins, the first 10 of P-mis's block | decides the SE ratio's verdict |
+| C | P-ok | first 10 of P-ok2's block | printed |
+| C | stress | P-mis and P-qg with the library minus pairwise, first 10 of their blocks | printed (M2) |
+| C | leak | P-qg and P-ok with in-sample boosting `e`, first 10 | printed, with a declared prediction |
+| C | cate | P-mis, P-qg and P-ok2 with `effect="cate"`, first 10 | printed, under Q1's switch rule |
+| C | other targets | P-mis and P-qg fitted for the ATT and for `E Y(1)`, first 10 | printed |
+| C | (c1) | P-mis with `e` forced to cross-fitted main terms, its 30 | control |
+| C | (c2) | P-qg's G3 fits read without `U_n` | control |
+| B | B1, B4 | P-mis, its 30 | gates |
+| B | B2 | P-ok2, its 30 | gate |
+| B | B3 | P-qg, its 60 | gate |
+| B | stress | P-mis and P-qg with the library minus pairwise, first 10 | printed |
+| B | (c1) | P-mis with `e` forced to main terms, its 30 | control |
+| B | (c2) | P-qg's B3 fits read without `U_n` | printed (below) |
+| L2, `n = 1000` | B5 | P-qg, its 30 | gate |
+| L2, `n = 1000` | detection | P-mis, its 30 | printed |
 
-| arm | pipeline and samples | role |
-| --- | --- | --- |
-| G1 | P-mis, its 30 | gate |
-| G2 | P-ok2, its 30 | gate |
-| G3 | P-qg, its 60 | gate |
-| G4 | P-mis, its 30 (same fits as G1) | gate |
-| S6 | P-ins, the first 10 of P-mis's block | decides the SE ratio's verdict |
-| P-ok | first 10 of P-ok2's block | printed: M3 withholds all its verdicts |
-| stress | P-mis and P-qg with the library minus pairwise, first 10 of their blocks | printed (M2) |
-| leak | P-qg and P-ok with in-sample boosting `e`, first 10 of their blocks | printed, with a declared prediction |
-| cate | P-mis, P-qg and P-ok2 with `effect="cate"`, first 10 of their blocks | printed, under Q1's switch rule |
-| other targets | P-mis and P-qg fitted for the ATT and for the treated level `E Y(1)`, first 10 of their blocks | printed |
-| (c1) | P-mis with `e` forced to cross-fitted main terms, its 30 | control |
-| (c2) | P-qg's G3 fits read without `U_n` | control |
-
-**Arms (L2, readings only).** P-mis and P-qg on all 30 samples at `n = 1000`; P-ok2, P-ok and the
-stress arm on the first 10. P-mis on the 30 samples at `n = 4000`. Nothing gates.
+The report recommended `O = 10` for the `n = 1000` readings arm. This plan uses 30 each, because
+P-qg's 30 carry B5 and P-mis's 30 give the docs a detection share with a usable interval. Together
+they cost about 0.5 CPU-h.
 
 **Events.** A *confident fail* is a reading whose 95% interval, with `U_n`, lies wholly outside its
 band. It is *right-signed* for P-mis when it is the bias above its band or coverage below its band.
-The verdict cells count only bias and coverage. The SE ratio's confident fails are counted
-separately for S6. A sample whose verdict M3 withholds counts as a non-detection for P-mis and as
-no false alarm for P-qg and P-ok2. For the arms that carry no verdict, the same places are printed
-as readings.
+The gates count bias and coverage. The SE ratio's confident fails are counted separately for S6.
+The blind note (2.4) does not change what is counted.
 
-**Gates** (L1 only). Clopper-Pearson two-sided 95% bounds.
+**Gates.** Clopper-Pearson two-sided 95% bounds.
 
-- **G1, detection.** P-mis's right-signed confident fails reach at least 21 of 30 (lower bound
-  0.506).
-- **G2, false alarms on a flexible valid pipeline.** P-ok2 has at most 2 of 30 confident fails
-  (upper bound 0.221).
-- **G3, false alarms on a doubly robust valid pipeline.** P-qg has at most 4 of 60 (upper bound
-  0.162).
-- **G4, the error is kept, not just flagged.** P-mis's mean bias reading over its 30 samples has a
-  95% t-interval whose lower end is at least one third of its true bias: 0.54 SD. The fraction,
-  with its interval, is printed and goes into the docs. The docs never claim it bounds the bias.
-- **S6, the SE ratio** (not in the family). The SE ratio carries a verdict only if all three hold:
-  - P-ins's SE-ratio reading lies wholly below its band in at least 7 of 10 samples;
-  - P-ok2's SE-ratio confident fails stay within G2's cap of 2 of 30;
-  - P-qg's SE-ratio confident fails stay within G3's cap of 4 of 60.
+| gate | cell | rule | bound |
+| --- | --- | --- | --- |
+| G1 | C | P-mis has at least 21 of 30 right-signed confident fails | lower 0.506 |
+| G2 | C | P-ok2 has at most 2 of 30 confident fails | upper 0.221 |
+| G3 | C | P-qg has at most 4 of 60 | upper 0.162 |
+| G4 | C | P-mis's mean bias reading has a 95% t-interval lower end of at least one third of 1.62, that is, 0.54 SD | |
+| B1 | B | P-mis has at least 21 of 30 right-signed confident fails | lower 0.506 |
+| B2 | B | P-ok2 has at most 2 of 30 | upper 0.221 |
+| B3 | B | P-qg has at most 4 of 60 | upper 0.162 |
+| B4 | B | P-mis's mean bias reading has a t-interval lower end of at least one third of its measured true bias (about 0.41 SD) | |
+| B5 | L2, `n = 1000` | P-qg has at most 2 of 30 | upper 0.221 |
 
-  Otherwise the SE ratio ships as a reading, and its summary routes the SE question to X129 tool 2
-  (the full-refit bootstrap). Advani et al. sec. 5.1 found a plain bootstrap at least as good as an
-  empirically calibrated simulation for variances (Kendall's tau 0.883, against 0.767 and 0.812).
-  P-ins is printed with and without `U_n`.
+**S6, the SE ratio** (outside both families). The SE ratio carries a verdict, for every outcome
+type, only if all three hold:
 
-S3 (separation) is dropped. A G1 lower bound of at least 0.506 always exceeds a G2 upper bound of
-at most 0.221, so S3 is implied.
+- P-ins's SE-ratio reading lies wholly below its band in at least 7 of 10 samples (cell C);
+- P-ok2's SE-ratio confident fails stay within the G2 and B2 caps;
+- P-qg's SE-ratio confident fails stay within the G3 and B3 caps.
 
-**Pass probabilities.** Each gate's probability is binomial at the stated rate. The family is G1
-and G2 and G3 and G4, a product because the blocks are disjoint. G1's rate is the detection rate
-times the share of samples M3 leaves a verdict (19 of 20 in section 7.2, taken as 0.95). G4 shares
-G1's fits. It is near certain, so treating it as independent does not move the product.
+Otherwise the SE ratio ships as a reading, and its summary routes the SE question to X129 tool 2
+(the full-refit bootstrap; Advani et al. sec. 5.1). P-ins is printed with and without `U_n`.
 
-| gate | evidence in hand | P(pass) at assumed rates | P(pass), pessimistic | predictive from evidence (Jeffreys) |
+S3 (separation) stays dropped: a detection lower bound of at least 0.506 always exceeds a
+false-alarm upper bound of at most 0.221.
+
+**Pass probabilities.** Each gate's probability is binomial at the stated rate. The blind note
+withholds nothing, so detection is not discounted by a verdict share, as A3-2's G1 was. G4 shares
+G1's fits, and B4 shares B1's. Both are near certain, so treating them as independent does not move
+the product.
+
+| gate | evidence in hand | P(pass), assumed rates | P(pass), pessimistic | predictive (Jeffreys) |
 | --- | --- | --- | --- | --- |
-| G1 | 11 of 12 detected with `U_n` (review 1, limit-based) | 0.99 (detection 0.90) | 0.95 (detection 0.85) | 0.88 |
-| G2 | P-ok2 0 of 3 at `R = 100` (section 7.2) | 0.94 (rate 0.03) | 0.81 (rate 0.05) | 0.56 |
-| G3 | P-qg 0 of 18 on L1 (12 limit-based, 6 refit-based) | 0.97 (rate 0.03) | 0.82 (rate 0.05) | 0.89 |
-| G4 | mean 1.37, SD 0.46 over 12: t-lower at `O = 30` near 1.20 | about 1 | about 1 | about 1 |
-| **family** | | **0.90** | **0.63** | **0.44** |
+| G1 | 11 of 12 detected with `U_n` (review 1) | 1.00 (detection 0.90) | 0.99 (0.85) | 0.95 |
+| G2 | P-ok2 0 of 3 on L1, `R = 100` | 0.94 (false alarms 0.03) | 0.81 (0.05) | 0.56 |
+| G3 | P-qg 0 of 18 on L1 | 0.97 (0.03) | 0.82 (0.05) | 0.89 |
+| G4 | mean 1.37, SD 0.46: t-lower near 1.20 at `O = 30` | about 1 | about 1 | about 1 |
+| B1 | 20 of 20 refits (CP lower 0.83); engine 0.97 | 1.00 (0.97) | 1.00 (0.90) | 1.00 |
+| B2 | P-ok2 0 of 3 refits; engine expected rate 0.00 | 0.94 (0.03) | 0.81 (0.05) | 0.56 (refits only) |
+| B3 | P-qg 0 of 20 refits; engine 0.00 | 0.97 (0.03) | 0.82 (0.05) | 0.91 |
+| B4 | mean 1.00, SD 0.17 over 20: t-lower near 0.94 | about 1 | about 1 | about 1 |
+| B5 | P-qg 0 of 18 on L2 at `n = 1000` (review 1 and section 7.2); engine 0.00 | 0.94 (0.03) | 0.81 (0.05) | 0.90 |
+| **cell C (G1 to G4)** | | **0.91** | **0.66** | **0.47** |
+| **binary (B1 to B5)** | | **0.85** | **0.54** | **0.46** (0.99 with the engine's false-alarm rate of about 0.01) |
+| **both types** | | **0.78** | **0.36** | **0.22** (0.47 with the engine's binary false-alarm rate) |
 
-The predictive figure is low because P-ok2 has only 3 samples, at `R = 100`. At `R = 400`, P-ok2's
-intervals are narrower, so its true confident-fail rate may be higher than those 3 samples suggest.
-The binding uncertainty is P-ok2's false-alarm rate, which the pilot's G2 is there to measure. S6
+Each type ships independently, so the per-type rows are the ones that decide what users get. The
+predictive figures are low because P-ok2 has only 3 samples per law, at `R = 100`. At `R = 400` its
+intervals are narrower, so its true confident-fail rate may be higher than those samples suggest.
+The binding uncertainty is P-ok2's false-alarm rate, which G2 and B2 are there to measure. Raising
+the caps to 3 of 30 and 5 of 60 would lift "both types" to 0.95 (assumed) and 0.70 (pessimistic),
+at upper bounds of 0.265 and 0.184. Section 11 leaves that choice open, and recommends keeping the
+stricter caps, because false alarms are the main harm of a tool whose only verdict is a fail. S6
 passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
-
-On L2, under a switch to verdicts (section 11, Q4 switch), G1 at `n = 1000` would pass with
-probability below 0.001 (Jeffreys, from 2 of 12 detected). That is why L2 carries no gate.
 
 **Controls.** Each control is declared with what it must show, and each can fail to show it.
 
-- **(c1) the double-robustness trap.** P-mis's propensity is replaced by the cross-fitted
-  main-terms logistic, P-mis's own class. The control reads the places directly, although M3 would
-  withhold the verdict, because main terms is "yours". It must fail G1 and G4. Predicted: the stress
-  arm's main-terms readings were -0.02 to 0.07 SD (section 7.2), so G1 passes with probability
-  below 1e-14 at a detection rate of 0.1. It fails to fail only if the reading sees P-mis's outcome
-  error through a propensity it already fits, which would contradict 2.3. It costs P-mis refits
-  only.
-- **(c2) `U_n` removed.** P-qg's G3 fits are read with the plain interval. They must exceed G3's cap
-  of 4 of 60. Predicted: the plain rate on L1 was 3 of 18 (0.17). At that rate P(more than 4 of 60)
-  is 0.98, and 0.73 at a rate of 0.10. It fails to fail if the frozen term is small, which would
-  mean `U_n` is not needed. It needs no new fits. It is statistical, not an identity: the plain
-  confident-fail count is a random outcome of the 60 samples.
-- **Leak arm, a declared prediction.** P-qg and P-ok run with an in-sample boosted `e`, 10 samples
-  each. Prediction under the imputed construction (2.5): the mean bias reading's 95% t-interval
-  covers 0 for both, and with `U_n` at most 1 of 10 is confidently outside for each. A systematic
-  sign would mean 2.5's analysis is incomplete, and it is reported before any study. This replaces
-  review 1's proposed P-ok leak control "with a predicted over-read". Under imputation, 2.3 and
-  2.5 predict no fixed sign, and section 7.2 found none (0 of 8 confident with `U_n`, both signs),
-  so a must-fail control cannot be declared. T3 carries the exact witness on a law where the
-  covariance term is nonzero.
-- A3-1's (m1) (truth replaced by the refits' mean) becomes a unit wiring test (T8), and (m3) (the
-  `Delta_n` move) becomes T4's exact equality. Neither could fail as a pilot control.
+- **(c1) the double-robustness trap**, in cells C and B. P-mis's propensity is forced to the
+  cross-fitted main-terms logistic, P-mis's own class. It must fail G1 and G4 (cell C), and B1 and
+  B4 (cell B). Predicted: on L1 the stress arm's main-terms readings were -0.02 to 0.07 SD (section
+  7.2), and on L2 the engine stress arm read 0.00 (section 7.3). At a detection rate of 0.1, G1
+  passes with probability below 1e-14. The control fails to fail only if the reading sees P-mis's
+  outcome error through a propensity it already fits, which would contradict 2.3.
+- **(c2) `U_n` removed**, in cell C. P-qg's G3 fits, read with the plain interval, must exceed 4
+  of 60. Predicted: the plain rate on L1 was 3 of 18 (0.17), at which P(more than 4 of 60) is 0.98.
+  It fails to fail only if the frozen term is small, which would mean `U_n` is not needed. It needs
+  no new fits.
+  - In cell B the same reading is printed, not gated. The plain rate there was 2 of 20 refits
+    (engine 0.12), at which P(more than 4 of 60) is only 0.73 to 0.86. A control that fails to fail
+    with probability up to 0.27 would void the pilot by chance.
+- **Leak arm, a declared prediction** (cell C). P-qg and P-ok run with an in-sample boosted `e`, 10
+  samples each. Prediction under the imputed construction (2.5): the mean bias reading's 95%
+  t-interval covers 0 for both, and with `U_n` at most 1 of 10 is confidently outside for each. A
+  systematic sign would mean 2.5's analysis is incomplete, and it is reported before any study. T3
+  carries the exact witness.
+- A3-1's (m1) is a unit wiring test (T8), and (m3) is T4's exact equality.
 
 **Decision rule.**
 
-- G1 to G4 hold: continuous bias and coverage verdicts proceed to the implementation review and the
-  study declaration (section 8). S6 decides the SE ratio's verdict.
-- G1 or G4 fails: no continuous bias or coverage verdict ships. The tool is readings only for every
-  outcome type, and the measured rates go to Eric.
-- G2 or G3 fails: the failing readings are diagnosed first. Likely causes are the imputation
-  residue (the `cate` arm shows whether it is), `U_n`'s plug-in error, or P-ok2's own real-law SE.
-  Any fix re-pilots under a fresh declaration.
-- (c1) or (c2) fails to show its effect: the pilot is void, and the design goes back to review.
+- **Cell C's gates hold:** continuous bias and coverage verdicts (confident fails) proceed to the
+  implementation review and the study declaration (section 8).
+- **B1 to B5 hold:** the same holds for binary outcomes.
+- **S6** decides the SE ratio's verdict for both types.
+- **G1 or G4 fails** (or B1 or B4): no verdict for that outcome type. Its readings print as
+  readings, and the measured rates go to Eric.
+- **A false-alarm gate fails** (G2, G3, B2, B3 or B5): the failing readings are diagnosed first.
+  Likely causes are the imputation residue (the `cate` arm on L1, and the reference-effect
+  correlation on L2, show whether it is), `U_n`'s plug-in error, or P-ok2's own real-law SE. Any
+  fix re-pilots under a fresh declaration.
+- **(c1) in either gated cell, or (c2) in cell C, fails to show its effect:** the pilot is void, and
+  the design goes back to review.
 - No law, pipeline, band, gate or library changes after the data are seen, except under a fresh
   declaration that says what changed and why (`guide/studies.md`, "Never game").
 
 **What is printed.**
 
 - Every sample's three readings with places (plain and with `U_n`), whether each carries a
-  verdict, `U_n/s^2` and its parts, the descriptive lines, and the selection table with paired SEs.
+  verdict, the blind note where it applies, `U_n/s^2` and its parts, the descriptive lines, and the
+  selection table with paired SEs.
 - P-ok's and P-ok2's mean readings against their direct-simulation values (fidelity), with no rule.
-- The binary detection share and mean bias fraction for P-mis at `n = 1000` and `4000`, with CP and
-  t intervals. This is what the docs quote as the size at which binary readings start to separate.
-- The `cate`, stress, leak and other-target arms.
+- **Binary detection by size:** P-mis's confident-fail share and mean bias fraction at `n = 1000`
+  and `4000`, with CP and t intervals. The docs quote these as the size at which binary readings
+  start to separate.
+- **The reference-effect correlation (L2):** the per-sample correlation between the cross-fitted
+  reference effect (`P1_hat - P0_hat`) and the bias reading, for P-mis and P-qg, at both sizes. The
+  binary research found -0.55 and -0.47 at `n = 1000`: the binary imputation's residue moves with
+  the reference's own error.
+- **P-qg's drift with `n` (L2):** P-qg's mean bias reading at `n = 1000` and `4000`, with the
+  difference and its interval. The engine put it at -0.06, -0.05 and -0.10 SD at `n = 1000`, 2000
+  and 4000, and the refits at -0.09 at `4000`. A fixed residue in estimate units grows like
+  `sqrt(n)` in SD units, so this is the term to watch for false alarms at larger binary `n`.
+- The `cate`, stress, leak and other-target arms, and (c2) in cell B.
 - The between-sample SD of each reading.
 
 **CPU estimate.** Threads are pinned to 1 (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`,
-`MKL_NUM_THREADS`) for 4 parallel jobs (N3). The timings come from section 7.2 and review 1 at
-`n = 1000`:
+`MKL_NUM_THREADS`) for 4 parallel jobs. Measured timings per fit:
 
-- P-ok 0.85 s per fit on L1 and about 0.9 s on L2;
-- P-ok2 1.9 s on L1, and about 1.5 s assumed on L2;
-- P-mis 0.035 to 0.1 s;
-- P-qg about 0.08 s;
-- P-ins about 1 s, assumed;
-- selection plus reference, 3.5 s per sample.
+| pipeline | `n = 1000` | `n = 4000` |
+| --- | --- | --- |
+| P-ok | 0.85 s (L1) | not run |
+| P-ok2 | 1.9 s (L1) | 2.5 s (L2, binary research) |
+| P-mis, P-qg | 0.035 to 0.1 s | 0.06 to 0.07 s (binary research) |
+| P-ins | about 1 s, assumed | not run |
 
-At `n = 4000`, P-mis is taken as 0.25 s per fit and selection as 14 s per sample. The smoke
-measures both.
+Selection plus the reference AIPW takes 3.5 s per sample at `n = 1000`. At `n = 4000` it is taken
+as 14 s; the smoke measures it.
 
 | piece | fits | CPU-h |
 | --- | --- | --- |
-| L1 P-mis, O = 30 (G1, G4) | 12,000 | 0.17 |
-| L1 P-qg, O = 60 (G3, c2) | 24,000 | 0.53 |
-| L1 P-ok2, O = 30 (G2) | 12,000 | 6.3 |
-| L1 P-ins, O = 10 (S6) | 4,000 | 1.1 |
-| L1 P-ok, O = 10 (printed; M3) | 4,000 | 0.95 |
-| L1 stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.06 |
-| L1 (c1), P-mis, O = 30 | 12,000 | 0.17 |
-| L1 leak arm, P-qg and P-ok, O = 10 | 8,000 | 1.05 |
-| L1 `cate` arm, P-mis, P-qg and P-ok2, O = 10 | 12,000 | 2.25 |
-| L1 ATT and `E Y(1)` fits, P-mis and P-qg, O = 10 | 16,000 | 0.2 |
-| L2 P-mis and P-qg, O = 30, `n = 1000` | 24,000 | 0.45 |
-| L2 P-ok2 and P-ok, O = 10 | 8,000 | 2.7 |
-| L2 stress arm, O = 10 | 4,000 | 0.06 |
-| L2 P-mis, O = 30, `n = 4000`, with selection | 12,000 | 1.0 |
-| entry direct simulations, P-ok2 and P-qg, `R = 2000` per law | 8,000 | 2.2 |
-| selection and reference, about 170 samples at `n = 1000` | | 0.2 |
-| smoke (scale 0.01) | | 0.2 |
-| **total** | | **about 19.5** |
+| C: P-mis, O = 30 (G1, G4) | 12,000 | 0.17 |
+| C: P-qg, O = 60 (G3, c2) | 24,000 | 0.53 |
+| C: P-ok2, O = 30 (G2) | 12,000 | 6.3 |
+| C: P-ins, O = 10 (S6) | 4,000 | 1.1 |
+| C: P-ok, O = 10 (printed) | 4,000 | 0.95 |
+| C: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.06 |
+| C: (c1), P-mis, O = 30 | 12,000 | 0.17 |
+| C: leak arm, P-qg and P-ok, O = 10 | 8,000 | 1.05 |
+| C: `cate` arm, P-mis, P-qg and P-ok2, O = 10 | 12,000 | 2.25 |
+| C: ATT and `E Y(1)` fits, P-mis and P-qg, O = 10 | 16,000 | 0.2 |
+| B: P-mis, O = 30 (B1, B4) | 12,000 | 0.23 |
+| B: P-qg, O = 60 (B3) | 24,000 | 0.47 |
+| B: P-ok2, O = 30 (B2) | 12,000 | 8.3 |
+| B: (c1), P-mis, O = 30 | 12,000 | 0.23 |
+| B: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.16 |
+| B: selection and reference, about 130 samples at 14 s | | 0.5 |
+| L2, `n = 1000`: P-qg (B5) and P-mis, O = 30 each | 24,000 | 0.47 |
+| entry direct simulations (P-ok2 in cells C and B, P-qg in three cells, P-mis in cell B), `R = 2000` each | 12,000 | 2.6 |
+| selection and reference at `n = 1000`, about 190 samples | | 0.2 |
+| smoke (scale 0.01), at both sizes | | 0.3 |
+| **total** | | **about 26** |
 
-That is about 5 hours of wall time on 4 cores. The pilot script and its outputs go to the project
-files under `x130/a3-pilot/`, with `run.py`, one `jsonl` per law and pipeline, and `summary.txt`.
+That is about 6.5 hours of wall time on 4 cores. P-ok2 is about 60% of it. The pilot script and
+its outputs go to the project files under `x130/a3-pilot/`, with `run.py`, one `jsonl` per cell and
+pipeline, and `summary.txt`.
 
 ## 7. Evidence behind this plan (sketches, not declared pilots)
 
@@ -915,7 +1047,8 @@ route answer that.
   ran from -0.09 to 0.09. Recovery was 1.00, and `U_n/s^2` was about 0.001 on L1.
 - The outcome-only line read -0.33 to -0.06 SD on L1, against P-mis's real bias of 1.62. So it
   does not rescue detection.
-- Under M3 these samples carry no verdict ("yours" is main terms), and the readings say why.
+- "Yours" is main terms here. A3-2 withheld these samples' verdicts, and under A3-3 they carry the
+  blind note instead (2.4). No reading was confidently outside either way.
 
 **Leak arm: P-qg with in-sample boosting `e`** (seeds 531 to 534):
 
@@ -944,12 +1077,91 @@ route answer that.
 **Selection noise** (`selse.txt`, 20 samples of L1's `(W, A)`, seeds 600 to 619):
 
 - Pairwise was chosen 20 of 20 times.
-- Main terms was within one paired SE of it once (z from 1.0 to 4.4), so M3 withholds P-mis's and
-  P-qg's verdicts in about 1 sample in 20.
+- Main terms was within one paired SE of it once (z from 1.0 to 4.4), so P-mis's and P-qg's
+  readings carry the blind note in about 1 sample in 20. A3-2 withheld their verdicts there.
 - The z-ranges for the other members were 1.4 to 4.9 for the spline, 2.9 to 6.6 for HGB, and 1.8
   to 4.9 for the shallow booster.
 
-## 8. The later study (outline; declared only if section 6's gates pass)
+### 7.3 Binary-detection research (rev A3-3)
+
+Eric asked for this on 2026-12-02. The report is `rows/X130/a3-binary/report.md`, and its
+engine, refits and logs are in the same folder. It took about 65 CPU-minutes, and this plan ran
+nothing new for A3-3. "Engine" rates are population-limit predictions (`engine.py`); "refits" are
+real refits. The two agree: per-sample correlation 0.92 and equal means at `n = 4000`, and within
+about 0.07 SD at `n = 1000`.
+
+**What limits L2 at `n = 1000`.**
+
+- P-mis's true bias there is 0.65 SD as a population limit (0.68 by direct simulation).
+- Every one-sample reading carries a frozen error of SD 0.19 (exact) to 0.24 (`U_n`), so a
+  confident fail needs a reading of about 0.57 to 0.67 SD.
+- An oracle construction (true propensity, true potential-outcome surfaces, exact frozen variance)
+  detects 0.49 of samples. A construction keeping all of the bias would reach about 0.66.
+- So the law limits detection, not the method.
+- The frozen SD does not shrink with `n` in SD units, while the signal grows like `sqrt(n)`. The
+  per-sample resolution is therefore about 1 estimate-SD, for any outcome type. On L1, P-mis reads
+  1.37 against a frozen SD of 0.25. On L2 it reads 0.45 against 0.24.
+
+**Where L2's signal goes** (P-mis mean reading, 60 engine samples at `n = 1000`):
+
+- The selected propensity costs nothing when its class is in the library: 0.45, against 0.46 for
+  the oracle propensity.
+- The thin and flip imputation keeps 69% of the true bias at `n = 1000`, and 81% at `n = 4000`.
+- The binary residue correlates with the cross-fitted reference effect: -0.55 for P-mis and -0.47
+  for P-qg.
+
+**Detection by size** (shipped construction; `U_n` intervals):
+
+| `n` | engine P-mis detection | refits |
+| --- | --- | --- |
+| 1000 | 0.17 | review 1: 2 of 12 |
+| 2000 | 0.63 | |
+| 4000 | 0.97 | see below |
+
+The refits at `n = 4000` (`rf_*_4000.jsonl`, `R = 200`, seeds 3001 to 3020):
+
+| pipeline | mean bias reading (SD) | `U_n` half-width | confident with `U_n` | confident without | mean SE ratio |
+| --- | --- | --- | --- | --- | --- |
+| P-mis | 1.00 (SD 0.17) | 0.40 to 0.48 | 20 of 20 (CP lower 0.83) | 20 of 20 | 1.005 |
+| P-qg | -0.09 (SD 0.17) | 0.39 to 0.47 | 0 of 20 | 2 of 20 | 0.974 |
+| P-ok2 (3 samples, `R = 100`) | 0.06 | 0.43 to 0.47 | 0 of 3 | 0 of 3 | 0.900 |
+
+For P-mis, coverage was confidently below its band in 15 of 20 samples. P-qg's engine mean drifts
+from -0.06 (`n = 1000`) to -0.05 (`2000`) and -0.10 (`4000`), and is printed (section 6).
+
+**`U_n` against the exact frozen variance.** `U_n` overstates the exact frozen SD by about 22%
+(0.243 against 0.181 on L2 at `n = 1000`). It treats each row's whole outcome deviation as sample
+error, but the pipeline's refit absorbs part of it. The exact variance comes from a frozen-outcome
+parametric bootstrap at about 5 times the refits, and it lifts engine detection at `n = 1000` from
+0.17 to 0.28. An attribute-residualized `U_n`, after Abadie et al.'s Lemma 3, did not shrink it.
+
+**Options the research rejected** (section 3 has the rows):
+
+- **Remove the frozen term.** With continuous `W`, `sum c_i Y_i` is the only estimator unbiased
+  for every outcome surface, and its variance is the frozen term. Cross-fitting the construction,
+  half-sample copies and a jackknife do not remove it.
+- **A paired contrast with a reference pipeline.** It cancels no frozen error (contrast SD 0.16 to
+  0.19). It ranks one outcome learner against another, which runs against principle 3. It shifts
+  the valid P-qg by -0.18 SD through the reference's own error, and that shift grows with `n`.
+- **Log-RR, log-OR, arm levels, the plug-in line, a sign test, or a one-sided test.**
+  - The log scales read 0.44 and 0.45, against 0.45 for the ATE.
+  - The arm levels have `sqrt(U_n)` of 0.5 to 0.6.
+  - The plug-in's SD is 0.36 to 0.51.
+  - A sign test has nothing to work with, because one sample shares one frozen term.
+  - A one-sided test detects only 0.17 to 0.23.
+- **Other binary imputations.**
+  - Fitted latent couplings detect 0.05, against 0.17.
+  - A true-surface coupling reaches 0.25, but it needs the true surfaces, which are unavailable.
+  - The kept-`Y` null reads high through a propensity-shaped surface (P-qg +0.10).
+- **A stronger binary law.** P-mis's real-law bias saturates in the slope `c1`: 0.65 to 1.22 SD at
+  `n = 1000` over `c1 = 0.5` to 2.0. L2 at `n = 4000` gives the same 1.22 SD with the declared law
+  unchanged.
+
+**Propensity dependence (review 1, M2).** No option weakens it. By (I2) the reading is `Rem2_n`, a
+product with `(e - g)`. In the engine's stress arm, where main terms is selected, the TMLE reading
+is 0.00, and the plug-in line reads -0.19 against a real-law +0.47.
+
+## 8. The later study (outline; declared only for the types whose pilot gates pass)
 
 `learner-assessment-reassignment` follows the refuter-calibration pattern, with the design review
 of `guide/studies.md`, a smoke, a runner brief and registration. It uses fresh seed streams and a
@@ -960,69 +1172,80 @@ disjoint block per gated pipeline.
   - At `n = 4000`: P-mis O = 30, P-qg O = 60, P-ok2 O = 40 (Q7).
   - Rules: G1 to G4 at the study's `O`. The false-alarm caps are recomputed from the binomial for
     each `O`, so that P(pass) is at least 0.9 at a rate of 0.03.
-  - P-mis's mean-reading fraction (G4) is printed with its interval for each cell.
-- **Cell R2, the SE-ratio verdict** (P-ins, O = 30 at `n = 1000`, plus the P-ok2 and P-qg SE-ratio
-  counts from R1): S6's rule. It runs only if the pilot kept the SE-ratio verdict.
-- **Cell R3, binary readings**, printed, on L2 at `n = 1000` and `4000`. P-mis and P-qg have
-  O = 30, and P-ok2 has O = 10 at `n = 1000`. The docs' binary sentence uses its detection shares.
-- **Cell R4, controls:** (c1) and (c2) on every continuous cell.
-- **Fidelity, printed:** P-ok's and P-ok2's readings against their direct simulations, with no
-  rule.
+- **Cell R2, binary verdicts**, on L2 at `n = 4000`.
+  - P-mis O = 30, P-qg O = 60, P-ok2 O = 80. P-ok2 gets O = 80 because this is the binary cell's
+    only gated size.
+  - Rules: B1 to B4, with caps recomputed as in R1.
+  - Printed at `n = 1000` and `2000`: P-mis and P-qg, O = 30 each. B5's rule applies to P-qg at
+    `n = 1000`. These rows give the docs their size sentence.
+- **Cell R3, the SE-ratio verdict.** P-ins, O = 30 on L1 at `n = 1000`, plus the P-ok2 and P-qg
+  SE-ratio counts from R1 and R2, under S6's rule. It runs only if the pilot kept the SE-ratio
+  verdict.
+- **Cell R4, controls.** (c1) on every gated cell, and (c2) on R1's cells.
+- **Printed:**
+  - P-mis's mean-reading fraction (G4 and B4), with its interval, for each cell;
+  - fidelity: P-ok's and P-ok2's readings against their direct simulations, with no rule;
+  - the reference-effect correlation and P-qg's drift with `n` on L2.
 - **Publication policy** `"reporting"`. A red cell follows the red-cell procedure.
-- **Budget.** P-ok2 at `n = 4000` is taken as about 8 s per fit; the smoke measures it.
+- **Budget.** P-ok2 is taken as about 3 s per fit on L1 at `n = 4000` (2.5 s was measured on L2);
+  the smoke measures it.
 
-  | `n` | piece | CPU-h |
+  | cell | piece | CPU-h |
   | --- | --- | --- |
-  | 1000 | P-ok2 O = 80 | 17 |
-  | 1000 | P-ins | 3.3 |
-  | 1000 | P-mis, P-qg, (c1) | 1 |
-  | 4000 | P-ok2 O = 40 | 36 |
-  | 4000 | P-mis, P-qg, (c1) | 4 |
-  | both | R3 binary readings | 4 |
-  | | **total** | **about 65** |
-
-  `O = 80` for P-ok2 at `n = 4000` would bring the total to about 100.
+  | R1, `n = 1000` | P-ok2 O = 80 | 17 |
+  | R1, `n = 4000` | P-ok2 O = 40 | 13 |
+  | R1, both sizes | P-mis, P-qg, (c1) | 2 |
+  | R2, `n = 4000` | P-ok2 O = 80 | 22 |
+  | R2, all sizes | P-mis, P-qg, (c1), printed sizes | 2 |
+  | R3 | P-ins | 3.3 |
+  | | entry and selection | 3 |
+  | | **total** | **about 62** |
 - **CI.** The study's tests join the tier lists (`tests/tiers.py`) and `tests/ci-budget.json`. The
   validation grid row is recomputed from committed artifacts.
 
 ## 9. Docs claims (after the study; only what it measured)
 
 - **`methods-learners.md`, "Choosing and checking learners"**, adds the reassignment check after
-  `learners()`. One paragraph says what it keeps (rows, covariates, outcomes) and what it makes up
-  (the treatment, the other arm's outcome). It gives the scope sentence's limits, in this order:
-  1. Outcome error shows only through propensity structure the pipeline misses, so read the
-     recovery and outcome-only lines. When your propensity model is the selected one, the bias
-     and coverage readings carry no verdict.
-  2. The reading's sensitivity depends on whether the library can represent your real propensity.
-     The measured claim is narrowed to laws whose propensity lies in a library class. With a
-     propensity outside every class, the reading shrinks toward zero, and the stress arm's numbers
-     are quoted.
-  3. Effect heterogeneity is the reference's: constant for continuous outcomes, and
-     propensity-shaped for binary ones.
-  4. Arm-specific noise is not kept.
-
-  It states the study's measured rates for continuous outcomes: P-mis's confident-fail share,
-  P-ok2's and P-qg's false-alarm shares with their intervals, and P-mis's mean-reading fraction.
-  Each is labelled with the law and the library it was measured on. It states the smallest bias
-  the reading shows: beyond the 0.2 SD band plus a half-width of 0.41 to 0.78 SD for a pipeline
-  with P-mis's propensity on L1.
-
-  For binary outcomes it says the readings carry no verdict. It quotes the measured detection share
-  at `n = 1000` and `4000`, as the size at which binary readings start to separate on L2.
-
-  It cites Advani et al. (sources.md [12]) on the limits of empirically calibrated simulations,
-  with sec. 3.2.1 and 3.2.2 for this design's own limits.
+  `learners()`.
+  - One paragraph says what it keeps (rows, covariates, outcomes) and what it makes up (the
+    treatment, the other arm's outcome).
+  - It says the check can show a problem but never says a pipeline is fine. Its only verdict is a
+    confident fail, on any outcome type.
+  - It gives the scope sentence's limits, in this order:
+    1. Outcome error shows only through propensity structure the pipeline misses, so read the
+       recovery and outcome-only lines. When your propensity model is the selected one, the bias
+       reading cannot see your outcome model, and the absence of a fail means nothing.
+    2. **Resolution.** A misspecification smaller than about one estimate-SD is usually not shown
+       confidently. That is typical of binary outcomes at moderate `n`.
+    3. The reading's sensitivity depends on whether the library can represent your real
+       propensity. The measured claim is narrowed to laws whose propensity lies in a library
+       class. With a propensity outside every class, the reading shrinks toward zero, and the
+       stress arm's numbers are quoted.
+    4. Effect heterogeneity is the reference's: constant for continuous outcomes, and
+       propensity-shaped for binary ones.
+    5. Arm-specific noise is not kept.
+  - It states the study's measured rates, each labelled with the law, the size and the library:
+    - P-mis's confident-fail share, and P-ok2's and P-qg's false-alarm shares, with their
+      intervals, on L1 (`n = 1000` and `4000`) and on L2 (`n = 4000`);
+    - P-mis's mean-reading fraction;
+    - for binary outcomes, the detection share at `n = 1000`, `2000` and `4000`, as the size at
+      which binary readings start to separate on L2.
+  - It cites Advani et al. (sources.md [12]) on the limits of empirically calibrated simulations,
+    with sec. 3.2.1 and 3.2.2 for this design's own limits.
 - **`validation-methods.md`** gets a technical section:
-  - the construction (2.1), including the binary CATE;
+  - the construction (2.1), including the binary CATE and why `cate` is refused for binary
+    outcomes;
   - the exact truth (2.2);
   - identities (I1) and (I2) for each shipped target, and which are exact or first order (2.3);
-  - the frozen term and `U_n`, with the order of the approximation, as this plan's derivation;
-  - the readings, M3's blind rule, the `passed` rule and the ideal pass rate;
+  - the frozen term, the per-sample resolution, and `U_n` with the order of its approximation;
+  - that `U_n` is conservative by about 22% in SD on L2, with the frozen-outcome parametric
+    bootstrap named as the exact alternative, not built;
+  - the readings, the one-sided verdict, the blind note and the ideal false-fail rate;
   - the cross-fitting argument;
   - the refuter-table row.
 
-  It says the ATC, the levels other than `E Y(1)`, and RR and OR rest on derivation and exact unit
-  tests, with no pilot cell.
+  It says that the ATC, the levels other than `E Y(1)`, and RR and OR rest on derivation and exact
+  unit tests, with no pilot cell.
 - **`refutation.md`**: "Check against a known answer" gains `reassignment`, and "Every test and
   argument" gains `reassignment=`.
 - **`nuisance-learners.md`**: the tool list gains the check, and the rev 27 sentence about the
@@ -1031,32 +1254,37 @@ disjoint block per gated pipeline.
 - **API**: `sensitivity-validation.md`, `object-index.rst` and `results-assessment.md` (the
   `learners()` check).
 - **`docs/references.md`**: Advani et al. Franklin et al. stays.
-- **`roadmap.md`**: the X130 entry lists A3 with its PR, and says Parts B to D will add their own
-  reassignment pieces.
+- **`roadmap.md`**: the X130 entry lists A3 with its PR. It says Parts B to D will add their own
+  reassignment pieces, and names the frozen-outcome bootstrap as a possible later refinement.
 - The handoff runs `python -m tests.docs_impact --worktree` and fixes what it lists.
 
 ## 10. Tests (unit, fast tier; each with a nonzero witness)
 
-- **T1 exact truth.** On a small fit, the truth equals the brute-force finite sum for these cases:
-  continuous (clipped and unclipped), binary in both effect directions, the levels, ATT, ATC, RR
-  and OR. Witnesses:
+- **T1 exact truth.** On a small fit, the truth equals the brute-force finite sum for continuous
+  (clipped and unclipped), binary in both effect directions, the levels, ATT, ATC, RR and OR.
+  Witnesses:
   - flipping the imputation's sign (`A - a` for `a - A`) moves the continuous truth by `2 tau_hat`,
     and the test fails;
   - inverting a thinning ratio fails the binary case;
   - swapping `e` for `1 - e` in the ATT weights fails.
-- **T2 identities.** For `n = 8`, enumerate all 256 assignments, and the flips where binary. Check
-  (I1) and (I2) exactly, with an arbitrary `Q` and `g`, for the ATE and both levels, and the ATT's
-  estimating-equation expectation (I1-ATT) and the ATC's. For RR, OR and the ATT ratio, check the
-  first-order identity to a stated tolerance in a large-`n` simulation. Witnesses: with `g = e`,
-  `b = 0`; with `g ≠ e`, `b` is nonzero, and flipping the sign of `b` fails.
+- **T2 identities.** For `n = 8`, enumerate all 256 assignments, plus the flips where binary.
+  - Check (I1) and (I2) exactly, with an arbitrary `Q` and `g`, for the ATE and both levels.
+  - Check the estimating-equation expectations (I1-ATT) and the ATC's exactly.
+  - For RR, OR and the ATT ratio, check the first-order identity to a stated tolerance in a
+    large-`n` simulation.
+  - Witnesses: with `g = e`, `b = 0`. With `g ≠ e`, `b` is nonzero, and flipping its sign fails.
 - **T3 leak witness.** On a constructed law with `Cov(g0(1 - g0), taubar0) ≠ 0`, take the exact
-  expectation over assignments under the imputed construction. An in-sample `e` that uses `A_i`
-  gives a nonzero conditional bias for an oracle-`Q` AIPW, of the predicted sign. The cross-fitted
-  `e` gives none. A second law with the covariance at 0 gives zero systematic bias in both.
-- **T4 the withheld variance.** By enumeration, `E[(1/n^2) sum D*_i^2] = V_c + U_n` for `g ≠ e`,
-  with `b` nonzero, and `U_n = Delta_n` when `g = e`. The `band_readings(withheld_variance=)` bias
-  half-width, ratio and jitter match it. `withheld_variance=0` reproduces today's readings bit for
-  bit. This includes A3-1's (m3): the SE ratio moves by exactly `sqrt(1 + U_n/s^2)`.
+  expectation over assignments under the imputed construction.
+  - An in-sample `e` that uses `A_i` gives a nonzero conditional bias for an oracle-`Q` AIPW, of
+    the predicted sign.
+  - The cross-fitted `e` gives none.
+  - A second law with the covariance at 0 gives zero systematic bias in both.
+- **T4 the withheld variance.**
+  - By enumeration, `E[(1/n^2) sum D*_i^2] = V_c + U_n` for `g ≠ e`, with `b` nonzero, and
+    `U_n = Delta_n` when `g = e`.
+  - The `band_readings(withheld_variance=)` bias half-width, ratio and jitter match it.
+  - `withheld_variance=0` reproduces today's readings bit for bit.
+  - The SE ratio moves by exactly `sqrt(1 + U_n/s^2)` (A3-1's (m3)).
 - **T5 draws.** Row order, every non-treatment and non-outcome field, and the declarations are
   kept. Both arms appear. The draws are seeded and reproducible.
 - **T6 selection.** The smallest out-of-fold log loss is picked. The user's learner appears as
@@ -1066,7 +1294,10 @@ disjoint block per gated pipeline.
 - **T8 summary and verdicts.**
   - The summary contract of the existing generated tests, with fixtures in
     `tests/unit/summary_fixtures/`, the scope sentence and the descriptive lines.
-  - `passed` is `None` for a binary outcome and for `yours_tied`, and a bool otherwise.
+  - **`passed` is never `True`.** A fixture whose readings are all inside gives `None`. One
+    confidently outside reading gives `False`. Both are checked for a continuous and a binary
+    outcome.
+  - The blind note appears exactly when `yours_tied` holds, and it does not change the verdict.
   - Wiring (A3-1's (m1)): with the truth replaced by the refits' mean, the bias reading is exactly
     0, and the test fails if the reading used any other truth.
 
@@ -1074,58 +1305,72 @@ disjoint block per gated pipeline.
 
 **Decided by the thread** (recorded, not open):
 
-- **Q4, binary outcomes.** Readings only. Eric chose option A on 2026-12-02 at 02:45Z.
-  - Continuous outcomes keep bias and coverage verdicts, subject to G1 to G4.
-  - Binary outcomes print readings with places, and `passed` is `None`.
-  - The pilot and study measure binary P-mis detection at `n = 1000` and `4000`, with no gate.
-
-  *Switch, for a later revisit on large binary data sets.* Binary verdicts would need G1 to G4 on
-  L2 at a size where detection holds. Review 1 measured 2 of 12 at `n = 1000` with `U_n`, so G1
-  there would pass with probability below 0.001. The revisit would declare a binary verdict cell at
-  the smallest `n` where the pilot's and R3's detection shares make G1's predictive pass
-  probability at least 0.9, with P-ok2 and P-qg caps as on L1. Until then the readings-only rule
-  stands.
+- **`passed`.** It is `False` when a verdict-carrying reading is confidently outside its band, and
+  `None` otherwise. It is never `True`, for any outcome. This follows Eric's standing principle that
+  no tool prints a verdict that a learner is adequate. It closes A3-2's open item 1.
 - **Q2, targets.** A3 ships the levels, ATE, ATT, ATC, RR and OR, derived in 2.3 and enumerated in
   T2. The other point targets are refused with the reason in section 5.
-- **Q6, the verdict field.** `passed` exists only where a verdict exists, and is `None` elsewhere
-  (2.4).
 - **Q9, scope.** A3 covers point binary treatments. Parts B to D add their own learned-law pieces
-  later. They inherit `U_n`, because any outcome-kept design carries the frozen term.
+  later, and they inherit `U_n`.
+- **The binary-detection research's recommendations** (section 7.3) are adopted:
+  - keep the imputation and `U_n`, documented as conservative;
+  - L2's gated cell moves to `n = 4000`;
+  - the three rejected rows are added to section 3;
+  - the resolution sentence goes into the scope sentence and the docs;
+  - `cate` stays refused for binary outcomes;
+  - the reference-effect correlation and P-qg's drift are printed.
 
-**Design calls made here, following review 1:**
+**Written on the recommended option; Eric's card is open.**
 
-- **Q1, effect default.** Keep `"constant"`. The `cate` arm (P-mis, P-qg, P-ok2 on 10 L1 samples
+- **Q4, binary outcomes.** Eric has a card asking whether yes/no outcomes should show a confident
+  fail when the data support one. The plan follows the recommended option. Every outcome type
+  reports a confident fail and never a pass, with no binary-specific readings-only rule, subject to
+  cell B's gates.
+
+  *Switch: binary readings only* (Eric's earlier choice, option A of 2026-12-02 02:45Z). Binary
+  outcomes print their readings with places and no verdict, and `passed` is `None` for them. In the
+  pilot, cell B's gates B1 to B5 become printed rows. B2's P-ok2 arm drops to O = 10, which saves
+  about 5.5 CPU-h, so the pilot comes to about 20.5 CPU-h. The family then is cell C's: 0.91 at
+  assumed rates, 0.66 pessimistic, and 0.47 predictive. In the study, R2 becomes a printed cell
+  with P-ok2 at O = 10. The binary detection-by-size rows still run, so a later revisit for large
+  binary data sets has its evidence.
+
+**Design calls made here:**
+
+- **M3 becomes a note** (2.4). With no pass in the vocabulary, withholding verdicts in the blind
+  case no longer guards against a false certification. It would only hide a real fail, such as a
+  coverage fail from a short SE. So the readings keep their verdicts, and the blind note says the
+  absence of a fail means nothing there. If the thread prefers A3-2's withholding, cell C's G1 is
+  discounted by the 0.95 verdict share again, which changes the figures by under 0.01 at assumed
+  rates.
+- **B5** gates P-qg's false alarms on L2 at `n = 1000`, because fails are reported at every size.
+- **Q1, effect default.** Keep `"constant"`. The `cate` arm (P-mis, P-qg and P-ok2 on 10 L1 samples
   each) is printed. The default switches to `"cate"` only under a fresh declaration, and only if
   the arm shows both:
   - no confident fail with `U_n` for P-ok2 or P-qg;
   - a higher P-mis mean-bias fraction, with a paired 95% interval of the difference above 0.
-- **Q3, gate levels.** Re-declared as G1 to G4 and S6 above, with their pass probabilities and the
-  family figure. They were set after seeing review 1's 24 samples and this plan's checks, which
-  are reported in full.
+
+  `cate` stays refused for binary outcomes. The research found that fitted couplings lose
+  detection (0.05 against 0.17).
+- **Q3, gate levels.** G1 to G4, B1 to B5 and S6, as above, with their pass probabilities. They were
+  set after seeing review 1's samples, this plan's checks and the binary research, all reported in
+  full.
 - **Q5, name.** `reassignment`, with `ReassignmentLaw`.
-- **Q7, study size at `n = 4000`.** P-ok2 O = 40, about 65 CPU-h in all. Revisit if the pilot's G2
-  rate is near its cap.
-- **Q8, library.** Discrete selection over the fixed four plus "yours". "Yours" stays, because it
-  makes M3's blind case visible. The stress arm measures the cost of a library without the real
-  class.
+- **Q7, study size.** P-ok2 is O = 40 on L1 at `n = 4000`, and O = 80 in L2's single gated cell.
+- **Q8, library.** Discrete selection over the fixed four plus "yours". The stress arms measure
+  the cost of a library without the real class.
 
-**Open, for Eric or the thread:**
+**Open, for the thread:**
 
-1. **`passed` under `U_n`** (follows from Q6's decision). A bias reading can be shown inside only
-   when `U_n/s^2 < 0.0079` at `R = 400`. In practice that needs the pipeline's propensity to nearly
-   reproduce `e`, which is the blind case. M3's tie rule catches most of it, but a pipeline whose
-   propensity recovers `e` while scoring more than one paired SE worse can still get
-   `passed = True` with no sight of its outcome model.
-   - Option A, as written: `passed` is a bool where a verdict exists.
-   - Option B: `passed` is `False` when a verdict-carrying reading is outside, and `None`
-     otherwise. The tool can then show a problem but never issue a pass.
-
-   Recommendation: B. It follows principle 3 more closely, and it costs nothing a user could
-   honestly read from `True`.
-2. **P-ok2's entry.** Its real-law readings are unknown. If they fail entry on L1, A3 has no
-   flexible valid witness and the pilot stops (section 6). A second candidate, such as a
-   cross-validated L2-penalized logistic with splines, could be declared now as a reserve. The plan
-   does not, to keep the pilot's declaration small.
+1. **False-alarm caps.** At 2 of 30 and 4 of 60, "both types" passes with probability 0.78 at
+   assumed rates and 0.36 pessimistic. At 3 of 30 and 5 of 60 the figures are 0.95 and 0.70, at
+   CP upper bounds of 0.265 and 0.184. Recommendation: keep the stricter caps. A tool whose only
+   verdict is a fail does its harm through false alarms, and each type ships on its own gates.
+2. **P-ok2's entry.** Its real-law readings are unknown on both laws. If it fails entry in a cell,
+   that cell stops (section 6). No reserve witness is declared.
+3. **The frozen-outcome bootstrap.** It is exact where `U_n` is conservative, and it lifts L2's
+   detection at `n = 1000` from 0.17 to 0.28 (engine), at about 5 times the refits. It is not in A3.
+   Whether it becomes a later row is for the thread.
 
 ## 12. Sources
 
@@ -1144,15 +1389,31 @@ disjoint block per gated pipeline.
 
   The plan's own sources [1] to [6] (`sources.md`) are used only as `plan.md` uses them.
 
+**Read first-hand by the binary-detection research** (`a3-binary/report.md`; the texts are in that
+research's `lit/` and are not copied here). This plan cites them through the report only:
+
+- Abadie, Athey, Imbens and Wooldridge, arXiv 1706.01778v2: sec. 2, Comments 1 to 6, and sec. 4,
+  Lemma 3. The Neyman and EHW variance is conservative for the sample effect. The
+  attribute-residualized analogue was tested and does not shrink `U_n`.
+- Knaus, Lechner and Strittmatter, arXiv 1810.13237v2: sec. 5.2, Table 3. Controls are kept, a
+  pseudo-treatment is drawn from an estimated logit propensity, and `Y1 = Y0 + xi`. The individual
+  effects are specified, not estimated, "because estimation might favor similar estimators under
+  investigation". They use `n = 1000` and `4000`.
+- Schuler et al., Synth-Validation, arXiv 1711.00083v1, sec. 3.1 (`sources.md` [1]): a
+  treatment-real construction. Methods inside the generator's model space are correctly specified
+  relative to it (p. 7).
+
 **Unread sources** (named, not cited from memory; the plan's derivations do not rest on them):
 
 - Huber, Lechner and Wunsch (2013), "The performance of estimators based on the propensity
-  score", *Journal of Econometrics*. The placebo design's original statement. Known here only
+  score", *Journal of Econometrics* 175. The placebo design's original statement. Known here only
   through Advani et al. sec. 2.1.
-- Knaus, Lechner and Strittmatter (2021), empirical Monte Carlo evidence for heterogeneous effects,
-  *The Econometrics Journal*. A placebo design with effect heterogeneity, relevant to Q1.
-- Abadie, Athey, Imbens and Wooldridge (2020), "Sampling-based versus design-based uncertainty in
-  regression analysis", *Econometrica*. Relevant to the conditional readings and `U_n`.
+- The published versions of Knaus et al. (*The Econometrics Journal*, 2021) and Abadie et al.
+  (*Econometrica*, 2020), whose arXiv versions the research read.
+- Aronow, Green and Lee (2014), *Annals of Statistics* 42(3): sharp variance bounds for binary
+  potential outcomes, relevant to a tighter `Delta_n` on binary outcomes.
+- Fogarty (2018), *JRSS-B* (title and volume to be confirmed): finite-population variance
+  estimation, relevant to `U_n`'s conservatism.
 - Imbens (2004), the review of average-effect estimation under exogeneity, *Review of Economics
   and Statistics*. The conditional average treatment effect and its variance.
 - Neyman (1923, transl. 1990) on the conservative finite-population variance. `Delta_n` is its
