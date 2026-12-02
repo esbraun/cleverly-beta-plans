@@ -25,7 +25,7 @@ by about `J/4`.
 ## Repositories and commits
 
 - **Plans:** `esbraun/cleverly-beta-plans`. The code is on branch `claude/project-thread-vt4nh2-a3`
-  at `<A3-6_COMMIT>`, the commit the X130 thread names with this brief.
+  at `ec8c734`, the commit the X130 thread names with this brief.
 - **Stage 0's results:** branch `claude/project-thread-vt4nh2-a3-run` at `47557b1`. It holds
   `results/stage0/`, whose P-qg entries stage 0b keeps.
 - **Library:** `esbraun/cleverly-tmle` at commit `d816db67` (detached), as before.
@@ -42,7 +42,7 @@ git clone https://github.com/esbraun/cleverly-beta-plans plans-b
 cd ~/plans-b
 git fetch origin claude/project-thread-vt4nh2-a3 claude/project-thread-vt4nh2-a3-run
 git checkout -b claude/project-thread-vt4nh2-a3-run-b 47557b1
-git merge --no-edit <A3-6_COMMIT>
+git merge --no-edit ec8c734
 git push -u origin claude/project-thread-vt4nh2-a3-run-b
 
 cd ~
