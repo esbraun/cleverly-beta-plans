@@ -1,7 +1,7 @@
 # Fix plan: the continuous-time engine's survival-underflow refusal (found by X131)
 
-**Rev 2** (2026-12-02): adopts every finding of plan review 1 (verdict "amend"); the
-remediation table is at the end. Rev 1 is kept at
+**Rev 3** (2026-12-02): rev 2 adopted every finding of plan review 1. Rev 3 folds in plan review 2
+("implement after small amendments"). Both remediation tables are at the end. Rev 1 is kept at
 `/tmp/claude-0/-home-user/bb385749-af2c-5981-9eb2-5fbb5f6f7e19/scratchpad/plan-rev1.md`.
 
 Base: `origin/main` at `249ed4ce9`. Every `file:line` below is on main unless it says *branch*
@@ -124,7 +124,9 @@ for pairs that are deep at the received arm, a `(c,)` read per block, and the he
 retried as any low pair is. A non-deep pair's S at its own time is at least its S_end, which is
 at least its floor (≥ 1e-250), so it needs no check. That is why the check is restricted to deep
 pairs: fits that run today take no new comparison and stay bit for bit. `run_walk` carries
-`own_time_floor` beside `own_floor`: a `(2, n)` array, NaN where it does not apply.
+`own_time_floor` beside `own_floor`: a `(2, n)` array, NaN where it does not apply, and None when
+no pair is deep at its received arm. A pair with `own_i = −1` (no kept time ≤ through_i) is
+skipped: its S at its own time is 1 on the walk's grid.
 
 **Evaluation of the proposed direction (log S everywhere).** Carrying `log S = cumsum(log1p(−dΛ̃))`
 for every row is sound for the floors and for the residual ratio, as `num · exp(−L)`. It has three
@@ -142,11 +144,11 @@ alone.
 | --- | --- | --- |
 | `_targeting.py:20-40` module docstring | says both forms "need S in the normal range ... `engine.SURVIVAL_UNDERFLOW`" | rewrite: normal-range rows use the swapped sum; deep rows use the recurrence; the residual ratio divides only nonzero numerators |
 | `_targeting.py:168-186` `curves` | `S = cumprod(1 − Σ dΛ)`, `F = cumsum(S(u⁻) dΛ)` | **none**. Values, not ratios; an underflowed S gives F increments of 0, which is correct |
-| `_targeting.py:201-220` `conditional_risk` | `_after(W S(u⁻) dΛ_j) / S` | add a parameter `jumps`: the arm's `(J, ..., M)` jump array, passed as a **view** (no all-cause sum is formed for every row). If no row is deep (`survival[..., -1] < SURVIVAL_UNDERFLOW` is all False), return today's expression unchanged. Otherwise compute it under `np.errstate(invalid, divide="ignore")`, then overwrite the deep rows with (a): `idx = np.flatnonzero(deep)`, `f = 1 − jumps[:, idx].sum(axis=0)` (summed over the deep rows only), `x = W·dΛ_j[idx]`. Run the loop over k from M−2 down to 0, writing H in place over x (shifted one slot). The extra memory is 2·d·G floats (d ≤ c deep rows). Add a sibling `inclusive=True` result G_g = x_g + f_g H_g for `reach` |
+| `_targeting.py:201-220` `conditional_risk` | `_after(W S(u⁻) dΛ_j) / S` | add a parameter `jumps`: the arm's `(J, ..., M)` jump array, passed as a **view** (no all-cause sum is formed for every row). If no row is deep (`survival[..., -1] < SURVIVAL_UNDERFLOW` is all False), return today's expression unchanged. Otherwise compute it under `np.errstate(invalid, divide="ignore")`, then overwrite the deep rows with (a): `idx = np.flatnonzero(deep)`, `f = np.ones((d, G))`, then `f -= jumps[l][idx]` cause by cause (no `(J, d, G)` gather), and `x = W·dΛ_j[idx]`. Run the loop over k from M−2 down to 0. The peak is about 3·d·G floats: x, f, and the per-cause gather. The deep mask is taken over `survival`'s batch shape, and the recurrence runs over the broadcast leading axes; for `_martingale_block` those are `(Q, b)`, with `W` varying over Q. The parameter is named `jumps` everywhere. Add a sibling `inclusive=True` result G_g = x_g + f_g H_g for `reach` |
 | `_targeting.py:300` `evaluate_rows` | `ratio = Σ weighted / S` | (c), in the code shape given there (an index set and `np.divide(..., where=)`, never chained indexing) |
 | `_targeting.py:309-313` | `before · dΛ_j · ratio_before` | none. 0 × finite on deep rows; finite × finite elsewhere |
 | `_targeting.py:409` `_direction` | `conditional_risk(survival, dlam[a, j], own)` | pass `jumps=dlam[a]` (a view) |
-| `_targeting.py:678-690` `_martingale_block` | `rho = S(u⁻)·w` (a value); `conditional_risk(...)` | `rho` unchanged; pass `jumps=dlam[a][:, rows][:, None]` (a basic-slice view) |
+| `_targeting.py:678-690` `_martingale_block` | `rho = S(u⁻)·w` (a value); `conditional_risk(...)` | `rho` unchanged; pass `jumps=dlam[a][:, rows][:, None]` (a basic-slice view). Deep rows are taken over `survival[rows]`'s unit axis and broadcast over Q |
 | `_targeting.py:56-59` `WALK_SURVIVAL_FLOOR` comment | — | mention that deep pairs take their own floor on the log scale (§3 floor row) |
 | `_chunked.py:412-415, 450-457` `_Walker.fresh/state` | `T.curves` per block and per replayed step | none |
 | `_chunked.py:479-528` `_Walker.trial` | `low = survival[..., -1] < floor` | (i) for pairs whose floor is their own *deep* floor (S = 0 in linear scale), compare `log S_end(candidate) < log S_end(initial)`, with `log S_end = Σ_m log1p(−total)` read for those pairs only ((2, c) work); (ii) §2(f): for pairs deep at the received arm, also flag low when S at the own time falls below `min(1e-8, initial)`. Every other pair compares linearly, unchanged |
@@ -171,7 +173,7 @@ alone.
 the causes over the deep rows only, so no (c, G) all-cause total is ever formed. Forming one would
 add 8·cG to the `_direction` term at `_memory.py:224-227` and break its claim. The deep work runs
 after the ordinary expression has released its increment and reverse-sum temporaries (2·c·G
-floats). It writes into the quotient's rows and holds x and f for the deep rows: 2·d·G floats
+floats). It writes into the quotient's rows and holds x, f and one cause's gathered jumps for the deep rows: about 3·d·G floats (Q·3·d·G in `_martingale_block`, inside its `3 Q` term)
 with d ≤ c. The peak of `_direction`
 (`_memory.py:221-231`, `16 J cG + 32 cG`) therefore does not move. The same holds for the
 `reach` term (`:243-246`), the overflow run (`:250-252`) and `_variation`'s quotient term
@@ -219,7 +221,7 @@ outer fits.
 | `continuous_survival_variance` | `v3_half_n` r4272 | `failures.csv` row 5 | 2.6 s (`targeting-readings.csv`) |
 | `continuous_survival_functionals` | `functionals_cf_1k` r10023 | failure (refuses on underflow since the jump bound) | 5.4 s |
 | `continuous_survival` (reported cell) | `positivity_4k` r283, r292 | `reported-replicates.csv` failures (398 of 400 kept) | about 30 to 60 s at n = 4,000 (estimate) |
-| `refuter_calibration_continuous_survival` | one size trial: its fit and 40 refits, lost at subset refit 8 (`README.md:62-67`) | 599 of 600 trials | 41 fits, a few minutes |
+| `refuter_calibration_continuous_survival` | one size trial: its fit and 40 refits, lost at subset refit 8 (`README.md:62-67`). The committed run was at `927379cf`, before the jump bound, and failed there on a combined jump of one or more. It fails on underflow only when refitted on main. The targeted rerun replaces a record whose committed reason is the old one | 599 of 600 trials | 41 fits, a few minutes |
 | `continuous_survival_bootstrap`, `..._cross_fitted` | withheld fits b1 r2894 and b2 r543 (all their failed refits are underflows), plus whatever the screening names; see "Bootstrap refits, enumerated" below | `failures.csv` (withheld fits) | about 1,900 s (b1), 3,500 s (b2) per fit |
 | `survival_calibration_continuous` (*branch*, X131) | 36 D4 fits | `property-failures.csv`, failure bound exceeded | rerun whole (§8) |
 
@@ -246,7 +248,7 @@ testing-strategy table is met as follows:
 | reusable evidence | pin each study's artifact commit (its `manifest.json`) and verify every inherited artifact hash |
 | unchanged path | the A/B replay (below): every non-moved key is identical at `rtol 0`, plus the bit-for-bit argument at the top of this section |
 | independent fits | each replacement fit builds a fresh estimator through the study's own `fit_replicate`/`fit_with` path |
-| runtime | record the replacement fits' runtimes beside the originals' |
+| runtime | compare each replacement fit's runtime with the original's (the committed `mean_seconds`, and `seconds` where a study keeps it per fit), and investigate any gap the change does not explain before splicing |
 | complete accounting | each affected key is replaced exactly once; every other row and every declared count is retained; failure accounting is recomputed with the study's own code |
 | dependent fits | the refuter trial reruns all 41 fits of the trial; a bootstrap fit reruns with all its 500 refits; `continuous_survival`'s reported-cell summary is recomputed |
 
@@ -256,6 +258,7 @@ is the unchanged-path evidence. It is not the deliverable. Its keys:
 
 * `MOVED`: the four primary-study fits above (variance 4272, functionals 10023,
   `positivity_4k` 283 and 292), plus the refuter trial;
+* `REFUTER_SPREAD`: three to five refuter-calibration size trials beside the moved one, all expected identical;
 * `JUMP_BOUND_RECOVERED`: the seven fits the jump bound recovered (`v3_half_n` 657, 1209, 2184,
   3179, 4433, 4586, 5932). They are the fits nearest the underflow and must stay identical;
 * the spread: about 40 replicates per primary cell of the four studies, plus six per reported cell
@@ -332,6 +335,11 @@ regeneration (a schema addition to `FIT_COLUMNS`' published rows), so a later ch
 its set directly. Every fit with at least one underflow refit, plus the two withheld fits above,
 is then rerun in full as a targeted key.
 
+**The screening harness is validated before any long pass.** On main it must find 0, 34, 0 and 7
+underflow refits for b1 r27, b1 r2894, b2 r171 and b2 r543. It must reproduce each refit's
+`replicate_plan` seed and resample index exactly as `_bootstrap` draws them; the check compares
+with the reasons `boot.py` read from full fits. A harness that misses any count does not run.
+
 **Estimated cost of the targeted reruns.** The primary studies need 4 fits (under 5 min) and the
 refuter trial 41 fits (minutes). The bootstrap needs the two withheld keys (about 1,900 s and
 3,500 s), the screening (about 410 core-hours), and about 1,900 s or 3,500 s per fit the screening
@@ -364,6 +372,9 @@ tier list in `tests/tiers.py` and the `tests/docs_map.py` area of the engine.
   dropped times and `reach`'s inclusive form against the exact G_g.
 * W2 (unit): `evaluate_rows` on W1's arrays gives finite parts equal to a `Fraction` reference
   of the swapped score. Main gives NaN from 0/0 at `_targeting.py:300`.
+* W2m (`_martingale_block` / `PredictableVariation`, Q ≥ 2): W1's arrays with a point row and a
+  restricted-mean row. The martingale moment equals an exact `Fraction` evaluation of
+  `_multinomial_moment` with the exact clever covariates at `rtol 1e-12`. Main returns NaN.
 * W3 (engine, `tests/unit/test_continuous_survival_blocks.py`): a `Wrapped` hazard learner that
   jumps by 30 per cause at the *counterfactual* arm of the rows with `w0 < −1.8`, and only there.
   Main raises "survival falls below". The fix gives finite estimates and standard errors,
@@ -378,7 +389,7 @@ tier list in `tests/tiers.py` and the `tests/docs_map.py` area of the engine.
   unit's own observed time (S(through_i) < 1e-250 ≤ S(through_i − 1)), and the fit refuses with
   message (d). In (ii) it crosses one grid time later (S(through_i) ≥ 1e-250 > S(through_i + 1)),
   and the fit runs. Main refuses both.
-* W6 (walk own-time floor, review 1 major 1): a deep-after-own-time received-arm pair whose
+* W6 (walk own-time floor, review 1 major 1; it asserts the `low` mask that `trial` returns): a deep-after-own-time received-arm pair whose
   received-arm S at its own time is, initially, just above 1e-250 (for example 1e-245), with a
   direction that lowers it. Drive one `_Walker.trial` by hand at a large step. The pair is
   flagged low, held and retried, and in the accepted state its S at its own time stays at least
@@ -540,3 +551,15 @@ targeted route, never a deferral.
 | Nit: `ratio[deep][num == 0] = 0` writes to a copy | §2(c) gives the index-set and `np.divide(where=)` form; M7 catches chained indexing |
 | Nit: `own_floor` None with neither bounded nor deep pairs | §3 `run_walk` and `engine.py:1738` rows; checked in M4 |
 | Nit: `survival_underflow_share` | added to the record (§3), observability only; row decision 1 amended |
+
+## Review 2 remediation
+
+| finding | action |
+| --- | --- |
+| (1) memory: f from `np.ones((d, G))` minus `jumps[l][idx]` per cause | §3 `conditional_risk` row and memory paragraph: peak about 3·d·G |
+| (2) `_martingale_block` broadcasting | deep mask over survival's batch shape, recurrence over the broadcast Q axis (§3); witness W2m with Q ≥ 2 |
+| (3) `own_i = −1` | §2(f): the pair is skipped (S = 1) |
+| (4) validate the screening harness first | §5: it must find 0, 34, 0, 7 on the four withheld fits, reproducing each refit's seed and index |
+| (5) refuter trial history | §5 table: committed at `927379cf` on a jump ≥ 1, underflow only on main; `REFUTER_SPREAD` added to the replay |
+| (6) runtimes | §5 targeted-rerun table: compare with the originals; investigate any unexplained gap |
+| nits | one name `jumps`; `own_time_floor` None when empty; W6 asserts `trial`'s `low` |
