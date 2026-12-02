@@ -1074,6 +1074,26 @@ catches it.
   steps; S-l2: one), clause 1 is reported only for that kind on that size type, its reds read
   `control unpowered by law`, and the docs state that the kind's floor rests on its positives and
   clause 2.
+- **Clause-1 dispositions** (design review M1, declared 12-02 from the corrected pilot and the
+  step pilot `diag/l-steps`; `CLAUSE_ONE_DISPOSITIONS` and `CLAUSE_ONE_STEP_CELLS` in the study
+  module, recomputed by test 13). Licensing is read per (law, estimate) (design review point 1):
+  100 of 331 estimates license no pilot law, 26 of them structurally (best ratio at least 0.95:
+  MSM and projection slopes, the three-arm middle arm, the natural contrast on weak laws), the rest
+  borderline (0.70 to 0.95, mostly at 6 to 8 clusters). Thirty keys miss a size type:
+  - *Step 1 licenses* five keys, and the licensed step-law cells join the property run for that
+    key's estimate and family only (36 draw keys, 118 estimate cells): fold-evaluated and stacked
+    `known_regime_mean` on `equal10_ruleanti_step1`; fold-evaluated and stacked
+    `learned_rule_mean` on `equal10_ruleweak_step1` (stacked also `unequal_ruleweak_step1`);
+    stacked `att` on `unequal_share_step1`. Clause 1 gates on those cells; the key's floor reads
+    every one of its cells, the step cells included.
+  - *Terminal rule* for 25 keys: every `drtmle_known` key on the three-arm, strata and unequal
+    binary laws except `arm_mean` (17; step 1 and 2 license none), `shift_contrast` and
+    `learned_rule_contrast_natural` in every family, and `stratum_ey_obs` in the in-sample and
+    stacked families (structural, no step run). Their reds failing only clause 1 on the missing
+    size type read `control unpowered by law`; the docs name these keys.
+  - Registration gates clause 1 on the committed `pilot-clause-one.csv` licensing plus the
+    joining step cells (`clause_one_licensing`, M4); a key with no licensed estimate gates
+    clause 1 nowhere (an explicit empty entry), never everywhere.
 - **Positives gate on every law** the fit reads (a floor must hold where the dependence is weak).
 - **Sizing**, declared before any pilot (`sizing_rev5.py`, output `sizing_rev5.txt`). A key's
   floor is raised by any red at or above it, so with many cells per key a calibrated interval can
@@ -1279,6 +1299,10 @@ catches it.
     `ate_learned_rule` against `Static(1)` and against `NaturalCourse()` are separate kinds for this
     reason: in one kind the natural-course contrast would leave the strong laws unlicensed for the
     static contrast too.
+    *Pilot reading (design review m8):* `known_regime_mean` licenses less than expected. On
+    `equal10_ruleweak` its paired ratio is 0.74 to 0.82 at every count and on the strong equal
+    laws 0.71 to 0.74 at 6 and 7 clusters, so its equal size type is licensed only through step
+    1 of `equal10_ruleanti` (5.0, clause-1 dispositions).
 
   - `equal10_crd`: `equal10_arms` with treatment assigned by complete randomization of 5 of the 10
     rows in each cluster, propensity 0.5 declared known. Every cluster holds 5 treated and 5
@@ -1378,6 +1402,9 @@ catches it.
     the plan's own 800 line and the project rule above (2026-12-02; the card put to Eric was
     closed on that basis, and he can still overrule it). A smoke
     re-projection above 1,125 (1.25 times) returns to the row thread.
+    **Pilot projection** (12-02, `pilot-sizing.csv`): 821 CPU-h of fits at R = 8,000, of which
+    the 36 joining step keys (5.0) take at most 58 at their all-configuration step-pilot timing;
+    with the summary (about 35) about 856 against the declared 935.
 
 ### 5.2 S-l2: `few-cluster-longitudinal-designs`
 
@@ -1661,6 +1688,21 @@ S-l2 and S-l3 modules use the same layout.
 | any | a red in a cell the cap left below target (5.0) | the pooled reading on the `rerun` stream decides | the page states the two-stage cells |
 | any | a design or kind whose cells lose more than the failure bound at 39 | entry 40 | the docs name it as labelled below 40 clusters |
 | any | a defect found | fix it, redeclare and rerun the affected cells only | per the fix |
+
+**Predicted by the corrected pilot** (design review m6; readings, not declarations; the run
+decides). The stacked `ate` key is predicted at 7 against the shipped 6, from GLM losses at 6
+clusters on `unequal_share` and in the five-covariate configurations on `unequal_informative`. If
+the run confirms it, the S-l1 transfer row applies: the stacked family's `CLUSTER_INTERVAL_FLOORS`
+entry becomes 7 for every stacked fit, a product change narrated in the stacked floor page, the
+inference Clusters section and F28. Every other shipped entry is predicted at its shipped value
+(`drtmle_known` `arm_mean` 15, `ate` 8; fold-evaluated 8 and 8; in-sample 10 and 6; stacked
+`arm_mean` 10). New kinds predicted well above their contrast floor: in-sample
+`learned_rule_mean` and `learned_rule_contrast_natural` 40 (in-sample optimism of the learned
+rule: coverage 0.63 to 0.79 at 39), so the docs label them as unsupported below 40 clusters and
+point to the stacked or fold-evaluated fit; stacked learned-rule mean and natural contrast 30;
+in-sample `msm_logit` and fold-evaluated `paf` 15. The pilot's expected raises at R = 8,000 are
+about 100 (G1) and 58 (failure bound) cells over the keys, so several keys will land above their
+predicted floors.
 
 ### 5.5 Red readings and owners
 
