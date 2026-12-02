@@ -22,9 +22,13 @@ Kept current by the X99 row thread so a successor can resume from git alone. Upd
 - The record names became "Longitudinal blip projection" and "Longitudinal blip projection: the learned cell's size ladder" (grid rule: a method cell of at least 20 characters), and the ladder got its own page (the title rule reads a page's first heading). The manifests keep the run-time names.
 - Eric 2026-11-30 22:39Z paused all work except the release and studies, so the cleverly-tmle PRs wait.
 
-## Next (PR stage, after Eric lifts the pause)
+## PR stage (2026-12-02, thread "Ship history-dependent effects (X99)")
 
-Merge `claude/x99-study-wt` into `claude/project-thread-dg0dco`; run the full fast suite and `nox -s docs`; `python -m tests.docs_impact --worktree --body-file <draft>` and `python -m tests.prose`; open the cleverly-tmle PRs (bodies `pr-body-1.md` to `-3.md` plus a study PR body); merge on green CI.
+- One combined PR: cleverly-tmle #974 from `claude/project-thread-q15ffy` (the study branch, which already held the estimator, merged with main f87df5c7).
+- Merge renumbering: main took X82 part L (mediation) and natural-extension parts (aw)-(ay), so the blip refutation item is X82 part M and its verdict part (az).
+- Review of the registration and the merge (Opus medium): 1 major (X130's `learners` read the blip family as available and crashed; now refused as X130 part D with a test), 2 minors and 2 nits on user-guide numbers and a docstring; narrow re-review found one doc minor, fixed. Also fixed: the stale record-test assertion (G66 now exists) and the capability-map row.
+- Property differential: `--bindings` found 8 witnesses for the committed `blip-projection` rows (ladder: none), spliced into `clause-bindings.csv`; the synthetic module stays, as for mediation.
+- Next: CI green, admin-merge, tell the coordinator, then close the row (`tools/plans.py close-row`) and delete the runner/shard branches named above.
 
 ## Open items routed elsewhere
 
