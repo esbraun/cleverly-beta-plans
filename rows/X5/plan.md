@@ -348,8 +348,18 @@ that the static diagnosis found needs a heavy-tailed column, so the g tilt keeps
 unweighted form. The b columns are different: q̃ / r and g̃δ / h · q̃ / r carry the same r and h
 density ratios as the static H_Y. PR 2's design test therefore runs the IPSI truth cell on law S at
 n = 2000 with oracle h and r, 2,000 draws, and the one-step estimator on the same fits, before its
-engine pilot. If any IPSI effect's TMLE coverage falls below the one-step's by more than 3 paired MC
-SE, the b tilt becomes one weighted tilt per block, and the engine pilot runs on that form. Unlike
+engine pilot. If any IPSI row's TMLE coverage (the 5 blocks and the 6 effects, since the blocks are
+gated rows and a shared error can cancel in a contrast; design review btilt-1) falls below the
+one-step's by more than 3 paired MC SE, the b tilt becomes one weighted tilt per block, and the
+engine pilot runs on that form. The one-step arm is computed from the initial fits whether or not the
+loop converges; the rule is read on the kept draws and again with each refused loop counted as a
+TMLE miss, and fires if either reading fires. Because the rule is relative, the same harness runs a
+positive control fixed with it: static law S, cell oracle_hr, 2,000 draws, the pooled multi-column
+tilts (M20) against the static one-step on the same fits. A firing check row decides "weighted"
+whatever the control shows. "Unweighted" needs no check row firing and the rule firing on the
+control's iie in both readings; with nothing firing and the control missed, the decision is
+"weighted", the conservative branch, with no rerun (design reviews btilt-1 and btilt-2,
+`tests/studies/mediation_incremental_btilt.py`). Unlike
 the static H_Y, an IPSI block's b column H_b,k (the table's b row) is nonzero in both arms, so a
 single 1{A = a} column would leave the other arm's rows out of the solved score. The weighted b tilt
 of block k therefore has the column 1 on every row and the weight H_b,k ≥ 0 (each b column is a
@@ -1786,7 +1796,9 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   +0.81, +0.13; +2.28, −2.77, −0.10) SD on S and up to −4.11 SD on S0.
 
 Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5i-controls`,
-`x5i-typei`, `x5i-power`.
+`x5i-typei`, `x5i-power`; the b-tilt check of step 3 draws `x5i-btilt` and its control
+`x5i-btilt-control` (each with a `-fit` stream), hashed under the static record's seed until the
+incremental study has its own record.
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
