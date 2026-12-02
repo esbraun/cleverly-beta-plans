@@ -21,7 +21,7 @@ review: `X91-A-lmtp-design-review.md`; inputs and claims in cleverly-tmle
 
 ## Machine and setup
 
-- Repo `esbraun/cleverly-tmle`, branch `claude/project-thread-id4q1z`, commit `8573d1b2` (also
+- Repo `esbraun/cleverly-tmle`, branch `claude/project-thread-id4q1z`, commit `259ef1f6` (also
   in TRACKER item 66; use a later commit only if item 66 names one). `git fetch origin && git checkout claude/project-thread-id4q1z
   && git reset --hard origin/claude/project-thread-id4q1z`, then confirm HEAD is that commit.
 - Venv: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`; use `.venv/bin/python`.
@@ -38,6 +38,13 @@ the foreground every few minutes with one short status line (process alive, last
 Never end your turn mid-run. After a restart, resume as described under each stage.
 
 ## Stage 1: smoke (three short runs, the plain one first)
+
+**Rerun on 2026-12-02 at 259ef1f6.** The first stage 2 attempt (at 8573d1b2) stopped at
+replicate 282 on the adapter's ratio screen: lmtp's own SL.glm ratios correlated 0.799 with the
+correct saturated ones, under its 0.8 floor. 259ef1f6 fits those screen ratios with the
+saturated learner. Rerun all three smokes into new directories (`smoke2-*`), push them under
+`x91-smoke2/`, then start stage 2 with a new `--output` and a new `--cache` (the runner changed,
+so the old checkpoints do not apply; delete `C:\Users\erics\x91-lmtp\cache`).
 
 ```
 O=/tmp/x91-lmtp; mkdir -p $O
@@ -62,6 +69,9 @@ from each `parity.csv` (columns `quantity`, `estimand`, `max_abs_difference`):
   by the X91 thread on 2026-12-02.
 - **drop_death_factor**: at least one `std_error` row at or above 1e-5, and every `estimate`
   row at or below 1e-6.
+  At 259ef1f6 lmtp's own screen ratios are saturated, so the adapter's supplied-ratio screen may
+  stop this smoke instead ("the supplied cumulative density ratio correlates ..."): that also
+  counts as detection, since the screen saw the missing factor.
 
 A mutation that does not reach its threshold: stop and report (the gate cannot see that
 component). Also report the R seconds per replicate from the plain smoke log (the driver's
