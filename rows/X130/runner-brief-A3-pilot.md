@@ -34,7 +34,7 @@ cd ~
 git clone https://github.com/esbraun/cleverly-beta-plans plans
 cd ~/plans
 git fetch origin claude/project-thread-vt4nh2-a3
-git checkout -b claude/project-thread-vt4nh2-a3-run <PLANS_COMMIT>
+git checkout -b claude/project-thread-vt4nh2-a3-run d5bddbd
 git push -u origin claude/project-thread-vt4nh2-a3-run
 
 cd ~
