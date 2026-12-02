@@ -1,0 +1,16 @@
+estimate_cell,kind,draws,hits,shown,paired_ratio
+tmle_fold_evaluated_estimated-shift-ate_policy[+0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,375,399,0.8064993904196989
+tmle_fold_evaluated_estimated-shift-ate_policy[-0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,373,399,0.7814655536498152
+tmle_fold_evaluated_estimated-shift-ey_policy[+0.5]__equal10_dose_step1__j8,shift_mean,400,378,399,0.6026454101552228
+tmle_fold_evaluated_estimated-shift-ey_policy[-0.5]__equal10_dose_step1__j8,shift_mean,400,378,399,0.49165882164533403
+tmle_fold_evaluated_estimated-shift-ey_policy[natural course]__equal10_dose_step1__j8,shift_mean,400,377,399,0.4786951593382274
+tmle_in_sample_estimated-shift-ate_policy[+0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,364,400,0.7510270735966317
+tmle_in_sample_estimated-shift-ate_policy[-0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,359,400,0.7978720683553223
+tmle_in_sample_estimated-shift-ey_policy[+0.5]__equal10_dose_step1__j8,shift_mean,400,383,400,0.5308547299878255
+tmle_in_sample_estimated-shift-ey_policy[-0.5]__equal10_dose_step1__j8,shift_mean,400,377,400,0.4372571267161433
+tmle_in_sample_estimated-shift-ey_policy[natural course]__equal10_dose_step1__j8,shift_mean,400,383,400,0.44005486344234107
+tmle_stacked_estimated-shift-ate_policy[+0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,372,399,0.7891869183982531
+tmle_stacked_estimated-shift-ate_policy[-0.5 vs natural course]__equal10_dose_step1__j8,shift_contrast,400,375,399,0.7726645788568514
+tmle_stacked_estimated-shift-ey_policy[+0.5]__equal10_dose_step1__j8,shift_mean,400,383,399,0.5679117137071787
+tmle_stacked_estimated-shift-ey_policy[-0.5]__equal10_dose_step1__j8,shift_mean,400,379,399,0.4603676135598096
+tmle_stacked_estimated-shift-ey_policy[natural course]__equal10_dose_step1__j8,shift_mean,400,383,399,0.43992151247039957
