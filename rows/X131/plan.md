@@ -1,6 +1,6 @@
 # X131 plan, Part A: censored PIT of the continuous-time survival and censoring curves
 
-Rev 6, 2026-12-02 (rev 6: Hotelling F reference for the Wald, 2.3; P0 oracle outcome, section 5; Q5 settled)
+Rev 7, 2026-12-02 (rev 6: P0 oracle outcome, Q5 settled; rev 7: review of rev 6, chi-square reference kept, stop-rule override stated, Q6)
 
 Code anchors are at cleverly-tmle main `86ae852d`. Scope: `rows/X131/scope.md`. Sources:
 `rows/X131/sources.md` (Haider et al., read first-hand), `rows/X131/sources-2.md` (Austin, Harrell
@@ -254,15 +254,20 @@ vector sums to 1, so one coordinate is dropped), `Σ̂_0 = n^{−1} Σ_i z_i z_i
 eigenvalues above `1e-10` times the largest. Centring the covariance at the null value (the score
 form) rather than at `b̄` was the better-sized of the two in the pilot below.
 
-**Reference distribution (rev 6): Hotelling's F.** The p-value reads `W (n − r) / (r (n − 1))`
-against `F(r, n − r)`, which equals χ²(r) in the limit and corrects the finite-sample tail of a
-Wald statistic whose covariance is estimated from the same rows. The P0 diagnosis
-(cleverly-tmle `tests/studies/survival_calibration_continuous_wald_diagnosis.py` and `.json`,
-c56f35d0, its own seed root, oracle curves, n = 2000, 20,000 draws per law) measured on law C at
-m = 10: mean W 7.61 against r = 7.57 (no shift), variance 15.8 against 2r = 15.1 (a heavy tail),
-size under χ²(r) .0524/.0532 (survival/censoring) and under F .0514/.0522; over C, Cc, Ch and C10,
-χ² read .050 to .054 and F .048 to .054. A studentized row bootstrap (B* = 499), centred at its own
-mean or at the null, read .042 to .052, conservative, at 30 times the cost; it is not used.
+**Reference distribution (rev 7): χ²(r), kept.** The P0 diagnosis (cleverly-tmle
+`tests/studies/survival_calibration_continuous_wald_diagnosis.py` and `.json`, c56f35d0, its own
+seed root, oracle curves, n = 2000, 20,000 draws per law) found no shift in level on law C at
+m = 10 (mean W 7.61 against r = 7.57) and a slightly heavy tail (variance 15.8 against 2r = 15.1).
+Three alternatives were read on the same draws and none is adopted. A studentized row bootstrap
+(B* = 499, centred at its own mean or at the null) read .042 to .052, conservative, at 30 times the
+cost. The scaling `W (n − r) / (r (n − 1))` on `F(r, n − r)` (shipped briefly as b266f2be7 and
+reverted in e572025a9) is not Hotelling's: Hotelling's T² centres the covariance at the sample mean,
+and its conversion for this null-centred `W` is `W (n − r) / (r (n − W))`, whose critical value at
+n = 2000, r = 8 (15.49) sits below χ²'s (15.51); the shipped form was a 3% deflation with no theory
+behind it (rev 6 review, major A). On oracle curves rows are i.i.d.; on cross-fitted curves they
+share fitted nuisances, so no finite-sample reference has theory there and the F and O cells'
+measured size is the evidence. The test is asymptotically χ²(r) and, on oracle curves at n = 2000,
+about 0.004 liberal (section 5, P0 outcome); the docs print the measured size.
 
 **Merging the low bins.** Bins below `min_i Ŝ(u_M | x_i)` receive only censored spreading, which
 gives every row the same contribution `(1/B)/s_i` to each such bin, so their differences are
@@ -517,18 +522,25 @@ rate on C or Cc exceeds 0.055 at every `m`, no declaration is made: the thread d
 and merge (covariance form, `m`, `B`) within the row and repeats P0, because F1, F2, O1 and O2 would
 then fail with probability above 0.5 (the family-wise pass probability is 0.27 at a size of 0.06).
 
-**P0 oracle outcome (rev 6).** Under χ²(r) the oracle part (cleverly-tmle 3fd0d091) read law C
-above 0.055 at every `m` (m = 10: .0563/.0559), so the rule fired. The diagnosis above is the
-within-row repeat on a fresh seed root: under the F reference it reads C at m = 10 .0514/.0522 and
-at m = 20 .0519/.0516, below 0.055, so the repeat does not fire the rule. The original P0 draws
-re-read under F (cleverly-tmle 5e56b89e7, the committed `survival_calibration_continuous_p0.json`)
-give C .0549/.0551 at m = 10, .0552/.0554 at m = 20 and .0558/.0573 at m = 5; pooled over the two
-independent draw sets, C at m = 10 is .0532/.0537 (standard error about 0.0011), which puts the
-rule's premise (a size near 0.06, family-wise pass 0.27) more than five standard errors away. At a
-true size of 0.054 each F/O gate passes with probability about 0.995. Decisions: **m = 10** (no
-`m` is better sized on C); **F3 and O3 gated** (Ch at m = 10 under F: .0533/.0512 on P0 draws,
-.0538/.0502 on the diagnosis draws); the fit part of P0 (NPH, CW strengths and timing) runs next,
-then the declaration. The stop rule's ceiling and the size gates are unchanged.
+**P0 oracle outcome and stop-rule override (rev 7).** The stop rule above **fired**: the oracle
+part (cleverly-tmle 3fd0d091, committed `survival_calibration_continuous_p0.json`, χ²) read law C
+above 0.055 at every `m` (m = 5 .0573/.0587, m = 10 .0563/.0559, m = 20 .0566/.0561,
+survival/censoring). The diagnosis (2.3) found no defect in the statistic or the merge, and no
+better-sized reference with theory behind it. The thread therefore **overrides** the rule rather
+than reading a repeat as a pass: C at m = 10 has three independent χ² readings of 20,000 draws
+(.0541/.0524 on the abandoned seed root, .0563/.0559 on P0's, .0524/.0532 on the diagnosis's), and
+repeating until one passes would be selection. Pooled over all three (60,000 draws, standard error
+about 0.0009), C at m = 10 reads **.0543/.0538**; the Wilson 95% interval is about .0525 to .0561.
+That is 0.8 and 1.3 standard errors below the 0.055 ceiling and more than six below the rule's
+premise of 0.06 (family-wise pass 0.27). At a true size of .054 each F/O size gate (Wilson upper
+≤ 0.075, R = 3000) passes with probability 0.997 and the twelve together about 0.96; at the
+interval's upper end (.056) about 0.86. **Restated rule, from here on:** pool every independent
+oracle reading of C and Cc under the shipped reference; proceed while the pooled point estimate is
+≤ 0.055 and its Wilson lower limit is ≤ 0.055. Both hold. The override is put to Eric (Q6); the
+work proceeds on it meanwhile, since nothing irreversible follows. Decisions: **m = 10** (no `m`
+is better sized on C); **F3 and O3 gated** (Ch at m = 10: .0542/.0524 on P0 draws, .0541/.0521 on
+the diagnosis draws); the fit part of P0 (NPH, CW strengths and timing) runs next, then the
+declaration. The size gates are unchanged.
 
 **Budget.** A fit at `n = 2000` with Cox learners takes 3.4 s on one cloud core (measured, two
 covariates, 10 folds); with five covariate columns and a competing cause, about 6 s is assumed until
@@ -628,8 +640,15 @@ No dependency on an open row. X130 Part D (not started) reads this part's readin
   scope's `observed_share_range` covers only the gated cells (section 1 item 6).
 - **Q5. The omitted-interaction cells: settled.** D2 and D5 are readings that measure the global
   test's blind spot; detection is gated on the non-proportional laws. Eric chose this option on the
-  decision card, 2026-12-02 15:48Z (scope.md had asked for detection on both wrong laws). Gating detection instead would move D2 and D5 to `n ≈ 15,000` (about 1,000 fits each at
+  decision card, 2026-12-02 15:48Z (card cmsg_01SGEzGjUnRawkmyRzYxJfL9LjJ4kai5LnvHExRLWSrfSP; scope.md had
+  asked for detection on both wrong laws). Gating detection instead would move D2 and D5 to `n ≈ 15,000` (about 1,000 fits each at
   7.5 times the rows, roughly 30 further CPU-hours), and either name them in the survival rule's
   `study` tuple, which forces that rule's `n_min` to 15,000 under `check_scope_containment`
   (`_interpretation.py:2623-2625`), or leave them unnamed as study-level gates that license
   nothing. Dropping them leaves the blind spot stated from theory only.
+- **Q6. The P0 stop-rule override (section 5).** The rule fired on P0's draws; pooled over three
+  independent draw sets the oracle size on C is .054, and the restated pooled rule passes.
+  Recommend proceeding with χ²(r) and the restated rule (the test's measured size is printed in the
+  docs). Alternatives: the conservative bootstrap (size .042 to .052, 30 times the cost, some power
+  lost), or redesign at a larger n where the finite-sample tail shrinks (fits cost scale with n).
+  Put to Eric as a decision card on 2026-12-02.

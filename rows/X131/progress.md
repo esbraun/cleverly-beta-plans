@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: implementation reviewed clean; study driver and design test on the branch. P0 oracle tripped the stop rule under chi-square; diagnosis done; the Wald now reads Hotelling's F (b266f2be7) and the P0 oracle summary is re-read under F (5e56b89e7). Plan rev 6 records both; its narrow review is running. Separate bug fix: Cox `converged_` flag at the iteration cap (cleverly-tmle branch `claude/cox-converged-fix`, b56e3dc38), review running, then PR.
+- State: implementation reviewed clean; study driver and design test on the branch. P0 oracle fired the stop rule; diagnosis found no defect; plan rev 7 keeps chi-square (the brief F scaling was reverted, e572025a9) and overrides the stop rule on pooled evidence (C m10 .0543/.0538 over 60k draws), put to Eric as Q6. Cox `converged_` fix PR esbraun/cleverly-tmle#981 open (reviewed, remediated).
 - Thread: "Add survival nuisance calibration (X131)" (cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr).
 - Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
-- Open PRs: none.
-- Running jobs: none (reviews of plan rev 6 and the Cox fix run in this thread).
-- Open decisions: none (Eric chose blind-spot readings for D2/D5, 2026-12-02 15:48Z).
-- Next step: remediate the rev 6 review; open and merge the Cox fix PR; then the P0 fit part (brief `rows/X131/brief-p0.md`, runner thread via the coordinator), the declaration and the study design review.
+- Open PRs: esbraun/cleverly-tmle#981 (Cox converged_ flag).
+- Running jobs: none.
+- Open decisions: Eric card Q6 (stop-rule override; plan proceeds on it).
+- Next step: merge #981 on green; P0 fit part via a runner (brief `rows/X131/brief-p0.md`), declaration, study design review.
 
 ## Log
 
@@ -45,3 +45,5 @@ One dated entry per step, newest last.
 - 2026-12-02: Eric chose blind-spot readings for the omitted-interaction cells (card, 15:48Z); Q5 settled.
 - 2026-12-02: Wald reference switched to Hotelling's F (`W (n - r) / (r (n - 1))` on `F(r, n - r)`), cleverly-tmle b266f2be7; diagnosis script now computes its chi-square column directly. P0 oracle part rerun on the same seeds under F (5e56b89e7): C m5 .0558/.0573, m10 .0549/.0551, m20 .0552/.0554; Cc m10 .0525/.0544; Ch m10 .0533/.0512; C10 m10 .0529/.0495. The summary's `stop_rule` still reads stop on these draws; the diagnosis (fresh root, F) reads C m10 .0514/.0522; pooled C m10 .0532/.0537. Plan rev 6 (2.3 reference paragraph, section 5 "P0 oracle outcome", Q5) proceeds with m = 10 and F3/O3 gated; narrow review running.
 - 2026-12-02: Cox `converged_` fix on cleverly-tmle `claude/cox-converged-fix` (b56e3dc38, off main): a fit that takes all 100 Newton steps is converged when max|score| < 1e-10 per event (`_SCORE_TOL_PER_EVENT`); coefficients unchanged (flag only), so no study moves. Repro test in `test_cox_blocks.py` with a mutation; `test_cox_entry.py` mutation also patches the new constant. A first version that scaled the main score test changed stopping points (failed 3 tests asserting score < 1e-9) and was dropped. Targeted cox/survival/refit tests pass (37 + 420 + 827 incl. earlier run). Review running.
+- 2026-12-02: plan rev 6 narrow review (plan-review-5.md): amend; majors A (the F scaling is not Hotelling's conversion for a null-centred W; a 3% deflation) and B (rev 6 read an override as a pass). Rev 7: F scaling reverted in cleverly-tmle e572025a9 (library and P0 summary back to chi-square), 2.3 rewritten, section 5 states the override with all three independent chi-square draw sets pooled (C m10 .0543/.0538, 60,000 draws) and a restated pooled rule; Q6 card to Eric.
+- 2026-12-02: Cox fix review: clean except one major (entry mutation masked by the new bound) and a minor/nit; all fixed; PR esbraun/cleverly-tmle#981 opened.
