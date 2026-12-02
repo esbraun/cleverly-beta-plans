@@ -460,6 +460,38 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X94 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 43 | X94 PyTorch training core in the optional extra `cleverly[torch]` and the Deep LTMLE joint learner; no nuisance learner (Eric 11-30) | claimed 2026-11-29. Plan rev 3.7 `rows/X94/plan.md`. (a) core delivered (#927; #934 dropped the MLPs). (b) dropped. K1 merged (#943), K2 merged (#953). C (`LTMLE(joint_learner=TDTransformer())`, hooks, joint-site keeping) built and reviewed (newest on cleverly-tmle `claude/project-thread-uaoq5d`; pilot code on `claude/x94-c`); S-c pilot done (verdict extend; J's plug-in SE ratio 1.08 to 1.16, failing); S-c `deep-ltmle-crossfit` re-costed to about 344 CPU-h (`design-review-sc.md`), Eric sizes the run after the pilot. Roadmap X94, tier 5, rank 19c | cloud thread "Deliver X94 PyTorch learners" | paused by Eric (11-30): register S-c (J conservative, K calibrated; `rows/X94/sc-diagnosis.md`) and open PR C; register S-c; PR C. Handoff state in `rows/X94/progress.md` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 19c | 5 | X94 PyTorch nuisance learners (`cleverly[torch]`) | Eric 2026-11-23 asked for a roadmap tier; roadmap item X94 added at tier 5, after X99 |
+
+- 2026-11-29 04:1x: X94 claimed by cloud thread "Deliver X94 PyTorch learners"; source audit and plan next.
+- 2026-11-29 04:3x: X94 plan rev 1 (three PRs, three cloud studies); plan review next.
+- 2026-11-29 05:xx: X94 plan review 1 (amend then implement: control laws could not fail, S-c positivity); plan rev 2 adopts every finding; repeat review next.
+- 2026-11-29 05:3x: X94 plan reviews 2 (0 blockers, 2 majors) and 3 (implement); plan rev 2.2; PR A code and docs written, implementation review next.
+- 2026-11-29 23:3x: X129: Eric chose Path B with B2 (no learner certificates; Donsker gate on every in-sample fit; tools row next). X94's S-a and S-b runs stop.
+
+### P1 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | PR 1 (#701), PR 2 (#738), PR 3 (#757) and PR 4a (#773: refusals recoded, F42, P1 leaves the roadmap) merged; `learned-rule-ep-declared` registered (#753). Open: PR 4b, the `ep-hte3` comparison artifact, declared on cleverly-tmle `claude/p1-pr4b` (2d5b4b49; R = 100 per cell, 20 for M1 and M2) | cloud thread "Extend EP learner compositions" | stage 2 run of `rows/P1/runner-brief-hte3.md` (queue item 65), then PR 4b and close-row |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 65 | P1 PR 4b / `ep-hte3` comparison | `claude/p1-pr4b` @ 2d5b4b49 | `rows/P1/runner-brief-hte3.md` stage 2 | about 40 CPU-h uncontended (smoke projected 73 when oversubscribed) | `rows/P1/design-review-hte3.md` | run complete 2026-12-01 15:20Z (6,414 s wall, 14 jobs, 24.9 CPU-h), driver exit 0, no lost replicate, all 14 gated cells non-inferior, similar and `emulation_agrees`; results 11f8992c4 pushed to `claude/p1-pr4b` (83 tests pass, 3 skip because the comparison has run). The P1 thread reads and registers. Image removed per the brief; `/tmp/hte3-run-1` and `/tmp/hte3-smoke` (WSL) kept until it has read them |
+
+- 2026-11-14 06:xx: P1 plan rev 2.1 final after three reviews; F42 reserved (cloud p7j75p): "EP learner theory", the theory-blocked EP claims (EP curve interval, CV sieve size, greedy final learner) and the repeated-row reporting owner, moved there in P1 PR 4.
+- 2026-11-14 10:3x: P1 PR 1 implemented and reviewed (impl review merge after fixes, re-review merge; design review queue after fixes, review 2 queue after pilots); projection-compositions pilot queued locally (queue 59); F42 re-applied to the IDs line after a concurrent merge reset it.
+- 2026-11-14 16:xx: P1 projection-compositions pilot done (cloud runner, cf8219fc): computed R 20,400; diagnosis found no defect (finite-sample, shared composite construction); declared at R 20,400 (07943c57) and queued locally (queue 60, about 170 CPU-h).
+- 2026-11-18 11:5x: P1 PR 1 merged as cleverly-tmle #701 (main a8a1162b) after implementation review of the registration and three main merges (each result-neutral at seed 0 across all 13 groups); `projection-compositions` registered (queue items 59, 60 done and archived); `learned-rule-ep-declared` declared, waits for Fix-3's interval-default PR.
+- 2026-11-18 21:xx: P1 learned-rule-ep-declared unblocked (Fix-3 PR 3 on main); design review 3 fixes applied (fe674c96); pilot queued as item 61.
+
 ### X129 (closed 2026-12-02)
 
 | order | row | status | owner | next step |
