@@ -1043,8 +1043,8 @@ catches it.
 
 17. **Moment record** (rev 6.1, 5.7): the five fast-suite checks of 5.7 on S-l1's committed record
     (artifact tier, measured time added to `tests/ci-budget.json`), and their unit witnesses on
-    constructed cells and on 20,000 rows of part (k)'s `few-cluster-floor-tmle` read through
-    `read_row_columns` (check 2's 0.005 agreement on that sample's light cells).
+    constructed cells and on whole cells of part (k)'s `few-cluster-floor-tmle` (six light cells read
+    through `read_row_columns`; a sample of a cell's rows cannot reproduce its bootstrap, m4).
 
 ## 5. Studies
 
@@ -1371,7 +1371,10 @@ catches it.
     allow: "pick the option that is best on theoretical and statistical merits, never a cheaper
     one") and **re-declares 900 CPU-h** for the property run, plus pilot 42, primary 3 and
     confirmation 2 (done): 945 CPU-h in all, including each of about 170 shard processes'
-    one-time truth integrals (about 45 CPU s each, 2 CPU-h). Decided by the row thread under
+    one-time truth integrals (about 45 CPU s each, 2 CPU-h). The in-shard summary (bootstraps of
+    about 130,000 arm cells and 22,555 controls) adds about 35 CPU-h (re-review m2), so the
+    property run is **935 CPU-h and the total 980 CPU-h**; the smoke re-projection includes the
+    summary and the peak memory per process (n3). Decided by the row thread under
     the plan's own 800 line and the project rule above (2026-12-02; the card put to Eric was
     closed on that basis, and he can still overrule it). A smoke
     re-projection above 1,125 (1.25 times) returns to the row thread.
@@ -1538,8 +1541,10 @@ and code unchanged and moves where they run:
   configuration fits every draw of it, so a key holds every draw of each of its cells. A shard
   takes whole keys (all R replicates), packed by the pilot's measured per-key CPU (greedy,
   largest first, target 5.6 CPU-h). A key whose projected cost exceeds 8 CPU-h splits into
-  replicate halves on two shards, each writing its per-draw rows to the runner's local disk, and a
-  merge step on one runner summarizes the key from both halves.
+  $\lceil$cost / 5.6$\rceil$ replicate parts, all assigned to one runner's shards, whose per-draw
+  rows stay on that runner's scratch disk until its summarize step reads the whole key (re-review
+  m1). Before summarizing, a shard sorts its rows by (property, cell, replicate), so a key run
+  whole and in parts gives the same summary (m3; tested).
 - **The registered summary runs inside the shard**, on the shard's complete per-draw rows of its
   cells: `summarize_cells`, the failure accounting of `few_cluster_rule(shown_only=True)` and
   `few_cluster_reference_verdicts`, with the study's `StudyRecord` margins. Every bootstrap draws
@@ -1551,11 +1556,18 @@ and code unchanged and moves where they run:
   part (k).
 - **The shards also write the cell moments** (`property-moments.parquet`, by block) and the
   **audit block** (`property-audit-rows.parquet`: the arm rows of replicates 0 to 99 of every
-  cell, every column `arm_row` writes plus `kind`, `package_kind`, `follow_share`, `fallbacks`;
-  parts under 75 MB, about 13 million arm rows, about 300 MB in four or five parts; if the
-  smoke's measured size exceeds 400 MB the block drops to replicates 0 to 49, declared before the
-  run). The full per-draw rows stay on the runner and are deleted after the shard's outputs are
-  pushed; a regeneration reproduces them from the declared seeds.
+  estimate cell, one row per estimate and draw: $\hat\psi$, $\psi$, each arm's SE, degrees of
+  freedom and trigger, `kind`, `package_kind`, `follow_share`, `fallbacks`; about 2.3 million rows,
+  about 60 to 80 MB; the arm rows are rebuilt from them by the module's `arm_row` (re-review m6).
+  S-l2's and S-l3's sizes are stated in their briefs from their smokes). The full per-draw rows are
+  scratch, written outside `--output` (a stated deviation from `guide/studies.md`'s "commit every
+  file a declared run writes"), and deleted after the shard's outputs are pushed; a regeneration
+  reproduces them from the declared seeds. A runner restart loses at most the unfinished key's
+  rows since its last local 1,000-replicate checkpoint (m5). **Combine step**: after every
+  shard's outputs are on the brief's branch, the row thread runs `--combine`, which concatenates
+  the shard summaries, checks each declared cell appears once, runs the floors and key readings,
+  and writes the manifest (m5). The at-cap pooled reading of 5.0 reads the two runs' moments and
+  summaries, never deleted rows (n2).
 
 **The moments** are checks, not verdicts. Per estimate cell and block, additive sums and extrema
 over the kept rows of the positive arm (`t_reference`, $s_c$) and the control arm
@@ -1578,7 +1590,8 @@ exactly; derived quantities compare at `rtol=1e-10` with `atol = 1e-12 ×` the c
    coverage, the rejection rate, the bias, its Student interval, the margin, the standardized bias
    and `bias_equivalent` recomputed from `property-moments.parquet` equal the committed
    `properties.csv` at the tolerance above; a cell with a non-finite estimate fails G2 as now.
-2. *Ratio ends against the delta method.* In every cell whose SE sample kurtosis (either arm) is
+2. *Ratio ends against the delta method* (at R = 8,000 only; at the pilot's 400 draws the gap
+   reaches 0.010, m4). In every cell whose SE sample kurtosis (either arm) is
    at most 20, the committed bootstrap upper ends of the positive SE ratio and the control's paired
    ratio lie within 0.005 of the log-scale delta-method ends computed from the moments (review 6
    measured at most 0.002 on part (k)'s 155 such cells). This catches a summary that does not
@@ -1605,7 +1618,7 @@ kurtosis and $\max s/\bar s$. A change of the rule for those cells is not part o
 
 **Spread of errors.** For the learned-rule kinds (per-draw truth) the SE ratio's spread is of
 errors, as `summarize_cells` reads with `truth_varies_by_replicate`; S-l1 passes
-`truth_varies=True` to `few_cluster_reference_verdicts`, `paired_positive_se_clause` and
+`truth_varies=True` to `few_cluster_reference_verdicts`, `few_cluster_rule`, `paired_positive_se_clause` and
 `_family_readings`' `shown_se_ratio` through one new keyword (default unchanged, so part (k)'s
 records do not move). At a fixed truth the two readings are equal.
 

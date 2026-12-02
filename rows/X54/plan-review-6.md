@@ -570,3 +570,223 @@ verdict code unchanged; the moments become cross-checks and the audit block the 
 | m7 | Adopted: the rule cited; Eric asked to confirm the 945 CPU-h raise on a card; eight runners need the coordinator's agreement (fallback stated); truth cost and checkpoints stated. |
 | n1 | Adopted (cell counts restated). |
 | n2 | Noted in this table: Fieller and Bonett change the light cells by less than check 2's tolerance and do not repair heavy-SE cells. |
+
+## Re-review (rev 6.1)
+
+**Verdict: implement.** Read: plans commit `860d20b`. Scope: 5.7, test 17, the "Rev 6
+re-declaration" bullet of 5.1, and 5.6's S-l1 entry. Code read at cleverly-tmle `723cadf76`.
+
+Rev 6.1 resolves B1, M1 and M2 by construction. The registered summary, failure accounting and
+verdict code run unchanged, on complete rows inside the shard. The moments only cross-check that
+summary, and the remediation table's dispositions match the text. The findings below are minors
+and nits that the S-l1 PR and the runner brief can absorb. None of them needs another plan
+review.
+
+Counts: **0 blockers, 0 majors, 6 minors, 3 nits.**
+
+### What was checked
+
+- **`stream_seed` depends only on the record, the family and the cell. Verified, with one
+  caveat (m3).** In `tests/studies/evidence/seeds.py:58-80`, the seed is the `SeedSequence` of
+  `record.resampling_seed` (or `record.seed`) with a spawn key from `blake2b` over the joined
+  labels. `few_cluster_reference_verdicts` passes `stream_seed(record, FEW_CLUSTER_FAMILY, cell)`
+  to both bootstraps, and `few_cluster_rule`'s accounting clauses use `_cell_seed(family)`, which
+  is `stream_seed(ctx.record, family, row["cell"])` (`property_verdicts.py:3160-3161`). The size
+  of the index blocks depends only on the cell's row count (`bootstrap_index_blocks`).
+- **The control's pair stays inside one key.** `few_cluster_pair` reads the declared group
+  (estimand, fit, law, count), and the accounting's `reads` read the same group. A key
+  (law, option, count) holds every configuration's fits, so no verdict reads across keys.
+- **The `truth_varies` keyword leaves part (k) unchanged.** With the default `False`, every
+  registered call computes what it computes now. The keyword must also reach `few_cluster_rule`,
+  whose `paired_positive_se_clause` is constructed with `truth_varies=lambda ctx: False` (n1).
+  For a fixed-truth cell under `True`, the errors are the estimates shifted by a constant, so
+  the spread is equal up to rounding.
+- **Key packing is feasible.**
+  - The grid has 693 keys: 63 for each of nine options, 54 for `learned_rule` (as the plan
+    says), and 18 for each of `shift`, `three_arm`, `stratum_row` and `stratum_cluster`. At
+    about 380 CPU s per replicate, the mean key costs about 0.55 s per replicate, about
+    1.2 CPU-h at R = 8,000.
+  - Single-threaded CPU per replicate of the heaviest candidates (pilot stream, 3 replicates
+    each, first replicate including one-time truth work):
+
+    | key | CPU s per replicate | CPU-h at R = 8,000 |
+    | --- | --- | --- |
+    | `stratum_cluster` on `unequal_strata` at 39 (78 clusters) | 2.3, 2.5, 4.6 | 5.2 to 10.2 |
+    | `projection_difference` on `unequal_share` at 39 | 1.0, 1.9 | 2.2 to 4.1 |
+    | `learned_rule` on `unequal_rule` at 39 | about 1.25 | about 2.8 |
+    | `plain` on `equal10` at 39 | 0.55 | 1.2 |
+    | `regime` on `unequal_share` at 39 | 0.15 | 0.3 |
+
+  - So the largest keys are near or above the 5.6 CPU-h target, and a few
+    `stratum_cluster` keys may cross the 8 CPU-h split line. Greedy largest-first packing of
+    693 items averaging 1.2 CPU-h into about 160 bins of 5.6 is easy. The pilot's 400 draws per
+    key give the per-key cost to a few percent.
+  - Arm rows per draw of the largest keys are 312 to 464, so 2.5 to 3.7 million rows per key at
+    R = 8,000. That is about 1 to 1.5 GB in pandas per process, so four processes fit a 16 GB
+    runner (n3).
+- **Shared machinery.** 5.7 now names the artifacts, the `record_kind` branch, the refusal rule
+  and the interval-audit disposition. The remaining gaps are operational (m1, m4, m5).
+
+### m1. The merge of a split key cannot read another runner's local disk, and halves may not be enough
+
+*Location:* 5.7, "A key whose projected cost exceeds 8 CPU-h splits into replicate halves on two
+shards, each writing its per-draw rows to the runner's local disk, and a merge step on one runner
+summarizes the key".
+
+*Problem:* The two halves are two shards, which the packing can place on different runners. A
+runner cannot read another runner's disk. A `stratum_cluster` key measured up to 4.6 s per
+replicate, 10 CPU-h, so a noisier key could need more than two parts to stay under 8 CPU-h each.
+
+*Fix:*
+
+- Split a key into $\lceil \text{cost}/5.6 \rceil$ replicate ranges.
+- Pack every part of a split key onto the same runner, and run the merge there after its last
+  part. Otherwise, push the parts' per-draw rows (tens of MB in Parquet) to the `-ckpt` branch
+  and have the merge read them from there.
+- Before summarizing, the merge sorts by replicate (m3) and checks with `require_accounted`
+  that the parts' replicate ranges tile $\{0, \dots, R-1\}$.
+
+### m2. The budget does not price the summary that now runs inside the shards
+
+*Location:* 5.1, "Rev 6 re-declaration": 900 for the property run against 845 projected.
+
+*Problem:* The projection counts fits only. `few_cluster_reference_verdicts` bootstraps an
+SE-ratio interval for **every** arm cell, about 130,000 of them, and a paired interval for every
+control, about 28,000. At $n = 8000$ with 10,000 bootstrap replicates, these measured 0.57 s and
+1.48 s each, about 20 + 11.5 CPU-h. The failure-accounting candidates of cells that lost fits and
+the exact integer accumulation of the moments come on top, about 1 to 3 CPU-h. That is about
+35 CPU-h of the 55 CPU-h margin, leaving the projection at about 880 against 900.
+
+*Fix:* add the summary's cost to the re-declaration. The smoke re-projection must time it per
+cell at the declared R, and the 1,125 line then applies to fits plus summary.
+
+### m3. A cell's bootstrap depends on its row order; declare the order
+
+*Location:* 5.7, "a cell's summary is the same whichever shard computes it".
+
+*Problem:* `paired_se_ratio_interval` sorts by replicate. `se_ratio_interval` and
+`ratio_draws_each` resample the cell's rows **in frame order**, and so does the shown subset in
+`few_cluster_reference_verdicts`. Two runs that are the same draw for draw, such as a merged split
+key and an unsplit regeneration, can therefore publish different SE-ratio ends unless the row
+order is fixed.
+
+*Fix:* declare that a shard or merge sorts its rows by (cell, replicate) before
+`summarize_cells` and the verdicts. A check in test 17, on a smoke run, compares one key run whole
+with the same key run in two parts, `properties.csv` row for row.
+
+### m4. Test 17's unit witness must read whole cells, and check 2's scope must be stated
+
+*Location:* test 17, "on 20,000 rows of part (k)'s `few-cluster-floor-tmle` ... check 2's 0.005
+agreement on that sample's light cells".
+
+*Problem:*
+
+- The committed bootstrap ends belong to complete cells of about 2,000 to 8,000 rows. Any row
+  sample of a cell will not reproduce them.
+- The 0.005 tolerance holds at about 6,000 to 8,000 draws. At 400 draws, light cells differ by
+  up to 0.010 (mean $-0.004$ to $-0.005$, measured on 20 resamples of 400 from three light
+  part (k) cells against `se_ratio_interval` at 10,000 replicates).
+
+*Fix:*
+
+- Make the witness read the complete rows of three or four named light cells, and one heavy cell
+  for the verdict-only branch. The cells should be from 6,000-draw ladders, together within the
+  20,000 rows.
+- State that check 2 applies only to records at R = 8,000. The pilot's summaries in `diag/` are
+  not checked against the delta method, or use a declared 0.02 for them.
+
+### m5. The final assembly step and the per-draw scratch need to be declared
+
+*Location:* 5.7, "Shared machinery" and "The full per-draw rows stay on the runner and are
+deleted"; `guide/studies.md`, "Commit every file a declared run writes".
+
+*Problem:*
+
+- Concatenating the 160 shards' summary rows, summing their moments and writing the manifest is
+  a step that 5.7 assigns to no one. A runner may run only what the brief says.
+- Writing per-draw rows and then deleting them departs from the guide's design rule unless the
+  rows are scratch outside `--output`.
+- A per-draw checkpoint of an in-progress key kept "to local disk" is lost when a cloud runner
+  restarts. That loses up to one key's work, about 8 CPU-h.
+
+*Fix:*
+
+- Declare an `assemble` subcommand of the module that runs on the brief's branch after the last
+  shard. It concatenates, checks that every cell appears exactly once, adds the moments exactly,
+  writes `properties.csv`, the accounting files and the manifest, and runs test 17.
+- State that the per-draw rows are scratch, written outside `--output`, and name the guide
+  deviation in the brief.
+- Either push in-progress per-draw checkpoints to the `-ckpt` branch, or state the bounded loss.
+
+### m6. The audit block as arm rows is about four times larger than it needs to be
+
+*Location:* 5.7, "the arm rows of replicates 0 to 99 of every cell ... about 13 million arm rows,
+about 300 MB".
+
+*Problem:* Every arm is a deterministic function of the estimate row: the point, the cluster SE,
+the IID SE, the degrees of freedom and the trigger, with `wang_inflated` taking
+$s_c\sqrt{J/(J-p)}$. One row per estimate, about 2.8 million rows, carries the same information
+in about 60 to 80 MB. S-l2 and S-l3 take "the same layout" with no size stated, against a 2.4 GB
+repository whose largest study is 577 MB.
+
+*Fix:* commit one row per estimate, with the `arm_row` construction applied in test 17 check 3,
+and state the projected audit size of S-l2 and S-l3. The alternative is to keep arm rows and
+justify 300 MB per study.
+
+### n1. Name `few_cluster_rule` among the keyword's targets
+
+*Location:* 5.7, "Spread of errors".
+
+*Fix:* write `few_cluster_rule(shown_only=True, truth_varies=...)`, which passes it to
+`paired_positive_se_clause` in place of `lambda ctx: False`.
+
+### n2. Say where the at-cap pooled reading gets its first run
+
+*Location:* 5.0, "At the cap", with 5.7.
+
+*Problem:* The pooled G1 and G2 on 16,000 draws need the first run, whose per-draw rows 5.7
+deletes.
+
+*Fix:* declare that the pooled reading reads the two runs' moments, which are exact for G1 and G2.
+
+### n3. Check memory in the smoke
+
+*Location:* 5.6, S-l1.
+
+*Problem:* A process holds up to about 3.7 million arm rows of one key while the summary
+bootstraps them. Four processes per runner should fit 16 GB, but this is unmeasured.
+
+*Fix:* record peak RSS per process in the smoke, and put the per-runner process count in the
+brief.
+
+### Re-review verification
+
+- `grid()`: 3,217 combinations and 693 draw keys, with the per-option counts above.
+- `$S/rev/keytime.py` gives the per-key CPU above, run with `PYTHONPATH` set to the code tree and
+  BLAS threads set to 1.
+- Arm rows per draw at J = 39 or 8:
+  - `regime` on `unequal_share`: 380;
+  - `plain` on `equal10_crd`: 312;
+  - `plain` on `unequal_share` at 8: 332;
+  - `stratum_cluster` on `unequal_strata`: 464.
+- Bootstrap cost at $n = 8000$ with 10,000 replicates: `se_ratio_interval` 0.57 s and
+  `paired_se_ratio_interval` 1.48 s of process time.
+- Delta method against bootstrap at $n = 400$: largest $|d|$ 0.0081, 0.0085 and 0.0104 on
+  in-sample known `equal10` at 10, stacked estimated `equal10` at 10, and in-sample known
+  `unequal_informative` at 6.
+
+### Remediation of the re-review (rev 6.1, 2026-12-02)
+
+| finding | disposition |
+| --- | --- |
+| m1 | Adopted: ceil(cost/5.6) parts, all on one runner, summarized there. |
+| m2 | Adopted: +35 CPU-h; property run 935, total 980 CPU-h. |
+| m3 | Adopted: sort by (property, cell, replicate) before summarizing; whole-versus-parts test. |
+| m4 | Adopted: check 2 at R = 8,000 only; witness on whole part (k) cells. |
+| m5 | Adopted: `--combine` step owned by the row thread; scratch rows outside `--output` as a stated deviation; restart risk stated. |
+| m6 | Adopted: audit block as one row per estimate and draw. |
+| n1 | Adopted. |
+| n2 | Adopted. |
+| n3 | Adopted. |
+
+Plan approved for implementation (review 6 re-review verdict: implement).
