@@ -646,9 +646,10 @@ No dependency on an open row. X130 Part D (not started) reads this part's readin
   `study` tuple, which forces that rule's `n_min` to 15,000 under `check_scope_containment`
   (`_interpretation.py:2623-2625`), or leave them unnamed as study-level gates that license
   nothing. Dropping them leaves the blind spot stated from theory only.
-- **Q6. The P0 stop-rule override (section 5).** The rule fired on P0's draws; pooled over three
+- **Q6. The P0 stop-rule override (section 5): settled.** The rule fired on P0's draws; pooled over three
   independent draw sets the oracle size on C is .054, and the restated pooled rule passes.
   Recommend proceeding with χ²(r) and the restated rule (the test's measured size is printed in the
   docs). Alternatives: the conservative bootstrap (size .042 to .052, 30 times the cost, some power
   lost), or redesign at a larger n where the finite-sample tail shrinks (fits cost scale with n).
-  Put to Eric as a decision card on 2026-12-02.
+  Settled: Eric chose "Proceed on pooled evidence" on the decision card, 2026-12-02 16:24Z
+  (cmsg_01SGEzGjUnRawkmyRzYxJfL9Adb2dT6ibhwEBpNrw7LV41).

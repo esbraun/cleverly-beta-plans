@@ -7,7 +7,7 @@
 - Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
 - Open PRs: esbraun/cleverly-tmle#981 (Cox converged_ flag).
 - Running jobs: none.
-- Open decisions: Eric card Q6 (stop-rule override; plan proceeds on it).
+- Open decisions: none (Eric chose proceed on pooled evidence for Q6, 2026-12-02 16:24Z).
 - Next step: merge #981 on green; P0 fit part via a runner (brief `rows/X131/brief-p0.md`), declaration, study design review.
 
 ## Log
@@ -47,3 +47,4 @@ One dated entry per step, newest last.
 - 2026-12-02: Cox `converged_` fix on cleverly-tmle `claude/cox-converged-fix` (b56e3dc38, off main): a fit that takes all 100 Newton steps is converged when max|score| < 1e-10 per event (`_SCORE_TOL_PER_EVENT`); coefficients unchanged (flag only), so no study moves. Repro test in `test_cox_blocks.py` with a mutation; `test_cox_entry.py` mutation also patches the new constant. A first version that scaled the main score test changed stopping points (failed 3 tests asserting score < 1e-9) and was dropped. Targeted cox/survival/refit tests pass (37 + 420 + 827 incl. earlier run). Review running.
 - 2026-12-02: plan rev 6 narrow review (plan-review-5.md): amend; majors A (the F scaling is not Hotelling's conversion for a null-centred W; a 3% deflation) and B (rev 6 read an override as a pass). Rev 7: F scaling reverted in cleverly-tmle e572025a9 (library and P0 summary back to chi-square), 2.3 rewritten, section 5 states the override with all three independent chi-square draw sets pooled (C m10 .0543/.0538, 60,000 draws) and a restated pooled rule; Q6 card to Eric.
 - 2026-12-02: Cox fix review: clean except one major (entry mutation masked by the new bound) and a minor/nit; all fixed; PR esbraun/cleverly-tmle#981 opened.
+- 2026-12-02: Eric chose "Proceed on pooled evidence" (Q6, 16:24Z). P0 fit part running in the row thread (cleverly-tmle e572025a9, 4 jobs).
