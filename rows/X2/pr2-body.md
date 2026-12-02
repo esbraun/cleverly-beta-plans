@@ -85,6 +85,9 @@ A survey analyst fitting treatment over time therefore lost the design's varianc
 - `tests/unit/test_study_seed_roots.py` declares root 20261202 as shared by S2's `SEED` and
   `learned-weighted-tmle`'s `RESAMPLING_SEED`. The streams are disjoint by spawn-key length, so
   neither registered study is reseeded.
+- `tests/studies/evidence/asymmetric_audit.py` lists S2 in `CURRENT` (run under the shipped
+  intervals at `5a7d6609`), and both audit screens gain S2's row. The interval screen reads it
+  neutral, with no flips or crossings.
 - The settings documentation row (`replicate_variance` "point, over time") brings
   `test_documentation_settings` in line.
 - The prose ledger is refreshed.
