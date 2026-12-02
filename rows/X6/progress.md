@@ -1,16 +1,29 @@
 # X6 progress
 
-## Current state (2026-12-02 10:40 UTC)
+## Current state (2026-12-02 13:30 UTC)
 
-- **Status.** Plan rev 8 for parts (a) to (f), all delivered except (a2). (a2) has a candidate and
-  its own plan, `rows/X6/plan-a2.md` rev 5: a t reference at the influence curve's moment df on
-  each continuous-survival interval's shipped scale. Thread: cloud "Continue X6 part (a2)"
-  (h3vi15), branch `claude/project-thread-h3vi15` in both repos.
-- **Next.** PR A2 code on cleverly-tmle `claude/project-thread-h3vi15` (plan 3.1, 6), then
-  implementation review, then the study declaration and pilot (4).
-  No study is running.
+- **Status.** Plan rev 8 for parts (a) to (f), all delivered except (a2). (a2) plan
+  `rows/X6/plan-a2.md` rev 5. Thread: cloud "Continue X6 part (a2)" (h3vi15), branch
+  `claude/project-thread-h3vi15` in both repos.
+- **Code (PR A2, not opened; it opens after the study passes).** cleverly-tmle branch
+  `claude/project-thread-h3vi15`: de258149 (t reference, propagation, reporting, tests),
+  498019ba (study declaration and docs). Targeted tests pass; the summary width allow-list gained
+  the five continuous-survival fixtures (the df column; shared-test edit to note in the PR).
+- **Study `continuous-survival-early-interval`.** Declared (laws W1 to W5, readings, pilot with
+  pseudo-run power sizing, regenerate.py). Laws: W1 cause-1 intercept -2.4 (times 0.72, 1.83,
+  3.93), W2 Weibull shape 0.7 + uniform admin censoring on (0.4, 2.5) (times 0.12, 0.36, 0.77),
+  W3 base at 4,000, W4 W1 at 500, W5 reported, omega (2.2, -1.2, 1.75). Two declared changes
+  from plan 4.2, before any run: "placebo fails the benefit-vs-comparator clause" is reported
+  (Jensen: random widths beat a constant one slightly), and "the t beats the placebo" is a rule
+  clause (a df-shuffled candidate passes the comparator clause). Implementation review and study
+  design review running (fresh Opus reviewers); findings go to `impl-review-a2.md` and
+  `design-review-a2.md`.
+- **Next.** Remediate reviews; pilot (1,000 draws per cell, about 20 CPU-h) in a runner thread;
+  fill COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES from it;
+  primary run; register; records (plan 5); PR A2.
+- **Running jobs.** None in the cloud beyond a local 40-draw smoke pilot (scratch, not evidence).
 - **Open decisions.** 8.4 (re-run the saved continuous-survival records, about 100 CPU-h local):
-  decision card to Eric posted 2026-12-02 10:4x, recommended yes.
+  decision card to Eric posted 2026-12-02, recommended yes; unanswered.
 
 ## Log
 
@@ -241,3 +254,5 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
 - 2026-12-02: repeat reviews 2 to 4 (`plan-review-a2-2.md` to `-4.md`); rev 3 matched the comparator
   on its own rows and added a permutation placebo; rev 4 narrowed the claim to "beats a constant
   widening"; review 4 said implement; rev 5 fixed its minors. Implementation next.
+- 2026-12-02 13:30: PR A2 code (de258149) and the study declaration (498019ba) pushed; reviews
+  running. Two changes to plan 4.2 recorded above.
