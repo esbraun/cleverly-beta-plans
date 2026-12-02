@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 4, 2026-12-02.
+Rev 5, 2026-12-02.
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -20,10 +20,10 @@ The t is an empirical widening indexed by sparsity: $\nu$ is small where few obs
 estimate's variance, and the interval widens there. The committed fits do not establish a mechanism
 for it (2.3). What they show is that it beats any single widening factor of the same width. Over
 every risk and difference row outside heavy weights, at all three times, mean
-$|\mathrm{cov} - 0.95|$ is 0.0059 for the t against 0.0075 for the best global factor (1.03). Most
-of that gain is that the t widens early more than late: a factor per quartile, fitted on these
-same fits, gets most of it, and the t's further gain beyond time is small (0.0008, 99% interval
-0.0001 to 0.0014) (2.2). The claim is therefore "beats a constant widening"; a factor per
+$|\mathrm{cov} - 0.95|$ is 0.0059 for the t against 0.0075 for the best global factor (1.03). About
+half of the gain is that the t widens early more than late: a factor per quartile, fitted on these
+same fits, gets 0.0009 of the 0.0017, and the t's gain beyond time is the other 0.0008 (99%
+interval 0.0001 to 0.0014) (2.2). The claim is therefore "beats a constant widening"; a factor per
 quartile is not a rule a user could apply, because how much to widen at each time depends on the
 law, which the t reads from the data. Those fits chose the candidate, so a new study on held-out
 laws decides whether it ships, against a comparator of the same width on the same rows and a
@@ -153,7 +153,7 @@ values across fits and rows reads 0.0112 to 0.0116 on the first-quartile family,
 Readings that decide the choice:
 
 - **Chosen: switched SE + t.** Treated cause 2 at the first quartile covers 0.943 to 0.954
-  (shipped 0.920 to 0.931), where the global factor of the same mean width reads 0.929 to 0.940.
+  (shipped 0.920 to 0.931; 0.943 to 0.955 in `review2/c1.py`), where the global factor of the same mean width reads 0.929 to 0.940.
   Every other first-quartile row outside V2 covers 0.934 to 0.972. Mean risk-scale width rises 13%
   to 23% at treated cause 2 (`explore4.out`, `review/check4.py`), 3% to 10% at most other
   first-quartile rows, 1% to 6% at later rows, and by at most 3.8% where an estimate reads
@@ -161,8 +161,10 @@ Readings that decide the choice:
 - Within one row a constant factor of the t's mean width covers as well as the t
   (`review/check1.py`). Within the first quartile so does a constant; at the median quartile the
   t does slightly better (0.0014, 99% interval 0.0002 to 0.0019) (`review3/c4.py`). A factor per
-  quartile with the t's mean width gets most of the t's gain over one global factor (0.0009, 99%
-  interval 0.0003 to 0.0013); the rest, 0.0008 (0.0001 to 0.0014), is the t's gain beyond time.
+  quartile with the t's mean width gets about half of the t's gain over one global factor (0.0009,
+  99% interval 0.0003 to 0.0013); the other half, 0.0008 (0.0001 to 0.0014), is the t's gain beyond
+  time. The t's mean factor at the first quartile ranges from 1.048 to 1.080 across cells, so a
+  factor per quartile would have to be fitted for each law.
   The t needs no tuning: it widens where the curve is sparse, which on these laws is mostly early,
   while a factor per quartile would have to be fitted for each law.
 - Over-coverage: the highest row reads 0.972 (V3 control cause 2, 0.963 shipped), inside the 0.98
@@ -308,8 +310,8 @@ biased near 0.95, so power read at another size would mislead).
 - **Benefit against the comparator:** over every gated risk and difference row at all three times
   (the family the comparator's width is matched on), the paired 99% interval of
   $E(\text{comparator}) - E(t)$ lies above 0. A widening of the same width spread evenly cannot
-  pass it. A factor per quartile can come close (2.2); it is reported, not gated, because it is
-  not a rule a user can apply.
+  pass it. A factor per quartile would pass it too on the committed fits (2.2); it is reported,
+  not gated, because it is fitted per law and is not a rule a user can apply.
 - **Benefit against the shipped interval:** over the first-quartile risks and differences, the
   paired 99% interval of $E(\text{shipped}) - E(t)$ lies above 0.
 - **Harm:** at no row, at any time, of a risk, difference, ratio, RMST or RMTL does the t
@@ -333,9 +335,9 @@ size rises):
 - **Coverage control:** the t at $0.85\,s$ must fail the coverage clause at treated cause 1 at the
   first quartile in W1 (the sparse cause) and at treated cause 2 at the first quartile in W2 (the
   base law's sparsest cell).
-- **Harm controls:** a per-row factor that puts the pilot's coverage at 0.99 at the row with the
-  highest shipped coverage must fire the first harm part there (power 0.92 at 2,000 fits per cell,
-  `review3/c4.py`). Global factor 1.10 reads the later-row part (0.0147 against the shipped 0.0063
+- **Harm controls:** a per-row factor that puts the pilot's coverage at 0.995 at the row with the
+  highest shipped coverage must fire the first harm part there; its power is computed at the
+  pilot's lower 90% bound on that coverage, not at the point estimate. Global factor 1.10 reads the later-row part (0.0147 against the shipped 0.0063
   on the committed fits); it is an instrument check that the clause computes, not a power
   statement.
 
