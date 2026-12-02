@@ -14,12 +14,15 @@ def line(tag, v):
     return up, n
 print("| pipeline | data sets | rho>1 rejections (CP 95%) | rho<1 | median rho | mean log rho (SD) | mean SE / SD psi | s per data set |")
 ok = [x for x in rows if x["pipeline"] == "oksl"]; okc = [x for x in rows if x["pipeline"] == "oksl-C"]
-insc = [x for x in rows if x["pipeline"] == "ins-C"]
+insc_all = [x for x in rows if x["pipeline"] == "ins-C"]
+insc = [x for x in insc_all if 140 <= x["seed"] <= 159]
+insc_new = [x for x in insc_all if 500 <= x["seed"] <= 539]
 line("Q-ok SL, pre-study (400-439)", ok); line("Q-ok SL, review B2 (301-310)", rev)
 u1, n1 = line("Q-ok SL, pooled", ok + rev)
 u2, n2 = line("Q-ok-C SL, pre-study (400-439)", okc)
 line("Q-ins-C, extra (140-159)", insc)
-u3, n3 = line("Q-ins-C, pooled with pilot", insc + [x for x in pil if x["pipeline"] == "ins-C"])
+line("Q-ins-C, review B3 (500-539)", insc_new)
+u3, n3 = line("Q-ins-C, pooled with pilot", insc_all + [x for x in pil if x["pipeline"] == "ins-C"])
 print("CPU-min (pre-study):", round(sum(x["secs"] for x in rows)/60, 1))
 for args in ((33, 60, u1, n1), (u3, n3, u2, n2)):
     subprocess.run([sys.executable, "passprob.py", *map(str, args)])

@@ -13,8 +13,9 @@ remediation table names where each finding went):
 - **M2:** a pre-study (3.1 CPU-h) ran the declared Super Learner Q-ok and Q-ok-C at the ladder's
   top rung. The rule for a high Q-ok rate was declared before any result was read. Results:
   Q-ok 2 of 50 `rho > 1` rejections (40 new data sets plus review B2's 10), Q-ok-C 1 of 40,
-  Q-ins-C 18 of 40. G5 and G6 stay gated, with predictive pass probabilities 1.000 and 0.999
-  (pessimistic corners 0.9999 and 0.864). The family product is about 0.979 (5.3, 5.5).
+  Q-ins-C 38 of 80 (40 more seeds added by plan review B3). G5 and G6 stay gated, with predictive
+  pass probabilities 1.000 and 1.000 (pessimistic corners 0.9999 and 0.995). The family product
+  is about 0.979 (5.3, 5.5).
 - **m1:** the declared-dose-mechanism rows and tests are removed; that case is X63's (1.1 to 1.4,
   2.1, T1, T6).
 - **m2:** the treatment-component columns of `H` are read at `d_c` on the right side, with a T7(i)
@@ -569,8 +570,9 @@ that fold's training rows, on its held-out rows, which is where the out-of-fold 
   `r_(1) >= r_(2) >= ...`, `q = ceil(sqrt(k))` (cluster sums of `r_hat` on a clustered fit,
   `component_rows` on a fold-average one). It warns when `alpha_hat < BALANCE_TAIL_INDEX = 2.5`
   (declared constants: the estimator, `q`, and 2.5): "The ratio's estimated tail index is `<a>`,
-  near or below 2, where its second moment would be infinite. A flag here may come from the
-  ratio's tail rather than from a wrong ratio, and the fit's interval may be unreliable too."
+  near or below 2, where its second moment would be infinite. The balance test's normal
+  reference is then unreliable, so its flags and its passes both carry less weight here, and
+  the fit's interval may be unreliable too."
   The threshold sits above 2 because the Hill estimate is noisy at `q = 32`, and a tail index
   just above 2 already costs the test its level (below). Measured on the true ratios
   (`b-pilot/tail/hill.py`, `hill2.py`, `results.txt`; seeds fixed; 4,000 data sets for the D1 and
@@ -591,6 +593,19 @@ that fold's training rows, on its held-out rows, which is where the out-of-fold 
   seeds before the declaration. `validation-methods.md` states the condition, says no test can
   confirm it, and prints `Scale(1.5)`'s level (about 0.09 at `n = 1000`) as the measured cost of
   violating it.
+  - **The warning is a reading about the ratio, not an explanation of a given flag (review B3
+    m1).** In `hill2.py` the warning and a false flag go together less often than the warning
+    fires overall. Of the true-ratio data sets the test flagged, the warning had fired in 0.61
+    (`Scale(1.5)`, `n = 1000`; 0.057 of 0.094), 0.29 (`Scale(1.5)`, `n = 250`) and 0.05
+    (`Scale(1.3)`, `n = 1000`; 0.0095 of 0.067), against unconditional rates of 0.90, 0.75 and
+    0.34. A sample that holds the extreme ratios lowers the Hill estimate and widens the sandwich,
+    so it rarely flags. A sample that misses them understates the SE and can flag with no
+    warning. The reading therefore does not attribute a flag to the tail, and
+    `validation-methods.md` says that a flag without the warning is not evidence that the tail is
+    harmless. The design test recomputes these conditional rates beside the warning rates.
+  - **Edge cases.** The estimate is read over the positive `r_hat` among the `k` units. With
+    fewer than `q + 1` positive values, or a tie at `r_(q+1)` that makes the estimate undefined,
+    the reading says it was not computed and does not warn.
 - **Weights.** Weighted means and a weighted sandwich with `data.weights`; the identity is then
   the same statement under the weighted law, the law the fit's ratio estimates.
 - **The vector density route's bounded factor (review B1 m6).** Targeting bounds the categorical
@@ -843,6 +858,10 @@ balance readings of B1's Q-ok and Q-drop (no new fits); 1,000 oracle data sets.
   rejects in every data set at `delta = 0.5`). Probability about 1.
 - C4, gated to fail: `H` built on `W_g` only must fail B2-sep on Q-ratio-mis (review B1: 0 of 40).
   Probability about 1.
+- Printed: the tail-index warning's rate on every fitted ratio of B1 and B2 (Q-ok, Q-drop,
+  Q-ratio-ok, Q-ratio-mis, Q-ratio-int; no new fits). The warning was measured only on true
+  ratios, and a binned density's ratio near its edges can be heavier-tailed than the truth, so
+  this is its false-warning rate on learned ratios whose truth has every moment (review B3 m2).
 - Printed: Q-ratio-int's, Q-ok's and Q-drop's rates. The pilot read Q-ratio-int at 5 of 200, the
   null rate: the default `H` holds no product of covariates, so a ratio missing the `W3 B1`
   interaction passes it. The docs say so, and that a user `balance_functions` holding the product
@@ -919,8 +938,12 @@ to declare and must be reached before the declaration):
   median `rho` 0.963. Q-ok-C read 1 of 40 (CP 0.001 to 0.13), median 0.967. The extra Q-ins-C
   seeds read 7 of 20, 18 of 40 pooled (0.29 to 0.62). Predictive pass probabilities: G5 1.000,
   G6 0.999, both above 0.90, so **G5 and G6 stay gated**. The pessimistic corners (each rate at
-  its opposite 95% bound) are G5 0.9999 and G6 0.864. G6's corner is the family's weakest point,
-  and it is the Q-ins-C side's interval (40 data sets) that sets it. G9 is unchanged: Q-ok-M is
+  its opposite 95% bound) were G5 0.9999 and G6 0.864. To tighten G6's corner, plan review B3 ran
+  40 more Q-ins-C data sets (seeds 500 to 539, `prestudy.py`, `ins-C_r5*.jsonl`, 30 CPU-minutes).
+  They read 20 of 40, so Q-ins-C pools to **38 of 80** (CP 0.36 to 0.59). G6 is now 1.000
+  predictive and **0.995** at the corner (Q-ins-C 0.362 against Q-ok-C 0.132; `passprob.py`
+  conventions, 40,000 draws). The added seeds widen only the Q-ins-C side, and the gate rule
+  above does not depend on them, since G6 was gated before they ran. G9 is unchanged: Q-ok-M is
   the declared in-sample polynomial GLM, so its pilot was the real pipeline.
 - G5' stays: the arithmetic check of Part A's cell 2 (the stored SE scaled by 0.8 moves every
   `rho` by exactly 1.25, `plan.md` sec. 5, cell 2), an exactness check with probability 1.
@@ -941,13 +964,13 @@ arithmetic, probability 1), G6, G7, G8, G9; gated-to-fail controls C1 to C6.
 | G4 | about 1.00 | measured 200 of 200 against 3 of 400 (stacked logistic re-implementation); review B1's library-route probe 40 of 40 against 0 of 40 |
 | G5 | 1.000 predictive (0.9999 with Q-ins at its CP lower bound 0.42 and Q-ok at its upper bound 0.14) | Q-ins 33 of 60 against the declared Q-ok 2 of 50 (5.5) |
 | G5' | 1 | exact arithmetic |
-| G6 | 0.999 predictive (0.864 with Q-ins-C at 0.29 and Q-ok-C at 0.13) | Q-ins-C 18 of 40 against the declared Q-ok-C 1 of 40 (5.5) |
+| G6 | 1.000 predictive (0.995 with Q-ins-C at 0.36 and Q-ok-C at 0.13) | Q-ins-C 38 of 80 against the declared Q-ok-C 1 of 40 (5.5; review B3 added seeds 500 to 539) |
 | G7 | 0.993 | exact null |
 | G8 | 0.9998 (0.99 at the upper bound) | measured 0.045 on 4,000 |
 | G9 | about 1.00 (1.000) | ladder pilot, 14 of 20 against 1 of 20 |
 | C1, C2, C3, C4, C5 | about 1 each | probes |
 | C6 | 0.993 | measured 0.091 on 4,000 |
-| product | **about 0.979** at the measured rates (0.993 x 0.993 x 0.9998 x 0.993 for G1, G7, G8, C6, the rest about 1); about 0.81 if G2, G6 and G8 all sit at their conservative ends at once | |
+| product | **about 0.979** at the measured rates (0.993 x 0.993 x 0.9998 x 0.993 for G1, G7, G8, C6, the rest about 1); about 0.94 if G2, G6 and G8 all sit at their conservative ends at once (0.81 before review B3 widened Q-ins-C) | |
 
 The design test recomputes the product from the declared pilots.
 
@@ -1036,7 +1059,8 @@ rule applied to these numbers was declared in 5.3 before any was read.
 | Q-ok (Super Learner), pooled | D1 | **50** | **2** (0.005 to 0.14) | 4 | 0.963 | -0.030 (0.079) | 1.22 | 133 |
 | Q-ok-C (Super Learner) | D1-C, 400 to 439 | **40** | **1** (0.001 to 0.13) | 3 | 0.967 | -0.028 (0.075) | 0.87 | 137 |
 | Q-ins-C, extra seeds | D1-C, 140 to 159 | 20 | 7 (0.15 to 0.59) | 0 | 1.115 | +0.109 (0.047) | 0.79 | 26 |
-| Q-ins-C, pooled with the pilot | D1-C | **40** | **18** (0.29 to 0.62) | 0 | 1.122 | +0.115 (0.054) | 0.78 | 38 |
+| Q-ins-C, review B3 seeds | D1-C, 500 to 539 | 40 | 20 (0.34 to 0.66) | 0 | 1.128 | +0.124 (0.058) | 0.91 | 45 |
+| Q-ins-C, pooled | D1-C | **80** | **38** (0.36 to 0.59) | 0 | 1.124 | +0.119 (0.056) | 0.84 | 41 |
 
 Review B2's Q-ins, 24 of 40 on seeds 200 to 239, pools with the pilot's 9 of 20 to 33 of 60 (0.42
 to 0.68). The declared Q-ok sits between the stand-in (median `rho` 0.951) and review B2's first

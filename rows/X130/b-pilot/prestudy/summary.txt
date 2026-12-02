@@ -4,7 +4,8 @@
 | Q-ok SL, pooled | 50 | 2 (0.00 to 0.14) | 4 | 0.963 | -0.030 (0.079) | 1.22 | 133 |
 | Q-ok-C SL, pre-study (400-439) | 40 | 1 (0.00 to 0.13) | 3 | 0.967 | -0.028 (0.075) | 0.87 | 137 |
 | Q-ins-C, extra (140-159) | 20 | 7 (0.15 to 0.59) | 0 | 1.115 | +0.109 (0.047) | 0.79 | 26 |
-| Q-ins-C, pooled with pilot | 40 | 18 (0.29 to 0.62) | 0 | 1.122 | +0.115 (0.054) | 0.78 | 38 |
-CPU-min (pre-study): 187.2
+| Q-ins-C, review B3 (500-539) | 40 | 20 (0.34 to 0.66) | 0 | 1.128 | +0.124 (0.058) | 0.91 | 45 |
+| Q-ins-C, pooled with pilot | 80 | 38 (0.36 to 0.59) | 0 | 1.124 | +0.119 (0.056) | 0.84 | 41 |
+CPU-min (pre-study): 216.8
 ins 33/60 ok 2/50: predictive 1.000 plug-in 1.000
-ins 18/40 ok 1/40: predictive 1.000 plug-in 1.000
+ins 38/80 ok 1/40: predictive 1.000 plug-in 1.000
