@@ -1,6 +1,6 @@
 # X131 plan, Part A: censored PIT of the continuous-time survival and censoring curves
 
-Rev 4, 2026-12-02
+Rev 5, 2026-12-02
 
 Code anchors are at cleverly-tmle main `86ae852d`. Scope: `rows/X131/scope.md`. Sources:
 `rows/X131/sources.md` (Haider et al., read first-hand), `rows/X131/sources-2.md` (Austin, Harrell
@@ -329,7 +329,7 @@ exactly that value.
 | `src/cleverly/plotting/_diagnostics.py` | `calibration()` (`:358`) dispatches a continuous-time survival result or its nuisance report to a PIT panel drawer (or, with `horizon=`, the time-t table) in `plotting/_continuous.py`; the refusal in `_refuse_unread` (`:1052-1058`) is removed; the docstring is revised. |
 | `tests/unit/test_plotting_result_matrix.py`, `tests/unit/test_plotting_x100_continuous.py` | the entries at `:901`, `:1093`, `:1118` and the pins at `:1961-1965` and `:473-474` move to the drawn path. |
 | `tests/tiers.py`, `tests/ci-budget.json` | the new design test joins the artifact tier (it imports study code); `test_censored_pit.py` runs in the library tier; both within budget. |
-| `src/cleverly/validation/_interpretation.py` | `FitConfiguration.observed_share`, `CalibrationScope.observed_share_range` with its mismatch and containment entries, `censored_pit_configuration(result, curve)` (section 1 item 6); instrument `"censored_pit"` and its two rules; rows added at registration (section 5). |
+| `src/cleverly/validation/_interpretation.py` | `FitConfiguration.observed_share`, `CalibrationScope.observed_share_range` with its mismatch and containment entries, `censored_pit_configuration(result, curve)`, `CalibrationCell.observed_shares`, the `_share_axis_problems` change, the `describe` and `plain_scope` clause skip and the `_plain_inference` phrase (section 1 item 6); instrument `"censored_pit"` and its two rules; rows added at registration (section 5). |
 | `src/cleverly/_support_rows.py` | the study's `EXEMPT_STUDIES` entry at registration, as `"learner-assessment-point"` (`:8225`), whose reason says the study licenses the `VERDICT_EVIDENCE` rows `censored_pit/*` and no support row. |
 | serialization | the record's new arrays go through `cleverly.estimators.serialize` and `result.save()` like `retention_at_time`; no compatibility code (CLAUDE.md). |
 | `tests/docs_map.py` | `survival/_pit.py` joins the continuous-time survival area. |
@@ -380,7 +380,8 @@ Exact-law witnesses (`tests/unit/test_censored_pit.py`):
    `event_share_range`; the descriptive scope text of a censored-PIT row has no "censored data"
    clause. *Report.* `censored_pit_configuration` records the fields of section 1 item 6, `observed_share`
    by run on a hand-built case; a fit below the scope's `observed_share_range` prints `passed=None`
-   with a registry row in place (mutation: reading `event_share` instead lets it through). In-sample fit: histogram present, `p_value is None`, the withheld text. `bins=12`:
+   with a registry row in place; a mutation that makes the configuration reader fill the burden from
+`event_share` instead of `observed_share` must let that fit through, so the test fails on it. In-sample fit: histogram present, `p_value is None`, the withheld text. `bins=12`:
    `passed is None` with its reason. Refusals of `censored_pit` on a `longitudinal`, a
    `continuous_longitudinal` and a point fit, with their codes; a hand-built result's withheld text. The caveats are
    present on every reading. `passed is None` with an empty registry entry for `"censored_pit"`
@@ -441,8 +442,10 @@ least 0.90 (`λ ≥ 20` at df 9; 0.95 would need `λ ≈ 23.6`), enough for the 
 30,000 rows read on 60,000 fresh rows, `λ = n dᵀΣ̂^{-1}d`). The design test takes the median `λ` of at
 least four independent limit-fit and test-sample pairs on a pinned seed (one pair spreads about ±4 at
 `λ ≈ 20`), and P0's 200 confirmation fits check it. A limit fit that warns of non-convergence
-rejects that `b`: the design test caps `b` at the largest value whose four limit fits converge, and
-if that cap gives a median `λ` below 20 the thread redesigns the law before the declaration. `NPH` as written reads λ ≈ 21 to 26 (power
+rejects that switch size. For each of `NPH`, `NPHc`, `CW` and `CWc` the design test starts from
+the stated switch size (the `L1` switch for `NPH`, `b = 1.1` for `CW`) and raises it in steps of 0.1
+until the median `λ` reaches 20, capped at the largest size whose four limit fits converge; if the
+cap leaves the median `λ` below 20 the thread redesigns that law before the declaration. `NPH` as written reads λ ≈ 21 to 26 (power
 about 0.97).
 
 **Fit.** `ContinuousSurvivalTMLE(horizons=(t80,), cross_fit=True, n_folds=10,
@@ -512,9 +515,15 @@ over up to four runners (guide/studies.md); a Study queue estimate is made in th
 
 **Registration.** On a pass: `VERDICT_EVIDENCE` rows `censored_pit/survival` and
 `censored_pit/censoring` (L2), each with this scope, which `check_scope_containment`
-(`_interpretation.py:2542-2648`) must accept against the cells in its `study` tuple: survival =
-F1, F2, F3 (size) and D1, D4 (power); censoring = F1, F2, F3 (size) and D3, D6 (power). The D-cell
-size readings and D2, D5 stay out of both tuples.
+(`_interpretation.py:2542-2648`) must accept against the cells in its `study` tuple. Each cell id
+names its reading, because every F cell has a survival and a censoring verdict and D1 and D3 are a
+different kind in each rule: survival = `F1/survival`, `F2/survival`, `F3/survival` (size) and
+`D1/survival`, `D4/survival` (power); censoring = `F1/censoring`, `F2/censoring`, `F3/censoring`
+(size) and `D3/censoring`, `D6/censoring` (power). `CalibrationCell.observed_shares` is the (min,
+max) pair of that run's observed share over the cell's fits. The D-cell size readings and D2, D5
+stay out of both tuples, and F3 leaves both if P0 makes it a reading. When a red D1 (or D3) narrows
+a rule to competing risks, its `observed_share_range` is recomputed over `F2` alone, since F3 ran
+heavy censoring on single-cause data only; a red D4 (or D6) recomputes it over F1 and F3.
 `CalibrationScope(methods={"ContinuousSurvivalTMLE"}, estimand_kinds={"continuous:censored_pit"},
 outcome_families={"survival", "competing_risks"}, treatment_kinds={"discrete"},
 in_sample_adaptive=False, coarsened=False, cross_fitting={"folds=10"}, inference={"censored_pit"},
@@ -593,7 +602,7 @@ No dependency on an open row. X130 Part D (not started) reads this part's readin
   argument, so the registered scope matches what ships.
 - **Q4. Gate on F3 (heavy censoring): settled.** F3 and O3 are gated like F1 unless P0 shows the
   oracle rate on Ch above 0.055, in which case both are declared readings. In either case the verdict
-  scope's `event_share_range` covers only the gated cells (section 1 item 6).
+  scope's `observed_share_range` covers only the gated cells (section 1 item 6).
 - **Q5. The omitted-interaction cells.** D2 and D5 are readings that measure the global test's blind
   spot; detection is gated on the non-proportional laws. Put to Eric as a decision card on
   2026-12-02 (scope.md asked for detection on both wrong laws); the plan proceeds on the recommended
