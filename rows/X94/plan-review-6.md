@@ -9,7 +9,7 @@ touches only PR C's declaration.
 Plan read: `rows/X94/plan.md` rev 3.1 at plans `claude/project-thread-uaoq5d` @ de332ca2. This is
 not on plans `main`, and no plans PR is open for it (m1). Also read: `plan-review-5.md` and its
 remediation table, `progress.md`, `README.md`, `guide/process.md`, `guide/studies.md`,
-`guide/decisions.md`, and `rows/X129/assessment.md` on `origin/main` (:133-135). The policy is
+`guide/decisions.md`, and `guide/x129-assessment.md` on `origin/main` (:133-135). The policy is
 Eric's restatement of 2026-11-30, quoted in section 0.
 
 Code read, all committed code:
@@ -132,7 +132,7 @@ estimators that dont accept arbitrary nuisances should be tracked". The MLPs and
 are nuisance learners, and they accept any configuration and any module. A dated sentence that
 records what the defaults did at cab70c7e1 and f9288dbae is a record, not tracking. A standing
 rule that every default change triggers a fresh measurement is tracking: it makes the library
-own those learners' performance over time. The assessment of 2026-11-29 (`rows/X129/assessment.md:133`)
+own those learners' performance over time. The assessment of 2026-11-29 (`guide/x129-assessment.md:133`)
 called the defaults kind 3, but the restatement came the day after and is narrower.
 `guide/decisions.md` has not been updated with it.
 

@@ -356,7 +356,7 @@ the time-rescaling source of M1 and a discrete or randomized PIT source.
 ```text
 git -C /home/user/cleverly-beta-plans status --short; git log --oneline -3
 git -C /home/user/cleverly-beta-plans show origin/claude/project-thread-fkq1le:guide/decisions.md | grep 2026-11-30
-sed/grep reads of README.md, guide/process.md, guide/decisions.md, rows/X129/assessment.md sec. 4,
+sed/grep reads of README.md, guide/process.md, guide/decisions.md, guide/x129-assessment.md sec. 4,
   rows/X130/plan.md secs. 0-2, 2.4-2.6, 8-9, rows/X130/survey.md, rows/X130/progress.md,
   rows/X131-X133/scope.md, TRACKER.md (IDs, X130 lines)
 git -C /home/user/cleverly-tmle rev-parse --short HEAD   # 69f2ff1e

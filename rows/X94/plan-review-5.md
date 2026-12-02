@@ -8,7 +8,7 @@ neither blocker touches their code.
 Plan read: `rows/X94/plan.md` rev 3.0 at plans `claude/project-thread-uaoq5d` @ 1e6599bb.
 Reviews read: `plan-review.md` to `plan-review-4.md` and their remediation tables, and
 `progress.md`. Policy read: plans PR #1084, which is merged. On `origin/main` that means
-`rows/X129/assessment.md` and the 2026-11-29 line of `guide/decisions.md`. Also read
+`guide/x129-assessment.md` and the 2026-11-29 line of `guide/decisions.md`. Also read
 `guide/studies.md` and `guide/process.md` on `origin/main`.
 
 Code read:
