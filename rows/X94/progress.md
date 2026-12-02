@@ -16,6 +16,13 @@ Handoff state, 2026-11-30 20:10 UTC. A successor can resume from this section an
 - Paused by Eric (11-30 22:39 UTC, everything but the release and studies): the S-c registration and PR C. When unpaused: merge `claude/x94-c` (pilot, extension, confirm parts and scripts) with cleverly-tmle `claude/project-thread-uaoq5d` (joint-site keeping), register S-c with J "conservative", run `tests.docs_impact`, open PR C, admin-merge on green.
 - Next steps, in order: (1) when Eric unpauses, finish S-c's declaration; (3) register S-c (rows in the validation grid, method-evidence page), with `python -m tests.docs_impact` before the PR; (4) open PR C, admin-merge on green as a merge commit; (5) fold the plan amendments below into the plan; (6) close the row and delete `claude/x94-c`, `claude/x94-sa-run` (cab70c7e1) and `claude/x94-sb-pilot` (70ab4d766), or ask Eric if the proxy refuses.
 
+## 2026-12-02
+
+- Pause lifted (Eric 12-02 00:41Z). New cloud thread "Ship PyTorch learners PR C (X94)" took the row.
+- cleverly-tmle `claude/project-thread-3i7y6h` = `claude/project-thread-uaoq5d` + `claude/x94-c` + main (68e6b3eb). Conflicts: `validation/_interpretation.py` (joint head supplies an unset censoring learner when a joint learner is set, otherwise main's treatment-learner fallback) and `methods-learners.md` (main's "Choosing and checking learners" kept before the joint section). Targeted tests green (torch, seam, design, keep sites, provenance, evidence framework: 432 passed).
+- Finding: under guide/studies.md's conservative rule (99% SE-ratio interval lower end at most 1.07), J at the declared R = 3,600 would read "defect suspect" on ate_t5 (pilot ratio 1.156) almost surely, and on ate_t3, risk_always_t5 with probability about 0.8 (projection from the 1,600 draws). No outcome of the declared run gives the default joint fit a green row. Mutation controls fire on every target (paired z 38 to 225).
+- Open for Eric (decision card 12-02): (1, recommended) record the 1,600 draws as a checked diagnostic, joint fits stay experimental, open PR C without the declared run; (2) run the declared study under the current rule (~266 CPU-h); (3) declare J conservative without the 1.07 cap, then run; (4) hold PR C.
+
 ## 2026-11-30 (evening)
 
 - K1 merged as cleverly-tmle #943 (merge eff19268a); review `impl-review-k1.md` (two blocking, fixed; re-review R1 fixed).
