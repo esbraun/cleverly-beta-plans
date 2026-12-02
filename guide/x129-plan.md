@@ -6,7 +6,7 @@ minors; verdict amend then implement), and plan review 4 (`plan-review-4.md`: 1 
 minors; verdict amend then implement). Eric decided on
 2026-11-29 (`guide/decisions.md`) that no support row or study certifies a nuisance learner. The
 theory gates stay, and the Donsker gate covers every in-sample fit. The few-cluster regime gate
-stays, and the library's own constructions stay validated. Assessment: `assessment.md` (rev 2).
+stays, and the library's own constructions stay validated. Assessment: `guide/x129-assessment.md` (rev 2).
 The tools are row X130, outside this plan's scope. Everything here is checked against cleverly-tmle
 main `69f2ff1e7`.
 

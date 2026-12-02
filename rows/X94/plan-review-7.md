@@ -15,7 +15,7 @@ Plan read: `rows/X94/plan.md` rev 3.2 at plans `claude/project-thread-uaoq5d` @ 
 is open as plans PR #1095 (its parent 5108957e is on `main`, and rev 3.1 merged as #1092). Also
 read: `plan-review-6.md` and its remediation table, the diff de332ca2..ea1a2f26 of `plan.md`,
 `progress.md`, `TRACKER.md` row 43, `guide/decisions.md`, `guide/studies.md` ("Sizing", "Power
-cells") and `rows/X129/assessment.md` (:113-140). The policy is Eric's restatement of 2026-11-30,
+cells") and `guide/x129-assessment.md` (:113-140). The policy is Eric's restatement of 2026-11-30,
 quoted in plan section 0.
 
 Code read, all committed code:
@@ -199,7 +199,7 @@ nuisance estimators"). It is not a row decision, and the file's own rule says: "
 changes a decision, edit its line here and delete the old one in the same plans PR." While line
 13 stands, the X129 thread and any later row read "shipped hyperparameters" as validated, which
 contradicts plan section 0. The assessment's docs item, "library constructions and defaults
-are validated" in `docs/architecture-invariants.md` (`rows/X129/assessment.md:122`), would carry
+are validated" in `docs/architecture-invariants.md` (`guide/x129-assessment.md:122`), would carry
 the same contradiction into cleverly-tmle. Fix: in plans PR #1095, or in a coordinator plans PR
 if the row should not edit standing decisions, edit line 13. Drop "shipped hyperparameters" and
 add Eric's 2026-11-30 sentence verbatim with its date. The section 3.6 hand-over message to

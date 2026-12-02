@@ -20,7 +20,7 @@ major 2 before PR 2.
 
 Plan read: `git diff 7f7bdca8 b2334dc7 -- rows/X5` (rev 8.4 to rev 8.5, branch `x5-plan-rev8.5`).
 I read it with `guide/process.md` (narrow repeat review), `guide/studies.md`, the 2026-11-29 row
-of `guide/decisions.md` and `rows/X129/assessment.md`. In cleverly-tmle, read-only, I read
+of `guide/decisions.md` and `guide/x129-assessment.md`. In cleverly-tmle, read-only, I read
 c139caff0 and the uncommitted step-5 module `tests/studies/_mediation_static_law.py` in the main
 checkout (`TruePseudoRegression`, `true_pseudo_features`, `learners`). That module is another
 thread's work in progress, and I did not modify it. Eric's calibration route was not reopened.

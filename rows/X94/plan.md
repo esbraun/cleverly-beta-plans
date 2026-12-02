@@ -22,7 +22,7 @@ leave-in condition is needed) plus a product-rate assumption that is stated, not
 judges that assumption on their own data, with the package's learner checks (`nuisance_models`,
 `refute`), which row X130 extends.
 
-**Policy (Eric, 2026-11-29 and 2026-11-30; `guide/decisions.md`, `rows/X129/assessment.md`, Path
+**Policy (Eric, 2026-11-29 and 2026-11-30; `guide/decisions.md`, `guide/x129-assessment.md`, Path
 B with B2).** The library tracks no nuisance learner and maintains no nuisance learner code: "keep
 the core and delete the mlp layer unless its needed for an estimator, study, validation method etc-
 we dont want to maintain nuisance code. the user needs to bring their own nuisance estimator". So:

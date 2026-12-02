@@ -1860,7 +1860,7 @@ refused.
 
 Supported: the cells each study gates (unweighted, unclustered, one draw, cross-fitted, default
 covariate submodel; direct with the default dictionary and tuning) for the estimands of 5.2-5.5.
-Under X129 (`guide/decisions.md` 2026-11-29, Path B with B2; `rows/X129/assessment.md`, "Label
+Under X129 (`guide/decisions.md` 2026-11-29, Path B with B2; `guide/x129-assessment.md`, "Label
 text"), no R1 support row keys, gates or certifies an outcome, propensity, censoring or
 missingness learner class or its settings, and no condition text certifies one (`guide/studies.md`,
 "Nuisances in estimator studies": a row's `limits` name the learners its study fitted, as

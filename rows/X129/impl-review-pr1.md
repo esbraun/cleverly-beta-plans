@@ -1,7 +1,7 @@
 # X129 PR 1 implementation review (esbraun/cleverly-tmle#933)
 
 Branch `claude/project-thread-fkq1le`, reviewed against `origin/main...HEAD` (4 commits, 50 files),
-the binding plan (`rows/X129/plan.md`, "PR 1"), and the owner's rule (`guide/decisions.md`,
+the binding plan (`guide/x129-plan.md`, "PR 1"), and the owner's rule (`guide/decisions.md`,
 2026-11-30). Targeted suites run locally and pass: `test_learner_reading`, `test_support_rows`,
 `test_support_key`, `test_tuned_support_keys`, `test_structural_support`,
 `test_point_density_learner_support` (830 passed), plus `test_duck_typed_learners`,
