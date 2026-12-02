@@ -586,3 +586,57 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 
 - Eric merged cleverly-tmle #951 at head 800f96338 (merge commit 54ff6300c) after the fifth main sync.
 - PR 2 (LTMLE, SDR, IPSI, binned survival, study S2) stays paused under Eric's 11-30 pause (release and studies only). On resume, plan PR 2 per plan.md rev 6.1 on a fresh `claude/project-thread-xe2yph` from main.
+
+## 2026-12-02 PR 2 started (thread "Start X2 PR 2")
+
+- Plan: `rows/X2/plan-pr2.md` rev 1 (addendum to plan rev 6.1, code at tmle main f87df5c7). Plan review (Opus medium) running; findings go to `rows/X2/plan-pr2-review.md`.
+- Code on cleverly-tmle `claude/project-thread-fx9gox` (no PR): containers take `replicates=` (from_frame, from_long_panel, from_time_to_event; LongitudinalTreatment, binned TimeToEvent, LongPanel), interim refusal deleted; LTMLE/SDR/IPSI (L) stamped per draw before the median; LTMLE (R) via `_replicate_refit` (no floor); refusal rows (bootstrap, policy_weighted, jackknife beside, cross-fit refit, SDR/IPSI refit, baselines `api_redirection`); PSU-balanced folds under `strata=`; longitudinal key options + `unbalanced_psu_folds`; tests `tests/unit/test_replicate_weights_longitudinal.py` (30 pass).
+- Bug fixed on the way (PR 1): `unmeasured_estimand_plugin` was not among the cluster statuses a replicate fit replaces, and it withheld every refit replicate (refit_withheld now uses ESTIMAND_FLOOR_STATUSES, as the jackknife does).
+- Next: plan-review remediation; centring check (plan-pr2 2.8); TARGETING_CURVE_REFUSAL roadmap; sweep kinds and plot family; docs; S2 law/learner/design test/declaration, design review, pilot runner.
+
+## 2026-12-02 03:40Z handoff state
+
+- tmle `claude/project-thread-fx9gox` (no PR yet) at 2b1a1307: PR 2 code, tests (59 in `test_replicate_weights_longitudinal.py`), S2 declaration (`tests/studies/replicate_weight_ltmle*.py`, `test_replicate_weight_ltmle_design.py`), and the implementation-review remediation (plan-pr2 section 11).
+- S2 law changed from plan 5.2 (plan-pr2 section 11). `PILOT_READ = False`.
+- Next: S2 design review (Opus medium) -> fix -> pilot brief -> coordinator starts runner (`python -m tests.studies.replicate_weight_ltmle --pilot DIR`); meanwhile docs (m7 list in impl-review-pr2.md and plan-pr2 section 7) and `provenance-revisions.md` entry for the S1 laws-module edit.
+
+## 2026-12-02 05:00Z handoff state
+
+- tmle branch at 73975dbc: remediation, docs (roadmap X2 entry still to finalize after S2), S2 review-1 fixes.
+- S2 design review round 1 committed (`s2-design-review.md`); round 2 running -> `s2-design-review-2.md`.
+- Next: on a clean round 2, write `rows/X2/s2-pilot-brief.md` (cloud runner, ~0.5 CPU-h; output outside the tree, results copied to `tests/canonical/replicate_weight_ltmle/pilot/` on branch `claude/project-thread-fx9gox-s2-pilot`), ask the coordinator to start the runner, read `pilot-decision.csv`, set PILOT_READ, review again, brief the declared run.
+- Docs still to do at PR time: docs_impact waivers (list in this session's run), evidence page, index.md, roadmap X2.
+
+## 2026-12-02 03:50Z S2 pilot read: extend
+
+- Pilot 1 (tmle c8a4af41, merged into the row branch): decision `extend`. (L) centre 0.971 (SE 0.011), pass 0.881; (R) BRR 0.986 (pass 0.977, withheld 3/400, spread ratio 1.007); (R) JKn 0.972 (pass 0.900); coverage 0.945-0.947, bias < 0.01 SD; controls 0.683 / 1.243 / 1.403, all on their sides. CPU: (L) 0.16 s, (R) BRR 0.86 s, (R) JKn 1.7 s per draw.
+- Declared extension (2x, once): brief `rows/X2/s2-pilot-extend-brief.md`, runner requested.
+
+## 2026-12-02: S2 pre-run review 3 and declared-run brief
+
+- Round-3 review (`s2-design-review-3.md`): fix then run. B1 (paired summary raised on withheld
+  draws; latent in S1) fixed with a test; M1 (G0 red reading could never apply) now uses S1's
+  allowance band [0.967, 1.017]; minors fixed (pilot comment, status line, withheld clause,
+  frozen clause, post-pilot gap/same-factor checks). tmle 5a7d6609.
+- Run branch `claude/project-thread-fx9gox-s2-run` pinned at 5a7d6609; brief `s2-run-brief.md`
+  (cloud, unsharded, about 1 hour); checkpoints to `claude/project-thread-fx9gox-s2-run-ckpt`.
+- Next: runner reports; read against RED_READING; register T60 rows; evidence page; docs; PR.
+
+## 2026-12-02: S2 run passed; registered; PR #979 open
+
+- Declared run (runner, 5a7d6609, ~40 min): 3/3 primary, 7/7 property rows pass; (R) BRR withheld 95 of 5,600 (allowance 106).
+- Merged main (3 conflicts: _support.py joint_learner option, _jackknife_data_refusal, provenance-revisions).
+- Registered: rows G67 (4), cases, descriptions, evidence page, grid, docs. Registration review (`s2-registration-review.md`) fixed.
+- PR esbraun/cleverly-tmle#979 (body `pr2-body.md`), subscribed. Next: green CI -> admin-merge -> tell coordinator -> TRACKER row via plans PR; R comparator follows later (non-blocking). Runner scratch kept until merge; branches `-s2-run`, `-s2-run-ckpt`, `-s2-pilot` can be pruned after merge.
+
+## 2026-12-02 12:35Z: PR 2 merged
+
+- CI fixes before merge: SDR/IPSI methods pass `replicate_variance`; sampled SDR replicate refusal
+  pinned; repeat witness named; seed root 20261202 declared shared (auxiliary); S2 added to both
+  interval-audit screens and `asymmetric_audit.CURRENT`; S2 clause bindings; SurvivalDRTMLE
+  `REPLICATES_REFUSAL` row on scope-and-refusals.md. Two main merges (conflicts only in
+  natural-extension-verdicts.md and provenance-revisions.md).
+- esbraun/cleverly-tmle#979 admin-merged at 86ae852d after 32/32 green checks.
+- Open: R comparators for S1 and S2 (non-blocking, local queue). Runner branches
+  `claude/project-thread-fx9gox-s2-run`, `-s2-run-ckpt`, `-s2-pilot` are idle; the cloud proxy
+  refuses branch deletes, so weekly branch hygiene prunes them. Runner scratch can be deleted.
