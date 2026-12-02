@@ -1,193 +1,268 @@
 # X94 part D plan: a canonical joint fit and an opt-in improved joint fit
 
-Rev 1, 2026-12-02. Thread "Fix joint learner interval width". Builds on cleverly-tmle main after
-PR C (thread "Ship PyTorch learners PR C (X94)") merges; code references below are to
-`claude/project-thread-3i7y6h` (PR C's branch) and move with it.
+Rev 2, 2026-12-02: adopts plan review 1 (`plan-d-review.md`: 2 blockers, 13 majors, 11 minors;
+verdict amend then implement). Each finding's resolution is tagged in the text and listed in
+section 10. Rev 1 was the first draft.
 
-Evidence: `rows/X94/joint-interval-diagnosis.md` (diagnosis), `rows/X94/sources-dltmle.md`
-(paper and code read first-hand, plans #1228), the screens in section 6. Decisions (Eric,
-2026-12-02): default towards the canonical dltmle implementation unless findings say otherwise
-(01:53Z); "stay canonical, improve the network" (02:19Z); ship both, so a user keeps the canonical
-fit and can opt into an improved one with a better interval (02:22Z); the improved fit's Super
-Learner takes the user's own learners (02:26Z).
+Thread "Fix joint learner interval width". Builds on cleverly-tmle main after PR C (thread "Ship
+PyTorch learners PR C (X94)") merges; code references are to `claude/project-thread-3i7y6h`
+(b6809b28b) and move with it.
 
-## 0. The problem, in one paragraph
+Evidence: `rows/X94/joint-interval-diagnosis.md`, `rows/X94/sources-dltmle.md` (plans #1228), the
+screens in section 6. Decisions (Eric, 2026-12-02): default towards the canonical dltmle
+implementation unless findings say otherwise (01:53Z); "stay canonical, improve the network"
+(02:19Z); ship both, so a user keeps the canonical fit and can opt into an improved one with a
+better interval (02:22Z); the improved fit's Super Learner takes the user's own learners (02:26Z).
 
-S-c's joint fit J has a remainder bias of 0.29 to 0.50 SD at n = 2,000 (1,600 draws), and its
-plug-in SE runs 8 to 16% above the SD, which is what holds its coverage at 0.954 to 0.964. Arm K
-(same fold networks, true mechanism declared, zero remainder) is unbiased and calibrated, so the
-influence curve and its variance are right and no variance correction is warranted: with SE = SD
-the coverage would be about 0.93. The remainder is `Σ_t E[(Q̂_t − Q_t)(π − π̂)_{1:t} / π̂_{1:t}]`
-(plan 2.2), and its large factor is the network's Q: per-node RMSE 0.08 to 0.17 against 0.05 to
-0.07 for a near-correct sequential regression on the same draw. The canonical dltmle code, run on
-the same draw, is no better (0.15 to 0.22). So the fix is a better initial Q, and the target of
-every change below is the Q error, read through the remainder.
+## 0. The problem
+
+S-c's joint fit J has a bias of 0.29 to 0.50 SD at n = 2,000 (1,600 draws; bias SE 0.025 SD), and
+its plug-in SE is 8 to 16% above the SD. Arm K (the same fold networks, true mechanism declared) is
+unbiased and calibrated. **Both of J's departures are symptoms of the network's Q error** (M1):
+
+- the bias is the second-order remainder, `Σ_t E[(dg_{1:t}/dπ̂_{1:t}) (∫V_{t+1}(η̂) dη_{t+1} −
+  Q̂_t) d(π_{1:t} − π̂_{1:t})]` (plan 2.2, Shirakawa et al. Thm C.1; m2): per node, the error of
+  `Q̂_t` as a regression of the *estimated* next node, times the cumulative mechanism error. It is
+  first order at n = 2,000 because the network's Q heads have per-node RMSE 0.08 to 0.17 against
+  0.05 to 0.07 for a near-correct sequential regression (diagnosis section 2);
+- the SE excess is the projection term: with Q inconsistent or slow and g estimated, the plug-in
+  influence-curve variance overstates the estimator's variance by the variance of the projection
+  onto the mechanism's scores (`docs/technical-reference/dr-tmle/theorem.md`, rows 535 to 537 and
+  "A parametric mechanism makes the interval conservative"; `sc-diagnosis.md`, confirming run).
+  K has no estimated mechanism, so it shows neither symptom.
+
+A variance-only correction (the projection, a cap) would remove the second symptom and keep the
+first: with SE = SD and a 0.4 to 0.5 SD bias the coverage is about 0.93. It is refused. The fix is a
+better initial Q, which shrinks both: the remainder through its Q factor, and the SE excess as the
+projection term vanishes when Q is consistent. S-d's gates carry that prediction (section 5).
+
+Alternatives the diagnosis did not close (m1), none of which changes the remedy, because each is
+reduced by a better Q: JG's bias (−0.25 to +0.33 SD, flipping sign) rests on 120 draws (bias SE
+≈ 0.09 SD); the network fits Q and g on one trunk, the regime `theorem.md` row 538 calls not
+established, where the product's two factors can line up; truncation at `g_bounds` is unlikely on
+this law (cumulative follower probability ≈ 0.3 at T = 5; no bound warning fired in any S-c arm).
+The implementation reports JG's g_error from the confirm parts when it registers anything that
+cites JG.
 
 ## 1. Scope
 
-1. **Canonical joint fit (default, unchanged estimator).** `LTMLE(joint_learner=TDTransformer())`
-   keeps network-only Q with one-step TD targets, as the source and dltmle do. Part D changes no
-   default number. Where our defaults differ from dltmle (`sources-dltmle.md` rows 3 to 5), the
-   difference stays only where a measured screen supports it (section 6.1): fixed epochs without
-   early stopping overfit (g error 0.07 to 0.18 on replicate 0), and the paper's alpha 0.1 raised
-   the g error (0.072 to 0.113) without lowering the Q error. Each kept difference is stated with
-   its screen in the class docstring and in `methods-learners.md`.
-2. **Improved joint fit (opt-in), three parts, each its own switch:**
-   - (D1) `TDTransformer(td_lambda=...)`: full-path (TD(λ)) targets. Default `0.0` (canonical).
-   - (D2) `TDTransformer(n_networks=...)`: an average of `m` independently seeded networks per
-     outer fold. Default `1` (canonical).
+1. **Canonical joint fit (default, unchanged).** `LTMLE(joint_learner=TDTransformer())` keeps
+   network-only Q with one-step TD targets, as the source and dltmle do. Part D changes no default
+   number. Where our defaults differ from dltmle (`sources-dltmle.md` rows 3 to 5), each difference
+   stays only with a measured reason (section 6.1), stated in the class docstring and in
+   `methods-learners.md`: fixed epochs without early stopping overfit (g error 0.072 to 0.182,
+   replicate 0); the paper's alpha 0.1 raised the g error (0.072 to 0.113) without lowering the Q
+   error. The canonical claim follows S-c's resolution (Eric's card of 12-02, option 1 recorded the
+   1,600 draws as a diagnostic and kept joint fits experimental): the docs state J's measured bias
+   together with its conservative SE, and `tests/unit/test_x94_sc_reading.py`'s docstring changes to
+   the remainder-plus-projection reading of section 0 (m8).
+2. **Improved joint fit (opt-in), three switches:**
+   - (D1) `TDTransformer(td_lambda=...)`, full-path targets. Default `0.0` (canonical).
+   - (D2) `TDTransformer(n_networks=...)`, an average of `m` seeded networks per outer fold.
+     Default `1` (canonical).
    - (D3) `LTMLE(joint_learner=..., joint_initial="stack")`: each node's initial sequential mean
      is a cross-validated convex combination of the network's head and the user's
      `outcome_learner` / `pseudo_learner` recursion. Default `"network"` (canonical).
-   - A convenience preset, `TDTransformer.improved()` (name settled at implementation), returns
-     `td_lambda=1.0, n_networks=5`; the docs recommend it with `joint_initial="stack"`.
-3. **Study S-d** (section 5), declared and design-reviewed before any run, with the canonical arm
-   J kept as a reporting arm.
+   - A preset, `TDTransformer.full_path_ensemble()` (m9), returns `td_lambda=1.0, n_networks=5`.
+     The docs recommend it with `joint_initial="stack"`. Without the stack, the preset is the
+     same estimator with another learner, under the canonical key and its claim.
+3. **Study S-d** (section 5), declared and design-reviewed before any run.
 
-Out of scope: a variance correction (section 0 says why), any other network architecture, HAL, a
-change to the targeting step or the influence curve.
+Out of scope: a variance correction (section 0), stacking the mechanism (a per-node selection loss
+of its own, interacting with the projection; a later row may add it), other architectures, HAL, any
+change to the targeting step or the influence curve, an inner-split stack for one fold (B2).
 
 ## 2. D1: full-path targets
 
-**Definition.** For regimen `r`, horizon `k` and node `t < k`, on the followers through `t`
-(the units node `t`'s loss reads), the canonical target is
-`Z_t = Y_t + (1 − Y_t) V̂_{t+1}` (survival; `V̂_{t+1}` for an end-of-study outcome), with `V̂_{t+1}`
-the detached regimen-pass head. The λ-target is
+**Definition.** For regimen `r`, horizon `k` and node `t < k`, on the followers through `t`, the
+canonical survival target is `Z_t = Y_t + (1 − Y_t) V̂_{t+1}`, with `V̂_{t+1}` the detached
+regimen-pass head. The λ-target is
 
-`Z^λ_t = Y_t + (1 − Y_t) [ F_{t+1} (λ Z^λ_{t+1} + (1 − λ) V̂_{t+1}) + (1 − F_{t+1}) V̂_{t+1} ]`,
+`Z^λ_t = Y_t + (1 − Y_t) B_{t+1}`, `B_{t+1} = F_{t+1} ? (λ Z^λ_{t+1} + (1 − λ) V̂_{t+1}) : V̂_{t+1}`,
 
 with `F_{t+1}` the follower indicator of node `t + 1` (followed `r` at `t + 1`, uncensored there,
-event-free before it) and `Z^λ_k = Y_k`. `λ = 0` is the canonical target bit for bit. `λ = 1`
-uses the unit's observed outcomes until it leaves the regimen or is censored, and the network's
-own value from that node on.
+event-free before it) and `Z^λ_k = Y_k`. For an end-of-study outcome (m4) there is no `Y_t` term:
+`Z^λ_t = B_{t+1}` and `Z^λ_T = Y` on the outcome scale. `λ = 0` is today's target bit for bit.
 
-**Why it is unbiased for Q_t.** On a follower through `t`, `F_{t+1}` is a function of
-`(H_{t+1}, A_{t+1}, C_{t+1})`. Under sequential randomization and coarsening at random,
-`E[Z^λ_{t+1} ∣ H_{t+1}, A_{t+1} = d_{t+1}, C_{t+1} = 1] = Q_{t+1}` whenever the later targets are
-unbiased (induction from `Z_k = Y_k`), and `V̂_{t+1}` estimates the same `Q_{t+1}` evaluated at
-the regimen's arm. So `E[Z^λ_t ∣ H_t, A_t = d_t, C_t = 1] = Q_t` at the truth, for every λ, with
-no importance weight: the target switches to the model at deviation rather than reweighting. The
-plan's test is an exact finite-support law (unit, section 4) on which the λ-target's conditional
-mean equals `Q_t` exactly for λ ∈ {0, 0.5, 1}, plus a mutation that drops the `F` switch (uses
-`Z^λ_{t+1}` on a deviator) and must fail that identity.
+**Composition (M2).** Every branch is a `torch.where` on `F_{t+1}` and on `Y_t`, never a product
+with an indicator: positions masked after an event at `t` or censoring at `t + 1` can hold NaN or
+arbitrary values, and `0 · NaN = NaN`. The loss term keeps today's `torch.where` on the followers
+of node `t`.
 
-**What it changes in the estimator.** Only the training target of the Q heads. The stitched
-`initial` and the targeting are as today. `regression_target` stays the one-step `Z_t` from the
-regimen pass (it feeds `constant_nodes`, `boundary_cells` and the nuisance-loss diagnostic, plan
-2.2), and `constant_folds` is still computed on the horizon node only.
+**Why it is unbiased.** It is a conditional-expectation identity given the definition of
+`Q_{t+1}`, needing no identification assumption (m4). On a follower through `t` with `Y_t = 0`,
+conditioning on `H_{t+1}` (which fixes `F_{t+1}` once `A_{t+1}`, `C_{t+1}` are included),
+`E[B_{t+1} ∣ H_{t+1}] = P(F ∣ ·) (λ E[Z^λ_{t+1} ∣ ·, F = 1] + (1 − λ) V) + (1 − P(F ∣ ·)) V`,
+which equals `Q_{t+1}` when `V = Q_{t+1}` and the later targets are unbiased; induction from
+`Z_k = Y_k`. An event at `t` is handled by the `Y_t` branch; censoring at `t + 1` makes `F_{t+1} = 0`,
+so the regimen-pass `V̂_{t+1}` (read with `C_{t+1}` set to 1) is used.
 
-**Variance.** Full-path targets have more variance per row than one-step targets; the gain is
-less bias from bootstrapping on the network's own early-stopped heads. The screen says the net
-effect on Q error is −14% at horizon 5 on three draws (section 6.2). Early stopping keeps reading
-the same validation loss (now with λ-targets).
+**Tests (m3).** An exact finite-support law with a nonzero treatment effect at `t + 1`, a nonzero
+deviation probability and a nonzero censoring probability at `t + 1`, with the law's true Q
+plugged in as the head (an oracle `V`): the λ-target's conditional mean equals `Q_t` exactly for
+λ ∈ {0, 0.5, 1}. Two mutations must fail it: using `Z^λ_{t+1}` on a deviator, and dropping
+`C_{t+1}` from `F` (reading a censored unit's padded `Y_{t+1}`). A NaN-sentinel test fills masked
+later positions with NaN and with 1e6 and checks the followers' targets are unchanged, with one unit
+with an event at `t` and one censored at `t + 1`.
+
+**What it changes.** Only the Q heads' training target. `initial`, the targeting and
+`regression_target` (the one-step `Z_t` on the canonical path) are unchanged. `constant_folds`
+keeps its current computation: the horizon node and the survival non-horizon nodes where every
+training follower had the event at `t` (`_stitch_cell`; m4 corrects rev 1). Early stopping reads the
+same validation loss, now with λ-targets.
 
 ## 3. D2: seed ensembles
 
-`n_networks = m` trains `m` copies of the fold's network, each with its own seed drawn from the
-fold's seed stream (`_joint_seed` with an index), on the same training rows and the same
-validation split, and averages their head outputs on the logit scale before the sigmoid (for Q,
-treatment and censoring heads alike). Averaging on the logit scale keeps every prediction a
-probability and is the same rule for all heads. The causality probe and the row-independence
-check run on each member. `keep_learners` files each member under its fold with a member index.
-The cost is `m` times the network's training (section 7).
+**Design (m5).** An internal ensemble: one `TDTransformer` per fold, as today, holding a tuple of
+`m` trained members. Member seeds come from `np.random.SeedSequence(seed).spawn(m)` with member 0
+using `seed` itself, so `n_networks=1` is today's fit bit for bit. All members of a fold share the
+fold's one validation split (from the base seed), so their early stopping reads the same rows;
+bagged splits are not chosen because they would hold different rows out per member and change what
+the fold network's validation means. Note that all folds share one seed today (the template is
+cloned with the same `random_state`); part D keeps that.
 
-Why it helps: the screen's Q error falls from 0.131 to 0.114 with five default members and from
-0.105 to 0.085 with five λ = 1 members (replicate 1, section 6.3). Early-stopped networks differ a
-lot by seed, and averaging removes part of that variance. It does not change what each member
-estimates, so the remainder argument is unchanged.
+- Prediction averages the members' head logits (Q, treatment, censoring) and applies the sigmoid;
+  `g_bounds` acts on the cumulative product afterwards, as today.
+- State: `members_` (tuple of per-member `state_`, `training_record`, `n_epochs_`, `best_epoch_`,
+  `optimizer_state_`); the singular attributes read member 0 for `n_networks=1` compatibility of
+  shape, and `NetworkDiagnostics` gains a member index. `module=` factories and `train_fn` run once
+  per member; the causality probe and row-independence check run on each member.
+- `keep_learners` files one object per fold under `"joint"` as today; its members are reachable on
+  it.
+
+Validity is unaffected: the average is a fixed function of the fold's training rows, so
+cross-fitting holds; a causal member set gives a causal average. Cost is `m` times the network.
 
 ## 4. D3: the stacked initial
 
-**Construction.** With `joint_initial="stack"`, the fit builds, for each `(regimen, cause,
-horizon)` cell, two out-of-fold candidates per node, both cross-fitted on the same outer folds:
+**Candidates.** For each `(regimen, cause, horizon)` cell, two out-of-fold candidates per node,
+cross-fitted on the same outer folds: `N_t`, the network's stitched `initial[t]` (with D1, D2 if
+set), and `S_t`, the shipped cross-fitted recursion with the user's `outcome_learner` and
+`pseudo_learner` (`_fit_regimen_crossfit`, `sequential.py:5857`), stitched the same way. `None`
+learners use the default library, as plain `LTMLE` does.
 
-- `N_t`: the network's stitched `initial[t]` (as today, with D1 and D2 if set);
-- `S_t`: the shipped cross-fitted recursion with the user's `outcome_learner` and
-  `pseudo_learner` (`_fit_regimen_crossfit`'s fold recursions, `sequential.py:5857`), stitched the
-  same way. `None` uses the default library, as plain `LTMLE` does.
+**The stack, from the horizon backwards.** On node `t`'s at-risk rows,
+`Q̃_t = expit(w_t clip(logit N_t) + (1 − w_t) clip(logit S_t))`, with both logits clipped to the
+targeting's probability bound `alpha` before combining (B1). `w_t` minimizes, over the grid
+`{0, 0.01, …, 1}`, the observation-weighted held-out binary cross-entropy against the common
+target `Z̃_t = Y_t + (1 − Y_t) Q̃_{t+1}` (`Y_k` at the horizon; no `Y_t` term for an end-of-study
+outcome) over node `t`'s followers, excluding rows in a constant fold (below). Ties take the larger
+`w` (the network), so `N = S` gives `w = 1`. Both candidates are out of fold for every row, so the
+loss is an honest cross-validated risk, and no network is refit inside an inner split.
 
-From the horizon backwards, node `t`'s stacked initial is
-`Q̃_t = expit(w_t logit N_t + (1 − w_t) logit S_t)` on the at-risk rows, with `w_t ∈ [0, 1]` the
-minimizer of the weighted held-out binary cross-entropy against the common target
-`Z̃_t = Y_t + (1 − Y_t) Q̃_{t+1}` (`Y_k` at the horizon) over node `t`'s followers, weighted by the
-observation weights. Both candidates are out of fold for every row, so the loss is an honest
-cross-validated risk; no network is refit inside an inner split. With more than two candidates
-(a later extension) `w` lives on the simplex; part D ships two.
+The candidates are deliberately **not** refit to the common target (M4): each fold's candidate then
+stays a function of that fold's training rows alone, which is what keeps the cross-fitted structure.
 
-**Why the estimator stays a cross-fitted TMLE.** The targeting reads only `initial[t]` as the
-offset of node `t`'s fluctuation (`_pooled_targeting`, `sequential.py:5991`; plan 2.2), so a
-stacked initial enters exactly where the network's does. The weights are `T` scalars per cell
-estimated on all rows. The class `{expit(w logit N + (1 − w) logit S): w ∈ [0, 1]}` with `N`, `S`
-fixed by cross-fitting is a one-dimensional parametric family, so the dependence of each row's
-initial on its own outcome through `w_t` adds an empirical-process term of order `O_P(n^{-1})`
-(van der Vaart and Wellner 1996, Sec 2.6, VC-subgraph of index 2, applied conditionally on the
-fold fits), and the cross-fitted remainder argument (Díaz, Williams, Hoffman and Schenck 2023,
-Thm 3, the citation the shipped `n_folds > 1` fits carry) holds with `Q̃` in place of `Q̂`. The
-interval then needs `‖Q̃_t − Q_t‖ ‖π̂ − π‖ = o_P(n^{-1/2})`. The cross-validated selector's oracle
-inequality (van der Laan, Dudoit and van der Vaart 2006, Thm 1; the convex-combination version
-the shipped Super Learner cites) makes `Q̃_t`'s risk close to the better candidate's, so the
-stacked fit inherits the faster of the two rates. This is the claim the docs make; no theorem
-gives a rate for the network itself (plan 2.2 wording stays).
+**The other fields of the stacked `StitchedInitial` (B1).** The point estimate reads only
+`initial[t]` (`pooled_node_inputs`; the pseudo-outcome comes from the targeted carried value), but
+`_targeted_step` also stores `regression_target`, `constant_folds` and `diagnostics`, which feed
+`constant_nodes` and `boundary_cells` (the inference status and the boundary variance supplement),
+`validate()` (`validation/longitudinal.py:1500-1540`) and the truncation replay
+(`estimator.py:12723`). So:
 
-**Mechanism.** Unchanged: the network's heads (averaged under D2), or the user's
-`treatment_learner` / `censoring_learner`. Part D does not stack the mechanism. That is a
-deliberate scope line: the diagnosis puts the large factor in Q, and stacking the mechanism would
-need its own selection loss per node; a row may add it later.
+| field | stacked value |
+| --- | --- |
+| `initial[t]` | `Q̃_t` on the at-risk rows; 0.5 elsewhere, as today |
+| `regression_target[t]` | `Z̃_t = _pseudo_outcome(data, where(at_risk(t+1), Q̃_{t+1}, filler), t)`, `Y_k` at the horizon, so the readers describe the recursion that produced the offset |
+| `constant_folds[t]` | the union of both candidates' constant folds. In such a fold the stacked value is that constant (from the candidate that flagged it; both agree at the horizon, where the target and rows are the same); those rows are left out of the weight's loss |
+| `diagnostics` | empty; each candidate's records and held-out risks go to the stack record |
 
-**Lifting today's refusal.** `_validate_joint_learner` (`estimator.py:1435`) refuses
-`outcome_learner=` or `pseudo_learner=` beside `joint_learner=`. Under `joint_initial="stack"`
-they are accepted and fit the `S` candidate; under `"network"` the refusal and its text stay.
-`joint_initial="stack"` with `outcome_learner=None` and `pseudo_learner=None` uses the default
-library (no refusal). The refusal table of PR C (plan section 1) gains one row:
-`joint_initial="stack"` with a fit the shipped recursion refuses (none known today, since the
-joint path's own refusals are a superset) raises the shipped recursion's error.
+`JointFit.stitched` holds the stacked cells, so a truncation replay re-targets the stacked initial
+and fits nothing (the selection loss reads no mechanism, so it does not depend on the truncation).
 
-**Diagnostics.** The result's nuisance record gains `stack_weights[(regimen, cause, horizon)][t]`
-and each candidate's held-out risk per node, so a user can see which candidate carried each
-node. `validate()` reports them; no threshold reads them.
+**Validity (M3, M4).** The targeting is the shipped pooled fluctuation with `Q̃_t` as node `t`'s
+offset. The stacked initial differs from a plain cross-fitted initial only through `ŵ = (ŵ_1, …,
+ŵ_T)`, `T` scalars per cell chosen on all rows. Conditional on the fold fits, the maps
+`w ↦ D*(w)` are Lipschitz in `w` (the logits are clipped and the clever covariates bounded by
+`g_bounds`), so the class `{D*(w): w ∈ [0, 1]^T}` has a bracketing integral bounded by that of a
+`T`-dimensional parametric class (van der Vaart and Wellner 1996, Thm 2.7.11; van der Vaart 1998,
+Example 19.7), and the cross term `(P_n − P)(D*(ŵ) − D*(w*))` is `o_P(n^{-1/2})` when either
+(a) `ŵ → w*` in probability with `D*` L2-continuous in `w`, or (b) the class's L2 diameter shrinks,
+which holds when both candidates are consistent. The shipped pooled ε is the precedent for a
+finite-dimensional parameter fitted on all rows. With that, the cross-fitted argument of Díaz,
+Williams, Hoffman and Schenck (2023, Thm 3) applies with `Q̃` in place of `Q̂`, and the interval
+needs the remainder of section 0, with `Q̃` as the initial, to be `o_P(n^{-1/2})`.
 
-**Support rows.** `joint_initial="stack"` and `td_lambda`, `n_networks` enter the joint fit's
-support key, so S-d's rows (section 5) cover the improved configuration and S-c's evidence stays
-on the canonical one. Until S-d registers, every new configuration reads experimental by the
-nearest-row reason. The learner inside `S` is not certified (X129 owner rule, Eric 2026-11-30):
-S-d validates the construction (selection, targeting, interval), not a library.
+Selection guarantee: for each node, conditional on `Q̃_{t+1}`, the grid choice is a finite-candidate
+selector with a bounded (clipped) loss, so its cross-validated risk against `Z̃_t` is within
+`O(log 101 / n)` of the better grid point's (van der Laan, Dudoit and van der Vaart 2006, Thm 1, in
+its in-sample-over-out-of-fold form). The end-to-end statement "the stacked fit inherits the faster
+candidate's rate" is heuristic when the candidates disagree about the next node, and the docs say
+so. As for any initial, the interval rests on the better candidate meeting the rate; a user library
+far from correct gets no guarantee from the stack.
 
-## 5. Study S-d `deep-ltmle-improved` (declared before running; design review first)
+**Refusals (B2, m7).**
 
-**Law.** S-c's law unchanged (`deep_ltmle_crossfit.sample`), so S-c's committed draws give the
-canonical comparison and the pilot inherits S-c's truths.
+| case | outcome |
+| --- | --- |
+| `joint_initial="stack"` with `n_folds=1` | `CapabilityError`: "The stacked initial chooses between candidates on their out-of-fold predictions, and a one-fold fit has none. Use `n_folds >= 2`, or `joint_initial=\"network\"`." |
+| `joint_initial="stack"` with `joint_learner=None` | `ValueError`: "`joint_initial` combines the joint learner's sequential means with `outcome_learner`'s; set `joint_learner=`." |
+| `joint_initial` on SDR, IPSI or a subclass that refuses `joint_learner` | the existing `joint_learner_refusal` routes, extended to name `joint_initial` |
+| `outcome_learner=` or `pseudo_learner=` beside `joint_learner=` under `"network"` | unchanged refusal and text |
+| the same under `"stack"` | accepted; they fit `S` |
 
-**Arms on each draw** (same outer folds; arms reading the network share fold networks within a
-configuration, as `shared_networks` does today):
+`_validate_joint_learner` takes `joint_initial` at both call sites (`estimator.py:7210`, `:10559`).
+`fit_regimen`'s docstring ("no outcome learner is fitted") changes for the stack. Roles and cost
+accounting (`estimator.py:7631-7642`, `:8102-8105`) count the S learners; `keep_learners` files S's
+fold learners under their usual roles.
+
+**Support key (M5).** The key gains `("joint_initial", "stack")` only; `td_lambda` and `n_networks`
+never reach a key, row field or label (`guide/studies.md`, X129 rule). So S-c's row covers any
+network on the canonical path and S-d's row covers the stack with any network. Under the stack,
+`_longitudinal_nuisance_learners` and the learners map (`_support.py:1297-1316`, `:2107-2125`)
+report the S learners beside the joint learner, so `_adaptive_qualifiers` sees them. Until S-d
+registers, the stack reads experimental by the nearest-row reason.
+
+**Diagnostics.** The result's nuisance record gains a stack record per cell: `w_t`, each
+candidate's held-out risk against `Z̃_t`, and each candidate's constant folds. `validate()` reports
+them; no threshold reads them.
+
+## 5. Study S-d `deep-ltmle-stack` (declared before running; design review first)
+
+**Law and seeds (M11).** S-c's law (`deep_ltmle_crossfit.sample`) and its truths, under S-d's own
+named seed stream. λ, m and the S library were chosen on S-c replicates 0 to 3; no S-d draw reuses
+them.
+
+**Arms** (same outer folds per draw; arms on one network configuration share its fold networks):
 
 | arm | role | fit |
 | --- | --- | --- |
-| J | reporting | canonical `TDTransformer()`; S-c's J (identical numbers on S-c's seeds) |
-| JI | reporting | `TDTransformer(td_lambda=1.0, n_networks=5)`, network-only Q (D1 + D2) |
-| JS | **gated** | JI with `joint_initial="stack"` and `outcome_learner = pseudo_learner =` a declared library: quasibinomial GLM on main terms and on a degree-2 polynomial basis of the node's covariates and baseline (the harness's choice, not a certified library) |
-| KS | gated | JS with the true mechanism declared: zero remainder, witnesses the stacking and stitching whatever the weights |
-| XS1 | control | JS with node `t + 1`'s stacked initial read as node `t`'s (S-c's X2 mutation, applied after stacking): must shift and lose coverage |
-| XS2 | control | JS with the weight forced to the worse candidate per node (argmax of held-out risk): must not shift the point estimate's bias materially on K-type arms but must raise the Q error, witnessing that the weights are read |
-| XS3 | control | KS with the stacked initial computed against the *one-step network* target `Z_t` instead of the common target `Z̃_t`: a wrong-selection-loss control whose shift the pilot measures |
+| J | reporting | canonical `TDTransformer()`, network-only Q |
+| JI | reporting | `TDTransformer.full_path_ensemble()`, network-only Q (D1 + D2) |
+| JS | **gated** | JI with `joint_initial="stack"`, `outcome_learner = pseudo_learner =` the declared S library: quasibinomial GLM on a degree-2 polynomial basis of the node's covariate and the baseline (the harness's choice, not a certified library; the row's `limits` name it as information) |
+| JS0 | reporting | JS with `w ≡ 0`: S alone with the network's mechanism (M10) |
+| JSm | reporting | JS with a main-terms S library, worse than the network at early always-treat nodes (diagnosis section 2), so selection is witnessed in the other direction (M10) |
+| KS | gated | JS with the true mechanism declared: zero remainder whatever `Q̃` in regimen form; witnesses form-breaking stacking or stitching errors (M8) |
+| XS1 | control | JS with node `t + 1`'s stacked initial read as node `t`'s (S-c's X2 mutation after stacking), paired against JS |
+| XS2 | control | JS with each node's weight forced to the candidate with the larger held-out risk, paired against JS: expected to move JS's bias toward JI's (M7) |
+| XS3 | control | JS with the weight chosen against the network's one-step target `Z_t` instead of `Z̃_t`, paired against JS (M6); gated only if the pilot shows a detectable shift, otherwise demoted to the unit test of the selection target |
 
-XS2 and XS3 are proposed for the design review to keep or replace; the review checks that each
-can show its target failure (the stacking can vanish at the truth when one candidate is exact,
-so the witness is the nonzero-weight requirement on KS: some node's `w_t` must lie strictly
-inside (0, 1) on a declared share of draws).
+J, JS0 and JSm cost seconds beyond the shared networks except J's own network (one per draw). KS's
+role is form-breaking errors; it has no weight witness (M8). Every draw records each candidate's Q
+error per node against `law_q`, so a learner miss is told apart from a construction defect.
 
-**Gates (JS and KS).** S-c's calibration band and its conservative reading do not apply: JS and
-KS are gated on the full band, two-sided, at the declared R (SE ratio, coverage, and bias within
-the band's bias margin), because the claim is "calibrated". J and JI are reported with bias, SE
-ratio and coverage, and no row; J's existing S-c record carries the canonical claim.
+**Screen before declaring (M10, m6).** A few draws of JS, JS0 and JI on a fresh exploration stream
+(not S-d's): `Q̃` RMSE by node, the weights, the sign and rough size of JS's bias, and JS's SE
+ratio. Logit averaging (D2) was screened on replicate 1 (section 6.3).
 
-**Sizing.** Pilot 400 draws, then the at-target rule of `guide/studies.md`. Cost per draw
-(section 7): J ≈ 130 s, JI ≈ 5 × 130 s plus the stack (≈ 2 s), on 4 cores, so ≈ 0.25 CPU-h per
-draw and ≈ 100 CPU-h for the pilot; the primary is sized from the pilot's dispersion. The design
-review decides whether JI can share J's first member (it can: member 1's seed equals J's) to save
-one network.
+**Gates (M12).** After the pilot and before the declaration, the declaration states JS's predicted
+SE ratio and bias (section 0 predicts SE ratio above 1 while Q error remains) and chooses, on that
+evidence, between the two-sided calibration band and the conservative reading of
+`guide/studies.md`, stating the designed chance of each reading at its R and the pilot's
+dispersion. It reports the pass probability for the 12 calibration cells (JS and KS × 6 targets)
+with a family-wise product of at least 0.95. Bias is gated on `Margins.standardized_bias`. J and JI
+are reported (bias, SE ratio, coverage), with no row.
 
-**Where it runs.** Cloud runner threads (Sonnet medium), sharded by replicate, with checkpoints
-pushed per part, per `guide/studies.md`. No R comparator (none exists for Deep LTMLE).
+**Cost (M13).** Before the pilot brief, one S-d replicate is timed under the runner's thread
+settings (`OMP_NUM_THREADS=1`; S-c measured 165 CPU-s per replicate for its arms) and the brief
+states per-draw CPU-s, pilot CPU-h at 400 draws and projected primary CPU-h at the at-target R
+(S-c's was 3,600). Projection from current numbers: J (1 network) + JI (5) ≈ 6 network fits; at
+≈ 140 CPU-s per 5-fold network fit that is ≈ 0.25 CPU-h per draw, ≈ 100 CPU-h for the pilot and
+≈ 900 CPU-h for a 3,600-draw primary. The placement (cloud runners or the local queue) follows
+"Where a study runs" in `guide/studies.md`.
+
+**Where it runs.** Run-only runner threads (Sonnet medium), sharded by replicate, checkpoints and
+partial results pushed per part, foreground polling. No R comparator exists for Deep LTMLE.
 
 ## 6. Screens behind the choices (single draws; not evidence for any row)
 
@@ -195,8 +270,7 @@ pushed per part, per `guide/studies.md`. No R comparator (none exists for Deep L
 
 `joint-interval-diagnosis.md` section 3: fixed 100 epochs without hold-out overfits (q 0.157,
 g 0.182); alpha = beta = 0.1 gives q 0.138, g 0.113; patience 300 restores the same best epoch;
-capacity, learning rate and weight decay move q by at most 0.008. So part D keeps the canonical
-estimator and its early stopping, and records why each default differs from dltmle.
+capacity, learning rate and weight decay move q by at most 0.008.
 
 ### 6.2 Full-path targets (replicates 1 to 3, q_error at ate_t5 / ate_t3)
 
@@ -207,58 +281,87 @@ estimator and its early stopping, and records why each default differs from dltm
 | 3 | .119 / .091 | .102 / .085 | .100 / .082 | .105 / .084 |
 
 λ = 1 lowers the horizon-5 error on every draw (mean −14%); horizon 3 is unchanged. λ = 0.7 is
-similar; λ = 1 is chosen because it is the unbiased-target extreme with the simplest statement.
+similar; λ = 1 is the unbiased-target extreme with the simplest statement.
 
-### 6.3 Seed ensembles (replicate 1, members averaged on the probability scale in the screen)
+### 6.3 Seed ensembles (replicate 1, pooled horizon-5 / horizon-3 Q error)
 
-| members | canonical h5 / h3 | λ = 1 h5 / h3 |
-| --- | --- | --- |
-| 1 | .131 / .086 | .105 / .088 |
-| 2 | .119 / .079 | .095 / .075 |
-| 5 | .114 / .075 | .085 / .071 |
+| members | canonical, probability average | λ = 1, probability average | λ = 1, logit average |
+| --- | --- | --- | --- |
+| 1 | .131 / .086 | .105 / .088 | .105 / .088 |
+| 2 | .119 / .079 | .095 / .075 | .096 / .075 |
+| 5 | .114 / .075 | .085 / .071 | .087 / .071 |
 
-D1 + D2 together: −35% at horizon 5, −17% at horizon 3, against 0.06 to 0.07 for the near-correct
-regression. The screen averaged probabilities; the implementation averages logits (section 3),
-which the pilot measures.
+Logit averaging (what ships) matches probability averaging to 0.002 (m6). D1 + D2: −34% at horizon 5, −17% at horizon 3, against 0.06 to 0.07 for the near-correct
+regression.
 
 ## 7. Cost
 
-Measured on 4 cores, n = 2,000, T = 5, two regimens, two horizons: canonical network fit ≈ 130 s
-per draw (5 folds); main-terms recursion 0.4 s; degree-2 GLM recursion ≈ 1 to 2 s; the stack is
-`T` one-dimensional minimizations per cell (milliseconds). D2 multiplies the network cost by `m`
-(members train in sequence; `n_jobs` can parallelize members across folds). The implementation
-records the per-fit cost at n = 2,000 and n = 8,000 for the docs.
+Single-draw wall times on a 4-core cloud container, n = 2,000, T = 5, two regimens, two horizons:
+canonical 5-fold network fit ≈ 130 s (S-c's runner measured 165 CPU-s per replicate for all its
+arms under `OMP_NUM_THREADS=1`); main-terms recursion 0.4 s; degree-2 GLM recursion ≈ 1 to 2 s; the
+stack is `T` grid evaluations per cell (milliseconds). The default Super Learner library inside S
+ran over 10 minutes on one draw under CPU contention; the implementation measures it cleanly and
+states it. D2 multiplies the network cost by `m`. The implementation records per-fit cost at
+n = 2,000 and n = 8,000 for the docs.
 
-## 8. Code (cleverly-tmle, one PR after PR C merges)
+## 8. Code (cleverly-tmle, one PR after PR C merges and S-d passes)
 
-- `learners/torch/transformer.py`: `td_lambda`, `n_networks` parameters, validation (`0 ≤ λ ≤ 1`,
-  integer `m ≥ 1`), λ-targets in `joint_loss`, member training and logit averaging in
-  `fit_panel` / `predict_heads`, the preset.
-- `longitudinal/joint.py`: member filing under `keep_learners`; the `S` candidate and the stack
-  (a new function beside `_stitch_cell`), the stack weights in `NetworkDiagnostics` or a sibling
-  record.
-- `longitudinal/estimator.py`: `joint_initial` parameter, the refusal change, the support key.
-- `_support.py` / `_support_rows.py`: keys for the new configurations (experimental until S-d).
-- Docs: `methods-learners.md` joint section (the canonical fit, its measured remainder bias on
-  S-c's law, the improved fit and when to use it, the cost), the estimator docstrings, the
-  method-evidence page after S-d. `python -m tests.docs_impact` before the PR.
+- `learners/torch/transformer.py`: `td_lambda`, `n_networks` (validation `0 ≤ λ ≤ 1`, integer
+  `m ≥ 1`), where-composed λ-targets in `joint_loss`, member training, logit averaging, `members_`,
+  the preset.
+- `longitudinal/joint.py`: the S candidate and the stack (a function beside `_stitch_cell`), the
+  stacked `StitchedInitial` fields, the stack record, member index in `NetworkDiagnostics`.
+- `longitudinal/estimator.py`: `joint_initial`, the refusals, call sites, roles and cost, the
+  replay holding stacked cells.
+- `_support.py` / `_support_rows.py`: the `("joint_initial", "stack")` key and the S learners in
+  the learners map; experimental until S-d.
+- Docs: `methods-learners.md` joint section (the canonical fit with its measured bias and
+  conservative SE, the improved fit, when to use it, the cost), docstrings, the method-evidence
+  page after S-d; `tests/docs_map.py` for any new module; `python -m tests.docs_impact` before the
+  PR.
 
-**Tests (fast suite, `torch` marker where torch is needed).**
-- λ-target exact-law identity at λ ∈ {0, 0.5, 1} and its `F`-switch mutation (section 2);
-  `td_lambda=0` reproduces today's loss bit for bit on a fixed batch.
-- `n_networks=1` reproduces today's fit bit for bit; `n_networks=2` averages member logits
-  exactly; member seeds are distinct and reproducible.
-- Stack: with `N = S` the stacked initial equals both; with an exact candidate on a finite-support
-  law the weight is 0 or 1 to tolerance; the weight minimizes the held-out loss (checked against a
-  grid); the targeting with a stacked initial solves `P_n D* = 0` as before.
-- Refusals: `outcome_learner` beside `joint_learner` still refused under `"network"`; accepted
-  under `"stack"`.
-- Seed-collision and provenance tests for S-d's study module; the study joins a tier list.
+**Tests (fast suite; `torch` marker where needed).**
+- D1: the exact-law identity with an oracle head at λ ∈ {0, 0.5, 1}; the deviator and censoring
+  mutations; the NaN-sentinel test; `td_lambda=0` reproduces today's loss bit for bit on a fixed
+  batch.
+- D2: `n_networks=1` reproduces today's fit bit for bit; `n_networks=2` averages member logits
+  exactly; member seeds distinct and reproducible; member records under `keep_learners`.
+- D3: `N = S` gives `Q̃ = N` and `w = 1`; on a finite-support law where `S` is exact the weight is 0
+  and a `w ↔ 1 − w` mutation fails the test (nonzero witness of which candidate); the grid weight
+  minimizes the held-out loss; stacked `regression_target` equals `Z̃`; a fold constant in one
+  candidate only; logit clipping at 0/1; the targeting with a stacked initial solves `P_n D* = 0`;
+  a truncation replay re-targets the stacked initial and fits nothing.
+- Refusals: one fold; no joint learner; SDR, IPSI, subclasses; `outcome_learner` under each mode.
+- Support: the key holds `joint_initial` and no learner setting; the S learners reach the
+  qualifiers.
+- S-d: seed-collision and provenance tests; the design test computing the gated cells' pass
+  probability; the module joins a tier list.
 
 ## 9. Order
 
-1. Opus plan review of this file (medium effort), remediation until no blocker or major.
+1. This rev 2; remediation is complete when a re-review finds no blocker or major.
 2. Implementation on a branch from main after PR C merges; implementation review; remediation.
-3. S-d declaration and its design review; pilot brief; runner thread; pilot read; primary.
-4. Register S-d, run docs impact, open the cleverly-tmle PR once S-d passes (row rule), merge on
-   green.
+3. Exploration screen (section 5); S-d declaration and design review; timing; pilot brief; runner;
+   pilot read; gate choice; primary.
+4. Register S-d, docs impact, open the cleverly-tmle PR once S-d passes (row rule), merge on green.
+
+## 10. Review findings and resolutions
+
+| finding | resolution |
+| --- | --- |
+| B1 stacked fields | section 4 table; tests in section 8 |
+| B2 one fold | refused (section 4) |
+| M1 variance reading | section 0 rewritten; gates carry the prediction (section 5) |
+| M2 NaN in λ-targets | `torch.where` composition and sentinel test (section 2) |
+| M3 empirical process | restated as `o_P(n^{-1/2})` under (a) or (b), Lipschitz bracketing cited, grid (section 4) |
+| M4 oracle claim | finite grid, clipped loss, per-node statement, end-to-end heuristic, no-refit reason (section 4) |
+| M5 support key | `("joint_initial", "stack")` only; S learners in the learners map (section 4) |
+| M6 XS3 blind on KS | hosted on JS; gated only if the pilot shows a shift (section 5) |
+| M7 XS2 expectation | on JS, shift toward JI's bias (section 5) |
+| M8 KS witness | dropped; KS's role restated (section 5) |
+| M9 shared member | claim deleted |
+| M10 JS screen, JS0, JSm | added (section 5) |
+| M11 seed stream | S-d's own stream (section 5) |
+| M12 gate direction | chosen after the pilot with pass probability (section 5) |
+| M13 cost basis | timing under runner settings before the brief; projection stated (section 5, 7) |
+| m1 to m11 | sections 0, 2, 3, 1, 9 (preset name), 4 (refusals), 8 (tests); m11 needs no change |

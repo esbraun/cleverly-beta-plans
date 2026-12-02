@@ -18,4 +18,6 @@ for s in range(k):
     qs.append(q); gs.append(g)
     for m in (1, len(qs)):
         qq = np.mean(qs[:m] if m == 1 else qs, axis=0); sq = (qq - law) ** 2 - noise
+        ql = 1/(1+np.exp(-np.mean([np.log(np.clip(x,1e-6,1-1e-6)/(1-np.clip(x,1e-6,1-1e-6))) for x in qs], axis=0))); sl = (ql - law) ** 2 - noise
+        print("logit-avg members", len(qs), round(float(np.sqrt(np.nanmean(sl[:, 1]))), 4), round(float(np.sqrt(np.nanmean(sl[:, 0]))), 4))
         print(s, "members", m, "q_error ate_t5-ish (both regimens, h5)", round(float(np.sqrt(np.nanmean(sq[:, 1]))), 4), "h3", round(float(np.sqrt(np.nanmean(sq[:, 0]))), 4), flush=True)
