@@ -77,6 +77,14 @@ A survey analyst fitting treatment over time therefore lost the design's varianc
   family that declares `SE_RATIO_SHOWN_FAMILIES`. It matches what the verdict reads; before this,
   a withheld draw's estimate entered the SD. S1 withheld nothing, so the test went live only with
   S2. No threshold moved.
+- `tests/unit/test_refute_sampled.py` pins the sampled `replicate_sdr_brr` refusal (PSU-balanced
+  cross-fitting needs two positive-weight PSUs per stratum in each fold). It is a data refusal on
+  the sampled frame, not a skipped check.
+- `tests/unit/test_longitudinal_repeats.py` names the repeat witness of `replicate_variance`
+  (`test_t23_psu_balanced_folds_and_the_median_record`).
+- `tests/unit/test_study_seed_roots.py` declares root 20261202 as shared by S2's `SEED` and
+  `learned-weighted-tmle`'s `RESAMPLING_SEED`. The streams are disjoint by spawn-key length, so
+  neither registered study is reseeded.
 - The settings documentation row (`replicate_variance` "point, over time") brings
   `test_documentation_settings` in line.
 - The prose ledger is refreshed.
