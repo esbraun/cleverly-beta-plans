@@ -1651,7 +1651,7 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | cell | effect | limit | prediction | pilot | P | kind |
   | --- | --- | --- | --- | --- | --- | --- |
   | q1+b1 | te[2] | −2.17 | −1.93 | −1.89 | 1.000, 1.000 | must fail |
-  | r1+b1 | te[2] | −0.56 | −0.66 | −0.67 | 1.000, 1.000 | must fail |
+  | r1+b1 | te[2] | −0.56 (weighted −0.43) | −0.66 (weighted −0.32) | −0.67 | 1.000, 1.000 | must fail; **weighted tilt (2.3): reading (r+b)** |
   | g1+p1 | te[2] | +1.64 | pilot | +1.65 | 1.000 | must fail |
   | h1+b2 | de[2] | +2.78 | +5.76 | +5.67 | 1.000, 1.000 | must fail |
   | g2+b3 | te[2] | +0.28 | pilot | +0.33 | 0.000 | reading (g+b) |
@@ -1660,7 +1660,7 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | g1 | te[0.5] | −0.08 | pilot | −0.21 | 0.000 | reading (g) |
   | g1+h1, g1+r1 | te[0.5] | −0.08 | pilot | not piloted | | reading (g+h, g+r); limits equal g1's |
   | g2 | te[0.5] | −0.04 | pilot | not piloted | | reading (g) |
-  | q1+p1 | ie[2] | +0.00 | +0.00 | −0.17 | 0.000, 0.000 | reading (q+p) |
+  | q1+p1 | ie[2] | +0.00 (weighted de[2] −0.91) | +0.00 (weighted −0.96) | −0.17 | 0.000, 0.000 | reading (q+p); **weighted tilt (2.3): must fail on de[2]** |
   | q1, q2, h1, h2, r1, b1, b2, b3, p1, p2, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | all | 0.00 | 0.00 | within 0.19* (largest: h1+r1, ie[2] −0.185); none flagged | | consistent; h1+r1 ie[2] (b_u 0.266) read after diagnosis |
 
   Law S0:
@@ -1673,6 +1673,19 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | g2+b3 | te[2] | +0.19 | pilot | +0.32 | 0.000 | reading (g+b) |
   | g1, g1+h1 | te[0.5], te[2] | −0.08, +0.08 | pilot | −0.19, +0.24 | 0.000 | reading (g, g+h) |
   | h1, h2, b2, b3, b4, p1, p2, h1+p1, b2+p2, b4+p1 | all | 0.00 | 0.00 | within 0.12* (largest: h1+p1, ie[2] −0.115); none flagged | | consistent |
+
+  **After the weighted b tilt (2.3, b-tilt check fired, 2026-12-02).** Every limit was recomputed
+  under the shipped weighted per-block tilt (`pilots/ipsi-weighted-limits/`) and each control's
+  own/eff measured by a Monte Carlo of the shipped engine with the study's learners (1,000 draws a
+  cell, `ownsd_engine.py`, `ownsd.txt`). Kinds re-chosen by 5.1's prediction rule before the engine
+  pilot: q1+b1 te[2] (limit −2.93, own/eff 1.27, prediction −2.31) and h1+b2 de[2] stay must-fail;
+  r1+b1 becomes a reading (largest prediction te[2] −0.32 < 0.377; carried by the IPSI r+b exact-law
+  pin, `test_uncovered_errors_miss_the_truth[rb]`, and the contract line "not robust in theory; the
+  study cannot see the failure at n = 2000"); q1+p1 becomes must-fail on de[2], its largest
+  prediction (limit −0.91, own/eff 0.94, prediction −0.96; ie[0.5] predicts +0.92), so q+p now has a
+  must-fail cell. M12 stays on te[0.5] (limit +0.71 S, +0.74 S0; own/eff 0.97, 0.95). The b3 plug-in
+  gates de and ie at both δ on both laws (predictions 0.55 to 21.5; te at most 0.14). The engine
+  pilot (`tests/studies/mediation_incremental_pilot.py`) only demotes these.
 
   The h1+b2 cells are declared on de, because ie's own SD collapses at fixed nuisance limits
   (own/eff 0.06 to 0.10 on S, 0.04 on S0), as in 5.3.
