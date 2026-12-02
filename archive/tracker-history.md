@@ -460,6 +460,22 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X94 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 43 | X94 PyTorch training core in the optional extra `cleverly[torch]` and the Deep LTMLE joint learner; no nuisance learner (Eric 11-30) | claimed 2026-11-29. Plan rev 3.7 `rows/X94/plan.md`. (a) core delivered (#927; #934 dropped the MLPs). (b) dropped. K1 merged (#943), K2 merged (#953). C (`LTMLE(joint_learner=TDTransformer())`, hooks, joint-site keeping) built and reviewed (newest on cleverly-tmle `claude/project-thread-uaoq5d`; pilot code on `claude/x94-c`); S-c pilot done (verdict extend; J's plug-in SE ratio 1.08 to 1.16, failing); S-c `deep-ltmle-crossfit` re-costed to about 344 CPU-h (`design-review-sc.md`), Eric sizes the run after the pilot. Roadmap X94, tier 5, rank 19c | cloud thread "Deliver X94 PyTorch learners" | paused by Eric (11-30): register S-c (J conservative, K calibrated; `rows/X94/sc-diagnosis.md`) and open PR C; register S-c; PR C. Handoff state in `rows/X94/progress.md` |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 19c | 5 | X94 PyTorch nuisance learners (`cleverly[torch]`) | Eric 2026-11-23 asked for a roadmap tier; roadmap item X94 added at tier 5, after X99 |
+
+- 2026-11-29 04:1x: X94 claimed by cloud thread "Deliver X94 PyTorch learners"; source audit and plan next.
+- 2026-11-29 04:3x: X94 plan rev 1 (three PRs, three cloud studies); plan review next.
+- 2026-11-29 05:xx: X94 plan review 1 (amend then implement: control laws could not fail, S-c positivity); plan rev 2 adopts every finding; repeat review next.
+- 2026-11-29 05:3x: X94 plan reviews 2 (0 blockers, 2 majors) and 3 (implement); plan rev 2.2; PR A code and docs written, implementation review next.
+- 2026-11-29 23:3x: X129: Eric chose Path B with B2 (no learner certificates; Donsker gate on every in-sample fit; tools row next). X94's S-a and S-b runs stop.
+
 ### P1 (closed 2026-12-02)
 
 | order | row | status | owner | next step |
