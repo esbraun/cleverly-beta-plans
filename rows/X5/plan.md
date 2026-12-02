@@ -354,9 +354,12 @@ one-step's by more than 3 paired MC SE, the b tilt becomes one weighted tilt per
 engine pilot runs on that form. The one-step arm is computed from the initial fits whether or not the
 loop converges; the rule is read on the kept draws and again with each refused loop counted as a
 TMLE miss, and fires if either reading fires. Because the rule is relative, the same harness runs a
-positive control fixed with it: static law S, cell oracle_hr, 1,000 draws, the pooled multi-column
-tilts (M20) against the static one-step on the same fits; the decision is read only if the rule fires
-on the control's iie in both readings (`tests/studies/mediation_incremental_btilt.py`). Unlike
+positive control fixed with it: static law S, cell oracle_hr, 2,000 draws, the pooled multi-column
+tilts (M20) against the static one-step on the same fits. A firing check row decides "weighted"
+whatever the control shows. "Unweighted" needs no check row firing and the rule firing on the
+control's iie in both readings; with nothing firing and the control missed, the decision is
+"weighted", the conservative branch, with no rerun (design reviews btilt-1 and btilt-2,
+`tests/studies/mediation_incremental_btilt.py`). Unlike
 the static H_Y, an IPSI block's b column H_b,k (the table's b row) is nonzero in both arms, so a
 single 1{A = a} column would leave the other arm's rows out of the solved score. The weighted b tilt
 of block k therefore has the column 1 on every row and the weight H_b,k ≥ 0 (each b column is a
