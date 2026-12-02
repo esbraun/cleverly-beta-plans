@@ -170,7 +170,7 @@ for example Gaussian `d_c = 8`.
 
 Location: section 8, "Dependencies"; section 7, first paragraph and `methods-learners.md` bullet.
 
-X129's plan (`rows/X129/plan.md:330-332`) creates the same `methods-learners.md` section, "Choosing
+X129's plan (`guide/x129-plan.md:330-332`) creates the same `methods-learners.md` section, "Choosing
 and checking learners", in which rev 6 states the three principles. Review 5 m3 asked for an agreed
 owner, and rev 6 resolved that only for `nuisance-learners.md`. Fix: state which row creates the
 section and which adds to it, and correct section 8.

@@ -1,8 +1,0 @@
-draws 40
-4b fixed ridge  median curve/var(D0) 0.978  median ratio MSE 0.0510
-cv candidate    median curve/var(D0) 0.939  median ratio MSE 0.0536
-4g oracle       median curve/var(D0) 1.007  median ratio MSE 0.0042
-curve gap to oracle: 4b median -0.049, cv median -0.045
-cv - 4b curve, paired: mean -0.0074 (SE 0.0097)
-node-2 weight of the cv candidate: median 0.7161879074836471 min 0.0
-Var(R)/V: 4b 0.116  cv 0.106  oracle 0.015  (on 40 draws, noisy)

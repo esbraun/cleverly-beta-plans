@@ -1,0 +1,91 @@
+S g1+p1 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.158  limit  -0.11  pred  -0.09  MC mean -0.009 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.222  limit  -0.91  pred  -0.74  MC mean -0.949 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.006  limit  -1.60  pred  -1.59  MC mean -1.815 ± 0.081
+   de_ipsi[odds x2] own/eff  1.226  limit  +0.17  pred  +0.14  MC mean +0.244 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.272  limit  +0.79  pred  +0.62  MC mean +0.550 ± 0.081
+   te_ipsi[odds x2] own/eff  1.004  limit  +1.67  pred  +1.66  MC mean +1.773 ± 0.081
+S h1+b2 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  0.573  limit  -1.77  pred  -3.09  MC mean -3.097 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  0.090  limit  +2.01  pred +22.24  MC mean +22.182 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.005  limit  +0.00  pred  +0.00  MC mean -0.003 ± 0.081
+   de_ipsi[odds x2] own/eff  0.505  limit  +2.78  pred  +5.51  MC mean +5.519 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.086  limit  -3.32  pred -38.70  MC mean -38.620 ± 0.081
+   te_ipsi[odds x2] own/eff  1.008  limit  -0.00  pred  -0.00  MC mean +0.011 ± 0.081
+S q1+b1 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  0.956  limit  +1.45  pred  +1.52  MC mean +1.509 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  0.954  limit  +0.19  pred  +0.20  MC mean +0.220 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.245  limit  +2.84  pred  +2.28  MC mean +2.304 ± 0.081
+   de_ipsi[odds x2] own/eff  1.006  limit  -1.65  pred  -1.64  MC mean -1.688 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.935  limit  +0.23  pred  +0.25  MC mean +0.295 ± 0.081
+   te_ipsi[odds x2] own/eff  1.281  limit  -2.93  pred  -2.29  MC mean -2.299 ± 0.081
+S q1+p1 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.169  limit  -0.98  pred  -0.84  MC mean -0.724 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.036  limit  +0.95  pred  +0.92  MC mean +0.837 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.112  limit  -0.25  pred  -0.22  MC mean -0.128 ± 0.081
+   de_ipsi[odds x2] own/eff  0.952  limit  -0.91  pred  -0.96  MC mean -0.957 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.905  limit  +0.80  pred  +0.88  MC mean +0.850 ± 0.081
+   te_ipsi[odds x2] own/eff  1.099  limit  -0.47  pred  -0.43  MC mean -0.486 ± 0.081
+S r1+b1 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.694  limit  +0.35  pred  +0.21  MC mean +0.214 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.748  limit  -0.21  pred  -0.12  MC mean -0.142 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.351  limit  +0.29  pred  +0.21  MC mean +0.187 ± 0.081
+   de_ipsi[odds x2] own/eff  1.657  limit  +0.05  pred  +0.03  MC mean +0.063 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.728  limit  -0.31  pred  -0.18  MC mean -0.208 ± 0.081
+   te_ipsi[odds x2] own/eff  1.363  limit  -0.43  pred  -0.32  MC mean -0.292 ± 0.081
+S truth R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.031  limit   +nan  pred   +nan  MC mean +0.060 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.056  limit   +nan  pred   +nan  MC mean -0.046 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.083  limit   +nan  pred   +nan  MC mean +0.030 ± 0.081
+   de_ipsi[odds x2] own/eff  1.110  limit   +nan  pred   +nan  MC mean +0.031 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.073  limit   +nan  pred   +nan  MC mean -0.063 ± 0.081
+   te_ipsi[odds x2] own/eff  1.073  limit   +nan  pred   +nan  MC mean -0.042 ± 0.081
+S0 g1+p1 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.116  limit  -0.26  pred  -0.23  MC mean -0.162 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.251  limit  -0.94  pred  -0.75  MC mean -0.983 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.962  limit  -1.41  pred  -1.47  MC mean -1.672 ± 0.081
+   de_ipsi[odds x2] own/eff  1.210  limit  +0.02  pred  +0.02  MC mean +0.116 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.318  limit  +1.34  pred  +1.02  MC mean +0.981 ± 0.081
+   te_ipsi[odds x2] own/eff  0.958  limit  +1.55  pred  +1.62  MC mean +1.741 ± 0.081
+S0 h1+b2 R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  0.697  limit  -1.47  pred  -2.11  MC mean -2.154 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  0.135  limit  +1.94  pred +14.35  MC mean +14.230 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.997  limit  -0.00  pred  -0.00  MC mean -0.065 ± 0.081
+   de_ipsi[odds x2] own/eff  0.706  limit  +4.26  pred  +6.04  MC mean +6.098 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.118  limit  -5.38  pred -45.62  MC mean -45.496 ± 0.081
+   te_ipsi[odds x2] own/eff  1.003  limit  -0.00  pred  -0.00  MC mean +0.068 ± 0.081
+S0 truth R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.018  limit   +nan  pred   +nan  MC mean +0.032 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.029  limit   +nan  pred   +nan  MC mean +0.025 ± 0.081
+   te_ipsi[odds x0.5] own/eff  1.023  limit   +nan  pred   +nan  MC mean +0.073 ± 0.081
+   de_ipsi[odds x2] own/eff  1.039  limit   +nan  pred   +nan  MC mean -0.076 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.023  limit   +nan  pred   +nan  MC mean +0.028 ± 0.081
+   te_ipsi[odds x2] own/eff  1.012  limit   +nan  pred   +nan  MC mean -0.080 ± 0.081
+S b3+plug_in R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  0.532  limit  -0.64  pred  -1.21  MC mean -1.148 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  0.228  limit  +0.81  pred  +3.54  MC mean +3.557 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.944  limit  +0.13  pred  +0.14  MC mean +0.201 ± 0.081
+   de_ipsi[odds x2] own/eff  0.491  limit  +2.27  pred  +4.63  MC mean +4.569 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.129  limit  -2.77  pred -21.49  MC mean -21.491 ± 0.081
+   te_ipsi[odds x2] own/eff  0.934  limit  -0.10  pred  -0.10  MC mean -0.169 ± 0.081
+S g1+no_g_tilt R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.165  limit  +0.36  pred  +0.31  MC mean +0.308 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.248  limit  +0.05  pred  +0.04  MC mean +0.031 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.965  limit  +0.71  pred  +0.74  MC mean +0.717 ± 0.081
+   de_ipsi[odds x2] own/eff  1.138  limit  -0.06  pred  -0.05  MC mean -0.041 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.240  limit  -0.20  pred  -0.16  MC mean -0.159 ± 0.081
+   te_ipsi[odds x2] own/eff  0.987  limit  -0.45  pred  -0.45  MC mean -0.431 ± 0.081
+S0 b3+plug_in R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  0.704  limit  -0.39  pred  -0.55  MC mean -0.549 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  0.263  limit  +0.53  pred  +2.00  MC mean +2.041 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.998  limit  +0.01  pred  +0.01  MC mean +0.030 ± 0.081
+   de_ipsi[odds x2] own/eff  0.721  limit  +3.27  pred  +4.54  MC mean +4.530 ± 0.081
+   ie_ipsi[odds x2] own/eff  0.248  limit  -4.11  pred -16.59  MC mean -16.622 ± 0.081
+   te_ipsi[odds x2] own/eff  0.998  limit  +0.01  pred  +0.02  MC mean +0.000 ± 0.081
+S0 g1+no_g_tilt R=1000 refused=0
+   de_ipsi[odds x0.5] own/eff  1.153  limit  +0.48  pred  +0.42  MC mean +0.403 ± 0.081
+   ie_ipsi[odds x0.5] own/eff  1.390  limit  +0.04  pred  +0.03  MC mean +0.020 ± 0.081
+   te_ipsi[odds x0.5] own/eff  0.945  limit  +0.74  pred  +0.79  MC mean +0.744 ± 0.081
+   de_ipsi[odds x2] own/eff  1.209  limit  -0.04  pred  -0.03  MC mean +0.001 ± 0.081
+   ie_ipsi[odds x2] own/eff  1.396  limit  -0.35  pred  -0.25  MC mean -0.262 ± 0.081
+   te_ipsi[odds x2] own/eff  0.978  limit  -0.45  pred  -0.46  MC mean -0.421 ± 0.081
