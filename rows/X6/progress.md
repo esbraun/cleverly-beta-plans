@@ -21,7 +21,8 @@
   `claude/x6-a2-pilot`), requested from the coordinator; a Sonnet runner (1,000 draws per cell, about 18 CPU-h; W3 is memory-heavy, fewer jobs); fill
   COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES; primary run
   (about 110 CPU-h at 6,000); register; records (plan 5); PR A2.
-- **Running jobs.** Pilot runner requested (branch `claude/x6-a2-pilot`); none yet.
+- **Running jobs.** Declared run, four shards requested (run branch `claude/x6-a2-run` at 646e7bc4,
+  shard branches `claude/x6-a2-shard-1..4`). Do not push to claude/x6-a2-run until the merge.
 - **Decided.** 8.4: Eric chose "Yes, re-run them all" (2026-12-02 15:13Z): every saved
   continuous-survival record that reads the default interval (plan section 5) is regenerated under
   the t once the study's ship verdict is in, before PR A2 merges. No open decisions.
@@ -270,3 +271,7 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   rate about 0.008 stated). Pilot brief written; runner requested.
 
 - 2026-12-02 15:13Z: Eric approved re-running all saved continuous-survival records (plan 8.4).
+- 2026-12-02: pilot done (claude/x6-a2-pilot 1a0ce405; 1 refusal in 5,000 fits). Declaration filled
+  (822375b7): 6,000 per cell; post-pilot review `design-review-a2-3.md` run as declared after text
+  fixes; primary sharded 4 ways (36db1524, 646e7bc4). Run branch claude/x6-a2-run at 646e7bc4;
+  brief `runner-brief-a2-early-declared.md`; four runners requested. Pilot outlook: no-ship likely.
