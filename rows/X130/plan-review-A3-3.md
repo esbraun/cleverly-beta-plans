@@ -217,3 +217,22 @@ Two caveats:
   every earlier block.
 - **N3. Fit time.** P-ok3's fit time (2.7 s serial, against P-ok2's 2.68 s) and the brief's cost
   estimates (about 3.5 and 9 CPU-h) are consistent with the screen timings.
+
+## Remediation (rev A3-6, 2026-12-02)
+
+Every finding is adopted in `plan-A3.md` rev A3-6. None is rebutted. The code is in `a3-pilot/`,
+and the brief is `runner-brief-A3-cellB-restart.md`.
+
+| finding | disposition | where in A3-6, and the evidence |
+| --- | --- | --- |
+| M1 | Adopted, option (a) | **The new witness.** The reserve is declared as **P-ok4**: P-ok's Super Learner with the early-stopped depth-2 booster, the same learners as the screen's `sl_hgb2_es` (equal estimate on a check draw). It is the second gated B2 witness, the flexible-outcome one (section 6, Pipelines). **Blocks.** In stage 0b each witness has its own blocks: P-ok3 `e0b-B-ok3` (0) and `s0b-B-ok3` (10,000); P-ok4 `e0b-B-ok4` (20,000) and `s0b-B-ok4` (30,000), all in stream `a3-stage0b`. In the pilot they are `B-ok3` (8,000) and `B-ok4` (9,000) in `a3-pilot`. **Stop rule.** Each witness has its own: entry, then 2 or more of 10 confident fails. Cell B runs if stage 0's P-qg entries stand and at least one witness is GO. A stopped witness's arm does not run and is not replaced, and B2's claim narrows to the other witness. B2 holds only if every witness that ran holds under the cap of 2 of 30. **Weights.** Every Super Learner fit records its weights, averaged over folds: per entry draw, and per sample for the user fit and the refits' mean. They are printed with B2. In the smoke, P-ok3's basis member took 0.86 to 0.96 of the weight. **Pass probability.** The binary type is 0.53 after a clean stage 0b, with both witnesses at 0 of 10 taken as independent; positive association raises it toward 0.66. It is 0.26 with one witness at 1 of 10, and 0.66 if one witness stopped (narrowed claim). Assumed and pessimistic rates give 0.81 and 0.44. **Cost.** About 7.1 CPU-h for stage 0b and 16.3 for cell B's arms, about 23.5 in all, at serial fit times of 2.79 s for P-ok4 against 2.63 s for P-ok2. The screen's 9.5 s was contention. |
+| M2 | Adopted | **The S6 entry rule** (section 6, S6; `design.S6_COUNTS`; `summarize.pilot`). A witness's SE-ratio count enters S6 only if its entry SE-ratio interval lies inside (0.85, 1.15). Otherwise it is printed, and S6's summary lists the counts it rests on (`rests_on`, `counted`, `printed_only`). **Current status.** From recorded entries, P-ok2 on L1, P-qg on L1 and P-qg on L2 count. P-ok3 and P-ok4 are decided by their stage 0b entries. The plan notes that P-ok4 is S6's only binary witness near 1. |
+| Red-cell record and no further swap | Adopted | **The record** sits in section 6, after the stage 0 result: diagnosis (a design bug: the witness was invalid on the real law), route (a fresh declaration), what changed and why, and what did not. **The finding** is kept: P-ok2 biased by +0.16 SD on L2 at `n = 4000`. It is reported in the docs claims (section 9). **No swap.** No witness is added, dropped or replaced without a stage 0b reading, and a witness that stage 0b stops is not replaced (section 6; section 11, item 2). The brief forbids the runner to change witnesses. |
+| m1 | Adopted | The S6 conditions now name each counted witness's cap: P-ok2 within G2's, and P-ok3 and P-ok4 within B2's. |
+| m2 | Adopted | The pooled rows are labelled "indicative only", with what each pools. The 1-of-20 row is added (B2 0.60, binary 0.49, with two witnesses). The declared figure is 0.53. |
+| m3 | Adopted | Section 7.4 corrects "marginal": the expected `R = 2000` interval is about [+0.02, +0.11], and entry fails with probability about 0.03. Larger `n` concerns the later study. |
+| m4 | Adopted | `run.py combine --c-results C --b-results B --out DIR` is the declared combining step (section 6.1). It builds one folder from both branches and summarizes both cells, so S6 is computed by code. It refuses differing stage 0 decisions, misplaced arms, and an `--out` that is a source. The smoke now ends with a split and a `combine`. |
+| m5 | Adopted | Weights are recorded, as under M1. |
+| N1 | Noted | Stage 0b counts bias and coverage only. The plan states it (section 6, stop rule). |
+| N2 | Noted | P-ok4's new blocks (20,000 and 30,000 in `a3-stage0b`; 9,000 in `a3-pilot`) are disjoint from every other block and below each stream's 100,000 range. |
+| N3 | Noted | P-ok3's fit time is confirmed again: 2.64 s against P-ok2's 2.63 s, interleaved. |

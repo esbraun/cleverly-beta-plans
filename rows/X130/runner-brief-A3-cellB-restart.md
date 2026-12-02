@@ -5,25 +5,27 @@ bands, stream labels or results, and never rerun anything to change a result. If
 does not work as written, stop and report to the X130 thread ("Plan and build nuisance validation
 tools") with the command and its output.
 
-The design is `rows/X130/plan-A3.md` rev A3-5, section 6 ("Stage 0b"). Every declared quantity is in
+The design is `rows/X130/plan-A3.md` rev A3-6, section 6 ("Stage 0b"). Every declared quantity is in
 `rows/X130/a3-pilot/design.py`. In stage 0, P-ok2 failed entry on L2 at `n = 4000`, so cell B
-stopped. This run restarts cell B only, with the new witness P-ok3. **Cell C is not rerun**: its
-stage 0 results and its pilot stay as they are, on `claude/project-thread-vt4nh2-a3-run`.
+stopped. This run restarts cell B only, with two B2 witnesses, P-ok3 and P-ok4. Each has its own
+entry, samples and stop rule. **Cell C is not rerun**: its stage 0 results and its pilot stay as
+they are, on `claude/project-thread-vt4nh2-a3-run`.
 
 ## Estimates
 
 | stage | tasks | CPU-h | wall on 4 cores |
 | --- | --- | --- | --- |
-| stage 0b: P-ok3's entry (20 chunks of 100 draws) and 10 P-ok3 samples | 30 | about 3.5 | about 1 h |
-| cell B's pilot arms (only if stage 0b marks cell B GO) | 230 | about 9 | about 2.3 h |
+| stage 0b: each witness's entry (20 chunks of 100 draws) and 10 samples, for P-ok3 and P-ok4 | 60 | about 7 | about 1.8 h |
+| cell B's pilot arms (only if stage 0b marks cell B GO) | 260 | about 16 | about 4.1 h |
 
-The longest single task is a P-ok3 sample: about 14 minutes. On `J` cores, divide the wall times
+The longest single task is a P-ok4 sample: about 15 minutes. If stage 0b stops one witness, its
+30 pilot samples do not run (230 tasks, about 9 CPU-h). On `J` cores, divide the wall times
 by about `J/4`.
 
 ## Repositories and commits
 
 - **Plans:** `esbraun/cleverly-beta-plans`. The code is on branch `claude/project-thread-vt4nh2-a3`
-  at `4f5ad21`, the commit the X130 thread names with this brief.
+  at `<A3-6_COMMIT>`, the commit the X130 thread names with this brief.
 - **Stage 0's results:** branch `claude/project-thread-vt4nh2-a3-run` at `47557b1`. It holds
   `results/stage0/`, whose P-qg entries stage 0b keeps.
 - **Library:** `esbraun/cleverly-tmle` at commit `d816db67` (detached), as before.
@@ -40,7 +42,7 @@ git clone https://github.com/esbraun/cleverly-beta-plans plans-b
 cd ~/plans-b
 git fetch origin claude/project-thread-vt4nh2-a3 claude/project-thread-vt4nh2-a3-run
 git checkout -b claude/project-thread-vt4nh2-a3-run-b 47557b1
-git merge --no-edit 4f5ad21
+git merge --no-edit <A3-6_COMMIT>
 git push -u origin claude/project-thread-vt4nh2-a3-run-b
 
 cd ~
@@ -79,7 +81,7 @@ Record the environment once:
 uv pip freeze --python $PY > results/environment-b.txt && $PY --version >> results/environment-b.txt && nproc --all >> results/environment-b.txt
 ```
 
-## Smoke (about 4 minutes on 4 cores, about 5 CPU-minutes)
+## Smoke (about 3 to 5 minutes on 4 cores, about 6 CPU-minutes)
 
 ```
 $PY run.py smoke --out /tmp/a3-smoke --jobs $J > /tmp/a3-smoke.log 2>&1; echo exit $?
@@ -102,21 +104,25 @@ your turn mid-run. Push results about every 30 minutes (below).
 nohup $PY run.py stage0b --jobs $J > /tmp/a3-stage0b.log 2>&1 &
 ```
 
-It is done when `$PY run.py status` prints `stage0b: 30 of 30 tasks done` and the process has
+It is done when `$PY run.py status` prints `stage0b: 60 of 60 tasks done` and the process has
 exited. Then apply the stop rule:
 
 ```
 $PY run.py decide0b
 ```
 
-This writes `results/stage0b/decision.json` and `results/stage0b/summary_stage0b.txt`, and prints
-`DECISION cell B: ...`: GO, STOP or INCOMPLETE. It reads stage 0's P-qg entries from
-`results/stage0/decision.json` and marks them "(stage 0, kept)".
+This writes `results/stage0b/decision.json` and `results/stage0b/summary_stage0b.txt`. It prints
+one line per witness, `WITNESS P-ok3: GO|STOP ...` and `WITNESS P-ok4: GO|STOP ...`, then
+`DECISION cell B: ...`: GO, STOP or INCOMPLETE. Cell B is GO when stage 0's P-qg entries stand and
+at least one witness is GO. It reads stage 0's P-qg entries from `results/stage0/decision.json`
+and marks them "(stage 0, kept)".
 
 - **INCOMPLETE:** some stage 0b task is missing. Relaunch stage 0b (below), then run `decide0b` again.
 - Push (below), then post `summary_stage0b.txt` in full to the X130 thread, with the push commit.
 - **STOP:** the run ends here. Do not start the pilot.
-- **GO:** start cell B's pilot at once, without waiting for an answer. Never edit `decision.json`.
+- **GO:** start cell B's pilot at once, without waiting for an answer, even if one witness is STOP.
+  `pilot` skips a stopped witness's arm by itself. Never edit `decision.json`, and never add,
+  drop or replace a witness.
 
 ## Cell B's pilot
 
@@ -125,7 +131,8 @@ nohup $PY run.py pilot --cells B --jobs $J > /tmp/a3-pilot-b.log 2>&1 &
 ```
 
 Always pass `--cells B`: it runs only cell B's arms (B and L2 at `n = 1000`), never cell C's. The
-log's first line reads `[pilot] cells GO: ['B'] (decisions from {'C': 'stage0', 'B': 'stage0b'})`.
+log reads `[pilot] cells GO: ['B'] (decisions from {'C': 'stage0', 'B': 'stage0b'})`. If a witness
+stopped, a line before it reads `[pilot] witness arms not run (their stage 0b rule stopped them): [...]`.
 
 It is done when the process has exited and a rerun of the same command prints
 `[run] ...: N of N done; 0 to run`. `status` counts all pilot tasks, including cell C's, which are
@@ -135,8 +142,9 @@ not on this branch, so do not wait on its pilot line. Then:
 $PY run.py summarize --cells B
 ```
 
-This writes `results/pilot/gates-B.json` and `results/pilot/summary-B.txt`. S6 reads "needs cell
-C's P-ins arm" there: the thread combines the two branches for S6.
+This writes `results/pilot/gates-B.json` and `results/pilot/summary-B.txt`. Its S6 line reads "no
+P-ins reading": S6 is computed later by the thread's declared `run.py combine` step, over both
+results branches. Do not run `combine` yourself.
 
 ## Checkpoints and pushing
 
