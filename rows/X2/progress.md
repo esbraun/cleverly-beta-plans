@@ -621,3 +621,10 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - Run branch `claude/project-thread-fx9gox-s2-run` pinned at 5a7d6609; brief `s2-run-brief.md`
   (cloud, unsharded, about 1 hour); checkpoints to `claude/project-thread-fx9gox-s2-run-ckpt`.
 - Next: runner reports; read against RED_READING; register T60 rows; evidence page; docs; PR.
+
+## 2026-12-02: S2 run passed; registered; PR #979 open
+
+- Declared run (runner, 5a7d6609, ~40 min): 3/3 primary, 7/7 property rows pass; (R) BRR withheld 95 of 5,600 (allowance 106).
+- Merged main (3 conflicts: _support.py joint_learner option, _jackknife_data_refusal, provenance-revisions).
+- Registered: rows G67 (4), cases, descriptions, evidence page, grid, docs. Registration review (`s2-registration-review.md`) fixed.
+- PR esbraun/cleverly-tmle#979 (body `pr2-body.md`), subscribed. Next: green CI -> admin-merge -> tell coordinator -> TRACKER row via plans PR; R comparator follows later (non-blocking). Runner scratch kept until merge; branches `-s2-run`, `-s2-run-ckpt`, `-s2-pilot` can be pruned after merge.
