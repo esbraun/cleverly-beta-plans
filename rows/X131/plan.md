@@ -92,7 +92,7 @@ for what its abstract says.
    `continuous_survival_configuration` (`:560-626`), returns a `FitConfiguration` with
    `method="ContinuousSurvivalTMLE"`, `estimand_kind="continuous:censored_pit"`, `outcome_family`
    `"survival"` or `"competing_risks"`, `treatment_kind="discrete"`, the estimator's learner
-   fingerprints, `cross_fitting="folds=K"` (or `"off"`), `inference="censored_pit"` (a fixed tag),
+   fingerprints, `cross_fitting="folds=K"` (or `"off"`), `inference="censored_pit"` (a fixed tag; `_plain_inference`, `:2353-2360`, gains the phrase "a censored PIT reading" for it),
    `known_mechanism=False`, `n`, `covariates_per_row`, `min_event_count=None` (the burden is bounded
    by `observed_share` alone: the event-count axis is contained against every kind's passing cells,
    power cells included, `_interpretation.py:2633-2643`, which would tie the heavy-censoring size

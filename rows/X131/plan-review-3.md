@@ -220,3 +220,4 @@ PIT reading", or accept the phrase knowingly.
 | N5 | adopted | 1 item 6 (describe and plain_scope skip the clause for the family); 4 item 4 | - |
 | N6 | adopted | 4 item 5 | - |
 | N7 | adopted | 5 oracle paragraph | - |
+| N8 | adopted | 1 item 6 (plain phrase for the tag) | - |
