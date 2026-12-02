@@ -366,3 +366,172 @@ All scratch files are in `/tmp/claude-0/a2/review2/`.
 - major: 4 (M1 to M4)
 - minor: 4 (m1 to m4)
 - nit: 4 (n1 to n4)
+
+---
+
+## Round 3: re-review of fc4f6101
+
+**Verdict: ready to pilot. No blockers and no majors are left.** Four minor findings and one nit
+remain. Fix them alongside the pilot or before the declaration; none of them changes how the pilot
+runs.
+
+### What I ran
+
+All scratch files are in `/tmp/claude-0/a2/review2/`.
+
+- **Design test.** 30 passed, 4 skipped. The skips are the committed-artifact and pilot tests,
+  which wait for their files. The new end-to-end test sizes a correct t on
+  `_synthetic(fits=1000, seed=3)` and passes.
+- **New sizing on a known population** (`calib3.py`, `calib3_run.py`, `calib3_truth.out`). As in
+  round 2, the population is the committed variance fits without V2. I re-implemented the rule
+  part of `sizing_gains` and `run_powers`: the three clauses on D, the gain = max(declared, the
+  pilot's 90% lower bound), the pseudo-run spread at R, a joint pass ≥ 0.90, and a ladder from
+  1,200. I ran it on 10 simulated 1,000-fit pilots, then compared each pilot's count with the
+  joint power of runs of that size drawn from the population.
+- **The run's own bootstrap SD of D** (`bootsd.py`). Four runs of 4,000 drawn from the
+  population, compared with the SD across runs.
+- **Null level of the D clause** (`null_msd.py`). I simulated 72 rows in 4 independent cells of
+  18 rows, R = 4,000, with a within-fit correlation of 0.36 and 500 bootstrap draws. Two variants
+  share each fit's statistic and have **equal true D**. I applied the clause exactly as coded,
+  point − z₀.₉₉₅ · bootstrap SD > 0, in four null configurations:
+  - **mirror:** the rows sit at 0.95 ± δ, δ ~ U(0, 0.02);
+  - **near:** the same with δ ~ U(0, 0.004), well inside the Monte Carlo noise;
+  - **dispersion:** one variant has half its rows at 0.95 and half at 0.936, the other has every
+    row at 0.9401;
+  - **atnominal:** both cover 0.95 on every row, one with random widths and one with a constant
+    width (a placebo against a comparator).
+
+### Round 2: status of each finding
+
+| finding | status |
+| --- | --- |
+| B1 (coverage control) | **Fixed.** At 0.70 a correct t's shrunk coverage is 0.85 to 0.89. The new test asserts coverage-control power ≥ 0.975 at every rung of the ladder. |
+| B2 (power method, spread scaling, cap) | **Fixed** (details below). In all 10 simulated pilots the count fell between 2,400 and 7,200, and no pilot stopped the declaration. Round 2's method stopped in 9 of 12. |
+| M1 (harm-control row) | **Fixed.** The row is the later row nearest 0.95, so the shipped interval can no longer fire there by chance. |
+| M2 (joint ship probability) | **Fixed.** The three rule clauses and `harm_later` are read jointly on the same pseudo-runs. Every family draws on one seed with identical cells and fit counts, so the multinomial counts match across families. I checked that the masked first-quartile columns are exactly the `first_quartile` family in the same order. `ships` must reach 0.90. |
+| M3 (recompute tests) | **Fixed.** The new tests recompute the variant, ship and floor CSVs, and assert `pilot_refusals() == []` once the pilot is committed. Their skips are guarded by "not registered". |
+| M4 (biased percentile bootstrap) | **Fixed by moving the "above" clauses to D.** Using point ± z · SD rather than percentiles is correct: under resampling of R fits, E*[D*] = Σ(ĉ − 0.95)², the plug-in, which sits ĉ(1 − ĉ)/(R − 1) above the debiased point. Re-centring the pseudo-runs on the point is right for the same reason. |
+| m1 to m4, n1 to n4 | **Done.** Plan rev 6 has 4.6. The `primary_count` docstring now says which readings need not be monotone, the later-row mutation test exists, the ladder starts at 1,200, and the edge-case fixes are in. |
+
+### B2 in detail: is the new sizing valid?
+
+- **Spread.**
+  - The pseudo-run SD at R is a bootstrap at size R of the pilot.
+  - D is smooth, so its leading variance term is linear. Pilot noise in the rows' deviations adds
+    a non-negative term, so the pseudo-run SD is at or slightly above the true SD.
+  - On the population, the run's own bootstrap SD of D at R = 4,000 was 6.2e-6 to 6.6e-6 for
+    `benefit_comparator`, against a true across-run SD of about 6.2e-6. The interval is therefore
+    neither inflated nor deflated by more than about 5%.
+  - So the pass criterion gain + (x − x̄) − z·SD > 0 is a valid, mildly conservative power at
+    the gain.
+- **Calibration of the counts** (truth from population runs at the population D gain of 2.9e-5,
+  `calib3_truth.out`). True joint power by count:
+
+  | R | 2,000 | 2,800 | 3,600 | 4,800 | 6,400 |
+  | --- | --- | --- | --- | --- | --- |
+  | true joint power | 0.73 | 0.905 | 0.96 | 0.995 | 0.998 |
+
+  The 10 pilots' counts:
+  - **Declared gain binding, 7 pilots:** counts of 4,800, 4,800, 5,200, 5,200, 5,600, 6,000 and
+    7,200, each with true joint power ≥ 0.99.
+  - **Pilot bound binding, 3 pilots:** pilot 1 at 4,000 and pilot 5 at 4,400, both ≥ 0.98.
+    Pilot 8's 90% lower bound was 3.9e-5, above the true 2.9e-5. Its count of 2,400 has a true
+    joint power of only about 0.82.
+- **Cap.** The detectable D gain at 8,000 is about 3.86 × 4.5e-6 ≈ 1.7e-5. That is below the
+  declared 2.3e-5 and 2.4e-5, so the cap can be reached whenever the held-out gain is near the
+  selection fits' gain.
+
+### Is the max(declared, pilot bound) rule valid?
+
+The rule is valid, but it gives a weaker guarantee than its docstring states:
+
+- **The count can undersize.** The count is min(count at the declared gain, count at the pilot
+  bound). Whenever the pilot's 90% lower bound exceeds the true gain, which happens with
+  probability at most about 0.10, the run is sized for a gain larger than the truth. Pilot 8
+  above is that case.
+- **What it does guarantee:**
+  - When the true gain is at least the declared gain, P(power ≥ 0.90) ≥ 0.90 over the pilot's
+    luck.
+  - Unconditionally, at the population gain, P(ship) is about 0.9 × 0.99 + 0.1 × 0.82 ≈ 0.97.
+  - That is a recognised "assurance" design (sizing at a lower confidence bound). It is not the
+    guide's pure "declared contrast" sizing, under which the pilot could only raise the count.
+- **The docstring overstates it.** `DECLARED_GAIN` says "both are conservative readings of the
+  gain"; the pilot's is conservative only with probability 0.90. And `ships ≥ 0.90` is
+  conditional on the sizing gain being true.
+
+### Does the D clause hold its level under the null of no gain?
+
+Null rejection rate of the clause, simulated as described above:
+
+| null case | sims | SD of point/SD (ideal 1) | rate at z > 1.645 (nominal 0.05) | rate at z > 2.326 (nominal 0.01) | rate at z > 2.576 (nominal 0.005) |
+| --- | --- | --- | --- | --- | --- |
+| atnominal | 600 | 0.93 | 0.040 | 0.012 | 0.008 |
+| dispersion | 600 | 0.96 | 0.052 | 0.010 | 0.007 |
+| mirror | 600 | 1.03 | 0.048 | 0.018 | 0.012 |
+| near | 600 | 1.01 | 0.047 | 0.015 | 0.010 |
+
+- **Extra runs.** 1,500 more runs each of the mirror and near cases (`nullB_*.out`) gave SDs of
+  0.97 to 1.01. Their exceedances at z₀.₉₉₅ were 9 in 1,500 (mirror) and 10 in 1,500 (near).
+- **Pooled over all 5,400 null runs.** The standardized statistic is centred (mean within ±0.05)
+  and its SD is 0.93 to 1.03. It has 41 exceedances at z₀.₉₉₅, a rate of **0.0076** (95% CI about
+  0.0055 to 0.010) against the nominal 0.005. The rate at z > 2.326 is about 0.013 against 0.01;
+  at z > 1.645 it is 0.04 to 0.07 against 0.05.
+- **The far tail is about 1.5 times nominal.** The sum of squared deviations is slightly
+  heavier-tailed than normal at R = 4,000. With 500 bootstrap draws, part of that excess is noise
+  in the SD estimate; the run uses 10,000 draws.
+- **The verdict still holds its level.** A ship needs all three "above" clauses at once, plus the
+  harm clauses. Under a null of no gain against the comparator, P(ship) ≤ P(`benefit_comparator`
+  passes) ≈ 0.008. That is not a material threat to the verdict, but it is not 0.005 either.
+- **Bootstrap-design caveat.** In an earlier version of my simulation the within-fit factor was
+  shared across cells. The per-cell bootstrap then understated the SD by up to 1.6× and the null
+  rate reached 0.067. The study's cells are independent draws, so this does not apply to it. But
+  the bootstrap's validity rests on the cells being independent, and the docs should say so.
+
+### Remaining findings
+
+1. **Minor. The interval for D is a normal interval with a mildly heavy far tail (null rate about
+   0.008 against 0.005).**
+   - **Where:** `readings.clause_readings`, "above" branch.
+   - **Fix (either):**
+     - Report the measured null rate in the declaration.
+     - Or use a studentized or bias-corrected-and-accelerated bootstrap for D.
+
+     Do not tighten z ad hoc.
+2. **Minor. The sizing-gain rule's guarantee is misstated.**
+   - **Where:** the `pilot.DECLARED_GAIN` comment, `sizing_gains`, and the `powers` and
+     `regenerate.py` text.
+   - **Fix:** state the guarantee as about 90% assurance of power ≥ 0.90 when the true gain is at
+     least the declared gain. Alternatively, size at the declared gain alone, which on the
+     population gives counts of 4,800 to 7,200, within the cap. On statistical merit I prefer the
+     declared gain alone (the guide's rule, and the pilot can then only raise the count). The
+     assurance design is acceptable if it is declared as such.
+3. **Minor. The ship claim has changed estimand.**
+   - **What happens:** the benefit is now "closer to 0.95 in mean squared deviation (D)", while
+     the plan's summary and the docs quote E (0.0059 against 0.0075).
+   - **Why it matters:** D weights the worst rows. A t could win on D by fixing a few badly
+     under-covering rows while being slightly worse on many others. `harm_later`, on E, only
+     partly guards against that.
+   - **Fix:** state the claim in D in plan section 2 and in the method-evidence page. Publish E
+     alongside as a reported reading. Rev 6 should quote the selection fits' D numbers (2.9e-5,
+     3.0e-5 and 1.6e-4 with their intervals).
+4. **Minor. The ladder takes the first crossing of a Monte Carlo-noisy joint power.**
+   - **What happens:**
+     - With 2,000 pseudo-runs the Monte Carlo SE at 0.90 is 0.007.
+     - The counts change multinomial size between rungs, so one seed does not give truly common
+       random numbers.
+     - Taking the first rung at ≥ 0.90 favours noise.
+   - **Fix:** take a running maximum of the gain-shifted power (it should be monotone), or require
+     ≥ 0.90 + 2 Monte Carlo SE, or raise `PSEUDO_RUNS` to 5,000 on the decisive rungs.
+5. **Nit. `ships` multiplies the joint power by the `harm_rows` bound.**
+   - **What happens:** the product is a bound only under positive dependence.
+   - **Fix:** use the Bonferroni bound, `rule_joint − (1 − harm_rows)`. The difference is
+     negligible while `harm_rows` is about 1.
+
+### Severity count for round 3
+
+- blocker: 0
+- major: 0
+- minor: 4
+- nit: 1
+
+verdict: ready to pilot

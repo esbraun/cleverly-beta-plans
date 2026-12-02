@@ -9,19 +9,19 @@
 - **Code (PR A2, not opened; it opens after the study passes).** cleverly-tmle branch
   `claude/project-thread-h3vi15`: de258149 (t reference), 498019ba (study declaration, docs),
   4a89d9ab and d719f676 (implementation-review remediations), 64b2ec2a and fc4f6101
-  (design-review remediations; `CURVE_T_RISKS`; clause statistic D; pseudo-run sizing). Targeted tests pass. Shared-test edit for the PR body: the summary width
+  (design-review remediations; `CURVE_T_RISKS`; clause statistic D; pseudo-run sizing), f828fd2e
+  (round 3 minors: declared gains only). The pilot runs at f828fd2e. Targeted tests pass. Shared-test edit for the PR body: the summary width
   allow-list gained the five continuous-survival fixtures (the df column).
 - **Study `continuous-survival-early-interval`.** Laws W1 cause-1 intercept -1.8 (times 0.7,
   1.77, 3.75); W2 Weibull 0.7 + admin censoring (0.4, 2.5) (0.12, 0.36, 0.77); W3 base at 4,000;
   W4 own law -1.0 at 500 (0.63, 1.57, 3.25); W5 reported. Reviews: `impl-review-a2.md`,
   `design-review-a2.md`; repeat reviews `impl-review-a2-2.md` (approved, round 3) and
-  `design-review-a2-2.md` (2 blockers, 4 majors on the sizing and controls; remediated in
-  fc4f6101; round 3 running).
-- **Next.** Clear the repeat reviews; pilot brief (`pilot-runner-brief-a2-early.md`) and a
-  Sonnet runner (1,000 draws per cell, about 18 CPU-h; W3 is memory-heavy, fewer jobs); fill
+  `design-review-a2-2.md` (round 3: ready to pilot, minors fixed in f828fd2e).
+- **Next.** Pilot runner (brief `pilot-runner-brief-a2-early.md`, branch
+  `claude/x6-a2-pilot`), requested from the coordinator; a Sonnet runner (1,000 draws per cell, about 18 CPU-h; W3 is memory-heavy, fewer jobs); fill
   COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES; primary run
   (about 110 CPU-h at 6,000); register; records (plan 5); PR A2.
-- **Running jobs.** None.
+- **Running jobs.** Pilot runner requested (branch `claude/x6-a2-pilot`); none yet.
 - **Open decisions.** 8.4 (re-run the saved continuous-survival records, about 100 CPU-h local):
   decision card to Eric posted 2026-12-02, recommended yes; unanswered.
 
@@ -264,3 +264,6 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   non-root-n spread); fc4f6101 moves the gain clauses to the debiased squared deviation D, sizes on
   pseudo-runs at declared/pilot gains with a joint power, shrinks the coverage control to 0.70, and
   moves the harm control's row; plan 4.6 updated. Design review round 3 running.
+- 2026-12-02: design review round 3: ready to pilot (0 blockers, 0 majors); minors fixed in
+  f828fd2e (declared gains only, joint power by 2 MC SEs, E clauses reported, claim in D, null pass
+  rate about 0.008 stated). Pilot brief written; runner requested.

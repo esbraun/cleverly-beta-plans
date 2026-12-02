@@ -394,14 +394,18 @@ primary fit, and supersedes the text above where they differ.
    at 0.95 is about $\sigma_R\sqrt{2/\pi}$, the size of the gains tested, so its intervals,
    level and power move with the count and with how rows sit around 0.95; $D$ targets the same
    value at every count. On the selection fits both give the same signal (comparator minus t:
-   $z$ 5.9 for each).
+   $z$ 5.9 for each). The claim becomes a gain in $D$, which weights the worst rows; on the
+   selection fits $D(\text{comparator}) - D(t) = 2.9\times10^{-5}$, placebo $3.0\times10^{-5}$,
+   shipped at the first quartile $1.6\times10^{-4}$. The same clauses on $E$ are reported. With
+   no true gain the clause passes with probability about 0.008, not 0.005 (design review 2,
+   round 3: 5,400 simulated runs), which the declaration states.
 6. **Sizing.** Pseudo-runs of each count, resampled from the pilot on one seed (2,000 per count),
-   give each clause's spread and the joint pass. Each rule clause is shifted to its sizing gain:
-   the larger of a declared gain (the one-sided 90% lower bound on the selection fits: 2.3e-5,
-   2.4e-5 and 1.3e-4 in $D$; their 99% bounds would need more than the cap) and the pilot's own
-   one-sided 90% lower bound. The count is the smallest multiple of 400 from 1,200 at which the
-   three rule clauses and the later-row harm clause pass jointly with probability 0.90 (times the
-   harm-row union bound), the two controls fire with 0.975 (void at most about 0.05), the
+   give each clause's spread and the joint pass. Each rule clause is shifted to its declared gain,
+   the one-sided 90% lower bound on the selection fits (2.3e-5, 2.4e-5 and 1.3e-4 in $D$; their
+   99% bounds would need more than the cap); the pilot gives the spread, not the gain. The count
+   is the smallest multiple of 400 from 1,200 at which the three rule clauses and the later-row
+   harm clause pass jointly with probability 0.90 by two Monte Carlo standard errors (less the
+   harm-row union bound's shortfall), the two controls fire with 0.975 (void at most about 0.05), the
    share-floor family passes with 0.95, and the shared primary rule holds; cap 8,000. Each
    clause's detectable gain and its power at the pilot's point are reported.
 7. **Controls.** The coverage control shrinks the SE to 0.70, not 0.85: at 0.85 a correct t's
