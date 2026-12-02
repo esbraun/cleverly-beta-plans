@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 2, 2026-12-02.
+Rev 3, 2026-12-02.
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -18,12 +18,12 @@ rows pass (1.1).
 
 The t is an empirical widening indexed by sparsity: $\nu$ is small where few observations carry the
 estimate's variance, and the interval widens there. The committed fits do not establish a mechanism
-for it (2.3). What they show is that this allocation across rows beats any single widening factor:
-over the first-quartile rows outside heavy weights, mean $|\mathrm{cov} - 0.95|$ is 0.0148 for the
-shipped interval, 0.0090 for the t, and at best 0.0098 for one global factor, which then also
-over-covers the later rows (0.0083 there against the t's 0.0044) (`explore7.out`). Those fits chose
-the candidate, so a new study on held-out laws decides whether it ships, against a width-matched
-comparator.
+for it (2.3). What they show is that its allocation across times and laws beats any single
+widening factor. Over every risk and difference row outside heavy weights, at all three times,
+mean $|\mathrm{cov} - 0.95|$ is 0.0059 for the t against 0.0075 for the best global factor (1.03);
+within one quartile the t is no better than a constant of the same width (2.2). Those fits chose
+the candidate, so a new study on held-out laws decides whether it ships, against a comparator of
+the same width on the same rows and a placebo with the same widths and no allocation.
 
 | step | what | where it runs |
 | --- | --- | --- |
@@ -72,8 +72,9 @@ in them applies the floor of 5.
 - Every risk and risk difference of a `ContinuousSurvivalTMLE` result, and `contrast()` of them,
   takes the t reference at $\nu = \max(\texttt{small\_sample\_df}, 5)$ of its own curve, on the
   scale it uses today: logit for a risk (inside $(0, 1)$ as now), identity for a difference.
-- `ratio()` (log scale), `rmtl()` and `rmst()` (range-logit) take it only if the study's readings
-  on their rows pass (4.2); otherwise they keep the normal reference, and the docs say why.
+- Ratios (log scale) and restricted means (range-logit), stored or from `ratio()`, `rmtl()` and
+  `rmst()`, take it only if the study's clause on their rows passes with its declared power (4.2);
+  otherwise they keep the normal reference, and the docs say why.
 - `std_error`, `variance_source`, the switched variance and the support inputs do not change.
   `effective_df` reports $\nu$, `to_frame()` carries it, `summary()` prints the df column, and the
   interval wording names the t (3.1).
@@ -137,6 +138,14 @@ outside V2 (`explore7.out`; mean width relative to the shipped interval):
 | global 1.06 | 0.936, 0.0098, 1.060 | 0.943, 0.0083, 1.060 |
 | global 1.10 | 0.944, 0.0118, 1.100 | 0.952, 0.0147, 1.100 |
 
+A finer scan (`review/c1.py` of the repeat review, kept in `exploratory/a2/review2/`) reaches 0.0095
+on the first-quartile family at factors 1.07 to 1.08, against the t's 0.0090, a gap 6,000 fits per
+cell does not resolve. Over every row at all three times the t reads 0.0059 against the best global
+factor's 0.0075 (1.03), and the clause matched on those rows passes on the committed fits
+(difference 0.0017, 99% interval 0.0010 to 0.0022). A placebo that permutes the fits' critical
+values across fits and rows reads 0.0112 to 0.0116 on the first-quartile family, against the t's
+0.0090.
+
 Readings that decide the choice:
 
 - **Chosen: switched SE + t.** Treated cause 2 at the first quartile covers 0.943 to 0.954
@@ -145,9 +154,9 @@ Readings that decide the choice:
   to 23% at treated cause 2 (`explore4.out`, `review/check4.py`), 3% to 10% at most other
   first-quartile rows, 1% to 6% at later rows, and by at most 3.8% where an estimate reads
   supported today ($r \le 0.2458$, $\nu \ge 33$).
-- Within one row a constant factor at the t's mean critical value covers as well as the t
-  (`review/check1.py`). The t's value is its allocation across rows, which needs no tuning: it
-  widens where the curve is sparse.
+- Within one row, and within one quartile, a constant factor of the t's mean width covers as well
+  as the t (`review/check1.py`, `review2/c1.py`). The t's value is its allocation across times and
+  laws, which needs no tuning: it widens where the curve is sparse, which is mostly early.
 - Over-coverage: the highest row reads 0.972 (V3 control cause 2, 0.963 shipped), inside the 0.98
   ceiling. It is width without benefit, and the study reports it (4.1).
 - The t is needed on the logit scale: on the identity scale treated cause 2 covers 0.906 to 0.929
@@ -198,14 +207,21 @@ change in the shared core. Every other estimator stays bit-identical:
   `effective_df` on an unclustered estimate) instead of `interval_scale == "skew_t"`:
   `_summary/_estimates.py:164, 201-211` (df cell and column), `inference/_summaries.py:104, 259,
   283` (interval and test wording), `influence.py:2174` (`to_frame` `effective_df`).
-- **Propagation.** The flag is set only in `build_estimates` (`build`, 1027-1049) and on the
-  stored-RMST negation (1884), never in `_derive` (1238-1279), which `ContinuousLongitudinalResult`
-  inherits through `_TargetedRisks`. Each combinator that builds a derived estimate
-  (`inference/results.py:763, 915, 1497`; `influence.py:3094, 3395`) sets it exactly when every
-  input carries it, as it propagates `outcome_family`. So `contrast()` and the other derived
-  estimates carry the t on both variance paths, and a longitudinal result never gets it.
-- If ratios or restricted means do not ship the t (1.1), `ratio()`, `rmtl()` and `rmst()` clear the
-  flag on their output, and the docs give the reason.
+- **Setting.** `make_estimate` (2802) gains the keyword. `build` (1027-1049) sets it by scale: on
+  every level and difference, and on ratios and restricted means only when the module constant
+  `CURVE_T_FUNCTIONALS` is true, which PR A2 sets from the study's 4.2 reading. The stored-RMST
+  negation (1884-1896) copies it from `stored`.
+- **Copying.** Each combinator passes "every input carries it": `smooth_contrast`
+  (`inference/results.py:668`, built at 763), `transform_estimate` (842, built at 915),
+  `ratio_contrast` (1383, built at 1497) and `median_estimates` (`influence.py:3248`, built at
+  3395); `_difference_of_means` (`results.py:772-797`) uses `replace` and keeps it. `_derive`'s
+  switched rebuild (`survival/result.py:1261-1279`) forwards `derived`'s value, as it forwards
+  `outcome_family`. Nothing is set in `_derive`, which `ContinuousLongitudinalResult` inherits
+  through `_TargetedRisks`, so a longitudinal result never gets it. A derived ratio or restricted
+  mean clears it unless `CURVE_T_FUNCTIONALS`.
+- **The test object.** `WaldTest` gains the df of the t it inverts; `_plugin_wald_test` fills it
+  (`influence.py:1893-1903`) and `to_dict` (616-618) emits it, and `_summaries.py:255-260, 280-285`
+  read it, so the wording names the t.
 
 ### 3.2 Support and floors
 
@@ -252,7 +268,7 @@ None of V1 to V7 is reused: they chose the candidate.
 | W4 | W1's law at 500 units | the size floor | gated |
 | W5 | a held-out heavy-weight law (treatment probability nearer the bound than V2's) | the out-of-scope shortfall, measured again | reported |
 
-Each fit is the default cross-fitted fit, with a restricted horizon at the last target time, so
+Each fit is the default cross-fitted fit, with restricted horizons at all three target times, so
 every cell reads at each of its three times every risk, every difference, the risk ratio, the RMST
 and the RMTL. Nuisances: the laws are built so a declared member of the default library holds each
 hazard and the treatment model (Cox for W2's Weibull change, logistic for W5's propensity), which
@@ -264,39 +280,47 @@ Variants read on the same fits:
 - **t** (the candidate): switched SE, t($\nu$), shipped scales.
 - **shipped**: switched SE, normal reference.
 - **width-matched comparator**: the shipped interval at one global factor equal to the t's mean
-  critical value over the gated cells' fits, fixed from the pilot and written into the declaration
-  before the run.
-- reported: IC SE with t; skew-widened t; for each row, the mean width ratio of the t to the
-  shipped interval.
+  $q_\nu / z$ over the fits and rows of the benefit family (every gated risk and difference at all
+  three times), fixed from the pilot and written into the declaration before the run.
+- **placebo**: the t's critical values permuted across the fits and rows of that family, with a
+  declared seed: the same widths, no allocation.
+- reported: a time-indexed comparator (the t's mean $q_\nu / z$ per quartile); IC SE with t;
+  skew-widened t; for each row, the mean width ratio of the t to the shipped interval.
 
 ### 4.2 Ship rule
 
 All clauses read the gated cells W1 to W4. $E(\cdot)$ is the mean of $|\mathrm{cov} - 0.95|$ over
-a family's rows; paired 99% intervals resample fits, all rows of a fit together.
+a family's rows, on each target's inference scale; paired 99% intervals resample fits, all rows of
+a fit together. The pilot computes every power at the run's size (the resampled $E$ is slightly
+biased near 0.95, so power read at another size would mislead).
 
-- **Benefit against the comparator:** the paired 99% interval of $E(\text{comparator}) - E(t)$ over
-  the first-quartile risks and differences lies above 0. A wider interval alone cannot pass it:
-  the comparator has the t's mean width.
-- **Benefit against the shipped interval:** the paired 99% interval of $E(\text{shipped}) - E(t)$
-  over the same family lies above 0.
+- **Benefit against the comparator:** over every gated risk and difference row at all three times
+  (the family the comparator's width is matched on), the paired 99% interval of
+  $E(\text{comparator}) - E(t)$ lies above 0. Neither widening alone nor early-only widening
+  matched on the same rows can pass it unless the t's allocation is better.
+- **Benefit against the shipped interval:** over the first-quartile risks and differences, the
+  paired 99% interval of $E(\text{shipped}) - E(t)$ lies above 0.
 - **Harm:** at no row, at any time, of a risk, difference, ratio, RMST or RMTL does the t
   interval's 99% coverage interval lie wholly above 0.98 while the shipped one's does not; and over
-  the median and upper-quartile rows the paired 99% interval of $E(t) - E(\text{shipped})$ does not
-  lie wholly above 0.005.
-- **Ratios and restricted means:** they ship the t only if their rows pass the harm clause and the
-  paired 99% interval of $E(\text{shipped}) - E(t)$ over their first-quartile rows does not lie
-  wholly below 0.
+  the median and upper-quartile risks and differences the 99% upper bound of
+  $E(t) - E(\text{shipped})$ is at most 0.005.
+- **Ratios and restricted means:** they ship the t (`CURVE_T_FUNCTIONALS`) only if their rows pass
+  the harm clause and, over their rows at all three times, the 99% upper bound of
+  $E(t) - E(\text{shipped})$ is at most 0.005, with power at least 0.90 at the run's size when the
+  true difference is 0. Below that power they keep the normal reference.
 
-Controls (each must behave so, or the run is void; each has a power computed in the pilot and
-stated in the declaration):
+Controls (each must behave so, or the run is void; each has a power of at least 0.90 computed in
+the pilot at the run's size and stated in the declaration; if one falls short, the size rises):
 
-- **Coverage control:** the t at $0.85\,s$ must fail the coverage clause at the treated
-  first-quartile rows of the sparsest cause in W1 and W2. It aims at the clause the t moves.
-- **Harm control:** a fixed $t_3$ reference on $s$ must fire the harm clause at a named row (the
-  row with the highest shipped coverage in the pilot). If the pilot puts its power below 0.90 at
-  the run's size, the size rises until it is not; the clause is never declared unable to fire.
-- **Comparator control:** the global factor 1.10 must read a larger $E$ than the t over the later
-  rows, showing the clauses separate allocation from width.
+- **Placebo control:** the benefit-against-the-comparator clause, with the placebo in place of the
+  t, must fail. On the committed fits the placebo reads 0.0112 to 0.0116 on the first-quartile
+  family against the comparator's 0.0113.
+- **Coverage control:** the t at $0.85\,s$ must fail the coverage clause at treated cause 1 at the
+  first quartile in W1 (the sparse cause) and at treated cause 2 at the first quartile in W2 (the
+  base law's sparsest cell).
+- **Harm controls:** a per-row factor that puts the pilot's coverage at about 0.985 at the row with
+  the highest shipped coverage must fire the first harm part there; global factor 1.10 must fire
+  the later-row part (on the committed fits 0.0147 against the shipped 0.0063).
 
 ### 4.3 The share floor
 
@@ -311,10 +335,10 @@ it stays at 0.40: on the committed fits the SE-ratio clause fails at treated cau
 ### 4.4 Sizing and cost
 
 A pilot of 1,000 fits per cell fixes the comparator factor and sizes the run: the smallest multiple
-of 400 at which each benefit clause and control reaches power 0.90, and the share-floor family
-0.95 family-wise, as in the variance study. The variance study ran 6,000 fits per cell at about 90
+of 400 at which each benefit clause, the functionals clause and each control reaches power 0.90,
+and the share-floor family 0.95 family-wise, as in the variance study. The variance study ran 6,000 fits per cell at about 90
 CPU-h for five 1,000-unit cells; W3's 4,000 units cost 4 to 5 times a 1,000-unit fit, and the
-restricted horizon adds the functionals study's cost per fit. Estimate before the pilot: 150 to 300
+three restricted horizons add to the functionals study's cost per fit. Estimate before the pilot: 150 to 300
 CPU-h. Where it runs follows `guide/studies.md` once the pilot measures it.
 
 ### 4.5 Linear remainder
@@ -337,7 +361,7 @@ The t changes the default interval of every continuous-survival risk and differe
 | `continuous-survival-concrete` | regenerate the Python side; it reads `estimate.ci` (`tests/studies/continuous_survival_concrete.py:458-474`) | small, cloud |
 | `refuter-calibration-continuous-survival` | regenerate the primary phase only: its rows read `ci`; the placebo and subset cells read `psi` and SE | small, cloud |
 | `continuous-survival-bootstrap`, `-cross-fitted` | gated rows are bootstrap intervals; their Wald rows are reported and take the note "under the normal reference"; no rerun | none |
-| `interval-audit-screen.csv`, `asymmetric-audit-screen.csv` | the seven continuous-survival rows of each recompute from the regenerated rows with the t added to the screen's rule, reading `effective_df`; the variance study's row reads $r$ from `variance-rows.csv.gz` | minutes |
+| `interval-audit-screen.csv`, `asymmetric-audit-screen.csv` | the screen's t applies only where a row carries `effective_df` (the regenerated records) or $r$ (the variance study's `variance-rows.csv.gz`); the two bootstrap records' Wald rows stay screened under the normal reference with a `SCREEN_REASONS` entry ("reported Wald rows, no curve stored; the gated rows are bootstrap intervals") | minutes |
 
 Each regeneration is a result-determining change and follows the study rules; its design review
 confirms the interval is the only change.
@@ -351,13 +375,16 @@ confirms the interval is the only change.
   interval is wider than the normal one by the hand ratio, the second equal to 6 decimals.
   Mutation: `df=None` on the range-logit path fails it.
 - Floor of 5: a hand curve with $\nu < 5$ reads $t_5$.
-- Propagation: `contrast()` under `variance="influence_curve"` carries the t; a mutation that drops
-  the combinator's propagation fails it.
+- Propagation: `contrast()` and `ratio()` carry the t under both `variance="switched"` and
+  `variance="influence_curve"`; mutations that drop the forward at `result.py:1261` and the
+  combinators' copy each fail it. With `CURVE_T_FUNCTIONALS` false, stored and derived ratios and
+  restricted means read the normal reference.
 - Bit-identical goldens before and after: a `TMLE` binary mean, a clustered mean, a `skew_t`
   estimate, a `ContinuousLongitudinalTMLE` risk and `contrast()`, and a discrete-grid survival
   risk.
-- p-value inverts the interval in both test branches; `interval_reference` returns the t;
-  `effective_df` in `to_frame()`; the `summary()` df column and wording.
+- p-value inverts the interval in both test branches; `WaldTest` carries the df and `to_dict` emits
+  it; `interval_reference` returns the t; `effective_df` in `to_frame()`; the `summary()` df column
+  and the estimate and test wording.
 - Shared tests expected to move: goldens of a continuous-survival `ci` or p-value; the design tests
   of each regenerated record; the audit-screen tests. Each edit is listed in the PR body with its
   reason.
@@ -379,7 +406,8 @@ confirms the interval is the only change.
 - Roadmap: X6 (a2)'s row is replaced by the result. If the share floor stays at 0.40 (predicted),
   the remaining text is the first-quartile SE shortfall at the sparsest cell and the heavy-weight
   shortfall; X6 then becomes its own roadmap item, as plan.md section 6 says.
-- `python -m tests.docs_impact` before the PR.
+- `scope-and-refusals.md` and `validation-methods.md` mention the estimator; `python -m
+  tests.docs_impact` before the PR lists the rest.
 
 ## 8. Open questions
 
