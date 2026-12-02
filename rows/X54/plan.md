@@ -1371,8 +1371,9 @@ catches it.
     allow: "pick the option that is best on theoretical and statistical merits, never a cheaper
     one") and **re-declares 900 CPU-h** for the property run, plus pilot 42, primary 3 and
     confirmation 2 (done): 945 CPU-h in all, including each of about 170 shard processes'
-    one-time truth integrals (about 45 CPU s each, 2 CPU-h). Eric is asked to confirm the raise
-    (study budgets of this size are his to size); the pilot proceeds meanwhile. A smoke
+    one-time truth integrals (about 45 CPU s each, 2 CPU-h). Decided by the row thread under
+    the plan's own 800 line and the project rule above (2026-12-02; the card put to Eric was
+    closed on that basis, and he can still overrule it). A smoke
     re-projection above 1,125 (1.25 times) returns to the row thread.
 
 ### 5.2 S-l2: `few-cluster-longitudinal-designs`
