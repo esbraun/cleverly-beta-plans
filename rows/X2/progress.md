@@ -611,3 +611,13 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 
 - Pilot 1 (tmle c8a4af41, merged into the row branch): decision `extend`. (L) centre 0.971 (SE 0.011), pass 0.881; (R) BRR 0.986 (pass 0.977, withheld 3/400, spread ratio 1.007); (R) JKn 0.972 (pass 0.900); coverage 0.945-0.947, bias < 0.01 SD; controls 0.683 / 1.243 / 1.403, all on their sides. CPU: (L) 0.16 s, (R) BRR 0.86 s, (R) JKn 1.7 s per draw.
 - Declared extension (2x, once): brief `rows/X2/s2-pilot-extend-brief.md`, runner requested.
+
+## 2026-12-02: S2 pre-run review 3 and declared-run brief
+
+- Round-3 review (`s2-design-review-3.md`): fix then run. B1 (paired summary raised on withheld
+  draws; latent in S1) fixed with a test; M1 (G0 red reading could never apply) now uses S1's
+  allowance band [0.967, 1.017]; minors fixed (pilot comment, status line, withheld clause,
+  frozen clause, post-pilot gap/same-factor checks). tmle 5a7d6609.
+- Run branch `claude/project-thread-fx9gox-s2-run` pinned at 5a7d6609; brief `s2-run-brief.md`
+  (cloud, unsharded, about 1 hour); checkpoints to `claude/project-thread-fx9gox-s2-run-ckpt`.
+- Next: runner reports; read against RED_READING; register T60 rows; evidence page; docs; PR.
