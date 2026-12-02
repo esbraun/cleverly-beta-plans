@@ -1,0 +1,37 @@
+estimate_cell,kind,draws,hits,shown,paired_ratio
+tmle_in_sample_estimated-three_arm-ate[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,365,393,0.7351043976209403
+tmle_in_sample_estimated-three_arm-ate[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,367,391,0.4712812675887433
+tmle_in_sample_estimated-three_arm-ey[0.0]__equal10_share3_step1__j6,arms3_mean,400,356,394,0.6178702249812514
+tmle_in_sample_estimated-three_arm-ey[1.0]__equal10_share3_step1__j6,arms3_mean,400,373,399,0.8643533104396217
+tmle_in_sample_estimated-three_arm-ey[2.0]__equal10_share3_step1__j6,arms3_mean,400,363,397,0.5729131619669157
+tmle_in_sample_estimated-three_arm-or[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,370,393,0.7366828813084025
+tmle_in_sample_estimated-three_arm-or[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,380,391,0.48156829905114423
+tmle_in_sample_estimated-three_arm-rr[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,380,393,0.7277766995565773
+tmle_in_sample_estimated-three_arm-rr[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,384,391,0.49649416135456326
+tmle_in_sample_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,366,393,0.7195078399945423
+tmle_in_sample_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,371,391,0.4696348243278259
+tmle_in_sample_known-three_arm-ey[0.0]__equal10_share3_step1__j6,arms3_mean,400,358,394,0.6109205137000192
+tmle_in_sample_known-three_arm-ey[1.0]__equal10_share3_step1__j6,arms3_mean,400,371,399,0.8712442791603694
+tmle_in_sample_known-three_arm-ey[2.0]__equal10_share3_step1__j6,arms3_mean,400,369,397,0.5698424178850364
+tmle_in_sample_known-three_arm-or[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,377,393,0.7221853391161062
+tmle_in_sample_known-three_arm-or[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,383,391,0.481093102001013
+tmle_in_sample_known-three_arm-rr[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,380,393,0.716716985133281
+tmle_in_sample_known-three_arm-rr[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,386,391,0.49964546483562755
+tmle_stacked_estimated-three_arm-ate[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,370,393,0.7620022798324985
+tmle_stacked_estimated-three_arm-ate[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,375,391,0.5057387770498682
+tmle_stacked_estimated-three_arm-ey[0.0]__equal10_share3_step1__j6,arms3_mean,400,358,394,0.6529968681767352
+tmle_stacked_estimated-three_arm-ey[1.0]__equal10_share3_step1__j6,arms3_mean,400,380,399,0.9257652586834239
+tmle_stacked_estimated-three_arm-ey[2.0]__equal10_share3_step1__j6,arms3_mean,400,360,397,0.6130428512210143
+tmle_stacked_estimated-three_arm-or[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,385,393,0.7602865232206331
+tmle_stacked_estimated-three_arm-or[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,386,391,0.5169827983723003
+tmle_stacked_estimated-three_arm-rr[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,386,393,0.7603721437728845
+tmle_stacked_estimated-three_arm-rr[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,389,391,0.5377347780734169
+tmle_stacked_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,367,393,0.7590898836601563
+tmle_stacked_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_contrast,400,377,391,0.5037216789200532
+tmle_stacked_known-three_arm-ey[0.0]__equal10_share3_step1__j6,arms3_mean,400,359,394,0.6586662066082811
+tmle_stacked_known-three_arm-ey[1.0]__equal10_share3_step1__j6,arms3_mean,400,370,399,0.9106296891098841
+tmle_stacked_known-three_arm-ey[2.0]__equal10_share3_step1__j6,arms3_mean,400,366,397,0.6186063569131746
+tmle_stacked_known-three_arm-or[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,380,393,0.7629492779305305
+tmle_stacked_known-three_arm-or[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_or,400,385,391,0.5172403457137321
+tmle_stacked_known-three_arm-rr[1.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,382,393,0.7583866998414225
+tmle_stacked_known-three_arm-rr[2.0 vs 0.0]__equal10_share3_step1__j6,arms3_rr,400,388,391,0.537982724004439
