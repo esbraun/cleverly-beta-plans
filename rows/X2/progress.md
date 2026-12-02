@@ -586,3 +586,10 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 
 - Eric merged cleverly-tmle #951 at head 800f96338 (merge commit 54ff6300c) after the fifth main sync.
 - PR 2 (LTMLE, SDR, IPSI, binned survival, study S2) stays paused under Eric's 11-30 pause (release and studies only). On resume, plan PR 2 per plan.md rev 6.1 on a fresh `claude/project-thread-xe2yph` from main.
+
+## 2026-12-02 PR 2 started (thread "Start X2 PR 2")
+
+- Plan: `rows/X2/plan-pr2.md` rev 1 (addendum to plan rev 6.1, code at tmle main f87df5c7). Plan review (Opus medium) running; findings go to `rows/X2/plan-pr2-review.md`.
+- Code on cleverly-tmle `claude/project-thread-fx9gox` (no PR): containers take `replicates=` (from_frame, from_long_panel, from_time_to_event; LongitudinalTreatment, binned TimeToEvent, LongPanel), interim refusal deleted; LTMLE/SDR/IPSI (L) stamped per draw before the median; LTMLE (R) via `_replicate_refit` (no floor); refusal rows (bootstrap, policy_weighted, jackknife beside, cross-fit refit, SDR/IPSI refit, baselines `api_redirection`); PSU-balanced folds under `strata=`; longitudinal key options + `unbalanced_psu_folds`; tests `tests/unit/test_replicate_weights_longitudinal.py` (30 pass).
+- Bug fixed on the way (PR 1): `unmeasured_estimand_plugin` was not among the cluster statuses a replicate fit replaces, and it withheld every refit replicate (refit_withheld now uses ESTIMAND_FLOOR_STATUSES, as the jackknife does).
+- Next: plan-review remediation; centring check (plan-pr2 2.8); TARGETING_CURVE_REFUSAL roadmap; sweep kinds and plot family; docs; S2 law/learner/design test/declaration, design review, pilot runner.
