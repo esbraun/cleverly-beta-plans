@@ -15,7 +15,7 @@ fewer than 4, run that many at a time.
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git checkout 57f774ee   # branch claude/project-thread-9wjk78
+git checkout ac51f076   # branch claude/project-thread-9wjk78 (57f774ee plus the unreported-estimate fix)
 uv sync --extra dev
 git clone https://github.com/esbraun/cleverly-beta-plans ../plans
 cd ../plans && git checkout -B claude/x54-l-pilot2-<A or B> origin/main && cd ../cleverly-tmle
