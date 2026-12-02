@@ -1,14 +1,15 @@
 # X6 progress
 
-## Current state (2026-12-01 15:5x UTC)
+## Current state (2026-12-02 10:40 UTC)
 
-- **Status.** Plan rev 8. Merged: PRs A to E2, #891, #897, #966 (item 63, the cross-fitted
-  bootstrap record, reported) and #967 (PR F, the `concrete` comparator phase with item 64's
-  record; P1a and both P3 readings pass). Roadmap X6 now holds (a2) to (e) as open parts; (f) left.
-- **Next.** (a2), a corrected first-quartile interval, has no candidate yet (plan 2.1.4, 6). The
-  refusals that cite roadmap X6 retarget when the row closes (plan 8.6). No study is running for
-  this row.
-- **Open decisions.** None.
+- **Status.** Plan rev 8 for parts (a) to (f), all delivered except (a2). (a2) has a candidate and
+  its own plan, `rows/X6/plan-a2.md` rev 1: a t reference at the influence curve's moment df on
+  each continuous-survival interval's shipped scale. Thread: cloud "Continue X6 part (a2)"
+  (h3vi15), branch `claude/project-thread-h3vi15` in both repos.
+- **Next.** Plan review of plan-a2.md (Opus medium, fresh subagent), remediation, then PR A2 code.
+  No study is running.
+- **Open decisions.** None yet; 8.4 (regenerate `continuous-time-survival` locally) goes to Eric
+  after the plan review.
 
 ## Log
 
@@ -229,3 +230,7 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   `claude/project-thread-jw42il`.
 - 2026-12-01: #966 merged (item 63 registered). PR F opened as #967 with item 64's record.
 - 2026-12-01: #967 merged (PR F, item 64 registered).
+- 2026-12-02: (a2) picked up (thread h3vi15). Screen on the 36,000 committed variance-study fits
+  (`exploratory/a2/`): the shortfall at treated cause 2 is studentization (true-SD Wald covers 0.95);
+  switched SE + t at max(2/r^2, 5) on the shipped scales puts all 24 non-V2 first-quartile rows
+  inside the coverage clause (shipped 21), harms no later row. plan-a2.md rev 1 written.
