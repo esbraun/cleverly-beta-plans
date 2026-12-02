@@ -28,12 +28,12 @@ Each runner runs one shard.
 
 ## Setup
 
-- Code: cleverly-tmle commit `COMMIT` (branch `claude/project-thread-icanou`). Work on the shard's
+- Code: cleverly-tmle commit `d829a8d90` (branch `claude/project-thread-icanou`). Work on the shard's
   branch, created at exactly that commit and pushed:
 
   ```bash
   git fetch origin claude/project-thread-icanou
-  git checkout -B claude/x94-sd-pilot-<k> COMMIT
+  git checkout -B claude/x94-sd-pilot-<k> d829a8d90
   git push -u origin claude/x94-sd-pilot-<k>
   git status -s          # must print nothing
   ```

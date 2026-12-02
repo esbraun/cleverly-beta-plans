@@ -77,9 +77,25 @@ Files: `tests/studies/deep_ltmle_stack.py`, `tests/studies/deep_ltmle_stack_pilo
 | 2 conservative reading | `js_readings` reports, per JS target at R, the two-sided chance, the conservative chance, and the gap (neither, with the overlap of the two readings subtracted by `both_pass`); how often R reads a true 1.10 as conservative; the pre-stated trigger (every JS ratio above 1, some JS two-sided plug-in below 0.90, every KS two-sided plug-in at least 0.90, no defect found); and the smallest R up to R_MAX at which the family with JS read conservatively reaches 0.95. KS keeps the two-sided band. Tests at JS ratio 1.06 and at 1.0. |
 | 3 selection unseen | `q_readings`: paired per-draw `JS / min(JI, JS0)` with 99% upper bound against `rmse_noninferiority` (1.10), and `JS - JI` better than JI. New reporting arm JSn: S on (W, L_{t-1}, L_t). The Markov-set choice is stated as a limit in the study docstring and goes into the row's `limits`. |
 | 4 XS2 direction | Expectation dropped. `select_gates` reports `toward_ji` and `toward_js0` as readings only; the shift gate stays two-sided in the pilot's sign. |
-| 5 per-node readings | Rows carry `q_n1..5`, `w_n1..5`, `risk_network_n*`, `risk_recursion_n*`, `risk_stacked_n*`, `gcum_n1..5` (cumulative inverse weight RMSE). `remainder_readings` declares the paired JS - KS mean as the remainder reading. |
+| 5 per-node readings | Rows carry `q_n1..5`, `w_n1..5`, `risk_network_n*`, `risk_recursion_n*`, `risk_stacked_n*`, `gcum_n1..5` (probability-scale RMSE of the cumulative treatment probability) and `wratio_n1..5` (RMSE of the relative error of the cumulative inverse weight with censoring, added after the re-review). `remainder_readings` declares the paired JS - KS mean as the remainder reading. |
 | 6 KS claim | Narrowed: SE calibration of the targeting with a stacked offset under a known mechanism, and the JS - KS remainder reading. |
 | 7 XS3 two changes | XS3 substitutes `_pseudo_outcome` only for the selection loop's `horizon` calls; `regression_target` is unchanged. |
-| 8 seed hygiene | The design test covers the pilot sample, fit and law streams to 1,600 draws, the timing streams, and S-c's pilot, timing, primary (`fit_seed` to 7,200) and truth seeds, and checks S-d's own streams do not collide with each other. Primary and confirm streams join when the properties phase is written. |
+| 8 seed hygiene | The design test covers the pilot sample, fit and law streams to 1,600 draws and the timing streams, against S-c's pilot sample, fit and law streams, its primary sample and fit seeds and property sample and fit streams (to 7,200), and its truth seed; and checks S-d's own streams do not collide with each other. S-d's primary and confirm streams join when the properties phase is written. |
 | 9 properties phase | After the pilot, with the declaration (plan-d section 5, "After the pilot"). |
 | 10 cost | Measured single-thread at n = 2,000: 778 CPU-s per draw (J 141 s, JI 640 s, each stack arm 0.3 to 0.5 s). Pilot about 87 CPU-h at 400 draws and 346 CPU-h at 1,600; the brief budgets the extension as likely. J stays in the pilot and leaves the primary (S-c measured J on 1,600 draws). |
+
+## Re-review (Opus medium): verdict "run the pilot"
+
+Two majors in the reading code (recomputable from the rows) and minors; all fixed before launch.
+
+| finding | resolution |
+| --- | --- |
+| 1 biased cell inflates R without limit; dead-end diagnose | `sizing` sizes the calibration family and X controls without the bias cells, then raises R for the bias cells up to `BIAS_R_FACTOR` = 2 times that R and no further. If the family with bias still misses 0.95 (`bias_short`): extend below 1,600 draws; at 1,600 diagnose if a bias cell is confirmed beyond 0.21 SD, otherwise declare at the calibration R with the bias cells' designed chance stated, as S-c does for an unconfirmed failing row. Tests at b = 0.16 (R rises to 5,200), 0.22 (extend, then declare unconfirmed with family below 0.95) and 0.35 (diagnose). |
+| 2 KS clause of the conservative trigger | The clause is now "no KS ratio confirmed off 1 at the pilot's 99% level"; the conservative family models KS at a ratio of 1. Tests with a noisy calibrated KS and with KS at 1.15. |
+| 3 `gcum` label, no censoring | Relabelled (probability scale); `wratio_n<t>` added: RMSE of g_{1:t}c_{1:t}/(ĝ_{1:t}ĉ_{1:t}) - 1 on rows reaching node t (L, A, C, Y order, so node t's weight includes C_t). |
+| 4 `bias_confirmed` per-cell z | One-sided z at 1 - 0.01/12. |
+| 5 seed test gaps | S-c's primary sample seeds (`replicate_seed`), property streams and law seeds (`pilot_seed + 1`) added. |
+| 6 readings outside the try | `law_reference`, `network_errors`, `initial_errors` and `stack_readings` each fall back to NaN. |
+| 7 XS2 negated risks | Stated in the pilot docstring. |
+| 8 `declare` raises on no shift | Reports `status = "diagnose"`, `shift_floor = False`, with the full report. |
+| 9 | No change needed. |

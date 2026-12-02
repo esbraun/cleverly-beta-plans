@@ -255,10 +255,13 @@ evidence, between the two-sided calibration band and the conservative reading of
 `guide/studies.md`, stating the designed chance of each reading at its R and the pilot's
 dispersion. It reports the pass probability for the 12 calibration cells (JS and KS × 6 targets)
 and the 12 gated bias cells (`Margins.standardized_bias`, at their pilot plug-in) with a
-family-wise product of at least 0.95. A bias plug-in below 0.90 extends the pilot to 1,600 draws;
-at 1,600 a gated bias whose 99% interval lies beyond 0.21 SD is diagnosed. The conservative
+family-wise product of at least 0.95. R is sized on the calibration cells and X controls first,
+then may rise for the bias cells to twice that R and no further. If the family still misses 0.95,
+the pilot extends to 1,600 draws; at 1,600 a gated bias confirmed beyond 0.21 SD (family-wise
+one-sided z over the 12 cells) is diagnosed, and an unconfirmed one is declared at the calibration
+R with its designed chance stated. The conservative
 reading's trigger is stated before the pilot is read: every JS ratio above 1, some JS two-sided
-plug-in below 0.90, every KS two-sided plug-in at least 0.90, and no defect found; R may then rise
+plug-in below 0.90, no KS ratio confirmed off 1, and no defect found; R may then rise
 above 3,600. `js_readings` gives each reading's chance, the gap where neither passes, and how often
 R reads a true 1.10 as conservative. Two selection readings: paired `JS / min(JI, JS0)` Q error
 non-inferior within 1.10, and `JS − JI` below 0 (design review findings 1 to 3). J, JI, JS0, JSm and
