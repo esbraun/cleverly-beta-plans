@@ -98,3 +98,9 @@ D3's after-fitting combination of two cross-fitted candidates is defensible. Gap
   censoring mutation, a `w ↔ 1 − w` mutation on a law with one exact candidate, member filing, S-d
   pass-probability design test).
 - m11: no compatibility code; good.
+
+# Re-review of rev 2 (Opus, medium, read-only, 2026-12-02)
+
+**Verdict: implement.** B1, B2, M1 to M13 resolved (the reviewer checked the constant-fold union
+for conflicting constants and found none possible). New minors m-a to m-g are listed with their
+fixes in plan-d.md section 11.

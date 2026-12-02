@@ -31,3 +31,10 @@ Handoff state, 2026-11-30 20:10 UTC. A successor can resume from this section an
 - S-c declared and design-reviewed (`design-review-sc.md`): at-target sizing R = 3,600, pilot 400 extended to 1,600 if the screen asks, primary 1,000, sharded driver. Measured 200 s per replicate; about 344 CPU-h in all. Eric chose to size the run after the pilot (card 15:27Z). Pilot brief: project files `x94/sc-pilot-brief.md`.
 - Plan amendments to fold in at the next revision: the non-numeric covariate refusal is unreachable (drop the row); the module factory runs twice per fold; S-c cost and sizing as above.
 - Joint-site keeping built on cleverly-tmle `claude/project-thread-uaoq5d` (ebd38bc66, a0a5d23de): each fold's `TDTransformer` is filed as `"joint"`, role `"joint_learner"`, under the fold it held out; the keep-sites gate now counts `fit_panel`. Review `impl-review-c-keep.md`: no code findings, two stale doc sentences fixed. Plans PR #1169 merged.
+
+## 2026-12-02: part D (joint interval fix), thread "Fix joint learner interval width"
+
+- Diagnosis `rows/X94/joint-interval-diagnosis.md`: J's wide SE hides a 0.29-0.50 SD remainder bias; network Q is weak on S-c's law; canonical dltmle no better; scripts in `rows/X94/joint-interval/`.
+- Eric 12-02: default canonical (dltmle) unless findings say otherwise; ship both: canonical default plus opt-in improved fit (full-path targets, seed ensemble, stacked initial with the user's learners).
+- Plan `rows/X94/plan-d.md` rev 2, Opus review + re-review: verdict implement (minors in its section 11).
+- Next: implement on a branch from cleverly-tmle main once PR C merges; implementation review; S-d exploration screen, declaration, design review, timing, pilot brief.

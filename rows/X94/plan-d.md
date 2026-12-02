@@ -365,3 +365,24 @@ n = 2,000 and n = 8,000 for the docs.
 | M12 gate direction | chosen after the pilot with pass probability (section 5) |
 | M13 cost basis | timing under runner settings before the brief; projection stated (section 5, 7) |
 | m1 to m11 | sections 0, 2, 3, 1, 9 (preset name), 4 (refusals), 8 (tests); m11 needs no change |
+
+## 11. Re-review (rev 2): verdict implement
+
+Opus re-review, 2026-12-02 (`plan-d-review.md`, "Re-review"): every blocker and major resolved, no
+new one. Minors, folded in at implementation:
+
+- m-a: state the selection bound as `(1 + 2δ)` times the oracle risk plus `C(δ) log K / n`; note
+  that the population log loss is strictly convex in `w` when `N ≠ S` on a set of positive mass,
+  so `w*` is unique and condition (a) is the generic case with one consistent candidate.
+- m-b: a unit test that the weight minimizes the loss against `Z̃_t`, with a mutation scoring
+  against the network's one-step `Z_t` that must change `w` on a law with `N_{t+1} ≠ Q̃_{t+1}`
+  (XS3's fallback).
+- m-c: the conservative-or-two-sided choice applies to JS only; KS keeps the two-sided band; XS1
+  and XS2 are paired-shift gates with sizes declared from the pilot, as in S-c.
+- m-d: the no-joint-learner refusal is `MethodConfigurationError` with
+  `RefusalReason.INVALID_DECLARATION`, like `_validate_joint_learner`.
+- m-e: under `n_networks > 1`, `build_module()` and `__getstate__` cover every member, and a test
+  checks that a pickled ensemble round-trips to the same heads.
+- m-f: the `N = S` test reads "equal to `N` clipped".
+- m-g: one cost basis (CPU-s under `OMP_NUM_THREADS=1`) after the timing step; the docs flag the
+  default library's cost inside S.
