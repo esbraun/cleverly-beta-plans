@@ -22,8 +22,9 @@
   COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES; primary run
   (about 110 CPU-h at 6,000); register; records (plan 5); PR A2.
 - **Running jobs.** Pilot runner requested (branch `claude/x6-a2-pilot`); none yet.
-- **Open decisions.** 8.4 (re-run the saved continuous-survival records, about 100 CPU-h local):
-  decision card to Eric posted 2026-12-02, recommended yes; unanswered.
+- **Decided.** 8.4: Eric chose "Yes, re-run them all" (2026-12-02 15:13Z): every saved
+  continuous-survival record that reads the default interval (plan section 5) is regenerated under
+  the t once the study's ship verdict is in, before PR A2 merges. No open decisions.
 
 ## Log
 
@@ -267,3 +268,5 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
 - 2026-12-02: design review round 3: ready to pilot (0 blockers, 0 majors); minors fixed in
   f828fd2e (declared gains only, joint power by 2 MC SEs, E clauses reported, claim in D, null pass
   rate about 0.008 stated). Pilot brief written; runner requested.
+
+- 2026-12-02 15:13Z: Eric approved re-running all saved continuous-survival records (plan 8.4).
