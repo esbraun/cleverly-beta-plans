@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 1, 2026-12-02.
+Rev 2, 2026-12-02.
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -9,199 +9,236 @@ rest of X6 and its diagnosis of part (a) (2.1.2 to 2.1.6), which this plan does 
 
 ## Summary
 
-The default interval of a `ContinuousSurvivalTMLE` risk or risk difference becomes a Student t
-interval on its shipped scale (logit for a risk, identity for a difference, log for a ratio,
-range-logit for a restricted mean), at the moment degrees of freedom of the estimate's own
-influence curve, $\nu = \max(\texttt{small\_sample\_df}, 5) = \max(2/r^2, 5)$ with
-$r$ = `variance_rel_sd`. The standard error does not change (still the switched variance). On the
-36,000 committed fits of `continuous-survival-variance` it brings every first-quartile coverage
-outside the heavy-weight cell inside the calibration band (24 of 24 rows, against 21 of 24 for
-the shipped interval), and harms no median or upper-quartile row (57 of 60 inside the band,
-against 54). Those fits chose the candidate, so a new study on held-out laws decides whether it
-ships, and the records that read the default interval are recomputed or regenerated.
+The default interval of a `ContinuousSurvivalTMLE` risk and risk difference becomes a Student t
+interval on its shipped scale (logit for a risk, identity for a difference), at the moment degrees
+of freedom of the estimate's own influence curve, $\nu = \max(\texttt{small\_sample\_df}, 5) =
+\max(2/r^2, 5)$ with $r$ = `variance_rel_sd`. The standard error does not change (still the
+switched variance). Ratios and restricted means take it only if the new study's readings on their
+rows pass (1.1).
+
+The t is an empirical widening indexed by sparsity: $\nu$ is small where few observations carry the
+estimate's variance, and the interval widens there. The committed fits do not establish a mechanism
+for it (2.3). What they show is that this allocation across rows beats any single widening factor:
+over the first-quartile rows outside heavy weights, mean $|\mathrm{cov} - 0.95|$ is 0.0148 for the
+shipped interval, 0.0090 for the t, and at best 0.0098 for one global factor, which then also
+over-covers the later rows (0.0083 there against the t's 0.0044) (`explore7.out`). Those fits chose
+the candidate, so a new study on held-out laws decides whether it ships, against a width-matched
+comparator.
 
 | step | what | where it runs |
 | --- | --- | --- |
-| PR A2 code | the t reference on the range-logit, identity, log and restricted-mean paths of a continuous-survival estimate; `effective_df` reported | cloud |
-| study | new `continuous-survival-early-interval`: held-out laws, the 4,000-unit cell, ship rule, share-floor read | cloud or local per `guide/studies.md` after the pilot sizes it |
-| recompute | `continuous-survival-variance` readings and floors from its committed `variance-rows.csv.gz` (it stores $r$ per fit) | cloud, minutes |
-| regenerate | records that store no $r$ (5.3) | local queue (largest), cloud for the rest |
+| PR A2 code | the t reference on a continuous-survival estimate, its propagation through derived estimates, and every reporting site | cloud |
+| study | new `continuous-survival-early-interval`: held-out laws, the 4,000-unit cell, ship rule against a width-matched comparator, share-floor read | after the pilot, per `guide/studies.md` |
+| records | the variance study's readings recomputed from its committed rows (floors frozen); the records that store no $r$ regenerated; both audit screens refreshed (5) | local queue for `continuous-time-survival`, cloud for the rest |
 
 ## 0. Sources and evidence read
 
 - Code (first-hand at `3950cfd5`): `src/cleverly/inference/influence.py` (`satterthwaite_df`
-  902-950, `ParameterEstimate._small_sample_df` 1388-1395, `effective_df` 1406-1420,
-  `interval_scale` 1423-1440, `_range_scale` 1442-1465, `_interval_limits` 1751-1790);
-  `src/cleverly/inference/sparse.py` 1-50 (`variance_rel_sd` $=\sqrt{(\hat\kappa-1)/n}$);
-  `src/cleverly/inference/delta.py:420-480` (`skew_widened_ci`);
-  `src/cleverly/survival/result.py:1000-1070` (`build`, `make_estimate` per target).
-- Docs: `docs/technical-reference/continuous-time-survival.md` 186-292 (the switched variance,
-  "Why the early-time interval under-covered"); `docs/technical-reference/inference.md` 39-220
-  (small-sample scale, skew-widened t, MOVER, the asymmetric-wald study);
-  `docs/technical-reference/method-evidence/continuous-survival-variance.md` 155-245 (the
-  calibration rule and the eight first-quartile rows outside it); roadmap X6 (a2) row
-  (`docs/roadmap.md:779`).
+  902-950, `_small_sample_df` 1388-1395, `effective_df` 1406-1420, `interval_scale` 1423-1440,
+  `_range_scale` 1442-1465, `_interval_limits` 1751-1790, `_plugin_wald_test` policy and range
+  branches 1868-1885, `to_frame` `effective_df` 2174, `interval_reference` 2544 and 2733-2755,
+  the derived-estimate builders 3094 and 3395); `src/cleverly/inference/results.py` 763, 915,
+  1497 (generic combinators); `src/cleverly/inference/_summaries.py:104, 259, 283` and
+  `src/cleverly/_summary/_estimates.py:164, 201-211` (reporting keyed on `"skew_t"`);
+  `src/cleverly/inference/sparse.py` 1-50; `src/cleverly/inference/delta.py:420-480`;
+  `src/cleverly/survival/result.py` (`build_estimates` 947, `build` 1027-1049, `_TargetedRisks`
+  1165, `_derive` 1238-1279, stored-RMST negation 1884); `src/cleverly/survival/longitudinal_result.py:29, 361`
+  (`ContinuousLongitudinalResult` inherits `_TargetedRisks`).
+- Docs: `docs/technical-reference/continuous-time-survival.md` 186-292;
+  `docs/technical-reference/inference.md` 39-220;
+  `docs/technical-reference/method-evidence/continuous-survival-variance.md` 155-245;
+  `docs/roadmap.md:779` (X6 (a2)).
 - Committed data: `tests/canonical/continuous_survival_variance/variance-rows.csv.gz` (per fit:
-  estimate, IC, PV and oracle SEs, `variance_rel_sd`; 5 cells, 6,000 fits each, 18 rows per fit);
-  `continuous_survival_bootstrap/early-time.csv` and
-  `continuous_survival_bootstrap_cross_fitted/calibration.csv` (first-quartile bootstrap readings).
+  estimate, IC, PV and oracle SEs, `variance_rel_sd`; 5 cells, 6,000 fits each; risks and
+  differences only, 6 targets at 3 times); `continuous_survival_bootstrap/early-time.csv`;
+  `continuous_survival_bootstrap_cross_fitted/calibration.csv`;
+  `tests/canonical/interval-audit-screen.csv` and `asymmetric-audit-screen.csv`.
 - Literature, as `docs/references.md` records it (read first-hand by earlier threads; not re-read
-  here): Fay and Graubard (2001) Appendix A, the moment degrees of freedom that `small_sample_df`
-  computes; Kauermann and Carroll (2000, SFB 386 DP 189) Theorem 2, the coverage loss of the
-  normal interval from the noise of a sandwich variance; Brown, Cai and DasGupta (2001), the
-  logit interval of a proportion; DiCiccio and Efron (1996) display 6.6, the acceleration.
+  here): Fay and Graubard (2001) Appendix A (the moment df `small_sample_df` computes); Kauermann
+  and Carroll (2000, SFB 386 DP 189) Theorem 2 (the normal interval's coverage loss from the noise
+  of a sandwich variance); Brown, Cai and DasGupta (2001); DiCiccio and Efron (1996) display 6.6.
   References.md states that no source derives the moment df for an influence-curve estimator.
-  That gap is this plan's too: the t reference is **[derivation]** by analogy with a sandwich
-  variance, and the study is its evidence (2.3).
+  None of these sources covers an estimate whose SE is correlated with it, which is the case here
+  (2.1); the t is not claimed from them (2.3).
 
-The exploratory scripts and outputs are in `rows/X6/exploratory/a2/` (run against a cleverly-tmle
-checkout at `3950cfd5`; `pip install scipy pyarrow`).
+Exploratory scripts and outputs: `rows/X6/exploratory/a2/` (run against a cleverly-tmle checkout
+at `3950cfd5`; `pip install scipy pyarrow`); the plan review's checks are in `review/`. Every t
+in them applies the floor of 5.
 
 ## 1. Scope
 
 ### 1.1 What ships, if the study's ship rule passes (4.2)
 
-- Every estimate of a `ContinuousSurvivalTMLE` result that reports an interval from its influence
-  curve (risks, risk differences, `contrast()`, `ratio()`, `rmtl()`, `rmst()`) takes the t
-  reference at $\nu = \max(\texttt{small\_sample\_df}, 5)$ on the scale it uses today. A risk keeps
-  the logit scale (its interval moves inside $(0, 1)$ as now), a restricted mean keeps the
-  range-logit scale, a ratio keeps the log scale, a difference keeps the identity scale.
-- `std_error`, `variance_source`, the switched variance and the support rule's inputs do not
-  change. `effective_df` reports $\nu$, `to_frame()` carries it, and `summary()` prints the df
-  column as it does for `skew_t` estimates.
-- The test inverts the interval, as on every asymmetric interval (`inference.md`, "On both
-  asymmetric intervals the test inverts the interval").
-- `variance="influence_curve"` takes the same t: the reference reads the curve's noise, not the
-  choice of variance.
+- Every risk and risk difference of a `ContinuousSurvivalTMLE` result, and `contrast()` of them,
+  takes the t reference at $\nu = \max(\texttt{small\_sample\_df}, 5)$ of its own curve, on the
+  scale it uses today: logit for a risk (inside $(0, 1)$ as now), identity for a difference.
+- `ratio()` (log scale), `rmtl()` and `rmst()` (range-logit) take it only if the study's readings
+  on their rows pass (4.2); otherwise they keep the normal reference, and the docs say why.
+- `std_error`, `variance_source`, the switched variance and the support inputs do not change.
+  `effective_df` reports $\nu$, `to_frame()` carries it, `summary()` prints the df column, and the
+  interval wording names the t (3.1).
+- The test inverts the interval, as on every asymmetric interval.
+- `variance="influence_curve"` takes the same t, for one rule per estimator. On the committed fits
+  the IC SE with the t meets the coverage clause at 13 of 24 non-V2 first-quartile rows; the study
+  reports that variant (4.1), and the docs state that the influence-curve path's first quartile
+  has no calibration evidence.
 - A bootstrap interval (`bootstrap_interval=`) is unchanged.
-- If the study also lets the share floor fall (4.3), `SHARE_FLOOR_DEFAULT` falls from 0.40 to the
-  value it reads, and the first-quartile risks and differences that meet every other floor read
-  supported.
+- The share floor falls from 0.40 to 0.25, and no lower, only under 4.3 (predicted not to).
 
 ### 1.2 Out of scope
 
-- The heavy-weight shortfall (V2). The t lifts V2's first-quartile rows by 0.02 to 0.04 but leaves
-  three of them near 0.88 to 0.91, with the oracle SE covering 0.95 to 0.98: the standard error
-  itself is 15% low there, which no reference distribution repairs. (a2) measures it again on a
-  held-out heavy-weight cell (reported, 4.1) and the roadmap entry keeps it open with the new
-  number. No label detects heavy weights.
-- Other estimators (`ContinuousLongitudinalTMLE`, the discrete-grid survival fits). The same
-  argument may apply; each needs its own evidence.
-- The band. Its critical value and half-widths are unchanged (3.3).
+- The heavy-weight shortfall (V2): the switched SE ratio there is 0.84 to 0.86 and the oracle SE
+  covers 0.95 to 0.98, a standard-error problem that no reference distribution repairs. The t
+  lifts V2's first-quartile rows by 0.02 to 0.04 and leaves three near 0.88 to 0.91. The study
+  measures it again on a held-out heavy-weight cell (W5, reported); the roadmap entry keeps it open
+  with the new number. No label detects heavy weights.
+- `ContinuousLongitudinalTMLE` and the discrete-grid survival fits: bit-identical (3.1, 6).
+- The band: unchanged (3.3).
 
 ## 2. Theory and the screen
 
-### 2.1 What the committed fits say the failure is
+### 2.1 What the committed fits show
 
 On the 6,000 fits per cell of `continuous-survival-variance`, at treated cause 2 at the first
 quartile (about 9.5 to 16 expected events), with the switched SE $s$ (`explore2.out`,
-`explore3.out`):
+`explore3.out`, `review/check1.py`, `review/check2.py`):
 
-- With the true SD in place of $s$, the identity-scale Wald interval covers 0.949 to 0.952 in every
-  cell but V2. The estimate's sampling law is close to normal at that row.
-- With $s$, the identity interval covers 0.870 to 0.903, and the misses are one-sided (estimate
-  too low: 0.08 to 0.11 against 0.02 to 0.05 above). The estimate and its SE are correlated
-  (0.68 to 0.77): a draw with few early events has both a low risk and a low SE.
-- The shipped logit interval covers 0.920 to 0.931 with $s$, and 0.914 to 0.932 with the true SD.
-  The logit map repairs part of the correlation but overshoots the normal sampling law.
-
-So the remaining shortfall is the studentization: the variance estimate is noisy
-(median `variance_rel_sd` 0.37 to 0.47 at that row, a Kish count near 10) and moves with the
-estimate. This is the case Kauermann and Carroll's Theorem 2 describes for a sandwich variance,
-and the case the moment df of Fay and Graubard addresses **[derivation]**: a t with
-$\nu = 2/r^2$ matches a scaled chi-squared law to the first two moments of the variance estimate,
-and $r^2$ is that estimate's squared relative SD (`sparse.py:16-18`), so $\nu$ is the same
-quantity `satterthwaite_df` already computes for the skew-widened t (`influence.py:902-917`).
+- With the true SD in place of $s$, the identity Wald interval covers 0.949 to 0.952 in every cell
+  but V2; the logit interval at the true SD covers 0.914 to 0.932. The estimate's law is close to
+  normal on the identity scale, and the logit map misfits it.
+- With $s$, the identity interval covers 0.870 to 0.903 with one-sided misses (estimate too low
+  0.08 to 0.11, too high 0.02 to 0.05). Estimate and SE correlate at 0.68 to 0.77: a draw with few
+  early events has a low risk and a low SE.
+- The shipped logit interval covers 0.920 to 0.931. The predictable variation is the reported SE
+  in 64% to 72% of these fits.
 
 ### 2.2 Candidates screened on the committed fits
 
-Read under the variance study's calibration rule (SE ratio's 99% interval inside (0.93, 1.07),
-coverage's inside (0.92, 0.98)), with the SE ratio of a t interval read at its effective width
+Under the variance study's calibration rule (SE ratio's 99% interval inside (0.93, 1.07),
+coverage's inside (0.92, 0.98)), with a t interval's SE ratio read at its effective width
 $q_\nu s / z$ in the first two count columns (`explore5.out`); the third column reads the coverage
-clause alone (the t does not change $s$, whose SE-ratio clause is the shipped row's):
+clause alone (the t leaves $s$ and so the SE-ratio clause unchanged):
 
 | candidate | first-quartile rows passing, excluding V2 (24) | passing, all 30 | coverage clause alone, excluding V2 | median/upper rows passing (60) |
 | --- | ---: | ---: | ---: | ---: |
-| shipped (switched SE, logit levels, identity differences) | 19 | 21 | 21 | 54 |
+| shipped (switched SE, logit risks, identity differences) | 19 | 21 | 21 | 54 |
 | influence-curve SE, shipped scales | 10 | 10 | | 37 |
 | switched SE + t($\nu$), shipped scales (**chosen**) | 9 at effective width | 10 | **24** | 47 at effective width; 57 on the coverage clause |
-| influence-curve SE + t($\nu$) | 8 | 10 | | 47 |
+| influence-curve SE + t($\nu$) | 8 | 10 | 13 | 47 |
 
-The identity-scale t for risks, the Wilson inversion at an effective sample size with MOVER
-differences, and the logit interval at the true SD were read row by row, not counted under the
-rule; their readings are below.
+Against one global factor on the shipped interval, over the 24 first-quartile and 48 later rows
+outside V2 (`explore7.out`; mean width relative to the shipped interval):
 
-Readings that decide the choice (`explore4.out`, `explore5.out`, `explore6.out`):
+| interval | first quartile: min coverage, mean $\lvert c - 0.95\rvert$, width | later rows: min coverage, mean $\lvert c - 0.95\rvert$, width |
+| --- | --- | --- |
+| shipped | 0.920, 0.0148, 1.000 | 0.932, 0.0063, 1.000 |
+| t($\nu$) | 0.934, **0.0090**, 1.061 | 0.940, **0.0044**, 1.026 |
+| global 1.038 (the t's mean critical value) | 0.929, 0.0113, 1.038 | 0.938, 0.0057, 1.038 |
+| global 1.06 | 0.936, 0.0098, 1.060 | 0.943, 0.0083, 1.060 |
+| global 1.10 | 0.944, 0.0118, 1.100 | 0.952, 0.0147, 1.100 |
 
-- **Chosen: switched SE + t.** Treated cause 2 at the first quartile covers 0.943 to 0.955
-  (was 0.920 to 0.931); every other first-quartile row outside V2 covers 0.934 to 0.972. The
-  interval widens by $q_\nu/z - 1$: 3% to 10% at most first-quartile rows, 14% to 29% at treated
-  cause 2, 1% to 6% at the median and upper quartile, and by at most 3.8% where an estimate reads
+Readings that decide the choice:
+
+- **Chosen: switched SE + t.** Treated cause 2 at the first quartile covers 0.943 to 0.954
+  (shipped 0.920 to 0.931), where the global factor of the same mean width reads 0.929 to 0.931.
+  Every other first-quartile row outside V2 covers 0.934 to 0.972. Mean risk-scale width rises 13%
+  to 23% at treated cause 2 (`explore4.out`, `review/check4.py`), 3% to 10% at most other
+  first-quartile rows, 1% to 6% at later rows, and by at most 3.8% where an estimate reads
   supported today ($r \le 0.2458$, $\nu \ge 33$).
-- The t is needed on the logit scale for a risk: on the identity scale treated cause 2 covers
-  0.906 to 0.929, because the misses stay one-sided.
-- Read at its effective width, the t interval fails the SE-ratio clause (1.06 to 1.13 at the
-  sparsest rows). That clause measures the variance estimator, and the t leaves the variance
-  estimator unchanged; the plan reads the SE-ratio clause at $s$ and the coverage clause at the t
-  interval (4.3). Over-coverage is bounded by the coverage clause's ceiling of 0.98; the highest
-  row reads 0.972 (V3 control cause 2), inside it.
-- Wilson inversion at an effective sample size moves the misses to the other side (treated cause 2
-  0.908 to 0.927, now short above) and is no better than the logit interval; MOVER differences
-  built from it fall to 0.896 to 0.934. Rejected.
-- The skewness shift (plan.md 2.1.4) gained nothing on exploratory fits; the skew-widened t's
-  acceleration term needs each fit's curve, which the committed rows do not hold. It is read in
-  the pilot as a reported variant (4.1), and enters only if the pilot shows a gain.
-- The full-refit BCa interval (part (d)) covers treated cause 2 at 0.950 in sample (3,198 fits)
-  and cross-fitted (998 fits), but 0.927 to 0.931 at control cause 2 and the cause-2 difference
-  cross-fitted, at 500 refits a fit. It stays the experimental option it is.
+- Within one row a constant factor at the t's mean critical value covers as well as the t
+  (`review/check1.py`). The t's value is its allocation across rows, which needs no tuning: it
+  widens where the curve is sparse.
+- Over-coverage: the highest row reads 0.972 (V3 control cause 2, 0.963 shipped), inside the 0.98
+  ceiling. It is width without benefit, and the study reports it (4.1).
+- The t is needed on the logit scale: on the identity scale treated cause 2 covers 0.906 to 0.929
+  (`explore6.out`).
+- Wilson inversion at an effective sample size $\hat F(1-\hat F)/s^2$ moves the misses to the other
+  side (treated cause 2 0.908 to 0.927); MOVER differences from it read 0.896 to 0.934
+  (`explore3.out`). Rejected.
+- The skew-widened t (acceleration on top of the t) needs each fit's curve; it is a reported
+  variant in the study, and enters only if it beats the t under the same rule.
+- A df for the switched variance itself would track the reported SE better (2.1: PV in 64% to 72%
+  of fits), but the predictable variation has no moment df in the library or in a source read; not
+  pursued.
+- The full-refit BCa interval (part (d)) covers treated cause 2 at 0.950 in sample and
+  cross-fitted, but 0.927 to 0.931 at control cause 2 and the cause-2 difference cross-fitted, at
+  500 refits a fit; a bootstrap-t is the second-order candidate, also at refit cost. Neither can be
+  the default without refits; both stay the experimental options of part (d).
 
 ### 2.3 What is claimed
 
-Asymptotic validity is unchanged: $\nu \to \infty$ at rate $n$, so the t interval approaches the
-Wald interval. Nothing derives the second-order coverage of a t interval at the moment df for a
-TMLE influence curve **[derivation, unproven]**; the claim is the study's measured coverage on
-held-out laws, and the label it sets.
+Asymptotic validity is unchanged: $\nu$ grows like $n$, so the t interval approaches the Wald
+interval. The finite-sample claim is the study's measured coverage on held-out laws and the label
+it sets, nothing more. The moment df models the noise of a variance estimate independent of the
+estimate (Fay and Graubard; Kauermann and Carroll); here the two are correlated (2.1), part of the
+t's gain repairs the logit map's misfit (2.1, first point), and under the influence-curve path the
+t meets the coverage clause at only 13 of 24 rows. So no mechanism is claimed: the docs describe
+the t as a widening that grows as fewer observations carry the estimate, with the measured
+coverage.
 
 ## 3. Code (PR A2)
 
-### 3.1 The reference
+### 3.1 The reference and its propagation
 
-`ParameterEstimate._range_scale` returns `None` when `reference_df` is set
-(`influence.py:1461`), and `_interval_limits` passes `df=None` on the range-logit path
-(`influence.py:1767-1773`). A t reference on a risk therefore needs a change in the shared core.
-To keep every other estimator bit-identical:
+`_range_scale` returns `None` when `reference_df` is set (`influence.py:1461`), and
+`_interval_limits` passes `df=None` on the range-logit path (1767-1773), so a t on a risk needs a
+change in the shared core. Every other estimator stays bit-identical:
 
-- A new frozen field on `ParameterEstimate`, `curve_t_reference: bool = False`
-  (name to settle in implementation review). When true, `effective_df` returns
-  `max(small_sample_df, 5)` (None when the curve is missing, as now), and `_interval_limits`
-  passes that df on every path: range-logit, identity, log ratio and transform.
-  `_range_scale` keeps the range-logit scale under it. `interval_scale` keeps its names
-  (`"range_logit"`, `"identity"`, `"log"`), and the frame's `effective_df` column says the t.
-- The p-value path (`influence.py:1597-1625`) reads the same df.
-- `survival/result.py` `build` (1027-1049) passes `curve_t_reference=True`; `contrast()`, `ratio()`,
-  `rmtl()`, `rmst()` and the rebuilt switched estimates (1261-1272, 1884) carry it, with the df
-  of the derived estimate's own curve.
-- `interval_reference` (sensitivity limits) and the E-value read the interval rule as they do
-  today; each gets a test that it reads the t.
+- A frozen field on `ParameterEstimate`, `curve_t_reference: bool = False` (name settled in the
+  implementation review). When true:
+  - `effective_df` returns `max(small_sample_df, 5)`, `None` when the curve is missing;
+  - `_interval_limits` passes that df on the range-logit, identity, log-ratio and transform paths;
+    `_range_scale` keeps the range-logit scale;
+  - `_plugin_wald_test` passes it in the policy branch (1868-1876) and the range branch
+    (1878-1885), and the p-value inverts the interval as `skew_t` does (the branch at 1868 keys on
+    `_mover_arms` or `_skew_reference`; the t joins it);
+  - `interval_reference` returns the t df on `range_logit` (2752-2755, docstring 2544).
+- `interval_scale` keeps its names (`"range_logit"`, `"identity"`, `"log"`) so the band and
+  containment rules that key on them do not change. The reporting sites read the flag (or
+  `effective_df` on an unclustered estimate) instead of `interval_scale == "skew_t"`:
+  `_summary/_estimates.py:164, 201-211` (df cell and column), `inference/_summaries.py:104, 259,
+  283` (interval and test wording), `influence.py:2174` (`to_frame` `effective_df`).
+- **Propagation.** The flag is set only in `build_estimates` (`build`, 1027-1049) and on the
+  stored-RMST negation (1884), never in `_derive` (1238-1279), which `ContinuousLongitudinalResult`
+  inherits through `_TargetedRisks`. Each combinator that builds a derived estimate
+  (`inference/results.py:763, 915, 1497`; `influence.py:3094, 3395`) sets it exactly when every
+  input carries it, as it propagates `outcome_family`. So `contrast()` and the other derived
+  estimates carry the t on both variance paths, and a longitudinal result never gets it.
+- If ratios or restricted means do not ship the t (1.1), `ratio()`, `rmtl()` and `rmst()` clear the
+  flag on their output, and the docs give the reason.
 
-### 3.2 Support
+### 3.2 Support and floors
 
-No change in PR A2 to `support()`; the floors change only through the study (4.3) and the
-recomputed variance-study floors (5.2), as constants checked against `floors.csv` by
-`tests/unit/test_continuous_survival_variance_design.py`.
+No change to `support()` in PR A2. `MEASURED_REL_SD` (0.2458), `SHARE_FLOOR_DEFAULT` (0.40) and
+`MEASURED_N` (500) stay frozen: the variance study's readings are recomputed under the t for its
+record (5), but a floor moves only through the held-out study's rule in 4.3, declared before it
+runs. A floor read again on the fits that chose the t would be a post-data change of a gate.
 
 ### 3.3 The band
 
-The band's critical value $\hat c$ and half-widths stay. The band slice contains the pointwise
-interval only when $\hat c \ge q_\nu$; at the sparsest first-quartile rows $q_\nu$ reaches 2.2 to
-2.3, above a typical $\hat c$. `continuous-time-survival.md` states that non-nesting, as
-`inference.md` does for `skew_t` members (1196-1212). Whether the band should take
-$\max(\hat c, q_{\nu,j})$ row by row is open question 8.2.
+The band's critical value $\hat c$ and half-widths stay. Its slice contains the pointwise interval
+only when $\hat c \ge q_\nu$; at the sparsest first-quartile rows $q_\nu$ reaches $t_{0.975,9}
+= 2.26$. `continuous-time-survival.md` states the non-nesting, as `inference.md` does for `skew_t`
+members (1196-1212).
+
+### 3.4 Plots, assessment and operations
+
+| operation | effect | test |
+| --- | --- | --- |
+| `curve()`, the curve and forest plots, anything reading `ci` | wider early intervals | the exact-law test (6) through `curve()`; plot matrix entries unchanged |
+| `summary()`, `to_frame()`, `to_dict()` | df column, `effective_df`, interval wording | reporting tests (6) |
+| test and p-value, `CoverageStudy` (`_plugin_wald_test`) | inverts the t interval | p-value inversion test (6) |
+| `interval_reference`, sensitivity limits | read the t at their end point | a sensitivity-limit test at no confounding equals `ci` |
+| E-value of a ratio | reads its `ci`; changes only if ratios take the t; `evalue-limit-coverage` has no continuous-survival row, so the limit keeps its descriptive sentence | the E-value test reads the shipped `ci` |
+| placebo and subset refuters | read `psi` and SE: unchanged | none needed; stated in the docs |
+| negative-control refit's Wald test (`refute.py:6882`) | moves with the test | the refuter-calibration regeneration's primary phase (5) |
+| band | unchanged; non-nesting stated (3.3) | existing band tests |
+| assessment notes | unchanged | none |
 
 ## 4. Study `continuous-survival-early-interval` (new)
 
-Design here is a sketch for the plan review; the declaration and its design review follow the
-implementation, as for every study ([guide/studies.md]).
+A sketch for the plan review; the declaration and its design review follow the implementation, as
+for every study (`guide/studies.md`).
 
 ### 4.1 Cells, declared before any fit on them
 
@@ -209,104 +246,146 @@ None of V1 to V7 is reused: they chose the candidate.
 
 | cell | law | why | role |
 | --- | --- | --- | --- |
-| W1 | base law with cause-1 rare (cause-1 intercept lowered so the treated cause-1 count by the first quartile is about 10), times re-read as that law's quartiles | a sparse cell in the other cause, and the other arm's weights | gated: first quartile under 4.3; later rows under the harm clause |
-| W2 | base law with a steeper early hazard (Weibull shape change) and heavier administrative censoring | a different sparsity profile over time | gated, as W1 |
-| W3 | base law at 4,000 units (plan.md rev 4's V6) | does the gain vanish as it should, and does the t do no harm where $\nu$ is large | gated |
+| W1 | base law with cause 1 rare (cause-1 intercept lowered so the treated cause-1 count by the first quartile is about 10), times re-read as that law's quartiles | a sparse cell in the other cause, and the other arm's weights | gated |
+| W2 | base law with a steeper early hazard (Weibull shape change) and heavier administrative censoring | another sparsity profile over time | gated |
+| W3 | base law at 4,000 units (plan.md rev 4's V6) | the gain should shrink as $\nu$ grows, with no harm | gated |
 | W4 | W1's law at 500 units | the size floor | gated |
-| W5 | a held-out heavy-weight law (treatment probability nearer the bound than V2's) | measures the out-of-scope shortfall again (1.2) | reported |
+| W5 | a held-out heavy-weight law (treatment probability nearer the bound than V2's) | the out-of-scope shortfall, measured again | reported |
 
-Each fit is the default cross-fitted fit at n = 1,000 unless stated. Reported variants on the same
-fits: the shipped interval (normal reference), the influence-curve SE with t, and the skew-widened
-t (the acceleration term on top of the chosen interval).
+Each fit is the default cross-fitted fit, with a restricted horizon at the last target time, so
+every cell reads at each of its three times every risk, every difference, the risk ratio, the RMST
+and the RMTL. Nuisances: the laws are built so a declared member of the default library holds each
+hazard and the treatment model (Cox for W2's Weibull change, logistic for W5's propensity), which
+makes the default fit the correctly specified arm that gates (`guide/studies.md`, "Nuisances in
+estimator studies"); the record reports the nuisance error. No label reads a learner.
+
+Variants read on the same fits:
+
+- **t** (the candidate): switched SE, t($\nu$), shipped scales.
+- **shipped**: switched SE, normal reference.
+- **width-matched comparator**: the shipped interval at one global factor equal to the t's mean
+  critical value over the gated cells' fits, fixed from the pilot and written into the declaration
+  before the run.
+- reported: IC SE with t; skew-widened t; for each row, the mean width ratio of the t to the
+  shipped interval.
 
 ### 4.2 Ship rule
 
-- **Benefit:** at one first-quartile row at least, the paired 99% bootstrap interval of
-  $|\mathrm{cov}_{\text{shipped}} - 0.95| - |\mathrm{cov}_{t} - 0.95|$ lies above 0.
-- **Harm:** at no row of W1 to W4 does the t interval's coverage interval lie wholly above 0.98
-  while the shipped interval's does not. (The SE is unchanged, so no SE-ratio harm clause.)
-- **Controls:** the t at $\nu$ halved must fire the harm clause somewhere or be shown unable to
-  (a power statement in the pilot); the normal reference must fail the benefit clause against
-  itself (an identity control of the instrument); the SE times 0.85 under the t must fail the
-  calibration rule at every gated median row.
+All clauses read the gated cells W1 to W4. $E(\cdot)$ is the mean of $|\mathrm{cov} - 0.95|$ over
+a family's rows; paired 99% intervals resample fits, all rows of a fit together.
+
+- **Benefit against the comparator:** the paired 99% interval of $E(\text{comparator}) - E(t)$ over
+  the first-quartile risks and differences lies above 0. A wider interval alone cannot pass it:
+  the comparator has the t's mean width.
+- **Benefit against the shipped interval:** the paired 99% interval of $E(\text{shipped}) - E(t)$
+  over the same family lies above 0.
+- **Harm:** at no row, at any time, of a risk, difference, ratio, RMST or RMTL does the t
+  interval's 99% coverage interval lie wholly above 0.98 while the shipped one's does not; and over
+  the median and upper-quartile rows the paired 99% interval of $E(t) - E(\text{shipped})$ does not
+  lie wholly above 0.005.
+- **Ratios and restricted means:** they ship the t only if their rows pass the harm clause and the
+  paired 99% interval of $E(\text{shipped}) - E(t)$ over their first-quartile rows does not lie
+  wholly below 0.
+
+Controls (each must behave so, or the run is void; each has a power computed in the pilot and
+stated in the declaration):
+
+- **Coverage control:** the t at $0.85\,s$ must fail the coverage clause at the treated
+  first-quartile rows of the sparsest cause in W1 and W2. It aims at the clause the t moves.
+- **Harm control:** a fixed $t_3$ reference on $s$ must fire the harm clause at a named row (the
+  row with the highest shipped coverage in the pilot). If the pilot puts its power below 0.90 at
+  the run's size, the size rises until it is not; the clause is never declared unable to fire.
+- **Comparator control:** the global factor 1.10 must read a larger $E$ than the t over the later
+  rows, showing the clauses separate allocation from width.
 
 ### 4.3 The share floor
 
-The share floor falls from 0.40 only if every first-quartile row of W1 to W4 passes the
-calibration rule with the coverage clause read on the t interval and the SE-ratio clause read on
-$s$, the same clauses as `continuous-survival-variance` with no margin changed. On the committed
-fits that rule's SE-ratio clause already fails at treated cause 2 in three cells (switched SE
-ratio 0.933 to 0.947, whose 99% lower bounds fall below 0.93), so the plan predicts **the share
-floor stays at 0.40** and the gain ships as a better experimental interval. Lowering the SE-ratio
-clause, or reading support from coverage alone, would be a change of rule after seeing data, so
-it is not proposed (8.1).
+Declared before the run: if every first-quartile risk and difference of W1 to W4 passes the
+calibration rule, with the coverage clause read on the t interval and the SE-ratio clause read on
+$s$ (the variance study's clauses, no margin changed), `SHARE_FLOOR_DEFAULT` falls to 0.25 and no
+lower. Otherwise it stays at 0.40. A row conservative on coverage (above 0.98 by its 99% bound)
+counts as failing, and red rows gate nothing (`guide/studies.md`, "Red cells"). The plan predicts
+it stays at 0.40: on the committed fits the SE-ratio clause fails at treated cause 2 in three cells
+(switched SE ratio 0.933 to 0.947, 99% lower bounds below 0.93).
 
 ### 4.4 Sizing and cost
 
-A pilot of 1,000 fits per cell sizes the run under the variance study's rule (the larger of the
-family-wise pass count of the calibration rule at 0.95 and the ship rule's power, smallest multiple
-of 400). The variance study ran 6,000 fits per cell at about 90 CPU-h for five cells at 1,000
-units; W3's 4,000 units cost about 4 to 5 times a 1,000-unit fit. Estimate before the pilot: 150 to
-250 CPU-h. Where it runs follows `guide/studies.md` once the pilot measures it.
+A pilot of 1,000 fits per cell fixes the comparator factor and sizes the run: the smallest multiple
+of 400 at which each benefit clause and control reaches power 0.90, and the share-floor family
+0.95 family-wise, as in the variance study. The variance study ran 6,000 fits per cell at about 90
+CPU-h for five 1,000-unit cells; W3's 4,000 units cost 4 to 5 times a 1,000-unit fit, and the
+restricted horizon adds the functionals study's cost per fit. Estimate before the pilot: 150 to 300
+CPU-h. Where it runs follows `guide/studies.md` once the pilot measures it.
+
+### 4.5 Linear remainder
+
+The estimator and its influence curve are unchanged; the remainder statement is the shipped
+estimator's (plan.md 2.7).
 
 ## 5. Records that read the default interval
 
-The t changes the default interval of every continuous-survival estimate, by at most 3.8% where it
-reads supported. A registered row's verdict reads coverage on the interval the record stored, so
-each record below is recomputed or regenerated in the PR that ships the t:
+The t changes the default interval of every continuous-survival risk and difference, by at most
+3.8% where it reads supported. Regenerated records gain an `effective_df` column in
+`replicates.parquet`, so later screens can recompute them.
 
-| record | stores $r$ per fit? | action | cost |
-| --- | --- | --- | --- |
-| `continuous-survival-variance` | yes (`variance-rows.csv.gz`) | recompute readings, ship rule and floors with the t; the floors may move (`MEASURED_REL_SD`, `SHARE_FLOOR_DEFAULT`) | minutes |
-| `continuous-time-survival` | no | regenerate (same law, cells, seeds) | about 100 CPU-h, local queue (plan.md 5.2) |
-| `continuous-survival-causes` | no | regenerate | to measure; cloud or local |
-| `continuous-survival-functionals` | no | regenerate | about 16 CPU-h, cloud |
-| `continuous-survival-bootstrap`, `-cross-fitted` | no | gated rows are bootstrap intervals and stay; the Wald readings are reported and take a stated note "under the normal reference", no rerun | none |
-| `continuous-survival-concrete` | check | the comparator phase compares point estimates and SEs; if any row reads the interval, regenerate the Python side only | to check |
-| `refuter-calibration-continuous-survival` | check | the refuters read tests built on the interval; recompute if the record holds $r$, else regenerate | to check |
+| record | action | cost |
+| --- | --- | --- |
+| `continuous-survival-variance` | recompute readings under the t from `variance-rows.csv.gz` (it stores $r$), for the record only; floors frozen (3.2) | minutes |
+| `continuous-time-survival` | regenerate (same law, cells, seeds) | about 100 CPU-h, local queue (plan.md 5.2) |
+| `continuous-survival-causes` | regenerate | measured in the brief; cloud or local |
+| `continuous-survival-functionals` | regenerate; it carries the ratio and restricted-mean rows if those ship the t | about 16 CPU-h, cloud |
+| `continuous-survival-concrete` | regenerate the Python side; it reads `estimate.ci` (`tests/studies/continuous_survival_concrete.py:458-474`) | small, cloud |
+| `refuter-calibration-continuous-survival` | regenerate the primary phase only: its rows read `ci`; the placebo and subset cells read `psi` and SE | small, cloud |
+| `continuous-survival-bootstrap`, `-cross-fitted` | gated rows are bootstrap intervals; their Wald rows are reported and take the note "under the normal reference"; no rerun | none |
+| `interval-audit-screen.csv`, `asymmetric-audit-screen.csv` | the seven continuous-survival rows of each recompute from the regenerated rows with the t added to the screen's rule, reading `effective_df`; the variance study's row reads $r$ from `variance-rows.csv.gz` | minutes |
 
-Recomputation in place of regeneration would need $r$ per fit. A cheaper route that adds $r$ (or
-`effective_df`) to the stored columns does not help the committed records. Each regeneration is a
-result-determining change, so it follows the study rules (design review of the unchanged
-declarations is limited to confirming the new interval is the only change).
+Each regeneration is a result-determining change and follows the study rules; its design review
+confirms the interval is the only change.
 
 ## 6. Tests (fast tier)
 
 - Exact law: on an exact continuous-survival law, the reported interval equals the range-logit
-  interval at $t_{\nu}$ with $\nu = \max(2m/(\hat\kappa-1), 5)$ computed by hand from the stored
-  curve, for a risk, a difference, a ratio and a restricted mean, to $10^{-12}$.
-- Nonzero witness: a fit whose curve has $\nu < 30$ at one target and $\nu > 10^4$ at another;
-  the first interval is wider than the normal one by the hand ratio, the second equal to 6
-  decimals. A mutation control: passing `df=None` on the range-logit path fails it.
-- The floor of 5: a hand curve with $\nu < 5$ reads $t_5$.
-- Other estimators unchanged: a golden test on a `TMLE` binary mean, a clustered mean and a
-  `skew_t` estimate shows bit-identical `ci` before and after.
-- p-value inverts the interval; `effective_df` in `to_frame()`; `summary()` df column.
-- Shared tests expected to move: any golden of a continuous-survival `ci` or p-value; the study
-  design tests of each regenerated record. Each edit is listed in the PR body with its reason
-  (shared-test rule).
+  interval at $t_\nu$ with $\nu = \max(2m/(\hat\kappa - 1), 5)$ from the stored curve, for a risk
+  and a difference (and a ratio and restricted mean if they ship it), to $10^{-12}$.
+- Nonzero witness: a fit with $\nu < 30$ at one target and $\nu > 10^4$ at another; the first
+  interval is wider than the normal one by the hand ratio, the second equal to 6 decimals.
+  Mutation: `df=None` on the range-logit path fails it.
+- Floor of 5: a hand curve with $\nu < 5$ reads $t_5$.
+- Propagation: `contrast()` under `variance="influence_curve"` carries the t; a mutation that drops
+  the combinator's propagation fails it.
+- Bit-identical goldens before and after: a `TMLE` binary mean, a clustered mean, a `skew_t`
+  estimate, a `ContinuousLongitudinalTMLE` risk and `contrast()`, and a discrete-grid survival
+  risk.
+- p-value inverts the interval in both test branches; `interval_reference` returns the t;
+  `effective_df` in `to_frame()`; the `summary()` df column and wording.
+- Shared tests expected to move: goldens of a continuous-survival `ci` or p-value; the design tests
+  of each regenerated record; the audit-screen tests. Each edit is listed in the PR body with its
+  reason.
 
 ## 7. Docs and the roadmap
 
-- `docs/technical-reference/continuous-time-survival.md`: "Inference" states the t reference,
-  its df, what it repairs (the studentization at sparse rows, 2.1) and what it does not (heavy
-  weights); "Why the early-time interval under-covered" gains the reading; the band's non-nesting
-  (3.3).
-- `docs/technical-reference/inference.md`, "Small-sample scale": the continuous-survival case of
-  a range-logit interval with a t reference.
-- New method-evidence page for the study; `index.md` and `evidence.md` rows.
-- `docs/user-guide/survival.md`: one sentence that early-time intervals use a t with fewer
-  degrees of freedom where few events carry the estimate, and widen there.
+- `docs/technical-reference/continuous-time-survival.md`: "Inference" states the t, its df, that it
+  widens where few observations carry the estimate, the measured coverage and that no mechanism is
+  claimed (2.3); the influence-curve path's first quartile has no calibration evidence; heavy
+  weights stay short; the band's non-nesting.
+- `docs/technical-reference/inference.md`, "Small-sample scale": the continuous-survival case.
+- New method-evidence page for the study; the pages of every regenerated or annotated record
+  (`continuous-time-survival`, `-causes`, `-functionals`, `-variance`, both bootstrap pages,
+  `-concrete`, `refuter-calibration-continuous-survival`); `index.md`, `evidence.md`,
+  `validation-grid.md`, `red-cells.md`.
+- Reader pages: `docs/user-guide/survival-exact-times.md` (it quotes the regenerated coverages and
+  the 0.246 floor, 70-101), `docs/user-guide/inference.md`, and `docs/examples/plots.ipynb` (it
+  fits `ContinuousSurvivalTMLE`).
 - Roadmap: X6 (a2)'s row is replaced by the result. If the share floor stays at 0.40 (predicted),
-  the row's remaining text is the first-quartile SE shortfall at the sparsest cell and the
-  heavy-weight shortfall; X6 then holds only that row and becomes its own roadmap item when the
-  part closes, as plan.md section 6 says.
+  the remaining text is the first-quartile SE shortfall at the sparsest cell and the heavy-weight
+  shortfall; X6 then becomes its own roadmap item, as plan.md section 6 says.
+- `python -m tests.docs_impact` before the PR.
 
 ## 8. Open questions
 
-| # | question | recommendation | whose call |
+| # | question | answer | whose call |
 | --- | --- | --- | --- |
-| 8.1 | Should support at the first quartile read the coverage clause alone for a t interval? | No. The calibration rule was declared with both clauses; changing it after seeing these fits is a change of rule after data. The SE shortfall at treated cause 2 (about 5%) is real and propagates to every derived estimate's SE | planner; plan review |
-| 8.2 | Should the band take $\max(\hat c, q_{\nu,j})$ per row so it contains the pointwise interval? | Not in this part: it changes the band's level, which `continuous-survival-functionals` gates; state the non-nesting | planner; plan review |
-| 8.3 | Apply the t everywhere, or only where the switch fires ($r > 0.125$)? | Everywhere. A threshold would put a jump in the interval at $r = 0.125$ and saves no regeneration: supported rows reach $r = 0.246$ either way | planner |
-| 8.4 | Regenerate `continuous-time-survival` (about 100 CPU-h, local) in this part? | Yes. Without it the registered record describes an interval the library no longer reports | Eric, through the study queue |
+| 8.1 | Should support at the first quartile read the coverage clause alone for a t interval? | No. The calibration rule was declared with both clauses; the SE shortfall at treated cause 2 (about 5%) is real and enters every derived SE | settled (plan review agreed) |
+| 8.2 | Should the band take $\max(\hat c, q_{\nu,j})$ per row? | Not in this part: it changes the band's level, which `continuous-survival-functionals` gates; the non-nesting is stated | settled (plan review agreed) |
+| 8.3 | The t everywhere, or only where the switch fires ($r > 0.125$)? | Everywhere: later rows' mean $\lvert c - 0.95\rvert$ falls from 0.0063 to 0.0044, and a threshold would put a jump in the interval | settled (plan review agreed) |
+| 8.4 | Regenerate `continuous-time-survival` (about 100 CPU-h, local) and the other records in section 5 in this part? | Yes; without it the registered records describe an interval the library no longer reports | Eric (local queue time) |

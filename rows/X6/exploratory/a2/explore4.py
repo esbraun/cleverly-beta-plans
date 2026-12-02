@@ -11,7 +11,7 @@ def cov(y,s,t,tr,q):
 rows=[]
 for (sc,est,fq),g in d.groupby(['scenario','estimand','first_quartile']):
     y=g.estimate.values; t=g.truth.iloc[0]; s=g.S.values; r=g.variance_rel_sd.values
-    df=2/np.maximum(r,1e-6)**2; qt=stats.t.ppf(0.975,df)
+    df=np.maximum(2/np.maximum(r,1e-6)**2,5); qt=stats.t.ppf(0.975,df)
     lv=g.level.iloc[0]; tr='logit' if lv else 'id'
     c0,w0=cov(y,s,t,tr,z); c1,w1=cov(y,s,t,tr,qt)
     rows.append(dict(sc=sc[:6],fq=fq,est=est.replace('cif_regimen','F').replace('ate_regimen[treated vs control','RD[')[:28],
