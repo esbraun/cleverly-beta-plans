@@ -10,32 +10,6 @@ never change.
 
 ## Priority
 
-### Documentation review rows first (Eric, 2026-11-25)
-
-Eric asked on 2026-11-25 for the outstanding documentation issues to go at the top of the roadmap.
-A review of the published docs against main `d30703e` (35 review threads: getting started, workflow,
-four user-guide groups, six technical-reference groups, each of the 22 example notebooks, and a
-coverage map) found 579 findings, grouped into rows X107 to X125. Each row's `rows/<ID>/scope.md`
-names its parts and findings; the review files are in its `reviews/` folder. These rows come before
-every other row that has no thread yet; work already in flight carries on. Most rows are docs-only
-and touch different pages, so they run in parallel; within a row, one PR per part (one thread per
-notebook for the example rows). Ranks order the starts when threads are scarce.
-
-| rank | row | kind | note |
-| ---: | --- | --- | --- |
-
-### Scaling work first after 0.2.6 (Eric, 2026-11-14)
-
-Once 0.2.6 is on PyPI, X106 (row 73), the scaling and efficiency work from the
-[2026-11-14 assessment](external-review/scaling-assessment-2026-11-14.md) under its
-[review procedure](external-review/scaling-assessment-2026-11-14/review-procedure.md), is the top
-priority. Work already in flight on 2026-11-14 carries on: the open rows below that have a thread
-and the queued study runs. No other row, fix or feature, starts ahead of X106. When X106 splits into
-independent parts, each part takes a thread before any new row does.
-
-X106 closed on 2026-11-28 (its last part, the D allowance, merged as cleverly-tmle #887), so this
-priority is met and the fix-first order below applies.
-
 ### Fixes first (Eric, 2026-11-11)
 
 After the work in flight finishes, the fix rows take threads and study compute before any feature
@@ -58,8 +32,8 @@ already reads experimental or refused. They close only when their study regenera
 reason: `X19-competing-calibration`, `X13-finite-sample`, the three `X26-` owners,
 `mtp-point-calibration`, `mtp-pricing-learned-density`, `mtp-longitudinal-limits`,
 `X92-paired-conservative`, `X45-finite-sample`, `X39-below-tail-size`, `X16-plugin-variance`,
-`RM18-fixed-weights`, `RM18-comparator-density`, `X41-negative-control` (a declared negative
-control), `adaptive-iptw-flexible-learner`, `adaptive-iptw-finite-sample` and `X20-bootstrap`.
+`RM18-fixed-weights`, `X41-negative-control` (a declared negative
+control), `adaptive-iptw-flexible-learner` and `X20-bootstrap`.
 `F18`, `F19` and `F27` need new theory and stay future investigations.
 
 ### Features after the fixes (Eric, 2026-11-05, updated 2026-11-11)
@@ -75,14 +49,12 @@ order rows within a tier only.
 | 5 | 2 | X91 survival targets across the estimators | delivered (Eric 2026-11-18: moves to roadmap-delivered); only the R `lmtp` comparator run is pending (row 40), queued behind the fix and X106 studies |
 | 7 | 2 | X6 continuous-time survival and competing risks | row 58, what X91 part G (merged #636) left open: the early-time SE finding, one-cause and >2-cause studies, result methods (curve, ratio, RMST), bootstrap, time-varying treatment, `concrete` comparator |
 | 14 | 3 | X11 remaining parts | |
-| 15 | 3 | X81, X80, X75 | all three delivered; X81 closed 2026-11-30 |
 | 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
 | 17 | 5 | X5 mediation | on R1 where it helps |
 | 18 | 5 | X2 replicate-weight designs | |
-| 19 | 5 | X7 two-phase sampling | delivered 2026-11-30 (cleverly-tmle #952, merge cccc14bb); S3 `txshift` pairing study pending on the local queue |
 | 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
 | 19c | 5 | X94 PyTorch nuisance learners (`cleverly[torch]`) | Eric 2026-11-23 asked for a roadmap tier; roadmap item X94 added at tier 5, after X99 |
-| 20 | 6 | on demand: X10, X28, X36, X50 to X53, X55, X57, X60 to X66, X78, X82 remaining parts, X85, X87, X92 remaining requests, X95, X98, X105 | start when a user or a higher row needs one |
+| 20 | 6 | on demand: X10, X28, X36, X50 to X53, X55, X57, X58, X60 to X66, X7 comparator and follow-ups, X78, X82 remaining parts, X85, X87, X92 remaining requests, X95, X98, X105 | start when a user or a higher row needs one |
 
 Ranks 1 to 4c (P1, X90, X92, X93) and 11 (X76, now Fix-8) are done or moved, and ranks 12 and 13
 (X71, X73) were removed with the other non-TMLE items (Eric, 2026-11-14); the numbers stay so older
@@ -106,7 +78,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 58 | X6 Continuous-time survival and competing risks: what X91 part G left open (roadmap X6 (a) to (f)) | plan `rows/X6/plan.md`; progress `rows/X6/progress.md` (copied 2026-11-28 from plans branch `claude/project-thread-jceyf4`). Merged: C (#664), assessment (#657), A (#723), B (#725), D (#730, bootstrap, every kind experimental), jump bound (#732), bootstrap declaration (#744), band-less bootstrap speedup (#746), in-sample supported from 1,000 units (#751), bootstrap registration (#891, in-sample record 12/12 gated rows pass; harness `account_failures` fix and recount), bootstrap lesson (#897), cross-fitted bootstrap record (#966, reported), E1 and E2 continuous-time longitudinal TMLE with its study (#863, #871, #872; the one lost E2 fit accepted by exception, Eric 11-26). F `concrete` phase (#967; item 64 record, all three gated readings pass). Open: (a2) corrected first-quartile interval | cloud thread "Add continuous-time survival and competing risks"; bootstrap registration: cloud thread "Register X6 bootstrap results" | (a2), which has no candidate yet |
 | 61 | P1 EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | PR 1 (#701), PR 2 (#738), PR 3 (#757) and PR 4a (#773: refusals recoded, F42, P1 leaves the roadmap) merged; `learned-rule-ep-declared` registered (#753). Open: PR 4b, the `ep-hte3` comparison artifact, declared on cleverly-tmle `claude/p1-pr4b` (2d5b4b49; R = 100 per cell, 20 for M1 and M2) | cloud thread "Extend EP learner compositions" | stage 2 run of `rows/P1/runner-brief-hte3.md` (queue item 65), then PR 4b and close-row |
 | 63b | X11 (b2)(2), the other compositions of roadmap part (b2): survival or repeated outcomes, non-binary nodes, msm=, SDR/IPSI, another regimen beside it, repeats, n_folds=1, weights, id=, Markov order, one-step, a selector as node-1 regression, the optimal-rule value at more than two nodes | blocked on a source audit; split from row 63 on 2026-11-30 | none | the source audit |
-| 75 | Fix-18 Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | plan rev 3 (`rows/Fix-18/plan.md`, review `plan-review.md`); Stages 1a, 1b and 2 done. Stage 3 (n = 8,000, R = 400) read (plans #870 merged): the fitted curve stays at 0.80 / 0.81 of the EIF variance at n = 2,000 / 8,000 while the estimate is unbiased (SE ratio 0.894, coverage 0.928 at 8,000), so the shortfall does not shrink with n; remedy branch, Stage 4 plan (`rows/Fix-18/progress.md`, 2026-11-28) | cloud thread for the Stage 3 reading | Stage 4 remedy arms per `rows/Fix-18/progress.md`, then the fix PR |
 | 96 | X126 Informative visit processes (self-censoring) and pooled longitudinal curves: parked, not scheduled and not a roadmap item (Eric, 2026-11-25) | parked; pick-up notes `rows/X126/scope.md`, full detail in `rows/X126/sources.md` and `sources-2.md` | none | do not claim without a new decision from Eric |
 | 103 | R1 Nested Riesz engine and initial catalog | claimed 2026-11-29. Sources `rows/R1/sources.md`. Plan rev 9 `rows/R1/plan.md` (reviews 1-5 and study design review adopted): `method="riesz_tmle"` with analytic, direct and provided representers; studies `riesz-point`, `riesz-direct`, `riesz-regimen`, `riesz-weak-overlap` (about 107 CPU-h budgeted plus 21 contingency, cloud). Progress `rows/R1/progress.md` | cloud thread "Deliver R1 roadmap row" | C1-C6 implemented and reviewed; all four studies design-reviewed (queue); all four studies green and registered; code PR on hold (Eric pause 11-30); regimen support key open; steps in progress.md |
 | 104 | X2 Replicate-weight designs | claimed 2026-11-29; roadmap X2. Sources `rows/X2/sources.md`, `sources-local.md` (plans #979). Plan rev 6.1 `rows/X2/plan.md` (reviews `plan-review*.md`, loop ended; X129 learner policy applied): `ReplicateDesign` (BRR, Fay, JK1, JKn, bootstrap, other), linearized replicate variance by default, opt-in GLM refit (`replicate_refit_plugin`); two PRs. PR 1 code on cleverly-tmle `claude/project-thread-xe2yph` (implementation reviews `impl-review*.md`, loop ended). S1 `replicate-weight-tmle` declared (`rows/X2/s1-declaration.md`; 2 shards, about 111 CPU-h with margin; design reviews `design-review*.md`, review 6 queue as is); pilot read clean (`rows/X2/s1-pilot-reading.md`); S1 run, read and registered (`rows/X2/s1-reading.md`: 54/54 gated green, floor stays 15, 12 rows `T59`; post-run review `post-run-review.md` remediated). Progress `rows/X2/progress.md` | cloud thread "Deliver X2 roadmap row" | PR 1 merged (cleverly-tmle #951, 11-30); PR 2 (LTMLE, SDR, IPSI, binned survival, S2) paused by Eric 11-30 |
@@ -127,8 +98,6 @@ A finished item leaves this table in the PR that registers its result.
 
 | # | row / study | branch @ commit | command | budget | reading | status |
 | ---: | --- | --- | --- | --- | --- | --- |
-| 63 | X6 / `continuous-survival-bootstrap-cross-fitted` (reported, R = 1,000) | `claude/x6-bootstrap-runs` @ f43bf6af | `rows/X6/runner-brief-bootstrap-full-v2.md` | about 446 CPU-h | reported only | run complete 2026-12-01 07:48Z, driver exit 0; record 046a25ee pushed to `claude/x6-bootstrap-runs` (1,000 replicates, 2 failed, within the bound of 10; performance tests 18 of 18 pass). Registered: cleverly-tmle #966 (main 784c00e8). `x6boot` and its checkpoints may go |
-| 64 | X6 PR F / `concrete` comparator phase of `continuous-time-survival` (R) | `claude/x6-part-f` @ b2ff4a57; fast-forward to 9e9f99b9d (main merged 11-30, on `claude/project-thread-jw42il`) first | `rows/X6/runner-brief-f.md` | about 40 to 90 CPU-h (hold and report past 60) | `rows/X6/design-review-f.md` | run complete 2026-12-01 13:21Z (16,672 s wall, 8 + 8 cores), driver exit 0, the three gated readings pass; results 128452e39 pushed to `claude/x6-part-f` (906 replay and parity tests pass). Registered: cleverly-tmle #967 (main f87df5c7) |
 | 65 | P1 PR 4b / `ep-hte3` comparison | `claude/p1-pr4b` @ 2d5b4b49 | `rows/P1/runner-brief-hte3.md` stage 2 | about 40 CPU-h uncontended (smoke projected 73 when oversubscribed) | `rows/P1/design-review-hte3.md` | run complete 2026-12-01 15:20Z (6,414 s wall, 14 jobs, 24.9 CPU-h), driver exit 0, no lost replicate, all 14 gated cells non-inferior, similar and `emulation_agrees`; results 11f8992c4 pushed to `claude/p1-pr4b` (83 tests pass, 3 skip because the comparison has run). The P1 thread reads and registers. Image removed per the brief; `/tmp/hte3-run-1` and `/tmp/hte3-smoke` (WSL) kept until it has read them |
 | 66 | X91 part A / `lmtp` comparator of the eliminated-competing-events study (R) | per `X91-plan.md` | per `X91-plan.md` | in the plan | `X91-plan.md` | **cannot run yet** (checked 2026-12-01): the registered record has no comparator code, and there is no R runner or runner brief. The X91 row has to write them and a design review first; pending (not blocking) |
 
@@ -138,7 +107,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X135**, **F43**, **Fix-21**, queue **67**, row order **116**. Take the next one and bump
+Next free: **X135**, **F44**, **Fix-21**, queue **67**, row order **116**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -153,7 +122,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-14 10:3x: P1 PR 1 implemented and reviewed (impl review merge after fixes, re-review merge; design review queue after fixes, review 2 queue after pilots); projection-compositions pilot queued locally (queue 59); F42 re-applied to the IDs line after a concurrent merge reset it.
 - 2026-11-14 15:1x: X11 (j3), (k2), (f3) done: #654 and #665 merged (main fe2f8a59); study learned-rule-optimal-compositions passed and registered as rows T57. Row 63 stays open, unclaimed, as the home of rows/X11/ for the remaining parts.
 - 2026-11-14 16:xx: P1 projection-compositions pilot done (cloud runner, cf8219fc): computed R 20,400; diagnosis found no defect (finite-sample, shared composite construction); declared at R 20,400 (07943c57) and queued locally (queue 60, about 170 CPU-h).
-- 2026-11-18 00:2x: Fix-18 opened from Fix-9's pilot reading (coordinator, after Eric lifted the usage pause): the classifier-route SE for scale policies runs about 5% low on longitudinal MTP fits; pre-existing, low priority.
 - 2026-11-18 00:2x: X91 delivered (Eric 00:15Z): it and X58 move to roadmap-delivered in a cleverly-tmle PR; row 40 stays open for the R `lmtp` comparator run, queued behind the fix and X106 studies. X70 closed with the close-row citation fix (weekly hygiene thread).
 
 - 2026-11-18 11:5x: P1 PR 1 merged as cleverly-tmle #701 (main a8a1162b) after implementation review of the registration and three main merges (each result-neutral at seed 0 across all 13 groups); `projection-compositions` registered (queue items 59, 60 done and archived); `learned-rule-ep-declared` declared, waits for Fix-3's interval-default PR.
@@ -161,7 +129,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
 - 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".
-- 2026-11-26 20:3x: Fix-18 claimed by cloud thread "Review over-time example notebooks" (after X118 and X119 closed; first unblocked, unclaimed row past the docs tier); planning.
 - 2026-11-28 02:xx: tracker brought up to date after a branch sweep of both repos (thread "Review status and pick up work"): X54, P1 (but 4b), X106 (but the D follow-up), X121 (but b2) and X122 (but a) state from merged PRs; X6 and X54 progress copied from their plans branches; band wave 2 line closed (#629); queue items 54 and 61 done, items 62 to 66 added from the rows' progress files.
 - 2026-11-28 06:1x: branch cleanup, part 2 (local thread "Clean up stale git branches", Eric 05:27Z, "a process other agents can pick up"): `tools/branches.py` also deletes branches whose changed files all read the same on main and honors cleverly-tmle `.github/branch-keep.txt`; cleverly-tmle `docs/development/pull-requests.md` gets a "Branches" section; `TMLE_BRANCH_TOKEN` is still unset, so the weekly job only lists cleverly-tmle. One-time sweep (Eric 06:10Z): 68 finished or stale cleverly-tmle branches deleted, each archived at `refs/archive/branches/<branch>/20261128`; 46 kept.
 - 2026-11-28 06:2x: X11 (f4), (j4), (n2) claimed by cloud thread "Deliver X11 learned-rule extensions" (Eric 06:15Z, via the coordinator); planning.

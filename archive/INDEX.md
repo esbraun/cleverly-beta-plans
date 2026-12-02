@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | Fix-18 | Scale-policy standard error on the classifier ratio route: on longitudinal MTP fits (LTMLE and SDR) the SE of scale policies runs about 5% low against the density route on the same draws, while shift policies read 1.02 to 1.03 (found by Fix-9's pilot reading) | #935 | 3dd3159 |
 | 2026-11-30 | X134 | Docs for the nuisance-learner policy (Eric 2026-11-30) | none | 2f3964f |
 | 2026-11-30 | X11 (b2)(1) | the value of learned rules at more than two nodes (row 63; `rows/X11/` stays for row 63b) | #947 | 0116d85 |
 | 2026-11-30 | X81 | AdaptiveIPTW follow-ups | #893, #902, #910, #917, #919, #925, #936, #939, #940 | 74813d6 |
@@ -17,8 +18,8 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-29 | X75 | Data-tuned policies beyond the shipped tuned caps | #901 | 9665088 |
 | 2026-11-29 | Fix-7 | study-design faults | #890, #895, #896, #898, #899, #900 | ab0b570 |
 | 2026-11-29 | X80 | Ratio trimming on the hazard path | #892 | 819c094 |
-| 2026-11-29 | X116 | Technical reference: method pages | #807, #808, #809, #810, #812, #891 | 0f8877e |
-| 2026-11-29 | X128 | Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | #889 | dff7833 |
+| 2026-11-29 | X116 | Technical reference: method pages | #807, #808, #809, #810, #812, #891 | ec7b08b3 |
+| 2026-11-29 | X128 | Rename `variable_importance` to `rank_exposures` (Eric 2026-11-29: "variable importance" reads as predictive feature importance). Not a roadmap item; code and docs only, no study rerun | #889 | c7e51e3f |
 | 2026-11-29 | X125 | Registered study of variable importance | #875, #888 | b6a82ff |
 | 2026-11-28 | X106 | Scaling and efficiency work from the 2026-11-14 assessment (plans #645, review procedure #646) | #684, #685, #686, #689, #692, #703, #713, #715, #716, #717, #718, #719, #726, #737, #739, #743, #794, #887 | b0e199f |
 | 2026-11-28 | X122 | New tutorials for shipped methods that no example fits | #855, #856, #857, #861, #862, #879 | ff150d1 |
@@ -31,13 +32,13 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-26 | X112 | User guide: analyses over time and survival | #788, #789, #797, #800, #803, #804, #811, #813 | 9087efb |
 | 2026-11-26 | X113 | User guide: conditional effects and trials with external data | #792, #793, #806 | 4567fb4 |
 | 2026-11-26 | X115 | Technical reference: shared inference, validation and scope pages | #795, #796, #798, #799, #805 | 2e823bf |
-| 2026-11-26 | X127 | Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | #802 | a644590 |
-| 2026-11-26 | X111 | User guide: designs and estimands | #782, #783, #784, #790, #791 | 9489729 |
+| 2026-11-26 | X127 | Docs kept current with every PR: a code-to-docs map, a PR docs-impact check with stated waivers, and a required pre-PR docs review (Eric, 2026-11-26) | #802 | 2b7e978d |
+| 2026-11-26 | X111 | User guide: designs and estimands | #782, #783, #784, #790, #791 | 0c1dda52 |
 | 2026-11-26 | X110 | User guide: intervals, assessment, sensitivity and refutation | #780, #787 | c815782 |
 | 2026-11-25 | X54 | Few-cluster intervals for TMLE and LTMLE: remaining parts (a), (b), (c), (e), (h), (i) (Fix-4 delivered (d), (f), (g)) | #658, #670, #675, #680, #690, #729, #749 | a591619 |
 | 2026-11-25 | X108 | Example notebooks: shared upkeep, word budget and freshness guards | #759, #760, #768, #778, #781, #785, #786 | fa0def4 |
 | 2026-11-25 | X109 | User guide: capability map and configuration reference | #770, #774 | 188eafb |
-| 2026-11-25 | X123 | Public API gaps the documentation needs | #761, #762, #763, #765, #769, #775, #776, #777, #779 | 2034fe3 |
+| 2026-11-25 | X123 | Public API gaps the documentation needs | #761, #762, #763, #765, #769, #775, #776, #777, #779 | 763d2fbd |
 | 2026-11-25 | Fix-20 | Treatment-model covariate screening: screens on treatment rather than the outcome, and keeps every covariate at the default min_retain=None | #772 | e35256d |
 | 2026-11-25 | X107 | Front door pages: getting started and workflow | #754, #758, #767 | 63362ff |
 | 2026-11-25 | X124 | Messages, docstrings and records that misstate the code | #755, #756, #764 | e1c6cc5 |
@@ -46,7 +47,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-20 | Fix-19 | Silent undersizing in study calibration: `calibration_replicates` returns R = 400 when the pilot heterogeneity bound tau is large (about 0.1 or more), because the pooled quadrature evaluates the cell pass probability at negative SE ratios, returns NaN, and `nan < family_pass` is False (found by P1) | #731 | 4f5f3ea |
 | 2026-11-20 | X101 | Assessment of continuous-time survival fits: diagnostics, refutation and sensitivity facades for the X91 part G result, which has none (the free functions raise `AttributeError`) | #671, #700, #727 | f75f1e8 |
 | 2026-11-18 | Fix-3 | Wald intervals in small strata and sparse arms | #633, #637, #712 | 6019021 |
-| 2026-11-18 | Fix-17 | Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | #699 | 6a1aa4f |
+| 2026-11-18 | Fix-17 | Cox hazard fit on separated data: `CoxHazard`'s step-halving accepts a non-finite trial log-likelihood, so a separated fit ends with coefficients of about 160 to 240 instead of a reported, bounded fit (found by X106 K4/K7/K8) | #699 | 24763f9a |
 | 2026-11-15 | X70 | Hazard targeting beyond a held baseline treatment | #638, #646, #652, #659, #661, #669, #677, #683, #694 | ec9823b |
 | 2026-11-14 | X103 | Covariate balance over time (plots and diagnostics) | #678 | 883ce44 |
 | 2026-11-14 | X100 | Plots for survival, adaptive and longitudinal fits: `curve` for a continuous-time survival fit (after X6 PR C), `overlap` for a treatment given at baseline and per time point (X92's open request), `learners`/`calibration` per node and the survival CTMLE selection path, continuous-survival `weights`, longitudinal `balance` (source read first) | #655, #663, #674 | cbd0204 |
@@ -57,7 +58,7 @@ cleverly-tmle PR merged (UTC).
 | 2026-11-14 | Fix-14 | Assessment and plot coverage of every estimator: a coverage test that fails when a result class, method, engine, target family, estimand or support-key value has no fit in the capability sweep; the plan and review templates ask for plot and assessment support | #648, #651 | b3eedab |
 | 2026-11-14 | Fix-13 | Plot crashes and misleading refusals: `influence`, `weights`, `repeats` and `balance` raise AttributeError on fits they should draw or refuse (`repeats` on a cross-fitted LTMLE with `repeats=2`); `learners` rejects every longitudinal, hazard and adaptive fit; `overlap` refuses with a false reason; the module plot table is malformed | #649, #650 | 4094e40 |
 | 2026-11-14 | Fix-5 | heavy inverse weights (`X40-sdr-heavy-ratios`, `mtp-pricing-calibration`) | #645 | d2cd5cb |
-| 2026-11-13 | Fix-6 | DR-TMLE one-correct bias on the pooled construction | #643 | 6fb0865 |
+| 2026-11-13 | Fix-6 | DR-TMLE one-correct bias on the pooled construction | #643 | 6e6f66df |
 | 2026-11-13 | Fix-12 | Markov window drops the held treatment: on a held design, `markov_order=` drops the node-1 treatment (its arm, rule or policy block) from every later node's outcome regression and censoring mechanism, although each identity node's arm is that treatment | #642 | 41dd50d |
 | 2026-11-13 | Fix-11 | Seeded Super Learner candidates: `adaptive-tmle-selective` does not replay run to run | 639 | 6706e31 |
 | 2026-11-13 | Fix-10 | Hazard step search reports false nonconvergence | #640 | 29057f8 |
