@@ -1,5 +1,0 @@
-cleverly-tmle commit: 6b99917885475f3cff91cac8f66a101fdeecf651 (claude/fix18-lawh), clean checkout
-Python 3.13.14, scikit-learn 1.9.1, nproc --all = 4, 4 lanes
-Start 2026-11-29T02:45:21Z, end about 06:25Z, wall time about 3 h 40 min
-CPU time (sum of per-draw seconds): H2 n=2000 1.56 h, H2 n=8000 5.52 h, H4 n=2000 1.55 h, H4 n=8000 5.40 h, H5 seconds; total about 14.0 CPU-h (cap 16)
-Restarts: none. check.log exit 0, 3 JSON lines.

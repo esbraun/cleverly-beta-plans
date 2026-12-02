@@ -342,7 +342,7 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
   42. Config B keeps its ensemble, and the arm certifies no learner. No registration string
       names a learner class: the config descriptions key the configuration, and config A is
       described as the correctly specified arm. Reason: the X129 decision (plans
-      guide/decisions.md, X129 Path B, 2026-11-29; rows/X129/assessment.md) and guide/studies.md
+      guide/decisions.md, X129 Path B, 2026-11-29; guide/x129-assessment.md) and guide/studies.md
       #1107, which allows the default library but requires it only at no more cost. Seconds per
       fit, same cells, same machine, single-threaded:
 
