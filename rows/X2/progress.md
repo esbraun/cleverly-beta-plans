@@ -606,3 +606,8 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - S2 design review round 1 committed (`s2-design-review.md`); round 2 running -> `s2-design-review-2.md`.
 - Next: on a clean round 2, write `rows/X2/s2-pilot-brief.md` (cloud runner, ~0.5 CPU-h; output outside the tree, results copied to `tests/canonical/replicate_weight_ltmle/pilot/` on branch `claude/project-thread-fx9gox-s2-pilot`), ask the coordinator to start the runner, read `pilot-decision.csv`, set PILOT_READ, review again, brief the declared run.
 - Docs still to do at PR time: docs_impact waivers (list in this session's run), evidence page, index.md, roadmap X2.
+
+## 2026-12-02 03:50Z S2 pilot read: extend
+
+- Pilot 1 (tmle c8a4af41, merged into the row branch): decision `extend`. (L) centre 0.971 (SE 0.011), pass 0.881; (R) BRR 0.986 (pass 0.977, withheld 3/400, spread ratio 1.007); (R) JKn 0.972 (pass 0.900); coverage 0.945-0.947, bias < 0.01 SD; controls 0.683 / 1.243 / 1.403, all on their sides. CPU: (L) 0.16 s, (R) BRR 0.86 s, (R) JKn 1.7 s per draw.
+- Declared extension (2x, once): brief `rows/X2/s2-pilot-extend-brief.md`, runner requested.
