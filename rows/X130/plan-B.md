@@ -1,28 +1,53 @@
 # X130 Learner-assessment tools: Part B plan
 
-Rev B1, 2026-12-02. Plan only; no library code is changed by this revision.
+Rev B2, 2026-12-02. Plan only; no library code is changed by this revision.
 
-Code is cited at cleverly-tmle main `f87df5c7` (the working tree read was `d502d02d`, which
-changes only `docs/user-guide/methods-learners.md`). Part A's plan is `plan.md` rev 32; where
-this file and `plan.md` sections 1, 2.5.2, 3 to 8 disagree about Part B, this file governs.
-Sources: `sources.md`, `sources-local.md`, and the survey's record `survey.md` sec. 1 (L11) with
-its first-hand check in `split-review.md` ("What was checked and holds"). Section 0 says exactly
-what is cited and lists what is unread.
+Rev B2 remediates plan review B1 (`plan-review-B1.md`: 2 blocking, 4 major, 9 minor, 5 nits;
+its remediation table names where each finding went) and adds the pilots that review asked for
+(section 5.5). Changes from B1, in short:
 
-**Framing (Eric, 2026-11-30).** The three principles of `plan.md` hold unchanged: users bring
-their own nuisance estimators, own their validation, and the library provides the tools. Every
-Part B check reads the user's fitted pipeline, says what it found and what it cannot show, and
-never prints that a learner or density is adequate. TMLE estimators only (`guide/decisions.md`,
-2026-11-30). No estimator is added, and no learner is recalibrated.
+- **B1:** the coverage test regresses on the full adjustment set plus the treatment components a
+  factor conditions on, and the balance functions use the full adjustment set plus every other
+  treatment component, so a density or ratio fitted on a reduction of `W` is visible (2.2.2,
+  2.3).
+- **B2:** the default balance functions are bounded, the family critical value is Bonferroni on
+  `t` with `k - 1` degrees of freedom (`k` rows or clusters), and its level was measured on the
+  true ratio at the study's `n`, at `n = 250` and on the clustered law before any declaration
+  (5.5). A multiplier bootstrap was measured too and rejected on that evidence. The
+  finite-second-moment condition is stated (2.3).
+- **M1:** F3 is withdrawn: a result's estimator already carries its resolved route
+  (`estimators/tmle.py:3575-3588`). T2 tests the invariant instead; the swap case is decided; a
+  dose-MSM fit has no route.
+- **M2:** each policy component's balance moments read only its `component_rows`.
+- **M3:** a dose ladder pilot ran (5.5, 58 CPU-minutes). In-sample random-forest pipelines read
+  `rho` about 1.12 to 1.18 against about 0.95 to 1.0 for the correct ones, on D1, D1-C and D1-M,
+  so the ladder rules are recast as separation rules (rate in the `rho > 1` direction above
+  Q-ok's), with their power printed rather than floored at 0.80.
+- **M4:** every gate and gated-to-fail control is listed with a measured or computed
+  probability, and the family product is recomputed (5.3).
+- Minors and nits: the tie-broken p-value, the mixed-density PIT and the vector-atom refusal, the
+  Bernoulli unit thinning, the estimator's own refit refusal, the vector's categorical
+  components, the bounded ratio on the vector route, a declared dose mechanism, more nonzero
+  witnesses, R-B6's reason, Bonferroni for local points, the scalar `subset` on designs,
+  class-level markers in T3, drift movement of a ratio on the log scale, and `coverage_basis`.
+
+Code is cited at cleverly-tmle main `f87df5c7` (the tree read was `d502d02d`, which differs only
+in `docs/user-guide/methods-learners.md`). Part A's plan is `plan.md` rev 32; where this file and
+`plan.md` sections 1, 2.5.2, 3 to 8 disagree about Part B, this file governs.
+
+**Framing (Eric, 2026-11-30).** The three principles of `plan.md` hold: users bring their own
+nuisance estimators, own their validation, and the library provides the tools. Every Part B check
+reads the user's fitted pipeline, says what it found and what it cannot show, and never prints
+that a learner or density is adequate. TMLE estimators only (`guide/decisions.md`, 2026-11-30).
+No estimator is added, and no learner is recalibrated.
 
 **What Part B is.** Four things, one cleverly-tmle PR:
 
 1. Lift Part A's continuous-dose refusal, so `result.diagnostics.learners()` and the subsample
    ladder run on point `TMLE` fits of a continuous dose, alone or as a component of a vector
-   treatment. This needs three refit fixes found while planning (section 2.1): the share of a
-   density or ratio fit is drawn over units, not over expanded records; the share wrapper
-   forwards the learner declarations the dose code reads; and every refit pins the fit's
-   resolved ratio route.
+   treatment. This needs two refit fixes (section 2.1): the share of a density or ratio fit is
+   drawn over units, not expanded records, and the share wrapper forwards the learner
+   declarations the dose code reads.
 2. Cover fits with observation processes (missing outcome, missing treatment, intermediate) and
    clustered fits, which Part A's code already reaches without validation: state what each check
    does there, fix the two defects found (section 2.4), refuse what is not derived, and validate
@@ -41,40 +66,36 @@ generator, no `LearnedLaw` and no `learned_plasmode` test, and it does not wait 
 
 ## 0. Sources
 
-### Cited, with where the reading is recorded
+### Cited
 
 | ref | source | locator | recorded read in | what Part B takes |
 | --- | --- | --- | --- | --- |
 | [7] | Politis and Romano 1994, *Ann. Statist.* 22(4) | Thm. 2.1, Remark 2.1, Cor. 2.1, sec. 2.4 | `sources-local.md` sec. 1 | the ladder's two regimes, unchanged from Part A; the unit of a clustered subsample is the cluster |
 | [10] | Gneiting, Balabdaoui, Raftery 2007, *JRSSB* 69(2) | Def. 1(a), sec. 3.1, Thm. 2; Section 1 (Hamill's forecaster) | `sources-local.md` sec. 4 | a uniform PIT is necessary, not sufficient, for a correct forecast; the forecast must be issued before the observation, so only out-of-fold densities are tested; the PIT histogram is kept as a picture |
-| L11 | Zhao, Dalmasso, Izbicki, Lee, "Diagnostics for conditional density models and Bayesian inference algorithms" (UAI 2021), arXiv 2102.10473v6 | Thm. 1; Thm. 2 and Cor. 1; Alg. 1; Alg. 3 and the statistic `S` | `survey.md` sec. 1 row L11 ("read"), and `split-review.md` lines 44-48, read first-hand by the split review. **Not in `sources.md` or `sources-local.md`** | Thm. 1: a model equal to the true conditional law given a reduction `g(w)` has a uniform PIT, so a global PIT test passes it at every `n`; Thm. 2 and Cor. 1: local calibration holds iff `r_alpha(w) = P(PIT <= alpha | w) = alpha` for every `alpha`; Alg. 1 and 3: regress `1{PIT < alpha}` on `w`, statistic `S` the mean over rows of the squared deviation of the fitted `r_alpha` from `alpha`, null by Monte Carlo, redrawing `U ~ U(0, 1)` independent of `w` and refitting the regression, on test data not used to fit the density |
+| L11 | Zhao, Dalmasso, Izbicki, Lee, UAI 2021, arXiv 2102.10473v6 | sec. 2 (Defs. 1 to 3); Thm. 1; Thm. 2, Cor. 1, eq. 5; sec. 3.1; Alg. 1; Alg. 3 (Supp. B) | `sources.md`, entry [L11] (rev B2; read first-hand by plan review B1) | Thm. 1: a model equal to the true conditional law given a reduction `g(x)` has a uniform PIT, so a global PIT test passes it at every `n`, and so does a regression on `g(x)` alone; Thm. 2, Cor. 1: local calibration iff `r_alpha(x) = P(PIT < alpha | x) = alpha` for every `alpha`, with `r_alpha` the regression of `I(PIT < alpha)` on `X`; sec. 3.1 and Alg. 1, 3: statistics `T(x)` and `S`, any regression method, a null by redrawn uniforms independent of `X` and a refitted regression, on test data not used to fit the density; Benjamini-Hochberg advocated for several local tests; power tracks the regression's MSE |
+| CGH | Czado, Gneiting and Held, "Predictive model assessment for count data", September 5, 2007 manuscript (University of Washington technical report) | eqs. (1), (2), sec. 2.1, p. 4; eq. (B.1), App. B, pp. 23-24 | `sources-local.md` sec. 7 (plans main #1232) | the construction of the randomized PIT for a discrete forecast, `u = P_{x-1} + v (P_x - P_{x-1})`. The manuscript gives no uniformity proof, no mixed-forecast formula and no test; the published *Biometrics* numbering was not checked, so the manuscript's locators are cited |
 
-Everything else in this plan that has no reference is marked **[derivation]**: the balance
-identity of a policy ratio (section 2.3), the randomized PIT at a declared atom (section 2.2.1),
-the one-row-per-cluster null (section 2.2.3), the unit-key share draw (section 2.1) and the size
-arguments of section 5. Each is short and is restated in `validation-methods.md` with its
-conditions, so the reviewer can check it without a source.
+Not taken from any source, and marked **[derivation]** where used: the tie-broken Monte Carlo
+p-value (2.2.2), the randomized PIT at a declared atom of a mixed density and its uniformity
+(2.2.1), the one-row-per-cluster null (2.2.3), the balance identity and its reduced-ratio
+analogue of L11 Thm. 1 (2.3), and the Bernoulli unit thinning (2.1). Each is restated in
+`validation-methods.md` with its conditions.
 
 ### Unread sources (for the local research thread)
 
-1. **Zhao et al. (L11), as a `sources.md` entry.** The survey and the split review read it, but
-   the row's source files do not record it. The plan cites only the locators above. Wanted: an
-   entry in `sources.md` (cloud; arXiv is reachable) giving the version and these locators, so
-   the row's source record is complete before Part B's review. Also unread at any record: L11
-   sec. 3.1 (how power depends on the regressor), which the survey's T2 row quotes but its L11
-   row does not list. Part B does not rely on it; its regressor choice (section 2.2.2) is argued
-   on its own terms and measured.
-2. **Czado, Gneiting and Held (2009), "Predictive model assessment for count data",
-   *Biometrics* 65(4).** The usual citation for the randomized PIT of a discrete or mixed
-   forecast. Part B uses the randomized PIT at a declared dose atom and states it as its own
-   derivation (section 2.2.1); a read would let the docs cite it.
-3. **Díaz, Williams, Hoffman and Schenck (2023), sec. 5.4**, and **Díaz Muñoz and van der Laan
-   (2011)**. The code cites both for the classifier ratio (`learners/density_ratio.py:1-31`) and
-   the binned density (`learners/density.py:31`). Part B takes no claim from them: the balance
-   identity holds for any ratio estimator (section 2.3). Listed because a reviewer may ask.
-4. **Any source on PIT diagnostics under within-cluster dependence.** None was searched. Part B's
-   one-row-per-cluster rule is a derivation that needs no source; a source could offer a more
-   powerful clustered null.
+1. **Díaz, Williams, Hoffman and Schenck (2023), sec. 5.4**, and **Díaz Muñoz and van der Laan
+   (2011)**. The code cites both (`learners/density_ratio.py:1-31`, `learners/density.py:31`).
+   Part B takes no claim from them: the balance identity holds for any ratio estimator (2.3).
+2. **Smith (1985), Frühwirth-Schnatter (1996), Liesenfeld, Nolte and Pohlmeier (2006)**, which
+   CGH cites for the randomized PIT's uniformity. Part B's uniformity argument is its own (2.2.1);
+   a read would let the docs cite a proof.
+3. **Kim et al. (2019)**, cited by L11 sec. 3.1 for power tracking the regression's MSE. Part B
+   uses a fixed basis and measures power, so it does not rely on it.
+4. **Any source on PIT diagnostics under within-cluster dependence.** None was searched; the
+   one-row rule needs no source, and a source could offer a more powerful clustered null.
+
+Closed since rev B1: Zhao et al. (entry added to `sources.md`, including sec. 3.1) and Czado et
+al. (read locally, `sources-local.md` sec. 7).
 
 ## 1. Scope
 
@@ -85,56 +106,66 @@ fit "with a continuous dose" is `treatment_kind in ("continuous", "vector")`. On
 
 - **Methods.** Only `TMLE` and its presets fit a dose. `DRTMLE` refuses it
   (`estimators/drtmle.py:1730-1731`, `:1760-1761`), and `CTMLE` refuses it
-  (`estimators/ctmle.py:4334-4344`). So Part B's dose structures are all `TMLE` fits.
+  (`estimators/ctmle.py:4334-4344`).
 - **Targets.** A modified treatment policy (`policies=[...]`: `Shift`, `Scale`,
-  `ModifiedPolicy` with pieces, caps, bands, randomizers, fold-tuned and fitted policies), and on
-  a scalar dose a dose MSM (`msm=MSM.linear(doses=...)`). A fixed-dose arm mean is refused as not
-  pathwise differentiable (`estimators/tmle.py:6410-6434`). A vector treatment admits joint
-  policies only (`tmle.py:6381-6393`).
+  `ModifiedPolicy` with pieces, caps, bands, randomizers, fold-tuned, fold-average and fitted
+  policies), and on a scalar dose a dose MSM (`msm=MSM.linear(doses=...)`). A fixed-dose arm
+  mean is refused as not pathwise differentiable (`estimators/tmle.py:6410-6434`). A vector
+  treatment admits joint policies only (`tmle.py:6381-6393`).
 - **Mechanism routes** (`estimators/_nuisance.py:2726-2812`; the route rule is
   `_ratio_route.py`):
 
 | route | when | stored mechanism | fitted by |
 | --- | --- | --- | --- |
-| scalar density | scalar dose, `ratio="density"` or resolved so (`_ratio_route.py:1-10`) | `nuisance.density`, a `ConditionalDensity` (or `MixedDensity` with `dose_atoms`), out of fold at every row and bin (`_nuisance.py:796-800`) | `fit_conditional_density` / `fit_mixed_density`: one binary classifier on a long `(unit, bin)` expansion (`learners/density.py:1-30`, `:2100-2114`) |
-| scalar classifier | scalar dose with `policies=` and the classifier route | no density; `nuisance.policies.ratio` `(n, C)` | `classifier_ratio`: one classifier on two stacked copies of the units (`learners/density_ratio.py:1-31`, `:216-238`) |
+| scalar density | scalar dose on the density route; a dose MSM; a declared dose mechanism (`tmle.py:3564-3565`) | `nuisance.density`, a `ConditionalDensity` (or `MixedDensity` with `dose_atoms`), out of fold at every row and bin (`_nuisance.py:796-800`) | `fit_conditional_density` / `fit_mixed_density`: one binary classifier on a long `(unit, bin)` expansion (`learners/density.py:1-30`, `:2100-2114`) |
+| scalar classifier | scalar dose with `policies=` on the classifier route | no density; `nuisance.policies.ratio` `(n, C)` | `classifier_ratio` on two stacked copies of the units (`learners/density_ratio.py:1-31`, `:216-238`) |
 | vector density | vector, route not `"classifier"` | `nuisance.policies.joint`, a `JointDensityParts`: per-dose `ConditionalDensity` at its observed design and the categorical factor `cell_probabilities` (`interventions/joint_density.py:633-667`) | the chain rule (`interventions/policy.py:4784-4800`, `joint_density.py:1696`) |
-| vector classifier | vector with the classifier route | `nuisance.policies.ratio` | `classifier_ratio` on the vector design |
+| vector classifier | vector on the classifier route | `nuisance.policies.ratio` | `classifier_ratio` on the vector design |
 
 On every policy fit, `PolicySet.ratio[:, c]` is `h_c(A_i, W_i)`, the untruncated out-of-fold
 ratio at the observed treatment, and `PolicySet.shifted[:, c]` is `d_c(A_i, W_i)`
-(`interventions/policy.py:4291-4306`). Those two arrays are all the balance check needs.
+(`interventions/policy.py:4291-4306`). On a fold-average policy each component reads only its
+fold's held-out rows, `component_rows[:, c]`, and its ratio is zero elsewhere
+(`policy.py:4328-4333`). A fold-tuned or fitted policy keeps each fold's resolved map in
+`fold_policies` (`policy.py:4341-4345`); `shifted` holds the doses those maps assign.
+
+**Route.** A result records an estimator whose `ratio` is the resolved route: `TMLE.fit` fits
+through `_resolved` (`tmle.py:2376-2379`), which copies the estimator with `ratio` set and the
+rule recorded (`:3575-3588`), and `ratio_route` returns that recorded route without resolving
+again (`:3560-3562`). Every Part A refit copies `result.estimator` through `_bandless`
+(`validation/refute.py:5117-5133`), so a refit reads the fit's route. A dose-MSM fit has no
+policy and no route (`config.ratio_route` is `None`, `estimators/base.py:183-184`).
 
 ### 1.2 Which observation-process and cluster structures exist (from the code)
 
-Probed at `f87df5c7` with `TMLE(policies=[Shift(0.5, cap=None)])` on a scalar dose, both routes
-(scratch script, not kept):
+Probed at `f87df5c7` with `TMLE(policies=[Shift(0.5, cap=None)])` on a scalar dose, both routes:
 
 | structure | arm-coded point fit | dose fit |
 | --- | --- | --- |
 | missing outcome (`delta=`) | in sample and cross-fitted (the two audited X53 contracts) | **in sample only**: a cross-fitted policy target with missing outcomes is refused, X53 (`estimators/tmle.py:5110-5129`) |
 | missing treatment (`treatment_delta=`) | in-sample `TMLE` and `DRTMLE`, in-sample per-arm OAT `CTMLE` (`data/causal_data.py:2515-2526`) | **does not exist**: refused at data construction, `INVALID_DECLARATION` (`causal_data.py:2527-2535`) |
-| intermediate (`intermediate=`) | one result per level | one result per level, in sample and cross-fitted (missingness beside it is X53) |
+| intermediate (`intermediate=`) | one result per level | one result per level, in sample and cross-fitted |
 | clusters (`id=`) | runs; folds by cluster | runs on both routes; folds by cluster |
 | two-phase, case-control designs | runs today under Part A, unvalidated | two-phase reaches the density's `fit_mask` (`_nuisance.py:2690-2700`) |
+| declared dose mechanism (`treatment_probabilities=` on a dose) | n/a | forces the density route (`tmle.py:3564-3565`); the denominator is the declaration |
 
-Part A refuses none of these rows except the dose column (`validation/_learner_refusals.py:129-132`):
-`learners()` already runs on arm-coded fits with missing outcomes, missing treatments,
-intermediates, clusters and sampling designs. Its study read none of them.
+Part A refuses none of these rows except the dose column (`validation/_learner_refusals.py:126-132`).
 
 ### 1.3 What ships in Part B
 
 | structure | `learners()` checks | ladder | density checks |
 | --- | --- | --- | --- |
-| scalar dose, density route (policy or dose MSM) | all, with the refit fixes of 2.1 | yes | coverage tests on `nuisance.density`; balance on each policy component (not on a dose MSM) |
-| scalar dose, classifier route | all, with 2.1 | yes | balance; the coverage tests are refused (no density was fitted) |
-| vector, density route | all, with 2.1 | yes | coverage tests per dose factor; balance per component; the categorical factor joins the calibration family |
-| vector, classifier route | all, with 2.1 | yes | balance; coverage tests refused |
-| dose + missing outcome (in sample) | calibration, drift (in-sample note), swaps; overfit gap refused with the estimator's X53 text (2.4) | yes | as the route; the PIT and balance read every row (the treatment is always recorded) |
+| scalar dose, density route, policy | all, with the refit fixes of 2.1 | yes | coverage tests on `nuisance.density`; balance on each policy component |
+| scalar dose, dose MSM | all | yes | coverage tests; balance refused (R-B5) |
+| scalar dose, classifier route | all | yes | balance; coverage refused (R-B4) |
+| vector, density route | all | yes | coverage per dose factor without atoms, refused per factor with atoms (R-B10); balance per component; the categorical factor joins the calibration family |
+| vector, classifier route | all | yes | balance; coverage refused (R-B4) |
+| declared dose mechanism | calibration, overfit gap, drift and swaps refit only the outcome (and any missingness or intermediate) model, and the reading says the declared density is not refitted | yes | coverage tests on the declared density, run in sample too (an exact declared law is issued before the observation, so R-B3 does not apply); balance |
+| dose + missing outcome (in sample) | calibration, drift (in-sample note), swaps; overfit gap refused with the estimator's X53 text (R-B9) | yes | coverage refused as in sample (R-B3) unless declared; balance on every row (the treatment is always recorded) |
 | dose + intermediate, per level | all | yes | as the route |
-| arm-coded + missing outcome, missing treatment, intermediate | as Part A, with the overfit-gap fix of 2.4 | yes | none (no dose) |
-| clustered, either treatment kind | all; the overfit gap's fold cap fixed (2.4); drift draws whole clusters | yes, over clusters | coverage tests on one row per cluster (2.2.3); balance with the cluster sandwich |
-| two-phase or case-control | refused (2.5) | refused | refused |
+| arm-coded + missing outcome, missing treatment, intermediate | as Part A, with R-B9 | yes | none (no dose) |
+| clustered, either treatment kind | all; overfit gap's fold cap fixed (2.4); drift draws whole clusters | yes, over clusters | coverage tests on one row per cluster (2.2.3); balance with the cluster sandwich |
+| two-phase or case-control | refused (R-B2) | refused | refused |
 
 ### 1.4 What is refused, with exact text
 
@@ -146,18 +177,24 @@ R-B1. **Removed:** the continuous-dose gap, `_learner_refusals.py:126-132` ("`<w
 fit with a continuous dose: the learner tools for a continuous dose are Part B of X130."). The
 `learners` capability row follows, since it resolves through `learner_tools_refusal`.
 
-R-B2. Sampling designs (new; see 2.5 and open question Q2). `learner_tools_refusal` returns
+R-B2. Sampling designs (thread decision Q2: Part D owns them). `learner_tools_refusal` returns
 `IMPLEMENTATION_GAP`, roadmap X130, on a point fit with `data.two_phase` or `data.case_control`:
 "`<what>` refuses a fit with a sampling design (two-phase or case-control): the share refits and
 the subsample reference treat the rows as draws from one law, and no derivation in X130 covers a
-design that fixed which rows were measured or sampled." Alternative: "Read the out-of-fold
-nuisance fits with diagnostics.nuisance_models()." It covers `learners()`, the tuple
-`subset_fraction` and the capability row; the scalar `subset` keeps running as today.
+design that fixed which rows were measured or sampled. The learner tools for sampling designs
+are Part D of X130." Alternative: "Read the out-of-fold nuisance fits with
+diagnostics.nuisance_models()." It covers `learners()`, the tuple `subset_fraction` and the
+capability row. The scalar `subset` keeps running as today: it predates X130, it has been a
+reading with no verdict on point fits since `plan.md` rev 12, and Part B does not change a test
+it does not own; `refutation.md` gains a sentence that its reference does not account for the
+design. The plotting-matrix expectation `point_tmle_two_phase`
+(`tests/unit/test_plotting_result_matrix.py:427`, `:663`) changes for `learners` (T1).
 
-R-B3. Coverage tests on an in-sample density (a check status, not a raise): "Refused: the
-density was fitted in sample, on the rows it would be tested on, so its PIT values are not
-uniform even when the density is right ([10] sec. 3.1 takes each forecast as issued before its
-observation). The PIT histogram is drawn with no test; cross-fit the fit to test it."
+R-B3. Coverage tests on an in-sample, estimated density (a check status, not a raise):
+"Refused: the density was fitted in sample, on the rows it would be tested on, so its PIT values
+are not uniform even when the density is right ([10] sec. 3.1 takes each forecast as issued
+before its observation). The PIT histogram is drawn with no test; cross-fit the fit to test it."
+A declared dose mechanism is not estimated and is tested in sample.
 
 R-B4. Coverage tests on a classifier-route fit: "Refused: the fit estimated each policy's
 density ratio by classification (ratio='classifier') and fitted no dose density, so there is no
@@ -170,24 +207,33 @@ density."
 R-B6. Coverage tests on a clustered fit with fewer than `COVERAGE_MIN_CLUSTERS = 100` clusters:
 "Refused: on a clustered fit the coverage test reads one row per cluster, so that its Monte Carlo
 null holds, and `<G>` clusters are fewer than the 100 it needs. The PIT histogram of every row is
-drawn with no test." The 100 is a declared constant, not a theorem: below it the regression of
-2.2.2 has under 20 rows per column at its smallest basis.
+drawn with no test." The 100 is a declared power floor, not a theorem: the null stays exact at
+any `G` (the basis falls back to keep 20 rows per column, 2.2.2), but with under 100 independent
+rows the test can see only gross miscalibration.
 
 R-B7. Coverage tests on a weighted dose fit (`data.is_weighted`): `IMPLEMENTATION_GAP`, roadmap
 X130 (B2): "Refused: a weighted fit's density describes the weighted law, and the coverage
 test's null treats each row as one draw from the law the density describes; no derivation here
 covers observation weights. The PIT histogram is drawn with the weights." The balance check runs
-on weighted fits (2.3 gives the weighted identity).
+on weighted fits (2.3).
 
 R-B8. Density checks requested by name on an arm-coded fit: "Refused: the treatment is
 arm-coded, so its mechanism is a probability per arm, which the calibration check reads; the
 density checks read a fitted dose density or ratio." The default `checks=None` does not request
 them there.
 
-R-B9. Overfit gap whose other mode the estimator refuses before fitting (2.4): "Refused before
-any refit: the `<cross-fitted or in-sample>` refit is refused by the estimator: `<the
-estimator's own refusal message>`". This covers the X53 refusal of a cross-fitted dose fit with
-missing outcomes and the in-sample-only missing treatment.
+R-B9. Overfit gap whose other mode the estimator refuses before fitting: "Refused before any
+refit: the `<cross-fitted or in-sample>` refit is refused by the estimator: `<the refusal's
+message>`". The refusal is `TMLE._refit_configuration_refusal(data)` (`tmle.py:5049-5088`) on the
+switched estimator, the chain `refit()` and `replayability` read. It covers the X53 refusal of a
+cross-fitted dose fit with missing outcomes and the in-sample-only missing treatment.
+
+R-B10. Coverage test of a vector dose factor with declared atoms: "Refused: this dose
+component has declared atoms, and the fit keeps only the continuous part of its factor
+(fitted on the rows off the atoms), so the probability of each atom given the other components
+and covariates, which the transform needs, is not stored. The other factors are tested." The
+factor is fitted with `fit_mask=train & continuous` (`joint_density.py:1710`) and
+`JointDensityParts.densities` holds that continuous part only.
 
 Unchanged: the non-TMLE `API_REDIRECTION` and the Part C and D gaps of `_learner_refusals.py`.
 
@@ -196,597 +242,684 @@ Unchanged: the non-TMLE `API_REDIRECTION` and the Part C and D gaps of `_learner
 - The learned plasmode and every learned-law piece (Part A3).
 - `dose_response` and longitudinal continuous nodes: the coverage test reaches them in Parts D
   and C (`progress.md`, "For the Part B, C and D plan revisions").
-- Any cut-off that turns a check into "adequate", and any recalibration of a density or ratio
-  (an estimator change; `survey.md` sec. 4.3).
-- Surfacing the density checks in `nuisance_models()` (open question Q4).
+- Any cut-off that turns a check into "adequate", and any recalibration of a density or ratio.
+- Surfacing the density checks in `nuisance_models()` (thread decision Q4).
 
 ## 2. Theory and design
 
-### 2.1 Refits on a dose fit: three fixes
+### 2.1 Refits on a dose fit: two fixes and one invariant
 
 Part A's drift wraps each role learner in `_TrainingShare` (`learners/_training_share.py:39-147`)
-through `_shared_estimator` (`validation/_learner_assessment.py:375-424`), with the treatment
-learner wrapped as a classifier (`:354-359`, `:398-406`). Three things break on a dose fit.
+through `_shared_estimator` (`validation/_learner_assessment.py:375-424`), the treatment learner
+as a classifier (`:354-359`, `:398-406`).
 
 **F1. The share is drawn over records, not units, on the density route.** `_TrainingShare._rows`
 (`_training_share.py:68-98`) draws by group when `groups` reaches it, and otherwise within each
 class of the target. The density route passes `groups` only on a clustered fit
-(`density.py:2113`), and its target is the long expansion's 0/1 hazard label. A probe at
+(`density.py:2112-2113`), and its target is the long expansion's 0/1 hazard label. A probe at
 `f87df5c7` (scalar shift, `n = 600`, 3 folds, share 0.5) showed the wrapper receiving 4,117
-records from 400 training units and keeping 2,059 records stratified by label: some of each
-unit's bin records are kept and others dropped. That is not "the learner loses half its training
-units", the quantity drift defines (`plan.md` sec. 2.3): records of one unit are dependent, so
-thinning records keeps more information than dropping units, and the drift understates the
-remainder's change. The classifier route is already right: it passes `groups=unit` always
-(`density_ratio.py:198`, `:237`), so the wrapper drew 200 of 400 units with both copies. With
-`id=` both routes drew 40 of 80 clusters.
+records from 400 training units and keeping 2,059 records stratified by label. That is not "the
+learner loses half its training units", the quantity drift defines (`plan.md` sec. 2.3): records
+of one unit are dependent, so thinning records keeps more information than dropping units, and
+the drift understates the remainder's change. The classifier route already passes `groups=unit`
+(`density_ratio.py:198`, `:237`) and drew 200 of 400 units with both copies; with `id=` both
+routes drew 40 of 80 clusters.
 
-Fix **[derivation of invariance below]**:
+Fix:
 
-- `fit_learner` (`learners/_fitting.py`) gains a keyword `units: IntArray | None`, the data unit
-  index of each training record, forwarded only to a learner whose `fit` names `units`, as
-  `groups` is today. Only `_TrainingShare` names it, so no other learner sees a change.
+- `fit_learner` (`learners/_fitting.py`) gains `units: IntArray | None`, the data unit index of
+  each training record. It reaches a learner whose `fit` names `units`, including a pipeline's
+  final step through `_qualified`, exactly as `groups` does (`_fitting.py:218-228`, `:508-509`).
+  Only `_TrainingShare` names it.
 - Every fit inside a dose mechanism passes `units`: the hazard fit of `fit_conditional_density`
   (`units=rows[source]` beside `density.py:2113`), the atom and hazard fits of
-  `fit_mixed_density`, each factor of the chain rule (`joint_density.py:1696`, including the
-  categorical factor), and `classifier_ratio` (`units=unit`, beside the existing `groups=unit`).
+  `fit_mixed_density`, each factor of the chain rule (`joint_density.py:1696`, the categorical
+  factor included), and `classifier_ratio` (`units=unit`, beside `groups=unit`).
 - `_TrainingShare._rows(y, groups, units)`: `groups` first (Part A's rule, unchanged); else, with
-  `units`, the **unit-key draw**: `keys = default_rng(seed).random(max(units) + 1)`, keep the
-  `ceil(share * m)` distinct units of the `m` present with the smallest `keys[u]`, and return all
-  records of the kept units in order; else Part A's row draw, unchanged.
-- Invariance: a PCG64 stream's first `j` doubles do not depend on how many are requested, so
-  `keys[u]` depends only on `(seed, u)`. Two learners that see the same training units keep the
-  same units, however each expands them. That makes one density's atom part and hazard part, and
-  a vector's dose factor and its scalar reading, train on one unit subset by construction rather
-  than by coincidence.
-- Arm-coded fits never pass `units`, so Part A's draws, and its registered study, are unchanged.
+  `units`, **Bernoulli unit thinning [derivation]**: `keys = default_rng(seed).random(max(units) +
+  1)`, keep every record of each unit `u` with `keys[u] < share`; else Part A's row draw,
+  unchanged.
+- Why thinning and not "the `ceil(share m)` smallest keys". A PCG64 stream's first `j` doubles do
+  not depend on how many are requested, so `keys[u]` depends only on `(seed, u)`, and the kept set
+  of a share refit is one global set `K = {u : keys[u] < share}`. Every fit that sees unit `u`
+  keeps or drops it alike, whatever its expansion or row subset: one density's atom and hazard
+  parts (the atom part sees every unit, the hazard part the off-atom ones), a vector's dose factor
+  and its scalar reading, and every fold. The smallest-`k` rule is not consistent across subsets:
+  review B1 found 279 against 281 kept units in an atom and hazard pair (m3). The cost is a random
+  count, `Binomial(m, share)`, whose spread (SD 11 units at `m = 800`, share 0.5) is part of the
+  share draw's noise, which drift's interval already carries.
+- Arm-coded fits never pass `units`, so Part A's draws and its registered study are unchanged.
 
-**F2. The wrapper hides the learner declarations the dose code reads.** The dose code reads
-attributes of the treatment learner: `policy_steps` (`density_ratio.py:81`), `bin_design`
-(`density.py:1440-1441` for the index-only design; `_ratio_route.py:89-90` for the route rule),
-and `isinstance(learner, ScreenedLearner)` (`learners/screeners.py:629`). `_TrainingShare` is a
-`BaseEstimator` with four parameters, so `getattr(wrapper, "policy_steps")` is `None`. Under a
-share refit a learner that omits policy steps would receive step columns, an index-only learner
-would receive the dense design, and so a share-1 refit would not reproduce the fit. This is the
-likeliest cause of the CI finding recorded at rev 28 ("a vector fit and its scalar reading
-drawing different share subsamples"): the h1 test's treatment learner is `_NoStepsLogit`
+**F2. The wrapper hides the learner declarations the dose code reads.** The fitting code reads
+`policy_steps` (`density_ratio.py:81`) and `bin_design` (`density.py:1440-1441`) from the
+treatment learner, and `learner_for_rows` checks `isinstance(learner, ScreenedLearner)`
+(`learners/screeners.py:629`). `getattr(wrapper, "policy_steps")` is `None` on `_TrainingShare`,
+so under a share refit a learner that omits policy steps receives step columns and an index-only
+learner receives the dense design, and a share-1 refit does not reproduce the fit. This is the
+likeliest cause of the CI finding of rev 28 ("a vector fit and its scalar reading drawing
+different share subsamples"): the h1 test's treatment learner is `_NoStepsLogit`
 (`tests/unit/test_point_vector_treatment.py:664-667`) and its scalar reading holds a capped
-shift, which has step columns. A probe at `f87df5c7` on h1's own pair (`_sample_fits`,
-`test_point_vector_treatment.py:670-705`) found the share draws of the dose factor identical on
-both readings and both routes, and the vector density route making 18 more draws (the `F | W`
-factor); the saturated law gives 0.492 either way, so the pair cannot show a design change.
-Part B does not claim to have reproduced the CI failure; the fixes and test T2 close every cause
-found.
+shift, which has step columns. A probe on h1's own pair (`_sample_fits`, `:670-705`) found the
+dose factor's share draws identical on both readings and both routes; its saturated law gives
+0.492 either way, so it cannot show a design change. Part B does not claim to reproduce the CI
+failure; F1, F2 and T2 close every cause found.
 
-Fix: `_TrainingShare` forwards a declared tuple `FORWARDED_DECLARATIONS = ("policy_steps",
-"bin_design")` through `__getattr__` to the wrapped learner. A test (T3) scans `learners/`,
-`interventions/` and `_ratio_route.py` for `getattr(<learner>, "<name>"` reads and fails when a
-name is neither forwarded nor listed as not a declaration. The wrapper is applied inside the
-screen (`screened_learner` wraps the role learner after `_shared_estimator` has wrapped it,
-`_nuisance.py:2707`), so `learner_for_rows` still sees the `ScreenedLearner`; T2 pins it with a
-screened dose fit. `_sparse_route` keys on `type(learner) is LogisticRegression`
+Fix: `_TrainingShare` forwards `FORWARDED_DECLARATIONS = ("policy_steps", "bin_design")` to the
+wrapped learner through `__getattr__`, as `ScreenedLearner.__getattr__` already forwards such
+flags (`screeners.py:559-567`). T3 keeps the list complete. The wrapper sits inside the screen
+(`screened_learner` wraps after `_shared_estimator`, `_nuisance.py:2707`), so `learner_for_rows`
+still sees the `ScreenedLearner`. `_sparse_route` keys on `type(learner) is LogisticRegression`
 (`density.py:1448-1466`), so a wrapped liblinear learner gets the dense design; its docstring
-states the two inputs give the same model bit for bit, so this changes memory, not results, and
-is left.
+states both inputs give the same model bit for bit, so this changes memory, not results.
 
-**F3. A refit re-resolves the ratio route.** `ratio=None` is resolved per fit
-(`_ratio_route.py:1-10`) from the learner (`bin_design`) and `density_bins`. A swap to a learner
-that declares `bin_design`, or a wrapped learner before F2, can move a refit to the other route,
-so the check would read a different estimator. Fix: drift, the overfit gap and the swaps copy the
-fit's resolved route (`result.config.ratio_route.route`) into the refit estimator's `ratio`. A
-swap whose alternative the pinned route refuses (for example `ratio="classifier"` beside a
-learner that declares `bin_design`, `_ratio_route.py:93-128`) reports that alternative as
-refused with the estimator's text and keeps the others. The ladder refits through `refute`
-(`_bandless`, `validation/refute.py:5117-5133`) with the fit's own learner, which resolves the
-same route, so it needs no pin; T2 checks it.
+**The route is an invariant, not a fix (rev B1's F3 withdrawn).** Section 1.1 shows that a
+result's estimator carries its resolved route and that every refit copies it, so drift, the
+overfit gap, the swaps and the ladder all refit on the fit's route. T2 asserts it. Two cases need
+a decision:
+
+- **A swap whose alternative declares something the route ignores.** On a resolved route
+  (`_resolved_reason != REQUESTED`), `ratio_route` returns before `resolve_ratio`, so
+  `refuse_classifier_settings` (`_ratio_route.py:93-128`) never sees the swapped learner, and a
+  `bin_design` learner swapped onto a classifier-route fit runs on the classifier route with its
+  `bin_design` unread. Decision: the swap runs on the fit's route, because a swap reads "this
+  learner in the fit's pipeline", and a route change would read a different estimator. The
+  reading names the route and lists each alternative declaration the route does not read
+  (`bin_design` on the classifier route; `policy_steps` on the density route). On a route the user
+  requested (`REQUESTED`), `resolve_ratio` runs and the estimator's own refusal fires; the swap
+  reports that alternative as refused with the estimator's text and keeps the others.
+- **A dose MSM** has no policy ratio and no route; nothing is read or pinned.
 
 **What each check refits on a dose fit:**
 
 | check | refits | notes |
 | --- | --- | --- |
 | calibration | none | the outcome slope (Part A); a vector fit's categorical factor adds one tested slope per cell (one-vs-rest `_binary_report` on `cell_probabilities`) to the Bonferroni family |
-| density (coverage tests, PIT) | none | reads `nuisance.density` or `joint.densities`; 199 Monte Carlo null draws of a linear smoother (2.2.2), seconds at `n = 10^5` |
-| ratio balance | none | reads `policies.ratio` and `policies.shifted` |
-| overfit gap | 1 | route pinned |
-| drift | 10 to 80 (plus 1 for an unseeded fit) | unit-key share for the density and ratio fits; Part A's draw for the outcome, missingness and intermediate learners; route pinned. Movement adds `log density` at the observed dose and each policy's ratio at the observed dose (RMS change) to `_predictions` (`_learner_assessment.py:544-559`), which today reads no dose mechanism |
-| swaps | 3 per alternative plus 3 | route pinned; `GLM()` as the treatment learner is a logistic hazard or label classifier |
+| density (coverage tests, PIT) | none | reads `nuisance.density` or `joint.densities`; 199 null draws of a linear smoother (2.2.2), seconds at `n = 10^5` |
+| ratio balance | none | reads `policies.ratio`, `policies.shifted`, `policies.component_rows` |
+| overfit gap | 1 | on the fit's route |
+| drift | 10 to 80 (plus 1 for an unseeded fit) | unit thinning for the density and ratio fits; Part A's draw for the outcome, missingness and intermediate learners. Movement adds the RMS change of `log g_hat(A_i | x_i)` and of each policy's `log r_hat(A_i, W_i)` (log scale, so the largest ratios do not dominate; rows with `r = 0` off a fold-average component are skipped), `treatment_observation` and `intermediate`, to `_predictions` (`_learner_assessment.py:544-559`), which today reads no dose mechanism. A declared density is not refitted, and the reading says so |
+| swaps | 3 per alternative plus 3 | on the fit's route (above); `GLM()` as the treatment learner is a logistic hazard or label classifier |
 | subsample ladder | 240 (120 below 800 units or clusters) | `refute` path, unchanged |
 
-Pilot timing at `f87df5c7` (scalar shift on law D1 below, 5 folds, logistic treatment learner):
-0.40 to 0.51 s per fit on the density route at `n = 1000` (20 bins) and 3.2 to 3.7 s at
-`n = 4000` (32 bins); 0.04 to 0.22 s and 0.06 to 0.51 s on the classifier route. Drift on a
-density-route fit at `n = 1000` therefore costs up to about 40 s, and the ladder about 2 min.
+Timing at `f87df5c7` (scalar shift on law D1 below, 5 folds, logistic treatment learner): 0.40 to
+0.51 s per fit on the density route at `n = 1000` (20 bins), 3.2 to 3.7 s at `n = 4000` (32
+bins); 0.04 to 0.22 s and 0.06 to 0.51 s on the classifier route. The ladder pilot (5.5) measured
+0.12 to 0.42 s per subsample refit at the 0.7 rung (15 to 50 s per 120-refit rung, by pipeline
+and law; a polynomial or random-forest outcome, not the Super Learner).
 
 ### 2.2 The coverage tests (replacing the global PIT test of `plan.md` sec. 2.5.2)
 
 #### 2.2.1 The PIT
 
-For each out-of-fold dose density `g_hat(. | x)` and row `i`, `u_i = F_hat(A_i | x_i)`, read as
-`mass_between(lower edge, A_i)` of the stored `ConditionalDensity` (`density.py:1180-1199`).
-`x_i` is the density's conditioning design: the mechanism covariates on a scalar fit, and on a
-vector fit the factor's own design (earlier components and covariates), one PIT per dose factor
-from `joint.densities`.
+For each out-of-fold dose density `g_hat(. | x)` and row `i`, `u_i = F_hat(A_i | x_i)`, where
+`x_i` is the density's own conditioning design (the mechanism covariates on a scalar fit; on a
+vector fit the factor's design from `joint.densities`).
 
-- **Declared atoms** (`MixedDensity`, `density.py:1291-1435`): **[derivation]** at a row whose
-  dose is an atom `a`, `u_i = F_hat(a- | x_i) + V_i p_hat(a | x_i)` with `V_i ~ U(0, 1)` drawn from
-  the check's seed; elsewhere `u_i = F_hat(A_i | x_i)`. If the mixed law is the true one,
-  `P(u <= t | x) = t` for every `t`: below the atom's interval the event is `A < a` and the
-  continuous part, inside it the uniform splits the atom's mass linearly. Czado et al. (2009) is
-  the usual citation and is unread (section 0).
+- **`ConditionalDensity`:** `F_hat(t | x_i) = mass_between(e_0, t)` (`density.py:1180-1199`),
+  with `e_0` the lowest edge.
+- **`MixedDensity` (declared atoms `a_1 < ... < a_K`):** `mass_between` is the probability that
+  the dose has no atom and lies in the interval (`density.py:1385-1390`), so the CDF adds the atom
+  masses: `F_hat(t | x) = mass_between(e_0, t) + sum_{k: a_k < t} p_hat_k(x)`. At a row whose dose
+  is an atom `a`, the randomized PIT `u_i = F_hat(a- | x_i) + V_i (F_hat(a | x_i) - F_hat(a- |
+  x_i))`, with `F_hat(a | x) - F_hat(a- | x) = p_hat(a | x)` and `V_i ~ U(0, 1)` from the check's
+  seed; elsewhere `u_i = F_hat(A_i | x_i)`. The construction is CGH's eqs. (1), (2) and (B.1)
+  (manuscript sec. 2.1, p. 4; App. B, pp. 23-24), written for a mixed law. **Uniformity
+  [derivation]:** if the mixed law is the true one, then for `t` in `(0, 1)`, `P(u <= t | x) =
+  t`. Off the atoms `F` is continuous and strictly increasing on the support, so `P(F(A) <= t,
+  A off atoms) ` is the continuous mass below `F^{-1}(t)`; at an atom `a` with
+  `F(a-) < t < F(a)` the event is `A < a` off atoms plus `A = a` and `V <= (t - F(a-)) / p(a)`,
+  whose probability is `F(a-) + t - F(a-) = t`. CGH gives no proof (`sources-local.md` sec. 7).
+- **Vector factor with atoms:** refused (R-B10).
 - **Repeats.** A repeated fit is read on its first draw, as `nuisance_diagnostics` reads it
   (`validation/nuisance.py:931-934`), and the reading says so.
 - **What uniformity means.** If `g_hat` is the true conditional density, the `u_i` are i.i.d.
-  `U(0, 1)` and independent of `x_i` (L11 Thm. 2 and Cor. 1 give the converse at the level of
-  `r_alpha`). A uniform PIT histogram is necessary, not sufficient ([10] Section 1, Thm. 2), and
-  L11 Thm. 1 shows what it misses: a density equal to the true law given a reduction `g(x)`, for
-  example one that ignores a covariate, has an exactly uniform marginal PIT at every `n`. That is
-  why the marginal uniformity test is dropped and the histogram is kept only as a picture.
+  `U(0, 1)` and independent of every covariate (L11 Thm. 2, Cor. 1). A uniform PIT histogram is
+  necessary, not sufficient ([10] Section 1, Thm. 2), and L11 Thm. 1 shows what it misses: a
+  density equal to the true law given a reduction `g(x)` has an exactly uniform PIT. The marginal
+  uniformity test is dropped and the histogram is kept as a picture.
 
 #### 2.2.2 The global test (L11 Alg. 3) and the local test (L11 Alg. 1)
 
-- **Grid.** `alpha` in `ALPHAS = (0.1, 0.2, ..., 0.9)`.
-- **Regressor.** A least-squares linear smoother on a fixed basis `B(x)`: an intercept, a cubic
+- **Regressors (rev B2, review B1 B1).** `r_alpha` is regressed on `X`, the full conditioning
+  set the true law of the factor depends on, not on the density's own inputs:
+  - a scalar dose: every adjustment covariate (`data.covariate_names`, categorical columns
+    one-hot), whatever `treatment_covariates=` declared;
+  - a vector dose factor: the full adjustment set plus the treatment components the chain rule
+    conditions that factor on (its `NodeLayout` position; one-hot for categorical components).
+    Later components are not included, because a correct factor's PIT is uniform given its own
+    conditioning set and not given components that depend on its dose.
+  Why: L11 Thm. 1's proof needs only `f_hat(y|x) = f(y|g(x))`, and a regression on `g(x)` alone
+  recovers `r_alpha = alpha` exactly, so a test whose regressor sees only the density's inputs
+  inherits the blindness it was brought in to fix. Review B1's probe (`cov.py`, D1, 40 data sets
+  each): Q-drop (density on `W` without `W2` via `treatment_covariates`) rejected 40 of 40 with
+  the basis on all of `W`, 5 of 40 on the declared `W_g`, 0 of 40 with the intercept only; a
+  Q-ok-like density rejected 10, 9 and 2 of 40.
+- **What a rejection means on a restricted fit.** With `treatment_covariates=`, the fit's
+  interval needs the declared restriction (`data/treatment_covariates.py:39`,
+  `RESTRICTION_TEMPLATE`: the treatment's law given `W` depends on `W` only through `W_g`). The
+  coverage test then also reads that restriction: a rejection can mean the restriction fails,
+  which the user needs to know. The reading says so on every restricted fit.
+- **Grid.** `alpha` in `ALPHAS = (0.1, 0.2, ..., 0.9)` (L11 leaves the grid to the user).
+- **Basis.** A least-squares linear smoother on a fixed basis `B(x)`: an intercept, a cubic
   B-spline of each continuous column with 4 interior degrees of freedom
   (`SplineTransformer(n_knots=3, degree=3)` without its constant column), and indicators of each
-  binary or categorical column (one level dropped). If the basis has more than `n / 20` columns,
-  it falls back to the intercept and the standardized linear terms, and above `n / 20` again to
-  the intercept and the leading `floor(n / 20) - 1` principal components of the standardized
-  columns. `r_hat_alpha = H 1{u < alpha}`, with `H` the hat matrix of `B`.
-  - Why this regressor. L11 lets the regressor be any regression method, and the Monte Carlo null
-    is exact for any of them (below). A linear smoother makes each null draw one product with a
-    fixed `H` (a QR factorization once), so 199 draws times 9 levels cost seconds even at
-    `n = 10^5`; a boosted classifier would cost minutes to hours per call at that size. The
-    additive spline basis has power against miscalibration that varies smoothly with any single
-    covariate, which is the Thm. 1 case (an omitted or mis-shaped covariate effect). It has little
-    power against a departure that lives only in an interaction, and the reading says so. A user
-    who wants another regressor passes `coverage_basis=` (a callable `x -> B(x)`).
-- **Statistic.** `S = (1/n) sum_i (1/9) sum_alpha (r_hat_alpha(x_i) - alpha)^2` (L11 Alg. 3).
-- **Null and p-value.** Draw `M = COVERAGE_NULL_DRAWS = 199` vectors `U*` of i.i.d. `U(0, 1)`,
-  independent of `x`, refit with the same `H`, and take `p = (1 + #{S* >= S}) / (M + 1)`. With
-  `M = 199`, `0.05 (M + 1) = 10` is an integer, so the test at 5% has level exactly 0.05 when the
-  `u_i` are i.i.d. uniform and independent of `x` (ties have probability zero). The null is
-  exact whatever the regressor, because the same procedure is applied to the observed and the
-  null data. A test on out-of-fold PITs meets L11's requirement that the test data were not used
-  to fit the density, as `split-review.md` records for Alg. 1 and 3.
+  binary or categorical column (one level dropped). With more than `n / 20` columns it falls back
+  to the intercept and the standardized linear terms, and above `n / 20` again to the intercept
+  and the leading `floor(n / 20) - 1` principal components. `r_hat_alpha = H 1{u < alpha}`, `H`
+  the hat matrix of `B`.
+  - Why this regressor. L11 sec. 3.1 allows any regression method and reports that power tracks
+    the regression's MSE, recommending the regressor with the smallest validation MSE. That
+    choice depends on the data, and the Monte Carlo null stays exact only if every null draw
+    repeats it. A fixed linear smoother keeps the null exact with each null draw one product with
+    `H` (a QR factorization once): seconds even at `n = 10^5`. The additive spline basis has
+    power against miscalibration that varies smoothly with one covariate (the Thm. 1 case) and
+    little against one that lives only in an interaction; the reading says so. `coverage_basis=`
+    (a callable `x -> B(x)`) replaces it; its docstring states that it must depend on `x` alone
+    and be fixed before the PITs are seen, or the null is no longer exact.
+- **Statistic.** `S = (1/n) sum_i (1/9) sum_alpha (r_hat_alpha(x_i) - alpha)^2` (L11 sec. 3.1,
+  Alg. 3).
+- **Null and p-value [derivation].** Draw `M = COVERAGE_NULL_DRAWS = 199` vectors `U*` of i.i.d.
+  `U(0, 1)` independent of `x` and recompute `S*` with the same `H` (L11 Alg. 1, 3). The p-value
+  is the tie-broken Monte Carlo p-value `p = (1 + #{S* > S} + V #{S* = S}) / (M + 1)`, `V ~ U(0,
+  1)` from the check's seed. `S` depends on the `u_i` only through which of the 10 intervals of
+  `ALPHAS` each falls in, so it is discrete, and ties occur on an indicator or intercept basis
+  (review B1's `ties.py`: 0.4% of data sets at `n = 1000` with the intercept only, level 0.0488
+  with `>=`). With the random tie break and `0.05 (M + 1) = 10` an integer, the test at 5% has
+  level exactly 0.05 when the `u_i` are i.i.d. uniform and independent of `x`. L11's own p-value
+  is `B^-1 sum_b I(S < S^(b))` with no `+1`, slightly anti-conservative; the form above is the
+  standard Monte Carlo test, not L11's.
 - **Local tests (L11 Alg. 1).** `T(x0) = (1/9) sum_alpha (B(x0)' beta_hat_alpha - alpha)^2` at
-  evaluation points `x0`, with the same null draws. Default points: the three rows nearest the
-  10th, 50th and 90th percentiles of the first principal component of the standardized
-  conditioning design, so the reading says where along the main axis of the covariates the
-  density is off. `density_points=` (a frame of covariate rows) replaces them. Their p-values are
-  Bonferroni-adjusted over the points, printed as where to look, and never set `flagged`.
-- **Reading.** `flagged` is `True` when the global test rejects at 5%, `False` otherwise. A vector
-  fit tests each dose factor and adjusts by Bonferroni over the factors. The reading prints `S`,
-  its p-value, the basis used, the local `T(x0)` with adjusted p-values, and the PIT histogram (10
-  bins) as a picture. `cannot_show`: "A density can pass and still be wrong in a direction this
-  regression cannot see (an interaction), and the test's null is exact calibration of the fitted
-  density, which a learned density never meets: at a large n almost any learned density is
-  rejected, and at a small n a poor one may pass. A rejection says the fitted density is
-  miscalibrated given the covariates by more than this n can hide; whether that moves the
-  estimate is what drift and the swaps read."
-- **Size for a learned density.** The null is exact for the true density, not for a fitted one.
-  A consistent fitted density has PIT departures of the order of its own error, shared by every
-  held-out row of a fold, so the realized rejection rate of a reasonable pipeline exceeds 5% by
-  an amount no theorem here gives. The study measures it for Q-ok (cell B1) and the docs quote
-  it; no rule is gated on it.
+  evaluation points `x0`, with the same null draws and tie break. Default points: the three rows
+  nearest the 10th, 50th and 90th percentiles of the first principal component of the
+  standardized design `X` above. `density_points=` (a frame of `X` rows) replaces them. Their
+  p-values are Bonferroni-adjusted over the points and printed as where to look; they never set
+  `flagged`. Bonferroni rather than L11's Benjamini-Hochberg: the reading names each point that
+  is off, which is a family-wise statement, and with three points the two differ little.
+- **Reading.** `flagged` is `True` when the global test rejects at 5%. A vector fit tests each
+  tested factor and adjusts by Bonferroni over them. The reading prints `S`, its p-value, the
+  regressor set and basis, the local `T(x0)` with adjusted p-values, and the PIT histogram (10
+  bins). `cannot_show`: "A density can pass and still be wrong in a direction this regression
+  cannot see (an interaction), and the test's null is exact calibration of the fitted density,
+  which a learned density never meets: at a large n almost any learned density is rejected, and at
+  a small n a poor one may pass. A rejection says the fitted density is miscalibrated given the
+  covariates by more than this n can hide; whether that moves the estimate is what drift and the
+  swaps read."
+- **Size for a learned density.** The null is exact for the true density, not a fitted one. A
+  Q-ok-like learned density rejected 10 of 40 at `n = 1000` (review B1, `cov.py`). The study
+  measures Q-ok's rate (cell B1) and the docs quote it; no rule is gated on it.
 
-#### 2.2.3 Clustered fits **[derivation]**
+#### 2.2.3 Clustered fits [derivation]
 
-On a clustered fit, rows of one cluster can share a cluster-level dose effect the covariates do
-not hold. Their PITs are then marginally uniform given `x` but dependent, and an i.i.d. null
-understates the spread of `S`. Part B therefore tests one row per cluster: the check's seed
-picks one row of each cluster, and the test runs on those `G` rows, which are independent when
-clusters are. The null is again exact. The cost is power (`G` rows instead of `n`); with fewer
-than 100 clusters the test is refused (R-B6). Cell B4 measures the level of this rule and the
-inflation of the all-rows i.i.d. null on a law with a cluster dose effect.
+Rows of one cluster can share a cluster-level dose effect the covariates do not hold. Their PITs
+are then uniform given `x` but dependent, and an i.i.d. null understates the spread of `S`. Part
+B tests one row per cluster: the check's seed picks one row of each cluster, the test runs on
+those `G` rows, and the regressor set and basis are built on them. The rows are independent when
+clusters are, so the null is exact. Review B1's probe (`oracle.py`, D1-C, `G = 200`, 600 oracle
+data sets): the one-row rule rejected 27 (0.045) and the all-rows i.i.d. null 80 (0.133).
 
-### 2.3 The balance identity of a policy ratio **[derivation]**
+### 2.3 The balance identity of a policy ratio [derivation]
 
 Let `d_c` be one deterministic component of a declared policy (a randomized policy contributes
-one component per randomizer value; `PolicySet` stores them so, `policy.py:4278-4283`), `g` the
-law of `A` given `W`, and `g^{d_c}` the law of `d_c(A, W)` given `W`. If `g^{d_c}` is absolutely
-continuous with respect to `g` (the support conditions the fit already checks before any learner,
-`tmle.py:6395-6403`), then for every bounded `h`, by a change of variables,
+one component per randomizer value, `policy.py:4278-4283`), `g` the law of `A` given `W`, and
+`g^{d_c}` the law of `d_c(A, W)` given `W`. If `g^{d_c}` is absolutely continuous with respect to
+`g` (the support conditions the fit checks before any learner, `tmle.py:6395-6403`), then for
+every bounded `h`, by a change of variables,
 
 `E[r_c(A, W) h(A, W)] = E[h(d_c(A, W), W)]`, with `r_c = g^{d_c} / g`.
 
-This needs no invertibility of `d_c` (piecewise policies included) and holds for a vector `A`.
-It holds for the estimated ratio only if `r_hat_c = r_c`, so it is a necessary check of the
-ratio, whichever route estimated it.
+No invertibility of `d_c` is needed (piecewise policies included), and `A` may be a vector. For a
+fold's map (fold-tuned, fitted or fold-average policies), the identity holds conditionally on
+that fold's training rows, on its held-out rows, which is where the out-of-fold ratio is read.
 
+- **The reduced-ratio analogue of L11 Thm. 1 [derivation] (review B1 B1).** Let `W_g` be a
+  reduction of `W` and `d_c` depend on `(A, W_g)` only (a shift, a scale, a cap). The ratio of the
+  reduced law, `r_g = g_g^{d_c} / g_g` with `g_g` the law of `A` given `W_g`, satisfies
+  `E[r_g h(A, W_g)] = E[h(d_c(A, W_g), W_g)]` for every `h` of `(A, W_g)`, by the same change of
+  variables given `W_g`. So a ratio fitted on a reduction balances every function of the
+  reduction exactly; only functions that involve the omitted covariates can fail. Example: in D1
+  without `W2`, `A | W_g` is `N(mu_g, 1.25)` with `mu_g` linear in `W_g`'s terms, so `log r_g` is
+  linear in `(a, w_g)` and a logistic classifier on `(a, w_g)` converges to `r_g`. Review B1's
+  probe (`bal.py`, 40 data sets each): such a classifier was flagged in 40 of 40 with `H` on all of
+  `W` and in 0 of 40 with `H` on `W_g`.
 - **Moments.** `phi_{c,h,i} = r_hat_c(A_i, W_i) h(A_i, W_i) - h(d_c(A_i, W_i), W_i)`, from the
-  stored out-of-fold `PolicySet.ratio` and `PolicySet.shifted`. On a fold-tuned or fitted policy
-  `shifted` already holds each fold's map (`policy.py:4341-4345`).
-- **Default functions** `H`, on standardized `A~` (each continuous component) and `W~` (the
-  mechanism covariates, categorical columns one-hot): `1`, `A~`, `A~^2`, each `W~_j`, and each
-  `A~ W~_j`. With more than 10 covariate columns, `W~_j` runs over the leading 10 principal
-  components. `balance_functions=` (name to callable `(dose, covariates) -> (n,)`) adds or
-  replaces them.
+  stored out-of-fold `PolicySet.ratio` and `PolicySet.shifted`, **on the rows
+  `component_rows[:, c]` only** when the policy set has them (review B1 M2). Over all rows a
+  fold-average component's `phi` is `0 - h(d_c)` on the other folds' rows, so the `1` moment would
+  have mean `-(1 - 1/K)` and flag every fold-average fit.
+- **Default functions (rev B2, review B1 B1 and B2).** Bounded transforms of the standardized
+  dose and of `X`, where `X` is the full adjustment set (`data.covariate_names`, categorical
+  columns one-hot) plus, on a vector fit, every treatment component other than the dose `h` is
+  built on (categorical ones one-hot, continuous ones standardized and transformed): with
+  `t(z) = tanh(z)` applied to standardized continuous columns and centred indicators left as
+  they are, `H = {1, t(A~), t(A~)^2, X~_j, t(A~) X~_j}`, over each continuous dose component `A~`.
+  With more than 10 columns in `X~`, `X~_j` runs over `t` of the leading 10 principal components.
+  The standardization uses the observed dose's mean and SD for both sides of the identity.
+  `balance_functions=` (name to callable `(dose, covariates, components) -> (n,)`, bounded)
+  replaces or adds to them.
+  - Why bounded. The rev B1 polynomials `A~^2` and `A~ W~_j` made the sandwich's normal
+    approximation poor at the Bonferroni tail: review B1 measured a family rate of 0.058 on 4,000
+    data sets at `n = 1000` and 0.082 at `n = 250` with the true ratio, the `r A~^2` moment
+    rejecting at 0.021 against its share of 0.0019. Bounded functions remove the polynomial tail;
+    the ratio's own tail remains (below).
   - Correction to `plan.md` sec. 2.5.2, which said a function of `W` alone "checks nothing beyond
-    the mean of `r`". It checks `E[r_c | W] = 1` along `h(W)`: the ratio integrates to one given
-    the covariates. The density route meets it by construction up to a declared support's
-    truncation; the classifier route does not, and a classifier that omits a confounder fails it
-    (cell B2's Q-ratio-mis). So `1` and the `W~_j` stay in the default set; the `A~` terms check
-    the ratio's dependence on the dose.
-- **Weights and rows.** Weighted means with `data.weights`; on a weighted fit the identity is the
-  same statement under the weighted law, which is the law the fit's ratio estimates.
-- **Test.** `z = phi_bar / se`, `se` the sandwich standard error of the mean (rows, or cluster
-  sums with the `G / (G - 1)` factor on a clustered fit). `flagged` when `max |z| > z_{1 - 0.025/m}`
-  over the `m` moments of all components (Bonferroni). Printed per moment: `phi_bar` in units of
-  `sd(h)`, `z`, and the adjusted p-value.
+    the mean of `r`". It checks `E[r_c | W] = 1` along `h(W)`, which the density route meets by
+    construction up to a declared support's truncation and the classifier route does not; so `1`
+    and the `X~_j` stay.
+- **Test (rev B2).** `z_{c,h} = phi_bar / se`, with `se` the sandwich standard error of the mean
+  over `k` units (rows, or cluster sums with the `k / (k - 1)` factor on a clustered fit, `k = G`).
+  `flagged` when `max |z| > t_{k - 1}(1 - 0.025 / m)` over the `m` moments of all components
+  (Bonferroni on Student's `t` with `k - 1` degrees of freedom). Measured on the true ratio (5.5):
+  0.0415 at `n = 1000` and 0.041 at `n = 250` (4,000 data sets each), 0.045 on D1-C with the
+  cluster sandwich (4,000). A Gaussian multiplier bootstrap of `max |z|` (999 draws), which would
+  use the moments' correlation, over-rejected: 0.0495 at `n = 1000` but 0.0575 at `n = 250` (4,000
+  each) and 0.064 on D1-C (2,000); studentized Rademacher and Mammen variants did worse (0.061 to
+  0.065). Bonferroni-`t` is kept on that evidence: it holds the level at every size measured, and
+  the separation cell (B2) shows it keeps power where the ratio is wrong.
+- **Moment condition.** The sandwich needs `E[r_c^2 h^2] < infinity`; with bounded `h` that is a
+  finite chi-square divergence of `g^{d_c}` from `g`, `E[r_c^2] < infinity`. It can fail for a
+  well-posed policy: `Scale(1.5)` on a Gaussian dose has `r` of order `exp(0.28 a^2)` and
+  `E[r^2] = infinity`. The fit's influence curve needs the same condition, so a fit where it fails
+  has a broken interval as well. No test can confirm a moment from one sample; the reading prints
+  the largest share of `sum r_hat` held by one row and warns, with no verdict, when it exceeds
+  `BALANCE_TAIL_SHARE = 0.05` (a declared constant): "One row holds `<x>`% of the ratio's sum, so
+  the balance test's normal reference rests on a few rows, and the fit's interval may too."
+  `validation-methods.md` states the condition.
+- **Weights.** Weighted means and a weighted sandwich with `data.weights`; the identity is then
+  the same statement under the weighted law, the law the fit's ratio estimates.
+- **The vector density route's bounded factor (review B1 m6).** Targeting bounds the categorical
+  factor by `g_bounds` (`PolicySet.design_at`, `policy.py:5035-5066`), while `PolicySet.ratio` is
+  unbounded. The check balances the unbounded estimated ratio, which is the object being
+  checked, and the reading says the estimate uses the bounded one.
 - **Size for an estimated ratio.** Given the training folds, a held-out mean of `phi` has mean
-  `E[(r_hat - r) h]`, of the order of the ratio's error. For a correctly specified parametric
-  ratio that is `O(n^{-1/2})`, the order of `se`, so the realized rejection rate exceeds the
-  nominal level by an amount that partly cancels across folds and is not derived here. The study
-  measures it (cell B2's Q-ratio-ok) and gates the level only for the true ratio.
+  `E[(r_hat - r) h]`, of the order of the ratio's error. Measured: a correctly specified logistic
+  ratio (Q-ratio-ok) was flagged in 3 of 400 data sets at `n = 1000` (5.5). Learned ratios will
+  differ; the study prints their rates.
 - `cannot_show`: "Balance on finitely many functions is necessary only: a ratio can balance every
   function here and still be wrong. A failure says which function the ratio does not balance;
-  whether that moves the estimate is what drift and the swaps read."
-- **Fix-18** (`plan.md` sec. 2.5.2) located its classifier ratio's shortfall in this ratio term;
-  it motivates the check and does not block it.
+  whether that moves the estimate is what drift and the swaps read." On a restricted fit, the
+  reading adds that a failure on an omitted covariate can mean the declared restriction fails.
+- Fix-18 (`plan.md` sec. 2.5.2) motivates the check and does not block it.
 
 ### 2.4 Observation processes and clusters in the existing checks
 
-What each Part A check does on these structures, from the code, and what Part B changes:
-
 | check | missing outcome | missing treatment (arm-coded, in sample) | intermediate (per level) | clusters |
 | --- | --- | --- | --- | --- |
-| calibration | the `missingness` model is a tested binary report (`nuisance.py:1020-1032`); unchanged | `treatment_observation` and the propensity on recorded rows (`nuisance.py:934-967`); unchanged | `intermediate` report (`nuisance.py:1034-1046`); unchanged | cluster sandwich (`tests/unit/test_learner_assessment.py:472-516`); unchanged |
-| drift | `missingness_learner` wrapped (`_learner_assessment.py:357`, `:391-406`); when unset it falls back to the wrapped treatment learner (`:395-397`). Movement adds `missingness` (`:557-558`) | `treatment_observation` is fitted with the missingness role (`_nuisance.py:2958`), so it is wrapped. **Change:** movement adds `treatment_observation` | wrapped (`:358`). **Change:** movement adds `intermediate` | groups reach the wrapper, which draws whole clusters (`_training_share.py:77-82`; probe above) |
-| overfit gap | **Defect:** an in-sample dose fit with missing outcomes refits cross-fitted, which the estimator refuses (X53), and today that reads `status="failed"` with the error. **Fix:** before refitting, run the refit estimator's `_preflight_fit_configuration(result.data)` (`tmle.py:3875`) and report its refusal as R-B9 | **Same defect and fix:** a missing treatment is in sample only | refit through `_intermediate_option` as today | **Defect:** an in-sample fit's cross-fitted refit sets `n_folds = resolve_n_folds(5, data.n)` (`_learner_assessment.py:643-644`) without the cluster cap that `resolve_n_folds` takes (`learners/crossfit.py:1136-1142`). **Fix:** pass `cluster=data.cluster` |
-| swaps | unchanged; missingness learner not swapped | unchanged | unchanged | unchanged |
-| ladder | subsets of units; the reference holds for any asymptotically linear estimator ([7] Thm. 2.1 at the small rung; the linear term at the top rung, `plan.md` sec. 2.2) | same | same | subsets of clusters (`refute.py:5643-5651`); the reference uses the cluster count (`_subsample_request`, `_learner_assessment.py:1286-1287`); the small rung needs 800 clusters |
+| calibration | `missingness` is a tested binary report (`nuisance.py:1020-1032`); unchanged | `treatment_observation` and the propensity on recorded rows (`nuisance.py:934-967`); unchanged | `intermediate` report (`nuisance.py:1034-1046`); unchanged | cluster sandwich (`tests/unit/test_learner_assessment.py:472-516`); unchanged |
+| drift | `missingness_learner` wrapped (`_learner_assessment.py:357`, `:391-406`); unset, it falls back to the wrapped treatment learner (`:395-397`). Movement has `missingness` (`:557-558`) | `treatment_observation` is fitted with the missingness role (`_nuisance.py:2958`), so it is wrapped. **Change:** movement adds it | wrapped (`:358`). **Change:** movement adds `intermediate` | groups reach the wrapper, which draws whole clusters (`_training_share.py:77-82`) |
+| overfit gap | **Defect:** an in-sample dose fit's cross-fitted refit is refused by the estimator (X53), and today reads `status="failed"`. **Fix:** R-B9, through `_refit_configuration_refusal` (`tmle.py:5049-5088`), beside the existing outcome-scale refusal (`_learner_assessment.py:654-667`) | **same defect and fix** | refit through `_intermediate_option` | **Defect:** the cross-fitted refit of an in-sample fit sets `n_folds = resolve_n_folds(5, data.n)` (`_learner_assessment.py:643-644`) without the cluster cap (`learners/crossfit.py:1136-1142`). **Fix:** pass `cluster=data.cluster` |
+| swaps | unchanged | unchanged | unchanged | unchanged |
+| ladder | subsets of units; the reference holds for any asymptotically linear estimator ([7] Thm. 2.1 at the small rung; the linear term at the top rung, `plan.md` sec. 2.2) | same | same | subsets of clusters (`refute.py:5643-5651`); the reference uses the cluster count (`_learner_assessment.py:1286-1287`); the small rung needs 800 clusters |
 
-None of these structures changes a check's statistic; they change which rows and learners a refit
-touches. So their unit tests are exactness witnesses (T2, T8), and the study measures the ladder
-on one missing-outcome law (cell B5) and one clustered law (cell B4).
+These structures change which rows and learners a refit touches, not a check's statistic. Their
+unit tests are exactness witnesses (T2, T8), and the study measures the ladder on one
+missing-outcome law (cell B5) and one clustered law (cell B4).
 
 ### 2.5 Sampling designs
 
 A two-phase or case-control fit fixes which rows were measured or sampled. A subsample of rows
-changes the design's phase-two fraction or case-control ratio, and a share draw inside a role
-learner ignores the design, so neither the ladder's reference nor drift's definition is derived
-there. Part A runs on them silently. Part B refuses them (R-B2) rather than leave an unvalidated
-reading; which part plans them is open question Q2.
+changes the phase-two fraction or the case-control ratio, and a share draw inside a role learner
+ignores the design, so neither the ladder's reference nor drift's definition is derived there.
+Part B refuses them (R-B2); Part D owns them (thread decision Q2).
 
 ### 2.6 The summary call
 
 `result.diagnostics.learners(checks=None, *, estimand=None, alternatives=None, random_state=None,
 plan_only=False, density_points=None, coverage_basis=None, balance_functions=None)`.
 
-- `ALL_CHECKS` gains `"density"` and `"ratio_balance"`. `checks=None` adds each one on a dose fit
-  where it applies (density: the density routes; balance: a policy fit); neither refits, so both
-  are cheap by `plan.md` sec. 2.6's rule.
+- `ALL_CHECKS` gains `"density"` and `"ratio_balance"`. `checks=None` adds each on a dose fit
+  where it applies; neither refits.
 - `plan_only=True` reports them with 0 refits.
-- `LearnerAssessment.plot()` gains a PIT histogram panel per tested density beside the drift
-  ladder.
-- The three new keywords are refused with `ValueError` naming the check when the check is not
-  requested.
+- `LearnerAssessment.plot()` gains a PIT histogram panel per tested density.
+- The three new keywords raise `ValueError` naming the check when it is not requested.
+- The coverage test and the balance check each keep their own 5% family (thread decision Q5), and
+  the report says so.
 
 ## 3. Code
 
 | file | change |
 | --- | --- |
 | `src/cleverly/validation/_learner_refusals.py:100-133` | remove the dose branch (R-B1); add the sampling-design gap (R-B2) |
-| `src/cleverly/learners/_fitting.py` (`fit_learner`) | `units=` keyword, forwarded only to a learner whose `fit` names it |
-| `src/cleverly/learners/_training_share.py:68-147` | `_rows(y, groups, units)` with the unit-key draw; `fit(..., units=None)`; `FORWARDED_DECLARATIONS` through `__getattr__` |
+| `src/cleverly/learners/_fitting.py` (`fit_learner`) | `units=` keyword, routed like `groups` through `_qualified` |
+| `src/cleverly/learners/_training_share.py:68-147` | `_rows(y, groups, units)` with Bernoulli unit thinning; `fit(..., units=None)`; `FORWARDED_DECLARATIONS` through `__getattr__` |
 | `src/cleverly/learners/density.py:2100-2114`, the mixed-density fit (`:2288-2332`) | pass `units` |
 | `src/cleverly/learners/density_ratio.py:237` | pass `units=unit` |
 | `src/cleverly/interventions/joint_density.py:1696` and the categorical factor's fit | pass `units` |
-| `src/cleverly/validation/_density_checks.py` (new) | the PIT (randomized at atoms), the basis, `coverage_test` (global `S`, local `T(x0)`, the 199-draw null), the one-row-per-cluster selection, the balance moments and their sandwich; pure functions on arrays so the study and the tests call them directly |
-| `src/cleverly/validation/_learner_assessment.py` | the `density` and `ratio_balance` checks; the route pin in `_shared_estimator`, `_overfit_gap_check` and `_swapped_estimator` (F3); the preflight refusal and the cluster fold cap in `_overfit_gap_check` (`:640-667`); dose and observation-process entries in `_predictions` (`:544-559`); the categorical factor's slopes in `_calibration_check` |
-| `src/cleverly/validation/nuisance.py` | the vector categorical factor's per-cell `_binary_report`, so the calibration family holds it |
-| `src/cleverly/assessment.py` | `DiagnosticsFacade.learners` gains the three keywords; the `learners` row needs no change beyond `learner_tools_refusal` |
+| `src/cleverly/validation/_density_checks.py` (new) | the PIT (mixed CDF, randomized at atoms), the regressor set and basis, `coverage_test` (global `S`, local `T(x0)`, the 199-draw null, the tie break), the one-row-per-cluster selection, the bounded balance functions, the moments on `component_rows`, their sandwich and the Bonferroni-`t` rule, the tail-share warning; pure functions on arrays |
+| `src/cleverly/validation/_learner_assessment.py` | the `density` and `ratio_balance` checks; R-B9 and the cluster fold cap in `_overfit_gap_check` (`:640-667`); dose and observation-process entries in `_predictions` (`:544-559`); the swap reading's route sentence; the categorical factor's slopes in `_calibration_check`. No route pin |
+| `src/cleverly/validation/nuisance.py` | the vector categorical factor's per-cell `_binary_report` |
+| `src/cleverly/assessment.py` | `DiagnosticsFacade.learners` gains the three keywords |
 | `src/cleverly/_summary/vocabulary.py` | labels for `density` and `ratio_balance` |
 | `tests/docs_map.py:620-623` | add `validation/_density_checks.py` to the learner-assessment area |
 | `tests/tiers.py` | the new design test and study modules |
 
 ## 4. Tests
 
-Fast tier. Each test that checks a term which vanishes at the truth carries a nonzero witness or
-a deliberate-mutation control that fails when the term is wrong.
+Fast tier. Each test of a term that vanishes at the truth carries a nonzero witness or a
+deliberate-mutation control that fails when the term is wrong.
 
 T1. **Refusal lifted.** `test_a_continuous_dose_is_refused_until_part_b`
 (`tests/unit/test_learner_assessment.py:567-586`) is replaced: on `KINDS["shift"]`, `"band"`,
-`"atoms"`, `"policy_means"` and a vector kind, `learners()` runs, the `learners` capability row is
-available, and the ladder runs. R-B2 to R-B9 each raise or report their exact text, and
-`planned_refits` raises R-B2.
+`"atoms"`, `"policy_means"`, a vector kind and a declared-dose-mechanism fit, `learners()` runs,
+the `learners` capability row is available, and the ladder runs; on the declared fit the coverage
+test runs in sample and drift's reading says the density was not refitted. R-B2 to R-B10 each
+raise or report their exact text; `planned_refits` raises R-B2; the plotting-matrix case
+`point_tmle_two_phase` (`test_plotting_result_matrix.py:663`) expects the R-B2 refusal for
+`learners`.
 
-T2. **Share-1 exactness on every dose and observation structure.** For the scalar density route,
-the mixed density, the scalar classifier route, the vector density and vector classifier routes,
-a screened treatment learner, a learner with `policy_steps = "omit"` and one with `bin_design`,
-a clustered dose fit, an in-sample dose fit with missing outcomes, a dose fit at each intermediate
-level, and arm-coded fits with missing outcomes and with a missing treatment: a refit through
-`_shared_estimator(result, 1.0, s)` reproduces every estimate and SE to `1e-12`. Mutation
-controls: without `FORWARDED_DECLARATIONS` the `policy_steps` and `bin_design` cases differ; with
-the route pin removed, the `bin_design` case under `ratio=None` changes route and fails.
+T2. **Share-1 exactness and the route invariant.** For the scalar density route, the mixed
+density, the scalar classifier route, the vector density and vector classifier routes, a
+screened treatment learner, a learner with `policy_steps = "omit"` and one with `bin_design`, a
+clustered dose fit, an in-sample dose fit with missing outcomes, a dose fit at each intermediate
+level, and arm-coded fits with missing outcomes and a missing treatment: a refit through
+`_shared_estimator(result, 1.0, s)` reproduces every estimate and SE to `1e-12`, and every refit
+of drift, the overfit gap, the swaps and the ladder has `config.ratio_route.route` equal to the
+fit's. Mutation controls: without `FORWARDED_DECLARATIONS` the `policy_steps` and `bin_design`
+cases differ; setting `ratio = None` on the copied estimator makes the `bin_design` case resolve
+the density route on a classifier-resolved fit, and the route assertion fails. Swap case: a
+`bin_design` alternative on a classifier-resolved fit runs on the classifier route and its
+reading names the unread declaration; on a user-requested classifier route it is reported refused
+with the estimator's text.
 
 T3. **Forwarded declarations are complete.** A scan of `src/cleverly/learners/`,
-`src/cleverly/interventions/` and `src/cleverly/_ratio_route.py` for `getattr(` reads of a
-learner attribute; each name read is in `FORWARDED_DECLARATIONS` or in a short, commented list of
-names that are not declarations (`classes_`, `diagnostics_`, `get_params`, ...). A new
-declaration fails the test until it is classified.
+`src/cleverly/interventions/` and `src/cleverly/_ratio_route.py` for `getattr(` reads of a learner
+attribute; each name is in `FORWARDED_DECLARATIONS` or in a commented list of names that are not
+declarations (`classes_`, `diagnostics_`, `get_params`, ...). Class-level markers read through
+constants on `type(learner)` (`getattr(cls, LEARNER_FAMILY_MARKER)` and `DENSITY_MARKER`,
+`_support.py:954-957`) are listed as not declarations: they feed support keys, which no learner
+check reads (the checks read estimates and SEs), and a share refit's support key is not reported.
 
-T4. **Unit-key share draw.** On the density route at share 0.5, the refit's out-of-fold density
-equals `fit_conditional_density` run directly on the kept units' rows of each training fold, with
-the fit's edges, to `1e-10`; every unit's records are all kept or all dropped. Mutation control:
-Part A's label-stratified record draw keeps partial units and fails both assertions. Invariance:
-the same seed and unit set give the same kept units for two different expansions (20 and 40
-bins). Arm-coded draws are unchanged: a pinned digest of `_rows` for Part A's three cases.
+T4. **Unit thinning.** On the density route at share 0.5, the refit's out-of-fold density equals
+`fit_conditional_density` run on the kept units' rows of each training fold, with the fit's
+edges, to `1e-10`; every unit's records are all kept or all dropped. On a `MixedDensity`, the
+atom fit and the hazard fit keep exactly `K = {u : keys[u] < 0.5}` restricted to the units each
+sees. A screened pipeline treatment learner receives `units` at its final step. Mutation
+controls: Part A's label-stratified record draw keeps partial units and fails; the smallest-`k`
+rule fails the atom and hazard consistency assertion. Arm-coded draws are unchanged: a pinned
+digest of `_rows` for Part A's three cases.
 
-T5. **Vector against its scalar reading.** h1
-(`tests/unit/test_point_vector_treatment.py:737`) compares `diagnostics.learners` on both
-readings, both routes, at `checks=("drift", "density", "ratio_balance")` with drift's draws fixed
-at 5: every value equal to `1e-10`. Nonzero witness: the same comparison with the vector's `F`
-moved by a policy differs, so the test is not blind.
+T5. **Vector against its scalar reading.** h1 (`tests/unit/test_point_vector_treatment.py:737`)
+compares `diagnostics.learners` on both readings, both routes, at `checks=("drift", "density",
+"ratio_balance")` with drift's draws fixed at 5: every value equal to `1e-10`. This needs the
+dose factor's regressor set and `H` to contain `F` on the vector (an earlier component, or
+another component for `H`), as the scalar reading has `F` among its covariates
+(`test_point_vector_treatment.py:699-701`); T5 asserts the two readings build the same columns.
+Nonzero witness: with the vector's `F` moved by a policy the comparison differs.
 
 T6. **Coverage test.** (a) Level: on 2,000 seeds of i.i.d. uniform `u` independent of a 3-column
-`x`, the 5% rejection count lies in its 99% binomial range, `[76, 126]` of 2,000. (b) Exactness
-of the p-value grid: with `M = 199`, `p` takes values `k/200`. (c) Power witness, the Thm. 1
-case: PITs from `N(mu(x), 1)` read under the reduction that drops `x_2` reject in at least 0.9
-of 200 seeds at `n = 1000`, while the intercept-only basis (the global PIT test) rejects in no
-more than its 99% binomial upper bound at 5% (Thm. 1). (d) Randomized PIT: under a true mixed law
-with a 30% atom, the PIT is uniform (KS over `10^5` draws); mutation: `V_i = 1/2` fails it. (e)
-In-sample refusal R-B3. (f) The basis fallbacks at `n / 20`.
+`x`, the 5% rejection count lies in its 99% binomial range, `[76, 126]` of 2,000; repeated on an
+indicator-only basis, where ties occur, with the tie break (still in range) and with `>=`
+(mutation: conservative, below the range's centre on 20,000 seeds). (b) The p-value takes values
+in `[1/200, 1]` and is uniform under the null (KS on 2,000 seeds). (c) Power witness, the Thm. 1
+case, through `learners()`: on D1 at `n = 1000` with `treatment_covariates` dropping `W2`
+(coefficient -0.5 in `mu`, 0.45 of the dose's conditional SD of 1.118 under the reduction), the
+global test rejects in at least 0.9 of 60 seeds, while the regression restricted to the declared
+`W_g` (mutation) and the intercept-only basis reject at most at their 99% binomial upper bound
+for 5%. (d) Randomized PIT on a real `MixedDensity` fitted with the true law's oracle learner and
+a 30% atom: uniform (KS over `10^5` draws); mutations `V_i = 1/2` and the CDF without the atom
+masses fail. (e) R-B3, and a declared density tested in sample. (f) The basis fallbacks at `n /
+20`. (g) R-B10 on a vector factor with atoms.
 
 T7. **Balance identity.** On an exact law (Gaussian dose, shift `delta = 0.5`), the true ratio
 gives `phi_bar` within 4 SE of 0 for each default `h`, over `10^5` rows. Mutation controls: (a)
-`h(A, W)` on the right side instead of `h(d(A, W), W)` gives `|z| > 20` for `h = A~` (a term that
-vanishes only at `delta = 0`, so the test also runs at `delta = 0` and sees no difference, which
-shows the witness is the shift); (b) the ratio replaced by 1 fails; (c) a ratio that omits the
-confounder fails the `W~` moments. A clustered law: the cluster sandwich exceeds the row sandwich
-by its design effect within 10%.
+`h(A, W)` on the right side instead of `h(d(A, W), W)` gives `|z| > 20` for `h = t(A~)`, and the
+same mutation at `delta = 0` changes nothing, which shows the witness is the shift; (b) the ratio
+replaced by 1 fails; (c) **the reduced-ratio blind spot:** a logistic classifier ratio on `(a,
+W_g)` passes every moment built on `W_g` alone and fails the moments on the dropped column. (d)
+Level at the study's size: on 2,000 oracle data sets of D1 at `n = 1000`, the default test's
+rejection count is at most 125 (one-sided, the 99% binomial upper bound for 5%; measured 0.0415,
+5.5). (e) A fold-average shift on the exact law with the true fold ratios passes; the mutation
+that reads all rows instead of `component_rows` fails the `1` moment. (f) Weighted law with known
+weights: the weighted identity holds; unweighted means (mutation) fail. (g) The cluster sandwich
+on D1-C exceeds the row sandwich by its design effect within 10%. (h) The tail-share warning on
+`Scale(1.5)`.
 
 T8. **Observation processes and clusters.** The overfit gap on an in-sample dose fit with missing
-outcomes and on a missing-treatment fit reports R-B9 with the estimator's own message and refits
-nothing. Mutation: without the preflight it reads `failed`. The clustered in-sample fit with 3
-clusters asks for 3 folds, not 5. Drift movement lists `treatment_observation` and
-`intermediate` where they exist.
+outcomes and on a missing-treatment fit reports R-B9 with `_refit_configuration_refusal`'s message
+and refits nothing; mutation: without it, the check reads `failed`. The clustered in-sample fit
+with 3 clusters asks for 3 folds. Drift's movement entries (log density, log ratio,
+`treatment_observation`, `intermediate`) are exactly 0 at share 1 and nonzero at share 0.5.
 
-T9. **Plot and summary.** The PIT panel draws; `summary()` carries each check's
-`cannot_show`; the plotting result matrix gains a dose kind.
+T9. **Calibration of the categorical factor.** A vector fit whose cell model is scaled toward
+uniform (a miscalibrated cell learner) is flagged by its cell slope; a correct cell model is not
+flagged on that seed.
 
-T10. **Docs runtime.** The new user-guide example on a shift fit runs in the fast tier with
-explicit cheap learners.
+T10. **Plot, summary and docs runtime.** The PIT panel draws; `summary()` carries each check's
+`cannot_show`; the new user-guide example on a shift fit runs in the fast tier with cheap
+learners.
 
 The capability sweep keeps `learners: {"checks": ("calibration",)}`
-(`tests/unit/_capability_sweep_support.py:4272`), so its group stays within
-`tests/ci-budget.json`.
+(`tests/unit/_capability_sweep_support.py:4272`), so its group stays within `tests/ci-budget.json`.
 
 ## 5. Study: `learner-assessment-dose`
 
-Python study, following Part A's pattern (`tests/studies/learner_assessment_point.py`, its
-properties module, rules module and design test). It validates the tools, not the learners: on
-pipelines whose status is known, the check must find the known failure, and its level must hold
-where it is exact. Every pipeline is declared before the pilot reads any result, and a pipeline
-that fails its entry rule is printed as of unestablished status (Part A's rule), not retuned
-after the run.
+Python study on Part A's pattern (`tests/studies/learner_assessment_point.py`, its properties,
+rules and design test). It validates the tools, not the learners. Every pipeline is declared
+before the pilot reads results, and a pipeline that fails its entry rule is printed as of
+unestablished status (Part A's rule), not retuned after the run. Policy `reporting` with gated
+rules read by the properties module, failures not accountable (`FAILURE_BOUND = 0`) (thread
+decision Q3).
 
 ### 5.1 Laws
 
 - **D1** (scalar dose). `W = (W1, ..., W4, B1)`, four standard normal and a fair coin,
   independent. `mu(W) = 0.6 W1 - 0.5 W2 + 0.4 B1 + 0.5 W3 B1`, `A = mu(W) + e_A`, `e_A ~ N(0, 1)`.
   `Y = A (1 + 0.4 W1) - 0.15 A^2 + 0.5 W1^2 + 0.8 W2 W3 + B1 + e_Y`, `e_Y ~ (0.6 + 0.4 |W1|) N(0, 1)`.
-  Target: `Shift(0.5, cap=None)`, `psi = E[m(A + 0.5, W)]`, in closed form:
-  `E[(mu + 0.5)(1 + 0.4 W1)] = 0.2 + 0.5 + 0.24 = 0.94`;
-  `E[(A + 0.5)^2] = E[mu^2] + 1 + 2(0.5)(0.2) + 0.25 = 0.815 + 1.45 = 2.265`, so `-0.15 x 2.265
-  = -0.33975`; `E[0.5 W1^2 + 0.8 W2 W3 + B1] = 1.0`. **`psi = 1.60025`.** The true log ratio is
-  `0.5 (A - mu(W)) - 0.125`, linear in `A` and in `mu`'s terms, so a logistic classifier on
-  `[a, W1, W2, W3, W4, B1, W3 B1]` represents it exactly. The design test checks the truth
-  against `10^7` draws.
+  Target `Shift(0.5, cap=None)`; `psi = 0.94 - 0.15 x 2.265 + 1.0 =` **1.60025** (review B1
+  checked). The true log ratio `0.5 (A - mu(W)) - 0.125` is linear in `A` and in `mu`'s terms, so
+  a logistic classifier on `[a, W1, ..., W4, B1, W3 B1]` represents it exactly, and `E[r^2] =
+  exp(0.25) < infinity`.
 - **D1-M** (missing outcome). D1 with `logit P(Delta = 1 | A, W) = 1.5 + 0.5 W1 - 0.4 A` (about
   80% observed), MAR; same `psi`.
-- **D1-C** (clusters). `G = 200` clusters of 5 rows (`n = 1000`); D1 plus a cluster covariate
-  `W5_g ~ N(0, 1)` entering `mu` as `+0.4 W5` and `Y` as `+0.5 W5`, a cluster dose effect
-  `u_g ~ N(0, 0.5^2)` added to `A` (not in `W`), and a cluster outcome effect `v_g ~ N(0, 0.7^2)`.
-  `E[mu^2] = 0.975` and `Var(A | W) = 1.25`, so `E[(A + 0.5)^2] = 0.975 + 1.25 + 0.2 + 0.25 =
-  2.675` and **`psi_C = 0.94 - 0.40125 + 1.0 = 1.53875`**.
+- **D1-C** (clusters). `G = 200` clusters of 5 rows; D1 plus a cluster covariate `W5_g ~ N(0, 1)`
+  entering `mu` as `+0.4 W5` and `Y` as `+0.5 W5`, a cluster dose effect `u_g ~ N(0, 0.5^2)` added
+  to `A` (not in `W`), and a cluster outcome effect `v_g ~ N(0, 0.7^2)`. **`psi_C = 1.53875`**
+  (review B1 checked).
 
 ### 5.2 Pipelines
 
-Each is a cross-fitted (5 folds) `TMLE` unless marked in sample. Status comes from its direct
-simulation (`R = 2000` at `n = 1000`; the band rule of `EquivalenceBands`, Part A's entry
-rules), except where the status is the density's or ratio's, which is known by construction.
+Cross-fitted (5 folds) `TMLE` unless marked in sample. Status from the direct simulation (`R =
+2000` at `n = 1000`; the band rule of `EquivalenceBands`, Part A's entry rules), or by
+construction where it is the density's or ratio's.
 
 | pipeline | law | outcome | treatment mechanism | known status |
 | --- | --- | --- | --- | --- |
-| Q-ok | D1 | Super Learner: degree-2 polynomial `GLM` of `(A, W)` and extremely randomized trees (40 trees, leaf 10) | density route, logistic hazard on `[W, bins]` with pairwise `W` terms | estimator inside its bands (entry); density close but not exact (a binned proportional-odds hazard is not the Gaussian's) |
-| Q-drop | D1 | as Q-ok | density route, Q-ok's learner on `W` without `W2` (`treatment_covariates`) | density equal to the true law given the reduction that drops `W2`: L11 Thm. 1's case, misspecified by construction. Estimator status printed (double robustness predicts small bias) |
+| Q-ok | D1 | Super Learner: degree-2 polynomial `GLM` of `(A, W)` and extremely randomized trees (40 trees, leaf 10) | density route, logistic hazard on `[W, bins]` with pairwise `W` terms | estimator inside its bands (entry); density close but not exact |
+| Q-drop | D1 | as Q-ok | density route, Q-ok's learner with `treatment_covariates` dropping `W2` | density equal to the true law given the reduction that drops `W2` (L11 Thm. 1's case); the declared restriction is false. Estimator status printed |
 | Q-ratio-ok | D1 | as Q-ok | classifier route, logistic on `[a, W, W3 B1]`, `C = 1e4` | ratio correctly specified |
-| Q-ratio-mis | D1 | as Q-ok | classifier route, the same logistic without `W2` | ratio misspecified by construction (omits a confounder) |
+| Q-ratio-mis | D1 | as Q-ok | classifier route, the same logistic with `treatment_covariates` dropping `W2` (as Q-drop) | reduced ratio (2.3's analogue); balances every function of `W_g`, fails on `W2` |
 | Q-ratio-int | D1 | as Q-ok | classifier route, without `W3 B1` | ratio misspecified, subtle; printed only |
-| Q-ins | D1 | in sample, random forest outcome | Q-ok's density | SE short (entry: its SE-ratio interval wholly below the band) |
-| Q-slow | D1 | `k`-nearest-neighbour outcome, `k = round(n^0.3)` | Q-ok's density | a vanishing remainder that matters at `n = 1000` (Part A's P-slow entry (i): bias interval outside the band at `n = 1000` and a shrinking effect-scale bias to `n = 4000`); `R = 2000` at both `n` |
-| Q-ok-M, Q-ins-M | D1-M | in sample: true degree-2 polynomial `GLM` (correct), or random forest | Q-ok's density; missingness logistic main terms (correct) | Q-ok-M inside its bands; Q-ins-M SE short |
-| Q-ok-C, Q-ins-C | D1-C | Q-ok's, or in-sample random forest | Q-ok's density | as Q-ok and Q-ins, by direct simulation on D1-C |
-| oracle | D1, D1-C | none | the true conditional CDF and ratio, fed to `_density_checks` directly | exact level |
+| Q-ins | D1 | in sample, random forest outcome | Q-ok's density | SE short: pilot (5.5) mean SE over the spread of `psi` 0.88 on 20 data sets, ladder `rho` median 1.11; status from its direct simulation |
+| Q-slow | D1 | `k`-nearest-neighbour outcome, `k = round(n^0.3)` | Q-ok's density | Part A's P-slow entry (i), `R = 2000` at `n = 1000` and `n = 4000` |
+| Q-ok-M, Q-ins-M | D1-M | in sample: degree-2 polynomial `GLM` (correct), or random forest | Q-ok's density; missingness logistic main terms (correct) | Q-ok-M inside its bands; Q-ins-M by direct simulation |
+| Q-ok-C, Q-ins-C | D1-C | Q-ok's, or in-sample random forest | Q-ok's density | by direct simulation on D1-C |
+| oracle | D1, D1-C | none | the true conditional CDF and ratio, fed to `_density_checks` directly | exact level (coverage); measured level (balance) |
 
-### 5.3 Cells and rules (`n = 1000`)
+### 5.3 Cells, rules and their probabilities (`n = 1000`)
 
-**B1. Coverage tests.** 200 data sets each of Q-ok and Q-drop, through `learners(checks=("density",))`;
+**B1. Coverage tests.** 200 data sets each of Q-ok and Q-drop through `learners(checks=("density",))`;
 1,000 oracle data sets through `coverage_test`.
 
-- Rule B1-level (gated): the oracle's 5% rejection count lies in the 99% binomial range of
-  `Bin(1000, 0.05)`, `[33, 69]`. Pass probability 0.993 at exact level (0.89 at a true 0.04 or
-  0.06). It reads the Monte Carlo null's implementation.
-- Rule B1-sep (gated): Q-drop's rejection count is at least 172 of 200 (two-sided 95%
-  Clopper-Pearson lower bound at least 0.80) and its lower bound exceeds Q-ok's upper bound.
-  Pass probability 0.973 at a true Q-drop rate of 0.90, 0.837 at 0.88, 0.391 at 0.85, about 1 at
-  0.95, at any Q-ok rate up to 0.5 (exact binomial, computed for this plan). The pilot predicts
-  Q-drop's rate (T6(c) suggests near 1: the dropped effect is 0.45 of the dose's conditional SD);
-  if the pilot's lower bound is under 0.9 the declaration reports it before the run.
-- Mutation control (gated to fail): the intercept-only basis, the global PIT test of `plan.md`
-  sec. 2.5.2, on Q-drop's PITs from the same runs must fail B1-sep. L11 Thm. 1 predicts its
-  rejection rate near 5%.
-- Printed: Q-ok's rejection rate with its interval (what a reasonable learned density reads at
-  this `n`; the docs quote it), the local tests' adjusted p-values, Q-drop's PIT histogram, and
-  each pipeline's direct-simulation readings.
+- G1, B1-level: the oracle's 5% rejection count in `[33, 69]` (99% range of `Bin(1000, 0.05)`).
+  Exact level with the tie break, so pass probability 0.993 (review B1 measured 43 of 1000 with
+  the rev B1 basis).
+- G2, B1-sep: Q-drop's count at least 172 of 200 (Clopper-Pearson lower bound at least 0.80) and
+  its lower bound above Q-ok's upper bound. Review B1's probe: Q-drop 40 of 40 with the full-`W`
+  basis (Clopper-Pearson lower bound 0.91), Q-ok-like 10 of 40. At a true Q-drop rate of 0.95 or
+  more and Q-ok at 0.25 the rule passes with probability about 1.00; at 0.90 with 0.973.
+- C1, gated to fail: the intercept-only basis (rev B1's global PIT test) on Q-drop's PITs from the
+  same runs must fail B1-sep. Review B1: 0 of 40. Probability of failing as required: about 1.
+- C2, gated to fail: the regression restricted to the declared `W_g` on Q-drop's PITs must fail
+  B1-sep. Review B1: 5 of 40 (0.125, upper bound 0.27). Probability of failing: about 1.
+- Printed: Q-ok's rate (the docs quote it), the local tests, Q-drop's PIT histogram, the direct
+  simulations.
 
 **B2. Ratio balance.** 200 data sets each of Q-ratio-ok, Q-ratio-mis and Q-ratio-int, and the
-balance readings of B1's Q-ok and Q-drop (density route, no new fits); 1,000 oracle data sets.
+balance readings of B1's Q-ok and Q-drop (no new fits); 1,000 oracle data sets.
 
-- Rule B2-level (gated): the oracle's rejection count is at most 69 of 1,000 (one-sided:
-  Bonferroni is conservative, so a low count is expected). Pass probability at least 0.995.
-- Rule B2-sep (gated): Q-ratio-mis against Q-ratio-ok, as B1-sep (172 of 200, disjoint
-  intervals). Pass probabilities as B1-sep.
-- Mutation controls (gated to fail): (a) the right side read at `h(A, W)`, which must push the
-  oracle above 69 (it rejects in every data set at `delta = 0.5`); (b) the row sandwich in place
-  of the cluster sandwich is cell B4's.
-- Printed: Q-ratio-ok's and Q-ratio-int's rates, Q-ok's and Q-drop's density-route balance rates.
+- G3, B2-level: the oracle's count at most 69 of 1,000 (one-sided; the rule is conservative by
+  design). Measured level 0.0415 (5.5), so pass probability 1.000 (0.9965 even at 0.05).
+- G4, B2-sep: Q-ratio-mis against Q-ratio-ok, as B1-sep. Measured (5.5, the plan's estimator
+  re-implemented on stacked logistic fits): Q-ratio-mis flagged in 200 of 200 (CP lower bound
+  0.982) and Q-ratio-ok in 3 of 400 (upper bound 0.022) at the rev B2 rule. Pass probability
+  about 1.
+- C3, gated to fail: the right side read at `h(A, W)` must push the oracle count above 69 (it
+  rejects in every data set at `delta = 0.5`). Probability about 1.
+- C4, gated to fail: `H` built on `W_g` only must fail B2-sep on Q-ratio-mis (review B1: 0 of 40).
+  Probability about 1.
+- Printed: Q-ratio-int's, Q-ok's and Q-drop's rates. The pilot read Q-ratio-int at 5 of 200, the
+  null rate: the default `H` holds no product of covariates, so a ratio missing the `W3 B1`
+  interaction passes it. The docs say so, and that a user `balance_functions` holding the product
+  would see it.
 
 **B3. Dose ladder and drift.** 200 data sets each of Q-ok and Q-ins for the ladder
 (`subset_fraction=(0.7, 0.2005)`, 120 refits per rung); 200 each of Q-ok and Q-slow for drift.
 
-- Rule B3-ladder (gated, Part A's form): Q-ins's rejection rate at the 0.7 rung is at least 0.80
-  and its 95% interval lies above Q-ok's. Part A's P-ins rejected in every data set and P-ok in
-  0.40 (`progress.md`, 2026-12-01); at Q-ok 0.40 the bound needs Q-ins above 0.47, so the pass
-  probability is about 1 if Q-ins rejects in 0.95 or more.
-- Drift: readings only, as in Part A (drift ships as a reading, rev 31). Printed per pipeline:
-  mean signed `Delta(1/2)` with its interval, between-set SD, the share beyond `tau = 0.1`, and
-  the direct-simulation status. The unit-key share itself is checked exactly by T4, not here:
-  an independent study-code computation would need the same `units` plumbing, so it would not
-  be independent.
+- G5, B3-ladder: at the 0.7 rung, count the data sets whose ladder rejects at 5% with `rho > 1`
+  (the SE-too-short direction). Q-ins's count's Clopper-Pearson 95% lower bound must lie above
+  Q-ok's upper bound. Pilot (5.5): Q-ins 9 of 20 (0.45), Q-ok 0 of 20. See "Ladder rules after
+  the pilot" for why the rule is a separation rule and its pass probability.
+- Printed: each rung's rejection rates in both directions with intervals, the mean `log rho`
+  and its spread, the small rung, and the direct-simulation SE ratio.
+- Drift: readings only, as in Part A. The unit thinning is checked exactly by T4.
 
 **B4. Clusters.** D1-C, `G = 200`.
 
-- 200 data sets each of Q-ok-C and Q-ins-C, ladder top rung only (`G < 800`). Rule B4-ladder
-  (gated): as B3-ladder.
-- 1,000 oracle data sets. Rule B4-level (gated): the one-row-per-cluster coverage test's
-  rejection count in `[33, 69]`; the balance test with the cluster sandwich at most 69.
-- Controls (printed, then read): the all-rows i.i.d. null and the row sandwich on the same 1,000
-  data sets. The derivation predicts both rates above the upper bound; if either is not, the
-  docs say the one-row rule and the cluster sandwich are justified by the derivation alone on
-  this law, and nothing gates on it.
+- G6, B4-ladder: as G5 on Q-ok-C and Q-ins-C, top rung only (`G < 800`). Pilot: Q-ins-C 11 of
+  20, Q-ok-C 0 of 20.
+- G7, B4-level coverage: the one-row-per-cluster coverage test's count in `[33, 69]` on 1,000
+  oracle data sets. Exact null, pass probability 0.993 (review B1: 27 of 600).
+- G8, B4-level balance: the cluster-sandwich balance test's count at most 69 of 1,000. Measured
+  0.045 on 4,000 (5.5): pass probability 0.9998 at 0.045 (0.99 at the measurement's upper 95%
+  bound 0.052).
+- C5, gated to fail: the all-rows i.i.d. coverage null must exceed 69 of 1,000. Review B1: 0.133;
+  probability of exceeding about 1.
+- C6, gated to fail: the row sandwich must exceed 69 of 1,000. Measured 0.091 (5.5): probability
+  of exceeding 0.989.
 
-**B5. Missing outcome.** D1-M, in sample. 200 data sets each of Q-ok-M and Q-ins-M, ladder
-`(0.7, 0.2005)`. Rule B5-ladder (gated): as B3-ladder. Printed: drift readings of Q-ok-M and the
-overfit gap's R-B9 reading (a declaration check: every data set must print it; a unit test pins
-it, so it is not a rule).
+**B5. Missing outcome.** D1-M, in sample, 200 data sets each of Q-ok-M and Q-ins-M, ladder
+`(0.7, 0.2005)`. G9, B5-ladder: as G5, at the 0.7 rung. Pilot: Q-ins-M 14 of 20, Q-ok-M 1 of 20. Printed: drift of Q-ok-M and the overfit gap's
+R-B9 reading (a declaration check pinned by T8, not a rule).
 
-**Primary rows.** Q-ok's shift on 1,000 draws of D1, a sanity row no verdict reads (Part A's
-pattern).
+**Ladder rules after the pilot.** Rev B1 copied Part A's floor (Q-ins rejecting in at least
+0.80 of data sets). The pilot (5.5) measured the dose pipelines' power at `n = 1000`, top rung,
+120 refits: Q-ins 0.45 (CP 95% interval 0.23 to 0.68), Q-ins-C 0.55 (0.32 to 0.77), Q-ins-M
+0.70 (0.46 to 0.88). The in-sample random forest makes the dose fit's SE short by about 10 to 25%
+(mean SE over the spread of `psi`: 0.88, 0.75, 0.89; Q-ok 1.07, Q-ok-C 0.91, Q-ok-M 1.04, each on
+20 data sets). A one-shot ladder at 120 refits detects a 12% SE shortfall about half the time,
+so a 0.80 floor would fail for a reason that is the instrument's honest power, not a defect.
+Declared now, before any study run (`guide/studies.md`, "Power cells": the floor is the study's
+to declare and must be reached before the declaration):
 
-**Seeds.** `seed` and `resampling_seed` declared in the record; every family draws from its own
-labelled stream (`tests/studies/evidence/seeds.py`, `stream_seed`), so a smoke never fits a
-declared data set.
+- G5, G6 and G9 are separation rules: the Q-ins pipeline's count of `rho > 1` rejections has a
+  CP lower bound above the Q-ok pipeline's upper bound, on 200 data sets each. The rate itself is
+  printed with its interval, and the docs quote it as the ladder's measured power against this
+  SE shortfall at `n = 1000`; they do not say the ladder catches a short SE reliably.
+- Pass probabilities at 200 data sets (40,000 simulated pairs of binomial counts): about 1.000
+  for each rule at the pilot's point rates with the Q-ok pipeline at the nominal one-sided 0.025;
+  at the Q-ins pipeline's pilot CP lower bound against Q-ok at its pooled pilot upper bound
+  (1 of 60, upper bound 0.089), G5 0.847, G6 0.999, G9 1.000. At 100 data sets G5 would fall to
+  0.967 and 0.43 at those two ends, so the ladder cells keep 200.
+- G5' stays: the arithmetic check of Part A's cell 2 (the stored SE scaled by 0.8 moves every
+  `rho` by exactly 1.25, `plan.md` sec. 5, cell 2), an exactness check with probability 1.
 
-**Policy and failure accounting.** `publication_policy="reporting"`, as Part A, with the gated
-rules read by the properties module (`PROPERTY_RULES`), failures not accountable
-(`FAILURE_BOUND = 0`). See Q3.
+**Primary rows.** Q-ok's shift on 1,000 draws of D1, a sanity row no verdict reads.
 
-**Family pass probability.** Under the design's assumptions (exact oracle levels; Q-drop,
-Q-ratio-mis and the in-sample pipelines detected at 0.95 or more), the seven gated rules pass
-together with probability about `0.993^2 x 0.995^2 x 1^3`, about 0.98; at detection rates of 0.90
-for Q-drop and Q-ratio-mis, about `0.98 x 0.973^2`, about 0.93. The design test recomputes it from
-the pilot.
+**Seeds.** Declared `seed` and `resampling_seed`; every family draws from its own labelled stream
+(`tests/studies/evidence/seeds.py`, `stream_seed`).
+
+**Family pass probability (M4).** Gates after the pilot: G1, G2, G3, G4, G5, G5' (exact
+arithmetic, probability 1), G6, G7, G8, G9; gated-to-fail controls C1 to C6.
+
+| item | probability of the required outcome | source |
+| --- | --- | --- |
+| G1 | 0.993 | exact null, binomial |
+| G2 | about 1.00 (0.973 at a Q-drop rate of 0.90) | review B1 probe, 40 of 40 |
+| G3 | 1.000 | measured 0.0415 on 4,000 |
+| G4 | about 1.00 | measured 200 of 200 against 3 of 400 |
+| G5 | about 1.00 (0.847 at both pilot ends) | ladder pilot, 9 of 20 against 0 of 20 |
+| G5' | 1 | exact arithmetic |
+| G6 | about 1.00 (0.999) | ladder pilot, 11 of 20 against 0 of 20 |
+| G7 | 0.993 | exact null |
+| G8 | 0.9998 (0.99 at the upper bound) | measured 0.045 on 4,000 |
+| G9 | about 1.00 (1.000) | ladder pilot, 14 of 20 against 1 of 20 |
+| C1, C2, C3, C4, C5 | about 1 each | probes |
+| C6 | 0.989 | measured 0.091 on 4,000 |
+| product | **about 0.975** at the pilots' point values (about 0.80 if G2, G5 and G8 all sit at their conservative ends at once) | |
+
+The design test recomputes the product from the declared pilots.
 
 ### 5.4 Budget and placement
-
-Per-fit times from the pilot timing of 2.1, with a Super Learner outcome taken at four times the
-single learner (Part A's P-ok ran 0.8 s at `n = 1000`; assume 2 s on the density route, 1.5 s on
-the classifier route, 0.4 s for the in-sample and nearest-neighbour pipelines, 4 s at
-`n = 4000`):
 
 | part | fits | CPU-h |
 | --- | --- | --- |
 | direct simulations, `R = 2000` at `n = 1000`: Q-ok, Q-drop, Q-ratio-ok, Q-ratio-mis, Q-ins, Q-slow, Q-ok-M, Q-ins-M, Q-ok-C, Q-ins-C; Q-slow at `n = 4000` | 22,000 | about 9 |
 | primary: Q-ok, 1,000 draws | 1,000 | about 0.6 |
-| B1 and B2 fits (200 x 5 pipelines) and the oracle tests (3,000 tests, no fits) | 1,000 | under 1 |
-| B3 ladder: 200 x (Q-ok, Q-ins) x 240 refits | 96,000 | about 18 |
-| B3 drift: 200 x (Q-ok, Q-slow) x up to 80 refits | 32,000 | about 8 |
-| B4 ladder: 200 x (Q-ok-C, Q-ins-C) x 120 refits | 48,000 | about 13 |
-| B5 ladder: 200 x (Q-ok-M, Q-ins-M) x 240 refits | 96,000 | about 11 |
-| smoke (scale 0.01, two replicates per group) | | about 1 |
-| total | about 296,000 | **about 61**, plus or minus half until the pilot times it |
+| B1 and B2 fits (200 x 5 pipelines) and the oracle tests (no fits) | 1,000 | under 1 |
+| B3 ladder readings: 200 x (Q-ok, Q-ins) x 240 refits | 96,000 | about 18 |
+| B3 drift: 200 x (Q-ok, Q-slow) x up to 80 refits | 32,000 | about 11 (review B1) |
+| B4 ladder readings: 200 x 2 x 120 refits | 48,000 | about 13 |
+| B5 ladder readings: 200 x 2 x 240 refits | 96,000 | about 11 |
+| smoke | | about 1 |
+| total | about 296,000 | **about 64**, plus or minus half |
 
-Pilot first (Part A's order): one data set per pipeline with timing, the predicted Q-drop and
-Q-ratio-mis rates from 50 data sets each (cheap: no refits), and Q-slow's direct simulation, before
-the design review.
+The ladder cells keep 200 data sets per pipeline: at 100, G5's pass probability at the pilot's
+conservative ends falls to 0.43 (5.3). The pilot's refit times (0.12 to 0.42 s) are below this
+table's rate, which budgets Q-ok's Super Learner.
 
-Placement (`guide/studies.md`, "Where a study runs"): no R phase, so either machine. Cloud
-estimate: the driver shards by cell group into four shards of about 15 CPU-h; on 4-core runners
-(`nproc` 4 in this container) that is about 4 h each plus 1 h to set up and push, about 5 h to a
-pushed result, no shard near the 24-hour limit. Local estimate: the Study queue's wait plus about
-61 CPU-h at the laptop's latest comparable rate. Recommendation: cloud, four runners, unless the
-local queue is empty and can start within an hour without Eric, in which case the 20% rule of the
-guide decides. The brief states both estimates from the smoke's measured rates.
+Placement (`guide/studies.md`, "Where a study runs"): no R phase. Cloud: four shards of about 16
+CPU-h, about 4 h each on 4-core runners plus 1 h to set up, about 5 h to a pushed result. Local:
+the Study queue's wait plus 64 CPU-h at the laptop's latest comparable rate. Recommendation:
+cloud, unless the local queue can start within an hour without Eric; the brief states both
+estimates from the smoke.
 
-## 6. Plots and assessment
+### 5.5 Pilots run for rev B2
 
-No estimator, target, estimand or support key is added, so `KINDS` and the plot result matrix
-gain only the dose kind for `LearnerAssessment.plot()`'s PIT panel. Capability answers change for
-the point family only:
+All on cleverly-tmle `d502d02d`, `OMP_NUM_THREADS=1`. Scripts kept in the session scratchpad
+(`pilotB/balpilot.py`, `balvar.py`, `balt.py`, `ladderpilot.py`); not study code.
 
-| point fit | `learners` | subset ladder |
-| --- | --- | --- |
-| `TMLE` and presets, continuous dose or vector with a dose | supported (Part B; T1, T2) | supported |
-| any point fit with a two-phase or case-control design | refused `IMPLEMENTATION_GAP` X130 (R-B2) | refused, same; scalar `subset` as today |
-| every other point row | as Part A | as Part A |
+**Balance level and power** (no fits except the stacked logistic ratios; under 5 CPU-minutes).
+The true ratio is `exp(0.5 (A - mu) / v - 0.125 / v)`, `v = 1` on D1 and 1.25 on D1-C. Default
+`H` is rev B2's bounded set on all of `X` (13 moments on D1, 15 on D1-C).
 
-## 7. Docs
+| setting | data sets | Bonferroni-`t` (rev B2) | Bonferroni-`z`, bounded | Gaussian multiplier bootstrap | studentized Mammen / Rademacher |
+| --- | --- | --- | --- | --- | --- |
+| D1 oracle, `n = 1000` | 4,000 | **0.0415** | 0.046 | 0.0495 | |
+| D1 oracle, `n = 250` | 4,000 / 2,000 | **0.041** | 0.0485 | 0.0575 (4,000); 0.0595 (2,000) | 0.0635 / 0.0625 |
+| D1-C oracle, cluster sandwich, `G = 200` | 4,000 / 2,000 | **0.045** | 0.058 | 0.064 (2,000); 0.056 (2,000) | 0.065 / 0.061 |
+| D1-C oracle, row sandwich (control C6) | 4,000 / 1,000 | **0.091** | 0.107 | 0.113 | |
+| Q-ratio-ok (correct logistic ratio, 5-fold) | 400 / 200 | **3 / 400** | 4 / 200 | 4 / 200 | |
+| Q-ratio-mis (ratio without `W2`) | 200 | **200 / 200** | 200 / 200 | 200 / 200 | |
+| Q-ratio-int (ratio without `W3 B1`) | 200 | **5 / 200** (0.025; the omitted `W3 B1` term is invisible to the default `H`, which has no product of covariates) | | | |
 
-- `docs/user-guide/methods-learners.md`: replace "a continuous dose refuses it until a later
-  release" (`:486-488`) with the dose checks in plain words: the coverage test (does the fitted
-  dose model describe how the dose varies given the covariates), the balance check (does the
-  weight the estimate uses reproduce the shifted dose), what each cannot show, and Q-ok's
-  measured rejection rate once B1 registers. Add the swaps sentence from `progress.md`: "The
-  library ships no recalibrator. To see whether calibrating your weights would move the
-  estimate, wrap a calibrated learner (for example scikit-learn's `CalibratedClassifierCV`) and
-  pass it as an alternative to the swaps." Lead with the call; the theory goes in a Details
-  dropdown.
-- `docs/technical-reference/nuisance-learners.md`: lift the Part B sentence (`:343`); add the
-  density and balance checks to "Checks of one fit's learners" with their statistics, nulls and
-  limits; X129 owns the section's framing.
-- `docs/technical-reference/validation-methods.md`: the PIT and randomized PIT, the coverage
-  statistic and its exact Monte Carlo null, the basis and its fallbacks, the one-row-per-cluster
-  rule, the balance identity and its default functions, each with the derivation and its
-  conditions; the unit-key share draw under drift.
-- `docs/technical-reference/scope-and-refusals.md`: row `:188` loses the dose case; R-B2 to R-B9
-  join it.
-- `docs/technical-reference/method-evidence/learner-assessment-dose.md` (new), `index.md` (grid
-  rows), `evidence.md` (the instrument), the Nuisance learners row of `index.md:62`.
-- `docs/user-guide/refutation.md`: the ladder on dose and clustered fits.
-- `docs/user-guide/run-time-and-memory.md`: the density checks refit nothing; drift and the
-  ladder cost on a density-route fit (section 2.1's timing).
-- `docs/api/results-assessment.md`: the three keywords.
-- `docs/references.md`: Zhao et al. (L11) and Gneiting et al. [10], once Zhao's `sources.md`
-  entry exists (section 0).
-- `docs/roadmap.md`: the X130 entry (`:1557`) moves Part B to shipped and records R-B2's owner and
-  R-B7 as X130 (B2).
-- The handoff runs `python -m tests.docs_impact --worktree --body-file <body>`, `python -m
-  tests.prose`, and `nox -s docs`.
+**Ladder** (cells B3, B4, B5; 58 CPU-minutes on 4 cores, about 15 minutes of wall time). Top
+rung 0.7 only, 120 refits per data set, 20 data sets per pipeline, `Shift(0.5, cap=None)` on the
+density route with a logistic hazard, `n = 1000` (`G = 200` on D1-C), through
+`refute(..., tests=("subset",))` with Part A's dose refusal lifted in the script. Q-ok stand-ins
+used a degree-2 polynomial `LinearRegression` outcome (the true basis) instead of the Super
+Learner, to fit the budget: cross-fitted on D1 and D1-C, in sample on D1-M (as Q-ok-M). The Q-ins
+pipelines used `RandomForestRegressor(n_estimators=50)` in sample.
 
-## 8. Order of work
+| pipeline | law | `rho > 1` rejections (CP 95%) | `rho < 1` rejections | mean `log rho` (SD) | median `rho` | mean SE / SD of `psi` | s per data set |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Q-ok stand-in | D1 | 0 / 20 (0 to 0.17) | 3 / 20 | -0.057 (0.109) | 0.951 | 1.07 | 22.0 |
+| Q-ins | D1 | **9 / 20** (0.23 to 0.68) | 0 / 20 | 0.115 (0.073) | 1.110 | 0.88 | 27.3 |
+| Q-ok-C stand-in | D1-C | 0 / 20 (0 to 0.17) | 1 / 20 | -0.024 (0.073) | 0.997 | 0.91 | 36.6 |
+| Q-ins-C | D1-C | **11 / 20** (0.32 to 0.77) | 0 / 20 | 0.121 (0.061) | 1.134 | 0.75 | 50.4 |
+| Q-ok-M | D1-M | 1 / 20 (0 to 0.25) | 3 / 20 | -0.020 (0.089) | 0.974 | 1.04 | 14.6 |
+| Q-ins-M | D1-M | **14 / 20** (0.46 to 0.88) | 0 / 20 | 0.176 (0.075) | 1.179 | 0.89 | 24.3 |
 
-1. This plan: Opus review, remediation until clean. Zhao's `sources.md` entry from the local
-   research thread before the review closes (Unread 1).
-2. Implementation on a branch from main: F1 to F3 and T2 to T5 first, since every later check
-   refits through them; then the density module and its tests; then the observation-process and
-   cluster fixes; then the refusals and docs.
-3. Pilot, study declaration and design review (`guide/studies.md` step 2), smoke, brief, run,
-   registration, PR, merge on green.
+Rejection is the two-sided chi-square test on `(k - 1) rho^2` at 5% (the library's
+`statistic_pvalue`, which the script's own computation reproduced to 1e-12), split by the side of
+`rho`. The "mean SE / SD of `psi`" column is a 20-data-set reading, so each value is uncertain by
+about 16%: it corroborates the ladder's direction and is not a direct simulation. Q-ok's three
+`rho < 1` rejections include one data set (seed 105) whose SE was 0.118 against a median 0.072, a
+conservative reading. The `psi` means are 1.612, 1.589, 1.603 and 1.572 on D1 and D1-M (truth
+1.60025) and 1.562 and 1.542 on D1-C (truth 1.53875).
 
-Part B depends on nothing in A3, C or D. X131 to X133 touch different reports; X132's tested
-balance of arm weights is a different identity and shares no code with 2.3.
-
-## 9. Open questions
-
-- **Q1. Zhao's source record.** Zhao et al. is recorded read in `survey.md` and checked in
-  `split-review.md`, but not in `sources.md` or `sources-local.md`. Is that record enough to cite
-  it in the docs, or must the entry exist first? Recommended: add the entry first (cheap, cloud).
-- **Q2. Sampling designs.** Part B refuses `learners()` and the ladder on two-phase and
-  case-control fits, which Part A runs on silently. Which part owns them: Part D, or a new X130
-  item? Recommended: Part D, with the refusal in Part B so no unvalidated reading ships meanwhile.
-- **Q3. Study policy.** `reporting` with gated rules, as Part A, or `gated`? The level rules are
-  claims the docs will state ("level 5% for the true density"). Recommended: `reporting`, for
-  consistency with Part A and because the readings (Q-ok's rejection rates, drift) are most of
-  the evidence.
-- **Q4. `nuisance_models()`.** Should the PIT and balance appear there too (the X129 table lists
-  "no density or ratio check" as its gap)? Recommended: not in Part B; `learners()` holds them,
-  and a later change can surface the same functions.
-- **Q5. Separate families.** Part B gives the coverage test and the balance check their own
-  5% families instead of joining the calibration slopes' Bonferroni family, so a dose fit with
-  three checks has a higher chance of some finding than one. Recommended as planned, since each
-  check reads a different object and none gives a verdict; the docs say so.
+**No further pilot is needed for the ladder rules.** Rev B2's draft sized a search for a
+dose pipeline with a short SE (in-sample 1-nearest-neighbour, deeper forests, an in-sample
+classifier ratio) in case the random forest did not separate; it did, so that search is dropped.
+The direct simulations of 5.4 (`R = 2000`) give each pipeline's status before the declaration.
 
 ## Thread decisions on the open questions (2026-12-02)
 

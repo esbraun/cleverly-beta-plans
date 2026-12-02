@@ -485,3 +485,33 @@ from it: the `(1 + #) / (M + 1)` p-value, the fixed linear-smoother regressor, t
 PITs of a vector dose, the randomized PIT at atoms, and the one-row-per-cluster rule. These are
 Part B's own.
 ```
+
+## Remediation (rev B2, 2026-12-02)
+
+Every finding is adopted; none is rebutted. Section numbers are `plan-B.md` rev B2's.
+
+| finding | change | where |
+| --- | --- | --- |
+| B1 | The coverage regression runs on the full adjustment set (`data.covariate_names`) plus the treatment components the factor conditions on, whatever `treatment_covariates=` declared. The balance functions use the full adjustment set plus every other treatment component. The reduced-ratio blind spot is derived as the balance analogue of L11 Thm. 1. C2 and C4 (the `W_g`-only basis and `H`) are gated to fail. T6(c) and T7(c) are the witnesses. | 2.2.2, 2.3, 5.3 (G2, G4, C2, C4), T6(c), T7(c) |
+| B2 | The default `H` is bounded (`tanh` of standardized columns). The family critical value is Bonferroni on `t` with `k - 1` degrees of freedom, using the row sandwich, or the cluster sandwich on a clustered fit. The condition `E[r^2] < infinity` is stated: `Scale(1.5)` on a Gaussian dose violates it, and a tail-share warning fires at 0.05. Levels were measured on the true ratio before declaring: 0.0415 (D1, `n = 1000`, 4,000 sets), 0.041 (`n = 250`) and 0.045 (D1-C cluster sandwich). The Gaussian, Mammen and Rademacher multiplier bootstraps measured 0.056 to 0.065 at `n = 250` and on D1-C, so they were rejected. | 2.3, 5.3 (G3, G8, C6), 5.5 balance table, T7(d), T7(h) |
+| M1 | F3 and its mutation control are withdrawn. The route is stated as an invariant (`tmle.py:2376-2379`, `3560-3562`, `3575-3588`) and tested in T2. The swap case is decided: a swap runs on the fit's resolved route and names any declaration it did not read; on a user-requested route the estimator's refusal is reported. A dose-MSM fit has no route. | 1.1, 2.1, T2 |
+| M2 | Each policy component's balance moments read only its `component_rows` (`policy.py:4328-4333`). A fold-average witness is added, with a mutation that reads all rows. | 2.3, 3, T7(e) |
+| M3 | A dose ladder pilot ran (58 CPU-minutes, cleverly-tmle `d502d02d`): top rung 0.7, 120 refits, 20 data sets per pipeline. `rho > 1` rejections were Q-ins 9/20, Q-ins-C 11/20 and Q-ins-M 14/20, against 0/20, 0/20 and 1/20 for the correct pipelines. The 0.80 floor is not reachable at `n = 1000`, so G5, G6 and G9 become separation rules (CP intervals disjoint, 200 data sets each), with power printed and quoted in the docs. Pass probability is about 1 at the pilot's rates, and 0.847 / 0.999 / 1.000 at its conservative ends. The ladder cells keep 200 data sets. | 5.2, 5.3 ("Ladder rules after the pilot"), 5.4, 5.5 |
+| M4 | The gates are recounted: G1 to G9 (G5, G6 and G9 as separation rules) and G5' (the exact arithmetic check), plus the gated-to-fail controls C1 to C6. Each has a measured or computed probability. The product is about 0.975 at the pilots' point values, and about 0.80 if G2, G5 and G8 all sit at their conservative ends at once. | 5.3 "Family pass probability" |
+| m1 | The tie-broken p-value is `p = (1 + #{S* > S} + V #{S* = S}) / (M + 1)`, with `V` uniform from the check's seed, which gives an exact level. It is marked as the plan's own derivation, not L11's. An indicator-only basis is tested with `>=` as a mutation. | 2.2.2, T6(a) |
+| m2 | The mixed-density CDF adds the atom masses: `F(t) = mass_between(e_0, t) + sum_{a_k < t} p_k`. The randomized PIT at an atom is `F(a-) + V p(a)`, the plan's own derivation (Czado et al. 2007 manuscript cited for the construction only, eq. (1)-(2), Sec. 2.1, p. 4; (B.1), App. B). A vector factor with atoms is refused (R-B10). T6(d) runs on a real `MixedDensity`, with mutations `V = 1/2` and no atom masses. | 0, 1.4 (R-B10), 2.2.1, T6(d), T6(g) |
+| m3 | Bernoulli unit thinning: keep unit `u` iff `keys[u] < share`, one global kept set. `units` reaches a pipeline's final step through `_qualified`. T4 adds the mixed-density case and a screened learner, with the smallest-`k` rule as a mutation. | 2.1 (F1), 3, T4 |
+| m4 | R-B9 calls `TMLE._refit_configuration_refusal(data)` on the switched estimator. | 1.4 (R-B9), 2.4, T8 |
+| m5 | `H` and the coverage basis include the categorical treatment components (one-hot) and the other continuous components, so the vector and scalar readings build the same columns. T5 asserts this and adds a nonzero witness. | 2.2.2, 2.3, T5 |
+| m6 | The vector density route's reading says that the unbounded `PolicySet.ratio` is balanced, while targeting uses the `g_bounds`-bounded one (`policy.py:5035-5066`). | 2.3 |
+| m7 | A declared dose mechanism is covered. The coverage test runs in sample (R-B3 does not fire), and drift and the swaps refit only the outcome. T1 and T6(e) cases are added. | 1.1, 1.2, 1.3, T1, T6(e) |
+| m8 | Nonzero witnesses are added for each item. The categorical-factor slope is checked with a miscalibrated cell model (T9). Drift's movement entries are zero at share 1 and nonzero at 0.5 (T8). The weighted identity has an unweighted-means mutation (T7(f)). T6(c) gives the dropped coefficient (-0.5, 0.45 of the conditional SD). | T6(c), T7(f), T8, T9 |
+| m9 | R-B6's 100 is stated as a declared power floor, not a theorem. | 1.4 (R-B6) |
+| N1 | Local tests use Bonferroni over the three points (family-wise, small difference at three points). The reason is stated, and Benjamini-Hochberg is named. | 2.2.2 |
+| N2 | The reason the scalar `subset` keeps running on designs is stated. R-B2 covers the new tools. Learner tools for sampling designs are Part D. T1 names `point_tmle_two_phase` (`test_plotting_result_matrix.py:663`). | 1.4 (R-B2), T1 |
+| N3 | T3 lists the class-level markers (`LEARNER_FAMILY_MARKER`, `DENSITY_MARKER`, `_support.py:954-957`) as not declarations, with the reason. | T3 |
+| N4 | Drift's movement of the density and ratio is the RMS change on the log scale (`log g_hat`, `log r_hat`), so the largest ratios do not dominate. | 2.1 (refit table), T8 |
+| N5 | Unread item 1 is closed by this review's L11 reading (`sources.md` [L11]). `coverage_basis` must depend on `x` alone, and its docstring says so. | 0, 2.2.2 |
+
+The Czado, Gneiting and Held locators come from `sources-local.md` sec. 7 (plans main, #1232).
+The thread decisions Q1 to Q5 appended to rev B1 are kept at the end of rev B2.
