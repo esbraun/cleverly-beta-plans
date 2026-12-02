@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 3, 2026-12-02.
+Rev 4, 2026-12-02.
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -18,12 +18,16 @@ rows pass (1.1).
 
 The t is an empirical widening indexed by sparsity: $\nu$ is small where few observations carry the
 estimate's variance, and the interval widens there. The committed fits do not establish a mechanism
-for it (2.3). What they show is that its allocation across times and laws beats any single
-widening factor. Over every risk and difference row outside heavy weights, at all three times,
-mean $|\mathrm{cov} - 0.95|$ is 0.0059 for the t against 0.0075 for the best global factor (1.03);
-within one quartile the t is no better than a constant of the same width (2.2). Those fits chose
-the candidate, so a new study on held-out laws decides whether it ships, against a comparator of
-the same width on the same rows and a placebo with the same widths and no allocation.
+for it (2.3). What they show is that it beats any single widening factor of the same width. Over
+every risk and difference row outside heavy weights, at all three times, mean
+$|\mathrm{cov} - 0.95|$ is 0.0059 for the t against 0.0075 for the best global factor (1.03). Most
+of that gain is that the t widens early more than late: a factor per quartile, fitted on these
+same fits, gets most of it, and the t's further gain beyond time is small (0.0008, 99% interval
+0.0001 to 0.0014) (2.2). The claim is therefore "beats a constant widening"; a factor per
+quartile is not a rule a user could apply, because how much to widen at each time depends on the
+law, which the t reads from the data. Those fits chose the candidate, so a new study on held-out
+laws decides whether it ships, against a comparator of the same width on the same rows and a
+placebo with the same widths and no allocation.
 
 | step | what | where it runs |
 | --- | --- | --- |
@@ -37,7 +41,7 @@ the same width on the same rows and a placebo with the same widths and no alloca
   902-950, `_small_sample_df` 1388-1395, `effective_df` 1406-1420, `interval_scale` 1423-1440,
   `_range_scale` 1442-1465, `_interval_limits` 1751-1790, `_plugin_wald_test` policy and range
   branches 1868-1885, `to_frame` `effective_df` 2174, `interval_reference` 2544 and 2733-2755,
-  the derived-estimate builders 3094 and 3395); `src/cleverly/inference/results.py` 763, 915,
+  `make_estimate` 2802 (its construction at 3094) and `median_estimates` 3248 (built at 3395)); `src/cleverly/inference/results.py` 763, 915,
   1497 (generic combinators); `src/cleverly/inference/_summaries.py:104, 259, 283` and
   `src/cleverly/_summary/_estimates.py:164, 201-211` (reporting keyed on `"skew_t"`);
   `src/cleverly/inference/sparse.py` 1-50; `src/cleverly/inference/delta.py:420-480`;
@@ -149,14 +153,18 @@ values across fits and rows reads 0.0112 to 0.0116 on the first-quartile family,
 Readings that decide the choice:
 
 - **Chosen: switched SE + t.** Treated cause 2 at the first quartile covers 0.943 to 0.954
-  (shipped 0.920 to 0.931), where the global factor of the same mean width reads 0.929 to 0.931.
+  (shipped 0.920 to 0.931), where the global factor of the same mean width reads 0.929 to 0.940.
   Every other first-quartile row outside V2 covers 0.934 to 0.972. Mean risk-scale width rises 13%
   to 23% at treated cause 2 (`explore4.out`, `review/check4.py`), 3% to 10% at most other
   first-quartile rows, 1% to 6% at later rows, and by at most 3.8% where an estimate reads
   supported today ($r \le 0.2458$, $\nu \ge 33$).
-- Within one row, and within one quartile, a constant factor of the t's mean width covers as well
-  as the t (`review/check1.py`, `review2/c1.py`). The t's value is its allocation across times and
-  laws, which needs no tuning: it widens where the curve is sparse, which is mostly early.
+- Within one row a constant factor of the t's mean width covers as well as the t
+  (`review/check1.py`). Within the first quartile so does a constant; at the median quartile the
+  t does slightly better (0.0014, 99% interval 0.0002 to 0.0019) (`review3/c4.py`). A factor per
+  quartile with the t's mean width gets most of the t's gain over one global factor (0.0009, 99%
+  interval 0.0003 to 0.0013); the rest, 0.0008 (0.0001 to 0.0014), is the t's gain beyond time.
+  The t needs no tuning: it widens where the curve is sparse, which on these laws is mostly early,
+  while a factor per quartile would have to be fitted for each law.
 - Over-coverage: the highest row reads 0.972 (V3 control cause 2, 0.963 shipped), inside the 0.98
   ceiling. It is width without benefit, and the study reports it (4.1).
 - The t is needed on the logit scale: on the identity scale treated cause 2 covers 0.906 to 0.929
@@ -207,10 +215,13 @@ change in the shared core. Every other estimator stays bit-identical:
   `effective_df` on an unclustered estimate) instead of `interval_scale == "skew_t"`:
   `_summary/_estimates.py:164, 201-211` (df cell and column), `inference/_summaries.py:104, 259,
   283` (interval and test wording), `influence.py:2174` (`to_frame` `effective_df`).
-- **Setting.** `make_estimate` (2802) gains the keyword. `build` (1027-1049) sets it by scale: on
-  every level and difference, and on ratios and restricted means only when the module constant
-  `CURVE_T_FUNCTIONALS` is true, which PR A2 sets from the study's 4.2 reading. The stored-RMST
-  negation (1884-1896) copies it from `stored`.
+- **Setting.** `make_estimate` (2802) gains the keyword. `build` (1027-1049) sets it by target, not
+  by scale (restricted means are built as `"level"` and `"difference"` too): on every risk and risk
+  difference ($q < K$), and on the restricted-mean targets ($q \ge K$) and stored ratios only when
+  the module constant `CURVE_T_FUNCTIONALS` is true, which PR A2 sets from the study's 4.2
+  reading. The stored-RMST negation (1884-1896) copies it from `stored`. `_ratio` (around
+  `result.py:1436-1446`, after `_derive`) and `rmtl()`/`rmst()` clear it on their output unless
+  `CURVE_T_FUNCTIONALS`.
 - **Copying.** Each combinator passes "every input carries it": `smooth_contrast`
   (`inference/results.py:668`, built at 763), `transform_estimate` (842, built at 915),
   `ratio_contrast` (1383, built at 1497) and `median_estimates` (`influence.py:3248`, built at
@@ -220,7 +231,7 @@ change in the shared core. Every other estimator stays bit-identical:
   through `_TargetedRisks`, so a longitudinal result never gets it. A derived ratio or restricted
   mean clears it unless `CURVE_T_FUNCTIONALS`.
 - **The test object.** `WaldTest` gains the df of the t it inverts; `_plugin_wald_test` fills it
-  (`influence.py:1893-1903`) and `to_dict` (616-618) emits it, and `_summaries.py:255-260, 280-285`
+  (`influence.py:1897-1907`) and `to_dict` (616-618) emits it, and `_summaries.py:255-260, 280-285`
   read it, so the wording names the t.
 
 ### 3.2 Support and floors
@@ -296,8 +307,9 @@ biased near 0.95, so power read at another size would mislead).
 
 - **Benefit against the comparator:** over every gated risk and difference row at all three times
   (the family the comparator's width is matched on), the paired 99% interval of
-  $E(\text{comparator}) - E(t)$ lies above 0. Neither widening alone nor early-only widening
-  matched on the same rows can pass it unless the t's allocation is better.
+  $E(\text{comparator}) - E(t)$ lies above 0. A widening of the same width spread evenly cannot
+  pass it. A factor per quartile can come close (2.2); it is reported, not gated, because it is
+  not a rule a user can apply.
 - **Benefit against the shipped interval:** over the first-quartile risks and differences, the
   paired 99% interval of $E(\text{shipped}) - E(t)$ lies above 0.
 - **Harm:** at no row, at any time, of a risk, difference, ratio, RMST or RMTL does the t
@@ -309,18 +321,23 @@ biased near 0.95, so power read at another size would mislead).
   $E(t) - E(\text{shipped})$ is at most 0.005, with power at least 0.90 at the run's size when the
   true difference is 0. Below that power they keep the normal reference.
 
-Controls (each must behave so, or the run is void; each has a power of at least 0.90 computed in
-the pilot at the run's size and stated in the declaration; if one falls short, the size rises):
+Controls (each must behave so, or the run is void). Where a control must fire, the pilot computes
+its power at the run's size and the declaration states it (at least 0.90; if it falls short, the
+size rises):
 
 - **Placebo control:** the benefit-against-the-comparator clause, with the placebo in place of the
-  t, must fail. On the committed fits the placebo reads 0.0112 to 0.0116 on the first-quartile
-  family against the comparator's 0.0113.
+  t, must fail, and the t must beat the placebo: the paired 99% interval of
+  $E(\text{placebo}) - E(t)$ over the same family lies above 0, with power 0.90. On the committed
+  fits, over every row at all three times, the placebo reads 0.0075, the comparator 0.0076 and the
+  t 0.0059; $E(\text{placebo}) - E(t)$ is 0.0016 (0.0009 to 0.0022).
 - **Coverage control:** the t at $0.85\,s$ must fail the coverage clause at treated cause 1 at the
   first quartile in W1 (the sparse cause) and at treated cause 2 at the first quartile in W2 (the
   base law's sparsest cell).
-- **Harm controls:** a per-row factor that puts the pilot's coverage at about 0.985 at the row with
-  the highest shipped coverage must fire the first harm part there; global factor 1.10 must fire
-  the later-row part (on the committed fits 0.0147 against the shipped 0.0063).
+- **Harm controls:** a per-row factor that puts the pilot's coverage at 0.99 at the row with the
+  highest shipped coverage must fire the first harm part there (power 0.92 at 2,000 fits per cell,
+  `review3/c4.py`). Global factor 1.10 reads the later-row part (0.0147 against the shipped 0.0063
+  on the committed fits); it is an instrument check that the clause computes, not a power
+  statement.
 
 ### 4.3 The share floor
 
