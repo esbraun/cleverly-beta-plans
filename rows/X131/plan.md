@@ -1,6 +1,6 @@
 # X131 plan, Part A: censored PIT of the continuous-time survival and censoring curves
 
-Rev 7, 2026-12-02 (rev 6: P0 oracle outcome, Q5 settled; rev 7: review of rev 6, chi-square reference kept, stop-rule override stated, Q6)
+Rev 8, 2026-12-02 (rev 6: P0 oracle outcome, Q5 settled; rev 7: review of rev 6, chi-square reference kept, stop-rule override stated, Q6; rev 8: study design review, primary sanity row and its reading, realistic family-wise figure)
 
 Code anchors are at cleverly-tmle main `86ae852d`. Scope: `rows/X131/scope.md`. Sources:
 `rows/X131/sources.md` (Haider et al., read first-hand), `rows/X131/sources-2.md` (Austin, Harrell
@@ -502,6 +502,26 @@ Wilson gate passes with probability above 0.9999. Family-wise over the twelve si
 the four power gates and M1: about 0.999 at size 0.05 and 0.92 at size 0.055, assuming power of
 at least 0.85 on every power gate (recomputed in the design test; the review's `fw.py` gives 0.9989
 and 0.9206, and 0.861 if D3 and D6 sit at 0.80, which the 0.90 power target above rules out).
+
+**Primary phase (rev 8).** The harness's sharded runner needs a primary phase, so the record
+carries a sanity row as the X130 refuter-calibration studies do: 1,000 fits of law C with the
+study's estimator, each reporting `ate_regimen[1 vs 0 @ t=1.29545]` (the risk difference at
+`t80`) against its exact value −0.125039 (checked by a 2M-row Monte Carlo, −0.12505), with the
+gates the record's `Margins()` give a primary (coverage: 99% Clopper-Pearson lower limit ≥ 0.90,
+plus bias and SE-ratio gates). Cross-fitted, correctly specified Cox rows of the `continuous_survival`
+study cover 0.942 to 0.949, so the coverage gate passes with probability 0.997 at 0.945 and 0.978
+at 0.94. It shows the curves under test come from the correctly specified fit the study claims; no
+verdict of the censored PIT reads it. **Its red reading:** a red primary is a fit defect suspect;
+the censored PIT gates are still read, but nothing is registered until the thread diagnoses the
+fit.
+
+**Family-wise pass, realistic (rev 8).** The common-size figure above is pessimistic: the F
+cells read fitted curves, whose P0 sizes are 0.005 to 0.0175 (pass probability about 1), so the
+O cells are the binding size check (and the F gates cannot see a moderate anti-conservative
+defect, which the docs state). At the measured oracle rates the six O gates pass together with
+probability 0.98 (0.96 at P0's own C rates), the power cells and M1 about 1, and with the
+primary the whole record about 0.94 to 0.98. D4 (NPHc) and D6 (CWc) had no P0 power read; a
+16-fit smoke in the design review rejected 15/16 and 16/16.
 
 **Red-cell reading, declared now.** A size row above its gate: the tool's test is mis-sized on that
 law; the rule stays descriptive (no `VERDICT_EVIDENCE` row) for the configuration the law

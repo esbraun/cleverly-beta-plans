@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: implementation reviewed clean; study driver and design test on the branch. P0 oracle fired the stop rule; diagnosis found no defect; plan rev 7 keeps chi-square (the brief F scaling was reverted, e572025a9) and overrides the stop rule on pooled evidence (C m10 .0543/.0538 over 60k draws), put to Eric as Q6. Cox `converged_` fix PR esbraun/cleverly-tmle#981 open (reviewed, remediated).
+- State: declaration committed and design-reviewed (cleverly-tmle 703e410d, run branch `claude/x131-declared`); runner brief `rows/X131/brief-declared.md` ready (two cloud runners). Cox fix PR esbraun/cleverly-tmle#981 open (also fixes red main: blip sub-panel rule for `replicates`).
 - Thread: "Add survival nuisance calibration (X131)" (cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr).
 - Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
 - Open PRs: esbraun/cleverly-tmle#981 (Cox converged_ flag).
 - Running jobs: none.
 - Open decisions: none (Eric chose proceed on pooled evidence for Q6, 2026-12-02 16:24Z).
-- Next step: merge #981 on green; P0 fit part via a runner (brief `rows/X131/brief-p0.md`), declaration, study design review.
+- Next step: coordinator starts two runners on brief-declared.md; the row thread reads the results, registers, docs review, PR.
 
 ## Log
 
@@ -48,3 +48,6 @@ One dated entry per step, newest last.
 - 2026-12-02: plan rev 6 narrow review (plan-review-5.md): amend; majors A (the F scaling is not Hotelling's conversion for a null-centred W; a 3% deflation) and B (rev 6 read an override as a pass). Rev 7: F scaling reverted in cleverly-tmle e572025a9 (library and P0 summary back to chi-square), 2.3 rewritten, section 5 states the override with all three independent chi-square draw sets pooled (C m10 .0543/.0538, 60,000 draws) and a restated pooled rule; Q6 card to Eric.
 - 2026-12-02: Cox fix review: clean except one major (entry mutation masked by the new bound) and a minor/nit; all fixed; PR esbraun/cleverly-tmle#981 opened.
 - 2026-12-02: Eric chose "Proceed on pooled evidence" (Q6, 16:24Z). P0 fit part running in the row thread (cleverly-tmle e572025a9, 4 jobs).
+- 2026-12-02: P0 fit part run in the row thread (e572025a9, 560 chunks; summary committed 53b8d11f0, records archived on `claude/x131-p0` 257dac41c). Fitted curves m=10 size: C .0175/.0125, Cc .005/.0125, Ch .0075/.0175, C10 0/.0175; NPH survival power 0.87, CW censoring power 0.96; seconds per fit 1.4 (C10) to 4.4 (Cc). Oracle rates reproduce 3fd0d091 exactly.
+- 2026-12-02: declaration beb6c286a (implementer): primary sanity row (1,000 fits of C, risk difference at t80, truth -0.125039), DECLARATION_PENDING cleared, POOLED_ORACLE record, regenerate.py via ShardedRun, design test 56 passed; registry entries wait for the run (repo convention). Smoke 4.0 s per fit at 4 jobs; budget 14.4 to 19 CPU-h.
+- 2026-12-02: study design review (study-design-review.md): fix then run; M1 primary red reading, m1-m3, nits; all adopted (703e410d, plan rev 8, brief). D4/D6 16-fit smokes rejected 15/16 and 16/16.
