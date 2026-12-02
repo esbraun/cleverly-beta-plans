@@ -628,3 +628,15 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - Merged main (3 conflicts: _support.py joint_learner option, _jackknife_data_refusal, provenance-revisions).
 - Registered: rows G67 (4), cases, descriptions, evidence page, grid, docs. Registration review (`s2-registration-review.md`) fixed.
 - PR esbraun/cleverly-tmle#979 (body `pr2-body.md`), subscribed. Next: green CI -> admin-merge -> tell coordinator -> TRACKER row via plans PR; R comparator follows later (non-blocking). Runner scratch kept until merge; branches `-s2-run`, `-s2-run-ckpt`, `-s2-pilot` can be pruned after merge.
+
+## 2026-12-02 12:35Z: PR 2 merged
+
+- CI fixes before merge: SDR/IPSI methods pass `replicate_variance`; sampled SDR replicate refusal
+  pinned; repeat witness named; seed root 20261202 declared shared (auxiliary); S2 added to both
+  interval-audit screens and `asymmetric_audit.CURRENT`; S2 clause bindings; SurvivalDRTMLE
+  `REPLICATES_REFUSAL` row on scope-and-refusals.md. Two main merges (conflicts only in
+  natural-extension-verdicts.md and provenance-revisions.md).
+- esbraun/cleverly-tmle#979 admin-merged at 86ae852d after 32/32 green checks.
+- Open: R comparators for S1 and S2 (non-blocking, local queue). Runner branches
+  `claude/project-thread-fx9gox-s2-run`, `-s2-run-ckpt`, `-s2-pilot` are idle; the cloud proxy
+  refuses branch deletes, so weekly branch hygiene prunes them. Runner scratch can be deleted.
