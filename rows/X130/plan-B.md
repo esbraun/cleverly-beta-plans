@@ -1,5 +1,34 @@
 # X130 Learner-assessment tools: Part B plan
 
+Rev B4, 2026-12-02. Records the implementation's M3 confirmation and its deviations from rev B3;
+no rule, threshold, count, law, pipeline or seed changes. Rev B3's text below stands except where
+rev B4 notes it.
+
+Rev B4 (implementation reviews B1 and B2, `impl-review-B1.md`, `impl-review-B2.md`):
+
+- **M3 confirmation.** Rev B3's ladder pilots ran Q-ok and Q-ok-C with a plain logistic hazard;
+  the declared pipelines use the pairwise-`W` hazard (`hazard_learner`). The confirmation ran the
+  declared pipelines at the 0.7 rung (120 refits, stream `m3_confirmation`, 160 data sets,
+  2.9 CPU-h, `b-pilot/m3-confirm/`). Upward rejections: Q-ins 11/20 against Q-ok 0/40 (G5),
+  Q-ins-C 11/20 against Q-ok-C 1/40 (G6), Q-ins-M 16/20 against Q-ok-M 1/20 (G9). Jeffreys
+  predictive pass probabilities from the confirmation alone: G5 0.99997, G6 0.9998, G9 0.99997;
+  pooled with the pilots, above 0.9999999. The gates stand unchanged.
+  `_learner_assessment_dose_rules.CONFIRMATION` holds the counts and the design test gates each
+  rule on them.
+- **Budget (5.4).** Measured at about 33 CPU-h (ladder 22.7, drift 4.6, direct simulation 4.8,
+  the rest 0.7) from the property smoke on a 4-core cloud container, not 64; the design test
+  recomputes it. The regeneration driver has no shard option, so the run is one runner.
+- **Deviations from rev B3.** (a) The clustered and classifier-route share fits thin whole units
+  (clusters on a clustered fit) by the same keys as the density's parts. (b) A two-level
+  categorical factor reports one cell model, not two complementary ones. (c) `checks="all"`
+  adds only the dose checks that apply. (d) The coverage test reads conservatively on a learned
+  binned density (the bin edges are sample quantiles), measured and documented. (e) The study
+  joins the evidence registry with its run's artifacts, as Part A did, since a registered study's
+  provenance check reads its committed manifest. (f) Zhao et al. (2021) was read first-hand
+  (`sources.md` [L11]), and the references say so. (g) The study's implementation key is
+  `cleverly-learner-assessment-dose`; the primary phase carries the record's failure bound 0.01
+  and the property phase `FAILURE_BOUND = 0`.
+
 Rev B3, 2026-12-02. Plan only; no library code is changed by this revision.
 
 Rev B3 remediates plan review B2 (`plan-review-B2.md`: 0 blocking, 2 major, 3 minor, 2 nits; its
@@ -945,6 +974,9 @@ to declare and must be reached before the declaration):
   conventions, 40,000 draws). The added seeds widen only the Q-ins-C side, and the gate rule
   above does not depend on them, since G6 was gated before they ran. G9 is unchanged: Q-ok-M is
   the declared in-sample polynomial GLM, so its pilot was the real pipeline.
+- **Rev B4: confirmation on the declared pipelines.** G5 11/20 against 0/40, G6 11/20 against
+  1/40, G9 16/20 against 1/20; each predictive pass probability from the confirmation alone is
+  at least 0.9998 (rev B4 note at the top).
 - G5' stays: the arithmetic check of Part A's cell 2 (the stored SE scaled by 0.8 moves every
   `rho` by exactly 1.25, `plan.md` sec. 5, cell 2), an exactness check with probability 1.
 
@@ -986,7 +1018,7 @@ The design test recomputes the product from the declared pilots.
 | B4 ladder readings: 200 x 2 x 120 refits | 48,000 | about 13 |
 | B5 ladder readings: 200 x 2 x 240 refits | 96,000 | about 11 |
 | smoke | | about 1 |
-| total | about 296,000 | **about 64**, plus or minus half |
+| total | about 296,000 | **about 64**, plus or minus half (rev B4: measured about 33) |
 
 The ladder cells keep 200 data sets per pipeline: at 100, G6's pass probability at its
 pessimistic corner falls from 0.866 to 0.45 (predictive 0.996). Refit times: the pilot's 0.12 to
