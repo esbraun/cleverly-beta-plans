@@ -5,12 +5,13 @@ result. Report back to the X5 thread ("Continue X5 PR 2 incremental intervention
 
 ## Where
 
-- Repo: esbraun/cleverly-tmle, branch `x5-ipsi-study` at commit `<SHA>` (check out the branch, so
+- Repo: esbraun/cleverly-tmle, branch `x5-ipsi-study` at commit `84741ebc63a1de1be062fc54eafdb983ccffd304` (check out the branch, so
   `HEAD` equals its upstream: the declared run refuses otherwise). Push results to the same branch.
 - Checkpoint backups go to esbraun/cleverly-beta-plans, branch `x5-ipsi-study-raw`, under
   `rows/X5/runs/` (gzipped tarballs, `git add -f`). No PR on either repo.
 - Cloud, `nproc --all` cores. Cost at the pilots' rate (about 0.35 to 0.5 CPU-s a n = 2000 fit):
-  - main study: about 185,000 n = 2000 fit equivalents, 18 to 26 CPU-h;
+  - main study: about 185,000 n = 2000 fit equivalents plus 4,000 fits at n = 8000 (about 1 CPU-s
+    each), 19 to 27 CPU-h;
   - slow-g study: about 3 CPU-h.
 
 ## Setup
