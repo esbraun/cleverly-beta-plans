@@ -6,9 +6,9 @@
 - Thread: "Add survival nuisance calibration (X131)" (cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr).
 - Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
 - Open PRs: esbraun/cleverly-tmle#981 (Cox converged_ flag).
-- Running jobs: declared run shard 2/2 rerun (runner B) under shard 1's library versions (numpy 2.5.4, pandas 3.1.1); then runner B merges s1 (4f408d26f) + s2b.
+- Running jobs: none. Engine underflow fix plan being written (rows/X131/plan-fix-underflow.md).
 - Open decisions: none (Eric chose proceed on pooled evidence for Q6, 2026-12-02 16:24Z).
-- Next step: coordinator starts two runners on brief-declared.md; the row thread reads the results, registers, docs review, PR.
+- Next step: review the underflow fix plan, implement (bugs first), then rerun the declared study under a fresh declaration at the fixed commit; then register.
 
 ## Log
 
@@ -53,3 +53,6 @@ One dated entry per step, newest last.
 - 2026-12-02: study design review (study-design-review.md): fix then run; M1 primary red reading, m1-m3, nits; all adopted (703e410d, plan rev 8, brief). D4/D6 16-fit smokes rejected 15/16 and 16/16.
 - 2026-12-02 ~18:00Z: declared run started on two cloud runners; first checkpoints pushed, no failures.
 - 2026-12-02 19:12Z: both shards complete with no failures (shard 1 4f408d26f, 7,406 s; shard 2 0963f5f25, 7,191 s), but `--merge` refused: the run key's `versions` differ (shard 1 numpy 2.5.4/pandas 3.1.1, shard 2 numpy 2.5.5/pandas 3.1.2). Decision: rerun shard 2 at the same commit with its venv matched to shard 1 (not a result-changing rerun; same code, seeds, declaration). Lesson for briefs: multi-runner briefs must name exact library versions for every shard (or have later runners match the first shard's shard.json) before launch.
+- 2026-12-02 21:14Z: declared run merged by runner B (cleverly-tmle claude/x131-declared 6ae4b47a5; shard 2 rerun under shard 1's versions). gates.csv: every declared gate passes (F sizes .007-.015; O sizes .048-.064; D1 .884, D3 .970, D4 .941 (964), D6 .934; M1 1.0/1.0); primary passes (bias -0.00095, coverage .947, SE ratio .987). Merge exit 1: D4 lost 36/1,000 fits to `DataError: initial survival falls below 1e-250` (bound 10), and the property module declared no PROPERTY_RULES so every censored_pit row read property_passed false.
+- 2026-12-02: reading fix 412be1d2d: Wilson S3 `row` rule in the property module, recomputed from committed rows (gates.csv byte-identical; properties.csv property_passed true except D4__survival; accounting and manifest hashes; provenance-revisions entry); three design tests. D4 worst case 907/1000 (Wilson lower .887) still passes, but the harness reads bound exceeded.
+- 2026-12-02: D4 root cause: a LIBRARY DEFECT. The engine's underflow guard (engine.py ~1637) reads both arms' product-limit survival at the last target time; counterfactual untreated-arm curves with fitted Λ 199-443 underflow through 1e-8 jump-bound factors though exp(-Λ) >= 2e-193, and the values the score divides by are 0.019-0.038. Without the guard, _targeting.py:300 hits 0/0. Fix direction: log-scale survival and ratios, divide only where needed, narrow the guard. Repro: P._draw(("D4", 7, 1000, STREAMS["D4"])). Decision (row thread, bugs first, merit): fix the engine, then rerun the declared study at the fixed commit under a fresh declaration rather than accept a red D4.
