@@ -1,0 +1,6 @@
+D 1000 4000 166 0.0415 row-sandwich: 0 0.0
+D 250 4000 164 0.041 row-sandwich: 0 0.0
+C 1000 4000 180 0.045 row-sandwich: 365 0.0912
+ok 1000 400 3 0.0075 row-sandwich: 0 0.0
+mis 1000 200 200 1.0 row-sandwich: 0 0.0
+int 1000 200 5 0.025 row-sandwich: 0 0.0

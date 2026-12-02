@@ -1,1 +1,0 @@
-{"old": {"activation": "relu", "lr": 0.001, "patience": 20, "hidden": [64, 64]}, "new": {"activation": "silu", "lr": 0.001, "patience": 20, "hidden": [64, 64, 64, 64]}}

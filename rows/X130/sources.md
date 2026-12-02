@@ -181,6 +181,47 @@ What A3 takes from it:
   over `O` samples. S4 is Scenario 1's "replicate the bias" condition, read as a fraction.
 - Their variance results favour the bootstrap over EMCS for the SE question (M4).
 
+## [L11] Zhao, Dalmasso, Izbicki and Lee (2021), diagnostics for conditional density models
+
+"Diagnostics for Conditional Density Models and Bayesian Inference Algorithms", Proceedings of
+the 37th Conference on Uncertainty in Artificial Intelligence (UAI 2021). Read first-hand in the
+cloud on 2026-12-02 by the Part B plan review (`plan-review-B1.md`): arXiv 2102.10473v6
+[stat.ME], 23 Jul 2021, 16 pages (main text and supplementary materials A to C). Locators below
+are arXiv v6. The survey (`survey.md` sec. 1, row L11) and the split review read the same version
+earlier.
+
+- Section 2, Notation: the test data `D` is an i.i.d. hold-out set not used to train `f_hat`.
+  Definition 1 (global consistency): `H0: f_hat(y|x) = f(y|x)` for every `x, y`. Definition 2:
+  `PIT(y; x) = int_{-inf}^{y} f_hat(y'|x) dy'`. Definition 3: local consistency at a fixed `x`.
+- Theorem 1 (insensitivity to covariate transformations): if `f_hat(y|x) = f(y|g(x))` for some
+  `g`, then `PIT(Y; X) ~ Unif(0, 1)`. So a global PIT uniformity test can pass a misspecified
+  model at any `n`. Examples given: a linear model (`g(x) = beta' x`) and variable selection
+  (`g(x) = x_S`). Proof in Supp. A.
+- Theorem 2: `H0(x)` holds iff the law of `PIT(Y; x)` given `x` is `Unif(0, 1)`. Corollary 1:
+  `r_alpha(x) := P(PIT(Y; x) < alpha | x) = alpha` for every `alpha` in `(0, 1)` iff
+  `f_hat(.|x) = f(.|x)`. Equation 5 defines `r_alpha` as the regression of
+  `I(PIT(Y; X) < alpha)` on `X`. Proofs in Supp. A.
+- Section 3.1: regress the indicators on `X` with any regression method ("kernel smoothers to
+  random forests to neural networks"), on an i.i.d. test sample not used to construct `f_hat`.
+  Local statistic `T(x) = |G|^-1 sum_{alpha in G} (r_hat_alpha(x) - alpha)^2`. Global statistic
+  `S = n^-1 sum_i T(X_i)`. For several local tests the authors advocate Benjamini-Hochberg.
+  Empirically, power tracks the regression's MSE (citing Kim et al. 2019, Thms. 3.3 and 4.1), and
+  they recommend choosing the regressor with the smallest validation MSE. Run the global test
+  first, then local tests where it rejects.
+- Algorithm 1 (local coverage test p-values) and Algorithm 3 (Supp. B, global coverage test): the
+  null is simulated by drawing `U_1..U_n ~ Unif[0, 1]` independently of `X`, forming
+  `I(U_i < alpha)`, and refitting the same regression for each of `B` draws. The p-value is
+  `B^-1 sum_b I(stat < stat^(b))`, with no `+1`. The grid `G` is left to the user.
+- Section 3.3 and Theorem 3: for multivariate `Y` the paper uses HPD values instead of the PIT.
+  Theorem 4 (Supp. A): HPD values are also insensitive to covariate transformations.
+
+What X130 Part B takes from it: Theorem 1 (why the global PIT test is dropped), Theorem 2 and
+Corollary 1 (the regression target `r_alpha`, regressed on the full `X`), and Algorithms 1 and 3
+(the statistics `T` and `S` and the Monte Carlo null by redrawn uniforms and a refitted
+regression, on held-out PITs). Not from it: the randomized-tie `(1 + #) / (M + 1)` p-value, the
+fixed linear-smoother regressor, the per-factor PITs of a vector dose, the randomized PIT at
+atoms, and the one-row-per-cluster rule. These are Part B's own.
+
 ## Not read here (blocked, requested from the local research thread)
 
 - Politis and Romano (1994), "Large sample confidence regions based on subsamples under minimal
