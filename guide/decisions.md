@@ -39,8 +39,7 @@ decision, edit its line here and delete the old one in the same plans PR.
 | 2026-10-23 | Notebooks run their refit cells in the slow test tier. |
 | 2026-10-23 | Open a pull request only when it is meant to merge. Reviews happen on branches. |
 | 2026-10-15 | Every estimate carries a support label, supported or experimental, with no opt-in. The standard is `SupportRows` in `src/cleverly/_support_rows.py`. |
-| 2026-10-14 | Python studies gate a merge; R comparator studies follow in later PRs and never block. |
-| 2026-10-14 | Theory and comparators: a missing comparator never blocks a method, study or release, and a comparator never replaces missing theory (`docs/architecture-invariants.md#theory-and-comparators`). |
+| 2026-10-14 | Python studies gate a merge; R comparator studies follow in later PRs and never block, and a missing comparator never blocks a method, study or release ([science](science.md#theory-and-comparators)). |
 | 2026-10-12 | Changes reach `main` of either repo only through a pull request. |
 | 2026-10-12 | Cleanup of finished scratch, caches and merged worktrees is allowed without asking. Check that a worktree is clean and its HEAD pushed first. |
 | 2026-10-07 | Red cells: fix genuine defects and rerun under a fresh declaration; never game a test ([studies](studies.md)). |

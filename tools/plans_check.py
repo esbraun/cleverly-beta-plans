@@ -58,7 +58,6 @@ POINTERS_EXPIRE = dt.date(2026, 11, 19)
 #: rows use ``rows/<ID>/``.
 LEGACY_ROWS = {
     "X91": ("X91-", "x91-", "separable-fallback"),
-    "band-finite-sample": ("band-finite-sample-",),
 }
 
 #: Files the guide needs.

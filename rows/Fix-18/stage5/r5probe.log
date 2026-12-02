@@ -1,6 +1,0 @@
-# r5probe.py, cleverly-tmle 1b3fc2f+, correct outcomes, draw 16 (Stage 2 seeds at 2,000, Stage 3 at 8,000).
-# Compare on the same draws: stack + targeted logistic (4b/4a) ratio median squared error 0.047 / 0.016; oracle 0.004 / 0.001.
-spline 2000 16 curve/v0 0.758 bands [0.911, 0.942, 1.036, 0.944, 0.84] l2 0.0837
-targeted 2000 16 curve/v0 0.774 bands [0.849, 1.095, 1.034, 0.96, 0.948] l2 0.0797
-targeted 8000 16 curve/v0 0.961 bands [0.933, 1.057, 0.928, 1.021, 1.338] l2 0.0473
-spline 8000 16 curve/v0 0.986 bands [0.993, 0.989, 0.954, 1.018, 1.537] l2 0.0363
