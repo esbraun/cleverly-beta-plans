@@ -8,14 +8,15 @@
   both repos.
 - **Code (PR A2, not opened; it opens after the study passes).** cleverly-tmle branch
   `claude/project-thread-h3vi15`: de258149 (t reference), 498019ba (study declaration, docs),
-  4a89d9ab (implementation-review remediation), 64b2ec2a (design-review remediation; adds
-  `CURVE_T_RISKS`). Targeted tests pass. Shared-test edit for the PR body: the summary width
+  4a89d9ab and d719f676 (implementation-review remediations), 64b2ec2a and fc4f6101
+  (design-review remediations; `CURVE_T_RISKS`; clause statistic D; pseudo-run sizing). Targeted tests pass. Shared-test edit for the PR body: the summary width
   allow-list gained the five continuous-survival fixtures (the df column).
 - **Study `continuous-survival-early-interval`.** Laws W1 cause-1 intercept -1.8 (times 0.7,
   1.77, 3.75); W2 Weibull 0.7 + admin censoring (0.4, 2.5) (0.12, 0.36, 0.77); W3 base at 4,000;
   W4 own law -1.0 at 500 (0.63, 1.57, 3.25); W5 reported. Reviews: `impl-review-a2.md`,
-  `design-review-a2.md` (both remediated); repeat reviews running (`impl-review-a2-2.md`,
-  `design-review-a2-2.md` when done).
+  `design-review-a2.md`; repeat reviews `impl-review-a2-2.md` (approved, round 3) and
+  `design-review-a2-2.md` (2 blockers, 4 majors on the sizing and controls; remediated in
+  fc4f6101; round 3 running).
 - **Next.** Clear the repeat reviews; pilot brief (`pilot-runner-brief-a2-early.md`) and a
   Sonnet runner (1,000 draws per cell, about 18 CPU-h; W3 is memory-heavy, fewer jobs); fill
   COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES; primary run
@@ -258,3 +259,8 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
 - 2026-12-02: implementation review (2 majors, 9 minors/nits) remediated in 4a89d9ab; design review
   (1 blocker: W4 sparsity; power method, placebo, controls) remediated in 64b2ec2a; plan rev 6
   records the declared changes (4.6). Repeat reviews running.
+- 2026-12-02: repeat implementation review approved after round 3 (d719f676). Repeat design review
+  found the coverage control unsizable at 0.85 and the pilot's power method invalid (E's bias,
+  non-root-n spread); fc4f6101 moves the gain clauses to the debiased squared deviation D, sizes on
+  pseudo-runs at declared/pilot gains with a joint power, shrinks the coverage control to 0.70, and
+  moves the harm control's row; plan 4.6 updated. Design review round 3 running.

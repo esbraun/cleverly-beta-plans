@@ -387,16 +387,31 @@ primary fit, and supersedes the text above where they differ.
    every cell expects at least 7 observed events by the first quartile (a design test). A 40-draw
    smoke pilot on the rev 5 laws lost about 2.5% of W1 and W4 fits to an arm without an early
    cause-1 event.
-5. **Sizing.** Each rule clause's power is read analytically: the pilot's paired cluster
-   bootstrap gives each clause's one-sided 90% bound and spread, scaled by
-   $\sqrt{n_\text{pilot}/n}$; power is $\Phi(\text{bound}/\text{spread}_n - z_{0.995})$. The
-   count is the smallest multiple of 400 at which every rule clause reaches 0.90, the two controls
-   reach 0.975 (so the run is void with probability at most about 0.05), the share-floor family
-   passes with 0.95 from the pilot's SE-ratio spreads, and the shared primary rule is met; cap
-   8,000. The ship and void probabilities are reported with the ladder.
-6. **Skew-widened t dropped.** The curve's t on the shipped scale is the only candidate; the skew
+5. **Clause statistic.** The clauses that need a gain above 0 (both benefits, the t beating the
+   placebo) read the debiased mean squared deviation
+   $D = \text{mean}[(\hat c - 0.95)^2 - \hat c(1-\hat c)/(R-1)]$ by its point and $z_{0.995}$
+   bootstrap standard errors; the harm margins keep $E$ and its percentile interval. $E$ of a row
+   at 0.95 is about $\sigma_R\sqrt{2/\pi}$, the size of the gains tested, so its intervals,
+   level and power move with the count and with how rows sit around 0.95; $D$ targets the same
+   value at every count. On the selection fits both give the same signal (comparator minus t:
+   $z$ 5.9 for each).
+6. **Sizing.** Pseudo-runs of each count, resampled from the pilot on one seed (2,000 per count),
+   give each clause's spread and the joint pass. Each rule clause is shifted to its sizing gain:
+   the larger of a declared gain (the one-sided 90% lower bound on the selection fits: 2.3e-5,
+   2.4e-5 and 1.3e-4 in $D$; their 99% bounds would need more than the cap) and the pilot's own
+   one-sided 90% lower bound. The count is the smallest multiple of 400 from 1,200 at which the
+   three rule clauses and the later-row harm clause pass jointly with probability 0.90 (times the
+   harm-row union bound), the two controls fire with 0.975 (void at most about 0.05), the
+   share-floor family passes with 0.95, and the shared primary rule holds; cap 8,000. Each
+   clause's detectable gain and its power at the pilot's point are reported.
+7. **Controls.** The coverage control shrinks the SE to 0.70, not 0.85: at 0.85 a correct t's
+   shrunken coverage (0.904 to 0.914) sits within the pilot's noise of the clause's 0.92 edge and
+   its power falls with the count. Its W1 row is control cause 1, the sparse arm under the new
+   law (not treated cause 1). The harm control's row is the gated later row whose shipped pilot
+   coverage is nearest 0.95, not the highest (whose own shipped coverage can near 0.98).
+8. **Skew-widened t dropped.** The curve's t on the shipped scale is the only candidate; the skew
    variant of 4.1 is not read.
-7. **Instrument checks added.** The run stops if any shipped interval differs from the one
+9. **Instrument checks added.** The run stops if any shipped interval differs from the one
    rebuilt from the recorded statistic by more than 1e-9 (a NaN counts as a difference); the
    variants carry the oracle SD, spread over oracle and the plug-in standardized bias; risks gain
    their own flag `CURVE_T_RISKS`, which the design test ties to the committed `ships` verdict as
