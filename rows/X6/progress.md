@@ -3,14 +3,14 @@
 ## Current state (2026-12-02 10:40 UTC)
 
 - **Status.** Plan rev 8 for parts (a) to (f), all delivered except (a2). (a2) has a candidate and
-  its own plan, `rows/X6/plan-a2.md` rev 2: a t reference at the influence curve's moment df on
+  its own plan, `rows/X6/plan-a2.md` rev 5: a t reference at the influence curve's moment df on
   each continuous-survival interval's shipped scale. Thread: cloud "Continue X6 part (a2)"
   (h3vi15), branch `claude/project-thread-h3vi15` in both repos.
-- **Next.** Repeat plan review of rev 2 (running; writes `plan-review-a2-2.md`), then PR A2 code on
-  cleverly-tmle `claude/project-thread-h3vi15`.
+- **Next.** PR A2 code on cleverly-tmle `claude/project-thread-h3vi15` (plan 3.1, 6), then
+  implementation review, then the study declaration and pilot (4).
   No study is running.
-- **Open decisions.** None yet; 8.4 (regenerate `continuous-time-survival` locally) goes to Eric
-  after the plan review.
+- **Open decisions.** 8.4 (re-run the saved continuous-survival records, about 100 CPU-h local):
+  decision card to Eric posted 2026-12-02 10:4x, recommended yes.
 
 ## Log
 
@@ -238,3 +238,6 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
 - 2026-12-02: plan review of rev 1 (`plan-review-a2.md`): 1 blocker (ship rule rewarded widening
   alone), 7 majors; all adopted in rev 2 (#1245): width-matched comparator, frozen floors,
   propagation rule, complete records list. Repeat review started.
+- 2026-12-02: repeat reviews 2 to 4 (`plan-review-a2-2.md` to `-4.md`); rev 3 matched the comparator
+  on its own rows and added a permutation placebo; rev 4 narrowed the claim to "beats a constant
+  widening"; review 4 said implement; rev 5 fixed its minors. Implementation next.
