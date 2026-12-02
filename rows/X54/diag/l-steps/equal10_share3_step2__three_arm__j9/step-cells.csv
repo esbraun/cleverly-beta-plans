@@ -1,0 +1,56 @@
+estimate_cell,kind,draws,hits,shown,paired_ratio
+drtmle_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,379,400,0.9388868872261473
+drtmle_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,382,399,0.6862574181709281
+drtmle_known-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,378,400,0.7234586455299572
+drtmle_known-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,369,400,1.1966245636294377
+drtmle_known-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,381,399,0.7711479040545082
+drtmle_known-three_arm-or[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,387,400,0.9403968447647626
+drtmle_known-three_arm-or[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,394,399,0.6971444475260093
+drtmle_known-three_arm-rr[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,385,400,0.9602622404003592
+drtmle_known-three_arm-rr[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,395,399,0.7042658472115175
+tmle_fold_evaluated_estimated-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,371,400,0.7689154603042885
+tmle_fold_evaluated_estimated-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,377,399,0.524943786928357
+tmle_fold_evaluated_estimated-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,358,400,0.6522360659882651
+tmle_fold_evaluated_estimated-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,380,400,0.9306658738929813
+tmle_fold_evaluated_estimated-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,370,399,0.6375746470220559
+tmle_fold_evaluated_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,371,400,0.7625724973602392
+tmle_fold_evaluated_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,375,399,0.5246166618784582
+tmle_fold_evaluated_known-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,360,400,0.6584131605207455
+tmle_fold_evaluated_known-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,375,400,0.9082680533095996
+tmle_fold_evaluated_known-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,364,399,0.6508391945588554
+tmle_in_sample_estimated-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,369,400,0.7264684312018098
+tmle_in_sample_estimated-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,370,399,0.46889213500429144
+tmle_in_sample_estimated-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,358,400,0.6016322717368969
+tmle_in_sample_estimated-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,372,400,0.8706863367215413
+tmle_in_sample_estimated-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,368,399,0.5893003115267084
+tmle_in_sample_estimated-three_arm-or[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,377,400,0.7211972928184188
+tmle_in_sample_estimated-three_arm-or[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,387,399,0.4737244933087356
+tmle_in_sample_estimated-three_arm-rr[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,378,400,0.7152120846624747
+tmle_in_sample_estimated-three_arm-rr[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,391,399,0.48679074455205473
+tmle_in_sample_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,374,400,0.7077957368025755
+tmle_in_sample_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,373,399,0.46400962993893985
+tmle_in_sample_known-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,369,400,0.5915479169944422
+tmle_in_sample_known-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,369,400,0.8632734070527928
+tmle_in_sample_known-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,367,399,0.5852021427678902
+tmle_in_sample_known-three_arm-or[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,380,400,0.7018405010616179
+tmle_in_sample_known-three_arm-or[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,388,399,0.46796698952275667
+tmle_in_sample_known-three_arm-rr[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,381,400,0.6956906875329295
+tmle_in_sample_known-three_arm-rr[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,391,399,0.48161810766300933
+tmle_stacked_estimated-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,378,400,0.7431918846822131
+tmle_stacked_estimated-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,383,399,0.49161158458309234
+tmle_stacked_estimated-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,364,400,0.6191848699977335
+tmle_stacked_estimated-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,385,400,0.8981982708834557
+tmle_stacked_estimated-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,371,399,0.6116801983319857
+tmle_stacked_estimated-three_arm-or[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,390,400,0.7365288793874282
+tmle_stacked_estimated-three_arm-or[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,393,399,0.49620444704605665
+tmle_stacked_estimated-three_arm-rr[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,385,400,0.7302826167620013
+tmle_stacked_estimated-three_arm-rr[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,395,399,0.5105521014267664
+tmle_stacked_known-three_arm-ate[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,376,400,0.7289332514916583
+tmle_stacked_known-three_arm-ate[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_contrast,400,382,399,0.48271088089909825
+tmle_stacked_known-three_arm-ey[0.0]__equal10_share3_step2__j9,arms3_mean,400,371,400,0.6166190977604515
+tmle_stacked_known-three_arm-ey[1.0]__equal10_share3_step2__j9,arms3_mean,400,374,400,0.8781210453590392
+tmle_stacked_known-three_arm-ey[2.0]__equal10_share3_step2__j9,arms3_mean,400,366,399,0.6147986484076282
+tmle_stacked_known-three_arm-or[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,385,400,0.7229301740182389
+tmle_stacked_known-three_arm-or[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_or,400,391,399,0.48682112940883304
+tmle_stacked_known-three_arm-rr[1.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,383,400,0.7165953320030318
+tmle_stacked_known-three_arm-rr[2.0 vs 0.0]__equal10_share3_step2__j9,arms3_rr,400,392,399,0.5019659807162731
