@@ -460,6 +460,34 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X99 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 108 | X99 History-dependent treatment effects by targeted estimation: (a) a targeted estimator of the blip at node $t$ as a projection on declared history features, (b) its interval and registered study | claimed 2026-11-29; roadmap X99, tier 5, rank 19b. Sources `rows/X99/sources.md` (cloud: Vansteelandt and Joffe 2014, Lewis and Syrgkanis 2021) and `rows/X99/sources-local.md` (plans #1055: the reduction of van der Laan, Petersen and Joffe 2005 and the TMLE of Petersen et al. 2014; the join is the row's own derivation). Plan rev 6.6 `rows/X99/plan.md` (rev 6.6: one size rule moves Q-cf and V-cf to n = 16,000, about 206 CPU-h to run; rev 6.5 folds in the declared study: N-sl on the study Super Learner with CatBoost at 5 folds, P-is reporting, V-cf at n = 16,000, about 198 CPU-h to run; rev 6.4 records PR 3's laws, horizons and the stage-B zero rule; rev 6.3 records PR 2's test layout and window numbers; rev 6.2, 2026-11-30: learned cell N-dl on the default library, no learner-keyed row, per X129), plan done (reviews `plan-review.md` 5 majors, `plan-review-2.md` 4, `plan-review-3.md` 4, `plan-review-4.md` 1, `plan-review-5.md` 1, no blockers, all adopted; `plan-review-6.md` minors only, implement): `BlipProjection`, the shipped pooled MSM pass on a node-$t$ sub-panel per declared node, identity link with the same basis and weight in both cells, plus a pre-node targeting stage for censoring before $t$; four PRs; study `blip-projection` (R = 4,400 per calibration cell with a fixed extended-pilot path and a delta-method stop; about 228 CPU-h, budget 285, cloud). Progress `rows/X99/progress.md` | cloud thread "Deliver X99 history-dependent effects" | Handoff state in `rows/X99/handoff.md`. Estimator PRs 1-3 done on cleverly-tmle `claude/project-thread-dg0dco` @ 0956b2b2; study `blip-projection` run and registered on `claude/x99-study-wt` @ c68c67e1 (all gates pass, 0 failed fits); PR stage (merge into the estimator branch, docs review, PRs) waits for Eric's 2026-11-30 pause to lift |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 19b | 5 | X99 history-dependent treatment effects by targeted estimation | Eric 2026-11-14; a first-hand source read (local research thread) comes first |
+
+- 2026-11-14 05:2x: X99 reserved (Eric): history-dependent treatment effects by targeted estimation, the TMLE counterpart of what `StructuralNestedMean` reports; roadmap item in cleverly-tmle #647; source audit first.
+- 2026-11-29 18:5x: X99 claimed by cloud thread "Deliver X99 history-dependent effects" (row 108); source audit first.
+- 2026-11-29 19:4x: X99 local readings merged (plans #1055); plan rev 1 written; plan review next.
+- 2026-11-29 20:xx: X99 plan review 1 (amend: 0 blockers, 5 majors) remediated as plan rev 2; narrow review 2 next.
+- 2026-11-29 20:3x: X99 plan review 2 (amend: 0 blockers, 4 majors on study controls and laws) remediated as plan rev 3; narrow review 3 next.
+- 2026-11-29 21:xx: X99 plan review 3 (amend: 0 blockers, 4 majors on sizing, the red-cell reading and a clip) remediated as plan rev 4; narrow review 4 next.
+- 2026-11-29 21:xx: X99 plan review 4 (amend: 0 blockers, 1 major, the pilot path's dispersion stop) remediated as plan rev 5; narrow review 5 next.
+- 2026-11-29 22:xx: X99 plan review 5 (amend: 0 blockers, 1 major, the pilot stop's bound) remediated as plan rev 6 (R fixed at 4,400, delta-method stop simulated end to end); narrow review 6 next.
+- 2026-11-29 21:2x: X99 plan review 6 (minors only, implement) folded in as plan rev 6.1; plan done, implementation of PR 1 next.
+- 2026-11-29 22:4x: X99 PR 1 code (BlipProjection core) pushed to cleverly-tmle `claude/project-thread-dg0dco` @ 59028907; implementation review next.
+- 2026-11-29 23:4x: X99 PR 1 implementation review 1 (1 blocker, 1 major, both doc wording) remediated on cleverly-tmle `claude/project-thread-dg0dco` @ c33825b5; narrow re-review next.
+- 2026-11-29 23:5x: X99 re-review 1b (1 major, doc wording) remediated @ 38180c13; PR 1 review closed; PR 2 (pre-node stage) started.
+- 2026-11-30 01:1x: X99 plan rev 6.2 for the X129 nuisance policy: learned cell N-sl (bespoke Super Learner, spline member, computed bound) becomes N-dl (default library); `G66.learned` dropped; in-sample rows read the shared Donsker gate; N-dl and ladder repriced by the PR 4 smoke.
+- 2026-11-30 06:xx: X99 PR 2 (pre-node targeting) code pushed; main merged (blip verdict renumbered to part (aw), since main took (av)); implementation review 2 next.
+- 2026-11-30 12:3x: X99 re-review 2b: merge (3 nits); PR 2 review closed; PR 3 started.
+- 2026-11-30 1x:xx: X99 PR 3 (survival, competing, repeated, eliminate=, horizons) built; review 3 found a stage-B bug on survival outcomes at t ≥ 3 (fixed @ f103e0ec with law El3); plan rev 6.4; PR 4a started in parallel.
+- 2026-11-30 15:xx: X99 study declared (PR 4a/4b on `claude/x99-study-wt`); default library priced at about 2,450 CPU-h, so Eric chose the study Super Learner at 5 folds (about 284 CPU-h); study design review: fix first.
+
 ### R1 (closed 2026-12-02)
 
 | order | row | status | owner | next step |

@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | X99 | History-dependent treatment effects by targeted estimation: (a) a targeted estimator of the blip at node $t$ as a projection on declared history features, (b) its interval and registered study | #974 | c8ebe3b |
 | 2026-12-02 | R1 | Nested Riesz engine and initial catalog | #973 | 5d75a56 |
 | 2026-12-02 | X94 | PyTorch training core in the optional extra `cleverly[torch]` and the Deep LTMLE joint learner; no nuisance learner (Eric 11-30) | #927, #934, #943, #953, #969, #976 | c4e2ef2 |
 | 2026-12-02 | P1 | EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | #701, #738, #750, #757, #773, #971, #975 | cc0585c |
