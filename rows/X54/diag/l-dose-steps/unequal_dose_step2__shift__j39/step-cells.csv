@@ -1,0 +1,11 @@
+estimate_cell,kind,draws,hits,shown,paired_ratio
+tmle_in_sample_estimated-shift-ate_policy[+0.5 vs natural course]__unequal_dose_step2__j39,shift_contrast,400,374,400,0.6751137911123805
+tmle_in_sample_estimated-shift-ate_policy[-0.5 vs natural course]__unequal_dose_step2__j39,shift_contrast,400,367,400,0.7499492004491111
+tmle_in_sample_estimated-shift-ey_policy[+0.5]__unequal_dose_step2__j39,shift_mean,400,376,400,0.48682788398004695
+tmle_in_sample_estimated-shift-ey_policy[-0.5]__unequal_dose_step2__j39,shift_mean,400,371,400,0.39592054015276035
+tmle_in_sample_estimated-shift-ey_policy[natural course]__unequal_dose_step2__j39,shift_mean,400,377,400,0.39214435360444894
+tmle_stacked_estimated-shift-ate_policy[+0.5 vs natural course]__unequal_dose_step2__j39,shift_contrast,400,373,400,0.688177056037124
+tmle_stacked_estimated-shift-ate_policy[-0.5 vs natural course]__unequal_dose_step2__j39,shift_contrast,400,366,400,0.7463833329171302
+tmle_stacked_estimated-shift-ey_policy[+0.5]__unequal_dose_step2__j39,shift_mean,400,379,400,0.49393678752023357
+tmle_stacked_estimated-shift-ey_policy[-0.5]__unequal_dose_step2__j39,shift_mean,400,372,400,0.40105303786201185
+tmle_stacked_estimated-shift-ey_policy[natural course]__unequal_dose_step2__j39,shift_mean,400,377,400,0.39214435360444916
