@@ -2,11 +2,11 @@
 
 Usage: python rev2.py LAW PIPELINE SEEDS R MODE OUT   (MODE: sel | nopair | insample_hgb)
 """
+import os
 import sys, json, time, warnings
 warnings.simplefilter("ignore")
-sys.path.insert(0, "/home/user/cleverly-tmle")
-sys.path.insert(0, "/home/user/plans-a3/rows/X130/a3-sketch")
-sys.path.insert(0, "/tmp/claude-0/a3-review")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from scipy import stats
 from sklearn.ensemble import HistGradientBoostingClassifier

@@ -1,9 +1,10 @@
 """Real-refit confirmation of the plan's construction (rev A3-2 readings: U_n from draw-averaged refit
 nuisances) at any n. Selected e = cross-fitted pairwise logistic (selected in 20 of 20 rev2 samples).
 Usage: python refit.py PIPELINE N SEEDS R IMP OUT    (IMP: plan | null)"""
+import os
 import sys, json, time, warnings
 warnings.simplefilter("ignore")
-sys.path.insert(0, "/tmp/claude-0/a3-binary")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine import *
 from sklearn.pipeline import make_pipeline

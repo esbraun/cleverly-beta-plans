@@ -1,7 +1,8 @@
 """P-ok2 direct simulation on the real law L1 at n = 1000 (entry preview). Usage: python pok2_direct.py START COUNT OUT"""
+import os
 import sys, json, warnings
 warnings.simplefilter("ignore")
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 from sklearn.ensemble import HistGradientBoostingClassifier
 from tests.studies import _learner_assessment_laws as L
 def _p_ok2(binary, n, seed):

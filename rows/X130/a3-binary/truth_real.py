@@ -1,6 +1,6 @@
 """Real-law population-limit bias of P-mis (and P-qg) on L2, in SD units at n, by slope."""
 import sys, os
-sys.path.insert(0, "/tmp/claude-0/a3-binary")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine import *
 

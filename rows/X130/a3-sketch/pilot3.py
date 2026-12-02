@@ -1,7 +1,8 @@
 """Round 3: imputed-counterfactual outcome (continuous, L1): Y~(a) = Y + (a - A) * tau_hat,
 tau_hat constant = mean of a cross-fitted HGB T-learner CATE; A~ from the selected cross-fitted e~."""
+import os
 import sys, json, time, warnings
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 import numpy as np
 from sklearn.model_selection import KFold
 from sklearn.ensemble import HistGradientBoostingRegressor

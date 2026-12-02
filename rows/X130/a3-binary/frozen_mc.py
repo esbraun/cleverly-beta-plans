@@ -1,8 +1,9 @@
 """Conditional frozen variance: redraw the real outcomes Y ~ Bern(mu_A(W)) given (W, A), keep e and the
 reference arm means fixed, and recompute each pipeline's limit reading. Its SD over redraws is the
 reading's frozen SD given the design; compare with sqrt(U_n)."""
+import os
 import sys, json, time
-sys.path.insert(0, "/tmp/claude-0/a3-binary")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine import *
 

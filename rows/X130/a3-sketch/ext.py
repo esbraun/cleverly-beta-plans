@@ -5,9 +5,10 @@ L1: Y~(a) = Y + (a - A) tau_hat, tau_hat a cross-fitted AIPW with e and HGB per 
 L2: the plan's binary thinning / flip-up imputation with (P0_hat, P1_hat) from the same AIPW.
 Also writes, per sample, the population-limit decomposition of P-qg's remainder (see limit()).
 """
+import os
 import sys, json, time, warnings
-sys.path.insert(0, "/home/user/cleverly-tmle")
-sys.path.insert(0, "/home/user/plans-a3/rows/X130/a3-sketch")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from scipy.special import expit
 from sklearn.model_selection import StratifiedKFold

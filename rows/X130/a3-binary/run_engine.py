@@ -1,7 +1,7 @@
 """Driver: python run_engine.py LAW_SLOPE N SEEDS OUT [configs]"""
 import sys, json, time, os
 os.environ.setdefault("OMP_NUM_THREADS", "1")
-sys.path.insert(0, "/tmp/claude-0/a3-binary")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine import *
 

@@ -1,6 +1,6 @@
 # X130 Part A3: the reassignment plasmode (plan)
 
-Rev A3-3, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
+Rev A3-4, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
 docs-only change; the cited lines are unchanged). The withdrawn shapes are at `283903c6`
 (`_learned_law.py`, `_learned_plasmode.py`). This file plans A3 only. It does not edit `plan.md`,
 whose rev 27 paragraph withdrew the learned plasmode and asked for this redesign. A3's rule from
@@ -15,7 +15,19 @@ Estimators stay TMLE.
 
 ## Changelog
 
-- **A3-3** (this revision). It follows the binary-detection research (`a3-binary/report.md`,
+- **A3-4** (this revision). Remediates review 2 (`plan-review-A3-2.md`; its remediation table
+  records each finding), and makes the pilot runnable.
+  - Stage 0 comes first: the entry simulations, then 10 P-ok2 reassignment samples per gated cell,
+    under a declared stop rule. Pass probabilities are recomputed (section 6).
+  - The engine's oracle-outcome P-ok2 figures are removed (M1).
+  - A fail-only test state gets its own verdict word, report text, `learners()` reading and
+    `bool()` behaviour, pinned in T8 (M3; sections 2.4, 4 and 10).
+  - The coverage jitter is `Delta_n + 2 Cov_n/n`, not `U_n` (m1). The frozen-outcome bootstrap's
+    figures are labelled oracle bounds (m2). The `n = 4000` refits are labelled `R = 200` with
+    plain coverage (m3). B4 uses phase 0's 1.19 SD (m4).
+  - Every committed script is self-contained (N1).
+  - The pilot code, its smoke and the runner brief are in place (section 6.1).
+- **A3-3**. It follows the binary-detection research (`a3-binary/report.md`,
   section 7.3) and the thread's decisions.
   - `passed` is `False` or `None`, never `True`, for every outcome type. The only verdict is a
     confident fail (2.4).
@@ -88,10 +100,10 @@ Evidence on the shipped construction (imputed other arm, cross-fitted selected `
 | mean bias reading, 12 samples (review 1) | 1.37 (SD 0.46) | 0.42 (SD 0.27) | 0.01 (L1), -0.08 (L2) |
 | confident fails, plain interval | 12 of 12 | 8 of 12 | 5 of 24 (false alarms) |
 | confident fails, with `U_n` | 11 of 12 | 2 of 12 | 0 of 24 (limit-based); 0 of 12 (refit-based, section 7.2) |
-| L2 at `n = 4000` (true 1.22 SD), 20 refits, `R = 200` (section 7.3) | | 1.00 (SD 0.17); 20 of 20 with `U_n` | 0 of 20 with `U_n` (2 of 20 plain) |
+| L2 at `n = 4000` (true 1.19 SD), 20 refits at `R = 200`, coverage plain (section 7.3) | | 1.00 (SD 0.17); 20 of 20 with `U_n` | 0 of 20 with `U_n` (2 of 20 plain) |
 
 At `n = 4000` on L2 the binary-detection research's refits (`R = 200`, 20 samples) read P-mis at
-1.00 SD (SD 0.17) against a population-limit truth of 1.22. All 20 were confidently outside with
+1.00 SD (SD 0.17), against phase 0's direct-simulation truth of 1.19 (population limit 1.22). All 20 were confidently outside with
 `U_n`. P-qg had 0 of 20 false alarms with `U_n`, and 2 of 20 without (section 7.3).
 
 `U_n` removes P-qg's false alarms and keeps detection wherever the misspecification exceeds about
@@ -103,7 +115,7 @@ The law limits detection there, not the method.
 The tool's only verdict is a confident fail, for every outcome type, and it never reports a pass
 (2.4). Detection also depends on the library holding the real propensity's class: without the
 pairwise member, selection lands on main terms and P-mis reads about 0 (section 7.2, stress arm).
-The pilot (section 6, about 26 CPU-h) gates continuous verdicts on L1 at `n = 1000` and binary
+The pilot (section 6: stage 0 about 7.7 CPU-h, then the gated pilot about 23.5) gates continuous verdicts on L1 at `n = 1000` and binary
 verdicts on L2 at `n = 4000`.
 
 ## 1. Why the learned plasmode failed, and the constraint every redesign faces
@@ -341,20 +353,30 @@ fit. Review 1 re-derived both identities and confirmed the sign.
 
    Section 7.2 checks the result empirically. P-qg's confident fails fell from 4 of 12 to 0 of 12
    (refit-based). P-qg's coverage with the `U_n` jitter was 0.921 (L1) and 0.925 (L2), against its
-   real-law 0.925 and 0.919. A unit test checks the identity exactly (T4).
+   real-law 0.925 and 0.919. That check used the `sqrt(U_n)` jitter, which A3-4 replaces for
+   coverage (item 4). A unit test checks the identity exactly (T4).
 
-   **`U_n` is conservative, and the exact alternative.** `U_n` treats each row's whole outcome
-   deviation as sample error. But the pipeline's refit absorbs part of it: the outcome learner fits
-   some of the row's own noise, and that part cancels from `b`. On L2 at `n = 1000` the exact
-   frozen SD was 0.181, against 0.243 from `U_n`, so `U_n` overstates by about 22% in SD (section
-   7.3). An attribute-residualized `U_n`, after Abadie et al.'s Lemma 3, did not shrink it.
+   **`U_n` overstates the frozen variance.** `U_n` treats each row's whole outcome deviation as
+   sample error. But the pipeline's refit absorbs part of it: the outcome learner fits some of the
+   row's own noise, and that part cancels from `b`. On L2 at `n = 1000`, the frozen SD under the
+   true outcome law, with the construction held fixed, was 0.181, against 0.243 from `U_n`. So
+   `U_n` overstates by about 22% in SD (section 7.3). An attribute-residualized `U_n`, after Abadie
+   et al.'s Lemma 3, did not shrink it.
 
-   The exact alternative is a **frozen-outcome parametric bootstrap**. It redraws the observed
-   outcomes from a fitted outcome law given `(W, A)`, rebuilds the construction on each redraw,
-   refits the pipeline, and takes the spread of the bias reading over redraws as the frozen
-   variance. It costs about 5 times the refits. In the research's engine it lifted L2's detection
-   at `n = 1000` from 0.17 to 0.28. A3 does not build it. The docs name it, and section 11 leaves a
-   later row open. Its conservatism costs detection power, not false alarms.
+   A **frozen-outcome parametric bootstrap** could measure the frozen variance directly. It would
+   redraw the observed outcomes from a *fitted* outcome law given `(W, A)`, rebuild the selection,
+   the reference and the construction on each redraw, refit the pipeline, and take the spread of
+   the bias reading. Review 2 (m2) pointed out that the research's figures come from an oracle
+   version: it redrew outcomes from the true law and held `e` and the reference fixed. So 0.181 is
+   exact only under the true law with the construction fixed, and the research's detection lift on
+   L2 at `n = 1000`, from 0.17 to 0.28, is an upper bound. A shipped version needs a fitted outcome
+   law, which brings back rev 27's smoothing problem. It would cost at least 5 times the refits.
+   A3 does not build it, and section 11 leaves a later row open.
+
+   **Direction of the overstatement.** For the bias reading, it is conservative: it costs
+   detection power, not false alarms. For the SE ratio, `U_n` in the denominator makes the reading
+   low by the same overstatement, which moves it toward the lower edge, that is, toward an "SE
+   short" fail. For coverage, A3-4 no longer adds `U_n` (item 4).
 4. **What each reading uses `U_n` for.**
    - **Bias.** The half-width is `1.96 sqrt(s^2/R + U_n)`. The bias reading asks about the
      pipeline's systematic error on laws like this sample, the signal. The sample's `bbar` holds
@@ -366,13 +388,21 @@ fit. Review 1 re-derived both identities and confirmed the sign.
      (review 1), small beside the `b`-spread. Binary outcomes now carry a one-sided verdict, and
      extra conservatism costs them only detection power. Separately, `U_n` overstates the frozen
      variance itself (item 3).
-   - **SE ratio.** The ratio is `mean SE / sqrt(s^2 + U_n)`.
-   - **Coverage.** On draw `r` the truth is jittered as `psi_n + sqrt(U_n) Z_r`, with `Z_r` from the
-     test's own seed stream. A draw counts as covered when
-     `|psi_hat_r - psi_n - sqrt(U_n) Z_r| <= 1.96 se_r`. The jitter counts the frozen part twice
-     on average over samples, once in the realized `bbar` and once in the jitter. So coverage is
-     conservative, and reads low by that double count. Measured on P-qg, the effect is within
-     Monte Carlo error (above).
+   - **SE ratio.** The ratio is `mean SE / sqrt(s^2 + U_n)`. It reads low by `U_n`'s
+     overstatement (item 3). The pilot's S6 rule counts P-ok2's and P-qg's "SE short" fails, so
+     that effect is measured where it matters.
+   - **Coverage** (changed in A3-4; review 2, m1). The frozen deviation `F_n` is already realized
+     in `psi_hat - psi_n`, through `bbar`. The only part of the superpopulation error that the
+     conditional design does not realize is `psi_n`'s own spread. So on draw `r` the truth is
+     jittered as `psi_n + sqrt(J_n) Z_r`, with `J_n = max(0, Delta_n + 2 Cov_n(taubar, b)/n)` and
+     `Z_r` from the test's own seed stream. A draw counts as covered when
+     `|psi_hat_r - psi_n - sqrt(J_n) Z_r| <= 1.96 se_r`. `J_n` is 0 for a continuous unclipped
+     outcome, and small on L2.
+
+     A3-3 jittered by `sqrt(U_n)`. That counts the `b`-spread a second time, on top of `U_n`'s
+     own overstatement. Under a fail-only verdict it also moves coverage toward a "coverage low"
+     fail. At `U_n/s^2 = 0.16` the jitter alone takes nominal coverage to about 0.931. The pilot
+     prints coverage three ways: as shipped (`J_n`), with the `sqrt(U_n)` jitter, and plain.
 5. **ATT and ATC.** The ATT is the ratio `psi_ATT = sum e taubar / sum e`. Its estimating
    function, at a candidate `psi`, is
    `D*_i(psi) = A~_i (Y~_i - Q_{0i} - psi)/pbar - (1 - A~_i) (g_i/(1 - g_i)) (Y~_i - Q_{0i})/pbar`.
@@ -417,7 +447,7 @@ These are per test, with no generators.
 
 - bias in SD of the draws, against `psi_n`, with half-width `1.96 sqrt(s^2/R + U_n)` (2.3, item 4);
 - the SE ratio against `sqrt(s^2 + U_n)`;
-- coverage with the `sqrt(U_n)`-jittered truth.
+- coverage with the truth jittered by `sqrt(J_n)`, `J_n = max(0, Delta_n + 2 Cov_n/n)` (2.3, item 4).
 
 Each reading states one of three places: inside, not shown inside, or outside (`_band_place`).
 
@@ -436,6 +466,26 @@ binary-specific readings-only rule. Section 11 gives the switch back.
   place carries no information about the outcome learner.
 - **`passed`** is `False` when any verdict-carrying reading is confidently outside its band, and
   `None` otherwise. It is never `True`, for any outcome type.
+- **The fail-only state** (review 2, M3). Today `passed is None` means "descriptive" or "no
+  registered study licenses a verdict", and the summaries say so. A reassignment test whose
+  readings carry verdicts and showed no confident fail is neither. So the test carries an explicit
+  flag, `fail_only = True`, and its no-fail state has its own wording everywhere it is rendered:
+  - `RefutationTest.verdict` returns `"no_confident_fail"` (not `"descriptive"`) when `fail_only`
+    is set and `passed is None`, and `"failed"` when `passed is False`;
+  - the refute summary's evidence words and readings, and `learners()`'s reading, print: "No
+    reading is confidently outside its band. This check never reports a pass.";
+  - `LearnerCheck.flagged` is `True` after a confident fail and `None` otherwise, never `False`,
+    which would read as "not flagged";
+  - a reassignment test whose type's verdicts did not ship (a failed pilot gate) has
+    `fail_only = False`, and it renders as descriptive, as today.
+
+  **`bool(report)`.** `RefutationResult.passed` keeps its rule: `False` if any test failed,
+  otherwise `None` if any test has `passed is None`, otherwise `True`. A report holding a fail-only
+  test with no confident fail therefore has `passed is None`, even beside generated tests that
+  passed, because that test never vouches. `bool(report)` then raises `TypeError` with its own
+  text: "this report holds a fail-only check (reassignment), which never reports a pass, so its
+  truth value is undefined; read report.passed is False for a confident fail, and each test's
+  verdict". A report with any confident fail is `False`. The docs state this, and T8 pins it.
 - **Bias and coverage** carry a verdict on every outcome type, subject to the pilot's gates for that
   type (section 6). If a type's gates fail, its readings print with no verdict, and `passed` is
   `None` for it.
@@ -662,6 +712,10 @@ class PropensitySelection:
   `"reassignment"` joins `_KNOWN_TESTS` and `_GENERATED_TESTS` (`refute.py:851,866`),
   `CHECKPOINTED_TESTS`, `_planned_refits`, and the vocabulary. The planned refits are `R`, plus the
   selection's `5 K` fits and the reference's `2 K`.
+- `RefutationTest` gains `fail_only: bool = False`. `verdict` returns `"no_confident_fail"` for a
+  fail-only test with `passed is None`. `vocabulary.EVIDENCE_WORDS` and `REFUTATION_READINGS` gain
+  matching fail-only entries, `_opt_in_reading` gains its fail-only text, and
+  `RefutationResult.__bool__` gains the fail-only `TypeError` text (2.4).
 - It returns one `RefutationTest` whose readings carry no generator label. Its `extras` hold the
   descriptive lines of 2.4, and `scope_sentence` holds 2.6. Its `passed` follows 2.4. It is `False`
   when a verdict-carrying reading is confidently outside its band, and `None` otherwise. It is
@@ -739,10 +793,11 @@ pilot also decides whether the SE ratio gets a verdict (S6).
 
 **Pipelines.**
 
-- **P-ok, P-mis and P-ins:** as declared (`PIPELINES`). True values from phase 0: P-mis's bias is
-  1.62 SD on L1 and 0.68 SD on L2 at `n = 1000`, and P-ins's SE ratio is 0.577 on L1. P-mis's true
-  bias on L2 at `n = 4000` is 1.22 SD as a population limit (`a3-binary/truth_L2.txt`). The entry
-  step measures it by direct simulation, and B4 uses the measured value.
+- **P-ok, P-mis and P-ins:** as declared (`PIPELINES`). True values come from phase 0's direct
+  simulations: P-mis's bias is 1.62 SD on L1 and 0.68 SD on L2 at `n = 1000`, and 1.19 SD on L2 at
+  `n = 4000` (`R = 2000`; `plan.md` phase 0 results and review 20's check table). P-ins's SE ratio
+  is 0.577 on L1. B4 uses phase 0's 1.19, so its threshold is 0.40 SD, and no new P-mis entry run
+  is needed (review 2, m4). The population limit, 1.22, agrees.
 - **P-qg:** P-par's outcome learner on L1's own basis (least squares on L1, logistic on L2), with
   P-mis's main-terms logistic propensity. Review 1's direct simulation (1000 draws, `n = 1000`)
   puts every reading inside its band on both laws: bias -0.009 and -0.013, SE ratio 0.935 and
@@ -751,18 +806,39 @@ pilot also decides whether the SE ratio gets a verdict (S6).
   `HistGradientBoostingClassifier(max_depth=2, max_iter=100, learning_rate=0.1, min_samples_leaf=40,
   early_stopping=False)` as its propensity. That is a flexible propensity outside the selected
   class: in section 7.2 it was never within one paired SE of the pairwise member (z 1.8 to 4.9).
-- **Entry** (direct simulation, `R = 2000` per cell, before any reassignment fit):
-  - P-ok2 and P-qg on L1 at `n = 1000`, and on L2 at `n = 4000`;
-  - P-qg on L2 at `n = 1000`;
-  - P-mis on L2 at `n = 4000`, for B4's truth.
-
-  P-ok2 and P-qg enter a cell if their bias and coverage readings' 95% intervals lie inside the
-  bands there. Their SE ratios are recorded. If P-ok2 fails entry in a cell, that cell stops and the
-  result goes to the thread. A3 has no other flexible valid witness.
+- **Entry** is part of stage 0 (below): direct simulations at `R = 2000` of P-ok2 and P-qg on L1 at
+  `n = 1000` and on L2 at `n = 4000`, and of P-qg on L2 at `n = 1000`. A witness enters a cell if
+  its bias and coverage readings' 95% intervals lie inside the bands there. Its SE ratio is
+  recorded. Review 2's direct simulation of P-ok2 on L1 (600 draws) read bias 0.081 (0.001,
+  0.161), SE ratio 0.989 (0.934, 1.047) and coverage 0.937 (0.914, 0.955). At `R = 2000`, entry on
+  L1 then fails with probability about 0.05.
 
 **P-ok** is printed on L1. Its "yours" is the always-chosen pairwise member, so it carries the
 blind note on every sample (2.4). It is a structurally easy false-alarm case, and a check that
 the note is wired.
+
+**Stage 0 (declared now, run first; review 2, M2).** P-ok2 is about 60% of the pilot's cost, and
+its two false-alarm gates carry the lowest predictive pass probabilities. Stage 0 settles it before
+any gated fit.
+
+1. **The entry simulations**, as listed above (budgeted; moved first, no added cost).
+2. **Ten P-ok2 reassignment samples per gated cell** (cells C and B), at `R = 400`, run as shipped,
+   on their own stream label `a3-stage0`. They are printed and never reused in a gate.
+
+**The stop rule**, applied mechanically by `run.py decide` after stage 0, for each outcome type:
+
+- **Continuous (cell C) stops** if P-ok2 or P-qg fails entry on L1, or if P-ok2 has at least 2
+  confident fails (bias or coverage, as shipped) in its 10 stage-0 samples.
+- **Binary (cells B and L2 at `n = 1000`) stops** if P-ok2 or P-qg fails entry on L2 at `n = 4000`,
+  P-qg fails entry on L2 at `n = 1000`, or P-ok2 has at least 2 confident fails in its 10 stage-0
+  samples in cell B.
+- A stopped type's result goes to the thread for diagnosis. A reserve witness, if one is needed,
+  is declared then, under a fresh declaration, before any gated fit. The other type runs as
+  declared.
+- Otherwise the pilot runs on fresh blocks. The caps and gates do not move after stage 0.
+
+At a true P-ok2 confident-fail rate of 0.03 the rule stops a type with probability 0.035; at 0.05,
+0.086; at 0.10, 0.26. The predictive probability, from the 3 samples in hand, is 0.31.
 
 **Samples.** The real samples are `draw_law(law, n, seed)`, with fresh seeds under the stream label
 `a3-pilot`. They are disjoint from phase 0, Part A, review 1, this plan's checks and the binary
@@ -774,7 +850,7 @@ product.
 On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip `5/(sqrt(n) log n)`
 (the fits' recorded `g` bounds), and `R = 400`.
 
-**Arms.**
+**Arms (after stage 0).**
 
 | cell | arm | pipeline and samples | role |
 | --- | --- | --- | --- |
@@ -798,12 +874,14 @@ On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip 
 | L2, `n = 1000` | B5 | P-qg, its 30 | gate |
 | L2, `n = 1000` | detection | P-mis, its 30 | printed |
 
+Stage 0's arms are the entry simulations and `s0-C-P-ok2` and `s0-B-P-ok2`, 10 samples each.
+
 The report recommended `O = 10` for the `n = 1000` readings arm. This plan uses 30 each, because
 P-qg's 30 carry B5 and P-mis's 30 give the docs a detection share with a usable interval. Together
 they cost about 0.5 CPU-h.
 
-**Events.** A *confident fail* is a reading whose 95% interval, with `U_n`, lies wholly outside its
-band. It is *right-signed* for P-mis when it is the bias above its band or coverage below its band.
+**Events.** A *confident fail* is a reading whose 95% interval, as shipped (2.4), lies wholly outside
+its band. It is *right-signed* for P-mis when it is the bias above its band or coverage below its band.
 The gates count bias and coverage. The SE ratio's confident fails are counted separately for S6.
 The blind note (2.4) does not change what is counted.
 
@@ -818,7 +896,7 @@ The blind note (2.4) does not change what is counted.
 | B1 | B | P-mis has at least 21 of 30 right-signed confident fails | lower 0.506 |
 | B2 | B | P-ok2 has at most 2 of 30 | upper 0.221 |
 | B3 | B | P-qg has at most 4 of 60 | upper 0.162 |
-| B4 | B | P-mis's mean bias reading has a t-interval lower end of at least one third of its measured true bias (about 0.41 SD) | |
+| B4 | B | P-mis's mean bias reading has a t-interval lower end of at least one third of 1.19, that is, 0.40 SD (phase 0) | |
 | B5 | L2, `n = 1000` | P-qg has at most 2 of 30 | upper 0.221 |
 
 **S6, the SE ratio** (outside both families). The SE ratio carries a verdict, for every outcome
@@ -837,30 +915,34 @@ false-alarm upper bound of at most 0.221.
 **Pass probabilities.** Each gate's probability is binomial at the stated rate. The blind note
 withholds nothing, so detection is not discounted by a verdict share, as A3-2's G1 was. G4 shares
 G1's fits, and B4 shares B1's. Both are near certain, so treating them as independent does not move
-the product.
+the product. The research engine's P-ok and P-ok2 use the true outcome surface as their outcome
+model, so the engine says nothing about the real P-ok2 (review 2, M1). Its P-qg figures score bias
+fails only. Neither enters the predictive column.
 
-| gate | evidence in hand | P(pass), assumed rates | P(pass), pessimistic | predictive (Jeffreys) |
-| --- | --- | --- | --- | --- |
-| G1 | 11 of 12 detected with `U_n` (review 1) | 1.00 (detection 0.90) | 0.99 (0.85) | 0.95 |
-| G2 | P-ok2 0 of 3 on L1, `R = 100` | 0.94 (false alarms 0.03) | 0.81 (0.05) | 0.56 |
-| G3 | P-qg 0 of 18 on L1 | 0.97 (0.03) | 0.82 (0.05) | 0.89 |
-| G4 | mean 1.37, SD 0.46: t-lower near 1.20 at `O = 30` | about 1 | about 1 | about 1 |
-| B1 | 20 of 20 refits (CP lower 0.83); engine 0.97 | 1.00 (0.97) | 1.00 (0.90) | 1.00 |
-| B2 | P-ok2 0 of 3 refits; engine expected rate 0.00 | 0.94 (0.03) | 0.81 (0.05) | 0.56 (refits only) |
-| B3 | P-qg 0 of 20 refits; engine 0.00 | 0.97 (0.03) | 0.82 (0.05) | 0.91 |
-| B4 | mean 1.00, SD 0.17 over 20: t-lower near 0.94 | about 1 | about 1 | about 1 |
-| B5 | P-qg 0 of 18 on L2 at `n = 1000` (review 1 and section 7.2); engine 0.00 | 0.94 (0.03) | 0.81 (0.05) | 0.90 |
-| **cell C (G1 to G4)** | | **0.91** | **0.66** | **0.47** |
-| **binary (B1 to B5)** | | **0.85** | **0.54** | **0.46** (0.99 with the engine's false-alarm rate of about 0.01) |
-| **both types** | | **0.78** | **0.36** | **0.22** (0.47 with the engine's binary false-alarm rate) |
+| gate | evidence in hand | P(pass), assumed rates | P(pass), pessimistic | predictive before stage 0 (Jeffreys) | predictive after a clean stage 0 (0 of 10) |
+| --- | --- | --- | --- | --- | --- |
+| G1 | 11 of 12 detected with `U_n` (review 1) | 1.00 (detection 0.90) | 0.99 (0.85) | 0.95 | 0.95 |
+| G2 | P-ok2 0 of 3 on L1, `R = 100` | 0.94 (false alarms 0.03) | 0.81 (0.05) | 0.56 | 0.85 |
+| G3 | P-qg 0 of 18 on L1 | 0.97 (0.03) | 0.82 (0.05) | 0.89 | 0.89 |
+| G4 | mean 1.37, SD 0.46: t-lower near 1.20 at `O = 30` | about 1 | about 1 | about 1 | about 1 |
+| B1 | 20 of 20 refits (CP lower 0.83) | 1.00 (0.97) | 1.00 (0.90) | 1.00 | 1.00 |
+| B2 | P-ok2 0 of 3 refits, `R = 100` | 0.94 (0.03) | 0.81 (0.05) | 0.56 | 0.85 |
+| B3 | P-qg 0 of 20 refits | 0.97 (0.03) | 0.82 (0.05) | 0.91 | 0.91 |
+| B4 | mean 1.00, SD 0.17 over 20: t-lower near 0.94 | about 1 | about 1 | about 1 | about 1 |
+| B5 | P-qg 0 of 18 on L2 at `n = 1000` (review 1 and section 7.2) | 0.94 (0.03) | 0.81 (0.05) | 0.90 | 0.90 |
+| **cell C (G1 to G4)** | | **0.91** | **0.66** | **0.47** | **0.72** |
+| **binary (B1 to B5)** | | **0.85** | **0.54** | **0.46** | **0.70** |
+| **both types** | | **0.78** | **0.36** | **0.22** | **0.50** |
 
-Each type ships independently, so the per-type rows are the ones that decide what users get. The
-predictive figures are low because P-ok2 has only 3 samples per law, at `R = 100`. At `R = 400` its
-intervals are narrower, so its true confident-fail rate may be higher than those samples suggest.
-The binding uncertainty is P-ok2's false-alarm rate, which G2 and B2 are there to measure. Raising
-the caps to 3 of 30 and 5 of 60 would lift "both types" to 0.95 (assumed) and 0.70 (pessimistic),
-at upper bounds of 0.265 and 0.184. Section 11 leaves that choice open, and recommends keeping the
-stricter caps, because false alarms are the main harm of a tool whose only verdict is a fail. S6
+Each type ships independently, so the per-type rows are the ones that decide what users get. After
+stage 0 with exactly 1 confident fail in 10, which the stop rule lets through, P-ok2's predictive
+gate probability falls to 0.50, and the per-type figures to 0.42 (C) and 0.41 (B). A stop at 1 of
+10 would stop a sound P-ok2 too often: at a rate of 0.03, P(at least 1 of 10) is 0.26. So the
+declared rule stays at 2.
+
+Raising the caps to 3 of 30 and 5 of 60 would lift "both types" to 0.95 (assumed) and 0.70
+(pessimistic), at upper bounds of 0.265 and 0.184. Review 2 agreed with keeping the stricter caps,
+and so does this plan: false alarms are the main harm of a tool whose only verdict is a fail. S6
 passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
 
 **Controls.** Each control is declared with what it must show, and each can fail to show it.
@@ -871,12 +953,12 @@ passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
   7.2), and on L2 the engine stress arm read 0.00 (section 7.3). At a detection rate of 0.1, G1
   passes with probability below 1e-14. The control fails to fail only if the reading sees P-mis's
   outcome error through a propensity it already fits, which would contradict 2.3.
-- **(c2) `U_n` removed**, in cell C. P-qg's G3 fits, read with the plain interval, must exceed 4
-  of 60. Predicted: the plain rate on L1 was 3 of 18 (0.17), at which P(more than 4 of 60) is 0.98.
+- **(c2) `U_n` removed**, in cell C. P-qg's G3 fits, read with the plain intervals (bias without
+  `U_n`, coverage without jitter), must exceed 4 of 60. Predicted: the plain rate on L1 was 3 of 18 (0.17), at which P(more than 4 of 60) is 0.98.
   It fails to fail only if the frozen term is small, which would mean `U_n` is not needed. It needs
   no new fits.
   - In cell B the same reading is printed, not gated. The plain rate there was 2 of 20 refits
-    (engine 0.12), at which P(more than 4 of 60) is only 0.73 to 0.86. A control that fails to fail
+    (the engine's bias-only rate was 0.12), at which P(more than 4 of 60) is only 0.73 to 0.86. A control that fails to fail
     with probability up to 0.27 would void the pilot by chance.
 - **Leak arm, a declared prediction** (cell C). P-qg and P-ok run with an in-sample boosted `e`, 10
   samples each. Prediction under the imputed construction (2.5): the mean bias reading's 95%
@@ -904,9 +986,10 @@ passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
 
 **What is printed.**
 
-- Every sample's three readings with places (plain and with `U_n`), whether each carries a
-  verdict, the blind note where it applies, `U_n/s^2` and its parts, the descriptive lines, and the
-  selection table with paired SEs.
+- Every sample's three readings with places, as shipped and plain, and coverage also with the
+  `sqrt(U_n)` jitter (review 2, m1 and m3); the blind note where it applies; `U_n/s^2`, `Delta_n/s^2`
+  and the coverage jitter's variance; the descriptive lines; and the selection table with paired
+  SEs.
 - P-ok's and P-ok2's mean readings against their direct-simulation values (fidelity), with no rule.
 - **Binary detection by size:** P-mis's confident-fail share and mean bias fraction at `n = 1000`
   and `4000`, with CP and t intervals. The docs quote these as the size at which binary readings
@@ -922,8 +1005,8 @@ passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
 - The `cate`, stress, leak and other-target arms, and (c2) in cell B.
 - The between-sample SD of each reading.
 
-**CPU estimate.** Threads are pinned to 1 (`OMP_NUM_THREADS`, `OPENBLAS_NUM_THREADS`,
-`MKL_NUM_THREADS`) for 4 parallel jobs. Measured timings per fit:
+**CPU estimate.** Threads are pinned to 1 for `nproc --all` parallel workers. Measured timings per
+fit:
 
 | pipeline | `n = 1000` | `n = 4000` |
 | --- | --- | --- |
@@ -932,36 +1015,80 @@ passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
 | P-mis, P-qg | 0.035 to 0.1 s | 0.06 to 0.07 s (binary research) |
 | P-ins | about 1 s, assumed | not run |
 
-Selection plus the reference AIPW takes 3.5 s per sample at `n = 1000`. At `n = 4000` it is taken
-as 14 s; the smoke measures it.
+Per sample, the user's fit, the selection and the reference AIPW took about 3.5 s at `n = 1000`
+and 7 to 10 s at `n = 4000` in the smoke (section 6.1).
 
-| piece | fits | CPU-h |
-| --- | --- | --- |
-| C: P-mis, O = 30 (G1, G4) | 12,000 | 0.17 |
-| C: P-qg, O = 60 (G3, c2) | 24,000 | 0.53 |
-| C: P-ok2, O = 30 (G2) | 12,000 | 6.3 |
-| C: P-ins, O = 10 (S6) | 4,000 | 1.1 |
-| C: P-ok, O = 10 (printed) | 4,000 | 0.95 |
-| C: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.06 |
-| C: (c1), P-mis, O = 30 | 12,000 | 0.17 |
-| C: leak arm, P-qg and P-ok, O = 10 | 8,000 | 1.05 |
-| C: `cate` arm, P-mis, P-qg and P-ok2, O = 10 | 12,000 | 2.25 |
-| C: ATT and `E Y(1)` fits, P-mis and P-qg, O = 10 | 16,000 | 0.2 |
-| B: P-mis, O = 30 (B1, B4) | 12,000 | 0.23 |
-| B: P-qg, O = 60 (B3) | 24,000 | 0.47 |
-| B: P-ok2, O = 30 (B2) | 12,000 | 8.3 |
-| B: (c1), P-mis, O = 30 | 12,000 | 0.23 |
-| B: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.16 |
-| B: selection and reference, about 130 samples at 14 s | | 0.5 |
-| L2, `n = 1000`: P-qg (B5) and P-mis, O = 30 each | 24,000 | 0.47 |
-| entry direct simulations (P-ok2 in cells C and B, P-qg in three cells, P-mis in cell B), `R = 2000` each | 12,000 | 2.6 |
-| selection and reference at `n = 1000`, about 190 samples | | 0.2 |
-| smoke (scale 0.01), at both sizes | | 0.3 |
-| **total** | | **about 26** |
+| stage | piece | fits | CPU-h |
+| --- | --- | --- | --- |
+| 0 | entry: P-ok2 on L1 (`n = 1000`) and L2 (`n = 4000`), `R = 2000` each | 4,000 | 2.45 |
+| 0 | entry: P-qg in three cells, `R = 2000` each | 6,000 | 0.12 |
+| 0 | P-ok2 reassignment, 10 samples in cell C, `R = 400` | 4,000 | 2.2 |
+| 0 | P-ok2 reassignment, 10 samples in cell B, `R = 400` | 4,000 | 2.9 |
+| **0** | **total** | | **about 7.7** |
+| pilot | C: P-mis, O = 30 (G1, G4) | 12,000 | 0.17 |
+| pilot | C: P-qg, O = 60 (G3, c2) | 24,000 | 0.53 |
+| pilot | C: P-ok2, O = 30 (G2) | 12,000 | 6.3 |
+| pilot | C: P-ins, O = 10 (S6) | 4,000 | 1.1 |
+| pilot | C: P-ok, O = 10 (printed) | 4,000 | 0.95 |
+| pilot | C: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.06 |
+| pilot | C: (c1), P-mis, O = 30 | 12,000 | 0.17 |
+| pilot | C: leak arm, P-qg and P-ok, O = 10 | 8,000 | 1.05 |
+| pilot | C: `cate` arm, P-mis, P-qg and P-ok2, O = 10 | 12,000 | 2.25 |
+| pilot | C: ATT and `E Y(1)` fits, P-mis and P-qg, O = 10 | 16,000 | 0.2 |
+| pilot | B: P-mis, O = 30 (B1, B4) | 12,000 | 0.23 |
+| pilot | B: P-qg, O = 60 (B3) | 24,000 | 0.47 |
+| pilot | B: P-ok2, O = 30 (B2) | 12,000 | 8.3 |
+| pilot | B: (c1), P-mis, O = 30 | 12,000 | 0.23 |
+| pilot | B: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.16 |
+| pilot | L2, `n = 1000`: P-qg (B5) and P-mis, O = 30 each | 24,000 | 0.47 |
+| pilot | per-sample selection, reference and user fit, about 510 samples | | 0.8 |
+| **pilot** | **total** | | **about 23.5** |
+| | **stages 0 and pilot** | | **about 31** |
 
-That is about 6.5 hours of wall time on 4 cores. P-ok2 is about 60% of it. The pilot script and
-its outputs go to the project files under `x130/a3-pilot/`, with `run.py`, one `jsonl` per cell and
-pipeline, and `summary.txt`.
+On 4 cores, stage 0 takes about 2 hours of wall time and the pilot about 6. The longest single
+task, a cell-B P-ok2 sample, takes about 17 minutes. Stage 0 adds about 5.1 CPU-h to A3-3's budget,
+which already held the entry simulations. If a type stops after stage 0, its pilot arms do not
+run: about 13 CPU-h for continuous and 10 for binary.
+
+### 6.1 The pilot code, the smoke and the runner
+
+The pilot is implemented under `rows/X130/a3-pilot/`. It runs against cleverly-tmle `d816db67`
+with no library change: it builds the reassignment law itself and fits through cleverly's public
+estimation API and the study laws module.
+
+- `design.py`: every declared quantity, including streams, seed blocks, arms, draw counts, bands,
+  gates and the stop rule.
+- `core.py`: the construction (2.1), the readings (2.3 and 2.4), and one task per sample.
+- `run.py`: the stages (`stage0`, `decide`, `pilot`, `summarize`, `status`, `smoke`).
+  - Each sample's seed is `stream base + block offset + index`. Draws, flips, fit seeds and the
+    coverage jitter come from seed sequences keyed on (stream, sample seed, arm).
+  - A sample's record is one JSONL line per arm file, written with `fsync` when the sample
+    completes.
+  - A rerun skips completed samples, and drops a line cut by a crash.
+  - Threads are pinned to 1, with one worker per core.
+- `summarize.py`: the stage 0 decision and the pilot's gates, controls and printed rows.
+- `rows/X130/runner-brief-A3-pilot.md`: the mechanical runner brief.
+
+Choices the code makes that the sections above leave open:
+
+- **The clip** is the user's fit's recorded `g_bounds`. A fit of the arm's pipeline on the real
+  sample gives it: 0.0229 at `n = 1000`, and the TMLE default at `n = 4000`.
+- **`effect="cate"`** (L1 only) uses `tau_i = q_{1i} - q_{0i}` from the reference's cross-fitted
+  per-arm fits, shifted so its mean is the AIPW `tau_hat`.
+- **The printed ATT arm** uses `U_n^ATT` without the `A~`-ratio term of 2.3, item 5. It carries no
+  gate.
+- **A failed refit** is recorded with its error and never refilled. The readings use the
+  successful refits.
+- **A sample whose binary reference is refused** (2.1, item 3) is recorded as `refused`. It counts
+  as a non-detection for P-mis and as no false alarm, and the summary lists it.
+
+**Smoke.** `run.py smoke` ran both stages, with every arm, on 4 workers. It used one sample per arm,
+`R = 5`, and 6 entry draws, on its own stream `a3-smoke`. It finished with exit 0: 37 tasks, every
+record `status: ok`, no failed refits. It took about 1.5 minutes of wall time and about 4
+CPU-minutes. At that scale the readings and the decision mean nothing: every entry "fails" on 6
+draws. The smoke checks the code paths only: stop-rule evaluation, resume (a rerun skipped all 12
+stage-0 tasks), the blind note (set for P-ok and the stress arms, not for P-ok2), the fallback
+paths, and the gate tables.
 
 ## 7. Evidence behind this plan (sketches, not declared pilots)
 
@@ -1087,8 +1214,13 @@ route answer that.
 Eric asked for this on 2026-12-02. The report is `rows/X130/a3-binary/report.md`, and its
 engine, refits and logs are in the same folder. It took about 65 CPU-minutes, and this plan ran
 nothing new for A3-3. "Engine" rates are population-limit predictions (`engine.py`); "refits" are
-real refits. The two agree: per-sample correlation 0.92 and equal means at `n = 4000`, and within
-about 0.07 SD at `n = 1000`.
+real refits. For P-mis and P-qg the two agree: per-sample correlation 0.92 and equal means at
+`n = 4000`, and within about 0.07 SD at `n = 1000`. Review 2 (M1) found two limits. The engine's
+"P-ok" and "P-ok2" use the generated law's true outcome surface as their outcome model, so they are
+oracle-outcome stand-ins, not the declared pipelines: on the three `n = 4000` seeds the engine's
+P-ok2 had `U/s^2` 0.075, against the refits' 0.044, and a per-sample correlation of 0.08. The
+engine also scores bias fails only, so its false-alarm rates miss coverage fails. This plan uses
+no engine P-ok2 figure, and labels its P-qg figures bias-only.
 
 **What limits L2 at `n = 1000`.**
 
@@ -1118,7 +1250,9 @@ about 0.07 SD at `n = 1000`.
 | 2000 | 0.63 | |
 | 4000 | 0.97 | see below |
 
-The refits at `n = 4000` (`rf_*_4000.jsonl`, `R = 200`, seeds 3001 to 3020):
+The refits at `n = 4000` (`rf_*_4000.jsonl`, seeds 3001 to 3020) are not the shipped readings in
+two respects (review 2, m3). They used `R = 200` (P-ok2 `R = 100`), not 400, and their coverage is
+the plain count, without a jitter:
 
 | pipeline | mean bias reading (SD) | `U_n` half-width | confident with `U_n` | confident without | mean SE ratio |
 | --- | --- | --- | --- | --- | --- |
@@ -1126,14 +1260,17 @@ The refits at `n = 4000` (`rf_*_4000.jsonl`, `R = 200`, seeds 3001 to 3020):
 | P-qg | -0.09 (SD 0.17) | 0.39 to 0.47 | 0 of 20 | 2 of 20 | 0.974 |
 | P-ok2 (3 samples, `R = 100`) | 0.06 | 0.43 to 0.47 | 0 of 3 | 0 of 3 | 0.900 |
 
-For P-mis, coverage was confidently below its band in 15 of 20 samples. P-qg's engine mean drifts
+For P-mis, plain coverage was confidently below its band in 15 of 20 samples. No coverage
+false-alarm count with the shipped jitter exists yet for P-qg or P-ok2 at `n = 4000`. Stage 0 and
+the pilot print it. P-qg's engine mean drifts
 from -0.06 (`n = 1000`) to -0.05 (`2000`) and -0.10 (`4000`), and is printed (section 6).
 
-**`U_n` against the exact frozen variance.** `U_n` overstates the exact frozen SD by about 22%
-(0.243 against 0.181 on L2 at `n = 1000`). It treats each row's whole outcome deviation as sample
-error, but the pipeline's refit absorbs part of it. The exact variance comes from a frozen-outcome
-parametric bootstrap at about 5 times the refits, and it lifts engine detection at `n = 1000` from
-0.17 to 0.28. An attribute-residualized `U_n`, after Abadie et al.'s Lemma 3, did not shrink it.
+**`U_n` against the frozen variance.** `U_n` overstates the frozen SD by about 22% (0.243 against
+0.181 on L2 at `n = 1000`). It treats each row's whole outcome deviation as sample error, but the
+pipeline's refit absorbs part of it. The 0.181 comes from `frozen_mc.py`, which redraws outcomes
+from the *true* law and holds `e` and the reference fixed. So it is exact only under that oracle
+law with the construction fixed, and the detection lift it implies on L2 at `n = 1000`, from 0.17
+to 0.28, is an upper bound (review 2, m2). An attribute-residualized `U_n`, after Abadie et al.'s Lemma 3, did not shrink it.
 
 **Options the research rejected** (section 3 has the rows):
 
@@ -1238,8 +1375,11 @@ disjoint block per gated pipeline.
   - the exact truth (2.2);
   - identities (I1) and (I2) for each shipped target, and which are exact or first order (2.3);
   - the frozen term, the per-sample resolution, and `U_n` with the order of its approximation;
-  - that `U_n` is conservative by about 22% in SD on L2, with the frozen-outcome parametric
-    bootstrap named as the exact alternative, not built;
+  - that `U_n` overstates the frozen SD by about 22% on L2: conservative for the bias reading,
+    while it pulls the SE ratio toward its lower edge; and that coverage is jittered by `J_n` only;
+  - that a frozen-outcome bootstrap could measure the frozen variance, at an oracle-bound gain, and
+    is not built;
+  - the fail-only state and `bool(report)`'s `TypeError` (2.4);
   - the readings, the one-sided verdict, the blind note and the ideal false-fail rate;
   - the cross-fitting argument;
   - the refuter-table row.
@@ -1297,9 +1437,24 @@ disjoint block per gated pipeline.
   - **`passed` is never `True`.** A fixture whose readings are all inside gives `None`. One
     confidently outside reading gives `False`. Both are checked for a continuous and a binary
     outcome.
+  - **The fail-only state** (review 2, M3):
+    - `verdict` is `"no_confident_fail"` for a fail-only test with no fail, `"failed"` after a
+      confident fail, and `"descriptive"` for a reassignment test whose type's verdicts did not
+      ship;
+    - the rendered refute summary for a fail-only `None` uses the fail-only words ("No reading is
+      confidently outside its band. This check never reports a pass."), against the withheld or
+      descriptive words for a withheld `None`;
+    - `learners(checks=("reassignment",))` prints the fail-only reading, with `flagged` `None`
+      after no fail and `True` after a fail;
+    - a report mixing a fail-only test with no fail and a passing generated test has `passed is
+      None`, and `bool(report)` raises `TypeError` with the fail-only text. The same report with
+      a confident fail is `False`.
   - The blind note appears exactly when `yours_tied` holds, and it does not change the verdict.
   - Wiring (A3-1's (m1)): with the truth replaced by the refits' mean, the bias reading is exactly
     0, and the test fails if the reading used any other truth.
+  - The coverage jitter is `sqrt(J_n)`: for a continuous unclipped fixture it is exactly 0, and
+    the coverage reading equals the plain count. A fixture with `Delta_n > 0` gives a different
+    count (a nonzero witness).
 
 ## 11. Open questions
 
@@ -1329,9 +1484,12 @@ disjoint block per gated pipeline.
 
   *Switch: binary readings only* (Eric's earlier choice, option A of 2026-12-02 02:45Z). Binary
   outcomes print their readings with places and no verdict, and `passed` is `None` for them. In the
-  pilot, cell B's gates B1 to B5 become printed rows. B2's P-ok2 arm drops to O = 10, which saves
-  about 5.5 CPU-h, so the pilot comes to about 20.5 CPU-h. The family then is cell C's: 0.91 at
-  assumed rates, 0.66 pessimistic, and 0.47 predictive. In the study, R2 becomes a printed cell
+  pilot, cell B's gates B1 to B5 become printed rows, and stage 0 runs for cell C only. B2's P-ok2
+  arm drops to O = 10, which saves about 5.6 CPU-h. Stage 0 drops cell B's entry runs and
+  samples, which saves about 4.4 CPU-h. Stage 0 then comes to about 3.3 CPU-h and the pilot to
+  about 18. The family is then cell C's: 0.91 at assumed rates, 0.66 pessimistic, 0.47 predictive
+  before stage 0, and 0.72 after a clean one. Under the switch, `design.py` would declare the
+  printed arms; that is a fresh declaration, made before stage 0 runs. In the study, R2 becomes a printed cell
   with P-ok2 at O = 10. The binary detection-by-size rows still run, so a later revisit for large
   binary data sets has its evidence.
 
@@ -1363,14 +1521,16 @@ disjoint block per gated pipeline.
 **Open, for the thread:**
 
 1. **False-alarm caps.** At 2 of 30 and 4 of 60, "both types" passes with probability 0.78 at
-   assumed rates and 0.36 pessimistic. At 3 of 30 and 5 of 60 the figures are 0.95 and 0.70, at
-   CP upper bounds of 0.265 and 0.184. Recommendation: keep the stricter caps. A tool whose only
-   verdict is a fail does its harm through false alarms, and each type ships on its own gates.
-2. **P-ok2's entry.** Its real-law readings are unknown on both laws. If it fails entry in a cell,
-   that cell stops (section 6). No reserve witness is declared.
-3. **The frozen-outcome bootstrap.** It is exact where `U_n` is conservative, and it lifts L2's
-   detection at `n = 1000` from 0.17 to 0.28 (engine), at about 5 times the refits. It is not in A3.
-   Whether it becomes a later row is for the thread.
+   assumed rates and 0.36 pessimistic. After a clean stage 0 the predictive figure is 0.50. At 3 of
+   30 and 5 of 60 the assumed-rate figures are 0.95 and 0.70, at CP upper bounds of 0.265 and
+   0.184. Review 2 agreed with keeping the stricter caps, and so does this plan. Raising them after
+   seeing these numbers would look like tuning.
+2. **P-ok2.** Stage 0 settles it first (section 6). On L1, review 2's direct simulation points to a
+   healthy witness. On L2 at `n = 4000` it is unknown. If a type stops, a reserve witness is
+   declared then, under a fresh declaration, before any gated fit.
+3. **The frozen-outcome bootstrap.** A shipped version needs a fitted outcome law, and its gain on
+   L2 at `n = 1000` is at most 0.17 to 0.28 (an oracle bound). It is not in A3. Whether it becomes
+   a later row is for the thread.
 
 ## 12. Sources
 

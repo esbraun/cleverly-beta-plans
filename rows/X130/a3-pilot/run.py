@@ -1,0 +1,291 @@
+"""Run the X130 A3 pilot (plan-A3.md rev A3-4, section 6). Resumable; one JSONL line per sample.
+
+Usage (CLEVERLY_TMLE must point at the cleverly-tmle checkout at design.CLEVERLY_COMMIT):
+
+    python run.py stage0  [--out DIR] [--jobs J]   # entry simulations, then 10 P-ok2 samples per cell
+    python run.py decide  [--out DIR]              # the stage 0 stop rule -> DIR/stage0/decision.json
+    python run.py pilot   [--out DIR] [--jobs J]   # the gated pilot, for the cells decide marked GO
+    python run.py summarize [--out DIR]            # gates -> DIR/pilot/gates.json and summary.txt
+    python run.py status  [--out DIR]
+    python run.py smoke   --out DIR [--jobs J]     # both stages at tiny scale, stream a3-smoke
+
+Rerunning a stage after a stop skips every sample already in its JSONL files.
+"""
+
+from __future__ import annotations
+
+import os
+
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
+           "NUMEXPR_NUM_THREADS"):
+    os.environ[_k] = "1"
+
+import argparse
+import json
+import multiprocessing as mp
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+import design as D  # noqa: E402
+
+#: Approximate seconds per refit, for ordering tasks longest first and for the ETA.
+FIT_SECONDS = {("P-ok2", 1000): 1.9, ("P-ok2", 4000): 2.5, ("P-ok", 1000): 0.85, ("P-ins", 1000): 1.0}
+SELECT_SECONDS = {1000: 3.5, 4000: 14.0}
+
+
+def fit_cost(pipeline, n):
+    return FIT_SECONDS.get((pipeline, n), 0.08 if n == 1000 else 0.07)
+
+
+# ------------------------------------------------------------------------------ tasks
+
+
+def sample_tasks(stream, arms, R):
+    out = []
+    for a in arms:
+        law, n = D.CELLS[a["cell"]]
+        for i in range(a["count"]):
+            out.append(dict(kind="sample", stream=stream, arm=a, index=i, R=R,
+                            cost=R * fit_cost(a["pipeline"], n) + SELECT_SECONDS[n]))
+    return out
+
+
+def entry_tasks(stream, total, chunk):
+    out = []
+    for e in D.ENTRY:
+        law, n = D.CELLS[e["cell"]]
+        for c in range(total // chunk):
+            out.append(dict(kind="entry", stream=stream, arm=e, index=c, draws=chunk,
+                            cost=chunk * fit_cost(e["pipeline"], n)))
+    return out
+
+
+def _work(task):
+    import core
+
+    try:
+        if task["kind"] == "sample":
+            rec = core.run_sample(task["stream"], task["arm"], task["index"], task["R"])
+        else:
+            rec = core.run_entry(task["stream"], task["arm"], task["index"], task["draws"])
+    except Exception as exc:  # recorded, never refilled
+        import traceback
+
+        rec = dict(kind=task["kind"], stream=task["stream"], arm=task["arm"]["name"], index=task["index"],
+                   status="error", error=f"{type(exc).__name__}: {exc}", trace=traceback.format_exc()[-2000:])
+    rec["host_commit"] = task.get("commit")
+    return rec
+
+
+def _load_done(folder):
+    done = set()
+    os.makedirs(folder, exist_ok=True)
+    for name in os.listdir(folder):
+        if not name.endswith(".jsonl"):
+            continue
+        path = os.path.join(folder, name)
+        good, bad = [], 0
+        for line in open(path):
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                bad += 1
+                continue
+            good.append(line if line.endswith("\n") else line + "\n")
+            # every recorded task is final, errors included: a lost sample is never refilled
+            done.add((rec.get("stream"), rec["arm"], rec["index"]))
+        if bad:  # a line cut by a crash: keep the complete lines only
+            with open(path, "w") as fh:
+                fh.writelines(good)
+            print(f"[resume] dropped {bad} incomplete line(s) from {name}", flush=True)
+    return done
+
+
+def execute(tasks, folder, jobs, commit):
+    done = _load_done(folder)
+    todo = [t for t in tasks if (t["stream"], t["arm"]["name"], t["index"]) not in done]
+    todo.sort(key=lambda t: -t["cost"])
+    for t in todo:
+        t["commit"] = commit
+    total = len(tasks)
+    print(f"[run] {folder}: {total - len(todo)} of {total} done; {len(todo)} to run on {jobs} workers; "
+          f"about {sum(t['cost'] for t in todo) / 3600:.2f} CPU-h left", flush=True)
+    if not todo:
+        return
+    t0 = time.time()
+    left = sum(t["cost"] for t in todo)
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(jobs) as pool:
+        n_done = total - len(todo)
+        for rec in pool.imap_unordered(_work, todo):
+            path = os.path.join(folder, f"{rec['arm']}.jsonl")
+            with open(path, "a") as fh:
+                fh.write(json.dumps(rec) + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
+            n_done += 1
+            cost = next(t["cost"] for t in todo if t["arm"]["name"] == rec["arm"] and t["index"] == rec["index"])
+            left -= cost
+            el = time.time() - t0
+            print(f"[{time.strftime('%H:%M:%S')}] {n_done}/{total} {rec['arm']}#{rec['index']} "
+                  f"{rec.get('status', 'ok')} {rec.get('secs', 0):.0f}s; elapsed {el / 60:.1f} min, "
+                  f"about {left / jobs / 60:.0f} min left", flush=True)
+
+
+def commit_of(root):
+    try:
+        return subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True,
+                              check=True).stdout.strip()
+    except Exception:
+        return "unknown"
+
+
+def check_commit(args):
+    root = os.environ.get("CLEVERLY_TMLE")
+    if not root:
+        raise SystemExit("set CLEVERLY_TMLE to the cleverly-tmle checkout")
+    c = commit_of(root)
+    if not c.startswith(D.CLEVERLY_COMMIT):
+        raise SystemExit(f"cleverly-tmle is at {c}, not {D.CLEVERLY_COMMIT}")
+    return c
+
+
+# ---------------------------------------------------------------------------- stages
+
+
+def do_stage0(out, jobs, commit, stream="a3-entry", s0_stream="a3-stage0", entry_total=D.ENTRY_R,
+              chunk=D.ENTRY_CHUNK, count=None, R=D.R):
+    folder = os.path.join(out, "stage0")
+    tasks = entry_tasks(stream, entry_total, chunk) + sample_tasks(s0_stream, D.scaled(D.STAGE0, count), R)
+    execute(tasks, folder, jobs, commit)
+
+
+def do_decide(out, entry_total=D.ENTRY_R, count=10):
+    import summarize as S
+
+    res = S.stage0(os.path.join(out, "stage0"), entry_total, count)
+    with open(os.path.join(out, "stage0", "decision.json"), "w") as fh:
+        json.dump(res, fh, indent=1, default=float)
+    lines = ["X130 A3 pilot, stage 0", ""]
+    for name, e in res["entries"].items():
+        rd = e["readings"]
+        if rd is None:
+            lines.append(f"{name}: no readings ({e['attempted']} draws attempted)")
+            continue
+        lines.append(f"{name}: draws {rd['draws']}, bias {rd['bias'][0]:+.3f} [{rd['bias'][1]:+.3f}, {rd['bias'][2]:+.3f}], "
+                     f"SE ratio {rd['se_ratio'][0]:.3f} [{rd['se_ratio'][1]:.3f}, {rd['se_ratio'][2]:.3f}], "
+                     f"coverage {rd['coverage'][0]:.3f} [{rd['coverage'][1]:.3f}, {rd['coverage'][2]:.3f}] -> "
+                     f"{'enters' if rd['entered'] else 'FAILS ENTRY'}{'' if e['complete'] else ' (incomplete)'}")
+    for name, s in res["stage0"].items():
+        lines.append(f"{name}: {s['ok']} of {s['samples']} samples ok, {s['confident_fails']} confident fails "
+                     f"{s['failing_indices']}{'' if s['complete'] else ' (incomplete)'}")
+        for r in s["rows"]:
+            lines.append(f"    #{r['index']} chosen {r['chosen']} tied {r['yours_tied']} U/s2 {r['U_over_s2']} "
+                         f"bias {r['bias']} SE {r['se_ratio']} cov {r['coverage']} (plain {r['coverage_plain']})")
+    for cell in ("C", "B"):
+        lines.append(f"DECISION cell {cell}: {res['decision'][cell]} {res['decision'][cell + '_reasons']}")
+    text = "\n".join(lines) + "\n"
+    open(os.path.join(out, "stage0", "summary_stage0.txt"), "w").write(text)
+    print(text)
+    return res["decision"]
+
+
+def do_pilot(out, jobs, commit, stream="a3-pilot", count=None, R=D.R, ignore_decision=False):
+    path = os.path.join(out, "stage0", "decision.json")
+    if ignore_decision:
+        go = {"C", "B"}
+    else:
+        if not os.path.exists(path):
+            raise SystemExit("run `run.py decide` first: the pilot runs only the cells stage 0 marked GO")
+        dec = json.load(open(path))["decision"]
+        go = {c for c in ("C", "B") if dec[c] == "GO"}
+        if not go:
+            raise SystemExit(f"stage 0 decision: {dec}. No cell is GO, so the pilot does not run.")
+    arms = [a for a in D.scaled(D.PILOT, count) if D.TYPE_OF_CELL[a["cell"]] in go]
+    print(f"[pilot] cells GO: {sorted(go)}; {len(arms)} arms", flush=True)
+    execute(sample_tasks(stream, arms, R), os.path.join(out, "pilot"), jobs, commit)
+
+
+def do_summarize(out, ignore_decision=False):
+    import summarize as S
+
+    if ignore_decision:
+        dec = {"C": "GO", "B": "GO"}
+    else:
+        dec = json.load(open(os.path.join(out, "stage0", "decision.json")))["decision"]
+    res = S.pilot(os.path.join(out, "pilot"), dec)
+    with open(os.path.join(out, "pilot", "gates.json"), "w") as fh:
+        json.dump(res, fh, indent=1, default=float)
+    lines = ["X130 A3 pilot: gates", ""]
+    for k, v in res["gates"].items():
+        keep = {x: v[x] for x in ("samples", "right_signed_fails", "fails", "below", "mean_bias", "t_interval",
+                                  "cp", "se_ratio_fails", "blind_note", "passed") if x in v}
+        lines.append(f"{k}: {keep}")
+    lines.append(f"S6 (SE-ratio verdict): {res['S6']}")
+    for k, v in res["controls"].items():
+        lines.append(f"control {k}: {v}")
+    for k, v in res["types"].items():
+        lines.append(f"TYPE {k}: {v['verdict']}")
+    lines.append("")
+    lines.append("records per arm (total, ok, not ok, failed refits):")
+    for k, v in res["records"].items():
+        lines.append(f"  {k}: {v['total']}, {v['ok']}, {v['not_ok']}, {v['failed_refits']}")
+    lines.append("")
+    lines.append("printed:")
+    for k, v in res["printed"].items():
+        lines.append(f"  {k}: {v}")
+    text = "\n".join(lines) + "\n"
+    open(os.path.join(out, "pilot", "summary.txt"), "w").write(text)
+    print(text)
+
+
+def do_status(out):
+    for stage, tasks in (("stage0", entry_tasks("a3-entry", D.ENTRY_R, D.ENTRY_CHUNK) +
+                          sample_tasks("a3-stage0", D.STAGE0, D.R)),
+                         ("pilot", sample_tasks("a3-pilot", D.PILOT, D.R))):
+        folder = os.path.join(out, stage)
+        done = _load_done(folder) if os.path.isdir(folder) else set()
+        n = sum(1 for t in tasks if (t["stream"], t["arm"]["name"], t["index"]) in done)
+        print(f"{stage}: {n} of {len(tasks)} tasks done")
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("command", choices=["stage0", "decide", "pilot", "summarize", "status", "smoke"])
+    p.add_argument("--out", default=os.path.join(HERE, "results"))  # smoke: always pass a separate --out
+    p.add_argument("--jobs", type=int, default=os.cpu_count())
+    a = p.parse_args()
+    out = os.path.abspath(a.out)
+    if a.command == "smoke" and out == os.path.abspath(os.path.join(HERE, "results")):
+        raise SystemExit("smoke must write to its own --out, never to the results folder")
+    os.makedirs(out, exist_ok=True)
+    if a.command == "status":
+        return do_status(out)
+    if a.command == "decide":
+        return do_decide(out)
+    if a.command == "summarize":
+        return do_summarize(out)
+    commit = check_commit(a)
+    if a.command == "stage0":
+        do_stage0(out, a.jobs, commit)
+    elif a.command == "pilot":
+        do_pilot(out, a.jobs, commit)
+    elif a.command == "smoke":
+        if out == os.path.abspath(os.path.join(HERE, "results")):
+            raise SystemExit("smoke must write to its own --out, never to the results folder")
+        t0 = time.time()
+        do_stage0(out, a.jobs, commit, stream="a3-smoke", s0_stream="a3-smoke", entry_total=6, chunk=3, count=1, R=5)
+        do_decide(out, entry_total=6, count=1)
+        do_pilot(out, a.jobs, commit, stream="a3-smoke", count=1, R=5, ignore_decision=True)
+        do_summarize(out, ignore_decision=True)
+        print(f"[smoke] wall {time.time() - t0:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

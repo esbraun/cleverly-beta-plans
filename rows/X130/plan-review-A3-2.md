@@ -266,3 +266,20 @@ and point every `sys.path` at the committed folders, so the evidence reruns from
 | M3 | a fail-only state with its own text in the summaries and `learners()`; T8 pins it |
 | m1 | coverage jitter by `Delta_n + 2 Cov_n/n` only, or state the direction and print both |
 | m2 to m4, N1 | as stated |
+
+## Remediation (rev A3-4, 2026-12-02)
+
+Each finding is adopted in `plan-A3.md` rev A3-4. None is rebutted. The pilot code is in
+`a3-pilot/`, and the runner brief is `runner-brief-A3-pilot.md` (plan section 6.1).
+
+| finding | disposition | where in A3-4, and the evidence |
+| --- | --- | --- |
+| M1 | Adopted | Every engine-based P-ok2 figure is removed from section 6's evidence and pass probabilities. Section 6 and 7.3 state that the engine's P-ok and P-ok2 use the true outcome surface, so the engine says nothing about the real P-ok2, and that it scores bias fails only. Its P-qg figures are labelled bias-only. G2 and B2 now rest on the 3 L1 samples of 7.2 (0 of 3) and this review's L1 direct simulation. |
+| M2 | Adopted | Stage 0 is declared and runs first (section 6). (1) The entry simulations: P-ok2 and P-qg on L1 at `n = 1000` and L2 at `n = 4000`, and P-qg on L2 at `n = 1000`, at `R = 2000`, in 100-draw chunks. (2) Ten P-ok2 reassignment samples per gated cell (C and B) at `R = 400`, on their own stream `a3-stage0`, printed and never reused. Stop rule per type: any of its witnesses fails entry, or P-ok2 has 2 or more confident fails in 10. `run.py decide` applies it mechanically, and `run.py pilot` runs only the GO types. P(stop on the count) is 0.035 at a rate of 0.03, 0.086 at 0.05, 0.26 at 0.10 and 0.31 predictive. Pass probabilities are recomputed: C 0.91 / 0.66 / 0.47 / 0.72 and B 0.85 / 0.54 / 0.46 / 0.70 (assumed, pessimistic, predictive before stage 0, predictive after a clean stage 0). After exactly 1 of 10, C is 0.42 and B 0.41. Cost: stage 0 is about 7.7 CPU-h, about 5.1 CPU-h more than A3-3, which already held the entry runs. The pilot is about 23.5. |
+| M3 | Adopted | `RefutationTest.fail_only` (2.4, section 4). With no fail, `verdict` is `"no_confident_fail"`, the report and summary text is "No reading is confidently outside its band. This check never reports a pass.", `learners()` shows `flagged` as `True` or `None`, and `bool(report)` raises `TypeError` with fail-only text. `RefutationResult.passed` keeps its rule (`False` or `None`). T8 pins each of these (section 10). |
+| m1 | Adopted | The coverage jitter is `sqrt(J_n)`, with `J_n = max(0, Delta_n + 2 Cov_n(taubar, b)/n)` (2.3, item 4; 2.4), which is 0 for a continuous unclipped fixture. 2.3 states that `U_n` overstates the frozen variance, which is conservative for bias and pulls the SE ratio toward its lower edge. The pilot prints coverage three ways: as shipped (`J_n`), with `sqrt(U_n)`, and plain. T8 has a `J_n` witness. |
+| m2 | Adopted | The bootstrap's 0.181 and its 0.17 to 0.28 gain are labelled oracle bounds (2.3, item 3; section 11, item 3). "The exact alternative" is dropped from the docs claims (section 9). |
+| m3 | Adopted | The `n = 4000` refits are labelled `R = 200` with plain coverage (section 0, 7.3). Stage 0 and the pilot run at `R = 400` with the shipped jitter, and print plain coverage beside it. |
+| m4 | Adopted | B4 takes P-mis's truth from phase 0, 1.19 SD on L2 at `n = 4000`, and its threshold is a third of that, 0.40. The P-mis entry run on L2 is dropped (section 6; `design.py` `B4_MIN`). |
+| N1 | Adopted | The 17 committed scripts in `a3-binary/` and `a3-sketch/` no longer import from `/tmp`: each finds its sibling modules from its own folder, and cleverly-tmle from `CLEVERLY_TMLE`. The pilot code needs `CLEVERLY_TMLE` and refuses any other cleverly-tmle commit than `d816db67`. |
+| Caps, open items | As this review advised | The caps stay at 2 of 30 and 4 of 60 (section 11, item 1). P-ok2 is settled by stage 0, with a reserve witness declared fresh only if a type stops (item 2). The bootstrap stays a question for the thread (item 3). Under the Q4 switch, stage 0 is about 3.3 CPU-h and the pilot about 18. M3 stays a note. |

@@ -1,5 +1,6 @@
+import os
 import sys, time
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 import numpy as np
 from tests.studies import _learner_assessment_laws as L
 for law in ("L1","L2"):

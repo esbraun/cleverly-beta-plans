@@ -1,6 +1,7 @@
 """P-qg's direct simulation on the real laws (entry check preview)."""
+import os
 import sys, json, warnings
-sys.path.insert(0, "/tmp/claude-0/a3-review")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import ext
 from ext import L, band_readings, EquivalenceBands

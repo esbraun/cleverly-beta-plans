@@ -3,8 +3,9 @@
 Keep each real sample's (W, Y) rows once; draw A~ ~ Bern(e~(W)) fresh per replicate;
 Y~ = Y + tau * A~ (tau = 1.25 on L1, 0 on L2). Truth = tau exactly (conditional on the sample).
 """
+import os
 import sys, json, time, warnings
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression, LogisticRegressionCV

@@ -15,10 +15,11 @@ Pipelines (limits):
 """
 from __future__ import annotations
 
+import os
 import sys
 import warnings
 
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 import numpy as np
 from scipy import optimize
 from scipy.special import expit, logit

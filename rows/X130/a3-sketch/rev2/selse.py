@@ -1,5 +1,6 @@
+import os
 import sys, warnings, json; warnings.simplefilter("ignore")
-sys.path.insert(0, "/home/user/cleverly-tmle"); sys.path.insert(0, "/home/user/plans-a3/rows/X130/a3-sketch")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle")); sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from sklearn.ensemble import HistGradientBoostingClassifier

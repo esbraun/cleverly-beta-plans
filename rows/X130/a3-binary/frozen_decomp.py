@@ -1,7 +1,8 @@
 """Decompose U_n's excess over the conditional frozen variance: naive (Q, g held fixed) frozen variance
 vs U_n vs the MC frozen SD (frozen_plan.jsonl), and an attribute-residualized U (Abadie et al. Lemma 3)."""
+import os
 import sys, json
-sys.path.insert(0, "/tmp/claude-0/a3-binary")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from engine import *
 from sklearn.preprocessing import PolynomialFeatures

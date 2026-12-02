@@ -1,6 +1,7 @@
 """A3 pilot sketch, round 2: cross-fitted e~ (10 folds) and CV-log-loss selection."""
+import os
 import sys, json, time, warnings
-sys.path.insert(0, "/home/user/cleverly-tmle")
+sys.path.insert(0, os.environ.get("CLEVERLY_TMLE", "/home/user/cleverly-tmle"))
 import numpy as np
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import log_loss

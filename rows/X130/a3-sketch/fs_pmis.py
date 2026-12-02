@@ -1,5 +1,6 @@
+import os
 import sys, json, numpy as np, warnings
-sys.path.insert(0, "/tmp/claude-0/a3-review")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ext
 from ext import *
 warnings.simplefilter("ignore")
