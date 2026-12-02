@@ -232,14 +232,18 @@ them.
 | JS | **gated** | JI with `joint_initial="stack"`, `outcome_learner = pseudo_learner =` the declared S library: quasibinomial GLM on a degree-2 polynomial basis of the node's covariate and the baseline (the harness's choice, not a certified library; the row's `limits` name it as information) |
 | JS0 | reporting | JS with `w ≡ 0`: S alone with the network's mechanism (M10) |
 | JSm | reporting | JS with a main-terms S library, worse than the network at early always-treat nodes (diagnosis section 2), so selection is witnessed in the other direction (M10) |
-| KS | gated | JS with the true mechanism declared: zero remainder whatever `Q̃` in regimen form; witnesses form-breaking stacking or stitching errors (M8) |
+| JSn | reporting | JS with S on (W, L_{t-1}, L_t): a library outside the law's own Markov set (design review finding 3) |
+| KS | gated | JS with the true mechanism declared: SE calibration of the targeting with a stacked offset under a known mechanism, and the JS − KS remainder reading. With the true g any `Q̃` gives zero remainder, so KS cannot fail on a stacking error (design review finding 6) |
 | XS1 | control | JS with node `t + 1`'s stacked initial read as node `t`'s (S-c's X2 mutation after stacking), paired against JS |
-| XS2 | control | JS with each node's weight forced to the candidate with the larger held-out risk, paired against JS: expected to move JS's bias toward JI's (M7) |
+| XS2 | control | JS with each node's weight forced to the candidate with the larger held-out risk, paired against JS. No declared direction: the worse candidate differs by node, so the report gives the sign of XS2 − JS against JI − JS and JS0 − JS as readings (design review finding 4) |
 | XS3 | control | JS with the weight chosen against the network's one-step target `Z_t` instead of `Z̃_t`, paired against JS (M6); gated only if the pilot shows a detectable shift, otherwise demoted to the unit test of the selection target |
 
-J, JS0 and JSm cost seconds beyond the shared networks except J's own network (one per draw). KS's
-role is form-breaking errors; it has no weight witness (M8). Every draw records each candidate's Q
-error per node against `law_q`, so a learner miss is told apart from a construction defect.
+JS0, JSm and JSn cost seconds beyond the shared networks; J trains its own network (one per draw).
+Every row records per node: each arm's Q error against `law_q`, a stacked arm's weight and the
+held-out risks of the network, the recursion and the stack, and a network arm's cumulative-ĝ error.
+With the paired JS − KS remainder reading, a learner miss is told apart from a construction defect
+node by node (design review finding 5). **Limit:** the declared S reads the law's Markov set
+(W, L_t); JSn reports what a library outside it does, and the row's `limits` say so.
 
 **Screen before declaring (M10, m6).** A few draws of JS, JS0 and JI on a fresh exploration stream
 (not S-d's): `Q̃` RMSE by node, the weights, the sign and rough size of JS's bias, and JS's SE
@@ -250,15 +254,27 @@ SE ratio and bias (section 0 predicts SE ratio above 1 while Q error remains) an
 evidence, between the two-sided calibration band and the conservative reading of
 `guide/studies.md`, stating the designed chance of each reading at its R and the pilot's
 dispersion. It reports the pass probability for the 12 calibration cells (JS and KS × 6 targets)
-with a family-wise product of at least 0.95. Bias is gated on `Margins.standardized_bias`. J and JI
-are reported (bias, SE ratio, coverage), with no row.
+and the 12 gated bias cells (`Margins.standardized_bias`, at their pilot plug-in) with a
+family-wise product of at least 0.95. A bias plug-in below 0.90 extends the pilot to 1,600 draws;
+at 1,600 a gated bias whose 99% interval lies beyond 0.21 SD is diagnosed. The conservative
+reading's trigger is stated before the pilot is read: every JS ratio above 1, some JS two-sided
+plug-in below 0.90, every KS two-sided plug-in at least 0.90, and no defect found; R may then rise
+above 3,600. `js_readings` gives each reading's chance, the gap where neither passes, and how often
+R reads a true 1.10 as conservative. Two selection readings: paired `JS / min(JI, JS0)` Q error
+non-inferior within 1.10, and `JS − JI` below 0 (design review findings 1 to 3). J, JI, JS0, JSm and
+JSn are reported (bias, SE ratio, coverage), with no row; J leaves the primary.
+
+**After the pilot.** The declaration sets `DECLARED_REPLICATES` and the properties phase: JS's
+chosen reading, KS's two-sided band, the coverage and bias cells, the X shift gates in the pilot's
+sign and the X coverage gates, the reporting arms, the readings above, and a design test that
+recomputes the declared pass probabilities (design review finding 9).
 
 **Cost (M13).** Before the pilot brief, one S-d replicate is timed under the runner's thread
 settings (`OMP_NUM_THREADS=1`; S-c measured 165 CPU-s per replicate for its arms) and the brief
 states per-draw CPU-s, pilot CPU-h at 400 draws and projected primary CPU-h at the at-target R
-(S-c's was 3,600). Projection from current numbers: J (1 network) + JI (5) ≈ 6 network fits; at
-≈ 140 CPU-s per 5-fold network fit that is ≈ 0.25 CPU-h per draw, ≈ 100 CPU-h for the pilot and
-≈ 900 CPU-h for a 3,600-draw primary. The placement (cloud runners or the local queue) follows
+(S-c's was 3,600). Measured single-thread at n = 2,000: 778 CPU-s per draw (J 141, JI 640, each
+stack arm under 1), so about 87 CPU-h for 400 pilot draws, 346 CPU-h at 1,600 (budgeted as likely),
+and about 640 CPU-h for a 3,600-draw primary without J. The placement (cloud runners or the local queue) follows
 "Where a study runs" in `guide/studies.md`.
 
 **Where it runs.** Run-only runner threads (Sonnet medium), sharded by replicate, checkpoints and
