@@ -9,7 +9,7 @@ phase runs locally (guide/studies.md, "Where a study runs"). It needs no Python 
 nothing; it starts when the laptop has a free slot. Estimated cost (no smoke yet; the smoke below
 measures it): about 5 fits of `lmtp` at n = 16,000 per replicate with saturated cell-mean
 regressions and SL.glm ratio screens, so a few seconds a fit, about 10 to 15 local CPU-h for
-2,800 replicates, about 1 h wall on 14 jobs. Budget cap: 30 local CPU-h (stage 2 stop rule).
+2,800 replicates, about 1 h wall on 14 jobs. Budget cap: 50 local CPU-h (stage 2 stop rule; raised from 30 on 2026-12-02 after the smoke, so the full 2,800 replicates run).
 
 **What it is.** A reference-only run (X59 machinery): it keeps the committed Python rows of
 `tests/canonical/eliminated_competing_events/`, re-draws each replicate of the scenario
@@ -55,14 +55,18 @@ from each `parity.csv` (columns `quantity`, `estimand`, `max_abs_difference`):
   whose relapse mean is 0 or 1, which `lmtp` clips, so a maximum of about 2e-7 to 3e-7 is
   expected and is not a defect. Any row above: stop, report
   the rows and the log tail, do not go on to stage 2.
-- **total_effect**: at least one `estimate` row at or above 1e-5.
+- **total_effect**: at least one `estimate` row at or above 1e-5, or the driver stops after the R
+  phase with "cells whose coverage is below 50%" on an lmtp cell. The second is what the smoke at
+  8573d1b2 showed (coverage 0.0 on `ate_regimen[always vs never @ t=1]`): the total-effect fit is
+  so far from the eliminated truth that it never covers, which is a move far above 1e-5. Accepted
+  by the X91 thread on 2026-12-02.
 - **drop_death_factor**: at least one `std_error` row at or above 1e-5, and every `estimate`
   row at or below 1e-6.
 
 A mutation that does not reach its threshold: stop and report (the gate cannot see that
 component). Also report the R seconds per replicate from the plain smoke log (the driver's
 calibration or timing line) and the projected stage 2 CPU-h (seconds per replicate times
-2,800 / 3600). If the projection exceeds 30 CPU-h, stop and report.
+2,800 / 3600). If the projection exceeds 50 CPU-h, stop and report.
 
 Push the three smoke output directories and logs (skip files over 20 MB) to cleverly-tmle branch
 `claude/project-thread-id4q1z-ckpt` under `x91-smoke/`, from a second worktree, never the
@@ -79,7 +83,7 @@ Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X91_MUTATION` unset (or
 ```
 
 - **Budget.** At the first progress line past 10% of the 2,800 replicates, project the total as
-  elapsed CPU-h (wall hours times `J`) divided by the completed share. Above 30 CPU-h: stop the
+  elapsed CPU-h (wall hours times the worker count the driver's "worker plan" line prints) divided by the completed share. Above 50 CPU-h: stop the
   run (Ctrl-C, then remove its containers with `docker ps -q --filter ancestor=cleverly-lmtp-crossfit:1.5.4 | xargs -r docker rm -f`)
   and report the projection and the log tail. Do not relaunch without the X91 thread.
 - **Resume.** Checkpoints live in `$O/cache` (the driver prints the path). After a stop, move any
@@ -97,7 +101,7 @@ Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X91_MUTATION` unset (or
 - **On failure** (non-zero exit): commit nothing; push `$O/ref.log` and `$O/ref` to the ckpt
   branch under `x91-failed/` and report the log tail. No rerun except to resume an interruption.
 
-Report to the X91 thread through the coordinator: the results commit, the wall time, `J`, the
+Read every exit code with `echo $?` straight after the command (a pipe or redirect wrapper can report 0 after a traceback). Report to the X91 thread through the coordinator: the results commit, the wall time, `J` and the worker count, the
 G1 rows of `parity.csv` (largest `max_abs_difference` per quantity), the reference failure
 count, and the exit code. Then run the docker hygiene from a `main` checkout
 (`python -m tests.canonical.docker_hygiene`, read the plan, then `--apply`), and keep `$O`
