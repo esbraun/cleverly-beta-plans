@@ -1,8 +1,0 @@
-{"laws": ["friedman","kang_schafer","sines"], "tasks": ["reg","clf"], "ns": [500, 2000, 10000], "seeds": 3,
- "configs": {
-  "base": {},
-  "silu": {"act": "silu"},
-  "silu_wd1e-1": {"act": "silu", "weight_decay": 0.1},
-  "silu_lr3e-3": {"act": "silu", "lr": 3e-3},
-  "silu_b256": {"act": "silu", "batch_size": 256}
- }}
