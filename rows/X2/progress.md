@@ -599,3 +599,10 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - tmle `claude/project-thread-fx9gox` (no PR yet) at 2b1a1307: PR 2 code, tests (59 in `test_replicate_weights_longitudinal.py`), S2 declaration (`tests/studies/replicate_weight_ltmle*.py`, `test_replicate_weight_ltmle_design.py`), and the implementation-review remediation (plan-pr2 section 11).
 - S2 law changed from plan 5.2 (plan-pr2 section 11). `PILOT_READ = False`.
 - Next: S2 design review (Opus medium) -> fix -> pilot brief -> coordinator starts runner (`python -m tests.studies.replicate_weight_ltmle --pilot DIR`); meanwhile docs (m7 list in impl-review-pr2.md and plan-pr2 section 7) and `provenance-revisions.md` entry for the S1 laws-module edit.
+
+## 2026-12-02 05:00Z handoff state
+
+- tmle branch at 73975dbc: remediation, docs (roadmap X2 entry still to finalize after S2), S2 review-1 fixes.
+- S2 design review round 1 committed (`s2-design-review.md`); round 2 running -> `s2-design-review-2.md`.
+- Next: on a clean round 2, write `rows/X2/s2-pilot-brief.md` (cloud runner, ~0.5 CPU-h; output outside the tree, results copied to `tests/canonical/replicate_weight_ltmle/pilot/` on branch `claude/project-thread-fx9gox-s2-pilot`), ask the coordinator to start the runner, read `pilot-decision.csv`, set PILOT_READ, review again, brief the declared run.
+- Docs still to do at PR time: docs_impact waivers (list in this session's run), evidence page, index.md, roadmap X2.

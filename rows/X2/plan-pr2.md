@@ -293,8 +293,11 @@ The implementation review (`impl-review-pr2.md`, verdict "fix then ship") is res
 S2 as built (differs from plan 5.2 and section 6):
 - **Law:** $c_V = 1.5$, $c_S = 1.0$, 31 strata of 2 PSUs, **40** sampled units per PSU (n = 2,480).
   At plan 5.2's $c_V = 2.0$, m = 20, the (R) refits separated in 16 of 30 draws. At the adopted
-  law the oracle ratios are IID/stratified 0.677 and cluster/stratified 1.226, and 2 of 400 (R)
-  refit parts over 200 draws had one failed replicate (0.5%).
+  law the oracle ratios are IID/stratified 0.677 and cluster/stratified 1.226. A (R) BRR refit
+  fails on about 1.25% of draws (5 of 400 on the design review's stream; an earlier 200-draw
+  count of 2 of 400 refit parts pooled BRR with JKn, which withheld none), from quasi-separation
+  of the always-arm outcome regression in some half-samples; declared as
+  `EXPECTED_WITHHELD_SHARE`, inside S1's `withheld_allowance`.
 - **Learner:** `BinaryCellLogistic` lives in `tests/studies/replicate_weight_ltmle.py`; it is
   saturated for a fractional target on up to 3 columns (the sequential regressions), and main
   effects otherwise (a saturated 16-cell logistic separates in refits). The design test checks
@@ -302,3 +305,10 @@ S2 as built (differs from plan 5.2 and section 6):
 - **Identity arm:** with 2 PSUs per stratum, (L) BRR and (L) JKn are one number (pinned to
   1e-10); the record counts them as one measurement.
 - **Cost:** per draw about 0.16 s (L), 0.7 s (R) BRR, 1.4 s (R) JKn, far under plan 5.2's budget.
+
+S2 design review (`s2-design-review.md`, verdict "fix then pilot") is resolved in tmle 73975dbc:
+the pilot fits (L) on 4,000 draws and each (R) part on 400, reading each (R) centre through the
+paired (R)/(L) ratio; `pilot_decision` codifies declare / extend / diagnose; `linearized_jkn` is a
+recorded identity arm left out of the sizing; a refit witness with a deliberate mutation; the
+withheld share declared; post-pilot recompute test. Cluster witness floor 1.10; budget 6 CPU-h
+(pilot 0.5). Round-2 review: `s2-design-review-2.md`.
