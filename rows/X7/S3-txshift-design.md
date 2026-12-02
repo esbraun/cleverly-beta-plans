@@ -1,6 +1,6 @@
 # X7 study S3: the `txshift` comparator of `two-phase-tmle` (design, 2026-12-02)
 
-Code: cleverly-tmle branch `claude/project-thread-id4q1z-x7` @ 65b25435 (`tests/studies/two_phase_txshift_reference.py`,
+Code: cleverly-tmle branch `claude/project-thread-id4q1z-x7` @ d444f8ce (`tests/studies/two_phase_txshift_reference.py`,
 `tests/canonical/txshift/{Dockerfile,run_txshift.R}`, the record hooks in `tests/studies/two_phase_tmle.py`,
 `tests/unit/test_two_phase_txshift_reference.py`). Sources: `rows/X7/sources-txshift.md` (0.3.8, research thread) and a
 first-hand read of the CRAN 0.4.0 tarball (sha256 b7d06e0d...bc90; NEWS: 0.4.0 adds `scale_outcome`, nothing on the
@@ -73,3 +73,15 @@ GLM fits only, one pass: well under a second per fit; 2,400 fits, under 1 local 
 3. Is the density-scaling trick legitimate (txshift reads only ratios; checked in `est_Hn`)?
 4. The margins verdict is blind to an inefficient comparator (`no_augmentation` passes the paired-mean margin); the
    declared agreement bounds cover that. Enough?
+
+## After design review 1 (`S3-txshift-design-review.md`)
+
+- B1: `max_iter = 0` (and 1) errors in `txshift` 0.4.0 (a `max_iter`-row convergence table). The runner calls the
+  default `max_iter = 10` and reads the first pass from `fit$.iter_res[1, ]`; the mirror's sweep needs at most 2 passes.
+- M1: the per-draw agreement is the failing verdict, pinned by
+  `test_every_paired_draw_meets_the_declared_agreement` once the rows land; `Margins()` alone cannot fail on a
+  targeting error that scatters psi without bias.
+- M2: a `reversed_ratio` mutation (densities at A-d and A+d swapped).
+- m1/m2: the mirror lives in the reference module and the smoke reads R against it; the `no_augmentation` reading
+  corrects `txshift`'s `var / n_2`.
+Re-review: run (minors r1-r4 adopted: 20-draw smoke prefix, strict-verdict docstring, mirror pass guard).
