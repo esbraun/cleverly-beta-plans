@@ -1,6 +1,6 @@
 # X131 plan, Part A: censored PIT of the continuous-time survival and censoring curves
 
-Rev 1, 2026-12-02
+Rev 2, 2026-12-02
 
 Code anchors are at cleverly-tmle main `86ae852d`. Scope: `rows/X131/scope.md`. Sources:
 `rows/X131/sources.md` (Haider et al., read first-hand), `rows/X131/sources-2.md` (Austin, Harrell
@@ -20,7 +20,7 @@ their own plans after Part A merges.
 | same | Section 4.1, p. 26; Figure 9 footnote 16, p. 19 | the curves are out-of-fold predictions, pooled over folds for one evaluation |
 | same | footnote 24, p. 47; p. 52; Table 7, p. 31 | censoring at time 0 and heavy censoring make any model pass under the Pearson form |
 | Andres et al., PLoS ONE 13(3), 2018 (via sources-2) | S1, para G | origin of D-calibration; censored weights only by example. Nothing beyond Haider |
-| Austin, Harrell and van Klaveren, Stat. Med. 39(21), 2020 (via sources-2) | Sec. 3.1-3.2, pp. 2716-2717; pp. 2728, 2736 | a time-t calibration curve by hazard regression of the observed time on cloglog of the predicted risk; needs censoring independent of the event given the predicted risk alone, gives no variance, and an omitted interaction can look calibrated. Not used (section 1, the time-t table) |
+| Austin, Harrell and van Klaveren, Stat. Med. 39(21), 2020 (via sources-2) | Sec. 3.1-3.2, pp. 2716-2717; pp. 2728, 2736 | a time-t calibration curve by hazard regression of the observed time on cloglog of the predicted risk; the paper states no censoring assumption (sources-2's derivation: it needs censoring non-informative given the predicted risk alone); no variance; an omitted interaction can look calibrated. Not used (Q2) |
 | Gerds and Schumacher, Biometrical Journal 48(6), 2006 (via sources-3) | abstract (PubMed 17240660) only | an IPCW estimator with weights from a regression model of censoring is consistent when censoring and event times are independent given the covariates; no variance is mentioned |
 | Mogensen, Ishwaran and Gerds, J. Stat. Softw. 50(11), 2012 (via sources-3) | Section 4.1, eq (3), p. 11; Section 6.2, p. 19 | the weights `W_i(t) = (1 − Ỹ_i(t)) δ_i / Ĝ(T̃_i^- \| X_i) + Ỹ_i(t) / Ĝ(t \| X_i)` on held-out subjects, `Ĝ` a censoring regression; Kaplan-Meier weights are consistent only when censoring is independent of `T` and `X`; no variance. The time-t table's source |
 | this plan's own derivation | section 2 | the interval form of the PIT, exact for any law with steps and ties; the null-centred Wald test with merged low bins; the administrative cut at the grid's end |
@@ -33,15 +33,18 @@ for what its abstract says.
 
 **Ships** (one cleverly-tmle PR):
 
-1. Storage. `ContinuousSurvivalRecord` (`survival/engine.py:224`) gains three `(n,)` arrays (and the `(J, n, K)` array of item 7), filled
-   in the existing blockwise pass of `_initial` (`engine.py:1546-1601`), each at the row's received
+1. Storage. `ContinuousSurvivalRecord` (`survival/engine.py:224`) gains three `(n,)` arrays, the
+   `(J, n, K)` array of item 7 and the float `grid_end` (`u_M`), filled
+   in the existing blockwise pass of `_initial` (`engine.py:1546-1603`), each at the row's received
    arm, read on the walk's initial (jump-bounded) hazards and predicted out of fold when the fit is
    cross-fitted, in sample otherwise:
    - `survival_before_time`: `Ŝ(τ_i^- | A_i, L_i) = ∏_{u < τ_i} {1 − Σ_j dΛ̂_j(u)}`;
    - `survival_through_time`: `Ŝ(τ_i | A_i, L_i) = ∏_{u ≤ τ_i} {1 − Σ_j dΛ̂_j(u)}`;
    - `retention_through_time`: `Ŝ_c(τ_i | A_i, L_i) = ∏_{u ≤ τ_i} {1 − dΛ̂_c(u)}`,
-   where `τ_i = min(T̃_i, u_M)` and `u_M` is the grid's last time (`engine.py:1394`). The existing
-   `retention_at_time` (`engine.py:305-311`) is `Ŝ_c(τ_i^-)` and is reused. The record already
+   where `τ_i = min(T̃_i, u_M)` and `u_M` is the grid's last time (`engine.py:1398`). The existing
+   `retention_at_time` (`engine.py:305-311`) is `Ŝ_c(τ_i^-)`; it is reused only for rows with
+   `T̃_i ≤ u_M`. A row past the cut is read at `Ŝ(u_M)` and `Ŝ_c(u_M)` (the "through" arrays), never
+   at the "before" values, which hold `u_M^-` there. The record already
    stores out-of-fold `p1` and `retention_before` this way, so no new prediction path is needed.
 2. The censored PIT reading. A new leaf module `src/cleverly/survival/_pit.py` holds the interval
    contributions, the bin merge and the Wald test (section 2). `ContinuousSurvivalNuisances`
@@ -50,30 +53,50 @@ for what its abstract says.
    (`curve="survival"`) and one for the censoring curve (`curve="censoring"`), so
    `result.diagnostics.nuisance_models()` reports both with no refit and no new argument.
    `CensoredPIT` holds the bin edges, the bin masses, the merged groups, the observed events per
-   bin, the censored share of the reading, the statistic, its df, the p-value, `passed`
+   bin, `last` (the last target time or restricted horizon) and `u_M`, the censored share of the
+   reading (rows censored before the cut plus rows past it, over `n`), the event count, the statistic, its df, the p-value, `passed`
    (tri-state, below), `in_sample`, the reason when the test is withheld, and the caveats of
    section 2.5; it has `to_frame()`.
 3. A public function `cleverly.survival.diagnostics.censored_pit(result, *, bins=10)` for another
-   bin count; `nuisance_models()` reads the default. `bins` is an integer in [2, 50].
+   bin count; `nuisance_models()` reads the default. `bins` is an integer in [2, 50]. The verdict is
+   calibrated at `bins=10` only: another count prints its p-value with `passed=None` and the reason
+   "the verdict is calibrated at 10 bins". On any result that is not a continuous-time survival fit it
+   refuses: `longitudinal` and `continuous_longitudinal` fits with `IMPLEMENTATION_GAP` naming X131
+   (Part C, not derived yet), every other family with `INVALID_DECLARATION` ("a censored PIT reads a
+   fitted survival curve, which this fit does not hold"). A result built by hand (`data is None`)
+   gives readings withheld with "the result holds no data, so the rows' times and statuses are
+   unknown".
 4. The picture. `cleverly.plotting.calibration(result)` on a continuous-time survival fit, or on
    its `nuisance_models()`, draws one PIT histogram panel per curve: each bin's mass against the
    uniform line `1/B`, merged groups shaded, the p-value (or the withheld reason) in the subtitle.
-   Today it refuses with `CapabilityError: calibration() draws a nuisance report's ...`
-   (`tests/unit/test_plotting_result_matrix.py:1093`, `:1118`); the entries for
-   `continuous_survival`, `continuous_survival_bootstrap`, `continuous_survival_restricted` and the
-   study kinds flip to `"draws"`.
+   Today it refuses in `_refuse_unread` (`plotting/_diagnostics.py:1052-1058`) with `CapabilityError:
+   calibration() draws a nuisance report's ...` (`tests/unit/test_plotting_result_matrix.py:901`,
+   `:1093`, `:1118`, pinned also at `:1961-1965` and `tests/unit/test_plotting_x100_continuous.py:473-474`);
+   the refusal is removed and those entries flip to `"draws"`. With `horizon=` and optionally `cause=`
+   it draws the item 7 table at that target time (predicted against IPCW observed risk per decile);
+   `regimen=` refuses with `INVALID_DECLARATION` ("a continuous-time survival fit has no regimens").
+   The docstring's "Bins are descriptive: no interval is drawn" line is revised for the PIT panel,
+   which prints a p-value.
 5. The combined report. `_continuous_survival_item` (`assessment.py:4841`) adds both p-values to
    the `nuisance_models` detail. The status is `warning` when a licensed verdict rejects for either
-   curve, `completed` otherwise.
+   curve, `completed` otherwise. Two readings at 5% each can give up to about 10% warnings on a
+   correctly specified fit; the study reads P(either rejects) in the F and O cells, and the docs print
+   it beside this rule.
 6. The verdict. Each reading prints `passed=None` with its numbers until the registered study
    licenses its rule through `VERDICT_EVIDENCE` (`validation/_interpretation.py:2102`, class at
    `:910`), the X82 pattern. Instrument `"censored_pit"`, rules `"survival"` and `"censoring"`,
-   rung L2, scope: cross-fitted continuous-time survival fits with `n ≥ 2000` and at least the
-   study's events per bin.
+   rung L2. Scope on the existing `CalibrationScope` axes (`_interpretation.py:640-720`): cross-fitted
+   fits only, `n_min = 2000`, causes in {1, 2}, `coarsened = True`, and `event_share_range` set to
+   the range of the event share (events before the cut over `n`) that the gated F and O cells cover,
+   whatever F3 reads; plus `bins = 10` and the module constant `m`. A fit outside the scope prints its
+   numbers with `passed=None`.
 7. A time-specific risk calibration table, descriptive. `CensoredPIT`'s sibling
    `RiskCalibration` (one per target time and cause, on `ContinuousSurvivalNuisances.risk_calibration`):
-   rows binned at the deciles of the predicted risk `F̂_j(t_k | A_i, L_i)`; per bin the rows, the mean
-   predicted risk and the IPCW observed risk `n_b^{-1} Σ_{i ∈ b} 1(T̃_i ≤ t_k, D_i = j) /
+   rows binned at the deciles of the predicted risk `F̂_j(t_k | A_i, L_i)` (`numpy.quantile` edges;
+   duplicate edges collapse, so a model with few distinct risks gives fewer bins, each holding every
+   row at its tied value); per bin the rows, the mean
+   predicted risk, the largest weight `1/Ĝ(T̃_i^-)` among the bin's event rows, the share of its
+   event rows with `Ĝ(T̃_i^-)` below the fit's `weight_floor`, and the IPCW observed risk `n_b^{-1} Σ_{i ∈ b} 1(T̃_i ≤ t_k, D_i = j) /
    Ĝ(T̃_i^- | A_i, L_i)`, with `Ĝ` the fit's own censoring curve (`retention_at_time`, held out on a
    cross-fitted fit). This is the event half of Mogensen et al.'s weights (the censored-alive half
    carries no weight on the event indicator). No source gives a variance, so the table prints no
@@ -92,8 +115,10 @@ for what its abstract says.
   check reads, so the held-out null of the test does not hold and the histogram reads optimistic.
   Refit with cross_fit=True for the test." This follows the point-treatment calibration plot,
   which draws an in-sample fit's bins and shows no slope (`plotting/_diagnostics.py:385-395`).
-- *Fewer than two merged groups* (every observed event of the reading lands in fewer than `m`
-  bins' worth of events): `p_value=None`, reason "too few observed events to compare bins".
+- *Fewer than two merged groups* (fewer than `2m` observed events in the reading): `p_value=None`,
+  reason "too few observed events to compare bins".
+- *Outside the verdict scope* (item 6): the p-value prints with `passed=None` and the scope it
+  misses.
 
 **Not offered.** A cause-specific PIT: no source defines a censored PIT for one cause's
 cumulative incidence (sources.md, "What the paper does not cover"). The all-cause curve and the
@@ -146,14 +171,17 @@ re-derives it pointwise in `x`.
 (scope, split review 3 m3). Ties: a row with an event at `T̃` and the censoring hazard jumping at
 `T̃` has `C ≥ T̃` in the censoring run, read at `G(T̃^-)`. This matches the engine, which fits the
 censoring hazard with event rows' censoring times moved just before their event
-(`censor_time = T − shift`, `engine.py:1489-1491`), so `Ŝ_c(u^-)` is `P(C ≥ u)`.
+(`censor_time = T − shift`, `engine.py:1490`), so `Ŝ_c(u^-)` is `P(C ≥ u)`.
 
-*The administrative cut.* The record's curves stop at `u_M` (`engine.py:1394`). The check reads
+*The administrative cut.* The record's curves stop at `u_M` (`engine.py:1398`). The check reads
 `T` and `C` administratively censored at `u_M`: a row with `T̃ > u_M` is censored at `u_M` in the
-survival run (`J = [0, S(u_M)]`) and in the censoring run (`J = [0, G(u_M)]`). A deterministic cut
-is independent of everything given `x`, so the claim holds with `min(C, u_M)` in place of `C` (and
-`min(T, u_M^+)` for the censoring run). The reading therefore tests the curves on `[0, u_M]` only;
-the report states `u_M`.
+survival run (`J = [0, S(u_M)]`) and in the censoring run (`J = [0, G(u_M)]`, so a censoring exactly
+at `u_M` with `T > u_M` stays an observed censoring). `u_M` is the largest observed time at or below
+`last` (the last target time or restricted horizon), which is data-dependent; but no observed time
+lies in `(u_M, last]` and the grid curves are flat there, so the reading equals the one with a
+deterministic cut at `last`. A deterministic cut is independent of everything given `x`, so the claim
+holds with `min(C, last)` in place of `C` (and `min(T, last^+)` for the censoring run). The reading
+therefore tests the curves on `[0, last]` only; the report states `last` and `u_M`.
 
 *Competing risks.* The survival run reads the all-cause curve `Ŝ = ∏(1 − Σ_j dΛ̂_j)` and the
 any-cause event status, so the claim is the single-event claim for the all-cause time. The censoring
@@ -172,9 +200,14 @@ used, which is what the TMLE consumed.
 
 An estimated curve is never exactly calibrated. With a correctly specified parametric model,
 `m̄_n − 1/B = O_p(n^{−1/2})`, the order of the noise, so the false-alarm rate on a correct model is
-not exactly the nominal level, and the first-order expansion `b̄ − 1/B ≈ (P_n − P){c + ∇m ψ}`
-(`ψ` the model's influence function) shows it can sit on either side. A pilot on a cross-fitted
-exponential model (below) read it below nominal (0.03 to 0.05). A learner slower than `n^{−1/2}`
+not the nominal level. For an efficient fit in a correctly specified model the direction is known:
+`E_θ c(O; θ) = 1/B` for every `θ` in the model, so `∇m = −Cov(c, score)` and `b̄ − 1/B ≈
+(P_n − P)(c − Π[c | score])`, whose variance is at most `Var(c)`, the variance the Wald uses; the
+test is then conservative (Cox with the Breslow baseline and a parametric MLE are such fits). For
+an inefficient root-n fit the direction is either. A pilot on a cross-fitted exponential MLE (below)
+read 0.03 to 0.05. Because a conservative fit can mask the test's own over-rejection, the study
+reads the test's size on the true curves too (oracle cells O1-O3, section 5), and the docs print
+both rates. A learner slower than `n^{−1/2}`
 has `m̄_n − 1/B` larger than the noise at large `n` and is flagged, which is a true statement about
 the fitted curves at that size. The study measures the false-alarm rate on correctly specified
 fits; the docs print it as measured, and the "what it cannot show" text says the null is the fitted
@@ -197,14 +230,21 @@ gives every row the same contribution `(1/B)/s_i` to each such bin, so their dif
 exactly degenerate, and bins with a handful of events are nearly so; the pilot shows that the
 unmerged test over-rejects when the low bins hold few events. Rule: walk the bins from the lowest
 up, accumulating observed events (rows whose event-run interval lies in the bin, counted by its
-lower end); close a group when it reaches `m` events; a final short group joins the one above it.
+lower end); close a group when it reaches `m` events; a final short group (the top one, since the walk runs
+upward) joins the group below it.
 Under the null, a bin with positive expected event mass collects `≥ m` events with probability
 tending to one, so the merged partition converges to the fixed partition that merges only bins with
 no event mass, whose contrasts are degenerate anyway. The test is therefore asymptotically χ²(r) on
-a fixed partition. `m = 10` is provisional; pilot P0 (section 5) fixes it before the declaration on
+a fixed partition. At finite `n` the partition depends on the event rows whose mass it tests:
+closing a group at its `m`-th event puts the group's upper edge just above an event, which raises
+that group's mass by up to about one event's worth, not small against its standard deviation when
+its expected count is near `m`. The effect vanishes as counts grow; the study sees it because P0 and
+the declared run record each fit's number of merged groups and the lowest group's event count, and
+the design test checks that the F and O laws merge in most fits. `m = 10` is provisional; pilot P0 (section 5) fixes it before the declaration on
 its own seed stream. The bin-mean claim of 2.1 holds for any interval partition.
 
-**Pilot already run** (`/tmp` scripts in this session, reproduced in P0): event `T ~ Exp(e^{0.5x})`,
+**Pilot already run** (scripts `rows/X131/wald_pilot.py`, `wald_tol.py`, `wald_counts.py`,
+`wald_merge.py`, reproduced in P0): event `T ~ Exp(e^{0.5x})`,
 censoring `Exp(r e^{0.5x})`, `x ~ N(0, 1)`, true curves, 500 to 1,000 replications per cell, rate of
 `p < 0.05`:
 
@@ -241,22 +281,26 @@ exactly that value.
 - The more rows are censored, the more of each row's mass is spread by the curve itself, and the
   less the test can see; with heavy early censoring any curve looks calibrated (Haider footnote 24).
   The report gives the censored share and the events per merged group.
-- The null is the calibration of the fitted curves; a correct model's estimation error moves the
-  false-alarm rate (measured, docs), and calibration is necessary, not sufficient, for the rate the
-  estimator needs.
+- An omitted interaction between covariates can leave the curve close to the law given a reduction
+  of the covariates, which this global test passes; the study measured it (cells D2, D5).
+- The null is the calibration of the fitted curves; an efficient correct model's estimation error
+  makes the test conservative, another learner's can move it either way (both rates measured, docs),
+  and calibration is necessary, not sufficient, for the rate the estimator needs.
 
 ## 3. Code
 
 | file | change |
 | --- | --- |
-| `src/cleverly/survival/engine.py` | `ContinuousSurvivalRecord` (`:224-336`) gains `survival_before_time`, `survival_through_time`, `retention_through_time`, `risk_at_targets` `(J, n, K)` with docstrings in the style of `retention_at_time` (`:305-311`). `_initial`'s block loop (`:1546-1601`) computes them from `total = dlam.sum(axis=1)` (`:1590`) and the censoring retention (`:1597-1599`) before they are deleted, at index `own` for "before" and `through = min(searchsorted(grid, T, "right") − 1, M − 1)` for "through" (a time past `u_M` reads `u_M`). `_Initial` (`:1838`) carries them; `_target` writes them into the record. |
+| `src/cleverly/survival/engine.py` | `ContinuousSurvivalRecord` (`:224-336`) gains `survival_before_time`, `survival_through_time`, `retention_through_time`, `risk_at_targets` `(J, n, K)` and `grid_end` with docstrings in the style of `retention_at_time` (`:305-311`). `_initial`'s block loop (`:1546-1603`) computes them from `total = dlam.sum(axis=1)` (`:1588`) and the censoring retention (`:1599-1601`) before they are deleted, at index `own` for "before" and `through = min(searchsorted(grid, T, "right") − 1, M − 1)` for "through" (a time past `u_M` reads `u_M`). `_Initial` (`:1838`) carries them; `_target` writes them into the record. |
 | `src/cleverly/survival/_pit.py` (new) | `interval_bins(lo, hi, bins)`, `merge_groups(event_bins, bins, m)`, `null_wald(contributions, widths)`, `censored_pit(record, curve, bins, m) -> CensoredPIT` building the intervals of 2.1 from the record's arrays, `record.arm`, the result's data `time` and `event`, and `u_M`; `risk_calibration(record, data, horizons, causes)` for the time-t table. Leaf module: numpy and scipy only. |
 | `src/cleverly/survival/diagnostics.py` | `CensoredPIT` dataclass (fields of scope item 2, `to_frame()`, `plot()`), `ContinuousSurvivalNuisances.calibration`, `nuisance_report` (`:308-338`) fills it; public `censored_pit(result, *, bins=10)`; `__all__`. |
 | `src/cleverly/survival/__init__.py` | export `CensoredPIT`. |
 | `src/cleverly/assessment.py` | `_continuous_survival_item` (`:4841`, the fallthrough at `:4879-4881`) adds the two p-values and the warning status on a licensed rejection. |
-| `src/cleverly/plotting/_diagnostics.py` | `calibration()` (`:358`) dispatches a continuous-time survival result or its nuisance report to a PIT panel drawer in `plotting/_continuous.py`. |
+| `src/cleverly/plotting/_diagnostics.py` | `calibration()` (`:358`) dispatches a continuous-time survival result or its nuisance report to a PIT panel drawer (or, with `horizon=`, the time-t table) in `plotting/_continuous.py`; the refusal in `_refuse_unread` (`:1052-1058`) is removed; the docstring is revised. |
+| `tests/unit/test_plotting_result_matrix.py`, `tests/unit/test_plotting_x100_continuous.py` | the entries at `:901`, `:1093`, `:1118` and the pins at `:1961-1965` and `:473-474` move to the drawn path. |
+| `tests/tiers.py`, `tests/ci-budget.json` | the new design test joins the artifact tier (it imports study code); `test_censored_pit.py` runs in the library tier; both within budget. |
 | `src/cleverly/validation/_interpretation.py` | instrument `"censored_pit"` and its two rules; rows added at registration (section 5). |
-| `src/cleverly/_support_rows.py` | the study's support entry at registration, as `"learner-assessment-point"` (`:8225`). |
+| `src/cleverly/_support_rows.py` | the study's `EXEMPT_STUDIES` entry at registration, as `"learner-assessment-point"` (`:8225`), whose reason says the study licenses the `VERDICT_EVIDENCE` rows `censored_pit/*` and no support row. |
 | serialization | the record's new arrays go through `cleverly.estimators.serialize` and `result.save()` like `retention_at_time`; no compatibility code (CLAUDE.md). |
 | `tests/docs_map.py` | `survival/_pit.py` joins the continuous-time survival area. |
 
@@ -268,8 +312,11 @@ The `continuous_longitudinal` engine is not touched.
 
 Exact-law witnesses (`tests/unit/test_censored_pit.py`):
 
-1. *Exact enumeration.* A finite law: `x` in two strata, `T` and `C` on a common finite support
-   with ties possible, independent given `x`, with an administrative cut inside the support.
+1. *Exact enumeration.* A finite law: `x` in two strata, `T` and `C` on a common finite support,
+   independent given `x`, with an administrative cut inside the support, chosen so that every
+   mutation below can bite: a jump of `S` that straddles a bin edge (for (a)), `P(T = C) > 0` at event
+   times (for (b) and (d)), mass of both `T` and `C` past the cut (for (e)), and an atom of `T` and of
+   `C` exactly at the cut (for (f) and (g)).
    Enumerate every outcome with its probability, build each row's interval from the true curves,
    and check `E[c_k] = 1/B` to 1e-12 for both runs and every `k`. Mutation controls, each of which
    must move some bin mean by more than 1e-3 on that law:
@@ -277,27 +324,41 @@ Exact-law witnesses (`tests/unit/test_censored_pit.py`):
    (b) a tie counted as censored;
    (c) the censored spreading dropped (a censored row's mass all at `S(T̃)`);
    (d) the censoring run reading `G(T̃)` instead of `G(T̃^-)` for an event row;
-   (e) a row past `u_M` read as an event at `u_M`.
+   (e) a row past `u_M` read as an event at `u_M`;
+   (f) a past-cut row read at `G(u_M^-)` in the censoring run;
+   (g) a past-cut row read at `S(u_M^-)` in the survival run.
    Each mutation is a flag on a private helper, so the control runs the shipped code path.
-2. *Record witness.* On a small cross-fitted fit with `CoxHazard("main")`, the three arrays equal a
-   direct recomputation from `hazards.jumps` and `hazards.censoring_jumps` at each row's received arm,
-   and `retention_through_time ≤ retention_at_time`. Out-of-fold witness: perturbing one row's own
-   time leaves its stored `survival_before_time` unchanged in a cross-fitted fit with frozen folds
-   and changes it in an in-sample fit (a nonzero witness that the curve is held out).
+2. *Record witness.* On a small cross-fitted fit with `CoxHazard("main")` whose times are rounded to
+   a coarse lattice (so held-out rows share times with training rows and the curves jump at a row's
+   own time), the arrays equal a direct recomputation from `hazards.jumps` and
+   `hazards.censoring_jumps` at each row's received arm, `survival_before_time >
+   survival_through_time` strictly on a named share of event rows and `retention_at_time >
+   retention_through_time` on a named share of censored rows (so an index swap fails), and past-cut
+   rows hold the values at `u_M`. Out-of-fold witness, with a frozen fold plan: change the outcomes
+   (event status, and times by an order-changing amount) of the other rows in row `i`'s own fold, and
+   flip row `i`'s own status. In the cross-fitted fit, row `i`'s `survival_before_time` and
+   `retention_at_time` stay bit-identical; in the in-sample fit both change by more than a named
+   floor. (A Cox fit depends only on the order of the times, so moving row `i`'s own time without
+   crossing another leaves even the in-sample curve unchanged and could not fail.)
 3. *Wald.* Hand-computed `W`, df and p-value on a fixed contribution matrix; a rank-deficient matrix
    (two identical low-bin columns) gives `r = G − 2`; the merge rule on fixed event counts
-   (including the short final group).
-4. *Report.* In-sample fit: histogram present, `p_value is None`, the withheld text. The caveats are
+   (including the short top group joining the group below).
+4. *Report.* In-sample fit: histogram present, `p_value is None`, the withheld text. `bins=12`:
+   `passed is None` with its reason. Refusals of `censored_pit` on a `longitudinal`, a
+   `continuous_longitudinal` and a point fit, with their codes; a hand-built result's withheld text. The caveats are
    present on every reading. `passed is None` with an empty registry entry for `"censored_pit"`
    (the X82 empty-registry test pattern). `assess()` detail and status.
-5. *Plot.* `tests/unit/test_plotting_result_matrix.py` entries flip to `"draws"`; the drawn panel has
-   one bar group per curve and the uniform line.
+5. *Plot.* The matrix entries flip to `"draws"` (the sweep fixtures are in-sample,
+   `_capability_sweep_support.py:3319-3347`, so they draw the withheld path). A cross-fitted plot
+   test checks the p-value in the subtitle, the shaded merged groups, one panel per curve and the
+   uniform line; `horizon=` draws the time-t table; `regimen=` refuses.
 6. *Serialization.* A round trip keeps the arrays.
 7. *Time-t table.* On the finite law of item 1 with two causes, the IPCW bin mean with the true `G`
    equals the bin's mean true risk exactly (enumeration). Mutations: `Ĝ(T̃_i)` in place of
    `Ĝ(T̃_i^-)` with ties present, and the cause indicator dropped (any-cause events) under a
    competing cause; each moves the bin mean by more than 1e-3. `risk_at_targets` equals a direct
-   recomputation from the hazards on a small fit.
+   recomputation from the hazards on a small fit. Tied deciles: a model with three distinct predicted
+   risks gives three bins. The largest-weight and below-floor columns on a hand-built case.
 
 The statistical behaviour (size, power, the dropped-spreading control) is the study's.
 
@@ -316,20 +377,38 @@ so the engine's Cox learners are correctly specified exactly when `η` is linear
 - `C` (correct): event `η = 0.5 L1 + 0.3 L2 − 0.4 A + 0.3 L3`, censoring `η_c = 0.4 L2 + 0.3 L1 −
   0.2 A`, scale set for about 40% censored before `u_M`.
 - `Cc`: `C` plus a competing cause with `η_2 = −0.3 L1 + 0.4 L3`.
-- `Ch`: `C` with the censoring scale raised to about 75% censored.
+- `Ch`: `C` with the censoring scale raised so that the event share (events before the cut over
+  `n`) is about 0.20, against about 0.45 in `C` (the cut at `t80` censors 20% of rows by itself).
+  The declaration states each law's event share and expected event count, computed by the design
+  test from the law.
 - `NPH` (event model wrong): the coefficient of `L1` switches from `+0.9` to `−0.5` at the event
   time's median (a time-varying effect), fitted with `CoxHazard("main")`.
-- `INT` (event model wrong): `η` adds `γ L1 L2`, fitted with `CoxHazard("main")` (and the
-  `"interaction"` member, which has only treatment products, `cox.py:227-229`, would not fix it).
-- `CW` (censoring model wrong): event as `C`; censoring `η_c` adds `γ_c L1 L2` and a non-proportional
-  term in `L2`, fitted with `CoxHazard("main")`.
+- `INT` (event model wrong, the global test's blind spot): `η` adds `γ L1 L2` with `γ = 1`, fitted
+  with `CoxHazard("main")` (the `"interaction"` member has only treatment products,
+  `cox.py:227-229`). A main-terms fit sits close to the law given a reduction of the covariates,
+  which is globally calibrated; the review's approximate exact-law noncentrality is about 2 and
+  saturates as `γ` grows (power below 0.2 at `n = 2000`; about `n = 15,000` would reach 0.9). This
+  cell is a declared reading that measures the blind spot, the evidence for the 2.5 caveat and the
+  motivation of Part B. Eric is asked to confirm this change from scope.md's "detection on the two
+  wrong laws" (decision card, 2026-12-02); the plan proceeds on it meanwhile.
+- `CW` (censoring model wrong, non-proportional): event as `C`; the censoring coefficient of `L2`
+  switches sign at the censoring time's median, fitted with `CoxHazard("main")`. (An `L1 L2` term in
+  censoring adds nothing a global test can see, the review found, so it is not included.)
 - `NPHc`, `INTc`, `CWc`: each wrong law with the competing cause of `Cc`.
-`γ`, `γ_c` and the `NPH` switch are set by P0 for an exact-law power near 0.9 at the study's `n`.
+The `NPH` and `CW` switch sizes are set for an approximate exact-law power of about 0.9 at `n = 2000`
+by the review's large-sample noncentrality method (a limit fit on 30,000 rows read on 60,000 fresh
+rows, `λ = n dᵀΣ̂^{-1}d`), computed in the design test, and confirmed in P0. The review's first
+numbers: `NPH` as written λ ≈ 21 to 26 (power about 0.97); the `L2` shape term alone in censoring
+λ ≈ 7 (power about 0.44), so `CW`'s switch is strengthened until the design test reaches 0.9.
 
 **Fit.** `ContinuousSurvivalTMLE(horizons=(t80,), cross_fit=True, n_folds=10,
 hazard_library=(CoxHazard("main"),), censoring_library=(CoxHazard("main"),))` with a main-terms
 logistic treatment model, `t80` the law's 80th percentile of observed time, fixed per law in the
 declaration. `n = 2000` (one n per record).
+
+**Oracle cells** (no fit): each draw of laws C, Cc and Ch is read through the shipped
+`_pit.censored_pit` path with the true `S` and `G` evaluated on the draw's own grid and cut, so they
+measure the Wald and merge machinery's own size, which a conservative efficient fit could mask (2.2).
 
 **Cells and gates** (each a distinct seed stream; check and control cases have their own cells):
 
@@ -337,20 +416,29 @@ declaration. `n = 2000` (one n per record).
 | --- | --- | --- | --- | --- |
 | F1 | C | size, survival and censoring | 3000 | each rate's 95% Wilson upper limit ≤ 0.075 |
 | F2 | Cc | size, both | 3000 | same |
-| F3 | Ch | size, both | 3000 | same, or a declared reading if P0 shows the rate above 0.055 at `m = 10` (decided before the declaration) |
-| D1 | NPH | power, survival; size, censoring | 1000 | power: Wilson lower limit ≥ 0.75; the censoring size is a declared reading (ungated: R = 1000 cannot gate size, below) |
-| D2 | INT | same | 1000 | same |
+| F3 | Ch | size, both | 3000 | same, or a declared reading if P0 shows the oracle rate on Ch above 0.055 at `m = 10` (decided before the declaration) |
+| O1-O3 | C, Cc, Ch (oracle curves) | size, both, and P(either rejects) | 3000 each | as F1 (O3 as F3) |
+| D1 | NPH | power, survival; size, censoring | 1000 | power: Wilson lower limit ≥ 0.75; the censoring size is a declared reading |
+| D2 | INT | rejection rate, survival; size, censoring | 1000 | declared reading (the blind spot), no gate |
 | D3 | CW | power, censoring; size, survival | 1000 | power as D1; the survival size a reading |
-| D4-D6 | NPHc, INTc, CWc | as D1-D3 | 1000 | as D1-D3 |
-| M1 | C | the shipped test with the censored spreading dropped (mutation (c)), both runs | 500 | rejection ≥ 0.90 |
+| D4, D6 | NPHc, CWc | as D1, D3 | 1000 | as D1, D3 |
+| D5 | INTc | as D2 | 1000 | reading |
+| M1 | C | the shipped test with the censored spreading dropped (mutation (c)), both runs | 500 | each run's rejection rate: Wilson lower limit ≥ 0.90 |
+
+F cells also report P(either run rejects) as a reading. Size readings of D cells (R = 1000) are
+declared readings with this rule: each run's null needs only `C ⊥ T | x`, whatever the other curve's
+model, so a Wilson lower limit above 0.075 is a defect suspect, routed like a red cell. No cluster
+clause applies: a continuous-time fit has no clusters (`engine.py:2417-2420`).
 
 Pass probabilities (exact binomial, computed in this session and recomputed in the design test):
 `P(Wilson upper ≤ 0.075)` at R = 3000 is 0.9999 at a true rate of 0.05, 0.993 at 0.055 and 0.897 at
 0.06; at R = 2000 it would be 0.996, 0.945 and 0.733, and at R = 1000 only 0.889 at 0.05, which is
 why size is gated only in the F cells. At a true power of 0.85 or more, `P(Wilson lower ≥ 0.75)` at
-R = 1000 is above 0.9999. M1 at a true rejection rate of 0.97 passes with probability above 0.9999.
-Family-wise over the six size gates, the six power gates and M1: 0.9994 at size 0.05 and 0.959 at
-size 0.055.
+R = 1000 is above 0.9999 (0.967 at 0.80). M1's noncentrality is about 1,200 (survival run) and
+2,000 (censoring run) at `n = 2000` (review, `m1.py`), so its rejection rate is about 1 and the
+Wilson gate passes with probability above 0.9999. Family-wise over the twelve size gates (F and O),
+the four power gates and M1: about 0.999 at size 0.05 and 0.92 at size 0.055 (recomputed in the
+design test).
 
 **Red-cell reading, declared now.** A size row above its gate: the tool's test is mis-sized on that
 law; the rule stays descriptive (no `VERDICT_EVIDENCE` row) for the configuration the law
@@ -360,17 +448,18 @@ registers for size but the docs state the measured power. M1 below its gate is a
 control cannot see the failure it targets.
 
 **Pilot P0** (before the declaration, own seed stream, not a registered run): `m ∈ {5, 10, 20}` on
-laws C, Ch and a 90%-censored variant, 400 fits each; the wrong-law strengths on 200 fits per
-candidate. Output: `m`, the strengths, the per-fit time. About 4 CPU-hours.
+laws C, Ch and an event-share-0.10 variant, 400 fits and 2,000 oracle draws each; the `NPH` and `CW`
+strengths confirmed on 200 fits each. It records merged-group counts and the lowest group's events.
+Output: `m`, the F3 decision, the strengths, the per-fit time. About 4 CPU-hours.
 
 **Budget.** A fit at `n = 2000` with Cox learners takes 3.4 s on one cloud core (measured, two
 covariates, 10 folds); with five covariate columns and a competing cause, about 6 s is assumed until
-P0 measures it. 9,000 + 6,000 + 500 fits at about 6 s is about 26 CPU-hours, plus P0. Cloud, sharded
+P0 measures it. 9,000 + 6,000 + 500 fits at about 6 s is about 26 CPU-hours, plus P0; the oracle cells cost
+minutes. Cloud, sharded
 over up to four runners (guide/studies.md); a Study queue estimate is made in the brief.
 
 **Registration.** On a pass: `VERDICT_EVIDENCE` rows `censored_pit/survival` and
-`censored_pit/censoring` (L2, scope cross-fitted, `n ≥ 2000`, at least the study's events per merged
-group), the support entry, the method-evidence page, and the implementation-validation-grid rows
+`censored_pit/censoring` (L2, the scope of section 1 item 6), the `EXEMPT_STUDIES` entry, the method-evidence page, and the implementation-validation-grid rows
 (tools are validated like estimators, decision 2026-11-30).
 
 ## 6. Plots and assessment
@@ -380,7 +469,8 @@ path on an existing result class.
 
 | operation | answer |
 | --- | --- |
-| `cleverly.plotting.calibration` | supported for `continuous_survival` and its bootstrap, restricted and study kinds: the PIT panels (test: matrix entries flip, section 4 item 5) |
+| `cleverly.plotting.calibration` | supported for `continuous_survival` and its bootstrap, restricted and study kinds: the PIT panels; `horizon=` (and `cause=`) the time-t table; `regimen=` refused, `INVALID_DECLARATION` (section 4 item 5) |
+| `censored_pit()` on another family | refused: `longitudinal` and `continuous_longitudinal` with `IMPLEMENTATION_GAP`, roadmap X131 (Part C); others `INVALID_DECLARATION` (section 4 item 4) |
 | other plots (`forest`, `curve`, `influence`, `overlap`, `weights`, `balance`, `learners`, `repeats`, `bootstrap`) | unchanged: none reads the new fields |
 | `diagnostics.nuisance_models()` | supported: gains `calibration` and `risk_calibration` (section 4 items 2-4 and 7) |
 | `diagnostics.support()`, `score_equations()`, `influence()`, `refute()`, `truncation_curve()`, `corrections()` | unchanged: none reads the new fields; refits carry the arrays in their records |
@@ -389,7 +479,7 @@ path on an existing result class.
 
 No new kind in `KINDS` (`tests/unit/_capability_sweep_support.py`); no new result class, fitted
 method, engine, target family, estimand or support-key value. New public names: `CensoredPIT`,
-`RiskCalibration`, `cleverly.survival.diagnostics.censored_pit`, `ContinuousSurvivalNuisances.calibration` and `.risk_calibration`, four
+`RiskCalibration`, `cleverly.survival.diagnostics.censored_pit`, `ContinuousSurvivalNuisances.calibration` and `.risk_calibration`, five
 record fields.
 
 ## 7. Docs
@@ -397,12 +487,15 @@ record fields.
 - `docs/roadmap.md`: the X131 section (Parts A to C), with Part A shipped and its evidence pending
   until registration; the summary table row.
 - `docs/technical-reference/continuous-time-survival.md`: the `nuisance_models()` row of the
-  Assessment table (`:445`) and a short subsection on the censored PIT (intervals, merge, Wald, the
+  Assessment table (`:451`) and a short subsection on the censored PIT (intervals, merge, Wald, the
   null, the cut at `u_M`, what it cannot show).
 - `docs/technical-reference/nuisance-learners.md`, "Checks of one fit's learners" and "What the
   checks do not establish": the continuous-time check, led by the user-owns-validation principle.
 - `docs/technical-reference/validation-methods.md`: a pointer under the nuisance checks.
-- `cleverly.plotting.calibration` docstring and the plotting guide page that lists sources.
+- `cleverly.plotting.calibration` docstring; `docs/user-guide/plots.md` (`:28`, `:42-47` say a
+  continuous-time fit's calibration plot refuses).
+- `docs/examples/exact-event-times.ipynb:698` ("`nuisance_models` ... ran and have no pass or
+  fail"), with the notebook's slow refit check.
 - The method-evidence page `survival-calibration-continuous.md`, `evidence.md`,
   `technical-reference/index.md` grid rows, at registration.
 - `python -m tests.docs_impact --worktree` decides the rest before the PR.
@@ -423,15 +516,20 @@ No dependency on an open row. X130 Part D (not started) reads this part's readin
   without a test. The point-treatment calibration plot sets that precedent, the scope asks for a
   single-fit check with no refit, and a refit would test the library rather than the curves the
   estimator used. The default fit is cross-fitted (`engine.py:537`).
-- **Q2. The time-specific risk calibration table: settled.** Austin 2020 needs censoring independent
-  of the event given the predicted risk alone, which this family does not assume (censoring may
-  depend on `(A, L)`), so its hazard-regression curve can be biased here; it is not used. The IPCW
+- **Q2. The time-specific risk calibration table: settled.** Austin 2020 states no censoring
+  assumption; this row's derivation (sources-2) is that its hazard-regression curve needs censoring
+  non-informative given the predicted risk alone, which this family does not assume (censoring may
+  depend on `(A, L)`), so it can be biased here; it is not used. The IPCW
   table of scope item 7 uses the fit's own censoring curve, which matches the family's assumption;
   its weights are read first-hand in Mogensen et al. (2012), and it ships descriptive with no
   interval because no source gives a variance.
 - **Q3. `m` and `B`.** `B = 10` (Haider's) by default; `m = 10` provisional, fixed by P0 before the
   declaration. Recommend fixing `m` as a module constant pinned by the design test, not a user
   argument, so the registered scope matches what ships.
-- **Q4. Gate on F3 (heavy censoring).** Recommend gating it like F1 unless P0 shows the rate above
-  0.06, in which case F3 is declared a reading and the verdict scope excludes fits whose censored
-  share exceeds the largest gated cell's.
+- **Q4. Gate on F3 (heavy censoring): settled.** F3 and O3 are gated like F1 unless P0 shows the
+  oracle rate on Ch above 0.055, in which case both are declared readings. In either case the verdict
+  scope's `event_share_range` covers only the gated cells (section 1 item 6).
+- **Q5. The omitted-interaction cells.** D2 and D5 are readings that measure the global test's blind
+  spot; detection is gated on the non-proportional laws. Put to Eric as a decision card on
+  2026-12-02 (scope.md asked for detection on both wrong laws); the plan proceeds on the recommended
+  option, and a different answer changes only section 5's D2/D5 rows and budget.
