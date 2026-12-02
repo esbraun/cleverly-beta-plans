@@ -273,3 +273,32 @@ then withheld the whole fit. Such a curve now takes the design df; test
 | SurvivalDRTMLE | refused (X62) | refused |
 | SDR, IPSI | own stored curves; exact centring check | refused (engine) |
 | `variance="policy_weighted"`, bootstrap, jackknife beside replicates | refused | refused |
+
+## 11. Rev 3: implementation-review remediation and S2 as built
+
+The implementation review (`impl-review-pr2.md`, verdict "fix then ship") is resolved on tmle
+`claude/project-thread-fx9gox` (commits a7ccfc39, 5a834a5f, 2b1a1307):
+
+| Finding | Resolution |
+| --- | --- |
+| B1 | `StructuralNestedMean` redirects a replicate container with `baseline_refusal`; tested with its mutation. |
+| B2 | `ratio()` carries the replicate and refit records (point TMLE and longitudinal); the log-ratio SE equals the delta method on the route's covariance; tested both routes. |
+| M1 | `_plan_replicate_refit` counts one draw per replicate column (equal to the learner calls on the test design); `FitCounts.refits` gives the memory guard the bootstrap's parallel term. |
+| M2 | `with_linearized` clears the floor fields; derived estimates read `influence_curve`. |
+| M3 | The isotonic witness forces one projection move; both routes withhold the band, the clustered fit at the same moves builds one, and leaving the unprojected levels unstamped attaches it. |
+| m1-m6 | Band critical value pinned to `replicate_critical_value` with a cluster-units mutation; T27 at 0.5 and 1.5 times tau, regimen and contrast routes; shipped fits pinned free of the centring warning; refit `DataWarning` asserted; `NO_REPLICATE_T_BANDS` summary line; refit route and MSM named unchecked (refit returns no warning). SurvivalCTMLE has its own `replicates=` refusal. |
+| n1-n4 | Fixed (n3: the vacuous gate test is dropped; `test_t25_methods_refuse_the_sdr_and_ipsi_refit` covers the row). |
+| n5 | No change: the only zero-curve path subtracts identical arrays, so the curve is bitwise zero; a relative tolerance would need a scale the curve alone does not carry. |
+
+S2 as built (differs from plan 5.2 and section 6):
+- **Law:** $c_V = 1.5$, $c_S = 1.0$, 31 strata of 2 PSUs, **40** sampled units per PSU (n = 2,480).
+  At plan 5.2's $c_V = 2.0$, m = 20, the (R) refits separated in 16 of 30 draws. At the adopted
+  law the oracle ratios are IID/stratified 0.677 and cluster/stratified 1.226, and 2 of 400 (R)
+  refit parts over 200 draws had one failed replicate (0.5%).
+- **Learner:** `BinaryCellLogistic` lives in `tests/studies/replicate_weight_ltmle.py`; it is
+  saturated for a fractional target on up to 3 columns (the sequential regressions), and main
+  effects otherwise (a saturated 16-cell logistic separates in refits). The design test checks
+  every node at 1,000,000 rows to 1e-2 per cell.
+- **Identity arm:** with 2 PSUs per stratum, (L) BRR and (L) JKn are one number (pinned to
+  1e-10); the record counts them as one measurement.
+- **Cost:** per draw about 0.16 s (L), 0.7 s (R) BRR, 1.4 s (R) JKn, far under plan 5.2's budget.

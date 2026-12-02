@@ -593,3 +593,9 @@ Commands run on the branch (base main 4dbcb8919 for the A side):
 - Code on cleverly-tmle `claude/project-thread-fx9gox` (no PR): containers take `replicates=` (from_frame, from_long_panel, from_time_to_event; LongitudinalTreatment, binned TimeToEvent, LongPanel), interim refusal deleted; LTMLE/SDR/IPSI (L) stamped per draw before the median; LTMLE (R) via `_replicate_refit` (no floor); refusal rows (bootstrap, policy_weighted, jackknife beside, cross-fit refit, SDR/IPSI refit, baselines `api_redirection`); PSU-balanced folds under `strata=`; longitudinal key options + `unbalanced_psu_folds`; tests `tests/unit/test_replicate_weights_longitudinal.py` (30 pass).
 - Bug fixed on the way (PR 1): `unmeasured_estimand_plugin` was not among the cluster statuses a replicate fit replaces, and it withheld every refit replicate (refit_withheld now uses ESTIMAND_FLOOR_STATUSES, as the jackknife does).
 - Next: plan-review remediation; centring check (plan-pr2 2.8); TARGETING_CURVE_REFUSAL roadmap; sweep kinds and plot family; docs; S2 law/learner/design test/declaration, design review, pilot runner.
+
+## 2026-12-02 03:40Z handoff state
+
+- tmle `claude/project-thread-fx9gox` (no PR yet) at 2b1a1307: PR 2 code, tests (59 in `test_replicate_weights_longitudinal.py`), S2 declaration (`tests/studies/replicate_weight_ltmle*.py`, `test_replicate_weight_ltmle_design.py`), and the implementation-review remediation (plan-pr2 section 11).
+- S2 law changed from plan 5.2 (plan-pr2 section 11). `PILOT_READ = False`.
+- Next: S2 design review (Opus medium) -> fix -> pilot brief -> coordinator starts runner (`python -m tests.studies.replicate_weight_ltmle --pilot DIR`); meanwhile docs (m7 list in impl-review-pr2.md and plan-pr2 section 7) and `provenance-revisions.md` entry for the S1 laws-module edit.
