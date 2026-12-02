@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 5, 2026-12-02.
+Rev 6, 2026-12-02 (rev 6 adds 4.6: changes from the design review, declared before any run).
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -364,6 +364,43 @@ CPU-h. Where it runs follows `guide/studies.md` once the pilot measures it.
 
 The estimator and its influence curve are unchanged; the remainder statement is the shipped
 estimator's (plan.md 2.7).
+
+### 4.6 Rev 6: changes from the design review, declared before any run
+
+The implementation and the design review (`design-review-a2.md`, `impl-review-a2.md`) changed the
+study as follows. Each is declared in `regenerate.py` and the readings module before any pilot or
+primary fit, and supersedes the text above where they differ.
+
+1. **Placebo roles.** The placebo permutes the t's critical values within each cell's benefit
+   family (a permutation across cells credited the t for widening by sample size). "The placebo
+   fails the benefit-against-the-comparator clause" is reported, not a control: random widths of
+   the same mean cover a little closer to 0.95 than one constant width (Jensen), so a large run can
+   resolve the placebo past the comparator. "The t beats the placebo" moves into the ship rule:
+   a df-shuffled candidate passes the comparator clause, and only this clause stops it. A
+   permutation within cell and target time is reported.
+2. **Global factor 1.10** is reported (an instrument reading of the later-row clause), not a
+   control.
+3. **Harm split.** The harm clauses on ratios and restricted means sit in the functionals rule, so
+   a harm there keeps them on the normal reference without blocking the risks.
+4. **Laws.** W1's cause-1 intercept falls by 1.8 (not 2.4; times 0.7, 1.77, 3.75). W4 reads its
+   own law, intercept 1.0 lower (times 0.63, 1.57, 3.25), at 500 units. Every arm and cause of
+   every cell expects at least 7 observed events by the first quartile (a design test). A 40-draw
+   smoke pilot on the rev 5 laws lost about 2.5% of W1 and W4 fits to an arm without an early
+   cause-1 event.
+5. **Sizing.** Each rule clause's power is read analytically: the pilot's paired cluster
+   bootstrap gives each clause's one-sided 90% bound and spread, scaled by
+   $\sqrt{n_\text{pilot}/n}$; power is $\Phi(\text{bound}/\text{spread}_n - z_{0.995})$. The
+   count is the smallest multiple of 400 at which every rule clause reaches 0.90, the two controls
+   reach 0.975 (so the run is void with probability at most about 0.05), the share-floor family
+   passes with 0.95 from the pilot's SE-ratio spreads, and the shared primary rule is met; cap
+   8,000. The ship and void probabilities are reported with the ladder.
+6. **Skew-widened t dropped.** The curve's t on the shipped scale is the only candidate; the skew
+   variant of 4.1 is not read.
+7. **Instrument checks added.** The run stops if any shipped interval differs from the one
+   rebuilt from the recorded statistic by more than 1e-9 (a NaN counts as a difference); the
+   variants carry the oracle SD, spread over oracle and the plug-in standardized bias; risks gain
+   their own flag `CURVE_T_RISKS`, which the design test ties to the committed `ships` verdict as
+   it ties `CURVE_T_FUNCTIONALS` to `functionals`.
 
 ## 5. Records that read the default interval
 
