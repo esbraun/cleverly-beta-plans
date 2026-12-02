@@ -31,7 +31,7 @@ anywhere (no access), so [1] keeps its arXiv locators.
   covariates M_D and M_I), and supplement Lemma S2 (the remainder).
 - Avin, Shpitser and Pearl (2005), as [1] cites it: natural effects are not identified when a
   mediator-outcome confounder Z is itself affected by treatment.
-- `rows/R1/sources.md` D4: the R1 (Riesz) row refuses mediation; `docs/roadmap.md:2010` lists it.
+- `rows/X5/sources-riesz.md` (R1 source audit) D4: the R1 (Riesz) row refuses mediation; `docs/roadmap.md:2010` lists it.
 - `docs/references.md:2850-2854` (Díaz et al.) and `:2951-2955` (Hejazi et al.). The first lists
   a Biometrika correction, 111(2):723-726, doi 10.1093/biomet/asae009. That correction is not in
   sources.md and was not read (open question 1).
@@ -664,7 +664,7 @@ Anchors are at 305c37ce.
   - `available_methods` (6759, dispatch 6783) gains `_mediation_methods`, modelled on
     `_dose_response_methods` (6972). tmle is available. collaborative_tmle, drtmle, sdr, ipsi,
     gcomp, ipw, parametric_gformula, ep, atmle and adaptive_iptw are refused with reasons.
-    riesz_tmle is refused because R1 refuses mediation (`rows/R1/sources.md` D4).
+    riesz_tmle is refused because R1 refuses mediation (`rows/X5/sources-riesz.md` (R1 source audit) D4).
 - Estimation dispatch (7548), `planned_fits` (7624), and `_checked_method` (7642) gain a
   mediation branch: `_mediation_estimator` and `_estimate_mediation`, modelled on 7728 and 7745.
 

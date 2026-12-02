@@ -460,6 +460,27 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### R1 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 103 | R1 Nested Riesz engine and initial catalog | claimed 2026-11-29. Sources `rows/R1/sources.md`. Plan rev 9 `rows/R1/plan.md` (reviews 1-5 and study design review adopted): `method="riesz_tmle"` with analytic, direct and provided representers; studies `riesz-point`, `riesz-direct`, `riesz-regimen`, `riesz-weak-overlap` (about 107 CPU-h budgeted plus 21 contingency, cloud). Progress `rows/R1/progress.md` | cloud thread "Deliver R1 roadmap row" | C1-C6 implemented and reviewed; all four studies design-reviewed (queue); all four studies green and registered; pause lifted 12-02; main merged into the code branch; regimen support key fixed (RZ04, RZ05); PR next; steps in progress.md |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 16 | 4 | R1 nested Riesz engine | R2 targets follow one by one |
+
+- 2026-11-29 04:1x: R1 claimed by cloud thread "Deliver R1 roadmap row" as row 103; source audit first.
+- 2026-11-29 04:3x: R1 source audit (`rows/R1/sources.md`): arXiv:2604.21721 has a v2 (2026-11-18) that the plan follows; 11 paper/code discrepancies recorded; Econometrica locator check sent to the local research thread.
+- 2026-11-29 05:xx: R1 plan rev 1 (`rows/R1/plan.md`); plan review next.
+- 2026-11-29 05:3x: R1 plan review 1 (amend then implement: 1 blocker, the default dictionary did not span the outcome class; 4 majors) remediated as plan rev 2; repeat review next.
+- 2026-11-29 06:3x: R1 plan review 2 (amend: 2 blockers, the rate gate could not separate its control and the flexible outcome learner was not consistent; 2 majors) remediated as plan rev 3; repeat review next.
+- 2026-11-29 18:xx: R1 plan review 3 (amend: 0 blockers, 1 major, 3 minor) remediated as plan rev 4; repeat review next.
+- 2026-11-29 18:4x: R1 plan review 4 (amend: 0 blockers, 1 major, 2 minor) remediated as plan rev 5; verification says implement. Implementation starts.
+- 2026-11-30 01:4x: R1 plan rev 6 (X129 learner policy on support text; budget unchanged); C1, C2 implemented, C3 running.
+- 2026-11-30 06:xx: R1 C1-C5 implemented; implementation reviews 1-4 (1 blocker, 4 majors, all fixed); freeze-1 study drafts written, pilots running in the cloud session.
+- 2026-11-30 11:xx: R1 C6 done; freeze-1 pilots found no defect; plan rev 8 (control-variate SE-ratio leg, R1-only, awaiting Eric); study design review running.
+
 ### X94 (closed 2026-12-02)
 
 | order | row | status | owner | next step |
