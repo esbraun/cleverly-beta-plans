@@ -1,6 +1,6 @@
 # X2 plan, PR 2: replicate-weight designs for the longitudinal engines
 
-Rev 1, 2026-12-02. Addendum to `plan.md` rev 6.1, which stays the source for the theory (2.1-2.5),
+Rev 2, 2026-12-02 (rev 1 plus section 10, which adopts `plan-pr2-review.md`; where they differ, section 10 wins). Addendum to `plan.md` rev 6.1, which stays the source for the theory (2.1-2.5),
 the operator, the refusal texts (1.2) and S2's law (5.2). This file turns plan 1.3's PR-2 rows,
 3.6 and 5.2 into steps against cleverly-tmle `main` = `f87df5c7` (PR 1 merged as #951 at
 54ff6300c). Every `file:line` below is at f87df5c7.
@@ -222,3 +222,54 @@ longitudinal weighted evidence pages' pointer; `roadmap.md` X2 removed and X98's
 2. **Targeting-curve refusal's roadmap.** *Recommend* X98 new part (4).
 3. **SDR/IPSI rows.** *Recommend* no registered row in PR 2 (plan 5.3): they read experimental.
    S2's budget stays on LTMLE, the engine (R) ships for.
+
+## 10. Rev 2: the plan review's findings and how each is resolved
+
+Review: `plan-pr2-review.md` (Opus medium, amend then implement, 0 blockers, 7 majors). Code on
+`claude/project-thread-fx9gox` in cleverly-tmle; tests in
+`tests/unit/test_replicate_weights_longitudinal.py` unless stated.
+
+| Finding | Resolution |
+| --- | --- |
+| M1 SurvivalDRTMLE on a container with `is_weighted` false | `drift.py` `REPLICATES_REFUSAL` (implementation_gap, X62), checked before the weights row in `drift_design_refusal`. T25 pins a `combined=False` container without weights and a constant-weight one, with the mutation "no replicate check" (refusal is then `None`). |
+| M2 stored draws | Stamping runs on every draw before the median and before any warning (it already did in code; plan 2.5's two spots read as one). T23 asserts a repeated fit's `contrast()` and `covariance()` read the records and every stored draw carries one; mutation "strip the draws' records" gives the contrast a non-replicate variance. |
+| M3 bands | 2.7 rewritten: fit-time bands are skipped on every replicate fit (t reference), `result.simultaneous is None`, and an explicit `cleverly.inference.multiplier.simultaneous_bands(estimates, band_reference="t")` reads the records. `unprojected` is stamped with the same call. T22 calls the band explicitly; witness: an isotonic binned-survival fit at 48 PSUs has `simultaneous is None` and df 47 on every estimate. `plotting.curve` draws pointwise intervals only. |
+| M4 `incidence_total`, truncation replay | `incidence_total` goes through `_linear` on a replicate fit (records or refit stack); test vs the replicate variance of the summed curve, mutation vs the PSU cluster variance (BRR, where they differ). `_refit_bound` stamps replayed estimates under (L); under (R) the truncation curve refuses with `REFIT_LIMIT_REFUSAL`. Both are sweep rows. |
+| M5 summary | Longitudinal summary uses `replicate_reference_note` in place of the cluster t note when a record is present, appends `replicate_summary_line`, and labels the PSU count "the replicate design's PSU groups". T21 checks "J - 2" is absent. |
+| M6 `pseudo_learner` | `_jackknife_data_refusal` adds the pseudo-outcome role for both routes (fixes the shipped jackknife too). T25 pins the forest refusal, with the mutation "outcome learner only" passing. The hazard path fits only the outcome, treatment, censoring and competing roles. |
+| M7 centring check | 2.8 rewritten. `_longitudinal_centring_warning`: per regimen fit, $t_0=\sum_t\bar\epsilon_t$ (exact; the node score is a mean over $n$); bound = outcome range x $\sum_t \mathrm{tol}\,s_t$ under the shipped relative rule; the regimen's reported estimate is found by `parameter_index`, derived estimates by `uncentred_estimates`' exact-span route. Unchecked: repeats, declared rules, unconverged nodes, hazard path, fold-average plans, tuned caps. SDR and IPSI: every curve must be centred to 1e-10 of its largest entry. PR 1's `replicate_centring_warning` delegates to it for longitudinal results. T27 witness: continuous outcome of range above 50, `tol=1e-2`, `step_bound=0.02` (bounded steps leave real node scores): exact identity to 1e-12, $|t_0|\le\tau$, $|\text{range}\cdot t_0|>\tau/\ldots$ i.e. dropping the range factor would warn; mutation: a curve shifted by 10 x range is named. The "drop one node's $\tau$" mutation is not used: on this fit node 1 converges at 0 iterations with its score far inside its own threshold, so the control cannot be made to fail reliably; the range-factor and shifted-curve controls cover the bound's units and its use. |
+| m1 roadmap | `TARGETING_CURVE_REFUSAL` moves to X92 as a new bullet; `roadmap.md:860`, `scope-and-refusals.md:182/184`, and the "roadmap X2" module docstrings are rewritten in the docs step. |
+| m2 | Done in rev 1 code: the `BUILTIN_ALLOWED` justification rewritten, entry kept. |
+| m3 folds | The draw lives in `_folds`. Every other `self.n_folds` reader tests `n_folds > 1` (cross-fitted or not), which the reduced V (at least 2) leaves unchanged; `config.n_folds` reads the drawn folds. Mutation: a random partition over the groups leaves some stratum in one fold. |
+| m4 node guard | In `_replicate_refit`: before each refit, every node's followers in the full fit (`step.trained_on`) must hold positive replicate weight, else the refit fails with "no follower of ... has replicate weight at node t". T24 asserts that text. |
+| m5 | Continuous-time longitudinal row dropped (no `replicates=` keyword there; a `TypeError`). |
+| m6 learned regimens | `refuse_learned_regimen_data` names `replicates=` before the weights and `id=` rows. Under (R) a learned regimen cannot be reached: it needs `n_folds >= 2`, which meets the cross-fit refusal at construction. |
+| m7 compositions | Table below; tests for a separable hazard one-step fit and a fold-average tuned fit (every estimate stamped). |
+| m8 | 2.6 cites `few-cluster-floor-tmle` (LTMLE in-sample delete-one-cluster jackknife non-inferior at J = 4..19) for no (R) floor, with its limits (one node, deletion); S2 covers BRR. |
+| m9 | T24 at `rel=1e-8`. |
+| m10 | SDR and IPSI meet their engine refusal before the cross-fit row under refit (test with `n_folds=10`). |
+| m11 | `_bootstrap_design` refuses a replicate container with `BOOTSTRAP_REFUSAL` before any draw (unreachable from the fits, which refuse `n_bootstrap` first; pinned anyway). |
+| m12 | Warnings run after the replicate variance (stamp, then refit, then `_warn_parameter_statuses`). `_warn_dose_clusters` reads the PSU groups legitimately: the fold draw is over them. Listed in the PR body's `data.cluster` audit. |
+| n1-n4 | Text fixes; `BinaryCellLogistic` goes in S2's study module. |
+| n5 | `LTMLE.fit(frame, ...)` keeps no `replicates=`; the docs say replicate designs go through `LongitudinalData` containers or the `CausalStudy` designs. |
+| n6 | Declined for the fast tier: an in-sample default-library LTMLE fit costs 30-120 s. The X129 Donsker gate is already pinned by the X129 tests on the shared classifier, which reads no replicate key. |
+
+Found while remediating (PR-1 code, fixed in this row): a curve with no non-zero row (a separable
+arm's contrast with its parent before the first event) read design df 0, and `replicate_estimates`
+then withheld the whole fit. Such a curve now takes the design df; test
+`test_m7_an_identically_zero_curve_is_not_a_fit_status`.
+
+### Compositions, (L) and (R)
+
+| Composition | (L) | (R) |
+| --- | --- | --- |
+| Static and dynamic regimens, MSM coefficients, contrasts, ratios, restricted means, `incidence_total` | linear in the stored curves (parent 2.4 row 3) | LTMLE in-sample with GLM roles |
+| Competing risks, `eliminate=`, repeated outcomes | same | same |
+| Hazard path (iterative and one-step), separable effects | same; tested | same route rules |
+| `target="fold_average"` | each fold's Hájek mean linearizes to the stored fold-centred curve; tested | refused (n_folds > 1) |
+| Population-target tuned caps | the tuning term is part of the stored curve | refused (cross-fit or continuous node) |
+| MTP and stochastic policies | stored curve | refused (continuous node / learner rule) |
+| Learned regimens | refused (X11 (b2) text naming `replicates=`) | refused |
+| SurvivalDRTMLE | refused (X62) | refused |
+| SDR, IPSI | own stored curves; exact centring check | refused (engine) |
+| `variance="policy_weighted"`, bootstrap, jackknife beside replicates | refused | refused |
