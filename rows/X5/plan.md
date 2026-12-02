@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 9.0, 2026-12-02 (IPSI calibration route amended after the ipsi-1 pilot, 5.4 and 5.6)
+Rev 9.0, 2026-12-02 (IPSI calibration route amended after the ipsi-1 pilot, 5.1, 5.4 and 5.6)
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -1836,7 +1836,10 @@ test states its cost, and the budget is restated at declaration with the cloud r
 pilot (R_p = 1,000 per cell, about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8. A
 loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per fit
 at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case at any calibration
-R up to 15,600, replaced by a cloud smoke rate at declaration. Runs on cloud.
+R up to 15,600, replaced by a cloud smoke rate at declaration. Runs on cloud. Rev 9.0 adds the S
+n = 8000 calibration reading (5.6, 4,000 draws): about 1.1 CPU-hours at the pilot's measured 1.0 s
+a fit, or about 16,000 equivalents (11 CPU-hours) on this paragraph's scale, which would put the
+worst case at about 286 CPU-hours; the declared run's measured cost is about 22 CPU-hours.
 
 ### 5.5 Comparator phases
 
@@ -1882,7 +1885,10 @@ Per `guide/studies.md`:
   about 3 to 5% and coverage about 0.94. Any other red calibration row is a defect suspect. The S
   n = 8000 readings (4,000 draws) decide nothing. Designed chances at R = 8,000: P(red) 0.004,
   0.19, 0.08 and 0.47 for `de[0.5]`, `ie[0.5]`, `de[2]` and `ie[2]`, each taken by the route with
-  at least 0.99 given red; with the route, no S row reads a defect suspect with 0.996.
+  at least 0.99 given red (about 0.97 for `ie[2]` averaged over the pilot's error); with the route,
+no S `de` or `ie` row reads a defect suspect with about 0.98 to 0.996. A routed row's
+`calibration_route` overrides its shared `calibration_reading`, which reads defect suspect because
+its SE-ratio interval cannot contain 1.
 - `submodel_witness` (5.3): a failed two-arm verdict (the shipped arm's coverage interval outside
   the band, or the mutation arm's inside it or above the shipped arm) means the weighted
   submodel's evidence is missing. It is diagnosed like a red
