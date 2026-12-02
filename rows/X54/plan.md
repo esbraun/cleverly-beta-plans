@@ -1684,8 +1684,7 @@ rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
 - **Confirmation** (2 CPU-h): one process, local or one cloud runner, first.
 - **S-l1** (945 CPU-h, rev 6.1): sharded by draw key (5.7), packed from the pilot's per-key
   timings into about 160 single-process shards of about 5.6 CPU-h, four at a time per 4-core
-  runner; eight runners (more than the default four: needs the coordinator's agreement, else
-  four runners and ten waves, about 60 h), five waves of about 6 h, about 30 h. Cloud. The pilot
+  runner; eight runners (the coordinator agreed, 2026-12-02), five waves of about 6 h, about 30 h. Cloud. The pilot
   (42 CPU-h, 16 shards packed by the module's per-key timing estimate) runs first on two runners,
   about 6 h.
 - **S-l2** (1,520 CPU-h): sixteen shards by family, mechanism and design group, about 95 CPU-h and
