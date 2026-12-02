@@ -1,0 +1,44 @@
+X130 A3 pilot: gates
+
+G1: {'samples': 30, 'right_signed_fails': 30, 'mean_bias': 1.4615029588060073, 't_interval': [1.2656391602102521, 1.6573667574017625], 'cp': (0.8842966917779722, 1.0), 'passed': True}
+G4: {'samples': 30, 'right_signed_fails': 30, 'mean_bias': 1.4615029588060073, 't_interval': [1.2656391602102521, 1.6573667574017625], 'cp': (0.8842966917779722, 1.0), 'passed': True}
+G2: {'samples': 30, 'fails': 0, 'cp': (0.0, 0.11570330822202778), 'se_ratio_fails': 0, 'blind_note': 0, 'passed': True}
+G3: {'samples': 60, 'fails': 0, 'cp': (0.0, 0.05962949228616691), 'se_ratio_fails': 0, 'blind_note': 2, 'passed': True}
+S6_Pins: {'samples': 10, 'below': 10, 'passed': True}
+S6 (SE-ratio verdict): {'passed': True}
+control c1_C: {'samples': 30, 'right_signed_fails': 0, 'cp': (0.0, 0.11570330822202778), 'detect_pass': False, 'mean_bias': -0.018941547955410944, 't_interval': [-0.039417753938788366, 0.001534658027966481], 'keep_pass': False, 'mean_fraction': -0.011692313552722804, 'shows_effect': True}
+control c2_C: {'samples': 60, 'plain_fails': 14, 'shows_effect': True}
+TYPE continuous: SHIP confident-fail verdicts
+
+records per arm (total, ok, not ok, failed refits):
+  C-P-ins: 10, 10, {}, 0
+  C-P-mis: 30, 30, {}, 0
+  C-P-mis-att: 10, 10, {}, 0
+  C-P-mis-cate: 10, 10, {}, 0
+  C-P-mis-ey1: 10, 10, {}, 0
+  C-P-mis-main: 30, 30, {}, 0
+  C-P-mis-nopair: 10, 10, {}, 0
+  C-P-ok: 10, 10, {}, 0
+  C-P-ok-leak: 10, 10, {}, 0
+  C-P-ok2: 30, 30, {}, 0
+  C-P-ok2-cate: 10, 10, {}, 0
+  C-P-qg: 60, 60, {}, 0
+  C-P-qg-att: 10, 10, {}, 0
+  C-P-qg-cate: 10, 10, {}, 0
+  C-P-qg-ey1: 10, 10, {}, 0
+  C-P-qg-leak: 10, 10, {}, 0
+  C-P-qg-nopair: 10, 10, {}, 0
+
+printed:
+  C-P-ok: {'samples': 10, 'mean_bias': [0.007983762865238778, -0.05640956068451479, 0.07237708641499234], 'fails': 0, 'right_signed': 0, 'blind_note': 10}
+  C-P-mis-nopair: {'samples': 10, 'mean_bias': [0.01728239545009595, -0.028323325663509927, 0.06288811656370183], 'fails': 0, 'right_signed': 0, 'blind_note': 10}
+  C-P-qg-nopair: {'samples': 10, 'mean_bias': [0.012859291686564028, -0.05105581822611494, 0.076774401599243], 'fails': 0, 'right_signed': 0, 'blind_note': 10}
+  C-P-mis-cate: {'samples': 10, 'mean_bias': [1.6678633644264103, 1.3915060564597321, 1.9442206723930884], 'fails': 10, 'right_signed': 10, 'blind_note': 1}
+  C-P-qg-cate: {'samples': 10, 'mean_bias': [0.015693000633753444, -0.14985556732612498, 0.18124156859363189], 'fails': 0, 'right_signed': 0, 'blind_note': 0}
+  C-P-ok2-cate: {'samples': 10, 'mean_bias': [0.03586315449531056, -0.06665480150814646, 0.13838111049876758], 'fails': 0, 'right_signed': 0, 'blind_note': 0}
+  C-P-mis-att: {'samples': 10, 'mean_bias': [1.2436962402014102, 1.0060896947795999, 1.4813027856232206], 'fails': 10, 'right_signed': 10, 'blind_note': 1}
+  C-P-mis-ey1: {'samples': 10, 'mean_bias': [1.1853124969064848, 0.871330391581965, 1.4992946022310045], 'fails': 6, 'right_signed': 6, 'blind_note': 1}
+  C-P-qg-att: {'samples': 10, 'mean_bias': [0.09126184567793663, -0.052526413837518965, 0.23505010519339223], 'fails': 0, 'right_signed': 0, 'blind_note': 0}
+  C-P-qg-ey1: {'samples': 10, 'mean_bias': [-0.08151117157565975, -0.27368509034446514, 0.11066274719314563], 'fails': 0, 'right_signed': 0, 'blind_note': 0}
+  C-P-qg-leak: {'samples': 10, 'mean_bias': [-0.38394112430353794, -0.6706180621884288, -0.09726418641864715], 'U_bias_fails': 1, 'prediction_holds': False}
+  C-P-ok-leak: {'samples': 10, 'mean_bias': [-0.36447061064553565, -0.6591358571666741, -0.0698053641243972], 'U_bias_fails': 0, 'prediction_holds': False}
