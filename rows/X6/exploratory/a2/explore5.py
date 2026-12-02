@@ -11,7 +11,7 @@ def covers(y,s,t,lv,q):
 rows=[]
 for (sc,est,fq),g in d.groupby(['scenario','estimand','first_quartile']):
     y=g.estimate.values; t=g.truth.iloc[0]; r=g.variance_rel_sd.values; lv=g.level.iloc[0]; n=len(y)
-    qt=stats.t.ppf(0.975,2/np.maximum(r,1e-6)**2)
+    qt=stats.t.ppf(0.975,np.maximum(2/np.maximum(r,1e-6)**2,5))
     idx=rng.integers(0,n,(300,n))
     rec=dict(sc=sc[:6],fq=fq,est=est.replace('cif_regimen','F').replace('ate_regimen[treated vs control','RD[')[:28])
     for nm,se,q in [('IC',g.ic_std_error.values,z),('S',g.S.values,z),('ICt',g.ic_std_error.values,qt),('St',g.S.values,qt)]:
