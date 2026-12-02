@@ -1,4 +1,4 @@
-"""The declared design of the X130 A3 pilot (plan-A3.md rev A3-4, section 6).
+"""The declared design of the X130 A3 pilot (plan-A3.md rev A3-6, section 6).
 
 Everything that decides a result is here: streams, seed blocks, arms, draw counts, bands, gates and
 the stage 0 stop rule. The runner never edits this file.
@@ -32,11 +32,14 @@ FOLDS = 10
 CELLS = {"C": ("L1", 1000), "B": ("L2", 4000), "L2s": ("L2", 1000)}
 
 #: Stream bases. Each stream's seeds lie in [base, base + 100000). No recorded X130 run used
-#: seeds at or above 9,000,000 (rows/X130: review 2 used 8,100,000 to 8,100,600).
+#: seeds at or above 9,000,000 (rows/X130: review 2 used 8,100,000 to 8,100,600). Rev A3-5's probes
+#: (a3-sketch/rev5) used stage 0's entry seeds, read only, and 9,600,000 to 9,700,599, outside
+#: every stream here.
 STREAMS = {
     "a3-entry": 9_100_000,
     "a3-stage0": 9_200_000,
     "a3-pilot": 9_300_000,
+    "a3-stage0b": 9_400_000,  # rev A3-5: cell B's restart (entry and samples of the new witness)
     "a3-smoke": 9_900_000,
 }
 
@@ -55,6 +58,13 @@ BLOCKS = {
     "B-qg": 5_000,
     "L2s-qg": 6_000,
     "L2s-mis": 7_000,
+    "B-ok3": 8_000,  # rev A3-5: B2's witness, replacing B-ok2 (never run)
+    "B-ok4": 9_000,  # rev A3-6: B2's second witness
+    # stage 0b (stream a3-stage0b): entry draw j uses seed base + offset + j
+    "e0b-B-ok3": 0,
+    "s0b-B-ok3": 10_000,
+    "e0b-B-ok4": 20_000,  # rev A3-6
+    "s0b-B-ok4": 30_000,  # rev A3-6
     # entry direct simulations (stream a3-entry): draw j uses seed base + offset + j
     "e-C-ok2": 0,
     "e-C-qg": 10_000,
@@ -106,7 +116,8 @@ PILOT = [
     arm("C-P-mis-main", "C", "P-mis", "C-mis", 30, mode="main", role="c1"),
     # cell B: L2, n = 4000
     arm("B-P-mis", "B", "P-mis", "B-mis", 30, role="B1,B4"),
-    arm("B-P-ok2", "B", "P-ok2", "B-ok2", 30, role="B2"),
+    arm("B-P-ok3", "B", "P-ok3", "B-ok3", 30, role="B2"),  # rev A3-5: P-ok2 failed entry on L2
+    arm("B-P-ok4", "B", "P-ok4", "B-ok4", 30, role="B2"),  # rev A3-6: the flexible-outcome witness
     arm("B-P-qg", "B", "P-qg", "B-qg", 60, role="B3"),
     arm("B-P-mis-nopair", "B", "P-mis", "B-mis", 10, mode="nopair"),
     arm("B-P-qg-nopair", "B", "P-qg", "B-qg", 10, mode="nopair"),
@@ -115,6 +126,29 @@ PILOT = [
     arm("L2s-P-qg", "L2s", "P-qg", "L2s-qg", 30, role="B5"),
     arm("L2s-P-mis", "L2s", "P-mis", "L2s-mis", 30),
 ]
+
+#: Stage 0b (rev A3-5, A3-6): cell B's restart after P-ok2 failed entry on L2 at n = 4000 in stage 0.
+#: Two B2 witnesses, P-ok3 (the outcome library holds L2's class) and P-ok4 (flexible outcome and
+#: propensity), each enter by direct simulation and run 10 reassignment samples on their own blocks,
+#: under their own stop rule. Stage 0's P-qg entries on L2 (both sizes) stand. Cell C is not rerun.
+ENTRY0B = [dict(name="entry0b-B-P-ok3", cell="B", pipeline="P-ok3", block="e0b-B-ok3"),
+           dict(name="entry0b-B-P-ok4", cell="B", pipeline="P-ok4", block="e0b-B-ok4")]
+STAGE0B = [arm("s0b-B-P-ok3", "B", "P-ok3", "s0b-B-ok3", 10, role="stage0b"),
+           arm("s0b-B-P-ok4", "B", "P-ok4", "s0b-B-ok4", 10, role="stage0b")]
+#: The stage 0 entries that stand for the binary type in stage 0b's decision.
+STAGE0_ENTRIES_KEPT = {"B": ["entry-B-P-qg", "entry-L2s-P-qg"]}
+#: The gated false-alarm witnesses of each cell. B2 holds only if every witness that ran holds.
+WITNESSES = {"C": ["P-ok2"], "B": ["P-ok3", "P-ok4"]}
+#: Each B2 witness's stage 0b entry, stage 0b sample arm and pilot arm.
+WITNESS_ARMS = {
+    "P-ok3": dict(entry="entry0b-B-P-ok3", stage0b="s0b-B-P-ok3", pilot="B-P-ok3"),
+    "P-ok4": dict(entry="entry0b-B-P-ok4", stage0b="s0b-B-P-ok4", pilot="B-P-ok4"),
+}
+#: S6 (rev A3-6, review 3 M2): each SE-ratio count's pilot arm and the entry whose SE-ratio interval
+#: decides whether it counts. A count enters S6 only if that interval lies inside SE_BAND;
+#: otherwise it is printed.
+S6_COUNTS = {"C-P-ok2": "entry-C-P-ok2", "C-P-qg": "entry-C-P-qg", "B-P-ok3": "entry0b-B-P-ok3",
+             "B-P-ok4": "entry0b-B-P-ok4", "B-P-qg": "entry-B-P-qg"}
 
 #: Which outcome type each cell's arms belong to, for the stage 0 decision.
 TYPE_OF_CELL = {"C": "C", "B": "B", "L2s": "B"}

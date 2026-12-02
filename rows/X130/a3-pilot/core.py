@@ -1,6 +1,6 @@
 """The reassignment construction, the pipelines and the readings, for the X130 A3 pilot.
 
-This is a self-contained research implementation of plan-A3.md rev A3-4, sections 2.1 to 2.4. It
+This is a self-contained research implementation of plan-A3.md rev A3-6, sections 2.1 to 2.4. It
 needs no change to cleverly: it uses cleverly-tmle's public estimation API and the study laws in
 ``tests/studies/_learner_assessment_laws.py`` at the commit in ``design.CLEVERLY_COMMIT``.
 
@@ -76,9 +76,34 @@ def _p_ok2(binary, n, seed):
     return outcome, g
 
 
+def _p_ok3(binary, n, seed):
+    """Cell B's witness (rev A3-5): P-ok2's booster propensity, with P-ok's outcome Super Learner
+    library plus P-qg's outcome learner (L1's basis) as a third member."""
+    from cleverly import SuperLearner
+
+    library = list(L._p_ok(binary, n, seed)[0].library) + [("basis", _p_qg(binary, n, seed)[0])]
+    outcome = SuperLearner(library=library, n_folds=3, random_state=seed)
+    _, g = _p_ok2(binary, n, seed)
+    return outcome, g
+
+
+def _p_ok4(binary, n, seed):
+    """Cell B's second witness (rev A3-6): P-ok's outcome Super Learner, with a depth-2 booster that
+    stops early on a 10% validation split (the A3-5 reserve, section 7.4)."""
+    outcome, _ = L._p_ok(binary, n, seed)
+    g = HistGradientBoostingClassifier(max_depth=2, max_iter=1000, learning_rate=0.1, min_samples_leaf=40,
+                                       early_stopping=True, validation_fraction=0.1, n_iter_no_change=20,
+                                       random_state=seed)
+    return outcome, g
+
+
 PIPES = dict(L.PIPELINES)
 PIPES["P-qg"] = L.Pipeline("P-qg", _p_qg, cross_fit=True)
 PIPES["P-ok2"] = L.Pipeline("P-ok2", _p_ok2, cross_fit=True)
+PIPES["P-ok3"] = L.Pipeline("P-ok3", _p_ok3, cross_fit=True)
+PIPES["P-ok4"] = L.Pipeline("P-ok4", _p_ok4, cross_fit=True)
+#: Pipelines whose outcome learner is a Super Learner: their fits record the ensemble weights.
+SL_PIPES = {"P-ok", "P-ok2", "P-ok3", "P-ok4"}
 
 ESTIMANDS = {"ate": ATE, "att": ATT, "ey1": lambda: CounterfactualMean(treatment=1)}
 
@@ -94,9 +119,27 @@ def fit(law, pipeline, frame, seed, target="ate"):
         options["n_folds"] = L.N_FOLDS
     if not binary:
         options["q_bounds"] = L.Q_BOUNDS
+    if pipeline in SL_PIPES:  # keep the fold learners to read the ensemble weights; estimates unchanged
+        options["keep_learners"] = True
     res = (CausalStudy(frame, design=design).identify(ESTIMANDS[target]())
            .estimate(outcome_learner=outcome, treatment_learner=treatment, **options))
     return res, res[target]
+
+
+def sl_weights(res):
+    """The outcome Super Learner's weights, averaged over the cross-fitting folds; None otherwise."""
+    kept = getattr(res, "fitted_learners", None)
+    if kept is None:
+        return None
+    folds = kept["outcome"]
+    per = [folds[k].weights for k in folds]
+    return {name: float(np.mean([w[name] for w in per])) for name in per[0]}
+
+
+def _add(total, w):
+    if w is not None:
+        for name, x in w.items():
+            total[name] = total.get(name, 0.0) + x
 
 
 def fit_seed(*parts) -> int:
@@ -316,6 +359,7 @@ def run_sample(stream, a, index, R):
     bounds = tuple(float(x) for x in user_res.config.g_bounds)
     rec["g_bounds"] = list(bounds)
     rec["user_estimate"] = [float(user_est.psi), float(user_est.std_error)]
+    rec["sl_weights_user"] = sl_weights(user_res)
 
     def yours():
         return PIPES[a["pipeline"]].learners(binary, n, fit_seed(stream, seed, "yours"))[1]
@@ -338,6 +382,7 @@ def run_sample(stream, a, index, R):
     rng = np.random.default_rng([D.code(stream, seed, a["name"], "draws")])
     G = np.zeros(n); Q1 = np.zeros(n); Q0 = np.zeros(n)
     psi, se, plug = [], [], []
+    wsum = {}
     failed = 0
     for r in range(R):
         while True:
@@ -360,6 +405,7 @@ def run_sample(stream, a, index, R):
             rec.setdefault("refit_errors", []).append(f"{r}: {type(exc).__name__}: {exc}"[:300])
             continue
         psi.append(float(est.psi)); se.append(float(est.std_error))
+        _add(wsum, sl_weights(res))
         G += g; Q1 += q1; Q0 += q0
         plug.append(float(np.mean(q1 - q0)))
     rec["failed_refits"] = failed
@@ -378,6 +424,7 @@ def run_sample(stream, a, index, R):
                rmse_g_e=float(np.sqrt(np.mean((G - e) ** 2))),
                recovery=float(1 - np.mean((G - e) ** 2) / np.var(e)),
                plugin_bias_sd=((float(np.mean(plug)) - psi_n) / rd["sd"]) if a["target"] == "ate" else None,
+               sl_weights_refits={name: x / k for name, x in wsum.items()} or None,
                psi=psi.tolist(), se=se.tolist(), secs=time.time() - t0,
                cleverly=os.path.abspath(cleverly.__file__))
     return rec
@@ -387,19 +434,23 @@ def run_entry(stream, e, chunk, draws):
     """One chunk of an entry direct simulation on the real law."""
     t0 = time.time()
     law, n = D.CELLS[e["cell"]]
-    psi, se, errs = [], [], []
+    psi, se, errs, weights = [], [], [], []
     for j in range(chunk * draws, (chunk + 1) * draws):
         seed = D.sample_seed(stream, e["block"], j)
         frame = L.draw_law(law, n, seed, slope=D.SLOPE)
         try:
-            _, est = fit(law, e["pipeline"], frame, fit_seed(stream, seed, e["name"]))
+            res, est = fit(law, e["pipeline"], frame, fit_seed(stream, seed, e["name"]))
         except Exception as exc:
             errs.append(f"{j}: {type(exc).__name__}: {exc}"[:300])
             continue
         psi.append(float(est.psi)); se.append(float(est.std_error))
-    return dict(kind="entry", stream=stream, arm=e["name"], cell=e["cell"], law=law, n=n,
-                pipeline=e["pipeline"], index=chunk, draws=draws, psi=psi, se=se, errors=errs,
-                secs=time.time() - t0)
+        weights.append(sl_weights(res))
+    rec = dict(kind="entry", stream=stream, arm=e["name"], cell=e["cell"], law=law, n=n,
+               pipeline=e["pipeline"], index=chunk, draws=draws, psi=psi, se=se, errors=errs,
+               secs=time.time() - t0)
+    if any(w is not None for w in weights):
+        rec["sl_weights"] = weights
+    return rec
 
 
 _TRUTH = {}

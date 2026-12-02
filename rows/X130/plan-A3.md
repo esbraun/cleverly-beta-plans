@@ -1,6 +1,6 @@
 # X130 Part A3: the reassignment plasmode (plan)
 
-Rev A3-4, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
+Rev A3-6, 2026-12-02. Code is cited at cleverly-tmle main `f87df5c7` (main is now `d502d02d`, a
 docs-only change; the cited lines are unchanged). The withdrawn shapes are at `283903c6`
 (`_learned_law.py`, `_learned_plasmode.py`). This file plans A3 only. It does not edit `plan.md`,
 whose rev 27 paragraph withdrew the learned plasmode and asked for this redesign. A3's rule from
@@ -15,7 +15,40 @@ Estimators stay TMLE.
 
 ## Changelog
 
-- **A3-4** (this revision). Remediates review 2 (`plan-review-A3-2.md`; its remediation table
+- **A3-6** (this revision). Remediates review 3 (`plan-review-A3-3.md`; its remediation table
+  records each finding).
+  - **M1, option (a).** The A3-5 reserve is declared as P-ok4 (P-ok's Super Learner with the
+    early-stopped booster). It is a second gated B2 witness, the flexible-outcome one. In stage 0b
+    and the pilot, each witness has its own seed blocks, entry and stop rule. B2 holds only if every
+    witness that runs holds. Each witness's Super Learner weights are recorded.
+  - **M2.** A witness's SE-ratio count enters S6 only if its entry SE-ratio interval lies inside
+    (0.85, 1.15); otherwise the count is printed.
+  - **The witness change is recorded under the red-cell procedure.** P-ok2's L2 entry failure
+    stays as a finding, and no further swap is allowed without a stage 0b reading.
+  - **The minor findings:**
+    - the S6 text is updated;
+    - the pooled predictive rows are labelled indicative, with their 1-of-20 rows added;
+    - the "marginal" label is corrected;
+    - `run.py combine` declares the step that combines the two results branches;
+    - the weights are recorded.
+  - The binary pass probability is recomputed: 0.53 after a clean stage 0b (0.66 before A3-6). The
+    restart now costs about 23.5 CPU-h.
+- **A3-5**. Records stage 0 and restarts cell B (section 6, "Stage 0 result" and
+  "Stage 0b"; section 7.4).
+  - Stage 0 marked cell C GO, and its pilot runs as declared. Cell B stopped: P-ok2 failed entry
+    on L2 at `n = 4000` on bias, +0.157 SD [0.113, 0.201] against a band of 0.20. P-qg entered at
+    both L2 sizes.
+  - The diagnosis is a rate product. P-ok2's depth-2 booster is underfit on this law's extreme
+    propensities (RMSE 0.116, against 0.034 for the selected class). The outcome Super Learner
+    misses L2's step term (RMSE 0.06). Their product is +0.126 SD, and replacing either nuisance
+    with a good one removes it.
+  - The new cell B witness is P-ok3: P-ok2's booster propensity, with P-ok's outcome library plus
+    P-qg's outcome learner as a third member. Its entry and 10 reassignment samples run first, as
+    stage 0b on a fresh stream, under the stage 0 stop rule. Cell B's other arms are unchanged.
+  - Code: `run.py stage0b`, `decide0b`, `pilot --cells B` and `summarize --cells B`, with a restart
+    brief and its own results branch. Cell C's code paths are unchanged.
+  - Q4 is decided (Eric, 06:08Z). The binary readings-only switch becomes a historical note.
+- **A3-4**. Remediates review 2 (`plan-review-A3-2.md`; its remediation table
   records each finding), and makes the pilot runnable.
   - Stage 0 comes first: the entry simulations, then 10 P-ok2 reassignment samples per gated cell,
     under a declared stop rule. Pass probabilities are recomputed (section 6).
@@ -116,7 +149,10 @@ The tool's only verdict is a confident fail, for every outcome type, and it neve
 (2.4). Detection also depends on the library holding the real propensity's class: without the
 pairwise member, selection lands on main terms and P-mis reads about 0 (section 7.2, stress arm).
 The pilot (section 6: stage 0 about 7.7 CPU-h, then the gated pilot about 23.5) gates continuous verdicts on L1 at `n = 1000` and binary
-verdicts on L2 at `n = 4000`.
+verdicts on L2 at `n = 4000`. Stage 0 has run. Cell C is GO. Cell B stopped, because P-ok2's
+two nuisance errors multiply into a bias of 0.16 SD on L2 at `n = 4000` (section 7.4). Cell B
+restarts behind its own stage 0b with two gated witnesses (about 7 CPU-h, then about 16 for cell B's
+arms). P-ok3's outcome library holds the law's class. P-ok4 is flexible on both sides (rev A3-6).
 
 ## 1. Why the learned plasmode failed, and the constraint every redesign faces
 
@@ -453,9 +489,9 @@ Each reading states one of three places: inside, not shown inside, or outside (`
 
 **The verdict is one-sided: a confident fail, never a pass** (decided in the thread, 2026-12-02,
 from Eric's standing principle that no tool prints a verdict that a learner is adequate). It
-applies to every outcome type. The thread's recommended option on Eric's open card is that
-yes/no outcomes report a confident fail whenever the data support one, so there is no
-binary-specific readings-only rule. Section 11 gives the switch back.
+applies to every outcome type. Eric decided (2026-12-02 06:08Z) that yes/no outcomes report a
+confident fail whenever the data support one, so there is no binary-specific readings-only rule
+(section 11, Q4).
 
 - A reading that carries a verdict and lies wholly **outside** its band is a confident fail. Its
   text says what kind: bias above or below the band, the SE short or long, coverage low or high.
@@ -655,7 +691,7 @@ What it cannot show, item by item, for `methods-learners.md` and `validation-met
 | Bootstrap or `m`-out-of-`n` resampling of rows, to get superpopulation draws | A bootstrap duplicates rows across folds, and with the real outcome kept, a copy carries the row's own noise: memorizing learners are flattered (`plan.md` 2.1's reason). Subsamples of `m < n` change the pipeline's `n`. In SD units the frozen term is scale-free (2.3, item 2), and so is the signal-to-noise ratio of the bias reading, so subsampling changes neither ratio and gains nothing. |
 | Worst case over propensities in a likelihood confidence set | The adversarial direction is the outcome residual itself, an overfit. A smoothness ball makes it a residual test. It is not a reading of the pipeline's error, and its size has no calibration. |
 | Negative-control outcomes or exposures | They need a variable the user knows to be unaffected, so they cannot be a default. They could be a later, separate check. |
-| (c) Readings only, with no bands | Adopted for the descriptive lines, and for the SE ratio if S6 fails. The banded readings keep a one-sided verdict, a confident fail, where the pilot's gates for the outcome type hold. A3-2's binary readings-only rule is now a switch (section 11). |
+| (c) Readings only, with no bands | Adopted for the descriptive lines, and for the SE ratio if S6 fails. The banded readings keep a one-sided verdict, a confident fail, where the pilot's gates for the outcome type hold. A3-2's binary readings-only rule became a switch in A3-3, and Eric's decision of 2026-12-02 06:08Z retired it (section 11, Q4). |
 | Paired contrast with a reference pipeline: read the user's estimate minus a reference pipeline's on the same draws (binary research, option b) | It cancels no frozen error: the contrast's SD was 0.16 to 0.19, the same as a single reading's. What it identifies is a disagreement between two outcome learners, which is a ranking of learners, against principle 3. The reference's own error shifts the valid P-qg by -0.18 SD, and the shift grows with `n` (section 7.3). |
 | Read log-RR, log-OR or the arm levels instead of the ATE, or add a sign test or a one-sided test, to gain power on binary outcomes (option c) | No gain. The log scales read 0.44 and 0.45, against 0.45 for the ATE, with the same frozen term. The arm levels carry `sqrt(U_n)` of 0.5 to 0.6. A sign test has nothing to work with, because one sample shares one frozen term. A one-sided test detects only 0.17 to 0.23 at `n = 1000`. The shipped targets are still read on their own scales (2.3); they are not used as a power device. |
 | Half-sample copies, cross-fitting the construction, or a jackknife, to remove the frozen term (option a) | With continuous `W`, `sum c_i Y_i` is the only estimator unbiased for every outcome surface, and its variance is the frozen term. So no rearrangement of the rows removes it. Half-sample copies also halve the pipeline's `n`. The frozen term can only be measured, by `U_n` (conservative) or by the frozen-outcome bootstrap (exact, about 5 times the refits; 2.3, item 3). |
@@ -806,6 +842,22 @@ pilot also decides whether the SE ratio gets a verdict (S6).
   `HistGradientBoostingClassifier(max_depth=2, max_iter=100, learning_rate=0.1, min_samples_leaf=40,
   early_stopping=False)` as its propensity. That is a flexible propensity outside the selected
   class: in section 7.2 it was never within one paired SE of the pairwise member (z 1.8 to 4.9).
+- **P-ok3 (rev A3-5), cell B's witness:** P-ok2's booster propensity, with P-ok's outcome Super
+  Learner library plus P-qg's outcome learner (logistic regression on L1's basis) as a third
+  member. It replaces P-ok2 in cell B, where P-ok2 failed entry ("Stage 0 result" below; section
+  7.4). Its propensity is outside the selected class and never near a tie: in 20 L2 samples at
+  `n = 4000`, the booster's out-of-fold log loss sat 6.8 to 10.1 paired SEs above the selected
+  pairwise member's. Its outcome library holds L2's class, as the selection library holds the
+  propensity's. P-ok2 stays cell C's witness. In the screen (section 7.4) it tracked the basis-only
+  reference to within 0.03 SD, so in effect it is P-qg's outcome learner with a booster
+  propensity (review 3, M1). It certifies the class-holding case only.
+- **P-ok4 (rev A3-6), cell B's flexible-outcome witness:** P-ok's outcome Super Learner, with a
+  depth-2 booster that stops early on a 10% validation split (up to 1000 rounds). It is the A3-5
+  reserve. Its propensity is outside the selected class and never ties (z at least 5.0 in the
+  screen). Neither nuisance carries the law's class, so its validity rests on a small remainder,
+  about +0.09 SD (section 7.4). B2 needs both witnesses because they certify different cases:
+  - P-ok3: no false alarm when the outcome is right and the propensity is a mis-shaped booster;
+  - P-ok4: no false alarm when both nuisances are flexible and imperfect.
 - **Entry** is part of stage 0 (below): direct simulations at `R = 2000` of P-ok2 and P-qg on L1 at
   `n = 1000` and on L2 at `n = 4000`, and of P-qg on L2 at `n = 1000`. A witness enters a cell if
   its bias and coverage readings' 95% intervals lie inside the bands there. Its SE ratio is
@@ -840,6 +892,85 @@ any gated fit.
 At a true P-ok2 confident-fail rate of 0.03 the rule stops a type with probability 0.035; at 0.05,
 0.086; at 0.10, 0.26. The predictive probability, from the 3 samples in hand, is 0.31.
 
+**Stage 0 result** (2026-12-02; results branch `claude/project-thread-vt4nh2-a3-run` at
+`47557b1`, `results/stage0/`).
+
+| entry, `R = 2000` | bias (SD) | SE ratio | coverage | place |
+| --- | --- | --- | --- | --- |
+| P-ok2, L1, `n = 1000` | +0.116 [+0.072, +0.160] | 0.971 [0.941, 1.002] | 0.930 [0.918, 0.941] | enters |
+| P-qg, L1, `n = 1000` | -0.046 [-0.090, -0.003] | 0.937 [0.907, 0.967] | 0.932 [0.920, 0.943] | enters |
+| P-ok2, L2, `n = 4000` | +0.157 [+0.113, +0.201] | 0.887 [0.860, 0.916] | 0.903 [0.890, 0.916] | **fails**: the bias interval's upper end, 0.201, is outside 0.20 |
+| P-qg, L2, `n = 4000` | +0.022 [-0.021, +0.066] | 0.935 [0.907, 0.964] | 0.925 [0.913, 0.937] | enters |
+| P-qg, L2, `n = 1000` | -0.002 [-0.046, +0.042] | 0.925 [0.896, 0.954] | 0.926 [0.914, 0.937] | enters |
+
+- P-ok2's reassignment samples had 0 of 10 confident fails in cell C and 0 of 10 in cell B.
+  Cell B's SE-ratio readings were 0.85 to 0.94, none confidently outside.
+- The stop rule marked cell C GO and cell B STOP. Cell C's pilot runs as declared, and its results
+  stay as they are.
+- P-ok2's failure on L2 is the bias of a product of two nuisance errors, which grows like
+  `sqrt(n)` in SD units (section 7.4). Cell B restarts with P-ok3 and P-ok4 through stage 0b.
+
+**Red-cell record: the witness change** (`guide/studies.md`; cleverly's method-benchmarking "Red
+cells").
+
+- **What was red:** P-ok2's entry on L2 at `n = 4000`, a bias of +0.157 SD [0.113, 0.201].
+- **Diagnosis:** a design bug that makes the cell measure the wrong thing. The gated witness is not
+  a valid pipeline on the real law, so B2 could not read false alarms. The cause is a rate
+  product (section 7.4), not a defect in the readout.
+- **Route:** fix the design under a fresh declaration commit (A3-5, then A3-6), which states what
+  changed and why.
+- **What changed:** B2's witness. P-ok3, chosen after stage 0, passes by carrying the law's
+  outcome class, which is the easier direction (review 3). So A3-6 also declares P-ok4, the
+  flexible-outcome witness, so that B2 is not made easier than P-ok2's declaration intended.
+- **What did not change:** the law, the bands, the caps, cell C, and every other cell B arm. Entry
+  and the pilot run on fresh streams. The candidates were screened on seeds no stream uses.
+- **Kept as a finding:** the flexible booster-propensity pipeline P-ok2 is biased by +0.16 SD on L2
+  at `n = 4000`. Section 9 reports it with the study's rates, and the docs' learner guidance may
+  cite it.
+- **No further swap.** No witness is added, dropped or replaced without its stage 0b reading. A
+  witness that stage 0b stops is not replaced under this declaration.
+
+**Stage 0b (rev A3-5 and A3-6, cell B's restart; declared before it runs).** It runs on a fresh
+stream, `a3-stage0b` (seeds from 9,400,000), which no run or probe has used. Each witness has its
+own blocks.
+
+| witness | entry block (direct simulation, `R = 2000`, chunks of 100) | sample block (10 samples, `R = 400`) | pilot block (30 samples) |
+| --- | --- | --- | --- |
+| P-ok3 | `e0b-B-ok3` (offset 0) | `s0b-B-ok3` (10,000) | `B-ok3` in `a3-pilot` (8,000) |
+| P-ok4 | `e0b-B-ok4` (20,000) | `s0b-B-ok4` (30,000) | `B-ok4` in `a3-pilot` (9,000) |
+
+Entry uses the rule above. The reassignment samples are printed and never reused.
+
+**The stop rule (stage 0b),** applied mechanically by `run.py decide0b`:
+
+- **Each witness** stops if it fails entry, or if it has at least 2 confident fails in its 10
+  samples. Bias and coverage count, as in stage 0. SE-ratio fails do not count: they belong to S6
+  (review 3, N1).
+- **The binary type** stops if either of stage 0's P-qg entries on L2 had failed (both entered,
+  and they are kept as recorded, not rerun), or if no witness is GO.
+- **Otherwise cell B's pilot arms run,** with B2 on each GO witness. A stopped witness's pilot arm
+  does not run, and it is not replaced. Every other cell B arm runs as declared: their blocks have
+  never been run.
+- **B2 holds only if every witness that ran holds** under the cap of 2 of 30.
+- **If P-ok4 stops,** B2's claim narrows to the class-holding case. The summary says so: "the
+  flexible-outcome binary case is untested (P-ok2 invalid on L2 at `n = 4000`; P-ok4 stopped at
+  stage 0b)".
+- **If P-ok3 stops,** B2's claim narrows to P-ok4's case.
+- **If both stop,** the binary type has no verdict from this pilot, and the result goes to the
+  thread.
+
+The count rule stops a sound witness with probability 0.035 at a rate of 0.03, and 0.086 at 0.05.
+Predicted from the `R = 600` screens (section 7.4):
+
+| witness | screen at `R = 600` | P(fails the `R = 2000` entry) |
+| --- | --- | --- |
+| P-ok3 | bias +0.008 SD [-0.072, +0.088]; SE ratio 0.894; coverage 0.918 [0.893, 0.939] | about 0.03, almost all from coverage |
+| P-ok4 | bias +0.063 SD [-0.017, +0.143]; SE ratio 0.979; coverage 0.927 [0.903, 0.946] | about 0.03, almost all from bias |
+
+The bias interval would fail only above 0.156, about 2 screen SEs above P-ok4's estimate. Its
+expected `R = 2000` interval is about [+0.02, +0.11]. The remainder diagnostic, +0.09 SD, puts the
+true bias near the upper half of that range.
+
 **Samples.** The real samples are `draw_law(law, n, seed)`, with fresh seeds under the stream label
 `a3-pilot`. They are disjoint from phase 0, Part A, review 1, this plan's checks and the binary
 research, and a smoke never touches them. `draw_law` draws `(W, A)` before the outcome, so L1 and L2
@@ -866,7 +997,8 @@ On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip 
 | C | (c1) | P-mis with `e` forced to cross-fitted main terms, its 30 | control |
 | C | (c2) | P-qg's G3 fits read without `U_n` | control |
 | B | B1, B4 | P-mis, its 30 | gates |
-| B | B2 | P-ok2, its 30 | gate |
+| B | B2 | P-ok3, its 30 (rev A3-5; P-ok2 failed entry on L2) | gate, with P-ok4 |
+| B | B2 | P-ok4, its 30 (rev A3-6; the flexible-outcome witness) | gate, with P-ok3 |
 | B | B3 | P-qg, its 60 | gate |
 | B | stress | P-mis and P-qg with the library minus pairwise, first 10 | printed |
 | B | (c1) | P-mis with `e` forced to main terms, its 30 | control |
@@ -875,6 +1007,7 @@ On each sample the tool runs as shipped: `ReassignmentLaw()` defaults, the clip 
 | L2, `n = 1000` | detection | P-mis, its 30 | printed |
 
 Stage 0's arms are the entry simulations and `s0-C-P-ok2` and `s0-B-P-ok2`, 10 samples each.
+Stage 0b's are P-ok3's and P-ok4's entries and `s0b-B-P-ok3` and `s0b-B-P-ok4`, 10 samples each.
 
 The report recommended `O = 10` for the `n = 1000` readings arm. This plan uses 30 each, because
 P-qg's 30 carry B5 and P-mis's 30 give the docs a detection share with a usable interval. Together
@@ -894,7 +1027,7 @@ The blind note (2.4) does not change what is counted.
 | G3 | C | P-qg has at most 4 of 60 | upper 0.162 |
 | G4 | C | P-mis's mean bias reading has a 95% t-interval lower end of at least one third of 1.62, that is, 0.54 SD | |
 | B1 | B | P-mis has at least 21 of 30 right-signed confident fails | lower 0.506 |
-| B2 | B | P-ok2 has at most 2 of 30 | upper 0.221 |
+| B2 | B | each witness that ran (P-ok3, P-ok4) has at most 2 of 30; B2 holds only if each does (rev A3-6) | upper 0.221 each |
 | B3 | B | P-qg has at most 4 of 60 | upper 0.162 |
 | B4 | B | P-mis's mean bias reading has a t-interval lower end of at least one third of 1.19, that is, 0.40 SD (phase 0) | |
 | B5 | L2, `n = 1000` | P-qg has at most 2 of 30 | upper 0.221 |
@@ -903,8 +1036,23 @@ The blind note (2.4) does not change what is counted.
 type, only if all three hold:
 
 - P-ins's SE-ratio reading lies wholly below its band in at least 7 of 10 samples (cell C);
-- P-ok2's SE-ratio confident fails stay within the G2 and B2 caps;
-- P-qg's SE-ratio confident fails stay within the G3 and B3 caps.
+- each counted witness's SE-ratio confident fails stay within its gate's cap: P-ok2 within G2's;
+  P-ok3 and P-ok4 within B2's;
+- P-qg's counted SE-ratio confident fails stay within the G3 and B3 caps.
+
+**Which counts enter S6 (rev A3-6, review 3 M2).** A witness's count enters S6 only if that
+witness's entry SE-ratio interval lies inside (0.85, 1.15). Otherwise its count is printed, not
+gated, and S6's summary lists the witnesses it rests on (`design.S6_COUNTS` maps each count to
+its entry).
+
+- A short-SE witness's confident SE-ratio fail could be a correct detection, not a false alarm, so
+  it cannot count against S6.
+- From the recorded entries, P-ok2 on L1 (0.941 to 1.002), P-qg on L1 (0.907 to 0.967) and P-qg on
+  L2 (0.907 to 0.964) enter S6.
+- P-ok3 (screen 0.845 to 0.945) and P-ok4 (screen 0.923 to 1.037) are decided by their stage 0b
+  entries. P-ok3's `R = 2000` interval will probably be about 0.86 to 0.92, inside the band.
+- Every binary witness but P-ok4 reads near 0.9. So S6's binary false-alarm evidence is about SE
+  ratios near 0.9, and P-ok4 is its only witness near 1.
 
 Otherwise the SE ratio ships as a reading, and its summary routes the SE question to X129 tool 2
 (the full-refit bootstrap; Advani et al. sec. 5.1). P-ins is printed with and without `U_n`.
@@ -933,6 +1081,31 @@ fails only. Neither enters the predictive column.
 | **cell C (G1 to G4)** | | **0.91** | **0.66** | **0.47** | **0.72** |
 | **binary (B1 to B5)** | | **0.85** | **0.54** | **0.46** | **0.70** |
 | **both types** | | **0.78** | **0.36** | **0.22** | **0.50** |
+
+**Cell B after stage 0 (rev A3-5 and A3-6).** The table's B2 row was written for one witness,
+P-ok2. B2 now needs both P-ok3 and P-ok4, and neither has a reassignment sample yet.
+
+- **Assumed and pessimistic rates:** the same rates apply to each witness. B2 is 0.88 assumed and
+  0.66 pessimistic, so the binary type is 0.81 and 0.44 (0.85 and 0.54 before), and both types
+  together 0.73 and 0.29.
+- **Predictive figures:** recomputed from the witnesses' own evidence. Each witness is taken as
+  independent, so the product is the lower figure. The two share the plasmode, a positive
+  association, and that raises P(both pass) toward the single-witness figure.
+
+| stage 0b evidence | B2 predictive (Jeffreys) | binary type (B1 to B5) |
+| --- | --- | --- |
+| both witnesses 0 of 10 | 0.65 (product; up to 0.81) | **0.53** (up to 0.66) |
+| one witness 1 of 10, the other 0 of 10 | 0.32 | 0.26 |
+| one witness stopped, the other 0 of 10 (narrowed claim) | 0.81 | 0.66 |
+| indicative only: each pooled with P-ok2's 0 of 10 in cell B, both 0 of 20 | 0.83 | 0.68 |
+| indicative only: pooled, one at 1 of 20, the other 0 of 20 | 0.60 | 0.49 |
+
+- **The declared figure** for the binary type after a clean stage 0b is 0.53.
+- **The pooled rows** treat P-ok2's samples as evidence about a different pipeline. P-ok3 shares
+  only its propensity, and P-ok4 only its outcome learner. They are readings, not the declared
+  figures (review 3, m2).
+- **Cell C** is unchanged: after stage 0's 0 of 10 its predictive figure is 0.72. Both types
+  together come to about 0.38.
 
 Each type ships independently, so the per-type rows are the ones that decide what users get. After
 stage 0 with exactly 1 confident fail in 10, which the stop rule lets through, P-ok2's predictive
@@ -990,7 +1163,9 @@ passes with probability 0.88 at a P-ins detection rate of 0.8, and 0.99 at 0.9.
   `sqrt(U_n)` jitter (review 2, m1 and m3); the blind note where it applies; `U_n/s^2`, `Delta_n/s^2`
   and the coverage jitter's variance; the descriptive lines; and the selection table with paired
   SEs.
-- P-ok's and P-ok2's mean readings against their direct-simulation values (fidelity), with no rule.
+- P-ok's and the witnesses' mean readings against their direct-simulation values (fidelity), with no rule.
+- Each witness's Super Learner weights: per entry draw, and per sample for the user's fit and the
+  refits' mean (rev A3-6, review 3 m5).
 - **Binary detection by size:** P-mis's confident-fail share and mean bias fraction at `n = 1000`
   and `4000`, with CP and t intervals. The docs quote these as the size at which binary readings
   start to separate.
@@ -1037,13 +1212,42 @@ and 7 to 10 s at `n = 4000` in the smoke (section 6.1).
 | pilot | C: ATT and `E Y(1)` fits, P-mis and P-qg, O = 10 | 16,000 | 0.2 |
 | pilot | B: P-mis, O = 30 (B1, B4) | 12,000 | 0.23 |
 | pilot | B: P-qg, O = 60 (B3) | 24,000 | 0.47 |
-| pilot | B: P-ok2, O = 30 (B2) | 12,000 | 8.3 |
+| pilot | B: P-ok2, O = 30 (B2; replaced by P-ok3 in rev A3-5, costed below) | 12,000 | 8.3 |
 | pilot | B: (c1), P-mis, O = 30 | 12,000 | 0.23 |
 | pilot | B: stress arm, P-mis and P-qg, O = 10 | 8,000 | 0.16 |
 | pilot | L2, `n = 1000`: P-qg (B5) and P-mis, O = 30 each | 24,000 | 0.47 |
 | pilot | per-sample selection, reference and user fit, about 510 samples | | 0.8 |
 | **pilot** | **total** | | **about 23.5** |
 | | **stages 0 and pilot** | | **about 31** |
+
+**Cell B's restart (rev A3-5 and A3-6).** These figures use the runner's measured times. Stage 0's
+`s0-B-P-ok2` samples took 2.04 s per refit, including each sample's selection, reference and user
+fit. In interleaved serial timings on 3 L2 draws at `n = 4000`, the medians were:
+
+| pipeline | median per fit | refit time used |
+| --- | --- | --- |
+| P-ok2 | 2.63 s | 2.04 s (measured) |
+| P-ok3 | 2.64 s | 2.05 s |
+| P-ok4 | 2.79 s | 2.16 s |
+
+| stage | piece | fits | CPU-h |
+| --- | --- | --- | --- |
+| 0b | entry: P-ok3, `R = 2000` | 2,000 | 1.15 |
+| 0b | entry: P-ok4, `R = 2000` | 2,000 | 1.2 |
+| 0b | P-ok3 reassignment, 10 samples, `R = 400` | 4,000 | 2.3 |
+| 0b | P-ok4 reassignment, 10 samples, `R = 400` | 4,000 | 2.45 |
+| **0b** | **total** | | **about 7.1** |
+| pilot, cell B | B2: P-ok3, O = 30 | 12,000 | 6.8 |
+| pilot, cell B | B2: P-ok4, O = 30 | 12,000 | 7.3 |
+| pilot, cell B | B1, B3, B4, B5, (c1), stress and detection arms, as in the table above | 80,000 | 1.6 |
+| pilot, cell B | each other sample's selection, reference and user fit (200 samples) | | 0.6 |
+| **pilot, cell B** | **total** | | **about 16.3** |
+| | **restart** | | **about 23.5** |
+
+On 4 cores, stage 0b takes about 1.8 hours of wall time and cell B's arms about 4.1 hours. The
+longest task is a P-ok4 sample, about 15 minutes. If a witness stops, its pilot arm does not run,
+which saves about 7 CPU-h. The restart pushes to its own results branch, so it can run while
+cell C's pilot finishes.
 
 On 4 cores, stage 0 takes about 2 hours of wall time and the pilot about 6. The longest single
 task, a cell-B P-ok2 sample, takes about 17 minutes. Stage 0 adds about 5.1 CPU-h to A3-3's budget,
@@ -1069,6 +1273,62 @@ estimation API and the study laws module.
 - `summarize.py`: the stage 0 decision and the pilot's gates, controls and printed rows.
 - `rows/X130/runner-brief-A3-pilot.md`: the mechanical runner brief.
 
+**Rev A3-5 additions, for cell B's restart:**
+
+- `design.py`:
+  - pipeline `P-ok3` (in `core.py`), stream `a3-stage0b`, and blocks `e0b-B-ok3`, `s0b-B-ok3` and
+    `B-ok3`;
+  - `ENTRY0B` and `STAGE0B`;
+  - `STAGE0_ENTRIES_KEPT`, stage 0's P-qg entries on L2 that stage 0b keeps;
+  - the B2 arm `B-P-ok3`, replacing `B-P-ok2`, which never ran.
+- `run.py`:
+  - `stage0b` runs stage 0b.
+  - `decide0b` applies its stop rule. It reads the kept P-qg entries from
+    `results/stage0/decision.json`, and writes `results/stage0b/decision.json` and
+    `summary_stage0b.txt`.
+  - A type's latest decision is stage 0's, and stage 0b's replaces it for cell B.
+  - `pilot --cells B` runs only cell B's arms.
+  - `summarize --cells B` writes `gates-B.json` and `summary-B.txt`. Its S6 line waits for cell C's
+    P-ins arm, which only a summary of both cells has.
+- `push_results.sh` takes `RESULTS_BRANCH`, so the restart pushes to
+  `claude/project-thread-vt4nh2-a3-run-b`.
+- Cell C's code paths are unchanged. `decide`, rerun on stage 0's records, reproduces the recorded
+  `summary_stage0.txt` byte for byte. P-ok2, P-qg, the selection, the reference and the readings
+  are untouched.
+- `rows/X130/runner-brief-A3-cellB-restart.md` is the restart's mechanical brief.
+
+**Rev A3-6 additions (review 3):**
+
+- `design.py`:
+  - pipeline `P-ok4` (in `core.py`);
+  - blocks `e0b-B-ok4` and `s0b-B-ok4` in `a3-stage0b`, and `B-ok4` in `a3-pilot`;
+  - `ENTRY0B` and `STAGE0B` with both witnesses, and the pilot arm `B-P-ok4`;
+  - `WITNESSES`, `WITNESS_ARMS`, and `S6_COUNTS`, S6's entry rule.
+- `core.py` records each Super Learner pipeline's ensemble weights, averaged over the
+  cross-fitting folds (P-ok, P-ok2, P-ok3 and P-ok4):
+  - `sl_weights_user` for the user's fit, and `sl_weights_refits` for the refits' mean, in sample
+    records;
+  - `sl_weights` per draw, in entry records.
+  - The fits keep their fold learners for this (`keep_learners=True`). That leaves every estimate
+    and SE unchanged: equal to the bit on a check fit.
+  - Cell C's records were written by the A3-4 code and carry no weights.
+- `summarize.py`:
+  - stage 0b's stop rule for each witness;
+  - B2 over the witnesses that ran, with each witness's mean weights and a claim line;
+  - S6's entry rule, with `counted` and `printed_only`.
+- `run.py`:
+  - `pilot` skips a stopped witness's B2 arm;
+  - `summarize` reads every entry from both decision files;
+  - `combine --c-results C --b-results B --out DIR` builds one folder (stage 0 and cell C's arms
+    from `C`; stage 0b and cell B's arms from `B`) and summarizes both cells, so S6 is computed by
+    code (review 3, m4). It refuses folders whose stage 0 decisions differ, a source holding the
+    other cell's arms, and an `--out` that is a source.
+- **The declared combining step.** It is run by the thread after both pilots end, not by a
+  runner. With the two results branches checked out as separate worktrees `C` and `B`, it runs
+  `run.py combine --c-results C/rows/X130/a3-pilot/results --b-results
+  B/rows/X130/a3-pilot/results --out rows/X130/a3-pilot/results-combined`. Then `git add -f` the
+  output on the plans branch. `results-combined/SOURCES.txt` names both sources.
+
 Choices the code makes that the sections above leave open:
 
 - **The clip** is the user's fit's recorded `g_bounds`. A fit of the arm's pipeline on the real
@@ -1089,6 +1349,37 @@ CPU-minutes. At that scale the readings and the decision mean nothing: every ent
 draws. The smoke checks the code paths only: stop-rule evaluation, resume (a rerun skipped all 12
 stage-0 tasks), the blind note (set for P-ok and the stress arms, not for P-ok2), the fallback
 paths, and the gate tables.
+
+**Smoke (rev A3-5).** `run.py smoke` now runs stage 0b too. It finished with exit 0: 40 tasks
+(12 for stage 0, 3 for stage 0b, 25 for the pilot), every record `status: ok`, and no failed refits.
+It took 225 s of wall time and about 4.7 CPU-minutes, on a machine another job was sharing.
+P-ok3's stage 0b sample carried no blind note. A restart-path check ran in a scratch folder:
+
+- `decide0b`, on stage 0's real records plus smoke-scale stage 0b records, kept the two P-qg
+  entries as recorded.
+- With stage 0b's decision set to GO by hand, `pilot --cells B` ran only the 8 cell B arms.
+- `summarize --cells B` wrote `gates-B.json`, with S6 waiting for cell C.
+
+**Smoke (rev A3-6).** `run.py smoke` now runs both witnesses in stage 0b, and ends by splitting its
+folder into a cell C folder and a cell B folder and running `combine`. It finished with exit 0:
+
+- 44 tasks (12 for stage 0, 6 for stage 0b, 26 for the pilot), every record `status: ok`, and no
+  failed refits;
+- 192 s of wall time and about 6.2 CPU-minutes;
+- every Super Learner record carries its weights. P-ok3's basis member took 0.86 to 0.96 of the
+  weight. P-ok4, P-ok2 and P-ok put 0.81 to 0.93 on the quadratic logistic.
+
+A restart-path check ran in a scratch folder, on stage 0's real records and smoke-scale stage 0b
+records:
+
+- `decide0b` applied each witness's rule.
+- With the decision set by hand to cell B GO, P-ok3 GO and P-ok4 STOP:
+  - `pilot --cells B` ran 8 arms without `B-P-ok4`;
+  - the summary's B2 rested on P-ok3, with the claim narrowed.
+- With P-ok3's entry SE-ratio interval set inside the band and P-ok4's set across 0.85, S6 counted
+  P-ok3 and listed P-ok4's count as printed.
+- `combine` of a cell C folder (stage 0's real decision, C GO) and that cell B folder summarized
+  both cells. Its S6 rested on the C and B counts whose entries lie inside the band.
 
 ## 7. Evidence behind this plan (sketches, not declared pilots)
 
@@ -1298,6 +1589,119 @@ to 0.28, is an upper bound (review 2, m2). An attribute-residualized `U_n`, afte
 product with `(e - g)`. In the engine's stress arm, where main terms is selected, the TMLE reading
 is 0.00, and the plug-in line reads -0.19 against a real-law +0.47.
 
+### 7.4 Why P-ok2 failed entry on L2 at `n = 4000` (rev A3-5)
+
+The scripts and records are in `rows/X130/a3-sketch/rev5/`:
+
+- `oracle.py`: oracle learners and the remainder diagnostics;
+- `probe_b.py`: the swap probe, with variant sets `diagnosis`, `candidates` and `outcome`;
+- `screen_g.py`: the propensity screen;
+- `entry_cand.py`: the candidates' entry screens;
+- the `analyze_*.py` readers and the `*.jsonl` records.
+
+They took about 4.5 CPU-h on a 4-core machine that another job was sharing.
+
+**The swap probe.** The probe refitted the first 203 of stage 0's 2000 entry draws, with the same
+seeds and fit seeds. Its P-ok2 fits reproduce the recorded estimates exactly. Each draw was then
+refitted with one nuisance swapped.
+
+Each fit records its second-order remainder against the true law, from the cross-fitted initial
+fits and the clipped `g_hat`:
+
+`r2 = mean((g_hat - g)((Q1_hat - Q1)/g_hat + (Q0_hat - Q0)/(1 - g_hat)))`
+
+SD units are P-ok2's entry SD, 0.0223. A paired difference with P-ok2 on the same draw is precise
+even where a variant's own bias is not.
+
+| variant | outcome | propensity | RMSE of `g_hat` | RMSE of `Q1_hat`, `Q0_hat` | mean `r2` (SD) | minus P-ok2, paired (SD) | implied bias (SD) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P-ok2 | P-ok's Super Learner | depth-2 booster, 100 rounds | 0.116 | 0.060, 0.059 | +0.126 ± 0.026 | 0 | +0.157 (stage 0) |
+| selected class | same | pairwise logistic | 0.034 | same | +0.005 ± 0.013 | -0.136 ± 0.078 | +0.02 |
+| true `g` | same | the law's `g` | 0 | same | +0.004 ± 0.001 | -0.135 ± 0.073 | +0.02 |
+| true `Q` | the law's `Q` | booster | 0.116 | 0 | 0 | -0.150 ± 0.032 | +0.01 |
+| L1 basis | P-qg's outcome | booster | 0.116 | 0.029, 0.021 | -0.006 ± 0.019 | -0.159 ± 0.023 | -0.00 |
+
+The ± figures are 95% half-widths. "Implied bias" is stage 0's +0.157 plus the paired difference.
+
+**Diagnosis: a rate product.** An underfit propensity meets a misspecified outcome.
+
+- **The remainder accounts for the bias.** P-ok2's mean remainder is +0.126 SD. Replacing either
+  nuisance with a good one moves the estimate down by 0.135 to 0.159 SD and leaves a remainder of
+  about 0.
+- **The booster is badly underfit.** At rate 0.1, 100 depth-2 rounds cannot reach L2's extreme
+  propensities (L1 shares them):
+  - where `g < 0.05` (mean 0.028) it predicts 0.075;
+  - where `g > 0.95` (mean 0.973) it predicts 0.927;
+  - its RMSE, 0.116, is 3.4 times the selected class's 0.034, and no better than main terms (0.115).
+- **The outcome Super Learner on binary data is not the cause by itself.** With the selected class
+  or the true propensity it reads about +0.02 SD. Its RMSE, 0.06, is twice the correct basis's. The
+  error comes from L2's step at `W4 > 0.3`, which the quadratic logistic member cannot fit, and
+  from the trees' noise.
+- **Why it shows at `n = 4000`.** The product is second order, but it does not shrink fast enough:
+  in SD units a fixed product grows like `sqrt(n)`. That is why P-ok2 entered on L1 at
+  `n = 1000` (+0.116) and failed on L2 at `n = 4000` (+0.157).
+- **The short SE is a separate, smaller effect.** P-ok2 read 0.887 at entry. Over 203 draws the
+  booster variants read 0.89 to 0.92 and the good-propensity variants 0.91 to 0.97. The probe's
+  intervals are about ±0.09, so it does not locate the cause. Entry does not gate the SE ratio, and
+  P-ok2's coverage interval, [0.890, 0.916], was inside its band. The entry failure is the bias
+  interval's upper end, 0.201.
+
+**The propensity screen** used 20 fresh L2 samples at `n = 4000` (seeds from 9,600,000). The
+selection library's pairwise member had RMSE 0.032 and was selected in all 20.
+
+| propensity | RMSE | mean where `g < 0.05` (true 0.028) | where `g > 0.95` (true 0.973) | ties with the selected member | z against it, minimum |
+| --- | --- | --- | --- | --- | --- |
+| booster, 100 rounds (P-ok2) | 0.117 | 0.075 | 0.927 | 0 of 20 | 6.8 |
+| booster, 500 rounds | 0.090 | 0.033 | 0.965 | 0 of 20 | 3.9 |
+| booster, early stopping (up to 1000 rounds) | 0.100 | 0.057 | 0.944 | 0 of 20 | 5.0 |
+| depth-3 booster, 300 rounds | 0.101 | 0.033 | 0.965 | 0 of 20 | 5.8 |
+| additive splines | 0.117 | 0.061 | 0.943 | 0 of 20 | 6.3 |
+| MLP, 32 units | 0.072 | 0.061 | 0.938 | 0 of 20 | 1.9 |
+
+No flexible propensity outside the selected class comes near the pairwise member's error at
+`n = 4000`. Trees cannot fit the logistic-linear tails, and the boosters that reach the tails
+overfit them. A paired probe on 100 of stage 0's draws (`probe_b.py`, set `candidates`) showed
+this:
+
+- The 500-round and depth-3 boosters read SE ratios of 1.47 and 1.68, and coverage 0.99. They
+  would fail the SE ratio confidently and sit at coverage's upper edge.
+- The early-stopped booster kept the SE (0.99), but its remainder was still +0.092 ± 0.030 SD.
+
+**On the outcome side**, a flexible learner without the law's class did no better. On one draw, a
+spline-and-pairs logistic had RMSE 0.065, and P-ok's library with it added had 0.057. This was not
+pursued. An outcome library that holds the law's class removes the systematic error, as the
+selection library does for the propensity.
+
+**The entry screens** used `R = 600` on fresh seeds (9,700,000 + `j`, `j < 600`), with every
+candidate on the same draws, read by `band_readings` as at entry.
+
+| candidate | draws | bias (SD) | SE ratio | coverage | mean `r2` (SD) | at `R = 600` |
+| --- | --- | --- | --- | --- | --- | --- |
+| P-ok's Super Learner, early-stopped booster | 600 | +0.063 [-0.017, +0.143] | 0.979 [0.923, 1.037] | 0.927 [0.903, 0.946] | +0.091 | enters |
+| **P-ok3**: P-ok's library plus the basis member, P-ok2's booster | 600 | +0.008 [-0.072, +0.088] | 0.894 [0.845, 0.945] | 0.918 [0.893, 0.939] | +0.032 | enters |
+| P-qg's outcome, P-ok2's booster (reference) | 60 | -0.100 [-0.353, +0.153] | 0.974 [0.821, 1.156] | 0.950 [0.861, 0.990] | +0.003 | |
+
+On their 60 shared draws, P-ok3 minus the reference was +0.032 ± 0.008 SD (paired). An MLP candidate ran 42
+draws before the shared machine forced a cut: bias +0.006 [-0.30, +0.31], mean remainder +0.100 SD.
+It was not pursued.
+
+**The choice.** P-ok3 keeps P-ok2's propensity, which is never near a tie, and changes the outcome
+library only. It tracks the basis-only reference closely, and its remainder, +0.032 SD, is a
+quarter of P-ok2's. Its SE ratio, 0.894, is short like P-ok2's 0.887: the booster propensity
+carries that, as the probe above suggests. Entry does not gate the SE ratio. S6 counts B2's SE-ratio
+confident fails against the cap, and P-ok2's ten cell B samples had none.
+
+- **The early-stopped-booster pipeline** entered at `R = 600`, and it carries a remainder of about
+  0.09 SD. Rev A3-5 called its `R = 2000` entry "marginal". That was wrong (review 3, m3): the expected
+  interval is about [+0.02, +0.11], and entry fails with probability about 0.03. Its bias would
+  grow at larger `n`, but that concerns the later study, not cell B. A3-5 left it as a reserve.
+  A3-6 declares it as P-ok4, the second B2 witness (section 6).
+- **The basis-only reference** is valid by double robustness, but it duplicates P-qg's outcome
+  learner, so it adds no flexible-outcome case.
+
+Timing: interleaved serial fits on 4 L2 draws at `n = 4000`, two each, took a median of 2.68 s for
+P-ok2 and 2.71 s for P-ok3.
+
 ## 8. The later study (outline; declared only for the types whose pilot gates pass)
 
 `learner-assessment-reassignment` follows the refuter-calibration pattern, with the design review
@@ -1310,18 +1714,18 @@ disjoint block per gated pipeline.
   - Rules: G1 to G4 at the study's `O`. The false-alarm caps are recomputed from the binomial for
     each `O`, so that P(pass) is at least 0.9 at a rate of 0.03.
 - **Cell R2, binary verdicts**, on L2 at `n = 4000`.
-  - P-mis O = 30, P-qg O = 60, P-ok2 O = 80. P-ok2 gets O = 80 because this is the binary cell's
+  - P-mis O = 30, P-qg O = 60, P-ok3 and P-ok4 O = 80 each (rev A3-6). Each witness gets O = 80 because this is the binary cell's
     only gated size.
   - Rules: B1 to B4, with caps recomputed as in R1.
   - Printed at `n = 1000` and `2000`: P-mis and P-qg, O = 30 each. B5's rule applies to P-qg at
     `n = 1000`. These rows give the docs their size sentence.
-- **Cell R3, the SE-ratio verdict.** P-ins, O = 30 on L1 at `n = 1000`, plus the P-ok2 and P-qg
+- **Cell R3, the SE-ratio verdict.** P-ins, O = 30 on L1 at `n = 1000`, plus the witnesses' and P-qg's
   SE-ratio counts from R1 and R2, under S6's rule. It runs only if the pilot kept the SE-ratio
   verdict.
 - **Cell R4, controls.** (c1) on every gated cell, and (c2) on R1's cells.
 - **Printed:**
   - P-mis's mean-reading fraction (G4 and B4), with its interval, for each cell;
-  - fidelity: P-ok's and P-ok2's readings against their direct simulations, with no rule;
+  - fidelity: P-ok's and the witnesses' readings against their direct simulations, with no rule;
   - the reference-effect correlation and P-qg's drift with `n` on L2.
 - **Publication policy** `"reporting"`. A red cell follows the red-cell procedure.
 - **Budget.** P-ok2 is taken as about 3 s per fit on L1 at `n = 4000` (2.5 s was measured on L2);
@@ -1332,11 +1736,11 @@ disjoint block per gated pipeline.
   | R1, `n = 1000` | P-ok2 O = 80 | 17 |
   | R1, `n = 4000` | P-ok2 O = 40 | 13 |
   | R1, both sizes | P-mis, P-qg, (c1) | 2 |
-  | R2, `n = 4000` | P-ok2 O = 80 | 22 |
+  | R2, `n = 4000` | P-ok3 and P-ok4, O = 80 each | 45 |
   | R2, all sizes | P-mis, P-qg, (c1), printed sizes | 2 |
   | R3 | P-ins | 3.3 |
   | | entry and selection | 3 |
-  | | **total** | **about 62** |
+  | | **total** | **about 85** |
 - **CI.** The study's tests join the tier lists (`tests/tiers.py`) and `tests/ci-budget.json`. The
   validation grid row is recomputed from committed artifacts.
 
@@ -1362,11 +1766,17 @@ disjoint block per gated pipeline.
        propensity-shaped for binary ones.
     5. Arm-specific noise is not kept.
   - It states the study's measured rates, each labelled with the law, the size and the library:
-    - P-mis's confident-fail share, and P-ok2's and P-qg's false-alarm shares, with their
+    - P-mis's confident-fail share, and the witnesses' and P-qg's false-alarm shares, with their
       intervals, on L1 (`n = 1000` and `4000`) and on L2 (`n = 4000`);
     - P-mis's mean-reading fraction;
     - for binary outcomes, the detection share at `n = 1000`, `2000` and `4000`, as the size at
-      which binary readings start to separate on L2.
+      which binary readings start to separate on L2;
+    - which B2 witnesses the binary claim rests on (P-ok3, the class-holding case; P-ok4, the
+      flexible case; or only one, if stage 0b stopped the other).
+  - It reports the pilot's finding on learner choice (rev A3-6, red-cell record): a flexible
+    pipeline with a shallow fixed-round booster as its propensity (P-ok2) was biased by +0.16 SD on
+    L2 at `n = 4000`, through the product of its two nuisance errors. A pipeline can be invalid on
+    the real law without being misspecified in the usual sense.
   - It cites Advani et al. (sources.md [12]) on the limits of empirically calibrated simulations,
     with sec. 3.2.1 and 3.2.2 for this design's own limits.
 - **`validation-methods.md`** gets a technical section:
@@ -1474,24 +1884,11 @@ disjoint block per gated pipeline.
   - the resolution sentence goes into the scope sentence and the docs;
   - `cate` stays refused for binary outcomes;
   - the reference-effect correlation and P-qg's drift are printed.
-
-**Written on the recommended option; Eric's card is open.**
-
-- **Q4, binary outcomes.** Eric has a card asking whether yes/no outcomes should show a confident
-  fail when the data support one. The plan follows the recommended option. Every outcome type
-  reports a confident fail and never a pass, with no binary-specific readings-only rule, subject to
-  cell B's gates.
-
-  *Switch: binary readings only* (Eric's earlier choice, option A of 2026-12-02 02:45Z). Binary
-  outcomes print their readings with places and no verdict, and `passed` is `None` for them. In the
-  pilot, cell B's gates B1 to B5 become printed rows, and stage 0 runs for cell C only. B2's P-ok2
-  arm drops to O = 10, which saves about 5.6 CPU-h. Stage 0 drops cell B's entry runs and
-  samples, which saves about 4.4 CPU-h. Stage 0 then comes to about 3.3 CPU-h and the pilot to
-  about 18. The family is then cell C's: 0.91 at assumed rates, 0.66 pessimistic, 0.47 predictive
-  before stage 0, and 0.72 after a clean one. Under the switch, `design.py` would declare the
-  printed arms; that is a fresh declaration, made before stage 0 runs. In the study, R2 becomes a printed cell
-  with P-ok2 at O = 10. The binary detection-by-size rows still run, so a later revisit for large
-  binary data sets has its evidence.
+- **Q4, binary outcomes** (Eric, 2026-12-02 06:08Z). Every outcome type reports confident fails
+  and never a pass, so yes/no outcomes get fails, subject to cell B's gates. This is what A3-3 and
+  A3-4 were written on. *Historical note:* A3-3 and A3-4 kept Eric's earlier choice (readings only
+  for binary outcomes, option A of 02:45Z) as a switch, costed at about 3.3 CPU-h for stage 0 and
+  18 for the pilot. The decision retires the switch, and nothing in the design depends on it.
 
 **Design calls made here:**
 
@@ -1514,7 +1911,9 @@ disjoint block per gated pipeline.
   set after seeing review 1's samples, this plan's checks and the binary research, all reported in
   full.
 - **Q5, name.** `reassignment`, with `ReassignmentLaw`.
-- **Q7, study size.** P-ok2 is O = 40 on L1 at `n = 4000`, and O = 80 in L2's single gated cell.
+- **Q7, study size.** P-ok2 is O = 40 on L1 at `n = 4000`, and P-ok3 and P-ok4 are O = 80 each in
+  L2's single gated cell. The study enters its L1 `n = 4000` witness first: P-ok2's product bias grows like
+  `sqrt(n)` in SD units (section 7.4), and it read +0.116 SD at `n = 1000`.
 - **Q8, library.** Discrete selection over the fixed four plus "yours". The stress arms measure
   the cost of a library without the real class.
 
@@ -1525,12 +1924,22 @@ disjoint block per gated pipeline.
    30 and 5 of 60 the assumed-rate figures are 0.95 and 0.70, at CP upper bounds of 0.265 and
    0.184. Review 2 agreed with keeping the stricter caps, and so does this plan. Raising them after
    seeing these numbers would look like tuning.
-2. **P-ok2.** Stage 0 settles it first (section 6). On L1, review 2's direct simulation points to a
-   healthy witness. On L2 at `n = 4000` it is unknown. If a type stops, a reserve witness is
-   declared then, under a fresh declaration, before any gated fit.
+2. **The cell B witnesses.** P-ok2 entered on L1 and failed on L2 at `n = 4000` (stage 0). That
+   failure is recorded as a finding under the red-cell procedure (section 6). P-ok3 (the
+   class-holding case) and P-ok4 (flexible on both sides) replace it, through stage 0b. A witness
+   that stage 0b stops is not replaced, and B2's claim narrows to the other one. No further swap is
+   allowed without a stage 0b reading.
 3. **The frozen-outcome bootstrap.** A shipped version needs a fitted outcome law, and its gain on
    L2 at `n = 1000` is at most 0.17 to 0.28 (an oracle bound). It is not in A3. Whether it becomes
    a later row is for the thread.
+4. **Two B2 witnesses** (design call, review 3 M1 option (a)).
+   - P-ok3's outcome library holds L2's class. It passes by double robustness, and it certifies only
+     the class-holding case.
+   - P-ok4 holds neither class, and certifies the realistic flexible case at a remainder of about
+     0.09 SD.
+   - B2 needs both, at the cost of the binary type's predictive figure: 0.53 instead of 0.66.
+   - Option (b), P-ok4 printed only with a narrowed claim, was the cheaper alternative. It was not
+     taken.
 
 ## 12. Sources
 
