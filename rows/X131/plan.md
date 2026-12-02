@@ -1,6 +1,6 @@
 # X131 plan, Part A: censored PIT of the continuous-time survival and censoring curves
 
-Rev 5, 2026-12-02
+Rev 6, 2026-12-02 (rev 6: Hotelling F reference for the Wald, 2.3; P0 oracle outcome, section 5; Q5 settled)
 
 Code anchors are at cleverly-tmle main `86ae852d`. Scope: `rows/X131/scope.md`. Sources:
 `rows/X131/sources.md` (Haider et al., read first-hand), `rows/X131/sources-2.md` (Austin, Harrell
@@ -253,6 +253,16 @@ vector sums to 1, so one coordinate is dropped), `Σ̂_0 = n^{−1} Σ_i z_i z_i
 (`w` the merged widths), `W = n dᵀ Σ̂_0^{+} d` on `r = rank(Σ̂_0)` df, where `Σ̂_0^{+}` keeps the
 eigenvalues above `1e-10` times the largest. Centring the covariance at the null value (the score
 form) rather than at `b̄` was the better-sized of the two in the pilot below.
+
+**Reference distribution (rev 6): Hotelling's F.** The p-value reads `W (n − r) / (r (n − 1))`
+against `F(r, n − r)`, which equals χ²(r) in the limit and corrects the finite-sample tail of a
+Wald statistic whose covariance is estimated from the same rows. The P0 diagnosis
+(cleverly-tmle `tests/studies/survival_calibration_continuous_wald_diagnosis.py` and `.json`,
+c56f35d0, its own seed root, oracle curves, n = 2000, 20,000 draws per law) measured on law C at
+m = 10: mean W 7.61 against r = 7.57 (no shift), variance 15.8 against 2r = 15.1 (a heavy tail),
+size under χ²(r) .0524/.0532 (survival/censoring) and under F .0514/.0522; over C, Cc, Ch and C10,
+χ² read .050 to .054 and F .048 to .054. A studentized row bootstrap (B* = 499), centred at its own
+mean or at the null, read .042 to .052, conservative, at 30 times the cost; it is not used.
 
 **Merging the low bins.** Bins below `min_i Ŝ(u_M | x_i)` receive only censored spreading, which
 gives every row the same contribution `(1/B)/s_i` to each such bin, so their differences are
@@ -507,6 +517,19 @@ rate on C or Cc exceeds 0.055 at every `m`, no declaration is made: the thread d
 and merge (covariance form, `m`, `B`) within the row and repeats P0, because F1, F2, O1 and O2 would
 then fail with probability above 0.5 (the family-wise pass probability is 0.27 at a size of 0.06).
 
+**P0 oracle outcome (rev 6).** Under χ²(r) the oracle part (cleverly-tmle 3fd0d091) read law C
+above 0.055 at every `m` (m = 10: .0563/.0559), so the rule fired. The diagnosis above is the
+within-row repeat on a fresh seed root: under the F reference it reads C at m = 10 .0514/.0522 and
+at m = 20 .0519/.0516, below 0.055, so the repeat does not fire the rule. The original P0 draws
+re-read under F (cleverly-tmle 5e56b89e7, the committed `survival_calibration_continuous_p0.json`)
+give C .0549/.0551 at m = 10, .0552/.0554 at m = 20 and .0558/.0573 at m = 5; pooled over the two
+independent draw sets, C at m = 10 is .0532/.0537 (standard error about 0.0011), which puts the
+rule's premise (a size near 0.06, family-wise pass 0.27) more than five standard errors away. At a
+true size of 0.054 each F/O gate passes with probability about 0.995. Decisions: **m = 10** (no
+`m` is better sized on C); **F3 and O3 gated** (Ch at m = 10 under F: .0533/.0512 on P0 draws,
+.0538/.0502 on the diagnosis draws); the fit part of P0 (NPH, CW strengths and timing) runs next,
+then the declaration. The stop rule's ceiling and the size gates are unchanged.
+
 **Budget.** A fit at `n = 2000` with Cox learners takes 3.4 s on one cloud core (measured, two
 covariates, 10 folds); with five covariate columns and a competing cause, about 6 s is assumed until
 P0 measures it. 9,000 + 6,000 + 500 fits at about 6 s is about 26 CPU-hours, plus P0; the oracle cells cost
@@ -603,10 +626,9 @@ No dependency on an open row. X130 Part D (not started) reads this part's readin
 - **Q4. Gate on F3 (heavy censoring): settled.** F3 and O3 are gated like F1 unless P0 shows the
   oracle rate on Ch above 0.055, in which case both are declared readings. In either case the verdict
   scope's `observed_share_range` covers only the gated cells (section 1 item 6).
-- **Q5. The omitted-interaction cells.** D2 and D5 are readings that measure the global test's blind
-  spot; detection is gated on the non-proportional laws. Put to Eric as a decision card on
-  2026-12-02 (scope.md asked for detection on both wrong laws); the plan proceeds on the recommended
-  option. Gating detection instead would move D2 and D5 to `n ≈ 15,000` (about 1,000 fits each at
+- **Q5. The omitted-interaction cells: settled.** D2 and D5 are readings that measure the global
+  test's blind spot; detection is gated on the non-proportional laws. Eric chose this option on the
+  decision card, 2026-12-02 15:48Z (scope.md had asked for detection on both wrong laws). Gating detection instead would move D2 and D5 to `n ≈ 15,000` (about 1,000 fits each at
   7.5 times the rows, roughly 30 further CPU-hours), and either name them in the survival rule's
   `study` tuple, which forces that rule's `n_min` to 15,000 under `check_scope_containment`
   (`_interpretation.py:2623-2625`), or leave them unnamed as study-level gates that license

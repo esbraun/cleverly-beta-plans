@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: implementation reviewed clean (impl-review-2.md); study driver and design test on the branch (3fd0d091); P0 oracle run tripped the plan's stop rule on law C (0.056 at every m); diagnosis of the Wald calibration running (chi-square vs F vs studentized bootstrap).
+- State: implementation reviewed clean; study driver and design test on the branch. P0 oracle tripped the stop rule under chi-square; diagnosis done; the Wald now reads Hotelling's F (b266f2be7) and the P0 oracle summary is re-read under F (5e56b89e7). Plan rev 6 records both; its narrow review is running. Separate bug fix: Cox `converged_` flag at the iteration cap (cleverly-tmle branch `claude/cox-converged-fix`, b56e3dc38), review running, then PR.
 - Thread: "Add survival nuisance calibration (X131)" (cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr).
 - Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
 - Open PRs: none.
-- Running jobs: none.
-- Open decisions: Eric card 2026-12-02: omitted-interaction cells as blind-spot readings (recommended) vs gated at n~15,000 vs dropped; plan proceeds on the recommendation.
-- Next step: pick the calibration from the diagnosis, revise the plan (2.3) if it changes, repeat P0 oracle, then fit part of P0 and the study design review.
+- Running jobs: none (reviews of plan rev 6 and the Cox fix run in this thread).
+- Open decisions: none (Eric chose blind-spot readings for D2/D5, 2026-12-02 15:48Z).
+- Next step: remediate the rev 6 review; open and merge the Cox fix PR; then the P0 fit part (brief `rows/X131/brief-p0.md`, runner thread via the coordinator), the declaration and the study design review.
 
 ## Log
 
@@ -40,3 +40,8 @@ One dated entry per step, newest last.
   - Timing: clean smoke 60 fits in 44 s wall at 4 jobs (~4,900 fits/h on this machine); per fit per worker 2.7 s mean (C 3.2, Cc 4.9, Ch 1.6, C10 1.3, NPH 3.1, CW 2.1). P0 ≈ 1.5 CPU-h of fits + minutes of oracle; declared run ≈ 15 CPU-h (plan assumed 26).
   - Brief draft `rows/X131/brief-p0.md` (held until the stop-rule question is decided).
   - Open: (1) stop rule fired on C; diagnose (Wald small-sample size ~0.055 at n=2000 on true curves) before a declaration; (2) registration needs a primary phase for the shared driver (X130 used a sanity row) or a driver variant; (3) the family-wise pass is 0.89 at a true size of 0.0555 and 0.85 at 0.056.
+- 2026-12-02: Wald calibration diagnosis (coordinator request; cleverly-tmle c56f35d0, `tests/studies/survival_calibration_continuous_wald_diagnosis.py` + `.json`, own root 2026120241, oracle draws n=2000; 20,000 draws for chi2/F, the first 5,000 for the bootstraps, B*=499). Rates at 5% (survival / censoring): C m10 chi2 .0524/.0532, F .0514/.0522, boot .0422/.0434, boot-null .0438/.0442; C m20 chi2 .0529/.0524, F .0519/.0516, boot .0436/.0416, boot-null .0470/.0420; Cc chi2 .0539/.0536, F .0522/.0527, boot .0476/.0420, boot-null .0492/.0432; Ch chi2 .0541/.0521, F .0538/.0502, boot .0426/.0470, boot-null .0440/.0510; C10 chi2 .0534/.0496, F .0529/.0479, boot .0512/.0440, boot-null .0520/.0460. On C (m10): mean W 7.61 vs r 7.57 and 6.10 vs 6.08; var W 15.8 vs 2r 15.1 and 12.9 vs 12.2 (+4-6%); chi2 at 1% .0125/.0120, at 10% .1021/.1016: no mean shift, a slightly heavy tail. Three independent 20k oracle runs on C at m10, survival: .0541, .0563, .0524 (pooled .0543). Cost per reading: shipped 0.7 ms, bootstrap 20 ms.
+  Cox `converged_` cause, corrected: not the halving test. At the maximum the summed score floors near 1.7e-8 (rounding of ~5,000 event terms), above the absolute `_SCORE_TOL = 1e-10` (cox.py:50, test at :329), and the Newton step (~4e-12) stays above `_STEP_TOL * (1 + max|beta|)` (1e-12, cox.py:53, test at :336), so the loop accepts zero-gain steps for all 100 iterations. Repro: seed 7, n=5000, 4 covariates (5 of 36 seed/n pairs fail). Smallest fix: compare the score to `_SCORE_TOL` times the event count.
+- 2026-12-02: Eric chose blind-spot readings for the omitted-interaction cells (card, 15:48Z); Q5 settled.
+- 2026-12-02: Wald reference switched to Hotelling's F (`W (n - r) / (r (n - 1))` on `F(r, n - r)`), cleverly-tmle b266f2be7; diagnosis script now computes its chi-square column directly. P0 oracle part rerun on the same seeds under F (5e56b89e7): C m5 .0558/.0573, m10 .0549/.0551, m20 .0552/.0554; Cc m10 .0525/.0544; Ch m10 .0533/.0512; C10 m10 .0529/.0495. The summary's `stop_rule` still reads stop on these draws; the diagnosis (fresh root, F) reads C m10 .0514/.0522; pooled C m10 .0532/.0537. Plan rev 6 (2.3 reference paragraph, section 5 "P0 oracle outcome", Q5) proceeds with m = 10 and F3/O3 gated; narrow review running.
+- 2026-12-02: Cox `converged_` fix on cleverly-tmle `claude/cox-converged-fix` (b56e3dc38, off main): a fit that takes all 100 Newton steps is converged when max|score| < 1e-10 per event (`_SCORE_TOL_PER_EVENT`); coefficients unchanged (flag only), so no study moves. Repro test in `test_cox_blocks.py` with a mutation; `test_cox_entry.py` mutation also patches the new constant. A first version that scaled the main score test changed stopping points (failed 3 tests asserting score < 1e-9) and was dropped. Targeted cox/survival/refit tests pass (37 + 420 + 827 incl. earlier run). Review running.
