@@ -1,7 +1,8 @@
 # X54 plan, part (l): interval floors for the other estimates of the floor families
 
-Rev 6, 2026-12-02 (rev 6 adds 5.7, cell moments in place of per-draw rows, and re-declares the
-S-l1 budget; nothing else changes)
+Rev 6.1, 2026-12-02 (rev 6 and 6.1: 5.7, where the verdicts run and what is committed; the S-l1
+budget in 5.1 and 5.6; the pilot outputs in 3.2 and 5.0; test 17 in 4; review 6 in
+`plan-review-6.md`)
 
 cleverly-tmle base `69f2ff1e7` (main). Every `file:line` below is at that commit. Roadmap:
 `docs/roadmap.md` X54 row (l) (line 1256), the owner rows `X54-cluster-floor` and
@@ -765,7 +766,7 @@ measurements, not theory.
   reads named, never inferred from the design width.
 - **`tests/studies/few_cluster_point_estimands.py`** (+ `_properties.py`), **`few_cluster_
   longitudinal_designs.py`** (+ `_properties.py`), **`few_cluster_longitudinal_msm.py`** (+
-  `_properties.py`): `StudyRecord`s, pilots writing `pilot-*.csv` as the arm-mean studies do, new
+  `_properties.py`): `StudyRecord`s, pilots writing the outputs of 5.7 (rev 6.1), new
   slugs and named seed streams (`stream_seed(STUDY, ...)`, with a `rerun` stream for 5.0's at-cap
   rule), `--shard` support for all three, `DIFFERENTIAL_BUDGET`,
   `SYNTHETIC_MODULES`/`UNCOMMITTED_MODULES` registration, tier entries in `tests/tiers.py` within
@@ -1031,13 +1032,19 @@ catches it.
     `with_components`, as `_estimates` composes them) equal the package's `reference="always"`
     rows to `1e-12` in estimate, SE and interval.
 15. **Post-run.** Each table entry equals `kind_floor` or `transfer_floor` recomputed from the
-    committed rows; every red is owned (5.5); any other red raises.
+    committed summary (5.7: S-l1 to S-l3 commit summaries and moments, not every per-draw row);
+    every red is owned (5.5); any other red raises.
 16. **Confirmation readings and defect check.** The readings of 5.1 on constructed hit counts: at
     3,000 draws and 112 cells a cell with 2,633 covered draws fails Holm's first step and one with
     2,634 does not (`confirm_power.txt`), the Holm steps after the first on a constructed set, and
     the adequate and inconclusive readings at the 99% lower end. The defect check's recomputation
     (the cluster sandwich from the stored curves) equals the package SE to `1e-10` on 20 smoke
     draws per configuration, and a mutation that drops one cluster's sum fails.
+
+17. **Moment record** (rev 6.1, 5.7): the five fast-suite checks of 5.7 on S-l1's committed record
+    (artifact tier, measured time added to `tests/ci-budget.json`), and their unit witnesses on
+    constructed cells and on 20,000 rows of part (k)'s `few-cluster-floor-tmle` read through
+    `read_row_columns` (check 2's 0.005 agreement on that sample's light cells).
 
 ## 5. Studies
 
@@ -1120,7 +1127,8 @@ catches it.
   below its kind's floor is held by `X54-estimand-floor`; one at or above it is a defect suspect.
 - **Policy** `reporting`, declared before any run. Pilots: 400 draws per cell on the `pilot`
   stream, at every ladder count, before the declaration; a pilot cell's figures feed the design
-  test only. Pilot per-draw CSVs are kept in `diag/` and summarized by script, never printed.
+  test only. The pilot writes the outputs 5.7 declares into `diag/l-pilot2/` (summary, moments and a
+  compact per-draw file for the regime and learned-rule cells), summarized by script, never printed.
 
 ### 5.1 S-l1: `few-cluster-point-estimands`
 
@@ -1360,9 +1368,12 @@ catches it.
     and the learned-rule fits about 9 s with their harness refits. That is about 845 CPU-h at
     R = 8,000, above the 800 line. The row thread keeps every cell (cutting the `DRTMLE`
     projection or options would drop measured kinds for cost, which the project rules do not
-    allow) and **re-declares 900 CPU-h** for the property run, plus pilot 42, primary 3 and
-    confirmation 2 (done): 945 CPU-h in all. A smoke re-projection above 1,125 (1.25 times)
-    returns to the row thread.
+    allow: "pick the option that is best on theoretical and statistical merits, never a cheaper
+    one") and **re-declares 900 CPU-h** for the property run, plus pilot 42, primary 3 and
+    confirmation 2 (done): 945 CPU-h in all, including each of about 170 shard processes'
+    one-time truth integrals (about 45 CPU s each, 2 CPU-h). Eric is asked to confirm the raise
+    (study budgets of this size are his to size); the pilot proceeds meanwhile. A smoke
+    re-projection above 1,125 (1.25 times) returns to the row thread.
 
 ### 5.2 S-l2: `few-cluster-longitudinal-designs`
 
@@ -1506,93 +1517,120 @@ catches it.
  **Declared 3,520 CPU-h**,
   re-projected from the smoke and pilot, returning above 4,400.
 
-### 5.7 Storage and verdicts from cell moments (rev 6)
+### 5.7 Storage: verdicts computed in shards, cell moments as the committed record (rev 6.1)
 
-**Why.** S-l1 has 3,217 (configuration, option, law, count) combinations and about 32,600
-estimate cells (one replicate of shard 0 of 40, 17 draws, wrote 3,262 rows over the four arms).
-At R = 8,000 the per-draw rows the part (k) studies commit would be about 1.04 billion rows; at
-part (k)'s density (`few_cluster_floor_tmle`, 139 MB for 6.3 million rows) that is about 20 GB,
-against a 2.4 GB repository whose largest study is 577 MB. The pilot alone (400 draws) would be
-52 million rows, about 1 GB, too large for `diag/`. S-l2 and S-l3 are larger. The fast suite's
-bootstrap recomputation over that many rows would also exceed every `tests/ci-budget.json` group
-(part (k)'s 29 million rows already need the two allowances this row owns). Per-draw rows cannot
-be the committed record of these studies.
+**Why.** S-l1's `grid()` has 3,217 (configuration, option, law, count) combinations, about 28,000
+estimate cells and about 130,000 arm cells (one replicate of shard 0 of 40, 17 draws, wrote 3,262
+arm rows). At R = 8,000 the per-draw arm rows the part (k) studies commit would be about 1.04
+billion, about 23 GB at part (k)'s density (`few_cluster_floor_tmle`: 139 MB for 6.3 million
+rows), against a 2.4 GB repository whose largest study is 577 MB. The pilot alone (400 draws)
+would be 52 million rows, about 1 GB. S-l2 and S-l3 are larger. Per-draw rows cannot be the
+committed record of these studies.
 
-**What a run writes.** Every rule of 5.0 reads a cell through sums over its draws, except the two
-bootstrap intervals (the positive's SE ratio and the control's paired ratio). So each shard writes,
-per estimate cell, additive **moments** of its draws, and the study's record is their sum over
-shards. Per estimate cell (one row, not one per arm), with $e = \hat\psi - \psi$ the error against
-the draw's truth (the per-draw truth for the learned-rule kinds), $s_c$ the cluster SE and $s_i$
-the IID SE of the same fit:
+**Rev 6 replaced the rules' bootstrap by moments; review 6 showed that this re-implements the
+whole shared summary** (the failure accounting's worst-case fills, B1; a dozen published columns,
+m1; the bias set, m2) and that the delta method and the registered percentile bootstrap part by
+up to 0.11 in cells with heavy-tailed standard errors (M1). Rev 6.1 keeps the registered rules
+and code unchanged and moves where they run:
 
-- *counts*: draws requested, lost, withheld (by trigger), and per arm the hit count over every
-  draw (a withheld or lost draw is a miss, as now);
-- *bias set* (draws with a finite estimate, the set the shared summary reads now): $n_b$,
-  $\sum e$, $\sum e^2$;
-- *positive shown set* (not withheld, finite positive $s_c$, `pf.shown_mask`): $n_p$, $\sum e$,
-  $\sum e^2$, $\sum e^3$, $\sum e^4$, $\sum s_c$, $\sum s_c^2$, $\sum s_c e$, $\sum s_c e^2$;
-- *paired set* (both arms shown): $n_q$, $\sum s_i$, $\sum s_i^2$, $\sum s_c$, $\sum s_c^2$,
-  $\sum s_i s_c$;
-- the reported diagnostics' half-width sums, and $\min$ and $\max$ of the truth.
+- **Shards by draw key, not by draw index.** A draw key is a (law, option, count); every
+  configuration fits every draw of it, so a key holds every draw of each of its cells. A shard
+  takes whole keys (all R replicates), packed by the pilot's measured per-key CPU (greedy,
+  largest first, target 5.6 CPU-h). A key whose projected cost exceeds 8 CPU-h splits into
+  replicate halves on two shards, each writing its per-draw rows to the runner's local disk, and a
+  merge step on one runner summarizes the key from both halves.
+- **The registered summary runs inside the shard**, on the shard's complete per-draw rows of its
+  cells: `summarize_cells`, the failure accounting of `few_cluster_rule(shown_only=True)` and
+  `few_cluster_reference_verdicts`, with the study's `StudyRecord` margins. Every bootstrap draws
+  from `stream_seed(record, family, cell)`, a function of the cell alone, so a cell's summary is
+  the same whichever shard computes it. Each shard writes its cells' rows of `properties.csv`,
+  `property-failure-accounting.csv` and `property-failures.csv`; the record is their
+  concatenation (cells are disjoint across shards; a test checks that every declared cell appears
+  exactly once). Floors, routes and every key-level reading read the concatenated summary, as for
+  part (k).
+- **The shards also write the cell moments** (`property-moments.parquet`, by block) and the
+  **audit block** (`property-audit-rows.parquet`: the arm rows of replicates 0 to 99 of every
+  cell, every column `arm_row` writes plus `kind`, `package_kind`, `follow_share`, `fallbacks`;
+  parts under 75 MB, about 13 million arm rows, about 300 MB in four or five parts; if the
+  smoke's measured size exceeds 400 MB the block drops to replicates 0 to 49, declared before the
+  run). The full per-draw rows stay on the runner and are deleted after the shard's outputs are
+  pushed; a regeneration reproduces them from the declared seeds.
 
-Each shard sums its draws in replicate order in float64; the record adds the shard sums with
-`math.fsum`, so the totals do not depend on the shard count beyond the last bit, and every test
-compares them with a relative tolerance of `1e-12`.
+**The moments** are checks, not verdicts. Per estimate cell and block, additive sums and extrema
+over the kept rows of the positive arm (`t_reference`, $s_c$) and the control arm
+(`iid_t_control`, $s_i$), with $e = \hat\psi - \psi$ against the draw's truth: the requested,
+kept, lost and non-finite-estimate counts; per arm the `withheld == 0` count, the shown count,
+the covered and rejected counts and the shown half-width sum (every arm the fit writes, five for
+in-sample and stacked fits with `wang_inflated`, five for fold-evaluated fits with
+`t_j_minus_2_reference`); $\sum e$, $\sum e^2$, $\min e$, $\max e$, $\sum\hat\psi$, $\sum\psi$ over
+kept rows; on the positive shown set $n$, $\sum e^k$ ($k \le 4$), $\sum s_c^k$ ($k \le 4$, after
+subtracting a declared per-cell reference, the block-0 mean of $s_c$), $\sum s_c e$,
+$\sum s_c e^2$, $\min s_c$, $\max s_c$; on the paired set $n$, $\sum s_i^k$, $\sum s_c^k$ ($k \le 4$,
+shifted likewise), $\sum s_i s_c$; and a replicate checksum ($\sum$ id and $\sum$ id² as
+integers). Sums accumulate exactly (each float added as an integer mantissa at a fixed exponent
+into a Python integer, review 6 m4), so totals are order- and shard-independent and compare
+exactly; derived quantities compare at `rtol=1e-10` with `atol = 1e-12 ×` the cell's empirical SE.
 
-**Verdicts from moments**, declared before the pilot:
+**Fast-suite checks** (test 17, artifact tier, declared now):
 
-- G1 (all-draw coverage, exact Clopper-Pearson 99% lower end) and G2 (the Student interval of the
-  mean error inside 0.25 empirical SD) read only counts, $n_b$, $\sum e$ and $\sum e^2$: they are
-  the shared summary's own numbers, not approximations.
-- The positive's SE ratio $r = \bar s_c / \mathrm{sd}(e)$ on the positive shown set takes the
-  delta-method interval on the log scale,
-  $\log r \pm z_{0.995}\,\hat\sigma$, with
-  $n\hat\sigma^2 = \hat\sigma_s^2/\bar s_c^2 + (\hat m_4/\hat v^2 - 1)/4 - \widehat{\mathrm{cov}}(s_c, (e-\bar e)^2)/(\bar s_c \hat v)$,
-  where $\hat v$ and $\hat m_4$ are the second and fourth central moments of $e$, all from the sums
-  above (the spread is of errors, which equals the spread of estimates at a fixed truth and is
-  the right spread at a per-draw truth; `se_ratio_interval(truth_varies=False)` read estimates).
-- The control's paired ratio $\bar s_i / \bar s_c$ on the paired set takes the delta-method
-  interval on the log scale with
-  $n\hat\sigma^2 = \hat\sigma_i^2/\bar s_i^2 + \hat\sigma_c^2/\bar s_c^2 - 2\hat\sigma_{ic}/(\bar s_i \bar s_c)$.
-- Clause 1, clause 2, the two-shown-draws condition, the zero-SE withholding and every threshold
-  are unchanged. Only the interval method of the two ratios changes, from a percentile bootstrap
-  to the delta method. Both are first-order correct; at 8,000 draws the delta-method ends differ
-  from the bootstrap's by the bootstrap's own Monte Carlo error (checked below). The sizing of 5.0
-  priced those ratios through their normal standard errors already, so R and the predicted floors
-  do not move.
-- These are the rules' implementation for S-l1 to S-l3, in one function beside
-  `few_cluster_reference_verdicts` (`few_cluster_moment_verdicts`), not a change to the shipped
-  part (k) studies, whose committed verdicts stay as registered.
+1. *G1 and G2 from moments.* Every cell's coverage, its exact interval, the all-draw and shown
+   coverage, the rejection rate, the bias, its Student interval, the margin, the standardized bias
+   and `bias_equivalent` recomputed from `property-moments.parquet` equal the committed
+   `properties.csv` at the tolerance above; a cell with a non-finite estimate fails G2 as now.
+2. *Ratio ends against the delta method.* In every cell whose SE sample kurtosis (either arm) is
+   at most 20, the committed bootstrap upper ends of the positive SE ratio and the control's paired
+   ratio lie within 0.005 of the log-scale delta-method ends computed from the moments (review 6
+   measured at most 0.002 on part (k)'s 155 such cells). This catches a summary that does not
+   belong to its moments. Cells above the flag are listed with their count and compared on verdict
+   only where their committed end lies farther from its threshold than 0.15.
+3. *Audit block.* The block-0 moments recomputed from `property-audit-rows.parquet` equal the
+   committed block-0 moments exactly; the checksums equal those of $\{0,\dots,R-1\}$ minus the
+   listed lost ids; every declared cell appears once in the summary.
+4. *Lost fits.* A lost fit is written per fit; the module declares the estimand list of each
+   (configuration, option, law), pinned against the step-3 probe, and the lost draw is added as
+   lost to every one of its cells; the accounting's lost counts equal the moments'.
+5. *Mutation witnesses.* Replacing $s_i$ by $s_c$ in a constructed cell's moments makes check 2
+   fail on the control; multiplying every $s_c$ by $a$ multiplies the delta end of the SE ratio by
+   $a$ and divides the paired end by $a$ to `1e-12`; for each learned-rule kind, replacing the
+   per-draw truth by its cell mean in the audit rows changes $\sum e^2$ by more than `1e-6`
+   relative (and the audit rows show $\mathrm{Var}(\psi_n) > 0$).
 
-**Checks** (fast tier, test 14, declared now):
+**Heavy-tailed SEs** (review 6 M1). In cells with SE kurtosis above 20 (near-singular fits giving
+rare SEs hundreds of times the mean, seen at 6 to 10 clusters in part (k)), neither the registered
+bootstrap nor the delta method holds the ratios' level (plasmode one-sided misses 0.13 to 0.28 at
+8,000 draws). The rule is unchanged; the evidence page and the red reading mark such cells
+"control clause readings unreliable (heavy-tailed SE)", and the moments publish each arm's SE
+kurtosis and $\max s/\bar s$. A change of the rule for those cells is not part of this row.
 
-1. *Agreement on registered data.* From the committed per-draw rows of
-   `few-cluster-floor-tmle` and `few-cluster-arm-means`, the moments reproduce every cell's
-   coverage, bias and G2 fields to `1e-12`; the delta-method SE-ratio and paired-ratio upper ends
-   lie within 0.01 of the committed bootstrap ends in every cell; and the moment verdict equals the
-   committed verdict in every cell whose committed deciding end lies more than 0.01 from its
-   threshold (the test lists the others and their count).
-2. *Coverage of the delta interval.* A simulation of known ratio (lognormal SEs correlated with
-   the errors, 2,000 sets of 400 and of 8,000 draws) covers the true ratio at least 0.985 of the
-   time at 99%.
-3. *Mutation witnesses.* Replacing $s_i$ by $s_c$ makes every control fail clause 1; scaling $s_c$
-   by 1.3 makes clause 2 fail on every cell; dropping the per-draw truth (using the law mean) moves
-   the learned-rule cells' bias, so the cell's error moments must be the per-draw ones.
-4. *Additivity.* The moments of a run split into 1, 3 and 40 shards agree to `1e-12`.
+**Spread of errors.** For the learned-rule kinds (per-draw truth) the SE ratio's spread is of
+errors, as `summarize_cells` reads with `truth_varies_by_replicate`; S-l1 passes
+`truth_varies=True` to `few_cluster_reference_verdicts`, `paired_positive_se_clause` and
+`_family_readings`' `shown_se_ratio` through one new keyword (default unchanged, so part (k)'s
+records do not move). At a fixed truth the two readings are equal.
 
-**Audit block.** The record also commits the per-draw rows of replicates 0 to 99 of every cell
-(about 3.3 million estimate rows, one per estimate with $\hat\psi$, $\psi$, $s_c$, $s_i$, both
-degrees of freedom and the withheld trigger; parquet parts under 75 MB), and the shards write the
-moments of that block separately (`block` 0, and 1 for the rest), so the fast suite recomputes
-block 0's moments from its rows and checks them exactly, and every verdict reads blocks 0 and 1
-summed. The primaries' rows (3,000 draws each) are committed whole. The remaining per-draw rows
-are not kept; a regeneration reproduces them from the declared seeds.
+**Pilot.** The pilot shards the same way and writes, into `diag/l-pilot2/`, the same summary
+files and moments, plus a compact per-draw file for the regime, stochastic and learned-rule cells
+only (cell code, replicate, follow share, treated share, constant-rule flag, trigger, SE-zero flag;
+about 4 million rows, about 30 MB), which test 13's percentiles, medians and witness read
+(review 6 M3 (b)). Test 13 reads every other pilot figure from the pilot summary.
 
-**Pilot.** The pilot writes the same moments and its block 0 (replicates 0 to 49) into `diag/`;
-the design test reads the pilot's moments.
+**Shared machinery** (review 6 M4). These studies commit no `property-replicates.parquet`. The
+regeneration path is the module's own `main` (declared run, `--output`, `--jobs`, `--fresh`
+only), which writes and the manifest hashes `properties.csv`, the accounting files,
+`property-moments.parquet` and the audit parts. `StudyRecord` gains `record_kind="moments"`; every
+shared entry point that reads `property-replicates.parquet` (the fast-suite property recompute,
+`verification.py` subsets, `interval_audit.screen_row`, `red_cells`, the band and asymmetric
+tools) branches on it to test 17 or refuses it with a message naming the moment record; none
+falls back to reading the audit block as the cell. The interval-audit disposition of S-l1 to S-l3:
+screened on the audit block, with the reason recorded.
 
-**Not changed.** Laws, cells, seeds, R, thresholds, sizing, keys and floors. The S-l2 and S-l3
-modules use the same moments and function.
+**Checkpoints.** A shard writes its finished keys' outputs (summary rows, moments, audit rows) as
+it goes, atomically, and resumes after the last finished key; within a key it checkpoints its
+per-draw rows every 1,000 replicates to local disk. Runners push finished keys' outputs to the
+brief's branch at least hourly.
+
+**Not changed.** Laws, cells, seeds, R, thresholds, sizing, keys, floors and every rule. The
+S-l2 and S-l3 modules use the same layout.
 
 ### 5.4 Declared consequences (fixed before the runs)
 
@@ -1630,10 +1668,12 @@ By `guide/studies.md` "Where a study runs", re-estimated in each brief from the 
 rate. Cloud runners have about 4 cores, so about 4 CPU-h per wall hour.
 
 - **Confirmation** (2 CPU-h): one process, local or one cloud runner, first.
-- **S-l1** (945 CPU-h, rev 6): sharded by draw index (every shard reads every configuration of
-  its draws, so shards balance); 160 single-process shards of about 5.6 CPU-h, four at a time per
-  4-core runner; eight runners, five waves of about 6 h, about 30 h. Cloud. The pilot (42 CPU-h,
-  16 shards) runs first on two runners, about 6 h.
+- **S-l1** (945 CPU-h, rev 6.1): sharded by draw key (5.7), packed from the pilot's per-key
+  timings into about 160 single-process shards of about 5.6 CPU-h, four at a time per 4-core
+  runner; eight runners (more than the default four: needs the coordinator's agreement, else
+  four runners and ten waves, about 60 h), five waves of about 6 h, about 30 h. Cloud. The pilot
+  (42 CPU-h, 16 shards packed by the module's per-key timing estimate) runs first on two runners,
+  about 6 h.
 - **S-l2** (1,520 CPU-h): sixteen shards by family, mechanism and design group, about 95 CPU-h and
   24 h each; two waves on eight runners, about 48 h. The local rate measured for queue item 63
   (about 16 CPU-h per hour) gives about 95 h plus the queue. Cloud.
