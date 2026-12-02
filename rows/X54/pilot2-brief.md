@@ -20,8 +20,9 @@ uv sync --extra dev
 git clone https://github.com/esbraun/cleverly-beta-plans ../plans
 cd ../plans && git checkout -B claude/x54-l-pilot2-<A or B> origin/main && cd ../cleverly-tmle
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.
-OUT=../plans/rows/X54/diag/l-pilot2
+OUT=$(cd .. && pwd)/plans/rows/X54/diag/l-pilot2
 SCRATCH=$HOME/x54-pilot2-scratch   # per-draw rows; never committed
+export OUT SCRATCH
 ```
 
 ## Run (runner A: SHARDS="0 1 2 3 4 5 6 7"; runner B: SHARDS="8 9 10 11 12 13 14 15")
