@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-02 | R1 | Nested Riesz engine and initial catalog | #973 | 5d75a56 |
 | 2026-12-02 | X94 | PyTorch training core in the optional extra `cleverly[torch]` and the Deep LTMLE joint learner; no nuisance learner (Eric 11-30) | #927, #934, #943, #953, #969, #976 | c4e2ef2 |
 | 2026-12-02 | P1 | EP learner compositions: the compositions the shipped refusals name, and the EP rule interval with a declared sieve or learner | #701, #738, #750, #757, #773, #971, #975 | cc0585c |
 | 2026-12-02 | X129 | Nuisance-learner policy: labels and studies stop certifying nuisance learners; users judge theirs with library tools (Eric 11-29) | #933, #938, #941, #954, #958, #959 | 0f97470 |
