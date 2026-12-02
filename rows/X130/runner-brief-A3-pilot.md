@@ -8,6 +8,9 @@ tools") with the command and its output.
 The design is `rows/X130/plan-A3.md` rev A3-4, section 6. Every declared quantity is in
 `rows/X130/a3-pilot/design.py`.
 
+Cell B's restart after stage 0 (rev A3-5) has its own brief, `runner-brief-A3-cellB-restart.md`, on
+its own results branch. Nothing in this brief changes for cell C.
+
 ## Estimates
 
 | stage | tasks | CPU-h | wall on 4 cores |

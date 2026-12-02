@@ -1,4 +1,4 @@
-"""Stage 0 decision and pilot gates for the X130 A3 pilot (plan-A3.md rev A3-4, section 6).
+"""Stage 0 decision and pilot gates for the X130 A3 pilot (plan-A3.md rev A3-5, section 6).
 
 Mechanical: reads the JSONL checkpoints and applies the declared rules in ``design.py``.
 """
@@ -65,24 +65,56 @@ def entry_readings(recs, law):
                 se_ratio_inside=ratio.inside, entered=bool(b.inside and cov.inside))
 
 
-def stage0(folder, expected_draws, expected_samples):
-    data = load(folder)
-    entries = {}
-    for e in D.ENTRY:
+def _entries(data, entries, expected_draws):
+    out = {}
+    for e in entries:
         recs = data.get(e["name"], {})
         law = D.CELLS[e["cell"]][0]
         rd = entry_readings(recs, law)
         draws = sum(len(r["psi"]) + len(r["errors"]) for r in recs.values())
-        entries[e["name"]] = dict(complete=draws >= expected_draws, attempted=draws, readings=rd)
-    s0 = {}
-    for a in D.STAGE0:
+        out[e["name"]] = dict(complete=draws >= expected_draws, attempted=draws, readings=rd)
+    return out
+
+
+def _samples(data, arms, expected_samples):
+    out = {}
+    for a in arms:
         recs = data.get(a["name"], {})
         good = ok(recs)
         fails = [r["index"] for r in good if r["readings"]["fail"]["bias"] or r["readings"]["fail"]["coverage"]]
-        s0[a["name"]] = dict(complete=len(recs) >= expected_samples, samples=len(recs), ok=len(good),
-                             refused=[r["index"] for r in recs.values() if r.get("status") != "ok"],
-                             confident_fails=len(fails), failing_indices=fails,
-                             rows=[_row(r) for r in good])
+        out[a["name"]] = dict(complete=len(recs) >= expected_samples, samples=len(recs), ok=len(good),
+                              refused=[r["index"] for r in recs.values() if r.get("status") != "ok"],
+                              confident_fails=len(fails), failing_indices=fails,
+                              rows=[_row(r) for r in good])
+    return out
+
+
+def stage0b(folder, s0res, expected_draws, expected_samples):
+    """Stage 0b's stop rule for the binary type (rev A3-5): the new witness's entry and samples, with
+    stage 0's P-qg entries on L2 kept as recorded."""
+    data = load(folder)
+    entries = _entries(data, D.ENTRY0B, expected_draws)
+    for name in D.STAGE0_ENTRIES_KEPT["B"]:
+        entries[name] = dict(s0res["entries"][name], source=" (stage 0, kept)")
+    s0 = _samples(data, D.STAGE0B, expected_samples)
+    reasons = []
+    complete = all(e["complete"] for e in entries.values()) and all(x["complete"] for x in s0.values())
+    for name, e in entries.items():
+        rd = e["readings"]
+        if rd is None or not rd["entered"]:
+            reasons.append(f"{name} fails entry (bias or coverage interval not inside its band)")
+    for name, x in s0.items():
+        if x["confident_fails"] >= D.STAGE0_STOP_FAILS:
+            reasons.append(f"{name} has {x['confident_fails']} confident fails (stop at {D.STAGE0_STOP_FAILS})")
+    decision = {"B": "INCOMPLETE" if not complete else ("STOP" if reasons else "GO"), "B_reasons": reasons,
+                "C": s0res["decision"]["C"], "C_reasons": ["from stage 0; not rerun"]}
+    return dict(entries=entries, stage0=s0, decision=decision)
+
+
+def stage0(folder, expected_draws, expected_samples):
+    data = load(folder)
+    entries = _entries(data, D.ENTRY, expected_draws)
+    s0 = _samples(data, D.STAGE0, expected_samples)
     decision = {}
     need = {"C": ["entry-C-P-ok2", "entry-C-P-qg"], "B": ["entry-B-P-ok2", "entry-B-P-qg", "entry-L2s-P-qg"]}
     for cell, names in need.items():
@@ -160,7 +192,7 @@ def pilot(folder, decision):
     if decision.get("B") == "GO":
         d = detect("B-P-mis", "B", D.G_DETECT_MIN, D.B4_MIN)
         g["B1"] = dict(d, passed=d["detect_pass"]); g["B4"] = dict(d, passed=d["keep_pass"])
-        x = fa("B-P-ok2", D.G_OK2_MAX); g["B2"] = dict(x, passed=x["pass_"])
+        x = fa("B-P-ok3", D.G_OK2_MAX); g["B2"] = dict(x, passed=x["pass_"])  # rev A3-5 witness
         x = fa("B-P-qg", D.G_QG_MAX); g["B3"] = dict(x, passed=x["pass_"])
         x = fa("L2s-P-qg", D.B5_MAX); g["B5"] = dict(x, passed=x["pass_"])
         c1 = detect("B-P-mis-main", "B", D.G_DETECT_MIN, D.B4_MIN)
@@ -168,7 +200,11 @@ def pilot(folder, decision):
         qg = get("B-P-qg")
         out["printed"]["c2_B_plain_fails"] = _fails(qg, ("bias_plain", "coverage_plain"))
     s6_parts = [g[k]["se_ratio_within_cap"] for k in ("G2", "G3", "B2", "B3") if k in g]
-    out["S6"] = dict(passed=bool(g.get("S6_Pins", {}).get("passed", False) and all(s6_parts)))
+    if "S6_Pins" in g:
+        out["S6"] = dict(passed=bool(g["S6_Pins"]["passed"] and all(s6_parts)))
+    else:  # a cell B only summary: S6 needs cell C's P-ins arm, read from the summary of both cells
+        out["S6"] = dict(passed=None, note="needs cell C's P-ins arm (summarize both cells)",
+                         parts_within_caps={k: g[k]["se_ratio_within_cap"] for k in ("B2", "B3") if k in g})
     types = {}
     if "G1" in g:
         types["continuous"] = dict(gates=all(g[k]["passed"] for k in ("G1", "G2", "G3", "G4")),

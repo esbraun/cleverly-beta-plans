@@ -1,4 +1,4 @@
-"""The declared design of the X130 A3 pilot (plan-A3.md rev A3-4, section 6).
+"""The declared design of the X130 A3 pilot (plan-A3.md rev A3-5, section 6).
 
 Everything that decides a result is here: streams, seed blocks, arms, draw counts, bands, gates and
 the stage 0 stop rule. The runner never edits this file.
@@ -32,11 +32,14 @@ FOLDS = 10
 CELLS = {"C": ("L1", 1000), "B": ("L2", 4000), "L2s": ("L2", 1000)}
 
 #: Stream bases. Each stream's seeds lie in [base, base + 100000). No recorded X130 run used
-#: seeds at or above 9,000,000 (rows/X130: review 2 used 8,100,000 to 8,100,600).
+#: seeds at or above 9,000,000 (rows/X130: review 2 used 8,100,000 to 8,100,600). Rev A3-5's probes
+#: (a3-sketch/rev5) used stage 0's entry seeds, read only, and 9,600,000 to 9,700,599, outside
+#: every stream here.
 STREAMS = {
     "a3-entry": 9_100_000,
     "a3-stage0": 9_200_000,
     "a3-pilot": 9_300_000,
+    "a3-stage0b": 9_400_000,  # rev A3-5: cell B's restart (entry and samples of the new witness)
     "a3-smoke": 9_900_000,
 }
 
@@ -55,6 +58,10 @@ BLOCKS = {
     "B-qg": 5_000,
     "L2s-qg": 6_000,
     "L2s-mis": 7_000,
+    "B-ok3": 8_000,  # rev A3-5: B2's witness, replacing B-ok2 (never run)
+    # stage 0b (stream a3-stage0b): entry draw j uses seed base + offset + j
+    "e0b-B-ok3": 0,
+    "s0b-B-ok3": 10_000,
     # entry direct simulations (stream a3-entry): draw j uses seed base + offset + j
     "e-C-ok2": 0,
     "e-C-qg": 10_000,
@@ -106,7 +113,7 @@ PILOT = [
     arm("C-P-mis-main", "C", "P-mis", "C-mis", 30, mode="main", role="c1"),
     # cell B: L2, n = 4000
     arm("B-P-mis", "B", "P-mis", "B-mis", 30, role="B1,B4"),
-    arm("B-P-ok2", "B", "P-ok2", "B-ok2", 30, role="B2"),
+    arm("B-P-ok3", "B", "P-ok3", "B-ok3", 30, role="B2"),  # rev A3-5: P-ok2 failed entry on L2
     arm("B-P-qg", "B", "P-qg", "B-qg", 60, role="B3"),
     arm("B-P-mis-nopair", "B", "P-mis", "B-mis", 10, mode="nopair"),
     arm("B-P-qg-nopair", "B", "P-qg", "B-qg", 10, mode="nopair"),
@@ -115,6 +122,16 @@ PILOT = [
     arm("L2s-P-qg", "L2s", "P-qg", "L2s-qg", 30, role="B5"),
     arm("L2s-P-mis", "L2s", "P-mis", "L2s-mis", 30),
 ]
+
+#: Stage 0b (rev A3-5): cell B's restart after P-ok2 failed entry on L2 at n = 4000 in stage 0.
+#: The new witness P-ok3 enters by direct simulation, then runs 10 reassignment samples. Stage 0's
+#: P-qg entries on L2 (both sizes) stand. Cell C is not rerun.
+ENTRY0B = [dict(name="entry0b-B-P-ok3", cell="B", pipeline="P-ok3", block="e0b-B-ok3")]
+STAGE0B = [arm("s0b-B-P-ok3", "B", "P-ok3", "s0b-B-ok3", 10, role="stage0b")]
+#: The stage 0 entries that stand for the binary type in stage 0b's decision.
+STAGE0_ENTRIES_KEPT = {"B": ["entry-B-P-qg", "entry-L2s-P-qg"]}
+#: The gated false-alarm witness of each type, by cell.
+WITNESS = {"C": "P-ok2", "B": "P-ok3"}
 
 #: Which outcome type each cell's arms belong to, for the stage 0 decision.
 TYPE_OF_CELL = {"C": "C", "B": "B", "L2s": "B"}

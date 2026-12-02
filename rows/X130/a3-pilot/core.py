@@ -1,6 +1,6 @@
 """The reassignment construction, the pipelines and the readings, for the X130 A3 pilot.
 
-This is a self-contained research implementation of plan-A3.md rev A3-4, sections 2.1 to 2.4. It
+This is a self-contained research implementation of plan-A3.md rev A3-5, sections 2.1 to 2.4. It
 needs no change to cleverly: it uses cleverly-tmle's public estimation API and the study laws in
 ``tests/studies/_learner_assessment_laws.py`` at the commit in ``design.CLEVERLY_COMMIT``.
 
@@ -76,9 +76,21 @@ def _p_ok2(binary, n, seed):
     return outcome, g
 
 
+def _p_ok3(binary, n, seed):
+    """Cell B's witness (rev A3-5): P-ok2's booster propensity, with P-ok's outcome Super Learner
+    library plus P-qg's outcome learner (L1's basis) as a third member."""
+    from cleverly import SuperLearner
+
+    library = list(L._p_ok(binary, n, seed)[0].library) + [("basis", _p_qg(binary, n, seed)[0])]
+    outcome = SuperLearner(library=library, n_folds=3, random_state=seed)
+    _, g = _p_ok2(binary, n, seed)
+    return outcome, g
+
+
 PIPES = dict(L.PIPELINES)
 PIPES["P-qg"] = L.Pipeline("P-qg", _p_qg, cross_fit=True)
 PIPES["P-ok2"] = L.Pipeline("P-ok2", _p_ok2, cross_fit=True)
+PIPES["P-ok3"] = L.Pipeline("P-ok3", _p_ok3, cross_fit=True)
 
 ESTIMANDS = {"ate": ATE, "att": ATT, "ey1": lambda: CounterfactualMean(treatment=1)}
 
