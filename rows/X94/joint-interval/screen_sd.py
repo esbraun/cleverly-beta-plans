@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, "/home/user/cleverly-tmle")
 warnings.simplefilter("ignore")
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.preprocessing import FunctionTransformer, PolynomialFeatures, StandardScaler
 import cleverly.longitudinal.joint as joint_module
 from cleverly.learners.torch import TDTransformer
 from cleverly.longitudinal import LTMLE
@@ -22,12 +22,27 @@ data = frame.drop(columns=[*study.TRUE_G, *study.WRONG_G, *study.RETENTION])
 law, noise = study.law_q(frame)
 
 
-def poly2():
-    return make_pipeline(PolynomialFeatures(2, include_bias=False), StandardScaler(), QuasiBinomialGLM())
+def node_and_baseline(x):
+    """The baseline W1..W3 and the node's own covariate L_t: the history's first three and last
+    columns (`LongitudinalData.history_names`)."""
+    return x[:, [0, 1, 2, -1]]
 
 
-def fit(initial, grid=None):
-    kw = dict(outcome_learner=poly2(), pseudo_learner=poly2()) if initial == "stack" else {}
+def poly2(select=True):
+    steps = [FunctionTransformer(node_and_baseline)] if select else []
+    return make_pipeline(*steps, PolynomialFeatures(2, include_bias=False), StandardScaler(), QuasiBinomialGLM())
+
+
+LIBRARIES = {
+    "poly2": lambda: poly2(True),          # S: degree 2 in (W, L_t), the declared library
+    "poly2hist": lambda: poly2(False),     # degree 2 in the whole history (overfits late nodes)
+    "main": lambda: QuasiBinomialGLM(),    # main terms in the whole history (JSm)
+}
+
+
+def fit(initial, grid=None, library="poly2"):
+    make = LIBRARIES[library]
+    kw = dict(outcome_learner=make(), pseudo_learner=make()) if initial == "stack" else {}
     est = LTMLE(study.REGIMENS, reference=study.REFERENCE, horizons=study.HORIZONS,
                 n_folds=study.N_FOLDS, joint_learner=TDTransformer.full_path_ensemble(),
                 joint_initial=initial, random_state=seed, **kw)
@@ -61,6 +76,9 @@ def report(label, res, secs):
 
 
 with study.shared_networks():
-    for label, initial, grid in (("JI", "network", None), ("JS", "stack", None), ("JS0", "stack", np.array([0.0]))):
-        t0 = time.time()
-        report(label, fit(initial, grid), time.time() - t0)
+    t0 = time.time()
+    report("JI", fit("network"), time.time() - t0)
+    for library in LIBRARIES:
+        for label, grid in (("JS", None), ("JS0", np.array([0.0]))):
+            t0 = time.time()
+            report(f"{label}:{library}", fit("stack", grid, library), time.time() - t0)
