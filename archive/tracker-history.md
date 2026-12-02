@@ -460,6 +460,15 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X129 (closed 2026-12-02)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 110 | X129 Nuisance-learner policy: labels and studies stop certifying nuisance learners; users judge theirs with library tools (Eric 11-29) | closed 2026-11-30: PR 1 (#933, #938), PR 2 (#941), PR 3 (#954), PR 4 (#958, follow-up #959). Status `guide/x129-plan.md` section "Status and handoff" | thread "Assess dropping nuisance-learner support studies" | none |
+
+- 2026-11-29 23:4x: X129 (nuisance-learner support policy) opened as row 110 for Eric's assessment request; assessment `guide/x129-assessment.md` awaits his decision.
+- 2026-11-30 00:xx: X129 plan rev 5 after four Opus reviews; PR 1 implementation next.
+
 ### Fix-18 (closed 2026-12-02)
 
 | order | row | status | owner | next step |
