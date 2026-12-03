@@ -963,7 +963,7 @@ regenerated in the X132 PR. Before the run, `read` (`:364`) records `report._fam
 `rule_covers` (`:381-383`) uses it, so the `covered` column and the finding share one critical value.
 Expected: `warning_rate` cells lower (more conservative) and still pass,
 `fixed_band` controls unchanged (they read pooled slopes), `power` cells near 1. Cost: 70,000
-three-fold fits at `n = 2000`, about 1.6 CPU-hours at 0.08 s; budget 4. The primaries (`replicates.parquet`)
+three-fold fits at `n = 2000`, about 0.5 CPU-hours at a measured 0.025 s per fit plus read (study review, N2); budget 4. The primaries (`replicates.parquet`)
 use 1.959964 and are not rerun. If a cell turns red, the red-cell rule applies and the plan's family
 decision (2.8) is not revisited to pass it.
 
