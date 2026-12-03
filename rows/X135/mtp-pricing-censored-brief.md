@@ -39,18 +39,37 @@ Start each long command in the background with output to a log outside the repo,
 foreground every few minutes with one short status line (process alive, last log line). Never end
 your turn mid-run. After a restart, resume as described under each stage.
 
+## Stage 0: the cloud-built inputs (added after the first attempt)
+
+The first attempt (2026-12-03, ckpt f5fd1650) stopped on `RefitDrift`: the laptop's subject refit
+of `censored_ltmle_tau3` replicate 2 differs from the committed row by 6.1e-9 (guard 1e-9). The
+inputs (re-drawn samples with the subject's ratios) are therefore built in the cloud, where every
+one of the 2,000 refits reproduces the committed row, and the laptop only runs R on them. The
+driver reuses a cache's inputs when its `reference-inputs.json` names the same paired keys and
+mutation; it writes no refit then.
+
+```
+CK=<a second worktree of cleverly-tmle on branch claude/project-thread-nybilo-ckpt at 6c0f632d or later>
+for c in cache-none cache-drop_censoring_factor cache-swap_censoring_factors cache-full; do .venv/bin/python $CK/x135-mtp-inputs/assemble.py $CK/x135-mtp-inputs/$c $O/$c; echo $c $?; done
+```
+
+Each must print `rebuilt N files` and exit 0 (a sha256 mismatch exits 1: stop and report). Never
+reuse one of these caches for another mutation or run than its name says, and never pass `--fresh`.
+
 ## Stage 1: smoke (three short runs, the plain one first)
 
 ```
-O=<a new directory outside the repo>; mkdir -p $O
-CLEVERLY_X77_MUTATION=none .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-none > $O/smoke-none.log 2>&1; echo $?
-CLEVERLY_X77_MUTATION=drop_censoring_factor .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-drop > $O/smoke-drop.log 2>&1; echo $?
-CLEVERLY_X77_MUTATION=swap_censoring_factors .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-swap > $O/smoke-swap.log 2>&1; echo $?
+O=<a new directory outside the repo, the same as in stage 0>
+CLEVERLY_X77_MUTATION=none .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-none --cache $O/cache-none > $O/smoke-none.log 2>&1; echo $?
+CLEVERLY_X77_MUTATION=drop_censoring_factor .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-drop --cache $O/cache-drop_censoring_factor > $O/smoke-drop.log 2>&1; echo $?
+CLEVERLY_X77_MUTATION=swap_censoring_factors .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-swap --cache $O/cache-swap_censoring_factors > $O/smoke-swap.log 2>&1; echo $?
 ```
 
-The first builds the image. **If any log shows `RefitDrift`**, stop at once and report the log
-tail: the laptop's subject refit does not reproduce the committed fit, so its ratios would fail G1
-on `lmtp`'s account; the X135 thread decides (inputs built in the cloud). If the build or the R
+Each log must show `reusing the reference inputs`; if one instead shows `wrote .../... paired
+samples`, the cache was not reused: stop and report.
+
+The first builds the image. **If any log shows `RefitDrift`**, the cache was not reused: stop and
+report the log tail. If the build or the R
 source fails, stop and report the log tail; edit nothing. A mutation smoke is expected to exit
 non-zero with failed parity rows: that is its purpose. Read from each `parity.csv` (columns
 `quantity`, `estimand`, `max_abs_difference`):
@@ -79,7 +98,7 @@ If all three pass, go on to stage 2 without waiting.
 Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X77_MUTATION` unset (or `none`).
 
 ```
-.venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --jobs $J --reference-jobs $J --output $O/ref --cache $O/cache > $O/ref.log 2>&1; echo $?
+.venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --jobs $J --reference-jobs $J --output $O/ref --cache $O/cache-full > $O/ref.log 2>&1; echo $?
 ```
 
 - **Budget.** At the first progress line past 10% of the 2,000 scenario-replicates, project the
@@ -87,9 +106,10 @@ Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X77_MUTATION` unset (or
   CPU-h: stop the run (Ctrl-C, then `docker ps -q --filter ancestor=cleverly-lmtp-crossfit:1.5.4 |
   xargs -r docker rm -f`) and report the projection and the log tail. Do not relaunch without the
   X135 thread.
-- **Resume.** Checkpoints live in `$O/cache`. After a stop, move any untracked files the run wrote
+- **Inputs.** The log must show `reusing the reference inputs`; otherwise stop and report.
+- **Resume.** Checkpoints live in `$O/cache-full`. After a stop, move any untracked files the run wrote
   under `tests/canonical/mtp_pricing_censored/` out of the tree, check `git status -s` is empty, and
-  rerun the same command with a new empty `--output` and the same `--cache`. Push `$O/cache`
+  rerun the same command with a new empty `--output` and the same `--cache`. Push the checkpoint files of `$O/cache-full` (not its inputs)
   checkpoints (files under 50 MB) to `claude/project-thread-nybilo-ckpt` under `x135-mtp-ckpt/` at
   least hourly, from the second worktree.
 - **On success** (exit 0): copy every file in `$O/ref` into `tests/canonical/mtp_pricing_censored/`
