@@ -289,3 +289,6 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   from the plan's "moves to reporting", stated in regenerate.py). Next: implementation review, PR
   A2, merge; keep shard branches until it merges. (a2) stays open on the roadmap for a candidate
   with a derivation and heavy weights.
+- 2026-12-03: implementation review of the no-ship change (4 blockers, 3 majors) remediated; PR A2
+  opened as tmle #987 (CI running). Merge on green, then tell the coordinator and delete the run,
+  pilot and shard branches.
