@@ -1,6 +1,6 @@
 # X139 plan: Cox hazard learner and continuous-time survival engines at 1M rows
 
-Rev 1, 2026-12-03. Base: cleverly-tmle main `628f4134`. Comparison plan under the
+Rev 2, 2026-12-03 (rev 1 reviewed in `plan-review.md`; remediation table in section 10). Base: cleverly-tmle main `628f4134`. Comparison plan under the
 [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Evidence: [survival.md](../../external-review/scaling-review-2026-12-03/survival.md) (C-1 to C-6,
 m-2, m-3), [scope.md](scope.md).
@@ -32,7 +32,7 @@ Ships, in two cleverly-tmle PRs (Eric 2026-11-26: natural groups, few PRs):
 - A3. The continuous-survival memory guard rebuilt from the real working set (C-4, the
   wrong-refusal bug), with a wide-p fixture.
 - A4. The nuisance phase's independent fits run on `n_jobs` threads with every random draw taken
-  first, so results do not depend on `n_jobs` (C-5, m-1).
+  first, so results do not depend on `n_jobs` for the learners listed in 3 (C-5, m-1).
 - A5. Engine standing copies trimmed where they are pure copies (C-3, engine side:
   `engine.py` `column_stack`, `X[train]` per call).
 - A6. The per-column per-unit `np.ptp` loop in `_longitudinal_data.py:268-277` vectorised (m-2).
@@ -56,6 +56,11 @@ the targeted state needs a derivation; (ii) a compiled fused kernel, which needs
 and the review procedure's native-code case. This plan records the assessment and recommends a
 separate design note (open question Q1); it is not deferred work being dropped, it is a design
 that needs theory before code.
+
+**Assessed, unchanged:** m-2's second loop (`longitudinal.py:1123`, a per-visit prefix
+product, O(visits) scalar work: about 5 s at 1e6 units x 5 visits); m-3 bootstrap (replicas stay
+single-threaded by design, `baseline[index]` per worker is one replicate's data) and truncation
+curves (refits are the analysis: each truncation level is a different fit).
 
 **Out of scope:** C-7 and C-8 (discrete-time hazard routes, `SurvivalCTMLE`) belong to X137 and
 X140. No new refusal is added.
@@ -87,78 +92,102 @@ at (5,000, 301).
 Cost: two gemms, `O(n q^2)` flops in BLAS and `O(n q + M q)` memory, against `O(n q^2)`
 elementwise work and `(n, b, q)` temporaries now.
 
-**Cancellation.** `A - B` subtracts two positive semidefinite matrices, as the current
-`s2/s0 - zbar zbar^T` does per event time. Summing `A` and `B` before subtracting can lose more
-digits than per-event subtraction when risk-set means are far from zero relative to within-set
-spread. The design is centred on the fitting rows, so `zbar_e` is near zero early and drifts in late
-risk sets. The witness in 4.2 (a covariate strongly associated with time, so late risk sets have
-`|zbar| >> sd`) bounds the difference; the acceptance tolerance is relative `1e-10` on the
-information and `1e-10` on converged coefficients. If the witness fails that, the fallback is to
-centre each event-time block (accumulate `A` in row blocks ordered by time and subtract `B` per
-the same blocks), which keeps the gemm cost.
+**Where rounding enters.** `A - B` is not a new risk: the base subtracts
+`S2_e/S0_e - zbar zbar^T` per event and sums, so its error is already of order `eps * A`
+(review finding 4). The new source is `H` under delayed entry, a difference of two running sums of
+`d_e/S0_e`; for a row with a short window late in calendar time both are large. Measured in the
+review: 4e-11 relative information difference at n 40,000 with calendar-time entry (1e-14 for
+early entry). The prefix sums are therefore accumulated with compensated (Neumaier) summation, so
+each is within a few ulps of its exact value and the difference's error is bounded by about
+`2 eps C(time_i)`, below the base's own error in its differenced tails (`_at_risk` subtracts two
+uncompensated running sums of `n` terms). A rounding-negative `H` is clamped to zero (a row's
+`H` is a sum of positive terms). Tolerances on entry fixtures come from the pilot in 4.0, not a
+fixed 1e-12.
+
+**What the change moves.** Newton stops where the score is below tolerance or the step is below
+rounding, not at the exact fixed point. On an ill-conditioned information a different path stops at
+another point of a flat valley: the review measured coefficient relative differences of 2.8e-6
+(collinear pair, noise 1e-6) and 3.8e-9 (n 20,000), with fitted hazards and baseline jumps within
+6e-10. Equivalence is therefore stated on what the stopping rule controls: the score at each
+version's final coefficients (both below tolerance), the log partial likelihood (relative
+1e-12), the fitted cumulative hazards and baseline jumps on the fitting rows, and downstream psi,
+SE and influence curves. Coefficients are compared only on well-conditioned fixtures. Discrete
+decisions downstream (the selection's `argmin`, the propensity selection, walk step and halving
+counts) can flip on a knife edge; 5.1 measures that on the registered studies before any claim.
 
 ## 3. Code
 
 ### A1, A2: `src/cleverly/survival/cox.py`
 
-- `CoxHazard.fit` (`cox.py:291-449`): build the design once in time order and standardise it in
-  place: `order = argsort(time, stable)`; `Zt = _design(X[order])` copied once (for
-  `terms="main"` `_design` returns `X` itself, so the sort is the copy); centre and scale in place.
-  `center_` and `scale_` are column means and standard deviations, invariant to the row order up to
-  summation order. The risk sets are built on sorted inputs, so `order` is the identity and
-  `zs = Z[sets.order]` disappears. `entry` is permuted with the rows.
-- `_loglik_parts` (`cox.py:180-215`) is replaced by the A1 form. `S1` at the event times is taken
-  by a reverse block scan: blocks of rows of `_BLOCK_BYTES` (fixed constant, never budget-derived),
-  running sum carried from the end, so memory is one block plus `(M, q)`. `A` accumulates
-  `(Zt[blk] * v[blk, None]).T @ Zt[blk]` over the same fixed blocks. `B = (Zbar * d[:, None]).T @
-  Zbar`. The block size is a constant so results never depend on the memory budget.
-- `_loglik_terms`, `_loglik`, `partial_log_likelihood`, the baseline at the end of `fit`
-  (`cox.py:443-448`) keep their formulas on the sorted design; `_at_risk` and `_tail` stay for
-  `partial_log_likelihood` on unsorted inputs.
-- The final infinite-coefficient test reads `info` and `grad` as before.
-- `select_hazard` (`cox.py:315-410`): `fitted` and `likelihood` currently copy `X[rows]` per
-  member and fold. Compute the full-data sort order once and pass member fits the training rows'
-  positions, so each fold's sorted design is one copy. Memory per fit at most two `n x q` arrays
-  plus one block; time per fit dominated by the gemm.
+- No re-sorting of the design (rev 1's idea is dropped: it would change `center_`/`scale_` in
+  the last bits and the DataFrame indexing path for nothing). `CoxHazard.fit` builds the design
+  once; when `_design` returns a fresh array (interaction) it is standardised in place, and
+  otherwise `_standardize` makes the one copy (`Z - c` then `/= s` in place, bitwise the same
+  values as `(Z - c) / s`). `_design`'s signature stays (`tests/studies/continuous_survival_concrete.py:296`
+  imports it).
+- `_loglik_parts` (`cox.py:180-215`) is replaced by the A1 form, reading rows through the risk
+  sets' `order` and `entry_order` index arrays a block at a time:
+  - `S1` at the event times by a reverse block scan with the carry folded into the block's last
+    row before its cumulative sum, so the additions are those of the base's single running sum
+    (bitwise equal to base `S1` for any block size); with entry, the same scan over rows in entry
+    order, subtracted as today.
+  - `Zbar` formed in place (`S1 /= S0`); `B` accumulated over event blocks of the same byte size,
+    so no `(M, q)` temporary beyond `Zbar`.
+  - `H` from compensated prefix sums of `d/S0` (2), clamped at zero.
+  - `A` accumulated as `syrk(sqrt(r H) * Z_block)` over fixed row blocks (exactly symmetric, half
+    the flops; `scipy.linalg.blas.dsyrk`, upper triangle mirrored).
+  - The block size is the constant `_BLOCK_BYTES`, never budget-derived.
+- `linear_predictor` and `partial_log_likelihood` build the standardised design a block of rows at a
+  time (`_standardized_eta`), so `select_hazard`'s two likelihood calls per member and fold on the
+  outer training rows no longer build `n_train x q` copies. `hazard_factors`' per-call scale rule is
+  kept (one call gives one consistent set of scales).
+- `select_hazard` (`cox.py:315-410`): member fits on inner folds still receive `X[rows]` (an
+  `n x p` copy, freed after the fit); unchanged otherwise.
 
 ### A3: `src/cleverly/survival/_memory.py`
 
 - `COX_FIT = 3 * F8` times `train_size * design_width**2` (`_memory.py:64-68, 452-456`) models
-  arrays that have not existed since the blocked Hessian. Replace it with a linear term:
-  `COX_WORK * train_size * design_width + COX_BLOCK`, where `COX_WORK` counts the arrays of the A2
-  fit (the caller's training copy, the sorted design, the `(M, q)` running sums and `Zbar`, the
-  per-row vectors) and `COX_BLOCK` the fixed block budget. The constant is set from the arrays the
-  code allocates (an allocation count written next to it), then checked by measurement: a
-  `tracemalloc` peak of a Cox fit at (n, q) in {(2,000, 51), (4,000, 201), (2,000, 401)} must be
-  at or below the prediction and above half of it.
-- The `TREATMENT_FIT` term (`_memory.py:72`) is checked the same way at p 200 (the default
-  logistic selection), since a stale term there would refuse equally early.
-- `tests/unit/test_continuous_survival_memory.py`: a wide-p fixture that pins (i) the guard
-  admits the default library at (n 20,000, p 100) and (n 5,000, p 300) under a 13 GiB budget, which
-  it refuses today; (ii) the prediction stays an upper bound of the measured nuisance peak at the
-  three cells above; (iii) a mutation control: the old quadratic term would fail (i).
+  arrays that no longer exist. Replace the nuisance phase with a sum of the arrays the code now
+  holds, each term written next to the line that allocates it:
+  - per concurrent job: the fold's training copy `F8 n_train (p + 1)`, one inner-fold member copy
+    `F8 n_train (p + 1)`, the standardised design `F8 n_train d` (two transiently for
+    interaction: the hstack is standardised in place, but `Z.std` makes a temporary), `Zbar`
+    `F8 min(M, n_train) d` with `M` the training rows' distinct event times bounded by the event
+    count known before fitting, and block temporaries `k * min(_BLOCK_BYTES, F8 n_train d)`;
+  - times `min(n_jobs, jobs)` concurrent jobs (A4), plus the existing `TREATMENT_FIT` term (linear
+    in p; checked at p 200 for honesty, not because it can refuse early).
+- `tests/unit/test_continuous_survival_memory.py:342-353` (wide Cox nuisance test) is rewritten,
+  not duplicated: it keeps `peak <= predicted <= 1.25 * peak` on the whole nuisance window
+  (`select_hazard` calls included), with two mutation controls (drop the design term: misses the
+  peak; restore the quadratic term: exceeds 1.25x). Added cells call `peak_bytes` only (no fit, CI
+  budget): the default library at (n 20,000, p 100) and (5,000, 300) is admitted under 13 GiB,
+  which base refuses (pinned by computing the base formula in the test as the mutation).
+- One measured fixture at wider p (n 2,000, p 60, interaction) inside the CI budget, same
+  tightness.
 
 ### A4: `src/cleverly/survival/engine.py` nuisance phase (`engine.py:1508-1545`)
 
 - Today each outer fold draws its inner labels (`_stratified_folds(..., rng)`) then fits J + 1
-  hazard selections and the propensity selection, serially. Split into: (1) draw every fold's inner
-  labels in the current order (same RNG consumption, bitwise the same labels); (2) build the list
-  of independent jobs (fold x {cause j, censoring, propensity}); (3) run them with the existing
-  `map_parallel` (`utils/parallel.py:130`) in threads, `n_jobs = self._threads()`; (4) consume
-  results in the original order (`sources[j].add`, records). Each job is a pure function of its
-  inputs (Cox has no randomness; the propensity candidates are seeded by `seed`), so results are
-  bitwise independent of `n_jobs` except through BLAS's own threading, which already varies.
-- Threads, not processes: the work is BLAS gemm and NumPy reductions, which release the GIL; no
-  copy of `X` per worker. Peak memory scales with the concurrent fits: the guard's nuisance term is
-  multiplied by `min(n_jobs, jobs)` (A3).
-- A user learner that is not thread-safe: user learners are cloned per job (`_clone`, sklearn
-  `clone`), so no shared state; documented in the `n_jobs` parameter text.
-- The same applies to `continuous_truncation_curve` and the bootstrap (m-3), which call the same
-  nuisance function.
+  hazard selections and the propensity selection serially (`engine.py:1508-1545`). New order:
+  (1) draw every fold's inner labels in the current order (same RNG consumption, same labels);
+  (2) build jobs (fold x {cause j, censoring, propensity}) whose payloads carry the fold's boolean
+  mask and inner labels, never `X[train]`; each job materialises its own training rows;
+  (3) run them in threads through `map_parallel(..., require="sharedmem")`, each job in a copied
+  context under its own warning recorder, exactly as `_chunked.run_walk` does
+  (`_chunked.py:107-139`), errors raised in job order; (4) consume results in the original order.
+- Each job runs under `thread_limit(1)` when `n_jobs > 1` (the package's single-threaded fits,
+  parallel across fits policy, `learners/_threads.py`); with `n_jobs == 1` nothing changes.
+- Results do not depend on `n_jobs` for `CoxHazard`, `StratifiedNelsonAalen`, the seeded
+  propensity candidates, and seeded or clonable scikit-learn learners. A user learner drawing from
+  NumPy's global generator without a `random_state`, or one that is not thread-safe, is not covered;
+  the `n_jobs` text says so. Default `n_jobs=1` keeps today's behaviour.
+- The bootstrap is unchanged: replicas run with `n_jobs = 1` (`engine.py:1043`) and
+  `bootstrap_phase` assumes one thread per replicate. `continuous_truncation_curve` refits go
+  through the same nuisance function and inherit the threads.
 
 ### A5: engine copies
 
-- `engine.py:1394` `column_stack([A, L])` and `X[train]` per call (`engine.py:1524-1531`): `X` is
+- `engine.py:1415` `column_stack([A, L])` and `X[train]` per call (`engine.py:1524-1531`): `X` is
   built once (unchanged); the training subset is materialised once per fold and shared by the J + 1
   selections, rather than once per call. `HazardSource.add` (`_chunked.py:1308`) copies are
   transient (survival.md "Checked and fine"); unchanged.
@@ -170,72 +199,108 @@ the error names the first offending (column, unit) in the same order as the loop
 
 ### A7: `_memory.longitudinal_peak_bytes` (`_memory.py:640-697`)
 
-Add the continuation input `F8 * c * U * covariates` (the repeated design) and
-`F8 * J * c * U * B` (the output, already counted) and the per-node design copies; pin with a
-fixture at n 4,000, p 2 (the measured `ArrayMemoryError`) that a 1 GiB budget now refuses, and one
-at n 1,000 that it admits. After PR B the terms shrink to the blocked form.
+Add the continuation input `F8 * c * U * covariates` (the repeated design `Xr`) and the
+per-node design copies. Pinned as an upper bound of a measured `tracemalloc` peak of a small fit
+(n 300, p 2 and p 50; the `(cU, d)` repeat makes p matter), within 1.5x, with a mutation control that
+removes the new term and misses the peak; the fixture is checked to fail on base before adoption.
+No box-memory-dependent cell. After PR B the terms shrink to the blocked form.
 
 ## 4. Tests
 
-4.1 Exactness of A1 (unit, `tests/unit/test_survival_cox*.py`): for random designs with q in
-{1, 5, 60}, with and without delayed entry, with tied event times, compare the new
-`_loglik_parts` with a reference copy of the current `(n, b, q)` implementation kept in the test
-module: gradient bitwise, information relative `<= 1e-12`.
+4.0 Pilot (before tolerances are fixed): on the 4.2 witnesses and the calendar-entry fixture,
+measure base-vs-candidate differences in information, score at the final coefficients, log
+likelihood and hazards; set each tolerance at 100x the largest pilot difference, capped at the
+values below. Recorded in `rows/X139/evidence/`.
 
-4.2 Cancellation witness: a design whose first covariate is `log(time)` plus noise (late risk sets
-have `|zbar| / sd > 5`), and a near-collinear pair: information relative `<= 1e-10`, converged
-coefficients relative `<= 1e-10` against the reference.
+4.1 Exactness of A1 (`tests/unit/test_cox_blocks.py`, rewritten): against the one-array reference
+kept in the module (extended to delayed entry through `_at_risk`), for plain, tied, early-entry,
+tied entry with entries equal to event times, NaN times, and calendar-time entry, with
+`_BLOCK_BYTES` forced to one row, three rows and everything: log likelihood equal, score bitwise
+(the carry is folded before the cumulative sum), information relative `1e-13` (entry cases: the
+pilot's tolerance), symmetric exactly.
 
-4.3 Nonzero witnesses for the entry term: a fixture where the entry subtraction changes the
-information by more than 10% (so a dropped entry correction fails 4.1), and a mutation control
-that replaces `entry_start` by zeros and must fail.
+4.2 Witnesses: `log(time)` tracking covariate (late risk-set means more than 5 SDs from zero);
+near-collinear pair; calendar-time entry (span 100 and 1,000 times the window, n 4,000 and 20,000
+within the CI budget at the smaller one and an evidence-only run at the larger). Assertions on the
+score, likelihood and hazards (2); coefficients only on the well-conditioned ones.
 
-4.4 Boundary behaviour: the existing monotone-likelihood, penalty, separation and
-non-convergence tests (`tests/unit/` cox tests) pass unchanged; the infinite-coefficient flags and
-warnings match on each.
+4.3 Entry term: a nonzero witness (dropping the entry correction moves the information by more
+than 3%) and a mutation of a copy of the production function without it, which must fail;
+`entry=None` and `entry=0` give the same fit bitwise (`test_cox_entry.py:101-111`, kept).
 
-4.5 End-to-end equivalence: `ContinuousSurvivalTMLE` on the existing small fixtures (one cause,
-two causes, entry, stratified learner, restricted mean): psi, standard errors and influence curves
-relative `<= 1e-9` against the base revision's committed outputs (computed in the test from a
-pinned reference run saved at the base commit in the evidence directory, not committed as a test
-artifact), and selection decisions identical.
+4.4 Tests that change, and their replacements:
 
-4.6 `n_jobs` invariance (A4): the same fit with `n_jobs=1` and `n_jobs=3` gives identical psi,
-influence curves, records and inner labels; with BLAS threads pinned to 1, bitwise.
+| test | today | replacement |
+| --- | --- | --- |
+| `test_cox_blocks.py` byte identity of fits (`:143-166`) | bytes | per-case agreement: hazards and baseline jumps `1e-10`, coefficients `1e-10` except the singular (split arbitrary) and boundary (hazards `1e-7`) cases, same flags and warnings |
+| `test_no_block_size_changes_a_byte`, skipped-row and NaN-row mutations | bytes, row blocks of the information | block-size agreement at `1e-13` and a skipped-block mutation of the product loop |
+| `test_a_continuous_survival_fit_is_unchanged`, `test_the_hazard_selection_is_unchanged` | bytes | psi and SE `1e-9`, losses `1e-10`, same choice |
+| `test_a_large_fit_at_its_maximum_is_converged` | fixture reached the iteration cap | a fixture that still reaches the cap under A1 (n 12,000, seed 1), same mutation |
+| `test_cox_entry.py:91-99` select refit equals direct fit bitwise | bytes | kept: both go through the same `fit` |
+| `test_continuous_survival_memory.py:342-353` | quadratic term, 1.25x | rewritten as A3 |
+| `test_continuous_survival_blocks.py:316-321, 531-533` golden at `1e-10` and exact step counts | golden from an earlier exact rewrite | kept unchanged; it passes on the draft; a failure is read as a finding, not loosened |
 
-4.7 Guard fixtures (A3, A7) as listed in 3.
+4.5 End-to-end equivalence is evidence, not a test: an evidence script under
+`rows/X139/evidence/` runs `ContinuousSurvivalTMLE` and `ContinuousLongitudinalTMLE` on the
+existing small fixtures at base `628f4134` and the candidate and reports psi, SE, influence curves
+and records. The suite's own end-to-end witness is the existing golden (4.4 last row) plus
+`test_a_continuous_survival_fit_agrees`.
 
-4.8 A6: the error case (a baseline covariate changing within the third unit) names the same
-column and unit as before; a fixture with constant columns passes.
+4.6 `n_jobs` invariance (A4): `n_jobs=1` and `n_jobs=3` give identical psi, influence curves,
+records and inner labels (BLAS threads pinned to 1: bitwise); a job's warnings appear once, in job
+order; a process backend set with `joblib.parallel_config` does not take the jobs.
+
+4.7 Guard fixtures (A3, A7) as listed in 3, each with its mutation controls.
+
+4.8 A6: the error case names the same column and unit as the loop did; a fixture with constant
+columns passes.
 
 ## 5. Studies
 
-**No study regenerates.** Each part is an equivalent implementation: A1 changes summation order in
-the Newton information only. The Newton fixed point is set by the score, which is bitwise
-unchanged (4.1); the information changes only the path, at relative 1e-14, so converged
-coefficients move at the score tolerance's scale (`_SCORE_TOL = 1e-10`), and every downstream
-estimate at that scale. That is below every registered study's reported precision and cannot move
-a verdict. A2 to A7 change memory, threads or guards. Under CLAUDE.md "regenerate only the studies
-whose results a result-determining change can move", none qualifies. If the fast suite's
-recomputed verdicts or any committed-artifact refit test moves, that test is read, not the study
-rerun; a refit tolerance tighter than 1e-9 against a Cox fit is a test-design issue noted in the
-PR.
+### 5.1 Study equivalence check (decides whether any study regenerates)
 
-**Performance acceptance (not a scientific study; no runner).** Run in this thread's cloud session
-(4 cores, 16 GB), BLAS threads 1 and 4 recorded, evidence under `rows/X139/evidence/2026-12-xx/`:
+Every registered study that fits `CoxHazard`: `continuous_survival`, `_causes`, `_variance`,
+`_functionals`, `_concrete`; `continuous_survival_bootstrap`, `_cross_fitted`, `_screen`;
+`refuter_calibration_continuous_survival`; `continuous_time_longitudinal`,
+`continuous_time_longitudinal_law`. For each, the first 20 replicates of every cell (fewer where a
+replicate is costly: at least 5, declared in the evidence brief before the run) at base and at the
+candidate, single-threaded, same seeds. Report per study the largest absolute and relative
+difference in psi, SE and the recorded diagnostics, and every flip of a selection, step or halving
+count, refusal or lost replicate. Decision rule, fixed now: no flip and every difference below
+1e-8 relative (below each study's reported precision by orders of magnitude) means no
+regeneration; any flip is read, and the study it occurs in regenerates per CLAUDE.md. Runs in a
+run-only runner thread on the brief this thread writes (project rule); the brief carries the
+keepalive and checkpoint-push rules.
 
-| cell | public call | baseline | candidate | acceptance |
-| --- | --- | --- | --- | --- |
-| K1 | `CoxHazard("main").fit` at (20,000, 101), (5,000, 301), (100,000, 201), (300,000, 501) | `628f4134` | PR A | time per fit at least 10x lower at q >= 101; peak RSS at most half; coefficients relative 1e-10 |
-| K2 | `CoxHazard("treatment").fit` at (100,000, 1) and small control (1,000, 5) | same | same | no slower than 1.2x baseline, absolute floor 5 ms |
-| K3 | `ContinuousSurvivalTMLE` default library, n 2,000, p 50 | same | same | nuisance phase at least 5x faster; psi relative 1e-9 |
-| K4 | default fit at (20,000, 100) and (5,000, 300), 13 GiB budget | refuses (guard) | completes | completes; measured peak at or below prediction |
-| K5 | nuisance phase n 10,000, p 50, `n_jobs` 1 vs 4 | PR A n_jobs 1 | PR A n_jobs 4 | at least 2.5x; identical results |
-| K6 | `ContinuousLongitudinalTMLE` n 4,000, p 2, budget 1 GiB | `ArrayMemoryError` | refused by guard | guard refusal |
+### 5.2 Performance acceptance (not a scientific study)
 
-Paired alternating runs, 5 repetitions per cell (3 at the two largest K1 cells), median and range
-reported; cells that cannot run at baseline keep their source bound. The 1e6 x 500 projection is
-stated as an extrapolation from K1's largest measured cell.
+Owner: this thread. Rollback: revert PR A (no saved artifact depends on it). Environment: cloud
+session, 4 cores, 16 GB; BLAS threads pinned to 1 for timing cells unless the cell says otherwise;
+fresh subprocess per run with flushed stage markers (start, data, end of the nuisance fold loop,
+end of fit); `tracemalloc` and RSS high-water both recorded. Evidence under
+`rows/X139/evidence/2026-12-xx/`. A pilot of 3 runs on K1's smallest cell and on K3 sets the
+repetition count (default 5 paired alternating runs, 3 at cells above 10 minutes). Acceptance reads
+the worst paired ratio, not the median. Budget stops are recorded as censored, with the bound.
+
+| cell | public call | budget | acceptance |
+| --- | --- | --- | --- |
+| K1 | `CoxHazard("main").fit` at (20,000, 101), (5,000, 301), (100,000, 201) | base 30 min/run, candidate 5 min | worst paired time ratio at least 10x; peak traced memory at most half; hazards `1e-10` |
+| K1b | candidate only: `CoxHazard("main").fit` at (300,000, 501) and (1,000,000, 101) | 30 min, 14 GB | completes; base keeps its source bound (1.5e-8 s x n q^2 per Hessian) |
+| K2 | `CoxHazard("treatment").fit` at (100,000, 1); control (1,000, 5) | 1 min | candidate no slower than 1.2x base, floor 5 ms |
+| K3 | `ContinuousSurvivalTMLE` default library, n 2,000, p 50, stage "nuisance" | 30 min | nuisance stage at least 3x faster (the pilot measures the propensity selection's share, which A1 does not touch; if that share caps the gain below 3x the threshold is revised before acceptance runs, with the reason recorded) |
+| K4 | `peak_bytes` at (20,000, 100) and (5,000, 300), 13 GiB; one measured fit at (20,000, 100), cross-fit off, two-member library | 30 min, 14 GB | admitted; measured peak at or below prediction |
+| K5 | nuisance stage at n 10,000, p 50, `n_jobs` 1 vs 4, BLAS 1 per job | 30 min | at least 2.5x, identical results |
+| K6 | `ContinuousLongitudinalTMLE` guard vs measured peak at small n (A7) | 5 min | upper bound within 1.5x |
+
+Maintained alternatives considered: lifelines `CoxPHFitter`, scikit-survival `CoxPHSurvivalAnalysis`
+and statsmodels `PHReg` implement the same Newton fit, but with Efron ties by default, different
+delayed-entry and convergence contracts, and no access to the bounded-spread halving and
+monotone-likelihood test this learner pins; adopting one would change fits, not speed them. The
+fix stays in NumPy/SciPy BLAS; no native code.
+
+**Projected 1e6 x 500 cost after PR A** (extrapolation): about 320 Cox fits x about 6 Newton
+iterations x 50-100 s per information (gemm) is 25-55 CPU-h, from 2,700-6,100; the walk's 300-700
+CPU-h (C-1) is then the dominant cost, which is why Q1 matters.
 
 ## 6. Plots and assessment
 
@@ -269,3 +334,22 @@ files; `_memory.py` is shared with no open branch.
   in this row); the compiled-kernel route only if the derivation fails.
 - Q2. Default `n_jobs` stays 1 (existing contract). Recommended: keep it; the docs say how to use
   more threads.
+
+## 10. Remediation of the rev 1 review
+
+| finding | change in rev 2 |
+| --- | --- |
+| 1 major, coefficients in flat valleys | equivalence on score, likelihood, hazards (2, 4.2); coefficients only on well-conditioned fixtures |
+| 2 major, study claim unshown | 5.1 base-vs-candidate replicate slices of every Cox-based study, decision rule fixed |
+| 3 major, byte-pinned tests | 4.4 table of tests that change and their replacements |
+| 4 major, entry cancellation in H | compensated prefix sums, clamp, calendar-entry witness, pilot tolerances (2, 3, 4.0, 4.2) |
+| 5 major, threading spec | sharedmem, copied context and recorder, thread_limit(1), index payloads, bootstrap unchanged (3 A4) |
+| 6 major, guard omissions | blocked likelihood design, in-place Zbar, event-blocked B, full term list with min(block) terms, 1.25x kept with two mutations (3 A3) |
+| 7 major, unreadable reference | 4.5 is an evidence script; the suite keeps the existing golden |
+| 8 minor, A7 box memory | tracemalloc upper bound at small n, p 2 and 50, mutation, checked to fail on base |
+| 9 minor, performance table | budgets, pilot, worst-ratio rule, owner, rollback, 1e6 candidate cell, stage markers, alternatives (5.2) |
+| 10 minor, carry and input handling | carry folded before the cumsum (bitwise S1), entry-order scan stated, no re-sort (no DataFrame indexing) |
+| 11 minor, scope | m-2 second loop and m-3 assessed unchanged with reasons; 1e6 projection after PR A |
+| 12 minor, n_jobs caveat | stated in 3 A4 and the docs |
+| 13 nit | syrk with clamp; TREATMENT_FIT rationale; line references |
+| 14 nit, early implementation | the draft is on the branch as WIP and is brought in line with rev 2 before the implementation review |
