@@ -3,7 +3,9 @@
 Rev D2, 2026-12-03. It remediates plan review D1 (`plan-review-D1.md`, plans commit `d3196a30`:
 8 major, 11 minor, 5 nits, "amend then implement") and records the coordinator's decisions on
 Q0 to Q8 (2026-12-03, "merit over cost"). Q1 and Q8 also go to Eric, and work proceeds on the
-coordinator's answers. The remediation table is at the end. Nothing here is implemented.
+coordinator's answers. It also folds in the local source read `sources-D.md` (plans #1306, main
+`6d181029`); its derivations are tagged **[derivation, sources-D]** for the plan review to check.
+The remediation table is at the end. Nothing here is implemented.
 
 Code is cited at cleverly-tmle main `628f4134` (the merge of #986), and at the Part C branch
 `claude/project-thread-vt4nh2-c` `1fa0486e` for the longitudinal design Part D reuses. The other
@@ -30,9 +32,10 @@ places the reassignment plasmode of these families.
   devices on the fit's own rows, like frozen folds and seeds; none is offered as an estimator,
   and none changes a reported estimate.
 
-**Pending sources.** Statements marked **[pending sources-D]** rest on a source requested for the
-local read (section 0); the read lands in `rows/X130/sources-D.md`. Until it lands, each such
-statement is a design assumption, and the plan states what changes if the read contradicts it.
+**Sources read.** The local read (`rows/X130/sources-D.md`, plans PR #1306, main 6d181029; check
+scripts in `rows/X130/part-d-checks/`) is folded into this revision. Statements tagged
+**[derivation, sources-D]** are the reading thread's own reasoning, not a source's statement; the
+plan review must check each one. Statements tagged **[derivation]** alone are this plan's.
 
 ## What Part D is
 
@@ -83,8 +86,11 @@ D2 owns the dose-response storage that X82 part K will reuse.
 
 | ref | source | locator | what Part D takes |
 | --- | --- | --- | --- |
-| DHRvdL | Díaz, Hejazi, Rudolph and van der Laan, arXiv 1912.09936v2 (29 May 2020); published *Biometrika* 108(3), 627-641 (2021) | Theorem 2 (i)-(ii), arXiv pp. 8-9; Theorem 3, p. 10-11 | the mediation rate condition `||v̂ - v|| ||ĝ - g|| + ||b̂ - b|| {||q̂ - q|| + ||ĥ - h|| + ||r̂ - r||} + ||û - u|| ||q̂ - q|| = o_P(n^-1/2)` and positivity of `g(a* \| W)`, `r(Z \| a', M, W)`, `h(a' \| M, W)`; the TMLE needs the same conditions. Cited at the arXiv locators |
-| RvdL | Rytgaard and van der Laan, arXiv 2107.01537v2; published *Biometrika* 111(1), 129-145 (2024) | Section 4.1, conditions (i)-(iii), Remark 5, arXiv pp. 7-8 | the continuous-survival estimate needs the second-order remainder `o_P(n^-1/2)` uniformly over target times (condition (iii)); the remainder's double robustness is in a source not read here |
+| DHRvdL | Díaz, Hejazi, Rudolph and van der Laan, *Biometrika* 108(3), 627-641 (2021), DOI 10.1093/biomet/asaa085, with its **Correction**, *Biometrika* 111(2), 723-726 (2024), DOI 10.1093/biomet/asae009 (`sources-D.md` sec. 2) | corrected Theorem 2, Lemma 2 and Theorem 5, correction pp. 723-724 | the corrected rate `||ĝ - g|| {||v̂ - v|| + ||q̂ - q||} + ||b̂ - b|| {||q̂ - q|| + ||ĥ - h|| + ||r̂ - r||} + ||û - u|| ||q̂ - q|| = o_P(n^-1/2)` (the product `||ĝ - g|| ||q̂ - q||` is new in the correction), and positivity of the true **and estimated** `g(a* \| W)`, `r(Z \| a', M, W)`, `h(a' \| M, W)`. The supplement's Theorem 5 as printed is typeset wrong and is not cited; the corrected form matches exact enumeration on cleverly's discrete law (max error 1.4e-16, `part-d-checks/diaz_correction.py`) |
+| RvdL | Rytgaard and van der Laan, arXiv 2107.01537v2 | conditions (i)-(iii), p. 8; Remark 5, pp. 8-9 | the continuous-survival estimate needs the second-order remainder `o_P(n^-1/2)` uniformly over target times (condition (iii)); Remark 5 refers it to Rytgaard et al. (2021b) |
+| REvdL | Rytgaard, Eriksson and van der Laan, *Biometrics* 79(4), 3038-3049, DOI 10.1111/biom.13856, and its Supporting Information (`sources-D.md` sec. 1) | remainder: main eq. (15), p. 3044; survival form, supplement Part IV, p. 14; competing risks, supplement Part V, p. 21 (and main pp. 3044-3045); double robustness, p. 3045; Lemma 1, p. 3045; bound (VI.16), supplement VI.4, p. 31; assumptions A1-A2, p. 3041 | `R = 0` if `pi` and `S^c` are correct on `(0, tau)` or every `lambda_j` is; Lemma 1: `R = o_P(n^-1/2)` when `G = S^c(t-) pi` and every `lambda_j` converge faster than `n^-1/4` in `L2(pi^int x mu_0 x rho)`, through `\|R\| <= eta'^-1 eta^-1 sum_l \|\|G_0 - G\|\| \|\|lambda_0,l - lambda_l\|\|`. The printed TMLE stopping rule (p. 3042) has `n^-1/2` where `n^1/2` is meant **[derivation, sources-D]**; Part D does not copy it |
+| HRvdLD | Hejazi, Rudolph, van der Laan and Díaz, *Biostatistics* 24(3), 686-707 (2023), DOI 10.1093/biostatistics/kxac002 (`sources-D.md` sec. 3) | Theorems 4.1-4.2, pp. 698-700; Table 1, p. 697; supplement Lemmas S1-S2, pp. 7-9 | incremental and stochastic mediation rates. As printed, C2 omits `||ĝ - g|| ||q̂ - q||` (cleverly's letters), C4 is identically zero, and Lemma S2 has two sign/term errors, all **[derivation, sources-D]**, checked by enumeration (`part-d-checks/hejazi_lemma_s2.py`) and for the plan review to check |
+| two-phase and case-control | Hejazi, van der Laan, Janes, Gilbert and Benkeser, *Biometrics* 77(4) (2021) (author manuscript); van der Laan (2008), *Int J Biostat* 4(1) Art. 17; Rose and van der Laan (2008, 2011) (`sources-D.md` sec. 4) | sec. 4.1 of `sources-D.md` | the sampling models only. **No source studies subsampling**; the thinning and ladder rules of 1.2.7, 2.5 and 2.7 are derived from these models (`sources-D.md` sec. 4.2, **[derivation, sources-D]**) |
 | vdLQTvdL | van der Laan, Qiu, Tarp and van der Laan, arXiv 2405.07186v2 | Section 6 and Theorem 1, pp. 13-14 | ATMLE targets the working-model projection `Psi_{M_w}`; its distance from `Psi` is second order under an approximation condition on the working model. With the working model held at the fit's selection, a refit targets the same `Psi_{M_w}` (2.1, R-D7) |
 
 ### Carried from earlier parts
@@ -106,21 +112,13 @@ D2 owns the dose-response storage that X82 part K will reuse.
 | `learner-assessment-point` | law L1, its propensity, and P-ok's learners |
 | `continuous-survival` | law CS and its quadrature risks |
 
-### Requested for the local read (results land in `rows/X130/sources-D.md`)
+### Not read
 
-1. **Rytgaard et al. (2021b)**, the supplement RvdL cites for the remainder's double robustness
-   (possibly the paper the continuous-longitudinal engine cites as Rytgaard, Gerds and van der
-   Laan 2022, `survival/longitudinal.py:9-12`). Pending: the continuous-survival and
-   continuous-longitudinal readings' product structure. Until it lands, those readings name the
-   nuisances and claim no product form.
-2. **The published supplement of DHRvdL**, for X5's typesetting question about Theorem 4's second
-   term. Part D cites Theorem 2 (ii) only; nothing pending rests on it.
-3. **Hejazi, Rudolph, van der Laan and Díaz (2023)**, first-hand. Pending: the incremental
-   mediation readings' rate sentence.
-4. **Hejazi, van der Laan, Janes, Gilbert and Benkeser (2021)** and **van der Laan (2008)**.
-   Pending: the sampling-design statements of 2.7 that go beyond the code's own design
-   definitions (`estimators/two_phase.py:1-36`), and the stratum-centred reference of the design I
-   ladder (2.5).
+- **Rytgaard, Gerds and van der Laan (2022)**, which the continuous-longitudinal engine cites
+  (`survival/longitudinal.py:9-12`). REvdL covers a single time-point intervention, so the
+  continuous-longitudinal readings still name the nuisances and claim no product form.
+- The published main article of DHRvdL (not open); its theorem numbers are cited from the
+  correction notice, which restates Theorem 2, Lemma 2 and Theorem 5.
 
 ## 1. Scope
 
@@ -156,7 +154,8 @@ and `replicates` (`data/replicates.py`, PSU groups as `data.cluster`). Two-phase
 - The default `estimand` is the first effect (`ide`, `nde` or the first `de_ipsi`).
 - The incremental functional's four pseudo-regressions (`ubar`, `dv`, `ds`, `q2`) get untested
   `regression_slope` readings with the omission "no tested slope: the pairing of these targets is
-  not derived in X130" (m1). Its rate sentence is **[pending sources-D item 3]**.
+  not derived in X130" (m1). Its rate sentence follows HRvdLD as amended in 2.1
+  **[derivation, sources-D]**.
 - **In-sample fits** (m5): no history test and no tested slope, with Part C's omission ("an
   in-sample fit's residuals are fitted on the rows they are read on, so neither test has a
   null"); drift, the gap, the swaps and the ladder run.
@@ -179,7 +178,8 @@ and `replicates` (`data/replicates.py`, PSU groups as `data.cluster`). Two-phase
 - The default `estimand` is the first risk difference at the first horizon; restricted means are
   accepted. With `n_bootstrap > 0`, refits run with `n_bootstrap=0` and the reading says the unit
   is the Wald SE.
-- The pending product structure (sources item 1) only affects the remainder sentence (2.1).
+- The remainder sentence (2.1) cites REvdL's product bound: the propensity and censoring
+  mechanism enter only multiplied by the hazards' errors.
 
 #### 1.2.3 `blip`
 
@@ -253,8 +253,22 @@ and `replicates` (`data/replicates.py`, PSU groups as `data.cluster`). Two-phase
 | --- | --- | --- | --- | --- |
 | replicate weights, point and longitudinal | declared survey strata (`ReplicateWeights.strata`); BRR and Fay half-sample pairs where derivable; otherwise unstratified, said in the reading | the PSU | the fit's roles | refused (R-D9) |
 | two-phase | the phase-two sampling strata (the discrete columns of `V` the declared or fitted `pi(V)` stratifies on, else none) | the phase-one unit, phase-two status kept | the fit's roles plus `sampling_learner` and `phase_one_learner` (m4) | runs, reading, phase-one unit with fold labels (M5) |
-| case-control design I | the outcome stratum | the row | the fit's roles | runs, reading, within-outcome-stratum subsampling with the stratum-centred SE (M5) **[pending sources-D item 4 for the reference]** |
-| case-control design II (matched) | none | the matched set | the fit's roles | refused (R-D9) |
+| case-control design I | the outcome stratum | the row | the fit's roles | runs, reading, within-outcome-stratum subsampling with the per-stratum reference of 2.5 (M5) **[derivation, sources-D]** |
+| case-control design II (matched) | none | the whole matched set | the fit's roles | refused (R-D9) |
+
+- **Thinning, reconciled with `sources-D.md` sec. 4.2** **[derivation, sources-D]**. Two-phase
+  thins cohort members, including those with `C = 0`; thinning only phase-two rows, or only the
+  others, would change the sampling law. Design I thins rows within each outcome stratum and
+  recomputes `J` from the kept counts. Design II keeps or drops whole matched sets, so `J` and the
+  external `q_0(1 | m)` are unchanged. A clustered fit thins whole clusters inside these units.
+- **Stratified versus independent thinning** **[derivation]**. The read derives the two-phase rule
+  for keeping each unit independently of the data. Part D's rule keeps a fixed share within each
+  phase-two sampling stratum, which is proportional stratified sampling of cohort members: it keeps
+  the law of the stratifying `V` up to rounding, and its variance about the full fit is at most the
+  independent rule's, so the reference `sigma^2 (1/m - 1/n)` is conservative for it. The plan
+  review checks this step. Every share must leave enough phase-two units in each stratum that
+  positivity of `pi(V)` depends on; a share that does not is a failed refit (counted, as for the
+  dose-response guard).
 
 - **The unit of every refit reading is the fit's linearized design SE** (m3). On a replicate fit
   with `replicate_variance="refit"`, share refits run with `replicate_variance="linearized"`: the
@@ -384,15 +398,28 @@ what a flag means and what it cannot show.
 
 ### 2.1 Where nuisance errors enter each family's estimate
 
-- **Mediation (DHRvdL Theorem 2 (ii), pp. 8-9).** `h` and `r` enter only multiplied by `b`'s
-  error; `g` with `v`; `q` with `b` and `u`. Positivity of `g(a* | W)`, `r(Z | a', M, W)` and
-  `h(a' | M, W)` is assumed (Theorem 2 (i)). The X5 robustness table (`mediation.py:42-46`) is
-  cited as it stands. Incremental: **[pending sources-D item 3]**.
-- **Continuous survival (RvdL Section 4.1).** The remainder must be `o_P(n^-1/2)` uniformly in the
-  target times. The readings name the cause-specific hazards, the censoring hazard and the
-  propensity; their product structure is **[pending sources-D item 1]**.
+- **Mediation (DHRvdL, corrected Theorem 2, correction p. 724).** `h` and `r` enter only
+  multiplied by `b`'s error; `g` with `v` and with `q`; `q` also with `b` and `u`. Positivity of
+  the true and estimated `g(a* | W)`, `r(Z | a', M, W)` and `h(a' | M, W)` is assumed. Robustness
+  cases are the corrected Lemma 2 (p. 724), which withdraws the original claim of consistency
+  whenever `v`, `b` and `u` are consistent. The X5 robustness table (`mediation.py:42-46`) is
+  checked against the corrected Lemma 2 in the code step and amended where it differs.
+- **Incremental and stochastic mediation (HRvdLD Theorems 4.1-4.2, as amended)**
+  **[derivation, sources-D]**. Theorem 4.1's C2 products plus `||ĝ - g|| ||q̂ - q||` (cleverly's
+  `q`, the paper's `b`), and `||ĝ - g||^2 = o_P(n^-1/2)` in place of C4, which as printed is
+  identically zero. Lemma S2 is not relied on as typeset. Under a modified treatment policy the
+  paper's Condition 6 (`g` and `q` both wrong) is not a robustness case (derived, not enumerated).
+  These amendments must pass the plan review before any reading quotes them.
+- **Continuous survival (REvdL; RvdL condition (iii)).** The remainder (supplement Part IV, p. 14;
+  Part V, p. 21) is zero if the propensity and censoring survival are correct on `(0, tau)` or if
+  every cause-specific hazard is (p. 3045). By Lemma 1 (p. 3045) and bound (VI.16) (supplement
+  p. 31), it is `o_P(n^-1/2)` when `G = S^c(t-) pi` and each `lambda_j` converge faster than
+  `n^-1/4`: the propensity enters only multiplied by the hazards' errors. Uniformity over target
+  times `t <= tau` follows from the same bound with integrals over `[0, t]`
+  **[derivation, sources-D]**. The readings say so.
 - **Continuous longitudinal.** The same condition for the visit TMLE; the treatment mechanism's
-  place in the remainder is **[pending sources-D item 1]**.
+  place in the remainder is not read (Rytgaard, Gerds and van der Laan 2022), so the readings name
+  the nuisances and claim no product form.
 - **Blip.** Part C 2.1's LTMLE remainder per node panel (LSvdLC Lemma 1), through the pre-node
   retention weight `1 / pi_bar_{t-1}` (`blip.py:42-49`).
 - **ATMLE (vdLQTvdL Theorem 1, p. 14).** The target is `Psi_{M_w}`; its distance from `Psi` is
@@ -444,7 +471,8 @@ gates now see (M1):
   the threshold the counts do not depend on `M`, n1).
 - **Mediation reading**: "A flag on h or r says that mechanism misses structure in the mediators
   given the covariates. Its error enters the remainder only multiplied by the outcome regression's
-  error (Díaz et al. 2021, Theorem 2); drift and the swaps read the estimate's response."
+  error (Díaz et al. 2021, Theorem 2 as corrected in 2024); drift and the swaps read the estimate's
+  response."
 - **`cannot_show`**: Part C's text with "node" replaced by "mechanism" ("can go unflagged", never
   "pass").
 
@@ -506,13 +534,24 @@ Cox per hazard, 5.2 to 7.8 s with the default libraries; blip 0.5 s at `n = 1000
 - **ATMLE.** Rows with fold labels, working models frozen; reading, not measured.
 - **Dose response.** A declared pair; guard-refused draws counted as failures; reading, not
   measured.
-- **Two-phase** (M5). Phase-one units with their phase-two data are independent draws of one law
-  under the estimator's Bernoulli phase-two model (`two_phase.py:24-25`), so the ladder subsamples
-  phase-one units with their fold labels; reading, not measured.
-- **Case-control design I** (M5). Subsample within each outcome stratum at the rung's fraction, and
-  read against the stratum-centred SE the fit reports (`two_phase.py:29-33`); reading, not
-  measured. The reference's justification is **[pending sources-D item 4]**; if the read does not
-  support it, the design I ladder joins R-D9.
+- **Two-phase** (M5). Phase-one units (cohort members, including `C = 0`) with their phase-two
+  data are independent draws of one law under the estimator's Bernoulli phase-two model
+  (`two_phase.py:24-25`; Hejazi et al. 2021, sec. 2.3), so the ladder subsamples phase-one units
+  with their fold labels against `sigma^2 (1/m - 1/n)` at the realized count; a fitted `pi(V)` is
+  refitted on the subsample, a declared one kept **[derivation, sources-D]**. Reading, not
+  measured.
+- **Case-control design I** (M5). Subsample uniformly within each outcome stratum at the rung's
+  fraction, recompute `J` from the kept counts, and read against the per-stratum reference
+  `q_0^2 V_1 (1/m_1 - 1/n_1) + (1 - q_0)^2 V_0 (1/m_0 - 1/n_0)`, with `V_1`, `V_0` the variances of
+  the unweighted influence contributions among cases and controls **[derivation, sources-D]**
+  (sec. 4.2 item 2). When `q_0` is estimated from an independent sample, its variance term
+  `sigma^2 a_0 a_0'` (van der Laan 2008, Appendix pp. 39-40) is left out of the reference: both
+  estimates share the same `q_0` estimate, so it cancels to first order in their difference
+  (sec. 4.2 item 4). Reading, not measured. An exactness witness (T-series, 4.x) asserts the
+  reference on a fixed-`q_0` fit.
+- **Case-control design II.** Keeping or dropping whole matched sets is the read's derived valid
+  rule (sec. 4.2 item 3), but under Q5 the ladder there stays refused (R-D9) until a later part
+  reviews it; drift's share refits use whole matched sets.
 - **Blip.** Whole panel units; reading, not measured.
 
 ### 2.6 Overfit gap and swaps
@@ -532,17 +571,29 @@ Cox per hazard, 5.2 to 7.8 s with the default libraries; blip 0.5 s at `n = 1000
 The share refits thin only the nuisances' training data; the estimate and its variance are
 computed on every row with the fit's design (M4's closing note).
 
-- **The one-line derivation.** Uniform thinning within each design stratum keeps each stratum's
-  conditional law of the training units, and the units keep their weights, so the weighted
-  training law keeps the weights' target. This is the plan's own derivation.
-- **Two-phase.** The strata are the phase-two sampling strata; thinning keeps each unit's inclusion
-  probability, and the estimator's variance models Bernoulli phase-two sampling (m4).
-- **Case-control design I.** The outcome stratum is the design stratum: thinning within it keeps
-  the case-control ratio `J` up to rounding, which the weights encode. Design II thins whole
-  matched sets.
-- **Replicate weights.** The PSU within its survey stratum (or half-sample pair). With no stratum
-  information the reading says the thinning of PSUs is unstratified.
-- Anything beyond the code's own design definitions is **[pending sources-D item 4]**.
+No source studies subsampling of these designs (`sources-D.md` sec. 4). Every rule here is
+derived from the sampling models of Hejazi et al. (2021), Rose and van der Laan (2008, 2011) and
+van der Laan (2008), and is labelled derived in the docs.
+
+- **The one-line derivation** **[derivation]**. Uniform thinning within each design stratum keeps
+  each stratum's conditional law of the training units, and the units keep their weights, so the
+  weighted training law keeps the weights' target.
+- **Two-phase** **[derivation, sources-D]**. The unit is the cohort member, including `C = 0`; the
+  strata are the phase-two sampling strata; thinning keeps each unit's inclusion probability, and
+  the estimator's variance models Bernoulli phase-two sampling (m4). A second phase of fixed size
+  drawn without replacement is outside the read's model; the reading says so when `pi(V)` is
+  declared as a fixed-size design.
+- **Case-control design I** **[derivation, sources-D]**. The outcome stratum is the design
+  stratum: thinning within it keeps `J` up to rounding, and the weights are recomputed from the
+  kept counts. Thinning rows regardless of outcome would be valid only conditionally on the
+  realized counts and is not used.
+- **Case-control design II** **[derivation, sources-D]**. Whole matched sets; thinning within sets
+  would change `J` and could leave a set with no control.
+- **Replicate weights** **[derivation]**. The PSU within its survey stratum (or half-sample pair).
+  With no stratum information the reading says the thinning of PSUs is unstratified. The read does
+  not cover replicate designs.
+- **Drift's share refits** draw their keys over the same design units (sec. 4.2 item 5), and over
+  whole clusters on a clustered fit.
 
 ## 3. Code
 
@@ -624,7 +675,9 @@ refit and the linearized replicate refit (estimate and plug-in SE). Mutations: a
 2.4 and the two-phase roles. Per design: whole PSUs within strata, phase-one units within
 phase-two strata, rows within outcome strata (design I), whole matched sets. Nestedness across
 shares. **Mutation (M4):** global Bernoulli keys empty a stratum at share 1/4 on a 2-PSU BRR
-witness, and the stratified rule never does.
+witness, and the stratified rule never does. Two-phase thinning keeps `C = 0` cohort members (a
+mutation dropping them changes the kept `V` law and fails); design I recomputes `J` from the kept
+counts; design II never splits a matched set.
 
 **T4. History test wiring.**
 
@@ -658,7 +711,10 @@ no pass vocabulary; the CS ladder reading quotes 0.080 to 0.095.
 
 **T9. Ladder.** Runs on mediation, continuous survival, ATMLE, dose response, two-phase, design I
 and blip; an SE scaled by 0.8 moves `rho` by exactly 1.25 on each; a dose-response guard refusal
-counts as a failed refit.
+counts as a failed refit. **Design I reference witness:** on a fixed-`q_0` fit with unequal case
+and control counts, the reference equals the per-stratum formula of 2.5 to `1e-12`; a mutation
+using the pooled `sigma^2 (1/m - 1/n)` fails, and a mutation adding the independent-sample
+`q_0` variance term fails.
 
 **T10. Storage.** Dose-response and continuous-longitudinal records round-trip `save()` and
 `load()`; the stored PIT's coverage test equals the recomputed one.
@@ -905,9 +961,11 @@ properties, labelled with its law, `n` and covariate count, and capped at what w
 
 ### 6.2 `validation-methods.md`
 
-"Learner checks on the remaining families": the remainders of 2.1 with locators (pending items
-marked until `sources-D.md` lands); the history windows; stratified unit thinning per family and
-design (this plan's derivation); the ATMLE frozen refit; the ladder per design; the refusal table.
+"Learner checks on the remaining families": the remainders of 2.1 with locators (REvdL pages,
+the DHRvdL correction, HRvdLD as amended only after the plan review checks the derivation); the
+history windows; stratified unit thinning per family and design, labelled derived (no published
+subsampling theory for these designs); the ATMLE frozen refit; the ladder per design; the refusal
+table.
 
 ### 6.3 Other pages
 
@@ -917,6 +975,15 @@ design (this plan's derivation); the ATMLE frozen refit; the ladder per design; 
   `blip-projections.md`, `conditional-effects.md`, `adaptive-tmle.md`, `dose-response.md`,
   `point-treatment-tmle.md`: a pointer each.
 - `scope-and-refusals.md`: R-D2 to R-D12.
+- **`docs/references.md`**: it says the Biometrika correction to Díaz et al. (2021) "was not read".
+  It has now been read (`sources-D.md` sec. 2) and agrees with cleverly's corrected remainder;
+  replace the sentence and cite the correction (DOI 10.1093/biomet/asae009).
+- **`docs/technical-reference/mediation.md`**, the incremental "Robustness and rate conditions":
+  add `||ĝ - g|| ||q̂ - q||` (already listed for the static effects), and revise its C4 sentence,
+  which does not match the printed condition (C4 as printed is identically zero; the needed term
+  is `||ĝ - g||^2 = o_P(n^-1/2)`). Both rest on HRvdLD as amended **[derivation, sources-D]** and
+  land only after the plan review checks it.
+- Add REvdL, the DHRvdL correction and HRvdLD to `docs/references.md` where missing.
 - `evidence.md` and `method-evidence/learner-assessment-families.md`.
 - `roadmap.md`: the X130 entry with Part D's PRs; the follow-ups of 1.6.
 - Release notes: point fits gain the history test; mediation's calibration family grows.
@@ -930,7 +997,8 @@ design (this plan's derivation); the ATMLE frozen refit; the ladder per design; 
 4. D1 implementation, implementation review, pilot, pilot review, declaration and design review,
    smoke, run, registration, docs review, PR, merge on green.
 5. D2 in parallel after Part C merges; merges second.
-6. `sources-D.md` lands; pending statements are confirmed or revised before the docs claims.
+6. `sources-D.md` has landed (#1306) and is folded in; its derivations are checked by the plan
+   review before any docs claim quotes them.
 7. X131 Part A is not a dependency.
 
 ## 8. Decisions and open questions
@@ -945,6 +1013,12 @@ A-series; Q8 (b), the point history test now, CTMLE numbers-only (Eric asked to 
 **Open, for Eric:** confirm Q1 and Q8. If Eric declines Q8, C-P1 and 1.2.9 leave Part D and the
 budget drops by about 1.7 CPU-h; if he declines Q1, EP curves refuse with `API_REDIRECTION` and the
 alternative names `curve.fit.nuisance_fit`.
+
+**For the plan review (from `sources-D.md`):** check the derivations tagged
+**[derivation, sources-D]**: HRvdLD's amended C2 and C4 and the Lemma S2 corrections (2.1), the
+uniformity step for REvdL's bound (2.1), the two-phase and case-control thinning rules and the
+design I reference (1.2.7, 2.5, 2.7), and this plan's step from independent to stratified
+thinning (1.2.7).
 
 ## 9. Probes (`rows/X130/d-probe/`, results in `results.json`)
 
@@ -985,3 +1059,13 @@ alternative names `curve.fit.nuisance_fit`.
 | n3, primary duplicates the direct simulation | the primary's rows are P-ok-M's direct simulation (5.3) |
 | n4, `SAMPLING_DESIGN_CONDITION` | belongs to the F-D1 fix PR on main (1.4) |
 | n5, pre-bound mechanisms | stated with code locators; T4(a) mutation (2.2) |
+
+### Folded from `sources-D.md` (#1306)
+
+| source finding | where applied |
+| --- | --- |
+| Rytgaard et al. 2021b remainder, survival (supp. IV p. 14) and competing risks (supp. V p. 21), Lemma 1 and bound (VI.16) | REvdL in 0; continuous-survival remainder in 2.1 and 1.2.2; stopping rule not copied |
+| Díaz et al. is Biometrika 108(3); supplement Theorem 5 typeset wrong; 2024 correction matches enumeration | DHRvdL in 0 cites the correction; 2.1 uses corrected Theorem 2 and Lemma 2; X5 table checked in the code step |
+| Hejazi et al. 2023: C2 omits `\|\|g-g\|\| \|\|q-q\|\|`, C4 empty, Lemma S2 typos | HRvdLD in 0; 2.1 and 1.2.1 tagged derivation; plan-review item in 8 |
+| no published subsampling theory for two-phase or case-control | 1.2.7, 2.5, 2.7 relabelled derived; `C = 0` kept; design I per-stratum reference without the prevalence term; design II whole sets (ladder still refused per Q5); T3 and T9 witnesses |
+| docs follow-ups | `docs/references.md` and `mediation.md` in 6.3 |
