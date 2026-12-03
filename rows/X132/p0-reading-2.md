@@ -52,10 +52,10 @@ members descriptive (`IW_SELECTED`, family 1); DRTMLE tests both (family 4), no 
    p = 0.84), so it reads as chance. S1's pass probability at 0.0547 is 0.990.
 3. **B2C at `m = 4` is the tight cell.** P0-h's LC rate 0.060 has upper bound 0.0735, inside the
    0.075 rule, so the clustered band stays gated, but at the plan's R = 3,200 its pass probability
-   is 0.84. LC_oracle is raised to 4,800, the smallest multiple of 400 at which B2C `m = 4` reaches
-   0.95 (0.962). The other `sigma_b` rungs read 0.051 and 0.043 at `m = 4`, so 0.060 is likely high by
-   chance; if the true rate is near 0.065 the cell still fails often (pass probability about 0.72 at
-   5,600).
+   is 0.84. The other `sigma_b` rungs read 0.051 and 0.043 at `m = 4`, so 0.060 may be high by
+   chance, but a pilot of 2,000 cannot tell 0.060 from 0.065. Under the averaged sizing rule
+   (rev 13.3, "Declared allocation") LC_oracle is 40,000: B2C `m = 4` then passes with probability
+   1.000 at 0.065 and 0.935 at 0.070.
 4. **The large-call fallback's p-values reach 3.5e-249** on a few L1 draws at `n = 10^5`: a heavy
    tail of single treated rows at tiny scores. The rate at `0.0125` is unaffected.
 5. **Timing.** A LH key took 1.80 s (the plan budgeted 0.15 s per fit), a B2N key 1.71 s (plan 1 s),
@@ -63,51 +63,61 @@ members descriptive (`IW_SELECTED`, family 1); DRTMLE tests both (family 4), no 
    mutated reading). The redraw member alone costs 0.07 s at `n = 2000`; the fallback at
    `n = 10^5` 0.045 s.
 
-## Declared allocation
+## Declared allocation (rev 13.3)
 
-The rule is family-wise: the product of every gated cell's pass probability at P0's rates must be
-at least 0.95, counts in multiples of 400, none below the plan's. At the plan's counts the product
-is 0.79; with LC_oracle at 4,800 alone (the first allocation) it is 0.934. Only L0_oracle (S1 0.990,
-B2 0.9875, B1 0.995) and LC_oracle (B2C `m = 4` 0.84) are tight. Allocations meeting 0.95 at the
-same total of 8,800 keys are (L0, LC) = (3,200, 5,600) 0.957, (3,600, 5,200) 0.961 and
-(4,000, 4,800) 0.956; an LC key costs 0.041 s and an L0 oracle key 0.27 s (20 smoke keys each,
-single-threaded, against P0's 0.270 for L0), so (3,200, 5,600) is the cheapest.
+The first allocation (rev 13.2) sized each cell at P0's point rate: LC_oracle 5,600 and L0_oracle
+3,200, product 0.957. The study review (`study-review-declared.md`, finding 1) showed that this
+ignores the pilot's own error. The rule is now family-wise over pass probabilities averaged over
+that error. For a rate cell the average is the beta-binomial mass of its passing counts under the
+Jeffreys posterior of its P0 count. For B1 it is the average over `N(0.9947, 0.0223^2)`. A cell
+exact on the oracle score is read at `min(P0 rate, limit)`: S1 and S4 at 100/2001, S2 at 50/2001,
+B2 at 0.05 (finding 2). The product over every gated cell must reach 0.95. At the rev 13.2 counts
+it is 0.68.
 
-| cell | group | R | rule | P0 rate | pass probability |
-| --- | --- | --- | --- | --- | --- |
-| S1 | L0_oracle | 3,200 | ceiling 0.075 | 0.0547 | 0.9898 |
-| S2 | L0_oracle | 3,200 | ceiling 0.05 | 0.014 | 1.0000 |
-| S3 | LC_oracle | 5,600 | ceiling 0.075 | 0.0545 | 1.0000 |
-| S3c | LC_oracle | 5,600 | lower above 0.075 | 0.2035 | 1.0000 |
-| S4 | LW_oracle | 3,200 | ceiling 0.075 | 0.047 | 1.0000 |
-| F1 | L0_logit | 2,000 | ceiling 0.05 | 0.008 | 1.0000 |
-| M1 | L0_logit | 2,000 | floor 0.80 | 1.0 | 1.0000 |
-| D1 | L1_logit | 1,000 | floor 0.80 | 0.996 | 1.0000 |
-| B1 | L0_oracle | 3,200 | ratio band [0.93, 1.07] | 0.9947 | 0.9952 |
-| B2 | L0_oracle | 3,200 | ceiling 0.075 | 0.055 | 0.9875 |
-| B2C m = 2 | LC_oracle | 5,600 | ceiling 0.075 | 0.056 | 0.9997 |
-| B2C m = 4 | LC_oracle | 5,600 | ceiling 0.075 | 0.060 | 0.9837 |
-| B2N m = 4, m = 20, bound, control | large | 5,000 | ceilings 0.075, floor 0.50 | 0.0465, 0.0455, 0.0425, 0.9825 | 1.0000 each |
-| B2L | L0_logit | 2,000 | ceiling 0.075 | 0.026 | 1.0000 |
-| B3 | L2_logit | 1,000 | floor 0.80 | 0.89 | 1.0000 |
-| S1N | L1_large | 40,000 | ceiling 0.01875 | 0.0128 | 1.0000 |
-| family-wise product | | | | | 0.9566 |
+Declared: L0_oracle 16,000 and LC_oracle 40,000, averaged product **0.952**. The allocations with
+the fewest keys that meet 0.95 (18,800 and 31,600; 16,000 and 36,000) sit at 0.9500 to 0.9504, so
+16,000 and 40,000 keeps a margin of 0.002 against the rule's approximations. A quadrature with 120
+nodes overstated the average by about 0.003, so the code uses the exact beta-binomial form.
 
-## Declared run: CPU estimate from P0's timing block
+| cell | group | R | rule | P0 count | point | averaged |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | L0_oracle | 16,000 | ceiling 0.075 | 547/10,000 (limit 0.04998) | 1.0000 | 1.0000 |
+| S2 | L0_oracle | 16,000 | ceiling 0.05 | 14/1,000 | 1.0000 | 1.0000 |
+| S3 | LC_oracle | 40,000 | ceiling 0.075 | 109/2,000 | 1.0000 | 0.9989 |
+| S3c | LC_oracle | 40,000 | lower above 0.075 | 407/2,000 | 1.0000 | 1.0000 |
+| S4 | LW_oracle | 3,200 | ceiling 0.075 | 94/2,000 | 1.0000 | 1.0000 |
+| F1 | L0_logit | 2,000 | ceiling 0.05 | 4/500 | 1.0000 | 1.0000 |
+| M1 | L0_logit | 2,000 | floor 0.80 | 500/500 | 1.0000 | 1.0000 |
+| D1 | L1_logit | 1,000 | floor 0.80 | 498/500 | 1.0000 | 1.0000 |
+| B1 | L0_oracle | 16,000 | ratio band [0.93, 1.07] | 0.9947 (SD 0.0223) | 1.0000 | 0.9816 |
+| B2 | L0_oracle | 16,000 | ceiling 0.075 | 110/2,000 (limit 0.05) | 1.0000 | 1.0000 |
+| B2C m = 2 | LC_oracle | 40,000 | ceiling 0.075 | 112/2,000 | 1.0000 | 0.9973 |
+| B2C m = 4 | LC_oracle | 40,000 | ceiling 0.075 | 120/2,000 | 1.0000 | 0.9804 |
+| B2N m = 4 | large | 5,000 | ceiling 0.075 | 93/2,000 | 1.0000 | 0.9993 |
+| B2N m = 20 | large | 5,000 | ceiling 0.075 | 91/2,000 | 1.0000 | 0.9996 |
+| B2N bound | large | 5,000 | ceiling 0.075 | 85/2,000 | 1.0000 | 1.0000 |
+| B2N control | large | 5,000 | floor 0.50 | 1,965/2,000 | 1.0000 | 1.0000 |
+| B2L | L0_logit | 2,000 | ceiling 0.075 | 13/500 | 1.0000 | 0.9996 |
+| B3 | L2_logit | 1,000 | floor 0.80 | 267/300 | 1.0000 | 0.9954 |
+| S1N | L1_large | 40,000 | ceiling 0.01875 | 128/10,000 | 1.0000 | 0.9993 |
+| family-wise product | | | | | 1.0000 | 0.9521 |
 
-| group | R | seconds per key (P0 timing key) | CPU-hours |
+## Declared run: CPU estimate
+
+| group | R | seconds per key | CPU-hours |
 | --- | --- | --- | --- |
-| L0_oracle | 3,200 | 0.270 (`fit-L0-oracle`) | 0.24 |
-| LC_oracle | 5,600 | 0.041 (20 smoke keys) | 0.06 |
+| L0_oracle | 16,000 | 0.270 (`fit-L0-oracle`) | 1.20 |
+| LC_oracle | 40,000 | 0.057 (the review's 10 smoke keys; 0.041 in 20 of mine) | 0.63 |
 | LW_oracle | 3,200 | 0.080 (20 smoke keys) | 0.07 |
 | L0_logit | 2,000 | 0.484 (`fit-L0-logit`) | 0.27 |
 | L1_logit | 1,000 | 0.127 (`fit-L1-0.8`) | 0.04 |
 | L2_logit | 1,000 | 0.295 (`fit-L2`) | 0.08 |
 | LH_logit | 1,000 | 1.798 (`fit-LH`) | 0.50 |
-| L0_flex | 300 | 30 (plan estimate; not timed in P0) | 2.50 |
+| L0_flex | 300 | 39 (the review's smoke keys, single-threaded) | 3.25 |
 | large | 5,000 | 1.709 (`fit-large`) | 2.37 |
 | L1_large | 40,000 | 0.045 (`iw-L1-large`) | 0.50 |
 | primary | 1,000 | 0.270 (upper) | 0.08 |
-| total | | | 6.7 (4.2 measured + 2.5 for C5) |
+| total | | | 9.0 |
 
-Within the plan's 9.3 estimate and its 12 CPU-hour budget.
+This is within the plan's 12 CPU-hour budget. C5 fits single-threaded (`threadpool_limits(1)`, and
+the declared run holds every thread variable at 1), so `--jobs` does not oversubscribe.

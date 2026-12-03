@@ -1,6 +1,6 @@
 # X132 plan, Part A: inverse-weight calibration and tested balance for `point` fits
 
-Rev 13.2, 2026-12-03 (5.3's R set at the declaration from P0's rerun: LC oracle 5,600 for a family-wise pass probability of at least 0.95; rev 13.1: 32(k) and C4 restated to match the implementation; implementation review 3)
+Rev 13.3, 2026-12-03 (5.3 sized by the family-wise pass probability averaged over the pilot's uncertainty: L0 oracle 16,000, LC oracle 40,000; M1 restated as a seam control; B1 accounts lost fits; C5 single-threaded; study review `rows/X132/study-review-declared.md`. Rev 13.2: 5.3's R first set from P0's point rates. Rev 13.1: 32(k) and C4 restated to match the implementation; implementation review 3)
 
 Code anchors are at cleverly-tmle `475340fe` (main). Scope: `rows/X132/scope.md` (the authority for
 what ships), split reviews `rows/X130/split-review.md` to `split-review-4.md`, survey
@@ -1092,17 +1092,17 @@ matches to first order.
 
 | cell | law, learner | quantity | rule (one-sided 99% Clopper-Pearson bounds) | R | pass probability |
 | --- | --- | --- | --- | --- | --- |
-| S1 `size_oracle` | L0 oracle | `propensity[1]` rejects at 0.05 (redraw reference, exact on the oracle) | upper bound ≤ 0.075 | 3,200 | 0.9998 at a true rate 0.05; 0.9875 at 0.055 |
-| S2 `rule_oracle` | S1's fits | any inverse-weight finding under the shipped rule (`m = 4`) | upper bound ≤ 0.05 | 3,200 | 1.000 at 0.025 (the Bonferroni share); 0.9998 at 0.03 |
-| S3 `size_cluster` | LC oracle | `propensity[1]` rejects at 0.05 (clustered chi-square reference) | upper bound ≤ 0.075 | 5,600 (plan 3,200; raised at the declaration) | as S1; 1.000 at P0-e's 0.0545 |
-| S3c `cluster_term` (control) | S3's fits, cross term dropped | rejects at 0.05 | lower bound above 0.075 | 5,600 | ≈1 at the P0-e floor 0.15 (lower bound about 0.134) |
+| S1 `size_oracle` | L0 oracle | `propensity[1]` rejects at 0.05 (redraw reference, exact on the oracle) | upper bound ≤ 0.075 | 16,000 (plan 3,200; raised at the declaration) | 0.9998 at a true rate 0.05; 0.9875 at 0.055 |
+| S2 `rule_oracle` | S1's fits | any inverse-weight finding under the shipped rule (`m = 4`) | upper bound ≤ 0.05 | 16,000 (plan 3,200; raised at the declaration) | 1.000 at 0.025 (the Bonferroni share); 0.9998 at 0.03 |
+| S3 `size_cluster` | LC oracle | `propensity[1]` rejects at 0.05 (clustered chi-square reference) | upper bound ≤ 0.075 | 40,000 (plan 3,200; raised at the declaration) | as S1; 1.000 at P0-e's 0.0545 |
+| S3c `cluster_term` (control) | S3's fits, cross term dropped | rejects at 0.05 | lower bound above 0.075 | 40,000 | ≈1 at the P0-e floor 0.15 (lower bound about 0.134) |
 | S4 `size_weighted` | LW oracle | `propensity[1]` rejects at 0.05; on oracle scores the diagonal term `w^2(1 − s)/s` is exact under any weights, so S4 checks the weighted arithmetic, not the calibration-only approximation of 2.3 | upper bound ≤ 0.075 | 3,200 | as S1 |
 | F1 `false_alarm_learned` | L0 logistic | any inverse-weight finding (`m = 4`) | upper bound ≤ 0.05 | 2,000 | 1.000 at 0.01; 0.987 at 0.03 |
-| M1 `arm_mutation` (control) | F1's fits, arm-1 weight `1/(1 − s)` in `_observed_moment` (the observed statistic only), the shipped redraw reference unchanged (a mismatch between statistic and reference; the same mutation in both is still a valid test, test 32(g)) | any inverse-weight finding of the mutated statistic | lower bound ≥ 0.80 | 2,000 | 1.000 (prototype rate 1.0) |
+| M1 `arm_mutation` (control) | F1's fits, arm-1 weight `1/(1 − s)` in `_observed_moment` (the observed statistic only), the shipped redraw reference unchanged (a mismatch between statistic and reference; the same mutation in both is still a valid test, test 32(g)) | any inverse-weight finding of the mutated statistic. A seam control: it shows the observed statistic goes through `_observed_moment` and the redraw reference is live and detects a mismatch; a consistent arm-weight error in both is invisible to every cell, and the arm weight is witnessed by the unit tests `test_the_arm_one_denominator_is_its_own_score`, `test_only_the_miscalibrated_arm_column_moves`, `test_reading_the_arm_column_off_by_one_fails_the_arm_witness` and `test_the_report_reads_every_arms_own_column` (`tests/unit/test_weight_calibration.py`) | lower bound ≥ 0.80 | 2,000 | 1.000 (prototype rate 1.0) |
 | D1 `detection` | L1 logistic | any inverse-weight finding (`m = 4`) | lower bound ≥ 0.80 | 1,000 | 1.000 at 0.88 or more; 0.964 at 0.85 |
-| B1 `balance_se` | S1's fits | ratio of the mean null-form `se` of `W1` to the SD of its SMD: the printed scale and the diagonal of the clustered reference (the redraw bands do not use it) | 99% bootstrap interval in [0.93, 1.07] | 3,200 | computed by the design test at P0-g's measured ratio and dispersion; R is raised, or the scale diagnosed, before the declaration if it falls below 0.90 |
-| B2 `balance_size` | S1's fits | any balance finding on `W1`, `W2` (randomization reference, `m = 2`; exact under the oracle) | upper bound ≤ 0.075 | 3,200 | 0.9998 at 0.05; recomputed at P0-h's rate |
-| B2C `balance_size_cluster` | S3's fits (LC oracle, no new fits) | any balance finding under the clustered normal reference, at `m = 2` (`W1`, `W2`) and at `m = 4` (with the two functions declared), each gated | upper bound ≤ 0.075, each | 5,600 | 0.9998 each at 0.05; recomputed at P0-h's LC rates (review 3 prototype: 0.0487 and 0.0467, `lcbal.py`) |
+| B1 `balance_se` | S1's fits | ratio of the mean null-form `se` of `W1` to the SD of its SMD: the printed scale and the diagonal of the clustered reference (the redraw bands do not use it) | 99% bootstrap interval in [0.93, 1.07] | 16,000 (plan 3,200; raised at the declaration) | computed by the design test at P0-g's measured ratio and dispersion; R is raised, or the scale diagnosed, before the declaration if it falls below 0.90 |
+| B2 `balance_size` | S1's fits | any balance finding on `W1`, `W2` (randomization reference, `m = 2`; exact under the oracle) | upper bound ≤ 0.075 | 16,000 (plan 3,200; raised at the declaration) | 0.9998 at 0.05; recomputed at P0-h's rate |
+| B2C `balance_size_cluster` | S3's fits (LC oracle, no new fits) | any balance finding under the clustered normal reference, at `m = 2` (`W1`, `W2`) and at `m = 4` (with the two functions declared), each gated | upper bound ≤ 0.075, each | 40,000 | 0.9998 each at 0.05; recomputed at P0-h's LC rates (review 3 prototype: 0.0487 and 0.0467, `lcbal.py`) |
 | B2N `balance_size_large` | L0 at `n = 10^5`, cross-fitted `TMLE` whose treatment learner is the oracle (it ignores its training rows and returns `pi_0(W)`, so the score is fixed and does not depend on the treatments), with a cheap main-terms outcome learner. A declared-mechanism fit cannot carry the fixed-bound cell, because it refuses a bound that moves a declared value (2.7), so all three cells use this fit, for one path. The fallback is reached through the shipped path: `covariate_balance` on that fit with `_WORK_CAP` patched so the call falls back, and the cell reads the returned `CovariateBalance` and asserts `reference == "normal_large"` (the cells sit below the threshold: `n m^2` is `1.6 · 10^6` and `4 · 10^7`) | any balance finding at `m = 4` (automatic bound), at `m = 20` (16 null covariates added), and at `m = 4` with a fixed bound of 0.05 (4.3% clipped), each gated; control: the bound-0.05 statistic centred at 0 | upper bound ≤ 0.075, each; control lower bound ≥ 0.50 | 5,000 each | 0.9999 at 0.054, 0.997 at 0.057, 1.000 at 0.040 (review 5's `pp5.py`); control 1.000 at 0.99; recomputed at P0-h's rates |
 | B2L `balance_size_learned` | F1's fits (L0 logistic) with `functions={"W1*W2", "W1^2"}` declared, functions the main-terms logistic does not fit as terms | any balance finding (`m = 4`: `W1`, `W2` and the two functions) | upper bound ≤ 0.075 | 2,000 | 0.9877 at 0.05; recomputed at P0-h's logistic rate (prototype, randomization reference: 0.029 over 1,700 fits, review 4, `learned_ref.py`) |
 | B3 `balance_detection` | L2 logistic | the `W1*W2` row is a finding (`m = 3`: `W1`, `W2`, `W1*W2`) | lower bound ≥ 0.80 | 1,000 | 1.000 at the P0-f target 0.88 or more; recomputed at P0-f's measured redraw power |
@@ -1129,15 +1129,22 @@ which gives a floor of about 0.94 · 0.97 ≈ 0.91. Even at 0.90 the floor is ab
 descriptive form's size gate enters at 0.99 or more (1.000 at any rate its branch admits). The design test's
 product at the measured rates governs.
 
-**Declared allocation (rev 13.2, P0 rerun at `a391964d`, `rows/X132/p0-reading-2.md`).** The
-sizing rule is family-wise: the product of every gated cell's pass probability at P0's measured
-rates must be at least 0.95, with counts in multiples of 400 and none below this table's. At the
-table's counts the product is 0.79 (B2C at `m = 4`, LC rate 0.060: 0.84; S1 0.990; B2 0.9875;
-B1 0.995). Only L0 oracle and LC oracle are tight (group products below 0.995). The CPU-cheapest
-allocation that meets 0.95 keeps L0 oracle at 3,200 and raises LC oracle to 5,600 (an LC key
-costs about 0.04 s against 0.27 s for an L0 oracle key): product 0.957, B2C at `m = 4` 0.984.
-LC at 4,800 alone gives 0.94. Declared fits: 17,000 at `n = 2000` besides C5. CPU estimate from
-P0's timing: about 6.7 CPU-hours (4.2 measured plus 2.5 for C5's estimate).
+**Declared allocation (rev 13.3, P0 rerun at `a391964d`, `rows/X132/p0-reading-2.md`, study
+review `rows/X132/study-review-declared.md` finding 1).** The sizing rule is family-wise and
+averages over the pilot's uncertainty: each gated rate cell's pass probability is the beta-binomial
+mass of its passing counts under the Jeffreys posterior `Beta(k + 1/2, n - k + 1/2)` of its P0
+count; B1's is averaged over `N(0.9947, 0.0223^2)`, P0-g's ratio and bootstrap SD; a cell exact
+on the oracle score is read at `min(P0 rate, limit)`, with the limits `EXACT_LIMITS` (S1 and S4
+100/2001, S2 50/2001, B2 0.05). The product over every gated cell must be at least 0.95, counts in
+multiples of 400 and none below this table's. At rev 13.2's counts (L0 3,200, LC 5,600, sized at
+P0's point rates) it is 0.68. Declared: L0 oracle 16,000 and LC oracle 40,000, product 0.952
+(B1 0.982, B2C `m = 4` 0.980, B2C `m = 2` 0.997, S3 0.999, B3 0.995). The allocations with the
+fewest keys that meet 0.95 (for example 18,800 and 31,600, or 16,000 and 36,000) sit at
+0.9500-0.9504; 16,000 and 40,000 keeps a margin of 0.002 against the rule's own approximations
+(the Jeffreys prior, a normal on B1's ratio, cells taken as independent). Declared fits: 64,200 at
+`n = 2000` besides C5. C5 fits single-threaded (`threadpool_limits(1)`; the declared run holds every
+thread variable at 1) and measures 39 s a key. CPU estimate: about 9.0 CPU-hours (L0 oracle 1.2,
+LC 0.63 at 0.057 s a key, C5 3.25, B2N 2.37, the rest 1.5), within the 12 CPU-hour budget.
 
 **Red-cell reading** (`guide/studies.md`, "Red cells"; floors never move to pass a draw):
 
@@ -1154,8 +1161,11 @@ P0's timing: about 6.7 CPU-hours (4.2 measured plus 2.5 for C5's estimate).
   does not hold 0.05 at the member level and point to `draws=` (2.3), and the grid gets no S1N row.
 - S3c red (the control does not fail): the cluster law is too weak to witness the term; that is a
   design defect, fixed by a stronger `σ_b` under a fresh declaration.
-- M1 red (the mutation does not fail): a code or design defect, since the arm-1 mutation must show;
-  it is fixed before any fresh declaration.
+- M1 red (the mutated statistic is not detected): the observed statistic no longer goes through
+  `_observed_moment`, or the redraw reference is dead. A code defect, fixed before any fresh
+  declaration. M1 says nothing about the arm weight, which the unit witnesses cover.
+- B1 with lost fits: the accounting fills them with the shared SE-ratio candidate set (SEs at the
+  survivor extremes, SMDs at their mean or vertex splits) and B1 passes only if every fill passes.
 - F1 red: the false-alarm claim on learned correct fits is not licensed; the finding still ships
   (it is a true statement about the fitted scores), the docs quote the measured rate.
 - D1 or B3 red: the detection rate is reported as measured; the readings stay findings-or-nothing
