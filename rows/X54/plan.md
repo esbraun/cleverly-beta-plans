@@ -1086,10 +1086,12 @@ catches it.
     `learned_rule_mean` on `equal10_ruleweak_step1` (stacked also `unequal_ruleweak_step1`);
     stacked `att` on `unequal_share_step1`. Clause 1 gates on those cells; the key's floor reads
     every one of its cells, the step cells included.
-  - *Terminal rule* for 25 keys: every `drtmle_known` key on the three-arm, strata and unequal
-    binary laws except `arm_mean` (17; step 1 and 2 license none), `shift_contrast` and
-    `learned_rule_contrast_natural` in every family, and `stratum_ey_obs` in the in-sample and
-    stacked families (structural, no step run). Their reds failing only clause 1 on the missing
+    After the `DRTMLE` rerun at bounds 0.01 (re-review finding 1), `drtmle_known` `arms3_mean`
+    joins at step 2 (`equal10_share3_step2`, `ey[2.0]`): six keys, 43 draw keys, 125 cells.
+  - *Terminal rule* for 13 keys: `drtmle_known` `stratum_ate`, `stratum_paf`, `stratum_par` on
+    the equal size type (steps 1 and 2 of `equal10_strata` license none), `shift_contrast` and
+    `learned_rule_contrast_natural` in every family, and `stratum_ey_obs` in the `drtmle_known`,
+    in-sample and stacked families (structural, no step run). Their reds failing only clause 1 on the missing
     size type read `control unpowered by law`; the docs name these keys.
   - Registration gates clause 1 on the committed `pilot-clause-one.csv` licensing plus the
     joining step cells (`clause_one_licensing`, M4); a key with no licensed estimate gates
@@ -1409,9 +1411,10 @@ catches it.
     the plan's own 800 line and the project rule above (2026-12-02; the card put to Eric was
     closed on that basis, and he can still overrule it). A smoke
     re-projection above 1,125 (1.25 times) returns to the row thread.
-    **Pilot projection** (12-02, `pilot-sizing.csv`): 821 CPU-h of fits at R = 8,000, of which
-    the 36 joining step keys (5.0) take at most 58 at their all-configuration step-pilot timing;
-    with the summary (about 35) about 856 against the declared 935.
+    **Pilot projection** (12-03, `pilot-sizing.csv`, after the `DRTMLE` rerun): 898 CPU-h of fits
+    at R = 8,000, the 43 joining step keys (5.0) at their all-configuration step-pilot timing (an
+    upper bound); with the summary (about 35) about 933 against the declared 935. Peak memory of
+    the largest key (114 cells) 5.2 GB at 8,000 draws.
 
 ### 5.2 S-l2: `few-cluster-longitudinal-designs`
 
@@ -1707,9 +1710,11 @@ inference Clusters section and F28. Every other shipped entry is predicted at it
 `learned_rule_mean` and `learned_rule_contrast_natural` 40 (in-sample optimism of the learned
 rule: coverage 0.63 to 0.79 at 39), so the docs label them as unsupported below 40 clusters and
 point to the stacked or fold-evaluated fit; stacked learned-rule mean and natural contrast 30;
-in-sample `msm_logit` and fold-evaluated `paf` 15. The pilot's expected raises at R = 8,000 are
-about 100 (G1) and 58 (failure bound) cells over the keys, so several keys will land above their
-predicted floors.
+in-sample `msm_logit` and fold-evaluated `paf` 15. The pilot's per-key chances of a raise above the
+predicted floor at R = 8,000 sum to about 102 (G1) and 58 (failure bound) over the 121 keys
+(re-review finding 4: these are key counts, not cell counts), so most keys are expected to land
+above their predicted floors; `pilot-risky-cells.csv` lists the 6,308 cells whose chance exceeds
+0.05.
 
 ### 5.5 Red readings and owners
 

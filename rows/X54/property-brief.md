@@ -3,21 +3,21 @@
 Run-only. Do not change code, seeds, thresholds, tests or outputs; do not rerun to change a result.
 Report back to the X54 row thread ("Continue X54 part (l)") when done or blocked.
 
-**What:** the S-l1 property run of plan 5.0, 5.1 and 5.7: every draw key of the study (729 keys,
-22,673 declared estimate cells) at 8,000 draws on the `property` stream. 96 shards, packed by the
-pilot's per-key timing (`pilot_costs`, about 8.5 CPU-h of fits each, about 821 CPU-h in all, plus
+**What:** the S-l1 property run of plan 5.0, 5.1 and 5.7: every draw key of the study (736 keys,
+22,680 declared estimate cells) at 8,000 draws on the `property` stream. 96 shards, packed by the
+pilot's per-key timing (`pilot_costs`, about 9.3 CPU-h of fits each, about 898 CPU-h in all, plus
 the in-shard summary). Each shard fits whole keys and runs the registered summary on them.
 
 **Runners:** twelve cloud runners, R0 to R11. Runner `Ri` takes shards `8i` to `8i+7`. Run
 `P = min(nproc --all, floor(available GB / 5))` shards at a time, one process each: the largest
 key (114 cells) peaks at 5.2 GB at 8,000 draws (memory smoke 12-03), the median key (16 cells)
-at about 1.1 GB. On a 4-core, 16 GB machine that is 3 processes, about 23 h per runner.
+at about 1.1 GB. On a 4-core, 16 GB machine that is 3 processes, about 25 h per runner.
 
 ## Setup
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git checkout COMMIT   # branch claude/project-thread-9wjk78
+git checkout 79783ca64   # branch claude/project-thread-9wjk78
 uv sync --extra dev
 git clone https://github.com/esbraun/cleverly-beta-plans ../plans
 cd ../plans && git checkout -B claude/x54-l-property-R<i> origin/main && cd ../cleverly-tmle
