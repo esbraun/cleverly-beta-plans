@@ -32,3 +32,4 @@ done continuous_survival_functionals_properties: 60 rows
 start continuous_survival_concrete R=20
 done continuous_survival_concrete: 1440 rows
 start continuous_survival_bootstrap_screen R=5
+done continuous_survival_bootstrap_screen: 5 rows
