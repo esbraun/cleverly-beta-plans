@@ -11,7 +11,7 @@ your shard and push it. **You do not merge.** The X130 thread merges the four sh
 
 ## What and how long
 
-- Repo `esbraun/cleverly-tmle`. Code commit **`__DECLARATION__`**, the declaration commit on
+- Repo `esbraun/cleverly-tmle`. Code commit **`1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6`**, the declaration commit on
   `claude/project-thread-vt4nh2-c`. `PILOT_RECORD` is filled there from the pilot (pilot
   review C), so the declared run starts.
 - Placement: **one cloud runner with 4 cores per shard, 4 shards.**
@@ -62,7 +62,7 @@ Before you start, check the branches:
 git ls-remote https://github.com/esbraun/cleverly-tmle.git 'refs/heads/claude/project-thread-vt4nh2-c-run*'
 ```
 
-- The `-run-base` line must show `__DECLARATION__`. If it does not, stop and report.
+- The `-run-base` line must show `1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6`. If it does not, stop and report.
 - On a first start your `-run-K` line must show it too. It moves once you push checkpoints.
 
 ## Setup
@@ -75,7 +75,7 @@ Python and library versions, and the merge refuses shards that ran under differe
 git clone https://github.com/esbraun/cleverly-tmle.git ~/lal && cd ~/lal
 git fetch origin claude/project-thread-vt4nh2-c-run-base claude/project-thread-vt4nh2-c-run-K
 git checkout -b run-base --track origin/claude/project-thread-vt4nh2-c-run-base
-git rev-parse HEAD     # must print __DECLARATION__
+git rev-parse HEAD     # must print 1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6
 cat > /tmp/lal-constraints.txt <<'EOF'
 numpy==2.5.5
 scipy==1.18.1
@@ -273,4 +273,28 @@ shards hold every key exactly once. It fits nothing, and publishes as an unshard
 
 ## Smoke at the code commit
 
-__SMOKE__
+The declared property smoke (`--property-smoke 0.005`) was run at `1fa0486e3` through the
+shared driver's property step. It used the `smoke` stream, at least two data sets per cell, and
+one injected failure.
+
+- It fitted 300 property keys in one process (one of them the injected failure), and wrote `properties.csv`, `printed.csv`, the row
+  file, the three failure files, `timings.csv`, and two primary fits on the `smoke_primary`
+  stream (both covered).
+- The injected failure on the first P-ok history key was accounted: P-ok's history cells, left
+  with one data set, were set aside as "bound exceeded", and `FAILURE_BOUND = 0` turned the
+  family's gated rows red, as declared.
+- At two data sets per cell the other gated rules read red or green by chance. That is
+  expected, and it says nothing about the run.
+
+Seconds per fit, one process per key (the smoke's container, about 1.47 times the pilot
+runner's seconds):
+
+| kind | fits | seconds per fit |
+| --- | --- | --- |
+| history | 5 | 9.9 |
+| slope | 28 | 0.8 |
+| ladder | 8 | 137 (mean over the four pipelines) |
+| drift | 4 | 20 |
+| direct | 170 | 2.2 |
+| witness | 46 | 0.06 |
+| density, balance and the oracles | 38 | 0.7 or less |
