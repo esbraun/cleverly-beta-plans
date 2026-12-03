@@ -7,3 +7,5 @@ done continuous_survival_variance: 1200 rows
 start continuous_survival_functionals R=20
 done continuous_survival_functionals: 500 rows
 start continuous_survival_bootstrap R=5
+done continuous_survival_bootstrap: 60 rows
+start continuous_survival_bootstrap_cross_fitted R=5
