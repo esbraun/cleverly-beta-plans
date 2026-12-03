@@ -1,6 +1,6 @@
 # X139 plan: Cox hazard learner and continuous-time survival engines at 1M rows
 
-Rev 2.1, 2026-12-03 (rev 1 reviewed in `plan-review.md`, rev 2 in `plan-review-2.md`; remediation in section 10). Base: cleverly-tmle main `628f4134`. Comparison plan under the
+Rev 2.2, 2026-12-03 (reviews: `plan-review.md` rev 1, `plan-review-2.md` rev 2, `plan-review-3.md` rev 2.1; remediation in section 10). Base: cleverly-tmle main `628f4134`. Comparison plan under the
 [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Evidence: [survival.md](../../external-review/scaling-review-2026-12-03/survival.md) (C-1 to C-6,
 m-2, m-3), [scope.md](scope.md).
@@ -177,15 +177,26 @@ counts) can flip on a knife edge; 5.1 measures that on the registered studies be
   when it returns, so at most `min(n_jobs, jobs)` copies exist at once (the guard's `COX_ROWS`
   term per job). One job per model, not per fold, so a fit without cross-fitting (one fold) still
   runs its J + 2 models in parallel (rev 2 review N1);
-  (3) run them in threads through `map_parallel(..., require="sharedmem")`, each job in a copied
-  context under its own warning recorder, exactly as `_chunked.run_walk` does
-  (`_chunked.py:107-139`), errors raised in job order; (4) consume results in the original order.
+  (3) run them in threads through `_chunked.for_blocks` (which calls `map_parallel(...,
+  require="sharedmem")`), each job in a copied context under its own warning recorder, as the
+  walk's blocks run, errors raised in job order; (4) consume results in the original order.
 - Each job runs under `thread_limit()`, the package's configured native limit (one thread by
   default: "single-threaded fits, parallel across fits", `learners/_threads.py`), at every
   `n_jobs`, including 1. A fit's BLAS reductions are then the same whatever runs beside it, so the
-  existing bitwise `n_jobs` tests (`test_continuous_survival_blocks.py::test_threads_change_no_bit`
-  and the two-BLAS-threads test) keep holding; a user fitting one very large model raises the limit
-  with `set_thread_limit(None)` (rev 2 review N7).
+  existing bitwise `n_jobs` test (`test_continuous_survival_blocks.py::test_threads_change_no_bit`)
+  keeps holding. DR15 becomes two rules: the walk leaves BLAS settings alone (the two-BLAS-threads
+  test keeps watching only the walk's blocks: the engine calls its own `for_blocks` binding for the
+  nuisance jobs, so the test's patch of `_chunked.for_blocks` sees the walk alone), and each
+  nuisance fit runs under the package limit, restored after (new witness: a wrapped
+  `select_hazard` reads one BLAS thread inside every fit under a caller setting of two, and the
+  caller's two after; removing `thread_limit()` fails it). A user fitting one very large model
+  raises the limit with `set_thread_limit(None)` (rev 2 review N7, rev 2.1 review M1).
+- BLAS setting per arm, stated for every comparison: base ran the nuisance fits at the caller's
+  BLAS setting (all cores by default); the candidate runs them at the package limit (one thread).
+  5.1 runs both arms with every BLAS pool pinned to one thread (as the studies themselves run,
+  OMP=1), so the comparison isolates the code change. K3 and K5 report both the pinned comparison
+  and the shipped-defaults comparison, and K1b times a single-threaded `syrk` at 1e6 rows so the
+  one-thread cost is measured, not assumed (rev 2.1 review m2).
 - Results do not depend on `n_jobs` for `CoxHazard`, `StratifiedNelsonAalen`, the seeded
   propensity candidates, and seeded or clonable scikit-learn learners. A user learner drawing from
   NumPy's global generator without a `random_state`, or one that is not thread-safe, is not covered;
@@ -288,8 +299,11 @@ replicate in its slice shows a flip, or a difference `|delta| > 1e-8 * max(|psi|
 estimate (the SE term keeps the rule defined at psi near 0); otherwise it does not. The slice is a
 sample of the study's replicates, so a no-flip result bounds the flip rate (at 20 replicates per
 cell, a per-replicate flip rate above about 15% per cell would be seen with probability 0.96), it
-does not prove its absence; a study whose recorded verdict sits within one replicate's change of
-its threshold is listed and read by hand (rev 2 review N2). Runs in a
+does not prove its absence. The difference test applies to every estimate the study records
+(psi and SE per target, cell and replicate), with the study's own diagnostics compared for flips.
+A study whose recorded verdict sits within one replicate's change of its threshold is listed in the
+evidence note for the record; the binary rule above still decides (rev 2 review N2, rev 2.1 review
+m1). Runs in a
 run-only runner thread on the brief this thread writes (project rule); the brief carries the
 keepalive and checkpoint-push rules.
 
@@ -388,3 +402,13 @@ files; `_memory.py` is shared with no open branch.
 | N7 nit, BLAS threads | every nuisance job runs under the package's thread limit at every `n_jobs`; K5 both arms at the shipped setting |
 | N8 nit | the gradient reads the full `Zbar`; the entry subtraction's second `(M, q)` array is inside the guard's `COX_FIT = 3` (design, `S1`, the entry tail) |
 | N9 nit | 4.4 lists the hard-cases test; the n 12,000 fixture's search recorded; K1 hazards follow the pilot |
+
+### Remediation of the rev 2.1 review (`plan-review-3.md`)
+
+| finding | change in rev 2.2 |
+| --- | --- |
+| M1 major, DR15 test fails | DR15 split into two rules; the walk test watches the walk alone (separate `for_blocks` binding for the nuisance jobs), and a new nuisance witness reads the limit inside every fit; both pass on the branch. Verified again in the implementation review rather than a fourth plan review, since the fix is code and tests already on the branch |
+| m1 | near-threshold verdicts recorded, the binary rule decides; the difference test's scope stated |
+| m2 | BLAS setting per arm stated; 5.1 pinned to one thread; K3/K5 report pinned and shipped defaults; single-threaded syrk timed at 1e6 |
+| m3 | `carry` copied, so two blocks at most (`COX_BLOCKS = 2` holds) |
+| nits | stale comment fixed; A4 names `for_blocks`; N3's extended-precision test skips where `longdouble` is double |
