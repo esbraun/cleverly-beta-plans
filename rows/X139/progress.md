@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: PR A is tmle PR #992 (branch `claude/project-thread-fq426a`); CI on 564c2de8 failed one prose check (paragraph length), fixed in local commit dad50738 in the PR A worktree, pushed once the remaining shards finish. PR B on `claude/x139-pr-b` head 0749ea70: reviews B1 (REVISE) remediated, B2 READY (its minors fixed). Study review B FIX FIRST: all findings fixed (compare now checks integer counts, rerun on PR A's CSVs still clean: `evidence/5.1-recheck/`; L2s budget 0.25 GiB; run script `evidence/pr-b/run_b.sh`).
+- State: PR A merged (tmle #992, 325bad18). PR B on `claude/x139-pr-b` head c6ae7384: main merged in and main's non-finite, infinite-jump and underflow-share changes ported into the blocked walk (262 targeted tests pass). The runner measures 0749ea70 (PR B's own change before the merge; the merge only brings main's code, so the equivalence base 564c2de8 vs 0749ea70 isolates PR B).
 - Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); results `claude/x139-equivalence-run` (PR A) and `claude/x139-pr-b-run` (PR B, runner creates).
-- Open PRs: tmle #992.
-- Running jobs: PR B runner requested from the coordinator (brief `runner-brief-B.md`, candidate 0749ea70).
+- Open PRs: none.
+- Running jobs: PR B runner (brief `runner-brief-B.md`, candidate 0749ea70), reports to this thread.
 - Open decisions: none. Eric 12-03: no new rows after this one.
-- Next step: merge #992 on green; merge main into `claude/x139-pr-b`; read the runner's results against plan 11.6; open PR B.
+- Next step: read the runner's results against plan 11.6; register them; open PR B; close the row.
 
 ## Log
 
@@ -26,3 +26,4 @@ One dated entry per step, newest last.
 - 2026-12-03: 5.1 first pass: no study regenerates. PR B exploration and walk design committed; plan rev 3 -> 3.1 -> 3.2 after plan review 4 (B3 prefix-sum score and B4 windows dropped; B2 streamed nodes on the C2 walker pattern).
 - 2026-12-03: PR B B1-B8 implemented (tmle 7107cf3e..1207b1b9). B6 found and fixed: the dense walk held six node states (initial, rejected candidate and old direction kept alive), now four; a kept-block count smaller than a node's blocks walked that node whole at about four times the priced cost, now every node streams under a count; the `_prefix` censoring products were uncounted. Traced peaks at n 300 within 1.03-1.28x of the prediction (whole and streamed, p 2 and 50, block sizes 2^14, 2^17, default); kept-block price within bounds with a doubled-block mutation failing.
 - 2026-12-03: PR A opened as tmle #992 after the 5.1 second pass came back clean. Implementation review B1 REVISE: guard picked the dense walk in a band, no learner lock on block threads, cost statement missing; fixed in bafdd454; re-review B2 READY, minors in 0749ea70. Study review B FIX FIRST (compare skipped integer count columns: fixed and rerun, still clean; L2s barely streamed at 2 GiB: 0.25 GiB; L3 rate from walk_node time; traced and untraced runs split; run script with killed markers; integer-grid rounding).
+- 2026-12-03: PR A merged (#992). main merged into PR B (c6ae7384) with main's refusals and underflow share ported into the blocked walk; 262 targeted tests pass.
