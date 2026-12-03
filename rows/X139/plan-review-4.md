@@ -375,3 +375,198 @@ and decided by the rule.
 6. **Missing for the row goal.** The nuisance-phase guard term (M4) and the large-n bounded-M cell
    with its phase split and 1M projection (M5 L5). Everything else to 1M on bounded grids is a
    constant factor that 11.1 documents.
+
+---
+
+## Rev 3.1 re-review
+
+Reviewer: narrow re-review (Opus), 2026-12-03. Scope: plan section 11 rev 3.1 (11.1-11.8), the
+status of findings X1-M7, m1-m9 and n1-n4 above, and new blockers or majors in the rewritten
+parts. Code read: `_chunked.py` `ladder_decision` (C:250-317) and `run_walk` (C:806-1010);
+`_longitudinal_targeting.py` `walk_node` (T:568-655); `_memory.py` `nuisance_bytes`
+(M:339-391). Sections 11.1-11.8 were read in full. Earlier sections were not re-read.
+
+**Verdict: APPROVE AFTER FIXES.** X2's design is now in the plan, and `ladder_decision` matches
+the longitudinal loop once its parameters are named (R1). Three majors remain:
+- N1: the all-kept path holds whole-node direction and candidate arrays that the guard prices as
+  one state per kept block, so the fit can be admitted and then run out of memory.
+- N2: B5 and `_past_cap` still recompute Cox scales per block, so test 4's bitwise claim fails on
+  correct code.
+- N3: if the sizing sweep runs once per pass, the floor counts are taken twice per regime, and no
+  test compares that against today.
+
+Each is a plan-text fix. None needs a redesign.
+
+### Status of the rev 3 findings
+
+| # | status | note |
+| --- | --- | --- |
+| X1 row-batch bitwise | resolved, two gaps | 11.2 states the partition rule and C2-style kept factors. Two gaps remain: `_prefix`/`_past_cap` (N2), and that a kept factor must come from the same rows as today's call (m-a). |
+| X2 walk loop | resolved, one gap | Kept scope, replay, ladder, final pass, light record, training passes and threads are all specified. The gap is the all-kept path's memory (N1). |
+| M1 floor counts | partly | Counting happens only in the sweep and never on a rebuild. Counting once per regime, as today's shared bases do, is not stated (N3). |
+| M2 windows, M3 prefix score | resolved | Both dropped (11.1). `node_scores` is unchanged, and the masks are built per block. |
+| M4 guard | mostly | The nuisance phase, continuation fit, per-thread set, ladder and kept scope are listed. The all-kept pricing (N1) and the Cox and treatment fit working sets (m-b) are missing. |
+| M5 acceptance | resolved | L2s, the L3 rate and L5 added. L3 now has M about 200, not 2,000, see m-c. |
+| M6 fast-suite cost | resolved | n at most 300 under `tracemalloc`. |
+| M7 linear path | resolved | Members, live mask, `taken` chain, zeroing, the derived bound (11.4) and the mutations. Nit: use `scipy.special.expit`, which is the function sklearn calls. |
+| m1-m9 | resolved | `NodeRecord`, the cached `scheduled` vector, scaled tolerances, U slices, the L1 flip rule, L4's p, `_past_cap`, the NaN rule, docs map, tiers, docs_impact, slow cells, m9 text. |
+| n1-n4 | resolved, one partial | The log line has been added. In n3, duplicate visits of one unit rounded onto one grid point are still not handled (m-c). |
+
+### R1. `ladder_decision` against `walk_node`: it matches, with three conditions to state
+
+The dense loop (T:629-655) works as follows:
+- The outer condition is `steps < max_steps and halvings < 2 * max_steps and step >= MIN_STEP`.
+- `length == 0` counts as converged.
+- The direction is computed once per `v`.
+- The inner loop runs `while step >= MIN_STEP and halvings < 2 * max_steps`. It accepts when
+  `isfinite(trial_length) and trial_length < length`, then sets
+  `step = min(2 * step, initial_step)` and breaks. Otherwise it halves and counts.
+- The inner loop's `else: break` ends the walk without appending to `history`.
+
+`ladder_decision` (C:281-301) checks the same three-part condition before each rung. It rejects a
+rung that is not finite or `>= length`. It accepts with `min(2 * step, initial_step)`. It returns
+`accepted=None` when the condition fails or the rungs run out. `run_walk`'s rung list
+(C:930-936) generates only rungs the loop can reach, and its outer `while` re-checks the same
+condition. An exhausted ladder with the condition still true is therefore followed by another
+pass, from the same state and at the same `v` (deterministic, so the same bits), which matches
+the dense inner loop continuing. A condition failure ends the walk with no `history` entry, as in
+the dense loop. The inner loop does not test `steps < max_steps`, but `steps` changes only on an
+acceptance, which leaves the loop, so the extra test in `ladder_decision` never binds.
+
+The three conditions B2 should state, so the implementation review does not have to rediscover
+them:
+1. Call with `halving_cap = 2 * max_steps` (not `max_steps`) and `min_step = MIN_STEP`.
+   `T` imports the same constant from `_targeting` (`MIN_STEP = 1e-8`, TJ:73).
+2. Pass every `Outcome` with `low=None`. The longitudinal walk has no survival floor or held
+   pairs, so `marked`, `retried` and `Accepted.held` stay unused.
+3. Judge each rung by the longitudinal statistic (`score_of` on the committed full `(c, P)`
+   `parts`, `sqrt(trial @ metric @ trial)`), and append to `history` only on an acceptance, with
+   `max(|score| / sigma)`.
+
+Test 2's mutation "first rung only" is the right control. Add a fixture where a ladder pass ends
+with no acceptance and a second pass follows (at least 4 consecutive halvings at a streamed
+node). That covers the exhausted-ladder path.
+
+### New findings
+
+**N1. major: the all-kept path holds about five state-sized whole-node arrays, but the guard
+prices kept blocks at one state each, so a fit can be admitted that does not fit.**
+(11.3 B2 "All kept" and "Kept blocks"; B6 kept-blocks term)
+
+- B2 says the all-kept walk is "today's `walk_node` loop", with the direction computed once per
+  accepted step and reused across halvings, and "memory as today minus B7". That loop holds, for
+  the walked node:
+  - the state;
+  - the whole-node direction `(E, c, M)` + `(J, c, U, B)` (`_direction`, `T:528`);
+  - the whole-node `candidate`;
+  - `tilt_jumps`' two whole-node temporaries (`np.exp(increment)` and `step * exits`).
+
+  That is about five state copies (exploration 2.2).
+- B2's "Kept blocks" bullet says kept blocks keep their state and are "written in place on
+  acceptance (C2's `keep`)". B6 sets `resident` from what remains, as C2 does, where each kept
+  block costs one state. With that pricing, `resident == blocks` is reachable at about a fifth of
+  the memory the all-kept loop needs.
+- Bitwise consistency is fine: the direction is a deterministic function of the same state bits
+  through the same per-block `node_direction` calls, and `tilt_jumps` is elementwise (its
+  reduction runs over E only). So reusing it across halvings gives the same trials as the
+  streamed path's per-pass recomputation. The problem is memory only. Note that C2's own all-kept
+  path (`rungs = 1`) recomputes the direction every pass and keeps no whole-node candidate
+  (C:877, `_trial_rows`). B2 deliberately departs from C2 here to keep today's speed.
+- Fix (either option):
+  - (a) Price the all-kept configuration at state + direction + candidate + two tilt temporaries
+    for the largest node. B6 chooses `resident = blocks` only when that fits, and otherwise
+    streams with `resident < blocks` at one state per kept block. State the two prices in B6.
+  - (b) Run the all-kept path blockwise. Each kept block keeps its state and its direction at the
+    current `v` (two states per block). The candidate is a transient per thread, and the accepted
+    candidate is rebuilt by replaying one tilt, so no whole-node candidate exists.
+
+  Option (a) keeps L1's speed with the least code. Either way, L4 and test 5 must include an
+  all-kept run whose traced peak is at most the prediction. Add a mutation (price all-kept at one
+  state per block) that fails test 5's bound at n 300.
+
+**N2. major: B5 and `_past_cap` still recompute the censoring scale per block, so test 4
+("`_prefix` bitwise equal for block sizes 1, 7 and all rows") fails on correct code.**
+(11.3 B5; 11.5 test 4)
+
+11.2 keeps whole-node Cox scales for the node hazards. B5 blocks `_prefix`'s `(R, M)` temporaries
+over a row partition, but `_prefix` calls `_cumulative(fits.censoring, index, X)` (`L:1110`). Per
+block, that is `exp(X[rows] @ beta)` on a subset, which is the row-batch dependence X1 measured.
+Test 4's justification ("the reductions are per row over M, so block size does not enter a row's
+sum") covers the product over M, not the scale. `_past_cap`'s per-tau `_cumulative` (`L:1733`) is
+the same case.
+
+Fix: B5 and `_past_cap` take each fold's `hazard_factors` once, over today's rows. For `_prefix`
+that is all segment rows of the fold group, an `(R,)` scale. For `_past_cap` it is `chosen` per
+tau. They then block only `scale[rows, None] * base[None]` and the reductions. Test 4 then holds
+for Cox and `StratifiedNelsonAalen`. For other censoring learners, state rounding.
+
+**N3. major: "counted in the sizing sweep" does not say once per regime. Today the bases, and
+with them the floor counts, are built once per regime and shared by the initial and targeted
+passes (`L:1596-1616`). No test compares the counts against today.** (11.3 B2 sizing sweep;
+11.5 tests 2 and 3)
+
+B2 says the `scheduled` vector is kept "for the node and pass". Kept blocks are freed at the end
+of each node of each pass. If the sweep runs in both the initial and the targeted pass,
+`floor_cells` is counted twice per regime for the full-sample bases and once per training pass.
+In-sample, `bounded_share`'s numerator and denominator both double, so the share does not change.
+Cross-fit, the training passes' cells get relatively less weight, and the share moves.
+- Test 2 compares settings with each other, and the double count is the same in every setting.
+- Test 3 compares psi, SE, ICs, steps and halvings against today, not the record's diagnostics.
+- So neither test catches it.
+- The same applies to the bounded flags if `run` sums them from both passes. Today it sums
+  `targeted.bases` only (`L:1623-1627`).
+
+Fix:
+- Run the sweep once per node per regime, and once per training pass, as today.
+- Keep `scheduled`, the floor counts and the bounded flags in the node's `NodeRecord` (or beside
+  it) for both passes.
+- Test 3 compares the whole record against today on an in-sample and a cross-fit fixture: the
+  integer counts exactly, `bounded_share` and `jump_bound_share` exactly, psi and SE at rounding.
+- Mutation: run the sweep in both passes. It must fail on the cross-fit fixture. Its witness is a
+  training pass whose floored share differs from the full-sample bases'.
+
+### Minors
+
+- **m-a. Kept factors come from today's rows, call by call.** (11.2)
+  - Today the factual visit hazard is predicted on the non-follower subset `others` with the
+    observed design (`L:1183-1184`), per fold group. Its kept scale must come from exactly that
+    call, not from all node rows with `X_obs`.
+  - In cross-fit, every hazard is called per fold group within the node (`_cumulative`'s
+    `index == m`, `L:1084`).
+  - Say "one call per fold group on the rows today's call uses". Test 3's "node exits bitwise
+    equal" is the check, and it needs a fixture with non-followers and with cross-fitting.
+- **m-b. B6's nuisance term needs the fit working sets as well as the arrays.**
+  - B6 lists `X`, `TX`, `by_baseline(TX)`, the `X[train]` copies and the models. It also needs:
+    - each Cox fit's working set (PR A's `COX_ROWS` and `COX_FIT`, M:73-76);
+    - `select_hazard`'s inner-fold copies;
+    - the default treatment selection (`TREATMENT_FIT`, M:83, over the four logistic candidates
+      and their inner folds).
+  - Reuse `nuisance_bytes`' constants (M:339-391).
+  - The `_fit_cap` loop is serial (`n_jobs` is not used there, exploration 1), so count one fit
+    at a time.
+  - State that the prediction is the maximum over phases (nuisance, then the walk), not their
+    sum. `X` is freed when `_fit_cap` returns (`_CapFits` holds no design).
+- **m-c. L3 and L5 at M about 200, and the rounding procedure.**
+  - "1/200 of the last horizon" gives M about 200 at both n 20,000 and n 100,000. L3's rate check
+    against L1 (M 3,948) then compares very different block shapes: 873 rows per block against
+    44. Per-row Python costs in the builder (the `p1` list comprehension, the `next_value` dict)
+    weigh more at small M.
+  - Specify the rate as walk time divided by walked cell-evaluations, with nuisance and
+    construction excluded, and record construction separately.
+  - Two visits of one unit rounded onto one grid point make a zero-length segment. Say that they
+    are merged (the later visit dropped), and that `from_frame` accepts the result, before the
+    run.
+- **m-d. Test 2's witness for the "count on every build" mutation.** The mutation inflates the
+  share only if blocks differ in their floored share. Name a fixture with that property (a forced
+  small partition where one block holds the floored rows).
+- **m-e. B6 per-thread working set.** Name the replay's direction and tilt temporaries per block.
+  That is `(E, c_blk, M)` + `(J, c_blk, U, B)`, two or three times over, which is not
+  `node_rows`' `working`. Also name the `LADDER x 2` full `(c, P)` rung arrays (C:937-938),
+  which are small but O(c).
+
+### Nits
+
+- 11.5 test 1: "bitwise across slice sizes chosen by the partition rule". The rule fixes the
+  slices. The test means bitwise across `resident` and `n_jobs`, so say that.
+- B6's text does not mention the cross-fit training passes, though 11.8 says it does. A clause
+  would fix it: they run at `walk=False` with nothing kept, so the per-thread term covers them.
