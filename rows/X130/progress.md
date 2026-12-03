@@ -108,3 +108,10 @@ One dated entry per step, newest last.
     - the max(1, ·) floor is removed: a stratum left empty is a failed refit.
 
   Main run still about 105 CPU-h. Next: a check of the touched lines, then a plans PR.
+- 2026-12-03: Check of rev D3 (`plan-review-D2.md`, f6399f0a): ready for a plans PR after one edit, now applied in the plan. The edit:
+  - Thinning declares floor rounding.
+  - A preflight omits, before any refit, a share that leaves a non-empty stratum empty or short for positivity, and names it.
+  - T3's 2-PSU BRR witness now expects share 1/4 omitted and named, and share 1/2 run.
+  - The two-phase reference carries an O(1/m) rounding shift; design I's is exact.
+
+  Next: the coordinator opens the plans PR.

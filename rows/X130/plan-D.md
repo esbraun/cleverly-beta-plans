@@ -1,6 +1,7 @@
 # X130 Learner-assessment tools: Part D plan (the remaining families)
 
-Rev D3, 2026-12-03. It remediates plan review D2 (`plan-review-D2.md`, plans commit `4ef78338`:
+Rev D3, 2026-12-03, with the edit required by the check of rev D3 (`plan-review-D2.md`, plans commit
+`f6399f0a`: floor rounding and a share preflight). It remediates plan review D2 (`plan-review-D2.md`, plans commit `4ef78338`:
 2 major, 7 minor; table "Remediation of plan review D2" at the end). Rev D2 remediated plan review D1 (`plan-review-D1.md`, plans commit `d3196a30`:
 8 major, 11 minor, 5 nits, "amend then implement") and records the coordinator's decisions on
 Q0 to Q8 (2026-12-03, "merit over cost"). Q1 and Q8 also go to Eric, and work proceeds on the
@@ -273,12 +274,20 @@ and `replicates` (`data/replicates.py`, PSU groups as `data.cluster`). Two-phase
   stratified draw (the two-phase ladder, design I's ladder, and any stratified share) is read
   against the per-stratum reference of 2.5, which is exact for the counts kept. Drift, the gap and
   the swaps read in SE units and need no subsample reference.
-- **Too-small strata** (m7 of review D2). A share keeps `round(share * n_s)` units of stratum
-  `s`, with no floor. A share at which a stratum with `n_s > 0` keeps no unit, or keeps too few
-  phase-two units for the positivity of `pi(V)`, is too small for the design: that refit is a
-  failed refit (counted, as for the dose-response guard), and the reading lists the strata
-  concerned. No stratum is ever kept at a floor above its proportional count, so no tiny stratum
-  is over-weighted. The reading also reports the largest `|m_s / n_s - share|` over strata.
+- **Too-small strata** (m7 of review D2; check of rev D3). A share keeps
+  `m_s = floor(share * n_s)` units of stratum `s`: **floor rounding**, declared. Not half-up, which
+  would give unequal realized shares across strata (on 2-PSU strata, share 1/4 would keep one PSU
+  of two, an effective share of 1/2), and not Python's banker's `round`. No stratum is kept above
+  its proportional count, so no tiny stratum is over-weighted. The reading reports the largest
+  `|m_s / n_s - share|` over strata.
+- **Preflight.** The kept counts are a deterministic function of the share and the stratum sizes
+  (and, for two-phase, the phase-two counts), so before any refit each share is checked: a share
+  at which some stratum with `n_s > 0` keeps `m_s = 0`, or keeps too few phase-two units for the
+  positivity of `pi(V)`, is **omitted** and runs no refit. The omission names the share and the
+  strata, for example "share 1/4 keeps no PSU of a 2-PSU stratum (strata 1-12); drift reads share
+  1/2 only". The same preflight applies to the ladder's rung. A positivity failure that depends on
+  the kept keys, not only on the counts, is still a failed refit, counted as for the dose-response
+  guard.
 
 - **The unit of every refit reading is the fit's linearized design SE** (m3). On a replicate fit
   with `replicate_variance="refit"`, share refits run with `replicate_variance="linearized"`: the
@@ -514,10 +523,10 @@ reuses the fit's folds, seeds and `random_state`. Part D adds design strata (M4)
 
 - **The stratified rule.** Each unit carries a key `keys[u]` from the check's seed stream. In each
   design stratum `s` (2.7; a single stratum when the fit has no design), keep the
-  `round(share * n_s)` units with the smallest keys, with no floor; a share at which a non-empty
-  stratum keeps no unit is a failed refit (1.2.7, m7 of review D2). Shares are nested (the
-  share-1/4 set is inside the share-1/2 set), as Part C's rule is. Without design strata this keeps
-  `round(share * n)` units, a fixed-size version of Part C's Bernoulli rule; Part C's code path is
+  `floor(share * n_s)` units with the smallest keys; the preflight of 1.2.7 omits, before any
+  refit, a share at which a non-empty stratum would keep none (m7 of review D2; check of rev D3).
+  Shares are nested (the share-1/4 set is inside the share-1/2 set), as Part C's rule is. Without
+  design strata this keeps `floor(share * n)` units, a fixed-size version of Part C's Bernoulli rule; Part C's code path is
   unchanged for longitudinal fits.
 - **Mediation.** Six roles; an unset `mediated_*` learner's fallback is resolved and wrapped once
   (`mediation.py:910-919`). The unit is the row.
@@ -556,8 +565,11 @@ Cox per hazard, 5.2 to 7.8 s with the default libraries; blip 0.5 s at `n = 1000
   `psi_subsample - psi_full` is `sum_h W_h^2 S_h^2 (1/m_h - 1/n_h)`, at the **realized** `m_h`, with
   `W_h` the stratum's weight in the estimate and `S_h^2 = sum_{i in h} (D_i - Dbar_h)^2 / (n_h - 1)`
   the within-stratum variance of the influence contributions, with the `n_h - 1` denominator (Part
-  A's `n/(n - 1)` factor). For a linear statistic this is exact given the sample, so it is exact
-  for the counts actually kept, whatever the rounding.
+  A's `n/(n - 1)` factor). For a linear statistic this is exact given the sample for the counts
+  actually kept. **Design I** is exact whatever the rounding, because its stratum weights are
+  fixed at `q_0` and `1 - q_0`. **Two-phase** is exact to first order, up to an `O(1/m)` rounding
+  shift: the subsample weights its strata by `m_h / m`, not `n_h / n`, which adds
+  `sum_h (m_h / m - n_h / n) Dbar_h`, negligible against the `O(m^-1/2)` spread.
 - **Two-phase** (M5; M2 of review D2). Phase-one units (cohort members, including `C = 0`) with
   their phase-two data are independent draws of one law under the estimator's Bernoulli
   phase-two model (`two_phase.py:24-25`; Hejazi et al. 2021, sec. 2.3). The ladder subsamples
@@ -702,8 +714,12 @@ refit and the linearized replicate refit (estimate and plug-in SE). Mutations: a
 **T3. Unit thinning.** Every learner fit trains on `K` intersected with its rows, at the sites of
 2.4 and the two-phase roles. Per design: whole PSUs within strata, phase-one units within
 phase-two strata, rows within outcome strata (design I), whole matched sets. Nestedness across
-shares. **Mutation (M4):** global Bernoulli keys empty a stratum at share 1/4 on a 2-PSU BRR
-witness, and the stratified rule never does. Two-phase thinning keeps `C = 0` cohort members (a
+shares. **2-PSU BRR witness (M4; check of rev D3):** under floor rounding, share 1/4 keeps
+`floor(0.5) = 0` PSUs per stratum, so the preflight omits it before any refit (no refit is run)
+and the reading names share 1/4 and the strata; share 1/2 runs and keeps exactly one PSU of each
+stratum. **Mutations:** global Bernoulli keys at share 1/2 empty some stratum and fail; half-up
+rounding (share 1/4 runs at an effective share of 1/2) fails; running the share-1/4 refits and
+counting them as failures fails. Two-phase thinning keeps `C = 0` cohort members (a
 mutation dropping them changes the kept `V` law and fails); design I recomputes `J` from the kept
 counts; design II never splits a matched set.
 
@@ -755,9 +771,10 @@ I, design II and blip; a dose-response guard refusal counts as a failed refit.
   control counts, the reference equals `q_0^2 V_1 (1/m_1 - 1/n_1) + (1 - q_0)^2 V_0 (1/m_0 - 1/n_0)`
   to `1e-12`, with `n_s - 1` denominators. **Mutations:** the pooled reference fails; adding the
   independent-sample `q_0` variance term fails; `n_s` denominators fail.
-- **Rounding witness** (m7 of review D2): at a share where `share * n_s` is not an integer the
-  reference uses the realized `m_h`; a mutation using `share * n_h` fails. A share at which a
-  non-empty stratum keeps no unit is a failed refit, and a mutation applying a floor of 1 fails.
+- **Rounding witness** (m7 of review D2; check of rev D3): at a share where `share * n_s` is not
+  an integer, `m_h = floor(share * n_h)` and the reference uses the realized `m_h`; mutations using
+  `share * n_h`, half-up rounding, or a floor of 1 fail. A share at which a non-empty stratum would
+  keep no unit is omitted by the preflight and named.
 
 **T10. Storage.** Dose-response and continuous-longitudinal records round-trip `save()` and
 `load()`; the stored PIT's coverage test equals the recomputed one.
@@ -1146,4 +1163,4 @@ pooled reference with the per-stratum one (M2 of review D2).
 | m4, K5's pilot response | declared: K5' with the reduced propensity's own design as basis; K5 printed; stop if K5' also flags. Probe: K5 0/40 | 5.3, 5.4 |
 | m5, G9 winner's curse | G9 gates only if the chosen P-se-CS's `R = 1000` SE-ratio upper 99% bound is below 1, read before any C-S3 row | 5.3 |
 | m6, C4 wording | "a sufficient condition in place of C4" in 2.1 and the `mediation.md` follow-up; the enumeration checks against cleverly's own `ipsi_eif` | 2.1, 6.3 |
-| m7, `max(1, ...)` floor | floor removed: `round(share * n_s)` per stratum; a non-empty stratum left empty (or short for positivity) makes a failed refit; the reference uses the realized `m_h`, so it is exact for the counts kept; rounding witness with a floor-of-1 mutation | 1.2.7, 2.4, 2.5, 4 (T9) |
+| m7, `max(1, ...)` floor | floor removed: `floor(share * n_s)` per stratum (check of rev D3); a preflight omits, before any refit, a share that leaves a non-empty stratum empty or short for positivity, and names it; the reference uses the realized `m_h` (design I exact, two-phase up to an `O(1/m)` rounding shift); T3's 2-PSU witness: share 1/4 omitted and named, share 1/2 runs; rounding witness with half-up and floor-of-1 mutations | 1.2.7, 2.4, 2.5, 4 (T3, T9) |
