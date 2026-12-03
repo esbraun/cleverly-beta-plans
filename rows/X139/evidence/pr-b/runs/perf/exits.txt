@@ -15,3 +15,4 @@ exit L1-base-2 0 18:22:37
 exit L1-base-3 0 18:27:11
 exit L1-cand-3 0 18:30:03
 exit L2-cand 0 18:44:32
+exit L2s-cand 0 19:02:46
