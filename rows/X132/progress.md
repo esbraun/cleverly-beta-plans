@@ -124,3 +124,4 @@ One dated entry per step, newest last.
   - `worktree prune` before each `worktree add`;
   - the checkpoint branch is never reset, and checkpoints go up as one tarball;
   - an explicit restore, and the finish step runs in the main tree.
+- 2026-12-03: P0 ran (claude/x132-p0 80155e05) and stopped at P0-d (inverse-weight chi-square tail size 0.016 at 0.0125 on L1 oracle; floor does not matter). Plan rev 9 switches the inverse-weight test to the exact redraw reference (floor 10 kept; floor 20 rejected: size 0.015 and arm-0 detection halved); P0-a, b, e, f-h stand; P0-c and P0-d re-run (`rows/X132/p0-reading.md`). Slope-regen brief rev 3 passed repeat review 2 (run).
