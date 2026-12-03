@@ -2,8 +2,8 @@
 
 Runs: cleverly-beta-plans branch `claude/x139-pr-b-run` at f87d069f, `rows/X139/evidence/pr-b/runs/`.
 Cloud runner with 4 vCPU and 15.7 GiB, OMP 1 (`machine.txt`). Base 564c2de8 (PR A head). Candidate
-0749ea70 (PR B before main was merged in). Fix 2fa1d7ae (the whole walk hands its initial fit
-over; memory only).
+0749ea70 (PR B before main was merged in). Fix 2fa1d7ae (the whole walk takes its initial fit
+in a list, so the harness's wrapper no longer holds it; results unchanged).
 
 | cell | gate | measured | verdict |
 | --- | --- | --- | --- |
@@ -16,17 +16,21 @@ over; memory only).
 | L4 guard against peak | prediction between 1 and 1.5x the peak | first run: n 2,000 whole at 0.83x (fail); on the fix: n 2,000 whole 1.025, 1.027; streamed 1.107, 1.125; n 300 1.17 to 1.18 | pass on the fix |
 | L5 | completes under an 8 GiB budget | 834 s, walked whole (prediction 5.11 GB) | pass |
 
-## The L4 and L3 failure
+## The L4 and L3 first-run failure: a harness artifact
 
 The first L4 run peaked at 1.20x the whole walk's price at n 2,000, and L3's traced run at 1.18x.
-Phase tracing (n 1,000 and 2,000) showed five node states alive inside `walk_node` where the guard
-prices four. `walk_node` deleted its own name for the initial fit, but `walk_blocks` passed it as
-a bare argument, and CPython keeps a call's arguments alive until the call returns. Fixed in
-cleverly-tmle 2fa1d7ae: the fit goes over in a one-element list that the walk empties. A witness
-test (`test_the_walk_frees_the_initial_fit_after_its_first_step`) fails when the list is kept.
-The rerun (`runs/perf-fix/`) leaves every frame hash unchanged and brings every peak under its
-prediction. Its n 300 cells did not need a rerun, but they now measure at 1.17x. The first run's
-n 300 whole cells (1.04x) carried the same extra state.
+Phase tracing showed five node states alive inside `walk_node` where the guard prices four. The
+fifth was the initial fit, held by the timing harness: `perf_b.py` wraps `walk_node` as
+`g(*a, **k)`, and the `a` tuple keeps the bare argument alive. Review B3 confirmed that the
+production walk already freed it, since CPython 3.11+ moves a Python call's arguments into the
+callee's frame. With no wrapper, a weakref witness found it gone at every later direction, on the
+tree before and after the change.
+
+cleverly-tmle 2fa1d7ae still hands the fit over in a one-element list that the walk empties, so
+no wrapper can keep it alive. The handover test pins that contract. With the list, the harness
+measures the production walk: the rerun (`runs/perf-fix/`) leaves every frame hash unchanged and
+brings every peak under its prediction. The first run's n 300 whole cells (1.04x) carried the
+same harness-held state.
 
 Main's underflow and non-finite refusals (9a1807ef, f81e70e9) were merged into PR B after the
 candidate. They change only fits with a deep cell or a non-finite input, which none of these
