@@ -167,6 +167,19 @@ counts) can flip on a knife edge; 5.1 measures that on the registered studies be
 - One measured fixture at wider p (n 2,000, p 60, interaction) inside the CI budget, same
   tightness.
 
+- **Amended after impl reviews A and A2 (2026-12-03).** The test measures what the nuisance window
+  adds over the traced inputs (`grown`), not the whole window. `grown <= nuisance_bytes +
+  fitted_hazards_bytes` at every cell (p 1, 8, 20, 60, and the default 10 folds with three
+  causes); the 25% tightness of the jobs' term is claimed from p 20, where the Cox design
+  dominates. Below that the per-row vectors, counted at their largest, take the slack: the term is
+  within 2.25x of `grown`, and at p 1 dropping the per-row term misses `grown` (mutation). The
+  fitted models' baselines (`fitted_hazards_bytes = 8 V ((J + 1) M + 2 n_train)`) are a new
+  term in every phase's fixed memory: each fold's chosen cause and censoring models keep their
+  event times and jumps and the walk's source keeps the baseline on the grid. Missing them put the
+  walk, final and estimates windows 1 to 13% over their predictions at the default 10 folds with
+  2 or 3 causes, on main before X139 as well (impl-review-A2 A2-1); a 10-fold, 3-cause fixture now
+  pins it with a mutation control.
+
 ### A4: `src/cleverly/survival/engine.py` nuisance phase (`engine.py:1508-1545`)
 
 - Today each outer fold draws its inner labels (`_stratified_folds(..., rng)`) then fits J + 1
@@ -238,6 +251,14 @@ compensated sums for plain ones and must fail (rev 2 review N3). Recorded in
 `rows/X139/evidence/`. The compensated sums are vectorised (two-sum error terms from the running
 sum and its shifted copy, then their running sum: about 3 ms per 1e5 terms), and the same `C(time)`
 summation is used with and without entry, so `entry=None` and `entry=0` stay bitwise (N4).
+
+Amended after impl review A2 (2026-12-03): the information tolerance is 1e-13, about 40x the
+largest non-calendar pilot difference (2.4e-15), not 100x, since more slack would only hide a real
+change. Calendar entry reaches 2.7e-14 because the reference itself loses precision there; the
+long-double test, not this tolerance, is the precise check for that case. The fit-level
+tolerances follow the 100x rule over both block settings (`evidence/pilot.txt`): hazards 3e-12,
+baseline jumps 1e-11, coefficients 3e-11. The score is bitwise across block sizes for every q,
+including q = 1, whose event sum is taken in one call because NumPy sums a single column pairwise.
 
 4.1 Exactness of A1 (`tests/unit/test_cox_blocks.py`, rewritten): against the one-array reference
 kept in the module (extended to delayed entry through `_at_risk`), for plain, tied, early-entry,

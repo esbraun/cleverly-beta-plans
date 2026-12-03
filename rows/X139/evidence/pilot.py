@@ -43,16 +43,19 @@ for case in t.SETS:
             bitwise &= got[1].tobytes() == want[1].tobytes() and got[0] == want[0]
         print(f"  {case:22s} {terms:11s} info {worst:.2e}  loglik+score bitwise {bitwise}")
 
-print("fit: relative differences against the reference fit (production blocks)")
-for case in t.CASES:
-    model, (X, time, event, *rest) = t.CASES[case]()
-    entry = rest[0] if rest else None
-    with pytest.MonkeyPatch.context() as patch, warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        ref, _ = t._fit(CoxHazard(model.terms, model.penalty), X, time, event, patch,
-                        t._reference_parts, entry)
-        new, _ = t._fit(model, X, time, event, patch, entry=entry)
-        hz = rel(t._hazards(new, X), t._hazards(ref, X))
-    coef = rel(new.coef_, ref.coef_)
-    jumps = rel(new.baseline_jumps_, ref.baseline_jumps_)
-    print(f"  {case:16s} hazards {hz:.2e}  coef {coef:.2e}  jumps {jumps:.2e}")
+for label, block in (("production blocks", None), ("one-row blocks", 1)):
+    print(f"fit: relative differences against the reference fit ({label})")
+    for case in t.CASES:
+        model, (X, time, event, *rest) = t.CASES[case]()
+        entry = rest[0] if rest else None
+        with pytest.MonkeyPatch.context() as patch, warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            if block is not None:
+                patch.setattr(cox, "_BLOCK_BYTES", block)
+            ref, _ = t._fit(CoxHazard(model.terms, model.penalty), X, time, event, patch,
+                            t._reference_parts, entry)
+            new, _ = t._fit(model, X, time, event, patch, entry=entry)
+            hz = rel(t._hazards(new, X), t._hazards(ref, X))
+        coef = rel(new.coef_, ref.coef_)
+        jumps = rel(new.baseline_jumps_, ref.baseline_jumps_)
+        print(f"  {case:16s} hazards {hz:.2e}  coef {coef:.2e}  jumps {jumps:.2e}")
