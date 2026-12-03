@@ -1,6 +1,6 @@
 # X6 (a2) plan: a corrected interval at the first quartile
 
-Rev 6, 2026-12-02 (rev 6 adds 4.6: changes from the design review, declared before any run).
+Rev 7, 2026-12-02 (rev 6 added 4.6: changes from the design review, declared before any run; rev 7 adds 4.6 item 10, the changes after the pilot and before any primary fit).
 
 Planner: cloud thread "Continue X6 part (a2)" (h3vi15). Code cited at cleverly-tmle `3950cfd5`
 (main after #974). This file is the plan of part (a2) only; `rows/X6/plan.md` (rev 8) holds the
@@ -404,8 +404,8 @@ primary fit, and supersedes the text above where they differ.
    the one-sided 90% lower bound on the selection fits (2.3e-5, 2.4e-5 and 1.3e-4 in $D$; their
    99% bounds would need more than the cap); the pilot gives the spread, not the gain. The count
    is the smallest multiple of 400 from 1,200 at which the three rule clauses and the later-row
-   harm clause pass jointly with probability 0.90 by two Monte Carlo standard errors (less the
-   harm-row union bound's shortfall), the two controls fire with 0.975 (void at most about 0.05), the
+   harm clause pass jointly with probability 0.90 by two Monte Carlo standard errors, with the
+   harm-row clause read on the same pseudo-runs (item 10), the two controls fire with 0.975 (void at most about 0.05), the
    share-floor family passes with 0.95, and the shared primary rule holds; cap 8,000. Each
    clause's detectable gain and its power at the pilot's point are reported.
 7. **Controls.** The coverage control shrinks the SE to 0.70, not 0.85: at 0.85 a correct t's
@@ -420,6 +420,22 @@ primary fit, and supersedes the text above where they differ.
    variants carry the oracle SD, spread over oracle and the plug-in standardized bias; risks gain
    their own flag `CURVE_T_RISKS`, which the design test ties to the committed `ships` verdict as
    it ties `CURVE_T_FUNCTIONALS` to `functionals`.
+
+10. **After the pilot, before any primary fit** (`design-review-a2-3.md`: run as declared). The
+    failure check reads the allowance at the count it checks (60 of 6,000), not the record's
+    pending count of 0, which refused every cell. The harm-row clause's pass in the sizing is
+    read jointly on the rule's pseudo-runs at the pilot's coverages, not as a 72-row union bound at
+    90% upper coverages: three rows (W2 control cause 2 at 0.12 and 0.36, W4 treated cause 1 at
+    0.63) have pilot t coverage 0.978 to 0.980, so every reading that holds rows at their upper
+    bounds falls with the count and measures the chance of catching a real harm, not power. Each
+    row at min(upper, 0.98) gives `ships` 0.924 at 6,000 (plug-in 0.931); 5,600 fails either way,
+    so the count is 6,000, where the shared primary rule's floor also binds. Declared from the
+    pilot: `COMPARATOR_FACTOR` 1.0433, harm control at W2 treated cause 1 at 0.77 (factor 1.475),
+    `FUNCTIONAL_POWER_OK` true, 6,000 fits per cell, run as four replicate shards
+    (`tests/canonical/primary_shards.py`). Outlook stated before the run: at the pilot's own
+    first-quartile gain over shipped (about 4e-5 in $D$), `benefit_shipped` passes with
+    probability about 0.26 and a harm row may fire (up to about 0.29), so a no-ship is likely
+    and informative (99% half-width about 5e-5 against the declared 1.3e-4).
 
 ## 5. Records that read the default interval
 
