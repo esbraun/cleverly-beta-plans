@@ -1,20 +1,24 @@
-# X132 P0 runner brief (2026-12-03, rev 2)
+# X132 P0 runner brief (2026-12-03, rev 3)
 
-Pilot P0 of `inverse-weight-calibration` (plan rev 8, section 5.2). Not a registered or declared
-run: no run guard, no `regenerate.py`. Mechanical; no design judgment. Rev 2 (for a partial
-rerun) fixes the keepalive, worktree, restore and finish defects that the slope-regen study
-review found in the same pattern (`study-review-slope-regen.md`, S2-S6, M4, M5).
+Pilot P0 of `inverse-weight-calibration` (plan rev 13.1, section 5.2). Not a registered or declared
+run: no run guard, no `regenerate.py`. Mechanical; no design judgment. Rev 3 reruns the whole pilot
+at the commit that implements plan revs 9-13 (the exact redraw reference, and the new
+`iw-L1-large` group that measures the large-call fallback 10,000 times at n = 10^5). The plan needs
+only P0-c and P0-d new, but the reference change moves every inverse-weight reading and the summary
+reads all groups from one records file, so every group runs again on the same seeds; it is about
+3 to 4 CPU-hours. It goes to new branches (`claude/x132-p0b`, `claude/x132-p0b-ckpt`); the rev 8
+results stay on `claude/x132-p0`.
 
 **Report to:** the row thread "Deliver roadmap row X132". **Never** change code, thresholds,
 seeds, laws or tests, and never rerun anything to change a result. A traceback stops the run:
 report it to the row thread, do not patch.
 
 **Placement.** One cloud runner, 4 vCPU (local queue not needed: Python only, no R).
-Work, measured on a 4-vCPU cloud machine at commit below (smoke, 4 workers, seconds per key):
-fit-large 2.08 (2,000 keys), bal-L0 0.82 (2,000), fit-LH 3.1 (300), fit-L0-oracle 0.48 (1,000),
-fit-L0-logit 0.59 (500), fit-L2 0.39 (300), fit-L1 0.12 (1,500), statistic-alone groups 0.01 to
-0.02 (32,000 keys), population part about 2 minutes (pop-L2: 56 population fits at 1.5 s; each pop-L1 1 s). Total about 2.4 CPU-hours, about 40 minutes on
-4 cores, plus about 1 hour to set up and push. Not sharded (the command takes `--shard i/k`; each
+Work, measured on a 4-vCPU cloud machine at the commit below (smoke, 8 keys a group, 4 workers,
+seconds per key): fit-large 1.8 (2,000 keys), fit-LH 1.9 (300), bal-L0 0.5 (2,000), fit-L0-logit
+0.6 (500), fit-L2 0.6 (300), fit-L0-oracle 0.4 (1,000), fit-L1 0.12 (1,500), member-alone groups
+including iw-L1-large about 0.12 (38,000 keys), population part under a minute. Total about 3 to 4
+CPU-hours, about 1 hour on 4 cores, plus about 1 hour to set up and push. Not sharded (the command takes `--shard i/k`; each
 shard into its own `$O`, then one `merge` over all directories).
 
 ## Shell variables
@@ -24,15 +28,15 @@ starts with its own variables line; run each block in one call.
 
 ## Setup
 
-`claude/x132-p0` and `claude/x132-p0-ckpt` already exist on origin from the first P0 run. For a
-partial rerun, the row thread names the commit, the branch and the parts or groups to run; use
-those in place of the values below, and never force-push or reset an existing remote branch.
+`claude/x132-p0` and `claude/x132-p0-ckpt` hold the rev 8 run: do not touch them. This run creates
+`claude/x132-p0b` (and `claude/x132-p0b-ckpt` at the first checkpoint). Never force-push or reset
+an existing remote branch.
 
 ```bash
 cd /home/user/cleverly-tmle
 git fetch origin
-git checkout -B claude/x132-p0 81a3446a398141b32b5d958534f53f5b13ea2660   # from claude/project-thread-nzzhpp
-git push -u origin claude/x132-p0
+git checkout -B claude/x132-p0b a391964d6d12ad837d57674fb52466ca39a999e0   # from claude/project-thread-nzzhpp
+git push -u origin claude/x132-p0b
 test -z "$(git status --porcelain)" || { echo "tree dirty: stop"; exit 1; }
 mkdir -p /tmp/x132-p0/run      # outside the repo; stdout goes beside it, never into it
 ```
@@ -54,10 +58,10 @@ echo $! > $O.pid
 ```
 
 Start the next part only when the process has exited and `run.log`'s last line reads
-`finished part=population 4/4`, then `finished part=alone 216/216`. The run is done when it reads
+`finished part=population 4/4`, then `finished part=alone 316/316`. The run is done when it reads
 `finished part=fits 226/226`.
 
-Chunk counts: population 4 (one key each; `pop-L2` is the slowest), alone 216, fits 226.
+Chunk counts: population 4 (one key each; `pop-L2` is the slowest), alone 316 (iw 56, iw-L1-large 100, balance 160), fits 226.
 
 **Keepalive.** Cloud machines restart when a session sits idle. Keep the session active for the
 whole run with foreground sleep-and-check polling every 3 to 5 minutes; never end the turn
@@ -74,26 +78,26 @@ kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; ls $O/chunks | 
 
 - Each finished chunk is `$O/chunks/<group>__<first>-<stop>.parquet`, written atomically.
 - At least hourly and after each finished part, push one tarball of the chunks and `run.log` to
-  `claude/x132-p0-ckpt` from a second worktree (never commit into the running tree). The first
+  `claude/x132-p0b-ckpt` from a second worktree (never commit into the running tree). The first
   push creates the branch from the run branch; every later push and restore builds on
-  `origin/claude/x132-p0-ckpt` and never resets it:
+  `origin/claude/x132-p0b-ckpt` and never resets it:
 
   ```bash
   cd /home/user/cleverly-tmle
   O=/tmp/x132-p0/run; C=/tmp/x132-ckpt
   if [ ! -d $C ]; then
     git worktree prune
-    if git ls-remote --exit-code origin claude/x132-p0-ckpt >/dev/null; then
-      git fetch origin claude/x132-p0-ckpt
-      git worktree add $C -B claude/x132-p0-ckpt origin/claude/x132-p0-ckpt
+    if git ls-remote --exit-code origin claude/x132-p0b-ckpt >/dev/null; then
+      git fetch origin claude/x132-p0b-ckpt
+      git worktree add $C -B claude/x132-p0b-ckpt origin/claude/x132-p0b-ckpt
     else
-      git worktree add --no-track $C -B claude/x132-p0-ckpt origin/claude/x132-p0
+      git worktree add --no-track $C -B claude/x132-p0b-ckpt origin/claude/x132-p0b
     fi
   fi
   mkdir -p $C/p0
   tar czf $C/p0/chunks.tgz --exclude='*.tmp' --warning=no-file-changed --warning=no-file-removed -C $O chunks run.log
   echo "tar exit $?"    # 1 is expected while the run writes; 2 is an error: report it
-  cd $C && git add -f p0 && git commit -qm "X132 P0 checkpoint $(ls $O/chunks | wc -l) chunks" && git push -q origin claude/x132-p0-ckpt
+  cd $C && git add -f p0 && git commit -qm "X132 P0 checkpoint $(ls $O/chunks | wc -l) chunks" && git push -q origin claude/x132-p0b-ckpt
   ```
 
   Post each push's commit to the row thread. If `git push` fails server-side ("commit_refs"),
@@ -104,8 +108,8 @@ kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; ls $O/chunks | 
   cd /home/user/cleverly-tmle
   O=/tmp/x132-p0/run; C=/tmp/x132-ckpt
   git worktree prune
-  git fetch origin claude/x132-p0-ckpt
-  git worktree add $C -B claude/x132-p0-ckpt origin/claude/x132-p0-ckpt
+  git fetch origin claude/x132-p0b-ckpt
+  git worktree add $C -B claude/x132-p0b-ckpt origin/claude/x132-p0b-ckpt
   mkdir -p $O && tar xzf $C/p0/chunks.tgz -C $O && ls $O/chunks | wc -l
   ```
 
@@ -126,8 +130,8 @@ O=/tmp/x132-p0/run; P=tests.studies.inverse_weight_calibration_pilot; export PYT
 
 `merge` refuses a missing or doubled chunk; `summary` writes
 `/tmp/x132-p0/merged/p0-summary.json` (every gate read by code) and prints one line with the
-decisions (floor, L1 interaction, sigma_b, L2 interaction) and the stop list. Nothing is running
-now, so finish in the main tree (`/home/user/cleverly-tmle`, on `claude/x132-p0`; a second
+decisions (L1 interaction, sigma_b, L2 interaction, the redraw size and the S1N form) and the stop list. Nothing is running
+now, so finish in the main tree (`/home/user/cleverly-tmle`, on `claude/x132-p0b`; a second
 worktree cannot check that branch out): copy `p0-summary.json` to
 `tests/studies/inverse_weight_calibration_p0.json` (the committed artifact path the design test
 reads) and `p0-records.parquet`, `run.log`, `$O.stdout.log` to `p0/`; commit, push, and report
