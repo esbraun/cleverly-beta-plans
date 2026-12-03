@@ -4,13 +4,14 @@ Run-only. Do not change code, seeds, thresholds, tests or outputs; do not rerun 
 Report back to the X54 row thread ("Continue X54 part (l)") when done or blocked.
 
 **What:** the S-l1 property run of plan 5.0, 5.1 and 5.7: every draw key of the study (729 keys,
-22,673 declared estimate cells) at 8,000 draws on the `property` stream. 64 shards, packed by the
-pilot's per-key timing (`pilot_costs`, about 12.8 CPU-h of fits each, about 821 CPU-h in all, plus
+22,673 declared estimate cells) at 8,000 draws on the `property` stream. 96 shards, packed by the
+pilot's per-key timing (`pilot_costs`, about 8.5 CPU-h of fits each, about 821 CPU-h in all, plus
 the in-shard summary). Each shard fits whole keys and runs the registered summary on them.
 
-**Runners:** eight cloud runners, R0 to R7. Runner `Ri` takes shards `8i` to `8i+7`. Run
-`P = min(nproc --all, floor(available GB / MEM_GB))` shards at a time, one process each (MEM_GB
-is set below from the memory smoke). With 4 processes per runner that is two waves of about 14 h.
+**Runners:** twelve cloud runners, R0 to R11. Runner `Ri` takes shards `8i` to `8i+7`. Run
+`P = min(nproc --all, floor(available GB / 5))` shards at a time, one process each: the largest
+key (114 cells) peaks at 5.2 GB at 8,000 draws (memory smoke 12-03), the median key (16 cells)
+at about 1.1 GB. On a 4-core, 16 GB machine that is 3 processes, about 23 h per runner.
 
 ## Setup
 
@@ -32,7 +33,7 @@ export OUT SCRATCH
 mkdir -p logs
 for s in $SHARDS; do echo $s; done | xargs -P "$P" -I{} sh -c \
   '.venv/bin/python -m tests.studies.few_cluster_point_estimands --stream property \
-     --replicates 8000 --shard {} --shards 64 --output "$OUT" --scratch "$SCRATCH" \
+     --replicates 8000 --shard {} --shards 96 --output "$OUT" --scratch "$SCRATCH" \
      > logs/shard-{}.log 2>&1'
 ```
 
@@ -54,7 +55,7 @@ idles, killing background jobs.
 ## Done when
 
 - Every key of the runner's shards has a `done` file. List the runner's keys with
-  `python -c "from tests.studies import few_cluster_point_estimands as s; [print(s.key_label(k)) for i in range(8*I, 8*I+8) for k in s.pack(s.pilot_costs(), 64)[i]]"`
+  `python -c "from tests.studies import few_cluster_point_estimands as s; [print(s.key_label(k)) for i in range(8*I, 8*I+8) for k in s.pack(s.pilot_costs(), 96)[i]]"`
   (set `I`), and confirm that no shard log ends in a traceback.
 - Report: total wall time, the sum of `cpu_seconds` over the runner's `key.csv` files, the count
   of keys with `lost > 0`, the size of the runner's output (`du -sh`), and the peak RSS of one
