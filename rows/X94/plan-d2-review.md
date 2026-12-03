@@ -84,3 +84,30 @@ Reading 2 overclaims. Under KS, R2 ≡ 0 for any Q̃, so KS rules out only the e
 - Ju et al. 2019, Rubin and van der Laan 2008, and Cao, Tsiatis and Davidian 2009, pages
 - van der Laan, Lin, Carone and Luedtke 2024 (isotonic-calibrated IPW), for 9a
 - Whether a longitudinal Q-side DR equation has been published
+
+## Re-review (rev 2)
+
+**Verdict: proceed to screen.** Fold in R1 and R2 below before the first shard starts; neither needs another review round.
+
+**Findings 1 to 12: resolved.** The things I checked:
+- **Finding 1.** The sign is fixed, the effective-IC warning is stated, and the SE floor is built soundly: JS's 1,600-draw ratio times the paired ratio, which has a paired SE of about 0.02.
+- **Stage A numbers.** At s_d = 0.30 and R = 50 the SE is 0.042. A candidate that halves the bias passes Δ ≤ −0.03 with Φ(1.90) = 0.97 at ate_t5 and Φ(1.43) = 0.92 at risk_always_t5. A null candidate passes each target with Φ(−0.71) = 0.24, and both with about 0.06 to 0.24 depending on correlation. Both match the draft.
+- **Stage B numbers.** The bias rule passes a halved bias with 0.89 at a true bias of 0.11, and passes a null (0.22) with 0.017. The S-free rule: a halved JSn bias is a cut of about 0.105 against the 0.07 threshold, giving 0.96. All correct.
+- **The deviation on the JS sanity check is accepted.** My 0.075 was one SE of the difference, √(0.071² + 0.025²). 2.5 SE is the right size. The 1e-10 replay controls already guard code identity.
+
+**R1 (major): ISO lacks a working construction check and control, and it has an own-row term.**
+- Under declared true g, ISO changes nothing, so |Δ(KS·ISO − KS)| ≤ 0.03 is identically zero and checks nothing. XH (permuted π̂) does not apply to ISO.
+- **Fix:** set ISO's construction arm to KS with the isotonic map applied to the declared true probabilities. That measures the map's overfitting on an already calibrated g. Set its control to a map fitted on shuffled `A_t`, as in the unit test.
+- The map is fitted on all rows' `A_t`, so each row's calibrated `ĝ` depends on its own treatment. `theorem.md` measured this term as first order for an in-sample GBM. Isotonic maps are Donsker, but PAVA's end blocks are small exactly at small π, where the weights are large.
+- **Fix:** cross-fit the map (fold k's map is fitted on the other folds' out-of-fold predictions), or impose a minimum block size, such as Kish size 30 to match the bins. State which.
+
+**R2 (minor): H-lin under the ruled solver.** `_fluctuate_node_ruled`'s bounded step assumes one coefficient ("along sign(s)"). The screen runs the shipped path and is unaffected. The PR must either add a two-coefficient step or refuse `step_bound` and `iterate="best"` with H-lin. Also, "exact for a g error linear in log π̂" holds only to first order: `ρ = e^{−a} π̂^{1−b} − 1` is not linear in `log π̂`. Say "first-order exact".
+
+**Minor:**
+- **Draw reuse.** Stage B's 200 draws include stage A's 50, on which the survivors were selected. The optimism is under 0.01. State it, or read stage B on draws 51 to 200.
+- **The exact-R2 diagnostic.**
+  - `π_t` must be the node's treatment factor times its retention factor.
+  - The targeted `Q*_t` comes from each step's value.
+  - "Must match JS − KS" needs a tolerance, because the empirical-process difference is mean zero but not zero per draw. Make it a reading, or set 3 paired SE.
+- **Continuing on noise.** With four candidates, the chance that at least one null passes stage A, and so triggers the 28 CPU-h extension, is about 0.2 to 0.45. Stage B then rejects a null with probability 0.98. That cost is acceptable; state it in section 3.
+- **Section 6** repeats six entries (the oracle inequality's author order, *Targeted Learning* ch. 27, pages, isotonic IPW, the longitudinal Q-side equation). Deduplicate it. `docs/references.md` settles the author order as van der Vaart, Dudoit and van der Laan, so correct plan-d to match.
