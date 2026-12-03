@@ -1,0 +1,32 @@
+X130 Part C plan probes (rev C1), 2026-12-03, cloud container (4 vCPU), cleverly-tmle main
+ba0dfeb9 via PYTHONPATH, OMP_NUM_THREADS=1. Law E of the longitudinal refuter study
+(tests/studies/refuter_calibration_longitudinal.py: T = 2, binary A1, A2, Gaussian L2, Y;
+no censoring), n = 1000. Not study code; nothing here is declared.
+
+probe.py, timing (one fit each, seed 1, 5 outer folds):
+  LTMLE, GLM nuisances (gaussian outcome and pseudo learner), q_bounds (-12, 12)   0.45 s
+  LTMLE, default Super Learner in every slot                                      94.83 s
+  SDR, GLM nuisances                                                               0.06 s
+probe3.py, timing:
+  LTMLE, Part B's small Super Learner (degree-2 GLM + 40 extra trees, 3 inner folds)
+    as outcome and pseudo learner, GLM treatment learner                           2.38 s
+  SDR, the same learners                                                           2.33 s
+  LTMLE in sample (n_folds = 1), 50-tree random forest outcome and pseudo learner  0.27 s
+
+probe.py, residual test of the node-2 propensity (sklearn re-implementation, not the library):
+regress r = A2 - g_hat on B(H_2), H_2 = (W1, W2, A1, L2); S = mean of fitted values squared;
+null: 199 redraws A* ~ Bernoulli(g_hat), same basis; tie-broken Monte Carlo p-value; 5%.
+B = intercept, cubic B-spline (3 knots) per continuous column, centred indicators.
+g_hat out of fold (5 folds, unpenalized logistic). 200 data sets (seeds 9000-9199).
+  oracle (true g2)                      11 / 200 rejected
+  correct logistic on H_2 (P-ok-like)    0 / 200
+  logistic without L2 (g-drop)         200 / 200
+
+probe2.py, same data sets (test seeds 88000+k):
+  g-drop, basis on the full H_2                     200 / 200
+  g-drop, basis on the learner's own inputs only      1 / 200   (the reduction blind spot)
+  g-drop, intercept-only basis                         0 / 200
+  g-drop, calibration slope test (logistic recalibration, |slope - 1| / se > 1.96,
+    no fold intercepts)                                0 / 200
+  correct logistic, same slope test                    0 / 200
+  logistic without W1 (coefficient 0.4), full basis  183 / 200
