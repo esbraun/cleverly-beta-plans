@@ -7,10 +7,12 @@ refill a lost key. If anything here does not work as written, stop and report to
 
 ## What and how long
 
-- Repo `esbraun/cleverly-tmle`. Code commit **`ad666333d814f3d9c1af4e7604d510b0632a524d`**, the
-  head of `claude/project-thread-vt4nh2-a3` with the framework registration prepared. The X130
-  thread replaces this commit here if the implementation review changes code; run only the commit
-  this file names.
+- Repo `esbraun/cleverly-tmle`. Code commit **`d8ec2236cec8ad3350d4f20aa0f9c735525ae671`**, the
+  head of `claude/project-thread-vt4nh2-a3` after implementation review A3-3's fixes. Run only
+  the commit this file names.
+- The record declares the expected primary readings before the run. The L2 coverage row is red
+  with probability about 0.4 to 0.6, and that red is already diagnosed and routed. A red row of
+  any kind is not a reason to stop or rerun: report it.
 - The run is the framework's declared form of the reassignment study:
   - **Primary phase:** 1,000 draws of P-ok2 on L1 at n = 1,000, and 1,000 draws of P-ok3 on L2 at
     n = 4,000, from the record's seed stream (`SEED` 20271308, `RESAMPLING_SEED` 20271309).
@@ -18,7 +20,8 @@ refill a lost key. If anything here does not work as written, stop and report to
     (`tests/canonical/learner_assessment_reassignment/run/`, commit `59462249`) onto the
     framework's property rows. It refuses rows that do not hash to the record's
     `RUN_ROWS_SHA256`.
-- Budget: about **1.4 CPU-h**, measured by the smoke at the code commit:
+- Budget: about **1.4 CPU-h**, measured by the smoke at `ad666333d` (the review fixes change no
+  fitting code):
 
   | scenario | pipeline | n | seconds per fit |
   | --- | --- | --- | --- |
@@ -44,11 +47,11 @@ refill a lost key. If anything here does not work as written, stop and report to
 ```
 git clone https://github.com/esbraun/cleverly-tmle.git ~/a3p && cd ~/a3p
 git fetch origin claude/project-thread-vt4nh2-a3
-git checkout --detach ad666333d814f3d9c1af4e7604d510b0632a524d
+git checkout --detach d8ec2236cec8ad3350d4f20aa0f9c735525ae671
 git push origin HEAD:refs/heads/claude/project-thread-vt4nh2-a3-primary-base
 git push origin HEAD:refs/heads/claude/project-thread-vt4nh2-a3-primary-run
 git checkout -b primary-base --track origin/claude/project-thread-vt4nh2-a3-primary-base
-git rev-parse HEAD     # must print ad666333d814f3d9c1af4e7604d510b0632a524d
+git rev-parse HEAD     # must print d8ec2236cec8ad3350d4f20aa0f9c735525ae671
 ```
 
 If either push is refused because the branch exists:
