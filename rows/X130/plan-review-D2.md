@@ -323,3 +323,99 @@ the positivity rule does.
 
 After M1 and M2, and preferably m1 to m7, which are all text or rule edits, the revision is ready
 for a plans PR. No further full review is needed; a check of the touched lines is enough.
+
+## Check of rev D3
+
+Plans commit `097efc2d`. I read only `git diff 4ef78338..097efc2d -- rows/X130/plan-D.md` and the
+new `d-probe/l1_history.py` with its `results.json` entry.
+
+**Verdict: ready for a plans PR after one edit,** the 2-PSU rounding conflict under m7 below.
+Every other D2 finding is fixed.
+
+### M1: fixed
+
+- **Product with every gate in.** `0.9972³ × 0.999³ × 0.999³ × 0.99²` = 0.9661.
+- **Other gate settings.** With G9 printed the product is 0.9758; with G4 and G9 printed, 0.9857.
+- **Level band.** `[31, 71]` of 1,000 passes with probability 0.99718 at 0.05.
+- **Probe-only figure.** The plan's 0.952 comes from these uniform-prior predictives of at least
+  172 of 200, computed with `scipy.stats.betabinom.sf(171, 200, 1 + k, 1 + n − k)`:
+
+  | gate | probe count | predictive |
+  | --- | --- | --- |
+  | G2 | 40 of 40 | 0.9969 |
+  | G6 | 30 of 30 | 0.9886 |
+  | G10 | 40 of 40 | 0.9969 |
+
+  Product with these: 0.9521. Confirmed. Jeffreys priors give higher figures: 0.9992 and 0.9968.
+
+### G10: backed by the new probe
+
+`l1_history.py` takes these from the Part C branch: `COVARIATES = ("W1", "W2", "W3", "W4", "B1",
+"B2")` at `1fa0486e:tests/studies/_learner_assessment_laws.py:48`, and `_interactions` (`:190`).
+
+- `DropW1` drops column 0, which is `W1`. The indicator flags mark `B1` and `B2`.
+- The fits go through Part A's `law.fit` and read the stored out-of-fold propensity.
+- `M + 1 = 400`. Seeds are 9,700,000 + i, outside every earlier stream.
+
+Results:
+
+| pipeline and window | flagged |
+| --- | --- |
+| P-gdrop-L1, full window (G10) | 40 of 40 |
+| P-gdrop-L1, own-input window (K5) | 0 of 40 |
+| P-ok-L1, both windows | 0 of 40 |
+
+So G10's detection has a probe behind it, and K5 can fail as declared.
+
+### M2: fixed
+
+- **Reference.** The two-phase ladder now subsamples within the phase-two strata. It reads against
+  `Σ_h W_h² S_h² (1/m_h − 1/n_h)`, at the realized `m_h`, with `n_h − 1` denominators and
+  `W_h = n_h / n`.
+- **Withdrawn claim.** "Conservative" is gone.
+- **T9 witness.** The two-stratum witness has IF means ±1, unit within-stratum variance and unequal
+  sizes. Its pooled-reference mutation reads about 0.71 and fails, so the control can fail.
+- **Nit.** "Exact for a linear statistic whatever the rounding" holds for design I, whose stratum
+  weights are fixed at `q0` and `1 − q0`. It does not quite hold for two-phase. That subsample's
+  estimate weights its strata by `m_h / m`, not `n_h / n`, so rounding adds a shift of
+  `Σ (m_h/m − n_h/n) Ȳ_h`. The shift is `O(1/m)` and negligible against the `O(m^-1/2)` spread.
+  Say "exact to first order, up to an `O(1/m)` rounding shift", or use `m_h / m` in the witness.
+  Optional.
+
+### m1 to m7
+
+| item | status |
+| --- | --- |
+| m1, pilot cost | fixed: 20.5 CPU-h, itemized |
+| m2, design II | fixed: Part A's clustered ladder over matched sets, with `σ²` the cluster variance over sets; R-D9 now covers replicate weights only |
+| m3, design I definitions | fixed: `n_s − 1` denominators; the scaling witness scales the stratum-centred contributions; pooled, `a0`-term and `n_s`-denominator mutations |
+| m4, K5 | fixed: K5' and the stop rule declared, and the probe reads K5 0 of 40 |
+| m5, G9 | fixed: G9 gates only on an `R = 1000` entry whose SE-ratio upper 99% bound is below 1, read before any C-S3 row |
+| m6, C4 | fixed: "a sufficient condition", and the enumeration's dependence on `ipsi_eif` stated |
+| m7, floor | fixed as written, but it creates the conflict below |
+
+### Remaining edit (required before the PR): the 2-PSU rounding conflict under m7
+
+**The conflict.**
+
+- Rev D3 keeps `round(share * n_s)` units per stratum with no floor. A share that empties a
+  non-empty stratum is a failed refit.
+- On a BRR or Fay design (2 PSUs per stratum), drift's share 1/4 gives `round(0.5)`. In Python
+  that is 0 (`python3 -c "print(round(0.5))"` prints `0`). Every stratum is emptied, so every
+  share-1/4 refit fails.
+- T3, unchanged at `plan-D.md:706`, still asserts that the stratified rule "never" empties a stratum
+  at share 1/4 on its 2-PSU BRR witness. That assertion now contradicts the rule.
+
+**Fix.** Two edits:
+
+1. **Rounding.** State the rounding convention. Banker's rounding is wrong here: round half up, or
+   floor, and say which.
+2. **Preflight.** Add a preflight. If `round(share * n_s) = 0` for some stratum with `n_s > 0` (or
+   positivity fails deterministically), drift omits that share before any refit. The omission
+   names the strata, for example: "share 1/4 keeps no PSU of a 2-PSU stratum; drift reads share 1/2
+   only". It then does not run 80 refits that all fail.
+
+Rewrite T3's M4 witness to match. Under half-up, all 2-PSU strata keep one PSU at share 1/4. That
+is an effective share of 1/2, equal across strata, and the reading must report the realized share.
+Under floor, the share is omitted. Assert whichever is declared, and keep the Bernoulli mutation:
+global keys empty some strata at random.
