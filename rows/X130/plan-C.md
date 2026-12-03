@@ -1,11 +1,13 @@
 # X130 Learner-assessment tools: Part C plan (longitudinal fits)
 
-Rev C3, 2026-12-03. This revision remediates plan re-review C2 (`plan-review-C2.md`, commit
-`ad0aa683`, verdict "amend then implement"): 2 major, 4 minor and 3 nits, all local. Rev C2
+Rev C4, 2026-12-03, **final for implementation**. It makes the edits of the short check C3
+(`plan-review-C3.md`, commit `57e758e6`: 0 major, 2 minor, 2 nits; "amend, then implement with no
+further review"). Rev C3 remediated plan re-review C2 (`plan-review-C2.md`, commit `ad0aa683`,
+verdict "amend then implement"): 2 major, 4 minor and 3 nits, all local. Rev C2
 remediated plan review C1 (`plan-review-C1.md`, commit `c31a2058`: 5 major, 13 minor and 6 nits,
 with S1 to S5 from the source reads), folded in the first-hand reads of `sources-C.md` (plans
 #1278), and recorded the coordinator's decisions on Q2, Q3 and Q4 (2026-12-03). Q1 is still with
-Eric, and work proceeds on Part C shipping the history test. The two tables at the end record
+Eric, and work proceeds on Part C shipping the history test. The three tables at the end record
 where each finding went.
 
 Code is cited at cleverly-tmle main `ba0dfeb9` (the Part B merge, #982). The other parts' plans
@@ -20,6 +22,17 @@ Where this file and `plan.md` sections 1 and 3 to 8 disagree about Part C, this 
 superseded that: no learned-law piece ships before A3 lands. Section 1.4 places the longitudinal
 version of A3's design, which the coordinator has decided as a later part.
 
+**Rev C4 in short (short check C3).**
+
+- **G4s** reads 4,000 data sets with G8's cap of 243 (power 0.86 at 0.065). If the declared rule
+  moves it to P-ok-SDR-SL, its pass probability comes from the pilot's posterior (m-c3-1).
+- **The sequential stop** counts 20 *strict* exceedances, so its flags equal the fixed-`M` test's
+  under ties too; a stopped node reports `(20 + E_L) / L` (m-c3-2).
+- **The redraw null** is named a plug-in redraw from the fitted mechanism, with no refit
+  (n-c3-1).
+- **R-C11** is restricted to end-of-study IPSI fits unless the code step confirms the survival
+  case (n-c3-2).
+
 **Rev C3 in short (re-review C2).**
 
 - **IPSI at `delta = 1` (M-new-1).** The `phi = Y` identity holds only when no unit is
@@ -27,7 +40,7 @@ version of A3's design, which the coordinator has decided as a later part.
   status with omission text, not a raised refusal (m-new-4). On a censored fit at `delta = 1`,
   with estimated or known censoring, every check runs. The ladder runs on every IPSI fit.
 - **Level gates (M-new-2).** No pilot-triggered demotion of a level gate. G8 reads 4,000 oracle
-  data sets with a cap of 243, and G4s reads 1,000 P-ok-SDR data sets with a cap of 71. The family
+  data sets with a cap of 243, and G4s (rev C4: 4,000 data sets, cap 243) likewise. The family
   table gives pass probabilities at the nominal rate and each level gate's power at 0.065.
   Demotion is kept for G10 alone. `SDR` with the small Super Learner is added for G4s.
 - **Redraw cost (m-new-1).** A sequential Monte Carlo p-value (Besag and Clifford's rule, cited
@@ -35,7 +48,8 @@ version of A3's design, which the coordinator has decided as a later part.
   p-value cannot reach significance, and
   `plan_only` and `learners()` warn with an estimated redraw time.
 - **The redraw null (sources-C sec. 8).** It redraws from the fitted mechanism, so on a shipped
-  fit it is a parametric-bootstrap null, fixed-`M` or sequential: exact only for the oracle, with
+  fit it is a plug-in redraw null from the fitted mechanism (no refit), fixed-`M` or sequential:
+  exact only for the oracle, with
   the level claim resting on the study's measured rates.
 - **Gates.** G3a and G4a are named reproducibility guards (m-new-2). G2's and G5's pass
   probabilities come from the pilot's posteriors (m-new-3).
@@ -54,7 +68,7 @@ version of A3's design, which the coordinator has decided as a later part.
 - **Monte Carlo redraws** scale with the family size (M2).
 - **The pseudo-learner wrap** follows the estimator's own predicate (M3).
 - **The ladder** runs on `SurvivalCTMLE` with the plug-in clause (Q4, m7).
-- **Budget:** about 50 CPU-h plus an 8 CPU-h pilot.
+- **Budget:** about 50 CPU-h plus an 8 CPU-h pilot (rev C4: about 51, or about 53 if G4s switches to P-ok-SDR-SL).
 
 **Framing (Eric, 2026-11-30 and 2026-12-02).**
 
@@ -84,7 +98,8 @@ version of A3's design, which the coordinator has decided as a later part.
    differs between LTMLE and SDR (section 2.3). Categorical nodes get one-vs-rest slopes.
 4. **Add the history test** of each binary or categorical node mechanism (treatment, censoring,
    competing). It regresses the node's residual on a fixed basis of its history. Its reference
-   distribution redraws the labels from the *fitted* mechanism, a parametric-bootstrap null: exact
+   distribution redraws the labels from the *fitted* mechanism, held fixed (a plug-in redraw
+   null, no refit): exact
    only for a mechanism fixed apart from the labels (the oracle), with no level claim on a fitted
    one beyond what the study measures (section 2.4). It
    is the Bernoulli counterpart of Part B's coverage test. It exists because the shipped
@@ -199,7 +214,7 @@ spread, with the clause from `_plugin_reference_clause` (`refute.py:4665-4676`, 
 | `SDR` | SDR label (2.3); transform slopes tested only if the pilot holds their level (G4s) | as `LTMLE` | as `LTMLE` | as `LTMLE`, citing Theorem 4 | yes | yes |
 | `IPSI`, some tilt with `delta != 1` | as `LTMLE`; the readings name K19 Lemma 5 (regressions) and Theorem 3's assumption 4 (propensities) | as `LTMLE` | none (no policy ratio) | none (R-C7) | yes | yes |
 | `IPSI`, every tilt at `delta = 1`, with a censored unit or competing event, estimated or known censoring (M-new-1) | runs; the reading says which nuisances enter at `delta = 1` | runs, with the same line | none | none (R-C7) | yes | yes |
-| `IPSI`, every tilt at `delta = 1`, no censored unit or competing event | runs, marked as having no bearing on the estimate (R-C11) | same | none | none | status `refused` with R-C11's text (m-new-4) | yes; the reading says it reads the SE of a mean of `Y` |
+| `IPSI` end of study, every tilt at `delta = 1`, no censored unit or competing event (survival fits pending the code step, n-c3-2) | runs, marked as having no bearing on the estimate (R-C11) | same | none | none | status `refused` with R-C11's text (m-new-4) | yes; the reading says it reads the SE of a mean of `Y` |
 | `SurvivalCTMLE` | the outcome hazard rows | none (R-C8) | none | none | yes, in units of `plugin_std_error`, named; the in-house selection reruns on all rows | yes, against the plug-in spread with the scalar subset's clause, and no separation claim (Q4) |
 | `SurvivalDRTMLE` | as `LTMLE` | as `LTMLE` | none | as `LTMLE` | yes; in-house kernel regressions not shrunk, which is said | yes |
 | `RieszLTMLE`, analytic | as `LTMLE` | as `LTMLE` | as `LTMLE` | as `LTMLE` | yes | yes |
@@ -263,8 +278,15 @@ separation claim, and the docs say the study did not measure it. The number stay
 **R-C10. Density checks requested on a fit with no continuous node.** This is Part B's R-B8
 text, with "node" for "treatment".
 
-**R-C11. IPSI at `delta = 1` with no censored unit** (S2; narrowed
-by M-new-1, recoded by m-new-4). It applies when the IPSI fit's every reported tilt has
+**R-C11. End-of-study IPSI at `delta = 1` with no censored unit** (S2; narrowed by M-new-1 and
+n-c3-2, recoded by m-new-4). **Scope (n-c3-2):** R-C11 applies to end-of-study IPSI fits only.
+On a survival IPSI fit units also leave the risk set through the outcome event, which
+`no_censoring_nodes` (per eligible sample) does not read, and whether `phi` still telescopes to
+the outcome indicator there is not yet derived. The code step checks it with T1's uncensored
+survival case (`phi` equal to the outcome indicator row by row at `delta = 1`). If it holds,
+R-C11 extends to survival fits in the implementation commit and the plan's record says so; if
+not, survival IPSI fits at `delta = 1` run every check with the censored reading. Within that
+scope it applies when the IPSI fit's every reported tilt has
 `delta = 1`, or `estimand=` names a parameter at `delta = 1`, **and** no unit is censored or
 removed by a competing event: the fit has no censoring or competing nodes, or every one is in
 `no_censoring_nodes` (no censored unit in the eligible sample, `sequential.py:342-343`) and the
@@ -552,8 +574,10 @@ it in 0 of 200 data sets. This is L11 Thm. 1's case for a Bernoulli forecast.
 
 - Draw `M` label vectors `A*_i ~ Bernoulli(g_hat_t,i)` (or `Categorical`) independently, and
   recompute `S*` with the same `P_B` and `g_hat`. Because `g_hat_t` is the fitted mechanism,
-  estimated from the same data, this is a **parametric-bootstrap null**, not an exact Monte Carlo
-  null ("What the null means", below).
+  estimated from the same data, this is **a plug-in redraw null from the fitted mechanism (no
+  refit)**, not an exact Monte Carlo null ("What the null means", below). It is not a parametric
+  bootstrap: that would refit the mechanism on each redraw, and would largely remove the
+  cross-fitting gap described below (n-c3-1).
 - The p-value is Part B's tie-broken `(1 + #{S* > S} + V #{S* = S}) / (M + 1)`.
 - `M + 1 = max(200, ceil(20 k / 0.05))` for a family of `k` node models. The smallest adjusted
   p-value is then at most `0.05 / 20`, so the family can flag at any `k`. That gives
@@ -565,22 +589,29 @@ it in 0 of 200 data sets. This is L11 Thm. 1's case for a Bernoulli forecast.
   Besag (2004 lecture notes, Section 2.2.1, p. 13) and by Fischer and Ramdas (arXiv 2401.07365v5,
   eq. (8), p. 8); the 1991 article itself was not obtained (`sources-C.md` sec. 8) and is not
   cited by page. Draw at most `M` redraws, in chunks, and stop a node once `h = 20` redraws have
-  `S* >= S` (ties broken by the same uniform `V`, Fischer and Ramdas Remark 1). A node stopped
-  after `L` redraws gets `p = h / L`; a node that reaches `M` gets the fixed-`M` p-value above.
+  **strictly** `S* > S` (m-c3-2). A node stopped after `L` redraws, with `E_L` ties `S* = S`
+  among them, reports `p = (20 + E_L) / L`, the conservative form that counts ties as losses
+  (Fischer and Ramdas Remark 1). A node that reaches `M` gets the fixed-`M` p-value above, with
+  its `V` tie break.
   The p-value is read only at that stopping time, never after drawing on (eq. (8)'s condition).
-  - **[derivation] Same flags.** On one redraw stream, a node that stops early has at least 20
-    exceedances in its first `M` draws, so its fixed-`M` p-value is at least `21 / (M + 1)`,
-    above the Bonferroni threshold `0.05 / k = 20 / (M + 1)`. Its sequential p-value
-    `20 / L > 20 / (M + 1)` is also above it. A node that runs to `M` gets the identical p-value.
+  - **[derivation] Same flags, ties included.** On one redraw stream, a node that stops early has
+    at least 20 strict exceedances in its first `M` draws, so its fixed-`M` p-value
+    `(1 + G + V E) / (M + 1)` is at least `21 / (M + 1)` whatever `V` and `E`, above the
+    Bonferroni threshold `0.05 / k = 20 / (M + 1)` (`M + 1 = 400k` for every `k >= 1`). Its
+    reported `(20 + E_L) / L >= 20 / L > 20 / (M + 1)` is also above it. A node that runs to `M`
+    gets the identical p-value. Stopping on `S* >= S` would break this: a node with 15 strict
+    exceedances and 5 ties would stop unflagged while the fixed test flags it whenever
+    `V <= 0.8`.
     So the family's flags are those of the fixed-`M` test; only the reported unadjusted p-values
     of unflagged nodes differ, and the reading says "p-values above the family threshold are
     sequential estimates".
   - **Validity.** Under exchangeability of `S` with the `S*`, ignoring ties, `P(p <= a) <= a`
     with equality at attainable values (Besag 2004, p. 13: `Pr(L >= l) = h / l`; derivation in
     `sources-C.md` sec. 8). That premise holds only for the oracle's fixed `g`. On a fitted
-    mechanism the sequential p-value, like the fixed-`M` one, is a parametric-bootstrap p-value
-    with no exactness or level claim. The reported unadjusted p-value of a stopped node is
-    therefore printed as `20/L`, labelled "sequential (parametric bootstrap)".
+    mechanism the sequential p-value, like the fixed-`M` one, is a plug-in redraw p-value with no
+    exactness or level claim. A flag's validity is that of the fixed-`M` test; ties only enlarge
+    a stopped node's reported value, which is never a flag. It is printed as `(20 + E_L)/L`,
+    labelled "sequential (plug-in redraw)".
   - **Cost.** A node far from significance stops after about `h / p` redraws (a few hundred);
     only nodes near the threshold run to `M`.
 - **Redraw time (m-new-1).** `plan_only` prints an estimated redraw time per node,
@@ -596,7 +627,7 @@ it in 0 of 200 data sets. This is L11 Thm. 1's case for a Bernoulli forecast.
   labels: then `S` and the `S*` are exchangeable, and the test at 5% (fixed-`M` or sequential)
   has level exactly 0.05. That is the oracle of T5(a), G1 and the pilot, which validates the
   statistic, the redraws, the tie break and the stopping rule.
-- **On every shipped fit it is a parametric bootstrap.** `g_hat_t` is estimated from the same
+- **On every shipped fit it is a plug-in redraw from the fitted mechanism (no refit).** `g_hat_t` is estimated from the same
   labels it redraws, so `S` is not exchangeable with the `S*` by construction (`sources-C.md`
   sec. 8, the reader's caveat), and neither "exact" nor a level transfers. The plan, the
   readings and the docs never call it exact on a fitted mechanism. Its behaviour there is the
@@ -614,7 +645,7 @@ it in 0 of 200 data sets. This is L11 Thm. 1's case for a Bernoulli forecast.
 - **Adaptive mechanisms do the opposite.** A slower-rate learner's estimation error adds to `S`,
   so its flag rate rises with `n`. At large `n` almost any learned mechanism is flagged.
 - **What a flag says.** The node's mechanism is miscalibrated given the history window by more
-  than this `n` can hide, against a parametric-bootstrap reference. The study measures an
+  than this `n` can hide, against a plug-in redraw reference. The study measures an
   adaptive mechanism's false-flag rate (P-gSL, 5.3), and the docs quote it as measured on LC at
   `n = 1000`, not as a level.
 
@@ -670,7 +701,8 @@ Part B's two checks apply per node, on the rows at risk:
   - The regressors are 2.4's history window. At a mixed node they also include the components
     the chain rule conditions on.
   - `M` follows 2.4's family rule (M2), with the same sequential stop. Its redraws come from the
-    fitted density, so it too is a parametric-bootstrap null on a fitted node, exact only for the
+    fitted density, held fixed, so it too is a plug-in redraw null on a fitted node, exact only
+    for the
     oracle's true density (2.4's statement applies whole).
   - R-B3, R-B4, R-B6, R-B7 and R-B10 apply per node.
 - **Balance identity per node [derivation].** With `r_t = g_t^d / g_t` (DWHS p. 850), the change
@@ -782,8 +814,8 @@ history_basis=None)`.
 - `learners()`, the capability row and the tuple ladder run on `LTMLE` (each variant), `SDR`,
   `IPSI`, and `SurvivalCTMLE`. The `SurvivalCTMLE` ladder carries the plug-in clause.
 - R-C2 to R-C8, R-C10 and R-C11 report their exact text, and `planned_refits` raises R-C2.
-- **R-C11 (M-new-1, m-new-4).**
-  - An **uncensored** IPSI fit with only `delta = 1`: drift, the gap and the swaps come back as
+- **R-C11 (M-new-1, m-new-4, n-c3-2).**
+  - An **uncensored end-of-study** IPSI fit with only `delta = 1`: drift, the gap and the swaps come back as
     `LearnerCheck(status="refused")` with R-C11's reading, nothing raises, the ladder runs with
     its mean-of-`Y` line, and the mechanism readings carry the no-bearing line.
   - A fit with `delta = 2` and `1`: the default estimand is the `delta = 2` parameter.
@@ -795,6 +827,9 @@ history_basis=None)`.
     `delta = 1`, every check runs, no status is `refused`, the readings carry the censored line,
     and drift's `Delta` is nonzero (above `1e-6`). Mutation: dropping the `1{C_t = 1} / omega_t`
     factor from the weight makes `phi` equal `Y` and fails this case.
+  - **Uncensored survival case (n-c3-2):** a survival IPSI fit with no censored unit at
+    `delta = 1`; the test asserts `phi` against the outcome indicator row by row. It decides
+    whether R-C11 extends to survival fits (1.3); until then such a fit runs every check.
   - **Censored case, known censoring:** the same design with every censoring node declared known
     still runs every check, and `Delta` is nonzero.
 
@@ -862,9 +897,13 @@ with its rows, including the pooled mechanism, a long-format hazard fit and a co
   100-cluster floor.
 - (i) **Sequential stopping gives the fixed-`M` flags (m-new-1).** On one redraw stream, over 200
   seeds of a 6-node fit with one grossly wrong node, the sequential and fixed-`M` family flags
-  agree on every seed, and every flagged node ran to `M`. Mutation, on a constructed redraw
-  stream whose 19 exceedances all fall in the first half: stopping at `h = 19` reports
-  `19 / L > 20 / (M + 1)` for a node the fixed test flags at exactly `20 / (M + 1)`.
+  agree on every seed, and every flagged node ran to `M`. **Tie case (m-c3-2):** the same with an
+  indicator-only basis on discrete histories, where ties occur; flags agree on every seed, and a
+  stopped node reports `(20 + E_L)/L`. Mutations, on constructed redraw streams:
+  - stopping on `S* >= S`, with 15 strict exceedances and 5 ties in the first half and `V = 0.5`,
+    stops a node the fixed test flags at `18.5 / (M + 1)`;
+  - stopping at `h = 19` strict exceedances, all in the first half, reports
+    `19 / L > 20 / (M + 1)` for a node the fixed test flags at exactly `20 / (M + 1)`.
 - (j) **Redraw-time warning.** A synthetic `n_t` and `dim(B)` whose estimate exceeds 10 minutes
   makes `plan_only` print the estimate and `learners()` warn before any redraw.
 
@@ -1061,16 +1100,21 @@ critical value (m10).
 - **G4a, the adaptive false-flag cap (M1).** P-ok-SL's count is at most `c4`, by G3a's rule from
   the pilot's 40 data sets. Like G3a, a reproducibility guard (m-new-2); the docs quote P-ok-SL's
   measured rate with its interval.
-- **G4s level (M-new-2).** On **1,000** P-ok-SDR data sets, the count is at most **71** (`binom`:
-  pass probability 0.9985 at the nominal 0.05, 0.987 at 0.055; power 0.20 at 0.065 and 0.42 at
-  0.07). The declared tolerance is a family level near 0.06, and the gate's resolution is coarse,
-  which the docs say. The 800 fits beyond C2's 200 cost under 0.03 CPU-h. No pilot withdrawal.
+- **G4s level (M-new-2, m-c3-1).** On **4,000** P-ok-SDR data sets, the count is at most **243**,
+  G8's cap and tolerance (`binom`: pass probability 0.9989 at the nominal 0.05, 0.947 at 0.055;
+  power 0.40 at 0.06, 0.86 at 0.065, 0.99 at 0.07). The 3,800 fits beyond C2's 200 cost about
+  0.11 CPU-h. No pilot withdrawal.
   - **The adaptive line.** On a cross-fitted GLM `SDR`, G4s sits near M1's conservative corner;
     its anti-conservative risk comes from heavy transform tails. P-ok-SDR-SL's count on 200 data
     sets is printed beside it. **Declared now:** if the pilot's P-ok-SDR reads 0 of 40 and
-    P-ok-SDR-SL reads at least 1 of 40, G4s runs on P-ok-SDR-SL at 1,000 data sets with the same
-    cap (about 0.64 CPU-h), and P-ok-SDR is printed. This switch picks the pipeline that can
-    see the defect; it never removes the gate.
+    P-ok-SDR-SL reads at least 1 of 40, G4s runs on P-ok-SDR-SL at 4,000 data sets with the same
+    cap (about 2.6 CPU-h), and P-ok-SDR is printed. This switch picks the pipeline that can see
+    the defect; it never removes the gate.
+  - **After a switch (m-c3-1)** G4s is a false-flag cap on an adaptive pipeline, whose correct
+    rate is not the nominal 0.05. The design test then computes its pass probability from the
+    pilot's Jeffreys posterior for P-ok-SDR-SL at 4,000 data sets, as for G2, and the family table
+    says so. A failure there is a finding about the adaptive transform slopes, not a level
+    defect.
 - **G4, conservative corner (printed, out of the family).** P-ok's count.
 - **G5 separation.** P-overfit against P-ok-SL, as G2.
 - **K3, gated to fail (m8).** Each study data set's P-overfit predictions are recalibrated per
@@ -1141,7 +1185,7 @@ defect, not of a false red. The design test recomputes the table from the pilot.
 | --- | --- | --- | --- |
 | G1, G6 | 0.993 each | (two-sided; printed) | exact null, two-sided at one node |
 | G8 | 0.9989 | 0.86 | Bonferroni-`t` balance on 4,000 oracle data sets; Part B measured 0.0415 on its law |
-| G4s | 0.9985 | 0.20 | sandwich slope on transforms, 1,000 data sets |
+| G4s | 0.9989 (from the pilot posterior if switched to P-ok-SDR-SL) | 0.86 (not a level gate if switched) | sandwich slope on transforms, 4,000 data sets, cap 243 |
 | G3a, G4a | 0.995 each | not a level gate | reproducibility guards (m-new-2) |
 | G2, G5, G7, G9 | predictive from the pilot's posteriors (m-new-3); about 1.00 expected | | the pilot |
 | G10 | at least 0.99, else printed | | pilot |
@@ -1194,15 +1238,15 @@ defect, never to widen a gap.
 | direct simulations, `R = 2000`: 14 pipelines (P-gSL added, about 18.5 s per draw in all) and P-slow at `n = 4000` | about 13 |
 | primary, 1,000 draws | 0.2 |
 | C1 to C3 fits, including P-gSL, P-overfit-last and K3's companions; oracle tests with `M + 1 = 2400` redraws (projections, minutes) | about 1.5 |
-| M-new-2: G8's 3,000 more oracle data sets (no fits), G4s's 800 more P-ok-SDR fits, P-ok-SDR-SL on 200 (about 0.13; 0.64 if it becomes the G4s pipeline) | under 0.7 |
+| M-new-2 and m-c3-1: G8's 3,000 more oracle data sets (no fits), G4s's 3,800 more P-ok-SDR fits (about 0.11), P-ok-SDR-SL on 200 (about 0.13; about 2.6 at 4,000 if it becomes the G4s pipeline) | about 0.3 (about 2.8 if switched) |
 | C4 ladder: P-ok-SL 24, P-ins 2.7, SDR 0.3 | about 27 |
 | C5 drift | about 7.7 |
 | IPSI Monte Carlo truth (`10^7` trajectories, vectorized) | under 0.1 |
 | smoke | 1 |
-| **total** | **about 50**, plus or minus half; pilot about 8 |
+| **total** | **about 51** (about 53 if G4s switches to P-ok-SDR-SL), plus or minus half; pilot about 8 |
 
 Part B ran at half its projection. Placement: cloud, four shards of about 12.5 CPU-h, about 5 h
-to a pushed result. Local: the queue's wait plus 50 CPU-h. The brief states both estimates from
+to a pushed result. Local: the queue's wait plus about 51 CPU-h. The brief states both estimates from
 the smoke.
 
 ### 5.6 Runner requirements
@@ -1246,7 +1290,7 @@ It gains a longitudinal subsection:
   - on SDR they read the error the rate condition multiplies;
   - P-overfit's detection, and P-overfit-last's carry-over;
   - P-ok-SL's false-flag rate;
-  - G4s's measured level on SDR's transforms, with its coarse resolution (power 0.20 at 0.065).
+  - G4s's measured level on SDR's transforms (4,000 data sets; power 0.86 at 0.065).
 - **IPSI.** The propensity's error enters squared and through products across nodes (Kennedy
   2019, Theorem 3), so each propensity must converge faster than `n^-1/4`. P-gdrop-IPSI's
   measured bias is quoted. At `delta = 1` with no censored unit no learner check can show
@@ -1271,7 +1315,8 @@ It covers:
 - the per-estimator remainders, with LSvdLC Lemma 1 for LTMLE, DWHS Lemma 3 and Theorem 4 (JASA
   p. 854) for SDR, and K19 Theorem 3 with Lemmas 5 and 6 for IPSI;
 - the out-of-fold pairing, its carry-over, and the conservative reading under cross-fitting;
-- the history test's statistic, its parametric-bootstrap null (exact only for a fixed true
+- the history test's statistic, its plug-in redraw null from the fitted mechanism, with no refit
+  (exact only for a fixed true
   mechanism; on a fitted one the level rests on the study's measured rates), `M` by family size,
   the sequential stop (Besag 2004, Fischer and Ramdas eq. (8)), the history
   window, and the blind spot;
@@ -1376,7 +1421,7 @@ Timing is in 2.2's table.
 | M-new-1, R-C11's identity fails on censored data | R-C11 narrowed to fits with no censored unit or competing event (`no_censoring_nodes`), with the telescoping derivation (1.3, 2.1, section 0 marked "uncensored"). Known censoring is **not** exempt, a departure from the review's wording: `known_censoring_nodes` still censor units, so `phi` still reads every `m_t` and `pi_hat` (1.3 gives the code locators). On censored fits at `delta = 1` every check runs with the censored reading (1.2, 2.4, 6.1). The ladder runs on every IPSI fit, with a mean-of-`Y` line where R-C11 applies (2.7). T1: exactness witness on an uncensored design, plus censored cases with estimated and known censoring and a weight-factor mutation |
 | M-new-2, pilot-triggered demotion of level gates | G8 at 4,000 oracle data sets, cap 243; G4s at 1,000 P-ok-SDR data sets, cap 71; both with pass probability at nominal and power at 0.065 (5.3). The pessimistic product is dropped, the family table reports pass probability and power, and demotion stays for G10 alone. P-ok-SDR-SL added (5.2) as a printed G4s line, or as the G4s pipeline by a rule declared now. The pilot's SDR withdrawal is removed (2.3, 5.4). Budget under 0.7 CPU-h more |
 | m-new-1, redraw cost | sequential stop at `h = 20` exceedances, cited to Besag (2004 notes, Section 2.2.1, p. 13) and Fischer and Ramdas (eq. (8), p. 8) from `sources-C.md` sec. 8 (the 1991 article not obtained), with a derivation that the family's flags equal the fixed-`M` test's; `plan_only` prints and `learners()` warns above 10 minutes of estimated redraw time (2.4, 2.9). T5(i), T5(j) |
-| reader's caveat (sources-C sec. 8), exchangeability | the redraws use the fitted mechanism, so on every shipped fit both the fixed-`M` and the sequential p-values are parametric-bootstrap p-values: never called exact; exact only for the oracle's fixed `g` (T5(a), G1); the level claim rests on the study's measured rates (P-ok's corner, P-gSL's rate with interval, the separation gates). Same statement for 2.5's coverage redraws (overview item 4, 2.4, 2.5, 6.2) |
+| reader's caveat (sources-C sec. 8), exchangeability | the redraws use the fitted mechanism, so on every shipped fit both the fixed-`M` and the sequential p-values are plug-in redraw p-values (rev C4's name): never called exact; exact only for the oracle's fixed `g` (T5(a), G1); the level claim rests on the study's measured rates (P-ok's corner, P-gSL's rate with interval, the separation gates). Same statement for 2.5's coverage redraws (overview item 4, 2.4, 2.5, 6.2) |
 | m-new-2, what G3a and G4a are | named reproducibility guards; the docs quote measured rates with intervals, never "the cap"; the history test's evidence rests on G1, G2, K1, K2 (5.3) |
 | m-new-3, G2's probability | the design test computes G2's, G5's, G7's and G9's predictive pass probabilities from the pilot's posteriors, and they enter the family at those figures (5.3) |
 | m-new-4, R-C11's reason code | a `LearnerCheck` with `status="refused"` and the reason in `reading`, as Part A and Part B code a check with nothing to read; no raise and no reason code (1.3, 3, T1) |
@@ -1384,3 +1429,12 @@ Timing is in 2.2's table.
 | n-new-2, T4(e) margin | paired difference over 20 seeds from stream `t4e`, more than 3 SE from 0 |
 | n-new-3, T4(c) | marked a direction witness, to be updated with a cross-fit-aware SE |
 | X132 note | adds the sandwich reference inside Part C's family (2.4; `rows/X132/scope.md`) |
+
+## Edits from short check C3
+
+| finding | where it went |
+| --- | --- |
+| m-c3-1, G4s resolution | G4s on 4,000 P-ok-SDR data sets with G8's cap of 243 (pass 0.9989 at 0.05; power 0.86 at 0.065). After a declared switch to P-ok-SDR-SL, its pass probability comes from the pilot's Jeffreys posterior, and a failure is a finding about the adaptive transform slopes (5.3, family table, 6.1). Budget about 0.1 CPU-h more, about 2.6 if switched (5.5) |
+| m-c3-2, ties break "same flags" | stop on 20 strict exceedances; a stopped node reports `(20 + E_L)/L`; the derivation now holds under ties, and the `>=` counterexample is stated (2.4). T5(i) gains the indicator-basis tie case and the `>=` mutation on a constructed tie stream |
+| n-c3-1, "parametric bootstrap" | renamed "plug-in redraw null from the fitted mechanism (no refit)" throughout, with why a refitting bootstrap differs (overview, 2.4, 2.5, 6.2) |
+| n-c3-2, survival IPSI | R-C11 restricted to end-of-study IPSI fits; T1's uncensored survival case decides in the code step whether it extends (1.2, 1.3, T1) |
