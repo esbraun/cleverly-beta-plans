@@ -36,6 +36,24 @@ reason: `X19-competing-calibration`, `X13-finite-sample`, the three `X26-` owner
 control), `adaptive-iptw-flexible-learner` and `X20-bootstrap`.
 `F18`, `F19` and `F27` need new theory and stay future investigations.
 
+### Scaling at wide p (Eric, 2026-12-03, priority)
+
+Eric asked where 1M rows with several hundred features breaks down and called the resulting rows
+priority. They rank after bug fixes and ahead of the feature rows; each starts with an assessment
+and a comparison plan under the scaling review procedure. Findings and clean passes:
+[external-review/scaling-review-2026-12-03/](external-review/scaling-review-2026-12-03/README.md).
+
+| rank | row | chokepoints | why this rank |
+| ---: | --- | --- | --- |
+| S1 | X139 Cox hazard learner and continuous-time survival engines | O(n q^2) non-BLAS Cox Hessian (exact gemm form prototyped 36-140x), stale memory guard refusing fits about 100x early, serial nuisance fits, quadratic walk time, unchunked continuous-time longitudinal TMLE | blocker with a cheap exact fix; false refusals already hit n 5k-20k |
+| S2 | X136 Covariate-matrix copies, memory preflight and saved size on point routes | about 3.1 copies of X plus the frame on every point fit, no preflight, `n_jobs` copies, fingerprint copies, X saved twice | every user's default path |
+| S3 | X138 Built-in learner kernels and default-stack cost | GLM Gram-Schmidt and alias checks, screener, L1 path, candidate-major SuperLearner gathers, no cost gate; default forests about 900-1,700 CPU-h | the learners every route calls |
+| S4 | X137 Longitudinal history designs and pooled stacks | R+2 live history designs and per-(fold, regimen, node) rebuilds, sequential baselines, g-formula projections, pooled stacks, panel ingestion loop, Deep LTMLE padding | blocker on 16 GB for every longitudinal route |
+| S5 | X143 Sensitivity, balance and refutation | benchmark-covariate calibration about 50 copies of X, plugin nu2 stack, quantile LP, balance copies, refuter per-draw copies | first diagnostics users run |
+| S6 | X142 Continuous-treatment densities and density checks | binned density never fits at p 500, sparse route off above p about 22, ratio and `DoseSecondOrder` copies, coverage test SVD | refuses cleanly today |
+| S7 | X140 Collaborative covariate searches | greedy C-TMLE p(p+1)/2 fits per branch and unbounded cache; SurvivalCTMLE 2p^2 solves | mostly guards and memory; the search is the analysis |
+| S8 | X141 Wide dictionaries | adaptive TMLE p^2/2 dictionary, Riesz J^d dictionary, blip kron design | partly intrinsic; refuses or needs analysis choices |
+
 ### Features after the fixes (Eric, 2026-11-05, updated 2026-11-11)
 
 Rows are scored for routine use by four audiences: marketing, clinical trials, policy and
@@ -82,14 +100,14 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | in progress (thread "Deliver roadmap row X132"); Part A (`point`) plan rev 1 being written; progress `rows/X132/progress.md` | none | Part A plan rev 1, then Opus plan review; Part C's `mediation` is unblocked (X5 PR 2 merged) |
 | 114 | X133 Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md` | split approved by Eric 2026-12-02; claimed and queued (features rank 19d, after X132); split reviewed; progress `rows/X133/progress.md` | none (queued) | when a thread is free: read Liu, Mukherjee and Robins (arXiv 1904.04276) first-hand via the local research thread, then run gate 1 (the pilot) |
 | 116 | X135 Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | (2) declared on cleverly-tmle `claude/project-thread-nybilo` (reference module, runner, censored adapter, NumPy mirror matching all 1,000 committed replicates to 1.2e-12); design `rows/X135/mtp-pricing-censored-design.md` | cloud thread "Prepare pending R comparator runs" | (2) design review, brief, queue item 68; then (3) and (4) |
-| 117 | X136 Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 118 | X137 Longitudinal history designs and pooled stacks at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 119 | X138 Built-in learner kernels and default-stack cost at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 120 | X139 Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 122 | X141 Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 123 | X142 Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
-| 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 117 | X136 Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X136/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 118 | X137 Longitudinal history designs and pooled stacks at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X137/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 119 | X138 Built-in learner kernels and default-stack cost at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X138/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 120 | X139 Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X139/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X140/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 122 | X141 Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X141/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 123 | X142 Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X142/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
+| 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X143/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | assess the scope, then the comparison plan |
 
 ## Study queue
 
@@ -164,3 +182,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-03 01:xx: X135 opened (thread "Prepare pending R comparator runs", coordinator brief after Eric's 2026-12-02 21:58Z ask to keep the local queue moving) for the pending R comparator runs of registered records; `adaptive-iptw`'s `drtmle` already ran in `adaptive-iptw-pairing`, nothing to queue.
 - 2026-12-03 04:2x: X132 picked up by thread "Deliver roadmap row X132" (nzzhpp); Part A plan rev 1 in progress.
 - 2026-12-03 08:5x: X136 to X143 claimed (rows 117 to 124) by cloud thread "Review scalability to a million rows" for Eric's wide-feature (1M rows x hundreds of features) scaling review; Eric calls them priority. Detail follows in the next plans PR.
+- 2026-12-03 09:xx: scaling review delivered (thread "Review scalability to a million rows"): findings, clean passes and area reports in `external-review/scaling-review-2026-12-03/`; X136 to X143 scoped (`rows/<ID>/scope.md`) and ranked S1 to S8 in the new priority section "Scaling at wide p"; unowned, ready for threads.
