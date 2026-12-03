@@ -7,7 +7,7 @@
 - Open PRs: none.
 - Running jobs: P0 pilot, cloud runner on `rows/X132/brief-p0.md` (requested 2026-12-03), branch `claude/x132-p0`, checkpoints `claude/x132-p0-ckpt`.
 - Open decisions: none.
-- Next step: land plan rev 1 on plans main, then Opus plan review.
+- Next step: read P0's results, write the declaration, Opus study design review, declared-run brief.
 
 ## Log
 
