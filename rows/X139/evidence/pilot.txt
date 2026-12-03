@@ -1,0 +1,45 @@
+information: max |new - ref| / max(1, max |ref|), score bitwise, per block size
+  plain                  treatment   info 1.28e-15  loglik+score bitwise True
+  plain                  main        info 1.30e-15  loglik+score bitwise True
+  plain                  interaction info 1.53e-15  loglik+score bitwise True
+  ties                   treatment   info 1.09e-15  loglik+score bitwise True
+  ties                   main        info 5.79e-16  loglik+score bitwise True
+  ties                   interaction info 9.42e-16  loglik+score bitwise True
+  entry                  treatment   info 1.16e-15  loglik+score bitwise True
+  entry                  main        info 1.34e-15  loglik+score bitwise True
+  entry                  interaction info 1.27e-15  loglik+score bitwise True
+  entry and ties         treatment   info 8.07e-16  loglik+score bitwise True
+  entry and ties         main        info 1.32e-15  loglik+score bitwise True
+  entry and ties         interaction info 2.08e-15  loglik+score bitwise True
+  entry and nan times    treatment   info 2.89e-16  loglik+score bitwise True
+  entry and nan times    main        info 2.39e-15  loglik+score bitwise True
+  entry and nan times    interaction info 1.39e-15  loglik+score bitwise True
+  calendar entry         treatment   info 3.79e-15  loglik+score bitwise True
+  calendar entry         main        info 1.24e-14  loglik+score bitwise True
+  calendar entry         interaction info 2.74e-14  loglik+score bitwise True
+fit: relative differences against the reference fit (production blocks)
+  main             hazards 4.28e-16  coef 3.64e-16  jumps 3.36e-16
+  interaction      hazards 4.17e-16  coef 1.16e-14  jumps 2.97e-16
+  ties             hazards 3.74e-16  coef 8.15e-16  jumps 4.43e-16
+  penalty          hazards 6.78e-16  coef 1.57e-15  jumps 4.01e-16
+  treatment        hazards 0.00e+00  coef 2.72e-16  jumps 0.00e+00
+  nan times        hazards 2.84e-16  coef 4.49e-16  jumps 2.63e-16
+  boundary         hazards 7.18e-10  coef 1.48e-12  jumps 4.60e-10
+  halving          hazards 1.91e-16  coef 1.56e-16  jumps 0.00e+00
+  singular         hazards 2.52e-16  coef 5.59e-02  jumps 0.00e+00
+  calendar entry   hazards 2.91e-14  coef 3.11e-13  jumps 6.95e-14
+
+Notes (2026-12-03, candidate tree after impl-review A remediation, threadpoolctl 3.8, numpy OpenBLAS):
+- The tests' information tolerance is 1e-13. The largest difference on every case but calendar
+  entry is 2.4e-15, so 1e-13 is about 40x it, not the plan's 100x: 100x would be 2.4e-13 and the
+  extra slack would only hide a real change. Calendar entry reaches 2.7e-14 because the reference
+  itself loses precision there (each late row's H is a small difference of two large sums); the
+  long-double test (test_calendar_entry_keeps_the_information_as_precise_as_the_per_event_sum)
+  shows the candidate's error is at most 2x the reference's against extended precision, so the
+  difference is the reference's error, and 1e-13 still holds it with 3.6x room.
+- Loglik and score are bitwise equal to the reference at every block size on every case.
+- Fit hazards tolerance 1e-10 (largest 2.9e-14), coefficients 1e-10 (largest 3.1e-13; singular is
+  excluded because a duplicated column's split is arbitrary), boundary hazards 1e-7 (7.2e-10).
+- Earlier pilot (before remediation, recorded in progress.md): calendar entry against long double,
+  n 4,000 base 4.2e-14 vs candidate 2.1e-14; n 40,000 base 1.1e-13 vs 1.3e-13 (reviewer's run
+  1.2e-13 vs 1.7e-13), so candidate <= 2x base, the bound the long-double test asserts.
