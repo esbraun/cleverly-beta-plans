@@ -136,7 +136,8 @@ counts) can flip on a knife edge; 5.1 measures that on the registered studies be
     so no `(M, q)` temporary beyond `Zbar`.
   - `H` from compensated prefix sums of `d/S0` (2), clamped at zero.
   - `A` accumulated as `syrk(sqrt(r H) * Z_block)` over fixed row blocks (exactly symmetric, half
-    the flops; `scipy.linalg.blas.dsyrk`, upper triangle mirrored).
+    the flops; NumPy's `block.T @ block` rank-k update, upper triangle mirrored; review A3/A4: SciPy's
+    `dsyrk` wrapper copied each block holding the GIL, so threaded fits barely overlapped).
   - The block size is the constant `_BLOCK_BYTES`, never budget-derived.
 - `partial_log_likelihood` builds the standardised design a block of rows at a time
   (`_standardized_eta`), so `select_hazard`'s two likelihood calls per member and fold on the outer
