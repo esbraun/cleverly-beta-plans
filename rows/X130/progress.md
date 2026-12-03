@@ -154,3 +154,16 @@ slope readings are scale-free, and no gate reads Y on its own scale.
     refutation ladder section;
   - unjudged prose findings at nuisance-learners.md:345 and refutation.md:72;
   - the Q8 release-note text, which goes in the PR body.
+
+## 12-03: Eric's decision on Q1, Part D screen result and pilot brief
+
+- Eric (card, 12-03 16:19Z): ship the over-time history check in Part C. Plan-C Q1 is settled,
+  and the history test stays in the Part C registration. Q8 (the history test on point fits in
+  Part D) has been reposted after a misclick and is still open. Part D proceeds on the
+  recommended option. Eric then chose "Yes, add it in Part D" on Q8 (card, 16:19Z), so the
+  point-fit history test (with CTMLE as numbers only) and cell C-P1 stay in Part D.
+- The screen (code 42ffad19) finished with SE ratios i 1.0448, ii 10.876, iii 5.847. No
+  candidate is below 0.90, so SCREEN_RECORD has chosen=None. No P-se-CS joins C-S3, and G9 has
+  no pipeline. The screen files are committed in cleverly-tmle at 1f2cac59.
+- Pilot brief: rows/X130/runner-brief-D-pilot.md, 2 shards (branches -d-pilot-base and
+  -d-pilot-1/2), 1,560 keys and about 4.3 CPU-h per shard.
