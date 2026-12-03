@@ -49,11 +49,26 @@ driver reuses a cache's inputs when its `reference-inputs.json` names the same p
 mutation; it writes no refit then.
 
 ```
-CK=<a second worktree of cleverly-tmle on branch claude/project-thread-nybilo-ckpt at 6c0f632d or later>
+CK=<a second worktree of cleverly-tmle on branch claude/project-thread-nybilo-ckpt at 93790af9 or later>
 for c in cache-none cache-drop_censoring_factor cache-swap_censoring_factors cache-full; do .venv/bin/python $CK/x135-mtp-inputs/assemble.py $CK/x135-mtp-inputs/$c $O/$c; echo $c $?; done
 ```
 
-Each must print `rebuilt N files` and exit 0 (a sha256 mismatch exits 1: stop and report). Never
+Each must print `rebuilt N files` and exit 0 (a sha256 mismatch exits 1: stop and report).
+
+Then write each cache's resume key (the first attempt at stage 1 was refused: a rebuilt cache holds
+inputs under no key). `write_key.py` (ckpt 93790af9 or later) computes the key with the driver's own
+functions from the run's exact arguments, so each line repeats its run's arguments and mutation:
+
+```
+CLEVERLY_X77_MUTATION=none .venv/bin/python $CK/x135-mtp-inputs/write_key.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-none --cache $O/cache-none; echo $?
+CLEVERLY_X77_MUTATION=drop_censoring_factor .venv/bin/python $CK/x135-mtp-inputs/write_key.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-drop --cache $O/cache-drop_censoring_factor; echo $?
+CLEVERLY_X77_MUTATION=swap_censoring_factors .venv/bin/python $CK/x135-mtp-inputs/write_key.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-swap --cache $O/cache-swap_censoring_factors; echo $?
+CLEVERLY_X77_MUTATION=none .venv/bin/python $CK/x135-mtp-inputs/write_key.py --reference-only --jobs $J --reference-jobs $J --output $O/ref --cache $O/cache-full; echo $?
+```
+
+Each prints `wrote .../_key.json` and exits 0. The existing caches at `C:\Users\erics\x135-mtp2`
+can be used as they are (no rebuild): run these four lines with `O` pointing there, after a clean
+tree at the brief's commit. Run them with HEAD at the brief's commit (the key records it). Never
 reuse one of these caches for another mutation or run than its name says, and never pass `--fresh`.
 
 ## Stage 1: smoke (three short runs, the plain one first)
