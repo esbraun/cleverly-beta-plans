@@ -292,3 +292,7 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
 - 2026-12-03: implementation review of the no-ship change (4 blockers, 3 majors) remediated; PR A2
   opened as tmle #987 (CI running). Merge on green, then tell the coordinator and delete the run,
   pilot and shard branches.
+- 2026-12-03 16:43Z: PR A2 tmle #987 merged (52fdd405). X6 (a2) delivered as a measured no-ship;
+  the roadmap (a2) row stays open for a derived candidate and heavy weights. Idle branches for
+  hygiene: claude/x6-a2-run, claude/x6-a2-pilot, claude/x6-a2-shard-1..4, and
+  claude/project-thread-h3vi15 (tmle; auto-deleted on merge if the repo does so).
