@@ -20,3 +20,27 @@ Report: `sd-pilot-400-report.json`.
 - Next: opt the declared library into the GLM's `numerical_separation` fallback (changes only fits
   that raised) if draw 73's failing fit is a near-binary separated target; then the extension
   (`--start 400 --draws 1200`) from that commit.
+
+## 1,600 draws (2026-12-03)
+
+Parts on cleverly-tmle at 470d91df8 (six extension shards; 40- and 4-draw parts). Report:
+`sd-pilot-1600-report.json`. The extension rule first read 1,597 fitted draws as short of 1,600;
+fixed to count draws run (470d91df8).
+
+- Status `diagnose`. JS risk_always_t5 SE ratio 1.065 is confirmed above 1 (sigma_P 0.019);
+  JS ate_t5 1.032 and risk_always_t3 1.047 fail the plug-in, unconfirmed. JS ate_t5 bias 0.221 SD
+  (plug-in pass 0.20 at R = 3,600; unconfirmed beyond 0.21 at the family-wise z). Family-wise
+  at R = 3,600 is 0.18. KS calibrated on all six (0.99-1.00, bias within 0.02). Conservative
+  trigger not met (JS risk_never_t5 0.997).
+- Bias (SD): J 0.30-0.53, JI 0.23-0.52, JS 0.08-0.22, JSn 0.11-0.28, JS0 and KS within 0.045.
+  `JS - KS` equals JS's bias on every target: a learner remainder, no construction defect.
+- SE: JS0 (unbiased, same network g) has the same excess as JS (risk_always_t5 1.061, t3 1.043),
+  KS has none. The excess comes with the estimated g, the missing g-projection of the part D
+  diagnosis, and it is conservative: JS coverage 0.944-0.964.
+- Q: JS non-inferior to the better candidate and better than JI on all six (ratio 0.92-1.00).
+- Controls: XS1 shift-gated on all six, XS3 on six, XS2 on three.
+- Failures: draw 73 (pre-fix commit) on every poly2 arm; JSn 8 draws.
+- Reading: the stack cuts the network's bias by half to two thirds but leaves 0.22 SD on the
+  five-step ATE at n = 2,000; on this law the regression chain alone (JS0) is unbiased because
+  its basis is the law's own form. Decision to Eric (card): run the primary as declared, or plan
+  a bias-aware selection first.
