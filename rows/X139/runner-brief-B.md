@@ -117,3 +117,27 @@ Commit every output, `compare-B.json` and the logs under `rows/X139/evidence/pr-
 branch head; from `compare-B.json` regenerate true/false, flips and worst scaled difference; and
 per perf JSON its `status`, `wall_s`, `traced_peak`, `predicted`, `memory`, `resident`, `walks`
 and `frame_sha256`, plus `machine.txt`.
+
+## Part 3: traced cells after the L4 fix
+
+Parts 1 and 2 found the whole walk holding a fifth node state (L4 n 2,000 whole and L3 traced at
+about 1.2x the prediction). The fix is cleverly-tmle `2fa1d7ae` (branch `claude/x139-pr-b`); it
+changes memory only, not results. Rerun the L4 cells and the traced L3 cell on it, with nothing
+else running (about 30 minutes):
+
+```bash
+cd ~/cleverly-tmle && git fetch origin claude/x139-pr-b
+git worktree add --detach /tmp/x139b/fix 2fa1d7ae
+cp src/cleverly/_version.py /tmp/x139b/fix/src/cleverly/
+git -C $PLANS fetch origin claude/project-thread-fq426a
+git -C $PLANS checkout -B claude/project-thread-fq426a origin/claude/project-thread-fq426a
+cd /tmp/x139b/fix && PYTHONPATH=/tmp/x139b/fix/src $PY -c "import cleverly; print(cleverly.__file__)"  # /tmp/x139b/fix/src/...
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+mkdir -p /tmp/x139b/out/perf-fix
+OUT=/tmp/x139b/out/perf-fix PLANS=$PLANS PY=$PY nohup $PLANS/rows/X139/evidence/pr-b/run_b.sh fix > /tmp/x139b/perf-fix.log 2>&1 &
+```
+
+Same keepalive, checkpoint and relaunch rules as above. Commit the outputs under
+`rows/X139/evidence/pr-b/runs/perf-fix/` (and `perf-fix.log`) on `claude/x139-pr-b-run`, and
+report per cell `status`, `wall_s`, `traced_peak`, `predicted_run`, `resident` and
+`frame_sha256` to the X139 thread.

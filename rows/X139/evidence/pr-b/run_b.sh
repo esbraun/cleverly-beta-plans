@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# X139 PR B performance cells. Usage: run_b.sh <group>   (group: side | alone)
+# X139 PR B performance cells. Usage: run_b.sh <group>   (group: side | alone | fix)
 # Each cell writes <name>.json; a cell with a .started marker but no .json was killed (out of
 # memory or a restart) and is recorded as such and skipped, never rerun with other settings.
 set -u
-OUT=/tmp/x139b/out/perf
+OUT=${OUT:-/tmp/x139b/out/perf}
 P=${PLANS:-$HOME/cleverly-beta-plans}/rows/X139/evidence/pr-b/perf_b.py
 PY=${PY:-$HOME/cleverly-tmle/.venv/bin/python}
 mkdir -p "$OUT"
@@ -38,5 +38,12 @@ alone)  # after Part 1, nothing else running: the timed cells
   cell L2s-cand-traced cand L2s --trace
   cell L3-cand cand L3 --budget $G
   cell L3-cand-traced cand L3 --trace
+  ;;
+fix)  # after the L4 fix (runner brief B, Part 3): the traced cells on the fixed tree
+  for n in 300 2000; do for p in 2 50; do
+    cell "L4-n$n-p$p-whole" fix L4 --n $n --p $p --trace --budget $G
+    cell "L4-n$n-p$p-stream" fix L4 --n $n --p $p --trace --force-stream
+  done; done
+  cell L3-fix-traced fix L3 --trace
   ;;
 esac
