@@ -9,9 +9,19 @@ The declared run is split into **4 shards**, one per runner. This brief is for o
 X130 thread tells you which, `K` (1, 2, 3 or 4). Every `K` below is your shard's number. You fit
 your shard and push it. **You do not merge.** The X130 thread merges the four shards.
 
+## Revision 2 (12-03): restart from scratch
+
+The first declared run, at `1fa0486e3`, stopped on shard 1 when an LM draw reached the outcome
+bound (a law defect: the bounds sat about 5 SD out). Commit `b31ed819` widens LM's bound to ±25
+and LC's to ±20 and changes nothing else. Wider bounds change every fit, so **no checkpoint
+from the first run carries over**: never restore or reuse anything from the old `-run-K`
+branches or `/tmp/lal-shard-K`. Use only the new names below (`-run2-base`, `-run2-K`,
+`~/lal2`, `/tmp/lal2-shard-K`). The old branches stay as the record of the stopped run. If
+`rsync` is missing, `cp -a SRC/. DST/` (after emptying `DST`) does the same job.
+
 ## What and how long
 
-- Repo `esbraun/cleverly-tmle`. Code commit **`1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6`**, the declaration commit on
+- Repo `esbraun/cleverly-tmle`. Code commit **`b31ed81962b4768f24c2f6f9409c872517e3b11b`**, the declaration commit on
   `claude/project-thread-vt4nh2-c`. `PILOT_RECORD` is filled there from the pilot (pilot
   review C), so the declared run starts.
 - Placement: **one cloud runner with 4 cores per shard, 4 shards.**
@@ -49,10 +59,10 @@ your shard and push it. **You do not merge.** The X130 thread merges the four sh
 
 ## Branches
 
-- `claude/project-thread-vt4nh2-c-run-base` points at the code commit and never moves. It
+- `claude/project-thread-vt4nh2-c-run2-base` points at the code commit and never moves. It
   already exists. The run tree tracks it, because the run guard needs HEAD equal to its pushed
   upstream on a clean tree.
-- `claude/project-thread-vt4nh2-c-run-K`, one per shard, starts at the code commit and already
+- `claude/project-thread-vt4nh2-c-run2-K`, one per shard, starts at the code commit and already
   exists. It receives your shard's checkpoint pushes and its final commit, pushed from the push
   worktree only. Never push to it from the run tree. Never push to another shard's branch.
 
@@ -62,8 +72,8 @@ Before you start, check the branches:
 git ls-remote https://github.com/esbraun/cleverly-tmle.git 'refs/heads/claude/project-thread-vt4nh2-c-run*'
 ```
 
-- The `-run-base` line must show `1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6`. If it does not, stop and report.
-- On a first start your `-run-K` line must show it too. It moves once you push checkpoints.
+- The `-run2-base` line must show `b31ed81962b4768f24c2f6f9409c872517e3b11b`. If it does not, stop and report.
+- On a first start your `-run2-K` line must show it too. It moves once you push checkpoints.
 
 ## Setup
 
@@ -72,10 +82,10 @@ pilot's stack, and every shard must install the same one: the run's resume key r
 Python and library versions, and the merge refuses shards that ran under different keys.
 
 ```
-git clone https://github.com/esbraun/cleverly-tmle.git ~/lal && cd ~/lal
-git fetch origin claude/project-thread-vt4nh2-c-run-base claude/project-thread-vt4nh2-c-run-K
-git checkout -b run-base --track origin/claude/project-thread-vt4nh2-c-run-base
-git rev-parse HEAD     # must print 1fa0486e3ee97c7e465f375a966ee8d35ef6a4e6
+git clone https://github.com/esbraun/cleverly-tmle.git ~/lal2 && cd ~/lal2
+git fetch origin claude/project-thread-vt4nh2-c-run2-base claude/project-thread-vt4nh2-c-run2-K
+git checkout -b run-base --track origin/claude/project-thread-vt4nh2-c-run2-base
+git rev-parse HEAD     # must print b31ed81962b4768f24c2f6f9409c872517e3b11b
 cat > /tmp/lal-constraints.txt <<'EOF'
 numpy==2.5.5
 scipy==1.18.1
@@ -87,13 +97,13 @@ uv venv --python 3.13.14 && uv pip install -e ".[dev]" -c /tmp/lal-constraints.t
 .venv/bin/python -c "import numpy, scipy, sklearn, pandas, threadpoolctl, platform; \
   print(platform.python_version(), numpy.__version__, scipy.__version__, sklearn.__version__, \
   pandas.__version__, threadpoolctl.__version__)"
-git worktree add ~/lal-push origin/claude/project-thread-vt4nh2-c-run-K -b run-push
+git worktree add ~/lal2-push origin/claude/project-thread-vt4nh2-c-run2-K -b run-push
 git status -s          # must print nothing
 ```
 
 - The version line must print `3.13.14 2.5.5 1.18.1 1.9.1 3.1.2 3.8.0`. If it does not, stop
   and report.
-- The constraints file is written to `/tmp`, outside the repository. A file inside `~/lal` would
+- The constraints file is written to `/tmp`, outside the repository. A file inside `~/lal2` would
   make the tree dirty, and the run would refuse to start.
 
 Set every thread variable to 1 in every shell that runs Python. The run refuses to start
@@ -110,25 +120,25 @@ Run a smoke of your shard, about 10 to 15 minutes. It caps every cell at 4 data 
 shard takes one data set of every cell:
 
 ```
-cd ~/lal
+cd ~/lal2
 .venv/bin/python -m tests.canonical.learner_assessment_longitudinal.regenerate \
-    --shard K/4 --replicates 4 --jobs 4 --output /tmp/lal-smoke-K > /tmp/lal-smoke-K.log 2>&1
-tail -n 3 /tmp/lal-smoke-K.log
+    --shard K/4 --replicates 4 --jobs 4 --output /tmp/lal2-smoke-K > /tmp/lal2-smoke-K.log 2>&1
+tail -n 3 /tmp/lal2-smoke-K.log
 ```
 
-- The last line must read `shard K/4 wrote /tmp/lal-smoke-K; complete: True`.
+- The last line must read `shard K/4 wrote /tmp/lal2-smoke-K; complete: True`.
 - If the smoke exits non-zero or prints `complete: False`, stop and report the last 30 lines of
-  `/tmp/lal-smoke-K.log`.
-- Then check `git status -s` in `~/lal` prints nothing.
+  `/tmp/lal2-smoke-K.log`.
+- Then check `git status -s` in `~/lal2` prints nothing.
 
 ## The shard
 
-Start it in the background from `~/lal`, with its output and log outside the repository:
+Start it in the background from `~/lal2`, with its output and log outside the repository:
 
 ```
-cd ~/lal
+cd ~/lal2
 nohup .venv/bin/python -m tests.canonical.learner_assessment_longitudinal.regenerate \
-    --shard K/4 --output /tmp/lal-shard-K --jobs 4 > /tmp/lal-shard-K.log 2>&1 &
+    --shard K/4 --output /tmp/lal2-shard-K --jobs 4 > /tmp/lal2-shard-K.log 2>&1 &
 ```
 
 - Pass exactly these flags. **Never pass `--fresh`, `--replicates` or `--merge`.**
@@ -137,9 +147,9 @@ nohup .venv/bin/python -m tests.canonical.learner_assessment_longitudinal.regene
   - HEAD is not equal to its upstream;
   - `cleverly` is imported from somewhere other than this tree's `src`;
   - any thread variable is not 1.
-- The first log line is `shard K/4: N keys into /tmp/lal-shard-K`. N is 13,560, or 14,560 for
+- The first log line is `shard K/4: N keys into /tmp/lal2-shard-K`. N is 13,560, or 14,560 for
   shard 4, which adds the primary phase.
-- Everything the shard writes goes into `/tmp/lal-shard-K`, and nothing else:
+- Everything the shard writes goes into `/tmp/lal2-shard-K`, and nothing else:
   - `shard.json`, its stamp, resume key and runtimes;
   - `checkpoints/`, one file per finished key;
   - `run.log`.
@@ -151,7 +161,7 @@ minutes at a time:
 
 ```
 sleep 240; pgrep -f "learner_assessment_longitudinal.regenerate --shard" >/dev/null && echo alive || echo stopped; \
-  find /tmp/lal-shard-K/checkpoints -name '*.pkl.gz' | wc -l; tail -n 2 /tmp/lal-shard-K.log
+  find /tmp/lal2-shard-K/checkpoints -name '*.pkl.gz' | wc -l; tail -n 2 /tmp/lal2-shard-K.log
 ```
 
 Print one short status line per poll: alive or stopped, the checkpoint count (of N), and the
@@ -162,8 +172,8 @@ which ends when the shard exits, with a timeout of 30 minutes, and re-arm it on 
 
 ```
 until ! pgrep -f "learner_assessment_longitudinal.regenerate --shard" >/dev/null; do
-  echo "checkpoints $(find /tmp/lal-shard-K/checkpoints -name '*.pkl.gz' | wc -l)"; sleep 300; done
-echo "shard exited"; tail -n 5 /tmp/lal-shard-K.log
+  echo "checkpoints $(find /tmp/lal2-shard-K/checkpoints -name '*.pkl.gz' | wc -l)"; sleep 300; done
+echo "shard exited"; tail -n 5 /tmp/lal2-shard-K.log
 ```
 
 **Budget check.** The checkpoint count grows unevenly, because ladder keys are slow and direct
@@ -177,36 +187,36 @@ At least every hour, and again when the shard finishes, copy the output into the
 and push it. `git add -f` is needed because `.gz` files may be ignored:
 
 ```
-rsync -a --delete /tmp/lal-shard-K/ ~/lal-push/runs/learner-assessment-longitudinal-shard-K/
-cp /tmp/lal-shard-K.log ~/lal-push/runs/learner-assessment-longitudinal-shard-K-console.log
-cd ~/lal-push && git add -f runs && \
+rsync -a --delete /tmp/lal2-shard-K/ ~/lal2-push/runs/learner-assessment-longitudinal-shard-K/
+cp /tmp/lal2-shard-K.log ~/lal2-push/runs/learner-assessment-longitudinal-shard-K-console.log
+cd ~/lal2-push && git add -f runs && \
   git commit -q -m "learner-assessment-longitudinal shard K/4 checkpoints $(date -u +%FT%TZ)" && \
-  git push -q origin HEAD:claude/project-thread-vt4nh2-c-run-K
+  git push -q origin HEAD:claude/project-thread-vt4nh2-c-run2-K
 ```
 
 - Post each push's commit to the X130 thread.
-- Never run git commands that change files in `~/lal` while the shard is alive.
+- Never run git commands that change files in `~/lal2` while the shard is alive.
 - If a push fails with "commit_refs", use the REST git data API.
 
 ## Resume after a stop or a restart
 
 1. Do not pass `--fresh`.
-2. On the same machine, if `/tmp/lal-shard-K` still exists, skip to step 4.
+2. On the same machine, if `/tmp/lal2-shard-K` still exists, skip to step 4.
 3. On a new machine, rerun Setup as written. It creates the push worktree from your existing
-   `-run-K` branch, which holds your pushed checkpoints. Skip the smoke. Then restore the output:
+   `-run2-K` branch, which holds your pushed checkpoints. Skip the smoke. Then restore the output:
 
    ```
-   mkdir -p /tmp/lal-shard-K
-   rsync -a ~/lal-push/runs/learner-assessment-longitudinal-shard-K/ /tmp/lal-shard-K/
+   mkdir -p /tmp/lal2-shard-K
+   rsync -a ~/lal2-push/runs/learner-assessment-longitudinal-shard-K/ /tmp/lal2-shard-K/
    ```
 
-   Keep the path `/tmp/lal-shard-K`.
-4. Check that `git status -s` in `~/lal` prints nothing. Then relaunch the same command into the
+   Keep the path `/tmp/lal2-shard-K`.
+4. Check that `git status -s` in `~/lal2` prints nothing. Then relaunch the same command into the
    same `--output`, with a new console log:
 
    ```
    nohup .venv/bin/python -m tests.canonical.learner_assessment_longitudinal.regenerate \
-       --shard K/4 --output /tmp/lal-shard-K --jobs 4 > /tmp/lal-shard-K-2.log 2>&1 &
+       --shard K/4 --output /tmp/lal2-shard-K --jobs 4 > /tmp/lal2-shard-K-2.log 2>&1 &
    ```
 
    The log prints `reusing N checkpointed replicates`. Confirm that N matches the checkpoint
@@ -219,7 +229,7 @@ A key lost to a fit error is recorded and its cell turns red at the merge. Leave
 
 ## When it finishes
 
-The log ends with `shard K/4 wrote /tmp/lal-shard-K; complete: True`.
+The log ends with `shard K/4 wrote /tmp/lal2-shard-K; complete: True`.
 
 - If the shard exits non-zero, or prints `complete: False`, report the last 30 lines of the log
   and stop. Do not relaunch to try again, except to resume after a machine stop.
@@ -233,17 +243,17 @@ Push the final state:
 2. Make the final commit, with the trailers:
 
    ```
-   cd ~/lal-push && git add -f runs
+   cd ~/lal2-push && git add -f runs
    git commit --allow-empty -m "learner-assessment-longitudinal shard K/4" \
      -m "Co-Authored-By: <your model> <noreply@anthropic.com>" -m "Claude-Session: <your session URL>"
-   git push origin HEAD:claude/project-thread-vt4nh2-c-run-K
+   git push origin HEAD:claude/project-thread-vt4nh2-c-run2-K
    ```
 
 Do not add anything under `tests/` or `src/`.
 
 Report to the X130 thread:
 
-- your shard `K` and the final commit on `claude/project-thread-vt4nh2-c-run-K`;
+- your shard `K` and the final commit on `claude/project-thread-vt4nh2-c-run2-K`;
 - from `shard.json`, quoted as written:
   - `complete`;
   - `keys`;
@@ -259,8 +269,8 @@ Do not merge, register the study, open a pull request, or edit docs. The X130 th
 
 ## The merge (the X130 thread's step, for reference)
 
-Once all four shards are complete, the X130 thread fetches the four `-run-K` branches into a
-tree at `-run-base` and runs, on the same stack:
+Once all four shards are complete, the X130 thread fetches the four `-run2-K` branches into a
+tree at `-run2-base` and runs, on the same stack:
 
 ```
 python -m tests.canonical.learner_assessment_longitudinal.regenerate \
@@ -273,7 +283,7 @@ shards hold every key exactly once. It fits nothing, and publishes as an unshard
 
 ## Smoke at the code commit
 
-The declared property smoke (`--property-smoke 0.005`) was run at `1fa0486e3` through the
+The declared property smoke (`--property-smoke 0.005`) was run at `1fa0486e3` (before the bounds fix) through the
 shared driver's property step. It used the `smoke` stream, at least two data sets per cell, and
 one injected failure.
 
