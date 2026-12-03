@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: (1) adaptive-iptw drtmle needs no run (registered in adaptive-iptw-pairing). (2) mtp-pricing-censored lmtp: design reviewed clean (re-review "run", R1 fixed at 01efdac5); brief `mtp-pricing-censored-brief.md`, TRACKER Study queue item 68, handed to the local queue. (3) longitudinal-incremental npcausal: design `longitudinal-incremental-design.md`, review 1 (3 majors) fixed at cleverly-tmle 01efdac5's parent; re-review: run (two nits, left); brief `longitudinal-incremental-brief.md`, queue item 69. (4) medoutcon: design reviewed (review 1: 2 blockers, 2 majors, fixed at 17bf99c2; re-review: run, R2 and R4 fixed at b5eb2a08); brief `mediation-static-brief.md`, queue item 70.
-- Branches: cleverly-tmle `claude/project-thread-nybilo`; the runner pushes checkpoints to `claude/project-thread-nybilo-ckpt`.
-- Open PRs: none (the cleverly-tmle PR opens after the R results are committed).
-- Running jobs: items 68 and 69 stage 2 on the laptop; item 70 queued behind them.
-- Open decisions: none.
-- Next step: when items 68 and 69 report, read the G1 rows of `parity.csv` and register both. When item 70 reports, read `equivalence.csv`; if it refuses only on medoutcon's S iie coverage with every paired row passing, declare `accepted_reference_failure` and rerun to finalize, confirming the medoutcon rows equal the refused run's (re-review R5). Earlier note: when item 68 reports, read `parity.csv` and register (`pending_reference` off, docs paragraph, registration PR; fix nothing needed for R1).
+- State: all four parts done. Items 68 (`lmtp`), 69 (`npcausal`) and 70 (`medoutcon`) ran and are registered on cleverly-tmle `claude/project-thread-nybilo`, which has origin/main merged in. (1) needs no run.
+- Branches: cleverly-tmle `claude/project-thread-nybilo` (PR #993); `claude/project-thread-nybilo-ckpt` holds the runner checkpoints and helper scripts.
+- Open PRs: cleverly-tmle #993 (implementation review and CI running).
+- Running jobs: none. The laptop result dirs `x135-np` and `x135-med` are released for deletion.
+- Open decisions: none. Eric filed, or will file, the upstream medoutcon Z-label issue from the text posted in the thread.
+- Next step: when the review is clean and CI is green, admin-merge #993, then close the row (`tools/plans.py close-row`).
 
 ## Log
 
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-03: item 68 stage 2 passed (results 9003bd6c: all 12 G1 rows, largest 2.3e-9, zero reference failures); registered at cleverly-tmle 3aae5b28 (record names `lmtp`, docs, grid, ledger).
 - 2026-12-03: item 70 smoke 1 failed to build (igraph needs libglpk40): fixed at d9a4924c. Smoke 2: law S fold parity missed by up to 1.6e-3, root cause an `ifelse` length bug in the R u feature (scalar M1 in the quadrature); fixed at 6cc330f7 and verified in the cloud against medoutcon 0.2.5 and sl3 1.4.5 installed from CRAN and the pinned sources (4e-9, sorted and as drawn). Smoke 3: fold parity 3.7e-9 on both arms, 210 swaps matched; both mutation controls stop at the coverage join screen, ruled detection. Stage 2 started on 4 workers alongside item 69.
 - Note: base R and CRAN are reachable in the cloud now (apt `r-base-core`, cloud.r-project.org); GitHub archives still are not.
+- 2026-12-03: item 70 stage 2 refused only on the pre-declared trigger: medoutcon's law-S iie coverage was 0.9175 (0.8949 to 0.9367), with SE ratio 0.934 and bias -2.9e-4, and every paired row passed. `accepted_reference_failure` was declared, and the finalizing run with a fresh cache reproduced the refused run's medoutcon rows exactly (R5). Results are at e40839a6 and registered. Item 69 stage 2 passed: 20/20 G1 rows, largest 1.9e-14, about 155 CPU-h (results 15416467). It was registered at fd75c66a, with the reference-only driver carrying `generation_mode`/`composite` and a band-rerun reference overlay. Merged origin/main, then opened PR #993.
