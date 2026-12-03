@@ -82,6 +82,14 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | in progress (thread "Deliver roadmap row X132"); Part A (`point`) plan rev 1 being written; progress `rows/X132/progress.md` | none | Part A plan rev 1, then Opus plan review; Part C's `mediation` is unblocked (X5 PR 2 merged) |
 | 114 | X133 Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md` | split approved by Eric 2026-12-02; claimed and queued (features rank 19d, after X132); split reviewed; progress `rows/X133/progress.md` | none (queued) | when a thread is free: read Liu, Mukherjee and Robins (arXiv 1904.04276) first-hand via the local research thread, then run gate 1 (the pilot) |
 | 116 | X135 Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | (2) declared on cleverly-tmle `claude/project-thread-nybilo` (reference module, runner, censored adapter, NumPy mirror matching all 1,000 committed replicates to 1.2e-12); design `rows/X135/mtp-pricing-censored-design.md` | cloud thread "Prepare pending R comparator runs" | (2) design review, brief, queue item 68; then (3) and (4) |
+| 117 | X136 Covariate-matrix copies, memory preflight and saved size on point-treatment routes at 1M rows x hundreds of features (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 118 | X137 Longitudinal history designs and pooled stacks at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 119 | X138 Built-in learner kernels and default-stack cost at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 120 | X139 Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 121 | X140 Collaborative covariate searches (C-TMLE, survival C-TMLE) at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 122 | X141 Wide dictionaries: adaptive TMLE, Riesz representer, blip projection (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 123 | X142 Continuous-treatment densities and density checks at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
+| 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | claimed 2026-12-03 by the scaling review; assessment and fix plan not started | cloud thread "Review scalability to a million rows" | assessment write-up |
 
 ## Study queue
 
@@ -100,7 +108,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X136**, **F44**, **Fix-21**, queue **69**, row order **117**. Take the next one and bump
+Next free: **X144**, **F44**, **Fix-21**, queue **69**, row order **125**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -155,3 +163,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-02 13:0x: X131 picked up by thread "Add survival nuisance calibration (X131)" (p97afc); Part A plan rev 1 written; plan review next.
 - 2026-12-03 01:xx: X135 opened (thread "Prepare pending R comparator runs", coordinator brief after Eric's 2026-12-02 21:58Z ask to keep the local queue moving) for the pending R comparator runs of registered records; `adaptive-iptw`'s `drtmle` already ran in `adaptive-iptw-pairing`, nothing to queue.
 - 2026-12-03 04:2x: X132 picked up by thread "Deliver roadmap row X132" (nzzhpp); Part A plan rev 1 in progress.
+- 2026-12-03 08:5x: X136 to X143 claimed (rows 117 to 124) by cloud thread "Review scalability to a million rows" for Eric's wide-feature (1M rows x hundreds of features) scaling review; Eric calls them priority. Detail follows in the next plans PR.
