@@ -84,6 +84,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 112 | X131 Survival nuisance calibration: censored PIT (D-calibration) of the fitted survival and censoring curves, global then local, then longitudinal and continuous-longitudinal forms; TMLE estimators only (Eric 2026-11-30); scope `rows/X131/scope.md` | in progress (thread "Add survival nuisance calibration (X131)"); Part A plan rev 8 `rows/X131/plan.md` (chi-square kept; P0 stop rule overridden on pooled evidence, Eric chose proceed; declaration 703e410d design-reviewed); code reviewed clean; Eric chose blind-spot readings for D2/D5; Cox `converged_` fix PR #981; progress `rows/X131/progress.md` | #981 | declared run: two cloud runners on `rows/X131/brief-declared.md` |
 | 113 | X132 Inverse-weight calibration and tested balance: binned inverse-weight identity and intervals on the balance tables, per mechanism and node; TMLE estimators only (Eric 2026-11-30); scope `rows/X132/scope.md` | split approved by Eric 2026-12-02; claimed and queued (features rank 19d, after X131); split reviewed; progress `rows/X132/progress.md` | none (queued) | when a thread is free: open its `docs/roadmap.md` section and plan Part A (`point`); Part C's `mediation` waits on X5 |
 | 114 | X133 Falsification test of rate double robustness (Liu, Mukherjee and Robins HOIF test) for cross-fitted point TMLE fits (TMLE estimators only, Eric 2026-11-30); pilot and derivation gates; scope `rows/X133/scope.md` | split approved by Eric 2026-12-02; claimed and queued (features rank 19d, after X132); split reviewed; progress `rows/X133/progress.md` | none (queued) | when a thread is free: read Liu, Mukherjee and Robins (arXiv 1904.04276) first-hand via the local research thread, then run gate 1 (the pilot) |
+| 116 | X135 Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | (2) declared on cleverly-tmle `claude/project-thread-nybilo` (reference module, runner, censored adapter, NumPy mirror matching all 1,000 committed replicates to 1.2e-12); design `rows/X135/mtp-pricing-censored-design.md` | cloud thread "Prepare pending R comparator runs" | (2) design review, brief, queue item 68; then (3) and (4) |
 
 ## Study queue
 
@@ -101,7 +102,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X135**, **F44**, **Fix-21**, queue **67**, row order **116**. Take the next one and bump
+Next free: **X136**, **F44**, **Fix-21**, queue **69**, row order **117**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -167,3 +168,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-02 01:1x: Eric approved the X131 to X133 split; rows 112 to 114 claimed (progress files made) and queued at features rank 19d behind the open rows.
 - 2026-12-02 10:4x: X6 (a2) picked up by cloud thread "Continue X6 part (a2)" (h3vi15); candidate found on committed fits, plan `rows/X6/plan-a2.md` rev 1 written; plan review next.
 - 2026-12-02 13:0x: X131 picked up by thread "Add survival nuisance calibration (X131)" (p97afc); Part A plan rev 1 written; plan review next.
+- 2026-12-03 01:xx: X135 opened (thread "Prepare pending R comparator runs", coordinator brief after Eric's 2026-12-02 21:58Z ask to keep the local queue moving) for the pending R comparator runs of registered records; `adaptive-iptw`'s `drtmle` already ran in `adaptive-iptw-pairing`, nothing to queue.
