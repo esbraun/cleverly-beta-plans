@@ -1,6 +1,6 @@
 # X132 plan, Part A: inverse-weight calibration and tested balance for `point` fits
 
-Rev 13, 2026-12-03
+Rev 13.1, 2026-12-03 (32(k) and C4 restated to match the implementation; implementation review 3)
 
 Code anchors are at cleverly-tmle `475340fe` (main). Scope: `rows/X132/scope.md` (the authority for
 what ships), split reviews `rows/X130/split-review.md` to `split-review-4.md`, survey
@@ -983,13 +983,17 @@ moments are computed in closed form and compared with `atol` at a named floor (`
       and `draws`, `resolution` and `seed` None; `draws > 0` on a clustered fit raises `ValueError`;
       `draws=0` on a clustered fit gives the statistics with no p-value; `chi_square_large` also
       resolves no seed;
-    - (k) skip form: on fits with 2 and with 4 eligible members, `_weight_reading=False` gives the
-      same `_family_size` as the full reading, and the `_member_draws` counter stays at zero.
-      Mutation control: if the skip form returns `weight_calibration=None`, the slope study's `read`
-      gets the slopes-only family and so the critical value of the smaller family (2.2414 in place
-      of 2.4977 on the 2-member fit, family 4 to 2; 2.2414 in place of 2.6383 on the 4-member fit,
-      family 6 to 2), and the test fails. On an unseeded fit, `_weight_reading=False` notes no fresh
-      entropy inside `recording_marks()` and records `seed=None`;
+    - (k) skip form (restated at implementation, impl-notes-rev13 item 1): on a real binary fit
+      (2 tested members) and a real 3-arm fit with missingness (4 tested members),
+      `_weight_reading=False` gives the same number of tested members and the same `_family_size`
+      as the full reading, and the `_member_draws` counter stays at zero (the full reading draws).
+      Mutation controls act on the code paths, not on values built in the test: the design test
+      runs the slope study's `read` on a study fit and asserts no draws, 4 tested and z = 2.4977;
+      with the reading dropped, tested falls to 2 and z to 2.2414 and the test fails. The
+      learner-assessment test counts `_member_draws` during the overfit-gap check, and fails if
+      either `_overfit_gap_check` call takes the full reading. On an unseeded fit,
+      `_weight_reading=False` notes no fresh entropy inside `recording_marks()` and records
+      `seed=None`;
     - (e) with `_IW_DRAW_CAP` monkeypatched small: the reduced `B` equals the formula's value and
       its resolution is printed; below `200 m` the reading falls back to `chi_square_large` with its
       note; `draws=` forces redraws past the cap; `draws=0` gives no p-value; `draws` below `20 m`
@@ -1107,7 +1111,7 @@ matches to first order.
 | C3 `many_covariates` | LH logistic | `propensity[1]` rejection at 0.05, any inverse-weight finding under the shipped rule, and the slope finding rate | descriptive; the docs quote it | 1,000 | - |
 | C3b `balance_many_covariates` | C3's fits with the same two functions declared | any balance finding (`m = 20`: the 18 covariates and the two functions) | descriptive; the docs quote it | - | - |
 | C5 `flexible_learner` | L0 with the package default library | any inverse-weight finding (`m = 4`), any balance finding on `W1`, `W2` (`m = 2`) and with the two functions (`m = 4`) | descriptive, information only (no learner is certified or failed); the docs and `IW_CANNOT_SHOW` quote it | 300 | - |
-| C4 `member_level` | S1's, S3's and F1's fits | `propensity[1]` rejection at `0.05/4` on each: oracle redraw, clustered chi-square (quoted in the clustered note and the docs), learned redraw (quoted as the learned-score size; review 9: 0.002 at `n = 2000`, 0.006 at `n = 500`) | descriptive | - | - |
+| C4 `member_level` (three declared cells at implementation: `C4` oracle redraw, `C4__cluster` clustered chi-square, `C4__learned` learned redraw) | S1's, S3's and F1's fits | `propensity[1]` rejection at `0.05/4` on each: oracle redraw, clustered chi-square (quoted in the clustered note and the docs), learned redraw (quoted as the learned-score size; review 9: 0.002 at `n = 2000`, 0.006 at `n = 500`) | descriptive | - | - |
 | S1N `size_large` | L1 oracle (the heavy-tailed law) at `n = 10^5`, statistic alone through the shipped `member` with `_IW_DRAW_CAP` patched so it falls back (`reference == "chi_square_large"` asserted) | `propensity[1]` rejects at the member level `0.0125` | upper bound ≤ 0.01875, gated only if P0-d's 10,000-draw upper bound is at most 0.01875 (else the descriptive form, 2.3) | 40,000 when gated | 1.000 at 0.014, 0.97 at 0.016, 0.991 at the admission edge (review 11); descriptive form (2.3): if P0-d's upper bound is at most 0.04, member rate recorded with a 99% upper bound ≤ 0.05 at R = 10,000, at least 0.99 at any rate up to 0.04; above 0.04, rate recorded with no gate |
 
 Pass probabilities are exact binomial computations against one-sided 99% Clopper-Pearson bounds
