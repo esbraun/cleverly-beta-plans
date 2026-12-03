@@ -187,3 +187,22 @@ named seed tag".
 
 - M3: adopted. B2N's three cells and P0-h's fallback arms now run on a cross-fitted `TMLE` whose treatment learner is the oracle (it returns `pi_0(W)`, so the score is fixed). They reach the fallback through the shipped `covariate_balance` path with `_WORK_CAP` patched and assert `reference == "normal_large"`. All three cells use this one path, because a declared fit refuses the fixed bound, and at `n = 10^5` even the automatic bound could move a rare declared value. 2.7 now states that a declared mechanism never clips. The CPU budget is updated (B2N about 4 CPU-hours, P0 about 3, total budget 19). Plan sections changed: 2.7 ("The clip"), 5.2 (P0-h), 5.3 (B2N row, CPU budget). No other cell in section 5 assumes a declared fit with clipping: the S cells and B2C use oracle learners, and P0-h's redraw arms are statistic-only.
 - m5: implementation-side. Section 3's `assessment.py` row already says the `nuisance_models` docstring names the new reading, so the plan needs no change; the code must add the sentence.
+
+## Remediation (implementation side)
+
+Commit 45a5f41b on cleverly-tmle `claude/project-thread-nzzhpp`. Every witness was proved by running the reviewer's mutation on a copy kept outside the repo with its sha256, confirming the new test fails, then restoring the file and checking the hash.
+
+| finding | outcome | commit | reason / evidence |
+| --- | --- | --- | --- |
+| M1 | fixed | 45a5f41b | `test_an_untested_member_is_never_a_finding[selected, in_sample]` builds the member through `members()` on a miscalibrated score (p < 1e-6). It asserts no finding, `tested == ()` and `passed is None`, and that the same score as a tested member gives `passed is False`. Reviewer's mutation (`test.omission in (None, IW_SELECTED, IW_IN_SAMPLE)`) fails both cases. |
+| M2 | fixed | 45a5f41b | A `"point"` stand-in with `parameter_axis="effect_modification"` is added to `FAMILY_REFUSALS` (gap record, X132, Part C text). `test_a_projection_fit_is_refused_by_its_parameter_axis` refuses a real `fit_projection()`, whose family is point. Deleting the axis branch fails both. `covariate_balance` refuses such a fit before any band is built (it has no arm-weighted estimand), so no `band_note` exists to assert. |
+| M3 | no code | (plan rev 8) | Handled in the plan; nothing to implement. |
+| m1 | fixed | 45a5f41b | `test_a_clustered_fit_passes_its_clusters_to_the_null_form` uses a fit with team-constant treatment and spies on `null_form`. It asserts that the clusters reach it, that the table se equals the clustered se of the fit's own layout (rtol 1e-12), and that this differs from the independent-row se by more than 2%. Mutation `null_form(lay, treatment, None)` fails it. |
+| m2 | fixed | 45a5f41b | `test_the_shipped_draws_use_the_tagged_stream` recomputes the band from `_smd_null_draws(lay, B, balance_stream(seed))` on the layout captured from the shipped call, and checks that `default_rng(seed)` gives a different band. Mutation `np.random.default_rng(seed)` in `compute_bands` fails it. |
+| m3 | fixed | 45a5f41b | New `tests/unit/test_assessment_guide_findings.py` (ONCE tier, since its subject is a document) refits the example: `make_linear_ate` n=2000 seed 7 with Y split at its median, logistic outcome model, and a doubled-logit treatment learner with `random_state=7`. Each quoted line must match the printed finding word for word, and each number within 2% (20% for p-values below 1e-6). Changing 65.2 to 61.2 in the guide fails it. |
+| m4 | fixed | 45a5f41b | Now reads "the range of gaps the weights would leave if the predicted chances were the true ones", and "a cross-fitted TMLE fit", with a link to the reference for the fits that get no band. |
+| m5 | fixed | 45a5f41b | The `nuisance_models` docstring now names `weight_calibration` and the joined Bonferroni family. |
+| n1 | fixed (docs) | 45a5f41b | `validation-methods.md` now says that a member whose other rows form no group is untested (too few rows), keeps p = 0 and gets no finding. The code is unchanged: the plan's one-row rule needs a group to test against. |
+| n2 | fixed | 45a5f41b | Now "a tag apart from every named seed tag of the package". |
+
+Checks: `test_weight_calibration`, `test_covariate_balance_bands`, `test_assessment_guide_findings`, `test_test_tiers`, `test_documentation_api` and `test_documentation_links` (7,307 passed). Ruff and mypy are clean, `python -m tests.prose` is clean with no ledger diff, and `nox -s docs` (-W) built.
