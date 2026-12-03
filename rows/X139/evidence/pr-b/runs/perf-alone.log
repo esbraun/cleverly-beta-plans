@@ -8,3 +8,12 @@ start L1-cand-2 18:15:35
 {"cell": "L1", "status": "ok", "wall_s": 149.45400093099988, "traced_peak": null, "predicted": 1595223232, "resident": null}
 exit L1-cand-2 0 18:18:07
 start L1-base-2 18:18:07
+{"cell": "L1", "status": "ok", "wall_s": 266.97752072699996, "traced_peak": null, "predicted": null, "resident": null}
+exit L1-base-2 0 18:22:37
+start L1-base-3 18:22:37
+{"cell": "L1", "status": "ok", "wall_s": 272.264433627, "traced_peak": null, "predicted": null, "resident": null}
+exit L1-base-3 0 18:27:11
+start L1-cand-3 18:27:11
+{"cell": "L1", "status": "ok", "wall_s": 168.69342212000038, "traced_peak": null, "predicted": 1595223232, "resident": null}
+exit L1-cand-3 0 18:30:03
+start L2-cand 18:30:03

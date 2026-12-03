@@ -1,0 +1,50 @@
+{
+ "cell": "L1",
+ "n": 2000,
+ "p": 20,
+ "budget": 68719476736,
+ "jobs": 1,
+ "force_stream": false,
+ "status": "ok",
+ "error": null,
+ "wall_s": 266.97752072699996,
+ "build_s": 0.10112162299992633,
+ "rss_kb": 8555660,
+ "traced_peak": null,
+ "phases": {
+  "_fit_cap": 0.738047940999877,
+  "_prefix": 1.7956352110008993,
+  "_node_base": 2.625625299999683,
+  "walk_node": 155.98959124299972,
+  "_fit_continuation": 2.0428393739994135,
+  "_pass": 261.7535872110002,
+  "_past_cap": 0.8106313770003908
+ },
+ "rows": 5753,
+ "units": 2000,
+ "M": 3790,
+ "U": 2852,
+ "resident": null,
+ "predicted": null,
+ "record_summary": {
+  "converged": true,
+  "cutoff": 0.0029418453787584875,
+  "bounded_share": 0.00010611755939046074,
+  "weight_floor": 0.014709226893792438,
+  "jump_bound_share": 0.0,
+  "visit_bound_share": 0.0,
+  "history_restriction": "Every intensity, the treatment model and the continuation read a unit's history only through the window (W, L(s_k), A(s_k), A(s_{k-1}), k, s_k) at its last visit s_k, the treatment model without A(s_k): a statistical-model restriction, not a property of the estimator. Add summaries of a longer history (lags of L, cumulative treatment, the time since the last switch) as time_varying columns to widen it. Past the visit cap K*, censoring and the hazards read the window of visit K*, not of the unit's later visits, so the fit identifies the capped risk only when censoring after visit K* + 1 does not depend on the later L or A given that window.",
+  "cross_fitted": false,
+  "n_folds": 1,
+  "grid_size": 3790,
+  "dropped_visits": 0,
+  "walks": []
+ },
+ "frame_sha256": "3b0d36a6ef5585fab894586c644df061b8e5dec5336e003987ec73cec65face2",
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.5.4",
+  "machine": "x86_64",
+  "cpus": 4
+ }
+}
