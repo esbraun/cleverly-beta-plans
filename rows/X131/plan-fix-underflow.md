@@ -286,8 +286,10 @@ refit's reason:
 
 The four refits reproduced the committed counts exactly (9, 34, 6, 7). So 41 of the 56 failed
 refits in withheld fits are underflows, in 2 of the 4 withheld fits. Each of those two studies
-gains one fit (3,198 → 3,199 of 3,200, and 998 → 999 of 1,000), and its failure accounting and
-every interval row are recomputed.
+gains one fit (3,198 → 3,199 of 3,200, and 998 → 999 of 1,000). Its summary, performance
+tests, failure accounting and targeting record are recomputed. The calibration, early-time and
+paired-Wald tables read per-fit bootstrap and Wald intervals that the committed rows do not hold,
+so they keep the declared run's 3,198 and 998 fits (`CARRIED_TABLES`; none carries a verdict).
 
 **Which bootstrap fits need screening.** A bootstrap fit none of whose refits failed cannot
 change: the new path runs only where the old code refused, and §5's bit-for-bit argument covers
@@ -579,3 +581,14 @@ targeted route, never a deferral.
 | Minor 7: W6 retry and accepted state | the retry reads no pair low; `test_an_accepted_step_keeps_a_deep_pair_s_survival_at_its_own_time` (ten copies of the fixture). It found a defect: a zero step rounds near-one jumps by an ulp, which moved the log floor, so the walk only halved on a fit with a pair deep at its received arm. Fixed with a relative slack of 1e-6 (`DEEP_LOG_SLACK`); M6b (no deep floor in `trial`) now caught |
 | Nit: PR body count | 13 of the original 13 fail on main; about 7 of them fail on the new signature, and the NaN-quotient, NaN-score and engine tests are the witnesses that fail by behaviour |
 | Follow-up: install into the committed records | generation mode `targeted_underflow_rerun` (`install-plan`, `install-check`, `install` in the rerun module); plan `tests/canonical/underflow-rerun-plan.json` from the baseline; the control rebuilds every written artifact as committed, bytes in four studies and last-ulp library rounding in the two bootstrap performance tables; the six records installed, the bootstrap calibration, early-time and paired tables carried as baseline; the validator branch in `test_method_evidence` with five mutation controls caught; the evidence tables regenerated and the counts in the prose updated |
+
+## Re-review remediation
+
+| finding | action |
+| --- | --- |
+| Major 1: the bootstrap selection is the withheld fits only | both bootstrap composites' `replacement.reason` says the selection covers withheld fits and that a kept fit may have lost up to 1% of its refits, unidentified until the screen; both bootstrap evidence pages say so; the last paragraph of "Survivals that underflow" no longer claims every lost refit fits. The screen is the follow-up (`rows/X131/brief-bootstrap-screen.md`) |
+| Minor 2: the gate's mutation controls as a test | `tests/unit/test_underflow_rerun.py` (tier `once`): every committed composite passes, and seven single-field mutations are refused (restamped field, baseline artifact, keys, carried receipt, record digest, an unclean producer with no note, a carried table re-owned), plus the carried-row digest moving with one row by 1e-12 |
+| Minor 3: the replacement producer's clean state | the record's environment says `cleverly_worktree_clean: false` with the reason (the rerun module did not exist at 04f068f2e); the manifests' `replacement.producer` carry it; the gate refuses an unclean producer without a note. The plan was rewritten for the record's digest and the six records reinstalled from the baseline |
+| Minor 4: §5's "every interval row is recomputed" | §5 now names the recomputed tables and the carried ones (3,198 and 998 fits) |
+| Nit 5: the DataError gives a count | the sentence says it gives the number of such units |
+
