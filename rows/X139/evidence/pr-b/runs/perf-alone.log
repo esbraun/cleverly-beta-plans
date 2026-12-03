@@ -29,3 +29,5 @@ start L3-cand 19:21:49
 {"cell": "L3", "status": "ok", "wall_s": 147.36617645600018, "traced_peak": null, "predicted": 1056728768, "resident": null}
 exit L3-cand 0 19:24:19
 start L3-cand-traced 19:24:19
+{"cell": "L3", "status": "ok", "wall_s": 158.97221069100033, "traced_peak": 1249837374, "predicted": 1056728768, "resident": null}
+exit L3-cand-traced 0 19:27:02
