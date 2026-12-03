@@ -1,0 +1,27 @@
+start L4-n300-p2-whole 19:42:34
+{"cell": "L4", "status": "ok", "wall_s": 9.573844918000006, "traced_peak": 64876718, "predicted": 76185136, "resident": null}
+exit L4-n300-p2-whole 0 19:42:50
+start L4-n300-p2-stream 19:42:50
+{"cell": "L4", "status": "ok", "wall_s": 10.561428071999998, "traced_peak": 65028745, "predicted": 76185136, "resident": 0}
+exit L4-n300-p2-stream 0 19:43:03
+start L4-n300-p50-whole 19:43:03
+{"cell": "L4", "status": "ok", "wall_s": 9.557878028000005, "traced_peak": 65351404, "predicted": 76826416, "resident": null}
+exit L4-n300-p50-whole 0 19:43:14
+start L4-n300-p50-stream 19:43:14
+{"cell": "L4", "status": "ok", "wall_s": 15.010374524, "traced_peak": 65504143, "predicted": 76826416, "resident": 0}
+exit L4-n300-p50-stream 0 19:43:31
+start L4-n2000-p2-whole 19:43:31
+{"cell": "L4", "status": "ok", "wall_s": 151.208766261, "traced_peak": 1554034037, "predicted": 1593597760, "resident": null}
+exit L4-n2000-p2-whole 0 19:46:05
+start L4-n2000-p2-stream 19:46:05
+{"cell": "L4", "status": "ok", "wall_s": 377.959101141, "traced_peak": 72458670, "predicted": 1593597760, "resident": 0}
+exit L4-n2000-p2-stream 0 19:52:25
+start L4-n2000-p50-whole 19:52:25
+{"cell": "L4", "status": "ok", "wall_s": 117.07356893400004, "traced_peak": 1556634507, "predicted": 1597932352, "resident": null}
+exit L4-n2000-p50-whole 0 19:54:24
+start L4-n2000-p50-stream 19:54:24
+{"cell": "L4", "status": "ok", "wall_s": 255.8684802460001, "traced_peak": 75149467, "predicted": 1597932352, "resident": 0}
+exit L4-n2000-p50-stream 0 19:58:42
+start L3-fix-traced 19:58:42
+{"cell": "L3", "status": "ok", "wall_s": 139.22760568699982, "traced_peak": 1026483561, "predicted": 1056728768, "resident": null}
+exit L3-fix-traced 0 20:01:05
