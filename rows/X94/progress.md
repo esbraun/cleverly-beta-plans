@@ -27,3 +27,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 07:08Z: extension shard 1 (400-599) done on `claude/x94-sd-ext-1` at a290426f. Waiting on shards 3, 4.
 - 08:12Z: extension shard 3 (800-999) done on `claude/x94-sd-ext-3` at dc2f06e0. Waiting on shard 4 (1000-1199).
 - 2026-12-03: 1,600-draw reading "diagnose" (no defect); decision card to Eric pending (recommended: improve the blend first). Plan D2 (`plan-d2-draft.md` rev 2.1: targeting within bins of logit pi-hat, H-lin, isotonic g) reviewed twice ("proceed to screen"), sources read first-hand (`sources-d2.md`). Screen harness at cleverly-tmle 2a0cedeca (`tests/studies/deep_ltmle_stack_screen.py`, replay controls exact). Stage A brief `runner-brief-sd2-stageA.md` sent to coordinator.
+- 16:19Z: Eric chose "Improve the blend first" (after a misclicked card). Stage A screen proceeds.
