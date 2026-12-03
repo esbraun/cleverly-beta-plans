@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: claimed and queued (TRACKER features rank 19d); scope `rows/X132/scope.md`, split reviewed in `rows/X130/split-review*.md`. Plan not started.
-- Branches: none.
+- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 1 being written (Opus subagent). Scope `rows/X132/scope.md`.
+- Branches: plans and cleverly-tmle `claude/project-thread-nzzhpp` (no code yet).
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: when a thread is free after the open rows, open the `docs/roadmap.md` section and write Part A's plan (`point`, starting with the storage check).
+- Next step: land plan rev 1 on plans main, then Opus plan review.
 
 ## Log
 
@@ -15,3 +15,4 @@ One dated entry per step, newest last.
 
 - 2026-11-30: row proposed from the X130 survey (`rows/X130/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.
+- 2026-12-03: thread started (X5 PR 2 merged at 475340fe, unblocking Part C's mediation); Part A plan rev 1 started.
