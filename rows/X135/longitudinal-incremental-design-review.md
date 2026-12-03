@@ -214,3 +214,36 @@ Fix: cast `SAMPLE_COLUMNS[:-1]` to int8, as `paired_sample` does.
 Fix first: findings 1 to 3. The run would complete and the results are sound. But the worker plan
 is mis-sized by the hard-coded chunk, the budget has no enforceable cap, and the reading at the
 record's 1e-10 claim is undeclared. All three need small edits, not a redesign.
+
+## Re-review (569cd1dc2)
+
+Reviewer: Opus, medium effort. Reviewed `git show 569cd1dc2`, which is HEAD~1 of
+`claude/project-thread-nybilo`; HEAD 01efdac5c touches only `mtp-pricing-censored` files. I
+checked it out in a scratch worktree, which is now removed. With `wt/src` pinned on `PYTHONPATH`,
+four test modules pass, 633 tests in all: `test_comparator_pending.py`,
+`test_canonical_runner_parity.py`, `test_longitudinal_incremental_reference.py` and
+`test_study_provenance.py`. The new runner digest matches the file's sha256 (`c97f3ead...`).
+
+| finding | status | evidence |
+| --- | --- | --- |
+| 1 hard-coded chunk | fixed | `run_study.R` adds `chunk_lines()`, which reads `CLEVERLY_R_CHUNK_LINES`, refuses a non-positive value and defaults to 1,536,000 (16 one-scenario replicates). The driver passes `{**base, **memory}`, so the calibration read of 2 replicates and the calibrated run chunk now reach the runner. `_CALIBRATES` still matches `study_stream(`. |
+| 2 budget and cap | handled in the brief (accepted) | The smokes measure seconds per scenario and peak memory. The run stops when the projection exceeds 80 local CPU-h, and `--reference-deadline` is not used. The Python refit cost is gone (finding 4), so the projection is R only. The brief should take the planned worker count from the run log's `calibration:` and `fitting N samples on W cores` lines rather than only from `docker stats`. A stop leaves the declared 1,000 untouched, so no undeclared prefix enters the record. |
+| 3 the 1e-10 reading | fixed | The docstring declares, before the run, that a G1 maximum above `PAIRING_GATE` on any estimand is a red paired row, diagnosed before registration. |
+| 4 refit | fixed | `fold_assignment` returns a cached `random_partition(n, V, seed=0)`, whose signature matches the call in `estimator.py:10632`. The fast test holds it equal to the replicate-0 refit on `ipsi_folds_2`. I also checked `ipsi_folds_5` replicate 4 by hand: the refit's assignment equals `fold_assignment` exactly, with fold sizes of 19,200 each. The cached array is int64, so `np.asarray(..., dtype=np.int8)` copies it and the cache cannot be mutated. |
+| 5 mutation readings | fixed | Both mutations are read on estimates only, and the docstring quotes the exact-roll range (3.0e-5 to 1.3e-4) and the swap range (0.080 to 0.094). |
+| 6 docstring citation | fixed | `reference_sample` now cites `test_longitudinal_incremental_reference.py`. |
+| 7 int8 | fixed | `W..A3` are now int8 and written as `0`/`1`; `Y` stays float64. The test asserts the dtypes and that the values equal the source frame's. |
+
+New findings:
+
+8. Nit: a stale comment. `run_study.R:81` still says "One replicate holds both scenarios'
+   samples, contiguous in the archive." Each archive now holds one scenario, and the split yields
+   one piece. Fix: reword it as "A group is one replicate of one scenario; the split keeps the
+   runner valid for a mixed archive", or similar. This does not block the run, but editing the
+   runner later moves the declared digest again, so make the change before the run or not at all.
+9. Nit: the fast test pins the fold equality on `ipsi_folds_2` only. The 5-fold path is the same
+   call with a different V, and I checked it by hand above. The test may stay as it is. An
+   optional, cheap addition is to also assert that the refit's `folds.origin` (or seed) is 0.
+
+Verdict: **run**. Findings 1 and 3 to 7 are fixed. Finding 2 is carried by the brief as described.
+Findings 8 and 9 are nits that need nothing before the run.
