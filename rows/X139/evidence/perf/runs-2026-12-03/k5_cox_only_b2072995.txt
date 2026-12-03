@@ -1,0 +1,44 @@
+{'j1': 13.029774055001326, 'j4': 9.641680841999914, 'ratio': 1.3514006809105954}
+{'j1': 15.95192828299696, 'j4': 9.753105405001406, 'ratio': 1.6355742730737626}
+{'j1': 13.899733221001952, 'j4': 8.77190582700132, 'ratio': 1.5845739221477237}
+{
+ "cox_only": [
+  {
+   "j1": 13.029774055001326,
+   "j4": 9.641680841999914,
+   "ratio": 1.3514006809105954
+  },
+  {
+   "j1": 15.95192828299696,
+   "j4": 9.753105405001406,
+   "ratio": 1.6355742730737626
+  },
+  {
+   "j1": 13.899733221001952,
+   "j4": 8.77190582700132,
+   "ratio": 1.5845739221477237
+  }
+ ],
+ "whole_fit_bitwise": {
+  "frame": true,
+  "columns": [
+   "estimand",
+   "psi",
+   "support",
+   "support_reason",
+   "support_evidence",
+   "support_limits",
+   "std_err",
+   "ci_lower",
+   "ci_upper",
+   "p_value",
+   "variance_source",
+   "influence_curve_std_err",
+   "predictable_variation_std_err",
+   "variance_rel_sd",
+   "scale",
+   "interval_scale",
+   "log_psi"
+  ]
+ }
+}

@@ -7,7 +7,7 @@ when done or blocked.
 ## Commits
 
 - base: cleverly-tmle `628f4134` (main before X139)
-- candidate: cleverly-tmle `b2072995` (branch `claude/project-thread-fq426a`)
+- candidate: cleverly-tmle `b2072995` (first pass), then `ed99e875` (second pass, `--out /tmp/x139/out/candidate-ed99e875`; results under `evidence/5.1/candidate-ed99e875/`; compare base vs it into `compare-ed99e875.json`)
 - script: cleverly-beta-plans `rows/X139/evidence/equivalence.py` on branch
   `claude/project-thread-fq426a` (fetch that branch; the file is not on plans main yet)
 
