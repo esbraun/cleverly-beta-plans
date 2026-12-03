@@ -2,11 +2,11 @@
 
 ## Current state
 
-- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 7 (`plan.md`) final (review 6: implement). Implementation next on cleverly-tmle `claude/project-thread-nzzhpp`. Open decision: Eric card on CTMLE selected propensity (numbers only recommended); Q8 null band vs interval. Scope `rows/X132/scope.md`.
+- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 7 (`plan.md`) final (review 6: implement). Implementation next on cleverly-tmle `claude/project-thread-nzzhpp`. Open decision: Eric card on CTMLE selected propensity (numbers only recommended). Q8 decided: null band (Eric 2026-12-03). Scope `rows/X132/scope.md`.
 - Branches: plans and cleverly-tmle `claude/project-thread-nzzhpp` (no code yet).
 - Open PRs: none.
 - Running jobs: none.
-- Open decisions: none.
+- Open decisions: Eric card on CTMLE selected propensity (Q1).
 - Next step: land plan rev 1 on plans main, then Opus plan review.
 
 ## Log
