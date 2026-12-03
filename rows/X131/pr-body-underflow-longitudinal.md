@@ -1,3 +1,6 @@
+<!-- claude-projects-attribution: {"github_login":"esbraun"} -->
+_Requested by **Eric** · [project thread](https://claude.ai/code/project/chan_01SGEzGjUnRawkmyRzYxJfL9?thread=cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr)_
+
 ## Compute an underflowed segment's value without its survival, in the continuous-time longitudinal TMLE
 
 **Claim.** In `ContinuousLongitudinalTMLE`, a node's value is a quotient over the segment's
@@ -135,3 +138,7 @@ These were run on the branch with targeted tests, not the full suite:
   (as `nox -s docs` runs it, from the shared environment): build succeeded.
 * `python -m tests.docs_impact --worktree --body-file` this body: PASS.
 
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_015s36Cjgw2fWw4kBSEtCUVq
