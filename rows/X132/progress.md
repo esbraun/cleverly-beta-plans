@@ -110,3 +110,17 @@ One dated entry per step, newest last.
   - the finish step checks out `claude/x132-p0` in a second worktree while the main tree holds it.
 - **n2 commit.** `82af435c` (n2) is now on origin under `12405ff5`. P0 is pinned to `81a3446a`,
   so it is unaffected.
+
+## 2026-12-03 — slope-regen brief rev 3, brief-p0 rev 2 (study-code agent)
+
+- **brief-slope-regen.md rev 3** resolves the repeat review's B1, S5, S6, M5, M6 and N5. A
+  remediation table is under the repeat review.
+- **Finish scripts dry-run on the committed tree:**
+  - CHANGESET prints PASS;
+  - CONTROLS prints PASS, with 4 controls found;
+  - WITNESS prints FAIL on the 5 old `warning_rate` cells, as intended.
+- **brief-p0.md rev 2** applies the same fixes, for a partial rerun:
+  - liveness from the pid file, and the variables line in every block;
+  - `worktree prune` before each `worktree add`;
+  - the checkpoint branch is never reset, and checkpoints go up as one tarball;
+  - an explicit restore, and the finish step runs in the main tree.
