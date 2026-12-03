@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 6 (`plan.md`) remediates plan review 5; narrow review 6 next. Open decision: Eric card on CTMLE selected propensity (numbers only recommended); Q8 null band vs interval. Scope `rows/X132/scope.md`.
+- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 7 (`plan.md`) final (review 6: implement). Implementation next on cleverly-tmle `claude/project-thread-nzzhpp`. Open decision: Eric card on CTMLE selected propensity (numbers only recommended); Q8 null band vs interval. Scope `rows/X132/scope.md`.
 - Branches: plans and cleverly-tmle `claude/project-thread-nzzhpp` (no code yet).
 - Open PRs: none.
 - Running jobs: none.
@@ -22,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-03: plan review 3 (amend; 4 majors: exactness only on fixed scores, clustered cell, cost/memory, seeding); rev 4 adopts all 9 (redraw kept: conservative on learned scores at no measured power cost; B2C cell; batched draws with a work cap; random_state via resolve_assessment_seed).
 - 2026-12-03: plan review 4 (amend; 1 major: work cap emptied bands on large data); rev 5 adopts all 6 (normal null-form fallback above the cap, gated in P0-h at n=10^5; integer finding rule; BALANCE_TAG).
 - 2026-12-03: plan review 5 (amend; 2 majors: fallback centre witness, fallback cell); rev 6 adopts all 9 (bound-0.05 centre witness with centred-at-0 mutation; cell B2N; references normal_clustered/normal_large; budget 15 CPU-h).
+- 2026-12-03: plan review 6: implement (0 blocker, 0 major, 4 minors, 2 nits); rev 7 folds them; review loop closed. Implementation proceeds on the recommended answers to Q1 (CTMLE numbers only) and Q8 (null band) while Eric's cards are open.
