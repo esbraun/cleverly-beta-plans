@@ -91,7 +91,8 @@ S=$(cat $O.scratch 2>/dev/null); test -n "$S" && echo "scratch $S" || echo "not 
 ### Keepalive
 
 Cloud machines restart when a session sits idle. Never end your turn while the run is alive. Poll
-in the foreground every 3 to 5 minutes and print one line per poll:
+in the foreground every 3 to 5 minutes and print one line per poll. A foreground `sleep` is
+blocked in Claude Code, so wait with `timeout 240 tail -f /dev/null || true` between polls:
 
 ```bash
 O=/tmp/x132-slope/run-1; S=$(cat $O.scratch); test -n "$S" || { echo "no scratch path"; exit 1; }
@@ -128,7 +129,8 @@ fi
 mkdir -p $C/run-checkpoints
 tar czf $C/run-checkpoints/checkpoints.tgz --exclude='*.tmp' --exclude='*.started' \
     --warning=no-file-changed --warning=no-file-removed -C "$S" checkpoints _key.json
-echo "tar exit $?"    # 1 is expected while the run writes; 2 is an error: report it
+rc=$?; echo "tar exit $rc"    # 1 is expected while the run writes; 2 is an error: report it
+[ $rc -le 1 ] || { echo "tar failed: stop and report"; exit 1; }
 cp $O.log $C/run-checkpoints/run.log; cp $O.scratch $C/run-checkpoints/scratch-path.txt
 cd $C && git add -f run-checkpoints && git commit -qm "X132 slope regen checkpoint $(find "$S/checkpoints" -name '*.pkl.gz' | wc -l)" && git push -q origin claude/x132-slope-regen-ckpt
 ```
@@ -192,6 +194,7 @@ rule against committing into the running tree no longer applies.
    Then run this check (the repeat review's tested script). It must print `CHANGESET PASS`:
 
    ```bash
+   cd /home/user/cleverly-tmle
    .venv/bin/python - <<'EOF'
    import io, subprocess
    import numpy as np, pandas as pd, pyarrow.parquet as pq
@@ -214,6 +217,7 @@ rule against committing into the running tree no longer applies.
    `WITNESS PASS` and `CONTROLS PASS`:
 
    ```bash
+   cd /home/user/cleverly-tmle
    .venv/bin/python - <<'EOF'
    import io, subprocess
    import pandas as pd

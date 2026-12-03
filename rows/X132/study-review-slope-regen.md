@@ -387,3 +387,95 @@ Add `--no-track` for tidiness.
 | N4 | Left until after the run, as advised | — |
 | N5 | The first push uses `git worktree add --no-track` | brief rev 3, "Checkpoint push" |
 | brief-p0 | Rev 2 for a partial rerun. Fixes applied: pid-file liveness in place of `pgrep`; the variables line repeated in each block; `worktree prune`; the checkpoint branch created only if absent and never reset; one tarball of the chunks with tar's exit 1 expected; an explicit fetch, worktree and untar restore; finish in the main tree after exit; a note to take the partial rerun's commit and branch from the row thread and never force-push | `brief-p0.md` rev 2 |
+
+## Repeat review 2 (2026-12-03)
+
+Reviewed: `brief-slope-regen.md` rev 3 against cleverly-tmle `12405ff5`, with the repository's
+`.venv` (Python 3.13.14). Every bash block was extracted from the brief and run as written, each in
+its own shell call. Only the paths were changed: the repository became a clone whose `origin` is a
+local bare copy, `/tmp/x132-slope*` moved under a scratch directory, and `LOCALAPPDATA` pointed the
+run scratch away from `~/.cache`. The real launch command ran for about 45 s per attempt and was
+then killed. The full study was not run. No data file was printed.
+
+### Verdict: run
+
+B1, S5, S6, M5, M6 and N5 are resolved. Every block runs as written, through a first push, a
+later push, a simulated restart, a restore, a relaunch that reuses the checkpoints, a push after
+the restore, and the finish checks. No blocker and no should-fix remain. Three minor points and
+two nits can be fixed in the brief, but none of them stops the run.
+
+Counts: 0 blockers, 0 should-fix, 3 minor, 2 nits.
+
+### Status of the repeat review's findings
+
+| id | status | evidence |
+| --- | --- | --- |
+| B1 | resolved | Step 3 holds the reviewer's script verbatim. The killed run had already rewritten its 4 primary files into `$O`. After `cp $O/*` (with the committed property files standing in for the 3 the property phase writes), `git status -s` listed ` M performance-tests.csv` and ` M replicates.parquet` only, and the script printed `CHANGESET PASS`. `summary.csv` and `equivalence.csv` came out byte-identical again |
+| S5 | resolved | A worktree entry was left stale (`/tmp` wiped, repository kept, `git worktree list` showing it `prunable`). The restore block pruned it, recreated the worktree from `origin/claude/x132-slope-regen-ckpt`, untarred 2,079 checkpoints and `_key.json`, and printed `restored` |
+| S6 | resolved | Setup and Run in one call launched the run, and the process survived the end of that call. The scratch block wrote `$O.scratch` once the line appeared. The keepalive printed `alive`, the count and the last log line. With `$O.scratch` missing, the keepalive and the push stop with `no scratch path` |
+| M5 | resolved | Both pushes made during the run printed `tar exit 1`, with no warning text, and then committed and pushed. The archive holds only `.pkl.gz` files, the 3 directories and `_key.json`: 668 checkpoints took 193 KB, so 70,000 take about 20 MB |
+| M6 | resolved | On the committed rows the script finds 4 controls and prints `CONTROLS PASS`. With 1e-4 added to the `rejection_rate` of `calibrated_weak__fixed_band` it prints `CONTROLS FAIL ['calibrated_weak__fixed_band']` |
+| N5 | resolved | The first push's `worktree add --no-track` sets no upstream. Both pushes landed on `claude/x132-slope-regen-ckpt` and fast-forwarded |
+
+### What else ran
+
+- **Setup and Run.** The checkout, the push of the run branch and the clean-tree check passed. On
+  the relaunch, the push reported `Everything up-to-date`. The log reads `run scratch: ...`, then
+  `reusing the committed cleverly-calibration-slope-rule rows`. The run tree stayed clean after
+  each kill. `nproc --all` gives 4 here, the same as `nproc`.
+- **Throughput.** About 2,600 checkpoints in the first 43 s on 4 jobs, with the host's load average
+  near 10 from other work. That puts 70,000 at about 20 minutes, inside the brief's estimate.
+- **Restore and resume.** The run-2 relaunch got the same scratch path (`76f48726e757`), and its
+  log printed `cleverly-calibration-slope-rule/properties: reusing 2079 checkpointed replicates`.
+  The push after the restore built on the remote branch and fast-forwarded (`5cfc0a5`, on top of
+  `14ee54d` and `817ce33`).
+- **Witness.** On the committed rows it FAILs the 5 `warning_rate` cells and passes the 2 power
+  cells, as before. Rows edited to the expected coverages, with rejection rates inside their
+  bounds, print `WITNESS PASS`. The committed `overconfident_moderate__rule` coverage is 0.9999,
+  within the tolerance of the expected 1.0000. The `passed` column exists and is `True` on all
+  11 cells.
+
+### M7 (minor): the keepalive does not say how to wait
+
+The runner must poll every 3 to 5 minutes without ending its turn. In a Claude Code session a
+foreground `sleep` is blocked. A runner that tries `sleep 240` gets a refusal, and the brief says
+to stop on a refusal. **Fix:** name the wait. For example, use the Monitor tool with an until-loop
+on the pid file, or run `timeout 240 tail -f $O.log > /dev/null` before each poll.
+
+### M8 (minor): the finish scripts depend on the cwd
+
+The two Python checks in steps 3 and 4 use `.venv/bin/python` and `git show HEAD:` relative to the
+cwd, and they do not `cd`. A Claude Code cwd carries over only inside the session's working
+directories. A thread with a reset cwd also loses it, and the last push block leaves the cwd at
+the checkpoint worktree. Run from the wrong directory, the scripts fail loudly, so nothing is
+committed by mistake. **Fix:** start each of the two blocks with `cd /home/user/cleverly-tmle`.
+
+### M9 (minor): a tar exit of 2 still commits and pushes
+
+The tar line is not chained, so an exit of 2 prints `tar exit 2` and the block goes on to commit
+and push the broken archive over the last good one. The brief says to report this, but by then the
+push has happened. The branch history still holds the earlier tarball, so nothing is lost.
+**Fix:** replace the `echo` line with
+`rc=$?; echo "tar exit $rc"; [ $rc -le 1 ] || { echo "tar error: stop"; exit 1; }`.
+
+### N6 (nit): finish step 1 can name the log line
+
+The run ends with `wrote <N> artefacts and a manifest to <output>` (`regenerate.py:2744`). Naming
+that line makes "the log shows the artifacts written" mechanical.
+
+### N7 (nit): the restore assumes a wiped `/tmp`
+
+If the checkpoint worktree directory survives (a session restart on the same machine),
+`git worktree add $C` fails with "already exists". The brief then says to stop. In that case the
+scratch survives too, so the right move is simply to relaunch. A stale `_lock` in a surviving
+scratch is removed by `host_lock` when its pid is dead on the same host (`vm`).
+**Fix (optional):** prefix the restore with `[ -d $C ] && { echo "worktree kept: skip the restore"; exit 0; }`.
+
+### Remediation of repeat review 2 (row thread, 2026-12-03)
+
+| finding | outcome |
+| --- | --- |
+| M7 | fixed: keepalive names `timeout 240 tail -f /dev/null` as the wait |
+| M8 | fixed: both finish checks start with `cd /home/user/cleverly-tmle` |
+| M9 | fixed: the push block stops when tar exits above 1 |
+| N6, N7 | left: the log line and a surviving worktree are visible to the runner and fail loudly |
