@@ -50,7 +50,7 @@ idles, killing background jobs.
 - Push finished keys at least hourly and at the end:
   `cd ../plans && git add -f rows/X54/diag/l-property && git commit -m "X54 (l) property: runner R<i> checkpoint" && git push -u origin claude/x54-l-property-R<i>`.
   If `git push` fails on `commit_refs`, push the files with the GitHub contents API instead.
-  Do not open a PR; the row thread merges the eight branches through its plans PR.
+  Do not open a PR; the row thread merges the twelve branches through its plans PR.
 
 ## Done when
 
