@@ -275,3 +275,20 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   (822375b7): 6,000 per cell; post-pilot review `design-review-a2-3.md` run as declared after text
   fixes; primary sharded 4 ways (36db1524, 646e7bc4). Run branch claude/x6-a2-run at 646e7bc4;
   brief `runner-brief-a2-early-declared.md`; four runners requested. Pilot outlook: no-ship likely.
+- 2026-12-03 06:26Z: declared run merged (claude/x6-a2-run f3b7e3cd; shards 1-4 on
+  claude/x6-a2-shard-1..4, about 7.3-8.3 h each on 4 cores; 4 lost fits, all gates pass).
+  Verdict: no-ship. benefit_shipped D gap -1.75e-5 (99% -6.27e-5 to 2.76e-5); benefit_comparator and
+  placebo_beaten pass (3.0e-5); harm rows, harm_later, functionals clauses and both controls pass;
+  instrument_ok true. Plan 8.4 reruns are moot (the default interval does not change), so Eric's
+  "re-run them all" approval is not used.
+- 2026-12-03: no-ship applied on claude/project-thread-h3vi15 (tmle): CURVE_T_RISKS false, t tests
+  build their fits with the flag on, new test that the shipped fit reads the normal reference;
+  user-guide and inference.md text back to main; continuous-time-survival.md section "A Student t
+  reference (measured, not shipped)"; record registered (registry, evidence page, GATED_OFF_GRID,
+  support-row exemption, roadmap (a2) row rewritten). The record stays `gated` as run (deviation
+  from the plan's "moves to reporting", stated in regenerate.py). Next: implementation review, PR
+  A2, merge; keep shard branches until it merges. (a2) stays open on the roadmap for a candidate
+  with a derivation and heavy weights.
+- 2026-12-03: implementation review of the no-ship change (4 blockers, 3 majors) remediated; PR A2
+  opened as tmle #987 (CI running). Merge on green, then tell the coordinator and delete the run,
+  pilot and shard branches.
