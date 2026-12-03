@@ -10,6 +10,8 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 | X7 | Two-phase and outcome-dependent sampling | #985 | 3f90bc5 |
+| 2026-12-03 | X91 | survival targets on as many shipped estimators as possible | #984 | 3f90bc5 |
 | 2026-12-02 | X99 | History-dependent treatment effects by targeted estimation: (a) a targeted estimator of the blip at node $t$ as a projection on declared history features, (b) its interval and registered study | #974 | c8ebe3b |
 | 2026-12-02 | R1 | Nested Riesz engine and initial catalog | #973 | 5d75a56 |
 | 2026-12-02 | X94 | PyTorch training core in the optional extra `cleverly[torch]` and the Deep LTMLE joint learner; no nuisance learner (Eric 11-30) | #927, #934, #943, #953, #969, #976 | c4e2ef2 |

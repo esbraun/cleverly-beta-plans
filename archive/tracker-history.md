@@ -460,6 +460,45 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X7 (closed 2026-12-03)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 106 | X7 Two-phase and outcome-dependent sampling | claimed 2026-11-29; roadmap X7 (two-phase correction of Hejazi et al. 2021 and `txshift`; case-control weighting under known prevalence, van der Laan 2008); progress `rows/X7/progress.md`; cleverly-tmle branch `claude/project-thread-w0dhq8`; plan rev 6.3 `rows/X7/plan.md`, plan done (reviews `plan-review.md`: 3 blockers, 8 majors; `plan-review-2.md`: 2 blockers, 2 majors; `plan-review-3.md`: 2 majors; `plan-review-4.md`: 2 majors; `plan-review-5.md`: minors only, implement; all adopted); sources `rows/X7/sources.md` (plans #976) (Part A two-phase augmented TMLE, Part B case-control with known prevalence; studies `two-phase-tmle`, `case-control-known-prevalence`, `txshift` comparator later). Delivered: cleverly-tmle #952 merged 2026-11-30 (cccc14bb); S1 `two-phase-tmle` and S2 `case-control-known-prevalence` registered | cloud thread "Deliver X7 roadmap row" | S3, the R `txshift` comparator: design `rows/X7/S3-txshift-design.md` (pairs on the gated record's own shift draws, reference-only), reviewed and queued as Study queue item 67 on cleverly-tmle `claude/project-thread-id4q1z-x7` @ d444f8ce; when it reports, register (pending to reference, PR) and `close-row X7` |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 67 | X7 study S3 / `txshift` comparator of `two-phase-tmle` (R, reference-only) | cleverly-tmle `claude/project-thread-id4q1z-x7` @ d444f8ce | `rows/X7/S3-txshift-brief.md`: stage 1 (plain smoke and three mutation smokes, `--reference-prefix 20`), then stage 2 `tests/canonical/two_phase_tmle/regenerate.py --reference-only --jobs $J --reference-jobs $J --output <new dir> --cache <dir>` | under 1 local CPU-h plus the image build; stop above 5 | `rows/X7/S3-txshift-design-review.md` (review 1: 1 blocker, 2 majors, fixed; re-review: run) | queued 2026-12-02; pending (not blocking). The X7 S3 thread ("Prepare X91 lmtp comparator run") reads and registers |
+
+- 2026-11-29 04:1x: X7 claimed by cloud thread "Deliver X7 roadmap row" (row 106); source audit next.
+- 2026-11-29 04:5x: X7 plan rev 1 written; published sources requested from the local research thread; plan review waits for them.
+- 2026-11-29 05:0x: X7 sources read locally (plans #976); plan rev 2 folds them in; plan review next.
+- 2026-11-29 05:4x: X7 plan review 1 (3 blockers, 8 majors) adopted as plan rev 3; repeat review next.
+- 2026-11-29 06:0x: X7 plan review 2 (2 blockers, 2 majors) adopted as plan rev 4; repeat review next.
+- 2026-11-29 05:0x: X7 plan review 3 (2 majors, 5 minors) adopted as plan rev 5; narrow repeat review next.
+- 2026-11-29 05:1x: X7 plan review 4 (2 majors: case-control score kept, case-control retarget) adopted as plan rev 6; narrow repeat review next.
+- 2026-11-29 17:3x: X7 plan review 5 (minors only, implement) adopted as plan rev 6.1; implementation next.
+- 2026-11-29 22:0x: X7 implemented on cleverly-tmle `claude/project-thread-w0dhq8` (implementation reviews 1-3, majors fixed, review 3 accept); S1 and S2 declared; study design review next.
+- 2026-11-29 23:1x: X7 study design reviews 1 (1 blocker) and 2 (run pilots) done; S1 and S2 pilots briefed for four cloud runners.
+- 2026-11-30 01:4x: X7 pilots read (R = 3,600); tilt step-cap bug fixed, support rows unpinned per the nuisance policy; design reviews 3 and 4 done; case-cohort re-pilot briefed.
+- 2026-11-30 02:0x: X7 case-cohort re-pilot done (R stays 3,600); design review 5: run; declared runs briefed for one cloud runner.
+
+### X91 (closed 2026-12-03)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 40 | X91 survival targets on as many shipped estimators as possible | parts A (#580), B (#597), C (#586), D (#585, stall fix #626), F (#618) and G (#636, plans #586) merged; E refused (no EIF in any source); AdaptiveIPTW survival and SNFTM dropped (Eric 2026-11-07). Plan rev 2.3: `X91-plan.md`. Delivered: Eric 2026-11-18 moved X91 to roadmap-delivered (cleverly-tmle #696) | cloud thread "Prepare X91 lmtp comparator run"; local queue item 66 | the R `lmtp` comparator (declared and design-reviewed on cleverly-tmle `claude/project-thread-id4q1z` @ 259ef1f6, brief `X91-A-lmtp-brief.md`): run item 66, then register it (move `pending_reference` to `reference`, PR) and `close-row X91` |
+
+| # | row / study | branch @ commit | command | budget | reading | status |
+| ---: | --- | --- | --- | --- | --- | --- |
+| 66 | X91 part A / `lmtp` comparator of the eliminated-competing-events study (R, reference-only) | cleverly-tmle `claude/project-thread-id4q1z` @ 259ef1f6 | `X91-A-lmtp-brief.md`: stage 1 (plain smoke and two mutation smokes, `--reference-prefix 4`), then stage 2 `regenerate.py --reference-only --jobs $J --reference-jobs $J --output <new dir> --cache <dir>` | about 13 local CPU-h (first attempt: 255 samples in 10 min on 7 workers); stop above 50 | `X91-A-lmtp-design-review.md` (review 1 fix first, remediated; review 2 clean) | queued 2026-12-02; first stage 2 attempt stopped at replicate 282 on a ratio-screen false alarm, fixed in 259ef1f6, smokes and stage 2 rerun; pending (not blocking). The X91 thread reads and registers |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| 5 | 2 | X91 survival targets across the estimators | delivered (Eric 2026-11-18: moves to roadmap-delivered); only the R `lmtp` comparator run is pending (row 40), queued behind the fix and X106 studies |
+
+- 2026-11-18 00:2x: X91 delivered (Eric 00:15Z): it and X58 move to roadmap-delivered in a cleverly-tmle PR; row 40 stays open for the R `lmtp` comparator run, queued behind the fix and X106 studies. X70 closed with the close-row citation fix (weekly hygiene thread).
+
 ### X99 (closed 2026-12-02)
 
 | order | row | status | owner | next step |
