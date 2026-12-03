@@ -1,9 +1,10 @@
 # Fix plan: survival underflow in the continuous longitudinal engine (X131, PR 2)
 
-**Rev 2** (2026-12-03). Rev 2 adopts plan review 1
-(`rows/X131/plan-fix-underflow-longitudinal-review-1.md`, verdict "amend, then implement") and the
-owner's settlements of rev 1's five open questions. The remediation table is at the end. Rev 1 is
-plans commit `360b9bbe`.
+**Rev 3** (2026-12-03). Rev 3 adopts plan review 2
+(`rows/X131/plan-fix-underflow-longitudinal-review-2.md`, verdict "amend, then implement"). It adds
+the infinite-jump refusal of §4(g), and the coordinator's fix to `cox._clone` in §4(h). Rev 2
+adopted review 1 and the owner's settlements of rev 1's five open questions. Both remediation
+tables are at the end. Rev 1 is plans commit `360b9bbe`, and rev 2 is `c40b8126`.
 
 This is the follow-on scoped in `plan-fix-underflow.md` (rev 3) §10 item 3. Base: `origin/main` at
 `628f41347` (the merge of #986). Every `file:line` is on that commit, and this plan writes no
@@ -187,9 +188,10 @@ loop over M per block call, about 3 µs × M ≈ 6 ms at M = 2,000. Its memory i
   treatment learner that returns NaN probabilities for three rows. It returns finite ψ, **every
   standard error NaN**, `converged=False` and 0 steps, with no exception. The NaN `p1` gives a NaN
   slot weight (`floored_weight`: `np.maximum(NaN, δ)` is NaN), so the score parts are NaN while
-  `start` stays finite. An infinite cumulative hazard gives an infinite exit. There is no
-  longitudinal infinite-jump refusal, and `bound_jumps` leaves non-finite sums alone
-  (`_chunked.py:1233-1234`). That case also ends here.
+  `start` stays finite. An infinite censoring hazard ends here too: `np.clip` maps `inf` to 1,
+  and the `inf − inf` tail of the jumps is NaN, so the slot weight is NaN while the exits stay
+  finite. An infinite *cause or visit* cumulative hazard does **not** end here. Its jump tail is
+  `inf − inf = NaN`, which this check exempts, so §4(g) refuses it first (review 2, major A).
 * **Where.** In `_run`, right after `initial = self._pass(..., walk=False, bases=bases)` and
   `_influence(initial)` (`longitudinal.py:1595-1596`), before the covariance is formed from
   `curve0`.
@@ -201,15 +203,18 @@ loop over M per block call, about 3 µs × M ≈ 6 ms at M = 2,000. Its memory i
 * **Message.** `DataError`:
 
   > The initial fit of regime {r!r} gives a non-finite score at {k} node row(s) while no hazard
-  > jump or continuation hazard is NaN. A learner returned a non-finite prediction, or a
-  > cumulative hazard is infinite. Check the predictions of the cause, visit and censoring
-  > hazard learners, the treatment learner and the continuation learner.
+  > jump or continuation hazard is NaN. A learner returned a non-finite prediction: check the
+  > predictions of the censoring hazard learner, the treatment learner and the continuation
+  > learner.
 
 * **Tests.**
   * The witness above, which on main returns silent NaN standard errors and with the fix raises.
-  * A second witness with an infinite cumulative hazard.
+  * A second witness with a censoring hazard learner whose cumulative hazard is infinite after
+    a time.
   * A control: a NaN death hazard still walks and does not raise.
   * Mutation M6 deletes the check, and both witnesses fail.
+  * The treatment witness subclasses `LogisticRegression`, and `sklearn.clone` keeps the
+    subclass, so the override survives the fit (review 2, nit 2). Contrast `CoxHazard` in §4(h).
 * **Evidence.** This turns silent NaN into a refusal. No committed result moves:
   * `replicates.parquet` and `longitudinal-rows.csv.gz` (153,582 rows each) hold 0 non-finite
     `estimate` or `std_error` values.
@@ -217,6 +222,69 @@ loop over M per block call, about 3 µs × M ≈ 6 ms at M = 2,000. Its memory i
     rows with `interval_refused = 1`, that is the X70 engine withholding an interval, not this
     engine.
   * The `mechanism_correct`, `outcome_correct` and `both_wrong` rows hold 0 non-finite values.
+
+**(g) Infinite-jump refusal (review 2, major A).**
+
+* **The gap.** `_jumps` differences the cumulative hazard (`longitudinal.py:1089-1095`). Where it
+  turns infinite, the first jump is `inf` and every later one is `inf − inf = NaN`. `bound_jumps`
+  leaves non-finite sums alone (`_chunked.py:1216-1218`). The visit exit `(1 − Σd)·dV` adds NaN
+  wherever dV = 0. §4(f)'s NaN exemption would then fire, and the fit would walk to a silent
+  NaN. Review 2 measured this: a cause hazard of `inf` after t = 12 on `simulate_ct(300, 1)`
+  returned NaN ψ and NaN standard errors with no exception.
+* **The fix.** The point engine's refusal (`engine.py:1608, 1633-1639`) moves into `_node_base`:
+  * **Deaths.** After `bound_jumps` (`longitudinal.py:1164-1165`), `deaths.sum(axis=0) >= 1.0`
+    can only be an infinite sum, because the bound has scaled every finite one below 1.
+  * **Visit.** Check `np.isinf(dV)` on the raw visit jumps, before `dV >= 1` clips an infinite
+    jump to 1 or `1 − δ` (`:1194-1198`) and leaves only its NaN tail.
+  * Either raises the point engine's `DataError`, adapted: "An initial hazard fit puts an
+    infinite hazard jump at some time, so the product-limit survival is not defined there and no
+    bound can keep a share of each cause. Check the cause and visit hazard learners'
+    `cumulative_hazard` for overflow, or choose earlier target times."
+  * It is raised in `_node_base`, so before §4(f) reads any NaN.
+* **Tests.**
+  * Witnesses: a cause hazard wrapper (`InfCox`, a clonable `BaseEstimator` as in §7 W3) that
+    returns `inf` after t = 12, and a visit hazard wrapper that does the same. Each returns
+    silent NaN on main and raises with the fix.
+  * M7 deletes the death check, and the cause witness returns NaN. M7b deletes the visit check,
+    and the visit witness returns NaN.
+  * A docs row in "What is refused".
+* **Committed results.** None move. The study records hold no non-finite value from this engine
+  (§4(f)), and an infinite jump yields NaN.
+
+**(h) `cox._clone` keeps the learner's type (review 2, major B; coordinator).**
+
+* **The bug.** `cox._clone` (`cox.py:724-729`) rebuilds a `CoxHazard` as
+  `CoxHazard(learner.terms, learner.penalty)`, and a `StratifiedNelsonAalen` as
+  `StratifiedNelsonAalen(learner.by)`. A user's subclass is silently replaced by the base class,
+  and its overrides never run. Both `select_hazard` (`cox.py:782-785`) and the longitudinal
+  weight seam (`_longitudinal_nuisance.py:396`) fit through it.
+  `test_planned_fits_longitudinal.py:518-520` already patches `_clone` with `keep_type` to work
+  around it.
+* **The fix.** Return an unfitted copy of the same type: `copy.copy(learner)`, then delete every
+  attribute whose name starts or ends with an underscore. That removes the fitted state
+  (`coef_`, `baseline_jumps_`, `_zs_beta`, `cells_`, …) and keeps the constructor parameters,
+  whatever a subclass's `__init__` takes. The `keep_type` patch then becomes unnecessary and is
+  removed.
+* **Tests** (in `tests/unit/test_cox.py` or the nearest cox module).
+  * A witness: a `CoxHazard` subclass that doubles `cumulative_hazard`, fitted through
+    `select_hazard`, returns an instance of the subclass and doubled predictions. On main it
+    returns a plain `CoxHazard`.
+  * The same check for a `StratifiedNelsonAalen` subclass, and through the weight seam
+    (`fit_hazard` with `weight=`).
+  * A clone of a *fitted* learner has no fitted attribute.
+  * M8 restores the old rebuild, and the witnesses fail. M9 keeps the fitted state, and the
+    fitted-clone check fails.
+* **Committed results.** None can move. No study or library code subclasses `CoxHazard` or
+  `StratifiedNelsonAalen`: the study wrappers `CoxWithout` and `ConcreteCoxHazard` are
+  `BaseEstimator`s, which `sklearn.clone` already handles. For a plain learner, the copy carries
+  the same `terms`, `penalty` or `by`, so the fit is the same. The only subclasses are the unit
+  tests' `_Spy` (`test_continuous_survival_memory.py:572`, refused before any fit) and
+  `_AdaptiveNelsonAalen` (`test_continuous_survival_variance.py:426`, the same fit, whose family
+  the engine reads from the library member). The continuous-survival studies therefore stay
+  bit-identical by construction, and the longitudinal replay (§6) covers this change too.
+* **Docs.** The `CoxHazard` and `StratifiedNelsonAalen` pages, wherever they discuss custom
+  learners, say that a subclass is fitted as itself. `_clone` is private, so no API entry
+  changes.
 
 ## 5. Bit-identity claim (amended per minor 1)
 
@@ -299,10 +367,14 @@ by more than 0.01 (or more than 1e-6 relative for W1s). So "fails on main" is a 
 
 * **W1 `node_curves`, S reaches 0.** E = 3 (two death causes and the visit), c = 5, M = 120,
   P = 3, with one target at τ = M − 20.
-  * Row 0 has **42** cells whose death jumps sum to 1 − 1e-8 (f = 1e-8, non-certain),
-    interleaved with ordinary cells whose exits vary by cell and include nonzero visit exits.
-  * Preconditions: S first equals 0 at a named column (`pre.py`: column 85; 40 cells reach only
-    subnormal, 35 only 1e-286), and every factor lies in (2⁻⁴⁸, 1].
+  * Row 0 has **42** cells whose death jumps sum to 1 − 1e-8, interleaved with ordinary cells
+    whose exits vary by cell and include nonzero visit exits. A bounded cell with no visit exit
+    has f = 1e-8. One with a visit exit has f = 1e-8 · (1 − dV), so those cells keep
+    dV < 1 − 2⁻⁴⁸/1e-8 and stay non-certain (review 2, minor 3 and nit 1).
+  * Preconditions: S first equals 0 at a named column, every factor lies in (2⁻⁴⁸, 1], and the
+    visit exits at deep cells are nonzero, so M1c shows. `pre.py` checked the reduced layout
+    (E = 2, P = 1): column 85; 40 cells reach only subnormal, and 35 only 1e-286. The test's own
+    assertions cover the full layout.
   * There are deep cells on both sides of τ, with cause-j jumps after τ, so M1d shows.
   * Main errs by 0.52 at the first zero column, and by up to 0.69 with 44 cells.
 * **W1s, subnormal S.** Row 1 has S = 1.0e-319 at one column, with every factor in (2⁻⁴⁸, 1],
@@ -331,16 +403,22 @@ by more than 0.01 (or more than 1e-6 relative for W1s). So "fails on main" is a 
   1e-30 exceeds such masses. The saturated jumps carry ulp(Λ) error. And the direction cannot be
   seen at the truth.
   * **The fit.** `ContinuousLongitudinalTMLE` on `simulate_ct(300, 1)`, cross-fitted with
-    `n_folds=2` (an in-sample fit refuses a user learner). The cause-1 hazard is a `CoxHazard`
-    subclass whose cumulative hazard adds 30 per grid time after day 5 for units with L = 1 at
-    the slot.
+    `n_folds=2` (an in-sample fit refuses a user learner). The cause-1 hazard is a **clonable
+    wrapper** (review 2, major B): a `sklearn.base.BaseEstimator` whose `fit` builds an inner
+    `CoxHazard` and whose `cumulative_hazard` adds 30 per grid time after day 5 for rows with
+    L = 1. It exposes `fit(X, time, event, entry=None, **kw)` and `cumulative_hazard`, and nothing
+    else is needed by a one-member library. A `CoxHazard` subclass is not used: on main, `_clone`
+    would drop it, and §4(h) is tested on its own.
   * **What it achieves.** At **following, at-risk** rows, the death bound holds 42 or more cells
     at 1 − 1e-8, so S reaches 0 there.
   * **Assertions.**
     * `record.survival_underflow_share > 0`.
     * The fit is finite.
-    * A wrapped `walk_node` captures each node's initial `(problem, state)`, and the score parts
-      recomputed from the engine's own `_Parts` equal the exact `Fraction` Z at `rtol 1e-12`.
+    * A wrapped `walk_node` captures each node's initial `(problem, state)`. The exact
+      `Fraction` Z is computed only on the rows with a deep cell, plus one non-deep control row,
+      and the values match it at `rtol 1e-12`. Every other row is compared by bytes with
+      `_main_node_curves`. A whole node in `Fraction` arithmetic would take minutes (review 2,
+      minor 1).
     * `_main_node_curves` on the same state is off by more than 0.01. This is the pattern of
       `test_continuous_survival_underflow.py:585, 617`.
 
@@ -360,6 +438,9 @@ by more than 0.01 (or more than 1e-6 relative for W1s). So "fails on main" is a 
 | M4 | chained indexing | W1 |
 | M5 | stacked targets mis-tiled (target p reads target p+1's G) | W1: P = 3, different τ and causes |
 | M6 | the §4(f) check deleted | both §4(f) witnesses |
+| M7, M7b | the §4(g) death check deleted; the visit check deleted | the cause and the visit witness of §4(g) |
+| M8 | `_clone` rebuilds the base class again | the §4(h) subclass witnesses |
+| M9 | `_clone` keeps the fitted state | the §4(h) fitted-clone check |
 
 Rev 1 said `test_x70_agreement_on_law_m` also catches M2b. That is dropped (minor 2): the guard is
 invisible in the estimate and the curve.
@@ -371,7 +452,10 @@ invisible in the estimate and the curve.
   copies by `tobytes()`. A sentinel monkeypatched on `L.tail_ratio`, the name `L` imports, shows
   that the deep path never ran.
 * **E2.** The deep path is forced on ordinary non-certain rows by monkeypatching the
-  `SURVIVAL_UNDERFLOW` name `L` imports to 2.0, with no test-only switch (minor 8). It agrees
+  `SURVIVAL_UNDERFLOW` name `L` imports to 2.0, with no test-only switch (minor 8).
+  `underflow_cells` compares inline against `L`'s imported constant and does not call
+  `_targeting.deep_rows`, whose global the patch would miss. E2 also asserts that its
+  `tail_ratio` sentinel *did* run, so it cannot pass vacuously (review 2, minor 2). It agrees
   with main at `rtol 1e-12`. A direct `underflow_cells` call shows the factor equals
   `1 − exits.sum(axis=0)` bit for bit.
 * **E3.** The existing tests pass unmodified: `test_continuous_longitudinal_exact.py`,
@@ -379,8 +463,9 @@ invisible in the estimate and the curve.
   `test_planned_fits_refit.py` and the longitudinal memory tests.
 
 **Runtime (minor 8).** The synthetic witnesses, E1 and E2 should take under 5 s. One in-sample
-default fit of `simulate_ct(300, 1)` measured 3.6 s here, so W3 and the two §4(f) fits, all
-cross-fitted with 2 folds, are estimated at about 10 s each. That is about 35 s in all, against
+default fit of `simulate_ct(300, 1)` measured 3.6 s here. W3, the two §4(f) fits and the two
+§4(g) fits, all cross-fitted with 2 folds, are estimated at about 10 s each. W3's exact check
+runs on the deep rows only. That is about 55 s in all, against
 `tests/ci-budget.json` `unit_seconds` 1500. The PR measures it and states it.
 
 **Gates.** `pytest -q -n auto --dist loadgroup`, ruff, mypy, `nox -s docs`, and
@@ -394,7 +479,9 @@ cross-fitted with 2 folds, are estimated at about 10 s each. That is about 35 s 
 * `docs/technical-reference/continuous-time-longitudinal.md:99-105`: the same, plus
   `result.record.survival_underflow_share` (as `continuous-time-survival.md:169` does) and the
   witness module.
-* The same page, "What is refused" (`:232-246`): a row for §4(f)'s `DataError`.
+* The same page, "What is refused" (`:232-246`): a row for §4(f)'s `DataError` and a row for
+  §4(g)'s infinite-jump `DataError`.
+* §4(h): the `CoxHazard`/`StratifiedNelsonAalen` docs where custom learners are discussed.
 * `docs/technical-reference/index.md:56`: name the underflow witnesses and the non-finite check.
 * `_targeting.py:74-79` and `:235-245`: name the second caller.
 * `docs_impact` waivers: `continuous-time-survival.md` and
@@ -441,3 +528,15 @@ None remain. The owner settled rev 1's five on 2026-12-03:
 | Nit 2: one `tail_ratio` call | §4(b)3 stacks `(P·d, M)`, so one loop over M. M5 added |
 | Nit 3: the probe's mask | §6 notes that the counts used `f <= 0`; they are 0 either way |
 | Nit 4: M4 | kept as written |
+
+## Remediation of review 2
+
+| finding | action |
+| --- | --- |
+| Major A: §4(f) exempts an infinite hazard | §4(g): the point engine's infinite-jump refusal in `_node_base`, checked after `bound_jumps` for the deaths and on the raw visit jumps before they are clipped, raised before §4(f) reads any NaN. Cause and visit witnesses, M7 and M7b, and a docs row. §4(f)'s message no longer names an infinite hazard. Its second witness is an infinite *censoring* hazard, which does reach it |
+| Major B: W3's `CoxHazard` subclass is cloned away | W3 uses a clonable `BaseEstimator` wrapper (§7). The cloning itself is fixed as a library bug (§4(h), the coordinator's instruction): `_clone` keeps `type(self)` through an unfitted copy. Witnesses fail on main; M8 and M9; no committed result can move (no study subclasses either learner); `keep_type` removed |
+| Minor 1: W3's exact reference cost | `Fraction` only on the deep rows plus one control row; bytes against the frozen main copy elsewhere |
+| Minor 2: E2's patch could be vacuous | `underflow_cells` compares inline against `L`'s imported constant; E2 asserts that its sentinel ran |
+| Minor 3: `pre.py`'s W1 layout | W1 asserts nonzero visit exits at deep cells and keeps dV < 1 − 2⁻⁴⁸/1e-8 at bounded cells; the reduced layout of `pre.py` is stated |
+| Nit 1: "f = 1e-8" | stated for bounded cells without a visit exit, and 1e-8·(1 − dV) with one |
+| Nit 2: the `LogisticRegression` witness | noted in §4(f): `sklearn.clone` keeps the subclass, unlike `cox._clone` before §4(h) |
