@@ -68,7 +68,7 @@ are part of its resume key. Check before running:
 .venv/bin/python -c "
 import platform, importlib.metadata as m, cleverly
 v = {'python': platform.python_version(), **{p: m.version(p) for p in ('numpy','scipy','pandas','scikit-learn','joblib')}}
-want = {'python':'3.13.14','numpy':'2.4.6','scipy':'1.17.1','pandas':'3.1.1','scikit-learn':'1.9.1','joblib':'1.6.0'}
+want = {'python':'3.13.14','numpy':'2.5.4','scipy':'1.18.1','pandas':'3.1.1','scikit-learn':'1.9.1','joblib':'1.6.0'}
 print(v); print('cleverly from', cleverly.__file__)
 assert v == want, 'versions differ from the lock: stop and report'
 assert cleverly.__file__.startswith('/home/user/cleverly-tmle/src/'), 'cleverly is not this tree'"
