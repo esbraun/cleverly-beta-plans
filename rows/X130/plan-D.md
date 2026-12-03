@@ -1,6 +1,7 @@
 # X130 Learner-assessment tools: Part D plan (the remaining families)
 
-Rev D2, 2026-12-03. It remediates plan review D1 (`plan-review-D1.md`, plans commit `d3196a30`:
+Rev D3, 2026-12-03. It remediates plan review D2 (`plan-review-D2.md`, plans commit `4ef78338`:
+2 major, 7 minor; table "Remediation of plan review D2" at the end). Rev D2 remediated plan review D1 (`plan-review-D1.md`, plans commit `d3196a30`:
 8 major, 11 minor, 5 nits, "amend then implement") and records the coordinator's decisions on
 Q0 to Q8 (2026-12-03, "merit over cost"). Q1 and Q8 also go to Eric, and work proceeds on the
 coordinator's answers. It also folds in the local source read `sources-D.md` (plans #1306, main
@@ -55,7 +56,7 @@ test to point fits (Q8).
 | `effect_modification` | a projection curve routes to its producing fit; an EP curve routes to `EPFit.nuisance_fit` | 1.2.4 |
 | `augmented_trial` (ATMLE) | calibration and the history test of `g`, `Pi`, `pi` and the missingness mechanism; drift, gap, swaps and the ladder with the fit's working models frozen | 1.2.5 |
 | `dose_response` | storage of the data, the estimator and the out-of-fold density; calibration, density coverage, drift, gap, swaps, and the ladder at a declared pair | 1.2.6 (PR D2) |
-| sampling designs | design-stratified unit thinning with the two-phase roles; drift, gap, swaps and calibration in units of the linearized design SE; the ladder on two-phase and case-control design I | 1.2.7 |
+| sampling designs | design-stratified unit thinning with the two-phase roles; drift, gap, swaps and calibration in units of the linearized design SE; the ladder on two-phase and case-control design I (per-stratum references) and design II (clustered over matched sets); refused on replicate weights | 1.2.7 |
 | `continuous_longitudinal` | calibration and a per-visit history test of the treatment mechanism (new out-of-fold storage); intensities wait for X131 Part C, refits for X105 (d) | 1.2.8 |
 | point fits (`TMLE`, `CTMLE`, `DRTMLE`) | the history test of the propensity, missingness and intermediate mechanisms; CTMLE's collaboratively selected propensity read with numbers only | 1.2.9 |
 
@@ -63,7 +64,7 @@ test to point fits (Q8).
 or a separation: the mediation mechanisms and the mediation ladder (law S), the continuous-survival
 propensity and ladder (law CS), and the point propensity (Part A's law L1). Every other row runs
 with exact wiring tests and **no rate claimed**, Part C's rule for its unmeasured fits
-(`plan-C.md` 6.1). Budget: about 100 CPU-h, plus a 9 CPU-h pilot (section 5.5).
+(`plan-C.md` 6.1). Budget: about 105 CPU-h, plus a 20.5 CPU-h pilot (sections 5.4, 5.5).
 
 **The A4 item (Q7, decided).** The reassignment law for a continuous dose, an observation process
 and a cluster is roadmap X130 (A4) on the A3 branch. It stays in the A-series: it extends A3's
@@ -252,23 +253,32 @@ and `replicates` (`data/replicates.py`, PSU groups as `data.cluster`). Two-phase
 | design | thinning strata (M4) | thinning unit | roles thinned | ladder |
 | --- | --- | --- | --- | --- |
 | replicate weights, point and longitudinal | declared survey strata (`ReplicateWeights.strata`); BRR and Fay half-sample pairs where derivable; otherwise unstratified, said in the reading | the PSU | the fit's roles | refused (R-D9) |
-| two-phase | the phase-two sampling strata (the discrete columns of `V` the declared or fitted `pi(V)` stratifies on, else none) | the phase-one unit, phase-two status kept | the fit's roles plus `sampling_learner` and `phase_one_learner` (m4) | runs, reading, phase-one unit with fold labels (M5) |
+| two-phase | the phase-two sampling strata (the discrete columns of `V` the declared or fitted `pi(V)` stratifies on, else none) | the phase-one unit, phase-two status kept | the fit's roles plus `sampling_learner` and `phase_one_learner` (m4) | runs, reading, phase-one units subsampled within the phase-two strata against the per-stratum reference of 2.5 (M2 of review D2) |
 | case-control design I | the outcome stratum | the row | the fit's roles | runs, reading, within-outcome-stratum subsampling with the per-stratum reference of 2.5 (M5) **[derivation, sources-D]** |
-| case-control design II (matched) | none | the whole matched set | the fit's roles | refused (R-D9) |
+| case-control design II (matched) | none | the whole matched set | the fit's roles | runs, clustered reading with matched sets as units (m2 of review D2) |
 
 - **Thinning, reconciled with `sources-D.md` sec. 4.2** **[derivation, sources-D]**. Two-phase
   thins cohort members, including those with `C = 0`; thinning only phase-two rows, or only the
   others, would change the sampling law. Design I thins rows within each outcome stratum and
   recomputes `J` from the kept counts. Design II keeps or drops whole matched sets, so `J` and the
   external `q_0(1 | m)` are unchanged. A clustered fit thins whole clusters inside these units.
-- **Stratified versus independent thinning** **[derivation]**. The read derives the two-phase rule
-  for keeping each unit independently of the data. Part D's rule keeps a fixed share within each
-  phase-two sampling stratum, which is proportional stratified sampling of cohort members: it keeps
-  the law of the stratifying `V` up to rounding, and its variance about the full fit is at most the
-  independent rule's, so the reference `sigma^2 (1/m - 1/n)` is conservative for it. The plan
-  review checks this step. Every share must leave enough phase-two units in each stratum that
-  positivity of `pi(V)` depends on; a share that does not is a failed refit (counted, as for the
-  dose-response guard).
+- **Stratified versus independent thinning** **[derivation]** (M2 of review D2). The read derives
+  the two-phase rule for keeping each unit independently of the data. Part D keeps a fixed share
+  within each phase-two sampling stratum (proportional stratified sampling of cohort members),
+  which keeps the law of the stratifying `V` up to rounding. Its variance about the full fit is
+  the **within-stratum** part only, `(1/f - 1)/n * sum_h W_h S_h^2`, while the pooled
+  `sigma^2 (1/m - 1/n)` adds the between-stratum variance of `E[D | V] = G(V)`. The pooled
+  reference is therefore too large for stratified subsampling, and a valid fit would read
+  `rho < 1` (false "SE too long" readings). Rev D2 called it conservative; that was wrong. Every
+  stratified draw (the two-phase ladder, design I's ladder, and any stratified share) is read
+  against the per-stratum reference of 2.5, which is exact for the counts kept. Drift, the gap and
+  the swaps read in SE units and need no subsample reference.
+- **Too-small strata** (m7 of review D2). A share keeps `round(share * n_s)` units of stratum
+  `s`, with no floor. A share at which a stratum with `n_s > 0` keeps no unit, or keeps too few
+  phase-two units for the positivity of `pi(V)`, is too small for the design: that refit is a
+  failed refit (counted, as for the dose-response guard), and the reading lists the strata
+  concerned. No stratum is ever kept at a floor above its proportional count, so no tiny stratum
+  is over-weighted. The reading also reports the largest `|m_s / n_s - share|` over strata.
 
 - **The unit of every refit reading is the fit's linearized design SE** (m3). On a replicate fit
   with `replicate_variance="refit"`, share refits run with `replicate_variance="linearized"`: the
@@ -347,11 +357,13 @@ Part B's R-B9 pattern, with a refusal-only preflight.
 
 **R-D8. Withdrawn** (M6): the dose-response ladder runs.
 
-**R-D9. The ladder on a replicate-weight or matched case-control design**: `IMPLEMENTATION_GAP`,
-X130. "the subsample ladder refuses a fit with `<replicate weights | a matched case-control
-design>`: its reference would treat `<PSUs within design strata | matched sets>` as independent
-draws, which X130 has not shown for this design." The scalar `subset` keeps running where it runs
-today.
+**R-D9. The ladder on a replicate-weight design**: `IMPLEMENTATION_GAP`, X130. "the subsample
+ladder refuses a fit with replicate weights: its reference would treat PSUs within design strata
+as independent draws, which X130 has not shown for replicate designs." The scalar `subset` keeps
+running where it runs today. Matched case-control (design II) is no longer refused (m2 of review
+D2): its matched sets are the source's i.i.d. units (van der Laan 2008, pp. 3-4), and the fit's
+variance is already the cluster variance over sets (`two_phase.py:29-33`), so its ladder is Part
+A's clustered ladder with sets as units.
 
 **R-D10. Redraw tests on a weighted fit** (Part B R-B7, Part C R-C5, carried), every sampling
 design included. A blip fit with estimated projection weights is not weighted (1.2.3).
@@ -406,8 +418,12 @@ what a flag means and what it cannot show.
   checked against the corrected Lemma 2 in the code step and amended where it differs.
 - **Incremental and stochastic mediation (HRvdLD Theorems 4.1-4.2, as amended)**
   **[derivation, sources-D]**. Theorem 4.1's C2 products plus `||ĝ - g|| ||q̂ - q||` (cleverly's
-  `q`, the paper's `b`), and `||ĝ - g||^2 = o_P(n^-1/2)` in place of C4, which as printed is
-  identically zero. Lemma S2 is not relied on as typeset. Under a modified treatment policy the
+  `q`, the paper's `b`), and `||ĝ - g||^2 = o_P(n^-1/2)` as **a sufficient condition in place of
+  C4** (m6 of review D2), which as printed is identically zero. It is not necessary: the paper
+  evidently meant the weaker `P{int e^{delta a}(ĝ - g) dkappa}^2 = o_P(n^-1/2)`. The enumeration
+  that checks the amended Lemma S2 is against cleverly's own `ipsi_eif`
+  (`tests/discrete_law_mediation.py:904-919`), so it is strong evidence for both, not an
+  independent derivation of either. Lemma S2 is not relied on as typeset. Under a modified treatment policy the
   paper's Condition 6 (`g` and `q` both wrong) is not a robustness case (derived, not enumerated).
   These amendments must pass the plan review before any reading quotes them.
 - **Continuous survival (REvdL; RvdL condition (iii)).** The remainder (supplement Part IV, p. 14;
@@ -498,8 +514,9 @@ reuses the fit's folds, seeds and `random_state`. Part D adds design strata (M4)
 
 - **The stratified rule.** Each unit carries a key `keys[u]` from the check's seed stream. In each
   design stratum `s` (2.7; a single stratum when the fit has no design), keep the
-  `max(1, round(share * n_s))` units with the smallest keys. Shares are nested (the share-1/4 set
-  is inside the share-1/2 set), as Part C's rule is. Without design strata this keeps
+  `round(share * n_s)` units with the smallest keys, with no floor; a share at which a non-empty
+  stratum keeps no unit is a failed refit (1.2.7, m7 of review D2). Shares are nested (the
+  share-1/4 set is inside the share-1/2 set), as Part C's rule is. Without design strata this keeps
   `round(share * n)` units, a fixed-size version of Part C's Bernoulli rule; Part C's code path is
   unchanged for longitudinal fits.
 - **Mediation.** Six roles; an unset `mediated_*` learner's fallback is resolved and wrapped once
@@ -534,24 +551,34 @@ Cox per hazard, 5.2 to 7.8 s with the default libraries; blip 0.5 s at `n = 1000
 - **ATMLE.** Rows with fold labels, working models frozen; reading, not measured.
 - **Dose response.** A declared pair; guard-refused draws counted as failures; reading, not
   measured.
-- **Two-phase** (M5). Phase-one units (cohort members, including `C = 0`) with their phase-two
-  data are independent draws of one law under the estimator's Bernoulli phase-two model
-  (`two_phase.py:24-25`; Hejazi et al. 2021, sec. 2.3), so the ladder subsamples phase-one units
-  with their fold labels against `sigma^2 (1/m - 1/n)` at the realized count; a fitted `pi(V)` is
-  refitted on the subsample, a declared one kept **[derivation, sources-D]**. Reading, not
-  measured.
+- **The per-stratum reference** (M2, m3 of review D2). For a draw that keeps `m_h` of the `n_h`
+  units of each stratum `h` without replacement, the reference variance of
+  `psi_subsample - psi_full` is `sum_h W_h^2 S_h^2 (1/m_h - 1/n_h)`, at the **realized** `m_h`, with
+  `W_h` the stratum's weight in the estimate and `S_h^2 = sum_{i in h} (D_i - Dbar_h)^2 / (n_h - 1)`
+  the within-stratum variance of the influence contributions, with the `n_h - 1` denominator (Part
+  A's `n/(n - 1)` factor). For a linear statistic this is exact given the sample, so it is exact
+  for the counts actually kept, whatever the rounding.
+- **Two-phase** (M5; M2 of review D2). Phase-one units (cohort members, including `C = 0`) with
+  their phase-two data are independent draws of one law under the estimator's Bernoulli
+  phase-two model (`two_phase.py:24-25`; Hejazi et al. 2021, sec. 2.3). The ladder subsamples
+  them **within the phase-two sampling strata** (the same stratified rule as drift, kept), with
+  their fold labels, and reads against the per-stratum reference with `W_h = n_h / n` and `D` the
+  fit's influence curve. A fitted `pi(V)` is refitted on the subsample, a declared one kept
+  **[derivation, sources-D]**. Without phase-two strata the reference reduces to
+  `sigma^2 (1/m - 1/n)`. Reading, not measured.
 - **Case-control design I** (M5). Subsample uniformly within each outcome stratum at the rung's
-  fraction, recompute `J` from the kept counts, and read against the per-stratum reference
-  `q_0^2 V_1 (1/m_1 - 1/n_1) + (1 - q_0)^2 V_0 (1/m_0 - 1/n_0)`, with `V_1`, `V_0` the variances of
-  the unweighted influence contributions among cases and controls **[derivation, sources-D]**
-  (sec. 4.2 item 2). When `q_0` is estimated from an independent sample, its variance term
+  fraction, recompute `J` from the kept counts, and read against the per-stratum reference with
+  the strata the outcome strata: `q_0^2 V_1 (1/m_1 - 1/n_1) + (1 - q_0)^2 V_0 (1/m_0 - 1/n_0)`, with
+  `V_1`, `V_0` the `n_s - 1`-denominator variances of the unweighted influence contributions among
+  cases and controls **[derivation, sources-D]** (sec. 4.2 item 2). When `q_0` is estimated from an independent sample, its variance term
   `sigma^2 a_0 a_0'` (van der Laan 2008, Appendix pp. 39-40) is left out of the reference: both
   estimates share the same `q_0` estimate, so it cancels to first order in their difference
   (sec. 4.2 item 4). Reading, not measured. An exactness witness (T-series, 4.x) asserts the
   reference on a fixed-`q_0` fit.
-- **Case-control design II.** Keeping or dropping whole matched sets is the read's derived valid
-  rule (sec. 4.2 item 3), but under Q5 the ladder there stays refused (R-D9) until a later part
-  reviews it; drift's share refits use whole matched sets.
+- **Case-control design II** (m2 of review D2). Whole matched sets, kept or dropped (sec. 4.2
+  item 3), are Part A's clustered ladder with sets as units, read against `sigma^2 (1/m - 1/n)`
+  with `sigma^2` the fit's cluster variance over sets and `m`, `n` counted in sets; `J` and
+  `q_0(1 | m)` are unchanged. Reading, not measured. Drift's share refits use whole matched sets.
 - **Blip.** Whole panel units; reading, not measured.
 
 ### 2.6 Overfit gap and swaps
@@ -665,7 +692,8 @@ records. Mutation: removing a family from the dispatch makes its case raise.
   external both arms, missing outcomes; an artifact without working models (R-D7);
 - point: `TMLE`, `CTMLE` (numbers-only), `DRTMLE`, with missingness and an intermediate;
 - designs: BRR, Fay, JK1, JKn, bootstrap replicates (point and longitudinal; ladder R-D9),
-  two-phase with declared and fitted `pi` (ladder runs), design I (ladder runs), design II (R-D9).
+  two-phase with declared and fitted `pi` (ladder runs), design I (ladder runs), design II
+  (clustered ladder runs over matched sets).
 
 **T2. Share-1 exactness** (`1e-12`) on every refitting variant of T1, including ATMLE's frozen
 refit and the linearized replicate refit (estimate and plug-in SE). Mutations: an unwrapped
@@ -709,12 +737,27 @@ a mutation that reruns the selection at share 1/2 changes the selected columns o
 **T8. Readings.** Every new reading carries its `cannot_show`, its family's remainder sentence and
 no pass vocabulary; the CS ladder reading quotes 0.080 to 0.095.
 
-**T9. Ladder.** Runs on mediation, continuous survival, ATMLE, dose response, two-phase, design I
-and blip; an SE scaled by 0.8 moves `rho` by exactly 1.25 on each; a dose-response guard refusal
-counts as a failed refit. **Design I reference witness:** on a fixed-`q_0` fit with unequal case
-and control counts, the reference equals the per-stratum formula of 2.5 to `1e-12`; a mutation
-using the pooled `sigma^2 (1/m - 1/n)` fails, and a mutation adding the independent-sample
-`q_0` variance term fails.
+**T9. Ladder.** Runs on mediation, continuous survival, ATMLE, dose response, two-phase, design
+I, design II and blip; a dose-response guard refusal counts as a failed refit.
+
+- **Scaling witness, unstratified readings** (mediation, continuous survival, ATMLE, dose
+  response, design II, blip): an SE scaled by 0.8 moves `rho` by exactly 1.25.
+- **Scaling witness, per-stratum readings** (two-phase, design I; m3 of review D2): the reference
+  is built from the stratum-centred influence contributions, not the reported SE (which on design
+  I with an estimated `q_0` also carries the `a_0` term), so the witness scales those
+  contributions by 0.8 and asserts `rho` moves by exactly 1.25.
+- **Two-phase reference witness** (M2 of review D2): a two-stratum design with unequal
+  influence-curve means (stratum means `+1` and `-1`, within-stratum variance 1) and unequal
+  stratum sizes; the reference equals `sum_h W_h^2 S_h^2 (1/m_h - 1/n_h)` at the realized `m_h`
+  to `1e-12`, with `n_h - 1` denominators. **Mutation:** the pooled `sigma^2 (1/m - 1/n)` reads
+  `rho` near 0.71 on this design and fails.
+- **Design I reference witness** (m3 of review D2): on a fixed-`q_0` fit with unequal case and
+  control counts, the reference equals `q_0^2 V_1 (1/m_1 - 1/n_1) + (1 - q_0)^2 V_0 (1/m_0 - 1/n_0)`
+  to `1e-12`, with `n_s - 1` denominators. **Mutations:** the pooled reference fails; adding the
+  independent-sample `q_0` variance term fails; `n_s` denominators fail.
+- **Rounding witness** (m7 of review D2): at a share where `share * n_s` is not an integer the
+  reference uses the realized `m_h`; a mutation using `share * n_h` fails. A share at which a
+  non-empty stratum keeps no unit is a failed refit, and a mutation applying a floor of 1 fails.
 
 **T10. Storage.** Dose-response and continuous-longitudinal records round-trip `save()` and
 `load()`; the stored PIT's coverage test equals the recomputed one.
@@ -801,16 +844,16 @@ truth and the null is exact through Part D's extraction.
 `learners(checks=("history", "calibration"))`; 1,000 oracle-M data sets. Family of four,
 `M + 1 = 1600`.
 
-- **G1 level (wiring gate).** oracle-M's unadjusted 5% count at `h` lies in `[33, 69]` of 1,000:
-  pass probability 0.993 at 0.05; power 0.278 at 0.065 and 0.342 at 0.035 (m9). It is a gate on
+- **G1 level (wiring gate).** oracle-M's unadjusted 5% count at `h` lies in `[31, 71]` of 1,000
+  (M1 of review D2): pass probability 0.9972 at 0.05; power 0.201 at 0.065 and 0.222 at 0.035. It is a gate on
   Part D's wiring, with power about 1 against gross wiring errors (wrong column, bounded values,
   wrong window), not an instrument for a 1.5-point level shift. The family count is printed
   against the exact family rate.
 - **G2 detection.** P-hdrop's count at `h` (Bonferroni) at least 172 of 200 and its CP lower bound
   above the comparison's upper bound (P-hSL if labelled valid adaptive, else P-ok-M, by M2's
   rule). Predictive pass probability from the pilot with the floor.
-- **G3a reproducibility guard.** P-hSL's family count at most `c1` (0.995 predictive from the
-  pilot's 40), printed if `c1 > 100`. A guard, not a bound.
+- **G3a reproducibility guard.** P-hSL's family count at most `c1` (0.999 predictive from the
+  pilot's 40; M1 of review D2), printed if `c1 > 100`. A guard, not a bound.
 - **G3** (printed). P-ok-M's count.
 - **K1, K2, gated to fail G2.** The own-input basis (`(M2, W)`) and the intercept-only basis on
   P-hdrop (review probe: 0 of 20 each at Bonferroni).
@@ -834,9 +877,9 @@ truth and the null is exact through Part D's extraction.
 P-gdrop-CS and oracle-CS through `learners()`; 1,000 oracle-CS data sets (oracle fits cost a full
 fit, 3.9 s each). Family of one, `M + 1 = 400`.
 
-- **G5 level (wiring gate)**: `[33, 69]` of 1,000, as G1.
+- **G5 level (wiring gate)**: `[31, 71]` of 1,000, as G1.
 - **G6 detection**: P-gdrop-CS as G2, comparison by M2's rule.
-- **G7a guard**: P-gSL-CS at most `c2`.
+- **G7a guard**: P-gSL-CS at most `c2` (0.999 predictive).
 - **G7** (printed): P-ok-CS.
 - **K3, K4, gated to fail G6**: the own-input basis (`X1, X2`); the intercept-only basis.
 - **Printed:** the slope's rate on P-gdrop-CS; `S / S*`; propensity errors; X131's readings on
@@ -851,18 +894,32 @@ P-ok-CS and the pilot-chosen P-se-CS, 200 each, on the risk difference of cause 
 - **Printed, always:** P-ok-CS's rejection rates at each direction (the valid pipeline's ladder
   rate the docs quote beside the registered 0.080 to 0.095), `log rho`, the direct-simulation SE
   ratio.
-- **G9 separation:** P-se-CS against P-ok-CS by Part B's rule, gated if a candidate qualified in
-  the pilot and the predictive pass probability is at least 0.99; otherwise printed.
+- **G9 separation:** P-se-CS against P-ok-CS by Part B's rule, gated only if all three hold:
+  a candidate qualified in the pilot; **its `R = 1000` direct-simulation entry confirms the
+  SE-short pick**, i.e. the upper 99% bound of its SE ratio is below 1 (m5 of review D2: the
+  smallest of three `R = 200` ratios is biased down, and at `R = 200` an SD-ratio estimate has an
+  SD of about 5%); and the predictive pass probability is at least 0.99. Otherwise G9 is printed.
+  The entry is read from the direct-simulation rows before any C-S3 row is read, and the decision
+  is recorded in the run's manifest.
 - **G9' (exact)**: SE scaled by 0.8 moves `rho` by 1.25.
 
 **C-P1. History test on the point propensity (law L1)** (Q8). P-ok-L1, P-gSL-L1, P-gdrop-L1 and
 oracle-L1 through `learners(checks=("history", "calibration"))`; 1,000 oracle-L1 data sets.
 Family of one (no missingness or intermediate), `M + 1 = 400`.
 
-- **G8 level (wiring gate)**: `[33, 69]` of 1,000.
+- **G8 level (wiring gate)**: `[31, 71]` of 1,000.
 - **G10 detection**: P-gdrop-L1 as G2, comparison by M2's rule.
-- **G11a guard**: P-gSL-L1 at most `c3`.
-- **K5, K6, gated to fail G10**: the own-input basis (`W` without `W1`); the intercept-only basis.
+- **G11a guard**: P-gSL-L1 at most `c3` (0.999 predictive).
+- **K5, K6, gated to fail G10**: the own-input window (`W` without `W1`); the intercept-only basis.
+  Probe `d-probe/l1_history.py` (40 data sets): K5 flagged P-gdrop-L1 in 0 of 40.
+- **K5's pilot-failure response (declared now; m4 of review D2).** Marginalizing `W1` out of L1's
+  `g` leaves a non-logistic shape in the remaining covariates, which the own-input window's
+  additive-spline basis might detect at `n = 1000` for a reason unrelated to the tool. If the
+  pilot flags K5 above 5 of 40 (its stop), K5 is replaced by **K5'**: the own-input window with
+  the basis set to the reduced propensity's own design (the pairwise interactions of `W` without
+  `W1`), which a cross-fitted logistic fit on that design nearly saturates (as K3's dummies are
+  saturated). The replacement and the pilot's K5 count are recorded as a finding, and K5 is
+  printed. If K5' also flags above 5 of 40, the pilot stops under the red-cell procedure.
 - **Printed:** the slope's rate on P-gdrop-L1 (the blind spot on point fits); propensity errors;
   P-ok-L1's count (the conservative corner).
 
@@ -871,7 +928,7 @@ Family of one (no missingness or intermediate), `M + 1 = 400`.
 so no draw is duplicated.
 
 **Seeds.** Labelled streams per family (pilot, primary, cells, direct simulations, smoke), none
-reusing a probe seed (9,100,000 + i to 9,600,000 + i, the review's 9,400,000 + i) or a seed of
+reusing a probe seed (9,100,000 + i to 9,700,000 + i, the review's 9,400,000 + i) or a seed of
 the source studies.
 
 **Family pass probability** (correct tools, nominal rates; the design test recomputes it from the
@@ -879,12 +936,12 @@ pilot):
 
 | item | pass probability | power | basis |
 | --- | --- | --- | --- |
-| G1, G5, G8 | 0.993 each | 0.278 at 0.065, 0.342 at 0.035 (wiring gates) | exact null through `learners()` |
-| G3a, G7a, G11a | 0.995 each | not level gates | guards |
-| G2, G6, G10 | predictive with the 172 floor; about 0.999 each from the probes | | pilot |
+| G1, G5, G8 | 0.9972 each (`[31, 71]` of 1,000) | 0.201 at 0.065, 0.222 at 0.035 (wiring gates) | exact null through `learners()` |
+| G3a, G7a, G11a | 0.999 each | not level gates | guards |
+| G2, G6, G10 | 0.999 each, used as a conservative figure (M1 of review D2). Backed by probes: uniform-prior predictive of at least 172 of 200 is 0.997 for G2 (P-hdrop 40 of 40, `med_history.py`), 0.989 for G6 (P-gdrop-CS 30 of 30, `cs_history.py`) and **0.997 for G10 (P-gdrop-L1 40 of 40, `l1_history.py`, new in rev D3)**; with the pilot's 40 more each all detecting, at least 0.9999 each. Separation side: the comparisons read 0 of 40 (P-ok-M), 0 of 30 (P-ok-CS) and 0 of 40 (P-ok-L1) | | probes, then pilot |
 | G4, G9 | at least 0.99 each, else printed | | pilot |
 | G4', G9', K1 to K6 | 1, about 1 | | |
-| **product** | **about 0.951** with every gate in (0.993³ × 0.995³ × 0.999³ × 0.99²); 0.961 with G9 printed | | |
+| **product** | **about 0.966** with every gate in (0.9972³ × 0.999³ × 0.999³ × 0.99²); 0.976 with G9 printed, 0.986 with G4 and G9 printed. From the probe-only predictives for G2, G6 and G10 it is 0.952, still at least 0.95 | | |
 
 **Rule (declared now).** No level gate is demoted on a pilot reading; a pilot reading outside its
 range is a finding, and the gate runs as declared. Only G4 and G9 can be demoted, by their own
@@ -892,7 +949,7 @@ rules. If the product computed from the pilot falls below 0.95, the pilot is a s
 red-cell procedure; the response is larger counts for the separation and guard gates (raising the
 floor's margin), never a moved cap or threshold.
 
-### 5.4 Pilot (before the declaration; about 9 CPU-h)
+### 5.4 Pilot (before the declaration; about 20.5 CPU-h)
 
 | item | data sets | stop rule (declared before any result is read) |
 | --- | --- | --- |
@@ -900,7 +957,7 @@ floor's margin), never a moved cap or threshold.
 | C-M2 | P-ok-M, P-ins-M 40 each at the 0.7 rung; P-bSL 40 | G4's gating rule |
 | C-S1 | P-ok-CS, P-gSL-CS, P-gdrop-CS 40 each; oracle-CS 400 | as C-M1 (K3, K4 included); P-gSL-CS sets `c2` |
 | C-S3 screen | each P-se-CS candidate, direct simulation `R = 200`; P-ok-CS and the chosen candidate 40 each at the rung | the candidate rule of 5.2; G9's gating rule |
-| C-P1 | P-ok-L1, P-gSL-L1, P-gdrop-L1 40 each; oracle-L1 400 | as C-M1 (K5, K6 included); P-gSL-L1 sets `c3` |
+| C-P1 | P-ok-L1, P-gSL-L1, P-gdrop-L1 40 each; oracle-L1 400 | as C-M1 (K5, K6 included), with K5's declared response (5.3); P-gSL-L1 sets `c3` |
 | direct simulations `R = 200` of every entry pipeline, with nuisance errors | | an entry failure is a finding; M2's labels set here and recomputed at `R = 1000` |
 | pseudo-regression slope SE against spread (m6) | 40 | printed; sets the docs' wording |
 | timing of every pipeline | | sets 5.5's rates |
@@ -924,7 +981,11 @@ P-ok-L1 1.0 s; P-gSL-L1 assumed 2 s; P-bslow assumed 0.5 s.
 | C-S3 ladder: 200 x 121 x (3.9 + 5) s | about 59.8 |
 | C-P1 fits, oracle-L1 included | about 0.6 |
 | smoke | 1 |
-| **total** | **about 105, plus or minus half**; pilot about 9 |
+| **total** | **about 105, plus or minus half** (if P-se-CS candidate (i) wins, C-S3 alone is about 79 CPU-h, inside the band) |
+
+**Pilot, about 20.5 CPU-h** (m1 of review D2): the C-S3 rung, 40 x 121 x (3.9 + 5) s, 12.0; the
+C-M2 rung with P-bSL, 40 x 121 x (0.32 + 0.18 + 3.3) s, 5.1; direct simulations at `R = 200`,
+2.5; C-M1, C-S1 and C-P1, 0.9.
 
 Placement: cloud, five shards of about 21 CPU-h (C-S3 split across two), about 7 h to a pushed
 result; local: the queue's wait plus about 105 CPU-h. The brief states both from the smoke.
@@ -980,8 +1041,9 @@ table.
   replace the sentence and cite the correction (DOI 10.1093/biomet/asae009).
 - **`docs/technical-reference/mediation.md`**, the incremental "Robustness and rate conditions":
   add `||ĝ - g|| ||q̂ - q||` (already listed for the static effects), and revise its C4 sentence,
-  which does not match the printed condition (C4 as printed is identically zero; the needed term
-  is `||ĝ - g||^2 = o_P(n^-1/2)`). Both rest on HRvdLD as amended **[derivation, sources-D]** and
+  which does not match the printed condition (C4 as printed is identically zero). The docs say
+  "`||ĝ - g||^2 = o_P(n^-1/2)` is a sufficient condition in place of C4", not "the condition"
+  (m6 of review D2). Both rest on HRvdLD as amended **[derivation, sources-D]** and
   land only after the plan review checks it.
 - Add REvdL, the DHRvdL correction and HRvdLD to `docs/references.md` where missing.
 - `evidence.md` and `method-evidence/learner-assessment-families.md`.
@@ -1007,7 +1069,8 @@ table.
 `EPFit.nuisance_fit` (Eric asked to confirm); Q2 storage, checks, the ladder at a declared pair;
 Q3 narrowed (b); Q4 amended (b): the CS ladder cell and P-bSL's printed line, the blip ladder a
 reading; Q5 stratified design-unit thinning, the two-phase roles, the linearized unit, the ladder
-on two-phase and design I, F-D1 fixed on main separately; Q6 frozen working models; Q7 A4 in the
+on two-phase and design I, F-D1 fixed on main separately (rev D3 also runs the design II ladder as
+a clustered reading over matched sets, per the coordinator's instruction on review D2 m2); Q6 frozen working models; Q7 A4 in the
 A-series; Q8 (b), the point history test now, CTMLE numbers-only (Eric asked to confirm).
 
 **Open, for Eric:** confirm Q1 and Q8. If Eric declines Q8, C-P1 and 1.2.9 leave Part D and the
@@ -1017,8 +1080,8 @@ alternative names `curve.fit.nuisance_fit`.
 **For the plan review (from `sources-D.md`):** check the derivations tagged
 **[derivation, sources-D]**: HRvdLD's amended C2 and C4 and the Lemma S2 corrections (2.1), the
 uniformity step for REvdL's bound (2.1), the two-phase and case-control thinning rules and the
-design I reference (1.2.7, 2.5, 2.7), and this plan's step from independent to stratified
-thinning (1.2.7).
+design I reference (1.2.7, 2.5, 2.7). Review D2 checked these; rev D3 replaces the two-phase
+pooled reference with the per-stratum one (M2 of review D2).
 
 ## 9. Probes (`rows/X130/d-probe/`, results in `results.json`)
 
@@ -1030,6 +1093,7 @@ thinning (1.2.7).
 | `med_timing.py` | P-ok-M 0.32 s, P-hSL 8.9 s, P-ins-M 0.18 s at `n = 2000` |
 | `timing_d2.py` | P-bSL 3.3 s at `n = 2000`; P-ok-L1 1.0 s at `n = 1000` |
 | review D1's `k1.py` | K1 0/20, K2 0/20 at Bonferroni |
+| `l1_history.py 40` (law L1, `n = 1000`, `M + 1 = 400`, Part C branch `1fa0486e`, fits through `CausalStudy`, stored out-of-fold propensity) | P-gdrop-L1 full window 40/40; own-input window (K5) 0/40; P-ok-L1 0/40 on both windows; 1.1 s per fit |
 
 ## Remediation of plan review D1
 
@@ -1067,5 +1131,19 @@ thinning (1.2.7).
 | Rytgaard et al. 2021b remainder, survival (supp. IV p. 14) and competing risks (supp. V p. 21), Lemma 1 and bound (VI.16) | REvdL in 0; continuous-survival remainder in 2.1 and 1.2.2; stopping rule not copied |
 | Díaz et al. is Biometrika 108(3); supplement Theorem 5 typeset wrong; 2024 correction matches enumeration | DHRvdL in 0 cites the correction; 2.1 uses corrected Theorem 2 and Lemma 2; X5 table checked in the code step |
 | Hejazi et al. 2023: C2 omits `\|\|g-g\|\| \|\|q-q\|\|`, C4 empty, Lemma S2 typos | HRvdLD in 0; 2.1 and 1.2.1 tagged derivation; plan-review item in 8 |
-| no published subsampling theory for two-phase or case-control | 1.2.7, 2.5, 2.7 relabelled derived; `C = 0` kept; design I per-stratum reference without the prevalence term; design II whole sets (ladder still refused per Q5); T3 and T9 witnesses |
+| no published subsampling theory for two-phase or case-control | 1.2.7, 2.5, 2.7 relabelled derived; `C = 0` kept; design I per-stratum reference without the prevalence term; design II whole sets (rev D3: clustered ladder over sets); T3 and T9 witnesses |
 | docs follow-ups | `docs/references.md` and `mediation.md` in 6.3 |
+
+## Remediation of plan review D2
+
+| finding | change | sections |
+| --- | --- | --- |
+| M1, family product 0.9425 < 0.95 | G1, G5, G8 widened to `[31, 71]` of 1,000 (0.9972 each; power 0.201 at 0.065, 0.222 at 0.035); guards G3a, G7a, G11a at 0.999 predictive; product about 0.966 with every gate in (0.976 G9 printed; 0.952 from probe-only predictives); G10 backed by the new probe `l1_history.py` (40/40, predictive 0.997) | 5.3, 9 |
+| M2, two-phase pooled reference wrong under stratified subsampling | stratified thinning kept; the two-phase ladder reads against `sum_h W_h^2 S_h^2 (1/m_h - 1/n_h)` at the realized `m_h`; "conservative" withdrawn; T9 two-stratum witness with unequal IF means and a pooled-reference mutation | 1.2.7, 2.5, 4 (T9) |
+| m1, pilot cost | about 20.5 CPU-h, itemized | header, 5.4, 5.5 |
+| m2, R-D9's design II text untrue | design II ladder runs as Part A's clustered ladder over matched sets; R-D9 refuses replicate weights only | 1.2.7, 1.3 (R-D9), 2.5, 4 (T1, T9), 8 |
+| m3, design I reference definitions | `n_s - 1` denominators pinned; design I's own T9 witness scales the stratum-centred components, with pooled, `a_0`-term and `n_s`-denominator mutations | 2.5, 4 (T9) |
+| m4, K5's pilot response | declared: K5' with the reduced propensity's own design as basis; K5 printed; stop if K5' also flags. Probe: K5 0/40 | 5.3, 5.4 |
+| m5, G9 winner's curse | G9 gates only if the chosen P-se-CS's `R = 1000` SE-ratio upper 99% bound is below 1, read before any C-S3 row | 5.3 |
+| m6, C4 wording | "a sufficient condition in place of C4" in 2.1 and the `mediation.md` follow-up; the enumeration checks against cleverly's own `ipsi_eif` | 2.1, 6.3 |
+| m7, `max(1, ...)` floor | floor removed: `round(share * n_s)` per stratum; a non-empty stratum left empty (or short for positivity) makes a failed refit; the reference uses the realized `m_h`, so it is exact for the counts kept; rounding witness with a floor-of-1 mutation | 1.2.7, 2.4, 2.5, 4 (T9) |

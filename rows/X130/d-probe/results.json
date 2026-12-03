@@ -99,5 +99,29 @@
    "cpu_s_per_fit": 1.04
   },
   "provenance": "cleverly-tmle origin/main 628f4134; one core; 2026-12-03"
+ },
+ "l1_history.py 40": {
+  "law": "L1",
+  "n": 1000,
+  "M_plus_1": 400,
+  "code": "cleverly-tmle claude/project-thread-vt4nh2-c 1fa0486e; fits through CausalStudy, stored out-of-fold propensity",
+  "seeds": "9,700,000 + i",
+  "P-ok-L1 full window": {
+   "flag_5pct": 0,
+   "sets": 40
+  },
+  "P-ok-L1 own-input window": {
+   "flag_5pct": 0,
+   "sets": 40
+  },
+  "P-gdrop-L1 full window (G10)": {
+   "flag_5pct": 40,
+   "sets": 40
+  },
+  "P-gdrop-L1 own-input window (K5)": {
+   "flag_5pct": 0,
+   "sets": 40
+  },
+  "cpu_seconds_per_fit": 1.1
  }
 }
