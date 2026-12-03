@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X135 (closed 2026-12-03)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 116 | X135 Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | (1) needs no run; (2) `lmtp` 12/12 G1 rows (2.3e-9), (3) `npcausal` 20/20 G1 rows (1.9e-14), (4) `medoutcon` 12/12 paired rows with the declared S iie reference-coverage exception: all three registered on cleverly-tmle `claude/project-thread-nybilo`, PR #993 (implementation review and CI running) | cloud thread "Prepare pending R comparator runs" | merge #993, then close the row |
+
+- 2026-12-03 01:xx: X135 opened (thread "Prepare pending R comparator runs", coordinator brief after Eric's 2026-12-02 21:58Z ask to keep the local queue moving) for the pending R comparator runs of registered records; `adaptive-iptw`'s `drtmle` already ran in `adaptive-iptw-pairing`, nothing to queue.
+
 ### X139 (closed 2026-12-03)
 
 | order | row | status | owner | next step |

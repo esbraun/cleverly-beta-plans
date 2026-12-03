@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 | X135 | Pending R comparator runs of registered records (Eric 2026-12-02: keep the local queue moving): (1) `adaptive-iptw` `drtmle`, nothing to run (registered in `adaptive-iptw-pairing`; the pending label is Fix-7 part E's pointer); (2) `mtp-pricing-censored` `lmtp`; (3) `longitudinal-incremental` `npcausal`; (4) `mediation-static` `medoutcon`. Each runs reference-only on the local queue and never blocks a row | #993 | 1dcc7ae |
 | 2026-12-03 | X139 | Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | #992, #994 | a6e87fa |
 | 2026-12-03 | X7 | Two-phase and outcome-dependent sampling | #985 | 3f90bc5 |
 | 2026-12-03 | X91 | survival targets on as many shipped estimators as possible | #984 | 3f90bc5 |
