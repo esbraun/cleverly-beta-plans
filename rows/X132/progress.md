@@ -95,3 +95,18 @@ One dated entry per step, newest last.
     notebook runtime tests (including `-m slow`): pass;
   - ruff is clean;
   - mypy `_balance_bands`: none new (12 errors already there in other files).
+
+## 2026-12-03 — slope-regen brief rev 2 (study-code agent)
+
+- **Brief.** `brief-slope-regen.md` is rewritten at `12405ff5` to resolve review S2-S4 and M1-M4.
+  The remediation table is appended to `study-review-slope-regen.md`.
+- **Witness.** The witness script was dry-run on the committed rows. It fails the 5 old
+  `warning_rate` cells, as it should.
+- **Plan.** Plan 5.4's cost line is updated (N2).
+- **`brief-p0.md`.** It has the same defects but was not edited, because a runner may be using it:
+  - pgrep self-match;
+  - `worktree add -B ...-ckpt origin/claude/x132-p0` resets the checkpoint branch after a restart;
+  - the restore step has no explicit fetch or command;
+  - the finish step checks out `claude/x132-p0` in a second worktree while the main tree holds it.
+- **n2 commit.** `82af435c` (n2) is now on origin under `12405ff5`. P0 is pinned to `81a3446a`,
+  so it is unaffected.
