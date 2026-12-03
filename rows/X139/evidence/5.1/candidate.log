@@ -5,3 +5,5 @@ done continuous_survival_causes: 480 rows
 start continuous_survival_variance R=20
 done continuous_survival_variance: 1200 rows
 start continuous_survival_functionals R=20
+done continuous_survival_functionals: 500 rows
+start continuous_survival_bootstrap R=5
