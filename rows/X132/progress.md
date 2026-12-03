@@ -129,3 +129,4 @@ One dated entry per step, newest last.
 - 2026-12-03: plan review 10 (amend; 2 majors: learners() bypassed the cached reading; S1N unsized); rev 11 adopts all 14 (learners() reads nuisance_models(); P0-d measures the fallback 10,000 times and sizes S1N or ships it descriptive).
 - 2026-12-03: plan review 11 (amend; 1 major: capability row must stay deterministic for cache eviction); rev 12 adopts all; Q1 and Q8 marked decided by Eric.
 - 2026-12-03: plan review 12 (implement; 3 minors, 5 nits); rev 13 adopts all (descriptive S1N gate at R=10,000 when P0-d's bound is at most 0.04, else no p-value; skip form records seed None). Plan loop closed; implementation of revs 9-13 next, then the P0-c/P0-d rerun.
+- 2026-12-03: revs 9-13 implemented on claude/project-thread-nzzhpp (4a80645aa0, f75857f8bb; cab833f93f re-renders the slope evidence page at K = 4). Deviations in impl-notes-rev13.md. Implementation review 3 running; next: fixes, then the P0-c/P0-d rerun brief.
