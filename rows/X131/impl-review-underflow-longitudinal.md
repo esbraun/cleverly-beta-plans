@@ -1,0 +1,188 @@
+# X131 PR 2 implementation review: longitudinal survival underflow
+
+**Verdict: amend, then open the PR.**
+
+Read: cleverly-tmle `claude/x131-longitudinal-underflow` at `89d5bae16` (4 commits on
+`628f41347`); plans `aa3b4959` (plan rev 3, `replay-longitudinal/`,
+`pr-body-underflow-longitudinal.md`). I worked in a throwaway worktree `/tmp/x131impl` at `89d5bae16`,
+since removed. `/home/user/x131-longitudinal` was only read. Python:
+`/home/user/cleverly-tmle/.venv/bin/python`. Scripts:
+`/tmp/claude-0/-home-user/bb385749-af2c-5981-9eb2-5fbb5f6f7e19/scratchpad/impl/`
+(`mut.py` mutations, `pk.py` the probe defect, `clone.py` the `_clone` cases).
+
+Counts: **0 blocker, 2 major, 3 minor, 2 nit.**
+
+The library change matches rev 3, and every mutation I ran is caught. The two majors are both
+outside the recurrence:
+1. The replay's probe silently measured 12 of 110 fits, and the PR body's description of it is
+   false.
+2. The new `cox._clone` drops a subclass's private constructor state, contrary to what the docs
+   now promise.
+
+## What holds
+
+* **Recurrence and dispatch** (`_longitudinal_targeting.py`).
+  * `underflow_cells` follows plan §4(b) exactly:
+    * candidates from `survival[..., -1] < SURVIVAL_UNDERFLOW`, using the name the module imports, so
+      E2's patch acts;
+    * the factor gathered in order and subtracted from 1;
+    * the accumulated `<= CERTAIN_EXIT` mask;
+    * rows kept only with a deep cell.
+  * `_recurrence` tiles the index over P targets and makes one `tail_ratio` call. It shifts so that
+    Z(u_m) = G(u_{m+1}), with 0 at the last time.
+  * `node_curves` writes `values[p][index] = np.where(deep, …)`: a view, then a fancy setitem.
+  * `node_direction` does the same over `(c, U)` with a two-array index for the bins.
+  * With no deep row, nothing after the old loop runs. Non-deep cells of deep rows, and every other
+    row, keep the old `where(S > 0, z, v_v)`, so the non-deep cells are bit-identical. E1 checks
+    this by `tobytes()`, with a sentinel on `tail_ratio`. W3 checks it on an engine node, for the
+    rows that are not deep.
+* **Infinite-jump refusal** (`longitudinal.py` `_node_base`).
+  * After `bound_jumps`, every finite combined death jump of one or more is scaled below one, so
+    `deaths.sum(axis=0) >= 1` is true only for an infinite sum. A NaN compares False and is still
+    walked.
+  * The visit is read before the `dV >= 1` clip. This matches the baseline engine
+    (`engine.py:1608, 1633-1639`).
+* **`_check_finite`** runs right after the initial pass, before the covariance. It is exempt when
+  any node's initial exits or continuation hold a NaN, matching #986's fit-wide `nan_jump`. It
+  counts node rows whose parts or start are not finite. `DataError` is a `ValueError`
+  (`exceptions.py:165`). So `test_x70_agreement_needs_the_guard` still catches its mutation, now
+  through the refusal.
+* **Mutations run independently** (`mut.py`, the new module each time). Each is caught:
+
+  | mutation | tests that fail |
+  | --- | --- |
+  | M1b, no shift | W1, W1s, W2, W1b, W3, E2 |
+  | M1c, factor from the deaths only | W1, W1s, W2, E2 |
+  | M2a, `f <= 0` | W1c, `underflow_cells` |
+  | M2b, no certain mask | W1c, E1 ×6, E2, `underflow_cells` |
+  | M2c, mask not accumulated | W1c, E1 ×6, E2, `underflow_cells` |
+  | M3, bins' recurrence dropped | W1b |
+  | M4, chained indexing | W1, W1s, W2, W3 |
+  | M5, the next target's quotient written | W1, W1s, W2, W3, E2 |
+  | M6, `_check_finite` call deleted | NaN-treatment and infinite-censoring tests |
+  | M7, infinite raise disabled | infinite cause and infinite visit tests |
+  | M7b, visit read deleted | infinite visit test |
+
+  Each witness also asserts its own precondition, and that the frozen main copy misses the exact
+  value by more than 0.01 (W1s: more than 1e-6 relative). So "fails on main" is checked inside the
+  module.
+* **Targeted tests** (all pass):
+  * the new module and `test_cox_clone.py`: 25;
+  * `test_continuous_longitudinal_exact.py`, `test_continuous_longitudinal.py`,
+    `test_planned_fits_longitudinal.py`, `test_cox_blocks.py`, `test_cox_entry.py`: 178;
+  * `test_test_tiers.py`, `test_study_provenance.py`, `test_docs_map.py`: 232.
+
+  `ruff check` is clean on the changed files.
+* **CI tier and budget.**
+  * Neither new test module imports `tests.studies`, so neither needs a `tests/tiers.py` entry, and
+    `test_test_tiers` passes.
+  * The new module ran in 28 s serially here (W3 takes 22 s), within `unit_seconds` 1500. It sets
+    an `xdist_group`.
+* **Removing the shared-test workaround is justified.** `keep_type` in
+  `test_planned_fits_longitudinal.py` existed only because `_clone` rebuilt a plain `CoxHazard`.
+  The counting class `_cox()` (`:473-486`) is a `CoxHazard` subclass with a `fit` override. The new
+  `_clone` keeps the type, and the continuous-preview test passes without the patch.
+* **Docs and docstrings.**
+  * The module docstring, `CERTAIN_EXIT`'s comment, the `_Parts` comment and the record field
+    docstring are updated.
+  * The technical-reference section and its two refusal rows are updated.
+  * The `index.md` evidence cell, the `continuous-time-survival.md` sentence and the user-guide
+    sentence are updated.
+  * The prose reads per the rules. The PR body reports that `docs_impact` passes and the `-W`
+    Sphinx build succeeds, and I did not rerun either.
+* **Point (c): the share excludes the bins.** This is acceptable and is stated in the field
+  docstring. The bins need 18 or more target times, and the continuation is not on `base`.
+* **The `_clone` change does not move a committed result.** For a plain `CoxHazard` or
+  `StratifiedNelsonAalen` the copy holds the same settings, and library members are never fitted in
+  place. The A/B identity below covers the longitudinal study.
+
+## Majors
+
+**1. The replay's probe measured 12 of the 110 fits (point (b)), and the PR body says otherwise.**
+* **The data.** In `replay-longitudinal/{A,B}/probe.csv`:
+  * 103 of 110 fits on A and 102 on B read `calls = 0`.
+  * Only 12 fits are probed on either side, and 3 on both.
+  * None of the 30 secondary fits (`mechanism_correct`, `outcome_correct`, `both_wrong`) is
+    probed on either side.
+
+  Where both sides probed a fit (`day_cf` r0, r82, r164), the readings agree exactly.
+* **The cause.** `run` is started as `python -m tests.studies.continuous_longitudinal_underflow_replay`,
+  so `refit` and `_install_probe` live in `__main__`. joblib's loky backend cloudpickles them
+  *by value* to each worker, with a fresh copy of the module global `_PROBE` per task.
+  * The first task in a worker installs the wrapper around `node_curves`, and that wrapper closes
+    over the first task's `_PROBE`.
+  * Every later task in that worker finds the wrapper already installed (`_replay_probe`), then
+    resets and reads its own copy, which nothing increments.
+  * So only the first fit per worker, plus fits after a worker restart, are counted.
+
+  `pk.py` reproduces it in eight lines: one worker, eight tasks, counts `5, 0, 0, 0, 0, 0, 0, 0`.
+* **What it weakens.** The result-neutrality evidence stands: 110 fits are identical in every
+  estimate and standard error at `rtol 0`, and that comparison does not use the probe. What is
+  missing is settlement 1's instrumentation, the recorded margin on every replayed fit. The PR
+  body's "the probe read no evaluation in 9 fits on one side or the other, but every fit is probed
+  on at least one side" is false. "0 deep cells … on both sides" covers 12 fits, not 110. The
+  smallest survivals read (2.4e-12 at `cont_cf` r902, 7.9e-7 at `day_cf` r82) are valid for those
+  fits and still about 238 orders of magnitude from the threshold.
+* **Fix.**
+  * Keep the counter where every task shares it. For example, `main` can call `run` on the module
+    imported by name (`from tests.studies import continuous_longitudinal_underflow_replay as m`),
+    so that loky pickles `refit` by reference. Or the wrapper can read its counts from an attribute
+    on the targeting module.
+  * Make `run` (or `compare`) fail when any fit reads `calls == 0`.
+  * Rerun the probe. One side is enough: the two sides are bit-identical, so they evaluate the same
+    states. That is about 30 minutes on 4 workers.
+  * Correct the PR body's sentence and numbers.
+
+**2. `cox._clone` drops a subclass's private constructor state (point (a)).**
+* **What happens.** The new `_clone` copies the instance and deletes every attribute whose name
+  starts or ends with `_`, treating all of them as fitted state. It never re-runs `__init__`.
+  `clone.py` shows two outcomes:
+  * A subclass that sets `self._scale = scale` in `__init__`, with a class default `_scale = 1.0`,
+    clones to `_scale == 1.0`. That is a **silently wrong learner**.
+  * Without the class default, the clone has no `_factor`, so its fit or prediction fails. A
+    name-mangled `self.__k` is lost the same way.
+* **How sklearn differs.** `sklearn.base.clone` rebuilds through `__init__` from the constructor's
+  parameters (`get_params`), so state derived in `__init__` is recomputed, and a parameter that is
+  not stored under its own name is an error, not a silent default.
+* **The docs.** They now promise that "a subclass of either model … is fitted as that subclass"
+  (user guide, `continuous-time-survival.md`). A non-sklearn-style learner is unaffected: it goes
+  through `sklearn.clone` as on main, and fails where it failed before.
+* **Fix.** Rebuild with the sklearn convention:
+  `type(learner)(**{p: getattr(learner, p) for p in <signature of type(learner).__init__>})`.
+  Raise a clear `TypeError` that names the rule (store each `__init__` argument under its own
+  name) when an attribute is missing or the signature takes `*args`/`**kwargs`.
+  * For `CoxHazard(terms, penalty)` and `StratifiedNelsonAalen(by)` this is exactly main's rebuild,
+    so plain learners stay identical. The tests' `_DoubledCox(tag)`, `_WeightedCox` and
+    `_DoubledNelsonAalen` all follow the convention.
+  * Add a witness with a private attribute derived in `__init__`. It fails under the current
+    copy-and-strip and passes under the rebuild.
+  * This also removes two smaller issues of copy-and-strip. `copy.copy` shares mutable settings with
+    the original. A fitted attribute named without an underscore (`_WeightedCox.weighted`) survives
+    a clone of a fitted learner.
+
+## Minors
+
+1. **Point (d): the NaN-jump exemption is right but regime-wide.** A NaN in any node's initial
+   exits or continuation disables the check for the whole regime. That matches #986 and keeps
+   today's behaviour for that fit, so it never refuses a fit that should walk. Without a NaN input,
+   a non-finite part or start can come only from a non-finite learner output reaching the slot
+   weight or the continuation. With the recurrence, `values` is finite from finite exits. Say in
+   `_check_finite`'s docstring that the exemption is regime-wide. The current text, "A NaN hazard
+   jump … is walked", reads as per-node.
+2. **The visit refusal is slightly broader than main's behaviour.** An infinite visit jump that
+   appears only at the grid's last time used to be clipped to 1 or 1 − δ and walked finitely. It is
+   now refused, because `np.isinf(dV)` is read before the clip. This is the baseline engine's rule
+   and a learner overflow, and no committed result holds one (the replay is identical). Add one line
+   to the "What is refused" row saying it applies to the visit hazard before the scheduled-visit
+   bound.
+3. **The PR body's runtime.** It says the new module's engine tests take about 85 s. Here they took
+   about 27 s serially, and 37 s for the module under `-n 4` together with `test_cox_clone.py`. State
+   the machine, or report the measured range.
+
+## Nits
+
+1. `test_x70_agreement_needs_the_guard` now catches its NaN mutation through the new `DataError`,
+   since `DataError` subclasses `ValueError`, instead of through NaN outputs. The detection still
+   holds. Its docstring could say that a NaN `Z` is now refused at the initial pass.
+2. `compare` prints only the sums of the probe columns, which is how major 1 went unseen. Also
+   print the count of fits with `calls == 0`.
