@@ -1438,3 +1438,11 @@ Timing is in 2.2's table.
 | m-c3-2, ties break "same flags" | stop on 20 strict exceedances; a stopped node reports `(20 + E_L)/L`; the derivation now holds under ties, and the `>=` counterexample is stated (2.4). T5(i) gains the indicator-basis tie case and the `>=` mutation on a constructed tie stream |
 | n-c3-1, "parametric bootstrap" | renamed "plug-in redraw null from the fitted mechanism (no refit)" throughout, with why a refitting bootstrap differs (overview, 2.4, 2.5, 6.2) |
 | n-c3-2, survival IPSI | R-C11 restricted to end-of-study IPSI fits; T1's uncensored survival case decides in the code step whether it extends (1.2, 1.3, T1) |
+
+## Declaration addendum (after pilot review, 2026-12-03)
+
+- PILOT_RECORD filled from the pilot at 712deb24 (cleverly-tmle 1fa0486e3): c3=20, c4=32, G4s on P-ok-SDR, g10=0.9976, separations G2 40/40 vs 0/40, G5 40/40 vs 1/40, G7 40/40 vs 14/40, G9 40/40 vs 0/40.
+- A P-ok-SL entry failure leaves G4a, G5 and G10 unchanged; the docs then describe P-ok-SL as an adaptive regression whose reported SE falls short on most fits, and never call its ladder rate a false-reading rate on a valid pipeline (pilot review P1).
+- A printed, ungated 0.7-rung ladder line on P-ok (`c4_ok`, 200 data sets) gives the docs a valid pipeline's ladder rate.
+- The family table reads the 172-of-200 floor for G2, G5, G7 and G9 (product 0.9686; pilot review P2).
+- P-dok is labelled "a valid estimate and an inexact hazard density".
