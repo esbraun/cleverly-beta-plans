@@ -244,3 +244,146 @@ The manifest will stamp new module hashes over the reused primary. This is resul
 | N1 | Evidence page's outcome row says four models (coordinator, `12405ff5`). The remaining prose, tables and grid rows stay with the row thread after the run | cleverly-tmle `12405ff5`; brief "Finish" 6 |
 | N2 | Plan 5.4 cost line now reads about 0.5 CPU-hours at a measured 0.025 s per fit | `plan.md` 5.4 |
 | N3 | No action: result-neutral, no provenance row | — |
+
+## Repeat review (2026-12-03)
+
+Reviewed: `brief-slope-regen.md` rev 2 and cleverly-tmle `12405ff5`, from a throwaway worktree of
+that commit with the repository's `.venv` (Python 3.13.14, numpy 2.5.4, scipy 1.18.1, pandas 3.1.1,
+scikit-learn 1.9.1, pyarrow 26.0.1). The git commands ran against a local bare remote with a fake
+scratch of real checkpoint files. No data file was printed.
+
+### Verdict: fix then run
+
+The science is unchanged and every gate still passes. S1, S3, S4, M1, M3 and M4 are resolved, and
+S2 is resolved for a fresh machine. One blocker remains: the finish step's exact change set is
+false on this image, so a runner that follows the brief stops after the full run and commits
+nothing. Two should-fixes make the resume path and the shell variables safe. Each fix is an edit
+to the brief only. No code change and no new commit are needed.
+
+Counts: 1 blocker, 2 should-fix, 2 minor, 2 nits.
+
+### Status of S1 to S4 and M1 to M4
+
+| id | status | evidence |
+| --- | --- | --- |
+| S1 | resolved | `CONFIGURATION["fit"]` and the module docstring say four models, K = 4, at `12405ff5`. The evidence page's outcome row also says four. Commit `82af435c`, which lies between, drops only an unread `Bands.finding` field in `sensitivity/_balance_bands.py`, which the slope fit does not use. `12405ff5` is on `origin` (ls-remote), and neither run branch exists there yet |
+| S2 | resolved, with a caveat (S6 below) | Dry run: the first push creates the checkpoint branch from the run branch. A second push fast-forwards. A restore from a fresh clone recreates the worktree, untars `checkpoints/` and `_key.json` into the recorded path, and a push after the restore fast-forwards again. The scratch path is `runs_root()/slug/digest(key)[:12]`, and the key holds the declaration, `git_state()`, sizes and versions, so the path matches on the same image and HEAD |
+| S3 | resolved | `kill -0` reads the pid file. A real 30-replicate run wrote one `.pkl.gz` per law and replicate (210 for 7 laws × 30), so the count runs to 70,000 |
+| S4 | resolved | Finish runs in the main tree after exit. The run writes 7 files to `$O`: the probe wrote 4, and the property phase adds 3. Spool files go to the scratch, not to `$O`, so `cp $O/*` meets no directory |
+| M1 | resolved | Recomputed from the committed `property-replicates.parquet`: coverage at 2.2414 reproduces the committed `coverage` exactly, and at 2.4977 it matches the brief's values to 4 decimals. The prop-only lower bounds (slope − c·SE > 0 and the interval excludes 1) also match. No replicate lies within 1e-6 of the critical value (11 lie within 1e-3), so the tolerance of 0.0002 is ample. The script runs: on the committed rows it FAILs the 5 `warning_rate` cells and passes the 2 power cells, which cannot witness the change. A refit of replicates 0 to 29 of all 7 laws at `12405ff5` matches the committed estimates to 1.8e-15. Its `covered` column agrees with the 2.4977 interval on all 210 rows, and it lost 3 warnings and gained none |
+| M2 | **not resolved** | The form is fixed, but the content is false on this image. See B1 |
+| M3 | resolved | Stated under "After a machine restart" |
+| M4 | resolved | One checkpoint compresses to about 254 bytes in the tarball, so 70,000 make about 18 MB. That is below GitHub's 100 MB file limit and practical as one REST blob |
+
+### B1 (blocker): finish step 3 rejects a correct run
+
+- **Evidence.** At `12405ff5` I ran `regenerate --reuse-subject --primary-only --jobs 4` into a
+  scratch `--output` (9 s). This writes the four primary files that the full run writes before its
+  property phase.
+  - `summary.csv` and `equivalence.csv` are byte-identical.
+  - `replicates.parquet` differs only in its footer. The table is equal
+    (`pq.read_table(...).equals` is True), but `created_by` reads `parquet-cpp-arrow version 26.0.1`
+    where the committed file reads 25.0.0.
+  - `performance-tests.csv` differs in the last digit of a few floats (for example
+    `0.0017486681419985513` against `0.001748668141998551`). The committed run used Python 3.11.13,
+    numpy 2.4.6, scipy 1.17.1 and pandas 3.0.5.
+- **Why it blocks.** Step 3 requires exactly three changed files and names `replicates.parquet`
+  and `performance-tests.csv` as stop cases. The runner will finish the 70,000 fits, see five
+  changed files, stop, and commit nothing.
+- **Do not revert the two files.** `write_manifest` records the raw sha256 of each file as
+  written (the committed `replicates.parquet` hashes to its manifest entry byte for byte). The
+  new manifest will therefore name the new bytes, and all five files must be committed together.
+- **Fix.** Expect up to five changed files. `manifest.json`, `properties.csv` and
+  `property-replicates.parquet` must change. `replicates.parquet` and `performance-tests.csv` may
+  change only as the check below allows. `summary.csv` and `equivalence.csv` must not change. Any
+  new file, a failure file among them, still means stop. Insert this check before the witness. I
+  ran it on the probe's files, where it printed PASS. As a mutation control, I added 1e-6 to one
+  `bias` value, and it printed FAIL.
+
+  ```bash
+  .venv/bin/python - <<'EOF'
+  import io, subprocess
+  import numpy as np, pandas as pd, pyarrow.parquet as pq
+  d = "tests/canonical/calibration_slope_warning/"
+  def old(name):
+      return io.BytesIO(subprocess.run(["git", "show", f"HEAD:{d}{name}"], capture_output=True, check=True).stdout)
+  table = pq.read_table(old("replicates.parquet")).equals(pq.read_table(d + "replicates.parquet"))
+  a, b = pd.read_csv(old("performance-tests.csv")), pd.read_csv(d + "performance-tests.csv")
+  num = a.select_dtypes("number").columns
+  perf = (list(a.columns) == list(b.columns) and a.shape == b.shape
+          and a.drop(columns=num).equals(b.drop(columns=num))
+          and bool(np.allclose(a[num], b[num], rtol=1e-12, atol=1e-15, equal_nan=True)))
+  print("replicates.parquet same table:", table, "| performance-tests.csv same to rounding:", perf)
+  print("CHANGESET", "PASS" if table and perf else "FAIL")
+  EOF
+  ```
+
+### S5 (should-fix): a restart that keeps the repository breaks the restore and the push
+
+- **Evidence.** A restart wipes `/tmp` but can keep `/home/user/cleverly-tmle`, with its
+  `.git/worktrees` entry for `/tmp/x132-slope-ckpt`. In that case both the restore and the push
+  block's `git worktree add ... -B claude/x132-slope-regen-ckpt` fail with
+  `fatal: 'claude/x132-slope-regen-ckpt' is already used by worktree at '/tmp/x132-slope-ckpt'`
+  (reproduced). The brief then tells the runner to stop.
+- **Fix.** Run `git worktree prune` before each `git worktree add`, in the restore step and inside
+  the push block's `if [ ! -d $C ]` branch. With it, the restore and the next push succeeded in the
+  dry run. On a fresh clone the command does nothing.
+
+### S6 (should-fix): the blocks depend on shell variables that do not survive between calls
+
+- **Evidence.** In a Claude Code runner, environment variables do not persist from one Bash call
+  to the next, though `cd` does. The blocks share `J`, `O`, `S` and `C` and the thread exports.
+  - **Run.** If Setup and Run go in separate calls, the Run gets `--jobs --output`, and argparse
+    refuses it. Worse, `> $O.log` and `echo $! > $O.pid` then write `.log` and `.pid` into the
+    repository root. Neither name is gitignored, so the tree becomes dirty for the next attempt's
+    resume key.
+  - **Scratch line.** `S=$(grep -m1 '^run scratch:' ...)` run straight after the launch can come
+    back empty, because the line prints only after the imports. The keepalive then counts
+    `/checkpoints` silently as 0, and the push's `tar -C ""` fails.
+- **Fix.** Run Setup and Run in one call. Start every later block with
+  `O=/tmp/x132-slope/run-1; S=$(cat $O.scratch); C=/tmp/x132-slope-ckpt`, using `run-2` after a
+  restart. Write `$O.scratch` only once `grep -q '^run scratch:' $O.log` succeeds, and check
+  `test -n "$S"` before polling or pushing.
+
+### M5 (minor): tar exits 1 while the run writes
+
+- **Evidence.** Archiving a directory while files are renamed into it exits 1 with
+  `file changed as we read it` and `File removed before we read it` (reproduced). The archive is
+  still sound: each checkpoint is written to `.tmp` and moved into place with `os.replace`, so any
+  `.pkl.gz` in the archive is complete. The commit still runs, because the tar line is not
+  chained. A runner told to stop on errors may still stop here.
+- **Fix.** Add `--exclude='*.tmp' --exclude='*.started' --warning=no-file-changed --warning=no-file-removed` to the tar
+  command, and say that exit status 1 from tar during the run is expected.
+
+### M6 (minor): nothing checks that the 4 `fixed_band` controls did not move
+
+The brief states that their `rejected` values and verdicts are unchanged, but the witness reads only
+the `__rule` cells. Add a loop that compares `rejection_rate` and `passed` of the four
+`__fixed_band` rows with `git show HEAD:.../properties.csv`. It is cheap, and it fails if the run
+read the band through the new critical value.
+
+### N4 (nit): the docstring's line break
+
+The module docstring at `12405ff5` breaks after "``K = 4``).  The", which leaves a short line.
+This is cosmetic. Leave it until after the run: editing it now changes nothing in the results, but
+it costs a commit and a repoint.
+
+### N5 (nit): the first push's upstream
+
+`git worktree add -B claude/x132-slope-regen-ckpt origin/claude/x132-slope-regen` sets the
+checkpoint branch to track the run branch. This is harmless, because every push names
+`claude/x132-slope-regen-ckpt` explicitly, and the dry run's pushes landed on that branch.
+Add `--no-track` for tidiness.
+
+### Remediation of the repeat review (2026-12-03)
+
+| id | resolution | where |
+| --- | --- | --- |
+| B1 | Finish step 3 expects up to five changed files. Three must change; `replicates.parquet` and `performance-tests.csv` may change only as the reviewer's script allows, and are committed, never reverted; `summary.csv` and `equivalence.csv` must not change; any new file stops. The reviewer's script is inserted verbatim. Its dry run on the committed tree prints `CHANGESET PASS` | brief rev 3, "Finish" 3 |
+| S5 | `git worktree prune` runs before each `git worktree add`, both in the push block's first-time branch and in the restore | brief rev 3, "Checkpoint push", "After a machine restart" 1 |
+| S6 | Setup and Run form one block, run in one call. Every later block re-derives `O`, `S` and `C`. `$O.scratch` is written only after `grep -q '^run scratch:'` succeeds, and `test -n "$S"` guards the keepalive and the push | brief rev 3, "Shell variables", "Setup and Run", the scratch, keepalive and push blocks |
+| M5 | tar takes `--exclude='*.tmp' --exclude='*.started' --warning=no-file-changed --warning=no-file-removed`. The brief says exit 1 is expected while the run writes and exit 2 is an error | brief rev 3, "Checkpoint push" |
+| M6 | The witness script now also compares `rejection_rate` and `passed` of the 4 `__fixed_band` rows with `HEAD`'s `properties.csv` and prints `CONTROLS PASS`/`FAIL`. Its dry run on the committed rows finds 4 controls, prints `CONTROLS PASS`, and FAILs the 5 `warning_rate` witnesses | brief rev 3, "Finish" 4 |
+| N4 | Left until after the run, as advised | — |
+| N5 | The first push uses `git worktree add --no-track` | brief rev 3, "Checkpoint push" |
+| brief-p0 | Rev 2 for a partial rerun. Fixes applied: pid-file liveness in place of `pgrep`; the variables line repeated in each block; `worktree prune`; the checkpoint branch created only if absent and never reset; one tarball of the chunks with tar's exit 1 expected; an explicit fetch, worktree and untar restore; finish in the main tree after exit; a note to take the partial rerun's commit and branch from the row thread and never force-push | `brief-p0.md` rev 2 |
