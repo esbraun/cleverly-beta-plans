@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X139 (closed 2026-12-03)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 120 | X139 Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | thread cmsg_01SGEzGjUnRawkmyRzYxJfL9FnsDQdXCWiidXRzGU7PBYv (2026-12-03); plan rev 2.2 `rows/X139/plan.md` (PR A Cox gemm + guard + threads, PR B longitudinal blocks); PR A implemented and impl-reviewed on branch, 5.1 equivalence run pending | none | 5.1 + K1-K6, then open PR A |
+
+| rank | row | what it covers | closes when | depends on |
+| ---: | --- | --- | --- | --- |
+| S1 | X139 Cox hazard learner and continuous-time survival engines | O(n q^2) non-BLAS Cox Hessian (exact gemm form prototyped 36-140x), stale memory guard refusing fits about 100x early, serial nuisance fits, quadratic walk time, unchunked continuous-time longitudinal TMLE | blocker with a cheap exact fix; false refusals already hit n 5k-20k |
+
 ### X7 (closed 2026-12-03)
 
 | order | row | status | owner | next step |

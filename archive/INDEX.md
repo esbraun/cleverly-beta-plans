@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-03 | X139 | Cox hazard learner and continuous-time survival engines at 1M rows (scaling review 2026-12-03) | #992, #994 | a6e87fa |
 | 2026-12-03 | X7 | Two-phase and outcome-dependent sampling | #985 | 3f90bc5 |
 | 2026-12-03 | X91 | survival targets on as many shipped estimators as possible | #984 | 3f90bc5 |
 | 2026-12-02 | X99 | History-dependent treatment effects by targeted estimation: (a) a targeted estimator of the blip at node $t$ as a projection on declared history features, (b) its interval and registered study | #974 | c8ebe3b |
