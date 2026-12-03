@@ -131,3 +131,26 @@ The change moves every fit, so all four shards restart from scratch under runner
 (0e860c6f) are kept as the record of the stopped run and are not merged. The pilot's declared
 values stay as they are. The wider bound only rescales Y before the logistic fluctuation, the
 slope readings are scale-free, and no gate reads Y on its own scale.
+
+## 12-03: Part D implementation, reviews and screen brief
+
+- Code is on cleverly-tmle `claude/project-thread-vt4nh2-d` at 42ffad197c. It holds the PR D1
+  library code, the review fixes and the `learner-assessment-families` study harness.
+- Reviews: implementation reviews D1 and D2 (plans branches -d-impl1 and -d-impl2) and study
+  review D (rows/X130/study-review-D.md on -d-impl2). Every finding is fixed.
+- Correction to plan-D 2.7, found while fixing D2-m5: on a `replicate_variance="refit"` fit,
+  `plugin_std_error` is the refitted replicate SE, not the linearized SE. Drift, the gap and the
+  swaps now read the linearized SE of the fit's own curve (`_unit_se`), and
+  `LearnerAssessment.std_error` still reports the fit's own SE.
+- Measured cost: about 55 CPU-h for the declared run with a candidate, 10 for the pilot and 0.4 for
+  the screen. The plan budgeted 105 and 20.5 because it charged full-size ladder refits and the
+  80-refit drift cap. Restate the cost from `pilot_verdicts()["declared_cpu_hours"]` after the
+  screen.
+- Next: the screen runner (runner-brief-D-screen.md, branches -d-screen-base and -d-screen-run).
+  Then fill `SCREEN_RECORD`, write the pilot brief (5 shards of about 2 CPU-h each), run the
+  pilot, fill `PILOT_RECORD`, and run the declared run.
+- Still open:
+  - about 29 docs_impact pages, including mediation, blip, the continuous-time pages and the
+    refutation ladder section;
+  - unjudged prose findings at nuisance-learners.md:345 and refutation.md:72;
+  - the Q8 release-note text, which goes in the PR body.
