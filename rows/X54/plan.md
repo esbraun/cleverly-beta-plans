@@ -1234,7 +1234,14 @@ catches it.
   estimated at `"auto"`, and the five-covariate known and estimated configurations on the unequal
   binary laws, as part (k)), fold-evaluated `TMLE` (known, estimated; equal-size laws only, and ATT
   and ATC on `equal10_crd` only, the one law that admits them), declared-mechanism foldwise
-  `DRTMLE` (`DRTMLE_G_BOUNDS`). Fits are `few_cluster_floor_tmle.point_result`'s, with the
+  `DRTMLE` (`DRTMLE_G_BOUNDS`, 0.01 on every law). On the V laws a row's exact propensity falls
+  outside [0.01, 0.99] on up to about 1% of draws at 39 clusters, which the package refuses for a
+  known mechanism; such a draw is replaced for the `DRTMLE` fits only (a `positivity` sub-stream,
+  each replacement recorded), so the `drtmle_known` cells on these laws read the law conditional
+  on every propensity lying in the bounds. The truth shift is of the order of the excluded mass
+  (under 1e-4 per row) and is ignored; the evidence page states the condition. Loosening the
+  bound instead is not an option: it also sets a reduced regression's truncation and inflated the
+  standard error by 1.2 to 1.7 times (re-review finding 1). Fits are `few_cluster_floor_tmle.point_result`'s, with the
   learned-rule fit's outcome learner overridden by its declared arm.
 - **Transfer checks.** The ATE, `ey0` and `ey1` of every configuration are gated on every new
   binary law (`equal10_share`, `unequal_share`, `equal10_crd`), at every count of the family's
