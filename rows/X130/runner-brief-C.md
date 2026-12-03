@@ -277,9 +277,9 @@ The declared property smoke (`--property-smoke 0.005`) was run at `1fa0486e3` th
 shared driver's property step. It used the `smoke` stream, at least two data sets per cell, and
 one injected failure.
 
-- It fitted 300 property keys in one process (one of them the injected failure), and wrote `properties.csv`, `printed.csv`, the row
-  file, the three failure files, `timings.csv`, and two primary fits on the `smoke_primary`
-  stream (both covered).
+- It fitted 300 property keys in one process, one of them the injected failure. It wrote
+  `properties.csv`, `printed.csv`, the row file, the three failure files and `timings.csv`, and
+  ran two primary fits on the `smoke_primary` stream (both covered).
 - The injected failure on the first P-ok history key was accounted: P-ok's history cells, left
   with one data set, were set aside as "bound exceeded", and `FAILURE_BOUND = 0` turned the
   family's gated rows red, as declared.
