@@ -1,0 +1,22 @@
+walk=False c=   6 G=   6 steps 0/0 halv 0/0 rel parts 1.1e-17 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.003s vs dense 0.001s
+walk=False c=  30 G=  30 steps 0/0 halv 0/0 rel parts 4.5e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.029s vs dense 0.013s
+walk=False c= 100 G= 100 steps 0/0 halv 0/0 rel parts 2.6e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.105s vs dense 0.045s
+walk=False c= 295 G= 295 steps 0/0 halv 0/0 rel parts 3.6e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.538s vs dense 0.141s
+walk=False c= 581 G= 581 steps 0/0 halv 0/0 rel parts 5.9e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 1.107s vs dense 0.225s
+walk=False c=1500 G=  25 steps 0/0 halv 0/0 rel parts 5.6e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.376s vs dense 0.988s
+walk=True  c=   6 G=   6 steps 2/2 halv 3/3 rel parts 1.6e-16 start 5.6e-17 exits 6.0e-16 lam 0.0e+00  time 0.011s vs dense 0.018s
+walk=True  c=  30 G=  30 steps 9/9 halv 9/9 rel parts 4.5e-16 start 1.7e-16 exits 1.5e-15 lam 3.8e-15  time 0.533s vs dense 0.635s
+walk=True  c= 100 G= 100 steps 10/10 halv 10/10 rel parts 6.0e-16 start 5.6e-17 exits 4.7e-16 lam 1.3e-15  time 2.683s vs dense 2.545s
+walk=True  c= 295 G= 295 steps 5/5 halv 8/8 rel parts 5.6e-16 start 5.6e-17 exits 6.5e-16 lam 8.8e-16  time 5.969s vs dense 4.057s
+walk=True  c= 581 G= 581 steps 4/4 halv 6/6 rel parts 4.1e-16 start 5.6e-17 exits 6.4e-16 lam 8.6e-16  time 9.367s vs dense 6.605s
+walk=True  c=1500 G=  26 steps 3/3 halv 8/8 rel parts 4.6e-16 start 5.6e-17 exits 5.0e-16 lam 9.9e-16  time 0.445s vs dense 16.944s
+walk=False c=  13 G=  13 steps 0/0 halv 0/0 rel parts 2.0e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.004s vs dense 0.002s
+walk=False c=  63 G=  63 steps 0/0 halv 0/0 rel parts 6.5e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.041s vs dense 0.028s
+walk=False c= 184 G= 184 steps 0/0 halv 0/0 rel parts 2.4e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.125s vs dense 0.073s
+walk=False c= 475 G= 475 steps 0/0 halv 0/0 rel parts 4.3e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.456s vs dense 0.198s
+walk=False c=1500 G=  24 steps 0/0 halv 0/0 rel parts 7.0e-16 start 0.0e+00 exits 0.0e+00 lam 0.0e+00  time 0.290s vs dense 0.703s
+walk=True  c=  13 G=  13 steps 16/16 halv 20/20 rel parts 3.3e-16 start 8.3e-17 exits 9.6e-16 lam 0.0e+00  time 0.123s vs dense 0.110s
+walk=True  c=  63 G=  63 steps 13/13 halv 16/16 rel parts 5.4e-16 start 8.3e-17 exits 9.8e-16 lam 1.6e-15  time 1.757s vs dense 2.094s
+walk=True  c= 184 G= 184 steps 1/1 halv 2/2 rel parts 1.5e-16 start 5.6e-17 exits 2.2e-16 lam 4.2e-16  time 0.686s vs dense 0.758s
+walk=True  c= 475 G= 475 steps 2/2 halv 5/5 rel parts 4.3e-16 start 8.3e-17 exits 3.9e-16 lam 6.3e-16  time 4.690s vs dense 2.822s
+walk=True  c=1500 G=  24 steps 2/2 halv 5/5 rel parts 5.6e-16 start 1.1e-16 exits 6.5e-16 lam 1.3e-15  time 0.373s vs dense 13.638s

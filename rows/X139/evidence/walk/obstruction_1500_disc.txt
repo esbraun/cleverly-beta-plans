@@ -1,0 +1,22 @@
+== windows and active grid ==
+c=    6 M=2965 window/cM=0.101 active-times=63 (0.021) active-in-window/cM=0.015
+c=   30 M=2965 window/cM=0.249 active-times=1585 (0.535) active-in-window/cM=0.224
+c=  100 M=2965 window/cM=0.298 active-times=2338 (0.789) active-in-window/cM=0.269
+c=  295 M=2965 window/cM=0.404 active-times=2570 (0.867) active-in-window/cM=0.367
+c=  581 M=2965 window/cM=0.646 active-times=2739 (0.924) active-in-window/cM=0.593
+c= 1500 M=2965 window/cM=1.000 active-times=2740 (0.924) active-in-window/cM=0.924
+c=   13 M=2965 window/cM=0.234 active-times=319 (0.108) active-in-window/cM=0.038
+c=   63 M=2965 window/cM=0.314 active-times=2412 (0.813) active-in-window/cM=0.271
+c=  184 M=2965 window/cM=0.454 active-times=2634 (0.888) active-in-window/cM=0.399
+c=  475 M=2965 window/cM=0.685 active-times=2682 (0.905) active-in-window/cM=0.612
+c= 1500 M=2965 window/cM=1.000 active-times=2685 (0.906) active-in-window/cM=0.906
+all nodes: window 0.835, active in window 0.761
+== numerical rank, largest node (continuous covariates) ==
+initial  log S            (c=1500, cols=2965): rank@1e-12=   7 rank@1e-15=   9
+initial  Z^0              (c=1500, cols=2965): rank@1e-12=  18 rank@1e-15=  23
+initial  lam cause0 bin1  (c=1500, cols=2268): rank@1e-12=   5 rank@1e-15=  19
+targeted log S            (c=1500, cols=2965): rank@1e-12=  17 rank@1e-15=  23
+targeted Z^0              (c=1500, cols=2965): rank@1e-12=  18 rank@1e-15=  23
+targeted lam cause0 bin1  (c=1500, cols=2268): rank@1e-12=  11 rank@1e-15=  24
+tilt log-odds increment, cause 0: rank@1e-12=19 rank@1e-15=24; sv[0..10]/sv0 = [1.0e+00 1.5e-02 4.2e-03 6.7e-04 8.8e-05 1.7e-05 5.4e-06 1.6e-06 4.9e-07
+ 2.2e-07]

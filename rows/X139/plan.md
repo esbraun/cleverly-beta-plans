@@ -1,6 +1,6 @@
 # X139 plan: Cox hazard learner and continuous-time survival engines at 1M rows
 
-Rev 2.2, 2026-12-03 (reviews: `plan-review.md` rev 1, `plan-review-2.md` rev 2, `plan-review-3.md` rev 2.1; remediation in section 10). Base: cleverly-tmle main `628f4134`. Comparison plan under the
+Rev 3.2, 2026-12-03 (rev 3 adds PR B, section 11, revised twice after `plan-review-4.md`; reviews: `plan-review.md` rev 1, `plan-review-2.md` rev 2, `plan-review-3.md` rev 2.1; remediation in section 10). Base: cleverly-tmle main `628f4134`. Comparison plan under the
 [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md).
 Evidence: [survival.md](../../external-review/scaling-review-2026-12-03/survival.md) (C-1 to C-6,
 m-2, m-3), [scope.md](scope.md).
@@ -136,7 +136,8 @@ counts) can flip on a knife edge; 5.1 measures that on the registered studies be
     so no `(M, q)` temporary beyond `Zbar`.
   - `H` from compensated prefix sums of `d/S0` (2), clamped at zero.
   - `A` accumulated as `syrk(sqrt(r H) * Z_block)` over fixed row blocks (exactly symmetric, half
-    the flops; `scipy.linalg.blas.dsyrk`, upper triangle mirrored).
+    the flops; NumPy's `block.T @ block` rank-k update, upper triangle mirrored; review A3/A4: SciPy's
+    `dsyrk` wrapper copied each block holding the GIL, so threaded fits barely overlapped).
   - The block size is the constant `_BLOCK_BYTES`, never budget-derived.
 - `partial_log_likelihood` builds the standardised design a block of rows at a time
   (`_standardized_eta`), so `select_hazard`'s two likelihood calls per member and fold on the outer
@@ -433,3 +434,250 @@ files; `_memory.py` is shared with no open branch.
 | m2 | BLAS setting per arm stated; 5.1 pinned to one thread; K3/K5 report pinned and shipped defaults; single-threaded syrk timed at 1e6 |
 | m3 | `carry` copied, so two blocks at most (`COX_BLOCKS = 2` holds) |
 | nits | stale comment fixed; A4 names `for_blocks`; N3's extended-precision test skips where `longdouble` is double |
+
+## 11. Rev 3.1: PR B, the continuous-time longitudinal engine
+
+Inputs: [pr-b-exploration.md](pr-b-exploration.md) (data flow, arrays, measurements; refs `L`,
+`T`, `N`, `M`, `C` as there: `C` = `_chunked.py`) and [design-walk.md](design-walk.md) (Q1
+answer). Review: [plan-review-4.md](plan-review-4.md) (rev 3, REVISE); remediation in 11.8. PR A's
+guard (A7) already refuses the fits that cannot fit; PR B makes them fit.
+
+### 11.1 What PR B can and cannot change
+
+The fit's cost is about 5 us per (row, grid-time) cell per regime and about 1.65 n M cells
+(`design-walk.md` 6). M is the pooled grid of distinct event, visit and horizon times, so on
+continuous times M is about 2n and cost is quadratic in n; on day-resolution times M is bounded
+(10 years: 3,653) and cost is linear in n. Q1's answer (`design-walk.md` 2.3, 10): no exact
+factorised walk exists (the product-limit survival is not finitely separable and the tilt puts the
+continuation value into the exponent). PR B therefore makes memory independent of n x M
+(streamed blocks), removes the continuation evaluation's `(cU, d)` repeat, and documents C-1's
+exponent as the estimator's cost on its grid.
+
+Out (decided 2026-12-03, row thread; Eric told in the thread): the class engine
+(`design-walk.md` 2.5; about 2.5x on discrete designs only); the prefix-sum score (its purpose
+went with the class engine, and at M 2e6 it loses accuracy, review M3); row windows (0.835 of the
+cells; needs re-basing every grid-indexed field and changes which rows share a pairwise sum,
+review M2); the active grid and a compiled kernel (`design-walk.md` 6.2, 6.4). All stay recorded
+options in `design-walk.md`. Q1 closes with this section.
+
+### 11.2 Exactness rule
+
+- **Across settings, bitwise.** Every fit's record (psi, SE, influence curves, steps, halvings,
+  `floor_cells`, bounded counts, warnings) is bit for bit the same for every `resident` count,
+  budget and `n_jobs`. This needs one row partition per node that depends on the node's
+  dimensions only: today's `_blocks` rule (T:461, `NODE_CELLS // max(P M E, P U B J)` rows), used
+  for building, walking and committing. Every per-row number is computed by the same call on the
+  same rows whether its block is kept or rebuilt.
+- **Against today, rounding.** Building per block instead of per node changes the last bits of
+  learner predictions (`X @ b` and sklearn `predict_proba` on row subsets, measured in review X1;
+  `cox.py:620-623`). To keep this small and to keep the shipped hazards bitwise to today: per
+  node, each fold's `CoxHazard` keeps one scale per row from one whole-node call and one baseline
+  (C2's `HazardSource`, C:1268, reused or mirrored), a `StratifiedNelsonAalen` keeps each row's cell
+  and the cell curves; the hazards of a block are then `scale[rows, None] * base[None]`
+  elementwise, bitwise equal to today's whole-node product. Each kept factor comes from exactly
+  today's call rows: the factual visit hazard on its non-follower subset, every hazard per fold
+  group under cross-fitting (review m-a). `_prefix` and `_past_cap` take `hazard_factors` once per
+  fold over today's rows (all segment rows; `chosen` per target time) and block only `scale *
+  base` and the reductions (review N2). Other learners predict per block. The
+  continuation linear path (B1) computes `a_i` for the whole node in one call. What remains moves
+  results at rounding level and goes through 11.6's equivalence check.
+
+### 11.3 Parts
+
+- **B1. Continuation evaluation without the repeat** (`L:1240-1267`, `N:662-685`).
+  - Generic path, any learner: per block of the node partition, and within it per slice of
+    visit-grid times so one call stacks at most `NODE_CELLS` features rows (review m4); builds the
+    slice's repeat, calls `hazards`, writes its `(J, c_blk, U_slice, B)` slice; the `u <= entry`
+    zeroing (L:1266) per block. Calls are per slice, so the per-call overhead grows with the slices
+    (logged with the cell counts).
+  - Linear path, when every model of the `ContinuationModel` is linear-logistic or a float: a
+    `_SoftLogistic` member with its `LogisticRegression` (both the unpenalised and the L1 saga
+    member; a member that fell back to a constant, N:499-506, is a float), a float `0.0`/`1.0`
+    model, and `_ZeroContinuation` (L:1758) as a whole-model stand-in (zero hazards). The
+    `_DefaultContinuation` selection resolves to its chosen member first. The member's
+    probability is `expit(logit)` with `logit = a_i + g_m + e_b + b0`: `a_i = x_i . (w_x / s_x)`
+    (whole node, one call), `g_m = u_m w_u / s_u`, `e_b = w_b / s_b`, `b0 = b - mu . (w / s)`
+    (the scaler folded in), then the same clip to [0, 1], the live-bin mask (`bins > u`,
+    N:582) and the `taken` chain as `hazards`. A user learner, or any member that is not one of
+    these, takes the generic path. The models exposing the folded coefficients is a private
+    method on `_SoftLogistic`.
+- **B2. Streamed nodes** (the longitudinal analogue of C2's `_Walker`, C:570-800).
+  - *Plan per node.* A node plan gives the partition (11.2), a block builder (the code of
+    `_node_base` L:1130-1239 restricted to a block's rows, with the hazards from 11.2's kept
+    factors; the block's `at_risk`/`events` masks are built with it, as today, so `node_scores` is
+    unchanged), and B1's block continuation.
+  - *Sizing sweep.* Once per regime (shared by its initial and targeted passes, as today's bases
+    are) and once per cross-fit training pass, one sweep over the blocks computes the node's
+    cross-row terms (review N3):
+    the two `(M,)` vectors of `scheduled_visits` (L:282, ORed over blocks) and, in the same sweep,
+    `floor_cells` and the bounded flags (integer sums, counted here only, never on a rebuild,
+    review M1). The sweep's results are kept for the node in that regime (both passes) or
+    training pass (review m2); every block build reads the vector for the `dV` clip.
+  - *Kept blocks.* The first `resident` blocks keep their state (`exits`, `continuation`) for the
+    node's walk, written in place on acceptance (C2's `keep`, which avoids arena creep under
+    threads); kept blocks live for one node of one pass and are freed when the node ends
+    (review X2).
+  - *All kept.* The walk is today's `walk_node` loop: one trial per evaluation, the direction
+    computed once per accepted step and reused across halvings. It holds about five whole-node
+    state-sized arrays (state, direction, candidate, two tilt temporaries), so the guard admits
+    all-kept only when five states of the node fit (B6, review N1); otherwise the node streams
+    with one state per kept block. Reusing the direction is bitwise consistent with the streamed
+    path: the direction is the same per-block calls on the same state, and `tilt` is
+    elementwise.
+  - *Some block not kept.* Each pass visits every block in order: rebuild (or take the kept
+    state), replay the accepted steps one at a time in order with the same `node_direction` and
+    `tilt` calls (tilts are not merged: their composition is exact only to 1.2e-15), compute the
+    direction for the current `v`, evaluate a ladder of `LADDER` trial steps (the step and its
+    halves), and commit each rung's `parts`/`start` rows in row order. `_chunked.ladder_decision`
+    (C:250) consumes the rungs exactly as the dense loop takes its trials, so the accepted steps,
+    halvings and statistics equal the all-kept walk's. It is called with `halving_cap = 2 *
+    max_steps` and `min_step = MIN_STEP` (T's constant), every `Outcome` with `low=None` (no held
+    pairs), each rung judged by `score_of` on the full committed parts, and `history` appended on
+    an acceptance only; a fully rejected ladder with the loop condition still true starts another
+    pass from the same bits, as the dense inner loop does. A pass costs one rebuild, T replayed steps
+    (direction plus tilt, about 0.5 us per cell each), one direction and `LADDER` evaluations; the
+    measured cost goes in L2s.
+  - *Final state.* `soft_outcome` (T:406), `start` and `parts` of the accepted state are computed in
+    a final pass per block and committed in row order; nothing grid-sized survives the node.
+  - *Light record* (review m1): what later steps read is a `NodeRecord` per node: `units`,
+    `visits`, `slot`, `unit_weight`, the bounded counts, `parts`, `start`, `soft`, steps,
+    halvings, converged, standardized; `_fit_continuation`, `next_value`, `_influence` and `run`
+    read only these (`next_value` from the following node's `start` as today, the NaN rule for
+    non-followers unchanged, review m7).
+  - *Cross-fit training passes* (L:1584-1593) use the same plan with `walk=False`: one build and
+    one evaluation per block, then `soft` and the continuation fit; their bases are streamed too.
+  - *Threads.* Blocks of a pass run through `for_blocks` (C:80) with per-block commits in row order
+    and the learner lock for user learners, so results are independent of `n_jobs`.
+- **B5. `_prefix` blocked** (L:1097-1128): the `(R, M)` temporaries over a fixed row partition of
+  the segment rows, each reducing to `(R_blk,)`; the per-unit running product unchanged. `_past_cap`
+  (L:1701) calls the blocked `_prefix` and its `(chosen, M)` per-target temporaries are built per
+  block of the same partition (review m6).
+- **B6. Guard** (`M:747`). The prediction is the maximum over phases (nuisance, continuation fit,
+  each node's walk), not their sum; standing arrays are added to every phase. Counted terms
+  (review M4, m-b, m-e):
+  - nuisance phase: `_fit_cap`'s `X` `(R, d)`, `TX` `(V, d - 1)`, `by_baseline(TX)` `(V, 2d - 1)`,
+    the per-fold `X[train]` copies, the fitted models, and one fit's working set at a time (the
+    loop is serial) through `_memory.nuisance_bytes` (the Cox `COX_ROWS`/`COX_FIT` terms,
+    `select_hazard`'s inner-fold copies, `TREATMENT_FIT`);
+  - the continuation fit's stacked design `(c' B, d + 1 + B)` twice (N:494) at the largest
+    following node;
+  - per thread (`n_jobs`): one block of each built node array (B2's builder working set, today's
+    `_node_base` 14 equivalents per block), B1's generic slice (repeat, stack, scaler copy) or the
+    linear path's `(c_blk, U, B)` arrays, `_prefix`'s block, the walk's block temporaries
+    (today's `working`) and, when streaming, the replay's direction and tilt temporaries, the
+    ladder's `LADDER` candidates and their `(c, P)` parts and starts;
+  - the kept blocks of the largest node (per node and pass, so one node's at a time): five states
+    of the node when all-kept, one state per kept block when streaming (N1);
+  - the cross-fit training passes' streamed bases, the same working set as a walk without steps;
+  - the `(n, P)`, `(c, P)`, `(c, B, J)` arrays and the 11.2 kept factors (`(c,)` scales, baselines).
+  The guard admits the fit when everything but the kept blocks fits; it runs a node all-kept when
+  five node states fit in `RESIDENT_SHARE` (C:66) of what remains, and otherwise sets `resident` to
+  the single-state blocks that fit there, like C2. A log line names the
+  predicted cells, the predicted time (5 us x cells) and `resident` (nit).
+- **B7. Retention** (exploration 2.4a): `run` drops the initial pass's node states after the
+  covariance (keeping `NodeRecord`s and `curve0`); a node's grid-sized state is dropped once its
+  `NodeRecord` is made; a regime's objects are released before the next regime starts.
+- **B8. Docs**: `docs/technical-reference/continuous-time-longitudinal.md` gains a cost section
+  (about 1.65 n M cells per regime; M is the number of distinct event, visit and horizon times;
+  day-resolution times bound M; the measured rate; the streamed mode and `resident`), the user
+  guide one sentence and a link; the `n_jobs` text names the walk's blocks. New modules join
+  `tests/docs_map.py` and a test tier in `tests/tiers.py`; `python -m tests.docs_impact` runs
+  before the PR (review m8).
+
+Not changed: the nuisance fits, the estimator, grids, learners, seeds, folds.
+
+### 11.4 Theory
+
+- B1 linear path: for a standardised logistic model, `expit(((z - mu) / s) . w + b) =
+  expit(z . (w / s) + (b - mu . w / s))` with `z = [x, u, e_b]`; the one-hot bins and `u` are
+  columns of the same design, so the logit separates as `a_i + g_m + e_b + b0`. The rounding
+  difference against sklearn's `predict_proba` is bounded per cell by `p (1 - p) * delta`, where
+  `delta <= gamma_{d+4} * (sum_j |z_j w_j / s_j| + |mu . w / s| + |b|)` and `gamma_k = k eps /
+  (1 - k eps)`; the tests use twice this bound per cell (review M7), not a fixed tolerance.
+- B2: rows are independent given `v` and the step (exploration 3.1); a block's state after T
+  accepted steps is a function of its built rows and the accepted list; replaying with the same
+  calls gives the kept state bit for bit; `ladder_decision` reproduces the dense loop's choices
+  (proved for C2, C:250-317; the longitudinal loop has the same accept, halve and double rule,
+  T:629-660, checked in the implementation review).
+
+### 11.5 Tests
+
+Tolerances on `parts` against today are scaled per row by the row's sum of absolute terms
+(review m3). Fast-suite sizes only (review M6): n at most 300 under `tracemalloc`.
+
+1. B1 generic: per-slice calls against today's `_continuation_input` within rounding per cell,
+   bitwise across `resident` and `n_jobs`; a user `continuation_learner` path.
+   B1 linear: within the 11.4 bound of the generic path per cell, for both `_SoftLogistic`
+   members, a constant member, float `0.0`/`1.0` models, `_ZeroContinuation`, J = 2; the linear
+   path uses `scipy.special.expit`, the function sklearn calls. Mutation
+   controls, each of which must fail: the scaler's mean dropped from `b0`; the scale `s` not
+   divided; the live-bin mask dropped (witness: a row with `u` past a bin's end); `taken` not
+   carried (witness: J = 2 with a nonzero first cause); the `u <= entry` zeroing dropped
+   (witness: a visit-grid time before entry).
+2. B2: fits with `resident` all, half and none (forced through the guard's budget argument) and
+   `n_jobs` 1 and 4, in sample and cross-fit: the whole result record bitwise equal across them,
+   including `floor_cells` and the bounded counts (mutation: count `floor_cells` on every build
+   must fail, on a fixture whose blocks differ in their floored share, review m-d); `replayed` nonzero when not all blocks are kept; mutation: replay skipping the last
+   accepted step must fail; mutation: `ladder_decision` replaced by taking the first rung must
+   fail on a node with a halving; a fixture where a full ladder is rejected and a second pass
+   follows. `scheduled_visits` fixture: a scheduled time and an unscheduled
+   one (an at-risk row that does not exit where its factual reaches 1) in different blocks of a
+   forced small partition; mutation: OR within a block only must fail.
+3. B2 against today: the whole record, in sample and cross-fit: psi, SE and influence curves at
+   rounding tolerance, identical steps and halvings, `floor_cells` and bounded counts equal
+   (mutation: the sizing sweep run in both passes must fail on the cross-fit fixture, review N3);
+   with Cox and stratified learners only, the node exits bitwise equal to today's (the 11.2 kept
+   factors), on a fixture with a non-follower visit hazard and cross-fit fold groups (m-a).
+4. B5: `_prefix` bitwise equal for block sizes 1, 7 and all rows (one row partition fixed; the
+   reductions are per row over M, so block size does not enter a row's sum: checked by the test).
+5. B6: measured traced peak within the existing 1.5x bound at n 300, p 2 and 50, all-kept and
+   forced-streamed (small budget); mutation: pricing all-kept at one state per block must fail
+   the all-kept bound (N1); a block-slope test of PR A's kind (peak grows with the block
+   size at the counted blocks; mutation: one more block kept alive fails).
+6. B7: a weakref test that the initial pass's states are gone during the targeted pass.
+7. The documentation-runtime slow cells for the longitudinal notebook (`-m slow -k <stem>`).
+
+### 11.6 Studies and acceptance
+
+- Equivalence check, plan 5.1's binary rule, on every study that fits `ContinuousLongitudinalTMLE`
+  (the list fixed in the runner brief before the run): base = PR A's merge commit, candidate = PR B.
+  A study the rule names is regenerated in PR B. The study sizes run resident, so the check covers
+  the rounding moves of 11.2 and B1, and streaming is covered by test 2 and L2s (review m9). Design
+  review of the brief before it runs.
+- Performance acceptance (not a scientific study; 5.2's harness, BLAS pinned to one thread):
+
+| cell | setting | acceptance |
+| --- | --- | --- |
+| L1 | n 2,000, p 20, CT law, resident | wall time at most 0.8 x base, paired, 3 runs; a result change is judged by the equivalence rule, not here (review m5) |
+| L2 | n 4,000, p 50, CT law | admitted and completed under a 13 GiB budget (base: refused at 62 GiB predicted) |
+| L2s | L2 forced to stream (budget 2 GiB) | record bitwise equal to L2; traced peak at most the prediction; wall time reported with its pass and replay counts, at most 4 x L2 |
+| L3 | n 20,000, p 50, CT law with times rounded up to a grid of 1/200 of the last horizon (ties kept; a visit rounded onto an event time stays a visit; two visits of one unit on one grid point merge into the later visit's covariates, and `from_frame` must accept the result; procedure in the runner brief) | completes; walk time per walked cell within 1.5 x L1's, construction recorded separately (review m-c); peak at most the prediction |
+| L4 | guard vs measured peak, p 2 and 50, n 300 and 2,000, all-kept and forced-streamed | prediction at least the peak and at most 1.5 x |
+| L5 | n 100,000, p 50, times rounded as L3 (M about 200) | completes; phase split recorded; projected 1M time from the per-cell rate recorded in `results.md` |
+
+### 11.7 Order
+
+B7, B5, B1 (generic, then linear), B2 with B6, B8; one PR after PR A merges (PR B builds on main).
+Each step keeps the targeted tests green; the equivalence runner starts when B2 lands; L1-L5 run on
+the PR B head.
+
+### 11.8 Remediation of `plan-review-4.md`
+
+| finding | change |
+| --- | --- |
+| X1 bitwise claims false | 11.2: bitwise across settings via one dimension-only partition; against today rounding, with C2-style kept Cox/stratified factors and a whole-node `a_i`; tests 1, 3, 4 reworded |
+| X2 walk loop undesigned | B2: kept blocks per node and pass, all-kept = today's loop, streamed passes with replay and `LADDER` via `ladder_decision`, final pass, light record, cross-fit training passes |
+| M1 floor counts | counted in the sizing sweep only; whole-record comparison with a mutation (test 2) |
+| M2 windows | B4 dropped (11.1) |
+| M3 prefix-sum score | B3 dropped; per-block masks and today's `node_scores` |
+| M4 guard terms | B6 lists the nuisance phase, continuation-fit design, per-thread working set, kept-block scope, training passes |
+| M5 acceptance | L2s forced streaming, L3 per-cell rate, L5 at n 100k |
+| M6 fast-suite cost | tests at n 300; n 2,000 in L4 |
+| M7 linear path | coverage of members, mask, chain, zeroing; derived bound (11.4); mutation controls |
+| m1-m9, nits | B2 light record; cached scheduled vector and witness; per-row scaled tolerances; U slices; L1/L4 detail; `_past_cap`; NaN rule unchanged; docs map, tiers, docs_impact, slow cells; m9 in 11.6; log line; L3 rounding; `_ZeroContinuation` as a stand-in |
+
+Rev 3.1 re-review (APPROVE AFTER FIXES): N1 all-kept priced at five node states (B2, B6, test 5,
+L4); N2 kept factors for `_prefix` and `_past_cap` (11.2); N3 sweep once per regime and per
+training pass, whole-record test against today with a mutation (B2, test 3); m-a call rows
+(11.2, test 3); m-b nuisance working set and max over phases (B6); m-c L3 rate per walked cell and
+merge rule; m-d, m-e, nits applied; `ladder_decision` call conditions stated (B2).
