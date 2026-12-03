@@ -2,11 +2,14 @@
 
 **Verdict: amend then implement.** Plans commit read: `7e51d2c6` (`rows/X130/plan-C.md` rev C1).
 Code: cleverly-tmle `ba0dfeb9`, read in a temporary worktree that was deleted afterwards. Counts:
-3 major, 11 minor, 5 nits. The scope, the refusal list, the unit-thinning design and the laws are
+5 major, 13 minor, 6 nits (S1 to S5, from `sources-C.md`, are included in these counts). The scope, the refusal list, the unit-thinning design and the laws are
 sound. Three things have to change before code starts. The two tested readings have their level
 gated only where cross-fitting makes them very conservative. The Monte Carlo resolution of the
 history test cannot meet the Bonferroni threshold on longer panels. And the pseudo-learner wrap
-crashes one class of hazard fit. None of these needs a redesign.
+crashes one class of hazard fit. The first-hand source reads add two more. Section 2.1's
+remainder and 2.3's slope readings must follow the per-estimator forms (LTMLE total error, SDR
+regression-only error, IPSI Kennedy). And IPSI at `delta = 1` needs a rule. None of these needs a
+redesign.
 
 Probes are in `rows/X130/c-review1/` (`lc.py`, `hist.py`, `slope.py`, `hill.py`, `results.txt`).
 Each ran in under 3 CPU-minutes.
@@ -246,6 +249,128 @@ it.
   choice is seeded from the check's stream.
 - **n5.** 2.2's cost table says drift on a default-library fit takes "about two hours". At 95 s
   and 80 refits it is 2.1 h; fine, but say "on one core at `T = 2`".
+
+## Findings from the first-hand source reads (`rows/X130/sources-C.md`, plans `ed1a1b9c`)
+
+These findings were added after the source reads merged. Each one is a plan claim that conflicts
+with, or is now settled by, `sources-C.md`.
+
+### S1 (major). The theory of 2.1 and the meaning of 2.3's slopes must follow the per-estimator remainders the sources give
+
+**Failure.** `sources-C.md`'s closing table, from Luedtke Lemma 1 and Díaz Lemmas 1 and 3 with
+Theorems 3 and 4, gives three different remainders.
+
+- **LTMLE.** For each node: node `s`'s treatment error `(1 - pi_s/pihat_s)`, times the **total**
+  error `Qhat_s - Q_s` of node `s`'s outcome regression, which carries every later node's
+  error. The weight is the product of the *estimated* earlier weights.
+  - 2.1's [derivation] instead says "the error of the cumulative weight up to that node times the
+    error of that node's sequential regression". It concludes that "a mechanism error at an
+    early node is carried by every later node's weight".
+  - In the source's form, an earlier node enters a later term only through its estimated weight,
+    not its error. What propagates is the outcome side: a late regression error is carried in
+    every earlier node's total error.
+- **SDR.** Díaz Theorem 4, p. 854, and Lemma 3: the outcome factor is the node regression's own
+  error against the conditional expectation of the *estimated* pseudo-outcome. It is not the
+  total error. Section 2.1 applies "Theorem 3" to SDR. Theorem 3 is the TMLE's, and SDR's is
+  Theorem 4, which repeats the bounded-ratio condition.
+- **IPSI.** Kennedy Lemmas 5 and 6 and Theorem 3, assumption 4. IPSI is outside Díaz's
+  Theorems 2 to 4, because its policy depends on `P` (Díaz p. 850).
+
+**Consequence for 2.3.** Every slope 2.3 adds reads one regression step against its fold's own
+target: a regression-only error. For SDR that is the error Theorem 4 multiplies. For LTMLE it is
+*not* the total error Lemma 1 multiplies, because that also contains the later nodes' errors
+carried through the target. One label, "pseudo_outcome slope", on both fits would tell an LTMLE
+user that the slope reads the outcome factor of the remainder, which it does not.
+
+**Fix.**
+
+- Rewrite 2.1 from Luedtke Lemma 1 (LTMLE), Díaz Lemma 3 and Theorem 4 (SDR) and Kennedy
+  Lemmas 5 and 6 (IPSI), with the per-node quantities `sources-C.md` lists.
+- Drop "the error of the cumulative weight", and recheck "this is why every check reports per
+  node" against the corrected form.
+- In 2.3, the reading and `validation-methods.md`:
+  - the LTMLE slope reads node `t`'s regression step only, not the total node error that enters
+    the remainder;
+  - the SDR slope reads the regression error that Theorem 4 multiplies;
+  - give the two different `what` texts and labels.
+- Cite SDR's bounded-ratio condition as Theorem 4 in 2.6 and in the Hill warning, and LTMLE's as
+  Theorem 3.
+
+### S2 (major). IPSI needs a `delta = 1` rule, and its theory should now be cited from Kennedy
+
+**Failure.** At `delta = 1`, `W_t = 1` and `V_t = 0`, so the uncentred influence function is
+`Y` for any `pihat` and `mhat`, and the remainder is exactly zero (`sources-C.md` sec. 4,
+[derivation]; the reviewer checked the algebra from Kennedy's Theorem 2 as transcribed there).
+
+- Every learner check on such a fit reads a nuisance that cannot move the estimate. Drift, the
+  gap and the swaps read exactly 0. The history test and the slopes can flag a nuisance that is
+  irrelevant to this estimate.
+- The plan has no rule for this, and 1.2 runs every check on IPSI. A finding there would be a
+  confident fail with no bearing on the estimate, so this is a composition the plan should
+  answer explicitly.
+- Separately, 2.1's IPSI paragraph, 0 item 4 and 6.1 rest on the code audit "until Kennedy is
+  read". It has now been read.
+  - Kennedy Theorem 3, assumption 4, needs `||pihat_s - pi_s|| ||pihat_t - pi_t|| = o_P(n^-1/2)`
+    for `s <= t`, so each `pihat_t` must converge faster than `n^-1/4`.
+  - Lemma 6 shows the squared term `delta(delta - 1)(2a_t - 1)(pibar_t - pi_t)^2 / {...}`.
+
+**Fix.**
+
+- **Rule at `delta = 1`.** On a fit whose every tilt has `delta = 1`:
+  - refuse the refit checks with the reason ("the incremental estimate at `delta = 1` is the mean
+    of `Y`: its influence function reads no nuisance");
+  - mark the mechanism readings as not bearing on the estimate;
+  - add a T1 case.
+- **Citations.** Rewrite the IPSI paragraph from Kennedy (Theorem 3, assumption 4; Lemmas 5 and 6,
+  arXiv v3 appendix pp. 7-10, numbering confirmed against the JASA supplement). Unblock 6.1's
+  mechanism sentence. Say that the history test reads the nuisance whose own rate assumption 4
+  constrains.
+- **Text.** R-C7 (with m4) can cite Kennedy's bound `W_t <= max(delta, 1/delta)` for the tilt
+  factor.
+
+### S3 (minor). DWHS is now read in its published form, so the plan's arXiv-only citations and the "unverified numbering" caveats should go
+
+`sources-C.md` sec. 7 confirms that the published numbering and Theorem 3's bounded-ratio
+condition match arXiv v4. The published locators are:
+
+- Lemma 1, eqs. (5)-(6), JASA p. 851;
+- Theorem 3, p. 853;
+- Lemma 2, p. 853;
+- Lemma 3 and Theorem 4, p. 854.
+
+`guide/science.md` asks for the published version. **Fix:** update section 0's DWHS row, delete
+item 7 of "Sources to read locally", and change 6.2's "arXiv v4 numbering, stated" to the JASA
+locators.
+
+### S4 (minor). van der Laan and Gruber, and Bang and Robins, cannot carry the claims section 0 assigns them
+
+- **van der Laan and Gruber.** They state no second-order remainder and no rate condition
+  (`sources-C.md` sec. 1). Section 0 item 1 says a read "would let the docs cite" them for the
+  static-regime remainder. That is now known to be false.
+- **Bang and Robins.** They give double robustness over a union of parametric working models
+  only, with no remainder or product-rate condition (sec. 2). Item 2's "and its double
+  robustness" must say "parametric".
+
+**Fix:**
+
+- cite Luedtke Lemma 1 (and Díaz Lemma 1) for the static-regime remainder, which then stops
+  being a bare [derivation];
+- cite van der Laan and Gruber only for the LTMLE algorithm and Theorem 1's influence curve;
+- cite Bang and Robins for the recursion only;
+- note Luedtke's printing slips (the `SP.t` "`= 0`", and the eq. (2) sum index) where the docs
+  quote them.
+
+### S5 (nit). Petersen and Jackson support readings, not tests
+
+`sources-C.md` secs. 5 and 6 bear this out.
+
+- **Petersen.** Sec. 7 says the longitudinal positivity bootstrap needs further work. Section
+  2.6's choice of readings with no flag is consistent with that, and no positivity flag should
+  be added.
+- **Jackson.** Jackson gives balance-over-time tables with no threshold, variance or test.
+  Section 0 item 6 suggests citing it "beside the history test if it supports that use". It does
+  not support the test's null or p-value. Cite it only for what to tabulate (history-conditioned
+  balance, the cumulative weights), not as prior art for a tested balance or the history test.
 
 ## Open questions
 
