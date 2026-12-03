@@ -1,340 +1,443 @@
 # Fix plan: survival underflow in the continuous longitudinal engine (X131, PR 2)
 
-**Rev 1** (2026-12-03). This is the follow-on that `plan-fix-underflow.md` (rev 3) §10 item 3 scopes.
-It uses that plan's structure, standards and evidence route. Base: `origin/main` at `628f41347`
-(the merge of #986). Every `file:line` below is on that commit. This plan writes no library code.
-The probe behind §6 is at
-`/tmp/claude-0/-home-user/bb385749-af2c-5981-9eb2-5fbb5f6f7e19/scratchpad/probe2/probe.py`. It
-monkeypatches the code and counts cells; it is not a patch.
+**Rev 2** (2026-12-03). Rev 2 adopts plan review 1
+(`rows/X131/plan-fix-underflow-longitudinal-review-1.md`, verdict "amend, then implement") and the
+owner's settlements of rev 1's five open questions. The remediation table is at the end. Rev 1 is
+plans commit `360b9bbe`.
+
+This is the follow-on scoped in `plan-fix-underflow.md` (rev 3) §10 item 3. Base: `origin/main` at
+`628f41347` (the merge of #986). Every `file:line` is on that commit, and this plan writes no
+library code. `L` is `src/cleverly/survival/_longitudinal_targeting.py`. Two sets of scratch probes
+back the claims, all monkeypatches and none of them a patch:
+
+* `/tmp/claude-0/-home-user/bb385749-af2c-5981-9eb2-5fbb5f6f7e19/scratchpad/probe2/probe.py`
+  counts cells during study fits.
+* `/tmp/claude-0/-home-user/bb385749-af2c-5981-9eb2-5fbb5f6f7e19/scratchpad/probe3/` holds
+  `pre.py`, the witness preconditions against main, and `nan.py`, the non-finite witness on main.
 
 ## 1. The defect
 
-Throughout, `L` is `src/cleverly/survival/_longitudinal_targeting.py`.
+**Where it is.** `L:249` forms `S = cumprod(1 − Σ_e dE_e)` over the exits: the deaths by cause,
+then the visit (`L:8-12`). For each target p, `L:262-267` computes
+`z = _after(S(u⁻) · g) / S`, where `g = dE_j · 1{u ≤ τ_p} + v^p_v · dE_v`. That is
+`Z^p_k(u_k) = Σ_{s>k} g_s S(u_{s−1}) / S(u_k)`. `L:269` then sets
+`values[p] = where(S > 0, z, visit_value[p])`.
 
-`L:249` forms the segment survival `S = cumprod(1 − Σ_e dE_e)` over the exits (deaths by cause,
-then the visit, `L:8-12`). For each target p, `L:262-267` forms
+**What the guard is for.** It was written for a *certain* exit, a scheduled visit with `dV = 1`
+(`longitudinal.py:1191-1199`). There the "none" outcome has probability zero, and the guard makes
+the visit term vanish row by row. `test_survival_guard`
+(`tests/unit/test_continuous_longitudinal_exact.py:192-210`) and
+`test_x70_agreement_needs_the_guard` (`:834-854`) hold this convention, and it stays.
 
-    z = _after(S(u⁻) · g) / S,   g = dE_j · 1{u ≤ τ_p} + v^p_v · dE_v,
+**What goes wrong.** The guard cannot tell a certain exit from underflow:
 
-which is `Z^p_k(u_k) = Σ_{s>k} g_s S(u_{s−1}) / S(u_k)` (`L:19-23`). Then `L:269` sets
-`values[p] = np.where(S > 0, z, visit_value[p])`. The guard was written for a *certain* exit
-(`L:24-26`): at a scheduled visit (`longitudinal.py:1191-1199` keeps `dV = 1`) the "none" outcome
-has probability zero, and the guard makes the visit term vanish row by row.
-`test_survival_guard` (`tests/unit/test_continuous_longitudinal_exact.py:192-210`) and
-`test_x70_agreement_needs_the_guard` (`:834-854`) hold that convention, and it must stay.
+* **S reaches 0 with every factor positive.** The guard substitutes `v_v`, which is 0 or
+  `F^ν_j(τ | u)`. The true value is a conditional risk in [0, 1]. The result is silently wrong,
+  never NaN.
+* **S is subnormal.** z keeps its finite value but loses digits: at S = 1e-319, main's error is
+  4.8e-4 relative (`pre.py`).
 
-The guard cannot tell a certain exit from underflow:
+**The bins.** `L:364-373` has the same shape for the continuation's bins:
+`rest = where(bin_survival > 0, later / bin_survival, 0)` (`L:371`).
 
-* **S underflows to 0 with every factor positive.** The guard substitutes `v^p_v(u)`: 0 at a
-  node with no visit exit, and `F^ν_j(τ | u)` otherwise. The true quotient is a conditional risk
-  in [0, 1], unrelated to either value. The result is silently wrong. It is never NaN.
-* **S is subnormal and positive.** z is finite, but numerator and denominator have lost digits.
-  At S ≈ 1e-320 only about 3 significant digits remain.
+**Every other division was checked.** I searched `L`, `longitudinal.py`,
+`_longitudinal_nuisance.py`, `_longitudinal_data.py`, `longitudinal_result.py` and
+`longitudinal_diagnostics.py` for divisions and `cumprod`:
 
-`node_direction` has the same shape for the continuation's bins (`L:364-373`):
-`rest = np.where(bin_survival > 0, later / bin_survival, 0.0)` at `L:371`. Here `bin_survival` is
-`cumprod(1 − Σ_l λ_l)` over the B bins (`L:202`), and `rest_b = Σ_{b'>b, b' ≤ τ_bin} λ_j(b')
-S(b'−1)/S(b)`.
+| site | verdict |
+| --- | --- |
+| `L:187-203` `continuation_curves`; `L:266` `start`; `L:406-439` `soft_outcome` | values, not quotients. No change |
+| `L:273-314` `node_scores`; `L:340-356` the exit part of `node_direction` | **consumers** of `values`. Neither divides by S |
+| `L:568-655` `walk_node` | no survival floor, and none is needed (§3) |
+| `longitudinal.py:309-324, 1112, 1207, 1731-1734` | the floored censoring and treatment weight. Not the event survival |
+| `_longitudinal_nuisance.py:637-646` `ContinuationModel.fit` | `ρ = 1 − cumsum(labels)` is formed by subtraction and guarded at 1e-15 on purpose. It cannot underflow |
+| `longitudinal_result.py:1076` | the risk ratio divides by a risk, not by a survival |
 
-**Every other division and survival in the engine and its callers was checked:**
-
-| site | what it does | verdict |
-| --- | --- | --- |
-| `L:187-203` `continuation_curves` | `S_bin`, `ν = S_bin(b⁻) λ` | values only, no change |
-| `L:266` `start[:, p] = weighted.sum(axis=1)` | `Z^p_k(s_k)`, with S = 1 at entry | a value: a term below 1e-308 is that small in truth. No change |
-| `L:273-314` `node_scores` | `h · (own − Z · total_residual)`, plus `h · (Z_{k+1} − F^ν)` | **consumer** of `values`. No division by S |
-| `L:340-356` `node_direction`, exits part | `weight · (own − Σ_p v_p Z_p)` | **consumer** of `values`. No division |
-| `L:406-439` `soft_outcome` | `S(u⁻) · dE` and `S(u⁻) dE_v · ν` | values only, no change |
-| `L:442-458` `node_rows` | calls `node_curves` and returns `start` | covered by `node_curves` |
-| `L:568-655` `walk_node` | accepts a trial only when its length is finite (`L:643`) | no survival floor. None is needed (§3) |
-| `longitudinal.py:309-324` `floored_weight`, `:1112`, `:1207`, `:1731-1734` | `1 / max(π S_c, δ)`: the censoring retention, floored | not the event survival. Out of scope |
-| `_longitudinal_nuisance.py:637-646` `ContinuationModel.fit` | `p / (ρ − earlier)`, where ρ = `1 − cumsum(labels)` is guarded at `> 1e-15` | a survival formed by subtraction, not a product limit. It cannot underflow, and the guard drops a row of weight about 0 on purpose. Out of scope |
-
-So only two quotients are affected: `L:267-269` and `L:370-371`.
+So only `L:267-269` and `L:370-371` divide by a product-limit event survival.
 
 ## 2. The identities
 
-Write f_s = 1 − Σ_e dE_e(u_s) = S(u_s)/S(u_{s−1}). This is the factor `L:249` multiplies, and
-it is ≤ 1. Every term of Z carries `S(u_{s−1})/S(u_k) = f_{k+1} · S(u_{s−1})/S(u_{k+1})`, so
+Write `f_s = 1 − Σ_e dE_e(u_s) = S(u_s)/S(u_{s−1})`, with `|f| ≤ 1`.
 
-    Z^p_k(u_k) = g_{k+1} + f_{k+1} · Z^p_k(u_{k+1}),    Z(u_{M−1}) = 0.
+**The exits.**
 
-This is #986's identity with x = g. `tail_ratio` (`_targeting.py:235-268`) computes the inclusive
-form `G(u_k) = x_k + f_k G(u_{k+1})`, so **`Z(u_k) = G(u_{k+1})` for x = g**, the same shift
-`conditional_risk` makes (`_targeting.py:304-307`). The recurrence holds no S. Because
-0 ≤ g ≤ 1 − f, it keeps Z in [0, 1].
+    Z(u_k) = g_{k+1} + f_{k+1} · Z(u_{k+1}),    Z(u_{M−1}) = 0.
 
-For the bins, with f_b = 1 − Σ_l λ_l(b) and x_b = λ_j(b) · 1{b ≤ τ_bin}: `rest_b = G(b+1)`.
+`tail_ratio` (`_targeting.py:235-268`) computes `G(u_k) = x_k + f_k · G(u_{k+1})`. So
+`Z(u_k) = G(u_{k+1})` with `x = g`, which is the shift `conditional_risk` makes
+(`_targeting.py:304-307`). Because `0 ≤ g ≤ 1 − f`, Z stays in [0, 1].
 
-**`tail_ratio` can be reused unchanged.** Its `jumps` argument is `(J, ..., M)` with an `index`
-from `np.nonzero`. For the exits, `jumps = state.exits` `(E, c, M)` and `index = (rows,)`. For the
-bins, `jumps = lam` `(J, c, U, B)` and `index = np.nonzero(deep_cu)` over `(c, U)`. It forms its
-factor by adding `jumps[0][index] + jumps[1][index] + …` in order and then subtracting from 1. That
-is the order in which `exits.sum(axis=0)` (`L:249`) and `lam.sum(axis=0)` (`L:202`) reduce the
-leading axis, so the factor has the survival's own bits. Test E2 checks this.
+**The bins.** `rest_b = G(b+1)` with `x_b = λ_j(b) · 1{b ≤ τ_bin}` and `f_b = 1 − Σ_l λ_l(b)`.
 
-## 3. Is a refusal needed? No
+**Reuse.** `tail_ratio` is reused unchanged. For the exits, call it with `jumps = exits`
+`(E, c, M)`. For the bins, call it with `jumps = lam` `(J, c, U, B)` and the `np.nonzero` index
+over `(c, U)`. It adds `jumps[l][index]` in order, as `exits.sum(axis=0)` and `lam.sum(axis=0)`
+reduce their leading axis, so its factor has the survival's own bits.
 
-In #986 a guard remained because the point-treatment score divides a nonzero residual by S at
-the received arm (the residual ratio, `_targeting.py:35-38`). The longitudinal score has no such
-factor. The clever covariate is `v_e − Z` (`L:26`), and its weight is the slot weight
-`h̃ = 1/max(π S_c, δ)` (`longitudinal.py:309-324`). That weight is the censoring and treatment
-mechanism, already floored, and not the event survival. Once Z comes from the recurrence, no
-expression in `L` or its callers divides by a product-limit S_k. So the plan needs no refusal,
-no own-time check and no walk floor, and the engine keeps refusing nothing. Today it has no
-survival refusal at all (`grep SURVIVAL_UNDERFLOW` finds nothing in `longitudinal.py`).
+Those factor bits matter for the *accuracy* of the deep cells and for E2. They are not what keeps
+non-deep cells bit-identical: non-deep cells never reach `tail_ratio`. Their identity comes from
+§4's early returns and the unchanged `z` (nit 1).
 
-The defect matters where `values` is consumed:
+## 3. No survival refusal is needed
 
-* **Results.** `node_scores` reads Z at cells where a following row is at risk (`Y = 1`,
-  `h ≠ 0`, `L:299, 305`). An underflowed S there means the walk solves a wrong score equation.
-* **Direction only.** `node_direction` reads Z at every cell after the row's visit (`L:356`). At
-  cells where S < 1e-250 and the row is not at risk, Z only tilts exits whose mass is below
-  1e-250. The tilted bits can still feed back into later values.
+In #986 a guard remained because the point-treatment score divides a nonzero residual by S. The
+longitudinal score has no such factor. Its clever covariate is `v_e − Z`, and its weight is the
+floored slot weight `1/max(π S_c, δ)` (`longitudinal.py:309-324`). Once Z comes from the
+recurrence, nothing divides by a product-limit survival. So there is no survival refusal, no
+own-time check and no walk floor. The non-finite check of §4(f) is a separate post-condition
+(settlement 5).
 
-## 4. Approach: change only the non-certain deep cells, keep everything else bit for bit
+Where the defect bites:
 
-**(a) Certain cells.** A cell is *certain* when f_s ≤ `CERTAIN_EXIT` at that cell or at any
-earlier cell of the row: `np.maximum.accumulate(f <= CERTAIN_EXIT, axis=-1)`. The threshold
-cannot be `f == 0`. Measured with `tilt_jumps` on 10⁶ cells summing to exactly 1 (J = 3 plus the
-visit), the f of a scheduled-visit cell after one tilt is 0 in 53% of cells, positive in 30% and
-negative in 17%, with |f| ≤ 8.9e-16 = 2⁻⁵⁰. Before any tilt it is always exactly 0 (`s + fl(1 − s)
-= 1`). Today, after the first step, a positive residue makes S tiny and positive, and the
-"as-if" quotient z is used, not `v_v`. After about 16 such columns, which a law with daily
-scheduled visits reaches within τ = 30, S underflows *with every factor positive*. A rule of
-`f ≤ 0` would then send those cells to the recurrence and change the X70 agreement fits'
-bits. Proposal: `CERTAIN_EXIT = 2.0**-48` (about 3.6e-15, four times the largest residue
-measured). It is a private constant in `L`, with a comment that gives this measurement. It sits far below
-`JUMP_BOUND = 1e-8` (`_chunked.py:68`), so a bounded death cell (f ≈ 1e-8) is not certain. The
-one corner it misclassifies is listed in Open questions 2.
+* **The result.** `node_scores` reads Z at cells where a following row is at risk (`L:299, 305`).
+  A wrong Z there means the walk solves a wrong score equation.
+* **The direction only.** Elsewhere, Z only tilts exits whose mass is below 1e-250 (`L:356`).
 
-**(b) Dispatch.** In `node_curves`, after the existing loop:
+## 4. Approach
 
-1. Take `rows = np.flatnonzero(S[:, -1] < SURVIVAL_UNDERFLOW)` (`_targeting.deep_rows`,
-   `_targeting.py:219-232`). If it is empty, return today's arrays **untouched**. Every row with
-   S(u_M) ≥ 1e-250 has S ≥ 1e-250 everywhere, because |S| does not increase.
-2. For those rows only, form `f = 1 − exits[:, rows].sum(axis=0)` and the certain mask, and
-   take `deep = (S[rows] < SURVIVAL_UNDERFLOW) & ~certain`. If no entry of `deep` is true (rows
-   whose S reached 0 only through certain exits: every certain-visit law today), return
-   today's arrays untouched.
-3. Let `idx` be the rows with any deep cell. For each p, build
-   `x = gain[idx]`, a fresh `(d, M)` array (rebuild `gain` from the loop's expression or keep
-   it), call `G = tail_ratio(x, exits, (idx,))`, shift it (`G[:, :-1] = G[:, 1:]`,
-   `G[:, -1] = 0`), and write `values[p][idx] = np.where(deep[idx], G, values[p][idx])`. Use an
-   index set and no chained indexing (#986's M7). Cells with S ≥ 1e-250 keep z, and certain
-   cells keep today's `where(S > 0, z, v_v)`, bit for bit.
+**(a) Certain cells (settlement 2).** A cell is *certain* when `f ≤ CERTAIN_EXIT = 2⁻⁴⁸` at it or
+at any earlier cell of the row:
 
-In `node_direction` (`L:367-373`), make the same three steps over `(c, U)` with `bin_survival`,
-`lam` and x = `lam[cause] · inside`. The existing `rest` is kept where the bins are not deep or
-are certain.
+    certain = np.maximum.accumulate(f <= CERTAIN_EXIT, axis=-1)
 
-The bins can only be deep with B ≥ 16 target times. A positive factor is at least 2⁻⁵³, and
-(2⁻⁵³)¹⁵ ≈ 1e-239 > 1e-250. The registered study has B = 3, so this branch matters only for
-users with many target times. It costs nothing when it does not run, and fixing it keeps the
-two quotients alike.
+`CERTAIN_EXIT` is a private constant in `L`. Its comment records the following facts.
 
-**(c) Why `SURVIVAL_UNDERFLOW` and not `finfo.tiny`.** With S ≥ 1e-250 the subnormal rounding of
-the numerator's terms puts an absolute error of at most M · 2⁻¹⁰⁷⁵ / 1e-250 < 1e-70 into z, so
-today's z is exact there to double precision. The same constant as #986 keeps one meaning,
-"the threshold where a quotient over S is replaced by its recurrence", across both engines.
-Update the comment at `_targeting.py:74-79` to say the constant is shared.
+* **No residue before a step.** A scheduled visit cell has f exactly 0 (`s + fl(1 − s) = 1`). An
+  unwalked fit therefore has no residue. That includes the X70 agreement fits, which assert
+  `step == 0` (`test_continuous_longitudinal_exact.py:802, 820`), so `f <= 0` would classify them
+  exactly as 2⁻⁴⁸ does.
+* **The residue grows with walked steps.**
+  * After one `tilt_jumps` step (10⁶ cells, J = 3), f is 0 in 53% of cells, positive in 30% and
+    negative in 17%, with |f| ≤ 8.9e-16.
+  * Under repeated tilts (review 1, 10⁵ cells, increment sd 0.05), the largest |f| is 2.0e-15
+    after 10 steps, 8.3e-15 after 100 and 5.8e-14 after 500.
+  * The share of cells with f > 2⁻⁴⁸ is 0 after 10 steps, 0.7% after 100 and 13% after 500.
+* **Why either classification changes no result materially.**
+  * After a certain column, every cell has Y = 0: all rows at risk exit there.
+  * At the certain cell itself, the total residual is f.
+  * Later cells reach `soft_outcome` only with weight ≈ |f| · S_prev.
+  * So a convention at a certain cell moves the estimate by O(|f|) ≤ 1e-13.
+* **The reverse misclassification.** A non-structural learner cell with 0 < f ≤ 2⁻⁴⁸ leaves only
+  *later deep* cells on the guard. Reaching those needs about 230 more orders of magnitude of
+  survival loss.
+* **Bounded cells stay non-certain.** 2⁻⁴⁸ is far below `JUMP_BOUND = 1e-8` (`_chunked.py:68`),
+  so a bounded death cell is not certain.
+* **One corner.** A cell where a bounded death and a clipped visit act together has f ≈ 1e-16.
+  It reads as certain and keeps today's expression. That is no regression.
 
-**(d) Cost.** The deep path runs only on blocks that have a non-certain deep cell. It runs
-O(M) Python iterations per target over d rows, about 6 · M · 3 µs ≈ 40 ms per block call at
-M = 2,000. Memory is x and `tail_ratio`'s factor, 2 · d · M floats per target, against
-`longitudinal_peak_bytes`' `6 · block_cells` working term (`_memory.py:692-693`). There
-`block_cells ≥ P · E · c · M`, so the term holds the extra arrays with room left. No coefficient
-changes.
+**(b) Dispatch.** A shared helper in `L` finds the deep cells from S and the exits:
 
-**(e) Observability (parity with #986's row decision 1).** Add
-`ContinuousLongitudinalRecord.survival_underflow_share`
-(`longitudinal.py:~140-220`, built at `:1646-1670`): the share of node rows, at the initial
-pass, with a non-certain deep cell. It is one integer per node from the mask that step 2 already
-builds, and no label or warning reads it. The next regeneration then records whether any fit
-came near the threshold. See Open questions 3.
+    def underflow_cells(survival, jumps) -> (rows, deep)
 
-## 5. Bit-identity claim
+1. **Candidate rows.** `rows = np.flatnonzero(survival[..., -1] < SURVIVAL_UNDERFLOW)`, as
+   `_targeting.deep_rows` does (`_targeting.py:219-232`). A row at or above the threshold there is
+   at or above it everywhere. If `rows` is empty, the helper returns nothing, and `node_curves`
+   returns today's arrays untouched.
+2. **Deep cells.** For those rows only, form `f = 1 − jumps[:, rows].sum(axis=0)` and the certain
+   mask. Then `deep = (survival[rows] < SURVIVAL_UNDERFLOW) & ~certain`. If no cell is deep,
+   return today's arrays. That covers every row whose survival reached 0 only through certain
+   exits.
+3. **Recurrence (`node_curves`).** The index spaces are spelled out (minor 3):
 
-* **A fit in which no node row has a non-certain cell with S < 1e-250, at any state the walk
-  evaluates, is bit-identical.** Step (b)1 or (b)2 returns today's arrays, and every expression
-  on that path is the same text.
-* **A fit with such a cell** changes on those cells by construction. Through the direction it
-  can also change later states, and with them the bits of normal cells near the boundary: a
-  normal cell's z sums `S(u_{s−1}) g_s` over deep cells s too. That is the fix, not a rounding
-  side effect. It is "same estimand, correct value" where the row is at risk, and an immaterial
-  convention elsewhere.
-* **Certain-visit fits stay identical** (`test_x70_agreement_*`, `test_survival_guard`,
-  `test_visit_term`'s control). Every cell after a certain cell keeps today's expression,
-  including the rounding-dependent choice between z and `v_v`.
+       sub = np.flatnonzero(deep.any(axis=1))   # positions within rows
+       idx = rows[sub]                          # rows of the block
 
-## 6. Committed results: what can move
+   * Stack `x` as `(P·|idx|, M)` from each target's `gain[idx]`, and tile the index.
+   * Make **one** `tail_ratio` call for all targets (nit 2), then shift it
+     (`G[:, :-1] = G[:, 1:]`, `G[:, -1] = 0`).
+   * Per p, write `values[p][idx] = np.where(deep[sub], G_p, values[p][idx])`. `values[p]` is a
+     view, and the index-set write lands on it; chained indexing would write to a copy (M4).
+   * Non-deep cells keep `z`. Certain cells keep today's `where(S > 0, z, v_v)`.
 
-Only `continuous_time_longitudinal` (`tests/studies/continuous_time_longitudinal.py`, records in
-`tests/canonical/continuous_time_longitudinal/`) fits `ContinuousLongitudinalTMLE`. No other
-study, refuter study or notebook does (`grep -rl ContinuousLongitudinalTMLE tests/studies docs`).
+**The bins.** `node_direction` (`L:367-373`) applies the same helper over `(c, U)`, using
+`bin_survival` and `lam`, with `x = lam[cause] · inside`. A non-certain factor is above 2⁻⁴⁸,
+and (2⁻⁴⁸)¹⁷ ≈ 1e-245 is still above the threshold. So bins can be deep only with B ≥ 18 target
+times. The study has B = 3.
 
-* **Refusals or NaN caused by this defect: 0, by construction.** The guard masks the defect
-  without refusing and without producing NaN. The records agree: `replicates.parquet` (153,582
-  rows) holds 0 non-finite `estimate` or `std_error` values, and `failures.csv` has one failure,
-  `cont_cf` r936, a scikit-learn one-class `ValueError` unrelated to this defect.
-  `targeting-readings.csv` reports `mean_jump_bound_share = mean_visit_bound_share = 0` in both
-  cells, so no fit's initial pass bounded any jump.
-* **Probe** (`probe2/probe.py`). It wraps `node_curves` on main and counts cells at every call,
-  including every walk trial and every bin quotient:
+**(c) Threshold.** At S ≥ 1e-250, today's z is exact to double precision: the subnormal rounding
+of its terms is at most M · 2⁻¹⁰⁷⁵ / 1e-250 < 1e-70. Reusing #986's constant keeps one meaning in
+both engines. The comment at `_targeting.py:74-79` and `tail_ratio`'s docstring name the second
+caller.
 
-| fit | node_curves calls | rows read | rows with S(u_M) < 1e-250 | non-certain deep cells | certain cells | smallest positive S | bin deep cells | seconds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `day_cf` r0 | 699 | 158,907 | 0 | 0 | 0 | 4.2e-4 | 0 | 23 |
-| `day_cf` r1 | 488 | 148,022 | 0 | 0 | 0 | 6.3e-3 | 0 | 22 |
-| `day_cf` r2 | 620 | 146,367 | 0 | 0 | 0 | 1.1e-2 | 0 | 22 |
-| `cont_cf` r0 | 2,467 | 93,904 | 0 | 0 | 0 | 4.1e-3 | 0 | 118 |
+**(d) Cost.** The deep path runs only on blocks with a non-certain deep cell. It is one Python
+loop over M per block call, about 3 µs × M ≈ 6 ms at M = 2,000. Its memory is `x` and the factor,
+2 · P · d · M floats. The working term `6 · block_cells` (`_memory.py:692-693`) has
+`block_cells ≥ P · E · c · M`, so it holds them. No coefficient changes.
 
-The smallest survival is about 246 orders of magnitude above the threshold. Neither law has
-scheduled visits. **Expected: no committed key moves, and no study is regenerated.** CLAUDE.md
-regenerates only studies whose results the change can move, and the replay below is the
-evidence that it moves none. No hash is rewritten. `provenance-revisions.md` is not involved,
-because the container and R-runner hashes do not move and Python module hashes are not gated.
+**(e) `survival_underflow_share` (settlement 3, minor 5).**
 
-**The A/B replay.** Add `tests/studies/continuous_longitudinal_underflow_replay.py`, modelled on
-`continuous_survival_underflow_replay.py`, with `run --write A|B --jobs` and `compare` at
-`rtol 0`. It reuses `continuous_survival_jump_bound_replay.compare` and `COLUMNS`, which are
-generic over (study, scenario, replicate, estimand). Its keys are:
+* **What it is.** A new float on `ContinuousLongitudinalRecord` (`longitudinal.py:137-216`): the
+  share of node rows whose *initial* exits hold a non-certain deep cell.
+* **How it is computed.** In `_run`, from each `base.exits` through `underflow_cells`, in the
+  existing per-node loop over `targeted.bases` (`:1623-1626`). It shares the loop's
+  `total_rows`, and it threads no count through `node_curves`, `walk_node` or the block threads.
+* **The bins do not count.** The continuation is not part of `base` and needs B ≥ 18. The field
+  docstring says so.
+* **Where it shows.** It is built at `:1646-1670` and added to
+  `ContinuousLongitudinalResult.to_dict`'s record (`longitudinal_result.py:743-764`), matching
+  `result.py:2070`. No label or warning reads it.
+* **Not wired into the study.** The study copies record fields explicitly
+  (`continuous_time_longitudinal.py:431-438`, `EXTRA_COLUMNS` `:708-716`), so a record field alone
+  is never recorded at a regeneration. Rev 1's claim that it would be is dropped. The replay's
+  per-fit minimum survival (§6) is the recorded margin (settlement 1).
 
-* the spread: 40 replicates spread over each primary cell (`day_cf`, `cont_cf`) through the
-  study's own `draw_scenario`/`fit`, so `cont_cf` r936 shows as "failing on both";
-* the secondary fits of this engine (`mechanism_correct`, `outcome_correct`, `both_wrong`) inside
-  10 of those `day_cf` replicates, through `_secondary`. `ltmle_daily` is the X70 engine and is
-  left out;
-* on each side, per fit, the smallest node survival and the count of non-certain deep cells,
-  read by the probe's wrapper (exploratory code, so a monkeypatch is acceptable). This turns
-  "no fit came near" into a recorded distribution.
+**(f) Non-finite initial-pass check (settlement 5, major 4).**
 
-Expected: every fit identical, and 0 deep cells on both sides. Cost per side: about
-40 · 22 + 40 · 118 + 10 · (6 + 13 + 13) s ≈ 1.7 core-hours, roughly 30 min on 4 cores. **If any key
-changes**, that study leaves the result-neutral route. Name the moved keys, then either make
-a targeted rerun on the precedent of `continuous_survival_underflow_rerun.py` (plan, fit,
-replay witnesses, splice, `install-check`) or rerun the study in full, as `band_rerun.py` rules.
-A complete screen of every key costs about as much as a full rerun (about 145 core-hours for the
-primary cells at the committed medians of 21 s and 141 s). It is not proposed; see Open
-questions 1.
+* **Witness on main** (`nan.py`). `simulate_ct(300, 1)` is fitted cross-fitted (2 folds) with a
+  treatment learner that returns NaN probabilities for three rows. It returns finite ψ, **every
+  standard error NaN**, `converged=False` and 0 steps, with no exception. The NaN `p1` gives a NaN
+  slot weight (`floored_weight`: `np.maximum(NaN, δ)` is NaN), so the score parts are NaN while
+  `start` stays finite. An infinite cumulative hazard gives an infinite exit. There is no
+  longitudinal infinite-jump refusal, and `bound_jumps` leaves non-finite sums alone
+  (`_chunked.py:1233-1234`). That case also ends here.
+* **Where.** In `_run`, right after `initial = self._pass(..., walk=False, bases=bases)` and
+  `_influence(initial)` (`longitudinal.py:1595-1596`), before the covariance is formed from
+  `curve0`.
+* **Condition.** Exempt the fit when some `initial.walks[k].state` has a NaN exit or a NaN
+  continuation hazard. A NaN-jump fit keeps walking, matching #986's `nan_jump` exemption
+  (`_chunked.py:879-886`) and `docs/roadmap.md:805`. Otherwise, refuse when some node's
+  `walks[k].parts` or `walks[k].start` is not finite. Count the offending node rows, not the units
+  of `curve0`: one NaN makes ψ NaN, and with it every unit's curve.
+* **Message.** `DataError`:
+
+  > The initial fit of regime {r!r} gives a non-finite score at {k} node row(s) while no hazard
+  > jump or continuation hazard is NaN. A learner returned a non-finite prediction, or a
+  > cumulative hazard is infinite. Check the predictions of the cause, visit and censoring
+  > hazard learners, the treatment learner and the continuation learner.
+
+* **Tests.**
+  * The witness above, which on main returns silent NaN standard errors and with the fix raises.
+  * A second witness with an infinite cumulative hazard.
+  * A control: a NaN death hazard still walks and does not raise.
+  * Mutation M6 deletes the check, and both witnesses fail.
+* **Evidence.** This turns silent NaN into a refusal. No committed result moves:
+  * `replicates.parquet` and `longitudinal-rows.csv.gz` (153,582 rows each) hold 0 non-finite
+    `estimate` or `std_error` values.
+  * `secondary-rows.csv.gz` holds 254 non-finite `std_error` values. All 254 are `ltmle_daily`
+    rows with `interval_refused = 1`, that is the X70 engine withholding an interval, not this
+    engine.
+  * The `mechanism_correct`, `outcome_correct` and `both_wrong` rows hold 0 non-finite values.
+
+## 5. Bit-identity claim (amended per minor 1)
+
+* **The rule.** A fit is bit-identical if no node row has a non-certain cell with S < 1e-250 at
+  any state its passes evaluate. Steps (b)1 and (b)2 return today's arrays there, and the
+  expressions are unchanged.
+* **Unwalked certain-visit fits** meet that rule: f is exactly 0, so every cell after a certain
+  column is certain. These are `test_survival_guard`, `test_visit_term`'s control and the X70
+  agreement fits, all at 0 steps.
+* **Walked fits with scheduled visits** meet it too, until at least about 18 positive residues
+  above 2⁻⁴⁸ compound in one row. That needs far more than 100 steps (0.7% of cells exceed 2⁻⁴⁸
+  at 100 steps). If it happens, those cells change by O(|f|) in the estimate (§4(a)). The claim
+  is stated only this far.
+* **A fit with a genuine non-certain deep cell** changes on it by construction. Through the
+  direction it can also change normal cells near the boundary: their z sums over deep s too. That
+  change is the fix.
+
+## 6. Committed results
+
+Only `continuous_time_longitudinal` fits this engine.
+
+* **Refusals or NaN caused by the defect: 0, by construction.** The guard masks it.
+* **The records** (§4(f)): no non-finite value from this engine, and one failure, `cont_cf`
+  r936, a scikit-learn one-class error. `targeting-readings.csv` reports both jump-bound shares
+  as 0.
+
+The probe (`probe2/probe.py`) wraps every `node_curves` call, including every trial, every
+direction and the cross-fit `walk=False` passes:
+
+| fit | calls | rows read | deep rows | deep cells | smallest positive S | bin deep cells | seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `day_cf` r0 | 699 | 158,907 | 0 | 0 | 4.2e-4 | 0 | 23 |
+| `day_cf` r1 | 488 | 148,022 | 0 | 0 | 6.3e-3 | 0 | 22 |
+| `day_cf` r2 | 620 | 146,367 | 0 | 0 | 1.1e-2 | 0 | 22 |
+| `cont_cf` r0 | 2,467 | 93,904 | 0 | 0 | 4.1e-3 | 0 | 118 |
+
+The probe used `f <= 0` as the certain mask, not the proposed rule. The count is 0 either way: no
+cell came within 246 orders of magnitude of the threshold (nit 3). A node's S runs over one
+segment, from visit to visit, so this margin is structural.
+
+**Expected outcome:** no key moves, and nothing is regenerated or re-hashed.
+
+**A/B replay (settlement 1, minor 6).** A new module,
+`tests/studies/continuous_longitudinal_underflow_replay.py`, is modelled on
+`continuous_survival_underflow_replay.py`. It has `run --write A|B --jobs` and `compare` at
+`rtol 0`, through `continuous_survival_jump_bound_replay.compare` and `COLUMNS`.
+
+* **Keys.**
+  * 40 replicates spread over each of `day_cf` and `cont_cf`, fitted by the study's own
+    `draw_scenario` and `fit`. r936 compares as "failing on both".
+  * This engine's secondary fits inside 10 of those `day_cf` replicates, through `_secondary`,
+    each under its own scenario key (`day_cf/mechanism_correct`, `day_cf/outcome_correct`,
+    `day_cf/both_wrong`) so it does not collide with the primary fit of that replicate.
+    `ltmle_daily` (X70) is left out.
+* **Instrumentation.** Per fit, the smallest node survival and the count of deep cells, both
+  using the fix's own mask (accumulated `f <= 2⁻⁴⁸`). They are written to `probe.csv`, not to
+  `rows.csv`.
+* **Base side.** As in #986: an export of `628f41347` with the module copied in and `PYTHONPATH`
+  set.
+* **Expected.** Every fit identical, and 0 deep cells on both sides.
+* **Cost.** About 1.7 core-hours per side.
+* **If a key changes.** That study leaves the result-neutral route. Name its keys, then make a
+  targeted rerun on the precedent of `continuous_survival_underflow_rerun.py`, or rerun the
+  study in full. No full screen of every key (settlement 1).
 
 ## 7. Tests
 
-The new tests go in a new module, `tests/unit/test_continuous_longitudinal_underflow.py`. It is
-library behaviour, so it runs on every interpreter: it is not listed in `tests/tiers.py`
-`ONCE`, and it imports no study code. Its source is already covered by the docs_map area
-"continuous-time treatment plans" (`tests/docs_map.py:611-621`). Exact references use
-`Fraction` over the same doubles, as `_exact_quotient` does in `test_continuous_survival.py`.
+**The module.** `tests/unit/test_continuous_longitudinal_underflow.py`. It imports
+`tests.discrete_law_continuous_longitudinal` and `tests.unit._continuous_longitudinal_support`,
+not `tests.studies`, so it runs on every interpreter with no `tests/tiers.py` entry. The docs_map
+areas "continuous-time survival" and "continuous-time treatment plans" already cover its sources.
 
-**Witnesses that fail on main:**
+**References.** Exact values come from `Fraction` arithmetic over the same doubles.
+`_main_node_curves` and `_main_node_direction`, frozen copies of main's functions, sit in the
+module. Each witness asserts its own precondition, and asserts that the frozen main copy is off
+by more than 0.01 (or more than 1e-6 relative for W1s). So "fails on main" is a permanent check
+(major 1).
 
-* **W1 `node_curves`, underflow to 0.** A synthetic `NodeProblem`/`NodeState` with E = 3 (two
-  death causes plus the visit), c = 5, M = 80 and P = 3, one target with τ < M − 1. Each exit is
-  drawn independently and varies by cell. Row 0 has 35 cells, interleaved with ordinary ones,
-  whose death jumps sum to 1 − 1e-8 (the bounded value), so S reaches exactly 0 near m = 33
-  while later cells carry g > 0 and f ≠ 1. Check against the exact Z at `rtol 1e-12`. On main,
-  row 0 reads `visit_value` (0 or `F^ν`) where the truth is O(0.1).
-* **W1s, subnormal S.** Row 1 is tuned so that S at one cell is about 1e-319 with every factor
-  positive, and so that Z there is O(0.1). Main's z is off by about 1e-4 relative, against
-  `rtol 1e-12`.
-* **W1c, certain-cell control.** Row 2 has a scheduled column (`dV = 1`, f exactly 0), and row 3
-  is the same row after one `tilt_jumps` step, with residue f = +ε. Both must equal main's output
-  **byte for byte** at every cell. A frozen copy of main's `node_curves` sits in the test module
-  as the reference. Row 4 is ordinary.
-* **W2 `node_scores` and `node_direction` (exits).** On W1's arrays, rows 0 and 1 are at risk and
-  following at their deep cells. The score parts and the exit direction equal the exact values,
-  and main's differ at O(0.1).
-* **W1b, bins.** `node_direction` with `n_bins = 24`, U = 2, and bin hazards whose total is
-  1 − 2⁻⁴⁶ in 22 bins with varying causes, so `bin_survival` underflows with every factor
-  positive. `rest` equals the exact value. On main it reads 0.
-* **W3, an exact law (engine level).** A variant of `point_law`
-  (`tests/discrete_law_continuous_longitudinal.py`) with a death intensity near 1 at many grid
-  times for one stratum, so the saturated fit's segment survival underflows while some units are
-  at risk. `exact_errors` (`tests/unit/_continuous_longitudinal_support.py`) must give
-  `psi` and `ic` errors below 1e-10 against the g-formula and the Gateaux derivative. Main fails.
-  If no exact law reaches 1e-250 at a feasible size (Open questions 4), the fallback is a
-  wrapped hazard learner with the probe's counting assertion, plus the W2 identities on the
-  engine's own `_Parts`.
+**Witnesses** (sizes checked against main in `pre.py`):
 
-**Deliberate-mutation controls**, each of which must make a named test fail:
+* **W1 `node_curves`, S reaches 0.** E = 3 (two death causes and the visit), c = 5, M = 120,
+  P = 3, with one target at τ = M − 20.
+  * Row 0 has **42** cells whose death jumps sum to 1 − 1e-8 (f = 1e-8, non-certain),
+    interleaved with ordinary cells whose exits vary by cell and include nonzero visit exits.
+  * Preconditions: S first equals 0 at a named column (`pre.py`: column 85; 40 cells reach only
+    subnormal, 35 only 1e-286), and every factor lies in (2⁻⁴⁸, 1].
+  * There are deep cells on both sides of τ, with cause-j jumps after τ, so M1d shows.
+  * Main errs by 0.52 at the first zero column, and by up to 0.69 with 44 cells.
+* **W1s, subnormal S.** Row 1 has S = 1.0e-319 at one column, with every factor in (2⁻⁴⁸, 1],
+  and Z = 0.48 there. Main's relative error is 4.8e-4, against `rtol 1e-12`.
+* **W1c, certain cells keep main's bytes.**
+  * Row 2 has a scheduled column with f exactly 0.
+  * Row 3 has **22** scheduled columns, each with a positive residue built directly: the visit
+    exit is stepped down by ulps from `1 − s` until `1 − exits.sum` > 0. The residues lie in
+    [1.1e-16, 2.2e-16] ⊂ (0, 2⁻⁴⁸], and S falls below 1e-250 at the 16th column and reaches 0 by
+    the end (preconditions asserted).
+  * Both rows must equal `_main_node_curves` byte for byte. Row 4 is ordinary.
+  * Under M2a, row 3 has 95 deep cells, and 86 of them differ from main, by up to 0.35
+    (`pre.py`). So M2a is caught (major 3).
+* **W2.** On W1's arrays, rows 0 and 1 are at risk and following at their deep cells. The parts
+  from `node_scores` and the exit direction from `node_direction` equal the exact values, and
+  main's differ.
+* **W1b, bins.** `n_bins = 30` and U = 1, with **24** bins whose total is 1 − 2⁻⁴⁶ (f = 1.4e-14,
+  non-certain) and varying causes, followed by bins with positive λ_j up to τ_bin = 27.
+  `bin_survival` first reaches 0 at bin 23, and main's `rest` reads 0 where the truth is O(0.5).
+  * Review 1 proposed factors of 2⁻⁵⁰. That size is not used, because 2⁻⁵⁰ is below
+    `CERTAIN_EXIT`: those bins would read as certain, the fix would keep main's 0, and the
+    witness could never pass (see the remediation table).
+  * `pre.py` also confirms that 23 bins at 2⁻⁴⁷ reach 0 at bin 22, and 22 bins at 2⁻⁵⁰ at bin 21.
+* **W3, engine level (settlement 4: the fallback, as minor 4 specifies).** No exact law can carry
+  this witness. The rows involved carry mass at most 2⁻⁹⁶⁹. `Law.gateaux`'s complex step of
+  1e-30 exceeds such masses. The saturated jumps carry ulp(Λ) error. And the direction cannot be
+  seen at the truth.
+  * **The fit.** `ContinuousLongitudinalTMLE` on `simulate_ct(300, 1)`, cross-fitted with
+    `n_folds=2` (an in-sample fit refuses a user learner). The cause-1 hazard is a `CoxHazard`
+    subclass whose cumulative hazard adds 30 per grid time after day 5 for units with L = 1 at
+    the slot.
+  * **What it achieves.** At **following, at-risk** rows, the death bound holds 42 or more cells
+    at 1 − 1e-8, so S reaches 0 there.
+  * **Assertions.**
+    * `record.survival_underflow_share > 0`.
+    * The fit is finite.
+    * A wrapped `walk_node` captures each node's initial `(problem, state)`, and the score parts
+      recomputed from the engine's own `_Parts` equal the exact `Fraction` Z at `rtol 1e-12`.
+    * `_main_node_curves` on the same state is off by more than 0.01. This is the pattern of
+      `test_continuous_survival_underflow.py:585, 617`.
 
-* M1a: factor f replaced by 1 in the recurrence. W1 fails.
-* M1b: off by one (`Z(u_k) = G(u_k)`, no shift). W1 fails.
-* M1c: factor from the deaths only, without the visit exit. W1 fails, since W1's visit exits
-  are nonzero at deep cells.
-* M1d: x without the mask `1{u ≤ τ}`. W1 fails on the target with τ < M − 1.
-* M1e: deep rows taken from `S[:, 0]`. The deep path never runs, so W1 and W1s fail.
-* M2a: the certain mask is `f == 0` (or `f <= 0`) in place of `f <= CERTAIN_EXIT`. W1c row 3
-  fails byte identity.
-* M2b: certain cells sent to the recurrence (no certain mask). W1c fails, and so do
-  `test_survival_guard` and `test_x70_agreement_on_law_m` (`test_continuous_longitudinal_exact.py:192, 779`).
-* M2c: the mask is not cumulative (only the certain cell itself). W1c fails on the cells after
-  the scheduled column.
-* M3a and M3b on the bins: factor 1, and off by one. W1b fails.
-* M4: chained indexing (`values[p][idx][deep] = …`). W1 fails, because the write lands on a copy.
+**Mutation controls.** Each one makes a named test fail:
 
-**Exactness on ordinary fits:**
+| control | mutation | caught by |
+| --- | --- | --- |
+| M1a | factor set to 1 | W1 |
+| M1b | no shift: `Z(u_k) = G(u_k)` | W1 |
+| M1c | factor from the deaths only | W1: visit exits are nonzero at deep cells |
+| M1d | x without `1{u ≤ τ}` | W1 |
+| M1e | deep rows from `S[:, 0]` | W1, W1s |
+| M2a | certain = `f <= 0` | W1c row 3 |
+| M2b | no certain mask | W1c rows 2 and 3, `test_survival_guard` |
+| M2c | certain mask not accumulated | W1c, on the cells after a scheduled column |
+| M3a, M3b | bins: factor 1; no shift | W1b |
+| M4 | chained indexing | W1 |
+| M5 | stacked targets mis-tiled (target p reads target p+1's G) | W1: P = 3, different τ and causes |
+| M6 | the §4(f) check deleted | both §4(f) witnesses |
 
-* E1: a property test over random ordinary inputs (S ≥ 1e-200), with and without certain
-  columns, exact and tilted. The new `node_curves` and `node_direction` equal the frozen main
-  copies by `tobytes()`, and a monkeypatched sentinel on `tail_ratio` shows the deep path never
-  ran.
-* E2: the deep path, forced on ordinary non-certain rows through a private switch, agrees with
-  main at `rtol 1e-12`, and its factor equals `1 − exits.sum(axis=0)` bit for bit.
-* E3: `test_continuous_longitudinal_exact.py`, `test_continuous_longitudinal.py`,
-  `test_continuous_longitudinal_design.py`, `test_planned_fits_refit.py` and the longitudinal
-  memory tests pass unmodified.
+Rev 1 said `test_x70_agreement_on_law_m` also catches M2b. That is dropped (minor 2): the guard is
+invisible in the estimate and the curve.
 
-Gates before handoff: `pytest -q -n auto --dist loadgroup`, ruff and mypy, `nox -s docs`, and
+**Exactness.**
+
+* **E1.** A property test over random ordinary inputs (S ≥ 1e-200), with and without certain
+  columns, exact and with residues. `node_curves` and `node_direction` equal the frozen main
+  copies by `tobytes()`. A sentinel monkeypatched on `L.tail_ratio`, the name `L` imports, shows
+  that the deep path never ran.
+* **E2.** The deep path is forced on ordinary non-certain rows by monkeypatching the
+  `SURVIVAL_UNDERFLOW` name `L` imports to 2.0, with no test-only switch (minor 8). It agrees
+  with main at `rtol 1e-12`. A direct `underflow_cells` call shows the factor equals
+  `1 − exits.sum(axis=0)` bit for bit.
+* **E3.** The existing tests pass unmodified: `test_continuous_longitudinal_exact.py`,
+  `test_continuous_longitudinal.py`, `test_continuous_longitudinal_design.py`,
+  `test_planned_fits_refit.py` and the longitudinal memory tests.
+
+**Runtime (minor 8).** The synthetic witnesses, E1 and E2 should take under 5 s. One in-sample
+default fit of `simulate_ct(300, 1)` measured 3.6 s here, so W3 and the two §4(f) fits, all
+cross-fitted with 2 folds, are estimated at about 10 s each. That is about 35 s in all, against
+`tests/ci-budget.json` `unit_seconds` 1500. The PR measures it and states it.
+
+**Gates.** `pytest -q -n auto --dist loadgroup`, ruff, mypy, `nox -s docs`, and
 `python -m tests.docs_impact --worktree --body-file <body>`.
 
 ## 8. Documentation
 
-* `L:19-26` module docstring: the guard paragraph becomes two cases, a certain exit (the
-  guard, kept) and an underflowed survival (the recurrence, with its identity). Add one sentence
-  on why no refusal is needed. `L:217` (`_Parts.values` comment) changes to match.
-* `docs/technical-reference/continuous-time-longitudinal.md:99-105`: the same two cases, the
-  recurrence, the `CERTAIN_EXIT` rule, and "no division by S remains, so the engine refuses
-  nothing on underflow". Name the witness module.
-* `docs/technical-reference/index.md:56`: append "and the survival-underflow witnesses in
-  `tests/unit/test_continuous_longitudinal_underflow.py`".
-* `_targeting.py:74-79`: the `SURVIVAL_UNDERFLOW` comment names both engines.
-  `_targeting.py:235-245`: `tail_ratio`'s docstring names its second caller.
-* `continuous-time-survival.md` §"Survivals that underflow" (`:140-185`): `docs_impact` lists it
-  through the `survival/*` glob (`tests/docs_map.py:601`). Add one cross-reference sentence, or
-  waive it with the reason that the point-treatment engine is unchanged.
-* `method-evidence/continuous-time-longitudinal.md`: no change, unless the replay moves a key.
+* `L:19-26` and `L:217`: the guard paragraph becomes two cases. A certain exit (by the
+  `CERTAIN_EXIT` rule) keeps the guard; an underflowed survival takes the recurrence. Add why no
+  survival refusal is needed.
+* `docs/technical-reference/continuous-time-longitudinal.md:99-105`: the same, plus
+  `result.record.survival_underflow_share` (as `continuous-time-survival.md:169` does) and the
+  witness module.
+* The same page, "What is refused" (`:232-246`): a row for §4(f)'s `DataError`.
+* `docs/technical-reference/index.md:56`: name the underflow witnesses and the non-finite check.
+* `_targeting.py:74-79` and `:235-245`: name the second caller.
+* `docs_impact` waivers: `continuous-time-survival.md` and
+  `docs/user-guide/survival-exact-times.md` are listed through `survival/*`
+  (`docs_map.py:600, 608`). Waive both: the point-treatment engine is unchanged. Optionally add
+  one cross-reference sentence to the first.
+* Rev 1's claim that `test_documentation_api.py` lists record fields is dropped (minor 7): it
+  lists none.
 
 ## 9. Order of work and cost
 
-1. Witnesses W1-W3 and the mutation controls, failing on main.
-2. Implementation (§4), then E1-E3, the fast suite and `nox -s docs`. About 1 day.
-3. A/B replay: the base side from an export of `628f41347`, the B side from the branch. About
-   1.7 core-hours per side. Results go in the PR body.
-4. Only if the replay moves a key: a targeted or complete rerun (§6).
+1. Write W1–W3, the §4(f) witnesses and the controls, with their preconditions, failing on main.
+2. Implement §4(a)–(f), then E1–E3, the fast suite and `nox -s docs`. About 1 to 1.5 days.
+3. Run the A/B replay, about 1.7 core-hours per side, and put the results in the PR body.
+4. Only if a key moves: a targeted or full rerun (§6).
 
 ## 10. Open questions
 
-1. **Complete screen or spread replay?** This plan treats the change as result-neutral for the
-   study on four grounds. The deep path needs S < 1e-250, a cumulative exit hazard above about
-   575 inside one segment. The probed fits sit at S ≥ 4e-4. No fit bounded a jump. The 80-fit
-   replay will be identical at `rtol 0`. Screening all 6,399 primary keys plus the secondary fits
-   would cost about as much as a full rerun (about 145 core-hours or more). Does the owner accept
-   the spread? The recommendation is yes, with field §4(e) recording the margin at the next
-   regeneration.
-2. **The `CERTAIN_EXIT` corner.** A death cell bounded at 1 − 1e-8 together with a visit clipped
-   at 1 − 1e-8 has f ≈ 1e-16. That is below the threshold, so it is read as certain and keeps
-   today's expression. Accept this (it is no regression; both bounds acting in one cell is
-   extreme), or use a structural certain flag carried from `_node_base` (`dV == 1` kept) through
-   `NodeState`? A carried flag is exact but adds a `(c, M)` boolean to the state and to `tilt`.
-3. **Add `survival_underflow_share` to `ContinuousLongitudinalRecord`?** It gives parity with
-   #986 and costs one integer per node. It is a public record field, so the API docs and
-   `test_documentation_api.py` list it. The recommendation is yes.
-4. **Can an exact law reach the threshold?** W3 needs a `point_law` variant whose saturated
-   segment survival underflows while a unit is still at risk. That takes about 32 cells with a
-   death jump near 1 − 1e-8, so it may need a grid larger than the exact laws use today. If the
-   exact g-formula machinery cannot do this at a feasible size, the fallback in §7 applies.
-5. **A post-condition, as in #986 §2(e)?** With the fix, `values` is finite whenever the exits
-   are finite. A NaN learner output still walks to an unconverged NaN fit silently: the trial
-   check at `L:643` halves, and the initial pass is never checked. This predates the defect and
-   is out of scope here. Should it become its own row?
+None remain. The owner settled rev 1's five on 2026-12-03:
+
+1. The spread replay, with no full screen.
+2. `CERTAIN_EXIT = 2⁻⁴⁸`, with the corrected rationale.
+3. Add `survival_underflow_share`, following minor 5.
+4. W3 uses the fallback.
+5. The non-finite check is in this PR.
+
+## Remediation of review 1
+
+| finding | action |
+| --- | --- |
+| Major 1: W1 does not reach underflow | W1 row 0 now has **42** bounded cells (f = 1e-8). `pre.py` on main: S first equals 0 at column 85, 40 cells reach only subnormal, main errs by 0.52. Every witness asserts its precondition and that the frozen main copy is off by more than 0.01. Deep cells on both sides of τ (M1d) |
+| Major 2: W1b does not reach underflow | **Adopted in intent; the 2⁻⁵⁰ size is rejected.** 2⁻⁵⁰ < `CERTAIN_EXIT` = 2⁻⁴⁸ (settlement 2), so those bins read as certain, the fix keeps main's 0, and W1b could not pass. Instead: 24 bins of 2⁻⁴⁶, where S_bin = 0 at bin 23 (`pre.py`), with positive λ_j up to τ_bin = 27. Precondition asserted. The bins' reach moves from B ≥ 16 to B ≥ 18, because non-certain factors exceed 2⁻⁴⁸ |
+| Major 3: W1c row 3 cannot see M2a | Row 3 has 22 directly built positive-residue columns in [1.1e-16, 2.2e-16]. S < 1e-250 from the 16th column. Under M2a, 86 of 95 deep cells differ from main, by up to 0.35 (`pre.py`) |
+| Major 4: the non-finite check has no design | §4(f): placement, NaN-jump exemption, row count, message, two witnesses, a control and M6. Silent NaN on main confirmed (`nan.py`). Committed records checked, including `secondary-rows.csv.gz` (254 non-finite, all X70 `interval_refused`). A refusal row in the docs |
+| Minor 1: the `CERTAIN_EXIT` rationale | §4(a) rewritten: X70 takes 0 steps, so f is exactly 0 there; the residue grows with steps (review's measurements); why no result moves materially; the reverse misclassification. §5 states the claim only where it holds |
+| Minor 2: the M2b claim about `test_x70_agreement_on_law_m` | dropped. M2b is carried by W1c and `test_survival_guard` |
+| Minor 3: index spaces | §4(b)3 uses `sub` and `idx`, and the same for the bins |
+| Minor 4: W3 | the fallback, specified concretely in §7 W3 |
+| Minor 5: `survival_underflow_share` | computed from `bases` through `underflow_cells`; bins excluded; added to `to_dict`; the regeneration claim dropped |
+| Minor 6: replay details | scenario keys per secondary cell; `probe.csv` kept apart from `rows.csv`; the fix's mask on both sides; base side from an export |
+| Minor 7: documentation | the record field, the refusal row, the user-guide waiver; the `test_documentation_api.py` claim dropped |
+| Minor 8: test mechanics and budget | E2 by patching `L.SURVIVAL_UNDERFLOW`; E1's sentinel on `L.tail_ratio`; a runtime estimate of about 35 s against 1500 s, measured in the PR |
+| Nit 1: what the factor bits are for | §2: they matter for accuracy and E2; non-deep cells stay identical through the early returns |
+| Nit 2: one `tail_ratio` call | §4(b)3 stacks `(P·d, M)`, so one loop over M. M5 added |
+| Nit 3: the probe's mask | §6 notes that the counts used `f <= 0`; they are 0 either way |
+| Nit 4: M4 | kept as written |
