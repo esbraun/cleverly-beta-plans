@@ -8,3 +8,6 @@ exit L4-n2000-p50-whole 0 17:45:38
 exit L4-n2000-p50-stream 0 17:50:16
 exit L2-base 0 17:50:18
 exit L5-cand 0 18:04:19
+exit L1-base-1 0 18:13:01
+exit L1-cand-1 0 18:15:35
+exit L1-cand-2 0 18:18:07
