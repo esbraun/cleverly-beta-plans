@@ -1,146 +1,179 @@
 # X130 Learner-assessment tools: Part C plan (longitudinal fits)
 
-Rev C1, 2026-12-03. This is the first draft. No Part C review exists yet, and the Opus plan review comes next.
+Rev C2, 2026-12-03. This revision remediates plan review C1 (`plan-review-C1.md`, commit
+`c31a2058`): 5 major, 13 minor and 6 nits, with S1 to S5 from the source reads. It also folds in
+the first-hand reads of `sources-C.md` (plans #1278) and the coordinator's decisions on Q2, Q3
+and Q4 (2026-12-03). Q1 is still with Eric, and work proceeds on Part C shipping the history
+test. The table at the end records where each finding went.
 
-Code is cited at cleverly-tmle main `ba0dfeb9` (the Part B merge, #982). Part A's plan is
-`plan.md` rev 32, Part B's is `plan-B.md` rev B4, and Part A3's is `plan-A3.md` rev A3-6. Where
-this file and `plan.md` sections 1, 3 to 8 disagree about Part C, this file governs. `plan.md`
-sec. 1 says that Part C gives `LongitudinalPlasmodeLaw` learned node models. Rev 27 superseded
-that: no learned-law piece ships before A3 lands, and section 1.4 below places the longitudinal
-version of A3's design.
+Code is cited at cleverly-tmle main `ba0dfeb9` (the Part B merge, #982). The other parts' plans
+are:
 
-**Framing (Eric, 2026-11-30 and 2026-12-02).** The three principles hold. Users bring their own
-nuisance estimators, own their validation, and use the library's tools to validate them. Every
-check in Part C reads the user's fitted pipeline on the user's data. It reports a flag or a
-reading, says what it cannot show, and never prints that a learner is adequate. `passed` is
-`False` or `None`, never `True`; a learner check's `flagged` is `True` (a finding) or `False` /
-`None` (no finding), and no finding is not a pass. The tools cover TMLE estimators only, and the
-library certifies no learner. Part C adds no estimator and recalibrates no learner.
+- Part A: `plan.md` rev 32;
+- Part B: `plan-B.md` rev B4;
+- Part A3: `plan-A3.md` rev A3-6.
 
-**What Part C is.** It is one cleverly-tmle PR with five pieces:
+Where this file and `plan.md` sections 1 and 3 to 8 disagree about Part C, this file governs.
+`plan.md` sec. 1 says that Part C gives `LongitudinalPlasmodeLaw` learned node models. Rev 27
+superseded that: no learned-law piece ships before A3 lands. Section 1.4 places the longitudinal
+version of A3's design, which the coordinator has decided as a later part.
 
-1. Lift the Part C gap (`_learner_refusals.py`, `_LATER_PARTS["longitudinal"] = "C"`). Then
-   `result.diagnostics.learners()` and the subsample ladder run on `LTMLE` fits (survival,
-   competing-risk, repeated-outcome and MSM fits, and the `SurvivalCTMLE`, `SurvivalDRTMLE` and
-   analytic `RieszLTMLE` variants) and on `SDR` and `IPSI` fits. Every other case is refused
-   with its reason (section 1.3).
-2. Make the share refits longitudinal: one global **unit thinning** across every node, role,
-   fold and pooled or long-format fit (section 2.2). The roles are outcome, pseudo-outcome,
+**Rev C2 in short.**
+
+- **Theory.** Section 2.1 is rewritten from Luedtke Lemma 1 (LTMLE), Díaz Lemma 3 and Theorem 4
+  (SDR), and Kennedy's Theorem 3 with its Lemmas 5 and 6 (IPSI). The sequential-regression
+  slopes now carry different labels and readings on LTMLE and SDR fits (S1).
+- **IPSI.** A fit whose every tilt has `delta = 1` refuses the refit checks, and its mechanism
+  readings say they have no bearing on the estimate (S2). IPSI's truth is a declared Monte Carlo
+  (m3).
+- **Levels.** Both tested readings are now stated as conservative on cross-fitted parametric fits.
+  The level gates that carry evidence are the adaptive pipelines', and a new adaptive mechanism
+  pipeline, P-gSL, is added (M1).
+- **Monte Carlo redraws** scale with the family size (M2).
+- **The pseudo-learner wrap** follows the estimator's own predicate (M3).
+- **The ladder** runs on `SurvivalCTMLE` with the plug-in clause (Q4, m7).
+- **Budget:** about 50 CPU-h plus an 8 CPU-h pilot.
+
+**Framing (Eric, 2026-11-30 and 2026-12-02).**
+
+- The three principles hold: users bring their own nuisance estimators, own their validation,
+  and use the library's tools to validate them.
+- Every Part C check reads the user's fitted pipeline on the user's data. It reports a flag or a
+  reading, says what it cannot show, and never prints that a learner is adequate.
+- `passed` is `False` or `None`, never `True`. A learner check's `flagged` is `True` (a finding)
+  or `False` or `None` (no finding), and no finding is not a pass.
+- The tools cover TMLE estimators only, and the library certifies no learner.
+- Part C adds no estimator and recalibrates no learner.
+
+**What Part C is.** One cleverly-tmle PR, in five pieces:
+
+1. **Lift the Part C gap** (`_learner_refusals.py`, `_LATER_PARTS["longitudinal"] = "C"`). Then
+   `result.diagnostics.learners()` and the subsample ladder run on these fits:
+   - `LTMLE`: survival, competing-risk, repeated-outcome and MSM fits, and the `SurvivalCTMLE`,
+     `SurvivalDRTMLE` and analytic `RieszLTMLE` variants;
+   - `SDR`;
+   - `IPSI`.
+
+   Every other case is refused with its reason (section 1.3).
+2. **Make the share refits longitudinal.** One global unit thinning applies across every node,
+   role, fold and pooled or long-format fit (section 2.2). The roles are outcome, pseudo-outcome,
    treatment, censoring and competing.
-3. Extend calibration per node. Every sequential regression gets a tested slope. Today the
-   longitudinal report keeps the untested `regression_slope` alone (`validation/nuisance.py:1530`).
-   Categorical treatment nodes also get one-vs-rest slopes (section 2.3).
-4. Add one new check, the **history calibration test** of each binary or categorical node
-   mechanism (treatment, censoring, competing). It is a regression of the node's residual on a
-   fixed basis of the node's full history, with an exact Monte Carlo null (section 2.4). It is
-   the Bernoulli counterpart of Part B's coverage test. It exists because the shipped
-   calibration slope cannot see a propensity fitted on a reduction of the history (probe:
-   0 of 200 against 200 of 200, section 8).
-5. Carry Part B's density coverage test and ratio balance check to the continuous and mixed
-   nodes of longitudinal modified treatment policies, with the full history as the regressor set
-   (section 2.5). Add the cumulative-weight readings (section 2.6).
+3. **Calibrate per node.** Every sequential regression gets a tested slope, with a reading that
+   differs between LTMLE and SDR (section 2.3). Categorical nodes get one-vs-rest slopes.
+4. **Add the history test** of each binary or categorical node mechanism (treatment, censoring,
+   competing). It regresses the node's residual on a fixed basis of its history, with a
+   Monte Carlo null that is exact for a mechanism fixed apart from the labels (section 2.4). It
+   is the Bernoulli counterpart of Part B's coverage test. It exists because the shipped
+   calibration slope cannot see a propensity fitted on a reduced history (probe: 0 of 200 against
+   200 of 200, section 8).
+5. **Carry Part B's density coverage and ratio balance checks** to continuous and mixed nodes,
+   and add the cumulative-weight readings (sections 2.5 and 2.6).
 
-**What Part C is not.** It adds no learned law and no plasmode, no recalibrator, and no verdict
-that a nuisance is adequate. It does not cover the continuous-time TMLEs (`continuous_survival`,
-`continuous_longitudinal`): `plan.md` sec. 1 assigns them to Part D, and `_LATER_PARTS` maps them
-to `"D"`. It also does not cover the inverse-weight identities that X132 Part B owns (section 1.4).
+**What Part C is not.** It adds:
+
+- no learned law and no plasmode;
+- no recalibrator;
+- no verdict that a nuisance is adequate;
+- no positivity flag.
+
+It does not cover the continuous-time TMLEs (`continuous_survival`, `continuous_longitudinal`):
+`plan.md` sec. 1 assigns them to Part D, and `_LATER_PARTS` maps them to `"D"`. It also does not
+cover the inverse-weight identities that X132 Part B owns (section 1.4).
 
 ## 0. Sources
 
 ### Cited
 
-| ref | source | locator | recorded read in | what Part C takes |
-| --- | --- | --- | --- | --- |
-| DWHS | Díaz, Williams, Hoffman and Schenck (2023), *JASA* 118(542); **arXiv v4** (2006.01366v4) and the JASA supplement read; the published main text was not obtained | Lemma 1 eq. (5), (6), p. 16; Theorem 3, p. 22; Lemma 2, pp. 22-23; Section 5.4, pp. 27-28 | `rows/Fix-9/sources.md` sec. 1, first-hand on Eric's machine 2026-11-13 (plans commit `7e5f4643`; the row is archived) | the remainder of a longitudinal MTP fit, `sum_t sum_{s>t} E[C'_{t,s} (r'_s - r_s)(m'_s - m_s) | ...]` with `C'_{t,s}` the product of the estimated ratios between `t` and `s`; Theorem 3's product-rate and **bounded-ratio** conditions; `tau + 1` multiply robust consistency; the classifier ratio. Cited at arXiv v4's numbering, as Fix-9 recorded it |
-| L11 | Zhao, Dalmasso, Izbicki, Lee, UAI 2021, arXiv 2102.10473v6 | Thm. 1; Thm. 2, Cor. 1; sec. 3.1; Alg. 1, 3 | `sources.md` [L11] | Part B's coverage test, unchanged. Thm. 1's reduction argument motivates the full-history regressors of sections 2.4 and 2.5 |
-| CGH | Czado, Gneiting and Held (2007 manuscript) | eqs. (1), (2), (B.1) | `sources-local.md` sec. 7 | the randomized PIT. This is only the alternative statistic named in section 2.4, not the shipped one |
-| [7] | Politis and Romano (1994) | Thm. 2.1, Cor. 2.1 | `sources-local.md` sec. 1 | the ladder's two regimes. The unit is the panel unit, or the cluster |
-| [10] | Gneiting, Balabdaoui, Raftery (2007) | Def. 1(a), Thm. 2 | `sources-local.md` sec. 4 | calibration is necessary, not sufficient, and only out-of-fold forecasts are tested |
+All of the following were read first-hand and are recorded in `sources-C.md` (plans #1278),
+unless the row says otherwise.
 
-Not taken from any source, and marked **[derivation]** where used:
+| ref | source | locator | what Part C takes |
+| --- | --- | --- | --- |
+| LSvdLC | Luedtke, Sofrygin, van der Laan and Carone, "Sequential double robustness in right-censored longitudinal models", arXiv 1705.02459v2 (no journal version found) | Section 3 (pp. 8-11); eq. (1), **Lemma 1** eq. (2)-(4), p. 12; Theorem 2, p. 12; Remark 8, pp. 18-19 | the LTMLE remainder per node: node `s`'s treatment error `(1 - pi_s/pihat_s)` times the **total** error `Qhat_s - Q_s` of node `s`'s regression, weighted by the product of the *estimated* earlier weights. LTMLE is DR for `Q_0` but not SDR (p. 11). Two printing slips: `SP.t` prints "`= 0`" for "`= 1`", and eq. (2)'s sum is printed from `s = t` where eq. (3) sums from `t + 1` |
+| DWHS | Díaz, Williams, Hoffman and Schenck (2023), *JASA* 118(542), 846-857, **typeset published article** | Lemma 1, eqs. (5)-(6), p. 851; **Theorem 3** (TMLE), p. 853; Lemma 2, p. 853; **Lemma 3**, eq. (7)-(8), and **Theorem 4** (sequential regression estimator, SDR), p. 854; p. 850 (no efficiency theory for policies that depend on `P`) | the MTP remainder, `sum_{s>t} E[C_{t,s}(r'_s - r_s)(m'_s - m_s) | ...]`. Theorem 3's product rate and bounded-ratio condition for the TMLE. Theorem 4's rate for SDR, `sum_t ||rhat_t - r_t|| ||mcheck_t - mcheck^dagger_t||`, where the outcome factor is the node regression's own error against the conditional expectation of the estimated pseudo-outcome, with the bounded-ratio condition repeated. IPSI is outside Theorems 2 to 4 |
+| K19 | Kennedy (2019), *JASA* 114(526), 645-656; arXiv 1704.00211v3 and the JASA supplement (the typeset main text was not obtained; the supplement's numbering matches) | Theorem 2, p. 7; **Theorem 3**, p. 13, assumption 4; **Lemmas 5 and 6**, appendix pp. 7-10 | the IPSI remainder: outcome-by-treatment products over `s <= t`, treatment-by-treatment products `||pihat_s - pi_s|| ||pihat_t - pi_t||`, and the squared term `delta(delta - 1)(2a_t - 1)(pibar_t - pi_t)^2 / {...}`. Each `pihat_t` must converge faster than `n^-1/4`. At `delta = 1` the uncentred influence function is `Y` (`sources-C.md` sec. 4, [derivation], checked by review C1) |
+| vdLG | van der Laan and Gruber (2012), *Int. J. Biostat.* 8(1), Art. 9 | Theorem 1, pp. 12-13; Section 3.6, p. 18 | the LTMLE algorithm and its efficient influence curve only. The paper states no remainder and no rate, so it is not cited for either |
+| BR | Bang and Robins (2005), *Biometrics* 61 | p. 966-967 | the sequential-regression recursion, and double robustness over a union of **parametric** working models only |
+| PPGWvdL | Petersen et al. (2012), *SMMR* 21(1) | Section 4, Section 7 | context only: inspect fitted probabilities, not only the weights. Sec. 7 says the longitudinal positivity check needs further work. Part C claims no threshold from it |
+| J16 | Jackson (2016), *Epidemiology* 27(6) | Table 1, Diagnostics 1-3; Discussion | context only: what to tabulate over time (history-conditioned balance, cumulative weights). It gives no test, variance or threshold, so it is not prior art for the history test's null |
+| L11 | Zhao, Dalmasso, Izbicki, Lee, UAI 2021 | Thm. 1; Thm. 2, Cor. 1; sec. 3.1; Alg. 1, 3 | Part B's coverage test, unchanged. Thm. 1's reduction argument motivates the history regressors of 2.4 and 2.5. Recorded in `sources.md` [L11] |
+| CGH | Czado, Gneiting and Held (2007 manuscript) | eqs. (1), (2), (B.1) | the randomized PIT, which is only the alternative statistic of 2.4. Recorded in `sources-local.md` sec. 7 |
+| [7] | Politis and Romano (1994) | Thm. 2.1, Cor. 2.1 | the ladder's regimes, with the panel unit or cluster as the unit. Recorded in `sources-local.md` sec. 1 |
+| [10] | Gneiting, Balabdaoui, Raftery (2007) | Def. 1(a), Thm. 2 | calibration is necessary, not sufficient, and is tested out of fold. Recorded in `sources-local.md` sec. 4 |
 
-- the static-regime form of the remainder (2.1);
-- the out-of-fold pairing of a sequential regression with its fold's generated target (2.3);
-- the history test's null and its reduction blind spot (2.4);
+Several steps are not from any source and are marked **[derivation]** where used. Each is
+restated in `validation-methods.md` with its conditions.
+
+- the out-of-fold pairing of a regression with its fold's target, and its carry-over (2.3);
+- the history test's null, its behaviour under cross-fitting, and its reduction blind spot (2.4);
 - the per-node balance identity on the rows at risk (2.5);
-- the cumulative-ratio tail reading (2.6);
-- unit thinning across nodes (2.2).
+- unit thinning across nodes (2.2);
+- the IPSI `delta = 1` identity, from K19 Theorem 2 as transcribed (2.1).
 
-`validation-methods.md` restates each one with its conditions.
+### Not obtained (nothing in this plan rests on them)
 
-### Sources to read locally (not read; nothing in this plan rests on them)
-
-1. **van der Laan and Gruber (2012)**, *Int. J. Biostat.* 8(1), "Targeted minimum loss based
-   estimation of causal effects of multiple time point interventions". It is the static- and
-   dynamic-regime LTMLE remainder. Section 2.1 states that form as a [derivation] from DWHS's
-   Lemma 1 with indicator ratios. A read would let the docs cite it.
-2. **Bang and Robins (2005)**, *Biometrics* 61(4): the sequential-regression construction and
-   its double robustness.
-3. **Luedtke, Sofrygin, van der Laan and Carone (2017)**, arXiv 1705.02459, "Sequential double
-   robustness in right-censored longitudinal models". It is SDR's robustness, and it would tell
-   whether its proof says anything about the sequential regressions' generated targets that
-   section 2.3 should state.
-4. **Kennedy (2019)**, *JASA* 114(526), incremental propensity score interventions. The plan
-   takes IPSI's remainder shape (a squared propensity term, so a propensity error alone biases
-   the estimate) from the code (`linear-remainder-audit.md` row "IPSI", citing
-   `incremental.py:57-73`), not from the paper. The docs sentence in 6.2 waits for this read.
-5. **Petersen, Porter, Gruber, Wang and van der Laan (2012)**, *SMMR* 21(1), on positivity
-   diagnostics. It is prior art for the weight readings of 2.6. The plan claims nothing from it.
-6. **Jackson (2016)**, *Epidemiology* 27(6), "Diagnostics for confounding of time-varying and
-   other joint exposures". It is prior art for history-conditioned balance over time, and the
-   docs should cite it beside the history test if it supports that use.
-7. **The published JASA text of DWHS.** The published numbering of Lemma 1 and Theorem 3 is
-   unverified (Fix-9 and `guide/science.md` note that arXiv and published numbering differ).
-   The docs cite arXiv v4 until it is read.
+- The typeset JASA main text of K19. The arXiv and supplement numbering agree; the typeset
+  wording and pages are unverified.
+- A journal version of LSvdLC.
+- Typeset pages of PPGWvdL and J16, and J16's eAppendix.
 
 ## 1. Scope
 
 ### 1.1 Which longitudinal fits exist (from the code)
 
-All of these have `assessment_family == "longitudinal"` (`longitudinal/estimator.py:2390`).
-`_learner_refusals._fitted_method` reads `config.estimator` for this family.
+All of these fits have `assessment_family == "longitudinal"` (`longitudinal/estimator.py:2390`).
+`_learner_refusals._fitted_method` reads `config.estimator` for the family.
 
 | fit | `config.estimator` / `fitted_method` | role learners | notes |
 | --- | --- | --- | --- |
-| `LTMLE` (`estimator.py:10640`) | `tmle` | `outcome_learner`, `pseudo_learner` (defaults to the outcome library read as a regression), `treatment_learner`, `censoring_learner`, `competing_learner`; `joint_learner` (TDTransformer) | end of study, survival (`survival_model` iterated or `"hazard"`, which pools long-format hazard fits), competing risks, eliminated causes, repeated outcomes, `msm=`, categorical, continuous and mixed nodes (MTPs on the density or classifier route), clusters, weights, known mechanisms, held designs, learned regimens |
-| `SurvivalCTMLE` (`collaborative.py:1617`) | `tmle` (inherits) | `outcome_learner` only; the treatment and censoring candidates are main-term logistic models fitted in house | every estimate is a point; `plugin_std_error` is kept as a diagnostic |
-| `SurvivalDRTMLE` (`drift.py:1524`) | `tmle` (inherits) | outcome, treatment, censoring | kernel regressions on indices are fitted in house |
-| `RieszLTMLE` (`riesz/longitudinal.py:764`) | `riesz_tmle` | as `LTMLE`, plus the representer (`AnalyticRepresenter` reads the mechanism; `DirectRiesz` learns it with no mechanism) | cross-fitting required |
-| `SDR` (`estimator.py:11146`) | `sdr` | as `LTMLE` | no fluctuation; node regressions are fitted to the transform `phi_t` (DWHS eq. (4)), which can leave `[0, 1]` |
-| `IPSI` (`estimator.py:11470`) | `ipsi` | as `LTMLE` | the tilt factor is bounded by the `delta`s by construction (`IPSINodeRow`, `validation/longitudinal.py:189-218`) |
-| `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | `gcomp`, `ipw`, `parametric_gformula` | | already `API_REDIRECTION` (`_learner_refusals.py:39-41`); unchanged |
+| `LTMLE` (`estimator.py:10640`) | `tmle` | `outcome_learner`; `pseudo_learner` (falls back to the outcome library read as a regression, `_pseudo_learner`, `estimator.py:6951-6959`); `treatment_learner`; `censoring_learner`; `competing_learner`; `joint_learner` (TDTransformer) | end of study, survival (iterated, or `survival_model="hazard"` with pooled long-format hazard fits), competing risks, eliminated causes, repeated outcomes, `msm=`; categorical, continuous and mixed nodes (MTPs on the density or classifier route); clusters, weights, known mechanisms, held designs, learned regimens, `markov_order` |
+| `SurvivalCTMLE` (`collaborative.py:1617`) | `tmle` (inherited) | `outcome_learner` only; its treatment and censoring candidates are main-term logistic models fitted in house | every estimate is a point; `plugin_std_error` is a diagnostic |
+| `SurvivalDRTMLE` (`drift.py:1524`) | `tmle` (inherited) | outcome, treatment, censoring | kernel regressions on indices are fitted in house |
+| `RieszLTMLE` (`riesz/longitudinal.py:764`) | `riesz_tmle` | as `LTMLE`, plus the representer (`AnalyticRepresenter` reads the mechanism; `DirectRiesz` learns it without one) | cross-fitting required |
+| `SDR` (`estimator.py:11146`) | `sdr` | as `LTMLE` | no fluctuation; node regressions fit the transform `phi_t` (DWHS eq. (4)), which can leave `[0, 1]` |
+| `IPSI` (`estimator.py:11470`) | `ipsi` | as `LTMLE` | tilt factor `W_t <= max(delta, 1/delta)` (K19; `IPSINodeRow`, `validation/longitudinal.py:189-218`); the weight also carries `1{C_s = 1}/omega_s` (`ipsi.py:33-40`) |
+| `SequentialGComputation`, `SequentialIPW`, `ParametricGFormula` | `gcomp`, `ipw`, `parametric_gformula` | | already `API_REDIRECTION`; unchanged |
 
-Two things exist today and are reused:
+**What a fit stores.**
 
-- **What a fit stores.** It keeps `Mechanism` (`longitudinal/sequential.py:309-446`): the
-  out-of-fold `treatment_observed`, `censoring_observed`, `competing_observed`, `densities` per
-  continuous component, and `policy_numerators` (the ratio `r_t` at continuous nodes).
-  It also keeps `SequentialStep` per regimen and node (`sequential.py:700-800`), whose `initial`
-  is the stitched out-of-fold regression. On a cross-fitted fit, `regression_target` row `i`
-  is "the target that row `i`'s held-out fold composed from that fold's untargeted prediction at
-  the later node". SDR (`sdr.py:388`, `:417`) and IPSI (`ipsi.py:665`) store the held-out slice
-  of their targets in the same field.
-- **What the reports do.** `diagnostics.nuisance_models()` on a longitudinal fit
-  (`validation/longitudinal.py:1457-1611`) gives tested binary reports for treatment, censoring,
-  competing, hazard and a binary end outcome. A continuous end outcome and every pseudo-outcome
-  regression get an untested `_continuous_report` (no `folds`). A multinomial node gets the log
-  loss only. A continuous node gets the density's log loss only. `refit(data, frozen_folds=,
-  frozen_seeds=)` exists (`estimator.py:9775-9810`). The scalar `subset` test runs as a reading
-  (the SDR pilot, `plan.md` rev 13).
+- `Mechanism` (`sequential.py:309-446`) holds the out-of-fold `treatment_observed`,
+  `censoring_observed`, `competing_observed`, `densities` and `policy_numerators`. The node
+  factors are unbounded; `g_bounds` acts on the cumulative product only.
+- `cumulative_with_unbounded` (`sequential.py:902-905`) gives the cumulative product before the
+  bound.
+- `SequentialStep` (`sequential.py:700-800`) keeps, per regimen and node, the stitched
+  out-of-fold `initial`. On a cross-fitted fit, row `i` of its `regression_target` is composed
+  by that row's held-out fold from the fold's own untargeted later-node prediction. SDR and IPSI
+  store the held-out slice of their targets in the same field (`sdr.py:388`, `:417`;
+  `ipsi.py:665`).
+
+**What the reports do today.** `diagnostics.nuisance_models()` on a longitudinal fit
+(`validation/longitudinal.py:1457-1611`) gives:
+
+- tested binary reports for treatment, censoring, competing, hazard and a binary end outcome;
+- an untested `_continuous_report` for a continuous end outcome and for every pseudo-outcome
+  regression;
+- the log loss only for a multinomial node, and the density's log loss only for a continuous
+  node.
+
+`refit(data, frozen_folds=, frozen_seeds=)` exists (`estimator.py:9775-9810`). The scalar
+`subset` test runs as a reading, and on a fit with no reported SE it reads against the plug-in
+spread, with the clause from `_plugin_reference_clause` (`refute.py:4665-4676`, `:4939`).
 
 ### 1.2 What ships in Part C
 
 | fit or structure | calibration (2.3) | history test (2.4) | density / balance (2.5) | weight readings (2.6) | drift, overfit gap, swaps (2.2, 2.8) | ladder (2.7) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `LTMLE` end of study, binary or categorical nodes | yes; tested sequential-regression slopes; one-vs-rest per level | each estimated treatment, censoring and competing node | none | drift movement of the log cumulative weight; existing stagewise diagnostics named | yes | yes |
-| `LTMLE` continuous or mixed nodes (MTP) | as above | categorical factor of a mixed node | coverage per continuous node or dose factor (density route); balance per node (both routes); R-B10's atom refusal carried | Hill reading on each node ratio and on the cumulative ratio | yes | yes |
-| `LTMLE` survival (iterated or hazard), competing, eliminated causes, repeated outcome, MSM | as above, plus hazard rows (already tested) | as above | as above | as above | yes; unit thinning on pooled and long-format fits | yes |
-| `SDR` | as `LTMLE`; transform slopes only if the pilot holds their level (5.4, G4s) | as `LTMLE` | as `LTMLE` | as `LTMLE` | yes | yes |
-| `IPSI` | as `LTMLE` | as `LTMLE` | none (no policy ratio) | none: the tilt factor is bounded by construction (R-C7) | yes | yes |
-| `SurvivalCTMLE` | the outcome hazard rows | none: its candidates are in-house main-term models, read as estimator parts (R-C8) | none | none | yes, in units of `plugin_std_error`, which the reading names; the in-house selection reruns on all rows | refused (R-C9) |
-| `SurvivalDRTMLE` | as `LTMLE` | as `LTMLE` | none | as `LTMLE` | yes; the in-house kernel regressions are not shrunk, which the reading says | yes |
-| `RieszLTMLE` analytic | as `LTMLE` | as `LTMLE` | as `LTMLE` | as `LTMLE` | yes | yes |
-| clustered fit (`id=`) | cluster sandwich (existing) | one row per cluster; refused below 100 clusters (R-B6's rule) | as Part B (2.2.3) | as above | whole clusters thinned (`groups` first, unchanged) | over clusters |
+| `LTMLE` end of study, binary or categorical nodes | yes; tested regression-step slopes (LTMLE label, 2.3); one-vs-rest per level | each estimated treatment, censoring and competing node | none | drift movement of the unbounded log cumulative weight; the stagewise diagnostics named | yes | yes |
+| `LTMLE` continuous or mixed nodes (MTP) | as above | categorical factor of a mixed node | coverage per continuous node or dose factor (density route); balance per node (both routes); R-B10 carried | Hill reading per node ratio and on the cumulative ratio, as a measured reading (2.6) | yes | yes |
+| `LTMLE` survival (iterated or hazard), competing, eliminated causes, repeated, MSM | as above, plus hazard rows (tested already) | as above | as above | as above | yes; unit thinning on pooled and long-format fits; the pseudo learner is wrapped only where the estimator fits one (M3) | yes |
+| `SDR` | SDR label (2.3); transform slopes tested only if the pilot holds their level (G4s) | as `LTMLE` | as `LTMLE` | as `LTMLE`, citing Theorem 4 | yes | yes |
+| `IPSI`, some tilt with `delta != 1` | as `LTMLE`; the readings name assumption 4 of K19 Theorem 3 | as `LTMLE` | none (no policy ratio) | none (R-C7) | yes | yes |
+| `IPSI`, every tilt at `delta = 1` | runs, marked as having no bearing on the estimate (R-C11) | same | none | none | refused (R-C11) | refused (R-C11) |
+| `SurvivalCTMLE` | the outcome hazard rows | none (R-C8) | none | none | yes, in units of `plugin_std_error`, named; the in-house selection reruns on all rows | yes, against the plug-in spread with the scalar subset's clause, and no separation claim (Q4) |
+| `SurvivalDRTMLE` | as `LTMLE` | as `LTMLE` | none | as `LTMLE` | yes; in-house kernel regressions not shrunk, which is said | yes |
+| `RieszLTMLE`, analytic | as `LTMLE` | as `LTMLE` | as `LTMLE` | as `LTMLE` | yes | yes |
+| clustered fit (`id=`) | cluster sandwich (existing) | one row per cluster, Part B's seeded rule; refused below 100 clusters (R-B6) | as Part B | as above | whole clusters thinned | over clusters |
 | weighted fit | weighted (existing) | refused (R-C5) | coverage refused (R-B7); balance weighted | weighted | yes | yes |
 
 ### 1.3 What is refused, with exact text
@@ -148,403 +181,461 @@ Two things exist today and are reused:
 Every refusal is a `Refusal` from `_learner_refusals.py` or a `LearnerCheck` with
 `status="refused"`. `planned_refits` raises the same record (Part A's rule).
 
-**R-C1. Removed:** the longitudinal entry of `_LATER_PARTS`. `family_refusal("longitudinal")`
-returns `None`, and `learner_tools_refusal` resolves each fit (R-C2 to R-C10).
+**R-C1. Removed.** The longitudinal entry of `_LATER_PARTS` goes. `family_refusal("longitudinal")`
+returns `None`, and `learner_tools_refusal` resolves each fit.
 
-**R-C2. Replicate-weight designs.** This is `IMPLEMENTATION_GAP`, roadmap X130, on a fit whose
-data carry `replicates` (`longitudinal/data.py:594`). It uses `SAMPLING_DESIGN_CONDITION`'s
-wording with "replicate weights" for the design: "`<what>` refuses a fit with a sampling design
+**R-C2. Replicate-weight designs.** `IMPLEMENTATION_GAP`, roadmap X130, on data that carry
+`replicates` (`longitudinal/data.py:594`). Text: "`<what>` refuses a fit with a sampling design
 (replicate weights): the share refits and the subsample reference treat the units as draws from
 one law, and no derivation in X130 covers a design that fixed which units were sampled. The
-learner tools for sampling designs are Part D of X130." The scalar `subset` keeps running as
-today. Part B's R-B2 reason is unchanged.
+learner tools for sampling designs are Part D of X130." The scalar `subset` keeps running.
 
-**R-C3. Joint learner.** Drift, the overfit gap and the swaps are refused on a fit with
-`joint_learner=` (a check status): "Refused: the Deep LTMLE joint learner trains one network for
-every node and both mechanisms, so it has no per-role share to thin and no role to swap, and it
-runs only cross-fitted. The ladder refits the whole fit and runs; calibration reads the network's
-node predictions." This is `IMPLEMENTATION_GAP`, roadmap X130. A unit-thinned network would be a
-change to estimator code (kind 3, `guide/x129-assessment.md`), which Part C does not make.
+**R-C3. The joint learner.** On a fit with `joint_learner=`, drift, the overfit gap and the swaps
+are refused, as a check status. Text: "Refused: the Deep LTMLE joint learner trains one network
+for every node and both mechanisms, so it has no per-role share to thin and no role to swap, and
+it runs only cross-fitted. The ladder refits the whole fit and runs; calibration reads the
+network's node predictions." `IMPLEMENTATION_GAP`, X130.
 
-**R-C4. Direct Riesz representer.** On a `RieszLTMLE` fit with `DirectRiesz`, the history test
-and the mechanism calibration rows report the existing omission (`REPRESENTER_OMISSION`), and
-every check that refits is refused: "Refused: a direct representer is learned with no mechanism,
-and the representer's learner is not a role the share refits wrap; no derivation in X130 says
-what thinning it reads." This is `IMPLEMENTATION_GAP`, roadmap X130.
+**R-C4. A direct Riesz representer.** The mechanism rows report the existing
+`REPRESENTER_OMISSION`. Every check that refits is refused: "Refused: a direct representer is
+learned with no mechanism, and the representer's learner is not a role the share refits wrap;
+no derivation in X130 says what thinning it reads." `IMPLEMENTATION_GAP`, X130.
 
-**R-C5. History test on a weighted fit** (a check status): "Refused: a weighted fit's mechanism
-describes the weighted law, and the test's null redraws each row's label from its fitted
-probability as one draw from the law the mechanism describes; no derivation here covers
-observation weights." This is Part B's R-B7 reason. Calibration and the balance check run
-weighted.
+**R-C5. The history test on a weighted fit**, as a check status: "Refused: a weighted fit's
+mechanism describes the weighted law, and the test's null redraws each row's label from its
+fitted probability as one draw from the law the mechanism describes; no derivation here covers
+observation weights."
 
-**R-C6. Learned regimen and other refits the estimator refuses.** Each check that refits reports
-the estimator's own refusal before any refit: "Refused before any refit: `<the refusal's
-message>`". The chain is `refuse_learned_regimen_result` (`estimator.py:9841`) for a learned
-regimen. For the overfit gap it is the estimator's preflight on the switched configuration, for
-example the cross-fitted refit of an in-sample continuous-outcome fit with no `q_bounds`
-(`_refuse_unbounded_cross_fitted_scale`, `estimator.py:10515`, reached at `:7881`). This is Part
-B's R-B9 pattern. The code step finds the longitudinal preflight hook that refuses without
-fitting, or adds one. A check that fails after refits started would read `failed`, which is the
-defect R-B9 fixed.
+**R-C6. Refits the estimator refuses.** The reading is "Refused before any refit: `<the
+refusal's message>`". The message comes from:
 
-**R-C7. Weight readings on an IPSI fit** (an omission, not a raise): "No weight reading: an
-incremental tilt's node factor lies between the smallest and largest ratio of its deltas by
-construction, so its cumulative weight cannot be heavy-tailed." The existing `IPSINodeRow`
-carries the factor's range.
+- `refuse_learned_regimen_result` (`estimator.py:9841`) for a learned regimen;
+- for the overfit gap, the estimator's preflight on the switched configuration. An example is
+  the cross-fitted refit of an in-sample continuous-outcome fit with no `q_bounds`
+  (`_refuse_unbounded_cross_fitted_scale`, `estimator.py:10515`, reached at `:7881`).
 
-**R-C8. History test on `SurvivalCTMLE`** (an omission): "No history test: the collaborative
+This is Part B's R-B9 pattern. The code step finds the longitudinal preflight hook that refuses
+without fitting, or adds one.
+
+**R-C7. Weight readings on an IPSI fit** (an omission, not a raise; rewritten for m4 and S2):
+"No weight reading: the incremental tilt's node factor is at most max(delta, 1/delta) by
+construction (Kennedy 2019), and g_bounds bounds the cumulative product of the remaining factors,
+censoring included, so the weight has every moment."
+
+**R-C8. The history test on `SurvivalCTMLE`** (an omission): "No history test: the collaborative
 fit's treatment and censoring models are main-term candidates the estimator selects and fits
-itself, so they are parts of the estimator, not learners you chose." This is Part A's reading of
-CTMLE's in-house candidates (`_ctmle_share_sentence`).
+itself, so they are parts of the estimator, not learners you chose."
 
-**R-C9. Ladder on `SurvivalCTMLE`** (a check status): "Refused: the fit reports point estimates
-with no standard error, so the ladder has no reported standard error to compare its refits
-against." The tuple `subset_fraction` raises the same record.
+**R-C9. Withdrawn in rev C2** (Q4, m7). The ladder runs on `SurvivalCTMLE` against the plug-in
+spread, with `_plugin_reference_clause`'s text, exactly as the scalar subset does. It makes no
+separation claim, and the docs say the study did not measure it. The number stays retired.
 
-**R-C10. Density checks requested on a fit with no continuous node:** Part B's R-B8 text, with
-"node" for "treatment". The default `checks=None` does not request them there.
+**R-C10. Density checks requested on a fit with no continuous node.** This is Part B's R-B8
+text, with "node" for "treatment".
 
-Part B's R-B3 (in-sample density), R-B4 (classifier route, coverage), R-B5 (no policy, balance),
-R-B6 (few clusters), R-B7 (weighted coverage) and R-B10 (atoms in a vector factor) apply per
-node, with "node `t`" in their text.
+**R-C11. IPSI at `delta = 1`** (S2, new). On an IPSI fit whose every reported tilt has
+`delta = 1`, or when `estimand=` names a parameter at `delta = 1`:
+
+- **Drift, the overfit gap, the swaps and the ladder are refused** (`IMPLEMENTATION_GAP` is
+  wrong here; the reason is `INVALID_DECLARATION`, since the request is well-posed but empty).
+  Text: "Refused: the incremental estimate at delta = 1 is the sample mean of the outcome, and
+  its influence function reads no nuisance (Kennedy 2019, Theorem 2), so no refit can move it."
+- **Calibration and the history test run**, and each carries the line: "These readings describe
+  the fitted nuisances; at delta = 1 they have no bearing on the estimate."
+- The default `estimand` of `learners()` on an IPSI fit is the first reported parameter with
+  `delta != 1`, and the reading names it. A contrast of a tilt against the natural course reads
+  the tilt's nuisances.
+
+Part B's per-node refusals also apply, with "node `t`" in their text:
+
+- R-B3, in-sample density;
+- R-B4, classifier route, coverage;
+- R-B5, no policy, balance;
+- R-B6, few clusters;
+- R-B7, weighted coverage;
+- R-B10, atoms.
 
 Unchanged: the `API_REDIRECTION` of the three non-TMLE longitudinal methods and of the SNMM, and
 the Part D gaps.
 
 ### 1.4 Out of scope, and where it goes
 
-- **A longitudinal reassignment plasmode (A3's design over time).** A3 covers point binary
-  treatments, and its study has not run. A longitudinal version would draw a new treatment
-  trajectory from cross-fitted node models, impute the counterfactual outcome, and need its own
-  first-order theory, frozen-error term and separating pilot. That is a different design from
-  `LongitudinalPlasmodeLaw`'s frozen node models. It waits for A3's registration (Q2).
-- **Inverse-weight calibration and the cumulative-product identity** are X132 Part B's
-  (`rows/X132/scope.md`, "Parts"). It covers per-node inverse-weight calibration within score
-  strata, tested balance with declared functions, and the cumulative-product identity for
-  `LTMLE`, `SurvivalCTMLE`, `SurvivalDRTMLE`, `SDR` and `IPSI`. Part C's history test is a
-  different null: it is unweighted and reads a residual given the full history. It is the
-  Bernoulli case of the coverage test X130 Part B owns. The boundary is Q1.
-- `continuous_survival` and `continuous_longitudinal` are Part D (`plan.md` sec. 1).
+- **A longitudinal reassignment plasmode** (Q2, decided). It becomes a later part, C2, after A3's
+  study registers. It needs first-order theory over nodes, a frozen-error term and a separating
+  pilot. For IPSI, its truth would have to come from the generated law's own treatment models,
+  because the estimand depends on `pi` (`sources-C.md` sec. 4).
+- **Inverse-weight calibration and the cumulative-product identity** belong to X132 Part B. Q1
+  (Eric) settles where the per-node unweighted moment lives. Rev C2 drafts the X132 scope note on
+  the recommended answer: X132 Part B reuses Part C's history basis and family for its per-node
+  tested balance, which is the inverse-weighted form of the same moments under the same null, so
+  that two families do not test one null. The note is added to `rows/X132/scope.md` in this
+  commit, marked pending Eric.
+- `continuous_survival` and `continuous_longitudinal` are Part D.
 - A unit-thinned joint learner (R-C3).
-- A residual-orthogonality test of the sequential regressions themselves, a regression of
-  `target - Q_hat_t` on a basis of the history. Part A gave the point outcome regression only a
-  calibration slope. A residual test for regressions with a continuous generated target has no
-  exact null (no known conditional law to redraw from), and it would be a new tool for every
-  family. It belongs in a row of its own, and section 7 lists it as a follow-up, not a Part C
-  item.
+- **A residual-orthogonality test of the sequential regressions.** A continuous generated target
+  has no exact null, so this is a follow-up row, not a Part C item.
+- **A longitudinal positivity bootstrap** (PPGWvdL sec. 4.1). Its authors say the longitudinal
+  case needs further work (sec. 7).
 - Any cut-off that turns a check into "adequate", and any recalibration.
 
 ## 2. Theory and design
 
 None of these tools is an estimator. No influence curve changes, and the linear-remainder check
-has nothing to add (`guide/science.md`). Each check states its null, what a flag means, and what
-it cannot show.
+has nothing to add. Each check states its null, what a flag means, and what it cannot show.
 
-### 2.1 Where nuisance errors enter a longitudinal estimate
+### 2.1 Where nuisance errors enter each estimate (S1, S2, S4)
 
-For an MTP fit (continuous or categorical policy nodes) and for SDR, DWHS Lemma 1 gives the
-remainder as `sum_t sum_{s > t} E[C'_{t,s} (r'_s - r_s)(m'_s - m_s) | A_t, H_t]`, with
-`C'_{t,s} = prod_{t < u < s} r'_u` the product of the estimated ratios between the nodes. Theorem
-3 asks for `sum_t ||r_hat_t - r_t|| ||m_t - m_t,0|| = o_P(n^-1/2)` and for `r` and `r_hat`
-bounded by one constant. Lemma 2 gives consistency when, for some `k`, the regressions after `k`
-and the ratios up to `k` are consistent.
+The three estimators have three different remainders. Each check's reading names the one for
+its fit (`sources-C.md`, closing table).
 
-**[derivation] Static and dynamic regimes.** With `r_s = 1{A_s = d_s(H_s)} / g_s(d_s | H_s)` (and
-the retention factor in the denominator), the same telescoping gives one product per node:
-the error of the cumulative weight up to that node times the error of that node's sequential
-regression. The cumulative weight `prod_{u <= s} 1/g_u` multiplies node errors. So a
-mechanism error at an early node is carried by every later node's weight, and a regression error
-at a late node is read where the weights are largest. This is why every check reports per node.
-Section 0, item 1, is the source that would let the docs cite this form.
+- **LTMLE (static or dynamic regime; LSvdLC Lemma 1, eq. (1)-(3), p. 12).** The top-level
+  remainder is
 
-**IPSI** (from the code's audit, not the paper; section 0, item 4). Every term carries the
-propensity error, and one is squared. So a propensity error biases the estimate at second order
-even when every regression is correct, and IPSI has no outcome-side protection against it. The
-history test (2.4) reads exactly that nuisance, which is why the study prints IPSI's bias under
-a history-reduced propensity (5.3, cell C1).
+  `sum_s E[ prod_{r < s} (A_r / pihat_r) (1 - pi_s / pihat_s) (Qhat_s - Q_s) ]`.
 
-**What follows for the tools:**
+  - At each node it is node `s`'s treatment error times the **total** error of node `s`'s
+    outcome regression, weighted by the product of the *estimated* earlier weights.
+  - The total error `Qhat_s - Q_s` carries every later node's error through the targets.
+  - Earlier nodes enter a term only through their estimated weights, not their errors.
+  - So a late regression error propagates into every earlier node's total error, and the
+    earlier estimated weights amplify each term.
+  - DWHS Lemma 1 (p. 851) gives the same decomposition for MTPs, and Theorem 3 (p. 853) asks for
+    the product rate and for `r_t` and `rhat_t` bounded by one constant. For a static regime,
+    that is positivity of the true and the estimated mechanism.
+  - Per LSvdLC p. 11, LTMLE is doubly robust for `Q_0` but not sequentially doubly robust.
+- **SDR (DWHS Lemma 3 and Theorem 4, p. 854).** The rate condition is
+  `sum_t ||rhat_t - r_t|| ||mcheck_t - mcheck^dagger_t|| = o_P(n^-1/2)`, with the bounded-ratio
+  condition repeated. The outcome factor is the node regression's **own** error against the
+  conditional expectation of the estimated pseudo-outcome, not the total error.
+- **IPSI (K19 Theorem 3, assumption 4, p. 13; Lemmas 5 and 6, appendix pp. 7-10).**
+  - The rate condition includes `||pihat_s - pi_s|| ||pihat_t - pi_t|| = o_P(n^-1/2)` for
+    `s <= t`, so each propensity must converge faster than `n^-1/4`.
+  - Lemma 6 shows a squared propensity term with factor `delta(delta - 1)`.
+  - A propensity error alone therefore biases the estimate at second order, even with every
+    outcome regression exact, and IPSI has no outcome-side protection against it.
+  - IPSI is outside DWHS Theorems 2 to 4, because its policy depends on `P` (DWHS p. 850).
+  - **[derivation] At `delta = 1`**, `W_t = 1` and `V_t = 0` in K19 Theorem 2, so the
+    uncentred influence function is `Y` for any nuisance fit and the remainder is exactly zero
+    (R-C11).
 
-1. A check of one nuisance can show a problem in that nuisance. It cannot show that the
-   estimate is biased, because a product needs both factors.
-2. The checks that refit (drift, the gap, the swaps, the ladder) read the whole sum's response.
-3. Nothing here can show that a product is small, and no check prints that.
+**What follows for the tools.**
+
+1. A check of one nuisance can show a problem in that nuisance. It cannot show that the estimate
+   is biased, because each term is a product, except IPSI's squared propensity term. On IPSI,
+   the history test reads the nuisance whose own rate assumption 4 constrains, and the reading
+   says so.
+2. A node-level reading is reported per node because the terms are per node, and because late
+   regression errors and large earlier weights both concentrate at particular nodes.
+3. The refit checks (drift, the gap, the swaps, the ladder) read the whole sum's response.
+4. Nothing here can show that a product is small, and no check says so.
 
 ### 2.2 Share refits on a longitudinal fit: unit thinning across nodes
 
-Part A's drift wraps each role learner in `_TrainingShare` (`learners/_training_share.py`)
-through `_shared_estimator` (`validation/_learner_assessment.py:425-474`), whose roles are point
-roles. Part C extends this in three steps.
+Part A's drift wraps each role learner in `_TrainingShare` through `_shared_estimator`
+(`_learner_assessment.py:425-474`). Every role gets the same seed, so the keys are shared.
 
-1. **The longitudinal roles.** The share wraps `outcome_learner`, `pseudo_learner`,
-   `treatment_learner`, `censoring_learner` and `competing_learner`, each with its task. An unset
-   `pseudo_learner` falls back to the outcome library read as a regression (the estimator's own
-   rule). It is resolved and then wrapped, as Part A resolves DR-TMLE's secondary learners
-   before wrapping. An unset `competing_learner` uses the censoring learner, which is wrapped
-   already.
-2. **One kept set of units for the whole fit [derivation].** Every fit inside the longitudinal
-   engine passes `units`, the panel unit of each training record, to `fit_learner` (the keyword
-   Part B added, `learners/_fitting.py`). The sites are:
-   - per-node fits on at-risk rows (`counter.cross` and `cross_fit_predictions` at
-     `sequential.py:1919-1940`, `:3755-3770`);
-   - pooled-over-node mechanism fits (`sequential.py:1903-1915`);
-   - the long-format hazard fits (`pooled_hazards.py:272`, `hazard.py:1503`, `:1732`,
+1. **Roles.** The share wraps `outcome_learner`, `treatment_learner`, `censoring_learner` and
+   `competing_learner`, plus `pseudo_learner` under the rule below.
+   - **`pseudo_learner` (M3).** Wrap it only when the estimator will fit a pseudo regression.
+     A set `pseudo_learner` is wrapped as it is. An unset one is wrapped only where the
+     estimator's own predicate says a pseudo regression is fitted, the one `refuse_hazard_design`
+     reads (`hazard.py:5028-5075`, H6). In that case the fallback is resolved and wrapped. On a
+     hazard fit without covariates measured after baseline it stays unset, because the estimator
+     refuses an explicit one there, and the wrapped outcome learner serves.
+   - An unset `competing_learner` uses the censoring learner, which is wrapped already.
+2. **One kept set of units [derivation].** Every learner fit in the engine passes `units`, the
+   panel unit of each training record, to `fit_learner` (the keyword Part B added). The sites
+   are:
+   - per-node fits on at-risk rows (`sequential.py:1919-1940`, `:3755-3770`);
+   - pooled-over-node mechanism fits (`:1903-1915`);
+   - long-format hazard fits (`pooled_hazards.py:272`; `hazard.py:1503`, `:1732`;
      `hazard_backward.py:861`);
-   - the classifier ratio and the joint density at continuous and mixed nodes, which already
-     route through Part B's code;
-   - the in-house fits of `SurvivalDRTMLE` and `SurvivalCTMLE`, which are not shrunk (they are
-     estimator parts) and so do not take it.
+   - the classifier ratio and the joint density, through Part B's code;
+   - `SurvivalDRTMLE`'s and `SurvivalCTMLE`'s in-house fits are estimator parts and are not
+     shrunk.
 
-   `_TrainingShare` then applies Part B's Bernoulli unit thinning,
-   `K = {u : keys[u] < share}` with `keys` from `default_rng(seed)`. Every node's fit, in every
-   role and fold, trains on `K` intersected with its own rows. `groups` (clusters) still come
-   first.
-   - **Why one global set.** The quantity drift defines is "the nuisances lose a share `1 - f`
-     of their training units" (`plan.md` sec. 2.3). Part A's per-fit draw stratifies within the
-     label of each fit. On a panel it would keep a different random half of the units at each
-     node and role. On a pooled or long-format fit it would keep partial units, whose dependent
-     records carry more information than whole units: the record-thinning defect Part B fixed
-     (`plan-B.md` 2.1, F1). With one `K`, the node-`t` regression and the node-`t+1` regression
-     that composed its target were trained on the same units, as on the full fit.
-   - **The padding rule** of Part B (an empty or one-class kept set keeps the smallest-key unit)
-     applies per fit and is counted in the reading. Late nodes have few followers, and censoring
-     and competing fits have few events, so padding is likelier on a panel than on a point fit,
-     and the reading's count is what shows it.
-   - Point fits pass no `units`, so Part A's and Part B's draws and studies are unchanged.
-3. **What the refits read.** The refit reuses the fit's folds and seeds
-   (`refit(..., frozen_folds=, frozen_seeds=)`) and its `random_state`. Part A's definition
-   holds: `Delta(f) = E[psi_hat(f) | data] - psi_hat(1)`. To first order it is the change of the
-   vanishing part of the remainder sum of 2.1 when every role learner loses a share of units.
-   It does not see a nuisance that converges to the wrong function (`DRIFT_BLIND_SPOT`,
-   unchanged). It is a reading with no flag, as in Part A.
+   `_TrainingShare` applies Part B's Bernoulli unit thinning, `K = {u : keys[u] < share}`. Every
+   node's fit, in every role and fold, trains on `K` intersected with its own rows. `groups`
+   (clusters) still come first.
+   - **Why one global set.** Drift's definition is that the nuisances lose a share `1 - f` of
+     their training *units*. Part A's per-fit stratified draw would keep a different half of
+     the units at each node. On a pooled or long-format fit it would keep partial units, which is
+     Part B's F1 defect. With one `K`, a node-`t` regression and the node-`t+1` regression that
+     composed its target train on the same units, as on the full fit.
+   - Part B's padding rule applies per fit and is counted in the reading. Late nodes and
+     event-sparse censoring fits make padding likelier than on a point fit.
+   - Point fits pass no `units`, so Parts A and B are unchanged.
+3. **What the refits read.** Each refit reuses the fit's folds, seeds and `random_state`.
+   `Delta(f) = E[psi_hat(f) | data] - psi_hat(1)` is, to first order, the change of the vanishing
+   part of 2.1's remainder when every role learner loses a share of its units. It is blind to a
+   nuisance that converges to the wrong function. It is a reading with no flag.
 
-**Movement entries.** Drift's `_predictions` gains these entries, each the RMS change between the
-share refit and the fit, on the rows each array is defined on:
+**Movement entries.** Each is the RMS change from the fit, on the rows where it is defined:
 
-- each node's `log g_hat_t` at the observed treatment, on the rows at risk;
-- the log retention;
-- the competing factor;
-- each regimen's pseudo-outcome predictions per node (`initial` on `trained_on`);
-- at continuous nodes, `log r_hat_t`;
-- the **log cumulative weight** of each regimen at its last node (`SequentialStep.clever`, on
-  the followers).
+- each node's `log g_hat_t` at the observed treatment;
+- the log retention and the competing factor;
+- each regimen's node regressions (`initial` on `trained_on`);
+- `log r_hat_t` at continuous nodes;
+- **the log cumulative weight per regimen at its last node, read before the bound** (m6:
+  `Mechanism.cumulative_with_unbounded`; `SequentialStep.clever` is after `g_bounds`, which binds
+  on LC). The reading names `g_bounds` and the share of followers it bounds.
 
-The last entry is the drift reading of the cumulative weights (2.6).
+**The two collaborative and drift-corrected variants.** On `SurvivalCTMLE` and `SurvivalDRTMLE`,
+the share applies to the user learners. The in-house selection or kernel regressions rerun on all
+rows, so drift includes their response, and the reading says so. On `SurvivalCTMLE` the readings
+are in units of `plugin_std_error`, and say so (Q4).
 
-**`SurvivalCTMLE` and `SurvivalDRTMLE`.** The share applies to their user learners. The in-house
-selection or kernel regressions rerun on all rows, so drift includes their response to worse
-initial fits. The reading says so, in the words of Part A's `_ctmle_share_sentence`.
+**Cost.** Measured at `n = 1000` on law E, on one core at `T = 2` (section 8):
 
-**Cost.** One refit costs one fit. Drift makes 10 to 80 refits, the overfit gap 1, and the swaps
-3 per alternative plus 3. Measured at `n = 1000` on law E (`T = 2`, section 8):
-
-| pipeline | time per fit |
+| fit | seconds per fit |
 | --- | --- |
-| `LTMLE` with GLM nuisances | 0.45 s |
-| `LTMLE` with Part B's small Super Learner as the outcome and pseudo learner | 2.4 s |
-| `LTMLE` with the default Super Learner in every slot | 95 s |
-| `SDR` with GLM nuisances | 0.06 s |
-| `SDR` with the small Super Learner | 2.3 s |
+| GLM `LTMLE` | 0.45 |
+| `LTMLE` with Part B's small Super Learner | 2.4 |
+| default Super Learner in every slot | 95 |
+| GLM `SDR` | 0.06 |
+| `SDR` with the small Super Learner | 2.3 |
 
-`plan_only=True` prints these counts before any refit. A drift run on a default-library fit
-costs about two hours on one core. `methods-learners.md` says so and suggests `plan_only`
-first.
+At 80 drift refits, a default-library fit takes about 2.1 h. `plan_only=True` prints every count,
+and `methods-learners.md` says to run it first.
 
-### 2.3 Calibration per node
+### 2.3 Calibration per node (S1, M1, m1)
 
-- **Unchanged.** The tested binary reports of treatment, censoring, competing, hazard and a
-  binary end outcome remain (fold intercepts, cluster sandwich), as do the Bonferroni family and
-  the reversed-slope finding of `_calibration_check`.
-- **New: a tested slope on every sequential regression.** Every out-of-fold `outcome` and
-  `pseudo_outcome` row of the longitudinal report gets `_continuous_report(..., folds=, cluster=)`,
-  as the point outcome regression does (`_linear_recalibration`, one intercept per fold).
-  - **The target is `regression_target`** when it is set (cross-fitted fits), not the targeted
-    `pseudo_outcome`. This is what the report already scores, for the reason its comment gives
-    (`validation/longitudinal.py:1530-1534`).
-  - **[derivation] Why the pairing is out of fold.** On a cross-fitted fit, row `i` of fold `j`
-    holds `initial_i = Q_hat_t^{(j)}(H_{t,i})`, the regression fitted on fold `j`'s training
-    rows. It also holds `regression_target_i = Z_t^{(j)}(O_i)`, composed from fold `j`'s own
-    later-node regression `Q_hat_{t+1}^{(j)}`, which is also fitted on those training rows.
-    Neither was fitted on row `i`. Given fold `j`'s training rows, `Z_t^{(j)}` is a fixed
-    function, and `Q_hat_t^{(j)}` estimates `E[Z_t^{(j)}(O) | H_t, followed]`. A slope with fold
-    intercepts then tests that `Q_hat_t^{(j)}` is calibrated for the regression of its own
-    fold's fixed target, on rows it never saw. This is the forecast-before-observation condition
-    of [10] sec. 3.1. On an in-sample fit nothing is tested (the existing rule).
-  - **What it reads.** It reads the scale of each node regression's predictions against what
-    they predict. An overfit learner (too extreme, slope below 1) and an over-smoothed one
-    (slope above 1) are visible. A regression that is calibrated but misses structure in the
-    history is not visible (`cannot_show`, unchanged). A correct parametric recursion is
-    calibrated by construction, so the test's level is read on one (5.3, cell C2).
-  - **SDR's and IPSI's targets.** These are transforms with ratio-weighted residual terms
-    (`sdr.py:370-375`). They can leave `[0, 1]`, and their tails follow the ratios'. The sandwich
-    SE's normal reference is then less reliable. Part C tests them only if the pilot holds their
-    level (G4s, declared before the pilot is read). Otherwise they keep the untested
-    `regression_slope`, and the reading says why.
-- **New: one-vs-rest slopes at a categorical node.** For each level `k`, a `_binary_report` of
-  `1{A_t = k}` on `g_hat_t(k | H_t)` on the rows at risk. This is Part B's `_cell_reports` for
-  the vector categorical factor, carried per node. Each slope joins the family.
-- **The family grows.** On a fit with `T` nodes and `R` regimens, the calibration family holds
-  up to `T` treatment and `T` censoring reports (one per level at a categorical node), plus
-  `R x T` sequential-regression slopes. The critical value is Bonferroni over the tested reports,
-  so a long panel's per-report threshold rises. The reading prints the family size, and the
-  release notes say that `nuisance_models()` findings on longitudinal fits change with the new
-  slopes.
+**Unchanged:**
+
+- the tested binary reports of treatment, censoring, competing, hazard and a binary end outcome,
+  with fold intercepts and the cluster sandwich;
+- the Bonferroni family over every tested report;
+- the reversed-slope finding.
+
+**New: a tested slope on every sequential regression.** Every out-of-fold `outcome` and
+`pseudo_outcome` row gets `_continuous_report(..., folds=, cluster=)`, against `regression_target`
+on cross-fitted fits.
+
+- **[derivation] The pairing, and its carry-over (m1).** Row `i` of fold `j` holds two values:
+  `Q_hat_t^{(j)}(H_{t,i})` and `Z_t^{(j)}(O_i)`. The target is composed from fold `j`'s
+  later-node regression `Q_hat_{t+1}^{(j)}`. Neither was fitted on row `i`, so the score pairs
+  out-of-sample values.
+  - **The training rows differ.** On fold `j`'s training rows, `Z^{(j)}` is
+    `Q_hat_{t+1}^{(j)}` evaluated on the rows it was fitted to
+    (`_untargeted_recursion_in_fold`, `sequential.py:5620-5680`). `Q_hat_t^{(j)}` therefore
+    regresses *in-sample* values of the later-node fit, and is scored against out-of-sample
+    values.
+  - **So a flag can come from a later node.** When `Q_hat_{t+1}` interpolates its training rows
+    (extra trees, 1-NN), a node-`t` slope can flag with a correct node-`t` learner, because node
+    `t + 1` overfits. The reading says so: "a slope flag at node `t` can come from overfitting at
+    a later node; read the later nodes' slopes first."
+- **What it reads differs by estimator (S1), with different labels and `measured` texts.**
+  - **LTMLE: `regression step[t]`.** "The calibration slope of node `t`'s regression against
+    its own fold's composed target: one regression step. The error that enters the remainder
+    at node `t` is the node's total error, which also carries every later node's error through
+    the target (Luedtke et al., Lemma 1); this slope does not read that total."
+  - **SDR: `regression[t]`.** "The calibration slope of node `t`'s regression against its
+    estimated pseudo-outcome: the regression's own error, the outcome factor of the rate
+    condition (Díaz et al. 2023, Lemma 3 and Theorem 4)." IPSI's node regressions get the SDR
+    wording, with K19 as the citation.
+- **What the slope sees.** It reads the scale of the predictions: an overfit learner reads below
+  1, an over-smoothed one above 1. Missed structure is invisible (`cannot_show`, unchanged).
+- **[derivation] Cross-fitting makes it conservative (M1).** For a cross-fitted parametric
+  regression, the training score equations of the other folds make the stitched residuals
+  nearly orthogonal to the model's own regressors. The out-of-fold slope is then attenuated
+  (mean 0.944 at 155 rows) and its sandwich SE too wide. Review C1's probe (`slope.py`, a correct
+  linear model, `p = 6`, 5 folds) measured an empirical SD of 0.028 against a sandwich SE of
+  0.085 at 155 rows, with `|z| > 1.96` in 0.0005. So a correct parametric recursion reads far
+  below nominal size. That is stated in the reading and in `validation-methods.md`, and the level
+  that carries evidence is an adaptive pipeline's (5.3, G4a).
+- **SDR's and IPSI's transform targets** can leave `[0, 1]`. They are tested only if the pilot
+  holds their level (G4s, declared before the pilot is read). Otherwise they keep the untested
+  `regression_slope`, and the reading says why.
+
+**New: one-vs-rest slopes at a categorical node.** Each level gets a `_binary_report` on the rows
+at risk. This is Part B's `_cell_reports` carried per node.
+
+**The family.** The calibration family is Bonferroni over *all* tested reports of the fit
+(m10): mechanisms, levels and regression slopes. The reading prints the family size, and the
+release notes say that `nuisance_models()` findings on longitudinal fits change.
 
 ### 2.4 The history test of a binary or categorical node mechanism [derivation]
 
-**The gap it fills.** A longitudinal propensity is often fitted on a reduction of the history:
-the current covariates only, a Markov lag, or a learner whose feature screen drops a time-varying
-confounder. Such a `g_hat_t` equals `P(A_t = 1 | R(H_t))` for a reduction `R`. It is then
-calibrated in the large, and its calibration slope is about 1. The probe (section 8: law E,
-`n = 1000`, node 2, propensity without `L2`) found the slope test flagged it in 0 of 200 data
-sets. This is L11 Thm. 1's case for a Bernoulli forecast: a forecast equal to the truth given a
-reduction passes every check that only reads functions of the reduction.
+**The gap it fills.** A longitudinal propensity is often fitted on a reduction of the history: the
+current covariates only, a Markov lag, or a learner whose screen drops a time-varying confounder.
+Such a `g_hat_t` equals `P(A_t = 1 | R(H_t))`. It is calibrated in the large, and its slope is
+about 1. In the probe (law E, `n = 1000`, node 2, propensity without `L2`) the slope test flagged
+it in 0 of 200 data sets. This is L11 Thm. 1's case for a Bernoulli forecast.
 
-**Statistic.** At node `t`, on the rows at risk, with label `A_i` (or `1{A_i = k}` for each
-non-reference level `k`, or the retention indicator):
+**Statistic.** At node `t`, on the rows at risk:
 
-- the residual is `e_i = A_i - g_hat_t(H_{t,i})`, out of fold;
-- `B(H_t)` is a fixed basis of **the node's full history**: every baseline covariate, every
-  earlier treatment and time-varying covariate, and the node's own covariates. Categorical columns
-  are one-hot and continuous ones standardized. It is built as Part B's coverage basis
-  (intercept, a cubic B-spline with 4 interior degrees of freedom per continuous column,
-  centred indicators), with the same fallbacks above `n / 20` columns.
-- `S_t = (1/n_t) sum_i (P_B e)_i^2`, where `P_B` is the hat matrix of `B`. For a categorical
-  node, the sum of `S_t` over the non-reference levels.
+- the label is `A_i`, or `1{A_i = k}` per non-reference level, or the retention indicator;
+- the out-of-fold residual is `e_i = A_i - g_hat_t(H_{t,i})`;
+- `B(H_t)` is Part B's fixed coverage basis (intercept; a cubic B-spline with 4 interior degrees
+  of freedom per continuous column; centred indicators), with its fallbacks above `n / 20`
+  columns, built on **the node's history window** (below);
+- the statistic is `S_t = (1/n_t) sum_i (P_B e)_i^2`, summed over levels at a categorical node.
 
-**Null and p-value.** Draw `M = 199` label vectors `A*_i ~ Bernoulli(g_hat_t,i)`, or
-`Categorical(g_hat_t,i)`, independently. Recompute `S*` with the same `P_B` and the same
-`g_hat`. Use Part B's tie-broken Monte Carlo p-value `(1 + #{S* > S} + V #{S* = S}) / (M + 1)`.
+**History window (m2).** The window depends on the data's declaration:
 
-- **Exactness.** If `g_hat_t` equals the true node mechanism given `H_t`, the observed labels are
-  independent draws from `g_hat_t,i` given the histories. `S` and the `S*` are then exchangeable,
-  and the test at 5% has level exactly 0.05.
-- **A learned mechanism never meets that null exactly.** As in Part B, a flag says the mechanism
-  is miscalibrated given the history by more than this `n` can hide. At large `n` almost any
-  learned mechanism is flagged. The study prints a valid adaptive pipeline's flag rate, and the
-  docs quote it (5.3, C1).
+- **Default:** the window the data declare. On data with `markov_order` this is the declared
+  window (`LongitudinalData.markov_order`, `data.py:587-590`, `:1398-1440`), and otherwise the
+  full history (every baseline covariate, earlier treatment and time-varying covariate, and the
+  node's own covariates).
+  - Reason: `markov_order` is a declared model restriction that the estimator relies on. The
+    test then reads the learner *given* the restriction, and the reading says: "Under the
+    declared markov_order this test reads your learner given that restriction; it does not test
+    the restriction."
+- **`history_basis="full"`** reads the full history even under `markov_order`. The reading then
+  says that a flag may mean the declared restriction fails.
+- **A callable `history_basis`** (`H -> B(H)`, fixed before the residuals are seen) replaces the
+  basis.
 
-**Why the full history and not the learner's inputs.** A residual regression on the learner's
-own inputs inherits the reduction's blindness. The probe read 1 of 200 with the basis on
-`(W1, W2, A1)`, against 200 of 200 with `L2` in the basis. A reduction is visible only through
-the columns it drops, so the regressor set is the most the fit could have used. The basis is
-additive, so a mechanism that misses only an interaction of two history columns is visible only
-through its additive shadow. The reading says so, and `history_basis=` (a callable
-`H -> B(H)`, fixed before the residuals are seen) replaces the basis. A user who believes the
-true mechanism is Markov can pass a basis on the Markov history. The reading then states that
-the test reads that belief, not the fit.
+**Null and p-value (M2).**
 
-**Why unweighted.** The null needs no positivity and no inverse weights, so it stays exact when
-`g_hat` is near 0 or 1. X132 Part B's inverse-weight calibration weights the same residual by
-`1/g_hat` within score strata to gain power where the clever covariate is large (Q1). The two are
-complementary, and the reading points to X132's when that ships.
+- Draw `M` label vectors `A*_i ~ Bernoulli(g_hat_t,i)` (or `Categorical`) independently, and
+  recompute `S*` with the same `P_B` and `g_hat`.
+- The p-value is Part B's tie-broken `(1 + #{S* > S} + V #{S* = S}) / (M + 1)`.
+- `M + 1 = max(200, ceil(20 k / 0.05))` for a family of `k` node models. The smallest adjusted
+  p-value is then at most `0.05 / 20`, so the family can flag at any `k`. That gives
+  `M + 1 = 2400` at `k = 6` (law LC).
+- The redraws are one projection each. `P_B` is applied to an `n_t x M` block, in chunks of 256
+  draws to bound memory.
+- `plan_only` prints `M` and the projections per node (n3).
+- The same rule sets `M` for the per-node coverage family of 2.5.
 
-**Family.** All tested node mechanisms of a fit form one family, Bonferroni over the nodes
-(treatment, censoring and competing; every level of a categorical node counts as one node, with
-its levels summed). `flagged` is `True` when any node's adjusted p-value is at most 0.05. The
-reading prints each node's `S`, its adjusted p-value and the regressor set, and names the nodes
-that flag. A node with a known mechanism, a held decision, no censored unit or a constant target
-is skipped with the existing omission text.
+**What the null means [derivation] (M1).**
 
-**Clusters and weights.** One row per cluster, with Part B's 100-cluster floor and its text.
-Weighted fits are refused (R-C5).
+- **When it is exact.** If `g_hat_t` is the true node mechanism and is fixed apart from the
+  labels, `S` and the `S*` are exchangeable, and the test at 5% has level exactly 0.05.
+- **Cross-fitted parametric mechanisms read conservatively.** The other folds' training score
+  equations make the stitched residuals nearly orthogonal to the model's own regressors, so the
+  observed `S` loses about `dim(model)` of its `dim(B)` chi-square components while the redraws
+  keep all of them. Review C1 (`hist.py`, law E node 2, 11 basis columns) measured a mean
+  `nS / nS*` of 0.50 for the correct out-of-fold logistic against 0.99 for the oracle. A correct
+  GLM mechanism is therefore flagged far less than 5% of the time, and it loses power in the
+  directions its model spans.
+- **Adaptive mechanisms do the opposite.** A slower-rate learner's estimation error adds to `S`,
+  so its flag rate rises with `n`. At large `n` almost any learned mechanism is flagged.
+- **What a flag says.** The node's mechanism is miscalibrated given the history window by more
+  than this `n` can hide. The study measures an adaptive mechanism's false-flag rate (P-gSL,
+  5.3), and the docs quote it.
 
-**`cannot_show`:** "A mechanism can pass and still be wrong in a direction this basis cannot
-see, such as an interaction of history columns. The null is exact calibration given the
-history, which a learned mechanism never meets: at a large n almost any learned mechanism is
-flagged, and at a small n a poor one may pass. A flag says the node's mechanism is miscalibrated
-given the history by more than this n can hide. Whether that moves the estimate depends on the
-regressions as well (the remainder is a product), which drift and the swaps read."
+**Why the history, not the learner's inputs.** A residual regression on the learner's own inputs
+inherits the reduction's blindness: the probe read 1 of 200 that way against 200 of 200 with
+`L2`. The basis is additive, so a mechanism that misses only an interaction is visible only
+through its additive shadow, and the reading says so.
 
-**Alternative considered: the randomized PIT of a Bernoulli forecast (CGH) fed to Part B's
-`coverage_test`.** It is exact too, and needs no new statistic. It adds the noise of `V` and
-spreads the signal over nine `alpha`s, so it should have less power than the residual regression.
-The pilot (5.4) runs both on the same fits, and the declaration keeps the residual statistic
-unless the PIT form has at least its power. No study result has been read before this choice.
+**Why unweighted.** The null needs no positivity, so it stays exact near 0 and 1. X132 Part B's
+inverse-weighted moments, `(A - pi_hat) h(H) / pi_hat`, test the same null with weight on small
+scores. The draft X132 note (1.4) has X132 reuse this basis and family rather than open a second
+family.
+
+**On IPSI.** The reading adds: "On an incremental fit the propensity's own error enters the
+remainder squared and through products across nodes (Kennedy 2019, Theorem 3, assumption 4), so
+this test reads the nuisance whose rate that assumption constrains." At `delta = 1` the reading
+adds R-C11's line instead.
+
+**Family.** Bonferroni over the tested node models. A categorical node counts once, with its
+levels summed. `flagged` is `True` when any adjusted p-value is at most 0.05. The reading names
+the flagged nodes and prints each node's `S`, adjusted p-value and regressor set. Known, held,
+uncensored-node and constant-target nodes are skipped with their omission text.
+
+**Clusters and weights (n4).**
+
+- On a clustered fit, one row per cluster is chosen uniformly within the cluster, from the
+  check's seed stream (Part B's rule).
+- Part B's 100-cluster floor applies.
+- Weighted fits are refused (R-C5).
+
+**`cannot_show`:** "A mechanism can pass and still be wrong in a direction this basis cannot see,
+such as an interaction of history columns. A cross-fitted parametric mechanism reads
+conservatively here and cannot be flagged in the directions its own model spans. A learned
+mechanism never meets the null exactly: at a large n almost any learned mechanism is flagged, and
+at a small n a poor one may pass. A flag says the node's mechanism is miscalibrated given the
+history by more than this n can hide. Whether that moves the estimate depends on the regressions
+as well, except for an incremental fit's squared propensity term; drift and the swaps read the
+estimate's response."
+
+**Alternative: the randomized PIT of a Bernoulli forecast (CGH) fed to `coverage_test`.** The
+pilot (5.4) runs it on the same fits. The residual statistic is kept unless the PIT form has at
+least its power.
 
 ### 2.5 Continuous and mixed nodes
 
-Part B's two checks apply per node, on the rows at risk at that node, and read the out-of-fold
-objects the fit stores:
+Part B's two checks apply per node, on the rows at risk:
 
-- **Coverage test** on `Mechanism.densities[(t, column)]` (density route), with Part B's PIT
-  (randomized at atoms of a scalar node), basis, null and tie break. **The regressor set is the
-  node's full history** (2.4's set). At a mixed node it also includes the components the chain
-  rule conditions that factor on, as Part B's vector rule does. R-B3, R-B4, R-B6, R-B7 and R-B10
-  apply per node.
-- **Balance identity per node [derivation].** At node `t` with a deterministic policy component
-  `d_t`, `r_t = g_t^{d} / g_t` is the ratio of the laws of `d_t(A_t, H_t)` and `A_t` given
-  `H_t` (DWHS eq. (3) and p. 15 define `r_t`). The change of variables of `plan-B.md` 2.3 holds
-  given `H_t`: `E[r_t h(A_t, H_t) | H_t] = E[h(d_t(A_t, H_t), H_t) | H_t]` for bounded `h`. The
-  rows at risk at `t` are selected by events up to `t` (censoring and outcome events before the
-  node), which are functions of `H_t`. So the identity holds on them:
-  `E[1{at risk} (r_t h(A_t, H_t) - h(d_t(A_t, H_t), H_t))] = 0`. This is the conditional mean of
-  a quantity that is zero given `H_t`, times an `H_t`-measurable indicator.
+- **Coverage test** on `Mechanism.densities[(t, column)]`, with Part B's PIT, basis, null and tie
+  break.
+  - The regressors are 2.4's history window. At a mixed node they also include the components
+    the chain rule conditions on.
+  - `M` follows 2.4's family rule (M2).
+  - R-B3, R-B4, R-B6, R-B7 and R-B10 apply per node.
+- **Balance identity per node [derivation].** With `r_t = g_t^d / g_t` (DWHS p. 850), the change
+  of variables of `plan-B.md` 2.3 holds given `H_t`. The rows at risk at `t` are selected by
+  `H_t`-measurable events. So
+  `E[1{at risk} (r_t h(A_t, H_t) - h(d_t(A_t, H_t), H_t))] = 0`.
+  - The moments read `policy_numerators[plan][t]` and `d_t` on the observed history.
+  - The default `h` is Part B's bounded set on `(A_t, H_t)`.
+  - The rule is Part B's Bonferroni-`t` over every moment of every node.
+  - Part B's reduced-ratio blind spot carries.
+- **The cumulative product `C_{t,s}`'s identity is X132 Part B's.** A fit with `ratio_trim=` is
+  read on its untrimmed ratios, and the reading names the trim.
 
-  The moments read `policy_numerators[plan][t]` (out of fold, either route) and `d_t` on the
-  observed history (the plan's policy evaluated on the policy frame at `t`). Their default `h`
-  are Part B's bounded set on `(A_t, H_t)`, with `H_t` the full history. The test is Part B's
-  Bonferroni-`t` over every moment of every node. Part B's T7(c) blind spot carries: a ratio
-  fitted on a reduction of `H_t` balances every function of the reduction.
-- The identity is per node. It does not involve the cumulative product `C_{t,s}`, whose identity
-  is X132 Part B's (1.4). A fit with `ratio_trim=` is read on its untrimmed ratios, and the
-  reading names the trim, as Part B names `g_bounds`.
+### 2.6 Cumulative weights and positivity (readings only; S1, S5, m5)
 
-### 2.6 Cumulative weights and positivity (readings)
+Sequential positivity is a property of the law and the regimen, required of a product over nodes
+(PPGWvdL sec. 7). A learner can make the weights more extreme, but no learner check can show that
+the law satisfies positivity. Part C adds readings and no flag. PPGWvdL and J16 are context: they
+say what to inspect and tabulate, and Part C claims no threshold from either.
 
-Sequential positivity is a property of the law and the regimen: `g_t(d_t | H_t) > 0` on
-regimen-consistent histories, and the cumulative product shrinks with every node. A learner can
-make it worse, through extreme predictions, but no learner check can show that the law satisfies
-it. Part C adds readings, never a flag.
+1. **The stagewise report is named.** `learners()` prints, per regimen, the node with the
+   smallest effective sample size and the largest share truncated by `g_bounds`, with a pointer
+   to the stagewise diagnostics (`LongitudinalDiagnostics`). The line says that truncation bias
+   is the estimator setting's and that no learner check reads it.
+2. **Drift moves the unbounded log cumulative weight** (2.2).
+3. **On MTP and SDR fits, Part B's Hill reading** per node ratio `r_hat_t`, and on the cumulative
+   ratio `C_hat_{0,t} = prod_{u <= t} r_hat_u` over the followers at risk. It is reworded as a
+   measured reading (m5), because a product of ratios with every moment finite reads a low tail
+   index more often as `T` grows. On the true `Shift(0.5)` cumulative ratio, review C1 measured
+   rates of 0.000, 0.005 and 0.136 at 1, 2 and 3 nodes (`hill.py`, 4,000 data sets at
+   `n = 1000`). The text is:
 
-1. **The existing stagewise report is named.** `learners()` does not repeat `max_weight`,
-   `effective_n` and `share_truncated` per regimen and node (`LongitudinalDiagnostics`,
-   `validation/longitudinal.py:221-330`). Its summary carries one line per regimen: the node
-   with the smallest effective sample size and the largest share truncated by `g_bounds`, with a
-   pointer to `diagnostics.stagewise()`. The method name is confirmed in the code step.
-   Truncation bias is a property of the estimator's setting, which no learner check reads. The
-   line says so.
-2. **Drift moves the log cumulative weight** (2.2). How far the weights move when the mechanisms
-   lose half their training units reads their sensitivity to the learners.
-3. **[derivation] On MTP and SDR fits, Part B's Hill tail-index reading per node ratio
-   `r_hat_t`, and on the cumulative ratio at each node, `C_hat_{0,t} = prod_{u <= t} r_hat_u`,**
-   over the followers at risk. The estimator, `q` and the 2.5 threshold are unchanged. The
-   warning cites DWHS Theorem 3's bounded-ratio condition: "The cumulative ratio's estimated
-   tail index at node `t` is `<a>`, near or below 2, where its second moment would be infinite.
-   The fit's interval assumes bounded ratios (Díaz et al. 2023, Theorem 3), so it may be
-   unreliable here; the balance test's normal reference is unreliable too." It is not computed
-   on a static-regime fit (the cumulative weight is bounded by `g_bounds`, so every moment is
-   finite and the estimate reads only the body) or on IPSI (R-C7).
+   > "The cumulative ratio's estimated tail index at node `t` is `<a>`. The fit's interval
+   > assumes ratios bounded by one constant (Díaz et al. 2023, Theorem 3 for the TMLE,
+   > Theorem 4 for SDR). A low estimate says the largest cumulative ratios dominate; at this
+   > panel length, a product of ratios with every moment finite reads below 2.5 at the rate
+   > the documentation gives."
 
-   Part B measured the warning on true point ratios only. The study prints its rate on the
-   fitted ratios of the continuous-node pipelines (5.3, C3) and the docs quote that rate. No
-   rule reads it.
+   - Per-node readings keep Part B's text, with the theorem named by estimator.
+   - No reading claims an infinite moment.
+   - It is not computed on a static-regime fit, whose weights are bounded by `g_bounds`, or on
+     IPSI (R-C7).
+   - The design test recomputes the true-ratio rates at `T = 1, 2, 3`. C3 prints the fitted
+     rates.
 
 ### 2.7 The subsample ladder on a longitudinal fit
 
-`refute(..., tests=("subset",), subset_fraction=(...))` already draws whole units without
-replacement and keeps their fold labels, with the reference `SE sqrt((n/m - 1) n/(n - 1))`
-(`validation-methods.md`, "Longitudinal refutation"). Part C lifts the tuple refusal, so the
-ladder runs with Part A's rungs. It draws over clusters on a clustered fit (`refute.py`'s cluster
-path) and refuses R-C2 and R-C9. It stays a reading with no verdict, as everywhere. The study
-measures what a rejection means through a separation rule (Part B's form, 5.3, C4).
+`refute(..., tests=("subset",), subset_fraction=(...))` draws whole units, or clusters, keeps
+their fold labels, and uses the reference `SE sqrt((n/m - 1) n/(n - 1))`.
 
-The SDR pilot of `plan.md` rev 13 rejected a valid GLM pipeline in 0.127 of data sets at
-`R = 20` (scalar subset). So the docs must say that a valid longitudinal pipeline reads ladder
-rejections at a measured rate, and the study measures that rate at `R = 120`.
+- Part C lifts the tuple refusal, so the ladder runs with Part A's rungs.
+- It refuses R-C2, and R-C11 at `delta = 1`.
+- On `SurvivalCTMLE` it reads against the plug-in spread with the scalar subset's clause (Q4),
+  with no separation claim.
+- It stays a reading. The study measures what a rejection means through Part B's separation rule
+  (5.3, C4). The docs' ladder sentence says the valid pipeline has an adaptive outcome regression
+  "with a GLM mechanism" (Q3).
 
 ### 2.8 Overfit gap and swaps
 
-- **Overfit gap.** It refits once with the other evaluation. A cross-fitted fit becomes
-  `n_folds = 1`. An in-sample fit becomes `resolve_n_folds(5, n)` with the cluster cap, which is
-  Part B's fix carried over. R-C6 covers the estimator's own refusals. Each nuisance's risk ratio
-  reads the longitudinal report's per-node losses. The reading lists the five nodes with the
-  largest ratio, and the full detail lists all of them.
-- **Swaps.** `alternatives=` takes `outcome`, `pseudo`, `treatment`, `censoring` and `competing`.
-  The defaults are Part A's (`GLM()` per role). On a fit whose `pseudo_learner` is unset, a
-  swapped outcome learner also becomes the pseudo learner, which is the estimator's own fallback,
-  and the reading says so. Three seeds each, plus the baseline.
+- **Overfit gap.** One refit with the other evaluation: `n_folds = 1` for a cross-fitted fit, and
+  for an in-sample one `resolve_n_folds(5, n)` with the cluster cap. R-C6 covers the estimator's
+  refusals. The risk ratios read the per-node losses, with the five largest in the reading and
+  all of them in the full detail.
+- **Swaps.** `alternatives=` takes `outcome`, `pseudo`, `treatment`, `censoring` and `competing`,
+  and defaults to Part A's `GLM()` per role.
+  - Where the fit leaves `pseudo_learner` unset and the estimator fits a pseudo regression, a
+    swapped outcome learner also serves as the pseudo learner, as the estimator's fallback does,
+    and the reading says so.
+  - Where the estimator fits none (2.2, M3), a `pseudo` alternative is refused with the
+    estimator's text.
+  - Three seeds per set, plus the baseline.
 
 ### 2.9 The summary call
 
@@ -552,13 +643,12 @@ rejections at a measured rate, and the study measures that rate at `R = 120`.
 plan_only=False, density_points=None, coverage_basis=None, balance_functions=None,
 history_basis=None)`.
 
-- `ALL_CHECKS` gains `"history"`. `checks=None` adds `"history"` on every longitudinal fit with
-  an estimated binary or categorical node mechanism, and the dose checks where a node is
-  continuous. None of these refits.
-- Each check keeps its own 5% family, and the report says so (Part B, thread decision Q5).
-- `plan_only=True` reports every refit count, per check.
-- `LearnerAssessment.plot()` adds a panel of per-node history-test p-values and the PIT panels
-  per continuous node.
+- `ALL_CHECKS` gains `"history"`. `checks=None` adds it on every longitudinal fit with an
+  estimated binary or categorical node mechanism, and adds the dose checks at continuous nodes.
+  None of these refits.
+- Each check keeps its own 5% family, and the report says so.
+- `plan_only=True` prints the refit counts and the history and coverage redraw counts.
+- `plot()` adds per-node history p-values and the per-node PIT panels.
 - `_SEED_ORDER` appends `"history"` after the dose checks, so Part A's and Part B's seeds are
   unchanged.
 
@@ -566,482 +656,551 @@ history_basis=None)`.
 
 | file | change |
 | --- | --- |
-| `src/cleverly/validation/_learner_refusals.py` | drop `"longitudinal"` from `_LATER_PARTS` (R-C1); R-C2's replicate-weight gap; `SurvivalCTMLE` (R-C9, ladder only), direct Riesz (R-C4) and joint learner (R-C3) records, resolved from the fit (not from `config.estimator`, which is `tmle` for all three) |
-| `src/cleverly/learners/_training_share.py` | none (Part B's `units` path) |
-| `src/cleverly/longitudinal/sequential.py`, `pooled_hazards.py`, `hazard.py`, `hazard_backward.py`, `_prefix.py`, `sdr.py`, `ipsi.py` | pass `units` (the panel unit index of each training record) beside `groups` at every learner fit (2.2) |
-| `src/cleverly/validation/_learner_assessment.py` | longitudinal role table and `_shared_estimator` branch (pseudo-learner fallback); longitudinal `_predictions` entries; `_overfit_gap_check` longitudinal switch with R-C6 and the cluster cap; swap roles; the `history` check; per-node dispatch of `density` and `ratio_balance`; the weight-reading lines |
-| `src/cleverly/validation/_density_checks.py` | `history_test` (residual statistic, Bernoulli and categorical redraw null, tie break, one row per cluster); the full-history regressor builder; the per-node at-risk mask in the balance moments; the cumulative-ratio Hill reading. Pure functions on arrays |
-| `src/cleverly/validation/longitudinal.py` | `folds=` and `cluster=` to `_continuous_report` on sequential-regression rows (2.3); one-vs-rest reports at categorical nodes; an accessor for each node's full-history design |
-| `src/cleverly/validation/refute.py` | the tuple `subset_fraction` runs on longitudinal fits (refusal through `learner_tools_refusal`, unchanged path) |
-| `src/cleverly/assessment.py` | `learners` gains `history_basis`; the longitudinal capability row follows `learner_tools_refusal` |
-| `src/cleverly/_summary/vocabulary.py` | the `history` label and the weight-reading line |
-| `tests/docs_map.py`, `tests/tiers.py`, `tests/ci-budget.json` | the new design-test and study modules; the capability sweep keeps `learners: {"checks": ("calibration",)}` for the longitudinal cases, so its group stays within budget |
+| `validation/_learner_refusals.py` | drop `"longitudinal"` from `_LATER_PARTS`; R-C2, R-C3, R-C4 and R-C11, resolved from the fit (R-C3 and R-C4 are `tmle` or `riesz_tmle` under `config.estimator`, and R-C11 reads the tilts) |
+| `longitudinal/sequential.py`, `pooled_hazards.py`, `hazard.py`, `hazard_backward.py`, `_prefix.py`, `sdr.py`, `ipsi.py` | pass `units` beside `groups` at every learner fit |
+| `longitudinal/estimator.py` | expose the pseudo-regression predicate `refuse_hazard_design` reads (M3); a refusal-only preflight for the switched configuration (R-C6) if none exists |
+| `validation/_learner_assessment.py` | longitudinal role table and the `_shared_estimator` branch (the pseudo rule); `_predictions` entries (the unbounded cumulative weight); the overfit-gap switch with R-C6 and the cluster cap; swap roles; the `history` check; per-node dispatch of `density` and `ratio_balance`; the weight-reading lines; the IPSI estimand default and R-C11 lines |
+| `validation/_density_checks.py` | `history_test` (residual statistic, Bernoulli and categorical redraws in chunks, tie break, one row per cluster, `M` by family size); the window-aware regressor builder; per-node at-risk balance moments; the cumulative-ratio Hill reading; `M` by family size for coverage |
+| `validation/longitudinal.py` | `folds=` and `cluster=` on sequential-regression rows, with the LTMLE and SDR names; one-vs-rest reports; an accessor for each node's history design (full and window) |
+| `validation/refute.py` | the tuple `subset_fraction` on longitudinal fits; `SurvivalCTMLE` through `_plugin_reference_clause` |
+| `assessment.py`, `_summary/vocabulary.py` | `history_basis`; labels `history`, `regression step[t]` (LTMLE), `regression[t]` (SDR, IPSI) |
+| `tests/docs_map.py`, `tests/tiers.py`, `tests/ci-budget.json` | the design test and study modules; the capability sweep keeps `learners: {"checks": ("calibration",)}` |
 
 ## 4. Tests (fast tier; each term that can vanish at the truth has a nonzero witness or a mutation control)
 
 **T1. Refusals.**
-- `learners()`, the capability row and the tuple ladder run on `LTMLE` (end of study, survival,
-  competing, repeated, MSM), `SDR` and `IPSI`.
-- R-C2 to R-C10 each raise or report their exact text, and `planned_refits` raises R-C2.
-- The plotting-matrix expectations for the longitudinal cases change from the Part C gap to
-  their run state.
 
-**T2. Share-1 exactness.** A refit through the share wrapper at share 1.0 reproduces every
-estimate and SE to `1e-12` on each configuration:
-- `LTMLE` end of study, both survival models, competing, eliminated causes, repeated, MSM;
-- a categorical node, a continuous node on both routes, a mixed node;
-- clustered, weighted, known-mechanism and held designs;
+- `learners()`, the capability row and the tuple ladder run on `LTMLE` (each variant), `SDR`,
+  `IPSI`, and `SurvivalCTMLE`. The `SurvivalCTMLE` ladder carries the plug-in clause.
+- R-C2 to R-C8, R-C10 and R-C11 report their exact text, and `planned_refits` raises R-C2.
+- **R-C11.**
+  - An IPSI fit with only `delta = 1`: the refit checks are refused, and the mechanism readings
+    carry the no-bearing line.
+  - A fit with `delta = 2` and `1`: the default estimand is the `delta = 2` parameter.
+    `estimand=` at `delta = 1` refuses.
+  - Nonzero witness: drift's `Delta` at `delta = 1`, computed by bypassing the refusal, is
+    exactly 0 to `1e-12`; at `delta = 2` it is nonzero.
+
+**T2. Share-1 exactness.** Every estimate and SE is reproduced to `1e-12` on:
+
+- `LTMLE` end of study, both survival models, **a hazard design with no covariate after baseline
+  (M3)**, competing, eliminated causes, repeated outcomes, MSM;
+- categorical nodes, continuous nodes on both routes, mixed nodes;
+- clustered, weighted, known-mechanism, held and `markov_order` designs;
 - `SDR`, `IPSI`, `SurvivalCTMLE`, `SurvivalDRTMLE`, analytic `RieszLTMLE`.
 
-Mutation: leaving `pseudo_learner` unwrapped on a fit that sets it makes T3's assertion fail for
-the pseudo regressions.
+Mutations:
 
-**T3. Unit thinning across nodes.**
-- At share 0.5, every learner fit in every role, node, fold and regimen trains on exactly `K`
-  intersected with its rows. This includes the pooled mechanism, a long-format hazard fit
-  (every record of each kept unit, none of a dropped one) and the continuous node's density.
-- Mutation controls:
-  - Part A's per-fit stratified draw fails the cross-node consistency assertion;
-  - record-level thinning of the hazard fit keeps partial units and fails.
-- Padding: a late node with 3 followers at share 0.2, on a seed that keeps none, keeps the
-  smallest-key unit and is counted in the reading.
-- Point fits: Part B's pinned digests of `_rows` are unchanged.
+- wrapping a resolved pseudo fallback on the no-covariate hazard design raises the estimator's
+  H6 refusal;
+- an unwrapped explicit `pseudo_learner` fails T3.
 
-**T4. Sequential-regression slopes.**
-- (a) On a cross-fitted `LTMLE`, the slope reads `regression_target`. Witness: on a law where
-  the node fluctuation's `epsilon` is nonzero, the slope against `pseudo_outcome` (mutation)
-  differs by more than `1e-3`.
-- (b) On a constructed law with an exactly linear recursion and a correct GLM, over 20 seeds at
-  `n = 4000`, every slope lies within 4 SE of 1. Mutation: predictions scaled by 1.5 about the
-  fold mean give slopes within 4 SE of `1/1.5`.
-- (c) In-sample fits test nothing.
-- (d) The family size printed equals the count of tested reports.
-- (e) One-vs-rest reports at a categorical node: a level model scaled toward uniform is flagged,
-  and a correct one is not flagged on that seed.
+**T3. Unit thinning across nodes.** At share 0.5, every learner fit trains on `K` intersected
+with its rows, including the pooled mechanism, a long-format hazard fit and a continuous density.
+
+- Mutations: Part A's per-fit draw fails cross-node consistency, and record thinning keeps
+  partial units.
+- Padding: a late node with 3 followers.
+- Point fits keep Part B's `_rows` digests.
+
+**T4. Regression-step slopes.**
+
+- (a) The slope reads `regression_target`. Witness: where the fluctuation's `epsilon` is nonzero,
+  reading `pseudo_outcome` instead differs by more than `1e-3`.
+- (b) On an exactly linear recursion at `n = 4000`, an **in-sample-free oracle** (the true
+  regression, fixed apart from the data) gives slopes within 4 SE of 1 over 20 seeds. Mutation:
+  predictions scaled by 1.5 give `1/1.5`.
+- (c) On the same law, the cross-fitted correct GLM reads an SE at least twice its empirical SD
+  over 200 seeds. This pins M1's conservative direction, so a change that removed it would fail.
+- (d) The label and `measured` text are `regression step[t]` on `LTMLE` and `regression[t]` on
+  `SDR` and `IPSI`.
+- (e) Carry-over witness: with a 1-NN learner at the last node only, the node-1 slope moves away
+  from 1 while the node-1 learner is the correct GLM.
+- (f) In-sample fits test nothing, and the family size equals the tested count.
+- (g) One-vs-rest slopes at a categorical node: a level scaled toward uniform is flagged.
 
 **T5. History test.**
-- (a) Level: on 2,000 seeds of Bernoulli labels drawn from a known `g` over a 4-column history,
-  the 5% count lies in `[76, 126]`. The same holds for a three-level categorical label and on an
-  indicator-only basis with ties.
-- (b) The p-value is discrete uniform on `{k/200}` under the null (KS on 2,000 seeds).
-- (c) **The reduction blind spot**, through `learners()` on law LC at `n = 1000`: P-gdrop is
-  flagged in at least 0.9 of 60 seeds. With the basis restricted to the learner's inputs
-  (mutation) and with the intercept-only basis, it is flagged at most at the 99% binomial upper
-  bound for 5%.
-- (d) Mutation: a null that redraws every label from the marginal rate instead of `g_hat_i`
-  moves the level outside (a)'s range.
-- (e) Censoring and competing nodes; skipped nodes carry their omission text; the one-row rule
-  and R-B6's floor on a clustered fit.
+
+- (a) Level with a *fixed* known `g`: 2,000 seeds, with the 5% count in `[76, 126]`, for
+  Bernoulli labels, three levels, and an indicator-only basis.
+- (b) The p-value is discrete uniform on `{k/(M+1)}`.
+- (c) **The reduction blind spot**, through `learners()` on LC: P-gdrop is flagged in at least
+  0.9 of 60 seeds. The own-input basis and the intercept-only basis (mutations) are flagged at
+  most at the 99% upper bound for 5%.
+- (d) Mutation: redrawing from the marginal rate moves the level out of range.
+- (e) **Cross-fitting conservativeness (M1):** a cross-fitted correct logistic gives a mean
+  `nS / nS*` below 0.8 over 100 seeds, against 0.9 to 1.1 for the oracle.
+- (f) **A 20-node family can flag (M2).** A synthetic 20-node fit with one grossly wrong node
+  flags it. With `M + 1 = 200` (mutation) it cannot.
+- (g) **`markov_order` (m2).** Data with `markov_order=1` and a lag-2 dependence in the true
+  mechanism: the default window does not flag a learner that is correct given the window; with
+  `history_basis="full"` the same fit is flagged in at least 0.9 of 60 seeds.
+- (h) Censoring and competing nodes; skipped-node omissions; the seeded one-row rule and the
+  100-cluster floor.
 
 **T6. Continuous nodes.**
-- (a) The per-node coverage regressors include every earlier dose and covariate. A vector-node
-  factor includes the earlier components.
-- (b) Balance on an exact two-node Gaussian law with shift 0.5 at both nodes: the true ratios
-  give `phi_bar` within 4 SE of 0 per default `h` over `10^5` units. Mutations:
-  - the moments over all rows instead of the rows at risk, on a law with censoring after node 1,
-    give `|z| > 20` on the `1` moment;
-  - `h(A, H)` on the right side gives `|z| > 20` at shift 0.5 and changes nothing at shift 0.
-- (c) The cumulative-ratio Hill reading fires in at least 150 of 200 on `Scale(1.5)` at both
-  nodes and in at most 2 of 200 on the shift, at `n = 1000`.
+
+- (a) The coverage regressors include earlier doses and covariates.
+- (b) Balance on an exact two-node Gaussian law:
+  - mutation: all rows instead of the at-risk rows gives `|z| > 20`;
+  - mutation: `h(A, H)` on the right side gives `|z| > 20` at shift 0.5 and changes nothing at 0.
+- (c) The cumulative-ratio Hill reading, at `n = 1000` and `T = 2`:
+  - `Scale(1.5)` at both nodes: at least 150 of 200;
+  - the shift: **at most 5 of 200** (m5; the design test also computes the declared seeds'
+    value).
 - (d) R-B10 per mixed node.
+- (e) The coverage family's `M` follows the family size.
 
-**T7. Overfit gap.** An in-sample continuous-outcome fit without `q_bounds` reports R-C6 with the
-estimator's message and refits nothing. Mutation: without the preflight, the check reads
-`failed`. The cluster cap on a 3-cluster in-sample fit asks for 3 folds.
+**T7. Overfit gap.**
 
-**T8. Drift movement.** Every new entry (log `g_hat_t`, log retention, competing, pseudo-outcome
-per node, log ratio, log cumulative weight) is exactly 0 at share 1 and nonzero at 0.5.
+- An in-sample continuous-outcome fit without `q_bounds` reports R-C6 and refits nothing.
+  Mutation: it reads `failed`.
+- A 3-cluster in-sample fit asks for 3 folds.
 
-**T9. Swaps.** The pseudo-learner fallback follows a swapped outcome learner, and the reading
-says so. An explicit `pseudo` alternative overrides it.
+**T8. Drift movement.** Every new entry is exactly 0 at share 1 and nonzero at 0.5. Witness for
+m6: on LC, the unbounded cumulative weight's movement is nonzero on a seed where the bounded one
+reads 0.
 
-**T10. Ladder.** A tuple `subset_fraction` runs on `LTMLE`, `SDR` and `IPSI` fits and over
-clusters. The arithmetic witness: the stored SE scaled by 0.8 moves every `rho` by exactly 1.25.
+**T9. Swaps.**
 
-**T11. Plot, summary and docs runtime.** The p-value and PIT panels draw. `summary()` carries
-each check's `cannot_show`. The new user-guide example (an `LTMLE` with GLM learners, `T = 3`,
-`n = 500`) runs in the fast tier with `checks=("calibration", "history")`.
+- The pseudo fallback follows a swapped outcome learner where a pseudo regression is fitted.
+- A `pseudo` alternative on the no-covariate hazard design is refused with the estimator's text.
+- An explicit `pseudo` alternative overrides the fallback.
+
+**T10. Ladder.**
+
+- It runs on `LTMLE`, `SDR`, `IPSI` and `SurvivalCTMLE` (with the plug-in clause), and over
+  clusters.
+- An SE scaled by 0.8 moves `rho` by exactly 1.25.
+
+**T11. Plot, summary and docs runtime.**
+
+- The panels draw.
+- `summary()` carries each check's `cannot_show`.
+- The user-guide example (`LTMLE`, GLM, `T = 3`, `n = 500`) runs with
+  `checks=("calibration", "history")`.
 
 ## 5. Study: `learner-assessment-longitudinal`
 
-This is a Python study on Part B's pattern (`tests/studies/learner_assessment_dose*.py`), with a
-properties module, a rules module and a design test. It validates the tools, not the learners.
-The publication policy is `reporting`, with gated rules read by the properties module. Failures
-are not accountable (`FAILURE_BOUND = 0` on the property phase), and the primary phase carries
-the record's bound.
+This is a Python study on Part B's pattern (`tests/studies/learner_assessment_dose*.py`): a
+properties module, a rules module and a design test.
 
-The lessons of A3 and B are carried into the design as follows:
+- It validates the tools, not the learners.
+- It is `reporting`, with gated rules read by the properties module.
+- Failures are not accountable (`FAILURE_BOUND = 0`) on the property phase. The primary phase
+  carries the record's bound.
 
-- **Pilot before declaration** (5.4), with stop rules declared before any result is read.
-- **Every gate's pass probability** is computed at a declared per-sample rate, and the family
-  is at least 0.95.
-- **Every number** the docs or this plan's successor prints is written by declared properties
-  code. No figure is computed by hand or by a probe.
-- **The runner is crash-safe and sharded** (5.6).
-- **Scope rows are capped** at the laws, `n` and `T` studied.
-- **Every control** can show the failure it targets.
+The A3 and B lessons are built in:
+
+- the pilot comes first, with stop rules (5.4);
+- every gate's probability is computed at a declared per-sample rate, with a pessimistic column,
+  and the family is at least 0.95;
+- **every printed reading has a declared properties column, and the design test asserts each
+  one (m11)**;
+- the runner is crash-safe and sharded (5.6);
+- scope rows are capped at the laws, `n` and `T` studied;
+- every control can show its failure.
 
 ### 5.1 Laws
 
-**LC** (end of study, `T = 3`, binary treatment, monotone censoring). Its truths are exact
-because the law is linear-Gaussian. It is built on law E of the longitudinal refuter study,
-with a third node and censoring.
+**LC** (end of study, `T = 3`, binary treatment, monotone censoring). It is linear-Gaussian, so
+the static-regime truths are exact.
 
-- `W1 ~ N(0, 1)` and `W2 ~ Bernoulli(0.5)`, independent.
+- `W1 ~ N(0, 1)`, `W2 ~ Bernoulli(0.5)`.
 - For `t = 1, 2, 3`, with `L_0 = 0` and `A_0 = 0`:
   - `L_t = 0.4 L_{t-1} + 0.5 A_{t-1} + 0.3 W1 + N(0, 1)`;
-  - `logit P(A_t = 1 | H_t) = -0.3 + 0.6 L_t + 0.4 L_{t-1} + 0.8 A_{t-1} - 0.3 W2`. The lag term
-    means a learner that keeps only `L_t` and `A_{t-1}` is misspecified, not merely
-    inefficient.
-  - **Retention after node `t`:** `logit P(C_t = 1 | H_t, A_t) = 2.5 - 0.4 L_t + 0.3 A_t`,
-    about 0.9 per node. A censored unit leaves.
-- `Y = 0.5 W1 + 0.4 W2 + sum_t (0.4 L_t + 0.5 A_t) + N(0, 1)`. `q_bounds` is declared from the
-  law's support, as law E's `(-12, 12)`, and checked on every draw.
-- **Targets.** These are static `always` and `never` with no censoring. The node means under
-  `always` are `E[L_t] = 0, 0.5, 0.7`, so `E[Y^always] = 0.2 + 0.4 x 1.2 + 1.5 =` **2.18**.
-  Under `never` it is **0.20**, and the contrast is **1.98**. The design test recomputes these
-  from the declared coefficients.
-- Every sequential regression under a static regime is linear in the history, so a GLM recursion
-  is correctly specified. The treatment and retention GLMs on the full history are correctly
-  specified too.
+  - `logit P(A_t = 1 | H_t) = -0.3 + 0.6 L_t + 0.4 L_{t-1} + 0.8 A_{t-1} - 0.3 W2`;
+  - retention after node `t`: `logit P(C_t = 1 | H_t, A_t) = 2.5 - 0.4 L_t + 0.3 A_t`.
+- `Y = 0.5 W1 + 0.4 W2 + sum_t (0.4 L_t + 0.5 A_t) + N(0, 1)`, with `q_bounds = (-12, 12)`,
+  checked on every draw. Review C1 found `P(|Y| > 12) = 0` in `2e6` draws, with SD 2.03.
+
+**LC targets.**
+
+- **Static.** `E[Y^always] =` **2.18**, `E[Y^never] =` **0.20**, contrast **1.98**. Review C1's
+  Monte Carlo gave 2.1815 and 0.2008.
+- **IPSI (m3).** Odds ×2 against the natural course, with no censoring. The truth is a **declared
+  Monte Carlo** under the true law: stream `ipsi_truth`, `10^7` draws of the full trajectory with
+  `A_t ~ Bernoulli(q_t)`, `q_t = 2 pi_t / (2 pi_t + 1 - pi_t)`. The Monte Carlo SE must be below
+  0.01 of the estimate's SD at `n = 1000`, and the design test asserts it from the declared draws.
+  The truth's variance enters the readings as the refuter plasmode's Monte Carlo truth does. The
+  natural-course value `E[Y]` comes from the same draws. The design test recomputes both. (Review
+  C1 recorded about 213 censored units by the end, so the law's censoring is not part of the IPSI
+  truth: the target intervenes on it.)
+
+**LC specification and positivity.** Every static-regime sequential regression is linear in the
+history, so a GLM recursion is correctly specified, and the treatment and retention GLMs on the
+full history are correct. Review C1 found 155 `always` followers at node 3 (minimum 122) and 201
+`never` (minimum 168). The smallest cumulative `g` is about `1e-4`, so `g_bounds` binds, which is
+why drift reads the unbounded weight.
 
 **LM** (continuous nodes, `T = 2`, MTP).
 
-- `W1 ~ N(0, 1)` and `W2 ~ Bernoulli(0.5)`;
+- `W1 ~ N(0, 1)`, `W2 ~ Bernoulli(0.5)`;
 - `A1 = 0.5 W1 + 0.4 W2 + N(0, 1)`;
 - `L2 = 0.4 A1 + 0.3 W1 + N(0, 1)`;
 - `A2 = 0.5 L2 + 0.3 A1 - 0.3 W2 + N(0, 1)`;
 - `Y = A1 + A2 + 0.5 L2 + 0.5 W1 + N(0, 1)`.
 
-The target is `Shift(0.5, cap=None)` at both nodes. Under it `A1` rises by 0.5, `L2` by 0.2 and
-the natural `A2` by `0.5 x 0.2 + 0.3 x 0.5`, then by 0.5 more. So `E[Y^d] - E[Y] = 0.5 + 0.75 +
-0.1 = 1.35` and `E[Y] = 0.19`, giving `psi =` **1.54**. The design test recomputes it. Each node's
-true log ratio is linear in `a` and the history, so a logistic classifier on `[a, H_t]` represents
-it, and `E[r_t^2] < infinity`.
+The target is `Shift(0.5, cap=None)` at both nodes, with `psi =` **1.54**: `E[Y] = 0.19` and a
+shift effect of 1.35, checked by review C1. **`q_bounds = (-15, 15)`** (n1) is checked on every
+draw, and the design test computes `P(|Y| > 15)` at `10^6` draws and asserts it is below `1e-6`.
+Each node's log ratio is linear in `a` and the history.
 
-The scope caps follow from these laws. The docs quote rates at `n = 1000` with `T = 3`
-(binary) and `T = 2` (continuous), and on no other law or size.
+**Scope caps.** Rates are quoted at `n = 1000`, with `T = 3` (binary) and `T = 2` (continuous),
+and nowhere else.
 
 ### 5.2 Pipelines
 
-Every pipeline is declared before the pilot reads results. A pipeline whose entry fails is
-printed as of unestablished status, not retuned (Part A's rule). The default is cross-fitted
-(5 folds). Status comes from direct simulation (`R = 2000` at `n = 1000`).
+All pipelines are declared before the pilot reads results. A failed entry is printed as of
+unestablished status, never retuned. The default is cross-fitted with 5 folds. Status comes from
+direct simulation (`R = 2000` at `n = 1000`).
 
 | pipeline | law | estimator | outcome and pseudo learner | mechanism | known status |
 | --- | --- | --- | --- | --- | --- |
-| P-ok | LC | `LTMLE` | GLM, gaussian (correct) | GLM treatment and censoring on the full history (correct) | valid; entry by Part A's band rule |
+| P-ok | LC | `LTMLE` | GLM, gaussian (correct) | GLM treatment and censoring on the full history (correct) | valid; entry |
 | P-ok-SDR | LC | `SDR` | as P-ok | as P-ok | valid; entry |
-| P-ok-IPSI | LC | `IPSI`, odds x2 against the natural course | as P-ok | as P-ok | valid; entry |
-| P-ok-SL | LC | `LTMLE` | Part B's small Super Learner (degree-2 GLM + 40 extra trees, 3 inner folds) | GLM, full history | valid adaptive witness; entry |
-| P-gdrop | LC | `LTMLE` | as P-ok | treatment GLM **without `L_t`** at nodes 2 and 3 (a study-code transformer drops the column; the design test pins its index from the fit's recorded design names) | mechanism on a reduction; estimate consistent through the regressions (DR); status printed |
-| P-gdrop-IPSI | LC | `IPSI` | as P-ok | as P-gdrop | printed: the IPSI bias of a history-reduced propensity (2.1) |
-| P-overfit | LC | `LTMLE` | 1-nearest-neighbour regression, cross-fitted | as P-ok | regression slopes below 1 by construction; status printed |
-| P-ins | LC | `LTMLE`, in sample | 50-tree random forest | as P-ok | SE short expected (Part B's analogue); status by direct simulation |
-| P-slow | LC | `LTMLE` | `k`-nearest-neighbour, `k = round(n^0.3)` | as P-ok | Part A's P-slow entry, at `n = 1000` and 4000 |
-| P-dok, P-ddrop | LM | `LTMLE`, density route | GLM (correct) | Part B's hazard learner on `[H_t, bins]`; P-ddrop drops `L2` at node 2 | density correct up to bins; reduced density |
-| P-rok, P-rdrop | LM | `LTMLE`, classifier route | GLM | logistic on `[a, H_t]` (`C = 1e4`); P-rdrop drops `L2` at node 2 | ratio correct; reduced ratio |
-| oracle | LC, LM | none | | the true node mechanisms, densities and ratios, fed to `_density_checks` directly | exact level (history, coverage); measured level (balance) |
+| P-ok-IPSI | LC | `IPSI`, odds ×2 against the natural course | as P-ok | as P-ok | valid; entry against the declared Monte Carlo truth |
+| P-ok-SL | LC | `LTMLE` | Part B's small Super Learner (degree-2 GLM + 40 extra trees, 3 inner folds) | GLM, full history | valid adaptive *outcome* witness, with a GLM mechanism; entry |
+| **P-gSL** (M1, new) | LC | `LTMLE` | as P-ok | adaptive treatment and censoring learner: a Super Learner of a degree-2 logistic on the full history and a shallow regularized booster (`HistGradientBoostingClassifier(max_depth=2, learning_rate=0.05, max_iter=200, l2_regularization=1.0)`), 3 inner folds | valid adaptive *mechanism* witness; entry |
+| P-gdrop | LC | `LTMLE` | as P-ok | treatment GLM **without `L_t`** at nodes 2 and 3, by a study-code transformer that finds its node from the design's column count. The design test pins the node-2 and node-3 indices and that the **node-1 design is untouched** (n2) | reduced mechanism; estimate consistent through the regressions; status printed |
+| P-gdrop-IPSI | LC | `IPSI` | as P-ok | as P-gdrop | printed: IPSI's bias under a reduced propensity |
+| P-overfit | LC | `LTMLE` | 1-NN regression, cross-fitted, at every node | as P-ok | slopes below 1; status printed |
+| P-overfit-last (m1, new) | LC | `LTMLE` | 1-NN as `outcome_learner` (the last node), GLM as `pseudo_learner` | as P-ok | the carry-over arm; printed |
+| P-ins | LC | `LTMLE`, in sample | 50-tree random forest | as P-ok | SE short expected; direct simulation |
+| P-slow | LC | `LTMLE` | `k`-NN, `k = round(n^0.3)` | as P-ok | Part A's P-slow entry, `n = 1000` and 4000 |
+| P-dok, P-ddrop | LM | `LTMLE`, density route | GLM | Part B's hazard learner on `[H_t, bins]`; P-ddrop drops `L2` at node 2 | density correct up to bins; reduced |
+| P-rok, P-rdrop | LM | `LTMLE`, classifier route | GLM | logistic on `[a, H_t]` (`C = 1e4`); P-rdrop drops `L2` at node 2 | ratio correct; reduced |
+| oracle | LC, LM | none | | true node mechanisms, densities and ratios, fed to `_density_checks` | exact level (fixed `g`) |
+
+P-gSL's booster follows `guide/studies.md`'s rule that a bare booster is miscalibrated below
+10,000 rows: it is shallow and regularized, and it sits inside a Super Learner beside a degree-2
+logistic. If its entry fails, it is printed as of unestablished status, and its gate (G3a) is
+printed rather than gated.
 
 ### 5.3 Cells, rules and their probabilities (`n = 1000`, 200 data sets per pipeline unless stated)
 
-**C1. History test (LC).** P-ok and P-gdrop through `learners(checks=("history", "calibration"))`,
-P-ok-SL for a printed rate, and 1,000 oracle data sets through `history_test`. The family covers
-the three treatment nodes and the three retention nodes, six node models (the design test pins
-the count from the fit).
+**C1. History test (LC).** P-ok, P-gSL and P-gdrop through
+`learners(checks=("history", "calibration"))`, plus 1,000 oracle data sets through
+`history_test`. The family is six node models (three treatment, three retention), so
+`M + 1 = 2400`.
 
-- **G1 level.** The oracle's family count is at most 69 of 1,000. Each node's null is exact, and
-  Bonferroni keeps the family at or below 0.05, so `P(pass) >= 0.9965`.
-- **G2 separation.** P-gdrop's count has a Clopper-Pearson lower bound of at least 0.80 (at
-  least 172 of 200), and above P-ok's upper bound. Probe: 200 of 200 against 0 of 200 at node 2,
-  in a re-implementation. The pilot measures it through the library. Pass probability about 1.00
-  at the probe's rates, and 0.97 at a P-gdrop rate of 0.90.
-- **G3 false-alarm cap.** P-ok's count is at most 19 of 200. At the declared per-sample rate of
-  0.05, `P(pass) = 0.997`. Probe: 0 of 200.
-- **K1, gated to fail.** The basis on the learner's own inputs, on P-gdrop's residuals, must fail
-  G2 (probe 1 of 200). Probability about 1.
-- **K2, gated to fail.** The intercept-only basis must fail G2 (probe 0 of 200). Probability
-  about 1.
+- **G1 level (m9).** The oracle's *unadjusted* 5% count at one declared node (node 2, treatment)
+  lies in `[33, 69]` of 1,000. This is two-sided, with an exact null for a fixed `g`:
+  `P = 0.993`. The oracle's family count is printed against its exact family rate, which the
+  design test computes from `k` and `M`.
+- **G2 separation.** P-gdrop's count has a CP lower bound of at least 0.80 (at least 172 of 200)
+  and above P-gSL's upper bound. P-gSL, not P-ok, is the comparison: it is the realistic valid
+  mechanism, and P-ok reads conservatively by construction. Probe: 200 of 200 at node 2.
+- **G3a, the adaptive false-flag cap (M1, m10).** P-gSL's count is at most `c3`.
+  - `c3` is the smallest count with predictive `P(X <= c3) >= 0.995` at 200 data sets, under
+    the Jeffreys posterior from the pilot's 40 P-gSL data sets (A3's method).
+  - If `c3 > 100`, the gate is printed instead. A cap above half the data sets constrains
+    nothing.
+  - The cap guards against a change between the pilot and the run. The docs quote P-gSL's
+    measured rate as what a valid adaptive mechanism reads.
+- **G3, conservative corner (printed, out of the family).** P-ok's count, expected about 0
+  (2.4).
+- **Controls, gated to fail:**
+  - **K1:** the own-input basis on P-gdrop must fail G2 (probe 1 of 200). Probability about 1.
+  - **K2:** the intercept-only basis must fail G2 (probe 0 of 200). Probability about 1.
 - **Printed:**
-  - the calibration check's flag rate on P-gdrop. This is the slope's blind spot, and the probe
-    read 0 of 200; the docs quote it beside G2;
-  - P-ok-SL's history-test rate, which is the false-flag rate a valid adaptive pipeline reads;
-  - per-node `S` distributions;
-  - P-gdrop-IPSI's direct-simulation bias, against P-ok-IPSI's.
+  - the calibration slope's flag rate on P-gdrop, the blind spot the docs quote;
+  - P-gSL's mechanism-slope rates;
+  - per-node `S / S*` distributions for P-ok, P-gSL and the oracle;
+  - P-gdrop-IPSI's bias against P-ok-IPSI's;
+  - the randomized-PIT alternative's rates (5.4's choice).
 
-**C2. Sequential-regression slopes (LC).** P-ok's C1 fits (no new fits), plus P-ok-SDR and
-P-overfit. The count is of data sets in which any sequential-regression slope is flagged (the
-calibration family restricted to those rows).
+**C2. Regression-step slopes (LC).** P-ok's and P-gSL's C1 fits (no new fits), plus P-ok-SL's
+C4 fits (the same data sets' base fit), P-ok-SDR, P-overfit and P-overfit-last. The count is of
+data sets in which any sequential-regression slope is flagged, under the whole-family Bonferroni
+critical value (m10).
 
-- **G4 level.** P-ok's count is at most 19 of 200 at the declared rate of 0.05 (`P = 0.997`).
-- **G4s level (SDR transforms).** P-ok-SDR's count is at most 19 of 200. **If the pilot reads
-  more than 4 of 40, the transform slopes are withdrawn before the declaration** (2.3), and G4s
-  leaves the family. This rule is declared now.
-- **G5 separation.** P-overfit against P-ok, as G2. A 1-NN regression's out-of-fold predictions
-  carry the full noise variance, so its slope is well below 1. The pilot measures it.
-- **K3, gated to fail.** P-overfit's predictions recalibrated per fold by their own fitted slope
-  must fail G5. This removes the target failure, so the rate should fall to about the level.
-  Probability about 1.
-- **Printed:** P-ok-SL's slope rates per node, and P-overfit's mean slope per node.
+- **G4a, the adaptive false-flag cap (M1).** P-ok-SL's count is at most `c4`, by G3a's rule from
+  the pilot's 40 data sets.
+- **G4s level.** P-ok-SDR's count is at most 19 of 200 (declared rate 0.05: `P = 0.997`; 0.982
+  at 0.06). If the pilot reads more than 4 of 40, the transform slopes are withdrawn before the
+  declaration and G4s leaves the family (declared now).
+- **G4, conservative corner (printed, out of the family).** P-ok's count.
+- **G5 separation.** P-overfit against P-ok-SL, as G2.
+- **K3, gated to fail (m8).** Each study data set's P-overfit predictions are recalibrated per
+  node by a slope fitted on an **independent** LC draw from stream `k3`, with P-overfit fitted on
+  it, and the result must fail G5. The rate falls to near level only if the check reads scale.
+  Cost: 200 extra fits.
+- **Printed:**
+  - P-overfit-last's per-node slopes (the carry-over the docs quote);
+  - P-ok-SL's per-node slopes;
+  - the slope SE against the slope's spread across data sets, per pipeline (M1's conservative
+    gap).
 
-**C3. Continuous nodes (LM).** P-dok and P-ddrop with `checks=("density",)`. P-rok and P-rdrop,
-plus P-dok's density-route ratios, with `checks=("ratio_balance",)`. 1,000 oracle data sets for
-each test.
+**C3. Continuous nodes (LM).** P-dok and P-ddrop with `checks=("density",)`; P-rok and P-rdrop,
+plus P-dok's density-route ratios, with `checks=("ratio_balance",)`; 1,000 oracle data sets per
+test.
 
-- **G6 coverage level.** The oracle's family count over both nodes is at most 69 of 1,000.
-  The null is exact, so `P >= 0.9965`.
-- **G7 coverage separation.** P-ddrop against P-dok, as G2. Part B's analogue (Q-drop) read 200
-  of 200 against 32 of 200 for its valid density.
-- **K4, gated to fail.** Regressors restricted to the node density's own inputs must fail G7.
-- **G8 balance level.** The oracle's count is at most 69 of 1,000. Part B measured 0.0415 on its
-  point law, and the pilot measures it on LM. `P >= 0.9965` at 0.05.
-- **G9 balance separation.** P-rdrop against P-rok, as G2. Part B's analogue read 200 of 200
-  against 11 of 200.
+- **G6 coverage level.** The oracle's unadjusted 5% count at node 2 lies in `[33, 69]` (two-sided,
+  exact null, `P = 0.993`). The family count is printed (m9's form).
+- **G7 coverage separation.** P-ddrop against P-dok, as G2.
+- **K4, gated to fail.** Regressors restricted to the density's inputs must fail G7.
+- **G8 balance level.** The oracle's family count is at most 69 of 1,000. `P = 0.9965` at 0.05,
+  and 0.895 at 0.06.
+- **G9 balance separation.** P-rdrop against P-rok.
 - **K5, gated to fail.** `H` on the learner's inputs must fail G9.
-- **K6, gated to fail.** The right side read at `h(A, H)` must push the oracle count above 69
-  (it rejects in every data set at shift 0.5).
+- **K6, gated to fail.** The right side read at `h(A, H)` must push the oracle count above 69.
 - **Printed:**
-  - the valid pipelines' flag rates, which the docs quote;
-  - the Hill reading's rate on every fitted per-node and cumulative ratio, its false-warning
-    rate on learned ratios whose truth has every moment;
+  - the valid pipelines' flag rates;
+  - the Hill reading's rate on every fitted per-node and cumulative ratio, beside the design
+    test's true-ratio rates at `T = 1, 2, 3`;
   - the local tests.
 
-**C4. Ladder (LC), the 0.7 rung only, 120 refits.** P-ins against P-ok-SL. Part B gated the top
-rung only, and the small rung is a reading. Dropping it halves the cost.
+**C4. Ladder (LC), 0.7 rung, 120 refits.** P-ins against P-ok-SL (Q3).
 
-- **G10 separation.** P-ins's count of `rho > 1` rejections has a CP lower bound above P-ok-SL's
-  upper bound.
-  - **Declared rule** (Part B's pre-study rule, tightened for the family): G10 stays gated only
-    if its predictive pass probability at 200 data sets each is at least **0.98**. That is
-    computed from the pilot's 40 data sets per pipeline, with Jeffreys posteriors and 40,000
-    draws.
-  - Otherwise it is printed, with both rates and their intervals, and the docs say that the
-    declared valid pipeline itself reads `rho > 1` at its rate.
-  - Neither learner is changed after the pilot.
-- **G10' (exact).** The stored SE scaled by 0.8 moves every `rho` by exactly 1.25.
-  Probability 1.
+- **G10 separation.** Gated only if the pilot's predictive pass probability at 200 each is
+  **at least 0.99** (raised from 0.98 so that the family clears 0.95). Otherwise it is printed,
+  and the docs say the valid pipeline reads `rho > 1` at its rate. No learner changes after the
+  pilot.
+- **G10' (exact).** An SE scaled by 0.8 moves `rho` by 1.25. Probability 1.
 - **Printed:**
-  - each pipeline's rates in both directions, with intervals;
-  - the median and spread of `log rho`;
+  - rates in both directions;
+  - `log rho`;
   - the direct-simulation SE ratio;
-  - P-ok-SDR's rates on 100 data sets, which make the docs' SDR sentence.
+  - P-ok-SDR on 100 data sets.
 
-**C5. Drift readings (LC).** P-ok and P-slow, up to 80 refits each. Readings only, as in Parts A
-and B; unit thinning is checked exactly by T3. Printed:
+**C5. Drift readings (LC).** P-ok and P-slow, up to 80 refits each. Printed:
 
-- `Delta(1/2)` and `Delta(1/4)` with intervals;
-- the share of data sets beyond `DRIFT_TAU`;
+- `Delta(1/2)` and `Delta(1/4)`;
+- the share beyond `DRIFT_TAU`;
 - the padding counts;
-- the movement entries, including the log cumulative weight;
+- the movement entries, including the unbounded log cumulative weight;
 - P-slow's direct simulation at both sizes.
 
-**Primary rows.** P-ok's `always` against `never` on 1,000 draws of LC. This is a sanity row
-that no verdict reads.
+**Primary.** P-ok's `always` against `never` on 1,000 draws of LC, a sanity row.
 
-**Seeds.** Every family draws from its own labelled stream (`stream_seed`): pilot, primary,
-each cell, each direct simulation and the smoke. No stream reuses a probe seed (section 8 used
-9000 to 9199 and 77000 to 88199).
+**Seeds.** Each family has its own labelled stream: pilot, primary, cells, `k3`, `ipsi_truth`,
+the direct simulations and the smoke. No stream reuses a probe seed.
 
-**Family pass probability (declared rates; the design test recomputes it from the pilot).**
+**Family pass probability (m10).** The design test recomputes it from the pilot.
 
-| item | probability of the required outcome | basis |
-| --- | --- | --- |
-| G1, G6, G8 | 0.9965 each | exact null (G1, G6); declared rate 0.05 (G8) |
-| G3, G4, G4s | 0.997 each | declared per-sample false-alarm rate 0.05 |
-| G2, G5, G7, G9 | about 1.00 each at the probe or Part B rates; the pilot replaces them | separation |
-| G10 | at least 0.98 by its gating rule, else printed | pilot |
-| G10' | 1 | arithmetic |
-| K1 to K6 | about 1 each | probes, Part B |
-| product | about **0.961** with G10 at its floor (0.9965^3 x 0.997^3 x 0.98); about 0.981 if G10 is printed | |
+| item | at the declared rates | pessimistic (sandwich-based gates at 0.06) | basis |
+| --- | --- | --- | --- |
+| G1, G6 | 0.993 each | 0.993 each | exact null, two-sided at one node |
+| G8 | 0.9965 | 0.895 | Bonferroni-`t` balance; Part B measured 0.0415 on its law |
+| G4s | 0.997 | 0.982 | sandwich slope on transforms |
+| G3a, G4a | 0.995 each | 0.995 each | Jeffreys predictive by construction |
+| G2, G5, G7, G9 | about 1.00 each | about 1.00 | probes, Part B, the pilot |
+| G10 | at least 0.99, else printed | same | pilot |
+| G10', K1 to K6 | 1, about 1 | same | |
+| **product** | **about 0.960** (0.970 with G10 printed) | **about 0.85** | |
 
-**Rule (declared now).** If the pilot-based product is below 0.95, the gate with the lowest pass
-probability becomes printed. This is applied in the order G10, then G4s, and the declaration
-records which. No threshold moves.
+**Rule (declared now).** If the pilot-based product is below 0.95, gates become printed, lowest
+pass probability first, until it reaches 0.95. Under the pessimistic column that would be G8 and
+then G4s, giving about 0.96. The declaration records which gates were printed. No cap or
+threshold moves.
 
-### 5.4 Pilot (before the declaration; about 7 CPU-h)
+### 5.4 Pilot (before the declaration; about 8 CPU-h)
 
-These are fresh `pilot` streams, run through the library at the plan's head. The pilot answers
-three questions: whether each gated rule can pass, which statistic 2.4 ships, and what the
-budget is.
+The pilot uses fresh `pilot` streams, through the library at the plan's head. It sets the
+adaptive caps (G3a, G4a), G10's gating, the 2.4 statistic and the rates.
+
+**Stop ranges.** Each is the 99.9% binomial range at the family or node rate the design test
+derives from `k` and `M` (M2). The per-node unadjusted range at 400 oracle draws and 0.05 is
+`[7, 36]`.
 
 | item | data sets | stop rule (declared before any result is read) |
 | --- | --- | --- |
-| C1: P-ok, P-gdrop, oracle; history test with the residual and the randomized-PIT statistic on the same fits | 40, 40, 400 | P-gdrop below 32 of 40, or the oracle outside `[8, 33]` of 400 (the 99.9% range for 0.05): stop and diagnose before any declaration |
-| C2: P-ok, P-ok-SDR, P-overfit | 40 each | P-ok above 4 of 40: stop. P-ok-SDR above 4 of 40: withdraw the transform slopes (2.3). P-overfit below 32 of 40: stop |
-| C3: P-dok, P-ddrop, P-rok, P-rdrop, oracles | 40 each, 400 oracle | as C1 |
-| C4: P-ok-SL, P-ins at the 0.7 rung | 40 each | G10's gating rule (5.3) |
-| direct simulations of P-ok, P-ok-SL, P-gdrop at `R = 400` | | an entry failure is a finding under the red-cell procedure, and its witness is not swapped without a new pilot reading (A3-6's rule) |
+| C1: P-ok, P-gSL, P-gdrop, oracle; residual and randomized-PIT statistics on the same fits | 40, 40, 40, 400 | P-gdrop below 32 of 40, or the oracle's node-2 count outside `[7, 36]` of 400: stop. P-gSL sets `c3` |
+| C2: P-ok, P-ok-SL, P-ok-SDR, P-overfit, P-overfit-last, K3's companion fits | 40 each | P-ok-SDR above 4 of 40: withdraw the transform slopes. P-overfit below 32 of 40: stop. P-ok-SL sets `c4` |
+| C3: P-dok, P-ddrop, P-rok, P-rdrop, oracles | 40 each, 400 | as C1 |
+| C4: P-ok-SL, P-ins at the 0.7 rung | 40 each | G10's gating rule |
+| direct simulations of P-ok, P-ok-SL, P-gSL, P-gdrop, P-ok-IPSI at `R = 400` | | an entry failure is a finding (red-cell procedure); no witness swap without a new pilot reading |
 | timing of every pipeline at `T = 3` | | sets 5.5's rates |
 
-A stop is a finding. It is recorded in this plan's next revision with its diagnosis. A law is
-redesigned only for a defect in the law, never to widen a gap (`guide/studies.md`, red cells).
+A stop is a finding, recorded with its diagnosis in the next revision. A law changes only for a
+defect, never to widen a gap.
 
 ### 5.5 Budget and placement
 
-The rates are the probe's at `T = 2`, scaled by 1.5 to `T = 3`: GLM `LTMLE` 0.7 s, small-SL 3.6
-s, in-sample RF 0.4 s, 1-NN and `k`-NN about 1 s, LM density route about 1.5 s. The smoke
-re-measures them.
+**Rates.** These are the probe rates scaled by 1.5 to `T = 3`, and the smoke re-measures them:
 
-| part | fits | CPU-h |
-| --- | --- | --- |
-| direct simulations, `R = 2000` (13 pipelines, about 14 s per draw in all) and P-slow at `n = 4000` (about 5 s) | about 28,000 | about 10.5 |
-| primary, 1,000 draws | 1,000 | 0.2 |
-| C1, C2, C3 fits (no refits) and oracle tests | about 2,400 | about 1 |
-| C4 ladder: 200 x P-ok-SL x 120 x 3.6 s; 200 x P-ins x 120 x 0.4 s; 100 x P-ok-SDR x 120 x 0.1 s | about 60,000 | about 27 |
-| C5 drift: 200 x (P-ok, P-slow) x up to 81 refits | about 32,400 | about 7.7 |
-| smoke | | 1 |
-| **total** | | **about 47**, plus or minus half, plus the 7 CPU-h pilot |
+| pipeline | seconds per fit |
+| --- | --- |
+| GLM `LTMLE` | 0.7 |
+| P-ok-SL | 3.6 |
+| P-gSL (assumed) | 4.5 |
+| P-ins | 0.4 |
+| `k`-NN and 1-NN | about 1 |
+| LM density route | about 1.5 |
 
-Part B projected 64 CPU-h and measured 33, so this estimate may also be high. Three quarters of
-the cost is P-ok-SL in the ladder (Q3: about 25 CPU-h in all with the GLM P-ok as the ladder's
-witness).
+| part | CPU-h |
+| --- | --- |
+| direct simulations, `R = 2000`: 14 pipelines (P-gSL added, about 18.5 s per draw in all) and P-slow at `n = 4000` | about 13 |
+| primary, 1,000 draws | 0.2 |
+| C1 to C3 fits, including P-gSL, P-overfit-last and K3's companions; oracle tests with `M + 1 = 2400` redraws (projections, minutes) | about 1.5 |
+| C4 ladder: P-ok-SL 24, P-ins 2.7, SDR 0.3 | about 27 |
+| C5 drift | about 7.7 |
+| IPSI Monte Carlo truth (`10^7` trajectories, vectorized) | under 0.1 |
+| smoke | 1 |
+| **total** | **about 50**, plus or minus half; pilot about 8 |
 
-**Placement** (`guide/studies.md`, "Where a study runs"). There is no R phase. Cloud: four
-shards of about 12 CPU-h, about 3 to 4 h each on 4-core runners plus 1 h to set up, so about 5
-h to a pushed result. Local: the Study queue's wait plus 47 CPU-h at the laptop's latest
-comparable rate. The recommendation is cloud, unless the local queue can start within an hour
-without Eric. The brief states both estimates from the smoke.
+Part B ran at half its projection. Placement: cloud, four shards of about 12.5 CPU-h, about 5 h
+to a pushed result. Local: the queue's wait plus 50 CPU-h. The brief states both estimates from
+the smoke.
 
-### 5.6 Runner requirements (the A3 and B lessons)
+### 5.6 Runner requirements
 
-- **Shards.** `regenerate.py --shard i/k` splits by cell and pipeline, with a declared
-  assignment. Part B's driver had no shard option, which forced one runner.
-- **Checkpoints.** The driver writes one checkpoint line per data set (jsonl, keyed by stream,
-  pipeline and index). A relaunch skips finished keys, and the manifest records each shard's
-  keys, the commit and the module hashes.
+- **Shards.** `regenerate.py --shard i/k`, by cell and pipeline, with a declared assignment. Part
+  B's driver had no shard option.
+- **Checkpoints.** One line per data set (jsonl, keyed by stream, pipeline and index). A relaunch
+  skips finished keys. The manifest records the keys, the commit and the module hashes.
 - **Combining.** `regenerate.py combine` merges the shards and refuses a missing or duplicated
   key.
-- **The brief.** It follows `guide/studies.md`: the keepalive, checkpoint pushes to
-  `<run branch>-ckpt`, the relaunch trap, and the push fallback.
-- **The design test** reads every declared count, the budget, the seeds, each rule with a
-  failing witness, and the family product.
+- **The brief** follows `guide/studies.md`: keepalive, checkpoint pushes to `<run branch>-ckpt`,
+  the relaunch trap, the push fallback.
+- **The design test** asserts:
+  - every declared count, the budget, the seeds and the truths (including the IPSI Monte Carlo
+    and its SE);
+  - each rule with a failing witness;
+  - the family product;
+  - **that each "Printed:" item of 5.3 has a properties column the declared run writes (m11).**
 
 ## 6. Docs claims that wait for the study
 
-Nothing below is written before the run's artifacts land. Each figure comes from the registered
-properties. Each claim is labelled with its law, `n` and `T`, and claims are capped at what was
-studied.
+Nothing below is written before the run's artifacts land. Each figure comes from registered
+properties and is labelled with its law, `n` and `T`, and capped at what was studied.
 
 ### 6.1 `methods-learners.md`, "Run the learner checks"
 
-It gains a longitudinal subsection with these points:
+It gains a longitudinal subsection:
 
-- The checks read the user's pipeline per node. None says a learner is adequate. A flag is
-  evidence of a problem in that nuisance, not of a biased estimate, because the remainder is a
-  product (2.1).
-- **The history test's measured rates on LC:**
-  - P-gdrop's detection, with the calibration slope's rate on the same fits beside it (the
-    slope cannot see a propensity fitted on a reduced history);
-  - P-ok's and P-ok-SL's false-flag rates;
-  - that a mechanism missing only an interaction of history columns may pass;
-  - that a basis reflecting a Markov belief tests the belief.
-- **The sequential-regression slopes:** what they read (scale), what they cannot read (missed
-  structure), P-overfit's detection and P-ok's rate. Whether SDR's transforms are tested, per
-  the pilot.
-- **Continuous nodes:** the per-node coverage and balance rates on LM, and the Hill reading's
-  measured false-warning rate on learned ratios.
-- **The ladder:** P-ins's rate against P-ok-SL's and SDR's. A valid adaptive pipeline reads
-  ladder rejections at its measured rate, so a rejection is a reading about the SE.
-- **Drift:** per-node movement, including the cumulative weights. The cost of a default-library
-  fit (2.2's table), and `plan_only=True` first.
-- **What was not measured.** Survival (iterated and hazard), competing risks, repeated outcomes,
-  MSM fits, clustered and weighted panels, `SurvivalCTMLE`, `SurvivalDRTMLE`, `RieszLTMLE`,
-  longer panels and other `n`. The tools run on them, and exact unit tests check their wiring,
-  but no rate is claimed.
-- The IPSI sentence (a history-reduced propensity biases an IPSI estimate even with correct
-  regressions) is quoted from the study's printed P-gdrop-IPSI row. Its mechanism sentence waits
-  for the Kennedy (2019) read (section 0, item 4).
+- **Per node, no verdict.** The checks read the user's pipeline per node, and none says a learner
+  is adequate. A flag is evidence of a problem in that nuisance, not of a biased estimate,
+  because each remainder term is a product, except IPSI's squared propensity term.
+- **The history test:**
+  - P-gdrop's detection, with the calibration slope's rate on the same fits beside it;
+  - **P-gSL's false-flag rate, the rate a valid adaptive mechanism reads** (M1; the P-ok-SL
+    history rate is withdrawn);
+  - that a correct cross-fitted parametric mechanism reads conservatively;
+  - interactions may pass;
+  - the `markov_order` rule.
+- **Regression-step slopes:**
+  - on LTMLE they read one regression step, not the total node error that enters the remainder;
+  - on SDR they read the error the rate condition multiplies;
+  - P-overfit's detection, and P-overfit-last's carry-over;
+  - P-ok-SL's false-flag rate;
+  - whether SDR's transforms are tested.
+- **IPSI.** The propensity's error enters squared and through products across nodes (Kennedy
+  2019, Theorem 3), so each propensity must converge faster than `n^-1/4`. P-gdrop-IPSI's
+  measured bias is quoted. At `delta = 1` no learner check can show anything about the estimate
+  (S2; this sentence no longer waits on a read).
+- **Continuous nodes.** Coverage and balance rates on LM, and the Hill reading's fitted and
+  true-ratio rates by panel length.
+- **The ladder.** P-ins's rate against the valid pipeline's, described as "an adaptive outcome
+  regression with a GLM mechanism" (Q3), and SDR's rate. A rejection is a reading about the SE.
+  On `SurvivalCTMLE` the ladder reads the plug-in spread, which the study did not measure.
+- **Drift.** Per-node movement and the unbounded cumulative weights. The cost of a
+  default-library fit, and `plan_only=True` first.
+- **Not measured.** Survival, competing risks, repeated outcomes, MSM, clustered and weighted
+  panels, `SurvivalCTMLE`, `SurvivalDRTMLE`, `RieszLTMLE`, longer panels and other `n`. The
+  tools run there, with wiring checked by exact unit tests, and no rate is claimed.
 
 ### 6.2 `validation-methods.md`, new section "Longitudinal learner checks"
 
 It covers:
 
-- unit thinning across nodes and why;
-- the out-of-fold pairing of the sequential-regression slopes;
-- the history test's statistic, its exact null, the reduction blind spot and why the basis is
-  the full history;
-- the per-node balance identity on the rows at risk;
-- the cumulative-ratio tail reading and DWHS Theorem 3's condition (arXiv v4 numbering, stated);
-- the static-regime remainder, marked as the library's derivation until source 1 is read;
-- the refusal table.
+- unit thinning across nodes and the pseudo-learner rule;
+- the per-estimator remainders, with LSvdLC Lemma 1 for LTMLE, DWHS Lemma 3 and Theorem 4 (JASA
+  p. 854) for SDR, and K19 Theorem 3 with Lemmas 5 and 6 for IPSI;
+- the out-of-fold pairing, its carry-over, and the conservative reading under cross-fitting;
+- the history test's statistic, its null and when it is exact, `M` by family size, the history
+  window, and the blind spot;
+- the per-node balance identity;
+- the cumulative-ratio reading, with DWHS Theorem 3 (p. 853) and Theorem 4 (p. 854);
+- R-C11's identity;
+- the refusal table;
+- Petersen et al. and Jackson cited as context for what to inspect and tabulate, with no
+  threshold.
 
 ### 6.3 Other pages
 
 - **`refutation.md`:** the ladder on longitudinal fits.
-- **`nuisance-learners.md`:** the tool list gains the history test.
-- **`longitudinal-tmle.md`:** one pointer from its diagnostics section.
-- **`scope-and-refusals.md`:** R-C2 to R-C10.
-- **`evidence.md` and `method-evidence/learner-assessment-longitudinal.md`:** the study.
-- **`roadmap.md`:** the X130 entry gets Part C's PR, and it names the follow-ups in 1.4.
-- **Release notes:** the calibration family on longitudinal fits grows, so findings change.
-- **The handoff:** it runs `python -m tests.docs_impact --worktree` and `nox -s docs`.
+- **`nuisance-learners.md`:** the history test in the tool list.
+- **`longitudinal-tmle.md`:** a pointer.
+- **`scope-and-refusals.md`:** R-C2 to R-C11.
+- **`evidence.md`** and **`method-evidence/learner-assessment-longitudinal.md`**.
+- **`roadmap.md`:** the X130 entry with Part C's PR, and the follow-ups of 1.4, including Part C2.
+- **Release notes:** the calibration family grows on longitudinal fits.
+- **The handoff:** `python -m tests.docs_impact --worktree` and `nox -s docs`.
 
-## 7. Open questions for Eric
+## 7. Open questions and decisions
 
-Each has options and a recommendation. Work proceeds on the recommendation while a question is
-open, except where a step cannot be undone.
+**Decided by the coordinator (2026-12-03):**
 
-**Q1. Where does the history test of the node mechanisms live?**
-- (a) **Part C ships it** (recommended). It is the Bernoulli case of Part B's coverage test,
-  which X130 owns. The probe shows the shipped slope is blind to a propensity on a reduced
-  history (0 of 200 against 200 of 200). X132 Part B then adds the inverse-weight strata and the
-  cumulative-product identity beside it, with no second residual test.
-- (b) Leave it to X132 Part B. Part C ships the slopes and the refit tools only, and its docs
-  state the blind spot until X132 lands.
+- **Q2.** The longitudinal plasmode is a later part, C2, after A3 registers (1.4).
+- **Q3.** The ladder compares against the adaptive P-ok-SL. The docs say "with a GLM mechanism"
+  (2.7, 6.1).
+- **Q4.** On `SurvivalCTMLE`, drift, the gap and the swaps run in plug-in SE units. The ladder
+  runs with the existing plug-in clause, as the scalar subset does, with no refusal and no
+  separation claim. No theory reason against it was found: the clause already states what the
+  plug-in spread means, and the ladder adds rungs without a verdict.
 
-The reason for (a): the gap is a measured blind spot of a check Part C extends, the test is
-cheap and exact, and X132 is queued with no plan.
+**Open, for Eric. Q1: where does the history test of the node mechanisms live?**
 
-**Q2. Does a longitudinal reassignment plasmode belong in Part C?**
-- (a) **No; it becomes a later part (C2)** after A3's study registers (recommended). It needs its
-  own first-order theory over nodes, a frozen-error term and a separating pilot.
-- (b) Yes. Part C waits for A3's registration and adds the design and its pilot (likely another
-  60 to 100 CPU-h).
+- (a) **Part C ships it** (recommended; the coordinator has asked Eric to confirm, and work
+  proceeds on it). It is the Bernoulli case of the coverage test X130 Part B owns. The shipped
+  slope is blind to a reduced history (0 of 200 against 200 of 200). X132 Part B then reuses Part
+  C's basis and family for its per-node tested balance (the draft note in `rows/X132/scope.md`),
+  and adds the inverse-weight strata and the cumulative-product identity.
+- (b) Leave it to X132 Part B. Part C ships the slopes and the refit tools, and its docs state
+  the blind spot until X132 lands.
 
-The reason for (a): Part C's checks do not depend on it, and A3's design is not yet validated
-even at one node.
+## 8. Probes
 
-**Q3. Which valid pipeline does the ladder's separation gate compare against?**
-- (a) **The adaptive P-ok-SL** (recommended; about 47 CPU-h in all). This is the false-alarm
-  rate a user with a flexible pipeline sees.
-- (b) The GLM P-ok (about 25 CPU-h). It is cheaper, but its rate describes a correctly specified
-  parametric pipeline that few users run.
-
-The reason for (a): Part B's pre-study showed that the declared adaptive witness's rate is the
-one the docs must quote.
-
-**Q4. What do the refit checks do on `SurvivalCTMLE` fits, which report points with no SE?**
-- (a) **Drift, the gap and the swaps run in units of the plug-in diagnostic SE, which the reading
-  names, and the ladder is refused** (recommended).
-- (b) Refuse every refit check, and keep calibration only.
-
-The reason for (a): Part A ran these checks on point CTMLE. Drift's movement and the swaps'
-spread are informative without a reported SE, and only the ladder needs one.
-
-## 8. Probes run for rev C1
-
-The probes are in `rows/X130/c-probe/` (`probe.py`, `probe2.py`, `probe3.py`, `results.txt`).
-They ran on 2026-12-03 in the cloud container (4 vCPU) at cleverly-tmle main `ba0dfeb9`, with
-`OMP_NUM_THREADS=1`, on law E of the longitudinal refuter study (`T = 2`, `n = 1000`). They are
-not study code and nothing in them is declared. They show two things: the history test's
-premise, and the timing that sizes the budget.
-
-The history test was a re-implementation in sklearn, not the library. It used an out-of-fold
-logistic `g_hat_2` and 200 data sets:
+**Rev C1** (`rows/X130/c-probe/`; law E, `T = 2`, `n = 1000`, a sklearn re-implementation, 200
+data sets):
 
 | `g_hat_2` | basis | flagged at 5% |
 | --- | --- | --- |
-| oracle (true `g_2`) | full `H_2` | 11 / 200 |
-| correct logistic | full `H_2` | 0 / 200 |
-| without `L2` | full `H_2` | **200 / 200** |
-| without `L2` | the learner's own inputs `(W1, W2, A1)` | 1 / 200 |
+| oracle | full `H_2` | 11 / 200 |
+| correct logistic, out of fold | full | 0 / 200 (conservative, 2.4) |
+| without `L2` | full | **200 / 200** |
+| without `L2` | the learner's own inputs | 1 / 200 |
 | without `L2` | intercept only | 0 / 200 |
-| without `L2` | logistic calibration slope, `\|slope - 1\| / se > 1.96` (no fold intercepts) | **0 / 200** |
-| without `W1` (coefficient 0.4) | full `H_2` | 183 / 200 |
+| without `L2` | logistic calibration slope | **0 / 200** |
+| without `W1` | full | 183 / 200 |
 
-Timing is in 2.2's table. The default Super Learner's 95 s per fit is why the study declares
-Part B's small Super Learner as its adaptive witness.
+**Review C1** (`rows/X130/c-review1/`):
 
-## Remediation tables
+- LC's truths and follower counts;
+- the history test's `nS / nS*` of 0.50 for a cross-fitted correct logistic against 0.99 for the
+  oracle, and P-gdrop at `p = 1/200` in 0.97;
+- the slope's SD of 0.028 against an SE of 0.085 at 155 rows;
+- the Hill rates of 0.000, 0.005 and 0.136 at 1, 2 and 3 nodes.
 
-None yet. Review C1 adds one.
+Timing is in 2.2's table.
+
+## Remediation of plan review C1
+
+| finding | where it went |
+| --- | --- |
+| M1, conservative levels; no adaptive mechanism witness | 2.3 and 2.4 state the cross-fitting effect. P-gSL added (5.2). The adaptive caps G3a and G4a, set by the pilot's Jeffreys predictive, replace G3 and G4 in the family, and G3 and G4 are printed corners. The P-ok-SL history rate is withdrawn (5.3, 6.1). T4(c) and T5(e) pin the direction |
+| M2, `M = 199` against Bonferroni | `M + 1 = max(200, ceil(20k/0.05))` for history and coverage (2.4, 2.5). G1, G6 and the pilot ranges are derived from `k` and `M`. T5(f) checks that a 20-node family can flag |
+| M3, the pseudo wrap crashes hazard fits | wrapped only where the estimator fits a pseudo regression (2.2), with the swaps' rule (2.8). T2 and T9 add the no-covariate hazard design |
+| S1, per-estimator remainders and slope labels | 2.1 rewritten (LSvdLC Lemma 1; DWHS Lemma 3 and Theorem 4; K19). 2.3 gives `regression step[t]` (LTMLE) and `regression[t]` (SDR, IPSI) with different `measured` texts. 2.6 cites Theorem 3 for the TMLE and Theorem 4 for SDR. T4(d) |
+| S2, IPSI at `delta = 1`; Kennedy citations | R-C11 (refit checks refused; mechanism readings marked); IPSI's default estimand; T1. 2.1 and 2.4 cite K19 Theorem 3 assumption 4 and Lemmas 5 and 6. R-C7 cites `W_t <= max(delta, 1/delta)`. 6.1's IPSI sentence is unblocked |
+| S3, DWHS published locators | section 0 uses the JASA pages; the old "read locally" item 7 is deleted; 6.2 cites the JASA pages |
+| S4, vdLG and BR | cited only for the algorithm and influence curve (vdLG) and the recursion with parametric union-model DR (BR); LSvdLC's printing slips noted in section 0 |
+| S5, Petersen and Jackson | context only (0, 2.6, 6.2); no positivity flag; Jackson not cited as prior art for the test |
+| m1, carry-over | 2.3 states it, and the reading says so. P-overfit-last arm (5.2, C2), T4(e) |
+| m2, `markov_order` | history window rule and `history_basis="full"` (2.4), T5(g) |
+| m3, IPSI truth | declared Monte Carlo, `10^7` draws, SE below 0.01 of the estimate SD, recomputed by the design test (5.1) |
+| m4, R-C7 on censored IPSI | reworded with `g_bounds` on the remaining product (1.3) |
+| m5, Hill growth with `T` | reworded as a measured reading with true-ratio rates by `T` (2.6); T6(c) cap 5 of 200 |
+| m6, the bounded weight in drift | `cumulative_with_unbounded`, with the bound named (2.2), T8 witness |
+| m7, R-C9 | withdrawn; the ladder runs with the plug-in clause (Q4) |
+| m8, K3 tautological | recalibration slope from an independent draw (5.3 C2) |
+| m9, G1 one-sided at family level | G1 and G6 two-sided on one node's unadjusted count; family counts printed |
+| m10, rates and the pessimistic column | 0.05 kept for nominal-level caps; pessimistic 0.06 column; adaptive caps by Jeffreys predictive; G4's Bonferroni is over the whole calibration family; G10's floor raised to 0.99 so the family clears 0.95 |
+| m11, printed readings bound to columns | the design test asserts a properties column per printed item (5.6) |
+| n1, LM `q_bounds` | `(-15, 15)`, checked per draw (5.1) |
+| n2, P-gdrop node-1 design | pinned by the design test (5.2) |
+| n3, redraw cost | chunked projections; `plan_only` prints `M` (2.4, 2.9) |
+| n4, which cluster row | seeded uniform choice, Part B's rule (2.4) |
+| n5, drift cost wording | "on one core at `T = 2`, about 2.1 h" (2.2) |
