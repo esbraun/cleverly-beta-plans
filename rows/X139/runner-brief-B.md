@@ -10,9 +10,10 @@ when done or blocked.
   nothing in the continuous-time longitudinal engine after it (ed99e875 to 564c2de8 is tests and
   docs), so PR A's 5.1 second-pass output for `continuous_time_longitudinal` (at ed99e875) is the
   equivalence base and is not rerun.
-- candidate: cleverly-tmle `CAND` (PR B head, branch `claude/x139-pr-b`).
-- scripts: cleverly-beta-plans `rows/X139/evidence/equivalence.py` and
-  `rows/X139/evidence/pr-b/perf_b.py` on branch `claude/project-thread-fq426a`.
+- candidate: cleverly-tmle `0749ea70` (PR B head, branch `claude/x139-pr-b`).
+- scripts: cleverly-beta-plans `rows/X139/evidence/equivalence.py`,
+  `rows/X139/evidence/pr-b/perf_b.py` and `rows/X139/evidence/pr-b/run_b.sh` on branch
+  `claude/project-thread-fq426a`.
 
 ## Setup (cloud runner, 4 vCPU; check `free -g` shows at least 16 GiB, else report and stop)
 
@@ -20,10 +21,14 @@ when done or blocked.
 cd ~/cleverly-tmle
 git fetch origin claude/project-thread-fq426a claude/x139-pr-b
 git worktree add --detach /tmp/x139b/base 564c2de8
-git worktree add --detach /tmp/x139b/cand CAND
+git worktree add --detach /tmp/x139b/cand 0749ea70
 for arm in base cand; do cp src/cleverly/_version.py /tmp/x139b/$arm/src/cleverly/; done
-PLANS=~/cleverly-beta-plans   # fetch and check out branch claude/project-thread-fq426a
-git -C $PLANS fetch origin claude/x139-equivalence-run
+PLANS=~/cleverly-beta-plans
+git -C $PLANS fetch origin claude/project-thread-fq426a claude/x139-equivalence-run
+git -C $PLANS checkout -B claude/project-thread-fq426a origin/claude/project-thread-fq426a
+# Record the machine (the equivalence base ran on another runner):
+mkdir -p /tmp/x139b/out
+{ lscpu; $HOME/cleverly-tmle/.venv/bin/pip freeze; $HOME/cleverly-tmle/.venv/bin/python -c "import numpy; numpy.show_config()"; } > /tmp/x139b/out/machine.txt 2>&1
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 PY=~/cleverly-tmle/.venv/bin/python
 mkdir -p /tmp/x139b/out/eq /tmp/x139b/out/perf
@@ -50,51 +55,50 @@ $PY $PLANS/rows/X139/evidence/equivalence.py compare /tmp/x139b/out/eq/base /tmp
   > /tmp/x139b/out/eq/compare-B.json
 ```
 
-If that base file is not on the branch yet (PR A's second pass still running), run Part 2 first
-and come back; do not run the base yourself.
+If `compare-B.json` says `regenerate: true` for a reason other than a lost replicate, run the
+base on this machine before reporting, so a CPU or library difference cannot pass for a code
+change: `git worktree` 564c2de8 is already at `/tmp/x139b/base`;
+`cd /tmp/x139b/base && PYTHONPATH=/tmp/x139b/base/src $PY $PLANS/rows/X139/evidence/equivalence.py run --out /tmp/x139b/out/eq/base-here --jobs 2 --only continuous_time_longitudinal`,
+then compare `base-here` against `candidate` into `compare-B-here.json`, and report both.
 
-## Part 2: performance cells (2 processes at a time beside Part 1, one when Part 1 is done)
+## Part 2: performance cells
 
-Each command writes `<name>.json` and `<name>.frame.csv`. Run them in this order; a finished
-JSON is never rerun.
+`run_b.sh` runs every cell; each writes `<name>.json` (and `<name>.frame.csv`), a `.started`
+marker, and an `exits.txt` line. A cell started before and without a JSON was killed: the
+script records `<name>.killed`, skips it and moves on (report it; never rerun it with other
+settings).
 
-```bash
-cd /tmp/x139b/out/perf
-P=$PLANS/rows/X139/evidence/pr-b/perf_b.py
-C="env PYTHONPATH=/tmp/x139b/cand/src:/tmp/x139b/cand"
-B="env PYTHONPATH=/tmp/x139b/base/src:/tmp/x139b/base"
-# L4: guard vs traced peak (8 runs, about 30 minutes)
-for n in 300 2000; do for p in 2 50; do
-  (cd /tmp/x139b/cand && $C $PY $P one L4 --n $n --p $p --trace --out /tmp/x139b/out/perf/L4-n$n-p$p-whole.json)
-  (cd /tmp/x139b/cand && $C $PY $P one L4 --n $n --p $p --trace --force-stream --out /tmp/x139b/out/perf/L4-n$n-p$p-stream.json)
-done; done
-# L1: paired wall time, 3 runs per arm (about 30 minutes)
-$PY $P pair L1 --runs 3 --base /tmp/x139b/base --cand /tmp/x139b/cand --dir /tmp/x139b/out/perf
-# L2: base refuses before any learner; candidate completes under 13 GiB; L2s forced to stream by a 2 GiB budget
-(cd /tmp/x139b/base && $B $PY $P one L2 --out /tmp/x139b/out/perf/L2-base.json)
-(cd /tmp/x139b/cand && $C $PY $P one L2 --out /tmp/x139b/out/perf/L2-cand.json)
-(cd /tmp/x139b/cand && $C $PY $P one L2s --trace --out /tmp/x139b/out/perf/L2s-cand.json)
-# L3 and L5: rounded times (L5 may take several hours)
-(cd /tmp/x139b/cand && $C $PY $P one L3 --out /tmp/x139b/out/perf/L3-cand.json)
-(cd /tmp/x139b/cand && $C $PY $P one L5 --out /tmp/x139b/out/perf/L5-cand.json)
-```
+1. Beside Part 1, start the memory-light and long cells (the L4 guard cells, the base L2
+   refusal, and L5 under an 8 GiB budget, about 5 GiB):
+   `PLANS=$PLANS PY=$PY nohup $PLANS/rows/X139/evidence/pr-b/run_b.sh side > /tmp/x139b/perf-side.log 2>&1 &`
+2. When Part 1 is done and `side` has finished, run the timed cells with nothing else running
+   (L1 paired base and candidate, three each, alternating order; L2; L2s untraced and traced;
+   L3 untraced and traced):
+   `PLANS=$PLANS PY=$PY nohup $PLANS/rows/X139/evidence/pr-b/run_b.sh alone > /tmp/x139b/perf-alone.log 2>&1 &`
 
-Run the Part 2 block in the foreground of a `nohup bash -c '...' > /tmp/x139b/perf.log 2>&1 &`
-wrapper with each line guarded by `[ -f <json> ] ||` (so a relaunch skips finished cells), or
-run the lines one at a time; either way keep polling.
+What the thread reads from the JSONs (for your report, list them; do not judge):
+L1 `wall_s` per arm; L2-base `status` (expect `refused`); L2 and L2s `status`, `wall_s`,
+`frame_sha256`, `record_summary`, `walks` (passes, replayed) and `resident`; L2s-traced and
+L3-traced `traced_peak` against `predicted_run`; L3 and L1-cand `walks.walk_node_seconds_per_cell`
+with `resident` null; L4 `traced_peak` against `predicted_run`; L5 `status`, `wall_s`, `phases`,
+`walks`.
 
 ## Keepalive, checkpoints, relaunch
 
-- Keep the session active for the whole run with foreground sleep-and-check polling every few
-  minutes (tail the logs, list the output JSONs); never end the turn mid-run. Cloud machines
-  restart idle sessions and kill background jobs.
+- Keep the session active for the whole run with foreground polling every few minutes (tail the
+  logs, list the output JSONs); never end the turn mid-run. A bare foreground `sleep` may be
+  blocked by the harness: wait with the Monitor tool and an until-loop (for example until a new
+  JSON appears or five minutes pass), then check again. Cloud machines restart idle sessions
+  and kill background jobs.
 - After each finished cell or module, copy its outputs to `$PLANS/rows/X139/evidence/pr-b/runs/`
   (equivalence files under `runs/eq/`), `git add -f` (plans ignores `*.gz`), commit and push to
   the plans branch `claude/x139-pr-b-run` (create it from `origin/claude/project-thread-fq426a`).
   Push at least every 30 minutes.
 - After a restart: recreate the worktrees if missing, restore finished outputs from that branch
-  into `/tmp/x139b/out/`, and relaunch; `equivalence.py run` skips written modules and the perf
-  lines skip existing JSONs.
+  into `/tmp/x139b/out/` (JSONs, `.started` and `.killed` markers, `exits.txt`), and relaunch the
+  same command; `equivalence.py run` skips written modules and `run_b.sh` skips finished cells
+  (a cell whose `.started` marker came back without its JSON was cut by the restart: delete
+  that `.started` marker before relaunching, and say so in the report).
 - A cell that fails or is killed (out of memory) is recorded as such in its log; report it, do
   not fix it and do not rerun it with other settings.
 
@@ -104,4 +108,4 @@ Commit every output, `compare-B.json` and the logs under `rows/X139/evidence/pr-
 `claude/x139-pr-b-run` in cleverly-beta-plans. Do not open a PR. Report to the X139 thread: the
 branch head; from `compare-B.json` regenerate true/false, flips and worst scaled difference; and
 per perf JSON its `status`, `wall_s`, `traced_peak`, `predicted`, `memory`, `resident`, `walks`
-and `frame_sha256`.
+and `frame_sha256`, plus `machine.txt`.

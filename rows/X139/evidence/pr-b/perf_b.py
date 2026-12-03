@@ -15,7 +15,7 @@ Cells (plan 11.6):
 
     L1   n 2,000, p 20                         resident; paired wall time
     L2   n 4,000, p 50, budget 13 GiB          admitted and completes
-    L2s  L2 with budget 2 GiB                  streams; frame equal to L2's; peak <= prediction
+    L2s  L2 with budget 0.25 GiB               streams; frame equal to L2's; peak <= prediction
     L3   n 20,000, p 50, times on a 0.1 grid   completes; walk seconds per walked cell
     L4   n 300 / 2,000, p 2 / 50, whole / streamed: guard vs traced peak
     L5   n 100,000, p 50, times on a 0.1 grid  completes; phase split
@@ -44,7 +44,7 @@ GRID = HORIZONS[-1] / 200  # L3, L5: times rounded up to 1/200 of the last horiz
 CELLS = {
     "L1": {"n": 2000, "p": 20},
     "L2": {"n": 4000, "p": 50, "budget": 13 * GIB},
-    "L2s": {"n": 4000, "p": 50, "budget": 2 * GIB},
+    "L2s": {"n": 4000, "p": 50, "budget": GIB // 4},
     "L3": {"n": 20000, "p": 50, "rounded": True},
     "L5": {"n": 100000, "p": 50, "rounded": True},
 }
@@ -63,27 +63,27 @@ def round_times(frame, grid: float):
     import numpy as np
 
     out = frame.sort_values(["id", "start"], kind="stable").copy()
-    out["stop"] = np.ceil(out["stop"].to_numpy() / grid - 1e-9) * grid
+    # Integer grid indices, so every time is an exact multiple of the grid and ties stay tied.
+    index = np.ceil(out["stop"].to_numpy() / grid - 1e-9).astype(np.int64)
     keep = np.ones(len(out), dtype=bool)
     ids = out["id"].to_numpy()
-    stop = out["stop"].to_numpy().copy()
-    start = np.zeros(len(out))
+    start_index = np.zeros(len(out), dtype=np.int64)
     first = np.r_[True, ids[1:] != ids[:-1]]
     last = np.r_[ids[1:] != ids[:-1], True]
-    previous = 0.0
+    previous = 0
     for i in range(len(out)):
         if first[i]:
-            previous = 0.0
+            previous = 0
         if last[i]:
             # The end row: a visit (its start) on the end's grid point stays a visit.
-            if stop[i] <= previous + 1e-12:
-                stop[i] = previous + grid
-        elif stop[i] <= previous + 1e-12:
+            if index[i] <= previous:
+                index[i] = previous + 1
+        elif index[i] <= previous:
             keep[i] = False  # zero-length interval between two visits on one grid point
             continue
-        start[i] = previous
-        previous = stop[i]
-    out["start"], out["stop"] = start, stop
+        start_index[i] = previous
+        previous = index[i]
+    out["start"], out["stop"] = start_index * grid, index * grid
     out = out[keep].reset_index(drop=True)
     return out
 
@@ -192,7 +192,8 @@ def run_one(args) -> None:
             warnings.simplefilter("ignore")
             result = ContinuousLongitudinalTMLE(list(HORIZONS), **settings).fit(frame, **columns)
     except Exception as exc:  # a refusal is a result here (L2 base)
-        status, error, result = "refused" if "memory" in type(exc).__name__.lower() or "memory" in str(exc).lower() else "error", f"{type(exc).__name__}: {exc}", None
+        refused = type(exc).__name__ == "ContinuousSurvivalMemoryError"
+        status, error, result = "refused" if refused else "error", f"{type(exc).__name__}: {exc}", None
     wall = time.perf_counter() - t0
     peak = None
     if args.trace:
@@ -209,6 +210,9 @@ def run_one(args) -> None:
               "predicted": seen.get("predicted")}
     memory = seen.get("memory")
     if memory is not None:
+        # The prediction for the walk that ran: the streamed peak when the run was forced to
+        # stream, otherwise the guard's own choice.
+        record["predicted_run"] = memory.streamed if args.force_stream else seen.get("predicted")
         record["memory"] = {"streamed": memory.streamed, "whole": memory.whole,
                             "kept_block": memory.kept_block, "blocks": memory.blocks}
     if walks:
@@ -217,12 +221,25 @@ def run_one(args) -> None:
         record["walks"] = {"count": len(walks), "passes": sum(w["passes"] for w in walks),
                            "replayed": sum(w["replayed"] for w in walks),
                            "seconds": sum(w["seconds"] for w in walks), "walked_cells": cells,
-                           "seconds_per_cell": sum(w["seconds"] for w in walks) / cells if cells else None}
+                           "seconds_per_cell": sum(w["seconds"] for w in walks) / cells if cells else None,
+                           # The walk alone (no block construction); meaningful when every node
+                           # is walked whole (resident null), as L1 and L3 compare it.
+                           "walk_node_seconds_per_cell": phases.get("walk_node", 0.0) / cells if cells else None}
     if result is not None:
+        summary = {k: v for k, v in vars(result.record).items()
+                   if isinstance(v, (int, float, bool, str)) and not k.startswith("_")}
+        summary["walks"] = [(w["passes"]) for w in walks]
+        record["record_summary"] = summary
         table = result.to_frame()
         csv = out.with_suffix(".frame.csv")
         table.to_csv(csv, index=False, float_format="%.17g")
         record["frame_sha256"] = hashlib.sha256(csv.read_bytes()).hexdigest()
+    import platform
+
+    import numpy
+
+    record["environment"] = {"python": platform.python_version(), "numpy": numpy.__version__,
+                             "machine": platform.machine(), "cpus": os.cpu_count()}
     out.write_text(json.dumps(record, indent=1, default=str))
     print(json.dumps({k: record[k] for k in ("cell", "status", "wall_s", "traced_peak", "predicted", "resident")}, default=str), flush=True)
 

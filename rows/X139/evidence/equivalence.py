@@ -144,9 +144,14 @@ def compare_frames(name: str, base: pd.DataFrame, cand: pd.DataFrame) -> dict[st
         ref = scale[ok] if scale is not None else np.maximum(np.abs(a[ok]), 1.0)
         rel = delta / np.maximum(ref, 1e-300)
         worst[c] = float(np.max(rel, initial=0.0))
-    for c in keys:
-        if _kind(c) == "count" and not base[c].equals(cand[c]):
-            flips.append(f"{c}: differs")
+    # Non-float count columns (steps, converged, ... as integers or booleans) must match
+    # exactly; they are neither keys nor floats, so the loops above skip them.
+    for c in base.columns:
+        if c in floats or c in keys or _kind(c) != "count":
+            continue
+        differ = base[c].astype(str).to_numpy() != cand[c].astype(str).to_numpy()
+        if differ.any():
+            flips.append(f"{c}: {int(differ.sum())} rows differ")
     exceed = {c: v for c, v in worst.items() if v > 1e-8}
     return {
         **report,

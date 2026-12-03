@@ -650,8 +650,8 @@ Tolerances on `parts` against today are scaled per row by the row's sum of absol
 | --- | --- | --- |
 | L1 | n 2,000, p 20, CT law, resident | wall time at most 0.8 x base, paired, 3 runs; a result change is judged by the equivalence rule, not here (review m5) |
 | L2 | n 4,000, p 50, CT law | admitted and completed under a 13 GiB budget (base: refused at 62 GiB predicted) |
-| L2s | L2 forced to stream (budget 2 GiB) | record bitwise equal to L2; traced peak at most the prediction; wall time reported with its pass and replay counts, at most 4 x L2 |
-| L3 | n 20,000, p 50, CT law with times rounded up to a grid of 1/200 of the last horizon (ties kept; a visit rounded onto an event time stays a visit; two visits of one unit on one grid point merge into the later visit's covariates, and `from_frame` must accept the result; procedure in the runner brief) | completes; walk time per walked cell within 1.5 x L1's, construction recorded separately (review m-c); peak at most the prediction |
+| L2s | L2 forced to stream (budget 0.25 GiB: at 2 GiB the guard keeps 175 of 182 blocks, study review B S3) | record bitwise equal to L2; traced peak at most the prediction; wall time reported with its pass and replay counts, at most 4 x L2 |
+| L3 | n 20,000, p 50, CT law with times rounded up to a grid of 1/200 of the last horizon (ties kept; a visit rounded onto an event time stays a visit; two visits of one unit on one grid point merge into the later visit's covariates, and `from_frame` must accept the result; procedure in the runner brief) | completes; walk time per walked cell (`walk_node` time over rows x M x passes, both walked whole) within 1.5 x L1's, construction recorded separately (review m-c); traced peak (a separate traced run) at most the prediction |
 | L4 | guard vs measured peak, p 2 and 50, n 300 and 2,000, all-kept and forced-streamed | prediction at least the peak and at most 1.5 x |
 | L5 | n 100,000, p 50, times rounded as L3 (M about 200) | completes; phase split recorded; projected 1M time from the per-cell rate recorded in `results.md` |
 
