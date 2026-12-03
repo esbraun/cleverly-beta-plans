@@ -167,3 +167,15 @@ slope readings are scale-free, and no gate reads Y on its own scale.
   no pipeline. The screen files are committed in cleverly-tmle at 1f2cac59.
 - Pilot brief: rows/X130/runner-brief-D-pilot.md, 2 shards (branches -d-pilot-base and
   -d-pilot-1/2), 1,560 keys and about 4.3 CPU-h per shard.
+
+## 12-03: Part D pilot merged; declared run brief
+
+- The pilot ran as 2 shards: ec63df81 on -d-pilot-1 and 9b2a2704 on -d-pilot-2, both at code
+  1f2cac59. The shards were merged with the pinned stack.
+  - Results: stops [], lost keys 0, family product 0.986. P-hSL is not "valid adaptive" (its h
+    error is 0.046 against 2 × 0.0129), so its rules are printed. P-bSL, P-gSL-CS and P-gSL-L1
+    are valid. The separations G2, G6 and G10 are all 40/40 against 0/40.
+  - PILOT_RECORD is filled and the pilot files are committed at f203d7a3.
+- Declared run cost, measured: about 38 CPU-h.
+- Brief: rows/X130/runner-brief-D.md. It splits the run into 4 shards on branches -d-run-base and
+  -d-run-1..4.
