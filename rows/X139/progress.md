@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: PR A on cleverly-tmle `claude/project-thread-fq426a` (head ed99e875). Impl reviews A, A2 and A3 remediated (A3: `impl-review-A3.md`; fixes in ed99e875, which also makes the Cox internals GIL-free: NumPy matmul for the rank-k update, 1-D running sums over a transposed block). Likelihood and gradient bitwise unchanged from b2072995; information moves at rounding level (<= 4e-13).
+- State: PR A on cleverly-tmle `claude/project-thread-fq426a` (head 564c2de8), reviews A-A4 done (A4 READY, its minors fixed). K1-K6 pass. 5.1 first pass (base 628f4134 vs b2072995): no study regenerates (compare.json on `claude/x139-equivalence-run`). PR B: exploration (`pr-b-exploration.md`), walk design (`design-walk.md`, PARTIAL: no exact near-linear walk on continuous grids; Eric told), plan rev 3.2 section 11 (`plan-review-4.md`: REVISE, then APPROVE AFTER FIXES, fixes applied).
 - Branches: `claude/project-thread-fq426a` in both repos; runner results branch `claude/x139-equivalence-run` (plans).
-- Open PRs: none on cleverly-tmle (opens after 5.1).
-- Running jobs: 5.1 equivalence slices (runner on `claude/x139-equivalence-run`, base 628f4134 vs candidate b2072995, nearly done). Candidate must also run at ed99e875 (coordinator asked to relay; base outputs stay valid); compare base vs ed99e875 decides. K1-K6 all pass (`evidence/perf/results.md`; K5 at ed99e875 worst 2.53x, median 2.69x).
-- Open decisions: none.
-- Next step: read 5.1 `compare.json` for base vs ed99e875; regenerate any study the rule names; docs_impact and nox -s docs; open PR A; then plan PR B.
+- Open PRs: none on cleverly-tmle (PR A opens after the 5.1 second pass).
+- Running jobs: 5.1 second candidate pass at ed99e875 (runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL9Sw7B57aYhRgDf2uDC8vsto; writes `evidence/5.1/candidate-ed99e875/`, `compare-ed99e875.json`). ed99e875 to 564c2de8 changes tests and docs only.
+- Open decisions: none (class engine left out; Eric may ask for it).
+- Next step: read `compare-ed99e875.json`; regenerate what it names; docs_impact, nox -s docs; open PR A (note shared-test edits, ed99e875 message wording: the information is not bitwise); merge on green; then implement PR B per plan section 11 on a branch from main.
 
 ## Log
 
@@ -23,3 +23,4 @@ One dated entry per step, newest last.
 - 2026-12-03: the pilot's default fits warned "did not reach a score" for CoxHazard('treatment') on both arms: a pre-existing stall without entry (halving slack below the likelihood's rounding at about 1,000 events; 12 inner fits in one K3 fit). Fixed in b093ba00 by applying review S2's whole-step rule to every fit; test with mutation; 380 + 627 + 279 targeted tests pass. 5.1 candidate moved to b2072995.
 - 2026-12-03: K1-K6 measured (`evidence/perf/results.md`): K1 34-111x worst paired, traced peak 35-36% of base; K1b 300k x 501 in 26 s; K3 25x; K4 phases 0.42-0.89 of prediction; K6 1.02-1.23x; K5 short (worst 1.99x, median 2.30x vs 2.5x). Single-batch nuisance dispatch committed (cleverly-tmle 713f99fa); results unchanged.
 - 2026-12-03: Review A3 remediated and GIL-bound Cox calls fixed (cleverly-tmle ed99e875; SciPy dsyrk wrapper copy and axis-0 cumsum held the GIL). K5 now passes: nuisance stage 2.69x, 2.53x, 3.08x; Cox-only stage 2.03-2.28x (was 1.35-1.64x); whole fit bitwise identical at n_jobs 1 and 4. 5.1 candidate moves to ed99e875.
+- 2026-12-03: 5.1 first pass: no study regenerates. PR B exploration and walk design committed; plan rev 3 -> 3.1 -> 3.2 after plan review 4 (B3 prefix-sum score and B4 windows dropped; B2 streamed nodes on the C2 walker pattern).
