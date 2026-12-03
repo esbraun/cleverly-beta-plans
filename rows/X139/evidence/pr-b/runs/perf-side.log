@@ -17,3 +17,12 @@ start L4-n2000-p2-stream 17:37:05
 {"cell": "L4", "status": "ok", "wall_s": 386.6233523650001, "traced_peak": 72457844, "predicted": 1593597760, "resident": 0}
 exit L4-n2000-p2-stream 0 17:43:34
 start L4-n2000-p50-whole 17:43:34
+{"cell": "L4", "status": "ok", "wall_s": 120.82181397099998, "traced_peak": 1921085639, "predicted": 1597932352, "resident": null}
+exit L4-n2000-p50-whole 0 17:45:38
+start L4-n2000-p50-stream 17:45:38
+{"cell": "L4", "status": "ok", "wall_s": 276.102641069, "traced_peak": 75153423, "predicted": 1597932352, "resident": 0}
+exit L4-n2000-p50-stream 0 17:50:16
+start L2-base 17:50:16
+{"cell": "L2", "status": "refused", "wall_s": 0.041763575000004494, "traced_peak": null, "predicted": null, "resident": null}
+exit L2-base 0 17:50:18
+start L5-cand 17:50:18

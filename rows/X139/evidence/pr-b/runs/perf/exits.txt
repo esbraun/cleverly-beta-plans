@@ -4,3 +4,6 @@ exit L4-n300-p50-whole 0 17:34:08
 exit L4-n300-p50-stream 0 17:34:25
 exit L4-n2000-p2-whole 0 17:37:05
 exit L4-n2000-p2-stream 0 17:43:34
+exit L4-n2000-p50-whole 0 17:45:38
+exit L4-n2000-p50-stream 0 17:50:16
+exit L2-base 0 17:50:18

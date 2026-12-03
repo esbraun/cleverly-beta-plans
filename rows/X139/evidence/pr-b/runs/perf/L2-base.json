@@ -1,0 +1,27 @@
+{
+ "cell": "L2",
+ "n": 4000,
+ "p": 50,
+ "budget": 13958643712,
+ "jobs": 1,
+ "force_stream": false,
+ "status": "refused",
+ "error": "ContinuousSurvivalMemoryError: The continuous-time longitudinal fit is predicted to hold at least 61.14 GiB (65,652,870,464 bytes) at once, in its largest node's walk, and the budget is 13.00 GiB (13,958,643,712 bytes), max_memory_bytes=13958643712. Nothing was fitted. Pass max_memory_bytes= to ContinuousLongitudinalTMLE to set the budget yourself, or choose fewer or earlier target times.",
+ "wall_s": 0.041763575000004494,
+ "build_s": 0.19589124000003721,
+ "rss_kb": 285508,
+ "traced_peak": null,
+ "phases": {},
+ "rows": 11595,
+ "units": 4000,
+ "M": null,
+ "U": null,
+ "resident": null,
+ "predicted": null,
+ "environment": {
+  "python": "3.13.14",
+  "numpy": "2.5.4",
+  "machine": "x86_64",
+  "cpus": 4
+ }
+}
