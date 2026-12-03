@@ -23,3 +23,9 @@ start L2s-cand 18:44:32
 {"cell": "L2s", "status": "ok", "wall_s": 1091.322003067, "traced_peak": null, "predicted": 233412784, "resident": 14}
 exit L2s-cand 0 19:02:46
 start L2s-cand-traced 19:02:46
+{"cell": "L2s", "status": "ok", "wall_s": 1140.50614314, "traced_peak": 220652172, "predicted": 233412784, "resident": 14}
+exit L2s-cand-traced 0 19:21:49
+start L3-cand 19:21:49
+{"cell": "L3", "status": "ok", "wall_s": 147.36617645600018, "traced_peak": null, "predicted": 1056728768, "resident": null}
+exit L3-cand 0 19:24:19
+start L3-cand-traced 19:24:19
