@@ -208,3 +208,34 @@ Checks after remediation:
 * `tests.prose --path` on the three changed pages: advisory only, no new sentence among the longest.
 * `sphinx-build -W --keep-going`: succeeded.
 * `docs_impact` on the updated body: PASS.
+
+## Re-review (remediation)
+
+**Verdict: open the PR.**
+
+This is a narrow re-review of code commits `c9e6636d4`, `607dc6e2e` and `f81e70e98` on
+`claude/x131-longitudinal-underflow`, and of plans `d7d92ad2` (the remediation table,
+`replay-longitudinal/C/` and the PR body). I worked in a throwaway worktree, since removed.
+Counts: **0 blocker, 0 major, 0 minor, 1 nit.**
+
+| finding | resolved | checked |
+| --- | --- | --- |
+| Major 1, the probe | yes | The counts now live on the targeting module (`_replay_counts`), so every task in a worker shares them. `main` calls `run` on the module imported by name, so `refit` is pickled by reference; either change alone would fix the defect. `run` raises when any fit reads `calls == 0`, after writing its files, and `compare` prints the unprobed count. I read `C/probe.csv` myself: 110 fits, 0 unprobed, 138,575 node evaluations, at least 289 per fit. It holds 0 deep cells and 0 deep bins. The smallest survival is 9.3e-20 at `day_cf` r2297, which is still about 230 orders of magnitude from 1e-250. Where A had probed a fit (7 fits), C's calls and smallest survival agree exactly. `C/rows.csv` equals `A/rows.csv` in every estimate and standard error (2,280 rows, `array_equal`), so A, B and C are identical. The PR body says what went wrong in the first runs, and reports C's numbers |
+| Major 2, `_clone` | yes | `_clone` now rebuilds as `type(learner)(...)` with each `__init__` parameter read from the attribute of the same name. Positional-only parameters are passed positionally. `*args`/`**kwargs`, or a missing attribute, raises a `TypeError` that names the rule. For `CoxHazard(terms, penalty)` and `StratifiedNelsonAalen(by)` this is main's rebuild, so plain learners are unchanged. `__init__` re-runs, so derived private state is recomputed. Fitted attributes, marked or not, and shared mutable settings no longer carry over. The repository's other subclasses (`_Spy` in `test_continuous_survival_memory.py`, `_AdaptiveNelsonAalen` in `test_continuous_survival_variance.py`, and `_cox()` in `test_planned_fits_longitudinal.py`) inherit or follow the convention, and their tests pass. `seed_unset` leaves these learners alone, since they have no `get_params`. One behaviour change is new: a subclass with a variadic `__init__` was silently fitted as the base class on main and is now refused. It is documented on both pages, and no study or library code is affected |
+| Minor 1 | yes | `_check_finite`'s docstring says the exemption is regime-wide |
+| Minor 2 | yes | The refusal row says the visit hazard is read before the scheduled-visit bound |
+| Minor 3 | yes | The PR body gives 28 s serially on the named machine, and up to 85 s under load |
+| Nits 1-2 | yes | the guard test's docstring; `compare`'s unprobed count |
+
+**Mutation spot-checks** on the rebuilt `_clone`:
+* Restoring copy-and-strip (M10) fails 4 of 9 clone tests: the derived-state, unmarked-fitted-state
+  and both refusal tests.
+* Disabling the variadic check fails the `*args` refusal test.
+
+**Targeted tests** (all pass):
+* the clone, underflow, Cox entry and blocks tests, the planned-fits continuous preview, and the
+  longitudinal guard and X70 tests: 73;
+* `test_a_refusal_fits_no_nuisance` and the `_AdaptiveNelsonAalen` engine test: 3.
+
+**Nit.** The `compare` print line in the replay module is about 125 characters. E501 is waived
+under `tests/**`, but the line could be split for consistency with the lines around it.
