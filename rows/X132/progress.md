@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 4 (`plan.md`) remediates plan review 3; narrow review 4 next. Open decision: Eric card on CTMLE selected propensity (numbers only recommended); Q8 null band vs interval. Scope `rows/X132/scope.md`.
+- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 5 (`plan.md`) remediates plan review 4; narrow review 5 next. Open decision: Eric card on CTMLE selected propensity (numbers only recommended); Q8 null band vs interval. Scope `rows/X132/scope.md`.
 - Branches: plans and cleverly-tmle `claude/project-thread-nzzhpp` (no code yet).
 - Open PRs: none.
 - Running jobs: none.
@@ -20,3 +20,4 @@ One dated entry per step, newest last.
 - 2026-12-03: plan review 1 (amend then implement; 4 majors, 9 minors, 2 nits); rev 2 adopts all 15.
 - 2026-12-03: plan review 2 (amend; 2 majors: balance oracle size 0.067, B2L/C3b could not fail); rev 3 adopts all 8: balance rows tested against the SMD's exact redraw null (null band + p-value), B2L/C3b on non-term functions, default-library reading C5, budget 12 CPU-h.
 - 2026-12-03: plan review 3 (amend; 4 majors: exactness only on fixed scores, clustered cell, cost/memory, seeding); rev 4 adopts all 9 (redraw kept: conservative on learned scores at no measured power cost; B2C cell; batched draws with a work cap; random_state via resolve_assessment_seed).
+- 2026-12-03: plan review 4 (amend; 1 major: work cap emptied bands on large data); rev 5 adopts all 6 (normal null-form fallback above the cap, gated in P0-h at n=10^5; integer finding rule; BALANCE_TAG).

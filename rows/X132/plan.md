@@ -1,6 +1,6 @@
 # X132 plan, Part A: inverse-weight calibration and tested balance for `point` fits
 
-Rev 4, 2026-12-03
+Rev 5, 2026-12-03
 
 Code anchors are at cleverly-tmle `475340fe` (main). Scope: `rows/X132/scope.md` (the authority for
 what ships), split reviews `rows/X130/split-review.md` to `split-review-4.md`, survey
@@ -56,8 +56,9 @@ argues it directly or measures it in P0.
 4. **Tested balance.** `covariate_balance` on a point fit gains, for each row, a test of the
    weighted SMD against the null that the score is the propensity: a p-value from the SMD's law
    under Monte Carlo redraws of the treatment from the score, exact for a fixed (declared) score and
-   measured, conservative for a correct parametric learner, on out-of-fold learned scores (a normal
-   reference with the null variance on clustered fits), the null band that agrees with it, a
+   measured on out-of-fold learned scores, where a correct parametric learner is conservative on the
+   functions it fits as terms and near nominal on other functions (a normal reference with the null
+   variance on clustered fits and on calls above the work cap), the null band that agrees with it, a
    recorded seed, one
    Bonferroni family over the rows of the call, and declared balance functions `functions=` that add
    rows (section 2.7). The SMD table keeps its reach (`sensitivity/balance.py:438-755`); on a fit the
@@ -352,7 +353,8 @@ redraw reference draws from the unclipped score and recomputes the clipped weigh
 so its law contains that shift and, under `H0`, a finding cannot come from the bound. The clustered
 normal reference is centred on 0 and does not contain it. The note therefore depends on the
 reference. Whenever the bound moves a row it prints the measured clipped share. Under the redraw
-reference it says "The weights are clipped to [l, u] for x% of rows; the band is for the clipped
+reference, and under the large-call normal fallback, which is centred at the plug-in null mean and so
+carries the clip shift, it says "The weights are clipped to [l, u] for x% of rows; the band is for the clipped
 SMD and already accounts for the clip." Under the clustered reference it says "The weights are
 clipped to [l, u] for x% of rows; under a correct score the clipped weights do not balance exactly,
 so a finding here can come from the bound." No threshold is applied: the printed share shows how
@@ -378,28 +380,42 @@ SMD,
 
 A draw that leaves an arm empty (its SMD is not finite) counts in both `k_hi` and `k_lo`, which is
 conservative. On a fixed score this is a valid p-value at every `B`, because the observed treatments
-are exchangeable with the draws. The row is a finding when `p < 0.05/m`. A row whose observed SMD is
+are exchangeable with the draws. The row is a finding when `p < 0.05/m`. Because `0.05 = 1/20`, the
+code evaluates this in integers, as `40 m (1 + k) < B + 1` for the smaller tail count `k`, so the
+finding and the band below use one predicate and no floating-point comparison. A row whose observed SMD is
 not finite is left out of the family, with a note.
 
-**The band**, defined to agree with the finding. Let `k_max = ceil((B + 1) · 0.05/(2m)) − 2`, the
-largest tail count that is still a finding. `smd_null_high` is the `(k_max + 1)`-th largest draw and
+**The band**, defined to agree with the finding. Let `k_max = ceil((B + 1)/(40 m)) − 2`, in integer
+arithmetic, the largest tail count that still satisfies `40 m (1 + k) < B + 1`. `smd_null_high` is the `(k_max + 1)`-th largest draw and
 `smd_null_low` the `(k_max + 1)`-th smallest, with empty-arm draws ranked as extreme in both
 directions. Ties count in `k`, so a row is a finding exactly when its SMD lies strictly outside
 `[smd_null_low, smd_null_high]`. The band is the range a correct score produces at the family level.
 It is not centred on 0, because the clip and the Hajek ratio shift it, and it is a null band, not a
 confidence interval for the SMD under an alternative.
 
-**Draws, cost and memory.** Per contrast, each draw costs about `6 n m` multiply-adds (six weighted
-sums per row), so a call costs `6 · B · n · m · c` for `c` contrasts (`K` for a `K`-arm ATE, 1 for
-the ATT or ATC). Review 3 timed the draw loop alone (`rows/X132/review3/cost.py`, one thread): 0.09 s
+**Draws, cost and memory.** Each draw costs about `6 n m` multiply-adds (six weighted sums per row),
+with `m` the rows of the call. A `BalanceRow` is one covariate in one contrast (`balance.py:43`),
+so `m` already counts the contrasts: one for a two-arm ATE, `K` for a `K`-arm ATE, `K − 1` for the
+ATT or ATC (`balance.py:671-707`). A call costs `6 · B · n · m`. Review 3 timed the draw loop alone (`rows/X132/review3/cost.py`, one thread): 0.09 s
 at `n = 2000`, `m = 4`; 0.47 s at `m = 20`; 8.7 s at `n = 20,000`, `m = 20`; 23 s at `n = 10^5`,
 `m = 10`. The default is `B = 800 m` (at least 2,000), which leaves about 20 draws in each tail at
-the threshold. A call whose default work `6 · B · n · m · c` exceeds `6 · 10^10` (about 30 s) uses
-the largest `B` within that cap, provided `B ≥ 200 m`, which keeps about five draws in each tail at
-the threshold. The p-value is valid at any `B`; only its resolution, `1/(B + 1)`, is printed, and the
-summary's reference line shows it. If the cap would leave `B < 200 m`, the band columns are empty with
-the note "this call needs about T s for its null bands; pass draws= to run them, or draws=0 for the
-SMDs only". `draws=` overrides the default and the cap. `draws=0` gives the SMDs with no band, and
+the threshold. The cap is a deterministic work count, a module constant `_WORK_CAP = 6 · 10^10`
+(about 30 s), not a time budget, so a recorded seed replays the same table on any machine. A call
+whose default work `6 · B · n · m` exceeds it uses the largest `B` within it, provided `B ≥ 200 m`,
+which keeps about five draws in each tail at the threshold. The p-value is valid at any `B`; its
+resolution, `1/(B + 1)`, is printed on the summary's reference line. If the cap would leave
+`B < 200 m`, that is `n · m^2 > 5 · 10^7` (for example `n = 10^5` with 23 or more rows, or `n = 10^6`
+with 8), the call falls back to the null-form normal reference, centred at the first-order `H0`
+mean of the clipped SMD: the plug-in with each `A_i` replaced by `s_i` in the Hajek sums. The band is
+that centre `± z_{1 − 0.05/(2m)} se`, and `reference = "normal"` is recorded and printed with the
+note "this call is above the work cap for redraws, so the band uses the normal reference; pass
+draws= to force redraws (about T s)". The fallback costs `O(n m)`. Its tail error is a skewness term
+of order `n^{-1/2}` on a fixed score, and above the cap `n` is at least `5 · 10^7 / m^2` (125,000 at
+`m = 20`, three million at `m = 4`). On L0 oracle scores at `n = 10^5` it found 0.054 at `m = 4`
+(1,000 data sets) and 0.057 at `m = 20` (600), and 0.052 at `n = 2000`, `m = 4` (4,000;
+`rows/X132/prototype/bignormal.py`). P0-h measures it at `n = 10^5`. This also matches the clustered
+path, which ships the normal reference at every `n`. `draws=` overrides the default, the cap and the
+fallback. `draws=0` gives the SMDs with no band, and
 any other value below `40 m` cannot reach a finding and raises `ValueError`. Draws run in batches
 sized by a memory budget of 256 MB: `batch = max(1, floor(2^28 / (8 · 4 · n)))` draws, for the four
 `batch × n` arrays alive at once (drawn treatments, weights and two products). That is 8 draws per
@@ -411,7 +427,11 @@ batch at `n = 10^6`, against the fixed 500 draws of rev 3, which would need abou
 (`simulated_confounding.py:291`, `omitted_variable.py:4520`). An explicit seed wins, then the fit's
 seed. An unseeded fit draws fresh entropy, calls `note_fresh_entropy()`, and the table records the
 seed it used. The draw stream is `np.random.default_rng(SeedSequence([seed, BALANCE_TAG]))`, with
-`BALANCE_TAG` a fixed integer constant. `CovariateBalance.seed` records the seed and the summary's
+`BALANCE_TAG = 0x42414C31` ("BAL1"), a nonzero four-byte mnemonic in the convention of
+`COUPLING_SEED_TAG`. A zero tag would alias `default_rng(seed)`, because `SeedSequence` pads with
+zeros, and so would reuse the stream from which a study draws its data
+(`tests/studies/calibration_slope_warning.py:210`). Tags 1 to 5 are taken by refute's child streams
+and the latent stream (`refute.py:878-884`, `simulated_confounding.py:1030`). `CovariateBalance.seed` records the seed and the summary's
 reference line prints it, so passing it back as `random_state=` replays the same bands.
 `plotting.balance` already accepts a `CovariateBalance` (`plotting/_weights.py:613`). Passed one, it
 draws that table's bands and does not recompute them. The docs show that form, so that a plot
@@ -463,19 +483,22 @@ the columns are empty with `IW_IN_SAMPLE`'s text; on a collaborative C-TMLE work
 `IW_SELECTED`'s, adding that the working mechanism is not meant to balance the covariates it left
 out; on a direct Riesz fit with the redirect of 1.2.
 
-**On learned scores the test is conservative for a correct parametric learner.** An unpenalized
-out-of-fold logistic nearly solves the balance equations of its own terms, so on those rows the
-observed SMD sits near the centre of the redraw law. On L0's main-terms logistic, `W1` and `W2`
-were findings in 0 of 800 fits. On `W1*W2` and `W1^2`, which the learner does not fit as terms, the
-per-row rates were 0.005 to 0.015 against a nominal 0.0125, and the family over the four rows
-rejected at 0.0175 (pooled over two seeds of 400 fits, `rows/X132/prototype/learned_ref.py`; the
-rev 3 prototype gave 0.021 over 800). Review 3 found 0 of 300 for `W1` at 0.05.
+**On learned scores: conservative on the learner's own terms, near nominal elsewhere.** An
+unpenalized out-of-fold logistic nearly solves the balance equations of its own terms, so on those
+rows the observed SMD sits near the centre of the redraw law. Holding the fitted score fixed
+overstates the variance only in the directions of the learner's tangent space. Review 4 reran
+`rows/X132/prototype/learned_ref.py` on fresh seeds, pooled over 1,700 L0 main-terms logistic fits.
+The per-row rates were 0.000 on `W1` and 0.0012 on `W2`, and 0.0129 on `W1*W2` and 0.0176 on
+`W1^2`, which the learner does not fit as terms, against a nominal 0.0125. The family over the four
+rows rejected at 0.029 (standard error 0.004). Earlier, smaller runs gave 0.0175 and 0.021. The docs
+quote the family and per-row rates that P0-h and B2L measure.
 
-The question is whether this conservatism costs the detection the test exists for. On the same
-fits, the null-form normal reference (2.7's scale with a normal tail) rejected at 0.040 over the four
-rows, closer to nominal. On L2 (`logit pi_0 = 0.3 W1 + 0.3 W2 + c W1 W2`, main-terms logistic,
+The question is whether the conservatism on own terms costs the detection the test exists for. On
+the same fits, the null-form normal reference (2.7's scale with a normal tail) rejected at about
+0.045 over the four rows. On L2 (`logit pi_0 = 0.3 W1 + 0.3 W2 + c W1 W2`, main-terms logistic,
 `m = 3`) the `W1*W2` row was a finding in 0.953 of 300 fits under the redraw reference and in 0.960
-under the normal one at `c = 0.2`, and in 1.000 under both at `c = 0.3`. Both rates are 0 on `W1`
+under the normal one at `c = 0.2` (review 4: 0.964 and 0.965 over 750), and in 1.000 under both at
+`c = 0.3`. Both rates are 0 on `W1`
 and `W2`. Detection is therefore the same within Monte Carlo error. The normal reference's higher
 size on learned scores does not buy power, and on fixed scores it over-rejects at the Bonferroni
 tail (0.054 to 0.061 at `m = 4`, above), where the redraw reference is exact. The redraw reference
@@ -485,8 +508,8 @@ The conservatism on a learner's own terms comes from the score, not from the ref
 that holds the fitted score fixed sees an SMD near zero there. A reference that accounts for the
 score's estimation would need the learner's tangent space. That exists for a parametric model, as
 the residual of `h` on the model terms, but not for a general learner, so it is not built. The docs
-say plainly that on learned scores the test is conservative on the functions the learner fits, and
-they quote B2L's measured rate. For the same reason the study declares `functions={"W1*W2": ...,
+say plainly that on learned scores the test is conservative on the functions the learner fits as
+terms and near nominal on other functions, and they quote B2L's measured rate. For the same reason the study declares `functions={"W1*W2": ...,
 "W1^2": ...}` for its learned readings (B2L, C3b).
 
 A flexible learner's out-of-fold weights can fail balance on most fits of a law it could represent.
@@ -608,7 +631,7 @@ Printed with each inverse-weight reading and each balance table with bands (one 
 | `src/cleverly/validation/_nuisance_summary.py` | the inverse-weight table (member, chi-square, df, p, family level, `CAL_hat`, `CAL_null`, the group of largest `|z|`, clip share), the finding note (`_finding_note`, `:137`), the omission and cannot-show notes (`_notes`, `:243`); `nuisance_repr` (`:368`) counts members; `:197` reads `check._family_size`, so `CALIBRATION_RULE` prints the joined level and model count |
 | `src/cleverly/_summary/vocabulary.py` | texts `inverse_weight_finding` (warning) and `inverse_weight_cannot_show`, beside `calibration_finding` (`:1577`, `:1606`). The finding text never contains "calibration slope" (the slope study filters on it, `calibration_slope_warning.py:365`) |
 | `src/cleverly/validation/_learner_assessment.py` | `_calibration_check` (`:673-730`) reads `report._family_size`, adds one line per member ("propensity[1] inverse weights: chi-square 31.2 on 9 df, p 3e-4 - a finding") and the values `<name>_iw_chi2`, `_iw_df`, `_iw_p`; `measured` and `would_show` name both tests; `flagged` unchanged in meaning (True when a finding fires, None when nothing is tested) |
-| `src/cleverly/sensitivity/balance.py` | `covariate_balance(..., functions=None, draws=None, random_state=None)`; `BalanceRow` (`:42`) gains `smd_weighted_se`, `smd_null_low`, `smd_null_high`, `smd_weighted_p` (NaN when not covered); `CovariateBalance` (`:82`) gains `band_level: float | None`, `family_size: int`, `band_note: str | None`, `functions: tuple[str, ...]`, `draws: int | None`, `resolution: float | None`, `seed: int | None`, `reference` in {`randomization`, `normal`, None}, properties `findings` (rows with `p < 0.05/m`) and `passed` (False or None); `to_frame` adds the four columns; the Monte Carlo reference of 2.7 in a private `_smd_null_draws`: matrix products over the drawn treatments in batches sized by the 256 MB budget, the default `B = max(2000, 800 m)` reduced under the `6 · 10^10` work cap to no less than `200 m` (else empty bands with the cost note), `draws=0` for SMDs only, the seed from `resolve_assessment_seed` (`utils/random.py:71-83`) spawned with `SeedSequence([seed, BALANCE_TAG])`, the simplex check, the band as the order statistics of 2.7, and rows with a non-finite SMD left out of the family with a note; the four `BalanceRow` fields default to NaN, so both construction sites (`:729` and `_representer_balance`, `:371`) stay valid and the covered one sets them; the IF and the null-form scale of 2.7 in a private `_smd_influence`; the `functions=` frame rebuilt from the retained columns and `encodings`, the mask and the `ValueError`s of 2.7; the clip share and the reference's sentence of 2.7 in `band_note` when the bound moves rows; `_representer_balance` (`:310`) sets the redirect note; the docstring's "no interval or test" (`:494-496`) is rewritten |
+| `src/cleverly/sensitivity/balance.py` | `covariate_balance(..., functions=None, draws=None, random_state=None)`; `BalanceRow` (`:42`) gains `smd_weighted_se`, `smd_null_low`, `smd_null_high`, `smd_weighted_p` (NaN when not covered); `CovariateBalance` (`:82`) gains `band_level: float | None`, `family_size: int`, `band_note: str | None`, `functions: tuple[str, ...]`, `draws: int | None`, `resolution: float | None`, `seed: int | None`, `reference` in {`randomization`, `normal`, None}, properties `findings` (rows with `p < 0.05/m`) and `passed` (False or None); `to_frame` adds the four columns; the Monte Carlo reference of 2.7 in a private `_smd_null_draws`: matrix products over the drawn treatments in batches sized by the 256 MB budget, the default `B = max(2000, 800 m)` reduced under the `_WORK_CAP = 6 · 10^10` work count to no less than `200 m`, and above that the null-form normal fallback centred at the plug-in null mean with `reference = "normal"`, `draws=0` for SMDs only, the seed from `resolve_assessment_seed` (`utils/random.py:71-83`) spawned with `SeedSequence([seed, BALANCE_TAG])` with `BALANCE_TAG = 0x42414C31`, the simplex check, the band as the order statistics of 2.7, and rows with a non-finite SMD left out of the family with a note; the four `BalanceRow` fields default to NaN, so both construction sites (`:729` and `_representer_balance`, `:371`) stay valid and the covered one sets them; the IF and the null-form scale of 2.7 in a private `_smd_influence`; the `functions=` frame rebuilt from the retained columns and `encodings`, the mask and the `ValueError`s of 2.7; the clip share and the reference's sentence of 2.7 in `band_note` when the bound moves rows; `_representer_balance` (`:310`) sets the redirect note; the docstring's "no interval or test" (`:494-496`) is rewritten |
 | `src/cleverly/_summary/_balance.py` | the band and p columns, the family line and the reference (draws or normal), the note and `IW_CANNOT_SHOW` (`balance_summary`, `:150`); `descriptive_text` (`:55`) no longer says "no interval" on covered fits; the band is labelled a null band, never an interval for the SMD |
 | `src/cleverly/plotting/_weights.py` | `balance` (`:686`) draws each row's null band as a whisker from `smd_null_low` to `smd_null_high` beside the weighted marker where present (a marker strictly outside its band is a finding, by the definition of 2.7), and a footnote with the family level, reference, resolution and seed; passed a `CovariateBalance` (`:613`) it draws that table and computes nothing; nothing on a fit without bands |
 | `src/cleverly/assessment.py` | no new operation and no new capability row. `nuisance_models` (`:4161`) is unchanged in shape; `_nuisance_item` (`:5206`) reads `findings`, so `run_all` counts the new findings with no edit; its docstring names the new reading |
@@ -742,17 +765,23 @@ moments are computed in closed form and compared with `atol` at a named floor (`
     binomial standard errors of the enumerated `p`; (b) `p = min(1, 2 min((1 + k_hi)/(B + 1),
     (1 + k_lo)/(B + 1)))` on a fixed set of draws, with an empty-arm draw counted in both tails;
     (c) seeds: an explicit `random_state` wins, then the fit's seed, and an unseeded fit records a
-    seed (and notes fresh entropy) that, passed back, replays the same band and `p`; (d) the draws come from the unclipped score and the weights from the clipped one:
+    seed (and notes fresh entropy, observed inside `recording_marks()`) that, passed back, replays the same band and `p`; (d) the draws come from the unclipped score and the weights from the clipped one:
     on a law where the bound binds, mutation drawing from the clipped score changes the band; (e) a
     `K = 3` ATT fit draws from the arms' simplex and recomputes the tilted weights per draw; mutation
     holding the weights at the observed arms changes the band; (f) agreement: over many fixed draw
     sets, including ties and empty-arm draws, a row is a finding exactly when its SMD lies strictly
-    outside `[smd_null_low, smd_null_high]`; (g) a row whose observed SMD is not finite is left out of
-    the family with its note, and `m` drops by one; (h) memory: a synthetic call at `n = 200,000`
-    with `draws=` set keeps its peak traced allocation (`tracemalloc`) under the 256 MB budget plus a
-    named margin; (i) cost: a call whose default work exceeds the cap runs with the reduced `B` and
-    prints its resolution, one that would need `B < 200 m` has empty bands with the cost note, and
-    `draws=0` gives SMDs only.
+    outside `[smd_null_low, smd_null_high]`, with both evaluated by the integer predicate
+    `40 m (1 + k) < B + 1`, including the case `m = 11`, `B = 3079`, where a floating-point rule
+    disagrees; (g) a row whose observed SMD is not finite is left out of
+    the family with its note, and `m` drops by one; (h) memory: `_smd_null_draws` called on arrays (no fit) at
+    `n = 200,000` with `draws = 40 m` keeps its peak traced allocation (`tracemalloc`) under the 256 MB budget plus a
+    named margin; (i) cost: with `_WORK_CAP` monkeypatched to a small value on a small fit, a call whose
+    default work exceeds it runs with the reduced `B` that the formula gives and prints its resolution;
+    one that would need `B < 200 m` uses the normal fallback (centre equal to the hand plug-in, band
+    `± z se`, `reference = "normal"`, the note); `draws=` forces redraws past the cap; `draws=0`
+    gives SMDs only; (j) streams: for several roots the balance stream differs from
+    `default_rng(root)`, from refute's `_generated_child_seeds` for every tag, and from the latent and
+    coupling seeds, in the style of `test_simulated_confounding_survival.py:850-859`.
 
 Run before handoff: `pytest -q -n auto --dist loadgroup`, `nox -s docs`, ruff over the tree, mypy,
 and the slow cells (`pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow`) of the
@@ -808,7 +837,7 @@ provisional constants. Gates, read by code:
 | P0-e cluster control | 2,000 LC draws, oracle | the member with the cross term dropped rejects at 0.05 in at least 15%; if not, raise `σ_b` by 0.5 and repeat |
 | P0-f balance law | population fit on 10^6 rows of L2 | choose `c` so that the computed power of the `W1*W2` row (Bonferroni over 3 rows, two-sided, normal approximation with the null-form variance) is in [0.88, 0.95] at `n = 2000` (prototype: `c = 0.6` gives `z = 10.7`, so `c` near 0.2); then confirm it by measuring the redraw reference's power on 300 L2 logistic fits at that `c`, and give the design test that measured power for B3 (prototype at `c = 0.2`: 0.953 of 300, `learned_ref.py`) |
 | P0-g SMD SE ratio | 1,000 L0 oracle fits | the ratio of the mean null-form `se` of `W1` to the SD of its SMD between 0.90 and 1.10; outside, diagnose before declaring. The measured ratio and its bootstrap dispersion are recorded; the design test computes B1's pass probability at that ratio, not at 1 (prototype: 1.007, `bvar.py`) |
-| P0-h balance size | 2,000 L0 oracle draws of the statistic alone (no TMLE fit) with the randomization reference, rows `W1, W2` (`m = 2`) and `W1, W2, W1*W2, W1^2` (`m = 4`); 2,000 LC draws with the clustered normal reference (`m = 2` and `m = 4` with the two functions); 500 L0 main-terms logistic fits with the two functions declared (`m = 4`) | L0: each rate's 99% upper bound at most 0.075 (pass probability 0.9877 for an exact test at 0.05). The reference is exact on oracle scores, so a failure is a code defect, fixed before the declaration. LC: the 99% upper bound at most 0.075, else the clustered band ships descriptive and the docs quote the rate. The logistic rate is recorded, and the design test computes B2L's pass probability at it. The empirical-variance and null-form normal rates are recorded for the docs (prototype: 0.052 (1,500 draws) at `m = 2` and 0.045 (1,500 draws) at `m = 4` by randomization; at `m = 2`, 0.0696 empirical and 0.0532 null-form normal; the main-terms logistic at `m = 4`, 0.021 over 800 fits) |
+| P0-h balance size | 2,000 L0 oracle draws of the statistic alone (no TMLE fit) with the randomization reference, rows `W1, W2` (`m = 2`) and `W1, W2, W1*W2, W1^2` (`m = 4`); 2,000 LC draws with the clustered normal reference (`m = 2` and `m = 4` with the two functions); 500 L0 main-terms logistic fits with the two functions declared (`m = 4`); 2,000 L0 oracle data sets at `n = 10^5` under the large-call normal fallback, statistic alone, at `m = 4` and at `m = 20` (16 null covariates added) | L0: each rate's 99% upper bound at most 0.075 (pass probability 0.9877 for an exact test at 0.05). The reference is exact on oracle scores, so a failure is a code defect, fixed before the declaration. LC: the 99% upper bound at most 0.075, else the clustered band ships descriptive and the docs quote the rate. The logistic family rate and per-row rates are recorded for the docs, and the design test computes B2L's pass probability at the family rate. The fallback: each rate's 99% upper bound at most 0.075, else the fallback is withdrawn, calls above the cap get empty band columns with the cost note, and the docs quote the measured rate and the threshold `n · m^2 > 5 · 10^7` with the time a forced `draws=` takes there. The empirical-variance and null-form normal rates are recorded for the docs (prototype: 0.052 (1,500 draws) at `m = 2` and 0.045 (1,500 draws) at `m = 4` by randomization; at `m = 2`, 0.0696 empirical and 0.0532 null-form normal; the main-terms logistic at `m = 4`, 0.021 over 800 fits) |
 
 P0 also records, for the docs and not as gates: the empirical-variance alternative's size on L0 and
 L1 oracle (expected over-rejection), the unweighted-residual comparator on L1, the weighted and
@@ -884,8 +913,8 @@ of L0 oracle, LC and LW (their controls reread the same fits), 2,000 of L0 learn
 L2 and LH: 14,600 fits, about 0.6 CPU-hours, plus 8,200 balance calls (S1, F1, L2, LH) at about
 0.7 CPU-hours, plus C5's 300 default-library fits at an estimated 30 s each, 2.5 CPU-hours; budget
 6 CPU-hours. P0: 500 + 2,000 + 1,500 fits, 40,000 statistic-only draws for the floor and 10,000 for
-P0-h (its LC draws use the cheap normal reference), and 300 L2 fits with redraws for P0-f, about
-1 CPU-hour; budget 2. Section 5.4: 4 CPU-hours. Total budget 12 CPU-hours, about 3 hours
+P0-h (its LC draws use the cheap normal reference), 300 L2 fits with redraws for P0-f, and 4,000 statistic-only data sets at `n = 10^5` for the
+fallback (`O(n m)` each), about 1.5 CPU-hours; budget 2. Section 5.4: 4 CPU-hours. Total budget 12 CPU-hours, about 3 hours
 on 4 vCPU; it runs where `guide/studies.md` ("Where a study
 runs") puts it.
 
@@ -951,9 +980,11 @@ rest):
   cross-fitting null, the slope's blind spot, the clip rule, the first-draw rule, the refusals, what
   it cannot show, the measured rates); "Positivity and overlap" (`:25`) and the table at `:772`: the
   balance bands (the null, which is exact for a declared mechanism and measured on learned scores,
-  where the test is conservative on the learner's own terms, with B2L's measured rate quoted; the
-  randomization reference and why it replaced a normal one; the clustered form; the cost formula,
-  the cap and `draws=`; the seed rule; passing the table to `plotting.balance` so the plot matches
+  where the test is conservative on the functions the learner fits as terms and near nominal on
+  other functions, with B2L's measured rates quoted; the
+  randomization reference and why it replaced a normal one; the clustered form; the cost formula
+  `6 · B · n · m`, the work cap, the large-call normal fallback and its threshold
+  `n · m^2 > 5 · 10^7`, and `draws=`; the seed rule; passing the table to `plotting.balance` so the plot matches
   it).
 - `docs/technical-reference/nuisance-learners.md`, "Checks of one fit's learners" (`:343`) and "What
   the checks do not establish" (`:406`): the new test, led by the user-picks-and-validates principle;
@@ -976,7 +1007,7 @@ rest):
 - The measured rates the docs quote: F1, C3 (member level and shipped rule), B2L and C3b on the
   declared functions, and C5's flexible-learner rates as information, with the sentence that a
   flexible learner's out-of-fold weights can fail balance on most fits of a law it could represent.
-- `covariate_balance`'s docstring (`balance.py:494-496`): no longer "descriptive: no interval or test"; it describes the null band and the test, says the p-value is exact for a declared mechanism and conservative on a learned score's own terms, and gives the cost formula, `draws=` and `random_state=`.
+- `covariate_balance`'s docstring (`balance.py:494-496`): no longer "descriptive: no interval or test"; it describes the null band and the test, says the p-value is exact for a declared mechanism and conservative on a learned score's own terms, and gives the cost formula, the normal fallback above the work cap, `draws=` and `random_state=`.
 - `docs/references.md`: van der Laan, Lin, Carone and Luedtke (2025), PMLR 275, with the arXiv id.
 - Notebooks, with their slow cells (section 4): `docs/examples/collaborative-tmle.ipynb`
   (`covariate_balance` on a CTMLE fit: its text must not imply the empty band columns are a
@@ -1103,8 +1134,8 @@ replicate variance of the group moments); the exposure-ranking family.
 7. **EP placement** stays with Part C, as the scope says; Part A refuses an EP fit with
    `IMPLEMENTATION_GAP` naming X132. Recommendation: keep.
 8. **The balance reference.** The scope asked for an interval; 2.7 gives a null band and p-value
-   from redraws of the treatment from the score (exact for a declared mechanism, measured and
-   conservative on a correct learned score), because the delta-method interval over-rejects at heavy weights
+   from redraws of the treatment from the score (exact for a declared mechanism; measured on a correct
+   learned score: conservative on its own terms, near nominal elsewhere), because the delta-method interval over-rejects at heavy weights
    and a normal null-form band stays skewed at the Bonferroni tail. A confidence interval for the
    SMD under an alternative is not given. Recommendation: keep, and relay to Eric as the reading of
    "an interval".
