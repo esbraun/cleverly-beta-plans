@@ -47,7 +47,13 @@ Read first: `src/cleverly/survival/_pit.py`, then `tests/unit/test_censored_pit.
   stay out of the rows. Observed-share ranges: 0.1725 to 0.5705 (survival run), 0.236 to 0.6375
   (censoring run). Each sentence states the measured sizes, power and the omitted-interaction
   blind spot. `EXEMPT_STUDIES` gains the study (a verdict on a nuisance curve is no estimate).
-- `assess()`: the `nuisance_models` row adds both p-values and warns only on a licensed rejection.
+- `CensoredPIT.scope_sentence`: a licensed reading carries the covering row's sentence (measured
+  size, power, blind spot), as `RefutationTest.scope_sentence` does; the calibration plot's notes
+  print it. `CalibrationScope.describe()` now also names the covariate ratio, the causes and the
+  event and observed share ranges, so a descriptive reason states the covered range it misses
+  (the point-treatment notebook's printed sentence follows).
+- `assess()`: the `nuisance_models` row adds both p-values and warns only on a licensed rejection;
+  a licensed non-rejection points to the evidence and caveats.
 - `plotting.calibration`: PIT panels (bins against the uniform line, merged groups shaded, p-value
   in the subtitle); `horizon=k` draws the risk table; `regimen=` and a bad `horizon=` refuse with
   `INVALID_DECLARATION`. The `_refuse_unread` refusal is removed and the matrix entries flip to
@@ -110,10 +116,13 @@ and says the rerun's manifest replaces it.
 as endpoint-gated and recomputes each row's verdict from its own rejection count against the
 study's Wilson gates. `tests/unit/test_censored_pit.py`: the cross-fitted fixture (five folds,
 n = 600) now reads the registered rows' "covered ... differs on" sentence instead of the bare
-descriptive one. `tests/tiers.py` lists the new registry test in `ONCE`.
-`tests/unit/test_check_summaries.py` names the observed-share axis in `AXIS_WORDS`.
-`tests/studies/evidence/interval_audit.py` silences numpy's overflow warning in the logit
-interval, which a p-value estimate near 0 raises; the screen's readings are unchanged.
+descriptive one. `tests/tiers.py` lists both new study test modules,
+`survival_calibration_continuous_design` and `survival_calibration_continuous_registry`, in
+`ONCE`. `tests/unit/test_check_summaries.py` names the observed-share axis in `AXIS_WORDS`.
+`tests/studies/evidence/interval_audit.py`: the `censored_pit` rows hold a p-value in `estimate`
+and a placeholder `std_error`, not an interval, so the screen skips them (`NOT_INTERVALS`) and
+the study's row reads 0 candidate groups with the reason stated; it also silences numpy's
+overflow warning in the logit interval for an estimate near 0, which changes no reading.
 
 **Property differential.** Registration makes the study a subject of the property differential.
 `summarize_properties` counted rejections from the per-fit record's p-values, which no
@@ -134,7 +143,8 @@ new record arrays are read by no estimator path, and the registration adds verdi
 
 pytest (targeted, no full suite), all passing:
 - `test_survival_calibration_continuous_design.py`, `..._registry.py`, `test_censored_pit.py`, `test_study_provenance.py`: 361 passed
-- `test_method_evidence.py -k "TestPropertyDifferential or survival-calibration-continuous"`: 64 passed, 15 skipped (the study declares no comparator); the per-study selection and the 42 unparametrized tests passed earlier in the branch
+- `test_method_evidence.py -k "TestPropertyDifferential or survival-calibration-continuous"`: 64 passed, 15 skipped (the study declares no comparator); `-k survival-calibration-continuous` alone passes at HEAD (58 passed, 15 skipped)
+- after the review remediation: every `*_registry.py`, the sensitivity, refutation, plotting-core, censored PIT, check-summaries and continuous-survival tests that read the covered-configuration sentence: 1,344 passed; the interval and asymmetric audit tests for this study and the screen's bookkeeping: 6 passed
 - `tests/canonical/property_differential.py -k survival-calibration-continuous`: 74 passed; the binding search binds 2 of 2 clauses
 - `test_check_summaries.py`, `test_registry.py`, `test_support_rows.py`, `test_test_tiers.py`, `test_inference_status_registry.py`, `test_refuter_calibration_continuous_survival_registry.py`, `test_docs_impact.py`: 1,070 passed
 - documentation (`api`, `links`, `prose`, `examples`, `capability_map`, `settings`, `test_docs_map.py`): 7,322 passed

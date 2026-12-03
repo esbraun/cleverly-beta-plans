@@ -262,3 +262,33 @@ at all.
   `test_method_evidence.py -k survival-calibration-continuous` passes at HEAD (58 passed,
   15 skipped), so the body can say so.
 - Add m6's caveat to the interval-audit sentence.
+
+## Remediation
+
+Remediated on cleverly-tmle `claude/project-thread-p97afc` in `e14634799b`, `3509a5df43`,
+`4d6ec67734` and `2a25b2b95c`, and in `rows/X131/pr-body.md`.
+
+| finding | disposition | where |
+| --- | --- | --- |
+| M1 blind-spot wording | adopted: both pages now say INT's 0.032 (Wilson 0.023 to 0.045) is about twice a correctly specified fit's 0.0073 to 0.0153, below the nominal 5% and far below the 0.88 to 0.97 power; the limitation row says the same | `2a25b2b95c` |
+| m1 share hull | adopted: new limitations row "The share range joins three laws" with each law's per-fit range, the gaps, and the cause-count gap (two-cause size fits only at F2's shares) | `2a25b2b95c` |
+| m2 either-run rate | adopted: "about 10% to 12% of fits read on the true curves (O cells) and 0.020 to 0.026 of correctly specified fitted curves" | `2a25b2b95c` |
+| m3 "bound" | adopted: "estimate", with the gate's Wilson upper limit of 0.075 named, on both pages | `2a25b2b95c` |
+| m4 covariate heading | adopted: heading "one covariate ratio"; the row says the bound scales with $n$ (30 covariates at 20,000 covered) and that only three at 2,000 were measured | `2a25b2b95c` |
+| m5 user-guide conditions | adopted: both guides name ten folds, at least 2,000 people, at most three covariates per 2,000, one or two kinds of event and shares like the study's, and link the method-evidence page; `plots.md` says a pass does not certify the curves | `2a25b2b95c` |
+| m6 interval-audit screen | adopted: `NOT_INTERVALS` in `interval_audit.py` names `(survival-calibration-continuous, censored_pit)`; the screen skips those rows and the neutral row states why (0 candidate groups); overflow guard kept, comment generalized; a test checks each entry and, as a mutation control, that dropping it brings the candidates back | `e14634799b` |
+| m7 licensed sentence | adopted: `CensoredPIT.scope_sentence` carries the covering row's sentence on a licensed reading, matching `RefutationTest.scope_sentence`; the plot notes print it; the `assess()` row of a licensed non-rejection points to the evidence and caveats. Tests: the replay refit asserts the sentence equals the row's; the stand-in fixture asserts it on a covered fit and `None` off scope; a new test covers the assess hint and plot note | `3509a5df43` |
+| m8 "Covered:" axes | adopted: `describe()` adds covariates per row, causes, event share and observed share ranges; the one committed printed sentence (point-treatment notebook, `msm_bound_limit`) updated; 1,344 targeted tests of sentence readers pass | `4d6ec67734` |
+| nit 1 at or before | adopted: page and both sentences say "at or before the grid's end" | `4d6ec67734`, `2a25b2b95c` |
+| nit 2 noncentrality | adopted: "at least 20 ... at least 0.90" | `2a25b2b95c` |
+| nit 3 notebook | adopted: "checked fits of 2,000 patients and gives a verdict only from that size up" | `2a25b2b95c` |
+| nit 4 line wraps | adopted: both lines rewrapped | `2a25b2b95c` |
+| nit 5 provenance heading | adopted: the registration edit has its own dated entry | `2a25b2b95c` |
+| nit 6 squash | deferred to the PR opener: squashing needs a force push of a branch other agents read; the three commits are left as they are and the body describes the final state | none |
+| nit 7 covariate ratio | adopted: the replay refit asserts `covariates_per_row == 3 / 2000` and equals the cells' ratio | `3509a5df43` |
+| nit 8 hand-written numbers | adopted: `test_the_pages_state_the_committed_rates` ties the size, oracle, power and blind-spot rates on both pages to gates.csv | `3509a5df43` |
+| PR body (tiers, test list, m6) | adopted: both `ONCE` modules named; `-k survival-calibration-continuous` result at HEAD; the interval-audit sentence describes the skip; new changes listed; `docs_impact` PASS | `pr-body.md` |
+
+Checks after remediation: ruff format and check, mypy clean; prose 25 passed; documentation tests
+7,297 passed; `sphinx-build -W --keep-going` succeeded; censored PIT and registry 86 passed;
+sentence readers 1,344 passed; targeted audit tests 6 passed.
