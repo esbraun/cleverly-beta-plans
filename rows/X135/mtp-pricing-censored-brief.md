@@ -1,0 +1,108 @@
+# X135 (2) runner brief: the `lmtp` comparator of `mtp-pricing-censored` (queue item 68)
+
+Runner model and effort: Eric's project instructions (study runners). Mechanical work only: no
+design judgment, and no code, threshold, seed, test or artifact edits. Never rerun to change a
+result.
+
+**Placement.** Local, on the laptop: R packages cannot be installed in the cloud. Blocks nothing
+(R comparator runs never block a row); starts when the laptop has a free slot. Estimated cost about
+1 to 1.5 local CPU-h for 2,000 scenario-replicates plus about 20 CPU-min of Python input building.
+**Stop rule: 10 local CPU-h.**
+
+**What it is.** A reference-only run (X59 machinery): it keeps the committed Python rows of
+`tests/canonical/mtp_pricing_censored/`, re-draws each replicate of `censored_ltmle_tau3` and
+`censored_sdr_tau3` from its seed, refits the subject only to read its joint ratio, and runs only R
+`lmtp` 1.5.4 in the `cleverly-lmtp-crossfit:1.5.4` image (built from `tests/canonical/lmtp_crossfit`).
+The gate is G1 in `parity.csv`: estimate and standard error within 1e-6 of the committed subject on
+every paired replicate. Design and review: `rows/X135/mtp-pricing-censored-design.md`,
+`mtp-pricing-censored-design-review.md`.
+
+## Machine and setup
+
+- Repo `esbraun/cleverly-tmle`, branch `claude/project-thread-nybilo`, the commit named in TRACKER
+  item 68. `git fetch origin && git checkout claude/project-thread-nybilo && git reset --hard
+  origin/claude/project-thread-nybilo`, then confirm HEAD is that commit.
+- Venv: `uv venv --python 3.13 && uv pip install -e ".[dev,docs]"`; use `.venv/bin/python`
+  (`.venv\Scripts\python` on Windows).
+- Docker running, at least 8 GB free disk.
+- Jobs: `J=$(( $(nproc --all) - 2 ))`.
+- Every command runs with
+  `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1`.
+- Every `--output` is a new empty directory outside the repo; logs go beside it, never into it.
+- Never pass `--reference-deadline` (this study declares no sizing inputs, and the driver refuses it).
+- Read every exit code with `echo $?` straight after the command (a pipe or redirect wrapper can
+  report 0 after a traceback).
+
+## Keepalive
+
+Start each long command in the background with output to a log outside the repo, and poll in the
+foreground every few minutes with one short status line (process alive, last log line). Never end
+your turn mid-run. After a restart, resume as described under each stage.
+
+## Stage 1: smoke (three short runs, the plain one first)
+
+```
+O=<a new directory outside the repo>; mkdir -p $O
+CLEVERLY_X77_MUTATION=none .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-none > $O/smoke-none.log 2>&1; echo $?
+CLEVERLY_X77_MUTATION=drop_censoring_factor .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-drop > $O/smoke-drop.log 2>&1; echo $?
+CLEVERLY_X77_MUTATION=swap_censoring_factors .venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --reference-prefix 4 --jobs $J --reference-jobs $J --output $O/smoke-swap > $O/smoke-swap.log 2>&1; echo $?
+```
+
+The first builds the image. **If any log shows `RefitDrift`**, stop at once and report the log
+tail: the laptop's subject refit does not reproduce the committed fit, so its ratios would fail G1
+on `lmtp`'s account; the X135 thread decides (inputs built in the cloud). If the build or the R
+source fails, stop and report the log tail; edit nothing. A mutation smoke is expected to exit
+non-zero with failed parity rows: that is its purpose. Read from each `parity.csv` (columns
+`quantity`, `estimand`, `max_abs_difference`):
+
+- **none**: exit 0 and every G1 row's `max_abs_difference` at or below 1e-6 (expected at most about
+  3e-9: R `glm`'s stopping rule against an exact solve). Any row above: stop and report the rows and
+  the log tail; do not start stage 2.
+- **drop_censoring_factor**: every `std_error` row at or above 1e-5 (the NumPy mirror's least move
+  over all 1,000 replicates is 8.2e-4).
+- **swap_censoring_factors**: every `estimate` row of an `ey_regimen[...]` estimand at or above
+  1e-5 (least mirror move 1.15e-4).
+
+A mutation that does not reach its threshold, or stops on an adapter screen instead of writing
+`parity.csv`: stop and report (the gate cannot see that component). Also report the R seconds per
+scenario-replicate from the plain smoke log and the projected stage 2 CPU-h (seconds times 2,000 /
+3600). If the projection exceeds 10 CPU-h, stop and report.
+
+Push the three smoke output directories and logs (skip files over 20 MB) to cleverly-tmle branch
+`claude/project-thread-nybilo-ckpt` under `x135-mtp-smoke/`, from a second worktree, never the
+running tree. Report to the X135 thread ("Prepare pending R comparator runs") through the
+coordinator: the commit of that push, the three verdicts with their largest values, and the timing.
+If all three pass, go on to stage 2 without waiting.
+
+## Stage 2: declared reference-only run
+
+Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X77_MUTATION` unset (or `none`).
+
+```
+.venv/bin/python tests/canonical/mtp_pricing_censored/regenerate.py --reference-only --jobs $J --reference-jobs $J --output $O/ref --cache $O/cache > $O/ref.log 2>&1; echo $?
+```
+
+- **Budget.** At the first progress line past 10% of the 2,000 scenario-replicates, project the
+  total as elapsed CPU-h (wall hours times the worker count) divided by the completed share. Above 10
+  CPU-h: stop the run (Ctrl-C, then `docker ps -q --filter ancestor=cleverly-lmtp-crossfit:1.5.4 |
+  xargs -r docker rm -f`) and report the projection and the log tail. Do not relaunch without the
+  X135 thread.
+- **Resume.** Checkpoints live in `$O/cache`. After a stop, move any untracked files the run wrote
+  under `tests/canonical/mtp_pricing_censored/` out of the tree, check `git status -s` is empty, and
+  rerun the same command with a new empty `--output` and the same `--cache`. Push `$O/cache`
+  checkpoints (files under 50 MB) to `claude/project-thread-nybilo-ckpt` under `x135-mtp-ckpt/` at
+  least hourly, from the second worktree.
+- **On success** (exit 0): copy every file in `$O/ref` into `tests/canonical/mtp_pricing_censored/`
+  (the updated `manifest.json`, `run.log`, `parity.csv`, `equivalence.csv`, `replicates.parquet` and
+  the other artifacts it lists), commit them with message "X135: lmtp reference-only comparator run
+  of mtp-pricing-censored" and the session trailers, and push to `claude/project-thread-nybilo`. If
+  the push fails with "commit_refs", use the GitHub REST git data API. Do not change
+  `pending_reference`; the X135 thread registers.
+- **On failure** (non-zero exit): commit nothing; push `$O/ref.log` and `$O/ref` to the ckpt branch
+  under `x135-mtp-failed/` and report the log tail. No rerun except to resume an interruption.
+
+Report to the X135 thread through the coordinator: the results commit, the wall time, `J`, the G1
+rows of `parity.csv` (largest `max_abs_difference` per quantity), the reference failure count, and
+the exit code. Then run the docker hygiene from a `main` checkout (`python -m
+tests.canonical.docker_hygiene`, read the plan, then `--apply`), and keep `$O` until the X135 thread
+has read it.
