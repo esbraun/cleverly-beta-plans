@@ -1,6 +1,6 @@
 # X132 plan, Part A: inverse-weight calibration and tested balance for `point` fits
 
-Rev 10, 2026-12-03
+Rev 11, 2026-12-03
 
 Code anchors are at cleverly-tmle `475340fe` (main). Scope: `rows/X132/scope.md` (the authority for
 what ships), split reviews `rows/X130/split-review.md` to `split-review-4.md`, survey
@@ -53,8 +53,8 @@ argues it directly or measures it in P0.
    (2.6383). The release notes say so (section 7).
 3. **Surfaces.** `diagnostics.nuisance_models()` gains the reading (`NuisanceDiagnostics.weight_calibration`)
    and its findings; `diagnostics.learners()`' `calibration` check reads the joined family; a
-   standalone `cleverly.validation.inverse_weight_calibration(result)` returns the same object and
-   raises where the reading is refused.
+   standalone `cleverly.validation.inverse_weight_calibration(result)` returns the same object (on a
+   seeded fit, or with the reading's recorded seed passed) and raises where the reading is refused.
 4. **Tested balance.** `covariate_balance` on a point fit gains, for each row, a test of the
    weighted SMD against the null that the score is the propensity: a p-value from the SMD's law
    under Monte Carlo redraws of the treatment from the score, exact for a fixed (declared) score and
@@ -273,7 +273,7 @@ The redraw reference follows 2.7's mechanics, with its own cost model:
   multiply-add for balance. So the member does not share balance's `_WORK_CAP`.
 - **Work count and cap.** The work count is drawn indicators, `B · n` summed over the members. The
   cap is its own module constant, `_IW_DRAW_CAP = 2 · 10^9`, about 11 s at the measured rate. Above
-  the cap, `B` is reduced to the largest value within it, down to `200 m` (about five draws in the
+  the cap, `B` is reduced to the largest value within it, down to `200 m` (about ten draws in the
   tail at the threshold), and the resolution `1/(B + 1)` is printed. Below `200 m` the reading falls
   back to the chi-square reference (next bullet). For a binary fit with two members at `m = 4`, the
   reduction starts at `n = 5 · 10^5` and the fallback at `n = 1.25 · 10^6`.
@@ -282,12 +282,26 @@ The redraw reference follows 2.7's mechanics, with its own cost model:
   member-level rate on a heavy-tailed law at n = 10^5 was x (S1N); pass draws= to
   inverse_weight_calibration to force redraws (about T s)". `inverse_weight_calibration(result,
   random_state=None, draws=None)` takes `draws=`, which overrides the default, the cap and the
-  fallback. `draws=0` gives the statistics with no p-value, and any other value below `20 m` raises
-  `ValueError`. Cell S1N gates this path at the member level on L1, the heavy-tailed law. If S1N is
-  red, the path ships descriptive: the statistic is printed with no finding, with the measured rate.
+  large-call fallback. Clustered members keep `chi_square_clustered` whatever `draws=` is, and
+  `draws > 0` on a clustered fit raises `ValueError`, because independent redraws would ignore the
+  within-cluster dependence. The standalone call makes one reading: it calls
+  `nuisance_diagnostics(result, _weight_seed=random_state, _weight_draws=draws)`, private
+  keyword-only arguments that reach `members(result, family_size, seed, draws)`, and returns that
+  reading's `weight_calibration`. `draws=0` gives the statistics with no p-value, and any other value below `20 m` raises
+  `ValueError`. Cell S1N gates this path at the member level on L1, the heavy-tailed law. P0-d first measures the fallback's member-level rate over 10,000 L1
+  draws at `n = 10^5`. If that rate's 99% upper bound is at most 0.01875, S1N is gated and the
+  design test sizes its R so that it passes with probability at least 0.90 at the measured rate
+  (at most 40,000 draws, 0.9 CPU-hours). Otherwise the path ships descriptive before the
+  declaration: no finding above the fallback threshold, the measured rate printed, and S1N becomes
+  a recorded rate plus a 0.05 size gate. A red S1N also ships the path descriptive.
 - **Battery cost, accepted.** `diagnostics.nuisance_models()` is cached per result
-  (`assessment.py:4202`), so `validate_result`, `run_all` and the `learners()` check share one
-  computation. On a binary fit it adds about 0.1 s at `n = 2000`, about 2.2 s at `n = 10^5`, and
+  (`assessment.py:4202`). `validate_result` and `run_all` go through the facade, and the
+  `learners()` `calibration` check reads the facade too (`result.diagnostics.nuisance_models()`,
+  in place of the direct `nuisance_diagnostics(result)` at `_learner_assessment.py:676`). So the
+  three share one computation and print the same p-values, on unseeded fits too. `_overfit_gap`
+  (`:879`) reads only slopes and risks. It calls `nuisance_diagnostics(..., _weight_reading=False)`
+  for both the fit and its refit; that form builds the members' label-free eligibility, so
+  `_family_size` stays right, and it runs no statistic or draw. On a binary fit it adds about 0.1 s at `n = 2000`, about 2.2 s at `n = 10^5`, and
   about 11 s at `n = 10^6`, where `B` is reduced to 1,000. That is the cost of an exact test where
   the chi-square is not good enough at the member level. The docs state it.
 - **Clustered members** keep the chi-square reference, with the null diagonal plus within-cluster
@@ -308,13 +322,22 @@ The redraw reference follows 2.7's mechanics, with its own cost model:
   the same p-values; on a seeded fit the default call does. On an unseeded fit, `validate_result`
   now notes fresh entropy inside `recording_marks()`. The reading cached on the result keeps its
   seed, so a saved and reloaded result shows the same p-values.
-- **Streams.** One child per member: `SeedSequence([seed, IW_TAG]).spawn(len(members))`, in the
-  member order of 1.1 item 1. A member's p-value then does not depend on earlier members' `B`.
-  `IW_TAG = 0x49575431` ("IWT1") is distinct from `BALANCE_TAG` and every tag named in 2.7. The new
-  RNG site joins the allowlist `_SAFE` in `tests/unit/test_assessment_cache_budget.py` (`:836`).
+- **Streams.** Each member's stream is keyed by its identity, not its position:
+  `SeedSequence([seed, IW_TAG, member_code])`, with `member_code` a fixed integer per mechanism and
+  level (the CRC-32 of the member's name, `zlib.crc32`). A member's p-value then depends neither on
+  the member order nor on other members' `B`. `IW_TAG = 0x49575431` ("IWT1") is distinct from
+  `BALANCE_TAG` and every tag named in 2.7. The `SeedSequence(` line and the `default_rng(` line
+  are two seeding sites, so both join the allowlist `_SAFE` in
+  `tests/unit/test_assessment_cache_budget.py` (`:836`).
 - **Recorded fields.** The reading records `reference`, `draws`, `resolution` and `seed`. These are
-  None under `chi_square_clustered`, which resolves no seed. Under `chi_square_large` the seed is
-  recorded, because `draws=` may still force redraws.
+  None under both chi-square references, which resolve no seed and note no entropy, as balance's
+  `normal_large` does. The forced-draws hint is printed without a seed.
+- **Capability row.** The point `nuisance_models` row (`assessment.py:556`) sets
+  `deterministic=False`, as other seeded Monte Carlo rows do (`:598`): a seeded fit reproduces the
+  reading, and an unseeded fit records its seed on the reading. `cost` stays `"cheap"`. The reading
+  is cached once per result and bounded by the cap at about 11 s, and the battery's operations stay
+  argument-free. The implementer greps the battery for any branch on `deterministic_from_saved` or
+  `cost` and states the result in the PR.
 - **The M1 seam.** The observed statistic's moment is computed by a private `_observed_moment`,
   which is called only for the observed `W`. The draws use their own vectorized routine, so a
   mutation of `_observed_moment` changes the statistic and not its reference (M1, test 32(g)).
@@ -721,8 +744,9 @@ Printed with each inverse-weight reading and each balance table with bands (one 
   can fail the test and the balance bands on most fits of a law it could represent (the measured
   rate is in the docs); that describes those weights, not the law or the learner's quality."
 - "A learned score nearly balances the functions it fits as terms, so on learned scores the test is
-  conservative there and informative mainly on other functions; declare them with functions=. Its
-  p-value is exact only for a declared mechanism."
+  conservative there and informative mainly on other functions; declare them with functions=."
+- `IW_CANNOT_SHOW` becomes a function of the reading's references. A balance table prints 2.7's
+  reference sentence and none of the inverse-weight reference sentences below.
 - Under `reference = "redraw"` only: "The p-values redraw each indicator from the score, which is
   exact for a declared mechanism; on an out-of-fold learned score the redraw holds the score fixed,
   and its size is the measured one in the docs." Under `chi_square_clustered`: "The p-values use the
@@ -738,14 +762,14 @@ Printed with each inverse-weight reading and each balance table with bands (one 
 
 | file | change |
 | --- | --- |
-| `src/cleverly/validation/_weight_calibration.py` (new) | `WeightGroup`, `InverseWeightTest`, `InverseWeightCalibration` (section 6 fields); `groups(score, weights, floor)` (2.2); `member(name, indicator, score, weights, cluster, ...)` (2.2-2.3, 2.6); `members(result) -> InverseWeightCalibration` reading the first draw: propensity arms (`nuisance.propensity.arm(a)`, `_nuisance.py:265`; `simplex` and roles as in `nuisance.py:1096-1134`), `missingness_at_realised_arm` on recorded rows, `treatment_observation`, intermediate levels through `intermediate_density`'s `z`/`1 − z` convention (`_nuisance.py:1055-1068`) read at the realised arm; the redraw reference of 2.3 in a private `_member_draws` (rows sorted by group, `np.add.reduceat` per batch, batched by the 256 MB budget, the integer finding predicate, the chi-square fallbacks with `reference` in {`redraw`, `chi_square_clustered`, `chi_square_large`}, its own `_IW_DRAW_CAP = 2 · 10^9` drawn indicators with the `B` reduction to `200 m`) and the seam `_observed_moment` used only for the observed statistic; `member(..., draws=None)`, set by `members` once `m` is fixed; one child stream per member by `SeedSequence([seed, IW_TAG]).spawn(...)`; `inverse_weight_calibration(result, random_state=None, draws=None)` resolving its seed with `resolve_assessment_seed` and spawning `SeedSequence([seed, IW_TAG])`; constants `IW_FLOOR = 10`, `IW_TAG = 0x49575431`, `IW_MIN_CLUSTERS = 40`, `IW_CANNOT_SHOW`, the omission constants of 1.2 |
+| `src/cleverly/validation/_weight_calibration.py` (new) | `WeightGroup`, `InverseWeightTest`, `InverseWeightCalibration` (section 6 fields); `groups(score, weights, floor)` (2.2); `member(name, indicator, score, weights, cluster, ...)` (2.2-2.3, 2.6); `members(result) -> InverseWeightCalibration` reading the first draw: propensity arms (`nuisance.propensity.arm(a)`, `_nuisance.py:265`; `simplex` and roles as in `nuisance.py:1096-1134`), `missingness_at_realised_arm` on recorded rows, `treatment_observation`, intermediate levels through `intermediate_density`'s `z`/`1 − z` convention (`_nuisance.py:1055-1068`) read at the realised arm; the redraw reference of 2.3 in a private `_member_draws` (rows sorted by group, `np.add.reduceat` per batch, batched by the 256 MB budget, the integer finding predicate, the chi-square fallbacks with `reference` in {`redraw`, `chi_square_clustered`, `chi_square_large`}, its own `_IW_DRAW_CAP = 2 · 10^9` drawn indicators with the `B` reduction to `200 m`) and the seam `_observed_moment` used only for the observed statistic; `member(..., draws=None)`, set by `members` once `m` is fixed; one child stream per member by `SeedSequence([seed, IW_TAG]).spawn(...)`; `inverse_weight_calibration(result, random_state=None, draws=None)` resolving its seed with `resolve_assessment_seed` and spawning `SeedSequence([seed, IW_TAG])`; constants `IW_FLOOR = 10`, `IW_TAG = 0x49575431`, `IW_MIN_CLUSTERS = 40`, the function `iw_cannot_show(references)` in place of a constant `IW_CANNOT_SHOW`, the omission constants of 1.2 |
 | `src/cleverly/validation/_weight_refusals.py` (new) | `weight_tools_refusal(result, what) -> Refusal | None`, the table of 1.2, reusing `NON_TMLE_CONDITION`'s structure and `_REDIRECTS` from `_learner_refusals.py:27-39` |
 | `src/cleverly/validation/__init__.py` | export `inverse_weight_calibration`, `InverseWeightCalibration`, `InverseWeightTest`, `WeightGroup` |
 | `src/cleverly/validation/nuisance.py` | `NuisanceDiagnostics` (`:529`) gains `weight_calibration: InverseWeightCalibration | None = field(default=None, compare=False)` and `weight_calibration_omission: str | None`; a property `_family_size` = slopes plus tested members; `_findings` (`:800`) passes `_family_size` to `_calibration_parts` and `_calibration_finding` (`:349-406`) and appends one `ModelFinding("inverse_weight_finding", ...)` per member with `p < α/m` (the dataclass's `model` field takes the member through a small protocol, or `ModelFinding` gains `member: InverseWeightTest | None`); new `weight_calibration_frame()` and `weight_groups_frame(name)`; `nuisance_diagnostics` (`:1024`) builds the reading after the reports (no cost on fits it refuses); `_at_realised_treatment` (`:918`) routes to the realised-arm accessors (1.1 item 5), keeping its `not data.has_arms` branch; the intermediate report (`:1155-1166`) passes the recorded-treatment mask, as the missingness report does |
 | `src/cleverly/estimators/_nuisance.py` | `NuisanceEstimates.intermediate_at_realised_arm(treatment, level)` beside `missingness_at_realised_arm` (`:992`); both return NaN, not 0, at a row whose treatment matches no arm (`:1014-1019` fills 0 today) |
 | `src/cleverly/validation/_nuisance_summary.py` | the inverse-weight table (member, Wald, df, p, reference, family level, `CAL_hat`, `CAL_null`, the group of largest `|z|`, clip share), the finding note (`_finding_note`, `:137`), the omission and cannot-show notes (`_notes`, `:243`); `nuisance_repr` (`:368`) counts members; `:197` reads `check._family_size`, so `CALIBRATION_RULE` prints the joined level and model count |
 | `src/cleverly/_summary/vocabulary.py` | texts `inverse_weight_finding` (warning) and `inverse_weight_cannot_show`, beside `calibration_finding` (`:1577`, `:1606`). The finding text never contains "calibration slope" (the slope study filters on it, `calibration_slope_warning.py:365`) |
-| `src/cleverly/validation/_learner_assessment.py` | `_calibration_check` (`:673-730`) reads `report._family_size`, adds one line per member ("propensity[1] inverse weights: Wald 31.2 on 9 groups, p 3e-4 by 2,000 redraws - a finding") and the values `<name>_iw_wald`, `_iw_df`, `_iw_p`, `_iw_reference`; `measured` and `would_show` name both tests; `flagged` unchanged in meaning (True when a finding fires, None when nothing is tested) |
+| `src/cleverly/validation/_learner_assessment.py` | `_calibration_check` (`:673-730`) reads `result.diagnostics.nuisance_models()` (cached) in place of `nuisance_diagnostics(result)` at `:676`, and `_overfit_gap` (`:879`) passes `_weight_reading=False` for both fits; `_calibration_check` reads `report._family_size`, adds one line per member ("propensity[1] inverse weights: Wald 31.2 on 9 groups, p 3e-4 by 2,000 redraws - a finding") and the values `<name>_iw_wald`, `_iw_df`, `_iw_p`, `_iw_reference`; `measured` and `would_show` name both tests; `flagged` unchanged in meaning (True when a finding fires, None when nothing is tested) |
 | `src/cleverly/sensitivity/balance.py` | `covariate_balance(..., functions=None, draws=None, random_state=None)`; `BalanceRow` (`:42`) gains `smd_weighted_se`, `smd_null_low`, `smd_null_high`, `smd_weighted_p` (NaN when not covered); `CovariateBalance` (`:82`) gains `band_level: float | None`, `family_size: int`, `band_note: str | None`, `functions: tuple[str, ...]`, `draws: int | None`, `resolution: float | None`, `seed: int | None`, `reference` in {`randomization`, `normal_clustered`, `normal_large`, None}, properties `findings` (rows with `p < 0.05/m`) and `passed` (False or None); `to_frame` adds the four columns; the Monte Carlo reference of 2.7 in a private `_smd_null_draws`: matrix products over the drawn treatments in batches sized by the 256 MB budget, the default `B = max(2000, 800 m)` reduced under the `_WORK_CAP = 6 · 10^10` work count to no less than `200 m`, and above that the null-form normal fallback with `reference = "normal_large"`; both normal references share a private `_plug_in_centre` (2.7's arm-expectation form), `p = 2 Φ(−|SMD − centre|/se)`, and `draws`, `resolution` and `seed` set to None with no seed resolved, `draws=0` for SMDs only, the seed from `resolve_assessment_seed` (`utils/random.py:71-83`) spawned with `SeedSequence([seed, BALANCE_TAG])` with `BALANCE_TAG = 0x42414C31` and its comment naming the other tags, the simplex check, the band as the order statistics of 2.7, and rows with a non-finite SMD left out of the family with a note; the four `BalanceRow` fields default to NaN, so both construction sites (`:729` and `_representer_balance`, `:371`) stay valid and the covered one sets them; the IF and the null-form scale of 2.7 in a private `_smd_influence`; the `functions=` frame rebuilt from the retained columns and `encodings`, the mask and the `ValueError`s of 2.7; the clip share and the reference's sentence of 2.7 in `band_note` when the bound moves rows; `_representer_balance` (`:310`) sets the redirect note; the docstring's "no interval or test" (`:494-496`) is rewritten |
 | `src/cleverly/_summary/_balance.py` | the band and p columns, the family line and the reference line (redraws: draw count, resolution and seed; `normal_clustered` or `normal_large`: the reference and its centre, no resolution or seed), the note and `IW_CANNOT_SHOW` (`balance_summary`, `:150`); `descriptive_text` (`:55`) no longer says "no interval" on covered fits; the band is labelled a null band, never an interval for the SMD |
 | `src/cleverly/plotting/_weights.py` | `balance` (`:686`) draws each row's null band as a whisker from `smd_null_low` to `smd_null_high` beside the weighted marker where present (a marker strictly outside its band is a finding, by the definition of 2.7), and a footnote with the family level and the reference line of `_balance.py` (resolution and seed under redraws only); passed a `CovariateBalance` (`:613`) it draws that table and computes nothing; nothing on a fit without bands |
@@ -914,10 +938,14 @@ moments are computed in closed form and compared with `atol` at a named floor (`
       and on a seeded fit its p-values equal `inverse_weight_calibration(result)`'s. On an unseeded
       fit, passing the recorded seed reproduces them. A second `nuisance_models()` call returns the
       cached reading. `validate_result` on an unseeded fit notes fresh entropy inside
-      `recording_marks()`. Swapping the member order leaves each member's `p` unchanged (one child
-      stream per member);
+      `recording_marks()`. Swapping the member order leaves each member's `p` unchanged, and
+      changing one member's `B` by `draws=` leaves the others' unchanged (identity-keyed streams).
+      On an unseeded fit, the `learners()` `calibration` values (`_iw_p`) equal
+      `nuisance_models().weight_calibration`'s. `learners()` makes exactly one reading (a counter on
+      `_member_draws`), and the standalone call makes one;
     - (d) a clustered member uses the chi-square reference with `reference = "chi_square_clustered"`
-      and `draws`, `resolution` and `seed` None;
+      and `draws`, `resolution` and `seed` None; `draws > 0` on a clustered fit raises `ValueError`;
+      `chi_square_large` also resolves no seed;
     - (e) with `_IW_DRAW_CAP` monkeypatched small: the reduced `B` equals the formula's value and
       its resolution is printed; below `200 m` the reading falls back to `chi_square_large` with its
       note; `draws=` forces redraws past the cap; `draws=0` gives no p-value; `draws` below `20 m`
@@ -928,10 +956,14 @@ moments are computed in closed form and compared with `atol` at a named floor (`
       the statistic and its draws does not, because that is still a valid test, so M1 reads the
       mismatch form;
     - (h) `IW_TAG` joins 31(j)'s aliasing test, distinct from `BALANCE_TAG`, `0x5EED` and every
-      named tag; the new RNG site is in `_SAFE` (`test_assessment_cache_budget.py:836`), and that
-      test passes;
-    - (i) the `IW_CANNOT_SHOW` redraw sentence appears only under `reference = "redraw"`, and the
-      clustered and large-call texts appear only under their references.
+      named tag; both new seeding sites are in `_SAFE` (`test_assessment_cache_budget.py:836`), and
+      that test passes;
+    - (i) the redraw sentence appears only under `reference = "redraw"`, and the clustered and
+      large-call texts only under their references. A balance summary carries 2.7's reference
+      sentence and none of the inverse-weight ones;
+    - (j) agreement: on a fixture with weights, unequal groups and a clipped row, the draw routine
+      applied to the observed indicator vector reproduces `_observed_moment`'s moment and `W` to
+      `atol = 1e-12`.
 
 Run before handoff: `pytest -q -n auto --dist loadgroup`, `nox -s docs`, ruff over the tree, mypy,
 and the slow cells (`pytest -q tests/unit/test_documentation_runtime.py -k <stem> -m slow`) of the
@@ -983,7 +1015,7 @@ provisional constants. Gates, read by code:
 | P0-a slope near 1 on L1 | 500 fits | mean out-of-fold calibration slope in [0.95, 1.05] and the slope rule's warning rate at `m = 4` at most 0.10 (prototype: population slope 1.000, rule rate 0) |
 | P0-b low-score miscalibration on L1 | a population fit on 10^6 rows, plus the 500 fits | the lowest merged group of `propensity[1]` has `E[pi_0/pi_bar − 1 | group] ≥ 0.25`, and it is the group of largest `|z|` in at least 80% of fits |
 | P0-c detection on L1 (rerun at rung 0.8 with the redraw reference) | the 500 fits | `propensity[1]` rejects at `0.05/4` in at least 90% (prototype at `n = 2000`: 100% for arm 1, 97% for arm 0; at `n = 1000`: 93% and 62%). If not, raise the interaction coefficient in steps of 0.2 and repeat P0-a to P0-c |
-| P0-d reference size (rerun) | 10,000 oracle draws each of L0 and of L1 at floor 10, statistic alone through the shipped `member` with the redraw reference at its default `B` (`m = 4`); 2,000 L1 oracle draws at `n = 10^5`, with `_IW_DRAW_CAP` patched so the member falls back to `chi_square_large` | the member-level rejection at `0.0125` has a 99% upper bound at most 0.01875 on both laws (pass probability 0.997 at an exact 0.0125). The reference is exact on oracle scores, so a failure is a code defect, fixed before the declaration. The fallback's member-level rate is recorded and feeds S1N's pass probability (review 9's prototype: 0.0140 over 3,000 draws). Rev 8's run (chi-square reference: L0 0.0143 at floor 5 and 0.0134 at floor 10, L1 0.0160 at both) stopped P0 and led to the redraw reference (2.3) |
+| P0-d reference size (rerun) | 10,000 oracle draws each of L0 and of L1 at floor 10, statistic alone through the shipped `member` with the redraw reference at its default `B` (`m = 4`); 10,000 L1 oracle draws at `n = 10^5`, with `_IW_DRAW_CAP` patched so the member falls back to `chi_square_large` | the member-level rejection at `0.0125` has a 99% upper bound at most 0.01875 on both laws (pass probability 0.997 at an exact 0.0125). The reference is exact on oracle scores, so a failure is a code defect, fixed before the declaration. The fallback's member-level rate decides whether S1N is gated, and if so sizes its R (2.3; review 9's prototype: 0.0140 over 3,000 draws). Rev 8's run (chi-square reference: L0 0.0143 at floor 5 and 0.0134 at floor 10, L1 0.0160 at both) stopped P0 and led to the redraw reference (2.3) |
 | P0-e cluster control | 2,000 LC draws, oracle | the member with the cross term dropped rejects at 0.05 in at least 15%; if not, raise `σ_b` by 0.5 and repeat |
 | P0-f balance law | population fit on 10^6 rows of L2 | choose `c` so that the computed power of the `W1*W2` row (Bonferroni over 3 rows, two-sided, normal approximation with the null-form variance) is in [0.88, 0.95] at `n = 2000` (prototype: `c = 0.6` gives `z = 10.7`, so `c` near 0.2); then confirm it by measuring the redraw reference's power on 300 L2 logistic fits at that `c`, and give the design test that measured power for B3 (prototype at `c = 0.2`: 0.953 of 300, `learned_ref.py`) |
 | P0-g SMD SE ratio | 1,000 L0 oracle fits | the ratio of the mean null-form `se` of `W1` to the SD of its SMD between 0.90 and 1.10; outside, diagnose before declaring. The measured ratio and its bootstrap dispersion are recorded; the design test computes B1's pass probability at that ratio, not at 1 (prototype: 1.007, `bvar.py`) |
@@ -1018,7 +1050,7 @@ matches to first order.
 | S3c `cluster_term` (control) | S3's fits, cross term dropped | rejects at 0.05 | lower bound above 0.075 | 3,200 | ≈1 at the P0-e floor 0.15 (lower bound about 0.134) |
 | S4 `size_weighted` | LW oracle | `propensity[1]` rejects at 0.05; on oracle scores the diagonal term `w^2(1 − s)/s` is exact under any weights, so S4 checks the weighted arithmetic, not the calibration-only approximation of 2.3 | upper bound ≤ 0.075 | 3,200 | as S1 |
 | F1 `false_alarm_learned` | L0 logistic | any inverse-weight finding (`m = 4`) | upper bound ≤ 0.05 | 2,000 | 1.000 at 0.01; 0.987 at 0.03 |
-| M1 `arm_mutation` (control) | F1's fits, arm-1 weight `1/(1 − s)` in the observed statistic, the shipped redraw reference unchanged (a mismatch between statistic and reference; the same mutation in both is still a valid test, test 32(g)) | any inverse-weight finding of the mutated statistic | lower bound ≥ 0.80 | 2,000 | 1.000 (prototype rate 1.0) |
+| M1 `arm_mutation` (control) | F1's fits, arm-1 weight `1/(1 − s)` in `_observed_moment` (the observed statistic only), the shipped redraw reference unchanged (a mismatch between statistic and reference; the same mutation in both is still a valid test, test 32(g)) | any inverse-weight finding of the mutated statistic | lower bound ≥ 0.80 | 2,000 | 1.000 (prototype rate 1.0) |
 | D1 `detection` | L1 logistic | any inverse-weight finding (`m = 4`) | lower bound ≥ 0.80 | 1,000 | 1.000 at 0.88 or more; 0.964 at 0.85 |
 | B1 `balance_se` | S1's fits | ratio of the mean null-form `se` of `W1` to the SD of its SMD: the printed scale and the diagonal of the clustered reference (the redraw bands do not use it) | 99% bootstrap interval in [0.93, 1.07] | 3,200 | computed by the design test at P0-g's measured ratio and dispersion; R is raised, or the scale diagnosed, before the declaration if it falls below 0.90 |
 | B2 `balance_size` | S1's fits | any balance finding on `W1`, `W2` (randomization reference, `m = 2`; exact under the oracle) | upper bound ≤ 0.075 | 3,200 | 0.9998 at 0.05; recomputed at P0-h's rate |
@@ -1032,20 +1064,21 @@ matches to first order.
 | C3b `balance_many_covariates` | C3's fits with the same two functions declared | any balance finding (`m = 20`: the 18 covariates and the two functions) | descriptive; the docs quote it | - | - |
 | C5 `flexible_learner` | L0 with the package default library | any inverse-weight finding (`m = 4`), any balance finding on `W1`, `W2` (`m = 2`) and with the two functions (`m = 4`) | descriptive, information only (no learner is certified or failed); the docs and `IW_CANNOT_SHOW` quote it | 300 | - |
 | C4 `member_level` | S1's, S3's and F1's fits | `propensity[1]` rejection at `0.05/4` on each: oracle redraw, clustered chi-square (quoted in the clustered note and the docs), learned redraw (quoted as the learned-score size; review 9: 0.002 at `n = 2000`, 0.006 at `n = 500`) | descriptive | - | - |
-| S1N `size_large` | L1 oracle (the heavy-tailed law) at `n = 10^5`, statistic alone through the shipped `member` with `_IW_DRAW_CAP` patched so it falls back (`reference == "chi_square_large"` asserted) | `propensity[1]` rejects at the member level `0.0125` | upper bound ≤ 0.01875 | 10,000 | 0.997 at 0.0125, 0.918 at 0.014; recomputed at P0-d's fallback rate |
+| S1N `size_large` | L1 oracle (the heavy-tailed law) at `n = 10^5`, statistic alone through the shipped `member` with `_IW_DRAW_CAP` patched so it falls back (`reference == "chi_square_large"` asserted) | `propensity[1]` rejects at the member level `0.0125` | upper bound ≤ 0.01875, gated only if P0-d's 10,000-draw upper bound is at most 0.01875 (else a recorded rate plus a 0.05 size gate, 2.3) | sized by the design test at P0-d's rate (at most 40,000) | at least 0.90 at P0-d's measured rate by construction; review 10's table: 0.918 at 0.014 with R = 10,000, 0.998 with 20,000 |
 
 Pass probabilities are exact binomial computations against one-sided 99% Clopper-Pearson bounds
 (`beta.ppf(0.99, k + 1, R − k)` for a ceiling, `beta.ppf(0.01, k, R − k + 1)` for a floor), and the
 design test uses the same convention. The values in the
 table are at the reference rates; the design test recomputes every gated cell's probability at P0's
-measured rate (S1, S3 and S4 at P0-d's member rate, B1 at P0-g's ratio, B2, B2C, B2N (its three size cells and the control's floor) and B2L at P0-h's
+measured rate (S1, S3 and S4 at P0-d's member rate, S1N at P0-d's fallback rate, B1 at P0-g's ratio, B2, B2C, B2N (its three size cells and the control's floor) and B2L at P0-h's
 rates, D1 at P0-c's, B3 at P0-f's measured redraw power), and their product, from the declared R, ceilings and floors. Any
 cell below 0.90 has its R raised, or its design diagnosed, before the declaration. The verdict cells register validation-grid rows
 for `point` inverse-weight calibration (S1-S4, S1N, F1, D1, M1, S3c) and for point balance bands
 (B1, B2, B2C, B2N, B2L, B3). Each calibration or size cell passes with probability at least 0.90 at its reference rate.
 At the reference rates the product over the gated cells is about 0.94 (B2L at 0.9877, B1 taken at
-0.95 until P0-g), and about 0.90 with S1, S3 and S4 at 0.055; the design test's product at the
-measured rates governs.
+0.95 until P0-g), and about 0.90 with S1, S3 and S4 at 0.055. S1N enters the product at 0.90 or more
+once its R is sized at P0-d's rate, or not at all if the path ships descriptive. The design test's
+product at the measured rates governs.
 
 **Red-cell reading** (`guide/studies.md`, "Red cells"; floors never move to pass a draw):
 
@@ -1089,7 +1122,7 @@ of L0 oracle, LC and LW (their controls reread the same fits), 2,000 of L0 learn
 L2 and LH: 14,600 fits, about 0.6 CPU-hours, plus 8,200 balance calls (S1, F1, L2, LH) at about
 0.7 CPU-hours, plus C5's 300 default-library fits at an estimated 30 s each, 2.5 CPU-hours, plus B2N's 15,000
 cross-fitted oracle-learner fits at `n = 10^5` (the oracle learner costs nothing; ten main-terms
-outcome fits and the `O(n m)` fallback, an estimated 1 s each), about 4 CPU-hours. The redraws add about 0.1 to 0.15 s to each of the 14,600 fits at `n = 2000` that compute the nuisance reading, about 0.6 CPU-hours, and S1N's 10,000 statistic-only draws at `n = 10^5` (chi-square, about 0.08 s each) add 0.25 CPU-hours. B2N's `n = 10^5` fits call `covariate_balance` only and never compute the nuisance reading. Budget 12 CPU-hours. P0: 500 + 2,000 + 1,500 fits, 20,000 redraw statistic-only draws for P0-d's rerun (two members, about 0.06 s each, 0.7 CPU-hours) plus 2,000 at `n = 10^5`, 500 L1 refits for P0-c's rerun, the original 40,000 draws for the floor and 10,000 for
+outcome fits and the `O(n m)` fallback, an estimated 1 s each), about 4 CPU-hours. The redraws add about 0.1 to 0.15 s to each of the 14,600 fits at `n = 2000` that compute the nuisance reading, about 0.6 CPU-hours, and S1N's statistic-only draws (at most 40,000) at `n = 10^5` (chi-square, about 0.08 s each) add 0.25 CPU-hours. B2N's `n = 10^5` fits call `covariate_balance` only and never compute the nuisance reading. Budget 12 CPU-hours. P0: 500 + 2,000 + 1,500 fits, 20,000 redraw statistic-only draws for P0-d's rerun (two members, about 0.06 s each, 0.7 CPU-hours) plus 10,000 at `n = 10^5` (about 0.22 CPU-hours), 500 L1 refits for P0-c's rerun, the original 40,000 draws for the floor and 10,000 for
 P0-h (its LC draws use the cheap normal reference), 300 L2 fits with redraws for P0-f, and 6,000 oracle-learner fits at `n = 10^5` for the
 fallback (about 1 s each), about 3.7 CPU-hours; budget 5. Section 5.4: 4 CPU-hours. Total budget 21 CPU-hours, about 5.5 hours
 on 4 vCPU; it runs where `guide/studies.md` ("Where a study
@@ -1101,11 +1134,13 @@ The rule's family on those fits grows from 2 to 4 (their known or logistic prope
 fold, so both arms' members are tested), so the slope's critical value moves from 2.2414 to 2.4977.
 The property study (`tests/studies/calibration_slope_warning_properties.py`, 10,000 replicates per
 cell, `:44`; 5 `warning_rate` laws and 2 `power` laws, `calibration_slope_warning.py:119-126`) is
-regenerated in the X132 PR. Before the run, `read` (`:364`) records `report._family_size` and
+regenerated in the X132 PR. It has run: `f903dcba` at `12405ff5`, and all 11 cells pass. Its cells
+read only the family size, whose inverse-weight count is label-free eligibility (2.8). The rev 9
+change of reference leaves that count, and so every cell, unchanged, so no rerun is needed. Before the run, `read` (`:364`) records `report._family_size` and
 `rule_covers` (`:381-383`) uses it, so the `covered` column and the finding share one critical value.
 Expected: `warning_rate` cells lower (more conservative) and still pass,
 `fixed_band` controls unchanged (they read pooled slopes), `power` cells near 1. Cost: 70,000
-three-fold fits at `n = 2000`, about 0.5 CPU-hours at a measured 0.025 s per fit plus read (study review, N2); budget 4. The primaries (`replicates.parquet`)
+three-fold fits at `n = 2000`, about 0.5 CPU-hours at a measured 0.025 s per fit plus read (study review, N2); budget 4. With the redraws, `read` (`:362`) calling the full reading would add about 0.1 s per fit (about 2.3 CPU-hours in all). It passes `_weight_reading=False`, which keeps `_family_size` exact, so a future rerun costs what the first one did. The primaries (`replicates.parquet`)
 use 1.959964 and are not rerun. If a cell turns red, the red-cell rule applies and the plan's family
 decision (2.8) is not revisited to pass it.
 
