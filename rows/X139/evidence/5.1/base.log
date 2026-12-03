@@ -24,3 +24,9 @@ start continuous_time_longitudinal R=20
   warnings.warn(
 done continuous_time_longitudinal: 960 rows
 start continuous_survival_properties R=20
+done continuous_survival_properties: 120 rows
+start continuous_survival_causes_properties R=20
+done continuous_survival_causes_properties: 300 rows
+start continuous_survival_functionals_properties R=20
+done continuous_survival_functionals_properties: 60 rows
+start continuous_survival_concrete R=20
