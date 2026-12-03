@@ -23,3 +23,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 2026-12-03 00:50Z: extension runners hit cloud VM restarts about every 30 min (shards 1, 3, 4), killing 2.7 h parts. Added `--chunk` (parts of a divisor of 40; resume skips windows a finished part holds; draws seeded one by one, so no row changes) at cleverly-tmle 3cc13a0d7; told all six shards to merge it and relaunch with `--chunk 4`. Merging the extension: parts of 40 and of 4 load together (`load_rows`).
 - 03:06Z: extension shard 2 (600-799) done on `claude/x94-sd-ext-2` at 000c37e8 (four 40-draw parts, ten 4-draw parts).
 - 05:50Z: extension shard 6 (1400-1599) done on `claude/x94-sd-ext-6` at 65fe5cb7.
+- 06:50Z: extension shard 5 (1200-1399) done on `claude/x94-sd-ext-5` at 45c7b34f. Waiting on shards 1, 3, 4.
