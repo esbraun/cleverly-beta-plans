@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: PR A merged (tmle #992, 325bad18). PR B on `claude/x139-pr-b` head c6ae7384: main merged in and main's non-finite, infinite-jump and underflow-share changes ported into the blocked walk (262 targeted tests pass). The runner measures 0749ea70 (PR B's own change before the merge; the merge only brings main's code, so the equivalence base 564c2de8 vs 0749ea70 isolates PR B).
-- Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); results `claude/x139-equivalence-run` (PR A) and `claude/x139-pr-b-run` (PR B, runner creates).
-- Open PRs: none.
-- Running jobs: PR B runner (brief `runner-brief-B.md`, candidate 0749ea70), reports to this thread.
+- State: PR A merged (tmle #992). PR B on `claude/x139-pr-b` head a781ca20: main merged in with its refusals and underflow share ported; every plan 11.6 gate passes (`results-B.md`); review B3 READY AFTER FIXES (comments, a streamed-path test), fixed in a781ca20.
+- Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); results `claude/x139-equivalence-run` (PR A) and `claude/x139-pr-b-run` (PR B, f87d069f).
+- Open PRs: tmle PR B (to open), plans results PR.
+- Running jobs: none.
 - Open decisions: none. Eric 12-03: no new rows after this one.
-- Next step: read the runner's results against plan 11.6; register them; open PR B; close the row.
+- Next step: open PR B, merge on green, close the row.
 
 ## Log
 
@@ -27,3 +27,6 @@ One dated entry per step, newest last.
 - 2026-12-03: PR B B1-B8 implemented (tmle 7107cf3e..1207b1b9). B6 found and fixed: the dense walk held six node states (initial, rejected candidate and old direction kept alive), now four; a kept-block count smaller than a node's blocks walked that node whole at about four times the priced cost, now every node streams under a count; the `_prefix` censoring products were uncounted. Traced peaks at n 300 within 1.03-1.28x of the prediction (whole and streamed, p 2 and 50, block sizes 2^14, 2^17, default); kept-block price within bounds with a doubled-block mutation failing.
 - 2026-12-03: PR A opened as tmle #992 after the 5.1 second pass came back clean. Implementation review B1 REVISE: guard picked the dense walk in a band, no learner lock on block threads, cost statement missing; fixed in bafdd454; re-review B2 READY, minors in 0749ea70. Study review B FIX FIRST (compare skipped integer count columns: fixed and rerun, still clean; L2s barely streamed at 2 GiB: 0.25 GiB; L3 rate from walk_node time; traced and untraced runs split; run script with killed markers; integer-grid rounding).
 - 2026-12-03: PR A merged (#992). main merged into PR B (c6ae7384) with main's refusals and underflow share ported into the blocked walk; 262 targeted tests pass.
+
+- 2026-12-03: PR B runs (runner, `claude/x139-pr-b-run`): equivalence clean, L1 0.56-0.72x base, L2 completes where base refuses, L2s bitwise equal at 0.25 GiB, L3 rate 1.03x of L1, L5 completes. L4 and L3 traced peaks 1.2x over the guard were the harness's wrapper holding the initial fit; list handover (2fa1d7ae) and rerun put every peak under its prediction. Review B3 READY AFTER FIXES, fixed in a781ca20.
+
