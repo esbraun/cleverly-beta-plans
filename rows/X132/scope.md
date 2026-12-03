@@ -74,6 +74,11 @@ balance reading inside that family. What Part B adds is its own: the inverse-wei
 cumulative-product identity. If Eric moves the history test out of X130 Part C, it moves here
 whole, basis and family together.
 
+X132's inverse-weighted moments use a **sandwich reference**, not Part C's redraw null. Placing
+them inside Part C's family therefore puts one Bonferroni budget across two reference types. That
+is valid (Bonferroni needs only each p-value's own validity), and X132's plan must state it, with
+the family size counted over both kinds (X130 re-review C2).
+
 ## Scope of estimators
 
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the
