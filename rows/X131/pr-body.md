@@ -53,7 +53,8 @@ Read first: `src/cleverly/survival/_pit.py`, then `tests/unit/test_censored_pit.
   event and observed share ranges, so a descriptive reason states the covered range it misses
   (the point-treatment notebook's printed sentence follows).
 - `assess()`: the `nuisance_models` row adds both p-values and warns only on a licensed rejection;
-  a licensed non-rejection points to the evidence and caveats.
+  a licensed non-rejection reads "not rejected; see its scope_sentence and caveats" in its detail,
+  with no next step.
 - `plotting.calibration`: PIT panels (bins against the uniform line, merged groups shaded, p-value
   in the subtitle); `horizon=k` draws the risk table; `regimen=` and a bad `horizon=` refuse with
   `INVALID_DECLARATION`. The `_refuse_unread` refusal is removed and the matrix entries flip to
@@ -147,7 +148,8 @@ pytest (targeted, no full suite), all passing:
 - after the review remediation: every `*_registry.py`, the sensitivity, refutation, plotting-core, censored PIT, check-summaries and continuous-survival tests that read the covered-configuration sentence: 1,344 passed; the interval and asymmetric audit tests for this study and the screen's bookkeeping: 6 passed
 - `tests/canonical/property_differential.py -k survival-calibration-continuous`: 74 passed; the binding search binds 2 of 2 clauses
 - `test_check_summaries.py`, `test_registry.py`, `test_support_rows.py`, `test_test_tiers.py`, `test_inference_status_registry.py`, `test_refuter_calibration_continuous_survival_registry.py`, `test_docs_impact.py`: 1,070 passed
-- documentation (`api`, `links`, `prose`, `examples`, `capability_map`, `settings`, `test_docs_map.py`): 7,322 passed
+- documentation (`api`, `links`, `prose`, `examples`, `capability_map`, `settings`, `test_docs_map.py`): 7,297 passed
+- `test_documentation_runtime.py` (not slow): 322 passed, including both notebooks' stamp and reader-measure tests; `-k point-treatment-tmle -m slow`: 1 passed (the notebook was re-executed with `scripts/execute_notebook.py`)
 - `ruff format --check .`, `ruff check .`, `mypy`: clean; `sphinx-build -W --keep-going` (the `nox -s docs` command): succeeded
 
 Docs-waiver: docs/development/pull-requests.md: tests/tiers.py only lists two new study test modules in ONCE; no CI rule or tier changes

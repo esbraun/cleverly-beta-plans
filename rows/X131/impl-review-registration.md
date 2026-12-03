@@ -435,3 +435,22 @@ Targeted only.
 
 Pre-change checks were run in a throwaway worktree at `628f4134`, `41daf54bb0` and `45f3b059e4`,
 with the import pinned to that tree.
+
+## Re-review remediation
+
+On cleverly-tmle `be5cacc564` and `68eece33a9`.
+
+| finding | disposition | where |
+| --- | --- | --- |
+| B1 point-treatment stamp | adopted: re-executed with `scripts/execute_notebook.py`; outputs unchanged but the stamp; stamp test and `-k point-treatment-tmle -m slow` pass | `68eece33a9` |
+| B2 exact-event-times budget | adopted: the assessment paragraph shortened (the calibration sentence and the `nuisance_models` aside); the reader-measure test passes; the stamp test passes without re-execution (markdown only) | `68eece33a9` |
+| N1 assess hint | adopted: the pointer is in the detail ("not rejected; see its scope_sentence and caveats"); no next step; the test asserts `next_steps == ()` | `be5cacc564` |
+| N2 either-run wording | adopted: "Either of the two readings rejects in about 10% to 12% of draws on the true curves (O cells) and in 0.020 to 0.026 of correctly specified fitted curves" | `be5cacc564` |
+| N3 scope_sentence docstring | adopted: "like ... except that it is None when no verdict is licensed, and reason then carries the descriptive line" | `be5cacc564` |
+| N4 reason only on neutral | left: harmless today, as the re-review says | none |
+| N5 rewrap and qualifiers | adopted: one sentence per comparison; the paragraph split for the prose limit | `be5cacc564` |
+| N6 "but still below" | adopted | `be5cacc564` |
+| PR body | test list adds the runtime tests; the assess bullet updated; `docs_impact` PASS | `pr-body.md` |
+
+Checks: ruff, mypy clean; prose 25 passed; `test_documentation_runtime.py` (not slow) 322 passed;
+point-treatment slow test 1 passed; censored PIT and registry 87 passed; `sphinx-build -W` succeeded.
