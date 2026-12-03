@@ -1,0 +1,143 @@
+[
+ {
+  "study": "continuous_survival",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_causes",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_causes.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_causes.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_variance",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_variance.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_variance.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_functionals",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_functionals.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_functionals.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_bootstrap",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_bootstrap.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_bootstrap.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_bootstrap_cross_fitted",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_bootstrap_cross_fitted.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_bootstrap_cross_fitted.csv.gz"
+  ]
+ },
+ {
+  "study": "refuter_calibration_continuous_survival",
+  "missing": [
+   "/tmp/x139b/out/eq/base/refuter_calibration_continuous_survival.csv.gz",
+   "/tmp/x139b/out/eq/candidate/refuter_calibration_continuous_survival.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_time_longitudinal",
+  "rows": [
+   960,
+   960
+  ],
+  "worst_scaled_difference": {
+   "truth": 0.0,
+   "estimate": 1.7659375363689205e-14,
+   "inference_estimate": 1.7659375363689205e-14,
+   "std_error": 2.733273604393843e-15,
+   "ci_lower": 1.7659375363689205e-14,
+   "ci_upper": 1.7659375363689205e-14,
+   "initial_estimate": 4.147279544410832e-14,
+   "bounded_share": 0.0,
+   "variance_rel_sd": 5.639175015380981e-14,
+   "event_share": 0.0,
+   "past_cap_share": 0.0,
+   "reference_cap": 0.0,
+   "capped_truth": 0.0,
+   "mechanism_correct_estimate": 0.0,
+   "mechanism_correct_std_error": 0.0,
+   "mechanism_correct_covered": 0.0,
+   "mechanism_correct_initial": 0.0,
+   "mechanism_correct_cap": 0.0,
+   "mechanism_correct_reference_cap": 0.0,
+   "mechanism_correct_capped_truth": 0.0,
+   "mechanism_correct_error": 0.0,
+   "outcome_correct_estimate": 1.7976995213429963e-14,
+   "outcome_correct_std_error": 4.358475689804069e-16,
+   "outcome_correct_covered": 0.0,
+   "outcome_correct_initial": 1.3388399943539841e-14,
+   "outcome_correct_cap": 0.0,
+   "outcome_correct_reference_cap": 0.0,
+   "outcome_correct_capped_truth": 0.0,
+   "outcome_correct_error": 0.0,
+   "both_wrong_estimate": 0.0,
+   "both_wrong_std_error": 0.0,
+   "both_wrong_covered": 0.0,
+   "both_wrong_initial": 0.0,
+   "both_wrong_cap": 0.0,
+   "both_wrong_reference_cap": 0.0,
+   "both_wrong_capped_truth": 0.0,
+   "both_wrong_error": 0.0,
+   "ltmle_daily_estimate": 0.0,
+   "ltmle_daily_std_error": 0.0,
+   "ltmle_daily_covered": 0.0,
+   "ltmle_daily_initial": 0.0,
+   "ltmle_daily_cap": 0.0,
+   "ltmle_daily_reference_cap": 0.0,
+   "ltmle_daily_capped_truth": 0.0,
+   "ltmle_daily_error": 0.0
+  },
+  "exceeding_1e-8": {},
+  "flips": [],
+  "regenerate": false
+ },
+ {
+  "study": "continuous_survival_properties",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_properties.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_causes_properties",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_causes_properties.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_causes_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_functionals_properties",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_functionals_properties.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_functionals_properties.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_concrete",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_concrete.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_concrete.csv.gz"
+  ]
+ },
+ {
+  "study": "continuous_survival_bootstrap_screen",
+  "missing": [
+   "/tmp/x139b/out/eq/base/continuous_survival_bootstrap_screen.csv.gz",
+   "/tmp/x139b/out/eq/candidate/continuous_survival_bootstrap_screen.csv.gz"
+  ]
+ }
+]

@@ -26,3 +26,5 @@ start L2-base 17:50:16
 {"cell": "L2", "status": "refused", "wall_s": 0.041763575000004494, "traced_peak": null, "predicted": null, "resident": null}
 exit L2-base 0 17:50:18
 start L5-cand 17:50:18
+{"cell": "L5", "status": "ok", "wall_s": 833.6913470019999, "traced_peak": null, "predicted": 5111188000, "resident": null}
+exit L5-cand 0 18:04:19
