@@ -20,3 +20,5 @@ skip continuous_survival_bootstrap_cross_fitted (written)
 start refuter_calibration_continuous_survival R=20
 done refuter_calibration_continuous_survival: 80 rows
 start continuous_time_longitudinal R=20
+/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/joblib/externals/loky/process_executor.py:787: UserWarning: A worker stopped while some jobs were given to the executor. This can be caused by a too short worker timeout or by a memory leak.
+  warnings.warn(
