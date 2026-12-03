@@ -6,9 +6,10 @@ result.
 
 **Placement.** Local, on the laptop: R packages cannot be installed in the cloud. Blocks nothing
 (R comparator runs never block a row); queued behind any other local work. Estimated cost about 47
-local CPU-h of R (2,000 `ipsi` calls at about 85 s, `timing.csv`) plus a few CPU-h of Python input
-building (no subject refit). Wall about 4 to 8 h. **Stop rule: 80 local CPU-h.** Under the 24 h
-laptop cap.
+local CPU-h of R at the brief's first estimate (85 s per call); the smoke (2026-12-03, ckpt 15a6c56e)
+measured about 154 s per scenario-replicate (209 s at five folds), about 86 CPU-h, about 6 h wall on
+14 workers. **Stop rule: 120 local CPU-h** (raised from 80 by the X135 thread after the smoke, to
+pair every declared replicate rather than stop short). Under the 24 h laptop cap.
 
 **What it is.** A reference-only run (X59 machinery): it keeps the committed Python rows of
 `tests/canonical/npcausal_longitudinal_incremental/`, re-draws each replicate of `ipsi_folds_2` and
@@ -54,18 +55,21 @@ workers it ran from the log's `calibration:` and `fitting N samples on W cores` 
 mutation smoke is expected to exit non-zero with failed parity rows. Read from each `parity.csv`
 (columns `quantity`, `scenario`, `estimand`, `max_abs_difference`), estimate rows only:
 
-- **none**: exit 0 and every G1 row's `max_abs_difference` at or below 1e-6. Report the largest per
+- **none**: every G1 row's `max_abs_difference` at or below 1e-6. The exit code is 1 at a
+  two-replicate prefix (the performance, paired-similarity and reference-validity gates cannot pass
+  on two replicates); only the G1 rows are read. Report the largest per
   quantity; any above 1e-10 is reported too (the record reads it as a red row) but does not stop
   stage 2. Any above 1e-6: stop and report the rows and the log tail.
 - **moved_folds**: in each scenario, at least one `estimate` row at or above 1e-5 (probe 3.0e-5 to
   1.3e-4 on the tilted estimands; the natural course does not move).
-- **swapped_history**: every `estimate` row of `ey_regimen[odds x0.5]`, `ey_regimen[odds x2]` and
+- **swapped_history**: stopping at the driver's join-guard screen (coverage 0 on a tilted row)
+  counts as detection, as it does for X91 and X7; otherwise every `estimate` row of `ey_regimen[odds x0.5]`, `ey_regimen[odds x2]` and
   both `ate_regimen` estimands at or above 1e-5 (probe 0.080 to 0.094).
 
 A mutation that does not reach its reading, or stops on a screen instead of writing `parity.csv`:
 stop and report. Also report the R seconds per scenario-replicate from the plain smoke log, the
 peak memory per R worker (container peak / workers), and the projected stage 2 CPU-h (seconds times
-2,000 / 3600). If the projection exceeds 80 CPU-h, stop and report.
+2,000 / 3600). If the projection exceeds 120 CPU-h, stop and report.
 
 **Workers for stage 2.** `W = min(J, floor(22000 / peak MB per worker))` (the 24 GB Docker VM less
 2 GB). Report `W`.
@@ -78,6 +82,9 @@ memory and `W`. If all three pass, go on to stage 2 without waiting.
 
 ## Stage 2: declared reference-only run
 
+The smoke passed under these readings (ckpt 15a6c56e; `W` = 14 from 778 MiB per worker): start
+stage 2 with `W=14`.
+
 Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X19_MUTATION` unset (or `none`).
 
 ```
@@ -85,7 +92,7 @@ Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X19_MUTATION` unset (or
 ```
 
 - **Budget.** At the first progress line past 10% of the 2,000 scenario-replicates, project the
-  total as elapsed CPU-h (wall hours times `W`) divided by the completed share. Above 80 CPU-h:
+  total as elapsed CPU-h (wall hours times `W`) divided by the completed share. Above 120 CPU-h:
   stop the run (Ctrl-C, then `docker ps -q --filter ancestor=cleverly-npcausal:0.1.0-56a5ac1 |
   xargs -r docker rm -f`) and report the projection and the log tail. Do not relaunch without the
   X135 thread.
