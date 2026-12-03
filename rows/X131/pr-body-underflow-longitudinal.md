@@ -104,9 +104,13 @@ directory.
 * **A/B replay at rtol 0**, `tests/studies/continuous_longitudinal_underflow_replay.py`. The base
   side ran from an export of `628f41347` with the module copied in. Its keys are 40 replicates
   spread over each primary cell, plus `mechanism_correct`, `outcome_correct` and `both_wrong` in
-  10 `day_cf` replicates each, for 110 fits. Result: REPLAY_RESULT. Committed output:
-  `tests/studies/continuous_longitudinal_underflow_replay/` (`rows.csv`, `probe.csv`, `meta.json`
-  per side).
+  10 `day_cf` replicates each, for 110 fits. Result: **all 110 fits identical** in every estimate and standard error, none failing, and 0
+  deep cells and 0 deep bins on both sides. The smallest positive node survival read was 2.4e-12
+  (`cont_cf` r902). The probe read no evaluation in 9 fits on one side or the other, but every
+  fit is probed on at least one side, and the two sides are bit-identical. Wall time was 2,550 s
+  on 3 workers (base) and 1,700 s on 4 (branch). The output (`rows.csv`, `probe.csv` and
+  `meta.json` per side, plus the comparison) is in the plans repo under
+  `rows/X131/replay-longitudinal/`.
 * **Expected and observed:** no committed key moves, so no study is regenerated and no hash is
   rewritten.
 
@@ -116,5 +120,18 @@ copy carries the same settings and fits the same.
 
 ### Checks run
 
-TEST_RESULTS
+These were run on the branch with targeted tests, not the full suite:
+
+* `pytest tests/unit/test_continuous_longitudinal_underflow.py`: 20 passed (the engine tests take
+  about 85 s).
+* `pytest tests/unit/test_continuous_longitudinal_exact.py tests/unit/test_continuous_longitudinal.py`,
+  including the X70 agreement and guard tests: 106 passed.
+* `pytest tests/unit/test_continuous_longitudinal_design.py tests/unit/test_continuous_longitudinal_shards.py tests/unit/test_continuous_survival_underflow.py tests/unit/test_hazard_time_varying.py tests/unit/test_documentation_api.py`:
+  481 passed.
+* `pytest tests/unit/test_cox_clone.py tests/unit/test_cox_entry.py tests/unit/test_cox_blocks.py tests/unit/test_continuous_survival_concrete.py`:
+  65 passed. The planned-fits continuous preview and the variance class test: 5 passed.
+* `ruff check .` and `ruff format --check .`: clean. `mypy`: no issues in 329 files.
+* `python -m tests.prose --update`: no new findings. `sphinx-build -W --keep-going -b html docs`
+  (as `nox -s docs` runs it, from the shared environment): build succeeded.
+* `python -m tests.docs_impact --worktree --body-file` this body: PASS.
 
