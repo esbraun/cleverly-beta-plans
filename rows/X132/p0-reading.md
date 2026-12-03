@@ -28,7 +28,7 @@ reference for a sum of heavy-tailed group moments, not a small-group effect.
 | P0-a | L1 interaction 0.8 | mean slope 0.997; slope-rule rate 0.000 | passes |
 | P0-b | 0.8 | population gap 1.570 at floor 10 (2.915 at floor 5), ≥ 0.25; the lowest group has the largest `\|z\|` in 0.998 of fits | passes |
 | P0-c | 0.8 | `propensity[1]` at `0.0125`: 0.996; arm 0: 0.964; any finding 0.996; unweighted residual 0.962 (chi-square reference) | passes; rerun under the new reference |
-| P0-e | `σ_b = 2` | cross term dropped, rejection at 0.05: 0.203 (lower bound 0.183), at least 0.15; clustered size 0.0545 at 0.05 (upper bound 0.0675), 0.009 at `0.0125`; no non-PSD member | passes |
+| P0-e | `σ_b = 2` | cross term dropped, rejection at 0.05: 0.203 (lower bound 0.183), at least 0.15; clustered size 0.0545 at 0.05 (upper bound 0.0675); member level at `0.0125`: 0.0090 at `σ_b = 2` (upper bound 0.0152), 0.0140 at 2.5 (0.0214), 0.0125 at 3 (0.0196); no non-PSD member on LC | passes |
 
 Rungs 1.0 and 1.2 and `σ_b` 2.5 and 3 also pass. The first passing rung is chosen: L1 0.8 and
 `σ_b = 2`.
@@ -85,3 +85,15 @@ rejections at `0.0125`, with rates at 0.05 in brackets.
   statistic and its reference is still a valid test. New cell S1N gates the large-call fallback at
   `n = 10^5` (R = 5,000).
 - 9: Q4 is rewritten.
+
+## Rev 10 addendum (plan review 9)
+
+- The redraw keeps its exactness, with a cost model taken from timing: about 5.5 ns per drawn
+  indicator, and its own cap `_IW_DRAW_CAP = 2 · 10^9` with a `B` reduction to `200 m`.
+- The battery cost is accepted in writing: about 2.2 s at `n = 10^5` and 11 s at `n = 10^6`,
+  computed once per result and cached.
+- `nuisance_models()` stays argument-free and resolves the fit's seed. Only
+  `inverse_weight_calibration` takes `random_state=` and `draws=`.
+- The large-call chi-square fallback is gated at the member level on L1 (S1N). The clustered
+  chi-square's member-level rate is disclosed (all three LC rungs above) rather than gated, because
+  a gate at R = 3,200 would pass with probability only 0.66 at an exact rate.
