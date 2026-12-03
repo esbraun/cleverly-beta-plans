@@ -111,6 +111,20 @@ as endpoint-gated and recomputes each row's verdict from its own rejection count
 study's Wilson gates. `tests/unit/test_censored_pit.py`: the cross-fitted fixture (five folds,
 n = 600) now reads the registered rows' "covered ... differs on" sentence instead of the bare
 descriptive one. `tests/tiers.py` lists the new registry test in `ONCE`.
+`tests/unit/test_check_summaries.py` names the observed-share axis in `AXIS_WORDS`.
+`tests/studies/evidence/interval_audit.py` silences numpy's overflow warning in the logit
+interval, which a p-value estimate near 0 raises; the screen's readings are unchanged.
+
+**Property differential.** Registration makes the study a subject of the property differential.
+`summarize_properties` counted rejections from the per-fit record's p-values, which no
+perturbation moves, so the subject failed `test_the_perturbations_reach_a_threshold` and its rule
+(which reads the summary's rejection rate) disagreed under `se_low`. The summary now counts the
+replication rows' `rejected`, which the fit sets from the same p-value by the same rule, through
+`reading_verdict`, which `gate_verdicts` now also calls. On the committed rows every verdict
+equals `properties.csv` and `gates.csv` (a new design test checks this, with a flipped-`rejected`
+mutation control). The edit is result-neutral and declared in
+`tests/canonical/provenance-revisions.md`; the manifest keeps the hash of the module that ran.
+`clause-bindings.csv` binds the power clause by `se_low` and the size clause by `rejection/0.1`.
 
 **What did not move.** No estimate, standard error, support label or other study artifact: the
 new record arrays are read by no estimator path, and the registration adds verdict rows only.
@@ -118,7 +132,13 @@ new record arrays are read by no estimator path, and the registration adds verdi
 **Studies.** `survival-calibration-continuous`: declared run at `3e63b5b1`, recorded at
 `41daf54b`. Regeneration: `uv run --extra dev python -m tests.canonical.survival_calibration_continuous.regenerate --output <scratch>` (sharded, two runners). No other registered study evaluates the changed path.
 
-pytest (targeted, no full suite): RESULTS
+pytest (targeted, no full suite), all passing:
+- `test_survival_calibration_continuous_design.py`, `..._registry.py`, `test_censored_pit.py`, `test_study_provenance.py`: 361 passed
+- `test_method_evidence.py -k "TestPropertyDifferential or survival-calibration-continuous"`: 64 passed, 15 skipped (the study declares no comparator); the per-study selection and the 42 unparametrized tests passed earlier in the branch
+- `tests/canonical/property_differential.py -k survival-calibration-continuous`: 74 passed; the binding search binds 2 of 2 clauses
+- `test_check_summaries.py`, `test_registry.py`, `test_support_rows.py`, `test_test_tiers.py`, `test_inference_status_registry.py`, `test_refuter_calibration_continuous_survival_registry.py`, `test_docs_impact.py`: 1,070 passed
+- documentation (`api`, `links`, `prose`, `examples`, `capability_map`, `settings`, `test_docs_map.py`): 7,322 passed
+- `ruff format --check .`, `ruff check .`, `mypy`: clean; `sphinx-build -W --keep-going` (the `nox -s docs` command): succeeded
 
 Docs-waiver: docs/development/pull-requests.md: tests/tiers.py only lists two new study test modules in ONCE; no CI rule or tier changes
 Docs-waiver: docs/development/testing-strategy.md: tests/tiers.py only lists two new study test modules in ONCE, as the existing rule requires
