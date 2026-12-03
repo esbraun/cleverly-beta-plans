@@ -24,3 +24,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 03:06Z: extension shard 2 (600-799) done on `claude/x94-sd-ext-2` at 000c37e8 (four 40-draw parts, ten 4-draw parts).
 - 05:50Z: extension shard 6 (1400-1599) done on `claude/x94-sd-ext-6` at 65fe5cb7.
 - 06:50Z: extension shard 5 (1200-1399) done on `claude/x94-sd-ext-5` at 45c7b34f. Waiting on shards 1, 3, 4.
+- 07:08Z: extension shard 1 (400-599) done on `claude/x94-sd-ext-1` at a290426f. Waiting on shards 3, 4.
