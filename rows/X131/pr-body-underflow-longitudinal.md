@@ -154,6 +154,11 @@ These were run on the branch with targeted tests, not the full suite:
 * `python -m tests.docs_impact --worktree --body-file` this body: PASS.
 
 
+## Shared-test edits found in CI
+
+- `tests/unit/test_refusal_codes.py`: `BUILTIN_ALLOWED` gains the hazard-learner rebuild's `TypeError` (a user subclass that does not store an `__init__` argument under its own name is a malformed learner, not a declined composition). The stale-entry check pins it to the raise.
+- `tests/unit/test_remainder_mediation.py`: the IPSI g-tilt test failed on 3.11 where one block's bias is rounding (1e-17), so bias / t^2 is noise. A block whose bias stays below 1e-13 at every step counts as second order; the other blocks' biases are 1e-10 or more, so the check still fails a first-order bias. No threshold on a real bias moved.
+
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 https://claude.ai/code/session_015s36Cjgw2fWw4kBSEtCUVq
