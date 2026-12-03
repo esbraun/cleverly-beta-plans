@@ -115,3 +115,19 @@ One dated entry per step, newest last.
   - The two-phase reference carries an O(1/m) rounding shift; design I's is exact.
 
   Next: the coordinator opens the plans PR.
+
+## 12-03: Part C declared run restarted (bounds fix)
+
+Shard 1 of the first declared run (code 1fa0486e3) stopped at 2,666 of 13,560 keys when an LM draw
+hit the outcome-bound guard ("LM seed 1574336392 drew an outcome outside q_bounds (-15.0, 15.0)").
+That is a law defect. LM's Y has SD 2.94, so +/-15 sits about 5 SD out, and a 4,000-row data set
+reaches it with probability about 1/700. LC's +/-12 was also thin, at about 2e-9 per row. Commit
+b31ed819 widens LM to +/-25 and LC to +/-20, both below 1e-15 per row. It changes nothing else
+except T4a's witness threshold, a scaled-unit gap that went from 1e-3 to 1e-4. The targeted
+longitudinal unit and design tests pass (151).
+
+The change moves every fit, so all four shards restart from scratch under runner-brief-C revision
+2: branches -c-run2-base and -c-run2-1..4, output /tmp/lal2-shard-K. The old -c-run-1 checkpoints
+(0e860c6f) are kept as the record of the stopped run and are not merged. The pilot's declared
+values stay as they are. The wider bound only rescales Y before the logistic fluctuation, the
+slope readings are scale-free, and no gate reads Y on its own scale.
