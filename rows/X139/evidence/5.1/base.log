@@ -9,3 +9,12 @@ done continuous_survival_functionals: 500 rows
 start continuous_survival_bootstrap R=5
 done continuous_survival_bootstrap: 60 rows
 start continuous_survival_bootstrap_cross_fitted R=5
+done continuous_survival_bootstrap_cross_fitted: 90 rows
+start refuter_calibration_continuous_survival R=20
+skip continuous_survival (written)
+skip continuous_survival_causes (written)
+skip continuous_survival_variance (written)
+skip continuous_survival_functionals (written)
+skip continuous_survival_bootstrap (written)
+skip continuous_survival_bootstrap_cross_fitted (written)
+start refuter_calibration_continuous_survival R=20
