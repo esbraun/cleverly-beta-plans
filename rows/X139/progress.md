@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: PR A on cleverly-tmle `claude/project-thread-fq426a` (head 564c2de8), reviews A-A4 done, K1-K6 pass, 5.1 first pass clean. PR B implemented on cleverly-tmle `claude/x139-pr-b` (head 1207b1b9): B1 grid hazards, B2 streamed nodes, B5 blocked retention, B6 guard, B7 freed node state, B8 docs. 532 targeted tests pass (continuous longitudinal modules, stream, grid, refusals, memory). Implementation review B1 running (writes `impl-review-B1.md`).
-- Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); runner results branch `claude/x139-equivalence-run` (plans).
-- Open PRs: none on cleverly-tmle (PR A opens after the 5.1 second pass; PR B after its studies).
-- Running jobs: 5.1 second candidate pass at ed99e875 (runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL9Sw7B57aYhRgDf2uDC8vsto; writes `evidence/5.1/candidate-ed99e875/`, `compare-ed99e875.json`).
+- State: PR A is tmle PR #992 (branch `claude/project-thread-fq426a`); CI on 564c2de8 failed one prose check (paragraph length), fixed in local commit dad50738 in the PR A worktree, pushed once the remaining shards finish. PR B on `claude/x139-pr-b` head 0749ea70: reviews B1 (REVISE) remediated, B2 READY (its minors fixed). Study review B FIX FIRST: all findings fixed (compare now checks integer counts, rerun on PR A's CSVs still clean: `evidence/5.1-recheck/`; L2s budget 0.25 GiB; run script `evidence/pr-b/run_b.sh`).
+- Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); results `claude/x139-equivalence-run` (PR A) and `claude/x139-pr-b-run` (PR B, runner creates).
+- Open PRs: tmle #992.
+- Running jobs: PR B runner requested from the coordinator (brief `runner-brief-B.md`, candidate 0749ea70).
 - Open decisions: none. Eric 12-03: no new rows after this one.
-- Next step: remediate review B1; write PR B's equivalence brief (5.1-style on the ContinuousLongitudinalTMLE studies, base = PR A merge) and L1-L5 perf cells, design review, runner; open PR A when compare-ed99e875.json is clean.
+- Next step: merge #992 on green; merge main into `claude/x139-pr-b`; read the runner's results against plan 11.6; open PR B.
 
 ## Log
 
@@ -25,3 +25,4 @@ One dated entry per step, newest last.
 - 2026-12-03: Review A3 remediated and GIL-bound Cox calls fixed (cleverly-tmle ed99e875; SciPy dsyrk wrapper copy and axis-0 cumsum held the GIL). K5 now passes: nuisance stage 2.69x, 2.53x, 3.08x; Cox-only stage 2.03-2.28x (was 1.35-1.64x); whole fit bitwise identical at n_jobs 1 and 4. 5.1 candidate moves to ed99e875.
 - 2026-12-03: 5.1 first pass: no study regenerates. PR B exploration and walk design committed; plan rev 3 -> 3.1 -> 3.2 after plan review 4 (B3 prefix-sum score and B4 windows dropped; B2 streamed nodes on the C2 walker pattern).
 - 2026-12-03: PR B B1-B8 implemented (tmle 7107cf3e..1207b1b9). B6 found and fixed: the dense walk held six node states (initial, rejected candidate and old direction kept alive), now four; a kept-block count smaller than a node's blocks walked that node whole at about four times the priced cost, now every node streams under a count; the `_prefix` censoring products were uncounted. Traced peaks at n 300 within 1.03-1.28x of the prediction (whole and streamed, p 2 and 50, block sizes 2^14, 2^17, default); kept-block price within bounds with a doubled-block mutation failing.
+- 2026-12-03: PR A opened as tmle #992 after the 5.1 second pass came back clean. Implementation review B1 REVISE: guard picked the dense walk in a band, no learner lock on block threads, cost statement missing; fixed in bafdd454; re-review B2 READY, minors in 0749ea70. Study review B FIX FIRST (compare skipped integer count columns: fixed and rerun, still clean; L2s barely streamed at 2 GiB: 0.25 GiB; L3 rate from walk_node time; traced and untraced runs split; run script with killed markers; integer-grid rounding).
