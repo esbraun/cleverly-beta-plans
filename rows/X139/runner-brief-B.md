@@ -15,10 +15,18 @@ when done or blocked.
   `rows/X139/evidence/pr-b/perf_b.py` and `rows/X139/evidence/pr-b/run_b.sh` on branch
   `claude/project-thread-fq426a`.
 
-## Setup (cloud runner, 4 vCPU; check `free -g` shows at least 16 GiB, else report and stop)
+## Setup (cloud runner, 4 vCPU, 15.7 GiB)
+
+Memory: no cell needs more than about 6 GiB predicted (L2 walked whole 5.9 GiB; L5 is capped at
+an 8 GiB budget and predicted 5.1 GiB whole), so the machine holds one large cell beside the
+equivalence run. `run_b.sh side` runs its cells one after another, never two at once. Check
+`free -g` shows at least 15 GiB total, else report and stop.
+
+If `~/cleverly-tmle/.venv` does not exist, create it first (one time, a few minutes):
+`cd ~/cleverly-tmle && uv sync --extra dev --extra study` (docs/development/testing-strategy.md).
 
 ```bash
-cd ~/cleverly-tmle
+cd ~/cleverly-tmle   # the venv above lives here
 git fetch origin claude/project-thread-fq426a claude/x139-pr-b
 git worktree add --detach /tmp/x139b/base 564c2de8
 git worktree add --detach /tmp/x139b/cand 0749ea70
