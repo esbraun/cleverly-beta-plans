@@ -1,0 +1,1 @@
+{"cell": "K2", "n": 100000, "q": 1, "jobs": 1, "seconds": 1.72953534699991, "stages": {"data": 1.5030845109995425, "fit": 0.22589086600055452}, "maxrss_kib": 238512, "converged": false, "coef_head": [-0.38445493677570974], "tree": "/tmp/claude-0/wt-base"}

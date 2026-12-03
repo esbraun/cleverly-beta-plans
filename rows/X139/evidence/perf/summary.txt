@@ -1,0 +1,37 @@
+K1 n=100000 q=201
+  base jobs=1: s [434.236, 439.564, 453.630] fit traced peak 1054 MiB max RSS 1516 MiB
+  cand jobs=1: s [2.836, 3.952, 3.059] fit traced peak 376 MiB max RSS 858 MiB
+  paired base/cand ratios [153.1, 111.2, 148.3]; worst 111.2x
+  hazards max relative difference 1.40e-15
+K1 n=20000 q=101
+  base jobs=1: s [18.019, 20.204, 19.193, 20.185, 19.245] fit traced peak 162 MiB max RSS 506 MiB
+  cand jobs=1: s [0.307, 0.372, 0.566, 0.283, 0.426] fit traced peak 57 MiB max RSS 376 MiB
+  paired base/cand ratios [58.6, 54.3, 33.9, 71.4, 45.2]; worst 33.9x
+  hazards max relative difference 8.35e-16
+K1 n=5000 q=301
+  base jobs=1: s [35.822, 30.548, 29.903, 36.453, 33.675] fit traced peak 121 MiB max RSS 454 MiB
+  cand jobs=1: s [0.277, 0.212, 0.213, 0.317, 0.324] fit traced peak 42 MiB max RSS 359 MiB
+  paired base/cand ratios [129.3, 144.2, 140.4, 115.2, 103.8]; worst 103.8x
+  hazards max relative difference 1.42e-15
+K1b n=1000000 q=101
+  cand jobs=1: s [19.019] max RSS 2829 MiB
+K1b n=300000 q=501
+  cand jobs=1: s [26.223] fit traced peak 2572 MiB max RSS 4074 MiB
+K2 n=100000 q=1
+  base jobs=1: s [0.189, 0.209, 0.188, 0.211, 0.226] fit traced peak 9 MiB max RSS 315 MiB
+  cand jobs=1: s [0.057, 0.060, 0.057, 0.059, 0.046] fit traced peak 10 MiB max RSS 318 MiB
+  paired base/cand ratios [3.3, 3.5, 3.3, 3.6, 4.9]; worst 3.3x
+  hazards max relative difference 2.26e-07
+K2 n=1000 q=5
+  base jobs=1: s [0.002, 0.001, 0.002, 0.002, 0.001] fit traced peak 0 MiB max RSS 304 MiB
+  cand jobs=1: s [0.002, 0.002, 0.002, 0.003, 0.002] fit traced peak 0 MiB max RSS 304 MiB
+  paired base/cand ratios [0.9, 0.8, 0.8, 0.4, 0.8]; worst 0.4x
+  hazards max relative difference 1.98e-16
+K3 n=2000 q=50
+  base jobs=1: s [183.838, 161.055, 172.233, 183.990, 173.038] fit traced peak 122 MiB max RSS 458 MiB
+  cand jobs=1: s [6.317, 6.007, 6.843, 6.151, 6.208] fit traced peak 7 MiB max RSS 322 MiB
+  paired base/cand ratios [29.1, 26.8, 25.2, 29.9, 27.9]; worst 25.2x
+K5 n=10000 q=50
+  cand jobs=1: s [34.495, 29.327, 24.931] max RSS 283 MiB
+  cand jobs=4: s [13.676, 12.724, 12.551] max RSS 357 MiB
+  n_jobs 1 / 4 ratios [2.52, 2.3, 1.99]; worst 1.99x

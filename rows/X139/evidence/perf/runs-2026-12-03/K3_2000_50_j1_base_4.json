@@ -1,0 +1,1 @@
+{"cell": "K3", "n": 2000, "q": 50, "jobs": 1, "seconds": 174.7457122900014, "stages": {"data": 1.7076130400000693, "nuisance": 173.03786102699996}, "maxrss_kib": 383988, "tree": "/tmp/claude-0/wt-base"}

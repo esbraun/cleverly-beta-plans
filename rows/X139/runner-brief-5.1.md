@@ -7,7 +7,7 @@ when done or blocked.
 ## Commits
 
 - base: cleverly-tmle `628f4134` (main before X139)
-- candidate: cleverly-tmle `d6cbd7b2` (branch `claude/project-thread-fq426a`)
+- candidate: cleverly-tmle `b2072995` (first pass), then `ed99e875` (second pass, `--out /tmp/x139/out/candidate-ed99e875`; results under `evidence/5.1/candidate-ed99e875/`; compare base vs it into `compare-ed99e875.json`)
 - script: cleverly-beta-plans `rows/X139/evidence/equivalence.py` on branch
   `claude/project-thread-fq426a` (fetch that branch; the file is not on plans main yet)
 
@@ -17,7 +17,7 @@ when done or blocked.
 cd ~/cleverly-tmle            # the repository checkout; its .venv has cleverly[dev]
 git fetch origin main claude/project-thread-fq426a
 git worktree add --detach /tmp/x139/base 628f4134
-git worktree add --detach /tmp/x139/cand d6cbd7b2
+git worktree add --detach /tmp/x139/cand b2072995
 # The editable install points at the main checkout; PYTHONPATH below wins over its .pth entry.
 # Each worktree needs the generated version file:
 for arm in base cand; do cp src/cleverly/_version.py /tmp/x139/$arm/src/cleverly/; done

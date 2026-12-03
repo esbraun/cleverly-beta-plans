@@ -60,6 +60,15 @@ def run_one(cell: str, n: int, q: int, trace: bool, out: Path, jobs: int) -> Non
 
         tracemalloc.start()
     stages: dict[str, float] = {}
+    held = [0]
+
+    def mark() -> None:
+        # The fit's own peak: traced memory above what is held when it starts (the imports
+        # and the data are not the fit's).
+        if trace:
+            held[0] = tracemalloc.get_traced_memory()[0]
+            tracemalloc.reset_peak()
+
     t0 = time.perf_counter()
     if cell in ("K1", "K1b", "K2"):
         from cleverly.survival import CoxHazard
@@ -67,9 +76,11 @@ def run_one(cell: str, n: int, q: int, trace: bool, out: Path, jobs: int) -> Non
         X, tt, d = _cox_data(n, q)
         stages["data"] = time.perf_counter() - t0
         terms = "treatment" if cell == "K2" else "main"
+        mark()
         start = time.perf_counter()
         model = CoxHazard(terms).fit(X, tt, d)
         stages["fit"] = time.perf_counter() - start
+        fit_peak = tracemalloc.get_traced_memory()[1] - held[0] if trace else None
         grid = np.linspace(0.0, float(np.nanmax(model.baseline_times_)), 9)
         check = np.asarray(model.cumulative_hazard(X[:50], grid))
         extra = {"converged": bool(model.converged_), "coef_head": model.coef_[:3].tolist()}
@@ -88,10 +99,13 @@ def run_one(cell: str, n: int, q: int, trace: bool, out: Path, jobs: int) -> Non
         est = ContinuousSurvivalTMLE([1.0, 2.0], random_state=1, n_jobs=jobs)
         hazards = engine.InitialHazards
         marks: dict[str, float] = {}
+        mark()
         start = time.perf_counter()
 
         def stop(*args, **kwargs):
             marks["nuisance"] = time.perf_counter() - start
+            if trace:
+                marks["peak"] = tracemalloc.get_traced_memory()[1] - held[0]
             raise _Stop()
 
         class _Stop(Exception):
@@ -105,6 +119,7 @@ def run_one(cell: str, n: int, q: int, trace: bool, out: Path, jobs: int) -> Non
         finally:
             engine.InitialHazards = hazards
         stages["nuisance"] = marks["nuisance"]
+        fit_peak = marks.get("peak")
         check = np.zeros(1)
         extra = {}
     else:
@@ -116,6 +131,7 @@ def run_one(cell: str, n: int, q: int, trace: bool, out: Path, jobs: int) -> Non
     }
     if trace:
         record["traced_peak"] = tracemalloc.get_traced_memory()[1]
+        record["fit_traced_peak"] = fit_peak
     import cleverly
 
     record["tree"] = str(Path(cleverly.__file__).parents[2])

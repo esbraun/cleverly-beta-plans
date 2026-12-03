@@ -1,0 +1,1 @@
+{"cell": "K5", "n": 10000, "q": 50, "jobs": 1, "seconds": 37.280202571999325, "stages": {"data": 2.784627389999514, "nuisance": 34.4951418820001}, "maxrss_kib": 289416, "tree": "/tmp/claude-0/wt-k5"}
