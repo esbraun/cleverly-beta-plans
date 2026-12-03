@@ -292,3 +292,146 @@ Remediated on cleverly-tmle `claude/project-thread-p97afc` in `e14634799b`, `350
 Checks after remediation: ruff format and check, mypy clean; prose 25 passed; documentation tests
 7,297 passed; `sphinx-build -W --keep-going` succeeded; censored PIT and registry 86 passed;
 sentence readers 1,344 passed; targeted audit tests 6 passed.
+
+## Re-review
+
+This re-review covers cleverly-tmle `e14634799b`, `3509a5df43`, `4d6ec67734` and `2a25b2b95c`,
+checked at `2a25b2b95c` against the Remediation table above (plans `3db146d7`).
+
+### Verdict
+
+**Fix first.** Every finding of the first review is resolved, and the new code is sound. Two
+documentation-runtime tests in the fast suite fail at HEAD, though, and either one fails the
+`tests` check on the PR. Both are mechanical fixes, and neither needs a rerun.
+
+### New blockers
+
+**B1. The point-treatment notebook's execution stamp is broken.**
+`docs/examples/point-treatment-tmle.ipynb:1470`. `4d6ec67734` edited a stored output (the
+`msm_bound_limit` descriptive sentence) by hand, so
+`test_every_notebook_has_an_internally_consistent_execution_artifact[docs/examples/point-treatment-tmle.ipynb]`
+fails: the stored `execution_payload_sha256` is `79a8efe6...` and the computed one is
+`c96dc2bf...`.
+
+The edited text itself is right: it equals `describe()` for that row at HEAD (checked). Re-execute
+the notebook with `python scripts/execute_notebook.py docs/examples/point-treatment-tmle.ipynb`
+rather than restamping by hand. Then run
+`pytest -q tests/unit/test_documentation_runtime.py -k point-treatment-tmle -m slow`, as CLAUDE.md
+asks after a notebook change.
+
+**B2. The exact-event-times tutorial is over its main-path word budget.**
+`test_every_notebook_passes_the_gated_reader_measures[docs/examples/exact-event-times.ipynb]`
+fails with 2,023 main-path words against a budget of 2,000. The count over the branch's history:
+
+| commit | main-path words | test |
+| --- | --- | --- |
+| main (628f4134) | 2,000 or fewer | passes |
+| `41daf54bb0` (earlier Part A commits) | 2,006 | fails |
+| `45f3b059e4` | 2,016 | fails |
+| `2a25b2b95c` (nit 3's longer sentence) | 2,023 | fails |
+
+My first review missed this, because I ran the documentation links and prose tests but not this
+one. Trim the assessment paragraph at `:698-702`. For example: "`cleverly.plotting.calibration(result)`
+draws that check; with 1,000 patients, below the 2,000 its study checked, its test prints a
+p-value with no pass or fail."
+
+### First-review findings: all resolved
+
+- **M1.** Both pages now give the 32 of 1,000 (Wilson 0.023 to 0.045) against 0.0073 to 0.0153,
+  below 5% and far below the power. That is accurate.
+  `test_the_pages_state_the_committed_rates` ties the hand-written rates on both pages to
+  gates.csv; it passes, and it reads real substrings.
+- **m1.** The new limitations row gives each law's per-fit range, the gaps and the cause-count
+  gap. All the numbers match the parquet.
+- **m2.** Resolved, but see N2 on the wording "warn together".
+- **m3.** Resolved: "estimate", with the gate named.
+- **m4.** Resolved: 30 covariates at $n = 20000$ is 0.0015.
+- **m5.** Both guides now list the five conditions, link the study page, and `plots.md` says a
+  pass does not certify the curves.
+- **m6.** See (a) below. The committed screen row is now 0 candidates, `neutral`, with the reason,
+  and `test_interval_audit.py -k survival-calibration-continuous` recomputes it.
+- **m7.** See (b) below.
+- **m8.** See (c) below.
+- **Nits 1 to 5, 7 and 8:** resolved. Nit 6 (squashing) is waived: PRs land as merge commits.
+- **PR body:** the tiers, test-list and m6 edits are in `rows/X131/pr-body.md`. Its test list
+  needs the two runtime tests above once fixed.
+
+### The three points asked
+
+**(a) The `NOT_INTERVALS` skip.**
+- The skip is correct: it skips property groups only, keyed by study and family, so the primary's
+  truth rows are still screened.
+- The mutation control (`tests/unit/test_interval_audit.py:342-355`) is real. With
+  `NOT_INTERVALS` emptied, `screen_row` returns more candidates than the committed 0. It also
+  checks that the family exists in the record and that the screen row carries the reason. It
+  passes.
+- The overflow guard's generalized comment is accurate.
+- Nit N4: the reason is written only on the `neutral` path (`interval_audit.py:913`). If the study
+  later gains an audited or declared disposition, the skip goes unstated. That is harmless today.
+
+**(b) `CensoredPIT.scope_sentence` and the `assess()` hint.**
+- The field is right. It is `None` off scope, with `reason` saying why, and it is the row's
+  sentence on a licensed reading. The stand-in fixture and the replay refit test both pin it, and
+  the plot notes print it.
+- Nit N3: the docstring says the field works "as `RefutationTest.scope_sentence` carries it"
+  (`src/cleverly/survival/diagnostics.py:293-294`). The refutation field is a non-optional `str`
+  that also holds the descriptive line. Here the descriptive line goes to `reason`. Say "like",
+  or state the difference.
+- **N1 (minor), the `assess()` hint.** `src/cleverly/assessment.py:4902-4912` returns `completed`
+  with a next step for a licensed non-rejection. `completed` is right: a non-rejection certifies
+  nothing, so `passed` would overstate it, and the row covers several readings. But no other
+  instrument puts a next step on a clean row:
+  - `_refute_item` gives a licensed pass `PASSED` with no step.
+  - Its descriptive case puts "read their statistics and scope sentences" in the **detail**
+    (`assessment.py:5497-5503`).
+  - `learners`, `support` and `nuisance_models`' own findings add steps only on a `warning` or
+    `failed` row.
+
+  `next_steps()` feeds the summary's "next steps" note (`_assessment_summary.py:229-231`). So
+  every healthy licensed fit now prints an action item, which readers take as something to fix.
+  Move the pointer into the detail, for example "(not rejected; see its scope_sentence and
+  caveats)", and drop the next step. Update `test_a_licensed_non_rejection_points_to_its_evidence`
+  to match. This is not a blocker.
+
+**(c) `describe()`'s "Covered:" clause.**
+- The new parts are accurate for every instrument: the covariate ratio, the causes, and the event
+  and observed share ranges. They print the scope's own bounds, so they cannot misstate another
+  row.
+- The clause still leaves out arms, replicates, nodes, variances, the event-count and cluster
+  floors and the rule learners. It is now more complete but still partial, which was already
+  accepted.
+- Stale text: across `docs/`, `README.md`, `src/` and `tests/` (excluding `docs/_build`), the only
+  stored copy of the sentence is the point-treatment notebook output (B1). No committed artifact
+  stores the descriptive sentence. The method-evidence pages' "covered configuration" tables list
+  scopes and do not quote `describe()`.
+- The sentence-reader tests pass: 338 tests over `test_censored_pit`, `test_continuous_survival_refute`,
+  `test_evalue_part_g`, `test_marginal_sensitivity`, `test_omitted_variable_part_g` and
+  `test_check_summaries`.
+
+### Other new nits
+
+- **N2.** `docs/technical-reference/continuous-time-survival.md:506`: "Two readings at 5% warn
+  together on about 10% to 12% of fits read on the true curves". "Together" reads as "both
+  warn", and the O cells are not fits that warn. Say "Either of the two readings rejects in about
+  10% to 12% of draws on the true curves (O cells) and 0.020 to 0.026 of correctly specified fitted
+  curves".
+- **N5.** `docs/technical-reference/continuous-time-survival.md:623` is one 190-character line.
+  It joins the new clause to the paragraph's next two sentences and needs a rewrap. The same
+  paragraph also stacks qualifiers ("below ..., and far below ..., though ..."); one plain
+  sentence per comparison would read better.
+- **N6.** `docs/technical-reference/method-evidence/survival-calibration-continuous.md:127`:
+  "..., but below the nominal 5%" has no verb. Say "but still below".
+
+### Tests run at `2a25b2b95c`
+
+Targeted only.
+
+| tests | result |
+| --- | --- |
+| `test_survival_calibration_continuous_registry.py`, `test_censored_pit.py`, `test_interval_audit.py::test_each_non_interval_family_is_skipped_and_named` and `::test_every_flip_is_audited_or_explained` | 89 passed |
+| `test_interval_audit.py` and `test_asymmetric_audit.py`, `-k survival-calibration-continuous` | 1 passed |
+| the sentence-reader set in (c) | 338 passed |
+| documentation prose, links and runtime (not slow), restricted to the touched pages and notebooks | 6,918 passed, **2 failed** (B1, B2) |
+
+Pre-change checks were run in a throwaway worktree at `628f4134`, `41daf54bb0` and `45f3b059e4`,
+with the import pinned to that tree.
