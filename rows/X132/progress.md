@@ -67,3 +67,31 @@ One dated entry per step, newest last.
   - OPEN: `test_method_evidence.py::TestDeclaredRules::test_every_verdict_writer_is_read_by_a_property_module` fails: the unregistered properties module writes `passed` and is in no registered study or `UNCOMMITTED_MODULES`; joining that list also needs `SYNTHETIC_MODULES` of the property differential (`declared_cells` and synthetic rows), which the record-side-column design does not fit yet. Resolved at registration, or by adapting the module to the synthetic differential.
   - Validation: design + tiers 48 passed, 2 skipped; driver/provenance/declared-run/property-loop tests 2,113 passed; test_documentation_api 359 passed; test_method_evidence: the -x run stopped at the one OPEN failure above after 2,591 passed, and a rerun reached 42% (one failure, the same) before the 30-minute background limit stopped it. Not run: the rest of test_method_evidence and the full fast suite.
 - 2026-12-03: implementation review 2: merge after fixes (0 blocker/major/minor, 2 nits carried); loop closed. Study code at cleverly-tmle 81a3446a (P0, declared-study cells, design test; DECLARATION_PENDING). P0 brief `rows/X132/brief-p0.md` (one cloud runner, ~2.4 CPU-h). Known red on the branch until registration: test_method_evidence::test_every_verdict_writer_is_read_by_a_property_module (unregistered properties module).
+
+## 2026-12-03 — slope-regen brief, review-2 nits, verdict-writer test (study-code agent)
+
+- **Verdict-writer test: adapted now, not left red.** Adapting now does not change the design.
+  - `inverse_weight_calibration_properties` computes verdicts from its rows (`row_verdicts`).
+  - It declares `declared_cells`, `differential_cells` and `STUDY`. It is listed in
+    `UNCOMMITTED_MODULES` and in the property differential's `SYNTHETIC_MODULES`.
+  - Its failure rules are split by family. B1's bootstrap SE ratio is allowlisted in
+    `NOT_ACCOUNTABLE_CLAUSES` for `balance`, because a lost fit has no candidate (estimate, SE).
+  - Registration then only moves the module from `UNCOMMITTED_MODULES` to the registry when the
+    results land.
+- **Commits.** Pushed: 37333e24 and 34e3ca96. Neither touches a file P0 reads.
+- **Nits.**
+  - n1: the pilot notebook now says "is in the adjustment set, as the protocol requires" (37333e24, pushed).
+  - n2: `Bands.finding` is dropped, since nothing read it. This is local commit 82af435c, **not
+    pushed**: P0 reads `_balance_bands.py`. Push it after P0 reports.
+- **Slope regeneration brief:** `rows/X132/brief-slope-regen.md`, at 34e3ca96, branch
+  `claude/x132-slope-regen`. Not run.
+  - m = 4 on all 7 laws (20 measured fits each), so the critical value goes from 2.2414 to 2.4977.
+  - The 7 `__rule` cells move. The 4 `fixed_band` controls keep `rejected` and their verdicts. The
+    primary is reused (`--reuse-subject`).
+  - Measured 0.025 to 0.03 s per fit: about 0.8 CPU-hours for 70,000 fits, not the plan's 1.6.
+- **Validation** (`.venv`):
+  - targeted `test_method_evidence` (Declared, Differential, accountable, verdict-writer): pass;
+  - the bands tests, the design test (45 passed, 2 skipped pending P0) and the `randomized`
+    notebook runtime tests (including `-m slow`): pass;
+  - ruff is clean;
+  - mypy `_balance_bands`: none new (12 errors already there in other files).
