@@ -1,0 +1,24 @@
+{
+  "provenance": "cleverly-tmle origin/main 628f4134 (tests/studies, library) and claude/project-thread-vt4nh2-c 1fa0486e (Part C history_test); one core; 2026-12-03",
+  "med_history.py 40": {"law": "S", "n": 2000, "family_K": 4, "M_plus_1": 1600,
+    "truth (registered mediation-static learners), h": {"flag_at_bonferroni": 0, "flag_unadjusted_5pct": 1, "mean_S_over_Sstar": 0.895, "sets": 40},
+    "h2 (h without M1)": {"flag_at_bonferroni": 40, "flag_unadjusted_5pct": 40, "mean_S_over_Sstar": 5.014, "sets": 40},
+    "h1 (h without M1, M2)": {"flag_at_bonferroni": 40, "flag_unadjusted_5pct": 40, "mean_S_over_Sstar": 17.915, "sets": 40},
+    "oracle h (fixed true h)": {"flag_at_bonferroni": 0, "flag_unadjusted_5pct": 3, "mean_S_over_Sstar": 1.024, "sets": 40},
+    "truth, g (correct cross-fitted GLM)": {"flag_at_bonferroni": 0, "flag_unadjusted_5pct": 0, "mean_S_over_Sstar": 0.631, "sets": 40},
+    "cpu_seconds": 165.5},
+  "med_slope.py 40": {"truth": {"h_slope_flags": 0, "mean_h_slope": 1.003, "sets": 40}, "h2": {"h_slope_flags": 0, "mean_h_slope": 0.991, "sets": 40}},
+  "cs_history.py 30": {"law": "continuous_survival base", "n": 1000, "M_plus_1": 200,
+    "correct (main-terms logistic)": {"flag_5pct": 0, "mean_S_over_Sstar": 0.256, "sets": 30},
+    "drop_x3 (registered wrong propensity)": {"flag_5pct": 30, "mean_S_over_Sstar": 20.239, "sets": 30},
+    "oracle": {"flag_5pct": 0, "mean_S_over_Sstar": 0.942, "sets": 30},
+    "cpu_seconds_per_fit": 3.92},
+  "med_timing.py": {"P-ok": 0.32, "P-hSL": 8.93, "P-ins": 0.18, "unit": "CPU s per fit, law S, n = 2000, 10 folds"},
+  "ad hoc timings (not scripted)": {
+    "ContinuousSurvivalTMLE default libraries, n=1000, 10 folds": 5.17, "same, n=2000": 11.63,
+    "same, n=1000, 5 folds": 7.76, "single main-terms Cox + logistic, n=1000, 5 folds": 3.64,
+    "MediationTMLE plain GLMs, n=1000/2000, 10 folds": 0.31,
+    "MediationTMLE small SL outcome+pseudo, n=1000, 5 folds": 5.5,
+    "BlipProjection p_cf law P, n=1000": 0.49, "n=4000": 0.98},
+  "replicate-weight observation": "on main 628f4134, fit_replicate_fay_crossfit() runs learners(checks=('calibration','drift')) with no refusal (drift 40+40 refits, 1.9 s); fit_replicate_brr_refit() plans drift as 'Plans 10 to 80 refits' with replicate_variance='refit'"
+}
