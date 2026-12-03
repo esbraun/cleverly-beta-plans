@@ -1,0 +1,7 @@
+study                         outcome  
+continuous-time-longitudinal  identical    110
+Empty DataFrame
+Columns: [study, scenario, replicate, outcome, failure_a, failure_b]
+Index: []
+/home/user/cleverly-beta-plans/rows/X131/replay-longitudinal/B: fits 110, unprobed 102, deep cells 0, deep bins 0, smallest survival 1.78e-08
+/home/user/cleverly-beta-plans/rows/X131/replay-longitudinal/C: fits 110, unprobed 0, deep cells 0, deep bins 0, smallest survival 9.34e-20

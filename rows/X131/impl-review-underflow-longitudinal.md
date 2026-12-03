@@ -186,3 +186,25 @@ outside the recurrence:
    holds. Its docstring could say that a NaN `Z` is now refused at the initial pass.
 2. `compare` prints only the sums of the probe columns, which is how major 1 went unseen. Also
    print the count of fits with `calls == 0`.
+
+## Remediation
+
+All findings adopted. Code commits are on `claude/x131-longitudinal-underflow`.
+
+| finding | change | evidence |
+| --- | --- | --- |
+| Major 1, the probe | `607dc6e2e`: the counts live on the targeting module (`_replay_counts`), which every task in a worker shares. `main` calls `run` on the module imported by name, so loky pickles `refit` by reference. `run` raises when any fit reads `calls == 0`. | Branch rerun `replay-longitudinal/C`: all 110 fits probed, 138,575 node evaluations (at least 289 per fit), 0 deep cells, 0 deep bins, smallest survival 9.3e-20 (`day_cf` r2297). Its fits are identical to A and B at rtol 0 (`compare-probe.txt`). The PR body's probe paragraph is rewritten with these numbers and says what went wrong in the first runs. |
+| Major 2, `_clone` | `c9e6636d4`: rebuilds by the scikit-learn convention, `type(learner)(**{p: getattr(learner, p)})` over `__init__`'s signature, passing positional-only parameters positionally. Raises `TypeError` naming the rule when an attribute is missing or `__init__` takes `*args`/`**kwargs`. Docs (user guide, `continuous-time-survival.md`) state the convention. | New tests: `_ScaledCox` derives `_factor` in `__init__` and clones with it recomputed; an unmarked fitted attribute (`weighted`) is dropped; `_Unstored` and `_Variadic` are refused. Mutation M10 (copy-and-strip) fails 4 of 9; M8 (old rebuild) fails 7 of 9; M9 (`copy.copy`) fails 4 of 9. For plain learners the rebuild is main's. |
+| Minor 1 | `f81e70e98`: `_check_finite`'s docstring says the exemption is regime-wide. | |
+| Minor 2 | `f81e70e98`: the "What is refused" row says the visit hazard is read before the scheduled-visit bound, so an infinite visit jump at the grid's last time is refused too. | |
+| Minor 3 | The PR body reports 28 s serially on a 4-core 2.3 GHz Xeon (W3: 20 s), and up to 85 s under load. | |
+| Nit 1 | `f81e70e98`: `test_x70_agreement_needs_the_guard`'s docstring says the NaN `Z` is now refused at the initial pass. | |
+| Nit 2 | `607dc6e2e`: `compare` prints the count of unprobed fits per side. | `compare-probe.txt`: B 102 unprobed, C 0. |
+
+Checks after remediation:
+* `test_cox_clone.py`, `test_cox_entry.py`, `test_cox_blocks.py`, `test_continuous_survival_concrete.py`, `test_planned_fits_longitudinal.py`: 107 passed.
+* The underflow module: 20 passed. The guard tests: 2 passed.
+* `ruff format --check .` and `ruff check .`: clean. `mypy`: no issues in 329 files.
+* `tests.prose --path` on the three changed pages: advisory only, no new sentence among the longest.
+* `sphinx-build -W --keep-going`: succeeded.
+* `docs_impact` on the updated body: PASS.

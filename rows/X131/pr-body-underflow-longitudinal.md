@@ -46,9 +46,13 @@ learner's type. This is X131's PR 2, the follow-on of #986. The plan is
 
 **`cox._clone`.** It used to rebuild any `CoxHazard` as `CoxHazard(terms, penalty)` and any
 `StratifiedNelsonAalen` as `StratifiedNelsonAalen(by)`. That silently dropped a user's subclass
-and its overrides, in `select_hazard` and in the longitudinal weight seam. It now returns an
-unfitted copy of the same type. The `keep_type` workaround in
-`test_planned_fits_longitudinal.py` is removed.
+and its overrides, in `select_hazard` and in the longitudinal weight seam. It now rebuilds the
+learner by the scikit-learn convention: it calls the learner's own class with each `__init__`
+argument read from the attribute of the same name, so `__init__` runs again and any state it
+derives is recomputed. A subclass whose `__init__` takes `*args` or `**kwargs`, or does not store
+an argument under its own name, is refused with a `TypeError` that names the rule. For a plain
+`CoxHazard` or `StratifiedNelsonAalen` this is exactly the old rebuild. The `keep_type` workaround
+in `test_planned_fits_longitudinal.py` is removed.
 
 ### Evidence
 
@@ -65,6 +69,8 @@ of the old functions against exact `Fraction` values over the survival's own fac
 | §4(g): infinite cause and visit hazards | silent NaN | `DataError` |
 | §4(f): NaN treatment probability, infinite censoring hazard | silent NaN standard errors | `DataError` |
 | `_clone`: `CoxHazard` and `StratifiedNelsonAalen` subclasses, the weight seam | a plain base class, or a `TypeError` at the seam | fitted as the subclass |
+| `_clone`: a subclass that derives a private factor in `__init__` | a plain base class | the factor recomputed, fitted as the subclass |
+| `_clone`: a subclass that does not store an argument, or takes `*args` | a plain base class | `TypeError` |
 
 **Controls.**
 
@@ -94,8 +100,9 @@ directory.
 | M6 | finite check deleted | both §4(f) tests |
 | M7 | death check deleted | infinite-cause test |
 | M7b | visit check deleted | infinite-visit test |
-| M8 | old `_clone` rebuild | 4 of 5 clone tests |
-| M9 | copy keeps fitted state | fitted-copy test |
+| M8 | old `_clone` rebuild | 7 of 9 clone tests |
+| M9 | `copy.copy`, fitted state kept | both fitted-copy tests, both refusal tests |
+| M10 | copy, then strip attributes named with an underscore | the private-state witness, the unmarked fitted-state test, both refusal tests |
 
 **Studies.** `continuous_time_longitudinal` is the only registered study that fits this engine.
 
@@ -107,13 +114,21 @@ directory.
 * **A/B replay at rtol 0**, `tests/studies/continuous_longitudinal_underflow_replay.py`. The base
   side ran from an export of `628f41347` with the module copied in. Its keys are 40 replicates
   spread over each primary cell, plus `mechanism_correct`, `outcome_correct` and `both_wrong` in
-  10 `day_cf` replicates each, for 110 fits. Result: **all 110 fits identical** in every estimate and standard error, none failing, and 0
-  deep cells and 0 deep bins on both sides. The smallest positive node survival read was 2.4e-12
-  (`cont_cf` r902). The probe read no evaluation in 9 fits on one side or the other, but every
-  fit is probed on at least one side, and the two sides are bit-identical. Wall time was 2,550 s
-  on 3 workers (base) and 1,700 s on 4 (branch). The output (`rows.csv`, `probe.csv` and
-  `meta.json` per side, plus the comparison) is in the plans repo under
-  `rows/X131/replay-longitudinal/`.
+  10 `day_cf` replicates each, for 110 fits. Result: **all 110 fits identical** in every estimate
+  and standard error, none failing. Wall time was 2,550 s on 3 workers (base) and 1,700 s on 4
+  (branch).
+* **The probe.** The first runs counted only the first fit in each worker: run as `__main__`, the
+  replay's functions reached loky's workers pickled by value, and each later task reset a copy of
+  the counts that nothing incremented. The counts now live on the targeting module, and a run
+  fails when any fit reads no node evaluation. A third run on the branch, after the fix, probed
+  **all 110 fits**, over 138,575 node evaluations (at least 289 per fit). It found 0 deep cells
+  and 0 deep bins. Its fits are identical to both earlier sides. The smallest positive node
+  survival read was 9.3e-20 (`day_cf` r2297), about 230 orders of magnitude above
+  `SURVIVAL_UNDERFLOW`. By cell, the smallest survivals were 9.3e-20 in `day_cf`, 2.4e-12 in
+  `cont_cf`, 1.8e-10 in `mechanism_correct`, 3.3e-3 in `outcome_correct` and 9.9e-3 in
+  `both_wrong`. The output (`rows.csv`, `probe.csv` and `meta.json` per side, with the
+  comparisons) is in the plans repo under `rows/X131/replay-longitudinal/`: `A` and `B` are the
+  first runs, and `C` is the probed run.
 * **Expected and observed:** no committed key moves, so no study is regenerated and no hash is
   rewritten.
 
@@ -125,14 +140,14 @@ copy carries the same settings and fits the same.
 
 These were run on the branch with targeted tests, not the full suite:
 
-* `pytest tests/unit/test_continuous_longitudinal_underflow.py`: 20 passed (the engine tests take
-  about 85 s).
+* `pytest tests/unit/test_continuous_longitudinal_underflow.py`: 20 passed in 28 s serially on a
+  4-core 2.3 GHz Xeon, W3 taking 20 s of it. Under a concurrent load the module took up to 85 s.
 * `pytest tests/unit/test_continuous_longitudinal_exact.py tests/unit/test_continuous_longitudinal.py`,
   including the X70 agreement and guard tests: 106 passed.
 * `pytest tests/unit/test_continuous_longitudinal_design.py tests/unit/test_continuous_longitudinal_shards.py tests/unit/test_continuous_survival_underflow.py tests/unit/test_hazard_time_varying.py tests/unit/test_documentation_api.py`:
   481 passed.
-* `pytest tests/unit/test_cox_clone.py tests/unit/test_cox_entry.py tests/unit/test_cox_blocks.py tests/unit/test_continuous_survival_concrete.py`:
-  65 passed. The planned-fits continuous preview and the variance class test: 5 passed.
+* `pytest tests/unit/test_cox_clone.py tests/unit/test_cox_entry.py tests/unit/test_cox_blocks.py tests/unit/test_continuous_survival_concrete.py tests/unit/test_planned_fits_longitudinal.py`:
+  107 passed, after the `_clone` rebuild.
 * `ruff check .` and `ruff format --check .`: clean. `mypy`: no issues in 329 files.
 * `python -m tests.prose --update`: no new findings. `sphinx-build -W --keep-going -b html docs`
   (as `nox -s docs` runs it, from the shared environment): build succeeded.
