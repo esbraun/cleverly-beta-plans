@@ -79,6 +79,15 @@ them inside Part C's family therefore puts one Bonferroni budget across two refe
 is valid (Bonferroni needs only each p-value's own validity), and X132's plan must state it, with
 the family size counted over both kinds (X130 re-review C2).
 
+**Shared null with X130 Part D (2026-12-03; pending Eric's confirmation of X130 plan-C Q1 and
+plan-D Q8).** X130 Part D (`rows/X130/plan-D.md` rev D2, sec. 2.2) runs the same history test on
+the mechanisms X132 Parts A and C read: the point propensity of `TMLE`, `CTMLE` and `DRTMLE` fits
+(and the missingness and intermediate mechanisms), the mediation `g`, `h`, `q` and `r`, the
+continuous-survival propensity, ATMLE's `g`, `Pi` and `pi`, and the continuous-longitudinal
+treatment mechanism per decision visit. By the rule above, X132 Parts A and C reuse Part D's basis
+and family for those mechanisms and state their sandwich reference inside it. CTMLE's
+collaboratively selected propensity is read with numbers only in both rows (decision 2026-12-03).
+
 ## Scope of estimators
 
 TMLE estimators only. The 2026-11-14 decision says no new work extends a non-TMLE estimator (the

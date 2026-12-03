@@ -92,3 +92,26 @@ One dated entry per step, newest last.
   - R-C11 is restricted to end-of-study IPSI fits until the code step's uncensored survival case confirms the survival identity.
 
   Budget: about 51 CPU-h (about 53 if G4s switches) plus an 8 CPU-h pilot, run in the cloud on four shards. Q1 is still pending Eric, and work proceeds on Part C shipping the history test (the X132 note in `rows/X132/scope.md`). Next: Part C implementation on a cleverly-tmle branch.
+- 2026-12-03: Part D plan rev D1 (`plan-D.md`) on plans branch `claude/project-thread-vt4nh2-d`: mediation (full tool set, a stored estimator and refit adapter), continuous survival (propensity calibration and history test, X131's hazard readings, refit tools with unit thinning through the hazard selections, ladder as a reading), blip (Part C's checks per node panel, refits on a coefficient), effect modification (routes to the producing fit; EP refused), ATMLE (single-fit checks only), dose response (storage, then checks; D2), sampling designs (design-unit thinning, ladder refused), `continuous_longitudinal` refused until X105 (d). A4 placed in the A-series, not D. Finding F-D1: replicate-weight point fits run the learner tools unrefused on main. Probes in `d-probe/` (law S: `h` without `M1` flagged by the history test 40/40, by the shipped slope 0/40; continuous-survival propensity without `X3` 30/30). Study `learner-assessment-families` about 17 CPU-h plus a 3 CPU-h pilot; nine questions for Eric (Q0 to Q8). Next: Opus plan review D1.
+- 2026-12-03: Part D plan rev D2 (`plan-D.md`) remediates review D1 (`plan-review-D1.md`, d3196a30: 8 major, 11 minor, 5 nits; remediation table at the end). Coordinator decisions taken: Q0 two PRs (disjointness claim corrected); Q1 an EP curve routes to `EPFit.nuisance_fit` with every check there; Q2 dose response gets storage plus checks, ladder at a declared bandwidth pair; Q3 `continuous_longitudinal` gets treatment-mechanism calibration and a per-visit history test now (intensities wait for X131 Part C, refits for X105 (d)); Q4 a continuous-survival ladder cell (C-S3) and an adaptive cross-fitted outcome regression P-bSL replaces the P-hSL ladder line, blip ladder stays a reading; Q5 stratified design-unit thinning with the two-phase roles, linearized unit, ladder on two-phase and design I (F-D1 fixed in a separate main PR, which carries the `SAMPLING_DESIGN_CONDITION` nit); Q6 ATMLE refits with working models frozen; Q7 A4 stays in the A-series; Q8 history test on point fits now, CTMLE's selected propensity numbers-only (m11). Q1 and Q8 await Eric's confirmation. The X132 note moved to `rows/X132/scope.md`. Statements resting on sources requested locally are marked pending `sources-D.md`. Budget about 105 CPU-h plus a 9 CPU-h pilot (cloud, five shards); timings in `d-probe/timing_d2.py`. Next: a short check of rev D2.
+  Rev D2 also folds in `sources-D.md` (#1306): continuous-survival remainder cited to Rytgaard, Eriksson and van der Laan (Biometrics 79(4); supplement IV p. 14, V p. 21, Lemma 1 p. 3045, bound VI.16 p. 31; the printed stopping rule's `n^-1/2` not copied); mediation cited to Díaz et al. Biometrika 108(3) with the 2024 correction (asae009; adds `||g-g0|| ||q-q0||`); Hejazi et al. 2023's amended C2/C4 and Lemma S2 typos, and the two-phase and case-control thinning rules (cohort members including C = 0; design I within outcome stratum with a per-stratum reference, prevalence variance term left out; design II whole matched sets), tagged as derivations for the plan review; docs follow-ups for `docs/references.md` and `mediation.md` added to 6.3.
+- 2026-12-03: Part D plan rev D3 remediates review D2 (`plan-review-D2.md`, 4ef78338: 2 major, 7 minor). Changes:
+  - **M1:** level gates G1, G5 and G8 widened to [31, 71] of 1,000, and guards set to 0.999. The family product is now about 0.966. The G10 figure is backed by the new probe `d-probe/l1_history.py`: P-gdrop-L1 40/40, K5 0/40, P-ok-L1 0/40.
+  - **M2:** two-phase thinning stays stratified, and its ladder now uses a per-stratum reference at the counts actually kept, with a T9 witness and a mutation that uses the pooled reference.
+  - **Minor fixes:**
+    - pilot cost corrected to about 20.5 CPU-h;
+    - the design II ladder runs as a clustered reading over matched sets, and R-D9 now refuses only replicate weights;
+    - n−1 denominators pinned, and design I has its own T9 witness;
+    - K5's response to a pilot failure is declared;
+    - G9 gates only if the R = 1000 entry confirms the SE-short pick;
+    - C4's replacement is called "sufficient";
+    - the max(1, ·) floor is removed: a stratum left empty is a failed refit.
+
+  Main run still about 105 CPU-h. Next: a check of the touched lines, then a plans PR.
+- 2026-12-03: Check of rev D3 (`plan-review-D2.md`, f6399f0a): ready for a plans PR after one edit, now applied in the plan. The edit:
+  - Thinning declares floor rounding.
+  - A preflight omits, before any refit, a share that leaves a non-empty stratum empty or short for positivity, and names it.
+  - T3's 2-PSU BRR witness now expects share 1/4 omitted and named, and share 1/2 run.
+  - The two-phase reference carries an O(1/m) rounding shift; design I's is exact.
+
+  Next: the coordinator opens the plans PR.
