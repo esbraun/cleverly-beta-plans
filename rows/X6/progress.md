@@ -1,14 +1,31 @@
 # X6 progress
 
-## Current state (2026-12-01 15:5x UTC)
+## Current state (2026-12-02, after the design-review remediation)
 
-- **Status.** Plan rev 8. Merged: PRs A to E2, #891, #897, #966 (item 63, the cross-fitted
-  bootstrap record, reported) and #967 (PR F, the `concrete` comparator phase with item 64's
-  record; P1a and both P3 readings pass). Roadmap X6 now holds (a2) to (e) as open parts; (f) left.
-- **Next.** (a2), a corrected first-quartile interval, has no candidate yet (plan 2.1.4, 6). The
-  refusals that cite roadmap X6 retarget when the row closes (plan 8.6). No study is running for
-  this row.
-- **Open decisions.** None.
+- **Status.** Plan rev 8 for parts (a) to (f), all delivered except (a2). (a2) plan
+  `rows/X6/plan-a2.md` rev 6 (4.6 lists the changes from the design review, declared before any
+  run). Thread: cloud "Continue X6 part (a2)" (h3vi15), branch `claude/project-thread-h3vi15` in
+  both repos.
+- **Code (PR A2, not opened; it opens after the study passes).** cleverly-tmle branch
+  `claude/project-thread-h3vi15`: de258149 (t reference), 498019ba (study declaration, docs),
+  4a89d9ab and d719f676 (implementation-review remediations), 64b2ec2a and fc4f6101
+  (design-review remediations; `CURVE_T_RISKS`; clause statistic D; pseudo-run sizing), f828fd2e
+  (round 3 minors: declared gains only). The pilot runs at f828fd2e. Targeted tests pass. Shared-test edit for the PR body: the summary width
+  allow-list gained the five continuous-survival fixtures (the df column).
+- **Study `continuous-survival-early-interval`.** Laws W1 cause-1 intercept -1.8 (times 0.7,
+  1.77, 3.75); W2 Weibull 0.7 + admin censoring (0.4, 2.5) (0.12, 0.36, 0.77); W3 base at 4,000;
+  W4 own law -1.0 at 500 (0.63, 1.57, 3.25); W5 reported. Reviews: `impl-review-a2.md`,
+  `design-review-a2.md`; repeat reviews `impl-review-a2-2.md` (approved, round 3) and
+  `design-review-a2-2.md` (round 3: ready to pilot, minors fixed in f828fd2e).
+- **Next.** Pilot runner (brief `pilot-runner-brief-a2-early.md`, branch
+  `claude/x6-a2-pilot`), requested from the coordinator; a Sonnet runner (1,000 draws per cell, about 18 CPU-h; W3 is memory-heavy, fewer jobs); fill
+  COMPARATOR_FACTOR, HARM_ROW, HARM_FACTOR, FUNCTIONAL_POWER_OK, PRIMARY_REPLICATES; primary run
+  (about 110 CPU-h at 6,000); register; records (plan 5); PR A2.
+- **Running jobs.** Declared run, four shards requested (run branch `claude/x6-a2-run` at 646e7bc4,
+  shard branches `claude/x6-a2-shard-1..4`). Do not push to claude/x6-a2-run until the merge.
+- **Decided.** 8.4: Eric chose "Yes, re-run them all" (2026-12-02 15:13Z): every saved
+  continuous-survival record that reads the default interval (plan section 5) is regenerated under
+  the t once the study's ship verdict is in, before PR A2 merges. No open decisions.
 
 ## Log
 
@@ -229,3 +246,32 @@ Next on restart: (1) write the measured constants and rerun the design test; (2)
   `claude/project-thread-jw42il`.
 - 2026-12-01: #966 merged (item 63 registered). PR F opened as #967 with item 64's record.
 - 2026-12-01: #967 merged (PR F, item 64 registered).
+- 2026-12-02: (a2) picked up (thread h3vi15). Screen on the 36,000 committed variance-study fits
+  (`exploratory/a2/`): the shortfall at treated cause 2 is studentization (true-SD Wald covers 0.95);
+  switched SE + t at max(2/r^2, 5) on the shipped scales puts all 24 non-V2 first-quartile rows
+  inside the coverage clause (shipped 21), harms no later row. plan-a2.md rev 1 written.
+- 2026-12-02: plan review of rev 1 (`plan-review-a2.md`): 1 blocker (ship rule rewarded widening
+  alone), 7 majors; all adopted in rev 2 (#1245): width-matched comparator, frozen floors,
+  propagation rule, complete records list. Repeat review started.
+- 2026-12-02: repeat reviews 2 to 4 (`plan-review-a2-2.md` to `-4.md`); rev 3 matched the comparator
+  on its own rows and added a permutation placebo; rev 4 narrowed the claim to "beats a constant
+  widening"; review 4 said implement; rev 5 fixed its minors. Implementation next.
+- 2026-12-02 13:30: PR A2 code (de258149) and the study declaration (498019ba) pushed; reviews
+  running. Two changes to plan 4.2 recorded above.
+- 2026-12-02: implementation review (2 majors, 9 minors/nits) remediated in 4a89d9ab; design review
+  (1 blocker: W4 sparsity; power method, placebo, controls) remediated in 64b2ec2a; plan rev 6
+  records the declared changes (4.6). Repeat reviews running.
+- 2026-12-02: repeat implementation review approved after round 3 (d719f676). Repeat design review
+  found the coverage control unsizable at 0.85 and the pilot's power method invalid (E's bias,
+  non-root-n spread); fc4f6101 moves the gain clauses to the debiased squared deviation D, sizes on
+  pseudo-runs at declared/pilot gains with a joint power, shrinks the coverage control to 0.70, and
+  moves the harm control's row; plan 4.6 updated. Design review round 3 running.
+- 2026-12-02: design review round 3: ready to pilot (0 blockers, 0 majors); minors fixed in
+  f828fd2e (declared gains only, joint power by 2 MC SEs, E clauses reported, claim in D, null pass
+  rate about 0.008 stated). Pilot brief written; runner requested.
+
+- 2026-12-02 15:13Z: Eric approved re-running all saved continuous-survival records (plan 8.4).
+- 2026-12-02: pilot done (claude/x6-a2-pilot 1a0ce405; 1 refusal in 5,000 fits). Declaration filled
+  (822375b7): 6,000 per cell; post-pilot review `design-review-a2-3.md` run as declared after text
+  fixes; primary sharded 4 ways (36db1524, 646e7bc4). Run branch claude/x6-a2-run at 646e7bc4;
+  brief `runner-brief-a2-early-declared.md`; four runners requested. Pilot outlook: no-ship likely.
