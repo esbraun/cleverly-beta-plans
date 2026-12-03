@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: PR A on cleverly-tmle `claude/project-thread-fq426a` (head 564c2de8), reviews A-A4 done (A4 READY, its minors fixed). K1-K6 pass. 5.1 first pass (base 628f4134 vs b2072995): no study regenerates (compare.json on `claude/x139-equivalence-run`). PR B: exploration (`pr-b-exploration.md`), walk design (`design-walk.md`, PARTIAL: no exact near-linear walk on continuous grids; Eric told), plan rev 3.2 section 11 (`plan-review-4.md`: REVISE, then APPROVE AFTER FIXES, fixes applied).
-- Branches: `claude/project-thread-fq426a` in both repos; runner results branch `claude/x139-equivalence-run` (plans).
-- Open PRs: none on cleverly-tmle (PR A opens after the 5.1 second pass).
-- Running jobs: 5.1 second candidate pass at ed99e875 (runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL9Sw7B57aYhRgDf2uDC8vsto; writes `evidence/5.1/candidate-ed99e875/`, `compare-ed99e875.json`). ed99e875 to 564c2de8 changes tests and docs only.
-- Open decisions: none (class engine left out; Eric may ask for it).
-- Next step: read `compare-ed99e875.json`; regenerate what it names; docs_impact, nox -s docs; open PR A (note shared-test edits, ed99e875 message wording: the information is not bitwise); merge on green; then implement PR B per plan section 11 on a branch from main.
+- State: PR A on cleverly-tmle `claude/project-thread-fq426a` (head 564c2de8), reviews A-A4 done, K1-K6 pass, 5.1 first pass clean. PR B implemented on cleverly-tmle `claude/x139-pr-b` (head 1207b1b9): B1 grid hazards, B2 streamed nodes, B5 blocked retention, B6 guard, B7 freed node state, B8 docs. 532 targeted tests pass (continuous longitudinal modules, stream, grid, refusals, memory). Implementation review B1 running (writes `impl-review-B1.md`).
+- Branches: `claude/project-thread-fq426a` in both repos; `claude/x139-pr-b` (tmle); runner results branch `claude/x139-equivalence-run` (plans).
+- Open PRs: none on cleverly-tmle (PR A opens after the 5.1 second pass; PR B after its studies).
+- Running jobs: 5.1 second candidate pass at ed99e875 (runner thread cmsg_01SGEzGjUnRawkmyRzYxJfL9Sw7B57aYhRgDf2uDC8vsto; writes `evidence/5.1/candidate-ed99e875/`, `compare-ed99e875.json`).
+- Open decisions: none. Eric 12-03: no new rows after this one.
+- Next step: remediate review B1; write PR B's equivalence brief (5.1-style on the ContinuousLongitudinalTMLE studies, base = PR A merge) and L1-L5 perf cells, design review, runner; open PR A when compare-ed99e875.json is clean.
 
 ## Log
 
@@ -24,3 +24,4 @@ One dated entry per step, newest last.
 - 2026-12-03: K1-K6 measured (`evidence/perf/results.md`): K1 34-111x worst paired, traced peak 35-36% of base; K1b 300k x 501 in 26 s; K3 25x; K4 phases 0.42-0.89 of prediction; K6 1.02-1.23x; K5 short (worst 1.99x, median 2.30x vs 2.5x). Single-batch nuisance dispatch committed (cleverly-tmle 713f99fa); results unchanged.
 - 2026-12-03: Review A3 remediated and GIL-bound Cox calls fixed (cleverly-tmle ed99e875; SciPy dsyrk wrapper copy and axis-0 cumsum held the GIL). K5 now passes: nuisance stage 2.69x, 2.53x, 3.08x; Cox-only stage 2.03-2.28x (was 1.35-1.64x); whole fit bitwise identical at n_jobs 1 and 4. 5.1 candidate moves to ed99e875.
 - 2026-12-03: 5.1 first pass: no study regenerates. PR B exploration and walk design committed; plan rev 3 -> 3.1 -> 3.2 after plan review 4 (B3 prefix-sum score and B4 windows dropped; B2 streamed nodes on the C2 walker pattern).
+- 2026-12-03: PR B B1-B8 implemented (tmle 7107cf3e..1207b1b9). B6 found and fixed: the dense walk held six node states (initial, rejected candidate and old direction kept alive), now four; a kept-block count smaller than a node's blocks walked that node whole at about four times the priced cost, now every node streams under a count; the `_prefix` censoring products were uncounted. Traced peaks at n 300 within 1.03-1.28x of the prediction (whole and streamed, p 2 and 50, block sizes 2^14, 2^17, default); kept-block price within bounds with a doubled-block mutation failing.
