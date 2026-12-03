@@ -8,8 +8,10 @@ result.
 (R comparator runs never block a row); queued behind any other local work. Estimated cost about 47
 local CPU-h of R at the brief's first estimate (85 s per call); the smoke (2026-12-03, ckpt 15a6c56e)
 measured about 154 s per scenario-replicate (209 s at five folds), about 86 CPU-h, about 6 h wall on
-14 workers. **Stop rule: 120 local CPU-h** (raised from 80 by the X135 thread after the smoke, to
-pair every declared replicate rather than stop short). Under the 24 h laptop cap.
+14 workers. **Stop rule: 180 local CPU-h** (raised from 80 to 120 after the smoke, then to 180 at stage 2's
+10% check: the memory bound gave W = 10, and `ipsi_folds_5` costs about 2.1 times `ipsi_folds_2`,
+so the realistic total is about 150 CPU-h, about 15 h wall; every declared replicate is paired
+rather than stopping short). Under the 24 h laptop cap.
 
 **What it is.** A reference-only run (X59 machinery): it keeps the committed Python rows of
 `tests/canonical/npcausal_longitudinal_incremental/`, re-draws each replicate of `ipsi_folds_2` and
@@ -92,7 +94,8 @@ Clean tree, HEAD equal to the pushed upstream, `CLEVERLY_X19_MUTATION` unset (or
 ```
 
 - **Budget.** At the first progress line past 10% of the 2,000 scenario-replicates, project the
-  total as elapsed CPU-h (wall hours times `W`) divided by the completed share. Above 120 CPU-h:
+  total as elapsed CPU-h (wall hours times `W`) divided by the completed share, weighting each
+  `ipsi_folds_5` sample 2.1 times an `ipsi_folds_2` one. Above 180 CPU-h:
   stop the run (Ctrl-C, then `docker ps -q --filter ancestor=cleverly-npcausal:0.1.0-56a5ac1 |
   xargs -r docker rm -f`) and report the projection and the log tail. Do not relaunch without the
   X135 thread.
