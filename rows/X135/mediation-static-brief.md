@@ -76,6 +76,12 @@ each smoke's `equivalence.csv` read the columns `scenario`, `estimand` and `marg
   fired). Report its `swapped folds` line and the two `largest differences` values. A non-zero exit:
   stop and report `parity-natural.log` (it shows whether parity failed or no fold swapped).
 
+**Ruling after the 6cc330f7 smoke (2026-12-03):** both mutation controls stopped at the
+driver's coverage join screen (`medoutcon` `S` ide coverage 0) before writing `equivalence.csv`.
+That counts as detection, as for items 69, X91 and X7: flipping `A` reverses every effect, and
+permuting the mediators moves the whole effect into the direct part. Fold parity passed on both
+arms (3.7e-9; 210 swapped folds matched on `natural_order`). Stage 2 runs at 6cc330f7.
+
 A reading not reached: stop and report. Also report the R seconds per scenario-replicate from the
 plain smoke log, the peak `docker stats` memory per R worker, and the projected stage 2 CPU-h
 (seconds times 2,400 / 3600). If the projection exceeds 60 CPU-h, stop and report.
