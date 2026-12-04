@@ -152,3 +152,11 @@ One dated entry per step, newest last.
 - **Running jobs.** None.
 - **Open decisions.** Eric's family card (above).
 - **Next step.** Implement Part B on a fresh cleverly-tmle branch from main (B section 3 and 4), implementation review, then the P0-B brief (about 60 CPU-h, cloud runners) and the X130 `__slope` regeneration brief. Part C's code follows on Part B's branch.
+- 2026-12-04: Part B implementation on cleverly-tmle `claude/project-thread-nzzhpp` (from main after #998). Done: per-node, censoring, competing, tilt and cumulative members (`validation/_weight_longitudinal.py`); wiring into `nuisance_models()`, `learners()`'s calibration check (reads the cached reading; `values["family_size"]`) and `inverse_weight_calibration`; refusals moved (R-B3 gap removed, direct Riesz redirect); over-time balance bands (`sensitivity/_balance_time_bands.py`, test 4.10 with the exact 2^18-assignment law and three mutations); summary and figure notes; blip projections (each node fit's members plus pre-node retention members, deduplicated by content where a node fit reads the same model; cumulative only over 2+ steps); docs (validation-methods, scope-and-refusals, roadmap, user-guide assessment). Deviations from plan B: TimeBalanceRow columns are named as Part A's (`smd_weighted_se`, `smd_weighted_p`) plus `finding`, not `p_value`; BalanceOverTime also records `min_expected_count`; per-exposure in-sample omission (a declared node keeps its band). Release notes are written at release (no unreleased file); the PR body records the family-size change.
+
+### Handoff (2026-12-04, Part B code)
+
+- **State.** Part B code, tests and docs pushed on `claude/project-thread-nzzhpp`; targeted tests pass; no PR yet (opens after the Python studies pass, per the row rule).
+- **Running jobs.** None.
+- **Open decisions.** Eric's family card (work proceeds on separate families).
+- **Next step.** Opus-medium implementation review of the branch diff against plan B, fixes, then the P0-B brief (about 60 CPU-h, cloud runners) and the X130 `__slope` regeneration brief; summary contract fixtures for the new readings if the review or CI asks.
