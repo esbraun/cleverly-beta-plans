@@ -41,7 +41,7 @@ replacements (b1:2894, b2:543), whose post-#986 rows are in the record. These fi
 the 4,148 inherited fits no longer match main either, and a targeted rerun is then the wrong
 instrument. Nothing is tuned around a miss.
 
-**Status.** I am running the probe on main 325bad182e now (four fits, about 25 minutes).
+**Status.** The probe ran on main 325bad182e. The witnesses replayed within 3e-16. The replacements kept their point fits, but 5 of b1:2894's 500 refits moved, by up to 0.32. X139 traced this to a held-pair retry stall in `_chunked._Walker.trial`: the old walks stalled at 0 steps and 24 halvings, and main converges. The fix is cleverly-tmle #996. Its equivalence slices over the 12 continuous-survival studies show no regeneration and no flips (worst 4.9e-15), and it leaves main's values for these refits unchanged. The run waits for #996 to merge and then runs on main. The same four probe fits go first in the runner's queue, with the 04f068f2 rows as reference. Because of the stall fix, the declared rule there accepts a bootstrap move only on b1:2894 and b2:543, and only where every moved refit is a walk the old code stalled (captured `steps` = 0 with halvings at the cap, at 04f068f2). Any other miss stops the run.
 
 ## Change (one cleverly-tmle PR, branch `claude/x131-bootstrap-rerun` off main)
 
