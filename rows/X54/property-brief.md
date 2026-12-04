@@ -76,7 +76,7 @@ block. It is result-neutral (each draw is seeded by its replicate; tested), so k
 at `79783ca64` stay as they are. Switch at once:
 
 ```bash
-pkill -f "few_cluster_point_estimands --stream property" || true   # your shard processes only
+pkill -f "[f]ew_cluster_point_estimands --stream property" || true   # shard processes only (the bracket keeps pkill off its own shell)
 cd cleverly-tmle && git fetch origin claude/project-thread-9wjk78 && git checkout 566d898a0
 # then relaunch the same xargs command as above
 ```
