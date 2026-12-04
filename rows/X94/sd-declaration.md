@@ -1,19 +1,31 @@
 # X94 S-d: the primary's declaration (after the D2 screen)
 
-Rev 1, 2026-12-04. On 2026-12-04, after the D2 screen found no candidate, Eric chose "Run primary,
+Rev 2, 2026-12-04 (design review findings 1 to 13 applied; `sd-declaration-review.md`). On 2026-12-04, after the D2 screen found no candidate, Eric chose "Run primary,
 bias as a limit" on a decision card. This file fixes the declared run before any primary draw is
 fitted. Evidence: the 1,597-draw pilot (`sd-pilot-1600-report.json`, `sd-pilot-reading.md`) and
 the stage A screen (`screen-d2/stageA-reading.md`).
 
 ## 1. What changes from plan-d section 5
 
-Nothing about the law, arms, learners, seeds, margins or gates in plan-d section 5 changes. What
-this declaration adds:
+The law, the learners, the seeds and the margins do not change. The arm roles stay as declared
+(JS and KS gated), and no cell is relabelled. This declaration:
 
-1. The replicate count.
-2. The gated controls the pilot selected.
-3. How each red row the pilot predicts is read. The arm roles stay as declared (JS and KS gated),
-   and no cell is relabelled.
+1. sets the replicate count;
+2. adopts the gated controls the pilot selected;
+3. drops J from the run (plan-d: "J leaves the primary"), and a design test asserts it;
+4. adds a bias family (JS and KS × six targets), which plan-d sized but S-c's machinery did not
+   compute;
+5. states how each red row the pilot predicts is read (section 4).
+
+Two changes from plan-d go to Eric (decision card, 2026-12-04):
+- The JS bias reading: the guide has no bias-limit reading, so its authority is Eric's
+  "Run primary, bias as a limit" (2026-12-04).
+- JS's conservative calibration reading. Plan-d's pre-stated trigger is false (JS risk_never_t5
+  is 0.997, not above 1), so this reading departs from plan-d. It still meets the guide's own
+  condition: the pilot diagnosis puts the departure on the conservative side with no defect
+  found. JS0 (unbiased, same network g) shows the same excess, KS (true g) shows none, and the
+  reading applies to all six JS rows alike. Without it, JS risk_always_t5 reads defect_suspect
+  with probability about 0.99.
 
 ## 2. Size
 
@@ -22,11 +34,13 @@ this declaration adds:
   - Each row passes with probability 0.997.
 - The table phase holds `PRIMARY_REPLICATES = 1,000` JS fits on its own stream (record rule:
   primaries of 1,000 or more).
-- Cost, at 640 CPU-s per draw (the ensemble network dominates; J is not in the run):
-  - property phase: 3,600 × 640 s ≈ 640 CPU-h;
-  - table phase: 1,000 × 640 s ≈ 178 CPU-h;
-  - total about 820 CPU-h.
-- Placement: cloud runners, sharded, 4 cores each, checkpoint per draw (section 6).
+- Cost, at the pilot's loaded timing of about 741 CPU-s per draw (JI's ensemble network 738 s; J
+  is not in the run):
+  - property phase: 3,600 × 741 s ≈ 741 CPU-h;
+  - table phase: 1,000 × 741 s ≈ 206 CPU-h;
+  - total about 950 CPU-h.
+- Placement: twelve 4-core cloud runners, about 79 CPU-h and 20 to 24 h of wall time each, with a
+  checkpoint per draw and arm (section 6).
 
 ## 3. Gated controls (from the pilot's `select_gates`)
 
@@ -49,8 +63,10 @@ All margins are the record's defaults:
 **KS** (stacked initial, true g and retention):
 - Six calibration rows, read on the band rule.
 - Six bias rows, read on `standardized_bias_verdict`.
-- The pilot puts KS at SE ratio 0.989 to 1.003 and bias within 0.022 SD, so the family passes with
-  probability about 0.98.
+- At ratio 1 the KS calibration family passes with probability 0.98. At the pilot's plug-in
+  ratios (0.989 to 1.003) it passes with probability 0.949. KS's bias is within 0.022 SD.
+- KS has no mutation control of its own (S-c had XK1 and XK2). KS shares the stack construction
+  with JS, and XS1 to XS3 witness that construction on JS. KS's rows are unwitnessed by design.
 - A red KS row is a defect suspect in the construction: a stacked initial with a known mechanism
   must be calibrated and unbiased.
 
@@ -78,23 +94,50 @@ Each row is registered as follows:
 - `conservative`: a conservative-SE shortfall row, "conservative, by up to about 10%", owner X94.
   The pilot traced the excess to the estimated g: JS0, unbiased with the same network g, shows the
   same excess, and KS shows none. This is the g-projection term the IC omits.
-- `finite_sample`: the guide's finite-sample red, owner X94.
+- `finite_sample`: the guide's finite-sample red, owner X94. It registers only after a diagnosis
+  on fresh seeds clears it. The diagnosis: JS0 against JS and KS against JS on the same draws
+  (the remainder reading), and the network heads' g and Q errors.
 - `defect_suspect`: diagnosed before anything registers.
 - How often R = 3,600 reads a true ratio of 1.10 as conservative: 0.58.
 
-Bias. A red JS bias row is read as a learner-remainder limit only when both of these hold:
-- KS's bias row at the same target passes;
-- the paired `JS − KS` mean agrees with JS's bias within 3 paired MCSE.
+Bias. Each JS bias row publishes a `bias_reading`:
+- `within` when it passes.
+- `remainder_limit` when it is red, KS's bias row at that target passes, and the paired `JS − KS`
+  99% interval lies wholly on the side of JS's bias. JS and KS fit the same draw with the same
+  network, and KS declares the true mechanism. So the paired difference is what estimating g
+  adds.
+- `defect_suspect` otherwise.
 
-The pilot predicts:
-- ate_t5 red with probability 0.80 (bias 0.221 SD);
-- risk_always_t5 red with probability 0.05 (0.180 SD);
-- the other four pass.
+(Rev 1's "agrees within 3 paired MCSE" tested KS's bias against the paired MCSE, which is 3 to 5
+times smaller than KS's own MCSE. It failed by chance about half the time; review finding 1.)
 
-The limit is published with the measured bias and its 99% interval, owner X94, naming the learner
-(the stacked initial with the harness library on this law). Under the guide's nuisance rule (a
-study validates an estimator, not a nuisance learner), JS − KS is a learner miss. A JS bias row
-red without both conditions is a defect suspect.
+Designed chances at the pilot's values:
+- JS ate_t5 is red with probability 0.80 (bias 0.221 SD), and risk_always_t5 with probability
+  0.05 (0.180 SD). The other four pass.
+- The paired interval excludes 0 at every target with probability about 1: the paired mean is 28
+  to 36 paired MCSE at the pilot's R, and more at 3,600.
+- KS's bias rows pass with probability about 1.
+
+A JS bias row that stays red is published red. Its limit is stated with the measured bias and its
+99% interval, owner X94, and names the learner: `TDTransformer.full_path_ensemble()` as selected
+by the stack with the degree-2 quasibinomial `S`, at n = 2,000 on this law. The construction
+under validation is the stacked initial. Its learner is the network the stack selects, and the
+study validates the estimator, not the learner (guide, "Nuisances in estimator studies").
+
+## 4a. What the outcome allows
+
+- **Registers, and `joint_initial="stack"` leaves experimental**, when:
+  - every KS row is green;
+  - XS1 is gated on all six targets;
+  - every shift in SHIFT_GATED holds (design test);
+  - every JS calibration row reads `calibrated`, `conservative` or (after diagnosis)
+    `finite_sample`;
+  - every red JS bias row reads `remainder_limit`.
+
+  The support row then states the conservative SE and the bias limit.
+- **Blocks registration** until diagnosed: a red KS row, a JS calibration row reading
+  `defect_suspect`, a JS bias row reading `defect_suspect`, XS1 covering, or a failed shift gate
+  (XS2 and XS3 have no verdict row; a failing shift is a defect suspect).
 
 ## 5. Readings (reported, no verdict)
 
@@ -105,11 +148,25 @@ red without both conditions is a defect suspect.
 
 ## 6. Running it
 
+- Design tests (`tests/unit/test_deep_ltmle_stack_design.py`):
+  - recompute `DECLARED_REPLICATES`, `SHIFT_GATED` and `X_GATED` from the committed pilot rows
+    (`sizing`, `select_gates(rows, 3600)`);
+  - check the cells and roles, and that J is out;
+  - check the shard partition, the per-arm failures and both readings on synthetic rows with
+    controls;
+  - check the shift gate on the run's rows once they exist.
+- One environment for every shard: `uv sync --frozen --extra dev --extra torch` from the
+  committed `uv.lock`, and no other install. The resume key holds the Python, NumPy, SciPy, pandas
+  and scikit-learn versions, so a shard built differently cannot resume or merge (review
+  finding 6).
+- The table phase fits JS on draws `replicate_seed(STUDY, SCENARIO, r)`, with folds and network
+  from `SeedSequence((SEED, 1, r))`. It gates nothing; the record rule requires it.
+
 - Code: `tests/studies/deep_ltmle_stack_properties.py` and
   `tests/canonical/deep_ltmle_stack/regenerate.py`, modelled on S-c's.
 - The run is sharded (`--shard i/k`, contiguous blocks of property draws and table replicates),
   checkpointed per draw and arm, and resumable after a VM restart. `--merge` joins the shards at
   one commit.
-- Streams: `property_sample` and `property_fit` for the property draws, `SeedSequence((SEED, 1, r))`
-  for the table phase. Both are distinct from the pilot's `pilot` streams and the screen's.
+- Streams: `property_sample`, `property_fit` and `property_law` for the property draws. They are
+  disjoint from the pilot's `pilot` streams, the table phase's and the screen's (design test).
 - No margin, replicate count, law, learner, fold count or seed moves after a verdict is seen.
