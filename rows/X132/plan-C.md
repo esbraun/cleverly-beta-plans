@@ -1,6 +1,7 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C2, 2026-12-04. Reworks rev C1 after plan review C1 (`rows/X132/plan-review-C1.md`: verdict
+Rev C3, 2026-12-04. Remediates re-review C2 (`rows/X132/plan-review-C2.md`: amend then implement;
+3 major, 9 minor, 4 nits, all adopted; second table at the end). Rev C2 reworked rev C1 after plan review C1 (`rows/X132/plan-review-C1.md`: verdict
 rework; 10 major, 11 minor, 4 nits, all adopted; table at the end). Blip projections moved to Part
 B (`plan-B.md` rev B2, 1.1 item 6).
 
@@ -81,7 +82,12 @@ Each member reads a factor of this weight, in B 2.2's ratio form, from the uncli
 
 - **`g`:** A's member per arm on every row. The clever covariates divide by `g(a' | W)` (`H_Z`,
   `:264-266`) and by `g(a* | W)` (`:588`).
-- **`h` at arm `a'`, for each block `(a', a*)`:** given `(M, W)`, the factor is
+- **Blocks.** The static fit runs blocks `(1, 1)`, `(1, 0)` and `(0, 0)` (`mediation.py:955`). In
+  `_Clever.y` the `h` factor is `view.h[:, control]/h_clipped[rows, index]` (`:280-284`), exactly 1
+  when `a' = a*`. So the `h` and compatibility members run only on blocks with `a' != a*`; on the
+  equal-arm blocks `H_Y` divides by `g(a')` and `r` only, which A's `g` member and the `r` member
+  read. Without a binary intermediate (`has_z = False`) there is no `q/r` factor and no `r` member.
+- **`h` at arm `a'`, on blocks with `a' != a*`:** given `(M, W)`, the factor is
   `c(M, W) 1{A = a'}/h(a' | M, W)` with `c = h(a* | M, W)/g(a* | W)`. This is B 2.2's weighted arm
   member with `q = c`. The label is `1{A = a'}`, the score is `h(a' | M, W)`, the weight is `c`, read
   unclipped, and the groups are on `log(c/h(a'))`, the size of the weight `H_Y` divides by before
@@ -90,19 +96,21 @@ Each member reads a factor of this weight, in B 2.2's ratio form, from the uncli
   reading prints it.
 - **`r` per level `z`:** the factor `q(z | a', W)/r(z | a', M, W)` has conditional mean 1 given
   `(A = a', M, W)` when `r` is correct. This is B 2.2's weighted form with weight `q(z | a', W)`, on
-  the rows with `A = a'`. The weight is read from the initial out-of-fold `q`, not the block's
-  tilted `q~_k`, because the tilted `q` has read the labels. The redraw `Z ~ r` is exact.
-- **The `h`-`g` compatibility member:** `H_Y` divides by `g(a* | W)` on rows with `A = a'`. Under
-  correct `h` and `g`, `E[1{A = a'} h(a*)/(h(a') g(a*)) | W] = 1` needs `E[h(a* | M, W) | W] = g(a* | W)`.
-  `h` and `g` are fitted separately (`_mediation_nuisance.py:252-256`), so the two can disagree. The
-  member is `x = h(a* | M, W)/g(a* | W) - 1`, in groups of `g(a*)`, on every row. It has no fitted
-  law for `M` given `W`, so its reference is the chi-square on the empirical cluster sandwich. `x`
-  is a continuous ratio, not a Bernoulli residual, so A 2.3's low-count defect (Neyman against
-  Pearson) does not apply as such. Its size is gated in P0-C (5.2), with numbers only as the
-  fallback.
+  the rows with `A = a'`, in groups of `log(q/r)`, the size of the factor. The weight is read from
+  the initial out-of-fold `q`, not the block's tilted `q~_k`, because the tilted `q` has read the
+  labels. The redraw `Z ~ r` is exact.
+- **The `h`-`g` compatibility member, on blocks with `a' != a*`:** `H_Y` divides by `g(a* | W)` on
+  rows with `A = a'`. Under correct `h` and `g`, `E[1{A = a'} h(a*)/(h(a') g(a*)) | W] = 1` needs
+  `E[h(a* | M, W) | W] = g(a* | W)`. `h` and `g` are fitted separately
+  (`_mediation_nuisance.py:252-256`), so the two can disagree. The member is
+  `x = h(a* | M, W)/g(a* | W) - 1`, in groups of `g(a*)`, on every row. It has no fitted law for `M`
+  given `W`, so its reference is the chi-square on the empirical cluster sandwich. `x` is a
+  continuous ratio, not a Bernoulli residual, so A 2.3's low-count defect (Neyman against Pearson)
+  does not apply as such. Its size is gated in P0-C (5.2), with numbers only as the fallback.
 - **Incremental fits.** The treatment factor is the tilt ratio `g_delta(A | W)/g(A | W)`, B 2.2's
   IPSI form with `Y = delta_A`. The `(g_delta/h) q/r` column (`_b_column`, `:751-765`) is B 2.2's
-  weighted arm form, with weight `g_delta(a | W)` on `h`, and `r` is as above. The estimator divides
+  weighted arm form, with weight `g_delta(a | W)` on `h`, computed from the initial out-of-fold `g`
+  that the tilt member reads (`_b_column` computes it from the targeted `g1`), and `r` is as above. The estimator divides
   by the targeted `g`: the loop tilts it (`g_problem`, `:960-970`; estimates read `expit(state.g)`,
   `:1170`), shrink-bounded to `[0.0005, 0.9995]` (`:650`). The member reads the initial out-of-fold
   `g` because the tilted `g` solves `sum (A - g*) columns = 0` on all rows. Reading it would shrink
@@ -117,7 +125,9 @@ Each member reads a factor of this weight, in B 2.2's ratio form, from the uncli
 
 **What the estimator divides by.** The weight is `1/max(pi(a | L) S_c(u- | a, L), floor)` on the
 engine's grid (`_inverse` and `_product`, `survival/engine.py:2166-2177`). `S_c` is the cumulative
-product of `1 - clip(censoring_jumps)`, computed per block inside the walk, and it is not kept. The
+product of `1 - clip(censoring_jumps)`, computed per block both in the engine's first pass over the
+blocks (`:1690-1805`, which writes the record's censoring readers) and again in the walk; the
+grid-level values are not kept. The
 record stores `p1` (out of fold, unbounded, `:323-331`) and `retention_before` at the target times
 only (`(2, n, n_targets)`, `:332-338`, `:1795-1802`). The grid is every observed time up to the last
 target (`:1476`), so it has about `n` points.
@@ -143,30 +153,48 @@ time. It uses B 2.3's moment, null-form variance (`M_{k-1}^2 lambda_k/(1 - lambd
 step) and stratifier `Omega` (here `1/(pi S_c)` before the floor).
 
 **Storage step (streamed sufficient statistics).** Per-pair storage is `O(n M)`. That is about
-`n^2/2` pairs: `5 * 10^7` at `n = 10^4` and `5 * 10^9` at `n = 10^5`. So the walk records, per row,
-only what the member needs:
+`n^2/2` pairs: `5 * 10^7` at `n = 10^4` and `5 * 10^9` at `n = 10^5`. So the engine records, per row,
+only what the member needs, in two loops over the blocks:
 
-- **Group edges.** These are fixed before the walk from the deciles of `log(1/(pi S_c))` at the
-  target times, with A's merge rule applied to the per-group expected counts that the walk returns.
-  They depend on labels only through the `O(1/n)` edge effect that B 2.3 states.
-- **Per row, per group** (an `(n, G)` array each): the moment contribution and the predictable
-  variation `sum M_{k-1}^2 lambda_k/(1 - lambda_k)`. `Omega` rises along a row's censoring steps,
-  because `S_c` falls, so a row passes through the groups in order. Within a run of steps in one
-  group the increments telescope to `M_end - M_start`, so the moment is exact.
-- **For the redraw, when `n M <= PAIR_CAP = 10^7`:** per pair, the step's `lambda_k`, `M_{k-1}` and
-  its group, in `float32`/`int16`. That is about 100 MB at the cap, which is `n` near 4,500.
+- **First pass** (the existing one, `:1690-1805`): beside the censoring readers it already writes,
+  it collects the pairs' `log Omega` values into a reservoir sample from which the equal-count group
+  edges are taken, as B 2.3's edges over pairs, with A's merge rule applied to the expected counts
+  of the second pass. The edges depend on labels only through B 2.3's `O(1/n)` edge effect.
+- **Second loop over the blocks** (a new loop after the first pass, before the walk): per row, per
+  group, an `(n, G)` array each of the moment contribution and the predictable variation
+  `sum M_{k-1}^2 lambda_k/(1 - lambda_k)`, and an `(n, G, 2)` array of the entry and exit `Omega` of
+  the row's run in each group. `Omega` rises along a row's censoring steps, because `S_c` falls, so
+  a row passes through the groups in order, and within a run the increments telescope to
+  `M_end - M_start`, so the moment is exact.
+- **Per-pair values for the exact redraw**, when the pair count is at most `PAIR_CAP = 10^7`
+  pairs: one `float64` per pair, the pair's `Omega_k` (`lambda_k` and `M_{k-1}` follow from
+  consecutive `Omega`, and the group from `Omega`). That is 80 MB at the cap, about `n = 4,470`,
+  counted in the engine's memory model (`check_max_memory_bytes`).
+- **A step with `lambda_k = 1`** (`censoring_jumps` clipped to `[0, 1]`): a row at risk that is
+  not censored there is a finding with `p = 0` and the row count, as A's rows at a score of 0 or 1;
+  the pair is removed from the Wald and counted.
+- **Why a censored row's last step is in the member:** the step at `C_i` is not a factor of its
+  weight, but it is in the censoring hazard's risk set and carries the zero label, which is what
+  the increments test.
 
-The record gains these as fields written where the weight is computed (`_weight`, `:2147-2163`). The
-existing two-pass count (`_counted`) gives the edge pass. **The reference** is chosen by size:
+**The reference** is chosen by size:
 
 - **At or below `PAIR_CAP`:** B's independent-increment redraw. Within a run, the drawn sum is
-  `A_run - sum over zero draws of M_{k-1}/(1 - lambda_k)`. `A_run`, the run's
-  `sum M_{k-1} lambda_k/(1 - lambda_k)`, is fixed. The zero draws are sampled exactly by skipping
-  along the run's cumulative `-log(1 - lambda)`, so each draw costs `O(rows * runs * (1 + zeros))`
-  rather than `O(pairs)`. `B = max(2000, 400 m)`, with A's work cap.
-- **Above the cap:** the chi-square on the null-form Wald from the `(n, G)` sums. P0-C gates it at
-  the family's level on a heavy-weight law (5.2). If it fails, readings above the cap print numbers
-  only with the measured rate, as A's large-call S1N does.
+  `A_run - sum over zero draws of Omega_k`, with `A_run = Omega_end - M_start` fixed. The zero
+  draws are sampled exactly by skipping along the run's cumulative `-log(1 - lambda)`, which equals
+  `log(Omega_k/Omega_start)` (review C2's `skip.py`: KS `p = 0.97` against direct draws). Each draw
+  costs `O(rows * runs + zeros * log M)`, vectorized over rows. `B = max(2000, 400 m)`, with A's
+  work cap.
+- **Above the cap, first candidate:** the endpoint redraw. In the continuous-time limit the zero
+  draws of a run are a unit-rate Poisson process in `log Omega` over `[Omega_enter, Omega_exit]`,
+  each contributing `Omega` at its point, so a draw needs only the `(n, G, 2)` endpoints. Review C2
+  (`endpoints.py`) found its variance ratio to the exact redraw 0.995 and 1.006 with steps of
+  hazard at most 0.002 and 0.03, and 1.085 at 0.25. P0-C gates it on the heavy-weight law, with the
+  maximum step hazard recorded.
+- **Above the cap, second candidate:** the chi-square on the null-form Wald from the `(n, G)` sums,
+  if the endpoint redraw fails its gate. If both fail, readings above the cap print numbers only
+  with the measured rate, as A's large-call S1N does. P0-C forces this path by patching the cap,
+  as A's S1N cells did.
 
 **Family:** the members join X130 Part D's continuous-survival calibration family
 (`cs_propensity_report`, `_learner_families.py:1085-1096`), counted label-free.
@@ -188,19 +216,26 @@ The table (`balance_time.py:1052-1218`) has three kinds of row on baseline covar
 An exact redraw is impossible for the last two, because a row censored before `tau` does not show
 `T`. The band uses A's normal reference:
 
-- **Centre:** the plug-in null mean, with `K` replaced by `S_c(tau-)` and the arm by `p1`.
+- **Centre:** the plug-in null mean, with each arm indicator replaced by `p1` and each weighted
+  known indicator `K w` replaced by its received-arm conditional mean, written in IPCW form over
+  the known rows (reweighted by `K/S`), so it needs no unobserved `T`. Off the floor `K w` has
+  conditional mean `1/pi` and the terms cancel as in A; on the floor they do not, and the IPCW form
+  carries them.
 - **SE:** the linearized Hajek SMD.
-- **Variance:** the treatment part is A's null-form term. The censoring part uses the record-only
-  null variance. Given `(A, L, T)` and independent censoring, `Var(K/S_c(tau-)) = (1 - S)/S`, and
-  `sum_known K (1 - S)/S^2` estimates it without bias by IPCW, read from `retention_before` and
-  `retention_at_time`. This variance needs independent censoring, unlike the member of 2.2, and the
-  band's note says so.
-- **Floor:** where the floor binds, the weight does not move with `K`, so those rows' linearized
-  perturbation is zero and their censoring term is dropped. Keeping it would overstate the variance.
+- **Variance:** the treatment part is A's null-form term, in the same IPCW form on floored rows.
+  The censoring part is `sum_known K w^2 (1 - S) X^2`, with `w` the row's floored weight and `X` its
+  linearized coefficient: given `(A, L, T)` and independent censoring the row's censoring variance
+  is `w^2 S (1 - S) X^2`, and this is its unbiased IPCW estimate for any floor (review C2's
+  `band_floor.py`: ratio 1.007 to the Monte Carlo variance, against 0.81 when floored rows are
+  dropped). It is read from `retention_before` and `retention_at_time`. This variance needs
+  independent censoring, unlike the member of 2.2, and the band's note says so.
+- **Floored share:** the note prints the share of known rows on the floor. Above 5% the band is
+  empty with "the floor binds on x% of the known rows, where the band's centre rests on the IPCW
+  form only"; P0-C's band row measures size with the floor binding near that share.
 
 P0-C compares this variance with the streamed predictable variation of 2.2 and gates the band's
-size (5.2). The fallback is empty bands with the measured reason. The family is every banded row of
-the call, as B 2.7.
+size in the family-wise form (5.2). The fallback is empty bands with the measured reason. The
+family is every banded row of the call, as B 2.7.
 
 ### 2.4 Continuous-time longitudinal
 
@@ -244,7 +279,7 @@ Under outcome-dependent sampling, the treatment's law given the covariates in th
 population's. So A's per-row null fails in the sample, and only a design-weighted population moment
 has mean zero. Write `d_i` for the fit's design weight and `x_i e_i` for A's per-row moment.
 
-**Two-phase.** The design weight is `C * user/pi*`, where `pi*` is the sampling probability tilted
+**Two-phase.** The design weight is `d = C * user/pi*`, where `pi*` is the sampling probability tilted
 along `(1, G)/pi_n`, with every nuisance refitted at that weight (`two_phase.py:1617-1680`). The
 member uses the augmented phase-two moment, the estimator's own augmentation (`:15-20`) applied to
 the member:
@@ -255,12 +290,14 @@ the member:
 It has mean zero when `pi*` is correct, whether `pi` was declared or fitted, and it recovers the
 efficiency of the tilt. Its variance has two terms:
 
-- the population null term, `sum (C/pi*) (1 - s)/s e e^T`;
-- the sampling term on the residual, `sum C (1 - pi*)/pi*^2 (x e - G_hat)(x e - G_hat)^T`.
+- the population null term, `sum (C/pi*) user^2 (1 - s)/s e e^T`;
+- the sampling term on the residual, `sum C user^2 (1 - pi*)/pi*^2 (x e - G_hat)(x e - G_hat)^T`.
 
-Review C1's probe (`review-C1/twophase.py`) confirmed that the unaugmented form of this two-term
-variance is unbiased over cohort and phase-two draws. P0-C measures the augmented form on a fitted
-sampling model.
+Given the cohort, `E[m | cohort] = sum user x e`, so the cohort term is the null form, and
+`Var(m | cohort) = sum user^2 (1 - pi)/pi (x e - G)^2`, whose IPW estimate is the sampling term.
+With a fitted or tilted `pi*` and a consistent `G_hat`, estimating `pi` does not change the
+first-order variance; with an inconsistent `G_hat` the formula is conservative. P0-C measures the
+augmented form on a fitted sampling model.
 
 **Case-control** (weights of van der Laan 2008, installed by `with_weights`). Sampling is
 stratified on the outcome with fixed counts, so no per-row null variance exists. A prototype
@@ -271,7 +308,10 @@ ships:
 - **(i)** a bootstrap-t of the Wald statistic. Rows are resampled within outcome strata (whole sets
   in a matched design), with the score and groups held fixed. Each replicate's statistic is centred
   at the observed moment and studentized by its own sandwich. This is second-order accurate for the
-  skewed low-score sums.
+  skewed low-score sums. Where the prevalence `q0` is estimated in an independent sample (design I),
+  each replicate draws `q0*` from its sampling law, as the estimator's appendix variance term does
+  (`two_phase.py:31-33`). A replicate whose sandwich is singular counts in the tail, as A counts
+  empty-arm draws.
 - **(ii)** the stratified sandwich at a floor of 80.
 
 If neither passes, case-control members ship as numbers only, with the measured rates.
@@ -279,8 +319,10 @@ If neither passes, case-control members ship as numbers only, with the measured 
 **Replicate weights.** The moment vector is computed under the full weights and under each
 replicate column, with the score and groups held fixed (no refit). `V` is the design's replicate
 variance, with the centre and scale per type (`mse`, `data/replicates.py:24-28`). It replaces A's
-within-cluster term; it is not added to it. The reference is `F(G, nu - G + 1)` on
-`W (nu - G + 1)/(nu G)` (section 0), with `nu = replicate_df` (PSUs minus strata). Groups are merged
+whole variance, the null-form term and the cluster term both. The reference is `F(G, nu - G + 1)`
+on `W (nu - G + 1)/(nu G)` (section 0), with `nu = replicate_df` per type (`replicates.py:873-889`):
+rank minus 1 for BRR and Fay, groups minus 1 for JK1, groups minus strata for JKn and the
+bootstrap. Groups are merged
 until `G <= nu - 10`. P0-C also measures a variant merged to a floor of 40. If neither passes,
 replicate members are numbers only.
 
@@ -324,7 +366,10 @@ tolerance that differs from the shipped form's.
    - the `r` member with `q` weights has a nonzero mean where the unweighted one is zero;
    - the compatibility member has a nonzero mean when `E[h(a*) | W] != g(a*)` with each fitted
      separately;
-   - the incremental tilt and `g_delta`-weighted `h`.
+   - the incremental tilt and `g_delta`-weighted `h`, with exact values on a miscalibrated law;
+   - the compatibility member's arm: reading `g(a')` for `g(a*)` has a stated nonzero mean on an
+     incompatible law;
+   - the `h` and compatibility members are absent on the equal-arm blocks.
    The clipped-`h` mutation runs on a witness with rows below the bound. R-C3's list of divisors is
    pinned.
 2. **Continuous survival.**
@@ -333,22 +378,26 @@ tolerance that differs from the shipped form's.
    - A tied-time witness: the mutation that puts event rows back into the censoring risk set at their
      own time has an exact nonzero mean, against 0 for the shipped rule.
    - The skip sampler's draws match independent Bernoulli draws in law (chi-square goodness of fit
-     on a fixed run).
-   - Dropping the censoring steps changes the exact mean on a law with a miscalibrated censoring
-     curve.
+     on a fixed run); the endpoint redraw matches the exact redraw's variance within a stated
+     tolerance on a run with small step hazards.
+   - The censoring-step mutation (label "not censored", score `lambda_k`, so `rho = Y/lambda` with
+     mean `(1 - lambda)/lambda`) has an exact nonzero mean on an enumerated grid at the truth.
    - The band's IPCW variance matches a Monte Carlo over censoring draws given `(A, L, T)` on a
-     fixed small law.
+     fixed small law that includes floored rows; dropping the floored rows' term fails it.
 3. **Continuous longitudinal:** the streamed sums rebuild the slot weight; per-visit members match
    `cl_visit_models`' rows; the tie and segment witness of 2.4.
 4. **ATMLE:** the list of divisions; member rows and scores; the `cv` form reads the stored
    evaluation values; the controls-only omission.
 5. **Designs.**
-   - Two-phase: Monte Carlo over cohort and phase two. The sampling term is checked against the
-     fixed-cohort conditional variance, and the total against the full Monte Carlo. The mutant
-     that drops the population term fails the second check (review C1's probe values: conditional
-     135,018 against total 164,321).
-   - The augmented moment keeps mean zero with a fitted `pi*` on an enumerated design. The
-     unaugmented unweighted moment has a nonzero mean on an outcome-dependent design.
+   - Two-phase: with a fixed `G` (oracle, or fitted once outside the loop), a Monte Carlo over
+     cohort and phase two. The sampling term is checked against the fixed-cohort conditional
+     variance, and the total against the full Monte Carlo, with the expected values computed for
+     the augmented form in the test; the mutant that drops the population term fails the second
+     check.
+   - Augmentation witness: an enumerated design with a wrong `pi` and the true
+     `G(V) = E[x e | V, C = 1]`: the shipped sign has mean zero, and the flipped sign and the dropped
+     `G` term have stated nonzero means. The unaugmented unweighted moment has a nonzero mean on an
+     outcome-dependent design.
    - Case-control: the bootstrap-t's resampling respects strata and matched sets.
    - Replicate: `V` equals a hand-computed replicate variance for JKn, bootstrap, BRR and Fay; the
      `F` degrees of freedom.
@@ -356,13 +405,18 @@ tolerance that differs from the shipped form's.
 
 **Mutations by member kind** (used in section 4 and in the study):
 
-| member kind | mutation | nonzero witness |
+| member kind | mutation (nonzero at the truth unless stated) | witness |
 | --- | --- | --- |
 | treatment arm | `1/(1 - s)` | as A |
-| censoring step | label "censored", score `lambda_k` | 4.2 |
-| tilt | `delta` and `1/delta` swapped | 4.1 |
-| weighted member | weight dropped | 4.1 |
-| design moment | the unweighted moment; the population term dropped | 4.5 |
+| censoring step | label "not censored", score `lambda_k` (`rho = Y/lambda`) | 4.2 |
+| censoring risk set | event rows back in the risk set at their own time | 4.2 tie witness |
+| tilt | `delta` swapped for `1/delta` in `s~` only | 4.1 |
+| weighted member | weight dropped (mean zero at the truth: exact values on a miscalibrated law, and the study cell gates the difference, as B 5.3) | 4.1 |
+| compatibility arm | `g(a')` for `g(a*)` (exact value on an incompatible law) | 4.1 |
+| design moment | the unweighted moment; the augmentation's sign flipped; the population term dropped | 4.5 |
+
+Every mutation in the study mutates the observed statistic only, with the reference unchanged
+(B 5.3's seam controls).
 
 ## 5. Study `inverse-weight-calibration-families`
 
@@ -380,17 +434,17 @@ least 1,000 data sets.
   - compatibility detection with `g` fitted on a reduced `W`;
   - the weighted `h` member's rate under calibration alone, as information.
 - **Continuous survival:**
-  - size on oracle `pi` and `S_c`, with tied times present;
+  - size on oracle `pi` and `S_c`, with tied times present, and on a correct cross-fitted fit;
   - detection with a censoring model that omits the treatment;
   - band size on oracle scores and on a correct learned fit;
   - band detection on a misspecified propensity;
   - the tie mutation.
 - **Continuous longitudinal:**
-  - size on oracle;
+  - size on oracle and on a correct cross-fitted fit;
   - detection with a visit treatment model that omits the last covariate;
   - detection with a censoring model that omits the treatment.
 - **ATMLE:**
-  - `g` and missingness size and detection;
+  - `g` and missingness size on oracle and on a correct cross-fitted fit, and detection;
   - the controls-only design;
   - `form="cv"`.
 - **Designs:**
@@ -404,20 +458,30 @@ least 1,000 data sets.
 
 ### 5.2 Pilot P0-C (its own seed stream)
 
-The gate is A's form. At level `alpha'`, a reference passes when the 99% upper Clopper-Pearson
-bound of its member-level rejection rate is at most `1.5 alpha'` and the 99% lower bound is at least
-`0.4 alpha'`. `alpha'` is `0.05/m` for the family size the declared laws produce, and also 0.05.
-Each decision states its law, `n` and `R`:
+**Gates.** A per-member gate at `0.05/m` is unattainable at a resolvable count for these family
+sizes (review C2: at `R = 10,000` an exact reference passes with probability 0.30 at `m = 20`), so
+gated and recorded rates are separate, as in B 5.2:
 
-| decision | law, `n` | `R` | pass | fallback |
+- **Family-wise gate** (A's B2 form): the rate of data sets with any finding in the family,
+  on oracle scores, 99% upper Clopper-Pearson bound at most 0.075 at nominal 0.05. The counting
+  unit is the data set.
+- **Reference gate** for each new reference: its single member's rate at 0.0125 (A's P0-d form:
+  upper bound at most `1.5 * 0.0125`, lower at least `0.4 * 0.0125`), at `R = 10,000`, where an
+  exact reference passes with probability 0.997.
+- **Recorded, ungated:** each member's rate at `0.05/m`, and the bands' per-row rates.
+
+| decision | law, `n` | `R` | gates | fallback |
 | --- | --- | --- | --- | --- |
-| compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | gate | numbers only |
-| continuous-survival chi-square above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000 | 10,000 | gate | numbers only above the cap |
-| continuous-time band variance (2.3) | survival oracle, 2,000 | 4,000 | gate at 0.05 and `alpha'` | empty bands with the reason |
-| two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | gate | numbers only |
-| case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | first that passes | numbers only |
-| replicate `F`, floor-40 variant (2.6) | JKn with `nu = 30`, bootstrap with `nu = 60` | 10,000 | gate | numbers only |
-| design bands (2.6) | each design's law | 4,000 | gate at 0.05 and `alpha'` | empty bands |
+| compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
+| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | 10,000 | reference; family-wise | numbers only above the cap |
+| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family | empty bands with the reason |
+| two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
+| case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | reference; family-wise; first that passes | numbers only |
+| replicate `F`, floor-40 variant (2.6) | JKn with `nu = 30`, bootstrap with `nu = 60`, BRR with `nu = 16` | 10,000 | reference; family-wise | numbers only |
+| design bands (2.6) | each design's law | 10,000 | family-wise over the band family | empty bands |
+
+The two-phase row runs the shipped fit (the tilted `pi*` is part of what is measured); the other
+reference rows run the member statistic on the law's scores, as A's P0-d did.
 
 P0-C also times the storage steps and readings at `n` in {2,000, 10,000}, and records the share of
 survival readings above `PAIR_CAP`.
@@ -471,3 +535,24 @@ Eric's card and applies here the same way.
 | m10 sources | section 0, the Hotelling argument stated with its assumption |
 | m11 docs | section 6, section 3 |
 | nits | engine citation (2.2); clips on `g` (2.5); R-C1 docs sentence; bands across both calls (section 1) |
+
+## Remediation of re-review C2
+
+| finding | where it went |
+| --- | --- |
+| MA1 gates unattainable | 5.2: family-wise gate, single-member reference gate at 0.0125, `0.05/m` recorded; counting unit stated; B's 5.2 already uses this form (rev B3) |
+| MA2 floor rule and centre | 2.3 centre in IPCW form, floored IPCW variance, floored-share rule; 4.2 floored rows; 5.2 band row |
+| MA3 mutations zero at the truth | section 4 table rewritten; augmentation and compatibility-arm witnesses; tie mutation added; seam controls |
+| mi1 blocks | 2.1 blocks paragraph; `has_z`; `r` groups |
+| mi2 `PAIR_CAP` | 2.2: cap on pairs, one `float64` per pair, memory model, cap patched in P0-C |
+| mi3 storage site | 2.2: first pass and a second loop over the blocks |
+| mi4 endpoint redraw | 2.2 above-cap first candidate; 5.2 |
+| mi5 edges and `lambda = 1` | 2.2: edges over pairs from the first pass; the `lambda = 1` rule |
+| mi6 two-phase test values, user weights | 4.5 fixed `G`, own values; 2.6 user weights and the conservative statement |
+| mi7 case-control gaps | 2.6 (i): `q0*` drawn, singular replicates |
+| mi8 replicate variance and `nu` | 2.6: whole variance replaced, `nu` per type; BRR row in 5.2 |
+| mi9 learned-fit size cells | 5.1 |
+| n1 censored row's last step | 2.2 |
+| n2 incremental `g_delta` | 2.1 |
+| n3 skip cost | 2.2 |
+| n4 pilot runs | 5.2 last paragraph |
