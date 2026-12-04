@@ -57,6 +57,9 @@ A brief is mechanical: a runner follows it without design judgment. It gives:
   before its property phase ends, and the run key hashes the tree. Before relaunching, move those
   untracked files out of the tree, check `git status -s` is empty, and confirm the log reuses the
   cached phase;
+- a `Scratch:` line naming every folder the run writes outside the repo (`--output`, `--cache`,
+  the driver's run scratch, logs), and a last step that deletes each one once the results are
+  pushed ([scratch and caches](#scratch-and-caches));
 - the push fallback: when `git push` fails server-side ("commit_refs"), push the files through
   the REST git data API ([environment](environment.md#cloud-sessions)).
 
@@ -115,6 +118,41 @@ names, and build cache unused for a week. It never removes volumes (`cleverly-ca
 runs' checkpoints), running containers, images a study names, or other projects' images; those
 are left for Eric. Docker Desktop does not shrink its disk file by itself, so freed space shows
 in `docker system df` before it shows on the host disk.
+
+## Scratch and caches
+
+Scratch is anything a run, review or probe writes that the result does not need once it is
+committed: checkpoints, `--output` and `--cache` folders, the driver's run scratch
+(`%LOCALAPPDATA%/cleverly/runs` locally, `~/.cache/cleverly/runs` in the cloud), cleverly-tmle's
+`.evidence-cache/` and `.tmp/`, logs, extra worktrees. Cleanup happens at fixed points, not when
+someone notices a full disk.
+
+- **Never in `/mnt/project-files`.** That folder is shared, capped at 50,000 files, and outlives
+  every thread; X41 and X39 checkpoints filled it in 2026-12. Checkpoints go to the brief's
+  checkpoint branch (`<run branch>-ckpt`), scratch to the machine's own disk. Only finished
+  deliverables go there.
+- **Name it.** Each brief, and the "Running jobs" line of `progress.md`, carries a
+  `Scratch: <path>, <path>` line for every folder outside the repo the job writes, on whichever
+  machine. A runner that picks a folder at run time adds it to its report.
+- **Delete at the end of the job.** A runner's last step, after its results are pushed and the
+  row thread confirmed receipt, deletes its `Scratch:` folders. A declared run with `--keep-cache`
+  keeps its run scratch for audit until its results PR merges; the row thread (or the local queue
+  thread, for a local job) then deletes it. A subagent deletes its `{SCRATCH}` before it returns,
+  unless its report cites a file there.
+- **Delete at row close.** `tools/plans.py close-row` prints every `Scratch:` line in the row's
+  files before deleting them; the closing thread deletes each folder that still exists (or asks
+  the local queue thread to, for the local machine) and its worktrees.
+- **Keep on purpose.** To hold scratch past those points (an audit Eric asked for, a red cell
+  under diagnosis), put a `.keep-scratch` file in the folder that says why and until when.
+- **Weekly sweep.** `python tools/scratch.py <folder>...` lists each top-level entry: entries named
+  for a closed row (`x41/`, `X54-l-shard2/`) are deleted, open rows' are kept, and others idle 14
+  days are listed (deleted too with `--delete-idle`, for folders that hold only run scratch). It
+  deletes only with `--apply`. Every Monday the coordinator's weekly hygiene check runs it on
+  `/mnt/project-files/` (without `--delete-idle`); the local queue thread runs it with the
+  weekly Docker hygiene on `%LOCALAPPDATA%/cleverly/runs` and its outputs root (with
+  `--delete-idle`) and lists stray worktrees with `git worktree list`. Each reads the plan, then
+  reruns with `--apply`. Cloud containers are reclaimed when idle, so cloud scratch needs only the
+  end-of-job step.
 
 ## Red cells
 
