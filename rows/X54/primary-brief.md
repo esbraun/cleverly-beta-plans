@@ -8,16 +8,16 @@ Report back to the X54 row thread ("Continue X54 part (l)") when done or blocked
 The property record is already committed; the declared run reuses it and fits only the primary.
 A smoke at 16 draws took 9 s on one core, so the whole run is about 15 to 30 CPU-minutes.
 
-**Where:** one cloud runner. Commit `ef4f47981` on cleverly-tmle branch `claude/project-thread-9wjk78`.
+**Where:** one cloud runner. Commit `11a71d2cc` on cleverly-tmle branch `claude/project-thread-9wjk78`.
 
 ## Setup
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git checkout -B claude/x54-l-primary ef4f47981
-git push -u origin claude/x54-l-primary   # the run guard needs HEAD equal to its upstream
+git fetch origin claude/project-thread-9wjk78 && git checkout -B claude/x54-l-primary 11a71d2cc
+git push -f -u origin claude/x54-l-primary   # the run guard needs HEAD equal to its upstream
 uv sync --extra dev
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONPATH=.
 SCRATCH=$HOME/x54-primary-scratch   # Scratch: deleted after the push
 ```
 
