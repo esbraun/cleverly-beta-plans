@@ -15,13 +15,13 @@ about 20 to 24 h of wall time. Each runner runs one shard `k` of 12.
 
 ## Setup
 
-- **Code:** cleverly-tmle commit `COMMIT` (branch `claude/project-thread-icanou`). Check out
+- **Code:** cleverly-tmle commit `336ce617d3` (branch `claude/project-thread-icanou`). Check out
   exactly that commit and leave the tree clean. The run guard refuses a dirty tree, or a `HEAD`
   that differs from its upstream.
 
   ```bash
   git fetch origin claude/project-thread-icanou
-  git checkout -B claude/x94-sd-run-<k> COMMIT
+  git checkout -B claude/x94-sd-run-<k> 336ce617d3
   git push -u origin claude/x94-sd-run-<k>
   git status -s          # must print nothing
   ```
@@ -74,7 +74,7 @@ Push your checkpoints so that a lost machine loses at most about an hour. Use a 
 never the run's checkout: a commit there would move `HEAD` and the guard would refuse the resume.
 
 ```bash
-git worktree add $HOME/sd-results-<k> -b claude/x94-sd-results-<k> COMMIT
+git worktree add $HOME/sd-results-<k> -b claude/x94-sd-results-<k> 336ce617d3
 # every hour, and at the end:
 rsync -a $OUT/ $HOME/sd-results-<k>/sd-run/shard-<k>/
 cd $HOME/sd-results-<k> && git add -f sd-run && \
