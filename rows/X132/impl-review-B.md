@@ -1,7 +1,7 @@
 # X132 Part B implementation review (2026-12-04)
 
 Reviewer: an independent review agent on the branch diff of cleverly-tmle
-`claude/project-thread-nzzhpp` (Part B code at 1f… through 341fa3dfeb) against plan B rev B4.
+`claude/project-thread-nzzhpp` (Part B code through 341fa3dfeb) against plan B rev B4.
 Verdict: **fix first**. The statistics follow plan B's derivations (ratio member and its draws,
 the pair builder's redraw at each step, the weights M_{k-1}, the Omega stratifier, the clustered
 variance rule, the over-time denominators, streams, e_min, B = max(2000, 800 m) with its 200 m
