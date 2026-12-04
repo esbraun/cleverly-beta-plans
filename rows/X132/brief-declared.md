@@ -1,14 +1,23 @@
-# X132 declared-run runner brief (2026-12-03, rev 1)
+# X132 declared-run runner brief (2026-12-04, rev 2)
+
+**Rev 2.** The rev 1 run at `2460157251` finished shards 1 to 3, but every primary fit of shard 4
+raised (`TMLEResult` has no `initial_estimates`; fixed at `99051d3816`, with a one-key test, plus
+the module list at `9ae9e6bcd5`). The run key includes the commit, so all four shards rerun at
+`9ae9e6bcd5` into new directories and onto new branches (`claude/x132-run2`,
+`claude/x132-run2-ckpt`). Leave `claude/x132-run`, `claude/x132-run-ckpt` and any old
+`/tmp/x132-run*` and `/tmp/x132-ckpt` alone; do not reuse their checkpoints. `claude/x132-run2`
+already exists on origin at the commit, so every runner checks it out. If the container has no
+`.venv`, create it with `uv sync --extra dev --extra study` (changes no repo file).
 
 The declared run of `inverse-weight-calibration` (plan rev 13.3, section 5.3), through
 `tests/canonical/inverse_weight_calibration/regenerate.py`, the sharded declared-run form
 (`tests/canonical/sharded_run.py`). Mechanical; no design judgment. The design test already holds
 the declaration (`tests/unit/test_inverse_weight_calibration_design.py`).
 
-**Commit:** `2460157251` (on `claude/project-thread-nzzhpp`). **Branches:** the run creates
-`claude/x132-run` (the run and its results) and `claude/x132-run-ckpt` (checkpoint tarballs only).
+**Commit:** `9ae9e6bcd5` (on `claude/project-thread-nzzhpp`). **Branches:** the run creates
+`claude/x132-run2` (the run and its results) and `claude/x132-run2-ckpt` (checkpoint tarballs only).
 Never force-push or reset an existing remote branch. Runners may commit and push results to
-`claude/x132-run`, and checkpoints to `claude/x132-run-ckpt`; open no PR.
+`claude/x132-run2`, and checkpoints to `claude/x132-run2-ckpt`; open no PR.
 
 **Report to:** the row thread "Deliver roadmap row X132". **Never** change code, thresholds,
 seeds, laws or tests, and never rerun anything to change a result. A traceback, a refusal, or a red
@@ -53,21 +62,21 @@ starts with its own variables line; run each block in one call. Set `I` to the r
 
 ## Setup (each runner)
 
-The first runner to start creates `claude/x132-run`; the others check it out.
+The first runner to start creates `claude/x132-run2`; the others check it out.
 
 ```bash
 cd /home/user/cleverly-tmle
 git fetch origin
-if git ls-remote --exit-code origin claude/x132-run >/dev/null; then
-  git checkout -B claude/x132-run origin/claude/x132-run
+if git ls-remote --exit-code origin claude/x132-run2 >/dev/null; then
+  git checkout -B claude/x132-run2 origin/claude/x132-run2
 else
-  git checkout -B claude/x132-run 2460157251abf2bdcd909cb69594d150939535ff
-  git push -u origin claude/x132-run
+  git checkout -B claude/x132-run2 9ae9e6bcd5d43f18d973d473dbf99d8adbc568a3
+  git push -u origin claude/x132-run2
 fi
-git branch --set-upstream-to=origin/claude/x132-run
-test "$(git rev-parse HEAD)" = "2460157251abf2bdcd909cb69594d150939535ff" || { echo "wrong commit: stop"; exit 1; }
+git branch --set-upstream-to=origin/claude/x132-run2
+test "$(git rev-parse HEAD)" = "9ae9e6bcd5d43f18d973d473dbf99d8adbc568a3" || { echo "wrong commit: stop"; exit 1; }
 test -z "$(git status --porcelain)" || { echo "tree dirty: stop"; exit 1; }
-mkdir -p /tmp/x132-run      # outside the repo
+mkdir -p /tmp/x132-run2      # outside the repo
 ```
 
 ## Run one shard
@@ -75,16 +84,16 @@ mkdir -p /tmp/x132-run      # outside the repo
 ```bash
 cd /home/user/cleverly-tmle
 I=1
-O=/tmp/x132-run/shard-$I; R=tests.canonical.inverse_weight_calibration.regenerate; J=$(nproc --all)
+O=/tmp/x132-run2/shard-$I; R=tests.canonical.inverse_weight_calibration.regenerate; J=$(nproc --all)
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONPATH=.
 nohup .venv/bin/python -m $R --output $O --jobs $J --shard $I/4 >> $O.stdout.log 2>&1 &
 echo $! > $O.pid
 ```
 
-The first stdout line reads `shard $I/4: 27375 keys into /tmp/x132-run/shard-$I` (28375 for shard
+The first stdout line reads `shard $I/4: 27375 keys into /tmp/x132-run2/shard-$I` (28375 for shard
 4). The shard is done when the process has exited and stdout's last line reads
-`shard $I/4 wrote /tmp/x132-run/shard-$I; complete: True`, and `$O/shard.json` has
+`shard $I/4 wrote /tmp/x132-run2/shard-$I; complete: True`, and `$O/shard.json` has
 `"complete": true`. `complete: False`, or a traceback, stops the runner: report it.
 
 **Keepalive.** Cloud machines restart when a session sits idle. Keep the session active for the
@@ -93,7 +102,7 @@ mid-run. Each check prints one line (the run writes no per-key log line; progres
 checkpoint files against the shard's 27,375 or 28,375):
 
 ```bash
-I=1; O=/tmp/x132-run/shard-$I
+I=1; O=/tmp/x132-run2/shard-$I
 kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; find $O/checkpoints -type f -name '*.pkl.gz' | wc -l; tail -1 $O.stdout.log
 ```
 
@@ -101,28 +110,28 @@ kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; find $O/checkpo
 
 - Each finished key is one file under `$O/checkpoints/`, written atomically.
 - At least every 30 minutes and when the shard finishes, push one tarball of the shard's output
-  (`checkpoints`, `shard.json`, `run.log`) and its stdout log to `claude/x132-run-ckpt` from a
+  (`checkpoints`, `shard.json`, `run.log`) and its stdout log to `claude/x132-run2-ckpt` from a
   second worktree (never commit into the running tree). The first push creates the branch from the
-  run branch; every later push and restore builds on `origin/claude/x132-run-ckpt` and never
+  run branch; every later push and restore builds on `origin/claude/x132-run2-ckpt` and never
   resets it. Shards push to their own file, so concurrent pushes only need a rebase:
 
   ```bash
   cd /home/user/cleverly-tmle
-  I=1; O=/tmp/x132-run/shard-$I; C=/tmp/x132-ckpt
+  I=1; O=/tmp/x132-run2/shard-$I; C=/tmp/x132-ckpt2
   if [ ! -d $C ]; then
     git worktree prune
-    if git ls-remote --exit-code origin claude/x132-run-ckpt >/dev/null; then
-      git fetch origin claude/x132-run-ckpt
-      git worktree add $C -B claude/x132-run-ckpt origin/claude/x132-run-ckpt
+    if git ls-remote --exit-code origin claude/x132-run2-ckpt >/dev/null; then
+      git fetch origin claude/x132-run2-ckpt
+      git worktree add $C -B claude/x132-run2-ckpt origin/claude/x132-run2-ckpt
     else
-      git worktree add --no-track $C -B claude/x132-run-ckpt origin/claude/x132-run
+      git worktree add --no-track $C -B claude/x132-run2-ckpt origin/claude/x132-run2
     fi
   fi
   mkdir -p $C/run
-  tar czf $C/run/shard-$I.tgz --exclude='*.tmp' --warning=no-file-changed --warning=no-file-removed -C /tmp/x132-run shard-$I shard-$I.stdout.log
+  tar czf $C/run/shard-$I.tgz --exclude='*.tmp' --warning=no-file-changed --warning=no-file-removed -C /tmp/x132-run2 shard-$I shard-$I.stdout.log
   echo "tar exit $?"    # 1 is expected while the run writes; 2 is an error: report it
   cd $C && git add -f run/shard-$I.tgz && git commit -qm "X132 run shard $I/4 checkpoint $(find $O/checkpoints -type f | wc -l) keys" \
-    && { git push -q origin claude/x132-run-ckpt || { git pull -q --rebase origin claude/x132-run-ckpt && git push -q origin claude/x132-run-ckpt; }; }
+    && { git push -q origin claude/x132-run2-ckpt || { git pull -q --rebase origin claude/x132-run2-ckpt && git push -q origin claude/x132-run2-ckpt; }; }
   ```
 
   Post each push's commit to the row thread. If `git push` fails server-side ("commit_refs"),
@@ -131,11 +140,11 @@ kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; find $O/checkpo
 
   ```bash
   cd /home/user/cleverly-tmle
-  I=1; C=/tmp/x132-ckpt
+  I=1; C=/tmp/x132-ckpt2
   git worktree prune
-  git fetch origin claude/x132-run-ckpt
-  git worktree add $C -B claude/x132-run-ckpt origin/claude/x132-run-ckpt
-  mkdir -p /tmp/x132-run && tar xzf $C/run/shard-$I.tgz -C /tmp/x132-run && find /tmp/x132-run/shard-$I/checkpoints -type f | wc -l
+  git fetch origin claude/x132-run2-ckpt
+  git worktree add $C -B claude/x132-run2-ckpt origin/claude/x132-run2-ckpt
+  mkdir -p /tmp/x132-run2 && tar xzf $C/run/shard-$I.tgz -C /tmp/x132-run2 && find /tmp/x132-run2/shard-$I/checkpoints -type f | wc -l
   ```
 
   Then check `git status -s` prints nothing and `HEAD` is the commit above, and run the Run block
@@ -146,37 +155,37 @@ kill -0 $(cat $O.pid) 2>/dev/null && echo alive || echo stopped; find $O/checkpo
 
 Wait until each of shards 1 to 3 has pushed its final tarball (its commit message reads
 `... checkpoint 27375 keys`, and its runner has posted `complete: True` to the row thread). Then
-restore all four into `/tmp/x132-run` and merge:
+restore all four into `/tmp/x132-run2` and merge:
 
 ```bash
 cd /home/user/cleverly-tmle
-C=/tmp/x132-ckpt; R=tests.canonical.inverse_weight_calibration.regenerate; J=$(nproc --all)
+C=/tmp/x132-ckpt2; R=tests.canonical.inverse_weight_calibration.regenerate; J=$(nproc --all)
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONPATH=.
-cd $C && git pull -q origin claude/x132-run-ckpt && cd /home/user/cleverly-tmle
-for i in 1 2 3; do tar xzf $C/run/shard-$i.tgz -C /tmp/x132-run; done
-for i in 1 2 3 4; do grep -q '"complete": true' /tmp/x132-run/shard-$i/shard.json || { echo "shard $i incomplete: stop"; exit 1; }; done
+cd $C && git pull -q origin claude/x132-run2-ckpt && cd /home/user/cleverly-tmle
+for i in 1 2 3; do tar xzf $C/run/shard-$i.tgz -C /tmp/x132-run2; done
+for i in 1 2 3 4; do grep -q '"complete": true' /tmp/x132-run2/shard-$i/shard.json || { echo "shard $i incomplete: stop"; exit 1; }; done
 test -z "$(git status --porcelain)" || { echo "tree dirty: stop"; exit 1; }
-.venv/bin/python -m $R --output /tmp/x132-run/merged --jobs $J \
-  --merge /tmp/x132-run/shard-1 /tmp/x132-run/shard-2 /tmp/x132-run/shard-3 /tmp/x132-run/shard-4 \
-  2>&1 | tee /tmp/x132-run/merge.stdout.log
+.venv/bin/python -m $R --output /tmp/x132-run2/merged --jobs $J \
+  --merge /tmp/x132-run2/shard-1 /tmp/x132-run2/shard-2 /tmp/x132-run2/shard-3 /tmp/x132-run2/shard-4 \
+  2>&1 | tee /tmp/x132-run2/merge.stdout.log
 ```
 
 The merge refuses unless every shard is complete, ran at this commit under this run's key, and
 the four hold all 110,500 keys once. It fits nothing: it joins the checkpoints, writes the
-artifacts, the manifest and `run.log` into `/tmp/x132-run/merged`, and copies them into
+artifacts, the manifest and `run.log` into `/tmp/x132-run2/merged`, and copies them into
 `tests/canonical/inverse_weight_calibration/`. It exits non-zero if a gated cell is red, after the
 copy.
 
-**Finish in the main tree** (on `claude/x132-run`; nothing else is running): commit everything
+**Finish in the main tree** (on `claude/x132-run2`; nothing else is running): commit everything
 the declared run wrote into the study directory, and nothing else:
 
 ```bash
 cd /home/user/cleverly-tmle
 git status -s                       # only paths under tests/canonical/inverse_weight_calibration/
 git add tests/canonical/inverse_weight_calibration
-git commit -m "X132 declared run of inverse-weight-calibration at 2460157251"
-git push origin claude/x132-run
+git commit -m "X132 declared run of inverse-weight-calibration at 9ae9e6bcd5"
+git push origin claude/x132-run2
 ```
 
 That is: `replicates.parquet`, `summary.csv`, `equivalence.csv`, `performance-tests.csv`,
