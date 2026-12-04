@@ -17,7 +17,7 @@ The law, the learners, the seeds and the margins do not change. The arm roles st
    compute;
 5. states how each red row the pilot predicts is read (section 4).
 
-Two changes from plan-d go to Eric (decision card, 2026-12-04):
+Two changes from plan-d went to Eric. He approved both on 2026-12-04: "Run primary, bias as a limit" (15:16Z) and "Yes, conservative reading" at about 950 CPU-h (18:59Z).
 - The JS bias reading: the guide has no bias-limit reading, so its authority is Eric's
   "Run primary, bias as a limit" (2026-12-04).
 - JS's conservative calibration reading. Plan-d's pre-stated trigger is false (JS risk_never_t5
