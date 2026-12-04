@@ -1,6 +1,9 @@
 # X132 plan, Part B: inverse-weight calibration and tested balance for `longitudinal` fits
 
-Rev B5, 2026-12-04 (applies the P0-B study design review, `rows/X132/study-review-p0b.md`:
+Rev B6, 2026-12-04 (applies the repeat P0-B design review, `rows/X132/study-review-p0b-2.md`:
+LB4's node-2 learner is main terms, LB4's ladder gains `c = -2.5`, LB5's retention reads `A_t` at
+-1.5 and its detection is claimed through the cumulative member; section 5.1 only). Rev B5,
+2026-12-04 (applies the P0-B study design review, `rows/X132/study-review-p0b.md`:
 LB4's learner, gate (ii) at the learned family with 2,500 keys per member, the regularized
 flexible learner, LB5's competing factor read in 5.3, records added; section 5 only). Rev B4,
 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: B-1 to B-6; final for
@@ -533,23 +536,29 @@ copies into the test module.
 - **LB3s, steep scores:** LB0 with `beta_1 = 2.5`; the redraw's size recorded without a gate.
 - **LB4, cumulative only:** node 2's true propensity also reads the lagged `L_1` with coefficient
   `c` (P0-B constant, chosen for a target power of 0.8 for the cumulative member at the declared
-  `n`; `c = -2` gives about 0.998 at `n = 2000`, review B2's `lb4_lagged.py`). The node-2 learner
-  is flexible in `L_2` and interacted with `A_1` and omits `L_1`, so it is the projection
-  `E[g_2 | L_2, A_1 = 1]` and calibrated on the followers in every group of its score, while the
+  `n`; `c = -2` gives about 0.998 at `n = 2000`, review B2's `lb4_lagged.py`; the ladder is
+  `c` in -1, -1.5, -2, -2.5). The node-2 learner omits `L_1`, so it approximates the projection
+  `E[g_2 | L_2, A_1]` and is calibrated on the followers in every group of its score, while the
   cumulative weight is miscalibrated through `M_1 = 1/g_1(L_1)`. X130's history test will flag
   this law; LB4 claims only that the per-node members read at size and the cumulative member
   separates. P0-B (b) checks the per-node members' size on the learned projection. The learner
-  (rev B5) is a logistic in `W`, a five-knot cubic spline of `L_2`, `A_1` and `A_1` times the
-  spline, on node 2's design only; every other node keeps the main-terms logistic. A main-terms
-  GLM on the full history is the true model of this law (study review finding 1). At `c = -2`,
-  `n = 2000` the smoke detected 18 of 20 with 1 of 20 per-node findings.
-- **LB5, censoring and competing:** LB0 with a censoring model that omits `A_t` (detection) and an
+  (rev B6) is a main-terms logistic in `W`, `L_2` and `A_1` on node 2's design only; every other
+  node keeps the main-terms logistic on its full design. A main-terms GLM on the full history is
+  the true model of this law (study review finding 1). A spline of `L_2` by `A_1` (rev B5) was
+  rejected: its variance on node 2's narrow logit spread made the per-node treatment members
+  reject at 0.11 (repeat review finding 1). With main terms, at `c = -2`, `n = 2000`, 40 keys:
+  cumulative detection 38 of 40, per-node treatment findings 0 of 40, node-2 slope median 0.95,
+  inside its family interval on all 40.
+- **LB5, censoring and competing:** LB0 with retention reading `A_t` at -1.5 (LB0: +0.5), a
+  censoring model that omits `A_t` (detection) and an
   eliminated competing cause with a logistic competing factor. The engine takes no declared
   competing factor, so the competing member's size is read in 5.3 on a correct cross-fitted GLM,
   not on oracle scores, and P0-B records the censoring detection only (rev B5). The censoring
-  member pools the regimens' followers, over which a learner without `A_t` stays calibrated, so
-  its detection may be weak; the cumulative member reads the per-regimen effect, and P0-B
-  records both.
+  member pools the regimens' followers, over which a learner without `A_t` stays calibrated
+  within its score groups, so it cannot detect this law by construction; the claim is made
+  through the cumulative member, which reads the per-regimen effect, and P0-B records both (rev
+  B6, repeat review finding 8). At 0.5 neither member read the omission (0 of 10); at -1.5, 30
+  keys: cumulative 30 of 30, censoring 2 of 30.
 - **LB6, stochastic policy:** LB0 with a stochastic policy node at node 2 (size on oracle scores).
 
 ### 5.2 Pilot P0-B (its own seed stream)
@@ -572,7 +581,7 @@ copies into the test module.
   groups record their family, and the summary checks that it is 23.
 - **Recorded without a gate:** each per-node member's rate (and the cumulative members' rate at the
   oracle family), each member's statistic and df, the bands' per-row rates, the redraw on LB3s,
-  LB5's censoring detection, LB6's policy members on oracle scores, and the always regimen's 99th
+  LB5's cumulative and censoring detection, LB6's policy members on oracle scores, and the always regimen's 99th
   weight percentile per replicate.
 - Oracle-score cells run the member code on the law's true scores without engine fits, so the
   large `R` costs redraws, not fits.
@@ -607,7 +616,8 @@ probability averaged over the pilot's Jeffreys posterior at least 0.95, primarie
 - false alarm on a correct cross-fitted GLM (LB0);
 - detection on LB1 (per-node and cumulative) and on LB4 (cumulative; the per-node members' rate
   printed beside it, expected near size);
-- the IPSI tilt's size and detection (LB2); the censoring member's detection (LB5);
+- the IPSI tilt's size and detection (LB2); LB5's omitted `A_t` through the cumulative member
+  (the censoring member's rate printed beside it);
 - band size on oracle scores and detection on LB1's confounding rows;
 - seam controls, each mutating the observed statistic only, with the reference unchanged (Part
   A's seam control): the swapped arm `1/(1 - s)` at one node, and the post-label stratifier; each
