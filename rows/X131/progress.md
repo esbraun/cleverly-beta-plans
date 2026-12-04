@@ -14,7 +14,7 @@
 
 One dated entry per step, newest last.
 
-- 2026-11-30: row proposed from the X130 survey (`rows/X130/survey.md`).
+- 2026-11-30: row proposed from the X130 survey (`guide/learner-assessment/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.
 - 2026-12-02: thread started; sources-2 and sources-3 read locally (#1251, #1252); Part A plan rev 1 (interval-form PIT, null-centred Wald with merged low bins, descriptive IPCW time-t table, study survival-calibration-continuous ~26 CPU-h).
 - 2026-12-02: plan review 1 (amend then implement; 5 majors, 8 minors, 4 nits); rev 2 adopts all.
@@ -65,3 +65,4 @@ One dated entry per step, newest last.
 - 2026-12-03 21:58Z: X139 traced the drift: not #992 but a held-pair retry stall in `_chunked._Walker.trial` (old walks stalled at 0 steps / 24 halvings; main converges). Fix on cleverly-tmle `claude/x139-held-retry` (d5329fd7), equivalence check running there. Bootstrap rerun waits for that fix to merge, then runs on main.
 - 2026-12-04 00:12Z: plan rev 2 re-review READY WITH FIXES (applied). X139 answered the inherited-stall question: #992's 5.1 equivalence covered bootstrap refits (first 5 replicates of every cell of both bootstrap studies, n_bootstrap 500) with no change in ~2,500 refits per study; the stall is a rare rounding tie in both trees, removed by #996. Docs say records before #996 may hold rare stalled refits, none found in the slices. Implementation running on cleverly-tmle `claude/x131-bootstrap-rerun`. PR #991 green; admin merge blocked by auto mode, merge card posted for Eric.
 - 2026-12-04 03:03Z: runner's first launch stopped at the drift gate: witness b2:86 truth 1e-17 off (truth was declared exact; it is the law's integral, recomputed per machine). Eric approved (card 03:46Z) reading truth within 1e-9; tmle 6e4c3ee061; runner relaunched in a fresh DIR. First launch's outputs at claude/x131-bootstrap-rerun-ckpt 7c7c5e3.
+- 2026-12-04 15:16Z: bootstrap rerun merged as cleverly-tmle #1000 (db62f9e7, Eric chose merge on card): 58 fits (52 keys + witnesses) at 6e4c3ee061, every control passed, no verdict moved (B1 12/12, B2 18/18; SE ratio moves <= 4.3e-5). Part A of X131 is complete. Open: Parts B (local test) and C (longitudinal forms) per scope.md, asked of Eric under the no-new-work rule.

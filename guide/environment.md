@@ -34,9 +34,9 @@ with its reason; the incident that taught it is in git history.
   thread. R package downloads are blocked.
 - **Docker** works: start `dockerd` by hand with `--registry-mirror https://mirror.gcr.io`, and
   build with `--secret pip_cert=/root/.ccr/ca-bundle.crt`.
-- **Project files.** `/mnt/project-files` is full (50,000 files) and silently drops new files.
-  Keep handoffs and shared notes in this repo. Copy only finished part files there, never
-  checkpoint directories (they fail with I/O errors).
+- **Project files.** `/mnt/project-files` holds at most 50,000 files and silently drops new files
+  once full. Keep handoffs and shared notes in this repo. Copy only finished deliverables there,
+  never checkpoints or other scratch ([scratch and caches](studies.md#scratch-and-caches)).
 - Never `pkill -f` a pattern that also matches your own command line.
 
 ## The local machine
