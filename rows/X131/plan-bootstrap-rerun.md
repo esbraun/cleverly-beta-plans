@@ -41,7 +41,13 @@ replacements (b1:2894, b2:543), whose post-#986 rows are in the record. These fi
 the 4,148 inherited fits no longer match main either, and a targeted rerun is then the wrong
 instrument. Nothing is tuned around a miss.
 
-**Status.** The probe ran on main 325bad182e. The witnesses replayed within 3e-16. The replacements kept their point fits, but 5 of b1:2894's 500 refits moved, by up to 0.32. X139 traced this to a held-pair retry stall in `_chunked._Walker.trial`: the old walks stalled at 0 steps and 24 halvings, and main converges. The fix is cleverly-tmle #996. Its equivalence slices over the 12 continuous-survival studies show no regeneration and no flips (worst 4.9e-15), and it leaves main's values for these refits unchanged. The run waits for #996 to merge and then runs on main. The same four probe fits go first in the runner's queue, with the 04f068f2 rows as reference. Because of the stall fix, the declared rule there accepts a bootstrap move only on b1:2894 and b2:543, and only where every moved refit is a walk the old code stalled (captured `steps` = 0 with halvings at the cap, at 04f068f2). Any other miss stops the run.
+**Status.** The probe ran on main 325bad182e. The witnesses replayed within 3e-16. The replacements kept their point fits, but 5 of b1:2894's 500 refits moved, by up to 0.32. X139 traced this to a held-pair retry stall in `_chunked._Walker.trial`: the old walks stalled at 0 steps and 24 halvings, and main converges. The fix is cleverly-tmle #996. Its equivalence slices over the 12 continuous-survival studies show no regeneration and no flips (worst 4.9e-15), and it leaves main's values for these refits unchanged. The run waits for #996 to merge and then runs on main. Re-review fixes 1, 2 and 5 apply here.
+
+- **Drift gate.** The six witnesses (the probe's two and the four new ones) are the drift gate. They must match within 1e-9, with exact counts. A miss stops the run.
+- **Replacements.** b1:2894 and b2:543 are refit and replaced regardless. Their old-versus-new comparison is recorded as information only.
+- **Required commit.** `run.json` refuses a HEAD that does not contain #996.
+- **Inherited fits.** The old stall could sit in refits of any of the 4,148 inherited fits, not only flagged ones. Neither this rerun nor #996's equivalence check (which compares #996 with main) bounds that. That question is X139's. Until it is answered, `REASONS`, the PR and the docs do not claim that the records match main beyond the replaced keys.
+- **Jump-bounded correction.** The exact correction assumes the non-flagged refits of a replaced fit are unchanged. Step 3c's per-refit capture checks that assumption: if any non-flagged refit's `bounded` differs from the old fit, carry those two columns instead.
 
 ## Change (one cleverly-tmle PR, branch `claude/x131-bootstrap-rerun` off main)
 
@@ -83,7 +89,7 @@ and peak RSS are recorded.
 ### 3. Per-key controls, declared before any fit (finding 3)
 
 **a. Index identity.** For every flagged refit, the captured seed and index sha256 must equal the
-screen's. For all 500 refits, the seeds must equal the screen's per-fit JSON. Any miss stops the
+screen's. For all 500 refits, the seeds and `index_sha256` must equal the screen's per-fit JSON. Any miss stops the
 install.
 
 **b. Refusal dispositions.**
@@ -131,8 +137,8 @@ catches drift.
 - Per-section producers: the record's `environment` becomes `producers` by section (`primary`
   from 04f068f2, `bootstrap` from the new HEAD). `install` and `validate_composite_manifest` read
   them.
-- Fix `_silent_producer` in `test_underflow_rerun.py`: a clean producer has no `worktree_note`,
-  so it uses `.pop(..., None)`.
+- Fix `_silent_producer` in `test_underflow_rerun.py`: its mutation sets
+  `cleverly_worktree_clean` to False with no note, because a clean producer has no `worktree_note`.
 
 ### 5. Carried tables, attributed honestly (finding 4)
 
