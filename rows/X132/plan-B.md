@@ -1,6 +1,7 @@
 # X132 plan, Part B: inverse-weight calibration and tested balance for `longitudinal` fits
 
-Rev B3, 2026-12-04 (remediates re-review B2, `rows/X132/plan-review-B2.md`: 4 major, 6 minor, 3
+Rev B4, 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: B-1 to B-6; final for
+implementation). Rev B3 (remediates re-review B2, `rows/X132/plan-review-B2.md`: 4 major, 6 minor, 3
 nits, all adopted; second table at the end). Rev B2 (remediates plan review B1, `rows/X132/plan-review-B1.md`: 5 major, 12 minor, 5
 nits, all adopted; table at the end). Rev B1: first draft, after Eric chose "Plan Parts B and C
 now" on 2026-12-04.
@@ -228,7 +229,9 @@ recomputes `M` from the factors. A test pins `M = numerator / cumulative_unbound
 untrimmed, non-tilt fits without a hazard parametrization; on hazard fits the stored array holds
 `g(A) G_k(A)` at the observed level (`sequential.py:966-967`), on trimmed fits the implied
 cumulative (`:487-494`), and on IPSI the tilt factors are outside it (`ipsi.py:304-337`), so there
-the member's own product is pinned to the estimator's clever weight instead.
+the member's own product is pinned to the estimator's clever weight instead. On SDR, where the
+member reads the fold mechanisms (2.5), it is pinned in the same way, against the transform's own
+weight.
 
 The increment at step `k` is `Delta_{ik} = M_{ik} - M_{i,k-1} = M_{i,k-1} (rho_{ik} - 1)`. Let
 `F_{ik}` be the history before step `k`'s label (`H_t` for the treatment step, `H_t` and `A_t` for
@@ -298,8 +301,8 @@ heavy weights and conservative, at about half the nominal rate, where scores app
 keeps every observed later pair, including the large-weight pairs that exist only because a
 low-probability label was observed, so its spread exceeds the statistic's. Conservative is valid;
 liberal is not. **The redraw is the reference**, with Part A's draw count rule at the family level
-(`B = max(2000, 400 m)`) and Part A's work cap, above which the chi-square runs, is named, and
-prints its measured rate. The docs say: "a redraw of each step's label from its fitted law,
+(`B = max(2000, 400 m)`) and Part A's work cap. Above the cap the chi-square runs, the reading
+names it, and it prints the measured rate. The docs say: "a redraw of each step's label from its fitted law,
 holding the earlier weight fixed; it is conservative where the node scores approach 0 or 1", with
 the study's measured number. Detection cells are sized at the redraw's measured power (5.3).
 
@@ -409,8 +412,7 @@ exact for a fixed score; the clip is inside every draw, so a finding cannot come
   or `1/(bound(prefix_i) floor(own_i(y)))` with `own(y)` the censoring factor `c` or `1 - c`
   (censoring and eliminated-cause rows); the centre replaces each group indicator by its fitted
   probability, and the SE is the null-form linearization of the per-stratum Hajek SMD with these
-  tables. If the fallback is common at P0-B, 5.3 carries a band cell on that path (Part A's B2N
-  analogue).
+  tables. 5.3 carries a band cell on that path unconditionally.
 - **Small strata.** Before any draw, a row whose stratum's expected count in either group under the
   fitted law (the sum of the group probabilities) is below `e_min` is left out of the family with
   the note "too few rows in this stratum for a band". `e_min` is the smallest expected count at
@@ -484,7 +486,8 @@ copies into the test module.
    - (c) `M` pinned as 2.3 states, per case;
    - (d) mutations with their exact moments: unit weights {0, +0.1016, 0, -0.1016}; node-score
      groups, their exact values on the same law; the bounded prefix at a lower bound of 0.25, which
-     binds on the `L = 0` path, with its exact moments; and, at the truth, the
+     binds on the `L = 0` path; for both, the test computes the exact moments from the enumerator
+     and asserts that they differ from {0, +0.1452, 0, -0.3387}; and, at the truth, the
      post-label stratifier (groups of `M_k` after the label) with moments
      {-1.0, 0.15, 0.10, 0.35, 0.40}, nonzero where the shipped form is 0.
 7. **Censoring and competing members:** label, score and rows match X130's `node_models` on a
@@ -544,19 +547,22 @@ copies into the test module.
 10,000 data sets with probability 0.50 at `m = 15` and 0 at `m = 30`).
 
 - **Gated:** (i) the family-wise rate under the shipped rule (any finding in `nuisance_models()`'s
-  calibration family) at 0.05, on oracle scores, LB0 and LB3; (ii) the cumulative member's rate at
-  `0.05/m` for the `m` the declared laws produce, with `R = 40,000` at `m <= 20` and `R = 60,000` at
-  `m <= 30`, on LB0 and LB3. Each passes when the 99% upper Clopper-Pearson bound is at most
-  `1.5 alpha'` and the lower bound at least `0.4 alpha'`; an exact reference passes each with
-  probability at least 0.98, so the four gated rates pass together with probability at least 0.92.
+  calibration family), on oracle scores, LB0 and LB3, `R = 10,000`, by the upper bound alone (A's B2
+  form): the 99% upper Clopper-Pearson bound at most 0.075. Bonferroni over correlated members keeps
+  the family-wise rate at or below 0.05, not at it, so no lower bound applies. (ii) The cumulative
+  member's rate at `alpha' = 0.05/m` for the `m` the declared laws produce, with `R = 2000 m`
+  (expected count 100), on LB0 and LB3: the 99% upper bound at most `1.5 alpha'` and the lower
+  bound at least `0.4 alpha'`. An exact reference passes each (ii) gate with probability 0.982, and
+  each (i) gate with probability about 1, so the four pass together with probability at least
+  0.96 (review B3C3's `gates.py`).
 - **Recorded without a gate:** each per-node member's rate, the bands' per-row rates, the redraw on
   LB3s, the chi-square's rates for the fallback's docs line, LB5 and LB6.
 - Oracle-score cells run the member code on the law's true scores without engine fits, so the
   large `R` costs redraws, not fits.
 
 - (a) The gated and recorded rates above, `n = 2000`. If a gated rate fails, the redraw ships as
-  numbers only for the failing kind (cumulative members, or the whole longitudinal family when the
-  family-wise gate fails), with the measured rate printed; no rerun.
+  numbers only for the failing kind (cumulative members, or every inverse-weight member of the
+  longitudinal family, not X130's slopes, when the family-wise gate fails), with the measured rate printed; no rerun.
 - (b) LB1's and LB4's slope readings and the cumulative and per-node members' detection on
   out-of-fold GLM fits at `n` in {1000, 2000, 4000}.
 - (c) False-alarm rates on a correct cross-fitted GLM and on a flexible learner (information only,
@@ -583,8 +589,7 @@ probability averaged over the pilot's Jeffreys posterior at least 0.95, primarie
 - detection on LB1 (per-node and cumulative) and on LB4 (cumulative; the per-node members' rate
   printed beside it, expected near size);
 - the IPSI tilt's size and detection (LB2); the censoring member's detection (LB5);
-- band size on oracle scores and detection on LB1's confounding rows, and a band cell on the
-  fallback path if P0-B finds it common;
+- band size on oracle scores and detection on LB1's confounding rows;
 - seam controls, each mutating the observed statistic only, with the reference unchanged (Part
   A's seam control): the swapped arm `1/(1 - s)` at one node, and the post-label stratifier; each
   rejects on LB0;

@@ -1,12 +1,13 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C3, 2026-12-04. Remediates re-review C2 (`rows/X132/plan-review-C2.md`: amend then implement;
+Rev C4, 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: C-1 to C-4; final for
+implementation). Rev C3 remediates re-review C2 (`rows/X132/plan-review-C2.md`: amend then implement;
 3 major, 9 minor, 4 nits, all adopted; second table at the end). Rev C2 reworked rev C1 after plan review C1 (`rows/X132/plan-review-C1.md`: verdict
 rework; 10 major, 11 minor, 4 nits, all adopted; table at the end). Blip projections moved to Part
-B (`plan-B.md` rev B2, 1.1 item 6).
+B (`plan-B.md` rev B4, 1.1 item 6).
 
 Code anchors are at cleverly-tmle `db62f9e780` (main). Scope: `rows/X132/scope.md`, Part C. Base:
-Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B2), whose ratio form
+Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B4), whose ratio form
 (B 2.2) and cumulative member (B 2.3) this part reuses. "As A" and "as B" mean that plan's section
 governs.
 
@@ -235,7 +236,9 @@ An exact redraw is impossible for the last two, because a row censored before `t
 
 P0-C compares this variance with the streamed predictable variation of 2.2 and gates the band's
 size in the family-wise form (5.2). The fallback is empty bands with the measured reason. The
-family is every banded row of the call, as B 2.7.
+family is B 2.7's: the score-eligible rows after the `e_min` rule. The floored-share rule is
+decided from the scores and the retention, never the labels; a row whose band is empty under it
+stays out of the family, as a small-stratum row does.
 
 ### 2.4 Continuous-time longitudinal
 
@@ -284,8 +287,9 @@ along `(1, G)/pi_n`, with every nuisance refitted at that weight (`two_phase.py:
 member uses the augmented phase-two moment, the estimator's own augmentation (`:15-20`) applied to
 the member:
 
-`m = sum_cohort [ (C_i/pi*_i) x_i e_i - (C_i/pi*_i - 1) G_hat(V_i) ]`, with
-`G_hat(V) = E_hat[x e | V, C = 1]`, cross-fitted on phase-two rows.
+`m = sum_cohort user_i [ (C_i/pi*_i) x_i e_i - (C_i/pi*_i - 1) G_hat(V_i) ]`, with
+`G_hat(V) = E_hat[x e | V, C = 1]`, cross-fitted on phase-two rows, so that `d = C user/pi*`
+multiplies `x e`. Test 4.5's expected values are computed under this form.
 
 It has mean zero when `pi*` is correct, whether `pi` was declared or fitted, and it recovers the
 efficiency of the tilt. Its variance has two terms:
@@ -468,12 +472,18 @@ gated and recorded rates are separate, as in B 5.2:
 - **Reference gate** for each new reference: its single member's rate at 0.0125 (A's P0-d form:
   upper bound at most `1.5 * 0.0125`, lower at least `0.4 * 0.0125`), at `R = 10,000`, where an
   exact reference passes with probability 0.997.
+- **Tail gate for the approximate references** (the above-cap endpoint redraw and chi-square of
+  2.2, which run B 2.3's cumulative member): their rate at `alpha' = 0.05/m` for the declared
+  survival family's `m`, with `R = 2000 m`, as B 5.2 (ii); an exact reference passes with
+  probability 0.982. Review B2 measured the chi-square at 0.91 times nominal at 0.0125 but 1.76
+  times at 0.0025, so a 0.0125 gate alone would pass it. Single-member references with exact or
+  Bernoulli redraws keep the 0.0125 gate.
 - **Recorded, ungated:** each member's rate at `0.05/m`, and the bands' per-row rates.
 
 | decision | law, `n` | `R` | gates | fallback |
 | --- | --- | --- | --- | --- |
 | compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
-| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | 10,000 | reference; family-wise | numbers only above the cap |
+| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
 | continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family | empty bands with the reason |
 | two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
 | case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | reference; family-wise; first that passes | numbers only |
@@ -540,7 +550,7 @@ Eric's card and applies here the same way.
 
 | finding | where it went |
 | --- | --- |
-| MA1 gates unattainable | 5.2: family-wise gate, single-member reference gate at 0.0125, `0.05/m` recorded; counting unit stated; B's 5.2 already uses this form (rev B3) |
+| MA1 gates unattainable | 5.2: family-wise gate, single-member reference gate at 0.0125, `0.05/m` recorded; counting unit stated; the above-cap references gated at `0.05/m` as B 5.2 (ii) (rev C4) |
 | MA2 floor rule and centre | 2.3 centre in IPCW form, floored IPCW variance, floored-share rule; 4.2 floored rows; 5.2 band row |
 | MA3 mutations zero at the truth | section 4 table rewritten; augmentation and compatibility-arm witnesses; tie mutation added; seam controls |
 | mi1 blocks | 2.1 blocks paragraph; `has_z`; `r` groups |

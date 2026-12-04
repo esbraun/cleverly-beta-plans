@@ -144,3 +144,11 @@ One dated entry per step, newest last.
 - **Open decisions.** None.
 - **Next step.** Merge #998, tell the coordinator, cancel stale CI. Then the Part B plan (longitudinal: per-node mechanisms and the cumulative-product identity) and the Part C plan (families, after X5's mediation and X130 Part D on main).
 - 2026-12-04: Part A merged: cleverly-tmle #998 squash 73047960 (33 checks green on d086b4182f). Handoff: no running jobs; runner branches `claude/x132-run2`, `claude/x132-run2-ckpt`, `claude/x132-p0b`, `claude/x132-slope-regen` and `claude/x132-p0` can be pruned. Parts B and C have no plan; Eric asked on a card whether to plan them now or hold them under the 12-03 pause on new work (recommended: hold).
+- 2026-12-04: Eric chose "Plan Parts B and C now" (card). Part B plan `plan-B.md` rev B4 (reviews `plan-review-B1.md` 5 major, `plan-review-B2.md` 4 major, short check `plan-check-B3C3.md`; all adopted; final for implementation). Part C plan `plan-C.md` rev C4 (reviews `plan-review-C1.md` rework, `plan-review-C2.md` 3 major, the same short check; final for implementation). Blip moved from Part C to Part B. Prototype `prototype-B/cum.py`; review probes in `review-B1/`, `review-B2/`, `review-C1/`, `review-C2/`, `review-B3C3/`. Open with Eric: card "Keep the new longitudinal weight checks in their own test family, apart from the history test?" (recommended separate; plans proceed on it).
+
+### Handoff (2026-12-04, plans)
+
+- **State.** Part A merged (#998). Parts B and C planned and reviewed, final for implementation; no code yet.
+- **Running jobs.** None.
+- **Open decisions.** Eric's family card (above).
+- **Next step.** Implement Part B on a fresh cleverly-tmle branch from main (B section 3 and 4), implementation review, then the P0-B brief (about 60 CPU-h, cloud runners) and the X130 `__slope` regeneration brief. Part C's code follows on Part B's branch.
