@@ -114,8 +114,8 @@ times smaller than KS's own MCSE. It failed by chance about half the time; revie
 Designed chances at the pilot's values:
 - JS ate_t5 is red with probability 0.80 (bias 0.221 SD), and risk_always_t5 with probability
   0.05 (0.180 SD). The other four pass.
-- The paired interval excludes 0 at every target with probability about 1: the paired mean is 28
-  to 36 paired MCSE at the pilot's R, and more at 3,600.
+- The paired interval excludes 0 at every target with probability about 1: the paired mean is 14
+  to 29 paired MCSE at the pilot's R, and more at 3,600.
 - KS's bias rows pass with probability about 1.
 
 A JS bias row that stays red is published red. Its limit is stated with the measured bias and its
