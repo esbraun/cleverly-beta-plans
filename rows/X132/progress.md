@@ -160,3 +160,11 @@ One dated entry per step, newest last.
 - **Running jobs.** None.
 - **Open decisions.** Eric's family card (work proceeds on separate families).
 - **Next step.** Opus-medium implementation review of the branch diff against plan B, fixes, then the P0-B brief (about 60 CPU-h, cloud runners) and the X130 `__slope` regeneration brief; summary contract fixtures for the new readings if the review or CI asks.
+- 2026-12-04: Part B implementation review (`impl-review-B.md`, fix first: 3 major, 6 minor, 2 nits); all fixed in tmle 0bad5e7f1a. P0-B harness committed (tmle 341fa3dfeb: `tests/studies/_inverse_weight_longitudinal_laws.py`, `inverse_weight_calibration_longitudinal_pilot.py`); smoke of all three parts, merge and summary runs end to end. Cross-fitted fits need `q_bounds` (laws `Q_BOUNDS = (-25, 25)`, |Y| < 8 in 10^6 draws). Smoke timing on 4 vCPU: oracle ~3 s/key, balance ~27 s/key, fits 3.5/7/16 s at n 1000/2000/4000; total about 62 CPU-h. Smoke note: fit-LB0-flex (boosting) rejected every member in both smoke replicates (information group). P0-B study design review running.
+
+### Handoff (2026-12-04, Part B review fixed)
+
+- **State.** Part B code, review fixes, tests, docs and the P0-B harness on tmle `claude/project-thread-nzzhpp` (0bad5e7f1a). No PR yet (row rule).
+- **Running jobs.** The P0-B study design review (agent in the row thread).
+- **Open decisions.** Eric's family card (work proceeds on separate families).
+- **Next step.** Fix the design review's findings, write `brief-p0b.md` (cloud, about 62 CPU-h, shards by part), request runners; then the X130 `__slope` regeneration brief; then Part C on the same branch.
