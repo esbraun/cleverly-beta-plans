@@ -222,3 +222,87 @@ NOT READY. Rev 2 needs:
 5. Runner fixes: one producer for all 52 keys, longest-first order, atomic checkpoints and a
    2-3 h estimate.
 6. The step 1, gates and docs corrections.
+
+## Re-review (rev 2)
+
+2026-12-04. I read rev 2 (82960d75), the progress entries 4bb6179f and 454df35e, and the X139 fix
+on cleverly-tmle `claude/x139-held-retry` d5329fd74b (#996). main is now 21c4022582 and does not
+yet contain #996.
+
+### The six findings
+
+1. **Drift gate.** Answered. The probe was declared, it ran, and its outcome is recorded. The
+   stall rule that came out of it is not workable; see the Step 0 section below.
+2. **analyse and install.** Answered: per-study accumulation, a replace path that requires exactly
+   12 or 18 rows, the baseline restore, per-section producers, and the side effects stated. One
+   gap remains. With `.pop("worktree_note", None)`, `_silent_producer` does nothing to a clean
+   producer. The gate then passes, so `pytest.raises(ValueError)` fails. Change the mutation to
+   set `cleverly_worktree_clean` to False with no note, on each section's producer.
+3. **Controls.** Answered, with one small gap. Index identity compares only the seeds across all
+   500 refits. The per-fit JSONs hold `index_sha256` for every refit, so compare that as well. A
+   matching seed alone shows nothing about the resample.
+4. **Carried tables.** Answered. One assumption needs stating. The exact jump-bounded correction
+   (new count minus the flagged refits' `bounded`) assumes that every non-flagged refit is
+   unchanged between the old code and main. The stall below breaks that for some refits. Either
+   state the assumption next to the correction, or carry those two columns as `mean_seconds` is
+   carried.
+5. **Runner.** Answered: one producer for all 52 keys, the queue order, `.part` writes, a resume
+   key with thread counts, RSS, and the 43,000 + 7,600 s estimate at `--jobs 14`. Add one check:
+   `run.json` refuses a HEAD that does not contain #996 (`git merge-base --is-ancestor`), since
+   the plan runs only after #996 merges.
+6. **Step 1, gates and docs.** Answered.
+
+### Step 0's stall rule
+
+The rule accepts a move on b1:2894 and b2:543 "only where every moved refit is a walk the old code
+stalled (captured `steps` = 0 with halvings at the cap, at 04f068f2)". The run cannot evaluate it:
+
+- The leg runs at main. The wrapper captures seed, index hash, reason and `bounded`. It captures
+  no per-refit values, steps or halvings, at either commit.
+- "At 04f068f2" needs a second, instrumented run of each replacement on the old tree.
+- Only b1:2894's moves were attributed refit by refit, in uncommitted scratchpad scripts.
+  b2:543's movement (SE 2e-4 to 3e-3) was never traced to stalled walks.
+
+The rule also guards nothing. b1:2894 and b2:543 are keys: their 04f068f2 rows are replaced by
+main's values whatever the comparison shows.
+
+**Adopt the simpler form.** The witnesses are the drift gate: b1:2893 and b2:542 against the
+record, and the four new witnesses against the committed rows, at 1e-9 with exact counts. Any
+witness miss stops the run. Refit b1:2894 and b2:543 and replace them regardless. Record their
+comparison with the 04f068f2 rows as information, citing X139's trace.
+
+**What the simple form must not hide.** X139's trace shows the 5 moved refits of b1:2894 had no
+underflow. The held-retry stall needed only a floor pair an ulp low, so the old code could have
+stalled in a refit of any fit:
+
+- the declared run at f43bf6af;
+- the 4,148 inherited fits.
+
+On those refits, main gives other values. Point fits look unaffected, since B1's
+`converged_share` is 1.0, but stalled refits do not show in any committed artifact.
+
+#996's equivalence slices compare #996 with main, so they say nothing about old code against
+main. The two witnesses passing is two fits out of 4,148 ("a replay witness... does not establish
+that every inherited fit is unchanged"). This rerun is still correct for its own claim: the
+records match their code for every fit #986 moved. But it cannot claim the records match main.
+
+- `REASONS`, the PR and the method-evidence pages must say the inherited bootstraps were produced
+  by code whose held retry could stall at the initial fit, and that how often this happened is
+  not measured.
+- How often is an X139 question, not a blocker for this row. A declared sample replay of
+  inherited fits, or a full regeneration, is X139's decision.
+- Send that question to X139 now, so it is not lost.
+
+### Verdict
+
+READY WITH FIXES:
+
+1. Replace Step 0's stall-acceptance rule with the simple form: the witnesses are the gate, and
+   the two replacements are refit and replaced regardless, with their comparison recorded as
+   information.
+2. State the inherited stall exposure in `REASONS`, the PR and the docs, and raise it with X139.
+   Also state the jump-bounded correction's dependence on unchanged non-flagged refits, or carry
+   those columns.
+3. Fix the `_silent_producer` mutation so it still makes the gate refuse a clean producer.
+4. Compare `index_sha256` for all 500 refits, not only the seeds.
+5. `run.json` refuses a HEAD that does not contain #996.
