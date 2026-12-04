@@ -1,6 +1,7 @@
 # X132 plan, Part B: inverse-weight calibration and tested balance for `longitudinal` fits
 
-Rev B2, 2026-12-04 (remediates plan review B1, `rows/X132/plan-review-B1.md`: 5 major, 12 minor, 5
+Rev B3, 2026-12-04 (remediates re-review B2, `rows/X132/plan-review-B2.md`: 4 major, 6 minor, 3
+nits, all adopted; second table at the end). Rev B2 (remediates plan review B1, `rows/X132/plan-review-B1.md`: 5 major, 12 minor, 5
 nits, all adopted; table at the end). Rev B1: first draft, after Eric chose "Plan Parts B and C
 now" on 2026-12-04.
 
@@ -49,16 +50,25 @@ applies once the within-unit cross terms are shown to vanish.
    longitudinal calibration family of `nuisance_models()` (X130 Part C 2.3), counted label-free as
    Part A 2.8. That moves the critical value of every longitudinal and blip slope finding in
    `nuisance_models()` and in `learners()`'s calibration check (`NuisanceDiagnostics._family_size`,
-   `nuisance.py:849-860`). The registered cells whose rule moves are regenerated in this part's PR,
-   as Part A regenerated the point slope cells (`brief-slope-regen.md`):
-   - X130 Part C's `learner-assessment-longitudinal` `__rule` and family cells, whose harness
-     computes the critical value from the slopes alone
-     (`tests/studies/_learner_assessment_longitudinal_cells.py:96-114`); the harness gains the
-     members' label-free count;
-   - X130 Part D's blip cells in `learner-assessment-families`, since `blip_calibration_reports`
-     gains members.
-   The brief reuses the subject where it is unchanged (`--reuse-subject`), recomputes the design
-   test's pass probabilities at the new critical values, and its cells are listed in the PR body.
+   `nuisance.py:849-860`). The registered cells whose rule moves are regenerated in this part's PR:
+   - X130 Part C's `__slope` cells, which read the critical value: `longitudinal_slope`
+     (P-ok-SDR, P-ok-SL, P-overfit (gated), P-ok-SDR-SL, P-overfit-last, the K3 control) and
+     `longitudinal_history` (`P-ok__slope`, `P-gSL__slope`, `P-gdrop__slope`), with the
+     `c1_*_slope_*` summary rates. The `oracle__family` cells are the history family and do not
+     move;
+   - the point fits' L1 `__slope` cells of `learner-assessment-families`
+     (`_learner_assessment_families_cells.py:94`) and the matching line of
+     `_learner_assessment_cells.py:94`, which Part A left stale: on a point fit the library has
+     used `slopes + members` since Part A (`_learner_assessment.py:941-944`);
+   - blip's family has no registered cell; its unit tests
+     (`test_learner_assessment_families.py:1083, 1095`) are rewritten in this PR.
+   The harnesses read the family size from the check's `values` (exposed by this part) rather than
+   recounting it. `property-replicates.parquet` keeps only `rejected`, so the affected keys are
+   refit (P-ok-SDR's 4,000 SDR fits included), and the regenerated replicates now store each slope
+   and its SE, so a later family change recomputes flags without refits. The measured rates are
+   0.000 to 0.005 or 1.000, so the gate risk is low; the brief gives the cost and recomputes the
+   design test's pass probabilities at the new critical values, and its cells are listed in the PR
+   body.
    The release notes give the new family sizes and critical values.
    **Runtime changes:** `nuisance_models()` and `covariate_balance` on a longitudinal fit now run
    redraws by default; P0-B (e) times both, and the docs give the cost and `draws=0`.
@@ -206,8 +216,10 @@ with the existing tests unchanged.
 ### 2.3 The cumulative member [derivation]
 
 Fix regimen `r`. Order the factors of the weight in time: at node `t`, the treatment step, then the
-censoring step, then the competing step (the order of `_cumulative_with_unbounded`,
-`sequential.py:526-534`). Index the steps `k = 1, ..., K`. For unit `i` let `rho_{ik}` be step `k`'s
+censoring step, then the competing step. `_cumulative_with_unbounded` (`sequential.py:526-534`)
+multiplies the treatment factor and the stored composite `censoring`, which on eliminating data
+already holds the competing factor (`:412-414`); the member splits the composite into its two
+steps. Index the steps `k = 1, ..., K`. For unit `i` let `rho_{ik}` be step `k`'s
 ratio (2.1, 2.2) on the rows that reach the step (followers at risk), and
 `M_{ik} = prod_{j <= k} rho_{ij}`, with `M_{i0} = 1`, the unbounded cumulative inverse weight. This
 is `numerator / cumulative_unbounded` on followers at node boundaries (`RegimenFit`;
@@ -267,16 +279,29 @@ the cumulative weight 22, 4,000 data sets, 799 draws):
 | chi-square on the null-form Wald | 0.0495 | 0.0130 | 0.0447 | 0.0130 | 0.0055 |
 | independent-increment redraw (each pair's label drawn from its law, `M_{i,k-1}` and groups held) | 0.0490 | 0.0130 | 0.0428 | 0.0095 | 0.0010 |
 
-Findings are decided at `alpha/m` with `m = m_slope + m_IW`, typically 15 to 30 on a longitudinal
-fit, so the tail that matters is near 0.002. There the chi-square rejected 2.2 times the nominal
-rate, and the redraw stayed at or below it. **The redraw is the reference**, with Part A's draw
-count rule at the family level (`B = max(2000, 400 m)`, so at least 20 draws in the finding tail)
-and Part A's work cap, above which the chi-square fallback runs and is named. The redraw matches
-each term's conditional law and the observed predictable variation and ignores only that a later
-term's presence depends on an earlier label, so it is not called exact: the docs say "a redraw of
-each step's label from its fitted law, holding the earlier weight fixed". P0-B (5.2 (a)) measures
-both references at the declared laws' `alpha/m` with the tolerance of 5.2, and the chi-square
-fallback's measured rate is printed in the docs.
+Review B2 measured both on more data sets (`review-B2/probe_tail.py`, `probe_lb3.py`; rate over
+nominal, 99% intervals where given):
+
+| law | alpha | chi-square | redraw |
+| --- | --- | --- | --- |
+| steep scores (`beta_0 = -0.3`, `beta_1 = 2.5`), 20,000 data sets | 0.05 | 0.84 | 0.78 |
+| | 0.0125 | 0.91 | 0.58 |
+| | 0.005 | 1.33 (1.05-1.66) | 0.41 (0.26-0.61) |
+| | 0.0025 | 1.76 (1.32-2.30) | 0.50 (0.28-0.82) |
+| heavy weights from a low intercept (`beta_0 = -1.5`, `beta_1 = 1.2`, 99th percentile about 80), 12,000 | 0.05 | 1.02 | 0.94 |
+| | 0.0125 | 1.28 | 0.98 |
+| | 0.0025 | 1.67 (1.12-2.37) | 0.87 (0.49-1.41) |
+
+Findings are decided at `alpha/m` with `m = m_slope + m_IW`, typically 15 to 30, so the tail that
+matters is near 0.002. The chi-square is liberal there on both laws. The redraw is near nominal on
+heavy weights and conservative, at about half the nominal rate, where scores approach 0 and 1: it
+keeps every observed later pair, including the large-weight pairs that exist only because a
+low-probability label was observed, so its spread exceeds the statistic's. Conservative is valid;
+liberal is not. **The redraw is the reference**, with Part A's draw count rule at the family level
+(`B = max(2000, 400 m)`) and Part A's work cap, above which the chi-square runs, is named, and
+prints its measured rate. The docs say: "a redraw of each step's label from its fitted law,
+holding the earlier weight fixed; it is conservative where the node scores approach 0 or 1", with
+the study's measured number. Detection cells are sized at the redraw's measured power (5.3).
 
 **Clusters and weights.** Observation weights multiply `M`. With clusters, Part A's within-cluster
 cross-product is added over pairs in different units of the same cluster; pairs in one unit are
@@ -323,8 +348,10 @@ cumulative member's mean is not zero.
   reference is exact and the study measures the false-alarm rate.
 - **The score the estimator divided by.** On SDR and IPSI a held-out row's transform reads
   `fold_mechanisms[k].mechanism` (`sdr.py:48-51`, `ipsi.py:575-578`), while the member reads
-  `result.mechanism`. A unit test pins that the two agree on held-out rows for every node and
-  factor; if they do not, the member reads the fold mechanisms.
+  `result.mechanism`. `fit_fold_mechanisms` refits each outer fold's mechanism on its training rows (`sdr.py:453-470`),
+  so the two agree on held-out rows only for a deterministic learner. The member reads the fold
+  mechanisms' held-out predictions on SDR and IPSI, the score the transform divided by. Test 4.11
+  covers a seeded randomized learner.
 - **Repeats:** the first repeat (`result.mechanism` is `repeats[0].mechanism`,
   `estimator.py:2432-2434`), as Part A 2.9.
 
@@ -364,13 +391,18 @@ exact for a fixed score; the clip is inside every draw, so a finding cannot come
 - **Feedback rows** compare a later covariate across an earlier treatment. A later covariate may
   depend on the earlier treatment, so its weighted SMD is not zero under a correct mechanism, and
   no null law follows from the mechanism alone. Their band columns stay empty with that reason.
-- **The family and the work.** The family is every banded per-stratum row of the call, Part A's
-  `m`. A row exists per stratum of earlier treatments and covariate (`_cells`,
-  `balance_time.py:607-667`), so `m` reaches about 200 on a three-node fit with five baseline and
-  two time-varying covariates per node. A draw at node `t` touches only that exposure's rows and
-  covariates, so the work count is `sum_e 6 B n_e m_e` over exposures `e`, not `6 B n m`; Part A's
-  draw rule (`B = max(2000, 800 m)`) and work cap apply to that count. P0-B records the family size
-  and the share of calls that fall back, on LB0 and LB1 at `n` in {1000, 2000, 4000}.
+- **The family and the work.** The family is the set of score-eligible per-stratum rows of the
+  call (below), Part A's `m`. A row exists per stratum of earlier treatments and covariate
+  (`_cells`, `balance_time.py:607-667`), so `m` reaches about 200 on a three-node fit with five
+  baseline and two time-varying covariates per node. Each row reads only its own stratum's rows
+  (`inside = read & (strata == stratum)`), so one draw at exposure `e` costs `6 K_e n_e p_e`
+  multiply-adds, with `K_e` the contrasts and `p_e` the covariate count, not `6 n m`. The work count
+  is `sum_e 6 B K_e n_e p_e`, against Part A's work cap, with Part A's draw rule
+  (`B = max(2000, 800 m)`, at least `200 m` or the fallback). On the example (`m = 207`,
+  `sum_e n_e p_e = 2000 * 54 = 108,000` at `n = 2000`), the work is about `1.07e11` at the full `B`,
+  and the cap allows `B` of about 92,600, above `200 m = 41,400`, so redraws run; at `n = 1000` the
+  full `B` fits. P0-B records the family size and the share of calls that fall back, on LB0 and
+  LB1 at `n` in {1000, 2000, 4000}.
 - **The normal fallback over time [derivation].** Above the cap and on clustered fits, Part A's
   plug-in centre and linearized SE are rebuilt for the over-time weights: for each row of the
   exposure, a per-arm weight table `omega_i(a) = 1/bound(prefix_{<t,i} g_t(a | H_{t,i}))` (confounding)
@@ -379,11 +411,15 @@ exact for a fixed score; the clip is inside every draw, so a finding cannot come
   probability, and the SE is the null-form linearization of the per-stratum Hajek SMD with these
   tables. If the fallback is common at P0-B, 5.3 carries a band cell on that path (Part A's B2N
   analogue).
-- **Small strata.** Before any draw, a row whose stratum has fewer than 5 expected rows in either
-  group under the fitted law (the sum of the group probabilities) is left out of the family with
-  the note "too few rows in this stratum for a band"; it is decided from the scores, never the
-  labels. A draw that still leaves a group with fewer than two rows counts in both tails, as Part
-  A's empty-arm draws, which is conservative.
+- **Small strata.** Before any draw, a row whose stratum's expected count in either group under the
+  fitted law (the sum of the group probabilities) is below `e_min` is left out of the family with
+  the note "too few rows in this stratum for a band". `e_min` is the smallest expected count at
+  which a group of fewer than two rows has Poisson probability below `0.05/(4m)` (about 12 to 15 at
+  `m = 200`), so every row in the family can reach a finding. It is decided from the scores, never
+  the labels. A draw that still leaves a group with fewer than two rows counts in both tails, as
+  Part A's empty-arm draws. A row in the family whose observed group is too small for an SMD stays
+  in the family with no finding (Part A counts rows with a finite SMD, which over time would
+  depend on the labels).
 - **Streams.** The point stream stays `SeedSequence([seed, BALANCE_TAG])`, so Part A's registered
   band replays do not move. An over-time exposure draws from
   `SeedSequence([seed, BALANCE_TAG, crc32(exposure name)])`, so a row's band does not depend on
@@ -443,11 +479,12 @@ copies into the test module.
    `L`, node-2 score the follower mean 0.62):
    - (a) every per-node member is exactly 0 and the cumulative moments are exactly
      {0, +0.1452, 0, -0.3387};
-   - (b) the within-unit cross term `E[Delta_k Delta_l]` is exactly 0, and under the post-label
-     stratifier it is not;
+   - (b) the indicator-weighted within-unit term `E[Delta_k 1_k Delta_l 1_l]` is exactly 0, and under
+     the post-label stratifier it is not;
    - (c) `M` pinned as 2.3 states, per case;
    - (d) mutations with their exact moments: unit weights {0, +0.1016, 0, -0.1016}; node-score
-     groups and the bounded prefix, their exact values on the same law; and, at the truth, the
+     groups, their exact values on the same law; the bounded prefix at a lower bound of 0.25, which
+     binds on the `L = 0` path, with its exact moments; and, at the truth, the
      post-label stratifier (groups of `M_k` after the label) with moments
      {-1.0, 0.15, 0.10, 0.35, 0.40}, nonzero where the shipped form is 0.
 7. **Censoring and competing members:** label, score and rows match X130's `node_models` on a
@@ -459,13 +496,15 @@ copies into the test module.
 9. **Family:** label-free count, unchanged when labels are permuted; collaborative, in-sample and
    R-B6b members are not counted.
 10. **Bands over time:** on a fixed-score two-node case small enough to enumerate (`2^rows`
-    assignments), the band and p-value equal the exact conditional law's; mutations that move the
-    band systematically, each asserted against the exact law: holding the observed own factor
-    (not recomputing the bounded weight per draw), redrawing an earlier node (strata and prefix not
-    held), holding the observed spread; feedback rows empty with the reason; seed replay identical;
-    a point table's bands unchanged by the new stream rule.
-11. **Score identity on SDR and IPSI** (2.5): fold mechanisms agree with `result.mechanism` on
-    held-out rows.
+    assignments), a seam that enumerates the draws gives a band and p-value equal to the exact
+    conditional law's; the Monte Carlo path matches it within a stated tolerance at `B = 20,000`.
+    Mutations that move the band systematically, each asserted against the exact law: holding the
+    observed own factor (not recomputing the bounded weight per draw), redrawing an earlier node
+    (strata and prefix not held), holding the observed spread. Feedback rows empty with the
+    reason; seed replay identical; a point table's bands unchanged by the new stream rule; the
+    small-strata rule's `e_min` at two family sizes.
+11. **Score identity on SDR and IPSI** (2.5): the member reads the fold mechanisms' held-out
+    predictions, on a seeded randomized learner where they differ from `result.mechanism`.
 12. **Summary contract fixtures** for the longitudinal reading and the banded over-time table.
 
 ## 5. Studies
@@ -482,29 +521,42 @@ copies into the test module.
   separation before the declaration, as Part A's P0 did for L1.
 - **LB2, IPSI:** LB0 with a tilt `delta = 2` at every node; correct and LB1-type misspecified
   learners.
-- **LB3, heavy weights:** LB0 with `beta_1` raised so that the 99th percentile of the always
-  regimen's cumulative weight exceeds 50; size only.
-- **LB4, cumulative only:** every node calibrated on its followers, the cumulative weight
-  miscalibrated (the 4.6 (a) construction scaled to a continuous `L`: each node's score is the
-  follower mean of the propensity within coarse cells of `L_t`, and the cells are chosen so that
-  the coarsening error correlates with the earlier weight). P0-B checks that the per-node members
-  read at their size there and the cumulative member separates.
+- **LB3, heavy weights:** LB0 with `beta_0` lowered (P0-B constant; `beta_0 = -1.5` gives a 99th
+  percentile of the always regimen's cumulative weight near 80, review B2) so that the 99th
+  percentile exceeds 50; size only. Raising `beta_1` cannot reach it (it tops out near 23).
+- **LB3s, steep scores:** LB0 with `beta_1 = 2.5`; the redraw's size recorded without a gate.
+- **LB4, cumulative only:** node 2's true propensity also reads the lagged `L_1` with coefficient
+  `c` (P0-B constant, chosen for a target power of 0.8 for the cumulative member at the declared
+  `n`; `c = -2` gives about 0.998 at `n = 2000`, review B2's `lb4_lagged.py`). The node-2 learner
+  is flexible in `L_2` and interacted with `A_1` and omits `L_1`, so it is the projection
+  `E[g_2 | L_2, A_1 = 1]` and calibrated on the followers in every group of its score, while the
+  cumulative weight is miscalibrated through `M_1 = 1/g_1(L_1)`. X130's history test will flag
+  this law; LB4 claims only that the per-node members read at size and the cumulative member
+  separates. P0-B (b) checks the per-node members' size on the learned projection.
 - **LB5, censoring and competing:** LB0 with a censoring model that omits `A_t` (detection) and an
   eliminated competing cause with a logistic competing factor (size on oracle scores).
 - **LB6, stochastic policy:** LB0 with a stochastic policy node at node 2 (size on oracle scores).
 
 ### 5.2 Pilot P0-B (its own seed stream)
 
-The tolerance, as Part A's: a reference passes at level `alpha'` when the 99% upper Clopper-Pearson
-bound of its rejection rate is at most `1.5 alpha'` and the 99% lower bound is at least
-`0.4 alpha'` (a reference conservative enough to cost detection also fails). `alpha'` is
-`0.05/m` for the family size `m` the declared laws produce, read from the engine, and 0.05.
+**Gates.** What is gated and what is recorded are separate, because a per-member gate at
+`0.05/m` cannot be met at a resolvable count (review B2: an exact reference passes Part A's form at
+10,000 data sets with probability 0.50 at `m = 15` and 0 at `m = 30`).
 
-- (a) Size of each per-node member, the cumulative member under both references and the bands on
-  oracle scores, LB0, LB3, LB5 and LB6, `n = 2000`, 10,000 data sets at the family level, with the
-  redraw at `B = max(2000, 400 m)`. Stop if the redraw fails the tolerance at LB0 or LB3; the
-  remedy is a plan revision, not a run. The chi-square's rates are recorded for the fallback's
-  docs line.
+- **Gated:** (i) the family-wise rate under the shipped rule (any finding in `nuisance_models()`'s
+  calibration family) at 0.05, on oracle scores, LB0 and LB3; (ii) the cumulative member's rate at
+  `0.05/m` for the `m` the declared laws produce, with `R = 40,000` at `m <= 20` and `R = 60,000` at
+  `m <= 30`, on LB0 and LB3. Each passes when the 99% upper Clopper-Pearson bound is at most
+  `1.5 alpha'` and the lower bound at least `0.4 alpha'`; an exact reference passes each with
+  probability at least 0.98, so the four gated rates pass together with probability at least 0.92.
+- **Recorded without a gate:** each per-node member's rate, the bands' per-row rates, the redraw on
+  LB3s, the chi-square's rates for the fallback's docs line, LB5 and LB6.
+- Oracle-score cells run the member code on the law's true scores without engine fits, so the
+  large `R` costs redraws, not fits.
+
+- (a) The gated and recorded rates above, `n = 2000`. If a gated rate fails, the redraw ships as
+  numbers only for the failing kind (cumulative members, or the whole longitudinal family when the
+  family-wise gate fails), with the measured rate printed; no rerun.
 - (b) LB1's and LB4's slope readings and the cumulative and per-node members' detection on
   out-of-fold GLM fits at `n` in {1000, 2000, 4000}.
 - (c) False-alarm rates on a correct cross-fitted GLM and on a flexible learner (information only,
@@ -514,6 +566,11 @@ bound of its rejection rate is at most `1.5 alpha'` and the 99% lower bound is a
   the pooled form passes the size tolerance and detects at least 0.10 more often on both laws.
 - (e) Engine timing per fit and per reading (`nuisance_models()` and `covariate_balance` with their
   default draws), the over-time family size, and the share of band calls on the fallback (2.7).
+- **Budget.** Estimated before P0-B from review B2's probes: oracle cells about 25 CPU-h (redraws over
+  about `10^4` pairs at `B = 400 m`, 40,000 to 60,000 data sets on two laws); engine cells (b) to (d)
+  about 20 CPU-h at three `n`; (f) the regenerated X130 keys, about 15 CPU-h. About 60 CPU-h, on
+  cloud runners under the project's runner rules; (e) is measured first on a smoke run and the brief
+  rescales.
 - (f) The regenerated X130 cells' pass probabilities at the new critical values (1.1 item 4).
 
 ### 5.3 The declared study `inverse-weight-calibration-longitudinal`
@@ -528,10 +585,15 @@ probability averaged over the pilot's Jeffreys posterior at least 0.95, primarie
 - the IPSI tilt's size and detection (LB2); the censoring member's detection (LB5);
 - band size on oracle scores and detection on LB1's confounding rows, and a band cell on the
   fallback path if P0-B finds it common;
-- mutation controls, each with its expected verdict: the swapped arm `1/(1 - s)` at one node
-  (nonzero at the truth: rejects on LB0); the post-label stratifier (nonzero at the truth: rejects
-  on LB0); unit weights in the cumulative member on LB4 (its moment differs from the shipped
-  form's there: the shipped form rejects at a higher rate, and the cell gates the difference);
+- seam controls, each mutating the observed statistic only, with the reference unchanged (Part
+  A's seam control): the swapped arm `1/(1 - s)` at one node, and the post-label stratifier; each
+  rejects on LB0;
+- unit weights in the cumulative member on LB4, as a descriptive comparison: unit weights are a
+  valid test at the truth, and on LB4 its noncentrality is lower (review B2: 17 against 54 at
+  `c = -2`), so the cell prints both rates and gates nothing;
+- a band cell on the normal fallback path at the declared `n`, unconditionally, because clustered
+  over-time fits take that reference at every `n` (Part A's B2C);
+- detection cells sized at the redraw's measured power;
 - the slope's reading on LB1 and LB4 as comparison.
 
 Python property evidence; no comparator exists for these tests (Part A's position), so the docs
@@ -595,3 +657,21 @@ merge. Part C's plan proceeds in parallel; its code waits for this part's member
 | m11 pilot rule | 5.2 tolerance and (a) |
 | m12 averaged rows | 2.7 averages |
 | nits | node 1 (R-B4 rewritten); R-B11 equal factors; stopped sum; prototype docstring fixed; canonical names |
+
+## Remediation of re-review B2
+
+| finding | where it went |
+| --- | --- |
+| M1 pilot tolerance | 5.2 gates: family-wise at 0.05, cumulative at `0.05/m` with `R` 40,000 to 60,000; per-member rates recorded |
+| M2 redraw conservative on steep scores; LB3 | 2.3 table with review B2's numbers, redraw kept (conservative is valid), docs line; LB3 by `beta_0`; LB3s recorded; 5.2 (a) fallback stated |
+| M3 LB4 | LB4 lagged with `c`; unit-weights cell descriptive |
+| M4 over-time work count | 2.7 per-stratum count and recomputed example; unconditional fallback band cell |
+| m1 regeneration list | 1.1 item 4 rewritten: `__slope` cells, Part A's stale L1 cells, no blip cells, refits, slopes stored |
+| m2 small strata | 2.7 `e_min` from `m` |
+| m3 seam controls | 5.3 |
+| m4 bounded-prefix mutation | 4.6 (d) at a lower bound of 0.25 |
+| m5 budget | 5.2 budget |
+| m6 test 4.10 | enumeration seam plus Monte Carlo tolerance |
+| n1 composite factor | 2.3 |
+| n2 indicator-weighted term | 4.6 (b) |
+| n3 fold mechanisms | 2.5 reads the fold mechanisms; 4.11 |
