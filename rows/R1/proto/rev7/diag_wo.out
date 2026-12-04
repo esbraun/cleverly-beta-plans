@@ -1,5 +1,0 @@
-wo analytic R=1200 bias/sd -0.005 sd/eff 1.022 se/eff 1.011 se/sd 0.989 cov 0.943 | oracle sd/eff 1.014 resid sd/eff 0.091 corr(resid,oracle) +0.043
-wo direct  R=1200 bias/sd -0.007 sd/eff 1.013 se/eff 0.973 se/sd 0.961 cov 0.939 | oracle sd/eff 1.014 resid sd/eff 0.159 corr(resid,oracle) -0.087
-wo SD(analytic)/SD(direct) 1.009 boot SD 0.004
-diag_wo.jsonl analytic       empirical ratio 0.9890 (boot SD 0.0198)  control-variate ratio 1.0029 (boot SD 0.0028)  SD/eff 1.0223
-diag_wo.jsonl direct         empirical ratio 0.9609 (boot SD 0.0193)  control-variate ratio 0.9747 (boot SD 0.0044)  SD/eff 1.0129

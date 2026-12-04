@@ -1,6 +1,6 @@
 # X5 plan: natural and interventional mediation effects
 
-Rev 8.9, 2026-11-30
+Rev 9.0, 2026-12-02 (IPSI calibration route amended after the ipsi-1 pilot, 5.1, 5.4 and 5.6)
 
 This plan is meant to stand alone. A reviewer and then an implementer read it with no other
 context. Code anchors are `file:line` at cleverly-tmle commit 305c37ce. Notation follows Díaz,
@@ -31,7 +31,7 @@ anywhere (no access), so [1] keeps its arXiv locators.
   covariates M_D and M_I), and supplement Lemma S2 (the remainder).
 - Avin, Shpitser and Pearl (2005), as [1] cites it: natural effects are not identified when a
   mediator-outcome confounder Z is itself affected by treatment.
-- `rows/R1/sources.md` D4: the R1 (Riesz) row refuses mediation; `docs/roadmap.md:2010` lists it.
+- `rows/X5/sources-riesz.md` (R1 source audit) D4: the R1 (Riesz) row refuses mediation; `docs/roadmap.md:2010` lists it.
 - `docs/references.md:2850-2854` (Díaz et al.) and `:2951-2955` (Hejazi et al.). The first lists
   a Biometrika correction, 111(2):723-726, doi 10.1093/biomet/asae009. That correction is not in
   sources.md and was not read (open question 1).
@@ -348,8 +348,18 @@ that the static diagnosis found needs a heavy-tailed column, so the g tilt keeps
 unweighted form. The b columns are different: q̃ / r and g̃δ / h · q̃ / r carry the same r and h
 density ratios as the static H_Y. PR 2's design test therefore runs the IPSI truth cell on law S at
 n = 2000 with oracle h and r, 2,000 draws, and the one-step estimator on the same fits, before its
-engine pilot. If any IPSI effect's TMLE coverage falls below the one-step's by more than 3 paired MC
-SE, the b tilt becomes one weighted tilt per block, and the engine pilot runs on that form. Unlike
+engine pilot. If any IPSI row's TMLE coverage (the 5 blocks and the 6 effects, since the blocks are
+gated rows and a shared error can cancel in a contrast; design review btilt-1) falls below the
+one-step's by more than 3 paired MC SE, the b tilt becomes one weighted tilt per block, and the
+engine pilot runs on that form. The one-step arm is computed from the initial fits whether or not the
+loop converges; the rule is read on the kept draws and again with each refused loop counted as a
+TMLE miss, and fires if either reading fires. Because the rule is relative, the same harness runs a
+positive control fixed with it: static law S, cell oracle_hr, 2,000 draws, the pooled multi-column
+tilts (M20) against the static one-step on the same fits. A firing check row decides "weighted"
+whatever the control shows. "Unweighted" needs no check row firing and the rule firing on the
+control's iie in both readings; with nothing firing and the control missed, the decision is
+"weighted", the conservative branch, with no rerun (design reviews btilt-1 and btilt-2,
+`tests/studies/mediation_incremental_btilt.py`). Unlike
 the static H_Y, an IPSI block's b column H_b,k (the table's b row) is nonzero in both arms, so a
 single 1{A = a} column would leave the other arm's rows out of the solved score. The weighted b tilt
 of block k therefore has the column 1 on every row and the weight H_b,k ≥ 0 (each b column is a
@@ -654,7 +664,7 @@ Anchors are at 305c37ce.
   - `available_methods` (6759, dispatch 6783) gains `_mediation_methods`, modelled on
     `_dose_response_methods` (6972). tmle is available. collaborative_tmle, drtmle, sdr, ipsi,
     gcomp, ipw, parametric_gformula, ep, atmle and adaptive_iptw are refused with reasons.
-    riesz_tmle is refused because R1 refuses mediation (`rows/R1/sources.md` D4).
+    riesz_tmle is refused because R1 refuses mediation (`rows/X5/sources-riesz.md` (R1 source audit) D4).
 - Estimation dispatch (7548), `planned_fits` (7624), and `_checked_method` (7642) gain a
   mediation branch: `_mediation_estimator` and `_estimate_mediation`, modelled on 7728 and 7745.
 
@@ -993,7 +1003,8 @@ design reviews static-1 to static-5):
   floor is [0.920, 0.941] at R = 4,000 and [0.9200, 0.9350] at 8,000 (15 thousandths wide), so its
   upper end cannot reach 0.95 (`boundaries.txt` of review 10). Every SE-ratio failure below 0.93 and
   every coverage failure below the floor is therefore a defect suspect, and the finite-sample red
-  exists only through over-coverage.
+  exists only through over-coverage. For `mediation-incremental` one exception was amended after
+  the ipsi-1 pilot (5.6, "IPSI calibration route").
 - `ready()` also refuses on a flagged consistent robustness row or a confirmed calibration
   departure without a diagnosis, an owed extended or follow-up pilot, any cell (truth cells
   included) refusing above 0.005, a missing calibration R, or an empty or stale diagnosis note.
@@ -1626,7 +1637,8 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   R used; at 12,000, for example, the regions are an SE ratio below 0.948 or above 1.088 and a
   coverage below 0.9264, and a row reads calibrated with 0.999 at a true SE ratio of 1.03,
   conservative with 0.37 at 1.05, and conservative with 0.04 and a defect suspect with 0.96 at 1.10
-  (`boundaries.txt` of review 10). All of it is fixed now, before any IPSI pilot.
+  (`boundaries.txt` of review 10). All of it is fixed now, before any IPSI pilot, except the
+  calibration route of 5.6, amended after the ipsi-1 pilot by Eric's decision (2026-12-02).
 - `mediation_robustness`, the versions of 5.3, under the rules of 5.1: R = 4,400 for the consistent
   family on the plan's pilots (at most R_max = 5,600, by the fixed path of 5.1) and 2,000 for every
   other cell. For each cell the table gives the effect with the
@@ -1641,7 +1653,7 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | cell | effect | limit | prediction | pilot | P | kind |
   | --- | --- | --- | --- | --- | --- | --- |
   | q1+b1 | te[2] | −2.17 | −1.93 | −1.89 | 1.000, 1.000 | must fail |
-  | r1+b1 | te[2] | −0.56 | −0.66 | −0.67 | 1.000, 1.000 | must fail |
+  | r1+b1 | te[2] | −0.56 (weighted −0.43) | −0.66 (weighted −0.32) | −0.67 | 1.000, 1.000 | must fail; **weighted tilt (2.3): reading (r+b)** |
   | g1+p1 | te[2] | +1.64 | pilot | +1.65 | 1.000 | must fail |
   | h1+b2 | de[2] | +2.78 | +5.76 | +5.67 | 1.000, 1.000 | must fail |
   | g2+b3 | te[2] | +0.28 | pilot | +0.33 | 0.000 | reading (g+b) |
@@ -1650,7 +1662,7 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | g1 | te[0.5] | −0.08 | pilot | −0.21 | 0.000 | reading (g) |
   | g1+h1, g1+r1 | te[0.5] | −0.08 | pilot | not piloted | | reading (g+h, g+r); limits equal g1's |
   | g2 | te[0.5] | −0.04 | pilot | not piloted | | reading (g) |
-  | q1+p1 | ie[2] | +0.00 | +0.00 | −0.17 | 0.000, 0.000 | reading (q+p) |
+  | q1+p1 | ie[2] | +0.00 (weighted de[2] −0.91) | +0.00 (weighted −0.96) | −0.17 | 0.000, 0.000 | reading (q+p); **weighted tilt (2.3): must fail on de[2]** |
   | q1, q2, h1, h2, r1, b1, b2, b3, p1, p2, q1+h1, q1+r1, h1+r1, h1+p1, r1+p1, b1+p1, b2+p2 | all | 0.00 | 0.00 | within 0.19* (largest: h1+r1, ie[2] −0.185); none flagged | | consistent; h1+r1 ie[2] (b_u 0.266) read after diagnosis |
 
   Law S0:
@@ -1663,6 +1675,19 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   | g2+b3 | te[2] | +0.19 | pilot | +0.32 | 0.000 | reading (g+b) |
   | g1, g1+h1 | te[0.5], te[2] | −0.08, +0.08 | pilot | −0.19, +0.24 | 0.000 | reading (g, g+h) |
   | h1, h2, b2, b3, b4, p1, p2, h1+p1, b2+p2, b4+p1 | all | 0.00 | 0.00 | within 0.12* (largest: h1+p1, ie[2] −0.115); none flagged | | consistent |
+
+  **After the weighted b tilt (2.3, b-tilt check fired, 2026-12-02).** Every limit was recomputed
+  under the shipped weighted per-block tilt (`pilots/ipsi-weighted-limits/`) and each control's
+  own/eff measured by a Monte Carlo of the shipped engine with the study's learners (1,000 draws a
+  cell, `ownsd_engine.py`, `ownsd.txt`). Kinds re-chosen by 5.1's prediction rule before the engine
+  pilot: q1+b1 te[2] (limit −2.93, own/eff 1.27, prediction −2.31) and h1+b2 de[2] stay must-fail;
+  r1+b1 becomes a reading (largest prediction te[2] −0.32 < 0.377; carried by the IPSI r+b exact-law
+  pin, `test_uncovered_errors_miss_the_truth[rb]`, and the contract line "not robust in theory; the
+  study cannot see the failure at n = 2000"); q1+p1 becomes must-fail on de[2], its largest
+  prediction (limit −0.91, own/eff 0.94, prediction −0.96; ie[0.5] predicts +0.92), so q+p now has a
+  must-fail cell. M12 stays on te[0.5] (limit +0.71 S, +0.74 S0; own/eff 0.97, 0.95). The b3 plug-in
+  gates de and ie at both δ on both laws (predictions 0.55 to 21.5; te at most 0.14). The engine
+  pilot (`tests/studies/mediation_incremental_pilot.py`) only demotes these.
 
   The h1+b2 cells are declared on de, because ie's own SD collapses at fixed nuisance limits
   (own/eff 0.06 to 0.10 on S, 0.04 on S0), as in 5.3.
@@ -1786,7 +1811,9 @@ test asserts that each fitted class reproduces its own truth on the grid (PR 2).
   +0.81, +0.13; +2.28, −2.77, −0.10) SD on S and up to −4.11 SD on S0.
 
 Seed streams: `x5i-calibration`, `x5i-robustness`, `x5i-gtilt`, `x5i-gslow`, `x5i-controls`,
-`x5i-typei`, `x5i-power`.
+`x5i-typei`, `x5i-power`; the b-tilt check of step 3 draws `x5i-btilt` and its control
+`x5i-btilt-control` (each with a `-fit` stream), hashed under the static record's seed until the
+incremental study has its own record.
 
 Comparator: medshift at the pinned commit, on S0 only (it has no Z), in a later local phase.
 
@@ -1809,7 +1836,10 @@ test states its cost, and the budget is restated at declaration with the cloud r
 pilot (R_p = 1,000 per cell, about 47 cells, 47,000 fits or about 33 CPU-hours) is budgeted in 8. A
 loop that needs hundreds of passes costs more than 2.5 s; the design test measures the cost per fit
 at the resolved cap of 2,000. Budget: 280 CPU-hours, which covers the worst case at any calibration
-R up to 15,600, replaced by a cloud smoke rate at declaration. Runs on cloud.
+R up to 15,600, replaced by a cloud smoke rate at declaration. Runs on cloud. Rev 9.0 adds the S
+n = 8000 calibration reading (5.6, 4,000 draws): about 1.1 CPU-hours at the pilot's measured 1.0 s
+a fit, or about 16,000 equivalents (11 CPU-hours) on this paragraph's scale, which would put the
+worst case at about 286 CPU-hours; the declared run's measured cost is about 22 CPU-hours.
 
 ### 5.5 Comparator phases
 
@@ -1838,6 +1868,27 @@ Per `guide/studies.md`:
   result, as for `X5-slow-g` below; a finite-sample red on the full condition of "Red cells" (5.1),
   with an owner row; or a defect suspect. Law S at n = 8000 is a reading
   (5.1): it has no colour, and the evidence page states their limitation.
+- IPSI calibration route (amendment, rev 9.0). It was declared after the ipsi-1 pilot, at design
+  review ipsi-1 M1, by Eric's decision (2026-12-02), and re-reviewed in ipsi-2. The pilot read law
+  S's `de` and `ie` rows at SE ratios of 0.953 to 0.974 on 16,000 draws (a heavy-tailed influence
+  curve; the IC SE estimates the efficient SD), so the chance that no S row reads a defect suspect
+  at R = 8,000 was only 0.35 to 0.39. A gated S `de` or `ie` row of `mediation-incremental` at n =
+  2000 that is red only through its SE-ratio interval's lower end, with its coverage interval inside
+  the band and its SE-ratio interval not wholly below the run's boundary of 0.952, is that
+  diagnosed finite-sample shortfall, not a defect. The summary's `calibration_route` column marks
+  it, computed by code and pinned by a design test; the row stays red. It is admitted by an
+  `ACCEPTED_BY_EXCEPTION` entry owned by `X5-ipsi-finite-se`, granted by that decision, whose
+  `replicates_sha256` the registering PR fills in, with the owner row added to the roadmap's
+  Red-cell owners table (work: the routed rows; acceptance: a row re-declared by a rule stated
+  before its run reads calibrated) and its claim in `red_cells.CLAIMS`. The contract claims no
+  calibrated interval for that effect on S at n = 2000; the evidence page states an SE short by
+  about 3 to 5% and coverage about 0.94. Any other red calibration row is a defect suspect. The S
+  n = 8000 readings (4,000 draws) decide nothing. Designed chances at R = 8,000: P(red) 0.004,
+  0.19, 0.08 and 0.47 for `de[0.5]`, `ie[0.5]`, `de[2]` and `ie[2]`, each taken by the route with
+  at least 0.99 given red (about 0.97 for `ie[2]` averaged over the pilot's error); with the route,
+no S `de` or `ie` row reads a defect suspect with about 0.98 to 0.996. A routed row's
+`calibration_route` overrides its shared `calibration_reading`, which reads defect suspect because
+its SE-ratio interval cannot contain 1.
 - `submodel_witness` (5.3): a failed two-arm verdict (the shipped arm's coverage interval outside
   the band, or the mutation arm's inside it or above the shipped arm) means the weighted
   submodel's evidence is missing. It is diagnosed like a red

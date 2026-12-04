@@ -1,0 +1,875 @@
+{
+ "truth_check": 7.771561172376096e-16,
+ "cells": {
+  "q1+b1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.671,
+    "ey_med_ipsi[odds x0.5]": 1.185,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.022,
+    "ey_med_ipsi[odds x2]": -0.016,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.094,
+    "de_ipsi[odds x0.5]": 1.041,
+    "ie_ipsi[odds x0.5]": 0.091,
+    "te_ipsi[odds x0.5]": 1.977,
+    "de_ipsi[odds x2]": -1.231,
+    "ie_ipsi[odds x2]": 0.183,
+    "te_ipsi[odds x2]": -2.166
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.143,
+    "ey_med_ipsi[odds x0.5]": 1.159,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.047,
+    "ey_med_ipsi[odds x2]": 1.137,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.012,
+    "de_ipsi[odds x0.5]": 1.042,
+    "ie_ipsi[odds x0.5]": 1.046,
+    "te_ipsi[odds x0.5]": 1.161,
+    "de_ipsi[odds x2]": 1.009,
+    "ie_ipsi[odds x2]": 0.965,
+    "te_ipsi[odds x2]": 1.171
+   },
+   "passes": 2,
+   "final": 1.9657120230676702e-13
+  },
+  "r1+b1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.602,
+    "ey_med_ipsi[odds x0.5]": 0.665,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.612,
+    "ey_med_ipsi[odds x2]": 0.425,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.445,
+    "de_ipsi[odds x0.5]": 0.261,
+    "ie_ipsi[odds x0.5]": -0.044,
+    "te_ipsi[odds x0.5]": 0.392,
+    "de_ipsi[odds x2]": -0.1,
+    "ie_ipsi[odds x2]": -0.215,
+    "te_ipsi[odds x2]": -0.564
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.331,
+    "ey_med_ipsi[odds x0.5]": 2.41,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.712,
+    "ey_med_ipsi[odds x2]": 2.29,
+    "ey_med_ipsi[odds x2|natural mediator]": 2.639,
+    "de_ipsi[odds x0.5]": 3.31,
+    "ie_ipsi[odds x0.5]": 3.387,
+    "te_ipsi[odds x0.5]": 2.453,
+    "de_ipsi[odds x2]": 3.135,
+    "ie_ipsi[odds x2]": 3.282,
+    "te_ipsi[odds x2]": 2.441
+   },
+   "passes": 2,
+   "final": 3.410322434801098e-15
+  },
+  "g1+p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.457,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.047,
+    "ey_med_ipsi[odds x2]": 0.523,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.089,
+    "de_ipsi[odds x0.5]": -0.103,
+    "ie_ipsi[odds x0.5]": -0.901,
+    "te_ipsi[odds x0.5]": -1.585,
+    "de_ipsi[odds x2]": 0.168,
+    "ie_ipsi[odds x2]": 0.774,
+    "te_ipsi[odds x2]": 1.643
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 0.999,
+    "ey_med_ipsi[odds x0.5]": 1.001,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.03,
+    "ey_med_ipsi[odds x2]": 0.99,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.049,
+    "de_ipsi[odds x0.5]": 1.112,
+    "ie_ipsi[odds x0.5]": 1.15,
+    "te_ipsi[odds x0.5]": 1.001,
+    "de_ipsi[odds x2]": 1.148,
+    "ie_ipsi[odds x2]": 1.196,
+    "te_ipsi[odds x2]": 1.004
+   },
+   "passes": 19,
+   "final": 4.2147464244750166e-13
+  },
+  "h1+b2": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.808,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.467,
+    "de_ipsi[odds x0.5]": -1.779,
+    "ie_ipsi[odds x0.5]": 2.013,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 2.783,
+    "ie_ipsi[odds x2]": -3.315,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.015,
+    "ey_med_ipsi[odds x0.5]": 1.014,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.905,
+    "ey_med_ipsi[odds x2]": 1.018,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.839,
+    "de_ipsi[odds x0.5]": 0.577,
+    "ie_ipsi[odds x0.5]": 0.012,
+    "te_ipsi[odds x0.5]": 1.017,
+    "de_ipsi[odds x2]": 0.507,
+    "ie_ipsi[odds x2]": 0.008,
+    "te_ipsi[odds x2]": 1.018
+   },
+   "passes": 2,
+   "final": 8.856314464040578e-15
+  },
+  "g2+b3": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.065,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.073,
+    "ey_med_ipsi[odds x2]": 0.089,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.002,
+    "de_ipsi[odds x0.5]": -0.16,
+    "ie_ipsi[odds x0.5]": 0.036,
+    "te_ipsi[odds x0.5]": -0.225,
+    "de_ipsi[odds x2]": 0.004,
+    "ie_ipsi[odds x2]": 0.161,
+    "te_ipsi[odds x2]": 0.28
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.011,
+    "ey_med_ipsi[odds x0.5]": 1.009,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.057,
+    "ey_med_ipsi[odds x2]": 1.01,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.084,
+    "de_ipsi[odds x0.5]": 1.139,
+    "ie_ipsi[odds x0.5]": 1.169,
+    "te_ipsi[odds x0.5]": 1.007,
+    "de_ipsi[odds x2]": 1.173,
+    "ie_ipsi[odds x2]": 1.225,
+    "te_ipsi[odds x2]": 1.01
+   },
+   "passes": 17,
+   "final": 7.955351321278527e-13
+  },
+  "g1+b1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.062,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.042,
+    "ey_med_ipsi[odds x2]": 0.084,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.028,
+    "de_ipsi[odds x0.5]": -0.094,
+    "ie_ipsi[odds x0.5]": -0.032,
+    "te_ipsi[odds x0.5]": -0.214,
+    "de_ipsi[odds x2]": 0.052,
+    "ie_ipsi[odds x2]": 0.094,
+    "te_ipsi[odds x2]": 0.264
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.001,
+    "ey_med_ipsi[odds x0.5]": 1.003,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.023,
+    "ey_med_ipsi[odds x2]": 0.997,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.026,
+    "de_ipsi[odds x0.5]": 1.089,
+    "ie_ipsi[odds x0.5]": 1.105,
+    "te_ipsi[odds x0.5]": 1.001,
+    "de_ipsi[odds x2]": 1.094,
+    "ie_ipsi[odds x2]": 1.126,
+    "te_ipsi[odds x2]": 0.999
+   },
+   "passes": 42,
+   "final": 9.104068448306367e-13
+  },
+  "g1+q1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.005,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.004,
+    "ey_med_ipsi[odds x2]": 0.006,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.0,
+    "de_ipsi[odds x0.5]": -0.009,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": -0.016,
+    "de_ipsi[odds x2]": -0.001,
+    "ie_ipsi[odds x2]": 0.011,
+    "te_ipsi[odds x2]": 0.018
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.013,
+    "ey_med_ipsi[odds x0.5]": 1.009,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.003,
+    "ey_med_ipsi[odds x2]": 1.015,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.006,
+    "de_ipsi[odds x0.5]": 1.028,
+    "ie_ipsi[odds x0.5]": 1.024,
+    "te_ipsi[odds x0.5]": 1.005,
+    "de_ipsi[odds x2]": 1.026,
+    "ie_ipsi[odds x2]": 1.028,
+    "te_ipsi[odds x2]": 1.006
+   },
+   "passes": 11,
+   "final": 2.784677231387752e-13
+  },
+  "g1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.024,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.013,
+    "ey_med_ipsi[odds x2]": 0.026,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.013,
+    "de_ipsi[odds x0.5]": -0.03,
+    "ie_ipsi[odds x0.5]": -0.02,
+    "te_ipsi[odds x0.5]": -0.084,
+    "de_ipsi[odds x2]": 0.025,
+    "ie_ipsi[odds x2]": 0.018,
+    "te_ipsi[odds x2]": 0.08
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.007,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.006,
+    "de_ipsi[odds x0.5]": 1.028,
+    "ie_ipsi[odds x0.5]": 1.033,
+    "te_ipsi[odds x0.5]": 0.999,
+    "de_ipsi[odds x2]": 1.019,
+    "ie_ipsi[odds x2]": 1.027,
+    "te_ipsi[odds x2]": 1.002
+   },
+   "passes": 137,
+   "final": 9.762806878660706e-13
+  },
+  "g1+h1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.024,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.013,
+    "ey_med_ipsi[odds x2]": 0.026,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.013,
+    "de_ipsi[odds x0.5]": -0.03,
+    "ie_ipsi[odds x0.5]": -0.02,
+    "te_ipsi[odds x0.5]": -0.084,
+    "de_ipsi[odds x2]": 0.025,
+    "ie_ipsi[odds x2]": 0.018,
+    "te_ipsi[odds x2]": 0.08
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.898,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.83,
+    "de_ipsi[odds x0.5]": 0.575,
+    "ie_ipsi[odds x0.5]": 0.236,
+    "te_ipsi[odds x0.5]": 0.999,
+    "de_ipsi[odds x2]": 0.491,
+    "ie_ipsi[odds x2]": 0.272,
+    "te_ipsi[odds x2]": 1.002
+   },
+   "passes": 137,
+   "final": 9.762806878660706e-13
+  },
+  "g1+r1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.024,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.013,
+    "ey_med_ipsi[odds x2]": 0.026,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.013,
+    "de_ipsi[odds x0.5]": -0.03,
+    "ie_ipsi[odds x0.5]": -0.02,
+    "te_ipsi[odds x0.5]": -0.084,
+    "de_ipsi[odds x2]": 0.025,
+    "ie_ipsi[odds x2]": 0.018,
+    "te_ipsi[odds x2]": 0.08
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.288,
+    "ey_med_ipsi[odds x0.5]": 2.363,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.679,
+    "ey_med_ipsi[odds x2]": 2.252,
+    "ey_med_ipsi[odds x2|natural mediator]": 2.607,
+    "de_ipsi[odds x0.5]": 3.315,
+    "ie_ipsi[odds x0.5]": 3.402,
+    "te_ipsi[odds x0.5]": 2.408,
+    "de_ipsi[odds x2]": 3.119,
+    "ie_ipsi[odds x2]": 3.283,
+    "te_ipsi[odds x2]": 2.407
+   },
+   "passes": 137,
+   "final": 9.762806878660706e-13
+  },
+  "g2": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.01,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.006,
+    "ey_med_ipsi[odds x2]": 0.009,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.005,
+    "de_ipsi[odds x0.5]": -0.012,
+    "ie_ipsi[odds x0.5]": -0.008,
+    "te_ipsi[odds x0.5]": -0.035,
+    "de_ipsi[odds x2]": 0.009,
+    "ie_ipsi[odds x2]": 0.007,
+    "te_ipsi[odds x2]": 0.03
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.003,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.002,
+    "de_ipsi[odds x0.5]": 1.013,
+    "ie_ipsi[odds x0.5]": 1.016,
+    "te_ipsi[odds x0.5]": 1.0,
+    "de_ipsi[odds x2]": 1.008,
+    "ie_ipsi[odds x2]": 1.011,
+    "te_ipsi[odds x2]": 1.001
+   },
+   "passes": 11,
+   "final": 7.678047205934204e-13
+  },
+  "q1+p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.001,
+    "ey_med_ipsi[odds x0.5]": 0.001,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.001,
+    "ey_med_ipsi[odds x2]": 0.001,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": -0.001,
+    "ie_ipsi[odds x2]": 0.001,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 0.999,
+    "ey_med_ipsi[odds x0.5]": 0.997,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.991,
+    "ey_med_ipsi[odds x2]": 0.998,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.99,
+    "de_ipsi[odds x0.5]": 1.014,
+    "ie_ipsi[odds x0.5]": 1.013,
+    "te_ipsi[odds x0.5]": 0.998,
+    "de_ipsi[odds x2]": 1.007,
+    "ie_ipsi[odds x2]": 1.01,
+    "te_ipsi[odds x2]": 0.999
+   },
+   "passes": 2,
+   "final": 5.2545742029116956e-15
+  },
+  "q1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.014,
+    "ey_med_ipsi[odds x0.5]": 1.01,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.002,
+    "ey_med_ipsi[odds x2]": 1.016,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.006,
+    "de_ipsi[odds x0.5]": 1.023,
+    "ie_ipsi[odds x0.5]": 1.017,
+    "te_ipsi[odds x0.5]": 1.005,
+    "de_ipsi[odds x2]": 1.025,
+    "ie_ipsi[odds x2]": 1.026,
+    "te_ipsi[odds x2]": 1.006
+   },
+   "passes": 2,
+   "final": 4.367084754058671e-15
+  },
+  "q2": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": -0.0,
+    "ie_ipsi[odds x2]": 0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.007,
+    "ey_med_ipsi[odds x0.5]": 1.004,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.013,
+    "ey_med_ipsi[odds x2]": 1.013,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.021,
+    "de_ipsi[odds x0.5]": 1.004,
+    "ie_ipsi[odds x0.5]": 1.011,
+    "te_ipsi[odds x0.5]": 1.012,
+    "de_ipsi[odds x2]": 1.011,
+    "ie_ipsi[odds x2]": 1.015,
+    "te_ipsi[odds x2]": 1.014
+   },
+   "passes": 2,
+   "final": 2.5117860299058748e-15
+  },
+  "h1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": 0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": -0.0,
+    "ie_ipsi[odds x2]": 0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.892,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.827,
+    "de_ipsi[odds x0.5]": 0.545,
+    "ie_ipsi[odds x0.5]": 0.137,
+    "te_ipsi[odds x0.5]": 1.0,
+    "de_ipsi[odds x2]": 0.476,
+    "ie_ipsi[odds x2]": 0.227,
+    "te_ipsi[odds x2]": 1.0
+   },
+   "passes": 1,
+   "final": 4.58162794313219e-15
+  },
+  "h2": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": 0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": -0.0,
+    "ie_ipsi[odds x2]": 0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.984,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.96,
+    "de_ipsi[odds x0.5]": 0.943,
+    "ie_ipsi[odds x0.5]": 0.915,
+    "te_ipsi[odds x0.5]": 1.0,
+    "de_ipsi[odds x2]": 0.885,
+    "ie_ipsi[odds x2]": 0.85,
+    "te_ipsi[odds x2]": 1.0
+   },
+   "passes": 1,
+   "final": 4.58162794313219e-15
+  },
+  "r1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": 0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": -0.0,
+    "ie_ipsi[odds x2]": 0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.288,
+    "ey_med_ipsi[odds x0.5]": 2.362,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.655,
+    "ey_med_ipsi[odds x2]": 2.253,
+    "ey_med_ipsi[odds x2|natural mediator]": 2.587,
+    "de_ipsi[odds x0.5]": 3.234,
+    "ie_ipsi[odds x0.5]": 3.304,
+    "te_ipsi[odds x0.5]": 2.408,
+    "de_ipsi[odds x2]": 3.064,
+    "ie_ipsi[odds x2]": 3.209,
+    "te_ipsi[odds x2]": 2.402
+   },
+   "passes": 1,
+   "final": 4.989367353917329e-15
+  },
+  "b1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.001,
+    "ey_med_ipsi[odds x0.5]": 1.003,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.006,
+    "ey_med_ipsi[odds x2]": 0.998,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.004,
+    "de_ipsi[odds x0.5]": 1.023,
+    "ie_ipsi[odds x0.5]": 1.026,
+    "te_ipsi[odds x0.5]": 1.005,
+    "de_ipsi[odds x2]": 1.024,
+    "ie_ipsi[odds x2]": 1.032,
+    "te_ipsi[odds x2]": 0.998
+   },
+   "passes": 2,
+   "final": 6.272666629882811e-15
+  },
+  "b2": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": -0.001,
+    "ie_ipsi[odds x2]": 0.001,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.019,
+    "ey_med_ipsi[odds x0.5]": 1.019,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.055,
+    "ey_med_ipsi[odds x2]": 1.022,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.075,
+    "de_ipsi[odds x0.5]": 1.098,
+    "ie_ipsi[odds x0.5]": 1.12,
+    "te_ipsi[odds x0.5]": 1.026,
+    "de_ipsi[odds x2]": 1.126,
+    "ie_ipsi[odds x2]": 1.163,
+    "te_ipsi[odds x2]": 1.027
+   },
+   "passes": 2,
+   "final": 6.576101181714337e-15
+  },
+  "b3": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.012,
+    "ey_med_ipsi[odds x0.5]": 1.011,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.035,
+    "ey_med_ipsi[odds x2]": 1.015,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.056,
+    "de_ipsi[odds x0.5]": 1.063,
+    "ie_ipsi[odds x0.5]": 1.076,
+    "te_ipsi[odds x0.5]": 1.016,
+    "de_ipsi[odds x2]": 1.096,
+    "ie_ipsi[odds x2]": 1.124,
+    "te_ipsi[odds x2]": 1.017
+   },
+   "passes": 2,
+   "final": 7.527868903235315e-15
+  },
+  "p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 0.999,
+    "ey_med_ipsi[odds x0.5]": 0.997,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.0,
+    "ey_med_ipsi[odds x2]": 0.998,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.999,
+    "de_ipsi[odds x0.5]": 1.004,
+    "ie_ipsi[odds x0.5]": 1.01,
+    "te_ipsi[odds x0.5]": 0.998,
+    "de_ipsi[odds x2]": 0.999,
+    "ie_ipsi[odds x2]": 1.006,
+    "te_ipsi[odds x2]": 0.999
+   },
+   "passes": 1,
+   "final": 2.4027949114261516e-13
+  },
+  "p2": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.0,
+    "ey_med_ipsi[odds x0.5]": 1.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.0,
+    "ey_med_ipsi[odds x2]": 1.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.0,
+    "de_ipsi[odds x0.5]": 1.0,
+    "ie_ipsi[odds x0.5]": 1.0,
+    "te_ipsi[odds x0.5]": 1.0,
+    "de_ipsi[odds x2]": 1.0,
+    "ie_ipsi[odds x2]": 0.999,
+    "te_ipsi[odds x2]": 0.998
+   },
+   "passes": 1,
+   "final": 4.58162794313219e-15
+  },
+  "q1+h1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.014,
+    "ey_med_ipsi[odds x0.5]": 1.01,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.892,
+    "ey_med_ipsi[odds x2]": 1.016,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.829,
+    "de_ipsi[odds x0.5]": 0.57,
+    "ie_ipsi[odds x0.5]": 0.184,
+    "te_ipsi[odds x0.5]": 1.005,
+    "de_ipsi[odds x2]": 0.497,
+    "ie_ipsi[odds x2]": 0.261,
+    "te_ipsi[odds x2]": 1.006
+   },
+   "passes": 2,
+   "final": 2.6638474114635533e-15
+  },
+  "q1+r1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.381,
+    "ey_med_ipsi[odds x0.5]": 2.43,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.713,
+    "ey_med_ipsi[odds x2]": 2.35,
+    "ey_med_ipsi[odds x2|natural mediator]": 2.663,
+    "de_ipsi[odds x0.5]": 3.289,
+    "ie_ipsi[odds x0.5]": 3.348,
+    "te_ipsi[odds x0.5]": 2.431,
+    "de_ipsi[odds x2]": 3.128,
+    "ie_ipsi[odds x2]": 3.274,
+    "te_ipsi[odds x2]": 2.422
+   },
+   "passes": 2,
+   "final": 6.03842405898214e-15
+  },
+  "h1+r1": {
+   "limits": {
+    "ey_med_ipsi[natural]": 0.0,
+    "ey_med_ipsi[odds x0.5]": 0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": 0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": -0.0,
+    "de_ipsi[odds x2]": -0.0,
+    "ie_ipsi[odds x2]": 0.0,
+    "te_ipsi[odds x2]": 0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.288,
+    "ey_med_ipsi[odds x0.5]": 2.362,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.11,
+    "ey_med_ipsi[odds x2]": 2.253,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.859,
+    "de_ipsi[odds x0.5]": 1.357,
+    "ie_ipsi[odds x0.5]": 0.137,
+    "te_ipsi[odds x0.5]": 2.408,
+    "de_ipsi[odds x2]": 1.186,
+    "ie_ipsi[odds x2]": 0.227,
+    "te_ipsi[odds x2]": 2.402
+   },
+   "passes": 1,
+   "final": 4.989367353917329e-15
+  },
+  "h1+p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 0.999,
+    "ey_med_ipsi[odds x0.5]": 0.997,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.893,
+    "ey_med_ipsi[odds x2]": 0.998,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.826,
+    "de_ipsi[odds x0.5]": 0.552,
+    "ie_ipsi[odds x0.5]": 0.196,
+    "te_ipsi[odds x0.5]": 0.998,
+    "de_ipsi[odds x2]": 0.474,
+    "ie_ipsi[odds x2]": 0.252,
+    "te_ipsi[odds x2]": 0.999
+   },
+   "passes": 1,
+   "final": 2.4027949114261516e-13
+  },
+  "r1+p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": 0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 2.288,
+    "ey_med_ipsi[odds x0.5]": 2.361,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 2.655,
+    "ey_med_ipsi[odds x2]": 2.252,
+    "ey_med_ipsi[odds x2|natural mediator]": 2.587,
+    "de_ipsi[odds x0.5]": 3.235,
+    "ie_ipsi[odds x0.5]": 3.307,
+    "te_ipsi[odds x0.5]": 2.407,
+    "de_ipsi[odds x2]": 3.063,
+    "ie_ipsi[odds x2]": 3.211,
+    "te_ipsi[odds x2]": 2.401
+   },
+   "passes": 1,
+   "final": 2.4027949114261516e-13
+  },
+  "b1+p1": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.0,
+    "de_ipsi[odds x0.5]": 0.0,
+    "ie_ipsi[odds x0.5]": -0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": 0.0,
+    "ie_ipsi[odds x2]": -0.0,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.021,
+    "ey_med_ipsi[odds x0.5]": 1.02,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.021,
+    "ey_med_ipsi[odds x2]": 1.019,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.021,
+    "de_ipsi[odds x0.5]": 1.03,
+    "ie_ipsi[odds x0.5]": 1.035,
+    "te_ipsi[odds x0.5]": 1.018,
+    "de_ipsi[odds x2]": 1.03,
+    "ie_ipsi[odds x2]": 1.038,
+    "te_ipsi[odds x2]": 1.024
+   },
+   "passes": 2,
+   "final": 8.15525933985814e-14
+  },
+  "b2+p2": {
+   "limits": {
+    "ey_med_ipsi[natural]": -0.0,
+    "ey_med_ipsi[odds x0.5]": -0.0,
+    "ey_med_ipsi[odds x0.5|natural mediator]": -0.0,
+    "ey_med_ipsi[odds x2]": -0.0,
+    "ey_med_ipsi[odds x2|natural mediator]": -0.0,
+    "de_ipsi[odds x0.5]": -0.0,
+    "ie_ipsi[odds x0.5]": 0.0,
+    "te_ipsi[odds x0.5]": 0.0,
+    "de_ipsi[odds x2]": -0.001,
+    "ie_ipsi[odds x2]": 0.001,
+    "te_ipsi[odds x2]": -0.0
+   },
+   "own_over_eff": {
+    "ey_med_ipsi[natural]": 1.018,
+    "ey_med_ipsi[odds x0.5]": 1.018,
+    "ey_med_ipsi[odds x0.5|natural mediator]": 1.055,
+    "ey_med_ipsi[odds x2]": 1.021,
+    "ey_med_ipsi[odds x2|natural mediator]": 1.075,
+    "de_ipsi[odds x0.5]": 1.098,
+    "ie_ipsi[odds x0.5]": 1.119,
+    "te_ipsi[odds x0.5]": 1.024,
+    "de_ipsi[odds x2]": 1.126,
+    "ie_ipsi[odds x2]": 1.162,
+    "te_ipsi[odds x2]": 1.023
+   },
+   "passes": 2,
+   "final": 6.576101181714337e-15
+  }
+ }
+}

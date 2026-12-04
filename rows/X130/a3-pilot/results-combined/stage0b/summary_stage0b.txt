@@ -1,0 +1,31 @@
+X130 A3 pilot, stage 0b (cell B restart, rev A3-5)
+
+entry0b-B-P-ok3: draws 2000, bias +0.053 [+0.009, +0.097], SE ratio 0.913 [0.885, 0.942], coverage 0.922 [0.909, 0.933] -> enters
+entry0b-B-P-ok4: draws 2000, bias +0.115 [+0.071, +0.159], SE ratio 0.977 [0.946, 1.008], coverage 0.933 [0.922, 0.944] -> enters
+entry-B-P-qg: draws 2000, bias +0.022 [-0.021, +0.066], SE ratio 0.935 [0.907, 0.964], coverage 0.925 [0.913, 0.937] -> enters (stage 0, kept)
+entry-L2s-P-qg: draws 2000, bias -0.002 [-0.046, +0.042], SE ratio 0.925 [0.896, 0.954], coverage 0.926 [0.914, 0.937] -> enters (stage 0, kept)
+s0b-B-P-ok3: 10 of 10 samples ok, 0 confident fails []
+    #0 chosen pairwise tied False U/s2 0.0376 bias [-0.187, -0.579, 0.206] SE [0.874, 0.815, 0.937] cov [0.902, 0.869, 0.93] (plain [0.902, 0.869, 0.93])
+    #1 chosen pairwise tied False U/s2 0.0499 bias [-0.321, -0.77, 0.127] SE [0.924, 0.858, 0.994] cov [0.92, 0.889, 0.945] (plain [0.925, 0.895, 0.949])
+    #2 chosen pairwise tied False U/s2 0.0359 bias [-0.223, -0.607, 0.161] SE [0.895, 0.838, 0.955] cov [0.92, 0.889, 0.945] (plain [0.91, 0.878, 0.936])
+    #3 chosen pairwise tied False U/s2 0.0434 bias [-0.225, -0.645, 0.195] SE [0.933, 0.87, 1.001] cov [0.922, 0.892, 0.947] (plain [0.932, 0.903, 0.955])
+    #4 chosen pairwise tied False U/s2 0.04 bias [-0.319, -0.723, 0.085] SE [0.9, 0.84, 0.963] cov [0.915, 0.883, 0.94] (plain [0.915, 0.883, 0.94])
+    #5 chosen pairwise tied False U/s2 0.036 bias [-0.198, -0.582, 0.187] SE [0.906, 0.855, 0.961] cov [0.927, 0.898, 0.951] (plain [0.92, 0.889, 0.945])
+    #6 chosen pairwise tied False U/s2 0.0338 bias [-0.128, -0.502, 0.245] SE [0.893, 0.838, 0.952] cov [0.922, 0.892, 0.947] (plain [0.925, 0.895, 0.949])
+    #7 chosen pairwise tied False U/s2 0.0321 bias [-0.015, -0.38, 0.35] SE [0.919, 0.859, 0.984] cov [0.938, 0.909, 0.959] (plain [0.938, 0.909, 0.959])
+    #8 chosen pairwise tied False U/s2 0.0353 bias [-0.243, -0.624, 0.137] SE [0.925, 0.866, 0.987] cov [0.917, 0.886, 0.943] (plain [0.915, 0.883, 0.94])
+    #9 chosen pairwise tied False U/s2 0.0381 bias [-0.013, -0.408, 0.382] SE [0.873, 0.815, 0.936] cov [0.91, 0.878, 0.936] (plain [0.92, 0.889, 0.945])
+s0b-B-P-ok4: 10 of 10 samples ok, 0 confident fails []
+    #0 chosen pairwise tied False U/s2 0.0246 bias [0.038, -0.285, 0.36] SE [1.0, 0.934, 1.07] cov [0.948, 0.921, 0.967] (plain [0.953, 0.927, 0.971])
+    #1 chosen pairwise tied False U/s2 0.0226 bias [-0.074, -0.384, 0.237] SE [0.992, 0.928, 1.06] cov [0.93, 0.9, 0.953] (plain [0.93, 0.9, 0.953])
+    #2 chosen pairwise tied False U/s2 0.0165 bias [0.089, -0.181, 0.36] SE [0.988, 0.924, 1.056] cov [0.938, 0.909, 0.959] (plain [0.935, 0.906, 0.957])
+    #3 chosen pairwise tied False U/s2 0.0207 bias [-0.165, -0.464, 0.133] SE [0.971, 0.911, 1.036] cov [0.927, 0.898, 0.951] (plain [0.93, 0.9, 0.953])
+    #4 chosen pairwise tied False U/s2 0.0252 bias [0.045, -0.281, 0.371] SE [1.007, 0.933, 1.087] cov [0.945, 0.918, 0.965] (plain [0.945, 0.918, 0.965])
+    #5 chosen pairwise tied False U/s2 0.0176 bias [0.065, -0.212, 0.343] SE [0.95, 0.881, 1.024] cov [0.927, 0.898, 0.951] (plain [0.922, 0.892, 0.947])
+    #6 chosen pairwise tied False U/s2 0.0182 bias [-0.046, -0.328, 0.236] SE [0.947, 0.884, 1.014] cov [0.932, 0.903, 0.955] (plain [0.932, 0.903, 0.955])
+    #7 chosen pairwise tied False U/s2 0.028 bias [-0.036, -0.379, 0.306] SE [1.043, 0.974, 1.117] cov [0.948, 0.921, 0.967] (plain [0.945, 0.918, 0.965])
+    #8 chosen pairwise tied False U/s2 0.0242 bias [0.036, -0.284, 0.357] SE [1.022, 0.952, 1.096] cov [0.955, 0.93, 0.973] (plain [0.955, 0.93, 0.973])
+    #9 chosen pairwise tied False U/s2 0.0272 bias [-0.111, -0.449, 0.227] SE [1.036, 0.97, 1.107] cov [0.953, 0.927, 0.971] (plain [0.963, 0.939, 0.979])
+WITNESS P-ok3: GO []
+WITNESS P-ok4: GO []
+DECISION cell B: GO ["B2 witnesses GO: ['P-ok3', 'P-ok4']"]

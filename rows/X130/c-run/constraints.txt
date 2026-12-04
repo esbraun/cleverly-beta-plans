@@ -1,0 +1,8 @@
+# The Part C pilot's numerical stack, as installed in the venv that ran the pilot smoke at
+# cleverly-tmle 712deb2457b34e262d569a342ba06ff1fb94ccd7 (Python 3.13.14). The pilot's resume key
+# records these versions, so a resumed pilot must install the same ones.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+pandas==3.1.2
+threadpoolctl==3.8.0

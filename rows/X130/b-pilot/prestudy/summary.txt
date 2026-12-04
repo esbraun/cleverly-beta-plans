@@ -1,0 +1,11 @@
+| pipeline | data sets | rho>1 rejections (CP 95%) | rho<1 | median rho | mean log rho (SD) | mean SE / SD psi | s per data set |
+| Q-ok SL, pre-study (400-439) | 40 | 0 (0.00 to 0.09) | 4 | 0.959 | -0.041 (0.073) | 1.21 | 131 |
+| Q-ok SL, review B2 (301-310) | 10 | 2 (0.03 to 0.56) | 0 | 0.995 | +0.016 (0.089) | 1.19 | 139 |
+| Q-ok SL, pooled | 50 | 2 (0.00 to 0.14) | 4 | 0.963 | -0.030 (0.079) | 1.22 | 133 |
+| Q-ok-C SL, pre-study (400-439) | 40 | 1 (0.00 to 0.13) | 3 | 0.967 | -0.028 (0.075) | 0.87 | 137 |
+| Q-ins-C, extra (140-159) | 20 | 7 (0.15 to 0.59) | 0 | 1.115 | +0.109 (0.047) | 0.79 | 26 |
+| Q-ins-C, review B3 (500-539) | 40 | 20 (0.34 to 0.66) | 0 | 1.128 | +0.124 (0.058) | 0.91 | 45 |
+| Q-ins-C, pooled with pilot | 80 | 38 (0.36 to 0.59) | 0 | 1.124 | +0.119 (0.056) | 0.84 | 41 |
+CPU-min (pre-study): 216.8
+ins 33/60 ok 2/50: predictive 1.000 plug-in 1.000
+ins 38/80 ok 1/40: predictive 1.000 plug-in 1.000

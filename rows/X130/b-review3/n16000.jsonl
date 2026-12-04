@@ -1,0 +1,3 @@
+{"n": 16000, "seed": 0, "flag": true, "p": 0.005, "S": 0.0016867989343748772, "local": {"local_pvalue_1[A]": 0.015, "local_pvalue_2[A]": 0.015, "local_pvalue_3[A]": 0.015}, "sec": 27.4}
+{"n": 16000, "seed": 1, "flag": true, "p": 0.005, "S": 0.001615352075256149, "local": {"local_pvalue_1[A]": 0.015, "local_pvalue_2[A]": 0.03, "local_pvalue_3[A]": 0.015}, "sec": 28.9}
+{"n": 16000, "seed": 2, "flag": true, "p": 0.005, "S": 0.0019961021582500823, "local": {"local_pvalue_1[A]": 1.0, "local_pvalue_2[A]": 0.015, "local_pvalue_3[A]": 0.33}, "sec": 28.4}

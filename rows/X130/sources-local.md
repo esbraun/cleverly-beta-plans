@@ -14,6 +14,7 @@ reasoning. Files are in `cleverly-references\X130\`.
 | 4 | Gneiting, Balabdaoui and Raftery (2007), *JRSSB* 69(2):243-268 | yes | the published open-access article (Oxford HTML), Sections 1-3 and Appendix A |
 | 5 | Franklin et al. (2014), *CSDA* 72:219-226 | yes, **author manuscript** | PMC3935334, whole paper |
 | 6 | Athey, Imbens, Metzger and Munro, *J. Econometrics* | **preprint only**: ScienceDirect refuses automated access | arXiv:1909.02210**v3** (22 Jul 2020) |
+| 7 | Czado, Gneiting and Held (2009), *Biometrics* 65(4):1254-1261 (added 2026-12-02, section 7) | **manuscript only**: Wiley refuses automated access, and the University of Zurich repository copy sits behind a bot check that was not bypassed | the authors' technical-report manuscript of 5 September 2007 (TU Munich repository copy, 29 pages): Sections 1 to 3 and Appendices A and B; the case studies and the discussion only skimmed |
 
 Someone with access would need to supply items 2 and 3 and the published PDF of item 6.
 
@@ -158,3 +159,97 @@ that attribution is **unverified** here.
 - **[derivation]** Drawing `Y(0)` and `Y(1)` independently given covariates is a modelling choice
   about their joint law. It does not move an average effect, and would matter for any functional
   of the joint law.
+
+## 7. Randomized PIT for a discrete or mixed forecast (Czado, Gneiting and Held 2009)
+
+Added 2026-12-02 at the coordinator's request for X130 Part B. **[derivation]** marks this session's
+own reasoning.
+
+**Version read, and locators.** The read copy is the **September 5, 2007 manuscript** (University of
+Washington technical report; the "Summary" begins "We discuss tools for the evaluation of
+probabilistic forecasts"). The published *Biometrics* article could not be opened, so **its section,
+equation and page numbers were not checked**. Cite the numbers below as the manuscript's, with page
+numbers of the 29-page manuscript PDF, and do not assume the published equations carry the same
+numbers.
+
+| topic | manuscript location | page |
+| --- | --- | --- |
+| randomized PIT for counts, eqs (1), (2) | Section 2.1 | 4 |
+| non-randomized PIT, eqs (3), (4); mean PIT, eq (5); histogram with `J` bins | Section 2.1 | 5 |
+| coverage from the mean PIT; relation to the randomized form | Section 2.1, last paragraph | 5-6 |
+| simulation: NB(5, 1/2) data against NB(5,0), NB(5,1/2), NB(5,1) forecasts, `J = 10`, Figure 1 | Section 2.4 | 7 |
+| randomized PIT for any ordered discrete support, eq (B.1) | Appendix B | 23-24 |
+| non-randomized PIT for ordered discrete support, eq (B.2) | Appendix B | 24 |
+
+**Definitions** (Section 2.1, p. 4-5; the forecast `P` has CDF `(P_k)`). If `x ~ P` is a count and `v`
+is standard uniform independent of `x`, the randomized PIT is
+
+- `u = P_{x-1} + v (P_x - P_{x-1})` for `x ≥ 1` (eq (1)),
+- `u = v P_0` for `x = 0` (eq (2)),
+
+and the paper states that `u` "is standard uniform", citing Smith (1985, pp. 286-287),
+Frühwirth-Schnatter (1996, p. 297) and Liesenfeld, Nolte and Pohlmeier (2006, pp. 819-820). For a
+general countable ordered support `x_k` (`x_{k-1} < x_k`, any real values) Appendix B writes the same
+thing as `u = P_{k-1} + v (P_k - P_{k-1})` when `x = x_k` (eq (B.1)).
+
+The non-randomized form replaces `u` by its conditional CDF given the observed value (eqs (3), (4),
+(B.2)): `F(u) = 0` for `u ≤ P_{x-1}`, `(u - P_{x-1}) / (P_x - P_{x-1})` for `P_{x-1} ≤ u ≤ P_x`, and `1`
+for `u ≥ P_x` (for `x = 0`, `u / P_0` up to `P_0`). The mean over forecast cases is
+`F̄(u) = (1/n) Σ_i F^{(i)}(u)` (eq (5)), each case with its own forecast `P^{(i)}` and observation
+`x^{(i)}`. With `J` equally spaced bins the histogram height is `f_j = F̄(j/J) - F̄((j-1)/J)`. The
+authors suggest `J = 10` or `J = 20`.
+
+**The uniformity statements.**
+
+- Under the ideal-forecast hypothesis `x^{(i)} ~ P^{(i)}` for every case `i`, "it is straightforward
+  to verify that `F̄(u)` has expectation `u`" (p. 5). No proof is given.
+- The plain PIT `P_x` is "no longer uniform" for a discrete forecast (p. 4), which is the reason for
+  the randomization.
+- The non-randomized coverage of a probability interval `[α, β]` is `F̄(β) - F̄(α)`, "the expected
+  value of the empirical coverage computed on the basis of the randomized PIT, when the expectation
+  is taken with respect to the randomization" (p. 6).
+- Uniformity of the PIT histogram is "equivalent to all prediction intervals showing nominal
+  coverage" (p. 5). For time series forecasts the paper adds that independence of the randomized PIT
+  should be checked too (p. 4); no result is given.
+- Formal tests of uniformity "require care in their interpretation" (p. 4, citing Hamill 2001 and
+  Jolliffe 2007); the paper proposes none.
+
+**What the paper does not give.**
+
+- **No proof** of the uniformity of (1)-(2) or (B.1). It cites three earlier works, **none read here**.
+- **No formula for a mixed forecast** (point mass plus a density). Appendix B is for a countable
+  support only. It notes in passing that "Similar tools have been used" for precipitation forecasts
+  that mix a point mass at zero with a density on the positive half-axis (Krzysztofowicz and Sigrest
+  1999; Sloughter, Raftery, Gneiting and Fraley 2007), also not read.
+- **No censoring**, no dependence structure beyond the time-series remark, and no treatment of a
+  forecast estimated from the same data.
+
+**Mixed forecast and the uniformity proof ([derivation]).** For a forecast `F` with any mix of atoms
+and density, the same device is `u = F(x-) + v (F(x) - F(x-))`, with `F(x-)` the left limit. At a
+point of continuity it reduces to the plain PIT `F(x)`, at an atom to eq (B.1) (and to eqs (1)-(2) for
+counts). Uniformity: let `x ~ F`, `v ~ U(0,1)` independent, `u` as above, `0 < a < 1`, and
+`q = inf{t : F(t) ≥ a}`. Then `u ≤ a` exactly when `x < q`, or `x = q` and
+`F(q-) + v (F(q) - F(q-)) ≤ a`. If `F` has an atom at `q`, the probability is
+`F(q-) + (F(q) - F(q-)) · (a - F(q-)) / (F(q) - F(q-)) = a`. If not, `F(q-) = F(q) = a` and
+`P(x < q) = a`. With a different forecast `F^{(i)}` for each unit the argument holds conditionally on
+the forecast and the covariates, so the randomized PIT is uniform conditional on `x_i`, and independent
+across units whenever the pairs `(x_i, v_i)` are. The non-randomized `F̄(u)` is the average, over
+units, of `P(u_i ≤ u | x_i)`, which is the paper's p. 6 statement. This is the standard
+distributional-transform argument, not a result read in this source.
+
+**Check run here** (`rows/X130/randomized_pit_check.py`, **[derivation]**). 400,000 units, each with
+its own forecast, against the true forecast. Discrete: `x ~ Poisson(μ_i)` with `μ_i` gamma(2, 2). The
+randomized PIT of (1)-(2) has decile masses 0.0989, 0.1000, 0.0996, 0.1004, 0.1004, 0.1004, 0.0999,
+0.1005, 0.1001, 0.0999 (Kolmogorov-Smirnov p = 0.135). The plain PIT `P_x` has decile masses 0.041,
+0.065, 0.078, 0.088, 0.097, 0.105, 0.114, 0.123, 0.134, 0.156. The non-randomized `F̄` at
+`u = 0.10, 0.35, 0.70` has means 0.0993, 0.3492, 0.7000. Mixed: a point mass at 0 with probability
+`π_i` drawn from `[0.1, 0.6]` plus an exponential density; the randomized PIT of the mixed form has
+decile masses 0.0994, 0.1007, 0.1002, 0.0996, 0.0997, 0.1005, 0.0998, 0.0999, 0.1005, 0.0998
+(Kolmogorov-Smirnov p = 0.826).
+
+**Not obtained.** The published *Biometrics* article; Smith (1985), Frühwirth-Schnatter (1996),
+Liesenfeld, Nolte and Pohlmeier (2006), Krzysztofowicz and Sigrest (1999) and Sloughter et al. (2007),
+which the manuscript cites for the uniformity result and the mixed case. A source with a stated theorem
+for the randomized (distributional-transform) PIT of a general forecast (Brockwell 2007, *Statistics
+and Probability Letters*, is the usual one; **not read**) would replace the derivation above if the
+plan needs a citable theorem.

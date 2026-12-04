@@ -1,0 +1,2 @@
+C 1000 2000 {'bonf_t': np.float64(0.042), 'boot_gauss': np.float64(0.056), 'boot_mammen_stud': np.float64(0.065), 'boot_rad_stud': np.float64(0.061)}
+D 250 2000 {'bonf_t': np.float64(0.049), 'boot_gauss': np.float64(0.0595), 'boot_mammen_stud': np.float64(0.0635), 'boot_rad_stud': np.float64(0.0625)}

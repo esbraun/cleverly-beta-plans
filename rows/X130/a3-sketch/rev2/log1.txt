@@ -1,0 +1,10 @@
+L1 P-qg sel 501 pairwise U/s2 0.155 meanb 0.22 rec 0.87 plug 0.29 | plain bias 0.19 [0.09,0.29] ? | U bias [-0.59,0.97] ? ratio 1.029 [0.96,1.10] in cov 0.927 [0.898,0.951] in 32s
+L1 P-qg sel 502 pairwise U/s2 0.044 meanb -0.20 rec 0.83 plug 0.57 | plain bias -0.27 [-0.37,-0.17] ? | U bias [-0.70,0.15] ? ratio 0.966 [0.90,1.04] in cov 0.930 [0.900,0.953] in 33s
+L1 P-qg sel 503 pairwise U/s2 0.061 meanb -0.30 rec 0.82 plug 0.73 | plain bias -0.26 [-0.36,-0.16] ? | U bias [-0.75,0.23] ? ratio 0.955 [0.89,1.03] in cov 0.927 [0.898,0.951] in 32s
+L1 P-qg sel 504 pairwise U/s2 0.034 meanb -0.08 rec 0.88 plug 0.65 | plain bias -0.16 [-0.26,-0.06] ? | U bias [-0.54,0.22] ? ratio 0.932 [0.87,1.00] in cov 0.900 [0.866,0.928] ? 32s
+L1 P-qg sel 505 pairwise U/s2 0.087 meanb 0.14 rec 0.84 plug 0.80 | plain bias 0.06 [-0.04,0.15] in | U bias [-0.53,0.64] ? ratio 0.961 [0.89,1.03] in cov 0.930 [0.900,0.953] in 32s
+L1 P-qg sel 506 pairwise U/s2 0.125 meanb 0.24 rec 0.80 plug 0.64 | plain bias 0.36 [0.26,0.46] OUT | U bias [-0.34,1.06] ? ratio 0.963 [0.89,1.04] in cov 0.910 [0.878,0.936] ? 33s
+L1 P-qg insample_hgb 531 hgb-insample U/s2 0.111 meanb -0.67 rec 0.72 plug -0.38 | plain bias -0.70 [-0.80,-0.61] OUT | U bias [-1.36,-0.04] ? ratio 1.053 [0.98,1.13] in cov 0.910 [0.878,0.936] ? 33s
+L1 P-qg insample_hgb 532 hgb-insample U/s2 0.140 meanb 0.88 rec 0.70 plug 1.37 | plain bias 0.67 [0.57,0.77] OUT | U bias [-0.07,1.41] ? ratio 1.064 [0.99,1.15] in cov 0.910 [0.878,0.936] ? 34s
+L1 P-qg insample_hgb 533 hgb-insample U/s2 0.099 meanb -0.13 rec 0.72 plug -0.20 | plain bias -0.23 [-0.33,-0.14] ? | U bias [-0.86,0.39] ? ratio 1.002 [0.93,1.08] in cov 0.925 [0.895,0.949] in 31s
+L1 P-qg insample_hgb 534 hgb-insample U/s2 0.106 meanb -0.52 rec 0.69 plug -0.57 | plain bias -0.58 [-0.68,-0.49] OUT | U bias [-1.23,0.06] ? ratio 1.069 [1.00,1.14] in cov 0.922 [0.892,0.947] in 20s

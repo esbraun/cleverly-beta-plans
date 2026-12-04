@@ -1,0 +1,21 @@
+        sc    fq                        est   id_t   lg_t  id_t_lo  id_t_hi
+0   v1_rar  True  control, cause1 @ t=0.52]  0.934  0.937    0.026    0.040
+3   v1_rar  True  control, cause2 @ t=0.52]  0.959  0.968    0.006    0.036
+6   v1_rar  True  treated, cause1 @ t=0.52]  0.953  0.956    0.012    0.035
+9   v1_rar  True  treated, cause2 @ t=0.52]  0.915  0.954    0.012    0.073
+12  v2_hea  True  control, cause1 @ t=0.46]  0.863  0.890    0.046    0.090
+15  v2_hea  True  control, cause2 @ t=0.46]  0.959  0.968    0.003    0.038
+18  v2_hea  True  treated, cause1 @ t=0.46]  0.954  0.962    0.009    0.037
+21  v2_hea  True  treated, cause2 @ t=0.46]  0.881  0.908    0.029    0.090
+24  v3_hal  True  control, cause1 @ t=0.46]  0.934  0.950    0.016    0.050
+27  v3_hal  True  control, cause2 @ t=0.46]  0.954  0.972    0.004    0.042
+30  v3_hal  True  treated, cause1 @ t=0.46]  0.959  0.969    0.006    0.035
+33  v3_hal  True  treated, cause2 @ t=0.46]  0.906  0.955    0.016    0.078
+36  v4_in_  True  control, cause1 @ t=0.46]  0.930  0.941    0.028    0.042
+39  v4_in_  True  control, cause2 @ t=0.46]  0.955  0.964    0.009    0.036
+42  v4_in_  True  treated, cause1 @ t=0.46]  0.954  0.958    0.009    0.037
+45  v4_in_  True  treated, cause2 @ t=0.46]  0.923  0.943    0.018    0.058
+48  v7_qua  True  control, cause1 @ t=0.46]  0.940  0.948    0.017    0.044
+51  v7_qua  True  control, cause2 @ t=0.46]  0.957  0.963    0.010    0.033
+54  v7_qua  True  treated, cause1 @ t=0.46]  0.952  0.961    0.010    0.038
+57  v7_qua  True  treated, cause2 @ t=0.46]  0.929  0.949    0.016    0.055

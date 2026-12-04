@@ -1,0 +1,21 @@
+X130 Part C plan review C1 probes, 2026-12-03, cloud container, cleverly-tmle ba0dfeb9 (worktree).
+Not study code; nothing here is declared.
+
+lc.py (law LC as plan-C 5.1 states it):
+  E[Y^always] 2.1815, E[Y^never] 0.2008 (4e6 draws each); P(|Y| > 12) = 0 in 2e6 observed draws, sd 2.03
+  n = 1000, 200 data sets: uncensored followers at node 3, always 155 (min 122), never 201 (min 168);
+  censored by the end 213; median of the smallest cumulative g 9.9e-05 (g_bounds binds)
+
+hist.py (law E node 2, re-using c-probe/probe.py's basis and oof; seeds 5000-5099 / 6000-6099; 100 data sets):
+  basis columns 11
+  oracle        mean nS / mean nS* 0.992   rej 5% 0.02   p = 1/200 (the only rejection under Bonferroni over >= 6 nodes) 0.00
+  correct logit mean nS / mean nS* 0.503   rej 5% 0.01   p = 1/200 0.00
+  g-drop        mean nS / mean nS* 5.446   rej 5% 0.99   p = 1/200 0.97
+
+slope.py (out-of-fold OLS, 5 folds, correct linear model p = 6, sigma 1, fold-intercept slope with HC0 sandwich; 2000-4000 reps):
+  n = 155:  mean slope 0.944, empirical SD 0.0278, mean sandwich SE 0.0853, |z| > 1.96 in 0.0005
+  n = 1000: mean slope 0.992, empirical SD 0.0037, mean sandwich SE 0.0333, |z| > 1.96 in 0.0000
+
+hill.py (Part B's Hill estimator, q = ceil(sqrt(n)), threshold 2.5; true cumulative ratio of Shift(0.5) on
+unit-variance Gaussian nodes, n = 1000, 4000 data sets):
+  1 node 0.000; 2 nodes 0.005; 3 nodes 0.136

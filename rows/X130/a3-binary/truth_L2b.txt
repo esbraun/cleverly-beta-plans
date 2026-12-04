@@ -1,0 +1,4 @@
+slope 1.5 n 1000 psi 0.2642 prev 0.4 P-mis (TMLE bias SD, plug-in SD): {'ate': (np.float64(1.141), np.float64(0.97)), 'arm1': (np.float64(0.766), np.float64(1.449)), 'arm0': (np.float64(-0.834), np.float64(0.068)), 'logrr': np.float64(1.122)}
+slope 1.5 n 4000 psi 0.2642 prev 0.4 P-mis (TMLE bias SD, plug-in SD): {'ate': (np.float64(2.036), np.float64(1.765)), 'arm1': (np.float64(1.484), np.float64(2.727)), 'arm0': (np.float64(-1.383), np.float64(0.12)), 'logrr': np.float64(1.924)}
+slope 2.0 n 1000 psi 0.2914 prev 0.4 P-mis (TMLE bias SD, plug-in SD): {'ate': (np.float64(1.221), np.float64(1.061)), 'arm1': (np.float64(0.825), np.float64(1.619)), 'arm0': (np.float64(-0.885), np.float64(0.126)), 'logrr': np.float64(1.192)}
+slope 2.0 n 4000 psi 0.2914 prev 0.4 P-mis (TMLE bias SD, plug-in SD): {'ate': (np.float64(2.136), np.float64(1.895)), 'arm1': (np.float64(1.548), np.float64(2.948)), 'arm0': (np.float64(-1.452), np.float64(0.222)), 'logrr': np.float64(2.011)}

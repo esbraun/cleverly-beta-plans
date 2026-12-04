@@ -1,0 +1,6 @@
+normal       FQ cov min 0.920 mean|c-.95| 0.0148 width 1.000 | later cov min 0.932 mean|c-.95| 0.0063 width 1.000
+t(nu)        FQ cov min 0.934 mean|c-.95| 0.0090 width 1.061 | later cov min 0.940 mean|c-.95| 0.0044 width 1.026
+global 1.038 FQ cov min 0.929 mean|c-.95| 0.0113 width 1.038 | later cov min 0.938 mean|c-.95| 0.0057 width 1.038
+global 1.06  FQ cov min 0.936 mean|c-.95| 0.0098 width 1.060 | later cov min 0.943 mean|c-.95| 0.0083 width 1.060
+global 1.1   FQ cov min 0.944 mean|c-.95| 0.0118 width 1.100 | later cov min 0.952 mean|c-.95| 0.0147 width 1.100
+global 1.15  FQ cov min 0.954 mean|c-.95| 0.0184 width 1.150 | later cov min 0.960 mean|c-.95| 0.0219 width 1.150
