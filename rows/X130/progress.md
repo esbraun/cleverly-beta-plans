@@ -179,3 +179,21 @@ slope readings are scale-free, and no gate reads Y on its own scale.
 - Declared run cost, measured: about 38 CPU-h.
 - Brief: rows/X130/runner-brief-D.md. It splits the run into 4 shards on branches -d-run-base and
   -d-run-1..4.
+
+## 12-04: Part C in CI, Part D ready behind it
+
+- Part C (cleverly-tmle PR #997, branch `claude/project-thread-vt4nh2-c`): the declared run merged
+  at `b31ed819` and every gated rule passed (G1 to G10', K1 to K6; primary coverage 0.932, SE
+  ratio 0.950). Registered with its evidence page, clause bindings, truth binding and interval
+  screen row. The first CI run after the main merge failed on three things, fixed in `4b1a7b1f`:
+  the RM15 nuisance test now expects the fold-intercept slope on cross-fitted conditional-mean
+  rows; a summary fixture runs the history test; and four shared modules the run imported
+  (unchanged since `b31ed819`) are declared as manifest gaps in `provenance-revisions.md`, with the
+  record's `modules` list completed.
+- Part D (branch `claude/project-thread-vt4nh2-d`, worktree `tmle-d`): merged with C and main;
+  the reassignment check is refused on D's families (A3's law covers point binary treatments);
+  a summary fixture fires the route note. PR body draft in the thread's container
+  (`x130-d-pr-body.md`); after #997 merges: merge main, rerun docs_impact, targeted tests, open
+  the PR, merge on green.
+- Next step for a fresh agent: watch #997, admin-merge on green, then the Part D steps above.
+  Eric 12-03: no new rows after D; close the row.
