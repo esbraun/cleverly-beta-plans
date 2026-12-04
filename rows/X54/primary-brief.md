@@ -8,13 +8,13 @@ Report back to the X54 row thread ("Continue X54 part (l)") when done or blocked
 The property record is already committed; the declared run reuses it and fits only the primary.
 A smoke at 16 draws took 9 s on one core, so the whole run is about 15 to 30 CPU-minutes.
 
-**Where:** one cloud runner. Commit `11a71d2cc` on cleverly-tmle branch `claude/project-thread-9wjk78`.
+**Where:** one cloud runner. Commit `70253b475` on cleverly-tmle branch `claude/project-thread-9wjk78`.
 
 ## Setup
 
 ```bash
 git clone https://github.com/esbraun/cleverly-tmle && cd cleverly-tmle
-git fetch origin claude/project-thread-9wjk78 && git checkout -B claude/x54-l-primary 11a71d2cc
+git fetch origin claude/project-thread-9wjk78 && git checkout -B claude/x54-l-primary 70253b475
 git push -f -u origin claude/x54-l-primary   # the run guard needs HEAD equal to its upstream
 uv sync --extra dev
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONPATH=.
@@ -51,3 +51,10 @@ its checkpoints and `run.log` records what it reused).
   the environment as the message says and start again. Do not edit code.
 - A traceback during the run: run the same command once more with a new `--output`. If it fails
   again, report the traceback.
+
+## Update 12-04: commit 70253b475
+
+Replicate 1241 has a constant arm cell, so the package withholds its interval (F41) and
+`11a71d2cc` crashed on it. `70253b475` publishes that draw as a miss (the degenerate interval at
+the point), as the plan's cell rule counts a withheld draw. Reset `claude/x54-l-primary` to
+`70253b475`, force-push, and rerun the same command from the start.
