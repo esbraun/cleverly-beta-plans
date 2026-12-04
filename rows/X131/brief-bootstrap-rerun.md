@@ -23,7 +23,7 @@ and the PR. This runner only fits and merges.
    ```
    git clone https://github.com/esbraun/cleverly-tmle.git && cd cleverly-tmle
    git fetch origin claude/x131-bootstrap-rerun claude/x131-bootstrap-screen-ckpt
-   git checkout 2e42ef1324
+   git checkout 6e4c3ee061
    ```
 
    Set up the environment the way the repository's README says (`uv sync --extra dev` or the
