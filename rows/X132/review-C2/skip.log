@@ -1,0 +1,4 @@
+mean  direct 0.1275  skip 0.4355  skip-on-Omega 0.3398
+var   direct 23956.0032  skip 23862.9374  skip-on-Omega 24150.7909  predictable 23999.1553
+KS direct vs skip p=0.974; direct vs skip-on-Omega p=0.287
+max |H - log(Omega/M0)| = 3.55e-15
