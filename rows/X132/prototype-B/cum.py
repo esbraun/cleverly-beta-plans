@@ -2,7 +2,7 @@
 
 Law: L1 ~ N(0,1); A_t ~ Bern(expit(-0.3 + 1.2 L_t + 0.6 A_{t-1})); L_{t+1} = 0.5 L_t + 0.7 A_t + N(0,1).
 Regimen: always treat. Oracle node scores. Member: sum over nodes of increments
-M_{t-1}(D_t/s_t - 1) in ten groups of the cumulative score S_t (merged to an expected-count floor 10),
+M_{t-1}(D_t/s_t - 1) in ten groups of the cumulative score S_t (no floor merge in this prototype; every group is large at n = 2000),
 null variance sum M_{t-1}^2 (1-s)/s; Wald on chi-square, and the independent-increment redraw.
 """
 import sys

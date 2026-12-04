@@ -1,6 +1,8 @@
 # X132 plan, Part B: inverse-weight calibration and tested balance for `longitudinal` fits
 
-Rev B1, 2026-12-04 (first draft; Eric chose "Plan Parts B and C now" on 2026-12-04).
+Rev B2, 2026-12-04 (remediates plan review B1, `rows/X132/plan-review-B1.md`: 5 major, 12 minor, 5
+nits, all adopted; table at the end). Rev B1: first draft, after Eric chose "Plan Parts B and C
+now" on 2026-12-04.
 
 Code anchors are at cleverly-tmle `db62f9e780` (main, after Part A's merge #998). Scope:
 `rows/X132/scope.md`. Part A's plan, `rows/X132/plan.md` rev 13.3, is the base: where this file
@@ -43,15 +45,36 @@ applies once the within-unit cross terms are shown to vanish.
    stops raising "carries no bands yet" (`balance.py:769-785`) and forwards `draws` and
    `random_state`; `functions=` stays refused over time (Part A 2.7), because the over-time rows
    are the history's own columns.
-4. **The family.** The per-node and cumulative members join the longitudinal calibration family of
-   `nuisance_models()` (X130 Part C 2.3), counted label-free as Part A 2.8. Critical values of
-   longitudinal slope findings change, and the release notes say so with the new sizes.
+4. **The family, and the shipped rules it moves.** The per-node and cumulative members join the
+   longitudinal calibration family of `nuisance_models()` (X130 Part C 2.3), counted label-free as
+   Part A 2.8. That moves the critical value of every longitudinal and blip slope finding in
+   `nuisance_models()` and in `learners()`'s calibration check (`NuisanceDiagnostics._family_size`,
+   `nuisance.py:849-860`). The registered cells whose rule moves are regenerated in this part's PR,
+   as Part A regenerated the point slope cells (`brief-slope-regen.md`):
+   - X130 Part C's `learner-assessment-longitudinal` `__rule` and family cells, whose harness
+     computes the critical value from the slopes alone
+     (`tests/studies/_learner_assessment_longitudinal_cells.py:96-114`); the harness gains the
+     members' label-free count;
+   - X130 Part D's blip cells in `learner-assessment-families`, since `blip_calibration_reports`
+     gains members.
+   The brief reuses the subject where it is unchanged (`--reuse-subject`), recomputes the design
+   test's pass probabilities at the new critical values, and its cells are listed in the PR body.
+   The release notes give the new family sizes and critical values.
+   **Runtime changes:** `nuisance_models()` and `covariate_balance` on a longitudinal fit now run
+   redraws by default; P0-B (e) times both, and the docs give the cost and `draws=0`.
 5. **Readings and summary lines** as Part A (member lines, groups, bound shares, the reference
    line with seed and resolution), with node and regimen in each member's name, such as
    `treatment[2] arm 1 (always)` and `cumulative (always)`.
-6. **Blip projections** (`assessment_family == "blip"`): each node fit is a `LongitudinalResult`
-   with its own mechanism (`blip.py:1110-1122`), so the members run per node fit and the family
-   counts them all, as X130 Part D's `blip_calibration_reports` does (`_learner_families.py:1500`).
+6. **Blip projections** (`assessment_family == "blip"`), moved here from Part C (the scope and Part
+   A's refusal table placed them there; `_weight_refusals.py:113` changes with this part, and
+   `plan-C.md` drops them). Each node fit is a `LongitudinalResult` with its own mechanism
+   (`blip.py:1110-1122`), so the members run per node fit and the family counts them all, as X130
+   Part D's `blip_calibration_reports` does (`_learner_families.py:1500`). The projection also
+   divides by the pre-node retention `1/pi_bar_{t-1}` (`_prefix.py:92-128`, the factor
+   `BLIP_RETENTION_OMISSION` names, `_learner_families.py:1484-1488`): it is tested as censoring
+   members on the full panel's censoring steps before the node, with B 2.3's cumulative member over
+   those steps. Node fits carry observation weights `w_t kappa` (`blip.py:1112-1119`), so Part A's
+   weighted-member condition is printed.
 
 ### 1.2 Refusals and omissions (exact texts are written in `_weight_refusals.py`)
 
@@ -60,34 +83,52 @@ applies once the within-unit cross terms are shown to vanish.
 - **R-B2, `SequentialIPW`:** unchanged `API_REDIRECTION` to `LTMLE` (`:97-98`).
 - **R-B3, the shipped Part B gap** (`:99-104`) is removed; its test is rewritten to the new
   behaviour.
-- **R-B4, `SurvivalCTMLE`:** the treatment mechanism at node 0 is a collaborative selection that
-  reads the event hazards (`collaborative.py:1180-1222`), so its member prints numbers with no
-  finding and is not counted in the family, as Part A does for a point CTMLE's collaborative
-  propensity (Eric, 2026-12-03, `guide/decisions.md`). Its censoring members are tested normally
-  when they are not part of the selection; the implementer checks `assemble_mechanism`
-  (`collaborative.py:2406-2495`) and, if the censoring factor is also selected, gives it the same
-  treatment. Its default `n_folds = 1` makes it in sample, which omits its learned members anyway
-  (next item).
+- **R-B4, `SurvivalCTMLE`:** the collaborative step selects the pair of treatment and censoring
+  models, per arm and per horizon, reading the event hazards (`collaborative.py:12-16, 1180-1222`).
+  Its treatment, censoring and cumulative members print numbers only, with no finding, out of the
+  family, as Part A does for a point CTMLE's collaborative propensity (Eric, 2026-12-03,
+  `guide/decisions.md`). They read each arm's selected candidate from `treatment[0][label]` and
+  `censoring[k][label]`, which hold that arm's selection on every row, never `treatment_observed`
+  or `censoring_observed`, which `assemble_mechanism` stitches by the level each row received
+  (`:2459-2475`), so that a score read there depends on its own label. Members are named by arm and
+  by the diagnostic (last) horizon whose selection they read. Its default `n_folds = 1` makes the
+  learned members in sample in any case (R-B5).
 - **R-B5, in-sample fits** (`folds.is_single`, `_learner_longitudinal.py:230`): learned members are
   omitted, as Part A omits an in-sample learned score, with the text "the node's score was fitted on
   the rows it is read on, so no redraw reference holds; fit with n_folds > 1". Known mechanisms
   (`known_*` nodes) are tested on any fit: their scores are declared.
-- **R-B6, a continuous or mixed node** (a dose, or a classifier-mixed node with `(n, 0)` stored,
-  `sequential.py:1547, 1634`): `API_REDIRECTION` to the node's `ratio_balance` check of
+- **R-B6, a continuous dose, or a classifier-mixed node** (`(n, 0)` stored,
+  `sequential.py:1634`): `API_REDIRECTION` to the node's `ratio_balance` check of
   `diagnostics.learners()`, as Part A's continuous treatment. A modified treatment policy on a
   continuous dose is the same case. Only the affected members are omitted; the fit's other members
-  run, and the cumulative member of a regimen that passes through such a node is omitted with the
-  same text.
-- **R-B7, held nodes** (`known_*` with no fitted model and a value held by the data) carry no
-  member; the reading lists them.
-- **R-B8, a Deep LTMLE joint learner or a direct Riesz representer:** the joint learner still
-  stores per-node treatment and censoring probabilities through `fit_mechanism`; the implementer
-  confirms and, if so, the members run. A direct `riesz_tmle` fit keeps Part A's redirection to
-  `representer_frame()`.
+  run, and the cumulative member of a regimen through such a node is omitted with the same text.
+  A **mixed node on the density route** stores a categorical cell factor in the bounded denominator
+  (`parts.cell_probabilities`, `sequential.py:1607`), which X130 reads (`_mixed_factor`,
+  `_learner_longitudinal.py:822`): it is tested as a categorical member on that factor.
+- **R-B6b, a modified treatment policy on a categorical node:** its numerator is read from the
+  fitted multinomial (`regimen.py:1138-1145`), so the policy weight `q_a` is a function of the
+  tested score and 2.2's weight condition fails by construction. Its members print numbers only,
+  with that reason, out of the family; the cumulative member of such a regimen likewise.
+- **R-B7, held nodes** (`is_held_node`: `treatment_held and t > 1`, `data.py:2241-2254`) are identity
+  factors and carry no member; the reading lists them. `no_censoring_nodes`, `no_competing_nodes`
+  and constant-target nodes carry no member of that factor, with X130's omission texts. Rows of a
+  fold that scores retention exactly 1 (`no_censoring_folds`) are removed from the censoring member
+  and counted, as Part A's rows at a score of 1; a censored such row is a finding with `p = 0`,
+  as there.
+- **R-B8, a Deep LTMLE joint learner:** its heads arrive as supplied out-of-fold factors at binary
+  nodes (`sequential.py`, the `supplied` branch), so the members run. A direct `RieszLTMLE` stores
+  a mechanism of NaNs (`_unavailable_mechanism`, `riesz/longitudinal.py:897-901`): `API_REDIRECTION`
+  to `representer_frame()`, detected on the longitudinal result's own route field (the implementer
+  names it in the refusal test), not Part A's point attribute. The analytic Riesz route fits the
+  shipped mechanism, and its members run.
 - **R-B9, few clusters, a score at 0 or 1, a non-PSD clustered variance:** as Part A 2.2-2.3.
 - **R-B10, sampling and replicate-weight designs** stay with Part C, as in Part A.
-- **R-B11, an IPSI tilt at `delta = 1`:** the tilt factor is identically 1, so the tilt member is
+- **R-B11, an IPSI tilt whose factors are all equal** (`delta = 1`, or a K-level tilt vector,
+  `regimen.py:816-838`, with equal entries): the tilt factor is identically 1, so the member is
   omitted with "the tilt is 1, so the weight does not depend on this node's propensity".
+- **R-B12, `SurvivalDRTMLE`:** members run on the initial out-of-fold mechanism
+  (`result.mechanism`, `drift.py:1992`), and every reading carries Part A's line: "the reading is of
+  the initial out-of-fold mechanism, which the drift correction fluctuates" (`drift.py:10-16`).
 
 ### 1.3 Out of scope
 
@@ -126,7 +167,8 @@ That is Part A's test applied to the node's rows, with three differences:
   one level's score, as Part A's per-arm members do. A split arm member is the same object as a
   static regimen's member on a smaller row set, and two regimens whose members have the same node,
   arm and rows are tested once (deduplication by the row mask and arm, before the family is
-  counted).
+  counted). A deduplicated member's name is canonical (node, factor, arm, and the sorted names of
+  the regimens it serves), so its redraw stream does not depend on regimen order.
 - **The reference.** Conditional on `H_t`, the labels of the rows of `R_t` are independent draws from
   the node's fitted law under the null, whatever happened at other nodes. So Part A's redraw
   (`_member_draws`, `_weight_calibration.py:867`) is exact for a fixed score node by node: draw
@@ -168,9 +210,13 @@ censoring step, then the competing step (the order of `_cumulative_with_unbounde
 `sequential.py:526-534`). Index the steps `k = 1, ..., K`. For unit `i` let `rho_{ik}` be step `k`'s
 ratio (2.1, 2.2) on the rows that reach the step (followers at risk), and
 `M_{ik} = prod_{j <= k} rho_{ij}`, with `M_{i0} = 1`, the unbounded cumulative inverse weight. This
-is `RegimenFit.cumulative_unbounded` at node boundaries (`weights.py:53-79`), and on an IPSI fit
-it also carries the tilt factors (`ipsi.py:304-337`), which the stored array omits, so the member
-recomputes the product from the factors and a test pins it to the stored arrays where they agree.
+is `numerator / cumulative_unbounded` on followers at node boundaries (`RegimenFit`;
+`cumulative_unbounded` is the cumulative probability, without the policy numerator). The member
+recomputes `M` from the factors. A test pins `M = numerator / cumulative_unbounded` on followers for
+untrimmed, non-tilt fits without a hazard parametrization; on hazard fits the stored array holds
+`g(A) G_k(A)` at the observed level (`sequential.py:966-967`), on trimmed fits the implied
+cumulative (`:487-494`), and on IPSI the tilt factors are outside it (`ipsi.py:304-337`), so there
+the member's own product is pinned to the estimator's clever weight instead.
 
 The increment at step `k` is `Delta_{ik} = M_{ik} - M_{i,k-1} = M_{i,k-1} (rho_{ik} - 1)`. Let
 `F_{ik}` be the history before step `k`'s label (`H_t` for the treatment step, `H_t` and `A_t` for
@@ -182,12 +228,17 @@ cumulative weight can take after the step, which is `F_{ik}`-measurable. For a d
 is `1 / (s_{i1} ... s_{ik})`, the inverse of the cumulative score that the clever covariate divides
 by. Groups are formed on `log Omega` over all `(i, k)` pairs of the regimen, with Part A's rule
 (2.2 there: ten equal-count bins, ties kept, merged low to high to the floor), where a pair's
-expected-count contribution is its step's less likely label probability. Groups never read a label
-at or after the pair's own step.
+expected-count contribution is its step's less likely label probability. Each pair's `Omega` is a
+function of labels before its step only. The equal-count edges are quantiles over all pairs, and
+which pairs reach step `k + 1` depends on step-`k` labels, so a pair's group depends on its own label
+through the edges by an `O(1/n)` amount; both references hold the edges fixed, as Part A holds its
+groups, and the effect is asymptotically negligible. At a K-level policy or tilt step, a pair's
+expected-count contribution is the smallest probability of the step's fitted label law.
 
 **The moment and its null.** `m_g = sum_i sum_k Delta_{ik} 1{Omega_{ik} in g}`. Each term has
 conditional mean zero, and `1{Omega_{ik} in g}` is `F_{ik}`-measurable, so `E[m_g] = 0` for every
-group. The sum over groups of all terms is `sum_i (M_{iK} - 1)`: the total says the cumulative
+group. The sum over groups of all terms is the stopped sum `sum_i (M_{i,K_i} - 1)`, with `K_i` the unit's
+last step: the total says the cumulative
 weight has mean 1, and the groups say it in every stratum of the weight's size.
 
 **The variance [derivation].** Units are independent. Within a unit, take `k < l`. `Delta_{ik}` and
@@ -207,20 +258,25 @@ fit with near-violations has a heavy-tailed reference).
 
 **The reference.** An exact redraw would draw every label in sequence, but a unit whose observed
 label left the regimen has no observed later history under the regimen, so later labels cannot be
-drawn. Two references were prototyped on an oracle three-node law, `n = 2000`, 2,000 data sets
-(`prototype-B/cum.py`, 2026-12-04):
+drawn. Two references were prototyped (`prototype-B/cum.py`, three nodes, `n = 2000`) and
+re-probed by review B1 on a heavier law (`review-B1/probe_heavy.py`, median 99th percentile of
+the cumulative weight 22, 4,000 data sets, 799 draws):
 
-| reference | rejection at 0.05 | at 0.0125 |
-| --- | --- | --- |
-| chi-square on the null-form Wald | 0.0495 | 0.0130 |
-| independent-increment redraw (each pair's label drawn from its law, `M_{i,k-1}` and groups held) | 0.0490 | 0.0130 |
+| reference | mild law, 0.05 | 0.0125 | heavier law, 0.05 | 0.0125 | 0.0025 (MC se 0.0008) |
+| --- | --- | --- | --- | --- | --- |
+| chi-square on the null-form Wald | 0.0495 | 0.0130 | 0.0447 | 0.0130 | 0.0055 |
+| independent-increment redraw (each pair's label drawn from its law, `M_{i,k-1}` and groups held) | 0.0490 | 0.0130 | 0.0428 | 0.0095 | 0.0010 |
 
-The independent-increment redraw matches each term's conditional law and the observed predictable
-variation; it ignores only that a later term's presence depends on an earlier label. P0-B measures
-both on the declared laws at the family's level (Part A's 0.0125-class tail) and on a heavy-weight
-law; the plan ships the redraw if its tail rate is within the declared tolerance, else the
-chi-square, and the reading names the reference. Neither is called exact: the docs say "a redraw of
-each step's label from its fitted law, holding the earlier weight fixed".
+Findings are decided at `alpha/m` with `m = m_slope + m_IW`, typically 15 to 30 on a longitudinal
+fit, so the tail that matters is near 0.002. There the chi-square rejected 2.2 times the nominal
+rate, and the redraw stayed at or below it. **The redraw is the reference**, with Part A's draw
+count rule at the family level (`B = max(2000, 400 m)`, so at least 20 draws in the finding tail)
+and Part A's work cap, above which the chi-square fallback runs and is named. The redraw matches
+each term's conditional law and the observed predictable variation and ignores only that a later
+term's presence depends on an earlier label, so it is not called exact: the docs say "a redraw of
+each step's label from its fitted law, holding the earlier weight fixed". P0-B (5.2 (a)) measures
+both references at the declared laws' `alpha/m` with the tolerance of 5.2, and the chi-square
+fallback's measured rate is printed in the docs.
 
 **Clusters and weights.** Observation weights multiply `M`. With clusters, Part A's within-cluster
 cross-product is added over pairs in different units of the same cluster; pairs in one unit are
@@ -265,6 +321,10 @@ cumulative member's mean is not zero.
   out-of-fold scores, so `Omega` and `M` are fixed functions of the history given the training
   folds. As in Part A, the observed labels train other folds' scores, so on a learned mechanism no
   reference is exact and the study measures the false-alarm rate.
+- **The score the estimator divided by.** On SDR and IPSI a held-out row's transform reads
+  `fold_mechanisms[k].mechanism` (`sdr.py:48-51`, `ipsi.py:575-578`), while the member reads
+  `result.mechanism`. A unit test pins that the two agree on held-out rows for every node and
+  factor; if they do not, the member reads the fold mechanisms.
 - **Repeats:** the first repeat (`result.mechanism` is `repeats[0].mechanism`,
   `estimator.py:2432-2434`), as Part A 2.9.
 
@@ -283,7 +343,8 @@ prints them, in their own per-call family (Part A Q2, Eric's decision for the ba
 the history window. The three read different moments of the same correct-mechanism null, each
 in the family of the call that prints it, which is Part A's arrangement for point fits after X130
 Part D added the history test there. Merging them would tie one call's critical values to another
-call's output. Plan review is asked to confirm (open question 2).
+call's output. This departs from the scope's shared-null note, which was pending Eric; the choice is on a
+decision card to Eric (2026-12-04), and the plan proceeds on the recommended separate families.
 
 ### 2.7 Bands for `balance_over_time` [derivation]
 
@@ -303,12 +364,33 @@ exact for a fixed score; the clip is inside every draw, so a finding cannot come
 - **Feedback rows** compare a later covariate across an earlier treatment. A later covariate may
   depend on the earlier treatment, so its weighted SMD is not zero under a correct mechanism, and
   no null law follows from the mechanism alone. Their band columns stay empty with that reason.
-- **Strata and draws.** Each exposure's rows are drawn independently of other exposures; a row's
-  p-value needs only its own exposure's law. The family is every banded row of the call, Part A's
-  `m`, with Part A's `B = 800 m` (at least 2,000), work cap, normal fallback above the cap and on
-  clustered fits, seed rule and `BALANCE_TAG` stream, with the exposure's index folded into the
-  stream (`SeedSequence([seed, BALANCE_TAG, exposure_index])`) so that a row's band does not depend
-  on the order of other exposures.
+- **The family and the work.** The family is every banded per-stratum row of the call, Part A's
+  `m`. A row exists per stratum of earlier treatments and covariate (`_cells`,
+  `balance_time.py:607-667`), so `m` reaches about 200 on a three-node fit with five baseline and
+  two time-varying covariates per node. A draw at node `t` touches only that exposure's rows and
+  covariates, so the work count is `sum_e 6 B n_e m_e` over exposures `e`, not `6 B n m`; Part A's
+  draw rule (`B = max(2000, 800 m)`) and work cap apply to that count. P0-B records the family size
+  and the share of calls that fall back, on LB0 and LB1 at `n` in {1000, 2000, 4000}.
+- **The normal fallback over time [derivation].** Above the cap and on clustered fits, Part A's
+  plug-in centre and linearized SE are rebuilt for the over-time weights: for each row of the
+  exposure, a per-arm weight table `omega_i(a) = 1/bound(prefix_{<t,i} g_t(a | H_{t,i}))` (confounding)
+  or `1/(bound(prefix_i) floor(own_i(y)))` with `own(y)` the censoring factor `c` or `1 - c`
+  (censoring and eliminated-cause rows); the centre replaces each group indicator by its fitted
+  probability, and the SE is the null-form linearization of the per-stratum Hajek SMD with these
+  tables. If the fallback is common at P0-B, 5.3 carries a band cell on that path (Part A's B2N
+  analogue).
+- **Small strata.** Before any draw, a row whose stratum has fewer than 5 expected rows in either
+  group under the fitted law (the sum of the group probabilities) is left out of the family with
+  the note "too few rows in this stratum for a band"; it is decided from the scores, never the
+  labels. A draw that still leaves a group with fewer than two rows counts in both tails, as Part
+  A's empty-arm draws, which is conservative.
+- **Streams.** The point stream stays `SeedSequence([seed, BALANCE_TAG])`, so Part A's registered
+  band replays do not move. An over-time exposure draws from
+  `SeedSequence([seed, BALANCE_TAG, crc32(exposure name)])`, so a row's band does not depend on
+  which other exposures exist.
+- **Averages.** `BalanceOverTime.average()` (`balance_time.py:540-580`) averages per-stratum rows
+  by stabilized person-time, whose numerator depends on the node's labels; the averaged summaries
+  carry no band, and the family counts per-stratum rows only.
 - **Collaborative fits** (`COLLABORATIVE_NOTE`, `balance_time.py:62-65`): no bands, with Part A's
   reason.
 - **`TimeBalanceRow`** gains `smd_null_low`, `smd_null_high`, `p_value`, `finding`, and
@@ -339,34 +421,52 @@ reads positivity: a weight can be calibrated and still too large for the estimat
 
 ## 4. Tests (fast tier)
 
-Each term that can vanish at the truth has a nonzero witness or a mutation control.
+Each term that can vanish at the truth has a nonzero witness, and every mutation control asserts
+an exact enumerated value that differs from the shipped form's, never only that a statistic
+changes. The enumerated laws are in `review-B1/witness_cumulative.py`, which the implementer
+copies into the test module.
 
-1. **Exact-law per-node witness:** a two-node law with a node-2 score that is a coarsening of the
-   propensity within followers: every per-node member mean is 0 exactly (enumerated).
+1. **Per-node witness:** a two-node law with a node-2 score that is a coarsening of the propensity
+   within followers: every per-node member mean is 0 exactly (enumerated).
 2. **Follower rows:** a law where the node-2 learner is calibrated on all rows at risk but not on
-   the followers; the member's exact mean is nonzero; mutation: reading all rows at risk gives 0.
-3. **Dynamic arm split and deduplication:** two regimens with identical node-1 rows give one member;
-   a dynamic regimen's two arm members partition its followers.
-4. **Policy weight:** exact mean of the weighted arm member on an enumerated law; mutation:
-   dropping `q_a`.
-5. **IPSI tilt:** the tilt member's mean and variance on an enumerated binary node match 2.2's
-   formulas; at `delta = 1` the member is omitted; mutation: `D/g` in place of the tilt ratio.
-6. **Cumulative member:** (a) an enumerated three-node law where every node is calibrated on its own
-   followers and the cumulative moment is nonzero (2.3's witness); (b) the within-unit cross terms'
-   exact expectation is 0 on an enumerated law, and a mutation that includes them in `V` changes
-   it; (c) recomputed `M` equals `cumulative_unbounded` on non-tilt fits; (d) mutations: unit weights
-   in place of `M_{k-1}`, grouping on the node score in place of `Omega`, the bounded prefix in
-   place of the unbounded one, each changing the statistic on a fixed fit.
+   the followers; the member's exact mean is nonzero; the mutation reading all rows at risk has
+   exact mean 0.
+3. **Dynamic arm split and deduplication:** two regimens with identical node-1 rows give one member
+   with its canonical name; a dynamic regimen's two arm members partition its followers.
+4. **Policy weight:** on an enumerated law that is miscalibrated with `q_a` varying within groups
+   of `g_hat`, the exact means of the weighted arm member and of the mutation dropping `q_a`, which
+   differ.
+5. **IPSI tilt:** on a miscalibrated enumerated binary node, the tilt member's exact mean and the
+   mutation `D/g`'s exact mean, which differ; on a correct node, the variances
+   `(delta - 1)^2 g(1 - g)/s~^2` and `(1 - g)/g`; omission when all tilt factors are equal.
+6. **Cumulative member** on the review's enumerated law (`g1 = (0.3, 0.7)`, `g2 = (0.2, 0.8)` by
+   `L`, node-2 score the follower mean 0.62):
+   - (a) every per-node member is exactly 0 and the cumulative moments are exactly
+     {0, +0.1452, 0, -0.3387};
+   - (b) the within-unit cross term `E[Delta_k Delta_l]` is exactly 0, and under the post-label
+     stratifier it is not;
+   - (c) `M` pinned as 2.3 states, per case;
+   - (d) mutations with their exact moments: unit weights {0, +0.1016, 0, -0.1016}; node-score
+     groups and the bounded prefix, their exact values on the same law; and, at the truth, the
+     post-label stratifier (groups of `M_k` after the label) with moments
+     {-1.0, 0.15, 0.10, 0.35, 0.40}, nonzero where the shipped form is 0.
 7. **Censoring and competing members:** label, score and rows match X130's `node_models` on a
-   censored and an eliminating fit; mutation: the composite factor in place of the censoring factor
-   alone on the eliminating fit.
-8. **Refusals R-B1 to R-B11:** each text, pinned in `tests/unit/test_weight_calibration.py`.
-9. **Family:** label-free count; a test that the count is unchanged when labels are permuted;
-   collaborative and in-sample members are not counted.
-10. **Bands over time:** on a fixed-score fit, the redraw reproduces the band of a hand-computed
-    two-node case; feedback rows are empty with the reason; mutation: drawing `A_t` for rows outside
-    the exposure's risk set changes the band; seed replay gives identical bands.
-11. **Summary contract fixtures** for the longitudinal reading and the banded over-time table.
+   censored and an eliminating fit; the mutation reading the composite factor on the eliminating
+   fit has a different exact mean on an enumerated law with a nonzero competing hazard.
+8. **Refusals R-B1 to R-B12:** each text, pinned in `tests/unit/test_weight_calibration.py`;
+   `SurvivalCTMLE`'s members never read `treatment_observed` (a fit whose arms select different
+   candidates).
+9. **Family:** label-free count, unchanged when labels are permuted; collaborative, in-sample and
+   R-B6b members are not counted.
+10. **Bands over time:** on a fixed-score two-node case small enough to enumerate (`2^rows`
+    assignments), the band and p-value equal the exact conditional law's; mutations that move the
+    band systematically, each asserted against the exact law: holding the observed own factor
+    (not recomputing the bounded weight per draw), redrawing an earlier node (strata and prefix not
+    held), holding the observed spread; feedback rows empty with the reason; seed replay identical;
+    a point table's bands unchanged by the new stream rule.
+11. **Score identity on SDR and IPSI** (2.5): fold mechanisms agree with `result.mechanism` on
+    held-out rows.
+12. **Summary contract fixtures** for the longitudinal reading and the banded over-time table.
 
 ## 5. Studies
 
@@ -384,32 +484,58 @@ Each term that can vanish at the truth has a nonzero witness or a mutation contr
   learners.
 - **LB3, heavy weights:** LB0 with `beta_1` raised so that the 99th percentile of the always
   regimen's cumulative weight exceeds 50; size only.
+- **LB4, cumulative only:** every node calibrated on its followers, the cumulative weight
+  miscalibrated (the 4.6 (a) construction scaled to a continuous `L`: each node's score is the
+  follower mean of the propensity within coarse cells of `L_t`, and the cells are chosen so that
+  the coarsening error correlates with the earlier weight). P0-B checks that the per-node members
+  read at their size there and the cumulative member separates.
+- **LB5, censoring and competing:** LB0 with a censoring model that omits `A_t` (detection) and an
+  eliminated competing cause with a logistic competing factor (size on oracle scores).
+- **LB6, stochastic policy:** LB0 with a stochastic policy node at node 2 (size on oracle scores).
 
 ### 5.2 Pilot P0-B (its own seed stream)
 
+The tolerance, as Part A's: a reference passes at level `alpha'` when the 99% upper Clopper-Pearson
+bound of its rejection rate is at most `1.5 alpha'` and the 99% lower bound is at least
+`0.4 alpha'` (a reference conservative enough to cost detection also fails). `alpha'` is
+`0.05/m` for the family size `m` the declared laws produce, read from the engine, and 0.05.
+
 - (a) Size of each per-node member, the cumulative member under both references and the bands on
-  oracle scores, LB0 and LB3, `n = 2000`, 10,000 data sets for the cumulative member's tail at the
-  family level. Stop if the redraw's and the chi-square's rates both exceed the declared tolerance
-  at LB3; the remedy is a plan revision, not a run.
-- (b) LB1's slope reading and the cumulative and per-node members' detection on out-of-fold GLM
-  fits at `n` in {1000, 2000, 4000}.
+  oracle scores, LB0, LB3, LB5 and LB6, `n = 2000`, 10,000 data sets at the family level, with the
+  redraw at `B = max(2000, 400 m)`. Stop if the redraw fails the tolerance at LB0 or LB3; the
+  remedy is a plan revision, not a run. The chi-square's rates are recorded for the fallback's
+  docs line.
+- (b) LB1's and LB4's slope readings and the cumulative and per-node members' detection on
+  out-of-fold GLM fits at `n` in {1000, 2000, 4000}.
 - (c) False-alarm rates on a correct cross-fitted GLM and on a flexible learner (information only,
   as Part A).
-- (d) Per-node Bonferroni members against one pooled per-factor member over nodes, by detection on
-  LB1 at the declared family size: the plan ships per-node members unless the pooled form detects
-  LB1 at least 0.10 more often, decided on the measured numbers (open question 3).
-- (e) Engine timing per fit and per reading, for the declaration's budget.
+- (d) Per-node Bonferroni members against one pooled per-factor member over nodes, by size on LB0
+  and detection on LB1 and LB4 at the declared family size: the plan ships per-node members unless
+  the pooled form passes the size tolerance and detects at least 0.10 more often on both laws.
+- (e) Engine timing per fit and per reading (`nuisance_models()` and `covariate_balance` with their
+  default draws), the over-time family size, and the share of band calls on the fallback (2.7).
+- (f) The regenerated X130 cells' pass probabilities at the new critical values (1.1 item 4).
 
 ### 5.3 The declared study `inverse-weight-calibration-longitudinal`
 
 Cells (rules and counts fixed after P0-B by Part A's sizing rule: the family-wise pass
 probability averaged over the pilot's Jeffreys posterior at least 0.95, primaries at least 1,000):
-size of the per-node and cumulative members on oracle scores (LB0, LB3); false alarm on a correct
-cross-fitted GLM (LB0); detection on LB1 (per-node and cumulative); the IPSI tilt's size and
-detection (LB2); band size on oracle scores and detection on LB1's confounding rows; mutation
-controls (unit weights in the cumulative member; the tilt as `D/g`; the swapped arm `1/(1 - s)`
-at one node); the slope's reading on LB1 as comparison. Python property evidence; no comparator
-exists for these tests (Part A's position), so the docs label it Python property evidence.
+
+- size of the per-node and cumulative members on oracle scores (LB0, LB3, LB5, LB6);
+- false alarm on a correct cross-fitted GLM (LB0);
+- detection on LB1 (per-node and cumulative) and on LB4 (cumulative; the per-node members' rate
+  printed beside it, expected near size);
+- the IPSI tilt's size and detection (LB2); the censoring member's detection (LB5);
+- band size on oracle scores and detection on LB1's confounding rows, and a band cell on the
+  fallback path if P0-B finds it common;
+- mutation controls, each with its expected verdict: the swapped arm `1/(1 - s)` at one node
+  (nonzero at the truth: rejects on LB0); the post-label stratifier (nonzero at the truth: rejects
+  on LB0); unit weights in the cumulative member on LB4 (its moment differs from the shipped
+  form's there: the shipped form rejects at a higher rate, and the cell gates the difference);
+- the slope's reading on LB1 and LB4 as comparison.
+
+Python property evidence; no comparator exists for these tests (Part A's position), so the docs
+label it Python property evidence.
 
 ## 6. Plots and assessment
 
@@ -421,7 +547,7 @@ exists for these tests (Part A's position), so the docs label it Python property
 - `docs/technical-reference/validation-methods.md#inverse-weight-calibration`: the longitudinal
   members, the cumulative member's identity and reference, the follower-row point, the ratio form.
 - `docs/technical-reference/scope-and-refusals.md`: the X132 row's longitudinal clause replaced by
-  R-B1 to R-B11.
+  R-B1 to R-B12.
 - `docs/user-guide` balance pages: the bands over time, with the measured rates once the study
   registers.
 - The method-evidence page of the new study; `docs/roadmap.md` X132 Part B paragraph.
@@ -437,11 +563,35 @@ merge. Part C's plan proceeds in parallel; its code waits for this part's member
 ## 9. Open questions
 
 1. **Rows of the per-node member** (2.1): the followers, where the weight acts, rather than every
-   row at risk, where the learner was fitted. Recommendation: followers; X130's slope already reads
-   every row at risk.
-2. **Families** (2.6): keep the history test's family in `learners()` separate. Recommendation:
-   separate, as for point fits.
-3. **Per-node or pooled members** (5.2 (d)): decided by P0-B's detection numbers.
-4. **The cumulative reference** (2.3): decided by P0-B's tail rates.
+   row at risk, where the learner was fitted. Decided on merit: followers; X130's slope already
+   reads every row at risk.
+2. **Families** (2.6): separate, on a decision card to Eric (2026-12-04), because it departs from
+   the scope's shared-null note.
+3. **Per-node or pooled members** (5.2 (d)): decided by P0-B on LB0, LB1 and LB4.
+4. **The cumulative reference** (2.3): the redraw, confirmed by P0-B at the family's tail.
 5. **Stochastic policy members' null under calibration alone** (2.2) needs the weight condition;
-   recommendation: print it, as for Part A's observation weights.
+   printed, as for Part A's observation weights. Categorical MTP nodes, where it fails by
+   construction, are numbers only (R-B6b).
+
+## Remediation of plan review B1
+
+| finding | where it went |
+| --- | --- |
+| M1 SurvivalCTMLE stored scores | R-B4 rewritten: per-arm `treatment[0][label]`, `censoring[k][label]`; all members numbers only; test 4.8 |
+| M2 over-time bands | 2.7: per-exposure work count, fallback derivation, small-strata rule, streams, averages; 5.2 (e), 5.3 fallback cell |
+| M3 controls that cannot fail | section 4 rewritten with exact enumerated values; post-label stratifier added; 4.10 mutations replaced |
+| M4 pilot tail, tolerance, controls, isolating law | 2.3 reference table and choice of the redraw; 5.2 tolerance at `0.05/m`, two-sided; LB4; controls with expected verdicts |
+| M5 shipped rules move | 1.1 item 4: X130 Part C and Part D cells regenerated in this PR; runtime changes; 5.2 (f) |
+| m1 SurvivalDRTMLE line | R-B12 |
+| m2 R-B6, R-B7 | R-B6 density-route mixed node, R-B6b categorical MTP, R-B7 rewritten (held nodes, no-censoring folds) |
+| m3 R-B8 | resolved from the code |
+| m4 blip | 1.1 item 6: moved from Part C, pre-node retention tested, weight condition printed; plan-C updated |
+| m5 stratifier measurability | 2.3: `O(1/n)` edge dependence stated; K-level expected count defined |
+| m6 families to Eric | decision card; 2.6 and 9.2 |
+| m7 SDR and IPSI score identity | 2.5 and test 4.11 |
+| m8 test 4.6 (c) target | 2.3 states `M = numerator / cumulative_unbounded` per case |
+| m9 seed streams | 2.7 streams |
+| m10 missing laws | LB5, LB6 |
+| m11 pilot rule | 5.2 tolerance and (a) |
+| m12 averaged rows | 2.7 averages |
+| nits | node 1 (R-B4 rewritten); R-B11 equal factors; stopped sum; prototype docstring fixed; canonical names |
