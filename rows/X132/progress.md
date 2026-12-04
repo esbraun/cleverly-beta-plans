@@ -168,3 +168,11 @@ One dated entry per step, newest last.
 - **Running jobs.** The P0-B study design review (agent in the row thread).
 - **Open decisions.** Eric's family card (work proceeds on separate families).
 - **Next step.** Fix the design review's findings, write `brief-p0b.md` (cloud, about 62 CPU-h, shards by part), request runners; then the X130 `__slope` regeneration brief; then Part C on the same branch.
+- 2026-12-04: P0-B study design review (`study-review-p0b.md`, fix first) fixed in tmle c1d08964d1; repeat review (`study-review-p0b-2.md`, fix first: the LB4 spline overfit node 2, per-node rate 0.11) fixed in tmle 89e38f72be: LB4's node-2 learner is main terms `[W, L2, A1]`, LB4 ladder gains -2.5, LB5's retention reads `A_t` at -1.5 (claim through the cumulative member), only orc-LB0 and orc-LB3 are gated, a learned family other than 23 stops the summary. Probes: LB4 c = -2, n = 2000, 40 keys: cumulative 38/40, per-node 0/40, node-2 slope median 0.95; LB5 30 keys: cumulative 30/30, censoring 2/30. Count-2 smoke of all parts, merge and summary run end to end. Plan B rev B6 (5.1 only); brief `brief-p0b.md` rev 2 (4 cloud runners, about 75 CPU-h, 2,190 chunks).
+
+### Handoff (2026-12-04, P0-B ready)
+
+- **State.** Part B code and P0-B harness on tmle `claude/project-thread-nzzhpp` at 89e38f72be. No tmle PR (row rule).
+- **Running jobs.** P0-B runners A to D once the coordinator starts them (`brief-p0b.md`; branches `claude/x132-partb-p0`, `claude/x132-partb-p0-ckpt`).
+- **Open decisions.** Eric's family card (work proceeds on separate families).
+- **Next step.** While P0-B runs: the X130 `__slope` regeneration brief (longitudinal history and slope keys; families L1 history keys) with its design review. After P0-B: read the summary, write the declaration (plan B 5.3) and its brief; then Part C on the same branch.

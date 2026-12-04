@@ -1,6 +1,12 @@
 # X132 plan, Part B: inverse-weight calibration and tested balance for `longitudinal` fits
 
-Rev B4, 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: B-1 to B-6; final for
+Rev B6, 2026-12-04 (applies the repeat P0-B design review, `rows/X132/study-review-p0b-2.md`:
+LB4's node-2 learner is main terms, LB4's ladder gains `c = -2.5`, LB5's retention reads `A_t` at
+-1.5 and its detection is claimed through the cumulative member; section 5.1 only). Rev B5,
+2026-12-04 (applies the P0-B study design review, `rows/X132/study-review-p0b.md`:
+LB4's learner, gate (ii) at the learned family with 2,500 keys per member, the regularized
+flexible learner, LB5's competing factor read in 5.3, records added; section 5 only). Rev B4,
+2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: B-1 to B-6; final for
 implementation). Rev B3 (remediates re-review B2, `rows/X132/plan-review-B2.md`: 4 major, 6 minor, 3
 nits, all adopted; second table at the end). Rev B2 (remediates plan review B1, `rows/X132/plan-review-B1.md`: 5 major, 12 minor, 5
 nits, all adopted; table at the end). Rev B1: first draft, after Eric chose "Plan Parts B and C
@@ -530,14 +536,29 @@ copies into the test module.
 - **LB3s, steep scores:** LB0 with `beta_1 = 2.5`; the redraw's size recorded without a gate.
 - **LB4, cumulative only:** node 2's true propensity also reads the lagged `L_1` with coefficient
   `c` (P0-B constant, chosen for a target power of 0.8 for the cumulative member at the declared
-  `n`; `c = -2` gives about 0.998 at `n = 2000`, review B2's `lb4_lagged.py`). The node-2 learner
-  is flexible in `L_2` and interacted with `A_1` and omits `L_1`, so it is the projection
-  `E[g_2 | L_2, A_1 = 1]` and calibrated on the followers in every group of its score, while the
+  `n`; `c = -2` gives about 0.998 at `n = 2000`, review B2's `lb4_lagged.py`; the ladder is
+  `c` in -1, -1.5, -2, -2.5). The node-2 learner omits `L_1`, so it approximates the projection
+  `E[g_2 | L_2, A_1]` and is calibrated on the followers in every group of its score, while the
   cumulative weight is miscalibrated through `M_1 = 1/g_1(L_1)`. X130's history test will flag
   this law; LB4 claims only that the per-node members read at size and the cumulative member
-  separates. P0-B (b) checks the per-node members' size on the learned projection.
-- **LB5, censoring and competing:** LB0 with a censoring model that omits `A_t` (detection) and an
-  eliminated competing cause with a logistic competing factor (size on oracle scores).
+  separates. P0-B (b) checks the per-node members' size on the learned projection. The learner
+  (rev B6) is a main-terms logistic in `W`, `L_2` and `A_1` on node 2's design only; every other
+  node keeps the main-terms logistic on its full design. A main-terms GLM on the full history is
+  the true model of this law (study review finding 1). A spline of `L_2` by `A_1` (rev B5) was
+  rejected: its variance on node 2's narrow logit spread made the per-node treatment members
+  reject at 0.11 (repeat review finding 1). With main terms, at `c = -2`, `n = 2000`, 40 keys:
+  cumulative detection 38 of 40, per-node treatment findings 0 of 40, node-2 slope median 0.95,
+  inside its family interval on all 40.
+- **LB5, censoring and competing:** LB0 with retention reading `A_t` at -1.5 (LB0: +0.5), a
+  censoring model that omits `A_t` (detection) and an
+  eliminated competing cause with a logistic competing factor. The engine takes no declared
+  competing factor, so the competing member's size is read in 5.3 on a correct cross-fitted GLM,
+  not on oracle scores, and P0-B records the censoring detection only (rev B5). The censoring
+  member pools the regimens' followers, over which a learner without `A_t` stays calibrated
+  within its score groups, so it cannot detect this law by construction; the claim is made
+  through the cumulative member, which reads the per-regimen effect, and P0-B records both (rev
+  B6, repeat review finding 8). At 0.5 neither member read the omission (0 of 10); at -1.5, 30
+  keys: cumulative 30 of 30, censoring 2 of 30.
 - **LB6, stochastic policy:** LB0 with a stochastic policy node at node 2 (size on oracle scores).
 
 ### 5.2 Pilot P0-B (its own seed stream)
@@ -549,14 +570,19 @@ copies into the test module.
 - **Gated:** (i) the family-wise rate under the shipped rule (any finding in `nuisance_models()`'s
   calibration family), on oracle scores, LB0 and LB3, `R = 10,000`, by the upper bound alone (A's B2
   form): the 99% upper Clopper-Pearson bound at most 0.075. Bonferroni over correlated members keeps
-  the family-wise rate at or below 0.05, not at it, so no lower bound applies. (ii) The cumulative
-  member's rate at `alpha' = 0.05/m` for the `m` the declared laws produce, with `R = 2000 m`
-  (expected count 100), on LB0 and LB3: the 99% upper bound at most `1.5 alpha'` and the lower
-  bound at least `0.4 alpha'`. An exact reference passes each (ii) gate with probability 0.982, and
-  each (i) gate with probability about 1, so the four pass together with probability at least
-  0.96 (review B3C3's `gates.py`).
-- **Recorded without a gate:** each per-node member's rate, the bands' per-row rates, the redraw on
-  LB3s, the chi-square's rates for the fallback's docs line, LB5 and LB6.
+  the family-wise rate at or below 0.05, not at it, so no lower bound applies. (ii) Each cumulative
+  member's rate (always and never) at `alpha' = 0.05/m` with `m = 23`, the family a learned fit of
+  these laws carries (12 slopes and 11 members; an oracle fit's family is the 11 members), built
+  with that family's redraws, with `R = 2500 m = 57,500` (expected count 125), on LB0 and LB3: the
+  99% upper bound at most `1.5 alpha'` and the lower bound at least `0.4 alpha'`, and at least
+  `2000 m` tested replicates. An exact reference passes each (ii) gate with probability 0.996 and
+  each (i) gate with probability about 1, so the six pass together with probability about 0.98
+  (study review finding 2; rev B4 counted four gates at `R = 2000 m`, 0.93 jointly). The fit
+  groups record their family, and the summary checks that it is 23.
+- **Recorded without a gate:** each per-node member's rate (and the cumulative members' rate at the
+  oracle family), each member's statistic and df, the bands' per-row rates, the redraw on LB3s,
+  LB5's cumulative and censoring detection, LB6's policy members on oracle scores, and the always regimen's 99th
+  weight percentile per replicate.
 - Oracle-score cells run the member code on the law's true scores without engine fits, so the
   large `R` costs redraws, not fits.
 
@@ -566,17 +592,19 @@ copies into the test module.
 - (b) LB1's and LB4's slope readings and the cumulative and per-node members' detection on
   out-of-fold GLM fits at `n` in {1000, 2000, 4000}.
 - (c) False-alarm rates on a correct cross-fitted GLM and on a flexible learner (information only,
-  as Part A).
+  as Part A). The flexible learner is a shallow regularized booster (depth 2, learning rate 0.05,
+  at least 50 rows a leaf, early stopping): a bare booster is miscalibrated below 10,000 rows
+  (`guide/studies.md`), and its cell would read only that (study review finding 4).
 - (d) Per-node Bonferroni members against one pooled per-factor member over nodes, by size on LB0
   and detection on LB1 and LB4 at the declared family size: the plan ships per-node members unless
   the pooled form passes the size tolerance and detects at least 0.10 more often on both laws.
 - (e) Engine timing per fit and per reading (`nuisance_models()` and `covariate_balance` with their
-  default draws), the over-time family size, and the share of band calls on the fallback (2.7).
-- **Budget.** Estimated before P0-B from review B2's probes: oracle cells about 25 CPU-h (redraws over
-  about `10^4` pairs at `B = 400 m`, 40,000 to 60,000 data sets on two laws); engine cells (b) to (d)
-  about 20 CPU-h at three `n`; (f) the regenerated X130 keys, about 15 CPU-h. About 60 CPU-h, on
-  cloud runners under the project's runner rules; (e) is measured first on a smoke run and the brief
-  rescales.
+  default draws), the over-time family size, and the share of band calls on the fallback (2.7), on
+  LB0 and LB1 at each `n` (20 keys a cell beside the 500-key size cells).
+- **Budget.** Measured on the smoke at the brief's commit (`brief-p0b.md`): oracle about 60 CPU-h
+  (115,000 keys at about 1.6 s, 24,000 full readings at 1.0 s more), balance about 8, fits about 6:
+  about 73 CPU-h on four cloud runners. (f), the regenerated X130 keys, runs separately under its
+  own brief.
 - (f) The regenerated X130 cells' pass probabilities at the new critical values (1.1 item 4).
 
 ### 5.3 The declared study `inverse-weight-calibration-longitudinal`
@@ -588,7 +616,8 @@ probability averaged over the pilot's Jeffreys posterior at least 0.95, primarie
 - false alarm on a correct cross-fitted GLM (LB0);
 - detection on LB1 (per-node and cumulative) and on LB4 (cumulative; the per-node members' rate
   printed beside it, expected near size);
-- the IPSI tilt's size and detection (LB2); the censoring member's detection (LB5);
+- the IPSI tilt's size and detection (LB2); LB5's omitted `A_t` through the cumulative member
+  (the censoring member's rate printed beside it);
 - band size on oracle scores and detection on LB1's confounding rows;
 - seam controls, each mutating the observed statistic only, with the reference unchanged (Part
   A's seam control): the swapped arm `1/(1 - s)` at one node, and the post-label stratifier; each
