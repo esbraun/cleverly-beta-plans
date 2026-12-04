@@ -126,6 +126,12 @@ study validates the estimator, not the learner (guide, "Nuisances in estimator s
 
 ## 4a. What the outcome allows
 
+The record publishes under `reporting`, declared before the run. The pilot predicts red JS rows
+with no defect, and under the red-cell rule such a row stays red under `reporting`, at its
+registered budget and margin, with an owner row (roadmap "Red-cell owners", owner X94). Under
+`gated`, the merge would refuse to publish them. The table phase's JS rows, read on the record's
+performance gates, follow the same reading.
+
 - **Registers, and `joint_initial="stack"` leaves experimental**, when:
   - every KS row is green;
   - XS1 is gated on all six targets;
