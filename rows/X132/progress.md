@@ -143,3 +143,4 @@ One dated entry per step, newest last.
 - **Running jobs.** None (declared run done; runner branches `claude/x132-run2`, `claude/x132-run2-ckpt`, `claude/x132-p0b`, `claude/x132-slope-regen` idle, safe to prune after merge).
 - **Open decisions.** None.
 - **Next step.** Merge #998, tell the coordinator, cancel stale CI. Then the Part B plan (longitudinal: per-node mechanisms and the cumulative-product identity) and the Part C plan (families, after X5's mediation and X130 Part D on main).
+- 2026-12-04: Part A merged: cleverly-tmle #998 squash 73047960 (33 checks green on d086b4182f). Handoff: no running jobs; runner branches `claude/x132-run2`, `claude/x132-run2-ckpt`, `claude/x132-p0b`, `claude/x132-slope-regen` and `claude/x132-p0` can be pruned. Parts B and C have no plan; Eric asked on a card whether to plan them now or hold them under the 12-03 pause on new work (recommended: hold).
