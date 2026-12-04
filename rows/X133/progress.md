@@ -2,7 +2,7 @@
 
 ## Current state
 
-- State: claimed and queued (TRACKER features rank 19d); scope `rows/X133/scope.md`, split reviewed in `rows/X130/split-review*.md`. Plan not started.
+- State: claimed and queued (TRACKER features rank 19d); scope `rows/X133/scope.md`, split reviewed in `guide/learner-assessment/split-review*.md`. Plan not started.
 - Branches: none.
 - Open PRs: none.
 - Running jobs: none.
@@ -13,5 +13,5 @@
 
 One dated entry per step, newest last.
 
-- 2026-11-30: row proposed from the X130 survey (`rows/X130/survey.md`).
+- 2026-11-30: row proposed from the X130 survey (`guide/learner-assessment/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.

@@ -1,8 +1,8 @@
 # X133 Falsification test of rate double robustness: scope
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
-`rows/X130/survey.md` (tool T1). Kind: code and statistical, research-heavy. Priority: medium,
-gated by a pilot and a derivation. Unclaimed. The split reviews are `rows/X130/split-review*.md`.
+`guide/learner-assessment/survey.md` (tool T1). Kind: code and statistical, research-heavy. Priority: medium,
+gated by a pilot and a derivation. Unclaimed. The split reviews are `guide/learner-assessment/split-review*.md`.
 
 ## Frame
 

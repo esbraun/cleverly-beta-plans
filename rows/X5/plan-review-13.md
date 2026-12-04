@@ -108,7 +108,7 @@ Fix, before the declaration:
 Location: 5.3 ("X129's learner tools are planned, not built"); 7, the static evidence page ("with
 X129's tools planned"); 7, the user-guide mediation page.
 
-The learner-assessment tools are row X130 (`rows/X130/plan.md`). The decision row lists them as
+The learner-assessment tools are row X130 (`guide/learner-assessment/plan.md`). The decision row lists them as
 "the validation tools (X130)". It also says: "Docs and plans lead with the three principles: a
 page that describes learners says that the user picks and validates them, and points to the
 tools." The user-guide mediation page will describe six learner slots, `pseudo_learner`

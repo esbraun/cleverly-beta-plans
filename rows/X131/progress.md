@@ -14,7 +14,7 @@
 
 One dated entry per step, newest last.
 
-- 2026-11-30: row proposed from the X130 survey (`rows/X130/survey.md`).
+- 2026-11-30: row proposed from the X130 survey (`guide/learner-assessment/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.
 - 2026-12-02: thread started; sources-2 and sources-3 read locally (#1251, #1252); Part A plan rev 1 (interval-form PIT, null-centred Wald with merged low bins, descriptive IPCW time-t table, study survival-calibration-continuous ~26 CPU-h).
 - 2026-12-02: plan review 1 (amend then implement; 5 majors, 8 minors, 4 nits); rev 2 adopts all.

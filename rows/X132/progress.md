@@ -13,7 +13,7 @@
 
 One dated entry per step, newest last.
 
-- 2026-11-30: row proposed from the X130 survey (`rows/X130/survey.md`).
+- 2026-11-30: row proposed from the X130 survey (`guide/learner-assessment/survey.md`).
 - 2026-12-02: Eric approved the split; row claimed and queued.
 - 2026-12-03: thread started (X5 PR 2 merged at 475340fe, unblocking Part C's mediation); Part A plan rev 1 started.
 - 2026-12-03: Part A plan rev 1 (binned inverse-weight moment test per arm and mechanism, null-centred Wald with cluster cross terms; delta-method intervals on covariate_balance SMDs; storage complete, one K-arm column defect in `_at_realised_treatment` fixed in row; P0 pilot 1 CPU-h, study 2 CPU-h, slope-warning regeneration 4 CPU-h).
