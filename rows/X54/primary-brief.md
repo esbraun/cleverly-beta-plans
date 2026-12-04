@@ -58,3 +58,11 @@ Replicate 1241 has a constant arm cell, so the package withholds its interval (F
 `11a71d2cc` crashed on it. `70253b475` publishes that draw as a miss (the degenerate interval at
 the point), as the plan's cell rule counts a withheld draw. Reset `claude/x54-l-primary` to
 `70253b475`, force-push, and rerun the same command from the start.
+
+## Update 12-04 (2): rerun at fda49c30c to record the full module list
+
+The registered study names twelve more study-specific modules, so the manifest must record
+their hashes. Nothing that sets a result changed (same seeds, same code paths). Reset
+`claude/x54-l-primary` to `fda49c30c`, force-push, rerun the same command, and commit only
+`tests/canonical/few_cluster_point_estimands/`. The primary's numbers must equal the 12-04
+run (coverage 0.917); report any difference instead of committing.
