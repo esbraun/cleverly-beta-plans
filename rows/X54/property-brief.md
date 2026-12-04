@@ -67,3 +67,19 @@ idles, killing background jobs.
   is done and report the traceback; do not edit code.
 - Out of memory (a process killed, `dmesg` shows the OOM killer): lower `P` by one and resume.
 - A full disk: delete `$SCRATCH` entries only for keys that have a `done` file, then resume.
+
+## Update 12-04: mid-key checkpoints (switch now)
+
+Machine restarts were killing keys that take hours. Code `566d898a0` (same branch) writes each
+key's completed blocks of 200 replicates to `$SCRATCH/<key>.chunks/` and resumes from the last
+block. It is result-neutral (each draw is seeded by its replicate; tested), so keys already done
+at `79783ca64` stay as they are. Switch at once:
+
+```bash
+pkill -f "few_cluster_point_estimands --stream property" || true   # your shard processes only
+cd cleverly-tmle && git fetch origin claude/project-thread-9wjk78 && git checkout 566d898a0
+# then relaunch the same xargs command as above
+```
+
+A key that was in flight restarts from draw 0 once; after that a restart loses at most one block
+(a few minutes). Report both commits in your final report.
