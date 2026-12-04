@@ -21,6 +21,11 @@ statistic `IF22->33,k`, with `k log k = o(n)`, conditional on the training sampl
 one estimation/training split. No other source found by the survey tests the rate condition on the
 user's own data.
 
+Further motivation (2026-12-04, thread "Assess paper for nuisance handling"): McGrath and
+Mukherjee (arXiv 2212.14857v4, Corollaries 2 and 5) show that prediction-optimal nuisance tuning
+leaves the one-step above the minimax rate whenever `max(alpha, beta) < d/2`, even where √n is
+achievable, which is the bias this test reads. See `rows/X144/scope.md`.
+
 ## What ships, if the gates pass
 
 - For cross-fitted `point` TMLE fits of arm means and the ATE with a binary or categorical arm: the
