@@ -3,8 +3,8 @@
 Rev 13.3, 2026-12-03 (5.3 sized by the family-wise pass probability averaged over the pilot's uncertainty: L0 oracle 16,000, LC oracle 40,000; M1 restated as a seam control; B1 accounts lost fits; C5 single-threaded; study review `rows/X132/study-review-declared.md`. Rev 13.2: 5.3's R first set from P0's point rates. Rev 13.1: 32(k) and C4 restated to match the implementation; implementation review 3)
 
 Code anchors are at cleverly-tmle `475340fe` (main). Scope: `rows/X132/scope.md` (the authority for
-what ships), split reviews `rows/X130/split-review.md` to `split-review-4.md`, survey
-`rows/X130/survey.md` (tool T4, source L7, sec. 4.3). Part A covers the `point` family: the
+what ships), split reviews `guide/learner-assessment/split-review.md` to `split-review-4.md`, survey
+`guide/learner-assessment/survey.md` (tool T4, source L7, sec. 4.3). Part A covers the `point` family: the
 treatment, missingness and intermediate mechanisms of `TMLE` (every configuration: cross-fitted, in
 sample, repeated, CV-TMLE), `CTMLE` and `DRTMLE`. Parts B and C get later revisions of this file
 (section "Later parts").
@@ -1371,7 +1371,7 @@ study's property cells are regenerated in the same change.
 4. Registration, docs review, PR, merge. Then Part B's plan revision.
 
 Dependencies. X130 Part A (shipped) owns the family this part joins and the `learners()` check it
-edits. X130 Part C's shared null (`rows/X130/plan-C.md` rev C2, sec. 2.4) concerns Part B only: Part
+edits. X130 Part C's shared null (`guide/learner-assessment/plan-C.md` rev C2, sec. 2.4) concerns Part B only: Part
 B reuses Part C's history basis and family and states that one Bonferroni budget spans a sandwich
 reference and a redraw reference. X131 is independent (it touches `continuous_survival`). X5 PR 2
 merged at `475340fe`, so Part C can plan mediation.

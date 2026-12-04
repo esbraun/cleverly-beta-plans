@@ -1,8 +1,8 @@
 # X132 Inverse-weight calibration and tested balance: scope
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
-`rows/X130/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
-reviews are `rows/X130/split-review*.md`.
+`guide/learner-assessment/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
+reviews are `guide/learner-assessment/split-review*.md`.
 
 ## Frame
 
@@ -64,7 +64,7 @@ every row and mechanism; the part adds what is missing or refuses with that reas
   ATMLE's mechanisms reads, given `adaptive-tmle.md:433`).
 
 **Shared null with X130 Part C (2026-12-03; pending Eric's confirmation of X130 plan-C Q1).**
-X130 Part C (`rows/X130/plan-C.md` rev C2, sec. 2.4) ships a per-node history calibration test of
+X130 Part C (`guide/learner-assessment/plan-C.md` rev C2, sec. 2.4) ships a per-node history calibration test of
 each longitudinal treatment and censoring mechanism: the node residual `A - pi_hat` regressed on a
 fixed basis `h(H)` of the history window, with a Bernoulli or Categorical redraw null. Part B's
 per-node tested balance here reads the inverse-weighted form of the same moments,
@@ -80,7 +80,7 @@ is valid (Bonferroni needs only each p-value's own validity), and X132's plan mu
 the family size counted over both kinds (X130 re-review C2).
 
 **Shared null with X130 Part D (2026-12-03; pending Eric's confirmation of X130 plan-C Q1 and
-plan-D Q8).** X130 Part D (`rows/X130/plan-D.md` rev D2, sec. 2.2) runs the same history test on
+plan-D Q8).** X130 Part D (`guide/learner-assessment/plan-D.md` rev D2, sec. 2.2) runs the same history test on
 the mechanisms X132 Parts A and C read: the point propensity of `TMLE`, `CTMLE` and `DRTMLE` fits
 (and the missingness and intermediate mechanisms), the mediation `g`, `h`, `q` and `r`, the
 continuous-survival propensity, ATMLE's `g`, `Pi` and `pi`, and the continuous-longitudinal

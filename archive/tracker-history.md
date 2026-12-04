@@ -460,6 +460,21 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X130 (closed 2026-12-04)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 111 | X130 Learner-assessment tools: let users judge their chosen nuisance learners on their own data or a semi-synthetic copy (faithful plasmode, a subsampling SE check against the influence-curve SE, prediction drift across subsample sizes (no fitted rate), overfit gap, outcome, density and ratio calibration, learner sensitivity, one summary call); scope in `guide/x129-assessment.md` section 4 | plan rev 7.1 (`guide/learner-assessment/plan.md`: Part A point, Part B continuous dose, observation processes and clusters, Part C longitudinal, Part D the remaining result families and `mediation`; one PR each); sources read first-hand (`sources.md`), local reads in `sources-local.md`; review 7 says implement, its minor and nits remediated (`plan-review*.md`) | thread "Continue X130 after part A" | Part A done (#950, #963, #964, #965). User docs #972 on green CI. Part A3 and Part B plan revisions drafting (`plan-A3.md`, `plan-B.md`), then their reviews; C and D after. Handoff notes in `rows/X130/progress.md` |
+
+- 2026-11-29 23:4x: X130 (learner-assessment tools) opened as row 111 from the X129 decision; scope is X129's assessment, section 4.
+- 2026-11-29 23:5x: X130 claimed by thread "Build learner-assessment tools for users"; plan rev 1 written (four parts; subsampling replaces the refit bootstrap for the SE check).
+- 2026-11-30 00:2x: X130 plan rev 2 remediates Opus plan review 1.
+- 2026-11-30 00:3x: X130 plan rev 3 remediates Opus plan review 2.
+- 2026-11-30 00:5x: X130 plan rev 4 remediates Opus plan review 3.
+- 2026-11-30 01:0x: X130 plan rev 5 remediates Opus plan review 4.
+- 2026-11-30 01:3x: X130 plan rev 6 remediates Opus plan review 5.
+- 2026-12-01 02:4x: X130 Part A registered (cleverly-tmle #964, evidence page learner-assessment-point); toctree fix #965.
+
 ### X135 (closed 2026-12-03)
 
 | order | row | status | owner | next step |

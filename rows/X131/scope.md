@@ -1,9 +1,9 @@
 # X131 Survival nuisance calibration: scope
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
-`rows/X130/survey.md` (tool T3), at Eric's ask for rows that give users the tools to validate their
+`guide/learner-assessment/survey.md` (tool T3), at Eric's ask for rows that give users the tools to validate their
 own nuisance estimators. Kind: code and statistical. Priority: high for part A. Unclaimed. The
-split reviews are `rows/X130/split-review*.md`.
+split reviews are `guide/learner-assessment/split-review*.md`.
 
 ## Frame
 
