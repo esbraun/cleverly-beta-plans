@@ -194,3 +194,117 @@ READY WITH FIXES:
 
    `_clean_head` allows only the record directories to be dirty, so the record and the plan must
    be committed before `install`.
+
+## Re-review
+
+2026-12-04. I reviewed `claude/x131-bootstrap-rerun` from 2e42ef1324 to 5261ced6dd (6e4c3ee061,
+2e42ef1324, 7e5ffc5380, 42f4cb5187, 47b90c0b9a, 5261ced6dd), and diffed it against 5463ece441.
+
+### Tests
+
+- `tests/unit/test_underflow_rerun.py`: 34 passed.
+- `tests/unit/test_method_evidence.py -k composite`: 276 passed, 7 skipped.
+
+The 15 failures before the install are all gone.
+
+### 1. Fixes 1 to 5
+
+1. **Resolved.** `check_tags` is factored out and called from `_primary` and `_rebuild_primary`.
+   `test_a_bootstrap_key_must_take_the_path_of_its_tag` tests it. In the record, b1 2894 and b2 543
+   read `path: withheld`, and every verdict change and failure count is measured against the
+   baseline.
+2. **Resolved.** `ROUNDING_TABLES` limits the tolerance to `performance-tests.csv` and
+   `failure-accounting.csv`. Any other rebuilt artifact must match byte for byte. A new test
+   adds one ulp to `summary.csv`, `targeting-readings.csv` and `replicates.parquet`, and each
+   fails. The PR body carries the printed gaps.
+3. **Resolved.** `readings_mode`, `correct_readings`, `REASONS` and both pages now say what is
+   checked: no negative implied count, and 2894 and 543 against #986. They also say the
+   assumption itself cannot be shown. The pages name the mode the record holds (`corrected`).
+4. **Resolved.** I checked the docs numbers against the installed artifacts in section 4 below.
+5. **Resolved.** The docstring gives the full sequence:
+   - the five thread exports and `PYTHONPATH`;
+   - a full-history clone and the checkpoint worktree;
+   - `fit-bootstrap`, plus `--alone`;
+   - `merge-bootstrap`;
+   - the restore of the six named directories at 249ed4ce;
+   - `analyse`, then `record`, then a path-only commit;
+   - `install-plan`, then a path-only commit;
+   - `install-check`, then `install`, then a commit.
+
+   A path-only `git commit <path>` leaves the restored records out of the commit, which is what
+   `_clean_head` needs. One small gap: `git worktree add CKPT origin/…` assumes the checkpoint
+   branch has already been fetched.
+
+### 2. The gate fix
+
+The fix is correct. The old loop variable `section` overwrote `section = manifest["composite"]`,
+so the later lookups `section["analysis"]` and `section["carried_rows_sha256"]` indexed a string.
+I ran the old function on the installed B1 manifest. It raised `TypeError` on the clean manifest
+and again on the `_receipt` mutation, while the fixed function passes. Existing tests cover it:
+the six positive gate tests, and `_receipt`, which expects `ValueError`. No mutation exercises the
+analysis-producer check (`analysis.cleverly_worktree_clean` set to False). Adding one is optional.
+
+**Truth in `WITNESS_CLOSE`.** This is acceptable. The truth is a recomputed integral, it still
+needs to match within 1e-9, `POINT_COLUMNS` already read it within tolerance, and Eric approved it.
+
+### 3. Install consistency
+
+The install is consistent.
+
+- **Four other studies.** Their diffs touch only `manifest.json`: the analysis commit,
+  `operation_plan`, and `producers` in place of `producer`.
+- **B1.** It changes `replicates.parquet`, `summary.csv`, `performance-tests.csv`,
+  `failure-accounting.csv`, `targeting-readings.csv` and `manifest.json`.
+- **B2.** It changes the same files apart from `failure-accounting.csv`, whose bytes did not move
+  against the composite.
+- **Record.** Every replacement and witness has `failed_refits` 0, and no refit was refused. All
+  120 flagged refits fitted, with `bounded` set. The readings mode is `corrected`, with no
+  misses.
+- **Targeting readings.** The changes match an exact correction. B1 moves by 51 kept flagged
+  refits over 3,199 fits, from 573 to 576 fits with a bounded refit. B2 moves by 28 over 999,
+  and stays at 339. `mean_seconds` moves only through the withheld fit's new seconds, which is
+  expected.
+- **Verdicts.** No `passed`, `coverage_valid`, `se_calibrated`, `bias_equivalent` or
+  `over_covered` flag moved, against either the composite or the baseline.
+
+### 4. Docs numbers
+
+Every number matches the installed artifacts:
+
+- B1: coverage 0.9415 to 0.9522, SE ratio 0.9750 to 1.0061, largest bias 0.0278 SD at control
+  cause 1, t = 2.32;
+- B2: coverage 0.9269 to 0.9600, SE ratio 0.9650 to 1.0439, largest bias 0.0741 SD at control
+  cause 1, t = 0.46;
+- jump bound: 576 and 0.75 (B1), 339 and 1.68 (B2);
+- "no refit of the 52 failed" and "no verdict moved".
+
+`document.fill` on both records reports no change, so the generated tables are current. The prose
+is rewrapped.
+
+### 5. PR body
+
+The PR body is accurate. I checked:
+
+- the key counts (51 + 28 kept flagged refits, plus 34 + 7 withheld, which makes 120);
+- the moves against #986 (SE 1.6e-4 and 1.2e-4; BCa 2.9e-3 and 1.1e-3);
+- the verdict table and the deltas against the baseline (3.0e-4 and 7.3e-5; 3.7e-4 and 2.2e-3);
+- the targeting table;
+- the side effects and the shared-test statement.
+
+Two nits:
+
+- The install-check bullet under Evidence lists "a dtype change" as a tested failure. That test
+  was removed along with the row-file cell test. The cases tested now are 1e-9, a name, an
+  integer, NaN, 1e-14 at zero and a dropped column, plus one ulp outside the two tables.
+- The bias moves "1e-17" and "6e-17" read 3.5e-18 and 1.4e-17 as a change in the largest
+  |bias|. That is fine if they mean the per-cell move.
+
+The fast suite (`pytest -q -n auto --dist loadgroup`) is still unchecked. It is the default
+handoff gate.
+
+### Re-review verdict
+
+READY WITH FIXES:
+
+1. In the PR body's Evidence section, replace "a dtype change" with the cases actually tested.
+2. Run the fast suite before handoff and tick its box, or state in the body why it was not run.
