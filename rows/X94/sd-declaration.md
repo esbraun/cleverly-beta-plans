@@ -138,6 +138,9 @@ study validates the estimator, not the learner (guide, "Nuisances in estimator s
 - **Blocks registration** until diagnosed: a red KS row, a JS calibration row reading
   `defect_suspect`, a JS bias row reading `defect_suspect`, XS1 covering, or a failed shift gate
   (XS2 and XS3 have no verdict row; a failing shift is a defect suspect).
+- `bias_reading` is written before the failure accounting. If the failure accounting turns a row
+  red, the published verdict wins, read this way: a JS bias row red with reading `within`, or a
+  `remainder_limit` whose KS bias row ended red, is a defect suspect (re-review R2).
 
 ## 5. Readings (reported, no verdict)
 

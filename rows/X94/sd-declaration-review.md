@@ -208,3 +208,101 @@ These were recomputed from `sd-pilot-1600-report.json` with the pilot's own `cel
 | 11 finite_sample | diagnosis named |
 | 12 KS control | unwitnessed by design, stated |
 | 13 table phase | stream and arm named |
+
+## Re-review (rev 2, cleverly-tmle 042c98cec1)
+
+**Verdict: READY WITH FIXES.** Findings 1 to 13 are resolved. One new finding (R1) must be fixed
+before any shard starts, because both fields it touches enter the declaration hash and so the
+resume key. The rest are minor. All 41 S-d design tests pass here (1 skip: the run's shift test,
+which waits for the run's rows). `test_study_provenance.py` also passes.
+
+**Findings 1 to 13**
+- **1.** `remainder_agreement` takes the paired 99% interval on the shared draws, and the side
+  follows JS's bias. `bias_readings` gives `within`, `remainder_limit` or `defect_suspect`.
+  Tested both ways.
+- **2.** The new `standardized_bias` family covers JS and KS, positive, read by
+  `bias_role_verdicts`, with `bias_role_rule` in `PROPERTY_RULES`. `calibration_reading` runs
+  only on `__stacked_initial`, and KS's `stacked_declared` does not match it.
+- **3.** `RUN_ARMS` leaves J out, and the table phase fits JS. Both are tested.
+- **4, 8, 11, 12, 13.** Stated in the declaration.
+- **5, 7.** Listed as changes from plan-d. Section 4a states what registers and what blocks.
+- **6.** One `uv sync --frozen` environment for every shard. `uv.lock` and the `torch` extra
+  exist.
+- **9.** A test recomputes R = 3,600, `SHIFT_GATED` and `X_GATED` from the committed pilot. The
+  values match the pilot report.
+- **10.** Covered by 4a.
+
+**The two questions you asked**
+- **Diagnostic kinds** (`network_initial`, `recursion_only`, `main_terms_library`,
+  `previous_node_library`, and XS2/XS3 at every target). They never reach a kind lookup:
+  - `calibration_verdicts` sets a diagnostic row's `passed` before it reads the kind.
+  - `property_failures.property_accounting` scores only rows whose role is not diagnostic.
+  - `_calibration_kind` therefore sees only JS and KS (as `positive`) and XS1 (as
+    `shifted_read_control`, which is in `COVERAGE_CONTROLS`).
+  - Nothing raises, and no row goes unaccounted.
+- **`bias_role_rule` on the duplicated JS and KS rows.**
+  - The rows are keyed by `(property, cell)`, so `standardized_bias/<target>__stacked_initial` is
+    a separate cell from the calibration row of the same name.
+  - Its role is positive, so the "bias equivalent" clause applies.
+  - `_cells_of` records a failed arm against both families' cells, so lost draws count per cell
+    and once per family.
+  - The rule applies correctly.
+
+**R1 (major, fix before the shards start): the `StudyRecord` names the wrong properties module
+and an incomplete module list.**
+- **The wrong module.** `deep_ltmle_stack.STUDY` sets no `properties_module`, so it defaults to
+  `tests.studies.canonical_properties`. S-c sets its own.
+  - The declared run itself is unaffected: the regenerate script passes the properties module
+    explicitly.
+  - After the run, `record.properties()` serves `claims.py`, `verification.py` and
+    `band_rerun.py`, so the fast suite would read S-d's committed artifacts with the canonical
+    module's cells and rules.
+- **The incomplete list.** `STUDY.modules` lacks `deep_ltmle_stack_properties.py` and the modules
+  it imports. These include `canonical_ltmle.py` and `canonical_ltmle_survival.py`, which the
+  table phase imports.
+  - `test_the_manifest_names_every_study_specific_module` would fail at registration.
+  - Its remedy is "add the modules and regenerate": a 950 CPU-h rerun. These modules can move
+    results, so a ledger waiver is not honest.
+- **Why it must be fixed now.** `declaration_hash` hashes the whole record, so fixing either
+  field after the shards start breaks resume and merge.
+- **Fix:**
+  - Set `properties_module="tests.studies.deep_ltmle_stack_properties"`.
+  - Set `modules` to at least `_required_from(STUDY.runner_module, STUDY.properties_module)` as
+    computed after that change. Keep the pilot modules.
+  - Add the design-test assertion that the required set is a subset of `STUDY.modules`, as other
+    design tests do.
+
+**R2 (minor): `bias_reading` is written before the failure accounting.**
+- `summarize_properties` computes the reading from the complete-case `passed`. The driver then
+  runs `correct_properties`, which can turn a row red.
+- A JS bias row turned red by lost draws would keep the reading `within`. A KS row turned red
+  would leave a stale `remainder_limit`.
+- **Fix:** in 4a, read a JS bias row's final `passed` together with its reading. A red row whose
+  reading is `within`, or whose KS row ended red, is a defect suspect. Alternatively, recompute
+  the reading after correction.
+
+**R3 (minor): `shift_failures` does not filter by family.**
+- On the run's rows, the host JS has two rows per replicate: calibration and bias. The
+  subtraction then pairs 2R values and lowers the floor by √2 (checked).
+- The run test filters to `interval_calibration` first, so the gate as wired is right, but the
+  function is fragile.
+- **Fix:** filter to `FAMILY` inside `shift_failures`.
+
+**R4 (minor): the remainder test has no case where only the paired condition fails.**
+`test_the_remainder_check_fails_a_bias_ks_does_not_share` biases KS too, so KS's bias row also
+fails and condition 1 alone already reads `defect_suspect`. **Fix:** add a case where KS is
+unbiased and JS is red, but JS − KS is centred at 0 or has the wrong sign. It must read
+`defect_suspect`.
+
+**R5 (minor): the per-shard cost disagrees.** The regenerate script's `SHARDS` comment says about
+68 CPU-h per shard; the declaration says 79 (950 / 12). **Fix:** make them agree.
+
+### Re-review resolutions
+
+| finding | resolution |
+| --- | --- |
+| R1 record | `properties_module`, full `modules`, `property_cells`; design test of the module list (cleverly-tmle 15d90db5c5) |
+| R2 reading order | section 4a: the published verdict wins; stale readings read as defect suspects |
+| R3 shift pairing | `shift_failures` filters to the calibration family |
+| R4 paired condition | test of `bias_readings` with only the paired condition changed, and a centred paired interval |
+| R5 per-shard cost | 79 CPU-h in both places |
