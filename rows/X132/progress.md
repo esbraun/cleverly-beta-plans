@@ -226,7 +226,7 @@ One dated entry per step, newest last.
 
 ### Handoff (2026-12-05, paused at Eric's usage pause)
 
-- **State.** Part C families code on tmle `claude/project-thread-nzzhpp` at a0c21e0227: 2.1, 2.2, 2.3, 2.5, 2.7 and ranking done; 2.4 done but its wider targeted tests unconfirmed. No tmle PR open (the families PR waits for its Python studies).
+- **State.** Part C families code on tmle `claude/project-thread-nzzhpp` at a0c21e0227: 2.1, 2.2, 2.3, 2.5, 2.7 and ranking done; 2.4 done; the targeted run (those 5 modules, 318 tests) passed at a0c21e0227. No tmle PR open (the families PR waits for its Python studies).
 - **Running jobs.** None (no Part C study has run).
 - **Open decisions.** None. For the implementation review: the 2.3 variance deviation (above) and the shared-test edits (DR17 growth test; FAMILY_REFUSALS/TEXTS entries for continuous_survival and continuous_longitudinal removed).
-- **Next step (when the pause lifts).** Run targeted tests `tests/unit/test_weight_calibration.py tests/unit/test_learner_assessment_families.py tests/unit/test_assessment_cache_budget.py tests/unit/test_continuous_longitudinal.py tests/unit/test_weight_calibration_cl.py` (-n 3) and mypy on src; fix any CL family-size pins or memory-guard failures; then docs (plan section 6; the validation-methods.md sentence saying a continuous-time survival fit's balance carries no bands is now stale), implementation review, P0-C, declaration, study review, brief, runners, registration, families PR; then the designs PR (2.6).
+- **Next step (when the pause lifts).** Run mypy on src (not yet run on the 2.4 files); then docs (plan section 6; the validation-methods.md sentence saying a continuous-time survival fit's balance carries no bands is now stale), implementation review, P0-C, declaration, study review, brief, runners, registration, families PR; then the designs PR (2.6).
