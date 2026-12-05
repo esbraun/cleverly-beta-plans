@@ -207,6 +207,7 @@ One dated entry per step, newest last.
 ### Handoff (2026-12-05, study registered)
 
 - **State.** Part B code, study results and registration on tmle `claude/project-thread-nzzhpp` at d2678f4f72. Runner branches `claude/x132-partb-run(-ckpt)` and `claude/x132-partb-p0(-ckpt)` are idle (merged or read) and can be pruned.
-- **Running jobs.** Opus implementation review of the Part B branch diff (row thread).
+- **Running jobs.** CI on Part B's tmle PR #1003.
 - **Open decisions.** None.
-- **Next step.** Fix the review findings, open Part B's tmle PR, watch CI, merge, tell the coordinator; then Part C (`plan-C.md` rev C4) on a fresh row branch from main.
+- **Next step.** Merge #1003 when CI is green, tell the coordinator; then Part C (`plan-C.md` rev C4) on a fresh row branch from main.
+- 2026-12-05: Implementation review (Opus): one major bug fixed (tmle c954e3ab63): competing members and the cumulative member's competing steps were dropped on an eliminating fit with no loss to follow-up; witness added. Also a clustered cross-unit variance witness (helper `cluster_cross_products`), one-node fits no longer test the cumulative member twice, docs range corrected. The declared laws all censor at every node, so the results are unaffected. Part B tmle PR #1003 opened.
