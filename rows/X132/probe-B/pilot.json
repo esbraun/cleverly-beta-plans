@@ -375,69 +375,149 @@
 "probe 4 oracle_LB5"
 ],
 "F-LB5c__any": [
-4,
-300,
-"probe 4 lb5c_glm"
+3,
+400,
+"probe 7 F-LB5c (competing learner in L_t, A_t)"
+],
+"S-LB5c__any": [
+41,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_1_arm_1_always": [
+110,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_1_arm_0_never": [
+106,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__censoring_1_retention": [
+105,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__competing_1_retention": [
+104,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_2_arm_1_always": [
+107,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_2_arm_0_never": [
+101,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__censoring_2_retention": [
+106,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__competing_2_retention": [
+96,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_3_arm_1_always": [
+102,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__treatment_3_arm_0_never": [
+126,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__censoring_3_retention": [
+106,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__competing_3_retention": [
+105,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__cumulative_always": [
+88,
+2000,
+"probe 7 O-LB5c"
+],
+"S-LB5c__cumulative_never": [
+87,
+2000,
+"probe 7 O-LB5c"
+],
+"B-F-LB0": [
+6,
+400,
+"probe 7 B-F-LB0"
 ],
 "S-LBC__any": [
-206,
+171,
 4000,
-"probes 5 and 6 O-LBC"
+"probe 7 O-LBC (cluster intercept in the treatment law)"
 ],
 "S-LBC__treatment_1_arm_1_always": [
-169,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__treatment_1_arm_0_never": [
-202,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__censoring_1_retention": [
-197,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__treatment_2_arm_1_always": [
-186,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__treatment_2_arm_0_never": [
-208,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__censoring_2_retention": [
-204,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__treatment_3_arm_1_always": [
-213,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__treatment_3_arm_0_never": [
-213,
-4000,
-"probes 5 and 6 O-LBC"
-],
-"S-LBC__censoring_3_retention": [
 199,
 4000,
-"probes 5 and 6 O-LBC"
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__treatment_1_arm_0_never": [
+194,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__censoring_1_retention": [
+203,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__treatment_2_arm_1_always": [
+197,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__treatment_2_arm_0_never": [
+176,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__censoring_2_retention": [
+206,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__treatment_3_arm_1_always": [
+218,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__treatment_3_arm_0_never": [
+194,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
+],
+"S-LBC__censoring_3_retention": [
+208,
+4000,
+"probe 7 O-LBC (cluster intercept in the treatment law)"
 ],
 "S-LBC__cumulative_always": [
-161,
+216,
 4000,
-"probes 5 and 6 O-LBC"
+"probe 7 O-LBC (cluster intercept in the treatment law)"
 ],
 "S-LBC__cumulative_never": [
-169,
+180,
 4000,
-"probes 5 and 6 O-LBC"
+"probe 7 O-LBC (cluster intercept in the treatment law)"
 ],
 "F-IPSI__any": [
 3,

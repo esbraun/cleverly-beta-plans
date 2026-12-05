@@ -53,7 +53,15 @@ except FileNotFoundError:
 oracle_from_members("S-IPSI", "O-IPSI", p4["ipsi_oracle"] + from_records("O-IPSI", p6.get("O-IPSI", [])), "probes 4 and 6 O-IPSI")
 if len(p4.get("oracle_LB5", [])) >= 1000:
     oracle_from_members("S-LB5", "O-LB5", p4["oracle_LB5"], "probe 4 oracle_LB5")
-v = p4["lb5c_glm"]; out["F-LB5c__any"] = (sum(x["any"] for x in v), len(v), "probe 4 lb5c_glm")
+p7 = json.load(open(f"{D}/probe7/p.json"))
+try:
+    for k, v in json.load(open(f"{D}/probe7/p2.json")).items():
+        p7[k] = p7.get(k, []) + v
+except FileNotFoundError:
+    pass
+v = p7["F-LB5c"]; out["F-LB5c__any"] = (sum(x.get("any", 1.0) == 1.0 for x in v), len(v), "probe 7 F-LB5c (competing learner in L_t, A_t)")
+oracle_from_members("S-LB5c", "O-LB5c", from_records("O-LB5c", p7.get("O-LB5c", [])), "probe 7 O-LB5c")
+v = p7.get("B-F-LB0", []); out["B-F-LB0"] = (sum(x.get("any", 1.0) == 1.0 for x in v), len(v), "probe 7 B-F-LB0")
 v = p4["ipsi_glm_LB1_4000"]; dipsi = [sum(x["any"] for x in v), len(v)]
 v = p2["ipsi_glm_LB0"]; fipsi = [sum(x["any"] for x in v), len(v)]
 try:
@@ -61,8 +69,8 @@ try:
 except FileNotFoundError:
     p5 = {}
 if "O-LBC" in p5:
-    recs = from_records("O-LBC", p5["O-LBC"] + p6.get("O-LBC", []))
-    oracle_from_members("S-LBC", "O-LBC", recs, "probes 5 and 6 O-LBC")
+    pass
+oracle_from_members("S-LBC", "O-LBC", from_records("O-LBC", p7["O-LBC"]), "probe 7 O-LBC (cluster intercept in the treatment law)")
 if "F-IPSI" in p5:
     fipsi[0] += sum(x.get("any", 1.0) == 1.0 for x in p5["F-IPSI"]); fipsi[1] += len(p5["F-IPSI"])
 if "D-IPSI" in p5:
