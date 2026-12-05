@@ -41,3 +41,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 14:02Z: shard 4 done (claude/x94-sd-results-4 4fed7ecc, no restarts).
 - 14:05Z: shard 3 done (claude/x94-sd-results-3 233fc49d, 1 restart; stale .started markers to ignore at merge).
 - 14:16Z: shard 2 done (claude/x94-sd-results-2 af6bb60b, 1 restart).
+- 14:17Z: shard 8 done (claude/x94-sd-results-8 508b29eb, no restarts).
