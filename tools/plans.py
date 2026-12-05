@@ -7,8 +7,8 @@ Usage::
 
 ``new-row`` makes ``rows/<ID>/progress.md`` and adds the row to TRACKER's open rows with the next
 order number. ``close-row`` moves the row, its queue items and its log lines from TRACKER to
-``archive/tracker-history.md``, adds the row's line at the top of ``archive/INDEX.md`` with the
-current HEAD as the commit that still holds its files, and deletes the files (``rows/<ID>/``, the
+``archive/tracker-history.md``, prints the ``Scratch:`` lines of the row's files, adds the row's
+line at the top of ``archive/INDEX.md`` with the current HEAD as the commit that still holds its files, and deletes the files (``rows/<ID>/``, the
 row's root files, its handoff). It stops before deleting a file that another file still names,
 unless ``--force``: move what an open row still needs into ``rows/<that row>/`` first. Review the diff, run ``python tools/plans_check.py``, and commit.
 
@@ -151,6 +151,22 @@ def row_files(row_id: str) -> list[Path]:
     return out
 
 
+def scratch_lines(files: list[Path]) -> list[str]:
+    """The ``Scratch:`` lines in a row's files, which name where its runs left scratch."""
+    pattern = re.compile(r"^[\s*_>-]*scratch[*_]*:[*_]*\s*(.+)$", re.IGNORECASE)
+    found: list[str] = []
+    for f in files:
+        paths = sorted(f.rglob("*.md")) if f.is_dir() else [f]
+        for path in paths:
+            if not path.is_file():
+                continue
+            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+                m = pattern.match(line.strip())
+                if m and m.group(1).strip() not in found:
+                    found.append(m.group(1).strip())
+    return found
+
+
 def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = False) -> None:
     text = TRACKER.read_text(encoding="utf-8")
     lines = text.splitlines()
@@ -203,6 +219,11 @@ def close_row(row_id: str, prs: str, date: str, dry_run: bool, force: bool = Fal
           f"{len(moved_log)} log line(s) to the archive; {len(files)} file(s) to delete; files at {head}")
     for f in files:
         print("  delete", f.relative_to(ROOT))
+    scratch = scratch_lines(files)
+    print("scratch the row's files name (delete each that still exists, guide/studies.md "
+          "\"Scratch and caches\"):" if scratch else "no Scratch: lines in the row's files")
+    for line in scratch:
+        print("  " + line)
     if dry_run:
         return
 

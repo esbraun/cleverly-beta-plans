@@ -1,8 +1,8 @@
 # X133 Falsification test of rate double robustness: scope
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
-`rows/X130/survey.md` (tool T1). Kind: code and statistical, research-heavy. Priority: medium,
-gated by a pilot and a derivation. Unclaimed. The split reviews are `rows/X130/split-review*.md`.
+`guide/learner-assessment/survey.md` (tool T1). Kind: code and statistical, research-heavy. Priority: medium,
+gated by a pilot and a derivation. Unclaimed. The split reviews are `guide/learner-assessment/split-review*.md`.
 
 ## Frame
 
@@ -20,6 +20,11 @@ form (3.2); the test whose asymptotic level Thm. 3.2 proves is (3.7), built on t
 statistic `IF22->33,k`, with `k log k = o(n)`, conditional on the training sample. The paper uses
 one estimation/training split. No other source found by the survey tests the rate condition on the
 user's own data.
+
+Further motivation (2026-12-04, thread "Assess paper for nuisance handling"): McGrath and
+Mukherjee (arXiv 2212.14857v4, Corollaries 2 and 5) show that prediction-optimal nuisance tuning
+leaves the one-step above the minimax rate whenever `max(alpha, beta) < d/2`, even where √n is
+achievable, which is the bias this test reads. See `rows/X144/scope.md`.
 
 ## What ships, if the gates pass
 

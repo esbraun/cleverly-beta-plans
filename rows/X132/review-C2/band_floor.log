@@ -1,0 +1,7 @@
+share of rows where the floor binds: 0.005
+MC variance over censoring draws            3413.2
+exact w^2 S(1-S) X^2 sum                     3423.0
+(a) plan: floored rows dropped, mean         2757.2  ratio 0.808
+(b) floored-weight IPCW, mean                3438.0  ratio 1.007
+(a) |z| > 1.96 rate: 0.0946
+(b) |z| > 1.96 rate: 0.0700

@@ -1,8 +1,8 @@
 # X132 Inverse-weight calibration and tested balance: scope
 
 Proposed 2026-11-30 by thread "Plan and build nuisance validation tools" from the survey
-`rows/X130/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
-reviews are `rows/X130/split-review*.md`.
+`guide/learner-assessment/survey.md` (tool T4). Kind: code and statistical. Priority: medium. Unclaimed. The split
+reviews are `guide/learner-assessment/split-review*.md`.
 
 ## Frame
 
@@ -62,6 +62,31 @@ every row and mechanism; the part adds what is missing or refuses with that reas
   probability or weight today, `continuous-time-longitudinal.md` refusal table), and
   `augmented_trial` (participation and arm mechanisms; the plan states what a refit-free check of
   ATMLE's mechanisms reads, given `adaptive-tmle.md:433`).
+
+**Shared null with X130 Part C (2026-12-03; pending Eric's confirmation of X130 plan-C Q1).**
+X130 Part C (`guide/learner-assessment/plan-C.md` rev C2, sec. 2.4) ships a per-node history calibration test of
+each longitudinal treatment and censoring mechanism: the node residual `A - pi_hat` regressed on a
+fixed basis `h(H)` of the history window, with a Bernoulli or Categorical redraw null. Part B's
+per-node tested balance here reads the inverse-weighted form of the same moments,
+`(A - pi_hat) h(H) / pi_hat`, under the same null. So that two families do not test one null, Part
+B reuses Part C's history basis and its family (one multiplicity budget per node), and reports its
+balance reading inside that family. What Part B adds is its own: the inverse-weight strata and the
+cumulative-product identity. If Eric moves the history test out of X130 Part C, it moves here
+whole, basis and family together.
+
+X132's inverse-weighted moments use a **sandwich reference**, not Part C's redraw null. Placing
+them inside Part C's family therefore puts one Bonferroni budget across two reference types. That
+is valid (Bonferroni needs only each p-value's own validity), and X132's plan must state it, with
+the family size counted over both kinds (X130 re-review C2).
+
+**Shared null with X130 Part D (2026-12-03; pending Eric's confirmation of X130 plan-C Q1 and
+plan-D Q8).** X130 Part D (`guide/learner-assessment/plan-D.md` rev D2, sec. 2.2) runs the same history test on
+the mechanisms X132 Parts A and C read: the point propensity of `TMLE`, `CTMLE` and `DRTMLE` fits
+(and the missingness and intermediate mechanisms), the mediation `g`, `h`, `q` and `r`, the
+continuous-survival propensity, ATMLE's `g`, `Pi` and `pi`, and the continuous-longitudinal
+treatment mechanism per decision visit. By the rule above, X132 Parts A and C reuse Part D's basis
+and family for those mechanisms and state their sandwich reference inside it. CTMLE's
+collaboratively selected propensity is read with numbers only in both rows (decision 2026-12-03).
 
 ## Scope of estimators
 
