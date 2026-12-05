@@ -35,3 +35,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 16:15Z: switched the record to `reporting` before the run (expected no-defect JS reds; gated would refuse to publish). Two-shard smoke (n 600, 2 draws) at cleverly-tmle 336ce617d3: both shards complete, merge wrote the artifacts and manifest; the property summary, bias and calibration readings and the shift check run on the smoke's real checkpoints. Brief final at that commit; sent to the coordinator once Eric answers the conservative-reading card.
 - 18:59Z: Eric chose "Yes, conservative reading" (~950 CPU-h). Brief sent to the coordinator for twelve runner threads.
 - 2026-12-05 12:10Z: shard 5 done (claude/x94-sd-results-5 3f9bfc0f, 17 h, 1 restart; py 3.13.14 numpy 2.5.4 scipy 1.18.1 pandas 3.1.1 sklearn 1.9.1).
+- 12:51Z: shard 1 done (claude/x94-sd-results-1 abad7aab, no restarts, same versions).
