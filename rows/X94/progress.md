@@ -39,3 +39,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 13:00Z: shard 6 done (claude/x94-sd-results-6 253617cc; 2784 keys = 84 table fits, expected for blocks of 1,000/12).
 - 13:51Z: shard 11 done (claude/x94-sd-results-11 79d4297a, 2 restarts).
 - 14:02Z: shard 4 done (claude/x94-sd-results-4 4fed7ecc, no restarts).
+- 14:05Z: shard 3 done (claude/x94-sd-results-3 233fc49d, 1 restart; stale .started markers to ignore at merge).
