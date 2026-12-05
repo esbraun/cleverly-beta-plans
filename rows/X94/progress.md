@@ -44,3 +44,9 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 14:17Z: shard 8 done (claude/x94-sd-results-8 508b29eb, no restarts).
 - 14:51Z: shard 10 done (claude/x94-sd-results-10 88ac5b27, no restarts).
 - 15:13Z: shard 7 done (claude/x94-sd-results-7 b73aa5af, no restarts; stale .started markers). Remaining: 9, 12.
+
+## Handoff (2026-12-05 15:20Z, paused by Eric for usage)
+- State: S-d primary running at cleverly-tmle 336ce617d3 (branch claude/project-thread-icanou, pushed, clean). Shards 1-8, 10, 11 done; 9 and 12 running. Each result is on cleverly-tmle `claude/x94-sd-results-<k>` under `sd-run/shard-<k>/` (some hold stale primary `*.started` markers; drop them before merging).
+- Next (only work allowed until Eric lifts the pause): when 9 and 12 report, check out 336ce617d3, fetch the twelve results branches, and run `python tests/canonical/deep_ltmle_stack/regenerate.py --merge <12 dirs> --output <scratch>` with `uv sync --frozen --extra dev --extra torch` and thread vars at 1. Then read properties.csv per `sd-declaration.md` section 4/4a (calibration_reading, bias_reading, remainder_agreement, shift_failures). Commit the artifacts to tests/canonical/deep_ltmle_stack/ and register.
+- Paused (not started): the method-evidence page, the support row leaving experimental, the cleverly-tmle PR, and plans PR #1311's merge (green; needs Eric).
+- Open decisions: none.
