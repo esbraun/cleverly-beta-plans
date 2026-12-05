@@ -1,0 +1,36 @@
+== few_cluster_floor_tmle
+moments 192 10.403080463409424
+se_up max|d| 91451.5335507965 p99 224.8488245888462 n>0.01 15
+se_lo max|d| 910.458882413418 p99 27.967058888047813 n>0.01 16
+pr_up max|d| 9048.625083501747 p99 93.59027212672834 n>0.01 17
+bias max|d| 6.245004513516506e-17 p99 6.245004513516506e-17 n>0.01 0
+blo max|d| 1.3877787807814457e-17 p99 1.3877787807814457e-17 n>0.01 0
+eq mismatch 192 of 192
+clause1 flips 0 clause2 flips 0
+bool [True, True, True]
+                                                    cell       se_lo     se_lo_b          se_up       se_up_b        pr_up       pr_up_b       n
+5                              drtmle_known__equal10__j4    1.200947    1.209716       1.389237      1.397547     1.157903      1.178741  5983.0
+7                              drtmle_known__equal10__j6    0.957779    1.077324       1.566049      1.594953     0.923339      0.933452  6000.0
+8                              drtmle_known__equal10__j7    0.993165    1.095484       1.524589      1.554851     0.842000      0.841109  6000.0
+16                 drtmle_known__unequal_informative__j4    0.998611    1.083265      59.655445     26.530316     6.698430     13.727863  5937.0
+17                 drtmle_known__unequal_informative__j5    0.968302    0.970299       1.052793      1.054888     1.147197      1.163114  5996.0
+18                 drtmle_known__unequal_informative__j6    0.931887    0.959792       1.120712      1.135502     1.619714      1.595402  6000.0
+65            tmle_fold_evaluated_estimated__equal10__j4   31.937013   24.250652     191.297291    162.305102    29.714215     19.560754  5957.0
+66            tmle_fold_evaluated_estimated__equal10__j5  111.172930    9.608036    4258.605984   2316.648968     0.876823      1.005229  5980.0
+126  tmle_stacked_d5_estimated__unequal_informative__j10    0.983696    1.062032       1.363431      1.389594     0.733598      0.733505  6000.0
+131   tmle_stacked_d5_estimated__unequal_informative__j4  277.015521  256.327369     830.056288    780.120800   507.482086    427.653446  5195.0
+132   tmle_stacked_d5_estimated__unequal_informative__j5   40.426730   24.430397     274.637493    219.612555  1410.912607   1178.176938  5819.0
+133   tmle_stacked_d5_estimated__unequal_informative__j6  961.430558   50.971676  136545.194272  45093.660721     0.877325      0.991202  5947.0
+134   tmle_stacked_d5_estimated__unequal_informative__j7    1.231493    1.237761       1.391874      1.398554     1.068202      1.095580  5984.0
+135   tmle_stacked_d5_estimated__unequal_informative__j8    1.163637    1.166221       1.273775      1.280714     1.051662      1.074013  5999.0
+136   tmle_stacked_d5_estimated__unequal_informative__j9    0.700998    1.087583      41.851168     18.620610     1.485646      1.283291  6000.0
+153                  tmle_stacked_estimated__equal10__j4    0.743362    1.085086       4.825937      4.139290     1.013555      0.985794  5995.0
+164      tmle_stacked_estimated__unequal_informative__j4   12.128841    1.991242     150.257663    106.269709  5560.085178  14608.710261  5905.0
+165      tmle_stacked_estimated__unequal_informative__j5    0.662478    0.986941       3.683389      3.173951     0.819427      0.826175  5990.0
+166      tmle_stacked_estimated__unequal_informative__j6    0.792937    0.989232       2.370100      2.387900     6.949750      3.780351  5996.0
+168      tmle_stacked_estimated__unequal_informative__j8    0.988185    0.995290       1.081056      1.086313     0.728901      0.739692  6000.0
+se_up within 1.5: max 0.026163413739230146 179
+pr_up within 1.5: max 0.2023542719463043 185
+se_up within 1.25: max 0.014790270722823573 175
+pr_up within 1.0: max 0.11387657783630356 179
+== few_cluster_arm_means
