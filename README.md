@@ -51,6 +51,7 @@ archive/             INDEX.md (finished rows, newest first) and tracker-history.
 external-review/     whole-library reviews from outside the project and their triage
 tools/               plans_check.py (layout checker), plans.py (new-row, close-row),
                      branches.py and branch-keep.txt (weekly stale-branch cleanup),
+                     scratch.py (weekly leftover-scratch sweep),
                      tracker_drift.py (TRACKER against git and GitHub, every three hours)
 .claude/             Claude Code hooks that run the checker during a session
 cloud-setup.sh       the cloud environment's setup script

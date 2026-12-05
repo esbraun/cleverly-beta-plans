@@ -193,6 +193,9 @@ and `python tools/plans.py close-row <ID>` does the mechanical part:
 2. adds a line to `archive/INDEX.md`: completion date, ID, title, cleverly-tmle PRs, and the plans
    commit that last held the row's files;
 3. deletes the row's files (`rows/<ID>/`, or its legacy root files, and its handoff). It stops first if a live file still names one of them.
+4. prints every `Scratch:` line in those files. The closing thread deletes each folder that still
+   exists, and the row's worktrees, or asks the local queue thread to for the local machine
+   ([scratch and caches](studies.md#scratch-and-caches)).
 
 Read an archived file with `git show <commit>:<path>`, using the commit in `archive/INDEX.md`.
 
@@ -238,8 +241,8 @@ and lands it through a plans PR in the same step that changes any of its lines
 - **State:** the phase and what the row waits on, in two to four sentences;
 - **Branches:** each branch with commits, as `` `branch` @ <sha> ``, all pushed;
 - **Open PRs:** each one with its CI state;
-- **Running jobs:** where each one runs, its command or queue row, and where its output and
-  checkpoints are pushed;
+- **Running jobs:** where each one runs, its command or queue row, where its output and
+  checkpoints are pushed, and a `Scratch:` line naming its folders outside the repo;
 - **Open decisions:** cards or questions waiting on Eric, and the default being worked on;
 - **Next step:** the first concrete action a fresh agent takes.
 

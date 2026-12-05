@@ -49,7 +49,8 @@ Machine: 4 vCPU and 16 GB RAM. A foreground command stops at 10 minutes, so run 
 the background with its output redirected to a file, then check its exit status. Do not pipe a run
 into tail or head: the pipe reports tail's exit status and hides a traceback.
 {EXTRA_LIMITS}
-Scratch files go under {SCRATCH}. Delete them at the end unless your report cites them.
+Scratch files go under {SCRATCH}, never under /mnt/project-files. Delete them before you return
+unless your report cites them.
 </environment>
 
 <boundaries>
@@ -464,6 +465,8 @@ Before you add the row, confirm each of these:
 Then add one row to TRACKER.md "## Study queue":
 | {N} | {ROW} / {STUDY} | {BRANCH} @ {SHA} | {FULL COMMAND with --jobs, --reference-jobs, --cache, and thread env vars} | {CPU-HOURS} | {WHERE THE READING LIVES}; design review: rows/{ROW}/design-review.md | queued |
 
+Name the run's folders outside the repo (--output, --cache, the driver's run scratch) in a
+"Scratch:" line in rows/{ROW}/progress.md, so the queue thread and close-row can delete them.
 In the command cell, say what the local queue thread does on failure: stop, record the error and log
 path in the status cell, and do not edit artifacts or ledgers by hand.
 ```
