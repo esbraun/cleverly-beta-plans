@@ -212,3 +212,10 @@ One dated entry per step, newest last.
 - **Next step.** Part C (`plan-C.md` rev C4) on a fresh row branch from main.
 - 2026-12-05: CI fixes on #1003: reviewed-reader and seeding-site allow-list entries, grid row order, `SENSITIVITY_NOT_BOUND_ENDS`, and a real fix: a blip projection's nuisance row read each node fit's weights in the node's own family; now the projection's one family. **Part B merged** (cleverly-tmle #1003, 7fec4e78). Runner branches `claude/x132-partb-run(-ckpt)`, `claude/x132-partb-p0(-ckpt)`, `claude/x132-partb-slope` are idle and can be pruned.
 - 2026-12-05: Implementation review (Opus): one major bug fixed (tmle c954e3ab63): competing members and the cumulative member's competing steps were dropped on an eliminating fit with no loss to follow-up; witness added. Also a clustered cross-unit variance witness (helper `cluster_cross_products`), one-node fits no longer test the cumulative member twice, docs range corrected. The declared laws all censor at every node, so the results are unaffected. Part B tmle PR #1003 opened.
+
+### Handoff (2026-12-05, Part C families in progress)
+
+- **State.** Part C families PR in progress on tmle `claude/project-thread-nzzhpp` (from main 7fec4e78). Done and pushed: 2.7 effect-modification routing and the ranking redirect (b60ebb2195); 2.5 augmented-trial members with the `atmle.py` division pin (7013ef9774); 2.1 mediation members, static and incremental, the h-g compatibility member on its chi-square sandwich reference, exact-law witnesses and the R-C3 divisor pin (3c98038af6). Shared assembly: `_weight_calibration.assemble`; family readings cached as `diagnostics.family_weight_calibration` (`_weight_families.py`).
+- **Running jobs.** None.
+- **Open decisions.** None.
+- **Next step.** 2.2 continuous survival (streamed censoring steps in `survival/engine.py`, cumulative member, skip and endpoint redraws), then 2.3 bands, 2.4 continuous longitudinal, docs (plan section 6), implementation review, P0-C.
