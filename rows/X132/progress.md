@@ -186,3 +186,11 @@ One dated entry per step, newest last.
 - **Running jobs.** None.
 - **Open decisions.** None (Eric chose separate families).
 - **Next step.** Declared study `inverse-weight-calibration-longitudinal` (plan B 5.3): module, sizing by Part A's rule on the P0-B rates, design review, brief.
+- 2026-12-05: Declared study module, properties, run and design tests on tmle row branch (d331d8cb1b). Bug fixed on the way (b93b192e16): over-time balance bands on clustered fits and above the work cap printed bands from an uncalibrated normal reference; they now print SEs only (`NORMAL_UNCALIBRATED`). Tail cells became one-sided ceilings at 1.5 alpha'. Probes 2, 4, 5, 6 on own streams (`probe-B/`). Sizing product 0.953; about 65-95 CPU-h. Declaration `declared-B.md` rev 1.
+
+### Handoff (2026-12-05, declaration written)
+
+- **State.** Declared study on tmle `claude/project-thread-nzzhpp` at d331d8cb1b, `DECLARATION_PENDING` set. Declaration `declared-B.md`.
+- **Running jobs.** The study design review (agent in the row thread), writing `study-review-declared-B.md`.
+- **Open decisions.** None.
+- **Next step.** Fix the review's findings, clear `DECLARATION_PENDING`, write `brief-declared-B.md` (cloud, four runners), ask the coordinator for runners. After the run: register, docs page, registry entry, grid rows, then Part B's tmle PR; then Part C.
