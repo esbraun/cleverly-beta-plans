@@ -178,3 +178,11 @@ One dated entry per step, newest last.
 - **Next step.** While P0-B runs: the X130 `__slope` regeneration brief (longitudinal history and slope keys; families L1 history keys) with its design review. After P0-B: read the summary, write the declaration (plan B 5.3) and its brief; then Part C on the same branch.
 - 2026-12-04: X130 `__slope` regeneration by targeted rerun (tmle `tests/studies/evidence/family_regen.py`, plan `tests/canonical/family-regen-plan.json`, fd8e13af6a): replaces 5,400 longitudinal history/slope keys and 600 families L1 history keys, about 3.3 CPU-h instead of two full reruns (about 130 CPU-h). Study design review `study-review-family-regen.md` (fix first: B1 moved cells unreplayed; S1-S8) fixed. Brief `brief-slope-regen-B.md`. Open for the row thread after install: regenerate the two method-evidence pages and fix the longitudinal page's K3 prose (review S9).
 - 2026-12-04 18:59Z: Eric chose "Separate families" on the family card; plans B and C stand as written (no change).
+- 2026-12-05: P0-B done (runners A-D; tmle `claude/x132-partb-p0` fea5083891). All six gates pass; decisions d = -2, c = -2, per-node members (pooled fails size). Reading `p0b-reading.md`. Slope rerun installed on the row branch (tmle 89582b3b2a, pages 116d620749; no verdict changed).
+
+### Handoff (2026-12-05, P0-B read)
+
+- **State.** Part B code, P0-B harness and the X130 slope rerun on tmle `claude/project-thread-nzzhpp`; P0-B results on `claude/x132-partb-p0` (to merge into the row branch with the declaration).
+- **Running jobs.** None.
+- **Open decisions.** None (Eric chose separate families).
+- **Next step.** Declared study `inverse-weight-calibration-longitudinal` (plan B 5.3): module, sizing by Part A's rule on the P0-B rates, design review, brief.
