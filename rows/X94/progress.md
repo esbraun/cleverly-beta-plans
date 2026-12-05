@@ -20,3 +20,33 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 14:01Z: shard 1 (draws 0-119) done on `claude/x94-sd-pilot-1` at faf1cd1f (7.8 h wall, ~31 CPU-h). 120 draws in full. Draw 73: every poly2 stack arm (JS, KS, JS0, XS1-3) failed with "quasibinomial IRLS did not converge" in the harness GLM; JSn failed on draw 76. A gated-arm failure: diagnosing (capturing the failing fit on draw 73); candidate fix is the GLM's existing opt-in `numerical_separation=True` for the declared library, which changes only fits that raised, applied before the extension and primary. Shard 2 still running.
 - 14:12Z: shard 2 done; all four merged on cleverly-tmle at d5c29da4f; reading in `sd-pilot-reading.md` (status extend; JS bias 0.10-0.21 SD, a learner remainder; JS0 and KS unbiased).
 - Draw 73 diagnosed: undamped IRLS cycling from the intercept start (maximum exists). Fix: opt-in `step_halving` in `tests/studies/fractional_glm.py`, S-d's libraries opt in, fixture + tests (cleverly-tmle 18a683841). Extension brief `runner-brief-sd-ext.md` (six shards, `claude/x94-sd-ext-1..6`, ~320 CPU-h) sent to coordinator.
+- 2026-12-03 00:50Z: extension runners hit cloud VM restarts about every 30 min (shards 1, 3, 4), killing 2.7 h parts. Added `--chunk` (parts of a divisor of 40; resume skips windows a finished part holds; draws seeded one by one, so no row changes) at cleverly-tmle 3cc13a0d7; told all six shards to merge it and relaunch with `--chunk 4`. Merging the extension: parts of 40 and of 4 load together (`load_rows`).
+- 03:06Z: extension shard 2 (600-799) done on `claude/x94-sd-ext-2` at 000c37e8 (four 40-draw parts, ten 4-draw parts).
+- 05:50Z: extension shard 6 (1400-1599) done on `claude/x94-sd-ext-6` at 65fe5cb7.
+- 06:50Z: extension shard 5 (1200-1399) done on `claude/x94-sd-ext-5` at 45c7b34f. Waiting on shards 1, 3, 4.
+- 07:08Z: extension shard 1 (400-599) done on `claude/x94-sd-ext-1` at a290426f. Waiting on shards 3, 4.
+- 08:12Z: extension shard 3 (800-999) done on `claude/x94-sd-ext-3` at dc2f06e0. Waiting on shard 4 (1000-1199).
+- 2026-12-03: 1,600-draw reading "diagnose" (no defect); decision card to Eric pending (recommended: improve the blend first). Plan D2 (`plan-d2-draft.md` rev 2.1: targeting within bins of logit pi-hat, H-lin, isotonic g) reviewed twice ("proceed to screen"), sources read first-hand (`sources-d2.md`). Screen harness at cleverly-tmle 2a0cedeca (`tests/studies/deep_ltmle_stack_screen.py`, replay controls exact). Stage A brief `runner-brief-sd2-stageA.md` sent to coordinator.
+- 16:19Z: Eric chose "Improve the blend first" (after a misclicked card). Stage A screen proceeds.
+- 16:26Z Eric: finish this row, don't pick up a new row after it (usage).
+- 2026-12-04 03:33Z: D2 stage A done (runner plans branch `claude/x94-sd2-stageA` b6efac2a, copied to `screen-d2/stageA/`). No survivor (`screen-d2/stageA-reading.md`): H-lin, H2 and H4 do not reduce the bias, ISO helps only at t3. Plan fallback: S-d primary with JS's bias as a limit (~640 CPU-h at 3,600 draws). Eric's cost call is on a card (options: primary with the bias as a limit; register the 1,600-draw pilot as measured, no primary; drop the opt-in). Stage B not run.
+- 2026-12-04 15:16Z: Eric chose "Run primary, bias as a limit". Declaration `sd-declaration.md` rev 1 (R 3,600 property draws + 1,000 table fits, ~820 CPU-h; KS gated; JS gated with pre-declared red readings: conservative SE and learner-remainder bias, owner X94). Next: design review, properties module + regenerate driver (cleverly-tmle branch), smoke, runner brief.
+- 2026-12-04 16:00Z: declaration rev 2 (design review NOT READY → fixed; re-review READY WITH FIXES → R1-R5 fixed). Run code at cleverly-tmle 15d90db5c5 (`deep_ltmle_stack_properties.py`, `tests/canonical/deep_ltmle_stack/regenerate.py`). Runner brief `runner-brief-sd-primary.md` drafted (12 shards, COMMIT placeholder until the two-shard smoke + merge passes). Waiting on Eric's card: conservative SE reading + ~950 CPU-h.
+- 16:15Z: switched the record to `reporting` before the run (expected no-defect JS reds; gated would refuse to publish). Two-shard smoke (n 600, 2 draws) at cleverly-tmle 336ce617d3: both shards complete, merge wrote the artifacts and manifest; the property summary, bias and calibration readings and the shift check run on the smoke's real checkpoints. Brief final at that commit; sent to the coordinator once Eric answers the conservative-reading card.
+- 18:59Z: Eric chose "Yes, conservative reading" (~950 CPU-h). Brief sent to the coordinator for twelve runner threads.
+- 2026-12-05 12:10Z: shard 5 done (claude/x94-sd-results-5 3f9bfc0f, 17 h, 1 restart; py 3.13.14 numpy 2.5.4 scipy 1.18.1 pandas 3.1.1 sklearn 1.9.1).
+- 12:51Z: shard 1 done (claude/x94-sd-results-1 abad7aab, no restarts, same versions).
+- 13:00Z: shard 6 done (claude/x94-sd-results-6 253617cc; 2784 keys = 84 table fits, expected for blocks of 1,000/12).
+- 13:51Z: shard 11 done (claude/x94-sd-results-11 79d4297a, 2 restarts).
+- 14:02Z: shard 4 done (claude/x94-sd-results-4 4fed7ecc, no restarts).
+- 14:05Z: shard 3 done (claude/x94-sd-results-3 233fc49d, 1 restart; stale .started markers to ignore at merge).
+- 14:16Z: shard 2 done (claude/x94-sd-results-2 af6bb60b, 1 restart).
+- 14:17Z: shard 8 done (claude/x94-sd-results-8 508b29eb, no restarts).
+- 14:51Z: shard 10 done (claude/x94-sd-results-10 88ac5b27, no restarts).
+- 15:13Z: shard 7 done (claude/x94-sd-results-7 b73aa5af, no restarts; stale .started markers). Remaining: 9, 12.
+
+## Handoff (2026-12-05 15:20Z, paused by Eric for usage)
+- State: S-d primary running at cleverly-tmle 336ce617d3 (branch claude/project-thread-icanou, pushed, clean). Shards 1-8, 10, 11 done; 9 and 12 running. Each result is on cleverly-tmle `claude/x94-sd-results-<k>` under `sd-run/shard-<k>/` (some hold stale primary `*.started` markers; drop them before merging).
+- Next (only work allowed until Eric lifts the pause): when 9 and 12 report, check out 336ce617d3, fetch the twelve results branches, and run `python tests/canonical/deep_ltmle_stack/regenerate.py --merge <12 dirs> --output <scratch>` with `uv sync --frozen --extra dev --extra torch` and thread vars at 1. Then read properties.csv per `sd-declaration.md` section 4/4a (calibration_reading, bias_reading, remainder_agreement, shift_failures). Commit the artifacts to tests/canonical/deep_ltmle_stack/ and register.
+- Paused (not started): the method-evidence page, the support row leaving experimental, the cleverly-tmle PR, and plans PR #1311's merge (green; needs Eric).
+- Open decisions: none.
