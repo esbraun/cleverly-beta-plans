@@ -50,3 +50,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - Next (only work allowed until Eric lifts the pause): when 9 and 12 report, check out 336ce617d3, fetch the twelve results branches, and run `python tests/canonical/deep_ltmle_stack/regenerate.py --merge <12 dirs> --output <scratch>` with `uv sync --frozen --extra dev --extra torch` and thread vars at 1. Then read properties.csv per `sd-declaration.md` section 4/4a (calibration_reading, bias_reading, remainder_agreement, shift_failures). Commit the artifacts to tests/canonical/deep_ltmle_stack/ and register.
 - Paused (not started): the method-evidence page, the support row leaving experimental, the cleverly-tmle PR, and plans PR #1311's merge (green; needs Eric).
 - Open decisions: none.
+- 15:58Z: shard 12 done (claude/x94-sd-results-12 324cf0c7, no restarts). Remaining: 9.
