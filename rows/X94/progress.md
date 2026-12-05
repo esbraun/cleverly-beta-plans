@@ -37,3 +37,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - 2026-12-05 12:10Z: shard 5 done (claude/x94-sd-results-5 3f9bfc0f, 17 h, 1 restart; py 3.13.14 numpy 2.5.4 scipy 1.18.1 pandas 3.1.1 sklearn 1.9.1).
 - 12:51Z: shard 1 done (claude/x94-sd-results-1 abad7aab, no restarts, same versions).
 - 13:00Z: shard 6 done (claude/x94-sd-results-6 253617cc; 2784 keys = 84 table fits, expected for blocks of 1,000/12).
+- 13:51Z: shard 11 done (claude/x94-sd-results-11 79d4297a, 2 restarts).
