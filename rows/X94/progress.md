@@ -51,3 +51,4 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - Paused (not started): the method-evidence page, the support row leaving experimental, the cleverly-tmle PR, and plans PR #1311's merge (green; needs Eric).
 - Open decisions: none.
 - 15:58Z: shard 12 done (claude/x94-sd-results-12 324cf0c7, no restarts). Remaining: 9.
+- 2026-12-05 16:50Z: shard 9 done; all 12 merged in the declared form; artifacts at cleverly-tmle 04b9844fd6. Reading `sd-primary-reading.md`: registers (KS green, XS1 and shifts hold; JS conservative on risk_always_t3/t5, bias limit on ate_t5 0.218 SD). Next after the pause: red-cell owner rows, evidence page, support row, cleverly-tmle PR (listed in the reading).
