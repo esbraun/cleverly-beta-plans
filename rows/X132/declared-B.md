@@ -96,7 +96,7 @@ under the old exact-cell rule). The design test recomputes the product from `PIL
 | O-LB5 | 7,200 | -0.0021 | probe 4, 2,000 |
 | O-LB6 | 3,600 | -0.0011 | P0-B, 2,000 |
 | O-LBC | 14,400 | -0.0004 | probe 7, 4,000 (family-wise 171, members 0.044 to 0.055) |
-| O-LB5c | 3,600 | -0.0010 | probe 7, 2,000 (competing members 0.041 to 0.046 at 1,701) |
+| O-LB5c | 3,600 | -0.0010 | probe 7, 2,000 (competing members 0.048 to 0.054 at 1,701) |
 | O-IPSI | 7,200 | -0.0013 | probes 4 and 6, 4,000 |
 | O-LB3s | 1,000 | reading | |
 | T-LB0 / T-LB3 | 34,000 / 30,000 | -0.0105 / -0.0131 | P0-B, 57,500 each |
