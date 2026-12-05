@@ -207,7 +207,8 @@ One dated entry per step, newest last.
 ### Handoff (2026-12-05, study registered)
 
 - **State.** Part B code, study results and registration on tmle `claude/project-thread-nzzhpp` at d2678f4f72. Runner branches `claude/x132-partb-run(-ckpt)` and `claude/x132-partb-p0(-ckpt)` are idle (merged or read) and can be pruned.
-- **Running jobs.** CI on Part B's tmle PR #1003.
+- **Running jobs.** None.
 - **Open decisions.** None.
-- **Next step.** Merge #1003 when CI is green, tell the coordinator; then Part C (`plan-C.md` rev C4) on a fresh row branch from main.
+- **Next step.** Part C (`plan-C.md` rev C4) on a fresh row branch from main.
+- 2026-12-05: CI fixes on #1003: reviewed-reader and seeding-site allow-list entries, grid row order, `SENSITIVITY_NOT_BOUND_ENDS`, and a real fix: a blip projection's nuisance row read each node fit's weights in the node's own family; now the projection's one family. **Part B merged** (cleverly-tmle #1003, 7fec4e78). Runner branches `claude/x132-partb-run(-ckpt)`, `claude/x132-partb-p0(-ckpt)`, `claude/x132-partb-slope` are idle and can be pruned.
 - 2026-12-05: Implementation review (Opus): one major bug fixed (tmle c954e3ab63): competing members and the cumulative member's competing steps were dropped on an eliminating fit with no loss to follow-up; witness added. Also a clustered cross-unit variance witness (helper `cluster_cross_products`), one-node fits no longer test the cumulative member twice, docs range corrected. The declared laws all censor at every node, so the results are unaffected. Part B tmle PR #1003 opened.
