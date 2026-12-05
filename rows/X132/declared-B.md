@@ -1,16 +1,14 @@
 # X132 Part B: declaration of `inverse-weight-calibration-longitudinal`
 
-Rev 2, 2026-12-05 (rev 1 reviewed in `study-review-declared-B.md`; remediation in section 7).
-Material: tmle `claude/project-thread-nzzhpp` (rev 1 at `d331d8cb1b`; rev 2 at the head named in
-section 7):
-`tests/studies/inverse_weight_calibration_longitudinal.py` (module docstring holds the group
-table), `inverse_weight_calibration_longitudinal_properties.py`,
+Rev 2.1, 2026-12-05 (rev 1 reviewed in `study-review-declared-B.md`, remediated in section 7;
+rev 2 cleared by `study-review-declared-B-2.md`, "run as is"). Declared at tmle
+`claude/project-thread-nzzhpp` `07893b522a`: `tests/studies/inverse_weight_calibration_longitudinal.py`
+(module docstring holds the group table), `inverse_weight_calibration_longitudinal_properties.py`,
 `tests/canonical/inverse_weight_calibration_longitudinal/regenerate.py`,
-`tests/unit/test_inverse_weight_calibration_longitudinal_design.py` (26 pass),
-`_inverse_weight_longitudinal_laws.py` (LB5c added). Pilot inputs: P0-B (`p0b-reading.md`, tmle
-`claude/x132-partb-p0` fea5083891) and four probes on their own streams (`probe-B/`).
-`DECLARATION_PENDING` is still set: a declared run is refused until the study design review
-clears it.
+`tests/unit/test_inverse_weight_calibration_longitudinal_design.py` (27 pass),
+`_inverse_weight_longitudinal_laws.py` (LB5c and LBC added). Pilot inputs: P0-B (`p0b-reading.md`,
+tmle `claude/x132-partb-p0` fea5083891), five probes and one diagnosis on their own streams
+(`probe-B/`). `DECLARATION_PENDING` is cleared. Runner brief: `brief-declared-B.md`.
 
 ## 1. What changed since plan B 5.3
 
@@ -88,7 +86,8 @@ Each gated cell's pass probability is averaged over the Jeffreys posterior of it
 over every gated cell must reach 0.95; counts are multiples of 400 (or 1,000), gated groups at
 least 1,000. A greedy allocation by log-gain per measured CPU-second (`probe-B/sizing.py`,
 inputs `probe-B/pilot.json` from `probe-B/pilot_counts.py`) reaches **0.9506** (rev 1: 0.953
-under the old exact-cell rule). The design test recomputes the product from `PILOT`.
+under the old exact-cell rule); rev 2.1 raises B-LB0 and B-LB3 to 2,000 each (repeat review
+finding 2), **0.9626**. The design test recomputes the product from `PILOT`.
 
 | group | count | log-term | pilot behind it |
 | --- | --- | --- | --- |
@@ -96,7 +95,7 @@ under the old exact-cell rule). The design test recomputes the product from `PIL
 | O-LB5 | 7,200 | -0.0021 | probe 4, 2,000 |
 | O-LB6 | 3,600 | -0.0011 | P0-B, 2,000 |
 | O-LBC | 14,400 | -0.0004 | probe 7, 4,000 (family-wise 171, members 0.044 to 0.055) |
-| O-LB5c | 3,600 | -0.0010 | probe 7, 2,000 (competing members 0.048 to 0.054 at 1,701) |
+| O-LB5c | 3,600 | -0.0010 | probe 7, 2,000 (competing members 0.048 to 0.054) |
 | O-IPSI | 7,200 | -0.0013 | probes 4 and 6, 4,000 |
 | O-LB3s | 1,000 | reading | |
 | T-LB0 / T-LB3 | 34,000 / 30,000 | -0.0105 / -0.0131 | P0-B, 57,500 each |
@@ -105,7 +104,7 @@ under the old exact-cell rule). The design test recomputes the product from `PIL
 | F-LB5c | 1,000 | -0.0009 | probe 7, 3/400 |
 | F-IPSI | 1,000 | -0.0002 | probes 2 and 5, 3/460 |
 | D-IPSI (n = 4000) | 2,400 | -0.0049 | probes 4-5, 229/260 |
-| B-LB0 / B-LB3 | 1,600 / 1,200 | -0.0061 / -0.0082 | P0-B, 24/500, 18/500 |
+| B-LB0 / B-LB3 | 2,000 / 2,000 (rev 2: 1,600 / 1,200) | -0.0014 / -0.0004 | P0-B, 24/500, 18/500 |
 | B-F-LB0 | 1,000 | -0.0001 | probe 7, 6/400 |
 | B-LB1 | 1,000 | -0.0001 | probe 2, 40/40 |
 | B-LBC | 400 | reading | |
@@ -115,10 +114,10 @@ row; no verdict reads it).
 
 ## 4. Budget
 
-122,800 property fits plus 1,000 primary fits. Per-key times from the smoke (`probe-B/smoke.py`,
-run under contention, so about 1.5 times slow) give 106 CPU-h, so about 70 to 105. The balance
-groups are 53 of it (about 40 s a key: randomization redraws at every node); the tail groups 28.
-Cloud, four runners, sharded by `--shard i/4` (each shard holds a contiguous block of every
+124,000 property fits plus 1,000 primary fits (rev 2.1). Per-key times from the smoke (`probe-B/smoke.py`,
+run under contention, so about 1.5 times slow) give 120 CPU-h, so about 80 to 120. The balance
+groups are 67 of it (about 40 s a key: randomization redraws at every node); the tail groups 28.
+Cloud, six runners, sharded by `--shard i/6` (each shard holds a contiguous block of every
 group).
 
 ## 5. Probes (own streams, never read by the declared run)
@@ -162,4 +161,12 @@ Code at tmle `c55a878680` (fixes 18eb283718, sizing c55a878680). Design test 27 
 | 8 Nit: readings counted unreadable fits as hits | Readings count readable hits only (`counts`, design test). |
 | 9 Nit: shared probe seeds | Noted in 5. |
 | 10 Nit: B-LBC seed | Passes `balance_seed`. |
+
+## 8. Repeat review (`study-review-declared-B-2.md`, run as is)
+
+Minor and nit findings, applied at `07893b522a`: B-LB0 and B-LB3 to 2,000 (finding 2); the group
+table says S-LB5c's family-wise cell is read at the fit's family, 29, slopes included (finding 1,
+the docs say it too); `gates.csv` records each cell's readable count (finding 5); the diagnosis
+stream joins `PROBE_STREAMS` (finding 7); this header (finding 6). Finding 3 (S-LB5c
+treatment[3]'s high pilot count) is a note for the reading; findings 4 and 8 need no change.
 

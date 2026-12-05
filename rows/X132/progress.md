@@ -194,3 +194,11 @@ One dated entry per step, newest last.
 - **Running jobs.** The study design review (agent in the row thread), writing `study-review-declared-B.md`.
 - **Open decisions.** None.
 - **Next step.** Fix the review's findings, clear `DECLARATION_PENDING`, write `brief-declared-B.md` (cloud, four runners), ask the coordinator for runners. After the run: register, docs page, registry entry, grid rows, then Part B's tmle PR; then Part C.
+- 2026-12-05: Study review B (`study-review-declared-B.md`, fix first: 4 major) remediated: LBC law has a cluster intercept in the treatment law (marginal oracle), O-LB5c gates the competing members on the true factor (the member is at size there, 0.047-0.055; the learned full-history score had overfitted), F-LB5c's competing learner reads `L_t`, `A_t`, conditioned-posterior sizing, B-F-LB0 added. Probe 7 and the diagnosis in `probe-B/`. Repeat review (`study-review-declared-B-2.md`): run as is; minors applied. Declared at tmle 07893b522a, product 0.9626, about 80-120 CPU-h, six cloud runners (`brief-declared-B.md`).
+
+### Handoff (2026-12-05, declared run ready)
+
+- **State.** Declared study on tmle `claude/project-thread-nzzhpp` at 07893b522a, `DECLARATION_PENDING` cleared. Declaration `declared-B.md` rev 2.1; brief `brief-declared-B.md`.
+- **Running jobs.** Six runners once the coordinator starts them (branches `claude/x132-partb-run`, `claude/x132-partb-run-ckpt`).
+- **Open decisions.** None.
+- **Next step.** After the merge: read `gates.csv`, register the study (registry entry, method-evidence page `inverse-weight-calibration-longitudinal.md`, grid rows), docs notes from the reviews (S-LB5c family 29; D-IPSI detection is the family's, not the tilt member's; cite the clustered normal-band rate only; T cells' rate over alpha'), then Part B's tmle PR; then Part C.
