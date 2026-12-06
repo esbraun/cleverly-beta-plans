@@ -11,7 +11,9 @@ columns, `design_bytes` 285 MB; the frame is 59 MB with categorical columns). Cl
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | R0 | L0 | 122.6 MB | 2.07 | 4.9 s | 1.4 s | 366 MB (1.3 designs) | 1.25 GB | 1.29 GB |
 | R0, `keep_learners=True` | L0 | 122.6 MB | 2.07 | 5.0 s | 1.4 s | 366 MB | 1.25 GB | 1.29 GB |
-| R1, `keep_learners=True` | L1 | see below | | | | | | |
+| R1, `keep_learners=True` | L1 | 129.3 MB | 2.18 | 5.2 s | 1.6 s | 436 MB (1.5 designs) | 1.72 GB | 2.01 GB (with the loader child) |
+
+R1 fit: 194 s warm (one warm repeat; learner 187 s, overhead 6.7 s), so the default point route with CatBoost is usable. The kept CatBoost fold learners add 6.7 MB to the file.
 
 Reading: **reproduced at this size.** The artifact holds the input frame about twice (the file is
 2.07 frames; the exploratory pre-harness run with an all-float 82 MB frame gave 163.5 MB, 2.00

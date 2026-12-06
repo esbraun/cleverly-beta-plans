@@ -60,7 +60,7 @@ none to X148.
 
 ## C6 Scale
 
-Harness cells: see [the X136 evidence file](../X136/audit-evidence-X148.md) (R0 default and kept learners done; R1 with CatBoost and kept learners running). The plain-`dev`-venv L0 rerun is not applicable: save size and load peak do not depend on the `study` extra's NumPy and pandas caps. Exploratory pre-harness reading, linear learners on
+Harness cells: see [the X136 evidence file](../X136/audit-evidence-X148.md) (R0 default, R0 and R1 with kept learners; no threshold breached). The plain-`dev`-venv L0 rerun is not applicable: save size and load peak do not depend on the `study` extra's NumPy and pandas caps. Exploratory pre-harness reading, linear learners on
 all 100 columns, 4 cores: at n = 100,000, p = 100 the frame is 81.6 MB, `save()` writes 163.5 MB
 (2.0 copies: `result.data` and the study's source frame each pickle at about 82 MB, uncompressible
 floats) in 6.4 s, and `load()` takes 1.3 s with a 0.50 GB process peak. This reproduces X136's
