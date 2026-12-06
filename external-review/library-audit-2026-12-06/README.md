@@ -1,6 +1,6 @@
 # Adversarial library audit, 2026-12-06
 
-Rev 7, 2026-12-06
+Rev 8, 2026-12-06
 
 Eric asked (2026-12-06 19:59Z) for a broad, adversarial sweep of everything cleverly-tmle ships:
 each estimator, refutation, sensitivity analysis and plot. The sweep finds (1) functionality that
@@ -66,24 +66,23 @@ row.
 - Exact identities with oracle nuisances: X145 provides oracle learners that compute the true
   regressions from X. With them, the estimate equals the closed form computed by hand in the
   probe, and the targeted fit solves its efficient-score equation to the promised tolerance.
-- TMLE against one-step on the same nuisances, on a correctness ladder of its own (n = 1k, 4k,
-  16k, 64k; 50 replicates per n; oracle learners): both oracle nuisances are perturbed smoothly
-  and deterministically by a fixed function times n^-0.4 on the link scale, so the difference is
-  second order (slope -0.8 or steeper) and |TMLE - one-step| / SE falls like n^-0.3. The
-  perturbation's amplitude is set so that the plug-in's first-order bias at n = 64k is about 3
-  times the one-step SE, with a nonzero bias in each arm; a skipped or wrong fluctuation then
-  leaves a first-order difference with slope about -0.4. The check fits the slope of log median
-  |TMLE - one-step| against log n, with its Monte Carlo SE from a bootstrap over replicates, and
-  fails when the slope is above -0.6. Two deliberate-mutation controls run the same ladder: the
-  fluctuation skipped (TMLE equal to the initial plug-in), and the control-arm term's sign
-  flipped in the clever covariate (A/g + (1-A)/(1-g)), which changes the solved score (a sign flip
-  of the whole covariate only reparametrises the submodel and cannot fail). Both must fail, and
-  their slopes are recorded beside the real one. The run is inconclusive, not passing, when -0.6
-  lies within 3 bootstrap SE of the real slope or of either control's (asymptotic; never judged
-  at one n).
-  Both estimators use the same bounded propensity. With L0 or L1 on either nuisance the difference is
-  reported, not judged: a misspecified nuisance gives the two estimators different limits or
-  influence functions, so the ratio does not shrink.
+- TMLE against one-step on the same nuisances, with converging nuisances only, on a correctness
+  ladder of its own (asymptotic; never judged at one n). X145 builds this check once for every
+  row, and its design passes a statistical review before any row relies on it. Requirements: the
+  difference must be second order under correct code; at least two deliberate-mutation controls
+  that change the solved score (the fluctuation skipped; the control-arm term's sign flipped in
+  the clever covariate) must leave a first-order difference and fail; the margins between the
+  fail line and both the expected and the control slopes are stated and are at least 3 Monte
+  Carlo SE; a control that passes invalidates the harness, a clear real failure stays a failure,
+  and a result inside the band is inconclusive, never a pass. Starting design from plan reviews 2
+  to 7: both oracle nuisances perturbed by a fixed smooth function times n^-0.4 on the link scale,
+  the outcome perturbation in opposite directions in the two arms (so the flipped control's
+  first-order difference cannot cancel), amplitude about 3 one-step SE of plug-in bias at
+  n = 64k; ladder 1k, 4k, 16k, 64k with 200 replicates; the slope of log median
+  |TMLE - one-step| against log n, bootstrap SE over replicates, fail line -0.6 (expected -0.8
+  or steeper; controls about -0.4); the same bounded propensity in both estimators. With L0 or
+  L1 on either nuisance the difference is reported, not judged: a misspecified nuisance gives the
+  two estimators different limits or influence functions, so the ratio does not shrink.
 - Invariances (exact) run only where they hold: explicit folds keyed to unit ids and permuted with
   the rows, and the deterministic L0 or oracle learner, never CatBoost (column-order and
   scale-sensitive). Row order, column order, a non-default pandas index, arm relabeling,

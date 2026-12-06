@@ -53,3 +53,18 @@ Major: flipping the whole clever covariate only reparametrises the submodel, so 
 cannot fail. Adopted in rev 7: the control flips the control-arm term only, with a nonzero bias
 in each arm. Minors adopted: amplitude "about 3" one-step SE at 64k; the run is inconclusive when
 -0.6 lies within 3 bootstrap SE of any fitted slope.
+
+## Review 7 (narrow, rev 7 `385ce85`)
+
+Verdict: amend then implement. M1 (major): with arm-symmetric perturbations the sign-flip
+control's first-order difference can cancel even when both arm biases are nonzero; fix: perturb
+the arms in opposite directions. M2 (major): at 50 replicates the 3-SE inconclusive band makes
+correct code inconclusive about one run in five; fix: 200 replicates. Minors: a passing control
+invalidates the harness; a clear real failure stays a failure.
+
+Remediation (rev 8): reviews 2 to 7 each refined this one probe design. Rev 8 keeps the
+requirements in C2 (converging nuisances, controls that change the solved score and must fail,
+stated margins of at least 3 MC SE on both sides, the decision rule including both minors) and
+moves the exact design to X145, which builds the check once for every row and has it
+statistically reviewed before use. Reviews 2 to 7's design (opposite-direction arm perturbation,
+200 replicates, fail line -0.6) is recorded in C2 as X145's starting design.
