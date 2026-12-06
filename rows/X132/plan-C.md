@@ -558,7 +558,14 @@ P-ok-CS, P-gSL-CS, P-gdrop-CS (law CS); the moved cells are their `__slope` cell
 witnesses (99 keys) follow the stage B rule and now include law L1's replaced keys, which must
 replay stage B's rows. Recomputed printed columns: `c_m1_slope_rate_hdrop`, `c_m1_h_error`,
 `c_m1_pseudo`, `c_m1_ok_count`, `c_s1_slope_rate_gdrop`, `c_s1_errors`, `c_s1_ok_count`,
-`labels`, `family`, `rules`; of those, the slope and pseudo-slope flag rates may move. The
+`labels`, `family`, `rules`. Every committed S and CS slope flag is 0 (and every pseudo-slope
+count), and a larger family can only clear a flag, so the rows, `properties.csv` and
+`printed.csv` are expected to come back unchanged; the run's outputs are the replay, the sidecar
+(each slope at the new family) and the record (study review `study-review-family-regen-C.md`).
+The carried `c_m1_ratio`, `c_s1_ratio` and P-ok-M's `c_m2_se_ratio` entries read the replaced
+keys' samples and are recomputed and held to the committed entries; the witnesses that stage B
+replaced are held to stage B's sidecar numerically. The run uses the code P0-C's decisions
+leave, re-smoked there, on a full clone so the record's audit range resolves. The
 replay, the old-family flag check (old family: the slopes alone, as neither law had members
 before Part C) and the splice are stage B's. The manifest moves stage B's composite entry to
 `composite_history` and names stage C's record (`family_regen/record-C.json`) and sidecar
@@ -647,6 +654,12 @@ Eric's card and applies here the same way.
 | S2 timing step hazard | `timing_record` records it |
 | S3 per-row rate at `0.05/m` | recorded |
 | nits | chi-square `None` counted as `_member_rate` does; survival skip-redraw decision dropped (its gates are stop gates); two-law and stop-path tests; brief runs timing first |
+
+## Study review of the stage C regeneration
+
+Verdict queue after fixes (`study-review-family-regen-C.md`), no blocker. S1 wording above; S2
+earlier-sidecar comparison and S5 replayed entries in `family_regen.py`; S3 and S4 in the run's
+brief; S6 (the method-evidence page names stage C) at registration; nits N1-N3 fixed, N4 kept.
 
 ## Study review P0-C-3
 
