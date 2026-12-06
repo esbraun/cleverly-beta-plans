@@ -58,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     p_fuzz.add_argument("--n", type=int, default=600)
     p_fuzz.add_argument("--only", default=None, help="comma-separated case names")
     p_fuzz.add_argument("--timeout", type=int, default=120, help="seconds per attempt")
+    p_fuzz.add_argument("--memory-gb", type=float, default=10.0, help="address-space cap (0: none)")
 
     p_one = sub.add_parser("onestep", help="TMLE against one-step ladder (needs its design review)")
     p_one.add_argument("--out", required=True)
@@ -97,7 +98,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "fuzz":
         from harness.fuzzer import main as fuzz_main
 
-        return fuzz_main(args.out, args.n, args.only.split(",") if args.only else None, args.timeout)
+        return fuzz_main(args.out, args.n, args.only.split(",") if args.only else None, args.timeout,
+                         args.memory_gb)
     if args.command == "crosscheck":
         from harness.support_crosscheck import main as cross_main
 

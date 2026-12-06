@@ -151,7 +151,7 @@ Reviewed twice (X145, 12-06). A retry after a refusal that blames the harness's 
 set (the library's exact refusal texts only) is listed as such in `fuzz.md`.
 
 ```bash
-$PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120]
+$PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120] [--memory-gb 10]
 ```
 
 Every case (a law and its design) x every estimand it can state x every method

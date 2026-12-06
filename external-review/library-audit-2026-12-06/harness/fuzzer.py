@@ -683,8 +683,18 @@ def render(records: list[dict[str, Any]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 120) -> int:
+def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 120,
+         memory_gb: float = 10.0) -> int:
+    """``memory_gb`` caps the fuzzer's address space (``RLIMIT_AS``), so an attempt that would
+    exhaust the machine raises ``MemoryError`` (recorded as a crash) instead of the kernel's OOM
+    killer ending the whole run. Process workers inherit the cap."""
+    import resource
+
     from harness.learners import LOG_ENV
+
+    if memory_gb:
+        cap = int(memory_gb * 2**30)
+        resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
 
     os.makedirs(out, exist_ok=True)
     os.environ.setdefault("MPLBACKEND", "Agg")
