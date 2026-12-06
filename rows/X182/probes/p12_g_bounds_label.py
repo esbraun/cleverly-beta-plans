@@ -1,6 +1,6 @@
 """X182 probe 12: does a user g_bounds that truncates the propensity far inside any studied
-setting move the support label? (input from X163). The ATE of a fit truncated at (0.2, 0.8)
-targets a different, truncated functional; its bias is first order when g crosses the bounds.
+setting move the support label? (input from X163). The target stays the ATE; a fixed bound
+inside the propensity range leaves a first-order remainder term E[(g - g_b)/g_b (Q_hat - Q)].
 Run: PYTHONPATH=. .venv/bin/python <this file>
 """
 import warnings
