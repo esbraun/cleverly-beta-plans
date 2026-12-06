@@ -1,123 +1,216 @@
-"""Map every documented public symbol of cleverly-tmle to an audit row.
+"""Map the public surface and every source module of cleverly-tmle to an audit row.
 
-Usage: python symbol_map.py --tmle ../../../cleverly-tmle > symbol-map.md
+Usage: python symbol_map.py --tmle <cleverly-tmle checkout> > symbol-map.md
 
-Reads the autosummary lists of docs/api/*.md, the facade operations, the refutation tests and
-the study/result methods, and assigns each to the first matching rule below. Exits non-zero if
-any symbol is unassigned, so a roster revision cannot silently drop part of the surface.
+Symbols: the autosummary lists of docs/api/*.md, the ``__all__`` of the package and of every
+public subpackage, the ``refute()`` test names, and (by ``ast``) the public methods of every
+result, facade and study class. Modules: every ``src/cleverly/**/*.py``. Each entry goes to the
+first matching rule; a method falls back to the row of the module that defines its class. The
+script exits non-zero when any symbol or module is unassigned, so a roster revision cannot
+silently drop part of the library.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import re
+import subprocess
 import sys
 from pathlib import Path
 
-# (row, regex over the dotted name) -- first match wins; order matters.
-RULES: list[tuple[str, str]] = [
-    ("X165", r"^cleverly\.learners\.torch\."),
-    ("X154", r"^cleverly\.learners\.(ConditionalDensity|DensityDiagnostics)$"),
-    ("X157", r"^cleverly\.bases\."),
-    ("X146", r"^cleverly\.learners\.|^cleverly\.(SuperLearner|ModelSpec|CrossFitting|SplitPlan|InSampleLearnerWarning|TuningEdgeWarning)$"),
-    ("X148", r"^cleverly\.inference\.|^cleverly\.(Inference|SparseInfluenceWarning|UngroupedResamplingWarning)$"),
-    ("X177", r"^cleverly\.datasets\."),
-    # plots
-    ("X175", r"^cleverly\.plotting\.(forest|curve|sensitivity|confounding|zipper|notes|style)$|^result\.plot$"),
-    ("X176", r"^cleverly\.plotting\."),
-    # refutation
-    ("X171", r"^refute:(dummy_outcome|simulated_outcome|plasmode|future_treatment|reassignment)$"),
-    ("X170", r"^refute:"),
-    ("X171", r"^cleverly\.validation\.(Gaussian(Independent|Adjustment)Outcome|BernoulliAdjustmentOutcome|BoundedAdjustmentOutcome|LogisticHazardOutcome|MultinomialHazardOutcome|BandReading|EquivalenceBands|ReassignmentLaw|FrozenReassignment|PropensitySelection)$"),
-    ("X170", r"^cleverly\.validation\.(GaussianNoise|RelativeGaussianNoise|BootstrapMeasurementError|EmpiricalInclusionRule|EmpiricalRefitRecord|RefutationTest|RefutationResult|PlannedRefits|PlannedRefitTest|RefutationCheckpoint|RefutationProgress|refute|planned_refits)$|^diagnostics\.(refute|planned_refits)$"),
-    # sensitivity
-    ("X172", r"^cleverly\.sensitivity\.(omitted_variable_bounds|robustness_value|benchmark|SensitivityBounds|SensitivityElements|RobustnessValue|SensitivityContour|BenchmarkResult|ConfounderStrengthGrid|ObservedConfounderCalibration|SimulatedConfounding\w*|simulated_confounding)$|^sensitivity\.(omitted_confounding|robustness_value|elements|benchmark|contour|simulated_confounding)$"),
-    ("X173", r"^cleverly\.sensitivity\.|^cleverly\.longitudinal\.(node_weights|NodeWeights)$|^sensitivity\.|^cleverly\.assessment\.SensitivityFacade$|^cleverly\.(TruncationCurve|PositivityWarning)$|^diagnostics\.truncation_curve$"),
-    # diagnostics and nuisance validation
-    ("X174", r"^cleverly\.validation\.|^cleverly\.survival\.(CensoredPIT|RiskCalibration|diagnostics\.censored_pit)$|^cleverly\.assessment\.(DiagnosticsFacade|AssessmentCache|CacheEntry)$|^cleverly\.(AssessmentCapability|AssessmentReport|AssessmentStatus|DiagnosticReport|ValidationReport|MonteCarloWarning)$|^diagnostics\.|^result\.(assess|validate|diagnostics)$"),
-    # estimator families
-    ("X165", r"^cleverly\.longitudinal\.DeepLTMLE"),
-    ("X169", r"^cleverly\.survival\.ContinuousLongitudinal"),
-    ("X168", r"^cleverly\.survival\."),
-    ("X167", r"^cleverly\.longitudinal\.(SurvivalCTMLE|SurvivalSelection)$"),
-    ("X166", r"^cleverly\.TimeToEvent$"),
-    ("X164", r"^cleverly\.(GComputationMethod|IPWMethod|ParametricGFormulaMethod)$|^cleverly\.longitudinal\.(SequentialGComputation|SequentialIPW|ParametricGFormula)$"),
-    ("X163", r"^cleverly\.longitudinal\.(LearnedRegimen\w*|Separable|BlipProjection\w*|blip_projection|StructuralNestedMean\w*|StructuralModelCheck|snmm)$"),
-    ("X162", r"^cleverly\.(SDRMethod|Repeated)$|^cleverly\.longitudinal\.(SDR|LongitudinalRepeat)$"),
-    ("X155", r"^cleverly\.(IncrementalMean|IncrementalEffect|IPSIMethod)$|^cleverly\.interventions\.(Incremental|IPSISet|IncrementalSupport|check_incremental_support|RiskRatioTilt|Stochastic|Randomizer)$|^cleverly\.longitudinal\.IPSI$"),
-    ("X161", r"^cleverly\.(LongitudinalTreatment|LongPanel|RegimeMean|RegimeContrast)$|^cleverly\.longitudinal\."),
-    ("X160", r"^cleverly\.(InterventionalMediation|NaturalMediation|IncrementalMediation|MediatedTreatment)$|^cleverly\.estimators\.Mediation"),
-    ("X159", r"^cleverly\.(LearnedRuleValue|LearnedRuleContrast|OptimalRuleValue|OptimalRuleContrast)$|^cleverly\.interventions\.(LearnedRule\w*|RegimeSet|Rule|RegimeSupport)$"),
-    ("X158", r"^cleverly\.targeting_curves\.|^cleverly\.(rank_exposures|rank_exposures_plan|ExposureRanking\w+)$|^cleverly\.assessment\.CandidateReports$|^study\.(assess_score|targeting_curve)$"),
-    ("X157", r"^cleverly\.(EPMethod|ConditionalContrast)$|^cleverly\.effect_curves\."),
-    ("X156", r"^cleverly\.(DoseResponseCurve|MSMProjection)$|^cleverly\.dose_response\.|^cleverly\.estimators\.(DoseResponse\w*|PairSupport|dose_response\.\w+)$|^cleverly\.msm\."),
-    ("X154", r"^cleverly\.(ModifiedTreatmentPolicy|ModifiedTreatmentPolicyEffect)$|^cleverly\.interventions\.(Shift|Scale|DoseQuantile|SupportBoundary|LinearQuantileRegression|FittedPolicy|Piecewise|Piece|Support|ModifiedPolicy|JointPolicy|PolicySet|PolicySupport|check_policy_support)$"),
-    ("X153", r"^cleverly\.riesz\.|^cleverly\.(RieszTMLEMethod|RieszTargeting)$"),
-    ("X152", r"^cleverly\.(AdaptiveTMLEMethod|AdaptiveTMLEResult|TrialWithExternalData|AdaptiveIPTWMethod)$|^cleverly\.estimators\.atmle_result\."),
-    ("X151", r"^cleverly\.(CollaborativeTMLEMethod|DRTMLEMethod)$"),
-    ("X150", r"^cleverly\.(CaseControl|ReplicateDesign|TrialATE|NaturalCourseMean|PopulationAttributableRisk|PopulationAttributableFraction|ControlledDirectEffect|BackdoorMeanContrast|ExplicitAdjustmentProvider|WeightingWarning)$|^cleverly\.interventions\.NaturalCourse$"),
-    ("X149", r"^cleverly\.(TMLEMethod|Targeting|ATE|ATT|ATC|CounterfactualMean|RiskRatio|OddsRatio)$|^cleverly\.estimators\.TMLEResult$|^cleverly\.fluctuation\.|^cleverly\.targets\.|^cleverly\.interventions\.(Static|Intervention|check_support|SupportReport)$"),
-    ("X147", r"^cleverly\.(CausalStudy|StudyProtocol|PointTreatment|Estimand|IdentificationProvider|IdentifiedEffect|PlannedFits|Provenance|Replayability|load|CausalResult|ParameterEstimate|ParameterKey|EstimationMethod|MethodAvailability|MethodAvailabilities|Runtime|CleverlyError|DataError|CapabilityError|MethodConfigurationError|NotFittedError|VersionMismatchWarning|ConvergenceWarning|ParameterSpaceWarning)$|^cleverly\.exceptions\.|^(study|result)\."),
+# (row, regex over a dotted symbol name) -- first match wins; order matters.
+SYMBOL_RULES: list[tuple[str, str]] = [
+    # facade and class methods with an owner other than their module's row
+    ("X172", r"^DiagnosticsFacade\.(refute|planned_refits)$"),
+    ("X177", r"^DiagnosticsFacade\.truncation_curve$"),
+    ("X179", r"^DiagnosticsFacade\.learners$"),
+    ("X175", r"^SensitivityFacade\.(omitted_confounding|robustness_value|elements|benchmark|contour|simulated_confounding)$"),
+    ("X176", r"^SensitivityFacade\.(evalue|marginal_bounds|missingness|tipping_gamma)$"),
+    ("X177", r"^SensitivityFacade\."),
+    ("X160", r"^CausalStudy\.(assess_score|targeting_curve)$|^IdentifiedEffect\.(assess_score|targeting_curve)$"),
+    ("X159", r"^\w*Result\.(heterogeneity_test|effect_curve)$"),
+    ("X178", r"^\w*Result\.(assess|validate|diagnostics|score_verdict)$"),
+    ("X181", r"^\w*Result\.plot$"),
+    ("X148", r"^(CausalResult|TMLEResult)\."),
+    # packages
+    ("X167", r"^cleverly\.learners\.torch\."),
+    ("X156", r"^cleverly\.learners\.(ConditionalDensity|DensityDiagnostics)$"),
+    ("X159", r"^cleverly\.bases\."),
+    ("X146", r"^cleverly\.learners\.|^cleverly\.(SuperLearner|ModelSpec|CrossFitting|SplitPlan|InSampleLearnerWarning|TuningEdgeWarning)$|^cleverly\.utils\.(parallel|memory|threads|map_parallel)"),
+    ("X149", r"^cleverly\.inference\.|^cleverly\.(Inference|SparseInfluenceWarning|UngroupedResamplingWarning)$"),
+    ("X183", r"^cleverly\.datasets\."),
+    ("X180", r"^cleverly\.plotting\.(forest|curve|sensitivity|confounding|zipper|notes|style)$"),
+    ("X181", r"^cleverly\.plotting\."),
+    ("X173", r"^refute:(dummy_outcome|simulated_outcome|plasmode|reassignment)$"),
+    ("X174", r"^refute:future_treatment$"),
+    ("X172", r"^refute:"),
+    ("X173", r"^cleverly\.validation\.(Gaussian(Independent|Adjustment)Outcome|BernoulliAdjustmentOutcome|BoundedAdjustmentOutcome|LogisticHazardOutcome|MultinomialHazardOutcome|BandReading|EquivalenceBands|ReassignmentLaw|FrozenReassignment|PropensitySelection)$"),
+    ("X172", r"^cleverly\.validation\.(GaussianNoise|RelativeGaussianNoise|BootstrapMeasurementError|EmpiricalInclusionRule|EmpiricalRefitRecord|RefutationTest|RefutationResult|PlannedRefits|PlannedRefitTest|RefutationCheckpoint|RefutationProgress|refute|planned_refits)$"),
+    ("X179", r"^cleverly\.validation\.(LearnerAssessment|LearnerCheck|inverse_weight_calibration|InverseWeight\w*|WeightGroup|learner\w*|\w*[Dd]ensity\w*)$|^cleverly\.survival\.(CensoredPIT|RiskCalibration|censored_pit|diagnostics\.censored_pit)$"),
+    ("X175", r"^cleverly\.sensitivity\.(omitted_variable_bounds|robustness_value|benchmark|SensitivityBounds|SensitivityElements|sensitivity_elements|RobustnessValue|SensitivityContour|contour_data|BenchmarkResult|ConfounderStrengthGrid|ObservedConfounderCalibration|SimulatedConfounding\w*|simulated_confounding)$"),
+    ("X176", r"^cleverly\.sensitivity\.(\w*[Ee][Vv]alue\w*|evalue\.\w+|Marginal\w*|marginal\w*|tipping\w*|Missingness\w*|missingness\w*)$"),
+    ("X177", r"^cleverly\.sensitivity\.|^cleverly\.longitudinal\.(node_weights|NodeWeights)$|^cleverly\.assessment\.SensitivityFacade$|^cleverly\.(TruncationCurve|PositivityWarning)$"),
+    ("X178", r"^cleverly\.validation\.|^cleverly\.assessment\.|^cleverly\.(AssessmentCapability|AssessmentReport|AssessmentStatus|DiagnosticReport|ValidationReport|MonteCarloWarning)$"),
+    ("X171", r"^cleverly\.survival\.ContinuousLongitudinal"),
+    ("X170", r"^cleverly\.survival\."),
+    ("X169", r"^cleverly\.longitudinal\.(SurvivalCTMLE|SurvivalSelection|SurvivalDRTMLE)$"),
+    ("X168", r"^cleverly\.TimeToEvent$"),
+    ("X166", r"^cleverly\.(GComputationMethod|IPWMethod|ParametricGFormulaMethod)$|^cleverly\.longitudinal\.(SequentialGComputation|SequentialIPW|ParametricGFormula|gcomp|ipw|gformula)$"),
+    ("X165", r"^cleverly\.longitudinal\.(LearnedRegimen\w*|Separable\w*|BlipProjection\w*|blip_projection|StructuralNestedMean\w*|StructuralModelCheck|snmm)$"),
+    ("X164", r"^cleverly\.(SDRMethod|Repeated)$|^cleverly\.longitudinal\.(SDR|sdr|LongitudinalRepeat)$"),
+    ("X157", r"^cleverly\.(IncrementalMean|IncrementalEffect|IPSIMethod)$|^cleverly\.interventions\.(Incremental\w*|IPSISet|check_incremental_support|RiskRatioTilt|Stochastic|Randomizer)$|^cleverly\.longitudinal\.(IPSI|ipsi)$"),
+    ("X163", r"^cleverly\.(LongitudinalTreatment|LongPanel|RegimeMean|RegimeContrast)$|^cleverly\.longitudinal\."),
+    ("X162", r"^cleverly\.(InterventionalMediation|NaturalMediation|IncrementalMediation|MediatedTreatment)$|^cleverly\.estimators\.Mediation"),
+    ("X161", r"^cleverly\.(LearnedRuleValue|LearnedRuleContrast|OptimalRuleValue|OptimalRuleContrast)$|^cleverly\.interventions\.(LearnedRule\w*|RegimeSet|Rule|RegimeSupport)$"),
+    ("X160", r"^cleverly\.targeting_curves\.|^cleverly\.(rank_exposures|rank_exposures_plan|ExposureRanking\w+)$|^cleverly\.assessment\.CandidateReports$"),
+    ("X159", r"^cleverly\.(EPMethod|ConditionalContrast)$|^cleverly\.effect_curves\.|^cleverly\.estimators\.(EP\w*|ep)$"),
+    ("X158", r"^cleverly\.(DoseResponseCurve|MSMProjection)$|^cleverly\.dose_response\.|^cleverly\.estimators\.(DoseResponse\w*|PairSupport|dose_response\.\w+)$|^cleverly\.msm\."),
+    ("X156", r"^cleverly\.(ModifiedTreatmentPolicy|ModifiedTreatmentPolicyEffect)$|^cleverly\.interventions\."),
+    ("X155", r"^cleverly\.riesz\.|^cleverly\.(RieszTMLEMethod|RieszTargeting)$"),
+    ("X154", r"^cleverly\.(AdaptiveTMLEMethod|AdaptiveTMLEResult|TrialWithExternalData|AdaptiveIPTWMethod)$|^cleverly\.estimators\.(atmle_result\.\w+|ATMLE\w*|AdaptiveIPTW\w*|AdaptiveTMLE\w*)$"),
+    ("X153", r"^cleverly\.(CollaborativeTMLEMethod|DRTMLEMethod)$|^cleverly\.estimators\.(CTMLE\w*|DRTMLE\w*|ctmle|drtmle)$"),
+    ("X151", r"^cleverly\.(CaseControl|ReplicateDesign|WeightingWarning)$|^cleverly\.data\.(WeightSpec|Replicate\w*|weight\w*)"),
+    ("X152", r"^cleverly\.(TrialATE|NaturalCourseMean|PopulationAttributableRisk|PopulationAttributableFraction|ControlledDirectEffect|BackdoorMeanContrast|ExplicitAdjustmentProvider)$|^cleverly\.data\.(KnownMechanism\w*|known\w*)"),
+    ("X150", r"^cleverly\.(TMLEMethod|Targeting|ATE|ATT|ATC|CounterfactualMean|RiskRatio|OddsRatio)$|^cleverly\.estimators\.|^cleverly\.fluctuation\.|^cleverly\.targets\."),
+    ("X148", r"^cleverly\.(CausalResult|ParameterEstimate|ParameterKey|Provenance|Replayability|load|VersionMismatchWarning)$|^cleverly\.(provenance|_summary)\."),
+    ("X147", r"^cleverly\.(CausalStudy|StudyProtocol|PointTreatment|Estimand|IdentificationProvider|IdentifiedEffect|PlannedFits|EstimationMethod|MethodAvailability|MethodAvailabilities|Runtime|CleverlyError|DataError|CapabilityError|MethodConfigurationError|NotFittedError|ConvergenceWarning|ParameterSpaceWarning)$|^cleverly\.exceptions\.|^cleverly\.data\.|^cleverly\.utils\."),
 ]
 
-FACADE = {
-    "diagnostics": ["support", "nuisance_models", "influence", "tuning", "score_equations",
-                    "corrections", "truncation_curve", "refute", "learners", "planned_refits",
-                    "run_all"],
-    "sensitivity": ["omitted_confounding", "robustness_value", "elements", "benchmark", "contour",
-                    "simulated_confounding", "evalue", "marginal_bounds", "missingness",
-                    "tipping_gamma", "run_all"],
-    "study": ["identify", "estimate", "planned_fits", "available_methods", "assess_score",
-              "targeting_curve", "summary"],
-    "result": ["summary", "to_frame", "save", "contrast", "ratio", "influence_curves", "covariance",
-               "assess", "validate", "diagnostics", "sensitivity", "replayability", "plot"],
-}
+# (row, regex over a path relative to src/cleverly) -- first match wins.
+MODULE_RULES: list[tuple[str, str]] = [
+    ("X167", r"^learners/torch/|^longitudinal/joint\.py$"),
+    ("X156", r"^learners/(density|density_ratio)\.py$|^interventions/(policy|fitted|joint_density|support|tuning|_support_summary)\.py$|^estimators/_tuned_policies\.py$|^_ratio_route\.py$"),
+    ("X146", r"^learners/|^utils/(parallel|memory|_?threads)\.py$"),
+    ("X149", r"^inference/"),
+    ("X183", r"^datasets/"),
+    ("X180", r"^plotting/(_forest|_curves|_continuous_curve|_sensitivity|_confounding|_evalue|_zipper|_core|_strips|_truth)\.py$|^plotting/__init__\.py$|^plotting/palette"),
+    ("X181", r"^plotting/"),
+    ("X173", r"^validation/(_reassignment\w*|_point_generated|_readings|_interpretation|simulation|outcome_processes)\.py$"),
+    ("X174", r"^validation/(_band_placebo|_level_placebo|_markov_placebo|_structural_refute|_continuous_survival_refute|_longitudinal_plasmode|longitudinal)\.py$"),
+    ("X172", r"^validation/(refute|_sampled_refute|_refute_checkpoint|_refute_summary|_subsample_ladder|_seeds|_planned_refits|_failures)\.py$"),
+    ("X179", r"^validation/(_learner\w*|_density_checks|_weight\w*|nuisance)\.py$|^survival/(_pit|diagnostics|longitudinal_diagnostics)\.py$|^_curve_assessment\.py$|^_assessment_summary\.py$"),
+    ("X175", r"^sensitivity/(omitted_variable|simulated_confounding|_simulated_confounding_\w+|_second_order|_mechanism_stack|_derived|_parameters|_limits|_outcome_moments|_tilt_targeting)\.py$"),
+    ("X176", r"^sensitivity/(evalue|marginal|missingness|_rule_bound)\.py$"),
+    ("X177", r"^sensitivity/|^_truncation_summary\.py$|^longitudinal/(weights|ratio_trim)\.py$"),
+    ("X178", r"^validation/|^assessment\.py$|^_assessment_cache\.py$|^_adaptive_evidence\.py$"),
+    ("X171", r"^survival/(longitudinal|longitudinal_result|_longitudinal_\w+)\.py$|^_continuous_longitudinal_family\.py$"),
+    ("X170", r"^survival/|^_continuous_survival_family\.py$"),
+    ("X169", r"^longitudinal/collaborative\.py$"),
+    ("X168", r"^longitudinal/(hazard|hazard_backward|pooled_hazards|drift)\.py$"),
+    ("X166", r"^longitudinal/(sequential|gformula|baselines|_gformula_summary)\.py$|^estimators/iptw\.py$"),
+    ("X165", r"^longitudinal/(learned|separable|blip|_blip_\w+|structural|_structural_summary)\.py$"),
+    ("X164", r"^longitudinal/(sdr|frequency)\.py$"),
+    ("X157", r"^longitudinal/ipsi\.py$|^interventions/incremental\.py$"),
+    ("X163", r"^longitudinal/"),
+    ("X162", r"^estimators/(mediation|_mediation_\w+)\.py$|^data/mediation_data\.py$"),
+    ("X161", r"^interventions/(learned|_rule_learners)\.py$"),
+    ("X160", r"^targeting_curves\.py$|^_pooled_targeting\.py$|^exposure_ranking\.py$|^_exposure_ranking_assessment\.py$"),
+    ("X159", r"^estimators/ep\.py$|^effect_curves\.py$|^effect_modification\.py$|^bases\.py$|^estimators/_working_basis\.py$"),
+    ("X158", r"^dose_response\.py$|^estimators/(dose_response|_dose_response_summary)\.py$|^msm\.py$"),
+    ("X156", r"^interventions/"),
+    ("X155", r"^riesz/"),
+    ("X154", r"^estimators/(atmle|atmle_result|_atmle_summary)\.py$|^_trial_family\.py$"),
+    ("X153", r"^estimators/(ctmle|_ctmle_derivative|drtmle)\.py$"),
+    ("X151", r"^estimators/two_phase\.py$|^data/(replicates|weighting|_weight_summary)\.py$"),
+    ("X152", r"^estimators/direct_effect\.py$|^data/known_mechanism\.py$|^targets/population_intervention\.py$|^utils/bounds\.py$"),
+    ("X150", r"^estimators/|^fluctuation/|^targets/"),
+    ("X182", r"^_support\.py$|^_support_rows\.py$|^_inference_status\.py$|^_declarations\.py$"),
+    ("X148", r"^_summary/|^provenance\.py$|^_saved_version\.py$|^_refusal\.py$|^_warnings\.py$"),
+    ("X147", r"^study\.py$|^protocol\.py$|^methods\.py$|^_planned_fits\.py$|^data/|^utils/|^_typing\.py$|^_version\.py$|^exceptions\.py$|^__init__\.py$|^py\.typed$"),
+]
+
+METHOD_CLASS = re.compile(r"(Result|Facade)$|^(CausalStudy|IdentifiedEffect|StudyProtocol)$")
 
 
-def symbols(tmle: Path) -> list[str]:
-    names: set[str] = set()
+def module_row(rel: str) -> str | None:
+    for row, pattern in MODULE_RULES:
+        if re.search(pattern, rel):
+            return row
+    return None
+
+
+def symbols(tmle: Path) -> dict[str, str | None]:
+    """Each symbol and, for a class method, the module that defines its class."""
+    names: dict[str, str | None] = {}
     for page in sorted((tmle / "docs" / "api").glob("*.md")):
         for line in page.read_text().splitlines():
             if re.match(r"^\s+cleverly\.[\w.]+\s*$", line):
-                names.add(line.strip())
-    init = (tmle / "src" / "cleverly" / "__init__.py").read_text()
-    block = re.search(r"__all__\s*=\s*\[(.*?)\]", init, re.S)
-    if block:
-        for name in re.findall(r"\"(\w+)\"", block.group(1)):
-            if name != "__version__":
-                names.add(f"cleverly.{name}")
-    refute = (tmle / "src" / "cleverly" / "validation" / "refute.py").read_text()
+                names[line.strip()] = None
+    src = tmle / "src" / "cleverly"
+    for init in sorted(src.rglob("__init__.py")):
+        package = ".".join(init.parent.relative_to(src.parent).parts)
+        if any(part.startswith("_") for part in package.split(".")):
+            continue
+        for node in ast.parse(init.read_text()).body:
+            if isinstance(node, ast.Assign) and any(
+                getattr(target, "id", "") == "__all__" for target in node.targets
+            ):
+                for name in ast.literal_eval(node.value):
+                    if name != "__version__":
+                        names.setdefault(f"{package}.{name}", None)
+    refute = (src / "validation" / "refute.py").read_text()
     known = re.search(r"_KNOWN_TESTS = \((.*?)\)", refute, re.S)
     if known:
-        names.update(f"refute:{t}" for t in re.findall(r"\"(\w+)\"", known.group(1)))
-    for owner, ops in FACADE.items():
-        names.update(f"{owner}.{op}" for op in ops)
-    return sorted(names)
+        for test in re.findall(r"\"(\w+)\"", known.group(1)):
+            names[f"refute:{test}"] = None
+    for path in sorted(src.rglob("*.py")):
+        rel = path.relative_to(src).as_posix()
+        for node in ast.parse(path.read_text()).body:
+            if isinstance(node, ast.ClassDef) and not node.name.startswith("_"):
+                if METHOD_CLASS.search(node.name):
+                    for item in node.body:
+                        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and not (
+                            item.name.startswith("_")
+                        ):
+                            names[f"{node.name}.{item.name}"] = rel
+    return names
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tmle", type=Path, required=True)
     args = parser.parse_args()
+    commit = subprocess.run(
+        ["git", "-C", str(args.tmle), "rev-parse", "--short", "HEAD"],
+        capture_output=True, text=True, check=False,
+    ).stdout.strip()
     rows: dict[str, list[str]] = {}
+    modules: dict[str, list[str]] = {}
     missing: list[str] = []
-    for name in symbols(args.tmle):
-        for row, pattern in RULES:
-            if re.search(pattern, name):
-                rows.setdefault(row, []).append(name)
-                break
-        else:
+    for name, home in sorted(symbols(args.tmle).items()):
+        row = next((r for r, p in SYMBOL_RULES if re.search(p, name)), None)
+        if row is None and home is not None:
+            row = module_row(home)
+        if row is None:
             missing.append(name)
+        else:
+            rows.setdefault(row, []).append(name)
+    src = args.tmle / "src" / "cleverly"
+    for path in sorted(src.rglob("*.py")):
+        rel = path.relative_to(src).as_posix()
+        row = module_row(rel)
+        if row is None:
+            missing.append(f"module {rel}")
+        else:
+            modules.setdefault(row, []).append(rel)
     total = sum(len(v) for v in rows.values())
-    print("# Symbol map\n")
-    print("Generated by `symbol_map.py` from cleverly-tmle `docs/api/*.md` autosummary lists,")
-    print("`cleverly.__all__`, the `refute()` test names and the study, result and facade")
-    print(f"operations. {total} entries, each assigned to exactly one audit row; rerun the script")
-    print("after a roster change. X145 (harness) and the cross-cutting parts of X177 own no")
-    print("symbol. A row audits its symbols on every result family the support rows allow.\n")
-    for row in sorted(rows):
-        print(f"## {row} ({len(rows[row])})\n")
-        print(", ".join(f"`{n}`" for n in rows[row]) + "\n")
+    mods = sum(len(v) for v in modules.values())
+    print("# Symbol and module map\n")
+    print(f"Generated by `symbol_map.py` from cleverly-tmle `{commit}`: the `docs/api/*.md`")
+    print("autosummary lists, the `__all__` of every public package, the `refute()` tests and")
+    print("the public methods of every result, facade and study class. "
+          f"{total} symbols and {mods} modules,")
+    print("each assigned to exactly one audit row. Rerun after a roster change; the script fails")
+    print("on anything unassigned. A row audits its symbols on every result family its support")
+    print("rows allow; a module's row owns fixes there (README section 6, hot files).\n")
+    for row in sorted(set(rows) | set(modules)):
+        print(f"## {row}\n")
+        if row in rows:
+            print(f"Symbols ({len(rows[row])}): " + ", ".join(f"`{n}`" for n in rows[row]) + "\n")
+        if row in modules:
+            print(f"Modules ({len(modules[row])}): "
+                  + ", ".join(f"`{m}`" for m in modules[row]) + "\n")
     if missing:
         print("## UNASSIGNED\n")
         print(", ".join(missing))
