@@ -69,7 +69,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | item | verdict |
 | --- | --- |
 | labels follow the rows on the probed fits | pass: in-sample and cross-fitted, iterated mean and hazard, one and two causes (p01, p02, p05, p11). Note: the documented default (cross-fitted, four grid times) reads experimental because G17 registers five nodes; an in-sample fit with administrative censoring only reads experimental ("differing on missing") while the censored fit reads `supported`. Both under-claim, so neither is a finding |
-| label under a positivity failure | X163-F4 |
+| label under a positivity failure | X163-F4 (iterated mean), X168-F4 (hazard) |
 | X145's automated cross-check | pending: X145 and X182 |
 | B2 path with CatBoost | pending: C6 cells (CatBoost is not in the audit venv yet) |
 
