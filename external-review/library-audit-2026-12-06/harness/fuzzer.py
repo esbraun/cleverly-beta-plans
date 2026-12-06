@@ -13,9 +13,14 @@ it records one line of ``fuzz.jsonl``:
 - ``fit``: ``estimate`` outcome: ``fit``, ``refused`` (a ``CleverlyError``, with its class, its
   ``Refusal`` reason and message), ``crash`` (any other exception, with the innermost cleverly
   frame), or ``timeout``;
-- ``learner_calls``: learner calls the attempt made (from the instrumentation), so a refusal
-  after learner work shows;
-- ``estimates``: each estimate's name, value, support label, reason and evidence;
+- ``learner_calls`` and ``learner_fits``: learner calls and fits the attempt made, read from the
+  instrumentation's logs (worker processes included), so a refusal after learner work shows;
+- ``first_attempt``: when the harness's own learner set made the method refuse (a learner the
+  method would ignore, or two keywords naming one fit), that refusal, and the attempt is
+  retried with the learners the method takes;
+- ``estimates``: each estimate's name, value, standard error and support label;
+- ``support_records``: the library's own support classification of the fit (row id, nearest
+  row, conditions, classifier errors), from its ``CLEVERLY_SUPPORT_RECORD`` record;
 - ``surfaces``: whether ``summary()``, ``to_frame()`` and ``plot()`` ran on the result, and
   the ``capabilities`` of its ``diagnostics`` and ``sensitivity`` facades.
 
@@ -23,14 +28,22 @@ it records one line of ``fuzz.jsonl``:
 
 - crashes (a non-``CleverlyError`` exception from identify, plan or fit);
 - fits of a method ``available_methods()`` marks unavailable;
+- methods ``available_methods()`` marks available that refuse under the default options;
 - plan and fit disagreeing (one refuses, the other does not, or they refuse differently);
 - refusals after learner work (C4: refuse before any expensive work);
-- results with no estimates; a surface (``summary``, ``to_frame``, ``plot``) that raised;
-- timeouts.
+- results with no estimates, a non-finite estimate, or no standard error; a surface
+  (``summary``, ``to_frame``, ``plot``) that raised; support classifier failures;
+- timeouts, and methods that never fitted in any case;
+- and, unlisted but tabulated, every refusal by case, method and message.
 
 The learners are L0 (least squares or logistic on five columns), instrumented. Each attempt has
-a wall limit (SIGALRM); a timeout is recorded, not retried. The grid is a starting set that rows
-extend: ``CASES`` and ``ESTIMANDS`` are plain tables.
+a wall limit (SIGALRM, raising a ``BaseException`` so the library's ``except Exception`` sites
+cannot swallow it); a timeout is recorded, not retried.
+
+The grid is partial, and rows extend it: ``CASES``, the estimand table in :func:`_estimand` and
+:data:`OPTIONS` are plain tables. Not covered yet: ``MSMProjection``, ``BackdoorMeanContrast``
+built by hand, repeated outcomes, two-phase samples, competing risks, and the method-specific
+engine settings beyond those in :data:`OPTIONS`.
 """
 
 from __future__ import annotations
@@ -64,6 +77,7 @@ class Case:
     roles: tuple[str, ...] = ("outcome_learner", "treatment_learner")
     design_extra: dict[str, Any] = field(default_factory=dict)
     frame_hook: Callable[[Any], dict[str, Any]] | None = None  # adds columns, returns design keys
+    design_drop: tuple[str, ...] = ()  # law design keys the case's design does not take
 
 
 def _weights(frame: Any) -> dict[str, Any]:
@@ -72,15 +86,29 @@ def _weights(frame: Any) -> dict[str, Any]:
     return {"weights": "w"}
 
 
-POINT_BIN = ("ate", "att", "atc", "rr", "or", "mean1", "natural", "par", "paf", "incremental",
-             "learned_rule", "optimal_rule", "learned_rule_contrast", "shift_mean")
-POINT_CONT_Y = ("ate", "att", "mean1", "natural", "par", "learned_rule")
+def _trial_source(frame: Any) -> dict[str, Any]:
+    rng = np.random.default_rng(13)
+    frame["S"] = (rng.uniform(size=len(frame)) < 0.5).astype(int)
+    return {"source": "S"}
+
+
+def _case_control(frame: Any) -> dict[str, Any]:
+    import cleverly
+
+    return {"case_control": cleverly.CaseControl(prevalence=float(frame["Y"].mean()))}
+
+
+POINT_BIN = ("ate", "att", "atc", "rr", "or", "mean1", "natural", "par", "paf", "cate", "incremental",
+             "learned_rule", "optimal_rule", "learned_rule_contrast", "optimal_rule_contrast",
+             "shift_mean")
+POINT_CONT_Y = ("ate", "att", "mean1", "natural", "par", "cate", "learned_rule")
 MULTI = ("ate_ref0", "mean2", "rr_ref0", "natural", "att_ref0")
-DOSE = ("shift_mean", "shift_effect", "ate", "natural")
+DOSE = ("shift_mean", "shift_effect", "dose_curve", "ate", "natural")
 LONG = ("regime_mean", "regime_contrast", "incremental_mean", "ate")
 SURV = ("surv_contrast", "surv_mean", "ate")
 CSURV = ("csurv_contrast", "csurv_mean", "ate")
-MED = ("med_interventional", "med_natural", "med_incremental", "ate")
+MED = ("med_interventional", "med_natural", "med_incremental", "cde", "ate")
+TRIAL = ("trial_ate_trial", "trial_ate_pooled", "ate")
 
 CASES: tuple[Case, ...] = (
     Case("point-bin-bin", "point", {"p": 10}, "PointTreatment", POINT_BIN),
@@ -96,6 +124,10 @@ CASES: tuple[Case, ...] = (
     Case("point-weights", "point", {"p": 10}, "PointTreatment", POINT_BIN[:9], frame_hook=_weights),
     Case("point-weak-overlap", "point", {"p": 10, "overlap": "weak"}, "PointTreatment", ("ate", "att")),
     Case("point-big-category", "point", {"p": 10, "big_category": True}, "PointTreatment", ("ate",)),
+    Case("point-case-control", "point", {"p": 10}, "PointTreatment", ("ate", "rr", "or", "mean1"),
+         frame_hook=_case_control),
+    Case("point-trial-external", "point", {"p": 10}, "TrialWithExternalData", TRIAL,
+         frame_hook=_trial_source, design_drop=("treatment_kind",)),
     Case("long-codes", "longitudinal", {"p": 10, "nodes": 3, "time_varying": 2, "categorical": "codes"},
          "LongitudinalTreatment", LONG,
          roles=("outcome_learner", "treatment_learner", "censoring_learner", "pseudo_learner")),
@@ -121,6 +153,8 @@ CASES: tuple[Case, ...] = (
 
 def _estimand(name: str) -> Any:
     import cleverly
+    from cleverly.bases import Linear, Modifiers
+    from cleverly.dose_response import DoseResponse
     from cleverly.interventions import Incremental, Shift
 
     table: dict[str, Callable[[], Any]] = {
@@ -155,6 +189,13 @@ def _estimand(name: str) -> Any:
         "med_interventional": lambda: cleverly.InterventionalMediation(),
         "med_natural": lambda: cleverly.NaturalMediation(),
         "med_incremental": lambda: cleverly.IncrementalMediation([Incremental(2.0)]),
+        "cate": lambda: cleverly.ConditionalContrast(Modifiers(["x002"]), model=Linear(["x002"])),
+        "optimal_rule_contrast": lambda: cleverly.OptimalRuleContrast(against=0),
+        "dose_curve": lambda: cleverly.DoseResponseCurve(
+            DoseResponse(doses=(-0.5, 0.5), bandwidths=(0.8,), support=(-2.0, 2.0))),
+        "cde": lambda: cleverly.ControlledDirectEffect(intermediate=0.0, contrast=cleverly.ATE()),
+        "trial_ate_trial": lambda: cleverly.TrialATE(population="trial"),
+        "trial_ate_pooled": lambda: cleverly.TrialATE(population="pooled"),
     }
     return table[name]()
 
@@ -166,6 +207,17 @@ OPTIONS: dict[str, dict[str, Any]] = {
     "in_sample": {"cross_fit": False},
     "simultaneous": {"simultaneous": True},
     "q_bounds": {"q_bounds": "observed"},
+    "bootstrap": {"n_bootstrap": 20},
+    "linear_fluctuation": {"fluctuation": "linear"},
+    "repeated_splits": {"repeats": 2},
+    "two_jobs": {"n_jobs": 2},
+}
+
+#: Learner keywords each method takes no learner for: the harness drops them up front (a method
+#: refuses a learner it would ignore). A refusal naming another such keyword is retried once
+#: without it (see :func:`_retry_without`).
+METHOD_DROPS: dict[str, tuple[str, ...]] = {
+    "adaptive_iptw": ("outcome_learner",),  # its reduced regression is the method object's
 }
 
 ROLE_TASKS = {
@@ -183,7 +235,7 @@ ROLE_TASKS = {
 # --------------------------------------------------------------------------------------------
 
 
-class _Timeout(Exception):
+class _Timeout(BaseException):  # noqa: N818 - not an Exception, so no library handler eats it
     pass
 
 
@@ -197,6 +249,26 @@ def _innermost_cleverly_frame(exc: BaseException) -> str | None:
         if "/cleverly/" in fr.filename and "/harness/" not in fr.filename:
             return f"{fr.filename.split('/src/')[-1]}:{fr.lineno} {fr.name}"
     return None
+
+
+def _harness_frame(exc: BaseException) -> bool:
+    """Whether the innermost frame is the harness's own code (a harness crash, not the library's)."""
+    frames = traceback.extract_tb(exc.__traceback__)
+    return bool(frames) and "/harness/" in frames[-1].filename
+
+
+#: Refusal messages that blame the harness's learner set, not the composition.
+_DECLARATION_MISUSE = ("would be ignored", "both name the one", "Drop the mechanism learner")
+
+
+def _retry_without(detail: dict[str, Any] | None, kwargs: dict[str, Any]) -> list[str]:
+    """The learner keywords to drop after a refusal that blames the learner set."""
+    message = (detail or {}).get("message") or ""
+    if not any(m in message for m in _DECLARATION_MISUSE):
+        return []
+    if "mechanism learner" in message or "would be ignored" in message:
+        return [k for k in ("treatment_learner", "censoring_learner", "missingness_learner") if k in kwargs]
+    return [k for k in kwargs if k.endswith("_learner") and f"{k}=" in message][:1]
 
 
 def _outcome(fn: Callable[[], Any], timeout: int) -> tuple[str, Any, dict[str, Any] | None]:
@@ -219,6 +291,7 @@ def _outcome(fn: Callable[[], Any], timeout: int) -> tuple[str, Any, dict[str, A
     except Exception as exc:  # noqa: BLE001 - the point of the fuzzer
         return "crash", None, {"type": type(exc).__name__, "message": str(exc)[:1500],
                                "where": _innermost_cleverly_frame(exc),
+                               "harness_frame": _harness_frame(exc),
                                "traceback": traceback.format_exc()[-3000:]}
     finally:
         signal.alarm(0)
@@ -258,8 +331,7 @@ def _estimates(result: Any) -> list[dict[str, Any]]:
         frame = result.to_frame()
     except Exception:  # noqa: BLE001
         return []
-    keep = [c for c in ("estimand", "psi", "std_err", "support", "support_reason", "support_evidence",
-                        "support_row") if c in frame.columns]
+    keep = [c for c in ("estimand", "psi", "std_err", "support", "inference") if c in frame.columns]
     return json.loads(frame[keep].head(50).to_json(orient="records", default_handler=str))
 
 
@@ -291,16 +363,25 @@ def _plot(result: Any) -> None:
 def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> list[dict[str, Any]]:
     import cleverly
     from harness import data
-    from harness import learners as L
 
     records = []
-    frame, truth = data.make(case.family, **{**case.data, "n": n, "seed": seed, "n_truth": 5_000})
-    design_keys = dict(truth.design)
-    if case.frame_hook:
-        design_keys.update(case.frame_hook(frame))
-    design_keys.update(case.design_extra)
-    design = getattr(cleverly, case.design)(**design_keys)
-    study = cleverly.CausalStudy(frame, design=design)
+
+    def build() -> Any:
+        frame, truth = data.make(case.family, **{**case.data, "n": n, "seed": seed, "n_truth": 5_000})
+        design_keys = {k: v for k, v in truth.design.items() if k not in case.design_drop}
+        if case.frame_hook:
+            design_keys.update(case.frame_hook(frame))
+        design_keys.update(case.design_extra)
+        design = getattr(cleverly, case.design)(**design_keys)
+        return frame, truth, cleverly.CausalStudy(frame, design=design)
+
+    kind, built, detail = _outcome(build, timeout)
+    if kind != "ok":  # a refusal or crash at data or study construction is a record, not an abort
+        rec = {"case": case.name, "estimand": None, "n": n, "stage": "study",
+               "identify": kind, "detail": detail}
+        handle.write(json.dumps(rec, default=str) + "\n")
+        return [rec]
+    frame, truth, study = built
     y = frame[truth.design["outcome"]] if "outcome" in truth.design else None
     observed = None if y is None else (float(np.nanmin(y)), float(np.nanmax(y)))
     for est_name in case.estimands:
@@ -325,16 +406,29 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
                 if opts.get("q_bounds") == "observed":
                     opts["q_bounds"] = observed
                 learners = _learners(case, frame)
+                for role in METHOD_DROPS.get(m.name, ()):
+                    learners.pop(role, None)
                 method = _method(m.name, learners)
                 kwargs = {**learners, **opts, "random_state": seed}
+                first_attempt = None
                 with warnings.catch_warnings():
                     warnings.simplefilter("ignore")
-                    p_kind, planned, p_detail = _outcome(lambda: effect.planned_fits(method, **kwargs), timeout)
-                    before = len(L.CALLS)
-                    t0 = time.perf_counter()
-                    f_kind, result, f_detail = _outcome(lambda: effect.estimate(method, **kwargs), timeout)
-                    seconds = time.perf_counter() - t0
-                    calls = len(L.CALLS) - before
+                    for _attempt in range(2):
+                        p_kind, planned, p_detail = _outcome(lambda: effect.planned_fits(method, **kwargs), timeout)
+                        support_mark = _support_offsets()
+                        log_mark = _log_offsets()
+                        t0 = time.perf_counter()
+                        f_kind, result, f_detail = _outcome(lambda: effect.estimate(method, **kwargs), timeout)
+                        seconds = time.perf_counter() - t0
+                        calls = _new_log_lines(log_mark)
+                        support = _new_support_lines(support_mark)
+                        drop = _retry_without(f_detail, kwargs) if f_kind == "refused" and first_attempt is None else []
+                        if not drop:
+                            break
+                        first_attempt = {"dropped": drop, "refusal": {k: v for k, v in f_detail.items() if k != "traceback"},
+                                         "learner_fits": sum(c["call"] == "fit" for c in calls)}
+                        for role in drop:
+                            kwargs.pop(role, None)
                     surfaces = _surfaces(result, timeout) if f_kind == "ok" else None
                 rec = {
                     **base, "method": m.name, "options": opt_name,
@@ -345,8 +439,11 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
                     "fit": "fit" if f_kind == "ok" else f_kind,
                     "fit_detail": f_detail,
                     "seconds": round(seconds, 3),
-                    "learner_calls": calls,
+                    "learner_calls": len(calls),
+                    "learner_fits": sum(c["call"] == "fit" for c in calls),
+                    "first_attempt": first_attempt,
                     "estimates": _estimates(result) if f_kind == "ok" else None,
+                    "support_records": [_support_brief(x) for x in support][:20],
                     "surfaces": surfaces,
                 }
                 records.append(rec)
@@ -354,6 +451,50 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
                 handle.flush()
                 del result
     return records
+
+
+def _offsets(directory: str | None, prefix: str) -> dict[str, int]:
+    if not directory or not os.path.isdir(directory):
+        return {}
+    return {name: os.path.getsize(os.path.join(directory, name)) for name in os.listdir(directory)
+            if name.startswith(prefix) and name.endswith(".jsonl")}
+
+
+def _new_lines(directory: str | None, prefix: str, mark: dict[str, int]) -> list[dict[str, Any]]:
+    """The JSON lines appended to ``directory``'s logs since ``mark`` (worker processes included)."""
+    out: list[dict[str, Any]] = []
+    for name, size in _offsets(directory, prefix).items():
+        start = mark.get(name, 0)
+        if size > start:
+            with open(os.path.join(directory, name), encoding="utf-8") as handle:  # type: ignore[arg-type]
+                handle.seek(start)
+                out.extend(json.loads(line) for line in handle.read().splitlines() if line.strip())
+    return out
+
+
+def _log_offsets() -> dict[str, int]:
+    from harness.learners import LOG_ENV
+
+    return _offsets(os.environ.get(LOG_ENV), "learner-")
+
+
+def _new_log_lines(mark: dict[str, int]) -> list[dict[str, Any]]:
+    from harness.learners import LOG_ENV
+
+    return _new_lines(os.environ.get(LOG_ENV), "learner-", mark)
+
+
+def _support_offsets() -> dict[str, int]:
+    return _offsets(os.environ.get("CLEVERLY_SUPPORT_RECORD"), "")
+
+
+def _new_support_lines(mark: dict[str, int]) -> list[dict[str, Any]]:
+    return _new_lines(os.environ.get("CLEVERLY_SUPPORT_RECORD"), "", mark)
+
+
+def _support_brief(x: dict[str, Any]) -> dict[str, Any]:
+    return {k: x.get(k) for k in ("record", "source", "label", "row", "nearest", "conditions",
+                                  "statuses", "n_estimates", "error") if x.get(k) is not None}
 
 
 # --------------------------------------------------------------------------------------------
@@ -388,6 +529,15 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
             out["timeout"].append(key)
         if r["fit"] == "fit" and not r["available"]:
             out["fit although available_methods says unavailable"].append({**key, "refusal": r["available_refusal"]})
+        if r["fit"] == "refused" and r["available"] and r.get("options") == "default":
+            d = r["fit_detail"] or {}
+            out["refused under default options although available_methods says available"].append(
+                {**key, "type": d.get("type"), "where": d.get("where"), "message": str(d.get("message"))[:300]})
+        for x in r.get("support_records") or []:
+            if x.get("record") == "classification_error":
+                out["support classifier failed (label falls back to experimental)"].append(
+                    {**key, "type": "classification_error", "where": x.get("source"),
+                     "message": str(x.get("error"))[:300]})
         plan_refused = plan.get("outcome") == "refused"
         fit_refused = r["fit"] == "refused"
         if plan_refused != fit_refused and r["fit"] != "crash" and plan.get("outcome") != "crash":
@@ -397,19 +547,52 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
         elif plan_refused and fit_refused and not _same_refusal(plan, r["fit_detail"]):
             out["planned_fits and estimate refuse differently"].append(
                 {**key, "plan": str(plan.get("message"))[:200], "fit": str(r["fit_detail"].get("message"))[:200]})
-        if fit_refused and r["learner_calls"]:
-            out["refused after learner work"].append({**key, "learner_calls": r["learner_calls"],
+        if fit_refused and r.get("learner_fits", r["learner_calls"]):
+            out["refused after learner work"].append({**key, "learner_fits": r.get("learner_fits"),
                                                       "where": r["fit_detail"].get("where"),
                                                       "message": r["fit_detail"]["message"][:200]})
         if r["fit"] == "fit":
             if not r["estimates"]:
                 out["result with no estimates"].append(key)
+            for e in r["estimates"] or []:
+                psi, se = e.get("psi"), e.get("std_err")
+                if not _finite(psi):
+                    out["estimate not finite or missing"].append({**key, "estimate": e.get("estimand"), "psi": psi})
+                elif not _finite(se) and e.get("inference") not in ("point_only", "none", None):
+                    out["estimate with no finite standard error"].append(
+                        {**key, "estimate": e.get("estimand"), "std_err": se, "inference": e.get("inference"),
+                         "support": e.get("support")})
             for surface, value in (r["surfaces"] or {}).items():
                 if isinstance(value, dict) and value.get("outcome") in ("crash", "timeout"):
                     out[f"{surface} raised on a fitted result"].append({**key, "type": value.get("type"),
                                                                        "where": value.get("where"),
                                                                        "message": str(value.get("message"))[:200]})
+    fitted = {r.get("method") for r in records if r.get("fit") == "fit"}
+    tried = {r.get("method") for r in records if r.get("method")}
+    for method in sorted(tried - fitted):
+        out["method never fitted in any case or option set"].append({"method": method})
     return dict(out)
+
+
+def _finite(value: Any) -> bool:
+    try:
+        return value is not None and bool(np.isfinite(float(value)))
+    except (TypeError, ValueError):
+        return False
+
+
+def refusal_table(records: list[dict[str, Any]]) -> list[str]:
+    """Every refusal, grouped by case, method, reason and message (a refusal is not a finding, but
+    a row reading "nothing listed" should see how much of its surface refused)."""
+    groups = Counter()
+    for r in records:
+        if r.get("fit") == "refused":
+            d = r["fit_detail"] or {}
+            groups[(r["case"], r["method"], d.get("reason"), (d.get("message") or "")[:140])] += 1
+    lines = ["| case | method | reason | message | attempts |", "| --- | --- | --- | --- | --- |"]
+    for (case, method, reason, message), count in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1], -kv[1])):
+        lines.append(f"| {case} | {method} | {reason} | {message.replace('|', '/')} | {count} |")
+    return lines
 
 
 def render(records: list[dict[str, Any]]) -> str:
@@ -427,21 +610,28 @@ def render(records: list[dict[str, Any]]) -> str:
     for title, items in listed.items():
         lines += [f"### {title} ({len(items)})", ""]
         groups = Counter((i.get("type"), i.get("where"), (i.get("message") or "")[:120]) for i in items) \
-            if items and "type" in items[0] else None
+            if items and "message" in items[0] else None
         if groups:
             for (typ, where, msg), count in groups.most_common(60):
                 example = next(i for i in items if (i.get("type"), i.get("where"), (i.get("message") or "")[:120]) == (typ, where, msg))
-                lines.append(f"- {count} x `{typ}` at `{where}`: {msg} (e.g. {example['case']} / "
-                             f"{example['estimand']} / {example.get('method')} / {example.get('options')})")
+                lines.append(f"- {count} x `{typ}` at `{where}`: {msg} (e.g. {example.get('case')} / "
+                             f"{example.get('estimand')} / {example.get('method')} / {example.get('options')})")
         else:
             lines += [f"- `{i}`" for i in items[:200]]
         lines.append("")
+    lines += ["## Refusals (not findings; how much of each surface refused)", "", *refusal_table(records), ""]
     return "\n".join(lines) + "\n"
 
 
 def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 120) -> int:
+    from harness.learners import LOG_ENV
+
     os.makedirs(out, exist_ok=True)
     os.environ.setdefault("MPLBACKEND", "Agg")
+    # Set before any worker pool starts, so process workers log and record too.
+    os.environ[LOG_ENV] = os.path.join(out, "learner-logs")
+    os.makedirs(os.environ[LOG_ENV], exist_ok=True)
+    os.environ["CLEVERLY_SUPPORT_RECORD"] = os.path.join(out, "support-record")
     path = os.path.join(out, "fuzz.jsonl")
     done_cases = set()
     if os.path.exists(path):  # resume: skip cases already finished

@@ -23,12 +23,24 @@ and list every place where they do not line up, for X182 and each row's C5 to re
    registered study whose page the matrix never links.
 3. **The implementation matrix.** Each family row and the method-evidence pages it links;
    pages that are not a registered study's page.
-4. **Label emitters.** Every source line that writes the literal ``"supported"``, by module,
-   outside ``_support.py`` and ``_support_rows.py``: a label set outside the row machinery is a
-   place to check that a registered row stands behind it.
-5. **Fitted labels** (with ``--fuzz``): each fuzzer fit whose estimate reads ``supported``,
-   with the evidence the label names; listed when that evidence is not a registered study, or
-   names no row.
+4. **Label emitters.** Every source line that writes the literal ``supported`` (either quote),
+   by module, outside ``_support.py`` and ``_support_rows.py``: a label set outside the row
+   machinery is a place to check that a registered row stands behind it. A label passed through
+   a constant is not found; the support module's own exports are the place to read for those.
+5. **Fitted labels** (with ``--fuzz``): the fuzzer records the library's own classification of
+   each fit (``CLEVERLY_SUPPORT_RECORD``: matched row id, nearest row, conditions, classifier
+   errors) beside each estimate's reported label. Listed: a classification that reads
+   ``supported`` on a row id that is not registered (exact match); an estimate reading
+   ``supported`` with no supported classification behind it; a classification that matched a row
+   while every estimate reads experimental (often a correct per-estimate downgrade, but X182
+   reads why); a classifier failure (the label silently falls back to experimental). The
+   matched rows' evidence is checked in section 1.
+6. **Surfaces** (with ``--fuzz``): ``available_methods`` parity is listed by the fuzzer itself
+   (``fuzz.md``); here, the ``diagnostics`` and ``sensitivity`` capabilities each fitted result
+   reported, tabulated by operation, status and availability, for X182 to set against the rows.
+
+Pages are compared by file name, so two study pages with one name in different folders would be
+confused; none do at the audited commit (the run lists duplicates if any appear).
 """
 
 from __future__ import annotations
@@ -84,7 +96,7 @@ def _emitters(root: Path) -> list[dict[str, Any]]:
         if path.name in skip:
             continue
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
-            if '"supported"' in line and not line.lstrip().startswith("#"):
+            if re.search(r"""["']supported["']""", line) and not line.lstrip().startswith("#"):
                 out.append({"file": str(path.relative_to(root)), "line": number, "text": line.strip()[:160]})
     return out
 
@@ -168,20 +180,50 @@ def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
                 listed["matrix page that is no registered study's page"].append((row["family"][:60], page))
 
     fitted = []
+    capabilities: dict[tuple[str, str, str, bool], int] = defaultdict(int)
+    row_ids = {r.id for r in registered_rows()}
     if fuzz_path and os.path.exists(fuzz_path):
         with open(fuzz_path, encoding="utf-8") as handle:
             for line in handle:
                 rec = json.loads(line)
-                for est in rec.get("estimates") or []:
-                    if est.get("support") == "supported":
-                        slugs = [s.strip() for s in re.split(r"[,;]", str(est.get("support_evidence") or "")) if s.strip()]
-                        fitted.append({"case": rec.get("case"), "estimand": est.get("estimand"),
-                                       "evidence": slugs, "row": est.get("support_row")})
-                        if not slugs:
-                            listed["supported fit naming no evidence"].append((rec.get("case"), est.get("estimand")))
-                        for s in slugs:
-                            if s not in studies and not any(s in r.id for r in registered_rows()):
-                                listed["supported fit naming unregistered evidence"].append((rec.get("case"), s))
+                if rec.get("fit") != "fit":
+                    continue
+                where = (rec.get("case"), rec.get("estimand"), rec.get("method"), rec.get("options"))
+                support = rec.get("support_records")
+                if support is None:
+                    listed["fuzz record without the support classification (rerun the fuzzer)"].append(where)
+                    continue
+                finals = [x for x in support if x.get("record") == "fit_outcome"] or \
+                    [x for x in support if x.get("record") == "classification"]
+                rows_matched = {x.get("row") for x in finals if x.get("label") == "supported"}
+                for x in support:
+                    if x.get("record") == "classification_error":
+                        listed["support classifier failed"].append((*where, x.get("source"), str(x.get("error"))[:200]))
+                for row in rows_matched:
+                    if row not in row_ids:
+                        listed["classification reads supported on an unregistered row"].append((*where, row))
+                labels = [e.get("support") for e in rec.get("estimates") or []]
+                if "supported" in labels:
+                    fitted.append({"case": where[0], "estimand": where[1], "method": where[2],
+                                   "options": where[3], "rows": sorted(r for r in rows_matched if r)})
+                    if not rows_matched:
+                        listed["estimate reads supported with no supported classification"].append(
+                            (*where, [x.get("nearest") for x in finals][:1]))
+                elif rows_matched and labels:
+                    listed["classification matched a row but every estimate reads experimental"].append(
+                        (*where, sorted(r for r in rows_matched if r)))
+                for facade in ("diagnostics_capabilities", "sensitivity_capabilities"):
+                    caps = (rec.get("surfaces") or {}).get(facade)
+                    if isinstance(caps, list):
+                        for op, available, status, *_ in caps:
+                            capabilities[(facade.split("_")[0], op, status, bool(available))] += 1
+    pages = defaultdict(list)
+    for slug, page in page_of.items():
+        if page:
+            pages[os.path.basename(page)].append(slug)
+    for name, slugs in pages.items():
+        if len(slugs) > 1:
+            listed["study pages sharing one file name (the page join may confuse them)"].append((name, slugs))
 
     return {
         "cleverly_root": str(root),
@@ -194,6 +236,8 @@ def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
         "matrix": matrix,
         "emitters": _emitters(root),
         "supported_fits": fitted,
+        "capabilities": [{"facade": k[0], "operation": k[1], "status": k[2], "available": k[3], "fits": v}
+                         for k, v in sorted(capabilities.items())],
     }
 
 
@@ -212,6 +256,12 @@ def render(report: dict[str, Any]) -> str:
     for title, items in report["listed"].items():
         lines += [f"### {title} ({len(items)})", ""]
         lines += [f"- `{item}`" for item in items[:400]]
+        lines.append("")
+    if report.get("capabilities"):
+        lines += ["## Capabilities reported on fitted results", "",
+                  "| facade | operation | status | available | fits |", "| --- | --- | --- | --- | --- |"]
+        lines += [f"| {c['facade']} | {c['operation']} | {c['status']} | {c['available']} | {c['fits']} |"
+                  for c in report["capabilities"]]
         lines.append("")
     lines += ["## Label emitters outside the row machinery", ""]
     by_file: dict[str, list[int]] = defaultdict(list)
