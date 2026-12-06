@@ -1,10 +1,6 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C4, 2026-12-04 (applies short check `rows/X132/plan-check-B3C3.md`: C-1 to C-4; final for
-implementation). Rev C3 remediates re-review C2 (`rows/X132/plan-review-C2.md`: amend then implement;
-3 major, 9 minor, 4 nits, all adopted; second table at the end). Rev C2 reworked rev C1 after plan review C1 (`rows/X132/plan-review-C1.md`: verdict
-rework; 10 major, 11 minor, 4 nits, all adopted; table at the end). Blip projections moved to Part
-B (`plan-B.md` rev B4, 1.1 item 6).
+Rev C5, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
 
 Code anchors are at cleverly-tmle `db62f9e780` (main). Scope: `rows/X132/scope.md`, Part C. Base:
 Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B4), whose ratio form
@@ -484,7 +480,9 @@ gated and recorded rates are separate, as in B 5.2:
 | --- | --- | --- | --- | --- |
 | compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
 | continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
-| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family | empty bands with the reason |
+| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family, per row kind (joint, censoring) | that kind's SE alone (`_IPCW_FORM[kind]`) |
+| continuous-time band variance, heavy censoring (2.3; review C MA1) | survival oracle, 2,000, censoring heavy enough that some known rows have small `S` above the floor (the 2.3 probe's law, sd of z 1.5-3.6 on arm-1 censoring rows) | 10,000 | family-wise per row kind | that kind's SE alone |
+| continuous-time longitudinal endpoint redraw (2.4; review C mi2) | continuous-longitudinal oracle with runs crossing decision visits, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
 | two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
 | case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | reference; family-wise; first that passes | numbers only |
 | replicate `F`, floor-40 variant (2.6) | JKn with `nu = 30`, bootstrap with `nu = 60`, BRR with `nu = 16` | 10,000 | reference; family-wise | numbers only |
@@ -508,6 +506,11 @@ survival readings above `PAIR_CAP`.
 - Release notes for every family whose calibration family grows.
 
 ## 7. Order of work
+
+The X130 `learner-assessment-families` study's slope cells of laws S (mediation) and CS
+(continuous survival) read the calibration family that Part C's members grow, so they get the
+targeted regeneration Part B gave law L1 (`tests/studies/evidence/family_regen.py`, which says
+those laws keep their slopes until Part C), before the families PR merges.
 
 Part C's code builds on Part B's branch (the ratio form and the cumulative member). It ships after
 Part B merges, in two PRs: families (2.1-2.5, 2.7), then designs (2.6). The designs need their own
