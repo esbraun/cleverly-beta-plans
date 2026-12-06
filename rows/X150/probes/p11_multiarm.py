@@ -17,7 +17,7 @@ res=[]
 for cf in [False,True]:
   for est in [CounterfactualMean(),ATE(reference=0),ATE(reference=2),RiskRatio(reference=1),OddsRatio(reference=0),ATT(reference=0),ATC(reference=0)]:
     try:
-        r=st.identify(est).estimate(outcome_learner=OracleQ(),treatment_learner=OracleG(arms=3),random_state=3,cross_fit=cf)
+        r=st.identify(est).estimate(outcome_learner=OracleQ(arms=3),treatment_learner=OracleG(arms=3),random_state=3,cross_fit=cf)
         f=r.to_frame()
         print(cf,type(est).__name__, [(x,round(p,6),round(l,4),round(u,4),s) for x,p,l,u,s in f[["estimand","psi","ci_lower","ci_upper","support"]].values])
         for x,p,l,u in f[["estimand","psi","ci_lower","ci_upper"]].values:

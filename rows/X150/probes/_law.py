@@ -34,15 +34,15 @@ COV=tuple(f"w{j}" for j in range(P))
 
 class OracleQ(BaseEstimator, ClassifierMixin):
     """Design is [A, W...]; predicts truth."""
-    def __init__(self, kind="binary", amult=1.0): self.kind=kind; self.amult=amult
+    def __init__(self, kind="binary", amult=1.0, arms=2): self.kind=kind; self.amult=amult; self.arms=arms
     def fit(self,X,y,sample_weight=None):
         X=np.asarray(X,float); self.classes_=np.unique(y); self.n_features_in_=X.shape[1]; return self
     def _m(self,X):
         X=np.asarray(X,float)
-        if X.shape[1]==P+2:  # multi-arm one-hot [1(A=1), 1(A=2), W]
-            a=X[:,0]+2*X[:,1]; W=X[:,2:]
+        if self.arms==3:  # multi-arm one-hot [1(A=1), 1(A=2), W, extra...]
+            a=X[:,0]+2*X[:,1]; W=X[:,2:2+P]
         else:
-            a=X[:,0]; W=X[:,1:]
+            a=X[:,0]; W=X[:,1:1+P]
         return Q_bin(a,W) if self.kind=="binary" else Q_cont(a,W)
     def predict_proba(self,X):
         p=self._m(X); return np.column_stack([1-p,p])
@@ -50,8 +50,14 @@ class OracleQ(BaseEstimator, ClassifierMixin):
         return self._m(X)
 
 class OracleQReg(OracleQ, RegressorMixin):
+    """Continuous oracle. The library trains the outcome learner on (Y - lo)/(hi - lo) for
+    q_bounds=(lo, hi), so the oracle predicts on that scale when bounds are given."""
     _estimator_type="regressor"
-    def __init__(self, kind="continuous", amult=1.0): self.kind=kind; self.amult=amult
+    def __init__(self, kind="continuous", amult=1.0, arms=2, bounds=None): self.kind=kind; self.amult=amult; self.arms=arms; self.bounds=bounds
+    def predict(self,X):
+        m=self._m(X)
+        if self.bounds is None: return m
+        lo,hi=self.bounds; return (m-lo)/(hi-lo)
     def fit(self,X,y,sample_weight=None):
         X=np.asarray(X,float); self.n_features_in_=X.shape[1]; return self
 
@@ -60,7 +66,7 @@ class OracleG(BaseEstimator, ClassifierMixin):
     def fit(self,X,y,sample_weight=None):
         self.classes_=np.unique(y); self.n_features_in_=np.asarray(X).shape[1]; return self
     def predict_proba(self,X):
-        W=np.asarray(X,float)
+        W=np.asarray(X,float)[:,:P]
         if self.arms==2:
             p=g_true(W); return np.column_stack([1-p,p])
         return g_multi(W)
