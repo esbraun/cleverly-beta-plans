@@ -2,22 +2,18 @@
 
 ## Current state
 
-- State: scale harness (cells, ladders, laws, learners, wrapper check) reviewed twice and fixed;
-  wrapper check clean on 16 compositions (0 mismatches, both mutation controls caught). The
-  TMLE vs one-step ladder passed its design review for its scope only (binary ATE, in-sample;
-  probe slopes TMLE -0.92, plug-in -0.42, mutated -0.45). The fuzzer and the support
-  cross-check are **not ready** (review 2: learners passed to methods that refuse them,
-  swallowable timeout, missing parity and non-finite listings, partial estimand grid; the
-  cross-check's fitted-label join reads fields `to_frame()` lacks). HOWTO says so.
-- Branches: `claude/project-thread-mhrviu` (plans).
-- Open PRs: the harness plans PR (this branch).
-- Running jobs: none. The first fuzz run stopped at the big-category case (a `DataError` at
-  study construction aborts the run; follow-up fix).
-- Scratch: `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad` in the
-  X145 cloud session.
+- State: scale harness, wrapper check and the one-step ladder (scope: binary ATE, in-sample)
+  merged (plans #1387, 12-06); coordinator told. Review-2 fixes to the fuzzer and cross-check
+  committed on the branch (663418a); Opus re-review running; full fuzz run running.
+- Branches: `claude/project-thread-mhrviu` (plans), restarted from main after #1387.
+- Open PRs: none (the follow-up PR opens after the re-review passes).
+- Running jobs: full fuzz run in the X145 cloud session into `$S/fuzz2` (log `$S/fuzz2.log`);
+  if lost, rerun `python -m harness fuzz --out <scratch> --timeout 120` (resumes by case).
+- Scratch: `$S` = `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad`
+  in the X145 cloud session.
 - Open decisions: none.
-- Next step: merge the harness PR, tell the coordinator; then fix the fuzzer and cross-check
-  findings in a second plans PR, finish the fuzz run, and route its observations.
+- Next step: fix re-review findings, open and merge the follow-up plans PR, run the cross-check
+  with `--fuzz`, send the fuzz listing to the coordinator for the owning rows, delete scratch.
 
 ## Observations for other rows (not findings: X145 judges nothing)
 
@@ -73,3 +69,10 @@ One dated entry per step, newest last.
   wrappers keep exact-class nuisance readings.
 - 12-06: review 2 of the ladder, fuzzer and cross-check: ladder READY in scope (margin, amplitude
   and resume fixes applied); fuzzer and cross-check NOT READY, marked so in HOWTO.
+- 12-06: harness merged (plans #1387). Fuzzer and cross-check review-2 fixes on the branch:
+  learner drops and one retry when a refusal blames the learner set, `BaseException` timeout,
+  the library's support classification recorded per fit, new listings (available but refused,
+  non-finite estimates, classifier failures, methods never fitted, refusal table), wider grid
+  (CATE, optimal-rule contrast, dose curve, CDE, trial ATE, case-control; bootstrap, linear
+  fluctuation, repeated splits, two jobs). Small run: in-sample case-control TMLE classifies
+  `supported` on T-case-control.design-i while its estimates read experimental (for X182).
