@@ -59,6 +59,11 @@ def main(argv: list[str] | None = None) -> int:
     p_fuzz.add_argument("--only", default=None, help="comma-separated case names")
     p_fuzz.add_argument("--timeout", type=int, default=120, help="seconds per attempt")
 
+    p_one = sub.add_parser("onestep", help="TMLE against one-step ladder (needs its design review)")
+    p_one.add_argument("--out", required=True)
+    p_one.add_argument("--replicates", type=int, default=200)
+    p_one.add_argument("--ladder", default="1000,4000,16000,64000")
+
     args = parser.parse_args(argv)
     if args.command == "cell":
         from harness.cell import main as cell_main
@@ -88,6 +93,10 @@ def main(argv: list[str] | None = None) -> int:
         result = ladders.exponent(records, args.axis, args.measure)
         print(json.dumps({k: v for k, v in result.items() if k != "points"}, indent=1, default=str))
         return 0
+    if args.command == "onestep":
+        from harness.onestep_ladder import main as one_main
+
+        return one_main(args.out, args.replicates, tuple(int(x) for x in args.ladder.split(",")))
     if args.command == "fuzz":
         from harness.fuzzer import main as fuzz_main
 

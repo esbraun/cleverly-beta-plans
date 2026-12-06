@@ -162,9 +162,34 @@ def _locate_rows(X: np.ndarray, name: str) -> tuple[np.ndarray, int]:
         "cannot read (a transformed or reordered covariate block)")
 
 
+def perturbation_q(frame: Any) -> np.ndarray:
+    """The fixed smooth direction of the outcome perturbation, h_Q(x) = 1 + 0.5 x001."""
+    return 1.0 + 0.5 * frame["x001"].to_numpy()
+
+
+def perturbation_g(frame: Any) -> np.ndarray:
+    """The fixed smooth direction of the propensity perturbation, h_g(x) = 0.3 + 0.5 x002."""
+    return 0.3 + 0.5 * frame["x002"].to_numpy()
+
+
+def _logit(p: np.ndarray) -> np.ndarray:
+    return np.log(p) - np.log1p(-p)
+
+
+def _expit(x: np.ndarray) -> np.ndarray:
+    return 1.0 / (1.0 + np.exp(-x))
+
+
 class _Oracle(BaseEstimator):
-    def __init__(self, truth: str = "") -> None:
+    """``perturb`` (default 0) moves the oracle off the truth on the link scale by a fixed
+    smooth function (``perturbation_q`` and ``perturbation_g``) times ``perturb``: for a binary
+    outcome the arms move in opposite directions (+ for a = 1, - for a = 0), so a skipped
+    fluctuation leaves a first-order bias that cannot cancel in a contrast. Used only by the
+    TMLE against one-step ladder (``onestep_ladder.py``)."""
+
+    def __init__(self, truth: str = "", perturb: float = 0.0) -> None:
         self.truth = truth
+        self.perturb = perturb
 
     def _frame_rows(self, X: Any) -> tuple[Any, Any, np.ndarray, int]:
         X = np.asarray(X, dtype=float)
@@ -192,7 +217,14 @@ class OracleOutcome(RegressorMixin, _Oracle):
         frame, truth, rows, _ = self._frame_rows(X)
         a = X[:, self.treatment_column_]
         sub = frame.iloc[rows]
-        return np.asarray(truth.nuisances["Q"](sub, a), dtype=float)
+        q = np.asarray(truth.nuisances["Q"](sub, a), dtype=float)
+        if self.perturb:
+            sign = np.where(a > 0.5, 1.0, -1.0)
+            if np.all((q > 0) & (q < 1)):
+                q = _expit(_logit(q) + sign * self.perturb * perturbation_q(sub))
+            else:
+                q = q + sign * self.perturb * perturbation_q(sub)
+        return q
 
 
 class OracleOutcomeClassifier(ClassifierMixin, OracleOutcome):
@@ -237,6 +269,10 @@ class OraclePropensity(ClassifierMixin, _Oracle):
     def predict_proba(self, X: Any) -> np.ndarray:
         frame, truth, rows, _ = self._frame_rows(X)
         g = np.asarray(truth.nuisances["g"](frame.iloc[rows]), dtype=float)
+        if self.perturb:
+            if g.ndim != 1:
+                raise OracleLayoutError("the propensity perturbation is defined for a binary treatment")
+            g = _expit(_logit(g) + self.perturb * perturbation_g(frame.iloc[rows]))
         full = np.column_stack([1 - g, g]) if g.ndim == 1 else g
         # Arms are labelled 0..K-1 in the generator; return the fitted classes' columns.
         return full[:, self.classes_.astype(int)]
