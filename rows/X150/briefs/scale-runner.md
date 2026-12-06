@@ -9,7 +9,7 @@ thresholds or seeds, no rerun to change a result. Report back to the X150 thread
 ```bash
 cd /home/user/cleverly-tmle && git fetch -q origin && git checkout -q 7fec4e78 && git status -s   # must be empty
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
-cd /home/user/cleverly-beta-plans && git fetch -q origin && git checkout -q <COMMIT>   # the brief's plans commit
+cd /home/user/cleverly-beta-plans && git fetch -q origin && git checkout -q 1d442be42314c81fc8e5d0dfc79cd84706990731   # plans branch claude/project-thread-epv1y8
 nproc --all     # expect 4; one cell at a time
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 PY=/home/user/cleverly-tmle/.venv/bin/python
