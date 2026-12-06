@@ -8,7 +8,7 @@
 - Open PRs: none.
 - Running jobs: P0 pilot (`brief-b-p0.md`, pin 578d4d32), thread "Run X131 Part B pilot P0"; checkpoints on cleverly-tmle `claude/x131b-p0-ckpt`.
 - Open decisions: none.
-- Next step: read P0, write the declaration and driver `survival_calibration_local.py`, design test and study design review; P0 pilot brief and runner; declaration, design review, runs, registration.
+- Next step: read P0 (runner thread "Run X131 Part B pilot P0"); set `GAMMA` and `TARGET_TIME` from its summary, commit `survival_calibration_local_p0.json`, clear `DECLARATION_PENDING` after the Opus study design review; then the declared-run brief (two cloud shards); P0 pilot brief and runner; declaration, design review, runs, registration.
 
 ## Log
 
@@ -74,3 +74,5 @@ One dated entry per step, newest last.
 - 2026-12-06: plan review 3 (amend then implement; 0 majors, 4 minors, 4 nits); rev 4 adopts all, `seeded` replaced by the recorded `seed`. Code: `_covariate_matrix`, no-estimator withhold, test 4(a) through `local_calibration` (t 6.3 to 8.5 shipped, -1.6 to -0.1 with the arm zeroed, over 6 seeds), docs subsection.
 - 2026-12-06: docs done (`nox -s docs` passes, docs_impact PASS with 4 waivers); interaction-size laws and the P0 driver `tests/studies/survival_calibration_local_pilot.py` at cleverly-tmle b2998041 (smoke: 4 to 7.5 s per fit); brief `brief-b-p0.md`.
 - 2026-12-06: implementation review (`impl-B-review.md`: 0 blockers, 3 majors, 6 minors, 7 nits); all remediated at cleverly-tmle fb4ce87e except N1 (reason in the table). MJ3 was a P0 driver seed-dtype bug: fixed at 578d4d32 and the brief repinned (plans #1370) before any chunk was used.
+- 2026-12-06: study driver `tests/studies/survival_calibration_local.py`, properties module, design test `tests/unit/test_survival_calibration_local_design.py` (36 checks pass) and declared run form `tests/canonical/survival_calibration_local/regenerate.py` (pending) on cleverly-tmle `claude/project-thread-a3gr5k`. Smokes: one key per cell through the properties pipeline (all 45 cells written; F 6 s, O 1.3 s, D1 with M2 4.5 s per key); the declared form runs end to end at `--replicates 2` (primary gates fail at r = 2 as expected; the shared runner skips properties on a smoke). D5 split into D5 (INT) and D5c (INTc), 500 each, as the plan's two-law D5 row.
+- 2026-12-06: study design review (`study-B-review.md`: amend then run; 0 blockers, 0 majors, 4 minors, 4 nits); all adopted in plan rev 5 and cleverly-tmle 5380b0a7, including the optional L1 cell (law C at n = 8000, 500 fits, 7.9 CPU-h). The run waits only on P0's interaction sizes.
