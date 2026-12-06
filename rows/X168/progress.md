@@ -12,7 +12,8 @@
   became "also seen in X168" lines: X163-F4 (positivity violation silent and `supported`, fix table)
   and X163-F1 (string covariates crash), both owned by the X163 thread.
 - Smoke: 10 configurations x 200 replicates, no alarm ([probes/p11_results.md](probes/p11_results.md)).
-- In flight: findings review by a fresh subagent.
+- X168-F3 (nit, docs): the user-guide row on an arm with no event omits the contrast.
+- Findings review 1 and a narrow re-review done and remediated ([findings-review-1.md](findings-review-1.md)); clean of blockers and majors.
 - Next: remediation of the review, plans PR, summary to coordinator; F1 fix-table entry once the
   review confirms it; scale cells (C6) when X145's harness lands, evidence to
   `rows/X137/audit-evidence-X168.md`.
