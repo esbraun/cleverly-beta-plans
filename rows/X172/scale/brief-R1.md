@@ -52,13 +52,15 @@ After each cell finishes, write its row and push:
 
 ```bash
 $PY -m harness table $SCRATCH > ../../rows/X172/scale/R1-table.md
-cp $SCRATCH/<cell>/record.json ../../rows/X172/scale/<cell>.record.json
-git add ../../rows/X172/scale && git commit -m "X172 R1: <cell> record" && git push -u origin claude/x172-r1-runner
+git add ../../rows/X172/scale && git commit -m "X172 R1: <cell> table" && git push -u origin claude/x172-r1-runner
 ```
 
 Push at least hourly while a cell runs (commit the partial `R1-table.md` if the harness can
 render it, else a one-line note of the elapsed time in `rows/X172/scale/R1-notes.md`). Do not
 open a PR: the X172 thread folds the results into its plans PR.
+
+Records stay in scratch (HOWTO rules); only the table is committed. Keep `$SCRATCH` until
+the X172 thread confirms it has read the results.
 
 ## Report
 
