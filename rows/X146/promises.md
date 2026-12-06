@@ -45,6 +45,11 @@ symbols in the X146 section of the symbol map, and the `learner-choice` tutorial
 | P32 | Memory guard: the budget is the available memory (cgroup-aware) or `max_memory_bytes` | `utils/memory.py` docstrings | read; scale cells (C6) |
 | P33 | `map_parallel`: warnings recorded the same at any `n_jobs` | `utils/parallel.py` docstring | p03 n_jobs path |
 | P34 | Learners receive the design as a float matrix (implicit: one-hot encoded, first level dropped, per `CausalData.from_frame`) | `CausalData.from_frame` docstring only; no reader page says what a learner receives | p01 (ColumnTransformer by name) |
+| P36 | SuperLearner `n_jobs`: candidate fits in parallel give the same ensemble | NL, `SuperLearner` docstring | not probed directly; the study path at `n_jobs=4` is p03 |
+| P37 | `clip` on the default ensemble keeps predictions in [0, 1] | NL "The default learner" | read (`_clip`); not probed |
+| P38 | `keep_learners` is refused on CTMLE, continuous-time survival, mediation and `rank_exposures`; an un-picklable learner is refused by name at `n_jobs > 1` | NL "Fitted learners on the result" | p11 A (CTMLE); the review checked the pickling refusal at `n_jobs=2` (its message repeats "Fit with n_jobs=1", a nit) |
+| P39 | No memory guard counts kept learners; `pickled_size()` gives their size | NL, RT | p03 sizes; C6 |
+| P40 | Two-class probabilities read the right column for any two wanted classes | `predict_probabilities` contract | p12 |
 | P35 | Scale: a cheap two-candidate SL costs 6-9x one fit; default stack 360 candidate fits per binary ATE | infrastructure review, RT | C6, waits for X145 |
 
 ## The tutorial

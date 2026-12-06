@@ -27,11 +27,13 @@ P35 in [promises.md](promises.md).
 | GLM aliased and constant columns; zero weights equal the subset fit | pass (p07): aliased and constant columns inactive with identical predictions; zero-weight fit equal to the subset fit to 0 |
 | GLM NaN input; screen NaN input | finding [X146-F3](../../external-review/library-audit-2026-12-06/findings/X146-F3.md) |
 | Screen on a known law | pass (p07): keeps the confounder and the outcome-only covariate, drops the instrument and noise, as the screen promises |
-| Invariances: arm relabelling | pass (p09): treatment coded {0,1} and {1,2} give identical ATE; {2,1} differs by 4e-6 (the inner stratified folds of a flipped target, as expected of an adaptive ensemble) |
+| Two of K levels on the fit rows through `predict_probabilities` | finding [X146-F8](../../external-review/library-audit-2026-12-06/findings/X146-F8.md) (p12, found by the findings review) |
+| Invariances: arm relabelling | pass (p09; the review also checked `SequentialIPW` and `LTMLE`): treatment coded {0,1} and {1,2} give identical ATE; {2,1} differs by 4e-6 (the inner stratified folds of a flipped target, as expected of an adaptive ensemble) |
 | Invariances: row order, column order, dtypes, names | not applicable here: data ingestion is X147's; the folds are keyed to row position, so a permuted frame has a different split by design (`SplitPlan` binding, p06) |
 | Path agreement: repeat with fixed `random_state` | pass (p03): logistic, CatBoost and the default library repeat bit for bit |
 | Path agreement: `n_jobs=1` against `n_jobs=4` | pass (p03): estimate, SE and influence curve identical for all three learner sets |
-| Path agreement: `keep_learners=True` against `False` | pass (p03): identical numbers; keys `outcome`, `propensity` |
+| Path agreement: `keep_learners=True` against `False` | pass (p03, p11 A): identical numbers on point TMLE (keys `outcome`, `propensity`), DRTMLE (74 keys incl. every round), AdaptiveIPTW (13 keys) and LTMLE (`treatment`, `censoring`, `outcome`, `pseudo_outcome`); `save()`/`load()` keeps the kept keys (DRTMLE, AdaptiveIPTW); `CTMLE` refuses with `MethodConfigurationError` as documented. Not probed: the other estimators of the docs list, `ConstantFit` labels, `candidates()` |
+| Deep seeding (`seed_unset`) | pass (p11 B): an unset seed in a pipeline step takes the fit's seed; an explicit seed is kept; the caller's object is unchanged; two global seeds give the identical seeded fit |
 | Path agreement: `max_memory_bytes` chunked path | not applicable: no point route on this surface reads it (P31); the guards are X163, X170, X171 |
 | Path agreement: `save()`/`load()` | X148 |
 | Nonzero witness for terms that vanish at the truth | not applicable: no targeting or estimating-equation term in this surface; the meta-learner checks above are exact against a search |
@@ -53,7 +55,8 @@ P35 in [promises.md](promises.md).
 | String and categorical covariates, pandas input | finding [X146-F1](../../external-review/library-audit-2026-12-06/findings/X146-F1.md) for name-based pipelines; one-hot path works with CatBoost, LightGBM and index-based pipelines (p01) |
 | String treatment labels | pass (p01) |
 | String class labels (public SuperLearner) | [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md) |
-| Weights; clusters (60 teams) | pass (p01): every learner set fits; labels as the design rules give |
+| Weights; clusters (60 teams) | pass (p01, rerun with the SE column read): every learner set fits with finite SE; labels as the design rules give |
+| A 1,000-level categorical | not attempted: one-hot gives about 999 dense columns to every learner; a C6 cell (below) |
 | polars and Arrow inputs; the other C3 data cases | X147 |
 
 ## C4 Errors and refusals
@@ -63,8 +66,10 @@ P35 in [promises.md](promises.md).
 | `CrossFitting` documented refusals | pass (p06): `repeats=0`, `repeats=2, enabled=False`, `n_folds` 0 or 1, `stratify_by="treatment"` raise `MethodConfigurationError` |
 | `learner_folds` below 2 | [X146-F5](../../external-review/library-audit-2026-12-06/findings/X146-F5.md) (p10) |
 | `SplitPlan` refusals | pass (p06): a label-only plan, a bound plan on other rows (other n: `DataError`; same n: fingerprint mismatch `DataError`), and a plan with more folds than declared (`MethodConfigurationError`); `unbound()` reuses |
+| `UngroupedResamplingWarning` under clusters | pass (p11 C): `GridSearchCV` and HGB with `early_stopping=True` warn once and fit; LightGBM, which does not resample, does not warn |
+| Untasked `SuperLearner` in classification roles | pass in a 3-arm point treatment and the LTMLE treatment and censoring slots (p11 D); [X146-F9](../../external-review/library-audit-2026-12-06/findings/X146-F9.md) in the g-formula's categorical slot (p12) |
 | Un-cloneable learner, string learner | covered by `tests/unit/test_learner_object_contract.py`; not re-probed |
-| Composition fuzzer output for this surface | waits for X145 |
+| Composition fuzzer output for this surface | open: waits for X145 |
 
 ## C5 Support-label honesty
 
@@ -73,16 +78,17 @@ P35 in [promises.md](promises.md).
 | `nuisance_class` readings | pass (p05): `LogisticRegression` parametric; `LogisticRegressionCV`, scaler, spline and polynomial pipelines, an SL of those donsker; CatBoost, LightGBM, HGB, GridSearchCV, SL with CatBoost adaptive; a CatBoost subclass declaring `cleverly_learner_family = "donsker"` reads donsker |
 | B2 in-sample label | pass (p05): every adaptive reading gives `experimental` in sample and the row's `supported` when cross-fitted; donsker readings stay `supported` in sample |
 | A `ColumnTransformer` of a fixed scaler reads adaptive | pass, conservative: the reading names only fixed-basis transforms; not a finding |
-| X145's automated cross-check | waits for X145 |
+| X145's automated cross-check | open: waits for X145 |
 
 ## C6 Scale
 
-Waits for X145's harness (plan section 4). Cells owed by this row, recorded as not attempted:
+Open: waits for X145's harness (plan section 4). Cells owed by this row, recorded as not attempted:
 R0 and R1 for the default library and a CatBoost and a LightGBM learner set on the point ATE; the
 n and p ladders of the default stack's per-candidate cost; `planned_fits` against counted calls at
 R0 (exact at small n, p08); `n_jobs=4` with CatBoost `thread_count` default and 1 (X146-F4);
 `keep_learners=True` pickled size at R1 (23 MB at n = 1,000 with the default library, p03);
-`GLM`, `screen_treatment=True` and the L1 path at R0 and R2. Evidence goes to
+`GLM`, `screen_treatment=True` and the L1 path at R0 and R2; the 1,000-level category stress
+variant (one-hot width); kept-learner memory, which no guard counts (NL). Evidence goes to
 `rows/X138/audit-evidence-X146.md`.
 
 ## C7 API consistency
@@ -105,10 +111,10 @@ R0 (exact at small n, p08); `n_jobs=4` with CatBoost `thread_count` default and 
 | SuperLearner weights, NNLS and `nnloglik` | pass (p04) |
 | Screeners | pass (p07) except NaN ([X146-F3](../../external-review/library-audit-2026-12-06/findings/X146-F3.md)) |
 | Fold plans | pass (p06): `random_partition` equals `KFold(shuffle)` and grouped `GroupKFold(shuffle)` as documented; clusters whole |
-| `keep_learners` | pass (p03) |
+| `keep_learners` | pass (p03, p11 A) |
 | `thread_limit` | [X146-F4](../../external-review/library-audit-2026-12-06/findings/X146-F4.md) |
 | `planned_fits` against counted fits | pass (p08): exact (60, 66, 90 fits) for the default library, an explicit SL with CatBoost, and missing outcomes |
-| Data validation, inference plumbing, save and load | X147, X149, X148 |
+| Data validation, inference plumbing, save and load | X147, X149, X148. Seen in passing for X148: `to_frame()` names the SE column `std_err` while the estimate's attribute is `std_error` |
 
 ## Tutorial run
 

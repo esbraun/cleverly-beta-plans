@@ -108,7 +108,7 @@ def run(name, outcome_factory, treatment_factory, frame, design_kw, est_kw):
                 **est_kw,
             )
             row = result.to_frame().iloc[0]
-            out = f"OK psi={row['psi']:.4f} se={row.get('se', float('nan')):.4f} support={row['support']}"
+            out = f"OK psi={row['psi']:.4f} se={row['std_err']:.4f} support={row['support']}"
         except Exception as exc:  # noqa: BLE001
             tb = traceback.format_exc().strip().splitlines()
             out = f"FAIL {type(exc).__name__}: {str(exc)[:300]} | at {tb[-3].strip()[:160] if len(tb) > 2 else ''}"
