@@ -38,7 +38,11 @@ class OracleQ(BaseEstimator, ClassifierMixin):
     def fit(self,X,y,sample_weight=None):
         X=np.asarray(X,float); self.classes_=np.unique(y); self.n_features_in_=X.shape[1]; return self
     def _m(self,X):
-        X=np.asarray(X,float); a=X[:,0]; W=X[:,1:]
+        X=np.asarray(X,float)
+        if X.shape[1]==P+2:  # multi-arm one-hot [1(A=1), 1(A=2), W]
+            a=X[:,0]+2*X[:,1]; W=X[:,2:]
+        else:
+            a=X[:,0]; W=X[:,1:]
         return Q_bin(a,W) if self.kind=="binary" else Q_cont(a,W)
     def predict_proba(self,X):
         p=self._m(X); return np.column_stack([1-p,p])
