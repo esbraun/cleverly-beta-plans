@@ -2,10 +2,10 @@
 
 ## Current state
 
-- 2026-12-06: audit phase started. Pinned cleverly-tmle `main` 7fec4e78. Venv: Python 3.13,
+- 2026-12-06 22:40Z: audit phase. Pinned cleverly-tmle `main` 7fec4e78. Venv: Python 3.13,
   `cleverly[dev]` + CatBoost 1.2.10, NumPy 2.5.5, pandas 3.1.2, scikit-learn 1.9.1.
-- Probes in `probes/` (run from that folder with the cleverly-tmle venv). `_law.py` holds the
-  oracle law and learners. p02/p04: oracle exact identities for mean, ATE, RR, OR, ATT, ATC in
-  sample all match a hand TMLE to 1e-9.
-- Next: promises.md (C1), cross-fit and option probes, C3/C4 edge cases, C5, C7.
-- Scale cells (C6) wait for X145's harness.
+- Done: promises.md (C1), probes p00-p23, coverage.md, findings X150-F1 to F5 (F1-F3 minor,
+  F4 nit, F5 an alarm for a declared study owned by X151). No blocker or major so far.
+- Running: the three tutorials under `execute_notebook.py --check` (scratch log only).
+- Next: tutorial verdicts; findings review (fresh subagent); C6 scale cells once X145's harness
+  lands; X136 evidence file; summary to the coordinator.
