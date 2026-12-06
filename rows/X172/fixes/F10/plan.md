@@ -12,8 +12,9 @@ The Wald guard is the primary fix; the preflight refusals catch only exact degen
 1. **Wald guard** (the control refit's test, `refute.py:~6972`): when the control fit's standard
    error is at rounding scale, `z` and the p-value are NaN, `passed` is `None`, and `withheld`
    says the control's estimate is 0 by construction (the adjustment set determines the control).
-   Rounding scale: below `1e-8 x sd(control)` on the analysis rows for a difference estimand,
-   below `1e-8` for a ratio estimand read on the log scale (unitless). Review 1 measured rounding
+   Rounding scale: below `1e-8 x sd(control)` on the analysis rows for a difference estimand, and
+   below `1e-8` on the estimate's inference scale otherwise (`plugin_std_error` is on that scale,
+   e.g. `log_psi` for a ratio, so it is unitless). Review 1 measured rounding
    SEs of 4e-17 to 8e-17 at sd 1 and an informative SE of 2e-3, so the margins are wide. This
    catches nonlinear exact functions a flexible learner fits (`W1*W2` with a polynomial learner
    gives z = -8.03 today and passes any linear floor) and repeated-outcome controls (n x K
@@ -28,7 +29,8 @@ The Wald guard is the primary fix; the preflight refusals catch only exact degen
    cannot detect bias"; the pre-treatment text (dropped confounder, false alarm) is unchanged.
    Longitudinal fits read the baseline (`_adjustment_set`): a control determined by time-varying
    L has a nonzero contrast, since L is treatment-affected.
-3. `_planned_refits.py:696` counts `_residual_check_fits` for the default kind too, so
+3. `_planned_refits.py:696` counts `_residual_check_fits` for the default kind too, under the same
+   gates as the preflight (one value per unit, all finite, no repeated outcome), so
    `planned_refits` stays equal to the counted fits.
 4. The new preflight branch sits in the existing `negative_control_design` rule of
    `_REQUEST_RULES`, which `refute_refusal` (the capability row) reads too.
@@ -42,9 +44,8 @@ The Wald guard is the primary fix; the preflight refusals catch only exact degen
   gives `|z| < 3` (seeded, n = 2,000). Mutation control: the 0.01 floor on the default kind
   refuses the first and fails the test.
 - Guard end to end: a `PolynomialFeatures(2) + LinearRegression` learner with control `W1*W2`
-  gives NaN z and the withheld reason; `W1` with `negative_control_floor=1e-12` and a
-  `pre_treatment` kind (so preflight passes) is guarded too; removing the guard makes both print
-  z = 8 and fail.
+  gives NaN z and the withheld reason, on the default kind and on `pre_treatment` (where the
+  linear floor passes `W1*W2`); removing the guard makes both print z = -8 and fail.
 - A repeated-outcome longitudinal fit with a baseline column copied to every node: guarded.
 - A ratio estimand (`rr`) with an exact control: guarded on the unitless scale.
 - Run: the NCO test modules, `test_planned_refits.py`, `test_capability_row_predicates.py`,

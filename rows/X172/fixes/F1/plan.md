@@ -53,8 +53,12 @@ estimates reads.
 **A. Otherwise refuse in preflight.** A new named entry in `_REQUEST_RULES` (`refute.py:2072`),
 which `_refute_preflight`, `planned_refits` and `refute_refusal` (the capability row) all read,
 placed after `negative_control_design` so F10's refusal wins when both apply (a learner would not
-rescue a degenerate control); structural fits skip it. `test_capability_row_predicates.py:606`
-pins the rule order and gains the entry. The rule: a non-binary control on a point fit with a classification-only outcome
+rescue a degenerate control); structural fits and `AdaptiveIPTW` (as `_control_estimator` does) skip it.
+`test_capability_row_predicates.py:606` pins the rule order and gains the entry. The keyword joins
+`_RefuteRequest` and `refute_refusal` (`refute.py:~2141`), so the capability row agrees with
+`refute()` with and without it; the `_disagreement` harness gains an agreement case for each.
+"Non-binary" is decided before any refit with the same test `with_outcome` uses to set the
+control's family. The rule: a non-binary control on a point fit with a classification-only outcome
 learner and no `negative_control_learner` refuses with `invalid_declaration`, before any refit,
 naming the two remedies (pass `negative_control_learner=`, or a binary control).
 
