@@ -46,6 +46,9 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
+| 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness (thread "Fix treatment covariates lost on dedup") | none |
+| 2 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
+| 3 | X147-F3 | major: a missing numeric cluster id becomes one more cluster (`findings/X147-F3.md`) | fix merged with a regression test; owner X147 thread unless the coordinator starts one | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -128,7 +131,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 126 | X145 Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | approved 2026-12-06; scope `rows/X145/scope.md` | none | build the harness, fuzzer and support cross-check |
 | 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X146/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X147/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | audit in progress (thread "Audit Study API and data ingestion"); C1-C5, C7 probed at cleverly-tmle 7fec4e78; findings review clean after remediation; X147-F1 (blocker), F2, F3 (major) in the fix table, minors F4-F11 for the batch PR; scale cells wait on X145 | none | scale cells with the X145 harness and `rows/X136/audit-evidence-X147.md`; F3 fix; minors PR |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | audit phase (thread "Audit result surfaces and saved artifacts"); C1-C5 and C7 done on main 7fec4e78, findings X148-F1 to F9 (8 minor, 1 nit, no blocker or major) | none | scale cells on the X145 harness and `rows/X136/audit-evidence-X148.md`; fuzzer and cross-check readings; findings review; minors PR |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X149/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X150/scope.md` | none | claim in wave order; read the plan, then promises.md |
