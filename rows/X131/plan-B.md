@@ -416,9 +416,7 @@ validation of their learners, and present the test as a tool for that.
 
 ### 5.1 Pilot
 
-`rows/X131/pilot-b/pilot.py` (driver on Part A's study code), results in the same folder. Rejection
-rates at 5%, n = 2000, the default HGB, `L` the study's linear-regression control:
-
+`rows/X131/pilot-b/pilot.py` (driver on Part A's study code), results in the same folder:
 rejection rates at the one-sided 5% level, mean and standard deviation of `t`, n = 2000, and Part
 A's global test on the same draws. The split is seeded per draw; the oracle rows use true curves.
 
@@ -433,16 +431,18 @@ A's global test on the same draws. The split is seeded per draw; the oracle rows
 | 34 | CINT (γ_c = 0.55), fitted | censoring | 0.94 (3.31, 1.07) | 0.03 | 0.03 |
 | 37 | CINT (γ_c = 0.7), fitted | censoring | 1.000 (5.51, 0.74) | 0.000 | 0.000 |
 | 40 | C, true, mutation `same_half` | both | 1.000 / 1.000 | - | - |
+| 91 | INT55 (γ = 0.55), fitted | survival | 1.000 (4.06, 0.85); `permute_x` 0.011 | 0.022 | 0.022 |
+| 33 | INTc (γ = 1), fitted | survival | 1.000 (5.03, 0.95) | 0.03 | 0.000 |
+| 36 | CINTc (γ_c = 0.55), fitted | censoring | 0.944 (3.07, 1.09); `permute_x` 0.056 | 0.028 | 0.028 |
 
 Readings: on true curves the split test's `t` is N(0, 1) to the pilot's precision (section 2.3);
-on correctly specified cross-fitted Cox fits it is conservative (mean `t` below 0), the direction
-of Part A's efficient-fit argument and not the liberal one of the 2.4 heuristic; the omitted
-interactions that the global test cannot see are detected, and only by a regressor that can learn
-an interaction (the linear control misses both). `γ_c = 0.55` is declared for `CINT` (pilot power
-0.94 on 34 fits, mean `t` 3.31 against 2.93 for power 0.90); the design test confirms it on 200 fits before
-the declaration. INT at Part A's `γ = 1` reads `t ≈ 8`, so D1 and D2 pass with probability about 1;
-the study adds `INT55` (event `γ = 0.55`), as a power reading, to show the test is not only
-reading a saturated signal.
+on correctly specified cross-fitted Cox fits it is conservative (mean `t` below 0, section 2.4);
+the omitted interactions that the global test cannot see are detected, and only by a regressor
+that can learn an interaction (the linear control misses them); with the rows of `X` permuted the
+detection disappears (`permute_x`, M2's control). The `γ = 0.55` laws read mean `t` 4.06 (INT55)
+and 3.07 to 3.31 (CINT, CINTc), against 2.93 for power 0.90, so they are informative but not
+saturated; the design test's 200-fit rule (section 5) confirms each before the declaration
+(`summary.txt`, `summary-2.txt`).
 
 ## 6. Plots and assessment
 
