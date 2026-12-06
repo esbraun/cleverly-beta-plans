@@ -45,15 +45,18 @@ that draw. The plan cites it as agreeing once the read lands.
    | family | keys | `"survival"` reads | `"censoring"` reads | `"visit"` reads |
    | --- | --- | --- | --- | --- |
    | `continuous_survival` | `survival`, `censoring` | Part A, unchanged | Part A, unchanged | absent |
-   | `longitudinal` | `survival`, `censoring` | the all-cause hazard on a hazard fit (`LTMLE(survival_model="hazard")`, `SurvivalCTMLE`, `SurvivalDRTMLE`); withheld ("the fit models no event hazard") on iterated-mean `LTMLE`, `SDR`, `IPSI`, and on an end-of-study or repeated outcome ("the outcome is not a time to event") | the retention model on every TMLE of the family | absent |
-   | `continuous_longitudinal` | `survival`, `censoring`, `visit` | the all-cause death intensity | the censoring intensity | the visit intensity, up to the cap |
+   | `longitudinal` | `survival`, `censoring` | the all-cause hazard on a fit whose record holds `initial_hazards` (`LTMLE(survival_model="hazard")` with any regimen, `msm=`, separable and learned regimens included, `estimator.py:1705`, `:3429`; `SurvivalCTMLE`; `SurvivalDRTMLE`); withheld ("the fit models no event hazard") on iterated-mean `LTMLE`, `SDR`, `IPSI`, and on an end-of-study or repeated outcome ("the outcome is not a time to event") | the retention model on every TMLE of the family | absent |
+   | `continuous_longitudinal` | `survival`, `censoring`, `visit` | the all-cause death intensity | the censoring intensity | the visit intensity, up to the cap; withheld at `K* = 0` ("no visit is modelled before the last target time") |
 
    The survival clock keeps Part A's key, `"survival"`, in every family (it is the all-cause
-   survival curve's clock; the text calls it the survival clock, not a death clock).
+   survival curve's clock; the text calls it the survival clock, not a death clock). A fit with no
+censoring in the data withholds `"censoring"` ("no unit is censored").
 4. The return type changes from a pair to `dict[str, CensoredPIT]` and `dict[str,
    LocalCalibration]`. `cleverly` keeps no backward compatibility, so Part A's and Part B's
    callers, tests, docs and plot paths change in the same PR. `CensoredPIT.curve` and
-   `LocalCalibration.curve` widen their `Literal` to add `"visit"`. `LocalCalibration` gains
+   `LocalCalibration.curve` (typed `str`, `diagnostics.py:306`, `:945`) take `"visit"`, and
+   `_pit.Curve` (`_pit.py:73`) widens its `Literal`; `_local_seed` keys the curve by index
+   (`diagnostics.py:1041`), so `"visit"` takes index 2. `LocalCalibration` gains
    `form: Literal["baseline", "per_step"]`. New instruments for `resolve(...)`, one per family,
    reading and clock that the study registers, join `evidence.md`.
 5. Storage. The `longitudinal` record already holds what the clocks need (section 4): the
@@ -188,11 +191,15 @@ only what the fitted model reads: `W`, every earlier and current `L`, every earl
 `A` (both clocks read `A_t`, decided before `C_t` and `Y_t`), the step index, and on
 `continuous_longitudinal` the step's time `s_k`, up to the cap's `K*` visits. So the test can see
 a `markov_order=` restriction and the continuous-time window restriction, on which that fit's
-identification rests (a rejection there says the window is too short, which the reading's text
-names). **Layout:** one pooled regression over the at-risk unit-steps, with the columns of a
-history not yet measured at that step set to missing (NaN); the default regressor takes missing
-values natively. A user regressor that refuses NaN on a design with missing columns is refused
-before fitting, with that reason. A declared censoring node's rows are not at-risk rows of the
+identification rests. A per-step rejection on `continuous_longitudinal` can be a window too
+short, an omitted covariate or a form error, and the reading's text names all three. The design
+is built from `data.with_markov_order(None)`, not the node designs, which apply `markov_order=`
+(`longitudinal/data.py:1398`). The regressors of a segment are read at its start; the jump at a
+visit time `s_{k+1}` belongs to segment `k` for death and visit and to segment `k + 1` for
+censoring (section 2.5). **Layout:** one pooled regression over the at-risk unit-steps, with the columns of a
+history not yet measured at that step filled with 0. The step index is a column, and which columns
+are unmeasured is a function of it, so the fill loses nothing and any regressor works. The "where"
+table averages each history column over the rows where it is measured. A declared censoring node's rows are not at-risk rows of the
 censoring clock's design.
 
 **Weights.** Observation weights are one value per unit by construction (`data.py:662-663`). The
@@ -228,9 +235,9 @@ at hazard 0, a real misfit, and the reading's text names it. The readings read t
 
 The steps are the fit's grid times up to the last target time. The jumps are the fitted
 `dΛ̂(u | window)` of each process, each bounded as the fit bounds that process: the combined death
-jumps (`jump_bound_share`), the censoring jumps clipped to `[0, 1]`
+jumps (bounded below one at `JUMP_BOUND`; the record's `jump_bound_share` reports the share), the censoring jumps clipped to `[0, 1]`
 (`_longitudinal_stream.retained`, `survival/longitudinal.py:1082`), the visit jumps at their own
-bound (`visit_bound_share`); the product is `Π(1 − dΛ̂)`, as the fit uses. The fit's
+bound (the record's `visit_bound_share` reports the share); the product is `Π(1 − dΛ̂)`, as the fit uses. The fit's
 at-risk sets carry δ-shifts (`survival/longitudinal.py:1366`, `:1384-1391`): a visit at-risk set
 stops at `stop − δ` on a death exit; a censoring at-risk set stops at `stop − δ` on a death or
 visit exit and enters at `entry − δ`; the death at-risk set is unshifted. The clocks follow them:
@@ -276,7 +283,9 @@ Part A's caveats, except that its coarsening-at-random sentence ("the test reads
 estimator's own coarsening-at-random assumption") is replaced on these families by: "the reading
 tests the fitted hazard against the observed-data hazard; coarsening at random is what makes that
 the full-data hazard, and the reading cannot check it". Plus: each clock tests its own model only;
-the global reading cannot see a covariate omitted at every step (section 2.1); the per-step test sees
+the global reading cannot see a covariate omitted at every step (section 2.1), and it can reject
+a fit that is correct given its own window (`markov_order=`, `x_k`, the frozen window past the
+cap), which the reading's text says; the per-step test sees
 omissions only inside the observed history, and on `continuous_longitudinal` only up to the cap; the event clock reads the hazards at the observed history, not under the
 regimen; past the visit cap the visit clock is not read; the continuations are not read.
 
@@ -323,7 +332,8 @@ regimen; past the visit cap the visit clock is not read; the continuations are n
 - **Witnesses** ("change one stored value, the reading changes"), one per storage path: baseline
   hazard path, covariate path, `SurvivalCTMLE`, `SurvivalDRTMLE`, iterated-mean `LTMLE`, a repeated
   outcome's censoring clock, `markov_order=0` (the per-step design still holds the full history),
-  weights, `SDR`,
+  weights, an `msm=` fit, the V6 law of review 2 (a fit exact given its window, which the global
+  reading rejects), `SDR`,
   `IPSI`, pooled hazards, pooled censoring, `joint_learner=` censoring, a multi-node treatment's
   `observed`, a `TimeToEvent` grid, competing risks, clusters.
 - **Mutations**, each with a control on which it vanishes:
@@ -354,37 +364,44 @@ Laws. **LD**: six nodes, binary `A` held, `W`, a binary-or-normal `L_k` after ba
 the hazard and the censoring (`seqpit_check.py`'s law, with its constants fixed in P0). **LDq**: LD
 with a quadratic term in `L_k` in the hazard and in the retention. **LT**: competing risks on a
 `TimeToEvent` grid, baseline covariates only, covariate-dependent censoring. **CT**: the
-registered continuous-time study's law (`tests/canonical/continuous_time_longitudinal`). **CTn**:
-CT with a non-proportional (time-varying) effect of `L` on the death and censoring intensities.
+registered continuous-time study's law (`tests/canonical/continuous_time_longitudinal`), with its
+visits stopped by design after a number `V` below every fold's cap at `n = 2000` (P0 sets `V` and
+checks `K* ≥ V`), so that no cell reads a past-cap misfit (review 3's `cap.py`: 1 to 3.5% of
+person-time past the cap on the registered law). **CTn**: CT with a non-proportional
+(time-varying) effect of `L` on the death and censoring intensities.
+
+Each power cell reads its own law variant (`LD-h`, `LD-c`, `LDq-h`, `LDq-c`, `CT-d`, `CT-c`,
+`CT-v`, `CTn`), equal to the size law except for the one coefficient P0 tunes. The size and oracle
+cells read the size laws (LD, LT, CT), which P0 does not move.
 
 | cell | estimator | law | nuisances | gated reading |
 | --- | --- | --- | --- | --- |
 | LF1 | `LTMLE(hazard, one_step)`, 10 folds | LD | correct logistic hazards and retention | size: global and per-step, both clocks |
-| LF2 | same | LD | hazard without `L_k` | per-step survival power (global: descriptive, about α) |
-| LF3 | same | LD | retention without `L_k` | per-step censoring power (global: descriptive) |
-| LF4 | same | LDq | hazard and retention linear in `L_k` | global power, both clocks (per-step: descriptive) |
+| LF2 | same | LD-h | hazard without `L_k` | per-step survival power (global: descriptive, about α) |
+| LF3 | same | LD-c | retention without `L_k` | per-step censoring power (global: descriptive) |
+| LF4 | same | LDq-h and LDq-c | hazard, then retention, linear in `L_k` | global power, both clocks (per-step: descriptive) |
 | LF5 | `LTMLE(hazard)`, baseline path | LT | correct | size, both readings, both clocks |
 | LF6 | `SurvivalCTMLE` | LT, one cause | correct library | survival clock size, both readings; censoring descriptive (section 2.2) |
 | LF7 | iterated-mean `LTMLE`, end-of-study outcome | LD's covariates, an end-of-study `Y` | correct retention | censoring size, both readings |
 | LO1 | oracle | LD | true hazards and retention | size of each statistic |
 | CF1 | `ContinuousLongitudinalTMLE`, 10 folds | CT | `CoxHazard("main")` for every intensity (the default library holds `CoxHazard("treatment")`, which omits `L`) | size: both readings, three clocks |
-| CF2 | same | CT | death intensity without `L` | per-step survival power |
-| CF3 | same | CT | censoring without `L` | per-step censoring power |
-| CF4 | same | CT | visit intensity without `L` | per-step visit power |
+| CF2 | same | CT-d | death intensity without `L` | per-step survival power |
+| CF3 | same | CT-c | censoring without `L` | per-step censoring power |
+| CF4 | same | CT-v | visit intensity without `L` | per-step visit power |
 | CF5 | same | CTn | `CoxHazard("main")` (proportional) | global power, survival and censoring |
 | CO1 | oracle | CT | the true continuous compensator at each unit's own times (the interval degenerates to the point PIT) | size of each statistic |
-| M1 | mutation | LD with a treatment effect on the hazard | the survival clock at a regime's level | global survival reading must reject (per-step descriptive) |
+| M1 | mutation | LD (its treatment effect on the hazard, −0.5; review 3: global 0.995, per-step 0.863) | the survival clock at a regime's level | global survival reading must reject (per-step descriptive) |
 | M2 | mutation | CT | visit gaps not reset | global visit reading must reject |
-| M3 | mutation | LF2's fits | the per-step regression fitted and tested on the same half (`same_half`) | per-step survival must reject (review 2: 300 of 300) |
-| M4 | control | LF2's and LF3's fits | the per-step regressor restricted to baseline `(s, W, A)`, and separately with its rows permuted | per-step rejection at most 0.20 (Wilson upper): the power is borne by the later covariates (review 2: 0.013 to 0.040) |
-| LC | reading | LD with a shared cluster frailty under `id=`, true hazards | | size of both statistics with cluster sums |
+| M3 | mutation | LF1's and CF1's fits (correct) | the per-step regression fitted and tested on the same half (`same_half`) | per-step must reject on every clock, the CT visit clock included (review 3: 600 of 600 on correct fits) |
+| M4 | control | LF2's, LF3's and CF2 to CF4's fits | the per-step regressor restricted to baseline `(s, W, A)`, and separately with its rows permuted | per-step rejection at most 0.20 (Wilson upper), 500 replicates each. Red narrows that power cell's claim to "detects a misfit", not "an omitted history covariate"; it does not block |
+| LC | reading | LD with a shared cluster frailty under `id=` | the hazard given the unit's own history averaged over the frailty (as `pilot-c/frailty.py`), not given the frailty | size with cluster sums; the unclustered statistic is recorded beside it, and if it is not above the size gate the reading says clustering is not shown to matter on this law |
 | L1 | reading | LD and CT at `n = 8000` | as LF1, CF1 | size readings at the larger `n` |
 
 **Red-cell readings** (declared now, as Part B's): an oracle cell above its gate is a blocker for
 that statistic; a fitted size cell above its gate with its oracle green narrows the rule to the
 compositions that passed; a power cell below its gate narrows that reading's rule to the law
-families that passed, or leaves it descriptive; a mutation or control cell outside its gate is a
-blocker until diagnosed. No threshold, count, law, effect size, learner or seed moves after a
+families that passed, or leaves it descriptive; a mutation cell outside its gate is a
+blocker until diagnosed; M4 red narrows as its row says. No threshold, count, law, effect size, learner or seed moves after a
 verdict is seen.
 
 `SDR`, `IPSI` and `SurvivalDRTMLE` read the same `censoring_observed` and initial hazards as LF1,
@@ -398,7 +415,7 @@ before the declaration.
 
 ## 7. Order of work
 
-1. Plan review 3.
+1. The plan loop is closed at rev 4.
 2. Code: `_pit` helpers, the `longitudinal` clocks, the `continuous_longitudinal` pass and
    `ClockRows`, the per-step test, dispatch and return type; tests; docs (the two longitudinal
    technical pages, `continuous-time-survival.md`'s calibration sections for the return type,
