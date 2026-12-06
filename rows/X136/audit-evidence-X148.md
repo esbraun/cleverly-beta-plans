@@ -22,3 +22,10 @@ child), and loading peaks at about 1.3 designs above the import. No section 4 th
 breached at 100k x 100: the load peak is far under 3 GB and under 8 copies, and save and load
 take seconds. At 1M x 500 the file extrapolates linearly to about 2 frames, matching the scope's
 8.2 GB; the confirmation at that size stays X136's step 1.
+
+Corroboration from X146 (12-06, cell X146-R1-keep, plans branch `claude/x146-r1-runner`,
+`rows/X146/scale/R1-table.md`): a point TMLE with CatBoost and kept learners at n = 100,000 and
+p = 100 with categorical columns (355 encoded columns) pickles to 369 MB, about 1.3 times the
+encoded float design (284 MB). Kept learners are a small share (2.5 MB for 20 CatBoost models at
+n = 5,000). This agrees with the reading above: the saved size scales with the stored design and
+frame, not with the learners.
