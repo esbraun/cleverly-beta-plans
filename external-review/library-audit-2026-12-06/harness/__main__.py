@@ -1,0 +1,89 @@
+"""Command line of the audit harness. Run from the audit folder with the cleverly venv's Python:
+
+    cd <plans>/external-review/library-audit-2026-12-06
+    <cleverly>/.venv/bin/python -m harness cell spec.json --out $SCRATCH/cell
+    <cleverly>/.venv/bin/python -m harness ladder --route point_tmle --groups R0,R1,n,p \\
+        --data '{"family": "point", "outcome": "binary"}' --out $SCRATCH/ladder
+    <cleverly>/.venv/bin/python -m harness table $SCRATCH/ladder
+    <cleverly>/.venv/bin/python -m harness exponent $SCRATCH/ladder --axis n
+    <cleverly>/.venv/bin/python -m harness wrappers            # wrapped = unwrapped check
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m harness", description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_cell = sub.add_parser("cell", help="run one cell spec")
+    p_cell.add_argument("spec")
+    p_cell.add_argument("--out")
+    p_cell.add_argument("--python")
+
+    p_ladder = sub.add_parser("ladder", help="run the plan's cells for one route")
+    p_ladder.add_argument("--route", required=True)
+    p_ladder.add_argument("--data", required=True, help="generator spec JSON without n and p")
+    p_ladder.add_argument("--groups", default="R0,R1")
+    p_ladder.add_argument("--options", default="{}", help="route_options JSON")
+    p_ladder.add_argument("--extra", default="{}", help="other spec keys JSON (budgets, repeats)")
+    p_ladder.add_argument("--prefix")
+    p_ladder.add_argument("--out", required=True)
+    p_ladder.add_argument("--python")
+    p_ladder.add_argument("--rerun", action="store_true", help="rerun cells that have a record")
+
+    p_table = sub.add_parser("table", help="Markdown table of a ladder folder")
+    p_table.add_argument("out")
+
+    p_exp = sub.add_parser("exponent", help="growth exponent over a ladder folder")
+    p_exp.add_argument("out")
+    p_exp.add_argument("--axis", default="n", choices=("n", "p"))
+    p_exp.add_argument("--measure", default="overhead", choices=("overhead", "wall", "peak_above_data"))
+    p_exp.add_argument("--cells", default=None, help="comma-separated cell-id substrings to keep")
+
+    p_wrap = sub.add_parser("wrappers", help="assert wrapped and unwrapped learners take one route")
+    p_wrap.add_argument("--n", type=int, default=1500)
+    p_wrap.add_argument("--only", default=None, help="comma-separated composition names")
+
+    args = parser.parse_args(argv)
+    if args.command == "cell":
+        from harness.cell import main as cell_main
+
+        return cell_main([args.spec] + (["--out", args.out] if args.out else [])
+                         + (["--python", args.python] if args.python else []))
+    if args.command == "ladder":
+        from harness import ladders
+
+        specs = ladders.cells(args.route, json.loads(args.data), args.groups.split(","),
+                              prefix=args.prefix, route_options=json.loads(args.options),
+                              **json.loads(args.extra))
+        ladders.run(specs, args.out, args.python, skip_done=not args.rerun)
+        return 0
+    if args.command == "table":
+        from harness import ladders
+
+        print(ladders.table(ladders.load(args.out)))
+        return 0
+    if args.command == "exponent":
+        from harness import ladders
+
+        records = ladders.load(args.out)
+        if args.cells:
+            keep = args.cells.split(",")
+            records = [r for r in records if any(k in r["cell_id"] for k in keep)]
+        result = ladders.exponent(records, args.axis, args.measure)
+        print(json.dumps({k: v for k, v in result.items() if k != "points"}, indent=1, default=str))
+        return 0
+    if args.command == "wrappers":
+        from harness.check_wrappers import main as wrap_main
+
+        return wrap_main(n=args.n, only=args.only.split(",") if args.only else None)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

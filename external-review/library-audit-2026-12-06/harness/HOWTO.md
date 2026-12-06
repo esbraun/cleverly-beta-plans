@@ -1,0 +1,142 @@
+# How to run a cell
+
+The audit harness (row X145) measures one workload in a fresh, bounded subprocess and records
+wall time split into learner time and library overhead, whole-process peak memory, fit counts
+against `planned_fits`, and the environment. It judges nothing: rows read its records against
+plan section 4's thresholds. Code only lives here; generated data and outputs are scratch.
+
+## Setup (cloud session)
+
+```bash
+cd /home/user/cleverly-tmle && git checkout <pinned main commit>
+uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
+PY=/home/user/cleverly-tmle/.venv/bin/python
+cd /home/user/cleverly-beta-plans/external-review/library-audit-2026-12-06
+SCRATCH=/tmp/audit-<ID>        # put a "Scratch: $SCRATCH" line in your progress file or brief
+```
+
+Run every command below from the audit folder, so `harness` imports. The record names the
+cleverly commit it ran against (`env.packages.cleverly_commit`) and whether the checkout was
+dirty. Run the L0 cells also in a plain `dev` venv where a cell's verdict depends on the
+`study` extra's caps (plan section 4).
+
+## One cell
+
+Write a spec and run it:
+
+```json
+{"cell_id": "X147-ate-R1", "route": "point_tmle",
+ "data": {"family": "point", "n": 100000, "p": 100, "outcome": "binary"},
+ "learner": "L1", "repeats": 3, "route_options": {"estimand": "ate"},
+ "wall_budget_s": 3600}
+```
+
+```bash
+$PY -m harness cell spec.json --out $SCRATCH/X147-ate-R1
+```
+
+It prints one line (`status wall learner overhead peak fits planned`) and writes
+`record.json` beside the worker's `markers.jsonl`, `worker.log` and the per-call learner log.
+
+Spec keys (defaults in brackets): `route`; `data` (`family` plus the generator's keywords);
+`learner` (`L0` [default], `L0-donsker`, `L1`, `oracle`, `oracle-known`, `default`);
+`route_options` ({}); `repeats` (3 warm fits after the cold one); `n_jobs` (1);
+`blas_threads` (1: the BLAS and OpenMP variables of `guide/studies.md`); `catboost_threads` (4);
+`thread_limit` (`"default"`, or an int for `cleverly.learners.thread_limit`); `seed` (0);
+`wall_budget_s` (3600); `memory_budget_bytes` (13 GB, the harness's own stop);
+`max_memory_bytes` (None, passed to the fit); `plan` (true); `profile` (false);
+`catboost_iterations` (500; change it only in a declared probe, never in a verdict cell).
+
+## The plan's cells for a route
+
+```bash
+$PY -m harness ladder --route point_tmle --data '{"family": "point", "outcome": "binary"}' \
+    --groups R0,R1,n,p --options '{"estimand": "ate"}' --out $SCRATCH/ladder
+$PY -m harness table $SCRATCH/ladder           # Markdown table for the evidence file
+$PY -m harness exponent $SCRATCH/ladder --axis n --cells n   # overhead exponent in n
+$PY -m harness exponent $SCRATCH/ladder --axis p --cells p
+```
+
+Groups: `R0` (100k x 100, L0), `R1` (100k x 100, L1), `R2` (100k x 300, L1), `n`
+(10k, 30k, 100k, 300k at p = 100, L0), `p` (20, 100, 300 at n = 100k, L0), `threads` (L1 with
+`thread_limit(4)`, and `n_jobs=4` with CatBoost on one thread), `default` (the default library,
+one cold fit, recorded only). A rerun skips cells that already have a `record.json`, so a
+stopped ladder resumes; `--rerun` forces them.
+
+R1 cells cost minutes to hours (pilot below): a cell expected to pass an hour goes to a runner
+under a brief (plan section 5). Give the brief the spec files and the `ladder` command; the
+runner keeps its session active with foreground sleep-and-check polling and relaunches the same
+command after a restart, which resumes from the finished cells.
+
+## Reading a record
+
+| field | meaning |
+| --- | --- |
+| `status` | `completed`, `refused` (a `CapabilityError` or a `CleverlyError` with a refusal), `memory_guarded` (a library memory guard), `error` (any other exception: read `exception`), `memory_error`, `timed_out`, `memory_budget` (the harness stopped it), `killed` (died with no record, e.g. the OOM killer) |
+| `fits[k]` | `fit0` is cold (first call in the process: lazy imports, pool start-up); `fit1`.. warm. `wall`, `learner_seconds_union` (wall time covered by learner calls), `learner_seconds_sum` (summed; larger under `n_jobs > 1`), `overhead` = wall - union, `fit_calls`, `predict_rows`, `predict_proba_rows`, `peak_rss`, `peak_above_data` (bytes above the RSS after the data stage), `peak_above_data_in_designs` (that over `design_bytes`) |
+| `warm` | median, min, max and IQR of the warm fits' wall, learner, overhead and peak above data: the verdict figures |
+| `design_bytes` | 8 x n x (encoded covariate width + 1): the float64 design of a point route. A route with a wider design (histories, pooled stacks) sets `Workload.design_bytes` |
+| `planned`, `counted_fits`, `planned_vs_counted` | `planned_fits` before the fit, and the fit calls the cold fit made |
+| `stage_peaks` | whole-tree peak RSS per stage (`import`, `data`, `build`, `plan`, `fitK`, `report`, `plot`) |
+| `shm_peak_growth` | growth of `/dev/shm` during the cell (joblib memmaps) |
+| `env` | host, cores, cgroup limits, package versions, cleverly commit |
+
+Peak memory is sampled every 0.2 s over the worker and all its children (psutil RSS), so a spike
+shorter than that can be missed: a memory verdict near a threshold reruns with
+`"poll_seconds": 0.05`. `tracemalloc` is never used.
+
+## Writing a route
+
+A route is a function `build(ctx) -> Workload` in your row's probes folder:
+
+```python
+from harness.routes import Context, Workload
+
+def build(ctx: Context) -> Workload:
+    import cleverly
+    study = cleverly.CausalStudy(ctx.frame, design=cleverly.PointTreatment(**ctx.truth.design))
+    effect = study.identify(cleverly.ATT())
+    kw = dict(outcome_learner=ctx.learner_for(binary=True),
+              treatment_learner=ctx.learner_for(binary=True), random_state=ctx.random_state)
+    return Workload(plan=lambda: effect.planned_fits(**kw), fit=lambda: effect.estimate(**kw),
+                    report=lambda r: r.summary())
+```
+
+Name it in the spec as `"route": "../../rows/X147/probes/att_route.py:build"` (relative to the
+audit folder). `ctx.learner_for(binary)` returns the cell's classifier or regressor, already
+instrumented; `ctx.options` is the spec's `route_options`. Clone nothing yourself: the library
+clones. Build the learners into the fit only through `ctx`, so their calls are timed.
+
+## The data
+
+`harness.data.make(family, n=..., p=..., ...)` returns `(frame, truth)`. Families: `point`
+(binary, three-arm or continuous treatment; binary, continuous or bounded outcome; moderate or
+weak overlap; `clusters=`; `missing_outcome=`; `big_category=` adds a 1,000-level column),
+`longitudinal` (5 nodes, 10 time-varying per node, retention indicators), `discrete_survival`
+(20 intervals), `continuous_survival` (distinct times), `mediation` (binary or five-column
+mediator). Covariates: 70% continuous AR(1), 20% binary, 10% categorical with 5 to 50 levels
+(`categorical="codes"` stores them as integer codes, for routes that do not read categorical
+columns). At p = 100 the encoded design is 355 columns wide. `truth.values` holds the
+population truths (Monte Carlo over 1M fresh rows, SEs in `truth.mc_se`), `truth.sample_values`
+the same over the sample's own covariates, `truth.design` the design keywords, and
+`truth.nuisances` the exact g and Q.
+
+## The learners
+
+`L0`: least squares or logistic regression on the design's first five columns, no family
+marker, so it takes CatBoost's (adaptive) route at near zero cost. `L1`: CatBoost, 500
+iterations, depth 6, seed 0, 4 threads. `oracle`: the law's exact Q and g, found by the row key
+`x001` and the treatment column; point routes with `n_jobs=1` only (it raises
+`OracleLayoutError` on a design it cannot read). `L0-donsker` and `oracle-known` declare a
+family marker, for label checks only. Every learner a cell uses is wrapped by
+`learners.instrument`, which mirrors the fit keywords, estimator type and markers the library
+reads; `python -m harness wrappers` checks on every composition in `compositions.py` that the
+wrapped and bare learners read the same and give identical `to_frame()` output.
+
+## Rules
+
+- Verdict figures are warm medians of at least 3 repeats; profiling runs (`"profile": true`)
+  are separate from timed runs.
+- Delete `$SCRATCH` when the row has committed its tables; never put data or records in
+  `/mnt/project-files` or in this repo.
+- Never change a threshold, law or cell to make a check pass (plan section 6).
