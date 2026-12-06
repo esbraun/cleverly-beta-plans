@@ -29,3 +29,9 @@ Remediation: F8 gains the second reach, the precise condition and the atom evide
 F2's reach now names the atom path; coverage rows and the promise count corrected; P36 and P37
 probed (p15, pass); the one-atom case recorded as not traced and handed to X156 with F8. F1 and F3
 at major judged defensible (F3 "at the generous edge").
+
+# X146 findings review 3 (2026-12-06)
+
+Narrow repeat review of the review-2 remediation: clean. Two minors fixed: F8's root-cause line
+(`_fitting.py:644-646`) and an unsourced classifier-route SE dropped from F8's p14 citation.
+The findings review is done; no blocker or major issue remains open.

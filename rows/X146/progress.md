@@ -10,7 +10,7 @@
 - Open PRs: none yet.
 - Running jobs: none (the learner-choice slow-tier tutorial run happens in the thread).
 - Open decisions: none.
-- Next step: review 3 (narrow, on F2/F8 remediation); then the plans PR, fix-table entries
+- Next step: the plans PR (findings reviews done, clean at review 3), fix-table entries
   X146-F1, F2, F3, F8, F9 in TRACKER, and the summary to the coordinator; scale cells when X145
   lands; then the fixes (row status "fixing").
 
