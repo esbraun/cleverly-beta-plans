@@ -12,7 +12,16 @@
 - Open PRs: the plans PR of this branch.
 - Running jobs: none. Scratch: /tmp/claude-0/x151-s1 (S1 outputs; delete once the PR merges), /tmp/audit-X151.
 - Open decisions: none.
-- Next step: X151-F1 fix plan (source request first); R0 cells; remaining C2-C7 probes.
+- X151-F2 (blocker) filed 2026-12-06: JK1 columns declared BRR read supported with an SE 5.5x too
+  small (probe p09). Fix not started.
+- X151-F1 fix plan rev 1 at `fixes/F1/plan.md`; plan review 1 (Opus medium) running.
+- R0 cells done (all usable, overhead 2 to 12 s, peak about 1 design copy above data); L0 n and p
+  ladders running (`/tmp/audit-X151/run_ladder.sh`, log `/tmp/audit-X151/ladder.log`, resumable).
+- Candidate minors (for the findings review): string weights silently coerced (p08); a string
+  case-control outcome gives a raw ValueError (check X147-F6); a classifier as `phase_one_learner`
+  gives scikit-learn's raw error (p01); cross-fitted point estimate moves with `replicates=` +
+  `strata=` though docs say "unchanged" (p02, docs).
+- Next step: X151-F1 plan review remediation; X151-F2 fix plan; ladders to evidence file; C2-C7.
 - Pinned cleverly-tmle commit: 7fec4e78. Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost psutil`.
 
 ## Log
