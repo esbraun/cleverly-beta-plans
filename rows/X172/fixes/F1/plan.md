@@ -2,9 +2,9 @@
 
 Finding: [X172-F1](../../../../external-review/library-audit-2026-12-06/findings/X172-F1.md).
 Code branch (cleverly-tmle): `claude/x172-f1-f10` from main after the F2 PR, one PR with X172-F10.
-Revision 2: plan review 1 (2026-12-06) is folded in; it rejected the soft-label stacking design
-(option B of revision 1) as written, and this revision takes its alternative C with A as the
-fallback.
+Revision 3: plan review 1 rejected the soft-label stacking design (option B of revision 1), and
+this plan takes its alternative C with A as the fallback; plan review 2 corrected the GLM case and
+the wiring, folded in below.
 
 ## The defect
 
@@ -33,14 +33,28 @@ configuration the user never chose.
 `negative_control_learner=` (a scikit-learn-compatible regressor, default `None`), mirroring the
 structural fit's `regression_learner=` and the rule that users bring their own learners. When the
 control is non-binary and the fit's outcome learner is classification-only (the existing
-`_classification_only_learner`, which counts `CatBoostClassifier`, plus a binomial `GLM`), the
+`_classification_only_learner`, which reads true for `CatBoostClassifier`,
+`HistGradientBoostingClassifier`, a pipeline ending in a classifier, `CalibratedClassifierCV` and
+a Super Learner of classifiers; review 2 checked each), the
 control refit uses `negative_control_learner`, cloned per fold, on the control's bounded scale as
 any continuous outcome. It is ignored, with a `UserWarning`, when the control is binary or the
 outcome learner already regresses. On a longitudinal fit it takes the place of the pseudo-outcome
-learner for the control only when given; the current longitudinal swap stays the default there.
+learner for the control only when given; the current swap (the fit's declared `pseudo_learner`,
+the regressor the fit already uses for its continuous targets) stays the default there, which is
+why a longitudinal fit need not refuse while a point fit, which declares no regressor at all,
+does. A structural fit has its own `regression_learner=` rule; there the keyword warns and is
+ignored. `future_treatment` (longitudinal only) keeps its own swap; the keyword does not apply.
 
-**A. Otherwise refuse in preflight.** A new rule in `_refute_preflight` (so `planned_refits`
-raises the same record): a non-binary control on a point fit with a classification-only outcome
+Why a `refute()` keyword and not a fit argument (`ModelSpec(pseudo_learner=)` on point fits, or a
+constructor field like the structural `regression_learner=`): the learner serves only this one
+refutation, so declaring it on the fit would add a field every point fit carries and none of its
+estimates reads.
+
+**A. Otherwise refuse in preflight.** A new named entry in `_REQUEST_RULES` (`refute.py:2072`),
+which `_refute_preflight`, `planned_refits` and `refute_refusal` (the capability row) all read,
+placed after `negative_control_design` so F10's refusal wins when both apply (a learner would not
+rescue a degenerate control); structural fits skip it. `test_capability_row_predicates.py:606`
+pins the rule order and gains the entry. The rule: a non-binary control on a point fit with a classification-only outcome
 learner and no `negative_control_learner` refuses with `invalid_declaration`, before any refit,
 naming the two remedies (pass `negative_control_learner=`, or a binary control).
 
@@ -59,13 +73,17 @@ gaussian-control row whose other axes match covers this reading. No family marke
    counting learner records no fit) and `planned_refits` raises the same refusal; with
    `negative_control_learner=LinearRegression()` it runs.
 2. Wiring witness: the control refit's initial Q equals the declared learner's predictions on
-   the design (a spy learner records its `fit` targets and `predict` outputs), and the targets
-   are the control's scaled values; mutations (the fit's classifier, an unscaled target) fail it.
+   the design (a spy learner records its `fit` targets and `predict` outputs), the targets are the
+   control's scaled values, and the fit's own classifier is never called by the control refit;
+   mutations (the fit's classifier, an unscaled target) fail it.
+2b. `planned_refits` passes the declared learner to `_control_estimator`, and its count equals the
+   counted fits with a Super Learner control learner.
 3. Power and null at n = 2,000, seeded: a control sharing an unmeasured cause with the treatment
    gives `|z| > 4`; a valid control `|z| < 3`.
 4. A binary control, or a regression outcome learner, with the keyword set warns and ignores it.
 5. Run: the NCO test modules, `test_planned_refits.py`, `test_refuter_input_reuse.py`,
-   `test_longitudinal_negative_controls.py`, `test_refute_checkpoint.py -k negative`.
+   `test_longitudinal_negative_controls.py`, `test_capability_row_predicates.py` (the NCO test is not
+   checkpointed, so no checkpoint key changes).
 
 ## Docs
 
