@@ -336,3 +336,24 @@ This reads the layout of `data.names`; `data.baseline_names` already exists.
   (`test_documentation_api` passes). ruff and mypy are clean. Prose and link tests pass. No
   backward-compatibility code was added. No new test module imports study code, so no tier entry
   is needed yet.
+
+## Remediation (cleverly-tmle 578d4d32 for MJ3 and MN5, fb4ce87e for the rest)
+
+| finding | adopted or rejected | change | note |
+| --- | --- | --- | --- |
+| MJ1 | adopted | `test_a_licensed_rule_prints_the_verdict` patches `resolve` to a licensed rule: the witness's survival run reads `passed is False`, its censoring run `passed is True`, both with the rule's sentence | |
+| MJ2 | adopted | `_curve_arrays(record, curve)` shared by the global and the local reading; `test_each_run_reads_its_own_curve_with_the_derived_seeds` | |
+| MJ3 | adopted | pilot: `sample_seed` cast to uint64, `fit_seed` to int64 per chunk; `check_records` refuses another dtype and recomputes every key's seeds in `merge` and `summary` | P0 brief repinned (plans #1370) before the runner's first chunk was used |
+| MN1 | adopted | `permute_x` permutes on a child stream of the split's seed; the treatment-witness test reads it (at most 25% rejections) | |
+| MN2 | adopted | a negative seed refuses with `INVALID_DECLARATION` | |
+| MN3 | adopted | the caveat and the reference say "measured", with the plan's training-half argument and the pilot's mean `t` | |
+| MN4 | adopted | the reference states why no pointwise local p-value is offered and that covariates the fit never received are outside the test | |
+| MN5 | adopted | pilot records carry `stream`; `check_records` refuses mixed streams | |
+| MN6 | already done | `docs_impact` PASS with four waivers in the PR body draft (refutation.md, `n_test`, `permute_x`, `same_half`); `nox -s docs` passed | the review read before the waivers were written |
+| N1 | rejected | `pit_reading` needs the intervals' `observed` mask and its own mutations, so it keeps the two lines; `contributions` is the local path's entry | |
+| N2 | adopted | docstring and reference: only `regressor=None` reads the registry | |
+| N3 | adopted | the unreachable fallback seed is 0 (a result without its estimator withholds before any split) | |
+| N4 | adopted | item 3 now runs the plan's 60 draws at n = 400 with the default regressor at `max_iter=20`; report-level too-few-rows and no-direction tests; the plot subtitle is checked; the plot result matrix item does not apply (it is keyed by result family) | |
+| N5 | adopted | `api/plotting.md` indentation; the user guide describes the ten groups | |
+| N6 | adopted | a class or a classifier refuses with `INVALID_DECLARATION` | |
+| N7 | adopted | covariate names from `data.baseline_names` | |
