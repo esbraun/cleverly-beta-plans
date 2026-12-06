@@ -1,6 +1,6 @@
-# X148 minors PR: fix plan
+# X148 minors PR: fix plan (rev 2, after [plan review 1](review-1.md))
 
-One cleverly-tmle PR for X148-F1 to F10 (all minor or nit; the findings review found no blocker
+One cleverly-tmle PR for X148-F1 to F6 and F8 to F10 (F7 has its own fix, `fixes/F7/`) (all minor or nit; the findings review found no blocker
 or major). Branch `claude/project-thread-r287e0` of cleverly-tmle, off main. Hot files touched:
 `_summary/`, `provenance.py`, `estimators/serialize.py` (X148 owns them); `learners/crossfit.py`
 (X146 hands its F7 to this PR); `estimators/base.py` (X150's hot file: small, separate hunks,
