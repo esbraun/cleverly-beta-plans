@@ -9,12 +9,19 @@ rule below is applied by the `summary` command, not by the runner.
 1 CPU-hour, about 15 to 20 minutes on 4 cores; plus at most three fallback rounds of 200 fits per
 law that the summary asks for (up to about 3.4 CPU-hours in all). Not sharded.
 
+**Restart note (2026-12-06, 21:35 UTC).** The first pin (b2998041) recorded 64-bit seeds with a
+dtype that the merge rounded. If you started from it, stop the run, delete `/tmp/x131b-p0`,
+and start again from Setup below at the new pin. Reset `claude/x131b-p0-ckpt` too: its first
+checkpoint command below recreates it from `origin/claude/x131b-p0`, so first run
+`git push origin --delete claude/x131b-p0-ckpt` and `git worktree remove --force /tmp/x131b-ckpt`
+if either exists. Chunks from the old pin have no `stream` column and `merge` refuses them.
+
 ## Setup
 
 ```bash
 cd /home/user/cleverly-tmle
 git fetch origin claude/project-thread-a3gr5k
-git checkout -B claude/x131b-p0 b29980416387752ada0c9b2885b6150fe97c6a38
+git checkout -B claude/x131b-p0 578d4d32f6b52766aa4c2ee8231f823f67a12f2a
 git push -u origin claude/x131b-p0
 git status -s          # must be empty
 uv sync --locked --extra dev   # if .venv is missing
