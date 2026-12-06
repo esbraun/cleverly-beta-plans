@@ -46,6 +46,8 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
+| 1 | X163-F4 | LTMLE: a structural positivity violation (non-followers with g near 0) gives a `supported` estimate and no warning; point warns ([finding](external-review/library-audit-2026-12-06/findings/X163-F4.md)). Owner: X163 thread | a node-level check over every at-risk unit warns and reports, with a regression test and a deliberate-mutation witness, merged | none |
+| 2 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -144,7 +146,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X160/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X161/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 143 | X162 Mediation (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X162/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 144 | X163 LTMLE: end of study, regimes, MSMs and panel ingestion (adversarial audit, wave 1) | audit in progress (thread "Audit LTMLE regimes, MSMs and panels"); C1-C5, C7 probed at cleverly-tmle 7fec4e78; findings X163-F1 (major, string covariates crash), F2, F3 filed; findings review running; scale cells wait on X145 | none | findings review, then X163-F1 fix-table entry; scale cells with the X145 harness |
+| 144 | X163 LTMLE: end of study, regimes, MSMs and panel ingestion (adversarial audit, wave 1) | audit in progress (thread "Audit LTMLE regimes, MSMs and panels"); C1-C5, C7 probed at cleverly-tmle 7fec4e78; findings review 1 done: X163-F1, F4 (major, fix table), F2, F5 (minor), F3 (nit, to X149); scale cells wait on X145 | none | fix X163-F4 then F1 (plans under rows/X163/fixes/); scale cells with the X145 harness |
 | 145 | X164 SDR and repeated outcomes (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X164/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X166/scope.md` | none | claim in wave order; read the plan, then promises.md |
