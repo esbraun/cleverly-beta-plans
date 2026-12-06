@@ -46,6 +46,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -60,6 +61,10 @@ ARCHIVE_PREFIX = "refs/archive/branches/"
 REPO_KEEP_PATH = ".github/branch-keep.txt"
 #: The compare API lists at most 300 files; a longer list cannot show the content is on main.
 COMPARE_FILE_LIMIT = 300
+#: Transient GitHub server errors a GET retries, with waits of RETRY_WAIT, 2x and 4x seconds.
+RETRY_CODES = {500, 502, 503, 504}
+RETRIES = 3
+RETRY_WAIT = 2.0
 #: Live plans files whose branch names protect a branch. Archived history does not. Files at the
 #: root (other than README.md) are the legacy files of rows open before 2026-11-11.
 LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
@@ -89,10 +94,19 @@ class GitHub:
             req.add_header("Authorization", f"Bearer {self.token}")
         if data is not None:
             req.add_header("Content-Type", "application/json")
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read()
-            self._next = _next_link(resp.headers.get("Link", ""))
-        return json.loads(raw) if raw else None
+        for attempt in range(RETRIES + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = resp.read()
+                    self._next = _next_link(resp.headers.get("Link", ""))
+                return json.loads(raw) if raw else None
+            except urllib.error.HTTPError as err:
+                # GitHub answers a large branch list with an occasional 502; a rate limit (403,
+                # 429) or a 404 is an answer and must not be retried.
+                if err.code not in RETRY_CODES or method != "GET" or attempt == RETRIES:
+                    raise
+                time.sleep(RETRY_WAIT * 2 ** attempt)
+        raise AssertionError("unreachable")
 
     def pages(self, path: str) -> list:
         sep = "&" if "?" in path else "?"
