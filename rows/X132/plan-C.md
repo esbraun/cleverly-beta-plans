@@ -1,6 +1,6 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C5, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
+Rev C6, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
 
 Code anchors are at cleverly-tmle `db62f9e780` (main). Scope: `rows/X132/scope.md`, Part C. Base:
 Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B4), whose ratio form
@@ -113,8 +113,9 @@ Each member reads a factor of this weight, in B 2.2's ratio form, from the uncli
   `g` because the tilted `g` solves `sum (A - g*) columns = 0` on all rows. Reading it would shrink
   the member toward its null by construction. The two differ by the `O_p(n^{-1/2})` tilt, and the
   reading names the tilt and the shrink bound.
-- **Family:** the members join the mediation calibration family of `nuisance_models()` (X130 Part
-  D's `mediation_nuisance_report` with its pseudo-regression slopes), counted label-free.
+- **Family:** the members join the calibration check's family (X130 Part D: the pseudo-regression
+  slopes that `diagnostics.learners()` tests), counted label-free. `inverse_weight_calibration(result)`
+  and that check read them; the `nuisance_models()` report carries no reading and points to both.
 - **No bands.** A mediation balance table would be a new diagnostic, and `covariate_balance` refuses
   mediation for its own reason.
 
@@ -475,14 +476,35 @@ gated and recorded rates are separate, as in B 5.2:
   times at 0.0025, so a 0.0125 gate alone would pass it. Single-member references with exact or
   Bernoulli redraws keep the 0.0125 gate.
 - **Recorded, ungated:** each member's rate at `0.05/m`, and the bands' per-row rates.
+- **Band kinds** (study review P0-C, B1): the band family holds about 30 rows (3 confounding, 9
+  joint, 18 censoring), so a per-kind gate at 0.075 would pass a joint kind at four times its
+  share. Each of the joint and censoring kinds is gated at `1.5 x 0.05 k/m` (`k` its tested rows,
+  `m` the family, per key); the confounding rows (Part A's exact redraw) are recorded. The kinds
+  that stay gated then pass one family-wise gate at 0.075 over every row they and the confounding
+  rows hold, per law.
+- **CL above the cap** (review P0-C, B2): the CL candidates are compared on the same steps rather
+  than at a rejection rate. Per regime of 200 learned fits (law CT-day, `n = 1000`) the exact skip
+  redraw, the endpoint redraw (30,000 draws each) and the chi-square give critical values at
+  `0.05/m`, `m` the fit's family; a candidate's size is the share of exact-null draws at or above
+  its critical value, and its mean over regimes must lie in `[0.4, 1.5] x 0.05/m`. This reads
+  the tail gate's quantity directly, at the learned fits' own runs, which a cap-patched oracle
+  law could not reproduce.
+- **Gate roles.** A *candidate* gate decides whether a form ships: the compatibility reference,
+  each above-cap candidate (survival endpoint per member and family-wise, survival chi-square per
+  member, CL endpoint and chi-square), each band kind. Its failure selects the fallback in the
+  table and is not a failure of the pilot. A *stop* gate checks what ships whatever the decisions:
+  the mediation and `cs-ties` family-wise gates, the `cs-ties` cumulative members' reference gates
+  (the exact skip redraw), each band law's family-wise gate over the gated kinds, and the timing
+  fits' family size (the `cs-heavy` level `0.05/5` rests on it). A failed stop gate halts the
+  declared study until the row finds its cause.
 
 | decision | law, `n` | `R` | gates | fallback |
 | --- | --- | --- | --- | --- |
 | compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
-| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (99th percentile of `1/(pi S_c)` over 50), 4,000, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
-| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | family-wise over the band family, per row kind (joint, censoring) | that kind's SE alone (`_IPCW_FORM[kind]`) |
-| continuous-time band variance, heavy censoring (2.3; review C MA1) | survival oracle, 2,000, censoring heavy enough that some known rows have small `S` above the floor (the 2.3 probe's law, sd of z 1.5-3.6 on arm-1 censoring rows) | 10,000 | family-wise per row kind | that kind's SE alone |
-| continuous-time longitudinal endpoint redraw (2.4; review C mi2) | continuous-longitudinal oracle with runs crossing decision visits, cap patched | `2000 m` | tail gate; family-wise | numbers only above the cap |
+| continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (median 99th percentile of `1/(pi S_c)` over 50), 4,000, steps dropped from the oracle record; largest step hazard recorded | `2500 m` (`m = 5`, the learned fit's family, checked on the timing fits) | endpoint: tail gate per cumulative member and family-wise; chi-square: tail gate per member | chi-square, else numbers only above the cap |
+| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | per row kind at `1.5 x` its share (joint, censoring); family-wise over the gated rows | that kind's SE alone (`_IPCW_FORM[kind]`) |
+| continuous-time band variance, heavy censoring (2.3; review C MA1) | survival oracle, 2,000, censoring heavy enough that some known rows have small `S` above the floor (the 2.3 probe's law, sd of z 1.5-3.6 on arm-1 censoring rows) | 10,000 | as the row above | that kind's SE alone |
+| continuous-time longitudinal above the cap (2.4; review C mi2) | 200 learned CL fits (law CT-day, 1,000), each regime's runs | 30,000 exact and endpoint draws per regime | size under the exact null in `[0.4, 1.5] x 0.05/m`, endpoint then chi-square | chi-square, else numbers only above the cap |
 | two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
 | case-control candidates (i), (ii) (2.6) | unmatched and matched, 2,000 | 10,000 each | reference; family-wise; first that passes | numbers only |
 | replicate `F`, floor-40 variant (2.6) | JKn with `nu = 30`, bootstrap with `nu = 60`, BRR with `nu = 16` | 10,000 | reference; family-wise | numbers only |
@@ -491,8 +513,12 @@ gated and recorded rates are separate, as in B 5.2:
 The two-phase row runs the shipped fit (the tilted `pi*` is part of what is measured); the other
 reference rows run the member statistic on the law's scores, as A's P0-d did.
 
-P0-C also times the storage steps and readings at `n` in {2,000, 10,000}, and records the share of
+P0-C also times the storage steps and readings at `n` in {2,000, 10,000} on untied times (tied
+times store at most about 116 `n` steps, below the cap by construction), and records the share of
 survival readings above `PAIR_CAP`.
+
+`R = 2500 m` (12,500) for the survival above-cap row, not B's `2000 m`, so the tail gate's
+pass probability at a correct reference stays near 0.997 at `m = 5`.
 
 ## 6. Docs
 
@@ -569,3 +595,16 @@ Eric's card and applies here the same way.
 | n2 incremental `g_delta` | 2.1 |
 | n3 skip cost | 2.2 |
 | n4 pilot runs | 5.2 last paragraph |
+
+## Remediation of study review P0-C
+
+| finding | where it went |
+| --- | --- |
+| B1 band gate too loose | 5.2 "Band kinds": per-kind gate at `1.5 x` share, family-wise gate over the gated kinds, confounding recorded |
+| B2 CL band accepts anti-conservative forms | 5.2 "CL above the cap": size under the exact null in `[0.4, 1.5] x 0.05/m`; ratios recorded |
+| S1 stop list meaningless | 5.2 "Gate roles": candidate and stop gates; the brief states each outcome |
+| S2 harness differs from 5.2 | 5.2 table rows rewritten; `R = 2500 m` stated; `cs-heavy` family-wise gate added |
+| S3 timing on tied times | 5.2 last paragraph: untied times |
+| S4 largest step hazard | `cs-heavy` records it and the paired exact-endpoint p-values |
+| S5 vacuous family check | the timing fits' family size is a stop gate |
+| n1-n3 | law docstring (median); brief wording; `missing` count per member rate |
