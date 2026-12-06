@@ -2,19 +2,22 @@
 
 ## Current state
 
-- State: scale harness built (`external-review/library-audit-2026-12-06/harness/`), wrapper
-  check clean on 16 compositions, pilot running (R1 point TMLE). Fuzzer, support cross-check and
-  the TMLE vs one-step ladder are next, in a second plans PR.
+- State: scale harness (cells, ladders, laws, learners, wrapper check) reviewed twice and fixed;
+  wrapper check clean on 16 compositions (0 mismatches, both mutation controls caught). The
+  TMLE vs one-step ladder passed its design review for its scope only (binary ATE, in-sample;
+  probe slopes TMLE -0.92, plug-in -0.42, mutated -0.45). The fuzzer and the support
+  cross-check are **not ready** (review 2: learners passed to methods that refuse them,
+  swallowable timeout, missing parity and non-finite listings, partial estimand grid; the
+  cross-check's fitted-label join reads fields `to_frame()` lacks). HOWTO says so.
 - Branches: `claude/project-thread-mhrviu` (plans).
-- Open PRs: none yet.
-- Running jobs: pilot R1 cell in the X145 cloud session (scratch below); rerun with
-  `python -m harness ladder --route point_tmle --data '{"family":"point","outcome":"binary"}'
-  --groups R1 --extra '{"repeats":1}' --out <scratch>` if lost.
-- Scratch: `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad/pilot`
-  and `.../scratchpad/cells` in the X145 cloud session.
+- Open PRs: the harness plans PR (this branch).
+- Running jobs: none. The first fuzz run stopped at the big-category case (a `DataError` at
+  study construction aborts the run; follow-up fix).
+- Scratch: `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad` in the
+  X145 cloud session.
 - Open decisions: none.
-- Next step: record the pilot below, open the harness plans PR, tell the coordinator; then the
-  fuzzer.
+- Next step: merge the harness PR, tell the coordinator; then fix the fuzzer and cross-check
+  findings in a second plans PR, finish the fuzz run, and route its observations.
 
 ## Observations for other rows (not findings: X145 judges nothing)
 
@@ -63,3 +66,10 @@ One dated entry per step, newest last.
 - 2026-12-06: harness built (data with truths, L0/L1/oracle, instrumentation, cell runner,
   ladders, HOWTO); wrapper check 0 mismatches on 16 compositions, with two mutation controls
   that it catches; R0 pilot point TMLE 100k x 100: warm wall 6.5 s, overhead 5.7 s, peak 1.16 GB.
+- 12-06: scale harness review 1 (NOT READY) fixed: continuous-outcome oracle undoes the library's
+  rescaling; exponent fits by exact group with local slopes; per-group budgets (5 h for R1, R2,
+  threads, default) and `warm_limit_s`; worker saves after every stage; load and thread
+  environment recorded; `rejected` and `killed` statuses; spec-hash resume; buffered learner log;
+  wrappers keep exact-class nuisance readings.
+- 12-06: review 2 of the ladder, fuzzer and cross-check: ladder READY in scope (margin, amplitude
+  and resume fixes applied); fuzzer and cross-check NOT READY, marked so in HOWTO.

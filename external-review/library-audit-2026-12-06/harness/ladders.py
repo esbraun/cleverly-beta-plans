@@ -27,8 +27,22 @@ P_LADDER = (20, 100, 300)
 GROUPS = ("R0", "R1", "R2", "n", "p", "threads", "default")
 
 
-def _spec(route: str, data: dict[str, Any], learner: str, cell_id: str, **extra: Any) -> dict[str, Any]:
-    return {"cell_id": cell_id, "route": route, "data": data, "learner": learner, **extra}
+#: Wall budgets per group. R1, R2 and the default library must be able to run past 4 h, so the
+#: usability class (usable < 1 h, slow 1 to 4 h, unusable > 4 h) can be read from the cold fit;
+#: their cells stop after the cold fit when it passes ``WARM_LIMIT_S`` (a fit that long gets no
+#: warm repeats: its class is read from the cold fit, and its overhead from R0).
+BUDGETS = {"R0": 3 * 3600, "n": 3 * 3600, "p": 3 * 3600, "R1": 5 * 3600, "R2": 5 * 3600,
+           "threads": 5 * 3600, "default": 5 * 3600}
+WARM_LIMIT_S = 1800
+
+
+def _spec(route: str, data: dict[str, Any], learner: str, cell_id: str, group: str,
+          **extra: Any) -> dict[str, Any]:
+    spec = {"cell_id": cell_id, "group": group, "route": route, "data": data, "learner": learner,
+            "wall_budget_s": BUDGETS[group]}
+    if group in ("R1", "R2", "threads", "default"):
+        spec["warm_limit_s"] = WARM_LIMIT_S
+    return {**spec, **extra}
 
 
 def cells(route: str, data: dict[str, Any], groups: Iterable[str] = ("R0", "R1"), *,
@@ -40,7 +54,8 @@ def cells(route: str, data: dict[str, Any], groups: Iterable[str] = ("R0", "R1")
     out: list[dict[str, Any]] = []
 
     def add(tag: str, n: int, p: int, learner: str, **more: Any) -> None:
-        out.append(_spec(route, {**data, "n": n, "p": p}, learner, f"{prefix}-{tag}", **{**extra, **more}))
+        out.append(_spec(route, {**data, "n": n, "p": p}, learner, f"{prefix}-{tag}", group,
+                         **{**extra, **more}))
 
     for group in groups:
         if group == "R0":
@@ -65,19 +80,28 @@ def cells(route: str, data: dict[str, Any], groups: Iterable[str] = ("R0", "R1")
     return out
 
 
+RESUMABLE = ("completed", "refused", "rejected", "memory_guarded", "timed_out", "memory_budget")
+
+
 def run(specs: list[dict[str, Any]], out_root: str, python: str | None = None,
         skip_done: bool = True) -> list[dict[str, Any]]:
-    """Run each spec into ``out_root/<cell_id>``; a cell with a record is skipped (resume)."""
-    from harness.cell import brief, run_cell
+    """Run each spec into ``out_root/<cell_id>``. On a rerun a cell is skipped when its record
+    has the same spec hash and a final status; a changed spec, an ``error`` or a ``killed``
+    cell (possibly a harness or machine failure) runs again."""
+    from harness.cell import DEFAULTS, HARNESS_ROOT, brief, run_cell, spec_hash
 
     records = []
     for spec in specs:
         out = os.path.join(out_root, spec["cell_id"])
         done = os.path.join(out, "record.json")
+        record = None
         if skip_done and os.path.exists(done):
             with open(done, encoding="utf-8") as handle:
-                record = json.load(handle)
-        else:
+                old = json.load(handle)
+            full = {**DEFAULTS, **spec, "harness_root": HARNESS_ROOT}
+            if old.get("spec_hash") == spec_hash(full) and old.get("status") in RESUMABLE:
+                record = old
+        if record is None:
             record = run_cell(spec, out, python)
         print(brief(record), flush=True)
         records.append(record)
@@ -106,12 +130,24 @@ def _measure(record: dict[str, Any], measure: str) -> list[float]:
 
 
 def exponent(records: list[dict[str, Any]], axis: str = "n", measure: str = "overhead",
-             n_boot: int = 2000, seed: int = 0) -> dict[str, Any]:
-    """Least-squares slope of log(measure) on log(axis) over completed ladder cells, using every
-    warm repeat, with a bootstrap SE that resamples repeats within each cell. Returns the slope,
-    its SE, the points, and the cells left out (not completed, or a non-positive measure)."""
+             n_boot: int = 2000, seed: int = 0, group: str | None = None) -> dict[str, Any]:
+    """Least-squares slope of log(measure) on log(axis) over the completed cells of one ladder,
+    using every warm repeat, with a bootstrap SE that resamples repeats within each cell, and
+    the local slopes between adjacent rungs (a fixed cost flattens the low rungs, so the
+    largest-rung local slope is the one to read for growth).
+
+    ``group`` (default: ``"n"`` for the n axis, ``"p"`` for the p axis) keeps only that
+    ladder's cells, matched exactly; the fit refuses cells with mixed learners, or with more
+    than one value of the other axis."""
     import numpy as np
 
+    group = group or axis
+    records = [r for r in records if (r.get("group") or (r.get("spec") or {}).get("group")) == group]
+    other = "p" if axis == "n" else "n"
+    learners = {r["spec"].get("learner") for r in records}
+    others = {r["spec"]["data"].get(other) for r in records}
+    if len(learners) > 1 or len(others) > 1:
+        raise ValueError(f"cells mix learners {learners} or {other} values {others}")
     points: list[tuple[float, list[float]]] = []
     left_out = []
     for r in records:
@@ -124,6 +160,7 @@ def exponent(records: list[dict[str, Any]], axis: str = "n", measure: str = "ove
             left_out.append((r.get("cell_id"), "no positive measure"))
             continue
         points.append((float(x), ys))
+    points.sort()
     if len({x for x, _ in points}) < 2:
         return {"slope": None, "se": None, "points": points, "left_out": left_out}
 
@@ -136,8 +173,13 @@ def exponent(records: list[dict[str, Any]], axis: str = "n", measure: str = "ove
     boots = []
     for _ in range(n_boot):
         boots.append(slope([(x, list(rng.choice(ys, size=len(ys)))) for x, ys in points]))
-    return {"slope": slope(points), "se": float(np.std(boots, ddof=1)), "points": points,
-            "left_out": left_out, "measure": measure, "axis": axis}
+    local = []
+    for (x0, y0), (x1, y1) in zip(points, points[1:]):
+        local.append({"from": x0, "to": x1,
+                      "slope": (math.log(np.median(y1)) - math.log(np.median(y0))) / (math.log(x1) - math.log(x0))})
+    return {"slope": slope(points), "se": float(np.std(boots, ddof=1)), "local_slopes": local,
+            "points": points, "left_out": left_out, "measure": measure, "axis": axis, "group": group,
+            "note": "the SE resamples warm repeats only; it carries no between-cell variation"}
 
 
 def table(records: list[dict[str, Any]]) -> str:

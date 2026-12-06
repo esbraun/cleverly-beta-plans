@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     p_exp.add_argument("out")
     p_exp.add_argument("--axis", default="n", choices=("n", "p"))
     p_exp.add_argument("--measure", default="overhead", choices=("overhead", "wall", "peak_above_data"))
-    p_exp.add_argument("--cells", default=None, help="comma-separated cell-id substrings to keep")
+    p_exp.add_argument("--group", default=None, help="the ladder group (default: the axis, n or p)")
 
     p_wrap = sub.add_parser("wrappers", help="assert wrapped and unwrapped learners take one route")
     p_wrap.add_argument("--n", type=int, default=1500)
@@ -87,10 +87,7 @@ def main(argv: list[str] | None = None) -> int:
         from harness import ladders
 
         records = ladders.load(args.out)
-        if args.cells:
-            keep = args.cells.split(",")
-            records = [r for r in records if any(k in r["cell_id"] for k in keep)]
-        result = ladders.exponent(records, args.axis, args.measure)
+        result = ladders.exponent(records, args.axis, args.measure, group=args.group)
         print(json.dumps({k: v for k, v in result.items() if k != "points"}, indent=1, default=str))
         return 0
     if args.command == "onestep":

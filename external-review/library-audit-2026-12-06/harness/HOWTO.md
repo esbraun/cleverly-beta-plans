@@ -53,15 +53,20 @@ Spec keys (defaults in brackets): `route`; `data` (`family` plus the generator's
 $PY -m harness ladder --route point_tmle --data '{"family": "point", "outcome": "binary"}' \
     --groups R0,R1,n,p --options '{"estimand": "ate"}' --out $SCRATCH/ladder
 $PY -m harness table $SCRATCH/ladder           # Markdown table for the evidence file
-$PY -m harness exponent $SCRATCH/ladder --axis n --cells n   # overhead exponent in n
-$PY -m harness exponent $SCRATCH/ladder --axis p --cells p
+$PY -m harness exponent $SCRATCH/ladder --axis n --group n   # overhead exponent in n
+$PY -m harness exponent $SCRATCH/ladder --axis p --group p
 ```
 
 Groups: `R0` (100k x 100, L0), `R1` (100k x 100, L1), `R2` (100k x 300, L1), `n`
 (10k, 30k, 100k, 300k at p = 100, L0), `p` (20, 100, 300 at n = 100k, L0), `threads` (L1 with
 `thread_limit(4)`, and `n_jobs=4` with CatBoost on one thread), `default` (the default library,
-one cold fit, recorded only). A rerun skips cells that already have a `record.json`, so a
-stopped ladder resumes; `--rerun` forces them.
+one cold fit, recorded only). A rerun skips a cell whose `record.json` has the same spec hash
+and a final status (`error` and `killed` cells run again), so a stopped ladder resumes;
+`--rerun` forces them. Wall budgets: 3 h for R0, n and p; 5 h for R1, R2, threads and default,
+so a fit past 4 h still reads as unusable. In those groups a cold fit past `warm_limit_s`
+(1800 s) gets no warm repeats (`warm_skipped`): read its class from the cold fit and its
+overhead from R0. The exponent fit reads its ladder by exact group, reports the local slope
+between each pair of rungs (read the largest-rung one for growth), and refuses mixed learners.
 
 R1 cells cost minutes to hours (pilot below): a cell expected to pass an hour goes to a runner
 under a brief (plan section 5). Give the brief the spec files and the `ladder` command; the
@@ -72,16 +77,23 @@ command after a restart, which resumes from the finished cells.
 
 | field | meaning |
 | --- | --- |
-| `status` | `completed`, `refused` (a `CapabilityError` or a `CleverlyError` with a refusal), `memory_guarded` (a library memory guard), `error` (any other exception: read `exception`), `memory_error`, `timed_out`, `memory_budget` (the harness stopped it), `killed` (died with no record, e.g. the OOM killer) |
+| `status` | `completed`, `refused` (a `CapabilityError`), `rejected` (any other `CleverlyError`: a bad input or composition), `memory_guarded` (the library's own memory guard), `error` (any other exception: read `exception`), `memory_error`, `timed_out`, `memory_budget` (the harness stopped it), `killed` (died mid-stage with no final record, e.g. the OOM killer, or a broken worker pool); `unfinished_fits` lists a fit that was cut off, with its elapsed time, as a censored observation |
 | `fits[k]` | `fit0` is cold (first call in the process: lazy imports, pool start-up); `fit1`.. warm. `wall`, `learner_seconds_union` (wall time covered by learner calls), `learner_seconds_sum` (summed; larger under `n_jobs > 1`), `overhead` = wall - union, `fit_calls`, `predict_rows`, `predict_proba_rows`, `peak_rss`, `peak_above_data` (bytes above the RSS after the data stage), `peak_above_data_in_designs` (that over `design_bytes`) |
 | `warm` | median, min, max and IQR of the warm fits' wall, learner, overhead and peak above data: the verdict figures |
 | `design_bytes` | 8 x n x (encoded covariate width + 1): the float64 design of a point route. A route with a wider design (histories, pooled stacks) sets `Workload.design_bytes` |
 | `planned`, `counted_fits`, `planned_vs_counted` | `planned_fits` before the fit, and the fit calls the cold fit made |
 | `stage_peaks` | whole-tree peak RSS per stage (`import`, `data`, `build`, `plan`, `fitK`, `report`, `plot`) |
 | `shm_peak_growth` | growth of `/dev/shm` during the cell (joblib memmaps) |
-| `env` | host, cores, cgroup limits, package versions, cleverly commit |
+| `env`, `worker_env` | host, cores, cgroup limits, package versions, cleverly commit; the thread variables the worker saw |
+| `load` | load average during the cell and `other_processes_cpu_cores`; `loaded: true` (at 0.5 cores or more, flagged `LOADED` on the printed line) means another process competed: rerun before reading a time |
 
-Peak memory is sampled every 0.2 s over the worker and all its children (psutil RSS), so a spike
+Under `n_jobs > 1` the learner union covers only the wall time when some learner ran, so
+`overhead` there is wall time with no learner running anywhere, not the library's CPU cost;
+compare `learner_seconds_sum` with the union to see the parallelism.
+
+Peak memory is sampled every 0.2 s over the worker and all its children (psutil RSS; PSS under
+`n_jobs > 1`, so shared pages count once), and each sample is assigned to a stage by the worker's
+marker times. `peak_above_data` is measured from the tree's memory after the plan stage. A spike
 shorter than that can be missed: a memory verdict near a threshold reruns with
 `"poll_seconds": 0.05`. `tracemalloc` is never used.
 
@@ -135,6 +147,12 @@ wrapped and bare learners read the same and give identical `to_frame()` output.
 
 ## The composition fuzzer (C4)
 
+**Not ready (X145 review 2):** it passes every role's learner to every method, so `riesz_tmle`
+and `adaptive_iptw` refuse on the harness's own keywords; its timeout can be swallowed by the
+library's `except Exception` sites; it lists no available-but-refused fits and no non-finite
+estimates; and its estimand and option grid is partial. Don't read its listing as clean until
+X145's follow-up lands.
+
 ```bash
 $PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120]
 ```
@@ -153,6 +171,11 @@ the estimand table in your probes rather than in this file.
 
 ## The support cross-check (C5)
 
+**Not ready (X145 review 2):** its fitted-label join reads evidence fields that `to_frame()`
+does not carry, matches rows by substring, and does not yet join `available_methods`,
+`capabilities` or classifier failures. Its static sections (rows, studies, grid, matrix, red-row
+dispositions) can be read now.
+
 ```bash
 $PY -m harness crosscheck --out $SCRATCH/cross [--fuzz $SCRATCH/fuzz/fuzz.jsonl]
 ```
@@ -170,8 +193,8 @@ reading.
 $PY -m harness onestep --out $SCRATCH/onestep            # 4 rungs x 200 replicates
 ```
 
-Not for use until its statistical design review passes (`onestep_ladder.py` docstring states
-the status). It perturbs the law's exact nuisances by a fixed smooth direction times
+Its design review passed for one scope only: binary treatment and outcome, the ATE, the mean
+submodel, `cross_fit=False`. Cite it for nothing else (`onestep_ladder.py` docstring). It perturbs the law's exact nuisances by a fixed smooth direction times
 c n^-0.4, fits the library's point TMLE and the one-step on the same nuisances, and fits the
 slope of log median |TMLE - one-step| against log n; the plug-in and a mutated clever
 covariate are the controls that must fail. `report.json` holds the slopes, their 99%

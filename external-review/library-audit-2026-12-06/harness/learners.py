@@ -180,6 +180,26 @@ def _expit(x: np.ndarray) -> np.ndarray:
     return 1.0 / (1.0 + np.exp(-x))
 
 
+def _affine_map(source: np.ndarray, target: np.ndarray, what: str) -> tuple[float, float]:
+    """(c, d) with target = c + d * source exactly (to 1e-9 relative), or OracleLayoutError."""
+    keep = np.isfinite(source) & np.isfinite(target)
+    if keep.sum() < 2:
+        raise OracleLayoutError(f"too few finite rows to read the {what} target")
+    s, t = source[keep], target[keep]
+    if np.array_equal(s, t):
+        return 0.0, 1.0
+    spread = float(np.ptp(s))
+    if spread == 0:
+        raise OracleLayoutError(f"a constant {what} cannot fix the target's scale")
+    d, c = np.polyfit(s, t, 1)
+    tol = 1e-9 * max(1.0, float(np.max(np.abs(t))))
+    if float(np.max(np.abs(c + d * s - t))) > tol or d == 0:
+        raise OracleLayoutError(
+            f"the learner's target is not an affine map of the law's {what}; the oracle cannot "
+            "predict it (a pseudo-outcome or a truncated or transformed target)")
+    return float(c), float(d)
+
+
 class _Oracle(BaseEstimator):
     """``perturb`` (default 0) moves the oracle off the truth on the link scale by a fixed
     smooth function (``perturbation_q`` and ``perturbation_g``) times ``perturb``: for a binary
@@ -210,9 +230,19 @@ class OracleOutcome(RegressorMixin, _Oracle):
             raise OracleLayoutError("no design column equals the treatment on the training rows")
         self.treatment_column_ = candidates[0]
         self.n_features_in_ = X.shape[1]
+        # The target must be the law's outcome on these rows, up to the affine rescaling the
+        # library applies to a continuous outcome (Y to [0, 1] by its bounds). Recover the map
+        # exactly and apply it to every prediction; anything else is a target the oracle does
+        # not know (a pseudo-outcome, an iterated regression) and refuses.
+        target = np.asarray(y, dtype=float).reshape(-1)
+        outcome = frame[truth.design["outcome"]].to_numpy(dtype=float)[rows]
+        self.offset_, self.scale_ = _affine_map(outcome, target, "outcome")
         return self
 
     def predict(self, X: Any) -> np.ndarray:
+        return self.offset_ + self.scale_ * self._law_q(X)
+
+    def _law_q(self, X: Any) -> np.ndarray:
         X = np.asarray(X, dtype=float)
         frame, truth, rows, _ = self._frame_rows(X)
         a = X[:, self.treatment_column_]
@@ -237,6 +267,8 @@ class OracleOutcomeClassifier(ClassifierMixin, OracleOutcome):
 
     def predict_proba(self, X: Any) -> np.ndarray:
         q = OracleOutcome.predict(self, X)
+        if not np.all((q >= 0) & (q <= 1)):
+            raise OracleLayoutError("a classifier target that is not the binary outcome")
         full = np.column_stack([1 - q, q])
         return full[:, self.classes_.astype(int)]
 
@@ -262,8 +294,16 @@ class OraclePropensity(ClassifierMixin, _Oracle):
     """P(A = a | X) of the law (binary or multi-arm)."""
 
     def fit(self, X: Any, y: Any, sample_weight: Any = None) -> OraclePropensity:
+        X = np.asarray(X, dtype=float)
+        frame, truth, rows, _ = self._frame_rows(X)
+        observed = frame[truth.design.get("treatment", "A")].to_numpy(dtype=float)[rows]
+        target = np.asarray(y, dtype=float).reshape(-1)
+        if not np.array_equal(target, observed):
+            raise OracleLayoutError(
+                "the propensity oracle was fitted to a target other than the treatment "
+                "(a missingness, censoring or arm-indicator model has no oracle here)")
         self.classes_ = np.unique(np.asarray(y))
-        self.n_features_in_ = np.asarray(X).shape[1]
+        self.n_features_in_ = X.shape[1]
         return self
 
     def predict_proba(self, X: Any) -> np.ndarray:
@@ -327,9 +367,22 @@ def _spec(learner: Any) -> tuple:
         hasattr(learner, "predict_proba"),
         hasattr(learner, "decision_function"),
         _fit_names(learner),
-        getattr(cls, "cleverly_learner_family", None),
+        _family(learner),
         getattr(cls, "cleverly_density", None),
     )
+
+
+def _family(learner: Any) -> str | None:
+    """The marker the wrapper declares: the class's own, else the library's reading of the bare
+    learner when that rests on its exact class (``LinearRegression`` reads ``"parametric"``,
+    ``LassoCV`` ``"donsker"``), which a generated wrapper class would otherwise lose."""
+    own = getattr(type(learner), "cleverly_learner_family", None)
+    if own is not None:
+        return own
+    from cleverly._support import nuisance_class
+
+    reading = nuisance_class(learner)
+    return None if reading == "adaptive" else reading
 
 
 def _record(entry: dict[str, Any]) -> None:
@@ -337,9 +390,16 @@ def _record(entry: dict[str, Any]) -> None:
         CALLS.append(entry)
     directory = os.environ.get(LOG_ENV)
     if directory:
-        path = os.path.join(directory, f"learner-{os.getpid()}.jsonl")
-        with open(path, "a", encoding="utf-8") as handle:
+        key = (os.getpid(), directory)
+        with _LOCK:
+            handle = _HANDLES.get(key)
+            if handle is None:  # one line-buffered handle per process (and per fork)
+                path = os.path.join(directory, f"learner-{os.getpid()}.jsonl")
+                handle = _HANDLES[key] = open(path, "a", encoding="utf-8", buffering=1)  # noqa: SIM115
             handle.write(json.dumps(entry) + "\n")
+
+
+_HANDLES: dict[tuple[int, str], Any] = {}
 
 
 def _timed(kind: str, self: Any, fn: Callable[[], Any], X: Any) -> Any:

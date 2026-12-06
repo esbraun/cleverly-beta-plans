@@ -46,9 +46,21 @@ class Markers:
 
 
 def classify(exc: BaseException) -> str:
+    """The cell status an exception gives.
+
+    ``refused``: a ``CapabilityError`` (the library declines a well-posed request and names
+    what is missing). ``rejected``: any other ``CleverlyError`` (``DataError``,
+    ``MethodConfigurationError``, ``LongitudinalError``): the library calls the input or the
+    configuration wrong, which on generated data is itself worth reading. ``memory_guarded``:
+    the two memory-guard classes only. ``killed``: a worker process of a parallel fit died
+    (joblib's ``TerminatedWorkerError``, ``BrokenProcessPool``), as under the OOM killer.
+    ``memory_error``: Python's ``MemoryError``. ``error``: anything else.
+    """
     name = type(exc).__name__
     if name in ("LongitudinalMemoryError", "ContinuousSurvivalMemoryError"):
         return "memory_guarded"
+    if name in ("TerminatedWorkerError", "BrokenProcessPool"):
+        return "killed"
     try:
         from cleverly.exceptions import CapabilityError, CleverlyError
     except ImportError:
@@ -56,13 +68,34 @@ def classify(exc: BaseException) -> str:
     if isinstance(exc, CapabilityError):
         return "refused"
     if isinstance(exc, CleverlyError):
-        text = str(exc)
-        if "max_memory_bytes" in text or "memory" in name.lower():
-            return "memory_guarded"
-        return "refused" if getattr(exc, "refusal", None) is not None else "error"
+        return "rejected"
     if isinstance(exc, MemoryError):
         return "memory_error"
     return "error"
+
+
+def _refusal_fields(exc: BaseException) -> dict[str, Any]:
+    refusal = getattr(exc, "refusal", None)
+    if refusal is None:
+        return {}
+    return {"refusal_reason": getattr(getattr(refusal, "reason", None), "value", str(getattr(refusal, "reason", ""))),
+            "refusal_roadmap": getattr(refusal, "roadmap", None)}
+
+
+def _own_environment() -> dict[str, Any]:
+    out: dict[str, Any] = {"thread_env": {k: os.environ.get(k) for k in THREAD_VARS}}
+    try:
+        out["loadavg_at_start"] = os.getloadavg()
+    except OSError:  # pragma: no cover
+        pass
+    try:
+        with open("/proc/meminfo") as handle:
+            for line in handle:
+                if line.startswith("MemAvailable:"):
+                    out["memory_available_at_start"] = int(line.split()[1]) * 1024
+    except OSError:  # pragma: no cover
+        pass
+    return out
 
 
 def main(spec_path: str, out_dir: str) -> int:
@@ -76,18 +109,25 @@ def main(spec_path: str, out_dir: str) -> int:
     os.makedirs(log_dir, exist_ok=True)
     os.environ["AUDIT_LEARNER_LOG_DIR"] = log_dir
     markers = Markers(os.path.join(out_dir, "markers.jsonl"))
-    record: dict[str, Any] = {"status": "running", "stages": {}, "fits": []}
+    record: dict[str, Any] = {"status": "running", "stages": {}, "fits": [],
+                              "worker_env": _own_environment()}
     stage = "import"
+
+    def save() -> None:
+        """Rewrite worker.json, so a cell stopped mid-run keeps every finished stage and fit."""
+        path = os.path.join(out_dir, "worker.json")
+        with open(path + ".tmp", "w", encoding="utf-8") as handle:
+            json.dump({**record, "stage_in_progress": stage}, handle, indent=1, default=str)
+        os.replace(path + ".tmp", path)
 
     def finish(status: str, exc: BaseException | None = None) -> int:
         record["status"] = status
         record["failed_stage"] = stage if exc is not None else None
         if exc is not None:
             record["exception"] = {"type": type(exc).__name__, "module": type(exc).__module__,
-                                   "message": str(exc)[:4000],
+                                   "message": str(exc)[:4000], **_refusal_fields(exc),
                                    "traceback": traceback.format_exc()[-8000:]}
-        with open(os.path.join(out_dir, "worker.json"), "w", encoding="utf-8") as handle:
-            json.dump(record, handle, indent=1, default=str)
+        save()
         return 0
 
     try:
@@ -108,6 +148,7 @@ def main(spec_path: str, out_dir: str) -> int:
 
         record["cleverly_version"] = cleverly.__version__
         record["stages"]["import"] = markers.mark("import", "end") - t0
+        save()
 
         stage = "data"
         t0 = markers.mark("data", "start")
@@ -119,6 +160,7 @@ def main(spec_path: str, out_dir: str) -> int:
         record["frame_bytes"] = int(frame.memory_usage(deep=True).sum())
         record["design_bytes"] = datamod.design_bytes(frame, truth)
         record["rss_after_data"] = _rss()
+        save()
 
         stage = "build"
         t0 = markers.mark("build", "start")
@@ -137,6 +179,7 @@ def main(spec_path: str, out_dir: str) -> int:
         if workload.design_bytes is not None:
             record["design_bytes"] = int(workload.design_bytes)
         record["stages"]["build"] = markers.mark("build", "end") - t0
+        save()
 
         limit = spec.get("thread_limit", "default")
         if limit == "default":
@@ -156,9 +199,10 @@ def main(spec_path: str, out_dir: str) -> int:
                     planned = workload.plan()
                 except Exception as exc:  # a refusal here is recorded, then the fit runs anyway
                     record["plan_exception"] = {"type": type(exc).__name__, "message": str(exc)[:2000],
-                                                "status": classify(exc)}
+                                                "status": classify(exc), **_refusal_fields(exc)}
                     planned = None
                 record["stages"]["plan"] = markers.mark("plan", "end") - t0
+                save()
                 if planned is not None:
                     record["planned"] = {
                         "total_fits": getattr(planned, "total_fits", None),
@@ -184,10 +228,17 @@ def main(spec_path: str, out_dir: str) -> int:
                 calls = learnmod.read_logs(log_dir)
                 record["fits"].append({"stage": stage, "cold": k == 0, "wall": t1 - t0, "cpu_self": cpu,
                                        **learnmod.summarize_calls(calls, t0, t1)})
+                save()
                 if k < repeats:
                     del result
                     result = None
                 if spec.get("stop_after_cold") and k == 0:
+                    break
+                limit = spec.get("warm_limit_s")
+                if k == 0 and limit is not None and t1 - t0 > float(limit):
+                    record["warm_skipped"] = (f"cold fit {t1 - t0:.0f} s passed warm_limit_s "
+                                              f"{float(limit):g} s; class reads from the cold fit")
+                    save()
                     break
             if result is not None:
                 record["estimates"] = _estimates(result)

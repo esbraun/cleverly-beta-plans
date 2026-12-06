@@ -1,7 +1,10 @@
 """TMLE against one-step on the same nuisances, on a correctness ladder (plan C2).
 
-Status: **built, awaiting its statistical design review; no row may rely on it before the review
-passes** (plan section 2). ``python -m harness onestep --out DIR`` runs it.
+Status: **design review passed (X145 review 2, 12-06) for its scope only**: a binary treatment,
+a binary outcome, the ATE, the ``"mean"`` submodel and ``cross_fit=False``. It checks nothing for
+ATT, RR or OR, multi-arm, missing outcomes, weights, survival or cross-fitted targeting; a row
+must not cite it for those. The review's probe (R = 200): TMLE -0.922 (SE 0.028, pass),
+plug-in -0.420 (fail), mutated -0.450 (fail). ``python -m harness onestep --out DIR`` runs it.
 
 The question. With the same nuisance estimates, a correct TMLE and the one-step estimator differ
 by a second-order term, while an implementation that solves the wrong score (a skipped or
@@ -218,8 +221,8 @@ def main(out: str, replicates: int = REPLICATES, ladder: tuple[int, ...] = N_LAD
         amp = amplitude()
         json.dump(amp, open(amp_path, "w", encoding="utf-8"), indent=1)
     print("amplitude", amp, flush=True)
-    if amp["bias_at_64k"] == 0:
-        raise AssertionError("the perturbation leaves no plug-in bias; the controls would be blind")
+    if not 0 < amp["delta_at_64k"] < 4.999 or abs(abs(amp["bias_at_64k"]) - 3 * amp["se_os_at_64k"]) > 0.05 * amp["se_os_at_64k"]:
+        raise AssertionError(f"amplitude did not solve: {amp}; the controls would be blind")
     with open(path, "a", encoding="utf-8") as handle:
         for n in ladder:
             t0 = time.perf_counter()
@@ -230,14 +233,21 @@ def main(out: str, replicates: int = REPLICATES, ladder: tuple[int, ...] = N_LAD
                 handle.write(json.dumps(replicate(n, seed, amp["c"])) + "\n")
                 handle.flush()
             print(f"n={n}: {replicates} replicates [{time.perf_counter() - t0:.0f}s]", flush=True)
-    rows = [json.loads(line) for line in open(path, encoding="utf-8")]
+    wanted = {(n, 1_000_003 * (ladder.index(n) + 1) + r) for n in ladder for r in range(replicates)}
+    rows = [row for row in map(json.loads, open(path, encoding="utf-8"))
+            if (row["n"], row["seed"]) in wanted]
     report = {"amplitude": amp, "replicates": replicates, "ladder": list(ladder),
               "slopes": [slope(rows, e) for e in ("tmle", "plugin", "tmle_mutated")]}
-    controls_fail = all(s["verdict"] == "fail" for s in report["slopes"][1:])
+    # Each control must fail by at least 3 SE (plan C2), else the ladder cannot see its target.
+    controls_fail = all(s["verdict"] == "fail" and (s["margin_in_se"] or 0) >= 3
+                        for s in report["slopes"][1:])
     report["harness_valid"] = controls_fail
+    if not controls_fail:
+        report["slopes"][0]["verdict"] = "void (a control did not fail by 3 SE)"
+    report["note"] = "margin_in_se is signed: (slope - fail line) / SE, negative below the line"
     json.dump(report, open(os.path.join(out, "report.json"), "w", encoding="utf-8"), indent=1)
     for s in report["slopes"]:
         print(f"{s['estimator']:14s} slope {s['slope']:+.3f} (SE {s['se']:.3f}) {s['verdict']} "
               f"margin {s['margin_in_se']:+.1f} SE", flush=True)
-    print("harness valid (both controls fail):", controls_fail)
+    print("harness valid (both controls fail by 3 SE or more):", controls_fail)
     return 0

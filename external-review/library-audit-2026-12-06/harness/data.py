@@ -298,9 +298,12 @@ def point(
     overlap : {"moderate", "weak"}
         Propensity range (binary and multi-arm treatments).
     clusters : int or None
-        Adds a ``cluster`` column with this many equal clusters and a cluster effect that
+        Adds a ``cluster`` column (each row's cluster drawn uniformly from this many, so sizes
+        vary) and a cluster effect that
         leaves E[Y | A, X] unchanged (an additive N(0, 0.5^2) effect for continuous outcomes, a
-        mixing term for binary and bounded ones).
+        mixing term for binary and bounded ones). The binary and bounded mixing gives a small
+        intra-cluster correlation, so only the continuous outcome is a witness for a
+        cluster-robust variance.
     missing_outcome : bool
         Adds ``R`` (1 = observed), MAR on x002 and A, and sets Y to NaN where R = 0.
 
@@ -310,7 +313,8 @@ def point(
         ``truth.values`` holds ``ey<a>`` per arm, ``ate`` (binary: ey1 - ey0; multi: ey1 - ey0
         and ``ate20`` = ey2 - ey0), ``rr``/``or`` where defined, ``att``/``atc`` for a binary
         treatment, ``ey`` (the natural-course mean); a continuous dose gets ``shift<d>`` for
-        d in (0.5, 1.0), the mean under A + d.
+        d in (0.5, 1.0), the mean under A + d. For a continuous dose ``sample_values`` draws a
+        fresh dose per row, so they carry O(n^-1/2) noise: not an exact conditional parameter.
     """
     layout = CovariateLayout(p, big_category)
     rng = np.random.default_rng(seed)
@@ -728,4 +732,5 @@ def design_bytes(frame: pd.DataFrame, truth: Truth) -> int:
     own figure."""
     p = int(truth.law.get("p", 0))
     layout = CovariateLayout(p, bool(truth.law.get("big_category", False)))
-    return 8 * len(frame) * (layout.encoded_width + 1)
+    width = layout.p if truth.law.get("categorical") == "codes" else layout.encoded_width
+    return 8 * len(frame) * (width + 1)
