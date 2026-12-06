@@ -1,0 +1,67 @@
+import warnings, numpy as np, pandas as pd, traceback
+from sklearn.linear_model import LinearRegression, LogisticRegression
+from cleverly import CausalStudy, CounterfactualMean, PointTreatment, ATE, RiskRatio, OddsRatio
+from cleverly.datasets import make_binary_outcome, make_linear_ate
+def tryit(label, f):
+    try: v = f(); print(label, "->", repr(v)[:300])
+    except Exception as e: print(label, "!!", type(e).__name__, str(e)[:300])
+frame, _ = make_binary_outcome(n=600, seed=0)
+st = CausalStudy(frame, design=PointTreatment(outcome="Y", treatment="A", adjustment=("W1","W2")))
+L = dict(outcome_learner=LogisticRegression(max_iter=1000), treatment_learner=LogisticRegression(max_iter=1000), cross_fit=False, random_state=3)
+r = st.identify(CounterfactualMean()).estimate(**L)
+print(list(r.estimates))
+names = list(r.estimates)
+tryit("estimate prop", lambda: r.estimate)
+tryit("psi()", lambda: r.psi())
+tryit("len", lambda: len(r)); tryit("iter", lambda: list(r)); tryit("in", lambda: names[0] in r)
+tryit("missing key", lambda: r["nope"])
+rr = r.ratio(names[1], names[0]); tryit("rr", lambda: (rr.psi, rr.ci, rr.pvalue, rr.support.label, rr.name))
+orr = r.ratio(names[1], names[0], kind="or"); tryit("or", lambda: (orr.psi, orr.ci, orr.support.label))
+# compare with registered RR estimand
+r2 = st.identify(RiskRatio()).estimate(**L); tryit("RR estimand", lambda: {k:(v.psi, v.ci, v.support.label) for k,v in r2.estimates.items()})
+r3 = st.identify(OddsRatio()).estimate(**L); tryit("OR estimand", lambda: {k:(v.psi, v.ci, v.support.label) for k,v in r3.estimates.items()})
+tryit("ratio self", lambda: (lambda e:(e.psi,e.ci,e.std_error))(r.ratio(names[0], names[0])))
+tryit("contrast diff", lambda: (lambda e:(e.psi,e.ci,e.std_error,e.support.label,e.name))(r.contrast(lambda v: v[1]-v[0], names[::-1][::-1])))
+tryit("contrast nonsmooth", lambda: (lambda e:(e.psi,e.ci))(r.contrast(lambda v: abs(v[1]-v[0]), names)))
+tryit("contrast returns vector", lambda: r.contrast(lambda v: v, names))
+tryit("contrast nan", lambda: r.contrast(lambda v: np.nan, names))
+tryit("to_dict", lambda: r[names[0]].to_dict())
+tryit("wald", lambda: r[names[0]].wald_test(0.5) if hasattr(r[names[0]],"wald_test") else None)
+tryit("influence_frame", lambda: r.influence_frame().shape if callable(r.influence_frame) else r.influence_frame.shape)
+tryit("summary full", lambda: len(str(r.summary(detail="full"))))
+tryit("summary bad detail", lambda: r.summary(detail="nope"))
+tryit("repr", lambda: repr(r))
+tryit("str", lambda: str(r)[:200])
+tryit("parameter_keys", lambda: r.parameter_keys)
+tryit("provenance", lambda: r.provenance)
+tryit("nuisance", lambda: type(r.nuisance).__name__)
+tryit("inference_status", lambda: r.inference_status)
+tryit("estimand_floors", lambda: r.estimand_floors)
+tryit("n", lambda: r.n)
+tryit("split_plan", lambda: r.split_plan)
+tryit("fluctuations", lambda: r.fluctuations)
+tryit("coefficients", lambda: r.coefficients)
+tryit("ate()", lambda: r.ate())
+tryit("ate", lambda: r.ate)
+tryit("cv_targeting", lambda: r.cv_targeting)
+tryit("repeat_spread", lambda: r.repeat_spread)
+tryit("se_without_displacement", lambda: r.se_without_displacement)
+# negative means ratio
+f2,_ = make_linear_ate(n=500, seed=1); f2["Y"] = f2["Y"] - 100
+s2 = CausalStudy(f2, design=PointTreatment(outcome="Y", treatment="A", adjustment=("W1","W2","W3","W4")))
+m2 = s2.identify(CounterfactualMean()).estimate(outcome_learner=LinearRegression(), treatment_learner=LogisticRegression(), cross_fit=False, random_state=3)
+n2 = list(m2.estimates); tryit("neg ratio", lambda: m2.ratio(n2[1], n2[0]).psi)
+tryit("or on continuous", lambda: m2.ratio(n2[1], n2[0], kind="or"))
+# polars
+import polars as pl
+pf = pl.from_pandas(frame)
+rp = CausalStudy(pf, design=PointTreatment(outcome="Y", treatment="A", adjustment=("W1","W2"))).identify(CounterfactualMean()).estimate(**L)
+tryit("polars to_frame type", lambda: type(rp.to_frame()).__module__)
+tryit("polars psi equal", lambda: [rp.psi(k)==r.psi(k) for k in names])
+tryit("polars summary equal", lambda: str(rp.summary())==str(r.summary()))
+import pyarrow as pa
+ra = CausalStudy(pa.Table.from_pandas(frame), design=PointTreatment(outcome="Y", treatment="A", adjustment=("W1","W2"))).identify(CounterfactualMean()).estimate(**L)
+tryit("arrow to_frame type", lambda: type(ra.to_frame()).__module__)
+import difflib
+print("\n".join(difflib.unified_diff(str(r.summary()).splitlines(), str(rp.summary()).splitlines(), lineterm="")))
+print("\n".join(difflib.unified_diff(str(r.summary()).splitlines(), str(ra.summary()).splitlines(), lineterm="")))
