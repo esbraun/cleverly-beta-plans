@@ -1,0 +1,7 @@
+mediation interventional tmle | OK planned 100 exact counted 100 {'LogisticRegression': 50, 'LinearRegression': 50}
+mediation natural tmle | OK planned 60 exact counted 60 {'LogisticRegression': 30, 'LinearRegression': 30}
+Traceback (most recent call last):
+  File "/home/user/cleverly-beta-plans/rows/X147/probes/p22_planned_fits_more.py", line 44, in <module>
+    eff = trial.identify(cv.TrialATE())
+                         ~~~~~~~~~~~^^
+TypeError: TrialATE.__init__() missing 1 required positional argument: 'population'

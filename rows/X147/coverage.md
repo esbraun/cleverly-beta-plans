@@ -1,0 +1,124 @@
+# X147 coverage
+
+Every checklist item of the plan's common checklist (C1 to C7) and of T14 that falls in this
+row's surface, with its verdict: pass, a finding id, pending (with what it waits for), or not
+applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are in
+[probes/](probes/); promises are numbered in [promises.md](promises.md). Exact checks hold to
+1e-12 unless stated; no asymptotic check is judged in this row yet.
+
+## C1 Promise inventory
+
+| item | verdict |
+| --- | --- |
+| promises listed with a check each | pass: [promises.md](promises.md), P1 to P35 |
+| README quick start | pass: p01 reproduces every printed number; frame unchanged |
+| `docs/getting-started/` quickstart | pass for the numbers (p01 shares the code); X147-F11 for the stale "three related estimators" |
+| tutorials | not applicable: the roster assigns this row no notebook, only the README and getting-started |
+
+## C2 Correctness against the promise
+
+| item | verdict |
+| --- | --- |
+| known truth on shipped datasets | pass: README quick start reproduces ATE 1.513 with truth 1.5 inside the interval (p01). Wider truth checks belong to the estimator rows |
+| oracle-nuisance exact identities, TMLE vs one-step ladder | not applicable here: the study API adds no estimator; X145 builds the harness and the estimator rows (X150 onward) run it |
+| invariance: row order, column order, adjustment order (in sample, deterministic learners) | pass (p03, exact) |
+| invariance: non-default, string, duplicated and MultiIndex index; a slice of a larger frame | pass (p03, exact) |
+| invariance: `float32` covariates | pass within 2e-10 (p02; float32 rounding of the inputs, not exact by construction) |
+| invariance: integer, boolean, nullable, string, categorical and Arrow treatment codings | pass (p02, exact) |
+| invariance: string, dotted and spaced column names | pass (p03, exact); integer labels X147-F5 |
+| symmetry: `ATE(reference=1) = -ATE(reference=0)` | pass (p03, exact) |
+| symmetry: arm relabeling `1 - A` | pass within 4e-6 (p02; the logistic solver's tolerance on swapped labels, not exact by construction) |
+| constant weights equal no weights | pass (p03, exact) |
+| path agreement: study vs identify, `summary`, `to_frame`, `result[key]` | pass (p14, exact) |
+| path agreement: `save` then `load` | pass (p14, exact) |
+| path agreement: `n_jobs=1` vs 4, `keep_learners` | pass (p14, exact for psi, SE and CI) |
+| path agreement: small `max_memory_bytes` | not applicable: point fits refuse the option with a clear message (p14); the longitudinal guard belongs to X163 |
+| fixed `random_state` repeats | pass (p03, p14) |
+| nonzero witness for terms that vanish at the truth | the F1 law (p10) is the witness for the treatment-adjustment mapping; no other term of this surface vanishes at the truth |
+| Monte Carlo smoke | not applicable: no estimator of this row's own |
+| treatment_adjustment with dropped duplicates | **X147-F1 (blocker)** |
+
+## C3 Input edge cases (study API)
+
+| item | verdict |
+| --- | --- |
+| n below the fold count | pass: refuses below 10 rows (p05) |
+| a treatment level absent from a fold; 1% treated | pass: refuses with the fold named (p05, 2 of 600); fits at 6 of 600 with a positivity warning |
+| near-violation and perfect separation | pass: fits with a `PositivityWarning` (p05). The label stays `supported`; no promise ties the label to positivity, so not a finding here (X182 owns label rules) |
+| constant, duplicated, collinear covariates | pass for numeric (p05); X147-F7 (constant categorical refused); X147-F1 (duplicate named in `treatment_adjustment`) |
+| NaN, `pd.NA`, inf, `None`, polars null in W, A, Y | pass: each refuses naming the column and the declaration to use (p03) |
+| NaN, negative, zero, inf, extreme weights; all-zero weights | pass except the extreme single weight: X147-F6 |
+| missing cluster id | **X147-F3 (major)** numeric; string path passes (p19) |
+| clusters of size one; a single cluster; two clusters | pass (p19: size-one equals unclustered exactly; single cluster refuses) |
+| a category seen only in a held-out fold | pass (p05, one-row level) |
+| a 1,000-level categorical | refuses above 50 levels (p05); undocumented: X147-F11; message: X147-F6 |
+| object, string, boolean, pandas categorical, nullable `Int64`/`boolean`, polars Utf8/Categorical/Enum, Arrow string | pass (p05, all agree exactly) |
+| mixed-type object, datetime, timedelta, complex, numbers stored as text | X147-F6 |
+| polars, Arrow-backed pandas, `pyarrow.Table` | pass (p02, exact) |
+| string and boolean treatment labels | pass (p02) |
+| non-string and dotted column names | dotted pass (p03); non-string X147-F5 |
+| generated indicator name collision | X147-F4 |
+| bounded outcome at its bounds; all-zero or constant outcome | pass: all-zero refuses cross-fitted with a clear message (p05); constant continuous in sample probe has a script error, rerun pending |
+| p > n | pass: fits at p = 100, n = 60 with a positivity warning (p05) |
+| tied/zero/negative times, no events, panel ids | not applicable here: X168, X170 and X163 own the time-to-event and panel containers |
+| duplicated column labels in the frame | X147-F6 (misleading error) |
+| bare string for `adjustment` | X147-F7 |
+
+## C4 Errors and refusals
+
+| item | verdict |
+| --- | --- |
+| unsupported compositions refuse before work and name what is missing | pass on every case probed (p08, p13, p16); X145's fuzzer output to be read when it lands (pending) |
+| `planned_fits` raises the refusal `estimate` raises | pass on every route probed (p08, p13, p16) |
+| listed methods fit at their defaults | X147-F2 (C-TMLE on RR, OR, EY), X147-F8 (IPSI on TimeToEvent) |
+| errors are `CleverlyError` | X147-F10 (protocol, utils), X147-F2, X147-F5, X147-F6 |
+| unknown options and typos refuse naming the keyword | pass (p14) |
+| promised warnings fire once and only when their condition holds | pass for the drop, positivity and weighting warnings seen; X147-F7 for the drop warning's class. A count on the reference workload waits for the scale cells |
+
+## C5 Support-label honesty
+
+| item | verdict |
+| --- | --- |
+| labels of study-API fits match the support rows | pending X145's support cross-check and X182; spot checks: README fit `supported` as documented (p01), two-cluster fit drops its interval as documented (p19) |
+| a wrong number reading `supported` | X147-F1, X147-F3 |
+| `available_methods` agrees with what fits | X147-F2, X147-F8; the rest of the listing previews cleanly (p16) |
+
+## C6 Scale
+
+| item | verdict |
+| --- | --- |
+| R0, R1, ladders, `planned_fits` against counted calls at 100k x 100, copies of X at ingestion, `n_jobs`, `thread_limit` | pending X145's harness. The 2026-12-03 review measured `from_frame` at 2.1 M peak and the study entry as a clean pass; this row confirms at 100k x 100 and writes `rows/X136/audit-evidence-X147.md` |
+
+## C7 API consistency and global state
+
+| item | verdict |
+| --- | --- |
+| argument names across the study entry points (`estimate`, `planned_fits`, `identify`) | pass (p14) |
+| role declarations take sequences and strings consistently | X147-F7 |
+| table output backend | X147-F9 |
+| `repr` and error text name the user's columns | pass except X147-F5, X147-F6 |
+| NumPy global RNG, warning filters, thread pools unchanged after fits | pass (p14) |
+
+## T14 items in this surface
+
+| item | verdict |
+| --- | --- |
+| data validation: every C3 item on the study API, errors name the column | see C3 |
+| `save`/`load` round trip of a study fit | pass (p14); `VersionMismatchWarning` belongs to X148 |
+| learner contract, Super Learner, inference plumbing | not applicable: X146 and X149 own them |
+
+## planned_fits against counted fits (scope extra focus)
+
+Counted with instrumented scikit-learn classes (`probes/_count.py`) that wrap `fit` on every
+class the probes and the default library use, so default-library members are counted too.
+
+| route | verdict |
+| --- | --- |
+| point TMLE: ATE, ATT, ATC, RR, OR, PAR, EY, incremental, learned rule, missing outcome, multi-arm | pass, exact |
+| point C-TMLE (ATE, multi-arm) | pass, exact (175) |
+| point adaptive IPTW | pass, within the upper bound and above its minimum (e.g. 195 in [75, 475]) |
+| continuous dose: MTP via TMLE and Riesz TMLE, dose-response curve | pass, exact, default-library candidates included (310, 190) |
+| longitudinal TMLE, SDR, IPSI, g-computation; cross-fitted and in sample | pass, within the declared bounds (equal to the upper bound in every case run) |
+| time-to-event TMLE, SDR, g-computation | pass, within the declared bounds |
+| quickstart binary example with the default library (360 promised) | running (p21) |
+| mediation, trial with external data, EP, LongPanel | pending: next probe batch |
