@@ -36,10 +36,10 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | item | verdict |
 | --- | --- |
 | n below the fold count, few treated in a fold | pass: p15 (n 12 with 10 folds fits with `SparseInfluenceWarning`; 3 treated warns `PositivityWarning`); n 3 refused (p02) |
-| 1% treated, perfect separation | X168-F1 (complete baseline violation silent and `supported`) |
+| 1% treated, perfect separation | X163-F4 (complete baseline violation silent and `supported`) |
 | constant, duplicated, collinear covariates; p > n | pass: p02, p18 |
 | NaN, `pd.NA`, inf in covariates, treatment, time, event | pass: p02 (each refused, column named) |
-| string covariate | X168-F2 |
+| string covariate | X163-F1 |
 | 1,000-level category; pandas categorical | pass: p18 (numeric codes and numeric-string categories parsed as numbers) |
 | object, bool, string, nullable treatment labels | pass: p02, p18 |
 | polars, Arrow, `pyarrow.Table` | pass: p18 |
@@ -54,7 +54,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 
 | item | verdict |
 | --- | --- |
-| hazard and isotonic refusals H4 to H14, H28, H29 | pass (p14): each refuses before fitting with the documented type, and `planned_fits` raises the same type. H13 on the study route: X168-F3 |
+| hazard and isotonic refusals H4 to H14, H28, H29 | pass (p14): each refuses before fitting with the documented type, and `planned_fits` raises the same type. H13 on the study route: X168-F1 |
 | `eliminate=`, `DRTMLEMethod` scope refusals (competing causes, three arms, restricted means) | pass: p08 |
 | input refusals | pass: p02 |
 | composition fuzzer output for this surface | pending: X145 |
@@ -65,7 +65,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | item | verdict |
 | --- | --- |
 | labels follow the rows on the probed fits | pass: in-sample and cross-fitted, iterated mean and hazard, one and two causes (p01, p02, p05, p11) |
-| label under a positivity failure | X168-F1 |
+| label under a positivity failure | X163-F4 |
 | X145's automated cross-check | pending: X145 and X182 |
 | B2 path with CatBoost | pending: C6 cells (CatBoost is not in the audit venv yet) |
 
@@ -83,9 +83,9 @@ prediction against measured peak; `SurvivalDRTMLE` at R0 (its guard is off by de
 | --- | --- |
 | argument names across siblings | pass with note: `TimeToEvent(baseline=)` against `PointTreatment(adjustment=)` is the documented longitudinal vocabulary |
 | result surface (`curve`, `to_frame`, `summary`, `ratio`, `rmst`, `rmtl`, `incidence_total`) | pass: p05, p06, p10 |
-| refusal text names the user's keywords | X168-F3 |
+| refusal text names the user's keywords | X168-F1 |
 | global state (NumPy RNG, warning filters) | pass: p15 |
-| dataset argument validation | X168-F4 |
+| dataset argument validation | X168-F2 |
 
 ## T9 Survival
 

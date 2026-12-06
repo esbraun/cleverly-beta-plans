@@ -7,9 +7,10 @@
   `rows/X168/probes/` (they import `_cells.py` from there).
 - Done: [promises.md](promises.md) (C1), probes p01 to p19, [coverage.md](coverage.md) (every C1 to
   C5, C7 and T9 item has a verdict; C6 and the X145-dependent items are pending).
-- Findings filed: X168-F1 (major, label: complete baseline positivity violation silent and
-  `supported`), F2 (minor, string covariate raw ValueError), F3 (minor, H13 refusal names
-  `algorithm=` on the study route), F4 (minor, `make_point_survival(dose=)` unvalidated; X183's module).
+- Findings: X168-F1 (minor, H13 refusal names `algorithm=` on the study route), X168-F2 (minor,
+  `make_point_survival(dose=)` unvalidated; X183's module). Two more were duplicates of X163's and
+  became "also seen in X168" lines: X163-F4 (positivity violation silent and `supported`, fix table)
+  and X163-F1 (string covariates crash), both owned by the X163 thread.
 - Smoke: 10 configurations x 200 replicates, no alarm ([probes/p11_results.md](probes/p11_results.md)).
 - In flight: findings review by a fresh subagent.
 - Next: remediation of the review, plans PR, summary to coordinator; F1 fix-table entry once the

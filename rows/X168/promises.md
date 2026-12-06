@@ -27,7 +27,7 @@ is checked by its slow-tier run.
 | `time_varying=` other than None refused with `api_redirection` | p02-follow-up (docstring) |
 | covariates: missing or non-finite refused | p02 (NaN, inf, `pd.NA`) |
 | treatment, dtype: bool, int, string labels accepted | p02 |
-| covariates: string columns | p10: **refused with a raw ValueError** (finding X168-F2) |
+| covariates: string columns | p10: **refused with a raw ValueError** (finding X163-F1, also seen here) |
 | at least 10 observations; at least one baseline column (X63) | p02 |
 | a column used for two nodes refused | p02 |
 | frame never mutated | p02 (every case compared to a deep copy) |
@@ -64,7 +64,7 @@ is checked by its slow-tier run.
 | intervals cover at the nominal rate on the supported designs | p11 smoke (200 replicates, n 1,000 and 2,000; alarm rule of plan C2) |
 | risk zero with no interval before any event in an arm | p02 (status `constant_node_plugin`) |
 | support labels follow the rows: G14 survival_t5 iterated mean in sample, G17 cross-fitted, hazard rows | p01, p02, p05, p08 |
-| positivity: truncation warning and `diagnostics.support()` | p03, p04: **blind to a complete baseline violation** (finding X168-F1) |
+| positivity: truncation warning and `diagnostics.support()` | p03, p04: **blind to a complete baseline violation** (finding X163-F4, also seen here) |
 | `planned_fits` matches learner calls | p07 (exact on iterated-mean and hazard, in sample and cross-fitted) |
 
 ## Path agreement (plan C2)
