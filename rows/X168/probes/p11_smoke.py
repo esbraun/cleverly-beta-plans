@@ -16,7 +16,10 @@ with open(out, "a") as fh:
         labels = {1: "relapse", 2: "death"} if causes == 2 else None
         design = TimeToEvent(time="time", event="event", treatment="A", baseline=("W1", "W2"), grid=(1, 2, 3, 4), causes=labels)
         kw = dict(treatment_learner=LR, censoring_learner=LR, random_state=rep)
-        if config.startswith("hazard"):
+        if config.startswith("drtmle"):
+            from cleverly.methods import DRTMLEMethod
+            kw.update(outcome_learner=LR, method=DRTMLEMethod())
+        elif config.startswith("hazard"):
             kw.update(outcome_learner=LR, survival_model="hazard", targeting="one_step")
         else:
             kw.update(outcome_learner=LinearRegression(), pseudo_learner=LinearRegression())
