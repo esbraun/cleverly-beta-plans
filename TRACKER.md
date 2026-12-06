@@ -46,6 +46,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
+| 1 | X149-F1 | confirmed major: `simultaneous_bands()` and `median_bands()` on clustered estimates without `cluster=` draw row multipliers and return a band narrower than the pointwise intervals (finding `external-review/library-audit-2026-12-06/findings/X149-F1.md`); owner the X149 thread | the refusal and its regression test with a mutation witness merge in cleverly-tmle | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -130,7 +131,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X146/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X147/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X148/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 130 | X149 Inference plumbing (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X149/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit in progress (thread "Audit inference plumbing"); C1-C5, C7 probed at cleverly-tmle 7fec4e78 (`rows/X149/coverage.md`); findings review 1 done: X149-F1 major (fix table), F2, F3 minor, F4 nits; C6 band timing informal (2 to 4 s at n = 100k) | none | fix X149-F1; minors batch PR; C4 fuzzer, C5 cross-check and C6 cells with X145's harness |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X150/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X151/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |

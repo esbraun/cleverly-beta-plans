@@ -2,17 +2,18 @@
 
 ## Current state
 
-- State: audit phase; promises.md, probes p01-p09, coverage.md and findings X149-F1 to F4
-  written against cleverly-tmle main 7fec4e78. Findings review next.
-- Branches: plans `claude/project-thread-dl8s29`.
-- Open PRs: none.
+- State: audit phase done except the X145-gated cells (C4 fuzzer output, C5 cross-check, C6
+  verdict cells). Findings review 1 clean after remediation (gaps closed with p10-p12).
+  X149-F1 is in the fix table; this thread fixes it next.
+- Branches: plans `claude/project-thread-dl8s29`; cleverly-tmle fix branch
+  `claude/project-thread-dl8s29` (not yet started).
+- Open PRs: plans PR for the audit files (see log).
 - Running jobs: none.
 - Open decisions: none.
-- Findings: F1 major (a band built by `simultaneous_bands()` on clustered estimates without
-  `cluster=` is too narrow), F2 minor (band draw count and level unchecked), F3 minor docs
-  (replicate pages omit the T59 outcome condition), F4 nits.
-- Pending: C4 fuzzer output, C5 cross-check and C6 scale cells wait for X145.
-- Next step: findings review (fresh Opus subagent), then the fix-table entry for F1 and its fix.
+- Findings: F1 major, F2 and F3 minor, F4 nits (`external-review/library-audit-2026-12-06/findings/`).
+- Next step: F1 fix (refuse a clustered band without matching `cluster=` codes, counting
+  positive-mass clusters as the reviewer noted), short plan in `fixes/F1/`, then the minors
+  batch (F2, F3, F4).
 
 ## Log
 
@@ -21,3 +22,4 @@ One dated entry per step, newest last.
 - 2026-12-06: row opened (roster approved by Eric).
 - 2026-12-06: venv at main 7fec4e78; probes p01 to p05 written and run (`probes/`).
 - 2026-12-06: probes p06-p09, promises.md, coverage.md, findings X149-F1 to F4.
+- 2026-12-06: findings review 1 (Opus, fresh): F1-F4 confirmed; gaps closed (promises 46-51, probes p10-p12); X149-F1 added to the fix table.

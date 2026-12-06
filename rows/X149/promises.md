@@ -34,7 +34,7 @@ docstrings of `src/cleverly/inference/` at cleverly-tmle `7fec4e78`. Probe files
 | 17 | the asymmetric intervals' p-value inverts the interval | TR Small-sample scale | p02 "ate p-value at its lower limit" |
 | 18 | clustered $3\le J<40$: $t_{J-2}$ reference, identity interval | TR Few clusters | p02 cluster blocks |
 | 19 | ratio interval on the log scale; OR on the log-odds scale | TR Transformed parameters | p02 ratio, odds ratio |
-| 20 | `contrast(transform=Transform.log())` equals `ratio` bit for bit | TR Transformed parameters | p02 (equal to 1e-7, not bit for bit: see coverage) |
+| 20 | `contrast(transform=Transform.log())` and `contrast(scale="ratio")` agree bit for bit | TR Transformed parameters | checked in coverage.md (bit for bit with each other; both match `ratio()` to 1e-11) |
 | 21 | `wald_test(null=c)` on the inference scale; ratio null must be positive | TR Transformed parameters | p02 ratio wald_test; p07 ratio null refusals |
 | 22 | non-linear contrast: identity interval from the delta-method curve | TR Transformed parameters | p02 nonlinear contrast |
 | 23 | Wald, t quantiles, p-values, statistic | `delta.py` docstrings | p01 |
@@ -75,3 +75,14 @@ docstrings of `src/cleverly/inference/` at cleverly-tmle `7fec4e78`. Probe files
 | 43 | save and load keep intervals, bands, bootstrap draws and BCa limits | CLAUDE.md compatibility | p09 save/load |
 | 44 | helper errors are documented types with readable text | plan C4 | p07: **X149-F2**, **X149-F4** |
 | 45 | replicate-weight support rows as the docs describe | DD, RW Validation | p05 label: **X149-F3** |
+
+## Added after the findings review
+
+| # | promise | source | check |
+| --- | --- | --- | --- |
+| 46 | few clusters: `few_cluster_plugin` below the floor, `no_cluster_variance_plugin` below 3, df $J-2$, no band | TR Inference status, Few clusters | p11 (review spot check) |
+| 47 | `constant_arm_cell_plugin` withholds the interval of every estimate that reads the arm, and the band | TR Small-sample scale | p11 |
+| 48 | `out_of_range_plugin` on a bounded estimate on or outside its range | TR Small-sample scale | p07 `make_estimate bounds, psi outside` |
+| 49 | `interval_reference` returns the estimate's own limits at its level | TR Small-sample scale | p10 (all 7 estimates of a binary fit) |
+| 50 | clusters count by positive weight mass for the df | TR Few clusters | p12; the variance's own rule: X149-F4 |
+| 51 | replicate centring: warns when $|t_0| > 1.01\tau$, silent on a converged fit | TR Replicate weights | p12 (silent side only) |
