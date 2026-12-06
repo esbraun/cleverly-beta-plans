@@ -18,3 +18,12 @@
 - Next: remediation of the review, plans PR, summary to coordinator; F1 fix-table entry once the
   review confirms it; scale cells (C6) when X145's harness lands, evidence to
   `rows/X137/audit-evidence-X168.md`.
+
+## Scale (C6), started 2026-12-06 22:45Z
+
+- Scratch: /tmp/audit-X168 (data and records; delete when the tables are committed).
+- Route: `probes/survival_route.py` (TimeToEvent, 20 intervals, iterated mean or hazard one step).
+- Pilot: n 10k x p 100, L0, iterated mean, cross-fitted: wall 10.5 s, overhead 8.4 s, peak 0.40 GB,
+  1,200 fits = planned.
+- Running in-thread: `harness ladder --groups R0,n,p` for iterated mean, then hazard.
+- R1, R2, threads, default: runner brief to write (R1 expected over an hour).
