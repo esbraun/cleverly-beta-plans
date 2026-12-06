@@ -21,3 +21,8 @@ that matrix.
 | `save_size.py`, `load_peak.py` | exploratory (pre-harness) save size, save time, load time and load peak at 100k x 100 with linear learners | P35 |
 
 Scratch: outputs go to the session scratchpad only, never to plans or `/mnt/project-files`.
+
+Added after the findings review: `repeatability_state.py` (bit-for-bit repeats, rcParams and
+thread pools, repeat surfaces; P37, P38) and `warning_count.py` (warnings on the R0 workload; run
+from the audit folder with `PYTHONPATH=.`). `save_route.py` is the X145-harness route of the C6
+save and load cells.
