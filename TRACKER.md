@@ -54,7 +54,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 6 | X146-F1-3, F8-9 | majors (`findings/X146-F*`) | merged, tests | none |
 | 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
 | 8 | X172-F1 | major: continuous negative control crashes a classifier fit ([finding](external-review/library-audit-2026-12-06/findings/X172-F1.md)). Owner: X172 thread | preflight refusal or regression learner, merged | none |
-| 9 | X149-F1 | confirmed major: `simultaneous_bands()` and `median_bands()` on clustered estimates without `cluster=` draw row multipliers and return a band narrower than the pointwise intervals (finding `external-review/library-audit-2026-12-06/findings/X149-F1.md`); owner the X149 thread | the refusal and its regression test with a mutation witness merge in cleverly-tmle | none |
+| 9 | X149-F1 | major: a band over clustered estimates built without `cluster=` is too narrow (`findings/X149-F1.md`). Owner: X149 thread | refusal with regression witness merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -139,7 +139,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | audit filed; C6 waits for X145 | none | fixes |
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | audit in progress (thread "Audit Study API and data ingestion"); C1-C5, C7 probed at cleverly-tmle 7fec4e78; findings review clean; F1-F3 in the fix table, minors F4-F11 for a batch PR; scale cells wait on X145 | none | scale cells with the X145 harness and `rows/X136/audit-evidence-X147.md`; F3 fix; minors PR |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | audit phase (thread "Audit result surfaces and saved artifacts"); C1-C5 and C7 done on main 7fec4e78, findings X148-F1 to F9 (8 minor, 1 nit, no blocker or major) | none | scale cells on the X145 harness and `rows/X136/audit-evidence-X148.md`; fuzzer and cross-check readings; findings review; minors PR |
-| 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit in progress (thread "Audit inference plumbing"); C1-C5, C7 probed at cleverly-tmle 7fec4e78 (`rows/X149/coverage.md`); findings review 1 done: X149-F1 major (fix table), F2, F3 minor, F4 nits; C6 band timing informal (2 to 4 s at n = 100k) | none | fix X149-F1; minors batch PR; C4 fuzzer, C5 cross-check and C6 cells with X145's harness |
+| 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit filed (thread "Audit inference plumbing"): F1 major, F2-F4 minor; C4-C6 wait for X145 | none | fix X149-F1; minors batch PR |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | audit phase ("Audit point TMLE core targets"); findings X150-F1 to F6, review clean, no blocker or major | none | C6 on X145 harness; X136 evidence; minors PR |
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X151/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -196,10 +196,6 @@ this line in the same plans PR.
 
 Newest last. One dated line per event of an open row; lines of closed rows move to the archive.
 
-- 2026-11-14 04:2x: X11 (j3), (k2), (f3) opened (Eric 04:14Z, via the coordinator) and claimed by cloud thread "Add learned-rule TMLE value compositions" (n5dquw) as row 63; (b2) stays blocked.
-- 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
-- 2026-11-14 08:1x: X11 PR 1 (j3, k2) merged as cleverly-tmle #654 (main cfe5678c); PR 2 (f3) implementation reviewed (no blockers), fixes applied; the known-g weighting defect went to Fix-16.
-- 2026-11-14 15:1x: X11 (j3), (k2), (f3) done: #654 and #665 merged (main fe2f8a59); study learned-rule-optimal-compositions passed and registered as rows T57. Row 63 stays open, unclaimed, as the home of rows/X11/ for the remaining parts.
 
 - 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
 - 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
