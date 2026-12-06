@@ -195,6 +195,37 @@ class OracleOutcome(RegressorMixin, _Oracle):
         return np.asarray(truth.nuisances["Q"](sub, a), dtype=float)
 
 
+class OracleOutcomeClassifier(ClassifierMixin, OracleOutcome):
+    """E[Y | A = a, X] of a binary outcome, as ``predict_proba`` columns ``[1 - Q, Q]``."""
+
+    def fit(self, X: Any, y: Any, sample_weight: Any = None) -> OracleOutcomeClassifier:
+        super().fit(X, y, sample_weight)
+        self.classes_ = np.unique(np.asarray(y))
+        return self
+
+    def predict_proba(self, X: Any) -> np.ndarray:
+        q = OracleOutcome.predict(self, X)
+        full = np.column_stack([1 - q, q])
+        return full[:, self.classes_.astype(int)]
+
+    def predict(self, X: Any) -> np.ndarray:
+        return self.classes_[np.argmax(self.predict_proba(X), axis=1)]
+
+
+class OracleUnavailable(BaseEstimator):
+    """Stands in for a nuisance the law has no oracle for; its fit raises, so an oracle cell
+    never silently mixes in another learner."""
+
+    def __init__(self, role: str = "") -> None:
+        self.role = role
+
+    def fit(self, X: Any, y: Any = None, sample_weight: Any = None) -> OracleUnavailable:
+        raise OracleLayoutError(f"no oracle for the {self.role or 'requested'} nuisance")
+
+    def predict(self, X: Any) -> np.ndarray:  # pragma: no cover - never fitted
+        raise OracleLayoutError("not fitted")
+
+
 class OraclePropensity(ClassifierMixin, _Oracle):
     """P(A = a | X) of the law (binary or multi-arm)."""
 
@@ -219,6 +250,10 @@ class KnownOracleOutcome(OracleOutcome):
 
 
 class KnownOraclePropensity(OraclePropensity):
+    cleverly_learner_family = "known"
+
+
+class KnownOracleOutcomeClassifier(OracleOutcomeClassifier):
     cleverly_learner_family = "known"
 
 
@@ -398,28 +433,45 @@ def unwrap(learner: Any) -> Any:
 
 def learner_set(name: str, *, truth: str | None = None, seed: int = 0, catboost_threads: int = 4,
                 instrumented: bool = True, catboost_iterations: int = 500) -> dict[str, Any]:
-    """Outcome and treatment learners of a cell: ``"L0"``, ``"L0-donsker"``, ``"L1"``,
-    ``"oracle"``, ``"oracle-known"`` or ``"default"`` (``None``, the library's default library).
+    """The learners of a cell: ``"L0"``, ``"L0-donsker"``, ``"L1"``, ``"oracle"``,
+    ``"oracle-known"`` or ``"default"`` (``None``, the library's default library).
 
-    Returns ``{"regression": ..., "classification": ...}``; a route picks the one each nuisance
-    needs (an outcome regression of a binary outcome takes ``"classification"``).
+    Returns a dict by role: ``"outcome_regression"`` and ``"outcome_classification"`` (the
+    outcome regression of a continuous or a binary outcome), ``"treatment"`` (the propensity),
+    and ``"regression"`` and ``"classification"`` for every other nuisance (pseudo-outcomes,
+    censoring, missingness). An oracle set has oracles for the outcome and treatment roles only;
+    its other roles raise :class:`OracleLayoutError` when fitted.
     """
     if name == "default":
-        return {"regression": None, "classification": None}
+        return dict.fromkeys(ROLES)
     if name in ("L0", "L0-donsker"):
-        out = {t: l0(t, donsker=name == "L0-donsker") for t in ("regression", "classification")}
+        reg, cls = (l0(t, donsker=name == "L0-donsker") for t in ("regression", "classification"))
+        out = {"outcome_regression": reg, "outcome_classification": cls, "treatment": cls,
+               "regression": reg, "classification": cls}
     elif name == "L1":
-        out = {t: l1(t, seed=seed, thread_count=catboost_threads, iterations=catboost_iterations)
-               for t in ("regression", "classification")}
+        reg, cls = (l1(t, seed=seed, thread_count=catboost_threads, iterations=catboost_iterations)
+                    for t in ("regression", "classification"))
+        out = {"outcome_regression": reg, "outcome_classification": cls, "treatment": cls,
+               "regression": reg, "classification": cls}
     elif name in ("oracle", "oracle-known"):
         if truth is None:
             raise ValueError("oracle learners need the registered truth's name")
         known = name == "oracle-known"
-        out = {"regression": (KnownOracleOutcome if known else OracleOutcome)(truth),
-               "classification": (KnownOraclePropensity if known else OraclePropensity)(truth)}
+        out = {
+            "outcome_regression": (KnownOracleOutcome if known else OracleOutcome)(truth),
+            "outcome_classification": (KnownOracleOutcomeClassifier if known else OracleOutcomeClassifier)(truth),
+            "treatment": (KnownOraclePropensity if known else OraclePropensity)(truth),
+            "regression": OracleUnavailable("regression"),
+            "classification": OracleUnavailable("classification"),
+        }
     else:
         raise ValueError(f"unknown learner set {name!r}")
+    # Distinct objects per role, so instrumentation and fitting never share state.
+    out = {k: clone(v) for k, v in out.items()}
     return {t: instrument(v) for t, v in out.items()} if instrumented else out
+
+
+ROLES = ("outcome_regression", "outcome_classification", "treatment", "regression", "classification")
 
 
 def summarize_calls(calls: list[dict[str, Any]], start: float | None = None,

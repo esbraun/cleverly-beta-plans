@@ -139,7 +139,7 @@ def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
                 listed["evidence slug not registered"].append((row.id, slug))
         interval = sorted(set(row.kinds) & INTERVAL_KINDS)
         if interval and evidence and all(e["policy"] == "reporting" for e in evidence):
-            listed["interval kinds resting only on reporting studies"].append((row.id, interval))
+            listed["(information) interval kinds resting only on reporting-policy studies"].append((row.id, interval))
         for e in evidence:
             for red in e["positive_red_rows"]:
                 if red["disposition"] is None:

@@ -146,6 +146,10 @@ def learners_for(comp: Composition, learners: dict[str, Any]) -> dict[str, Any]:
             task = "classification" if comp.binary_outcome else "regression"
         learner = learners[task]
         key = "outcome_learner" if role == "outcome_regression" else role
+        if key == "outcome_learner":
+            learner = learners["outcome_classification" if task == "classification" else "outcome_regression"]
+        elif key == "treatment_learner":
+            learner = learners["treatment"]
         out[key] = None if learner is None else clone(learner)
     return out
 

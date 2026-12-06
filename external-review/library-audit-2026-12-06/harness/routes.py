@@ -50,7 +50,17 @@ class Context:
     max_memory_bytes: int | None = None
 
     def learner_for(self, binary: bool) -> Any:
+        """The learner of a nuisance other than the outcome or the treatment (pseudo-outcomes,
+        censoring, missingness): a classifier for a binary target, else a regressor."""
         return self.learners["classification" if binary else "regression"]
+
+    def outcome_learner(self, binary: bool) -> Any:
+        """The outcome regression's learner (an oracle set gives the law's Q)."""
+        return self.learners["outcome_classification" if binary else "outcome_regression"]
+
+    def treatment_learner(self) -> Any:
+        """The propensity's learner (an oracle set gives the law's g)."""
+        return self.learners["treatment"]
 
 
 @dataclass
@@ -121,8 +131,8 @@ def point_tmle(ctx: Context) -> Workload:
     design = cleverly.PointTreatment(**ctx.truth.design)
     study = cleverly.CausalStudy(ctx.frame, design=design)
     effect = study.identify(_estimand(opts.get("estimand", "ate")))
-    models = ModelSpec(outcome_learner=ctx.learner_for(binary),
-                       treatment_learner=ctx.learner_for(True))
+    models = ModelSpec(outcome_learner=ctx.outcome_learner(binary),
+                       treatment_learner=ctx.treatment_learner())
     q_bounds = opts.get("q_bounds")
     if q_bounds == "law":
         q_bounds = (float(y.min()), float(y.max()))

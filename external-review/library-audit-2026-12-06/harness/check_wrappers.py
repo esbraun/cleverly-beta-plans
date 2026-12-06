@@ -64,7 +64,7 @@ def check(comp: Any, learner_name: str, n: int, seed: int = 0) -> dict[str, Any]
     bare = L.learner_set(learner_name, instrumented=False, **kw)
     wrapped = L.learner_set(learner_name, instrumented=True, **kw)
     problems: list[str] = []
-    for task in ("regression", "classification"):
+    for task in L.ROLES:
         a, b = _readings(bare[task]), _readings(wrapped[task])
         if a != b:
             problems.append(f"{task} readings differ: bare {a} wrapped {b}")

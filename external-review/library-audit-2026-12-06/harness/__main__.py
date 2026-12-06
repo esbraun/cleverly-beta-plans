@@ -53,6 +53,12 @@ def main(argv: list[str] | None = None) -> int:
     p_cross.add_argument("--out", required=True)
     p_cross.add_argument("--fuzz", default=None, help="the fuzzer's fuzz.jsonl, for fitted labels")
 
+    p_fuzz = sub.add_parser("fuzz", help="every composition must fit or refuse cleanly")
+    p_fuzz.add_argument("--out", required=True)
+    p_fuzz.add_argument("--n", type=int, default=600)
+    p_fuzz.add_argument("--only", default=None, help="comma-separated case names")
+    p_fuzz.add_argument("--timeout", type=int, default=120, help="seconds per attempt")
+
     args = parser.parse_args(argv)
     if args.command == "cell":
         from harness.cell import main as cell_main
@@ -82,6 +88,10 @@ def main(argv: list[str] | None = None) -> int:
         result = ladders.exponent(records, args.axis, args.measure)
         print(json.dumps({k: v for k, v in result.items() if k != "points"}, indent=1, default=str))
         return 0
+    if args.command == "fuzz":
+        from harness.fuzzer import main as fuzz_main
+
+        return fuzz_main(args.out, args.n, args.only.split(",") if args.only else None, args.timeout)
     if args.command == "crosscheck":
         from harness.support_crosscheck import main as cross_main
 
