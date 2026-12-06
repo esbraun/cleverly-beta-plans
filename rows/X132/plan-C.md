@@ -134,7 +134,8 @@ target (`:1476`), so it has about `n` points.
 censoring hazard leaves that event out of its risk set (`engine.py:14-16`; the engine shifts each
 event below tied censoring times before fitting). A row's weight uses `S_c(u-)`, so the step at its
 own event time is not a factor of its weight. The censoring steps of row `i` are therefore
-`u_k < X_i` for an event row and `u_k <= C_i` for a censored row, with label "not censored at `u_k`"
+`u_k < X_i` for an event row and `u_k <= C_i` for a censored row (both also `u_k` strictly
+before the last target time), with label "not censored at `u_k`"
 and law `Bernoulli(1 - lambda_k(a, L))`. Review C1's probe (`review-C1/ties.py`) found that putting
 event rows back into the risk set at their own time gives `z = 4.3` per data set under the null.
 Section 4 carries that mutation.
@@ -173,7 +174,8 @@ only what the member needs, in two loops over the blocks:
 - **A step with `lambda_k = 1`** (`censoring_jumps` clipped to `[0, 1]`): a row at risk that is
   not censored there is a finding with `p = 0` and the row count, as A's rows at a score of 0 or 1;
   the pair is removed from the Wald and counted.
-- **Why a censored row's last step is in the member:** the step at `C_i` is not a factor of its
+- **Why a censored row's last step is in the member** (when `C_i` is before the last target time;
+  a row censored at or after it has no step there): the step at `C_i` is not a factor of its
   weight, but it is in the censoring hazard's risk set and carries the zero label, which is what
   the increments test.
 
@@ -485,13 +487,18 @@ gated and recorded rates are separate, as in B 5.2:
   `m` the family, per key); the confounding rows (Part A's exact redraw) have no candidate gate.
   The stop gate reads the family that ships, per law: the confounding rows and the gated kinds'
   rows, a key's finding when any stored p-value is below 0.05 over their count, at 0.075 (study
-  review P0-C-2, B2; a descriptive kind leaves the shipped family, so its level moves).
+  review P0-C-2, B2; a descriptive kind leaves the shipped family, so its level moves). The
+  shipped eligibility rule (`e_min`) depends on the family size, so the shipped eligible set can
+  differ slightly from the one recomputed from the stored p-values; the gate reads the stored
+  p-values and is not refitted.
 - **CL above the cap** (review P0-C, B2): the CL candidates are compared on the same steps rather
   than at a rejection rate. Per regime of 200 learned fits (law CT-day, `n = 1000`) the exact skip
   redraw, the endpoint redraw (30,000 draws each) and the chi-square give critical values at
   `0.05/m`, `m` the fit's family; a candidate's size is the share of exact-null draws at or above
   its critical value, and its mean over regimes must lie in `[0.4, 1.5] x 0.05/m`, with at most
-  10% of regimes above `1.5 x 0.05/m`. This reads
+  10% of regimes above `1.5 x 0.05/m`. That share reads per-regime estimates (relative sd near
+  0.14 at 30,000 draws), so under a uniform inflation it binds near 1.25x: stricter than the
+  mean bound, never looser. The share is recorded per regime label too. This reads
   the tail gate's quantity directly, at the learned fits' own runs, which a cap-patched oracle
   law could not reproduce.
 - **Gate roles.** A *candidate* gate decides whether a form ships: the compatibility reference,
@@ -499,7 +506,7 @@ gated and recorded rates are separate, as in B 5.2:
   member, CL endpoint and chi-square), each band kind. Its failure selects the fallback in the
   table and is not a failure of the pilot. A *stop* gate checks what ships whatever the decisions:
   the mediation and `cs-ties` family-wise gates, the `cs-ties` cumulative members' reference gates
-  (the exact skip redraw), each band law's family-wise gate over the gated kinds, and the timing
+  (the exact skip redraw), each band law's shipped-family gate (confounding plus gated kinds), and the timing
   fits' family size (the `cs-heavy` level `0.05/5` rests on it). A failed stop gate halts the
   declared study until the row finds its cause.
 
@@ -507,7 +514,7 @@ gated and recorded rates are separate, as in B 5.2:
 | --- | --- | --- | --- | --- |
 | compatibility member reference (2.1) | mediation oracle, 2,000 | 10,000 | reference; mediation family-wise | numbers only |
 | continuous-survival endpoint redraw, then chi-square, above `PAIR_CAP` (2.2) | heavy-weight survival law (median 99th percentile of `1/(pi S_c)` over 50), 4,000, steps dropped from the oracle record; largest step hazard recorded | `2500 m` (`m = 5`, the learned fit's family, checked on the timing fits) | endpoint: tail gate per cumulative member and family-wise; chi-square: tail gate per member | chi-square, else numbers only above the cap |
-| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | per row kind at `1.5 x` its share (joint, censoring); family-wise over the gated rows | that kind's SE alone (`_IPCW_FORM[kind]`) |
+| continuous-time band variance (2.3) | survival oracle, 2,000, with the floor binding near 5% of known rows in one arm | 10,000 | per row kind at `1.5 x` its share (joint, censoring); the shipped family (confounding plus gated kinds) at 0.075 | that kind's SE alone (`_IPCW_FORM[kind]`) |
 | continuous-time band variance, heavy censoring (2.3; review C MA1) | survival oracle, 2,000, censoring heavy enough that some known rows have small `S` above the floor (the 2.3 probe's law, sd of z 1.5-3.6 on arm-1 censoring rows) | 10,000 | as the row above | that kind's SE alone |
 | continuous-time longitudinal above the cap (2.4; review C mi2) | 200 learned CL fits (law CT-day, 1,000), each regime's runs | 30,000 exact and endpoint draws per regime | size under the exact null in `[0.4, 1.5] x 0.05/m`, endpoint then chi-square | chi-square, else numbers only above the cap |
 | two-phase augmented reference (2.6) | outcome-dependent two-phase, fitted `pi`, 4,000 cohort | 10,000 | reference; family-wise | numbers only |
@@ -640,3 +647,10 @@ Eric's card and applies here the same way.
 | S2 timing step hazard | `timing_record` records it |
 | S3 per-row rate at `0.05/m` | recorded |
 | nits | chi-square `None` counted as `_member_rate` does; survival skip-redraw decision dropped (its gates are stop gates); two-law and stop-path tests; brief runs timing first |
+
+## Study review P0-C-3
+
+Verdict: queue as is (`study-review-p0c-3.md`); 4 should-fix and 3 nits, fixed before the brief's
+commit: engine-level step-cutoff tests on administrative ends (survival, restricted horizon, CL;
+each of three mutations fails one), the planted stop-path p-value at 0.01, a CL share test, the
+brief's expected CL decision, and these plan passages.

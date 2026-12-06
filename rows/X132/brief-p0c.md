@@ -1,11 +1,11 @@
 # X132 Part C pilot P0-C runner brief (2026-12-06)
 
-Pilot P0-C of plan C section 5.2 (rev C6), through
+Pilot P0-C of plan C section 5.2 (rev C7), through
 `tests/studies/inverse_weight_calibration_families_pilot.py`. Mechanical; no design judgment.
-The study design review (`study-review-p0c.md`) and its repeat (`study-review-p0c-2.md`) are
+The study design reviews (`study-review-p0c.md`, `-2.md`, `-3.md`; the third: queue as is) are
 fixed at the commit below.
 
-**Commit:** `COMMIT` (on `claude/project-thread-ht43c5`).
+**Commit:** `0379bd28a8f2df03538de9745ac158df5166d86c` (on `claude/project-thread-ht43c5`).
 **Branches:** the run creates `claude/x132-partc-p0` (the run and its results) and
 `claude/x132-partc-p0-ckpt` (checkpoint tarballs only). Do not touch any other `x132` branch.
 Never force-push or reset an existing remote branch. Runners may commit and push results to
@@ -28,9 +28,10 @@ only), the survival above-cap endpoint redraw (else chi-square, else numbers onl
 above-cap form (endpoint, else chi-square, else numbers only), each band row kind (else that
 kind's SE alone). A *stop* gate checks what ships whatever the decisions; the printed `stop`
 list names the stop gates that failed. A non-empty `stop` list is a result to report, not a
-reason to rerun: the row thread finds its cause before the declared study. The smoke already
-shows the CL endpoint redraw far too conservative and the CL chi-square too liberal at the
-learned fits' level, so `longitudinal above the cap: no_p_value` is the expected CL decision.
+reason to rerun: the row thread finds its cause before the declared study. The smoke at the
+commit (censoring steps strictly before the last target time) shows the CL endpoint redraw's
+size under the exact null at 0.0026-0.0041 against a level of 0.0031, so `longitudinal above the
+cap: endpoint` is the expected CL decision.
 
 ## Placement and work
 
@@ -66,11 +67,11 @@ if git ls-remote --exit-code origin claude/x132-partc-p0 >/dev/null; then
   git checkout -B claude/x132-partc-p0 origin/claude/x132-partc-p0
 else
   git fetch origin claude/project-thread-ht43c5
-  git checkout -B claude/x132-partc-p0 COMMIT
+  git checkout -B claude/x132-partc-p0 0379bd28a8f2df03538de9745ac158df5166d86c
   git push -u origin claude/x132-partc-p0
 fi
 git branch --set-upstream-to=origin/claude/x132-partc-p0
-test "$(git rev-parse HEAD)" = "COMMIT" || { echo "wrong commit: stop"; exit 1; }
+test "$(git rev-parse HEAD)" = "0379bd28a8f2df03538de9745ac158df5166d86c" || { echo "wrong commit: stop"; exit 1; }
 test -z "$(git status --porcelain)" || { echo "tree dirty: stop"; exit 1; }
 mkdir -p /tmp/x132-partc-p0
 ```
