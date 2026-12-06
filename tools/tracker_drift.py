@@ -444,8 +444,10 @@ class History:
         return cls(touched, deleted, blobs)
 
 
-#: Row data a named results branch may hold unmerged: any file under rows/ but notes and code.
-DATA_PATH = re.compile(r"^rows/[^/]+/.+(?<!\.md)(?<!\.py)$")
+#: Row data a named results branch may hold unmerged: any file under rows/ but notes, code and
+#: declarations.
+DATA_PATH = re.compile(r"^rows/[^/]+/.+(?<!\.md)(?<!\.py)(?<!\.R)(?<!\.sh)(?<!\.ps1)(?<!\.ipynb)"
+                       r"(?<!\.toml)(?<!\.yaml)(?<!\.yml)$")
 
 
 class PlansGit:

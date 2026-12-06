@@ -407,6 +407,9 @@ class PlansGitTests(unittest.TestCase):
         named = td.branch_findings(*args, {"results", "results-state"}, set(), plans_git=g)
         self.assertEqual({f.subject for f in named}, {"`results-state`", "`feat`"})
         self.assertIn("rows/X6/diag/notes.md", next(f.message for f in named if f.subject == "`results-state`"))
+        for path in ("rows/X6/run.sh", "rows/X6/decl.toml", "TRACKER.md"):
+            self.assertIsNone(td.DATA_PATH.match(path))
+        self.assertTrue(td.DATA_PATH.match("rows/X6/diag/cells.parquet"))
         unnamed = td.branch_findings(*args, set(), set(), plans_git=g)
         self.assertEqual({f.subject for f in unnamed}, {"`results`", "`results-state`", "`feat`"})
 
