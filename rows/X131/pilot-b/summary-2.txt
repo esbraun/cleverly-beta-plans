@@ -1,0 +1,8 @@
+INT055 91 survival hgb 1.0 t 4.06 0.85 perm 0.011 global 0.022 lin 0.022
+INT055 91 censoring hgb 0.033 t -0.1 0.95 perm 0.011 global 0.022 lin 0.033
+CINTc055 36 survival hgb 0.028 t -0.22 0.97 perm 0.056 global 0.0 lin 0.0
+CINTc055 36 censoring hgb 0.944 t 3.07 1.09 perm 0.056 global 0.028 lin 0.028
+INTc 33 survival hgb 1.0 t 5.03 0.95 perm 0.091 global 0.0 lin 0.03
+INTc 33 censoring hgb 0.03 t -0.38 1.02 perm 0.03 global 0.03 lin 0.03
+
+[exited with code 0]

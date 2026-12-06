@@ -53,7 +53,7 @@ def split_test(c, X, rng, make, same=False):
     return float(t), float(norm.sf(t))
 
 
-def draw_cint(g, n, seed):
+def draw_cint(g, n, seed, comp=False):
     rng = np.random.default_rng(seed)
     L1 = rng.standard_normal(n); L2 = rng.standard_normal(n)
     L3 = rng.binomial(1, 0.5, n).astype(float)
@@ -64,9 +64,15 @@ def draw_cint(g, n, seed):
     t1 = (e1 / (laws.EVENT_SCALE * np.exp(eta))) ** (1.0 / k)
     scale = laws.CENSORING_SCALE["C"] * np.exp(laws._censoring_rest(A, L1))
     c = (ec / (scale * np.exp(0.4 * L2 + g * L1 * L2))) ** (1.0 / k)
-    obs = t1 <= c
+    if comp:
+        t2 = (e2 / (laws.COMPETING_SCALE * np.exp(laws._competing_eta(L1, L3)))) ** (1.0 / k)
+    else:
+        t2 = np.full(n, np.inf)
+    tt = np.minimum(t1, t2)
+    cause = np.where(t1 <= t2, 1, 2)
+    obs = tt <= c
     import pandas as pd
-    return pd.DataFrame({"time": np.where(obs, t1, c), "event": obs.astype(int), "A": A.astype(int), "L1": L1, "L2": L2, "L3": L3})
+    return pd.DataFrame({"time": np.where(obs, tt, c), "event": np.where(obs, cause, 0).astype(int), "A": A.astype(int), "L1": L1, "L2": L2, "L3": L3})
 
 
 def main():
@@ -76,8 +82,14 @@ def main():
         for r in range(reps):
             seed = seed0 + r
             if law.startswith("CINT"):
-                frame = draw_cint(float(law.split(":")[1]), S.N, seed)
-                flaw = "C"
+                comp = law.startswith("CINTc")
+                frame = draw_cint(float(law.split(":")[1]), S.N, seed, comp)
+                flaw = "Cc" if comp else "C"
+            elif "@" in law:
+                base, g = law.split("@")
+                laws.INTERACTION = float(g)
+                frame = laws.draw(base, S.N, seed)
+                flaw = base
             else:
                 frame = laws.draw(law, S.N, seed)
                 flaw = law
@@ -103,6 +115,8 @@ def main():
                     tt, p = split_test(c, X, rng, make)
                     row[f"{run}_{name}_t"] = tt
                     row[f"{run}_{name}_p"] = p
+                rng = np.random.default_rng([seed, 9])
+                row[f"{run}_perm_p"] = split_test(c, X[rng.permutation(len(X))], np.random.default_rng([seed, 7]), regs["hgb"])[1]
                 if mode == "oracle":
                     rng = np.random.default_rng([seed, 7])
                     row[f"{run}_same_p"] = split_test(c, X, rng, regs["hgb"], same=True)[1]

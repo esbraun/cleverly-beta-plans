@@ -60,6 +60,9 @@ Carlo null redraws `U ~ U(0,1)` independent of `X`; under censoring, whether a r
 depends on `U` and on the censoring law, which is the other model under test (split review m4).
 The part starts with a derivation of a valid null (possibly a parametric bootstrap from the fitted
 censoring law); if none holds, it is refused with that reason.
+Plan `plan-B.md` (2026-12-06) derives a null that needs no censoring model (a sample-split
+studentized regression test) and ships it as a separate call, `local_calibration(result)`, not
+inside `nuisance_models()`, because it fits regressions (plan-B Q1).
 
 **Part C, longitudinal and `continuous_longitudinal` (medium, gated on sources).**
 - `longitudinal` fits: the event model where a hazard is fitted (hazard `LTMLE`, `SurvivalCTMLE`
