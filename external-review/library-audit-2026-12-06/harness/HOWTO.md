@@ -133,6 +133,50 @@ family marker, for label checks only. Every learner a cell uses is wrapped by
 reads; `python -m harness wrappers` checks on every composition in `compositions.py` that the
 wrapped and bare learners read the same and give identical `to_frame()` output.
 
+## The composition fuzzer (C4)
+
+```bash
+$PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120]
+```
+
+Every case (a law and its design) x every estimand it can state x every method
+`available_methods()` names x four option sets (`default`, `cross_fit=False`,
+`simultaneous=True`, `q_bounds` from the observed range for a non-binary outcome) gets one line
+of `fuzz.jsonl`: identify, availability, `planned_fits` and `estimate` outcomes (fit, refused
+with the error class, refusal reason and message, crash with the innermost cleverly frame, or
+timeout), learner calls made, each estimate's label, and whether `summary()`, `to_frame()`,
+`plot()` and the facades' `capabilities` ran. `fuzz.md` lists crashes, fits of methods marked
+unavailable, `planned_fits` and `estimate` disagreeing, refusals after learner work, results
+with no estimates and surfaces that raised. A rerun resumes after the last finished case. Read
+the lines for your surface (`grep '"case": "long-codes"'`, or by `method`); extend `CASES` and
+the estimand table in your probes rather than in this file.
+
+## The support cross-check (C5)
+
+```bash
+$PY -m harness crosscheck --out $SCRATCH/cross [--fuzz $SCRATCH/fuzz/fuzz.jsonl]
+```
+
+Joins the support rows, the study register (with each study's publication policy and red rows
+and their dispositions), the validation grid, the implementation matrix and the source lines
+that write `"supported"`; with `--fuzz`, also every fuzzer fit that read `supported` and the
+evidence it named. It runs against the cleverly checkout the venv imports (it reads that
+checkout's `tests` package). `crosscheck.md` lists what does not line up; X182 owns the
+reading.
+
+## The TMLE against one-step ladder (C2)
+
+```bash
+$PY -m harness onestep --out $SCRATCH/onestep            # 4 rungs x 200 replicates
+```
+
+Not for use until its statistical design review passes (`onestep_ladder.py` docstring states
+the status). It perturbs the law's exact nuisances by a fixed smooth direction times
+c n^-0.4, fits the library's point TMLE and the one-step on the same nuisances, and fits the
+slope of log median |TMLE - one-step| against log n; the plug-in and a mutated clever
+covariate are the controls that must fail. `report.json` holds the slopes, their 99%
+intervals, verdicts and margins.
+
 ## Rules
 
 - Verdict figures are warm medians of at least 3 repeats; profiling runs (`"profile": true`)
