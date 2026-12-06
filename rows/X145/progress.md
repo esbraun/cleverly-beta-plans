@@ -4,9 +4,9 @@
 
 - State: scale harness, wrapper check and the one-step ladder (scope: binary ATE, in-sample)
   merged (plans #1387, 12-06); coordinator told. Review-2 fixes to the fuzzer and cross-check
-  committed on the branch (663418a); Opus re-review running; full fuzz run running.
+  and re-review fixes committed on the branch; follow-up plans PR open; full fuzz run running.
 - Branches: `claude/project-thread-mhrviu` (plans), restarted from main after #1387.
-- Open PRs: none (the follow-up PR opens after the re-review passes).
+- Open PRs: the fuzzer and cross-check follow-up (this branch).
 - Running jobs: full fuzz run in the X145 cloud session into `$S/fuzz2` (log `$S/fuzz2.log`);
   if lost, rerun `python -m harness fuzz --out <scratch> --timeout 120` (resumes by case).
 - Scratch: `$S` = `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad`
@@ -76,3 +76,8 @@ One dated entry per step, newest last.
   (CATE, optimal-rule contrast, dose curve, CDE, trial ATE, case-control; bootstrap, linear
   fluctuation, repeated splits, two jobs). Small run: in-sample case-control TMLE classifies
   `supported` on T-case-control.design-i while its estimates read experimental (for X182).
+- 12-06: re-review: fuzzer READY, cross-check NOT READY on one join bug (it read the inner
+  engine's classification of a case-control fit, not the outer one that sets the label). Fixed:
+  outermost entry point, retry only on the library's exact misuse texts, first-attempt
+  listings, SE check through `supplies_inference`, missing `--fuzz` raises, fits with no
+  classification listed, tolerant line parsing, `plot` absent recorded as absent.

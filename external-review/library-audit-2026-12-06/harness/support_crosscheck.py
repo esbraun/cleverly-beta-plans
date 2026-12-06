@@ -101,6 +101,17 @@ def _emitters(root: Path) -> list[dict[str, Any]]:
     return out
 
 
+def _outermost(support: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The classification of the outermost entry point of one fit: the source written last (a
+    wrapper such as the case-control fit classifies after the engine it calls, and its
+    classification sets the label), its ``fit_outcome`` record if it wrote one, else its
+    ``classification``."""
+    kept = [x for x in support if x.get("record") in ("classification", "fit_outcome")]
+    last = kept[-1].get("source")
+    mine = [x for x in kept if x.get("source") == last]
+    return [x for x in mine if x.get("record") == "fit_outcome"] or mine
+
+
 def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
     root = _cleverly_root()
     from cleverly._support import registered_rows
@@ -182,7 +193,9 @@ def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
     fitted = []
     capabilities: dict[tuple[str, str, str, bool], int] = defaultdict(int)
     row_ids = {r.id for r in registered_rows()}
-    if fuzz_path and os.path.exists(fuzz_path):
+    if fuzz_path and not os.path.exists(fuzz_path):
+        raise FileNotFoundError(f"--fuzz {fuzz_path} does not exist; the fitted-label join needs it")
+    if fuzz_path:
         with open(fuzz_path, encoding="utf-8") as handle:
             for line in handle:
                 rec = json.loads(line)
@@ -193,9 +206,18 @@ def crosscheck(fuzz_path: str | None = None) -> dict[str, Any]:
                 if support is None:
                     listed["fuzz record without the support classification (rerun the fuzzer)"].append(where)
                     continue
-                finals = [x for x in support if x.get("record") == "fit_outcome"] or \
-                    [x for x in support if x.get("record") == "classification"]
+                if not [x for x in support if x.get("record") in ("classification", "fit_outcome")]:
+                    listed["fit with no support classification record (label set outside the rows)"].append(
+                        (*where, sorted({e.get("support") for e in rec.get("estimates") or []}, key=str)))
+                    continue
+                finals = _outermost(support)
                 rows_matched = {x.get("row") for x in finals if x.get("label") == "supported"}
+                sources = {x.get("source") for x in support if x.get("record") in ("classification", "fit_outcome")}
+                if len(sources) > 1:
+                    inner = {(x.get("source"), x.get("row") or None) for x in support
+                             if x.get("record") in ("classification", "fit_outcome")}
+                    if len({row for _, row in inner}) > 1:
+                        listed["entry points of one fit classify to different rows"].append((*where, sorted(inner, key=str)))
                 for x in support:
                     if x.get("record") == "classification_error":
                         listed["support classifier failed"].append((*where, x.get("source"), str(x.get("error"))[:200]))

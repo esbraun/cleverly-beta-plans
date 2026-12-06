@@ -257,18 +257,30 @@ def _harness_frame(exc: BaseException) -> bool:
     return bool(frames) and "/harness/" in frames[-1].filename
 
 
-#: Refusal messages that blame the harness's learner set, not the composition.
-_DECLARATION_MISUSE = ("would be ignored", "both name the one", "Drop the mechanism learner")
+def _misuse_templates() -> dict[str, tuple[str, ...]]:
+    """The library's own refusal texts that blame the harness's learner set, mapped to the
+    keywords to drop. Only these exact texts trigger a retry, so a genuine composition refusal
+    that happens to share words is never retried."""
+    from cleverly.estimators.iptw import LEARNER_PAIR_REFUSAL
+    from cleverly.riesz._refusals import mechanism_learner_refusal
+
+    mechanisms = ("treatment_learner", "censoring_learner", "missingness_learner")
+    out = {LEARNER_PAIR_REFUSAL.condition: ("outcome_learner",)}
+    for strategy in ("direct", "provided"):
+        out[mechanism_learner_refusal(strategy).condition] = mechanisms
+    return out
 
 
 def _retry_without(detail: dict[str, Any] | None, kwargs: dict[str, Any]) -> list[str]:
     """The learner keywords to drop after a refusal that blames the learner set."""
-    message = (detail or {}).get("message") or ""
-    if not any(m in message for m in _DECLARATION_MISUSE):
+    detail = detail or {}
+    if detail.get("reason") != "invalid_declaration":
         return []
-    if "mechanism learner" in message or "would be ignored" in message:
-        return [k for k in ("treatment_learner", "censoring_learner", "missingness_learner") if k in kwargs]
-    return [k for k in kwargs if k.endswith("_learner") and f"{k}=" in message][:1]
+    message = detail.get("message") or ""
+    for template, roles in _misuse_templates().items():
+        if message.startswith(template):
+            return [k for k in roles if k in kwargs]
+    return []
 
 
 def _outcome(fn: Callable[[], Any], timeout: int) -> tuple[str, Any, dict[str, Any] | None]:
@@ -340,6 +352,9 @@ def _surfaces(result: Any, timeout: int) -> dict[str, Any]:
     for name, fn in (("summary", lambda: str(result.summary())),
                      ("to_frame", lambda: result.to_frame()),
                      ("plot", lambda: _plot(result))):
+        if not hasattr(result, name):
+            out[name] = "absent"
+            continue
         kind, _, detail = _outcome(fn, timeout)
         out[name] = kind if detail is None else {"outcome": kind, **{k: v for k, v in detail.items() if k != "traceback"}}
     for facade in ("diagnostics", "sensitivity"):
@@ -354,8 +369,6 @@ def _plot(result: Any) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    if not hasattr(result, "plot"):
-        raise AttributeError("no plot()")
     result.plot()
     plt.close("all")
 
@@ -443,7 +456,7 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
                     "learner_fits": sum(c["call"] == "fit" for c in calls),
                     "first_attempt": first_attempt,
                     "estimates": _estimates(result) if f_kind == "ok" else None,
-                    "support_records": [_support_brief(x) for x in support][:20],
+                    "support_records": [_support_brief(x) for x in support][-20:],
                     "surfaces": surfaces,
                 }
                 records.append(rec)
@@ -468,8 +481,30 @@ def _new_lines(directory: str | None, prefix: str, mark: dict[str, int]) -> list
         if size > start:
             with open(os.path.join(directory, name), encoding="utf-8") as handle:  # type: ignore[arg-type]
                 handle.seek(start)
-                out.extend(json.loads(line) for line in handle.read().splitlines() if line.strip())
+                text = handle.read()
+            complete = text[: text.rfind("\n") + 1]  # a line still being written is read next time
+            for line in complete.splitlines():
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError:
+                    _SKIPPED["log"] += 1
     return out
+
+
+#: Lines that did not parse (a run killed mid-write); reported in fuzz.md.
+_SKIPPED: Counter = Counter()
+
+
+def _load_lines(path: str) -> list[dict[str, Any]]:
+    rows = []
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if line.strip():
+                try:
+                    rows.append(json.loads(line))
+                except json.JSONDecodeError:
+                    _SKIPPED["fuzz.jsonl"] += 1
+    return rows
 
 
 def _log_offsets() -> dict[str, int]:
@@ -518,7 +553,11 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
         if "fit" not in r:
             continue
         plan = r["plan"] if isinstance(r["plan"], dict) else {"outcome": r["plan"]}
-        if r["fit"] == "crash":
+        if r["fit"] == "crash" and r["fit_detail"].get("harness_frame"):
+            d = r["fit_detail"]
+            out["crash in the harness's own code (not the library's)"].append(
+                {**key, "type": d["type"], "where": d.get("where"), "message": d["message"][:300]})
+        elif r["fit"] == "crash":
             d = r["fit_detail"]
             out["crash in estimate"].append({**key, "type": d["type"], "where": d.get("where"),
                                              "message": d["message"][:300]})
@@ -547,6 +586,16 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
         elif plan_refused and fit_refused and not _same_refusal(plan, r["fit_detail"]):
             out["planned_fits and estimate refuse differently"].append(
                 {**key, "plan": str(plan.get("message"))[:200], "fit": str(r["fit_detail"].get("message"))[:200]})
+        first = r.get("first_attempt")
+        if first:
+            ref = first.get("refusal") or {}
+            out["retried without learners the method refused (harness's learner set)"].append(
+                {**key, "type": ref.get("type"), "where": ", ".join(first.get("dropped") or []),
+                 "message": str(ref.get("message"))[:200]})
+            if first.get("learner_fits"):
+                out["refused after learner work"].append({**key, "learner_fits": first["learner_fits"],
+                                                          "type": ref.get("type"), "where": ref.get("where"),
+                                                          "message": "(first attempt) " + str(ref.get("message"))[:180]})
         if fit_refused and r.get("learner_fits", r["learner_calls"]):
             out["refused after learner work"].append({**key, "learner_fits": r.get("learner_fits"),
                                                       "where": r["fit_detail"].get("where"),
@@ -558,7 +607,7 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
                 psi, se = e.get("psi"), e.get("std_err")
                 if not _finite(psi):
                     out["estimate not finite or missing"].append({**key, "estimate": e.get("estimand"), "psi": psi})
-                elif not _finite(se) and e.get("inference") not in ("point_only", "none", None):
+                elif not _finite(se) and _supplies_inference(e.get("inference")):
                     out["estimate with no finite standard error"].append(
                         {**key, "estimate": e.get("estimand"), "std_err": se, "inference": e.get("inference"),
                          "support": e.get("support")})
@@ -572,6 +621,15 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     for method in sorted(tried - fitted):
         out["method never fitted in any case or option set"].append({"method": method})
     return dict(out)
+
+
+def _supplies_inference(status: Any) -> bool:
+    from cleverly._inference_status import supplies_inference
+
+    try:
+        return status is not None and bool(supplies_inference(str(status)))
+    except Exception:  # noqa: BLE001 - an unknown status is listed, not dropped
+        return True
 
 
 def _finite(value: Any) -> bool:
@@ -619,6 +677,8 @@ def render(records: list[dict[str, Any]]) -> str:
         else:
             lines += [f"- `{i}`" for i in items[:200]]
         lines.append("")
+    if _SKIPPED:
+        lines += [f"Lines that did not parse and were skipped: {dict(_SKIPPED)}", ""]
     lines += ["## Refusals (not findings; how much of each surface refused)", "", *refusal_table(records), ""]
     return "\n".join(lines) + "\n"
 
@@ -635,16 +695,14 @@ def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 1
     path = os.path.join(out, "fuzz.jsonl")
     done_cases = set()
     if os.path.exists(path):  # resume: skip cases already finished
-        with open(path, encoding="utf-8") as handle:
-            done_cases = {json.loads(line)["case"] for line in handle if line.strip()}
+        old = _load_lines(path)
+        done_cases = {r["case"] for r in old}
         marker = os.path.join(out, "done.txt")
         finished = set(open(marker).read().split()) if os.path.exists(marker) else set()
         done_cases &= finished
         # drop partial records of unfinished cases
-        with open(path, encoding="utf-8") as handle:
-            keep = [line for line in handle if json.loads(line)["case"] in done_cases]
-        with open(path, "w", encoding="utf-8") as handle:
-            handle.writelines(keep)
+        with open(path, "w", encoding="utf-8") as handle:  # also drops a line cut off mid-write
+            handle.writelines(json.dumps(r, default=str) + "\n" for r in old if r["case"] in done_cases)
     cases = [c for c in CASES if (not only or c.name in only) and c.name not in done_cases]
     with open(path, "a", encoding="utf-8") as handle:
         for case in cases:
@@ -654,8 +712,7 @@ def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 1
                 marker.write(case.name + "\n")
             tally = Counter(r.get("fit", r.get("identify")) for r in recs)
             print(f"{case.name}: {len(recs)} records {dict(tally)} [{time.perf_counter() - t0:.0f}s]", flush=True)
-    with open(path, encoding="utf-8") as handle:
-        records = [json.loads(line) for line in handle if line.strip()]
+    records = _load_lines(path)
     text = render(records)
     with open(os.path.join(out, "fuzz.md"), "w", encoding="utf-8") as handle:
         handle.write(text)

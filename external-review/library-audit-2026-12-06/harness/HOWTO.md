@@ -147,11 +147,8 @@ wrapped and bare learners read the same and give identical `to_frame()` output.
 
 ## The composition fuzzer (C4)
 
-**Pending re-review** of the review-2 fixes (X145): learners the method would ignore are
-dropped and the attempt retried, the timeout is a `BaseException`, the library's own support
-classification is recorded per fit, and the listing gained available-but-refused,
-non-finite estimates, classifier failures and never-fitted methods. Read its listing as
-provisional until `rows/X145/progress.md` says the re-review passed.
+Reviewed twice (X145, 12-06). A retry after a refusal that blames the harness's own learner
+set (the library's exact refusal texts only) is listed as such in `fuzz.md`.
 
 ```bash
 $PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120]
@@ -175,9 +172,9 @@ probes rather than in this file.
 
 ## The support cross-check (C5)
 
-**Pending re-review** of the review-2 fixes (X145): fitted labels now join the library's own
-classification record (exact row ids), and capabilities are tabulated. Its static sections
-(rows, studies, grid, matrix, red-row dispositions) can be read now.
+Reviewed twice (X145, 12-06). The fitted-label join reads the library's own classification
+record of the fit's outermost entry point (a case-control fit classifies after the engine it
+calls), with exact row ids; it needs a fuzz run made with this harness (`--fuzz`).
 
 ```bash
 $PY -m harness crosscheck --out $SCRATCH/cross [--fuzz $SCRATCH/fuzz/fuzz.jsonl]
