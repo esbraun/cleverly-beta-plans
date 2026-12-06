@@ -16,7 +16,7 @@ columns (22 s, 2.46 GB peak). Its `q*.py` probes that back a verdict are copied 
 | item | verdict |
 | --- | --- |
 | inventory written | pass: [promises.md](promises.md), P1 to P28 |
-| row tutorials `weekly-outcomes`, `sequential-offers` (slow tier) | pending: run in progress |
+| row tutorials `weekly-outcomes`, `sequential-offers` (slow tier) | pass: `pytest tests/unit/test_documentation_runtime.py -k "weekly or sequential" -m slow`, 3 passed in 19 min (the runtime test checks each notebook's stated numbers) |
 
 ## C2 correctness
 
