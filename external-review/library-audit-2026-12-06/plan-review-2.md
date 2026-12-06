@@ -27,3 +27,12 @@ judged by the slope of log median difference (fail above -1/2); misspecified set
 F2 (minor): `guide/process.md` step 8 and handoff location now say an audit row closes only after
 its fix entries, and fix threads hand off in `rows/<ID>/fixes/F<n>/progress.md`. F3 (nit): the
 threshold table's blocker reads "at R0 or R1". N3 to N8 confirmed fixed.
+
+## Review 4 (narrow, rev 4 `0a1e6e3`)
+
+Verdict: amend then implement. The rate argument holds (difference n^-0.8 plus O_p(n^-0.9)).
+F1 (major): a fail line at -1/2 could not catch a botched fluctuation, whose slope is about -0.4.
+Adopted in rev 5: fail above -0.6, more than 3 Monte Carlo SE from both -0.8 and -0.4, with the
+bug slope stated. F2, F3 (nits): "at most about n^-0.8" and "does not shrink" adopted; same
+bounded propensity stated. F4 (minor): the Handoffs section of `guide/process.md` names the fix
+thread's handoff location.

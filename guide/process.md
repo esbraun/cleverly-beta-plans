@@ -259,6 +259,9 @@ fresh session reads `README.md`, `TRACKER.md` and the handoff, verifies the reco
 git and GitHub (they win), restores PR subscriptions and timers, relaunches resumable runs, and
 continues with "Next steps". A handoff is deleted when its row closes.
 
+A fix thread of an audit row (`<ID>-F<n>`) writes its handoff to
+`rows/<ID>/fixes/F<n>/progress.md` instead (audit plan section 5).
+
 ## Releases
 
 A cloud thread prepares and merges the release PR (`docs/development/releases.md` in
