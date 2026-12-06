@@ -11,7 +11,7 @@ P35 in [promises.md](promises.md).
 | item | verdict |
 | --- | --- |
 | Promise list | pass: [promises.md](promises.md), each promise with its check |
-| `learner-choice` tutorial, slow-tier refit | see the tutorial line at the end (run pending at the time of writing) |
+| `learner-choice` tutorial, slow-tier refit | pass: `pytest tests/unit/test_documentation_runtime.py -k learner-choice -m slow`, 1 passed in 163 s |
 | Tutorial claims checked against its outputs | pass: weights, risks, planned counts (10 and 180, then 120), the screen's kept columns and the swap reading match the committed outputs and the prose; the 200-repeat claims cite `reviews/notebook-review/probes/learner-choice/sweep.py`, not re-run |
 
 ## C2 Correctness against the promise
@@ -112,4 +112,4 @@ R0 (exact at small n, p08); `n_jobs=4` with CatBoost `thread_count` default and 
 
 ## Tutorial run
 
-`learner-choice`: pending.
+`learner-choice`: pass (163 s on 4 cloud cores, 2026-12-06).
