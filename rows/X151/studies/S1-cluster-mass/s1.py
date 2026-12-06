@@ -25,6 +25,8 @@ def sizes(design):
     if design.startswith("equal"):
         J = int(design[5:]); base = np.full(J, N // J); base[: N - base.sum()] += 1
         return base
+    if design == "tenlarge":  # 10 clusters of 5% each, 100 clusters share the other 50%
+        return np.r_[np.full(10, N // 20), np.full(100, N // 200)]
     if design == "fewlarge":  # 4 clusters of 15% each, 96 clusters share the other 40%
         big = np.full(4, int(0.15 * N)); rest = N - big.sum(); small = np.full(96, rest // 96)
         small[: rest - small.sum()] += 1
@@ -45,6 +47,9 @@ CELLS = {  # name: (law, design, cross_fit)  cross_fit None = library default
     "re_equal100": ("re", "equal100", None),
     "re_fewlarge": ("re", "fewlarge", None),
     "re_giant0.5": ("re", "giant0.5", None),
+    "re_giant0.3": ("re", "giant0.3", None),
+    "iid_tenlarge": ("iid", "tenlarge", None),
+    "re_tenlarge": ("re", "tenlarge", None),
 }
 
 def draw(law, design, seed):
@@ -79,7 +84,8 @@ def run(cell, R, out):
     done = set()
     if os.path.exists(out):
         done = {json.loads(l)["rep"] for l in open(out) if l.strip()}
-    base = zlib.crc32(cell.encode()) * 10_000
+    # an in-sample cell draws the same data as its cross-fitted twin (paired comparison)
+    base = zlib.crc32(cell.removesuffix("_insample").encode()) * 10_000
     with open(out, "a") as fh:
         for rep in range(R):
             if rep in done:
@@ -93,6 +99,14 @@ def run(cell, R, out):
                     outcome_learner=q, treatment_learner=g, random_state=rep, **kw)
                 e = r["ate"]
                 row.update(psi=float(e.psi), se=float(e.std_error), lo=float(e.ci[0]), hi=float(e.ci[1]), label=str(e.support.label))
+                # pieces of the cluster variance (review 1, B1 and S3)
+                ic = np.asarray(r.influence_curves["ate"], float)
+                cl = d["cl"].to_numpy(); S = np.bincount(cl, weights=ic); Nj = np.bincount(cl)
+                big = Nj == Nj.max()
+                row.update(ic_mean=float(ic.mean()), sum_s2=float((S ** 2).sum()), s_largest=float(S[big].sum()),
+                           sum_s2_other=float((S[~big] ** 2).sum()),
+                           icvar_largest=float(ic[big[cl]].var()), icvar_other=float(ic[~big[cl]].var()) if (~big[cl]).any() else None,
+                           se_lev=float(np.sqrt(((S ** 2) / (1 - Nj / N)).sum()) / N))
             except Exception as ex:
                 row.update(error=f"{type(ex).__name__}: {str(ex)[:200]}")
             fh.write(json.dumps(row) + "\n"); fh.flush()

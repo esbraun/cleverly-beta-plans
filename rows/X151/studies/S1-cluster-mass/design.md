@@ -52,13 +52,16 @@ not exactly logistic; the propensity is correct, so the estimator stays consiste
 | `equal201` | 201 | 201 | control: the giant0.9 count with equal sizes |
 | `equal100` | 100 | 100 | control for the `re` law |
 | `fewlarge` | 100 | 10.9 | realistic: 4 clusters of 15% each, 96 clusters sharing 40% |
+| `tenlarge` | 110 | 36.4 | 10 clusters of 5% each, 100 clusters of 10 rows (an effective count near the 40 floor) |
 
 ## Cells (R = 1,000 each, library default `cross_fit` unless noted)
 
 `iid_single`, `iid_giant0.1`, `iid_giant0.3`, `iid_giant0.5`, `iid_giant0.7`, `iid_giant0.9`,
 `iid_equal201`, `iid_fewlarge`, `iid_giant0.9_insample` and `iid_fewlarge_insample`
 (`cross_fit=False`, reported only: these read `experimental` under B2), `re_equal100`,
-`re_fewlarge`, `re_giant0.5`. Seeds: a distinct stream per cell, `crc32(cell) * 10000 + rep`;
+`re_fewlarge`, `re_giant0.5`, and reported cells for the fix design (review 1, S3): `re_giant0.3`,
+`iid_tenlarge`, `re_tenlarge`. Seeds: a distinct stream per cell, `crc32(cell) * 10000 + rep`,
+except that an `_insample` cell reuses its cross-fitted twin's stream so the two are paired;
 `random_state=rep`.
 
 ## Measures and gates (read by `analyze.py`, fixed before the run)
@@ -74,16 +77,27 @@ bias in Monte Carlo SE units; the share of replicates labelled `supported`; erro
   `iid_fewlarge`, `re_fewlarge`, `re_giant0.5` is labelled `supported` in at least 95% of
   replicates and its upper 99% coverage bound is below 0.90 (the audit's alarm line). Otherwise the
   alarm is not confirmed and X150-F5 closes as a false alarm.
-- **M1 mechanism (reported, not gated)**: for each `iid_giant` cell, whether the prediction
-  `sqrt((1 - H) J / (J - 1))` lies in the 99% SE-ratio interval. It informs the fix design (an
-  effective-cluster count on mass), not the verdict.
+- **M1 mechanism (reported, not gated)**: for each `iid_giant` cell, in sample included, whether
+  the prediction from the measured pieces lies in the 99% SE-ratio interval. Each replicate
+  records the curve's variance on the giant's rows and on the others (the giant's nuisances are
+  trained on few rows when cross-fitted, so its rows' curve is noisier: review 1, B1), and the
+  prediction is `sqrt(J/(J-1) * ((1-s)^2 Ng vg + s^2 No vo + No vo) / (Ng vg + No vo))`. It informs
+  the fix design, not the verdict.
+- **Fix-design readings (reported)**: each replicate also records the cluster sums' pieces and a
+  leverage-adjusted SE, `sqrt(sum_j S_j^2 / (1 - N_j/n)) / n`; the table gives its coverage and
+  SE ratio per cell. Under iid rows it is unbiased; under `re` it is not, which separates
+  "correct the variance" from "refuse or relabel by an effective cluster count".
 
-Designed chances. Under the prediction, `iid_giant0.9` has coverage about 0.61; at R = 1,000 its
-99% upper bound is below 0.65, so G1 fires with probability essentially 1. If the alarm is false
-(coverage 0.95 everywhere), the 99% upper bound of a cell at true 0.95 falls below 0.90 with
-probability far below 1e-6, so a false confirmation is impossible in practice. A control at true
-coverage 0.95 and SE ratio 1 fails G0 with probability below 1e-6 (the 99% upper bounds sit near
-0.96 and 1.06).
+Designed chances (computed in design review 1). `iid_giant0.9` simulates at coverage about 0.51
+to 0.575 and `iid_giant0.7` at 0.80, so G1 fires with probability about 1; `iid_fewlarge` (about
+0.926) will not fire, `re_giant0.5` fires with probability about 0.1 to 0.3. A false confirmation
+has probability 7e-21 per cell at true coverage 0.95 and 0.0045 at exactly 0.90. A control fails
+G0 with probability 1.3e-8 at true coverage 0.95, 3.6e-3 at 0.93 and 0.075 at 0.92.
+
+Waiver: guide/studies.md "Coverage readings" asks for 3,000 disjoint draws before narrating an
+under-coverage reading. G1 reads 1,000 draws because it gates on the exact 99% upper bound below
+0.90, far from the 0.92 chance readings that rule guards against; a borderline cell is narrated
+only as "not confirmed". `analyze.py` prints the errored replicates of each G1 cell.
 
 ## Run
 
