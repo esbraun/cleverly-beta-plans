@@ -44,8 +44,9 @@ the study-run, merge, PR and testing rules, and are not repeated here.
    Follow `docs/development/pull-requests.md` in cleverly-tmle. Admin-merge it yourself once every
    CI job on its head finished green (a running or cancelled job is not green).
 8. **After the merge.** Tell the coordinator, cancel CI runs left on merged or closed PRs, check
-   main CI on the merge commit and fix any red, and close the row (below). R comparator runs follow
-   in later PRs.
+   main CI on the merge commit and fix any red, and close the row (below; an audit row closes
+   only when all its `<ID>-F<n>` entries and its minors PR are done, audit plan section 5). R
+   comparator runs follow in later PRs.
 
 ### Repeating a review
 
@@ -89,7 +90,8 @@ what is red there.
   New items and edits go through a normal cleverly-tmle PR.
 - Reserve a new ID by taking the next free number in `TRACKER.md` ("IDs") and bumping it in the
   same plans PR. X is a roadmap item, F a future investigation, Fix-N a fix row. `<ID>-F<n>` is
-  a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`).
+  a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`, which
+  also holds its progress and handoff); the audit row stays open until all its entries are done.
 - A delivered item leaves `docs/roadmap.md` in the PR that delivers it and joins the
   delivered-items page there.
 

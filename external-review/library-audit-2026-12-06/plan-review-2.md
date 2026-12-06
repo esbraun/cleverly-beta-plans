@@ -17,3 +17,13 @@ matches the roster, and plans-check is clean.
 | N7 | minor | A hot-file owner in a later wave delays earlier rows' fixes. | Adopted (README 6): the finding's own fix thread makes the change when the owner has no active fix thread. |
 | N8 | minor | Scaling rows sit below the fix table too. | Adopted (README 7). |
 | nits | nit | Two lines past the wrap; X170 listed a bootstrap band it does not have. | Fixed. |
+
+## Review 3 (narrow, rev 3 `23f0018`)
+
+Verdict: amend then implement. F1 (major): N1's second setup (oracle propensity with L0 outcome)
+keeps an O(1) ratio, and the n^-1/3 setup is weak and its ladder unnamed. Adopted in rev 4: one
+setup, both oracle nuisances perturbed by n^-0.4, its own ladder (1k to 64k, 50 replicates),
+judged by the slope of log median difference (fail above -1/2); misspecified setups reported only.
+F2 (minor): `guide/process.md` step 8 and handoff location now say an audit row closes only after
+its fix entries, and fix threads hand off in `rows/<ID>/fixes/F<n>/progress.md`. F3 (nit): the
+threshold table's blocker reads "at R0 or R1". N3 to N8 confirmed fixed.

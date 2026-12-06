@@ -1,6 +1,6 @@
 # Adversarial library audit, 2026-12-06
 
-Rev 3, 2026-12-06
+Rev 4, 2026-12-06
 
 Eric asked (2026-12-06 19:59Z) for a broad, adversarial sweep of everything cleverly-tmle ships:
 each estimator, refutation, sensitivity analysis and plot. The sweep finds (1) functionality that
@@ -66,11 +66,14 @@ row.
 - Exact identities with oracle nuisances: X145 provides oracle learners that compute the true
   regressions from X. With them, the estimate equals the closed form computed by hand in the
   probe, and the targeted fit solves its efficient-score equation to the promised tolerance.
-- TMLE against one-step on the same nuisances, only with nuisances that converge: the oracle
-  nuisances plus a deliberate perturbation shrinking at rate n^-1/3, or the oracle propensity with
-  L0 for the outcome. |TMLE - one-step| / SE must shrink along the n ladder (asymptotic; never
-  judged at one n). With L0 or L1 on both nuisances the difference is reported, not judged: two
-  misspecified nuisances leave a nonzero limit.
+- TMLE against one-step on the same nuisances, on a correctness ladder of its own (n = 1k, 4k,
+  16k, 64k; 50 replicates per n; oracle learners): both oracle nuisances are perturbed smoothly
+  and deterministically by a fixed function times n^-0.4 on the link scale, so the difference is
+  second order (about n^-0.8) and |TMLE - one-step| / SE falls like n^-0.3. The check fits the
+  slope of log median |TMLE - one-step| against log n and fails only when it is above -1/2
+  beyond Monte Carlo error (asymptotic; never judged at one n). With L0 or L1 on either nuisance
+  the difference is reported, not judged: a misspecified nuisance gives the two estimators
+  different limiting influence functions, so the ratio stays of order one.
 - Invariances (exact) run only where they hold: explicit folds keyed to unit ids and permuted with
   the rows, and the deterministic L0 or oracle learner, never CatBoost (column-order and
   scale-sensitive). Row order, column order, a non-default pandas index, arm relabeling,
@@ -355,7 +358,7 @@ draws or candidates are user choices, not fixes.
 | measure | major | blocker |
 | --- | --- | --- |
 | library overhead of one estimator fit (R0 overhead, wall minus learner time) | > max(2 min, 0.5 x the same route's R1 learner time) | > max(30 min, 5 x that learner time) |
-| peak memory above the input on any ladder fit | > 8 copies of the largest design (X, the widest history design or the pooled stack); or > 3 GB at R0/R1; or a ladder extrapolation > 8 GB at n = 1M, p = 100 | out of memory or > 12 GB at R0 |
+| peak memory above the input on any ladder fit | > 8 copies of the largest design (X, the widest history design or the pooled stack); or > 3 GB at R0/R1; or a ladder extrapolation > 8 GB at n = 1M, p = 100 | out of memory or > 12 GB at R0 or R1 |
 | growth of library code with n, where the algorithm is linear | fitted exponent > 1.3 | |
 | growth of library code with p (learner excluded) | fitted exponent > 1.5 | |
 | a diagnostic or sensitivity analysis with no refit | > max(60 s, 0.5 x the fit's wall time) | > 30 min |
@@ -396,7 +399,8 @@ draws or candidates are user choices, not fixes.
   clean, and every blocker and major has a fix-table entry with an owner. The row then stays open
   with status "fixing" until every one of its `<ID>-F<n>` entries and its minors PR have merged
   or been handed to a named owner (a scaling row, an F item, a declared study), and closes after
-  that like any other row.
+  that like any other row. A fix thread keeps its handoff in `rows/<ID>/fixes/F<n>/progress.md`,
+  not in `handoffs/`.
 
 ## 6. Filing and fixing findings
 
