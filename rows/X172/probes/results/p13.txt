@@ -1,0 +1,6 @@
+P31: progress exception propagates: pass
+n_jobs 1 vs 4 identical: True
+symmetry placebo: True subset: True
+draw mode rare arm: ate[2.0 vs 0.0] ran 20 refits, t -0.408
+placebo honest: fit ate 1.060, placebo mean +0.008, t +0.59, p 0.56
+placebo leaky: fit ate 1.060, placebo mean +1.073, t +100.79, p 2.2e-27
