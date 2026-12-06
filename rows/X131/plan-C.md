@@ -1,7 +1,8 @@
 # X131 plan, Part C: calibration of the longitudinal and continuous-time longitudinal hazards
 
-Rev 3, 2026-12-06 (rev 2: plan review 1, `plan-C-review.md`; rev 3: plan review 2,
-`plan-C-review-2.md`; every finding adopted, the tables at the end of each review file map them)
+Rev 4, 2026-12-06 (rev 2: plan review 1, `plan-C-review.md`; rev 3: plan review 2,
+`plan-C-review-2.md`; rev 4: plan review 3, `plan-C-review-3.md`; every finding adopted, the tables
+at the end of each review file map them; plan loop closed)
 
 Code anchors are at cleverly-tmle main `7fec4e78` (the longitudinal files are unchanged at
 `4e179ed7`). Scope: `rows/X131/scope.md`, Part C. Part A (`rows/X131/plan.md`, merged in #991 and
