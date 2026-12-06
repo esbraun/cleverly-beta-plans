@@ -41,7 +41,7 @@ Cloud, Python only (no R, no container). **Four runners, 4 vCPU each**, in paral
 | A | `survival --shard 1/2` | 225 | about 12.5 | 3.5 to 4.5 h |
 | B | `survival --shard 2/2` | 225 | about 12.5 | 3.5 to 4.5 h |
 | C | `bands --shard 1/2`, then `mediation` | 400, then 200 | about 13 | 3.5 to 4.5 h |
-| D | `bands --shard 2/2`, then `longitudinal`, then `timing`, then the merge and summary | 400, then 200, then 6 | about 11.5 | 3.5 to 4 h, then the wait for A to C |
+| D | `timing`, then `bands --shard 2/2`, then `longitudinal`, then the merge and summary | 6, then 400, then 200 | about 11.5 | 3.5 to 4 h, then the wait for A to C |
 
 Timing measured on a 4-vCPU cloud machine with 3 workers: mediation 1.7 s a key, `cs-ties`
 1.6 s, `cs-heavy` 5.9 s, bands about 3 s, `cl-ref` about 46 s, `time-10000` about 250 s (untied
@@ -90,8 +90,9 @@ echo $! > $O.pid
 `run.log` lines read `done <k>/<total> <group> <first>-<stop> <seconds>s`; a part is finished
 when the process has exited and `run.log`'s last line reads `finished part=<part> <total>/<total>`.
 Runners C and D start their next part only after the previous one has finished, into the same
-`$O`. Runner D runs `timing` with `J=2` set in the Run block after its `J=` (two `n = 10,000` fits at once fit in memory; four may
-not).
+`$O`. Runner D runs `timing` first, with `J=2` set in the Run block after its `J=` (two
+`n = 10,000` fits at once fit in memory; four may not), and posts its `run.log` tail to the row
+thread.
 
 **Keepalive.** Cloud machines restart when a session sits idle, killing background jobs. Keep
 the session active for the whole run with foreground sleep-and-check polling every 3 to 5

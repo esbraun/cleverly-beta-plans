@@ -1,6 +1,6 @@
 # X132 plan, Part C: the remaining families and designs
 
-Rev C6, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
+Rev C7, 2026-12-06. Final for implementation; blip projections are Part B's (`plan-B.md`, 1.1 item 6).
 
 Code anchors are at cleverly-tmle `db62f9e780` (main). Scope: `rows/X132/scope.md`, Part C. Base:
 Part A (`rows/X132/plan.md` rev 13.3) and Part B (`rows/X132/plan-B.md` rev B4), whose ratio form
@@ -146,8 +146,10 @@ so every group moment has mean zero under a correct crude-hazard model and a cor
 **A flag reads the censoring model or the propensity.** Independent censoring identifies the
 estimand but cannot be read from these data, and "cannot show" says so.
 
-**The cumulative member per arm:** the treatment step, then the censoring steps up to the last target
-time. It uses B 2.3's moment, null-form variance (`M_{k-1}^2 lambda_k/(1 - lambda_k)` at a censoring
+**The cumulative member per arm:** the treatment step, then the censoring steps strictly before the
+last target time (study review P0-C-2, B1). A weight at a target time `t` divides by `S_c(t^-)`, so
+a step at or after the last target time enters no weight; an administrative end of follow-up
+there has a hazard near one and would decide the member by a step it never tests. It uses B 2.3's moment, null-form variance (`M_{k-1}^2 lambda_k/(1 - lambda_k)` at a censoring
 step) and stratifier `Omega` (here `1/(pi S_c)` before the floor).
 
 **Storage step (streamed sufficient statistics).** Per-pair storage is `O(n M)`. That is about
@@ -249,7 +251,8 @@ stays out of the family, as a small-stratum row does.
 - **Members:** treatment per arm at each decision visit, on the units at risk that have followed the
   regime so far (B 2.1). These use `cl_visit_models`' visit index and minimum-rows omission
   (`_learner_families.py:1414`). There is also a cumulative member per regime, over the decision and
-  censoring steps in time order, with 2.2's reference rule. Units are independent; a cluster term
+  censoring steps in time order (the censoring steps strictly before the last target time, as
+  2.2), with 2.2's reference rule. Units are independent; a cluster term
   is added only when the data declare clusters above units.
 - **Family:** X130 Part D's continuous-longitudinal family (`cl_propensity_report`, `:1375-1387`),
   counted label-free.
@@ -479,14 +482,16 @@ gated and recorded rates are separate, as in B 5.2:
 - **Band kinds** (study review P0-C, B1): the band family holds about 30 rows (3 confounding, 9
   joint, 18 censoring), so a per-kind gate at 0.075 would pass a joint kind at four times its
   share. Each of the joint and censoring kinds is gated at `1.5 x 0.05 k/m` (`k` its tested rows,
-  `m` the family, per key); the confounding rows (Part A's exact redraw) are recorded. The kinds
-  that stay gated then pass one family-wise gate at 0.075 over every row they and the confounding
-  rows hold, per law.
+  `m` the family, per key); the confounding rows (Part A's exact redraw) have no candidate gate.
+  The stop gate reads the family that ships, per law: the confounding rows and the gated kinds'
+  rows, a key's finding when any stored p-value is below 0.05 over their count, at 0.075 (study
+  review P0-C-2, B2; a descriptive kind leaves the shipped family, so its level moves).
 - **CL above the cap** (review P0-C, B2): the CL candidates are compared on the same steps rather
   than at a rejection rate. Per regime of 200 learned fits (law CT-day, `n = 1000`) the exact skip
   redraw, the endpoint redraw (30,000 draws each) and the chi-square give critical values at
   `0.05/m`, `m` the fit's family; a candidate's size is the share of exact-null draws at or above
-  its critical value, and its mean over regimes must lie in `[0.4, 1.5] x 0.05/m`. This reads
+  its critical value, and its mean over regimes must lie in `[0.4, 1.5] x 0.05/m`, with at most
+  10% of regimes above `1.5 x 0.05/m`. This reads
   the tail gate's quantity directly, at the learned fits' own runs, which a cap-patched oracle
   law could not reproduce.
 - **Gate roles.** A *candidate* gate decides whether a form ships: the compatibility reference,
@@ -624,3 +629,14 @@ Eric's card and applies here the same way.
 | S4 largest step hazard | `cs-heavy` records it and the paired exact-endpoint p-values |
 | S5 vacuous family check | the timing fits' family size is a stop gate |
 | n1-n3 | law docstring (median); brief wording; `missing` count per member rate |
+
+## Remediation of study review P0-C-2
+
+| finding | where it went |
+| --- | --- |
+| B1 the step at the last target time decides the CL cell | 2.2 and 2.4: censoring steps strictly before the last target time; library recorders and witnesses (tmle 18870f2a). Re-smoke: largest step hazard 0.018-0.035, endpoint size 0.0026-0.0041 and chi-square 0.0029-0.0038 against 0.0031 |
+| B2 band `all` gate vacuous | 5.2 "Band kinds": the shipped-family stop gate from stored p-values |
+| S1 CL mean hides a regime | 5.2: share of regimes above `1.5x` at most 10% |
+| S2 timing step hazard | `timing_record` records it |
+| S3 per-row rate at `0.05/m` | recorded |
+| nits | chi-square `None` counted as `_member_rate` does; survival skip-redraw decision dropped (its gates are stop gates); two-law and stop-path tests; brief runs timing first |
