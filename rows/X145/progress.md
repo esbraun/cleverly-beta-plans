@@ -37,7 +37,23 @@ and file them.
 
 ## Pilot (noise and CatBoost cost)
 
-Pending.
+Point TMLE, ATE, binary outcome, default cross-fitting (10 folds, 20 learner fits), n = 100,000,
+p = 100 (355 encoded columns), cleverly main 7fec4e78, cloud session (4 cores, 15 GB):
+
+| cell | wall s | learner s | overhead s | peak GB | peak above data, designs | fits / planned |
+| --- | --- | --- | --- | --- | --- | --- |
+| R0 (L0), 3 warm | 6.5 (IQR 0.05) | 0.9 | 5.7 (IQR 0.03) | 1.16 | 3.3 | 20 / 20 |
+| R1 (L1), cold | 142.7 | 137.1 | 5.6 | 1.51 | 4.2 | 20 / 20 |
+| R1 (L1), 1 warm | 163.9 | 158.2 | 5.6 | 1.52 | 4.3 | 20 / 20 |
+
+- Noise: warm R0 repeats spread about 1% (IQR 0.05 s of 6.5 s); three repeats are enough for
+  overhead figures. The R1 warm fit ran 15% slower than its cold fit because other work shared
+  the 4 cores: run R1 verdict cells with nothing else on the machine.
+- CatBoost cost: about 7 to 8 s per fit (500 iterations, depth 6, 4 threads) on 90,000 rows x
+  356 columns, so an R1 cell costs about 8 s x (learner fits) per repeat; a 20-fit route takes
+  about 11 minutes for cold plus 3 warm. Routes with hundreds of fits (longitudinal, C-TMLE,
+  refutations) pass an hour and go to runners.
+- Library overhead is the same with L0 and L1 (5.6 to 5.7 s), as the design intends.
 
 ## Log
 

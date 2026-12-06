@@ -49,6 +49,10 @@ def main(argv: list[str] | None = None) -> int:
     p_wrap.add_argument("--n", type=int, default=1500)
     p_wrap.add_argument("--only", default=None, help="comma-separated composition names")
 
+    p_cross = sub.add_parser("crosscheck", help="support labels against registered evidence")
+    p_cross.add_argument("--out", required=True)
+    p_cross.add_argument("--fuzz", default=None, help="the fuzzer's fuzz.jsonl, for fitted labels")
+
     args = parser.parse_args(argv)
     if args.command == "cell":
         from harness.cell import main as cell_main
@@ -78,6 +82,10 @@ def main(argv: list[str] | None = None) -> int:
         result = ladders.exponent(records, args.axis, args.measure)
         print(json.dumps({k: v for k, v in result.items() if k != "points"}, indent=1, default=str))
         return 0
+    if args.command == "crosscheck":
+        from harness.support_crosscheck import main as cross_main
+
+        return cross_main(args.out, args.fuzz)
     if args.command == "wrappers":
         from harness.check_wrappers import main as wrap_main
 
