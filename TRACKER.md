@@ -10,6 +10,26 @@ never change.
 
 ## Priority
 
+### Adversarial audit (Eric, 2026-12-06, first priority)
+
+Awaiting Eric's approval of the roster; no audit thread starts before it. Eric asked for a broad
+adversarial sweep of every estimator, refutation, sensitivity analysis and plot: broken behavior
+against what the docs, labels and catalog promise, and unusable slowness at 100,000+ rows and
+100+ features with a scalable learner. Plan, checklists and thresholds:
+[external-review/library-audit-2026-12-06/](external-review/library-audit-2026-12-06/README.md);
+roster X145 to X183 (row order 126 to 164) in its `roster.md`. The audit rows rank first. Their
+confirmed blockers and majors join the fix table below as `<ID>-F<n>` entries; the scaling rows
+below take the audit's 100k x 100 evidence per chokepoint (plan section 7).
+
+| wave | rows |
+| ---: | --- |
+| 0 | X145 harness, composition fuzzer, support cross-check |
+| 1 | X146 learners, X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
+| 2 | X156 MTPs and densities, X158 dose-response and MSM, X159 EP learner, X175 omitted-variable sensitivity, X176 sensitivity bounds, X177 positivity and balance, X178 diagnostics, X180 result plots, X181 diagnostic plots |
+| 3 | X151 sampling designs, X152 estimand extensions, X153 C-TMLE and DR-TMLE, X154 adaptive TMLE, X155 Riesz, X157 incremental, X160 targeting curves and ranking |
+| 4 | X161 learned rules, X162 mediation, X164 SDR, X165 learned regimens and blips, X170 continuous-time survival, X173 generated refutations, X179 nuisance validation tools, X183 datasets |
+| 5 | X166 non-TMLE auxiliaries, X167 Deep LTMLE, X169 survival C-TMLE, X171 continuous-time longitudinal, X174 structural refutations |
+
 ### Fixes first (Eric, 2026-11-11)
 
 After the work in flight finishes, the fix rows take threads and study compute before any feature
@@ -120,7 +140,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X145**, **F44**, **Fix-21**, queue **69**, row order **126**. Take the next one and bump
+Next free: **X184**, **F44**, **Fix-21**, queue **69**, row order **165**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -171,3 +191,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-03 13:xx: X132 Part A plan closed (rev 8), code and implementation reviews done; P0 pilot brief sent to a cloud runner.
 - 2026-12-04 02:1x: X144 (opt-in double cross-fitting for point TMLE) opened as row 125 from the assessment of McGrath and Mukherjee (arXiv 2212.14857v4); Eric chose to queue it until the no-new-rows pause lifts.
 - 2026-12-06 20:2x: X131 Parts B and C resumed after the pause lifted (thread "Resume X131 Parts B and C"); Part B plan rev 1.
+- 2026-12-06 20:xx: adversarial library audit planned (thread "Plan adversarial library audit rows", Eric 19:59Z): IDs X145 to X183 and row order 126 to 164 reserved (plan rev 8 after reviews 1 to 8); plan in `external-review/library-audit-2026-12-06/`; rows join Open rows after Eric approves the roster.
