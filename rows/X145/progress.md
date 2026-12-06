@@ -2,22 +2,16 @@
 
 ## Current state
 
-- State: scale harness (cells, ladders, laws, learners, wrapper check) reviewed twice and fixed;
-  wrapper check clean on 16 compositions (0 mismatches, both mutation controls caught). The
-  TMLE vs one-step ladder passed its design review for its scope only (binary ATE, in-sample;
-  probe slopes TMLE -0.92, plug-in -0.42, mutated -0.45). The fuzzer and the support
-  cross-check are **not ready** (review 2: learners passed to methods that refuse them,
-  swallowable timeout, missing parity and non-finite listings, partial estimand grid; the
-  cross-check's fitted-label join reads fields `to_frame()` lacks). HOWTO says so.
+- State: all X145 tools merged (plans #1387, #1389) except the fuzzer hardening on this branch
+  (one process per case, memory cap, MemoryError skip, mediation frame columns). Full fuzz run
+  done on cleverly main 7fec4e78 (n = 600, L0, 17 cases, 7,213 records); cross-check run over it.
+  Observations routed to the coordinator for the owning rows (below).
 - Branches: `claude/project-thread-mhrviu` (plans).
-- Open PRs: the harness plans PR (this branch).
-- Running jobs: none. The first fuzz run stopped at the big-category case (a `DataError` at
-  study construction aborts the run; follow-up fix).
-- Scratch: `/tmp/claude-0/-home-user/8fc1e143-9331-501e-a465-14f2780e7933/scratchpad` in the
-  X145 cloud session.
+- Open PRs: the fuzzer hardening PR (this branch).
+- Running jobs: none.
 - Open decisions: none.
-- Next step: merge the harness PR, tell the coordinator; then fix the fuzzer and cross-check
-  findings in a second plans PR, finish the fuzz run, and route its observations.
+- Next step: merge the hardening PR; X145 then closes (rows read the tools; scale cells run
+  under each row's brief).
 
 ## Observations for other rows (not findings: X145 judges nothing)
 
@@ -37,6 +31,42 @@ and file them.
   returns a result with no estimates (`to_frame()` empty, `estimates == {}`), and its
   `summary()` raises `IndexError` (`_summary/_estimates.py:245`). A one-policy effect with no
   reference should refuse or contrast against the natural course.
+
+### Full fuzz run, 12-06 (n = 600, L0, main 7fec4e78; X145 judges nothing)
+
+Totals: 7,200 attempted fits: 856 fit, 6,236 refused, 95 crashed, 1 timeout, 12 skipped after
+a MemoryError. Rerun with `python -m harness fuzz --out <scratch>` for the lines.
+
+- X153: C-TMLE with RR, OR or a counterfactual mean raises a raw `ValueError`
+  (`ctmle.py:4375`, `selection_estimand='ate' is not among the requested estimands`) in both
+  `planned_fits` and `estimate` (93 attempts; already X147-F2).
+- X155: `riesz_tmle` never fits anywhere in the grid. At p = 10 the default dictionary has
+  327,681 columns (1.3M for a dose), refused cleanly at fit time, but `planned_fits` does not
+  refuse (114 plan/fit disagreements). On the longitudinal design it does not reach that guard:
+  `bases.py:1271 terms` enumerates the dictionary and raises `MemoryError` (13.5 GB RSS before
+  the OOM killer ended the first run).
+- X157 and X156: `IncrementalEffect([Incremental(2.0)])` on a point design and
+  `ModifiedTreatmentPolicyEffect` with one shift return results with no estimates; `summary()`
+  raises `IndexError` (`_summary/_estimates.py:245`) and `plot()` `ValueError`
+  (`plotting/_core.py:364`), 14 each. A shift on a binary treatment refuses only after learner
+  work (7), with `planned_fits` not refusing.
+- X158: `DoseResponseCurve` with TMLE returns a result with no estimates in `to_frame()` and
+  writes no support classification record (5 option sets).
+- X150: a cross-fitted continuous outcome refuses for a missing `q_bounds` while
+  `available_methods()` says available (28); same for mediation (X162, 5).
+- X149 or X150: `simultaneous=True` with `repeats=2` refuses only after learner work (7).
+- X162: mediation `to_frame()` names its columns `name`, `estimate`, `std_error` where point
+  results use `estimand`, `psi`, `std_err` (also X148); interventional mediation reads
+  `supported` with no support classification record behind it.
+- X163 and X168: string categorical covariates crash longitudinal and survival study
+  construction (`frames.py:183`; already X163-F1).
+- X182: 44 in-sample fits classify onto a registered row (T01, T06, T08, T25, D07, D10,
+  T-case-control.design-i) while every estimate reads experimental (L0 reads adaptive, so
+  likely the in-sample downgrade, but the record lists no condition). 12 fits have no
+  classification record (dose curve, atmle, mediation).
+- X166: `ipw` and `parametric_gformula` never fit in the grid (each refuses the harness's
+  extra learners: `outcome_learner=` and `pseudo_learner=` have nothing to fit).
+- X153: C-TMLE with `n_bootstrap=20` on the three-arm design passed 120 s at n = 600.
 
 ## Pilot (noise and CatBoost cost)
 
@@ -73,3 +103,18 @@ One dated entry per step, newest last.
   wrappers keep exact-class nuisance readings.
 - 12-06: review 2 of the ladder, fuzzer and cross-check: ladder READY in scope (margin, amplitude
   and resume fixes applied); fuzzer and cross-check NOT READY, marked so in HOWTO.
+- 12-06: harness merged (plans #1387). Fuzzer and cross-check review-2 fixes on the branch:
+  learner drops and one retry when a refusal blames the learner set, `BaseException` timeout,
+  the library's support classification recorded per fit, new listings (available but refused,
+  non-finite estimates, classifier failures, methods never fitted, refusal table), wider grid
+  (CATE, optimal-rule contrast, dose curve, CDE, trial ATE, case-control; bootstrap, linear
+  fluctuation, repeated splits, two jobs). Small run: in-sample case-control TMLE classifies
+  `supported` on T-case-control.design-i while its estimates read experimental (for X182).
+- 12-06: re-review: fuzzer READY, cross-check NOT READY on one join bug (it read the inner
+  engine's classification of a case-control fit, not the outer one that sets the label). Fixed:
+  outermost entry point, retry only on the library's exact misuse texts, first-attempt
+  listings, SE check through `supplies_inference`, missing `--fuzz` raises, fits with no
+  classification listed, tolerant line parsing, `plot` absent recorded as absent.
+- 12-06: full fuzz run. The first attempt was OOM-killed in `riesz_tmle` on the longitudinal case,
+  and a resumed run segfaulted after repeated MemoryErrors; the fuzzer now runs each case in
+  its own process with an address-space cap and records a dead case process. Observations above.
