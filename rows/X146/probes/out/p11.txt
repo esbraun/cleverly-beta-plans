@@ -1,0 +1,15 @@
+[A keep DRTMLE] OK equal=True n_keys=74 kinds=[('gr1', 0), ('gr1', 1), ('gr1', 2), ('gr1', 3), ('gr1', 4), ('gr1', 5)] roundtrip_keys_equal=True
+[A keep AdaptiveIPTW] OK equal=True n_keys=13 kinds=[('propensity', None), ('reduced', 0), ('reduced', 1), ('reduced', 2), ('reduced', 3), ('reduced', 4)] roundtrip_keys_equal=True
+[A keep CTMLE refused] MethodConfigurationError: `keep_learners=True` is not available on CTMLE: its collaborative search fits a treatment mechanism per candidate covariate set on selection splits of its own, which the kept keys and fold labels cannot name. Fit without `keep_learners`; `r | ...<4 lines>...
+[A keep LTMLE] OK equal=True kinds=['censoring', 'outcome', 'pseudo_outcome', 'treatment']
+[B pipeline step seeded] OK 7
+[B explicit seed kept] OK 3
+[B caller object untouched] OK None
+[B global seed does not move a seeded fit] OK psi under two global seeds: 0.06706302399609054 0.06706302399609054 equal=True
+[C clustered GridSearchCV] OK psi=0.0702 n_fit_warnings=1
+    warnings: ['UngroupedResamplingWarning']
+[C clustered HGB early_stopping=True] OK psi=0.0821 n_fit_warnings=1
+    warnings: ['UngroupedResamplingWarning']
+[C clustered LightGBM] OK psi=0.0775 n_fit_warnings=0
+[D 3-arm point treatment] OK {'ate[1.0 vs 0.0]': 0.0405, 'ate[2.0 vs 0.0]': 0.1073, 'ey[0.0]': 0.5146, 'ey[1.0]': 0.5551, 'ey[2.0]': 0.622, 'rr[1.0 vs 0.0]': 1.0787, 'rr[2.0 vs 0.0]': 1.2086, 'or[1.0 vs 0.0]': 1.1768, 'or[2.0 vs 0.0]': 1.5517}
+[D LTMLE treatment+censoring] OK {'ey_regimen[always]': 0.7978, 'ey_regimen[never]': 0.4138, 'ate_regimen[always vs never]': 0.384}

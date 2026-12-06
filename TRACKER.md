@@ -51,6 +51,9 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 3 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X147-F3 | major: a missing numeric cluster id becomes one more cluster (`findings/X147-F3.md`) | fix merged with a regression test (X147 thread) | none |
+| 6 | X146-F1-3, F8-9 | majors (`findings/X146-F*`) | merged, tests | none |
+| 7 | X172-F2 | major: case-control placebo keeps the A-Y link ([finding](external-review/library-audit-2026-12-06/findings/X172-F2.md)). Owner: X172 thread | fix with exact-law witness merged | none |
+| 8 | X172-F1 | major: continuous negative control crashes a classifier fit ([finding](external-review/library-audit-2026-12-06/findings/X172-F1.md)). Owner: X172 thread | preflight refusal or regression learner, merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -132,11 +135,11 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 124 | X143 Sensitivity, balance and refutation at wide p (scaling review 2026-12-03) | priority (Eric 2026-12-03; rank in "Scaling at wide p"); scope `rows/X143/scope.md` from the 2026-12-03 scaling review; assessment and comparison plan not started | none | take the audit's 100k x 100 evidence (`audit-evidence-<ID>.md` from X172, X173, X174, X175, X176, X177, X178, X179, X181) per chokepoint, or start at once with the X145 harness; then confirm at 1M x 500 and write the comparison plan (audit plan section 7) |
 | 125 | X144 Opt-in double cross-fitting for point TMLE: each nuisance on its own split, targeting on a third, roles rotated; other routes refuse; scope `rows/X144/scope.md` | queued: Eric approved 2026-12-04 (decision card in thread "Assess paper for nuisance handling") to start after the no-new-rows pause lifts | none | when rows reopen: read McClean et al. (arXiv 2403.15175) and Newey and Robins (arXiv 1801.09138) first-hand via the local research thread, then the plan |
 | 126 | X145 Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | scale harness and one-step ladder reviewed, plans PR open; fuzzer and cross-check not ready (review 2); `rows/X145/progress.md` | none | merge the harness, then fix the fuzzer and cross-check findings |
-| 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X146/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | audit filed; C6 waits for X145 | none | fixes |
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | audit in progress (thread "Audit Study API and data ingestion"); C1-C5, C7 probed at cleverly-tmle 7fec4e78; findings review clean; F1-F3 in the fix table, minors F4-F11 for a batch PR; scale cells wait on X145 | none | scale cells with the X145 harness and `rows/X136/audit-evidence-X147.md`; F3 fix; minors PR |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | audit phase (thread "Audit result surfaces and saved artifacts"); C1-C5 and C7 done on main 7fec4e78, findings X148-F1 to F9 (8 minor, 1 nit, no blocker or major) | none | scale cells on the X145 harness and `rows/X136/audit-evidence-X148.md`; fuzzer and cross-check readings; findings review; minors PR |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X149/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X150/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | audit phase ("Audit point TMLE core targets"); findings X150-F1 to F6, review clean, no blocker or major | none | C6 on X145 harness; X136 evidence; minors PR |
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X151/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -158,7 +161,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X169/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X170/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X171/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X172/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X175/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -215,7 +218,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-29 18:1x: X2 review 4: amend then implement (1 major: refit floor must read each estimate's df); plan rev 5 adopts all; narrow review 5 next.
 - 2026-11-29 18:3x: X2 review 5: minors only; plan rev 6 folds them in; plan review done, implementation of PR 1 next.
 - 2026-11-29 18:4x: X11 (n2) done: PR 2 limits and `learned-rule-ovb-limits` registration merged as cleverly-tmle #894, PR 3 benchmarks as #904 (which also fixed two failures red on main: the X75 tilt table and the #905 tier list). Row 63 holds only the blocked (b2).
-- 2026-11-29 18:5x: X11 (b2)(1) (learned rules at more than two nodes) claimed by thread "Extend learned rules past two nodes"; row 63 now separates (b2)(1) from (b2)(2), which stays blocked on a source audit.
 - 2026-11-29 21:xx: X2 PR 1 code pushed to cleverly-tmle `claude/project-thread-xe2yph` @ 65fd7a8dc; implementation review next.
 - 2026-11-29 22:xx: X2 implementation review 1 (2 blockers, 4 majors) remediated @ 30e6cdeca; repeat review next.
 - 2026-11-29 23:0x: X54 reopened as row 109 for part (l) (parts (j), (k) closed: cleverly-tmle #921, plans #1077); plan next.
@@ -224,7 +226,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-11-30 01:2x: X6 plan rev 8 (nuisance rule); #897 merged.
 - 2026-11-30 03:2x: X11 row 63 split: (b2)(1) stays row 63 (declared run of `learned-regimen-ltmle-three-node` since 00:55Z after plan rev 9 and two study design reviews, plans #1098); (b2)(2) becomes row 63b, blocked on a source audit.
 - 2026-11-30 12:xx: X99 implementation review 2 (0 blockers, 4 majors) remediated @ df989d8a; plan rev 6.3 records the PR 2 test layout, the shipped Markov window's M16 numbers and the fold-own scaling range. Main's cache-budget census failure (learners/library.py, from #935) reported to the coordinator for X94.
-- 2026-11-30 19:3x: X11 (b2)(1) done: cleverly-tmle #947 merged (main d298e201) with `learned-regimen-ltmle-three-node` and its adaptive arm `learned-regimen-ltmle-three-node-adaptive` registered on G66. Row 63 archived on its own; `rows/X11/` stays for row 63b.
 - 2026-12-01 13:5x: X6 item 63 registered (cleverly-tmle #966); PR F (item 64) open as #967.
 - 2026-12-01 15:5x: X6 PR F merged as cleverly-tmle #967 (item 64 registered); X6 left with (a2) only.
 - 2026-12-02 01:1x: Eric approved the X131 to X133 split; rows 112 to 114 claimed (progress files made) and queued at features rank 19d behind the open rows.
