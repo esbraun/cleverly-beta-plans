@@ -82,10 +82,15 @@ bias in Monte Carlo SE units; the share of replicates labelled `supported`; erro
   records the curve's variance on the giant's rows and on the others (the giant's nuisances are
   trained on few rows when cross-fitted, so its rows' curve is noisier: review 1, B1), and the
   prediction is `sqrt(J/(J-1) * ((1-s)^2 Ng vg + s^2 No vo + No vo) / (Ng vg + No vo))`. It informs
-  the fix design, not the verdict.
+  the fix design, not the verdict. M1 reads primarily on `iid_giant0.9_insample`. The pieces miss a
+  nuisance error shared by all giant rows (one fit on 180 rows when cross-fitted; review 2), so a
+  cross-fitted miss beside an in-sample hit reads "mass mechanism plus a fold-level nuisance
+  component", not a failed mechanism.
 - **Fix-design readings (reported)**: each replicate also records the cluster sums' pieces and a
   leverage-adjusted SE, `sqrt(sum_j S_j^2 / (1 - N_j/n)) / n`; the table gives its coverage and
-  SE ratio per cell. Under iid rows it is unbiased; under `re` it is not, which separates
+  SE ratio per cell. Under iid rows with equal curve variance on every row (in sample) it is unbiased; cross-fitted,
+  the giant's rows carry about 1.45 times the variance, so its expected ratio there is about 0.85;
+  under `re` it is not unbiased, which separates
   "correct the variance" from "refuse or relabel by an effective cluster count".
 
 Designed chances (computed in design review 1). `iid_giant0.9` simulates at coverage about 0.51

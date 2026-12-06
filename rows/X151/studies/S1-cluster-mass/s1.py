@@ -102,7 +102,7 @@ def run(cell, R, out):
                 # pieces of the cluster variance (review 1, B1 and S3)
                 ic = np.asarray(r.influence_curves["ate"], float)
                 cl = d["cl"].to_numpy(); S = np.bincount(cl, weights=ic); Nj = np.bincount(cl)
-                big = Nj == Nj.max()
+                big = Nj == Nj.max()  # every cluster of maximal size: meaningful only in the giant designs
                 row.update(ic_mean=float(ic.mean()), sum_s2=float((S ** 2).sum()), s_largest=float(S[big].sum()),
                            sum_s2_other=float((S[~big] ** 2).sum()),
                            icvar_largest=float(ic[big[cl]].var()), icvar_other=float(ic[~big[cl]].var()) if (~big[cl]).any() else None,
