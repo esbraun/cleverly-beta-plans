@@ -174,7 +174,8 @@ def expand_range(token: str) -> list[str]:
     lo, hi = int(m.group(2)), int(m.group(3))
     if not 0 <= hi - lo <= 100:
         return []
-    return [f"{m.group(1)}{i}" for i in range(lo, hi + 1)]
+    width = len(m.group(2)) if m.group(2).startswith("0") else 0
+    return [f"{m.group(1)}{i:0{width}d}" for i in range(lo, hi + 1)]
 
 
 def live_names(root: Path) -> tuple[set[str], set[str]]:

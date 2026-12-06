@@ -19,13 +19,15 @@ Each finding names the check, what is behind, and what to do:
     that nobody else can see. With ``--local-git`` (the workflow), only files whose content main
     never held and has not changed since count, so copied or superseded work is not flagged.
     A results branch a live plans file names (a brief's template counts) holds row data on
-    purpose; it is flagged only for TRACKER, guide, handoff, progress or plan files main lacks.
+    purpose; it is flagged only for files main lacks outside that data: Markdown notes, code, and
+    anything outside rows/.
 ``unrecorded-branch``
     A cleverly-tmle branch has commits not in ``main``, no open PR, no closed PR ending at its tip,
     and no live plans file names it. Results or code there are invisible to every other thread.
     A branch whose name carries only closed rows' ids (``fix9/...``, ``x70/...``), or, when the name
     carries none (``claude/project-thread-...``), whose own commits' subjects name only closed rows,
-    is left to ``branch-hygiene``; so is one that only archive/ names. A checkpoint branch
+    is left to ``branch-hygiene``; so is one that only archive/ names, unless it carries an open
+    row's id (a reopened row). A checkpoint branch
     (``<run branch>-ckpt``) counts as named when its run branch is.
 ``unrecorded-merge``
     A cleverly-tmle PR merged in the last ``--window-days`` names an open TRACKER row (in its
@@ -442,8 +444,8 @@ class History:
         return cls(touched, deleted, blobs)
 
 
-#: Plans files every session reads, which may not wait on a named results branch.
-STATE_PATH = re.compile(r"^(?:TRACKER\.md|README\.md|guide/|handoffs/|rows/[^/]+/(?:progress|plan)\.md$)")
+#: Row data a named results branch may hold unmerged: any file under rows/ but notes and code.
+DATA_PATH = re.compile(r"^rows/[^/]+/.+(?<!\.md)(?<!\.py)$")
 
 
 class PlansGit:
@@ -468,7 +470,9 @@ class PlansGit:
         overrun its timeout. ``--no-renames`` keeps a rename as a delete plus an add, which is how
         a log limited to one path sees it.
         """
-        args = ["log", ref, "--raw", "--no-abbrev", "--no-renames", "--format=%x00%ct"]
+        # A merge shows its change against the first parent, so a conflict resolution counts.
+        args = ["log", ref, "--raw", "--no-abbrev", "--no-renames", "--diff-merges=first-parent",
+                "--format=%x00%ct"]
         if since is not None:
             args.insert(2, f"--since={since.isoformat()}")
         return History.parse(self.git(*args) or "")
@@ -492,7 +496,7 @@ class PlansGit:
         try:
             out = subprocess.run(["git", "-C", str(self.root), "cat-file", "--batch-check"],
                                  input="".join(f"{ref}:{p}\n" for p in paths), capture_output=True,
-                                 text=True, timeout=60).stdout.splitlines()
+                                 text=True, errors="surrogateescape", timeout=60).stdout.splitlines()
         except (OSError, subprocess.SubprocessError):
             return {}
         return {p: line.split()[0] for p, line in zip(paths, out) if not line.endswith("missing")}
@@ -500,7 +504,7 @@ class PlansGit:
     def git(self, *args: str) -> str | None:
         try:
             out = subprocess.run(["git", "-C", str(self.root), "-c", "core.quotepath=off", *args],
-                                 capture_output=True, text=True, timeout=60)
+                                 capture_output=True, text=True, errors="surrogateescape", timeout=60)
         except (OSError, subprocess.SubprocessError):
             return None
         return out.stdout.strip() if out.returncode == 0 else None
@@ -561,8 +565,6 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
         base = name.removesuffix("-ckpt")
         if label == "tmle" and ({name, base} & names or any(name.startswith(p) for p in prefixes)):
             continue
-        if label == "tmle" and {name, base} & archived_names:
-            continue  # only a closed row's record names it: branch-hygiene removes it
         local = label == "plans" and plans_git is not None
         date = (repo.pushed.get(name) or plans_git.tip_time(name)) if local else None
         date = date or repo.tip_date(name)
@@ -574,7 +576,9 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
         if label == "tmle":
             # The name's row ids, else those of its own commits' subjects (a project-thread branch).
             carried = branch_row_ids(name) or repo.subject_ids(name)
-            if carried & closed_ids and not carried & open_norm:
+            if carried & open_norm:
+                pass  # an open row's branch (a reopened row's old branch too) must be named
+            elif carried & closed_ids or {name, base} & archived_names:
                 continue  # a closed row's leftover: branch-hygiene removes it
         if label == "plans":
             paths = plans_git.unlanded(name, now - window) if plans_git else None
@@ -582,8 +586,8 @@ def branch_findings(repo: Repo, label: str, now: dt.datetime, grace: dt.timedelt
                 continue
             if paths and (name in names or any(name.startswith(p) for p in prefixes)):
                 # A results branch a brief or progress note names holds the row's data on purpose
-                # (guide/process.md); only state every session reads must still merge.
-                paths = [p for p in paths if STATE_PATH.match(p)]
+                # (guide/process.md); notes (Markdown) and tools on it must still merge.
+                paths = [p for p in paths if not DATA_PATH.match(p)]
                 if not paths:
                     continue
             what = (f"{len(paths)} file(s) newer than main ({', '.join(paths[:4])}"
