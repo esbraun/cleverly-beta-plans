@@ -68,3 +68,10 @@ stated margins of at least 3 MC SE on both sides, the decision rule including bo
 moves the exact design to X145, which builds the check once for every row and has it
 statistically reviewed before use. Reviews 2 to 7's design (opposite-direction arm perturbation,
 200 replicates, fail line -0.6) is recorded in C2 as X145's starting design.
+
+## Review 8 (narrow, rev 8 `95a36e7`)
+
+Verdict: implement. M1, M2 and review 7's minors resolved; the opposite-direction perturbation
+also removes a first-order cancellation of the plug-in ATE bias. Two minors folded in: a control
+slope inside the band is inconclusive; X145 asserts the perturbation's weighted mean is nonzero.
+The review loop ends here.

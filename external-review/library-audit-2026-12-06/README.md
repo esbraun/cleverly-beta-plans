@@ -74,10 +74,11 @@ row.
   the clever covariate) must leave a first-order difference and fail; the margins between the
   fail line and both the expected and the control slopes are stated and are at least 3 Monte
   Carlo SE; a control that passes invalidates the harness, a clear real failure stays a failure,
-  and a result inside the band is inconclusive, never a pass. Starting design from plan reviews 2
+  and a real or control slope inside the band is inconclusive, never a pass. Starting design from plan reviews 2
   to 7: both oracle nuisances perturbed by a fixed smooth function times n^-0.4 on the link scale,
   the outcome perturbation in opposite directions in the two arms (so the flipped control's
-  first-order difference cannot cancel), amplitude about 3 one-step SE of plug-in bias at
+  first-order difference cannot cancel; X145 asserts the perturbation has a nonzero weighted
+  mean, so the plug-in ATE bias is not zero by construction), amplitude about 3 one-step SE of plug-in bias at
   n = 64k; ladder 1k, 4k, 16k, 64k with 200 replicates; the slope of log median
   |TMLE - one-step| against log n, bootstrap SE over replicates, fail line -0.6 (expected -0.8
   or steeper; controls about -0.4); the same bounded propensity in both estimators. With L0 or
