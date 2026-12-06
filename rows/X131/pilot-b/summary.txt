@@ -1,0 +1,7 @@
+fC.jsonl 129 surv-global:0.000 surv-hgb:0.008 surv-lin:0.016 hgb_t mean -0.37 sd 0.95 cens-global:0.000 cens-hgb:0.023 cens-lin:0.023 hgb_t mean -0.17 sd 0.97
+fCINT055.jsonl 34 surv-global:0.059 surv-hgb:0.029 surv-lin:0.000 hgb_t mean -0.14 sd 1.08 cens-global:0.029 cens-hgb:0.941 cens-lin:0.029 hgb_t mean 3.31 sd 1.07
+fCINT07.jsonl 37 surv-global:0.027 surv-hgb:0.027 surv-lin:0.000 hgb_t mean -0.11 sd 0.93 cens-global:0.000 cens-hgb:1.000 cens-lin:0.000 hgb_t mean 5.51 sd 0.74
+fINT.jsonl 53 surv-global:0.000 surv-hgb:1.000 surv-lin:0.000 hgb_t mean 8.23 sd 0.77 cens-global:0.000 cens-hgb:0.057 cens-lin:0.000 hgb_t mean -0.01 sd 1.04
+mC.jsonl 40 surv-global:0.050 surv-hgb:0.050 surv-lin:0.025 hgb_t mean 0.10 sd 1.07 cens-global:0.075 cens-hgb:0.075 cens-lin:0.025 hgb_t mean -0.02 sd 0.87
+oC1.jsonl 200 surv-global:0.045 surv-hgb:0.055 surv-lin:0.070 hgb_t mean -0.02 sd 1.05 cens-global:0.055 cens-hgb:0.050 cens-lin:0.080 hgb_t mean -0.05 sd 1.04
+oC2.jsonl 200 surv-global:0.055 surv-hgb:0.045 surv-lin:0.040 hgb_t mean 0.07 sd 1.02 cens-global:0.070 cens-hgb:0.050 cens-lin:0.035 hgb_t mean 0.10 sd 1.00
