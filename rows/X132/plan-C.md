@@ -538,6 +538,22 @@ The X130 `learner-assessment-families` study's slope cells of laws S (mediation)
 targeted regeneration Part B gave law L1 (`tests/studies/evidence/family_regen.py`, which says
 those laws keep their slopes until Part C), before the families PR merges.
 
+That module gains stages. Stage B is Part B's rerun as installed. Stage C reruns from stage B's
+installed composite, which its plan (`tests/canonical/family-regen-plan-C.json`) pins by
+manifest digest, by stage B's composite entry and by its rows' digest; it refuses any other
+baseline. It selects the 1,200 `history` keys of pipelines P-ok-M, P-hSL, P-hdrop (law S) and
+P-ok-CS, P-gSL-CS, P-gdrop-CS (law CS); the moved cells are their `__slope` cells; the
+witnesses (99 keys) follow the stage B rule and now include law L1's replaced keys, which must
+replay stage B's rows. Recomputed printed columns: `c_m1_slope_rate_hdrop`, `c_m1_h_error`,
+`c_m1_pseudo`, `c_m1_ok_count`, `c_s1_slope_rate_gdrop`, `c_s1_errors`, `c_s1_ok_count`,
+`labels`, `family`, `rules`; of those, the slope and pseudo-slope flag rates may move. The
+replay, the old-family flag check (old family: the slopes alone, as neither law had members
+before Part C) and the splice are stage B's. The manifest moves stage B's composite entry to
+`composite_history` and names stage C's record (`family_regen/record-C.json`) and sidecar
+(`family_regen/slope-readings-C.parquet`); `validate` checks every installed stage and the
+chain. The run waits for P0-C's decisions, since the compatibility member's reference decides
+whether it counts in the mediation family.
+
 Part C's code builds on Part B's branch (the ratio form and the cumulative member). It ships after
 Part B merges, in two PRs: families (2.1-2.5, 2.7), then designs (2.6). The designs need their own
 variance work and pilot cells. Plan review comes first (Opus medium), then implementation, P0-C,
