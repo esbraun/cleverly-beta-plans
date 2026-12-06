@@ -1,0 +1,316 @@
+# X151-F1 plan review 2 (Rev 2 of `rows/X151/fixes/F1/plan.md`)
+
+Reviewer: Opus, 2026-12-06, against cleverly-tmle `7fec4e78`. HEAD is now `2c27ad58`; the three
+commits since then are X151-F2 replicate refusals and touch no file this plan cites by line. Probes
+(numpy only, no library fits) are in
+`/tmp/claude-0/-home-user/5d78978c-bf90-59b0-8c0b-48f3b41d6ff6/scratchpad/scr/`: `cand.py` rerun at
+R = 4,000, `extra.py`, `rawmut.py`, `wmut.py`, `karm.py` and `sattchk.py`.
+
+## Verdict: approve with fixes
+
+Rev 2 answers review 1 properly. The theory section is now correct and honest about what is exact
+and what is convention. (E1), (E2) and the (E4) closed form check out (derivations below). The
+candidate family covers the review's alternatives, and the selection rule is fixed in advance and
+applied by code. I reran the oracle screen and it reproduces the plan's pilot table exactly.
+
+Four problems in D1 and the registered study need fixing before D1 runs, because section 4 fixes
+the family and the rule "before any run":
+
+- the declared family is likely to leave D1 with no candidate that passes (finding 1);
+- two of the four mutation controls cannot fire as specified (finding 2);
+- the LTMLE floors contradict G2 (finding 3);
+- the D1 and registered thresholds disagree (finding 4).
+
+Each is a text change to sections 3, 4 and 8, with no change of direction. The rev 3 narrow review
+should confirm them. No floor is lowered, apart from the half-cluster slack of rounding (finding 8).
+Nothing in the row is deferred that should be fixed inside it.
+
+## Check 1: review 1 findings
+
+| id | status | evidence |
+| --- | --- | --- |
+| B1 (`J*(0)` optimistic, no correlated law) | partly | Krho, KA, KP and Karm are in the family, and the `ct`, `ctk` and `cv` laws are added. But the strongest curve correlation D1 draws is an ICC of about 0.1 (`ct`). The screen puts the leading candidate's thinnest margin at ICC 0.2: V3/K0 covers 0.936 at fewlarge, `re` 0.2. D1 cannot see that edge (finding 5). |
+| B2 (`sum w` vs `sum w^2`) | resolved in the rule | Every proxy uses `q_g`. I checked the B2 design by hand: K0 3.9, `sum w` 59.7. The study mutation for it cannot fire (finding 2). |
+| B3 (variance bias near the floor) | resolved | (E1) anchors section 2. V1 to V3 each equal today's variance at equal masses. The screen's near-floor cells read 1.00 to 1.06. |
+| B4 (theorem vs convention) | resolved | (E1) to (E4) are exact. Conventions (i) to (iv) are labelled, and Hansen and Lee are cited for necessity only. Wording nits are in finding 10. |
+| M1 (arm masses, att, follower) | resolved in the design, at risk in execution | Karm, KP, `ctk` and `att` concentration are in. The debiased Karm and KP are noisy enough to fail rule 1 (finding 1). |
+| M2 (gate sites, structural counts) | resolved | I spot-checked `tmle.py:1429`, `:7766`, `:9319`, `results.py:250`, `exposure_ranking.py:1016`, `multiplier.py:218` and `balance.py:996` at `7fec4e78`, and each matches. The structural counts stay raw, and `floor_count` becomes a float. |
+| M3 (study not ready) | mostly resolved | The laws, weighted, few-treated, JK1, LTMLE and random-size cells are in, with R, per-replicate reading, specificity gates and four mutations. The gaps are in findings 2 to 7. |
+| M4 (replicate df) | resolved | Survey's df is kept, and `concentrated_psu_plugin` is added. The text about its floor is inaccurate (finding 9). |
+| M5 (inventory) | resolved | Section 9 covers the grid keys, unit tests and doctests, the replicate studies, the `K` distributions and the band losses. |
+| M6 (fold df) | resolved | `min(J - V, K - 2)`, withholding below 3, and a test of `3 <= K <= V`. |
+| Minors and nits | resolved | `K` printed at `:.1f`, the df in [1, 2) stated, caching, `IW_MIN_CLUSTERS`, "unstructured", rho = 0.10. |
+| Process | not followed | process.md "Revising a plan" puts the adopted/rejected table at the end of the review file it answers, with the section changed for each item. Rev 2 puts a "Review 1 disposition" section in the plan, and `plan-review-1.md` has no table (finding 12). |
+
+## Check 2: statistics
+
+- **(E1) is correct.** `S_hat_g = A_g - s_g sum_h A_h` holds exactly for a ratio of totals, because
+  `psi_hat - psi = sum A / M`. With independent mean-zero `A_g`:
+
+  `E S_hat_g^2 = v_g - 2 s_g Cov(A_g, sum A) + s_g^2 V = v_g (1 - 2 s_g) + s_g^2 V`.
+
+  Summing over clusters gives `V (1 - 2 sum s t + sum s^2)`. At equal masses that is
+  `V (1 - 1/J)`, and with `t = s` it is `V (1 - 1/J*)`. The SE ratios 0.954 (giant0.3) and 0.866
+  (giant0.5) follow.
+- **(E2) is correct.** For a ratio of totals:
+
+  `psi_(g) - psi_hat = (sum A - A_g)/(M - m_g) - sum A / M = -S_hat_g / (M (1 - s_g))`.
+
+  So V3 is exactly MNW eq. (18), which is centred at `beta_hat` (mnw l.649-652). Under `t = s`:
+  - `E V3 = V (J-1)/J sum s/(1-s)`. This is at least `V`, because `s/(1-s)` is convex, so
+    `sum >= J/(J-1)`.
+  - `E V2 = V` exactly.
+
+  For an intercept-only model, MNW's `M_gg^{-1/2}` and `M_gg^{-1}` reduce to the scalars
+  `(1-s)^{-1/2}` and `(1-s)^{-1}` on the cluster sum (mnw l.308-327), so V2 and V3 are CV2 and
+  CV3. Two caveats:
+  1. "Exact delete-one-cluster jackknife" holds for the *linearised* ratio `sum phi / sum c` with
+     the curve held fixed. It is not the library's refit jackknife (`cluster_jackknife`). The plan
+     says "of the ratio" and the section 7 test reads it that way, which is right. The docs should
+     keep that qualifier.
+  2. V1's table entry "(E1) exact under independent rows" overstates it. V1 plugs in `t_hat` from
+     curve squares. Under within-cluster correlation, `Q_g` is not `v_g`, so V1 corrects with the
+     wrong `t`. V1 is a plug-in of an exact identity, not exact itself.
+- **(E4) is correct.** The CSS `G*` is the Satterthwaite df of the uncentred `sum S_g^2`.
+  `B_gh = Cov(S_hat_g, S_hat_h)` as written. The `O(J)` closed form `screen/cand.py: satt`
+  matches the `J x J` computation to a relative error of 5e-15 on 200 random designs
+  (`sattchk.py`). The df is exactly `J - 1` at equal masses.
+- **Conventions vs theorems.** They are now clearly separated. Rev 2's own new reading is also a
+  convention and is labelled: K0 is `G*(0)`, the optimistic end, and safety under correlation is
+  carried by V3's conservativeness (screen: fewlarge at `re` 0.2 covers 0.936 only because V3
+  reads 1.04). Section 2 should say so in one sentence, because it is the reason V3 wins.
+- **`t(K-2)`, real df, `round(K)` at the gates.**
+  - The interval width is continuous in `K` across a floor, because the df is continuous. Only the
+    label jumps.
+  - At 40 the width jumps by 3% (`t(38)` to normal), as it does today at `J = 40`.
+  - Gaming: `K` cannot be inflated by padding with tiny clusters, which gamed `J`. That is an
+    improvement.
+  - `round()` needs a definition (finding 8).
+
+## Check 3: selection rule
+
+- **Fixed in advance and applied by code, but not pinned.** Commit `d1_select.py`, the cell list
+  and the candidate list before the first D1 replicate, and record the commit in rev 3. Selecting
+  the maximum score among 30 candidates is exposed to the winner's curse. The fresh-seed
+  registered study is the right protection, provided its gates are at least as strict as D1's
+  (finding 4).
+- **"Coverage over supported replicates" is the right estimand.** It is what a user who sees
+  `supported` gets.
+  - For design-only proxies (K0, KA, Karm) the label is a function of the design, so the
+    conditioning only mixes designs.
+  - For Krho and KP the label is correlated with the statistic, and conditioning measures that
+    correlation honestly.
+  - Two weaknesses: pooling the supported replicates of a random-size cell dilutes the region near
+    the floor, where a candidate fails (finding 6). And the 200-replicate threshold lets through a
+    cell supported in up to 10% of draws with any coverage. Lower it to 100, or also read the
+    supported replicates pooled across cells by `round(K)` band.
+- **Hard rules.** Rule 1's 95% is adequate as a usability rule, but it conflicts with G3's 99%
+  (finding 4). Rule 2 is calibrated as stated: I computed exact Clopper-Pearson power at R = 2,000
+  of 0.947 at a true 0.91, 0.51 at 0.92 and 0.005 at 0.935. It is therefore a filter for clearly
+  unsafe cells (true coverage about 0.92 or less). That is acceptable for a screen, but it is
+  weaker than the registered band (finding 4).
+- **Rule 3's score is noisy.** At R = 2,000 a perfectly calibrated cell's SE-ratio interval lies
+  in the band with probability about 0.90. Score differences of one or two cells between
+  candidates with different variances are therefore noise. Declare that score differences of 2 or
+  fewer are ties, so rule 4 decides on substance.
+
+## Findings
+
+1. **Major: section 3 (family), section 4 rule 1, section 12 Q1. The declared family predictably
+   leaves no candidate passing rules 1 and 2.**
+   - Rule 2 fails for every arm-blind proxy (K0, KA, Krho) on the `ctk` cells. In the screen,
+     V3/K0 covers 0.889 at 6 of 100 treated clusters.
+   - Rule 1 fails for both arm-aware proxies at the floor cells. The plan's own `noise2.py` gives
+     KP a 10% to 14% flip at J = 9 and 10. `karm.py` gives the debiased Karm, capped at `J`, a
+     10% to 12% flip at J = 9 and 10 with 10 rows (2% at 20 rows).
+   - The screen's 0-unsafe winner (V3, per-arm K0) never met row-level treatment, as the plan
+     notes.
+   - So D1 most likely ends in "returns to plan review", which costs a round.
+
+   Fix: add Q1's own fallback to the family now, as a deterministic arm-aware candidate:
+   `Kcarry = min(K, number of clusters carrying positive mass of each arm the curve reads)`, for
+   each K proxy. It equals `J` under row-level assignment and `k` under `ctk`, so it passes rule 1
+   by construction. Also add a variant that applies Karm only when assignment is constant within
+   clusters. State in section 12 what happens to `att` concentration (all clusters carry treated
+   mass, so Kcarry does not see it). Declaring this before D1 turns Q1 from a post-hoc status into
+   a pre-registered candidate.
+
+2. **Major: section 8 G4 and section 7. Two mutation controls cannot show their failure as
+   specified, and one power is computed for the wrong quantity.** A mutation swaps one component
+   and keeps the chosen V3.
+   - **Raw `J` for `K`, V3 kept:** the oracle covers 0.928 at giant0.5 iid, 0.917 at giant0.7 and
+     0.918 at giant0.9 (`rawmut.py`). The exact power at R = 1,000 is 0.04 at 0.928 and 0.30 at
+     0.918. The cited "S1's giant0.5 at 0.890, power about 0.98" is today's rule, V0 with raw `J`,
+     not this mutation. Only fewlarge at `re` 0.2 (0.903, power 0.87) comes close.
+   - **`sum w` for `sum w^2`, V3 kept:** on the B2 design the mutated rule covers 0.95 (iid) and
+     0.94 (`re` 0.05), and with weight 30 it covers 0.967 (`wmut.py`). V3 already handles the
+     leverage, so the B2 change governs the df, not safety. On that design K0 gives `t(1.9)` and
+     coverage 1.00.
+
+   Fix:
+   - Read mutations on the R = 3,600 calibration fits (they are alternative readings of the same
+     fits).
+   - Declare a witness cell for each mutation and its power from D1, and require at least 0.90.
+   - For the raw-`J` mutation, use a correlated unequal design (fewlarge or giant0.3 under `ct`).
+   - Where no study cell can make a mutation fail on coverage, keep it as an exact unit witness
+     (section 7 already has one) and say in the declaration why the study reading is
+     calibration-neutral.
+   - Restate B2's justification: correct df and labelling, not coverage.
+
+3. **Major: sections 1, 4 and 8 G2. The floors below 9 make `round(K) >= floor` read `supported`
+   at giant0.5.** The fit-family floors are 4 (`ltmle_cross_fitted`), 6 (`ltmle_in_sample`), 8
+   (`tmle_fold_evaluated`) and 9 (`tmle_in_sample` and `tmle_stacked`) (`_inference_status.py`
+   `CLUSTER_INTERVAL_FLOORS`).
+   - The D1 LTMLE cells include giant0.5, where K = 4.0, so the cross-fitted LTMLE reads
+     `supported`. That contradicts G2 ("giant0.5 ... not `supported` in at least 99%").
+   - In the oracle, V3 with `t(2)` covers 0.998 to 1.000 there, even under `re` 0.2 (`extra.py`).
+     So this may be safe, but it is unmeasured, and it rests on convention (i) at a 50% cluster.
+
+   Fix:
+   - State G2 per floor family.
+   - Add an LTMLE cell at `K` just above 4 under a correlated law.
+   - Say explicitly whether a floor below 9 may carry `supported` at a dominant cluster, or add a
+     largest-share condition. The finding's disposition asked for a condition on the largest
+     share. `K0 >= f` implies `s_max <= f^(-1/2)` (0.5 at f = 4), so state that.
+
+4. **Major: sections 4 and 8. D1's thresholds are weaker than or inconsistent with the registered
+   gates.**
+   - (a) Rule 2 rejects only an SE-ratio upper bound below 0.93. G1 and studies.md "Red cells"
+     keep the full band on the anti-conservative side, which needs a lower bound of 0.93 or more.
+     D1 can therefore select a candidate whose cells sit at a true SE ratio of 0.94 to 0.96, and
+     that candidate then fails registration with high probability. Add a hard or tie-break
+     condition: the point SE ratio is at least 0.96 on every fixed-size supported cell, or the
+     predicted pass probability at R = 3,600 is at least 0.9.
+   - (b) Rule 1 accepts a 5% label flip at the floor cells, while G3 requires at least 99% at fixed
+     sizes, and G0 requires "every replicate". A candidate with a 3% flip passes D1 and fails G3
+     with certainty. Use one threshold.
+   - (c) G1's coverage clause is implicit. State the band test in full: SE-ratio interval, coverage
+     floor 0.92, and the conservative and finite-sample readings as studies.md words them.
+
+5. **Medium: section 4, laws. D1 lacks the correlated-curve level at which the candidates
+   differ.**
+   - The screen separates them at ICC 0.2: V3/K0 at fewlarge covers 0.936, and V1/K0 and V2/K0 are
+     unsafe.
+   - D1's strongest law is `ct`, with a curve ICC of about 0.1. `re` gives about 0 for the ATE and
+     0.04 for EY1.
+   - Fix: add a `ct` variant with a larger random intercept (curve ICC 0.2 to 0.3) on fewlarge,
+     giant0.3 and lognormal J = 30. This is three or four cells, about 0.6 core-hours.
+
+6. **Medium: section 8 Sizing and G1. Random-size cells are neither sized nor read correctly.**
+   - (a) The 0.998 and 0.97 figures assume 3,600 readable replicates. Read "on supported
+     replicates when at least 1,000", a cell's pass probability at ratio 1 is 0.95 at 2,340
+     supported replicates (a 0.65 share, as the screen gives for lognormal sigma 1.5) and 0.32 at
+     1,000. State each random-size cell's expected supported count and pass probability, or size
+     its R from the share.
+   - (b) Pooled `mean(se)/sd(est)` over replicates with different designs is biased below 1 even
+     when every replicate is calibrated: the variance moves with `sum s^2`, sharply under `re`.
+     Read random-size cells by coverage and the SD of the studentised statistic, or by the
+     per-replicate ratio of the variance to its law value. Do not use the pooled ratio.
+   - (c) "12 cells" does not match G1's "every fixed-size supported cell" times 3 estimands.
+     Counted from section 4, that is about 18 fits and 40 or more estimand readings. Their family
+     pass probability is about 0.998^36 = 0.93 if independent, below studies.md's 0.95. The
+     estimands of one fit are positively correlated, which helps, but compute the family
+     probability with the real count.
+   - (d) Define the SE ratio: `sqrt(mean se^2)/sd`, as the screen uses, or `mean(se)/sd`. At J = 9
+     the latter is about 0.97 at truth.
+
+7. **Medium: section 8, conservative reading.** studies.md requires the declaration to state how
+   often its R reads a true ratio of 1.10 as conservative. At R = 3,600 that is 0.56. It also
+   needs the designed chance of each reading. With V3 the true ratios run from 1.03 to 1.06, so
+   whether a cell publishes "calibrated" or "conservative" is close to a coin flip for ratios near
+   1.035. Say that both readings are acceptable outcomes and how the docs word a mixed table.
+
+8. **Minor: section 2 convention (iii), section 5. Rounding.**
+   - Python's and numpy's `round` are banker's rounding: `round(8.5) == 8` but `round(9.5) == 10`.
+     Use `floor(K + 0.5)` and test it.
+   - `round(K) >= f` is `K >= f - 0.5`, a half-cluster slack on every floor for unequal designs,
+     and no equal-size floor study measures it. It is labelled a convention, which is
+     acceptable. Add a fixed unequal design with `K` in [8.5, 9) to D1 and G1, so the slack is
+     measured rather than only declared.
+
+9. **Minor: section 6.** "The count below which no registered study certifies an equal-size fit"
+   (10 point, 20 longitudinal) is wrong: the registered floors are 4, 6, 8 and 9. Either use the
+   fit's own `cluster_interval_floor`, or call 10 and 20 the default floors, which is what they
+   are, and justify why replicate fits take the default.
+
+10. **Minor: section 2.**
+    - (E4) and convention (ii): "for the IK form `K = df_S + 1`, which is exactly `J - 2` at equal
+      masses". It is `K` that equals `J`, so `K - 2` equals `J - 2`. Reword.
+    - V1's "exact" (check 2).
+    - Section 5 should define the centring of `S_hat`. Today's `influence_variance` subtracts the
+      mean cluster sum (`np.var(ddof=1)`), while V1 to V3 as written assume `sum S_hat = 0`. On a
+      cross-fitted curve that does not sum to exactly zero, "equals today's to 1e-12 at equal
+      masses" needs the mass-proportional re-centring `S_hat_g - s_g sum S_hat`, which reduces to
+      today's de-meaning at equal masses.
+
+11. **Minor: section 4, cost.** The 46 cells include 6 LTMLE and JK1 cells, so the fits are
+    80,000 point and 12,000 LTMLE/JK1, not "92,000 point and 8,000". At the stated rates that is
+    4.9 + 2.2 = 7.1 core-hours, so the conclusion stands. The JK1 linearised variance needs no
+    refits, so treating a JK1 fit as one fit is right. With finding 5's cells, about 8 core-hours.
+    The registered study's "about 6" is consistent: 73,200 point fits and 4,000 others give about
+    5.2 core-hours.
+
+12. **Minor (process): "Review 1 disposition".** Move it to an adopted/rejected table at the end of
+    `plan-review-1.md`, with the section changed for each item (process.md, "What changed and
+    why"), and delete it from the plan.
+
+## Check 5: the unresolved items and Eric
+
+I read the four as the plan's Q1 and Q2 and section 1's two support losses, plus the replicate
+status floor.
+
+- **Q1 (few treated clusters).** The direction is right ("do not weaken the rule"). Pre-register
+  it as a candidate (finding 1) rather than invent it after D1. It adds a new non-`supported`
+  status, which is a user-visible change: **Eric**.
+- **Q2 (V3 conservative, up to about 10%).** This is within studies.md's conservative-reading
+  policy (Eric, 2026-11-29). The bound checks out. Under `t = s`, `K >= 9.5` gives at most a
+  7.5% SE inflation, while giant0.5, at 22%, is withheld at floors of 9 and above but not at the
+  LTMLE floor of 4 (finding 3). It creates many owner rows. Tell Eric, but no new decision is
+  needed.
+- **J = 9 to 11 uniform-size designs losing `supported`** (`few-cluster-point-estimands`
+  measured them as passing at raw `J`). This removes support that has direct registered evidence,
+  on a convention. It is defensible for one uniform rule, but it is a user-visible support
+  reduction against evidence: **Eric**. An alternative to put to him: keep the measured designs'
+  label through the uniform rule only if D1 shows them calibrated under the chosen `K`.
+- **`simultaneous_bands()` refused at `round(K) < 40`** (50 geometric clusters, 200 lognormal
+  sigma 1.5 hospitals). It is user-visible and convention-based (the 40 was measured at equal
+  sizes): **Eric**, or at least a stated line in the PR for his merge review.
+- **`concentrated_psu_plugin` floor.** A convention (finding 9). It only labels; it needs no
+  decision.
+
+## Check 6: floors and deferrals
+
+- No floor or threshold value moves.
+- The rounding slack (finding 8) is a 0.5-cluster relaxation. It is labelled, but should be
+  measured.
+- D1's lenient safety rule is a selection filter, not a gate, but it should not be looser than the
+  gate it feeds (finding 4a).
+- "Random-size cells ... else reported" could leave the realistic designs ungated. Finding 6
+  sizes them instead.
+- Nothing that belongs to this row is deferred: wild bootstrap and multi-way clustering are
+  rightly out of scope, and X151-F2 is a separate fix.
+
+## Check 7: screen spot-check
+
+I ran `cand.py 4000` (107 s) and `rank.py`, and the table reproduces exactly:
+
+| candidate | unsafe cells | supported and calibrated |
+| --- | --- | --- |
+| today | 13 | 15 |
+| V1/K0 | 5 | 18 |
+| V2/K0 | 5 | 18 |
+| V1/Krho/IK | 4 | 12 |
+| V1/KA | 3 | 11 |
+| V3/K0 | 3 | 20 |
+| V3/per-arm | 0 | 20 |
+
+The pilot's notes also check out: giant0.1 iid is supported in 0.57 under Krho, and lognormal J = 30
+in 0.07 under KA. `noise2.py` reproduces the 10% to 21% KP flip.
+
+The screen ranks also show what the plan's table omits:
+
+- plug-in proxies with rho (P3_r, P4_r) also reach 0 unsafe cells, with 11 or 12 cells supported
+  and calibrated;
+- the screen's "calibrated" counts read coverage only, not the SE ratio;
+- the screen's per-arm proxy equals K0 in every row-level cell, so it never tested Karm's noise
+  (finding 1).
