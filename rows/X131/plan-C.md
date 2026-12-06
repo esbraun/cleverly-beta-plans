@@ -1,7 +1,7 @@
 # X131 plan, Part C: calibration of the longitudinal and continuous-time longitudinal hazards
 
-Rev 2, 2026-12-06 (rev 2: plan review 1, `plan-C-review.md`, all findings adopted; the table at the
-end of the review file maps each one)
+Rev 3, 2026-12-06 (rev 2: plan review 1, `plan-C-review.md`; rev 3: plan review 2,
+`plan-C-review-2.md`; every finding adopted, the tables at the end of each review file map them)
 
 Code anchors are at cleverly-tmle main `7fec4e78` (the longitudinal files are unchanged at
 `4e179ed7`). Scope: `rows/X131/scope.md`, Part C. Part A (`rows/X131/plan.md`, merged in #991 and
@@ -116,9 +116,13 @@ So the unit's contribution `c` is Part A's interval with `before = Π_{r < s}(1 
   trained on the clock's own at-risk set, and out of fold.
 
 The global reading therefore sees errors that no filtration can explain: a wrong time shape, a
-wrong functional form in a covariate the model does read, a wrong link. It is blind to an
-omitted covariate (after baseline or not) and to the failure of coarsening at random. The
-per-step test (section 2.3) is the instrument for omissions.
+wrong functional form in a covariate the model does read, a wrong link, and a history window that
+forgets older history the law reads (`markov_order=`, the continuous-time window `x_k`, the frozen
+window past the cap). A window is not a filtration, since the steps' conditioning sets are not
+nested: review 2's run V3 rejects at 1.00 a fit exact given `(W, A, L_k)` on a law that also reads
+`L_{k−1}`. It is blind to a covariate omitted **at every step**, which leaves a nested coarser
+filtration (0.07 in the same run), and to the failure of coarsening at random. The per-step test
+(section 2.3) is the instrument for omissions.
 
 ### 2.2 The `longitudinal` clocks
 
@@ -178,11 +182,21 @@ the default regressor (Part B's `HistGradientBoostingRegressor`). On the test ha
 `E[f_i | training half] = 0` under the null, the `f_i` are i.i.d. given the training half, and
 Part B's argument holds.
 
-`H_s` is the history the estimator could read, not only what the fitted model reads: on
-`longitudinal`, the node's full design (`W`, `L̄_t`, `Ā_t`, and `A_t` for the censoring clock),
-ignoring `markov_order=`; on `continuous_longitudinal`, the window `x_k` (the fit's history
-restriction is a model restriction the test does not go beyond, and the caveat says so). An
-omission outside `H_s` stays invisible.
+**Regressors, one rule for both families.** `H_s` is the full observed history at the step, not
+only what the fitted model reads: `W`, every earlier and current `L`, every earlier and current
+`A` (both clocks read `A_t`, decided before `C_t` and `Y_t`), the step index, and on
+`continuous_longitudinal` the step's time `s_k`, up to the cap's `K*` visits. So the test can see
+a `markov_order=` restriction and the continuous-time window restriction, on which that fit's
+identification rests (a rejection there says the window is too short, which the reading's text
+names). **Layout:** one pooled regression over the at-risk unit-steps, with the columns of a
+history not yet measured at that step set to missing (NaN); the default regressor takes missing
+values natively. A user regressor that refuses NaN on a design with missing columns is refused
+before fitting, with that reason. A declared censoring node's rows are not at-risk rows of the
+censoring clock's design.
+
+**Weights.** Observation weights are one value per unit by construction (`data.py:662-663`). The
+regression is unweighted; the test studentizes `ω_i f_i`, which has mean zero for weights fixed
+at baseline, and the global Wald reads `ω_i Σ_g (c_ig − w)` with the weighted covariance.
 
 **Unit sums.** Within a unit, `E[e_is e_is' ĥ ĥ'] = 0` for `s < s'` (the later residual has mean zero
 given `F_s'`, which fixes the earlier terms), so a row-studentized test is also asymptotically
@@ -201,14 +215,21 @@ first step reads the same baseline regressors, and its later steps add the histo
 
 Out of fold the hazards are fixed functions of each unit's past given the training folds, so
 sections 2.1 and 2.3 hold for the fitted ones as a hypothesis. In sample both readings are
-withheld, as Part A's is. The readings read the initial hazards, not the targeted ones clipped by
+withheld, as Part A's is. As in Part B (its section 2.4, item 1), a correct out-of-fold fit makes
+both tests conservative: review 2's run V2 reads 0.000 to 0.020 per step and 0.013 to 0.018
+globally. A fitted size cell therefore cannot show an anti-conservative statistic; the oracle
+cells LO1 and CO1 are the binding size checks. A fold whose training rows hold no censoring
+predicts retention 1 (`sequential.py:1683`, `:1691`, `:1717`); a held-out unit censored there fires
+at hazard 0, a real misfit, and the reading's text names it. The readings read the initial hazards, not the targeted ones clipped by
 `alpha=` or `node_bounds=`. A hazard of 0 or 1 is read as it is.
 
 ### 2.5 The `continuous_longitudinal` clocks and tie rules
 
 The steps are the fit's grid times up to the last target time. The jumps are the fitted
-`dΛ̂(u | window)` of each process, combined for the survival clock as the fit combines and bounds
-the death jumps (`jump_bound_share`); the product is `Π(1 − dΛ̂)`, as the fit uses. The fit's
+`dΛ̂(u | window)` of each process, each bounded as the fit bounds that process: the combined death
+jumps (`jump_bound_share`), the censoring jumps clipped to `[0, 1]`
+(`_longitudinal_stream.retained`, `survival/longitudinal.py:1082`), the visit jumps at their own
+bound (`visit_bound_share`); the product is `Π(1 − dΛ̂)`, as the fit uses. The fit's
 at-risk sets carry δ-shifts (`survival/longitudinal.py:1366`, `:1384-1391`): a visit at-risk set
 stops at `stop − δ` on a death exit; a censoring at-risk set stops at `stop − δ` on a death or
 visit exit and enters at `entry − δ`; the death at-risk set is unshifted. The clocks follow them:
@@ -218,6 +239,7 @@ visit exit and enters at `entry − δ`; the death at-risk set is unshifted. The
 | survival | censored at `u` | through `u` (a censoring at `u` follows the deaths at `u`) | pre-visit `x_k` |
 | survival | follow-up past the last target time | through the last target time | |
 | censoring | death at `u` | before `u` | |
+| censoring | follow-up past the last target time | through the last target time | |
 | censoring | visit at `u` | not a stop: the clock continues into segment `k + 1` | post-visit `x_{k+1}` (`jumps(..., closed=True)`, `_longitudinal_stream.py:151-152`) |
 | visit | death at `u` | before `u` | pre-visit `x_k` |
 | visit | censored at `u` | through `u` (the fit keeps a unit censored at `u` at risk of a visit at `u`) | |
@@ -244,15 +266,17 @@ reading describes the largest cap's fits, which only the regimes at that cap use
 | every censoring node declared or empty | censoring clock withheld | no model |
 | an in-sample fit | both readings withheld | as Part A |
 | clusters (`id=`) | read: cluster sums in the covariance, the split by cluster | |
-| observation weights | read when constant within a unit (baseline weights): weighted means and weighted covariance; `E[ω_i c_i] = E[ω_i] w` holds for weights that are functions of baseline. Time-varying weights refused, `IMPLEMENTATION_GAP` | |
+| observation weights | read (per unit by construction; section 2.3) | |
 | non-TMLE estimators | refused, `API_REDIRECTION` | as Part A |
 
 ### 2.7 What it cannot show
 
-Part A's caveats, plus: each clock tests its own model only; the global reading cannot see an
-omitted covariate or a failure of coarsening at random (section 2.1); the per-step test sees
-omissions only inside the history it regresses on, and on `continuous_longitudinal` only inside
-the fit's window; the event clock reads the hazards at the observed history, not under the
+Part A's caveats, except that its coarsening-at-random sentence ("the test reads only under the
+estimator's own coarsening-at-random assumption") is replaced on these families by: "the reading
+tests the fitted hazard against the observed-data hazard; coarsening at random is what makes that
+the full-data hazard, and the reading cannot check it". Plus: each clock tests its own model only;
+the global reading cannot see a covariate omitted at every step (section 2.1); the per-step test sees
+omissions only inside the observed history, and on `continuous_longitudinal` only up to the cap; the event clock reads the hazards at the observed history, not under the
 regimen; past the visit cap the visit clock is not read; the continuations are not read.
 
 ## 3. Code
@@ -260,7 +284,7 @@ regimen; past the visit cap the visit clock is not read; the continuations are n
 - `survival/_pit.py`: `path_intervals(hazards, at_risk, fires, stops, ...)`: a unit-by-step
   hazard array and the masks to `(before, through, status, unit)` per unit or gap; `groups=` on
   `pit_reading` (unit sums before the covariance); `step_reading(residual, design, unit, seed,
-  regressor)` for section 2.3. Pure numpy and scikit-learn.
+  regressor, weights)` for section 2.3; `weights=` on all three. Pure numpy and scikit-learn.
 - `longitudinal`: `_clock_arrays(result, clock)` beside the family's `nuisance_models()`, reading
   `initial_hazards` and `mechanism.censoring_observed` of `result.repeats[0]` and the data's node
   masks; the per-step designs from the node designs.
@@ -286,17 +310,19 @@ regimen; past the visit cap the visit clock is not read; the continuations are n
   observed design `nuisance.design(data, coded, seg.visit)` (the design `_fit_cap` trains on,
   `:1347`), over every segment, on the grid up to the last target time. Time `O(rows · M)` per
   process, the order of one targeting pass; memory bounded by blocks, as `_NodeSource` does, with
-  only `ClockRows`' `O(rows + gaps)` floats kept. The memory test of the family
-  (`tests/unit/test_continuous_longitudinal_memory.py`, if present; else the family's memory
-  prediction) adds the pass.
+  only `ClockRows`' `O(rows + gaps)` floats kept. The family's predicted peak behind
+  `check_longitudinal_memory` (`survival/longitudinal.py:612`, `:1850`) adds the pass.
 
 ## 5. Tests
 
-- **Construction.** `path_intervals` against a hand loop on three units (fires, stopped, end);
+- **Construction.** `path_intervals` against a hand loop on three units (fires, stopped, end); the
+  per-step design's missing columns on a three-node fit;
   the law of `seqpit_check.py` with true hazards at `n = 20,000`: bin masses within 4 SE of `1/B`;
   the per-step residuals' mean within 4 SE of 0.
 - **Witnesses** ("change one stored value, the reading changes"), one per storage path: baseline
-  hazard path, covariate path, `SurvivalCTMLE`, `SurvivalDRTMLE`, iterated-mean `LTMLE`, `SDR`,
+  hazard path, covariate path, `SurvivalCTMLE`, `SurvivalDRTMLE`, iterated-mean `LTMLE`, a repeated
+  outcome's censoring clock, `markov_order=0` (the per-step design still holds the full history),
+  weights, `SDR`,
   `IPSI`, pooled hazards, pooled censoring, `joint_learner=` censoring, a multi-node treatment's
   `observed`, a `TimeToEvent` grid, competing risks, clusters.
 - **Mutations**, each with a control on which it vanishes:
@@ -340,26 +366,38 @@ CT with a non-proportional (time-varying) effect of `L` on the death and censori
 | LF6 | `SurvivalCTMLE` | LT, one cause | correct library | survival clock size, both readings; censoring descriptive (section 2.2) |
 | LF7 | iterated-mean `LTMLE`, end-of-study outcome | LD's covariates, an end-of-study `Y` | correct retention | censoring size, both readings |
 | LO1 | oracle | LD | true hazards and retention | size of each statistic |
-| CF1 | `ContinuousLongitudinalTMLE`, 10 folds | CT | default Cox library | size: both readings, three clocks |
+| CF1 | `ContinuousLongitudinalTMLE`, 10 folds | CT | `CoxHazard("main")` for every intensity (the default library holds `CoxHazard("treatment")`, which omits `L`) | size: both readings, three clocks |
 | CF2 | same | CT | death intensity without `L` | per-step survival power |
 | CF3 | same | CT | censoring without `L` | per-step censoring power |
 | CF4 | same | CT | visit intensity without `L` | per-step visit power |
-| CF5 | same | CTn | default Cox library (proportional) | global power, survival and censoring |
+| CF5 | same | CTn | `CoxHazard("main")` (proportional) | global power, survival and censoring |
 | CO1 | oracle | CT | the true continuous compensator at each unit's own times (the interval degenerates to the point PIT) | size of each statistic |
-| M1 | mutation | LD with a treatment effect on the hazard | the survival clock at a regime's level | must reject |
-| M2 | mutation | CT | visit gaps not reset | must reject |
+| M1 | mutation | LD with a treatment effect on the hazard | the survival clock at a regime's level | global survival reading must reject (per-step descriptive) |
+| M2 | mutation | CT | visit gaps not reset | global visit reading must reject |
+| M3 | mutation | LF2's fits | the per-step regression fitted and tested on the same half (`same_half`) | per-step survival must reject (review 2: 300 of 300) |
+| M4 | control | LF2's and LF3's fits | the per-step regressor restricted to baseline `(s, W, A)`, and separately with its rows permuted | per-step rejection at most 0.20 (Wilson upper): the power is borne by the later covariates (review 2: 0.013 to 0.040) |
+| LC | reading | LD with a shared cluster frailty under `id=`, true hazards | | size of both statistics with cluster sums |
 | L1 | reading | LD and CT at `n = 8000` | as LF1, CF1 | size readings at the larger `n` |
+
+**Red-cell readings** (declared now, as Part B's): an oracle cell above its gate is a blocker for
+that statistic; a fitted size cell above its gate with its oracle green narrows the rule to the
+compositions that passed; a power cell below its gate narrows that reading's rule to the law
+families that passed, or leaves it descriptive; a mutation or control cell outside its gate is a
+blocker until diagnosed. No threshold, count, law, effect size, learner or seed moves after a
+verdict is seen.
 
 `SDR`, `IPSI` and `SurvivalDRTMLE` read the same `censoring_observed` and initial hazards as LF1,
 LF5 and LF7, which the witnesses check. `n = 2000` primary. Replicates: 1,000 per fit cell, 3,000 per
 oracle cell, 500 per mutation and per L1 law. A P0 pilot (as Part B's) fixes the effect sizes of
 LF2 to LF4 and CF2 to CF5 at a rejection near 0.9 on their gated reading, and times a fit of each
-family; the budget and the brief follow "Where a study runs". An Opus study design review comes
+family; LF4's two coefficients (hazard, retention) are tuned separately, starting near 0.4 each
+(review 2's V4: 0.875 and 0.933 there), and CF5's drift near ±0.6 to 0.8 (V5). The budget and the
+brief follow "Where a study runs". An Opus study design review comes
 before the declaration.
 
 ## 7. Order of work
 
-1. Plan review 2.
+1. Plan review 3.
 2. Code: `_pit` helpers, the `longitudinal` clocks, the `continuous_longitudinal` pass and
    `ClockRows`, the per-step test, dispatch and return type; tests; docs (the two longitudinal
    technical pages, `continuous-time-survival.md`'s calibration sections for the return type,
