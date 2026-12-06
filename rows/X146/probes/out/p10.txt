@@ -1,0 +1,4 @@
+planned_fits 1 36
+estimate 1 ValueError n_folds must be at least 2 for cross-fitting; got 1
+planned_fits 0 36
+estimate 0 ValueError n_folds must be at least 2 for cross-fitting; got 0

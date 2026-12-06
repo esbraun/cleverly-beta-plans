@@ -1,0 +1,27 @@
+[reg auto] weights=[5.798e-01 4.200e-01 2.000e-04] sum=1.000000 risk=0.383252 grid_best=0.383252
+[reg cc_ls] weights=[5.798e-01 4.200e-01 2.000e-04] sum=1.000000 risk=0.383252 grid_best=0.383252
+[reg nnls] weights=[0.5791 0.4209 0.    ] sum=1.000000 risk=0.383252 grid_best=0.383252
+[reg discrete] weights=[1. 0. 0.] sum=1.000000 risk=0.401127 grid_best=0.383252
+[clf auto] weights=[0.4562 0.5351 0.0086] sum=1.000000 nll=0.577398 grid_best=0.577401
+[clf nnloglik] weights=[0.4562 0.5351 0.0086] sum=1.000000 nll=0.577398 grid_best=0.577401
+[clf cc_ls] weights=[0.4321 0.5446 0.0232] sum=1.000000 nll=0.577437 grid_best=0.577401
+[clf nnls] weights=[0.4321 0.5446 0.0232] sum=1.000000 nll=0.577437 grid_best=0.577401
+[clf discrete] weights=[1. 0. 0.] sum=1.000000 nll=0.613767 grid_best=0.577401
+[multiclass-then-binary refit] OK is_multiclass=False proba_shape=(600, 2) rows_sum_to_1=True
+[string labels] FAIL ValueError: could not convert string to float: np.str_('no') | target = np.asarray(y, dtype=float).reshape(-1)
+[labels {1,2}] OK classes_=[0. 1.] proba[:2]=[[0.475, 0.525], [0.475, 0.525]] mean_label2=0.475 mean_proba_col1=0.525
+[pandas with string column] FAIL ValueError: could not convert string to float: 'u' | File "/home/user/cleverly-tmle/.venv/lib/python3.13/site-packages/pandas/core/generic.py", line 1985, in __array__
+[pandas numeric] OK [-0.11315024 -0.12981227]
+[clone+pickle catboost] OK weights=[0.886 0.114] pickle_equal=True
+[dropped candidate] OK ('ok',)
+    warn UserWarning: dropping learner(s) ['broken'] from the ensemble: fitting raised
+[MemoryError candidate] OK ('ok',)
+    warn UserWarning: dropping learner(s) ['oom'] from the ensemble: fitting raised
+[n=4 n_folds=10] OK [1. 0. 0.]
+    warn UserWarning: reducing n_folds from 10 to 4: the data hold only 4 row(s)
+[one positive row] FAIL ValueError: cannot cross-fit: the rarer class has only 1 member(s), so no split into two folds exists | f"cannot cross-fit: {binding} {cap} {counted}, so no split into two folds exists"
+[all-zero target] OK [[1. 0.]
+ [1. 0.]]
+    warn UserWarning: dropping learner(s) ['logit'] from the ensemble: fitting raised
+[NaN in X] OK [0.9425009 0.0574991]
+    warn UserWarning: dropping learner(s) ['lin'] from the ensemble: fitting raised

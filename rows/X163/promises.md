@@ -26,7 +26,7 @@ separable effects (X165); Deep LTMLE (X167); sequential baselines and g-formula 
 | P8 | a leading run of missing values in a time-varying column is allowed and listed in `panel.omitted`; a later gap is refused | UG-L "Put each measurement on the right row" | p02 |
 | P9 | `times=` declares order for non-sortable labels and cannot coarsen | UG-L | p02 |
 | P10 | LTMLE on an adapted panel equals the wide fit to 1e-12 | UG-L (claims `tests/unit/test_long_panel.py`) | p02 (study and direct paths agree); test exists |
-| P11 | covariates may be any column a point study accepts (implicit: the study API and data ingestion promise one-hot encoding of non-numeric covariates, `causal_data.py:491`) | data ingestion contract, C3 | p05: **X163-F1** |
+| P11 | covariates may be any column a point study accepts (implicit: the study API and data ingestion promise one-hot encoding of non-numeric covariates, `causal_data.py:491`) | `CausalData.from_frame` docstring, C3 | p05, r12: **X163-F1** |
 
 ## Estimation
 
@@ -40,7 +40,7 @@ separable effects (X165); Deep LTMLE (X167); sequential baselines and g-formula 
 | P17 | targeting options `stopping`, `step_bound`, `step_search`, `iterate` accepted; `one_step` needs hazard; isotonic refused at end of study | TR "Targeting options" | p09 |
 | P18 | the regimen MSM estimates the projection of the true plan means; doc example reads 0.171 (0.139 to 0.203); design without `design_kind` and collinear designs refused | UG-P "Summarize several plans", TR-M | p07 (doc numbers reproduce; 200-rep smoke in sample and 10-fold: coverage 0.92 to 0.96) |
 | P19 | clusters: folds keep whole clusters; t reference with J-2 df below 40; floors 4 (ate, cross-fitted, the measured design), 9 / 12 for the means, 40 otherwise | TR "Clusters" | p12 |
-| P20 | `cluster_variance="jackknife"`, replicate designs (G67), known mechanisms (G21), Markov order (`LongitudinalTreatment(markov_order=)`), repeated fold draws (G44), bootstrap | TR | p09, p12; jackknife, replicate, known-mechanism and Markov probes pending (coverage) |
+| P20 | `cluster_variance="jackknife"`, replicate designs (G67), known mechanisms (G21), Markov order (`LongitudinalTreatment(markov_order=)`), repeated fold draws (G44), bootstrap | TR | p09, p12, p13 (jackknife, known mechanisms, Markov order); replicate designs pending |
 
 ## Result surface and paths
 

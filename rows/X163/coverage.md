@@ -5,12 +5,18 @@ on), or n/a with the reason. Probes are in `probes/`; each runs in the cloud ven
 (`cleverly[dev]` plus CatBoost, Python 3.13) as `python probes/pNN_*.py` from the cleverly-tmle
 clone. k = 3 SE for asymptotic checks unless stated.
 
+Findings review 1 ([findings-review-1.md](findings-review-1.md)) confirmed F1 to F3, added F4 and
+F5, and checked: 3-arm string treatments with 3 regimens and a non-first reference, rules returning
+labels, followed counts against a hand count, dates and durations as panel times, the `repeats`
+median rule at 3 and 4 repeats (exact), and `from_long_panel` at 100k units x 5 times x 100
+columns (22 s, 2.46 GB peak). Its `q*.py` probes that back a verdict are copied as `r*.py`.
+
 ## C1 promise inventory
 
 | item | verdict |
 | --- | --- |
 | inventory written | pass: [promises.md](promises.md), P1 to P28 |
-| row tutorials `weekly-outcomes`, `sequential-offers` (slow tier) | pending: run in progress |
+| row tutorials `weekly-outcomes`, `sequential-offers` (slow tier) | pass: `pytest tests/unit/test_documentation_runtime.py -k "weekly or sequential" -m slow`, 3 passed in 19 min: every cell reruns, each printed output equals its stored text, and each notebook's semantic callback holds. The markdown prose is not compared by that test; reading each prose claim against the outputs is pending |
 
 ## C2 correctness
 
@@ -22,7 +28,7 @@ clone. k = 3 SE for asymptotic checks unless stated.
 | one-node LTMLE against point TMLE (extra focus) | pass (p04): |diff| at most 0.06 SE over 3 seeds, in sample and cross-fitted; SEs agree to 0.3% |
 | invariances: row order, index, column order, float32, dotted and spaced names, reference swap | pass (p01, p10): exact to 1e-16 (float32 2.7e-10) |
 | invariances: integer and nullable dtypes, string and boolean treatment labels, polars, Arrow-backed pandas, `pyarrow.Table` | pass (p05): identical estimates |
-| invariances: string, categorical and non-string-named covariates | X163-F1 (major), X163-F2 (minor) |
+| invariances: string, categorical and non-string-named covariates | X163-F1 (major; integer-category `Categorical` silently read as codes, r12), X163-F2 (minor) |
 | path agreement: study against direct class, `to_frame`, attributes, `save`/`load`, `n_jobs` 1 against 4, `keep_learners`, fixed seed | pass (p01): exact |
 | path agreement: forced chunked `max_memory_bytes` against unconstrained | n/a: the longitudinal budget only admits or refuses (TR "Memory": "changes no value"); no chunked path exists |
 | long panel: wide/long agreement and `to_long_panel` round trip | pass (p02): every column of every row round-trips; study and direct paths agree exactly |
@@ -37,12 +43,13 @@ clone. k = 3 SE for asymptotic checks unless stated.
 | --- | --- |
 | NaN or inf in covariates, treatment, outcome | pass: `DataError` naming the column |
 | constant and duplicated covariates | pass: fit, one `UserWarning` |
-| 1% treated at a node, near and perfect separation | pass: positivity and sparse-influence warnings fire at 1% treated. Perfect separation with a regularised logistic learner gives no warning (fitted g stays above 0.14, max weight 7); the learner hides it, which the library cannot see. Point TMLE warns on the analogous point fit; recorded for X177 (positivity), not filed |
+| 1% treated at a node | pass: positivity and sparse-influence warnings fire |
+| perfect separation | X163-F4 (major): the fitted g reaches 1.9e-16 on non-followers, which no check reads; `supported`, no warning (r06, r07) |
 | a treatment level absent from a training fold | pass: refused before fitting, naming node and fold |
 | all-zero outcome, n = 15 | pass: interval withheld with the documented reason |
-| n below the fold count | pass: `DataError` |
+| n below the fold count | pass (r15): n = 200 with `n_folds=250` warns and reduces to 200; n = 12 with `n_folds=20` refuses because a fold has no follower; n below 10 refuses |
 | weights zero, negative | pass |
-| one extreme weight (1e6 among 4,000) | reported to X151/X149 (weights plumbing): SE 0.0005 with label supported; `WeightingWarning` fires. Not filed here: the plug-in variance and the label rule are shared with point fits |
+| one extreme weight (1e6 among 4,000) | X163-F5 (minor): SE 0.0008 to 0.0015 at Kish near 1, `supported`, warnings fire (r08). The point crash at the same weights is sent to X151 |
 | clusters of size one, one giant cluster, 3 to 100 clusters | pass (p12): folds keep clusters; t reference J-2; floors as documented |
 | p > n (2,100 noise columns) | pass: fits, warns |
 | p = 0 baseline | pass: refused with `implementation_gap` as documented |
@@ -84,7 +91,7 @@ clone. k = 3 SE for asymptotic checks unless stated.
 | item | verdict |
 | --- | --- |
 | global state (NumPy RNG, warning filters, rcParams) | pass (p13) |
-| `contrast(names=)` takes a bare string | X163-F3 (nit) |
+| `contrast(names=)` takes a bare string | X163-F3 (nit; root cause in shared `inference/results.py`, owner X149) |
 | `plot()` leaves its returned figure registered with pyplot | reported to X180 (plots own the open-figure rule) |
 | argument names against siblings | pending: compare with X164 SDR and X150 once those rows file |
 
