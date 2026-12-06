@@ -10,6 +10,25 @@ never change.
 
 ## Priority
 
+### Adversarial audit (Eric, 2026-12-06, first priority)
+
+Awaiting Eric's approval of the roster; no audit thread starts before it. Eric asked for a broad
+adversarial sweep of every estimator, refutation, sensitivity analysis and plot: broken behavior
+against what the docs, labels and catalog promise, and unusable slowness at 100,000+ rows and
+100+ features with a scalable learner. Plan, checklists and thresholds:
+[external-review/library-audit-2026-12-06/](external-review/library-audit-2026-12-06/README.md);
+roster X145 to X177 (row order 126 to 158) in its `roster.md`. The audit rows rank first; their
+confirmed bugs join the fix table; the scaling rows below take the audit's scale evidence as
+their assessment and are claimed once their feeding audits have filed it (plan section 7).
+
+| wave | rows |
+| ---: | --- |
+| 0 | X145 harness |
+| 1 | X146 learners, X147 study API and data, X148 inference, X149 point TMLE, X150 point designs, X161 LTMLE, X166 discrete survival, X170 refutation (row-set and noise) |
+| 2 | X172 omitted-variable sensitivity, X173 other sensitivity, X174 diagnostics, X175 result plots, X176 diagnostic plots, X157 EP learner, X154 MTPs, X155 incremental |
+| 3 | X151 C-TMLE and DR-TMLE, X152 adaptive TMLE, X153 Riesz, X156 dose-response and MSM, X158 targeting curves and ranking, X159 learned rules, X160 mediation, X168 continuous-time survival |
+| 4 | X162 SDR, X163 learned regimens and blips, X164 non-TMLE auxiliaries, X165 Deep LTMLE, X167 survival C-TMLE, X169 continuous-time longitudinal, X171 refutation (generated), X177 catalog cross-check |
+
 ### Fixes first (Eric, 2026-11-11)
 
 After the work in flight finishes, the fix rows take threads and study compute before any feature
@@ -120,7 +139,7 @@ Statuses were checked on the local machine on 2026-11-28 (read only). Every othe
 
 ## IDs
 
-Next free: **X145**, **F44**, **Fix-21**, queue **69**, row order **126**. Take the next one and bump
+Next free: **X178**, **F44**, **Fix-21**, queue **69**, row order **159**. Take the next one and bump
 this line in the same plans PR.
 
 ## Log
@@ -170,3 +189,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-03 09:xx: scaling review delivered (thread "Review scalability to a million rows"): findings, clean passes and area reports in `external-review/scaling-review-2026-12-03/`; X136 to X143 scoped (`rows/<ID>/scope.md`) and ranked S1 to S8 in the new priority section "Scaling at wide p"; unowned, ready for threads.
 - 2026-12-03 13:xx: X132 Part A plan closed (rev 8), code and implementation reviews done; P0 pilot brief sent to a cloud runner.
 - 2026-12-04 02:1x: X144 (opt-in double cross-fitting for point TMLE) opened as row 125 from the assessment of McGrath and Mukherjee (arXiv 2212.14857v4); Eric chose to queue it until the no-new-rows pause lifts.
+- 2026-12-06 20:xx: adversarial library audit planned (thread "Plan adversarial library audit rows", Eric 19:59Z): IDs X145 to X177 and row order 126 to 158 reserved; plan in `external-review/library-audit-2026-12-06/`; rows join Open rows after Eric approves the roster.

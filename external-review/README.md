@@ -50,3 +50,9 @@ A later review run writes new files with a suffix (`codex-deep-review-2.md`,
   Cleverly implementation or registered study evidence. Its
   [review procedure](scaling-assessment-2026-11-14/review-procedure.md) defines how proposed
   optimizations are compared, reviewed and accepted without broadening the measured claim.
+
+## Library audits
+
+- [Adversarial library audit](library-audit-2026-12-06/README.md), 2026-12-06: plan, checklists
+  by method type, scale thresholds at 100,000 rows x 100+ features, and the roster of audit rows
+  X145 to X177.
