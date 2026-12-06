@@ -1,0 +1,7 @@
+logistic OK
+        estimand       psi       support                                                                                                                                                                                       support_reason support_evidence   std_err  ci_lower  ci_upper  p_value  scale interval_scale
+0  ey_policy[up]  0.716406  experimental  No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins='rule' and density_learner='learned' and density_learner_family).                   0.049488  0.610472  0.802836      0.0  level    range_logit
+default OK
+        estimand       psi       support                                                                                                                                                                                       support_reason support_evidence   std_err  ci_lower  ci_upper  p_value  scale interval_scale
+0  ey_policy[up]  0.716408  experimental  No registered study covers this configuration. Nearest row: T22 (policy-point-mtp), differing on splitting, options (density_bins='rule' and density_learner='learned' and density_learner_family).                   0.049457  0.610545  0.802789      0.0  level    range_logit
+truth E[Y(up)] about 0.7205939946424633 ; E[Y] obs 0.619

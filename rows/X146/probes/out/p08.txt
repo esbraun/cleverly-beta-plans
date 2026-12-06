@@ -1,0 +1,3 @@
+[default library n_folds=3 learner_folds=2] planned total_fits=6 candidate=54 sum=60 exact=True counted fit_learner calls=60 ratio=1.00
+[default library, missing outcomes] planned total_fits=9 candidate=81 sum=90 exact=True counted fit_learner calls=90 ratio=1.00
+[explicit SL(cb, logit, 4 inner) n_folds=3] planned total_fits=6 candidate=60 sum=66 exact=True counted fit_learner calls=66 ratio=1.00
