@@ -343,6 +343,9 @@ def _estimates(result: Any) -> list[dict[str, Any]]:
         frame = result.to_frame()
     except Exception:  # noqa: BLE001
         return []
+    # Result types name the columns differently (mediation: name, estimate, std_error).
+    frame = frame.rename(columns={k: v for k, v in (("name", "estimand"), ("estimate", "psi"),
+                                                    ("std_error", "std_err")) if v not in frame.columns})
     keep = [c for c in ("estimand", "psi", "std_err", "support", "inference") if c in frame.columns]
     return json.loads(frame[keep].head(50).to_json(orient="records", default_handler=str))
 
