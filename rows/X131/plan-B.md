@@ -254,9 +254,11 @@ No record field changes: Part A's arrays are all the test reads. No serializatio
    interval contains 0.05 (this guards the code path, not the claim; the study holds the claim).
    Mutation `same_half` on the same draws rejects in more than 30% (it fits the regression on the
    rows it tests, so `f̄ > 0` by overfit), so the test fails if the split is lost.
-4. *Detection, fast.* A reduction witness: the curve `S(·|g(x))` dropping one covariate on 200
-   draws of n = 2000 rejects in more than 80%; the global Part A test on the same draws rejects in
-   under 20% (pins the motivation). Sizes chosen from the pilot.
+4. *Detection, fast.* A reduction witness: the true curve of a reduction `S(·|g(x))` that drops
+   the covariate an interaction runs through, on 100 draws of n = 2000 of a two-covariate law with
+   an interaction (sized so the expected `t` is above 5, as INT's 8.2 in the pilot), rejects in
+   more than 80%; Part A's global test on the same draws rejects in under 20% (pins the
+   motivation). The implementer sizes the law with a short run before fixing the thresholds.
 5. *Report.* In-sample fit: `p_value is None`, `where is None`, the in-sample text. `data is None`:
    the no-data text. A constant regressor (`DummyRegressor`): the degenerate text. 150 rows: the
    too-few-rows text. A user regressor: `passed is None` with its reason even with a registry row in
@@ -287,8 +289,8 @@ in Part A.
 **Laws.** Part A's `C`, `Cc`, `Ch`, `INT`, `INTc`, `NPH`, `CW` (Part A plan section 5), and one new
 law:
 - `CINT` (censoring model wrong, the global test's blind spot for the censoring curve): event as
-  `C`; censoring `η_c` adds `γ_c L1 L2`, fitted with `CoxHazard("main")`. `γ_c` is set by the pilot
-  for approximate power 0.90 at n = 2000 (Part A's review found an `L1 L2` censoring term invisible
+  `C`; censoring `η_c` adds `γ_c L1 L2`, fitted with `CoxHazard("main")`. `γ_c = 0.55` (pilot, section
+  5.1: power 0.94 at n = 2000) (Part A's review found an `L1 L2` censoring term invisible
   to the global test, which is why it was not in Part A).
 
 **Cells and gates** (each its own seed stream; one-sided 5% test; R = replications):
@@ -304,6 +306,7 @@ law:
 | D3 | CINT (fitted) | power, censoring; size, survival | 1000 | as D1 with the runs swapped |
 | D4 | NPH (fitted) | power, survival | 1000 | reading |
 | D5 | CW (fitted) | power, censoring | 1000 | reading |
+| D6 | INT55 (event `γ = 0.55`, fitted) | power, survival | 1000 | reading |
 | M1 | C (true curves) | mutation `same_half`, both runs | 500 | each run's rejection rate: Wilson lower limit ≥ 0.90 |
 | M2 | C (true curves) | Part A mutation `no_spreading` fed to the split test, both runs | 500 | same |
 
@@ -323,12 +326,12 @@ gates: about 0.999 at size 0.05; the design test recomputes it from the pilot ra
 at `t80` against its exact value −0.125039, with `Margins()` gates; its red reading is a fit defect
 suspect and nothing registers until diagnosed.
 
-**Pilot (run 2026-12-06, before this plan's review; `rows/X131/pilot-b/`).** See section 5.1.
+**Pilot.** Run 2026-12-06 before this plan's review; section 5.1.
 
 **Budget.** A fit costs 2.7 s per worker (Part A's declared run); a reading of both curves costs
 about 1.4 s single-threaded (20 HGB fits on 1,000 rows at 0.07 s). F cells 9,000 fits × 4.1 s ≈
-10.3 CPU-h; O cells 9,000 × 1.4 s ≈ 3.5 CPU-h; D cells 5,000 × 4.1 s ≈ 5.7 CPU-h; M cells
-1,000 × 1.4 s ≈ 0.4 CPU-h; primary 1,000 × 2.7 s ≈ 0.8 CPU-h. About 21 CPU-h; two cloud runners
+10.3 CPU-h; O cells 9,000 × 1.4 s ≈ 3.5 CPU-h; D cells 6,000 × 4.1 s ≈ 6.8 CPU-h; M cells
+1,000 × 1.4 s ≈ 0.4 CPU-h; primary 1,000 × 2.7 s ≈ 0.8 CPU-h. About 22 CPU-h; two cloud runners
 at 4 cores each finish in about 3 hours. The smoke in the brief re-measures it.
 
 **Registration.** `VERDICT_EVIDENCE` rows `censored_pit_local/survival` and
@@ -343,7 +346,30 @@ interaction laws. The method-evidence page, `evidence.md` and the validation gri
 `rows/X131/pilot-b/pilot.py` (driver on Part A's study code), results in the same folder. Rejection
 rates at 5%, n = 2000, the default HGB, `L` the study's linear-regression control:
 
-(filled in from the pilot run below)
+rejection rates at the one-sided 5% level, mean and standard deviation of `t`, n = 2000, and Part
+A's global test on the same draws. The split is seeded per draw; the oracle rows use true curves.
+
+| draws | law, curves | run | split test, HGB: rate (mean t, sd t) | split test, linear: rate | Part A global: rate |
+| --- | --- | --- | --- | --- | --- |
+| 400 | C, true | survival | 0.050 (0.03, 1.04) | 0.055 | 0.050 |
+| 400 | C, true | censoring | 0.050 (0.03, 1.02) | 0.058 | 0.063 |
+| 129 | C, fitted | survival | 0.008 (−0.37, 0.95) | 0.016 | 0.000 |
+| 129 | C, fitted | censoring | 0.023 (−0.17, 0.97) | 0.023 | 0.000 |
+| 53 | INT (γ = 1), fitted | survival | 1.000 (8.23, 0.77) | 0.000 | 0.000 |
+| 53 | INT, fitted | censoring | 0.057 | 0.000 | 0.000 |
+| 34 | CINT (γ_c = 0.55), fitted | censoring | 0.94 (3.31, 1.07) | 0.03 | 0.03 |
+| 37 | CINT (γ_c = 0.7), fitted | censoring | 1.000 (5.51, 0.74) | 0.000 | 0.000 |
+| 40 | C, true, mutation `same_half` | both | 1.000 / 1.000 | - | - |
+
+Readings: on true curves the split test's `t` is N(0, 1) to the pilot's precision (section 2.3);
+on correctly specified cross-fitted Cox fits it is conservative (mean `t` below 0), the direction
+of Part A's efficient-fit argument and not the liberal one of the 2.4 heuristic; the omitted
+interactions that the global test cannot see are detected, and only by a regressor that can learn
+an interaction (the linear control misses both). `γ_c = 0.55` is declared for `CINT` (pilot power
+0.94 on 34 fits, mean `t` 3.31 against 2.93 for power 0.90); the design test confirms it on 200 fits before
+the declaration. INT at Part A's `γ = 1` reads `t ≈ 8`, so D1 and D2 pass with probability about 1;
+the study adds `INT55` (event `γ = 0.55`), as a power reading, to show the test is not only
+reading a saturated signal.
 
 ## 6. Plots and assessment
 
