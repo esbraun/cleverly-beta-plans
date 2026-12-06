@@ -2,18 +2,23 @@
 
 ## Current state
 
-- State: findings review done. Kept: X182-F5 (blocker, g_bounds out of the support key; fix owned
-  by X182, coordinator 22:29Z: fix it first), F2 (minor, stale cell citations), F4 (minor, method
-  keyword refused as "tmle option"). Folded as duplicates: F1 into X147-F2, F3 into X148-F9, F6
-  into X150-F1. X163 told that X182 owns the longitudinal side of F5.
-- Branches: plans `claude/project-thread-luuit9`; cleverly-tmle fix branch for F5 to come.
-- Open PRs: the plans PR of this step.
-- Running jobs: none.
+- State: X182-F5 fix implemented on cleverly-tmle `claude/project-thread-luuit9` (4ae2fb01),
+  plan rev 3 in rows/X182/fixes/F5/ (plan reviews 1 and 2 remediated). Implementation review
+  (Opus subagent) running; targeted tests: first batch 5,677 pass, the two failures fixed
+  (longitudinal truncation-curve replay now relabels each bound; a vector-treatment classifier
+  crash fixed); second batch running.
+- Branches: plans `claude/project-thread-luuit9`; cleverly-tmle `claude/project-thread-luuit9`.
+- Open PRs: none yet (cleverly-tmle PR after the implementation review).
+- Running jobs: none outside this thread.
 - Open decisions: none.
-- Next step: X182-F5 fix (short plan and plan review in rows/X182/fixes/F5/, implementation,
-  review, targeted tests, cleverly-tmle PR). Then resume the audit: pending coverage items (full
-  refusal table and support cross-check from X145's fuzzer; A7 horizon labels; kinds_of ledger
-  gap), then the minors batch (F2, F4, kinds_of).
+- Inbox: X145's fuzzer and support cross-check are ready (plans #1389); X145 will send the full
+  fuzz listing. Early item from its smoke run: an in-sample case-control TMLE
+  (`CaseControl(prevalence=...)`, `cross_fit=False`) classifies on row
+  T-case-control.design-i but its estimates report experimental. Triage after F5.
+- Next step: F5 review remediation, docs waivers (technical-reference/index.md,
+  user-guide/conditional-effects.md), PR, CI, merge. Then the case-control item, X182-F7, the
+  audit's pending coverage items (refusal table and cross-check from X145; A7; kinds_of gap),
+  and the minors batch (F2, F4, kinds_of).
 
 ## Log
 
@@ -25,3 +30,4 @@ One dated entry per step, newest last.
 - 2026-12-06: probes p05 to p13; coverage.md; findings F4 to F6; findings review started.
 - 2026-12-06: findings review (Opus subagent): F5 raised to blocker with corrected theory and fix
   design; F1, F3, F6 folded into X147-F2, X148-F9, X150-F1; coverage gaps recorded.
+- 2026-12-06: F5 plan rev 3 after review 2; implementation commit 4ae2fb01 on cleverly-tmle.
