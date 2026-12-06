@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: in progress; thread "Deliver roadmap row X132" (cmsg_01SGEzGjUnRawkmyRzYxJfL96qY4mi2acJzTnZHKi2GtCi). Part A plan rev 7 (`plan.md`) final (review 6: implement). Stage 1 (inverse-weight test) implemented and pushed on cleverly-tmle `claude/project-thread-nzzhpp` (e08c9b04..08fdbe7a); stage 2 (balance null bands) next. Q1 and Q8 decided by Eric 2026-12-03 (CTMLE numbers only; null band). Scope `rows/X132/scope.md`.
-- Branches: plans and cleverly-tmle `claude/project-thread-nzzhpp` (no code yet).
+- State: Part C families PR in progress. Thread "Finish X132 Part C" (cmsg_013CscbJrJhves7imeu355zqXAEZp1yfSWURxkBaP79mGt) took the row over on 2026-12-06 from the retired "Deliver roadmap row X132" thread. Parts A (#998) and B (#1003) merged.
+- Branches: cleverly-tmle `claude/project-thread-ht43c5` (continues `claude/project-thread-nzzhpp` from a0c21e02; nzzhpp is no longer written). Plans `claude/project-thread-ht43c5`.
 - Open PRs: none.
-- Running jobs: P0 pilot, cloud runner on `rows/X132/brief-p0.md` (requested 2026-12-03), branch `claude/x132-p0`, checkpoints `claude/x132-p0-ckpt`.
+- Running jobs: Part C implementation review (Opus medium agent, writing `impl-review-C.md`).
 - Open decisions: none.
-- Next step: read P0's results, write the declaration, Opus study design review, declared-run brief.
+- Next step: docs (plan C section 6), review remediation, P0-C harness and brief, study design review.
 
 ## Log
 
@@ -230,3 +230,4 @@ One dated entry per step, newest last.
 - **Running jobs.** None (no Part C study has run).
 - **Open decisions.** None. For the implementation review: the 2.3 variance deviation (above) and the shared-test edits (DR17 growth test; FAMILY_REFUSALS/TEXTS entries for continuous_survival and continuous_longitudinal removed).
 - **Next step (when the pause lifts).** Run mypy on src (not yet run on the 2.4 files); then docs (plan section 6; the validation-methods.md sentence saying a continuous-time survival fit's balance carries no bands is now stale), implementation review, P0-C, declaration, study review, brief, runners, registration, families PR; then the designs PR (2.6).
+- 2026-12-06: row taken over by thread "Finish X132 Part C". mypy on src clean (342 files), ruff clean at a0c21e02. Part A/B runner branches (x132-run*, p0*, partb-*) checked: results already on main through #998 and #1003; the unmerged ones are checkpoints or Part A branches squashed into #998. None matter; all can be pruned. Implementation review of the families PR started.
