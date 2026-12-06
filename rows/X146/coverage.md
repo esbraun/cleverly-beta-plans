@@ -4,7 +4,7 @@ Verdict per checklist item of plan sections 2 (C1 to C7) and 3 (T14), for the X1
 Pinned cleverly-tmle main `7fec4e78`. Environment: cloud, 4 cores, Python 3.13, scikit-learn
 1.9.1, NumPy 2.5.5, pandas 3.1.2, CatBoost 1.2.10, LightGBM 4.7.0 (`cleverly[dev]` plus CatBoost,
 LightGBM, polars). Probe outputs are in [probes/out/](probes/out/). Promises are numbered P1 to
-P35 in [promises.md](promises.md).
+P40 in [promises.md](promises.md).
 
 ## C1 Promise inventory
 
@@ -22,12 +22,14 @@ P35 in [promises.md](promises.md).
 | Exact identities with oracle nuisances | not applicable for the same reason; the learner-level exact checks are below |
 | SuperLearner meta-learners against a brute-force simplex search | pass (p04): `cc_ls` and `auto` reach the grid minimum of squared error (0.383252); `nnloglik` reaches log loss 0.577398 against the grid's 0.577401; weights sum to one; `nnls` rescales; `discrete` puts all weight on the min-risk candidate |
 | Multiclass then binary refit (CDR-002) | pass (p04) |
-| Binary target labelled other than 0/1 | finding [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md) (public class only; not reached through estimators, p09) |
+| Binary target labelled other than 0/1 | finding [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md): public class, and reached on the two-atom dose density (p13); not reached on treatment codings (p09) |
 | GLM against unpenalized scikit-learn fits | pass (p07): binomial max difference 1.9e-9, gaussian 2.7e-14 |
 | GLM aliased and constant columns; zero weights equal the subset fit | pass (p07): aliased and constant columns inactive with identical predictions; zero-weight fit equal to the subset fit to 0 |
 | GLM NaN input; screen NaN input | finding [X146-F3](../../external-review/library-audit-2026-12-06/findings/X146-F3.md) |
 | Screen on a known law | pass (p07): keeps the confounder and the outcome-only covariate, drops the instrument and noise, as the screen promises |
-| Two of K levels on the fit rows through `predict_probabilities` | finding [X146-F8](../../external-review/library-audit-2026-12-06/findings/X146-F8.md) (p12, found by the findings review) |
+| Two of K levels on the fit rows through `predict_probabilities` | finding [X146-F8](../../external-review/library-audit-2026-12-06/findings/X146-F8.md) (p12, p13, p14, found by findings reviews 1 and 2) |
+| SuperLearner `n_jobs` (P36) | pass: `SuperLearner(n_jobs=2)` gives the same weights as `n_jobs=1` (p15) |
+| `clip` on the default ensemble (P37) | pass: predictions inside [0, 1] (p15) |
 | Invariances: arm relabelling | pass (p09; the review also checked `SequentialIPW` and `LTMLE`): treatment coded {0,1} and {1,2} give identical ATE; {2,1} differs by 4e-6 (the inner stratified folds of a flipped target, as expected of an adaptive ensemble) |
 | Invariances: row order, column order, dtypes, names | not applicable here: data ingestion is X147's; the folds are keyed to row position, so a permuted frame has a different split by design (`SplitPlan` binding, p06) |
 | Path agreement: repeat with fixed `random_state` | pass (p03): logistic, CatBoost and the default library repeat bit for bit |
@@ -106,7 +108,8 @@ variant (one-hot width); kept-learner memory, which no guard counts (NL). Eviden
 | --- | --- |
 | CatBoost, LightGBM, pipelines in the outcome and treatment slots | pass (p01) except [X146-F1](../../external-review/library-audit-2026-12-06/findings/X146-F1.md) |
 | `sample_weight` to CatBoost, LightGBM and pipelines | pass (p01): fits complete with weights; no unweighted warning, as their `fit` names `sample_weight` and pipelines receive `step__sample_weight` |
-| `predict_proba` column order and labels other than 0 and 1 | pass through estimators (p09); [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md) for the public class |
+| `predict_proba` column order and labels other than 0 and 1 | pass on treatment codings (p09); [X146-F8](../../external-review/library-audit-2026-12-06/findings/X146-F8.md) on the g-formula covariate and the dose-atom density (p12, p13, p14); [X146-F2](../../external-review/library-audit-2026-12-06/findings/X146-F2.md) |
+| A dose with one declared atom and no off-atom row (wanted classes `(1,)`) | not traced: may reach the raw "need at least two classes" `ValueError`; handed to X156 with F8 |
 | `cleverly_learner_family` marker and `nuisance_class` | pass (p05) |
 | SuperLearner weights, NNLS and `nnloglik` | pass (p04) |
 | Screeners | pass (p07) except NaN ([X146-F3](../../external-review/library-audit-2026-12-06/findings/X146-F3.md)) |
