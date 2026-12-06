@@ -147,34 +147,34 @@ wrapped and bare learners read the same and give identical `to_frame()` output.
 
 ## The composition fuzzer (C4)
 
-**Not ready (X145 review 2):** it passes every role's learner to every method, so `riesz_tmle`
-and `adaptive_iptw` refuse on the harness's own keywords; its timeout can be swallowed by the
-library's `except Exception` sites; it lists no available-but-refused fits and no non-finite
-estimates; and its estimand and option grid is partial. Don't read its listing as clean until
-X145's follow-up lands.
+Reviewed twice (X145, 12-06). A retry after a refusal that blames the harness's own learner
+set (the library's exact refusal texts only) is listed as such in `fuzz.md`.
 
 ```bash
 $PY -m harness fuzz --out $SCRATCH/fuzz [--only point-bin-bin,long-codes] [--n 600] [--timeout 120]
 ```
 
 Every case (a law and its design) x every estimand it can state x every method
-`available_methods()` names x four option sets (`default`, `cross_fit=False`,
-`simultaneous=True`, `q_bounds` from the observed range for a non-binary outcome) gets one line
-of `fuzz.jsonl`: identify, availability, `planned_fits` and `estimate` outcomes (fit, refused
-with the error class, refusal reason and message, crash with the innermost cleverly frame, or
-timeout), learner calls made, each estimate's label, and whether `summary()`, `to_frame()`,
-`plot()` and the facades' `capabilities` ran. `fuzz.md` lists crashes, fits of methods marked
-unavailable, `planned_fits` and `estimate` disagreeing, refusals after learner work, results
-with no estimates and surfaces that raised. A rerun resumes after the last finished case. Read
-the lines for your surface (`grep '"case": "long-codes"'`, or by `method`); extend `CASES` and
-the estimand table in your probes rather than in this file.
+`available_methods()` names x eight option sets (`default`, `cross_fit=False`,
+`simultaneous=True`, `q_bounds` from the observed range for a non-binary outcome,
+`n_bootstrap=20`, `fluctuation="linear"`, `repeats=2`, `n_jobs=2`) gets one line of
+`fuzz.jsonl`: identify, availability, `planned_fits` and `estimate` outcomes (fit, refused with
+the error class, refusal reason and message, crash with the innermost cleverly frame, or
+timeout), learner calls and fits made, the library's support classification, each estimate's
+label, and whether `summary()`, `to_frame()`, `plot()` and the facades' `capabilities` ran.
+`fuzz.md` lists crashes, fits of methods marked unavailable and refusals of methods marked
+available, `planned_fits` and `estimate` disagreeing, refusals after learner work, results with
+no or non-finite estimates, classifier failures, surfaces that raised and methods never fitted,
+then tabulates every refusal. A rerun resumes after the last finished case. The grid is partial
+(the `fuzzer.py` docstring names what it leaves out). Read the lines for your surface
+(`grep '"case": "long-codes"'`, or by `method`); extend `CASES` and the estimand table in your
+probes rather than in this file.
 
 ## The support cross-check (C5)
 
-**Not ready (X145 review 2):** its fitted-label join reads evidence fields that `to_frame()`
-does not carry, matches rows by substring, and does not yet join `available_methods`,
-`capabilities` or classifier failures. Its static sections (rows, studies, grid, matrix, red-row
-dispositions) can be read now.
+Reviewed twice (X145, 12-06). The fitted-label join reads the library's own classification
+record of the fit's outermost entry point (a case-control fit classifies after the engine it
+calls), with exact row ids; it needs a fuzz run made with this harness (`--fuzz`).
 
 ```bash
 $PY -m harness crosscheck --out $SCRATCH/cross [--fuzz $SCRATCH/fuzz/fuzz.jsonl]
