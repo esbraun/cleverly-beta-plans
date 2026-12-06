@@ -36,3 +36,12 @@ Adopted in rev 5: fail above -0.6, more than 3 Monte Carlo SE from both -0.8 and
 bug slope stated. F2, F3 (nits): "at most about n^-0.8" and "does not shrink" adopted; same
 bounded propensity stated. F4 (minor): the Handoffs section of `guide/process.md` names the fix
 thread's handoff location.
+
+## Review 5 (narrow, rev 5 `5fc2009`)
+
+Verdict: amend then implement. Expected-side margin about 3.8 SE confirmed; the Handoffs line and
+plans-check pass. F1 (major): the bug-side margin depended on an unfixed perturbation amplitude
+(a noise-dominated skipped fluctuation fits near -0.5, about 1.9 SE from the line). Adopted in rev
+6: amplitude set so the plug-in bias at 64k is at least 3 one-step SE; two deliberate-mutation
+controls (fluctuation skipped, clever-covariate sign flipped) must fail; slope SE bootstrapped over
+replicates. F2 (nit): wording reduced to "-0.8 or steeper".

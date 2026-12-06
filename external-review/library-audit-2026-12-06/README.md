@@ -1,6 +1,6 @@
 # Adversarial library audit, 2026-12-06
 
-Rev 5, 2026-12-06
+Rev 6, 2026-12-06
 
 Eric asked (2026-12-06 19:59Z) for a broad, adversarial sweep of everything cleverly-tmle ships:
 each estimator, refutation, sensitivity analysis and plot. The sweep finds (1) functionality that
@@ -69,12 +69,15 @@ row.
 - TMLE against one-step on the same nuisances, on a correctness ladder of its own (n = 1k, 4k,
   16k, 64k; 50 replicates per n; oracle learners): both oracle nuisances are perturbed smoothly
   and deterministically by a fixed function times n^-0.4 on the link scale, so the difference is
-  second order (at most about n^-0.8; n^-0.9 or steeper when a symmetric perturbation cancels the
-  leading term) and |TMLE - one-step| / SE falls like n^-0.3. A skipped or wrong fluctuation
-  leaves a first-order difference with slope about -0.4. The check fits the slope of log median
-  |TMLE - one-step| against log n and fails when the slope is above -0.6, more than 3 Monte Carlo
-  SE from both the expected and the bug slope (asymptotic; never judged at one n). Both
-  estimators use the same bounded propensity. With L0 or L1 on either nuisance the difference is
+  second order (slope -0.8 or steeper) and |TMLE - one-step| / SE falls like n^-0.3. The
+  perturbation's amplitude is set so that the plug-in's first-order bias at n = 64k is at least
+  3 times the one-step SE; a skipped or wrong fluctuation then leaves a first-order difference
+  with slope about -0.4. The check fits the slope of log median |TMLE - one-step| against log n,
+  with its Monte Carlo SE from a bootstrap over replicates, and fails when the slope is above
+  -0.6. Two deliberate-mutation controls run the same ladder, one with the fluctuation skipped
+  (TMLE equal to the initial plug-in) and one with the clever covariate's sign flipped: both must
+  fail, and their slopes are recorded beside the real one (asymptotic; never judged at one n).
+  Both estimators use the same bounded propensity. With L0 or L1 on either nuisance the difference is
   reported, not judged: a misspecified nuisance gives the two estimators different limits or
   influence functions, so the ratio does not shrink.
 - Invariances (exact) run only where they hold: explicit folds keyed to unit ids and permuted with
