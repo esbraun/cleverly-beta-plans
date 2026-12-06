@@ -26,4 +26,4 @@
 - Pilot: n 10k x p 100, L0, iterated mean, cross-fitted: wall 10.5 s, overhead 8.4 s, peak 0.40 GB,
   1,200 fits = planned.
 - Running in-thread: `harness ladder --groups R0,n,p` for iterated mean, then hazard.
-- R1, R2, threads, default: runner brief to write (R1 expected over an hour).
+- R1, R2, threads, default: runner brief `brief-scale-R1.md`, sent to the coordinator; results land in `scale/R1-results.md`.
