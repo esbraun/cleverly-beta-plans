@@ -1,6 +1,6 @@
 # X131 plan, Part B: local calibration test of the continuous-time survival and censoring curves
 
-Rev 2, 2026-12-06
+Rev 3, 2026-12-06
 
 Code anchors are at cleverly-tmle main `7fec4e78`. Scope: `rows/X131/scope.md`, Part B. Part A
 (the global censored PIT, merged in #991, #1000) is `rows/X131/plan.md`; this part reuses its
@@ -30,8 +30,9 @@ conditional covariance; it was opened to check the construction is standard and 
    `retention_through_time`, `grid_end`) and the result's data (`time`, `event`, `treatment`,
    `baseline`). No estimator is refitted. `A` enters the regression as the fit's own 0/1 arm code,
    `result.estimator._arms(data.treatment)[1]` (`engine.py:732-760`), never the raw column, which
-   may hold string labels (`data.py:126`); a result with no estimator codes the arms from
-   `result.arms` the same way.
+   may hold string labels (`data.py:126`). A result with no stored estimator withholds the test
+   ("the result holds no estimator, so its arms cannot be coded"); `result.arms` holds arm
+   names, not the column's levels, so it cannot code them.
 2. `LocalCalibration` (frozen dataclass, `survival/diagnostics.py`): `curve`, `n_train`, `n_test`,
    `statistic` (the studentized `t`), `p_value` (one-sided), `passed` (tri-state, Part A's rule),
    `in_sample`, `reason`, `scope_sentence`, `regressor` (a short description), `default_regressor`
@@ -62,8 +63,10 @@ conditional covariance; it was opened to check the construction is standard and 
    curves (section 2.3); the fitted-curve effect (section 2.4) is measured for the default only.
 6. The seed: the split and the regressor's seed derive from the fit's `random_state` through a
    fixed `numpy.random.SeedSequence` spawn key, so a reading is reproducible from the result alone.
-   A fit with `random_state=None`, or a result with no estimator, draws a fresh seed and the reading
-   records `seeded=False`. An explicit `seed=` argument (an integer) overrides both.
+   The stored estimator always records the seed it resolved, even for `random_state=None`
+   (`engine.py:1014`, `:1036`), so a fit's reading is always reproducible and records
+   `seeded=True`; an explicit `seed=` argument (an integer) overrides it. (`seeded` stays as a
+   field for a reading whose fit carries no integer seed, which the engine does not produce today.)
 7. The verdict, as Part A: `passed=None` with the numbers until the registered study licenses rules
    `"survival"` and `"censoring"` of a new instrument `"censored_pit_local"` through
    `VERDICT_EVIDENCE`. The configuration is Part A's `censored_pit_configuration` with
@@ -219,9 +222,11 @@ the finite-sample size:
 The study's fitted-size cells (F) measure both on correctly specified fits. Because a conservative
 fit can mask an anti-conservative statistic, the F gates cannot see a moderate size defect of the
 statistic itself; the oracle cells (O) read the statistic's own size on true curves and are the
-binding size check, as in Part A. The O cells run the shipped path from the arrays on: the same
-function `local_calibration` calls after it reads the record (`_pit.local_reading`, section 3),
-which assembles `X` with the arm code, splits, seeds and tests, so only the record read is F-only.
+binding size check, as in Part A. The O cells run the shipped path from the arrays on:
+`_pit.local_reading` (section 3), which takes the assembled `X` and computes the contributions,
+splits and tests. `X` is assembled in `diagnostics.py` (`_covariate_matrix(result)`: the arm code
+of section 1 item 1, then the baseline columns), so the record read and the arm coding are F-only;
+section 4 item 4 runs the arm coding through `local_calibration(result)` itself.
 
 ### 2.5 Why the "where" table has no interval
 
@@ -284,24 +289,31 @@ No record field changes: Part A's arrays are all the test reads. No serializatio
    lost; the shipped path's mean `t` lies in `[−0.5, 0.5]` (a code-path guard, not the size claim,
    which the O cells hold). Under 20 s.
 4. *Detection, fast, and the treatment column.* A treatment witness: a law with an `A × L1` event
-   effect and censoring independent of `A`; the true curve of the reduction `S(·|L)` (Zhao's Thm. 1
-   with `g(a, l) = l`, so `E[c | L] = w` exactly and only the `A` column can see the miss), on 40
-   draws of n = 2000 with the treatment column holding the string labels `"control"`/`"treated"`:
-   the shipped path rejects in more than 80%; with the `A` column dropped from `X` (a test-only
-   mutation of the assembly), under 20%; Part A's global test on the same draws, under 20%. The
-   implementer sizes the effect with a short run before fixing the thresholds.
+   effect (coefficient 2), a randomized arm and censoring independent of `A`; the true curve of the
+   reduction `S(·|L)` (Zhao's Thm. 1 with `g(a, l) = l`, so `E[c | L] = w` exactly and only the
+   `A` column can see the miss). Two parts:
+   (a) through `local_calibration(result)`: one small fit on the witness law with the treatment
+   column holding the string labels `"control"`/`"treated"`, its record's four arrays replaced
+   (`dataclasses.replace`) by the reduction curve; the shipped reading rejects (`t` above 3), and
+   with `_covariate_matrix` patched to drop the arm column it does not (`t` below 2), so a wrong or
+   missing arm coding fails; the fit's arm code equals that of the same fit with 0/1 labels;
+   (b) on 16 oracle draws of n = 1000 through `_pit.local_reading` with a small regressor: the
+   shipped path rejects in more than 80%, the `A`-dropped `X` in at most 25%, Part A's global test
+   in at most 25%. Under 20 s together.
 5. *Report.* In-sample fit: `p_value is None`, `where is None`, the in-sample text. `data is None`:
    the no-data text. A constant regressor (`DummyRegressor`): the degenerate text. 150 rows: the
    too-few-rows text. A user regressor: `passed is None` with its reason even with a registry row in
    place; the default regressor with no registry row: `passed is None` (the X82 empty-registry
    pattern). Reproducibility: two calls on one seeded fit give identical readings; a different
-   `seed` gives a different split; a fit with `random_state=None` reads `seeded=False`. The default
+   `seed` gives a different split; a fit with `random_state=None` is still seeded (its estimator
+   records the resolved seed) and reproducible; a result with no estimator withholds the test. The default
    regressor at 24,000 rows takes 100 iterations (`n_iter_`), so early stopping stays off. The
    caveats are present on every reading. Refusals on a `longitudinal`, a `continuous_longitudinal`
    and a point fit, and on `regressor=object()`, with their codes.
 6. *Where table.* Ten deciles on `n_test` rows, row counts summing to `n_test`, the deviation
-   column non-decreasing; on the treatment witness of item 4 the top decile's treated share is
-   above 0.8 or below 0.2 (the miss sits in one arm).
+   column non-decreasing; on the treatment witness of item 4 the top decile's mean `|L1|` exceeds
+   the bottom decile's by more than 0.5 (the reduction misses both arms more as `|L1|` grows, so a
+   treated-share criterion would fail by design).
 7. *Plot.* One panel for a reading and two for the tuple (top and bottom decile bars, uniform line,
    subtitle with `t` and `p`); `ax=` with the tuple, `regimen=`, `horizon=` and `cause=` refuse with
    `INVALID_DECLARATION`; an in-sample reading refuses with its reason. The plot result matrix
@@ -325,17 +337,27 @@ in Part A.
 **Laws.** Part A's `C`, `Cc`, `Ch`, `INT`, `INTc`, `NPH`, `CW` (Part A plan section 5), and new laws
 added to the laws module:
 - `INT55`, `INT55c`: `INT` and `INTc` with the omitted interaction at `γ = 0.55` (the module's
-  `INTERACTION` becomes a per-law field).
+  `INTERACTION` becomes a per-law field). `INT55` is near saturation (pilot mean `t` 4.06, minimum
+  2.07, normal-approximation power 0.998), so D1 reads about 1.0 and cannot see a defect that cuts
+  `t` by less than half; D2 (`INT55c`, expected `t` 2.5 to 2.8 before the P0 rule) is the survival
+  run's informative power cell.
 - `CINT`, `CINTc` (censoring model wrong, the global test's blind spot for the censoring curve):
   event as `C` (and `Cc`); censoring `η_c` adds `γ_c L1 L2`, fitted with `CoxHazard("main")`,
   `γ_c = 0.55` (Part A's review found an `L1 L2` censoring term invisible to the global test, which
   is why it was not in Part A).
 
-**Interaction sizes, decided before the declaration.** The design test fits 200 replicates of each
-of `INT55`, `INT55c`, `CINT` and `CINTc` on its own seed stream and reads the gated run's rejection
-rate. Rule: keep `γ = 0.55` if the rate is at least 0.85; otherwise take the smallest of 0.6, 0.7
-and 0.8 whose 200-fit rate is at least 0.85; if 0.8 reads below 0.85, the thread redesigns that law
-before the declaration. The pilot (section 5.1) reads the starting values.
+**Interaction sizes, decided before the declaration (pilot P0).** A committed pre-declaration
+pilot (`tests/studies/survival_calibration_local_pilot.py`, run by a cloud runner on its own seed
+stream, summary committed as `survival_calibration_local_p0.json`; the design test reads the
+summary and checks it against this rule, as Part A's design test reads its P0) fits 200
+replicates of each of `INT55c`, `CINT` and `CINTc` and reads the gated run's rejection rate. Rule:
+keep `γ = 0.55` if the rate is at least 0.85; otherwise take the smallest of 0.6, 0.7 and 0.8 whose
+200-fit rate is at least 0.85; if 0.8 reads below 0.85, the thread redesigns that law before the
+declaration. A law that passes the rule fails its R = 1000 power gate with probability at most
+0.0033 (review 2, R1). `INT55` keeps `γ = 0.55` on the pilot's 91 of 91 rejections (Wilson lower
+limit 0.959) and is not refitted. P0 first reads 40 `INT55c` fits, so its expected fallback is
+known before the 200. The laws are named by role (`INT-S`, `INT-Sc`, `CINT`, `CINTc`), and the
+declaration records each one's `γ`.
 
 **Cells and gates** (each its own seed stream; one-sided 5% test; R = replications):
 
@@ -355,8 +377,10 @@ before the declaration. The pilot (section 5.1) reads the starting values.
 | M1 | C (true curves) | mutation `same_half`, both runs | 500 | each run's rejection rate: Wilson lower limit ≥ 0.90 |
 | M2 | D1's fits | mutation `permute_x`, survival run | 1000 (D1's) | rejection rate: Wilson upper limit ≤ 0.20 |
 
-M2 reads D1's fits with the rows of `X` permuted, so the D1 detection is shown to come through the
-covariates; it fails if the regression's input stops carrying them. F and O cells also read
+M2 reads D1's fits with the rows of `X` permuted. It checks that D1's power runs through the
+covariates: it fails only if the detection survives breaking the link between `X` and the rows
+(a leak through row order or through the split), and passes with probability about 1 otherwise. A
+shipped path that lost `X` would fail D1, not M2. F and O cells also read
 P(either run rejects), the global test's rejection on the same draws, and the "where" table's
 top-decile deviation, as readings. The D6 and D7 power readings are expected high; they are not
 gated because NPH and CW were sized for the global test.
@@ -366,9 +390,12 @@ gated because NPH and CW were sized for the global test.
   blocker for both rules. No row registers; the thread diagnoses (split, studentization, the
   regressor's degenerate direction) within the row, and any rerun takes a new declaration.
 - *An F cell above its gate, its O cell green*: the fitted-curve effect is anti-conservative on
-  that law; the rule of that run stays descriptive (no `VERDICT_EVIDENCE` row) for the
-  configuration the law represents, the docs print the measured rate, and the thread diagnoses
-  before any rerun.
+  that law. The scope literal can exclude only some laws, so the mapping is declared now: F2 red
+  narrows that run's rule to `outcome_families={"survival"}`, `causes={1}`; F3 red recomputes the
+  observed-share range from F1 and F2 alone; F1 red leaves that run's rule descriptive (no row),
+  because no share interval excludes `C`'s configuration (its shares lie between `Ch`'s and
+  `Cc`'s, review 2 R3). The docs print the measured rate, and the thread diagnoses before any
+  rerun.
 - *A power cell below its gate*: `check_scope_containment` needs a passing power cell for every
   combination of the categorical axes (`_interpretation.py:2849-2944`); a red D1 (or D3) narrows its
   rule to `outcome_families={"competing_risks"}`, `causes={2}`, a red D2 (or D4) to
@@ -384,7 +411,7 @@ recomputes them). Size gates at R = 3000: 0.9999 at a true rate of 0.05, 0.993 a
 0.06. Power gates at R = 1000: above 0.9999 at true power 0.85 (0.967 at 0.80). M1 at R = 500: 0.988
 per run at a true rate of 0.95, about 1 at the pilot's 1.0. M2 at R = 1000: about 1 at a true rate
 of 0.05. Family-wise over the twelve size gates, four power gates and three mutation gates: 0.974 at
-size 0.05 with the mutation rates at 0.95, 0.998 at the pilot's mutation rates.
+size 0.05 with the mutation rates at 0.95, 0.999 at the pilot's mutation rates.
 
 **Primary phase.** As Part A: a sanity row of 1,000 fits of law `C` reporting the risk difference
 at `t80` against its exact value −0.125039, with `Margins()` gates.
@@ -393,8 +420,9 @@ at `t80` against its exact value −0.125039, with `Margins()` gates.
 2.2 s single-threaded (review E5: ten HGB fits on 1,000 rows 1.09 s). F cells 9,000 × 4.9 s ≈
 12.3 CPU-h; O cells 9,000 × 2.2 s ≈ 5.5 CPU-h; D1-D4 and D6-D7 6,000 × 4.9 s ≈ 8.2 CPU-h; D5
 1,000 × 4.9 s ≈ 1.4 CPU-h; M1 500 × 2.2 s ≈ 0.3 CPU-h; M2 1,000 × 1.1 s ≈ 0.3 CPU-h; primary
-1,000 × 2.7 s ≈ 0.8 CPU-h. About 29 CPU-h; two cloud runners at 4 cores each finish in about 4
-hours. The brief's smoke re-measures it.
+1,000 × 2.7 s ≈ 0.8 CPU-h. About 29 CPU-h for the declared run; two cloud runners at 4 cores
+each finish in about 4 hours. P0 before it: 640 fits ≈ 0.9 CPU-h, up to about 3.4 CPU-h if every
+law falls back to 0.8. The brief's smoke re-measures both.
 
 **Registration.** `VERDICT_EVIDENCE` rows `censored_pit_local/survival` and
 `censored_pit_local/censoring`, rung L2, with the scope literal of Part A's rows (`n_min` 2000,
@@ -403,7 +431,7 @@ and O cells) and the study tuples `("survival-calibration-local", "F1/survival",
 "F3/survival", "D1/survival", "D2/survival")` and `("survival-calibration-local",
 "F1/censoring", "F2/censoring", "F3/censoring", "D3/censoring", "D4/censoring")`, so each rule has a
 passing size and power cell for both outcome families. The scope sentence states the measured sizes
-(F and O) and the power on the `γ = 0.55` laws. The method-evidence page, `evidence.md` and the
+(F and O) and the power on the declared interaction sizes. The method-evidence page, `evidence.md` and the
 validation grid rows.
 
 **The nuisance standard** (`guide/science.md`). (1) The tool ships one learner, the default HGB
@@ -439,10 +467,11 @@ Readings: on true curves the split test's `t` is N(0, 1) to the pilot's precisio
 on correctly specified cross-fitted Cox fits it is conservative (mean `t` below 0, section 2.4);
 the omitted interactions that the global test cannot see are detected, and only by a regressor
 that can learn an interaction (the linear control misses them); with the rows of `X` permuted the
-detection disappears (`permute_x`, M2's control). The `γ = 0.55` laws read mean `t` 4.06 (INT55)
-and 3.07 to 3.31 (CINT, CINTc), against 2.93 for power 0.90, so they are informative but not
-saturated; the design test's 200-fit rule (section 5) confirms each before the declaration
-(`summary.txt`, `summary-2.txt`).
+detection disappears (`permute_x`, M2's control). Against 2.93 for power 0.90, the censoring
+laws read mean `t` 3.07 to 3.31 (CINT, CINTc), informative and not saturated, while `INT55` reads
+4.06 and is near saturation, so D2 carries the informative survival reading (section 5). `INT55c`
+has no pilot reading yet; P0's 200-fit rule (section 5) settles it and confirms the others before
+the declaration (`summary.txt`, `summary-2.txt`).
 
 ## 6. Plots and assessment
 
@@ -487,7 +516,8 @@ support-key value. New public names: `LocalCalibration`,
 1. Plan review and remediation until clean.
 2. Implementation on cleverly-tmle `claude/project-thread-a3gr5k`, implementation review and
    remediation.
-3. Declaration, design test, study design review, runner brief; runs (two cloud runners); reading.
+3. Pilot P0 (the interaction sizes, one cloud runner) and its reading; declaration, design test,
+   study design review, runner brief; runs (two cloud runners); reading.
 4. Registration, docs review, PR, merge. Then Part C's plan.
 
 No dependency on an open row.

@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: Part A complete (#981, #986, #989, #991, #1000). Parts B and C resumed 2026-12-06 after Eric lifted the pause. Part B plan rev 1 (`rows/X131/plan-B.md`: a sample-split studentized regression test of the censored PIT contributions on (A, L), no censoring model needed); pilot done (`rows/X131/pilot-b/`: size 0.050 on true curves, conservative on fitted Cox, omitted interactions detected where the global test is blind). Plan review 1 (plan-B-review.md): amend then implement, 0 blockers, 5 majors; rev 2 remediates all; narrow repeat review next. Part C sources: Brown et al. 2002 readable in the cloud (stat.cmu.edu author copy), Czado et al. read for X130 (archived `rows/X130/sources-local.md` sec. 7, at plans 48ba2db^).
+- State: Part A complete (#981, #986, #989, #991, #1000). Parts B and C resumed 2026-12-06. Part B plan (`rows/X131/plan-B.md`): a sample-split studentized regression test of the censored PIT contributions on (arm code, baseline), no censoring model needed. Review 1 (5 majors) remediated in rev 2 (plans #1367); review 2 (`plan-B-review-2.md`, amend then implement, 2 majors) remediated in rev 3 (P0 pilot of INT55c, CINT, CINTc before the declaration; arm coding tested through `local_calibration`). Implementation in progress on cleverly-tmle `claude/project-thread-a3gr5k` (commits d8d3c2fa `_pit.py` split test, 0168a98d `LocalCalibration`/`local_calibration`, 9bf60b86 plot path; tests `tests/unit/test_local_calibration.py`). Part C sources: Brown et al. 2002 (sources-4.md), Czado via archived `rows/X130/sources-local.md` sec. 7 (plans 48ba2db^).
 - Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
-- Branches: plans and cleverly-tmle `claude/project-thread-a3gr5k` (no tmle commits yet).
-- Open PRs: none.
-- Running jobs: none. Scratch: the thread's scratchpad `pilotB/` (copied to `rows/X131/pilot-b/`).
+- Branches: plans and cleverly-tmle `claude/project-thread-a3gr5k`.
+- Open PRs: plans rev 3 (this change).
+- Running jobs: none.
 - Open decisions: none.
-- Next step: narrow repeat review of plan-B rev 2, then implementation on cleverly-tmle `claude/project-thread-a3gr5k`.
+- Next step: narrow repeat review of rev 3; finish code fixes (`_covariate_matrix`, no-estimator withhold, test 4(a)), docs and implementation review; P0 pilot brief and runner; declaration, design review, runs, registration.
 
 ## Log
 
@@ -70,3 +70,4 @@ One dated entry per step, newest last.
 - 2026-12-06: pause lifted; thread "Resume X131 Parts B and C" resumes the row. Zhao et al. (arXiv 2102.10473v6) and Kim and Ramdas (arXiv 2011.05068v7) read first-hand from the cloud; Part B plan rev 1 drafted; pilot started.
 - 2026-12-06: Part B pilot (`rows/X131/pilot-b/`): split test size 0.050/0.050 on 400 true-curve draws of C; 0.008/0.023 on 129 fitted Cox fits; INT power 1.0 (t 8.2), CINT gamma_c 0.55 power 0.94 (t 3.3); Part A's global test 0 on both; same-half mutation rejects 40/40. Plan rev 1 landed.
 - 2026-12-06: plan-B review 1: amend then implement (0 blocker, 5 major, 11 minor, 4 nit); rev 2 adopts all (INT55/INT55c/CINT/CINTc gated power laws with a 200-fit size rule, red-cell readings, arm coding and an A witness, permute_x control, early_stopping off). Pilot 2: INT55 power 1.0 (t 4.1), CINTc 0.94 (t 3.1), permute_x 0.01-0.06.
+- 2026-12-06: Part B plan review 2 (amend then implement; 2 majors: γ = 0.55 confirmation unbudgeted, arm coding untested through the result path; 6 minors, 1 nit); rev 3 adopts all.
