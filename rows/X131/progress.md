@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: declaration committed and design-reviewed (cleverly-tmle 703e410d, run branch `claude/x131-declared`); runner brief `rows/X131/brief-declared.md` ready (two cloud runners). Cox fix PR esbraun/cleverly-tmle#981 open (also fixes red main: blip sub-panel rule for `replicates`).
-- Thread: "Add survival nuisance calibration (X131)" (cmsg_01SGEzGjUnRawkmyRzYxJfL9Pf6VZTcRz1RuYVdsS9fkNr).
-- Branches: plans and cleverly-tmle `claude/project-thread-p97afc` (Part A code, tests and docs pushed, 7 commits eb9644c0..0e892686).
-- Open PRs: esbraun/cleverly-tmle#981 (Cox converged_ flag).
-- Running jobs: none. Engine underflow fix plan being written (rows/X131/plan-fix-underflow.md).
-- Open decisions: none (Eric chose proceed on pooled evidence for Q6, 2026-12-02 16:24Z).
-- Next step: review the underflow fix plan, implement (bugs first), then rerun the declared study under a fresh declaration at the fixed commit; then register.
+- State: Part A complete (#981, #986, #989, #991, #1000). Parts B and C resumed 2026-12-06 after Eric lifted the pause. Part B plan rev 1 (`rows/X131/plan-B.md`: a sample-split studentized regression test of the censored PIT contributions on (A, L), no censoring model needed); pilot done (`rows/X131/pilot-b/`: size 0.050 on true curves, conservative on fitted Cox, omitted interactions detected where the global test is blind). Opus plan review next. Part C sources: Brown et al. 2002 readable in the cloud (stat.cmu.edu author copy), Czado et al. read for X130 (archived `rows/X130/sources-local.md` sec. 7, at plans 48ba2db^).
+- Thread: "Resume X131 Parts B and C" (cmsg_013CscbJrJhves7imeu355zqMXWbTALDQx337NB4mEGL5p).
+- Branches: plans and cleverly-tmle `claude/project-thread-a3gr5k` (no tmle commits yet).
+- Open PRs: none.
+- Running jobs: none. Scratch: the thread's scratchpad `pilotB/` (copied to `rows/X131/pilot-b/`).
+- Open decisions: none.
+- Next step: Opus plan review of plan-B rev 1 (pinned at its plans main commit), remediation until clean, then implementation.
 
 ## Log
 
@@ -67,3 +67,5 @@ One dated entry per step, newest last.
 - 2026-12-04 03:03Z: runner's first launch stopped at the drift gate: witness b2:86 truth 1e-17 off (truth was declared exact; it is the law's integral, recomputed per machine). Eric approved (card 03:46Z) reading truth within 1e-9; tmle 6e4c3ee061; runner relaunched in a fresh DIR. First launch's outputs at claude/x131-bootstrap-rerun-ckpt 7c7c5e3.
 - 2026-12-04 15:16Z: bootstrap rerun merged as cleverly-tmle #1000 (db62f9e7, Eric chose merge on card): 58 fits (52 keys + witnesses) at 6e4c3ee061, every control passed, no verdict moved (B1 12/12, B2 18/18; SE ratio moves <= 4.3e-5). Part A of X131 is complete. Open: Parts B (local test) and C (longitudinal forms) per scope.md, asked of Eric under the no-new-work rule.
 - 2026-12-04 19:00Z: Eric chose to park Parts B and C (card). Row stays on the tracker; resume from scope.md when the no-new-work rule is lifted.
+- 2026-12-06: pause lifted; thread "Resume X131 Parts B and C" resumes the row. Zhao et al. (arXiv 2102.10473v6) and Kim and Ramdas (arXiv 2011.05068v7) read first-hand from the cloud; Part B plan rev 1 drafted; pilot started.
+- 2026-12-06: Part B pilot (`rows/X131/pilot-b/`): split test size 0.050/0.050 on 400 true-curve draws of C; 0.008/0.023 on 129 fitted Cox fits; INT power 1.0 (t 8.2), CINT gamma_c 0.55 power 0.94 (t 3.3); Part A's global test 0 on both; same-half mutation rejects 40/40. Plan rev 1 landed.
