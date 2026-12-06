@@ -1,5 +1,7 @@
 # X163-F4 fix plan: positivity over the units at risk, not only the followers
 
+Rev 2 (plan review 1, [plan-review-1.md](plan-review-1.md): 3 major, 8 minor, folded below).
+
 Finding: [X163-F4](../../../../external-review/library-audit-2026-12-06/findings/X163-F4.md).
 Base: cleverly-tmle `main` @ `7fec4e78`; branch `claude/project-thread-tv7w2e`.
 
@@ -16,48 +18,65 @@ fit reads `supported` with no warning. The point family warns on the same node.
 
 ## Change
 
-1. **Node-level positivity over the at-risk units.** For each regimen fit and each scored node
-   t, take the raw node factor of the plan, `f_t = cumulative_unbounded[:, t-1] /
-   cumulative_unbounded[:, t-2]` (`f_1 = cumulative_unbounded[:, 0]`), on `step.at_risk` (the rows
-   whose history is observed and consistent with the plan before node t). The share of those rows
-   with `f_t` below the lower `g_bounds` limit is the node's positivity share. Node level, not the
-   cumulative prefix, so depth alone (a product of moderate factors) does not trigger it, which TR
-   "Finite-sample choices" warns against. `f_t` is the product of the treatment factor of the
-   plan's arm and the censoring factor at t, the two things a unit at risk must do to stay a
-   follower. A zero denominator (raw prefix 0 at t-1) cannot occur on at-risk rows that the
-   recursion keeps; guard it as share 1 at that row and say so in a comment.
-2. **Warning.** In `_warn_on_truncation`, beside the existing scored-row warning, warn once with
-   `PositivityWarning` naming each regimen and node whose at-risk share exceeds
-   `_TRUNCATION_WARN_FRACTION` (5%, the existing constant), and the draws on a repeated fit, in the
-   existing format. Text: the share of units at risk whose estimated chance of taking the plan's
-   arm and staying observed at that node is below the lower bound; those units cannot be
-   compared with followers like them, so the estimate there rests on the outcome model's
-   extrapolation; inspect `res.diagnostics.support().to_frame()`. It fires in sample, cross-fitted
-   (the retained out-of-fold pair), clustered and weighted fits alike.
-3. **Report.** Add a column `share_at_risk_below_bound` to `diagnostics.support().to_frame()`
-   per regimen and node, beside `share_truncated`.
-4. **Scope.** Plans with a policy node (stochastic, MTP, IPSI tilt) are skipped: their node
-   "factor" is a density ratio and their positivity is X156's and X157's. Hazard and survival
-   routes use the same `RegimenFit`; the check applies where `scored_nodes` and `at_risk` exist.
-   No number, label or interval changes; only a warning and a diagnostic column.
+1. **Node-level positivity over the at-risk units, iterated-mean routes.** For each draw, each
+   regimen fit with `steps` (LTMLE, SDR, IPSI and MSM fits on the iterated mean) and each step,
+   read the plan's treatment factor `mechanism.treatment[t-1][label]` and censoring factor
+   `mechanism.censoring[t-1][label]` (the arrays `sdr.node_factors` multiplies; the competing
+   factor is already folded into the censoring factor) of that draw's retained mechanism, on
+   `step.at_risk`. No division, so an exact zero factor (a saturated learner) is counted, not a
+   `RuntimeWarning`. A test pins that on iterated-mean fits these factors reproduce the ratio of
+   successive `cumulative_unbounded` columns where the denominator is positive, in sample and
+   cross-fitted (the retained pair the fit divides by). Shares: the fraction of at-risk rows whose
+   treatment factor is below the lower `g_bounds` limit, and the same for the censoring factor;
+   unweighted and per unit row, as the point family (`estimators/tmle.py:7184`).
+   - Nodes with a policy, MTP or tilt (`_node_kind` in `mtp`, `policy`, `tilt`) are skipped node
+     by node, so a plan's label nodes keep the check.
+   - **Out of scope, stated and pinned by a test:** hazard fits (`scored_nodes` sets at-risk equal
+     to followers and the retained arrays are at the observed level), separable fits
+     (`steps=()`), g-computation and the parametric g-formula (they skip `_warn_on_truncation`).
+     They read `nan` in the new column. The finding file sends hazard to X168, separable to X165
+     and the two auxiliaries to X166 as residuals of the same defect.
+2. **Warning.** In `_warn_on_truncation`'s caller, one `PositivityWarning` naming each regimen,
+   node and component (treatment, censoring) whose share exceeds `_TRUNCATION_WARN_FRACTION`, with
+   the draws on a repeated fit. Text modelled on the point family: "x% of the units still following
+   plan P at node t have an estimated (or known, when declared) chance of the plan's treatment
+   below the lower bound g; for them the data hold almost no followers like them, so the estimate
+   there rests on the outcome model's extrapolation". The censoring line says "of staying
+   uncensored". The message avoids the word "truncation" (the deep-LTMLE study classifier counts
+   it as positivity, which it is).
+3. **Report.** `LongitudinalStageRow.share_at_risk_below_bound` (the larger of the two shares,
+   `None` out of scope) and its frame column; `LongitudinalDiagnostics.draw_max_share_at_risk_below_bound`
+   per draw; docstring of `LongitudinalDiagnostics` updated.
+4. **assess().** `assessment.py` `_support_facts` (~5135) and the longitudinal branch of
+   `_support_warning` (~6303) read the new per-draw maximum beside `share_truncated`, so `assess()`
+   flags the node. `assessment.py` is X178's hot file; X178 has no fix thread yet, so the change is
+   made here and named in the PR.
+5. No number, label or interval changes. The summary's "Warnings" block shows the new warning
+   (pinned by a test); the summary plan table and the `weights_capped` note are unchanged.
 
 ## Tests (targeted)
 
-- New tests in `tests/unit/` (the module that tests `_warn_on_truncation` today, found by grep):
-  - the separation law warns, names `always` at t=1, in sample and cross-fitted, and the support
-    frame's new column reads the hand-computed share (exact, from the retained arrays);
-  - **deliberate-mutation control**: computing the share on `trained_on` instead of `at_risk`
-    makes the separation test fail (written as an assertion that the trained-on share is 0 while
-    the at-risk share is above 0.3, so the two masks are proven different on this law);
-  - **no false alarm**: `make_longitudinal(n=2000)` with its own mechanisms gives no new warning
-    (the canonical law's minimum node factor is far above 0.01), and a five-node law with
-    moderate factors whose cumulative prefix falls below 0.01 gives no new warning (depth only);
-  - a known-mechanism fit and a stochastic plan raise nothing new.
-- Rerun the existing truncation and support-diagnostic tests, the summary snapshot tests that
-  read the support frame's columns, and `tests/unit/test_documentation_*` tests that print the
-  support frame, if any.
-- Docs: TR "Finite-sample choices" names `share_truncated`; add the new column and the warning in
-  one sentence there, and in the user guide where `share_truncated` is explained, after the
-  docs-impact step.
-- No study regenerates: no estimate, interval or label changes (warnings are not study outputs;
-  check `grep -rn PositivityWarning tests/studies` for any study that asserts no warning).
+- **Exact witness, no learner:** a declared known mechanism at two nodes with censoring where the
+  all-row, at-risk and follower populations differ at node 2: the plan's node-2 arm has declared
+  probability 0.004 for units with `L2 > 1` (a share of the at-risk rows computed by hand from the
+  frame), the censoring factor 0.003 for another subgroup. Assertions: the reported treatment and
+  censoring shares equal the hand-computed at-risk shares exactly; they differ from the shares over
+  all rows and over followers (so a mask swap to either fails); dropping the censoring factor would
+  miss the censoring line (asserted separately).
+- **Dynamic-rule witness:** a rule whose plan arm differs from the observed arm on a known
+  subgroup; the share reads the plan arm's probability (reading the observed arm gives a different,
+  hand-computed share).
+- r06 separation law: warns naming `always` at t=1, in sample and cross-fitted; `assess()` flags it.
+- No false alarm: `make_longitudinal`; a five-node law whose cumulative prefix falls below 0.01
+  from depth alone; a known mechanism with overlap. A known deterministic mechanism warns with
+  "known" in the text.
+- Hazard, separable and g-computation fits: column `nan`, no new warning (scope pin).
+- Targeted runs: the new module, the truncation and support-diagnostic tests, assessment tests,
+  summary snapshot tests, `test_stopping_rule_longitudinal.py`, long-panel and repeated-outcome
+  modules (many run under `simplefilter("error")`), and the longitudinal notebook slow tests. The
+  whole fast suite runs in CI (project rule: never in the cloud).
+- Docs: TR "Finite-sample choices" and the user guide where `share_truncated` is explained: the
+  new column, the warning, what the threshold means (the lower `g_bounds`, so a tiny user bound
+  silences it; unweighted; noisy on small at-risk sets).
+- Studies: none regenerate. `tests/studies/deep_ltmle_crossfit.py` records warning counts per arm
+  but gates no verdict on them.
