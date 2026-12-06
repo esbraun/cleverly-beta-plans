@@ -8,7 +8,7 @@
 - Open PRs: none.
 - Running jobs: Part B declared run (`brief-b-declared.md`, pin 4e179ed7 on cleverly-tmle `claude/x131b-declared`), two cloud runners (shard 1/2, shard 2/2 then merge); checkpoints on `claude/x131b-declared-ckpt`. P0 finished (04e8915f on `claude/x131b-p0-ckpt`).
 - Open decisions: none.
-- Next step: read the declared run from its runners; register (VERDICT_EVIDENCE rows, registry, method-evidence page with the global rate beside the local one, evidence.md, grid); docs review; cleverly-tmle PR, CI, merge. Part C plan rev 1 (`plan-C.md`) in review; Haslinger et al. 2010 requested from the local research thread.
+- Next step: read the declared run from its runners; register (VERDICT_EVIDENCE rows, registry, method-evidence page with the global rate beside the local one, evidence.md, grid); docs review; cleverly-tmle PR, CI, merge. Part C plan rev 2 (`plan-C.md`) in review 2; Haslinger et al. 2010 requested from the local research thread.
 
 ## Log
 
@@ -78,3 +78,4 @@ One dated entry per step, newest last.
 - 2026-12-06: study design review (`study-B-review.md`: amend then run; 0 blockers, 0 majors, 4 minors, 4 nits); all adopted in plan rev 5 and cleverly-tmle 5380b0a7, including the optional L1 cell (law C at n = 8000, 500 fits, 7.9 CPU-h). The run waits only on P0's interaction sizes.
 - 2026-12-06: P0 read (04e8915f): INT55c selected at gamma 0.7 (rejection 0.50 at 0.55, 0.69 at 0.6, 0.895 at 0.7); CINT 0.97 and CINTc 0.925 at 0.55; the global test rejects at most 0.025 on the selected broken runs (Wilson upper at most 0.057). Declaration at cleverly-tmle 4e179ed7: `GAMMA` INT55c 0.7, `TARGET_TIME` INT55c 1.020209, `DECLARATION_PENDING` cleared, P0 summary committed; design and provenance tests pass (259). Declared-run brief `brief-b-declared.md` (13,000 + 14,000 keys, about 39 CPU-h, two cloud shards), branch `claude/x131b-declared` pushed.
 - 2026-12-06: Part C plan rev 1 (`plan-C.md`): one sequential censored PIT along each unit's observed path (a coupling with a unit-rate Poisson clock; Czado's randomized PIT per step), reused through Part A's Wald and Part B's local test; event and censoring clocks on `longitudinal`, death, censoring and visit clocks on `continuous_longitudinal`. Check `pilot-c/seqpit_check.py`: size 4.7% and 5.8% on 600 draws with history-dependent censoring.
+- 2026-12-06: Part C plan review 1 (`plan-C-review.md`: amend then implement; 1 blocker, 6 majors, 5 minors, 4 nits). Blocker: the path PIT is calibrated for any filtration, so it cannot see an omitted covariate after baseline (review run R1). Rev 2 adds a per-step residual split test for omissions, keeps the path PIT for time-shape and functional-form errors, and adopts every other finding.
