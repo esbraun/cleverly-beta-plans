@@ -21,6 +21,8 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | TMLE against one-step ladder | pending: X145's harness and its statistical review |
 | RMST, RMTL, ratios agree with the curve | pass: p01, p05, p10 (exact by integration of the reported curve, non-unit grid, stored equals derived; RMST + sum of RMTL = tau) |
 | invariances: row order (in sample), non-default index, dtypes, labels, dotted names | pass: p02, p18 (bit-identical) |
+| invariances: reference swap | pass: p20 (estimates sum to 0.0, intervals mirror exactly) |
+| invariances: row order under cross-fitting | not run as exact: needs folds keyed to unit ids through a fold plan (X146's surface); default folds move the estimate by 1e-3, as expected (p06, report only) |
 | invariances: backends | pass: p18 (polars, `pyarrow.Table`, Arrow-backed pandas give bit-identical estimates and return the input backend) |
 | path agreement: `random_state`, `n_jobs`, `keep_learners`, save/load, `to_frame` against `curve` | pass: p06 (exact) |
 | path agreement: `max_memory_bytes` | pass for the documented behaviour: LTMLE has no chunked path; a budget under the prediction refuses before fitting with the prediction stated (p06). Guard accuracy against measured peak is C6 |
@@ -29,6 +31,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | replicates | pass: p17b (library JK1 SE within 2% of a hand refit jackknife); the IC SE differs from JK1 by sampling noise of 20 replicates |
 | clusters | pass: p08 (singletons equal the unclustered SE; one cluster refused) |
 | nonzero witness for terms that vanish at the truth | pass: p13b (pooling), p09 with `eliminate=` (the prevented cause's ordering within a node changes the hand answer, and the fit matches the documented order) |
+| drift-corrected survival TMLE (`drift.py`) | partial. Audited: refusals (p08), the `DriftRecord` (p20: every reduction fitted, scores below the stopping threshold, converged, on a right and a wrong event learner), and the smoke. The smoke cannot tell the drift correction from a no-op, because with correct mechanisms all three routes agree. The correction's own terms are pinned by the exact-law drift identity with its mutations (check 5 of `tests/unit/test_survival_drtmle.py`), and its behaviour with one side wrong by the registered `survival-dr-tmle` study; a new audit witness would be a declared study (plan section 6), not run here |
 | Monte Carlo smoke | pass: p11, 200 replicates each at n 1,000 and 2,000 over 10 configurations (iterated mean, hazard one step, one and two causes, and `DRTMLEMethod`, all cross-fitted with logistic and linear learners): no alarm. Table: [probes/p11_results.md](probes/p11_results.md) |
 
 ## C3 Input edge cases
@@ -36,15 +39,15 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | item | verdict |
 | --- | --- |
 | n below the fold count, few treated in a fold | pass: p15 (n 12 with 10 folds fits with `SparseInfluenceWarning`; 3 treated warns `PositivityWarning`); n 3 refused (p02) |
-| 1% treated, perfect separation | X163-F4 (complete baseline violation silent and `supported`) |
+| 1% treated, perfect separation | 1% treated (28 units): fits, `supported`, only `SparseInfluenceWarning`, fitted probabilities above the 0.01 bound (p20): pass. Perfect separation: X163-F4 (also seen) |
 | constant, duplicated, collinear covariates; p > n | pass: p02, p18 |
 | NaN, `pd.NA`, inf in covariates, treatment, time, event | pass: p02 (each refused, column named) |
 | string covariate | X163-F1 |
-| 1,000-level category; pandas categorical | pass: p18 (numeric codes and numeric-string categories parsed as numbers) |
+| 1,000-level category; pandas categorical | X163-F1 (also seen): p18 fits, but a categorical of numeric-string labels is read as numbers (an ordinal reading) where the point family one-hot encodes |
 | object, bool, string, nullable treatment labels | pass: p02, p18 |
 | polars, Arrow, `pyarrow.Table` | pass: p18 |
 | non-string and dotted column names | pass: p02 |
-| ties, zero and negative times, no events, no events in an arm | pass: p02 (zero and negative refused; no events refused naming the cause; an arm with no event gives the documented risk 0 with no interval) |
+| ties, zero and negative times, no events, no events in an arm | pass: p02 (zero and negative refused; no events refused naming the cause; an arm with no event gives the documented risk 0 with no interval; the contrast also loses its interval, undocumented: X168-F3) |
 | censoring between grid times, before the first grid time, after the last | pass: p02 (refused, refused, accepted) |
 | weights zero, negative, extreme | pass: p08 (negative refused; concentrated weights warn with the effective size) |
 | clusters of one and a single cluster | pass: p08 |
@@ -64,7 +67,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 
 | item | verdict |
 | --- | --- |
-| labels follow the rows on the probed fits | pass: in-sample and cross-fitted, iterated mean and hazard, one and two causes (p01, p02, p05, p11) |
+| labels follow the rows on the probed fits | pass: in-sample and cross-fitted, iterated mean and hazard, one and two causes (p01, p02, p05, p11). Note: the documented default (cross-fitted, four grid times) reads experimental because G17 registers five nodes; an in-sample fit with administrative censoring only reads experimental ("differing on missing") while the censored fit reads `supported`. Both under-claim, so neither is a finding |
 | label under a positivity failure | X163-F4 |
 | X145's automated cross-check | pending: X145 and X182 |
 | B2 path with CatBoost | pending: C6 cells (CatBoost is not in the audit venv yet) |
@@ -84,7 +87,7 @@ prediction against measured peak; `SurvivalDRTMLE` at R0 (its guard is off by de
 | argument names across siblings | pass with note: `TimeToEvent(baseline=)` against `PointTreatment(adjustment=)` is the documented longitudinal vocabulary |
 | result surface (`curve`, `to_frame`, `summary`, `ratio`, `rmst`, `rmtl`, `incidence_total`) | pass: p05, p06, p10 |
 | refusal text names the user's keywords | X168-F1 |
-| global state (NumPy RNG, warning filters) | pass: p15 |
+| global state (NumPy RNG, warning filters, matplotlib rcParams and open figures) | pass: p15, p20 (`plotting.curve` and `overlap(censoring=True)` on a survival fit return a figure, leave rcParams unchanged and no stray figure; drawing correctness is X180's and X181's) |
 | dataset argument validation | X168-F2 |
 
 ## T9 Survival
@@ -95,6 +98,7 @@ prediction against measured peak; `SurvivalDRTMLE` at R0 (its guard is off by de
 | monotone where promised (hazard one step) | pass: p19 (0 of 60 curves dip on a law with near-zero hazard at two nodes; the iterated-mean curves did not dip either, so this law is no witness for `isotonic=True`, which the registered isotonic-binding study covers) |
 | cause-specific risks sum to at most one | pass: p05 (`incidence_total` `excess` 0) |
 | RMST, RMTL, ratios agree with the curve | pass (C2 row) |
-| ties, administrative censoring at the horizon, no events in an arm | pass: p02 |
+| ties, administrative censoring at the horizon, no events in an arm | pass: p02; the contrast beside an arm with no event: X168-F3 |
+| late entry | n/a: no page promises delayed or left-truncated entry on the discrete-time surface |
 | declared grid times and interpolation | pass: an event between grid times counts at the next grid time (p02) |
 | tens of thousands of distinct event times | n/a here: binned onto the grid; X170 owns continuous time |
