@@ -1,72 +1,80 @@
 # X172-F1 fix plan: a continuous negative control on a fit with a classifier outcome learner
 
 Finding: [X172-F1](../../../../external-review/library-audit-2026-12-06/findings/X172-F1.md).
-Code branch (cleverly-tmle): `claude/project-thread-hl16lg`, one PR with X172-F2.
+Code branch (cleverly-tmle): `claude/x172-f1-f10` from main after the F2 PR, one PR with X172-F10.
+Revision 2: plan review 1 (2026-12-06) is folded in; it rejected the soft-label stacking design
+(option B of revision 1) as written, and this revision takes its alternative C with A as the
+fallback.
 
 ## The defect
 
 `_control_estimator` (`validation/refute.py:5208`) keeps the fit's classifier for a continuous
-control on a point fit, which has no pseudo-outcome learner; scikit-learn classifiers then raise
+control on a point fit, which has no pseudo-outcome learner. scikit-learn classifiers then raise
 `Unknown label type: continuous` inside the control refit, after the other tests' refits, and
-`planned_refits` accepts the request. CatBoost's classifier happens to run because it accepts soft
-labels on the bounded scale.
+`planned_refits` accepts the request. `CatBoostClassifier` does not "accept soft labels": on float
+targets it fits `MultiClass` with one class per distinct value (review 1 checked 300 rows, 300
+classes), and the library's regression path reads `predict`'s training label as Q. So the
+CatBoost path that "runs" today returns a silently wrong control fit, and at 100k rows it is
+infeasible.
 
-## Options
+## Why not stacking (revision 1, option B)
 
-**A. Refuse in preflight.** A new `refute_refusal` rule: a non-binary negative control (or
-`future_treatment` control) on a point fit whose outcome learner is classification-only
-(`_classification_only_learner`) refuses with `IMPLEMENTATION_GAP`, naming the remedies (a binary
-control, a fit with a regression-capable outcome learner or the default library). Smallest change;
-withdraws the test from every classifier pipeline, CatBoost's included, which runs today.
+A non-binary outcome's initial Q is fitted with the learner's own loss on the scaled target and
+read through `predict` (`_nuisance.py:3136`, `learners/_fitting.py:582`), so the stacking design
+rested on a false premise. It also needs a strict weight check (a `fit(**kwargs)` or Super Learner
+candidate that drops the weights predicts 0.5 silently), grouped inner CV so a unit's two copies
+stay together, and it changes the meaning of row-count hyperparameters and turns on
+`HistGradientBoosting`'s early stopping. Each is fixable, but together they make a learner
+configuration the user never chose.
 
-**B. Fit the classifier on the bounded scale by the exact soft-label identity (recommended).**
-With bounds `[l, u]`, the control's scaled target `y* = (y - l)/(u - l)` lies in `[0, 1]`, and the
-TMLE initial fit for a bounded continuous outcome minimises the logistic cross-entropy
-`-sum_i w_i [y*_i log q_i + (1 - y*_i) log(1 - q_i)]` (Gruber and van der Laan 2010). That loss is
-exactly the weighted binary log-loss of the stacked sample `{(x_i, 1, w_i y*_i), (x_i, 0,
-w_i (1 - y*_i))}`. So a classifier that accepts `sample_weight` fits the control by its own loss,
-and `predict_proba[:, 1]` estimates `E[y* | A, W]`. The control estimator wraps the fit's
-classifier in a small private adapter that stacks, fits with weights and predicts the class-1
-probability; the adapter carries the classifier's family marker so the support reading is
-unchanged.
-- Bounds: a continuous control on a classifier fit always takes its observed range, also on an
-  in-sample fit with no `q_bounds`, because the classifier needs the `[0, 1]` scale; the report's
-  bounds clause already prints them.
-- A classifier without `sample_weight` support: rule A's refusal, before any refit.
-- The detail names "the fit's outcome classifier, fitted on the control's bounded scale by
-  weighted soft labels", replacing the false "pseudo-outcome learner" wording on point fits.
-- Cost: twice the rows for the control's outcome fits (one refit of one test).
-- Scope of the claim: the control fit is a different learner configuration from the fit's own
-  outcome fit (as the longitudinal swap already is); the scope reading is the control fit's own
-  (`refute.py:6972-6986`), so no verdict row covers a classifier on a continuous control unless
-  its configuration matches one.
+## Change
 
-Recommendation: B, because it makes the documented test work for every classifier pipeline
-(CatBoost and scikit-learn alike) by the loss TMLE already uses for bounded outcomes, and falls
-back to A's refusal only where no correct fit exists.
+**C. A declared regression learner for the control.** `refute()` and `planned_refits()` gain
+`negative_control_learner=` (a scikit-learn-compatible regressor, default `None`), mirroring the
+structural fit's `regression_learner=` and the rule that users bring their own learners. When the
+control is non-binary and the fit's outcome learner is classification-only (the existing
+`_classification_only_learner`, which counts `CatBoostClassifier`, plus a binomial `GLM`), the
+control refit uses `negative_control_learner`, cloned per fold, on the control's bounded scale as
+any continuous outcome. It is ignored, with a `UserWarning`, when the control is binary or the
+outcome learner already regresses. On a longitudinal fit it takes the place of the pseudo-outcome
+learner for the control only when given; the current longitudinal swap stays the default there.
+
+**A. Otherwise refuse in preflight.** A new rule in `_refute_preflight` (so `planned_refits`
+raises the same record): a non-binary control on a point fit with a classification-only outcome
+learner and no `negative_control_learner` refuses with `invalid_declaration`, before any refit,
+naming the two remedies (pass `negative_control_learner=`, or a binary control).
+
+Wording: `_control_learner_clause` / `_learner_clause` name "the declared control learner, <name>"
+and stop calling the fit's own classifier a pseudo-outcome learner on point fits.
+
+Scope reading: unchanged. The NCO reading uses the primary fit's configuration with the control's
+family and event count (`refute.py:6972-6986`), and learners are not a scope axis (X129), so a
+gaussian-control row whose other axes match covers this reading. No family marker is copied.
 
 ## Tests (targeted)
 
-1. Exact: the adapter's fitted `LogisticRegression(penalty=None)` coefficients equal those of a
-   direct quasi-binomial GLM fit of `y*` (statsmodels or `cleverly.learners.GLM(family=
-   "binomial")` on fractional targets) to `1e-6`; mutation control: stacking with unit weights
-   moves them.
-2. The F1 repro runs for `LogisticRegression` and `HistGradientBoostingClassifier`, in-sample and
-   cross-fitted, and `planned_refits` counts the stacked fits; a classifier without
-   `sample_weight` refuses before any refit with the same refusal from `planned_refits`.
-3. A nonzero witness: a confounded control (shares an unmeasured cause with A) gives `|z| > 4` and
-   a valid control `|z| < 3` at n = 2,000 with `LogisticRegression` (seeded, as the existing
-   negative-control witnesses do).
-4. Run `test_refutation_reference.py`, `test_refuter_input_reuse.py`, `test_planned_refits.py`,
-   `test_longitudinal_negative_controls.py` (unchanged path).
+1. The F1 repro with `LogisticRegression` and `HistGradientBoostingClassifier`, in sample and
+   cross-fitted, and with a `CatBoostClassifier` when installed (else a stub classifier that
+   treats float labels as classes): without the keyword `refute()` refuses before any refit (a
+   counting learner records no fit) and `planned_refits` raises the same refusal; with
+   `negative_control_learner=LinearRegression()` it runs.
+2. Wiring witness: the control refit's initial Q equals the declared learner's predictions on
+   the design (a spy learner records its `fit` targets and `predict` outputs), and the targets
+   are the control's scaled values; mutations (the fit's classifier, an unscaled target) fail it.
+3. Power and null at n = 2,000, seeded: a control sharing an unmeasured cause with the treatment
+   gives `|z| > 4`; a valid control `|z| < 3`.
+4. A binary control, or a regression outcome learner, with the keyword set warns and ignores it.
+5. Run: the NCO test modules, `test_planned_refits.py`, `test_refuter_input_reuse.py`,
+   `test_longitudinal_negative_controls.py`, `test_refute_checkpoint.py -k negative`.
 
 ## Docs
 
-TR "Negative controls" sentence on classifier fits (point and longitudinal cases stated
-separately); the `_control_estimator` docstring; the UG "Test a control outcome" paragraph gains
-one sentence. `python -m tests.docs_impact` decides the rest.
+TR "Negative controls": the classifier sentence becomes the point and longitudinal cases with the
+new keyword; the `refute`/`planned_refits` parameter docs; the UG "Test a control outcome"
+paragraph gains one sentence. `python -m tests.docs_impact` decides the rest. New code stays in
+`refute.py` (no new module).
 
 ## Studies
 
-The point negative-control rows registered GLM pipelines with a control of the outcome's family,
-so their cells never reach this path; no study reruns.
+None. The registered point NCO laws carry controls of the outcome's own family
+(`refuter_calibration_point.py:27`), so a classifier fit never meets a continuous control there.
