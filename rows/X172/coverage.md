@@ -87,3 +87,27 @@ instead of re-deriving.
 | Facade and function agree | pass on supported families (p01); **X172-F3** on unavailable ones |
 | `bool(report)` raises on a descriptive report (P4) | pass (p01) |
 | Argument names match siblings (`random_state`, `n_replicates`, `checkpoint`, `progress`) | pass by reading signatures of `refute`, `planned_refits` and `learners` |
+
+## Findings review 1 remediation (2026-12-06)
+
+Review 1 (fresh reviewer, review model) confirmed F1 to F9 at their severities, found no
+duplicate root cause in any row's findings, corrected F2 (a unit test pins the defect; design II
+note) and listed coverage gaps. Verdicts for the gaps:
+
+| gap | verdict |
+| --- | --- |
+| Placebo power against an estimator leak (T10) | pass: an outcome learner that swaps in the original treatment gives placebo mean +1.073, t +100.8; the honest learner +0.008, t +0.59 (p13) |
+| `progress` exception stops the call (P31) | pass (p13) |
+| `n_jobs=1` against `n_jobs=4` | pass, identical refits (p13) |
+| Arm relabel: reference 1 against reference 0 negates every placebo and subset refit | pass, exact (p13) |
+| `placebo_mode="draw"` on a 1% third arm keeps every arm (P12) | pass, 20 refits ran (p13) |
+| `_subset_draw` design-I reference | pass as documented: the user guide states the single share's reference does not account for a sampling design |
+| Sampled refute equals `refute()` of the sampled fit (P32) | repo witness `test_refute_sampled.py::test_w1_a_sampled_point_call_is_the_refutation_of_the_sampled_frame` and the panel variant; p08 checks the no-op and the sample record |
+| `bootstrap_stability` keeps folds and seeds (P26); strata held under measurement error (P27) | repo witnesses `test_refute_checkpoint.py`, `test_capability_row_predicates.py`, `test_measurement_error_panels.py`; p05 zero-noise equality |
+| Replicate-weight refusals (P20) | repo witness `test_refusal_codes.py`; not reprobed |
+| `unavailable` on blip, ATMLE, continuous longitudinal, EP curves (P34) | repo witness `test_assessment_coverage_table.py` rebuilds the table from the declarations; the function path's gap on these families is part of F3 |
+| `noise_nodes` per node (P17) | pass: `noise_nodes=True` changes the longitudinal refits (p12) |
+| Level smoke on the other registered configurations (binary TMLE, CTMLE, DR-TMLE, longitudinal) | not re-smoked: the registered study cells measured them (refuter-calibration-point and -longitudinal); one T1-like smoke reproduced its size; no alarm motivates more |
+| Row-order and column-order invariance | not applicable as exact checks: placebo, subset and noise draws are positional by design, so reordering rows changes the draws; column-name and dtype invariance pass (p11) |
+| Warning filters, thread pools, `save`/`load` of a report | `RefutationResult` has no `save`; warning filters and thread limits are owned by X146/X148 shared checks; the default refute path changes neither the NumPy RNG nor the frame (p01) |
+| Warning counts on the reference workload; C6; fuzzer; support cross-check | waiting on X145 |
