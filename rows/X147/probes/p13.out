@@ -1,0 +1,48 @@
+long RegimeContrast tmle cf | OK planned 80 upper(min 60) counted 80 {'LogisticRegression': 40, 'LinearRegression': 40}
+long RegimeContrast tmle in | OK planned 8 upper(min 6) counted 8 {'LogisticRegression': 4, 'LinearRegression': 4}
+long RegimeContrast sdr cf | OK planned 120 upper(min 100) counted 120 {'LogisticRegression': 80, 'LinearRegression': 40}
+long RegimeContrast sdr in | OK planned 8 upper(min 6) counted 8 {'LogisticRegression': 4, 'LinearRegression': 4}
+long RegimeContrast ipsi cf | OK planned 120 upper(min 100) counted 120 {'LogisticRegression': 80, 'LinearRegression': 40}
+long RegimeContrast ipsi in | OK planned 8 upper(min 6) counted 8 {'LogisticRegression': 4, 'LinearRegression': 4}
+long RegimeContrast gcomp True | planned_fits CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseli
+long RegimeContrast gcomp in | OK planned 8 upper(min 6) counted 8 {'LogisticRegression': 4, 'LinearRegression': 4}
+long RegimeContrast ipw True | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long RegimeContrast ipw False | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long RegimeContrast parametric_gformula True | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+long RegimeContrast parametric_gformula False | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+long RegimeContrast riesz_tmle True | planned_fits MethodConfigurationError a direct representer fits no treatment, censoring or missingness model, so the declared learner would be ignored. Drop the mechanism learner, or use representer
+long RegimeContrast riesz_tmle False | planned_fits MethodConfigurationError a direct representer is a cross-fitted minimum-distance fit (Chernozhukov, Newey and Singh 2022, equation (3.7)); an in-sample fit has no rate or inference resu
+long RegimeMean tmle cf | OK planned 60 upper(min 50) counted 60 {'LogisticRegression': 40, 'LinearRegression': 20}
+long RegimeMean tmle in | OK planned 6 upper(min 5) counted 6 {'LogisticRegression': 4, 'LinearRegression': 2}
+long RegimeMean sdr cf | OK planned 100 upper(min 90) counted 100 {'LogisticRegression': 80, 'LinearRegression': 20}
+long RegimeMean sdr in | OK planned 6 upper(min 5) counted 6 {'LogisticRegression': 4, 'LinearRegression': 2}
+long RegimeMean ipsi cf | OK planned 100 upper(min 90) counted 100 {'LogisticRegression': 80, 'LinearRegression': 20}
+long RegimeMean ipsi in | OK planned 6 upper(min 5) counted 6 {'LogisticRegression': 4, 'LinearRegression': 2}
+long RegimeMean gcomp True | planned_fits CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseli
+long RegimeMean gcomp in | OK planned 6 upper(min 5) counted 6 {'LogisticRegression': 4, 'LinearRegression': 2}
+long RegimeMean ipw True | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long RegimeMean ipw False | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+long RegimeMean parametric_gformula True | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+long RegimeMean parametric_gformula False | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+long RegimeMean riesz_tmle True | planned_fits MethodConfigurationError a direct representer fits no treatment, censoring or missingness model, so the declared learner would be ignored. Drop the mechanism learner, or use representer
+long RegimeMean riesz_tmle False | planned_fits MethodConfigurationError a direct representer is a cross-fitted minimum-distance fit (Chernozhukov, Newey and Singh 2022, equation (3.7)); an in-sample fit has no rate or inference resu
+long IncrementalMean ipsi cf | OK planned 100 upper(min 90) counted 100 {'LogisticRegression': 80, 'LinearRegression': 20}
+long IncrementalMean ipsi in | OK planned 6 upper(min 5) counted 6 {'LogisticRegression': 4, 'LinearRegression': 2}
+long IncrementalMean parametric_gformula True | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+long IncrementalMean parametric_gformula False | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+tte RegimeContrast tmle cf | OK planned 160 upper(min 80) counted 160 {'LogisticRegression': 40, 'LinearRegression': 120}
+tte RegimeContrast tmle in | OK planned 16 upper(min 8) counted 16 {'LogisticRegression': 4, 'LinearRegression': 12}
+tte RegimeContrast collaborative_tmle True | planned_fits CapabilityError SurvivalCTMLE fits its candidate mechanisms as the main-term logistic models of the source, so it takes no treatment_learner=, censoring_learner=, competing_lea
+tte RegimeContrast collaborative_tmle False | planned_fits CapabilityError SurvivalCTMLE fits its candidate mechanisms as the main-term logistic models of the source, so it takes no treatment_learner=, censoring_learner=, competing_lea
+tte RegimeContrast drtmle True | planned_fits CapabilityError SurvivalDRTMLE fluctuates the event hazard, as Díaz (2019) does, so survival_model is 'hazard' and there is no pseudo-outcome learner. Fit LTMLE(survival_model=
+tte RegimeContrast drtmle False | planned_fits CapabilityError SurvivalDRTMLE fluctuates the event hazard, as Díaz (2019) does, so survival_model is 'hazard' and there is no pseudo-outcome learner. Fit LTMLE(survival_model=
+tte RegimeContrast sdr cf | OK planned 200 upper(min 120) counted 200 {'LogisticRegression': 80, 'LinearRegression': 120}
+tte RegimeContrast sdr in | OK planned 16 upper(min 8) counted 16 {'LogisticRegression': 4, 'LinearRegression': 12}
+tte RegimeContrast ipsi True | planned_fits CapabilityError IPSI fits one treatment decision per node, and this design holds one baseline decision over every node. For one decision fit TMLE(incremental=[...]) on the base
+tte RegimeContrast ipsi False | planned_fits CapabilityError IPSI fits one treatment decision per node, and this design holds one baseline decision over every node. For one decision fit TMLE(incremental=[...]) on the base
+tte RegimeContrast gcomp True | planned_fits CapabilityError SequentialGComputation fits in sample. Its interval is the stacked estimating equation of in-sample parametric fits. With a data-adaptive learner neither baseli
+tte RegimeContrast gcomp in | OK planned 16 upper(min 8) counted 16 {'LogisticRegression': 4, 'LinearRegression': 12}
+tte RegimeContrast ipw True | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+tte RegimeContrast ipw False | planned_fits CapabilityError SequentialIPW fits no outcome regression, so outcome_learner= has nothing to fit. The estimate reads the treatment and censoring mechanisms only.
+tte RegimeContrast parametric_gformula True | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza
+tte RegimeContrast parametric_gformula False | planned_fits CapabilityError the parametric g-formula fits no sequential pseudo-outcome regression, so pseudo_learner= has nothing to fit. The estimate reads the covariate, outcome (or haza

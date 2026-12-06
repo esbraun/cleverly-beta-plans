@@ -1,6 +1,6 @@
 # X131 plan, Part B: local calibration test of the continuous-time survival and censoring curves
 
-Rev 3, 2026-12-06
+Rev 5, 2026-12-06 (rev 5: study design review remediation, `study-B-review.md`)
 
 Code anchors are at cleverly-tmle main `7fec4e78`. Scope: `rows/X131/scope.md`, Part B. Part A
 (the global censored PIT, merged in #991, #1000) is `rows/X131/plan.md`; this part reuses its
@@ -376,11 +376,12 @@ limit 0.959) and is not refitted; P0's summary copies that reading (91 of 91, fr
 | D2 | INT55c (fitted) | as D1 | 1000 | as D1 |
 | D3 | CINT (fitted) | power, censoring; size, survival | 1000 | as D1 with the runs swapped |
 | D4 | CINTc (fitted) | as D3 | 1000 | as D3 |
-| D5 | INT, INTc (fitted, `γ = 1`) | power, survival | 500 each | reading (detection of the saturated signal) |
-| D6 | NPH (fitted) | power, survival | 1000 | reading |
-| D7 | CW (fitted) | power, censoring | 1000 | reading |
+| D5, D5c | INT, INTc (fitted, `γ = 1`) | power, survival; size, censoring | 500 each | readings (detection of the saturated signal) |
+| D6 | NPH (fitted) | power, survival; size, censoring | 1000 | readings |
+| D7 | CW (fitted) | power, censoring; size, survival | 1000 | readings |
 | M1 | C (true curves) | mutation `same_half`, both runs | 500 | each run's rejection rate: Wilson lower limit ≥ 0.90 |
 | M2 | D1's fits | mutation `permute_x`, survival run | 1000 (D1's) | rejection rate: Wilson upper limit ≤ 0.20 |
+| L1 | C (fitted, `n = 8000`) | size, both runs | 500 | readings (the fitted-curve effect at a larger `n`) |
 
 M2 reads D1's fits with the rows of `X` permuted. It checks that D1's power runs through the
 covariates: it fails if D1's detection survives breaking the link between `X` and the rows: a leak
@@ -413,7 +414,7 @@ gated because NPH and CW were sized for the global test.
   D1's detection is not shown to be covariate-borne, so D1 cannot stand as a local-power cell; a
   blocker until diagnosed.
 - *A D-cell size reading with a Wilson lower limit above 0.075*: a defect suspect (each run's null
-  needs only `C ⊥ T | x`), routed like a red cell. *The primary* red: a fit defect suspect; nothing
+  needs only `C ⊥ T | x`), a blocker for that run's rule until diagnosed, as an O cell's red is (study review m1). A withheld test on a correctly specified run counts as a rejection, and `gates.csv` counts withheld readings (m2). *The primary* red: a fit defect suspect; nothing
   registers until diagnosed.
 
 **Pass probabilities** (exact binomial with Wilson 95% limits, review E3; the design test
@@ -426,13 +427,11 @@ size 0.05 with the mutation rates at 0.95, 0.999 at the pilot's mutation rates.
 **Primary phase.** As Part A: a sanity row of 1,000 fits of law `C` reporting the risk difference
 at `t80` against its exact value −0.125039, with `Margins()` gates.
 
-**Budget.** A fit costs 2.7 s per worker (Part A's declared run); a reading of both curves about
-2.2 s single-threaded (review E5: ten HGB fits on 1,000 rows 1.09 s). F cells 9,000 × 4.9 s ≈
-12.3 CPU-h; O cells 9,000 × 2.2 s ≈ 5.5 CPU-h; D1-D4 and D6-D7 6,000 × 4.9 s ≈ 8.2 CPU-h; D5
-1,000 × 4.9 s ≈ 1.4 CPU-h; M1 500 × 2.2 s ≈ 0.3 CPU-h; M2 1,000 × 1.1 s ≈ 0.3 CPU-h; primary
-1,000 × 2.7 s ≈ 0.8 CPU-h. About 29 CPU-h for the declared run; two cloud runners at 4 cores
-each finish in about 4 hours. P0 before it: 640 fits ≈ 0.9 CPU-h, up to about 3.4 CPU-h if every
-law falls back to 0.8. The brief's smoke re-measures both.
+**Budget** (the declaration smoke's costs, study review n3). A fitted key with both readings
+about 6 s single-threaded, an oracle key 1.3 s, an L1 key at `n = 8000` 57 s, a primary fit about
+3 s: 16,000 fitted keys ≈ 26.7 CPU-h, 9,500 oracle keys ≈ 3.4 CPU-h, L1 ≈ 7.9 CPU-h, primary
+≈ 0.8 CPU-h; about 39 CPU-h, two cloud runners at 4 cores each about 5 hours. P0 before it:
+600 fits ≈ 1 CPU-h, up to about 3.4 CPU-h if every law falls back to 0.8.
 
 **Registration.** `VERDICT_EVIDENCE` rows `censored_pit_local/survival` and
 `censored_pit_local/censoring`, rung L2, with the scope literal of Part A's rows (`n_min` 2000,
@@ -441,7 +440,10 @@ cells' observed shares; the O cells are not named in the tuple and do not enter 
 "F3/survival", "D1/survival", "D2/survival")` and `("survival-calibration-local",
 "F1/censoring", "F2/censoring", "F3/censoring", "D3/censoring", "D4/censoring")`, so each rule has a
 passing size and power cell for both outcome families. The scope sentence states the measured sizes
-(F and O) and the power on the declared interaction sizes. The method-evidence page, `evidence.md` and the
+(F and O) and the power on the declared interaction sizes, "measured at n = 2,000" with L1's
+reading at 8,000 beside it (study review m4). The page quotes Part A's global rate beside the
+local rate on D1 to D4, and calls a miss invisible to the global test only where the global
+rate's Wilson upper limit is at most 0.10 (m3). The method-evidence page, `evidence.md` and the
 validation grid rows.
 
 **The nuisance standard** (`guide/science.md`). (1) The tool ships one learner, the default HGB

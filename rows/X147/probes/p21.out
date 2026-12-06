@@ -1,0 +1,2 @@
+planned 20 360 True
+counted 360 {'HistGradientBoostingClassifier': 120, 'RandomForestClassifier': 120, 'LogisticRegressionCV': 120} wall 93.7 s
