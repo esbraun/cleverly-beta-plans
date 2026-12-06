@@ -373,7 +373,8 @@ def _plot(result: Any) -> None:
     plt.close("all")
 
 
-def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> list[dict[str, Any]]:
+def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0,
+             current: str | None = None) -> list[dict[str, Any]]:
     import cleverly
     from harness import data
 
@@ -412,9 +413,21 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
             handle.write(json.dumps(rec, default=str) + "\n")
             continue
         for m in methods:
+            memory_error = False
             for opt_name, opts in OPTIONS.items():
                 if opt_name == "q_bounds" and (case.binary_outcome or observed is None):
                     continue
+                if memory_error:  # the method exhausted memory on this estimand: record, don't retry
+                    rec = {**base, "method": m.name, "options": opt_name, "available": bool(m.available),
+                           "fit": "skipped", "fit_detail": {"type": "skipped",
+                                                            "message": "an earlier option set raised MemoryError"}}
+                    records.append(rec)
+                    handle.write(json.dumps(rec, default=str) + "\n")
+                    continue
+                if current:
+                    with open(current, "w", encoding="utf-8") as mark:
+                        json.dump({**base, "method": m.name, "options": opt_name,
+                                   "available": bool(m.available)}, mark)
                 opts = dict(opts)
                 if opts.get("q_bounds") == "observed":
                     opts["q_bounds"] = observed
@@ -462,6 +475,7 @@ def run_case(case: Case, n: int, timeout: int, handle: Any, seed: int = 0) -> li
                 records.append(rec)
                 handle.write(json.dumps(rec, default=str) + "\n")
                 handle.flush()
+                memory_error = f_kind == "crash" and (f_detail or {}).get("type") == "MemoryError"
                 del result
     return records
 
@@ -551,6 +565,14 @@ def listing(records: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
             out["crash in identify or available_methods"].append({**key, **(r.get("detail") or {})})
             continue
         if "fit" not in r:
+            continue
+        if r["fit"] == "skipped":
+            out["skipped after a MemoryError on an earlier option set"].append(key)
+            continue
+        if "plan" not in r:  # the parent's record of a case process that died
+            d = r["fit_detail"]
+            out["case process died (native crash or OOM kill)"].append(
+                {**key, "type": d["type"], "where": None, "message": d["message"][:300]})
             continue
         plan = r["plan"] if isinstance(r["plan"], dict) else {"outcome": r["plan"]}
         if r["fit"] == "crash" and r["fit_detail"].get("harness_frame"):
@@ -656,7 +678,7 @@ def refusal_table(records: list[dict[str, Any]]) -> list[str]:
 def render(records: list[dict[str, Any]]) -> str:
     fits = [r for r in records if "fit" in r]
     counts = Counter(r["fit"] for r in fits)
-    labels = Counter(e.get("support") for r in fits if r["estimates"] for e in r["estimates"])
+    labels = Counter(e.get("support") for r in fits if r.get("estimates") for e in r["estimates"])
     lines = ["# Composition fuzzer", "",
              f"{len(records)} records, {len(fits)} attempted fits: "
              + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())),
@@ -684,10 +706,55 @@ def render(records: list[dict[str, Any]]) -> str:
 
 
 def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 120,
-         memory_gb: float = 10.0) -> int:
-    """``memory_gb`` caps the fuzzer's address space (``RLIMIT_AS``), so an attempt that would
-    exhaust the machine raises ``MemoryError`` (recorded as a crash) instead of the kernel's OOM
-    killer ending the whole run. Process workers inherit the cap."""
+         memory_gb: float = 10.0, child: bool = False) -> int:
+    """Run the grid, one child process per case, then write ``fuzz.md``.
+
+    Each case runs in its own process (``child=True``), so a native crash (a segmentation fault
+    in compiled code) or the kernel's OOM killer loses only that case's remaining attempts: the
+    parent records the attempt in flight (``current.json``) as a crash naming the exit status,
+    and moves on. ``memory_gb`` caps a child's address space (``RLIMIT_AS``), so an attempt that
+    would exhaust the machine raises ``MemoryError``, recorded as a crash; the case then skips
+    that method's remaining option sets for the estimand (recorded as ``skipped``)."""
+    import subprocess
+    import sys
+
+    if child:
+        return _run_cases(out, n, only, timeout, memory_gb)
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, "fuzz.jsonl")
+    marker = os.path.join(out, "done.txt")
+    finished = set(open(marker).read().split()) if os.path.exists(marker) else set()
+    for case in CASES:
+        if (only and case.name not in only) or case.name in finished:
+            continue
+        current = os.path.join(out, "current.json")
+        if os.path.exists(current):
+            os.remove(current)
+        cmd = [sys.executable, "-m", "harness", "fuzz", "--out", out, "--only", case.name, "--n", str(n),
+               "--timeout", str(timeout), "--memory-gb", str(memory_gb), "--child"]
+        code = subprocess.run(cmd, check=False).returncode
+        if code != 0:
+            attempt = json.load(open(current, encoding="utf-8")) if os.path.exists(current) else {"case": case.name}
+            rec = {**attempt, "fit": "crash",
+                   "fit_detail": {"type": f"process died (exit status {code})",
+                                  "message": "the case's process ended without a Python exception (a native "
+                                             "crash, or the OOM killer); the attempt named here was in flight, "
+                                             "and the case's later attempts did not run",
+                                  "where": None}}
+            with open(path, "a", encoding="utf-8") as handle:
+                handle.write(json.dumps(rec, default=str) + "\n")
+            with open(marker, "a", encoding="utf-8") as handle:
+                handle.write(case.name + "\n")
+            print(f"{case.name}: process died (exit {code}) during {attempt}", flush=True)
+    records = _load_lines(path) if os.path.exists(path) else []
+    text = render(records)
+    with open(os.path.join(out, "fuzz.md"), "w", encoding="utf-8") as handle:
+        handle.write(text)
+    print(text[:8000])
+    return 0
+
+
+def _run_cases(out: str, n: int, only: list[str] | None, timeout: int, memory_gb: float) -> int:
     import resource
 
     from harness.learners import LOG_ENV
@@ -695,7 +762,6 @@ def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 1
     if memory_gb:
         cap = int(memory_gb * 2**30)
         resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
-
     os.makedirs(out, exist_ok=True)
     os.environ.setdefault("MPLBACKEND", "Agg")
     # Set before any worker pool starts, so process workers log and record too.
@@ -703,28 +769,19 @@ def main(out: str, n: int = 600, only: list[str] | None = None, timeout: int = 1
     os.makedirs(os.environ[LOG_ENV], exist_ok=True)
     os.environ["CLEVERLY_SUPPORT_RECORD"] = os.path.join(out, "support-record")
     path = os.path.join(out, "fuzz.jsonl")
-    done_cases = set()
-    if os.path.exists(path):  # resume: skip cases already finished
+    marker = os.path.join(out, "done.txt")
+    finished = set(open(marker).read().split()) if os.path.exists(marker) else set()
+    if os.path.exists(path):  # drop partial records of unfinished cases (and lines cut mid-write)
         old = _load_lines(path)
-        done_cases = {r["case"] for r in old}
-        marker = os.path.join(out, "done.txt")
-        finished = set(open(marker).read().split()) if os.path.exists(marker) else set()
-        done_cases &= finished
-        # drop partial records of unfinished cases
-        with open(path, "w", encoding="utf-8") as handle:  # also drops a line cut off mid-write
-            handle.writelines(json.dumps(r, default=str) + "\n" for r in old if r["case"] in done_cases)
-    cases = [c for c in CASES if (not only or c.name in only) and c.name not in done_cases]
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.writelines(json.dumps(r, default=str) + "\n" for r in old if r["case"] in finished)
+    cases = [c for c in CASES if (not only or c.name in only) and c.name not in finished]
     with open(path, "a", encoding="utf-8") as handle:
         for case in cases:
             t0 = time.perf_counter()
-            recs = run_case(case, n, timeout, handle)
-            with open(os.path.join(out, "done.txt"), "a") as marker:
-                marker.write(case.name + "\n")
+            recs = run_case(case, n, timeout, handle, current=os.path.join(out, "current.json"))
+            with open(marker, "a", encoding="utf-8") as done:
+                done.write(case.name + "\n")
             tally = Counter(r.get("fit", r.get("identify")) for r in recs)
             print(f"{case.name}: {len(recs)} records {dict(tally)} [{time.perf_counter() - t0:.0f}s]", flush=True)
-    records = _load_lines(path)
-    text = render(records)
-    with open(os.path.join(out, "fuzz.md"), "w", encoding="utf-8") as handle:
-        handle.write(text)
-    print(text[:8000])
     return 0
