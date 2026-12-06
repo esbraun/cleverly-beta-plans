@@ -47,8 +47,10 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | rank | row | what it covers | closes when | depends on |
 | ---: | --- | --- | --- | --- |
 | 1 | X147-F1 | blocker: `treatment_adjustment` naming a column dropped as a duplicate empties the treatment model; biased estimate reads `supported` (`findings/X147-F1.md`) | fix merged with a regression witness | none |
+| 1b | X151-F1, F2 | blockers: `supported` CIs too narrow, dominant cluster ([F1](external-review/library-audit-2026-12-06/findings/X151-F1.md)); JK1 columns declared BRR ([F2](external-review/library-audit-2026-12-06/findings/X151-F2.md)), X151 | fixed, merged | none |
 | 2 | X163-F4 | LTMLE: a structural positivity violation (non-followers with g near 0) gives a `supported` estimate and no warning; point warns ([finding](external-review/library-audit-2026-12-06/findings/X163-F4.md)). Owner: X163 thread | a node-level check over every at-risk unit warns and reports, with a regression test and a deliberate-mutation witness, merged | none |
 | 3 | X163-F1 | Longitudinal containers crash on string and categorical covariates (integer-category `Categorical` silently read as codes); point one-hot encodes ([finding](external-review/library-audit-2026-12-06/findings/X163-F1.md)). Owner: X163 thread | encoded as the point family does, wide and long panel, with tests, merged | none |
+| 3b | X168-F4 | Hazard survival fits: the same follower-only positivity reading as X163-F4, left out of its fix ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 thread | hazard check over every at-risk unit, tests and mutation witness, merged | X163-F4 |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 5 | X147-F3 | major: a missing numeric cluster id becomes one more cluster (`findings/X147-F3.md`) | fix merged with a regression test (X147 thread) | none |
 | 6 | X146-F1-3, F8-9 | majors (`findings/X146-F*`) | merged, tests | none |
@@ -141,7 +143,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | audit phase (thread "Audit result surfaces and saved artifacts"); C1-C5 and C7 done on main 7fec4e78, findings X148-F1 to F9 (8 minor, 1 nit, no blocker or major) | none | scale cells on the X145 harness and `rows/X136/audit-evidence-X148.md`; fuzzer and cross-check readings; findings review; minors PR |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | audit filed (thread "Audit inference plumbing"): F1 major, F2-F4 minor; C4-C6 wait for X145 | none | fix X149-F1; minors batch PR |
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | audit phase ("Audit point TMLE core targets"); findings X150-F1 to F6, review clean, no blocker or major | none | C6 on X145 harness; X136 evidence; minors PR |
-| 132 | X151 Point sampling designs (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X151/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 132 | X151 Point sampling designs (adversarial audit, wave 3) | auditing | X151 thread | F1, F2; C2-C7 |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X154/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -158,7 +160,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 146 | X165 Learned regimens, separable effects, blip projections and the SNMM (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X165/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 147 | X166 Non-TMLE auxiliaries (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X166/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 148 | X167 Deep LTMLE and the torch layer (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X167/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X168/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 149 | X168 Discrete-time survival and competing risks (adversarial audit, wave 1) | audit (thread "Audit discrete-time survival and competing risks"): C1-C5, C7, T9 done at 7fec4e78, review clean; X168-F4 major (fix table), F1, F2 minor, F3 nit; X163-F4, F1 also seen | none | scale cells on the X145 harness, `rows/X137/audit-evidence-X168.md`; X168-F4 fix after X163-F4; minors PR |
 | 150 | X169 Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X169/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 151 | X170 Continuous-time survival and competing risks (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X170/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 152 | X171 Continuous-time longitudinal TMLE (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X171/scope.md` | none | claim in wave order; read the plan, then promises.md |
