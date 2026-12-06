@@ -18,7 +18,7 @@ P44, see the last section).
 | three arms: every target, in sample and stacked (p11) | exact | pass |
 | ATT/ATC: plug-in over the conditioning arm, efficient score solved, one-column hand TMLE (p04); weighted (p15); fold-evaluated (p21) | exact | pass |
 | ratio intervals on the log scale and containing the point (p04, p11, p14) | exact | pass |
-| `g_bounds` tuple and scalar that bind (p15) | exact | pass |
+| `g_bounds` tuple and scalar that bind (p15); `"auto"` = 5/(sqrt(n) log n) for means and 0.025 for ATT (p24) | exact | pass |
 | continuous outcome with `q_bounds`: logistic fluctuation on the scaled outcome (p15) | exact | pass. Note: learners are trained on the scaled outcome, as the quickstart's Details says |
 | probability weights: weighted score and weighted plug-in, ATE and ATT (p15) | exact | pass |
 | baseline strata: one block per stratum, marginal = share mixture (p15) | exact | pass |
@@ -30,7 +30,10 @@ P44, see the last section).
 | path agreement: seed repeat, `n_jobs=4`, `keep_learners`, study API vs `TMLE`, attributes vs `to_frame`, `save`/`load` (p10) | exact | pass |
 | path agreement: `max_memory_bytes` | exact | not applicable: point fits refuse it (no guard, X136 chokepoint) |
 | invariances: arm relabelling (string, bool, Int64, float), non-default index, float32, dotted/space/unicode names, nullable dtypes (p07) | exact | pass (identical numbers) |
-| invariances: row and column order | exact | pass by the oracle checks (oracle reads named positions); not repeated with folds keyed to ids |
+| invariances: row and column order | exact | not run with explicit folds keyed to unit ids; the oracle checks cannot see fold bookkeeping. Covered instead by the findings review's spy learner: across pooled, fold, `cv_evaluation` and `repeats=3`, no predict call touched a row of its own training fold (n = 2,000) |
+| folds respect clusters (T1) | exact | pass (findings review: 400 clusters of 5, none split across folds) |
+| frame mutation (default, weights, cluster, strata, `outcome_by_arm`) (p24) | exact | pass: the user's frame is unchanged |
+| weights and clusters change the variance against a hand computation; per-estimand few-cluster floors | exact | not applicable here: X151 owns weights, clusters and the floors (roster); only the weighted score and plug-in were checked (p15) |
 | nonzero witness for terms that vanish at the truth | exact | pass: every oracle check uses a law where both arm columns, the ATT odds term and the stratum blocks are nonzero (`p04`, `p15`); the stopping-rule, step-bound and treatment-covariate witnesses are pinned by the tests the TR names |
 | TMLE against one-step correctness ladder | asymptotic | pending X145's harness |
 | Monte Carlo smoke, 200 reps, n = 2,000: logistic learners stacked and in sample (all seven targets); CatBoost 100 iterations stacked; continuous with `q_bounds`; three arms in sample (p18, p19) | asymptotic | pass, no alarm (coverage 0.93 to 0.985, bias within 4 MC SE or below 0.1 SD) |
@@ -47,7 +50,7 @@ P44, see the last section).
 | NaN, inf, `pd.NA` in covariates, treatment, outcome, weights (p07, p22) | pass (named `DataError`) |
 | category seen once; 1,000-level categorical; numeric-as-string (p07) | pass: more than 50 levels refused with a named `DataError` (X147's data surface) |
 | object, string, bool, pandas categorical, nullable `Int64`/`boolean` columns (p07) | pass |
-| polars, Arrow-backed pandas, `pyarrow.Table` (p22) | pass |
+| polars, Arrow-backed pandas, `pyarrow.Table` (p22) | pass (the `pyarrow.Table` line of the p22 log is the probe indexing a returned `pyarrow.Table`; psi 0.0909497 equals the pandas fit) |
 | string and boolean treatment labels (p07) | pass |
 | non-string column names (p07) | crash (raw `AttributeError`/`TypeError`): X147's surface (`utils/frames.py:181`), already reported to X147 by X163 (X163-F2); not filed again |
 | constant categorical refused while a constant numeric covariate fits (p07) | inconsistency in X147's surface (`data/causal_data.py:2890`); reported in this file for X147 |
@@ -77,7 +80,8 @@ P44, see the last section).
 | `one_step`, `target_weights`, linear fluctuation read experimental (no row) (p20) | pass |
 | `screen_treatment` reads `T02` supported | pass under the nuisance-learner policy (Eric 2026-11-29, B2): the screen is part of the treatment-mechanism estimator, which the library does not certify; the TR states the remainder when a confounder is dropped |
 | summary text agrees with the label (p20) | pass |
-| a label stays `supported` when the targeting misses its tolerance (p17 `max_iter=0`) or withholds the interval (p08) | pass: the label is about the configuration (`reading-output.md`); the summary carries the warning |
+| a label stays `supported` when the targeting misses its tolerance (p17 `max_iter=0`) | X150-F6 |
+| `step_bound=` or `iterate="best"` under the default rule read `supported` (p17) | pass: `_option_support.py` states that under `stopping="relative"` they keep the fit's support, since the walk still stops only at a solved score |
 | X145 automated label cross-check | pending X145 (X182 owns the cross-check) |
 
 ## C6 Scale
@@ -91,7 +95,7 @@ against counted learner calls. Evidence then goes to `rows/X136/audit-evidence-X
 
 | item | verdict |
 | --- | --- |
-| no global state change: NumPy global RNG, warning filters, thread pools (p20) | pass |
+| no global state change: NumPy global RNG (seeded and unseeded), warning filters, thread pools (p20; findings review) | pass |
 | `TMLE.fit` returns `TMLEResultSet`, the study returns `TMLEResult` | pass: documented in the `TMLEResultSet` docstring (X148-F1 covers its missing `save()`) |
 | direct `TMLE(alpha=...)` is the submodel bound and `alpha_sig=` the level, while `Inference(alpha=...)` is the level | note: library-wide engine convention (LTMLE, sequential baselines document `alpha_sig=` too); the leaky error that results is part of X150-F1 |
 | argument names and defaults against siblings (`random_state`, folds, learners, `keep_learners`) | pass |
@@ -100,6 +104,15 @@ against counted learner calls. Evidence then goes to `rows/X136/audit-evidence-X
 
 | notebook | verdict |
 | --- | --- |
-| `point-treatment-tmle` | pending (running `execute_notebook.py --check`) |
-| `cross-fitting` | pending |
+| `point-treatment-tmle` | pass: every cell reproduced its stored non-image output (276 s) |
+| `cross-fitting` | pass: every cell reproduced its stored non-image output (98 s) |
 | `twins-causal-inference` | pending |
+
+## Findings review
+
+A fresh reviewer (Opus, medium) reran every repro and read this file: F1 to F5 confirmed, no
+duplicate. Remediation: F1 wording (only `submodel_alpha` fails after the learners); F2 now
+records that the auto bound saturates near an effective n of 15; F6 filed for the label of an
+unsolved fit; the spy-fold, cluster-fold, frame-mutation, unseeded-RNG and auto-bound checks
+recorded above. Open after review: C6 (X145 harness), the one-step ladder and fuzzer (X145),
+the twins tutorial (running).
