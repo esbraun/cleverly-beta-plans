@@ -58,7 +58,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 | string and boolean treatment labels | pass (p02) |
 | non-string and dotted column names | dotted pass (p03); non-string X147-F5 |
 | generated indicator name collision | X147-F4 |
-| bounded outcome at its bounds; all-zero or constant outcome | pass: all-zero refuses cross-fitted with a clear message (p05); constant continuous in sample probe has a script error, rerun pending |
+| bounded outcome at its bounds; all-zero or constant outcome | pass: all-zero refuses cross-fitted with a clear message (p05); a constant continuous outcome in sample gives 0 with SE 0 (p22), the exact answer |
 | p > n | pass: fits at p = 100, n = 60 with a positivity warning (p05) |
 | tied/zero/negative times, no events, panel ids | not applicable here: X168, X170 and X163 own the time-to-event and panel containers |
 | duplicated column labels in the frame | X147-F6 (misleading error) |
@@ -70,7 +70,7 @@ applicable with the reason. Pinned cleverly-tmle commit `7fec4e78`. Probes are i
 | --- | --- |
 | unsupported compositions refuse before work and name what is missing | pass on every case probed (p08, p13, p16); X145's fuzzer output to be read when it lands (pending) |
 | `planned_fits` raises the refusal `estimate` raises | pass on every route probed (p08, p13, p16) |
-| listed methods fit at their defaults | X147-F2 (C-TMLE on RR, OR, EY), X147-F8 (IPSI on TimeToEvent) |
+| listed methods fit at their defaults | X147-F2 (C-TMLE on RR, OR, EY), X147-F8 (IPSI on TimeToEvent; C-TMLE on a conditional contrast without its `only` note) |
 | errors are `CleverlyError` | X147-F10 (protocol, utils), X147-F2, X147-F5, X147-F6 |
 | unknown options and typos refuse naming the keyword | pass (p14) |
 | promised warnings fire once and only when their condition holds | pass for the drop, positivity and weighting warnings seen; X147-F7 for the drop warning's class. A count on the reference workload waits for the scale cells |
@@ -120,5 +120,5 @@ class the probes and the default library use, so default-library members are cou
 | continuous dose: MTP via TMLE and Riesz TMLE, dose-response curve | pass, exact, default-library candidates included (310, 190) |
 | longitudinal TMLE, SDR, IPSI, g-computation; cross-fitted and in sample | pass, within the declared bounds (equal to the upper bound in every case run) |
 | time-to-event TMLE, SDR, g-computation | pass, within the declared bounds |
-| quickstart binary example with the default library (360 promised) | running (p21) |
-| mediation, trial with external data, EP, LongPanel | pending: next probe batch |
+| quickstart binary example with the default library (360 promised) | pass: 360 planned, 360 counted (120 each of HGB, RF, LogisticRegressionCV), 94 s on 4 cores against the promised half a minute to two minutes (p21) |
+| mediation (interventional, natural), trial with external data (atmle), conditional contrast (TMLE, EP), LongPanel (TMLE, SDR, IPSI, g-computation) | pass, exact or within the declared bounds (p22); C-TMLE on the conditional contrast is listed but refuses at its default: X147-F8 |

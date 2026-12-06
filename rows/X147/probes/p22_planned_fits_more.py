@@ -41,7 +41,7 @@ src = (rng.random(n) < 0.4).astype(float)
 at = np.where(src == 1, rng.binomial(1, 0.5, n), rng.binomial(1, expit(0.5 * w1)))
 yt = (rng.random(n) < expit(0.3 * at + 0.5 * w1)).astype(float)
 trial = CausalStudy(pd.DataFrame({"W1": w1, "W2": w2, "A": at, "Y": yt, "S": src}), design=TrialWithExternalData(outcome="Y", treatment="A", adjustment=("W1", "W2"), source="S"))
-eff = trial.identify(cv.TrialATE())
+eff = trial.identify(cv.TrialATE(population="trial"))
 for mm in [x.name for x in eff.available_methods() if x.available]:
     check(f"trial {mm}", eff, mm, outcome_learner=LogisticRegression(), treatment_learner=LogisticRegression(), random_state=0)
 # conditional contrast
