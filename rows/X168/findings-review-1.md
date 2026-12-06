@@ -16,3 +16,11 @@ the findings folder, the codex triage and the 2026-12-03 scaling review, and rea
 
 Remediation complete; no blocker or major remains open in this row's own findings. The row's majors
 are X163-F4 and X163-F1, owned by the X163 thread.
+
+## Re-review (narrow, same day)
+
+Clean of blockers and majors. Minors remediated: the drift row now carries plan verdicts (pass for the
+witness, rerun; n/a with the registered study as owner for repeated sampling, worded to what that study
+covers); X168-F3 rewritten as a nit, since the technical reference and roadmap F41 already state the
+contrast's status and only the user-guide row omits it; the X163-F1 also-seen line now names the
+numeric-string categorical case.

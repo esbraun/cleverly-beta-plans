@@ -31,7 +31,8 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | replicates | pass: p17b (library JK1 SE within 2% of a hand refit jackknife); the IC SE differs from JK1 by sampling noise of 20 replicates |
 | clusters | pass: p08 (singletons equal the unclustered SE; one cluster refused) |
 | nonzero witness for terms that vanish at the truth | pass: p13b (pooling), p09 with `eliminate=` (the prevented cause's ordering within a node changes the hand answer, and the fit matches the documented order) |
-| drift-corrected survival TMLE (`drift.py`) | partial. Audited: refusals (p08), the `DriftRecord` (p20: every reduction fitted, scores below the stopping threshold, converged, on a right and a wrong event learner), and the smoke. The smoke cannot tell the drift correction from a no-op, because with correct mechanisms all three routes agree. The correction's own terms are pinned by the exact-law drift identity with its mutations (check 5 of `tests/unit/test_survival_drtmle.py`), and its behaviour with one side wrong by the registered `survival-dr-tmle` study; a new audit witness would be a declared study (plan section 6), not run here |
+| drift-corrected survival TMLE (`drift.py`): correctness witness | pass: check 5 of `tests/unit/test_survival_drtmle.py:485-553` (second-order drift identity, a level-set-breaking nonzero witness, five deliberate mutations each turning it first order) rerun at 7fec4e78, 11 passed with the exact-law and guard tests; plus p08 refusals and p20's `DriftRecord` (every reduction fitted, scores below threshold, converged with a right and a wrong event learner) |
+| drift-corrected survival TMLE: repeated-sampling behaviour | n/a here, owned by the registered `survival-dr-tmle` study (G51), which covers declared mechanisms with the hazard model wrong (`docs/technical-reference/index.md:54`); this row's smoke (correct mechanisms) cannot tell the correction from a no-op, and a new witness would be a declared study (plan section 6) |
 | Monte Carlo smoke | pass: p11, 200 replicates each at n 1,000 and 2,000 over 10 configurations (iterated mean, hazard one step, one and two causes, and `DRTMLEMethod`, all cross-fitted with logistic and linear learners): no alarm. Table: [probes/p11_results.md](probes/p11_results.md) |
 
 ## C3 Input edge cases
@@ -47,7 +48,7 @@ Exact checks hold to numerical tolerance; asymptotic ones use the plan's smoke a
 | object, bool, string, nullable treatment labels | pass: p02, p18 |
 | polars, Arrow, `pyarrow.Table` | pass: p18 |
 | non-string and dotted column names | pass: p02 |
-| ties, zero and negative times, no events, no events in an arm | pass: p02 (zero and negative refused; no events refused naming the cause; an arm with no event gives the documented risk 0 with no interval; the contrast also loses its interval, undocumented: X168-F3) |
+| ties, zero and negative times, no events, no events in an arm | pass: p02 (zero and negative refused; no events refused naming the cause; an arm with no event gives the documented risk 0 with no interval; the contrast also loses its interval, as `longitudinal-tmle.md:1171` states; the user-guide row omits it: X168-F3) |
 | censoring between grid times, before the first grid time, after the last | pass: p02 (refused, refused, accepted) |
 | weights zero, negative, extreme | pass: p08 (negative refused; concentrated weights warn with the effective size) |
 | clusters of one and a single cluster | pass: p08 |
@@ -98,7 +99,7 @@ prediction against measured peak; `SurvivalDRTMLE` at R0 (its guard is off by de
 | monotone where promised (hazard one step) | pass: p19 (0 of 60 curves dip on a law with near-zero hazard at two nodes; the iterated-mean curves did not dip either, so this law is no witness for `isotonic=True`, which the registered isotonic-binding study covers) |
 | cause-specific risks sum to at most one | pass: p05 (`incidence_total` `excess` 0) |
 | RMST, RMTL, ratios agree with the curve | pass (C2 row) |
-| ties, administrative censoring at the horizon, no events in an arm | pass: p02; the contrast beside an arm with no event: X168-F3 |
+| ties, administrative censoring at the horizon, no events in an arm | pass: p02; the user-guide row on the contrast beside an arm with no event: X168-F3 |
 | late entry | n/a: no page promises delayed or left-truncated entry on the discrete-time surface |
 | declared grid times and interpolation | pass: an event between grid times counts at the next grid time (p02) |
 | tens of thousands of distinct event times | n/a here: binned onto the grid; X170 owns continuous time |
