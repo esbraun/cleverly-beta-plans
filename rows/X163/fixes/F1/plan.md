@@ -1,5 +1,8 @@
 # X163-F1 fix plan: encode non-numeric covariates in the longitudinal containers
 
+Rev 2 (plan review 1, [plan-review-1.md](plan-review-1.md): 4 major, 10 minor, folded below).
+Correction: an integer-category `Categorical` is read today as its category values, not codes.
+
 Finding: [X163-F1](../../../../external-review/library-audit-2026-12-06/findings/X163-F1.md).
 Base: cleverly-tmle `main` @ `7fec4e78`; branch `claude/project-thread-tv7w2e` (after X163-F4).
 
@@ -15,50 +18,76 @@ sorted level dropped, `CategoricalEncoding` recorded, more than 50 levels refuse
 
 ## Change
 
-1. **One encoder, applied to the frame before any numeric read.** A helper in
-   `longitudinal/data.py`, `_encode_covariate_columns(frame, names) -> (frame, names, encodings)`,
-   reuses the point rules: decide by the narwhals schema (numeric dtypes pass; `Boolean` becomes
-   one 0/1 column as in the point path; every other dtype, including `Categorical` and `Enum`
-   whatever their categories, is encoded); levels are the sorted distinct non-null values; the
-   first is dropped; generated names `f"{column}__{level}"` as in the point path; more than 50
-   levels raises `DataError` with the point message. Unlike the point path, a null is kept: a
-   longitudinal column is null after a unit leaves, and a leading run in a long panel is allowed.
-   A null becomes `nan` in every indicator of that column, so the existing missingness checks
-   (refuse a value missing while the unit is in the study; allow it after) run unchanged on the
-   indicators. A generated name that collides with an existing column, or with a generated `@t`
-   name, raises `DataError`. A column with one non-null level yields no indicator and is reported
-   like a constant column the screen drops (same `UserWarning`).
-2. **Where it runs.**
-   - `from_frame`: on `baseline_names` once and on each time-varying block separately (a wide
-     time-varying column is its own column per node, so its levels are its own).
-   - `from_long_panel` (`panel.py`): on the long frame before `_unit_level` and the pivot, for
-     `baseline=` and `time_varying=`, so a time-varying column keeps one level set across nodes
-     and `history_names` read `seg__b@t`.
-   - the time-to-event constructor: on its baseline names.
-   - Not on treatment, censoring, outcome, weights, cluster or probability columns (each has its
-     own rules already).
-3. **Record.** `LongitudinalData.covariate_encodings: tuple[CategoricalEncoding, ...]` (default
-   `()`), reusing the point class, so a refit, a replay and `save`/`load` carry it. A dynamic rule
-   reads the indicator names, as a point rule does (`history_frame` holds the design).
-4. **Round trip.** `to_long_panel` returns the indicator columns; the user-guide table "The
-   result differs from the input in three ways" gains a fourth row.
+1. **One encoder before any numeric read.** `longitudinal/data.py`
+   `_encode_covariate_columns(frame, names) -> (frame, names, encodings)`: by narwhals schema
+   (numeric passes; `Boolean` stays one 0/1 column; everything else, including `Categorical`,
+   `Enum`, `String`, object, is encoded; narwhals 2.30 reports an integer-category pandas
+   `Categorical` as non-numeric, verified). Levels from `drop_nulls().unique()` on the column,
+   sorted; level names from the non-null values with the column's own dtype, so a null does not
+   turn `20` into `20.0` (m2); first level dropped; names `f"{column}__{level}"`; more than 50
+   levels refused with the point message. Masks use `is_null()`, never `== level` on a null (m1).
+   A null becomes `nan` in every indicator of that column. The indicators keep the source
+   column's place in the declared order (m4).
+2. **Zero-indicator columns (M4, m10).** A column with one non-null level gives no indicator.
+   Before dropping it, its null mask goes through the same presence checks as a numeric column
+   (missing while in study refused, value after leaving refused), then it is listed in
+   `dropped_covariates` with the constant-column warning. This differs from the point path, which
+   raises on a constant covariate; the longitudinal screen already drops constants.
+3. **Where.** `from_frame` (baseline once, each wide time-varying block separately);
+   `from_time_to_event` (baseline); `from_long_panel` on the long frame before the `@t` clash
+   check, `_refuse_outcome_copies`, `_unit_level` and the pivot (m9), so a time-varying column
+   has one level set across nodes. Not on treatment, censoring, outcome, weights, cluster or
+   probability columns.
+4. **Record (m5).** `LongitudinalData.encodings: tuple[CategoricalEncoding, ...]` and
+   `indicator_sources: dict[str, str]` (generated name to source), attached after the inner
+   `from_frame` on the long-panel path; carried by refits, replay and `save`/`load`.
+5. **Names users see (m3, m6).** Refusal messages that name a covariate map an indicator to its
+   source through `indicator_sources` ("column 'seg' (indicator 'seg__b@2')"). The summary's
+   "Adjusted for" line lists source names, as the point summary does. Dynamic rules read the
+   indicator names (`seg__b@t`), as point rules read the encoded design; the user guide says so
+   with an example. Blip features and simulated-confounding benchmarks that take covariate names
+   accept the source name and expand it, or refuse it naming the indicators; the implementation
+   picks the one their code supports and the PR says which.
+6. **Study design check (M2).** `LongitudinalTreatment._check_prepared` (`study.py:1966`, `:2307`)
+   maps the container's names back through `indicator_sources` before comparing with the
+   declaration, as the point design does (`study.py:1041-1053`).
+7. **Routes that cannot model an encoded categorical (M1).** The parametric g-formula
+   (`gformula.resolve_covariates`) and the longitudinal plasmode law
+   (`validation/_longitudinal_plasmode.py:170-182`) would model each indicator as an independent
+   binary. With a source column of three or more levels they refuse before fitting, naming the
+   column and saying that a categorical covariate needs a categorical model there; two-level
+   columns (one indicator) proceed.
+8. **Other containers (M3).** `ContinuousLongitudinalData.from_frame`
+   (`survival/_longitudinal_data.py:210`) and `ContinuousSurvivalData` read covariates with their
+   own cast and keep crashing. They belong to X171 and X170. This fix makes them refuse a
+   non-numeric covariate with a `DataError` naming the column (one schema check each), and the
+   finding file routes the encoding there.
+9. **Collisions (m8).** Refuse a generated name only when it collides with a declared column or a
+   generated `@t` name; a level containing `@` is refused (it breaks `refute._node_columns`).
+10. **Reference level absent at a node (m7).** On the long-panel path one level set serves every
+   node; when the dropped level is absent at a node, the indicators sum to one there. The existing
+   collinearity handling of linear learners covers it (it is the same as any collinear block);
+   a test pins that the fit runs and the estimate equals the wide fit on the same indicators.
+11. **Round trip.** `to_long_panel` returns the indicator columns; the user-guide table gains a row.
 
 ## Tests (targeted)
 
-- Wide: an `object`, a pandas `string`, an Arrow string and a `category` covariate in `baseline`
-  and in a time-varying block each fit, and give estimates equal to 1e-12 to the same fit on
-  hand-made indicator columns (exact), in sample and cross-fitted; a `Categorical` with integer
-  categories equals the indicator fit, not the codes fit (the silent case: a
-  deliberate-mutation control is the codes fit, which must differ).
-- Long panel: a string baseline and a string time-varying column with a leading missing run;
-  `history_names`, `panel.omitted`, a rule reading `seg__b@2`, and the long fit equals the wide fit
-  on the same indicators to 1e-12.
-- Null while in study refused with the existing message naming the indicator's source column;
-  51 levels refused; a one-level column warns like a constant; a collision refused.
-- `save`/`load` keeps `covariate_encodings`.
-- Rerun `tests/unit/test_long_panel.py`, `tests/unit/test_longitudinal_data.py` and the
-  longitudinal dtype tests found by grep.
-- Docs: user guide `longitudinal.md` (a sentence in "Declare temporal roles" and the round-trip
-  table row), TR "Long-panel input" if it lists column types; the docs-impact step decides the
-  rest. No study regenerates: numeric inputs take the unchanged path (the encoder returns the
-  frame untouched when every covariate is numeric; a test pins byte-identical history designs).
+- Wide and long: object, pandas `string`, Arrow string, `category`, polars `String` and
+  `Categorical`, integer-category `Categorical` with and without a null; each equals, to 1e-12,
+  the same fit on hand-made indicators, in sample and cross-fitted. Deliberate-mutation controls:
+  the category-values fit (today's silent path) and a nulls-to-reference coercion must both
+  differ from the encoded fit.
+- Long panel: string baseline and time-varying column with a leading missing run (`panel.omitted`
+  lists the indicators); a rule reading `seg__b@2`; long equals wide; reference level absent at a
+  node.
+- Refusals: null while in study names the source column; value after leaving; one-level column
+  with a null while in study (M4); 51 levels; collision; `@` in a level; g-formula and plasmode
+  with three levels; continuous-time containers with a string covariate.
+- `CausalStudy(frame, design=LongitudinalTreatment(...))` and `LongPanel` with a string covariate
+  fit (M2); summary "Adjusted for" names the source.
+- `save`/`load` keeps `encodings`; numeric-only frames give byte-identical history designs
+  (pinned), so no study moves.
+- Targeted runs: new module, `test_long_panel.py`, `test_longitudinal_data.py`, g-formula,
+  plasmode and study-design tests; CI runs the rest.
+- Docs: user guide `longitudinal.md` (text covariates, rule names, round-trip row); TR "Long-panel
+  input"; the docs-impact step decides the rest.
