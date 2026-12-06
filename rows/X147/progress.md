@@ -2,7 +2,8 @@
 
 ## Current state
 
-- State: audit phase done except the scale cells (C6), which wait for X145's harness.
+- State: C1 to C7 done; C4 and C5 wait for X145's fuzzer and cross-check follow-up (still "not
+  ready" in harness/HOWTO.md). Fixing: F3 in #1004, then the minors PR.
 - Pinned cleverly-tmle commit: `7fec4e78` (main, 2026-12-05).
 - Venv: `uv venv --python 3.13 && uv pip install -e ".[dev]" catboost polars pyarrow` in the
   cleverly-tmle clone (pandas 3.1.2, numpy 2.5.5, scikit-learn 1.9.1, polars 2.2.0, pyarrow
@@ -11,13 +12,14 @@
 - Open PRs: cleverly-tmle #1004 (X147-F3 fix; implementation review clean after remediation;
   CI running; admin-merge on green).
 - Running jobs: none.
+- Scratch: `/tmp/audit-X147` (harness specs and cell outputs; delete when the row closes).
 - Findings: X147-F1 (blocker) and F2 (major) with the coordinator's fix thread "Fix treatment
-  covariates lost on dedup"; F3 (major, NaN cluster id) owned here; minors F4-F11 for one batch
+  covariates lost on dedup"; F3 (major, NaN cluster id) owned here; minors F4-F12 for one batch
   PR after the majors. Findings review 1 clean after remediation (`findings-review-1.md`).
 - Open decisions: none.
-- Next step: when X145's harness lands, run the C6 cells (R0, R1, n and p ladders at the study
-  entry, copies of X at ingestion, planned_fits against counted calls at 100k x 100) and write
-  `rows/X136/audit-evidence-X147.md`. Merge #1004 when green, then the minors PR (F4-F11).
+- Next step: merge #1004 when green; then the minors PR (F4-F12); read the fuzzer and
+  cross-check output for this surface when X145's follow-up lands.  Scale evidence is in
+  `rows/X136/audit-evidence-X147.md`.
 
 ## Log
 
@@ -34,3 +36,6 @@ One dated entry per step, newest last.
 - 2026-12-06: plans #1378 merged. F3 fix opened as cleverly-tmle #1004 (`encode_clusters` refuses
   missing ids; `missing_values` reads NaT); implementation review: no blocker or major, its
   minors fixed.
+- 2026-12-06: C6 scale cells with the X145 harness (`probes/study_entry_route.py`): every cell
+  passes the plan's thresholds; `planned_fits` exact on every cell; X136 evidence filed; F12
+  (minor, slow categorical encoding at ingestion) filed.
