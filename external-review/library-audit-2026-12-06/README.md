@@ -1,6 +1,6 @@
 # Adversarial library audit, 2026-12-06
 
-Rev 6, 2026-12-06
+Rev 7, 2026-12-06
 
 Eric asked (2026-12-06 19:59Z) for a broad, adversarial sweep of everything cleverly-tmle ships:
 each estimator, refutation, sensitivity analysis and plot. The sweep finds (1) functionality that
@@ -70,13 +70,17 @@ row.
   16k, 64k; 50 replicates per n; oracle learners): both oracle nuisances are perturbed smoothly
   and deterministically by a fixed function times n^-0.4 on the link scale, so the difference is
   second order (slope -0.8 or steeper) and |TMLE - one-step| / SE falls like n^-0.3. The
-  perturbation's amplitude is set so that the plug-in's first-order bias at n = 64k is at least
-  3 times the one-step SE; a skipped or wrong fluctuation then leaves a first-order difference
-  with slope about -0.4. The check fits the slope of log median |TMLE - one-step| against log n,
-  with its Monte Carlo SE from a bootstrap over replicates, and fails when the slope is above
-  -0.6. Two deliberate-mutation controls run the same ladder, one with the fluctuation skipped
-  (TMLE equal to the initial plug-in) and one with the clever covariate's sign flipped: both must
-  fail, and their slopes are recorded beside the real one (asymptotic; never judged at one n).
+  perturbation's amplitude is set so that the plug-in's first-order bias at n = 64k is about 3
+  times the one-step SE, with a nonzero bias in each arm; a skipped or wrong fluctuation then
+  leaves a first-order difference with slope about -0.4. The check fits the slope of log median
+  |TMLE - one-step| against log n, with its Monte Carlo SE from a bootstrap over replicates, and
+  fails when the slope is above -0.6. Two deliberate-mutation controls run the same ladder: the
+  fluctuation skipped (TMLE equal to the initial plug-in), and the control-arm term's sign
+  flipped in the clever covariate (A/g + (1-A)/(1-g)), which changes the solved score (a sign flip
+  of the whole covariate only reparametrises the submodel and cannot fail). Both must fail, and
+  their slopes are recorded beside the real one. The run is inconclusive, not passing, when -0.6
+  lies within 3 bootstrap SE of the real slope or of either control's (asymptotic; never judged
+  at one n).
   Both estimators use the same bounded propensity. With L0 or L1 on either nuisance the difference is
   reported, not judged: a misspecified nuisance gives the two estimators different limits or
   influence functions, so the ratio does not shrink.

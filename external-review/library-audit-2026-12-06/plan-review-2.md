@@ -45,3 +45,11 @@ plans-check pass. F1 (major): the bug-side margin depended on an unfixed perturb
 6: amplitude set so the plug-in bias at 64k is at least 3 one-step SE; two deliberate-mutation
 controls (fluctuation skipped, clever-covariate sign flipped) must fail; slope SE bootstrapped over
 replicates. F2 (nit): wording reduced to "-0.8 or steeper".
+
+## Review 6 (narrow, rev 6 `ee8baa7`)
+
+Verdict: amend then implement. Review 5's F1 resolved (bug side about 8 MC SE above the line).
+Major: flipping the whole clever covariate only reparametrises the submodel, so that control
+cannot fail. Adopted in rev 7: the control flips the control-arm term only, with a nonzero bias
+in each arm. Minors adopted: amplitude "about 3" one-step SE at 64k; the run is inconclusive when
+-0.6 lies within 3 bootstrap SE of any fitted slope.
