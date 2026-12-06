@@ -66,6 +66,12 @@ LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
 NAME_TOKEN = re.compile(r"[A-Za-z0-9._/-]+")
 #: A branch-name template such as ``band-wave2/$SHARE`` or ``fix9/<part>`` protects its prefix.
 PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._/-]*/)(?=[$<{])")
+#: A template whose placeholder ends the last segment (``claude/x94-sd-run-<k>``,
+#: ``claude/x54-l-property-R<i>``) protects that prefix when its last segment names something
+#: specific (a digit, as in a row id), so ``claude/project-thread-<id>`` protects nothing.
+SEGMENT_PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._-]*/[A-Za-z0-9._/-]*[A-Za-z0-9._-])(?=[$<{])")
+#: A numbered run of branches written as a range: ``claude/x6-a2-shard-1..4``.
+RANGE_TOKEN = re.compile(r"^(.*?)(\d+)\.\.(\d+)$")
 
 
 class GitHub:
@@ -146,6 +152,17 @@ def live_files(root: Path) -> list[Path]:
     return list(dict.fromkeys(files))
 
 
+def expand_range(token: str) -> list[str]:
+    """``x-1..4`` -> ``x-1``, ``x-2``, ``x-3``, ``x-4``; any other token -> nothing."""
+    m = RANGE_TOKEN.match(token)
+    if not m or "/" not in m.group(1):
+        return []
+    lo, hi = int(m.group(2)), int(m.group(3))
+    if not 0 <= hi - lo <= 100:
+        return []
+    return [f"{m.group(1)}{i}" for i in range(lo, hi + 1)]
+
+
 def live_names(root: Path) -> tuple[set[str], set[str]]:
     """Branch-like tokens in the live plans files, and the prefixes of branch-name templates."""
     names: set[str] = set()
@@ -158,7 +175,10 @@ def live_names(root: Path) -> tuple[set[str], set[str]]:
         for token in NAME_TOKEN.findall(text):
             names.add(token)
             names.add(token.rstrip("./-"))
+            names.update(expand_range(token.rstrip("./-")))
         prefixes.update(m for m in PREFIX_TOKEN.findall(text) if m.count("/") == 1 and len(m) > 3)
+        prefixes.update(m for m in SEGMENT_PREFIX_TOKEN.findall(text)
+                        if re.search(r"\d", m.rsplit("/", 1)[1]) and len(m.rsplit("/", 1)[1]) >= 3)
     return names, prefixes
 
 
