@@ -1,6 +1,6 @@
 # Audit roster
 
-Rev 2, 2026-12-06
+Rev 3, 2026-12-06
 
 Thirty-nine rows, X145 to X183. Each row owns the symbols and source modules that
 [symbol-map.md](symbol-map.md) gives it, the implementation families and tutorials below, on
@@ -38,7 +38,7 @@ are relative to cleverly-tmle `src/cleverly/`.
 | X167 | Deep LTMLE and the torch layer | T8 | `learners/torch/`, `longitudinal/joint.py`, the Deep LTMLE fit path | coordinate with X94's thread; padding cost; both levels of torch access | X137 | 5 |
 | X168 | Discrete-time survival and competing risks | T9 | `TimeToEvent` point survival, `longitudinal/hazard.py`, `hazard_backward.py`, `pooled_hazards.py`, `drift.py`; drift-corrected survival TMLE, hazard targeting beyond a held baseline treatment, longitudinal survival and competing risks, `LongitudinalResult.curve`, `rmst`, `rmtl`, `incidence_total` | 20 intervals at R0; pooled hazard stacks | X137 | 1 |
 | X169 | Survival C-TMLE, the risk-curve C-TMLE and SurvivalDRTMLE | T9, T2 | `longitudinal/collaborative.py`, `SurvivalCTMLE`, `SurvivalSelection`, `SurvivalDRTMLE` | 2p^2 targeting solves at p = 100; the guard | X140 | 5 |
-| X170 | Continuous-time survival and competing risks | T9 | `survival/` engine, `cox.py`, `CoxHazard`, `select_hazard`, `StratifiedNelsonAalen`, `ContinuousSurvivalTMLE` and its result methods (curve, ratio, RMST, RMTL, bootstrap band), `_chunked.py`, `_memory.py`, `_targeting.py` | coordinate with X6's thread; tens of thousands of distinct times at n = 100k (X139's fixes hold) | | 4 |
+| X170 | Continuous-time survival and competing risks | T9 | `survival/` engine, `cox.py`, `CoxHazard`, `select_hazard`, `StratifiedNelsonAalen`, `ContinuousSurvivalTMLE` and its result methods (curve, ratio, RMST, RMTL), `_chunked.py`, `_memory.py`, `_targeting.py` | coordinate with X6's thread; tens of thousands of distinct times at n = 100k (X139's fixes hold) | | 4 |
 | X171 | Continuous-time longitudinal TMLE | T9, T8 | `survival/longitudinal.py`, `longitudinal_result.py`, `_longitudinal_*`, `ContinuousLongitudinalTMLE`, its data, record and result | irregular visits at n = 100k | | 5 |
 | X172 | Refutation: row-set and noise tests | T10 | `refute()` with `placebo`, `random_common_cause`, `subset` and its ladder, `negative_control_outcome`, `bootstrap_measurement_error`, `bootstrap_stability`; `planned_refits`, checkpoints and progress (`validation/refute.py`, `_sampled_refute.py`, `_refute_checkpoint.py`, `_subsample_ladder.py`) | the default three tests on every result family; per-draw copies | X143 | 1 |
 | X173 | Refutation: generated-outcome tests | T10 | `dummy_outcome`, `simulated_outcome`, `plasmode`, `reassignment`; outcome laws, `EquivalenceBands`, reassignment laws (`validation/_point_generated.py`, `_reassignment*.py`, `simulation.py`, `outcome_processes.py`) | each test's documented alternative only | X143 | 4 |

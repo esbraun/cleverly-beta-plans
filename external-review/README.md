@@ -2,7 +2,8 @@
 
 This folder holds independent, whole-library reviews of `esbraun/cleverly-tmle` by reviewers
 outside the Claude project (for example OpenAI Codex). It sits outside the roadmap: nothing here
-is a TRACKER row (except the library audit, below), and a review does not block any row, merge, or release.
+is a TRACKER row (except the library audit, below), and a review does not block any row, merge,
+or release.
 
 It is separate from a row's own plan, design and implementation reviews, which live in
 `rows/<ID>/`.

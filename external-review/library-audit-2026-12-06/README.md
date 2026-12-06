@@ -1,6 +1,6 @@
 # Adversarial library audit, 2026-12-06
 
-Rev 2, 2026-12-06
+Rev 3, 2026-12-06
 
 Eric asked (2026-12-06 19:59Z) for a broad, adversarial sweep of everything cleverly-tmle ships:
 each estimator, refutation, sensitivity analysis and plot. The sweep finds (1) functionality that
@@ -14,8 +14,8 @@ project rules, how findings are filed and fixed, and where the rows sit in TRACK
 roster is [roster.md](roster.md). [symbol-map.md](symbol-map.md) assigns every documented or
 exported public symbol, every public method of a result, facade or study class, every
 `refute()` test and every source module to one row; [symbol_map.py](symbol_map.py) generates it
-and fails if anything is left unassigned. The plan review and its remediation are in
-[plan-review-1.md](plan-review-1.md).
+and fails if anything is left unassigned. The plan reviews and their remediation are in
+[plan-review-1.md](plan-review-1.md) and [plan-review-2.md](plan-review-2.md).
 
 ## Contents
 
@@ -39,7 +39,7 @@ refuses cleanly.
 
 | severity | meaning |
 | --- | --- |
-| blocker | a wrong number that reads `supported` (wrong estimand, wrong sign, bias or interval failure confirmed beyond Monte Carlo error); a `supported` label with no registered evidence for that composition; a crash or wrong refusal on the documented default path; mutation of the user's frame; a default configuration that runs out of memory at the reference workload |
+| blocker | a wrong number that reads `supported` (wrong estimand, wrong sign, bias or interval failure confirmed beyond Monte Carlo error); a `supported` label with no registered evidence for that composition; a crash or wrong refusal on the documented default path; mutation of the user's frame; a default configuration that runs out of memory at R0 or R1, whatever it states beforehand |
 | major | a wrong number that reads experimental; a well-posed unsupported composition that silently returns an approximation to another estimand instead of refusing (CLAUDE.md); a crash on a documented option or a likely input; a scale threshold breach (section 4); an unusable default with no up-front cost statement (section 4); `planned_fits` or `planned_refits` off by more than 2x; a memory guard that lets a fit die or refuses one that fits |
 | minor | an inconsistent argument, name or result surface across siblings; an unhelpful or leaky error (a raw NumPy or scikit-learn exception on a likely input); warning spam; a stale docs sentence |
 | nit | wording, cosmetic plot defects |
@@ -66,8 +66,11 @@ row.
 - Exact identities with oracle nuisances: X145 provides oracle learners that compute the true
   regressions from X. With them, the estimate equals the closed form computed by hand in the
   probe, and the targeted fit solves its efficient-score equation to the promised tolerance.
-- TMLE against one-step on the same nuisances: |TMLE - one-step| / SE shrinks along the n ladder
-  (asymptotic; never judged at one n).
+- TMLE against one-step on the same nuisances, only with nuisances that converge: the oracle
+  nuisances plus a deliberate perturbation shrinking at rate n^-1/3, or the oracle propensity with
+  L0 for the outcome. |TMLE - one-step| / SE must shrink along the n ladder (asymptotic; never
+  judged at one n). With L0 or L1 on both nuisances the difference is reported, not judged: two
+  misspecified nuisances leave a nonzero limit.
 - Invariances (exact) run only where they hold: explicit folds keyed to unit ids and permuted with
   the rows, and the deterministic L0 or oracle learner, never CatBoost (column-order and
   scale-sensitive). Row order, column order, a non-default pandas index, arm relabeling,
@@ -300,8 +303,12 @@ small tables are committed.
 - The wrappers survive `sklearn.clone` and pickling, forward `predict_proba`, `classes_` and
   `sample_weight`, and satisfy the library's introspection (`supports_sample_weight`,
   `infer_task`, `accepts_groups`). X145 asserts on every route that `nuisance_class` and the
-  estimates are identical wrapped and unwrapped. Each fit and predict call appends its wall time
-  and rows to a per-process log.
+  estimates are identical wrapped and unwrapped, where the unwrapped comparator for L1 is bare
+  CatBoost, and for L0 and the oracle an un-instrumented class with the same declared reading
+  (the library classifies by exact class, so an instrumented wrapper reads adaptive unless it
+  declares a family). The instrumentation forwards `cleverly_learner_family` when the wrapped
+  class declares one. Each fit and predict call appends its wall time and rows to a per-process
+  log.
 
 **Measurement.**
 - Each cell runs in a fresh, bounded subprocess with stage markers (import, data, fit, report,
@@ -332,9 +339,10 @@ draws) from the review procedure's stress table.
 - R2: n = 100k, p = 300, L1, for routes whose cost grows with p.
 - Every cell records completed, refused, timed out, memory-guarded or not attempted.
 
-**Usability of defaults.** Every route's default configuration gets an end-to-end R1 class:
-usable (under 1 h on 4 cores), slow (1 to 4 h) or unusable (over 4 h, or out of memory). An
-unusable default is a major finding (class `refusal`) unless the library states its cost before
+**Usability of defaults.** Every route's default configuration gets an end-to-end R1 wall-time
+class: usable (under 1 h on 4 cores), slow (1 to 4 h) or unusable (over 4 h). Memory is judged by
+the thresholds below only; a default that runs out of memory stays a blocker. An unusable default
+is a major finding (class `time`) unless the library states its cost before
 running (from `planned_fits`) and names a cheaper option; with such a statement it is reported to
 Eric as information. Configurations a user chooses outside the defaults are judged by the
 thresholds below, not by this class. Intrinsic cost is otherwise not a finding: an analysis
@@ -384,9 +392,11 @@ draws or candidates are user choices, not fixes.
   is filed with a dependency on that row and sent to its thread. If that row stays paused more
   than 3 days, the fix goes to `main` through the fix flow and the paused branch merges `main`
   when it resumes.
-- **Done.** Every checklist item has a verdict, the findings review is clean, and every blocker
-  and major has a fix-table entry with an owner. The audit row then closes; fixes continue under
-  their own entries.
+- **Done.** The audit phase ends when every checklist item has a verdict, the findings review is
+  clean, and every blocker and major has a fix-table entry with an owner. The row then stays open
+  with status "fixing" until every one of its `<ID>-F<n>` entries and its minors PR have merged
+  or been handed to a named owner (a scaling row, an F item, a declared study), and closes after
+  that like any other row.
 
 ## 6. Filing and fixing findings
 
@@ -401,7 +411,7 @@ collide.
 
 | finding | goes to |
 | --- | --- |
-| a confirmed blocker or major | a fix-table entry in TRACKER ("Fixes first"), id `<ID>-F<n>`, ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit closes, earlier when the coordinator starts one for a blocker. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI |
+| a confirmed blocker or major | a fix-table entry in TRACKER ("Fixes first"), id `<ID>-F<n>` (a finding of an audit row, not an F investigation), ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit phase ends, earlier when the coordinator starts one for a blocker. Its plan, reviews and progress live in `rows/<ID>/fixes/F<n>/` of the still-open audit row. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI |
 | minors and nits | batched into one cleverly-tmle PR per audit row after its majors, same path |
 | a chokepoint inside an X136 to X143 scope | that scaling row's evidence file (section 7) |
 | a new chokepoint outside those scopes | a fix-table entry like any major; a fix that is not exact and small becomes a scaling row under the review procedure, opened through the coordinator |
@@ -423,7 +433,9 @@ when they touch the same lines (project PR rule).
 | `assessment.py` | X178 |
 | `_support_rows.py`, `_inference_status.py`, `_support.py` | X182 |
 
-Every other module's owner is its row in [symbol-map.md](symbol-map.md). When several fixes move
+Every other module's owner is its row in [symbol-map.md](symbol-map.md). When the owner has no
+active fix thread yet, the finding's own fix thread makes the change, and the owner's later fixes
+build on that branch. When several fixes move
 one registered study, the coordinator sequences them so the study regenerates once, after the
 last.
 
@@ -440,7 +452,7 @@ X141, X142, X143; X139 closed). The audit builds on them rather than duplicating
 - A scaling row may be claimed per chokepoint as soon as the audit row covering that chokepoint
   has filed its evidence, or at once using the X145 harness; it does not wait for later waves.
   Its own step 1, confirming the 1M x 500 diagnoses, stays, as do its 1M x 500 targets.
-- The scaling rows rank directly below the audit rows and above the feature rows.
+- The scaling rows rank below the audit rows and the fix table, and above the feature rows.
 
 Generated from the roster's "feeds" column:
 

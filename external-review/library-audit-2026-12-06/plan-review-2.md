@@ -1,0 +1,19 @@
+# Plan review 2
+
+Repeat review of rev 2 (plans `e328791` against rev 1 `9b8dfa1`), 2026-12-06, by a fresh
+subagent on the review model. **Verdict: amend then implement.** Two majors, six minors, two
+nits. Mechanical checks passed: the symbol map regenerates byte-identically (980 symbols, 336
+modules, none unassigned), the roster's 39 rows appear once each in the waves, the feeder table
+matches the roster, and plans-check is clean.
+
+| id | severity | finding | remediation (rev 3) |
+| --- | --- | --- | --- |
+| N1 | major | The TMLE against one-step ladder check named no learner; with L0 both nuisances are misspecified, the difference tends to a nonzero limit and the ratio to SE grows, so every row would file a false finding. | Adopted (README C2): run only with converging nuisances (oracle plus an n^-1/3 perturbation, or oracle propensity with L0 outcome); with L0 or L1 on both, reported, not judged. |
+| N2 | major | `<ID>-F<n>` fix entries had no home once the audit row closed (rows/ only for open rows; no ID in `guide/process.md`). | Adopted option (a): the row stays open with status "fixing" until its entries and minors PR merge or are handed on; fix work in `rows/<ID>/fixes/F<n>/`; `<ID>-F<n>` added to the ID list in `guide/process.md`. |
+| N3 | minor | `estimators/serialize.py` mapped to X150 though the hot-file table gives it to X148. | Adopted: module rule added, map regenerated. |
+| N4 | minor | Some symbols routed against the roster's owners (`LongitudinalResult` survival methods, `learned_regimen`, `longitudinal.Repeated`, `DriftRecord`, `TMLEResult.ctmle_selection`, `validation/simulation.py` split from `CoverageStudy`). | Adopted: rules added; `simulation.py` and `StudyResult` methods go to X178 with `CoverageStudy`; map regenerated. |
+| N5 | minor | The wrapped against unwrapped assertion cannot hold for L0, since the library classifies by exact class. | Adopted (README 4): comparator for L1 is bare CatBoost, for L0 and the oracle an un-instrumented class with the same declared reading; the instrumentation forwards a declared family. |
+| N6 | minor | Out-of-memory defaults were a blocker in section 1 but "unusable" in the usability class; class `refusal` misfit. | Adopted: usability is wall time only, class `time`; out of memory at R0 or R1 stays a blocker. |
+| N7 | minor | A hot-file owner in a later wave delays earlier rows' fixes. | Adopted (README 6): the finding's own fix thread makes the change when the owner has no active fix thread. |
+| N8 | minor | Scaling rows sit below the fix table too. | Adopted (README 7). |
+| nits | nit | Two lines past the wrap; X170 listed a bootstrap band it does not have. | Fixed. |

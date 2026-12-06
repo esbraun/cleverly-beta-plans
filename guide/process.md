@@ -88,7 +88,8 @@ what is red there.
 - An open item has a section in cleverly-tmle `docs/roadmap.md`; its ID and anchor never change.
   New items and edits go through a normal cleverly-tmle PR.
 - Reserve a new ID by taking the next free number in `TRACKER.md` ("IDs") and bumping it in the
-  same plans PR. X is a roadmap item, F a future investigation, Fix-N a fix row.
+  same plans PR. X is a roadmap item, F a future investigation, Fix-N a fix row. `<ID>-F<n>` is
+  a confirmed finding of an audit row, fixed inside that row (`rows/<ID>/fixes/F<n>/`).
 - A delivered item leaves `docs/roadmap.md` in the PR that delivers it and joins the
   delivered-items page there.
 
@@ -269,6 +270,6 @@ commit.
 
 `external-review/` holds whole-library reviews by reviewers outside the project and their
 triage; its `README.md` says how a review runs and is followed up. It is outside the row
-pipeline: a finding becomes a fix row when the triage confirms it. The exception is the 2026-12-06 adversarial
-library audit, which runs as TRACKER rows X145 to X183 and files findings by its own plan
-(`external-review/library-audit-2026-12-06/README.md`).
+pipeline: a finding becomes a fix row when the triage confirms it. The exception is the
+2026-12-06 adversarial library audit, which runs as TRACKER rows X145 to X183 and files findings
+by its own plan (`external-review/library-audit-2026-12-06/README.md`).
