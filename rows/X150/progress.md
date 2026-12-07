@@ -12,15 +12,16 @@
 - F3 also covers X149's hand-over (late refusal of `simultaneous=True` with repeats, 40 learner
   fits first; p25). F7 also applies to X162 mediation (X145 fuzz). F6 is X182's (owner of
   `_support.py`, accepted 23:35Z); X182 tells X150 when it merges.
-- Minors PR: cleverly-tmle #1019 (branch `claude/project-thread-epv1y8`, worktree
-  /home/user/x150-minors): F1, F2, F3 (engine `simultaneous=None` default; explicit True refuses
-  before any learner), F4, F7 (methods table and question-summary note naming
-  `q_bounds=(lower, upper) or cross_fit=False`), seven tutorials re-executed (only that note
-  changed; twins reproduced every other output). Implementation review (Opus medium, 12-07):
-  nothing blocking; remediated in 02d99ec4 (RieszTMLEMethod passes an unset band through on a
-  repeated fit, NumPy scalars accepted, saturation refusal skips ATT/ATC-only fits, six tests
-  that read the old True default). CI running.
+- Minors PR: cleverly-tmle #1019 MERGED 12-07 (bcaa3232): F1, F2, F3 (engine `simultaneous=None`
+  default; explicit True refuses before any learner), F4, F7 (methods-table "yes, see note" and a
+  `methods_need` note naming `q_bounds=(lower, upper) or cross_fit=False`), the review remediation
+  and three CI rounds (tiny weighted exact-law fixtures now pass an explicit bound; Opus reviewed
+  the one tolerance change, sigma^2 rel 1e-3 to 3e-3 at the law's mechanisms).
+- X156-F6 (owner X150): cleverly-tmle #1042 (branch `claude/x150-classifier-outcome`, worktree
+  /home/user/x150-f6), shared `learners._fitting.refuse_classifier_outcome` / `only_classifies`,
+  called by point TMLE, DoseResponseTMLE and MediationTMLE. Opus reviewed and remediated. After
+  it merges: tell X154 (ATMLE, X154-F6), X163 (longitudinal, X163-F8) and X156.
 - Scale cells all done; F8 (major, n_jobs memory) is in the fix table, owner X136. Plans #1401
   merged the C6 table, F8 and the X136 evidence.
 - Tutorials: point-treatment-tmle, cross-fitting and twins-causal-inference all reproduce.
-- Next: merge #1019 after review and green CI; then the row waits on X182's F6 and closes.
+- Next: merge #1042 on green CI; then the row waits on X182's F6 and closes.
