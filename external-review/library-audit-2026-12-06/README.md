@@ -376,6 +376,14 @@ draws or candidates are user choices, not fixes.
 | a plot from a fitted result | > 30 s or > 1 GB, or a silent refit | > 10 min |
 | guards | a guard that lets a fit die, or refuses a fit that completes in 15 GB with an explicit `max_memory_bytes` | |
 
+Amendment (X137 plan review 2, 2026-12-07, `rows/X137/plan-survival-memory-review-2.md`): for a
+fit with `hazard_pooling="pooled"`, the 1M extrapolation line is 8 GB plus M_train, where
+M_train is 8 bytes x (w + 1) x the at-risk stacked rows of the largest training fold (all of
+them on one fold), counted once per process that fits at the same time. M_train is measured on
+the pooled n ladder. Every other stack-sized array, including a single-fold fit's whole
+prediction stack, counts against the 8 GB. The 3 GB line at R0 and R1 and the 8-copy rule are
+unchanged.
+
 ## 5. How an audit row runs
 
 - **Models.** The audit thread runs on the review model and effort of the project instructions:
@@ -425,7 +433,7 @@ collide.
 
 | finding | goes to |
 | --- | --- |
-| a confirmed blocker or major | a fix-table entry in TRACKER ("Fixes first"), id `<ID>-F<n>` (a finding of an audit row, not an F investigation), ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit phase ends, earlier when the coordinator starts one for a blocker. Its plan, reviews and progress live in `rows/<ID>/fixes/F<n>/` of the still-open audit row. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI |
+| a confirmed blocker or major | a fix-table entry in TRACKER ("Fixes first"), id `<ID>-F<n>` (a finding of an audit row, not an F investigation), ranked by the table's rules; owned by a fix thread, by default the audit thread once its audit phase ends, earlier when the coordinator starts one for a blocker. Its plan, reviews and progress live in `rows/<ID>/fixes/F<n>/` of the still-open audit row. Each fix follows the normal path: a short plan and plan review when not mechanical, implementation review, targeted tests with a regression test or deliberate-mutation witness, the docs-impact step, a study regenerated when the fix moves its result, admin merge on green CI. The PR body states `study moved: none` or `study moved: <study> regenerated in #N`; the release gate reads it (`rows/RELEASE-0.2.11/plan.md` G5) |
 | minors and nits | batched into one cleverly-tmle PR per audit row after its majors, same path |
 | a chokepoint inside an X136 to X143 scope | that scaling row's evidence file (section 7) |
 | a new chokepoint outside those scopes | a fix-table entry like any major; a fix that is not exact and small becomes a scaling row under the review procedure, opened through the coordinator |

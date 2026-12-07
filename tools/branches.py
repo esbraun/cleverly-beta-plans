@@ -46,6 +46,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -60,12 +61,22 @@ ARCHIVE_PREFIX = "refs/archive/branches/"
 REPO_KEEP_PATH = ".github/branch-keep.txt"
 #: The compare API lists at most 300 files; a longer list cannot show the content is on main.
 COMPARE_FILE_LIMIT = 300
+#: Transient GitHub server errors a GET retries, with waits of RETRY_WAIT, 2x and 4x seconds.
+RETRY_CODES = {500, 502, 503, 504}
+RETRIES = 3
+RETRY_WAIT = 2.0
 #: Live plans files whose branch names protect a branch. Archived history does not. Files at the
 #: root (other than README.md) are the legacy files of rows open before 2026-11-11.
 LIVE_PATHS = ("TRACKER.md", "rows", "handoffs")
 NAME_TOKEN = re.compile(r"[A-Za-z0-9._/-]+")
 #: A branch-name template such as ``band-wave2/$SHARE`` or ``fix9/<part>`` protects its prefix.
 PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._/-]*/)(?=[$<{])")
+#: A template whose placeholder ends the last segment (``claude/x94-sd-run-<k>``,
+#: ``claude/x54-l-property-R<i>``) protects that prefix when its last segment names something
+#: specific (a digit, as in a row id), so ``claude/project-thread-<id>`` protects nothing.
+SEGMENT_PREFIX_TOKEN = re.compile(r"([A-Za-z0-9._-][A-Za-z0-9._-]*/[A-Za-z0-9._/-]*[A-Za-z0-9._-])(?=[$<{])")
+#: A numbered run of branches written as a range: ``claude/x6-a2-shard-1..4``.
+RANGE_TOKEN = re.compile(r"^(.*?)(\d+)\.\.(\d+)$")
 
 
 class GitHub:
@@ -83,10 +94,19 @@ class GitHub:
             req.add_header("Authorization", f"Bearer {self.token}")
         if data is not None:
             req.add_header("Content-Type", "application/json")
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            raw = resp.read()
-            self._next = _next_link(resp.headers.get("Link", ""))
-        return json.loads(raw) if raw else None
+        for attempt in range(RETRIES + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=60) as resp:
+                    raw = resp.read()
+                    self._next = _next_link(resp.headers.get("Link", ""))
+                return json.loads(raw) if raw else None
+            except urllib.error.HTTPError as err:
+                # GitHub answers a large branch list with an occasional 502; a rate limit (403,
+                # 429) or a 404 is an answer and must not be retried.
+                if err.code not in RETRY_CODES or method != "GET" or attempt == RETRIES:
+                    raise
+                time.sleep(RETRY_WAIT * 2 ** attempt)
+        raise AssertionError("unreachable")
 
     def pages(self, path: str) -> list:
         sep = "&" if "?" in path else "?"
@@ -146,6 +166,18 @@ def live_files(root: Path) -> list[Path]:
     return list(dict.fromkeys(files))
 
 
+def expand_range(token: str) -> list[str]:
+    """``x-1..4`` -> ``x-1``, ``x-2``, ``x-3``, ``x-4``; any other token -> nothing."""
+    m = RANGE_TOKEN.match(token)
+    if not m or "/" not in m.group(1):
+        return []
+    lo, hi = int(m.group(2)), int(m.group(3))
+    if not 0 <= hi - lo <= 100:
+        return []
+    width = len(m.group(2)) if m.group(2).startswith("0") else 0
+    return [f"{m.group(1)}{i:0{width}d}" for i in range(lo, hi + 1)]
+
+
 def live_names(root: Path) -> tuple[set[str], set[str]]:
     """Branch-like tokens in the live plans files, and the prefixes of branch-name templates."""
     names: set[str] = set()
@@ -158,7 +190,10 @@ def live_names(root: Path) -> tuple[set[str], set[str]]:
         for token in NAME_TOKEN.findall(text):
             names.add(token)
             names.add(token.rstrip("./-"))
+            names.update(expand_range(token.rstrip("./-")))
         prefixes.update(m for m in PREFIX_TOKEN.findall(text) if m.count("/") == 1 and len(m) > 3)
+        prefixes.update(m for m in SEGMENT_PREFIX_TOKEN.findall(text)
+                        if re.search(r"\d", m.rsplit("/", 1)[1]) and len(m.rsplit("/", 1)[1]) >= 3)
     return names, prefixes
 
 
