@@ -158,7 +158,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F7 minor/nit, F8 major (fix table); C6 done | X182 (F6) | minors PR (F1-F4, F7) |
 | 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1 D2 ran; selection waits on Eric |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | auditing (thread "Audit C-TMLE and DR-TMLE (X153)", claimed 2026-12-07); scope `rows/X153/scope.md` | thread "Audit C-TMLE and DR-TMLE (X153)" | promises.md (C1), then probes |
 | 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | audit (thread "Audit adaptive TMLE (X154)"), claimed 2026-12-07; scope `rows/X154/scope.md`; first: X176-reported atmle on incremental_mean runs instead of refusing (bug) | none | file and fix the atmle refusal bug; promises.md (C1), then probes at the pinned main commit |
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | audit done (thread "Audit learners, then shift policies (X156)"): C1-C7 at 4e57880a, findings review 1; F1 major (fixed in cleverly-tmle #1034 with F2-F4 and X157-F1), F6 major (X150), F8 blocker (X182), F7 minor (X182, X147), F5 nit; scale evidence to X142 | none | merge #1034; close the row when it merges |
@@ -227,3 +227,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
 - 2026-12-07 16:4x: X175 closed. cleverly-tmle #1028 (X175-F1, merged; its fix-table entry removed) and #1032 (X175-F3, F4). X175-F2 stays in the fix table with X143. Scale route, specs and records moved to `rows/X143/X175-scale/`.
+- 2026-12-07 18:3x: X153 claimed (thread "Audit C-TMLE and DR-TMLE (X153)").
