@@ -107,7 +107,7 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 
 | item | verdict |
 | --- | --- |
-| published worked example reproduced by hand | E-value: open, pending the first-hand read (`sources.md`, local research thread; requested 2026-12-07); marginal bounds: no published numeric example of the DGK estimator exists in the sources the docs cite (the docs state the paper itself was not read); the population closed forms of Tan's model (p04, p08) are the hand computation, and the unit test matches the authors' replication code; tilt: p05 builds its law from the SRR definition |
+| published worked example reproduced by hand | E-value: pass against the EValue 4.1.4 vignette's reproduction of the 2017 examples (`sources.md`; the article itself was not read): `evalue_from_rr` 3.9 -> 7.263034, 1.8 -> 3.0, 0.80 -> 1.809017, 0.91 -> 1.428571, and the limit rule (nearer limit only, 1 when the interval crosses the null) matches `evalues.RR`. The Gaussian conversion divides by the marginal SD, the authors' conservative reading, which the docs did not say: X176-F11 (minor, docs, #1065); marginal bounds: no published numeric example of the DGK estimator exists in the sources the docs cite (the docs state the paper itself was not read); the population closed forms of Tan's model (p04, p08) are the hand computation, and the unit test matches the authors' replication code; tilt: p05 builds its law from the SRR definition |
 | `simulated_confounding`, `benchmark`, positivity, truncation, balance | n/a: owned by X175 and X177 |
 | centre at sensitivity zero | pass (Gamma 1, gamma 0) |
 | monotone widening | pass |
