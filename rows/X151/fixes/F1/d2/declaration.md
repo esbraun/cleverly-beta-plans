@@ -2,7 +2,7 @@
 
 Development study D2 of [the fix plan](../plan.md), rev 5.1, section 4 (step 4 of section 11).
 Owner: X151. Status: declared and smoked, not run. Library: cleverly-tmle `7fec4e78` (D1's
-commit), with no library change. Plans run commit: `9ac1fd41` (holds `d2.py`, `cells.py`,
+commit), with no library change. Plans run commit: `f66e5f82` (holds `d2.py`, `cells.py`,
 `cells.json`, `family.py`, `rules.py`, `d2_select.py`, `truths.json`; recorded in
 [brief.md](brief.md) as `RUN`), committed before the first D2 replicate. Runner brief: [brief.md](brief.md). Smoke record:
 [smoke.md](smoke.md).

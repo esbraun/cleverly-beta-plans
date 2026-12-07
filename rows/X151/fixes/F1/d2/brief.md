@@ -18,15 +18,15 @@ If a step fails in a way this brief does not cover, stop and report to the row t
 kills background jobs. So keep your session active for the whole run with foreground
 sleep-and-check polling every few minutes (section 5), and never end your turn while the run is
 going. After any restart, resume from the checkpoints (section 7). Push checkpoints and partial
-results to your branch at least hourly (section 6). Each check prints one short status line, not
-a log tail. If the shell refuses a foreground `sleep 300`, use the fallback in section 5; never end
-your turn to wait.
+results to your branch at least hourly, and once at the end (section 6). Each check prints one
+short status line, not a log tail. If the shell refuses a foreground `sleep 300`, use the
+fallback in section 5; never end your turn to wait.
 
 ## 0. Values (set `I` to your shard number, 1 or 2)
 
 ```bash
 I=<1 or 2>
-RUN=9ac1fd41147f6b4c3bfc90462d508b6c0a3cfcea   # plans commit holding d2/ (driver, cells, candidates, rule)
+RUN=f66e5f82870c2e741aad21d314944d464a3e9c1c   # plans commit holding d2/ (driver, cells, candidates, rule)
 CLEVERLY=7fec4e78                    # cleverly-tmle commit, no library change (D1's commit)
 PLANS=/home/user/cleverly-beta-plans # the plans clone (clone github.com/esbraun/cleverly-beta-plans if absent)
 CTMLE=/home/user/cleverly-tmle       # the cleverly-tmle clone (clone github.com/esbraun/cleverly-tmle if absent)
@@ -141,8 +141,10 @@ cd $P && git add -f $D/result && git commit -q -m "X151-F1 D2 shard $I/2: $(cd $
   && git push -q origin $BR && git log --oneline -1
 ```
 
-The first push of a shard is at about 30 minutes; then at least every hour: run this
-section after every 12th poll of section 5 (about hourly), and once after the run finishes. `-f` adds files the repo's
+When to push: run this section after the 6th poll of section 5 (about 30 minutes after launch),
+then after every 12th poll after that (every 60 minutes at most), and once after the run
+finishes. Each push carries every checkpoint (finished unit file) and the partial log so far, so
+no more than an hour of results is ever unpushed. `-f` adds files the repo's
 ignore rules would skip. When no unit finished since the last push, `git commit` prints "nothing to
 commit" and exits non-zero, so the chain stops before `git push`: that is harmless. If the push
 is rejected (non-fast-forward), run `git -C $P fetch origin $BR && git -C $P merge --no-edit FETCH_HEAD`
