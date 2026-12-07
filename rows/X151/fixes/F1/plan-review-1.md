@@ -263,3 +263,20 @@ State the rule (keep `J - V` with the `J*` status, or define a floor) and test t
 5. **Gaming.** The floors do not move, which is good. Two gaps remain. Without a specificity gate,
    a fix that withholds more passes trivially. Without B3's correction, the near-floor cells fail
    the band by design, which invites a relabel. Declare both before the run.
+
+## Remediation (plan rev 2, 2026-12-06; carried in the body of rev 3)
+
+| id | adopted or rejected | section changed | reason |
+| --- | --- | --- | --- |
+| B1 | adopted | 3, 4 | `K` is chosen from K0, Krho, KA, KP and Karm (rev 3 adds Kcarry, Kclus, Ktest) by section 4's rule, on correlated-curve laws (`ct`, `ctk`, `cv`, `re` arm means; rev 3 adds `re+` and `ct+` at ICC 0.2 to 0.3) |
+| B2 | adopted | 3, 7, 8 | every proxy uses `sum w^2` (CSS eq. 5); the B2 design is a cell and the `sum w` mutation a unit witness |
+| B3 | adopted | 2, 3 | (E1) anchors section 2; the variance is chosen from V1 to V3 (rev 3 adds V3a), each a plug-in of (E1), unbiased or conservative, and equal to today's at equal masses |
+| B4 | adopted | 0, 2 | section 2 separates the exact results from labelled conventions; Hansen and Lee are cited for necessity only |
+| M1 | adopted | 2, 3, 4 | `s_g` is the centring mass (bias) and the proxies read variance shares (df); arm-aware proxies; `ctk` and `att`-concentration cells |
+| M2 | adopted | 5 | every gate and structural site is listed; `floor_count` becomes a float; texts rewritten; the band consequence is stated |
+| M3 | adopted | 4, 8 | D1 and the registered study add the laws, weighted, few-treated, JK1, LTMLE and random-size cells, R with pass probabilities, per-replicate reading, specificity gates and the mutation controls |
+| M4 | adopted, as decided | 6 | survey's structural df and variance are kept for parity; `concentrated_psu_plugin` labels a concentrated PSU design, measured on the JK1 cells |
+| M5 | adopted | 9 | inventory of grid keys, tests, replicate studies, `K` distributions and band losses |
+| M6 | adopted | 6 | `min(J - V, K - 2)`, withholding below 3, the `3 <= K <= V` test |
+| minors | adopted | 5 | `K` printed whenever masses differ (`:.1f`); df in [1, 2) stated; `K` cached per fit and rows mask; `IW_MIN_CLUSTERS` in scope; non-central sites listed |
+| nits | adopted | 0, 2 | "unstructured dependence" in (E3) and section 0; DMN Figure 3 is rho = 0.10 |

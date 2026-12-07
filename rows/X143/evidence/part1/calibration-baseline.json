@@ -1,0 +1,136 @@
+{
+ "longitudinal": [
+  [
+   "W1",
+   "treatment",
+   "A1",
+   "binomial",
+   "0.4875",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W1",
+   "treatment",
+   "A2",
+   "binomial",
+   "0.46",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W1",
+   "outcome",
+   null,
+   "gaussian",
+   "1.3737481315008135",
+   "signed standardized marginal coefficient"
+  ],
+  [
+   "W2",
+   "treatment",
+   "A1",
+   "binomial",
+   "0.0225",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W2",
+   "treatment",
+   "A2",
+   "binomial",
+   "0.02",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W2",
+   "outcome",
+   null,
+   "gaussian",
+   "-0.045626156250668216",
+   "signed standardized marginal coefficient"
+  ]
+ ],
+ "survival_panel": [
+  [
+   "W1",
+   "treatment",
+   "A",
+   "binomial",
+   "0.45375",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W1",
+   "outcome",
+   null,
+   "binomial",
+   "-0.0872566714421273",
+   "coefficient of the standardized covariate in the replay's pooled logistic event model (log-odds per standard deviation)"
+  ],
+  [
+   "W2",
+   "treatment",
+   "A",
+   "binomial",
+   "0.05375",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W2",
+   "outcome",
+   null,
+   "binomial",
+   "-0.5524504467114193",
+   "coefficient of the standardized covariate in the replay's pooled logistic event model (log-odds per standard deviation)"
+  ]
+ ],
+ "continuous_time": [
+  [
+   "W",
+   "treatment",
+   null,
+   "binomial",
+   "0.4875",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "W",
+   "outcome",
+   "1",
+   "hazard",
+   "0.46276539698745817",
+   "coefficient of the standardized covariate in the replay's Cox model of the cause (log-hazard ratio per standard deviation)"
+  ],
+  [
+   "W",
+   "outcome",
+   "2",
+   "hazard",
+   "-0.5584230402972805",
+   "coefficient of the standardized covariate in the replay's Cox model of the cause (log-hazard ratio per standard deviation)"
+  ],
+  [
+   "N",
+   "treatment",
+   null,
+   "binomial",
+   "0.0035",
+   "unpenalized logistic class-prediction change fraction"
+  ],
+  [
+   "N",
+   "outcome",
+   "1",
+   "hazard",
+   "-0.012254661767033881",
+   "coefficient of the standardized covariate in the replay's Cox model of the cause (log-hazard ratio per standard deviation)"
+  ],
+  [
+   "N",
+   "outcome",
+   "2",
+   "hazard",
+   "0.012143528471244659",
+   "coefficient of the standardized covariate in the replay's Cox model of the cause (log-hazard ratio per standard deviation)"
+  ]
+ ]
+}
