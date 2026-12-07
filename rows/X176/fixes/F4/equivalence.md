@@ -14,3 +14,12 @@ Probe `equivalence.py` in this folder, run on cleverly-tmle `claude/x176-f4-tipp
 
 120 of 120 agree; 30 are `None` on both. The largest difference between two crossings is 3.9e-5
 (both `brentq` with `xtol = 1e-4`, on different brackets). Total time 306.6 s dense against 17.4 s.
+
+## Rerun after the implementation review (04679b0f)
+
+The review fixes (bisect a crossing bracket before `brentq`, the measured curvature floor) were
+swept again on the same 30 laws; `equivalence.json` now holds this run. 120 of 120 agree, the
+largest difference between two crossings is 0, and the totals are 279.7 s dense against 17.1 s.
+The reviewer's stressed laws (n = 200 to 300, about half missing, 63 calls with nulls just past a
+local extremum): the shipped search agrees on all 63; the curvature floor alone, with the secant
+rule off, disagrees on 1 (2 before the measured floor).

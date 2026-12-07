@@ -15,6 +15,7 @@ cell flagged `LOADED`. Ladder rungs come from the single-run probe `rows/X176/pr
 | --- | --- | --- | --- | --- | --- | --- |
 | X176-R0-fit (point TMLE, missingness learner) | completed | 10.5 | 10.2 | 1.47 | 0.62 | 30 (planned 30) |
 | X176-R0-tipping (`tipping_gamma(fit, "ate")`) | completed | 137.5 | 127.7 | 1.47 | 1.25 | 0 |
+| X176-R0-tipping after X176-F4 (cleverly-tmle `claude/x176-f4-tipping-speed` 04679b0f), `LOADED` | completed | 7.07 | 6.86 | 1.47 | 1.26 | 0 |
 | X176-R0-tilt (`missingness_tilt`, default 11-point grid) | completed | 1.25 | 1.38 | 1.47 | 1.25 | 0 |
 | X176-R0-evalue (`evalue(fit)`, derived RR) | completed | 0.07 | 0.00 (memoized on the result) | 1.47 | 1.25 | 0 |
 
@@ -41,7 +42,7 @@ at 30k. The quantile LP itself (p01, one `QuantileRegressor(highs)` fit): 2.7, 8
 
 | measure | reading | verdict |
 | --- | --- | --- |
-| `tipping_gamma`, no refit | 127.7 s against max(60 s, 0.5 x 10.2 s) = 60 s | major: X176-F4 (under the 30 min blocker line) |
+| `tipping_gamma`, no refit | 127.7 s against max(60 s, 0.5 x 10.2 s) = 60 s; 6.9 s after the F4 fix | major: X176-F4 (under the 30 min blocker line); passes after the fix |
 | `missingness_tilt`, `evalue`, binary `marginal_bounds` | 1.4 s, 0.07 s, 0.08 s | pass |
 | continuous `marginal_bounds` default (two non-unit Gammas, 40 quantile and tail learner fits) | extrapolated 6 to 13 h single-threaded at 100k x 100 (from the 10k/30k ladder, exponent 1.7, and from the LP cell at 20k x 355); each LP fit far above 1.3 x the 10 s fit | major: X176-F2, owned here (X143's scoped chokepoint) |
 | peak memory above the input | 1.47 GB peak at R0 (the fit's high-water mark); the analyses add at most 0.03 GB (binary) and 0.31 GB (continuous, 30k) per p02; the LP adds 2.1 GB per concurrent fit (`n_jobs`) | pass (3 GB, 8 designs) |

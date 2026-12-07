@@ -11,16 +11,20 @@
   (p14 before the F1 branch existed; p13 touches `_rule_bound.py`, which no fix changes).
 - Fix plans: F1 rev 3 (implemented), F3 rev 5 (approved with changes by plan review 3, folded in),
   F4 rev 2 (approved with changes, folded in).
-- Branches: plans `claude/project-thread-r1ma0h`; cleverly-tmle `claude/x176-f1-gamma-licence`
-  (F1 code, implementation review 1 points fixed; the point-treatment tutorial is re-executing
-  because its cell printed the removed `limit_reading`).
-- Scale: harness R0 cells done (`rows/X143/audit-evidence-X176.md`); R1 not run on purpose (no
-  X176 analysis fits a learner that depends on the fit's learner).
+- Branches and PRs: plans `claude/project-thread-r1ma0h` (#1443). cleverly-tmle F1 #1039
+  (`claude/x176-f1-gamma-licence`) and F3+F7 #1045 (`claude/x176-f3-tipping-null`): reviewed,
+  CI queued, admin-merge when green. F4 `claude/x176-f4-tipping-speed` (04679b0f, carries F3):
+  implementation review fixes done, 30-law sweep 120/120 agree, harness R0-tipping 127.7 s to
+  6.9 s; PR body drafted, opens after #1045 merges. Minors `claude/x176-minors` (F5, F6, F8, F9,
+  F10, F2's cost label and docs): implementation review running.
+- Scale: harness R0 cells done (`rows/X143/audit-evidence-X176.md`, with the F4 re-time); R1 not
+  run on purpose (no X176 analysis fits a learner that depends on the fit's learner).
 - Open items: T11 E-value worked example waits on the local first-hand read (`sources.md`,
-  requested 2026-12-07 through the coordinator).
-- TRACKER: fix-table entries X176-F1 to F4 and status "fixing" (3d09a1d, in the plans PR).
-- Next step: F1 PR once the slow notebook test passes; then F3 (+F7) on a branch from main, F4 on
-  F3's branch, minors PR (F5, F6, F8, F9, F10, F2's cost label and docs).
+  requested 2026-12-07 through the coordinator). Tell X178 about `assessment.family_bound_refusal`
+  when the minors PR opens.
+- TRACKER: fix-table entries X176-F1 to F4 and status "fixing".
+- Next step: merge #1039 and #1045 when green; open F4 and minors PRs; close the row when all
+  fixes merge.
 
 ## Log
 
@@ -33,3 +37,4 @@ One dated entry per step, newest last.
 - 2026-12-07: findings review 2; F1 raised to blocker; p13, p14; F4 plan; plan review 1 of F1, F3, F4.
 - 2026-12-07: X143 evidence file and harness R0 cells (e2a7677); findings review 3; F1 implemented on `claude/x176-f1-gamma-licence`.
 - 2026-12-07: findings review 3 remediation (f7ccb4b); F3 plan revs 4 and 5 (plan reviews 2 and 3); fix-table entries (3d09a1d); findings review 4 clean apart from two wording points, fixed.
+- 2026-12-07: F4 implementation review (approve with changes) fixed at 04679b0f: curvature floor documented as a heuristic and raised to the measured coarse curvature; crossing brackets bisected before brentq; tests for the secant rule, neighbour slopes, interval search and a three-crossing bracket. Sweep rerun 120/120; R0-tipping 6.9 s.
