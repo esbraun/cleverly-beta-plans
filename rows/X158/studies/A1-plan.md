@@ -1,6 +1,6 @@
 # X158 alarm A1: dose-curve pairs read `supported` and under-cover under heavy-tailed weights
 
-Rev 5, 2026-12-07 (design reviews 1 to 4 folded in). Status: draft for design review 5
+Rev 6, 2026-12-07 (design reviews 1 to 5 folded in). Status: draft for design review 6
 (guide/studies.md step 2). Pinned cleverly-tmle `192fddd6` (branch `claude/x158-f2`, which adds
 `density_breaks`; review 4 checked that its changes are result-neutral on this path). No verdict
 moves until this study runs and is read. This is an alarm study for a finding and its fix plan,
@@ -19,9 +19,10 @@ asks for distinct control seeds only for grid cells).
 
 ## What is already known (design reviews 1 and 2)
 
-The weights are heavy-tailed. The alarm law is `A | W` normal with sd 1 and `Var(m(W)) = 0.36`.
+The weights are heavy-tailed. The alarm law is `A | W` normal with sd 1 and the treatment mean's variance given `W2` 0.36
+(0.42 marginally).
 On it, `H = w_{h,a0}(A) / g(A | W)` has an infinite fourth moment, so the sample Kish (what
-`support_from` reads, `estimators/dose_response.py:1822`) overstates the population Kish. The
+`support_from` reads, `src/cleverly/dose_response.py:734`) overstates the population Kish. The
 population Kish is exactly `n` times a per-pair constant, with a closed form:
 `E_W[1/g(a | W)] = sqrt(2 pi) sum_{w2} p(w2) 0.64^{-1/2} exp(c(a, w2)^2 / 1.28)`.
 
@@ -116,7 +117,7 @@ survive at n = 4,000?
 | alarm | (a-lin) | 2,000 | 1,600 | 20,000-21,599 | reading |
 | alarm, support `[0.5, 5.5]` | twin (a) | 2,000 | 1,600 | 20,000-21,599 | reading |
 | contrast | (a) | 2,000 | 4,000 | 60,000-63,999 | G4 |
-| dial (`b = 0.45`) | (a) | 2,000 | 1,600 | 70,000-71,599 | reading |
+| dial (`b = 0.45`) | (a) | 900 | 4,000 | 70,000-73,999 | G4 (tail) |
 
   Arm (b) runs at n = 2,000 only.
 - **Refusals.** A `DataError` is a failed replicate: counted, reported, and left out of every
@@ -137,11 +138,15 @@ survive at n = 4,000?
   against the (x, 4.0) pairs (29 and 33); (1.0, 0.5) and (1.0, 4.5) (about 175) against the
   (x, 3.5) pairs (163 and 175). The registered (0.5, 0.25) and (0.5, 4.75) (73) and (1.0, 0.1)
   (75) are readings.
-- **Within-law tail dial (a reading).** The alarm law with the `W` coefficient in the treatment
-  mean set to `b = 0.45` (`3 b^2 = 0.61 < 1`, so `H` has a finite fourth moment), with `Q`, `W`
-  and the outcome unchanged. Population Kish is 73 and 66 at (x, 4.0) and 26 and 35 at (x, 4.25)
-  (review 4's `kish.py`); the design test tabulates every pair. It separates the tail from the
-  law at fixed `Q`.
+- **Within-law tail dial (gated, G4 tail).** The alarm law with the `W` coefficient in the
+  treatment mean set to `b = 0.45` (`E[H^k]` finite iff `(k - 1) v < 1`; `v = 0.61` here against
+  1.08 on the alarm law, so the dial's `H` has moments through the fifth), with `Q`, `W`, the
+  outcome, the kernels and the pairs unchanged. Population Kish is linear in `n`, so it runs at
+  **n = 900**, where the dial's (0.8, 4.0) and (1.2, 4.0) read 32.9 and 29.7, matching the alarm
+  law's 33 and 29 at n = 2,000 (review 5). At n = 900 its (x, 3.5) pairs read about 127 and 137;
+  the design test tabulates every pair. Its density error at the nodes is reported (n = 1,000
+  already shows a maximum of 4%). Caveat: `n` also differs between the two cells; review 2 found
+  the alarm gap does not shrink from n = 2,000 to 4,000, so `n` alone is not expected to drive it.
 
 ### Per-fit records (driver procedure)
 
@@ -167,14 +172,16 @@ masses, `g_hat` the fit's density).
 estimate to 1e-10 at every pair. A failing fit stops the run. **Its control:** in the smoke
 step, a deliberate mutation (the density read one bin off at the observed dose) must break it.
 Review 4 verified both on two fits: the re-target matches with |diff| = 0.0 at all eight
-pairs, and the mutation moves the estimate by 3e-4 to 4e-2 (0.02 to 1.0 SE).
+pairs, and the mutation moves the estimate by 3e-4 to 4e-2 (0.02 to 1.0 SE). `target_pair` is
+`src/cleverly/dose_response.py:579`.
 
 ### Gated readings (declared now)
 
 A pair's coverage in one cell is one indicator per replicate, so its MCSE is binomial with the
 `supported` count as denominator (about 0.0075 at 0.78 and 0.004 near 0.95, at 3,000).
 Replicate clustering applies to pooled readings and to paired contrasts across arms. Every gate
-needs at least 3,000 `supported` replicates per pair and reads the point estimate.
+needs at least 3,000 `supported` replicates per pair and reads the point estimate, except G4,
+which reads all replicates and needs at least 3,000 non-refused replicates per pair.
 
 - **G1: do supported pairs cover?** Arm (a), n = 2,000, pairs (0.8, 3.5), (1.2, 3.5),
   (0.8, 4.0), (1.2, 4.0). TMLE coverage among `supported` replicates, per pair.
@@ -191,40 +198,52 @@ needs at least 3,000 `supported` replicates per pair and reads the point estimat
   - Gap below 0.02: the influence curve; the fix goes to the label.
   - Otherwise: both named, reported.
   - **Combining pairs:** the fix goes to the estimator if any gated pair's gap is at least 0.05,
-    and the label clause applies if any gated pair's one-step is below 0.93. (1.2, 3.5)'s
-    one-step at 0.935 sits near the line (about 15% chance its branch flips); the other pairs
-    decide the routing either way.
+    and the label clause applies if any gated pair's one-step is below 0.93. The estimator branch
+    is robust (several pairs have gaps well above 0.05). The label clause is not: (1.2, 3.5)'s
+    one-step at 0.935 and the dose-4.0 one-steps at 0.927 and 0.922 (MCSE 0.013 on 370 fits) all
+    sit near 0.93, so the clause may go either way.
   - Current evidence: gaps 0.03 to 0.15, one-step 0.91 to 0.94. "Both" is expected at dose 4.0.
 - **G3: does it survive at n = 4,000?** Arm (a), the same four pairs, G1's thresholds.
   Review 2's 200 fits: 0.77 to 0.81 at dose 4.0. A finding is expected.
-- **G4: how much is the heavy tail?** The contrast law against the alarm law at n = 2,000,
-  per matched pair (four alarm pairs, each against its own Kish band's two contrast pairs read
-  separately). The gap is read over **all replicates** on both laws, because the contrast pairs
-  near Kish 32 are never `supported`; the alarm law's supported-conditional gap is reported
-  beside it. The two cells are independent, so the difference's MCSE is
-  `sqrt(m1^2 + m2^2)` of the two paired MCSEs. Per matched pair, three outcomes:
-  - **tail-attributed:** alarm gap minus contrast gap at least 0.05;
-  - **general** (a low-Kish TMLE substitution defect, on bounded weights too): contrast gap at
-    least 0.05;
-  - **inconclusive:** otherwise.
-  Both "tail-attributed" and "general" can hold at once; both are reported. Contrast coverage is
-  a reading, not part of the rule (it measures the influence curve, not the substitution). G2's
-  routing to the estimator stands whatever G4 reads.
-  Expected from review 4's 160 fits: at Kish about 32, "general" (contrast gaps +0.08 to +0.11
-  against alarm gaps +0.13 to +0.15); at Kish about 175, (1.2, 3.5) about even odds of
-  "tail-attributed" (difference about 0.054), (0.8, 3.5) inconclusive (difference about 0.01).
+- **G4: is it the tail, and is it general?** Two instruments, both read over **all
+  replicates** (the low-Kish contrast pairs are never `supported`), with the alarm law's
+  supported-conditional gap reported beside them. Cells are independent, so a difference's MCSE
+  is `sqrt(m1^2 + m2^2)` (about 0.0085).
+  - **Tail (the dial at n = 900 against the alarm law at n = 2,000, same pairs, matched
+    population Kish).** Per dose-4.0 pair, d = alarm gap minus dial gap:
+    - tail-attributed if d is at least 0.05;
+    - not tail-attributed if d is below 0.02;
+    - inconclusive otherwise (0.02 to 0.05 is about 3.5 MCSE).
+    The (x, 3.5) pairs are read the same way as readings (their Kish is not matched).
+  - **General (the contrast law, a bounded-weight law, at n = 2,000).** Per Kish band (about 32:
+    (0.4, 0.1) and (0.4, 4.9); about 175: (1.0, 0.5) and (1.0, 4.5)), on each contrast pair's own
+    gap:
+    - general if the gap is at least 0.05;
+    - not general if the gap is below 0.02;
+    - inconclusive otherwise;
+    - the band reads its pairs' common outcome, or "mixed" when they differ.
+    The difference alarm gap minus contrast gap per matched pair is a reading, named
+    "law-attributed" (the laws differ in `Q`, the outcome, the dimension of `W` and the kernels'
+    place, so it cannot isolate the tail).
+  - Expected: Kish 32 band "general" (review 4: contrast gaps +0.08 to +0.11), Kish 175 band
+    "not general" or inconclusive (+0.019, +0.025); the tail instrument is new.
+  - G2's routing to the estimator stands whatever G4 reads.
 
 ### Controls
 
 - **C-interior (validity).** Pair (0.8, 2.5), arm (a), n = 2,000: TMLE coverage at least 0.93
   and an absolute paired gap below 0.02. If either fails, the study is invalid (a mis-built
-  one-step, with no residual term or a sign error, fails it). Review 3: 0.957, gap +0.008;
-  review 4: paired MCSE about 0.0022, so it passes with probability near 1 when built right.
+  one-step fails it). Review 3: 0.957, gap +0.008; review 4: paired MCSE about 0.0022.
+  **Per-draw clause:** the median over replicates of |TMLE - one-step| / one-step SE must be below
+  0.1. With the oracle `Q` the residual term has mean zero, so a one-step without it, or with its
+  sign flipped, still covers about 0.95; only the per-draw clause sees them (review 5, 60 fits:
+  median 0.015 correct, 0.67 without the residual, 1.37 with the sign flipped). **Its control:**
+  in the smoke step, both mutations must fail the per-draw clause.
 - **The validity check and its mutation control** (above).
 
 ### Reported readings
 
-With counts and MCSE: arm (b), (a-lin), the twin, the tail dial, n = 1,000, the 4.25 pairs,
+With counts and MCSE: arm (b), (a-lin), the twin, the dial's (x, 3.5) pairs, n = 1,000, the 4.25 pairs,
 (1.2, 2.5), the contrast law's registered pairs and (1.0, 0.1), and G1's pooled coverage across
 the four pairs with replicate-clustered MCSE;
 sample, node and population Kish per pair and n; the true-`g` re-target against the library
@@ -236,7 +255,8 @@ TMLE. Cells of 1,600 replicates cannot confirm under-coverage under the 3,000-dr
 - **Node-based Kish label.** Per pair, arm (a), n = 4,000, the four G1 pairs, at least 1,000
   replicates the node-based Kish reads at or above 50: TMLE coverage at least 0.93 among them.
   Expected to fail ((1.2, 3.5) reads node Kish 177 and covers 0.86 at n = 2,000), so a
-  label-statistic fix is not expected to be accepted.
+  label-statistic fix is not expected to be accepted. Fewer than 1,000 such replicates at a
+  pair reads inconclusive.
 - **An estimator fix** (for example a fluctuation that moves `1/g` into the regression weights)
   is out of scope; its fix plan declares acceptance on these cells and seeds.
 
@@ -244,19 +264,22 @@ TMLE. Cells of 1,600 replicates cannot confirm under-coverage under the 3,000-dr
 
 - The cell table above.
 - **Pass probabilities**, from review 4's figures and, before the run, a pilot of at least 1,000
-  contrast-law fits (seeds 90,000-90,999, outside every cell) that the design test reports:
+  contrast-law fits (seeds 91,000-91,999, outside every cell and review 4's 90,000-90,159) that the design test reports:
   - G1 and G3: about 3,500 `supported` replicates per pair at dose 4.0 (87 to 89%); a finding is
     near certain ((0.8, 3.5) at 0.908 is about 2.6 MCSE below 0.92). At a true 0.95 every pair
     clears, and the chance of a false finding across four pairs is near 0.
   - G2: paired MCSE about 0.0066.
-  - G4: as stated under G4; the pilot replaces review 4's 160-fit figures.
+  - G4: as stated under G4; the pilot replaces review 4's 160-fit figures, and the smoke step
+    adds 20 dial fits at n = 900 to state the tail instrument's expected gap.
 - Review 3 timed library fits at eight pairs: 1.5 to 1.9 s (a) and 2.4 to 2.9 s (b) at
   n = 2,000, 3.2 to 3.8 s and 4.5 to 6.5 s at n = 4,000. The driver adds about 1.5 s per fit at
-  n = 2,000. Expect about 21 to 24 core-hours with the dial and the pilot; the smoke step (two
-  replicates per cell) confirms.
+  n = 2,000. The contrast fit has 18 pairs and takes 2.95 to 3.13 s in the library alone (review
+  5), so the contrast cell and its pilot (5,000 fits) take about 7 to 9 core-hours. Expect about
+  25 to 28 core-hours in all with the dial; the smoke step (two replicates per cell) confirms.
 - A cloud runner with hourly checkpoints.
 
-## Questions for design review 5
+## Questions for design review 6
 
-1. Does G4's three-outcome rule, read over all replicates, fail cleanly both ways?
-2. Should the tail dial be gated rather than a reading, given that it holds `Q` fixed?
+1. Do G4's two instruments, with their negative outcomes and the per-band rule, now fail
+   cleanly both ways?
+2. Is the n = 900 dial a sound tail instrument given that `n` also differs?
