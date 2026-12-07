@@ -1,0 +1,80 @@
+# X154 coverage (checklist verdicts)
+
+Pinned cleverly-tmle `bcf54f01`. Promise ids are in [promises.md](promises.md). "atmle" is
+`AdaptiveTMLEMethod` on `TrialWithExternalData`; "AIPTW" is `AdaptiveIPTWMethod`.
+
+## C1 Promise inventory
+
+pass: [promises.md](promises.md), each line with its check.
+
+## C2 Correctness
+
+| item | verdict |
+| --- | --- |
+| known truth, atmle (A1) | pass (smoke, no alarm): p05 at n = 2,000, 40 reps, study spline learners. a1b/Psi bias -0.021 (MC SE 0.018), coverage 0.925; h2/Psi_2 +0.008 (0.010), 0.975; a4 (controls only) -0.024 (0.015), 1.000. Registered study A (2,800 reps) is the evidence of record |
+| exact identities with oracle nuisances, atmle | not run here: `tests/unit/test_atmle_exact.py` checks Lemma 2, the Gateaux derivative, each influence component and the second-order remainder on finite laws, with nonzero witnesses and mutations (read, not rerun) |
+| TMLE vs one-step ladder | not applicable to atmle (no one-step form). AIPTW: covered by `test_adaptive_iptw_exact.py` and the registered `adaptive-iptw` cells (read) |
+| invariances, atmle | pass: bit-for-bit repeat at fixed seed; column order exact; outcome affine scale (x3 + 10) gives psi x3 exactly; non-default index, string/boolean source and treatment labels, float32 and Int64, polars input give the identical estimate (p03, p04). Row permutation moves psi by 0.028 because folds are drawn from row order (expected; no promise of invariance under drawn folds) |
+| path agreement, atmle | pass: study fit equals engine (unit test, read); save/load and pickle round trip exact; `keep_learners=True` changes no number (p04) |
+| nonzero witnesses | pass by reading: the unit tests pin each sign, mask and block with a witness (TR-A, Unit tests table) |
+| known truth, AIPTW (I1) | pass: covered by registered `adaptive-iptw` and `adaptive-iptw-repeats` studies; probe fits sane (p07) |
+
+## C3 Input edge cases
+
+pass with one duplicate: p03. Declared DataErrors (A9) fire with clear text: arm all missing,
+null source, no trial or external row, one-arm trial, NaN/inf covariate, NaN outcome without
+missingness. The few-external-treated warning fires (A10). Constant and duplicated covariates are
+dropped with a warning. n = 12 runs with a small-sample warning. A constant outcome returns 0
+with SE 0. Integer column labels crash with a raw AttributeError, which is already
+[X147-F5](../../external-review/library-audit-2026-12-06/findings/X147-F5.md) (shared ingestion).
+The frame is never mutated.
+
+## C4 Errors and refusals
+
+pass: fuzzer cases point-trial-external, point-bin-bin, point-missing-y, long-codes. Every atmle
+refusal (in-sample cv, bootstrap, simultaneous, fluctuation, repeats, n_jobs, any non-trial
+estimand) and every other method on the trial design refuses at 0 learner fits; `planned_fits`
+raises the same refusal. X176's reported atmle/incremental_mean hang does not reproduce (see
+progress.md). AIPTW: n_folds = 2 refused; repeated covariance/contrast refused; the OR domain
+DataError and the "all" report's DataWarning drop fire as documented (I3, I5, I7).
+Gap: atmle never fitted in the fuzzer, because default atmle at n = 600, p = 10 passed the 120 s
+attempt limit on a loaded machine (X154-F3).
+
+## C5 Support-label honesty
+
+pass: every atmle estimate reads experimental with status `working_model_projection` (no
+support row, as TR-A says). AIPTW: a declared mechanism with exact `LinearRegression` reduced
+regression reads supported (AI.known_arms.targeted). A subclass or spline pipeline reduced
+regression reads experimental, and an estimated mechanism reads experimental with the plugin
+status and `std_error` refused (I1, I4).
+
+## C6 Scale
+
+| item | verdict |
+| --- | --- |
+| atmle R0/R1 memory | X154-F1 (blocker): 13 GB stop at n = 10k, p = 100 |
+| atmle time / library overhead | X154-F2 (major): over 40 min at n = 1,000, p = 20 with L0 |
+| atmle threads | X154-F3 (minor) |
+| atmle planned_fits vs counted learner fits | pass for learner fits (exact: 15, 25, 30, 75 across forms and folds); the lasso work is not stated (part of F2) |
+| AIPTW at n = 10k, p = 100, L0 | pass: 1.0 s fit, 0.35 GB peak; 135 learner fits within the "at most 475" bound |
+| AIPTW R0/R1 | not run: the 10k cell is linear in learner calls (K + K(K-1)/2 mechanism fits), so R1 cost is CatBoost x 15 fits at the default 5 folds plus 80 reduced fits on one column. No X13x chokepoint, so no runner was used |
+| evidence to X141 | filed: `rows/X141/audit-evidence-X154.md` |
+
+## C7 API consistency
+
+| item | verdict |
+| --- | --- |
+| result surface | X154-F5 (minor): no `plot()` (`forest(result)` works). Otherwise summary, to_frame, covariance, influence_curves, reports, assess, validate, save/load all run (p04) |
+| argument names | pass: `random_state`, `cross_fitting`, `ModelSpec` learners, `keep_learners` at `estimate()` as siblings |
+| global state | pass: no open figures left; no warning-filter or RNG change seen |
+| docs | X154-F4 (minor): user guide doubles AIPTW's leave-two-out fit count |
+
+## T2 items
+
+| item | verdict |
+| --- | --- |
+| selection path deterministic under random_state | pass (bit-for-bit repeat) |
+| path size and cache bounded or guarded; fit count stated | fail: X154-F1, X154-F2 |
+| working-model projection, pooling, support report match TR-A | pass: support report gives external source quantiles and treated counts; working_models lists each fold's columns; exact tests (read) |
+| refusals outside the trial design | pass (C4) |
+| auxiliary non-TMLE (AIPTW) carries its role and redirects | pass: `diagnostics.learners()` refuses with the TMLE-only redirection (decisions 2026-11-30); longitudinal designs redirect to SequentialIPW |

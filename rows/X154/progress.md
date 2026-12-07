@@ -13,7 +13,9 @@
 - Done: promises.md (C1); probes p02 (dictionary width), p03 (edges), p04 (result surface),
   p07 (adaptive IPTW); fuzzer cases point-trial-external, point-bin-bin, point-missing-y,
   long-codes. X154-F1 filed (blocker, memory).
-- Running: C6 ladder cell n = 1,000, p = 20, L0 (past 25 min in the lasso).
-- Next: F2 (time), F3 (BLAS threads), F4 (docs), F5 (no `plot()`); X141 evidence file; C2
-  known-truth smoke; coverage.md; findings review.
+- Filed F2 (major, time), F3-F5 (minor); X141 evidence; C2 smoke (no alarm); coverage.md.
+- F1 and F2 are owned by the X141 thread ("Cut adaptive TMLE memory (X141)"), which builds the
+  byte guard too; X154 reviews its implementation. F3 goes into X141's solver work or X154's
+  minors PR; F4 and F5 are X154's minors PR.
+- Next: findings review (fresh reviewer), then the minors PR in cleverly-tmle.
 - Scratch: /tmp/audit-X154 (fuzzer output, cell records); not committed.

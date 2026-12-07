@@ -30,7 +30,7 @@ indicators make the counts differ slightly from the scope's 6p + p(p-1)/2 + 1.)
 | cell | wall | note |
 | --- | --- | --- |
 | n = 600, p = 10 | 10.5 s | learners under 0.5 s |
-| n = 1,000, p = 20 | over 28 min | stopped while still in the lasso; about 80% of py-spy samples in `_lasso_objective`, 15% in `np.linalg.solve` |
+| n = 1,000, p = 20 | over 40 min | timed out at the 2,400 s budget ([record](../X154/results/atmle-n1000-p20-L0.record.json)), still in the lasso; about 80% of py-spy samples in `_lasso_objective`, 15% in `np.linalg.solve` |
 | n = 10,000, p = 20 | over 30 min | timed out |
 
 - Audit finding: [X154-F2](../../external-review/library-audit-2026-12-06/findings/X154-F2.md)
