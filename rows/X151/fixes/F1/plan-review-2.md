@@ -314,3 +314,37 @@ The screen ranks also show what the plan's table omits:
 - the screen's "calibrated" counts read coverage only, not the SE ratio;
 - the screen's per-arm proxy equals K0 in every row-level cell, so it never tested Karm's noise
   (finding 1).
+
+## Remediation (plan rev 3, 2026-12-07)
+
+Probes: `screen/cand3.py`, `rank3.py`, `show3.py`, `mut3.py`, `edge.py`, `size3.py`, `v3a.py`
+(oracle, numpy only).
+
+| id | adopted or rejected | section changed | reason |
+| --- | --- | --- | --- |
+| 1 | adopted | 3, 12 | Kcarry (`min(K0, clusters carrying each arm's mass)`), Kclus (arm count only under cluster-level assignment) and Ktest (arm count where a 0.001 chi-square test of arm shares rejects) join the family before D1, with V3a (arm leverage) and the dominance condition. Re-screened at R = 4,000: V3ac with Ktest or Kclus has 0 unsafe cells and label agreement 0.999 and 1.000; Kcarry fails the 99% label rule (0.986). The `att` concentration note is section 12 Q1 |
+| 2 | adopted | 7, 8 (G4) | each mutation keeps the rest of the chosen rule, is read on the same fits and has a declared witness with exact power from `mut3.py`: raw `J` and V0 on fewlarge `re+` (coverage 0.877 and 0.879, power 1.00), total mass on `ctk` 4 of 40 (0.903, power 1.00 at R = 2,000), the condition on giant0.5 at the floor 4 (SE ratio 1.22). `sum w` is calibration-neutral (0.947 at ICC 0.05), kept as a unit witness, and B2's reason restated as df and labelling |
+| 3 | adopted | 2 (E5), 3, 8 (G2) | no floor moves. The dominance condition (`I <= 1.07`, V3's working-model inflation) withholds giant0.5 at every floor (`I` = 1.22); without it V3a reads 1.222 at the floor 4, which fails D1 rule 2. G2 is stated per floor family; `ltmle5` (`K` 4.5, `I` 1.016) is a measured floor-4 calibration cell (pilot 0.974 and 0.973 at ICC 0.2). `K0 >= f` gives only `s_max <= f^(-1/2)`, stated |
+| 4a | adopted | 4 (rule 2), 8 | D1 rule 2 applies G1 itself, anti-conservative side on the full band, at the registered R (4,000) on the fixed-size cells a leading candidate supports |
+| 4b | adopted | 4 (rule 1), 8 (G0, G3) | one threshold, 99% label agreement, in rule 1, G0 and G3. "Every replicate" in G0 is dropped because Ktest's test has level 0.001; the variance identity stays per replicate |
+| 4c | adopted | 8 (G1) | the band test stated in full: SE-ratio interval, coverage floor 0.92, the conservative and finite-sample readings; SE ratio defined as `sqrt(mean se^2)/sd` |
+| 5 | adopted | 4 | `re+` (ATE and EY1 curve ICC 0.2 to 0.3, row-level treatment) on fewlarge and giant0.3, and `ct+` on fewlarge, giant0.3 and lognormal J = 30. `edge.py` puts the leader's thinnest margin there: 0.933 to 0.935 at R = 16,000 |
+| 6a | adopted | 8 (sizing) | random-size calibration cells get R for 4,000 expected supported replicates (4,400 to 5,600); cells supported in under half the draws become safety cells |
+| 6b | adopted | 8 (G1) | random-size cells read `1/sd(z)` of the PIT-normalised studentised error, not the pooled ratio |
+| 6c | adopted | 8 (sizing) | about 70 readings (46 fixed-size), each at its own floor (arm means and ATT 15); per-reading pass 0.9997 at R = 4,000, family 0.98 if independent; the declaration recomputes and raises R to reach 0.95 |
+| 6d | adopted | 8 (G1) | `sqrt(mean se^2)/sd` |
+| 7 | adopted | 8 (sizing) | R = 4,000 reads a true 1.10 as conservative with probability 0.60; the designed chance of each reading at 1.00 to 1.07 is stated; both readings are passes, and the docs wording of a mixed table is given |
+| 8 | adopted | 2 (iii), 4, 7 | `floor(K + 0.5)` everywhere, tested at 8.5 and 9.5; the half-cluster slack is measured by `slack10` (`K` 8.67; pilot 0.958, SE ratio 1.016) in D1 and G3 |
+| 9 | adopted | 6 | 10 and 20 are named as the default floors (`_inference_status.py:141`, `:165`); replicate fits take them because they belong to no floor family (`replicate.py:782`, `_inference_status.py:693`) |
+| 10 | adopted | 2, 3, 5 | the `K = J`, `K - 2 = J - 2` sentence; V1 called a plug-in of (E1); the mass-proportional re-centring `S_hat_g - s_g sum S_hat` defined in section 2 and tested in section 7; the sentence that K0 is `G*(0)` and V3 carries safety |
+| 11 | adopted | 4, 8 | fit counts recomputed for rev 3's cells and R: D1 about 13 core-hours, the registered study about 15 |
+| 12 | adopted | plan, plan-review-1.md | the review 1 disposition moved to a remediation table in `plan-review-1.md` and deleted from the plan |
+| check 2 (jackknife qualifier) | adopted | 2 (E2) | "the jackknife of the linearised ratio, not the library's refit jackknife" |
+| check 3 (pinning) | adopted | 4 | `d1_select.py`, the cell list and the candidate list are committed before the first replicate; the D1 result records the commit |
+| check 3 (100 supported, score ties) | adopted | 4 | rule 2(b) reads cells with at least 100 supported replicates; score differences of 2 or fewer are ties |
+| check 5 (Eric) | adopted | Decisions for Eric | the three support changes (few treated and dominant clusters, uniform sizes at J = 9 to 11, bands below 40) with recommendations; Q2 and `concentrated_psu_plugin` need no decision |
+
+Not adopted as worded: finding 4a's alternative of a point-SE-ratio threshold of 0.96 in D1. At
+D1's R = 2,000 a true ratio of 1.00 reads below 0.96 with probability about 0.008 per reading, so
+over about 70 readings a calibrated candidate would fail with probability about 0.4. D1 instead
+runs its calibration cells at the registered R and applies G1 itself.
