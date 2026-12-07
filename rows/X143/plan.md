@@ -155,8 +155,8 @@ at 100k x 100 about 12.6 h on one thread.
 ### Change
 
 A library-internal estimator `_LinearQuantile(quantile)` in `sensitivity/marginal.py` (fit with
-`sample_weight`, predict, scikit-learn clone-compatible) solves the dual of the same LP (Koenker
-2005, section 6.2):
+`sample_weight`, predict, scikit-learn clone-compatible) solves the dual of the same LP (standard LP
+duality, derived here and checked numerically by the witnesses; no source is cited):
 
     maximize  y'd   subject to  Z'd = 0,   -(1 - tau) w_i <= d_i <= tau w_i,
 
