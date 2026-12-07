@@ -24,6 +24,8 @@ iterations, depth 6). Route and specs: `rows/X150/probes/scale/`; the full table
 - Every targeting option at R0 stays between 2 and 21 s of overhead: three arms 12.5 s, the `ey`
   arm means with their band 13.4 s, `screen_treatment` 11.7 s, `repeats=3` 20.7 s (about 7 s
   per repeat), and the rest 7 to 8.4 s.
+- At R1 (CatBoost) three arms take 290.8 s with 14.0 s of overhead and 2.3 designs above data,
+  and a continuous outcome 182.8 s with 7.9 s and 1.9 designs.
 - `planned_fits` equals the counted learner fits on every cell (20, 30 with `outcome_by_arm`, 60
   with `repeats=3`, 2 in sample).
 - A repeated fit whose band the engine refuses ran every learner first (40 fits at
