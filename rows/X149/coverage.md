@@ -25,7 +25,7 @@ X149 by the roster.
 | covariance rules and their six refusals | pass (read, unprobed) | code at `inference/results.py:111`; `tests/unit/test_inference.py::TestTheCovarianceRule` |
 | multiplier critical value against theory (asymptotic, k stated: 0.06, three MC SE) | pass | p03: independent k = 1, 2, 5, 20 against Sidak for all three kinds; collinear columns give 1.96 |
 | logit band and t-reference band (exact) | pass | p03 |
-| clustered band | **X149-F1** (major) | p03: `simultaneous_bands()` without `cluster=` gives c = 1.92 against the fit's 2.34 |
+| clustered band | **X149-F1** (major), fixed in cleverly-tmle #1005 | p03: `simultaneous_bands()` without `cluster=` gives c = 1.92 against the fit's 2.34 |
 | bootstrap SE, percentile, BCa (exact) | pass | p01 bca_interval, p04, p09 |
 | bootstrap draw reproduced by hand from the documented seeding | pass | p04 |
 | cluster bootstrap draws whole clusters with occurrence codes | pass (read, unprobed) | `_bootstrap_draw`; p04 cluster and iid draws differ |
@@ -57,7 +57,7 @@ X149 by the roster.
 | zero curve, zero SE | pass | p07: point interval, p-value `nan`, Kish and df `inf`, acceleration 0 |
 | ratio of a zero or negative mean; OR at 1 | pass | p07: named refusals |
 | alpha and df out of range in the helpers | pass | p07 (`wald_ci`, `make_estimate`, `TMLE(alpha_sig=)`) |
-| band draws and level out of range | **X149-F2** | p07 |
+| band draws and level out of range | **X149-F2**, fixed in #1017 | p07 |
 | NaN cluster codes | pass (not reachable from a fit: data validation encodes clusters first, X147) | p07 |
 | the remaining C3 data inputs (dtypes, polars, categoricals) | not applicable: data ingestion is X147's; the helpers take arrays |
 
@@ -67,7 +67,7 @@ X149 by the roster.
 | --- | --- | --- |
 | band refusals (t reference, second moment, constant arm, out of range, jackknife, known regime, policy-weighted, boundary node) | constant arm: pass (p11); the rest pass (read, unprobed) | `multiplier.py:1189` `_checked_items`; each raises `CapabilityError` with a `Refusal` |
 | ratio, contrast, covariance, `wald_test` refusals | pass | p07: named `ValueError`/`KeyError` with the result's parameter list |
-| raw library errors on likely inputs | **X149-F2**, **X149-F4** | p07 |
+| raw library errors on likely inputs | **X149-F2**, **X149-F4**, fixed in #1017 | p07 |
 | BCa on a point fit | pass | `TMLE` takes no `bootstrap_interval` (a `TypeError`); the method objects refuse it ([engine settings](https://github.com/esbraun/cleverly-tmle/blob/main/docs/technical-reference/scope-and-refusals.md#engine-settings-on-a-method-object)) |
 | failed replicates | pass (read, unprobed) | `_run_draws`: dropped, counted, one warning; all failed raises |
 | composition fuzzer output for this surface | pending X145 |
@@ -78,7 +78,7 @@ X149 by the roster.
 | --- | --- | --- |
 | band label: non-default kind, scale or fewer than 10,000 draws read experimental | pass | p07 (`n_multiplier=10`) |
 | bootstrap label | pass | p04 and the study-API check above |
-| replicate labels | **X149-F3** (docs only; the label is right) | p05 |
+| replicate labels | **X149-F3** (docs only; the label is right), fixed in #1017 | p05 |
 | jackknife reads experimental | pass | p06 |
 | X145 cross-check over this surface | pending X145 |
 
