@@ -3,12 +3,12 @@
 ## Current state
 
 - State: fixing. Audit done against cleverly-tmle main 4e57880a: promises.md (28), probes p01-p17, findings X178-F1 to F7 (F1-F3 major, fix table ranks 12-12c; F4-F7 minor), coverage.md complete, findings review 1 and its repeat clean (`findings-review-1.md`), scale evidence `rows/X143/audit-evidence-X178.md`.
-- Branches: plans `claude/project-thread-h6som5` (plans #1427); cleverly-tmle `claude/project-thread-h6som5` (fixes, not started).
+- Branches: plans `claude/project-thread-h6som5` (plans #1427); cleverly-tmle `claude/project-thread-h6som5` (fixes, PR #1041).
 - Open PRs: plans #1427.
 - Running jobs: none.
 - Scratch: /tmp/audit-X178 (delete when the row closes).
 - Open decisions: none.
-- Next step: plans written (`fixes/F1`, `F2`, `F3`, `minors`); plan review 1 running (fresh Opus medium subagent, writes `fixes/review-1.md`). Then implement on cleverly-tmle `claude/project-thread-h6som5`. Agreed with X172 (12-07): the shared helper is `cleverly._assessment_cache.exact_key`; tell X172 when the PR merges so it switches `_array_like_key`.
+- Next step: cleverly-tmle PR #1041 open (F1-F7, implementation reviews 1 and 2 answered in `fixes/impl-review-1.md`, `impl-review-2.md`). On green CI, admin-merge as a merge commit, tell the coordinator, tell X172 to switch `_array_like_key` to `cleverly._assessment_cache.exact_key`, then close the row through a plans PR.
 
 ## Log
 
