@@ -70,7 +70,7 @@ X149 by the roster.
 | raw library errors on likely inputs | **X149-F2**, **X149-F4**, fixed in #1017 | p07 |
 | BCa on a point fit | pass | `TMLE` takes no `bootstrap_interval` (a `TypeError`); the method objects refuse it ([engine settings](https://github.com/esbraun/cleverly-tmle/blob/main/docs/technical-reference/scope-and-refusals.md#engine-settings-on-a-method-object)) |
 | failed replicates | pass (read, unprobed) | `_run_draws`: dropped, counted, one warning; all failed raises |
-| composition fuzzer output for this surface | pending X145 |
+| composition fuzzer output for this surface | pass | X145 fuzzer on main 90ae450c (n = 600, L0), cases point-bin-bin, point-bin-cont, point-cluster, point-weights, long-codes: 1,476 attempts under `simultaneous=True`, `n_bootstrap=20` and `repeats=2` (218 fit, 1,250 refused, 8 timeouts); no crash, no refusal after learner work, no `planned_fits`/`estimate` disagreement, every fitted `summary()`, `to_frame()` and `plot()` ran; clustered `simultaneous=True` TMLE fits all 9 estimands (the F1 refusal never fires inside a fit). The 8 timeouts are C-TMLE with `n_bootstrap=20` past 120 s at n = 600, X153's surface (already in observations.md). The earlier `repeats=2` late refusal no longer appears |
 
 ## C5. Support-label honesty
 
@@ -80,7 +80,7 @@ X149 by the roster.
 | bootstrap label | pass | p04 and the study-API check above |
 | replicate labels | **X149-F3** (docs only; the label is right), fixed in #1017 | p05 |
 | jackknife reads experimental | pass | p06 |
-| X145 cross-check over this surface | pending X145 |
+| X145 cross-check over this surface | pass | `harness crosscheck --fuzz` on the run above: 84 supported fits, nothing listed against a band or bootstrap label. p13: on T02.binary the band reads `supported` (the row licenses `band`) and the 20-draw bootstrap `experimental` (no `bootstrap` kind); a clustered default fit reads experimental for all three. Information only, for X182: 205 rows rest some interval kind (19 of them `band`, 2 `bootstrap`) on reporting-policy studies alone |
 
 ## C6. Scale
 
