@@ -1,7 +1,7 @@
 # X138 plan, part A: state the default learner library's cost before the fit runs
 
-Status: revision 2 (2026-12-07), after [plan review 1](plan-review-1.md) (approve with changes;
-every finding folded in below). Part B (the kernel chokepoints in [scope.md](scope.md): Super
+Status: revision 3 (2026-12-07), after [plan review 1](plan-review-1.md) and
+[plan review 2](plan-review-2.md) (both approve with changes; every finding folded in below). Part B (the kernel chokepoints in [scope.md](scope.md): Super
 Learner gathers, `GLM` rank detection, the L1 path) is assessed after part A merges and gets its
 own plan.
 
@@ -56,7 +56,10 @@ for most of its time. Neither thread setting changes a number.
   - otherwise from `y.size x (V-1)/V` for each of the V inner fits and `y.size` for the refit.
 
   A one-vs-rest multiclass ensemble adds one binary ensemble per level, as it is counted now.
-  `nominal` counting uses the nominal fold count.
+  `nominal` counting uses the nominal fold count. `PlanBuilder.build` prices each row's sizes
+  (below) and stores the result on the `PlannedFitRow` as `core_seconds` (point, or `None`) and
+  `unpriced_fits`, so `PlanBuilder.absorb` and `planned_refits`, which combine `PlannedFits`
+  objects rather than `Count`s, sum rows that already carry their price.
 - **Which candidates are priced.** A candidate is priced only when its ensemble
   `_follows_threads()` (library `None` or `DefaultLibrary`) and its name is one of the three
   default members. The classifier density-ratio route adds `UnitGroupedLogisticCV` and
@@ -66,38 +69,57 @@ for most of its time. Neither thread setting changes a number.
   `PlanBuilder.build`, the width of the design that role's learner reads:
   - the treatment model reads W, and the outcome model reads (A, W) or its arm interactions;
   - a screened learner reads its screen's columns;
-  - longitudinal and survival engines give the widest design of each role, and say so in the
-    record (their designs widen by node or interval).
+  - longitudinal and survival engines, whose designs widen by node or interval, give the
+    narrowest and the widest design of each role. The point estimate prices each row at the
+    mean of the two, the low end at the narrowest and the high end at the widest, so neither
+    end leans toward the R1 check below.
 
   A test checks that every engine reports a width for every role with a priced row.
 - **The model.** A new module, `cleverly/learners/_cost.py`, prices one fit:
   core-seconds = c x rows^a x width^b per (member, task), from the calibration below. It prices
   the default library's own members only. The library makes no claim about a learner the user
   passes (Eric 11-29).
-- **On the record.** `PlannedFits` gains `default_core_hours`: a `(point, low, high)` estimate,
-  or `None` when nothing is priced. `summary()` prints:
-  - core-hours, and a wall-time line at the thread settings in force;
-  - whether any default-library row was left unpriced, and its fits.
+- **On the record.** `PlannedFits` gains `default_core_hours`: `(point, low, high)`, the sum of
+  its rows' `core_seconds` in hours, or `None` when nothing is priced. The range is symmetric
+  on the log scale: low = point / 3 and high = point x 3 (the 1.5 calibration factor times the
+  declared 2x hardware assumption). Rows priced beyond the calibrated sizes (more than 90k
+  training rows or 355 columns) are marked "extrapolated". `summary()` prints:
+  - the core-hours range;
+  - a wall-time bound: at best core-hours / cores (every core busy) and at worst core-hours (one
+    thread), with the note that at `threads_per_fit=None` the forest and the lasso run on one
+    thread, so the wall time sits near the worst case. No speedup is claimed between the
+    bounds, because none is measured;
+  - the default-library fits left unpriced, by candidate, and that forest prediction time is
+    not priced.
 
-  `to_frame()` gains no column. `refit_plan`, `planned_refits` and `rank_exposures_plan` fill
-  the field through the same `Count`, multiplied by their replicate counts.
+  `to_frame()` gives each row's `core_seconds`. `refit_plan`, `planned_refits` and
+  `rank_exposures_plan` sum the rows they combine.
 
 ### 2. A warning before the fit
 
 - **Where.** Each engine's `fit` checks after its preflight, using the data it already prepared
   and the folds it already drew. This is the one place both the study API and a direct estimator
-  (`LTMLE(...).fit`) pass through. The plan step runs under `suppressed(DataWarning)` so that
-  preparation warnings are not raised twice. A refusal that only the plan step raises skips the
-  warning; it never refuses a fit that would run.
+  (`LTMLE(...).fit`) pass through. The plan step runs under `suppressed(Warning)`, so no
+  preparation warning is raised twice. A refusal that only the plan step raises skips the
+  warning; it never refuses a fit that would run. An engine whose preflight already fits a
+  learner (a tuned cap; a row the plan lists as unpreviewed) checks after that fit, and the
+  warning says "before the main fits".
+- **Only the outermost fit checks.** A `ContextVar` marks a fit in progress. A nested `fit`
+  (bootstrap replicates, refits, refutation fits, `rank_exposures` candidates, `super().fit` in
+  a subclass) skips the check, because the outer plan already counts its fits.
+  `utils.parallel.map_parallel` carries the mark into each task, as it already carries the
+  thread limit, so a replicate in a loky worker skips too. Tests: a bootstrap at `n_jobs=2`
+  and a refutation each warn once.
 - **No size gate.** The check runs whenever a slot resolves to the default library. Its cost is
   `planned_fits`' own cost, measured at R1 on every engine as an acceptance item: under 2 s, and
   under 1% of the same fit with CatBoost. An engine whose plan step misses that bound gets a gate
   that counts its fits, nodes and intervals, not rows x width.
-- **When.** It fires when the high end at the settings in force passes 1 h.
-- **How.** A new `CostWarning(UserWarning)`, emitted through a new unrecorded helper in
-  `_warnings.py`, named as an allowed exception in
-  `test_every_package_warning_goes_through_the_recorder`. The warning is therefore not stored on
-  the result, and no study artifact or saved result changes.
+- **When.** It fires when the point estimate's best-case wall time (point core-hours / the
+  cores the fit may use) passes 1 h: a fit that would take over an hour even with every core
+  busy. The cores are `os.cpu_count()` capped by `threads_per_fit x n_jobs` where those are set.
+- **How.** A new `CostWarning(UserWarning)`, emitted with the existing
+  `_warnings.warn(..., record=False)` (as `refute.py` and `_saved_version.py` do). It is not
+  stored on the result, so no study artifact or saved result changes.
 - **What it says.** The planned priced candidate fits, the core-hours and wall-time ranges, and
   which candidate dominates. It names the cheaper options in this order:
   1. `threads_per_fit` and `n_jobs`, which change no number;
@@ -133,23 +155,30 @@ studies it moves listed and regenerated.
   encoded as the library encodes them. The outcome comes from the harness's signal: binary for
   classification, continuous for regression.
 - **Grid.** It times one fit of each (member, task) on rows {5k, 10k, 30k} and encoded widths
-  {30, 100, 355}, 2 repeats (1 at 30k).
+  {30, 100, 355}, 2 repeats (1 at 30k). It records CPU seconds (process user plus system), the
+  quantity the model prices, beside the wall time.
 - **Settings.** One process at a time, BLAS and OpenMP at one thread, at a pinned cleverly-tmle
   commit, on a 4-core cloud session, one cell after another.
-- **Held out.** Acceptance points at 90k rows (R1's training size) and width 100 and 355, one
-  repeat each, not used in the fit.
+- **Held out.** Acceptance points at 90k rows (R1's training size) at widths 100 and 355, one
+  repeat each, not used in the fit. A second reserve set at 60k rows, width 200, is timed in the
+  same run and read only if the model form is revised.
 - **Runner.** The run is several hours, mostly the 90k regression forests, so it goes to a
   run-only runner under a brief (`rows/X138/brief-calibrate.md`) that pushes a checkpoint after
   each cell.
-- **The fit.** log seconds = log c + a log rows + b log width, per (member, task).
+- **The fit.** Two forms are declared now, per (member, task):
+  - (i) log seconds = log c + a log rows + b log width;
+  - (ii) form (i) plus a log rows x log width term.
+
+  The form with the smaller leave-one-out error on the grid is chosen before any holdout is
+  read.
 - **Accuracy, declared now.** At every held-out point the model's point estimate must be within
   a factor of 1.5 of the measured time.
 - **The range.** Its spread is a declared assumption, not a measurement: the 1.5 factor, times
   2 for other hardware. All calibration ran on one machine. A later laptop run may replace the
   assumption.
-- **If a point fails.** The model form is revised, for example with a rows-by-width term, and
-  refit on the calibration grid only. The held-out points are then checked again. Widening the
-  range to pass is not allowed.
+- **If a point fails.** The other declared form is fitted on the grid and judged once on the
+  60k reserve set. If that also fails, part A ships the count without a price for that
+  (member, task) and says so in the record. Widening the range to pass is not allowed.
 
 ## Checks
 
@@ -165,20 +194,23 @@ studies it moves listed and regenerated.
   - With a fake cost model it fires when over the line.
   - It is silent under the line and with explicit learners.
   - It fires before any learner, shown by the `note_learner_fit` counter reading zero when the
-    warning is raised.
+    warning is raised, parametrized over every engine.
 - **No change.** With the line forced to 0, the estimates, `fit_warnings`, folds and
   `np.random` state are identical to a fit without the check.
-- **Wall-time witnesses.** Three default fits, measured once in a probe and committed as a
+- **Whole-fit witnesses.** Three default fits, measured once in a probe and committed as a
   record:
-  - point ATE at 20k x 30;
-  - LTMLE at 10k x 20 with 3 nodes;
-  - discrete survival at 10k x 20 with 5 intervals.
+  - point ATE at 20k x 30 at the default settings;
+  - LTMLE at 10k x 20 with 3 nodes at `threads_per_fit=4`;
+  - discrete survival at 10k x 20 with 5 intervals at `n_jobs=4`.
 
-  Each must be within a factor of 1.5 of the point estimate at the settings it ran with. The
-  same failure rule applies. As a mutation control, the forest's row exponent set 0.3 lower must
-  move at least one witness outside the factor.
+  Each fit's measured CPU seconds, including workers, must be within a factor of 1.5 of the
+  point core-seconds. Its wall time must lie inside the stated wall bound. The same failure rule
+  applies.
+- **Mutation control.** Fix the forest's row exponent 0.3 lower and refit `c` on the grid. The
+  mutated model must miss a 90k holdout by more than the factor of 1.5.
 - **R1 statements.** `planned_fits` (no fit) on the routes of X163, X157 and X168 at 100k x 100
-  states a low end above 5 h at their harness settings, consistent with the timed-out cells. The
+  states a low end above 5 core-hours, consistent with the timed-out cells. The harness ran every
+  library on one thread, so there the wall time is the core time. The
   same holds on X159's and X179's routes when they land. The plan step's time on each engine
   meets the bound above.
 - **Targeted tests.** The new module, `tests/unit/test_planned_fits*.py`,
