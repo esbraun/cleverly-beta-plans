@@ -2,16 +2,20 @@
 
 ## Current state
 
-- 2026-12-07: auditing (thread "Audit omitted-variable sensitivity (X175)"), pinned cleverly-tmle
-  `4e57880a`. C1 `promises.md` written. Probes p01 to p09 run (outputs in `probes/results/`).
-  Findings so far: X175-F1 (major, crash: stratum-value benchmark). Candidate minors noted below.
-- Scale: route `probes/scale/sens_route.py`; R0 cells for `bound`, `bound_plugin`, `benchmark`
-  done; `simulated` and `calibration` running in the cloud thread.
-- Scratch: `/tmp/x175` (cell outputs, paper text); delete at the end.
-- Next: finish R0 cells, decide R1 cells (runner brief if over an hour), file minors,
-  coverage.md, findings review.
+- 2026-12-07: audit phase done on pinned cleverly-tmle `4e57880a`. `promises.md` (P1 to P31),
+  probes p01 to p13 with outputs in `probes/results/`, `coverage.md` complete except the R1
+  surface cell. Findings filed and reviewed: X175-F1 (major, stratum benchmark crash), X175-F2
+  (blocker, calibration LP memory; fix owned by X143, thread "Cut sensitivity analysis memory
+  (X143)"), X175-F3 (minor docs), X175-F4 (nit). Fix-table entries in TRACKER.
+- F1 fix: cleverly-tmle #1028 (branch `claude/x175-f1-stratum-benchmark`), regression test in
+  `tests/unit/test_omitted_variable_part_g.py`; implementation review and CI running. Then tell
+  the coordinator.
+- Scale: R0 cells and R1 benchmark done (`../X143/audit-evidence-X175.md`); R1 3 x 3 surface
+  (CatBoost) running in the cloud thread, spec `probes/scale/specs/R1-simulated.json`.
+- Next: record the R1 surface, minors PR for F3 (user-guide sentence) and F4 (argument checks),
+  then close the row. Scratch `/tmp/x175`; delete at the end.
 
-## Candidate minors and nits (not yet filed)
+## Candidate minors and nits (filed as X175-F3 and X175-F4)
 
 - Gaussian outcome-axis calibration of `simulated_confounding` is the marginal correlation times
   sd(Y), which includes the covariate's path through the treatment; UG says "how much the outcome

@@ -11,6 +11,7 @@ each timed call is one sensitivity operation). Point law, binary outcome, n = 10
 | C2 `omitted_confounding(nu2_estimator="plugin")` | `X175-R0-bound_plugin` (scikit-learn `LogisticRegression` on all 355 columns, so the stack runs) | 2.6 to 3.1 s per call, peak 1.64 GB (3 to 3.4 designs above the data) | not reproduced at this size (P = 356) |
 | (no chokepoint) doubly robust bound, robustness value, 20 x 20 contour | `X175-R0-bound` | 0.12 to 0.14 s, peak 1.25 GB | clean |
 | (no chokepoint) `benchmark()`, one covariate | `X175-R0-benchmark` | 6.8 to 8.0 s, one refit of 20 learner fits against an 8.9 s base build | clean, per-refit cost below 1.3 x |
+| (no chokepoint) `benchmark()`, one covariate, R1 (CatBoost) | `X175-R1-benchmark` | 147 to 160 s for one refit of 20 learner fits against a 158 s base build, peak 1.86 GB | clean, usable: 0.93 to 1.01 x the fit |
 | (no chokepoint) 3 x 3 planted-confounder surface, no calibration | `X175-R0-simulated` | 54 to 58 s for 8 refits (160 learner fits), 6.4 s learner, peak 1.32 GB | clean, about 7 s per refit |
 
-R1 (CatBoost) cells and the p ladder of C1 follow in X175's progress file.
+The R1 (CatBoost) 3 x 3 surface follows in X175's progress file. The C1 p ladder is X143's (it owns the X175-F2 fix).

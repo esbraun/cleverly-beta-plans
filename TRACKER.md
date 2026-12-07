@@ -63,6 +63,8 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 9d | X168-F5 | major: survival fits hold 13-15 designs, pooled 7-10 GB at R0 (`findings/X168-F5.md`). Owner: X137 | X137 part 1 merged with residuals (a), (b), (c) recorded in X168-F5's disposition; F5 closes when part 2 settles (a) and (c) and the cross-fitted pooled 1M cell meets the amended line (b) | none |
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
+| 9e | X175-F2 | blocker (memory): `simulated_confounding(benchmark_covariates=...)` on a binary treatment builds a dense separation LP, past 14 GB at R0 with one covariate (`findings/X175-F2.md`). Owner: X143 | X143 fix merged, R0 cell under 12 GB | none |
+| 11b | X175-F1 | major: `benchmark()` on a stratum value (`ate[S=1]`) refits, then crashes with a false "not requested" refusal (`findings/X175-F1.md`). Owner: X175, cleverly-tmle #1028 | merged with a regression test | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -171,7 +173,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
+| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md`; coverage done, findings F1 to F4 filed and reviewed | none | F1 fix #1028 merges; R1 surface cell; minors PR (F3, F4); close |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X176/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
