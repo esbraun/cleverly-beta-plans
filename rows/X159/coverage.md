@@ -83,7 +83,10 @@ stated upper bound (3,170 against 1,010) and belongs to X153. The second fuzz (p
 withheld SE crashed `to_frame()` and `summary()`, [X159-F6](../../external-review/library-audit-2026-12-06/findings/X159-F6.md)
 (major, fixed in #1036); EP fits listed as "no estimates" are curves, which carry none by design;
 EP's refusals of `cross_fit=False`, `repeats`, `fluctuation`, `bootstrap` and `simultaneous` name
-the reason before any learner. The incremental and C-TMLE entries belong to X157 and X147. `planned_fits` refuses exactly what
+the reason before any learner. The incremental and C-TMLE entries belong to X157 and X147. `harness crosscheck` on it lists no
+conditional-contrast fit whose matched row reads every estimate experimental; its "label emitters
+outside the row machinery" on this surface are `ep.py` (`ep_status`, reviewed under X159-F1 and
+F3) and `effect_curves.py` (the band labels, p08 and p17). `planned_fits` refuses exactly what
 `estimate` refuses, with the same class (p17: domain, `model=None` with TMLE, `sieve=` together with `model=`),
 and plans 30 exact fits where the projection and the EP fit each make 30 (p17).
 
