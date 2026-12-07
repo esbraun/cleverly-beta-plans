@@ -1,6 +1,6 @@
 # X143 part 1 plan: exact fixes for X175-F2 and X176-F2
 
-Rev 3, 2026-12-07
+Rev 4, 2026-12-07
 
 Comparison plan under the [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md)
 for the two audit fix-table entries X143 owns first. Both fixes are equivalent implementations:
@@ -178,20 +178,25 @@ designs:
   dual values. The dual agrees with the primal at noise 1e-7 (ratio 1e-7), so the floor keeps a
   factor 10 margin above the last agreeing case and 100 above the first failing one. An exactly
   collinear design (ratio about 1e-16) also takes the primal route.
-- Certificate after the dual solve: the projection of the dual point `d` on the column space of
-  the column-normalized design must have no entry above 1e-8 times the largest row weight (the
-  scale of the bounds on `d`). A feasible dual point satisfies `Z'd = 0` and has no such
-  component, and the component is what moves the coefficients read from the dual. Plan review 2
-  measured at most 5e-10 on solves that agree with the primal fit and 1.8e-2 to 4.1e-2 on the
-  suboptimal ones, so the certificate rejects them on its own when the floor is bypassed (a
-  residual test scaled by a quantity growing with `m`, and a strong-duality comparison, did
-  not: the infeasibility hides in `beta' Z'd`). A non-success status, missing dual values or a
-  failed certificate takes the primal route.
+- Weights are rescaled to a largest weight of one before the solve (the minimizer does not
+  depend on their scale), so the solver's absolute tolerances read the bounds on `d` at their
+  own size. Plan review 3 found that uniform weights of 1e-7 let the dual break its bounds by 30
+  to 63% of their width; unit weights, and so SH1, are unchanged.
+- Certificate after the dual solve, three checks against the largest weight: (i) the projection
+  of `d` on the column space of the column-normalized design has no entry above 1e-8 (a
+  feasible point satisfies `Z'd = 0` and has none; plan review 2 measured at most 5e-10 on good
+  solves and 1.8e-2 to 4.1e-2 on the suboptimal ones of a nearly collinear design, which it
+  rejects on its own when the floor is bypassed); (ii) `d` lies within its bounds to 1e-8;
+  (iii) the check loss at the read coefficients exceeds the dual objective `y'd` by at most
+  1e-9 of the loss (accepted solves: at most 1.1e-11). Once (i) and (ii) hold, `y'd` is a lower
+  bound on the optimal loss by weak duality, so (iii) certifies the coefficients' optimality to
+  that tolerance. A non-success status, missing dual values or a failed check takes the primal
+  route. The projection is computed through the Gram matrix, which the floor has checked first.
 
-Equivalence is to the exact optimum of the programme. Where the baseline's primal solve is itself
-inexact (plan review 2: an outcome scaled by 1e-4, where the dual's check loss is 4e-7 lower and
-the fits differ by 8e-4 of sd(y)), the candidate is the more exact one; the witnesses run at unit
-outcome scale, and SH1's outcome has unit scale.
+Equivalence is to the exact optimum of the programme, to the certificate's tolerance. Where the
+baseline's primal solve is itself inexact (an outcome scaled by 1e-4, or tiny weights), the
+candidate is the more exact one; the witnesses run at unit outcome scale, and SH1 has unit
+outcome scale and unit weights.
 
 Prototype (Gaussian design, t3 errors, tau = 2/3): coefficients equal scikit-learn's to
 1.6e-14 (2,000 x 100) and 2.1e-14 (8,000 x 100); time 0.28 s vs 1.76 s, 1.26 s vs 23.5 s;
@@ -219,6 +224,9 @@ confirmation needs it.
   predictions within 1e-8; the same law without the pair takes the dual route (nonzero witness).
 - Mutation control: with the certificate forced to fail, the primal route runs and equals
   scikit-learn's coefficients.
+- Certificate parts: the solver's own answer passes; the same `d` times 1.5 (still `Z'd = 0`,
+  bounds broken) fails; coefficients moved by 1e-3 fail. Uniform weights of 1e-7 give the
+  unit-weight fit to 1e-10.
 - Certificate on its own: with the floor bypassed, the noise-1e-9 pair takes the primal route at
   tau 0.2, 0.6 and 2/3, and the design without the pair keeps the dual route.
 - Tied law (outcome on 5 values): the dual route ran, pinball objective within 1e-9 relative.
@@ -247,7 +255,7 @@ and every candidate's held-out pinball risk per side. Pass, for "study moved: no
   is at least 1e6 times the largest observed drift of a risk between the two runs. The argument
   is probabilistic: a flip in an unreplayed draw needs a gap a million times narrower than any
   of the 200 replayed draws' smallest, so the expected number of flips over the 8,600 unreplayed
-  SH1 draws is of order 1e-5, read from the replayed gaps' distribution.
+  SH1 draws is about 4e-5 (plan review 2), read from the replayed gaps' distribution.
 
 Otherwise SH is regenerated (its own design review and runner first).
 
