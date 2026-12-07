@@ -1,0 +1,17 @@
+cf=False J=2: CapabilityError: .std_error is not defined here. A clustered fit reports no confidence interval, no p-value and no standard error when it reads fewer than 3 clusters with positi
+cf=False J=3: psi 0.2086 se 0.0208 df 1 ci (-0.056, 0.473) experimental status few_cluster_plugin
+cf=False J=4: psi 0.2086 se 0.0190 df 2 ci (0.127, 0.29) experimental status few_cluster_plugin
+cf=False J=9: psi 0.2086 se 0.0307 df 7 ci (0.136, 0.281) supported status influence_curve
+cf=False J=10: psi 0.2086 se 0.0252 df 8 ci (0.15, 0.267) supported status influence_curve
+cf=False J=39: psi 0.2086 se 0.0262 df 37 ci (0.156, 0.262) supported status influence_curve
+cf=False J=40: psi 0.2086 se 0.0343 df None ci (0.141, 0.276) experimental status influence_curve
+cf=False J=10 +3 zero-weight clusters: psi 0.2081 se 0.0327 df 8 ci (0.133, 0.284) experimental status influence_curve
+cf=True J=2: CapabilityError: .std_error is not defined here. A clustered fit reports no confidence interval, no p-value and no standard error when it reads fewer than 3 clusters with positi
+cf=True J=3: psi 0.2076 se 0.0199 df 1 ci (-0.045, 0.46) experimental status few_cluster_plugin
+cf=True J=4: psi 0.2106 se 0.0200 df 2 ci (0.125, 0.297) experimental status few_cluster_plugin
+cf=True J=9: psi 0.2079 se 0.0313 df 7 ci (0.134, 0.282) supported status influence_curve
+cf=True J=10: psi 0.2091 se 0.0273 df 8 ci (0.146, 0.272) supported status influence_curve
+cf=True J=39: psi 0.2101 se 0.0265 df 37 ci (0.156, 0.264) supported status influence_curve
+cf=True J=40: psi 0.2120 se 0.0354 df None ci (0.143, 0.281) supported status influence_curve
+cf=True J=10 +3 zero-weight clusters: psi 0.2087 se 0.0328 df 8 ci (0.133, 0.284) experimental status influence_curve
+in-sample psi with and without cluster=: 0.0
