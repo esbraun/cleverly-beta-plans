@@ -1,4 +1,0 @@
-cores 4 default limit 1
-catboost default     cpu/wall=3.79 wall=1.8s
-lightgbm default     cpu/wall=3.74 wall=0.9s
-hgb default          cpu/wall=1.00 wall=3.1s

@@ -1,6 +1,6 @@
 """X146 scale routes (C6): the point ATE with learner-side choices the shared route does not make.
 
-Named in a cell spec as ``"../../rows/X146/probes/scale_routes.py:build"``. ``route_options``:
+Named in a cell spec as ``"../../rows/X138/X146-scale/scale_routes.py:build"``. ``route_options``:
 
 - ``learner``: ``"cell"`` (the spec's learner set, as ``point_tmle``), ``"sl_cb_lgbm"``
   (a ``SuperLearner`` of CatBoost and LightGBM in each slot, each candidate instrumented),

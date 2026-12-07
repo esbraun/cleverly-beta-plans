@@ -460,6 +460,16 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X146 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | DONE (fixes #1006, #1008, #1018; F7 via #1015; C4, C5 pass) | none | none |
+
+| wave | rows |
+| ---: | --- |
+| 1 | X146 learners, X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
+
 ### X145 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
