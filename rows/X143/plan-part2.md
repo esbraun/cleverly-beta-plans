@@ -1,4 +1,4 @@
-# X143 part 2 plan: X181-F4, balance over time at 100k (rev 3)
+# X143 part 2 plan: X181-F4, balance over time at 100k (rev 4)
 
 **Finding X181-F4 (major).** The cell is an LTMLE always/never fit with `n_folds=2` and L0
 learners, on the harness `longitudinal` law: 5 nodes, 100 baseline covariates plus 10
@@ -6,7 +6,7 @@ time-varying per node, n = 100k. On it, `covariate_balance(result)` takes 141 s 
 `plotting.balance(result)` takes 162 s.
 
 **Closes when:** that cell runs in under 30 s and under 1 GB above the pre-call level
-(`audit-evidence-X181.md`). The 37,145 table rows stay, and so does every value in them, bitwise.
+(`rows/X143/audit-evidence-X181.md` and the probe `rows/X181/probes/p03_scale.py`, plans #1426, commit `46326dd6`). The 37,145 table rows stay, and so does every value in them, bitwise.
 
 ## 0. Base, profile, budget
 
@@ -40,34 +40,48 @@ because the 100 baseline covariates encode to 355 columns. All the layer matrice
 
 ### Budget per part, measured on prototypes
 
-The prototypes are in `evidence/part2/prototype/`. They were measured on the 93 real layers and
-20 real exposures of the pickled 20k fit, and on the same data tiled 5x to 100k. The runs used
-one BLAS thread, on this machine, with nothing else running. Every prototype is bitwise equal
-to today's code: `nf5.py` on all 93 layers' `se` and `centre`, and `cells3.py` on all 37,145
-rows.
+The prototypes are in `evidence/part2/prototype/`. They were measured with one BLAS thread on
+the 93 real layers and 20 real exposures of the pickled 20k fit, and on the same data tiled 5x
+to 100k. The 100k figures are ranges over repeats from this thread and from reviews 2 and 3.
+Every prototype is bitwise equal to today's code:
+- `nf5.py`, on all 93 layers' `se` and `centre`, at 20k and on 6 layers at 100k;
+- `cells3.py`, on all 37,145 rows at 20k and on two exposures at 100k;
+- `recs3.py`, on all 93 layers' patterns, positions, constant flags and centred matrices.
 
-| part | today, 20k | prototype, 20k | prototype, 100k | 100k budget |
-| --- | ---: | ---: | ---: | ---: |
-| `null_form`, 93 layers (`nf5.py`) | 5.5 to 7.3 s | 2.0 s | 12.0 s | 12.5 s |
-| `_cells`, no `TimeBalanceRow` built (`cells3.py`) | 11.3 s | 1.15 s | 7.95 s | 8.5 s |
-| building the 37,145 `TimeBalanceRow`s | about 1 s | same | same, does not grow with n | 1 s |
-| layer records and layouts | 1.5 s | | review 2 measured `layout` at 1.8 s | 3 s |
-| everything else | 0.5 s | | | 2 s |
-| total | 20 s | | | 27 s |
-| peak above the pre-call level | | | | 0.8 GB |
+| part | today, 20k | prototype, 100k | 100k budget |
+| --- | ---: | ---: | ---: |
+| `null_form`, 93 layers (`nf5.py`) | 5.5 to 7.3 s | 10.4 to 12.0 s | 12 s |
+| `_cells` without the matrix fill (`cells3.py` less `fillshare.py`'s 3.75 s fill) | 11.3 s | 5.1 to 6.7 s | 6.5 s |
+| exposure matrices, one per exposure, filled in 4,096-row blocks (`fill.py`) | | 2.3 s (20 exposures) | 2.5 s |
+| records from the shared matrix (`recs3.py`) | 1.5 s | about 1.5 s beyond the fill | 2 s |
+| layouts gathered from the matrix (`recs3.py`) | | 1.5 s | 1.5 s |
+| building the 37,145 `TimeBalanceRow`s | about 1 s | same: it does not grow with n | 1 s |
+| everything else | 0.5 s | | 2 s |
+| total | 20 s | 27 to 30 s | 27.5 s |
+| peak above the pre-call level | | | 0.8 GB |
 
-The levers in `nf5.py`:
-- rows in chunks of about 32k elements (`max(64, 2**15 // width)` rows);
-- the influence computed once per arm and chunk, with `out=` buffers reused across chunks;
-- the per-arm column constants hoisted per block;
-- `np.where` skipped when an arm's score is positive on every row;
-- continued sums.
+The total is tight, so **the gate is an end-to-end measurement.** Once the code exists, I run
+the acceptance cell of section 4 at 100k before opening the PR or asking for the implementation
+review's sign-off on cost. Every part's time is recorded there, and the peak.
 
-The lever in `cells3.py` is one C-ordered (n, C) matrix per exposure, filled column by column.
-Each group's rows are gathered from it into F order, and the moments are reduced per block.
-
-That leaves a 3 s margin under 30 s on this machine. The plot cell gets its own measurement in
-section 4.
+The levers, all bitwise:
+- **`null_form`** (`nf5.py`):
+  - rows in chunks of `max(64, 2**15 // width)`;
+  - the influence computed once per arm and chunk, with `out=` buffers;
+  - the per-arm column constants hoisted;
+  - `np.where` skipped when an arm's score is positive on every row;
+  - continued sums.
+- **`_cells`** (`cells3.py`):
+  - one C-ordered (n, C) matrix per exposure, filled in 4,096-row blocks (`fill.py` gives the
+    same array);
+  - each group's rows gathered into F order;
+  - the moments reduced per block.
+- **Records and layouts** (`recs3.py`, from review 3):
+  - columns finite on every row are grouped without a per-column mask, since they share the
+    stratum's all-True pattern; only columns with missing values get `isfinite` and `tobytes`;
+  - `ptp` and the layout come from row gathers of the matrix (`np.take(M, chosen, axis=0)`,
+    plus a column subset only when the pattern is partial). That gives a C-ordered array with
+    the same values as `column_stack`.
 
 ### If the 100k measurement misses 30 s
 
@@ -84,8 +98,8 @@ I won't adopt the closed form silently.
 
 For each exposure:
 
-1. **Exposure matrix.** Allocate one C-ordered (n, C) float64 matrix and fill it column by
-   column from `exposure.covariates`. It is freed when the exposure is done, so at most one is
+1. **Exposure matrix.** Allocate one C-ordered (n, C) float64 matrix and fill it in 4,096-row
+   blocks from `exposure.covariates`. It is freed when the exposure is done, so at most one is
    alive at a time: 100k x 405 x 8 B = 324 MB. A per-column "finite on every row" flag is taken
    from it once.
 2. **Strata.** Take `read`'s row indices once and sort them by stratum code with a stable sort,
@@ -124,40 +138,55 @@ reference rows, which still build layers, and that a per-group constant flag is 
 
 ## 2. The time bands
 
-### 2.1 Light layer records, and layouts built at the point of use
+### 2.1 Pass order, light layer records, layouts from the shared matrix
 
-`_sources` builds its records exactly as today, from the same strata, the same finite patterns
-and the same constant flags. That includes every stratum and every finite pattern with at least
-two finite rows, whether or not `_cells` compared it. The only change is that a record keeps no
-`BalanceLayout`. Today's per-stratum gathers come from the exposure matrix of section 1.1, which
-is rebuilt for the exposure and freed after it:
-- the finite pattern: `np.isfinite(M[inside])`, grouped by the same `tobytes()` keys in the same
-  first-seen order;
-- the constant flag: `np.ptp` over the layer's own rows and columns, as today. It is computed
-  on that layer's gather, which is then released.
+`e_min` needs every exposure's candidates before any band is computed. So the call runs in
+these passes:
 
-Each record holds:
+1. **Per exposure, in table order: cells and records.**
+   - Fill the exposure matrix M (section 1.1).
+   - Run `_cells` on M.
+   - Build the exposure's layer records from M, exactly as today: the same strata, finite
+     patterns (first-seen order), positions and constant flags (`np.ptp` over each layer's own
+     rows and columns, on a row gather that is then released). Every stratum and every pattern
+     with at least two finite rows is included, whether or not `_cells` compared it.
+   - Free M before the next exposure.
+2. **The family count.** `candidates`, `e_min`, `family`, the reference and the draw count, from
+   the records, as today.
+3. **Per banded exposure, in today's order: the bands.**
+   - Refill M.
+   - Under the normal reference, take the exposure's layers in today's order except the
+     largest. For each: gather its layout from M (`layout_of`), run `null_form`, and drop the
+     layout.
+   - Then gather the largest layer's layout, free M, and run `null_form` on it.
+
+   The redraw path follows the same order per stratum, with the stratum's layouts gathered
+   before its batch loop. Strata and draws keep today's order, so the rng stream is unchanged.
+   Results are written by key, so the processing order within an exposure does not move a
+   value.
+
+Peak at 100k, with the largest exposure (405 columns, A0's single stratum):
+- during the small layers: M (324 MB), plus one small layout, plus its `_moments` temporary;
+- during the largest layer: its layout (292 MB) plus `_moments`' `d` (292 MB), with M already
+  freed;
+- the exposures and rows, about 0.1 GB, throughout.
+
+That puts the peak at about 0.7 to 0.8 GB, below 1 GB. A `tracemalloc` snapshot at the peak
+checks this in section 4.
+
+A record holds no `BalanceLayout`. It holds:
 - `keys`, `eligible`, `local`, the treatment codes and the cluster codes;
 - the stratum's row indices, the chosen row indices and the covariate positions;
 - the column count and the contrasts.
 
-`_expected_counts` reads the stratum law, the column count and the contrasts. `candidates`,
-`e_min`, `family`, the draw count and the rng stream therefore come from the same inputs as
-today. A test compares them directly (section 3).
+`_expected_counts` reads the stratum law, the column count and the contrasts. The `per_draw`
+estimate and #1046's batch rule read `n`, `rows` and the GEMM column count, so `gemm_columns`
+and `_columns` get a form that takes (arms, columns, contrasts) rather than a layout. That is a
+small signature change in #1046's code, made after #1046 merges, by merging main.
 
-The `per_draw` estimate and #1046's batch rule read `n`, `rows` and the GEMM column count. So
-`gemm_columns` and `_columns` get a form that takes (arms, columns, contrasts) and not a
-layout. That is a small signature change in #1046's code. It is made after #1046 merges, by
-merging main.
-
-A helper `layout_of(record, exposure, base)` builds the layout. It allocates the C-ordered
-`(rows, columns)` matrix and fills it column by column with today's values. This is bitwise the
-same array `np.column_stack` gives, without holding a second copy. It then centres in place
-with `layout`'s arithmetic. The layout stays C-ordered, because `base @ matrix` and every later
-GEMV depend on the memory layout. The helper builds each layout once:
-- in `_normal`, per layer, dropped after `null_form`;
-- in `stratum_null_draws`, for the stratum's layers before the batch loop, dropped after the
-  stratum.
+`layout_of(record, M, base)` gathers the record's rows from M with `np.take`, takes a column
+subset only for a partial pattern, and centres in place with `layout`'s arithmetic. The result
+is C-ordered, because `base @ matrix` and every later GEMV depend on the memory layout.
 
 ### 2.2 `null_form`: row chunks, influence once, same reduction order
 
@@ -207,13 +236,17 @@ with main.
 A frozen copy of today's whole call graph goes in `tests/unit/_balance_time_frozen.py`:
 `_cells`, `_moments` from `balance_time`, `_weighted_moments`, `_sources`, `_expected_counts`,
 `layout`, `_moments` from `_balance_bands`, `_arm_weight`, `_influence_at`, `null_form`,
-`_centre`, `_own_score` and `_weights`, copied from `c2677cb7`. A test checks the frozen module's
-imports: it may import only the dataclasses and constants that this PR does not edit, and none
-of the functions above from the package.
+`_centre`, `_own_score`, `_weights` and `_blocks`, copied from `c2677cb7`. The frozen copy runs
+from `longitudinal_exposures` output, which this PR does not edit, and calls the package's
+`minimum_expected`, `_row_key`, `normal_p` and `critical_value`, which it does not edit either.
+A test pins the boundary in both directions. The frozen module's imports must avoid every
+function this PR edits, and every package function the frozen module calls must be one whose
+source at the PR head matches `c2677cb7`. That second check uses `inspect.getsource`, compared
+with a recorded hash.
 
 The comparison is positional, row by row and field by field, bitwise, with `NaN` equal to `NaN`.
 It covers:
-- the table rows;
+- the whole table: rows, the `dropped` strata records and every other field;
 - `candidates`, `e_min` and `family`, and each record's keys, eligible flags and positions, set
   against the frozen `_sources` layers;
 - the `NullForm` (`centre`, `se`, `not_psd`) of every layer, not only the descriptive table,
@@ -254,8 +287,9 @@ Each of these must make the oracle fail:
 
 ### Work guard for `_cells`
 
-A counter on the seam that today's code and the new code share, `_weighted_moments`, as
-`_cells` calls it, checks two things:
+A counter checks two things. It is installed on the `_weighted_moments` that each
+implementation calls: the package's for the new `_cells`, and the frozen module's own copy for
+the frozen old `_cells`. That way the control can fail.
 - **No missing values.** On a NaN-free fixture the new `_cells` calls it zero times. The frozen
   old `_cells` calls it four times per (pair, covariate) and fails.
 - **Missing values.** On the missing-value fixture it is called exactly four times per (pair,
@@ -269,8 +303,9 @@ count. The frozen old `_cells` fails this check.
 ### Memory guard for the bands
 
 - `_sources` records hold no matrix.
-- `layout_of` is called once per layer in `_normal`, and once per layer per stratum in the
-  redraw path, not per batch.
+- `layout_of` is called once per layer with an eligible row in `_normal` (`_normal` skips the
+  others), and once per layer per stratum in the redraw path, not per batch.
+- The record pass counts full-length operations the same way as the `_cells` work guard.
 
 ### Test updates
 
@@ -291,16 +326,7 @@ default threads. The baseline is `c2677cb7`, the #1046 head.
 | the same at n = 20k, 3 paired reps | per-part budget of section 0 |
 | point `covariate_balance`, 100k x 100 (X181: 11.7 s, 0.88 GB) | not slower than the baseline |
 
-Predicted peak above the pre-call level at 100k:
-- one exposure matrix (324 MB);
-- the largest layer's layout (292 MB), with its in-place centring;
-- the `_cells` blocks (at most 2 x 32 MB);
-- the `null_form` chunk buffers (a few MB);
-- the exposures and rows (about 0.1 GB).
-
-That is about 0.75 GB, with only one of the matrix and the layout alive at a time once
-`_sources` frees the matrix before the layouts are built. A `tracemalloc` snapshot at the peak
-names its owner. The results go to
+Predicted peak above the pre-call level at 100k: about 0.7 to 0.8 GB, set by the largest layer's layout plus the `d` temporary in `_moments` (section 2.1). A `tracemalloc` snapshot at the peak names its owner. The results go to
 `rows/X143/evidence/part2/`.
 
 ## 5. Studies
