@@ -3,13 +3,13 @@
 - Run: plans `ea367704`, cleverly-tmle `7fec4e78`, clean trees; 168,000 replicates in two shards
   (results branches `claude/x151-f1-d1-results-shard1` at `1c8ee66b`, `-shard2` at `4d901fb0`);
   1 errored replicate (ctk4_equal40), 37 LTMLE boundary replicates (0.92% of ltmle_re+_ltmle5).
-- Selection: `d1_select.py` on both shards. Output: `d1_select-output.txt`, `d1_select.json`.
+- Selection: `d1_select.py` on both shards. Output: `d1_select-output.txt`, `d1_select.json.gz`.
 - Verdict: **none passes rules 1 and 2.** Per plan section 4 the D1 table returns to plan review
   with a remediation proposal; nothing is implemented and no cell is rerun.
 
 ## What failed, for the leading candidates
 
-Failures fall in four groups (details in `d1_select.json`, `r2_fail`):
+Failures fall in four groups (details in `d1_select.json.gz`, `r2_fail`):
 
 1. **Real undercoverage no candidate fixes.** `iid_mix6` (propensity 0.9 in 6 of 100 clusters):
    ATT covers 0.77 to 0.79 (SE ratio 0.67 to 0.73) for every candidate; the ATE 0.91 to 0.95.
