@@ -1,0 +1,35 @@
+== C4 refusal timing and planned_fits agreement
+two-phase + replicates             plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: A replicate-weight design beside a two-phase or case-control design is not covered: the replicate columns repl
+    est:  A replicate-weight design beside a two-phase or case-control design is not covered: the replicate columns repl
+case-control + replicates          plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: A tilt of a case-control population needs the prevalence under the tilt, which the design does not give.
+    est:  A tilt of a case-control population needs the prevalence under the tilt, which the design does not give.
+case-control + cluster             plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: Two-phase sampling of rows inside clusters is a different design: the sampling unit would be the cluster, with
+    est:  Two-phase sampling of rows inside clusters is a different design: the sampling unit would be the cluster, with
+replicates + n_bootstrap           plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, a
+    est:  n_bootstrap resamples rows or clusters independently, which ignores the strata the replicate weights encode, a
+replicates + cv_evaluation         plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: The fold-evaluated estimate averages fold plug-ins whose curves are uncentred within each fold (cluster.cross_
+    est:  The fold-evaluated estimate averages fold plug-ins whose curves are uncentred within each fold (cluster.cross_
+replicates refit + cross_fit       plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on
+    est:  replicate_variance='refit' holds the drawn split fixed, and a replicate that zeroes every PSU a fold trains on
+cluster + jackknife below floor    plan=CapabilityError estimate=CapabilityError fits_before_refusal=0
+    plan: cluster_variance='jackknife' is refused for an in-sample TMLE. The registered few-cluster-floor-tmle study fin
+    est:  cluster_variance='jackknife' is refused for an in-sample TMLE. The registered few-cluster-floor-tmle study fin
+case-control + ATT                 plan=FIT estimate=FIT fits_before_refusal=0  <-- CHECK
+    plan: 
+    est:  
+two-phase + ATT                    plan=FIT estimate=FIT fits_before_refusal=0  <-- CHECK
+    plan: 
+    est:  
+
+== C7 global state after fit, summary, to_frame, plot
+weights        psi 0.1758 se 0.0354 experimental  1 figure(s) left registered with pyplot
+cluster        psi 0.1713 se 0.0304 experimental  1 figure(s) left registered with pyplot
+two-phase      psi 0.1901 se 0.0456 experimental  1 figure(s) left registered with pyplot
+case-control   psi 0.1462 se 0.0291 experimental  1 figure(s) left registered with pyplot
+replicates     psi 0.1713 se 0.0314 experimental  1 figure(s) left registered with pyplot
