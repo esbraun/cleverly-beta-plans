@@ -11,7 +11,7 @@
   22.32 s vs 24.35 s, 0.68 GB, 100k table digests equal), `evidence/part2/README.md`.
 - Running jobs: none.
 - Open decisions: none.
-- Next step: open the part 2 PR (#1046 merged, main merged in), merge on green; main's docs build is red from X155-F4 (asked the X155 thread).
+- Open PRs: cleverly-tmle #1068 (part 2). Next step: merge #1068 on green; main's docs build is red from X155-F4 (asked the X155 thread).
 - For X132: keyless layer rows (a pair with no finite row on one side, or a dropped stratum)
   still count toward the candidates, `e_min` and the family, as before (9 and 17 of 97
   candidates on the part 2 witnesses). Whether they belong in the family is a band-design
