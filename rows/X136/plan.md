@@ -385,6 +385,16 @@ architecture invariant that `fingerprint_array` digests the C-order bytes is sta
 docstring. The harness reading on section 1's R0 cell (L0, `n_jobs=1`) before and after goes in
 the PR body.
 
+### 11.5 Carried to B2: LTMLE fold jobs (X163-F9), first reading
+
+X163's route (`rows/X163/probes/ltmle_route.py:build`), R0 (L0), n = 100,000, p = 100, one warm
+repeat, main `6afcef0f`, harness PSS: `n_jobs=1` peaks 0.73 GB above the data (5.8 designs of
+124.8 MB), wall 30 s; `n_jobs=4` peaks 1.94 GB (15.6 designs), 0.50 GB of it in `/dev/shm`
+(4.0 designs), wall 21 s. So with a near-free learner the process pool adds the panel arrays that
+`run_fold` (`longitudinal/sequential.py:5934-5962`) closes over, memory-mapped once, plus about
+1.9 designs per extra worker (its own per-fold history designs, X137's chokepoint 1). B2 finds
+which arrays make the 4 designs and whether the workers can be sent only what a fold reads.
+
 ## 9. Open questions
 
 1. Answered (Eric 2026-12-06 8:41 PM PT): (a), documented cost of a user-chosen setting. Was: How X150-F8 closes (Eric). Its own cell reads 10.6-10.7 designs on the default process pool
