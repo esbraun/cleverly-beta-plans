@@ -90,7 +90,8 @@ pass: [promises.md](promises.md), every promise with its check.
 | IPSI, L0 ladder | overhead 232 s at R0 (under half the R1 learner time); exponent 1.12 in n, 0.76 in p; **X157-F6** (10 to 12 designs, to X137) | `scale/ipsi-L0-table.md` |
 | IPSI R1 (CatBoost), one worker and `thread_limit(4)` | pass: 3,340 s cold, 3,235 s, peak 2.18 GB | runner A, plans #1448 |
 | IPSI `n_jobs=4` | **X157-F7** (guard refuses a fit that peaks at 6.5 GB) | `scale/guard_*.spec.json` |
-| IPSI R2 and default cells | pending (runner B) | |
+| IPSI R2 (CatBoost, 100k x 300) | completed: 6,928 s cold, peak 3.87 GB (11.4 designs above the data, a further witness of **X157-F6**); 350 fits = `planned_fits` | runner B, plans #1470 |
+| IPSI with the default learner library (100k x 100) | recorded for X138, not judged (plan section 4): no fit in the 5 h budget, peak 1.43 GB. Same cause as **X163-F10** (default Super Learner on a longitudinal route, no cost stated before the fit), so not refiled | runner B, plans #1470; `rows/X138/audit-evidence-X157.md` |
 | point R1 (CatBoost) | pass: 150 s wall, overhead 10.4 s, peak 1.48 GB (2.2 designs) | `scale/point-R1-table.md` |
 
 Summary for X137: [`rows/X137/audit-evidence-X157.md`](../X137/audit-evidence-X157.md).

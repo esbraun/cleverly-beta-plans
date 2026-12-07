@@ -34,3 +34,6 @@ threads, default) are on runner branches `claude/x157-scale-A` (plans #1448) and
 - IPSI R1 with `thread_limit(4)`: 3,235 s, peak 2.18 GB (runner A).
 - Point R1 (CatBoost, one worker): 150 s wall, 139.8 s learner, 10.4 s overhead, peak 1.48 GB
   (2.2 designs); [`rows/X157/scale/point-R1-table.md`](../X157/scale/point-R1-table.md).
+- IPSI R2 (CatBoost, 100k x 300, runner B, plans #1470): 6,928 s cold, peak 3.87 GB, 3.25 GB
+  above the data, 11.4 designs: R2 also breaches the 8-design line (X157-F6). Fits 350 =
+  planned.
