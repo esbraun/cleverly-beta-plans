@@ -68,9 +68,9 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 10b | X172-F11 | major: a refute checkpoint keys a frame or series argument by its repr, so a resume can load another request's draws (`findings/X172-F11.md`). Owner: X172 | value-digest key merged with a regression test | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
 | 11b | X181-F4 | major: `balance()` on a fit over time takes 162 s and +3.4 GB at R0, all in `covariate_balance` over time (`findings/X181-F4.md`). Owner: X143 (scope chokepoint); X177 owns the module | X143's exact balance-over-time fix merged, R0 cell under 30 s and 1 GB | none |
-| 12 | X178-F1 | major: the assessment cache keys a pandas Series argument by its repr, so a negative-control Series edited in its middle rows returns the first call's refutation answer ([finding](external-review/library-audit-2026-12-06/findings/X178-F1.md)). Owner: X178 thread | exact keys or no caching, with a witness, merged | none |
-| 12b | X178-F3 | major: `score_check` judges fluctuation, mechanism and reduced scores on the [0, 1]-rescaled outcome against a bar in outcome units ([finding](external-review/library-audit-2026-12-06/findings/X178-F3.md)). Owner: X178 thread | units fixed with a span witness, merged | none |
-| 12c | X178-F2 | major: a guarded DR-TMLE fit's E-value, declared a cheap retarget, refits every reduced regression inside the no-flag `assess()` (about 65 min with CatBoost at 100k) ([finding](external-review/library-audit-2026-12-06/findings/X178-F2.md)). Owner: X178 thread | declared refit, pinned in the cache, merged | none |
+| 12 | X178-F1 | major: the assessment cache keyed a Series by its repr, so a negative control edited in its middle rows got another's answer (`findings/X178-F1.md`). Owner: X178 | #1041 merged | none |
+| 12b | X178-F3 | major: `score_check` judged rescaled-outcome scores against an outcome-unit bar (`findings/X178-F3.md`). Owner: X178 | #1041 merged | none |
+| 12c | X178-F2 | major: a guarded DR-TMLE E-value, declared a cheap retarget, refit every reduced regression in a no-flag `assess()` (`findings/X178-F2.md`). Owner: X178 | #1041 merged | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -182,9 +182,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | auditing (thread "Audit sensitivity bounds (X176)", claimed 2026-12-07); scope `rows/X176/scope.md` | X176 thread | promises.md (C1), then probes |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
-| 159 | X178 Diagnostics core (adversarial audit, wave 2) | fixing: audit done 2026-12-07 against main 4e57880a (findings review clean after one repeat); majors X178-F1, F2, F3 in the fix table; minors F4 to F7 for one batch PR; evidence `rows/X143/audit-evidence-X178.md` | thread "Audit diagnostics core (X178)" (h6som5) | fix plans for F1 to F3, then the code PR |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X177/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 159 | X178 Diagnostics core (adversarial audit, wave 2) | claimed 2026-12-07 by thread "Audit diagnostics core (X178)"; audit against cleverly-tmle main 4e57880a; promises.md in progress | thread "Audit diagnostics core (X178)" (h6som5) | promises.md (C1), probes, findings, coverage.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 161 | X180 Plots: result displays (adversarial audit, wave 2) | fixing (thread "Audit result plots (X180)"); audit done, findings review 1 clean; X180-F1 to F6 minor, F7 nit, all in the minors PR cleverly-tmle #1031 | none | merge #1031 on green CI, close the row |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
@@ -229,7 +227,5 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
-- 2026-12-07 09:3x: X178 claimed by thread "Audit diagnostics core (X178)" (h6som5); pinned cleverly-tmle main 4e57880a.
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
-- 2026-12-07 10:4x: X178 audit phase done: 7 findings (F1 to F3 major, in the fix table; F4 to F7 minor), findings review clean after one repeat; status fixing.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.

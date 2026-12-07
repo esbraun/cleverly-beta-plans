@@ -1,7 +1,7 @@
 # Audit evidence from X178 (diagnostics core)
 
 Pinned cleverly-tmle `main` 4e57880a, harness of `external-review/library-audit-2026-12-06/`.
-Route `rows/X178/probes/assess_route.py` (point TMLE ATE, binary outcome, cross-fitted, default
+Route `rows/X143/X178-scale/assess_route.py` (point TMLE ATE, binary outcome, cross-fitted, default
 targeting), one cold and one warm fit, then each assessment operation timed cold (cache cleared).
 
 | cell | fit wall | `nuisance_models` | `validate` | `run_all` | `assess()` | `assess(include_retargets=True)` |
@@ -9,7 +9,7 @@ targeting), one cold and one warm fit, then each assessment operation timed cold
 | R0 (100k x 100, L0) | 7.8 s | 5.4 s | 5.6 s | 5.5 s | 5.5 s | 6.0 s |
 | R1 (100k x 100, CatBoost) | 175 s | 5.2 s | 5.0 s | 5.6 s | 5.9 s | 6.3 s |
 
-`support`, `score_equations` and `influence` each take under 0.1 s. Each check's RSS growth is at most 15.6 MB; the cells' whole-run peaks are 1.19 GB (R0) and 1.46 GB (R1). Raw numbers: `rows/X178/cells/`. Nearly all of the combined
+`support`, `score_equations` and `influence` each take under 0.1 s. Each check's RSS growth is at most 15.6 MB; the cells' whole-run peaks are 1.19 GB (R0) and 1.46 GB (R1). Raw numbers: `rows/X143/X178-scale/cells/`. Nearly all of the combined
 reports' time is `nuisance_models` (its inverse-weight calibration redraws). No threshold of plan
 section 4 is breached: a no-refit diagnostic's bar is max(60 s, 0.5 x fit wall).
 
