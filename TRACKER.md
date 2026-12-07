@@ -152,7 +152,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X156/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X157/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X158/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 139 | X158 Dose-response curve and MSM projections (adversarial audit, wave 2) | audit (thread "Audit dose-response curves (X158)"), claimed 2026-12-07; scope `rows/X158/scope.md` | none | promises.md (C1), then probes at the pinned main commit |
 | 140 | X159 Conditional effects and the EP learner (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X159/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 141 | X160 Targeting curves, external scores and exposure ranking (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X160/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 142 | X161 Learned and optimal treatment rules (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X161/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -169,12 +169,12 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 153 | X172 Refutation: row-set and noise tests (adversarial audit, wave 1) | audit non-scale done, review 1 clean; F1, F2 major, F3-F9 minor | X145 (scale only) | fix F2, F1; scale cells after X145; minors PR |
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X175/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | auditing (thread "Audit sensitivity bounds (X176)", claimed 2026-12-07); scope `rows/X176/scope.md` | X176 thread | promises.md (C1), then probes |
-| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X177/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 161 | X180 Plots: result displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X180/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 161 | X180 Plots: result displays (adversarial audit, wave 2) | auditing (thread "Audit result plots (X180)", claimed 2026-12-07); scope `rows/X180/scope.md` | none | promises.md (C1), then probes |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X181/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 163 | X182 Catalog, support-label and docs cross-check (adversarial audit, wave 1) | approved 2026-12-06; scope `rows/X182/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 164 | X183 Shipped datasets and their truths (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X183/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -212,4 +212,8 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
+- 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
+- 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
+- 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
+- 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
