@@ -10,15 +10,15 @@ machine, harness "point" law, L0 learners, default `AdaptiveTMLEMethod` (`form="
 Harness law (10% categoricals with 5 to 50 levels, one-hot encoded by cleverly before the
 dictionary), probe `rows/X154/probes/p02_dictionary_width.py`:
 
-| p | encoded inputs | effect columns (phi) | bias columns (psi = 2 phi) | one psi copy at n = 100k | psi Gram |
+| p | encoded inputs | effect columns (phi) | bias columns (psi = 2(phi + 1)) | one psi copy at n = 100k | psi Gram |
 | --- | --- | --- | --- | --- | --- |
 | 10 | 13 | 126 | 252 | 0.20 GB | 0.5 MB |
 | 20 | 71 | 2,626 | 5,252 | 4.2 GB | 0.22 GB |
 | 40 | 142 | 10,293 | 20,586 | 16.5 GB | 3.4 GB |
-| 100 | 355 | 63,540 | 127,080 | 102 GB | 129 GB |
+| 100 | 355 | 63,540 | 127,082 | 102 GB | 129 GB |
 
 Numeric covariates only (first version of p02, categoricals as codes): 5,448 effect and
-10,896 bias columns at p = 100 (8.7 GB per bias copy at 100k), about 92,700 bias columns at
+10,898 bias columns at p = 100 (8.7 GB per bias copy at 100k), about 92,700 bias columns at
 p = 300. The products of two dummies of one factor are identically zero: dropping them is an
 exact saving.
 

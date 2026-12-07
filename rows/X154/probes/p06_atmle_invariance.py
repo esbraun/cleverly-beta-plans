@@ -1,5 +1,6 @@
 """P06: adaptive TMLE row-order invariance with explicit folds (A17), outer-fold stratification
-by S and S x Y (A16), and the stopping rule's ConvergenceWarning (A15).
+by S and S x Y (A16), and the stopping rule's converged pass (A15; the 50-pass warning is not
+exercised here).
 
     OPENBLAS_NUM_THREADS=1 python p06_atmle_invariance.py
 """

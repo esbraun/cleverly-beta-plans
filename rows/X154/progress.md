@@ -17,5 +17,14 @@
 - F1 and F2 are owned by the X141 thread ("Cut adaptive TMLE memory (X141)"), which builds the
   byte guard too; X154 reviews its implementation. F3 goes into X141's solver work or X154's
   minors PR; F4 and F5 are X154's minors PR.
-- Next: findings review (fresh reviewer), then the minors PR in cleverly-tmle.
+- Findings review 1 and re-review 2 done (review/). Re-review 2: 0 blockers, 0 majors, 6 minors and
+  7 nits, all fixed in the findings and coverage (p02 stops at p = 100 and prints both widths; bias
+  width is 2(J + 1); F8 cells committed under results/).
+- Filed F6 (major, classifier outcome learner; waits on X150's shared `refuse_classifier_outcome`),
+  F7, F8 (minor). F3 is part of X141's solver work.
+- Minors PR cleverly-tmle #1047 (F4, F5, F7, F8), study moved: none. Merge after green CI.
+- Information for Eric (not a finding): adaptive IPTW's default learner library at R1 (100k rows)
+  is unusable by extrapolation from 1,223 s at 3,000 x 5. `planned_fits` states the count before the
+  fit, and #1047's docs name explicit learners as the cheaper choice.
+- Next: merge #1047; wire F6 when X150's helper lands; review X141's byte guard when pinged.
 - Scratch: /tmp/audit-X154 (fuzzer output, cell records); not committed.

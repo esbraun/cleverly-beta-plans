@@ -12,13 +12,20 @@ from cleverly.estimators._working_basis import WorkingBasis, WorkingDictionary
 import inspect
 print(inspect.signature(WorkingDictionary.fit))
 import pandas as pd
-for p in (5, 10, 20, 40, 100, 300):
+
+# p stops at 100: the harness law at p = 300 builds about 554,000 columns (17.7 GB per copy at
+# n = 4,000) and is killed; F1 reports p = 300 from the numeric-only count instead.
+for categorical in ("category", "codes"):
     # The harness law holds categoricals as pandas "category", which cleverly one-hot encodes
-    # before the dictionary (as the fit sees them); "codes" would understate the width.
-    frame, truth = data.make("point", n=4000, p=p, seed=0, n_truth=1000)
-    x = pd.get_dummies(frame[truth.design["adjustment"]], drop_first=True).to_numpy(dtype=float)
-    basis = WorkingBasis().fit(x)
-    phi = basis.transform(x)
-    J = phi.shape[1]
-    Jpsi = 2 * J
-    print(f"p={p:4d} encoded inputs={x.shape[1]:5d} phi cols={J:6d} psi cols~{Jpsi:6d}  one n=100k psi copy={8e5*Jpsi/1e9:7.2f} GB  psi Gram={8*Jpsi**2/1e9:7.2f} GB")
+    # before the dictionary (as the fit sees them). "codes" (numeric only) is the narrower case.
+    print(f"categoricals as {categorical}")
+    for p in (5, 10, 20, 40, 100):
+        frame, truth = data.make(
+            "point", n=4000, p=p, seed=0, n_truth=1000,
+            **({"categorical": "codes"} if categorical == "codes" else {}),
+        )
+        x = pd.get_dummies(frame[truth.design["adjustment"]], drop_first=True).to_numpy(dtype=float)
+        basis = WorkingBasis().fit(x)
+        J = basis.transform(x[:2]).shape[1]
+        Jpsi = 2 * (J + 1)  # the bias dictionary doubles phi with its constant
+        print(f"  p={p:4d} encoded inputs={x.shape[1]:5d} phi cols={J:6d} psi cols={Jpsi:6d}  one n=100k psi copy={8e5*Jpsi/1e9:7.2f} GB  psi Gram={8*Jpsi**2/1e9:7.2f} GB")
