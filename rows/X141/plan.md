@@ -1,6 +1,6 @@
 # X141 plan, part 1: adaptive TMLE at wide dictionaries
 
-Rev 6, 2026-12-07
+Rev 7, 2026-12-07
 
 Part 1 of X141 covers chokepoint 1 of `scope.md` (adaptive TMLE's working dictionary) and the
 audit findings handed to this row: X154-F1 (blocker, memory), X154-F2 (major, time) and X154-F3
@@ -44,8 +44,10 @@ Ships, all in one cleverly-tmle PR (Eric 2026-11-26: group natural fixes):
    than a few active-set iterations, the problem's LARS-lasso path (`lars_path_gram`) is
    computed once and every remaining penalty also tries the path's point, starting from
    whichever of the two meets the optimality conditions better. Active-set solves keep the
-   current LU solve, falling back to least squares. The solver runs under one BLAS
-   thread (X154-F3).
+   current LU solve, falling back to least squares. Feature-sign search takes at most 64 steps
+   per penalty; the pure-Python coordinate-descent fallback is replaced by a semismooth Newton
+   augmented Lagrangian method (section 2.2), and every path penalty is checked against the
+   KKT tolerance. The solver runs under one BLAS thread (X154-F3).
 4. **Collinearity screen by TSQR.** `independent_columns` runs on the R factor of the
    streamed columns, which gives the same pivots as the dense pivoted QR in exact arithmetic
    (section 2.3). The bias dictionary's R factor and moments are assembled from the effect
@@ -182,10 +184,11 @@ path takes at most `q` LARS steps (one per column): scikit-learn allocates the p
 held several copies of the old path at once (review 5 measured 9.4 to 10.7 `q^2` at
 `max_iter = 2 q + 100` with the kept width near the rows). With `max_iter = q` nothing is grown:
 the branch measured LARS's peak, path included, at 4.3 to 5.0 `q^2` over q = 600 to 1,500 with
-rows from below to above q, and about 0.1 `q^2` held afterwards (the starts). It is counted as
+rows from below to above q, and the starts, `100 q`, held afterwards. It is counted as
 `6 q^2`, so `7 q^2` with the problem's Gram. A path stopped by `max_iter` before the grid's last
 penalty leaves the penalties below its last knot to the warm start from the previous solution
-(review 5 counted about 30 of 100 such points), which costs time only. So above 5,800 columns
+(30 of 100 on review 5's problem, 55 on test 10's old fixture: it depends on the data),
+which costs time only. So above 5,800 columns
 LARS never raises the peak above the dictionary phase the guard already counts, and below it
 costs at most 1.9 GB. `_select`
 computes `W` with the guard's own function and passes it to `select_working_model`, so the
@@ -200,16 +203,52 @@ early-stopped path's last knot start from the previous solution. Ties break the 
 condition (Section 5 there), and rounding moves the path off the exact solutions (review 1
 measured raw points up to `9.6e9` times `_slack` on the X154-F2 problem), so a LARS point is only
 a start: the returned point must still meet `_slack` (`atmle.py:336`) or fall through to the
-coordinate descent as now, and the selection must still pass the KKT tolerance
-(`atmle.py:732`). A LARS failure costs time, never the acceptance rule.
+fallback below, and the selection must still pass the KKT tolerance (`atmle.py:732`). A LARS
+failure costs time, never the acceptance rule.
 
-The coordinate-descent fallback (`atmle.py:466`) keeps `_MAX_SWEEPS = 100,000` up to q = 1,000
-and caps the sweeps at `10^8 / q` above (a pure-Python sweep at q = 11,000 is about 10 ms, so the
-uncapped fallback would run for hours). The cap is new only above q = 1,000, so only there is a
-new check added: a fold path's solution that still misses the KKT tolerance after the capped
-fallback raises the selection's existing KKT refusal (fold paths have no KKT check today, and an
-inexact fold solution would otherwise enter the cross-validated risk silently). Up to q = 1,000
-fold paths behave as now.
+**Fallback (rank-deficient problems).** Planned under the project's Fable exception after LARS
+starts and Cholesky solves failed to fix it; the plan, its evidence and its rejected options are
+in [`solver-plan-fable.md`](solver-plan-fable.md). A default fit at n = 500, p = 14 stalled:
+one bias problem (q = 337, Gram rank 307, penalty `1e-4 lambda_max`) made feature-sign search
+cycle between supports of 307 and 308 columns, where the active-set LU solve is undefined (LAPACK
+returns a meaningless point without raising), and the `20 q + 100` step cap then cost 17 s
+before the pure-Python coordinate descent ran 176 s; the bcf54f01 solver did not finish in
+15 minutes either. Compiled coordinate descent (scikit-learn `Lasso` with the Gram) reached only
+`1.7e-10` after `10^6` sweeps: its rate is set by the condition number in the range of `G`
+(about `2e6`). Changes:
+
+- `_feature_sign` stops after `_FEATURE_SIGN_STEPS = 64` steps (a step count, so the hand-over
+  does not depend on machine speed). In the n = 500 fit 4,994 of 5,033 solves took fewer than
+  48 steps; in a well-conditioned n = 1,500, p = 6 fit none took more than 15.
+- `_coordinate_descent`, `_MAX_SWEEPS` and `_UNCAPPED_COLUMNS` are removed. The fallback is
+  `_newton`: the semismooth Newton augmented Lagrangian method of Li, Sun and Toh (2018) written
+  on `G` and `b` alone, with the proximal point outer loop of Rockafellar (1976). Its only
+  factorization is `G_JJ + I / sigma` on the current support `J`, positive definite for any
+  support of any rank; `sigma` starts at 1, grows tenfold per outer step to `1e7`; at most 60
+  outer steps, 50 Newton steps each, 40 step halvings. After each outer step `_refine` solves on
+  the iterate's support and signs by the proximal point iteration with the same shifted factor,
+  which removes the outer step's cancellation error, and returns a point only when its signs
+  hold and it meets `_slack` on every column. Without such a point after 60 outer steps the
+  existing `_support_solution` (one nearly dependent direction) is tried once, then the best
+  point is returned and the selection's tolerance judges it. Both references are read
+  first-hand (local research thread if the cloud is blocked) before they enter
+  `docs/references.md`; the theorem cited for convergence without full rank (the error bound of
+  piecewise linear-quadratic problems) is checked there.
+- The inner slack stays `1e-12 * max(lambda, max|b|)`: risk gaps at the cross-validated minimum
+  were as small as `8.4e-6` relative, and a point accepted only at `KKT_TOLERANCE` (the
+  `1.7e-10` CD point) was `1.3e-7` off in fit and `3.4e-5` in l1 norm, enough to move the chosen
+  penalty between machines; at the slack, Newton from the stalled start and from zero agree in
+  fit to `2.6e-10`.
+- `_RLoss.path` checks every penalty's solution against the KKT tolerance at every width and
+  refuses through the existing KKT refusal when it misses (fold paths had no check, and an
+  inexact fold solution would enter the cross-validated risk silently). In the n = 500 fit no
+  solution came within `1e4` of the limit.
+
+Measured (`solver-plan-fable.md`, section 6): the stalled problem in 0.24 s through `_lasso`
+(KKT `1.1e-13` against slack `4.2e-13`); the n = 500, p = 14 fit in 65 s, killed at 590 s with
+one of ten selections done before; the n = 1,500, p = 6 fit bit-identical (feature-sign never
+reaches the cap there). The fallback's buffers (`gram[:, J]`, the shifted block and its factor,
+at most `3 q^2`) fall inside the lasso phase's `5 q^2` of section 3.
 
 With more columns than rows the solution need not be unique (Tibshirani 2013, Lemma 1): the fit
 and the l1 norm are unique, the coefficients and so the selected columns may not be. The current
@@ -248,7 +287,7 @@ difference as a mismatch.
 Bias dictionary. With external rows in both arms the bias dictionary is `[phi, A phi]` up to a
 column permutation (`bias_columns`). On the bias rows split by arm it is `[P0, 0]` on the control
 rows and `[P1, P1]` on the treated rows, so its R factor is the R factor of
-`[[R0, 0], [R1, R1]]` (a `2q x 2q` QR) from the per-arm R factors of `phi`, and its moments are
+`[[R0, 0], [R1, R1]]` from the per-arm R factors of `phi`, and its moments are
 the arm sums assembled the same way. With controls only it is `phi` on the control rows. The
 bias problem thus never streams the `2 q_e`-wide columns.
 
@@ -277,7 +316,11 @@ bias problem thus never streams the `2 q_e`-wide columns.
   wrapped as one block).
 - `select_working_model(source, ...)`: dense arrays remain accepted. Builds the full problem and
   each fold's problem in turn, streamed risk with deduplicated coefficients, streamed final KKT.
-- Solver changes of section 2.2 (`_feature_sign`, `_lasso`, `path`, `_coordinate_descent` cap).
+- Solver changes of section 2.2 (`_feature_sign` step cap, `_lasso`, `path`'s KKT check,
+  `_newton`, `_refine`, `_shifted_factor`, `_soft`; `_coordinate_descent` removed;
+  `_support_solution` kept as the last resort, docstring rewritten).
+- `_arm_factors` keeps the first `min(rows, q)` rows of each block's R (`scipy.linalg.qr` with
+  `mode="r"` returns the full trapezoid, which would grow with the rows: review 6).
 - `_select` (line 2439) and `_unit` (line 2523): block sources; `_unit` builds only the selected
   columns.
 - The guard: `_selection_budget(checked, basis, split, form, inner_folds, max_memory_bytes)`
@@ -391,16 +434,28 @@ norm-relative (`||A - B||_F / ||B||_F`); review 1 measured an entrywise relative
     `form="cv"`, `B` and `C` patched to 1 MiB, so the prediction is about 2.5 MB, and n about
     20,000, so the units' `V n` rows at the selected widths, `V n (sel_e + 3 sel_b) 8` bytes,
     exceed it; the test asserts that ordering before setting the budget between the two
-    computed figures). Tightness fixture (p = 30, n = 2,000, `form="cv"`, so a selection has
-    1,600 rows, more than the 1,232 pre-screen bias columns; LARS forced by patching
-    `_STALLED_STEPS` to `-1`, and `B` and `C` patched to 1 MiB so the `q^2` terms dominate; the
-    kept widths are checked before the fixture is fixed): the tracemalloc peak of the selection
-    stage is at most the prediction and at least 1/1.5 of it; a mutation that drops the `q^2`
+    computed figures). Tightness fixture (p = 14, n = 500, `form="cv"`, so a selection has
+    400 rows, more than its pre-screen bias columns, and the test asserts the screen keeps at
+    least 0.9 of them; LARS forced by patching `_STALLED_STEPS` to `-1`, and `B` and `C` patched
+    to 1 MiB so the `q^2` terms dominate; the fit stops after its first selection, about 25 s):
+    the tracemalloc peak of that selection is at most the prediction and at least 1/1.5 of it
+    (review 6 measured 0.88 on the larger p = 30 fixture, which took over an hour); a mutation that drops the `q^2`
     terms makes the prediction fall below the measured peak and fails. A per-selection width witness: a covariate with exactly 9
     values on all rows and 8 on one selection's rows gives the selection's own width.
-11. **Fold-path refusal above the cap.** A q > 1,000 fixture with the sweep cap patched to 1 and
-    feature-sign patched to stall: the fold path raises the KKT refusal. The fold residual is
-    `_optimality` on the fold's standardized `G` and `b`, not a row pass.
+11. **Fold-path refusal.** Feature-sign and `_newton` patched to return their start: the fold
+    path raises the KKT refusal; control: the unpatched solver does not refuse on the same data.
+    The fold residual is `_optimality` on the fold's standardized `G` and `b`, not a row pass.
+13. **Newton fallback** (`test_atmle_engine.py`, from `solver-plan-fable.md` section 8): a
+    committed rank-deficient witness on which feature-sign cycles, solved to `_slack` with a
+    control patching `_newton` to its start; fit and l1 norm independent of the start, not the
+    coefficients; `_refine` from a perturbed exact solution reaches the slack, with a
+    sign-flipped correction as control, and refuses a wrong support; the shift is load-bearing
+    (`cho_factor` of the unshifted block of a support wider than the rank raises); agreement
+    with the reference on the well-conditioned `witness()` to `1e-10`; `_FEATURE_SIGN_STEPS`
+    patched to 1 keeps a selection's penalty and columns, with `_newton` disabled as control;
+    the existing near-duplicate and dependent-direction tests retargeted to `_newton`; a memory
+    witness of one `_newton` call within the lasso share.
+14. **TSQR factor shape.** `_arm_factors` on 3,000 rows returns `q x q` factors.
 12. **Threads.** Inside a patched `_lasso`, `threadpoolctl.threadpool_info` shows BLAS at one
     thread; the user's limit is back after the fit.
 
@@ -464,7 +519,7 @@ terms can all be exercised, in test 10. Thresholds:
 | n = 100,000, p = 20 | not attempted | completes; overhead at most 15 min |
 | n = 300,000, p = 20 | not attempted | completes; overhead at most 45 min |
 | n = 1,000,000, p = 20 | not attempted | completes; overhead at most 2.5 h |
-| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4.8 GB from the section 3 model at the pre-screen widths `q_e` 5,449 and `q_b` 10,898 of `audit-evidence-X154.md`: dictionary phase `5 q_b^2` x 8 bytes plus `2 B`, LARS admitted at the kept bias width of at most 8,000 since `W` is about 9,200). Wall recorded, no bar: the kept bias width sits near the selection rows, the regime where feature-sign stalls and LARS runs, and LARS at q = 1,232 took 21 to 24 s on the branch, so a q = 8,000 path may take on the order of an hour and a selection runs up to `K + 2` bias problems; a wall over 24 h is a miss, reported to Eric with its profile. A fold-path KKT refusal, if one occurs, is recorded as the cell's outcome and treated as a miss |
+| n = 10,000, p = 100 | 13 GB stop at 43 s | completes; stage increment at most the prediction (about 4.8 GB from the section 3 model at the pre-screen widths `q_e` 5,449 and `q_b` 10,898 of `audit-evidence-X154.md`: dictionary phase `5 q_b^2` x 8 bytes plus `2 B`, LARS admitted at the kept bias width of at most 8,000 since `W` is about 9,200). Wall recorded, no bar: the kept bias width sits near the selection rows, the regime where feature-sign stalls and LARS runs, and a LARS path at q = 1,232 took about 3 s untraced, so by its `q^3` cost a q = 8,000 path may take on the order of 15 minutes; the fit has 5 `cv` selections of up to `K + 1` bias paths each plus the effect paths and the polishing after LARS, so several hours are plausible; a wall over 24 h is a miss, reported to Eric with its profile. A fold-path KKT refusal, if one occurs, is recorded as the cell's outcome and treated as a miss |
 | n = 100,000, p = 100 (R0) | not attempted (8.7 GB a copy) | completes on the 15 GB machine (the same 4.8 GB pre-learner prediction plus the units' `V n` rows at the selected widths), or a second-check refusal naming the selected widths, recorded as the outcome; wall recorded |
 | n = 100,000, p = 300 | not attempted | refused before any learner, with the computed alternative |
 
@@ -476,7 +531,8 @@ reported as a guard refusal with its computed peak; no run.
 
 **If a cell misses.** n = 1,000, p = 20 and n = 10,000, p = 20 missing their bars: profile, then
 in order (i) a Cholesky factor kept across feature-sign iterations with rank-one updates, (ii)
-LARS only for the penalties below the first stall instead of the whole path; X154-F2 stays open
+LARS only for the penalties below the first stall instead of the whole path, (iii) a lower
+`_FEATURE_SIGN_STEPS` so stalls reach `_newton` sooner; X154-F2 stays open
 until its cell passes, and a remaining miss is reported to Eric with the measured profile. A
 memory cell missing: the peak model is corrected from the measured buffers and the guard
 re-checked. **If C1 mismatches** beyond the study regeneration it already causes: the LARS warm
