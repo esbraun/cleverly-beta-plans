@@ -159,3 +159,40 @@ The registry test recomputes the ranges from `property-replicates.parquet`, as P
 5. Should the continuous-time global rows be licensed at n ≥ 2,000 although their power cells ran
    at 4,000 and 8,000? Proposed: yes, with the sentence quoting both the measured n and P0's
    n = 2,000 rates. Power does not bear on a false alarm, and size passed at 2,000.
+
+## Rev 2 (after `registration-C-review.md`: 0 blockers, 6 majors, 8 minors, 2 nits)
+
+`check_scope_containment` requires each combination of a row's categorical axes to have both a passing
+size cell and a passing power cell, and `n_min` to be at least the smallest passing cell's `n` of each
+kind. That rule, together with M1, M2, M5 and M6, narrows the licence to the laws on which power was
+measured. Implemented at cleverly-tmle be748684.
+
+| finding | adopted |
+| --- | --- |
+| M1 | The outcome family of an LT fit is `"competing"`. With no competing-risk power cell, that family is out of the rows. `_PLAIN_FAMILIES` names it. |
+| M2 | Clustered fits stay descriptive (`clusters_min None`): no power cell is clustered, so containment refuses any cluster bound. The page reports LC (0.0525 and 0.0535 with cluster sums; unit sums 0.172 global and 0.068 per step). |
+| M3 | The configuration reads the weights, and `weighted {False}`. |
+| M4 | A fit whose treatment is decided at more than one node prints `PATH_DECIDED_TEXT` before the registry is asked. The sentences say "decided at baseline and held". |
+| M5 | The CT global censoring row has `n_min = 8000` (CF5c) and the CT global survival row has `n_min = 4000` (CF5d), as containment requires. No P0 rates are quoted. |
+| M6 | The LTMLE rows cover LTMLE with a hazard model on survival panels only (law LD: size LF1, power LF2 to LF4). SurvivalCTMLE (LF6), competing risks (LF5) and the end-of-study censoring clock (LF7) stay descriptive, and their measured sizes are on the page. `path_method` tags other forms (`LTMLE:iterated_mean`, `LTMLE:sdr`). |
+| m1 | The visit range starts at 0.5027. |
+| m2 | The CT rows set `causes {2}`, the outcome family `competing_risks` and the width 0.0015 (W1, W2, L). `coarsened` is True on both families. |
+| m3 | `_share_axis_problems` requires an observed-share range on the path kinds. The plain wording names visits. |
+| m4 | Declared or constant censoring nodes set `known_mechanism=True`, so such fits are descriptive. |
+| m5 | On a licensed reading the clock notes go to `caveats`; they go to `reason` only when no verdict prints. |
+| m6 | `_longitudinal_axes` takes no estimand. A stand-in with no fitted estimator reads as unreadable, with no broad `except`. The registry test refits LF1, LF5, LF6, LF7 and CF1. A smoke of LF1, LO1 and CF1 keys reproduces their records exactly. |
+| m7 and m8 | Stated on the page and in the sentences. |
+| n1 and n2 | Done. `riesz_tmle` is tagged `LTMLE:riesz_tmle`, so it is descriptive. |
+
+Licensed rows:
+- LTMLE global and per-step, on the survival and censoring clocks;
+- CT per-step, on the survival, censoring and visit clocks;
+- CT global survival, at n ≥ 4,000;
+- CT global censoring, at n ≥ 8,000.
+
+Descriptive:
+- the CT global visit reading;
+- SurvivalCTMLE, competing risks, end-of-study outcomes, clustered and weighted fits;
+- declared censoring nodes;
+- treatment decided at more than one node;
+- SDR, IPSI, riesz and SurvivalDRTMLE.
