@@ -20,35 +20,31 @@ a multiplication by `span` (the shift `a` cancels in a residual).
    outcome-unit `threshold`. The rule branches are already in outcome units; check each of
    `_rule_bar` and `_ratio_bar` and leave them. A binary outcome has `span == 1`, so its rows are
    byte for byte unchanged.
-2. Confirm, by reading `fluctuation/` and the DR-TMLE reduction code, that `mechanism.score`
-   and `reduction.score` are on the rescaled outcome (the `p12` probe shows them constant in c);
-   if either is on another scale (a treatment-mechanism score has no outcome units), it keeps
-   its own unit and the plan is revised before code.
-3. `Fluctuation.score_norm` docstring (`fluctuation/iterative.py:517`, and the sibling at
-   `:302`) says the score is on the rescaled outcome; `ScoreCheckRow.score`'s docstring says the
-   row reports it in the outcome's units.
+2. Review 1 confirmed every converted score is linear in the rescaled residual (fluctuation,
+   IPSI and DR-TMLE mechanism, reduced and missing-outcome equations), and that `_rule_bar` and
+   `_ratio_bar` are already in outcome units.
+3. `Fluctuation.score_norm` and `FoldFluctuation.score_norm` docstrings say the score is on the
+   rescaled outcome. The effect-curve `score_norm` reports (`_pooled_targeting.py`,
+   `targeting_curves.py`) are out of scope (they compare against no outcome-unit bar).
 4. Docs: `docs/technical-reference/validation-methods.md` "Score equations" already states
    the intended behaviour; add one sentence that the solver works on the rescaled outcome and
    the check converts its score to the outcome's units.
 
 ## Tests (`tests/unit/test_score_check_units.py`, new, library tier)
 
-- units witness (`p02`/`p13`): continuous ATE, one-step targeting (`max_iter=1`), outcome times
-  c for c in {1e-5, 1, 1e5}: every fluctuation row's score scales as c (ratio to c = 1 within
-  1e-6 relative), the verdict is the same at every c, and at c = 1e-5 `score_equations`,
-  `validate()` and `assess()` read passed.
-- loose-direction witness: a deliberately unsolved fit (`max_iter=0` or a perturbed epsilon,
-  whichever the fit API allows without private state) at c = 1e5 fails the fluctuation row;
-  before the fix it passed.
-- DR-TMLE continuous fit: `(mechanism)` and `(reduced)` rows scale with c (`p12`).
+- units witness (`p13`): continuous ATE, one-step targeting, outcome times c for c in
+  {1e-5, 1, 1e5}: the verdict is the same at every c, and at c = 1e-5 `score_equations`,
+  `validate()` and `assess()` read passed (failed before the fix).
+- exact identity (R13) on each fit, continuous DR-TMLE included at a span far from 1: every
+  fluctuation, `(mechanism)` and `(reduced)` row's score equals its record's score times
+  `scaler.range`.
+- loose-direction witness: a deliberate mutation (the record's rescaled score set to twice the
+  bar over the span at span 1.4e6) fails the row; before the fix it passed.
 - binary outcome: rows equal the pre-fix rows exactly (control that span 1 changes nothing).
 
 ## Study impact
 
-Studies that read score rows: `tests/studies/canonical_drtmle.py` (worst row score, `solver_passed`
-from `failure` only), `canonical_multi_arm_drtmle.py`, `drtmle_foldwise.py` (finiteness only),
-`cvtmle_properties.py`, `canonical_properties.py`. For each, the implementation step records the
-outcome type of every cell: a binary outcome or an outcome already on [0, 1] with span 1 leaves
-the recorded numbers unchanged; any cell with a continuous outcome of span other than 1 whose
-artifact records a row score or a score verdict is regenerated in this PR. The PR body then
-reads `study moved: none` or names each regenerated study.
+None (review 1 R12): the DR-TMLE canonicals are binary (span 1), `drtmle_foldwise.py` checks
+finiteness only, and `canonical_properties.py` and `cvtmle_properties.py` read the unitless
+`relative_score_norm`. `study moved: none`. Also run the summary-fidelity tests and the
+`point_treatment_tmle` and `cross_fitting` notebook cells (`-m slow`), which render score rows.

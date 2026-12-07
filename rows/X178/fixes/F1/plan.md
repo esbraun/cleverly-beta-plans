@@ -24,42 +24,50 @@ arguments" of a pure function. A key that is not exact is a wrong answer, so the
 
 1. `_assessment_cache.exact_key(value) -> Any` (module-level, documented; `_normalize` becomes
    it). It returns a JSON-serialisable key or raises `NoExactKey(TypeError)`. Branches, in order:
-   - `None`, `str`, `int`, `bool`; `float` (JSON writes the round-trip repr; `nan`, `inf`
-     written as tagged strings so `json.dumps` with `allow_nan` stays unambiguous);
-     `np.generic` via `.item()`.
+   - `None`, `str`, `int`, `bool`, `float` (JSON writes the round-trip repr and bare `NaN`,
+     `Infinity` tokens, which never collide with a string); `np.generic` via `.item()`.
    - objects with `_cache_token` (unchanged; before the mapping branch).
-   - `np.ndarray`: a numeric, bool, datetime or fixed-width string dtype digests its contiguous
-     bytes with shape and dtype (as now); an `object` dtype keys its shape and each element
-     through `exact_key` (its bytes are pointers, so today two equal object arrays miss and a
-     reused address could collide).
+   - `np.ndarray`: a dtype without object fields digests its contiguous bytes with shape and
+     dtype (as now); a dtype with `hasobject` keys its shape and each element through
+     `exact_key` (its bytes are pointers). A masked array raises `NoExactKey`.
    - pandas `Series`, `DataFrame`, `Index` (detected by module name, as `_pack_cached` does, so
      no import): the type, `name`, column labels, each column's dtype and values (through the
-     ndarray branch of `to_numpy()`), and the index the same way. polars `Series` and
+     ndarray branch of `to_numpy()`), and the index the same way. A categorical column also keys
+     its categories and their order. polars `Series` and
      `DataFrame`: type, name or columns, dtypes and values.
    - any other object with `__array__`: type name plus the ndarray branch of `np.asarray`.
    - `Mapping` (sorted by `str(key)`, as now, but a mapping whose keys collide as strings, such
-     as `1` and `"1"`, raises `NoExactKey`), `tuple`/`list` (tagged by type so `(1,)` and `[1]`
-     stay apart only where they did before: keep today's untagged list so existing keys of
-     plain arguments are byte-for-byte unchanged), `set`/`frozenset` sorted by the key's JSON.
+     as `1` and `"1"`, raises `NoExactKey`), `tuple`/`list` as today's untagged list (the
+     operations' signatures fix each argument's container type), `set`/`frozenset` sorted by
+     the key's JSON.
    - `Enum` members: qualified class name and member name.
+   - a class (`isinstance(value, type)`) is checked before the two branches below, so a
+     dataclass type or an estimator class goes to the function rule.
    - dataclass instances: qualified type and each field through `exact_key`.
    - scikit-learn-style estimators (`get_params` callable): qualified type and
-     `get_params(deep=False)` through `exact_key` (nested estimators recurse).
-   - functions and classes defined at module level: `module.qualname`. A lambda or a
-     `<locals>` function raises `NoExactKey` (no identity key, since an address is reused).
+     `get_params(deep=False)` through `exact_key` (nested estimators recurse); any exception
+     from `get_params` becomes `NoExactKey`.
+   - functions and classes defined at module level of an importable module other than
+     `__main__`: `module.qualname`. A lambda, a `<locals>` function, and any function, class or
+     estimator (by its class) defined in `__main__` raise `NoExactKey`: a notebook redefinition
+     keeps the qualname and changes the body (review 1 R1). A reloaded library module
+     (autoreload) is not seen; the module docstring says so.
+   - a recursion guard (a `seen` set of container ids) raises `NoExactKey` on a cycle.
    - anything else raises `NoExactKey`.
 2. `_cached` catches `NoExactKey` from `_cache_key`: it computes, returns the answer unfiled
-   (copied per F7), and files nothing. `AssessmentFacade._invoke`'s alias filing
-   (`assessment.py:3722`) skips the alias in that case, and every other `_cache_key` /
-   `_normalize` caller (grep) is checked to handle the exception or to take only exact values.
-3. Docs: the module docstring and `AssessmentCache` docstring say an argument with no exact key
-   is computed every time and never filed; the assessment user guide's cache paragraph gets the
-   same sentence.
+   (not copied, F7), and files nothing. `_invoke` (`assessment.py:3722`) guards its comparison
+   and skips the alias when either side has no exact key. `_refute_checkpoint.config_key`
+   (`:279`, `:287`, `:377`) converts `NoExactKey` into its `_refuse(...)` refusal (one small
+   edit; X172's branch also touches `config_key`, so the X172 thread is told).
+3. Docs: the module and `AssessmentCache` docstrings; `docs/user-guide/results-assessment.md`
+   (the cache promise near line 164: an argument with no exact key is computed on every call,
+   so an unseeded refit then draws a new seed each time); `docs/architecture-invariants.md`
+   (the caching invariant near line 543 gains "a key is exact, or the answer is not filed").
 
 ## Why not repr with a digest of `str(value)`, or pickle bytes
 
 `str` is the same elided text. Pickle bytes of equal objects can differ (dict order, memo
-sharing) and are unstable across versions; the saved cache would then miss on load. The branch
+sharing), so equal requests would miss. The branch
 list covers every argument type the facades accept today (columns, grids, estimand names,
 negative controls, learners, bounds, callables in `refute`), and an unforeseen type costs a
 recomputation, never a wrong answer.
@@ -75,9 +83,11 @@ recomputation, never a wrong answer.
   the regression test fails (written as a parametrised assertion on `exact_key` returning equal
   keys for the two Series, which the fixed code must not).
 - a lambda argument: answer correct, `assessment_cache` unchanged in size.
-- unchanged keys: the key strings of a fixed set of plain requests (`support()`,
-  `score_equations(tolerance=1e-3)`, `evalue(estimand="ate")`) equal their pre-fix strings, so a
-  saved cache still hits after the fix (save files keep their caches).
+- a `__main__`-style function redefined with another body: the second call recomputes.
+- coverage sweep (review 1 R6): the default bound arguments of every routed sensitivity
+  operation, `refute`, the diagnostics methods, and every `default_library` learner and
+  `SuperLearner` key without `NoExactKey`, so a new argument type cannot silently stop caching.
+- `_invoke` and `config_key` with an unkeyable argument: an answer, and the named refusal.
 - existing cache tests (`tests/unit/test_assessment_cache*.py`) run unchanged.
 
 ## Study impact
