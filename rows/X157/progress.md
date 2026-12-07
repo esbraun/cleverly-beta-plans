@@ -4,7 +4,7 @@
 
 - State: probes C1-C7 done at cleverly-tmle main `4e57880a` except the tutorials and runner B's
   IPSI R2/default cells. Findings review 1 done (`findings-review-1.md`): F3 is a blocker.
-- Findings: F1 (major, fix by X156 in cleverly-tmle #1034), F2 (major, maybe blocker:
+- Findings: F1 (major, fixed by X156's cleverly-tmle #1034, merged), F2 (major, maybe blocker:
   `Stochastic` DataFrame densities read by position), F3 (major, label: support key ignores the
   factor range), F4 (minor), F5 (nit), F6 (major, IPSI memory, owner X137), F7 (major, guard
   refuses parallel IPSI), F8 (minor, false truncation warning on incremental fits), F9 (minor, degenerate mechanism
@@ -12,7 +12,7 @@
 - Branches: plans `claude/project-thread-5qwg4g`; runner branches `claude/x157-scale-A` (plans
   #1448), `claude/x157-scale-B`.
 - Open PRs: plans #1448 (runner A results), plans #1449 (findings, plans); cleverly-tmle #1053
-  (F3, F10 fix).
+  (F3, F10 fix), #1056 (F2 fix).
 - Running jobs: runner B.
 - Open decisions: none.
 - Scratch: `/tmp/audit-X157` (generated data and harness records; deleted at the end).
@@ -33,3 +33,5 @@ One dated entry per step, newest last.
   fix-table entries; dropout probe law fixed.
 - 2026-12-07: tutorials reproduce; F10 filed; F3/F10 plan (rev 3, two reviews), implemented,
   implementation review 1 fixed; cleverly-tmle #1053 opened.
+- 2026-12-07: F2 fix reviewed, cleverly-tmle #1056 opened; F7 plan rev 1 (measure first);
+  F1 fixed by X156's #1034 (merged a0967d8d).

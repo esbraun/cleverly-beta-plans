@@ -60,7 +60,7 @@ pass: [promises.md](promises.md), every promise with its check.
 
 | item | verdict | evidence |
 | --- | --- | --- |
-| one-intervention `IncrementalEffect` (point and longitudinal) | **X157-F1** | p01, p08 |
+| one-intervention `IncrementalEffect` (point and longitudinal) | **X157-F1**, fixed by cleverly-tmle #1034 (X156) | p01, p08 |
 | reference not among the interventions | pass: `DataError` in planned_fits and estimate | p01 |
 | `g_bounds` on an incremental fit | pass: refused before any learner with the estimand reason | p05 |
 | `IncrementalMean` with `repeats=2` refused after 40 fits | duplicate of X150-F3 (also-seen line added) | p05 |
