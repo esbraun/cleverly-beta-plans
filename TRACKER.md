@@ -68,7 +68,6 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
 | 1e | X154-F1 | blocker: default adaptive TMLE OOMs at 10k x 100, no guard ([finding](external-review/library-audit-2026-12-06/findings/X154-F1.md)). Owner: X141 | byte guard before any learner, merged | none |
 | 9e | X154-F2, F3 | major: adaptive TMLE lasso over 40 min at 1,000 x 20 ([F2](external-review/library-audit-2026-12-06/findings/X154-F2.md)). Owner: X141 | faster exact solver, merged | X154-F1 |
-| 9f | X154-F6 | major: classifier outcome learner fits silently ([finding](external-review/library-audit-2026-12-06/findings/X154-F6.md)). Owner: X154, #1063 | merged | none |
 | 11b | X181-F4 | major: `balance()` on a fit over time takes 162 s and +3.4 GB at R0, all in `covariate_balance` over time (`findings/X181-F4.md`). Owner: X143 (scope chokepoint); X177 owns the module | X143's exact balance-over-time fix merged, R0 cell under 30 s and 1 GB | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
@@ -157,7 +156,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | auditing | X151 thread | F1, F2; C2-C7 |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors merged (#1047); F6 in #1063; F1-F3 with X141 | none | merge #1063 |
+| 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | fixing (thread "Audit adaptive TMLE (X154)"); audit done (`rows/X154/coverage.md`); minors (#1047) and F6 (#1063) merged; F1-F3 with X141 | X141 | close when X141 merges F1-F3 |
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | audit done (thread "Audit learners, then shift policies (X156)"): C1-C7 at 4e57880a, findings review 1; F1 major (fixed in cleverly-tmle #1034 with F2-F4 and X157-F1), F6 major (X150), F8 blocker (X182), F7 minor (X182, X147), F5 nit; scale evidence to X142 | none | merge #1034; close the row when it merges |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | audit (thread "Audit incremental interventions (X157)"), claimed 2026-12-07; scope `rows/X157/scope.md`; findings F1-F5 filed (F1-F3 major) | none | promises.md (C1), then probes at main 4e57880a |

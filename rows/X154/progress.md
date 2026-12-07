@@ -26,5 +26,6 @@
 - Information for Eric (not a finding): adaptive IPTW's default learner library at R1 (100k rows)
   is unusable by extrapolation from 1,223 s at 3,000 x 5. `planned_fits` states the count before the
   fit, and #1047's docs name explicit learners as the cheaper choice.
-- Next: merge #1047; wire F6 when X150's helper lands; review X141's byte guard when pinged.
+- 12-07: #1047 (minors) and #1063 (F6, plus the engine check, shared refusal docs and #1047 review follow-ups) merged by Eric. Implementation review: review/impl-review-1063-1047.md. X141's byte guard reviewed (rows/X141/impl-review-X154.md); its one required fix is done.
+- Next: close the row when X141 merges F1-F3 (fix-table 1e, 9e).
 - Scratch: /tmp/audit-X154 (fuzzer output, cell records); not committed.
