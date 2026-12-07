@@ -34,45 +34,67 @@ returns the candidate's results, so the study's values are the candidate's.
   `VECLIB_MAXIMUM_THREADS`, `NUMEXPR_NUM_THREADS` all `1` (the declared-run guard refuses
   otherwise). Jobs: 16.
 - Power: set the laptop to never sleep while plugged in for the whole run (about 33 h).
-- Scratch: `C:\Users\erics\Documents\x141-c1\` (records `$R`, outputs `$O`, logs, summaries),
-  the worktree, and the driver's run scratch
+- Scratch: `C:\Users\erics\Documents\x141-c1\` (records `$R`, outputs `$O`, logs, summaries,
+  about 350 MB), the worktree, and the driver's run scratch
   `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-trial\<key12>` and
-  `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-selective\<key12>`. All are deleted at the end
-  (last section).
+  `%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-selective\<key12>`. They are kept until the code
+  PR merges (last section).
 
 ## Sequence
 
-Windows PowerShell, one block at a time. Logs and summaries are written outside `$O` (a declared
-run refuses a non-empty `--output`).
+Windows PowerShell. Every step needs Eric's hands or a local session he has approved, since the
+local auto mode refuses PowerShell steps. Logs and summaries are written outside `$O` (a declared
+run refuses a non-empty `--output`). In Windows PowerShell 5.1, `*>` writes the log as UTF-16
+and puts a `NativeCommandError` banner before the first stderr line; both are harmless.
 
-**1. Set up (once).**
+**1a. Once.**
 
 ```powershell
 cd C:\Users\erics\Documents\Projects\cleverly-tmle
 git fetch origin claude/x141-c1-run
 git worktree add C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1 -b claude/x141-c1-run --track origin/claude/x141-c1-run
+New-Item -ItemType Directory C:\Users\erics\Documents\x141-c1 | Out-Null
+```
+
+**1b. In every new shell, and before every launch.**
+
+```powershell
 cd C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1
 git rev-parse HEAD   # must print <FINAL>
 $PY = "C:\Users\erics\Documents\Projects\cleverly-tmle-beta-x90\.venv\Scripts\python.exe"
+$D = "C:\Users\erics\Documents\x141-c1"
 $env:PYTHONPATH = "C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1\src"
 $env:OMP_NUM_THREADS=1; $env:OPENBLAS_NUM_THREADS=1; $env:MKL_NUM_THREADS=1; $env:VECLIB_MAXIMUM_THREADS=1; $env:NUMEXPR_NUM_THREADS=1
 & $PY -c "import cleverly; print(cleverly.__file__)"   # must be under the worktree's src
-New-Item -ItemType Directory C:\Users\erics\Documents\x141-c1 | Out-Null
-$D = "C:\Users\erics\Documents\x141-c1"
+& $PY -c "from tests.diagnostics.rm18_shared import _installed_digest; print(_installed_digest())"
 ```
 
-Every later block assumes `$PY`, `$D`, `PYTHONPATH` and the five thread variables are set, and
-runs from the worktree. Set them again in a new shell.
+The printed pair's digest should start `a7b2289e`, the committed runs' stack. If it differs, continue (C1's
+verdict does not depend on it) but report it, because the row thread's end-to-end diff then
+compares two stacks.
+
+**1c. Pre-flight (about 5 minutes, once).** A two-replicate smoke takes no declared-run guard:
+
+```powershell
+& $PY -m tests.canonical.atmle_equivalence run trial --record $D\pre --replicates 2 --output $D\pre-out --jobs 16 --fresh *> "$D\pre.stdout.log"
+& $PY -m tests.canonical.atmle_equivalence summarize trial $D\pre --expected 34 --output "$D\pre-summary.json"
+```
+
+The smoke ends with a "cells whose coverage is below 50%" error at two replicates; that is
+expected. The summary must show `"complete": true` and `"match": true`. If not, stop and report.
+Then delete `$D\pre` and `$D\pre-out`, and check `git status --porcelain` prints nothing.
 
 **2. Trial, first launch (with `--fresh`, this once only).**
 
 ```powershell
 $R = "$D\trial-records"; $O = "$D\trial-out"
 & $PY -m tests.canonical.atmle_equivalence run trial --record $R --output $O --jobs 16 --fresh *> "$D\trial.stdout.log"
+$LASTEXITCODE
 ```
 
-Expected end: exit code 0 and `copied N files`. The first `run scratch:` line in the log must not
-be followed by a "resumed from" note.
+Expected end: exit code 0 and `copied N files`. On a first launch the stdout log shows neither
+`reusing N checkpointed replicates` nor `reusing the cached Python phase`. On any other end,
+still do steps 3 and 4 and report; do not rerun.
 
 **3. Trial summary.**
 
@@ -96,11 +118,12 @@ git status --porcelain   # must print nothing
 ```powershell
 $R = "$D\selective-records"; $O = "$D\selective-out"
 & $PY -m tests.canonical.atmle_equivalence run selective --record $R --output $O --jobs 16 --fresh *> "$D\selective.stdout.log"
+$LASTEXITCODE
 ```
 
 **Expected end: exit code 1**, after `copied N files`, with a `control verdicts` or `s6_cv`
 performance failure. The committed run ended the same way: `s6_cv` fails its bias leg and is
-accepted by exception. Do not rerun. Any other error is a failure to report.
+accepted by exception. Do not rerun. Any other error is a failure to report, after steps 6.
 
 **6. Selective summary**, as in 3, with `selective`, `$D\selective-summary.json`; complete
 needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 with
@@ -109,39 +132,56 @@ needs `"replicates": 4800`. Then push (next section) and clean the tree as in 4 
 ## Checkpoints, progress and restarts
 
 - The replication driver checkpoints every finished replicate in its run scratch on the laptop.
-- Rate check, every 30 minutes, one line:
-  `(Get-ChildItem $R\*.jsonl | Get-Content | Measure-Object -Line).Lines` replicates so far.
-  Trial expects about 105 a minute (47,600 in about 7.5 h); selective about 3 a minute (4,800
-  in about 25 h). Tell the X141 thread when the rate is more than 50% slower.
-- Every hour, run the summary command of step 3 (or 6) to `$D\<study>-summary-partial.json` and
-  push it to the plans branch (next section), so a successor sees progress.
-- **Relaunch after a stop**, same shell setup as step 1, no fetch, no reset:
+  The guide's checkpoint push to `<run branch>-ckpt` is waived: the run is local, its checkpoints
+  stay on the laptop, and only this machine can resume it.
+- Rate check, every 30 minutes, one line (it streams, so it is light while the run works):
+  `(Get-ChildItem $R\*.jsonl | ForEach-Object { [IO.File]::ReadLines($_.FullName) } | Measure-Object).Count`
+  replicates so far. Trial expects about 105 a minute (47,600 in about 7.5 h); selective about 3
+  a minute (4,800 in about 25 h). Tell the X141 thread when the rate is more than 50% slower.
+- Every 3 hours, run the summary command of step 3 (or 6) to `$D\<study>-summary-partial.json`
+  and push it (next section), so a successor sees progress.
+- **Relaunch after a stop**, step 1b only; no fetch, no reset, no `--fresh`:
   1. `git rev-parse HEAD` must still print `<FINAL>`.
   2. Move any untracked files the run wrote under `tests/canonical/` out of the tree, run
      `git checkout -- tests/canonical/`, and check `git status --porcelain` prints nothing.
   3. Empty `$O` (keep `$R`).
-  4. Run the same command as the first launch **without `--fresh`**, with the same `$R`. The log
-     must say it resumed from the run scratch. `summarize` keeps each replicate's latest line.
+  4. Run the first launch's command **without `--fresh`**, with the same `$R`. The stdout log must
+     show `cleverly-adaptive-tmle/<label>: reusing N checkpointed replicates` (selective:
+     `cleverly-adaptive-tmle-selective/...`) with N close to the last rate-check count, or
+     `reusing the cached Python phase` if the fits had all finished. `summarize` keeps each
+     replicate's latest line.
 
 ## Where results go
 
-Plans repository, branch `claude/project-thread-dy0om6`, under `rows/X141/c1/<study>/`, through
-the row's open plans PR (runner threads may push there):
+Local plans checkout `C:\Users\erics\Documents\Projects\cleverly-beta-plans`. Two branches:
 
-- `summary.json` (from `$D\<study>-summary.json`);
-- the records, gzipped (about 140 MB raw for trial):
-  `& $PY -c "import gzip,shutil,sys; [shutil.copyfileobj(open(f,'rb'), gzip.open(f+'.gz','wb')) for f in sys.argv[1:]]" (Get-ChildItem $R\*.jsonl).FullName`,
-  then the `*.jsonl.gz` files, and `$R\mismatch\` if it exists;
-- `run.log` and `manifest.json` from `$O`;
-- the last 200 lines of the stdout log: `Get-Content "$D\<study>.stdout.log" -Tail 200`.
+- **Row branch `claude/project-thread-dy0om6`** (the row's open plans PR), under
+  `rows/X141/c1/<study>/`: `summary.json` (from `$D\<study>-summary.json`), **all of `$O`**
+  (about 3 MB: the study's artifacts, `run.log`, `manifest.json`, and `failures.csv` if any),
+  `$R\mismatch\` if it exists (at most 20 files a worker), and `stdout-tail.txt` from
+  `Get-Content "$D\<study>.stdout.log" -Tail 200`.
+- **Results branch `claude/x141-c1-records`** (never merged; it keeps about 60 MB of records
+  out of the plans history), under `x141-c1/<study>/`: the records, gzipped,
+  `& $PY -c "import gzip,shutil,sys; [shutil.copyfileobj(open(f,'rb'), gzip.open(f+'.gz','wb')) for f in sys.argv[1:]]" (Get-ChildItem $R\*.jsonl).FullName`.
 
-Do not commit or change anything in the code worktree. Report to the X141 thread with the
-summary's `complete`, `replicates`, `replicates_failed`, `replicates_mismatched`,
-`largest_coef_relative`, `largest_value_relative`, `solver_paths` and the wall time.
+Commands, per branch: `git switch <branch>` (create the results branch from `main` with
+`git switch -c claude/x141-c1-records origin/main` the first time), copy the files in,
+`git add <paths>`, `git commit -m "X141 C1 <study> results"`, `git pull --rebase` (the row
+thread pushes to the row branch too), `git push -u origin <branch>`. When `git push` fails
+server-side ("commit_refs"), push the files through the REST git data API
+([environment](../../guide/environment.md)).
+
+Do not commit or change anything in the code worktree. Report to the X141 thread with
+`$LASTEXITCODE`, whether `$O` holds `failures.csv`, and the summary's `complete`, `replicates`,
+`replicates_failed`, `replicates_mismatched`, `broken_lines`, `largest_coef_relative`,
+`largest_value_relative`, `solver_paths` and the wall time.
 
 ## Cleanup
 
-After both studies are pushed and the X141 thread confirms receipt: remove the worktree
-(`git worktree remove C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1`), and delete
+Keep `$D` and both run scratch folders until the X141 code PR merges (the row thread may
+regenerate a study from them, and the guide keeps a declared run's scratch until its results
+PR merges); the row thread then asks for the cleanup: remove the worktree
+(`git worktree remove C:\Users\erics\Documents\Projects\cleverly-tmle-x141-c1`), delete
 `C:\Users\erics\Documents\x141-c1\` and both
-`%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-*\<key12>` folders named in the run logs.
+`%LOCALAPPDATA%\cleverly\runs\adaptive-tmle-*\<key12>` folders named in the run logs, and delete
+the branch `claude/x141-c1-records` once its records are no longer needed.
