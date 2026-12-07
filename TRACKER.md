@@ -151,7 +151,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 128 | X147 Study API and data ingestion (adversarial audit, wave 1) | fixing (thread "Audit Study API and data ingestion"); C1-C3, C6, C7 done; F1-F3 fixed (#1007, #1004); minors F4-F12 merged (#1013); F13 open | none | F13 PR; read C4/C5 when the X145 fuzzer lands |
 | 129 | X148 Result surfaces, summaries and saved artifacts (adversarial audit, wave 1) | fixing; F1-F11 in `rows/X148/progress.md`; minors merged (#1015); F7 PR #1025 | none | merge #1025; X148-F11; C5 |
 | 130 | X149 Inference plumbing (adversarial audit, wave 1) | fixes merged (thread "Audit inference plumbing"): F1 (cleverly-tmle #1005); F2-F4, X163-F3, X159-F2 (#1017); C6 scale passed | X145 fuzzer, cross-check | C4 fuzzer and C5 cross-check readings |
-| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F7 minor/nit, F8 major (fix table); C6 done | X182 (F6) | minors PR (F1-F4, F7) |
+| 131 | X150 Point TMLE: core targets and targeting options (adversarial audit, wave 1) | fixing ("Audit point TMLE core targets"); F1-F7 minor/nit, F8 major (fix table); C6 done; F6 fixed by X182 (cleverly-tmle #1072) | none | minors PR (F1-F4, F7) |
 | 132 | X151 Point sampling designs (wave 3) | fixing | X151 | F1 D2 ran; selection waits on Eric |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
