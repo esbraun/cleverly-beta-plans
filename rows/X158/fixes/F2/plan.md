@@ -1,6 +1,7 @@
 # X158-F2 fix plan: one functional for the continuous-dose MSM
 
-Rev 3, 2026-12-07 (plan reviews 1 and 2 folded in). Finding:
+Rev 4, 2026-12-07 (plan reviews 1 to 3 folded in). Two PRs: part A fixes the estimand on the
+existing arm path; part B tiles it for scale, proven bit-identical to part A. Finding:
 [X158-F2](../../../../external-review/library-audit-2026-12-06/findings/X158-F2.md).
 Pinned cleverly-tmle `4e57880a`. Depends on X158-F1 (label withheld, cleverly-tmle #1030).
 
@@ -60,86 +61,95 @@ learner with steps in `a` (trees, zero-order HAL, binned regressions), the error
 pieces never shrink. The docs state this condition; the doubling check (step 3) is its guard and
 acts on the label.
 
-#### Construction
+## Construction, part A (PR 1: the estimand on the arm path)
+
+Part A changes what is estimated and nothing about how arms move. The quadrature nodes are arms
+of the existing materialised path (`MSMSet.evaluate`, `msm.py:1100-1128`), so every reader,
+solver, targeting scheme, retarget and serialisation path stays correct without new code.
 
 1. **Rule.** Built after preparing the data and before any learner. Breaks: the fitted density's
    bin edges and centres (read from the same rows and bin count the density uses:
    `fit_mask=phase_two`, `edge_rows`), the grid doses, clipped to `[d_1, d_K]`. On each piece a
-   Gauss-Legendre rule with `nodes_per_piece` nodes, default 4. The dose curve keeps 8: the MSM's
-   logit projection sweeps every node on each Newton step, so halving `K` halves its cost, and the
-   review's measurement of GL4 on an exp-linear piece (relative error 5e-10, 4e-7, 6e-5 at log-density
-   changes of 1, 2.3, 4.6 across a piece) shows 4 is enough for the density part; for a learner with
-   steps in `a` the error is `O(1/nodes)` under either, and the doubling check is the guard. After the
-   density fit, assert that `density.edges` within `[d_1, d_K]` are among the breaks. A shared helper
-   in `dose_response.py`, `composite_rule(lower, upper, breaks, nodes)`, is factored out of
-   `DoseResponse.quadrature`; the dose curve's numbers stay bit-identical (tested), and the refactor
-   is declared in `tests/canonical/provenance-revisions.md`. Positivity is checked at every node of
-   both rules with `h` (no quadrature mass), so the fine nodes are checked for support too.
-2. **The nodes leave the arm-indexed path.** A continuous MSM no longer builds one counterfactual
-   design, prediction or `Submodel` arm per node, and `MSMSet` no longer stores `design`,
-   `weights` or `clever_weights` arrays for it. `MSMSet` gains a lazy continuous form holding the
-   declaration, the rule (nodes, quadrature weights, the coarse/fine split), the covariate frame
-   and the observed-dose arrays (`(n, p)`, as today). Node quantities are produced in **node
-   blocks**: for a block of `k` nodes, `phi` and `h` come from calling the user's design and weight
-   functions once per node on the whole covariate frame (the evaluation axis is the node, never a
-   row subset, so user functions and `_BaselineRows.check_frame` stay as they are), `(n, k, p)` at
-   most per block. `MSM.linear` gets a closed form (`phi = [1, a, V, aV]` per row) so its blocks
-   need no calls.
-3. **Outcome predictions at the nodes** come from the dose curve's tiled pass (`dose_nodes`,
-   `NodePredictions`, `_node_pass`): one `(n_f, K)` matrix per fold, `K` = coarse plus fine nodes,
-   held for the fit. The density at a node block is read from the cached knots per block.
-4. **Targeting: solve on the observed doses, replay at the nodes.** The node covariates enter no
-   score (`submodel.py:203-209`): the score is `P_n H(A, W)(Y - Q*)` at the observed dose. So the
-   solver runs on the observed-dose arrays alone and records its path: per step, the increment
-   `delta_t` (Newton step after any line search) and the fixed shrink `alpha`. `Q*` at a node block
-   is the elementwise replay `q <- shrink(expit(logit(q) + H_block @ delta_t), alpha)` for
-   `t = 1..T`, starting from `shrink(q_0, alpha)`, which is exactly what `apply_logistic` does to an
-   arm today (`fluctuation/iterative.py:1362-1378`); the linear fluctuation replays its single
-   step. The nested stratum fluctuation records its own sequence per stratum block and replays it
-   the same way. `Q*` at the nodes is never stored: each projection sweep recomputes it per block
-   (cost `T` elementwise updates per block, `T <= max_iter`).
-   Supported solvers for a continuous MSM: the iterative logistic solver, the linear solver and
-   `one_step` (one recorded step). `targeting_scheme` bounded or ruled targeting, best-iterate
-   selection that discards steps, and `target_weights=True` move arms by other maps; each is
-   refused for a continuous MSM before any learner with a named `Refusal`, tested, until a replay
-   for it is written.
-5. **Projection and inference, tiled over node blocks.** `solve_projection` / `_projection_state`
-   gain a node-block form: the Gram, the score, the Armijo loss trials and the per-row plug-in
-   `int h phi (Q* - m) da` (an `(n, p)` array) are accumulated block by block; each Newton step of
-   the logit projection is one sweep. `msm_coefficients` (`inference/influence.py:4370-4420`)
-   reads the accumulated `M` and the `(n, p)` per-row integral instead of full arrays; strata use
-   the same accumulation per stratum block. The fine rule's projection is a second accumulation on
-   the same sweep (its weights), giving `quadrature_shift`.
-6. **Every other reader of the node arrays** moves to the lazy form: the pre-learner stratum rank
-   check (`_strata.py:493`) and `tmle.py:6886` accumulate the Gram over blocks; the constant-cell
-   signature (`tmle.py:9576-9580`) is computed per block and combined (a hash per row over blocks,
-   not an `(n, K p)` matrix); `base.py:1545` (`_is_intercept`) and `targets/base.py:595`
-   (`msm_design`) read the first block; `msm.subset` / the `index` path (`tmle.py:8686`) subset the
-   frame and the observed arrays; `NuisanceEstimates.arms` (`_nuisance.py:959`) returns no per-node
-   arms for a continuous MSM and its readers (per-arm diagnostics, support, the saved result) say
-   so. `refute.py:3505` and the replay (step 8) build the lazy form.
-7. **Shift policy.** `quadrature_shift` = the largest coefficient change between the coarse and
+   Gauss-Legendre rule with `nodes_per_piece` nodes, default 4. The dose curve keeps 8; the MSM
+   carries the nodes as arms, so `K` sets its memory, and the measured GL4 error on an exp-linear
+   piece (relative 5e-10, 4e-7, 6e-5 at log-density changes of 1, 2.3, 4.6 across a piece) shows 4
+   is enough for the density part; for a learner with steps in `a` the error is `O(1/nodes)`
+   under either, and the doubling check is the guard. After the density fit, assert that
+   `density.edges` within `[d_1, d_K]` are among the breaks. A shared helper in
+   `dose_response.py`, `composite_rule(lower, upper, breaks, nodes)`, is factored out of
+   `DoseResponse.quadrature`; the dose curve's numbers stay bit-identical (tested), and the
+   refactor is declared in `tests/canonical/provenance-revisions.md`.
+2. **`MSMSet.evaluate`** evaluates the design and weight at the rule's nodes: `weights` = `h x GL
+   mass`, `clever_weights` = `h`, `dose_values` = the nodes. The observed-dose arrays are
+   unchanged. The fine rule's nodes (`2 x nodes_per_piece` per piece) are further arms with
+   quadrature weight 0 in the coarse projection. Zero-weight arms are inert in the projection, the
+   Gram, the score scale, the rank check and the constant-cell loop, and an arm covariate only
+   moves predictions (review 2: `msm.py:1342-1346, 1473`, `submodel.py:203-209`), so the fine
+   nodes follow exactly the coarse fit's path under every solver and scheme. Positivity is checked
+   at every node of both rules with `h` (`targeting.py:460`), so the fine nodes are checked for
+   support too. After targeting, the plug-in projection is solved again on the fine rule's weights.
+3. **Shift policy.** `quadrature_shift` = the largest coefficient change between the coarse and
    fine rules over its SE, recorded on the MSM record. Above 0.05 SE: a note in
    `result.warnings`, a `DataWarning`, and the coefficients' intervals lose `supported` (reason
    names the shift). No refusal; the fine-rule estimate is recorded alongside.
-8. **Simulated-confounding replay.** The functional is the integral in every cell, whatever rule
+4. **Simulated-confounding replay.** The functional is the integral in every cell, whatever rule
    computes it. Each replay cell builds its own rule from its own data (its density edges and
-   centres plus the grid), exactly as a fresh fit does, so the edge assertion and remainder part
-   (ii) hold in every cell. A known design is re-evaluated in the cell, not frozen: the continuous
-   path no longer uses `_FrozenDoseFunction`, and `_freeze_msm` compares the declaration (the
-   `MSM` and the rule settings) rather than arrays. The replay records its own doubling check.
-9. **Memory guard.** A measured model in the form of `node_memory`: held predictions `K n 8`, plus
-   the larger of the outcome stage and the targeting/projection stage (one node block's
-   `(n, k, p)` design, its density and `Q*`, the `(n, p)` per-row integral and observed-dose
-   arrays per stratum cell). Fitted on the new pass, with measured peaks within 0.7 to 1.0 of the
-   model as the acceptance band (as for X106 D3). Refuse before any learner above
-   `max_memory_bytes` or the 4 GiB default, naming `nodes_per_piece` and `density_bins`;
-   `planned_fits` raises the same refusal. The saved MSM record holds the rule and the
-   coefficients, not node predictions; artifact size does not grow with `K` (tested).
-10. `nodes_per_piece` is a keyword of `MSM.linear` and `MSM` (a quadrature setting, not part of
+   centres plus the grid), as a fresh fit does, so the edge assertion and remainder part (ii) hold
+   in every cell. A known design is re-evaluated at the cell's nodes rather than looked up in
+   `model.doses`. The baseline-rows guard of `_FrozenDoseFunction` (`_BaselineRows.check_data`,
+   `check_frame`, `_simulated_confounding_fixed.py:120-137, 159-163`) is kept as an explicit
+   baseline fingerprint check on the continuous path, and `_freeze_msm`'s per-draw consistency
+   check (`:316-346`) compares the declaration, the rule settings and the observed-dose arrays
+   (node arrays differ per cell by design). The replay records its own doubling check.
+5. **Memory guard.** The arm path holds `(n, K)` arrays per arm quantity and an `(n, K, p)`
+   design, `K` = coarse plus fine nodes. A measured model in the form of `node_memory`, fitted on
+   this path (measured peaks within 0.7 to 1.0 of the model as the acceptance band), refuses
+   before any learner above `max_memory_bytes` or the 4 GiB default, naming `nodes_per_piece`,
+   `density_bins` and the part B limit; `planned_fits` raises the same refusal. Review 1 measured
+   `K` about 360-512 at 8 nodes per piece for n = 2,000-8,000, so about 180-260 coarse plus twice
+   that fine at 4: the calibration family (n up to 8,000) fits well inside the budget. Large-n fits
+   that run today on a short grid refuse until part B; the PR and the docs say so. The saved result
+   keeps what retarget, `truncation_curve`, `score_check`, bootstrap and the sensitivity sweeps need
+   (as today); its size grows with `K`, stated in the docs.
+6. `nodes_per_piece` is a keyword of `MSM.linear` and `MSM` (a quadrature setting, not part of
    the estimand), default 4.
 
-## Tests (fast tier)
+## Part B (PR 2: tiling for scale), requirements recorded now
+
+Part B gets its own plan revision and review before implementation, and must equal part A bit
+for bit on fixed fits (the strongest test of its replay). Requirements from reviews 2 and 3:
+
+- The nodes leave the arm path: a lazy continuous `MSMSet` (declaration, rule, frame,
+  observed-dose arrays), node blocks evaluated per node on the whole frame (user design functions
+  and `_BaselineRows.check_frame` unchanged), `MSM.linear` in closed form; predictions through
+  `dose_nodes` / `NodePredictions` / `_node_pass`, removing the per-dose `counterfactual` dict
+  (`_nuisance.py:3173`).
+- Targeting solves on the observed doses and replays at the nodes: record each outer iteration's
+  converged inner-Newton `step` (`iterative.py:688-697`) and replay elementwise with the shrink,
+  exactly as `apply_logistic` does; `_solve_linear` replays its single unshrunk step. A stratified
+  MSM is one solve over the block-stacked covariate (`tmle.py:8023-8081`); its replay uses the
+  stratified node covariate `I(S=s) H / P(S=s)` per block.
+- Each solver and scheme is replayed or refused before any learner, by its real keyword:
+  `targeting_scheme="fold"` (a step sequence per fold, replayed on that fold's rows), `one_step`
+  (up to 20,000 accepted steps: refuse, or replay every accepted step with the cost budgeted),
+  `step_bound=`, `stopping=` and `iterate="best"` (same map through `apply_logistic`, so a prefix
+  replay is exact), `target_weights=True` (refuse; today it fails after the learners).
+- Readers to move to the lazy form: the rank check (`_strata.py:493`), `tmle.py:6886`,
+  `TargetContext.msm_design/msm_weights` and `msm_coefficients` (`targets/base.py:480-481,
+  595-605`, built at `tmle.py:8730-8731`), per-stratum estimates (`tmle.py:8935-8960`),
+  `_arms_read_by_code` (`tmle.py:8776`), the constant-cell signature and loop
+  (`tmle.py:9576-9580, 9606`: define a constant cell on a continuous dose or return an empty set,
+  tested), `base.py:1545`, `msm.subset` (`tmle.py:8686, 8907`), `NuisanceEstimates.arms`
+  (`_nuisance.py:959`), `refute.py:3505` and `refute.py:1688` (keep `dose_values` truthy);
+  `omitted_variable.py:2741, 4399` and `missingness.py:1126` are unreachable (refused upstream),
+  with tests showing so.
+- Post-fit surfaces (retarget `tmle.py:7282`, `truncation_curve`, `score_check`, bootstrap,
+  sensitivity sweeps, the round trip in `tests/e2e/test_stratified_alternating.py:91-117`): keep
+  `NodePredictions` in the artifact (size `K n 8`) or refuse on a loaded result with a named
+  `Refusal`; part B's plan chooses.
+- A memory model measured on the tiled pass, as `node_memory` was.
+
+## Tests (fast tier, part A)
 
 - **Exact identity, nonzero witness.** On law-weighted rows of a finite exact law with a
   piecewise-constant dose density (the law family of
@@ -151,7 +161,9 @@ acts on the label.
     rule is exact, so the targeted fit equals the integral truth to `1e-10`.
   - Logistic fluctuation, and the log and logit links: `Q*` is not polynomial, so the truth is
     computed on the law rows with a 64-node rule per piece (as `_exact_rows` does), and the
-    tolerance is 10 times the measured gap between the fit's rule and that rule on the same `Q*`.
+    tolerance is `max(10 x gap, 1e-12)`, `gap` the measured difference between the fit's rule and
+    that rule on the same `Q*`. This check is near a tautology for the estimate; its power comes
+    from the mutations below, each of which must miss by far more.
   - Each case asserts the untargeted fit misses by more than 100 times its tolerance.
 - **Gateaux oracle.** Complex-step derivative of the integral functional along `W`, `A | W` and
   `Y | A, W` scores of the same law, on a nonlinear `theta(a)`: matches the **reported** IC; the
@@ -160,25 +172,22 @@ acts on the label.
 - **Deliberate mutations**, each must miss the exact identity by more than 100 times its
   tolerance: trapezoid weights on the grid (today's code); a rule without the density breaks; the
   GL mass multiplied into the node covariate; dropping the observed-dose indicator
-  `1{A in [d_1, d_K]}`; replaying the node update without the per-step shrink.
-- **Replay equals the arm update.** On a small fit (`K` about 20), materialise the nodes as
-  `Submodel` arms through the existing solver in the test and compare with the replay: equal to
-  `1e-12`, on a law where the shrink binds (predictions within `alpha` of 0 or 1 at some nodes)
-  and with strata (the nested fluctuation).
+  `1{A in [d_1, d_K]}`.
 - **Implementation-level witness.** On the probe law at finite n: the estimate equals a 64-node
-  per-piece integral of the same targeted predictions (`Q*` at arbitrary doses from the learner
-  and the replay) within a tolerance measured on that law, and differs from their trapezoid on the
+  per-piece integral of the same targeted predictions (`Q*` at those doses from extra
+  zero-weight arms of the same fit) within a tolerance measured on that law, and differs from their trapezoid on the
   grid by more than 50 times that tolerance.
 - **Shift check.** Fires (warning, label withheld) with a step-in-`a` outcome learner or
   `nodes_per_piece=2` on an oscillating `Q`; does not fire on a smooth `Q`.
-- **Refused solvers**: bounded, ruled, best-iterate and `target_weights=True` refuse for a
-  continuous MSM before any learner; `planned_fits` raises the same.
+- **Fine nodes ride along**: on a fixed fit, removing the fine arms leaves the coarse estimate,
+  IC and fluctuation path bit-identical, under the default solver, `targeting_scheme="fold"` and
+  `one_step`.
 - **Edges are breaks**: after the fit, `density.edges` in range are among the rule's breaks; a
   replay cell with moved doses builds its own rule (edges asserted there too).
 - **Dose curve unchanged** by the helper refactor: bit-identical estimates on a fixed fit.
-- **Memory**: the guard refuses before any learner; a measured peak lies within the model's band
-  at two sizes; the saved artifact's size does not grow with `K`; no array of shape `(n, K, p)`
-  is built (a block-size probe).
+- **Memory**: the guard refuses before any learner (and in `planned_fits`); a measured peak lies
+  within the model's band at two sizes.
+- **Replay guard**: a simulated-confounding replay on different baseline rows is refused.
 - **Changed tests**, each listed in the PR: `test_continuous_msm.py` (integration-measure
   round trip), `test_stratified_continuous_msm_exact.py`, `test_simulated_confounding_msm.py`
   (continuous cases and `_DOSES`, including
@@ -190,7 +199,7 @@ acts on the label.
   `test_treatment_covariates.py`, `test_outcome_by_arm.py`. New modules join `tests/tiers.py`
   and `tests/docs_map.py`.
 
- Studies
+## Studies
 
 - **Law truths move.** `tests/studies/stratified_alternating_law.py` (`quadrature()`,
   `l2_beta`, `l2_efficiency_sd`) uses trapezoid weights. The identity truths do not change (that
@@ -221,15 +230,17 @@ acts on the label.
 `docs/user-guide/estimands.md:218-224` (end doses weighted by halves), the `MSM` and
 `MSM.linear` docstrings (`doses` as range and breakpoints, kinks among `doses=`,
 `nodes_per_piece`, at least two doses, the stronger positivity, the smoothness condition and
-the shift check), and the evidence page's dose rows after regeneration.
+the shift check, the memory refusal and its large-n limit until part B, the artifact size), and
+the evidence page's dose rows after regeneration.
 
-## Settled questions (plan reviews 1 and 2)
+## Settled questions (plan reviews 1 to 3)
 
 1. The integral is the estimand. The grid sum is not pathwise differentiable, so a grid with a
    refusal would leave nothing to estimate.
 2. The doubling check does not refuse; above 0.05 SE it warns and withholds `supported`.
 3. The observed and node terms already read the same density (`density_at`, cached knots); the
    tiled pass keeps the node read on that path.
-4. The nodes leave the arm-indexed path (memory); the node update is an elementwise replay of the
-   solver's recorded steps, exact for the solvers it covers; the others refuse.
-5. A replay cell builds its own rule; the functional is the integral in every cell.
+4. Split: part A fixes the estimand on the arm path (statistically complete; every surface keeps
+   working); part B tiles it for scale and must equal part A bit for bit.
+5. A replay cell builds its own rule; the functional is the integral in every cell; the baseline
+   guard stays.
