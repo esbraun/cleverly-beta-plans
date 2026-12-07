@@ -1,0 +1,21 @@
+{
+ "cell_id": "X175-R0-calibration-k1",
+ "status": "memory_budget",
+ "last_stage": "fit0",
+ "elapsed": 464.2106018066406,
+ "peak_rss": 14077124608,
+ "unfinished_fits": [
+  {
+   "stage": "fit0",
+   "seconds_so_far": 448.6107292175293,
+   "censored": true
+  }
+ ],
+ "design_bytes": 284800000,
+ "stage_peaks": {
+  "import": 250540032,
+  "data": 669843456,
+  "build": 1278775296,
+  "fit0": 14077124608
+ }
+}

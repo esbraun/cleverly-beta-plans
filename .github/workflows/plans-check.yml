@@ -15,6 +15,13 @@ on:
 permissions:
   contents: read
 
+# One run per branch: a new push cancels the queued or running check of the commit it replaces.
+# Both repositories share one account's job pool, so superseded checks would otherwise wait in
+# line behind cleverly-tmle CI and hold up the check that matters.
+concurrency:
+  group: plans-check-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   plans-check:
     runs-on: ubuntu-latest
