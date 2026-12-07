@@ -1,0 +1,1 @@
+{"cell_id": "X156-pilot-den", "route": "../../rows/X156/probes/mtp_routes.py:build", "data": {"family": "point", "n": 10000, "p": 100, "treatment": "continuous", "outcome": "binary"}, "learner": "L0", "repeats": 1, "route_options": {"ratio": "density"}, "wall_budget_s": 1800}
