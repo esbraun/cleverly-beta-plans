@@ -1,6 +1,0 @@
-share A=5: 0.7345  mean true P(A=5): 0.7304368717241837
-logistic atoms (0.0, 5.0) mean p_k: [0.734 0.266] corr(p[A=5], true): -0.991
-SL clf atoms (0.0, 5.0) mean p_k: [0.734 0.266] corr(p[A=5], true): -0.991
-mixed: mean p_k [0.192 0.527] observed shares [np.float64(0.192), np.float64(0.528)]
-unit [1,2]: mean [0.779 0.221] share label 2 0.779
-control [0,2]: mean [0.221 0.779] share label 2 0.779

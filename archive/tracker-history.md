@@ -460,6 +460,26 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X146 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 127 | X146 Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | DONE (fixes #1006, #1008, #1018; F7 via #1015; C4, C5 pass) | none | none |
+
+| wave | rows |
+| ---: | --- |
+| 1 | X146 learners, X147 study API and data, X148 results and saved artifacts, X149 inference, X150 point TMLE, X163 LTMLE, X168 discrete survival, X172 refutation (row-set and noise), X182 catalog and label cross-check |
+
+### X145 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 126 | X145 Audit harness, composition fuzzer and support cross-check (adversarial audit, wave 0) | tools merged (#1387, #1389); fuzz run done, observations routed; `rows/X145/progress.md` | none | merge fuzzer hardening; close |
+
+| wave | rows |
+| ---: | --- |
+| 0 | X145 harness, composition fuzzer, support cross-check |
+
 ### X130 (closed 2026-12-04)
 
 | order | row | status | owner | next step |
@@ -1309,3 +1329,37 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-11-14 04:3x: Eric removed the roadmap items that only extend non-TMLE estimators: X71, X72, X73, X74, F35, F36 (thread "Pick next roadmap rows to open"; cleverly-tmle roadmap PR). Their refusals redirect to LTMLE, SDR or IPSI.
 - 2026-11-14 08:1x: X11 PR 1 (j3, k2) merged as cleverly-tmle #654 (main cfe5678c); PR 2 (f3) implementation reviewed (no blockers), fixes applied; the known-g weighting defect went to Fix-16.
 - 2026-11-14 15:1x: X11 (j3), (k2), (f3) done: #654 and #665 merged (main fe2f8a59); study learned-rule-optimal-compositions passed and registered as rows T57. Row 63 stays open, unclaimed, as the home of rows/X11/ for the remaining parts.
+- 2026-11-26 05:xx: stale-branch cleanup (thread "Clean up stale branches", Eric 04:19Z, "regular, not ad hoc"): weekly `branch-hygiene` workflow and `tools/branches.py`; rules in `guide/process.md` "Branches".
+- 2026-11-28 06:1x: branch cleanup, part 2 (local thread "Clean up stale git branches", Eric 05:27Z, "a process other agents can pick up"): `tools/branches.py` also deletes branches whose changed files all read the same on main and honors cleverly-tmle `.github/branch-keep.txt`; cleverly-tmle `docs/development/pull-requests.md` gets a "Branches" section; `TMLE_BRANCH_TOKEN` is still unset, so the weekly job only lists cleverly-tmle. One-time sweep (Eric 06:10Z): 68 finished or stale cleverly-tmle branches deleted, each archived at `refs/archive/branches/<branch>/20261128`; 46 kept.
+
+## Log lines of open rows moved for TRACKER space (2026-12-07)
+
+- 2026-11-23 19:xx: Eric (weekly hygiene thread): X94 gets a roadmap item at tier 5, rank 19c after X99 (cleverly-tmle roadmap PR); end-to-end release permission is now standing (`guide/decisions.md`).
+- 2026-11-25 18:2x: X126 (readings of Díaz arXiv:2610.09234 and Susmann et al. arXiv:2509.26554) parked at Eric's request: not a roadmap item, not in the priority tiers; pick-up notes `rows/X126/scope.md`.
+- 2026-11-28 02:xx: tracker brought up to date after a branch sweep of both repos (thread "Review status and pick up work"): X54, P1 (but 4b), X106 (but the D follow-up), X121 (but b2) and X122 (but a) state from merged PRs; X6 and X54 progress copied from their plans branches; band wave 2 line closed (#629); queue items 54 and 61 done, items 62 to 66 added from the rows' progress files.
+- 2026-11-28 06:2x: X11 (f4), (j4), (n2) claimed by cloud thread "Deliver X11 learned-rule extensions" (Eric 06:15Z, via the coordinator); planning.
+- 2026-11-29 04:1x: X2 claimed (row 104) by cloud thread "Deliver X2 roadmap row"; source audit next.
+- 2026-11-29 04:2x: X2 cloud source audit written; blocked sources sent to the local research thread; plan rev 1 next.
+- 2026-11-29 05:2x: X2 local sources merged (plans #979); plan rev 1 written (replicated influence-curve variance, full refit refused); plan review next.
+- 2026-11-29 05:4x: X2 plan review 1: amend then implement (2 blockers: df rule under recalibrated replicates, PSU groups from zero patterns; 6 majors incl. ship the GLM full-refit route per the X54 jackknife precedent); remediation next.
+- 2026-11-29 06:xx: X2 plan rev 2 adopts all 17 review-1 findings (full GLM refit now ships opt-in; new S1 and S2 laws); repeat review next.
+- 2026-11-29 07:0x: X6 item 62 passed (12/12 gated rows); its red accounting row was a harness defect. Registration in review.
+- 2026-11-29 09:2x: X6 bootstrap registration merged as cleverly-tmle #891 (main 8e7ce69d): `continuous-survival-bootstrap` registered, queue item 62 done; X116 W1 delivered.
+- 2026-11-29 06:xx: X2 repeat review 2: amend then implement (1 blocker: df under PSU-level calibration; 3 majors); plan rev 3 adopts all; repeat review 3 next.
+- 2026-11-29 17:5x: X2 repeat review 3: amend then implement (1 blocker: refit route must keep the measured small-J jackknife refusal; 1 major: refusal gate); plan rev 4 adopts all; narrow review 4 next.
+- 2026-11-29 18:1x: X2 review 4: amend then implement (1 major: refit floor must read each estimate's df); plan rev 5 adopts all; narrow review 5 next.
+- 2026-11-29 18:3x: X2 review 5: minors only; plan rev 6 folds them in; plan review done, implementation of PR 1 next.
+- 2026-11-29 18:4x: X11 (n2) done: PR 2 limits and `learned-rule-ovb-limits` registration merged as cleverly-tmle #894, PR 3 benchmarks as #904 (which also fixed two failures red on main: the X75 tilt table and the #905 tier list). Row 63 holds only the blocked (b2).
+- 2026-11-29 21:xx: X2 PR 1 code pushed to cleverly-tmle `claude/project-thread-xe2yph` @ 65fd7a8dc; implementation review next.
+- 2026-11-29 22:xx: X2 implementation review 1 (2 blockers, 4 majors) remediated @ 30e6cdeca; repeat review next.
+- 2026-11-29 23:0x: X54 reopened as row 109 for part (l) (parts (j), (k) closed: cleverly-tmle #921, plans #1077); plan next.
+- 2026-11-30 01:3x: X131, X132 and X133 opened as rows 112 to 114 from the X130 survey (`guide/learner-assessment/survey.md`), at Eric's ask for rows of nuisance-validation tools.
+- 2026-11-30 01:5x: X130 plan rev 7 remediates Opus plan review 6; X131 to X133 scopes remediate split review 3.
+- 2026-11-30 01:2x: X6 plan rev 8 (nuisance rule); #897 merged.
+- 2026-11-30 03:2x: X11 row 63 split: (b2)(1) stays row 63 (declared run of `learned-regimen-ltmle-three-node` since 00:55Z after plan rev 9 and two study design reviews, plans #1098); (b2)(2) becomes row 63b, blocked on a source audit.
+- 2026-11-30 12:xx: X99 implementation review 2 (0 blockers, 4 majors) remediated @ df989d8a; plan rev 6.3 records the PR 2 test layout, the shipped Markov window's M16 numbers and the fold-own scaling range. Main's cache-budget census failure (learners/library.py, from #935) reported to the coordinator for X94.
+- 2026-12-01 13:5x: X6 item 63 registered (cleverly-tmle #966); PR F (item 64) open as #967.
+- 2026-12-01 15:5x: X6 PR F merged as cleverly-tmle #967 (item 64 registered); X6 left with (a2) only.
+- 2026-12-02 01:1x: Eric approved the X131 to X133 split; rows 112 to 114 claimed (progress files made) and queued at features rank 19d behind the open rows.
+- 2026-12-02 10:4x: X6 (a2) picked up by cloud thread "Continue X6 part (a2)" (h3vi15); candidate found on committed fits, plan `rows/X6/plan-a2.md` rev 1 written; plan review next.
+- 2026-12-02 13:0x: X131 picked up by thread "Add survival nuisance calibration (X131)" (p97afc); Part A plan rev 1 written; plan review next.

@@ -431,6 +431,11 @@ class _InstrumentedBase(BaseEstimator):
 
     def _fit(self, X: Any, y: Any, **kwargs: Any) -> Any:
         self.estimator_ = clone(self.estimator)
+        # The wrapper's signature copies a pipeline's final-step keywords, so the library passes
+        # them unqualified (it qualifies only for a bare Pipeline); route them to that step here.
+        steps = getattr(self.estimator_, "steps", None)
+        if steps and kwargs:
+            kwargs = {f"{steps[-1][0]}__{k}": v for k, v in kwargs.items()}
         _timed("fit", self, lambda: self.estimator_.fit(X, y, **kwargs), X)
         for attribute in ("classes_", "n_features_in_", "feature_names_in_"):
             if hasattr(self.estimator_, attribute):
