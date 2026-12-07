@@ -30,6 +30,19 @@ The design (X, 100k x 355 float64) is 0.28 GB; every peak is within 0.7 GB (2.5 
 its baseline. `planned_fits` is exact where it says so; on two-phase it reports an upper bound
 (`exact=False`), and the counted fits fall inside it.
 
+## Replicate refit route at R0 (findings review 1)
+
+`rows/X151/review-probes/refit.py 100000 100 100`: JK1 with 100 PSUs and 100 replicate columns,
+p = 100, in sample, GLM learners (linear outcome by arm, logistic treatment), cleverly-tmle
+`7fec4e78`, one run, not a warm median. `replicate_variance="refit"`: 122.9 s wall, peak RSS
+1.05 GB for the process (linearized and refit runs together), `planned_fits` "at most 303", SE
+0.00652 against 0.00649 linearized. Pass: no threshold near; the refit route costs about one point
+fit per replicate column, as planned.
+
+The BRR R0 cell in the table above is cross-fitted with `strata=`, so it ran on 2 PSU-balanced
+folds rather than the default (X151-F9); its 2.3 s and 6 fits are those of a 2-fold fit, not
+comparable to the 10-fold cells.
+
 ## Ladders (L0, overhead exponent, wall minus learner)
 
 | design | n slope 10k to 300k (largest rung) | p slope 20 to 300 (largest rung) | peak at n = 300k |

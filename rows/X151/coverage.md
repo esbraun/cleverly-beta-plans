@@ -31,7 +31,7 @@ Probe outputs are in [probes/out/](probes/out/), rerun on a clean `7fec4e78` wor
 | Weights: concentrated warning and Kish n (W5) | pass (p03 f) at Kish n 20; Kish n below 3 crashes: X150-F2 (X147-F6 row 2), not refiled |
 | Clusters: in-sample psi unchanged by `cluster=` (K3) | pass, exact (p06: 0.0) |
 | Clusters: variance at unequal sizes, dominant cluster (K1, K4) | [X151-F1](../../external-review/library-audit-2026-12-06/findings/X151-F1.md) (blocker, declared study S1) |
-| Clusters: small-n and 40-cluster conservatism | [X151-F3](../../external-review/library-audit-2026-12-06/findings/X151-F3.md), [X151-F6](../../external-review/library-audit-2026-12-06/findings/X151-F6.md) (minor) |
+| Clusters: small-n and 40-cluster conservatism | [X151-F3](../../external-review/library-audit-2026-12-06/findings/X151-F3.md) (minor); [X151-F6](../../external-review/library-audit-2026-12-06/findings/X151-F6.md) (blocker since findings review 1: `ct_equal40` EY0 covers 0.925 (0.914, 0.936) on a wide SE) |
 | Clusters: clustered ATT; row-sparse arm | [X151-F4](../../external-review/library-audit-2026-12-06/findings/X151-F4.md) (major), [X151-F5](../../external-review/library-audit-2026-12-06/findings/X151-F5.md) (blocker) |
 | Two-phase: curve nonzero off phase two; SE^2 = Var_n(IC)/n (P2) | pass, exact (p04): every off-phase-two row nonzero; SE^2 equals Var_n(IC)/n to print precision, declared and fitted, in sample and cross-fitted |
 | Two-phase: `extra["two_phase"]` keys (P3) | pass (p04): counts, route, bounds, bound share, tilt steps and scores, basis, R^2, first pass |
@@ -46,7 +46,9 @@ Probe outputs are in [probes/out/](probes/out/), rerun on a clean `7fec4e78` wor
 | Known-truth ATE, ATT, ATC under case-control and two-phase (Monte Carlo smoke, k = 3) | pass (p11, 10 seeds of 20,000): mean z between -0.02 and +0.29, no \|z\| above 1.96; no alarm |
 | TMLE against one-step ladder | not applicable here: X145's ladder is per estimator (X150); the design curves are checked exactly above |
 | Path agreement: in sample against cross-fitted, declared against fitted pi | pass (p01, p04): numbers move only by the split; labels as T1 below |
-| Path agreement: `n_jobs`, `keep_learners`, `max_memory_bytes` on these designs | not probed: the design code adds no parallel or chunked path of its own (X146, X150, X163 own those knobs); `save()`/`load()` is X148 |
+| Path agreement: `n_jobs` 1 against 4 | pass, bit-identical: two-phase declared and fitted, JK1 refit and linearized (findings review 1) |
+| Path agreement: `keep_learners=True` | [X151-F11](../../external-review/library-audit-2026-12-06/findings/X151-F11.md) (major): two-phase and case-control raise `KeepingError`; every JK1 refit fails and the interval is withheld. The earlier "no parallel or chunked path" reasoning missed that the design code fits copies of the estimator |
+| Path agreement: `max_memory_bytes=` | refused on every point `TMLE`, not specific to these designs: for X150; `save()`/`load()` is X148 |
 | Nonzero witness | pass: two-phase curve nonzero off phase two (p04); case-control within-stratum centring is visible (stored stratum means 2e-16, p05); `prevalence_se` moves the SE (p04, p05); a raising `sampling_learner` (p01) witnesses that no learner replaces a declared design |
 
 ## C3 Input edge cases
@@ -59,6 +61,8 @@ All from p08 unless noted.
 | Weights integer, boolean, 1e-300, 1e300 | pass: identical fit (scale invariance) |
 | Weights stored as text | [X151-F7](../../external-review/library-audit-2026-12-06/findings/X151-F7.md): numeric text cast silently; `"1,200"` raw `ValueError` (p12, p13, p15) |
 | Weights concentrated to Kish n below 3 | X150-F2 / X147-F6 (raw `g_bounds='auto'` error) |
+| Two-phase with non-constant user `weights=` | [X151-F12](../../external-review/library-audit-2026-12-06/findings/X151-F12.md) (blocker pending X182): reads `supported` on `T-two-phase-tmle` with no weighted arm; no wrong number in a 150-replicate smoke |
+| Two-phase: declared pi below `sampling_bounds`; declared pi = 1 outside `certain=` | [X151-F13](../../external-review/library-audit-2026-12-06/findings/X151-F13.md) (minor): clipped silently; the pi = 1 refusal speaks of a fitted probability |
 | Clusters: one cluster | pass: `DataError` "identifies a single cluster" |
 | Clusters: two clusters (boolean id) | pass: no interval, `CapabilityError` on `.std_error` as documented (K2) |
 | Clusters: all singletons | fits; label `experimental` in sample (see C5 note on in-sample clusters at 40 or more) |
@@ -95,7 +99,7 @@ All from p08 unless noted.
 | Case-control: exact prevalence supported in sample, `prevalence_se` above 0 experimental (Q4) | pass (p04) |
 | Replicates: T59 rows (R4) | pass (p02, p09): continuous outcome in sample BRR `supported`; binary `experimental` "differing on outcome"; JK1 `experimental` |
 | Few-cluster floors (K2): J = 2 no interval; 3 and 4 `few_cluster_plugin`; 9, 10, 39 `supported` on t(J-2) | pass (p06, p07), in sample and cross-fitted |
-| Labels under a dominant cluster, an ATT, a sparse arm | X151-F1, X151-F4, X151-F5 |
+| Labels under a dominant cluster, an ATT, a sparse arm, user weights on two-phase | X151-F1, X151-F4, X151-F5, X151-F12 |
 | In-sample clustered fit at 40 or more clusters | information, not filed: reads `experimental` ("no registered study ... differing on dependence") while 39 clusters read `supported` (`T11.in_sample`), because no in-sample row covers clusters at the normal reference (T09, T10 are stacked); honest but not monotone in J. Same for an in-sample clustered fit with non-constant weights. For X182 (support rows) to judge |
 | Summary text against the label | pass (p07): reason and limits name the row and its cluster-size limit |
 
@@ -110,7 +114,7 @@ p = 100; evidence in [`rows/X136/audit-evidence-X151.md`](../X136/audit-evidence
 | Peak memory | pass: within 0.7 GB (2.5 designs) of baseline at R0; 1.8 GB above baseline at n = 300k |
 | `planned_fits` against counted fits | pass: exact on weights, cluster, case-control, replicates; two-phase an upper bound (`exact=False`) that holds (60 of 70, 70 of 80) |
 | n and p exponents (cluster, JK1, two-phase fitted, weights) | pass: n slopes 1.15 to 1.25, p slopes 0.98 to 1.10 (largest rungs up to 1.37), under 1.3 and 1.5; the 100k and 300k rungs of weights and two-phase ran LOADED, so they are upper bounds and wait for a retime on a quiet machine |
-| Replicate variance at R0 (R5, roster focus) | pass: linearized BRR 2.3 s, JK1 7.0 s, no refit |
+| Replicate variance at R0 (R5, roster focus) | pass: linearized BRR 2.3 s (2 folds, X151-F9), JK1 7.0 s, no refit; refit route (JK1, 100 PSUs, in sample, GLM) 122.9 s, peak RSS 1.05 GB, `planned_fits` at most 303 (findings review 1) |
 | R1 (CatBoost) | not run: the design overhead is a few seconds against CatBoost's learner time; X136 holds the point route's R1 |
 
 ## C7 API consistency

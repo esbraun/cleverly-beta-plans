@@ -69,3 +69,13 @@ Root-cause lines checked (`inference/cluster.py:136-166`, `two_phase.py:110-113,
 ## Verdict
 
 **Not clean.** R1 (major) and R2 (blocker by the scale, pending X182 on the weights axis) need fix-table entries; R3 joins the minors PR; R4 needs F5/F6 aligned; R5 is bookkeeping. Review 2 checks only R1/R2's filings and the F5/F6 alignment.
+
+## Remediation (2026-12-07)
+
+| finding | what was done |
+| --- | --- |
+| R1 | Filed [X151-F11](../../external-review/library-audit-2026-12-06/findings/X151-F11.md) (major, crash), `keep.py` rerun at `7fec4e78`, root cause `two_phase.py:1164, 1602, 1679, 1974-1976`, `tmle.py:4712-4727` against `:4634`, guard `learners/_keeping.py:314-318`; TRACKER fix table rank 5, owner X151, closes on bit-identical regression tests merged. Coverage C2 row replaced. |
+| R2 | Filed [X151-F12](../../external-review/library-audit-2026-12-06/findings/X151-F12.md) (blocker by the scale's "`supported` with no registered evidence", class label), `tpw.py` rerun; becomes a docs item if X182 rules weights are not an evidence axis. TRACKER rank 3c, owner X151, depends on X182's ruling. Coverage C3 and C5 rows added. |
+| R3 | Filed [X151-F13](../../external-review/library-audit-2026-12-06/findings/X151-F13.md) (minor, api), `two_phase.py:1659-1660`, `:843-844`, `:188-191`; minors PR. |
+| R4 | One coverage bar stated in F5 and F6: a `supported` interval fails when, in a declared study, the lower end of its exact 99% coverage interval is below the 0.92 floor of `guide/studies.md`, whatever the SE ratio. F5 stays blocker (`mix6` ATE, EY1, EY0 lower ends 0.902, 0.907, 0.919); F6 raised to blocker on `ct_equal40` EY0 (0.914) alone, EY1 (0.921) reading conservative; F6 joins TRACKER row 1b. F5's root cause moved to the point influence-curve variance at high-leverage rows (X150's `tmle.py`, `targets/builtin.py`); new probe `probes/p16_mix6_warnings.py`: a `PositivityWarning` on `g_n` truncation fires in 11 of 20 `mix6` draws, no concentrated-weight warning; both findings note that D2 measures their cells at R = 4,000. F5 and F6 also note that D1's cells request `att` and so store `experimental`; the request without `att` reads `supported` (checked). |
+| R5 | `promises.md`: a verdict column on every promise, status complete. Classes: F3 `correctness`, F4 `correctness, label, docs`, F5 and F6 `correctness, label`. `rows/X136/audit-evidence-X151.md`: refit-route section (122.9 s, 1.05 GB, at most 303 planned fits) and the BRR 2-fold note. `coverage.md`: `n_jobs` bit-identical, `keep_learners` to F11, `max_memory_bytes` to X150, weighted two-phase to F12, declared clip to F13, R5 refit cost. |
