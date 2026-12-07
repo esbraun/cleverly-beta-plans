@@ -19,7 +19,10 @@
   merges).
 - Running jobs: none outside this thread.
 - Open decisions: none.
-- Inbox: X182-F8 (in-sample clustered label not monotone at 40 clusters, from X151) filed
+- Inbox: X151-F12 (blocker: a two-phase or case-control fit with user weights keys as unweighted
+  and reads supported) taken from X151 on 2026-12-07, after #1010 merges; finding and repro on
+  plans branch claude/project-thread-04a0pn; change its fix-table owner to X182 when started.
+  X182-F8 (in-sample clustered label not monotone at 40 clusters, from X151) filed
   2026-12-07; triage after the label fixes. The in-sample case-control item from X145 is the B2 in-sample adaptive shortfall (not a
   wrong label); add a record note in the minors batch. The dose-curve support classification
   record (X145, confirmed by X148 on 2026-12-06) is X182's with X158.
