@@ -1,0 +1,237 @@
+effect 1.463, 95% CI [1.338, 1.588]
+                       Sensitivity analyses of the fit
+==============================================================================
+Checks run:      5                      Refits allowed:                     no
+Need attention:  0                      Re-estimates allowed:               no
+Not run:         5
+==============================================================================
+check                        result           finding
+------------------------------------------------------------------------------
+unmeasured confounding       done             Left-out variables with both
+                                              strengths at 0.509 could, at
+                                              worst, move the estimate to 0;
+                                              weaker ones, with both strengths
+                                              below 0.509, could not.
+robustness value             done             Left-out variables with both
+                                              strengths at 0.509 could, at
+                                              worst, move the estimate to 0;
+                                              weaker ones, with both strengths
+                                              below 0.509, could not.
+confounding bound inputs     done             see report.report('elements')
+covariate benchmark          on request       needs an explicit covariates
+                                              argument, which a combined
+                                              report has no basis to choose
+simulated confounder         on request       needs an explicit grid argument,
+                                              which a combined report has no
+                                              basis to choose
+confounding grid             done             see report.report('contour')
+E-value                      done             An unmeasured confounder would
+                                              need a risk ratio of 3.41 with
+                                              both the treatment and the
+                                              outcome, beyond the measured
+                                              covariates, to explain away the
+                                              estimate; 3.17 to move the
+                                              interval to the null.
+missing not at random        does not apply   the identified functional has no
+                                              observation mechanism:
+                                              missingness_tilt requires a fit
+                                              with missing outcomes
+missing-data tipping point   does not apply   the identified functional has no
+                                              observation mechanism:
+                                              missingness_tilt requires a fit
+                                              with missing outcomes
+worst-case bounds            on request       not run by default because it
+                                              refits the models
+==============================================================================
+Nothing failed or needs attention.
+Notes:
+[1] Suggested next steps: call result.sensitivity.benchmark() directly with
+    covariates; call result.sensitivity.simulated_confounding() directly with
+    grid; call result.sensitivity.marginal_bounds() directly, or pass
+    include_refits=True.
+[2] report.to_frame() lists every row with its detail, report.next_steps() the
+    suggested calls, and report.report(name) the full report of one check.
+                       Bounds under omitted confounding
+==============================================================================
+Question:   how far left-out            Outcome-side strength:    0.050 (cf_y)
+            confounders could move ate  Treatment-side strength:  0.050 (cf_d)
+Estimate:   ate = 1.463                 Largest shift:                   0.103
+Alignment:  1.000 (rho), worst case     Conclusion:           range excludes 0
+==============================================================================
+      estimate            range   95% one-sided limits
+------------------------------------------------------------------------------
+ate      1.463   [1.359, 1.566]         [1.254, 1.671]
+==============================================================================
+Robustness value
+            robustness value
+------------------------------------------------------------------------------
+estimate               0.509
+95% limit              0.480
+==============================================================================
+Left-out variables with both strengths at 0.509 could, at worst, move the
+estimate to 0; weaker ones, with both strengths below 0.509, could not.
+Notes:
+[1] The range is the estimate moved down and up by the largest bias that
+    variables the adjustment left out could, at worst, cause at the stated
+    strengths. cf_y is the share of the outcome variation left after
+    adjustment that they would explain, cf_d the share of the average squared
+    weight that only they would add, and rho how far their two effects line up
+    (one is the worst case). Each one-sided limit is a 95% confidence limit
+    for its own end of the range: the lower limit for the lower end, the upper
+    limit for the upper end.
+[2] The 95% limit robustness value (RVa) is the same strength for the 95%
+    one-sided limit nearest 0: below it, that limit stays on its side of 0.
+                    Benchmark against observed covariates
+==============================================================================
+Question:  how strong confounders like  Benchmark covariates:               W1
+           W1 would be                  Outcome-side strength:    0.995 (cf_y)
+Estimate:  ate = 1.463                  Treatment-side strength:  0.016 (cf_d)
+                                        Implied alignment:         0.931 (rho)
+==============================================================================
+With and without the benchmark covariates
+                                             with    without
+------------------------------------------------------------------------------
+estimate                                    1.463      1.699
+outcome variance left after adjustment      0.987      1.969
+average squared weight                      4.114      4.048
+==============================================================================
+Notes:
+[1] A common calibration (Chernozhukov et al.) takes these as the strengths
+    that left-out variables would have if leaving them out hurt the fit as
+    much as leaving out W1 does. Leaving those out moved the estimate by
+    +0.236. Pass this record as benchmark= to
+    result.sensitivity.omitted_confounding() for the range at these strengths.
+{'estimand': 'ate', 'covariates': 'W1', 'cf_y': 0.9954858069111009, 'cf_d': 0.016216757278414626, 'gain_y': 0.9954858069111012, 'gain_d': 0.01621675727841465, 'rho': 0.9308422493756253, 'delta_psi': 0.23640260616084352, 'psi_long': 1.4627498539014654, 'psi_short': 1.699152460062309}
+                       Bounds under omitted confounding
+==============================================================================
+Question:   how far left-out            Outcome-side strength:    0.995 (cf_y)
+            confounders could move ate  Treatment-side strength:  0.016 (cf_d)
+Estimate:   ate = 1.463                 Largest shift:                   0.258
+Alignment:  1.000 (rho), worst case     Conclusion:           range excludes 0
+==============================================================================
+      estimate            range   95% one-sided limits
+------------------------------------------------------------------------------
+ate      1.463   [1.205, 1.721]         [1.099, 1.827]
+==============================================================================
+Robustness value
+            robustness value
+------------------------------------------------------------------------------
+estimate               0.509
+95% limit              0.480
+==============================================================================
+Left-out variables with both strengths at 0.509 could, at worst, move the
+estimate to 0; weaker ones, with both strengths below 0.509, could not.
+Notes:
+[1] The range is the estimate moved down and up by the largest bias that
+    variables the adjustment left out could, at worst, cause at the stated
+    strengths. cf_y is the share of the outcome variation left after
+    adjustment that they would explain, cf_d the share of the average squared
+    weight that only they would add, and rho how far their two effects line up
+    (one is the worst case). Each one-sided limit is a 95% confidence limit
+    for its own end of the range: the lower limit for the lower end, the upper
+    limit for the upper end.
+[2] The 95% limit robustness value (RVa) is the same strength for the 95%
+    one-sided limit nearest 0: below it, that limit stays on its side of 0.
+                       Bounds under omitted confounding
+==============================================================================
+Question:   how far left-out            Outcome-side strength:    0.050 (cf_y)
+            confounders could move ate  Treatment-side strength:  0.050 (cf_d)
+Estimate:   ate = 1.463                 Largest shift:                   0.103
+Alignment:  1.000 (rho), worst case     Conclusion:           range excludes 0
+==============================================================================
+      estimate            range   95% one-sided limits
+------------------------------------------------------------------------------
+ate      1.463   [1.360, 1.566]         [1.255, 1.671]
+==============================================================================
+Robustness value
+            robustness value
+------------------------------------------------------------------------------
+estimate               0.510
+95% limit              0.482
+==============================================================================
+Left-out variables with both strengths at 0.510 could, at worst, move the
+estimate to 0; weaker ones, with both strengths below 0.510, could not.
+Notes:
+[1] The range is the estimate moved down and up by the largest bias that
+    variables the adjustment left out could, at worst, cause at the stated
+    strengths. cf_y is the share of the outcome variation left after
+    adjustment that they would explain, cf_d the share of the average squared
+    weight that only they would add, and rho how far their two effects line up
+    (one is the worst case). Each one-sided limit is a 95% confidence limit
+    for its own end of the range: the lower limit for the lower end, the upper
+    limit for the upper end.
+[2] The 95% limit robustness value (RVa) is the same strength for the 95%
+    one-sided limit nearest 0: below it, that limit stays on its side of 0.
+plugin ci_lower 1.2548026500714373 rva 0.481889821649639
+                            Simulated confounding
+==============================================================================
+Question:  how ate moves under a        Movement:       difference in estimate
+           simulated confounder         Cells:                     9, 0 failed
+Estimate:  ate = 1.463
+==============================================================================
+Movement
+cell   treatment strength   outcome strength   estimate   movement
+------------------------------------------------------------------------------
+1                       0                  0      1.463     +0.000
+2                       0               0.25      1.482     +0.019
+3                       0                0.5      1.500     +0.038
+4                    0.05                  0      1.374     -0.089
+5                    0.05               0.25      1.402     -0.061
+6                    0.05                0.5      1.430     -0.032
+7                     0.1                  0      1.244     -0.218
+8                     0.1               0.25      1.271     -0.192
+9                     0.1                0.5      1.297     -0.166
+==============================================================================
+Associations
+cell   treatment
+------------------------------------------------------------------------------
+1         -0.037
+2         -0.037
+3         -0.037
+4         -0.058
+5         -0.058
+6         -0.058
+7         -0.055
+8         -0.055
+9         -0.055
+==============================================================================
+Observed covariates on the same scale
+covariate   role        strength
+------------------------------------------------------------------------------
+W1          treatment      0.261
+W1          outcome        1.097
+W2          treatment      0.155
+W2          outcome        0.456
+==============================================================================
+Notes:
+[1] Each cell adds a simulated common cause of the treatment and the outcome,
+    refits the analysis, and reports how far the estimate moved. The surface
+    is qualitative: it is not a bound and carries no interval. The treatment
+    strength is the share of units, those highest on the simulated cause,
+    whose treatment is flipped. The outcome moves by its strength, with the
+    sign reversed, per standard deviation of the simulated cause.
+[2] An association column is the correlation, on these data, between the
+    simulated cause and the treatment the cell produced. An association near
+    zero says the treatment axis moved the estimate by misclassification and
+    not by confounding.
+   treatment_strength  outcome_strength  ... error_type message
+0                0.00              0.00  ...       None    None
+1                0.00              0.25  ...       None    None
+2                0.00              0.50  ...       None    None
+3                0.05              0.00  ...       None    None
+4                0.05              0.25  ...       None    None
+5                0.05              0.50  ...       None    None
+6                0.10              0.00  ...       None    None
+7                0.10              0.25  ...       None    None
+8                0.10              0.50  ...       None    None
+
+[9 rows x 10 columns]
+  covariate  ...  calibration_population
+0        W1  ...  full_fitted_population
+1        W1  ...  full_fitted_population
+2        W2  ...  full_fitted_population
+3        W2  ...  full_fitted_population
+
+[4 rows x 6 columns]
+warnings: []
+frame unchanged: True global rng untouched: True

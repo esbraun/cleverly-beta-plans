@@ -1,0 +1,23 @@
+outcome-learner fits for 9-cell grid: 8 (8 refits expected; 1 per nonzero cell)
+zero cell estimate == psi exactly: True
+cell (0.05,0.25): lib 1.402172063498 hand 1.402172063498 equal=True; flipped share 0.0420; assoc lib -0.057703 hand -0.057703
+cell (0.1,0.0): lib 1.244460358896 hand 1.244460358896 equal=True; flipped share 0.0890; assoc lib -0.054818 hand -0.054818
+cell (0.0,0.5): lib 1.500276705150 hand 1.500276705150 equal=True; flipped share 0.0000; assoc lib -0.037147 hand -0.037147
+  covariate       role    family  strength                                                 method  calibration_population
+0        W1  treatment  binomial  0.261000  unpenalized logistic class-prediction change fraction  full_fitted_population
+1        W1    outcome  gaussian  1.096565               signed standardized marginal coefficient  full_fitted_population
+2        W2  treatment  binomial  0.155000  unpenalized logistic class-prediction change fraction  full_fitted_population
+3        W2    outcome  gaussian  0.456367               signed standardized marginal coefficient  full_fitted_population
+hand W1: treatment share-changed (in-sample logistic, mean-set) 0.2610; outcome coef*sd 0.9984 (ddof1 0.9989)
+hand W2: treatment share-changed (in-sample logistic, mean-set) 0.1550; outcome coef*sd 0.5244 (ddof1 0.5246)
+repeat bit for bit: True
+random_state None == fit seed: True
+other seed differs: True
+module function == facade: True
+['treatment_strength', 'outcome_strength', 'movement_scale', 'estimate', 'displacement', 'induced_treatment_association', 'association_population', 'target_population_fraction', 'error_type', 'message']
+frame unchanged: True
+{'treatment': (0.05,), 'outcome': (0.0,)} -> ValueError treatment and outcome strengths must each contain zero
+{'treatment': (0.0, 0.6), 'outcome': (0.0,)} -> ValueError binary treatment strengths must be between 0 and 0.5
+{'treatment': (0.0, -0.1), 'outcome': (0.0,)} -> ValueError binary treatment strengths must be between 0 and 0.5
+{'treatment': (0.0, nan), 'outcome': (0.0,)} -> ValueError treatment strengths must be finite
+{'treatment': (0.0, 0.1, 0.1), 'outcome': (0.0,)} -> ValueError treatment strengths must not contain duplicates

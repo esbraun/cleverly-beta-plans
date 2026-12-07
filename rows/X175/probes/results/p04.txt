@@ -1,0 +1,28 @@
+psi_short lib 1.699152460062309 hand 1.699152460062309
+sigma2 long/short lib 0.9868891846746979 1.9693233610124283 hand 0.9868891846746979 1.9693233610124283
+nu2 long/short lib 4.114065668577164 4.0484135290144865 hand 4.114065668577164 4.0484135290144865
+gain_y 0.9954858069111012 0.9954858069111012 gain_d 0.01621675727841465 0.01621675727841465
+delta_psi lib 0.23640260616084352 hand (long - short) -0.23640260616084352  rho lib 0.9308422493756253 Remark-8 hand -0.9308422493756253
+sign convention: delta_psi = psi_long - psi_short ? False  = short - long ? True
+all covariates -> CapabilityError sensitivity 'benchmark' is unavailable: benchmark cannot drop every covariate of this fit, ['W1', 'W2', 'W3', 'W4']. The short model would adjust for nothing, and a fit needs at least one covariate. X82 in docs/roadmap.md tracks this. Name a proper subset of the covariates, which exists only when th
+unknown covariate -> DataError unknown covariates ['Z']; this fit adjusts for ['W1', 'W2', 'W3', 'W4']
+treatment as covariate -> DataError unknown covariates ['A']; this fit adjusts for ['W1', 'W2', 'W3', 'W4']
+string not tuple -> {'estimand': 'ate', 'covariates': 'W1', 'cf_y': 0.9954858069111009, 'cf_d': 0.016216757278414626, 'gain_y': 0.9954858069111012, 'gain_d': 0.01621675727841465, 'rho': 0.9308422493756253, 'delta_psi': 0.23640260616084352, 'psi_long': 1.4627498539014654, 'psi_short': 1.699152460062309}
+empty -> DataError benchmark needs at least one covariate to drop; covariates= names none, and a refit that drops nothing measures nothing
+duplicate -> {'estimand': 'ate', 'covariates': 'W1, W1', 'cf_y': 0.9954858069111009, 'cf_d': 0.016216757278414626, 'gain_y': 0.9954858069111012, 'gain_d': 0.01621675727841465, 'rho': 0.9308422493756253, 'delta_psi': 0.23640260616084352, 'psi_long': 1.4627498539014654, 'psi_short': 1.699152460062309}
+no covariates arg -> TypeError missing a required argument: 'covariates'
+seed None (fit seed 1) equals seed 1 -> True
+/home/user/cleverly-tmle/src/cleverly/estimators/tmle.py:2405: PositivityWarning: 9.7% of units have an estimated treatment probability outside the truncation bounds [0.01471, 0.9853] for at least one arm. Those units still contribute, but their contributions use bounded rather than fitted mechanism values and are sensitive to this regularization. Inspect res.diagnostics.support() and res.diagnostics.truncation_curve() before trusting the estimate.
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+strong covariate {'estimand': 'ate', 'covariates': 'X1', 'cf_y': 1.0, 'cf_d': 1.0, 'gain_y': 5.373893384153285, 'gain_d': 2.896415269628505, 'rho': 0.509815334630698, 'delta_psi': 3.979632830070759, 'psi_long': 0.9658444237756297, 'psi_short': 4.945477253846389}
+bound from strong benchmark -> ValueError a confounder as strong as ['X1'] has a cf_d gain of 2.896. The bound is unbounded at cf_d = 1, so this benchmark calibrates no finite bound
+ATT benchmark -> {'estimand': 'att', 'covariates': 'W1', 'cf_y': 0.9954588677478383, 'cf_d': 0.039023972454991666, 'gain_y': 0.9954588677478382, 'gain_d': 0.03902397245499167, 'rho': 0.6118786981240575, 'delta_psi': 0.2424557978513766, 'psi_long': 1.4661330807485808, 'psi_short': 1.7085888785999575}
+benchmark from other estimand -> ValueError the benchmark is of 'ate', and this bound is of 'att'. Pass estimand='ate', or benchmark 'att'
+categorical name -> {'estimand': 'ate', 'covariates': 'cat.x', 'cf_y': 0.15280869067704067, 'cf_d': 0.005103569933096257, 'gain_y': 0.1528086906770405, 'gain_d': 0.00510356993309613, 'rho': -0.9664617842564679, 'delta_psi': -0.057009641770880526, 'psi_long': 1.435233495440671, 'psi_short': 1.3782238536697904}
+space name -> {'estimand': 'ate', 'covariates': 'w 3', 'cf_y': 0.5257006497517883, 'cf_d': 0.0035279760008133047, 'gain_y': 0.5257006497517882, 'gain_d': 0.0035279760008133376, 'rho': -0.7825542784469666, 'delta_psi': -0.07124260115473069, 'psi_long': 1.435233495440671, 'psi_short': 1.3639908942859402}
+summary categorical ->                     Benchmark against observed covariates
+==============================================================================
+Question:  how strong confounders like  Benchmark covariates:            cat.x
+           cat.x would be               Outcome-side strength:    0.153 (cf_y)
+Estimate:  ate = 1.435                  Treatment-side strength:  0.005 (cf_d)
+                          

@@ -1,0 +1,29 @@
+omitted_confounding {'cf_y': -0.1} -> ValueError cf_y must lie in [0, 1]; got -0.1
+omitted_confounding {'cf_y': 1.01} -> ValueError cf_y must lie in [0, 1]; got 1.01
+omitted_confounding {'cf_d': 1.0} -> ValueError cf_d must lie in [0, 1); got 1.0. At cf_d = 1 the bound is unbounded
+omitted_confounding {'cf_d': -0.01} -> ValueError cf_d must lie in [0, 1); got -0.01. At cf_d = 1 the bound is unbounded
+omitted_confounding {'rho': 1.5} -> ValueError |rho| must lie in [0, 1]; got 1.5
+omitted_confounding {'level': 0.4} -> ValueError level must lie in [0.5, 1); got 0.4
+omitted_confounding {'level': 1.0} -> ValueError level must lie in [0.5, 1); got 1.0
+omitted_confounding {'nu2_estimator': 'foo'} -> ValueError nu2_estimator must be one of ['auto', 'doubly_robust', 'plugin']; got 'foo'
+omitted_confounding {'cf_y': nan} -> ValueError cf_y must lie in [0, 1]; got nan
+omitted_confounding {'cf_d': nan} -> ValueError cf_d must lie in [0, 1); got nan. At cf_d = 1 the bound is unbounded
+omitted_confounding {'rho': nan} -> ValueError |rho| must lie in [0, 1]; got nan
+omitted_confounding {'cf_y': True} -> (1.1083899585059072, 1.8171097492970236)
+contour grid_bounds (1.0, 1.0) -> ValueError cf_d must lie in [0, 1); got 1.0. At cf_d = 1 the bound is unbounded
+contour grid_size 1 -> (1, 3)
+contour grid_size 0 -> (0, 3)
+estimand unknown -> CapabilityError the omitted-variable bound applies to ['atc', 'ate', 'att', 'ey', 'ey0', 'ey1'], not 'foo': the bound is on the bias of a linear functional of the outcome regression, and 'foo' is not one.
+rf plugin point bound 1.4088216409468455 1.523776399736355
+rf plugin ci_lower -> CapabilityError SensitivityBounds.ci_lower is not defined under nu2_estimator='plugin': the plug-in nu^2 has a standard error only through the score of the fit's own treatment mechanism. E_n[alpha_hat^2] squares the fitted Riesz represe
+rf plugin robustness value -> RobustnessValue(ate, rv=0.532)
+cross-fitted L2 logistic plugin limits -> (1.4070601825997646, 1.300863974459452, 'logistic', 0.07728477075389154)
+row order: 8.881784197001252e-16
+row order + reset index 1000..: 8.881784197001252e-16
+column order: 0.0
+float32 covariates: 2.63999888616695e-09
+arm relabel: psi 1.4627498539014654 -1.4627498539014654  bound [1.35938378 1.56611592] [-1.56611592 -1.35938378]  expect negated & swapped: True
+string treatment labels -> None
+string labels -> TypeError ATE.__init__() got an unexpected keyword argument 'treatment'
+  return TMLEResultSet({None: self._fit_single(prepared, intermediate_value=None)})
+n=30 elements -> AttributeError 'DataFrame' object has no attribute 'sensitivity'
