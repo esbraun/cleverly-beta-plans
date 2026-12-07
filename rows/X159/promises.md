@@ -18,7 +18,7 @@ pins the promise and was not re-derived.
 
 | id | promise | source | check |
 | --- | --- | --- | --- |
-| P1 | `model=` declared: the target is the best linear projection of the CATE on the basis; with `Constant()` it is the ATE | TR "Estimands" | p03: Constant projection equals the ATE fit to every printed digit (same seed); p01 Linear recovers (1, 0.5) |
+| P1 | `model=` declared: the target is the best linear projection of the CATE on the basis; with `Constant()` it is the ATE | TR "Estimands" | p03: Constant projection is within the targeting stopping rule of the ATE (3e-7 well specified, 6e-5 misspecified; exact on the oracle in `test_effect_modification_exact.py`); p01 Linear recovers (1, 0.5) |
 | P2 | log-CRR projection with `Constant()` is the marginal log risk ratio | TR | test `test_effect_modification_exact.py` (constant basis against the log RR) |
 | P3 | swapping `treatment=`/`reference=` negates every coefficient | TR (contrast definition) | p03: TMLE and EP sums exactly 0, SEs equal |
 | P4 | EP debiasing solves its score equations; `diagnostics.score_equations()` reports before/after | TR "The EP learner" step 2 | p03: after 1e-18 |
@@ -47,8 +47,8 @@ pins the promise and was not re-derived.
 
 | id | promise | source | check |
 | --- | --- | --- | --- |
-| P20 | an EP fit reads supported only in a composition a registered study measured | TR "The EP learner" | p04: X159-F1 (outcome type ignored) |
-| P21 | EP fixed size with `model=None` reads experimental; a declared schedule reads supported | UG | p03: `size=5` experimental, `size=lambda n: 5` supported (identical computation; reported in coverage, see C5) |
+| P20 | an EP fit reads supported only in a composition a registered study measured | TR "The EP learner" | p04: X159-F1 (outcome type ignored); p13: X159-F3 (any declared schedule read supported) |
+| P21 | EP fixed size with `model=None` reads experimental; a declared schedule reads supported | UG | p03, p13: X159-F3 (`size=lambda n: 5` read supported, `size=5` experimental, for one computation); after #1040 only the measured schedule reads supported |
 | P22 | projection labels key outcome type, by-arm, compositions | TR "Status and evidence" | p01, p03 (continuous reads experimental "differs in the outcome type") |
 
 ## Refusals (C4)

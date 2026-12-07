@@ -51,14 +51,16 @@ def show(label, call):
             warnings.simplefilter("always")
             r = call()
         notes = sorted({f"{w.category.__name__}: {str(w.message)[:70]}" for w in caught if w.category.__name__ in ("PositivityWarning", "DataWarning", "ConvergenceWarning")})
-        if notes:
-            print(f"{'':52s} warned: {notes}")
         if hasattr(r, "estimates"):
             psi = [round(e.psi, 4) for e in r.estimates.values()]
             status = "/".join(sorted({str(e.support) for e in r.estimates.values()}))
             print(f"{label:52s} fit  {status:12s} {psi}")
+            if notes:
+                print(f"{'':52s} warned: {notes}")
             return psi
         print(f"{label:52s} fit  {r.status:12s} {np.round(r.predict({'x1': [-0.5, 0.5]}), 3)}")
+        if notes:
+            print(f"{'':52s} warned: {notes}")
         return list(r.predict({"x1": [-0.5, 0.5]}))
     except Exception as exc:  # noqa: BLE001
         print(f"{label:52s} {type(exc).__name__}: {str(exc)[:110]}")
@@ -115,9 +117,7 @@ named = base.rename(columns={"x1": "age.years"})
 show("dotted modifier name (tmle)", lambda: fit(named, mod="age.years", adjust=("age.years", "x2", "x3")))
 num = base.rename(columns={"x1": 7})
 show("integer column name as modifier (tmle)", lambda: fit(num, mod=7, adjust=(7, "x2", "x3")))
-bnd, _ = make(2000, seed=4, binary=True)
-bounded = bnd.assign(Y=np.where(bnd.Y > 0, 1.0, 0.0) * 0.0 + bnd.Y)  # values exactly at 0 and 1
-show("bounded outcome at its bounds, q_bounds=(0, 1) declared continuous (tmle)", lambda: fit(bounded.assign(Y=bounded.Y.astype(float) * 0.999 + 0.0005), q_bounds=(0.0, 1.0)))
+# An outcome at its bounds is p18's.
 w = base.assign(w=1.0)
 show("all weights 1 (tmle) vs base", lambda: fit(w, design={"weights": "w"}))
 show("zero weights on half (tmle)", lambda: fit(base.assign(w=np.where(np.arange(2000) % 2 == 0, 0.0, 1.0)), design={"weights": "w"}))

@@ -15,11 +15,14 @@ unloaded reruns read the same.
 | projection TMLE, `Linear` on 70 | 20.8 | 0.9 | 19.8 | 1.48 | 0.70 | 30 / 30 exact |
 | projection TMLE, additive cosines on 10, size 6 | 20.8 | 1.0 | 19.8 | 1.45 | 0.70 | 30 / 30 exact |
 | projection TMLE, tensor of two cosines (size 4) | 15.8 | 0.9 | 14.9 | 1.33 | 0.65 | 30 / 30 exact |
+| projection TMLE, `interactions` of 30, order 2 (466 terms) | 63.9 | 0.9 | 62.9 | 4.47 | 3.35 | 30 / 30 exact (X159-F5) |
+| projection TMLE, `interactions` of 70, order 2 (2,486 terms) | killed | - | - | > 14 | - | memory budget in the first fit (X159-F5) |
 | EP, ep-cate schedule (capped at the family's 6), 5 modifiers | 10.1 | 1.0 | 9.0 | 1.31 | 0.66 | 30 / 30 exact |
 | EP, schedule, 70 modifiers | 28.7 | 1.0 | 27.7 | 2.37 | 1.70 | 30 / 30 exact |
 | EP, size by cross-validation, 5 modifiers | 50.0 | 5.1 | 45.0 | 1.33 | 0.22 | 180 / 180 exact |
 
-Every overhead is under the 2 min line, every peak under 3 GB. The uncapped schedule at
+Every overhead is under the 2 min line. Every peak is under 3 GB except the two `interactions` cells
+([X159-F5](../../external-review/library-audit-2026-12-06/findings/X159-F5.md)). The uncapped schedule at
 100k (k = 9) is refused before any learner, naming `Sieve.default(..., max_size=...)`: a correct
 refusal, not a finding.
 

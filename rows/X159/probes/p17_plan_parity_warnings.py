@@ -25,7 +25,9 @@ def outcome(call):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             out = call()
-        return f"ok({getattr(out, 'total', out) if not hasattr(out, 'estimates') else CALLS['n']})"
+        if hasattr(out, "total_fits"):
+            return f"ok(planned {out.total_fits}, exact={out.exact})"
+        return f"ok(fits made {CALLS['n']})"
     except Exception as e:
         return f"{type(e).__name__}"
 
@@ -70,3 +72,30 @@ for label, ce, method, extra in (("projection, 40 treated", ConditionalContrast(
             print(label, type(e).__name__, str(e)[:120])
     counts = Counter(f"{w.category.__name__}: {str(w.message)[:80]}" for w in caught)
     print(label, dict(counts))
+
+print("\npath agreement: keyword shortcuts against the method objects (C2)")
+from cleverly import EPMethod, TMLEMethod  # noqa: E402
+st = CausalStudy(base, design=PointTreatment(outcome="Y", treatment="A", adjustment=adj))
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    eff = st.identify(ConditionalContrast(M1, model=Linear(["x1"])))
+    a = eff.estimate(**kw()).to_frame()[["psi", "std_err"]].to_numpy()
+    b = eff.estimate(TMLEMethod().with_overrides(**kw())).to_frame()[["psi", "std_err"]].to_numpy()
+    print("projection TMLE max |diff|", float(np.max(np.abs(a - b))))
+    eff = st.identify(ConditionalContrast(M1))
+    sieve = Sieve(Cosine(["x1"], 3), size=2)
+    g = {"x1": [-0.5, 0.0, 0.5]}
+    a = eff.estimate("ep", sieve=sieve, **kw()).predict(g)
+    b = eff.estimate(EPMethod(sieve=sieve).with_overrides(**kw())).predict(g)
+    print("EP max |diff|", float(np.max(np.abs(np.asarray(a) - np.asarray(b)))))
+
+print("\nband label, supported branch (C5): binary outcome, per-arm regression, Rademacher, 1,000 draws")
+fb, _ = make(4000, seed=12, binary=True)
+st = CausalStudy(fb, design=PointTreatment(outcome="Y", treatment="A", adjustment=adj))
+with warnings.catch_warnings():
+    warnings.simplefilter("ignore")
+    r = st.identify(ConditionalContrast(M1, model=Linear(["x1"]))).estimate(**kw(outcome_learner=CountingLogit(max_iter=1000), q_bounds=None))
+    print("coefficients:", sorted({str(e.support.label) for e in r.estimates.values()}))
+    for label, extra in (("default band", {}), ("500 draws", {"n_replicates": 500}), ("normal multiplier", {"kind": "normal"})):
+        c = r.effect_curve(grid={"x1": np.linspace(-0.8, 0.8, 9)}, **extra)
+        print(label, "->", c.band.support.label, "|", c.band.support.reason[:90])

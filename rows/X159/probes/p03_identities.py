@@ -25,13 +25,17 @@ def kw(binary=False):
 frame, tr = make(3000, seed=7)
 st = CausalStudy(frame, design=PointTreatment(outcome="Y", treatment="A", adjustment=("x1", "x2", "x3")))
 mods = Modifiers(["x1"], domains={"x1": (-1, 1)})
-ate = st.identify(ATE()).estimate(**kw()).to_frame()
-print("ATE", ate[["estimand", "psi", "std_err"]].to_string())
-c = st.identify(ConditionalContrast(mods, model=Constant())).estimate(**kw()).to_frame()
-print("Constant TMLE", c[["estimand", "psi", "std_err"]].to_string())
-e = st.identify(ConditionalContrast(mods, model=Constant())).estimate("ep", **kw())
-print("Constant EP", e.to_frame().head(3).to_string() if hasattr(e, "to_frame") else e)
-print("EP coefficients?", getattr(e, "coefficients", None))
+from sklearn.dummy import DummyRegressor
+from sklearn.tree import DecisionTreeRegressor
+for name, learner in (("linear (well specified)", LinearRegression()), ("dummy (misspecified)", DummyRegressor()),
+                      ("depth-2 tree (misspecified)", DecisionTreeRegressor(max_depth=2, random_state=0))):
+    k = {**kw(), "outcome_learner": learner}
+    a = st.identify(ATE()).estimate(**k).to_frame().iloc[0]
+    c = st.identify(ConditionalContrast(mods, model=Constant())).estimate(**k).to_frame().iloc[0]
+    e = st.identify(ConditionalContrast(mods, model=Constant())).estimate("ep", **k)
+    ep_psi = float(e.predict({"x1": [0.0]})[0])
+    print(f"{name}: ATE {a.psi:.10f} (se {a.std_err:.6f}); Constant TMLE - ATE {c.psi - a.psi:+.2e} "
+          f"(se diff {c.std_err - a.std_err:+.2e}); Constant EP - ATE {ep_psi - a.psi:+.2e} (EP reports no SE)")
 
 # 2 arm relabel
 lin = st.identify(ConditionalContrast(mods, model=Linear(["x1"]))).estimate(**kw()).to_frame()
@@ -46,7 +50,7 @@ print("relabel EP sum:", epl.predict(g) + epr.predict(g))
 se = epl.diagnostics.score_equations()
 print(se.to_frame() if hasattr(se, "to_frame") else se)
 
-# 5 labels
+# 4 labels
 emod = st.identify(ConditionalContrast(mods))
 for label, sz in (("int 5", 5), ("lambda 5", lambda n: 5)):
     r = emod.estimate("ep", sieve=Sieve(Cosine(["x1"], 6), size=sz), **kw())
