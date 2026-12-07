@@ -1,0 +1,4 @@
+cf=False BRR ate: psi 0.233714 (plain 0.233714) se^2 3.6364e-04 hand 3.6364e-04 rel -1.22e-15 mean IC -2.0e-17 df 16 label experimental
+cf=False JK1 ate: psi 0.233714 (plain 0.233714) se^2 4.4711e-04 hand 4.4711e-04 rel -2.33e-15 mean IC -2.0e-17 df 31 label experimental
+cf=True BRR ate: psi 0.232508 (plain 0.231666) se^2 3.6263e-04 hand 3.6263e-04 rel -5.55e-16 mean IC +8.7e-17 df 16 label experimental
+cf=True JK1 ate: psi 0.231666 (plain 0.231666) se^2 4.6039e-04 hand 4.6039e-04 rel +2.44e-15 mean IC +1.1e-16 df 31 label experimental

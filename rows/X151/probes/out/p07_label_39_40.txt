@@ -1,0 +1,12 @@
+J=39 cf=False weights=False: supported row=T11.in_sample reason=Row T11.in_sample covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits=['The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.']
+
+J=40 cf=False weights=False: experimental row=None reason=No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on dependence. limits=[]
+
+J=9 cf=False weights=False: supported row=T11.in_sample reason=Row T11.in_sample covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits=['The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.']
+
+J=39 cf=True weights=False: supported row=T11.stacked reason=Row T11.stacked covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits=['The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.', 'For information, few-cluster-adaptive-learners measured stacked TMLE with the default learner library at 10, 20 and 40 clusters on two laws: coverage 0.937 to 0.953, SE ratio 1.009 to 1.034, and every']
+
+J=10 cf=False weights=True: supported row=T11.in_sample reason=Row T11.in_sample covers this configuration. The interval assumes learner fits that converge fast enough (the rate condition); check them with result.assess(). limits=['The fold-evaluated cells use equal cluster sizes only, because cv_evaluation=True refuses clusters whose size (or total weight, or treated count for att) differs.']
+
+J=2000 cf=False weights=False: experimental row=None reason=No registered study covers this configuration. Nearest row: T01.binary (canonical-tmle), differing on dependence. limits=[]
+
