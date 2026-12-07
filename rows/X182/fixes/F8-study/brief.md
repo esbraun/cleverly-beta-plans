@@ -78,7 +78,7 @@ minutes, never end the turn mid-run. Each check prints one line:
 
 ```bash
 pgrep -f "clustered_in_sample_tmle.regenerate" >/dev/null && echo alive || echo stopped; \
-  echo "$(find ~/.cache/cleverly/runs/clustered-in-sample-tmle -path '*checkpoints*' -type f | wc -l) of 29800 keys"; \
+  echo "$(find ~/.cache/cleverly/runs/clustered-in-sample-tmle -path '*checkpoints*' -type f | wc -l) of 29800 keys (approximate: one file per finished key)"; \
   tail -1 $O.stdout.log
 ```
 
@@ -130,7 +130,7 @@ A Python traceback in `$O.stdout.log` stops the run: report it to the row thread
 ## Finish
 
 ```bash
-echo "exit $?"; tail -5 $O.stdout.log
+pgrep -f "clustered_in_sample_tmle.regenerate" || echo finished; grep "copied" $O.stdout.log; tail -5 $O.stdout.log
 git status -s                                       # the new artifacts under tests/canonical/clustered_in_sample_tmle/ only
 git add tests/canonical/clustered_in_sample_tmle
 git commit -m "Record the clustered-in-sample-tmle declared run (X182-F8)" \
@@ -141,7 +141,7 @@ git push origin claude/x182-f8-study
 
 (The runner adds its own session trailer as its attribution instructions say.)
 
-Report to the row thread: the result commit; the run's exit status; every row of
+Report to the row thread: the result commit; the last stdout lines (a traceback or `copied N files`); every row of
 `tests/canonical/clustered_in_sample_tmle/properties.csv` with `passed` False (cell, role,
 coverage, coverage_ci_lower, se_ratio, se_ratio_ci_lower, se_ratio_ci_upper,
 paired_se_ratio_ci_upper), or "none"; the count of positive rows whose SE-ratio interval lies in
