@@ -1,4 +1,4 @@
-# X168-F7 fix plan, rev 2: cut the drift loop's working set and guard `SurvivalDRTMLE`
+# X168-F7 fix plan, rev 3: cut the drift loop's working set and guard `SurvivalDRTMLE`
 
 Finding: [X168-F7](../../../../external-review/library-audit-2026-12-06/findings/X168-F7.md)
 (major, memory). The work is based on cleverly-tmle `main` bcaa3232, and coding starts after a
@@ -6,7 +6,8 @@ rebase on current main. Owner: X168's fix thread. `drift.py` has no other open w
 changing the hazard nuisances that `SurvivalDRTMLE` starts from; its PR touches `hazard.py`,
 `pooled_hazards.py` and `_memory_guard.py`. The guard part here adds one term beside F6's pooled
 term, and is rebased on X137's PR if that merges first. Plan review 1 (Opus, medium,
-`plan-review-1.md`) approved with changes, all folded into rev 2.
+`plan-review-1.md`) approved with changes, folded into rev 2; its re-review approved rev 2 with
+changes R1 to R8, folded into rev 3.
 
 ## Problem (traced at n 30,000, 20 intervals, p 100; `probes/p22_drift_memory.py`)
 
@@ -41,9 +42,10 @@ was not bitwise. The design below keeps the summed array full width, which avoid
    since `pi` is bounded. `.sum(axis=1)` over the C-contiguous scratch therefore repeats the old
    reduction. `h_l` already reads `l[t - 1][:, :t]`, which is exactly the packed block, so it is
    unchanged.
-3. `target_drift` drops `reductions` after `release_all()`. Its `e_L`, `e_R`, `e_A` and `q`
-   cache is about `(2 tau + 2) n` floats, about 24 MB at 30k. Only the records it produced are
-   kept, and `DriftRecord` already holds those.
+3. `target_drift` binds `reductions.records` and then drops `reductions` after `release_all()`.
+   `release_all()` already empties the regression cache. What dropping the object frees is its
+   `c_g` / `pi`, `c_h` and `survival` arrays and the initial `_State` it references, about 24 MB
+   at 30k.
 4. The loop drops the previous `Covariates` before forming the next one, about 14 MB.
 5. `run_drift` deletes `fit` once the `RegimenFit` is built. `base`, `clever`, `view` and `pairs`
    are left alone: `RegimenFit` and the fit cache hold them, so dropping the name saves nothing.
@@ -71,18 +73,22 @@ Assessed and not taken:
 ## Change B: a memory guard for `SurvivalDRTMLE`
 
 **Where the term sits.** `SurvivalDRTMLE` stays in the `hazard_one_node` family, and a separate
-`drift_bytes` term is added, as F6 added `pooled_bytes`. `FitCounts` gains `drift: tuple[int,
-int, int] = ()`, holding the largest horizon, the horizons and the arms. It is set only when the
+`drift_bytes` term is added, as F6 added `pooled_bytes`. `FitCounts` gains `drift: int = 0`, the
+largest horizon. Horizons and arms do not enter: the arms and horizons run one after another and
+each frees its working set. The field is set only when the
 estimator is a `SurvivalDRTMLE` with `guard=("Q", "g")`. With `guard=()` the fit is hazard
 `LTMLE`, so `drift` stays empty and the prediction equals `LTMLE`'s byte for byte. A pooled
 `SurvivalDRTMLE` keeps F6's pooled term and stays in the pooled range.
 
 **The term.**
 
-    retained = c_ret_0 + 8 n (c_ret_w * width + c_ret_T * T)    bytes live at run_drift entry
+    retained = c_ret_0 + 8 n (c_ret_w * width + c_ret_T * T + c_ret_wT * width * T)
     drift    = 8 n (tau (tau + 1) + c_drift * tau + c_view * T)      the run_drift phase peak
 
-Here `tau` is the largest horizon. The call's draw part becomes `max(draw, retained + drift)`.
+`retained` is the bytes live at `run_drift` entry. The `width * T` term is included because
+the fit cache can hold per-node histories; the LP sets it to zero if nothing needs it. Here `tau`
+is the largest horizon. The call's draw part becomes `max(draw, pooled, retained + drift)`,
+composing with F6's merged pooled term.
 `repeats` is forced to 1 and the bootstrap is refused (`BOOTSTRAP_REFUSAL`), so no other form is
 reachable. The workers term keeps `draw`: `run_drift` runs in the parent after the fold workers
 return, and only loky's `started` baselines persist.
@@ -112,9 +118,10 @@ Pass: every check cell's `MARGIN` x prediction covers its traced peak, and none 
 whole-call over-prediction is reported for every cell. Run time is about 1.5 to 2 hours: the
 100k x tau 20 x width 101 cells take about 5 to 10 minutes each under `tracemalloc`.
 
-**Range.** `DRIFT_RANGE` holds the fitted bounds of n, T, tau, width and folds. For a drift
-fit, its T and horizon bounds replace `FITTED["hazard_one_node"]`'s T and horizon bounds in
-`outside_range`; every other field keeps the family's box. A fit outside the box is noted, not
+**Range.** `DRIFT_RANGE` holds the fitted bounds of n, T, tau, width and folds. For a drift fit,
+its T bound replaces `FITTED["hazard_one_node"]`'s T bound in `outside_range`. Every other
+`RANGE_FIELDS` field keeps the family's box. `tau` is not a `RANGE_FIELDS` field, so a separate
+clause in `outside_range`, reading `counts.drift`, gates it against `DRIFT_RANGE["tau"]`. A fit outside the box is noted, not
 refused, as everywhere in the guard.
 
 **The keyword.**
@@ -134,13 +141,19 @@ refused, as everywhere in the guard.
     and 20, on fixtures with nonzero products;
   - mutation control: skipping the leading-column write, or summing the packed block directly,
     fails at tau 9;
-  - a whole-fit check that `psi` and the influence curve are byte-identical, against digests
-    recorded at main on `test_survival_drtmle.py` fixtures.
-- **Memory witness.** A `tracemalloc` test at 2,000 units with tau 12 measures the retained bytes
-  of `_Coefficients` alone (`a`, `c`, `r`, `l`, summed with `nbytes`), not the traced peak. The
-  bound is `n * (tau * (tau + 1) + 2 tau)` floats. It fails before the change (`2 n tau^2 + 2 n
-  tau`). A second test checks, by weakref, that the previous `DriftFit` and the `_Reductions` die
-  before the next `target_drift` returns.
+  - a whole-fit check that `psi` and the influence curve are byte-identical. It runs the fit
+    twice, once as shipped and once with verbatim baseline copies of `fit_coefficients` and
+    `clever_covariates` monkeypatched in. No digests are committed, so the test does not break
+    when a library's rounding moves. A one-off digest comparison of main against the branch is
+    in `cal/` as evidence only.
+- **Memory witness.** At 2,000 units with tau 12, sum `nbytes` over the `_Coefficients` arrays
+  (`a`, `c`, `r`, `l`). This is not `tracemalloc`.
+  - It asserts equality with `8 n (tau (tau + 1) + 2 tau)`, which is 180n floats at tau 12,
+    against 312n before the change.
+  - It asserts that every block owns its data (`base is None`), so full-width views cannot pass.
+- **Weakref tests.**
+  - The first `DriftFit` is dead when the second `target_drift` call is entered.
+  - The `_Reductions` is dead by the first `clever_covariates` call.
 - **Guard.**
   - Arithmetic witnesses:
     - the drift term grows as `tau (tau + 1)`;
@@ -150,8 +163,11 @@ refused, as everywhere in the guard.
   - Refusal at `max_memory_bytes=1` names `SurvivalDRTMLE`. The preview and `planned_fits` carry
     the prediction.
   - Traced witness at a cell where the drift phase sets the peak (for example 2,000 units, T and
-    tau 50, width 3), asserting `MARGIN * prediction >= peak`. Zeroing the drift term must fail
-    it.
+    tau 50, width 3):
+    - it asserts `retained + drift > draw` at that cell, and `MARGIN * prediction >= peak`;
+    - zeroing the drift term must fail it;
+    - its run time is measured and must stay under 20 s, in the library tier (every
+      interpreter), checked against `tests/ci-budget.json`.
   - Record replay from `drift/` within [1, 3.5].
   - Rewritten refusal tests: `test_longitudinal_memory_guard.py:1681` and
     `test_method_engine_options.py:609`, `:622`.

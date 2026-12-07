@@ -241,3 +241,54 @@ Required changes:
    `test_method_engine_options.py:609,622`.
 9. Say whether the `fit_coefficients` witness measures retained or peak bytes, and where, so that
    its bound holds with the `e_*` cache.
+
+## Re-review (rev 2)
+
+Checked against cleverly-tmle `main` 90ae450c (bcaa3232 plus the F6 merge; `methods.py`'s
+refusal is now at `:2540-2541`). No tests were run.
+
+**Review 1's changes.** Items 1, 2, 3, 4, 5, 8 and 9 are addressed. Items 6 and 7 are addressed
+in part (R5 and R7 below). The packing arithmetic holds. `a` and `c` are `n x tau` each, and
+packed `r` and `l` are each `n tau (tau + 1) / 2`, so the witness value
+`n (tau (tau + 1) + 2 tau)` is exact: 180 n floats against 312 n before the change at tau 12.
+
+**Required changes.**
+
+- **R1.** The whole-fit check must not compare against "digests recorded at main". Committed
+  float digests break whenever a library changes its rounding, which CLAUDE.md forbids. Use the
+  verbatim-baseline monkeypatch: `_with_baseline` with the baseline `fit_coefficients` and
+  `clever_covariates`, in `test_the_public_fit_is_the_baseline_fit`.
+- **R2.** The coefficients witness is an `nbytes` sum, not a `tracemalloc` measurement. Assert
+  that it equals `8 n (tau (tau + 1) + 2 tau)`. Also assert that every `r[k]` and `l[t - 1]` owns
+  its data (`base is None`). Without that, column views of full-width arrays pass the witness
+  while still retaining `2 n tau^2`.
+- **R3.** The rationale for Change A.3 is wrong. `release_all()` already empties the `e_*` and
+  `q` cache, and `(2 tau + 2) n` comes to about 10 MB, not 24. Dropping `reductions` frees
+  `c_g`/`pi`, `c_h`, `survival` (held through `s_tau`) and the initial `_State` copies, which
+  are `n x (T + 1)`, full T. `DriftRecord` is built after the loop from `reductions.records`, so
+  bind `records = tuple(reductions.records)` before the drop.
+- **R4.** The weakref test must assert the death of each object at a point where a late
+  release would still be caught:
+  - the previous `DriftFit` dead at the second `target_drift`'s entry, through a spy;
+  - `_Reductions` dead at the first `clever_covariates` call.
+
+  "Before the next `target_drift` returns" cannot fail.
+- **R5.** F6 is merged. State the composed form: `kept = max(draw, pooled, retained + drift)`,
+  with `Prediction.drift` added and the worker and bootstrap terms kept at `max(draw, pooled)`.
+- **R6.** `FitCounts.drift` carries horizons and arms that the term never reads. Make it the
+  largest horizon, or add the terms that read those counts:
+  - `plans * T` for `base`;
+  - `plans * len(horizons)` for the influence curves.
+
+  At a fixed 2 arms, `c_view` silently absorbs both. `retained` has no `T * width` term, but the
+  draw has `Tp` and the data container holds node designs. Add the term, or show that the LP
+  needs none by crossing width with T in the grid.
+- **R7.** `tau` is not in `RANGE_FIELDS`. Say that tau is checked against `DRIFT_RANGE["tau"]`,
+  and either drop n, width and folds from `DRIFT_RANGE` or say what they gate.
+- **R8.** The traced witness must assert its precondition, `retained + drift > draw`, at its
+  cell. T 50 sits near the crossover of about 45. Also give its run time: tau 50 means about
+  5,000 kernel fits per arm. Then place it in a tier and within `ci-budget.json`.
+
+Not blocking: the 1.5 to 2 hours excludes the cost of the T 40 and T 60 cells.
+
+**Verdict: approve with changes (R1–R8).**
