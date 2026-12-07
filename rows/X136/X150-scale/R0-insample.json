@@ -1,6 +1,6 @@
 {
- "cell_id": "X150-eval-R0",
- "route": "../../rows/X150/probes/scale/x150_routes.py:options",
+ "cell_id": "X150-insample-R0",
+ "route": "../../rows/X136/X150-scale/x150_routes.py:options",
  "data": {
   "n": 100000,
   "p": 100,
@@ -10,7 +10,7 @@
  "learner": "L0",
  "repeats": 3,
  "route_options": {
-  "scheme": "eval"
+  "cross_fit": false
  },
  "wall_budget_s": 10800
 }

@@ -1,6 +1,6 @@
 {
  "cell_id": "X150-arm3-ate-R1",
- "route": "../../rows/X150/probes/scale/x150_routes.py:options",
+ "route": "../../rows/X136/X150-scale/x150_routes.py:options",
  "data": {
   "family": "point",
   "n": 100000,
