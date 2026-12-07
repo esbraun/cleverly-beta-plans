@@ -48,8 +48,12 @@ pass: [promises.md](promises.md), every promise with its check.
 | missing outcome | pass: in sample fits; cross-fitted refuses before any learner (documented contract) | p05 |
 | weights, clusters (80), strata, known g, string labels | pass: fit, summary, to_frame, plot | p05 |
 
-Remaining C3 items (1% treated, perfect separation, NaN in treatment, polars and Arrow input,
-p > n) are run in `p10_edges.py` (pending).
+| 1% treated, cross-fitted | pass: fits, experimental | p10 |
+| perfect separation, in sample | pass: `odds x2` equals the natural course, as q = g at g in {0, 1} requires; the truncation warning is false here, **X157-F8** (minor) | p10 |
+| NaN in treatment, covariate or outcome; inf in a covariate | pass: `DataError` naming the column and the indicator to declare | p10 |
+| Int64 and categorical treatment; polars, pyarrow Table, Arrow-backed pandas; dotted names; float32 covariates | pass: identical to the numeric pandas reference | p10 |
+| p > n (80 columns, 60 rows), in sample | pass: fits with separation warnings; estimates equal the natural course (separated g) | p10 |
+| IPSI with covariates recorded after dropout | pass: `DataError` naming the column and the count | p10 |
 
 ## C4 errors and refusals
 
@@ -78,9 +82,16 @@ p > n) are run in `p10_edges.py` (pending).
 
 ## C6 scale
 
-Pending: L0 ladders (R0, n, p) for the point route and the IPSI route run in this thread; point
-R1 here; IPSI R1, R2, threads and default by runners (`brief-scale-ipsi-L1.md`). Evidence goes to
-`rows/X137/audit-evidence-X157.md`.
+| item | verdict | evidence |
+| --- | --- | --- |
+| point route, L0 ladder (R0, n, p) | pass: overhead 10.4 s at R0, exponent 1.06 in n, 0.94 in p; 1.1 to 2.9 designs | `scale/point-L0-table.md` |
+| IPSI, L0 ladder | overhead 232 s at R0 (under half the R1 learner time); exponent 1.12 in n, 0.76 in p; **X157-F6** (10 to 12 designs, to X137) | `scale/ipsi-L0-table.md` |
+| IPSI R1 (CatBoost), one worker and `thread_limit(4)` | pass: 3,340 s cold, 3,235 s, peak 2.18 GB | runner A, plans #1448 |
+| IPSI `n_jobs=4` | **X157-F7** (guard refuses a fit that peaks at 6.5 GB) | `scale/guard_*.spec.json` |
+| IPSI R2 and default cells | pending (runner B) | |
+| point R1 | pending | |
+
+Summary for X137: [`rows/X137/audit-evidence-X157.md`](../X137/audit-evidence-X157.md).
 
 ## C7 API consistency
 
@@ -88,7 +99,8 @@ R1 here; IPSI R1, R2, threads and default by runners (`brief-scale-ipsi-L1.md`).
 | --- | --- | --- |
 | result surfaces on every grid case | pass | p05 |
 | longitudinal `plot()` leaves its figure open | already X180's (LongitudinalResult open figure) | p08 |
-| global state (RNG, warning filters, rcParams, thread pools) | pending (`p10_edges.py`) | |
+| global state (RNG, warning filters, rcParams), point and IPSI | pass: unchanged | p10 |
+| point `plot()` leaves the returned figure registered with pyplot | already X181's (open-figure finding) | p10 |
 
 ## Tutorials
 
