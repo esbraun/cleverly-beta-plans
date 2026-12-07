@@ -1,1 +1,1 @@
-R1-sampled base fit still running at 00:11Z (started 22:45Z).
+R1-sampled done (b48c771). R1-default running since 00:19Z; alive at 01:36Z.
