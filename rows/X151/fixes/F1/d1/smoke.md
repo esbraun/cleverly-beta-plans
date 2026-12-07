@@ -2,7 +2,10 @@
 
 Cloud session, 4 cores (Intel Xeon @ 2.10GHz), cleverly-tmle `7fec4e78` (worktree, `PYTHONPATH`
 on its `src`), Python 3.13.14, numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, scikit-learn 1.9.1. Plans
-code as committed in `e2225e93`, the run commit (smoke runs used the same code with `--smoke`). Smoke
+code: sections 1 to 5 ran on `e2225e93` (the first run commit); sections 6 and 7 on the design
+review 1 remediation, whose run commit is `13c4b3ea` (smoke runs used the same code with `--smoke`;
+section 6 with a disjoint `--seed-prefix`). Section 2's `ltmle_re+_ltmle5` row is the old
+Rademacher-latent law, which section 7 replaces. Smoke
 outputs were scratch (`/tmp/claude-0/d1-smoke*`, deleted); this file keeps their readings.
 Read by `python smoke.py read <dir>` and `python d1_select.py <dir> --allow-partial`.
 
@@ -181,3 +184,45 @@ Reading:
 - This is the plan's thinnest margin, reached on library fits at a curve ICC of 0.25 with the
   correlated-slope `re+` law, against the oracle's 0.933 to 0.935. Per the row thread's
   instruction, it is reported before the runners start; no rule, cell or law was changed.
+
+## 7. LTMLE `re+`: a logit-scale cluster random intercept (design review 1, finding 4)
+
+The Rademacher latent of the floor study's law tops out at a curve ICC near 0.06 at `ltmle5`. The
+new `ltmle_re+` law draws no latent (delta 0) and adds a cluster offset to the outcome logit:
+`b0 + b1 A1`, `b0 ~ N(0, tau0^2)`, `b1 = lam b0 + N(0, tau1^2)`, with `tau0 = 5`, `tau1 = 6`,
+`lam = -3` (`cells.LTMLE_RE_PLUS`). Truths (`d1.ltmle_offset_truths`, in `truths.json` as
+`ltmle_re+`): Gauss-Hermite over the baseline covariates and the node-2 covariate noise (48
+nodes), trapezoid over the offset on [-8, 8] SD; `ey_regimen[always]` 0.550152, `[never]`
+0.470494, contrast 0.079658. At SD 0 the routine equals `make_longitudinal`'s truth to 1e-15, and
+a Monte Carlo draw of the law agrees (0.55015 and 0.47049).
+
+Curve ICC (`python smoke.py icc --law ltmle_re+ --tau0 5 --tau1 6 --lam -3 --reps 300`, mean and
+its SE over replicates):
+
+| design | contrast | `ey[always]` | `ey[never]` |
+| --- | --- | --- | --- |
+| `ltmle5` | 0.220 (0.005) | 0.169 (0.003) | 0.088 (0.002) |
+| equal100 | 0.263 (0.001) | 0.210 (0.001) | 0.109 (0.001) |
+| `ltmle5`, `ltmle_iid` (reference) | 0.001 | 0.001 | 0.001 |
+
+- The contrast reaches the 0.2 to 0.3 band at `ltmle5` (0.22) and on equal100 (0.26). The
+  regimen means read lower: `always` 0.17 at `ltmle5` and 0.21 on equal100, `never` about 0.1. A
+  cluster offset on the outcome logit enters only the rows still followed and uncensored at the
+  outcome node; the rest of the curve carries no cluster term, so the regimen-mean ICC flattens
+  near 0.2 as the offset grows (the tuning runs, 30 replicates each on equal100, never took
+  `always` clearly above 0.2). At `ltmle5` the regimen means have floor 9 against `J = 5`, so they are never `supported`
+  there; the contrast (floor 4) is the estimand the cell calibrates.
+- **Boundary estimates.** With extreme offsets at `J = 5` the `always` mean can land on 1, where
+  the library reports no SE (`CapabilityError` on `.std_error`). 1 of the first 40 smoke
+  replicates did; the driver now records such a replicate with the label `boundary`, keeps the
+  estimate and reads every candidate from its curve, so it counts like any other replicate (it
+  covers only if its interval does). In 200 replicates (`d1.py run --cells ltmle_re+_ltmle5
+  --reps 200 --unit 25 --smoke`): 4 boundary replicates (2.0%) for `ey[always]` and the contrast,
+  0 errors. `d1_select.py` prints the boundary count per (cell, estimand).
+- **Cost.** 0.084 s CPU a replicate for the fit and readouts at 300 replicates; each worker also
+  computes the quadrature truth once (about 8 s), so 4,000 replicates in 250-replicate units add
+  about 2 core-minutes. The cell adds about 0.1 core-hours over the old law; the cost restatement
+  stands.
+- **All 57 cells** on the run commit (`d1.py run --reps 4 --unit 4 --jobs 6 --smoke`): 228
+  replicates, 0 errors; the run guard recorded `plans_dirty: False`, `cleverly_dirty: False`.
+

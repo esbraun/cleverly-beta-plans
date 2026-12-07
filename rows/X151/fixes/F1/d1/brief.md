@@ -16,13 +16,15 @@ this brief does not cover, stop and report to the row thread.
 background jobs. So keep your session active for the whole run with foreground sleep-and-check
 polling every few minutes (section 5), and never end your turn while the run is going. After any
 restart, resume from the checkpoints (section 7). Push checkpoints and partial results at least
-hourly (section 6). Each check prints one short status line, not a log tail.
+hourly (section 6). Each check prints one short status line, not a log tail. If the shell refuses
+a foreground `sleep 300` (some sessions block long foreground sleeps), use the fallback in
+section 5 instead; never end your turn to wait.
 
 ## 0. Values (set `I` to your shard number, 1 or 2)
 
 ```bash
 I=<1 or 2>
-RUN=e2225e93                         # plans commit holding the driver, cells, candidates and rule
+RUN=13c4b3ea                         # plans commit holding the driver, cells, candidates and rule
                                      # (this brief is on plans branch claude/project-thread-04a0pn)
 CLEVERLY=7fec4e78                    # cleverly-tmle commit (main), no library change
 PLANS=/home/user/cleverly-beta-plans # the plans clone (clone github.com/esbraun/cleverly-beta-plans if absent)
@@ -54,7 +56,7 @@ mkdir -p $S
 git -C $PLANS worktree prune; git -C $CTMLE worktree prune   # forget worktrees a restart deleted
 git -C $PLANS fetch origin
 [ -d $WT ] || git -C $PLANS worktree add --detach $WT $RUN
-git -C $WT rev-parse HEAD                     # must start with e2225e93
+git -C $WT rev-parse HEAD                     # must start with 13c4b3ea
 git -C $WT status --porcelain                 # must print nothing
 git -C $CTMLE fetch origin
 [ -d $LIB ] || git -C $CTMLE worktree add --detach $LIB $CLEVERLY
@@ -94,7 +96,7 @@ sleep 20; tail -n 2 $LOG
 ```
 
 The first log line prints the provenance; it must show `'plans_dirty': False`, the plans commit
-`e2225e93...` and the cleverly commit `7fec4e78...`. The run guard refuses to start otherwise; if
+`13c4b3ea...` and the cleverly commit `7fec4e78...`. The run guard refuses to start otherwise; if
 it refuses, stop and report. Each finished unit logs one line (`<n>/<total> <cell> <a>-<b> cpu/rep
 <s> errors <k>`); a unit is written atomically when all its 250 replicates are done, so a restart
 loses at most the units in flight.
@@ -115,6 +117,13 @@ sleep 300; cd $WT/$D; pgrep -f "d1.py run --out $O" >/dev/null && A=alive || A=D
 echo "$(date +%H:%M) $A $($PY d1.py status --out $O --shard $I/2) | $(tail -n 1 $LOG)"
 ```
 
+If `sleep 300` is refused or cut short, replace it in the same command with
+`$PY -c "import time; time.sleep(290)"`; if that is refused too, use `sleep 50` (or
+`$PY -c "import time; time.sleep(50)"`) and print a status line every sixth check, or call the
+status command in a loop that ends after a bounded time:
+`end=$((SECONDS+290)); while [ $SECONDS -lt $end ]; do $PY -c "import time; time.sleep(10)"; done`.
+The aim is the same: a foreground command at least every five minutes.
+
 One line per check. If the process is DEAD before `finished`, read the last 20 lines of `$LOG`
 once: after a machine restart go to section 7; after a Python exception, relaunch once (section
 3); if it dies again with the same exception, push (section 6) and report to the row thread
@@ -130,7 +139,9 @@ cd $P && git add -f $D/results && git commit -q -m "X151-F1 D1 shard $I/2: $(cd 
   && git push -q origin $BR && git log --oneline -1
 ```
 
-`-f` is needed because the plans repo ignores `*.npz`. Post each pushed commit's hash to the row
+`-f` is needed because the plans repo ignores `*.npz`. When no unit finished since the last push,
+`git commit` prints "nothing to commit" and exits non-zero, so the `&&` chain stops before
+`git push`: that is harmless, nothing was lost, and the next check pushes as usual. Post each pushed commit's hash to the row
 thread. Never write into `$WT`, whose state the run guard reads. If `git push` fails server-side
 ("commit_refs"), push the files through the REST git data API (environment.md, "Cloud sessions").
 

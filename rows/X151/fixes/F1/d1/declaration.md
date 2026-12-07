@@ -1,7 +1,8 @@
 # X151-F1 D1 declaration: selecting the clustered variance, count and condition on library fits
 
-Development study D1 of [the fix plan](../plan.md), rev 3.1, section 4 (step 2 of section 11).
-Owner: X151. Status: declared, smoked, not run. Plans run commit: `e2225e93` (holds `d1.py`,
+Development study D1 of [the fix plan](../plan.md), rev 3.2, section 4 (step 2 of section 11).
+Owner: X151. Status: declared, smoked, remediated after [design review 1](design-review-1.md), not
+run. Plans run commit: `13c4b3ea` (holds `d1.py`,
 `cells.py` and `cells.json`, `family.py` with the candidate list, `d1_select.py` with the rule,
 `truths.json`), committed before the first D1 replicate. Library: cleverly-tmle `7fec4e78`
 (main), with no library change. Runner brief: [brief.md](brief.md). Smoke record:
@@ -39,6 +40,14 @@ to plan review (plan section 4).
   concentration). LTMLE truths are `make_longitudinal`'s quadrature truths, exact for every latent
   (`clustered_longitudinal_laws`).
 - **The rule**: `d1_select.py`, with the readings below.
+- **Run guard** (`d1.py run` without `--smoke`): refuses unless the plans tree is a git checkout
+  at a recorded commit, with no change to `d1.py`, `cells.py`, `cells.json`, `family.py`,
+  `d1_select.py`, `truths.json`, `../screen/cand3.py` or S1's `_law.py` (every plans file the run
+  imports or reads), and cleverly-tmle is `7fec4e78` with `src` and `tests/studies` clean. Every
+  unit file records the provenance.
+- **Outcome routing, fixed now.** If no candidate passes rules 1 and 2, D1's table goes back to
+  plan review with a remediation proposal; nothing is implemented, and no cell is rerun to change
+  the outcome (plan section 4, rev 3.2).
 
 ## Estimators and what is stored
 
@@ -102,7 +111,9 @@ to plan review (plan section 4).
     smoke found the library's floor equal to `cells.FLOORS` in every replicate): withheld when
     `floor(K + 0.5) < 3` (or the variance is undefined), `supported` when `floor(K + 0.5)` reaches
     the floor (and `I <= 1.07` for a `c` candidate), `few_cluster_plugin` otherwise. Today's
-    control reads the raw positive-mass `J` the same way and equals the library's label in every
+    control is the raw-`J` cluster rule: it reads the raw positive-mass `J` the same way (on JK1
+    cells too, where the library's own label comes from the replicate design and is not today's
+    control) and equals the library's label in every
     smoke replicate the library labels `supported`; the support-row component of the library's
     label (registered coverage) is outside the rule and not modelled.
 11. **JK1 cells**: the interval is the library's replicate interval (survey variance and df, plan
@@ -110,8 +121,14 @@ to plan review (plan section 4).
     point floor), and with the condition for a `c` candidate; it never withholds. The counts,
     `I` and the variances are computed on the PSU groups as on clusters.
 12. **LTMLE**: `iid` is the end-of-study law with no cluster component (delta 0); `re` the floor
-    study's scaled latent; `re+` the Rademacher latent, the strongest the law admits (its curve
-    ICC is about 0.06 at `ltmle5`; the law cannot reach 0.2). The arms are the follow indicators
+    study's scaled latent; `re+` adds no latent but a logit-scale cluster random intercept and
+    treatment slope to the outcome logit, `b0 + b1 A1` with `b0 ~ N(0, 5^2)` and
+    `b1 = -3 b0 + N(0, 6^2)` (`cells.LTMLE_RE_PLUS`), with truths by quadrature
+    (`d1.ltmle_offset_truths`, smoke.md section 7). Measured curve ICC (300 replicates): contrast
+    0.220 at `ltmle5` and 0.263 on equal100; `ey[always]` 0.169 and 0.210; `ey[never]` 0.088 and
+    0.109. The regimen means flatten near 0.2 because the offset reaches only the followed,
+    uncensored rows at the outcome node; at `ltmle5` they are never supported (floor 9, `J = 5`),
+    and the contrast, which the cell calibrates, is in the band. The arms are the follow indicators
     of the regimens the estimate reads (both for the contrast) at nodes 1 and 2 (`A1 = r`; `A1 =
     r`, `C1 = 1` and `A2 = r`); Karm and Kcarry take the minimum over them, Ktest rejects when any
     indicator's test rejects; V3a falls back to V3; the centring mass is the subject weight.
@@ -156,14 +173,23 @@ to plan review (plan section 4).
 5. **Rule 4**: the tied set is every candidate passing rules 1 and 2 whose score is at least the
    best minus 2. The width is the median, over the (cell, estimand) pairs every tied candidate
    supports in at least 95%, of the median supported interval width over the cell's Monte Carlo
-   SD of the estimate (all replicates); the smaller wins, compared to 1e-9. Then design-only
+   SD of the estimate (all replicates). Widths within 2% of the narrowest tied candidate's
+   (`width <= 1.02 x min`) count as tied, and the declared theory order below decides among
+   them; a candidate wider than that ranks after them by width (plan rev 3.2). Then design-only
    counts (K0, KA, Kcarry, Kclus, Ktest, Karm, one tier), Krho, KP; IK before CSS; V3t, V3a, V3,
    V2, V1; without the condition before with. The plan orders nothing inside the design-only
    tier, so a tie left after every key is broken by the declared list order, and the output says
    so.
 6. **Errors**: a replicate whose fit raised is recorded, counted and left out of every
    denominator, for every candidate alike. `d1_select.py` refuses a cell without its declared R
-   unit files (all replicates, errored or not, are written).
+   unit files (all replicates, errored or not, are written). A cell with more than 0.5% errored
+   replicates is printed under "DIAGNOSE BEFORE SELECTION", and the ranking stays provisional
+   until the row thread has diagnosed it; the diagnosis never reruns a cell.
+7. **Boundary estimates**: where the estimate lies on the parameter's boundary (a yes/no mean at
+   0 or 1) the library withholds SE, CI and df. That replicate is not an error: it is recorded
+   with the library label `boundary`, kept in every denominator, and every candidate is read from
+   its curve as usual. `d1_select.py` prints the boundary count per (cell, estimand). The smoke
+   saw it only in `ltmle_re+_ltmle5` (2.0% of 200 replicates).
 
 ## Smoke (smoke.md)
 
@@ -174,7 +200,10 @@ to plan review (plan section 4).
   every `ctk` cell for the ATE and arm means), far inside 1e-12.
 - **Floors**: the library's `estimand_floor` equals `cells.FLOORS` in every replicate.
 - **Today's control**: reads `supported` wherever the library does.
-- **Errors**: none in 1,140 + 2,000 smoke replicates.
+- **Errors**: none in 1,140 + 2,000 smoke replicates, and none in the remediation smokes (200
+  `ltmle_re+_ltmle5` replicates and 4 replicates of each of the 57 cells on `13c4b3ea`).
+- **LTMLE `re+`**: smoke.md section 7 (ICC, truths, boundary estimates, cost).
+- **Fewlarge `re+` pilot**: smoke.md section 6 (below, "Open points").
 - **Design values**: K0 4.00 and I 1.224 at giant0.5, 10.91 at fewlarge, 36.36 at tenlarge, 8.67 at
   slack10, 4.55 and I 1.016 at `ltmle5`, 3.92 on the weighted-10 design, Ktest 4.00 on `ctk` 4 of
   40 and 10.88 on `mix6`: the plan's values.
@@ -202,21 +231,23 @@ needed (no R phase).
 
 The row thread restores both shards' unit files into one directory and runs
 `python d1_select.py <dir> --json d1-select.json`, which prints the provenance (it must read the
-run commit `e2225e93` and cleverly `7fec4e78`), the ranked table, the winner or "none passes"
-and the D1 table. The result, its table and section 8's derived R go into plan rev 4 (plan
+run commit `13c4b3ea` and cleverly `7fec4e78`), the ranked table, the winner or "none passes"
+and the D1 table. The shards push to two results branches, which are also their checkpoint
+branches: `claude/x151-f1-d1-results-shard1` and `claude/x151-f1-d1-results-shard2`. If no
+candidate passes, the routing above applies: the table goes to plan review with a remediation
+proposal, nothing is implemented, and no cell is rerun. The result, its table and section 8's derived R go into plan rev 4 (plan
 section 4). A red reading goes to diagnosis, never to a rerun; no threshold, cell or seed moves
 after the run.
 
 ## Open points for the row thread
 
-- **The fewlarge `re+` edge.** On 250 smoke replicates V3tc/Ktest covered the ATE 0.928 (SE
-  ratio 1.05) at the measured curve ICC of 0.25 (the pilot read 0.933 to 0.935 at ICC 0.1 to
-  0.3). The coverage floor of rule 2(a) (exact 99% lower end at least 0.92) needs an observed
-  coverage of at least 0.9264 at R = 12,000, so it passes with probability 0.76 at a true 0.928,
-  0.94 at 0.930, 0.29 at 0.925 and 0.04 at 0.922 (exact binomial). Plan section 8 gives "about
-  0.6" at 0.922; the exact figure is 0.04, so section 8's sentence needs correcting in rev 4. If
-  the cell fails for every candidate, D1 ends in "none passes", which the plan routes to plan
-  review.
-- **No separate design review of D1** is on record beyond the plan reviews (reviews 1 and 2 and
-  the rev 3 check read section 4). The readings above are new; the row thread decides whether
-  they need a reviewer before the runners start.
+- **The fewlarge `re+` edge (pilot, smoke.md section 6).** A disjoint-seed pilot (2,000
+  replicates, seeds disjoint from D1's through `--seed-prefix`) puts every candidate that supports
+  the ATE there (the design-only counts) at a coverage of 0.914 to 0.919, with 99% upper ends at
+  0.929 and 0.934; rule 2(a) needs an observed 0.9264 at R = 12,000 (pass probability 0.000 at
+  0.914, 0.001 at 0.919, 0.036 at 0.922, 0.285 at 0.925). Krho and KA read K 4.2 to 4.5 there and
+  do not support the cell. The leader's true coverage is most likely below the floor, so D1 is
+  likely to end in "none passes" through this cell. Per the row thread's instruction this is
+  reported before the runners start, and the rule is unchanged.
+- **Design review 1** is on record ([design-review-1.md](design-review-1.md), with its
+  remediation table).
