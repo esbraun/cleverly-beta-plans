@@ -149,5 +149,5 @@ A fresh reviewer (Opus, medium) reran every repro and read this file: F1 to F5 c
 duplicate. Remediation: F1 wording (only `submodel_alpha` fails after the learners); F2 now
 records that the auto bound saturates near an effective n of 15; F6 filed for the label of an
 unsolved fit; the spy-fold, cluster-fold, frame-mutation, unseeded-RNG and auto-bound checks
-recorded above. Open after review: C6 (X145 harness), the one-step ladder and fuzzer (X145),
-the twins tutorial (running).
+recorded above. Closed since the review: C6 (X145 harness, table above), the one-step ladder
+and fuzzer (X145), and the twins tutorial (pass).

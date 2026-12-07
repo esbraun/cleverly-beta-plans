@@ -2,7 +2,7 @@
 
 ## Current state
 
-- 2026-12-07 02:45Z: audit phase done; fixing phase. Pinned cleverly-tmle `main`
+- 2026-12-07: audit phase done; fixing phase. Pinned cleverly-tmle `main`
   7fec4e78 for every measurement. Venv: Python 3.13, `cleverly[dev]` + CatBoost 1.2.10,
   NumPy 2.5.4, pandas 3.1.1, scikit-learn 1.9.1.
 - Done: promises.md (C1), probes p00-p25, coverage.md C1-C7, findings X150-F1 to F7 (all minor
@@ -16,7 +16,10 @@
   /home/user/x150-minors): F1, F2, F3 (engine `simultaneous=None` default; explicit True refuses
   before any learner), F4, F7 (methods table and question-summary note naming
   `q_bounds=(lower, upper) or cross_fit=False`), seven tutorials re-executed (only that note
-  changed; twins reproduced every other output). Implementation review running, then CI, merge.
+  changed; twins reproduced every other output). Implementation review (Opus medium, 12-07):
+  nothing blocking; remediated in 02d99ec4 (RieszTMLEMethod passes an unset band through on a
+  repeated fit, NumPy scalars accepted, saturation refusal skips ATT/ATC-only fits, six tests
+  that read the old True default). CI running.
 - Scale cells all done; F8 (major, n_jobs memory) is in the fix table, owner X136. Plans #1401
   merged the C6 table, F8 and the X136 evidence.
 - Tutorials: point-treatment-tmle, cross-fitting and twins-causal-inference all reproduce.
