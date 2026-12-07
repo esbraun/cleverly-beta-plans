@@ -2,23 +2,20 @@
 
 ## Current state
 
-- State: probes C1-C7 done at cleverly-tmle main `4e57880a` except the tutorials and runner B's
-  IPSI R2/default cells. Findings review 1 done (`findings-review-1.md`): F3 is a blocker.
-- Findings: F1 (major, fixed by X156's cleverly-tmle #1034, merged), F2 (major, maybe blocker:
-  `Stochastic` DataFrame densities read by position), F3 (major, label: support key ignores the
-  factor range), F4 (minor), F5 (nit), F6 (major, IPSI memory, owner X137), F7 (major, guard
-  refuses parallel IPSI), F8 (minor, false truncation warning on incremental fits), F9 (minor, degenerate mechanism
-  not reported). F2 stays major.
-- Branches: plans `claude/project-thread-5qwg4g`; runner branches `claude/x157-scale-A` (plans
-  #1448), `claude/x157-scale-B`.
-- Open PRs: plans #1448 (runner A results), plans #1449 (findings, plans); cleverly-tmle #1053
-  (F3, F10 fix), #1056 (F2 fix).
-- Running jobs: runner B.
+- State: probes C1-C7 done. Runner A (#1448) and runner B (#1470) results recorded; the default-
+  library IPSI cell timed out at 5 h and went to X138 as a second witness of X163-F10.
+- Findings: F1 fixed (X156 #1034), F2 fixed (#1056, merged), F3 and F10 (blockers) in
+  cleverly-tmle #1053 (reviewed, CI queued), F6 (major, owner X137), F7 (major, guard refuses
+  parallel IPSI; plan rev 1 `fix-F7-plan.md`, review pending), F4, F5, F8, F9 minors open.
+- Branches: plans `claude/project-thread-5qwg4g`; runner branches `claude/x157-scale-A`,
+  `claude/x157-scale-B`; cleverly-tmle `claude/x157-f3-factor-range`, `claude/x157-f7-guard-share`
+  (empty so far).
+- Open PRs: plans #1448, #1449, #1470; cleverly-tmle #1053.
+- Running jobs: none.
 - Open decisions: none.
-- Scratch: `/tmp/audit-X157` (generated data and harness records; deleted at the end).
-- Next step: merge #1053 on green CI; then F2 (Stochastic DataFrame density), F7 (guard worker
-  share, coordinate with X163), a minors PR (F4, F5, F8, F9). Plans CI queue is backed up
-  (80+ queued runs); merge #1448 and #1449 when green.
+- Scratch: `/tmp/audit-X157` (deleted at the end).
+- Next step: merge #1053, #1449, #1470, #1448 when green (CI queue backed up); review the F7
+  plan, then measure and fix; minors PR (F4, F5, F8, F9).
 
 ## Log
 
@@ -35,3 +32,5 @@ One dated entry per step, newest last.
   implementation review 1 fixed; cleverly-tmle #1053 opened.
 - 2026-12-07: F2 fix reviewed, cleverly-tmle #1056 opened; F7 plan rev 1 (measure first);
   F1 fixed by X156's #1034 (merged a0967d8d).
+- 2026-12-07: #1056 merged (F2 fixed); runner B recorded (R2 pass apart from F6; default
+  cell to X138 under X163-F10).
