@@ -1,0 +1,37 @@
+{"module": "learned_rule_contrast", "estimates": 20, "skew_t": 0, "max_rel_df": 1.4370726830748026e-12, "max_abs_accel": 9.77646782973629e-15, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 8.745009728081341e-13, "status": "ok", "seconds": 0.3}
+{"module": "learned_rule_arms", "estimates": 4, "skew_t": 0, "max_rel_df": 2.220446049250313e-16, "max_abs_accel": 2.6020852139652106e-18, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.5286809653697394e-16, "status": "ok", "seconds": 0.4}
+{"module": "canonical_cvtmle", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.5}
+{"module": "learned_rule_stacked", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.9}
+{"module": "few_cluster_floor", "status": "no draw_and_fit"}
+{"module": "learned_rule_optimal_compositions", "estimates": 44, "skew_t": 0, "max_rel_df": 4.440892098500626e-16, "max_abs_accel": 4.336808689942018e-18, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.6079527569062113e-16, "status": "ok", "seconds": 1.8}
+{"module": "learned_rule_learners", "estimates": 16, "skew_t": 0, "max_rel_df": 2.020605904817785e-14, "max_abs_accel": 1.689186984732416e-16, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.5123521734502037e-14, "status": "ok", "seconds": 3.1}
+{"module": "few_cluster_floor_tmle", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.7}
+{"module": "fold_evaluated_strata_properties", "status": "no draw_and_fit"}
+{"module": "learned_rule_ovb_limits", "estimates": 750, "skew_t": 126, "max_rel_df": 3.0042635046356736e-12, "max_abs_accel": 1.408768934840765e-14, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.260000544688694e-12, "status": "ok", "seconds": 3.6}
+{"module": "few_cluster_fold_variance", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.8}
+{"module": "fold_evaluated_cvtmle", "estimates": 40, "skew_t": 15, "max_rel_df": 5.516032075547628e-12, "max_abs_accel": 1.7802244596000494e-13, "max_rel_ci": 3.9371384151180324e-13, "max_abs_ci": 1.0769163338864018e-14, "max_mean_over_sd": 1.1259134319826509e-11, "status": "ok", "seconds": 0.4}
+{"module": "learned_rule_ep_declared", "estimates": 16, "skew_t": 0, "max_rel_df": 8.415490526658687e-14, "max_abs_accel": 6.164773552752578e-16, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 5.5086026447438653e-14, "status": "ok", "seconds": 663.6}
+{"module": "learned_rule_contrast_comparators", "estimates": 48, "skew_t": 0, "max_rel_df": 2.220446049250313e-16, "max_abs_accel": 5.421010862427522e-19, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 7.446969817089786e-17, "status": "ok", "seconds": 0.7}
+{"module": "learned_rule_compositions", "estimates": 8, "skew_t": 0, "max_rel_df": 2.2293278334473143e-13, "max_abs_accel": 1.680947048221526e-15, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.5038477662280643e-13, "status": "ok", "seconds": 0.8}
+{"module": "repeated_crossfit", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.5}
+{"module": "learned_rule_strata", "estimates": 64, "skew_t": 24, "max_rel_df": 1.3322676295501878e-15, "max_abs_accel": 1.734723475976807e-17, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 6.386118151207439e-16, "status": "ok", "seconds": 0.8}
+{"module": "learned_rule_cvtmle", "estimates": 8, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.6387687697689425e-18, "status": "ok", "seconds": 0.5}
+{"module": "support_cases", "status": "no draw_and_fit"}
+{"module": "fold_evaluated_strata", "estimates": 192, "skew_t": 72, "max_rel_df": 3.3306690738754696e-15, "max_abs_accel": 4.85722573273506e-17, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.533124071828698e-15, "status": "ok", "seconds": 0.5}
+{"module": "learned_rule_ep", "estimates": 16, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 3.257672175408636e-17, "status": "ok", "seconds": 13.3}
+{"module": "learned_rule_optimal_value", "estimates": 4, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.9356921532882264e-17, "status": "ok", "seconds": 0.3}
+{"module": "repeated_crossfit_properties", "status": "no draw_and_fit"}
+{"module": "missingness_tilt_inference", "estimates": 28, "skew_t": 0, "max_rel_df": 8.121570083119423e-11, "max_abs_accel": 3.383907737353198e-12, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.140170634932897e-10, "status": "ok", "seconds": 1.1}
+{"module": "clustered_few_cluster_tmle", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.7}
+{"module": "cvtmle_properties", "status": "no draw_and_fit"}
+{"module": "learned_rule_in_sample", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 0.1}
+{"module": "learned_rule_intermediate", "estimates": 8, "skew_t": 0, "max_rel_df": 3.552713678800501e-15, "max_abs_accel": 1.5584593077849762e-15, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.3948910106488758e-13, "status": "ok", "seconds": 0.4}
+{"module": "learned_rule_split_mean", "estimates": 44, "skew_t": 0, "max_rel_df": 2.0268231537556858e-12, "max_abs_accel": 1.5754758608821362e-14, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.4092046869936307e-12, "status": "ok", "seconds": 2.2}
+{"module": "fold_targeted_cvtmle_properties", "status": "no draw_and_fit"}
+{"module": "learned_rule_stacked_properties", "status": "no draw_and_fit"}
+{"module": "clustered_unequal_cvtmle", "estimates": 0, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0, "status": "ok", "seconds": 1.5}
+{"module": "clustered_unequal_properties", "status": "no draw_and_fit"}
+{"module": "fold_targeted_cvtmle", "estimates": 4, "skew_t": 0, "max_rel_df": 6.661338147750939e-16, "max_abs_accel": 1.691355389077387e-17, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 1.0573462368994842e-15, "status": "ok", "seconds": 0.9}
+{"module": "clustered_few_cluster_properties", "status": "no draw_and_fit"}
+{"module": "learned_rule_cvtmle_boundary", "estimates": 8, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.451395463929739e-18, "status": "ok", "seconds": 0.7}
+DONE
