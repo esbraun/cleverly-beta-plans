@@ -71,10 +71,10 @@ def case(label, study, estimand, extra=None, build=None):
         print("   warn:", nme)
 
 
-case("C01 Effect with one policy", dose, MTPE([Shift(0.5, cap=None)]))
+case("C01 Effect with one policy", dose, None, build=lambda: MTPE([Shift(0.5, cap=None)]))
 case("C02 Effect with one policy and reference", dose, None, build=lambda: MTPE([Shift(0.5, cap=None)], reference="+0.5"))
 case("C03 Effect reference not a policy name", dose, None, build=lambda: MTPE([Shift(0.0, cap=None), Shift(0.5, cap=None)], reference="nope"))
-case("C04 two Shifts with equal delta, different caps (default names)", dose, MTP([Shift(0.5, cap=None), Shift(0.5, cap=1.5)]))
+case("C04 two Shifts with equal delta, different caps (default names)", dose, None, build=lambda: MTP([Shift(0.5, cap=None), Shift(0.5, cap=1.5)]))
 case("C05 Shift on a binary treatment", CausalStudy(f.assign(A=(f.A > 0).astype(int)), design=PointTreatment(outcome="Y", treatment="A", adjustment=["W1", "W2"])), MTP([Shift(0.5, cap=None)]))
 case("C06 Shift(1) on 0/1 binary treatment (maps levels to levels where capped)", CausalStudy(f.assign(A=(f.A > 0).astype(int)), design=PointTreatment(outcome="Y", treatment="A", adjustment=["W1", "W2"])), MTP([Shift(1.0, cap=1.0)]))
 bad_inv = ModifiedPolicy("bad inverse", pieces=(Piece(-np.inf, np.inf, lambda a, h: a + 0.5, lambda b, h: b - 0.4, lambda b, h: 1.0),), policy_kind="known")

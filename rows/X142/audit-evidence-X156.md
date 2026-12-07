@@ -1,0 +1,43 @@
+# X156 audit evidence for X142: the binned dose density at 100k rows
+
+Audit row X156 (continuous modified treatment policies and densities), measured with the X145
+harness on cleverly-tmle main `4e57880a`, 4 cloud cores, BLAS on one thread. Every record is
+flagged `LOADED`: other audit jobs shared the machine, so walls are upper bounds. Route:
+`rows/X156/probes/mtp_routes.py` (a point `ModifiedTreatmentPolicyEffect` with
+`Shift(0.0)` and `Shift(0.5)`, `cap=None`). Data: the harness `point` family, continuous
+treatment, binary outcome, p = 100 (355 encoded columns; design 285 MB at n = 100k). L0
+learners. Specs: `rows/X156/scale/specs/`; records stay in the X156 scratch (HOWTO rules).
+
+## Cells
+
+| cell | route | n | status | wall s | learner s | overhead s | peak GB | peak above data, designs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pilot-cls | classifier (default) | 10,000 | completed | 0.9 | 0.1 | 0.8 | 0.60 | 2.9 |
+| pilot-den | density, default bins | 10,000 | completed | 33.7 | 1.2 | 32.5 | 1.56 | 45.3 |
+| R0-cls | classifier (default) | 100,000 | completed | 11.9 | 1.1 | 10.9 | 1.73 | 3.2 |
+| R0-den | density, default bins (167) | 100,000 | refused by the memory guard (32.6 GiB) | | | | 0.82 | |
+| R0-den40 | density, 40 bins (82 after refinement) | 100,000 | refused by the memory guard (13.5 GiB) | | | | | |
+| R0-den17 | density, 17 bins | 100,000 | completed | 210.5 | 6.6 | 204.0 | 6.89 | 21.0 |
+
+Warm fit shown; the cold fit of R0-den17 was 213.0 s. The guard's refusal is clean
+(`MethodConfigurationError`, `invalid_declaration`, before any learner) and names the largest bin
+count that fits: "Pass density_bins=17 or fewer".
+
+## What this confirms for X142
+
+- The pooled hazard table is the chokepoint X142 lists. At 100k x 100 with 12.6 GiB free, the
+  default bins and 40 requested bins are refused, and the largest admitted count (17) breaches the
+  audit's 3 GB / 8-designs line at 6.9 GB, 21 designs above the data.
+- Overhead, not the learner, dominates the density route: 204 s of 210 s at R0-den17, 32.5 of
+  33.7 s at 10k. At 10k a cProfile put about 30 of 37 s in `_long_expansion`
+  (`src/cleverly/learners/density.py`, the dense branch), in the loop
+  `np.take(covariates[:, j], rows, out=design[:, j])`. Each column write is strided by the row
+  width of a C-order design (p + K columns), so every write touches a new cache line. Filling
+  row blocks (`design[block, :p] = covariates[rows[block]]`) gives identical bytes with
+  contiguous writes and a bounded temporary; this is an exact, analysis-preserving fix to assess.
+- The classifier route (the default for a dose policy) passes R0: 11.9 s and 3.2 designs.
+- R1 (CatBoost) cells are pending a runner (`rows/X156/scale/specs/R1-cls.json`,
+  `R1-den17.json`); the overhead threshold
+  max(2 min, 0.5 x R1 learner time) is judged when they report.
+
+Owner of any fix: X142. X156 files no finding for this chokepoint.
