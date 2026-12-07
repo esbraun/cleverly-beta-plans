@@ -154,13 +154,14 @@ studies it moves listed and regenerated.
   mixed generator (`harness/data.py`: 70% correlated continuous, 20% binary, 10% categorical),
   encoded as the library encodes them. The outcome comes from the harness's signal: binary for
   classification, continuous for regression.
-- **Grid.** It times one fit of each (member, task) on rows {5k, 10k, 30k} and encoded widths
-  {30, 100, 355}, 2 repeats (1 at 30k). It records CPU seconds (process user plus system), the
+- **Grid.** It times one fit of each (member, task) on rows {5k, 10k, 30k} and harness p
+  {8, 30, 100} (encoded widths 12, 106, 355), 2 repeats (1 at 30k). It records CPU seconds (process user plus system), the
   quantity the model prices, beside the wall time.
-- **Settings.** One process at a time, BLAS and OpenMP at one thread, at a pinned cleverly-tmle
-  commit, on a 4-core cloud session, one cell after another.
-- **Held out.** Acceptance points at 90k rows (R1's training size) at widths 100 and 355, one
-  repeat each, not used in the fit. A second reserve set at 60k rows, width 200, is timed in the
+- **Settings.** BLAS and OpenMP at one thread, at a pinned cleverly-tmle commit, on a 4-core
+  cloud session: two processes (one per task) side by side, each running its cells one after
+  another, so at most 2 of 4 cores are busy.
+- **Held out.** Acceptance points at 90k rows (R1's training size) at widths 106 and 355, one
+  repeat each, not used in the fit. A reserve point at 60k rows, width 213, is timed in the
   same run and read only if the model form is revised.
 - **Runner.** The run is several hours, mostly the 90k regression forests, so it goes to a
   run-only runner under a brief (`rows/X138/brief-calibrate.md`) that pushes a checkpoint after
