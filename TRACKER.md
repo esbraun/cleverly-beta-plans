@@ -64,6 +64,10 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 10 | X172-F10 | major: NCO in the adjustment set prints a rounding-error z (`findings/X172-F10.md`). Owner: X172 | refusal merged | none |
 | 10b | X172-F11 | major: a refute checkpoint keys a frame or series argument by its repr, so a resume can load another request's draws (`findings/X172-F11.md`). Owner: X172 | value-digest key merged with a regression test | none |
 | 11 | X148-F7 | major: clustered fold-evaluated `covariance()`/`contrast()` disagree with the reported variance (`findings/X148-F7.md`). Owner: X148 | #1025 merged | none |
+| 1e | X176-F1 | blocker: marginal-bound limits read licensed at every Gamma on a fit inside study SH's scope; SH measured Gamma = 1.5 ([finding](external-review/library-audit-2026-12-06/findings/X176-F1.md)). Owner: X176 thread, branch `claude/x176-f1-gamma-licence` | per-row licence capped at the measured Gamma, witness and mutation control, merged | none |
+| 11b | X176-F3 | major: `tipping_gamma` searches 0 for a ratio, so `rr`/`or` report no crossing (with X176-F7, facade and free-function defaults) ([finding](external-review/library-audit-2026-12-06/findings/X176-F3.md)). Owner: X176 | resolver of each parameter's null, merged with tests | none |
+| 11c | X176-F4 | major: `tipping_gamma` 128 s at R0 against a 10 s fit ([finding](external-review/library-audit-2026-12-06/findings/X176-F4.md)). Owner: X176 | adaptive search under 60 s at R0, equivalence and two-crossing witnesses, merged | X176-F3 |
+| 11d | X176-F2 | major: continuous `marginal_bounds` default (quantile LP) 6 to 13 h at 100k x 100 ([finding](external-review/library-audit-2026-12-06/findings/X176-F2.md)). Owner: X143 (scoped chokepoint); X176's minors PR prices it `expensive` and documents the cost meanwhile | X143's solver fix merged, study SH regenerated if the default learner changes | none |
 
 Not scheduled as fix work: owners whose reading finds no defect and whose interval errs wide or
 already reads experimental or refused. They close only when their study regenerates for another
@@ -173,7 +177,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 154 | X173 Refutation: generated-outcome tests (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X173/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
-| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | auditing (thread "Audit sensitivity bounds (X176)", claimed 2026-12-07); scope `rows/X176/scope.md` | X176 thread | promises.md (C1), then probes |
+| 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | fixing (thread "Audit sensitivity bounds (X176)"); audit filed F1 (blocker), F2-F4 (major), F5-F10 (minor); scope `rows/X176/scope.md` | X176 thread | F1 PR, then F3 (+F7), F4, minors PR; T11 E-value example waits on the local read |
 | 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | auditing (thread "Audit positivity, truncation and balance (X177)"); scope `rows/X177/scope.md` | none | promises.md, then probes |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
@@ -221,3 +225,4 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
+- 2026-12-07 11:xx: X176 findings filed (F1 blocker, F2-F4 major, F5-F10 minor); fix-table entries X176-F1 to F4; status fixing.
