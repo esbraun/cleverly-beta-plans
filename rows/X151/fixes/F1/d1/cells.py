@@ -1,7 +1,8 @@
 """X151-F1 D1: the 57 cells of plan section 4, their designs, laws, estimands, R and floors.
 
 `python cells.py` prints the table and writes `cells.json` beside this file. The candidate list
-is `family.CANDIDATES` (111: today's control V0/raw J, then 5 variances x 2 conditions x 11 counts).
+is `family.CANDIDATES` (165: today's control V0/raw J, then 5 variances x 2 conditions x 11 counts,
+then plan rev 4's 54 reference-df candidates).
 
 Floors: every estimand reads the floor the library reports for it (`estimand_floor` at cleverly
 `7fec4e78`): stacked TMLE ATE 9, arm means and ATT 15 (`POINT_ESTIMAND_FLOORS`); cross-fitted LTMLE

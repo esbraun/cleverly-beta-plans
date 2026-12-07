@@ -24,7 +24,9 @@ section 5 instead; never end your turn to wait.
 
 ```bash
 I=<1 or 2>
-RUN=13c4b3ea                         # plans commit holding the driver, cells, candidates and rule
+RUN=<rev 4 run commit>               # plans commit holding the driver, cells, candidates and rule
+                                     # (set when plan rev 4 and its family.py are committed; 13c4b3ea
+                                     # holds rev 3.2's 111 candidates and is no longer the run commit)
                                      # (this brief is on plans branch claude/project-thread-04a0pn)
 CLEVERLY=7fec4e78                    # cleverly-tmle commit (main), no library change
 PLANS=/home/user/cleverly-beta-plans # the plans clone (clone github.com/esbraun/cleverly-beta-plans if absent)
@@ -56,7 +58,7 @@ mkdir -p $S
 git -C $PLANS worktree prune; git -C $CTMLE worktree prune   # forget worktrees a restart deleted
 git -C $PLANS fetch origin
 [ -d $WT ] || git -C $PLANS worktree add --detach $WT $RUN
-git -C $WT rev-parse HEAD                     # must start with 13c4b3ea
+git -C $WT rev-parse HEAD                     # must start with $RUN
 git -C $WT status --porcelain                 # must print nothing
 git -C $CTMLE fetch origin
 [ -d $LIB ] || git -C $CTMLE worktree add --detach $LIB $CLEVERLY
@@ -96,7 +98,7 @@ sleep 20; tail -n 2 $LOG
 ```
 
 The first log line prints the provenance; it must show `'plans_dirty': False`, the plans commit
-`13c4b3ea...` and the cleverly commit `7fec4e78...`. The run guard refuses to start otherwise; if
+`$RUN` and the cleverly commit `7fec4e78...`. The run guard refuses to start otherwise; if
 it refuses, stop and report. Each finished unit logs one line (`<n>/<total> <cell> <a>-<b> cpu/rep
 <s> errors <k>`); a unit is written atomically when all its 250 replicates are done, so a restart
 loses at most the units in flight.

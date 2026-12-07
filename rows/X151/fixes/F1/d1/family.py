@@ -3,7 +3,12 @@
 `components` turns one estimate's influence curve (and its design: clusters, weights, centring
 mass, arms) into the numbers every candidate reads: the six variances, the eleven counts (with the
 IK form per variance), the dominance inflation `I`, the curve ICC and Ktest's test outcome.
-`readout` turns those numbers into one candidate's `K`, label and interval half-width. Both
+`readout` turns those numbers into one candidate's `K`, label and interval half-width. Plan rev 4
+adds the reference-df modes (section 3, "Reference df"): a candidate's count string may end in
+`@r`, `@rT` or `@rL`, which reads the Satterthwaite df of V3 under the random-effects working model
+(`Krho_ik - 1`, Imbens and Kolesar's K_IK) for the t reference, always (`r`) or when the one-way
+ANOVA F test of the curve's cluster means rejects at 0.001 (`rT`), and with `rL` also for the
+label. Both
 `d1.py` (per replicate) and `d1_select.py` use them, so the rule the runner records and the rule
 the selection reads are the same code.
 
@@ -42,7 +47,12 @@ KCOLS = (*CSS_COUNTS, *(f"{p}_ik_{b}" for p in IK_PROXIES for b in IK_BASES), "K
 # 5 variances x 2 conditions x 11 counts = 110, plus today's control (V0, raw J) first
 CANDIDATES = [("V0", "raw")] + [(v + c, k) for v in ("V1", "V2", "V3", "V3a", "V3t") for c in ("", "c")
                                 for k in COUNTS]
-assert len(CANDIDATES) == 111
+# plan rev 4: the reference-df modes, on the conditioned V3 forms and the design-only counts
+DF_MODES = ("rT", "r", "rL")
+DF_TEST_LEVEL = 0.001       # convention (viii): the ANOVA F pretest of "rT" and "rL"
+DF_COUNTS = ("K0_css", "K0_ik", "Karm_css", "Kcarry_css", "Kclus_css", "Ktest_css")
+CANDIDATES += [(v, f"{k}@{d}") for v in ("V3tc", "V3ac", "V3c") for k in DF_COUNTS for d in DF_MODES]
+assert len(CANDIDATES) == 165
 
 WITHHELD, PLUGIN, SUPPORTED = 0, 1, 2
 LABEL_NAMES = {WITHHELD: "withheld", PLUGIN: "few_cluster_plugin", SUPPORTED: "supported"}
@@ -72,12 +82,25 @@ def _chi2_rejects(arm, cl, m, J):
     return bool(stats.chi2.sf(chi, multi.sum() - 1) < KTEST_LEVEL)
 
 
+def _anova_p(ic, cl, m, J):
+    """One-way ANOVA F test of the curve's cluster means (the "rT"/"rL" pretest)."""
+    n = ic.size
+    if J < 2 or n - J < 1:
+        return 1.0
+    tot = np.bincount(cl, ic, minlength=J)
+    ssb = np.sum(tot ** 2 / m) - tot.sum() ** 2 / n
+    ssw = np.sum(ic ** 2) - np.sum(tot ** 2 / m)
+    if ssw <= 0:
+        return 0.0
+    return float(stats.f.sf((ssb / (J - 1)) / (ssw / (n - J)), J - 1, n - J))
+
+
 def _recentre(S, s):
     return S - s * S.sum()
 
 
 def components(ic, cl, w, centring, arms, tests, v3a_parts=None):
-    """Every number the 111 candidates read, for one estimate.
+    """Every number the 165 candidates read, for one estimate.
 
     ic : (n,) the library's influence curve of the estimate.
     cl : (n,) cluster codes 0..J-1, every code holding positive weight mass.
@@ -152,15 +175,23 @@ def components(ic, cl, w, centring, arms, tests, v3a_parts=None):
             K[f"{p}_ik_{b}"] = satt(g, s, aw[b]) + 1 if lev_ok and np.all(np.isfinite(aw[b])) else np.nan
     infl = math.sqrt((J - 1) / J * np.sum((tq * (1 - 2 * s) + s * s) / one_s ** 2)) if lev_ok else np.inf
     return {"J": J, "var": np.array([var[v] for v in VARIANCES]), "K": np.array([K[k] for k in KCOLS]),
-            "I": infl, "rho": rh, "rej": rej, "smax": float(s.max()), "arm_whole": arm_whole}
+            "I": infl, "rho": rh, "rej": rej, "smax": float(s.max()), "arm_whole": arm_whole,
+            "fp": _anova_p(ic, cl, m.astype(float), J)}
 
 
 _VIDX = {v: i for i, v in enumerate(VARIANCES)}
 _KIDX = {k: i for i, k in enumerate(KCOLS)}
 
 
+def split_mode(K):
+    """("Ktest_css", "rT") from "Ktest_css@rT"; ("Ktest_css", "") without a mode."""
+    k, _, d = K.partition("@")
+    return k, d
+
+
 def count_column(V, K):
     """The stored count column a candidate reads."""
+    K = split_mode(K)[0]
     if K.endswith("_ik"):
         base = V.rstrip("c")
         base = "V3" if base in ("V3a", "V3t") else base
@@ -168,29 +199,57 @@ def count_column(V, K):
     return _KIDX[K]
 
 
-def readout(var, kvec, infl, floor, V, K, jk1=None):
+def reference(kvec, fp, V, K):
+    """(label count, reference df or inf for the normal) of one candidate, before the floors.
+
+    The label count is the candidate's count; mode "rL" lowers it to Krho_ik when the pretest
+    rejects. The df is `K - 2` (convention (ii)); modes "r", "rT" and "rL" (the last two when the
+    pretest rejects) take `min(K - 2, Krho_ik - 1)`, the Satterthwaite df of V3 under the
+    random-effects working model. The reference is normal when the label count rounds to 40 or
+    more and no df mode applies (or the applied Krho_ik also rounds to 40 or more).
+    """
+    _, mode = split_mode(K)
+    k = float(kvec[count_column(V, K)])
+    if not mode:
+        return k, (k - 2 if np.isfinite(k) and math.floor(k + 0.5) < TREF else np.inf)
+    kik = float(kvec[_KIDX["Krho_ik_V3"]])
+    use = mode == "r" or fp < DF_TEST_LEVEL
+    if mode == "rL" and use and np.isfinite(kik):
+        k = min(k, kik)
+    if not np.isfinite(k):
+        return k, np.nan
+    df = k - 2
+    tref = math.floor(k + 0.5) < TREF
+    if use and np.isfinite(kik):
+        df = min(df, kik - 1)
+        tref = tref or math.floor(kik + 0.5) < TREF
+    return k, (df if tref else np.inf)
+
+
+def readout(var, kvec, infl, floor, V, K, jk1=None, fp=1.0):
     """One candidate's (K, label, half-width) from stored components.
 
     var, kvec : the `components` arrays; infl : `I`; floor : the estimate's floor.
+    fp : the ANOVA F pretest's p-value (`components()["fp"]`), read by the "rT" and "rL" modes.
     jk1 : None, or (replicate se, replicate df) for a JK1 cell: the replicate path keeps
         survey's variance and df (section 6), the candidate only labels it, at the default
         point floor, and never withholds.
     """
     cond = V.endswith("c") and V != "V0"
     base = V[:-1] if cond else V
-    k = float(kvec[count_column(V, K)])
+    k, df = reference(kvec, fp, V, K)
     v = float(var[_VIDX[base]])
     if jk1 is not None:
-        se, df = jk1
+        se, jdf = jk1
         kr = math.floor(k + 0.5) if np.isfinite(k) else -1
         sup = kr >= JK1_FLOOR and (infl <= I_MAX or not cond)
-        crit = stats.t.ppf(0.975, df) if np.isfinite(df) else stats.norm.ppf(0.975)
+        crit = stats.t.ppf(0.975, jdf) if np.isfinite(jdf) else stats.norm.ppf(0.975)
         return k, (SUPPORTED if sup else PLUGIN), crit * se
-    if not (np.isfinite(k) and np.isfinite(v)):
+    if not (np.isfinite(k) and np.isfinite(v)) or np.isnan(df):
         return k, WITHHELD, np.nan
     kr = math.floor(k + 0.5)
-    if kr < TMIN:
+    if kr < TMIN or (split_mode(K)[1] and df < 1):   # a df mode's df below 1 withholds
         return k, WITHHELD, np.nan
     sup = kr >= floor and (not cond or infl <= I_MAX)
-    crit = stats.t.ppf(0.975, k - 2) if kr < TREF else stats.norm.ppf(0.975)
+    crit = stats.t.ppf(0.975, df) if np.isfinite(df) else stats.norm.ppf(0.975)
     return k, (SUPPORTED if sup else PLUGIN), crit * math.sqrt(v)

@@ -1,11 +1,11 @@
-"""X151-F1 development study D1 (plan rev 3.1, section 4): library fits, every declared candidate.
+"""X151-F1 development study D1 (plan rev 4, section 4): library fits, every declared candidate.
 
 Per replicate of each of the 57 cells (`cells.py`) the script draws the cell's law, fits the
 library estimator at cleverly `7fec4e78` (stacked cross-fitted TMLE, cross-fitted LTMLE, or the
 JK1 replicate path), takes each estimate's influence curve and stores, per estimand: the estimate,
 the library's own variance, interval, df, label and floor, the components every candidate reads
 (`family.components`: six variances, the counts, `I`, the curve ICC, Ktest's test) and, per
-candidate (`family.CANDIDATES`, 111), its label and interval half-width. Curves are not stored.
+candidate (`family.CANDIDATES`, 165), its label and interval half-width. Curves are not stored.
 
 Usage (see brief.md; every command sets the five thread variables to 1 itself):
   python d1.py run --out DIR [--shard i/k] [--cells a,b] [--jobs J] [--reps R] [--unit U] [--smoke]
@@ -418,14 +418,14 @@ def one_rep(cell, rep, truths):
         jk = (lib["lib_se"], lib["lib_df"]) if cell["kind"] == "jk1" else None
         labs = np.empty(len(F.CANDIDATES), np.int8); hw = np.empty(len(F.CANDIDATES), np.float32)
         for i, (V, K) in enumerate(F.CANDIDATES):
-            _, labs[i], hw[i] = F.readout(comp["var"], comp["K"], comp["I"], floor, V, K, jk1=jk)
+            _, labs[i], hw[i] = F.readout(comp["var"], comp["K"], comp["I"], floor, V, K, jk1=jk, fp=comp["fp"])
         rows[name] = dict(lib, truth=tr[name], floor=floor, J=comp["J"], I=comp["I"], rho=comp["rho"],
-                          rej=float(comp["rej"]), smax=comp["smax"], var=comp["var"], K=comp["K"], label=labs, hw=hw)
+                          rej=float(comp["rej"]), smax=comp["smax"], fp=comp["fp"], var=comp["var"], K=comp["K"], label=labs, hw=hw)
     return rows
 
 
 SCALARS = ("psi", "truth", "lib_var", "lib_se", "lib_lo", "lib_hi", "lib_df", "lib_label", "lib_floor", "lib_J",
-           "floor", "J", "I", "rho", "rej", "smax")
+           "floor", "J", "I", "rho", "rej", "smax", "fp")
 
 
 def run_unit(args):

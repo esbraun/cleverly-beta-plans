@@ -1,8 +1,9 @@
 # X151-F1 D1 declaration: selecting the clustered variance, count and condition on library fits
 
-Development study D1 of [the fix plan](../plan.md), rev 3.2, section 4 (step 2 of section 11).
+Development study D1 of [the fix plan](../plan.md), rev 4, section 4 (step 2 of section 11).
 Owner: X151. Status: declared, smoked, remediated after [design review 1](design-review-1.md), not
-run. Plans run commit: `13c4b3ea` (holds `d1.py`,
+run. Plans run commit: the commit that holds plan rev 4's family (to be recorded here and in
+the brief; `13c4b3ea` held rev 3.2's 111 candidates) (holds `d1.py`,
 `cells.py` and `cells.json`, `family.py` with the candidate list, `d1_select.py` with the rule,
 `truths.json`), committed before the first D1 replicate. Library: cleverly-tmle `7fec4e78`
 (main), with no library change. Runner brief: [brief.md](brief.md). Smoke record:
@@ -16,7 +17,8 @@ this file differ, the plan's text wins and the difference is a defect of this fi
 ## Question
 
 Which member of the declared family of plan section 3 (5 variances x 2 conditions x 11 counts =
-110 candidates, plus today's V0 with the raw `J` as control) passes rules 1 and 2 and ranks first
+110 candidates, and rev 4's 54 reference-df candidates, plus today's V0 with the raw `J` as
+control) passes rules 1 and 2 and ranks first
 by rules 3 and 4 on library fits? If none passes, nothing is implemented and the D1 table returns
 to plan review (plan section 4).
 
@@ -26,9 +28,14 @@ to plan review (plan section 4).
   kind (stacked TMLE, cross-fitted LTMLE, JK1), estimands, R, whether the size is random, whether
   the cell is a rule 1 cell, and the floor of each estimand. R: 4,000 on the plan's 22
   calibration cells, 12,000 on `re+` fewlarge, 2,000 on the other 34: 168,000 fits.
-- **Candidates** (111): `family.CANDIDATES`, `("V0", "raw")` first, then V1, V2, V3, V3a, V3t,
+- **Candidates** (165): `family.CANDIDATES`, `("V0", "raw")` first, then V1, V2, V3, V3a, V3t,
   each without and with the condition (suffix `c`), each with the 11 counts K0 (CSS, IK), Krho
-  (CSS, IK), KA (CSS, IK), KP, Karm, Kcarry, Kclus, Ktest.
+  (CSS, IK), KA (CSS, IK), KP, Karm, Kcarry, Kclus, Ktest; then (plan rev 4) V3tc, V3ac and V3c
+  with the six design-only counts (K0 CSS and IK, Karm, Kcarry, Kclus, Ktest), each with the
+  reference-df modes `@rT`, `@r` and `@rL` (`family.reference`): the t reference takes
+  `min(K - 2, Krho_ik - 1)` always (`r`) or when the ANOVA F test of the curve's cluster means
+  rejects at 0.001 (`rT`), and `rL` also lowers the label count to `Krho_ik` then. The unit files
+  store the pretest's p-value (`fp`).
 - **Seeds**: replicate `rep` of cell `c` draws from `numpy.random.default_rng(SeedSequence([crc32(c),
   rep]))`; an LTMLE replicate passes `int(SeedSequence([crc32(c), rep]).generate_state(1))` to
   `make_longitudinal` and the law's child streams. Learners take `random_state=rep` (S1); the
@@ -47,7 +54,7 @@ to plan review (plan section 4).
   unit file records the provenance.
 - **Outcome routing, fixed now.** If no candidate passes rules 1 and 2, D1's table goes back to
   plan review with a remediation proposal; nothing is implemented, and no cell is rerun to change
-  the outcome (plan section 4, rev 3.2).
+  the outcome (plan section 4).
 
 ## Estimators and what is stored
 
@@ -175,7 +182,8 @@ to plan review (plan section 4).
    supports in at least 95%, of the median supported interval width over the cell's Monte Carlo
    SD of the estimate (all replicates). Widths within 2% of the narrowest tied candidate's
    (`width <= 1.02 x min`) count as tied, and the declared theory order below decides among
-   them; a candidate wider than that ranks after them by width (plan rev 3.2). Then design-only
+   them; a candidate wider than that ranks after them by width (plan rev 3.2). Then the
+   reference-df mode (`@rT`, `@r`, `@rL`, then none; plan rev 4); then design-only
    counts (K0, KA, Kcarry, Kclus, Ktest, Karm, one tier), Krho, KP; IK before CSS; V3t, V3a, V3,
    V2, V1; without the condition before with. The plan orders nothing inside the design-only
    tier, so a tie left after every key is broken by the declared list order, and the output says
@@ -231,23 +239,29 @@ needed (no R phase).
 
 The row thread restores both shards' unit files into one directory and runs
 `python d1_select.py <dir> --json d1-select.json`, which prints the provenance (it must read the
-run commit `13c4b3ea` and cleverly `7fec4e78`), the ranked table, the winner or "none passes"
+run commit and cleverly `7fec4e78`), the ranked table, the winner or "none passes"
 and the D1 table. The shards push to two results branches, which are also their checkpoint
 branches: `claude/x151-f1-d1-results-shard1` and `claude/x151-f1-d1-results-shard2`. If no
 candidate passes, the routing above applies: the table goes to plan review with a remediation
-proposal, nothing is implemented, and no cell is rerun. The result, its table and section 8's derived R go into plan rev 4 (plan
-section 4). A red reading goes to diagnosis, never to a rerun; no threshold, cell or seed moves
-after the run.
+proposal, nothing is implemented, and no cell is rerun. The result, its table and section 8's
+derived R go into plan rev 5 (plan section 4). A red reading goes to diagnosis, never to a rerun;
+no threshold, cell or seed moves after the run.
 
 ## Open points for the row thread
 
 - **The fewlarge `re+` edge (pilot, smoke.md section 6).** A disjoint-seed pilot (2,000
-  replicates, seeds disjoint from D1's through `--seed-prefix`) puts every candidate that supports
-  the ATE there (the design-only counts) at a coverage of 0.914 to 0.919, with 99% upper ends at
-  0.929 and 0.934; rule 2(a) needs an observed 0.9264 at R = 12,000 (pass probability 0.000 at
-  0.914, 0.001 at 0.919, 0.036 at 0.922, 0.285 at 0.925). Krho and KA read K 4.2 to 4.5 there and
-  do not support the cell. The leader's true coverage is most likely below the floor, so D1 is
-  likely to end in "none passes" through this cell. Per the row thread's instruction this is
-  reported before the runners start, and the rule is unchanged.
+  replicates, seeds disjoint from D1's through `--seed-prefix`) puts every candidate without a
+  reference-df mode that supports the ATE there (the design-only counts) at a coverage of 0.914 to
+  0.919, with 99% upper ends at 0.929 and 0.934; rule 2(a) needs an observed 0.9264 at
+  R = 12,000 (pass probability 0.000 at 0.914, 0.001 at 0.919). The SE is not short (ratio 1.057);
+  the df is. Plan rev 4 adds the reference-df modes before any D1 replicate (plan sections 2 (E6)
+  and 3): under `rT` the oracle covers 0.963 there and a second library pilot (`pilot2:` seeds)
+  0.963 (99% interval 0.950 to 0.973), at the same labels. The expected outcome is in plan section
+  4; no rule, cell, floor or threshold changed.
+- **The floor cells' SE ratio (plan section 4, "A second risk").** The second library pilot reads
+  the ATE's SE ratio at 1.115 at floor9 and 1.101 at floor10, where every candidate's interval
+  equals today's; at R = 4,000 G1's conservative reading passes there with probability about 0.25
+  and 0.6, so D1 can end in "none passes" through these cells for every candidate. Plan section
+  12, item 5 recommends that plan review settle it before the run.
 - **Design review 1** is on record ([design-review-1.md](design-review-1.md), with its
   remediation table).

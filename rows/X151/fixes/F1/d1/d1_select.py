@@ -1,4 +1,4 @@
-"""X151-F1 D1 selection: plan rev 3.1 section 4, rules 1 to 4, applied by code to the unit files.
+"""X151-F1 D1 selection: plan rev 4 section 4, rules 1 to 4, applied by code to the unit files.
 
   python d1_select.py DIR [--json OUT.json] [--allow-partial]
 
@@ -22,14 +22,15 @@ passes", and the D1 table of the winner and of today's control. Readings (declar
 - Rule 2(b): every other (cell, estimand) with at least 100 supported replicates: over the
   supported replicates, the coverage's exact 99% upper end >= 0.935 and the SE ratio's 99%
   bootstrap upper end >= 0.93. Fixed sizes read sqrt(mean se^2)/sd(psi); random sizes read
-  1/sd(z), z the normal quantile of the studentised error under the replicate's own t(df).
+  1/sd(z), z the normal quantile of the studentised error under the replicate's own t(df) (a
+  reference-df mode's df, `family.reference`, for the rev 4 candidates).
 - Rule 3: the number of (cell, estimand) the candidate supports in at least 95% of replicates
   that pass G1 (R >= 4,000) or pass 2(b) with a point SE ratio in [0.96, 1.09] (R < 4,000).
 - Rule 4: among the candidates passing rules 1 and 2 whose score is within 2 of the best: the
   smaller median, over the (cell, estimand) every tied candidate supports in at least 95% of
   replicates, of the median supported interval width over the cell's Monte Carlo SD of psi, where
-  widths within 2% of the narrowest count as tied (plan rev 3.2); then
-  design-only counts, then Krho, then KP; IK before CSS; V3t, V3a, V3, V2, V1; without the
+  widths within 2% of the narrowest count as tied (plan rev 3.2); then the reference-df mode
+  (plan rev 4: `@rT`, `@r`, `@rL`, then none); then design-only counts, then Krho, then KP; IK before CSS; V3t, V3a, V3, V2, V1; without the
   condition before with. A tie left after every key is broken by the declared list order
   (`family.CANDIDATES`) and printed as such.
 
@@ -171,8 +172,12 @@ def main():
                     se = z["lib_se"][ok, j]; df = z["lib_df"][ok, j]
                 else:
                     se = np.sqrt(var[:, VIDX[base]])
-                    k = K[:, F.count_column(V, Kn)]
-                    df = np.where(np.floor(k + 0.5) < F.TREF, k - 2, np.inf)
+                    if F.split_mode(Kn)[1]:
+                        fpv = z["fp"][ok, j]
+                        df = np.array([F.reference(K[r], fpv[r], V, Kn)[1] for r in range(R)])
+                    else:
+                        k = K[:, F.count_column(V, Kn)]
+                        df = np.where(np.floor(k + 0.5) < F.TREF, k - 2, np.inf)
                 rec = {"share": share, "nsup": int(sup.sum()), "R": R, "errors": nerr}
                 if cell["rule1"]:
                     agree = float(np.mean(lab[:, c] == today))
@@ -184,6 +189,7 @@ def main():
                 def reading(mask):
                     # fixed sizes: x = (psi, se) depends on the variance only, not on the count
                     key = (mask.tobytes(), base if cell["kind"] != "jk1" else "jk1", Kn if kind == "random" else "")
+                    # (random sizes: the z reading depends on the candidate's df, so Kn, mode included)
                     if key not in cache:
                         if kind == "fixed":
                             x = (psi, np.where(np.isfinite(se), se, np.nan))
@@ -235,17 +241,19 @@ def main():
     w_min = min(finite) if finite else np.inf
 
     def key(c):
-        V, Kn = F.CANDIDATES[c]
+        V, Kfull = F.CANDIDATES[c]
+        Kn, mode = F.split_mode(Kfull)
         prox = Kn.split("_")[0]
         cls = 0 if prox in DESIGN_ONLY else 1 if prox == "Krho" else 2
         form = 0 if Kn.endswith("_ik") else 1
+        mord = ("rT", "r", "rL", "").index(mode)
         cond = V.endswith("c")
         vbase = V[:-1] if cond else V
         vord = ("V3t", "V3a", "V3", "V2", "V1").index(vbase)
         w = per[c]["width"]
         if np.isfinite(w) and w <= WIDTH_TOL * w_min:
-            return (0, 0.0, cls, form, vord, int(cond), c)    # width-tied: the declared order decides
-        return (1, w if np.isfinite(w) else np.inf, cls, form, vord, int(cond), c)
+            return (0, 0.0, mord, cls, form, vord, int(cond), c)    # width-tied: the declared order decides
+        return (1, w if np.isfinite(w) else np.inf, mord, cls, form, vord, int(cond), c)
 
     ranked = sorted(tied, key=key)
     print()
