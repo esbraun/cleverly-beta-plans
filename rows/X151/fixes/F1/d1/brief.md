@@ -24,7 +24,7 @@ section 5 instead; never end your turn to wait.
 
 ```bash
 I=<1 or 2>
-RUN=<rev 4.1 run commit>             # plans commit holding the driver, cells, candidates and rule
+RUN=ea367704527cbf36d0b92c4fdce073a3947f3914             # plans commit holding the driver, cells, candidates and rule
                                      # (set when plan rev 4.1 and its d1 code are committed; 13c4b3ea
                                      # holds rev 3.2's 111 candidates and is no longer the run commit)
                                      # (this brief is on plans branch claude/project-thread-04a0pn)
