@@ -127,3 +127,57 @@ Ktest equals K0 on every rule 1 cell, label agreement 1.000.
 giant0.5 K0 4.00, I 1.224; fewlarge 10.91, I 1.047; tenlarge 36.36; slack10 8.67, I 1.011;
 `ltmle5` 4.55, I 1.016; weighted-10 (B2) K0 3.92; `ctk` 4 of 40 Ktest 4.00 (K0 40); `mix6`
 Ktest 10.88 (K0 100); att concentration Ktest 1.68 (withheld); JK1 giant PSU K0 3.90, I 1.212.
+
+## 6. Disjoint-seed pilot of fewlarge `re+` (design review 1, finding 2)
+
+`d1.py run --cells re+_fewlarge --reps 2000 --jobs 4 --smoke --seed-prefix pilot:`, so the seeds
+are `SeedSequence([crc32("pilot:re+_fewlarge"), rep])`, disjoint from D1's. Read by
+`python smoke.py pilot <dir>`: 2,000 replicates, no errors, 69 s wall on 4 jobs. Coverage over every
+replicate (a withheld replicate would count as not covering; none was withheld), SE ratio
+`sqrt(mean se^2) / sd(psi)`. V3, V3c and V3t read the same here (Ktest never rejects at fewlarge
+`re+`, and `I` = 1.047 passes the condition), so one row stands for all three.
+
+| candidate | estimand | supported share | coverage (99% CP) | SE ratio | median K |
+| --- | --- | --- | --- | --- | --- |
+| V0/raw | ate | 1.000 | 0.841 (0.819, 0.861) | 0.911 | 100.00 |
+| V0/raw | ey1 | 1.000 | 0.822 (0.798, 0.843) | 0.893 | 100.00 |
+| V0/raw | ey0 | 1.000 | 0.859 (0.837, 0.878) | 0.946 | 100.00 |
+| V3tc/K0_css | ate | 1.000 | 0.914 (0.897, 0.929) | 1.057 | 10.91 |
+| V3tc/K0_css | ey1 | 0.000 | 0.892 (0.873, 0.909) | 1.035 | 10.91 |
+| V3tc/K0_css | ey0 | 0.000 | 0.926 (0.910, 0.941) | 1.096 | 10.91 |
+| V3tc/K0_ik | ate | 1.000 | 0.919 (0.902, 0.934) | 1.057 | 9.87 |
+| V3tc/K0_ik | ey1 | 0.000 | 0.897 (0.878, 0.914) | 1.035 | 9.87 |
+| V3tc/K0_ik | ey0 | 0.000 | 0.929 (0.913, 0.943) | 1.096 | 9.87 |
+| V3tc/Krho_css | ate | 0.000 | 0.992 (0.985, 0.996) | 1.057 | 4.20 |
+| V3tc/Krho_css | ey1 | 0.000 | 0.983 (0.974, 0.990) | 1.035 | 4.21 |
+| V3tc/Krho_css | ey0 | 0.000 | 0.991 (0.984, 0.996) | 1.096 | 4.28 |
+| V3tc/Krho_ik | ate | 0.000 | 0.986 (0.977, 0.991) | 1.057 | 4.48 |
+| V3tc/Krho_ik | ey1 | 0.000 | 0.973 (0.962, 0.981) | 1.035 | 4.49 |
+| V3tc/Krho_ik | ey0 | 0.000 | 0.986 (0.978, 0.992) | 1.096 | 4.54 |
+| V3tc/KA_css | ate | 0.000 | 0.993 (0.987, 0.997) | 1.057 | 4.15 |
+| V3tc/KA_css | ey1 | 0.000 | 0.985 (0.976, 0.991) | 1.035 | 4.15 |
+| V3tc/KA_css | ey0 | 0.000 | 0.994 (0.987, 0.997) | 1.096 | 4.15 |
+| V3tc/KA_ik | ate | 0.000 | 0.986 (0.978, 0.992) | 1.057 | 4.43 |
+| V3tc/KA_ik | ey1 | 0.000 | 0.976 (0.965, 0.984) | 1.035 | 4.43 |
+| V3tc/KA_ik | ey0 | 0.000 | 0.988 (0.980, 0.993) | 1.096 | 4.43 |
+| V3tc/Ktest_css | ate | 1.000 | 0.914 (0.897, 0.929) | 1.057 | 10.91 |
+| V3tc/Ktest_css | ey1 | 0.000 | 0.892 (0.873, 0.909) | 1.035 | 10.91 |
+| V3tc/Ktest_css | ey0 | 0.000 | 0.926 (0.910, 0.941) | 1.096 | 10.91 |
+
+Reading:
+
+- **The leader's family fails this cell.** Every candidate that supports the fewlarge `re+` ATE
+  (the design-only counts: K0, Ktest, Karm, Kcarry, Kclus, with K about 10.9 by CSS or 9.9 by IK)
+  covers 0.914 to 0.919, with the 99% intervals' upper ends at 0.929 and 0.934. Rule 2(a) needs an
+  observed coverage of at least 0.9264 at R = 12,000. The pass probability is 0.000 at a true
+  0.914, 0.001 at 0.919, 0.036 at 0.922, 0.285 at 0.925 and 0.868 at 0.929, the interval's upper
+  end. The SE is not short (ratio 1.057); the df is, as plan section 8 says.
+- **Krho and KA do not support the cell.** Their counts read 4.2 to 4.5, below the ATE floor of
+  9, so the cell reads `few_cluster_plugin` on every replicate and the `t(K - 2)` interval covers
+  0.986 to 0.993. That is not calibration at the edge: those candidates make no `supported` claim
+  there, so rule 2(a) does not read the cell for them and rule 2(b) has no supported replicates.
+  Whether they pass rules 1 and 2 elsewhere is open; the oracle pilot scored them lower (section 3).
+- **Today's rule** (V0, raw J) covers 0.841 here.
+- This is the plan's thinnest margin, reached on library fits at a curve ICC of 0.25 with the
+  correlated-slope `re+` law, against the oracle's 0.933 to 0.935. Per the row thread's
+  instruction, it is reported before the runners start; no rule, cell or law was changed.

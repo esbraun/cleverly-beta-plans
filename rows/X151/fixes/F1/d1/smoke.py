@@ -102,14 +102,43 @@ def read_cmd(a):
           {k: max(v[:4]) for k, v in worst.items()})
 
 
+def pilot_cmd(a):
+    """Coverage and SE ratio per candidate over every replicate of one cell's pilot unit files."""
+    from scipy import stats
+    zs = [np.load(f) for f in sorted(glob.glob(os.path.join(a.dir, a.cell, "*.npz")))]
+    meta = json.loads(str(zs[0]["meta"]))
+    cell = C.BY_NAME[a.cell]
+    ok = np.concatenate([z["errors"] for z in zs]) == ""
+    print(f"{a.cell}: {ok.sum()} replicates, {(~ok).sum()} errors, seed prefix {meta.get('seed_prefix')!r}")
+    print("| candidate | estimand | supported share | coverage (99% CP) | SE ratio | median K |")
+    print("| --- | --- | --- | --- | --- | --- |")
+    for c, (V, K) in enumerate(F.CANDIDATES):
+        if not (c == 0 or V in ("V3", "V3c", "V3tc") and K in ("K0_css", "K0_ik", "Krho_css", "Krho_ik", "KA_css", "KA_ik", "Ktest_css")):
+            continue
+        for j, e in enumerate(cell["estimands"]):
+            psi = np.concatenate([z["psi"] for z in zs])[ok, j]; tr = np.concatenate([z["truth"] for z in zs])[ok, j]
+            hw = np.concatenate([z["hw"] for z in zs])[ok, j, c].astype(float)
+            lab = np.concatenate([z["label"] for z in zs])[ok, j, c]
+            var = np.concatenate([z["var"] for z in zs])[ok, j]
+            kv = np.concatenate([z["K"] for z in zs])[ok, j, F.count_column(V, K)]
+            base = V[:-1] if V.endswith("c") and V != "V0" else V
+            se = np.sqrt(var[:, F.VARIANCES.index(base)])
+            cov = np.where(np.isfinite(hw), np.abs(psi - tr) <= hw, False)
+            n, k = cov.size, int(cov.sum())
+            lo = stats.beta.ppf(0.005, k, n - k + 1); hi = stats.beta.ppf(0.995, k + 1, n - k)
+            r = np.sqrt(np.nanmean(se ** 2)) / np.std(psi, ddof=1)
+            print(f"| {V}/{K} | {e} | {np.mean(lab == F.SUPPORTED):.3f} | {k / n:.3f} ({lo:.3f}, {hi:.3f}) | {r:.3f} | {np.median(kv):.2f} |")
+
+
 def main():
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("icc"); s.add_argument("--law", required=True); s.add_argument("--design", default="equal100")
     s.add_argument("--tau0", type=float); s.add_argument("--tau1", type=float, default=0.0); s.add_argument("--lam", type=float, default=0.0); s.add_argument("--reps", type=int, default=40)
     s = sub.add_parser("read"); s.add_argument("dir")
+    s = sub.add_parser("pilot"); s.add_argument("dir"); s.add_argument("--cell", default="re+_fewlarge")
     a = p.parse_args()
-    {"icc": icc_cmd, "read": read_cmd}[a.cmd](a)
+    {"icc": icc_cmd, "read": read_cmd, "pilot": pilot_cmd}[a.cmd](a)
 
 
 if __name__ == "__main__":

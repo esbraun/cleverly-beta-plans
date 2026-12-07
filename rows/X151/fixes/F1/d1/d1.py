@@ -329,8 +329,11 @@ def ltmle_inputs(cell, r, frame, ids):
 
 
 # ------------------------------------------------------------------------------- one replicate
+SEED_PREFIX = ""   # "" for D1; a pilot on disjoint seeds sets e.g. "pilot:" (--seed-prefix, smoke only)
+
+
 def seed_seq(cell_name, rep):
-    return np.random.SeedSequence([zlib.crc32(cell_name.encode()), rep])
+    return np.random.SeedSequence([zlib.crc32((SEED_PREFIX + cell_name).encode()), rep])
 
 
 def load_truths():
@@ -380,6 +383,8 @@ SCALARS = ("psi", "truth", "lib_var", "lib_se", "lib_lo", "lib_hi", "lib_df", "l
 def run_unit(args):
     """Fit replicates [a, b) of a cell and write DIR/<cell>/<a>-<b>.npz atomically."""
     out, name, a, b, meta = args
+    global SEED_PREFIX
+    SEED_PREFIX = meta.get("seed_prefix", "")
     cell = C.BY_NAME[name]
     path = os.path.join(out, name, f"{a:05d}-{b:05d}.npz")
     if os.path.exists(path):
@@ -476,6 +481,7 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=1); p.add_argument("--reps", type=int)
     p.add_argument("--unit", type=int, default=DEFAULT_UNIT)
     p.add_argument("--smoke", action="store_true", help="allow a dirty tree or another cleverly commit")
+    p.add_argument("--seed-prefix", default="", help="smoke only: seeds crc32(prefix + cell), disjoint from D1's")
     a = p.parse_args(argv)
     if a.cmd == "truths":
         laws = sorted({c["law"].removeprefix("jk1_") for c in C.CELLS if c["kind"] != "ltmle"})
@@ -497,6 +503,9 @@ def main(argv=None):
         print(f"shard {i}/{k}: units {len(done)}/{len(mine)}, replicates {nd}/{nt}")
         return
     meta = provenance()
+    meta["seed_prefix"] = a.seed_prefix
+    if a.seed_prefix and not a.smoke:
+        raise SystemExit("run guard: --seed-prefix is for smoke and pilot runs only (add --smoke)")
     if not a.smoke:
         if not meta["plans_commit"]:
             raise SystemExit(f"run guard: the plans files are not a git checkout at a recorded commit: {meta}")
