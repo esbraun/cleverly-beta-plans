@@ -79,7 +79,7 @@ estimator is a `SurvivalDRTMLE` with `guard=("Q", "g")`. With `guard=()` the fit
 
 **The term.**
 
-    retained = 8 n T (c_ret_T) + c_ret_0            bytes live at run_drift entry (the nuisances)
+    retained = c_ret_0 + 8 n (c_ret_w * width + c_ret_T * T)    bytes live at run_drift entry
     drift    = 8 n (tau (tau + 1) + c_drift * tau + c_view * T)      the run_drift phase peak
 
 Here `tau` is the largest horizon. The call's draw part becomes `max(draw, retained + drift)`.
