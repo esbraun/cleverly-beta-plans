@@ -77,8 +77,8 @@ pass: [promises.md](promises.md), every promise with its check.
 | instrumented (adaptive) learner in sample | pass: experimental under B2 | p05 |
 | cross-fitted binary incremental | pass: experimental (no row) | p05 |
 | known g: T31.incremental | pass | p04 |
-| factor range beyond the studies | **X157-F3** (blocker) | p03, p06 |
-| longitudinal `RiskRatioTilt` delta range (G10.rr_tilt) | **X157-F10** (blocker) | F3 plan review |
+| factor range beyond the studies | **X157-F3** (blocker), fixed by cleverly-tmle #1053 | p03, p06 |
+| longitudinal `RiskRatioTilt` delta range (G10.rr_tilt) | **X157-F10** (blocker), fixed by cleverly-tmle #1053 | F3 plan review |
 | point `RiskRatioTilt` | pass: experimental (rr_tilt rows are longitudinal) | p04 |
 | longitudinal IPSI at 5 nodes, end of study | pass: experimental (G37 is repeated, 3 nodes) | p08, p09 |
 
