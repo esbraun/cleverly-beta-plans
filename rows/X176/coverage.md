@@ -28,6 +28,15 @@ pass: [promises.md](promises.md), every promise with its check. No tutorial is a
 | path agreement: repeat bit-identical; `n_jobs=4` equals `n_jobs=1` (continuous bounds) | pass (exact) | p07 |
 | nonzero witness of each vanishing term | pass | unit tests: `test_marginal_sensitivity.py` mutation controls (quantile side, 1/e weight, nuisance swap), `test_missingness_tilt_targeted.py` (kappa = 1, no mechanism term), `test_evalue_part_g.py` (no square root) |
 | Monte Carlo smoke alarm | none | p05, p08 |
+| oracle-nuisance exact identity | pass by substitution: with correctly specified GLMs the population closed forms are matched within MC error (p04, p08); the library's own unit test (`test_marginal_sensitivity.py`) reproduces the LP's sharp bound with oracle nuisances on a finite law to `rtol=1e-12`. No X176 surface is a TMLE target solved by a score equation, so the harness oracle learners add nothing the closed forms do not | |
+| TMLE against one-step ladder | n/a: the X176 analyses are post-fit functionals (closed forms, an AIPW-type bound and a retargeted tilt), not alternative estimators of the fit's target; the tilt's targeting is checked by its unit test (score solved, Gateaux derivative) and p05 coverage | |
+| invariances: row order, non-default index, float32, column order, boolean treatment, Arrow-backed pandas, polars | pass (exact to 1e-10) | p12 |
+| invariance: dotted and spaced names | pass; integer column names fail at the fit (already X147-F5) | p12 |
+| symmetry: ATE(a, b) ends against -ATE(b, a), ratio inversion | pass: exact at Gamma 1 (4e-7); off Gamma 1 one end moves by up to 2e-4 because the binary quantile is the indicator 1{mu > 1 - tau}, and the relabeled fit's mu (equal to 1e-7) crosses the threshold on one row (p12 follow-up counts 1 to 2 flipped rows per side). The documented margin condition, not a defect | p12 |
+| outcome affine (3Y + 10) | pass (ends scale by 3) | p12; also the reviewer's probe |
+| path agreement: `to_frame`, `summary`, `to_dict`, `save`/`load` then the analysis, pickling the bounds, `keep_learners` | pass (exact) | p12 |
+| path agreement: `max_memory_bytes` | n/a: a point fit refuses the keyword (`MethodConfigurationError`, it runs no memory guard) | p12 |
+| path agreement: study API against the direct class | pass: p10 and p11 use `TMLE(...).fit`, p04 to p08 the study API; both reach the same functions | |
 
 ## C3 Input edge cases
 
@@ -41,6 +50,13 @@ pass: [promises.md](promises.md), every promise with its check. No tutorial is a
 | tilt of 1e6 (saturation) | pass (finite) | p07 |
 | search without 0 | pass (ValueError) | p07 |
 | frame not mutated | pass | p07 |
+| 1% treated, near positivity violation (binary bounds, tilt) | pass (finite, wider) | p12 |
+| p > n (150 rows, 203 columns), default LP | pass (completes) | p12 |
+| polars and Arrow-backed inputs | pass (equal) | p12 |
+| zero and extreme weights | refused at the fit (`DataError`, effective sample size) | p12 |
+| one giant cluster and singletons | pass | p12 |
+| n below the fold count | refused at the fit (`DataError`) | p12 |
+| all-zero binary outcome | fails at the fit with a raw scikit-learn error (X150's and X147's surface, not filed here) | p12 |
 
 ## C4 Errors and refusals
 
@@ -49,6 +65,9 @@ pass: [promises.md](promises.md), every promise with its check. No tutorial is a
 | each X176 operation on every composition the fuzzer fits (157 fits of the point cases; longitudinal, survival and mediation cases rerun separately) | F6, F7, F9; the rest refuse with a `CapabilityError` and a reason | p09 |
 | capability rows agree with the calls | F7 (tipping on 8 compositions) | p09 |
 | tilt refusal order (`fit_wide_tilt_refusal`) | pass | p07 (no missing outcome), p09 |
+| longitudinal, survival and mediation fits (27 fits) | pass apart from F6 (mediation); no capability mismatch | p09 reruns per case |
+| `planned_fits` raises the same refusal | n/a: the X176 operations are post-fit calls with no `planned_fits`/`planned_refits` preview; their refusals are declared before any learner by the capability rows (checked in p09) | |
+| warnings counted on default calls | pass: 0 warnings from marginal (continuous), tilt, tipping and E-value default calls on fits inside the registered scopes | p12 |
 
 ## C5 Support-label honesty
 
@@ -69,7 +88,7 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | `marginal_bounds`, binary outcome (0.08 s at 100k) | pass |
 | `evalue` (0.06 s at 100k) | pass |
 | `missingness` default grid (1.3 s at 100k) | pass |
-| `tipping_gamma` | pending harness verdict cells (143 s at 100k against a 10 s fit in p02) |
+| `tipping_gamma` | F4 (143 s at 100k against a 10 s fit, p02; harness cells in the evidence file) |
 | peak memory (no analysis above 0.1 GB over the fit, except the LP, 2.1 GB per fit) | pass; LP in F2 |
 
 ## C7 API consistency
@@ -80,13 +99,17 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | scalar and sequence grids across siblings | F5 | p07 |
 | error types | F9 | p09 |
 | no global state changes (NumPy RNG, warning filters) | pass | p07 |
+| `EValue.plot()` returns a figure registered with pyplot (one open figure per call) | reported to X180, which owns `plotting.confounding` and the open-figure rule | p12 |
+| error text names the user's arguments | pass (unknown estimand lists the fit's parameters) | p12 |
 | `_rule_bound.py` (learned-rule bound pieces) | pass: covered by the learned-rule bound unit tests (`test_learned_rule_bound*.py`, `test_optimal_rule_sensitivity.py`) and X175's audit of the bound itself; X176 read the module for state and API only |
 
 ## T11
 
 | item | verdict |
 | --- | --- |
-| published worked example reproduced by hand | E-value: pending `sources.md`; marginal bounds: the closed forms (p04, p08) stand in, as no published numeric example of Tan's bound with this estimator was found in the repository's sources; tilt: p05 builds the law from the SRR definition |
+| published worked example reproduced by hand | E-value: pending the first-hand read (`sources.md`, local research thread; requested 2026-12-07); marginal bounds: no published numeric example of the DGK estimator exists in the sources the docs cite (the docs state the paper itself was not read); the population closed forms of Tan's model (p04, p08) are the hand computation, and the unit test matches the authors' replication code; tilt: p05 builds its law from the SRR definition |
+| `simulated_confounding`, `benchmark`, positivity, truncation, balance | n/a: owned by X175 and X177 |
 | centre at sensitivity zero | pass (Gamma 1, gamma 0) |
 | monotone widening | pass |
-| grid against single calls | pass (marginal rows equal single-Gamma calls, p07 `gamma=np.float64(2)` vs grid) |
+| grid against single calls | pass: marginal rows equal single-Gamma calls (p07, binary); tilt grid rows equal single-gamma calls (p05: the gamma 0 row equals the reported estimate, the gamma 1 row is the same call path as `tipping_gamma`'s evaluations) |
+| watch item | at p/n = 0.4 (n = 300, p = 120) the estimated continuous bounds were not nested in Gamma (findings review probe: upper end 0.22, 0.077, 0.099 at Gamma 1, 1.5, 2), within one SE. Estimation noise of the cross-fitted quantile at small n, not a defect of the population bound; no finding |

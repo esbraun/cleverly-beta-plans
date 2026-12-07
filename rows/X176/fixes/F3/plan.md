@@ -1,6 +1,6 @@
 # X176-F3 fix plan (with F7): tipping_gamma searches the parameter's own null
 
-Rev 1, 2026-12-07. Findings: [X176-F3](../../../../external-review/library-audit-2026-12-06/findings/X176-F3.md)
+Rev 2, 2026-12-07 (findings review: ey_obs is a level, MSM 0, explicit thresholds, report prints the null). Findings: [X176-F3](../../../../external-review/library-audit-2026-12-06/findings/X176-F3.md)
 (major) and [X176-F7](../../../../external-review/library-audit-2026-12-06/findings/X176-F7.md)
 (minor, same signature). Code at cleverly-tmle main `4e57880a`.
 
@@ -23,11 +23,14 @@ without one.
    "A bare tipping_gamma() ... reads deferred") states the rule the code implements.
 3. `null_hypothesis=None` resolves from the `_TiltTarget`:
    - `ratio` (`rr`, `or`): 1;
-   - a contrast (`arm` with `versus`, `regime` with `versus`), `par`, `paf`: 0;
-   - a level (`arm` without `versus`, `natural_course`, a regime mean) and an MSM coefficient: no
-     null; the call raises `CapabilityError` (`INVALID_DECLARATION`) asking for
-     `null_hypothesis=`. An explicit `null_hypothesis` is always used as given.
-   `_tipping_item` (combined report) reads the same resolution through the call.
+   - a contrast (`arm` with `versus`, `regime` with `versus`), `par`, `paf`, an MSM coefficient
+     (no effect of its term): 0;
+   - a level (`arm` without `versus`, `ey_obs` (the natural-course mean), a regime mean): no null.
+     Only when `null_hypothesis` is unset does the call raise `CapabilityError`
+     (`INVALID_DECLARATION`) asking for it; an explicit value is always used as given (a threshold
+     on a level, such as `ey1` against 0.5, keeps working).
+   `_tipping_item` (combined report) reads the same resolution through the call and prints the
+   null it searched ("tipping gamma 0.985 (null 1)", "no crossing of 1 in [-8, 8]").
 4. The capability row of `tipping_gamma` (argument-aware predicate) reports `deferred` for a bare
    call whose default parameter is a level or MSM coefficient, quoting the same sentence.
 5. Docs: docstring, validation-methods "Missingness tilt and tipping gamma", user guide "When

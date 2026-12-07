@@ -1,6 +1,6 @@
 # X176-F1 fix plan: license marginal-bound limits only up to the measured Gamma
 
-Rev 1, 2026-12-07. Finding: [X176-F1](../../../../external-review/library-audit-2026-12-06/findings/X176-F1.md).
+Rev 2, 2026-12-07 (findings review: breakdown table, binary rows, interpolation). Finding: [X176-F1](../../../../external-review/library-audit-2026-12-06/findings/X176-F1.md).
 Code at cleverly-tmle main `4e57880a`.
 
 ## Problem
@@ -14,7 +14,8 @@ the fit configuration. So a fit inside SH's scope prints licensed limits at Gamm
 
 License the SH rows for Gamma in [1, 1.5]: 1.5 is the measured value; a smaller Gamma is a weaker
 departure (the same rule the learned-rule omitted-variable rows use, `_LR_STRENGTH`: "A row covers
-it and every weaker one"), and Gamma = 1 is the AIPW interval of the fit. Every larger Gamma is
+it and every weaker one"), and Gamma = 1 is the AIPW interval of the fit. Gamma in (1, 1.5) is
+interpolation between the measured 1.5 and the fit's own interval at 1; the sentence says so. Every larger Gamma is
 descriptive. The pointwise theory (validity at each fixed Gamma) is not read as licensing an
 unmeasured Gamma: the quantile level tau = Gamma/(1+Gamma) moves into the tail, where the quantile
 and tail regressions converge more slowly.
@@ -33,8 +34,14 @@ and tail regressions converge more slowly.
 3. Summary (`_summaries.py:1141-1166`): when some rows are licensed and others not, the warning
    names the descriptive Gammas ("No validation study licenses the interval for the range at gamma
    2; read it as descriptive"); all-licensed and all-descriptive keep their current text.
-4. Combined report (`assessment.py` `_marginal_item`) unchanged (it prints no limit).
-5. Docs: user guide "Which fits the worst-case bounds cover" and validation-methods "Confidence
+4. `limit_breakdown` and the summary's "Where the range reaches 0" table: a limit breakdown that
+   lands on a Gamma above 1.5 is marked descriptive in the table, and `limit_breakdown_licensed`
+   (property) says so; the point `breakdown` reads no interval and is unchanged.
+5. Both SH rows take the cap, the binary one included: the closed form removes the quantile
+   regression, but the 1/e correction weights still grow with Gamma, so sensitivity to near
+   positivity violations rises.
+6. Combined report (`assessment.py` `_marginal_item`) unchanged (it prints no limit).
+7. Docs: user guide "Which fits the worst-case bounds cover" and validation-methods "Confidence
    limits" name the Gamma range; the method-evidence page for SH is generated and unchanged.
 
 ## Tests
