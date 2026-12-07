@@ -223,9 +223,6 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X180 claimed (thread "Audit result plots (X180)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
-<<<<<<< HEAD
 - 2026-12-07 09:3x: X178 claimed by thread "Audit diagnostics core (X178)" (h6som5); pinned cleverly-tmle main 4e57880a.
-=======
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
->>>>>>> origin/main
 - 2026-12-07 10:4x: X178 audit phase done: 7 findings (F1 to F3 major, in the fix table; F4 to F7 minor), findings review clean after one repeat; status fixing.
