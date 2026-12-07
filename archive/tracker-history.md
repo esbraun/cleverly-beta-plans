@@ -460,6 +460,12 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X94 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 43 | X94 part D: opt-in improved Deep LTMLE joint fit (full-path targets, seed ensemble, stacked initial) and study S-d `deep-ltmle-stack` | Resumed 2026-12-06. S-d primary DONE and read: registers with a conservative SE (risk_always) and a 0.22 SD learner-remainder bias limit on ate_t5 (`rows/X94/sd-primary-reading.md`); artifacts on cleverly-tmle `claude/project-thread-icanou` 04b9844fd6 | cloud thread "Fix joint learner interval width" | registration built on `claude/project-thread-icanou` (owners, page, G68), under review; then the cleverly-tmle PR. Handoff `rows/X94/progress.md` |
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
