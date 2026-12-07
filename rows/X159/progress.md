@@ -2,8 +2,8 @@
 
 ## Current state
 
-- State: audit not started.
-- Branches: none.
+- State: claimed 2026-12-07 by thread "Audit conditional effects and EP learner (X159)"; reading the plan.
+- Branches: plans `claude/project-thread-txmphh`.
 - Open PRs: none.
 - Running jobs: none.
 - Open decisions: none.
@@ -14,3 +14,4 @@
 One dated entry per step, newest last.
 
 - 2026-12-06: row opened (roster approved by Eric).
+- 2026-12-07: claimed by thread "Audit conditional effects and EP learner (X159)".
