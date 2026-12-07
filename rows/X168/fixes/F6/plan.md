@@ -133,3 +133,14 @@ None move: the guard changes no estimate (`longitudinal-tmle.md` "Memory").
   traced peak with the margin, every check cell 1.45 to 2.09 (`cal/fit.out`).
 - Code: cleverly-tmle branch `claude/project-thread-xf4rn5` (4b03d2a7). Records copied into
   `tests/diagnostics/x106_j2d_memory/pooled/` (scripts stay here).
+- Implementation review 1 (Opus, medium): changes needed, all applied in 2nd commit: separable
+  plans left out of the censoring count (a build-site witness that counts `stacked_design` calls
+  catches the old count), stacks named only when they set the peak, generated reference readings,
+  the user-guide figure, docstrings.
+- Harness check on the finding's cells with the new guard (prediction from the refusal at
+  `max_memory_bytes=1`, against the measured RSS rise above the plan-stage baseline): 8-interval
+  pooled hazard 6.47 GB against 4.15 (1.56), 20-interval pooled iterated mean 11.01 against 7.11
+  (1.55), 20-interval pooled hazard 16.05 against 9.86 (1.63). Each call is now refused at a budget
+  of its measured rise minus 10%.
+- The 100k x 20 x 101 cells are fitted cells (one per family), so the held-out cells sit at 50,000
+  units, between fitted sizes.
