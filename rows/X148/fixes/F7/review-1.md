@@ -14,3 +14,14 @@ p1-p4 in the reviewing session's scratch. Dispositions, folded into rev 2:
 | M5: `_strata.py:919` stratum mixture, `mean_over_splits`, ATMLE `form="cv"` declare centered | major | rev 2 includes the stratum mixture and mean over splits; ATMLE `form="cv"` (a fold-centred variance, not the second moment) is checked and either given its own matching rule or named out of scope with the reason |
 | minors: withheld inference choice; bit-for-bit wording; all `covariance_rule` reads; tests and docs that flip; stronger mutation controls | minor | adopted in rev 2 |
 | nits: redundant `names`; band out-of-scope reason | nit | adopted |
+
+## Re-review of rev 2
+
+Verdict: ready for implementation; both blockers and all majors resolved. Eight minors and a nit,
+all adopted in rev 3: the correct fold-evaluated stamp (`_average_over_folds`, tmle.py:9784) and
+the stratum re-make at 8987; a `_cache_token` and `compare=False` on the partition record; the
+`mean_over_splits` and `median_estimates` invariants asserted; ATMLE `form="cv"` decided (a
+`fold_centered` form of the new rule); the projection path's withheld-inference change limited
+to `covariance()` with conditional-effects.md updated; projection-only paths keep gating on
+`effect_modification`; every reader of `RepeatFit.projection` renamed together; docs list
+completed; the save-size note.

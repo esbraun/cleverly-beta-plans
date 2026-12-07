@@ -1,4 +1,4 @@
-# X148-F7 fix plan: one covariance rule for repeated point fits and fold-evaluated estimates (rev 2, after [review 1](review-1.md))
+# X148-F7 fix plan: one covariance rule for repeated point fits and fold-evaluated estimates (rev 3, after [review 1](review-1.md) and its re-review)
 
 Finding: `external-review/library-audit-2026-12-06/findings/X148-F7.md`. The minors review moved
 it here. One cleverly-tmle PR after #1015 (touches `estimators/base.py`, `_nuisance.py`,
@@ -14,7 +14,12 @@ draw (`median_derived`, `results.py:937`), which carries the central draw's deri
 skew-t interval's df and acceleration come from a real curve.
 
 Change:
-- `RepeatFit.projection` becomes `RepeatFit.estimates`: every repeated point fit (`repeats` above
+- `RepeatFit.projection` becomes `RepeatFit.estimates` (every reader found by grep and renamed in
+  the same change: median bands, `se_without_displacement`, tests). The projection-only paths
+  (heterogeneity test, effect curve, `se_without_displacement`, the projection covariance branch)
+  keep gating on `effect_modification`, not on the draws being present; a test holds a repeated
+  non-projection fit to `se_without_displacement == {}`.
+- With that rename: every repeated point fit (`repeats` above
   1, median-combined) keeps each draw's full `ParameterEstimate` map with curves, as projection
   fits already do (`tmle.py:4344`) and `LongitudinalResult` does (`_draw_estimates`). The
   `RepeatFit.psi` docstring that calls this memory waste is rewritten (and its "mean" corrected
@@ -24,7 +29,10 @@ Change:
 - `covariance()`, `contrast()`, `ratio()` reuse the longitudinal path verbatim (`_as_reported`
   harmonizing, `median_covariance`, `median_derived`), not a copy. Withheld inference: follow
   `LongitudinalResult.covariance` (plug-in diagnostic matrix under the status) for consistency
-  with the single-draw point fit; the projection path's refusal is aligned to the same choice.
+  with the single-draw point fit; the projection path's `covariance()` refusal is aligned to the
+  same choice, while `heterogeneity_test()` and the curve's SE and band keep refusing (they are
+  inferential). `conditional-effects.md` 612-619 is updated, with a test of the new
+  `covariance()` behavior.
 - MSM `working_model_means`: `median_derived` of each level's linear predictor on the link scale,
   replacing the refusal.
 - Bootstrap: a repeated point `contrast()` or `ratio()` attaches no bootstrap summary (the
@@ -50,13 +58,21 @@ Change: a new `covariance_rule="fold_evaluated"`.
   `refuse_learned_rule_composition` refuses repeats above 1 with clusters.
 - Clusters: `sum_v J_v cov_ddof1(cluster sums of phi in fold v) / n^2`, the matrix analogue of
   `cross_validated_variance` (review p4 reproduces the stored variance to 2e-16). It needs the
-  validation partition: the estimate carries a shared partition reference when the rule is
+  validation partition: the estimate carries a shared partition record (`compare=False`, with
+  its own `_cache_token` returning the array digests, so a cache key never reads a truncated
+  array repr; one object shared by the fit's estimates, written once per pickle) when the rule is
   `fold_evaluated` and the fit is clustered, and `make_estimate`, `smooth_contrast`,
   `ratio_contrast` and `transform_estimate` read it; a derived estimate without one refuses
   with the reason. A median-reported estimate never needs it (its joint quantities go through
-  the draws).
-- Every site that declares or copies the rule: `tmle.py:8744, 8987, 9410` (the fold-evaluated
-  stamp), `_strata.py:919` (stratum mixture), `mean_over_splits`, `two_phase.py:1364`,
+  the draws), and `median_estimates` builds estimates without it. `mean_over_splits` copies the
+  first split's record, safe only because a clustered learned rule refuses repeats above 1:
+  asserted in code, not assumed.
+- Every site that declares or copies the rule: `_average_over_folds` (`tmle.py:9784`, the
+  fold-evaluated stamp, where the clustered partition is attached), `tmle.py:8987` (stratum
+  estimates re-made through `make_estimate` with the copied rule: implementation confirms
+  whether fold-evaluated stratum estimates reach it, and if so their recomputed variance must
+  still equal the stratum's cross-validated variance and a clustered stratum fit carries the
+  partition), `tmle.py:9410`, `_strata.py:919` (stratum mixture), `mean_over_splits`, `two_phase.py:1364`,
   `iptw.py:2027`, `sensitivity/_tilt_targeting.py:675, 696`, `survival/result.py:1942`,
   `base.py:1763`; and every reader: the `CovarianceRule` Literal (`influence.py:176`),
   `make_estimate` (2998-3075), `small_sample_df` and `acceleration` (1404, 1413, uncentered as
@@ -65,10 +81,12 @@ Change: a new `covariance_rule="fold_evaluated"`.
   curves are mean zero, so the learned-rule strata band keeps building, tested),
   `replicate.py:822` (unreachable, replicates refuse `cv_evaluation`; branch added). Already
   right: `msm.py:1787`, `effect_curves.py:430`.
-- ATMLE `form="cv"` (`atmle_result.py:1092`) declares centered while its SE is
-  `sqrt(mean_v var_v(D_v)/n)`, a fold-centred form: checked in implementation and given the
-  matching rule if `covariance()` and contrasts read it, else named out of scope in the PR with
-  the reason.
+- ATMLE `form="cv"` (`atmle_result.py:1092`, `atmle.py:1591`): its variance is fold-centred,
+  `mean_v var_v(D_v) / n`, so the rows form does not fit it. The partition record carries a
+  `form` of `"second_moment"` or `"fold_centered"`; ATMLE's cv estimates declare
+  `fold_evaluated` with the `fold_centered` form, whose matrix is `mean_v cov_v(D_v) / n` (and
+  its df and acceleration read centered within folds). Its 1 x 1 `covariance(["ate"])` then
+  equals the stored variance, tested.
 - Diagonal equality is tested at rel 1e-12, not bit for bit (different arithmetic order).
 
 ## Studies
@@ -84,7 +102,8 @@ study) before and after, and reports max |change| in df, acceleration and interv
 Nothing below last-digit rounding is regenerated; anything above goes through a design review
 and a runner brief. The clustered diagonal change reaches only `covariance()`, `contrast()` and
 `ratio()` on clustered fold-evaluated fits; no cv study calls those (checked by grep and stated).
-Part (a) changes no reported estimate or interval; it lifts refusals.
+Part (a) changes no reported estimate or interval; it lifts refusals, and it grows a repeated
+point fit's memory and `save()` size by the stored draws.
 
 ## Tests
 
@@ -100,7 +119,8 @@ Part (a) changes no reported estimate or interval; it lifts refusals.
   centered and uncentered df. `tests/unit/test_cv_targeting.py::TestTheFoldEvaluatedCovarianceRule`
   is rewritten (it asserts today's gap); refusal tests in `test_repeated_crossfit.py` and any
   text matches in `test_riesz_longitudinal.py` are updated.
-- Docs: `inference.md` 223-283, `cv-tmle.md` 235-241, the msm docstring's Raises, the base.py
+- Docs: `inference.md` 223-283 (including the covariance-rule table row and refusal-table rows
+  for the new rule), `conditional-effects.md` 612-619, `cv-tmle.md` 235-241, the msm docstring's Raises, the base.py
   covariance, contrast and ratio docstrings, run-time-and-memory.
 
 ## Review
