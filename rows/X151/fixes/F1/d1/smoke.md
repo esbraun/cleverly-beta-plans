@@ -167,7 +167,7 @@ replicate (a withheld replicate would count as not covering; none was withheld),
 Reading:
 
 - **The leader's family fails this cell.** Every candidate that supports the fewlarge `re+` ATE
-  (the design-only counts: K0, Ktest, Karm, Kcarry, Kclus, with K about 10.9 by CSS or 9.9 by IK)
+  (the design-only counts: K0, Ktest, Karm, Kcarry, Kclus, with K 10.7 to 10.9 by CSS or 9.9 by IK)
   covers 0.914 to 0.919, with the 99% intervals' upper ends at 0.929 and 0.934. Rule 2(a) needs an
   observed coverage of at least 0.9264 at R = 12,000. The pass probability is 0.000 at a true
   0.914, 0.001 at 0.919, 0.036 at 0.922, 0.285 at 0.925 and 0.868 at 0.929, the interval's upper

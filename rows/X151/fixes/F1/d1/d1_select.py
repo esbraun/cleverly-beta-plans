@@ -27,7 +27,8 @@ passes", and the D1 table of the winner and of today's control. Readings (declar
   that pass G1 (R >= 4,000) or pass 2(b) with a point SE ratio in [0.96, 1.09] (R < 4,000).
 - Rule 4: among the candidates passing rules 1 and 2 whose score is within 2 of the best: the
   smaller median, over the (cell, estimand) every tied candidate supports in at least 95% of
-  replicates, of the median supported interval width over the cell's Monte Carlo SD of psi; then
+  replicates, of the median supported interval width over the cell's Monte Carlo SD of psi, where
+  widths within 2% of the narrowest count as tied (plan rev 3.2); then
   design-only counts, then Krho, then KP; IK before CSS; V3t, V3a, V3, V2, V1; without the
   condition before with. A tie left after every key is broken by the declared list order
   (`family.CANDIDATES`) and printed as such.
@@ -54,6 +55,8 @@ import cells as C  # noqa: E402
 import family as F  # noqa: E402
 
 B = 2000
+WIDTH_TOL = 1.02    # rule 4: widths within 2% of the narrowest tied candidate's count as tied
+ERROR_FLAG = 0.005  # a (cell, estimand) with more errored replicates goes to diagnosis first
 VIDX = {v: i for i, v in enumerate(F.VARIANCES)}
 DESIGN_ONLY = ("K0", "KA", "Kcarry", "Kclus", "Ktest", "Karm")
 
@@ -125,6 +128,7 @@ def main():
     per = {c: {"r1_agree": 1.0, "r1_ident": True, "r2_fail": [], "score": 0, "widths": {}, "cells": {}}
            for c in range(NC)}
     ident_report = {}
+    flagged = []
     for cell in C.CELLS:
         name = cell["name"]
         if name not in data:
@@ -132,6 +136,8 @@ def main():
         z = data[name]
         ok = np.array([e == "" for e in z["errors"]])
         nerr = int((~ok).sum())
+        if nerr > ERROR_FLAG * ok.size:
+            flagged.append(f"{name}: {nerr} of {ok.size} replicates errored ({nerr / ok.size:.2%})")
         for j, est in enumerate(cell["estimands"]):
             psi = z["psi"][ok, j]; truth = z["truth"][ok, j]; lab = z["label"][ok, j]; hw = z["hw"][ok, j].astype(float)
             var = z["var"][ok, j]; K = z["K"][ok, j]; libv = z["lib_var"][ok, j]; rej = z["rej"][ok, j]
@@ -168,6 +174,7 @@ def main():
                 kind = "random" if cell["random_size"] else "fixed"
 
                 def reading(mask):
+                    # fixed sizes: x = (psi, se) depends on the variance only, not on the count
                     key = (mask.tobytes(), base if cell["kind"] != "jk1" else "jk1", Kn if kind == "random" else "")
                     if key not in cache:
                         if kind == "fixed":
@@ -216,6 +223,9 @@ def main():
         w = [per[c]["widths"][k] for k in common if k in per[c]["widths"]]
         per[c]["width"] = float(np.median(w)) if w else float("nan")
 
+    finite = [per[c]["width"] for c in tied if np.isfinite(per[c]["width"])]
+    w_min = min(finite) if finite else np.inf
+
     def key(c):
         V, Kn = F.CANDIDATES[c]
         prox = Kn.split("_")[0]
@@ -225,10 +235,17 @@ def main():
         vbase = V[:-1] if cond else V
         vord = ("V3t", "V3a", "V3", "V2", "V1").index(vbase)
         w = per[c]["width"]
-        return (round(w, 9) if np.isfinite(w) else np.inf, cls, form, vord, int(cond), c)
+        if np.isfinite(w) and w <= WIDTH_TOL * w_min:
+            return (0, 0.0, cls, form, vord, int(cond), c)    # width-tied: the declared order decides
+        return (1, w if np.isfinite(w) else np.inf, cls, form, vord, int(cond), c)
 
     ranked = sorted(tied, key=key)
     print()
+    if flagged:
+        print("DIAGNOSE BEFORE SELECTION (error rate above 0.5%; declaration, readings of the rule 6):")
+        for f in flagged:
+            print("  ", f)
+        print("The ranking below is provisional until these cells are diagnosed.\n")
     print("| rank | candidate | rule 1 label agreement (min) | rule 1 identity | rule 2 failures | score | tie width | first rule 2 failure |")
     print("| --- | --- | --- | --- | --- | --- | --- | --- |")
     order = ranked + sorted([c for c in range(NC) if c not in ranked], key=lambda c: (-(c in passing), len(per[c]["r2_fail"]), -per[c]["score"], c))
@@ -251,7 +268,8 @@ def main():
         print(" ", k, {x: f"{y:.1e}" for x, y in v.items()})
     for c in ([win] if win is not None else []) + [0]:
         V, Kn = F.CANDIDATES[c]
-        print(f"\nD1 table, {V}/{Kn}:")
+        print(f"\nD1 table, {V}/{Kn}:" + (" (on JK1 cells today's control is the raw-J cluster rule at the default"
+                                            " floor 10, not the library's label)" if c == 0 else ""))
         print("| cell | estimand | R | errors | supported share | rule | coverage (99% CP) | SE ratio (99% boot) | reading |")
         print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for (name, est), rec in per[c]["cells"].items():

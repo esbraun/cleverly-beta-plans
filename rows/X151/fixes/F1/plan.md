@@ -1,6 +1,6 @@
 # X151-F1 fix plan: clustered inference that sees how the cluster mass is spread
 
-Rev 3.1, 2026-12-07. Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
+Rev 3.2, 2026-12-07 (D1 design review 1: sections 4 and 8 only, the lines marked there). Finding [X151-F1](../../../../external-review/library-audit-2026-12-06/findings/X151-F1.md)
 (blocker, fix table 1b). Evidence: study S1 (`rows/X151/studies/S1-cluster-mass/result.md`).
 Sources: [sources-1.md](../../sources-1.md) and the extracted texts in `/tmp/claude-0/papers/`
 (line numbers are those files' lines). Pilot: the oracle-curve screens in `screen/` (numpy only,
@@ -284,15 +284,21 @@ commit.
    least 95% of replicates that pass G1 (at R = 4,000) or rule 2(b) with a point SE ratio in
    [0.96, 1.09] (at R = 2,000). Differences of 2 or fewer are ties: at these R a calibrated
    cell's reading is noisy at that scale.
-4. **Ties.** The smaller median supported interval width, in units of each cell's Monte Carlo SD;
+4. **Ties.** The smaller median supported interval width, in units of each cell's Monte Carlo SD,
+   where widths within 2% of the narrowest tied candidate's count as tied (so the declared order
+   below decides among them, rather than the least conservative candidate winning by default);
    then design-only counts (K0, KA, Kcarry, Kclus, Ktest, Karm) before `rho_hat` before plug-in
    (CSS l.548-555); the IK form before CSS; V3t before V3a before V3 before V2 before V1 (MNW
    l.1546-1549);
    without the condition before with it.
 
-A candidate as good as the pilot's leader fails rule 2(a) by chance with probability about 0.02
-(section 8's family probability on D1's 46 fixed-size readings). If no candidate passes rules 1 and
-2, nothing is implemented, and the D1 table returns to plan review with a remediation proposal. The
+A calibrated candidate fails rule 2(a) on D1's other fixed-size readings by chance with
+probability about 0.02 (section 8's family probability), but fewlarge `re+` alone decides more:
+at R = 12,000 its coverage floor passes with probability 0.036 at a true 0.922, 0.285 at 0.925,
+0.755 at 0.928 and 0.939 at 0.930 (exact binomial), and D1's disjoint-seed library pilot puts the
+leader's family at 0.914 to 0.919 there (`d1/smoke.md` section 6). If no candidate passes rules 1
+and 2, nothing is implemented, the D1 table goes back to plan review with a remediation proposal,
+and no cell is rerun to change the outcome. The
 chosen candidate, its D1 table and section 8's derived R go into plan rev 4, which a narrow repeat
 review reads before implementation.
 
@@ -439,8 +445,9 @@ the pilot gives the leading candidate; the declaration fixes them from D1.
   optimism, (E4)). Even when the SE-ratio rule reads it as conservative, the row publishes with its
   coverage, "covers about 0.93: few large clusters with strong within-cluster correlation", never
   under the conservative wording. Library fits may lose a little more (S1's library fewlarge covered
-  0.920 against the oracle's 0.926): at a true 0.930 R = 12,000 passes the coverage floor with
-  about 0.96, at 0.922 with about 0.6. A red reading there goes to diagnosis, never to a rerun.
+  0.920 against the oracle's 0.926): at R = 12,000 the coverage floor passes with probability
+  0.036 at a true 0.922, 0.285 at 0.925, 0.755 at 0.928 and 0.939 at 0.930 (exact binomial; rev 3.1
+  said 0.96 and 0.6, which were wrong). A red reading there goes to diagnosis, never to a rerun.
 - **G2 concentration, per floor family.** At the point floors (8 and 9; arm means and ATT 15),
   giant0.5, giant0.7, giant0.9, `att` concentration, `ctk` with k = 4 and 6, `ct+` on fewlarge and
   giant0.3, and the weighted-10 design are not `supported` in at least 99% of replicates. At the
