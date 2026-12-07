@@ -4,6 +4,7 @@ Options (``route_options``):
 - ``method``: "tmle" (projection, default) or "ep".
 - ``basis``: "linear" (Linear on the modifiers), "cosine" (Additive cosines of size ``size``),
   "tensor" (Tensor of two Cosine(…, 6) on the first two modifiers), or "none" (EP, model=None).
+- ``domain``: the half-width of each declared domain (default 6).
 - ``k``: number of continuous modifiers x001..x00k (default 5).
 - ``size``: cosine size, or for EP model=None the sieve size: an int, "schedule" (the ep-cate
   schedule 3 + floor(log2(n/1000))), or "cv" (the default).
@@ -27,7 +28,8 @@ def build(ctx: Context) -> Workload:
     o = ctx.options
     k = int(o.get("k", 5))
     cols = [f"x{j:03d}" for j in range(1, k + 1)]
-    mods = Modifiers(cols, domains={c: (-6.0, 6.0) for c in cols}, outside="clip")
+    half = float(o.get("domain", 6.0))
+    mods = Modifiers(cols, domains={c: (-half, half) for c in cols}, outside="clip")
     basis = o.get("basis", "linear")
     size = o.get("size", 3)
     if basis == "linear":
@@ -35,7 +37,7 @@ def build(ctx: Context) -> Workload:
     elif basis == "cosine":
         model = Additive(*[Cosine([c], int(size)) for c in cols]) if k > 1 else Cosine(cols, int(size))
     elif basis == "tensor":
-        model = Tensor(Cosine([cols[0]], 6), Cosine([cols[1]], 6))
+        model = Tensor(Cosine([cols[0]], int(size)), Cosine([cols[1]], int(size)))
     else:
         model = None
     scale = o.get("scale", "difference")
