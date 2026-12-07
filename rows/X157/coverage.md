@@ -52,8 +52,9 @@ pass: [promises.md](promises.md), every promise with its check.
 | perfect separation, in sample | pass: `odds x2` equals the natural course, as q = g at g in {0, 1} requires; the truncation warning is false here, **X157-F8** (minor) | p10 |
 | NaN in treatment, covariate or outcome; inf in a covariate | pass: `DataError` naming the column and the indicator to declare | p10 |
 | Int64 and categorical treatment; polars, pyarrow Table, Arrow-backed pandas; dotted names; float32 covariates | pass: identical to the numeric pandas reference | p10 |
-| p > n (80 columns, 60 rows), in sample | pass: fits with separation warnings; estimates equal the natural course (separated g) | p10 |
-| IPSI with covariates recorded after dropout | pass: `DataError` naming the column and the count | p10 |
+| p > n (80 columns, 60 rows), in sample | fits with separation warnings; every tilt equals the natural course and nothing says why: **X157-F9** (minor) | p10 |
+| IPSI with covariates recorded after dropout | pass: `DataError` naming the column and the count (first p10 run, a probe-law bug) | p10 |
+| IPSI with dropout (5 nodes, 40% censored by the end), n = 3,000, one replicate | pass: fits, experimental; estimates within 1.7 SE of the truth for tilts 1, 2, 0.5 | `_longlaw.py` fixed, `/tmp` rerun |
 
 ## C4 errors and refusals
 
@@ -89,7 +90,7 @@ pass: [promises.md](promises.md), every promise with its check.
 | IPSI R1 (CatBoost), one worker and `thread_limit(4)` | pass: 3,340 s cold, 3,235 s, peak 2.18 GB | runner A, plans #1448 |
 | IPSI `n_jobs=4` | **X157-F7** (guard refuses a fit that peaks at 6.5 GB) | `scale/guard_*.spec.json` |
 | IPSI R2 and default cells | pending (runner B) | |
-| point R1 | pending | |
+| point R1 (CatBoost) | pass: 150 s wall, overhead 10.4 s, peak 1.48 GB (2.2 designs) | `scale/point-R1-table.md` |
 
 Summary for X137: [`rows/X137/audit-evidence-X157.md`](../X137/audit-evidence-X157.md).
 

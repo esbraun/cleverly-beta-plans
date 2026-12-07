@@ -32,3 +32,5 @@ threads, default) are on runner branches `claude/x157-scale-A` (plans #1448) and
   learner time.
 - `planned_fits` equals the counted fits on every cell (20 point, 350 IPSI).
 - IPSI R1 with `thread_limit(4)`: 3,235 s, peak 2.18 GB (runner A).
+- Point R1 (CatBoost, one worker): 150 s wall, 139.8 s learner, 10.4 s overhead, peak 1.48 GB
+  (2.2 designs); [`rows/X157/scale/point-R1-table.md`](../X157/scale/point-R1-table.md).
