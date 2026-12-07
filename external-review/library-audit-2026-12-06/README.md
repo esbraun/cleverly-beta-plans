@@ -376,6 +376,14 @@ draws or candidates are user choices, not fixes.
 | a plot from a fitted result | > 30 s or > 1 GB, or a silent refit | > 10 min |
 | guards | a guard that lets a fit die, or refuses a fit that completes in 15 GB with an explicit `max_memory_bytes` | |
 
+Amendment (X137 plan review 2, 2026-12-07, `rows/X137/plan-survival-memory-review-2.md`): for a
+fit with `hazard_pooling="pooled"`, the 1M extrapolation line is 8 GB plus M_train, where
+M_train is 8 bytes x (w + 1) x the at-risk stacked rows of the largest training fold (all of
+them on one fold), counted once per process that fits at the same time. M_train is measured on
+the pooled n ladder. Every other stack-sized array, including a single-fold fit's whole
+prediction stack, counts against the 8 GB. The 3 GB line at R0 and R1 and the 8-copy rule are
+unchanged.
+
 ## 5. How an audit row runs
 
 - **Models.** The audit thread runs on the review model and effort of the project instructions:

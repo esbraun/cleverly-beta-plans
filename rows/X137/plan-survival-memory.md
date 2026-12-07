@@ -1,6 +1,6 @@
 # X137 part 1: discrete-time survival fit memory (X168-F5)
 
-Rev 2, 2026-12-07
+Rev 3, 2026-12-07 (review 2 remediated; the table is in `plan-survival-memory-review-2.md`)
 
 A comparison plan under the
 [review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md). It
@@ -11,7 +11,7 @@ LTMLE padding, history designs at R = 8 on treatment-over-time LTMLE) stay in th
 parts; X163's evidence puts LTMLE at 5.8 designs, under the audit's line.
 
 Baseline: cleverly-tmle `main` b8768726. Implementation branch `claude/project-thread-4ejr6p`
-(283e5d45 carries A to C, the witnesses and the memory tests). Owner: the X137 thread; reviews
+(3b9fc051 carries A to C, the witnesses and the memory tests). Owner: the X137 thread; reviews
 by fresh Opus subagents.
 
 ## 0. Evidence
@@ -31,7 +31,7 @@ by fresh Opus subagents.
   | iterated mean, node-wise | 0.90 GB | 11.2 | 184 |
   | hazard one step, node-wise | 1.18 GB | 14.6 | 204 |
   | iterated mean, pooled | 7.11 GB | 88.0 | 183 |
-  | hazard one step, pooled | (running) | | |
+  | hazard one step, pooled | 9.82 GB | 121.5 | 289 |
 
 - Attribution: `tracemalloc` snapshots at the traced peak (numpy reports its buffers to it) on
   the same route at 10k and 30k, scratch probe `/tmp/x137/probe/peak3.py` (not committed; it
@@ -70,7 +70,9 @@ tolerance changes. Nothing is refused that was accepted.
   The rows are gathered in blocks of 65,536 so the gather holds no second copy. The whole stack
   (`rows(None)`, the single-fold path's predictions) is built into one preallocated array, block
   by block, in the memory order `np.vstack` gives (F when the node design is F-ordered and not
-  C-ordered, else C), so it is held once and not twice. Every pooled
+  C-ordered, else C), so it is held once and not twice. On one fold the fit therefore holds the training rows, then
+  one whole stack per prediction design in turn; that whole stack is residual (c) in section 5.
+  Every pooled
   node has the same design (`refuse_pooled_designs`, `pooled_hazards.py:67-108`: one held
   treatment, no covariate block past node 1, no Markov window), so one node design stands for
   all of them; the build checks it by comparing the first and last node designs and raises an
@@ -161,6 +163,9 @@ tooling"). No recorded values are committed.
     the same object at every node of a baseline-only panel (the sharing itself).
     `HazardState` built from read-only logits, with and without `full`, equals the shipped
     construction in values and strides.
+  - *Dead cells.* A `full` cell at the last node drives `survival` to 0 inside `direction`; the
+    result equals `_old_direction`, and a control that drops `out[~alive] = 0.0` must fail it.
+    The `HazardState` stride witness runs C and non-C logits.
   - *Writes.* The hazard-walk witness runs the shipped `direction` with every state array
     read-only, so a write to an argument raises.
   - *Mutation controls.* A panel with covariates after node 1 reaches `stacked_design` directly
@@ -168,8 +173,11 @@ tooling"). No recorded values are committed.
     that runs the old path and must breach it.
   - *Memory.* `tracemalloc` peaks with a learner that predicts its training mean, so the peaks
     are the library's arrays and not a learner's: the pooled fit beyond the node-wise fit, on a
-    3,000 x 42 panel with 8 nodes, under 1.2 stacks on one fold and three (measured 0.0 to 0.49;
-    the old path 2.11 to 4.33); one history build under 2.1 history sizes (1.63; old 2.63);
+    3,000 x 42 panel with 8 nodes, against a bound per (model, folds) near the measured value
+    (iterated mean 0.5 and 0.4 stacks on one and three folds, hazard 0.8 and 0.6; measured 0.11,
+    0.005, 0.49, 0.22). Two controls must breach each bound they reach: the materialised stacks
+    (2.43, 2.11, 4.33, 4.25) and `rows(None)` reverted to `column_stack` plus `vstack` (1.18 and
+    1.40 on one fold); one history build under 2.1 history sizes (1.63; old 2.63);
     one `HazardState` under 4.5 cell-sized arrays (4.0; old 9.0).
 - **Shadow run over the existing fixtures** (scratch pytest plugin, not committed; output in the
   PR body and `progress.md`). Every call of `HazardState.__post_init__`, `direction`,
@@ -179,7 +187,16 @@ tooling"). No recorded values are committed.
   touch that the fast-suite matrix does not: observation weights, trims, MSM per-unit
   coefficients, multinode `prefix_sum`, full, empty and held cells, bounded nodes, time-varying
   covariates on the hazard route, separable effects, clusters, non-converged walks. The plugin
-  counts the calls per branch, and a branch with no call is named in the PR as uncovered.
+  counts the calls per branch, and a branch with no call is named in the PR as uncovered. The
+  branches counted: `HazardState` built from C and from non-C logits, `full`, bounded; states
+  with a dead cell (`survival == 0`, where `_per_survivor_into` zeroes the output); `direction`
+  weighted, trimmed, multinode, per-unit coefficients, on `full` and on bounded states;
+  `covariate_history` cache hits against builds, `last > 0` against `last == 0`; `walk_curve`
+  converged, not converged and with a rejected step, and every handoff; `StackedRows.rows` with
+  an index and whole. The inputs checked unchanged are the state arrays, the coefficients and
+  the `HazardInputs` arrays (`weight`, `q`, `inverse`). The patches live in the pytest process,
+  so calls in loky workers (pooled `n_jobs > 1`) are not shadowed; the A/B below is their only
+  witness, and the PR says so.
 - **Public-API A/B against b8768726**: the review's `ab.py` (one venv, the baseline tree and the
   candidate on `sys.path` in turn), extended with observation weights, clusters, two causes and
   pooled `n_jobs=2`, compared with `np.array_equal(..., equal_nan=True)`; and every harness cell
@@ -199,13 +216,14 @@ tooling"). No recorded values are committed.
 
 - **Cells.** The four R0 cells; the n ladder (10k, 30k, 100k, 300k) and the p ladder (20, 100,
   300) node-wise on both models; pooled at 10k, 30k and 100k on both models, cross-fitted, and
-  pooled R0 with `cross_fit=False`; one pooled R0 cell with `n_jobs=4` (worker memory, since A
+  pooled at 10k, 30k and R0 with `cross_fit=False` (so the single-fold 1M extrapolation can be
+  judged); for every pooled cell the rows given to the learner are recorded (M_train); one pooled R0 cell with `n_jobs=4` (worker memory, since A
   changes what crosses the process boundary); the 8-interval pooled hazard (X168-F6's witness).
   X145 harness, X168's route and seeds, L0, warm repeats 3.
 - **Protocol.** Before (b8768726) and after (the branch head) run in alternation, cell by cell,
   on one otherwise idle 4-core session. Memory is judged on the largest warm fit (F5's
   statistic), with the warm median beside it. Time: a pilot of the R0 iterated-mean cell, before
-  and after twice each, sets the noise; the gate is the after median within 10% of the before
+  and after three times each, sets the noise; the gate is the after median within 10% of the before
   median, or within twice the pilot's spread when that is larger.
 - **Judgement: every cell**, against audit section 4's memory rule (more than 8 designs above
   the input in any ladder fit, or a ladder extrapolation over 8 GB at 1M x 100; pooled over
@@ -216,28 +234,49 @@ tooling"). No recorded values are committed.
   C removes about 3 of the hazard peak's states and temporaries (traced 15.1 to 11.9 designs at
   10k); A removes 3 to 4 stacks from the pooled peak, leaving the learner's training rows (about
   0.9 x the at-risk share of one stack cross-fitted) beside the node-wise peak.
-- **Known residuals, which no analysis-preserving change in this row can remove:**
-  1. *The p = 20 rung.* Its peak is the n x T x R part that does not grow with p: the per-node
-     records each `RegimenFit` keeps (initial, targeted, pseudo-outcome, regression target,
-     clever covariate per node, regimen and horizon), which `result.fits[...].steps` exposes and
-     the validation and learner-assessment tools read. At 100k x 20 one design is 16.8 MB, so
-     40 such n-vectors per node already pass 8 designs. The row keeps this open as F5's residual
-     (a). X137 part 2 ("result records") assesses it: which of those records a result must keep
-     whole, which it can keep once where several fits hold equal arrays, and what that costs
-     the readers; the audit's p = 20 cell then judges it.
-  2. *Pooled at 1M.* The learner's training matrix is n x T x (w + 1) rows times the at-risk and
-     training-fold shares: about 9 GB at 1M x 100 with 20 nodes. That is the input the pooled
-     estimator gives its learner, not a library copy; shrinking it means fitting in blocks or on a
+- **Known residuals.** Each is recorded in X168-F5's disposition. F5 closes only when (a) is
+  fixed or judged by part 2 and (b) and (c) are met (TRACKER fix table 9d).
+  1. *The p = 20 rung, deferred to part 2.* Its peak is the n x T part that does not grow with p.
+     On iterated mean that is the per-node records each `RegimenFit` keeps (initial, targeted,
+     pseudo-outcome, regression target, clever covariate per node, regimen and horizon), which
+     `result.fits[...].steps` exposes and the validation and learner-assessment tools read; on
+     hazard it is the walk's `(n, T, L, J)` states and their temporaries, which C shrinks but
+     does not remove. At 100k x 20 one design is 16.8 MB, so 40 such n-vectors per node already
+     pass 8 designs. Before the implementation review `peak3.py` runs at 30k x 20 on both models
+     at the branch head, and the measured components of (a) per model are written here. X137
+     part 2 ("per-node result records and the walk's flat n x T set at narrow p") assesses
+     which records a result must keep whole and which it can keep once where several fits hold
+     equal arrays, which is analysis-preserving work deferred, not ruled out; the audit's
+     p = 20 cells then judge it.
+  2. *Pooled at 1M, cross-fitted: the learner's training matrix.* M_train is 8 bytes x (w + 1)
+     x the at-risk stacked rows of the largest training fold: about 9 GB at 1M x 100 with 20
+     nodes by estimate, measured on the pooled n ladder. That is the input the pooled estimator
+     gives its learner, not a library copy; shrinking it means fitting in blocks or on a
      subsample, which is a different estimator. A disk-backed `np.memmap` for the gathered rows
-     keeps the bits but moves the cost to I/O and the page cache, and is rejected for that
-     reason. The guard (E) predicts the training matrix, so such a fit is refused before training
-     on a machine without room for it. The row keeps this open as F5's residual (b) and asks
-     the next plan review to amend the pooled 1M line to "the node-wise line plus the learner's
-     training matrix", which is what an analysis-preserving fit can meet.
+     keeps the bits but moves the cost to I/O and the page cache, and was rejected for that
+     reason. Review 2 granted the amendment of audit README section 4 (plans PR of this plan):
+     the pooled 1M line is 8 GB plus M_train, counted once per process that fits at the same
+     time (with `n_jobs > 1` each fold worker holds its own training block). (b) is met when
+     the cross-fitted pooled 1M extrapolation, from the 10k to 100k cells, is under that line;
+     the R0 3 GB line still applies. Only X168-F5 and F6 judged pooled fits in the audit; both
+     are re-marked under the amended line in the evidence file (X172-F2's "pooled" is unrelated
+     to pooled hazards).
+  3. *Pooled at 1M on one fold: the whole prediction stack.* With `cross_fit=False`,
+     `cross_fit_companion` predicts each design with `rows(None)`, one whole stack: 1M x 20 x
+     101 x 8 B = 16.2 GB at 1M x 100. It is a library choice of prediction block, not the
+     learner's input, so the amendment does not cover it and the single-fold 1M extrapolation
+     (from the `cross_fit=False` cells at 10k, 30k and R0) is judged against the plain 8 GB plus
+     M_train line, and stays a breach. Predicting in row blocks would remove it, but blocked BLAS
+     calls do not promise the same bits, so this part does not ship it; it is recorded as
+     residual (c), and X137 part 2 tries row-blocked prediction with a same-environment A/B on
+     the shipped learners, shipping it only if every bit matches.
   F5 is not reported fixed on the R0 cells alone: the evidence file lists every cell, and the
-  finding's disposition names residuals (a) and (b).
-- **Rollback.** Each of A, B and C is its own commit; a part whose cell regresses (memory up, an
-  estimate changed, or time beyond the gate) is reverted, and the plan is revised with the
+  finding's disposition names residuals (a), (b) and (c).
+- **Rollback.** The branch's commits mix the parts, so rollback is a reverting patch per part,
+  by file: A is `longitudinal/pooled_hazards.py` and `estimators/_nuisance.py`, B is
+  `longitudinal/data.py`, C is `longitudinal/hazard.py`, each with its witnesses in
+  `tests/unit/test_survival_memory.py`. A part whose cell regresses (memory up, an estimate
+  changed, or time beyond the gate) is reverted that way, and the plan is revised with the
   measured result.
 - **Studies.** None. The change is result-neutral by construction and by the witnesses, so no
   study reruns (CLAUDE.md, "A refactor is not a reason to regenerate a study"); module hashes in
