@@ -24,7 +24,7 @@ eff = CausalStudy(frame, design=PointTreatment(outcome="Y", treatment="A", adjus
 cos = {c: Cosine([c], 1, domains={c: (-1.0, 1.0)}) for c in ("W1", "W2")}
 slow = Sieve(Tensor(Tensor(cos["W1"], cos["W2"]), Indicators("Z", (0.0, 1.0))), lambda m: 1 + int(np.log10(np.log10(m))))
 for name, rep in [("default", DirectRiesz()), ("penalty=50", DirectRiesz(penalty=50.0)),
-                  ("penalty=1000", DirectRiesz(penalty=1000.0)), ("c2=0.99", DirectRiesz(c2=0.99)),
+                  ("penalty=1000", DirectRiesz(penalty=1000.0)), ("penalty=5", DirectRiesz(penalty=5.0)), ("penalty=2", DirectRiesz(penalty=2.0)), ("penalty=0.01", DirectRiesz(penalty=0.01)), ("c2=0.99", DirectRiesz(c2=0.99)),
                   ("inner_folds=2", DirectRiesz(inner_folds=2)), ("slow user sieve", DirectRiesz(dictionary=slow))]:
     try:
         f = eff.estimate("riesz_tmle", outcome_learner=LogisticRegression(max_iter=1000), representer=rep, random_state=0).to_frame()
@@ -32,4 +32,4 @@ for name, rep in [("default", DirectRiesz()), ("penalty=50", DirectRiesz(penalty
         print(f"{name:18s} {type(exc).__name__}: {str(exc)[:120]}")
         continue
     r = f.iloc[0]
-    print(f"{name:18s} psi={r['psi']:.4f} se={r['std_err']:.4f} {r['support']}")
+    print(f"{name:18s} psi={r['psi']:.4f} se={r.get('std_err', r.get('se', float('nan')))} {r['support']} cols={list(f.columns)[:6]}")
