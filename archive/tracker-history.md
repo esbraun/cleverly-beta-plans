@@ -460,6 +460,14 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X155 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | fixing (thread "Audit Riesz-representer TMLE (X155)"): audit done, findings review 1; F1, F4, F5 merged (cleverly-tmle #1035, #1050, #1051), F3 minor merged (#1052); F2 major in #1054, F6 minor in #1055; F7 minor (time) for Eric | none | merge #1054 and #1055; then close the row |
+
+- 2026-12-07 10:xx: X155 claimed (thread "Audit Riesz-representer TMLE (X155)"); X155-F1 (blocker: longitudinal riesz_tmle OOM, planned_fits misses R-D4) filed and fixed on a branch.
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
@@ -1371,3 +1379,4 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-02 01:1x: Eric approved the X131 to X133 split; rows 112 to 114 claimed (progress files made) and queued at features rank 19d behind the open rows.
 - 2026-12-02 10:4x: X6 (a2) picked up by cloud thread "Continue X6 part (a2)" (h3vi15); candidate found on committed fits, plan `rows/X6/plan-a2.md` rev 1 written; plan review next.
 - 2026-12-02 13:0x: X131 picked up by thread "Add survival nuisance calibration (X131)" (p97afc); Part A plan rev 1 written; plan review next.
+- 2026-12-07: fix-table entries X155-F1 (#1035), X155-F4 (#1050), X155-F2 (#1054) and X155-F5 (#1051) closed, all merged; X155 minors F3 (#1052) and F6 (#1055) merged; F7 (default direct fit 11-17 min at n = 600) is information for Eric.

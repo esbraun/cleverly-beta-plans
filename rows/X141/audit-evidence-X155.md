@@ -2,7 +2,7 @@
 
 Pinned cleverly-tmle main `4e57880a` plus the X155-F1 fix (branch `claude/project-thread-qmmow1`,
 dictionary sizing only). Cloud session, 4 cores; harness of X145, route
-`rows/X155/probes/route_riesz.py:riesz`, point law, binary outcome, L0. Other probes shared the
+`rows/X141/X155-route_riesz.py:riesz`, point law, binary outcome, L0. Other probes shared the
 machine during some cells, so wall times are indicative; memory is per process.
 
 ## The chokepoint as scoped: default tensor dictionary at large n
