@@ -219,7 +219,10 @@ this project.
   brief, `progress.md`, the TRACKER row or the handoff. The name protects it until `close-row`
   deletes those files, so closing a row releases its branches with no separate step. A brief that
   lets the runner pick the name gives a template with a fixed prefix (`band-wave2/$SHARE`,
-  `x6/<shard>`), which protects every branch under that prefix.
+  `x6/<shard>`, or `claude/x94-sd-run-<k>` when the last segment names the row), which protects
+  every branch under that prefix; a numbered run can be written `claude/x6-a2-shard-1..4`.
+  A runner's results branch in this repo, named the same way, may hold row data under `rows/`
+  unmerged; notes (Markdown), code and anything outside `rows/` on it still go through a plans PR.
 - A branch no open row owns but that must stay goes in `tools/branch-keep.txt`, with a reason.
   Contributors without access to this repo use `.github/branch-keep.txt` in cleverly-tmle;
   the job reads both.
