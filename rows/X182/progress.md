@@ -6,8 +6,10 @@
   - X182-F5 (g_bounds truncation, blocker): #1010 on `claude/project-thread-luuit9`, reviewed;
     CI rerunning after a HEAVY entry for an unrelated study's memory check (1 MiB over). Merge
     when green. Do not reset that branch after the merge while X159's #1027 is based on it.
-  - X151-F12 (two-phase user weights key as unweighted, blocker): #1023 on `claude/x151-f12`,
-    reviewed; CI running.
+  - X151-F12 (two-phase user weights key as unweighted, blocker): merged #1023 (bcf54f01).
+  - X156-F8 (shift-only rows license Scale/Piecewise/ModifiedPolicy, blocker): #1044 on
+    `claude/x156-f8`, based on #1010's branch; plan rev 2 and implementation reviewed and
+    remediated (fixes/F8-X156/). Retarget to main after #1010 merges, then merge when green.
   - X182-F9 (CDE reason names missing data): #1029 on `claude/x182-f9`; implementation review
     running.
   - X182-F7 (nuisance_bound floor): branch `claude/x182-f7` (builds on F5), reviewed. PR after
