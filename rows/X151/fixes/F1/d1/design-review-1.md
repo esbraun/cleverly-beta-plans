@@ -172,3 +172,27 @@ The brief is mechanical and complete:
 - a header that bars `--reps`, `--smoke`, `--cells` and `--unit`.
 
 Only finding 5's small additions remain.
+
+## Remediation (row thread's decisions, implemented 2026-12-07)
+
+The row thread decided the open points; the implementer applied them. Run commit after
+remediation: `13c4b3ea` (declaration, brief and smoke record in `08b11751`).
+
+| finding | adopted or rejected | changed | reason |
+| --- | --- | --- | --- |
+| 1, guard: empty plans commit | adopted | `d1.py` `main` (`125d541d`) | `run` without `--smoke` refuses an empty `plans_commit`; tested on a `git archive` copy, which the guard refused. |
+| 1, guard: imported files | adopted | `d1.py` `provenance` (`125d541d`) | `plans_dirty` now covers `d1/`, `../screen/cand3.py` and S1's `_law.py`; a `cleverly_dirty` check on `src` and `tests/studies` was added. The HEAD-tree comparison was not added: the brief pins the worktree at the run commit, and the recorded commit is now always real. |
+| 2, fewlarge `re+` pilot | adopted | `d1.py` `--seed-prefix`, `smoke.py pilot`, smoke.md section 6 (`28e57531`) | 2,000 disjoint-seed replicates: the design-only counts that support the ATE cover 0.914 to 0.919 (99% upper ends 0.929, 0.934); Krho and KA read K 4.2 to 4.5 and do not support the cell; today's rule 0.841. Below the review's 0.925 line, so it is reported to the row thread before the runners start; no rule, law or cell was changed. |
+| 2, pass figures and the 0.02 claim | adopted | plan rev 3.2, sections 4 and 8 (`43007c40`) | Section 8 gives the exact figures (0.036 at 0.922, 0.285 at 0.925, 0.755 at 0.928, 0.939 at 0.930); section 4's 0.02 sentence is corrected. |
+| 2, routing if none passes | adopted | plan rev 3.2 section 4 (`43007c40`); declaration, "What is fixed" and "After the run" (`08b11751`) | D1's table goes back to plan review with a remediation proposal, nothing is implemented, and no cell is rerun to change the outcome. |
+| 3, rule 4 width tolerance | adopted | plan rev 3.2 section 4 rule 4, `d1_select.py` `key` (`43007c40`); declaration rule reading 5 | Median supported widths within 2% of the narrowest tied candidate's count as tied, and the declared theory order decides. On the smoke dry run the winner moves from the narrowest candidate to V3t/K0_ik. |
+| 4, LTMLE `re+` | adopted (the law, not the limitation) | `d1.py` `ltmle_draw`, `ltmle_offset_truths`, `cells.LTMLE_RE_PLUS`, `truths.json` (`13c4b3ea`); declaration design reading 12; smoke.md section 7 | A logit-scale cluster random intercept and slope `b0 + b1 A1` (SD 5, slope `-3 b0 + N(0, 6^2)`), with truths by quadrature (checked against `make_longitudinal` at SD 0 and against Monte Carlo). Curve ICC at `ltmle5`, 300 replicates: contrast 0.220, `ey[always]` 0.169, `ey[never]` 0.088 (equal100: 0.263, 0.210, 0.109). The contrast, the floor-4 estimand the cell calibrates, is in the band; the regimen means flatten near 0.2 and are never supported at `J = 5`. A new boundary case (the library withholds the SE at an estimate of 1, 2% of replicates) is kept and counted, not dropped (declaration rule reading 7). |
+| 5, results branches | adopted | declaration, "After the run" (`08b11751`) | `claude/x151-f1-d1-results-shard1` and `-shard2` are named, and also serve as the checkpoint branches. |
+| 5, keepalive fallback | adopted | brief, keepalive and section 5 (`08b11751`) | A `python -c "import time; time.sleep(290)"` fallback, then shorter sleeps or a bounded loop. |
+| 5, no-op push | adopted | brief section 6 (`08b11751`) | States that "nothing to commit" stops the chain harmlessly. |
+| 6, errored replicates | adopted | `d1_select.py` (`43007c40`); declaration rule reading 6 | A cell with more than 0.5% errored replicates is printed under "DIAGNOSE BEFORE SELECTION" and the ranking is provisional until it is diagnosed; diagnosis never reruns a cell. |
+| 7, JK1 control | adopted | `d1_select.py` D1 table note (`43007c40`); declaration design reading 10 | Today's control on JK1 cells is the raw-J cluster rule, not the library's label, and the table says so. |
+| 7, other readings | no change | none | The review found them sound. |
+| 8, cache-key comment | adopted | `d1_select.py` `reading` (`43007c40`) | A comment says why the fixed-size key omits the count. |
+| 8, rule 2(a) SE ratio over all replicates | no change | none | The review found it acceptable and conservative. |
+| 9, cost | no change | none | The LTMLE `re+` law adds about 0.1 core-hours; the restated 6.4 core-hours and the two-runner placement stand. |
