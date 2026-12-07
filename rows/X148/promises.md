@@ -61,3 +61,7 @@ existing cleverly-tmle test (T:). Verdicts are in [coverage.md](coverage.md).
 | P33 | every `CleverlyError` carries a `Refusal` with a reason code; non-declaration codes name an alternative; implementation gaps name a roadmap item | `_refusal` doc | T: `test_refusal_codes.py`; X145 fuzzer for coverage |
 | P34 | `Provenance.data_fingerprint`: "Equal fingerprints mean equal inputs"; `package_versions`: "Versions of the learner libraries used" | `Provenance` doc | `provenance_fingerprint.py` |
 | P35 | save writes the result once, streaming, never holding a second uncompressed copy | `serialize` doc | `save_size.py`, `load_peak.py` (exploratory); verdict cells after X145 |
+| P36 | `result.config.support_key` is kept with every label through `save()` and `load()` | RO "Where the label appears" | findings review |
+| P37 | a fixed `random_state` repeats bit for bit | plan C2 | `repeatability_state.py` |
+| P38 | `repeat_spread()` is a diagnostic and the reported SE includes it; `se_without_displacement` holds per-coefficient SEs on a repeated projection fit, empty otherwise | `TMLEResult` docs | `repeatability_state.py` |
+

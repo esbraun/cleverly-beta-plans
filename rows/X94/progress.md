@@ -52,3 +52,15 @@ reopens the row for the opt-in improved joint fit and study S-d; plan `plan-d.md
 - Open decisions: none.
 - 15:58Z: shard 12 done (claude/x94-sd-results-12 324cf0c7, no restarts). Remaining: 9.
 - 2026-12-05 16:50Z: shard 9 done; all 12 merged in the declared form; artifacts at cleverly-tmle 04b9844fd6. Reading `sd-primary-reading.md`: registers (KS green, XS1 and shifts hold; JS conservative on risk_always_t3/t5, bias limit on ate_t5 0.218 SD). Next after the pause: red-cell owner rows, evidence page, support row, cleverly-tmle PR (listed in the reading).
+
+## 2026-12-06: resumed after the pause (thread "Ship X94 Deep LTMLE improved joint fit")
+- Eric lifted the pause and asked to restart X94 (12-06 20:14Z, via the coordinator).
+- Merged main into cleverly-tmle `claude/project-thread-icanou` (bf3a283dd9; conflicts in `_support.py` and `validation/longitudinal.py`, kept both sides).
+- 4cbac954e9: the keep-sites gate (which counts `fit_panel` since PR C) allows the seed-ensemble member fits as fits inside the outer learner.
+- 5a554201ae, c87bbdeafa: S-d registered.
+  - Owners `X94-stack-conservative-se` and `X94-stack-learner-remainder`.
+  - Page `method-evidence/deep-ltmle-stack.md`.
+  - Support row G68 for `joint_initial="stack"`; the network-only joint fit stays experimental.
+  - The three table-phase bias-leg red rows (ATE t3 and t5, risk_always_t5) were put under the remainder owner, per declaration 4a. This is under review.
+- acf008bdeb: `joint_initial=` is an ENGINE_ONLY refusal on method objects.
+- Next: an independent review of the registration (running), docs-impact, the cleverly-tmle PR, admin-merge on green, then close the row.
