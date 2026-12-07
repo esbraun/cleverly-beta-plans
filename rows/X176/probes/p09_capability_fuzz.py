@@ -38,6 +38,7 @@ def surfaces(result, timeout):
                                                   for c in result.sensitivity.capabilities}, timeout)
     out["caps"] = caps if kind == "ok" else brief(kind, detail)
     for op, (facade, free) in OPS.items():
+        print("  op", op, type(result).__name__, list(getattr(result, "estimates", {}))[:4], flush=True)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             fk, _, fd = fuzzer._outcome(lambda: free(result), timeout)
@@ -54,4 +55,4 @@ cases = [c for c in fuzzer.CASES if not names or c.name in names]
 with open(out, "w") as handle:
     for case in cases:
         print("case", case.name, flush=True)
-        fuzzer.run_case(case, n=600, timeout=300, handle=handle)
+        fuzzer.run_case(case, n=600, timeout=300, handle=handle, current=os.environ.get("P09_CURRENT"))
