@@ -188,9 +188,12 @@ designs:
   solves and 1.8e-2 to 4.1e-2 on the suboptimal ones of a nearly collinear design, which it
   rejects on its own when the floor is bypassed); (ii) `d` lies within its bounds to 1e-8;
   (iii) the check loss at the read coefficients exceeds the dual objective `y'd` by at most
-  1e-9 of the loss (accepted solves: at most 1.1e-11). Once (i) and (ii) hold, `y'd` is a lower
-  bound on the optimal loss by weak duality, so (iii) certifies the coefficients' optimality to
-  that tolerance. A non-success status, missing dual values or a failed check takes the primal
+  1e-9 of the larger of the loss and the outcome's weighted absolute spread, plus 1e-12 of
+  `sum w|y|` for rounding at the outcome's location (accepted solves: at most 1.1e-11 relative;
+  the spread term keeps a constant outcome or one exactly linear in the design, whose loss is
+  zero, on the dual route). Once (i) and (ii) hold, `y'd` is a lower bound on the optimal loss
+  up to their tolerances by weak duality, so (iii) certifies the coefficients to the
+  certificate's tolerances. A non-success status, missing dual values or a failed check takes the primal
   route. The projection is computed through the Gram matrix, which the floor has checked first.
 
 Equivalence is to the exact optimum of the programme, to the certificate's tolerance. Where the
@@ -224,6 +227,8 @@ confirmation needs it.
   predictions within 1e-8; the same law without the pair takes the dual route (nonzero witness).
 - Mutation control: with the certificate forced to fail, the primal route runs and equals
   scikit-learn's coefficients.
+- Zero-loss outcomes (constant, and exactly linear in the design) keep the dual route and fit
+  exactly.
 - Certificate parts: the solver's own answer passes; the same `d` times 1.5 (still `Z'd = 0`,
   bounds broken) fails; coefficients moved by 1e-3 fail. Uniform weights of 1e-7 give the
   unit-weight fit to 1e-10.
