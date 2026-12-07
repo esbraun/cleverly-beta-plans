@@ -41,6 +41,10 @@ Read first:
   - `CensoredPIT.curve` and `LocalCalibration.curve` take `"visit"`, and `LocalCalibration` gains
     `form`. Part A's and Part B's callers, tests, docs and plot paths use the mapping.
   - Refusals and withheld clocks follow plan-C section 2.6.
+  - Fail-only verdicts (X179-F3, decision 2026-12-02): a covered reading of Part A's, Part B's or
+    Part C's prints `passed=False` on a rejection at 5% and `passed=None` otherwise, with its
+    `scope_sentence`. Plot and assessment wording key on the scope sentence. This is result-neutral,
+    because the studies read rejections only.
 - **Licence.**
   - Two new instruments, `path_pit` and `path_step`, with one rule per clock and nine L2 rows.
   - A row covers a composition only where the study ran both a passing fitted size cell and a
@@ -137,6 +141,9 @@ Docs-waiver: docs/user-guide/survival-exact-times.md: its continuous-time surviv
   Each published row's verdict is recomputed from its own count through the driver's
   `reading_verdict`. A reading must carry the diagnostic role, and a gated row must not.
 - `tests/unit/test_survival_calibration_local_registry.py` reads `local_calibration`'s mapping.
+- `tests/unit/test_survival_calibration_continuous_registry.py`, `test_survival_calibration_local_registry.py`,
+  `test_censored_pit.py` and `test_local_calibration.py` now pin the fail-only verdict. A licensed
+  non-rejection is `None` with its scope sentence, where it used to be `True`.
 - No threshold was changed and no assertion was loosened.
 
 Merge order: after Fix-21, Part A and Part B, which this branch contains.
