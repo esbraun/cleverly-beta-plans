@@ -2,15 +2,14 @@
 
 PRIORITY: fix study
 
-**NOT READY.** Start only when the row thread (X182) replaces this line with "Ready" and names
-the declaration commit below: the design review (guide/studies.md step 2) has not run, and a
-remediated declaration gets a new commit. Mechanical: no design judgment. Never change code,
+**Ready.** The design review passed ([review-3.md](review-3.md) is the last),
+and the declaration commit below carries its fixes. Mechanical: no design judgment. Never change code,
 thresholds, seeds, tests or artifacts, and never rerun to change a result.
 
 Design and readings: [plan.md](plan.md); the cells, rule and declared red-cell readings are in
 the docstring of `tests/studies/clustered_in_sample_properties.py`.
 
-- **Branch:** `claude/x182-f8-study` (cleverly-tmle). **Declaration commit:** `7ea4b395f5f256279653ffb5023e4951682b587e` (replace after review).
+- **Branch:** `claude/x182-f8-study` (cleverly-tmle). **Declaration commit:** `0778311f12feec3526cfbe199d0d744a512052c7`.
 - **Checkpoint branch:** `claude/x182-f8-study-ckpt`.
 - **Scratch:** `/tmp/x182-f8/out`, `/tmp/x182-f8/out.stdout.log`,
   `~/.cache/cleverly/runs/clustered-in-sample-tmle/`, `/tmp/x182-f8-ckpt` (worktree), `/tmp/x182-f8/env.sh` (sourced by every block), `/tmp/x182-f8/run.pid`.
@@ -36,11 +35,11 @@ the docstring of `tests/studies/clustered_in_sample_properties.py`.
   8 AM Pacific.
 - **Choice: cloud, one runner, no shards.** If the coordinator confirms that the local thread
   can start at once, run the same commands locally, with Windows paths per guide/studies.md.
-- **First checkpoint.** The keepalive's key count includes the primary's keys. Five minutes
-  after launch it should read about 5 x 1,900 x J keys: 38,000 at J = 4, out of 74,000. At that
-  pace every key is done after about 74,000 / (1,900 x J) minutes (9.7 min at J = 4), and the
-  summary follows. If the count is on track to finish more than 50% later than that (below
-  about 25,300 at J = 4 after 5 minutes, or 6,300 x J in general), tell the row thread.
+- **Pace check.** The keepalive's key count includes the primary's keys. Each check prints the
+  minutes since launch, m, and the expected count, 1,900 x J x m (about 7,600 a minute at
+  J = 4). Every key is done after about 74,000 / (1,900 x J) minutes (9.7 min at J = 4), and the
+  summary follows. From the second check on, if the count is below 1,900 x J x m / 1.5 (the
+  keepalive prints `SLOW` then), tell the row thread once and keep the run going.
 
 ## Setup
 
@@ -87,6 +86,7 @@ beside it, never into `$O`.
 
 ```bash
 source /tmp/x182-f8/env.sh
+date +%s > /tmp/x182-f8/start
 nohup .venv/bin/python -m tests.canonical.clustered_in_sample_tmle.regenerate \
   --output $O --jobs $J > $O.stdout.log 2>&1 &
 echo $! > $PIDFILE; cat $PIDFILE
@@ -109,7 +109,11 @@ is one foreground block that waits 4 minutes, then prints one status line:
 source /tmp/x182-f8/env.sh
 timeout 240 tail -f /dev/null || true
 kill -0 "$(cat $PIDFILE)" 2>/dev/null && echo alive || echo stopped
-echo "$(find $RUNS -path '*checkpoints*' -type f 2>/dev/null | wc -l) of $TOTAL keys (one file per finished key)"
+m=$(( ($(date +%s) - $(cat /tmp/x182-f8/start)) / 60 ))
+n=$(find $RUNS -path '*checkpoints*' -type f 2>/dev/null | wc -l)
+want=$(( 1900 * J * m ))
+echo "$n of $TOTAL keys at $m min (one file per finished key); expected about $want"
+[ $n -lt $TOTAL ] && [ $(( n * 3 )) -lt $(( want * 2 )) ] && echo SLOW
 tail -1 $O.stdout.log
 ```
 
@@ -196,6 +200,9 @@ nothing.
   Never commit a partial set.
 
 ## Finish
+
+First run the checkpoint block above once more, so the final scratch is pushed before anything
+else. Then:
 
 ```bash
 source /tmp/x182-f8/env.sh

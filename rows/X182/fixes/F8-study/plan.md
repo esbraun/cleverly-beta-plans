@@ -4,7 +4,7 @@ Rev 3 (remediated declaration; awaits the third design review of guide/studies.m
 Finding: [X182-F8](../../../../external-review/library-audit-2026-12-06/findings/X182-F8.md) and
 its triage. Declaration: cleverly-tmle branch `claude/x182-f8-study` at `882bc541` (Rev 1 was
 `7ea4b395`, Rev 2 `5f74bb8b`; off main `90ae450c`). Runner brief: [brief.md](brief.md).
-Reviews: [review-1.md](review-1.md), [review-2.md](review-2.md).
+Reviews: [review-1.md](review-1.md), [review-2.md](review-2.md), [review-3.md](review-3.md) (clean; four minor brief fixes applied).
 
 ## Rev 3 changes
 
@@ -224,8 +224,12 @@ rows.append(
             "Measured at 40, 60 and 100 clusters on equal clusters of 10, informative unequal "
             "sizes (2 to 18) and the same law cluster-randomized; binary outcome, unweighted, "
             "estimated GLM propensity.",
-            "At 40 and 60 clusters the normal-reference interval covered <measured range> with "
-            "SE ratio <measured range>; the calibration band is gated at 100 clusters only.",
+            # one line per law at 40 and 60 clusters (review 3): the lowest measured
+            # coverage and SE ratio, naming the weakest cell, e.g.
+            "Cluster-randomized, 40 and 60 clusters: normal-reference coverage from <lowest> "
+            "(<estimand>, <J> clusters), SE ratio from <lowest> (<estimand>, <J> clusters); the "
+            "calibration band is gated at 100 clusters only.",
+            # plus a line for any J = 100 cell that passes the band but reads below 0.94.
             # and the four LIMITS lines of tests/studies/clustered_in_sample_tmle.py:
             # no observed cluster-level covariate beyond the latent; sizes at most 18 with
             # mild imbalance (a dominant cluster or heavy-tailed sizes unmeasured); binary,
@@ -253,8 +257,8 @@ Out of scope:
 - cross-fitted variants;
 - the known-mechanism configuration.
 
-## Open questions for review 3
+## Review 3 answers
 
-1. `unequal_crt` `ey0` reads 0.926 at J = 40 with `t_reference` only 0.934. The gate passes
-   it (G1's floor is 0.90), but it is the cell the declared cluster-randomized reading would
-   cover. Does the row's limit line also need to quote it once measured?
+1. Quote `unequal_crt` `ey0`, not as one line per cell under 0.94 (about 13 pilot cells read
+   below it). The limits carry one line per law at 40 and 60 clusters with the lowest coverage
+   and SE ratio and the weakest cell, plus any 100-cluster cell under 0.94 (see Registration).
