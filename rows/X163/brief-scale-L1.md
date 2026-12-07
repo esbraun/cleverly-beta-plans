@@ -25,7 +25,7 @@ Two runners split the groups so they run in parallel:
 ## Setup
 
 ```bash
-cd /home/user/cleverly-tmle && git fetch origin main && git checkout PIN   # PIN below
+cd /home/user/cleverly-tmle && git fetch origin main && git checkout b90d68cc8e63cc0499363cd8a6252e7af58d9a07
 uv venv --python 3.13 && uv sync --locked --extra dev && uv pip install catboost psutil
 PY=/home/user/cleverly-tmle/.venv/bin/python
 cd /home/user/cleverly-beta-plans && git fetch origin claude/project-thread-tv7w2e \
@@ -34,7 +34,7 @@ cd external-review/library-audit-2026-12-06
 SCRATCH=/tmp/audit-X163
 ```
 
-PIN: cleverly-tmle commit `PIN_SHA` (main after the X163-F4 merge).
+PIN: cleverly-tmle commit `b90d68cc8e63cc0499363cd8a6252e7af58d9a07` (main after the X163-F1 and F4 merges).
 
 ## Command (resumable)
 
