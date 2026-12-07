@@ -92,7 +92,7 @@ L0 ladders and pooled cells done in-thread; CatBoost cells (R1, R2, threads, def
 | threads | `thread_limit(4)` 3,600 s, the same as the default; `n_jobs=4` with single-threaded CatBoost 3,922 s and 2.72 GB, no gain over serial. Information for X136 ([evidence](../X136/audit-evidence-X168.md)) |
 | default learners | timed out at 5 h with no fit finished; recorded, not judged (X138's: [evidence](../X138/audit-evidence-X168.md)) |
 | two causes at scale | n/a: the harness family has one cause; two causes are checked exactly at small n (p05, p09, p12) |
-| `SurvivalDRTMLE` at R0 and ladders | overhead passes: 316.6 s at R0 against about 818 s (hazard one step's R1 learner time for the same 400 fits), n exponent 0.99, p 0.31. Memory: 20.4 designs above data at R0, about 15 GB extrapolated at 1M x 100, unguarded: X168-F7 (draft, in review). `planned_fits` equals counted fits (400) |
+| `SurvivalDRTMLE` at R0 and ladders | overhead passes: 316.6 s at R0 against about 818 s (hazard one step's R1 learner time for the same 400 fits), n exponent 0.99, p 0.31. Memory: 20.4 designs above data at R0, about 15 GB extrapolated at 1M x 100, unguarded: X168-F7. `planned_fits` equals counted fits (400) |
 
 ## C7 API consistency
 
