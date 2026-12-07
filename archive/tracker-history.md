@@ -460,6 +460,13 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X175 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | done 2026-12-07: findings F1 (major, fixed #1028), F2 (blocker, X143 owns the fix), F3 and F4 (fixed #1032); coverage C1 to C7 and T11 pass otherwise; scale evidence `rows/X143/audit-evidence-X175.md` | none | closed |
+
+- 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 ### X172 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
