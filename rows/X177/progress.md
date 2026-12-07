@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: fixing. Findings reviews clean. F4 plan approved (rev 4); F4 implemented, reviewed (READY) and open as cleverly-tmle #1046 (branch `claude/x177-f4`). Minors F1, F2, F3, F5, F6 open as cleverly-tmle #1037 (`claude/x177-minors`), review READY.
+- State: fixing. Findings reviews clean. F4 plan approved (rev 4); F4 merged as cleverly-tmle #1046 (merge commit 74d12d70, 2026-12-07 16:35Z). Minors F1, F2, F3, F5, F6 open as cleverly-tmle #1037 (`claude/x177-minors`), review READY.
 - Branches: plans `claude/project-thread-cv1ur3` (PR #1435); cleverly-tmle `claude/x177-minors`, `claude/x177-f4`.
-- Open PRs: cleverly-tmle #1037, #1046; plans #1435. All wait only on CI (Actions backlog on 2026-12-07).
+- Open PRs: cleverly-tmle #1037 (also carries two refusal-scan allow-list entries main needs: #1046's and X178's); plans #1435. Both wait only on CI.
 - Running jobs: none. Scratch: /tmp/audit-X177, /home/user/x177-f4-meas (delete at close).
 - Open decisions: none. X181 was told (12-07) that #1046 changes the longitudinal balance cost per draw, for X181-F4.
-- Next step: merge #1037, #1435 and #1046 as merge commits once green; tell the coordinator; add "also seen in X177" to X181-F4 once plans #1426 merges; close the row.
+- Next step: merge #1037 and #1435 as merge commits once green; tell the coordinator; add "also seen in X177" to X181-F4 once plans #1426 merges; close the row.
 
 ## Log
 
