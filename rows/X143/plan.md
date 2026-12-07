@@ -1,6 +1,6 @@
 # X143 part 1 plan: exact fixes for X175-F2 and X176-F2
 
-Rev 4, 2026-12-07
+Rev 5, 2026-12-07
 
 Comparison plan under the [scaling review procedure](../../external-review/scaling-assessment-2026-11-14/review-procedure.md)
 for the two audit fix-table entries X143 owns first. Both fixes are equivalent implementations:
