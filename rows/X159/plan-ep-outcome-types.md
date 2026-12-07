@@ -4,7 +4,9 @@ Rev 4, 2026-12-07. Owner: X159 (coordinator 09:57Z: plan it within X159, design 
 runners). Status: design review (Opus medium) in three rounds. Rev 1: 1 blocker, 5 majors,
 4 minors. Rev 2: (C)'s law below the signal floor, (C)'s witness blind, d = 20 ungated, (B)'s
 rescue unspecified. Rev 3: (B) confirmed by simulation; the d = 20 floor infeasible at 4 and
-(C)'s offset infeasible at both n. All taken below; rev 4 awaits the last confirming review.
+(C)'s offset infeasible at both n. All taken below; rev 4's confirming review is clean (two notes taken: the pilot pins (C)'s EP
+assurance, which sits about 0.19 under log 1.5 in a 4-to-6-fit check, before any run; section 2
+names n = 4,000 for the T-learner controls). Next: declaration, design test, pilot.
 
 ## 1. Why
 
@@ -41,7 +43,7 @@ measured one does:
 - Each gate needs a positive cell that separates EP from no debiasing, and a control that must
   fail, so a gate that passes is not vacuous. (A) and (C) use `ep-crr`'s rescue pair (a
   misspecified outcome learner: EP's log ratio against the oracle below log 1.5, the T-learner on
-  the same learner above log 1.5; the offset learner's growth reported, not gated). (B) uses the
+  the same learner above log 1.5 at n = 4,000, reported at 1,000; the offset learner's growth reported, not gated). (B) uses the
   same pair on the projection: EP with conditional-projection's `declared_error` learner (moved to
   the identity scale) inside ±0.25, the plug-in projection on that learner outside ±0.25. Each
   group also carries the 1/pi witness: the unit-weight mutation of the debiasing, which must be

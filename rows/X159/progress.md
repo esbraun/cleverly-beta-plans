@@ -2,13 +2,13 @@
 
 ## Current state
 
-- State: audit in progress on cleverly-tmle main 4e57880a. Probes p01-p06 run (C2 identities, heterogeneity level smoke, bases, edges, EP labels). F1 (blocker, label) filed. Fuzz of the point cases running.
-- Scratch: /tmp/audit-X159 (fuzz output, smoke results); delete at row end.
-- Branches: plans `claude/project-thread-txmphh`.
-- Open PRs: none.
-- Running jobs: none.
+- State: audit at cleverly-tmle main 4e57880a. promises.md (P1-P22), probes p01-p12, coverage.md draft. F1 (blocker, EP label ignores outcome type) fixed in cleverly-tmle #1027 (reviewed clean, based on #1010's branch, merges after #1010). F2 (minor, band below pointwise) filed. EP outcome-types study plan (plan-ep-outcome-types.md) rev 4: design review clean after three rounds. C6 R0 cells done (rerun of LOADED cells in /tmp/audit-X159/cells/*-R0c).
+- Scratch: /tmp/audit-X159 (cells, fuzz, smoke results); delete at row end.
+- Branches: plans `claude/project-thread-txmphh` (plans PR #1423); cleverly-tmle `claude/project-thread-txmphh` (#1027, worktree /home/user/x159-fix).
+- Open PRs: cleverly-tmle #1027, plans #1423.
+- Running jobs: R0 reruns (/tmp/audit-X159/run_r0b.sh).
 - Open decisions: none.
-- Next step: promises.md, C6 scale cells (harness), coverage.md, findings review.
+- Next step: merge #1027 after #1010; ep-outcome-types declaration + design test + pilot on a cleverly-tmle branch; EP fuzz rerun on pinned main; n/p ladders and R1 cells; findings review; minors PR.
 
 ## Log
 
