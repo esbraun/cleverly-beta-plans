@@ -29,12 +29,14 @@ count that fits: "Pass density_bins=17 or fewer".
   default bins and 40 requested bins are refused, and the largest admitted count (17) breaches the
   audit's 3 GB / 8-designs line at 6.9 GB, 21 designs above the data.
 - Overhead, not the learner, dominates the density route: 204 s of 210 s at R0-den17, 32.5 of
-  33.7 s at 10k. At 10k a cProfile put about 30 of 37 s in `_long_expansion`
-  (`src/cleverly/learners/density.py`, the dense branch), in the loop
+  33.7 s at 10k. At 10k (default bins) a cProfile puts 32.1 of 35.7 s in `_long_expansion`
+  (`src/cleverly/learners/density.py:1544`, the dense branch; `rows/X156/scale/profile_density_10k.py`
+  and its output `profile_density_10k.txt`), in the loop
   `np.take(covariates[:, j], rows, out=design[:, j])`. Each column write is strided by the row
   width of a C-order design (p + K columns), so every write touches a new cache line. Filling
-  row blocks (`design[block, :p] = covariates[rows[block]]`) gives identical bytes with
-  contiguous writes and a bounded temporary; this is an exact, analysis-preserving fix to assess.
+  row blocks (`design[block, :p] = covariates[rows[block]]`) copies the same values with
+  contiguous writes and a bounded temporary, so it should be exact and analysis-preserving; that is
+  untested here and is for X142 to confirm.
 - The classifier route (the default for a dose policy) passes R0: 11.9 s and 3.2 designs.
 - R1 (CatBoost) cells are pending a runner (`rows/X156/scale/specs/R1-cls.json`,
   `R1-den17.json`); the overhead threshold

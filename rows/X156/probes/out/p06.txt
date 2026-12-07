@@ -65,13 +65,11 @@
 == float32 covariate [classifier]
    ok psi=0.0432 se=0.0065 label=experimental
    warn PositivityWarning: policy '+0.5' has cap=None, and 0.1% of rows are assigned a dose above the largest one observed (4.52). The outcome regr
-   to_frame type: polars.dataframe.frame.DataFrame
 == polars frame [classifier]
-   ok psi=0.0432 se=0.0065 label=experimental
+   ok to_frame type=polars.dataframe.frame.DataFrame psi=0.0432 se=0.0065 label=experimental
    warn PositivityWarning: policy '+0.5' has cap=None, and 0.1% of rows are assigned a dose above the largest one observed (4.52). The outcome regr
-   to_frame type: pyarrow.lib.Table
 == pyarrow Table [classifier]
-   ok psi=0.0432 se=0.0065 label=experimental
+   ok to_frame type=pyarrow.lib.Table psi=0.0432 se=0.0065 label=experimental
    warn PositivityWarning: policy '+0.5' has cap=None, and 0.1% of rows are assigned a dose above the largest one observed (4.52). The outcome regr
 == zero weight rows [classifier]
    ok psi=0.0430 se=0.0065 label=experimental

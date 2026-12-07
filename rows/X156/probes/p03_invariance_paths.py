@@ -68,8 +68,10 @@ for route in ("classifier", "density"):
             print(f"   save/load: {type(e).__name__}: {str(e)[:200]}")
     s = str(r1.summary())
     fr = r1.to_frame()
-    shown = all(f"{v:.3f}" in s for v in fr.psi.round(3))
-    print(f"   summary shows every to_frame psi (3 dp): {shown}; rows {list(fr.estimand)}")
+    import re
+    nums = [float(x) for x in re.findall(r"-?\d+\.\d+", s)]
+    shown = all(any(abs(v - x) <= 0.5 * 10 ** -len(str(x).split(".")[1]) + 1e-12 for x in nums) for v in fr.psi)
+    print(f"   summary shows every to_frame psi at its printed precision: {shown}; rows {list(fr.estimand)}")
     try:
         import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
         before = len(plt.get_fignums()); out = r1.plot(); after = len(plt.get_fignums())

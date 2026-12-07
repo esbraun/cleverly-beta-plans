@@ -24,10 +24,11 @@ def run(label, frame, design=None, route="classifier", **kw):
             r = CausalStudy(frame, design=design or L.design()).estimate(
                 POL(), **L.learners(), random_state=4, **extra, **kw)
             fr = r.to_frame()
+            kind = ""
             if not isinstance(fr, pd.DataFrame):  # polars or Arrow input returns its own frame type
-                print(f"   to_frame type: {type(fr).__module__}.{type(fr).__name__}")
+                kind = f" to_frame type={type(fr).__module__}.{type(fr).__name__}"
                 fr = fr.to_pandas()
-            out = f"ok psi={fr.psi.iloc[0]:.4f} se={fr.std_err.iloc[0]:.4f} label={fr.iloc[0].get('support', '?')}"
+            out = f"ok{kind} psi={fr.psi.iloc[0]:.4f} se={fr.std_err.iloc[0]:.4f} label={fr.iloc[0].get('support', '?')}"
         except Exception as e:
             out = f"{type(e).__name__}: {str(e)[:220]}"
     ws = sorted({f"{x.category.__name__}: {str(x.message)[:120]}" for x in w})

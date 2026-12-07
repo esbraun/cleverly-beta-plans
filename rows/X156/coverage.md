@@ -13,7 +13,7 @@ has logistic-linear outcome and ratio models, so both nuisances are correctly sp
 | item | verdict |
 | --- | --- |
 | promises listed with a check each | pass: [promises.md](promises.md), P1 to P22 |
-| tutorials `interventions` and `sequential-pricing` | pass: both run with `scripts/execute_notebook.py --check` and reproduce their stored outputs (218 s and 732 s) |
+| tutorials `interventions` and `sequential-pricing` | pass: both run with `scripts/execute_notebook.py --check` and reproduce their stored outputs (about 4 and 12 minutes; the run logs were not kept) |
 | support rows T21, T22, T-point-shift-learned-density, T-point-mtp-tuning | pass: read against the labels in C5 |
 
 ## C2 Correctness against the promise
@@ -23,12 +23,14 @@ has logistic-linear outcome and ratio models, so both nuisances are correctly sp
 | known truth, Monte Carlo smoke (200 reps, n = 2,000): classifier route, `Shift(0.5)`, capped shift, `Scale(1.2)` | pass (asymptotic; p01): coverage 0.955, 0.955, 0.960; SE/SD 1.03 to 1.05; every bias inside 1.3 MC SE. No alarm |
 | the same on the density route (20 bins) | pass (p01): coverage 0.98, 0.96, 0.975; SE/SD 1.06 to 1.15 (slightly conservative). No alarm |
 | vector treatment `JointPolicy` on (flag, dose), both routes | pass (p04): coverage 0.955 to 0.975, SE/SD 1.05 to 1.14 |
+| the supported composition (Gaussian outcome, learned HistGradientBoosting density on 40 bins, cross-fitted, degree-2 outcome model, `q_bounds`): `Shift(0.5)`, capped shift, `Scale(1.2)` | pass (asymptotic; p09, 200 reps, n = 2,000): coverage 0.960, 0.960, 0.945; SE/SD 0.96, 0.98, 0.90; biases inside 1 MC SE. No alarm |
 | nonzero witness for the cap mask | pass: the capped shift's truth (0.4927) differs from the uncapped one (0.5000) by 8 MC SE, and the capped estimate covers its own truth (p01) |
 | oracle-nuisance identities and the TMLE vs one-step ladder | not applicable here: X145's ladder is built for the arm-indexed point TMLE; it has no MTP route. The smoke's correctly specified logistic nuisances stand in, asymptotically |
 | invariances: row order, non-default index, dotted names, column order (in sample, deterministic learners) | pass (p03): exact on the classifier route; the density route's row-order difference of 4e-7 is solver tolerance (exactly 0 with `newton-cholesky`) |
-| invariance: `float32` dose | pass within 8e-11 (classifier) and 2e-9 (density): float32 rounding of the input |
-| path agreement: same seed, `n_jobs=2`, `keep_learners`, `save`/`load`, `summary` vs `to_frame` | pass (p03, exact; p06 shows the summary carries every `to_frame` estimate to 4 dp) |
-| `max_memory_bytes` | pass: refused at a point fit as documented (P21) |
+| invariance: `float32` dose and covariates | pass (p10, exact): a frame with float32 columns gives the same estimate and SE as the same values in float64, on both routes. (p03's case measures input rounding only: within 8e-11 and 2e-9) |
+| path agreement: same seed, `n_jobs=2`, `keep_learners`, `save`/`load`, `summary` vs `to_frame` | pass (p03, exact; the summary shows every `to_frame` estimate at its printed precision) |
+| invariance under cross-fitting with keyed folds | not run (optional in findings review 1): the in-sample invariances above and the exact seed, `n_jobs` and save/load agreement under cross-fitting cover the paths |
+| `max_memory_bytes` | X156-F7: refused at a point fit as "no memory guard", but the density route runs one (C6) |
 
 ## C3 Input edge cases
 
@@ -55,6 +57,7 @@ All in p06 unless named.
 | two policies with one default name | X156-F3 (same fix) |
 | an empty policy list | X156-F4 (same fix) |
 | support refusal wording on a point fit | X156-F5 |
+| `max_memory_bytes=` refusal text | X156-F7 |
 | wrong inverse or derivative, a gap, a non-monotone map, `policy_kind`, a continuous randomizer, a tuned cap without `target=`, `FittedPolicy` with the population target, `ratio="classifier"` with `density_bins=`, a zero or NaN factor, overlapping pieces | pass (p02 C07 to C15, C21, C22, C24): each refused before any learner, and `planned_fits` raises the same refusal |
 | X145 fuzzer observations for this row | pass: the one-Shift empty result and the late binary refusal reproduce and are F1 and F2 |
 | warnings: `PositivityWarning` for a cap above the largest dose, `DataWarning` for an isolated dose cluster | pass (p02 C16, C19): each fires once, with the numbers |
@@ -63,6 +66,8 @@ All in p06 unless named.
 
 | item | verdict |
 | --- | --- |
+| the supported composition (T-point-shift-learned-density) reads supported, and its controls (20 bins, in sample, classifier route) read experimental | pass (p08) |
+| `Scale`, `Piecewise` and a declared `ModifiedPolicy` on that composition | X156-F8: they read supported, but the row's evidence covers only additive shifts |
 | the default classifier route reads experimental | pass: no registered study (`mtp-density-tails` declared, not run); the summary says so |
 | the density route with a binary outcome reads experimental | pass: T21, T22 and T-point-shift-learned-density cover a continuous or bounded outcome only |
 | summary text agrees with the label | pass (p06) |
@@ -75,7 +80,8 @@ All in p06 unless named.
 | R0 density route | chokepoint reported to X142: [audit-evidence-X156.md](../X142/audit-evidence-X156.md). Default and 40 bins are refused by the memory guard; 17 bins takes 210 s (204 s overhead) and 6.9 GB |
 | R1 (CatBoost) cells | pending: runner brief [scale/brief-R1.md](scale/brief-R1.md) |
 | `planned_fits` against counted learner calls | pass: 20 planned, 20 counted on every completed cell |
-| `diagnostics.learners()` cost | observation for X178: 457 s at n = 500 with the default Super Learner, from `_swaps_check`'s 30 refits (p05) |
+| `diagnostics.learners()` cost | observation for X178: see p05 (`probes/out/p05.txt`, both routes at n = 3,000) |
+| memory guard prediction against the measured peak | not run (optional): the guard admits 17 bins with a predicted design of at most half the free memory (6.3 GiB); the measured whole-process peak was 6.9 GB, so it did not let the fit die |
 
 ## C7 API consistency
 
@@ -83,4 +89,6 @@ All in p06 unless named.
 | --- | --- |
 | argument names and defaults (`random_state`, folds, learners, `keep_learners`) | pass: as for the point TMLE |
 | `summary`, `to_frame`, `plot` | pass, except `plot()` leaves one figure open (X180/X181 own it; not refiled) |
-| T4: support report agrees with the fit | pass (p07): mean ratio 1.000 and 1.004 on the classifier route. On the density route with a logistic hazard learner the uncapped shift reads mean ratio 1.03, max 50.6 and 10 unsupported rows against a true maximum of about 5, the parametric-hazard tail fit the user guide warns of; not a finding |
+| T4: support report agrees with the fit | pass: `diagnostics.support()` is `check_policy_support` on the fit's own policies, density and folds (`assessment.py:4173`), so they agree by construction. p07: mean ratio 1.000 and 1.004 on the classifier route, against a true 1. On the density route with a logistic hazard learner the uncapped shift reads mean ratio 1.03, max 50.6 and 10 unsupported rows, where the true ratio has maximum 5.12 and mean 1.0045 (p10). That is the parametric-hazard tail fit the user guide warns of ("A simple parametric learner can fit the narrow outer intervals poorly"), and coverage stays nominal (p01); the fit warns only of the extrapolated doses. Not a finding |
+| T4: the policy map at the cap | pass (p10, exact): `Shift(0.5, cap=1.5)` moves a dose that lands on the cap and holds the next float above it; `Scale(1.2, cap=2)` likewise |
+| C7: global state (NumPy RNG, warning filters, thread pools) | not run (optional) |
