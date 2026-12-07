@@ -54,6 +54,7 @@ rule holds: no margin, law, budget or cell changes to pass a test.
 | 3b | X168-F4 | hazard survival fits: X163-F4's follower-only positivity reading ([finding](external-review/library-audit-2026-12-06/findings/X168-F4.md)). Owner: X168 | hazard check over at-risk units, witness, merged | X163-F4 |
 | 1d | X158-F1 | blocker: a stratified in-sample continuous-dose identity MSM reads `supported` (row `T16.dose_identity`) while its registered slope cells cover 0.83 to 0.86 with SE ratio 0.69 to 0.75 ([finding](external-review/library-audit-2026-12-06/findings/X158-F1.md)). Owner: X158 thread (hot file `_support_rows.py`: X182) | label fix merged with a witness; no `supported` interval until X158-F2 and a calibration cell | none |
 | 9c | X158-F2 | major: the continuous-dose MSM plug-in is a trapezoid sum while its clever covariate targets the integral; estimates spread about twice the reported SE and are not doubly robust ([finding](external-review/library-audit-2026-12-06/findings/X158-F2.md)). Owner: X158 | plan, review, fix with a calibration study, merged | X158-F1 |
+| 9d | X158-F6 | major: dose-curve TMLE intervals under-cover at pairs that read `supported` (0.76 to 0.90 on the alarm law at n = 2,000 and 4,000; 0.887 to 0.921 on the registered law at Kish about 73), while the paired one-step covers 0.925 to 0.953; the targeting plug-in drives it ([finding](external-review/library-audit-2026-12-06/findings/X158-F6.md)). Owner: X158 | remediation plan, review, estimator fix accepted on the A1 cells and seeds, label answers the one-step shortfall at dose 4.0, merged | none |
 | 9f | X158-F3, F4, F5 | minors: DoseResponseTMLE band settings fail after every learner fit (F3); the short dose-curve summary does not label an experimental band (F4); `tuning()` on a dose fit names a policy it cannot take (F5) ([findings](external-review/library-audit-2026-12-06/findings/)). Owner: X158 (F4 with X148, F5 with X178) | minors PR merged with a test each | none |
 | 4 | X147-F2 | major: C-TMLE listed for RR, OR and EY crashes at its default `selection_estimand` (`findings/X147-F2.md`) | fix merged (same thread as X147-F1) | none |
 | 6 | X146-F9 | major, X166 (X146-F1-3, F8 merged) | merged, tests | none |
@@ -221,6 +222,7 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
+- 2026-12-07 late: X158-F6 (major, dose-curve TMLE under-covers at `supported` pairs) filed from the A1 alarm study.
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
 - 2026-12-07 10:3x: X158 F1 fix PR cleverly-tmle #1030 opened; F2 plan Rev 2; minors F3-F5 filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.

@@ -30,7 +30,7 @@ asymptotic ones use the plan's smoke alarm rule. Promise ids (D1-D21, M1-M9) are
 | quadrature doubling check (D5) | pass: p03 (tiny bandwidth: shift 22 SE warns), p04 |
 | logistic vs linear fluctuation (D20) | pass: p04, logistic stays in range; linear leaves it at the tail pair (documented; that pair reads `experimental`) |
 | nonzero witness for vanishing terms | pass (dose curve): the cited wrong-`Q` unit test. Continuous MSM: X158-F2 plan (wrong `Q`, true density, four mutations) |
-| Monte Carlo smoke | dose curve, alarm **A1**: p05, oracle `Q` with the study's sieve hazard, n = 2,000, 200 reps: interior pairs pass; pairs at dose 4 (Kish about 76, mostly `supported`) cover 0.82-0.84, SE ratio 0.75; band joint coverage 0.81. Design review 2: with oracle nuisances the TMLE plug-in covers 0.79-0.80 where the paired one-step covers 0.92-0.93, and still 0.77-0.81 at n = 4,000 above the Kish floor. An alarm, not a finding: study [A1-plan.md](studies/A1-plan.md) Rev 3 pending design review 3. Continuous MSM: X158-F2 |
+| Monte Carlo smoke | dose curve, alarm **A1**: p05, oracle `Q` with the study's sieve hazard, n = 2,000, 200 reps: interior pairs pass; pairs at dose 4 (Kish about 76, mostly `supported`) cover 0.82-0.84, SE ratio 0.75; band joint coverage 0.81. Design review 2: with oracle nuisances the TMLE plug-in covers 0.79-0.80 where the paired one-step covers 0.92-0.93, and still 0.77-0.81 at n = 4,000 above the Kish floor. Study [A1-plan.md](studies/A1-plan.md) Rev 9 ran (4,000 replicates per gated cell, plans `claude/x158-a1-run` `b24c3715`): **X158-F6** (major), the TMLE plug-in under-covers at `supported` pairs on the alarm and the registered laws; the one-step covers. Continuous MSM: X158-F2 |
 
 ## C3 Input edge cases
 

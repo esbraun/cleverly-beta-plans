@@ -152,14 +152,14 @@
    "detail": "median 1.022"
   }
  ],
- "seconds": 63.411555767059326,
- "finished": 1796646079.6062295,
+ "seconds": 45.7329580783844,
+ "finished": 1796646289.380054,
  "cleverly_commit": "192fddd68bc3192288f54f3862ec18a55142707a",
  "cleverly": "0.2.10",
  "numpy": "2.5.5",
  "scipy": "1.18.1",
  "sklearn": "1.9.1",
- "python": "3.13.14",
+ "python": "3.13.18",
  "code_sha256": "08cd3efb836ad9f1e93c1c15cc0c89e8e67df216405da999627b956f91f7ee01",
  "host": "vm"
 }
