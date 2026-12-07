@@ -148,7 +148,7 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 132 | X151 Point sampling designs (adversarial audit, wave 3) | auditing | X151 thread | F1, F2; C2-C7 |
 | 133 | X152 Point estimand extensions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X152/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 134 | X153 Collaborative TMLE and DR-TMLE (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X153/scope.md` | none | claim in wave order; read the plan, then promises.md |
-| 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X154/scope.md` | none | claim in wave order; read the plan, then promises.md |
+| 135 | X154 Adaptive TMLE with external data, and adaptive IPTW (adversarial audit, wave 3) | audit (thread "Audit adaptive TMLE (X154)"), claimed 2026-12-07; scope `rows/X154/scope.md`; first: X176-reported atmle on incremental_mean runs instead of refusing (bug) | none | file and fix the atmle refusal bug; promises.md (C1), then probes at the pinned main commit |
 | 136 | X155 Riesz-representer TMLE, point and longitudinal (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X155/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 137 | X156 Continuous modified treatment policies and densities (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X156/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 138 | X157 Incremental and known stochastic interventions (adversarial audit, wave 3) | approved 2026-12-06; scope `rows/X157/scope.md` | none | claim in wave order; read the plan, then promises.md |
