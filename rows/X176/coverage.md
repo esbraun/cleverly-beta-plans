@@ -28,8 +28,8 @@ pass: [promises.md](promises.md), every promise with its check. No tutorial is a
 | path agreement: repeat bit-identical; `n_jobs=4` equals `n_jobs=1` (continuous bounds) | pass (exact) | p07 |
 | nonzero witness of each vanishing term | pass | unit tests: `test_marginal_sensitivity.py` mutation controls (quantile side, 1/e weight, nuisance swap), `test_missingness_tilt_targeted.py` (kappa = 1, no mechanism term), `test_evalue_part_g.py` (no square root) |
 | Monte Carlo smoke alarm | none | p05, p08 |
-| oracle-nuisance exact identity | pass by substitution: with correctly specified GLMs the population closed forms are matched within MC error (p04, p08); the library's own unit test (`test_marginal_sensitivity.py`) reproduces the LP's sharp bound with oracle nuisances on a finite law to `rtol=1e-12`. No X176 surface is a TMLE target solved by a score equation, so the harness oracle learners add nothing the closed forms do not | |
-| TMLE against one-step ladder | n/a: the X176 analyses are post-fit functionals (closed forms, an AIPW-type bound and a retargeted tilt), not alternative estimators of the fit's target; the tilt's targeting is checked by its unit test (score solved, Gateaux derivative) and p05 coverage | |
+| oracle-nuisance exact identity | marginal bounds: pass by substitution: with correctly specified GLMs the population closed forms are matched within MC error (p04, p08); the library's own unit test (`test_marginal_sensitivity.py`) reproduces the LP's sharp bound with oracle nuisances on a finite law to `rtol=1e-12`. Targeted tilt (a fluctuation solved per gamma, `missingness.py:833-857`): delegated to its unit tests, read for this row: `test_missingness_tilt_targeted.py::test_the_score_is_solved` (the tilted score at the solution, per target kind), `::test_every_curve_matches_the_exact_derivative` (the curve against the exact Gateaux derivative) and `::test_each_term_is_live` (mutation controls per term); p05 checks the solved tilt against the law's truth | |
+| TMLE against one-step ladder | n/a: X145's ladder compares estimators of the fit's own target; the X176 analyses target other parameters (bound ends, tilted means) for which no one-step comparator ships. The tilt's targeting is checked by its unit tests (score solved, Gateaux derivative) and p05 coverage | |
 | invariances: row order, non-default index, float32, column order, boolean treatment, Arrow-backed pandas, polars | pass (exact to 1e-10) | p12 |
 | invariance: dotted and spaced names | pass; integer column names fail at the fit (already X147-F5) | p12 |
 | symmetry: ATE(a, b) ends against -ATE(b, a), ratio inversion | pass: exact at Gamma 1 (4e-7); off Gamma 1 one end moves by up to 2e-4 because the binary quantile is the indicator 1{mu > 1 - tau}, and the relabeled fit's mu (equal to 1e-7) crosses the threshold on one row (p12 follow-up counts 1 to 2 flipped rows per side). The documented margin condition, not a defect | p12 |
@@ -73,7 +73,7 @@ pass: [promises.md](promises.md), every promise with its check. No tutorial is a
 
 | item | verdict | evidence |
 | --- | --- | --- |
-| marginal-bound limits licensed only inside study SH | F1 (licensed at every Gamma; measured at 1.5) | p06 |
+| marginal-bound limits licensed only inside study SH | F1, blocker (licensed at every Gamma; measured at 1.5) | p06 |
 | SH scope otherwise enforced (10-fold default fit reads descriptive, names `folds=10`) | pass | p06 |
 | E-value support: converted paths carry the derived kind; limits of part G configurations resolve through `evalue_limit` | pass (code read, `evalue.py:1095-1100`, `_limit_reading`) | |
 | tilt interval readings: binary, two arms, n >= 1000, GLM learners; continuous descriptive | pass | p05 fit inside scope; code read |
@@ -101,15 +101,15 @@ See [rows/X143/audit-evidence-X176.md](../X143/audit-evidence-X176.md).
 | no global state changes (NumPy RNG, warning filters) | pass | p07 |
 | `EValue.plot()` returns a figure registered with pyplot (one open figure per call) | reported to X180, which owns `plotting.confounding` and the open-figure rule | p12 |
 | error text names the user's arguments | pass (unknown estimand lists the fit's parameters) | p12 |
-| `_rule_bound.py` (learned-rule bound pieces) | pass: covered by the learned-rule bound unit tests (`test_learned_rule_bound*.py`, `test_optimal_rule_sensitivity.py`) and X175's audit of the bound itself; X176 read the module for state and API only |
+| `_rule_bound.py` (learned-rule bound pieces) | pass: p13 checks every closed form against an independent computation on random inputs (K = 2, 3, 4): `vertex_moments` against dense simplex sampling (4e-16 relative), `majorant_weights` dominates the supremum (min gap -7e-15, rounding), `_value_maximum` and `_contrast_maximum` on indefinite and zero coefficients (never below the sampled maximum, attained to 4e-15, regimes in the simplex), `uniform_gains` against sampled regimes (none beats lambda*) and an independent Dinkelbach iteration (equal; natural course 4e-12). The fold-rule regimes (`combined_rule_regimes`, `split_mean_regimes`) are checked end to end by `test_learned_rule_split_mean.py` and `test_learned_rule_stacked.py`. The public learned-rule omitted-variable bound that reads these pieces is X175's surface |
 
 ## T11
 
 | item | verdict |
 | --- | --- |
-| published worked example reproduced by hand | E-value: pending the first-hand read (`sources.md`, local research thread; requested 2026-12-07); marginal bounds: no published numeric example of the DGK estimator exists in the sources the docs cite (the docs state the paper itself was not read); the population closed forms of Tan's model (p04, p08) are the hand computation, and the unit test matches the authors' replication code; tilt: p05 builds its law from the SRR definition |
+| published worked example reproduced by hand | E-value: open, pending the first-hand read (`sources.md`, local research thread; requested 2026-12-07); marginal bounds: no published numeric example of the DGK estimator exists in the sources the docs cite (the docs state the paper itself was not read); the population closed forms of Tan's model (p04, p08) are the hand computation, and the unit test matches the authors' replication code; tilt: p05 builds its law from the SRR definition |
 | `simulated_confounding`, `benchmark`, positivity, truncation, balance | n/a: owned by X175 and X177 |
 | centre at sensitivity zero | pass (Gamma 1, gamma 0) |
 | monotone widening | pass |
-| grid against single calls | pass: marginal rows equal single-Gamma calls (p07, binary); tilt grid rows equal single-gamma calls (p05: the gamma 0 row equals the reported estimate, the gamma 1 row is the same call path as `tipping_gamma`'s evaluations) |
+| grid against single calls | P14_RESULT |
 | watch item | at p/n = 0.4 (n = 300, p = 120) the estimated continuous bounds were not nested in Gamma (findings review probe: upper end 0.22, 0.077, 0.099 at Gamma 1, 1.5, 2), within one SE. Estimation noise of the cross-fitted quantile at small n, not a defect of the population bound; no finding |

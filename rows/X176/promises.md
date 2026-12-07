@@ -7,8 +7,8 @@ of `sensitivity/evalue.py`, `marginal.py`, `missingness.py` and the `Sensitivity
 (DS), the capability rows in `assessment.py` (CAP), and the evidence registry rows
 `evalue_limit`, `msm_bound_limit`, `missingness_tilt_interval` in
 `validation/_interpretation.py` (REG). `_rule_bound.py` serves the learned-rule omitted-variable
-bound (X175's surface); its promises are the TR "bound of a learned-rule value" sections, checked
-through X175's probes and the unit tests named in coverage.md.
+bound (X175's public surface); its promises are the TR "bound of a learned-rule value" sections.
+X176 checks the module's closed forms in p13 (coverage C7); the public bound is X175's.
 
 Tutorials: the roster assigns no notebook to X176. The E-value, marginal bounds and tilt appear
 in tutorials owned by other rows (plots, twins, survey-nonresponse); their claims are checked by
@@ -16,7 +16,7 @@ those rows.
 
 | id | promise | source | check |
 | --- | --- | --- | --- |
-| E1 | E = RR + sqrt(RR(RR-1)); RR < 1 inverted; E(1) = 1; E(2) = 3.414 | TR, DS `evalue_from_rr` | p07 (VanderWeele and Ding 2017 example RR 3.9, limit 1.8: 7.26 and 3.0) |
+| E1 | E = RR + sqrt(RR(RR-1)); RR < 1 inverted; E(1) = 1; E(2) = 3.414 | TR, DS `evalue_from_rr` | p07 (RR 3.9, limit 1.8: 7.26 and 3.0, the values recalled for the VanderWeele and Ding 2017 example; the first-hand check of that example is open, `sources.md` pending) |
 | E2 | the limit E-value reads the limit nearest the null and is 1 when the interval covers the null | TR, DS | p07, p08 |
 | E3 | default estimand prefers a reported RR; a binary ATE or OR fit retargets to the exact RR (no refit) and marks it exact | TR table | p08 (ATE-derived RR equals the RR fit's RR bit for bit, both exact) |
 | E4 | explicit OR uses sqrt(OR), approximate | TR | p07 |

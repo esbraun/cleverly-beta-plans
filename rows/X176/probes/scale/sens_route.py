@@ -1,7 +1,7 @@
 """X176 scale route: one X176 sensitivity call on a point TMLE fit, through the X145 harness.
 
 The base fit runs once in the harness's ``build`` stage; each timed ``fit`` stage is one call
-of ``route_options["op"]``: ``tipping`` (``tipping_gamma(estimand="ate")``), ``tilt``
+of the free function (uncached) for ``route_options["op"]``: ``tipping`` (``tipping_gamma(estimand="ate")``), ``tilt``
 (``missingness_tilt`` on the default grid), ``evalue``, ``marginal`` (``marginal_bounds`` with
 ``route_options["gamma"]``, default the library's grid), or ``fit`` (the point fit itself, the
 per-call reference). The fit uses the cell's learners; a law with ``missing_outcome`` gets the
@@ -37,11 +37,15 @@ def build(ctx: Context) -> Workload:
         return Workload(plan=lambda: effect.planned_fits(method), fit=lambda: effect.estimate(method),
                         report=lambda r: r.summary())
     base = effect.estimate(method)
-    s = base.sensitivity
+    from cleverly import sensitivity as sens
+
+    # The free functions, not the facade: the facade caches each call on the result, so its warm
+    # repeats would time a cache hit.
     calls = {
-        "tipping": lambda: s.tipping_gamma(estimand="ate"),
-        "tilt": lambda: s.missingness(),
-        "evalue": lambda: s.evalue(),
-        "marginal": lambda: s.marginal_bounds(**({"gamma": tuple(opts["gamma"])} if "gamma" in opts else {})),
+        "tipping": lambda: sens.tipping_gamma(base, "ate"),
+        "tilt": lambda: sens.missingness_tilt(base, estimands=["ate"]),
+        "evalue": lambda: sens.evalue(base),
+        "marginal": lambda: sens.marginal_sensitivity_bounds(
+            base, **({"gamma": tuple(opts["gamma"])} if "gamma" in opts else {})),
     }
     return Workload(plan=None, fit=calls[op], report=lambda r: repr(r))
