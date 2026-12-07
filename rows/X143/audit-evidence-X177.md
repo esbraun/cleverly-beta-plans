@@ -2,7 +2,7 @@
 
 Audit row X177, measured with the X145 harness on cleverly-tmle main `4e57880a`, 4 cloud cores,
 BLAS and OpenMP on one thread, no other load (no record flagged `LOADED`). Routes:
-`rows/X177/probes/scale_route.py` (point TMLE through the study API, ATE, binary outcome) and
+`rows/X143/X177-probes/scale_route.py` (point TMLE through the study API, ATE, binary outcome) and
 `scale_route_long.py` (LTMLE always against never, 5 nodes, 10 time-varying covariates per node).
 L0 learners. The fit runs one cold and one warm repeat; each diagnostic runs once in the report
 stage (its own wall time in the `diag` column) and, where it draws, once in the plot stage.
@@ -28,7 +28,7 @@ covariates; the longitudinal route records the point formula, an undercount).
 | X177L-balance0 | longitudinal, in sample | 100k | 100 | same, `draws=0` | 19.8 | 32.9 | | 1.23 | 0.79 | | 13,430 |
 | X177L-balance-xfit | longitudinal, cross-fitted | 100k | 100 | balance over time with bands | 55.3 | 62.2 | | 1.26 | 2.12 | | 13,430 |
 
-Warm timing of the redraw cell, in process (`rows/X177/probes/p07_redraw_timing.py`, n = 100k,
+Warm timing of the redraw cell, in process (`rows/X143/X177-probes/p07_redraw_timing.py`, n = 100k,
 11 covariates): one thread 61.5, 60.3, 59.2 s; default threads 51.1, 50.1, 54.0 s.
 
 ## Against X143's scoped chokepoints

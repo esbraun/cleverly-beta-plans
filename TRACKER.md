@@ -181,7 +181,6 @@ under the paired rule and was installed with cleverly-tmle #629 (see `archive/IN
 | 155 | X174 Refutation: longitudinal and survival structural tests (adversarial audit, wave 5) | approved 2026-12-06; scope `rows/X174/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | auditing (thread "Audit omitted-variable sensitivity (X175)"); scope `rows/X175/scope.md` | none | promises.md (C1), then probes and findings |
 | 157 | X176 Sensitivity bounds (adversarial audit, wave 2) | auditing (thread "Audit sensitivity bounds (X176)", claimed 2026-12-07); scope `rows/X176/scope.md` | X176 thread | promises.md (C1), then probes |
-| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | fixing (thread "Audit positivity, truncation and balance (X177)"); findings X177-F1 to F6 (F4 major, merged as cleverly-tmle #1046; the rest minor); scale evidence in `rows/X143/audit-evidence-X177.md` | none | merge the minors PR cleverly-tmle #1037 (F1, F2, F3, F5, F6), then close |
 | 159 | X178 Diagnostics core (adversarial audit, wave 2) | approved 2026-12-06; scope `rows/X178/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 160 | X179 Nuisance validation tools (adversarial audit, wave 4) | approved 2026-12-06; scope `rows/X179/scope.md` | none | claim in wave order; read the plan, then promises.md |
 | 162 | X181 Plots: diagnostic displays (adversarial audit, wave 2) | fixing (thread "Audit diagnostic plots (X181)"); audit filed, findings review clean: F1-F3, F5 minor (minors PR cleverly-tmle #1033), F4 major to X143 | none | merge #1033 on green CI, then close-row |
@@ -221,10 +220,8 @@ Newest last. One dated line per event of an open row; lines of closed rows move 
 - 2026-12-06 21:5x: Eric approved the audit roster ("Approve, audits first"); X145 to X183 open as rows 126 to 164 with `rows/<ID>/scope.md`; X136 to X143 next steps point at the audit's evidence.
 - 2026-12-07 03:xx: X136 claimed; Part A (X150-F8) plan rev 1.
 - 2026-12-07 04:4x: RELEASE-0.2.11 opened as row 165 (Eric 04:19Z); plan rev 2.
-- 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
 - 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
 - 2026-12-07 09:3x: X158 claimed (thread "Audit dose-response curves (X158)").
 - 2026-12-07 09:3x: X176 claimed (thread "Audit sensitivity bounds (X176)").
 - 2026-12-07 10:4x: X158-F1 (blocker, T16.dose_identity label) and X158-F2 (major, continuous-dose MSM estimand) filed.
 - 2026-12-07 10:1x: X143 claimed (thread "Cut sensitivity analysis memory (X143)"); first part fixes X175-F2 and X176-F2.
-- 2026-12-07 10:2x: X177 audit phase done (findings review 1, remediation); F4 major joins the fix table (11c); minors F1, F2, F3, F5, F6.

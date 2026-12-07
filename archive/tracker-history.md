@@ -460,6 +460,15 @@ Order (Eric, 2026-10-14): Python phases that gate a merge run before R comparato
 
 Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, queue items and log lines here.
 
+### X177 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 158 | X177 Positivity, truncation and balance (adversarial audit, wave 2) | fixing (thread "Audit positivity, truncation and balance (X177)"); findings X177-F1 to F6 (F4 major, merged as cleverly-tmle #1046; the rest minor); scale evidence in `rows/X143/audit-evidence-X177.md` | none | merge the minors PR cleverly-tmle #1037 (F1, F2, F3, F5, F6), then close |
+
+- 2026-12-07 09:3x: X177 claimed (thread "Audit positivity, truncation and balance (X177)").
+- 2026-12-07 10:2x: X177 audit phase done (findings review 1, remediation); F4 major joins the fix table (11c); minors F1, F2, F3, F5, F6.
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
