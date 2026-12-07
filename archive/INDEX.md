@@ -10,6 +10,7 @@ cleverly-tmle PR merged (UTC).
 
 | completed | row | title | cleverly-tmle PRs | files at |
 | --- | --- | --- | --- | --- |
+| 2026-12-07 | X175 | Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | #1028, #1032 | 38b2c9e |
 | 2026-12-07 | X180 | Plots: result displays (adversarial audit, wave 2) | none | 07b7407 |
 | 2026-12-07 | X178 | Diagnostics core (adversarial audit, wave 2) | #1041 | 29284bb |
 | 2026-12-07 | X146 | Learners, cross-fitting and the user-learner contract (adversarial audit, wave 1) | #1006, #1008, #1018 | 4c4a2cb |

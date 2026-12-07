@@ -470,6 +470,16 @@ Newest first; `tools/plans.py close-row` adds each closed row's TRACKER row, que
 - 2026-12-07 09:3x: X178 claimed by thread "Audit diagnostics core (X178)" (h6som5); pinned cleverly-tmle main 4e57880a.
 - 2026-12-07 10:4x: X178 audit phase done: 7 findings (F1 to F3 major, in the fix table; F4 to F7 minor), findings review clean after one repeat; status fixing.
 
+- Fix table at close: 12 X178-F1 (cache keys), 12b X178-F3 (score units), 12c X178-F2 (DR-TMLE E-value refit), all merged in cleverly-tmle #1041; F4 to F7 in the same PR.
+
+### X175 (closed 2026-12-07)
+
+| order | row | status | owner | next step |
+| ---: | --- | --- | --- | --- |
+| 156 | X175 Omitted-variable sensitivity and simulated confounding (adversarial audit, wave 2) | done 2026-12-07: findings F1 (major, fixed #1028), F2 (blocker, X143 owns the fix), F3 and F4 (fixed #1032); coverage C1 to C7 and T11 pass otherwise; scale evidence `rows/X143/audit-evidence-X175.md` | none | closed |
+
+- 2026-12-07 09:3x: X175 claimed by thread "Audit omitted-variable sensitivity (X175)"; audit started.
+
 ### X180 (closed 2026-12-07)
 
 | order | row | status | owner | next step |
