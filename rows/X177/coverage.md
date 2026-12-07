@@ -20,6 +20,8 @@ longitudinal `truncation_curve` were run in p01 and p03.
 | point `truncated_fraction` follows the unit rule at each pair | exact | pass (p01 b) |
 | covariate balance SMD by hand: unweighted, sampling-weighted (reliability variance), three arms (arm vs rest, mean of all arms' variances) | exact | pass to 1e-10 (p01 c, p05) |
 | balance band seed replay | exact | pass (p01 d) |
+| ATT and ATC SMD by hand (tilted weights), unweighted and weighted | exact | pass to 1e-10 (findings review 1, `probes/review1/att.py`) |
+| `ratio_trim`: node weights, `support()` and the curve's replay reflect `ratio_trim=0.8` | exact | pass (findings review 1, `probes/review1/rt.py`); the R type-7 quantile rule is not checked here |
 | node weights: `used = 1/cumulative`, `cumulative = clip(unbounded)`, node-1 product `g1 c1` refitted by hand, `share_beyond_bounds`, `to_frame` shape | exact | pass (p03 a) |
 | longitudinal truncation curve: every row equals a fresh LTMLE fit at that pair | exact | pass, max difference 0 (p03 b) |
 | balance over time: node-1 weighted SMD by hand; summary averages; feedback and censoring rows | exact | pass (p03 c) |
@@ -70,8 +72,19 @@ See [audit-evidence-X177.md](../X143/audit-evidence-X177.md). Verdicts against p
 | balance over time at 100k, 5 nodes | over the line when cross-fitted (62 s against a 55 s fit): X181-F4, not refiled |
 | longitudinal curve (refits), node weights, support | pass |
 | `sensitivity.run_all()` default | pass (0.3 s) |
-| R1 and the n ladder | not run: no diagnostic here calls a learner, and the cells are far from every threshold except the two above, whose cost is set by B and the strata, not n alone |
+| R1 | not run: no diagnostic here calls a learner, so its cost does not depend on the learner (the longitudinal curve's outcome refits belong to X137 and X163) |
+| the n ladder and multi-arm redraw cost | findings review 1 corrected this row's first reading ("set by B, not n"): below the cap the redraw cost is linear in n, and at the cap it scales as 1/m, so the worst default cells are small m near the large-call switch and multi-arm calls. The review measured the per-element cost over m = 1 to 20 and 3 and 5 arms, and a default call at n = 300k, m = 6 (105 s): X177-F4 now carries them. The full (n, m, arms) sweep of the default call is the baseline of F4's fix plan |
 | plots of these objects at 100k | pass (under 1 s); plot layout at p = 300 is X181's |
+
+## Symbols with no behaviour of their own
+
+| symbol or module | verdict |
+| --- | --- |
+| `DEFAULT_GAMMA_GRID` | X177-F6 |
+| `LINEAR_ESTIMANDS` | nit, not filed: its comment omits the regime, shift and MSM targets the omitted-variable bound also covers; X175 owns that bound |
+| `BalanceRow`, `TimeBalanceRow` | pass through `to_frame()` (p01, p03); the field docstrings are read against the frame columns in F3's minors PR |
+| `_positivity_summary.py` grading | pass: one grade (`PositivityReport._grade`) feeds the verdict and the combined row; it reads the larger of the marginal and the group clipped share (p06 ATT summary) |
+| `_summaries.py`, `_objects.py` | not applicable here: their contours, robustness values and tilts belong to X175 and X176; this row reads only the balance and positivity summaries they share |
 
 ## C7 API consistency
 
