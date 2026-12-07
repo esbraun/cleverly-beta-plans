@@ -2,12 +2,12 @@
 
 ## Current state
 
-- State: audit probes, scale cells, coverage and findings F1-F5 written; findings review next.
-- Branches: plans `claude/project-thread-cv1ur3`.
-- Open PRs: none.
-- Running jobs: none. Scratch: /tmp/audit-X177 (deleted at the end of the audit).
-- Open decisions: none.
-- Next step: findings review (fresh subagent, review model), then fix-table entry for F4 (major) and the minors PR (F1, F2, F3, F5).
+- State: fixing. Findings reviews clean. F4 plan approved (rev 4); F4 implemented, reviewed (READY) and open as cleverly-tmle #1046 (branch `claude/x177-f4`). Minors F1, F2, F3, F5, F6 open as cleverly-tmle #1037 (`claude/x177-minors`), review READY.
+- Branches: plans `claude/project-thread-cv1ur3` (PR #1435); cleverly-tmle `claude/x177-minors`, `claude/x177-f4`.
+- Open PRs: cleverly-tmle #1037, #1046; plans #1435. All wait only on CI (Actions backlog on 2026-12-07).
+- Running jobs: none. Scratch: /tmp/audit-X177, /home/user/x177-f4-meas (delete at close).
+- Open decisions: none. X181 was told (12-07) that #1046 changes the longitudinal balance cost per draw, for X181-F4.
+- Next step: merge #1037, #1435 and #1046 as merge commits once green; tell the coordinator; add "also seen in X177" to X181-F4 once plans #1426 merges; close the row.
 
 ## Log
 
