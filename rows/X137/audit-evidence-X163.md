@@ -11,7 +11,7 @@ beside other work; R0's figure repeats within 10% on a quiet run (n100000 cell).
 
 ## L0 cells
 
-| cell | n | p | wall s | learner s | overhead s | peak GB (max of all fits) | peak above data, designs | fits / planned |
+| cell | n | p | wall s | learner s | overhead s | peak GB | peak above data, designs | fits / planned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | R0 | 100,000 | 100 | 47.5 | 5.5 | 42.3 | 1.19 | 5.8 | 200 / 200 |
 | n10000 | 10,000 | 100 | 3.2 | 0.7 | 2.5 | 0.56 | 6.9 | 200 / 200 |
