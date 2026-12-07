@@ -35,3 +35,4 @@
 {"module": "clustered_few_cluster_properties", "status": "no draw_and_fit"}
 {"module": "learned_rule_cvtmle_boundary", "estimates": 8, "skew_t": 0, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 2.451395463929739e-18, "status": "ok", "seconds": 0.7}
 DONE
+{"module": "adaptive_tmle_selective", "estimates": 2, "skew_t": 2, "max_rel_df": 0.0, "max_abs_accel": 0.0, "max_rel_ci": 0.0, "max_abs_ci": 0.0, "max_mean_over_sd": 0.0035563068068453483, "status": "ok", "note": "re-measured on final code 551cbc13"}

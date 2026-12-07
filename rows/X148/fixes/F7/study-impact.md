@@ -29,3 +29,9 @@ modules above or clustered fits.
 Verdict: last-digit rounding only. No study is regenerated. The clustered diagonal change reaches
 only `covariance()`, `contrast()` and `ratio()`; `grep` of `tests/studies/` for those calls on a
 cv fit finds none.
+
+The adaptive TMLE cv form (`adaptive_tmle_trial`, `adaptive_tmle_selective`) keeps the df it
+shipped with, centred once over all rows (its curve mean over sd reaches 3.6e-3, so an uncentred
+or within-fold reading would move its intervals by up to 0.1% of the width). Both modules,
+re-measured on the final code, show 0 change in df, acceleration and interval. The within-fold
+reading is X148-F11, which regenerates those two studies under a reviewed brief.
